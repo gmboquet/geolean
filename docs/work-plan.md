@@ -100,3 +100,17 @@ formal consumers and preserve original theorem statements and provenance.
   this result to the installed SciCert candidate before using it for system
   qualification.
   [Bounded-iteration replay record](../release/formal-handoffs/GL-W39-LANG03/macos-bounded-iteration.json)
+- `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
+  legacy rules. The macOS and offline Linux runs matched all 84 cases and
+  their hash requests, including a case with a deliberately incorrect
+  digest. The fixed-count report checker covers the mathematical interval.
+  Source run admission and process provenance remain open.
+  [macOS method replay](../release/formal-handoffs/GL-W10-A01/macos-typed-method-replay.json)
+  · [Linux method and report replay](../release/formal-handoffs/GL-W10-A01/linux-typed-method-replay.json)
+- `GL-W11-A01` has a fresh kernel proof for the fixed 16-draw product
+  Bernoulli coverage and controls for stale parameters and tail witnesses.
+  `GL-W12-A01` has a fresh kernel proof of the retained Taylor lower bound
+  and its exact rational controls. Both retained proofs are scoped to the
+  fixed inputs. Whole-packet export and installed consumption remain open.
+  [Fixed Bernoulli proof](../release/formal-handoffs/GL-W11-A01/fixed-bernoulli-tail.json)
+  · [Retained Taylor proof](../release/formal-handoffs/GL-W12-A01/retained-taylor-witness.json)
