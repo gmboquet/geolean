@@ -178,3 +178,7 @@ import GeoLean.Wire.CanonicalCompleteness
 #print axioms GeoLean.Statistics.BernoulliReport.checked_support
 #print axioms GeoLean.Statistics.BernoulliReport.checked_interval
 #print axioms GeoLean.Scientific.Methods.RecordedReportCertificate.support
+
+#print axioms GeoLean.Scientific.Predicates.TaylorBound.sound
+#print axioms GeoLean.Scientific.Roots.CheckedTaylorWitness.original
+#print axioms GeoLean.Scientific.Roots.CheckedTaylorWitness.sound

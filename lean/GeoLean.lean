@@ -8,6 +8,7 @@ import GeoLean.Wire.Scientific.Guards.Requests
 import GeoLean.Wire.Scientific.NumericText
 import GeoLean.Wire.Scientific.Methods.MethodConstruction
 import GeoLean.Wire.Scientific.Methods.RecordedReport
+import GeoLean.Wire.Scientific.Roots.TaylorWitness
 import GeoLean.Finite
 import GeoLean.Units
 import GeoLean.Physics

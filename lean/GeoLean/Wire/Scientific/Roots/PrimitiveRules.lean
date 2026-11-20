@@ -89,21 +89,13 @@ def certifyCoreLeaf {entries Γ input} (unique : Graph.UniqueEntries entries) :
     let reflectedArgument ← reflectQuantity actualArgument
     let reflectedLower ← reflectQuantity actualLower
     if argumentValue : reflectedArgument.value = argument.value then
-      if lowerValue : reflectedLower.value = lower.value then
-        if _degreeBound : degree ≤ 128 then
-          if nonnegative : 0 ≤ argument.value then
-            if lowerBound : lower.value ≤ rationalExpLower argument.value degree then
-              some ⟨by
-                intro world ρ
-                change quantityDenote ρ actualLower ≤ Real.exp (quantityDenote ρ actualArgument)
-                rw [reflectedArgument.meaning ρ,reflectedLower.meaning ρ,argumentValue,lowerValue]
-                apply GeoLean.Analysis.taylor_exp_lower _ _ degree
-                · exact_mod_cast nonnegative
-                · have lifted : (lower.value : ℝ) ≤ (rationalExpLower argument.value degree : ℝ) := by exact_mod_cast lowerBound
-                  simpa only [rationalExpLower_cast] using lifted⟩
-            else none
-          else none
-        else none
+      if lowerValue : reflectedLower.value = lower.value then do
+        let checked ← certifyTaylorBound argument.value degree lower.value
+        some ⟨by
+          intro world ρ
+          change quantityDenote ρ actualLower ≤ Real.exp (quantityDenote ρ actualArgument)
+          rw [reflectedArgument.meaning ρ, reflectedLower.meaning ρ, argumentValue, lowerValue]
+          exact checked.sound⟩
       else none
     else none
   | .nonempty experiment parameter,.parameterNonempty actual _ =>
