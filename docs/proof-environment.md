@@ -38,6 +38,18 @@ the GeoLean proof input and compiled object, and a report. The report records
 the fresh kernel checks and the rejection of changed source and an incorrect
 execution result. This procedure covers the fixed original-source fixtures.
 
+Replay the retained typed mathematical method corpus using the pinned Lake
+project.
+
+```sh
+python3 tools/replay_scientific_methods.py --output /path/to/new/method-report.json
+```
+
+The command compares the executable Lean dispatcher with the pinned original
+packets and reference expectations, including adverse objects and hash
+requests. The standard Lean check audits the named soundness theorems.
+Per-packet proof exports and installed release qualification use separate checks.
+
 `tools/bootstrap_dependencies.py` can populate a new dependency project from the checksum-pinned source archives in [the dependency lock](../provenance/lean-archive-sources.json). Its `--help` lists offline archive seeds and optional precompiled caches.
 
 A replay establishes the formal proposition checked by Lean with the stated hypotheses and imported foundations. An empirical application still requires evidence for its premises.
