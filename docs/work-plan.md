@@ -29,8 +29,9 @@ python3 tools/work_plan.py check
 python3 tools/work_plan.py check --scicert-root ../scicert
 ```
 
-The paired check compares the handoff manifests and checks the combined
-dependency graph, including every GeoLean producer and SciCert intake task.
+The paired check reads the register in `../scicert`, compares the handoff
+manifests and checks the combined dependency graph. It verifies that each
+SciCert intake task explicitly depends on the expected GeoLean producer.
 
 The register contains 154 formal outputs with 1,386 ordered tasks. Each row
 assigns one operation, owner, prerequisites, instructions and exit evidence.
@@ -61,6 +62,11 @@ identities, approved compiler and import environment, named axiom results,
 fixture command and actual outcome. SciCert's installed candidate supplies
 the actual request and checks the consumed proof and scientific scope
 against its own inputs.
+
+For example, `GL-W39-LANG03-AUDIT` precedes
+`GL-W39-LANG03-HANDOFF`. The SciCert intake
+`GEOLEAN-IN-W39-LANG03` requires that handoff and SciCert's
+`IMPLEMENTATION-READY` before it can validate the installed request.
 
 Proof design and reference fixtures can use the pinned contracts before
 field inputs and installed candidates arrive. When a formal result requires

@@ -182,26 +182,42 @@ def validate_pair(tasks, scicert_root):
     if not listing or listing[0] != "TASK\tPHASE\tOWNER\tMINUTES\tDEPENDS ON":
         raise ValueError("Unrecognized SciCert task register")
 
+    artifacts = json.loads(manifest)["artifacts"]
+    expected_producers = {
+        "GEOLEAN-IN-" + artifact["id"].removeprefix(HANDOFF_PREFIX): artifact["id"] + "-HANDOFF"
+        for artifact in artifacts
+    }
     dependencies = {name: task.depends for name, task in tasks.items()}
+    seen_intakes = set()
     for row in listing[1:]:
-        name, _, _, _, prerequisites = row.split("\t")
+        name, _, _, minutes, prerequisites = row.split("\t")
         if name in dependencies or name.startswith(HANDOFF_PREFIX):
             raise ValueError(f"SciCert task conflicts with GeoLean ownership: {name}")
-        dependencies[name] = () if prerequisites == "—" else tuple(prerequisites.split(", "))
+        if not 0 < int(minutes) < 30:
+            raise ValueError(f"Invalid SciCert task time estimate: {name}")
+        required = () if prerequisites == "—" else tuple(prerequisites.split(", "))
+        external = tuple(edge for edge in required if edge.startswith(HANDOFF_PREFIX))
+        producer = expected_producers.get(name)
+        if external != ((producer,) if producer else ()):
+            raise ValueError(f"Incorrect GeoLean prerequisite for SciCert task {name}")
+        if producer:
+            seen_intakes.add(name)
+        dependencies[name] = required
 
-    artifacts = json.loads(manifest)["artifacts"]
+    missing_intakes = expected_producers.keys() - seen_intakes
+    if missing_intakes:
+        raise ValueError(f"Missing SciCert intake tasks: {sorted(missing_intakes)}")
     for artifact in artifacts:
-        producer = artifact["id"] + "-HANDOFF"
-        consumer = "GEOLEAN-IN-" + artifact["id"].removeprefix(HANDOFF_PREFIX)
-        if producer not in tasks or consumer not in dependencies:
-            raise ValueError(f"Missing producer or consumer for {artifact['id']}")
-        dependencies[consumer] = (*dependencies[consumer], producer)
+        intake = "GEOLEAN-IN-" + artifact["id"].removeprefix(HANDOFF_PREFIX)
+        for consumer in artifact["scicert_task_inputs"]:
+            if intake not in dependencies.get(consumer, ()):
+                raise ValueError(f"SciCert task {consumer} lacks its prerequisite {intake}")
 
     missing = {edge for prerequisites in dependencies.values() for edge in prerequisites} - dependencies.keys()
     if missing:
         raise ValueError(f"Unknown prerequisites in combined plan: {sorted(missing)}")
     tuple(TopologicalSorter(dependencies).static_order())
-    print(f"Checked {len(dependencies) - len(tasks)} SciCert tasks and {len(artifacts)} cross-repository handoffs.")
+    print(f"Checked {len(dependencies) - len(tasks)} SciCert tasks and {len(expected_producers)} cross-repository handoffs.")
 
 
 def main():
