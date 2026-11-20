@@ -12,35 +12,27 @@ the SciCert consumer and domain owner.
 
 ## Per-branch procedure
 
-1. DATA supplies exact source identity, rights, supported target and
-   regime, units, measurement/time/space support, independent partitions
-   and error/risk limits. For each claimed output enumerate the Lean
-   propositions, empirical premises, coupled inputs and open assumptions.
-2. PRODUCER runs the actual model on a changed input. Preserve raw input,
-   model/solver/build identities, requests and outputs. Check the witness
-   against source, equations, support and all declared error channels.
-   Use conservation, refinement, analytic or independent producer references
-   where they apply. Keep those reference roles visible when combining them
-   with field observations.
-3. DELIVERY binds each formal node and composition edge to the same
-   installed candidate as the observation and statistical path. Replay a
-   fresh permitted input, a scientifically wrong valid-format result, a
-   stale-dependency change and independent reference. Record limits and
-   repeat on the approved independent host.
-4. PP10 verifies the required check and regime matrix under W52-PIL02,
-   W53-PIL02, W54-PIL01, W55-PIL01/02 and W55-LANG01. Use the
-   [dispatch](../../provenance/scicert-plan/release/parallel-work-packages.json)
-   for case task IDs, working paths and handoff consumers, and the
-   [acceptance index](acceptance-index.md) for the other PIL checks and
-   required scenarios. An initially ready case can be delivered on its
-   own scope while portfolio coverage remains open.
+1. Open the relevant `GL-PILOT-<CASE>-Rnn-SCOPE` task. Take the adopted
+   model, witness interface, target, regime and assumptions as inputs from
+   the SciCert case owner. Use a pinned formal fixture while a required
+   case input is pending.
+2. Implement the selected Lean obligation and prepare positive and adverse
+   proof fixtures. Use the regime details below to keep the proposition,
+   support, error terms and residual premises exact.
+3. Audit the exact statement, source/environment and scope. Publish the
+   formal handoff to the corresponding SciCert regime consumer. SciCert
+   owns the actual field input, producer runs, scientific comparison,
+   measurement and installed verdict.
+4. For links, receive both exact endpoint contracts as inputs. Prove the
+   applicable transfer, conservation, error and dependence conditions.
+   Publish the result to the receiving SciCert link-binding task.
 
 ## ONESTRATA
 
 **Chronology, fossil observations and historical inference.** Use PP01/02,
 PP05/06/07 and the OneStrata DATA/PRODUCER/DELIVERY tasks. Consume independent
 dated controls, source/model outputs and observation support with exact
-service and calibration identities. PP10 delivers the valid fresh scope.
+service and calibration identities. SciCert PP10 owns fresh scientific delivery.
 
 - `dated_sections_and_collection_holdouts`. Reconstruct age/depth constraints,
   uncertainty and declared holdout support from original sections and dates.
@@ -52,7 +44,7 @@ service and calibration identities. PP10 delivers the valid fresh scope.
   into physical, sedimentary and climate histories. Retain multiple
   feasible worlds when the observations leave them unresolved.
 
-Exercise changed date/epoch, taxon, chronology window, service revision and
+In formal fixtures, exercise changed date/epoch, taxon, chronology window, service revision and
 history transfer. Check that reconstructed chronology supplies no independent
 date premise about itself. Use the independently dated section and the
 contract's independent reference for the accepted scope.
@@ -72,9 +64,8 @@ risk, prediction and observation interpretations for the actual event.
 - `extreme_and_no_flood_events`. Prove the scoped class/threshold uncertainty
   with declared failure and joint dependence, including the no-event case.
 
-Exercise swapped boundaries or changed timing, loss of mass, omitted
-exchange and wrong threshold outputs. Compare independent hydraulic
-references and held-out extent, depth/level or discharge observations.
+In formal fixtures, exercise swapped boundaries or changed timing, loss of mass, omitted
+exchange and wrong threshold outputs. Treat independent hydraulic references and held-out extent, depth/level or discharge observations as SciCert inputs.
 
 ## CARBON
 
@@ -91,7 +82,7 @@ joint budget and observation-conditioned inference.
 - `geological_weathering_burial_and_climate_feedback`. Verify scale transfer,
   stock/flow closure and conditioned history/feedback across declared horizons.
 
-Exercise unit/basis or sign changes, inconsistent pool boundaries,
+In formal fixtures, exercise unit/basis or sign changes, inconsistent pool boundaries,
 unrepresented sources/sinks and doubled budget terms. Compare independent
 conservation/flux calculations and the adopted independent field evidence.
 
@@ -130,7 +121,7 @@ thresholds, prediction, and environmental observations.
 - `reactive_waste_tailings_and_environmental_response`. Check reactive
   source and transport, coupled waste/tailings flows and response bounds.
 
-Exercise incompatible sample support, stage ordering, removed support or
+In formal fixtures, exercise incompatible sample support, stage ordering, removed support or
 drainage and omitted environmental response. Compare the retained
 independent mechanics/flow calculation and scoped field observations.
 
@@ -213,12 +204,12 @@ inputs used by the extraction branch.
 
 ## Cross-pilot links
 
-PP01 supplies shared units, epoch, geometry and support. PP03/04 verify
-transfers, conservation, coupled state and error. PP05/06 preserve shared
-uncertainty, PP07 preserves observation and transport premises, and PP02
-checks composition under one installed graph. For each link, bind both
-ends of the actual data and model exchange, then verify that the downstream
-claim changes appropriately when the upstream branch is perturbed.
+PP01 proves shared units, epoch, geometry and support. PP03/04 verify
+transfer, conservation and coupled error. PP05/06 preserve shared
+uncertainty and PP07 proves the stated observation and transport
+implications. Use pinned formal fixtures for both endpoint terms and
+verify the scoped downstream statement against a changed source term.
+Supply the audited edge to SciCert for its actual coupled case replay.
 
 | Contract link | Formal implementation and control |
 | --- | --- |

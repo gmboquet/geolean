@@ -19,7 +19,7 @@ The cache command fetches precompiled Mathlib dependencies and the upstream Proo
 - [Lean library](lean/GeoLean.lean) and [examples](lean/GeoLeanExamples.lean)
 - [Proof fixtures](tests/lean) and [additional theorem examples](tests/fixtures)
 - [Proof environment and replay](docs/proof-environment.md)
-- [Work plan for SciCert](docs/work-plan.md)
+- [GeoLean work plan](docs/work-plan.md)
 - [Source provenance](archive/README.md)
 
 `import GeoLean` loads the standalone core. The `lean/GeoLean/` tree also includes the upstream research modules. Import those individually as needed. [The research import list](lean/GeoLean/Research.lean) preserves the full upstream selection, which contains work-in-progress proofs with known elaboration errors.
