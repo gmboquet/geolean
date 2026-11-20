@@ -1,0 +1,91 @@
+import GeoLeanExamples
+import GeoLeanExamples.Bernoulli
+import GeoLean.Semantics
+import GeoLean.General.ScientificTypes
+import GeoLean.General.SourceCorrespondence
+
+#print axioms GeoLean.badCount_mono
+#print axioms GeoLean.badCount_conj
+#print axioms GeoLean.Derivation.sound
+#print axioms GeoLean.Trajectory.invariant
+#print axioms GeoLean.Within.compose
+#print axioms GeoLean.combine_error_certificates
+#print axioms GeoLean.Bridge.transfer
+#print axioms GeoLeanExamples.Statistical.fourFlips_valid
+#print axioms GeoLeanExamples.Statistical.no_zero_risk_certificate
+#print axioms GeoLeanExamples.Physical.mass_preserved
+#print axioms GeoLeanExamples.Physical.any_trajectory_preserves_mass
+
+#print axioms GeoLean.Analysis.residual_error
+#print axioms GeoLean.Analysis.discrepancy_transport
+#print axioms GeoLean.Analysis.mean_enclosure
+#print axioms GeoLean.Analysis.taylor_exp_lower
+#print axioms GeoLean.Analysis.absolute_tail
+#print axioms GeoLean.Analysis.independent_sum_absolute_tail
+#print axioms GeoLean.Analysis.numerical_statistical_composition
+#print axioms GeoLean.Analysis.false_acceptance_bound
+#print axioms GeoLean.Analysis.bounded_mean_tail
+#print axioms GeoLean.Analysis.exponential_tail_from_lower
+#print axioms GeoLean.Analysis.certified_enclosed_mean
+
+#print axioms GeoLean.MatrixBounds.diagonal_dominance_coercive
+
+#print axioms GeoLean.MatrixBounds.squared_stability
+
+#print axioms GeoLean.MatrixBounds.residual_error_squared
+
+#print axioms GeoLean.MatrixBounds.coordinate_error
+
+#print axioms GeoLean.MatrixBounds.unique_solution
+
+#print axioms GeoLean.Bernoulli.marginal_true
+#print axioms GeoLean.Bernoulli.output_expectation
+#print axioms GeoLean.Bernoulli.sample_independent
+#print axioms GeoLean.Bernoulli.sample_expectation
+#print axioms GeoLean.Bernoulli.enclosed_mean
+#print axioms GeoLean.ModelMean.solution_coordinate
+#print axioms GeoLean.ModelMean.bit_coordinate
+#print axioms GeoLean.Procedure.bit_enclosure
+#print axioms GeoLean.Procedure.trace_enclosure
+#print axioms GeoLean.Procedure.mean_coverage
+#print axioms GeoLean.Procedure.simultaneous_of_uniform
+#print axioms GeoLean.EventBounds.finite_union
+#print axioms GeoLean.EventBounds.success_inclusion
+#print axioms GeoLean.PhysicalDecision.transport
+
+#print axioms GeoLean.RecordedRun.trace
+#print axioms GeoLean.RecordedRun.lower_observed
+#print axioms GeoLean.RecordedRun.upper_observed
+#print axioms GeoLean.RecordedRun.sum_reindex
+#print axioms GeoLean.RecordedRun.report_interval
+
+#print axioms GeoLean.Semantics.membership_encode
+#print axioms GeoLean.Semantics.assume
+#print axioms GeoLean.Semantics.cut
+
+#print axioms GeoLean.Composition.residual_error
+#print axioms GeoLean.Composition.coordinate_of_norm
+#print axioms GeoLean.Composition.unique_solution
+
+#print axioms GeoLean.General.uniqueValue_spec
+#print axioms GeoLean.General.uniqueValue_eq
+#print axioms GeoLean.General.numerical_fields_cannot_change_target
+#print axioms GeoLean.General.admitted_world_is_nonempty
+#print axioms GeoLean.General.every_constructor_is_registered
+#print axioms GeoLean.General.requested_claim_is_denoted
+#print axioms GeoLean.General.report_denotation
+#print axioms GeoLean.General.migration_preserves_authority
+#print axioms GeoLean.General.migration_preserves_assumptions
+#print axioms GeoLean.General.coordinate_enclosure
+#print axioms GeoLean.General.unique_original_solution
+#print axioms GeoLean.General.unresolved_channel_prevents_total_resolution
+#print axioms GeoLean.FEM.solution_satisfies_weak_problem
+#print axioms GeoLean.FEM.total_error_bound
+#print axioms GeoLean.FEM.qoi_error_bound
+#print axioms GeoLean.Dynamics.interface_error_not_dropped
+#print axioms GeoLean.Statistics.coverage_of_admitted
+#print axioms GeoLean.Statistics.rare_event_support_required
+#print axioms GeoLean.UQ.global_dual_upper
+#print axioms GeoLean.UQ.duality_gap_exact
+#print axioms GeoLean.General.empirical_cut_cannot_create_mathematical_authority
+#print axioms GeoLean.General.causal_point_is_identified
