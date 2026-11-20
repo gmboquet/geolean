@@ -1,0 +1,80 @@
+import GeoLean.General.IEEEResidual
+
+/-! Exact finite IEEE array values and directed enclosures. The magnitude
+decoder and rounding computation are shared with the residual profile. -/
+namespace GeoLean.Wire.IEEE
+
+open GeoLean.General.IEEEResidual
+
+structure FiniteValue where
+  negative : Bool
+  magnitude : ℚ
+  deriving DecidableEq, Repr
+
+def FiniteValue.rational (value : FiniteValue) : ℚ :=
+  if value.negative then -value.magnitude else value.magnitude
+
+/-- Preserve the sign bit even when the rational value is zero. Both signed
+nonfinite encodings and integers outside the format width are rejected. -/
+def decode (format : Format) (bits : Nat) : Option FiniteValue :=
+  if bits < format.signBit + format.signBit then
+    let negative := decide (format.signBit ≤ bits)
+    let magnitudeBits := if negative then bits - format.signBit else bits
+    (decodeFinite format magnitudeBits).map (FiniteValue.mk negative)
+  else none
+
+theorem decode_sign {format : Format} {bits : Nat} {value : FiniteValue}
+    (accepted : decode format bits = some value) :
+    value.negative = decide (format.signBit ≤ bits) := by
+  unfold decode at accepted
+  split at accepted
+  · obtain ⟨magnitude, _, rfl⟩ := Option.map_eq_some_iff.mp accepted
+    rfl
+  · contradiction
+
+theorem decode_in_width {format : Format} {bits : Nat} {value : FiniteValue}
+    (accepted : decode format bits = some value) : bits < format.signBit + format.signBit := by
+  unfold decode at accepted
+  split at accepted
+  · assumption
+  · contradiction
+
+/-- Reflection reverses the direction of rounding. Retain the sign when
+rounding a strictly negative rational to zero. -/
+def directedBits (format : Format) (up : Bool) (value : ℚ) : Option Nat :=
+  if value < 0 then (round (-value) (!up) format).map (format.signBit + ·)
+  else round value up format
+
+structure CheckedEnclosure (value : ℚ) (bounds : Enclosure) where
+  lower : FiniteValue
+  upper : FiniteValue
+  lowerDecoded : decode bounds.format bounds.lower = some lower
+  upperDecoded : decode bounds.format bounds.upper = some upper
+  lowerRounded : directedBits bounds.format false value = some bounds.lower
+  upperRounded : directedBits bounds.format true value = some bounds.upper
+  containment : lower.rational ≤ value ∧ value ≤ upper.rational
+
+/-- Check both exact directed bit patterns and rational containment. -/
+def checkEnclosure (value : ℚ) (bounds : Enclosure) : Option (CheckedEnclosure value bounds) :=
+  match lowerDecoded : decode bounds.format bounds.lower with
+  | none => none
+  | some lower =>
+    match upperDecoded : decode bounds.format bounds.upper with
+    | none => none
+    | some upper =>
+      if valid : directedBits bounds.format false value = some bounds.lower ∧
+          directedBits bounds.format true value = some bounds.upper ∧
+          lower.rational ≤ value ∧ value ≤ upper.rational then
+        some ⟨lower, upper, lowerDecoded, upperDecoded, valid.1, valid.2.1, valid.2.2⟩
+      else none
+
+theorem checkEnclosure_sound {value : ℚ} {bounds : Enclosure}
+    (accepted : (checkEnclosure value bounds).isSome) :
+    ∃ lower upper,
+      decode bounds.format bounds.lower = some lower ∧
+      decode bounds.format bounds.upper = some upper ∧
+      lower.rational ≤ value ∧ value ≤ upper.rational := by
+  let checked := (checkEnclosure value bounds).get accepted
+  exact ⟨checked.lower, checked.upper, checked.lowerDecoded, checked.upperDecoded, checked.containment⟩
+
+end GeoLean.Wire.IEEE
