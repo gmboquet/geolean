@@ -26,7 +26,11 @@ python3 tools/work_plan.py show GL-W39-LANG03-CHANGE-01
 python3 tools/work_plan.py show GL-E2E-INVERSE-UQ-REPLAY-POSITIVE
 python3 tools/work_plan.py list GL-PILOT-FLOODING-R03
 python3 tools/work_plan.py check
+python3 tools/work_plan.py check --scicert-root ../scicert
 ```
+
+The paired check compares the handoff manifests and checks the combined
+dependency graph, including every GeoLean producer and SciCert intake task.
 
 The register contains 154 formal outputs with 1,386 ordered tasks. Each row
 assigns one operation, owner, prerequisites, instructions and exit evidence.
