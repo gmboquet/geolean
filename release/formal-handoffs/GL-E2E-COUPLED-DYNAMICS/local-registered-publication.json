@@ -103,6 +103,7 @@
   "output_tolerance": "1/10",
   "readout_rows": 4,
   "scope": "Development fixture assembled by GeoLean from the frozen registration, affine source and retained producer trajectory",
+  "source_revision": "2756947b7a203d4cd4e14d66847e0dfb1ce4b150",
   "source_sha256": "sha256:6a5a2d79a189b8ed4c7aeafee413814dd9f219df064798ff6d612295332fc158",
   "theorem": "RegisteredCouplingInput.certified",
   "useful": true

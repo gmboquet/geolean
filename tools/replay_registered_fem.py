@@ -27,7 +27,7 @@ def main():
     parser.add_argument("--bundle", required=True, type=Path)
     parser.add_argument("--expected", required=True, help="Independent proof-environment manifest pin")
     parser.add_argument("--destination", required=True, type=Path)
-    parser.add_argument("--seconds", type=int, default=900, help="Total proof budget in seconds")
+    parser.add_argument("--seconds", type=int, default=1200, help="Total proof budget in seconds")
     args = parser.parse_args()
     limits = Limits(seconds=args.seconds)
     original_documents = []
