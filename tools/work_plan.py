@@ -8,6 +8,8 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "provenance/scicert-formal-task-handoffs.json"
@@ -168,6 +170,40 @@ def validate(tasks):
     tuple(TopologicalSorter({name: task.depends for name, task in tasks.items()}).static_order())
 
 
+def validate_pair(tasks, scicert_root):
+    manifest = MANIFEST.read_bytes()
+    if manifest != (scicert_root / "contracts/formal-task-handoffs.json").read_bytes():
+        raise ValueError("GeoLean and SciCert handoff manifests differ")
+
+    listing = subprocess.check_output(
+        [sys.executable, str(scicert_root / "tools/work_plan.py"), "list"],
+        cwd=scicert_root, text=True,
+    ).splitlines()
+    if not listing or listing[0] != "TASK\tPHASE\tOWNER\tMINUTES\tDEPENDS ON":
+        raise ValueError("Unrecognized SciCert task register")
+
+    dependencies = {name: task.depends for name, task in tasks.items()}
+    for row in listing[1:]:
+        name, _, _, _, prerequisites = row.split("\t")
+        if name in dependencies or name.startswith(HANDOFF_PREFIX):
+            raise ValueError(f"SciCert task conflicts with GeoLean ownership: {name}")
+        dependencies[name] = () if prerequisites == "—" else tuple(prerequisites.split(", "))
+
+    artifacts = json.loads(manifest)["artifacts"]
+    for artifact in artifacts:
+        producer = artifact["id"] + "-HANDOFF"
+        consumer = "GEOLEAN-IN-" + artifact["id"].removeprefix(HANDOFF_PREFIX)
+        if producer not in tasks or consumer not in dependencies:
+            raise ValueError(f"Missing producer or consumer for {artifact['id']}")
+        dependencies[consumer] = (*dependencies[consumer], producer)
+
+    missing = {edge for prerequisites in dependencies.values() for edge in prerequisites} - dependencies.keys()
+    if missing:
+        raise ValueError(f"Unknown prerequisites in combined plan: {sorted(missing)}")
+    tuple(TopologicalSorter(dependencies).static_order())
+    print(f"Checked {len(dependencies) - len(tasks)} SciCert tasks and {len(artifacts)} cross-repository handoffs.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -175,11 +211,14 @@ def main():
     listing.add_argument("prefix", nargs="?", default="")
     show = commands.add_parser("show", help="Show the operation and its exit evidence")
     show.add_argument("identifier")
-    commands.add_parser("check", help="Check ownership, formal prerequisites and handoff identities")
+    check = commands.add_parser("check", help="Check ownership, formal prerequisites and handoff identities")
+    check.add_argument("--scicert-root", type=Path, help="Also check the combined graph with this SciCert checkout")
     args = parser.parse_args()
     tasks = build_register()
     if args.command == "check":
         validate(tasks)
+        if args.scicert_root is not None:
+            validate_pair(tasks, args.scicert_root.resolve())
         print(f"Checked {len(tasks)} GeoLean tasks and the formal handoff graph.")
         print(f"Handoff manifest sha256:{hashlib.sha256(MANIFEST.read_bytes()).hexdigest()}")
     elif args.command == "list":
