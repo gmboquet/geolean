@@ -145,11 +145,16 @@ formal consumers and preserve original theorem statements and provenance.
   kernel replay checked 32 archived macrosteps, 33 trajectory points and
   four readout rows under the legacy declared forcing. Lean proves the
   maximum radius lies in `(1/10, 6]` and the replay refuses the usefulness
-  claim. The matching registered numerical and trajectory records remain
-  open.
+  claim. A second kernel replay checks the frozen registration and affine
+  source with a GeoLean-assembled numerical report and the full 32-stage
+  publication. It proves the registered enclosure and confirms the
+  usefulness decision at tolerance `1/10`. The SciCert candidate request
+  and independent host approval remain open.
   [Composition theorem](../lean/GeoLean/Dynamics/RegisteredFEMReplay.lean)
+  · [Published bound checker](../lean/GeoLean/Dynamics/RegisteredFEMPublication.lean)
   · [Registration fixtures](../tests/lean/accept/RegisteredFEMInputs.lean)
   · [Archived history replay](../release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/local-retained-history.json)
+  · [Registered development replay](../release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/local-registered-publication.json)
 - `GL-E2E-CHRONOLOGY` and `GL-E2E-FOSSIL-LIKELIHOOD` replay the archived
   protocol, temporal context and original observation CSVs. Lean checks the
   calendar conversions and shared-age covariance for three date groups,

@@ -105,3 +105,27 @@ The driver applies a 180-second timeout and a 24,576 MiB Lean allocation
 limit per compilation. Both limits are configurable for the development
 replay. The [archived input record](../tests/fixtures/e2e_trajectory/README.md)
 identifies the source and scope of the declared forcing law.
+
+## Registered FEM and trajectory publication
+
+Use the registered replay for an exact numerical report, separate FEM
+request, forcing registration, affine source, forced history and published
+trajectory. The host recomputes the custody digests. Lean checks the
+continuum FEM quantity, every published stage and readout, and the declared
+usefulness outcome. The upper and lower arguments are the exact requested
+continuum bounds. A matching `OPEN` publication retains its conditional
+enclosure and returns `useful: false`.
+
+```sh
+python3 tools/replay_registered_fem.py --bundle "$BUNDLE" \
+  --expected "$APPROVED_SHA256" --numerical "$NUMERICAL" --request "$REQUEST" \
+  --registration "$REGISTRATION" --affine-source "$AFFINE" --history "$HISTORY" \
+  --publication "$PUBLICATION" --coordinate-radius "$COORDINATE_RADIUS" \
+  --discrete-output "$DISCRETE_OUTPUT" --lower "$LOWER" --upper "$UPPER" \
+  --destination /path/to/new/registered-replay
+```
+
+The [development inputs](../tests/fixtures/e2e_registered_fem/README.md)
+use the frozen registration with a GeoLean-assembled numerical report and
+trajectory publication. They use coordinate radius `1/6`, discrete output
+`1/12`, lower bound `-47/24`, and upper bound `49/24`.
