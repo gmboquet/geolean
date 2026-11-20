@@ -1,0 +1,92 @@
+import GeoLean.Statistics.E2ERegisteredPosterior
+import RegisteredFixturePositive
+import ControlledAffineModes
+
+namespace RegisteredFittedPosterior
+
+open GeoLean.FEM
+open GeoLean.FEM.MixedSquareProblem (problem source weak_solution_exists)
+open GeoLean.Dynamics.ForcedMultirateHistory (RealPoint)
+open GeoLean.Dynamics.FEMForcingTransfer (FollowsConstant)
+open GeoLean.Statistics.E2ETrajectoryReadout
+open GeoLean.Statistics.E2EJointFittedModes
+open GeoLean.Statistics.E2ERegisteredPosterior
+open GeoLean.UQ.CalibratedPosteriorBounds
+open MeasureTheory
+
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 400000000
+
+private theorem replayPresent : RegisteredCouplingInput.checked.isSome := by
+  obtain ⟨r, checked, _⟩ := Option.map_eq_some_iff.mp RegisteredCouplingInput.publicationAccepted
+  simp [checked]
+
+def trajectory := RegisteredCouplingInput.checked.get replayPresent
+
+private def readingsDigest := "@READOUT_SHA256@"
+
+theorem registeredAttachments :
+    GeoLean.Statistics.E2EObservationReplay.checkAffineSources ControlledObservationInput.protocolValue
+      RegisteredCouplingInput.affineDigest readingsDigest RegisteredCouplingInput.affineSourceBytes ControlledObservationInput.affineCSV = some () :=
+  by decide +kernel
+
+theorem changedReadoutsRefused :
+    GeoLean.Statistics.E2EObservationReplay.checkAffineSources ControlledObservationInput.protocolValue
+      RegisteredCouplingInput.affineDigest RegisteredCouplingInput.affineDigest RegisteredCouplingInput.affineSourceBytes ControlledObservationInput.affineCSV = none :=
+  by decide +kernel
+
+def certifiedBands := readoutBand trajectory ControlledObservationInput.line
+def evidenceBand :=
+  normalizerBand ControlledObservationInput.requested ControlledObservationInput.terms ControlledObservationInput.modes priorWeight certifiedBands
+
+theorem modeArithmetic :
+    (∀ i : Fin ControlledObservationInput.modes.length, checkedMode trajectory ControlledObservationInput.line (ControlledObservationInput.modes.get i)) ∧
+    0 < evidenceBand.1 := by decide +kernel
+
+noncomputable def likelihood (solution : ℝ → RealPoint) (_ : Component) : ℝ → ℝ :=
+  readoutDensity trajectory.input.history.maps.1 ControlledObservationInput.line solution
+
+noncomputable def evidenceMass (solution : ℝ → RealPoint) : ℝ :=
+  normalizer ControlledObservationInput.terms ControlledObservationInput.modes priorWeight (likelihood solution)
+
+theorem fittedPosterior {functional} (selected : MixedSquareInput.packet.qoi = some functional)
+    (solution : ℝ → RealPoint)
+    (initial : dist trajectory.input.history.initial.value.real (solution (trajectory.input.history.initial.time : ℝ)) ≤
+      (trajectory.input.history.initial.numerical : ℝ))
+    (laws : ∀ entry ∈ trajectory.input.history.stages, FollowsConstant trajectory.input.history.model
+      trajectory.registration.slowForcing entry.1 solution
+      (trajectory.registration.transferReal (MixedSquareQoI.output functional
+        ((problem (source MixedSquareInput.packet)).value (weak_solution_exists (source MixedSquareInput.packet)))))) :
+    GeoLean.Dynamics.RegisteredFEMPublication.FromOriginal MixedSquareInput.bits 16384 RegisteredCouplingInput.registrationDigest
+      RegisteredCouplingInput.affineDigest MixedSquareInput.originalReportBytes MixedSquareInput.originalRequestBytes RegisteredCouplingInput.registrationBytes
+      RegisteredCouplingInput.affineSourceBytes RegisteredCouplingInput.historyBytes RegisteredCouplingInput.publicationBytes MixedSquareInput.expected true ∧
+    GeoLean.Statistics.E2EObservationReplay.FromOriginal ControlledObservationInput.pins ControlledObservationInput.protocolBytes
+      ControlledObservationInput.contextBytes ControlledObservationInput.chronology ControlledObservationInput.fossils ControlledObservationInput.requested ∧
+    0 < evidenceMass solution ∧ MassBound evidenceBand (evidenceMass solution) ∧
+    (∀ h, Contains (historyProbabilityBand ControlledObservationInput.requested ControlledObservationInput.terms ControlledObservationInput.modes
+        priorWeight certifiedBands h)
+      (weightedMass ((components ControlledObservationInput.terms ControlledObservationInput.modes).filter (fun c => c.1 == h))
+        (fun c => priorWeight c.1) (componentMass ControlledObservationInput.terms (likelihood solution)) / evidenceMass solution)) ∧
+    (∀ c ∈ components ControlledObservationInput.terms ControlledObservationInput.modes,
+      Contains (componentProbabilityBand ControlledObservationInput.requested ControlledObservationInput.terms ControlledObservationInput.modes
+          priorWeight certifiedBands c)
+        ((priorWeight c.1 : ℝ) * componentMass ControlledObservationInput.terms (likelihood solution) c / evidenceMass solution)) := by
+  have modes m (member : m ∈ ControlledObservationInput.modes) : checkedMode trajectory ControlledObservationInput.line m := by
+    obtain ⟨i, rfl⟩ := List.mem_iff_get.mp member
+    exact modeArithmetic.1 i
+  have trajectoryChecked := GeoLean.Dynamics.RegisteredFEMPublication.replay_sound
+    (Option.eq_some_of_isSome replayPresent)
+  have result := original_fitted_posterior ControlledObservationInput.protocolValid ControlledObservationInput.contextValid
+    ControlledObservationInput.checked ControlledObservationInput.fitChecks RegisteredCouplingInput.affineSourceValid registeredAttachments
+    (Option.eq_some_of_isSome ControlledObservationInput.declaredPresent) MixedSquareInput.checked trajectoryChecked selected modes
+    modeArithmetic.2 solution initial laws
+  obtain ⟨observation, _, _, _, positive, enclosed, histories, components⟩ := result
+  exact ⟨RegisteredCouplingInput.certified, observation, positive, enclosed, histories, fun c member => (components c member).2⟩
+
+#print axioms registeredAttachments
+#print axioms changedReadoutsRefused
+#print axioms modeArithmetic
+#print axioms fittedPosterior
+
+end RegisteredFittedPosterior

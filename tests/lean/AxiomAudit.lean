@@ -5,7 +5,9 @@ import GeoLean.General.ScientificTypes
 import GeoLean.General.SourceCorrespondence
 import GeoLean.Wire.CanonicalCompleteness
 import GeoLean.Statistics.E2ETrajectoryReadout
+import GeoLean.Statistics.E2ERegisteredPosterior
 import GeoLean.Dynamics.RegisteredFEMPublication
+import GeoLean.Dynamics.AffineForcedFlow
 
 #print axioms GeoLean.Wire.Grammar.decoder_sound
 #print axioms GeoLean.Wire.Grammar.decoder_complete
@@ -220,3 +222,6 @@ import GeoLean.Dynamics.RegisteredFEMPublication
 #print axioms GeoLean.Statistics.E2EJointFittedModes.affine_curve_error_sound
 #print axioms GeoLean.Statistics.E2ETrajectoryReadout.mode_readout_sound
 #print axioms GeoLean.Statistics.E2ETrajectoryReadout.registered_mode_readout_sound
+#print axioms GeoLean.Statistics.E2ETrajectoryReadout.published_mode_readout_sound
+#print axioms GeoLean.Statistics.E2ERegisteredPosterior.original_fitted_posterior
+#print axioms GeoLean.Dynamics.AffineForcedFlow.exists_history_solution

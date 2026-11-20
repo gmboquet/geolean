@@ -129,3 +129,25 @@ The [development inputs](../tests/fixtures/e2e_registered_fem/README.md)
 use the frozen registration with a GeoLean-assembled numerical report and
 trajectory publication. They use coordinate radius `1/6`, discrete output
 `1/12`, lower bound `-47/24`, and upper bound `49/24`.
+
+## Registered affine posterior
+
+From a GeoLean checkout with the pinned Lake dependencies, replay the
+affine controlled-study fixture with the original observation corpus and
+the registered FEM development inputs.
+
+```sh
+python3 tools/replay_e2e_registered_posterior.py --lake "$LAKE" \
+  --destination /path/to/new/registered-posterior-replay
+```
+
+The command checks the original model and readout attachments against the
+same frozen protocol used for the fitted count factors. It proves each
+continuous age mode lies within the published trace and has a nonnegative
+likelihood after accounting for the trajectory error. The proof encloses
+the positive common normalizer and each history and mode probability.
+A matrix exponential supplies a real solution of the registered
+differential equations at the recorded initial state. The development
+report records the originals, compiled proof modules and named axioms.
+SciCert candidate binding and independent host approval have their own
+handoff tasks.

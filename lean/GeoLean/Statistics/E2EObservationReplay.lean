@@ -19,14 +19,14 @@ private def objectFields : Value → Option (List (String × Value))
   | _ => none
 
 private def checkAttachment (container : Value) (listName name digest : String)
-    (length : Nat) : Option Unit := do
+    (length : Nat) (mediaType : String := "text/csv") : Option Unit := do
   let fields ← objectFields container
   let .array items ← field? fields listName | none
   let parsed ← items.mapM objectFields
   let [item] := parsed.filter (fun item => ((field? item "id").bind (literal? name)).isSome) | none
   literal? digest (← field? item "sha256")
   literal? "controlled" (← field? item "origin")
-  literal? "text/csv" (← field? item "media_type")
+  literal? mediaType (← field? item "media_type")
   let size ← natural? length (← field? item "bytes")
   guard (size = length)
 
@@ -46,6 +46,13 @@ def checkSources (pins : SourcePins) (protocol context : Value)
   checkAttachment protocol "inputs" "fossil-counts" pins.fossils fossils.length
   checkAttachment (← field? contextFields "source") "attachments" "chronology" pins.chronology
     chronology.length
+
+/-- Associate measured original model and readout digests with the same
+frozen observational protocol. -/
+def checkAffineSources (protocol : Value) (sourceDigest readingsDigest : String)
+    (source readings : List UInt8) : Option Unit := do
+  checkAttachment protocol "inputs" "affine-source" sourceDigest source.length "application/json"
+  checkAttachment protocol "inputs" "affine-observations" readingsDigest readings.length
 
 /-- Select the conditional publication with only the frozen observation
 uncertainties. Other uncertainty models require their own proof. -/

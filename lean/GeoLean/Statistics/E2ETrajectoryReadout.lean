@@ -1,4 +1,4 @@
-import GeoLean.Dynamics.RegisteredFEMReplay
+import GeoLean.Dynamics.RegisteredFEMPublication
 import GeoLean.Statistics.E2EJointFittedModes
 
 /-! Readout error over the continuous age modes. Restrict each endpoint
@@ -116,19 +116,19 @@ private theorem segment_error (map : OutputMap) (line : Line) (mode : Mode)
       max |residual map line segment lo| |residual map line segment hi|) else 0 : ℚ) : ℝ)
   simpa only [if_pos ordered, Rat.cast_add, Rat.cast_mul, Rat.cast_abs] using scaled
 
-/-- A readout enclosure over an entire checked mode, including interior ages. -/
-theorem mode_readout_sound (h : History) (line : Line) (mode : Mode) (solution : ℝ → RealPoint)
+/-- A pointwise error enclosure over an entire checked mode, including interior ages. -/
+theorem mode_readout_error (h : History) (line : Line) (mode : Mode) (solution : ℝ → RealPoint)
     {forcing : ℝ → ℝ} {trace : List TraceStep} {last : TraceStep}
     (run : h.chain = some trace) (terminal : trace.getLast? = some last)
     (zeroForcing : h.initial.forcing = 0)
     (starts : h.initial.time ≤ mode.lower) (ends : mode.upper ≤ last.next.time)
     (ordered : mode.lower ≤ mode.upper)
     (initial : dist h.initial.value.real (solution (h.initial.time : ℝ)) ≤ (h.initial.numerical : ℝ))
-    (laws : ∀ entry ∈ h.stages, FollowsStage h.model h.slowForcing entry.1 entry.2 solution forcing)
-    (nonnegative : ∀ t ∈ Icc (mode.lower : ℝ) (mode.upper : ℝ), 0 ≤ readoutDensity h.maps.1 line solution t) :
+    (laws : ∀ entry ∈ h.stages, FollowsStage h.model h.slowForcing entry.1 entry.2 solution forcing) :
     IntervalIntegrable (readoutDensity h.maps.1 line solution) volume (mode.lower : ℝ) (mode.upper : ℝ) ∧
-    MassBound (curveErrorBand line mode (modeRadius h.maps.1 line mode trace))
-      (∫ t in (mode.lower : ℝ)..(mode.upper : ℝ), readoutDensity h.maps.1 line solution t) := by
+    ∀ t ∈ Icc (mode.lower : ℝ) (mode.upper : ℝ),
+      |readoutDensity h.maps.1 line solution t - affineDensity line t| ≤
+        (modeRadius h.maps.1 line mode trace : ℝ) := by
   have subset : Icc (mode.lower : ℝ) (mode.upper : ℝ) ⊆
       Icc (h.initial.time : ℝ) (last.next.time : ℝ) :=
     Icc_subset_Icc (by exact_mod_cast starts) (by exact_mod_cast ends)
@@ -146,7 +146,7 @@ theorem mode_readout_sound (h : History) (line : Line) (mode : Mode) (solution :
   have entireInitial : dist h.initial.value.real (solution (h.initial.time : ℝ)) ≤
       (h.initial.totalError : ℝ) := by simpa only [State.totalError, zeroForcing, add_zero] using initial
   have enclosed := checkChain_encloses run laws entireInitial
-  refine ⟨integrable, affine_curve_error_sound line mode _ _ ordered integrable nonnegative ?_⟩
+  refine ⟨integrable, ?_⟩
   intro t time
   obtain ⟨step, earlier, segment, found, inside, beforeFinish⟩ :=
     checkChain_cover run terminal (subset time)
@@ -157,6 +157,66 @@ theorem mode_readout_sound (h : History) (line : Line) (mode : Mode) (solution :
     List.mem_flatMap.mpr ⟨step, earlier, List.mem_map.mpr ⟨segment, found, rfl⟩⟩
   exact (segment_error h.maps.1 line mode error inside time).trans (by
     exact_mod_cast (foldr_max_of_mem listed))
+
+/-- A mass enclosure when nonnegativity is supplied by the admitted model. -/
+theorem mode_readout_sound (h : History) (line : Line) (mode : Mode) (solution : ℝ → RealPoint)
+    {forcing : ℝ → ℝ} {trace : List TraceStep} {last : TraceStep}
+    (run : h.chain = some trace) (terminal : trace.getLast? = some last)
+    (zeroForcing : h.initial.forcing = 0)
+    (starts : h.initial.time ≤ mode.lower) (ends : mode.upper ≤ last.next.time)
+    (ordered : mode.lower ≤ mode.upper)
+    (initial : dist h.initial.value.real (solution (h.initial.time : ℝ)) ≤ (h.initial.numerical : ℝ))
+    (laws : ∀ entry ∈ h.stages, FollowsStage h.model h.slowForcing entry.1 entry.2 solution forcing)
+    (nonnegative : ∀ t ∈ Icc (mode.lower : ℝ) (mode.upper : ℝ), 0 ≤ readoutDensity h.maps.1 line solution t) :
+    IntervalIntegrable (readoutDensity h.maps.1 line solution) volume (mode.lower : ℝ) (mode.upper : ℝ) ∧
+    MassBound (curveErrorBand line mode (modeRadius h.maps.1 line mode trace))
+      (∫ t in (mode.lower : ℝ)..(mode.upper : ℝ), readoutDensity h.maps.1 line solution t) := by
+  obtain ⟨integrable, error⟩ := mode_readout_error h line mode solution run terminal zeroForcing starts
+    ends ordered initial laws
+  exact ⟨integrable, affine_curve_error_sound line mode _ _ ordered integrable nonnegative error⟩
+
+private theorem affineDensity_lower (line : Line) (lo hi : ℚ) {t : ℝ}
+    (time : t ∈ Icc (lo : ℝ) (hi : ℝ)) :
+    min (affineDensity line lo) (affineDensity line hi) ≤ affineDensity line t := by
+  by_cases sign : 0 ≤ (line.chronology : ℝ) * line.slope
+  · have step := mul_nonneg (sub_nonneg.mpr time.1) sign
+    apply (min_le_left _ _).trans
+    unfold affineDensity
+    linarith only [step]
+  · have step := mul_nonneg (sub_nonneg.mpr time.2) (neg_nonneg.mpr (le_of_not_ge sign))
+    apply (min_le_right _ _).trans
+    unfold affineDensity
+    linarith only [step]
+
+/-- A rational test implying that the verified readout is nonnegative on the mode. -/
+def provesNonnegative (line : Line) (mode : Mode) (radius : ℚ) : Prop :=
+  radius ≤ min (line.chronology * (line.intercept + mode.lower * line.slope))
+    (line.chronology * (line.intercept + mode.upper * line.slope))
+
+instance (line : Line) (mode : Mode) (radius : ℚ) : Decidable (provesNonnegative line mode radius) := by
+  unfold provesNonnegative
+  infer_instance
+
+theorem nonnegative_of_error (line : Line) (mode : Mode) {radius : ℚ} {density : ℝ → ℝ}
+    (bound : provesNonnegative line mode radius)
+    (error : ∀ t ∈ Icc (mode.lower : ℝ) (mode.upper : ℝ),
+      |density t - affineDensity line t| ≤ (radius : ℝ)) :
+    ∀ t ∈ Icc (mode.lower : ℝ) (mode.upper : ℝ), 0 ≤ density t := by
+  intro t inside
+  have endpoints : (radius : ℝ) ≤ min (affineDensity line mode.lower) (affineDensity line mode.upper) := by
+    unfold affineDensity
+    unfold provesNonnegative at bound
+    exact_mod_cast bound
+  linarith only [endpoints.trans (affineDensity_lower line _ _ inside), (abs_le.mp (error t inside)).1]
+
+def checkedMode (r : GeoLean.Dynamics.RegisteredFEMPublication.Replay) (line : Line) (mode : Mode) : Prop :=
+  r.input.history.initial.time ≤ mode.lower ∧ mode.upper ≤ r.result.final.time ∧
+    mode.lower ≤ mode.upper ∧ provesNonnegative line mode (modeRadius r.input.history.maps.1 line mode r.trace)
+
+instance (r : GeoLean.Dynamics.RegisteredFEMPublication.Replay) (line : Line) (mode : Mode) :
+    Decidable (checkedMode r line mode) := by
+  unfold checkedMode
+  infer_instance
 
 open GeoLean.FEM
 open MixedSquareProblem (problem source weak_solution_exists)
@@ -193,7 +253,43 @@ theorem registered_mode_readout_sound
   exact mode_readout_sound input.history line mode solution run terminal zeroForcing starts ends
     ordered initial (constant_stage_laws bounds registered.endpoints laws) nonnegative
 
+/-- Integrate across the very stages used to check the original publication.
+The real ODE and initial-state premises are explicit, and the rational
+error check supplies nonnegativity of the likelihood. -/
+theorem published_mode_readout_sound
+    {bits resultBits registrationDigest affineDigest numerical request registration affine history
+      publication packet fem r functional}
+    (femChecked : MixedSquareReplay.Checks bits numerical request packet fem)
+    (checked : GeoLean.Dynamics.RegisteredFEMPublication.Checks bits resultBits registrationDigest
+      affineDigest numerical registration affine history publication packet fem r)
+    (selected : packet.qoi = some functional) (line : Line) (mode : Mode) (solution : ℝ → RealPoint)
+    (support : checkedMode r line mode)
+    (initial : dist r.input.history.initial.value.real (solution (r.input.history.initial.time : ℝ)) ≤
+      (r.input.history.initial.numerical : ℝ))
+    (laws : ∀ entry ∈ r.input.history.stages, FollowsConstant r.input.history.model r.registration.slowForcing
+      entry.1 solution (r.registration.transferReal (MixedSquareQoI.output functional
+        ((problem (source packet)).value (weak_solution_exists (source packet)))))) :
+    IntervalIntegrable (readoutDensity r.input.history.maps.1 line solution) volume
+      (mode.lower : ℝ) (mode.upper : ℝ) ∧
+    MassBound (curveErrorBand line mode (modeRadius r.input.history.maps.1 line mode r.trace))
+      (∫ t in (mode.lower : ℝ)..(mode.upper : ℝ), readoutDensity r.input.history.maps.1 line solution t) := by
+  have bounds : MixedSquareQoI.output functional
+      ((problem (source packet)).value (weak_solution_exists (source packet))) ∈
+      Icc (fem.lower : ℝ) (fem.upper : ℝ) := by
+    simpa only [MixedSquareQoI.Enclosure, selected] using femChecked.enclosures.continuumOutput
+  obtain ⟨conditions, run, last, observations, terminal, _, report⟩ :=
+    History.trace_view (OriginalHistory.replayTrace_checked checked.trace)
+  obtain ⟨starts, ends, ordered, nonnegative⟩ := support
+  have endsAtLast : mode.upper ≤ last.next.time := by
+    rw [← report] at ends
+    exact ends
+  obtain ⟨integrable, error⟩ := mode_readout_error _ line mode solution run terminal conditions.1
+    starts endsAtLast ordered initial (constant_stage_laws bounds checked.transfer laws)
+  exact ⟨integrable, affine_curve_error_sound line mode _ _ ordered integrable
+    (nonnegative_of_error line mode nonnegative error) error⟩
+
 #print axioms mode_readout_sound
 #print axioms registered_mode_readout_sound
+#print axioms published_mode_readout_sound
 
 end GeoLean.Statistics.E2ETrajectoryReadout
