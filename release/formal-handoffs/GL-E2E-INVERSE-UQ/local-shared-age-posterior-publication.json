@@ -319,6 +319,7 @@
   },
   "scicert_candidate_binding_established": false,
   "scope": "Two registered histories across two closed continuum cells in a development fixture",
+  "source_revision": "5944f6d01f541d2c73537bfbf1d6d5789acff966",
   "verified_posterior": {
     "history_probabilities": {
       "gradual": [

@@ -1854,7 +1854,7 @@ def replayAgeOrder (bits resultBits : Nat) (baseDoc candidateDoc cellDoc : Value
   let base ← decodeOriginalHistory bits resultBits baseDoc
   let candidate ← decodeOriginalHistory bits resultBits candidateDoc
   let cell ← decodeOriginalHistory bits resultBits cellDoc
-  let result ← cell.replay
+  let _ ← cell.replayEnclosure
   let law := candidateRegistration reg base.history candidate.history
   if CellIsRecentered law candidate.history cell.history lo hi ∧
       TransferConditions law p cell.history lo hi then
@@ -1897,7 +1897,7 @@ theorem replayAgeOrder_sound {bits resultBits : Nat} {baseDoc candidateDoc cellD
       have inner := Bool.and_eq_true_iff.mp acceptedInner
       refine ⟨base,candidate,roster,baseRead,candidateRead,rosterRead,?_⟩
       intro q enclosed solution model
-      have zeroForcing := (History.check_view (OriginalHistory.replay_checked bounded)).1.1
+      have zeroForcing := (History.enclosure_view (OriginalHistory.replayEnclosure_checked bounded)).1.1
       have cellInitial : dist cell.history.initial.value.real (solution (cell.history.initial.time : ℝ)) ≤
           (cell.history.initial.numerical : ℝ) := by
         simpa only [verified.1.2.1] using model.1

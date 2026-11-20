@@ -201,8 +201,11 @@ formal consumers and preserve original theorem statements and provenance.
   quantity. The fitted posterior checker reuses each history's verified
   fit trajectories. It bounds the normalizer and any published
   probabilities across the full partition using the fitted count products.
-  The candidate-bound original replay and the published age ordering
-  remain open.
+  The ordering checker verifies the published ordering and registered
+  lag-window probabilities with those weights on the same continuum
+  cells. For a positive lag lower bound it encloses both updated history
+  weights. The candidate-bound original replay and the signed age
+  difference publication still need verification.
   [Projection theorem](../lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean)
   · [Positive and adverse controls](../tests/lean/accept/RegisteredSharedAge.lean)
   · [Archived registration replay](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-shared-age-registration.json)
@@ -210,3 +213,5 @@ formal consumers and preserve original theorem statements and provenance.
   · [Fit publication controls](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-shared-age-fit-publication.json)
   · [Posterior publication checker](../lean/GeoLean/Dynamics/SharedAgePosteriorPublication.lean)
   · [Posterior publication controls](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-shared-age-posterior-publication.json)
+  · [Ordering and lag publication checker](../lean/GeoLean/Dynamics/SharedAgeOrderingPublication.lean)
+  · [Ordering and lag controls](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-shared-age-ordering-publication.json)
