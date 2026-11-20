@@ -64,6 +64,14 @@ deployment of that bundle under the selected host policy. They can reuse
 the standalone restore record when it covers the same qualifying host,
 inventory, pin and clean-room conditions.
 
+For the offline-build requirement, `GL-ENV-LINUX-HANDOFF` and
+`GL-ENV-MACOS-HANDOFF` report the actual compiler and import builds from
+`lean-toolchain` and `lake-manifest.json`, the licensed artifact inventories
+and the offline restore outcomes. `GL-KERNEL-POLICY-HANDOFF` reports the
+named axiom and compiler custody checks. SciCert's `W05-BASE-RUN` consumes
+all three results to check environment identity and approval in the public
+receipt.
+
 For a local proof fixture, record exact meaning and result separately
 from the field input's scientific reference. Handoff a proof with open
 empirical premises as a scoped conditional result. SciCert checks the

@@ -54,6 +54,7 @@
         "GL-LIBRARY-LEASE"
       ],
       "scicert_checks": [
+        "W05-BASE",
         "W50-A02",
         "W53-A01"
       ],
@@ -71,6 +72,7 @@
         "GL-LIBRARY-LEASE"
       ],
       "scicert_checks": [
+        "W05-BASE",
         "W50-A02",
         "W53-A01"
       ],

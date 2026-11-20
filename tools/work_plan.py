@@ -254,9 +254,25 @@ def validate_pair(tasks, scicert_root):
     for request in expected_requests:
         if any(phases.get(name) not in {"prepare", "implement"} for name in dependencies[request]):
             raise ValueError(f"SciCert request {request} depends on candidate validation")
+    ledger = json.loads(LEDGER.read_bytes())
+    check_runs = {}
+    for work in ledger:
+        for check in work.get("acceptance_checks", ()):
+            check_id = check["id"]
+            scenarios = check.get("acceptance_tests", ())
+            runs = tuple(
+                f"{scenario.get('id', f'{check_id}-T{number:02d}')}-RUN"
+                for number, scenario in enumerate(scenarios, start=1)
+            )
+            check_runs[check_id] = runs or (f"{check_id}-RUN",)
     for artifact in artifacts:
         intake = "GEOLEAN-IN-" + artifact["id"].removeprefix(HANDOFF_PREFIX)
-        for consumer in artifact["scicert_task_inputs"]:
+        consumers = [
+            *artifact["scicert_task_inputs"],
+            *(run for check in artifact["scicert_checks"]
+              for run in check_runs.get(check, (f"{check}-RUN",))),
+        ]
+        for consumer in consumers:
             if intake not in dependencies.get(consumer, ()):
                 raise ValueError(f"SciCert task {consumer} lacks its prerequisite {intake}")
 
