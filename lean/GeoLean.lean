@@ -25,6 +25,7 @@ import GeoLean.RecordedRun
 import GeoLean.General.ScientificTypes
 import GeoLean.General.SourceCorrespondence
 import GeoLean.General.SolverCertificates
+import GeoLean.General.SolverSource
 import GeoLean.General.AuthorityEffects
 import GeoLean.FEM.WeakSolution
 import GeoLean.FEM.Reliability

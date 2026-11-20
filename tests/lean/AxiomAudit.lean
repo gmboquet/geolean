@@ -154,3 +154,6 @@ import GeoLean.Wire.CanonicalCompleteness
 #print axioms GeoLean.Wire.IEEE.decode_sign
 #print axioms GeoLean.Wire.IEEE.decode_in_width
 #print axioms GeoLean.Wire.IEEE.checkEnclosure_sound
+
+#print axioms GeoLean.General.SolverSource.OriginalCertificate.source_meaning
+#print axioms GeoLean.General.SolverSource.OriginalCertificate.sound
