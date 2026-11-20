@@ -101,6 +101,9 @@ import GeoLean.Wire.CanonicalCompleteness
 #print axioms GeoLean.Wire.Graph.decodePacketBytes_complete
 #print axioms GeoLean.Wire.Graph.checked_root_reachability
 #print axioms GeoLean.Wire.Graph.checked_root_acyclic
+#print axioms GeoLean.Wire.Graph.resolve_eq_of_perm
+#print axioms GeoLean.Wire.Graph.checkRoot_eq_of_object_perm
+#print axioms GeoLean.Wire.Graph.checkInventory_eq_of_object_perm
 #print axioms GeoLean.Wire.Graph.checkPacketRoot_sound
 #print axioms GeoLean.Wire.Graph.view_hashes_bind_actual_objects
 #print axioms GeoLean.Wire.Graph.view_preimages_from_source
