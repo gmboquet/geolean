@@ -437,22 +437,29 @@ def Result.useful (r : Result) (tolerance : ℚ) : Bool :=
     r.rows.any (fun (_, a, b) => decide (a.center ≠ first.center ∨ b.center ≠ second.center))) &&
     decide (0 < r.maxRadius ∧ r.maxRadius ≤ tolerance)
 
-def History.check (h : History) : Option Result :=
+/-- Check the trajectory and output bounds independently of the output tolerance. -/
+def History.checkEnclosure (h : History) : Option Result :=
   if h.InputConditions then do
     let chain ← h.chain
     let last ← chain.getLast?
     if last.next.growth ≤ h.growthLimit ∧ last.next.numerical ≤ h.accuracy then
       let observations ← h.times.mapM (h.observe chain)
-      let report := h.report chain last observations
-      if report.useful h.tolerance then some report else none
+      pure (h.report chain last observations)
     else none
   else none
 
-theorem History.check_view {h : History} {r : Result} (checked : h.check = some r) :
+def History.check (h : History) : Option Result :=
+  h.checkEnclosure.filter (·.useful h.tolerance)
+
+theorem History.check_iff {h : History} {r : Result} :
+    h.check = some r ↔ h.checkEnclosure = some r ∧ r.useful h.tolerance = true := by
+  simp [History.check, Option.filter_eq_some_iff]
+
+theorem History.enclosure_view {h : History} {r : Result} (checked : h.checkEnclosure = some r) :
     h.InputConditions ∧ ∃ chain last observations, h.chain = some chain ∧
       chain.getLast? = some last ∧ h.times.mapM (h.observe chain) = some observations ∧
       h.report chain last observations = r := by
-  unfold History.check at checked
+  unfold History.checkEnclosure at checked
   split at checked
   next valid =>
     obtain ⟨chain, computed, continued⟩ := Option.bind_eq_some_iff.mp checked
@@ -460,15 +467,17 @@ theorem History.check_view {h : History} {r : Result} (checked : h.check = some 
     by_cases accuracy : last.next.growth ≤ h.growthLimit ∧ last.next.numerical ≤ h.accuracy
     · rw [if_pos accuracy] at review
       obtain ⟨observations, observed, adopted⟩ := Option.bind_eq_some_iff.mp review
-      by_cases usable : (h.report chain last observations).useful h.tolerance
-      · rw [if_pos usable] at adopted
-        exact ⟨valid,chain,last,observations,computed,terminal,observed,Option.some.inj adopted⟩
-      · rw [if_neg usable] at adopted
-        contradiction
+      exact ⟨valid,chain,last,observations,computed,terminal,observed,Option.some.inj adopted⟩
     · rw [if_neg accuracy] at review
       contradiction
   next =>
     contradiction
+
+theorem History.check_view {h : History} {r : Result} (checked : h.check = some r) :
+    h.InputConditions ∧ ∃ chain last observations, h.chain = some chain ∧
+      chain.getLast? = some last ∧ h.times.mapM (h.observe chain) = some observations ∧
+      h.report chain last observations = r :=
+  History.enclosure_view (History.check_iff.mp checked).1
 
 private abbrev Fields := List (String × Value)
 
@@ -620,24 +629,39 @@ def decodeOriginalHistory (bits resultBits : Nat) (original : Value) : Option Or
   let declaredNumerical ← read? verification "trajectory_error" (rational? resultBits)
   return ⟨history,finalTime,declaredTime,declaredNumerical,trajectory,fields,observations⟩
 
-def OriginalHistory.replay (original : OriginalHistory) : Option Result := do
-  let result ← original.history.check
+def OriginalHistory.replayEnclosure (original : OriginalHistory) : Option Result := do
+  let result ← original.history.checkEnclosure
   if result.final.time = original.finalTime ∧ original.declaredTime = original.finalTime ∧
     original.declaredNumerical = result.final.numerical ∧ original.trajectory = result.trajectory ∧
     original.fields = result.fields ∧ original.observations = result.rows.map (fun (t,a,b) => (t,a.center,b.center))
   then some result else none
 
-theorem OriginalHistory.replay_checked {original : OriginalHistory} {r : Result}
-    (checked : original.replay = some r) : original.history.check = some r := by
-  unfold OriginalHistory.replay at checked
+def OriginalHistory.replay (original : OriginalHistory) : Option Result :=
+  original.replayEnclosure.filter (·.useful original.history.tolerance)
+
+theorem OriginalHistory.replay_iff {original : OriginalHistory} {r : Result} :
+    original.replay = some r ↔ original.replayEnclosure = some r ∧ r.useful original.history.tolerance = true := by
+  simp [OriginalHistory.replay, Option.filter_eq_some_iff]
+
+theorem OriginalHistory.replayEnclosure_checked {original : OriginalHistory} {r : Result}
+    (checked : original.replayEnclosure = some r) : original.history.checkEnclosure = some r := by
+  unfold OriginalHistory.replayEnclosure at checked
   obtain ⟨result,evaluated,adopted⟩ := Option.bind_eq_some_iff.mp checked
   split at adopted
   · rw [← Option.some.inj adopted]
     exact evaluated
   · contradiction
 
+theorem OriginalHistory.replay_checked {original : OriginalHistory} {r : Result}
+    (checked : original.replay = some r) : original.history.check = some r := by
+  obtain ⟨enclosure, useful⟩ := OriginalHistory.replay_iff.mp checked
+  exact History.check_iff.mpr ⟨OriginalHistory.replayEnclosure_checked enclosure, useful⟩
+
 def decodeAndCheck (bits resultBits : Nat) (original : Value) : Option Result :=
   (decodeOriginalHistory bits resultBits original).bind OriginalHistory.replay
+
+def decodeAndCheckEnclosure (bits resultBits : Nat) (original : Value) : Option Result :=
+  (decodeOriginalHistory bits resultBits original).bind OriginalHistory.replayEnclosure
 
 #print axioms affine_abs_bound
 #print axioms micro_defect_bound

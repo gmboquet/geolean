@@ -381,8 +381,126 @@ theorem checkChain_encloses {m : Model} {degree : Nat} {slowForcing : Bool}
         · exact ih continued
             (fun pair present => laws pair (List.mem_cons.mpr (Or.inr present))) firstBounds.1 entry mem
 
+private theorem checkSegmentPath_cover {segments : List AffineSegment} {start finish : ℚ}
+    {initial terminal : Point} {t : ℝ}
+    (path : checkSegmentPath segments start initial finish terminal = true)
+    (ordered : (start : ℝ) < finish) (time : t ∈ Icc (start : ℝ) (finish : ℝ)) :
+    ∃ segment ∈ segments, t ∈ Icc (segment.start : ℝ) (segment.finish : ℝ) := by
+  induction segments generalizing start initial with
+  | nil =>
+    have closed : start = finish ∧ initial = terminal := of_decide_eq_true path
+    exact (ordered.ne (by rw [closed.1])).elim
+  | cons segment tail ih =>
+    obtain ⟨head, remaining⟩ := Bool.and_eq_true_iff.mp path
+    have starts : segment.start = start ∧ segment.initial = initial := of_decide_eq_true head
+    by_cases within : t ≤ (segment.finish : ℝ)
+    · exact ⟨segment, by simp, ⟨by simpa only [starts.1] using time.1, within⟩⟩
+    · have later := lt_of_not_ge within
+      obtain ⟨next, member, containing⟩ := ih remaining (later.trans_le time.2) ⟨later.le, time.2⟩
+      exact ⟨next, List.mem_cons_of_mem _ member, containing⟩
+
+private theorem checkStage_cover {m : Model} {degree : Nat} {slowForcing : Bool}
+    {previous next : State} {stage : Stage} {forcing : Forcing} {t : ℝ}
+    (checked : checkStage m degree slowForcing previous (stage,forcing) = some next)
+    (time : t ∈ Icc (previous.time : ℝ) (next.time : ℝ)) :
+    ∃ segment ∈ stage.segments previous.value,
+      t ∈ Icc (segment.start : ℝ) (segment.finish : ℝ) ∧ t ≤ (stage.finish : ℝ) := by
+  obtain ⟨first,last,conditions,rfl⟩ := checkStage_conditions checked
+  obtain ⟨base,_,_,_,path,_,_⟩ := conditions
+  have ordered : (stage.start : ℝ) < stage.finish := by exact_mod_cast (sub_pos.mp base.2.1)
+  have within : t ∈ Icc (stage.start : ℝ) (stage.finish : ℝ) := by
+    simpa only [base.1, Stage.advance] using time
+  obtain ⟨segment, member, containing⟩ := checkSegmentPath_cover path ordered within
+  exact ⟨segment, member, containing, within.2⟩
+
+/-- Every real time in the checked horizon belongs to an actual microsegment. -/
+theorem checkChain_cover {m : Model} {degree : Nat} {slowForcing : Bool}
+    {initial : State} {stages : List (Stage × Forcing)} {trace : List TraceStep}
+    {terminal : TraceStep} {t : ℝ}
+    (run : checkChain m degree slowForcing initial stages = some trace)
+    (last : trace.getLast? = some terminal)
+    (time : t ∈ Icc (initial.time : ℝ) (terminal.next.time : ℝ)) :
+    ∃ step ∈ trace, ∃ segment ∈ step.stage.segments step.previous.value,
+      t ∈ Icc (segment.start : ℝ) (segment.finish : ℝ) ∧ t ≤ (step.stage.finish : ℝ) := by
+  induction stages generalizing initial trace with
+  | nil =>
+    have empty : ([] : List TraceStep) = trace := Option.some.inj run
+    subst trace
+    simp at last
+  | cons entry tail ih =>
+    obtain ⟨stage, forcing⟩ := entry
+    simp only [checkChain] at run
+    obtain ⟨next, accepted, continued⟩ := Option.bind_eq_some_iff.mp run
+    obtain ⟨rest, checkedTail, packed⟩ := Option.bind_eq_some_iff.mp continued
+    let first : TraceStep := ⟨initial,stage,forcing,next⟩
+    have shape : first :: rest = trace := Option.some.inj packed
+    subst trace
+    by_cases atFirst : t ≤ (next.time : ℝ)
+    · exact ⟨first, by simp, checkStage_cover accepted ⟨time.1, atFirst⟩⟩
+    · cases rest with
+      | nil =>
+        have final : first = terminal := Option.some.inj last
+        exact (atFirst (by simpa only [← final, first] using time.2)).elim
+      | cons nextStep remaining =>
+        have restLast : (nextStep :: remaining).getLast? = some terminal := by simpa using last
+        obtain ⟨step, member, containing⟩ := ih checkedTail restLast
+          ⟨(lt_of_not_ge atFirst).le, time.2⟩
+        exact ⟨step, List.mem_cons_of_mem _ member, containing⟩
+
+theorem checkChain_continuous {m : Model} {degree : Nat} {slowForcing : Bool}
+    {initial : State} {stages : List (Stage × Forcing)} {trace : List TraceStep}
+    {terminal : TraceStep} {solution : ℝ → RealPoint} {forcing : ℝ → ℝ}
+    (run : checkChain m degree slowForcing initial stages = some trace)
+    (last : trace.getLast? = some terminal)
+    (laws : ∀ entry ∈ stages, FollowsStage m slowForcing entry.1 entry.2 solution forcing) :
+    ContinuousOn solution (Icc (initial.time : ℝ) (terminal.next.time : ℝ)) := by
+  induction stages generalizing initial trace with
+  | nil =>
+    have empty : ([] : List TraceStep) = trace := Option.some.inj run
+    subst trace
+    simp at last
+  | cons entry tail ih =>
+    obtain ⟨stage, interval⟩ := entry
+    simp only [checkChain] at run
+    obtain ⟨next, accepted, continued⟩ := Option.bind_eq_some_iff.mp run
+    obtain ⟨rest, checkedTail, packed⟩ := Option.bind_eq_some_iff.mp continued
+    let first : TraceStep := ⟨initial,stage,interval,next⟩
+    have shape : first :: rest = trace := Option.some.inj packed
+    subst trace
+    obtain ⟨_,_,conditions,advanced⟩ := checkStage_conditions accepted
+    have entered : initial.time = stage.start := conditions.1.1
+    have left : ContinuousOn solution (Icc (initial.time : ℝ) (next.time : ℝ)) := by
+      rw [entered, ← advanced]
+      exact (laws (stage, interval) (by simp)).continuous
+    cases rest with
+    | nil =>
+      have final : first = terminal := Option.some.inj last
+      simpa only [← final, first] using left
+    | cons nextStep remaining =>
+      have restLast : (nextStep :: remaining).getLast? = some terminal := by simpa using last
+      have right := ih checkedTail restLast (fun e member => laws e (List.mem_cons_of_mem _ member))
+      apply (left.union_of_isClosed right isClosed_Icc isClosed_Icc).mono
+      intro t member
+      by_cases firstTime : t ≤ (next.time : ℝ)
+      · exact Or.inl ⟨member.1, firstTime⟩
+      · exact Or.inr ⟨(lt_of_not_ge firstTime).le, member.2⟩
+
 noncomputable def OutputMap.atReal (map : OutputMap) (p : RealPoint) : ℝ :=
   (⟨map.slowWeight,map.fastWeight,map.offset⟩ : Rate).evalReal p.1 p.2
+
+theorem OutputMap.atReal_cast (map : OutputMap) (point : Point) :
+    map.atReal point.real = (map.at point : ℝ) := by
+  simp only [OutputMap.atReal, Rate.evalReal, OutputMap.at, Point.real, Rat.cast_add, Rat.cast_mul]
+  ring
+
+theorem OutputMap.deviation (map : OutputMap) {candidate exactValue : RealPoint} {error : ℝ}
+    (bound : dist candidate exactValue ≤ error) :
+    |map.atReal exactValue - map.atReal candidate| ≤
+      ((|map.slowWeight| + |map.fastWeight| : ℚ) : ℝ) * error := by
+  rw [dist_comm] at bound
+  have components : |exactValue.1-candidate.1| ≤ error ∧ |exactValue.2-candidate.2| ≤ error := by
+    simpa only [Prod.dist_eq, Real.dist_eq, max_le_iff] using bound
+  exact rate_dist_bound ⟨map.slowWeight,map.fastWeight,map.offset⟩ _ _ _ _ _ components.1 components.2
 
 def OutputValue.Encloses (bounds : OutputValue) (value : ℝ) : Prop :=
   (bounds.lower : ℝ) ≤ value ∧ value ≤ (bounds.upper : ℝ)
@@ -390,21 +508,11 @@ def OutputValue.Encloses (bounds : OutputValue) (value : ℝ) : Prop :=
 theorem outputValue_encloses_real (map : OutputMap) (candidate : Point) (exactValue : RealPoint)
     (error : ℚ) (bound : dist candidate.real exactValue ≤ (error : ℝ)) :
     (outputValue map candidate error).Encloses (map.atReal exactValue) := by
-  let r : Rate := ⟨map.slowWeight,map.fastWeight,map.offset⟩
-  have components : |exactValue.1-candidate.real.1| ≤ (error : ℝ) ∧
-      |exactValue.2-candidate.real.2| ≤ (error : ℝ) := by
-    rw [dist_comm] at bound
-    simpa only [Prod.dist_eq, Real.dist_eq, max_le_iff] using bound
-  have center : r.evalReal candidate.real.1 candidate.real.2 = (map.at candidate : ℝ) := by
-    simp only [r, Rate.evalReal, OutputMap.at, Point.real, Rat.cast_add, Rat.cast_mul]
-    ring
-  have errorBound := rate_dist_bound r exactValue.1 exactValue.2 candidate.real.1 candidate.real.2
-    (error : ℝ) components.1 components.2
-  rw [center] at errorBound
-  simp only [r, Rat.cast_add] at errorBound
+  have errorBound := map.deviation bound
+  rw [map.atReal_cast] at errorBound
+  push_cast at errorBound
   have sides := abs_le.mp errorBound
-  simp only [OutputValue.Encloses, outputValue, Rat.cast_add, Rat.cast_sub, Rat.cast_mul]
-  change _ ≤ r.evalReal exactValue.1 exactValue.2 ∧ r.evalReal exactValue.1 exactValue.2 ≤ _
+  simp only [OutputValue.Encloses, outputValue, Rat.cast_add, Rat.cast_sub, Rat.cast_mul, Rat.cast_abs]
   constructor <;> linarith only [sides.1,sides.2]
 
 def History.PublishedRowEnclosed (h : History) (solution : ℝ → RealPoint)
@@ -505,10 +613,10 @@ def History.ContinuousEnclosure (h : History) (result : Result) : Prop :=
       dist result.final.value.real (solution (result.final.time : ℝ)) ≤ (result.final.totalError : ℝ) ∧
         ∀ row ∈ result.rows, h.PublishedRowEnclosed solution row
 
-theorem History.checked_report_encloses {h : History} {result : Result}
-    (checked : h.check = some result) : h.ContinuousEnclosure result := by
+theorem History.checked_enclosure_sound {h : History} {result : Result}
+    (checked : h.checkEnclosure = some result) : h.ContinuousEnclosure result := by
   obtain ⟨conditions,trace,last,observations,chain,terminal,computed,rfl⟩ :=
-    History.check_view checked
+    History.enclosure_view checked
   intro solution forcing initial laws
   have entireInitial : dist h.initial.value.real (solution (h.initial.time : ℝ)) ≤
       (h.initial.totalError : ℝ) := by
@@ -521,6 +629,22 @@ theorem History.checked_report_encloses {h : History} {result : Result}
     obtain ⟨observation,member,rfl⟩ := List.mem_map.mp published
     obtain ⟨time,_,lookup⟩ := checked_mapM_member computed observation member
     exact History.observe_encloses lookup initial enclosed
+
+theorem History.checked_report_encloses {h : History} {result : Result}
+    (checked : h.check = some result) : h.ContinuousEnclosure result :=
+  History.checked_enclosure_sound (History.check_iff.mp checked).1
+
+theorem decoded_retained_enclosure_sound {bits resultBits : Nat} {input : GeoLean.Wire.Value}
+    {expected : Enclosure}
+    (replayed : (decodeAndCheckEnclosure bits resultBits input).map Result.enclosure = some expected) :
+    ∃ original result, decodeOriginalHistory bits resultBits input = some original ∧
+      original.replayEnclosure = some result ∧ result.enclosure = expected ∧
+      original.history.ContinuousEnclosure result := by
+  obtain ⟨result, checked, exactBounds⟩ := Option.map_eq_some_iff.mp replayed
+  unfold decodeAndCheckEnclosure at checked
+  obtain ⟨original, decoded, adopted⟩ := Option.bind_eq_some_iff.mp checked
+  exact ⟨original, result, decoded, adopted, exactBounds,
+    History.checked_enclosure_sound (OriginalHistory.replayEnclosure_checked adopted)⟩
 
 theorem decoded_enclosure_sound {bits resultBits : Nat} {input : GeoLean.Wire.Value} {expected : Enclosure}
     (replayed : (decodeAndCheck bits resultBits input).map Result.enclosure = some expected) :
@@ -538,8 +662,11 @@ theorem decoded_enclosure_sound {bits resultBits : Nat} {input : GeoLean.Wire.Va
 #print axioms path_forced_error
 #print axioms checked_stage_encloses
 #print axioms checkChain_encloses
+#print axioms checkChain_cover
+#print axioms checkChain_continuous
 #print axioms History.observe_encloses
 #print axioms History.checked_observation_encloses
 #print axioms decoded_enclosure_sound
+#print axioms decoded_retained_enclosure_sound
 
 end GeoLean.Dynamics.ForcedMultirateHistory

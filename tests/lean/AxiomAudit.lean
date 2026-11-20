@@ -4,7 +4,7 @@ import GeoLean.Semantics
 import GeoLean.General.ScientificTypes
 import GeoLean.General.SourceCorrespondence
 import GeoLean.Wire.CanonicalCompleteness
-import GeoLean.Statistics.E2EJointFittedModes
+import GeoLean.Statistics.E2ETrajectoryReadout
 
 #print axioms GeoLean.Wire.Grammar.decoder_sound
 #print axioms GeoLean.Wire.Grammar.decoder_complete
@@ -201,6 +201,9 @@ import GeoLean.Statistics.E2EJointFittedModes
 #print axioms GeoLean.FEM.MixedSquareQoI.continuous_qoi_enclosure
 #print axioms GeoLean.FEM.MixedSquareReplay.original_enclosures
 #print axioms GeoLean.Dynamics.ForcedMultirateHistory.decoded_enclosure_sound
+#print axioms GeoLean.Dynamics.ForcedMultirateHistory.decoded_retained_enclosure_sound
+#print axioms GeoLean.Dynamics.ForcedMultirateHistory.checkChain_cover
+#print axioms GeoLean.Dynamics.ForcedMultirateHistory.checkChain_continuous
 #print axioms GeoLean.Dynamics.FEMForcingTransfer.couple
 #print axioms GeoLean.Dynamics.RegisteredFEMReplay.original_coupled
 #print axioms GeoLean.Statistics.E2EChronologyObservations.registeredCovariance_psd
@@ -212,3 +215,5 @@ import GeoLean.Statistics.E2EJointFittedModes
 #print axioms GeoLean.Statistics.E2EFossilPosterior.mode_sound
 #print axioms GeoLean.Statistics.E2EJointFittedModes.posterior_sound
 #print axioms GeoLean.Statistics.E2EJointFittedModes.affine_curve_error_sound
+#print axioms GeoLean.Statistics.E2ETrajectoryReadout.mode_readout_sound
+#print axioms GeoLean.Statistics.E2ETrajectoryReadout.registered_mode_readout_sound

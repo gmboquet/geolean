@@ -138,10 +138,15 @@ formal consumers and preserve original theorem statements and provenance.
   · [Offline Linux replay](../release/formal-handoffs/GL-E2E-SOLVER-FEM/linux-retained-two-cell.json)
 - `GL-E2E-COUPLED-DYNAMICS` has a source-bound composition theorem for the
   registered continuum output and the complete checked trajectory. Lean
-  decodes both frozen registrations and rejects a zero gain. Replay of the
-  matching registered numerical report and trajectory remains open.
+  decodes both frozen registrations and rejects a zero gain. The development
+  kernel replay checked 32 archived macrosteps, 33 trajectory points and
+  four readout rows under the legacy declared forcing. Lean proves the
+  maximum radius lies in `(1/10, 6]` and the replay refuses the usefulness
+  claim. The matching registered numerical and trajectory records remain
+  open.
   [Composition theorem](../lean/GeoLean/Dynamics/RegisteredFEMReplay.lean)
   · [Registration fixtures](../tests/lean/accept/RegisteredFEMInputs.lean)
+  · [Archived history replay](../release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/local-retained-history.json)
 - `GL-E2E-CHRONOLOGY` and `GL-E2E-FOSSIL-LIKELIHOOD` replay the archived
   protocol, temporal context and original observation CSVs. Lean checks the
   calendar conversions and shared-age covariance for three date groups,
@@ -157,12 +162,14 @@ formal consumers and preserve original theorem statements and provenance.
   confirmation count factors. The development replay also reconstructs
   both archived affine age modes, retains their four history-mode pairs,
   and checks that the normalizer enclosure contains the published nominal
-  value. The joint posterior proof propagates pointwise readout error
-  through each mode integral and the common normalizer. The registered
-  FEM trajectory must still supply its exact readout and error bounds to
-  close the inverse result.
+  value. The registered readout theorem covers every time in a mode using
+  the intersecting trajectory segments and the continuum FEM forcing law.
+  The joint posterior proof propagates those pointwise errors through each
+  mode integral and the common normalizer. The matched registered inputs
+  and the positive posterior normalizer still need a shared replay.
   [Source-bound fitted count theorem](../lean/GeoLean/Statistics/E2EFossilPosterior.lean)
   · [Joint mode theorems](../lean/GeoLean/Statistics/E2EJointFittedModes.lean)
+  · [Registered readout bound](../lean/GeoLean/Statistics/E2ETrajectoryReadout.lean)
   · [Development fitted-count replay](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-fitted-counts.json)
   · [Archived affine mode replay](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-affine-modes.json)
   · [Replay command](proof-environment.md#controlled-study-observations)
