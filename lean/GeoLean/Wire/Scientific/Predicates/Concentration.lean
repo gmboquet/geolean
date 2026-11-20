@@ -12,6 +12,22 @@ def rationalExponent {entries reference} (p : ProcedureView entries reference) :
 def rationalExpLower (argument : Rat) (degree : Nat) : Rat :=
   ∑ k ∈ Finset.range (degree+1),argument^k / (k.factorial : Rat)
 
+structure TaylorBound (argument : Rat) (degree : Nat) (lower : Rat) : Type where
+  degreeBound : degree ≤ 128
+  nonnegative : 0 ≤ argument
+  bound : lower ≤ rationalExpLower argument degree
+
+/-- Check cheap domain and resource conditions before evaluating the exact sum. -/
+def certifyTaylorBound (argument : Rat) (degree : Nat) (lower : Rat) :
+    Option (TaylorBound argument degree lower) :=
+  if bounded : degree ≤ 128 then
+    if nonnegative : 0 ≤ argument then
+      if lowerBound : lower ≤ rationalExpLower argument degree then
+        some ⟨bounded, nonnegative, lowerBound⟩
+      else none
+    else none
+  else none
+
 structure ConcentrationCertificate {entries reference} (p : ProcedureView entries reference) where
   degree : Nat
   degreeBound : degree ≤ 128
@@ -24,15 +40,10 @@ structure ConcentrationCertificate {entries reference} (p : ProcedureView entrie
    exact rational evidence, never a library exp approximation or tolerance. -/
 def certifyConcentration {entries reference} (p : ProcedureView entries reference)
     (degree : Nat) : Option (ConcentrationCertificate p) :=
-  if hd : degree ≤ 128 then
-    if hw : p.experiment.model.object.payload.value.outputRange.lower.value <
-        p.experiment.model.object.payload.value.outputRange.upper.value then
-      if hz : 0 ≤ rationalExponent p then
-        if hl : 2 / p.object.payload.value.failure.value ≤ rationalExpLower (rationalExponent p) degree then
-          some ⟨degree,hd,hw,hz,hl⟩
-        else none
-      else none
-    else none
+  if width : p.experiment.model.object.payload.value.outputRange.lower.value <
+      p.experiment.model.object.payload.value.outputRange.upper.value then do
+    let tail ← certifyTaylorBound (rationalExponent p) degree (2 / p.object.payload.value.failure.value)
+    some ⟨degree, tail.degreeBound, width, tail.nonnegative, tail.bound⟩
   else none
 
 theorem rationalExponent_cast {entries reference} (p : ProcedureView entries reference) :
@@ -46,6 +57,13 @@ theorem rationalExpLower_cast (argument : Rat) (degree : Nat) :
       ∑ k ∈ Finset.range (degree+1),(argument : ℝ)^k / (k.factorial : ℝ) := by
   simp only [rationalExpLower,Rat.cast_sum,Rat.cast_div,Rat.cast_pow,Rat.cast_natCast]
 
+theorem TaylorBound.sound {argument degree lower} (certificate : TaylorBound argument degree lower) :
+    (lower : ℝ) ≤ Real.exp (argument : ℝ) := by
+  apply GeoLean.Analysis.taylor_exp_lower _ _ degree
+  · exact_mod_cast certificate.nonnegative
+  · rw [← rationalExpLower_cast]
+    exact_mod_cast certificate.bound
+
 theorem concentrationCertificate_sound {entries reference} (p : ProcedureView entries reference)
     (cert : ConcentrationCertificate p) :
     procedureLower p < procedureUpper p ∧
@@ -55,12 +73,9 @@ theorem concentrationCertificate_sound {entries reference} (p : ProcedureView en
     unfold procedureLower procedureUpper
     exact_mod_cast cert.width
   refine ⟨width,?_⟩
-  rw [← rationalExponent_cast]
-  apply GeoLean.Analysis.taylor_exp_lower _ _ cert.degree
-  · exact_mod_cast cert.argumentNonnegative
-  · have lifted : (((2 / p.object.payload.value.failure.value : Rat) : ℝ)) ≤
-        ((rationalExpLower (rationalExponent p) cert.degree : Rat) : ℝ) := by exact_mod_cast cert.lower
-    simpa only [Rat.cast_div,Rat.cast_ofNat,rationalExpLower_cast,procedureFailure] using lifted
+  have tail : TaylorBound (rationalExponent p) cert.degree (2 / p.object.payload.value.failure.value) :=
+    ⟨cert.degreeBound, cert.argumentNonnegative, cert.lower⟩
+  simpa only [procedureFailure, rationalExponent_cast, Rat.cast_div, Rat.cast_ofNat] using tail.sound
 
 #print axioms rationalExponent_cast
 #print axioms rationalExpLower_cast
