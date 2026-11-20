@@ -88,6 +88,24 @@ def observationBand (rows : List Term) (key : String × String) : ℚ × ℚ :=
 noncomputable def observationLikelihood (rows : List Term) (key : String × String) : ℝ :=
   ((observedTerms rows key).map Term.likelihood).sum
 
+/-- Removing other observations preserves every latent contribution for this key. -/
+theorem observationLikelihood_filter (rows : List Term) (key : String × String) (keep : Term → Bool)
+    (kept : ∀ t ∈ rows, (t.observation.name, t.history) = key → keep t = true) :
+    observationLikelihood (rows.filter keep) key = observationLikelihood rows key := by
+  unfold observationLikelihood observedTerms
+  rw [List.filter_filter]
+  congr 2
+  apply List.filter_congr
+  intro t member
+  by_cases sameKey : (t.observation.name, t.history) = key
+  · simp [kept t member sameKey]
+  · rcases key with ⟨name, history⟩
+    simp only [Prod.mk.injEq] at sameKey
+    have mismatch : (t.observation.name == name && t.history == history) = false := by
+      apply Bool.eq_false_iff.mpr
+      simpa using sameKey
+    simp [mismatch]
+
 def zeroClassification (rows : List Term) (key : String × String) : Bool :=
   (observedTerms rows key).all fun t => decide (t.weight = 0)
 

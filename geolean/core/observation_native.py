@@ -12,6 +12,7 @@ from .errors import require
 from .owned_kernel import check_owned_source
 
 MODULE = "GeoLean.Statistics.E2EObservationReplay"
+FITTED_MODULE = "GeoLean.Statistics.E2EFossilPosterior"
 _NAMESPACE = "ControlledObservationInput"
 _SOURCE_LIMIT = 262_144
 _REFUSALS = {
@@ -22,7 +23,7 @@ _REFUSALS = {
 }
 
 
-def render_source(protocol, context, chronology, fossils, publication, *, budget, refusal=None):
+def render_source(protocol, context, chronology, fossils, publication, *, budget, refusal=None, fitted=False):
     """Check the supplied table against reconstructed source quantities in Lean."""
     limits = budget.limits
     source_limit = min(_SOURCE_LIMIT, limits.bytes)
@@ -74,8 +75,10 @@ def render_source(protocol, context, chronology, fossils, publication, *, budget
     csv_inputs = (csv_literal(chronology), csv_literal(fossils))
     pins = ", ".join(quote(raw_digest(value)) for value in (protocol, chronology, fossils))
     require(refusal is None or (type(refusal) is str and refusal in _REFUSALS), "OBSERVATION_PROFILE")
+    require(not fitted or refusal is None, "OBSERVATION_PROFILE")
     parts = [
         f"import {MODULE}\nimport {wire_document_native.MODULE}\n",
+        f"import {FITTED_MODULE}\n" if fitted else "",
         f"namespace {_NAMESPACE}\n",
         wire_document_native.render_document("protocol", protocol, limits=limits, source_limit=source_limit),
         wire_document_native.render_document("context", context, limits=limits, source_limit=source_limit),
@@ -122,6 +125,21 @@ theorem certified : FromOriginal pins protocolBytes contextBytes chronology foss
   original_observations protocolValid contextValid checked
 """)
     theorem = "certified" if refusal is None else "refused"
+    if fitted:
+        parts.append("""
+open GeoLean.Statistics.E2EFossilPosterior
+open GeoLean.UQ.CalibratedPosteriorBounds (MassBound)
+
+theorem fitChecks : FitChecks requested terms where
+  complete := by decide +kernel
+  partition := by decide +kernel
+
+theorem fittedCertified : FromOriginal pins protocolBytes contextBytes chronology fossils requested ∧
+    Grammar.ByteDocument protocolBytes protocolValue ∧ reconstructValues protocolValue fossils = some terms ∧
+    ∀ history, MassBound (fittedHistoryBand requested terms history) (originalCountProduct terms history) :=
+  original_fitted_counts protocolValid contextValid checked fitChecks
+""")
+        theorem = "fittedCertified"
     parts.append(f"""
 #print axioms protocolValid
 #print axioms contextValid
@@ -134,32 +152,38 @@ end {_NAMESPACE}
     return source
 
 
-def _replay(protocol, context, chronology, fossils, publication, installation, proof_source, *, budget, refusal):
-    source = render_source(protocol, context, chronology, fossils, publication, budget=budget, refusal=refusal)
+def _replay(protocol, context, chronology, fossils, publication, installation, proof_source, *, budget, refusal, fitted=False):
+    source = render_source(protocol, context, chronology, fossils, publication,
+                           budget=budget, refusal=refusal, fitted=fitted)
     final = "certified" if refusal is None else "refused"
+    modules = [MODULE, wire_document_native.MODULE]
+    method_audits = [MODULE + ".original_observations", wire_document_native.MODULE + ".Doc.bytes_sound"]
+    if fitted:
+        final = "fittedCertified"
+        modules.append(FITTED_MODULE)
+        method_audits.append(FITTED_MODULE + ".original_fitted_counts")
     audits = [f"{_NAMESPACE}.{name}" for name in ("protocolValid", "contextValid", final)]
     return check_owned_source(
-        installation, [MODULE, wire_document_native.MODULE],
-        [MODULE + ".original_observations", wire_document_native.MODULE + ".Doc.bytes_sound"],
-        audits, source, proof_source, budget,
+        installation, modules, method_audits, audits, source, proof_source, budget,
         helpers=(Path(__file__), Path(wire_document_native.__file__)),
         source_limit=min(_SOURCE_LIMIT, budget.limits.bytes),
     )
 
 
-def replay(protocol, context, chronology, fossils, publication, installation, proof_source, *, budget=None):
+def replay(protocol, context, chronology, fossils, publication, installation, proof_source, *, budget=None, fitted=False):
+    """Check the observation publication and optionally its exact fitted count products."""
     budget = budget or Budget()
     evidence = _replay(protocol, context, chronology, fossils, publication, installation, proof_source,
-                       budget=budget, refusal=None)
+                       budget=budget, refusal=None, fitted=fitted)
     return {
-        "format": "geolean-controlled-observation-replay/1",
+        "format": "geolean-controlled-fitted-count-replay/1" if fitted else "geolean-controlled-observation-replay/1",
         "protocol_sha256": raw_digest(protocol),
         "context_sha256": raw_digest(context),
         "chronology_sha256": raw_digest(chronology),
         "fossil_counts_sha256": raw_digest(fossils),
         "publication_sha256": raw_digest(publication),
         "publication": decode(publication, budget.limits),
-        "theorem": _NAMESPACE + ".certified",
+        "theorem": _NAMESPACE + (".fittedCertified" if fitted else ".certified"),
         "kernel_evidence": evidence,
     }
 

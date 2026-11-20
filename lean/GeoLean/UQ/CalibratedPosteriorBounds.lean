@@ -235,7 +235,9 @@ def accumulate (rows : List (WorldId × Masses)) (seed : Masses) : Masses :=
 
 theorem lookup_weightedRows (rows : List (WorldId × Integrated)) (prior : CalibratedPosteriorMixture.Prior)
     (w : WorldId → ℚ) (lookup : ∀ row ∈ rows, prior.lookup row.1 = some (w row.1)) :
-    rows.mapM (m := Option) (fun (key,r) => do return (key,r.masses.scale (← prior.lookup key))) =
+    rows.mapM (m := Option) (fun row => do
+      let weight ← prior.lookup row.1
+      pure (row.1, row.2.masses.scale weight)) =
       some (weightedRows rows w) := by
   induction rows with
   | nil => rfl
@@ -243,7 +245,8 @@ theorem lookup_weightedRows (rows : List (WorldId × Integrated)) (prior : Calib
     obtain ⟨key,r⟩ := row
     have here := lookup (key,r) (by simp)
     have tail := ih (fun j hm => lookup j (List.mem_cons_of_mem _ hm))
-    simp [List.mapM_cons,weightedRows,here,tail]
+    rw [List.mapM_cons, tail]
+    simp [weightedRows, here]
 
 private theorem accumulate_field (rows : List (WorldId × Integrated)) (w : WorldId → ℚ) (seed : Masses)
     (field : Masses → Band)
@@ -300,7 +303,9 @@ theorem scenario_normalizer (groups withheld : List String) (order : Bool)
     obtain ⟨_,_,hp⟩ := Option.bind_eq_some_iff.mp hm
     obtain ⟨_,_,hr⟩ := Option.bind_eq_some_iff.mp hp
     cases hr
-    exact ⟨evidence,by simp [valid.1]⟩
+    refine ⟨evidence, ?_⟩
+    simp only [Option.isSome_some, true_iff]
+    exact valid.1
 
 private theorem fold_evidence (rows : List (WorldId × Masses)) (initial : Band) :
     rows.foldl (fun acc r => addBand acc r.2.evidence) initial =
@@ -346,9 +351,13 @@ theorem scenario_alternatives (groups withheld : List String) (order : Bool)
     cases out
     cases published
     constructor
-    · change (weightedRows rows w).map (fun (key,r) =>
-        (key,probability r.evidence (subtractEndpoints total.evidence r.evidence))) = _
-      simp only [weightedRows,List.map_map,Function.comp_def,Masses.scale,scaleBand]
+    · change (weightedRows rows w).map (fun row =>
+        (row.1, probability row.2.evidence (subtractEndpoints total.evidence row.2.evidence))) =
+          rows.map (fun r =>
+            let part := scaleBand (w r.1) r.2.masses.evidence
+            (r.1, probability part (subtractEndpoints total.evidence part)))
+      rw [weightedRows, List.map_map]
+      rfl
     · change groups.map (fun name =>
         let part := CalibratedPosteriorMixture.evidence ((weightedRows rows w).filter (fun r => r.1.1 == name))
         (name,probability part (subtractEndpoints total.evidence part))) = _
@@ -358,6 +367,7 @@ theorem scenario_alternatives (groups withheld : List String) (order : Bool)
           weightedRows (rows.filter (fun r => r.1.1 == name)) w := by
         simp only [weightedRows,List.filter_map,Function.comp_def]
       rw [selected,weighted_evidence]
+      rfl
 
 theorem accumulated_probability_encloses (rows : List (WorldId × Integrated)) (w : WorldId → ℚ)
     (withheld : List String) (a b : WorldId → ℝ)

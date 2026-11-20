@@ -4,6 +4,7 @@ import GeoLean.Semantics
 import GeoLean.General.ScientificTypes
 import GeoLean.General.SourceCorrespondence
 import GeoLean.Wire.CanonicalCompleteness
+import GeoLean.Statistics.E2EFossilPosterior
 
 #print axioms GeoLean.Wire.Grammar.decoder_sound
 #print axioms GeoLean.Wire.Grammar.decoder_complete
@@ -204,3 +205,8 @@ import GeoLean.Wire.CanonicalCompleteness
 #print axioms GeoLean.Dynamics.RegisteredFEMReplay.original_coupled
 #print axioms GeoLean.Statistics.E2EChronologyObservations.registeredCovariance_psd
 #print axioms GeoLean.Statistics.E2EObservationReplay.original_observations
+#print axioms GeoLean.UQ.CalibratedPolygonPosterior.partitionCalibration_setIntegral
+#print axioms GeoLean.UQ.CalibratedPosteriorBounds.scenario_normalizer
+#print axioms GeoLean.UQ.CalibratedPosteriorBounds.scenario_alternatives
+#print axioms GeoLean.Statistics.E2EFossilPosterior.original_fitted_counts
+#print axioms GeoLean.Statistics.E2EFossilPosterior.mode_sound

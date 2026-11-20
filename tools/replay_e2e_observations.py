@@ -69,7 +69,7 @@ def mutations(inputs):
     yield "unregistered_uncertainty", replace(inputs, protocol=changed_protocol, context=canonical(context))
 
 
-def replay_fixtures(bundle, expected, dest, seconds):
+def replay_fixtures(bundle, expected, dest, seconds, *, fitted=False):
     if dest.exists() or dest.is_symlink():
         raise ValueError("Replay destination already exists")
     inputs = fixture()
@@ -84,7 +84,7 @@ def replay_fixtures(bundle, expected, dest, seconds):
         output = Path(scratch) / "replay"
         original = replay(
             inputs.protocol, inputs.context, inputs.chronology, inputs.fossils, inputs.publication,
-            installation, output / "original" / "Proof.lean", budget=Budget(Limits(seconds=seconds)),
+            installation, output / "original" / "Proof.lean", budget=Budget(Limits(seconds=seconds)), fitted=fitted,
         )
         controls = {}
         for name, changed in mutations(inputs):
@@ -105,6 +105,8 @@ def replay_fixtures(bundle, expected, dest, seconds):
                 row for row in installation.compiler_measurements if row["kind"] == "input"
             ],
         }
+        if fitted:
+            report["scope"] += " with source-bound fitted count products"
         (output / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
         if dest.exists() or dest.is_symlink():
             raise ValueError("Replay destination appeared concurrently")
@@ -118,8 +120,10 @@ def main():
     parser.add_argument("--expected", required=True, help="Independent SHA-256 pin of the manifest")
     parser.add_argument("--destination", required=True, type=Path, help="Fresh output directory")
     parser.add_argument("--seconds", type=int, default=360, help="Wall budget per replay")
+    parser.add_argument("--fitted", action="store_true", help="Also prove the fit and calibration count products")
     args = parser.parse_args()
-    result = replay_fixtures(args.bundle.resolve(), args.expected, args.destination.absolute(), args.seconds)
+    result = replay_fixtures(args.bundle.resolve(), args.expected, args.destination.absolute(), args.seconds,
+                             fitted=args.fitted)
     print(json.dumps({"accepted": result["original"]["theorem"], "rejected": list(result["controls"])}))
 
 

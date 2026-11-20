@@ -159,6 +159,7 @@ theorem PreparedCurve.radius_components {domain sensor} (p : PreparedCurve domai
 private theorem PreparedCurve.branch_candidate {domain sensor} (p : PreparedCurve domain sensor)
     {s : ProxyCalibration.Segment} (membership : s ∈ p.branches) : s ∈ p.candidates := by
   unfold PreparedCurve.branches at membership
+  dsimp only at membership
   split at membership
   · exact List.mem_of_mem_take membership
   · exact membership
@@ -172,6 +173,7 @@ private theorem PreparedCurve.branches_nodup {domain sensor} (p : PreparedCurve 
   have original : p.segments.Nodup := ProxyCurveTransport.segments_nodup p.first p.rest p.valid
   have candidates : p.candidates.Nodup := (original.filter _).filter _
   unfold PreparedCurve.branches
+  dsimp only
   split
   · exact List.Nodup.sublist (List.take_sublist 1 _) candidates
   · exact candidates
@@ -304,8 +306,9 @@ theorem PreparedCurve.nominal_branch_ae {domain sensor} (p : PreparedCurve domai
       subst rest
       filter_upwards [] with x member
       have nominal := AffineRegionBounds.bounds_sound p.nominalProof member
-      have atValue : f.realValue x = (band.1 : ℝ) :=
-        le_antisymm (by simpa only [← same] using nominal.2) nominal.1
+      have upper : f.realValue x ≤ (band.2 : ℝ) := nominal.2
+      rw [← same] at upper
+      have atValue : f.realValue x = (band.1 : ℝ) := le_antisymm upper nominal.1
       have active := (List.mem_filter.mp (p.branch_candidate (s := s) (by simp [branches]))).2
       have closed : s.x0 ≤ band.1 ∧ band.1 ≤ s.x1 := by
         simpa [ProxyCurveTransport.relevant,band,same] using active
@@ -386,6 +389,7 @@ private def relevantSegments (child : Region) (f : Form) (segments : List ProxyC
 private theorem relevantSegments_sublist (child : Region) (f : Form) (segments : List ProxyCalibration.Segment) :
     (relevantSegments child f segments).Sublist segments := by
   unfold relevantSegments
+  dsimp only
   split
   · exact (List.take_sublist 1 _).trans List.filter_sublist
   · exact List.filter_sublist
@@ -412,6 +416,7 @@ private theorem singleton_of_unique {α : Type*} {xs : List α} {s : α}
   rw [List.mem_singleton]
   exact ⟨only x, fun h => h.symm ▸ picked⟩
 
+open scoped Classical in
 /-- The actual clipped cells select exactly one original segment almost
 everywhere in a checked subregion of the prepared calibration domain. -/
 theorem PreparedCurve.cells_active_ae {root sensor} (p : PreparedCurve root sensor)
@@ -438,8 +443,9 @@ theorem PreparedCurve.cells_active_ae {root sensor} (p : PreparedCurve root sens
   let accepts := fun s : ProxyCalibration.Segment =>
     decide (x ∈ AffineEventIntegral.bandDomain child f (s.x0,s.x1))
   have accepted (s : ProxyCalibration.Segment) : accepts s = true ↔
-      x ∈ AffineRegionBounds.domain child.rows ∧ ProxyCalibration.inside (s.x0,s.x1) (f.realValue x) :=
-    decide_eq_true_eq
+      x ∈ AffineRegionBounds.domain child.rows ∧ ProxyCalibration.inside (s.x0,s.x1) (f.realValue x) := by
+    simp only [accepts, decide_eq_true_eq]
+    rfl
   have mapped : activeRegions (p.cells child) x = (ordered.filter accepts).map cell := by
     simp only [activeRegions, PreparedCurve.cells, partitionCurve, List.filter_map, Function.comp_def,
       AffineEventIntegral.clipBand_domain, ordered, accepts, cell, f]
@@ -453,9 +459,9 @@ theorem PreparedCurve.cells_active_ae {root sensor} (p : PreparedCurve root sens
           le_antisymm (by simpa only [←collapsed] using bounds.2) bounds.1
         let hits := p.branches.filter fun t => decide (t.x0 ≤ span.1 ∧ span.1 ≤ t.x1)
         have coversSpan : s.x0 ≤ span.1 ∧ span.1 ≤ s.x1 := by
-          have atKnot : ProxyCalibration.inside (s.x0,s.x1) (span.1 : ℝ) := by
-            simpa only [location] using valid
-          exact ⟨by exact_mod_cast atKnot.1, by exact_mod_cast atKnot.2⟩
+          change ProxyCalibration.inside (s.x0,s.x1) (f.realValue x) at valid
+          rw [location] at valid
+          exact ⟨by exact_mod_cast valid.1, by exact_mod_cast valid.2⟩
         have hit : s ∈ hits := List.mem_filter.mpr ⟨used, decide_eq_true coversSpan⟩
         have only (t : ProxyCalibration.Segment) (ht : t ∈ hits) : t = s := by
           obtain ⟨member, covers⟩ := List.mem_filter.mp ht
@@ -625,6 +631,7 @@ private theorem activeRegions_length_map {α β : Type*} (parts : List (Region �
   classical
   simp only [activeRegions, List.filter_map, Function.comp_def, List.length_map]
 
+open scoped Classical in
 private theorem count_cells (cells : List (Region × ProxyCalibration.Segment))
     (next : Region × ProxyCalibration.Segment → CalibrationPartition)
     (count : ∀ c ∈ cells, ∀ᵐ x ∂(volume : Measure (Fin 2 → ℝ)),
@@ -647,6 +654,7 @@ private theorem count_cells (cells : List (Region × ProxyCalibration.Segment))
     by_cases inside : x ∈ AffineRegionBounds.domain c.1.rows <;>
       simp [activeRegions, List.filter_cons, inside, Nat.add_comm]
 
+open scoped Classical in
 /-- The joint calibration cells used by the replay count one shared
 nuisance point exactly once almost everywhere. Null pruned branches are
 accounted for by their original clipping constraints. -/
@@ -719,15 +727,8 @@ theorem partitionCalibration_setIntegral {root : Region} (sensors : List (Prepar
   let piece := fun c : Region × List LocalSensor => (AffineRegionBounds.domain c.1.rows).indicator weight
   have cover := partitionCalibration_active_ae sensors base within checked
   have localIntegrable (c : Region × List LocalSensor) (used : c ∈ parts) :
-      IntegrableOn weight (AffineRegionBounds.domain c.1.rows) := by
-    apply integrable.mono_measure (Measure.restrict_mono_ae ?_)
-    filter_upwards [cover] with x count
-    intro position
-    by_contra outside
-    have present : c ∈ activeRegions parts x := by simp [activeRegions, used, position]
-    have empty : activeRegions parts x = [] :=
-      List.length_eq_zero_iff.mp (by simpa only [if_neg outside] using count)
-    simp [empty] at present
+      IntegrableOn weight (AffineRegionBounds.domain c.1.rows) :=
+    integrable.mono_set (partitionCalibration_roster sensors base used).1
   have sumPieces (cs : List (Region × List LocalSensor))
       (all : ∀ c ∈ cs, IntegrableOn weight (AffineRegionBounds.domain c.1.rows)) :
       Integrable (fun x => (cs.map fun c => piece c x).sum) μ ∧
@@ -829,7 +830,7 @@ private def momentContribution (domain : Region) (fs : List Form) (mass : ℚ) (
     | some lag => do
       let forward ← strictMoment domain fs mass lag
       let backward ← strictMoment domain fs mass lag.reverse
-      return (forward, backward, AffineEventIntegral.tieMass lag mass)
+      pure (forward, backward, AffineEventIntegral.tieMass lag mass)
   let signed (f : Form) (radius : ℚ) : GeometryM FirstMoment := do
     let lower ← signedMoment domain fs (f.shift (-radius)) (!upper)
     let upperMoment ← signedMoment domain fs (f.shift radius) upper
@@ -1045,8 +1046,9 @@ theorem integrate_valid {domains : List Region} {area : ℚ} {target : Response}
         have recorded := List.all_eq_true.mp ready.2.2 s used
         exact (show s.intervalNoiseWidth = none ∧ s.reading.1 < s.reading.2 by
           simpa [Sensor.fittedOK,fitted] using recorded).2
-      exact ⟨ready.1, widths, replay, hb, by simpa [hb] using accepted.symm⟩
-  · simp [integrate, ready] at accepted
+      exact ⟨ready.1, widths, replay, rfl, by simpa [hb] using accepted.symm⟩
+  · rw [integrate, if_neg ready] at accepted
+    cases accepted
 
 /-- Every fitted density is attached to an actual point-reading instrument.
 Interval-only observations can enter as separate censoring events. -/
