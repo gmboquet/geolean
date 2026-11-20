@@ -73,3 +73,21 @@ scheduled under the GeoLean environment tasks. The
 [research import list](../lean/GeoLean/Research.lean) preserves research
 modules with inherited elaboration errors. Prioritize repairs by exact
 formal consumers and preserve original theorem statements and provenance.
+
+## Retained execution records
+
+- `GL-ENV-LINUX` built the pinned toolchain dependencies and standalone
+  libraries on Linux aarch64. It verified a 77,092-entry export, rejected a
+  wrong manifest pin and replayed all 19 baseline Lean fixtures after an
+  offline restore in a local VM. Independent host approval remains open.
+  [Linux restore record](../release/formal-handoffs/GL-ENV-LINUX/local-aarch64-restore.json)
+- `GL-LIBRARY-LEASE` exercised a locally selected library export, verified
+  import and reuse with fresh input proofs, and rejected a wrong pin and a
+  substituted compiled object. The record identifies the exact approval
+  scope and the remaining release-specific work.
+  [macOS library record](../release/formal-handoffs/GL-LIBRARY-LEASE/macos-cohort-fixture.json)
+- `GL-W39-LANG03` compiled fresh input proofs for three fixed original
+  programs and rejected changed source and a false execution result. Bind
+  this result to the installed SciCert candidate before using it for system
+  qualification.
+  [Bounded-iteration replay record](../release/formal-handoffs/GL-W39-LANG03/macos-bounded-iteration.json)
