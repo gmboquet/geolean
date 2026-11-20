@@ -79,6 +79,11 @@ private def terminal := trace.getLast?.get terminalPresent
 
 theorem mode_ignores_later_error : modeRadius history.maps.1 line mode trace = 1/2 := by decide +kernel
 
+theorem wide_mode_refuses_nonnegative :
+    ¬ provesNonnegative line mode (modeRadius history.maps.1 line mode trace) := by
+  rw [mode_ignores_later_error]
+  decide +kernel
+
 private def solution (t : ℝ) : RealPoint := (t,0)
 
 private theorem laws (entry : Stage × Forcing) (member : entry ∈ history.stages) :
@@ -116,6 +121,7 @@ theorem interior_integral :
 #print axioms stale_stage_refused
 #print axioms changed_disposition_refused
 #print axioms mode_ignores_later_error
+#print axioms wide_mode_refuses_nonnegative
 #print axioms interior_integral
 
 end ContinuousTrajectoryReadoutFixture

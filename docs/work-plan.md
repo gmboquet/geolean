@@ -155,6 +155,7 @@ formal consumers and preserve original theorem statements and provenance.
   · [Registration fixtures](../tests/lean/accept/RegisteredFEMInputs.lean)
   · [Archived history replay](../release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/local-retained-history.json)
   · [Registered development replay](../release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/local-registered-publication.json)
+  · [Owned replay with fresh inputs](../release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/local-owned-registered-publication.json)
 - `GL-E2E-CHRONOLOGY` and `GL-E2E-FOSSIL-LIKELIHOOD` replay the archived
   protocol, temporal context and original observation CSVs. Lean checks the
   calendar conversions and shared-age covariance for three date groups,
@@ -172,12 +173,16 @@ formal consumers and preserve original theorem statements and provenance.
   and checks that the normalizer enclosure contains the published nominal
   value. The registered readout theorem covers every time in a mode using
   the intersecting trajectory segments and the continuum FEM forcing law.
-  The joint posterior proof propagates those pointwise errors through each
-  mode integral and the common normalizer. The matched registered inputs
-  and the positive posterior normalizer still need a shared replay.
+  The development replay now uses the same registered publication for
+  both continuous modes. It encloses a positive common normalizer and
+  the four history-mode probabilities using the original fitted counts.
+  The proof constructs an affine ODE solution at the registered initial
+  state and rejects a changed readout digest. The SciCert candidate's
+  shared-age projection and publication remain open.
   [Source-bound fitted count theorem](../lean/GeoLean/Statistics/E2EFossilPosterior.lean)
   · [Joint mode theorems](../lean/GeoLean/Statistics/E2EJointFittedModes.lean)
   · [Registered readout bound](../lean/GeoLean/Statistics/E2ETrajectoryReadout.lean)
   · [Development fitted-count replay](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-fitted-counts.json)
   · [Archived affine mode replay](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-affine-modes.json)
-  · [Replay command](proof-environment.md#controlled-study-observations)
+  · [Registered posterior replay](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-registered-posterior.json)
+  · [Replay command](proof-environment.md#registered-affine-posterior)

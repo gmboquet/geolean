@@ -64,7 +64,8 @@
     "lean/GeoLean/Dynamics/AffineForcedFlow.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/AffineForcedFlow.lean",
       "upstream_sha256": "885c18ed1aba020ca89773c84aefa3d5a36d9c99cad0035844abb8f85a034a53",
-      "standalone_sha256": "104b0e645b260431a14de4d621503e36fa204ba3b1cb507145bda91d1697a0fc"
+      "standalone_sha256": "cdaf860239d20a38f2a4a10835755e0d65434985ece95bef6366652c1cecf7a9",
+      "adaptation": "Align the projected derivative with the unfolded augmented affine solution on Lean 4.24."
     },
     "lean/GeoLean/Dynamics/AffineMultirateSource.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/AffineMultirateSource.lean",
@@ -325,7 +326,7 @@
       "source": "scicert/proofs/SciCert/FEM/MixedSquareProblem.lean",
       "upstream_sha256": "c5570aeadd2c275f9dd3e5c8fd97f18a19812ac17ac7bbed884691bf3d5df902",
       "standalone_sha256": "4a7c27a1d9499f9f6017d94474e18330fd4aa199f573f0c3c4c169ad75d74c55",
-      "adaptation": "Resolve the restricted-measure instance and chart composition, preserving the Poincaré and equilibrium statements."
+      "adaptation": "Resolve the restricted-measure instance and chart composition, preserving the Poincar\u00e9 and equilibrium statements."
     },
     "lean/GeoLean/FEM/MixedSquareQoI.lean": {
       "source": "scicert/proofs/SciCert/FEM/MixedSquareQoI.lean",
@@ -1575,13 +1576,18 @@
     },
     "lean/GeoLean/Statistics/E2EObservationReplay.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "f98b18230004b34f90d95910b871f786ac6174b9916be96c407b9f37e53b9c50",
-      "adaptation": "Bind strict protocol and temporal context documents, measured original CSVs, shared dates and censored conditional likelihoods."
+      "standalone_sha256": "5c3808a3a537411186039190fa324e8e79681c7a2f42f304955f16970c298e64",
+      "adaptation": "Bind strict protocol and temporal context documents, measured original CSVs, shared dates and censored conditional likelihoods. Also verify the original affine JSON and readout CSV attachment sizes and measured digests."
+    },
+    "lean/GeoLean/Statistics/E2ERegisteredPosterior.lean": {
+      "source": "GeoLean original",
+      "standalone_sha256": "3356742d2ad5df19b32437fba6fd6db96cdfeb3179b4ff570afe3f28fafee951",
+      "adaptation": "Combine a source-bound registered continuous trajectory with original fitted count products to certify the positive normalizer and both layers of posterior probabilities."
     },
     "lean/GeoLean/Statistics/E2ETrajectoryReadout.lean": {
       "source": "GeoLean original",
-      "adaptation": "Restrict each readout error calculation to the actual mode intersections and connect the resulting continuous integral bounds to the registered continuum FEM output.",
-      "standalone_sha256": "b8299669af10f3f52b610670ee2a53f2d52b9ac007b3552f23a741188782dc3d"
+      "adaptation": "Restrict each readout error calculation to the actual mode intersections and connect the resulting continuous integral bounds to the registered continuum FEM output. Use the exact checked publication trace, certify nonnegativity on each continuous mode from the pointwise error, and integrate the resulting bounds.",
+      "standalone_sha256": "d31c4c5b6894629e2642fc61021e637156f2332da6e3cdf32253ad7dfded8871"
     },
     "lean/GeoLean/Statistics/FEMMean.lean": {
       "source": "scicert/proofs/SciCert/Statistics/FEMMean.lean",

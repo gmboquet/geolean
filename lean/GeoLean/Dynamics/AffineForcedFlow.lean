@@ -57,7 +57,7 @@ theorem exists_history_solution (h : History) (slow : Bool) (forcing : ℝ)
   have fullDerivative t := flow_derivative A start (h.initial.value.real,1) t
   have initialized : augmented start = (h.initial.value.real,1) := flow_initial _ _ _
   have unitDerivative (t : ℝ) : HasDerivAt (fun u => (augmented u).2) 0 t := by
-    simpa [A, generator] using (fullDerivative t).hasFDerivAt.snd.hasDerivAt
+    simpa [augmented, A, generator] using (fullDerivative t).hasFDerivAt.snd.hasDerivAt
   have unit (t : ℝ) : (augmented t).2 = 1 := by
     have invariant := is_const_of_deriv_eq_zero
       (fun u => (unitDerivative u).differentiableAt) (fun u => (unitDerivative u).deriv) t start
