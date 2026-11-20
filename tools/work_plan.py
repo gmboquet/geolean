@@ -15,6 +15,11 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "provenance/scicert-formal-task-handoffs.json"
 LEDGER = ROOT / "provenance/scicert-plan/release/work-items.json"
 HANDOFF_PREFIX = "GL-"
+REQUEST_PREFIX = "PROOF-REQUEST-"
+
+
+def request_for(artifact_id):
+    return REQUEST_PREFIX + artifact_id.removeprefix(HANDOFF_PREFIX)
 
 
 @dataclass(frozen=True)
@@ -25,6 +30,7 @@ class Task:
     depends: tuple[str, ...]
     action: str
     done: str
+    external_depends: tuple[str, ...] = ()
 
 
 def build_register():
@@ -40,10 +46,11 @@ def build_register():
     )
     tasks = {}
 
-    def add(identifier, owner, action, done, depends=(), minutes=20):
+    def add(identifier, owner, action, done, depends=(), minutes=20, external_depends=()):
         if not identifier.startswith(HANDOFF_PREFIX) or identifier in tasks:
             raise ValueError(f"Invalid or duplicate GeoLean task: {identifier}")
-        tasks[identifier] = Task(identifier, owner, minutes, tuple(depends), action, done)
+        tasks[identifier] = Task(identifier, owner, minutes, tuple(depends), action, done,
+                                 tuple(external_depends))
 
     for artifact in manifest["artifacts"]:
         key = artifact["id"]
@@ -120,27 +127,41 @@ def build_register():
             "named declaration axioms, selected original-source and import identities and residual premises.",
             "An actual, scoped proof and runtime audit. Record any open scientific premise or proof limit.",
             (f"{key}-REPLAY-POSITIVE", f"{key}-REPLAY-NEGATIVE"), minutes=20)
+        handoff_prerequisites = [f"{key}-AUDIT"]
+        if artifact.get("scicert_request_prerequisites"):
+            request = request_for(key)
+            binding = f"{key}-BIND-REQUEST"
+            add(binding, owner,
+                f"Take the candidate request from SciCert's {request}. Match its version, "
+                "original input identities, target, model and upstream receipt roles to the audited proof. "
+                "Record its exact statement and remaining premises. If the audit covers a provisional fixture, "
+                "record the exact original-input replay or additional proof needed and complete it as a continuation.",
+                "A request-to-proof binding with the required original-input result or a named open obligation. "
+                "Retain the standalone audit as scoped evidence while the request binding is open.",
+                (f"{key}-AUDIT",), minutes=20, external_depends=(request,))
+            handoff_prerequisites.append(binding)
         add(f"{key}-HANDOFF", owner,
             f"Publish the versioned formal interface, proof and fixture evidence to {', '.join(consumers)}. "
             "Include the exact statement and premises, source/objects, environment, observed replay, "
             "audit and limitations. Supply the verified proof inputs for fresh SciCert consumer replay.",
             "A candidate-bound GeoLean artifact ready for SciCert's external input task, or a named proof blocker.",
-            (f"{key}-AUDIT",), minutes=15)
+            handoff_prerequisites, minutes=15)
     return tasks
 
 
 def continuation(identifier, tasks):
-    match = re.fullmatch(r"(.+-CHANGE)-([0-9]{2})", identifier)
+    match = re.fullmatch(r"(.+-(?:CHANGE|BIND-REQUEST))-([0-9]{2})", identifier)
     if match is None:
         return None
     prefix, number = match[1], int(match[2])
-    original = tasks.get(f"{prefix}-01")
+    original = tasks.get(f"{prefix}-01") if prefix.endswith("-CHANGE") else tasks.get(prefix)
     if original is None or number < 2:
         return None
-    return Task(identifier, original.owner, 25, (f"{prefix}-{number - 1:02d}",),
-                "Apply the one next proof subgoal or source change recorded by the preceding task. "
+    previous = prefix if number == 2 and original.identifier == prefix else f"{prefix}-{number - 1:02d}"
+    return Task(identifier, original.owner, 25, (previous,),
+                "Apply the one next proof subgoal, source change or original-input replay recorded by the preceding task. "
                 "Keep the test command and expected result attached to the source and input revision.",
-                "One formal implementation result and the exact continuation or closure needed by READY.")
+                "One scoped formal result and the exact continuation or remaining obligation for the parent result.")
 
 
 def validate(tasks):
@@ -156,6 +177,7 @@ def validate(tasks):
     for task in tasks.values():
         if not task.identifier.startswith(HANDOFF_PREFIX) or not 0 < task.minutes < 30:
             raise ValueError(f"Invalid GeoLean task or time estimate: {task.identifier}")
+    expected_requests = {}
     for artifact in manifest["artifacts"]:
         key = artifact["id"]
         if not (ROOT / artifact["geolean_source"]).exists():
@@ -167,6 +189,14 @@ def validate(tasks):
             raise ValueError(f"Missing formal proof dependency for {key}")
         if f"{key}-AUDIT" not in tasks[f"{key}-HANDOFF"].depends:
             raise ValueError(f"Missing formal audit for {key}")
+        if artifact.get("scicert_request_prerequisites"):
+            binding = f"{key}-BIND-REQUEST"
+            expected_requests[binding] = (request_for(key),)
+            if binding not in tasks[f"{key}-HANDOFF"].depends or f"{key}-AUDIT" not in tasks[binding].depends:
+                raise ValueError(f"Missing formal request binding or audit for {key}")
+    actual_requests = {name: task.external_depends for name, task in tasks.items() if task.external_depends}
+    if actual_requests != expected_requests:
+        raise ValueError("SciCert request prerequisites differ from the formal handoff manifest")
     tuple(TopologicalSorter({name: task.depends for name, task in tasks.items()}).static_order())
 
 
@@ -187,10 +217,16 @@ def validate_pair(tasks, scicert_root):
         "GEOLEAN-IN-" + artifact["id"].removeprefix(HANDOFF_PREFIX): artifact["id"] + "-HANDOFF"
         for artifact in artifacts
     }
-    dependencies = {name: task.depends for name, task in tasks.items()}
+    expected_requests = {
+        request_for(artifact["id"]): tuple(artifact["scicert_request_prerequisites"])
+        for artifact in artifacts if artifact.get("scicert_request_prerequisites")
+    }
+    dependencies = {name: (*task.depends, *task.external_depends) for name, task in tasks.items()}
     seen_intakes = set()
+    seen_requests = set()
+    phases = {}
     for row in listing[1:]:
-        name, _, _, minutes, prerequisites = row.split("\t")
+        name, phase, _, minutes, prerequisites = row.split("\t")
         if name in dependencies or name.startswith(HANDOFF_PREFIX):
             raise ValueError(f"SciCert task conflicts with GeoLean ownership: {name}")
         if not 0 < int(minutes) < 30:
@@ -202,11 +238,22 @@ def validate_pair(tasks, scicert_root):
             raise ValueError(f"Incorrect GeoLean prerequisite for SciCert task {name}")
         if producer:
             seen_intakes.add(name)
+        if name.startswith(REQUEST_PREFIX):
+            if phase != "prepare" or expected_requests.get(name) != required:
+                raise ValueError(f"Incorrect SciCert request prerequisites for {name}")
+            seen_requests.add(name)
         dependencies[name] = required
+        phases[name] = phase
 
     missing_intakes = expected_producers.keys() - seen_intakes
     if missing_intakes:
         raise ValueError(f"Missing SciCert intake tasks: {sorted(missing_intakes)}")
+    missing_requests = expected_requests.keys() - seen_requests
+    if missing_requests:
+        raise ValueError(f"Missing SciCert request tasks: {sorted(missing_requests)}")
+    for request in expected_requests:
+        if any(phases.get(name) not in {"prepare", "implement"} for name in dependencies[request]):
+            raise ValueError(f"SciCert request {request} depends on candidate validation")
     for artifact in artifacts:
         intake = "GEOLEAN-IN-" + artifact["id"].removeprefix(HANDOFF_PREFIX)
         for consumer in artifact["scicert_task_inputs"]:
@@ -217,7 +264,8 @@ def validate_pair(tasks, scicert_root):
     if missing:
         raise ValueError(f"Unknown prerequisites in combined plan: {sorted(missing)}")
     tuple(TopologicalSorter(dependencies).static_order())
-    print(f"Checked {len(dependencies) - len(tasks)} SciCert tasks and {len(expected_producers)} cross-repository handoffs.")
+    print(f"Checked {len(dependencies) - len(tasks)} SciCert tasks, {len(expected_requests)} SciCert requests "
+          f"and {len(expected_producers)} GeoLean handoffs.")
 
 
 def main():
@@ -243,7 +291,8 @@ def main():
         for identifier in order:
             if identifier.startswith(args.prefix.upper()):
                 task = tasks[identifier]
-                print(f"{identifier}\t{task.owner}\t{task.minutes}\t{', '.join(task.depends) or '—'}")
+                prerequisites = ", ".join((*task.depends, *task.external_depends)) or "—"
+                print(f"{identifier}\t{task.owner}\t{task.minutes}\t{prerequisites}")
     else:
         identifier = args.identifier.upper()
         task = tasks.get(identifier) or continuation(identifier, tasks)
@@ -251,6 +300,8 @@ def main():
             parser.error(f"Unknown GeoLean task {identifier}. Use list to find an owned task.")
         print(f"{task.identifier} | {task.owner} | {task.minutes} minutes")
         print(f"Depends on\n{', '.join(task.depends) or 'None'}")
+        if task.external_depends:
+            print(f"Depends on (SciCert)\n{', '.join(task.external_depends)}")
         print(f"Execute\n{task.action}")
         print(f"Exit evidence\n{task.done}")
 

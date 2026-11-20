@@ -6,10 +6,10 @@ preserved. References to other SciCert source, tools, data or historical
 artifacts resolve in that checkout. [The snapshot inventory](snapshot.json)
 records the exact SHA-256 of each included file.
 
-The [GeoLean work plan](../../docs/work-plan.md) is the execution guide for
-the standalone proof library. Use the original material here for canonical
-requirements, prerequisite checks, task reservations, test scenarios
-and scientific acceptance.
+Use this archived snapshot for canonical requirements, prerequisite checks,
+test scenarios and scientific acceptance criteria. Assign formal work from
+the [GeoLean register](../../docs/work-plan.md) and system work from the
+[SciCert register](../../../scicert/docs/implementation-tasks.md).
 
 - [Implementation plan](docs/implementation-plan.md), [completion requirements](docs/completion-plan.md), and [dispatch](docs/parallel-work-plan.md)
 - [Formal subsystem boundary](docs/architecture.md)

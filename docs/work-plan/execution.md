@@ -17,10 +17,16 @@
    selected module with `lake`, then run `lake env lean` on the resolved
    fixture. Record commands, exact source and actual proof output.
 4. Inspect the named axiom reports and exact statement. Record every
-   residual assumption, proof failure and scope limit. Publish the
-   `GL-*-HANDOFF` with the existing compiler/environment and proof
-   identities. The SciCert task named in the manifest retrieves it through
-   `GEOLEAN-IN-*`.
+   residual assumption, proof failure and scope limit. For `GL-*-BIND-REQUEST`,
+   retrieve the SciCert request named by `show`. Compare the original input
+   identities and the versioned model, target and premises with the audit.
+   If the audit used a fixture, record the exact remaining proof or replay
+   command. Track the first follow-up as `GL-*-BIND-REQUEST-02` and link its
+   result to the binding. Keep the candidate handoff open while a required
+   original input or proof result is missing.
+5. Publish `GL-*-HANDOFF` with the audit, applicable request identity,
+   compiler/environment and proof identities. The SciCert task named in the
+   manifest retrieves it through `GEOLEAN-IN-*`.
 
 ## Standalone environment
 

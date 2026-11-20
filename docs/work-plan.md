@@ -9,8 +9,9 @@ provenance and statistical procedures, independent system review, and release
 decisions.
 
 The [handoff manifest](../provenance/scicert-formal-task-handoffs.json)
-assigns each cross-repository formal artifact one GeoLean producer and names
-its SciCert consumers. The manifest follows the formal responsibilities in
+assigns each cross-repository formal artifact one GeoLean producer, names its
+SciCert consumers and lists SciCert request prerequisites where applicable.
+The manifest follows the formal responsibilities in
 the [pinned SciCert planning baseline](../provenance/scicert-plan/README.md)
 at `70bedd863f9854d7c922280b2efc7a35a4ca5fca`. Shared W/check IDs identify
 requirements and consumer acceptance. Executable GeoLean task IDs start
@@ -24,16 +25,17 @@ Run these commands from the GeoLean root.
 python3 tools/work_plan.py list GL-W39-LANG03
 python3 tools/work_plan.py show GL-W39-LANG03-CHANGE-01
 python3 tools/work_plan.py show GL-E2E-INVERSE-UQ-REPLAY-POSITIVE
+python3 tools/work_plan.py show GL-E2E-INVERSE-UQ-BIND-REQUEST
 python3 tools/work_plan.py list GL-PILOT-FLOODING-R03
 python3 tools/work_plan.py check
 python3 tools/work_plan.py check --scicert-root ../scicert
 ```
 
-The paired check reads the register in `../scicert`, compares the handoff
-manifests and checks the combined dependency graph. It verifies that each
-SciCert intake task explicitly depends on the expected GeoLean producer.
+The paired check reads both registers, compares their handoff manifests and
+checks the combined dependency graph. It verifies unique ownership, exact
+SciCert request and GeoLean handoff dependencies, and prerequisite order.
 
-The register contains 154 formal outputs with 1,386 ordered tasks. Each row
+The register contains 154 formal outputs with 1,440 ordered tasks. Each row
 assigns one operation, owner, prerequisites, instructions and exit evidence.
 Estimate 15–25 minutes of active work. If an edit exposes another proof
 subgoal, record its exact file, command and expected result and assign a
@@ -63,16 +65,19 @@ fixture command and actual outcome. SciCert's installed candidate supplies
 the actual request and checks the consumed proof and scientific scope
 against its own inputs.
 
-For example, `GL-W39-LANG03-AUDIT` precedes
-`GL-W39-LANG03-HANDOFF`. The SciCert intake
-`GEOLEAN-IN-W39-LANG03` requires that handoff and SciCert's
-`IMPLEMENTATION-READY` before it can validate the installed request.
+The 54 `GL-*-BIND-REQUEST` tasks consume named `PROOF-REQUEST-*` records
+from SciCert and the associated GeoLean audit. For example,
+`GL-W39-LANG03-BIND-REQUEST` uses `PROOF-REQUEST-W39-LANG03` and
+`GL-W39-LANG03-AUDIT`. It establishes the candidate match needed by
+`GL-W39-LANG03-HANDOFF`. SciCert's `GEOLEAN-IN-W39-LANG03` then consumes
+the handoff after its own `IMPLEMENTATION-READY` gate.
 
-Proof design and reference fixtures can use the pinned contracts before
-field inputs and installed candidates arrive. When a formal result requires
-an adopted case-specific contract, record the exact input or supplying
-owner and keep the result open. Use the existing wire formats for actual
-proof and consumer records.
+Scope, implementation and standalone fixture work can use the pinned
+contracts before candidate requests arrive. If a required original input
+or adoption record is pending, record the exact missing item and its owner
+in the binding task. Complete any original-input replay in a numbered
+continuation before closing the candidate handoff. Use the existing wire
+formats for actual proof and consumer records.
 
 ## Starting evidence
 
