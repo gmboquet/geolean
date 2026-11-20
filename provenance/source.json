@@ -13,8 +13,8 @@
     "lean/GeoLean.lean": {
       "source": "scicert/proofs/SciCert.lean",
       "upstream_sha256": "9f1e034a27ead5fe83f970dce63d8355c86354c04478f0969e002767bace63ae",
-      "standalone_sha256": "9a11e314826260dd285fe3ed5b0d4c0950318d38239545794a80ea0b42e077cf",
-      "adaptation": "Added the verified canonical wire library to the standalone imports. Expose the selected-root graph proof and fixture modules in Lake targets. Expose the verified scientific term wire and elaboration module. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Expose and audit the source-bound method dispatcher."
+      "standalone_sha256": "5f9d7f6619ada30a36f9454135aeee5336669a7e6cd9479ff3949f0fed764d1b",
+      "adaptation": "Added the verified canonical wire library to the standalone imports. Expose the selected-root graph proof and fixture modules in Lake targets. Expose the verified scientific term wire and elaboration module. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Expose and audit the source-bound method dispatcher. Expose and audit the exact Bernoulli report arithmetic."
     },
     "lean/GeoLean/Analysis.lean": {
       "source": "scicert/proofs/SciCert/Analysis.lean",
@@ -3539,8 +3539,8 @@
     "tests/lean/AxiomAudit.lean": {
       "source": "lean/tests/AxiomAudit.lean",
       "upstream_sha256": "8e76317240650aa6e11ad9ebce2cb8478ab5784118f9de81f72af6719940bff2",
-      "standalone_sha256": "eddfa5cf0f5777f4db3fc2793504bff1c28ece2ac570c7168d641128a990632b",
-      "adaptation": "Audited named strict decoder and canonical preimage theorems in the standalone library. Audit the public graph decoding, selected-root and canonical presentation theorems. Audit scientific typing, information flow, decoding and evaluation. Prove and audit invariance under object storage permutation. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Verify rejection of a stability witness for a foreign matrix. Expose and audit the source-bound method dispatcher."
+      "standalone_sha256": "37cc8bb258e5d6bc29b83a069c06dbf68e7faacab5afd14c78afb35ca22a42b1",
+      "adaptation": "Audited named strict decoder and canonical preimage theorems in the standalone library. Audit the public graph decoding, selected-root and canonical presentation theorems. Audit scientific typing, information flow, decoding and evaluation. Prove and audit invariance under object storage permutation. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Verify rejection of a stability witness for a foreign matrix. Expose and audit the source-bound method dispatcher. Expose and audit the exact Bernoulli report arithmetic."
     },
     "tests/lean/accept/CanonicalCompletenessTests.lean": {
       "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalCompletenessTests.lean",
