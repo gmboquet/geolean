@@ -48,6 +48,8 @@ python3 tools/replay_scientific_methods.py --output /path/to/new/method-report.j
 The command compares the executable Lean dispatcher with the pinned original
 packets and reference expectations, including adverse objects and hash
 requests. The standard Lean check audits the named soundness theorems.
+Use `--lean "$LEAN"` with an existing compiled library on `LEAN_PATH` to
+replay directly against restored imports.
 Per-packet proof exports and installed release qualification use separate checks.
 
 `tools/bootstrap_dependencies.py` can populate a new dependency project from the checksum-pinned source archives in [the dependency lock](../provenance/lean-archive-sources.json). Its `--help` lists offline archive seeds and optional precompiled caches.
