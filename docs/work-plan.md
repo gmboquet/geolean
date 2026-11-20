@@ -81,6 +81,11 @@ formal consumers and preserve original theorem statements and provenance.
   wrong manifest pin and replayed all 19 baseline Lean fixtures after an
   offline restore in a local VM. Independent host approval remains open.
   [Linux restore record](../release/formal-handoffs/GL-ENV-LINUX/local-aarch64-restore.json)
+- `GL-ENV-MACOS` restored the historically approved 48,892-entry Darwin
+  arm64 environment and replayed three original program proofs in that
+  restored copy. Approval of a new standalone release environment remains
+  open.
+  [macOS restore record](../release/formal-handoffs/GL-ENV-MACOS/historical-bundle-restore.json)
 - `GL-LIBRARY-LEASE` exercised a locally selected library export, verified
   import and reuse with fresh input proofs, and rejected a wrong pin and a
   substituted compiled object. The record identifies the exact approval
