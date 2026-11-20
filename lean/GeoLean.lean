@@ -1,3 +1,4 @@
+import GeoLean.Wire.CanonicalCompleteness
 import GeoLean.Finite
 import GeoLean.Units
 import GeoLean.Physics

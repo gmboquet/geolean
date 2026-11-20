@@ -3,6 +3,13 @@ import GeoLeanExamples.Bernoulli
 import GeoLean.Semantics
 import GeoLean.General.ScientificTypes
 import GeoLean.General.SourceCorrespondence
+import GeoLean.Wire.CanonicalCompleteness
+
+#print axioms GeoLean.Wire.Grammar.decoder_sound
+#print axioms GeoLean.Wire.Grammar.decoder_complete
+#print axioms GeoLean.Wire.Canonical.canonicalizeBytesFast_complete
+#print axioms GeoLean.Wire.Canonical.hashPreimage_meaning_iff
+#print axioms GeoLean.Wire.Canonical.geoleanHashPreimage_meaning_iff
 
 #print axioms GeoLean.badCount_mono
 #print axioms GeoLean.badCount_conj
