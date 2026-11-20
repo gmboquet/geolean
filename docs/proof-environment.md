@@ -52,6 +52,13 @@ Use `--lean "$LEAN"` with an existing compiled library on `LEAN_PATH` to
 replay directly against restored imports.
 Per-packet proof exports and installed release qualification use separate checks.
 
+`GeoLean.Scientific.Methods.certifyRequestedMethodRoot` checks a selected
+method root against the original statement request. It compares the complete
+canonical statement, including its context. Its soundness theorem relates the
+original packet, selected reference, and parsed request to the proved
+proposition under the recorded assumptions. The host confirms selected object
+digests using the reported canonical preimages.
+
 `tools/bootstrap_dependencies.py` can populate a new dependency project from the checksum-pinned source archives in [the dependency lock](../provenance/lean-archive-sources.json). Its `--help` lists offline archive seeds and optional precompiled caches.
 
 A replay establishes the formal proposition checked by Lean with the stated hypotheses and imported foundations. An empirical application still requires evidence for its premises.

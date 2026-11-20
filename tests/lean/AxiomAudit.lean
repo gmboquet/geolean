@@ -188,3 +188,6 @@ import GeoLean.Wire.CanonicalCompleteness
 
 #print axioms GeoLean.Scientific.Roots.chooseRiskAtoms_mem
 #print axioms GeoLean.Scientific.Roots.chooseRiskAtoms_unique
+
+#print axioms GeoLean.Scientific.Methods.CheckedStatementRequest.original
+#print axioms GeoLean.Scientific.Methods.RequestedMethodRoot.sound
