@@ -14,7 +14,29 @@ Record the manifest SHA-256 in independent host configuration. Pass that approve
 python3 tools/proof_environment.py verify --bundle "$BUNDLE" --expected "$APPROVED_SHA256"
 ```
 
+The verifier also reads the original SciCert proof-environment version 0.2
+inventory. Use the host-approved digest of its original manifest bytes.
+GeoLean exports use the GeoLean format identifier.
+
 The Python class `geolean.core.lean_bridge.LeanInstallation` uses the approved bundle's `data` directory, manifest and digest. Point it at the compiler in `data/toolchain/bin/lean` and dependency directory in `data/project/.lake/packages`. The function `geolean.core.owned_kernel.check_owned_source` checks a trusted template against that installation and returns source, compiler, object, and axiom identities. Trusted callers supply the Lean template and expected declaration names. Keep producer input as structured data when generating a proof.
+
+Pass the owned root modules for the recipe. GeoLean resolves their owned
+imports and binds the complete ordered cohort. Each input replay must name
+at least one declaration to audit. Exported owned libraries become visible
+after their proof-environment session has verified its closing inventory.
+
+Run the three retained bounded-iteration fixtures through the owned replay
+path with a host-approved bundle.
+
+```sh
+python3 tools/replay_bounded_iteration.py --bundle "$BUNDLE" \
+  --expected "$APPROVED_SHA256" --destination /path/to/new/replay
+```
+
+The resulting directory contains each exact source, its retained reference,
+the GeoLean proof input and compiled object, and a report. The report records
+the fresh kernel checks and the rejection of changed source and an incorrect
+execution result. This procedure covers the fixed original-source fixtures.
 
 `tools/bootstrap_dependencies.py` can populate a new dependency project from the checksum-pinned source archives in [the dependency lock](../provenance/lean-archive-sources.json). Its `--help` lists offline archive seeds and optional precompiled caches.
 
