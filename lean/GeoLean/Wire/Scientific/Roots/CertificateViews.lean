@@ -38,6 +38,72 @@ def insertRisk (chosen : List RiskAtomData) (candidate : RiskAtomData) : List Ri
   | some previous => if preferredRisk previous candidate then chosen
       else candidate::chosen.filter (fun a => a.event != candidate.event)
 
+theorem insertRisk_mem {chosen : List RiskAtomData} {candidate atom : RiskAtomData}
+    (member : atom ∈ insertRisk chosen candidate) : atom = candidate ∨ atom ∈ chosen := by
+  cases prior : chosen.find? (fun a => a.event == candidate.event) with
+  | none => simpa [insertRisk, prior] using member
+  | some previous =>
+    by_cases keep : preferredRisk previous candidate = true
+    · exact Or.inr (by simpa [insertRisk, prior, keep] using member)
+    · have inserted : atom ∈ candidate :: chosen.filter (fun a => a.event != candidate.event) := by
+        simpa [insertRisk, prior, keep] using member
+      rcases List.mem_cons.mp inserted with same | filtered
+      · exact Or.inl same
+      · exact Or.inr (List.mem_filter.mp filtered).1
+
+theorem insertRisk_unique {chosen : List RiskAtomData} (candidate : RiskAtomData)
+    (unique : (chosen.map RiskAtomData.event).Nodup) :
+    ((insertRisk chosen candidate).map RiskAtomData.event).Nodup := by
+  cases prior : chosen.find? (fun a => a.event == candidate.event) with
+  | none =>
+    have fresh : candidate.event ∉ chosen.map RiskAtomData.event := by
+      intro member
+      obtain ⟨old, located, same⟩ := List.mem_map.mp member
+      exact List.find?_eq_none.mp prior old located (by simp [same])
+    simp [insertRisk, prior, fresh, unique]
+  | some previous =>
+    by_cases keep : preferredRisk previous candidate = true
+    · simpa [insertRisk, prior, keep] using unique
+    · let filtered := chosen.filter (fun a => a.event != candidate.event)
+      have fresh : candidate.event ∉ filtered.map RiskAtomData.event := by
+        intro member
+        obtain ⟨old, located, same⟩ := List.mem_map.mp member
+        have different := (List.mem_filter.mp located).2
+        simp [same] at different
+      have retained : (filtered.map RiskAtomData.event).Nodup :=
+        unique.sublist (List.filter_sublist.map RiskAtomData.event)
+      simpa only [insertRisk, prior, if_neg keep, List.map_cons, List.nodup_cons] using And.intro fresh retained
+
+def chooseRiskAtoms (atoms : List RiskAtomData) : List RiskAtomData :=
+  atoms.foldl insertRisk []
+
+private theorem foldedRisk_mem {chosen atoms : List RiskAtomData} {atom : RiskAtomData}
+    (member : atom ∈ atoms.foldl insertRisk chosen) : atom ∈ chosen ∨ atom ∈ atoms := by
+  induction atoms generalizing chosen with
+  | nil => exact Or.inl member
+  | cons first rest induction =>
+    rcases induction (chosen := insertRisk chosen first) member with inserted | remaining
+    · rcases insertRisk_mem inserted with same | prior
+      · exact Or.inr (List.mem_cons.mpr (Or.inl same))
+      · exact Or.inl prior
+    · exact Or.inr (List.mem_cons_of_mem first remaining)
+
+theorem chooseRiskAtoms_mem {atoms : List RiskAtomData} {atom : RiskAtomData}
+    (member : atom ∈ chooseRiskAtoms atoms) : atom ∈ atoms := by
+  simpa using (foldedRisk_mem (chosen := []) member)
+
+private theorem foldedRisk_unique (atoms chosen : List RiskAtomData)
+    (unique : (chosen.map RiskAtomData.event).Nodup) :
+    ((atoms.foldl insertRisk chosen).map RiskAtomData.event).Nodup := by
+  induction atoms generalizing chosen with
+  | nil => exact unique
+  | cons first rest induction =>
+    exact induction (insertRisk chosen first) (insertRisk_unique first unique)
+
+theorem chooseRiskAtoms_unique (atoms : List RiskAtomData) :
+    ((chooseRiskAtoms atoms).map RiskAtomData.event).Nodup :=
+  foldedRisk_unique atoms [] (by simp)
+
 /- Every declared bound is validated. Only the deterministic minimum bound for
    each event is needed by the union proof and therefore contributes hypotheses. -/
 def witnessActivePremises (entries : List Graph.Entry) (witness : RuleWitness) : Option (List (TypedRef "certificate")) :=
@@ -46,7 +112,7 @@ def witnessActivePremises (entries : List Graph.Entry) (witness : RuleWitness) :
     let values ← atoms.mapM (fun r => do
       let atom ← resolveObject entries "risk-atom" riskAtomCodec r
       some atom.payload.value)
-    some (canonicalRefs ((values.foldl insertRisk []).map (fun a => a.bound)))
+    some (canonicalRefs ((chooseRiskAtoms values).map (fun a => a.bound)))
   | _ => witnessPremises entries witness
 
 /- Approval is supplied by the verifier host, never extracted from a bundle.

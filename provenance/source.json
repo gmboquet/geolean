@@ -3156,7 +3156,8 @@
     "lean/GeoLean/Wire/Scientific/Methods/EventUnionRule.lean": {
       "source": "research/semantic-bridge/scientific-methods/EventUnionRule.lean",
       "upstream_sha256": "14893a49b5a78144745550bc035abb8a1360b80886c946e2a424b22c04dc9a3b",
-      "standalone_sha256": "2327996f285599e1ef352aa48581ab465f75e65e38d8137257f25e7e022bc7d2"
+      "standalone_sha256": "542d50bebb560817daf82f10974ea6d80b0a4b453aa3e1746235bcb9aa0b4e45",
+      "adaptation": "Check that risk selection preserves source membership and unique events."
     },
     "lean/GeoLean/Wire/Scientific/Methods/ExactLinearSolution.lean": {
       "source": "research/semantic-bridge/scientific-methods/ExactLinearSolution.lean",
@@ -3283,7 +3284,8 @@
     "lean/GeoLean/Wire/Scientific/Roots/CertificateViews.lean": {
       "source": "research/semantic-bridge/scientific-roots/CertificateViews.lean",
       "upstream_sha256": "3b1ad28c6f34f23a6e3b4f877cf2224b1c0c1b4cadf7ab28e40953e4d75a3ab8",
-      "standalone_sha256": "989af93d70dedcfd44eb84734956dd073fc933ada20c7fe654afdecce493d8fb"
+      "standalone_sha256": "bb6c27de5c8f5d02a9200ed065eef08da6ca70f373e6977c61a14f03c5ecdbd6",
+      "adaptation": "Check that risk selection preserves source membership and unique events."
     },
     "lean/GeoLean/Wire/Scientific/Roots/PrimitiveRules.lean": {
       "source": "research/semantic-bridge/scientific-roots/PrimitiveRules.lean",
@@ -3541,8 +3543,8 @@
     "tests/lean/AxiomAudit.lean": {
       "source": "lean/tests/AxiomAudit.lean",
       "upstream_sha256": "8e76317240650aa6e11ad9ebce2cb8478ab5784118f9de81f72af6719940bff2",
-      "standalone_sha256": "08ec473466eb08c575bbbb05e8832b1d2be3cf90443dc541c1b38e6a38b3275e",
-      "adaptation": "Audited named strict decoder and canonical preimage theorems in the standalone library. Audit the public graph decoding, selected-root and canonical presentation theorems. Audit scientific typing, information flow, decoding and evaluation. Prove and audit invariance under object storage permutation. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Verify rejection of a stability witness for a foreign matrix. Expose and audit the source-bound method dispatcher. Expose and audit the exact Bernoulli report arithmetic. Share the exact Taylor witness check and its source-bound theorem. Bind bounded-mean tails to the decoded procedure parameters."
+      "standalone_sha256": "299fb9bdc1c5db38efae890b4e1490899ff629b347ab414b0d095077bc77e38c",
+      "adaptation": "Audited named strict decoder and canonical preimage theorems in the standalone library. Audit the public graph decoding, selected-root and canonical presentation theorems. Audit scientific typing, information flow, decoding and evaluation. Prove and audit invariance under object storage permutation. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Verify rejection of a stability witness for a foreign matrix. Expose and audit the source-bound method dispatcher. Expose and audit the exact Bernoulli report arithmetic. Share the exact Taylor witness check and its source-bound theorem. Bind bounded-mean tails to the decoded procedure parameters. Check that risk selection preserves source membership and unique events."
     },
     "tests/lean/accept/CanonicalCompletenessTests.lean": {
       "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalCompletenessTests.lean",

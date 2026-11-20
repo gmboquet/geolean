@@ -123,7 +123,7 @@ def certifyEventUnion {entries approval reference} (fuel : Nat) (unique : Graph.
   let goal ← closeStatement view.conclusion
   let described ← describeJoint unique goal.proposition
   let values ← atoms.mapM (validateUnionAtom fuel unique view described.data)
-  let chosen := (values.foldl insertRisk []).mergeSort (fun a b => decide (a.event.raw.digest ≤ b.event.raw.digest))
+  let chosen := (chooseRiskAtoms values).mergeSort (fun a b => decide (a.event.raw.digest ≤ b.event.raw.digest))
   if _events : described.data.events.map (fun event => event.reference) = chosen.map (fun atom => atom.event) then
    let bounded ← certifyEventBounds fuel unique view described.data.experiment chosen described.data.events
    if _sum : bounded.1 = (chosen.map (fun atom => atom.failure.value)).sum then
