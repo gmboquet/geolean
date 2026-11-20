@@ -3220,7 +3220,8 @@
     "lean/GeoLean/Wire/Scientific/Roots/PrimitiveRules.lean": {
       "source": "research/semantic-bridge/scientific-roots/PrimitiveRules.lean",
       "upstream_sha256": "a51845da18509c9f3a0d8fdf9613b66c44a94bdc07f958c3a42fd20f4abbb44a",
-      "standalone_sha256": "a84cb1ab0b4bf3f78660f818f49f2b8e92d4f705c17f6237adfa4fa8eb1e89b7"
+      "standalone_sha256": "bbc8a08f24aa2bb1478e8f86ba10aa216e8816205501defa2edbddab243f8ca4",
+      "adaptation": "Verify rejection of a stability witness for a foreign matrix."
     },
     "lean/GeoLean/Wire/Scientific/Roots/ProofConstruction.lean": {
       "source": "research/semantic-bridge/scientific-roots/ProofConstruction.lean",
@@ -3471,8 +3472,8 @@
     "tests/lean/AxiomAudit.lean": {
       "source": "lean/tests/AxiomAudit.lean",
       "upstream_sha256": "8e76317240650aa6e11ad9ebce2cb8478ab5784118f9de81f72af6719940bff2",
-      "standalone_sha256": "9b07fd436a6b8bed881343075a4d22b19cceb2a0bdfd619c0f50ceee475a67c3",
-      "adaptation": "Audited named strict decoder and canonical preimage theorems in the standalone library. Audit the public graph decoding, selected-root and canonical presentation theorems. Audit scientific typing, information flow, decoding and evaluation. Prove and audit invariance under object storage permutation. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate."
+      "standalone_sha256": "51ca321e9460d2549609fd15b87dccef248bcd02ee02f5ec8b85ad4981f80805",
+      "adaptation": "Audited named strict decoder and canonical preimage theorems in the standalone library. Audit the public graph decoding, selected-root and canonical presentation theorems. Audit scientific typing, information flow, decoding and evaluation. Prove and audit invariance under object storage permutation. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Verify rejection of a stability witness for a foreign matrix."
     },
     "tests/lean/accept/CanonicalCompletenessTests.lean": {
       "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalCompletenessTests.lean",

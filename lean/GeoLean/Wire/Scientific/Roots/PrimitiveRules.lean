@@ -114,6 +114,14 @@ def certifyCoreLeaf {entries Γ input} (unique : Graph.UniqueEntries entries) :
     else none
   | _,_ => none
 
+/-- A stability witness for a different object cannot certify the requested matrix. -/
+theorem foreign_matrix_stability_rejected {entries : List Graph.Entry} {Γ : Context}
+    (unique : Graph.UniqueEntries entries) (requested supplied : TypedRef "matrix")
+    (matrix : MatrixView entries requested) (bound : CheckedTerm Γ (.quantity dimensionless))
+    (lower : RationalLiteral) (foreign : supplied ≠ requested) :
+    (certifyCoreLeaf unique (.stability supplied lower) (.matrixStable requested matrix bound)).isNone = true := by
+  simp [certifyCoreLeaf, foreign]
+
 def certifyLeafProposition {entries Γ input} (unique : Graph.UniqueEntries entries) (witness : RuleWitness) :
     (proposition : TypedProposition entries Γ input) → Option (PLift (∀ world ρ,propositionMeaning unique world proposition ρ))
   | .core atom => do
