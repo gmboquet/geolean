@@ -23,6 +23,27 @@ def require_compiler_success(exit_code, diagnostics, failure_code):
         raise VerificationError('RESOURCE_LIMIT',diagnostics[-4000:])
     raise VerificationError(failure_code,diagnostics[-4000:])
 
+def kill_compiler(child):
+    try:
+        if os.name == 'posix':
+            os.killpg(child.pid, signal.SIGKILL)
+        else:
+            child.kill()
+    except ProcessLookupError:
+        pass
+
+def run_unmeasured(command, *, cwd=None, environment, timeout):
+    with subprocess.Popen(command, cwd=cwd, env=environment, stdin=subprocess.DEVNULL,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                          start_new_session=os.name == 'posix') as child:
+        try:
+            stdout, stderr = child.communicate(timeout=timeout)
+        except BaseException:
+            kill_compiler(child)
+            child.wait()
+            raise
+        return subprocess.CompletedProcess(command, child.returncode, stdout, stderr)
+
 class LeanInstallation:
     def __init__(self,compiler,dependency_directory,*,environment_root=None,environment_manifest=None,
                  expected_environment=None,timeout=60,artifact_directory=None,owned_library=None,owned_library_digest=None,
@@ -50,10 +71,10 @@ class LeanInstallation:
             self._approved_owned_catalog=read_approved_catalog(owned_library_catalog,owned_library_catalog_digest)
         self._library_temporary=tempfile.TemporaryDirectory(prefix='geolean-library-')
         self.library_cache=Path(self._library_temporary.name)
-        result=subprocess.run([str(self.compiler),'--version'],env=self.environment(),text=True,capture_output=True,timeout=10)
+        result=run_unmeasured([str(self.compiler),'--version'],environment=self.environment(),timeout=10)
         require(result.returncode==0 and '4.24.0' in result.stdout and '797c613' in result.stdout,'UNSUPPORTED_LEAN_TOOLCHAIN');self.version=result.stdout.strip()
         require(self.version==self.proof_environment.manifest['compiler']['version'],'ENVIRONMENT_COMPILER_VERSION')
-        commit=subprocess.run([str(self.compiler),'--githash'],env=self.environment(),text=True,capture_output=True,timeout=10)
+        commit=run_unmeasured([str(self.compiler),'--githash'],environment=self.environment(),timeout=10)
         require(commit.returncode==0 and commit.stdout.strip()=='797c613eb9b6d4ec95db23e3e00af9ac6657f24b','UNSUPPORTED_LEAN_TOOLCHAIN')
         self.compiler_digest=raw_digest(self.compiler.read_bytes())
     @property
@@ -68,8 +89,7 @@ class LeanInstallation:
     def run_compiler(self, command, *, cwd, timeout, kind):
         """Run an owned input or method compilation, optionally retaining child measurements."""
         if self.compiler_measurements is None:
-            return subprocess.run(command, cwd=cwd, env=self.environment(), text=True,
-                                  capture_output=True, timeout=timeout), None
+            return run_unmeasured(command, cwd=cwd, environment=self.environment(), timeout=timeout), None
         from .proof_environment import file_hash
 
         source = cwd / command[-1]
@@ -93,10 +113,7 @@ class LeanInstallation:
                 finally:
                     if child.returncode is None:
                         if pid == 0:
-                            try:
-                                os.killpg(child.pid, signal.SIGKILL)
-                            except ProcessLookupError:
-                                pass
+                            kill_compiler(child)
                             _, status, usage = os.wait4(child.pid, 0)
                         child.returncode = os.waitstatus_to_exitcode(status)
             elapsed = monotonic_ns() - started
