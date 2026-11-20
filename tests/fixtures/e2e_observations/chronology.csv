@@ -1,0 +1,4 @@
+chronology_id,partition,age_min_bp,age_max_bp,age_law,unit,shared_error_group,origin
+fit-age,fit,1000,1100,uniform_discrete_integer,years_BP,chronology-fit,controlled
+calibration-age,calibration,900,1000,uniform_discrete_integer,years_BP,chronology-calibration,controlled
+confirmation-age,confirmation,800,900,uniform_discrete_integer,years_BP,chronology-confirmation,controlled

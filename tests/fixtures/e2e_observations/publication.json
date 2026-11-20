@@ -1,0 +1,116 @@
+{
+  "count_bands": [
+    {
+      "history": "history_gradual",
+      "lower": "217961/1000000",
+      "observation": "fit-fossil-a",
+      "upper": "108981/500000"
+    },
+    {
+      "history": "history_pulsed",
+      "lower": "33229/250000",
+      "observation": "fit-fossil-a",
+      "upper": "132917/1000000"
+    },
+    {
+      "history": "history_gradual",
+      "lower": "131843/500000",
+      "observation": "fit-fossil-b",
+      "upper": "263687/1000000"
+    },
+    {
+      "history": "history_pulsed",
+      "lower": "643497/1000000",
+      "observation": "fit-fossil-b",
+      "upper": "321749/500000"
+    },
+    {
+      "history": "history_gradual",
+      "lower": "77111/500000",
+      "observation": "calibration-fossil-a",
+      "upper": "154223/1000000"
+    },
+    {
+      "history": "history_pulsed",
+      "lower": "26433/500000",
+      "observation": "calibration-fossil-a",
+      "upper": "52867/1000000"
+    },
+    {
+      "history": "history_gradual",
+      "lower": "686313/1000000",
+      "observation": "calibration-fossil-b",
+      "upper": "343157/500000"
+    },
+    {
+      "history": "history_pulsed",
+      "lower": "153251/500000",
+      "observation": "calibration-fossil-b",
+      "upper": "306503/1000000"
+    },
+    {
+      "history": "history_gradual",
+      "lower": "47761/200000",
+      "observation": "confirmation-fossil-a",
+      "upper": "119403/500000"
+    },
+    {
+      "history": "history_pulsed",
+      "lower": "259491/1000000",
+      "observation": "confirmation-fossil-a",
+      "upper": "64873/250000"
+    },
+    {
+      "history": "history_gradual",
+      "lower": "93253/1000000",
+      "observation": "confirmation-fossil-b",
+      "upper": "46627/500000"
+    },
+    {
+      "history": "history_pulsed",
+      "lower": "198037/500000",
+      "observation": "confirmation-fossil-b",
+      "upper": "15843/40000"
+    }
+  ],
+  "dates": [
+    {
+      "group": "chronology-fit",
+      "mass": "1/101",
+      "mean_bp": "1050/1",
+      "mean_ce": "900/1",
+      "size": 101,
+      "variance": "850/1"
+    },
+    {
+      "group": "chronology-calibration",
+      "mass": "1/101",
+      "mean_bp": "950/1",
+      "mean_ce": "1000/1",
+      "size": 101,
+      "variance": "850/1"
+    },
+    {
+      "group": "chronology-confirmation",
+      "mass": "1/101",
+      "mean_bp": "850/1",
+      "mean_ce": "1100/1",
+      "size": 101,
+      "variance": "850/1"
+    }
+  ],
+  "temporal_targets": [
+    {
+      "date": "fit-age",
+      "identity": "sha256:37886a78c532f4cd5dcba3b5e4e52ac047aecd014bb98a54ddedf29c1eeae846"
+    },
+    {
+      "date": "calibration-age",
+      "identity": "sha256:4b6aa668dbda4087ba7354069132541040b4f6579983df1eec5d1432b053e495"
+    },
+    {
+      "date": "confirmation-age",
+      "identity": "sha256:4e738a22e58b0b001662ec706b0666afbc22fda59ab2a601de04672edb6d8bed"
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import Mathlib.Tactic
 namespace GeoLean.Statistics.E2EChronologyObservations
 
 open GeoLean.Wire GeoLean.Wire.Fields
-open GeoLean.Statistics.E2EFossilCounts (OriginalCountRow plainCsv)
+open GeoLean.Statistics.E2EFossilCounts (OriginalCountRow decimalCell? plainCsv)
 open scoped BigOperators
 
 private def fields? : Value → Option (List (String × Value))
@@ -48,8 +48,8 @@ private def dateRow (cells : List String) : Option DateRow := do
   let [name, part, lo, hi, law, unit, group, origin] := cells | none
   guard (law = "uniform_discrete_integer" ∧ unit = "years_BP" ∧ origin = "controlled" ∧
     !name.isEmpty ∧ !group.isEmpty)
-  let lower ← lo.toNat?
-  let upper ← hi.toNat?
+  let lower ← decimalCell? lo
+  let upper ← decimalCell? hi
   guard (lower ≤ upper ∧ upper ≤ 10000000)
   return ⟨name,⟨group,part,lower,upper⟩⟩
 
@@ -281,10 +281,42 @@ theorem registeredCovarianceTable_eq (groups : List DateGroup) :
       registeredCovarianceTable groups := by
   simp only [registeredCovarianceTable, registeredPairCovariance_eq]
 
+/-- Shared draws produce a positive semidefinite covariance on the dated
+records, including repeated copies of a group. -/
+theorem registeredCovariance_psd {ι : Type*} [Fintype ι]
+    (group : ι → DateGroup) (weight : ι → ℚ) :
+    0 ≤ ∑ i, ∑ j, weight i * weight j * registeredPairCovariance (group i) (group j) := by
+  let groups := Finset.univ.image group
+  let w := fun g i => if group i = g then weight i else 0
+  have splitEntry (i j : ι) :
+      weight i * weight j * registeredPairCovariance (group i) (group j) =
+        ∑ g ∈ groups, (w g i * w g j) * g.variance := by
+    rw [Finset.sum_eq_single (group i)]
+    · rw [registeredPairCovariance_eq]
+      by_cases equal : group i = group j
+      · simp [w, registeredCovarianceEntry, equal]
+      · simp [w, registeredCovarianceEntry, equal, Ne.symm equal]
+    · intro g _ notGroup
+      simp [w, Ne.symm notGroup]
+    · intro absent
+      exact (absent (Finset.mem_image.mpr ⟨i, Finset.mem_univ _, rfl⟩)).elim
+  simp_rw [splitEntry]
+  rw [Finset.sum_comm]
+  simp_rw [Finset.sum_comm (s := Finset.univ) (t := groups)]
+  refine Finset.sum_nonneg (fun g _ => ?_)
+  have diagonal : (∑ j, ∑ i, (w g i * w g j) * g.variance) =
+      g.variance * (∑ i, w g i)^2 := by
+    simp only [← Finset.sum_mul, ← Finset.mul_sum, pow_two]
+    ring
+  rw [diagonal]
+  have nonnegative : 0 ≤ g.variance := by simpa using shared_covariance_psd g [1]
+  exact mul_nonneg nonnegative (sq_nonneg _)
+
 #print axioms comesFrom_sound
 #print axioms mean_formula
 #print axioms variance_formula
 #print axioms shared_covariance_psd
 #print axioms registeredCovarianceTable_eq
+#print axioms registeredCovariance_psd
 
 end GeoLean.Statistics.E2EChronologyObservations

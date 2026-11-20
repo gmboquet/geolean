@@ -1,0 +1,7 @@
+observation_id,partition,chronology_id,specimen_id,classified_taxon,observed_count,censoring,count_lower,count_upper,preservation_group,detection_group,classification_group,unit,origin
+fit-fossil-a,fit,fit-age,fit-specimen-a,taxon_a,3,none,3,3,preservation-fit,detection-fit,classification-fit,count,controlled
+fit-fossil-b,fit,fit-age,fit-specimen-b,taxon_b,2,right,2,inf,preservation-fit,detection-fit,classification-fit,count,controlled
+calibration-fossil-a,calibration,calibration-age,calibration-specimen-a,taxon_a,4,none,4,4,preservation-calibration,detection-calibration,classification-calibration,count,controlled
+calibration-fossil-b,calibration,calibration-age,calibration-specimen-b,taxon_b,1,left,0,1,preservation-calibration,detection-calibration,classification-calibration,count,controlled
+confirmation-fossil-a,confirmation,confirmation-age,confirmation-specimen-a,taxon_a,2,none,2,2,preservation-confirmation,detection-confirmation,classification-confirmation,count,controlled
+confirmation-fossil-b,confirmation,confirmation-age,confirmation-specimen-b,taxon_b,3,right,3,inf,preservation-confirmation,detection-confirmation,classification-confirmation,count,controlled

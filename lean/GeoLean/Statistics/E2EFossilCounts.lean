@@ -165,22 +165,28 @@ private def columnNames : List String :=
    "observed_count", "censoring", "count_lower", "count_upper", "preservation_group",
    "detection_group", "classification_group", "unit", "origin"]
 
+/-- Decode a decimal CSV field using the verified wire decimal fold. This also
+accepts leading zeroes, as did the original decimal CSV reader. -/
+def decimalCell? (text : String) : Option Nat :=
+  let digits := text.toList
+  if !digits.isEmpty && digits.all Char.isDigit then some (Grammar.DecimalValue digits) else none
+
 private def readRow (cells : List String) : Option OriginalCountRow := do
   let [name, partition, group, specimen, classified, countText, censorText, lower, upper,
        preservation, detection, classification, unit, origin] := cells | none
   guard (unit = "count" ∧ origin = "controlled" ∧ !name.isEmpty ∧ !group.isEmpty)
   guard ([specimen,preservation,detection,classification].all (fun name => !name.isEmpty))
-  let count ← countText.toNat?
+  let count ← decimalCell? countText
   guard (count ≤ 1024)
   let censor ← match censorText with
     | "none" => do
-      guard (lower.toNat? = some count ∧ upper.toNat? = some count)
+      guard (decimalCell? lower = some count ∧ decimalCell? upper = some count)
       pure Censoring.uncensored
     | "left" => do
-      guard (lower.toNat? = some 0 ∧ upper.toNat? = some count)
+      guard (decimalCell? lower = some 0 ∧ decimalCell? upper = some count)
       pure Censoring.left
     | "right" => do
-      guard (lower.toNat? = some count ∧ upper = "inf")
+      guard (decimalCell? lower = some count ∧ upper = "inf")
       pure Censoring.right
     | _ => none
   return ⟨⟨name, partition, group, classified, count, censor⟩, specimen, preservation, detection, classification⟩
