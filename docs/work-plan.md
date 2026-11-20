@@ -137,3 +137,11 @@ formal consumers and preserve original theorem statements and provenance.
   matching registered numerical report and trajectory remains open.
   [Composition theorem](../lean/GeoLean/Dynamics/RegisteredFEMReplay.lean)
   · [Registration fixtures](../tests/lean/accept/RegisteredFEMInputs.lean)
+- `GL-E2E-CHRONOLOGY` and `GL-E2E-FOSSIL-LIKELIHOOD` replay the archived
+  protocol, temporal context and original observation CSVs. Lean checks the
+  calendar conversions and shared-age covariance for three date groups,
+  and 12 conditional likelihood bands for six counts across two histories.
+  Both replays also prove four input refusals. Composition with the
+  registered numerical and trajectory results remains open.
+  [macOS replay](../release/formal-handoffs/GL-E2E-CHRONOLOGY/macos-retained-observations.json)
+  · [Offline Linux replay](../release/formal-handoffs/GL-E2E-CHRONOLOGY/linux-retained-observations.json)
