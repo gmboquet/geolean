@@ -11,6 +11,21 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / "provenance/scicert-plan"
+INSTALLED = "CANDIDATE-INSTALLED"
+E2E_BRANCHES = {
+    "solver_fem": ("W42-E2E01", ()),
+    "coupled_dynamics": ("W43-E2E01", ("solver_fem",)),
+    "chronology": ("W46-E2E01", ("coupled_dynamics",)),
+    "fossil_likelihood": ("W46-E2E01", ("chronology",)),
+    "forward_uq": ("W45-E2E01", ("coupled_dynamics", "chronology")),
+    "inverse_uq": ("W45-E2E01", ("coupled_dynamics", "fossil_likelihood")),
+    "identification": ("W47-E2E01", ("forward_uq", "inverse_uq")),
+    "statistical_coverage": ("W44-E2E01", ("forward_uq", "inverse_uq", "identification")),
+}
+
+
+def branch_key(branch):
+    return f"E2E-{branch.upper().replace('_', '-')}"
 
 
 @dataclass(frozen=True)
@@ -98,7 +113,7 @@ def build_register():
             ident = f"{key}-RUN"
             add(ident, owner,
                 f"Select one executable control that distinguishes {key} from false acceptance. "
-                f"Work-level acceptance: {row['acceptance']} "
+                f"Check requirement: {requirement} "
                 f"Start from this ledger command and narrow to the relevant fixture: {row['verification_command']}",
                 "Command plus observed result and evidence for the stated control. Create further "
                 "numbered runs when multiple independent controls are required.",
@@ -139,26 +154,67 @@ def build_register():
         }]
         for check in entries:
             proof_check(check["id"], row, check)
+        step_results = []
+        plan_sources = (assignment, "docs/work-plan/packages.md",
+                        "provenance/scicert-plan/release/work-items.json")
+        for number, step in enumerate(row.get("execution_steps", []), start=1):
+            key = f"{ident}-STEP-{number:02d}-EXECUTE"
+            add(key, package,
+                f"Advance one exact input, proof or consumer artifact from this ledger step. {step} "
+                "Name the check, file, command and one expected observation before starting.",
+                "Exact observed output and remaining scope. Record each unresolved part "
+                "as a continuation or explicit external dependency.",
+                (f"{ident}-SCOPE",), minutes=25, sources=plan_sources)
+            step_results.append(key)
+        for number, negative in enumerate(row.get("negative_cases", []), start=1):
+            key = f"{ident}-NEG-{number:02d}"
+            add(f"{key}-FIXTURE", package,
+                f"Prepare one work-level adverse input for {ident}: {negative} "
+                "Record which check implementation and editable file it exercises.",
+                "Original positive input, isolated change, and exact expected rejection or retained scope.",
+                (f"{ident}-SCOPE",), minutes=25, sources=plan_sources)
+            add(f"{key}-RUN", package,
+                "Retrieve the selected check's READY evidence and invoke its recorded command on "
+                "this adverse input. Compare observed outcome with the fixture expectation.",
+                "One observable adverse result under the correct candidate, or the named blocked dependency.",
+                (f"{key}-FIXTURE",), minutes=25, sources=plan_sources)
+            step_results.append(f"{key}-RUN")
         add(f"{ident}-CLOSE", package,
             f"Read all {ident} handoffs and compare them with the work-level acceptance and "
             "follow-through in the ledger. Verify uncovered work and external scientific "
             "dependencies are explicitly recorded.",
             "One status for the GeoLean contribution to this item. Record the exact consumer "
             "and evidence. SciCert retains its own qualification decision.",
-            (*(f"{entry['id']}-HANDOFF" for entry in entries),
+            (*(f"{entry['id']}-HANDOFF" for entry in entries), *step_results,
              *(f"{dependency}-CLOSE" for dependency in row["depends_on"])),
             minutes=20, sources=(assignment, "provenance/scicert-plan/release/work-items.json"))
 
     pilots = load("contracts/pilot-support.json")
+    pilot_graphs = []
+    pilot_capacity = []
+    pilot_fresh_runs = []
+    extra_delivery_checks = {
+        "WILDFIRE": "W52-PIL03", "HAB": "W52-PIL04",
+        "RIVER_FORMATION": "W52-PIL05", "RESERVOIR_FORMATION": "W52-PIL06",
+    }
     for case in pilots["cases"]:
         case_id = case["id"]
         path = ("docs/work-plan/pilots.md", "provenance/scicert-plan/contracts/pilot-support.json")
         charter = case["capability_delivery"]["planned_support_charter"]
+        adoption = f"PILOT-{case_id}-CHARTER"
+        data = f"CASE-{case_id}-DATA"
+        producer = f"CASE-{case_id}-PRODUCER"
+        delivery = f"CASE-{case_id}-DELIVERY"
+        add(adoption, f"{data}/PP07/PP08",
+            f"Obtain the current domain and registry decisions for {charter}. Record the adopted signed "
+            "scope, useful thresholds, supported input envelope and independent partition plan.",
+            "Exact charter identity and adoption record, or the named pending domain/registry decision.",
+            (f"DISPATCH-{data}-START",), minutes=20, sources=path)
+        attach("W52-PIL01-HANDOFF", (adoption,))
+        attach("W40-PIL02-HANDOFF", (adoption,))
+        case_handoffs = []
         for index, regime in enumerate(case["required_regimes"], start=1):
             key = f"PILOT-{case_id}-R{index:02d}"
-            data = f"CASE-{case_id}-DATA"
-            producer = f"CASE-{case_id}-PRODUCER"
-            delivery = f"CASE-{case_id}-DELIVERY"
             add(f"{key}-MAP", data,
                 f"In the {case_id} section of the pilot plan, select the cell {regime}. "
                 f"Record the adopted target, declared model family, support, risk and error limits "
@@ -187,6 +243,26 @@ def build_register():
                 "One bound, audited node and the list of still-open nodes. All required "
                 "continuations must be accounted for before the scenario runs.",
                 (f"{key}-WITNESS", "W48-PIL01-SCOPE"), minutes=25, sources=path)
+            add(f"{key}-READY", delivery,
+                "Reconcile the proof-node continuations with the adopted regime and its native closure. "
+                "Check that every required node and edge has audited original-input evidence.",
+                "Exact regime graph and scope ready to replay. Record the unmet obligation if closure is open.",
+                (f"{key}-BIND", adoption), minutes=20, sources=path)
+            add(f"{key}-NATIVE", delivery,
+                "Replay the closed native proof graph through the installed candidate for this regime.",
+                "Observed graph result with input, environment, node and edge identities.",
+                (f"{key}-READY", INSTALLED), minutes=25, sources=path)
+            pilot_graphs.append(f"{key}-NATIVE")
+            add(f"{key}-COLD", f"{delivery}/PP09",
+                "Measure one cold replay on the adopted representative workload under its resource limits.",
+                "Run identity and observed time/memory, proof outcomes and applicable limits.",
+                (f"{key}-NATIVE",), minutes=25, sources=path)
+            add(f"{key}-WARM", f"{delivery}/PP09",
+                "Measure the same representative workload with the eligible warm cache. "
+                "Verify a fresh per-input kernel check and record differences.",
+                "Comparable measured warm run tied to the cold result and the same candidate.",
+                (f"{key}-COLD",), minutes=25, sources=path)
+            pilot_capacity.append(f"{key}-WARM")
             controls = {
                 "POSITIVE": case["positive_acceptance"],
                 "NEGATIVE": case["negative_acceptance"],
@@ -198,7 +274,7 @@ def build_register():
                     f"Use the case-specific requirement: {requirement}",
                     "One command and observed verdict against the independent expectation "
                     "on the exact candidate, with untested nodes still named.",
-                    (f"{key}-BIND", f"{key}-PERTURB") if kind == "NEGATIVE" else (f"{key}-BIND",),
+                    (f"{key}-NATIVE", f"{key}-PERTURB") if kind == "NEGATIVE" else (f"{key}-NATIVE",),
                     minutes=25, sources=path)
             add(f"{key}-HANDOFF", delivery,
                 f"Attach the {regime} executions and limits to the case suite "
@@ -208,6 +284,25 @@ def build_register():
                 "or mandatory evidence keeps the applicable requirement open.",
                 tuple(f"{key}-{kind}" for kind in controls), minutes=15, sources=path)
 
+            case_handoffs.append(f"{key}-HANDOFF")
+        if case_id in extra_delivery_checks:
+            attach(f"{extra_delivery_checks[case_id]}-HANDOFF", case_handoffs)
+
+        fresh = f"PILOT-{case_id}-FRESH"
+        add(f"{fresh}-INPUT", data,
+            f"Select one permitted unused independent input for a required {case_id} regime. "
+            "Record the exact selected regime handoff ID, fresh-input provenance, and comparison target.",
+            "Independent fresh input and its selected regime binding under the frozen charter.",
+            (adoption,), minutes=20, sources=path)
+        add(f"{fresh}-RUN", delivery,
+            "Retrieve the selected regime handoff recorded by the input task. Run the full installed "
+            "workflow from the fresh original input under frozen criteria and the approved host.",
+            "One current fresh-input trial with actual producer, formal, statistical and empirical "
+            "results. An absent regime handoff or missing layer leaves the fresh-input result open.",
+            (f"{fresh}-INPUT", INSTALLED, "W48-PIL02-READY"), minutes=25, sources=path)
+        pilot_fresh_runs.append(f"{fresh}-RUN")
+
+    link_runs = []
     for link in pilots["cross_pilot_links"]:
         key = link["id"]
         path = ("docs/work-plan/pilots.md",)
@@ -216,28 +311,36 @@ def build_register():
             f"Declare both endpoint identities and the shared support/error terms: {link['interface']}",
             "Named upstream and downstream cell IDs and a transfer proof obligation.",
             sources=path)
+        add(f"{key}-INPUTS", "PP01/PP04",
+            "List the exact selected upstream and downstream regime NATIVE task IDs, their root "
+            "digests and support as recorded by MAP. Retrieve those run records before binding the edge.",
+            "One endpoint evidence inventory. Any selected but unavailable native result remains a blocker.",
+            (f"{key}-MAP", *(f"PILOT-{case}-CHARTER" for case in dict.fromkeys([*link["from"], *link["to"]]))),
+            minutes=20, sources=path)
         add(f"{key}-BIND", "PP02/PP04",
-            "Use the selected cells' witness and proof handoffs when available. Connect one "
+            "Use the selected cells' witness and proof handoffs recorded by INPUTS. Connect one "
             "actual transfer edge with checked version, scale, mass/error and shared uncertainty. "
             "Record a continuation for each remaining edge.",
             "Edge root and source/target identities, or the exact upstream cell that still blocks it.",
-            (f"{key}-MAP",), minutes=25, sources=path)
+            (f"{key}-INPUTS",), minutes=25, sources=path)
         add(f"{key}-RUN", "PP02/PP10",
             f"Run the installed graph once with a changed upstream input. {link['test']}",
             "Observed downstream change and stale-edge rejection, with exact proof identities.",
-            (f"{key}-BIND",), minutes=25, sources=path)
+            (f"{key}-BIND", INSTALLED), minutes=25, sources=path)
+        link_runs.append(f"{key}-RUN")
+    attach("W48-PIL01-HANDOFF", (*pilot_graphs, *link_runs))
+    attach("W50-PIL01-HANDOFF", pilot_capacity)
+    attach("W53-PIL02-HANDOFF", pilot_fresh_runs)
 
     e2e = load("contracts/e2e-demonstration.json")
-    branch_work = {
-        "solver_fem": "W42-E2E01", "coupled_dynamics": "W43-E2E01",
-        "chronology": "W46-E2E01", "fossil_likelihood": "W46-E2E01",
-        "forward_uq": "W45-E2E01", "inverse_uq": "W45-E2E01",
-        "identification": "W47-E2E01", "statistical_coverage": "W44-E2E01",
-    }
     for branch in e2e["native_closure_requirements"]["required_branches"]:
-        check = branch_work[branch]
+        check, upstream = E2E_BRANCHES[branch]
         owner = work[check[:3]]["parallel_package"]
-        key = f"E2E-{branch.upper().replace('_', '-')}"
+        key = branch_key(branch)
+        run_dependencies = [f"{key}-MAP", f"{check}-READY", INSTALLED, "W52-E2E01-HANDOFF",
+                            "W51-E2E01-HANDOFF", *(f"{branch_key(name)}-RUN" for name in upstream)]
+        if branch == "statistical_coverage":
+            run_dependencies.append("W49-E2E01-HANDOFF")
         path = ("docs/work-plan/tracks.md",)
         add(f"{key}-MAP", owner,
             f"Read the {branch} row in the controlled study plan. Pick one actual "
@@ -247,7 +350,7 @@ def build_register():
         add(f"{key}-RUN", owner,
             f"Run the {branch} proof from the exact candidate on one original request.",
             "Branch proof/environment/root digests, command, observed result, limits and installed consumer fixture.",
-            (f"{key}-MAP", f"{check}-READY"), minutes=25, sources=path)
+            run_dependencies, minutes=25, sources=path)
         add(f"{key}-MUTATE", owner,
             "Use one changed original input or stale upstream root from the study track's control "
             "column and run the installed consumer on the same candidate.",
@@ -277,7 +380,20 @@ def build_register():
             "the exact result to the next stage.",
             "Stage result with candidate, consumed evidence and explicit remaining blockers.",
             (f"{key}-RUN",), minutes=15, sources=repair_sources)
-    attach("W55-PIL02-HANDOFF", ("AR05-HANDOFF",))
+    repair_runs = []
+    for test in repair["regression_matrix"]:
+        ident = test["id"]
+        add(f"{ident}-FIXTURE", "PP10/PP02",
+            f"Prepare this semantic acceptance control in the pinned planned suite. {test['scenario']}",
+            f"Input fixture and expected outcome. {test['expected']}",
+            ("W55-PIL02-SCOPE",), minutes=20, sources=repair_sources)
+        add(f"{ident}-RUN", "PP10",
+            f"Run the installed public acceptance entry point for {ident}. Check the exact expected result: "
+            f"{test['expected']}",
+            "Recorded invocation and exact candidate, result, exit and on-disk report state.",
+            (f"{ident}-FIXTURE", "AR05-HANDOFF", INSTALLED), minutes=25, sources=repair_sources)
+        repair_runs.append(f"{ident}-RUN")
+    attach("W55-PIL02-HANDOFF", repair_runs)
 
     dispatch_path = "release/parallel-work-packages.json"
     dispatch = load(dispatch_path)
@@ -290,6 +406,49 @@ def build_register():
                 f"Consume when ready: {', '.join(record['consumes_when_available']) or 'none'}.",
                 "One owned input, write path, consumer and next narrow task, or a named missing asset.",
                 sources=(f"provenance/scicert-plan/{dispatch_path}", "docs/work-plan/execution.md"))
+
+    dispatch_sources = ("docs/work-plan/execution.md", f"provenance/scicert-plan/{dispatch_path}")
+    add("INT-G00", "PP08/PP09/PP10",
+        "Record the clean tracked source and authorized proof baseline. Retain the existing "
+        "R01 mutation controls, R02 measured evidence and exact unresolved results.",
+        "Common checkpoint identity, available evidence, and recorded open outcomes.",
+        minutes=20, sources=dispatch_sources)
+    for interface in dispatch["interfaces"]:
+        ident = interface["id"]
+        add(f"{ident}-DRAFT", interface["owner"],
+            f"Write an exact version and a small independently checkable input/output example "
+            f"to {interface['handoff']}. Interface requirement: {interface['contract']}",
+            "Pinned draft contract and consumer fixture, with unresolved choices named.",
+            minutes=25, sources=dispatch_sources)
+    for package in dispatch["packages"]:
+        owner = package["id"]
+        ident = package["publishes_interface"]
+        inputs = package["input_interfaces"]
+        add(f"{ident}-AGREE", owner,
+            f"Review {ident} against the input-interface drafts {', '.join(inputs) or 'for this package'}. "
+            "Replay one canonical consumer fixture and agree exact versions with the affected owners.",
+            "Owned and consumed interface versions and fixture replay, or one explicit open compatibility decision.",
+            ("INT-G00", f"{ident}-DRAFT", *(f"{item}-DRAFT" for item in inputs)),
+            minutes=25, sources=dispatch_sources)
+    add("INT-G01", "PP10",
+        "Review agreement on the ten versioned claim, proof and runtime interfaces. "
+        "Record any incompatible or provisional result against the pinned G01 definition.",
+        "Resolved interface inventory and exact consumer fixtures for installed integration.",
+        ("INT-G00", *(f"{entry['id']}-AGREE" for entry in dispatch["interfaces"])),
+        minutes=20, sources=dispatch_sources)
+    add("INT-G02", "PP02/PP10",
+        "Compare the installed composed PDE/integral, numerical bound, continuous-law mean, "
+        "unit reading and report with the independent reference. Use the pinned G02 exit conditions.",
+        "One composed proof path with exact inputs, claims, premises and negative controls.",
+        ("INT-G01", INSTALLED, "W38-A05-HANDOFF", "W41-A01-HANDOFF", "W42-A03-HANDOFF",
+         "W44-A01-HANDOFF", "W48-A05-HANDOFF"),
+        minutes=25, sources=dispatch_sources)
+    add("INT-G03", "PP10",
+        "Reconcile the G03 profile and conformance matrix with the exact installed candidate. "
+        "Inspect Dynamics/UQ/validation, runtime and actual producer handoffs for missing scope.",
+        "All required profile and conformance outcomes or their specific remaining blockers.",
+        ("INT-G02", *(f"W{number:02d}-CLOSE" for number in range(38, 52))),
+        minutes=25, sources=dispatch_sources)
 
     procedure = ("docs/work-plan/execution.md", "docs/proof-environment.md")
     approved_hosts = []
@@ -324,7 +483,8 @@ def build_register():
             "Independently recorded approval or the named approving owner and unresolved condition.",
             (f"{key}-EXPORT",), sources=procedure)
         add(f"{key}-VERIFY", "PP09",
-            "Use tools/proof_environment.py verify with the approved digest on the second host.",
+            "Use tools/proof_environment.py verify with the approved digest on an independent host "
+            "whose OS and architecture match the exported manifest.",
             "Observed verification with candidate, platform and independent manifest digest.",
             (f"{key}-APPROVAL",), sources=procedure)
         add(f"{key}-RESTORE", "PP09",
@@ -352,6 +512,17 @@ def build_register():
         "Wheel digest, clean environment and selected proof-library identity.",
         ("COMPAT-SCOPE",), minutes=25, sources=compatibility)
     baseline = load("release/parallel-runs/PP02/2026-11-19-bounded-iteration/handoff.json")
+    add("COMPAT-HOST", "PP09",
+        "Record the current host-selected Lean executable, manifest, runtime root and independent digest. "
+        "Verify the selected environment with its format-matching verifier.",
+        "Approved environment record for the installed candidate, or a named missing host decision.",
+        ("COMPAT-SCOPE",), sources=compatibility)
+    add(INSTALLED, "PP02/PP09/PP10",
+        "Install the exact wheel in an isolated environment. Record wheel and source digests, "
+        "verify the selected host binding, and invoke the installed checker version entry point.",
+        "One candidate/install/approved-host record for downstream tests. Repeat this task "
+        "for a changed candidate instead of combining results across builds.",
+        ("COMPAT-BUILD", "COMPAT-HOST"), minutes=25, sources=compatibility)
     compatibility_runs = []
     for number, case in enumerate(baseline["cases"], start=1):
         ident = f"COMPAT-BOUNDED-{number:02d}"
@@ -359,13 +530,13 @@ def build_register():
             f"Replay {case['case']} with its original source digest {case['source_sha256']} "
             "using the installed consumer and independently recorded expected execution and trace.",
             "Exact installed proof receipt or explicit observed scope/failure for the original case.",
-            ("COMPAT-BUILD",), minutes=25, sources=compatibility)
+            (INSTALLED,), minutes=25, sources=compatibility)
         compatibility_runs.append(ident)
     add("COMPAT-LEGACY", "PP02",
         "Replay one frozen historical receipt through the intended supported legacy route and "
         "compare the resolved assumptions, namespace, wire meaning and source identity.",
         "One approved historical replay result and exact compatibility scope.",
-        ("COMPAT-BUILD",), minutes=25, sources=compatibility)
+        (INSTALLED,), minutes=25, sources=compatibility)
     attach("W48-A01-HANDOFF", (*compatibility_runs, "COMPAT-LEGACY"))
 
     def coverage_controls(key, item, owner, paths, label):
@@ -386,7 +557,7 @@ def build_register():
                 f"Run the prepared {suffix.lower()} fixture through the installed consumer "
                 "and compare its output with the expectation.",
                 "One source-bound installed result or a precise failure/blocked input.",
-                (f"{key}-{suffix}-FIXTURE",), minutes=25, sources=paths)
+                (f"{key}-{suffix}-FIXTURE", INSTALLED), minutes=25, sources=paths)
             run_ids.append(f"{key}-{suffix}-RUN")
         return run_ids
 
@@ -422,7 +593,10 @@ def build_register():
             key = f"SOLUTION-{case['id']}"
             scl_runs.extend(coverage_controls(key, case, case.get("owner_package", "PP10"),
                                               solution_sources, group))
-            attach(f"{key}-SCOPE", (f"{ident}-MAP" for ident in case.get("requirements", [])))
+            attach(f"{key}-SCOPE", (
+                *(f"{ident}-MAP" for ident in dict.fromkeys(case.get("requirements", case.get("specification_requirements", [])))),
+                *(f"ASPECT-{aspect}-MAP" for aspect in case.get("aspect_matrix", {})),
+            ))
 
     cross_path = "specification/scientific-language-cross-science.json"
     cross_sources = ("docs/work-plan/tracks.md", f"provenance/scicert-plan/{cross_path}")
@@ -441,7 +615,7 @@ def build_register():
             ident = f"{key}-{suffix}"
             add(ident, "PP10", f"{action} Use the contract case for {case['id']}.",
                 "Candidate, exact request, proof or explicit unresolved premise, and result.",
-                (f"{key}-SCOPE",), minutes=25, sources=cross_sources)
+                (f"{key}-SCOPE", INSTALLED), minutes=25, sources=cross_sources)
             scl_runs.append(ident)
 
     earth_path = "specification/scientific-language-earth-coverage.json"
@@ -457,6 +631,21 @@ def build_register():
             f"for {case['title']}. Use {case['required_source_path']} for its authored source.",
             "Exact adopted task content, source binding and proof/consumer obligations.",
             sources=earth_sources)
+        add(f"{key}-ADOPT", f"{owner}/Earth owner",
+            "Obtain the responsible domain decision and record its exact adopted task, regime, "
+            "meaning and independent scientific evidence requirements.",
+            "Dated domain decision for the exact content, or a named unresolved owner dependency.",
+            (f"{key}-SCOPE",), sources=earth_sources)
+        add(f"{key}-AUTHOR-01", owner,
+            f"Create or revise one scoped fragment of {case['required_source_path']}. Keep original "
+            "task meaning and the explicit typed model/claim/route. Record remaining source fragments.",
+            "One executable source fragment with mapped obligation and reference input.",
+            (f"{key}-SCOPE",), minutes=25, sources=earth_sources)
+        add(f"{key}-ORACLE", "Independent reference owner",
+            f"Prepare one independently derived expected result in {case['independent_reference_artifacts']}. "
+            "Record its assumptions, original input and independence from the candidate.",
+            "Versioned independent fixture and the expected outcome or blocker.",
+            (f"{key}-SCOPE",), minutes=25, sources=earth_sources)
         component_ids = []
         for component in (*case["required_components"], *case["required_subtests"]):
             ident = f"EARTH-{component['id'].replace('/', '-')}-BIND"
@@ -471,29 +660,136 @@ def build_register():
             f"Run the installed source compiler on {case['required_source_path']} and collect "
             "the verified lowering/root identity and the component/subtest bindings.",
             "Actual installed compile evidence with every unresolved source encoding reported.",
-            (f"{key}-SCOPE", *component_ids), minutes=25, sources=earth_sources)
+            (f"{key}-AUTHOR-01", "W39-LANG03-READY", INSTALLED, *component_ids), minutes=25, sources=earth_sources)
         add(f"{key}-REFERENCE", owner,
             f"Use {case['independent_reference_artifacts']} and compare one compiled execution "
             "with the independently identified expected result.",
             "Executable reference outcome and exact task/component identities.",
-            (f"{key}-COMPILE",), minutes=25, sources=earth_sources)
+            (f"{key}-COMPILE", f"{key}-ORACLE"), minutes=25, sources=earth_sources)
         add(f"{key}-ADVERSE", owner,
             "Run one adverse candidate preserving the source format and original task meaning. "
             "Compare the result with the expected rejection or scoped scientific failure.",
             "One adverse result with exact input and proof or rejection identity.",
             (f"{key}-COMPILE",), minutes=25, sources=earth_sources)
-        earth_results.extend((f"{key}-REFERENCE", f"{key}-ADVERSE"))
+        add(f"{key}-REVIEW", "Independent domain reviewer",
+            "Review the installed source, named proof scope, component/subtest bindings and "
+            "independent positive/reference and adverse evidence against the adopted task content.",
+            "Recorded scoped domain review or exact unresolved scientific evidence.",
+            (f"{key}-ADOPT", f"{key}-REFERENCE", f"{key}-ADVERSE"), minutes=25, sources=earth_sources)
+        earth_results.append(f"{key}-REVIEW")
 
     attach("W52-LANG01-HANDOFF", (*earth_results, *scl_runs))
-    attach("W48-E2E01-HANDOFF", (
-        f"E2E-{branch.upper().replace('_', '-')}-MUTATE"
-        for branch in e2e["native_closure_requirements"]["required_branches"]
-    ))
+    study_sources = ("docs/work-plan/tracks.md", "provenance/scicert-plan/contracts/e2e-demonstration.json")
+    add("E2E-COMPOSE", "PP02/PP10",
+        "Replay the composed source-to-report graph through the installed SciCert consumer. "
+        "Verify all eight native roots and the exact shared inputs across edges.",
+        "One exact-candidate graph receipt, with all required branch roots and unresolved scope.",
+        (f"{branch_key(branch)}-MUTATE" for branch in e2e["native_closure_requirements"]["required_branches"]),
+        minutes=25, sources=study_sources)
+    add("E2E-HOST-CONTROL", "PP02/PP09",
+        "Repeat the composition with one required native edge omitted or replaced by host-only evidence. "
+        "Record each further host-bypass case as a separate continuation.",
+        "Installed graph rejects the altered proof closure or reports the required explicit partial result.",
+        ("E2E-COMPOSE",), minutes=25, sources=study_sources)
+    attach("W48-E2E01-HANDOFF", ("E2E-HOST-CONTROL",))
     attach("W52-PIL02-HANDOFF", (
         *(f"PILOT-{case['id']}-R{index:02d}-HANDOFF"
           for case in pilots["cases"] for index, _ in enumerate(case["required_regimes"], start=1)),
         *(f"{link['id']}-RUN" for link in pilots["cross_pilot_links"]),
     ))
+    project_path = "contracts/project-completion.json"
+    project = load(project_path)
+    project_sources = ("docs/work-plan/tracks.md", f"provenance/scicert-plan/{project_path}",
+                       "provenance/scicert-plan/specification/normative-spec.txt")
+    for key, title, check in (
+        ("USE-PRIMARY", "adopted chronology or narrow measurement case", "W52-USE02"),
+        ("USE-SECONDARY", "distinct dated fossil/proxy and reduced history case", "W52-USE03"),
+    ):
+        add(f"{key}-INPUT", "PP07/PP10/domain owner",
+            f"Freeze the source, independent reference, acceptance thresholds and adopted {title}. "
+            "Bind the original case input and report any required unavailable acquisition.",
+            "One permitted exact-content case and independently identified expected result.",
+            (f"{check}-SCOPE",), sources=study_sources)
+        add(f"{key}-REPLAY", "PP02/PP10",
+            f"Run the {title} from original input through the installed consumer. "
+            "Use the scoped report and native completeness criteria from the USE contract.",
+            "Actual installed case report with applicable proof nodes and open empirical limitations.",
+            (f"{key}-INPUT", f"{check}-READY", INSTALLED), minutes=25, sources=study_sources)
+        attach(f"{check}-HANDOFF", (f"{key}-REPLAY",))
+
+    scientific = project["scientific_implementation_track"]
+    sci_cases = [*scientific["required_cases"], {
+        "id": "INTEGRATED",
+        "title": scientific["integrated_target"],
+        "required_checks": ["W48-SCI01", "W50-SCI01", "W51-SCI01", "W53-SCI01"],
+    }]
+    sci_results = []
+    for case in sci_cases:
+        key = f"SCI-{case['id']}"
+        add(f"{key}-INPUT", "PP07/PP10/domain owner",
+            f"Freeze one original input, independent reference and adopted endpoint for {case['title']}. "
+            "Record the exact scientific scope and useful bound required by the contract.",
+            "Exact original input, reference, scope and domain decision or specific blocked asset.",
+            ("W52-SCI01-SCOPE",), sources=project_sources)
+        add(f"{key}-RUN", "PP10",
+            "Execute one installed source-bound scientific replay for the selected endpoint. "
+            "Assign a numbered continuation for each additional required branch or mutation.",
+            "Actual installed result, theorem/branch identities and established versus open scope.",
+            (f"{key}-INPUT", INSTALLED, *(f"{check}-HANDOFF" for check in case["required_checks"])),
+            minutes=25, sources=project_sources)
+        add(f"{key}-CONTROL", "Independent reference owner",
+            "Compare the completed endpoint with its independent reference. Exercise a relevant "
+            "scientific negative and retain the original and changed request identities.",
+            "Independent comparison and scoped adverse result on the exact candidate.",
+            (f"{key}-RUN",), minutes=25, sources=project_sources)
+        sci_results.append(f"{key}-CONTROL")
+    attach("W52-SCI02-HANDOFF", sci_results)
+
+    for asset in project["external_inputs"]:
+        ident = f"{asset['id']}-EVIDENCE"
+        add(ident, asset["owner_role"],
+            f"Obtain or locate the existing external evidence for this candidate. {asset['requirement']}",
+            "Exact candidate and evidence/control identity, or the named supplying owner and missing asset.",
+            sources=project_sources)
+        for work_id in asset["required_for"]:
+            attach(f"{work_id}-CLOSE", (ident,))
+
+    follow_through = []
+    for section in ("research_gate_follow_through", "discovered_work_coverage"):
+        for key, consumers in project[section].items():
+            ident = f"{key}-REVIEW"
+            add(ident, "PP10 with canonical consumers",
+                f"Locate {key} in {section}. Inspect its required work outputs "
+                f"({', '.join(consumers)}) and record the chosen scientific result or unresolved branch.",
+                "Traceable scoped disposition and any failed or unsupported required outcome.",
+                (f"{consumer}-CLOSE" for consumer in consumers), minutes=20, sources=project_sources)
+            follow_through.append(ident)
+    for work_id, consumers in project["original_work_follow_through"].items():
+        ident = f"{work_id}-FOLLOW-THROUGH"
+        add(ident, work[work_id]["parallel_package"],
+            f"Trace the original {work_id} obligation to its later consumers "
+            f"({', '.join(consumers)}). Compare source and claim identities and record remaining limitations.",
+            "One original-work lineage record and explicit missing consumer evidence.",
+            dict.fromkeys(f"{item}-CLOSE" for item in [work_id, *consumers]),
+            minutes=20, sources=project_sources)
+        follow_through.append(ident)
+
+    for gate in project["completion_gates"]:
+        ident = f"RELEASE-{gate['id']}"
+        deps = [f"{work_id}-CLOSE" for work_id in gate["work_items"]]
+        if gate["id"] == "G07":
+            deps.extend(f"RELEASE-{entry['id']}" for entry in project["completion_gates"] if entry["id"] != "G07")
+            deps.extend(follow_through)
+        add(ident, "PP10/assigned reviewers",
+            f"Check {gate['title']} against the listed work-item results for one exact candidate. "
+            "Record current authority, replay and independent evidence or explicit blockers.",
+            "Scoped decision input and exact evidence inventory for this gate.",
+            deps, minutes=25, sources=project_sources)
+    add("INT-G04", "PP10",
+        "Collect the current release gate and independent review results for the integrated candidate. "
+        "Verify the exact source, build, trust, scoped producer and native evidence across gates.",
+        "Reproducible final candidate packet with explicit acceptance or named blockers.",
+        ("INT-G03", "RELEASE-G07"), minutes=25, sources=dispatch_sources)
     return tasks
 
 
@@ -529,6 +825,120 @@ def source_hashes():
     return len(files)
 
 
+def validate_contract_coverage(tasks):
+    """Check required graph edges against the pinned contracts, beyond sorting the graph."""
+    def needs(consumer, *prerequisites):
+        if consumer not in tasks:
+            raise ValueError(f"Missing contract task: {consumer}")
+        missing = set(prerequisites) - set(tasks[consumer].depends)
+        if missing:
+            raise ValueError(f"{consumer} lacks contract dependencies: {', '.join(sorted(missing))}")
+
+    rows = load("release/work-items.json")
+    checks = {check["id"] for row in rows for check in row.get("acceptance_checks", [])}
+    for row in rows:
+        item = row["id"]
+        named = row.get("acceptance_checks", [])
+        needs(f"{item}-CLOSE",
+              *(f"{dep}-CLOSE" for dep in row["depends_on"]),
+              *(f"{check['id']}-HANDOFF" for check in named),
+              *(f"{item}-STEP-{i:02d}-EXECUTE" for i in range(1, len(row.get("execution_steps", [])) + 1)),
+              *(f"{item}-NEG-{i:02d}-RUN" for i in range(1, len(row.get("negative_cases", [])) + 1)))
+        if not named:
+            needs(f"{item}-CLOSE", f"{item}-BASE-HANDOFF")
+        for check in named:
+            key = check["id"]
+            needs(f"{key}-HANDOFF", f"{key}-AUDIT", *(
+                f"{dep}-HANDOFF" if dep in checks else f"{dep}-CLOSE"
+                for dep in check.get("depends_on", [])))
+            scenarios = check.get("acceptance_tests", [])
+            if not scenarios:
+                needs(f"{key}-AUDIT", f"{key}-RUN")
+                if check["requirement"] not in tasks[f"{key}-RUN"].action:
+                    raise ValueError(f"{key}-RUN omits the exact check requirement")
+            for index, scenario in enumerate(scenarios, start=1):
+                ident = scenario.get("id", f"{key}-T{index:02d}")
+                needs(f"{key}-AUDIT", f"{ident}-RUN")
+                needs(f"{ident}-RUN", f"{ident}-FIXTURE", f"{key}-READY")
+
+    dispatch = load("release/parallel-work-packages.json")
+    for group in ("pilot_task_dispatch", "language_task_dispatch"):
+        for entry in dispatch[group]["tasks"]:
+            needs(f"DISPATCH-{entry['id']}-START")
+    for package in dispatch["packages"]:
+        needs(f"{package['publishes_interface']}-AGREE",
+              *(f"{ident}-DRAFT" for ident in package["input_interfaces"]))
+    for stage in dispatch["integration_stages"]:
+        needs(f"INT-{stage['id']}", *(f"INT-{dep}" for dep in stage["after"]))
+
+    project = load("contracts/project-completion.json")
+    for dep in project["external_inputs"]:
+        for consumer in dep["required_for"]:
+            needs(f"{consumer}-CLOSE", f"{dep['id']}-EVIDENCE")
+    release_prerequisites = []
+    for stage in project["completion_gates"]:
+        needs(f"RELEASE-{stage['id']}", *(f"{item}-CLOSE" for item in stage["work_items"]))
+        if stage["id"] != "G07":
+            release_prerequisites.append(f"RELEASE-{stage['id']}")
+    for section in ("research_gate_follow_through", "discovered_work_coverage"):
+        for key, consumers in project[section].items():
+            needs(f"{key}-REVIEW", *(f"{consumer}-CLOSE" for consumer in consumers))
+            release_prerequisites.append(f"{key}-REVIEW")
+    for src, consumers in project["original_work_follow_through"].items():
+        needs(f"{src}-FOLLOW-THROUGH", *(f"{item}-CLOSE" for item in [src, *consumers]))
+        release_prerequisites.append(f"{src}-FOLLOW-THROUGH")
+    needs("RELEASE-G07", *release_prerequisites)
+    needs("INT-G04", "RELEASE-G07")
+
+    needs(INSTALLED, "COMPAT-BUILD", "COMPAT-HOST")
+    compatibility = load("release/parallel-runs/PP02/2026-11-19-bounded-iteration/handoff.json")
+    for index in range(1, len(compatibility["cases"]) + 1):
+        needs(f"COMPAT-BOUNDED-{index:02d}", INSTALLED)
+
+    e2e = load("contracts/e2e-demonstration.json")["native_closure_requirements"]["required_branches"]
+    needs("E2E-COMPOSE", *(f"{branch_key(name)}-MUTATE" for name in e2e))
+    needs("W48-E2E01-HANDOFF", "E2E-HOST-CONTROL")
+    for branch in e2e:
+        _, upstream = E2E_BRANCHES[branch]
+        needs(f"{branch_key(branch)}-RUN", INSTALLED, "W52-E2E01-HANDOFF", "W51-E2E01-HANDOFF",
+              *(f"{branch_key(name)}-RUN" for name in upstream))
+
+    pilots = load("contracts/pilot-support.json")
+    for case in pilots["cases"]:
+        ident = case["id"]
+        needs("W53-PIL02-HANDOFF", f"PILOT-{ident}-FRESH-RUN")
+        needs(f"PILOT-{ident}-FRESH-RUN", INSTALLED, f"PILOT-{ident}-FRESH-INPUT")
+        for index, _ in enumerate(case["required_regimes"], start=1):
+            key = f"PILOT-{ident}-R{index:02d}"
+            needs(f"{key}-NATIVE", INSTALLED, f"{key}-READY")
+            needs(f"{key}-READY", f"PILOT-{ident}-CHARTER", f"{key}-BIND")
+            needs(f"{key}-NEGATIVE", f"{key}-NATIVE", f"{key}-PERTURB")
+            needs("W48-PIL01-HANDOFF", f"{key}-NATIVE")
+            needs("W50-PIL01-HANDOFF", f"{key}-WARM")
+            needs("W52-PIL02-HANDOFF", f"{key}-HANDOFF")
+    for link in pilots["cross_pilot_links"]:
+        ident = link["id"]
+        needs(f"{ident}-BIND", f"{ident}-INPUTS")
+        needs(f"{ident}-RUN", INSTALLED)
+        needs("W48-PIL01-HANDOFF", f"{ident}-RUN")
+    repair = pilots["capability_acceptance"]["completion_engine"]["repair_plan"]
+    for stage in repair["stages"]:
+        needs(f"{stage['id']}-CHANGE-01", *(f"{item}-HANDOFF" for item in stage["consumes"]))
+    for test in repair["regression_matrix"]:
+        ident = test["id"]
+        needs("W55-PIL02-HANDOFF", f"{ident}-RUN")
+        needs(f"{ident}-RUN", f"{ident}-FIXTURE", INSTALLED, "AR05-HANDOFF")
+
+    education = load("specification/scientific-language-earth-coverage.json")
+    for case in education["tasks"]:
+        key = f"EARTH-{case['task_id']}"
+        needs(f"{key}-COMPILE", INSTALLED, f"{key}-AUTHOR-01", "W39-LANG03-READY",
+              *(f"EARTH-{part['id'].replace('/', '-')}-BIND"
+                for part in (*case["required_components"], *case["required_subtests"])))
+        needs(f"{key}-REVIEW", f"{key}-ADOPT", f"{key}-REFERENCE", f"{key}-ADVERSE")
+        needs("W52-LANG01-HANDOFF", f"{key}-REVIEW")
+
+
 def validate(tasks):
     missing = {dep for task in tasks.values() for dep in task.depends if dep not in tasks}
     if missing:
@@ -540,7 +950,10 @@ def validate(tasks):
         if not all((ROOT / path).is_file() for path in task.sources):
             raise ValueError(f"Missing source reference for {task.identifier}")
     tuple(TopologicalSorter({task.identifier: task.depends for task in tasks.values()}).static_order())
-    print(f"Verified {source_hashes()} pinned reference files and {len(tasks)} tasks with acyclic prerequisites.")
+    verified_sources = source_hashes()
+    validate_contract_coverage(tasks)
+    print(f"Verified {verified_sources} pinned reference files and {len(tasks)} tasks with acyclic prerequisites.")
+    print("Verified canonical work, check, scenario, pilot, Earth and release dependency edges.")
 
 
 def main():

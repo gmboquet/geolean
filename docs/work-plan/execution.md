@@ -15,6 +15,37 @@ Use the existing file reservations and handoff locations in the
 Implementation can start with pinned reference inputs. Canonical artifact and
 acceptance dependencies govern when a claim can be accepted.
 
+## Dependency order
+
+The register distinguishes preparation from candidate-dependent execution
+and acceptance. `SCOPE`, source-authoring, and independent fixture/reference
+tasks can start with pinned examples as their inputs become available.
+`HANDOFF` and `CLOSE` consume the canonical check or work-item results and
+the additional integration evidence listed by the register. A run record
+with a failed result identifies the blocker for its consumer.
+
+| Consumer | Prerequisite evidence |
+| --- | --- |
+| `CANDIDATE-INSTALLED` | An exact wheel from `COMPAT-BUILD` and independent host approval from `COMPAT-HOST`. Historical fixtures must use the verifier for their manifest format. |
+| Controlled study `E2E-*-RUN` and `E2E-COMPOSE` | Frozen inputs and producer evidence, the exact installed candidate and each branch's upstream roots. Check the [branch order](tracks.md#controlled-end-to-end-demonstration). |
+| Pilot native and measured replay | The adopted case charter, the regime's audited `READY` graph, the installed candidate, and separate cold/warm records. A fresh-input run also reads the actual regime handoff selected by its `FRESH-INPUT` task. |
+| Cross-pilot edge binding | The link's `INPUTS` record names the selected upstream and downstream regime `NATIVE` task IDs and root digests. Verify each selected result before constructing the composed edge. |
+| Earth installed compile and independent review | Authored source and verified-lowering readiness, exact component/subtest bindings, the independent oracle, adverse result and domain decision. |
+| Release gate `RELEASE-G07` | All canonical work-item results, six preceding release gates, original work follow-through, research and discovered obligation dispositions, and the current candidate's semantic acceptance. |
+
+`INT-G00`–`INT-G04` use the dispatch manifest's **integration** stage
+definitions. `RELEASE-G01`–`RELEASE-G07` use the project contract's
+**completion** gate definitions. The two sources use some of the same G
+numbers for different decisions. The register prefixes identify which
+definition applies.
+
+Record any dependency that becomes concrete during execution in the
+task handoff. Include the selected task ID, exact candidate and artifact
+digest. Examples include the selected pilot cell, a newly identified
+prerequisite theorem, and every numbered continuation needed before
+`READY`. The static register and its checks cover the known edges.
+The handoff supplies these candidate-specific selections.
+
 ## Clean build and approved replay
 
 1. Record the GeoLean revision, clean working tree, whether the dependencies
@@ -43,7 +74,8 @@ acceptance dependencies govern when a claim can be accepted.
    module missing from the default import list explicitly.
 3. Use the [proof environment tooling](../proof-environment.md) to export a
    complete dependency bundle, pin the approved digest in independent host
-   configuration, verify and restore the bundle on a clean host, then
+   configuration, verify and restore the bundle on an independent clean host
+   of the same OS and architecture, then
    replay with network denied under the approved worker policy. Include
    compiler, import paths, compiled objects, source, versions, command,
    allowed axioms and unresolved trusted components in the result.
@@ -121,6 +153,10 @@ acceptance dependencies govern when a claim can be accepted.
    consumer's acceptance result.
 
 ## Inputs that need an external owner
+
+The contract's `E01-EVIDENCE` through `E04-EVIDENCE` tasks identify the
+canonical asset owners and work-item closeouts that consume their results.
+The table also identifies the case-level inputs needed for field runs.
 
 | Dependency | Supplier | Work that can advance while it is open |
 | --- | --- | --- |

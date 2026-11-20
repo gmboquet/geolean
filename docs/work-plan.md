@@ -30,6 +30,8 @@ package instructions, and the canonical contracts and acceptance ledger.
    python3 tools/work_plan.py list W39-LANG03
    python3 tools/work_plan.py show W39-LANG03-T02-FIXTURE
    python3 tools/work_plan.py list PILOT-FLOODING-R03
+   python3 tools/work_plan.py show E2E-INVERSE-UQ-RUN
+   python3 tools/work_plan.py show RELEASE-G07
    python3 tools/work_plan.py check
    ```
 
@@ -41,6 +43,8 @@ package instructions, and the canonical contracts and acceptance ledger.
    exact command, candidate and observed result. Preparation can begin as
    soon as inputs are available. A `HANDOFF` or `CLOSE` that claims
    acceptance requires the listed prerequisite evidence for that candidate.
+   See [dependency order](work-plan/execution.md#dependency-order) for
+   installed replay inputs, external evidence and release gates.
 
 ### Task size and continuation
 
@@ -96,3 +100,7 @@ Full closeout requires all applicable proof results and independent
 reproductions on one release candidate and successful consumption by the
 installed SciCert checks. [Integration and release gates](work-plan/tracks.md)
 trace how each proof is used.
+
+The register check verifies pinned source identity, known contract
+dependencies and graph order. Actual proof, runtime and scientific
+acceptance must come from executed, candidate-bound evidence.

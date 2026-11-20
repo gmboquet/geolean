@@ -13,6 +13,14 @@ and joint confirmation are useful reference evidence for distinct scopes.
 The new candidate must supply all eight native branches and the composition
 edges from actual candidate inputs.
 
+The native run order starts with solver/FEM, coupled dynamics, then
+chronology. Fossil likelihood uses chronology. Forward UQ uses dynamics and
+chronology. Inverse UQ uses dynamics and fossil likelihood. Identification
+uses the two UQ results. Joint statistical coverage uses their bounds, the
+identification result and the campaign record. Branch scope and reference
+work can start independently. `E2E-COMPOSE` and `E2E-HOST-CONTROL` consume
+the branch replay and changed-input evidence on one installed candidate.
+
 | Native branch | Owner and formal implementation | Independent reference and failure to exercise |
 | --- | --- | --- |
 | `solver_fem` | PP03 and W42-E2E01. Reconstruct the two-cell SPD diffusion solve, source/assembly, QoI and error enclosure. Bind the QoI to the history forcing. | Independent two-cell solve and integral. Swap the operator, forcing input, mesh or error certificate. |
@@ -132,7 +140,8 @@ decisions.
 | G06 | W36/W54's independent literature, statement, source/axiom, correctness, mutation and native replay review, with declared scope. |
 | G07 | W55's consumption of checked artifacts and prerequisites on one current installed candidate, with actual rejection and open/partial outcomes. |
 
-PP10 applies W55-PIL02 and its existing AR01–AR05 repair plan to typed evidence
+PP10 applies W55-PIL02 and its existing AR01–AR05 repair plan and
+AR-T01–AR-T10 controls to typed evidence
 roots with host-selected validators. Consume W55's own nonrecursive
 prerequisites and every required candidate-bound root. Verify the installed
 command fails closed when a formal or other mandatory obligation is absent,
