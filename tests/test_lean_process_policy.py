@@ -1,4 +1,9 @@
+import os
 from pathlib import Path
+import subprocess
+import sys
+from time import sleep
+
 import pytest
 from geolean.core.errors import VerificationError
 from geolean.core.lean_bridge import CHECKER_STACK_KIB,LeanInstallation,require_compiler_success
@@ -27,3 +32,29 @@ def test_actual_proof_rejection_retains_its_stage_and_never_accepts_a_crash():
 
 def test_successful_diagnostics_do_not_trigger_resource_classification():
     require_compiler_success(0,'warning: observed stack overflow counter is zero','INPUT_KERNEL_REJECTED')
+
+
+@pytest.mark.skipif(os.name != 'posix', reason='Unix compiler process groups')
+def test_unmeasured_timeout_reaps_compiler_descendants(tmp_path):
+    ready = tmp_path / 'started'
+    orphan = tmp_path / 'survived'
+    peer = (
+        'import signal, sys, time; from pathlib import Path; '
+        'signal.signal(signal.SIGTERM, signal.SIG_IGN); '
+        'Path(sys.argv[1]).touch(); time.sleep(1.5); Path(sys.argv[2]).touch()'
+    )
+    parent = (
+        'import subprocess, sys; assert sys.stdin.read() == ""; '
+        'subprocess.run([sys.executable, "-c", *sys.argv[1:]])'
+    )
+    installation = object.__new__(LeanInstallation)
+    installation.compiler_measurements = None
+    installation.environment = lambda: dict(os.environ)
+    with pytest.raises(subprocess.TimeoutExpired):
+        installation.run_compiler(
+            [sys.executable, '-c', parent, peer, str(ready), str(orphan)],
+            cwd=tmp_path, timeout=1, kind='input',
+        )
+    assert ready.exists()
+    sleep(1)
+    assert not orphan.exists()
