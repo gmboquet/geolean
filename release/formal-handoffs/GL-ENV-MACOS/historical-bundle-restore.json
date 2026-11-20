@@ -1,0 +1,287 @@
+{
+  "cases": {
+    "for_accumulation": {
+      "input_audits": {
+        "GeoLean.Language.V1.CompilerNative.Input.ir_replay": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.meaning_preservation": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.source_bytes": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.source_replay": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.typed_translation": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "method_audits": {
+        "GeoLean.Language.V1.CompilerIteration.translation_preserves": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_source_sha256": "sha256:c52e389a555373c4c98ff628a37214a67f87a00386eeb1ee5d0c0dba24ff6ec3",
+      "owned_library": {
+        "binding_sha256": "sha256:3960a9fcd25d6ca597facd7a331b8a357eb7029175deffd9d2460c4bca1f9961",
+        "build_origin": "fresh-local-build",
+        "compiled_imports_in_tcb": true,
+        "format": "geolean-owned-library/0.1",
+        "fresh_compilations": 2,
+        "host_pin": null,
+        "input_proof_reused": false,
+        "manifest_sha256": "sha256:79bc1864b8ab7b38db711bbf17183ec844e176e3c194439657c95c18a99fdfef",
+        "modules": 2,
+        "origin": "fresh-local-build",
+        "requested_binding_sha256": "sha256:3960a9fcd25d6ca597facd7a331b8a357eb7029175deffd9d2460c4bca1f9961",
+        "requested_modules": 2
+      },
+      "per_input_kernel_proof": true,
+      "proof_object_sha256": "sha256:c431d214d30a213b92ecda5ae6ab46991aa170db989ddbd89e78052e5f621cc8",
+      "proof_source_sha256": "sha256:1ce28a3f3964f0a2322e1ec94e5be85da37043122bc0c2d02538109b1dfb097b"
+    },
+    "while_bound_once": {
+      "input_audits": {
+        "GeoLean.Language.V1.CompilerNative.Input.ir_replay": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.meaning_preservation": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.source_bytes": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.source_replay": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.typed_translation": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "method_audits": {
+        "GeoLean.Language.V1.CompilerIteration.translation_preserves": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_source_sha256": "sha256:1a558a6771e4b1e2087c4280697cbce0914699e838f15b7eaa7526290bb288b2",
+      "owned_library": {
+        "binding_sha256": "sha256:3960a9fcd25d6ca597facd7a331b8a357eb7029175deffd9d2460c4bca1f9961",
+        "build_origin": "fresh-local-build",
+        "compiled_imports_in_tcb": true,
+        "format": "geolean-owned-library/0.1",
+        "fresh_compilations": 0,
+        "host_pin": null,
+        "input_proof_reused": false,
+        "manifest_sha256": "sha256:79bc1864b8ab7b38db711bbf17183ec844e176e3c194439657c95c18a99fdfef",
+        "modules": 2,
+        "origin": "local-cohort-reuse",
+        "requested_binding_sha256": "sha256:3960a9fcd25d6ca597facd7a331b8a357eb7029175deffd9d2460c4bca1f9961",
+        "requested_modules": 2
+      },
+      "per_input_kernel_proof": true,
+      "proof_object_sha256": "sha256:267469174806accef1dc91d445d73c8de322b119ca94054233f685b1a638ed6f",
+      "proof_source_sha256": "sha256:2fbe65aae14a3d4f419ce0dfe97b8dfc8572b20cb4e3b8c094b8acb508b7ea92"
+    },
+    "while_exhaustion": {
+      "input_audits": {
+        "GeoLean.Language.V1.CompilerNative.Input.ir_replay": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.meaning_preservation": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.source_bytes": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.source_replay": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerNative.Input.typed_translation": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "method_audits": {
+        "GeoLean.Language.V1.CompilerIteration.translation_preserves": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_source_sha256": "sha256:b4da3fe5267ba8141a4b669558a226f9b9f898b051094ac669a5a0ce171210d5",
+      "owned_library": {
+        "binding_sha256": "sha256:3960a9fcd25d6ca597facd7a331b8a357eb7029175deffd9d2460c4bca1f9961",
+        "build_origin": "fresh-local-build",
+        "compiled_imports_in_tcb": true,
+        "format": "geolean-owned-library/0.1",
+        "fresh_compilations": 0,
+        "host_pin": null,
+        "input_proof_reused": false,
+        "manifest_sha256": "sha256:79bc1864b8ab7b38db711bbf17183ec844e176e3c194439657c95c18a99fdfef",
+        "modules": 2,
+        "origin": "local-cohort-reuse",
+        "requested_binding_sha256": "sha256:3960a9fcd25d6ca597facd7a331b8a357eb7029175deffd9d2460c4bca1f9961",
+        "requested_modules": 2
+      },
+      "per_input_kernel_proof": true,
+      "proof_object_sha256": "sha256:fdbb5e40b60218a8c845d3f24dea9b5d3fa973b6ea769da788662cb4e58511d2",
+      "proof_source_sha256": "sha256:7f38f6b24851b777fb8d1c81cf3b2d7dcfdcef29a44af2952613a3bdea7fd116"
+    }
+  },
+  "checker_build": "sha256:17d9035c377b05c075375f9b7895925d8fb1eef65be1b627342b15fa6a35643f",
+  "controls": {
+    "changed_source": {
+      "diagnostic": {
+        "code": "INPUT_KERNEL_REJECTED",
+        "message": "/private/tmp/geolean-macos-restore.Jrsm2S/.geolean-iteration-b_o4d0pv/replay/changed_source/Proof.lean:14:60: error: Tactic `decide` proved that the proposition\n  layoutValid original ir = true\nis false\n/private/tmp/geolean-macos-restore.Jrsm2S/.geolean-iteration-b_o4d0pv/replay/changed_source/Proof.lean:15:84: error: Tactic `decide` proved that the proposition\n  sourceProgram original syntaxRows marks = some ir\nis false\n'GeoLean.Language.V1.CompilerNative.Input.source_bytes' depends on axioms: [propext, sorryAx]\n'GeoLean.Language.V1.CompilerNative.Input.typed_translation' depends on axioms: [propext, sorryAx]\n'GeoLean.Language.V1.CompilerNative.Input.source_replay' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'GeoLean.Language.V1.CompilerNative.Input.ir_replay' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.V1.CompilerNative.Input.meaning_preservation' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+        "path": ""
+      },
+      "proof_source_sha256": "sha256:dd4ab9168220a5ece8f5a92afb92d00399b3cf611386989acd6448cb2c05c0f5"
+    },
+    "wrong_result": {
+      "diagnostic": {
+        "code": "INPUT_KERNEL_REJECTED",
+        "message": "/private/tmp/geolean-macos-restore.Jrsm2S/.geolean-iteration-b_o4d0pv/replay/wrong_result/Proof.lean:16:51: error: Tactic `decide` failed for proposition\n  execute limits ir = none\nbecause its `Decidable` instance\n  (execute limits ir).instDecidableEq none\ndid not reduce to `isTrue` or `isFalse`.\n\nReduction got stuck at the `Decidable` instance\n  match execute limits ir, none with\n  | none, none => isTrue \u22ef\n  | none, some val => isFalse \u22ef\n  | some val, none => isFalse \u22ef\n  | some a, some b => if h : a = b then h \u25b8 isTrue \u22ef else isFalse \u22ef\n/private/tmp/geolean-macos-restore.Jrsm2S/.geolean-iteration-b_o4d0pv/replay/wrong_result/Proof.lean:20:29: error: Application type mismatch: The argument\n  ir_replay\nhas type\n  execute limits ir = none\nbut is expected to have type\n  execute limits ir = some expected\nin the application\n  Eq.trans meaning_preservation ir_replay\n'GeoLean.Language.V1.CompilerNative.Input.source_bytes' depends on axioms: [propext]\n'GeoLean.Language.V1.CompilerNative.Input.typed_translation' depends on axioms: [propext]\n'GeoLean.Language.V1.CompilerNative.Input.source_replay' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'GeoLean.Language.V1.CompilerNative.Input.ir_replay' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'GeoLean.Language.V1.CompilerNative.Input.meaning_preservation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+        "path": ""
+      },
+      "proof_source_sha256": "sha256:a03b29b536dff6749b238ad95224977b792fcb0e2a11b245b5b1846bcfee3dd7"
+    }
+  },
+  "format": "geolean-proof-environment-fixture-replay/1",
+  "geolean_commit": "8665c1b4da4ed7e72f5c67db3e71683011a0e2b7",
+  "new_release_approval": false,
+  "open": [
+    "Build and export the current standalone GeoLean candidate.",
+    "Approve the exact current release environment on a second host."
+  ],
+  "proof_environment": {
+    "external_tcb": [
+      "Python runtime and dependencies",
+      "host OS, loader and hardware"
+    ],
+    "file_bytes": 5175024865,
+    "filesystem_assumption": "trusted administrator; no hostile concurrent filesystem mutation",
+    "imported_binaries_in_tcb": true,
+    "inventory_entries": 48892,
+    "manifest_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+    "platform": {
+      "machine": "arm64",
+      "system": "Darwin"
+    },
+    "publisher_authentication_established": false,
+    "source_rebuild_established": false,
+    "trust_mode": "measured-binary-TCB",
+    "validation": "complete inventory before and after verification session"
+  },
+  "restore": {
+    "destination": "/tmp/geolean-macos-restore.Jrsm2S/restored/data",
+    "entries": 48892,
+    "file_bytes": 5175024865,
+    "manifest_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+    "network_used": false,
+    "passed": true,
+    "replay_established": false
+  },
+  "runner_sha256": "sha256:0695df2b5293d6528ba33e5046cc28efe4c3852375dedb9dc09c72725ca83a91",
+  "scope": "Restore of a historically approved Darwin arm64 bundle and fresh replay of fixed loop programs on the same host.",
+  "task": "GL-ENV-MACOS",
+  "wrong_pin": {
+    "destination_created": false,
+    "diagnostic": "geolean.core.proof_environment.EnvironmentIntegrityError: ENVIRONMENT_MANIFEST_DIGEST: Manifest digest mismatch"
+  }
+}
