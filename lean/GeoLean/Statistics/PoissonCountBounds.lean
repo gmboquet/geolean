@@ -43,13 +43,13 @@ def countScale (rate : ℚ) (n : ℕ) (censor : Censoring) : ℚ :=
 
 theorem countScale_nonneg (rate : ℚ) (n : ℕ) (censor : Censoring) (rateNonnegative : 0 ≤ rate) :
     0 ≤ countScale rate n censor := by
-  have partial (k : ℕ) : 0 ≤ partialExp k rate :=
+  have partialSumNonnegative (k : ℕ) : 0 ≤ partialExp k rate :=
     Finset.sum_nonneg (fun i _ => div_nonneg (pow_nonneg rateNonnegative i) (by positivity))
   cases censor with
   | uncensored =>
     exact div_nonneg (pow_nonneg rateNonnegative n) (by positivity)
-  | left => exact partial (n + 1)
-  | right => exact partial n
+  | left => exact partialSumNonnegative (n + 1)
+  | right => exact partialSumNonnegative n
 
 /-- The real Poisson mass includes the inclusive left tail and inclusive right tail. -/
 noncomputable def probability (rate : ℚ) (n : ℕ) (censor : Censoring) : ℝ :=
@@ -115,12 +115,12 @@ private theorem rightProbability_as_tail (rate : ℚ) (n : ℕ) :
 
 /-- The extended profile encloses the positive exponential tail for right censoring. -/
 def extendedCountBand (rate : ℚ) (n : ℕ) (censor : Censoring) : ℚ × ℚ :=
-  let partial := partialExp 65 rate
+  let partialSum := partialExp 65 rate
   let upper := rationalExpUpper 64 rate
   let scale := countScale rate n censor
   match censor with
-  | .uncensored | .left => (scale / upper, scale / partial)
-  | .right => (max 0 (partial - scale) / upper, max 0 (upper - scale) / partial)
+  | .uncensored | .left => (scale / upper, scale / partialSum)
+  | .right => (max 0 (partialSum - scale) / upper, max 0 (upper - scale) / partialSum)
 
 theorem extendedCountBand_sound (rate : ℚ) (n : ℕ) (censor : Censoring)
     (nonnegative : 0 ≤ rate) (ratio : rate / 66 < 1) (positive : 0 < partialExp 65 rate)
