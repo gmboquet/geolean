@@ -185,3 +185,6 @@ import GeoLean.Wire.CanonicalCompleteness
 
 #print axioms GeoLean.Scientific.Predicates.MeanTailCompatible.sound
 #print axioms GeoLean.Scientific.Methods.mean_from_pointwise
+
+#print axioms GeoLean.Scientific.Roots.chooseRiskAtoms_mem
+#print axioms GeoLean.Scientific.Roots.chooseRiskAtoms_unique
