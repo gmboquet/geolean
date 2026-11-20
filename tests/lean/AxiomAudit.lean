@@ -191,3 +191,13 @@ import GeoLean.Wire.CanonicalCompleteness
 
 #print axioms GeoLean.Scientific.Methods.CheckedStatementRequest.original
 #print axioms GeoLean.Scientific.Methods.RequestedMethodRoot.sound
+
+#print axioms GeoLean.Wire.DocumentAssembly.Doc.bytes_sound
+#print axioms GeoLean.FEM.E2ETwoCellReplay.unique_free
+#print axioms GeoLean.FEM.E2ETwoCellBalance.mixed_balance
+#print axioms GeoLean.FEM.MixedSquareProblem.weak_solution_exists
+#print axioms GeoLean.FEM.MixedSquareP1.energy_enclosure
+#print axioms GeoLean.FEM.MixedSquareQoI.continuous_qoi_enclosure
+#print axioms GeoLean.FEM.MixedSquareReplay.original_enclosures
+#print axioms GeoLean.Dynamics.ForcedMultirateHistory.decoded_enclosure_sound
+#print axioms GeoLean.Dynamics.FEMForcingTransfer.couple

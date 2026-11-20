@@ -1,4 +1,5 @@
 import GeoLean.Wire.ParserSoundness
+import GeoLean.Wire.GrammarAscii
 
 /-! Compositional witnesses of exact JSON syntax. Each token and each container
 has a derivation before its parent is assembled. -/
@@ -52,6 +53,9 @@ structure Space where
 def space (s : String) (ok : s.toList.takeWhile whitespace = s.toList) : Space :=
   ⟨s.toList, ok ▸ white_takeWhile s.toList⟩
 
+def joinSpaces (left right : Space) : Space :=
+  ⟨left.chars ++ right.chars, white_append left.sound right.sound⟩
+
 structure Node where
   chars : List Char
   value : Value
@@ -61,6 +65,13 @@ structure Doc where
   chars : List Char
   value : Value
   sound : Document chars value
+
+/-- Encode the exact lexical spelling from the assembled syntax, including
+whitespace and escape sequences. ASCII follows from the grammar derivation. -/
+def Doc.bytes (d : Doc) : List UInt8 := Canonical.toBytes d.chars
+
+theorem Doc.bytes_sound (d : Doc) : ByteDocument d.bytes d.value :=
+  Canonical.document_toBytes d.sound
 
 def quoted (t : Token) : Node := ⟨t.chars, .string t.value, .string _ _ t.sound⟩
 
@@ -121,4 +132,5 @@ theorem byte_document (d : Doc) (bs : List UInt8)
   simpa using ascii
 
 #print axioms byte_document
+#print axioms Doc.bytes_sound
 end GeoLean.Wire.DocumentAssembly

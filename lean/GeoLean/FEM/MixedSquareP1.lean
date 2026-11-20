@@ -18,7 +18,8 @@ open GeoLean.FEM.AnisotropicSource (Packet)
 noncomputable section
 
 private def diagonalLinear : Point →L[ℝ] ℝ :=
-  ContinuousLinearMap.proj 0 + ContinuousLinearMap.proj 1
+  ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => ℝ) 0 +
+    ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => ℝ) 1
 
 def diagonal (point : Point) : ℝ := diagonalLinear point - 1
 
@@ -93,7 +94,8 @@ private theorem toLp_converges {E : Type*} [NormedAddCommGroup E] [InnerProductS
       rw [Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)]
       exact (sq_le_sq₀ (norm_nonneg _) nonnegative).mpr hx))
     (pointwise.mono fun x hx => by
-      simpa [difference] using ((hx.sub tendsto_const_nhds).norm).pow 2)
+      have constant : Tendsto (fun _ : ℕ => limit x) atTop (𝓝 (limit x)) := tendsto_const_nhds
+      simpa [difference] using ((hx.sub constant).norm).pow 2)
   have squareNorm (n : ℕ) :
       ‖(sequenceLp n).toLp (sequence n)-limitLp.toLp limit‖^2 = ∫ x,difference n x ∂measure := by
     rw [← real_inner_self_eq_norm_sq,L2.inner_def]
@@ -108,8 +110,10 @@ private theorem toLp_converges {E : Type*} [NormedAddCommGroup E] [InnerProductS
     have zero := integralLimit.congr (fun n => (squareNorm n).symm)
     simpa only [integral_zero] using zero
   apply tendsto_iff_norm_sub_tendsto_zero.mpr
-  simpa only [Function.comp_apply,Real.sqrt_sq_eq_abs,abs_of_nonneg (norm_nonneg _),Real.sqrt_zero] using
-    (Real.continuous_sqrt.tendsto 0).comp squared
+  have root := (Real.continuous_sqrt.tendsto 0).comp squared
+  change Tendsto (fun n => Real.sqrt (‖(sequenceLp n).toLp (sequence n)-limitLp.toLp limit‖^2))
+    atTop (𝓝 (Real.sqrt 0)) at root
+  simpa only [Real.sqrt_sq (norm_nonneg _),Real.sqrt_zero] using root
 
 private theorem value_converges :
     Tendsto (fun n => (continuous_memLp (approximation_smooth n).continuous).toLp (approximation n))
@@ -299,7 +303,7 @@ theorem residual_norm (packet : Packet) (checked : GradientConditions packet) :
     exact E2ETwoCellBalance.mesh.field_zero_of_notMem _ notInMesh
   have vanishes (x : Point) (excluded : x ∉ square) : (∑ j : Fin 2, (residualField packet x j)^2) = 0 := by
     simp [outside x excluded]
-  rw [integralNorm,measure,setIntegral_eq_integral_of_forall_compl_eq_zero vanishes]
+  rw [integralNorm,MixedSquareProblem.measure,setIntegral_eq_integral_of_forall_compl_eq_zero vanishes]
   exact E2ETwoCellBalance.mesh.rational_rt0_residual_integral
     E2ETwoCellBalance.meshVertices E2ETwoCellBalance.mesh_nondegenerate E2ETwoCellBalance.mesh_cells
     (E2ETwoCellBalance.referenceOffset packet) (E2ETwoCellBalance.drift packet) 1 (cellGradient packet)

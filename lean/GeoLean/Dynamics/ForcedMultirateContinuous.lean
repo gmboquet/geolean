@@ -90,9 +90,10 @@ theorem AffineSegment.realAt_cast (segment : AffineSegment) (time : ℚ) :
 
 theorem AffineSegment.hasDerivAt (segment : AffineSegment) (time : ℝ) :
     HasDerivAt segment.realAt segment.velocity.real time := by
-  simpa [AffineSegment.realAt] using
-    (((hasDerivAt_id time).sub_const (segment.start : ℝ)).smul_const segment.velocity.real).const_add
-      segment.initial.real
+  have linear : HasDerivAt (fun x : ℝ => (x - (segment.start : ℝ)) • segment.velocity.real)
+      segment.velocity.real time := by
+    simpa using ((hasDerivAt_id time).sub_const (segment.start : ℝ)).smul_const segment.velocity.real
+  exact linear.const_add segment.initial.real
 
 noncomputable def AffineSegment.realResidual (segment : AffineSegment) (m : Model)
     (time : ℝ) : RealPoint := segment.velocity.real - m.field (segment.realAt time)
@@ -400,6 +401,7 @@ theorem outputValue_encloses_real (map : OutputMap) (candidate : Point) (exactVa
   have errorBound := rate_dist_bound r exactValue.1 exactValue.2 candidate.real.1 candidate.real.2
     (error : ℝ) components.1 components.2
   rw [center] at errorBound
+  simp only [r, Rat.cast_add] at errorBound
   have sides := abs_le.mp errorBound
   simp only [OutputValue.Encloses, outputValue, Rat.cast_add, Rat.cast_sub, Rat.cast_mul]
   change _ ≤ r.evalReal exactValue.1 exactValue.2 ∧ r.evalReal exactValue.1 exactValue.2 ≤ _
@@ -435,12 +437,14 @@ theorem History.observe_encloses {h : History} {trace : List TraceStep} {time : 
     rw [← same]
     apply h.observation_encloses
     have relevant : step.stage.start ≤ time ∧ time ≤ step.stage.finish :=
-      of_decide_eq_true (List.find?_some matched)
+      of_decide_eq_true (List.find?_some
+        (p := fun item : TraceStep => decide (item.stage.start ≤ time ∧ time ≤ item.stage.finish)) matched)
     have enclosed := verified step (List.mem_of_find?_eq_some matched)
     unfold pointAt at found
     obtain ⟨segment,selected,evaluation⟩ := Option.bind_eq_some_iff.mp found
     have onSegment : segment.start ≤ time ∧ time ≤ segment.finish :=
-      of_decide_eq_true (List.find?_some selected)
+      of_decide_eq_true (List.find?_some
+        (p := fun item : AffineSegment => decide (item.start ≤ time ∧ time ≤ item.finish)) selected)
     have pointValue : segment.at time = point := Option.some.inj evaluation
     rw [← pointValue, ← segment.realAt_cast]
     exact enclosed.2 segment (List.mem_of_find?_eq_some selected) _

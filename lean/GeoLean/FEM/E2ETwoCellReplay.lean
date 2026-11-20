@@ -12,7 +12,7 @@ def selectedMesh (p : Packet) : Prop :=
   p.model.mesh.vertices = [⟨0,0⟩, ⟨1,0⟩, ⟨0,1⟩, ⟨1,1⟩] ∧
   p.model.mesh.elements = [⟨0,1,2⟩, ⟨1,3,2⟩] ∧
   p.model.dirichlet = [⟨0,0⟩, ⟨1,0⟩, ⟨2,0⟩] ∧
-  p.model.candidate = [0,0,0,p.model.candidate[3]!]
+  p.model.candidate = ([0, 0, 0, p.model.candidate[3]!] : List ℚ)
 
 instance (p : Packet) : Decidable (selectedMesh p) := by unfold selectedMesh; infer_instance
 
@@ -49,7 +49,8 @@ theorem unique_free (row : ReducedRow) (positive : 0 < row.diagonal) :
     ∃! u : ℚ, row.diagonal * u = row.rhs := by
   have nonzero : row.diagonal ≠ 0 := ne_of_gt positive
   refine ⟨row.exactFree, ?_, ?_⟩
-  · rw [mul_comm, ReducedRow.exactFree, div_mul_cancel₀ _ nonzero]
+  · change row.diagonal * row.exactFree = row.rhs
+    rw [mul_comm, ReducedRow.exactFree, div_mul_cancel₀ _ nonzero]
   · intro y hy
     apply (eq_div_iff nonzero).mpr
     simpa [mul_comm] using hy
@@ -106,7 +107,7 @@ def checkRegisteredLoads (bits : Nat) (p : Packet) (value : Value) : Option Unit
   guard ((← natural? 12 (← field? fields "free_candidate_divisor")) = 12 ∧ right ≠ 0)
   guard (p.model.loads = [left,right] ∧ p.model.candidate[3]! = right / 12)
 
-private def checkAdapter (bits : Nat) (p : Packet) (value : Value) : Option Unit := do
+def checkAdapter (bits : Nat) (p : Packet) (value : Value) : Option Unit := do
   let .object fields := value | none
   let .string kind ← field? fields "format" | none
   if kind = "scicert-e2e-registered-cell-loads/1" then
@@ -117,12 +118,24 @@ private def checkAdapter (bits : Nat) (p : Packet) (value : Value) : Option Unit
 def decodeNumerics (bits : Nat) (value : Value) :
     Option (Packet × Request × GeoLean.General.LinearSystem.Packet) := do
   let .object fields := value | none
-  literal? "scicert-e2e-two-cell-numerics-result/0.1" (← field? fields "format")
-  let packet ← decodePacket bits (← field? fields "packet")
-  let request ← decodeRequest bits (← field? fields "request")
-  checkAdapter bits packet (← field? fields "adapter")
-  let solver ← GeoLean.General.SolverSource.decodePacket bits (← field? fields "solver_witness")
+  (field? fields "format").bind (literal? "scicert-e2e-two-cell-numerics-result/0.1")
+  let packet ← (field? fields "packet").bind (decodePacket bits)
+  let request ← (field? fields "request").bind (decodeRequest bits)
+  (field? fields "adapter").bind (checkAdapter bits packet)
+  let solver ← (field? fields "solver_witness").bind (GeoLean.General.SolverSource.decodePacket bits)
   return (packet, request, solver)
+
+/-- Compose independent checks of the original report fields without reducing
+the full report and every typed witness in one kernel decision. -/
+theorem decodeNumerics_of_fields {bits fields packet request solver}
+    (format : (field? fields "format").bind (literal? "scicert-e2e-two-cell-numerics-result/0.1") = some ())
+    (data : (field? fields "packet").bind (decodePacket bits) = some packet)
+    (goal : (field? fields "request").bind (decodeRequest bits) = some request)
+    (adapter : (field? fields "adapter").bind (checkAdapter bits packet) = some ())
+    (witness : (field? fields "solver_witness").bind (GeoLean.General.SolverSource.decodePacket bits) =
+      some solver) :
+    decodeNumerics bits (.object fields) = some (packet, request, solver) := by
+  simp [decodeNumerics, format, data, goal, adapter, witness]
 
 private def interval? (bits : Nat) (value : Value) : Option (ℚ × ℚ) := do
   let fields ← object? ["lower", "upper"] value
@@ -156,5 +169,6 @@ def checkPublished (bits : Nat) (p : Packet) (row : ReducedRow) (radius : ℚ)
   guard (actualRadius = radius ∧ enclosure = (row.candidate-radius, row.candidate+radius))
 
 #print axioms unique_free
+#print axioms decodeNumerics_of_fields
 
 end GeoLean.FEM.E2ETwoCellReplay

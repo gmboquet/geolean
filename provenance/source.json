@@ -13,8 +13,8 @@
     "lean/GeoLean.lean": {
       "source": "scicert/proofs/SciCert.lean",
       "upstream_sha256": "9f1e034a27ead5fe83f970dce63d8355c86354c04478f0969e002767bace63ae",
-      "standalone_sha256": "8fcbbe240044e6f419a1ecbecbf18d1b86ad8bbb7568ef25a84481d827803e2f",
-      "adaptation": "Added the verified canonical wire library to the standalone imports. Expose the selected-root graph proof and fixture modules in Lake targets. Expose the verified scientific term wire and elaboration module. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Expose and audit the source-bound method dispatcher. Expose and audit the exact Bernoulli report arithmetic. Share the exact Taylor witness check and its source-bound theorem. Bind the selected formal root to the full requested statement bytes."
+      "standalone_sha256": "ee6dade0b1ce65a3cd856e10433cf9bf6fc613218bcb78198e433475a397a3be",
+      "adaptation": "Added the verified canonical wire library to the standalone imports. Expose the selected-root graph proof and fixture modules in Lake targets. Expose the verified scientific term wire and elaboration module. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Expose and audit the source-bound method dispatcher. Expose and audit the exact Bernoulli report arithmetic. Share the exact Taylor witness check and its source-bound theorem. Bind the selected formal root to the full requested statement bytes. Load the repaired selected mixed-square FEM and affine forcing transfer with the standalone library."
     },
     "lean/GeoLean/Analysis.lean": {
       "source": "scicert/proofs/SciCert/Analysis.lean",
@@ -99,12 +99,14 @@
     "lean/GeoLean/Dynamics/ForcedMultirateContinuous.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ForcedMultirateContinuous.lean",
       "upstream_sha256": "4d9beb265575cf54f145fc09cbbe3bad45d0f7ac52fd475ee6b512c9fb8b0033",
-      "standalone_sha256": "fa66d403e4694c3d227a05cc084a60c5b995bdec910875cd60cc0ae45f0dff5d"
+      "standalone_sha256": "cef367b357237b088d08d16c2874682fefc36bd98ce52bd36e7d0458ab4d7574",
+      "adaptation": "Elaborate the linear derivative, rational endpoint and trace lookup lemmas under the standalone Lean lock."
     },
     "lean/GeoLean/Dynamics/ForcedMultirateHistory.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ForcedMultirateHistory.lean",
       "upstream_sha256": "38fd25a16caed174325950b15af5a112e44d5dc1d1348f0ac0d45198d68b4cd3",
-      "standalone_sha256": "707cc17dcac4526fa5fc760e826e84a9204b32e0b89c4309c4bac36ad4deac12"
+      "standalone_sha256": "ca251e63081f1a7159428a816be5f34bb0ac6835fa6fd365218fd0fe9026f848",
+      "adaptation": "Decode uniform and unequal schedules with explicit option-producing branches under the pinned compiler."
     },
     "lean/GeoLean/Dynamics/ForcedMultirateSource.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ForcedMultirateSource.lean",
@@ -229,12 +231,14 @@
     "lean/GeoLean/FEM/E2ETwoCellBalance.lean": {
       "source": "scicert/proofs/SciCert/FEM/E2ETwoCellBalance.lean",
       "upstream_sha256": "c35e0a7b4692ffb65581090d5a7e4ba04bdc7e99b68e185fe18e88cb8736b284",
-      "standalone_sha256": "cb4a4ab67a1673789f02996c7801360b69115e812fa77aa9a5963aee81b8f41a"
+      "standalone_sha256": "5306f03f0dcfaa4021f208998ade0a4eb986c2021337467c43dbc8a5c11fd603",
+      "adaptation": "Resolve the pinned matrix-notation import and finite-index rewrites in the unit-square area and trace proofs."
     },
     "lean/GeoLean/FEM/E2ETwoCellReplay.lean": {
       "source": "scicert/proofs/SciCert/FEM/E2ETwoCellReplay.lean",
       "upstream_sha256": "3fe3e8b35aeffd1c4aaa744acbe744a316deddc114617bc414357d571d4fc88d",
-      "standalone_sha256": "88430af145545dbc1c59b17adc9c9a0dfd4941f0950f6c226c5a7d7a45a22438"
+      "standalone_sha256": "bc712958001b05a3cbcf0ceb61ec72cdf7e006329898f02b92276eac29dfe05f",
+      "adaptation": "Use an explicit rational candidate list and elaborate the unique reduced-coordinate witness. Prove the report decoder from independently checked source fields."
     },
     "lean/GeoLean/FEM/FacetGreen.lean": {
       "source": "scicert/proofs/SciCert/FEM/FacetGreen.lean",
@@ -304,17 +308,25 @@
     "lean/GeoLean/FEM/MixedSquareP1.lean": {
       "source": "scicert/proofs/SciCert/FEM/MixedSquareP1.lean",
       "upstream_sha256": "0828df50c463984c9122b944dba96ba86dcdf16b59d846495eabe54ad60a425c",
-      "standalone_sha256": "90611cecf61a8d7313787ea3ee12cbaa1d97f46f7c36ef71229256bfd276ba34"
+      "standalone_sha256": "eedfe83623c79f096dbfb89a47bd1ae59705aa12d2633ea85287d3be13e044f6",
+      "adaptation": "Resolve the two coordinate projections, dominated-convergence limits and the square measure under the pinned libraries."
     },
     "lean/GeoLean/FEM/MixedSquareProblem.lean": {
       "source": "scicert/proofs/SciCert/FEM/MixedSquareProblem.lean",
       "upstream_sha256": "c5570aeadd2c275f9dd3e5c8fd97f18a19812ac17ac7bbed884691bf3d5df902",
-      "standalone_sha256": "6ec0c7eab32c7fb1fedd9c59ceef3f350d5175d162243a56b3548356523aeec6"
+      "standalone_sha256": "4a7c27a1d9499f9f6017d94474e18330fd4aa199f573f0c3c4c169ad75d74c55",
+      "adaptation": "Resolve the restricted-measure instance and chart composition, preserving the Poincaré and equilibrium statements."
     },
     "lean/GeoLean/FEM/MixedSquareQoI.lean": {
       "source": "scicert/proofs/SciCert/FEM/MixedSquareQoI.lean",
       "upstream_sha256": "f89d962fea5a58d4b045d7b3e30439eb7a9c6e7ea6565669e02878171c9a460d",
-      "standalone_sha256": "3c18f06e3eb30229be42d68e3bb168e1ca0e54ce98a191531e8209b63dfa95fc"
+      "standalone_sha256": "401d32eedcdee635962454681e0019e6f532c3f3bc72015b060b40db06d97471",
+      "adaptation": "Disambiguate the mixed-square measure in the cell moments and output pairing proof."
+    },
+    "lean/GeoLean/FEM/MixedSquareReplay.lean": {
+      "source": "GeoLean original",
+      "standalone_sha256": "0b6fcb05ecca069399959a02ca83c24fc996ff93d3c688d50a562aa3875c3faf",
+      "adaptation": "Bind the separate original request, original numerical report and selected-continuum FEM claim in one checked proposition."
     },
     "lean/GeoLean/FEM/Mollifier.lean": {
       "source": "scicert/proofs/SciCert/FEM/Mollifier.lean",
@@ -429,7 +441,8 @@
     "lean/GeoLean/FEM/SmoothHinge.lean": {
       "source": "scicert/proofs/SciCert/FEM/SmoothHinge.lean",
       "upstream_sha256": "136bf9398231cba4a8a2509fed1d94f1a7c2044d534882ea698b382a8a1c2707",
-      "standalone_sha256": "57ffab971b715b988275d1d4143ab70456da4549f31316f24c98d1d5966653e8"
+      "standalone_sha256": "69062335ec6a2595bf2909f5b7f168576f67286226de9a2c32ea0ce9bad57e74",
+      "adaptation": "Make Lebesgue integrals and the pointwise slope distance explicit for the smooth basis approximation."
     },
     "lean/GeoLean/FEM/SourceFamily.lean": {
       "source": "scicert/proofs/SciCert/FEM/SourceFamily.lean",
@@ -2861,7 +2874,8 @@
     "lean/GeoLean/Wire/DocumentAssembly.lean": {
       "source": "scicert/proofs/SciCert/Wire/DocumentAssembly.lean",
       "upstream_sha256": "efdebcfda09b69c780f13b3c7774b23c607bc81195c5db3339f8715d95dc7c5c",
-      "standalone_sha256": "797d1e95acbf9831f3a487230face8e375405bad97f3d787a38c346b6865f63a"
+      "standalone_sha256": "e82c44cb74f0591f2461fc10b57af13b74483c7a91465d1058cc32961e0497da",
+      "adaptation": "Add compositional whitespace and reconstruct the original ASCII bytes directly from the grammar derivation."
     },
     "lean/GeoLean/Wire/Fields.lean": {
       "source": "scicert/proofs/SciCert/Wire/Fields.lean",
@@ -3543,8 +3557,8 @@
     "tests/lean/AxiomAudit.lean": {
       "source": "lean/tests/AxiomAudit.lean",
       "upstream_sha256": "8e76317240650aa6e11ad9ebce2cb8478ab5784118f9de81f72af6719940bff2",
-      "standalone_sha256": "aa7da5451a1620c5117d8cb9837c8118dc32185cb1cef9011b95cb51331f9642",
-      "adaptation": "Audited named strict decoder and canonical preimage theorems in the standalone library. Audit the public graph decoding, selected-root and canonical presentation theorems. Audit scientific typing, information flow, decoding and evaluation. Prove and audit invariance under object storage permutation. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Verify rejection of a stability witness for a foreign matrix. Expose and audit the source-bound method dispatcher. Expose and audit the exact Bernoulli report arithmetic. Share the exact Taylor witness check and its source-bound theorem. Bind bounded-mean tails to the decoded procedure parameters. Check that risk selection preserves source membership and unique events. Bind the selected formal root to the full requested statement bytes."
+      "standalone_sha256": "51986468ac47be20e8fbf8af5a7ccf0f514b89d0438c65472a98eaeb0545b0d8",
+      "adaptation": "Audited named strict decoder and canonical preimage theorems in the standalone library. Audit the public graph decoding, selected-root and canonical presentation theorems. Audit scientific typing, information flow, decoding and evaluation. Prove and audit invariance under object storage permutation. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Verify rejection of a stability witness for a foreign matrix. Expose and audit the source-bound method dispatcher. Expose and audit the exact Bernoulli report arithmetic. Share the exact Taylor witness check and its source-bound theorem. Bind bounded-mean tails to the decoded procedure parameters. Check that risk selection preserves source membership and unique events. Bind the selected formal root to the full requested statement bytes. Audit original-byte selected FEM continuum enclosures and transfer to unequal-step dynamics."
     },
     "tests/lean/accept/CanonicalCompletenessTests.lean": {
       "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalCompletenessTests.lean",

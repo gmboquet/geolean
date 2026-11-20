@@ -1,6 +1,6 @@
 import GeoLean.FEM.E2ETwoCellReplay
 import GeoLean.FEM.RT0Assembly
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic
 
 /-! Real weak balance for the two positively oriented triangles admitted by
@@ -22,10 +22,10 @@ private def rightVertices : Fin 3 → Fin 2 → ℚ :=
   ![![1,0],![1,1],![0,1]]
 
 private theorem left_det : (rationalEdges leftVertices).det = 1 := by
-  norm_num [rationalEdges, leftVertices, Matrix.det_fin_two]
+  norm_num [rationalEdges, leftVertices, Matrix.det_fin_two] <;> rfl
 
 private theorem right_det : (rationalEdges rightVertices).det = 1 := by
-  norm_num [rationalEdges, rightVertices, Matrix.det_fin_two]
+  norm_num [rationalEdges, rightVertices, Matrix.det_fin_two] <;> rfl
 
 private theorem left_nondegenerate : (rationalEdges leftVertices).det ≠ 0 := by
   rw [left_det]
@@ -132,13 +132,15 @@ private theorem left_edge : (mesh.cell 0).edge = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     norm_num [mesh, SeparatedMesh.ofTwo, Cell.ofRationalVertices, Cell.ofVertices,
-      edgeFromVertices, realVertices, leftVertices, Matrix.one_apply]
+      edgeFromVertices, realVertices, leftVertices, Matrix.one_apply,
+      Matrix.cons_val_two, Matrix.tail_cons, Matrix.vecHead]
 
 private theorem right_edge : (mesh.cell 1).edge = !![0,-1;1,1] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     norm_num [mesh, SeparatedMesh.ofTwo, Cell.ofRationalVertices, Cell.ofVertices,
-      edgeFromVertices, realVertices, rightVertices]
+      edgeFromVertices, realVertices, rightVertices,
+      Matrix.cons_val_two, Matrix.tail_cons, Matrix.vecHead]
 
 private theorem left_origin : (mesh.cell 0).origin = 0 := by
   funext coordinate
@@ -188,9 +190,11 @@ theorem domain_eq_square : mesh.domain = square := by
   constructor
   · rintro ⟨i,y,inside,rfl⟩
     fin_cases i
-    · rw [left_map]
+    · change (mesh.cell 0).map y ∈ square
+      rw [left_map]
       exact reference_subset_cube 2 inside
     · obtain ⟨first,second,total⟩ := reference_two.mp inside
+      change (mesh.cell 1).map y ∈ square
       rw [right_map, square_coordinates]
       simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
       exact ⟨by linarith,by linarith,by linarith,by linarith⟩
@@ -229,9 +233,13 @@ theorem physical_flux (packet : Packet) (i : Fin 2) :
   have location : (mesh.cell i).map x = y := (mesh.cell i).map_inverse y
   rw [← location, Cell.pushFlux, Cell.inverse_map, jacobian_one, inv_one, one_smul, Cell.linear_apply]
   fin_cases i
-  · rw [left_edge, Matrix.one_mulVec]
-    simp [left_map, referenceOffset]
-  · rw [right_edge, right_map]
+  · change (mesh.cell 0).edge.mulVec (rationalRT0Family (referenceOffset packet) (drift packet) 0 x) =
+      rationalRT0Family (physicalOffset packet) (drift packet) 0 ((mesh.cell 0).map x)
+    rw [left_edge, Matrix.one_mulVec, left_map]
+    rfl
+  · change (mesh.cell 1).edge.mulVec (rationalRT0Family (referenceOffset packet) (drift packet) 1 x) =
+      rationalRT0Family (physicalOffset packet) (drift packet) 1 ((mesh.cell 1).map x)
+    rw [right_edge, right_map]
     funext coordinate
     fin_cases coordinate <;>
       simp [rationalRT0Family, rt0Flux, referenceOffset, Matrix.mulVec, dotProduct,
@@ -266,11 +274,13 @@ private theorem registered_test_trace {f : Coordinates 2 → ℝ} (vanishes : Ze
         rw [Cell.facetMap, left_map]
         funext coordinate
         fin_cases coordinate <;> rfl
+      change f ((mesh.cell 0).facetMap 1 x) = 0
       simpa only [left] using atLeft
     · have bottom : (mesh.cell 0).facetMap 2 x = ![x 0,0] := by
         rw [Cell.facetMap, left_map]
         funext coordinate
         fin_cases coordinate <;> rfl
+      change f ((mesh.cell 0).facetMap 2 x) = 0
       simpa only [bottom] using atBottom
   · simp [dirichlet] at isDirichlet
 

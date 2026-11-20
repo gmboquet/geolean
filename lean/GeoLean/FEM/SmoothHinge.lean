@@ -66,7 +66,7 @@ theorem ramp_range {width : ℝ} (positive : 0 < width) (x : ℝ) :
   have continuous := slope_continuous width
   have lower : 0 ≤ ramp width x :=
     intervalIntegral.integral_nonneg_of_forall nonnegative (fun t => (slope_range width t).1)
-  have upper := intervalIntegral.integral_mono_on nonnegative (continuous.intervalIntegrable 0 x)
+  have upper := intervalIntegral.integral_mono_on (μ := volume) nonnegative (continuous.intervalIntegrable 0 x)
     (intervalIntegrable_const (c := (1 : ℝ))) (fun t _ => (slope_range width t).2)
   refine ⟨lower,?_ ,?_⟩
   · simpa [ramp,max_eq_right nonnegative,intervalIntegral.integral_const,smul_eq_mul] using upper
@@ -82,7 +82,7 @@ theorem ramp_range {width : ℝ} (positive : 0 < width) (x : ℝ) :
         intro t member
         exact slope_one positive member.1
       _ = _ := by simp [intervalIntegral.integral_const,smul_eq_mul]
-  have additive := intervalIntegral.integral_add_adjacent_intervals
+  have additive := intervalIntegral.integral_add_adjacent_intervals (μ := volume)
     (continuous.intervalIntegrable 0 width) (continuous.intervalIntegrable width x)
   rw [remaining] at additive
   change ramp width width + (x-width) = ramp width x at additive
@@ -127,6 +127,7 @@ theorem approximant_limit (x : ℝ) : Tendsto (fun n => approximant n x) atTop (
   have widthLt : width n < ε := by
     simpa only [Real.dist_eq,sub_zero,abs_of_nonneg (width_positive n).le] using through n hn
   have bound := (ramp_range (width_positive n) x).2
+  change dist (ramp (width n) x) (max 0 x) < ε
   rw [Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr bound.1)]
   linarith [bound.2]
 
