@@ -124,3 +124,13 @@ import GeoLean.Wire.CanonicalCompleteness
 #print axioms GeoLean.Scientific.decoded_evaluation
 #print axioms GeoLean.Scientific.rational_real_evaluation
 #print axioms GeoLean.Scientific.typedBytes_binding
+
+#print axioms GeoLean.Scientific.Objects.boundObject_exact_source
+#print axioms GeoLean.Scientific.Objects.boundObject_value_unique
+#print axioms GeoLean.Scientific.Objects.packetObject_actual_bytes
+#print axioms GeoLean.Scientific.Objects.matrixDenote_exact
+#print axioms GeoLean.Scientific.Objects.packet_model_rhs_exact_extent
+#print axioms GeoLean.Scientific.Objects.procedure_candidate_extent
+#print axioms GeoLean.Scientific.Guards.guardedBytes_source_and_safety
+#print axioms GeoLean.Scientific.Guards.guardedBytes_real_evaluation
+#print axioms GeoLean.Scientific.NumericText.rational_iff_independent_text

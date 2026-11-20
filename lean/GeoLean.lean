@@ -2,6 +2,9 @@ import GeoLean.Wire.CanonicalCompleteness
 import GeoLean.Wire.Graph.GeneratedView
 import GeoLean.Wire.Graph.PresentationEncoding
 import GeoLean.Wire.Scientific.Requests
+import GeoLean.Wire.Scientific.Objects.Packets
+import GeoLean.Wire.Scientific.Guards.Requests
+import GeoLean.Wire.Scientific.NumericText
 import GeoLean.Finite
 import GeoLean.Units
 import GeoLean.Physics

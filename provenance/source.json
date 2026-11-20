@@ -13,8 +13,8 @@
     "lean/GeoLean.lean": {
       "source": "scicert/proofs/SciCert.lean",
       "upstream_sha256": "9f1e034a27ead5fe83f970dce63d8355c86354c04478f0969e002767bace63ae",
-      "standalone_sha256": "8dd8efcc34bd7be195a9fbcd91d012a99bae353a12ba86854b5912369e84e6fd",
-      "adaptation": "Added the verified canonical wire library to the standalone imports. Expose the selected-root graph proof and fixture modules in Lake targets. Expose the verified scientific term wire and elaboration module."
+      "standalone_sha256": "1d65cab659cbd4b9dc24226ab116da5407ff028cd692da6e82d14de6f9c619f3",
+      "adaptation": "Added the verified canonical wire library to the standalone imports. Expose the selected-root graph proof and fixture modules in Lake targets. Expose the verified scientific term wire and elaboration module. Expose and audit source-resolved scientific objects and guarded numeric terms."
     },
     "lean/GeoLean/Analysis.lean": {
       "source": "scicert/proofs/SciCert/Analysis.lean",
@@ -3027,6 +3027,16 @@
       "upstream_sha256": "32f210c76effb21c742bdd01a03f1d9e79901834ae0f5eab60a634c9da6f5b8e",
       "standalone_sha256": "6a8f73048fc602db64563f14e7fc410f5090f0db37ff4271e24f9086cebf3d39"
     },
+    "lean/GeoLean/Wire/Scientific/Guards/Discharge.lean": {
+      "source": "research/semantic-bridge/scientific-statements/GuardDischarge.lean",
+      "upstream_sha256": "eb0730ed4d9200a750fdccc0b96d39f514029e4d972caa60cdba972984143dc3",
+      "standalone_sha256": "b9842eeb20cccf153cf1583a65e7b8e0bf138bb53e05efa1308969c32d87f1df"
+    },
+    "lean/GeoLean/Wire/Scientific/Guards/Requests.lean": {
+      "source": "research/semantic-bridge/scientific-statements/GuardedRequests.lean",
+      "upstream_sha256": "2278cef6d1b7b01b1e64587dce72210de1290a0d3be0379a771612e7029fd128",
+      "standalone_sha256": "383e32eb0788b752416b33d1fa82634a3a10cfd2bc62d70585f8983620fbdb26"
+    },
     "lean/GeoLean/Wire/Scientific/Interpretation.lean": {
       "source": "research/semantic-bridge/scientific-ir/ScientificInterpretation.lean",
       "upstream_sha256": "4b54e300f496c53c4bd3172a18eda274bd07f7af574d7e8ea525a87941d42a8c",
@@ -3036,6 +3046,46 @@
       "source": "research/semantic-bridge/scientific-ir/ScientificLogic.lean",
       "upstream_sha256": "ddb456a22624c68b202a939b779bc556ee6c0afd2be7c2293ddc10c33613364d",
       "standalone_sha256": "6fb504fac8bdf40962ef132ba5c2d7854acec40ada7846cc08ae15724a548730"
+    },
+    "lean/GeoLean/Wire/Scientific/NumericText.lean": {
+      "source": "research/semantic-bridge/scientific-numeric-grammar/NumericTextMeaning.lean",
+      "upstream_sha256": "7fde12ccdeabe5626785a0a07926da5f17a4b57f0f3d8c4e60484c6c6cd182f2",
+      "standalone_sha256": "42f51de391e09753ddff46097307d886ebd3739816afb245e6b00c98831bfd67"
+    },
+    "lean/GeoLean/Wire/Scientific/Objects/Binding.lean": {
+      "source": "research/semantic-bridge/scientific-objects/ObjectBinding.lean",
+      "upstream_sha256": "9c67821a19c5bf1a08f25a97733c1866a59f9eb6594404cb4579a8e2fbde56b1",
+      "standalone_sha256": "f2d023218fe16210f4948f90c14e6a53837b13c03ab8775c5376dc3ca6b70adf"
+    },
+    "lean/GeoLean/Wire/Scientific/Objects/Experiments.lean": {
+      "source": "research/semantic-bridge/scientific-objects/ObjectExperiments.lean",
+      "upstream_sha256": "b601db43ecda791b2dea82f842d6e630a6e17738445af282f74b38af0260142c",
+      "standalone_sha256": "ac9eac09f8f62fdaaa109b2b6ff7806368396d6219032b14e304a45a0f11d906"
+    },
+    "lean/GeoLean/Wire/Scientific/Objects/Matrices.lean": {
+      "source": "research/semantic-bridge/scientific-objects/ObjectMatrices.lean",
+      "upstream_sha256": "6f83001369196d25848b571ee0503172484611a49ebb9ef156f2cc41faa8cd44",
+      "standalone_sha256": "d5fe26e6e6a174414f63154d881db99de7d9fb9c4d35cac1a0983dc403efbc38"
+    },
+    "lean/GeoLean/Wire/Scientific/Objects/Models.lean": {
+      "source": "research/semantic-bridge/scientific-objects/ObjectModels.lean",
+      "upstream_sha256": "bd3f96ad09a40aadae89db47bef9cfaaee6a081316a9e6f63d0cdae25f03992e",
+      "standalone_sha256": "4b52cac8f20a5062318a3fccd3a915b8a9f7a432d0856e140b147cb756b8dbf0"
+    },
+    "lean/GeoLean/Wire/Scientific/Objects/Packets.lean": {
+      "source": "research/semantic-bridge/scientific-objects/ObjectPackets.lean",
+      "upstream_sha256": "7e622047f3cbcf829559f09c5b955f41bf1804ac621b0e068a2ee4a9d287e55d",
+      "standalone_sha256": "45964508cea8c29dec4d050c1530e57faa4d2c3ab8553f7ea387111a08022828"
+    },
+    "lean/GeoLean/Wire/Scientific/Objects/Scalars.lean": {
+      "source": "research/semantic-bridge/scientific-objects/ObjectScalars.lean",
+      "upstream_sha256": "122154044d34eae1c3a7ce4218e608356c6f44b386ac5ab8b619a7ac1af8753f",
+      "standalone_sha256": "b2c411f10989543c68513e5acec624154779446a73a0cb8871d69fe3e6b3e531"
+    },
+    "lean/GeoLean/Wire/Scientific/Objects/Spaces.lean": {
+      "source": "research/semantic-bridge/scientific-objects/ObjectSpaces.lean",
+      "upstream_sha256": "176d045a4f9aca031c7c886e40eeed4eb71bd30265ddf6daf4ba873e1c87395b",
+      "standalone_sha256": "f5753c456d106660b65c66b22c685e9cd83418dbfff4e96e572e0c2991d834fb"
     },
     "lean/GeoLean/Wire/Scientific/Requests.lean": {
       "source": "research/semantic-bridge/scientific-ir/ScientificRequests.lean",
@@ -3090,8 +3140,8 @@
     "lean/GeoLeanExamples.lean": {
       "source": "scicert/proofs/Examples.lean",
       "upstream_sha256": "259f9a478dda0078a26ad1bd8ae1b742ba2802ff714da525fb18a34b4144091e",
-      "standalone_sha256": "2559aa28580468c2696b858a81c66465666f931e953ee5164f7f7f5b2749d43a",
-      "adaptation": "Expose the selected-root graph proof and fixture modules in Lake targets. Compile scientific typing and information flow fixtures under Lake."
+      "standalone_sha256": "ca02a91226a5f4c5064ae6640e6bb0050de27037a813a8d0aac98a53f4049208",
+      "adaptation": "Expose the selected-root graph proof and fixture modules in Lake targets. Compile scientific typing and information flow fixtures under Lake. Expose and audit source-resolved scientific objects and guarded numeric terms."
     },
     "lean/GeoLeanExamples/Bernoulli.lean": {
       "source": "scicert/proofs/Examples/Bernoulli.lean",
@@ -3127,6 +3177,16 @@
       "source": "research/semantic-bridge/reference-graph/PresentationTests.lean",
       "upstream_sha256": "002d70ecfeb401378139196b62566fb6a9d303c899f49dafb2cb6c077d594836",
       "standalone_sha256": "512873a98992db11b61f6b34e4e3a77194c9df27519304817c593e2bac5a2394"
+    },
+    "lean/GeoLeanExamples/Wire/Scientific/GuardFixtures.lean": {
+      "source": "research/semantic-bridge/scientific-statements/GuardTests.lean",
+      "upstream_sha256": "13fc0a35b12256f54c44ab45f5247b441c3d9cab86c3f56dcac91f553ae01970",
+      "standalone_sha256": "06c24d2dd7920c250500ab3a4a6e83548106d35ca152af8e31dea40468e51cc1"
+    },
+    "lean/GeoLeanExamples/Wire/Scientific/ObjectFixtures.lean": {
+      "source": "research/semantic-bridge/scientific-objects/ObjectTests.lean",
+      "upstream_sha256": "288ac3070a6d8a72bcd6d372cbbb4779e0938d3898450358a615e4bf73d76590",
+      "standalone_sha256": "442adec7f934867477ad0a0e797ae1fea480ad06e246b552ae85ac65ae6e1ec6"
     },
     "lean/GeoLeanExamples/Wire/Scientific/TermFixtures.lean": {
       "source": "research/semantic-bridge/scientific-ir/ScientificTests.lean",
@@ -3241,8 +3301,8 @@
     "tests/lean/AxiomAudit.lean": {
       "source": "lean/tests/AxiomAudit.lean",
       "upstream_sha256": "8e76317240650aa6e11ad9ebce2cb8478ab5784118f9de81f72af6719940bff2",
-      "standalone_sha256": "81aeea0b01357158e663b5e06fb0d690a328194058215ffc8fff4a7ca25bf36c",
-      "adaptation": "Audited named strict decoder and canonical preimage theorems in the standalone library. Audit the public graph decoding, selected-root and canonical presentation theorems. Audit scientific typing, information flow, decoding and evaluation. Prove and audit invariance under object storage permutation."
+      "standalone_sha256": "78df5310339f0eb93c86c734d73a588abcb5a084ab99a0a67ee659c233002a21",
+      "adaptation": "Audited named strict decoder and canonical preimage theorems in the standalone library. Audit the public graph decoding, selected-root and canonical presentation theorems. Audit scientific typing, information flow, decoding and evaluation. Prove and audit invariance under object storage permutation. Expose and audit source-resolved scientific objects and guarded numeric terms."
     },
     "tests/lean/accept/CanonicalCompletenessTests.lean": {
       "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalCompletenessTests.lean",
