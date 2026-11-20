@@ -210,6 +210,8 @@ theorem strict_selected (r : Region) (f : Form) (base : r.verified = true) :
       filter_upwards [away] with x hz
       change x ∈ domain (f :: r.rows) ↔ x ∈ strictDomain r f
       rw [domain_cons]
+      change (x ∈ domain r.rows ∧ 0 ≤ f.realValue x) ↔
+        (x ∈ domain r.rows ∧ 0 < f.realValue x)
       exact ⟨fun ⟨h, bound⟩ => ⟨h, lt_of_le_of_ne bound (Ne.symm (hz h))⟩,
         fun ⟨h, bound⟩ => ⟨h, bound.le⟩⟩
 
@@ -364,6 +366,9 @@ theorem triangular_band_integral (r : Region) (observations : List AffineLikelih
   apply List.map_congr_left
   intro c hc
   have geometry := checked c.1 (AffineLikelihoodIntegral.expand_records _ r hc)
+  change ((if c.1.integral c.2 = 0 then 0 else
+    (bandPlan c.1 f b).evaluate c.1 c.2 (some (c.1.integral c.2)) : ℚ) : ℝ) =
+    if c.1.integral c.2 = 0 then 0 else ∫ x in bandDomain c.1 f b, factorValue c.2 x
   by_cases zero : c.1.integral c.2 = 0
   · simp [zero]
   · simp only [if_neg zero]
@@ -427,9 +432,9 @@ theorem triangular_event_enclosed (r : Region) (sensors : List Realization) (f :
     exact (integral_diff (bandDomain_measurable r f _) (masses upper).1 inter_subset_left).symm
   have includes : inner ⊆ event ∧ event ⊆ outer := adjusted_bands_enclose r f b radius actual targetError
   have compInner : domain r.rows \ outer ⊆ domain r.rows \ event :=
-    fun ⟨member, outside⟩ => ⟨member, fun h => outside (includes.2 h)⟩
+    fun _ ⟨member, outside⟩ => ⟨member, fun h => outside (includes.2 h)⟩
   have compOuter : domain r.rows \ event ⊆ domain r.rows \ inner :=
-    fun ⟨member, outside⟩ => ⟨member, fun h => outside (includes.1 h)⟩
+    fun _ ⟨member, outside⟩ => ⟨member, fun h => outside (includes.1 h)⟩
   have likelihoodBounds (x : Coordinates 2) :=
     AffineLikelihoodIntegral.realizedLikelihood_enclosed sensors x (fun s hs => (valid s hs).1)
   have low : jointEnvelope observations false ≤ᵐ[Lebesgue.restrict (domain r.rows)] realizedLikelihood sensors :=
@@ -566,4 +571,5 @@ theorem signed_integral (r : Region) (f : Form) (fs : List Form) (positive : Boo
 #print axioms strict_integral
 #print axioms tie_integral
 #print axioms signed_integral
+end
 end GeoLean.UQ.AffineEventIntegral

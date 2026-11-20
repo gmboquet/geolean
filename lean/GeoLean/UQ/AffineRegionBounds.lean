@@ -124,7 +124,7 @@ def bounds (rows : List Form) (f : Form) (band : Band) : Bool :=
 theorem bounds_sound {rows : List Form} {f : Form} {band : Band} (pass : bounds rows f band = true)
     {x : Coordinates 2} (member : x ∈ domain rows) :
     (band.1 : ℝ) ≤ f.realValue x ∧ f.realValue x ≤ (band.2 : ℝ) := by
-  obtain ⟨lower,upper⟩ := Bool.and_eq_true.mp pass
+  obtain ⟨lower,upper⟩ := Bool.and_eq_true_iff.mp pass
   have lo := implies_sound lower member
   have hi := implies_sound upper member
   simp only [shift_value,reverse_value,Rat.cast_neg] at lo hi

@@ -296,7 +296,8 @@ private def vertices (a b c : Point) : Fin 3 → Fin 2 → ℚ :=
 
 private theorem vertex_det (a b c : Point) :
     (rationalEdges (n := 2) (vertices a b c)).det = determinant a b c := by
-  norm_num [Matrix.det_fin_two, rationalEdges, vertices, determinant] <;> ring
+  norm_num [Matrix.det_fin_two, rationalEdges, vertices, determinant,
+    Matrix.cons_val_two, Matrix.tail_cons, Matrix.vecHead] <;> ring
 
 def triangleCell (a b c : Point) (h : determinant a b c ≠ 0) : Cell 2 :=
   Cell.ofRationalVertices (vertices a b c) (by rwa [vertex_det])

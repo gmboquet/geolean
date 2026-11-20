@@ -1776,17 +1776,20 @@
     "lean/GeoLean/UQ/AffineEventIntegral.lean": {
       "source": "scicert/proofs/SciCert/UQ/AffineEventIntegral.lean",
       "upstream_sha256": "08aaa50e0f4ba3698a364c08f806d2944561363a5b3d3db696a0b356c687ab62",
-      "standalone_sha256": "33e885faff34ca14940e1efcff6662f139c375d50a616db7ffa1858d134433cb"
+      "standalone_sha256": "94fca257b41b2c0e48c84de8a85486a73e44e5a6bb794d32354507dfd72a2ed8",
+      "adaptation": "Make strict-event membership, both zero-mass branches, and complementary event subsets explicit."
     },
     "lean/GeoLean/UQ/AffineLikelihoodIntegral.lean": {
       "source": "scicert/proofs/SciCert/UQ/AffineLikelihoodIntegral.lean",
       "upstream_sha256": "538914391950d98bca40c8a8d0610aa995fa3951d38e95b720fba62957267eb6",
-      "standalone_sha256": "f55ced260e5b1aab3f45317a2714651eb2715b91bacd6c94263d4a71a0b058fb"
+      "standalone_sha256": "d918e0db68ce75ee57b81d54c61e7649a013fdbd13d240e03b1f0b6f148d0f65",
+      "adaptation": "Elaborate the empty density, checked weighted components, and expansion-to-envelope identities."
     },
     "lean/GeoLean/UQ/AffinePolygonMoments.lean": {
       "source": "scicert/proofs/SciCert/UQ/AffinePolygonMoments.lean",
       "upstream_sha256": "31dc1bc1bbf7e4c16e084b68398288591badecc1f522f76f67d12d0af2662969",
-      "standalone_sha256": "a7857a739c01e1fa4c3cab67cb51713ef775393361a3d8d095358b8db92d1f79"
+      "standalone_sha256": "72dad5827072157bc1b957bf0d470edcde8b355fdfcdb92880b7d0e02cd0d429",
+      "adaptation": "Reduce all three finite vertex coordinates in the determinant proof."
     },
     "lean/GeoLean/UQ/AffineReadingEnvelopeIntegral.lean": {
       "source": "scicert/proofs/SciCert/UQ/AffineReadingEnvelopeIntegral.lean",
@@ -1796,17 +1799,20 @@
     "lean/GeoLean/UQ/AffineRegionBounds.lean": {
       "source": "scicert/proofs/SciCert/UQ/AffineRegionBounds.lean",
       "upstream_sha256": "7d7b224204584338ecb23e6581781975804dcf26ded2aabae7b4c5f05d4ffa23",
-      "standalone_sha256": "092307dfa07962f3d5561a7c15d3a87688e5b1e447ad5adc8005922e2d8ea224"
+      "standalone_sha256": "916895677e4b339036ab424ef585e8cbbb3925006ca7e419bd0fb2d1d0aeb4bb",
+      "adaptation": "Use the pinned Boolean conjunction theorem for joint lower and upper certificates."
     },
     "lean/GeoLean/UQ/AffineTriangleFan.lean": {
       "source": "scicert/proofs/SciCert/UQ/AffineTriangleFan.lean",
       "upstream_sha256": "f4640171efa6fa154c0dfb7e0362582785edcdd6011b4303feca378161c70c2a",
-      "standalone_sha256": "ca253148848bc4f147bb970b8e320caa16804fbad5553d2bdb4de331fabc5daf"
+      "standalone_sha256": "6a3d083ffbd54040ceb489730eddc7c6949c836a462233e32229a7680422b66a",
+      "adaptation": "Escape the reserved identifier, preserve finite half-plane and degenerate triangle cases, and disambiguate the polygon integral."
     },
     "lean/GeoLean/UQ/AffineTriangularDensity.lean": {
       "source": "scicert/proofs/SciCert/UQ/AffineTriangularDensity.lean",
       "upstream_sha256": "83d0616e0b8361304aaf2f658f1e47288e9e1ef4acd49cd8586c67e1faebb1ac",
-      "standalone_sha256": "2bd0040f0c16551db510ec499d9dc8f0beb4527020797d8b95daae051df31b7a"
+      "standalone_sha256": "04b1a3d517f70b97b6f83da52536075fbd57cd6e5b42d60b9d101c39e03ebf44",
+      "adaptation": "Reduce empty half-plane constraints and make the real casts in the constant triangular envelope explicit."
     },
     "lean/GeoLean/UQ/AffineTriangularPredictionIntegral.lean": {
       "source": "scicert/proofs/SciCert/UQ/AffineTriangularPredictionIntegral.lean",
@@ -2617,12 +2623,14 @@
     "lean/GeoLean/UQ/ProxyCalibration.lean": {
       "source": "scicert/proofs/SciCert/UQ/ProxyCalibration.lean",
       "upstream_sha256": "ed918e10bffda9dc0efa98ea8c3944e42d6195aa9c11654a90ece55d75d346ab",
-      "standalone_sha256": "4c5756646977b580e84467c4528dbdc5454e4f3e1c21e747b62309b6ed3acac7"
+      "standalone_sha256": "4e374aa263ec024e860a370af10a9072d45eab79d5299600eff4415ef5c6b066",
+      "adaptation": "Handle the constant segment and nonzero-slope cases with explicit hypotheses under the pinned compiler."
     },
     "lean/GeoLean/UQ/ProxyCalibrationComposition.lean": {
       "source": "scicert/proofs/SciCert/UQ/ProxyCalibrationComposition.lean",
       "upstream_sha256": "64f2d775cac196158d11f1414f9c8d8a9e509bd506ba1c21a8764eed5635f214",
-      "standalone_sha256": "f31a2028e3c9c32006ba839f03d1c3c7897c13ee2abb01ce13d0870b87af8822"
+      "standalone_sha256": "162c79211e61610e20580f62da2b8c424c7c9a3efeb831ab634dd4e1996d35ec",
+      "adaptation": "Use the pinned Boolean conjunction theorem and retain separate membership facts for the two segments."
     },
     "lean/GeoLean/UQ/ProxyCalibrationOriginals.lean": {
       "source": "scicert/proofs/SciCert/UQ/ProxyCalibrationOriginals.lean",
@@ -2632,7 +2640,8 @@
     "lean/GeoLean/UQ/ProxyCurveTransport.lean": {
       "source": "scicert/proofs/SciCert/UQ/ProxyCurveTransport.lean",
       "upstream_sha256": "5a8ef947d2267274e2fdacf4656ca951a4d9ef1d5caea7e553d91da53d7bc617",
-      "standalone_sha256": "d29d02e66544bb9e9996e6ef56fea886d1e4273df183851b002711c7b064aca7"
+      "standalone_sha256": "763f131a1e8dba188a3e5565f7b70dd29ba9f5aeeb0356193cc03ab6ad6a6280",
+      "adaptation": "Resolve the original segment membership and endpoint evaluation explicitly."
     },
     "lean/GeoLean/UQ/ProxyDiscrimination.lean": {
       "source": "scicert/proofs/SciCert/UQ/ProxyDiscrimination.lean",

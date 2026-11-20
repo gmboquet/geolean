@@ -32,7 +32,7 @@ private theorem det_cycle (a b c : Point) : determinant b c a = determinant a b 
   simp [determinant]
 
 @[simp] private theorem det_second (a b : Point) : determinant a b b = 0 := by
-  simp [determinant]
+  simp [determinant, mul_comm]
 
 private theorem edge_eval (t : Triangle) (a b c : Point) :
     (edge t a b).eval c = orientation t * determinant a b c := by
@@ -62,7 +62,7 @@ theorem triangle_domain (t : Triangle) (h : t.det ≠ 0) :
     have s₃ : (edge t t.c t.a).realValue (cell.map x) = (orientation t * t.det : ℚ) * x 0 := by
       rw [show cell = triangleCell t.a t.b t.c h from rfl, triangle_affine_value]
       simp [edge_eval, Triangle.det, det_cycle t.b t.c t.a, det_cycle t.a t.b t.c]
-    simp only [mem_domain, sides, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
+    simp only [mem_domain, sides, List.forall_mem_cons, List.not_mem_nil, false_implies, forall_true_iff,
       and_true, s₁, s₂, s₃, reference, mem_setOf_eq, Fin.forall_fin_two, Fin.sum_univ_two, height]
     constructor
     · rintro ⟨last,top,first⟩
@@ -96,12 +96,12 @@ private theorem vertices_sound {rows : List Form} {t : Triangle} (h : t.det ≠ 
   exact add_nonneg (add_nonneg (mul_nonneg hl (height_nonnegative hx)) (mul_nonneg hm (hx.1 0)))
     (mul_nonneg hr (hx.1 1))
 
-def matches (rows : List Form) (t : Triangle) : Bool :=
+def «matches» (rows : List Form) (t : Triangle) : Bool :=
   (decide (t.det ≠ 0) && vertexChecks rows t) && (sides t).all (implies rows)
 
-theorem matches_sound {rows : List Form} {t : Triangle} (pass : matches rows t = true) :
+theorem matches_sound {rows : List Form} {t : Triangle} (pass : «matches» rows t = true) :
     ∃ h : t.det ≠ 0, domain rows = (realCell t h).domain := by
-  simp only [matches, Bool.and_eq_true, decide_eq_true_eq] at pass
+  simp only [«matches», Bool.and_eq_true, decide_eq_true_eq] at pass
   obtain ⟨⟨nd,inscribed⟩,covers⟩ := pass
   refine ⟨nd,subset_antisymm ?_ (vertices_sound nd inscribed)⟩
   intro x hx
@@ -116,7 +116,7 @@ inductive Partition where
 
 def Partition.valid (rows : List Form) : Partition → Bool
   | .null => nullDomain rows
-  | .leaf t => matches rows t
+  | .leaf t => «matches» rows t
   | .split f l r => (nonconstant f && l.valid (f :: rows)) && r.valid (f.reverse :: rows)
 
 def Partition.moment (factors : List Form) : Partition → ℚ
@@ -189,7 +189,7 @@ def radial : List Triangle → Partition
   | t :: tail =>
     if tail.isEmpty then .leaf t else .split (edge t t.c t.a) (.leaf t) (radial tail)
 
-private theorem leaf_covered (rows target : List Form) (t : Triangle) (valid : matches rows t = true)
+private theorem leaf_covered (rows target : List Form) (t : Triangle) (valid : «matches» rows t = true)
     (checked : vertexChecks target t = true) :
     (volume : Measure (Coordinates 2)) (domain rows \ domain target) = 0 := by
   obtain ⟨nd, same⟩ := matches_sound valid
@@ -208,7 +208,7 @@ private theorem radial_covered (ts : List Triangle) (rows target : List Form)
     | nil => exact leaf_covered rows target t valid (checked t (by simp))
     | cons next rest =>
       let cut := edge t t.c t.a
-      change ((nonconstant cut && matches (cut :: rows) t) &&
+      change ((nonconstant cut && «matches» (cut :: rows) t) &&
         (radial (next :: rest)).valid (cut.reverse :: rows)) = true at valid
       simp only [Bool.and_eq_true] at valid
       have left := leaf_covered (cut :: rows) target t valid.1.2 (checked t (by simp))
@@ -241,10 +241,13 @@ private theorem filter_moment (ts : List Triangle) (factors : List Form) :
   induction ts with
   | nil => rfl
   | cons t rest ih =>
+    rw [List.filter_cons]
     by_cases h : t.det = 0
     · have zero : t.moment factors = 0 := if_pos h
-      simp [h, zero, ih]
-    · simp [h, ih]
+      have skip : decide (t.det ≠ 0) = false := by simp [h]
+      simpa only [skip, Bool.false_eq_true, if_false, List.map_cons, List.sum_cons, zero, zero_add] using ih
+    · have keep : decide (t.det ≠ 0) = true := by simp [h]
+      simp only [keep, if_true, List.map_cons, List.sum_cons, ih]
 
 def verified (rows : List Form) (p : Polygon) : Bool :=
   (radial ((triangles p).filter (fun t => decide (t.det ≠ 0)))).valid rows
@@ -255,7 +258,7 @@ theorem verified_integral {rows : List Form} {p : Polygon} {factors : List Form}
   let tree := radial ((triangles p).filter (fun t => decide (t.det ≠ 0)))
   have hf := tree.integrable_sound rows (factorValue factors) h (factorValue_continuous factors)
   have calculation := tree.integral_sound rows factors h hf
-  simpa only [tree, radial_moment, filter_moment, integral] using calculation
+  simpa only [tree, radial_moment, filter_moment, AffinePolygonMoments.integral] using calculation
 
 /-- Keep the actual domain inequalities beside the numerically clipped vertices. -/
 structure Region where
@@ -361,7 +364,7 @@ theorem Region.small_null {r : Region} (h : r.verified = true) (small : r.vertic
     · rfl
     simp only [hv, List.length_cons] at small
     omega
-  exact nullDomain_sound (by simpa [Region.verified, verified, noTriangles, radial,
+  exact nullDomain_sound (by simpa [Region.verified, AffineTriangleFan.verified, noTriangles, radial,
     Partition.valid] using h)
 
 theorem Region.integral_sound {r : Region} (h : r.verified = true) (fs : List Form) :

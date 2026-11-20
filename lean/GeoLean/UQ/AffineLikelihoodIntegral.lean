@@ -94,11 +94,11 @@ def Expansion.mass (out : Expansion) : ℚ :=
   (out.components.map fun c => c.1.integral c.2).sum
 
 /-- Add checked component integrals, propagating a missing component result. -/
-def weightedComponents (calc : Component → Option ℚ) : List Component → Option ℚ
+def weightedComponents (componentIntegral : Component → Option ℚ) : List Component → Option ℚ
   | [] => some 0
   | c :: cs => do
-    let v ← calc c
-    let rest ← weightedComponents calc cs
+    let v ← componentIntegral c
+    let rest ← weightedComponents componentIntegral cs
     return v + rest
 
 noncomputable section
@@ -252,7 +252,7 @@ theorem expand_density (choices : List (List Piece)) (r : Region)
   induction choices generalizing r with
   | nil =>
     filter_upwards [] with x
-    simp [expand, density, term, pieceProduct, factorValue]
+    simp [expand, density, term] <;> rfl
   | cons ps rest ih =>
     let next := fun p => step (clipped r p) (expand rest)
     have each (p : Piece) (inList : p ∈ ps) :
@@ -272,7 +272,10 @@ private theorem integral_components (cs : List Component)
     Integrable (density cs) (volume : Measure (Coordinates 2)) ∧
       (((cs.map fun c => c.1.integral c.2).sum : ℚ) : ℝ) = ∫ x, density cs x := by
   induction cs with
-  | nil => simp [density, integrable_zero]
+  | nil =>
+    have zero : density [] = 0 := by funext x; simp [density]
+    rw [zero]
+    exact ⟨integrable_zero (Coordinates 2) ℝ volume, by simp⟩
   | cons c cs ih =>
     obtain ⟨tailInt, tailValue⟩ := ih (fun d h => checked d (List.mem_cons.mpr (Or.inr h)))
     have accepted := checked c (by simp)
@@ -338,15 +341,15 @@ theorem triangular_density (r : Region) (observations : List Observation) (upper
   filter_upwards [expand_density _ r checked, product_envelope observations upper valid] with x hx hp
   change density (triangular r observations upper).components x =
     (domain r.rows).indicator (jointEnvelope observations upper) x
-  rw [hx]
+  rw [triangular, hx]
   by_cases inside : x ∈ domain r.rows <;> simp [Set.indicator, inside, jointEnvelope, hp]
 
 private theorem weighted_components_sound (cs : List Component) (g : Coordinates 2 → ℝ)
-    (calc : Component → Option ℚ) {q : ℚ}
-    (sound : ∀ c ∈ cs, ∀ v, calc c = some v →
+    (componentIntegral : Component → Option ℚ) {q : ℚ}
+    (sound : ∀ c ∈ cs, ∀ v, componentIntegral c = some v →
       IntegrableOn (fun x => g x * factorValue c.2 x) (domain c.1.rows) ∧
       (v : ℝ) = ∫ x in domain c.1.rows, g x * factorValue c.2 x)
-    (run : weightedComponents calc cs = some q) :
+    (run : weightedComponents componentIntegral cs = some q) :
     Integrable (fun x => g x * density cs x) ∧ (q : ℝ) = ∫ x, g x * density cs x := by
   induction cs generalizing q with
   | nil =>
@@ -374,16 +377,16 @@ private theorem weighted_components_sound (cs : List Component) (g : Coordinates
 /-- A single observable weights the original joint likelihood throughout all
 its fitted pieces. It need only be integrable against each component density. -/
 theorem weighted_triangular_integral (r : Region) (obs : List Observation) (upper : Bool)
-    (g : (Fin 2 → ℝ) → ℝ) (calc : Component → Option ℚ) {q : ℚ}
+    (g : (Fin 2 → ℝ) → ℝ) (componentIntegral : Component → Option ℚ) {q : ℚ}
     (valid : ∀ o ∈ obs, 0 < o.width ∧ 0 ≤ o.radius)
     (geometry : ∀ p ∈ (triangular r obs upper).regions, p.verified = true)
-    (sound : ∀ c ∈ (triangular r obs upper).components, ∀ v, calc c = some v →
+    (sound : ∀ c ∈ (triangular r obs upper).components, ∀ v, componentIntegral c = some v →
       IntegrableOn (fun x => g x * factorValue c.2 x) (domain c.1.rows) ∧
       (v : ℝ) = ∫ x in domain c.1.rows, g x * factorValue c.2 x)
-    (run : weightedComponents calc (triangular r obs upper).components = some q) :
+    (run : weightedComponents componentIntegral (triangular r obs upper).components = some q) :
     IntegrableOn (fun x => g x * jointEnvelope obs upper x) (domain r.rows) ∧
       (q : ℝ) = ∫ x in domain r.rows, g x * jointEnvelope obs upper x := by
-  obtain ⟨integrable,value⟩ := weighted_components_sound _ g calc sound run
+  obtain ⟨integrable,value⟩ := weighted_components_sound _ g componentIntegral sound run
   let weight := fun x => g x * jointEnvelope obs upper x
   have agree : (fun x => g x * density (triangular r obs upper).components x) =ᵐ[volume]
       (domain r.rows).indicator weight := by
@@ -533,4 +536,5 @@ theorem triangular_evidence_enclosed (r : Region) (sensors : List Realization)
 #print axioms triangular_setIntegral
 #print axioms triangular_evidence_enclosed
 #print axioms triangular_density
+end
 end GeoLean.UQ.AffineLikelihoodIntegral
