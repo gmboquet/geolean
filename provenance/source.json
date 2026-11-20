@@ -2921,7 +2921,8 @@
     "lean/GeoLean/Wire/Graph/EnvelopeTypes.lean": {
       "source": "research/semantic-bridge/reference-graph/EnvelopeTypes.lean",
       "upstream_sha256": "3d157e8707c6346c3f8174dd7cf9fa9d00fee9aa7fe22e08fcf2384d3615d335",
-      "standalone_sha256": "4e0712f3b84db06a13eaf8ffeaa8e492fa55769eaad8164990737970e655936e"
+      "standalone_sha256": "b2933e0e39fad5524eb48f0b231241e80434cf30b4c23bef0992fe862afec9de",
+      "adaptation": "Prove and audit invariance under object storage permutation."
     },
     "lean/GeoLean/Wire/Graph/FinitePaths.lean": {
       "source": "research/semantic-bridge/reference-graph/FinitePaths.lean",
@@ -2946,7 +2947,8 @@
     "lean/GeoLean/Wire/Graph/Inventory.lean": {
       "source": "research/semantic-bridge/reference-graph/Inventory.lean",
       "upstream_sha256": "ced2a3ba43a10b3640aa56eb9f1e78f5663ef241b9f546dd74b3f250d5046fef",
-      "standalone_sha256": "6820433f9532760948f1e062012c78eb80f577eaa110715c1355807ff686c630"
+      "standalone_sha256": "2907eeed916f41648363f449c66d1e65fc88c5c47139daf026a0e15a247fac82",
+      "adaptation": "Prove and audit invariance under object storage permutation."
     },
     "lean/GeoLean/Wire/Graph/PresentationEncoding.lean": {
       "source": "research/semantic-bridge/reference-graph/PresentationEncoding.lean",
@@ -2956,7 +2958,8 @@
     "lean/GeoLean/Wire/Graph/ReferenceBinding.lean": {
       "source": "research/semantic-bridge/reference-graph/ReferenceBinding.lean",
       "upstream_sha256": "439e40eacce4093dea6ce48298d5460001e1dff127379a3a1390de6b008de873",
-      "standalone_sha256": "5bdd7c26225a2f1de31764ae81f4e46b4c5fda1911469413ef1f0065bb5b46bb"
+      "standalone_sha256": "846c8ebeb697e35b76568f3f5f00d4cf3b1e713ea4227c34825812ce0a7a3d3b",
+      "adaptation": "Prove and audit invariance under object storage permutation."
     },
     "lean/GeoLean/Wire/Graph/ReferenceNodes.lean": {
       "source": "research/semantic-bridge/reference-graph/ReferenceNodes.lean",
@@ -2966,7 +2969,8 @@
     "lean/GeoLean/Wire/Graph/RootGraph.lean": {
       "source": "research/semantic-bridge/reference-graph/RootGraph.lean",
       "upstream_sha256": "c62fd58750346acbcf2698a9569106a9bdb792a36c399b558ad5a8a025be1576",
-      "standalone_sha256": "a8b6fb4531dea6df6763e015861993f4329180ab43401d8513385966aa11d24e"
+      "standalone_sha256": "92870aa523006fb729813236d1af9951ddb72bd3b605e9962aa2fd3af898915e",
+      "adaptation": "Prove and audit invariance under object storage permutation."
     },
     "lean/GeoLean/Wire/Graph/TypedPaths.lean": {
       "source": "research/semantic-bridge/reference-graph/TypedPaths.lean",
@@ -3237,8 +3241,8 @@
     "tests/lean/AxiomAudit.lean": {
       "source": "lean/tests/AxiomAudit.lean",
       "upstream_sha256": "8e76317240650aa6e11ad9ebce2cb8478ab5784118f9de81f72af6719940bff2",
-      "standalone_sha256": "d921365288c87944a4559cd95ce7d57b09980ccbb34d768c5a417babc4f95004",
-      "adaptation": "Audited named strict decoder and canonical preimage theorems in the standalone library. Audit the public graph decoding, selected-root and canonical presentation theorems. Audit scientific typing, information flow, decoding and evaluation."
+      "standalone_sha256": "81aeea0b01357158e663b5e06fb0d690a328194058215ffc8fff4a7ca25bf36c",
+      "adaptation": "Audited named strict decoder and canonical preimage theorems in the standalone library. Audit the public graph decoding, selected-root and canonical presentation theorems. Audit scientific typing, information flow, decoding and evaluation. Prove and audit invariance under object storage permutation."
     },
     "tests/lean/accept/CanonicalCompletenessTests.lean": {
       "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalCompletenessTests.lean",

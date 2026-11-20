@@ -73,6 +73,11 @@ def PacketValid (p : Packet) : Prop :=
   0 < p.objects.length ∧ p.objects.length ≤ 100000 ∧ 0 < p.roots.length ∧ p.roots.length ≤ 1024 ∧
   (∀ e ∈ p.objects, EntryValid e) ∧ (∀ r ∈ p.roots, RefValid r) ∧ (∀ a ∈ p.attachments, AttachmentValid a)
 
+theorem packetValid_object_perm (p : Packet) {objects : List Entry}
+    (permutation : p.objects.Perm objects) :
+    PacketValid {p with objects := objects} ↔ PacketValid p := by
+  simp only [PacketValid, ← permutation.length_eq, ← permutation.mem_iff]
+
 instance (r : Ref) : Decidable (RefValid r) := by unfold RefValid; infer_instance
 instance (o : ObjectEnvelope) : Decidable (ObjectValid o) := by unfold ObjectValid; infer_instance
 instance (e : Entry) : Decidable (EntryValid e) := by unfold EntryValid; infer_instance

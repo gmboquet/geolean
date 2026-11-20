@@ -19,6 +19,14 @@ def followDigestPath (entries : List Entry) (start : String) : List String → O
     let refs ← scanRefs parent.object.payload
     if next ∈ refs.map Ref.digest then followDigestPath entries next tail else none
 
+theorem followDigestPath_eq_of_findEntry {first second : List Entry}
+    (resolved : ∀ digest, findEntry first digest = findEntry second digest)
+    (start : String) (path : List String) :
+    followDigestPath first start path = followDigestPath second start path := by
+  induction path generalizing start with
+  | nil => simp [followDigestPath, resolved]
+  | cons next tail ih => simp [followDigestPath, resolved, ih]
+
 theorem followDigestPath_sound {entries : List Entry} {start target : String} {path : List String}
     (h : followDigestPath entries start path=some target) : DigestWalk entries start target path.length := by
   induction path generalizing start target with
@@ -84,6 +92,24 @@ def DeclaredReachable (p : Packet) (digest : String) : Prop :=
 
 theorem checkInventory_iff (p : Packet) (w : InventoryWitness) : checkInventory p w=true ↔ InventoryConditions p w := by
   simp only [checkInventory,decide_eq_true_eq]
+
+theorem checkInventory_eq_of_object_perm (packet : Packet) (objects : List Entry)
+    (permutation : packet.objects.Perm objects) (witness : InventoryWitness) :
+    checkInventory {packet with objects := objects} witness = checkInventory packet witness := by
+  have uniqueEquiv : UniqueEntries packet.objects ↔ UniqueEntries objects :=
+    (permutation.map Entry.digest).nodup_iff
+  by_cases unique : UniqueEntries packet.objects
+  · have resolved := findEntry_eq_of_perm permutation unique
+    have path (entry : Entry) : InventoryPathOK {packet with objects := objects} witness entry ↔
+        InventoryPathOK packet witness entry := by
+      simp only [InventoryPathOK, ← followDigestPath_eq_of_findEntry resolved]
+    have conditions : InventoryConditions {packet with objects := objects} witness ↔
+        InventoryConditions packet witness := by
+      simp only [InventoryConditions, packetValid_object_perm packet permutation,
+        ← uniqueEquiv, AttachmentsBound, path, ← permutation.mem_iff]
+    simp only [checkInventory, conditions]
+  · have other : ¬ UniqueEntries objects := fun accepted => unique (uniqueEquiv.mpr accepted)
+    simp [checkInventory, InventoryConditions, unique, other]
 
 theorem inventory_no_unused {p : Packet} {w : InventoryWitness} (checked : checkInventory p w=true)
     {entry : Entry} (member : entry ∈ p.objects) : DeclaredReachable p entry.digest := by

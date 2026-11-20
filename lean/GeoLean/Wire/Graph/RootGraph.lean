@@ -17,6 +17,14 @@ def followPath (entries : List Entry) (start : Ref) : List Ref → Option Ref
     let refs ← scanRefs parent.object.payload
     if next ∈ refs then followPath entries next tail else none
 
+theorem followPath_eq_of_resolve {first second : List Entry}
+    (resolved : ∀ r, resolve first r = resolve second r)
+    (start : Ref) (path : List Ref) :
+    followPath first start path = followPath second start path := by
+  induction path generalizing start with
+  | nil => simp [followPath, resolved]
+  | cons next tail ih => simp [followPath, resolved, ih]
+
 theorem followPath_sound {entries : List Entry} {start target : Ref} {path : List Ref}
     (h : followPath entries start path=some target) : Walk entries start target path.length := by
   induction path generalizing start target with
@@ -94,6 +102,30 @@ theorem checkRoot_iff {p : Packet} {selector : RootSelector} {w : RootWitness} {
     checkRoot p selector w depth=some order ↔ RootConditions p selector w depth ∧ order=w.order := by
   unfold checkRoot
   by_cases conditions : RootConditions p selector w depth <;> simp [conditions,eq_comm]
+
+/-- Object storage order cannot change the checked selected root or its
+    witness order. The order of the root selectors and the witness is fixed. -/
+theorem checkRoot_eq_of_object_perm (packet : Packet) (objects : List Entry)
+    (permutation : packet.objects.Perm objects) (selector : RootSelector)
+    (witness : RootWitness) (depth : Nat) :
+    checkRoot {packet with objects := objects} selector witness depth =
+      checkRoot packet selector witness depth := by
+  have uniqueEquiv : UniqueEntries packet.objects ↔ UniqueEntries objects :=
+    (permutation.map Entry.digest).nodup_iff
+  by_cases unique : UniqueEntries packet.objects
+  · have resolved := resolve_eq_of_perm permutation unique
+    have node (r : Ref) : NodeOK objects witness depth r ↔ NodeOK packet.objects witness depth r := by
+      simp only [NodeOK, ← resolved r]
+    have path (r : Ref) : PathOK objects selector.expected witness r ↔
+        PathOK packet.objects selector.expected witness r := by
+      simp only [PathOK, ← followPath_eq_of_resolve resolved selector.expected]
+    have conditions : RootConditions {packet with objects := objects} selector witness depth ↔
+        RootConditions packet selector witness depth := by
+      simp only [RootConditions, packetValid_object_perm packet permutation,
+        ← uniqueEquiv, selectRoot, node, path]
+    simp only [checkRoot, conditions]
+  · have other : ¬ UniqueEntries objects := fun accepted => unique (uniqueEquiv.mpr accepted)
+    simp [checkRoot, RootConditions, unique, other]
 
 theorem node_resolves_and_depth {entries : List Entry} {w : RootWitness} {depth : Nat} {r : Ref}
     (valid : NodeOK entries w depth r) : (∃ entry, resolve entries r=some entry) ∧ height w r<depth := by

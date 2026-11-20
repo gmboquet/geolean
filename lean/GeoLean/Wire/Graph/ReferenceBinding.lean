@@ -41,6 +41,20 @@ theorem findEntry_complete {entries : List Entry} (unique : UniqueEntries entrie
       simp only [findEntry,if_neg different]
       exact ih tailUnique member
 
+theorem findEntry_eq_of_perm {first second : List Entry} (perm : first.Perm second)
+    (unique : UniqueEntries first) (digest : String) :
+    findEntry first digest = findEntry second digest := by
+  have other : UniqueEntries second := (perm.map Entry.digest).nodup_iff.mp unique
+  apply Option.ext
+  intro entry
+  constructor
+  · intro found
+    obtain ⟨member, rfl⟩ := findEntry_sound found
+    exact findEntry_complete other (perm.mem_iff.mp member)
+  · intro found
+    obtain ⟨member, rfl⟩ := findEntry_sound found
+    exact findEntry_complete unique (perm.mem_iff.mpr member)
+
 def resolve (entries : List Entry) (r : Ref) : Option Entry :=
   match findEntry entries r.digest with
   | none => none
@@ -67,6 +81,11 @@ theorem resolve_complete {entries : List Entry} (unique : UniqueEntries entries)
 theorem resolve_iff {entries : List Entry} (unique : UniqueEntries entries) {r : Ref} {entry : Entry} :
     resolve entries r=some entry ↔ entry ∈ entries ∧ entryRef entry=r :=
   ⟨resolve_sound,fun h => resolve_complete unique h.1 h.2⟩
+
+theorem resolve_eq_of_perm {first second : List Entry} (perm : first.Perm second)
+    (unique : UniqueEntries first) (reference : Ref) :
+    resolve first reference = resolve second reference := by
+  simp only [resolve, findEntry_eq_of_perm perm unique reference.digest]
 
 structure HashRequest where
   declaredDigest : String
