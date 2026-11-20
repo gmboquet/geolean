@@ -1563,6 +1563,11 @@
       "standalone_sha256": "c2031482ee87e370a385d01a22b8d8c585c700bc29744051cdc6edd48af41011",
       "adaptation": "Bind the fitted count product to the original observation proof and audited conditional count bands, with explicit fitted-key completeness and absence of confirmation contributions."
     },
+    "lean/GeoLean/Statistics/E2EJointFittedModes.lean": {
+      "source": "GeoLean original",
+      "standalone_sha256": "d763acc9fc56f4b124c300b374ef2ded50f51bb0d07d3a657ac72ee3036fe41e",
+      "adaptation": "Compose original fitted count factors with per-component continuous readout masses and error bounds. Preserve each mode and the common prior-weighted normalizer in the interval audit."
+    },
     "lean/GeoLean/Statistics/E2EObservationReplay.lean": {
       "source": "GeoLean original",
       "standalone_sha256": "f98b18230004b34f90d95910b871f786ac6174b9916be96c407b9f37e53b9c50",

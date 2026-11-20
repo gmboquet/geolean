@@ -1,0 +1,55 @@
+namespace ControlledObservationInput
+open GeoLean.Wire GeoLean.Statistics.E2EJointFittedModes
+open GeoLean.Statistics.E2EFossilPosterior (histories fittedKeys)
+open GeoLean.Statistics.E2EObservationReplay (CountBand)
+open GeoLean.UQ.AffinePolygonMoments (Band)
+open GeoLean.UQ.CalibratedPosteriorBounds (MassBound)
+open MeasureTheory
+set_option maxHeartbeats 8000000
+set_option maxRecDepth 40000
+
+def affineCSV := Canonical.toBytes @AFFINE_CSV@.toList
+def declared := GeoLean.Statistics.E2EAffineLikelihood.reconstruct protocolValue chronology affineCSV
+theorem declaredPresent : declared.isSome := by decide +kernel
+def line := (declared.get declaredPresent).1
+def modes := (declared.get declaredPresent).2
+def readout (c : Component) : Band := (c.2.mass line, c.2.mass line)
+def prior (_ : String) : ℚ := 1
+
+theorem originalModeRoster : (modes.map fun m => (m.name,m.lower,m.upper)) =
+    [("early",0,1/8),("late",3/8,3/4)] := by decide +kernel
+
+theorem originalComponentRoster :
+    (components terms modes).map (fun c => (c.1,c.2.name)) =
+      [("history_gradual","early"), ("history_gradual","late"),
+       ("history_pulsed","early"), ("history_pulsed","late")] := by decide +kernel
+
+theorem everyCurveNonnegative : ∀ i : Fin (components terms modes).length,
+    0 ≤ ((components terms modes).get i).2.mass line := by decide +kernel
+
+theorem positive : 0 < (normalizerBand requested terms modes prior readout).1 := by decide +kernel
+
+theorem retainedNormalizes :
+    MassBound (normalizerBand requested terms modes prior readout)
+      (normalizer terms modes prior (fun _ => affineDensity line)) := by
+  have curves (c : Component) (member : c ∈ components terms modes) :=
+    affine_curve_sound line c.2 (by
+      obtain ⟨i,rfl⟩ := List.mem_iff_get.mp member
+      exact everyCurveNonnegative i)
+  exact (posterior_sound requested terms modes prior (fun _ => affineDensity line) readout
+    (fun _ _ => by simp [prior]) fittedCertified.2.2.2 curves positive).1
+
+def nominal : ℚ := (@NOMINAL_NUMERATOR@ : ℚ) / @NOMINAL_DENOMINATOR@
+theorem retainedNominalEnclosed :
+    (normalizerBand requested terms modes prior readout).1 ≤ nominal ∧
+      nominal ≤ (normalizerBand requested terms modes prior readout).2 := by decide +kernel
+
+theorem confirmationCannotEnterFit :
+    ¬ List.Perm (requested.countBands.map CountBand.key) (fittedKeys terms) := by decide +kernel
+
+#print axioms retainedNominalEnclosed
+#print axioms originalModeRoster
+#print axioms originalComponentRoster
+#print axioms retainedNormalizes
+#print axioms confirmationCannotEnterFit
+end ControlledObservationInput
