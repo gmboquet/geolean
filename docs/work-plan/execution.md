@@ -50,9 +50,19 @@ restore or replay as separate continuations with exact output paths.
 | Artifact | Producing owner | Consumer |
 | --- | --- | --- |
 | Proof statement, verifier-owned generated proof source, object and audit | GeoLean | SciCert exact-request installed verifier |
-| Standalone Lean build, import/cache policy and compiler bundle | GeoLean | SciCert host policy, installer and independent deployment audit |
+| Standalone Lean build, import/cache policy, compiler bundle and standalone restore and proof fixture evidence | GeoLean | SciCert host policy, installer and independent deployment audit |
 | Scientific original inputs, model/target adoption, actual producer execution and reference | SciCert with external owners | GeoLean scoped proof request and SciCert scientific validation |
 | Public API/CLI receipts, model-conditional application, qualification and final decision | SciCert | Independent reviewers and release authority |
+
+For example, `GL-W38-A05-HANDOFF` supplies the chart, measure and operator
+transport proofs and `GL-W42-A03-HANDOFF` supplies refinement and QoI
+proofs. The SciCert counterparts bind those results to the runtime claim,
+physical inputs and independent reference. For `GL-ENV-LINUX-HANDOFF` and
+`GL-ENV-MACOS-HANDOFF`, publish the inventory, standalone replay evidence
+and restore instructions. SciCert's installed qualification tasks own
+deployment of that bundle under the selected host policy. They can reuse
+the standalone restore record when it covers the same qualifying host,
+inventory, pin and clean-room conditions.
 
 For a local proof fixture, record exact meaning and result separately
 from the field input's scientific reference. Handoff a proof with open

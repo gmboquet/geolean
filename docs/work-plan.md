@@ -73,11 +73,14 @@ from SciCert and the associated GeoLean audit. For example,
 the handoff after its own `IMPLEMENTATION-READY` gate.
 
 Scope, implementation and standalone fixture work can use the pinned
-contracts before candidate requests arrive. If a required original input
-or adoption record is pending, record the exact missing item and its owner
-in the binding task. Complete any original-input replay in a numbered
-continuation before closing the candidate handoff. Use the existing wire
-formats for actual proof and consumer records.
+contracts before candidate requests arrive. Each replay still follows the
+formal prerequisite handoffs shown by `show`. Use the
+[responsibility boundary](work-plan/execution.md#responsibility-boundary)
+to assign delivery and validation for the same evidence. If a required
+original input or adoption record is pending, record the exact missing item
+and its owner in the binding task. Complete any original-input replay in a
+numbered continuation before closing the candidate handoff. Use the existing
+wire formats for actual proof and consumer records.
 
 ## Starting evidence
 
