@@ -1,0 +1,2134 @@
+{
+  "format": "scicert-scientific-solution-coverage-plan/0.1",
+  "document_id": "SCL-1.0-DRAFT-6",
+  "date": "2026-11-13",
+  "planning_only": true,
+  "required_for_completion": true,
+  "implementation_established": false,
+  "scientific_qualification_established": false,
+  "canonical_acceptance_ledger": "release/work-items.json",
+  "completion_evidence": "release/scientific-solution-coverage.json",
+  "requirements": [
+    "SCL-087",
+    "SCL-088",
+    "SCL-089",
+    "SCL-090",
+    "SCL-091",
+    "SCL-092",
+    "SCL-093",
+    "SCL-094",
+    "SCL-095",
+    "SCL-096",
+    "SCL-097",
+    "SCL-098",
+    "SCL-099",
+    "SCL-100",
+    "SCL-101",
+    "SCL-102",
+    "SCL-103",
+    "SCL-104",
+    "SCL-105",
+    "SCL-106",
+    "SCL-107",
+    "SCL-108",
+    "SCL-109",
+    "SCL-110",
+    "SCL-111",
+    "SCL-112",
+    "SCL-113",
+    "SCL-114",
+    "SCL-115",
+    "SCL-116",
+    "SCL-117",
+    "SCL-118"
+  ],
+  "acceptance_checks": [
+    "W38-LANG01",
+    "W39-LANG01",
+    "W39-LANG02",
+    "W39-LANG03",
+    "W40-LANG01",
+    "W43-LANG01",
+    "W44-LANG01",
+    "W46-LANG01",
+    "W48-LANG01",
+    "W49-LANG01",
+    "W50-LANG01",
+    "W51-LANG01",
+    "W52-LANG01",
+    "W53-LANG01",
+    "W54-LANG01",
+    "W55-LANG01"
+  ],
+  "scope_policy": {
+    "format_claim_method_authority_are_separate": true,
+    "native_rewrite_required_for_external_submissions": false,
+    "route_labels_can_remove_claim_obligations": false,
+    "unsupported_intake_means_scientific_refutation": false,
+    "unknown_methods_have_explicit_admission_path": true,
+    "all_future_scientific_claims_are_automatically_decidable": false,
+    "valid_negative_and_partial_results_required": true,
+    "existing_earth_and_cross_science_gates_preserved": true,
+    "planning_matrix_is_implementation_evidence": false,
+    "untrusted_artifacts_can_execute_during_verification": false
+  },
+  "applicability_contract": {
+    "outcomes": [
+      "REQUIRED",
+      "NOT_APPLICABLE",
+      "UNRESOLVED"
+    ],
+    "separate_from_evidence_verdict": true,
+    "derived_from": [
+      "adopted_question",
+      "requested_claim",
+      "method_semantics",
+      "actual_operations",
+      "transitive_evidence_dependencies"
+    ],
+    "not_applicable_requires_scoped_policy_justification": true,
+    "unresolved_blocks_affected_qualification": true,
+    "mixed_routes_inherit_union": true,
+    "matrix_scope": "Each row is a mandatory reference-claim acceptance profile, not a format-based bypass rule. Other claim requests require their own complete aspect assessment.",
+    "conditional_cell_rule": "WHEN_APPLICABLE must be resolved from the aspect trigger and actual claim/method dependencies; it never automatically becomes NOT_APPLICABLE."
+  },
+  "submission_contract": {
+    "required_fields": [
+      "artifacts",
+      "claims",
+      "interpretation",
+      "provenance",
+      "access",
+      "adapters"
+    ],
+    "study_field": "submissions",
+    "assurance_field": "coverage",
+    "original_artifacts_retained": true,
+    "adopted_interpretation_and_source_map_required": true,
+    "no_fabricated_execution_or_empirical_evidence": true,
+    "formalization_review_is_not_translation_proof": true,
+    "producer_execution_separate_from_verification": true
+  },
+  "verification_aspects": [
+    {
+      "id": "CLAIM_MEANING",
+      "title": "Meaning and scope",
+      "applicability_trigger": "Every requested claim: bind the question, quantifiers, target, domain, units, population, horizon and partial-result boundaries.",
+      "owner_package": "PP01"
+    },
+    {
+      "id": "FORMAL_MATHEMATICS",
+      "title": "Mathematical verification",
+      "applicability_trigger": "A requested theorem, exact identity, logical entailment, or a formal premise used by another certified claim.",
+      "owner_package": "PP03"
+    },
+    {
+      "id": "MODEL_ADEQUACY",
+      "title": "Conceptual and model adequacy",
+      "applicability_trigger": "An argument depends on a model or explanation of the studied system; include omissions, constitutive choices and structural discrepancy.",
+      "owner_package": "PP07"
+    },
+    {
+      "id": "IMPLEMENTATION",
+      "title": "Code and algorithm verification",
+      "applicability_trigger": "A claim concerns implementation behavior or depends on executed analysis; bind algorithms, source/build, transformations and verification scope.",
+      "owner_package": "PP02"
+    },
+    {
+      "id": "INSTANCE_ERROR",
+      "title": "Calculation verification",
+      "applicability_trigger": "A numerical or approximate computation supports the claim; include solver, discretization, optimization, quadrature, rounding and approximation errors as applicable.",
+      "owner_package": "PP04"
+    },
+    {
+      "id": "MEASUREMENT",
+      "title": "Measurement validity",
+      "applicability_trigger": "Observed or experimental quantities support the claim; bind measurands, calibration, specimen/instrument records and observation operators.",
+      "owner_package": "PP07"
+    },
+    {
+      "id": "DATA_LINEAGE",
+      "title": "Artifact and data lineage",
+      "applicability_trigger": "Every submission: bind original artifacts, transformations, access and unknown origin; empirical provenance is distinct from file identity.",
+      "owner_package": "PP08"
+    },
+    {
+      "id": "STUDY_DESIGN",
+      "title": "Study and acquisition design",
+      "applicability_trigger": "Sampling, observations, experiments, interventions, data selection or human judgments support a scientific generalization.",
+      "owner_package": "PP07"
+    },
+    {
+      "id": "STATISTICAL_INFERENCE",
+      "title": "Statistical validity",
+      "applicability_trigger": "A claim depends on a sampling law, estimation, testing, selection, coverage, posterior or uncertainty procedure.",
+      "owner_package": "PP05"
+    },
+    {
+      "id": "CAUSAL_IDENTIFICATION",
+      "title": "Causal and mechanism identification",
+      "applicability_trigger": "The requested conclusion uses intervention, attribution, a causal mechanism or counterfactual interpretation.",
+      "owner_package": "PP07"
+    },
+    {
+      "id": "EMPIRICAL_VALIDATION",
+      "title": "Empirical assessment",
+      "applicability_trigger": "A requested conclusion depends on correspondence to the actual world; evaluate the applicable observations, references and warrants.",
+      "owner_package": "PP07"
+    },
+    {
+      "id": "UNCERTAINTY_COMPOSITION",
+      "title": "Uncertainty and risk composition",
+      "applicability_trigger": "Uncertain or approximate components support the conclusion; retain numerical, measurement, sampling, parameter and structural dependence without double counting.",
+      "owner_package": "PP06"
+    },
+    {
+      "id": "SENSITIVITY_IDENTIFIABILITY",
+      "title": "Sensitivity and identification limits",
+      "applicability_trigger": "The result depends on unobserved quantities, modeling choices, ill-conditioning, alternatives or nuisance assumptions.",
+      "owner_package": "PP06"
+    },
+    {
+      "id": "TRANSFER_GENERALIZATION",
+      "title": "Transfer and generalization",
+      "applicability_trigger": "A conclusion extends beyond its observed sites, populations, regimes, tasks, horizon or training distribution.",
+      "owner_package": "PP07"
+    },
+    {
+      "id": "REPRODUCIBILITY_REPLICATION",
+      "title": "Reproduction and replication",
+      "applicability_trigger": "A claim or policy requires replay, independent analysis or independent observations; report which meaning and access level apply.",
+      "owner_package": "PP09"
+    },
+    {
+      "id": "EVIDENCE_DEPENDENCE",
+      "title": "Argument composition and dependence",
+      "applicability_trigger": "Every submission: check supporting argument edges, shared sources, conflicts, circularity and authority preservation.",
+      "owner_package": "PP01"
+    },
+    {
+      "id": "AUTHORITY_APPLICABILITY",
+      "title": "Admission and authority",
+      "applicability_trigger": "Every submission: check applicable aspects, policy authority, method admission, assumptions, trust and unresolved obligations.",
+      "owner_package": "PP08"
+    },
+    {
+      "id": "OPERATIONAL_RESOURCES",
+      "title": "Execution and resource integrity",
+      "applicability_trigger": "Every verification attempt: retain effects, bounded checking, failures and external outcomes; physical actions require separate authorization.",
+      "owner_package": "PP09"
+    },
+    {
+      "id": "DECISION_ADEQUACY",
+      "title": "Adequacy for the requested use",
+      "applicability_trigger": "Every decision: evaluate only the declared claim/use under adopted criteria; distinguish partial and negative results from whole-task success.",
+      "owner_package": "PP10"
+    },
+    {
+      "id": "LIFECYCLE",
+      "title": "Evidence lifecycle",
+      "applicability_trigger": "Every result: retain versions, cutoffs, expiry, corrections, retraction, revocation and downstream qualification or training invalidation.",
+      "owner_package": "PP08"
+    }
+  ],
+  "routes": [
+    {
+      "id": "NATIVE_SOURCE",
+      "title": "Native scientific program",
+      "reference_claim": "A complete source-authored investigation.",
+      "specification_requirements": [
+        "SCL-087",
+        "SCL-087",
+        "SCL-088",
+        "SCL-089",
+        "SCL-102",
+        "SCL-103",
+        "SCL-104"
+      ],
+      "aspect_matrix": {
+        "CLAIM_MEANING": "REQUIRED",
+        "FORMAL_MATHEMATICS": "WHEN_APPLICABLE",
+        "MODEL_ADEQUACY": "WHEN_APPLICABLE",
+        "IMPLEMENTATION": "REQUIRED",
+        "INSTANCE_ERROR": "WHEN_APPLICABLE",
+        "MEASUREMENT": "WHEN_APPLICABLE",
+        "DATA_LINEAGE": "REQUIRED",
+        "STUDY_DESIGN": "WHEN_APPLICABLE",
+        "STATISTICAL_INFERENCE": "WHEN_APPLICABLE",
+        "CAUSAL_IDENTIFICATION": "WHEN_APPLICABLE",
+        "EMPIRICAL_VALIDATION": "WHEN_APPLICABLE",
+        "UNCERTAINTY_COMPOSITION": "WHEN_APPLICABLE",
+        "SENSITIVITY_IDENTIFIABILITY": "WHEN_APPLICABLE",
+        "TRANSFER_GENERALIZATION": "WHEN_APPLICABLE",
+        "REPRODUCIBILITY_REPLICATION": "WHEN_APPLICABLE",
+        "EVIDENCE_DEPENDENCE": "REQUIRED",
+        "AUTHORITY_APPLICABILITY": "REQUIRED",
+        "OPERATIONAL_RESOURCES": "REQUIRED",
+        "DECISION_ADEQUACY": "REQUIRED",
+        "LIFECYCLE": "REQUIRED"
+      },
+      "positive": "Execute an admitted study with the applicable assurance evidence.",
+      "negative": "Treat successful compilation as scientific validation.",
+      "independent_reference": "Independent reference execution and scientific evidence review.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "source_directory": "examples/scientific-language/submission-routes/native_source/",
+      "implementation_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/NATIVE_SOURCE/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/NATIVE_SOURCE/reference/",
+      "implementation_start_requires": [],
+      "owner_package": "PP10",
+      "acceptance_requires": [
+        "typed_claim_and_artifact_interfaces",
+        "admitted_adapter_and_meaning_correspondence",
+        "claim_specific_applicability",
+        "applicable_method_evidence",
+        "actual_positive_adverse_and_reference_results"
+      ],
+      "contributes_to": [
+        "W51-LANG01",
+        "W52-LANG01",
+        "W54-LANG01",
+        "W55-LANG01"
+      ]
+    },
+    {
+      "id": "ANALYTIC_DERIVATION",
+      "title": "Informal analytical derivation",
+      "reference_claim": "A stated derivation under adopted mathematical interpretation.",
+      "specification_requirements": [
+        "SCL-090",
+        "SCL-087",
+        "SCL-088",
+        "SCL-089",
+        "SCL-102",
+        "SCL-103",
+        "SCL-104"
+      ],
+      "aspect_matrix": {
+        "CLAIM_MEANING": "REQUIRED",
+        "FORMAL_MATHEMATICS": "REQUIRED",
+        "MODEL_ADEQUACY": "WHEN_APPLICABLE",
+        "IMPLEMENTATION": "WHEN_APPLICABLE",
+        "INSTANCE_ERROR": "WHEN_APPLICABLE",
+        "MEASUREMENT": "WHEN_APPLICABLE",
+        "DATA_LINEAGE": "REQUIRED",
+        "STUDY_DESIGN": "WHEN_APPLICABLE",
+        "STATISTICAL_INFERENCE": "WHEN_APPLICABLE",
+        "CAUSAL_IDENTIFICATION": "WHEN_APPLICABLE",
+        "EMPIRICAL_VALIDATION": "WHEN_APPLICABLE",
+        "UNCERTAINTY_COMPOSITION": "WHEN_APPLICABLE",
+        "SENSITIVITY_IDENTIFIABILITY": "WHEN_APPLICABLE",
+        "TRANSFER_GENERALIZATION": "WHEN_APPLICABLE",
+        "REPRODUCIBILITY_REPLICATION": "WHEN_APPLICABLE",
+        "EVIDENCE_DEPENDENCE": "REQUIRED",
+        "AUTHORITY_APPLICABILITY": "REQUIRED",
+        "OPERATIONAL_RESOURCES": "REQUIRED",
+        "DECISION_ADEQUACY": "REQUIRED",
+        "LIFECYCLE": "REQUIRED"
+      },
+      "positive": "Check source-aligned steps and distinguish reviewed reasoning from formal proof.",
+      "negative": "Omit a side condition or present an unchecked interpretation as an exact translation.",
+      "independent_reference": "Independent derivation and explicit formalization/applicability review.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "source_directory": "examples/scientific-language/submission-routes/analytic_derivation/",
+      "implementation_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/ANALYTIC_DERIVATION/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/ANALYTIC_DERIVATION/reference/",
+      "implementation_start_requires": [],
+      "owner_package": "PP10",
+      "acceptance_requires": [
+        "typed_claim_and_artifact_interfaces",
+        "admitted_adapter_and_meaning_correspondence",
+        "claim_specific_applicability",
+        "applicable_method_evidence",
+        "actual_positive_adverse_and_reference_results"
+      ],
+      "contributes_to": [
+        "W51-LANG01",
+        "W52-LANG01",
+        "W54-LANG01",
+        "W55-LANG01"
+      ]
+    },
+    {
+      "id": "FORMAL_PROOF",
+      "title": "Proof object or external proof system",
+      "reference_claim": "A precise mathematical proposition.",
+      "specification_requirements": [
+        "SCL-090",
+        "SCL-087",
+        "SCL-088",
+        "SCL-089",
+        "SCL-102",
+        "SCL-103",
+        "SCL-104"
+      ],
+      "aspect_matrix": {
+        "CLAIM_MEANING": "REQUIRED",
+        "FORMAL_MATHEMATICS": "REQUIRED",
+        "MODEL_ADEQUACY": "WHEN_APPLICABLE",
+        "IMPLEMENTATION": "WHEN_APPLICABLE",
+        "INSTANCE_ERROR": "WHEN_APPLICABLE",
+        "MEASUREMENT": "WHEN_APPLICABLE",
+        "DATA_LINEAGE": "REQUIRED",
+        "STUDY_DESIGN": "WHEN_APPLICABLE",
+        "STATISTICAL_INFERENCE": "WHEN_APPLICABLE",
+        "CAUSAL_IDENTIFICATION": "WHEN_APPLICABLE",
+        "EMPIRICAL_VALIDATION": "WHEN_APPLICABLE",
+        "UNCERTAINTY_COMPOSITION": "WHEN_APPLICABLE",
+        "SENSITIVITY_IDENTIFIABILITY": "WHEN_APPLICABLE",
+        "TRANSFER_GENERALIZATION": "WHEN_APPLICABLE",
+        "REPRODUCIBILITY_REPLICATION": "WHEN_APPLICABLE",
+        "EVIDENCE_DEPENDENCE": "REQUIRED",
+        "AUTHORITY_APPLICABILITY": "REQUIRED",
+        "OPERATIONAL_RESOURCES": "REQUIRED",
+        "DECISION_ADEQUACY": "REQUIRED",
+        "LIFECYCLE": "REQUIRED"
+      },
+      "positive": "Replay or translate the actual proposition and proof through an admitted sound route.",
+      "negative": "Trust an external success flag, unsupported axiom or a proof of a nearby proposition.",
+      "independent_reference": "Independent proposition reconstruction and GeoLean kernel evidence.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "source_directory": "examples/scientific-language/submission-routes/formal_proof/",
+      "implementation_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/FORMAL_PROOF/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/FORMAL_PROOF/reference/",
+      "implementation_start_requires": [],
+      "owner_package": "PP10",
+      "acceptance_requires": [
+        "typed_claim_and_artifact_interfaces",
+        "admitted_adapter_and_meaning_correspondence",
+        "claim_specific_applicability",
+        "applicable_method_evidence",
+        "actual_positive_adverse_and_reference_results"
+      ],
+      "contributes_to": [
+        "W51-LANG01",
+        "W52-LANG01",
+        "W54-LANG01",
+        "W55-LANG01"
+      ]
+    },
+    {
+      "id": "SYMBOLIC_RESULT",
+      "title": "Closed form or computer algebra result",
+      "reference_claim": "An exact identity, symbolic solution or bounded approximation.",
+      "specification_requirements": [
+        "SCL-090",
+        "SCL-087",
+        "SCL-088",
+        "SCL-089",
+        "SCL-102",
+        "SCL-103",
+        "SCL-104"
+      ],
+      "aspect_matrix": {
+        "CLAIM_MEANING": "REQUIRED",
+        "FORMAL_MATHEMATICS": "REQUIRED",
+        "MODEL_ADEQUACY": "WHEN_APPLICABLE",
+        "IMPLEMENTATION": "WHEN_APPLICABLE",
+        "INSTANCE_ERROR": "WHEN_APPLICABLE",
+        "MEASUREMENT": "WHEN_APPLICABLE",
+        "DATA_LINEAGE": "REQUIRED",
+        "STUDY_DESIGN": "WHEN_APPLICABLE",
+        "STATISTICAL_INFERENCE": "WHEN_APPLICABLE",
+        "CAUSAL_IDENTIFICATION": "WHEN_APPLICABLE",
+        "EMPIRICAL_VALIDATION": "WHEN_APPLICABLE",
+        "UNCERTAINTY_COMPOSITION": "WHEN_APPLICABLE",
+        "SENSITIVITY_IDENTIFIABILITY": "WHEN_APPLICABLE",
+        "TRANSFER_GENERALIZATION": "WHEN_APPLICABLE",
+        "REPRODUCIBILITY_REPLICATION": "WHEN_APPLICABLE",
+        "EVIDENCE_DEPENDENCE": "REQUIRED",
+        "AUTHORITY_APPLICABILITY": "REQUIRED",
+        "OPERATIONAL_RESOURCES": "REQUIRED",
+        "DECISION_ADEQUACY": "REQUIRED",
+        "LIFECYCLE": "REQUIRED"
+      },
+      "positive": "Check branch domains, singularities, boundary conditions and error terms.",
+      "negative": "Cancel a zero divisor, use the wrong complex branch or drop a limiting condition.",
+      "independent_reference": "Independent identity derivation or sound symbolic certificate.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "source_directory": "examples/scientific-language/submission-routes/symbolic_result/",
+      "implementation_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/SYMBOLIC_RESULT/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/SYMBOLIC_RESULT/reference/",
+      "implementation_start_requires": [],
+      "owner_package": "PP10",
+      "acceptance_requires": [
+        "typed_claim_and_artifact_interfaces",
+        "admitted_adapter_and_meaning_correspondence",
+        "claim_specific_applicability",
+        "applicable_method_evidence",
+        "actual_positive_adverse_and_reference_results"
+      ],
+      "contributes_to": [
+        "W51-LANG01",
+        "W52-LANG01",
+        "W54-LANG01",
+        "W55-LANG01"
+      ]
+    },
+    {
+      "id": "EXECUTABLE_WORKFLOW",
+      "title": "Existing software or notebook",
+      "reference_claim": "A result produced by a declared external scientific workflow.",
+      "specification_requirements": [
+        "SCL-091",
+        "SCL-087",
+        "SCL-088",
+        "SCL-089",
+        "SCL-102",
+        "SCL-103",
+        "SCL-104"
+      ],
+      "aspect_matrix": {
+        "CLAIM_MEANING": "REQUIRED",
+        "FORMAL_MATHEMATICS": "WHEN_APPLICABLE",
+        "MODEL_ADEQUACY": "WHEN_APPLICABLE",
+        "IMPLEMENTATION": "REQUIRED",
+        "INSTANCE_ERROR": "WHEN_APPLICABLE",
+        "MEASUREMENT": "WHEN_APPLICABLE",
+        "DATA_LINEAGE": "REQUIRED",
+        "STUDY_DESIGN": "WHEN_APPLICABLE",
+        "STATISTICAL_INFERENCE": "WHEN_APPLICABLE",
+        "CAUSAL_IDENTIFICATION": "WHEN_APPLICABLE",
+        "EMPIRICAL_VALIDATION": "WHEN_APPLICABLE",
+        "UNCERTAINTY_COMPOSITION": "WHEN_APPLICABLE",
+        "SENSITIVITY_IDENTIFIABILITY": "WHEN_APPLICABLE",
+        "TRANSFER_GENERALIZATION": "WHEN_APPLICABLE",
+        "REPRODUCIBILITY_REPLICATION": "REQUIRED",
+        "EVIDENCE_DEPENDENCE": "REQUIRED",
+        "AUTHORITY_APPLICABILITY": "REQUIRED",
+        "OPERATIONAL_RESOURCES": "REQUIRED",
+        "DECISION_ADEQUACY": "REQUIRED",
+        "LIFECYCLE": "REQUIRED"
+      },
+      "positive": "Bind actual cell order, code/build, environment, inputs and output to the requested checks.",
+      "negative": "Use hidden notebook state or attach source from a different binary.",
+      "independent_reference": "Clean execution and independent output/algorithm checks.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "source_directory": "examples/scientific-language/submission-routes/executable_workflow/",
+      "implementation_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/EXECUTABLE_WORKFLOW/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/EXECUTABLE_WORKFLOW/reference/",
+      "implementation_start_requires": [],
+      "owner_package": "PP10",
+      "acceptance_requires": [
+        "typed_claim_and_artifact_interfaces",
+        "admitted_adapter_and_meaning_correspondence",
+        "claim_specific_applicability",
+        "applicable_method_evidence",
+        "actual_positive_adverse_and_reference_results"
+      ],
+      "contributes_to": [
+        "W51-LANG01",
+        "W52-LANG01",
+        "W54-LANG01",
+        "W55-LANG01"
+      ]
+    },
+    {
+      "id": "SUPPLIED_RESULT",
+      "title": "Stored answer, field or witness",
+      "reference_claim": "A supplied numerical candidate with an independently checked error bound, without a historical execution claim.",
+      "specification_requirements": [
+        "SCL-091",
+        "SCL-087",
+        "SCL-088",
+        "SCL-089",
+        "SCL-102",
+        "SCL-103",
+        "SCL-104"
+      ],
+      "aspect_matrix": {
+        "CLAIM_MEANING": "REQUIRED",
+        "FORMAL_MATHEMATICS": "WHEN_APPLICABLE",
+        "MODEL_ADEQUACY": "WHEN_APPLICABLE",
+        "IMPLEMENTATION": "WHEN_APPLICABLE",
+        "INSTANCE_ERROR": "REQUIRED",
+        "MEASUREMENT": "WHEN_APPLICABLE",
+        "DATA_LINEAGE": "REQUIRED",
+        "STUDY_DESIGN": "WHEN_APPLICABLE",
+        "STATISTICAL_INFERENCE": "WHEN_APPLICABLE",
+        "CAUSAL_IDENTIFICATION": "WHEN_APPLICABLE",
+        "EMPIRICAL_VALIDATION": "WHEN_APPLICABLE",
+        "UNCERTAINTY_COMPOSITION": "WHEN_APPLICABLE",
+        "SENSITIVITY_IDENTIFIABILITY": "WHEN_APPLICABLE",
+        "TRANSFER_GENERALIZATION": "WHEN_APPLICABLE",
+        "REPRODUCIBILITY_REPLICATION": "WHEN_APPLICABLE",
+        "EVIDENCE_DEPENDENCE": "REQUIRED",
+        "AUTHORITY_APPLICABILITY": "REQUIRED",
+        "OPERATIONAL_RESOURCES": "REQUIRED",
+        "DECISION_ADEQUACY": "REQUIRED",
+        "LIFECYCLE": "REQUIRED"
+      },
+      "positive": "Verify a valid mathematical or numerical result directly against an independent target and supplied witness.",
+      "negative": "Fabricate a producer run or require a solver rerun when a sound independent certificate suffices.",
+      "independent_reference": "Independent target/witness checker; report unverified producer and execution history.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "source_directory": "examples/scientific-language/submission-routes/supplied_result/",
+      "implementation_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/SUPPLIED_RESULT/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/SUPPLIED_RESULT/reference/",
+      "implementation_start_requires": [],
+      "owner_package": "PP10",
+      "acceptance_requires": [
+        "typed_claim_and_artifact_interfaces",
+        "admitted_adapter_and_meaning_correspondence",
+        "claim_specific_applicability",
+        "applicable_method_evidence",
+        "actual_positive_adverse_and_reference_results"
+      ],
+      "contributes_to": [
+        "W51-LANG01",
+        "W52-LANG01",
+        "W54-LANG01",
+        "W55-LANG01"
+      ]
+    },
+    {
+      "id": "BLACK_BOX_SERVICE",
+      "title": "Remote or proprietary producer",
+      "reference_claim": "Scoped behavior or prediction quality of a bound service output.",
+      "specification_requirements": [
+        "SCL-091",
+        "SCL-087",
+        "SCL-088",
+        "SCL-089",
+        "SCL-102",
+        "SCL-103",
+        "SCL-104"
+      ],
+      "aspect_matrix": {
+        "CLAIM_MEANING": "REQUIRED",
+        "FORMAL_MATHEMATICS": "WHEN_APPLICABLE",
+        "MODEL_ADEQUACY": "WHEN_APPLICABLE",
+        "IMPLEMENTATION": "REQUIRED",
+        "INSTANCE_ERROR": "WHEN_APPLICABLE",
+        "MEASUREMENT": "WHEN_APPLICABLE",
+        "DATA_LINEAGE": "REQUIRED",
+        "STUDY_DESIGN": "WHEN_APPLICABLE",
+        "STATISTICAL_INFERENCE": "WHEN_APPLICABLE",
+        "CAUSAL_IDENTIFICATION": "WHEN_APPLICABLE",
+        "EMPIRICAL_VALIDATION": "WHEN_APPLICABLE",
+        "UNCERTAINTY_COMPOSITION": "WHEN_APPLICABLE",
+        "SENSITIVITY_IDENTIFIABILITY": "WHEN_APPLICABLE",
+        "TRANSFER_GENERALIZATION": "WHEN_APPLICABLE",
+        "REPRODUCIBILITY_REPLICATION": "WHEN_APPLICABLE",
+        "EVIDENCE_DEPENDENCE": "REQUIRED",
+        "AUTHORITY_APPLICABILITY": "REQUIRED",
+        "OPERATIONAL_RESOURCES": "REQUIRED",
+        "DECISION_ADEQUACY": "REQUIRED",
+        "LIFECYCLE": "REQUIRED"
+      },
+      "positive": "Retain requests, responses, identity limits and actual comparison evidence.",
+      "negative": "Treat an endpoint URL as a fixed model or claim internal code verification from output agreement.",
+      "independent_reference": "Independent response capture and scoped output evaluation.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "source_directory": "examples/scientific-language/submission-routes/black_box_service/",
+      "implementation_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/BLACK_BOX_SERVICE/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/BLACK_BOX_SERVICE/reference/",
+      "implementation_start_requires": [],
+      "owner_package": "PP10",
+      "acceptance_requires": [
+        "typed_claim_and_artifact_interfaces",
+        "admitted_adapter_and_meaning_correspondence",
+        "claim_specific_applicability",
+        "applicable_method_evidence",
+        "actual_positive_adverse_and_reference_results"
+      ],
+      "contributes_to": [
+        "W51-LANG01",
+        "W52-LANG01",
+        "W54-LANG01",
+        "W55-LANG01"
+      ]
+    },
+    {
+      "id": "LEARNED_MODEL",
+      "title": "Learned predictor, surrogate or agent",
+      "reference_claim": "A specified predictive or surrogate property under a defined inference procedure.",
+      "specification_requirements": [
+        "SCL-094",
+        "SCL-087",
+        "SCL-088",
+        "SCL-089",
+        "SCL-102",
+        "SCL-103",
+        "SCL-104"
+      ],
+      "aspect_matrix": {
+        "CLAIM_MEANING": "REQUIRED",
+        "FORMAL_MATHEMATICS": "WHEN_APPLICABLE",
+        "MODEL_ADEQUACY": "WHEN_APPLICABLE",
+        "IMPLEMENTATION": "WHEN_APPLICABLE",
+        "INSTANCE_ERROR": "WHEN_APPLICABLE",
+        "MEASUREMENT": "WHEN_APPLICABLE",
+        "DATA_LINEAGE": "REQUIRED",
+        "STUDY_DESIGN": "WHEN_APPLICABLE",
+        "STATISTICAL_INFERENCE": "REQUIRED",
+        "CAUSAL_IDENTIFICATION": "WHEN_APPLICABLE",
+        "EMPIRICAL_VALIDATION": "REQUIRED",
+        "UNCERTAINTY_COMPOSITION": "WHEN_APPLICABLE",
+        "SENSITIVITY_IDENTIFIABILITY": "WHEN_APPLICABLE",
+        "TRANSFER_GENERALIZATION": "WHEN_APPLICABLE",
+        "REPRODUCIBILITY_REPLICATION": "WHEN_APPLICABLE",
+        "EVIDENCE_DEPENDENCE": "REQUIRED",
+        "AUTHORITY_APPLICABILITY": "REQUIRED",
+        "OPERATIONAL_RESOURCES": "REQUIRED",
+        "DECISION_ADEQUACY": "REQUIRED",
+        "LIFECYCLE": "REQUIRED"
+      },
+      "positive": "Bind preprocessing, weights/service, prompts, retrieval, exposure and supported regimes.",
+      "negative": "Leak training/evaluation data or claim a universal law from low sampled residuals.",
+      "independent_reference": "Independent evaluation, lineage audit and target-specific surrogate error evidence.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "source_directory": "examples/scientific-language/submission-routes/learned_model/",
+      "implementation_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/LEARNED_MODEL/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/LEARNED_MODEL/reference/",
+      "implementation_start_requires": [],
+      "owner_package": "PP10",
+      "acceptance_requires": [
+        "typed_claim_and_artifact_interfaces",
+        "admitted_adapter_and_meaning_correspondence",
+        "claim_specific_applicability",
+        "applicable_method_evidence",
+        "actual_positive_adverse_and_reference_results"
+      ],
+      "contributes_to": [
+        "W51-LANG01",
+        "W52-LANG01",
+        "W54-LANG01",
+        "W55-LANG01"
+      ]
+    },
+    {
+      "id": "OBSERVATIONAL_ANALYSIS",
+      "title": "Data-only or observational study",
+      "reference_claim": "A measured, descriptive or inferential scientific target.",
+      "specification_requirements": [
+        "SCL-092",
+        "SCL-087",
+        "SCL-088",
+        "SCL-089",
+        "SCL-102",
+        "SCL-103",
+        "SCL-104"
+      ],
+      "aspect_matrix": {
+        "CLAIM_MEANING": "REQUIRED",
+        "FORMAL_MATHEMATICS": "WHEN_APPLICABLE",
+        "MODEL_ADEQUACY": "WHEN_APPLICABLE",
+        "IMPLEMENTATION": "WHEN_APPLICABLE",
+        "INSTANCE_ERROR": "WHEN_APPLICABLE",
+        "MEASUREMENT": "REQUIRED",
+        "DATA_LINEAGE": "REQUIRED",
+        "STUDY_DESIGN": "REQUIRED",
+        "STATISTICAL_INFERENCE": "WHEN_APPLICABLE",
+        "CAUSAL_IDENTIFICATION": "WHEN_APPLICABLE",
+        "EMPIRICAL_VALIDATION": "WHEN_APPLICABLE",
+        "UNCERTAINTY_COMPOSITION": "WHEN_APPLICABLE",
+        "SENSITIVITY_IDENTIFIABILITY": "WHEN_APPLICABLE",
+        "TRANSFER_GENERALIZATION": "WHEN_APPLICABLE",
+        "REPRODUCIBILITY_REPLICATION": "WHEN_APPLICABLE",
+        "EVIDENCE_DEPENDENCE": "REQUIRED",
+        "AUTHORITY_APPLICABILITY": "REQUIRED",
+        "OPERATIONAL_RESOURCES": "REQUIRED",
+        "DECISION_ADEQUACY": "REQUIRED",
+        "LIFECYCLE": "REQUIRED"
+      },
+      "positive": "Apply an admitted measurement and sampling model to actual records with appropriate uncertainty.",
+      "negative": "Treat technical repeats as independent samples or replace missing observations with zero.",
+      "independent_reference": "Independent raw-record analysis and measurement/design review.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "source_directory": "examples/scientific-language/submission-routes/observational_analysis/",
+      "implementation_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/OBSERVATIONAL_ANALYSIS/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/OBSERVATIONAL_ANALYSIS/reference/",
+      "implementation_start_requires": [],
+      "owner_package": "PP10",
+      "acceptance_requires": [
+        "typed_claim_and_artifact_interfaces",
+        "admitted_adapter_and_meaning_correspondence",
+        "claim_specific_applicability",
+        "applicable_method_evidence",
+        "actual_positive_adverse_and_reference_results"
+      ],
+      "contributes_to": [
+        "W51-LANG01",
+        "W52-LANG01",
+        "W54-LANG01",
+        "W55-LANG01"
+      ]
+    },
+    {
+      "id": "PHYSICAL_EXPERIMENT",
+      "title": "Laboratory, field or robotic experiment",
+      "reference_claim": "An observed response under a documented physical intervention.",
+      "specification_requirements": [
+        "SCL-092",
+        "SCL-087",
+        "SCL-088",
+        "SCL-089",
+        "SCL-102",
+        "SCL-103",
+        "SCL-104"
+      ],
+      "aspect_matrix": {
+        "CLAIM_MEANING": "REQUIRED",
+        "FORMAL_MATHEMATICS": "WHEN_APPLICABLE",
+        "MODEL_ADEQUACY": "WHEN_APPLICABLE",
+        "IMPLEMENTATION": "WHEN_APPLICABLE",
+        "INSTANCE_ERROR": "WHEN_APPLICABLE",
+        "MEASUREMENT": "REQUIRED",
+        "DATA_LINEAGE": "REQUIRED",
+        "STUDY_DESIGN": "REQUIRED",
+        "STATISTICAL_INFERENCE": "WHEN_APPLICABLE",
+        "CAUSAL_IDENTIFICATION": "WHEN_APPLICABLE",
+        "EMPIRICAL_VALIDATION": "REQUIRED",
+        "UNCERTAINTY_COMPOSITION": "WHEN_APPLICABLE",
+        "SENSITIVITY_IDENTIFIABILITY": "WHEN_APPLICABLE",
+        "TRANSFER_GENERALIZATION": "WHEN_APPLICABLE",
+        "REPRODUCIBILITY_REPLICATION": "WHEN_APPLICABLE",
+        "EVIDENCE_DEPENDENCE": "REQUIRED",
+        "AUTHORITY_APPLICABILITY": "REQUIRED",
+        "OPERATIONAL_RESOURCES": "REQUIRED",
+        "DECISION_ADEQUACY": "REQUIRED",
+        "LIFECYCLE": "REQUIRED"
+      },
+      "positive": "Retain specimen, apparatus, calibration, controls, deviations and actual outcome records.",
+      "negative": "Present a recipe as an executed experiment or a proposed action as an observed response.",
+      "independent_reference": "Independent experimental records, controls and appropriate replication.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "source_directory": "examples/scientific-language/submission-routes/physical_experiment/",
+      "implementation_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/PHYSICAL_EXPERIMENT/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/PHYSICAL_EXPERIMENT/reference/",
+      "implementation_start_requires": [],
+      "owner_package": "PP10",
+      "acceptance_requires": [
+        "typed_claim_and_artifact_interfaces",
+        "admitted_adapter_and_meaning_correspondence",
+        "claim_specific_applicability",
+        "applicable_method_evidence",
+        "actual_positive_adverse_and_reference_results"
+      ],
+      "contributes_to": [
+        "W51-LANG01",
+        "W52-LANG01",
+        "W54-LANG01",
+        "W55-LANG01"
+      ]
+    },
+    {
+      "id": "INVERSE_EXPLANATION",
+      "title": "Historical, inverse or causal explanation",
+      "reference_claim": "An inferred history, mechanism or intervention claim.",
+      "specification_requirements": [
+        "SCL-093",
+        "SCL-087",
+        "SCL-088",
+        "SCL-089",
+        "SCL-102",
+        "SCL-103",
+        "SCL-104"
+      ],
+      "aspect_matrix": {
+        "CLAIM_MEANING": "REQUIRED",
+        "FORMAL_MATHEMATICS": "WHEN_APPLICABLE",
+        "MODEL_ADEQUACY": "REQUIRED",
+        "IMPLEMENTATION": "WHEN_APPLICABLE",
+        "INSTANCE_ERROR": "WHEN_APPLICABLE",
+        "MEASUREMENT": "WHEN_APPLICABLE",
+        "DATA_LINEAGE": "REQUIRED",
+        "STUDY_DESIGN": "WHEN_APPLICABLE",
+        "STATISTICAL_INFERENCE": "WHEN_APPLICABLE",
+        "CAUSAL_IDENTIFICATION": "WHEN_APPLICABLE",
+        "EMPIRICAL_VALIDATION": "WHEN_APPLICABLE",
+        "UNCERTAINTY_COMPOSITION": "WHEN_APPLICABLE",
+        "SENSITIVITY_IDENTIFIABILITY": "REQUIRED",
+        "TRANSFER_GENERALIZATION": "WHEN_APPLICABLE",
+        "REPRODUCIBILITY_REPLICATION": "WHEN_APPLICABLE",
+        "EVIDENCE_DEPENDENCE": "REQUIRED",
+        "AUTHORITY_APPLICABILITY": "REQUIRED",
+        "OPERATIONAL_RESOURCES": "REQUIRED",
+        "DECISION_ADEQUACY": "REQUIRED",
+        "LIFECYCLE": "REQUIRED"
+      },
+      "positive": "Retain alternative explanations, observation exposure, identification assumptions and uncertainty.",
+      "negative": "Call one fitted history uniquely identified or convert observational fit to a counterfactual guarantee.",
+      "independent_reference": "Independent observations and identification or sensitivity analysis.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "source_directory": "examples/scientific-language/submission-routes/inverse_explanation/",
+      "implementation_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/INVERSE_EXPLANATION/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/INVERSE_EXPLANATION/reference/",
+      "implementation_start_requires": [],
+      "owner_package": "PP10",
+      "acceptance_requires": [
+        "typed_claim_and_artifact_interfaces",
+        "admitted_adapter_and_meaning_correspondence",
+        "claim_specific_applicability",
+        "applicable_method_evidence",
+        "actual_positive_adverse_and_reference_results"
+      ],
+      "contributes_to": [
+        "W51-LANG01",
+        "W52-LANG01",
+        "W54-LANG01",
+        "W55-LANG01"
+      ]
+    },
+    {
+      "id": "OPTIMIZATION_DESIGN",
+      "title": "Optimization, material design or control",
+      "reference_claim": "Declared feasibility, optimality, robustness or realized performance.",
+      "specification_requirements": [
+        "SCL-095",
+        "SCL-087",
+        "SCL-088",
+        "SCL-089",
+        "SCL-102",
+        "SCL-103",
+        "SCL-104"
+      ],
+      "aspect_matrix": {
+        "CLAIM_MEANING": "REQUIRED",
+        "FORMAL_MATHEMATICS": "WHEN_APPLICABLE",
+        "MODEL_ADEQUACY": "WHEN_APPLICABLE",
+        "IMPLEMENTATION": "WHEN_APPLICABLE",
+        "INSTANCE_ERROR": "REQUIRED",
+        "MEASUREMENT": "WHEN_APPLICABLE",
+        "DATA_LINEAGE": "REQUIRED",
+        "STUDY_DESIGN": "WHEN_APPLICABLE",
+        "STATISTICAL_INFERENCE": "WHEN_APPLICABLE",
+        "CAUSAL_IDENTIFICATION": "WHEN_APPLICABLE",
+        "EMPIRICAL_VALIDATION": "WHEN_APPLICABLE",
+        "UNCERTAINTY_COMPOSITION": "WHEN_APPLICABLE",
+        "SENSITIVITY_IDENTIFIABILITY": "WHEN_APPLICABLE",
+        "TRANSFER_GENERALIZATION": "WHEN_APPLICABLE",
+        "REPRODUCIBILITY_REPLICATION": "WHEN_APPLICABLE",
+        "EVIDENCE_DEPENDENCE": "REQUIRED",
+        "AUTHORITY_APPLICABILITY": "REQUIRED",
+        "OPERATIONAL_RESOURCES": "REQUIRED",
+        "DECISION_ADEQUACY": "REQUIRED",
+        "LIFECYCLE": "REQUIRED"
+      },
+      "positive": "Check the claimed search domain, bounds and actual open/closed-loop or material evidence.",
+      "negative": "Confuse local success with global optimality or simulated performance with realized behavior.",
+      "independent_reference": "Independent feasibility/optimality certificate and applicable physical assessment.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "source_directory": "examples/scientific-language/submission-routes/optimization_design/",
+      "implementation_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/OPTIMIZATION_DESIGN/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/OPTIMIZATION_DESIGN/reference/",
+      "implementation_start_requires": [],
+      "owner_package": "PP10",
+      "acceptance_requires": [
+        "typed_claim_and_artifact_interfaces",
+        "admitted_adapter_and_meaning_correspondence",
+        "claim_specific_applicability",
+        "applicable_method_evidence",
+        "actual_positive_adverse_and_reference_results"
+      ],
+      "contributes_to": [
+        "W51-LANG01",
+        "W52-LANG01",
+        "W54-LANG01",
+        "W55-LANG01"
+      ]
+    },
+    {
+      "id": "SYNTHESIS_REVIEW",
+      "title": "Literature review or meta-analysis",
+      "reference_claim": "A scoped conclusion from a defined body of evidence.",
+      "specification_requirements": [
+        "SCL-097",
+        "SCL-087",
+        "SCL-088",
+        "SCL-089",
+        "SCL-102",
+        "SCL-103",
+        "SCL-104"
+      ],
+      "aspect_matrix": {
+        "CLAIM_MEANING": "REQUIRED",
+        "FORMAL_MATHEMATICS": "WHEN_APPLICABLE",
+        "MODEL_ADEQUACY": "WHEN_APPLICABLE",
+        "IMPLEMENTATION": "WHEN_APPLICABLE",
+        "INSTANCE_ERROR": "WHEN_APPLICABLE",
+        "MEASUREMENT": "WHEN_APPLICABLE",
+        "DATA_LINEAGE": "REQUIRED",
+        "STUDY_DESIGN": "REQUIRED",
+        "STATISTICAL_INFERENCE": "WHEN_APPLICABLE",
+        "CAUSAL_IDENTIFICATION": "WHEN_APPLICABLE",
+        "EMPIRICAL_VALIDATION": "REQUIRED",
+        "UNCERTAINTY_COMPOSITION": "WHEN_APPLICABLE",
+        "SENSITIVITY_IDENTIFIABILITY": "WHEN_APPLICABLE",
+        "TRANSFER_GENERALIZATION": "WHEN_APPLICABLE",
+        "REPRODUCIBILITY_REPLICATION": "WHEN_APPLICABLE",
+        "EVIDENCE_DEPENDENCE": "REQUIRED",
+        "AUTHORITY_APPLICABILITY": "REQUIRED",
+        "OPERATIONAL_RESOURCES": "REQUIRED",
+        "DECISION_ADEQUACY": "REQUIRED",
+        "LIFECYCLE": "REQUIRED"
+      },
+      "positive": "Retain search and inclusion procedures, exclusions, source dependence, conflicting evidence and corrections.",
+      "negative": "Count duplicate cohorts or mutually citing papers as independent confirmation.",
+      "independent_reference": "Independent source-level reconstruction and sensitivity to study selection.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "source_directory": "examples/scientific-language/submission-routes/synthesis_review/",
+      "implementation_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/SYNTHESIS_REVIEW/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/SYNTHESIS_REVIEW/reference/",
+      "implementation_start_requires": [],
+      "owner_package": "PP10",
+      "acceptance_requires": [
+        "typed_claim_and_artifact_interfaces",
+        "admitted_adapter_and_meaning_correspondence",
+        "claim_specific_applicability",
+        "applicable_method_evidence",
+        "actual_positive_adverse_and_reference_results"
+      ],
+      "contributes_to": [
+        "W51-LANG01",
+        "W52-LANG01",
+        "W54-LANG01",
+        "W55-LANG01"
+      ]
+    },
+    {
+      "id": "QUALITATIVE_ARGUMENT",
+      "title": "Qualitative or expert argument",
+      "reference_claim": "An attributed, scoped empirical or interpretive conclusion.",
+      "specification_requirements": [
+        "SCL-097",
+        "SCL-087",
+        "SCL-088",
+        "SCL-089",
+        "SCL-102",
+        "SCL-103",
+        "SCL-104"
+      ],
+      "aspect_matrix": {
+        "CLAIM_MEANING": "REQUIRED",
+        "FORMAL_MATHEMATICS": "WHEN_APPLICABLE",
+        "MODEL_ADEQUACY": "WHEN_APPLICABLE",
+        "IMPLEMENTATION": "WHEN_APPLICABLE",
+        "INSTANCE_ERROR": "WHEN_APPLICABLE",
+        "MEASUREMENT": "WHEN_APPLICABLE",
+        "DATA_LINEAGE": "REQUIRED",
+        "STUDY_DESIGN": "REQUIRED",
+        "STATISTICAL_INFERENCE": "WHEN_APPLICABLE",
+        "CAUSAL_IDENTIFICATION": "WHEN_APPLICABLE",
+        "EMPIRICAL_VALIDATION": "REQUIRED",
+        "UNCERTAINTY_COMPOSITION": "WHEN_APPLICABLE",
+        "SENSITIVITY_IDENTIFIABILITY": "WHEN_APPLICABLE",
+        "TRANSFER_GENERALIZATION": "WHEN_APPLICABLE",
+        "REPRODUCIBILITY_REPLICATION": "WHEN_APPLICABLE",
+        "EVIDENCE_DEPENDENCE": "REQUIRED",
+        "AUTHORITY_APPLICABILITY": "REQUIRED",
+        "OPERATIONAL_RESOURCES": "REQUIRED",
+        "DECISION_ADEQUACY": "REQUIRED",
+        "LIFECYCLE": "REQUIRED"
+      },
+      "positive": "Apply a declared coding, interpretation and review protocol without an invented numerical prediction.",
+      "negative": "Convert reviewer agreement into a theorem or a calibrated population probability.",
+      "independent_reference": "Independent evidence appraisal with provenance, disagreements and declared review authority.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "source_directory": "examples/scientific-language/submission-routes/qualitative_argument/",
+      "implementation_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/QUALITATIVE_ARGUMENT/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/QUALITATIVE_ARGUMENT/reference/",
+      "implementation_start_requires": [],
+      "owner_package": "PP10",
+      "acceptance_requires": [
+        "typed_claim_and_artifact_interfaces",
+        "admitted_adapter_and_meaning_correspondence",
+        "claim_specific_applicability",
+        "applicable_method_evidence",
+        "actual_positive_adverse_and_reference_results"
+      ],
+      "contributes_to": [
+        "W51-LANG01",
+        "W52-LANG01",
+        "W54-LANG01",
+        "W55-LANG01"
+      ]
+    },
+    {
+      "id": "NEGATIVE_PARTIAL_RESULT",
+      "title": "Counterexample, null or partial result",
+      "reference_claim": "A correctly delimited negative or partial scientific conclusion.",
+      "specification_requirements": [
+        "SCL-096",
+        "SCL-087",
+        "SCL-088",
+        "SCL-089",
+        "SCL-102",
+        "SCL-103",
+        "SCL-104"
+      ],
+      "aspect_matrix": {
+        "CLAIM_MEANING": "REQUIRED",
+        "FORMAL_MATHEMATICS": "WHEN_APPLICABLE",
+        "MODEL_ADEQUACY": "WHEN_APPLICABLE",
+        "IMPLEMENTATION": "WHEN_APPLICABLE",
+        "INSTANCE_ERROR": "WHEN_APPLICABLE",
+        "MEASUREMENT": "WHEN_APPLICABLE",
+        "DATA_LINEAGE": "REQUIRED",
+        "STUDY_DESIGN": "WHEN_APPLICABLE",
+        "STATISTICAL_INFERENCE": "WHEN_APPLICABLE",
+        "CAUSAL_IDENTIFICATION": "WHEN_APPLICABLE",
+        "EMPIRICAL_VALIDATION": "WHEN_APPLICABLE",
+        "UNCERTAINTY_COMPOSITION": "WHEN_APPLICABLE",
+        "SENSITIVITY_IDENTIFIABILITY": "WHEN_APPLICABLE",
+        "TRANSFER_GENERALIZATION": "WHEN_APPLICABLE",
+        "REPRODUCIBILITY_REPLICATION": "WHEN_APPLICABLE",
+        "EVIDENCE_DEPENDENCE": "REQUIRED",
+        "AUTHORITY_APPLICABILITY": "REQUIRED",
+        "OPERATIONAL_RESOURCES": "REQUIRED",
+        "DECISION_ADEQUACY": "REQUIRED",
+        "LIFECYCLE": "REQUIRED"
+      },
+      "positive": "Accept a valid refutation or infeasibility proof and retain unmet original obligations.",
+      "negative": "Reject a correct impossibility proof for lacking a feasible witness, or infer impossibility from failed search.",
+      "independent_reference": "Independent counterexample/proof or adequate detection, equivalence and power analysis.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "source_directory": "examples/scientific-language/submission-routes/negative_partial_result/",
+      "implementation_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/NEGATIVE_PARTIAL_RESULT/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/NEGATIVE_PARTIAL_RESULT/reference/",
+      "implementation_start_requires": [],
+      "owner_package": "PP10",
+      "acceptance_requires": [
+        "typed_claim_and_artifact_interfaces",
+        "admitted_adapter_and_meaning_correspondence",
+        "claim_specific_applicability",
+        "applicable_method_evidence",
+        "actual_positive_adverse_and_reference_results"
+      ],
+      "contributes_to": [
+        "W51-LANG01",
+        "W52-LANG01",
+        "W54-LANG01",
+        "W55-LANG01"
+      ]
+    },
+    {
+      "id": "STREAMING_STUDY",
+      "title": "Streaming or adaptive study",
+      "reference_claim": "A claim about a bound evidence prefix or admitted sequential procedure.",
+      "specification_requirements": [
+        "SCL-100",
+        "SCL-087",
+        "SCL-088",
+        "SCL-089",
+        "SCL-102",
+        "SCL-103",
+        "SCL-104"
+      ],
+      "aspect_matrix": {
+        "CLAIM_MEANING": "REQUIRED",
+        "FORMAL_MATHEMATICS": "WHEN_APPLICABLE",
+        "MODEL_ADEQUACY": "WHEN_APPLICABLE",
+        "IMPLEMENTATION": "WHEN_APPLICABLE",
+        "INSTANCE_ERROR": "WHEN_APPLICABLE",
+        "MEASUREMENT": "WHEN_APPLICABLE",
+        "DATA_LINEAGE": "REQUIRED",
+        "STUDY_DESIGN": "REQUIRED",
+        "STATISTICAL_INFERENCE": "REQUIRED",
+        "CAUSAL_IDENTIFICATION": "WHEN_APPLICABLE",
+        "EMPIRICAL_VALIDATION": "WHEN_APPLICABLE",
+        "UNCERTAINTY_COMPOSITION": "WHEN_APPLICABLE",
+        "SENSITIVITY_IDENTIFIABILITY": "WHEN_APPLICABLE",
+        "TRANSFER_GENERALIZATION": "WHEN_APPLICABLE",
+        "REPRODUCIBILITY_REPLICATION": "WHEN_APPLICABLE",
+        "EVIDENCE_DEPENDENCE": "REQUIRED",
+        "AUTHORITY_APPLICABILITY": "REQUIRED",
+        "OPERATIONAL_RESOURCES": "REQUIRED",
+        "DECISION_ADEQUACY": "REQUIRED",
+        "LIFECYCLE": "REQUIRED"
+      },
+      "positive": "Account for corrections, cutoff, optional stopping, drift, alarms and continued use.",
+      "negative": "Promote a prefix result to a future guarantee or hide late contradictory records.",
+      "independent_reference": "Independent event-log reconstruction and sequential/procedure checks.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "source_directory": "examples/scientific-language/submission-routes/streaming_study/",
+      "implementation_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/STREAMING_STUDY/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/STREAMING_STUDY/reference/",
+      "implementation_start_requires": [],
+      "owner_package": "PP10",
+      "acceptance_requires": [
+        "typed_claim_and_artifact_interfaces",
+        "admitted_adapter_and_meaning_correspondence",
+        "claim_specific_applicability",
+        "applicable_method_evidence",
+        "actual_positive_adverse_and_reference_results"
+      ],
+      "contributes_to": [
+        "W51-LANG01",
+        "W52-LANG01",
+        "W54-LANG01",
+        "W55-LANG01"
+      ]
+    },
+    {
+      "id": "RESTRICTED_EVIDENCE",
+      "title": "Restricted-access or attested evidence",
+      "reference_claim": "A claim with an explicit access, checker and trust scope.",
+      "specification_requirements": [
+        "SCL-099",
+        "SCL-087",
+        "SCL-088",
+        "SCL-089",
+        "SCL-102",
+        "SCL-103",
+        "SCL-104"
+      ],
+      "aspect_matrix": {
+        "CLAIM_MEANING": "REQUIRED",
+        "FORMAL_MATHEMATICS": "WHEN_APPLICABLE",
+        "MODEL_ADEQUACY": "WHEN_APPLICABLE",
+        "IMPLEMENTATION": "WHEN_APPLICABLE",
+        "INSTANCE_ERROR": "WHEN_APPLICABLE",
+        "MEASUREMENT": "WHEN_APPLICABLE",
+        "DATA_LINEAGE": "REQUIRED",
+        "STUDY_DESIGN": "WHEN_APPLICABLE",
+        "STATISTICAL_INFERENCE": "WHEN_APPLICABLE",
+        "CAUSAL_IDENTIFICATION": "WHEN_APPLICABLE",
+        "EMPIRICAL_VALIDATION": "WHEN_APPLICABLE",
+        "UNCERTAINTY_COMPOSITION": "WHEN_APPLICABLE",
+        "SENSITIVITY_IDENTIFIABILITY": "WHEN_APPLICABLE",
+        "TRANSFER_GENERALIZATION": "WHEN_APPLICABLE",
+        "REPRODUCIBILITY_REPLICATION": "REQUIRED",
+        "EVIDENCE_DEPENDENCE": "REQUIRED",
+        "AUTHORITY_APPLICABILITY": "REQUIRED",
+        "OPERATIONAL_RESOURCES": "REQUIRED",
+        "DECISION_ADEQUACY": "REQUIRED",
+        "LIFECYCLE": "REQUIRED"
+      },
+      "positive": "Record actual evidence access and support only properties checked by admitted reviewers or proof consumers.",
+      "negative": "Treat a hash, signature or inaccessible data citation as scientific validation.",
+      "independent_reference": "Independent authorized inspection or an admitted proof of the precise property; report unavailable replication.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "source_directory": "examples/scientific-language/submission-routes/restricted_evidence/",
+      "implementation_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/RESTRICTED_EVIDENCE/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/RESTRICTED_EVIDENCE/reference/",
+      "implementation_start_requires": [],
+      "owner_package": "PP10",
+      "acceptance_requires": [
+        "typed_claim_and_artifact_interfaces",
+        "admitted_adapter_and_meaning_correspondence",
+        "claim_specific_applicability",
+        "applicable_method_evidence",
+        "actual_positive_adverse_and_reference_results"
+      ],
+      "contributes_to": [
+        "W51-LANG01",
+        "W52-LANG01",
+        "W54-LANG01",
+        "W55-LANG01"
+      ]
+    },
+    {
+      "id": "HYBRID_SUBMISSION",
+      "title": "Combination of scientific solution routes",
+      "reference_claim": "A final claim derived from multiple kinds of evidence.",
+      "specification_requirements": [
+        "SCL-098",
+        "SCL-087",
+        "SCL-088",
+        "SCL-089",
+        "SCL-102",
+        "SCL-103",
+        "SCL-104"
+      ],
+      "aspect_matrix": {
+        "CLAIM_MEANING": "REQUIRED",
+        "FORMAL_MATHEMATICS": "WHEN_APPLICABLE",
+        "MODEL_ADEQUACY": "WHEN_APPLICABLE",
+        "IMPLEMENTATION": "WHEN_APPLICABLE",
+        "INSTANCE_ERROR": "WHEN_APPLICABLE",
+        "MEASUREMENT": "WHEN_APPLICABLE",
+        "DATA_LINEAGE": "REQUIRED",
+        "STUDY_DESIGN": "WHEN_APPLICABLE",
+        "STATISTICAL_INFERENCE": "WHEN_APPLICABLE",
+        "CAUSAL_IDENTIFICATION": "WHEN_APPLICABLE",
+        "EMPIRICAL_VALIDATION": "WHEN_APPLICABLE",
+        "UNCERTAINTY_COMPOSITION": "REQUIRED",
+        "SENSITIVITY_IDENTIFIABILITY": "WHEN_APPLICABLE",
+        "TRANSFER_GENERALIZATION": "WHEN_APPLICABLE",
+        "REPRODUCIBILITY_REPLICATION": "WHEN_APPLICABLE",
+        "EVIDENCE_DEPENDENCE": "REQUIRED",
+        "AUTHORITY_APPLICABILITY": "REQUIRED",
+        "OPERATIONAL_RESOURCES": "REQUIRED",
+        "DECISION_ADEQUACY": "REQUIRED",
+        "LIFECYCLE": "REQUIRED"
+      },
+      "positive": "Preserve the complete connecting argument, identities, dependence, applicability and authority of each component.",
+      "negative": "Compose individually valid but target-incompatible claims or ignore common data/model ancestry.",
+      "independent_reference": "Independent reconstruction of the complete argument and every cross-component obligation.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "source_directory": "examples/scientific-language/submission-routes/hybrid_submission/",
+      "implementation_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/HYBRID_SUBMISSION/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP10/solution-coverage/routes/HYBRID_SUBMISSION/reference/",
+      "implementation_start_requires": [],
+      "owner_package": "PP10",
+      "acceptance_requires": [
+        "typed_claim_and_artifact_interfaces",
+        "admitted_adapter_and_meaning_correspondence",
+        "claim_specific_applicability",
+        "applicable_method_evidence",
+        "actual_positive_adverse_and_reference_results"
+      ],
+      "contributes_to": [
+        "W51-LANG01",
+        "W52-LANG01",
+        "W54-LANG01",
+        "W55-LANG01"
+      ]
+    }
+  ],
+  "mechanism_controls": [
+    {
+      "id": "CONTINUOUS_FIELDS",
+      "scope": "PDE, mesh-free, particle or spectral state with model-defined target",
+      "positive": "Preserve support, boundary conditions and full error budget.",
+      "negative": "Use residual size without stability or change the target during refinement.",
+      "independent_reference": "Analytical/manufactured problem and independent numerical bound.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "scientific_owner": "PP04",
+      "integration_owner": "PP10",
+      "implementation_artifacts": "release/parallel-runs/PP04/solution-coverage/mechanisms/CONTINUOUS_FIELDS/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP04/solution-coverage/mechanisms/CONTINUOUS_FIELDS/reference/",
+      "implementation_start_requires": [],
+      "specification_requirements": [
+        "SCL-101",
+        "SCL-102"
+      ]
+    },
+    {
+      "id": "DISCRETE_NETWORKS",
+      "scope": "Graph, combinatorial structure or categorical dynamics",
+      "positive": "Retain node/edge identities, direction and uncertainty.",
+      "negative": "Change topology or categories while retaining a field-shaped value.",
+      "independent_reference": "Independent graph calculation or finite exact reference.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "scientific_owner": "PP01",
+      "integration_owner": "PP10",
+      "implementation_artifacts": "release/parallel-runs/PP01/solution-coverage/mechanisms/DISCRETE_NETWORKS/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP01/solution-coverage/mechanisms/DISCRETE_NETWORKS/reference/",
+      "implementation_start_requires": [],
+      "specification_requirements": [
+        "SCL-101",
+        "SCL-102"
+      ]
+    },
+    {
+      "id": "HYBRID_EVENTS",
+      "scope": "Continuous dynamics with jumps or state transitions",
+      "positive": "Preserve event ordering, jump conditions and termination outcomes.",
+      "negative": "Smooth over a discontinuity or discard a limit event.",
+      "independent_reference": "Independent event trace and limiting-case analysis.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "scientific_owner": "PP04",
+      "integration_owner": "PP10",
+      "implementation_artifacts": "release/parallel-runs/PP04/solution-coverage/mechanisms/HYBRID_EVENTS/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP04/solution-coverage/mechanisms/HYBRID_EVENTS/reference/",
+      "implementation_start_requires": [],
+      "specification_requirements": [
+        "SCL-101",
+        "SCL-102"
+      ]
+    },
+    {
+      "id": "STOCHASTIC_HIERARCHIES",
+      "scope": "Hierarchical dependence, point processes or stochastic fields",
+      "positive": "Propagate the actual joint law, sampling and selection.",
+      "negative": "Replace related observations with IID draws or collapse latent modes.",
+      "independent_reference": "Analytical/tractable law and independent stochastic reference.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "scientific_owner": "PP05",
+      "integration_owner": "PP10",
+      "implementation_artifacts": "release/parallel-runs/PP05/solution-coverage/mechanisms/STOCHASTIC_HIERARCHIES/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP05/solution-coverage/mechanisms/STOCHASTIC_HIERARCHIES/reference/",
+      "implementation_start_requires": [],
+      "specification_requirements": [
+        "SCL-101",
+        "SCL-102"
+      ]
+    },
+    {
+      "id": "COMPLEX_OPERATORS",
+      "scope": "Complex amplitudes and noncommuting operators",
+      "positive": "Preserve phase, conjugation, operator order and admitted observation semantics.",
+      "negative": "Commute incompatible operators or drop phase before claiming equivalence.",
+      "independent_reference": "Independent exact operator calculation and domain constraints.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "scientific_owner": "PP03",
+      "integration_owner": "PP10",
+      "implementation_artifacts": "release/parallel-runs/PP03/solution-coverage/mechanisms/COMPLEX_OPERATORS/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP03/solution-coverage/mechanisms/COMPLEX_OPERATORS/reference/",
+      "implementation_start_requires": [],
+      "specification_requirements": [
+        "SCL-101",
+        "SCL-102"
+      ]
+    },
+    {
+      "id": "NON_EUCLIDEAN_REFERENCES",
+      "scope": "Curved, periodic, observer-dependent or relativistic references",
+      "positive": "Keep metric, coordinate, frame and time interpretation.",
+      "negative": "Use Euclidean distances or incompatible time conventions without justification.",
+      "independent_reference": "Independent invariant or coordinate-transformation calculation.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "scientific_owner": "PP03",
+      "integration_owner": "PP10",
+      "implementation_artifacts": "release/parallel-runs/PP03/solution-coverage/mechanisms/NON_EUCLIDEAN_REFERENCES/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP03/solution-coverage/mechanisms/NON_EUCLIDEAN_REFERENCES/reference/",
+      "implementation_start_requires": [],
+      "specification_requirements": [
+        "SCL-101",
+        "SCL-102"
+      ]
+    },
+    {
+      "id": "MOLECULAR_THERMODYNAMICS",
+      "scope": "Species, charge, molecular and thermodynamic constraints",
+      "positive": "Keep species identity and declared balance/equilibrium conventions.",
+      "negative": "Replace a species or reference state while retaining the same units.",
+      "independent_reference": "Independent stoichiometric and thermodynamic reference.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "scientific_owner": "PP04",
+      "integration_owner": "PP10",
+      "implementation_artifacts": "release/parallel-runs/PP04/solution-coverage/mechanisms/MOLECULAR_THERMODYNAMICS/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP04/solution-coverage/mechanisms/MOLECULAR_THERMODYNAMICS/reference/",
+      "implementation_start_requires": [],
+      "specification_requirements": [
+        "SCL-101",
+        "SCL-102"
+      ]
+    },
+    {
+      "id": "POPULATION_EVOLUTION",
+      "scope": "Populations, ancestry, sequences and evolutionary alternatives",
+      "positive": "Retain biological units, ancestry and observation uncertainty.",
+      "negative": "Confuse sequencing reads or descendants with independent organisms.",
+      "independent_reference": "Independent ancestry/observation calculation and biological review.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "scientific_owner": "PP07",
+      "integration_owner": "PP10",
+      "implementation_artifacts": "release/parallel-runs/PP07/solution-coverage/mechanisms/POPULATION_EVOLUTION/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP07/solution-coverage/mechanisms/POPULATION_EVOLUTION/reference/",
+      "implementation_start_requires": [],
+      "specification_requirements": [
+        "SCL-101",
+        "SCL-102"
+      ]
+    },
+    {
+      "id": "HUMAN_CONSTRUCT_CAUSAL",
+      "scope": "Human outcomes, latent constructs or behavioral mechanisms",
+      "positive": "State construct meaning, measurement validity, selection and identification.",
+      "negative": "Treat a proxy score as the latent target or erase group-dependent measurement.",
+      "independent_reference": "Independent construct/measurement review and causal sensitivity control.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "scientific_owner": "PP07",
+      "integration_owner": "PP10",
+      "implementation_artifacts": "release/parallel-runs/PP07/solution-coverage/mechanisms/HUMAN_CONSTRUCT_CAUSAL/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP07/solution-coverage/mechanisms/HUMAN_CONSTRUCT_CAUSAL/reference/",
+      "implementation_start_requires": [],
+      "specification_requirements": [
+        "SCL-101",
+        "SCL-102"
+      ]
+    },
+    {
+      "id": "INFORMATION_ALGORITHMIC",
+      "scope": "Algorithm, information-theoretic or complexity claim",
+      "positive": "Keep model of computation, input class and worst/average/probabilistic quantifiers.",
+      "negative": "Generalize benchmark speed to asymptotic proof or confuse average with worst case.",
+      "independent_reference": "Independent mathematical or algorithmic certificate.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "scientific_owner": "PP03",
+      "integration_owner": "PP10",
+      "implementation_artifacts": "release/parallel-runs/PP03/solution-coverage/mechanisms/INFORMATION_ALGORITHMIC/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP03/solution-coverage/mechanisms/INFORMATION_ALGORITHMIC/reference/",
+      "implementation_start_requires": [],
+      "specification_requirements": [
+        "SCL-101",
+        "SCL-102"
+      ]
+    },
+    {
+      "id": "LAB_APPARATUS",
+      "scope": "Physical instrument, material or controlled intervention",
+      "positive": "Bind calibration, specimen, apparatus, controls and actual outcome.",
+      "negative": "Use a simulation or proposed procedure as proof of a physical experiment.",
+      "independent_reference": "Independent observation chain and applicable controls.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "scientific_owner": "PP07",
+      "integration_owner": "PP10",
+      "implementation_artifacts": "release/parallel-runs/PP07/solution-coverage/mechanisms/LAB_APPARATUS/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP07/solution-coverage/mechanisms/LAB_APPARATUS/reference/",
+      "implementation_start_requires": [],
+      "specification_requirements": [
+        "SCL-101",
+        "SCL-102"
+      ]
+    },
+    {
+      "id": "MULTISCALE_COUPLED",
+      "scope": "Coupled models over interacting domains and scales",
+      "positive": "Preserve transfers, feedback, stochastic dependence and accumulated error.",
+      "negative": "Compose passing components with incompatible interface quantities.",
+      "independent_reference": "Independent coupled reference and full-horizon conservation/error analysis.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "scientific_owner": "PP04",
+      "integration_owner": "PP10",
+      "implementation_artifacts": "release/parallel-runs/PP04/solution-coverage/mechanisms/MULTISCALE_COUPLED/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP04/solution-coverage/mechanisms/MULTISCALE_COUPLED/reference/",
+      "implementation_start_requires": [],
+      "specification_requirements": [
+        "SCL-101",
+        "SCL-102"
+      ]
+    },
+    {
+      "id": "QUALITATIVE_HISTORICAL",
+      "scope": "Archives, interpretations, classifications and historical synthesis",
+      "positive": "Retain source appraisal, alternatives, explicit coding and contrary evidence.",
+      "negative": "Turn agreement or repeated citation into a unique mechanism or numerical certainty.",
+      "independent_reference": "Independent source-level appraisal under an adopted interpretation protocol.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "scientific_owner": "PP07",
+      "integration_owner": "PP10",
+      "implementation_artifacts": "release/parallel-runs/PP07/solution-coverage/mechanisms/QUALITATIVE_HISTORICAL/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP07/solution-coverage/mechanisms/QUALITATIVE_HISTORICAL/reference/",
+      "implementation_start_requires": [],
+      "specification_requirements": [
+        "SCL-101",
+        "SCL-102"
+      ]
+    },
+    {
+      "id": "MEASUREMENT_SURVEY",
+      "scope": "Imaging, spectra, multimodal records or population survey",
+      "positive": "Preserve response, transformations, detection, selection and measurement uncertainty.",
+      "negative": "Treat segmentation/retrieval output as error-free direct truth.",
+      "independent_reference": "Independent raw-record or instrument reference and uncertainty propagation.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "scientific_owner": "PP07",
+      "integration_owner": "PP10",
+      "implementation_artifacts": "release/parallel-runs/PP07/solution-coverage/mechanisms/MEASUREMENT_SURVEY/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP07/solution-coverage/mechanisms/MEASUREMENT_SURVEY/reference/",
+      "implementation_start_requires": [],
+      "specification_requirements": [
+        "SCL-101",
+        "SCL-102"
+      ]
+    }
+  ],
+  "cross_route_controls": [
+    {
+      "id": "FORMAT_INVARIANCE",
+      "positive": "Submit equivalent source, notebook and stored-result versions with aligned claims and evidence.",
+      "negative": "Gain scientific authority by changing file type or wrapping a receipt as a proof.",
+      "reference": "Independent semantic comparison; producer/execution claims may differ only where evidence differs."
+    },
+    {
+      "id": "MIXED_DEPENDENCE",
+      "positive": "Compose numerical, statistical and observational evidence with explicit shared origins.",
+      "negative": "Count a shared cohort, calibration or solver ancestry twice or use incompatible targets.",
+      "reference": "Independent argument/dependence reconstruction."
+    },
+    {
+      "id": "NEGATIVE_AUTHORITY",
+      "positive": "Establish a valid counterexample or infeasibility conclusion from a well-typed contradictory constraint system without requiring a feasible witness.",
+      "negative": "Reject an infeasible constraint system as a syntax/type error, treat failed search as impossibility, or grant positive feasibility from inconsistent assumptions.",
+      "reference": "Independent logical certificate and explicit original-task obligations."
+    },
+    {
+      "id": "INFORMAL_INTERPRETATION",
+      "positive": "Record an adopted interpretation and scoped review of an ambiguous narrative.",
+      "negative": "Advertise an unchecked natural-language formalization as a theorem about the original prose.",
+      "reference": "Independent source-aligned interpretation review and proof of the resulting exact proposition where requested."
+    },
+    {
+      "id": "SELECTIVE_ACCESS",
+      "positive": "Verify only the precise property exposed to an authorized checker or admitted proof consumer.",
+      "negative": "Use hidden artifacts or a content hash to claim unavailable scientific validation.",
+      "reference": "Independent reconstruction of access, trust and exact certified statement."
+    },
+    {
+      "id": "LIFECYCLE_CONFLICT",
+      "positive": "Retain a theorem while withdrawing an application affected by corrected observations.",
+      "negative": "Keep stale training eligibility or discard admissible contrary evidence.",
+      "reference": "Independent dependency invalidation and decision history."
+    }
+  ],
+  "acceptance_policy": {
+    "all_routes_mechanisms_and_cross_route_controls_required": true,
+    "each_requires_positive_adverse_and_independent_reference": true,
+    "installed_pipeline_and_actual_evidence_required": true,
+    "same_core_and_existing_claim_authority_required": true,
+    "controlled_fixtures_do_not_replace_required_real_demonstrations": true,
+    "cross_format_copies_are_independent_data": false
+  },
+  "parallel_execution": {
+    "existing_52_tasks_retained": true,
+    "implementation_start_requires": [],
+    "integration_owner": "PP10",
+    "preparation": "Dispatch every ready route, mechanism, application, frontier and independent-reference shard under disjoint leases. Acceptance consumes actual interfaces and evidence, not whole-package completion.",
+    "interface_dependencies": [
+      "PP01 scientific types",
+      "PP02 parsing/import semantics and checked compilation",
+      "PP03 mathematical and code-verification evidence",
+      "PP04 instance/numerical evidence",
+      "PP05 statistical procedures",
+      "PP06 uncertainty and sensitivity",
+      "PP07 observations, causality and validation",
+      "PP08 admission, policy and lifecycle",
+      "PP09 controlled execution and replay"
+    ],
+    "aggregate_gates_are_consumers_not_route_prerequisites": true
+  },
+  "application_controls": [
+    {
+      "id": "RELATIVISTIC_CAUSALITY",
+      "requirements": [
+        "SCL-105"
+      ],
+      "owner_package": "PP03",
+      "acceptance_checks": [
+        "W38-LANG01",
+        "W43-LANG01"
+      ],
+      "positive": "Preserve an admitted causal/time-orientation relation under a valid relativistic transformation, including spacelike coordinate-order reversal and invariant observables.",
+      "negative": "Require one global event order, reverse future-directed causal order, or equate coordinate components without their transformation.",
+      "independent_reference": "Independent exact Lorentz/invariant calculation and domain-specific tensor/observable reference; empirical GR claims require separate scoped observations.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "implementation_start_requires": [],
+      "implementation_artifacts": "release/parallel-runs/PP03/solution-coverage/applications/RELATIVISTIC_CAUSALITY/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP03/solution-coverage/applications/RELATIVISTIC_CAUSALITY/reference/",
+      "exact_reference_fixture": {
+        "scope": "Exact mathematical illustration only; not GR field-equation or empirical qualification.",
+        "light_speed": "1",
+        "boost_speed": "3/5",
+        "gamma": "5/4",
+        "spacelike": {
+          "delta_t": "1",
+          "delta_x": "2",
+          "transformed_t": "-1/4",
+          "transformed_x": "7/4",
+          "interval_x2_minus_t2": "3"
+        },
+        "future_timelike": {
+          "delta_t": "2",
+          "delta_x": "1",
+          "transformed_t": "7/4",
+          "transformed_x": "-1/4",
+          "interval_x2_minus_t2": "-3"
+        }
+      }
+    },
+    {
+      "id": "DISCOVERY_SIGNIFICANCE",
+      "requirements": [
+        "SCL-106"
+      ],
+      "owner_package": "PP05",
+      "acceptance_checks": [
+        "W44-LANG01",
+        "W46-LANG01"
+      ],
+      "positive": "Reconstruct a declared discovery analysis with bound hypotheses, search scope, nuisance/dependence model, calibration, tail accuracy and claim-specific evidence.",
+      "negative": "Relabel local as global significance, erase shared nuisance parameters, confuse observed with expected significance or promote excess evidence directly to an identified theory.",
+      "independent_reference": "Independent likelihood/test implementation and measurement/design review. Public statistical-model replay is labeled separately from upstream acquisition and independent confirmation.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "implementation_start_requires": [],
+      "implementation_artifacts": "release/parallel-runs/PP05/solution-coverage/applications/DISCOVERY_SIGNIFICANCE/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP05/solution-coverage/applications/DISCOVERY_SIGNIFICANCE/reference/"
+    },
+    {
+      "id": "FORMAL_TARGET_FIDELITY",
+      "requirements": [
+        "SCL-107"
+      ],
+      "owner_package": "PP02",
+      "acceptance_checks": [
+        "W39-LANG03",
+        "W40-LANG01",
+        "W51-LANG01",
+        "W54-LANG01"
+      ],
+      "positive": "Compare exact formal targets and transitive definitions against an independently fixed challenge and map each manuscript claim to the evidence that actually proves it.",
+      "negative": "Fill an answer slot with the unanswered conjecture to obtain a reflexive equivalence, change candidate-controlled definitions, introduce disallowed axioms or report a weaker formal bound as the paper's stronger result.",
+      "independent_reference": "Independent statement/dependency comparison, approved proof consumer and paper-to-declaration coverage review under pinned artifacts and logical environment.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "implementation_start_requires": [],
+      "implementation_artifacts": "release/parallel-runs/PP02/solution-coverage/applications/FORMAL_TARGET_FIDELITY/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP02/solution-coverage/applications/FORMAL_TARGET_FIDELITY/reference/"
+    },
+    {
+      "id": "OUT_OF_DOMAIN_ADEQUACY",
+      "requirements": [
+        "SCL-108"
+      ],
+      "owner_package": "PP07",
+      "acceptance_checks": [
+        "W43-LANG01",
+        "W46-LANG01"
+      ],
+      "positive": "Map validation conditions to intended-use conditions with explicit model discrepancy, omitted mechanisms and justified predictive-uncertainty claims.",
+      "negative": "Treat parameter uncertainty or a numerical sweep as validation of an unobserved regime, or hide unsupported extrapolation.",
+      "independent_reference": "Independent review against an openly reviewable non-weapon benchmark; unsupported transport remains an unmet qualification obligation.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "implementation_start_requires": [],
+      "implementation_artifacts": "release/parallel-runs/PP07/solution-coverage/applications/OUT_OF_DOMAIN_ADEQUACY/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP07/solution-coverage/applications/OUT_OF_DOMAIN_ADEQUACY/reference/"
+    },
+    {
+      "id": "CAPABILITY_AUTHORITY",
+      "requirements": [
+        "SCL-109"
+      ],
+      "owner_package": "PP10",
+      "acceptance_checks": [
+        "W48-LANG01",
+        "W52-LANG01",
+        "W53-LANG01",
+        "W55-LANG01"
+      ],
+      "positive": "Report representation, execution, formal support, empirical support and scoped qualification separately, with exact method/regime evidence and authority.",
+      "negative": "Promote inventory counts to all-science capability, infer empirical truth from proof replay or imply external institutional approval from a software report.",
+      "independent_reference": "Independent capability/evidence and authority review. All original Earth, cross-science and solution-route obligations remain required.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "implementation_start_requires": [],
+      "implementation_artifacts": "release/parallel-runs/PP10/solution-coverage/applications/CAPABILITY_AUTHORITY/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP10/solution-coverage/applications/CAPABILITY_AUTHORITY/reference/"
+    },
+    {
+      "id": "RSI_MEASURED_GAIN",
+      "requirements": [
+        "SCL-110"
+      ],
+      "owner_package": "PP08",
+      "acceptance_checks": [
+        "W44-LANG01",
+        "W49-LANG01",
+        "W52-LANG01",
+        "W55-LANG01"
+      ],
+      "positive": "Apply existing RSI training and promotion contracts to validity, reward eligibility, matched-budget baseline comparison, independent confirmation, regression checks and an exact update.",
+      "negative": "Call a valid certificate an improvement, let a candidate change its evaluator, accept unmatched resource/data access or treat evaluation as proof of inevitable recursive progress.",
+      "independent_reference": "Independent reconstruction of the controlled campaign and promotion evidence; candidate generation/training/rollback remain external operations.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "implementation_start_requires": [],
+      "implementation_artifacts": "release/parallel-runs/PP08/solution-coverage/applications/RSI_MEASURED_GAIN/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP08/solution-coverage/applications/RSI_MEASURED_GAIN/reference/"
+    }
+  ],
+  "application_policy": {
+    "all_application_controls_required": true,
+    "empirical_theory_validity_is_not_a_formal_theorem": true,
+    "candidate_cannot_define_away_the_challenge": true,
+    "discovery_does_not_imply_entity_identification": true,
+    "validation_to_use_transport_required": true,
+    "capability_dimensions_are_separate": true,
+    "software_report_grants_external_certification_authority": false,
+    "valid_certificate_alone_establishes_rsi_improvement": false,
+    "generic_assurance_controls_use_open_non_weapon_benchmarks": true
+  },
+  "frontier_controls": [
+    {
+      "id": "OPEN_RESEARCH_EXECUTION",
+      "requirements": [
+        "SCL-111"
+      ],
+      "owner_package": "PP08",
+      "acceptance_checks": [
+        "W40-LANG01",
+        "W48-LANG01",
+        "W49-LANG01"
+      ],
+      "required_interface_fields": [
+        "research_stage",
+        "execution_admission",
+        "scientific_assumptions",
+        "revision_lineage",
+        "target_relation",
+        "evidence_access",
+        "selection_history"
+      ],
+      "positive": "Execute a novel unvalidated model using admitted primitives and an authorized exploratory protocol. Preserve its hypotheses and open scientific obligations when the target or model is revised.",
+      "negative": "Require empirical validity before every exploratory run; infer validity from interface admission; reset exposure with a new hypothesis ID; or weaken the original challenge through a new definition.",
+      "independent_reference": "Independent reconstruction distinguishes execution permission, actual results, conditional proofs, unconfirmed hypotheses and reused evidence across revisions.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "implementation_start_requires": [],
+      "acceptance_requires": [
+        "typed_interface_and_effect_contract",
+        "admitted_operational_and_scientific_semantics",
+        "source_and_claim_correspondence",
+        "installed_positive_and_adverse_results",
+        "applicable_proof_and_observation_evidence",
+        "independent_reference_review"
+      ],
+      "implementation_artifacts": "release/parallel-runs/PP08/solution-coverage/frontier/OPEN_RESEARCH_EXECUTION/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP08/solution-coverage/frontier/OPEN_RESEARCH_EXECUTION/reference/"
+    },
+    {
+      "id": "ADAPTIVE_RESEARCH_GRAPH",
+      "requirements": [
+        "SCL-112"
+      ],
+      "owner_package": "PP02",
+      "acceptance_checks": [
+        "W39-LANG02",
+        "W39-LANG03",
+        "W49-LANG01",
+        "W50-LANG01"
+      ],
+      "required_interface_fields": [
+        "node_families",
+        "policy_transition",
+        "policy_version",
+        "evidence_prefix",
+        "pending_and_failed_work",
+        "arrival_order",
+        "resource_budget",
+        "termination",
+        "realized_graph"
+      ],
+      "positive": "Instantiate a bounded adaptive experiment from arriving results while retaining pending work and resource limits. Replay the actual acquisition choices from the same evidence prefixes.",
+      "negative": "Change arrival order without recording it, use future data in an earlier decision, drop a pending failure, create an unbounded graph, or label adaptive acquisitions as fixed independent draws.",
+      "independent_reference": "An independent event-driven policy-state model reproduces decisions and exposes the effect of asynchronous order; exact trace semantics and applicable statistical law remain required.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "implementation_start_requires": [],
+      "acceptance_requires": [
+        "typed_interface_and_effect_contract",
+        "admitted_operational_and_scientific_semantics",
+        "source_and_claim_correspondence",
+        "installed_positive_and_adverse_results",
+        "applicable_proof_and_observation_evidence",
+        "independent_reference_review"
+      ],
+      "implementation_artifacts": "release/parallel-runs/PP02/solution-coverage/frontier/ADAPTIVE_RESEARCH_GRAPH/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP02/solution-coverage/frontier/ADAPTIVE_RESEARCH_GRAPH/reference/"
+    },
+    {
+      "id": "PHYSICAL_INTERACTION",
+      "requirements": [
+        "SCL-113"
+      ],
+      "owner_package": "PP09",
+      "acceptance_checks": [
+        "W38-LANG01",
+        "W39-LANG01",
+        "W39-LANG02",
+        "W39-LANG03",
+        "W46-LANG01",
+        "W50-LANG01",
+        "W51-LANG01"
+      ],
+      "required_interface_fields": [
+        "apparatus_identity",
+        "specimen_identity",
+        "preparation",
+        "preconditions",
+        "resource_access",
+        "requested_operation",
+        "outcomes",
+        "consumption_and_state_change",
+        "measurement_record",
+        "unknown_effects"
+      ],
+      "positive": "Use interact for preparation and acquisition. Track a specimen through valid splitting, destructive measurement, reset and failed acquisition while respecting resource ownership.",
+      "negative": "Copy a handle into a new specimen, run conflicting destructive assays concurrently, substitute cache for fresh acquisition, omit interaction effects on a remote call, or retry an unknown apparatus outcome without reconciliation.",
+      "independent_reference": "Independent specimen-state and instrument records reconstruct resource consumption and operation order. Computational resource traces are separate from observed physical truth.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "implementation_start_requires": [],
+      "acceptance_requires": [
+        "typed_interface_and_effect_contract",
+        "admitted_operational_and_scientific_semantics",
+        "source_and_claim_correspondence",
+        "installed_positive_and_adverse_results",
+        "applicable_proof_and_observation_evidence",
+        "independent_reference_review"
+      ],
+      "implementation_artifacts": "release/parallel-runs/PP09/solution-coverage/frontier/PHYSICAL_INTERACTION/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP09/solution-coverage/frontier/PHYSICAL_INTERACTION/reference/"
+    },
+    {
+      "id": "INFERENCE_TARGET_AND_DIAGNOSTICS",
+      "requirements": [
+        "SCL-114"
+      ],
+      "owner_package": "PP05",
+      "acceptance_checks": [
+        "W38-LANG01",
+        "W44-LANG01",
+        "W46-LANG01"
+      ],
+      "required_interface_fields": [
+        "generative_law",
+        "conditioning_target",
+        "summary_map",
+        "approximation_tolerance",
+        "proposal_support",
+        "finite_run_error",
+        "diagnostic_scope",
+        "compatible_model_class",
+        "identified_set_bound_kind",
+        "sharpness"
+      ],
+      "positive": "Recover an analytically tractable conditional distribution while retaining the simulator, summary/ABC target and proposal corrections. Preserve an outer causal identified set across observationally equivalent models. Permit deterministic inversion without an invented prior; preserve sharp but unattained bounds for a nonclosed identified set.",
+      "negative": "Accept a prior-returning estimator as a correct posterior from uniform marginal ranks; relabel a summary posterior as full-data inference; drop a valid mode through proposal truncation; or call a model-prior credible interval a sharp identified set. Reject a sharp infimum presented as a feasible witness or an invented simulator/prior forced onto a non-Bayesian method.",
+      "independent_reference": "Exact finite Bayesian conditioning, randomized-rank enumeration and binary structural-model intervention calculations distinguish posterior accuracy, diagnostics and identification. For 0<theta<1, zero and one are sharp limits but neither is feasible; approaching sequences and endpoint inclusion must remain distinct.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "implementation_start_requires": [],
+      "acceptance_requires": [
+        "typed_interface_and_effect_contract",
+        "admitted_operational_and_scientific_semantics",
+        "source_and_claim_correspondence",
+        "installed_positive_and_adverse_results",
+        "applicable_proof_and_observation_evidence",
+        "independent_reference_review"
+      ],
+      "implementation_artifacts": "release/parallel-runs/PP05/solution-coverage/frontier/INFERENCE_TARGET_AND_DIAGNOSTICS/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP05/solution-coverage/frontier/INFERENCE_TARGET_AND_DIAGNOSTICS/reference/"
+    },
+    {
+      "id": "DERIVATIVE_MEANING",
+      "requirements": [
+        "SCL-115"
+      ],
+      "owner_package": "PP04",
+      "acceptance_checks": [
+        "W38-LANG01",
+        "W39-LANG02",
+        "W39-LANG03",
+        "W43-LANG01",
+        "W44-LANG01"
+      ],
+      "required_interface_fields": [
+        "primal_target",
+        "differentiation_variables",
+        "derivative_notion",
+        "domain",
+        "discretization_relation",
+        "event_and_reset_terms",
+        "implicit_solve_conditions",
+        "estimator_bias_and_variance",
+        "derivative_error"
+      ],
+      "positive": "Compare a source-derived derivative with an analytic reference under its domain, discretization and event-path conditions. Carry separate forward and derivative errors. Admit an explicit analytic derivative with justified non-applicability of event/reset and stochastic-estimator fields.",
+      "negative": "Use forward error as a derivative bound, omit event-time or reset contributions, certify a switch derivative without its meaning, or relabel a surrogate/stochastic estimator as the exact model derivative. Reject invented event resets or estimator variance used to fill irrelevant interface fields.",
+      "independent_reference": "For f=0 and g=x^2 on [-1/10,1/10], forward error is 1/100 but derivative error reaches 1/5. Independent adjoint/analytic evidence must match the requested derivative.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "implementation_start_requires": [],
+      "acceptance_requires": [
+        "typed_interface_and_effect_contract",
+        "admitted_operational_and_scientific_semantics",
+        "source_and_claim_correspondence",
+        "installed_positive_and_adverse_results",
+        "applicable_proof_and_observation_evidence",
+        "independent_reference_review"
+      ],
+      "implementation_artifacts": "release/parallel-runs/PP04/solution-coverage/frontier/DERIVATIVE_MEANING/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP04/solution-coverage/frontier/DERIVATIVE_MEANING/reference/"
+    },
+    {
+      "id": "MODEL_RELATIONS_AND_LIMITS",
+      "requirements": [
+        "SCL-116"
+      ],
+      "owner_package": "PP04",
+      "acceptance_checks": [
+        "W38-LANG01",
+        "W39-LANG03",
+        "W43-LANG01",
+        "W44-LANG01"
+      ],
+      "required_interface_fields": [
+        "source_model",
+        "target_model",
+        "observable_map",
+        "relation_kind",
+        "regime",
+        "assumptions",
+        "regulator_and_cutoff",
+        "truncation_order",
+        "limit_order",
+        "error_authority",
+        "correlated_remainders"
+      ],
+      "positive": "Preserve an explicit effective/reduced-to-target model relation, limits and correlated remainder obligations. Solve a static coupled algebraic problem without inventing physical time.",
+      "negative": "Swap noncommuting limits; upgrade a finite model or grid trend to a limiting theorem; equate gauge representatives as observables; set unassessed remainder to zero; or replace a physical horizon with solver iterations.",
+      "independent_reference": "For epsilon*N/(1+epsilon*N), the two iterated limits are 0 and 1, while epsilon=1/100,N=100 gives 1/2. Exact x+y=1,x-y=0 gives x=y=1/2 without a clock.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "implementation_start_requires": [],
+      "acceptance_requires": [
+        "typed_interface_and_effect_contract",
+        "admitted_operational_and_scientific_semantics",
+        "source_and_claim_correspondence",
+        "installed_positive_and_adverse_results",
+        "applicable_proof_and_observation_evidence",
+        "independent_reference_review"
+      ],
+      "implementation_artifacts": "release/parallel-runs/PP04/solution-coverage/frontier/MODEL_RELATIONS_AND_LIMITS/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP04/solution-coverage/frontier/MODEL_RELATIONS_AND_LIMITS/reference/"
+    },
+    {
+      "id": "LONG_HORIZON_TARGETS",
+      "requirements": [
+        "SCL-117"
+      ],
+      "owner_package": "PP04",
+      "acceptance_checks": [
+        "W38-LANG01",
+        "W43-LANG01",
+        "W44-LANG01",
+        "W46-LANG01"
+      ],
+      "required_interface_fields": [
+        "target_class",
+        "initial_or_ensemble_conditions",
+        "observable",
+        "metric",
+        "time_window",
+        "transient_treatment",
+        "stationarity_and_mixing",
+        "limit_conditions",
+        "error_propagation"
+      ],
+      "positive": "Separately check a same-initial-condition trajectory, invariant-law average and response/transition target under their own assumptions. Permit explicitly nonstationary history inference.",
+      "negative": "Use nearby shadowing as original trajectory accuracy, mean agreement as an extreme-event result, short stability as equilibrium, or a stationary-law claim for an unqualified nonstationary system.",
+      "independent_reference": "The doubling map has a zero trajectory from initial zero and a uniform invariant-law mean of 1/2. The distinct conclusions retain their distinct initial/ensemble targets.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "implementation_start_requires": [],
+      "acceptance_requires": [
+        "typed_interface_and_effect_contract",
+        "admitted_operational_and_scientific_semantics",
+        "source_and_claim_correspondence",
+        "installed_positive_and_adverse_results",
+        "applicable_proof_and_observation_evidence",
+        "independent_reference_review"
+      ],
+      "implementation_artifacts": "release/parallel-runs/PP04/solution-coverage/frontier/LONG_HORIZON_TARGETS/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP04/solution-coverage/frontier/LONG_HORIZON_TARGETS/reference/"
+    },
+    {
+      "id": "QUANTUM_STATE_AND_MEASUREMENT",
+      "requirements": [
+        "SCL-118"
+      ],
+      "owner_package": "PP01",
+      "acceptance_checks": [
+        "W38-LANG01",
+        "W39-LANG02",
+        "W39-LANG03",
+        "W44-LANG01",
+        "W46-LANG01"
+      ],
+      "required_interface_fields": [
+        "state_validity",
+        "observable_and_operator_domain",
+        "transformation_conditions",
+        "representation_relation",
+        "preparation_identity",
+        "instrument_probabilities",
+        "conditional_state_update",
+        "operation_order",
+        "postselection",
+        "shot_accounting",
+        "error_layers"
+      ],
+      "positive": "Check exact qubit states and measurement instruments, including back-action and physical preparation identity. Preserve equivalent mathematical descriptions and conditional versus unconditional estimates.",
+      "negative": "Accept diag(2,-1) as a density state, omit a noncommuting measurement update, duplicate one preparation as independent shots, or report postselected accuracy as unconditional performance.",
+      "independent_reference": "Independent rational projectors yield repeated Z probability 1 and Z-X-Z final zero probability 1/2 from |0>. Retain rejection outcomes; mathematical matrices do not validate a device.",
+      "status": "REQUIRED_NOT_ESTABLISHED",
+      "execution_evidence": [],
+      "implementation_start_requires": [],
+      "acceptance_requires": [
+        "typed_interface_and_effect_contract",
+        "admitted_operational_and_scientific_semantics",
+        "source_and_claim_correspondence",
+        "installed_positive_and_adverse_results",
+        "applicable_proof_and_observation_evidence",
+        "independent_reference_review"
+      ],
+      "implementation_artifacts": "release/parallel-runs/PP01/solution-coverage/frontier/QUANTUM_STATE_AND_MEASUREMENT/implementation/",
+      "reference_artifacts": "release/parallel-runs/PP01/solution-coverage/frontier/QUANTUM_STATE_AND_MEASUREMENT/reference/"
+    }
+  ],
+  "frontier_policy": {
+    "all_frontier_controls_required": true,
+    "exploratory_execution_is_scientific_qualification": false,
+    "unsupported_primitive_semantics_can_execute_as_certified": false,
+    "hypothesis_revision_preserves_exposure": true,
+    "physical_interaction_effect_required": true,
+    "descriptor_copy_creates_physical_replication": false,
+    "adaptive_decisions_bind_available_prefix": true,
+    "marginal_calibration_proves_posterior_accuracy": false,
+    "forward_accuracy_implies_derivative_accuracy": false,
+    "finite_model_result_proves_limiting_theory": false,
+    "average_agreement_implies_trajectory_accuracy": false,
+    "postselection_preserves_unconditional_target": false,
+    "reference_counterexamples_close_language_gates": false
+  },
+  "frontier_field_applicability": {
+    "inventory_scope": "typed_method_family_variants",
+    "outcomes": [
+      "REQUIRED",
+      "NOT_APPLICABLE",
+      "UNRESOLVED"
+    ],
+    "derived_from": [
+      "adopted_question",
+      "requested_claim",
+      "method_semantics",
+      "actual_operations",
+      "transitive_evidence_dependencies"
+    ],
+    "not_applicable_requires_scoped_policy_justification": true,
+    "unresolved_blocks_affected_qualification": true,
+    "invented_scientific_values_to_fill_irrelevant_fields": false,
+    "not_applicable_is_successful_evidence": false,
+    "positive": "Admit deterministic inversion without a prior, an explicit derivative without event resets, and a nonstationary history without equilibrium assumptions when their typed variants justify field non-applicability.",
+    "negative": "Reject unexplained omissions, fabricated priors or clocks, and not-applicable labels that hide requirements of the actual method."
+  }
+}

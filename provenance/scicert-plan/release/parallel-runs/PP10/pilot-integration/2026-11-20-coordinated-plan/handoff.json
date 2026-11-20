@@ -1,0 +1,193 @@
+{
+  "format": "scicert-parallel-handoff/0.1",
+  "package": "PP10",
+  "source_commit": "7d0ddefb81618b794beca1fec8478e3b9b9f6fe8",
+  "dirty_snapshot": "The retained source commits identify each scope. The local recovery supplied three exact historical fixtures excluded by Git.",
+  "interface_versions": {
+    "project_acceptance": "scicert-project-acceptance/0.2",
+    "joint_confirmation": "scicert-installed-joint-confirmation-replay/1",
+    "runtime_capacity": "scicert-runtime-two-step-capacity/0.1"
+  },
+  "source_digests": {
+    "benchmarks/measure_two_step_capacity.py": "sha256:0857d66b7a8074ae2f7217a65c4514068cbadfddc6a8da220203eaac0d9a26ab",
+    "scicert/evidence/profile_lifecycle_semantic.py": "sha256:4bb8dc22412669751cd3e1b5abf2f56fc7ff304fe294f05dcac93b981b6183e5",
+    "scicert/evidence/continuous_forward_worlds.py": "sha256:be16f91e3bdf5b4c4cc728462bd6e1ece9312652662fe1b62ab0eae535b3f83f",
+    "scicert/proofs/SciCert/Language/V1/CompilerIteration.lean": "sha256:1d2d15dac6a2a3c64d84ac17f1baa8a44c9641b0df37da4b69ee9a6ba4ef261b",
+    "tools/replay_e2e_installed.py": "sha256:57cbd657dac52f738c1d540ce6fc75b2914c78303857bd73162971a2dfdb34a0"
+  },
+  "input_request_digests": {
+    "examples/e2e_geoscience/report/sample_and_exposure_ledger.sqlite": "sha256:8f638c5385da42b815bec0738063acdf46ee7ee627198e015c2979b437860ae5",
+    "research/library-compatibility/objects/upstream-Basic.olean": "sha256:775729c59c1a34515759cbc7d9ec870d7deb8ea5fd2d5f580e4d250d0da90e74",
+    "research/library-compatibility/objects/ResidualReuse.olean": "sha256:0f2adbe569577a7e2a502cd40c6663749238bff4430a8d15e7eea62ce89000d8",
+    "joint_registration": "sha256:4463ba7b11b1112b034233b75f06615e73d0fbe12534dc87bc6e5c116c4216c2",
+    "pilot_contract": "sha256:c2c8f3280835f81d9f7bec80ac9e84b42301e6291663d53b5a36d28fcb06a902"
+  },
+  "environment": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.7",
+    "approved_lean_manifest": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+    "independent_host_established": false,
+    "focused_installed_wheel": {
+      "source_commit": "632ad61a6b60a0af7df2ad2172022854ef88a792",
+      "wheel_sha256": "sha256:c19f0524f91ec2c66e8f971df06e01d7433029b473e4e3448a215a73c3faeb74",
+      "sdist_sha256": "sha256:81e6a66aa031167e583ae3caca59dca4666319989304ac16e4a4fd2b1c16aa31"
+    }
+  },
+  "commands": [
+    "make plan",
+    "make specification",
+    "make inventory",
+    "python -m pytest -q -n 8 --dist loadfile",
+    "python -m pytest -q -n 6 --dist loadfile <56 failed or errored node IDs from the first host run>",
+    "python -m pytest -q tests/test_continuous_forward.py tests/test_continuous_forward_identification.py tests/test_continuous_identification_native.py tests/test_forward_case_proof_gate.py tests/test_forward_decision_promotion.py",
+    "python -m pytest -q tests/test_runtime_closure.py",
+    "python tools/replay_e2e_installed.py --source-commit b3910a16e7cdea59fe20d84701ea415af16954c7 --output BUILD_RUN --wheelhouse OFFLINE_WHEELHOUSE --lean LEAN --environment-root ROOT --environment-manifest MANIFEST --environment-digest APPROVED_DIGEST",
+    "scicert-project-acceptance <combined W55 engineering fixture>"
+  ],
+  "actual_results": {
+    "joint_confirmation": {
+      "source_commit": "a2b0d7681ac44b0fa99aecb7ebe0c586c0ef9951",
+      "campaigns_reproduced": 20,
+      "expected_report_sha256": "sha256:9910dda947ce0fa87726c9367ae1ead58d79d1cbe6f9f432fc60bc06ecf9003d",
+      "kernel_checked": true
+    },
+    "installed_study": {
+      "source_commit": "b3910a16e7cdea59fe20d84701ea415af16954c7",
+      "status": "REPLAY_VERIFIED",
+      "wheel_sha256": "sha256:dc849239404772538f321ef9c7748f1f97f2f05b83fd6a22d7454ed020dfc860",
+      "stages_completed": 16,
+      "native_graph_accepted": true,
+      "native_nodes": 4,
+      "native_scope": "bounded-IID nodes"
+    },
+    "w55": {
+      "source_commit": "b3910a16e7cdea59fe20d84701ea415af16954c7",
+      "decision": "INCOMPLETE",
+      "qualified_work_items": 0,
+      "replayed_cells": 36,
+      "independent_real_input_positives": 0,
+      "W55-A02": "ESTABLISHED",
+      "W55-PIL02": "NOT_ESTABLISHED"
+    },
+    "scl118": {
+      "source_commit": "b3910a16e7cdea59fe20d84701ea415af16954c7",
+      "reproduced_bytes": true,
+      "sampling_status": "WITHHELD_BY_INDEPENDENCE_SCREEN"
+    },
+    "w45_continuous_history": {
+      "integrated_as": "31cd90f6",
+      "tested_source_commit": "b878b03f",
+      "verification": "Host, approved Lean and installed replay"
+    },
+    "specification": {
+      "passed": false,
+      "checks": 293,
+      "failed": [
+        "adversarial-run-current-checker-and-registry",
+        "source-snapshot-matches-current-code-and-tests",
+        "lean-proof-sources-match-actual-audited-run",
+        "offline-wheel-replay-matches-current-build",
+        "wheels-built-from-clean-current-source-inventories",
+        "current-mathematical-example-has-strict-replay",
+        "complete-mixed-root-example-has-strict-replay",
+        "joint-example-has-strict-same-law-simultaneous-risk",
+        "logical-example-binds-closed-and-conditional-proofs",
+        "complete-scientific-graph-replays-with-transported-premises",
+        "full-source-roundtrip-matches-replayed-bundle",
+        "transported-scientific-source-roundtrips-exactly",
+        "restored-environment-replays-with-network-connections-denied",
+        "same-profile-platform-parity-is-bounded-and-current",
+        "linux-targeted-adversarial-run-has-current-source-snapshot",
+        "installed-cli-requires-and-binds-host-approval",
+        "decoder-reference-code-is-bound-to-the-current-checker",
+        "scientific-claims-current-source-and-approved-platform-binding",
+        "scientific-roots-current-source-and-approved-platform-binding",
+        "scientific-methods-current-source-and-approved-platform-binding",
+        "general-certificates-current-source-and-approved-platform-binding",
+        "interval-poisson-current-source-and-approved-environment-binding",
+        "fan2d-current-source-and-approved-environment-binding",
+        "flux-current-source-and-approved-environment-binding",
+        "energy-current-sources-approved-environments-and-upstream-pin",
+        "common-current-sources-and-approved-environments",
+        "common-replay-requires-source-and-hash-confirmation",
+        "native-statistics-source-and-environment-binding",
+        "native-frozen-input-gzip-difference-retained-without-waiver",
+        "symbolic-exact-current-source-and-report-binding",
+        "model-targets-bind-current-sources-and-report-bytes",
+        "model-mean-current-source-report-and-allowed-axiom-closure",
+        "model-mean-standalone-original-source-and-six-kernel-exports",
+        "model-mean-18-equality-fault-checks-do-not-pretend-to-prove-truth",
+        "cached-replay-checks-same-per-input-kernel-proof-and-all-inventories",
+        "public-build-cache-executes-actual-per-input-kernel-proof",
+        "w14-adversarial-run-binds-current-worker-driver-and-tests",
+        "n04-eighteen-worker-tests-pass-on-macos-and-official-linux-image",
+        "w33-report-binds-current-sources-inputs-and-replays",
+        "reproducible-checkpoint-paths-present-and-contained",
+        "profile-ledger-matches-current-report-capability"
+      ],
+      "checkpoint_problem_count": 8970
+    },
+    "inventory": {
+      "passed": false,
+      "errors_by_category": {
+        "missing_inventory": 1,
+        "unretained_inventory": 1,
+        "file_digest_mismatch": 139,
+        "invalid_regular_path": 14716,
+        "invalid_symlink": 17947
+      }
+    }
+  },
+  "test_counts": {
+    "plan_passed": 512,
+    "focused_host_passed": 436,
+    "focused_language_and_qubit_passed": 120,
+    "focused_w45_passed": 60,
+    "initial_host_suite": {
+      "candidate": "b878b03f",
+      "passed": 9845,
+      "skipped": 1988,
+      "failed": 24,
+      "errors": 32
+    },
+    "previous_failed_nodes_after_corrections": {
+      "passed": 44,
+      "skipped_native_only": 12,
+      "failed": 0,
+      "errors": 0
+    }
+  },
+  "axiom_audits": {
+    "worker_statement_input_declarations": {
+      "statements": 4,
+      "solver": 9,
+      "failures": 5
+    },
+    "worker_statement_artifact": "worker-statements.json",
+    "loop_control_artifact": "loop-control.json",
+    "joint_confirmation_artifact": "joint-confirmation.json"
+  },
+  "limits": {
+    "study_environment_scope": "same-host clean-room",
+    "formal_project_qualification": "NOT_QUALIFIED",
+    "full_suite_on_terminal_source_commit": "Focused retest of prior failures and affected files"
+  },
+  "unresolved_obligations": [
+    "Adopt an intended-use field claim and supply an independent real-input positive before qualifying the first pilot.",
+    "Replay on an independent host and close full scientific-native coverage.",
+    "Reconcile the historical checkpoint inventory and complete the current-candidate specification checks.",
+    "Finish the outstanding qualification predicates and obtain independent scientific and release decisions."
+  ],
+  "consumer_fixture": "recovered-historical-fixtures.tar.gz",
+  "retained_files": {
+    "installed-replay.json": "sha256:5ef704268aefbf4769d00f47f7274541d54f9430d0ff64c4be990a4986bb1e7e",
+    "joint-confirmation.json": "sha256:2f2188dc2ec29dbb4aeaca5ee08d0887d34f398f3f44e33d998b5d8d1c577e31",
+    "loop-control.json": "sha256:24fa4edc2758ee73fdde95ba1e101e264dc38ebd985874037a80d4407955e416",
+    "qubit-independence.json": "sha256:ec2e9a428c57b884431a7cf012f72d80edf7d97333c94ad45887ecb088899b4e",
+    "qubit-inputs.tar.gz": "sha256:d4cf225eb93a594d4f6aab8bc51bbce171d99789776442c0f1840f80371b21cd",
+    "recovered-historical-fixtures.tar.gz": "sha256:63f7f6d943bdcc183d94ed8ddbc176da8d10525ecb5134c97cc0b0f7c955b44f",
+    "w55-acceptance.json": "sha256:a3006cddc4aa9bbf337ad130a3ef0f58eaca4a8d76eaa1bd413ca32b23923402",
+    "w55-assurance.json": "sha256:417fe825e2e212c6628c86359586aab3e6992cd60c8d695e80bdd666841b7a77",
+    "worker-statements.json": "sha256:977a8deead9c1aadc6ed91a7260541f3a1e956bc3c014412e53202820adbba7d"
+  }
+}

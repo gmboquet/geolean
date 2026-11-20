@@ -1,0 +1,9 @@
+{
+  "format": "scicert-federated-campaign/0.1",
+  "identities": ["campaign", "protocol", "producer", "acquisition-law", "procedure", "source-build", "selection-family", "run", "recorder-head"],
+  "registration": "Every run is registered before its first outcome. Request ids are idempotent within exact immutable evidence; duplicate realized runs and selection-family replacement reject across clients.",
+  "outcomes": "Completed, failed, aborted and unknown-origin runs remain in recorder scope. Missing or malformed origin evidence yields UNKNOWN/INADMISSIBLE and cannot be removed or repaired by replacement to improve results. Strict production assessment requires a COMPLETED outcome backed by a full lowercase SHA-256 origin identity; failed, aborted and unknown outcomes cannot become eligible through separate attestations.",
+  "sampling": "The authenticated acquisition-law and procedure identities must equal those used by the mathematical certificate. Recorder-scope completeness never implies global hidden-study completeness without a separate authority.",
+  "risk": "Aborts, failures, crashes, retries and withdrawals do not refund allocated alpha. Concurrent family allocation uses the durable FamilyLedger.",
+  "qualification": "Local federation tests establish durable contract behavior only, not actual acquisition validity, global study completeness or production recorder qualification."
+}

@@ -1,0 +1,35 @@
+{
+  "format": "scicert-integrated-review-contract/0.3",
+  "technical_paths": {
+    "signed_review": "Reviewer identities, independence, roles and public keys are host-supplied. Review payloads cannot appoint their own authority. Every Ed25519-signed decision covers the exact candidate and findings digest.",
+    "literature_and_executable_proof": "Each technical role has one or more traceable primary papers, authoritative books, published/formal proofs or published datasets with content digests, plus Lean or Python proof/test source artifacts whose exact repository bytes match the recorded digests. Every validation binds the exact candidate and findings digest, and the caller must supply the current candidate independently; a self-declared candidate or plain JSON report cannot establish this route."
+  },
+  "coverage": ["mathematical", "numerical", "statistical", "domain"],
+  "reporting": "Only individually authenticated, approved, independent and candidate/findings-bound signed reviews contribute reviewers, roles or a validation method. Only candidate/findings-bound technical validations with valid executable artifact digests contribute roles or a validation method. Failed entries remain visible as blockers and cannot inflate coverage.",
+  "findings": "Correctness-critical findings must be resolved. Accepted noncritical limitations must be visible in public contracts and receipts.",
+  "prohibition": "A bibliography, self-generated Boolean, or unbound review report is not technical validation. Relevant source/build/profile or evidence changes invalidate the affected validation until re-established.",
+  "integrated_review_evidence": {
+    "evidence_format": "scicert-w54-integrated-review-evidence/0.1",
+    "artifact_format": "scicert-w54-integrated-review-artifact/0.1",
+    "result_format": "scicert-w54-integrated-review-validation/0.1",
+    "supported_scopes": ["W54-E2E01", "W54-PIL01", "W54-USE01"],
+    "host_selection": "The caller supplies the exact current candidate, source/runtime/checker artifact digests, producer identities and keys, reviewer authorities, required demonstration/branch/regime/composition/control coverage, frozen quantitative criteria, evaluation time and maximum review age. Evidence cannot select or relax these inputs.",
+    "reviewer_separation": "Each mathematical, numerical, statistical and domain role requires a distinct host-identified independent reviewer and key. Reviewer identities and keys must be disjoint from producer identities and keys. Ed25519 authenticates an existing decision over the complete evidence subject; it does not create reviewer approval or prove human or organizational independence.",
+    "artifact_graph": "Every native, statistical, empirical, reference, adverse-control, resource and consumer record is content-addressed and bound to one demonstration and the same candidate/source/runtime/checker artifacts. Every artifact family's dependency list must close over references known to its demonstration. Every required native branch/regime cell and composition edge is mandatory. Statistical and positive empirical artifacts must consume the complete native closure and a reference; adverse controls must be connected to the demonstration and observed to reject. Downstream consumers must depend on at least one useful-positive empirical artifact with the required origin, independently of the required negative control.",
+    "scientific_coverage": "E2E requires a controlled useful positive and an observed-real expected-negative control. PIL requires all nine canonical cases and USE requires two real demonstrations plus downstream consumer reproduction. PIL/USE useful positives must be observed-real. Synthetic-only, expected-negative-only and skipped-branch evidence cannot validate these scopes.",
+    "quantitative_outcomes": "Observed values and thresholds are canonical exact rationals. The host freezes metric, relation, threshold and unit; the validator recomputes every predicate and requires complete statistical/empirical regime outcomes and resource outcomes. Producer pass flags are not admitted.",
+    "findings_and_freshness": "Open findings, undisclosed accepted limitations, missing resolution bytes, expired/future reviews, changed evidence bytes and current candidate/source/runtime/checker mismatches are blockers. Failed or ambiguous artifact outcomes must name recorded findings.",
+    "bounds": {
+      "artifacts": 256,
+      "bytes_per_artifact": 1048576,
+      "total_artifact_bytes": 4194304,
+      "demonstrations": 16,
+      "references_per_demonstration": 128,
+      "findings": 128,
+      "reviews": 16,
+      "outcomes_per_artifact": 64
+    },
+    "limits": "This bounded consumer validates retained evidence structure, identities, graph coverage and quantitative predicates. It does not execute native or producer code, authenticate raw observations as real, assess scientific adequacy beyond host-selected coverage, establish physical/project/production qualification, or mutate canonical acceptance statuses."
+  },
+  "production_authorization": "Separate and never established by technical validation or integrated review-evidence validation."
+}
