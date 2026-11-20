@@ -13,7 +13,7 @@ open GeoLean.UQ.CalibratedPosteriorMixture (probability subtractEndpoints)
 def ageBand {α : Type*} (population inner outer : Finset α) : Band :=
   ((inner.card : ℚ) / population.card, (outer.card : ℚ) / population.card)
 
-def ageMass {α : Type*} (population accepted : Finset α) : ℝ :=
+noncomputable def ageMass {α : Type*} (population accepted : Finset α) : ℝ :=
   (accepted.card : ℝ) / population.card
 
 private def consAge : (ℕ × List ℕ) ↪ List ℕ where
@@ -66,7 +66,7 @@ theorem ageRectangle_nonempty (axes : List (Finset ℕ))
   simp [ageRectangle, Finset.card_product]
 
 /-- Exact mass of the joint event under the uniform law on the whole rectangle. -/
-def uniformRectangleMass (axes : List (Finset ℕ × Finset ℕ)) : ℝ :=
+noncomputable def uniformRectangleMass (axes : List (Finset ℕ × Finset ℕ)) : ℝ :=
   ageMass (ageRectangle (axes.map Prod.fst)) (ageRectangle (axes.map Prod.snd))
 
 theorem uniformRectangleMass_eq_product (axes : List (Finset ℕ × Finset ℕ)) :
@@ -103,7 +103,7 @@ theorem ageMass_enclosed {α : Type*} {population inner accepted outer : Finset 
   have upper : (accepted.card : ℝ) ≤ outer.card := by
     exact_mod_cast Finset.card_le_card possible
   constructor
-  · exact ageMass_nonneg population accepted
+  · exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
   · simpa [ageBand,ageMass] using div_le_div_of_nonneg_right lower (Nat.cast_nonneg population.card)
   · simpa [ageBand,ageMass] using div_le_div_of_nonneg_right upper (Nat.cast_nonneg population.card)
 

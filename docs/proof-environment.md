@@ -62,3 +62,18 @@ digests using the reported canonical preimages.
 `tools/bootstrap_dependencies.py` can populate a new dependency project from the checksum-pinned source archives in [the dependency lock](../provenance/lean-archive-sources.json). Its `--help` lists offline archive seeds and optional precompiled caches.
 
 A replay establishes the formal proposition checked by Lean with the stated hypotheses and imported foundations. An empirical application still requires evidence for its premises.
+
+## Controlled-study observations
+
+The retained observation replay reads the archived protocol, temporal
+context and original chronology and fossil CSVs. Add `--fitted` to check
+that the eight fit and calibration entries in the retained publication
+enclose the original count products. Lean checks that every fitted key is
+present exactly once and that no confirmation term contributes to a fitted
+key. Use a host-pinned bundle that contains the compiled imports for
+`GeoLean.Statistics.E2EFossilPosterior`.
+
+```sh
+python3 tools/replay_e2e_observations.py --fitted --bundle "$BUNDLE" \
+  --expected "$APPROVED_SHA256" --destination /path/to/new/fitted-replay
+```

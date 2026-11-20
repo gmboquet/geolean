@@ -150,3 +150,13 @@ formal consumers and preserve original theorem statements and provenance.
   registered numerical and trajectory results remains open.
   [macOS replay](../release/formal-handoffs/GL-E2E-CHRONOLOGY/macos-retained-observations.json)
   · [Offline Linux replay](../release/formal-handoffs/GL-E2E-CHRONOLOGY/linux-retained-observations.json)
+- `GL-E2E-INVERSE-UQ` has a proof binding the fitted count products to
+  the original observation replay. The development kernel replay verifies
+  eight fit and calibration count factors across the two registered histories,
+  positive count products for both histories, and exclusion of all
+  confirmation count factors. The clipped calibration integrals and
+  weighted mixture bounds build under the pinned Lean toolchain. The
+  registered trajectory, continuous readout and final inverse result still
+  need to be bound to the same source and replayed together.
+  [Source-bound fitted count theorem](../lean/GeoLean/Statistics/E2EFossilPosterior.lean)
+  · [Replay command](proof-environment.md#controlled-study-observations)

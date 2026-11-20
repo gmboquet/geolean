@@ -45,13 +45,16 @@ def evidence (rows : List (WorldId × Masses)) : Band :=
 
 def scenario (groups withheld : List String) (order : Bool)
     (integrals : List (WorldId × Integrated)) (prior : Prior) : Option ScenarioReport := do
-  let rows ← integrals.mapM fun (key,r) => do return (key,r.masses.scale (← prior.lookup key))
-  let total := rows.foldl (fun partial (_,w) => partial.add w) (empty withheld)
+  let rows ← integrals.mapM fun row => do
+    let weight ← prior.lookup row.1
+    pure (row.1, row.2.masses.scale weight)
+  let total := rows.foldl (fun acc row => acc.add row.2) (empty withheld)
   let z := total.evidence
   if z.1 = 0 then return ⟨z,none⟩ else
     guard (0 < z.1 ∧ z.1 ≤ z.2)
     let targetMean ← mean z total.moment
-    let w := rows.map fun (key,r) => (key, probability r.evidence (subtractEndpoints z r.evidence))
+    let w := rows.map fun row =>
+      (row.1, probability row.2.evidence (subtractEndpoints z row.2.evidence))
     let a := groups.map fun name =>
       let part := evidence (rows.filter (fun row => row.1.1 == name))
       (name, probability part (subtractEndpoints z part))

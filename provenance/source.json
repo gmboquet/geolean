@@ -1554,13 +1554,14 @@
     "lean/GeoLean/Statistics/E2EFossilCounts.lean": {
       "source": "scicert/proofs/SciCert/Statistics/E2EFossilCounts.lean",
       "upstream_sha256": "232ff2764be218cfb3d38b47a2bdd49dd554f98f0c791766d5914cc25e9d7ef8",
-      "standalone_sha256": "2f458c4fd08e77a2d376a8f435018e55d24e7e2c86a98b4605ee08d0fbe00ad5",
-      "adaptation": "Reuse the wire decimal fold for exact count and censoring fields, preserving digit-only CSV semantics including leading zeroes."
+      "standalone_sha256": "4d7058460d0b1df0e8b30bb77a1c282c40345274e8c750c9522aa7f31879224f",
+      "adaptation": "Reuse the wire decimal fold for exact count and censoring fields, preserving digit-only CSV semantics including leading zeroes. Prove that filtering preserves the original latent sum for any complete observation key."
     },
     "lean/GeoLean/Statistics/E2EFossilPosterior.lean": {
       "source": "scicert/proofs/SciCert/Statistics/E2EFossilPosterior.lean",
       "upstream_sha256": "c7b2f02b93f53aa38294a1b36b39ec235fc261b99b88c86564bfc0ba25e7860f",
-      "standalone_sha256": "f290ceb7eadf9f32f2fea557995a7c4bcc4e483c53f4af629a9ff002daa31837"
+      "standalone_sha256": "c2031482ee87e370a385d01a22b8d8c585c700bc29744051cdc6edd48af41011",
+      "adaptation": "Bind the fitted count product to the original observation proof and audited conditional count bands, with explicit fitted-key completeness and absence of confirmation contributions."
     },
     "lean/GeoLean/Statistics/E2EObservationReplay.lean": {
       "source": "GeoLean original",
@@ -1590,7 +1591,8 @@
     "lean/GeoLean/Statistics/FiniteFittedLikelihood.lean": {
       "source": "scicert/proofs/SciCert/Statistics/FiniteFittedLikelihood.lean",
       "upstream_sha256": "db3c82a9714f78762a3adc984e64ce1466536f111e902d137881e6f9a662c87c",
-      "standalone_sha256": "a4bf26d64b172c9ec861496b808effc33b40135aac0cc32b19819f15d77399cb"
+      "standalone_sha256": "4572b1e763e1a195f85e6082ff60870379a375fd468e568b196a761b9d4ecc0e",
+      "adaptation": "Declare real-valued uniform masses noncomputable and prove the lower endpoint is nonnegative in rational arithmetic."
     },
     "lean/GeoLean/Statistics/FiniteSamplingConfidence.lean": {
       "source": "scicert/proofs/SciCert/Statistics/FiniteSamplingConfidence.lean",
@@ -1862,12 +1864,14 @@
     "lean/GeoLean/UQ/CalibratedPolygonPosterior.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPolygonPosterior.lean",
       "upstream_sha256": "c34b47d343333e6ad649c1d089da2efa3da75df8cc347bfdca4ddf054010b7a2",
-      "standalone_sha256": "0f9ae7b7577f22f12074e3ba72884eec7017baf58b0ae90fe88e7390eafd26ee"
+      "standalone_sha256": "ea02b40e811bdfc990fc95a5718d9c66595a5a5ebd1e1e2b73c638034e7a2b6b",
+      "adaptation": "Compile the almost-everywhere calibration partition, integrability and exact guard proofs with the pinned Lean toolchain."
     },
     "lean/GeoLean/UQ/CalibratedPosteriorBounds.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPosteriorBounds.lean",
       "upstream_sha256": "a660b6efd80af1f0370eb5af4dad2b12e0b1354d36351b2d18553e93e8732147",
-      "standalone_sha256": "0e67217cd036af05879d9db4b8b14cbd4ea061b96f74b315d40df413b430d737"
+      "standalone_sha256": "7f2a00fc38b84f7e4eb1b7db7013882443751cfda3d96f3dac57b2236ece9679",
+      "adaptation": "Align the accumulation proofs with the executable prior lookup and scenario fields under the pinned Lean toolchain."
     },
     "lean/GeoLean/UQ/CalibratedPosteriorMeasure.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPosteriorMeasure.lean",
@@ -1877,7 +1881,8 @@
     "lean/GeoLean/UQ/CalibratedPosteriorMixture.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPosteriorMixture.lean",
       "upstream_sha256": "9de185b0fd39021e960f8fa7b4e2f289aa2ae5aaa3611f261f346b2e864d4971",
-      "standalone_sha256": "95999e8d13fbaa105c0f9a9e68fdfb201e67ae9f6eec450c8663d7097b0ae288"
+      "standalone_sha256": "db375671310fb57192c381ea2f522517b83e614b3730005504ddb4465ea92a6f",
+      "adaptation": "Use explicit tuple projections in the executable scenario and avoid a reserved Lean identifier."
     },
     "lean/GeoLean/UQ/CalibratedPosteriorSensors.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPosteriorSensors.lean",

@@ -1,12 +1,15 @@
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 import GeoLean.Statistics.E2EAffineLikelihood
+import GeoLean.Statistics.E2EObservationReplay
 import GeoLean.UQ.CalibratedPosteriorBounds
 
 namespace GeoLean.Statistics.E2EFossilPosterior
 
 open GeoLean.Statistics.E2EFossilCounts
-  (Term observationLikelihood zeroClassification zeroClassification_filter zeroClassification_sound)
+  (Term observationLikelihood observationLikelihood_filter reconstructValues zeroClassification
+    zeroClassification_filter zeroClassification_sound)
 open GeoLean.Statistics.E2EAffineLikelihood (Line Mode)
+open GeoLean.Statistics.E2EObservationReplay (CountBand Publication)
 open GeoLean.UQ.AffinePolygonMoments (Band)
 open GeoLean.UQ.CalibratedPosteriorBounds
 open GeoLean.UQ.CalibratedPosteriorMixture (probability)
@@ -139,6 +142,64 @@ theorem historyLikelihood_eq_original (rows : List Term) (observations : List Ob
   simpa only [historyLikelihood, originalCountProduct, List.filter_map, List.map_map,
     Function.comp_def, Observation.key, Observation.likelihood] using factors.prod_eq
 
+private def fittedBands (publication : Publication) (terms : List Term) : List CountBand :=
+  publication.countBands.filter fun band => (fittedKeys terms).contains band.key
+
+private def fromCountBand (band : CountBand) : Observation :=
+  ⟨band.observation, band.history, (band.lower, band.upper)⟩
+
+def fittedHistoryBand (publication : Publication) (terms : List Term) (history : String) : Band :=
+  historyBand ((fittedBands publication terms).map fromCountBand) history
+
+/-- Require exactly the fitted keys and prevent a confirmation term from
+contributing to any of those keys through the all-partition count table. -/
+structure FitChecks (publication : Publication) (terms : List Term) : Prop where
+  complete : List.Perm ((fittedBands publication terms).map CountBand.key) (fittedKeys terms)
+  partition : ∀ i : Fin terms.length,
+    let t := terms.get i
+    (t.observation.name, t.history) ∈ fittedKeys terms →
+      t.observation.partition = "fit" ∨ t.observation.partition = "calibration"
+
+/-- The published conditional count intervals bound the original fitted product,
+using the same recorded chronology, original specimen rows and latent count terms. -/
+theorem original_fitted_counts {pins protocolBytes contextBytes protocol context chronology fossils
+    roster observations terms publication}
+    (protocolSource : GeoLean.Wire.Grammar.ByteDocument protocolBytes protocol)
+    (contextSource : GeoLean.Wire.Grammar.ByteDocument contextBytes context)
+    (checked : E2EObservationReplay.Checks pins protocol context chronology fossils roster observations terms publication)
+    (fit : FitChecks publication terms) :
+    E2EObservationReplay.FromOriginal pins protocolBytes contextBytes chronology fossils publication ∧
+      GeoLean.Wire.Grammar.ByteDocument protocolBytes protocol ∧ reconstructValues protocol fossils = some terms ∧
+      ∀ history, MassBound (fittedHistoryBand publication terms history) (originalCountProduct terms history) := by
+  refine ⟨E2EObservationReplay.original_observations protocolSource contextSource checked,
+    protocolSource, checked.countTerms, ?_⟩
+  intro history
+  have complete : List.Perm (((fittedBands publication terms).map fromCountBand).map Observation.key)
+      (fittedKeys terms) := by
+    simpa only [List.map_map, Function.comp_def, fromCountBand, Observation.key, CountBand.key] using fit.complete
+  rw [← historyLikelihood_eq_original terms _ history complete]
+  apply product_sound
+  intro observation present
+  have selected := (List.mem_filter.mp present).1
+  obtain ⟨band, used, rfl⟩ := List.mem_map.mp selected
+  obtain ⟨original, kept⟩ := List.mem_filter.mp used
+  have fitKey : band.key ∈ fittedKeys terms := List.contains_iff_mem.mp kept
+  have same : (fromCountBand band).likelihood terms = observationLikelihood terms band.key := by
+    apply observationLikelihood_filter
+    intro t member key
+    obtain ⟨i, rfl⟩ := List.mem_iff_get.mp member
+    have memberFit : ((terms.get i).observation.name, (terms.get i).history) ∈ fittedKeys terms :=
+      key.symm ▸ fitKey
+    simpa [fitted] using fit.partition i memberFit
+  obtain ⟨i, rfl⟩ := List.mem_iff_get.mp original
+  have valid : ∀ t ∈ terms, t.Valid := by
+    intro t member
+    obtain ⟨j, rfl⟩ := List.mem_iff_get.mp member
+    exact checked.validTerms j
+  rw [same]
+  obtain ⟨lower, upper⟩ := CountBand.sound valid (checked.covers i)
+  exact ⟨(checked.covers i).1, lower, upper⟩
+
 /-- The likelihood used in the continuous integral uses exactly the original
 count factors assigned to fitting and calibration. -/
 theorem reconstructed_history_identity (original : Option (List Term)) (rows : List Term)
@@ -171,6 +232,7 @@ theorem reconstructed_history_sound (original : Option (List Term)) (rows : List
 #print axioms historyLikelihood_eq_original
 #print axioms reconstructed_history_identity
 #print axioms reconstructed_history_sound
+#print axioms original_fitted_counts
 
 def baseMass (line : Line) (modes : List Mode) : ℚ :=
   (modes.map fun m => m.mass line).sum
