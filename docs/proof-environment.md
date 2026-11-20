@@ -169,3 +169,21 @@ interval. The control checks reject a substituted readout digest and
 the historical protocol's missing alignment attachment. The attached
 candidate protocol, per-cell trajectories and published shared-age
 posterior belong to the candidate-bound replay.
+
+For the fit section of the inverse publication, use
+`SharedAgeFitPublication.readOriginalGroups` to rebuild the age roster
+from the declared sources. Pass the registered FEM bounds, the coarse
+age sets, every cell trajectory, and the inner age choices for each
+registered history to `SharedAgeFitPublication.replay`. The proof root
+`original_registered_fit_publication` binds these checks to the original
+documents and the upstream FEM and base trajectory proof. It establishes
+coverage at the same FEM quantity and a compatible trajectory for each
+reported witness.
+
+The two-history development control uses an exactly zero continuum
+functional. It proves one history fits and the other is excluded.
+
+```sh
+"$LAKE" build +GeoLean.Dynamics.SharedAgeFitPublication
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/RegisteredSharedAge.lean
+```
