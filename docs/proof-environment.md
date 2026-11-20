@@ -88,3 +88,20 @@ be used as the fitted roster.
 ```sh
 python3 tools/replay_e2e_affine_modes.py --destination /path/to/new/affine-replay
 ```
+
+## Retained forced trajectory
+
+Replay the exact archived 32-stage history in the pinned development Lake
+project. Lean checks the original byte document, the staged recurrence and
+all four published readout rows. The theorem retains the conditional
+trajectory enclosure and refuses the `1/10` usefulness claim. The replay
+places its largest radius in `(1/10, 6]` under the archived forcing law.
+
+```sh
+python3 tools/replay_e2e_retained_history.py --destination /path/to/new/history-replay
+```
+
+The driver applies a 180-second timeout and a 24,576 MiB Lean allocation
+limit per compilation. Both limits are configurable for the development
+replay. The [archived input record](../tests/fixtures/e2e_trajectory/README.md)
+identifies the source and scope of the declared forcing law.

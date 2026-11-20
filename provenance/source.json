@@ -99,14 +99,14 @@
     "lean/GeoLean/Dynamics/ForcedMultirateContinuous.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ForcedMultirateContinuous.lean",
       "upstream_sha256": "4d9beb265575cf54f145fc09cbbe3bad45d0f7ac52fd475ee6b512c9fb8b0033",
-      "standalone_sha256": "cef367b357237b088d08d16c2874682fefc36bd98ce52bd36e7d0458ab4d7574",
-      "adaptation": "Elaborate the linear derivative, rational endpoint and trace lookup lemmas under the standalone Lean lock."
+      "standalone_sha256": "85f7bfeed7b59d1549c19c92954cccd4f9b5a328ca006e7edb7393f853a53c94",
+      "adaptation": "Elaborate the linear derivative, rational endpoint and trace lookup lemmas under the standalone Lean lock. Certify coverage and continuity over all actual microsegments, factor the affine readout deviation, and prove enclosure soundness before the usefulness decision."
     },
     "lean/GeoLean/Dynamics/ForcedMultirateHistory.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ForcedMultirateHistory.lean",
       "upstream_sha256": "38fd25a16caed174325950b15af5a112e44d5dc1d1348f0ac0d45198d68b4cd3",
-      "standalone_sha256": "ca251e63081f1a7159428a816be5f34bb0ac6835fa6fd365218fd0fe9026f848",
-      "adaptation": "Decode uniform and unequal schedules with explicit option-producing branches under the pinned compiler."
+      "standalone_sha256": "2b78a53d293570d7f8600bd7bdb51278bb6b101261e26e9fda6cc94f010e9854",
+      "adaptation": "Decode uniform and unequal schedules with explicit option-producing branches under the pinned compiler. Retain a source-matched enclosure on an out-of-tolerance trajectory and preserve the strict replay through its usefulness filter."
     },
     "lean/GeoLean/Dynamics/ForcedMultirateSource.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ForcedMultirateSource.lean",
@@ -1572,6 +1572,11 @@
       "source": "GeoLean original",
       "standalone_sha256": "f98b18230004b34f90d95910b871f786ac6174b9916be96c407b9f37e53b9c50",
       "adaptation": "Bind strict protocol and temporal context documents, measured original CSVs, shared dates and censored conditional likelihoods."
+    },
+    "lean/GeoLean/Statistics/E2ETrajectoryReadout.lean": {
+      "source": "GeoLean original",
+      "adaptation": "Restrict each readout error calculation to the actual mode intersections and connect the resulting continuous integral bounds to the registered continuum FEM output.",
+      "standalone_sha256": "b8299669af10f3f52b610670ee2a53f2d52b9ac007b3552f23a741188782dc3d"
     },
     "lean/GeoLean/Statistics/FEMMean.lean": {
       "source": "scicert/proofs/SciCert/Statistics/FEMMean.lean",
