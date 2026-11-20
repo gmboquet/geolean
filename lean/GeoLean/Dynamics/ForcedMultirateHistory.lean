@@ -566,12 +566,13 @@ def decodeOriginalHistory (bits resultBits : Nat) (original : Value) : Option Or
   let count ← read? source "macro_steps" (natural? 64)
   guard (0 < count ∧ initialTime < finalTime)
   let duration := finalTime-initialTime
-  let (steps,ratios) ← if uniform.isSome then do
-      let ratio ← read? source "micro_steps" (natural? 64)
-      return (List.replicate count (duration/(count : ℚ)), List.replicate count ratio)
+  let (steps, ratios) ← if uniform.isSome then
+      (read? source "micro_steps" (natural? 64)).map fun ratio =>
+        (List.replicate count (duration / (count : ℚ)), List.replicate count ratio)
     else do
-      return (← read? source "stage_durations" (array? (rational? bits)),
-        ← read? source "micro_step_ratios" (array? (natural? 64)))
+      let steps ← read? source "stage_durations" (array? (rational? bits))
+      let ratios ← read? source "micro_step_ratios" (array? (natural? 64))
+      pure (steps, ratios)
   let times ← read? source "observation_times" (array? (rational? bits))
   guard ((times.zip times.tail).all fun (a,b) => decide (a < b))
   let maps ← read? source "observation" (maps? bits)

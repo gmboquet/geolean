@@ -1,4 +1,5 @@
 import GeoLean.Wire.CanonicalCompleteness
+import GeoLean.Wire.DocumentAssembly
 import GeoLean.Wire.Graph.GeneratedView
 import GeoLean.Wire.Graph.PresentationEncoding
 import GeoLean.Wire.IEEE
@@ -31,7 +32,9 @@ import GeoLean.General.SolverSource
 import GeoLean.General.AuthorityEffects
 import GeoLean.FEM.WeakSolution
 import GeoLean.FEM.Reliability
+import GeoLean.FEM.MixedSquareReplay
 import GeoLean.Dynamics.ValidatedEvolution
+import GeoLean.Dynamics.FEMForcingTransfer
 import GeoLean.Statistics.ProcedureCoverage
 import GeoLean.UQ.Transport
 import GeoLean.UQ.CoupledFlowCalculus

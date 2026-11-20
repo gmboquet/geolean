@@ -36,7 +36,8 @@ theorem continuous_memLp {E : Type*} [NormedAddCommGroup E] {f : Point → E}
   have bounded : ∀ᵐ x ∂measure, ‖f x‖ ≤ bound := by
     filter_upwards [ae_restrict_mem squareMeasurable] with x inside
     exact majorant (f x) ⟨x,inside,rfl⟩
-  exact (memLp_top_of_bound continuous.aestronglyMeasurable.restrict bound bounded).mono_exponent le_top
+  exact (memLp_top_of_bound (μ := measure)
+    continuous.aestronglyMeasurable.restrict bound bounded).mono_exponent le_top
 
 def smoothGradient (f : Point → ℝ) (x : Point) : Vector :=
   CartesianBridge.toVector 1 (cartesianGradient f x)
@@ -167,8 +168,12 @@ private theorem slice_derivative {f : Point → ℝ} (smooth : ContDiff ℝ 1 f)
   have direction : CartesianBridge.chart 1 (1,0) = Pi.single (0 : Fin 2) (1 : ℝ) := by
     apply (CartesianBridge.chart 1).symm.injective
     rw [(CartesianBridge.chart 1).symm_apply_apply, CartesianBridge.inverse_direction] <;> rfl
-  simpa only [cartesianGradient,coordinateDerivative,direction] using
+  have derivative :=
     (smooth.differentiable (by simp) (CartesianBridge.chart 1 (t,e))).hasFDerivAt.comp_hasDerivAt t path
+  change HasDerivAt (fun s => f (CartesianBridge.chart 1 (s,e)))
+    (fderiv ℝ f (CartesianBridge.chart 1 (t,e)) (CartesianBridge.chart 1 (1,0))) t at derivative
+  rw [direction] at derivative
+  exact derivative
 
 theorem squared_poincare {f : Point → ℝ} (smooth : ContDiff ℝ 1 f)
     (trace : ZeroDirichletTrace f) :
@@ -205,9 +210,9 @@ theorem squared_poincare {f : Point → ℝ} (smooth : ContDiff ℝ 1 f)
     restricted_chart.integral_comp embedding (fun x => (dx x)^2)] at bound
   have summed : Continuous (fun x : Point => ∑ i : Fin 2, (cartesianGradient f x i)^2) :=
     continuous_finset_sum _ fun i _ => ((continuous_apply i).comp (cartesianGradient_continuous smooth)).pow 2
-  have partial : (∫ x, (f x)^2 ∂measure) ≤ ∫ x, (dx x)^2 ∂measure := by
+  have firstCoordinateBound : (∫ x, (f x)^2 ∂measure) ≤ ∫ x, (dx x)^2 ∂measure := by
     simpa only [sub_zero, one_pow, one_mul] using bound
-  apply partial.trans
+  apply firstCoordinateBound.trans
   apply integral_mono dxint (summed.continuousOn.integrableOn_compact compact_square)
   intro x
   exact Finset.single_le_sum (fun i _ => sq_nonneg (cartesianGradient f x i)) (Finset.mem_univ 0)
@@ -302,7 +307,7 @@ private theorem raw_equilibrium (packet : Packet) (checked : E2ETwoCellBalance.C
       =ᵐ[measure] (fun x => fderiv ℝ f x (q x)-b x*f x) := by
     filter_upwards [flux_ae packet,loadAgrees,derivativeAgrees,valueAgrees] with x qx bx gx vx
     rw [qx,bx,gx,vx,derivative_pairing]
-    simp [RCLike.inner_apply,mul_comm]
+    simp [q,RCLike.inner_apply,mul_comm]
   have zero := (integral_congr_ae agrees).trans balance
   rw [integral_sub (L2.integrable_inner (flux packet) g) (L2.integrable_inner (source packet) v)] at zero
   change ⟪flux packet,g⟫_ℝ-⟪source packet,v⟫_ℝ = 0 at zero

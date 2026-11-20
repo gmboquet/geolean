@@ -18,7 +18,7 @@ private theorem piecewise_memLp (weights : Fin 2 → Fin 2 → ℚ) :
     MemLp (fun x => CartesianBridge.toVector 1 (E2ETwoCellBalance.mesh.constantGradient weights x))
       2 measure :=
   ((E2ETwoCellBalance.mesh.constantGradient_memLp weights).mono_measure
-    (show measure ≤ volume from Measure.restrict_le_self)).continuousLinearMap_comp
+    (show MixedSquareProblem.measure ≤ volume from Measure.restrict_le_self)).continuousLinearMap_comp
       (CartesianBridge.toVector 1).toContinuousLinearMap
 
 def piecewise (weights : Fin 2 → Fin 2 → ℚ) : Gradients :=
@@ -55,7 +55,7 @@ theorem piecewise_pairing (first second : Fin 2 → Fin 2 → ℚ) :
       rw [Measure.restrict_apply_univ]
       exact (E2ETwoCellBalance.mesh.cell i).domain_compact.measure_lt_top⟩
     exact (integrable_const (localMoment i)).congr (onCell i).symm
-  rw [represented,measure,← E2ETwoCellBalance.domain_eq_square,
+  rw [represented,MixedSquareProblem.measure,← E2ETwoCellBalance.domain_eq_square,
     E2ETwoCellBalance.mesh.integral_sum _ integrable]
   simp only [pairMoment,Rat.cast_sum,Rat.cast_div,Rat.cast_mul,Rat.cast_ofNat]
   apply Finset.sum_congr rfl
