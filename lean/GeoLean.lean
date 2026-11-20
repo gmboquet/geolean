@@ -34,7 +34,7 @@ import GeoLean.FEM.WeakSolution
 import GeoLean.FEM.Reliability
 import GeoLean.FEM.MixedSquareReplay
 import GeoLean.Dynamics.ValidatedEvolution
-import GeoLean.Dynamics.FEMForcingTransfer
+import GeoLean.Dynamics.RegisteredFEMReplay
 import GeoLean.Statistics.ProcedureCoverage
 import GeoLean.UQ.Transport
 import GeoLean.UQ.CoupledFlowCalculus
