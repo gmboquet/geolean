@@ -6,3 +6,6 @@ import GeoLeanExamples.Wire.Graph.GenerationTests
 import GeoLeanExamples.Wire.Scientific.TermFixtures
 import GeoLeanExamples.Wire.Scientific.ObjectFixtures
 import GeoLeanExamples.Wire.Scientific.GuardFixtures
+import GeoLeanExamples.Wire.Scientific.PredicateFixtures
+import GeoLeanExamples.Wire.Scientific.ClaimFixtures
+import GeoLeanExamples.Wire.Scientific.RootFixtures
