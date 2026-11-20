@@ -134,7 +134,9 @@ theorem covered_segment (a b : Band) (rest : List Band) (x : ℝ)
     · exact ⟨between a b, by simp, left, here⟩
     · have further : x ≤ ((lastKnot c tail).1 : ℝ) := right
       obtain ⟨s,member,position⟩ := ih b c (le_of_not_ge here) further
-      exact ⟨s, by simp [member], position⟩
+      refine ⟨s, ?_, position⟩
+      rw [segments_cons]
+      exact List.mem_cons_of_mem _ member
 
 /-- Distinct original segments have disjoint open input intervals. -/
 theorem interior_unique {a : Band} {rest : List Band} {s t : Segment} {x : ℝ}
@@ -167,7 +169,8 @@ theorem value_on_segment {a : Band} {rest : List Band} {s : Segment} {x : ℝ}
   | cons b tail ih =>
     rw [segments_cons,List.mem_cons] at member
     rcases member with rfl | member
-    · simp only [curveValue, if_pos position.2]
+    · have endpoint : x ≤ (b.1 : ℝ) := position.2
+      rw [curveValue, if_pos endpoint]
     · have later := ih (valid_tail valid) member
       by_cases before : x ≤ (b.1 : ℝ)
       · have atLeast : (b.1 : ℝ) ≤ (s.x0 : ℝ) := by exact_mod_cast starts_before (valid_tail valid) member

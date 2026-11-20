@@ -48,7 +48,7 @@ private theorem head_valid {s : Segment} {rest : List Segment} (ok : chainFrom s
     s.x0 < s.x1 := by
   cases rest with
   | nil => exact of_decide_eq_true ok
-  | cons t ts => exact (of_decide_eq_true (Bool.and_eq_true.mp ok).1).1
+  | cons t ts => exact (of_decide_eq_true (Bool.and_eq_true_iff.mp ok).1).1
 
 private theorem chain_bounds (a : Segment) (tail : List Segment) (ok : chainFrom a tail = true)
     (s : Segment) (used : s ∈ a :: tail) : a.x0 ≤ s.x0 ∧ s.x1 ≤ lastX a tail := by
@@ -57,7 +57,7 @@ private theorem chain_bounds (a : Segment) (tail : List Segment) (ok : chainFrom
     obtain rfl := List.mem_singleton.mp used
     exact ⟨le_rfl,le_rfl⟩
   | cons b rest ih =>
-    obtain ⟨step,later⟩ := Bool.and_eq_true.mp ok
+    obtain ⟨step,later⟩ := Bool.and_eq_true_iff.mp ok
     obtain ⟨strict,knot,_⟩ := of_decide_eq_true step
     rcases List.mem_cons.mp used with rfl | used
     · have endBound := ih b later b (by simp)
@@ -71,7 +71,7 @@ private theorem cover_from (a : Segment) (rest : List Segment) (ok : chainFrom a
   induction rest generalizing a with
   | nil => exact ⟨a,by simp,hx⟩
   | cons b tail ih =>
-    obtain ⟨step,later⟩ := Bool.and_eq_true.mp ok
+    obtain ⟨step,later⟩ := Bool.and_eq_true_iff.mp ok
     obtain ⟨_,knot,_⟩ := of_decide_eq_true step
     by_cases ends : x ≤ (a.x1 : ℝ)
     · exact ⟨a,by simp,hx.1,ends⟩
@@ -87,7 +87,7 @@ private theorem point_unique (a : Segment) (tail : List Segment) (ok : chainFrom
     obtain rfl := List.mem_singleton.mp ht
     rfl
   | cons b rest ih =>
-    obtain ⟨step,later⟩ := Bool.and_eq_true.mp ok
+    obtain ⟨step,later⟩ := Bool.and_eq_true_iff.mp ok
     obtain ⟨strict,knot,reading⟩ := of_decide_eq_true step
     have cross (q : Segment) (member : q ∈ b :: rest)
         (ax : inside (a.x0,a.x1) x) (qx : inside (q.x0,q.x1) x) : a.value x = q.value x := by
@@ -101,11 +101,15 @@ private theorem point_unique (a : Segment) (tail : List Segment) (ok : chainFrom
       have eq := ih b later b q (by simp) member bx qx
       rw [knot, ← atKnot] at adjacent
       exact adjacent.trans eq
-    rcases List.mem_cons.mp hs with rfl | hs <;> rcases List.mem_cons.mp ht with rfl | ht
-    · rfl
-    · exact cross _ ht sx tx
-    · exact (cross _ hs tx sx).symm
-    · exact ih b later s t hs ht sx tx
+    rcases List.mem_cons.mp hs with hsHead | hsRest
+    · rcases List.mem_cons.mp ht with htHead | htRest
+      · rw [hsHead, htHead]
+      · rw [hsHead] at sx ⊢
+        exact cross t htRest sx tx
+    · rcases List.mem_cons.mp ht with htHead | htRest
+      · rw [htHead] at tx ⊢
+        exact (cross s hsRest tx sx).symm
+      · exact ih b later s t hsRest htRest sx tx
 
 private theorem graph_unique {ss : List Segment} (ordered : chain ss = true) {x y z : ℝ}
     (one : graph ss x y) (two : graph ss x z) : y = z := by
@@ -133,7 +137,7 @@ private theorem global_stages {first second : List Segment} {f : Segment}
     (ok : witnessed first second f = true) (x : ℝ) (fx : inside (f.x0,f.x1) x) :
     ∃ z, graph first x z ∧ graph second z (f.value x) := by
   obtain ⟨a,ha,both⟩ := List.any_eq_true.mp ok
-  obtain ⟨contained,secondUsed⟩ := Bool.and_eq_true.mp both
+  obtain ⟨contained,secondUsed⟩ := Bool.and_eq_true_iff.mp both
   obtain ⟨starts,ends⟩ := of_decide_eq_true contained
   obtain ⟨b,hb,composition⟩ := List.any_eq_true.mp secondUsed
   obtain ⟨ll,lu,hl,hu,base,slope⟩ := of_decide_eq_true composition

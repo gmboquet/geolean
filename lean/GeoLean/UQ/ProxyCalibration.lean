@@ -84,7 +84,7 @@ theorem Segment.value_inside_endpoints (s : Segment) (valid : s.x0 < s.x1)
     inside (min s.y0 s.y1,max s.y0 s.y1) (s.value x) := by
   by_cases flat : s.y0 = s.y1
   · simp [inside, Segment.value, Segment.slope, flat]
-  · have nz : s.slope ≠ 0 := div_ne_zero (sub_ne_zero.mpr flat.symm) (sub_pos.mpr valid).ne'
+  · have nz : s.slope ≠ 0 := div_ne_zero (sub_ne_zero.mpr (Ne.symm flat)) (sub_pos.mpr valid).ne'
     have ordered : (s.x0 : ℝ) ≤ s.x1 := by exact_mod_cast valid.le
     have h := between_map (monotone_or_antitone s nz) s.x0 s.x1 x
     simp only [min_eq_left ordered, max_eq_right ordered, left_value, right_value s valid] at h
@@ -95,10 +95,9 @@ theorem inverse_segment_iff (s : Segment) (valid : s.x0 < s.x1) (r : Band) (x : 
   by_cases flat : s.y0 = s.y1
   · have val : s.value x = s.y0 := by simp [Segment.value, Segment.slope, flat]
     have fits : inside r (s.value x) ↔ r.1 ≤ s.y0 ∧ s.y0 ≤ r.2 := by simp [inside, val]
-    by_cases ok : r.1 ≤ s.y0 ∧ s.y0 ≤ r.2
-    · simp only [inverseSegment, if_pos flat, if_pos ok, optionalInside, fits, ok, and_true]
-    · simp only [inverseSegment, if_pos flat, if_neg ok, optionalInside, fits, ok, and_false]
-  · have nonzero : s.slope ≠ 0 := div_ne_zero (sub_ne_zero.mpr flat.symm) (sub_pos.mpr valid).ne'
+    simp only [inverseSegment, if_pos flat, fits]
+    split <;> simp_all [optionalInside]
+  · have nonzero : s.slope ≠ 0 := div_ne_zero (sub_ne_zero.mpr (Ne.symm flat)) (sub_pos.mpr valid).ne'
     have direction := monotone_or_antitone s nonzero
     have xr : (s.x0 : ℝ) ≤ s.x1 := by exact_mod_cast valid.le
     have domain : inside (s.x0, s.x1) x ↔

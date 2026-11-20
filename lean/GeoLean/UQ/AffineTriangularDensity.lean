@@ -44,7 +44,7 @@ private theorem ramp_weight (f : Form) (w a b : ℚ) (x : Coordinates 2) :
         ((b : ℝ) - f.realValue x) / (w : ℝ)^2 else 0 := by
   have included : x ∈ domain [(f.shift (-a)),(f.reverse.shift b)] ↔
       (a : ℝ) ≤ f.realValue x ∧ f.realValue x ≤ (b : ℝ) := by
-    simp only [mem_domain, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
+    simp only [mem_domain, List.forall_mem_cons, List.not_mem_nil, false_implies, forall_true_iff,
       and_true, shift_value, reverse_value, Rat.cast_neg]
     constructor <;> rintro ⟨lo,hi⟩ <;> constructor <;> linarith
   simp only [weight, ramp, included]
@@ -57,7 +57,7 @@ private theorem plateau_weight (f : Form) (w a : ℚ) (x : Coordinates 2) :
     weight (plateau f w a) x =
       if |f.realValue x| ≤ (a : ℝ) then (w : ℝ) / (w : ℝ)^2 else 0 := by
   have included : x ∈ domain [f.reverse.shift a,f.shift a] ↔ |f.realValue x| ≤ (a : ℝ) := by
-    simp only [mem_domain, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
+    simp only [mem_domain, List.forall_mem_cons, List.not_mem_nil, false_implies, forall_true_iff,
       and_true, shift_value, reverse_value, abs_le]
     constructor <;> rintro ⟨lo,hi⟩ <;> constructor <;> linarith
   simp only [weight, plateau, included]
@@ -140,7 +140,7 @@ private theorem constant_density (w r u : ℝ) (width : 0 < w) (radius : 0 ≤ r
       simp [kernel,min_eq_left left,max_eq_left (sub_nonpos.mpr near),max_eq_right width.le]
     · have far : r ≤ |u| := le_of_not_ge near
       have within : max 0 (w+r-|u|) ≤ w := max_le width.le (by linarith)
-      simp only [Bool.true_eq_true, if_true,min_eq_right within,kernel,max_eq_right (sub_nonneg.mpr far)]
+      simp only [if_true,min_eq_right within,kernel,max_eq_right (sub_nonneg.mpr far)]
       rw [show w+r-|u| = w-(|u|-r) by ring]
 
 private theorem sloped_density (w r u : ℝ) (width : 0 < w) (radius : 0 ≤ r) (upper : Bool) :
@@ -211,8 +211,9 @@ theorem pieces_envelope (f : Form) (w r : ℚ) (width : 0 < w) (radius : 0 ≤ r
       · simp [zero]
       · simp [zero,weight,domain,Form.realValue]
     rw [numeric,evaluate]
-    simpa [density,b,Rat.cast_min,Rat.cast_max,Rat.cast_sub,Rat.cast_add,Rat.cast_pow,Rat.cast_div,Rat.cast_abs]
-      using constant_density (w : ℝ) (r : ℝ) (f.base : ℝ) W R upper
+    have exact := constant_density (w : ℝ) (r : ℝ) (f.base : ℝ) W R upper
+    cases upper <;> simpa [density,b,Rat.cast_min,Rat.cast_max,Rat.cast_sub,Rat.cast_add,
+      Rat.cast_pow,Rat.cast_div,Rat.cast_abs] using exact
   have vary : nonconstant f = true := by
     by_cases first : f.first = 0 <;> by_cases second : f.second = 0 <;>
       simp_all [nonconstant,Form.constant]
