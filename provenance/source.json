@@ -122,8 +122,8 @@
     "lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ForcedSharedAgeSupport.lean",
       "upstream_sha256": "8c4d4ecacff5781598585c5eb4dede51306f08e85d571f51bd6a9698eb20bce1",
-      "standalone_sha256": "120e839c49fa417f9be65be2b9c14b19f410c33d2d516f438259c1b381ba4eab",
-      "adaptation": "Restore Lean 4.24 elaboration and prove coverage of the registered dyadic partition and the computed all-cell outer fit projection. Check partition labels before sorting the acquisition rows so the kernel can decide the archived age-axis projection. Expose the exact partition and check inner witnesses on verified enclosures, including singleton cells."
+      "standalone_sha256": "e2e378447203fe7d4af2e547aef12f82d857a31641b47cd351281544450643c9",
+      "adaptation": "Restore Lean 4.24 elaboration and prove coverage of the registered dyadic partition and the computed all-cell outer fit projection. Check partition labels before sorting the acquisition rows so the kernel can decide the archived age-axis projection. Expose the exact partition and check inner witnesses on verified enclosures, including singleton cells. Prove that fitted readout bounds on a cell apply to a real solution at every continuum quantity in that cell."
     },
     "lean/GeoLean/Dynamics/ProducerWitness.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ProducerWitness.lean",
@@ -149,6 +149,11 @@
       "source": "GeoLean original",
       "standalone_sha256": "6d73154f1df46328e460039d37358c83b3c851e3bbffcc85e04b8d836d2aaf37",
       "adaptation": "Check the published fitted-history roster, witnesses, exact cell masks and union against source-bound continuum and trajectory evidence."
+    },
+    "lean/GeoLean/Dynamics/SharedAgePosteriorPublication.lean": {
+      "source": "GeoLean original",
+      "standalone_sha256": "20e0a113951f73453b7d27276809d6beb73ddf56e10a2c3cc9b7574bc95d7e24",
+      "adaptation": "Check the published shared-age posterior over the registered continuum cells using the fitted readouts and original count products for both histories at the same continuum quantity."
     },
     "lean/GeoLean/Dynamics/ValidatedEvolution.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ValidatedEvolution.lean",

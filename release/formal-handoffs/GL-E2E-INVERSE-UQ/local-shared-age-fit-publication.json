@@ -211,5 +211,6 @@
     ]
   ],
   "scicert_candidate_binding_established": false,
-  "scope": "Two-history development fixture with an exact zero continuum functional"
+  "scope": "Two-history development fixture with an exact zero continuum functional",
+  "source_revision": "a03b27ae70cd90cf2a43d94b6fa9925047c80cf2"
 }

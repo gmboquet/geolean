@@ -1,4 +1,4 @@
-import GeoLean.Dynamics.SharedAgeFitPublication
+import GeoLean.Dynamics.SharedAgePosteriorPublication
 import GeoLean.Wire.CanonicalCompleteness
 
 /-! A constant-slope reservoir with one fitted and one withheld reading.
@@ -67,7 +67,11 @@ private def alignment : Value := .object (fields [
   ("fit_witness", "inner-shared-age-witness/v1"), ("target_projection", "fitted-posterior-sampler/v1"),
   ("continuum_support_partition", "closed-dyadic-cells-of-verified-continuum-enclosure/v1"),
   ("candidate_forcing_law", "shift-registered-forcing-by-candidate-offset/v1")] ++
-  [("continuum_dyadic_depth", .integer 1)])
+  [("continuum_dyadic_depth", .integer 1), ("posterior_model", .object (fields [
+    ("age_law", "independent-original-uniform-integer-bp-groups/v1"),
+    ("readout_event", "all-fitted-affine-readouts-in-registered-bands/v1"),
+    ("count_law", "fitted-counts-independent-of-ages-and-continuum-given-history/v1")] ++
+    [("history_prior", .object (fields [("gradual", "1/2"), ("pulsed", "1/2")]))]))])
 
 private def registration : Registration := ⟨"source", [1, 2], true, 1, 1, 1, 0⟩
 private def zeroOutput : EnergyDual := ⟨0, [⟨0, 0⟩, ⟨0, 0⟩], 0, 0⟩
@@ -155,10 +159,38 @@ private def reportBytes : List UInt8 := Canonical.toBytes (r#"{
     "cell_indices_by_history": {"gradual": [0, 1], "pulsed": []},
     "outer_union_of_closed_cells": [{"lower": "0/1", "upper": "1/2"}, {"lower": "1/2", "upper": "1/1"}],
     "confirmation_used_in_fit": false
+  },
+  "fitted_posterior": {
+    "status": "BOUNDED",
+    "normalizer": {"lower": "1/2", "upper": "1/2"},
+    "history_probabilities": {
+      "gradual": {"lower": "1/1", "upper": "1/1"},
+      "pulsed": {"lower": "0/1", "upper": "0/1"}
+    },
+    "posterior_sha256": "posterior"
   }
 }"#).toList
 
-private def report : Value := (parseBytes reportBytes {}).toOption.getD .null
+private def intervalValue (lower upper : String) : Value :=
+  .object (fields [("lower", lower), ("upper", upper)])
+
+private def report : Value := .object (
+  fields [("format", "scicert-e2e-shared-age-inverse-uq/1"), ("protocol_digest", "protocol"),
+    ("alignment_sha256", "alignment"), ("continuum_fem_packet_sha256", "packet"),
+    ("identification_sha256", "identification")] ++
+  [("continuum_dyadic_depth", .integer 1),
+   ("fit_support", .object (
+      fields [("status", "NONEMPTY_WITNESSED"), ("target", "registered_continuum_fem_qoi"),
+        ("semantics", "OUTER_ENCLOSURE"), ("criterion", "FIT_AND_CALIBRATION_AFFINE_READOUT_BANDS")] ++
+      [("retained_histories", .array [.string "gradual"]),
+       ("fit_attained_histories", .array [.string "gradual"]),
+       ("cell_indices_by_history", .object [("gradual", .array [.integer 0, .integer 1]), ("pulsed", .array [])]),
+       ("outer_union_of_closed_cells", .array [intervalValue "0/1" "1/2", intervalValue "1/2" "1/1"]),
+       ("confirmation_used_in_fit", .bool false)])),
+   ("fitted_posterior", .object [
+      ("status", .string "BOUNDED"), ("normalizer", intervalValue "1/2" "1/2"),
+      ("history_probabilities", .object [("gradual", intervalValue "1/1" "1/1"), ("pulsed", intervalValue "0/1" "0/1")]),
+      ("posterior_sha256", .string "posterior")])])
 
 private def expected : InversePublication.Projection :=
   ⟨"NONEMPTY_WITNESSED", "OUTER_ENCLOSURE", ["gradual"], ["gradual"],
@@ -167,15 +199,19 @@ private def expected : InversePublication.Projection :=
 set_option maxHeartbeats 18000000
 set_option maxRecDepth 40000
 
-private theorem parsed_report_sound (raw : List UInt8) (succeeds : (parseBytes raw {}).toOption.isSome) :
-    Grammar.ByteDocument raw ((parseBytes raw {}).toOption.getD .null) := by
+private theorem parsed_report_sound (raw : List UInt8) (value : Value)
+    (agrees : (parseBytes raw {}).toOption.any (fun decoded => Canonical.valueEq decoded value) = true) :
+    Grammar.ByteDocument raw value := by
   cases parsed : parseBytes raw {} with
-  | error reason => simp [parsed, Except.toOption] at succeeds
-  | ok value =>
-    simpa only [parsed, Except.toOption, Option.getD_some] using (Grammar.decoder_sound raw {} value parsed).1
+  | error _ => simp [parsed, Except.toOption] at agrees
+  | ok decoded =>
+    have matched : Canonical.valueEq decoded value = true := by
+      simpa [parsed, Except.toOption] using agrees
+    exact (Canonical.valueEq_iff decoded value).mp matched ▸
+      (Grammar.decoder_sound raw {} decoded parsed).1
 
 theorem original_report_parses : Grammar.ByteDocument reportBytes report :=
-  parsed_report_sound reportBytes (by decide +kernel)
+  parsed_report_sound reportBytes report (by decide +kernel)
 
 theorem reported_fit_replayed : replay context custody [gradual, pulsed] report = some expected := by
   decide +kernel
@@ -249,5 +285,115 @@ theorem observed_fit_witness_and_exclusion : Fit context gradual ∧ ¬ Fit cont
 #print axioms observed_fit_witness_and_exclusion
 
 end FitPublication
+
+section PosteriorPublication
+
+open GeoLean.Dynamics
+open GeoLean.Dynamics.SharedAgePosteriorPublication
+open GeoLean.UQ.CalibratedPosteriorBounds (MassBound)
+open GeoLean.Statistics
+open GeoLean.Statistics.E2EFossilPosterior (fittedHistoryBand originalCountProduct)
+
+private def posteriorCustody : InversePublication.PosteriorCustody :=
+  ⟨"protocol", "alignment", "packet", 1, "identification", "posterior"⟩
+private def historiesPair : Histories := ⟨gradual, pulsed⟩
+private def ages : List InnerAges := [⟨[[100]], [[]]⟩, ⟨[[100]], [[]]⟩]
+
+private def countTerm (name partition history : String) (factor : ℚ) : E2EFossilCounts.Term :=
+  ⟨⟨name, partition, "age", "taxon", 0, .uncensored⟩, history, "taxon", 0, factor⟩
+
+private def countData (factor lower upper : ℚ) : Counts :=
+  ⟨⟨[], [], [⟨"count", "gradual", lower, upper⟩, ⟨"count", "pulsed", 1, 1⟩, ⟨"held", "gradual", 0, 0⟩]⟩,
+    [countTerm "count" "fit" "gradual" factor, countTerm "count" "fit" "pulsed" 1,
+      countTerm "held" "confirmation" "gradual" 0]⟩
+
+private def positiveCounts : Counts := countData 1 1 1
+private def positivePosterior : InversePublication.PosteriorProjection :=
+  ⟨"BOUNDED", (1/2, 1/2), some [("gradual", (1, 1)), ("pulsed", (0, 0))]⟩
+
+private def verify (counts : Counts) (document : Value) : Option InversePublication.PosteriorProjection :=
+  SharedAgePosteriorPublication.replay context posteriorCustody historiesPair counts ages document
+
+set_option maxHeartbeats 40000000
+set_option maxRecDepth 40000
+
+theorem positive_posterior_replayed : verify positiveCounts report = some positivePosterior := by
+  decide +kernel
+
+private def unnormalizedReport (status upper : String) : Option Value := do
+  let withoutProbabilities ← InversePublication.changePosterior report "history_probabilities" .null
+  let withStatus ← InversePublication.changePosterior withoutProbabilities "status" (.string status)
+  InversePublication.changePosterior withStatus "normalizer" (intervalValue "0/1" upper)
+
+theorem zero_posterior_replayed :
+    (unnormalizedReport "ZERO_EVIDENCE" "0/1").bind (verify (countData 0 0 0)) =
+      some ⟨"ZERO_EVIDENCE", (0, 0), none⟩ := by decide +kernel
+
+theorem unresolved_normalizer_replayed :
+    (unnormalizedReport "POSITIVE_NORMALIZER_UNRESOLVED" "1/2").bind (verify (countData 1 0 1)) =
+      some ⟨"POSITIVE_NORMALIZER_UNRESOLVED", (0, 1/2), none⟩ := by decide +kernel
+
+theorem second_cell_uncertainty_preserved :
+    (unnormalizedReport "POSITIVE_NORMALIZER_UNRESOLVED" "1/2").bind
+      (SharedAgePosteriorPublication.replay context posteriorCustody historiesPair positiveCounts
+        [⟨[[100]], [[]]⟩, ⟨[[]], [[]]⟩]) =
+      some ⟨"POSITIVE_NORMALIZER_UNRESOLVED", (0, 1/2), none⟩ := by decide +kernel
+
+theorem changed_normalizer_refused :
+    (InversePublication.changePosterior report "normalizer" (intervalValue "1/2" "3/4")).bind
+      (verify positiveCounts) = none := by decide +kernel
+
+theorem changed_probabilities_refused :
+    (InversePublication.changePosterior report "history_probabilities"
+      (.object [("gradual", intervalValue "1/2" "1/1"), ("pulsed", intervalValue "0/1" "0/1")])).bind
+      (verify positiveCounts) = none := by decide +kernel
+
+theorem probabilities_without_positive_bound_refused :
+    (InversePublication.changePosterior report "normalizer" (intervalValue "0/1" "1/2")).bind
+      (verify (countData 1 0 1)) = none := by decide +kernel
+
+theorem changed_posterior_digest_refused :
+    SharedAgePosteriorPublication.replay context {posteriorCustody with posterior := "foreign"}
+      historiesPair positiveCounts ages report = none := by decide +kernel
+
+theorem omitted_posterior_cell_refused :
+    SharedAgePosteriorPublication.replay context posteriorCustody historiesPair positiveCounts (ages.take 1) report =
+      none := by decide +kernel
+
+private theorem positive_count_bounds (name : String) (named : name ∈ historiesPair.names) :
+    MassBound (fittedHistoryBand positiveCounts.publication positiveCounts.terms name)
+      (originalCountProduct positiveCounts.terms name) := by
+  have casesOfName : name = "gradual" ∨ name = "pulsed" := by
+    simpa [Histories.names, historiesPair, gradual, pulsed] using named
+  have products : originalCountProduct positiveCounts.terms "gradual" = 1 ∧
+      originalCountProduct positiveCounts.terms "pulsed" = 1 := by
+    constructor <;> change ((((1 : ℚ) : ℝ) * PoissonCountBounds.probability 0 0 .uncensored + 0) * 1) = 1
+    all_goals norm_num [PoissonCountBounds.probability, PoissonCountBounds.countScale]
+  rcases casesOfName with rfl | rfl
+  · rw [show fittedHistoryBand positiveCounts.publication positiveCounts.terms "gradual" = (1, 1) by decide +kernel,
+      products.1]
+    constructor <;> norm_num
+  · rw [show fittedHistoryBand positiveCounts.publication positiveCounts.terms "pulsed" = (1, 1) by decide +kernel,
+      products.2]
+    constructor <;> norm_num
+
+theorem posterior_certified_on_physical_pair :
+    GeoLean.Wire.Grammar.ByteDocument reportBytes report ∧
+    Consequences context posteriorCustody historiesPair positiveCounts report positivePosterior :=
+  ⟨original_report_parses,
+    SharedAgePosteriorPublication.replay_sound zero_quantity_enclosed positive_count_bounds positive_posterior_replayed⟩
+
+#print axioms positive_posterior_replayed
+#print axioms zero_posterior_replayed
+#print axioms unresolved_normalizer_replayed
+#print axioms second_cell_uncertainty_preserved
+#print axioms changed_normalizer_refused
+#print axioms changed_probabilities_refused
+#print axioms probabilities_without_positive_bound_refused
+#print axioms changed_posterior_digest_refused
+#print axioms omitted_posterior_cell_refused
+#print axioms posterior_certified_on_physical_pair
+
+end PosteriorPublication
 
 end RegisteredSharedAgeFixture
