@@ -3581,6 +3581,11 @@
       "upstream_sha256": "f9b6e6bcb5ef92f22c128689e33140ae7f67dd023e5f6b4048b9d9212866f73f",
       "standalone_sha256": "32c1a28ad1b28e25d091acdee4b078db1824e089b73486521bc4fe61377339c5"
     },
+    "tests/lean/accept/RegisteredFEMInputs.lean": {
+      "source": "GeoLean original",
+      "standalone_sha256": "52723b3ab07a29d64d9b4b85d491360331525923f7ffc746cae90f69ad4bc167",
+      "adaptation": "Replay the exact frozen SciCert forcing and sampling registrations and reject a zero-gain mutation."
+    },
     "tests/lean/accept/ScientificComposition.lean": {
       "source": "lean/tests/accept/ScientificComposition.lean",
       "upstream_sha256": "02aac0ede006c0d0dca502ff44ee897714e94846447058ef4e0cfa0675eaa53a",
