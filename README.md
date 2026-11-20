@@ -26,4 +26,6 @@ The cache command fetches precompiled Mathlib dependencies and the upstream Proo
 
 Some Lean decoders retain their historical wire-format identifiers so existing input records remain interpretable. The standalone Lean modules use `GeoLean`, and the Python replay package uses `geolean`.
 
+The [wire library](lean/GeoLean/Wire/CanonicalCompleteness.lean) proves completeness of bounded strict JSON parsing and proves that canonical bytes determine the accepted JSON meaning. The [selected-root graph checker](lean/GeoLean/Wire/Graph/GeneratedView.lean) checks typed reference resolution, reachability, acyclicity and inventory binding. It produces hash requests over the exact canonical preimages. Digest confirmation and scientific payload validation are separate obligations for consumers of the graph.
+
 Licensed under the [MIT License](LICENSE). Upstream license notices are in [LICENSES](LICENSES).

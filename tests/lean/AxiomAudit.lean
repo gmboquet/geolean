@@ -96,3 +96,17 @@ import GeoLean.Wire.CanonicalCompleteness
 #print axioms GeoLean.UQ.duality_gap_exact
 #print axioms GeoLean.General.empirical_cut_cannot_create_mathematical_authority
 #print axioms GeoLean.General.causal_point_is_identified
+
+#print axioms GeoLean.Wire.Graph.decodePacketBytes_sound
+#print axioms GeoLean.Wire.Graph.decodePacketBytes_complete
+#print axioms GeoLean.Wire.Graph.checked_root_reachability
+#print axioms GeoLean.Wire.Graph.checked_root_acyclic
+#print axioms GeoLean.Wire.Graph.checkPacketRoot_sound
+#print axioms GeoLean.Wire.Graph.view_hashes_bind_actual_objects
+#print axioms GeoLean.Wire.Graph.view_preimages_from_source
+#print axioms GeoLean.Wire.Graph.checked_root_admissible
+#print axioms GeoLean.Wire.Graph.generated_witness_iff_admissible
+#print axioms GeoLean.Wire.Graph.checkGeneratedPacketRoot_sound
+#print axioms GeoLean.Wire.Graph.checkGeneratedPacketRoot_complete
+#print axioms GeoLean.Wire.Graph.presentationBytes_witness_independent
+#print axioms GeoLean.Wire.Graph.checked_presentation_bytes_grammar

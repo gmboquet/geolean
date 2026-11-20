@@ -2,3 +2,4 @@ import GeoLeanExamples.Statistical
 import GeoLeanExamples.Physical
 import GeoLeanExamples.Bernoulli
 import GeoLeanExamples.RecordedRun
+import GeoLeanExamples.Wire.Graph.GenerationTests
