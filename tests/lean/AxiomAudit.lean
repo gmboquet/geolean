@@ -150,3 +150,7 @@ import GeoLean.Wire.CanonicalCompleteness
 #print axioms GeoLean.Scientific.Roots.scientificRoot_original_bytes
 #print axioms GeoLean.Scientific.Roots.scientificRoot_without_assumptions
 #print axioms GeoLean.Scientific.Roots.certifyRoot_sound
+
+#print axioms GeoLean.Wire.IEEE.decode_sign
+#print axioms GeoLean.Wire.IEEE.decode_in_width
+#print axioms GeoLean.Wire.IEEE.checkEnclosure_sound
