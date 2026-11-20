@@ -36,6 +36,7 @@ import GeoLean.FEM.MixedSquareReplay
 import GeoLean.Dynamics.ValidatedEvolution
 import GeoLean.Dynamics.RegisteredFEMReplay
 import GeoLean.Statistics.ProcedureCoverage
+import GeoLean.Statistics.E2EObservationReplay
 import GeoLean.UQ.Transport
 import GeoLean.UQ.CoupledFlowCalculus
 import GeoLean.Language.V1.CompilerIteration

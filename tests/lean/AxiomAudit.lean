@@ -202,3 +202,5 @@ import GeoLean.Wire.CanonicalCompleteness
 #print axioms GeoLean.Dynamics.ForcedMultirateHistory.decoded_enclosure_sound
 #print axioms GeoLean.Dynamics.FEMForcingTransfer.couple
 #print axioms GeoLean.Dynamics.RegisteredFEMReplay.original_coupled
+#print axioms GeoLean.Statistics.E2EChronologyObservations.registeredCovariance_psd
+#print axioms GeoLean.Statistics.E2EObservationReplay.original_observations

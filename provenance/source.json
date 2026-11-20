@@ -13,8 +13,8 @@
     "lean/GeoLean.lean": {
       "source": "scicert/proofs/SciCert.lean",
       "upstream_sha256": "9f1e034a27ead5fe83f970dce63d8355c86354c04478f0969e002767bace63ae",
-      "standalone_sha256": "0a0725d79e48f085c02f8d7e423d2fd217eedf1a1f7fe3df913837b4efb3b7f8",
-      "adaptation": "Added the verified canonical wire library to the standalone imports. Expose the selected-root graph proof and fixture modules in Lake targets. Expose the verified scientific term wire and elaboration module. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Expose and audit the source-bound method dispatcher. Expose and audit the exact Bernoulli report arithmetic. Share the exact Taylor witness check and its source-bound theorem. Bind the selected formal root to the full requested statement bytes. Load the repaired selected mixed-square FEM and affine forcing transfer with the standalone library. Expose and audit original-source composition of the registered FEM forcing and trajectory."
+      "standalone_sha256": "b913cd0505dc5e9082077421aeba5a9d39c2b34b4f10dba672bbf8e04bfe616b",
+      "adaptation": "Added the verified canonical wire library to the standalone imports. Expose the selected-root graph proof and fixture modules in Lake targets. Expose the verified scientific term wire and elaboration module. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Expose and audit the source-bound method dispatcher. Expose and audit the exact Bernoulli report arithmetic. Share the exact Taylor witness check and its source-bound theorem. Bind the selected formal root to the full requested statement bytes. Load the repaired selected mixed-square FEM and affine forcing transfer with the standalone library. Expose and audit original-source composition of the registered FEM forcing and trajectory. Load the original controlled-study observation and chronology replay."
     },
     "lean/GeoLean/Analysis.lean": {
       "source": "scicert/proofs/SciCert/Analysis.lean",
@@ -1543,8 +1543,8 @@
     "lean/GeoLean/Statistics/E2EChronologyObservations.lean": {
       "source": "scicert/proofs/SciCert/Statistics/E2EChronologyObservations.lean",
       "upstream_sha256": "4aef5d7081a274f7139873798b1301e1880112c258355edd96da3e9628db72a5",
-      "standalone_sha256": "1743610ab683f9c2c57123e97970af756fb80e3188978bf1bfd25e59297843e8",
-      "adaptation": "Put the entire affine date in the finite sum to remove the implicit free index and prove the intended mean and calendar conversion."
+      "standalone_sha256": "8406e80eda1c6f1be3c1533bc118be828bc2616de8698a0984d5e7d047dd569a",
+      "adaptation": "Put the entire affine date in the finite sum to remove the implicit free index and prove the intended mean and calendar conversion. Use kernel-reducible CSV decimals and prove positive semidefiniteness of the shared-date covariance on the whole roster."
     },
     "lean/GeoLean/Statistics/E2EContinuousIdentification.lean": {
       "source": "scicert/proofs/SciCert/Statistics/E2EContinuousIdentification.lean",
@@ -1554,12 +1554,18 @@
     "lean/GeoLean/Statistics/E2EFossilCounts.lean": {
       "source": "scicert/proofs/SciCert/Statistics/E2EFossilCounts.lean",
       "upstream_sha256": "232ff2764be218cfb3d38b47a2bdd49dd554f98f0c791766d5914cc25e9d7ef8",
-      "standalone_sha256": "e73b20346b86e45fbbd3964d3e7dd28bc5e71d7d96a8872014d216a4a5580b17"
+      "standalone_sha256": "2f458c4fd08e77a2d376a8f435018e55d24e7e2c86a98b4605ee08d0fbe00ad5",
+      "adaptation": "Reuse the wire decimal fold for exact count and censoring fields, preserving digit-only CSV semantics including leading zeroes."
     },
     "lean/GeoLean/Statistics/E2EFossilPosterior.lean": {
       "source": "scicert/proofs/SciCert/Statistics/E2EFossilPosterior.lean",
       "upstream_sha256": "c7b2f02b93f53aa38294a1b36b39ec235fc261b99b88c86564bfc0ba25e7860f",
       "standalone_sha256": "f290ceb7eadf9f32f2fea557995a7c4bcc4e483c53f4af629a9ff002daa31837"
+    },
+    "lean/GeoLean/Statistics/E2EObservationReplay.lean": {
+      "source": "GeoLean original",
+      "standalone_sha256": "f98b18230004b34f90d95910b871f786ac6174b9916be96c407b9f37e53b9c50",
+      "adaptation": "Bind strict protocol and temporal context documents, measured original CSVs, shared dates and censored conditional likelihoods."
     },
     "lean/GeoLean/Statistics/FEMMean.lean": {
       "source": "scicert/proofs/SciCert/Statistics/FEMMean.lean",
@@ -3565,8 +3571,8 @@
     "tests/lean/AxiomAudit.lean": {
       "source": "lean/tests/AxiomAudit.lean",
       "upstream_sha256": "8e76317240650aa6e11ad9ebce2cb8478ab5784118f9de81f72af6719940bff2",
-      "standalone_sha256": "8154eeb8e413856c1cd29a66a17012e9afe29eae35567c903154eec2f4f76127",
-      "adaptation": "Audited named strict decoder and canonical preimage theorems in the standalone library. Audit the public graph decoding, selected-root and canonical presentation theorems. Audit scientific typing, information flow, decoding and evaluation. Prove and audit invariance under object storage permutation. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Verify rejection of a stability witness for a foreign matrix. Expose and audit the source-bound method dispatcher. Expose and audit the exact Bernoulli report arithmetic. Share the exact Taylor witness check and its source-bound theorem. Bind bounded-mean tails to the decoded procedure parameters. Check that risk selection preserves source membership and unique events. Bind the selected formal root to the full requested statement bytes. Audit original-byte selected FEM continuum enclosures and transfer to unequal-step dynamics. Expose and audit original-source composition of the registered FEM forcing and trajectory."
+      "standalone_sha256": "8da74c684c8679f7a7549aab6bea24702c4ed9d9de49b8e92a7da260dc42cab0",
+      "adaptation": "Audited named strict decoder and canonical preimage theorems in the standalone library. Audit the public graph decoding, selected-root and canonical presentation theorems. Audit scientific typing, information flow, decoding and evaluation. Prove and audit invariance under object storage permutation. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Verify rejection of a stability witness for a foreign matrix. Expose and audit the source-bound method dispatcher. Expose and audit the exact Bernoulli report arithmetic. Share the exact Taylor witness check and its source-bound theorem. Bind bounded-mean tails to the decoded procedure parameters. Check that risk selection preserves source membership and unique events. Bind the selected formal root to the full requested statement bytes. Audit original-byte selected FEM continuum enclosures and transfer to unequal-step dynamics. Expose and audit original-source composition of the registered FEM forcing and trajectory. Audit shared-date covariance and the conditional original-input observation theorem."
     },
     "tests/lean/accept/CanonicalCompletenessTests.lean": {
       "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalCompletenessTests.lean",
