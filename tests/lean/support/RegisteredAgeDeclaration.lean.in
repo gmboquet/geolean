@@ -1,0 +1,73 @@
+import ControlledAffineModes
+import GeoLean.Wire.DocumentAssembly
+import GeoLean.Dynamics.ForcedSharedAgeSupport
+
+namespace RegisteredAgeDeclaration
+
+open GeoLean.Dynamics.ForcedSharedAgeSupport
+open GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts
+open ControlledObservationInput (protocolValue decodedDates affineCSV)
+
+@ALIGNMENT_DOCUMENT@
+
+private def pins : OriginalIdentities :=
+  ⟨"@AFFINE_SHA@", "@CHRONOLOGY_SHA@", "@READOUT_SHA@", "@FORCING_SHA@"⟩
+
+private def axes (ids : OriginalIdentities) : Option (List ProductAgeAxis) := do
+  let dates ← decodedDates
+  let readings ← GeoLean.Statistics.E2EAffineLikelihood.readAffineRoster protocolValue affineCSV
+  registeredProductAgeGroups 4096 ids dates readings alignmentValue
+
+private structure AxisSummary where
+  date : String
+  readout : String
+  partition : String
+  lower : ℕ
+  upper : ℕ
+  reference : ℕ
+  scale : ℚ
+  deriving DecidableEq
+
+private def summarize (axis : ProductAgeAxis) : AxisSummary :=
+  ⟨axis.date.name, axis.readout, axis.group.partition, axis.group.lowerAge,
+    axis.group.upperAge, axis.group.referenceAge, axis.group.modelTimePerYear⟩
+
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 40000
+
+theorem preservedSharedAgeAxes :
+    (axes pins).map (List.map summarize) = some [
+      ⟨"chronology-fit", "affine-fit", "fit", 1000, 1100, 1100, 1/1600⟩,
+      ⟨"chronology-calibration", "affine-calibration", "calibration", 900, 1000, 950, 1/1600⟩,
+      ⟨"chronology-confirmation", "affine-confirmation", "confirmation", 800, 900, 800, 1/1600⟩] :=
+  by decide +kernel
+
+theorem registeredPrior :
+    likelihoodPrior 4096 protocolValue alignmentValue =
+      some [("history_gradual", 1/2), ("history_pulsed", 1/2)] := by decide +kernel
+
+private def partition : List (ℚ × ℚ) :=
+  [(-47/24, -23/24), (-23/24, 1/24), (1/24, 25/24), (25/24, 49/24)]
+
+theorem registeredPartition :
+    registeredDyadicCells alignmentValue (-47/24) (49/24) = some partition := by decide +kernel
+
+theorem fullContinuum (q : ℝ) :
+    InClosedCells q partition ↔ q ∈ Set.Icc (-47/24 : ℝ) (49/24 : ℝ) := by
+  simpa using registeredDyadicCells_sound registeredPartition q
+
+theorem substitutedReadoutsRefused :
+    (axes { pins with readouts := pins.chronology }).isSome = false := by decide +kernel
+
+theorem absentAttachmentRefused :
+    checkAlignmentRoster "@ALIGNMENT_SHA@" protocolValue = none := by decide +kernel
+
+#print axioms alignmentValid
+#print axioms preservedSharedAgeAxes
+#print axioms registeredPrior
+#print axioms registeredPartition
+#print axioms fullContinuum
+#print axioms substitutedReadoutsRefused
+#print axioms absentAttachmentRefused
+
+end RegisteredAgeDeclaration

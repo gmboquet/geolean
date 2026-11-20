@@ -1,0 +1,167 @@
+{
+  "alignment_origin": {
+    "path": "examples/e2e_geoscience/data/shared_bp_age_alignment.json",
+    "repository": "SciCert",
+    "revision": "70bedd863f9854d7c922280b2efc7a35a4ca5fca"
+  },
+  "candidate_protocol_attachment_established": false,
+  "format": "geolean-local-shared-age-registration/1",
+  "independent_host_approval": false,
+  "inputs": {
+    "AFFINE_SHA": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3",
+    "ALIGNMENT_SHA": "sha256:bcd39ec20e88e865a78dfe7d303c724a90f894405412ee54d8c13ff35aabcf99",
+    "CHRONOLOGY_SHA": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8",
+    "FORCING_SHA": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1",
+    "READOUT_SHA": "sha256:b60a5691490f0724151e1cf3689c1788535fa12a0c2b3ba09dfc06095cba5f5d",
+    "protocol": "sha256:fa3eeb56756f179f8b530f67c7ee6ca8c7850244a6bf936bcdbd3041deaf8d04"
+  },
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "method_source_sha256": "sha256:3ba3cc9d73beccf06377ea5a867ad2f1c75f1e49820f70c6ac97e9926264fc11",
+  "proofs": {
+    "ControlledAffineModes": {
+      "audit": {
+        "ControlledObservationInput.confirmationCannotEnterFit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "ControlledObservationInput.contextValid": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "ControlledObservationInput.fittedCertified": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "ControlledObservationInput.originalComponentRoster": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "ControlledObservationInput.originalModeRoster": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "ControlledObservationInput.protocolValid": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "ControlledObservationInput.retainedNominalEnclosed": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "ControlledObservationInput.retainedNormalizes": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object_sha256": "sha256:2aacad9d760f0ef6eb4c8126ff357d14189d520340e6903a8150e46633f60be3",
+      "source_sha256": "sha256:3994a3c2fd7dd105c8d6b912678eafd1d2848a23d07db00dbd69e5c779c93aee"
+    },
+    "RegisteredAgeDeclaration": {
+      "audit": {
+        "RegisteredAgeDeclaration.absentAttachmentRefused": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "RegisteredAgeDeclaration.alignmentValid": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "RegisteredAgeDeclaration.fullContinuum": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "RegisteredAgeDeclaration.preservedSharedAgeAxes": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "RegisteredAgeDeclaration.registeredPartition": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "RegisteredAgeDeclaration.registeredPrior": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "RegisteredAgeDeclaration.substitutedReadoutsRefused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object_sha256": "sha256:4f3d87af63f68366ceb01fcb99e716fc7713479f6eccb568a1d6fd4d5f63f7c8",
+      "source_sha256": "sha256:299a96ab1f6c933142662b1205a52e70730e8c9219a9b81d7694fa1f3ffed6c3"
+    }
+  },
+  "replay_tool": "tools/replay_e2e_shared_age_registration.py",
+  "scope": "Archived alignment, original observation axes, prior and registered continuum partition"
+}

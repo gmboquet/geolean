@@ -151,3 +151,21 @@ differential equations at the recorded initial state. The development
 report records the originals, compiled proof modules and named axioms.
 SciCert candidate binding and independent host approval have their own
 handoff tasks.
+
+## Registered shared ages
+
+From the pinned Lake checkout, replay the
+[archived shared-age alignment](../tests/fixtures/e2e_shared_age/alignment.json)
+with the original chronology and affine readouts.
+
+```sh
+python3 tools/replay_e2e_shared_age_registration.py --lake "$LAKE" \
+  --destination /path/to/new/shared-age-registration-replay
+```
+
+Lean reconstructs the three shared-age groups, the two equal history
+prior weights and the four closed cells covering the continuum FEM
+interval. The control checks reject a substituted readout digest and
+the historical protocol's missing alignment attachment. The attached
+candidate protocol, per-cell trajectories and published shared-age
+posterior belong to the candidate-bound replay.
