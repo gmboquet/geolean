@@ -1,0 +1,9 @@
+.lake/
+.pytest_cache/
+__pycache__/
+.venv/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.DS_Store
