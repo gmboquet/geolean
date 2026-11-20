@@ -114,3 +114,7 @@ formal consumers and preserve original theorem statements and provenance.
   fixed inputs. Whole-packet export and installed consumption remain open.
   [Fixed Bernoulli proof](../release/formal-handoffs/GL-W11-A01/fixed-bernoulli-tail.json)
   · [Retained Taylor proof](../release/formal-handoffs/GL-W12-A01/retained-taylor-witness.json)
+- `GL-W13` proves that selected risk atoms come from the supplied list and
+  contain at most one bound per event. The retained product-law example
+  checks an interval that misses the mean on a sample of probability 1/4.
+  [Event risk and realized interval record](../release/formal-handoffs/GL-W13/event-risk-and-realized-coverage.json)
