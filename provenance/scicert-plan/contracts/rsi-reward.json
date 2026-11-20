@@ -1,0 +1,26 @@
+{
+  "format": "scicert-rsi-reward-contract/0.1",
+  "authority_format": "scicert-generation-authority/0.1",
+  "execution_format": "scicert-execution-observation/0.1",
+  "export_format": "scicert-training-export/0.1",
+  "scope": "One public, immutable task/reward consumer for verification receipts. The policy binds the exact task/request/source/root/profile, permitted assumptions, error or risk ceilings, useful target width, execution resources and current generation authority. It does not verify the underlying scientific claim or authorize production training.",
+  "task_binding": "The adopted contract has a unique contract_id, version, task_id and reward_event_id. Its request_digest must equal the receipt outcome's canonical request identity; source_digest, root_digest and required_profile must match the actual verification receipt. A scientific-chain task_id equals its request_id. Changed goals, requests, sources, roots or profiles are explicit ineligibility reasons, never silent retargeting.",
+  "assumptions_and_generation": "Every declared receipt assumption must be permitted by both the immutable task contract and the separately supplied generation authority. The authority binds the canonical contract digest and generation_id, must be current, and lists permitted profiles, permitted assumptions and previously credited reward_event_ids. Reusing a credited event is duplicate certificate farming and receives no new reward.",
+  "accuracy_and_risk": "A nonempty set of bounds constrains numerical error, identified target width or risk. Every reported error and width must be nonnegative. Probability and its ceiling are in [0,1]. A claimed width must equal the difference between the verified enclosure endpoints. A required width ceiling must match the task usefulness threshold. A missing enclosure or missing required accuracy evidence makes the outcome ineligible.",
+  "backend_kernel_and_resources": "required_backend, required_profile and required_kernel_scope must match the actual execution and receipt scope. A missing or different backend cannot fall back to a weaker host route. A separate execution observation records backend, profile, exact seconds, memory_bytes and timed_out. Missing resource evidence is ineligible; exceeding either budget or timing out is ineligible. A timeout yields RESOURCE_LIMITED, never PROVED or DISPROVED.",
+  "credit_authority": "mathematical-task/v1 permits credit only for PROVED or CONDITIONAL outcomes after every binding and budget check. empirical-scientific/v1 requires a PROVED outcome together with actual empirical validation and study acquisition; conditional receipts, CONTRACT_ACCEPTED, solver flags, human preference and kernel_checked are never sufficient. Empty, vacuous, unsupported, inconclusive, resource-limited and internal-error outcomes cannot earn scientific reward.",
+  "outcomes": [
+    "PROVED",
+    "DISPROVED",
+    "CONDITIONAL",
+    "UNSUPPORTED",
+    "INCONCLUSIVE",
+    "RESOURCE_LIMITED",
+    "INTERNAL_ERROR"
+  ],
+  "outcome_preservation": "PROVED requires an explicit proved receipt with kernel checking and established mathematical qualification; CONTRACT_ACCEPTED alone is not PROVED. Explicit disproof remains DISPROVED. Source-premise-dependent open receipts remain CONDITIONAL. Invalid, contradictory, empty or unmet scientific outcomes remain INCONCLUSIVE rather than becoming false theorems. Unsupported, resource and internal failures retain their diagnostics and cannot be rewarded.",
+  "exploratory_feedback": "The contract versions exploratory feedback and sets a nonnegative exact-rational maximum_score. Eligible proved/conditional results may reach the cap, other proved/conditional results at most half the cap, and inconclusive results at most one quarter. Unsupported, disproved, resource-limited and internal-error results receive zero. This bounded exploratory score is not certified scientific success and does not override reward_eligibility.",
+  "export": "The installed API, CLI and SDK export the normalized outcome, exact source/root/request/profile and kernel scope, native replay status, empirical obligations, reasoned reward eligibility, diagnostics and bounded exploratory feedback. Every export remains NOT_QUALIFIED; empirical and production authority are not inferred from packaging or feedback.",
+  "qualification_status": "NOT_QUALIFIED",
+  "consumer": "Strict fit release reconstructs the mathematical scientific-chain row against host-selected original bytes and authenticated current fit exposure. It compares the exact task and reward member against the reviewed generation. Each dataset read checks the current evidence again."
+}

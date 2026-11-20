@@ -1,0 +1,444 @@
+{
+  "format": "scicert-scientific-language-plan/0.1",
+  "date": "2026-11-12",
+  "planning_only": true,
+  "language_capability_established": false,
+  "canonical_acceptance_ledger": "release/work-items.json",
+  "required_for_completion": true,
+  "completion_check": "W55-LANG01",
+  "required_checks": [
+    "W38-LANG01",
+    "W39-LANG01",
+    "W39-LANG02",
+    "W39-LANG03",
+    "W40-LANG01",
+    "W43-LANG01",
+    "W44-LANG01",
+    "W46-LANG01",
+    "W49-LANG01",
+    "W50-LANG01",
+    "W51-LANG01",
+    "W48-LANG01",
+    "W53-LANG01",
+    "W52-LANG01",
+    "W54-LANG01",
+    "W55-LANG01"
+  ],
+  "required_cases": [
+    "ONESTRATA",
+    "FLOODING",
+    "CARBON",
+    "OIL",
+    "MINERALS",
+    "WILDFIRE",
+    "HAB",
+    "RIVER_FORMATION",
+    "RESERVOIR_FORMATION"
+  ],
+  "scope_policy": {
+    "scientist_facing_source_required": true,
+    "executable_programs_required": true,
+    "verified_compilation_required": true,
+    "all_nine_pilot_source_programs_required": true,
+    "ergonomic_language_can_be_deferred": false,
+    "json_wrapper_is_sufficient": false,
+    "opaque_foreign_script_is_sufficient": false,
+    "manual_json_or_lean_required_for_normal_authoring": false,
+    "unrestricted_program_termination_claimed": false,
+    "existing_project_scope_preserved": true,
+    "all_earth_tasks_components_subtests_required": true,
+    "domain_neutral_scientific_core_required": true,
+    "asci_assurance_plan_required": true,
+    "cross_science_demonstrations_required": true,
+    "scientific_submission_routes_required": true,
+    "complete_verification_aspect_inventory_required": true,
+    "valid_negative_and_partial_results_required": true
+  },
+  "required_constructs": {
+    "scientific_values": [
+      "scalars_vectors_tensors_arrays_records",
+      "physical_units_affine_quantities_frames",
+      "space_time_chronology_support",
+      "fields_operators_equations_and_constraints",
+      "probability_distributions_intervals_and_identified_sets",
+      "complex_values_noncommuting_operators_sets_graphs_sequences_and_categorical_states"
+    ],
+    "physical_models": [
+      "states_parameters_constitutive_laws",
+      "algebraic_ode_pde_stochastic_models",
+      "initial_boundary_conditions_geometry_meshes",
+      "multiscale_coupling_events_and_transfers",
+      "model_defined_targets_and_error_obligations",
+      "discipline_neutral_discrete_continuous_hybrid_quantum_relativistic_and_network_profiles"
+    ],
+    "data_and_observations": [
+      "typed_datasets_and_acquisition",
+      "calibration_observation_operators",
+      "missingness_censoring_sample_support",
+      "transformations_and_source_lineage",
+      "independent_validation_and_discrepancy"
+    ],
+    "computation": [
+      "lexical_bindings_functions_modules",
+      "conditionals_iteration_and_parameter_studies",
+      "typed_external_method_and_service_calls",
+      "parallel_workflows_failure_fallback_and_resume",
+      "explicit_randomness_resource_and_io_effects"
+    ],
+    "statistics_and_validation": [
+      "laws_sampling_dependence_and_uncertainty",
+      "estimation_forward_inverse_inference",
+      "selection_stopping_risk_and_total_procedures",
+      "heldout_protocols_comparisons_and_usefulness",
+      "formal_empirical_and_qualification_claims",
+      "asci_assurance_plans_code_solution_validation_uq_and_use_specific_adequacy"
+    ]
+  },
+  "syntax_contract": {
+    "human_readable_text_required": true,
+    "formal_grammar_and_version_required": true,
+    "source_spans_formatter_and_diagnostics_required": true,
+    "original_bytes_and_import_identity_required": true,
+    "grammar_features": [
+      "precedence_associativity_scope",
+      "function_module_and_effect_syntax",
+      "units_equations_and_probability_notation",
+      "comments_literals_unicode_ascii_policy",
+      "bounded_parsing_and_error_recovery"
+    ],
+    "compatibility": "The new authoring frontend lowers to the shared scientific core. Preserve historical JSON/certificate formats with explicit versioned adapters; do not rename existing SciCert/GeoLean namespaces or silently reinterpret old programs."
+  },
+  "execution_contract": {
+    "reference_interpreter_required": true,
+    "operational_and_denotational_semantics_required": true,
+    "type_and_effect_safety_required": true,
+    "observable_trace_semantics_required": true,
+    "stochastic_law_semantics_required": true,
+    "failure_timeout_and_unsupported_are_explicit": true,
+    "arbitrary_effects_or_python_escape_can_bypass_semantics": false,
+    "iteration_policy": "Specify bounded iteration or explicit termination/resource contracts. Partial/resource-limited outcomes remain explicit; no universal termination claim.",
+    "trace_fields": [
+      "source_module_ir_and_environment_identities",
+      "inputs_outputs_and_transformations",
+      "all_draws_solver_calls_failures_and_fallbacks",
+      "selection_stopping_and_holdout_access",
+      "scheduling_checkpoint_resume_and_resource_outcomes",
+      "native_and_empirical_evidence_dependencies"
+    ],
+    "controlled_runner_separate_from_certificate_verifier": true
+  },
+  "compilation_contract": {
+    "stages": [
+      "original_source_bytes",
+      "parsed_ast",
+      "typed_effect_checked_ir",
+      "execution_plan_and_common_claim_roots",
+      "execution_and_certificate_evidence"
+    ],
+    "lean_checked_preservation_required": true,
+    "original_source_to_final_claim_binding_required": true,
+    "every_admitted_pass_has_proof_or_checked_translation_certificate": true,
+    "translation_validator_soundness_proved": true,
+    "compiler_tests_alone_suffice": false,
+    "checking_only_emitted_json_suffices": false,
+    "independent_reference_execution_required": true,
+    "unverified_optimizations_may_certify": false,
+    "preserved_properties": [
+      "binding_types_units_frames_and_time",
+      "model_target_and_boundary_meaning",
+      "probability_laws_dependence_and_procedure",
+      "execution_effects_failure_selection_and_stopping",
+      "assumptions_empirical_authority_and_proof_obligations",
+      "source_maps_module_versions_and_exact_request"
+    ],
+    "proof_policy": "Mechanize each admitted compiler pass or check per-compilation translation evidence with a proven GeoLean validator. Prove semantic preservation or an explicit bounded/refinement relation including retained numerical errors/effects. An unverified frontend can only participate when the checked proof binds its output to the actual original source semantics.",
+    "runtime_boundary": "The formal result names its operational/probabilistic semantics and admitted external-call contracts. OS, compiler bootstrap, foreign solver internals and empirical premises retain explicit trust/evidence obligations."
+  },
+  "pilot_authoring": {
+    "program_path_pattern": "examples/pilots/<case>/language/main.sci",
+    "case_acceptance_suite_pattern": "tests/test_language_case_<case>.py",
+    "fresh_real_inputs_required": true,
+    "all_required_regime_and_link_evidence_preserved": true,
+    "independent_scientist_authoring_required": true,
+    "raw_certificate_authoring_required": false,
+    "rule": "Each source program exposes its scientific declarations, computation, data/statistical/validation protocol and intended claim; an opaque run-external-script wrapper does not demonstrate the language. Existing full-pilot useful positive/adverse-control/native/empirical criteria still apply."
+  },
+  "parallel_execution": {
+    "existing_46_task_ids_retained": true,
+    "additional_language_tasks": 6,
+    "combined_preparatory_tasks": 52,
+    "whole_package_start_dependencies_added": false,
+    "syntax_semantics_compilation_start_together": true,
+    "required_shared_interfaces": [
+      "versioned_ast_and_source_locations",
+      "typed_ir_denotation_and_effects",
+      "execution_trace_and_foreign_call_contract",
+      "compiler_proof_obligation_and_source_map",
+      "certificate_and_scientific_evidence_roots"
+    ],
+    "dispatch": "release/parallel-work-packages.json#/language_task_dispatch",
+    "rule": "Use all resource-feasible ready slots across the existing 46 tasks and six syntax/semantics/compiler/reference tasks. Freeze provisional interfaces early; preparation proceeds concurrently and only acceptance consumes completed proofs. Keep independent reference paths and canonical writers."
+  },
+  "milestones": [
+    {
+      "id": "LANG-CONTRACT",
+      "checks": [
+        "W38-LANG01",
+        "W39-LANG01",
+        "W40-LANG01"
+      ],
+      "exit": "Adopt scientific grammar/type/effect/AST/module interfaces and representative programs; unsupported constructs explicit."
+    },
+    {
+      "id": "LANG-EXECUTE",
+      "checks": [
+        "W39-LANG02",
+        "W43-LANG01",
+        "W44-LANG01",
+        "W46-LANG01",
+        "W49-LANG01",
+        "W50-LANG01",
+        "W51-LANG01"
+      ],
+      "exit": "Run actual scientific programs with trace-consistent physics/data/statistics/validation/foreign methods."
+    },
+    {
+      "id": "LANG-VERIFY",
+      "checks": [
+        "W39-LANG03",
+        "W48-LANG01"
+      ],
+      "exit": "Original-source semantics is bound through verified compilation to installed execution and common certificate roots."
+    },
+    {
+      "id": "LANG-USE",
+      "checks": [
+        "W53-LANG01",
+        "W52-LANG01",
+        "W54-LANG01"
+      ],
+      "exit": "Independent users author/modify real source programs for all nine pilots and reviewers reproduce scientific and formal evidence."
+    },
+    {
+      "id": "LANG-COMPLETE",
+      "checks": [
+        "W55-LANG01"
+      ],
+      "exit": "Semantic final acceptance consumes all language and original project evidence; no qualification granted by this plan."
+    }
+  ],
+  "design_specification": {
+    "document_id": "SCL-1.0-DRAFT-6",
+    "path": "docs/scientific-language.md",
+    "grammar": "specification/scientific-language.ebnf",
+    "conformance_matrix": "specification/scientific-language-conformance.json",
+    "target_language_version": "1.0",
+    "current_experimental_source_version": "1.0",
+    "status": "DESIGN_BASELINE",
+    "implementation_established": false,
+    "compatibility": "Explicit version selection and migration. Preserve historical source and certificate meaning.",
+    "earth_coverage_matrix": "specification/scientific-language-earth-coverage.json",
+    "adversarial_review": "docs/reviews/2026-11-13-frontier-research-review.md",
+    "cross_science_contract": "specification/scientific-language-cross-science.json",
+    "solution_coverage_contract": "specification/scientific-solution-coverage.json",
+    "dogfood_review": "docs/reviews/2026-11-13-language-dogfood-review.md",
+    "dogfood_followup": "examples/language_dogfood/acceptance.json",
+    "historical_experimental_source_versions": [
+      "0.1"
+    ],
+    "experimental_implementation_profile": "release/language-v1-implementation.json"
+  },
+  "earth_challenge_coverage": {
+    "source": "corpus/requirements.json",
+    "design_matrix": "specification/scientific-language-earth-coverage.json",
+    "completion_evidence": "release/scientific-language-earth-coverage.json",
+    "required_counts": {
+      "tasks": 100,
+      "components": 161,
+      "subtests": 63
+    },
+    "all_tasks_components_subtests_required": true,
+    "required_evaluation_families": [
+      "causal",
+      "experiment",
+      "forecast",
+      "history",
+      "inverse",
+      "measurement",
+      "process",
+      "survey"
+    ],
+    "required_for_completion": true,
+    "acceptance_checks": [
+      "W52-LANG01",
+      "W54-LANG01",
+      "W55-LANG01"
+    ],
+    "required_evidence": [
+      "source_encoding_for_each_task",
+      "component_and_subtest_semantic_bindings",
+      "exact_corpus_content_identities",
+      "admitted_typed_method_interfaces",
+      "checked_compilation_and_reference_execution",
+      "task_specific_adverse_candidates",
+      "independent_domain_review",
+      "all_original_scientific_evidence_obligations"
+    ],
+    "inventory_counts_or_hashes_establish_semantic_support": false,
+    "unsupported_required_encoding_can_close_completion": false,
+    "scientific_solution_is_claimed_by_language_coverage": false,
+    "nine_pilots_limit_earth_scope": false,
+    "parallel_policy": "Prepare each GC task in a separate namespace under the existing PP10 reservations. No whole-package start dependency. Independent references use separate artifact paths; acceptance consumes the actual typed interfaces, compiler evidence and scientific review."
+  },
+  "cross_science": {
+    "contract": "specification/scientific-language-cross-science.json",
+    "required_for_completion": true,
+    "required_real_demonstrations": [
+      "ASTRONOMY",
+      "BIOLOGY",
+      "CHEMISTRY"
+    ],
+    "required_authority_control": "PURE_MATHEMATICS",
+    "completion_evidence": "release/scientific-language-cross-science.json",
+    "completion_requirements": [
+      "SCL-081",
+      "SCL-082",
+      "SCL-083",
+      "SCL-084",
+      "SCL-085",
+      "SCL-086"
+    ],
+    "scope": "All scientific disciplines through typed versioned libraries and admitted evidence profiles. Earth Challenge remains the first complete portfolio. A finite demonstration set does not establish support for every problem.",
+    "asci_approach": "Explicit intended use, phenomena assessment, validation hierarchy, code verification, solution verification, validation, uncertainty and adequacy; formal mathematics and checked compilation remain distinct SciCert obligations."
+  },
+  "solution_coverage": {
+    "contract": "specification/scientific-solution-coverage.json",
+    "required_for_completion": true,
+    "completion_evidence": "release/scientific-solution-coverage.json",
+    "requirements": [
+      "SCL-087",
+      "SCL-088",
+      "SCL-089",
+      "SCL-090",
+      "SCL-091",
+      "SCL-092",
+      "SCL-093",
+      "SCL-094",
+      "SCL-095",
+      "SCL-096",
+      "SCL-097",
+      "SCL-098",
+      "SCL-099",
+      "SCL-100",
+      "SCL-101",
+      "SCL-102",
+      "SCL-103",
+      "SCL-104",
+      "SCL-105",
+      "SCL-106",
+      "SCL-107",
+      "SCL-108",
+      "SCL-109",
+      "SCL-110",
+      "SCL-111",
+      "SCL-112",
+      "SCL-113",
+      "SCL-114",
+      "SCL-115",
+      "SCL-116",
+      "SCL-117",
+      "SCL-118"
+    ],
+    "required_routes": [
+      "NATIVE_SOURCE",
+      "ANALYTIC_DERIVATION",
+      "FORMAL_PROOF",
+      "SYMBOLIC_RESULT",
+      "EXECUTABLE_WORKFLOW",
+      "SUPPLIED_RESULT",
+      "BLACK_BOX_SERVICE",
+      "LEARNED_MODEL",
+      "OBSERVATIONAL_ANALYSIS",
+      "PHYSICAL_EXPERIMENT",
+      "INVERSE_EXPLANATION",
+      "OPTIMIZATION_DESIGN",
+      "SYNTHESIS_REVIEW",
+      "QUALITATIVE_ARGUMENT",
+      "NEGATIVE_PARTIAL_RESULT",
+      "STREAMING_STUDY",
+      "RESTRICTED_EVIDENCE",
+      "HYBRID_SUBMISSION"
+    ],
+    "verification_aspects": [
+      "CLAIM_MEANING",
+      "FORMAL_MATHEMATICS",
+      "MODEL_ADEQUACY",
+      "IMPLEMENTATION",
+      "INSTANCE_ERROR",
+      "MEASUREMENT",
+      "DATA_LINEAGE",
+      "STUDY_DESIGN",
+      "STATISTICAL_INFERENCE",
+      "CAUSAL_IDENTIFICATION",
+      "EMPIRICAL_VALIDATION",
+      "UNCERTAINTY_COMPOSITION",
+      "SENSITIVITY_IDENTIFIABILITY",
+      "TRANSFER_GENERALIZATION",
+      "REPRODUCIBILITY_REPLICATION",
+      "EVIDENCE_DEPENDENCE",
+      "AUTHORITY_APPLICABILITY",
+      "OPERATIONAL_RESOURCES",
+      "DECISION_ADEQUACY",
+      "LIFECYCLE"
+    ],
+    "required_mechanism_controls": [
+      "CONTINUOUS_FIELDS",
+      "DISCRETE_NETWORKS",
+      "HYBRID_EVENTS",
+      "STOCHASTIC_HIERARCHIES",
+      "COMPLEX_OPERATORS",
+      "NON_EUCLIDEAN_REFERENCES",
+      "MOLECULAR_THERMODYNAMICS",
+      "POPULATION_EVOLUTION",
+      "HUMAN_CONSTRUCT_CAUSAL",
+      "INFORMATION_ALGORITHMIC",
+      "LAB_APPARATUS",
+      "MULTISCALE_COUPLED",
+      "QUALITATIVE_HISTORICAL",
+      "MEASUREMENT_SURVEY"
+    ],
+    "required_cross_route_controls": [
+      "FORMAT_INVARIANCE",
+      "MIXED_DEPENDENCE",
+      "NEGATIVE_AUTHORITY",
+      "INFORMAL_INTERPRETATION",
+      "SELECTIVE_ACCESS",
+      "LIFECYCLE_CONFLICT"
+    ],
+    "native_rewrite_required_for_external_submissions": false,
+    "artifact_format_can_weaken_evidence_requirements": false,
+    "valid_negative_results_are_supported": true,
+    "all_future_scientific_statements_are_automatically_decidable": false,
+    "acceptance": "Consume actual installed route, mechanism and interaction evidence, original-to-adopted meaning, complete applicability and scoped conclusions; preserve all Earth, cross-science and existing scientific gates.",
+    "required_application_controls": [
+      "RELATIVISTIC_CAUSALITY",
+      "DISCOVERY_SIGNIFICANCE",
+      "FORMAL_TARGET_FIDELITY",
+      "OUT_OF_DOMAIN_ADEQUACY",
+      "CAPABILITY_AUTHORITY",
+      "RSI_MEASURED_GAIN"
+    ],
+    "application_controls_required_for_completion": true,
+    "required_frontier_controls": [
+      "OPEN_RESEARCH_EXECUTION",
+      "ADAPTIVE_RESEARCH_GRAPH",
+      "PHYSICAL_INTERACTION",
+      "INFERENCE_TARGET_AND_DIAGNOSTICS",
+      "DERIVATIVE_MEANING",
+      "MODEL_RELATIONS_AND_LIMITS",
+      "LONG_HORIZON_TARGETS",
+      "QUANTUM_STATE_AND_MEASUREMENT"
+    ],
+    "frontier_controls_required_for_completion": true
+  }
+}

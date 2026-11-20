@@ -1,0 +1,291 @@
+{
+  "format": "scicert-ecosystem-integration/0.1",
+  "contract_version": "0.1.0",
+  "purpose": "Define the verification boundary among Mixle, Imbra, SciCert, and the Earth corpus. This contract does not certify a scientific result.",
+  "projects": {
+    "mixle": {
+      "contract_version": "0.1.0",
+      "role": "Model, solver, statistical-method, and UQ producer",
+      "authorities": [
+        "model development",
+        "solver development",
+        "statistical estimation",
+        "uncertainty quantification",
+        "model hosting"
+      ]
+    },
+    "imbra": {
+      "contract_version": "0.1.0",
+      "role": "GeoGPT, agent execution, and evaluation owner",
+      "authorities": [
+        "agent orchestration",
+        "general agent campaigns",
+        "task evaluation"
+      ]
+    },
+    "scicert": {
+      "contract_version": "0.1.0",
+      "role": "Verification and profile authority",
+      "authorities": [
+        "certificate verification",
+        "profile admission",
+        "certified protocol state",
+        "tool graduation"
+      ]
+    },
+    "earth": {
+      "contract_version": "0.1.0",
+      "role": "Scientific requirements authority",
+      "authorities": [
+        "task requirements",
+        "component requirements",
+        "evaluation requirements"
+      ]
+    }
+  },
+  "required_identities": [
+    "producer_identity",
+    "run_identity",
+    "campaign_identity",
+    "profile_identity"
+  ],
+  "campaign_ownership": {
+    "CERTIFIED_PROTOCOL": {
+      "owner": "SCICERT",
+      "rule": "SciCert owns certified protocol state. A binding must include its protocol identity."
+    },
+    "AGENT_EXPLORATION": {
+      "owner": "IMBRA",
+      "rule": "Imbra owns general agent campaigns. Task success does not certify a result."
+    }
+  },
+  "tool_lanes": {
+    "exploration": {
+      "certified_claims_allowed": false,
+      "rule": "An experimental tool remains in exploration until every graduation obligation passes."
+    },
+    "certified": {
+      "requirements": [
+        "fixed source identity",
+        "fixed build identity",
+        "admitted profile",
+        "qualified evidence",
+        "approved independent review"
+      ],
+      "task_success_is_sufficient": false,
+      "rule": "Tool graduation permits certified-lane use. It does not qualify a scientific result."
+    }
+  },
+  "qualification": {
+    "ecosystem_qualified": false,
+    "earth_solutions_certified": 0,
+    "experimental_tools_certified": false,
+    "task_attempts_certified": false
+  },
+  "earth_case_selection": {
+    "selection_status": "ENGINEERING_PROPOSAL",
+    "rule": "The five cases guide engineering. Domain owners must review each case. No threshold is adopted by this selection.",
+    "near_term": [
+      {
+        "case_id": "GC031",
+        "title": "Observe Earth’s changing geometry, gravity and angular-momentum exchange",
+        "requirement_ids": [
+          "GC031/EC115",
+          "GC031/EC116"
+        ],
+        "research_blockers": [
+          "B07",
+          "B11"
+        ],
+        "candidate_profile_needs": [
+          "release-time provenance",
+          "observation covariance",
+          "withheld-product validation",
+          "angular-momentum budget closure"
+        ],
+        "profile_status": "NOT_QUALIFIED_FOR_FULL_SCIENTIFIC_TASK",
+        "thresholds_adopted": false,
+        "domain_review": "PENDING",
+        "replay_status": "NOT_RUN",
+        "pilot_scope": {
+          "unit": "one archived rapid-product issue block",
+          "required_records": [
+            "release-time identity",
+            "covariance schema",
+            "one withheld final-product comparison"
+          ],
+          "data_status": "NOT_PROVIDED"
+        }
+      },
+      {
+        "case_id": "GC042",
+        "title": "Infer unseen geology and design observations that resolve competing models",
+        "requirement_ids": [
+          "GC042/EC030",
+          "GC042/EC126"
+        ],
+        "research_blockers": [
+          "B07",
+          "B11"
+        ],
+        "candidate_profile_needs": [
+          "inverse-problem nonidentifiability",
+          "observation design",
+          "held-out observable prediction",
+          "uncertainty calibration"
+        ],
+        "profile_status": "NOT_QUALIFIED_FOR_FULL_SCIENTIFIC_TASK",
+        "thresholds_adopted": false,
+        "domain_review": "PENDING",
+        "replay_status": "NOT_RUN",
+        "pilot_scope": {
+          "unit": "one synthetic or archived field block",
+          "required_records": [
+            "acquisition identity",
+            "producer identity",
+            "held-out observables",
+            "explicit nonidentifiable alternatives"
+          ],
+          "data_status": "NOT_PROVIDED"
+        }
+      }
+    ],
+    "stretch": [
+      {
+        "case_id": "GC006",
+        "title": "Establish verifiable climate causation and the limits of climate control",
+        "requirement_ids": [
+          "GC006/EC100",
+          "GC006/EC127"
+        ],
+        "research_blockers": [
+          "B07",
+          "B08",
+          "B11"
+        ],
+        "candidate_profile_needs": [
+          "causal identification",
+          "model discrepancy",
+          "intervention uncertainty",
+          "cross-model transport"
+        ],
+        "profile_status": "NOT_QUALIFIED_FOR_FULL_SCIENTIFIC_TASK",
+        "thresholds_adopted": false,
+        "domain_review": "PENDING",
+        "replay_status": "NOT_RUN",
+        "stretch_decision": "PROFILE_OR_BLOCKER_OWNER_REQUIRED"
+      },
+      {
+        "case_id": "GC025",
+        "title": "Predict damaging earthquakes before rupture, or establish the limits of doing so",
+        "requirement_ids": [
+          "GC025/EC001"
+        ],
+        "research_blockers": [
+          "B03",
+          "B04",
+          "B07",
+          "B11"
+        ],
+        "candidate_profile_needs": [
+          "rare-event forecasting",
+          "dependent and adaptive statistics",
+          "prospective issuance",
+          "complete forecast ledger"
+        ],
+        "profile_status": "NOT_QUALIFIED_FOR_FULL_SCIENTIFIC_TASK",
+        "thresholds_adopted": false,
+        "domain_review": "PENDING",
+        "replay_status": "NOT_RUN",
+        "stretch_decision": "PROFILE_OR_BLOCKER_OWNER_REQUIRED"
+      },
+      {
+        "case_id": "GC076",
+        "title": "Verify durable geological carbon storage and removal",
+        "requirement_ids": [
+          "GC076/EC094",
+          "GC076/EC096"
+        ],
+        "research_blockers": [
+          "B07",
+          "B11"
+        ],
+        "candidate_profile_needs": [
+          "coupled-simulation qualification",
+          "long-horizon extrapolation",
+          "leak detection limits",
+          "independent mass balance"
+        ],
+        "profile_status": "NOT_QUALIFIED_FOR_FULL_SCIENTIFIC_TASK",
+        "thresholds_adopted": false,
+        "domain_review": "PENDING",
+        "replay_status": "NOT_RUN",
+        "stretch_decision": "PROFILE_OR_BLOCKER_OWNER_REQUIRED"
+      }
+    ]
+  },
+  "campaign_binding_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://scicert.local/schema/synthetic-campaign-binding-0.1.json",
+    "title": "Synthetic cross-project campaign binding",
+    "description": "Check record shape and ownership. This schema does not certify a campaign or a result.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "format",
+      "producer_identity",
+      "run_identity",
+      "campaign_identity",
+      "campaign_owner",
+      "campaign_kind",
+      "protocol_identity",
+      "profile_identity",
+      "task_success",
+      "scientific_result_qualified"
+    ],
+    "properties": {
+      "format": {
+        "const": "scicert-campaign-binding/0.1"
+      },
+      "producer_identity": {
+        "$ref": "#/$defs/digest"
+      },
+      "run_identity": {
+        "$ref": "#/$defs/digest"
+      },
+      "campaign_identity": {
+        "$ref": "#/$defs/digest"
+      },
+      "campaign_owner": {
+        "enum": [
+          "SCICERT",
+          "IMBRA"
+        ]
+      },
+      "campaign_kind": {
+        "enum": [
+          "CERTIFIED_PROTOCOL",
+          "AGENT_EXPLORATION"
+        ]
+      },
+      "protocol_identity": {
+        "$ref": "#/$defs/digest"
+      },
+      "profile_identity": {
+        "$ref": "#/$defs/digest"
+      },
+      "task_success": {
+        "type": "boolean"
+      },
+      "scientific_result_qualified": {
+        "const": false
+      }
+    },
+    "$defs": {
+      "digest": {
+        "type": "string",
+        "pattern": "^sha256:[0-9a-f]{64}$"
+      }
+    }
+  }
+}

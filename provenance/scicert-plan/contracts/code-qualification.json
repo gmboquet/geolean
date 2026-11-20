@@ -1,0 +1,8 @@
+{
+  "format": "scicert-code-qualification/0.1",
+  "evidence": ["manufactured-or-exact-reference", "observed-order", "conservation", "numerical-comparison"],
+  "runs": "Every claimed convergence or MMS study binds distinct real retained run records, fixed source/build identities, analytical references and mesh/error data. Reusing one record as two runs and producer pass flags or residual indicators are not rigorous instance bounds.",
+  "replaceability": "At least two independent implementations, including the identified producer, may produce the same versioned witness schema. Neither implementation receives verifier authority from passing its own tests.",
+  "dependencies": "Physlib/SciLean and other optional modules are explicitly omitted or independently pinned with axiom and license review. Missing optional dependencies do not become mandatory unsatisfied requirements.",
+  "qualification": "Code evidence, per-instance mathematical certificates and scientific method qualification are separate. Source/build changes invalidate prior code evidence."
+}
