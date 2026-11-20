@@ -1,0 +1,76 @@
+{
+  "baseline": {
+    "lean_build": "Build completed successfully (3301 jobs).",
+    "lean_fixtures": "2 accepted proofs, 17 rejected proofs, 74 axiom audits",
+    "python_tests": "44 passed in 1.63s"
+  },
+  "compiler": {
+    "release_asset": {
+      "digest": "sha256:237f8ef43fb40d16681871fb04b2c56f023afc02a5a3877831d35dd493823c23",
+      "url": "https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux_aarch64.tar.zst"
+    },
+    "restored_binary_sha256": "sha256:e215cbe9eab0914b49761e9e486d388e2e701cf876d1079d1ba733c48edb2d7b",
+    "version": "Lean (version 4.24.0, aarch64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)"
+  },
+  "container_image": "ubuntu@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+  "environment": {
+    "export": {
+      "destination": "/geolean-evidence/environment",
+      "entries": 77092,
+      "manifest_sha256": "sha256:496320963b10b3e33fb8489578781e9e586128ec0a397436db18a19acbdfd2a7",
+      "passed": true
+    },
+    "restore": {
+      "destination": "/geolean-evidence/restored",
+      "entries": 77092,
+      "file_bytes": 8912283773,
+      "manifest_sha256": "sha256:496320963b10b3e33fb8489578781e9e586128ec0a397436db18a19acbdfd2a7",
+      "network_used": false,
+      "passed": true,
+      "replay_established": false
+    },
+    "verify": {
+      "entries": 77092,
+      "file_bytes": 8912283773,
+      "manifest_sha256": "sha256:496320963b10b3e33fb8489578781e9e586128ec0a397436db18a19acbdfd2a7",
+      "passed": true
+    }
+  },
+  "format": "geolean-proof-environment-fixture-replay/1",
+  "geolean_commit": "6aad0521b9ce1609537d792fee2369847953fdf5",
+  "independent_host_or_release_approval": false,
+  "log_sha256": {
+    "build.log": "sha256:1afd2a1c3847255f57c2cf8c172ddc8c727730835c992eeceae34673794793dd",
+    "cache.log": "sha256:42cd55db032a39f2d793e508ca33d5b2977927b866181a958b7bb2baf13d407b",
+    "compiler.log": "sha256:005efcce42adbcc1f456bbfebef0d98c967c5b3b1292ff9c7f9f8ab2dbe85b07",
+    "environment-wrong-pin.log": "sha256:853cb9e31eb7bea048e010b0f867125a220ad5b4da9db36ec6df0f35d7aec3a0",
+    "fixtures.log": "sha256:0bf109428d3836057093e35f0d0109465a7bacb04498309f27a092601c294af1",
+    "pytest.log": "sha256:51c274ec8e81d12790520a7ece37a360d239e67dfb9a2634c99309e52dabc334",
+    "restored-fixtures.log": "sha256:508cca04ed301b63eefd725fe27e5f9a8bc5c1fb3e3fee21ed4ec5f467c9c8ac"
+  },
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "offline_replay": {
+    "compiler_root": "restored/toolchain",
+    "fixture_command": "python3 tools/check_lean.py --lean \"$LEAN_SYSROOT/bin/lean\"",
+    "import_roots": [
+      "restored/project/.lake/build/lib/lean",
+      "restored/project/.lake/packages/*/.lake/build/lib/lean"
+    ],
+    "network_interfaces": [
+      "/sys/class/net/lo"
+    ],
+    "summary": "2 accepted proofs, 17 rejected proofs, 74 axiom audits"
+  },
+  "open": [
+    "Approval of exact environment by an independent host owner",
+    "Qualification against the current SciCert candidate and corresponding consumer inputs"
+  ],
+  "platform": "Linux aarch64",
+  "rejected_control": {
+    "change": "First hexadecimal character of the supplied expected manifest digest",
+    "destination_created": false,
+    "diagnostic": "geolean.core.proof_environment.EnvironmentIntegrityError: ENVIRONMENT_MANIFEST_DIGEST: Manifest digest mismatch"
+  },
+  "scope": "Local build, export, offline restore and kernel fixture replay in a Linux virtual machine",
+  "task": "GL-ENV-LINUX"
+}
