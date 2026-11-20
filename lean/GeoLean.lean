@@ -1,6 +1,7 @@
 import GeoLean.Wire.CanonicalCompleteness
 import GeoLean.Wire.Graph.GeneratedView
 import GeoLean.Wire.Graph.PresentationEncoding
+import GeoLean.Wire.Scientific.Requests
 import GeoLean.Finite
 import GeoLean.Units
 import GeoLean.Physics

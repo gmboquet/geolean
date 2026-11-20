@@ -110,3 +110,14 @@ import GeoLean.Wire.CanonicalCompleteness
 #print axioms GeoLean.Wire.Graph.checkGeneratedPacketRoot_complete
 #print axioms GeoLean.Wire.Graph.presentationBytes_witness_independent
 #print axioms GeoLean.Wire.Graph.checked_presentation_bytes_grammar
+
+#print axioms GeoLean.Scientific.typing_iff_elaboration
+#print axioms GeoLean.Scientific.infer_complete
+#print axioms GeoLean.Scientific.denote_noninterference
+#print axioms GeoLean.Scientific.safe_noninterference
+#print axioms GeoLean.Scientific.substitution_compose
+#print axioms GeoLean.Scientific.decodeTerm_sound
+#print axioms GeoLean.Scientific.decodeTerm_complete
+#print axioms GeoLean.Scientific.decoded_evaluation
+#print axioms GeoLean.Scientific.rational_real_evaluation
+#print axioms GeoLean.Scientific.typedBytes_binding
