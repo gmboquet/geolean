@@ -195,7 +195,17 @@ normalizer lower bound is positive. The proof root
 trajectory, chronology and fossil records. Both histories use the same
 continuum quantity.
 
+For the ordering section, pass the same fitted inputs to
+`SharedAgeOrderingPublication.replay`. Group indices refer to the full
+original roster. The inner age lists follow fit and calibration order.
+The checker verifies younger, same-age, and older events and each
+registered signed BP lag window. It combines the conditional history
+bands with the first fitted history's weight in each fixed continuum
+cell. Lag-conditioned updates require a strictly positive event lower
+bound. The proof root `original_registered_ordering` binds these results
+to the original records.
+
 ```sh
-"$LAKE" build +GeoLean.Dynamics.SharedAgePosteriorPublication
+"$LAKE" build +GeoLean.Dynamics.SharedAgeOrderingPublication
 "$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/RegisteredSharedAge.lean
 ```

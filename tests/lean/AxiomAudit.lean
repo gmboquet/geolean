@@ -11,6 +11,7 @@ import GeoLean.Dynamics.AffineForcedFlow
 import GeoLean.Dynamics.ForcedSharedAgeSupport
 import GeoLean.Dynamics.SharedAgeFitPublication
 import GeoLean.Dynamics.SharedAgePosteriorPublication
+import GeoLean.Dynamics.SharedAgeOrderingPublication
 
 #print axioms GeoLean.Wire.Grammar.decoder_sound
 #print axioms GeoLean.Wire.Grammar.decoder_complete
@@ -242,3 +243,6 @@ import GeoLean.Dynamics.SharedAgePosteriorPublication
 #print axioms GeoLean.Dynamics.SharedAgeFitPublication.original_registered_fit_publication
 #print axioms GeoLean.Dynamics.SharedAgePosteriorPublication.replay_sound
 #print axioms GeoLean.Dynamics.SharedAgePosteriorPublication.original_registered_posterior
+#print axioms GeoLean.Dynamics.SharedAgePosteriorPublication.replayWithCells_sound
+#print axioms GeoLean.Dynamics.SharedAgeOrderingPublication.replay_sound
+#print axioms GeoLean.Dynamics.SharedAgeOrderingPublication.original_registered_ordering

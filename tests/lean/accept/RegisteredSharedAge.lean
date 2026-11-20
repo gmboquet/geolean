@@ -1,4 +1,4 @@
-import GeoLean.Dynamics.SharedAgePosteriorPublication
+import GeoLean.Dynamics.SharedAgeOrderingPublication
 import GeoLean.Wire.CanonicalCompleteness
 
 /-! A constant-slope reservoir with one fitted and one withheld reading.
@@ -393,6 +393,126 @@ theorem posterior_certified_on_physical_pair :
 #print axioms changed_posterior_digest_refused
 #print axioms omitted_posterior_cell_refused
 #print axioms posterior_certified_on_physical_pair
+
+private def ageBind (name : String) (age : Int) : Value :=
+  .object (fields [("date_group", name), ("readout_group", name)] ++ [("reference_age_bp", .integer age)])
+
+private def withLag (lower upper : Int) : List (String × Value) :=
+  fields [("first_group", "first"), ("second_group", "second")] ++
+    [("lower_years", .integer lower), ("upper_years", .integer upper)]
+
+private def orderingAlignment : Value :=
+  match alignment with
+  | .object rows =>
+    .object (("groups", .array [ageBind "first" 100, ageBind "withheld" 102, ageBind "second" 101]) ::
+      rows.map fun (key, value) =>
+        (key, match key, value with
+          | "posterior_model", .object model =>
+            .object (("lag_windows", .array [.object (withLag (-1) (-1)), .object (withLag 0 0)]) :: model)
+          | _, row => row))
+  | _ => .null
+
+private def orderingContext : GeoLean.Dynamics.SharedAgeFitPublication.Context :=
+  { context with
+    alignment := orderingAlignment
+    groups := [⟨100, 100, 100, 1, [⟨1, false, 3/2, 1/2⟩], "fit"⟩,
+      ⟨102, 102, 102, 1, [⟨1, false, 4, 0⟩], "confirmation"⟩,
+      ⟨101, 101, 101, 1, [⟨1, false, 3/2, 1/2⟩], "calibration"⟩] }
+
+private def orderingHistories : Histories :=
+  ⟨{ gradual with
+      coarseAges := [[100], [], [101]]
+      cells := gradual.cells.map fun row => { row with
+        outerAges := [[100], [], [101]]
+        chosenAges := [some 100, none, some 101] } },
+    { pulsed with
+      coarseAges := [[100], [102], [101]]
+      cells := pulsed.cells.map fun row => { row with
+        outerAges := [[], if row.interval.1 = 0 then [] else [102], []]
+        chosenAges := [none, none, none] } }⟩
+
+private def orderingAges : List InnerAges :=
+  [⟨[[100], [101]], [[], []]⟩, ⟨[[100], [101]], [[], []]⟩]
+
+private def orderingIntervals : List (String × String) := [("0/1", "1/2"), ("1/2", "1/1")]
+
+private def bitBand (flag : Bool) : Value :=
+  if flag then intervalValue "1/1" "1/1" else intervalValue "0/1" "0/1"
+
+private def orderingEvent (holds : Bool) (altered : Bool := false) : List (String × Value) :=
+  let published := bitBand (if altered then !holds else holds)
+  [("cells", .array (orderingIntervals.map fun (lo, hi) =>
+    .object [("continuum_qoi_enclosure", intervalValue lo hi),
+      ("conditional_probability_by_history", .object [("gradual", bitBand holds), ("pulsed", intervalValue "0/1" "1/1")]),
+      ("probability", published)])), ("probability", published)]
+
+private def pairFields : List (String × Value) :=
+  fields [("first_group", "first"), ("second_group", "second")] ++
+    [("group_indices", .array [.integer 0, .integer 2])]
+
+private def orderingWindow (lower upper : Int) (holds wrongUpdate : Bool) : Value :=
+  let status := if holds then "BOUNDED" else "ZERO_LAG_EVIDENCE"
+  let table : Value := if holds then .object [("gradual", bitBand (!wrongUpdate)), ("pulsed", bitBand wrongUpdate)] else .null
+  .object (pairFields ++ [("lower_years", .integer lower), ("upper_years", .integer upper)] ++ orderingEvent holds ++
+    [("history_given_window", .object [("status", .string status),
+      ("cells", .array (orderingIntervals.map fun (lo, hi) =>
+        .object [("continuum_qoi_enclosure", intervalValue lo hi), ("status", .string status),
+          ("history_probabilities", table)])), ("history_probabilities", table)])])
+
+private def orderingReport (alteredEvent wrongUpdate : Bool) : Value :=
+  let sectionDoc : Value := .object (fields [
+    ("format", "scicert-e2e-fitted-age-ordering-posterior/1"),
+    ("orientation", "first-minus-second-years-before-present/v1"),
+    ("posterior_sha256", "posterior"), ("alignment_sha256", "alignment"), ("continuum_fem_packet_sha256", "packet"),
+    ("scope", "fitted-registered-readouts-and-original-counts/v1"), ("status", "BOUNDED")] ++
+    [("history_order", .array [.string "gradual", .string "pulsed"]), ("confirmation_used_in_fit", .bool false),
+      ("pairs", .array [.object (pairFields ++ [("orderings", .array [
+        .object (fields [("ordering", "FIRST_YOUNGER")] ++ orderingEvent true alteredEvent),
+        .object (fields [("ordering", "SAME_AGE")] ++ orderingEvent false),
+        .object (fields [("ordering", "FIRST_OLDER")] ++ orderingEvent false)])])]),
+      ("lag_windows", .array [orderingWindow (-1) (-1) true wrongUpdate, orderingWindow 0 0 false false])])
+  match report with
+  | .object rows => .object (rows ++ [("fitted_age_ordering_posterior", sectionDoc)])
+  | _ => .null
+
+private def expectedCells : List (ℚ × ℚ) := [(0, 1/2), (1/2, 1)]
+
+private def expectedOrder (p : ℚ) : AgeOrderingPublication.Event :=
+  ⟨expectedCells.map (fun interval => ⟨interval, [("gradual", (p, p)), ("pulsed", (0, 1))], some (p, p)⟩),
+    some (p, p)⟩
+
+private def expectedOrdering : AgeOrderingPublication.Projection :=
+  let conditioned := some [("gradual", (1, 1)), ("pulsed", (0, 0))]
+  ⟨[⟨"first", "second", (0, 2),
+      [("FIRST_YOUNGER", expectedOrder 1), ("SAME_AGE", expectedOrder 0), ("FIRST_OLDER", expectedOrder 0)]⟩],
+    [⟨"first", "second", (0, 2, -1, -1), expectedOrder 1,
+       ⟨expectedCells.map (fun interval => (interval, conditioned)), conditioned⟩⟩,
+     ⟨"first", "second", (0, 2, 0, 0), expectedOrder 0,
+       ⟨expectedCells.map (fun interval => (interval, none)), none⟩⟩]⟩
+
+private def verifyOrdering (document : Value) : Option AgeOrderingPublication.Projection :=
+  SharedAgeOrderingPublication.replay orderingContext posteriorCustody orderingHistories positiveCounts orderingAges document
+
+theorem original_ordering_and_lags_replayed : verifyOrdering (orderingReport false false) = some expectedOrdering := by
+  decide +kernel
+
+theorem incorrect_ordering_refused : verifyOrdering (orderingReport true false) = none := by decide +kernel
+
+theorem incorrect_lag_update_refused : verifyOrdering (orderingReport false true) = none := by decide +kernel
+
+theorem unregistered_lag_refused :
+    (AgeOrderingPublication.changeFirstLagWindow (orderingReport false false)).bind verifyOrdering = none := by
+  decide +kernel
+
+theorem ordering_certified_at_physical_output :
+    SharedAgeOrderingPublication.Consequences orderingContext orderingHistories positiveCounts expectedOrdering :=
+  SharedAgeOrderingPublication.replay_sound zero_quantity_enclosed positive_count_bounds original_ordering_and_lags_replayed
+
+#print axioms original_ordering_and_lags_replayed
+#print axioms incorrect_ordering_refused
+#print axioms incorrect_lag_update_refused
+#print axioms unregistered_lag_refused
+#print axioms ordering_certified_at_physical_output
 
 end PosteriorPublication
 
