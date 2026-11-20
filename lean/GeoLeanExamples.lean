@@ -4,3 +4,5 @@ import GeoLeanExamples.Bernoulli
 import GeoLeanExamples.RecordedRun
 import GeoLeanExamples.Wire.Graph.GenerationTests
 import GeoLeanExamples.Wire.Scientific.TermFixtures
+import GeoLeanExamples.Wire.Scientific.ObjectFixtures
+import GeoLeanExamples.Wire.Scientific.GuardFixtures
