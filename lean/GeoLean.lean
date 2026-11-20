@@ -7,6 +7,7 @@ import GeoLean.Wire.Scientific.Objects.Packets
 import GeoLean.Wire.Scientific.Guards.Requests
 import GeoLean.Wire.Scientific.NumericText
 import GeoLean.Wire.Scientific.Methods.MethodConstruction
+import GeoLean.Wire.Scientific.Methods.RecordedReport
 import GeoLean.Finite
 import GeoLean.Units
 import GeoLean.Physics

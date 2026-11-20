@@ -174,3 +174,7 @@ import GeoLean.Wire.CanonicalCompleteness
 #print axioms GeoLean.Scientific.Methods.joint_from_bounds
 #print axioms GeoLean.Scientific.Methods.physical_from_mean
 #print axioms GeoLean.Scientific.Methods.decision_from_coverage
+
+#print axioms GeoLean.Statistics.BernoulliReport.checked_support
+#print axioms GeoLean.Statistics.BernoulliReport.checked_interval
+#print axioms GeoLean.Scientific.Methods.RecordedReportCertificate.support
