@@ -4,10 +4,36 @@ namespace GeoLean.Scientific.Predicates
 open GeoLean.Wire GeoLean.Scientific.Objects
 open scoped BigOperators
 
+def bernoulliExponent (count : Nat) (lower upper radius : Rat) : Rat :=
+  2 * (count : Rat) * radius ^ 2 / (upper - lower) ^ 2
+
 def rationalExponent {entries reference} (p : ProcedureView entries reference) : Rat :=
-  2 * (p.experiment.object.payload.value.count.val : Rat) * p.object.payload.value.radius.value ^ 2 /
-    (p.experiment.model.object.payload.value.outputRange.upper.value -
-     p.experiment.model.object.payload.value.outputRange.lower.value)^2
+  bernoulliExponent p.experiment.object.payload.value.count.val
+    p.experiment.model.object.payload.value.outputRange.lower.value
+    p.experiment.model.object.payload.value.outputRange.upper.value
+    p.object.payload.value.radius.value
+
+/-- Equality of the tail argument binds the fixed sample count, width and
+radius through their computed exponent. The lower witness must also cover
+the declared failure budget. -/
+def MeanTailCompatible (count : Nat) (lower upper radius failure argument bound : Rat) : Prop :=
+  lower < upper ∧ argument = bernoulliExponent count lower upper radius ∧ 2 / failure ≤ bound
+
+instance (count lower upper radius failure argument bound) :
+    Decidable (MeanTailCompatible count lower upper radius failure argument bound) := by
+  unfold MeanTailCompatible
+  infer_instance
+
+def procedureTailCompatible {entries reference} (p : ProcedureView entries reference) (argument bound : Rat) : Prop :=
+  MeanTailCompatible p.experiment.object.payload.value.count.val
+    p.experiment.model.object.payload.value.outputRange.lower.value
+    p.experiment.model.object.payload.value.outputRange.upper.value
+    p.object.payload.value.radius.value p.object.payload.value.failure.value argument bound
+
+instance {entries reference} (p : ProcedureView entries reference) (argument bound : Rat) :
+    Decidable (procedureTailCompatible p argument bound) := by
+  unfold procedureTailCompatible
+  infer_instance
 
 def rationalExpLower (argument : Rat) (degree : Nat) : Rat :=
   ∑ k ∈ Finset.range (degree+1),argument^k / (k.factorial : Rat)
@@ -49,7 +75,7 @@ def certifyConcentration {entries reference} (p : ProcedureView entries referenc
 theorem rationalExponent_cast {entries reference} (p : ProcedureView entries reference) :
     ((rationalExponent p : Rat) : ℝ) =
       2 * p.experiment.object.payload.value.count.val * procedureRadius p ^ 2 / (procedureUpper p-procedureLower p)^2 := by
-  simp only [rationalExponent,procedureRadius,procedureUpper,procedureLower,Rat.cast_div,Rat.cast_mul,Rat.cast_pow,
+  simp only [rationalExponent,bernoulliExponent,procedureRadius,procedureUpper,procedureLower,Rat.cast_div,Rat.cast_mul,Rat.cast_pow,
     Rat.cast_sub,Rat.cast_ofNat,Rat.cast_natCast]
 
 theorem rationalExpLower_cast (argument : Rat) (degree : Nat) :
@@ -63,6 +89,15 @@ theorem TaylorBound.sound {argument degree lower} (certificate : TaylorBound arg
   · exact_mod_cast certificate.nonnegative
   · rw [← rationalExpLower_cast]
     exact_mod_cast certificate.bound
+
+theorem MeanTailCompatible.sound {count lower upper radius failure argument bound degree}
+    (compatible : MeanTailCompatible count lower upper radius failure argument bound)
+    (witness : TaylorBound argument degree bound) :
+    (2 : ℝ) / (failure : ℝ) ≤ Real.exp ((bernoulliExponent count lower upper radius : Rat) : ℝ) := by
+  rw [← compatible.2.1]
+  have budget : ((2 / failure : Rat) : ℝ) ≤ (bound : ℝ) := by exact_mod_cast compatible.2.2
+  rw [Rat.cast_div, Rat.cast_ofNat] at budget
+  exact budget.trans witness.sound
 
 theorem concentrationCertificate_sound {entries reference} (p : ProcedureView entries reference)
     (cert : ConcentrationCertificate p) :

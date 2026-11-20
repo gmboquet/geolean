@@ -181,18 +181,15 @@ def certifyMean {entries approval reference} (fuel : Nat) (unique : Graph.Unique
       if modelSame : pointwise.data.reference = described.data.procedure.procedure.experiment.object.payload.value.model then
        if _candidate : pointwise.data.candidate.reference = described.data.procedure.procedure.object.payload.value.candidate then
         if _budget : pointwise.data.error ≤ described.data.procedure.procedure.object.payload.value.numerical.value then
-         if width : described.data.procedure.procedure.experiment.model.object.payload.value.outputRange.lower.value <
-             described.data.procedure.procedure.experiment.model.object.payload.value.outputRange.upper.value then
-          if argument : exponential.data.argument = rationalExponent described.data.procedure.procedure then
-           if lower : 2/described.data.procedure.procedure.object.payload.value.failure.value ≤ exponential.data.lower then
-            some ⟨liftCoreRule unique view goal (by
-              intro world _ premises
-              have sourceProof := pointwise.coherent world |>.mp (coreCertificate_premise unique world source view.active enclosureMember premises)
-              have tailProof := exponential.coherent world |>.mp (coreCertificate_premise unique world tailSource view.active tailMember premises)
-              exact (described.coherent world).mpr
-                (mean_from_pointwise unique pointwise.data described.data modelSame exponential.data width argument lower world sourceProof tailProof))⟩
-           else none
-          else none
+         if compatible : procedureTailCompatible described.data.procedure.procedure
+             exponential.data.argument exponential.data.lower then
+          some ⟨liftCoreRule unique view goal (by
+            intro world _ premises
+            have sourceProof := pointwise.coherent world |>.mp (coreCertificate_premise unique world source view.active enclosureMember premises)
+            have tailProof := exponential.coherent world |>.mp (coreCertificate_premise unique world tailSource view.active tailMember premises)
+            exact (described.coherent world).mpr
+              (mean_from_pointwise unique pointwise.data described.data modelSame exponential.data
+                compatible.1 compatible.2.1 compatible.2.2 world sourceProof tailProof))⟩
          else none
         else none
        else none

@@ -3145,7 +3145,8 @@
     "lean/GeoLean/Wire/Scientific/Methods/EnclosureMeanRules.lean": {
       "source": "research/semantic-bridge/scientific-methods/EnclosureMeanRules.lean",
       "upstream_sha256": "c90664f2368df548cbf0084a3b358da657c4577acf3b98a386ee699ad2842648",
-      "standalone_sha256": "eac63b50c7e536c4c8dd061e448fb1443e4037ca876a970083c4a8d804f9d32b"
+      "standalone_sha256": "cbe6c3be50df333fa3ad7328d4a3e25a9b9e468fb6fc600cfa42fa28ca4a8505",
+      "adaptation": "Bind bounded-mean tails to the decoded procedure parameters."
     },
     "lean/GeoLean/Wire/Scientific/Methods/EventImplicationRule.lean": {
       "source": "research/semantic-bridge/scientific-methods/EventImplicationRule.lean",
@@ -3241,8 +3242,8 @@
     "lean/GeoLean/Wire/Scientific/Predicates/Concentration.lean": {
       "source": "research/semantic-bridge/scientific-predicates/ScientificConcentration.lean",
       "upstream_sha256": "d871b383007d410689e5ce61500571d02450c5f0c5dae9208bb28aa7b413f692",
-      "standalone_sha256": "ac865d96830789cb3ba198baf255d390a951f865606411d9729f3227b5db96b7",
-      "adaptation": "Share the exact Taylor witness check and its source-bound theorem."
+      "standalone_sha256": "bcf908825bc11b01ccd23e530bc7e74bde8202125d492d3ae51f156ce6546c9d",
+      "adaptation": "Share the exact Taylor witness check and its source-bound theorem. Bind bounded-mean tails to the decoded procedure parameters."
     },
     "lean/GeoLean/Wire/Scientific/Predicates/MatrixMeaning.lean": {
       "source": "research/semantic-bridge/scientific-predicates/ScientificMatrixMeaning.lean",
@@ -3540,8 +3541,8 @@
     "tests/lean/AxiomAudit.lean": {
       "source": "lean/tests/AxiomAudit.lean",
       "upstream_sha256": "8e76317240650aa6e11ad9ebce2cb8478ab5784118f9de81f72af6719940bff2",
-      "standalone_sha256": "84284b13d86ac0ec8e865143a35f2bf75ea8623c1568edf96a1e48dc0831cb68",
-      "adaptation": "Audited named strict decoder and canonical preimage theorems in the standalone library. Audit the public graph decoding, selected-root and canonical presentation theorems. Audit scientific typing, information flow, decoding and evaluation. Prove and audit invariance under object storage permutation. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Verify rejection of a stability witness for a foreign matrix. Expose and audit the source-bound method dispatcher. Expose and audit the exact Bernoulli report arithmetic. Share the exact Taylor witness check and its source-bound theorem."
+      "standalone_sha256": "08ec473466eb08c575bbbb05e8832b1d2be3cf90443dc541c1b38e6a38b3275e",
+      "adaptation": "Audited named strict decoder and canonical preimage theorems in the standalone library. Audit the public graph decoding, selected-root and canonical presentation theorems. Audit scientific typing, information flow, decoding and evaluation. Prove and audit invariance under object storage permutation. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Verify rejection of a stability witness for a foreign matrix. Expose and audit the source-bound method dispatcher. Expose and audit the exact Bernoulli report arithmetic. Share the exact Taylor witness check and its source-bound theorem. Bind bounded-mean tails to the decoded procedure parameters."
     },
     "tests/lean/accept/CanonicalCompletenessTests.lean": {
       "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalCompletenessTests.lean",
