@@ -87,6 +87,20 @@ def test_self_consistent_unpinned_manifest_is_not_trusted(bundle, tmp_path):
         env.restore_environment(root, tmp_path / 'no', expected)
 
 
+def test_scicert_environment_uses_its_original_independent_pin(bundle):
+    root, manifest, geolean_pin = bundle
+    manifest['format'] = 'scicert-proof-environment/0.2'
+    encoded = env.canonical(manifest)
+    path = root / 'manifest.json'
+    path.write_bytes(encoded)
+    with pytest.raises(ValueError, match='Manifest digest mismatch'):
+        env.load_manifest(path, geolean_pin)
+
+    pin = env.digest(encoded)
+    assert env.verify_tree(root / 'data', env.load_manifest(path, pin))['manifest_sha256'] == pin
+    assert path.read_bytes() == encoded
+
+
 def test_platform_mismatch_is_not_portability_evidence(bundle):
     root, manifest, _ = bundle
     manifest['platform']['system'] = 'some-other-system'

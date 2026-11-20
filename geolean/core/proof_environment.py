@@ -15,6 +15,9 @@ from .codec import decode
 from .errors import VerificationError
 
 FORMAT = 'geolean-proof-environment/0.2'
+# SciCert used the same inventory schema before GeoLean became standalone.
+# The host must still supply a pin for the original, unmodified manifest bytes.
+READABLE_FORMATS = frozenset({FORMAT, 'scicert-proof-environment/0.2'})
 MAX_MANIFEST = 64 * 1024 * 1024
 HASH = re.compile(r'sha256:[0-9a-f]{64}')
 
@@ -55,7 +58,10 @@ def safe_path(text):
 
 
 def _metadata(manifest):
-    if type(manifest) is not dict or set(manifest) != {'format', 'platform', 'compiler', 'trust', 'inventory'} or manifest['format'] != FORMAT:
+    if (type(manifest) is not dict
+        or set(manifest) != {'format', 'platform', 'compiler', 'trust', 'inventory'}
+        or type(manifest['format']) is not str
+        or manifest['format'] not in READABLE_FORMATS):
         fail('Wrong proof environment manifest', 'ENVIRONMENT_MANIFEST_INVALID')
     actual_platform = manifest['platform']
     if type(actual_platform) is not dict or set(actual_platform) != {'system', 'machine'} or not all(type(v) is str for v in actual_platform.values()):

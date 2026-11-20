@@ -5,6 +5,7 @@ are data, never proof source. This module does not authorize producer Lean code.
 """
 from importlib.resources import files
 from pathlib import Path
+import re
 import subprocess
 import time
 
@@ -14,7 +15,7 @@ from .errors import VerificationError, require
 from .identity import build_identity, registry_identity
 from .lean_audit import audit
 from .lean_bridge import LeanInstallation, CHECKER_STACK_KIB, require_compiler_success
-from .owned_library import owned_library, retain_library
+from .owned_library import ordered_imports, owned_library, retain_library
 from .store import ContentStore
 
 PACKAGE = Path(str(files('geolean'))).resolve()
@@ -23,6 +24,11 @@ PACKAGE = Path(str(files('geolean'))).resolve()
 def check_owned_source(installation, modules, method_names, input_names,
                        generated, proof_source, budget: Budget, helpers=(), *, source_limit=100_000):
     require(isinstance(installation, LeanInstallation), 'UNSUPPORTED_LEAN_BACKEND')
+    require(type(input_names) in (list, tuple) and bool(input_names)
+            and all(type(name) is str and re.fullmatch(r'[A-Za-z][A-Za-z0-9_.]*', name)
+                    for name in input_names)
+            and len(set(input_names)) == len(input_names), 'INPUT_AXIOM_POLICY',
+            'A replay must name its input declarations for axiom auditing')
     generated = generated.encode('utf-8')
     require(len(generated) <= source_limit, 'KERNEL_SOURCE_BYTE_LIMIT')
     path = Path(proof_source)
@@ -31,6 +37,7 @@ def check_owned_source(installation, modules, method_names, input_names,
     require(not path.exists() and not path.is_symlink() and
             not object_path.exists() and not object_path.is_symlink(), 'PROOF_OUTPUT_EXISTS')
     checker, registry = build_identity(), registry_identity()
+    modules = ordered_imports(installation, modules, budget)
     names = [str(Path(*m.split('.')).with_suffix('.lean')) for m in modules]
     sources = {name: raw_digest((installation.sources/name).read_bytes()) for name in names}
     helper_paths = {Path(p).resolve() for p in helpers} | {

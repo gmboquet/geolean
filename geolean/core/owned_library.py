@@ -3,7 +3,7 @@
 This cache never stores an input proof or accepts authority from a producer
 packet. Imported compiled objects remain in the measured compiler trust boundary.
 """
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 import base64
@@ -38,6 +38,9 @@ def object_name(module):
 
 def ordered_imports(installation, modules, budget):
     """Resolve owned imports in dependency order for an explicit proof recipe."""
+    require(type(modules) in (list, tuple) and 0 < len(modules) <= 1024
+            and all(type(module) is str for module in modules)
+            and len(set(modules)) == len(modules), 'OWNED_LIBRARY_RECIPE')
     sources = installation.sources.resolve()
     active, completed = set(), set()
     ordered = []
@@ -361,18 +364,29 @@ def owned_library(installation, modules, methods, budget):
 def build_library(installation, modules, methods, destination, budget=None):
     """Host operation: build/export a recipe; exporting never grants approval."""
     budget = budget or Budget(Limits(seconds=600))
-    destination = Path(destination)
+    destination = Path(destination).absolute()
     require(not destination.exists() and not destination.is_symlink(), 'OWNED_LIBRARY_OUTPUT_EXISTS')
-    with installation.session(budget), owned_library(installation, modules, methods, budget) as use:
-        require(not destination.resolve().is_relative_to(use._root.resolve()),
-                'OWNED_LIBRARY_OUTPUT_EXISTS', 'An export must be outside its active import directory')
-        destination.mkdir(parents=True)
-        shutil.copytree(use._root, destination/'objects')
-        raw = canonical(use._metadata, METADATA_LIMITS)
-        (destination/'manifest.json').write_bytes(raw)
-        read_approved(destination, raw_digest(raw), use._metadata['binding'], budget)
-        result = {**use.receipt, 'artifact_manifest_sha256':raw_digest(raw),
-                  'host_authorization_established':False, 'production_admitted':False}
+    modules = ordered_imports(installation, modules, budget)
+    with ExitStack() as staging:
+        with installation.session(budget), owned_library(installation, modules, methods, budget) as use:
+            require(not destination.resolve().is_relative_to(use._root.resolve()),
+                    'OWNED_LIBRARY_OUTPUT_EXISTS', 'An export must be outside its active import directory')
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            temporary = staging.enter_context(tempfile.TemporaryDirectory(
+                prefix='.geolean-library-export-', dir=destination.parent))
+            artifact = Path(temporary) / 'library'
+            artifact.mkdir()
+            shutil.copytree(use._root, artifact / 'objects')
+            raw = canonical(use._metadata, METADATA_LIMITS)
+            pin = raw_digest(raw)
+            (artifact / 'manifest.json').write_bytes(raw)
+            read_approved(artifact, pin, use._metadata['binding'], budget)
+            result = {**use.receipt, 'artifact_manifest_sha256': pin,
+                      'host_authorization_established': False, 'production_admitted': False}
+        # Publish only after the private cohort and environment pass the
+        # lease's exit checks. The staging tree is removed on every failure.
+        require(not destination.exists() and not destination.is_symlink(), 'OWNED_LIBRARY_OUTPUT_EXISTS')
+        artifact.rename(destination)
     return result
 
 
