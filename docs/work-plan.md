@@ -1,12 +1,11 @@
 # GeoLean work plan
 
-GeoLean owns Lean definitions and proofs, verifier-owned reconstruction,
-the proof library and runtime, and the formal replay and axiom evidence.
-SciCert consumes those results in its public certification workflows.
-Its [system execution plan](../../scicert/docs/implementation-tasks.md)
-owns contracts and adapters, scientific and field execution, actual
+Use this plan to assign GeoLean's Lean definitions and proofs, verifier-owned
+reconstruction, proof library and runtime, formal replay, and axiom evidence.
+Use the [SciCert work plan](../../scicert/docs/implementation-tasks.md) to assign
+public contracts and adapters, scientific and field execution, actual
 provenance and statistical procedures, independent system review, and release
-decisions.
+decisions. GeoLean's pinned SciCert references supply shared requirements.
 
 The [handoff manifest](../provenance/scicert-formal-task-handoffs.json)
 assigns each cross-repository formal artifact one GeoLean producer, names its
@@ -32,8 +31,10 @@ python3 tools/work_plan.py check --scicert-root ../scicert
 ```
 
 The paired check reads both registers, compares their handoff manifests and
-checks the combined dependency graph. It verifies unique ownership, exact
-SciCert request and GeoLean handoff dependencies, and prerequisite order.
+checks the combined dependency graph. It verifies unique task IDs and
+prerequisite order, including the exact SciCert request for each binding,
+the exact GeoLean handoff for each intake, and the intake required by every
+listed SciCert acceptance scenario.
 
 The register contains 154 formal outputs with 1,440 ordered tasks. Each row
 assigns one operation, owner, prerequisites, instructions and exit evidence.
