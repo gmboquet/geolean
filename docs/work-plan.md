@@ -1,106 +1,75 @@
-# GeoLean implementation plan for SciCert
+# GeoLean work plan
 
-## Completion target
+GeoLean owns Lean definitions and proofs, verifier-owned reconstruction,
+the proof library and runtime, and the formal replay and axiom evidence.
+SciCert consumes those results in its public certification workflows.
+Its [system execution plan](../../scicert/docs/implementation-tasks.md)
+owns contracts and adapters, scientific and field execution, actual
+provenance and statistical procedures, independent system review, and release
+decisions.
 
-An installed SciCert release can replay every required formal obligation
-against the original scientific input on an independently configured host.
-Each replay binds the exact proposition and remaining premises to the
-request, proof source/object, compiler, library, environment, named axiom
-audit, and actual outcome. SciCert combines this proof evidence with its
-simulation, statistical, empirical, and review evidence and owns profile
-admission, qualification, release, and training decisions.
+The [handoff manifest](../provenance/scicert-formal-task-handoffs.json)
+assigns each cross-repository formal artifact one GeoLean producer and names
+its SciCert consumers. The manifest follows the formal responsibilities in
+the [pinned SciCert planning baseline](../provenance/scicert-plan/README.md)
+at `70bedd863f9854d7c922280b2efc7a35a4ca5fca`. Shared W/check IDs identify
+requirements and consumer acceptance. Executable GeoLean task IDs start
+with `GL-`.
 
-The plan uses SciCert's requirements at
-`70bedd863f9854d7c922280b2efc7a35a4ca5fca`. It preserves all 55 work items,
-186 named checks with 274 written test scenarios, the 46 preparatory tasks
-and six language tasks, and their existing owners. The [pinned references](../provenance/scicert-plan/README.md)
-include SciCert's full implementation and completion plans, the ten
-package instructions, and the canonical contracts and acceptance ledger.
+## Assign a task
 
-## Execute the plan
+Run these commands from the GeoLean root.
 
-1. Use the [execution procedure](work-plan/execution.md) to select a task,
-   start the first parallel handoffs, and prepare evidence for its consumer.
-2. Read the task's [package implementation](work-plan/packages.md) and
-   [acceptance entry](work-plan/acceptance-index.md). Tasks are listed by
-   dependency order. Select an ID and open the instructions for that ID.
+```sh
+python3 tools/work_plan.py list GL-W39-LANG03
+python3 tools/work_plan.py show GL-W39-LANG03-CHANGE-01
+python3 tools/work_plan.py show GL-E2E-INVERSE-UQ-REPLAY-POSITIVE
+python3 tools/work_plan.py list GL-PILOT-FLOODING-R03
+python3 tools/work_plan.py check
+```
 
-   ```sh
-   python3 tools/work_plan.py list BUILD-LINUX
-   python3 tools/work_plan.py list W39-LANG03
-   python3 tools/work_plan.py show W39-LANG03-T02-FIXTURE
-   python3 tools/work_plan.py list PILOT-FLOODING-R03
-   python3 tools/work_plan.py show E2E-INVERSE-UQ-RUN
-   python3 tools/work_plan.py show RELEASE-G07
-   python3 tools/work_plan.py check
-   ```
+The register contains 154 formal outputs with 1,386 ordered tasks. Each row
+assigns one operation, owner, prerequisites, instructions and exit evidence.
+Estimate 15–25 minutes of active work. If an edit exposes another proof
+subgoal, record its exact file, command and expected result and assign a
+numbered continuation. For example, `GL-W39-LANG03-CHANGE-02` consumes
+`GL-W39-LANG03-CHANGE-01`. Use a separate continuation to collect a long job's
+results. A readiness or audit task requires all applicable continuations.
 
-3. Use the [pilot tasks](work-plan/pilots.md) for all 36 regime cells and
-   seven cross-pilot links. Use the [integration tracks](work-plan/tracks.md)
-   for the eight controlled study proof branches, real-use demonstrations,
-   research and scientific cases, language and Earth portfolio, and release gates.
-4. Record completion and blockers in the existing owner handoff with the
-   exact command, candidate and observed result. Preparation can begin as
-   soon as inputs are available. A `HANDOFF` or `CLOSE` that claims
-   acceptance requires the listed prerequisite evidence for that candidate.
-   See [dependency order](work-plan/execution.md#dependency-order) for
-   installed replay inputs, external evidence and release gates.
+| Start with | Deliverable |
+| --- | --- |
+| `GL-KERNEL-POLICY-SCOPE` and `GL-LIBRARY-LEASE-SCOPE` | Verifier-owned compiler invocation, axiom policy and identity-bound replay/cache policy. |
+| `GL-ENV-LINUX-SCOPE` and `GL-ENV-MACOS-SCOPE` | Standalone compiler/import bundles and approved same-platform restore and fixture evidence. |
+| `GL-W39-LANG03-SCOPE` | Exact source, typed IR, trace and translation-proof obligation for the selected compiler case. |
+| `GL-E2E-SOLVER-FEM-SCOPE` and the seven other formal branches | Proofs and named axioms for the source-bound controlled study before system composition. |
+| `GL-PILOT-FLOODING-R03-SCOPE` and each ready regime/link | Proof for the selected exact model, target and coupling obligation under recorded conditions. |
 
-### Task size and continuation
+Follow the [formal work packages](work-plan/packages.md), [execution steps](work-plan/execution.md),
+[proof obligations by pilot](work-plan/pilots.md), [formal track order](work-plan/tracks.md),
+and [handoff index](work-plan/acceptance-index.md).
 
-The task register targets 15–25 minutes of active work per task. Each entry
-defines a single scope decision, fixture, code/proof change, test, audit
-or artifact handoff. The package and track headings are delivery groups
-that contain multiple tasks. Host provisioning, scientific decisions,
-long builds and external producer runs can take longer in elapsed time.
+## Handoff and consumption
 
-- Take one subgoal, one fixture mutation, one import failure, or one
-  command invocation at a time. For a long run, record the command and
-  job or log path and review its result in a separate task.
-- At the end of the interval, record the partial result, exact next file
-  or command, expected observation, and upstream blocker if any. Add a
-  numbered continuation under the same ID. For example,
-  `W39-LANG03-CHANGE-02` depends on `W39-LANG03-CHANGE-01`. Use
-  `python3 tools/work_plan.py show W39-LANG03-CHANGE-02` to view its template.
-  Attach all required continuations in the existing handoff as they are
-  identified. A `READY` review requires the resolved chain and its evidence.
-- If a scientific input or adoption decision is missing, name the
-  responsible owner and continue work that uses an available reference.
-  Required proof or empirical gaps stay open at acceptance.
+Each artifact ID `GL-<name>` is produced by `GL-<name>-HANDOFF` and
+consumed by SciCert's `GEOLEAN-IN-<name>`. Record the exact GeoLean commit,
+formal input/claim and proposition, remaining premises, source and object
+identities, approved compiler and import environment, named axiom results,
+fixture command and actual outcome. SciCert's installed candidate supplies
+the actual request and checks the consumed proof and scientific scope
+against its own inputs.
+
+Proof design and reference fixtures can use the pinned contracts before
+field inputs and installed candidates arrive. When a formal result requires
+an adopted case-specific contract, record the exact input or supplying
+owner and keep the result open. Use the existing wire formats for actual
+proof and consumer records.
 
 ## Starting evidence
 
-- GeoLean extraction `24e36b4` compiled 40 core/example modules using the
-  pinned local Lean objects. It passed 37 Python tests, 19 Lean proof
-  fixtures, and 74 named axiom audits. Fresh Lake installation and
-  independent-host and installed-SciCert adoption still need evidence.
-- [The research import list](../lean/GeoLean/Research.lean) preserves
-  additional developments with inherited elaboration errors. Triage each
-  required module against its consumer and preserve original theorem
-  statements and proof provenance.
-- The pinned SciCert handoffs provide the three bounded-iteration cases
-  and scoped controlled-study replay evidence. An installed GeoLean-backed
-  SciCert candidate must reproduce its own formal evidence. Preserve
-  existing SciCert public APIs, on-wire formats, and historical
-  `SciCert.*` compatibility while integrating the standalone `GeoLean.*`
-  source. Use the compatibility procedure and old receipts as controls.
-
-## Immediate start points
-
-| Task | Owner | First output |
-| --- | --- | --- |
-| `BUILD-LINUX-LOCK` and `BUILD-MACOS-LOCK` | PP09 | Record each clean source, Lean/Lake and dependency identity. |
-| `W39-LANG03-SCOPE` | PP02 | Name the current bounded-iteration translation obligation and its exact inputs, then prepare an independent fixture. |
-| `W48-A01-SCOPE` | PP02/PP10 | Select the first isolated installed workflow and the proof identity it must preserve. |
-| `E2E-SOLVER-FEM-MAP` and the other `E2E-*-MAP` tasks | PP02 and the branch owners | Identify an actual source request and theorem per branch. |
-| `PILOT-<CASE>-R01-MAP` or another available cell | Existing case DATA owner | Record the adopted scope, required formal proof and first independent input. |
-| `W55-PIL02-SCOPE` | PP10 | Identify the exact acceptance fixture and host-selected typed proof evidence it should consume. |
-
-Full closeout requires all applicable proof results and independent
-reproductions on one release candidate and successful consumption by the
-installed SciCert checks. [Integration and release gates](work-plan/tracks.md)
-trace how each proof is used.
-
-The register check verifies pinned source identity, known contract
-dependencies and graph order. Actual proof, runtime and scientific
-acceptance must come from executed, candidate-bound evidence.
+The standalone extraction `24e36b4` compiled 40 core/example modules with
+local pinned Lean objects. It passed 37 Python tests, 19 proof fixtures and
+74 named axiom audits. Fresh Lake setup and independent host replay remain
+scheduled under the GeoLean environment tasks. The
+[research import list](../lean/GeoLean/Research.lean) preserves research
+modules with inherited elaboration errors. Prioritize repairs by exact
+formal consumers and preserve original theorem statements and provenance.
