@@ -8,6 +8,7 @@ import GeoLean.Statistics.E2ETrajectoryReadout
 import GeoLean.Statistics.E2ERegisteredPosterior
 import GeoLean.Dynamics.RegisteredFEMPublication
 import GeoLean.Dynamics.AffineForcedFlow
+import GeoLean.Dynamics.ForcedSharedAgeSupport
 
 #print axioms GeoLean.Wire.Grammar.decoder_sound
 #print axioms GeoLean.Wire.Grammar.decoder_complete
@@ -225,3 +226,10 @@ import GeoLean.Dynamics.AffineForcedFlow
 #print axioms GeoLean.Statistics.E2ETrajectoryReadout.published_mode_readout_sound
 #print axioms GeoLean.Statistics.E2ERegisteredPosterior.original_fitted_posterior
 #print axioms GeoLean.Dynamics.AffineForcedFlow.exists_history_solution
+#print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.splitAcquisitionAgeControl_replayed
+#print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.registeredDyadicCells_sound
+#print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.replayCellAges_sound
+#print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.replayCellFit_sound
+#print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.replayFitCells_sound
+#print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.replay_sound
+#print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.replayAgeOrder_sound

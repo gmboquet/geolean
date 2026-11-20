@@ -122,7 +122,8 @@
     "lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ForcedSharedAgeSupport.lean",
       "upstream_sha256": "8c4d4ecacff5781598585c5eb4dede51306f08e85d571f51bd6a9698eb20bce1",
-      "standalone_sha256": "9ec03fa8588682f5bbbdb289b9dc753aedbf27f1dd7c0f79fbd9e8888d2b7224"
+      "standalone_sha256": "ad4785f491cff7b2a5800e746a1aee26874927b751ae4cc08b7789214c8788e6",
+      "adaptation": "Restore Lean 4.24 elaboration and prove coverage of the registered dyadic partition and the computed all-cell outer fit projection."
     },
     "lean/GeoLean/Dynamics/ProducerWitness.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ProducerWitness.lean",

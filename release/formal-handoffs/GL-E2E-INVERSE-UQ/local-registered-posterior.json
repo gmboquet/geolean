@@ -1,6 +1,14 @@
 {
   "changed_readout_digest_refused": true,
+  "compiler_flags": [
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-M",
+    "24576"
+  ],
   "format": "geolean-local-registered-fitted-posterior/1",
+  "fresh_cli_replay": true,
   "history_ids": [
     "history_gradual",
     "history_pulsed"
@@ -160,7 +168,7 @@
           "printed": true
         }
       },
-      "object_sha256": "sha256:62638fd255f10e9af7e82b9949d993d9d61efa7974dc5de2c725f70d68b5098f",
+      "object_sha256": "sha256:cd10cd9024acdcd27b2cf708d54cd11c9e1734957a372bca6bf5deaf01a204bb",
       "source_sha256": "sha256:507f5ba1c58b9ef20f06b27f9200d1342ec45f6098104943c41b74bbbbc84430"
     },
     "RegisteredFixturePositive": {
@@ -232,9 +240,8 @@
           "printed": true
         }
       },
-      "object_sha256": "sha256:17107ae8d2372874bc3060238c4209bb5cd260710adf5668299820d0be9a275b",
-      "source_revision": "2756947b7a203d4cd4e14d66847e0dfb1ce4b150",
-      "source_sha256": "sha256:6a5a2d79a189b8ed4c7aeafee413814dd9f219df064798ff6d612295332fc158"
+      "object_sha256": "sha256:49276d8537372d2866e4504676a7ec35afdde58918b9acef1440438678fdafad",
+      "source_sha256": "sha256:d49fbb7c017ce667a30e76e1fcd16e0bed04758362a88a3d6261299ab1f1b904"
     },
     "RegisteredPosteriorExistence": {
       "audit": {
@@ -248,9 +255,10 @@
           "printed": true
         }
       },
-      "object_sha256": "sha256:bfa829cdedcce4360f98a02000c4c45f5bceeca69c80672b5210795f1210883a",
+      "object_sha256": "sha256:181807fcccf52423a5235ee2210a6951b9199c25d2ec02d163654ccc0ce14f77",
       "source_sha256": "sha256:8ccf319b04c6f2666e4cde6f4d419076468a809fffabcd9dd5cd83a9fd4cffd8"
     }
   },
-  "scope": "Affine controlled-study development fixture with an existing solution to the registered differential equations"
+  "replay_tool": "tools/replay_e2e_registered_posterior.py",
+  "scope": "Affine controlled-study fixture with a solution to the registered ODE and initial state"
 }
