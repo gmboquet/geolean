@@ -77,3 +77,14 @@ key. Use a host-pinned bundle that contains the compiled imports for
 python3 tools/replay_e2e_observations.py --fitted --bundle "$BUNDLE" \
   --expected "$APPROVED_SHA256" --destination /path/to/new/fitted-replay
 ```
+
+Replay the archived affine age-mode fixture in the pinned development
+Lake project. It measures the original affine observations against the
+frozen protocol, reconstructs the two age intervals and four history-mode
+pairs, and checks the retrospective nominal normalizer against the
+count-product enclosure. It also proves that the full count table cannot
+be used as the fitted roster.
+
+```sh
+python3 tools/replay_e2e_affine_modes.py --destination /path/to/new/affine-replay
+```

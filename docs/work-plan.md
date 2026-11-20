@@ -154,9 +154,15 @@ formal consumers and preserve original theorem statements and provenance.
   the original observation replay. The development kernel replay verifies
   eight fit and calibration count factors across the two registered histories,
   positive count products for both histories, and exclusion of all
-  confirmation count factors. The clipped calibration integrals and
-  weighted mixture bounds build under the pinned Lean toolchain. The
-  registered trajectory, continuous readout and final inverse result still
-  need to be bound to the same source and replayed together.
+  confirmation count factors. The development replay also reconstructs
+  both archived affine age modes, retains their four history-mode pairs,
+  and checks that the normalizer enclosure contains the published nominal
+  value. The joint posterior proof propagates pointwise readout error
+  through each mode integral and the common normalizer. The registered
+  FEM trajectory must still supply its exact readout and error bounds to
+  close the inverse result.
   [Source-bound fitted count theorem](../lean/GeoLean/Statistics/E2EFossilPosterior.lean)
+  · [Joint mode theorems](../lean/GeoLean/Statistics/E2EJointFittedModes.lean)
+  · [Development fitted-count replay](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-fitted-counts.json)
+  · [Archived affine mode replay](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-affine-modes.json)
   · [Replay command](proof-environment.md#controlled-study-observations)
