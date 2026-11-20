@@ -1,0 +1,339 @@
+{
+  "compiler_flags": [
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-M",
+    "24576"
+  ],
+  "fixture": {
+    "audit": {
+      "RegisteredSharedAgeFixture.changed_normalizer_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.changed_posterior_digest_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.changed_probabilities_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.confirmation_filter_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.exact_attainable_label_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.exact_cell_checked": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.exact_cell_has_witness": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.incomplete_witness_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.invented_support_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.keeps_only_fitted_cell": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.missing_cell_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.observed_fit_witness_and_exclusion": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.omitted_history_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.omitted_outer_cell_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.omitted_posterior_cell_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.original_report_parses": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.positive_posterior_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.posterior_certified_on_physical_pair": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.probabilities_without_positive_bound_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.reported_fit_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.second_cell_uncertainty_preserved": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.stale_history_mask_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.substituted_history_model_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.substituted_packet_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.unresolved_normalizer_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.zero_posterior_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:f1e113b38a01201f1fb2767e12d90bc514bdb49ab44bbea4e2434ca10e7ad71a",
+    "path": "tests/lean/accept/RegisteredSharedAge.lean",
+    "source_sha256": "sha256:80fa09b74f6c1dc9137a8557b62569f0e2d45eeb78bc48dd03452cdd5637063a"
+  },
+  "format": "geolean-local-shared-age-posterior-publication/1",
+  "independent_host_approval": false,
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "method_audit": {
+    "GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.replay_likelihood_and_trajectory": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Dynamics.SharedAgePosteriorPublication.original_registered_posterior": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Dynamics.SharedAgePosteriorPublication.replay_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "method_sources": {
+    "ForcedSharedAgeSupport": {
+      "object_sha256": "sha256:c89ea703dad7c594f7693ec07bc778af9d6aaada1ad38f9589aa7a049b2c4c9b",
+      "source_sha256": "sha256:e2e378447203fe7d4af2e547aef12f82d857a31641b47cd351281544450643c9"
+    },
+    "SharedAgeFitPublication": {
+      "object_sha256": "sha256:b520ee8ae8a38352f0877e5e37532788d243e14227c1cf33b81f8ef1401369b9",
+      "source_sha256": "sha256:6d73154f1df46328e460039d37358c83b3c851e3bbffcc85e04b8d836d2aaf37"
+    },
+    "SharedAgePosteriorPublication": {
+      "object_sha256": "sha256:e204892ed94cf8bbd63c7dabd5ef219ad78a3859910e9756bae0734728f99ecf",
+      "source_sha256": "sha256:20e0a113951f73453b7d27276809d6beb73ddf56e10a2c3cc9b7574bc95d7e24"
+    }
+  },
+  "original_report_sha256": "sha256:83cefdd38aea3918554b76e132028d2f4388a6a6a9a278193c84b8d75ec4f1e9",
+  "other_verified_outcomes": {
+    "positive_first_cell_with_unresolved_second": {
+      "history_probabilities": null,
+      "normalizer": [
+        "0",
+        "1/2"
+      ]
+    },
+    "positive_normalizer_unresolved": {
+      "history_probabilities": null,
+      "normalizer": [
+        "0",
+        "1/2"
+      ]
+    },
+    "zero_evidence": {
+      "history_probabilities": null,
+      "normalizer": [
+        "0",
+        "0"
+      ]
+    }
+  },
+  "scicert_candidate_binding_established": false,
+  "scope": "Two registered histories across two closed continuum cells in a development fixture",
+  "verified_posterior": {
+    "history_probabilities": {
+      "gradual": [
+        "1",
+        "1"
+      ],
+      "pulsed": [
+        "0",
+        "0"
+      ]
+    },
+    "normalizer": [
+      "1/2",
+      "1/2"
+    ],
+    "status": "BOUNDED"
+  }
+}

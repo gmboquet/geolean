@@ -10,6 +10,7 @@ import GeoLean.Dynamics.RegisteredFEMPublication
 import GeoLean.Dynamics.AffineForcedFlow
 import GeoLean.Dynamics.ForcedSharedAgeSupport
 import GeoLean.Dynamics.SharedAgeFitPublication
+import GeoLean.Dynamics.SharedAgePosteriorPublication
 
 #print axioms GeoLean.Wire.Grammar.decoder_sound
 #print axioms GeoLean.Wire.Grammar.decoder_complete
@@ -234,7 +235,10 @@ import GeoLean.Dynamics.SharedAgeFitPublication
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.replayFitCells_sound
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.replayFitCells_partition
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.replay_sound
+#print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.replay_likelihood_and_trajectory
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.replayAgeOrder_sound
 #print axioms GeoLean.Dynamics.SharedAgeFitPublication.replay_sound
 #print axioms GeoLean.Dynamics.SharedAgeFitPublication.original_fit_publication
 #print axioms GeoLean.Dynamics.SharedAgeFitPublication.original_registered_fit_publication
+#print axioms GeoLean.Dynamics.SharedAgePosteriorPublication.replay_sound
+#print axioms GeoLean.Dynamics.SharedAgePosteriorPublication.original_registered_posterior

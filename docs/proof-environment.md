@@ -183,7 +183,19 @@ reported witness.
 The two-history development control uses an exactly zero continuum
 functional. It proves one history fits and the other is excluded.
 
+For the fitted posterior, use the same context and report with
+`SharedAgePosteriorPublication.replay`. Supply the original fossil count
+terms and checked bands, together with each history's inner age lists in
+registered cell order. The checker reuses the fit's cell trajectories.
+For each cell it multiplies the fitted readout likelihood by the fitted
+count product and applies the registered prior weights. It encloses the
+normalizer across all cells and checks probability bands only when the
+normalizer lower bound is positive. The proof root
+`original_registered_posterior` binds the result to the original FEM,
+trajectory, chronology and fossil records. Both histories use the same
+continuum quantity.
+
 ```sh
-"$LAKE" build +GeoLean.Dynamics.SharedAgeFitPublication
+"$LAKE" build +GeoLean.Dynamics.SharedAgePosteriorPublication
 "$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/RegisteredSharedAge.lean
 ```

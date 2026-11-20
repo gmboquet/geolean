@@ -1802,7 +1802,7 @@ def replay (bits resultBits : Nat) (baseDoc candidateDoc cellDoc : Value)
   let base ← decodeOriginalHistory bits resultBits baseDoc
   let candidate ← decodeOriginalHistory bits resultBits candidateDoc
   let cell ← decodeOriginalHistory bits resultBits cellDoc
-  let result ← cell.replay
+  let _ ← cell.replayEnclosure
   let law := candidateRegistration reg base.history candidate.history
   if CellIsRecentered law candidate.history cell.history lo hi ∧
       TransferConditions law p cell.history lo hi then
@@ -2569,11 +2569,12 @@ theorem originalPair_with_ordering {bits resultBits : Nat} {baseDoc firstDoc sec
     (ageOrder_for_decoded firstOrder baseRead firstRead groupsRead cell firstModel)
     (ageOrder_for_decoded secondOrder baseRead secondRead groupsRead cell secondModel)
 
-theorem replay_sound {bits resultBits : Nat} {baseDoc candidateDoc cellDoc : Value}
+theorem replay_likelihood_and_trajectory {bits resultBits : Nat} {baseDoc candidateDoc cellDoc : Value}
     {reg : Registration} {p : Packet} {lo hi : ℚ} {groups : Option (List Group)}
     {inner : List (List ℕ)} {band : Band} {confirmation : Bool}
     (replayed : replay bits resultBits baseDoc candidateDoc cellDoc reg p lo hi groups inner confirmation = some band) :
-    OriginalLikelihood bits resultBits baseDoc candidateDoc reg lo hi groups band confirmation := by
+    OriginalLikelihood bits resultBits baseDoc candidateDoc reg lo hi groups band confirmation ∧
+      ∀ q ∈ Icc (lo : ℝ) (hi : ℝ), OriginalTrajectoryExists bits resultBits baseDoc candidateDoc reg q := by
   unfold OriginalLikelihood
   unfold replay at replayed
   obtain ⟨base, baseRead, remaining⟩ := Option.bind_eq_some_iff.mp replayed
@@ -2585,22 +2586,36 @@ theorem replay_sound {bits resultBits : Nat} {baseDoc candidateDoc cellDoc : Val
   next verified =>
     obtain ⟨trace, traceRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
     obtain ⟨roster, rosterRead, checked⟩ := Option.bind_eq_some_iff.mp remaining
-    refine ⟨base,candidate,roster,baseRead,candidateRead,rosterRead,?_⟩
-    intro q enclosed solution
-    dsimp only
-    intro initial laws
-    have zeroForcing := (History.check_view (OriginalHistory.replay_checked bounded)).1.1
-    have cellInitial :
-        dist cell.history.initial.value.real (solution (cell.history.initial.time : ℝ)) ≤
-          (cell.history.initial.numerical : ℝ) := by
-      simpa only [verified.1.2.1] using initial
-    have boundedLaws := constant_stage_laws enclosed verified.2 (recentered_laws verified.1 laws)
-    have covers time row (found : cell.history.observe trace time = some row) :=
-      cell.history.checked_observation_encloses traceRead zeroForcing cellInitial boundedLaws found
-    exact checkBand_sound verified.1 covers
-      (fun _ _ run => recentered_support verified.1 (bounded_age_sound enclosed verified.2 traceRead zeroForcing run))
-      initial laws checked
+    have conditions := (History.enclosure_view (OriginalHistory.replayEnclosure_checked bounded)).1
+    obtain ⟨zeroForcing, _, _, _, _, nonnegative, _⟩ := conditions
+    refine ⟨⟨base,candidate,roster,baseRead,candidateRead,rosterRead,?_⟩, ?_⟩
+    · intro q enclosed solution
+      dsimp only
+      intro initial laws
+      have cellInitial :
+          dist cell.history.initial.value.real (solution (cell.history.initial.time : ℝ)) ≤
+            (cell.history.initial.numerical : ℝ) := by
+        simpa only [verified.1.2.1] using initial
+      have boundedLaws := constant_stage_laws enclosed verified.2 (recentered_laws verified.1 laws)
+      have covers time row (found : cell.history.observe trace time = some row) :=
+        cell.history.checked_observation_encloses traceRead zeroForcing cellInitial boundedLaws found
+      exact checkBand_sound verified.1 covers
+        (fun _ _ run => recentered_support verified.1 (bounded_age_sound enclosed verified.2 traceRead zeroForcing run))
+        initial laws checked
+    · intro q _
+      let law := candidateRegistration reg base.history candidate.history
+      have initial : 0 ≤ candidate.history.initial.numerical := by
+        simpa only [verified.1.2.1] using nonnegative
+      exact ⟨base, candidate, baseRead, candidateRead,
+        AffineForcedFlow.exists_history_solution candidate.history law.slowForcing (law.transferReal q) initial⟩
   next _ => contradiction
+
+theorem replay_sound {bits resultBits : Nat} {baseDoc candidateDoc cellDoc : Value}
+    {reg : Registration} {p : Packet} {lo hi : ℚ} {groups : Option (List Group)}
+    {inner : List (List ℕ)} {band : Band} {confirmation : Bool}
+    (replayed : replay bits resultBits baseDoc candidateDoc cellDoc reg p lo hi groups inner confirmation = some band) :
+    OriginalLikelihood bits resultBits baseDoc candidateDoc reg lo hi groups band confirmation :=
+  (replay_likelihood_and_trajectory replayed).1
 
 #print axioms originalFit_requires_mask
 #print axioms ageDifference_at_of_support
