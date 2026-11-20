@@ -48,12 +48,18 @@ def frame(case):
     return "\t".join(fields) + "\n"
 
 
-def replay(lake):
+def lean_source_digest():
+    paths = sorted((ROOT / "lean").rglob("*.lean"))
+    return sha(encoded({path.relative_to(ROOT).as_posix(): sha(path.read_bytes()) for path in paths}))
+
+
+def replay(lake, lean=None):
     provenance_raw = PROVENANCE.read_bytes()
     provenance = json.loads(provenance_raw)
     archive = ROOT / provenance["archive"]["path"]
     archive_hash = sha(archive.read_bytes())
     harness_hash = sha(HARNESS.read_bytes())
+    source_hash = lean_source_digest()
     if archive_hash != "sha256:" + provenance["archive"]["sha256"]:
         raise ValueError("Retained proof sources archive does not match its pinned digest")
     subjects, recorded, corpus_hash = retained_corpus(archive)
@@ -63,12 +69,17 @@ def replay(lake):
         ):
             raise ValueError(f"Retained input identity differs for {case['label']}")
 
-    subprocess.run([lake, "build", "GeoLean"], cwd=ROOT, check=True)
-    compiler = subprocess.check_output([lake, "env", "lean", "--version"], cwd=ROOT, text=True).strip()
-    if provenance["lean_commit"][:12] not in compiler:
+    if lean is None:
+        subprocess.run([lake, "build", "GeoLean"], cwd=ROOT, check=True)
+        command = [lake, "env", "lean"]
+    else:
+        command = [lean]
+    compiler = subprocess.check_output([*command, "--version"], cwd=ROOT, text=True).strip()
+    compiler_commit = subprocess.check_output([*command, "--githash"], cwd=ROOT, text=True).strip()
+    if provenance["lean_commit"] != compiler_commit:
         raise ValueError(f"Unexpected Lean compiler {compiler}")
     run = subprocess.run(
-        [lake, "env", "lean", "-j", "1", "--tstack=65536", "--run", str(HARNESS.relative_to(ROOT))],
+        [*command, "-j", "1", "--tstack=65536", "--run", str(HARNESS.relative_to(ROOT))],
         input="".join(map(frame, subjects)), cwd=ROOT, text=True, capture_output=True, timeout=180,
     )
     if run.returncode or run.stderr:
@@ -100,14 +111,16 @@ def replay(lake):
         })
 
     if (provenance_raw != PROVENANCE.read_bytes() or archive_hash != sha(archive.read_bytes())
-            or harness_hash != sha(HARNESS.read_bytes())):
-        raise ValueError("Corpus or harness changed during replay")
+            or harness_hash != sha(HARNESS.read_bytes()) or source_hash != lean_source_digest()):
+        raise ValueError("Corpus, harness, or Lean sources changed during replay")
     return {
         "format": "geolean-fixed-method-replay/1",
         "scope": "Executable typed method replay against retained reference expectations",
         "per_packet_kernel_artifact": False,
         "production_admitted": False,
         "compiler": compiler,
+        "compiler_commit": compiler_commit,
+        "lean_sources_sha256": source_hash,
         "archive_sha256": archive_hash,
         "corpus_sha256": corpus_hash,
         "source_manifest_sha256": sha(provenance_raw),
@@ -121,10 +134,12 @@ def replay(lake):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--lake", default="lake", help="Pinned Lake executable")
+    runner = parser.add_mutually_exclusive_group()
+    runner.add_argument("--lake", default="lake", help="Pinned Lake executable")
+    runner.add_argument("--lean", help="Replay directly with this compiler and the current LEAN_PATH")
     parser.add_argument("--output", type=Path, required=True, help="New JSON report path")
     args = parser.parse_args()
-    report = replay(args.lake)
+    report = replay(args.lake, args.lean)
     with args.output.open("x", encoding="utf-8") as output:
         json.dump(report, output, indent=2, sort_keys=True)
         output.write("\n")
