@@ -1,0 +1,31 @@
+{
+  "compile": "Compiled 110 current modules, reused 36 exact restored modules.",
+  "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "fixtures": "6 accepted proofs, 17 rejected proofs, 134 axiom audits",
+  "format": "geolean-proof-environment-fixture-replay/1",
+  "geolean_commit": "50c30dbaa20cf4c2f067e9e2644457344b6ed75b",
+  "independent_host_or_release_approval": false,
+  "log_sha256": {
+    "current-fixtures.log": "sha256:7a6eb8abfae17fe83ba98501573381a38fa6daadb570f1187c1025cb326b103d",
+    "current-objects.log": "sha256:9b1de2bae20953b5791ba615ca965292875dfdc2a87d37945b3128e1bfeb3cd9",
+    "current-pytest.log": "sha256:cb31117b912c1db071dd2e2e18949e80b54f3c07863ccc146e3ff056c7986546"
+  },
+  "network_interfaces": [
+    "/sys/class/net/lo"
+  ],
+  "open": [
+    "Independently approve the current release environment.",
+    "Qualify the selected SciCert candidate and its exact formal handoffs."
+  ],
+  "python_tests": "45 passed in 3.66s",
+  "restored_bundle_integrity_after_replay": {
+    "entries": 77092,
+    "file_bytes": 8912283773,
+    "manifest_sha256": "sha256:496320963b10b3e33fb8489578781e9e586128ec0a397436db18a19acbdfd2a7",
+    "passed": true
+  },
+  "restored_dependencies": "local-aarch64-restore.json",
+  "scope": "Offline Lean compilation and fixture replay of the updated GeoLean source on Linux aarch64 in the same local VM.",
+  "source_and_import_check": "Compiled each changed or dependent module into a private GeoLean library. Reused an exact restored module only when its source and transitive owned dependencies matched.",
+  "task": "GL-ENV-LINUX"
+}
