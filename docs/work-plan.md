@@ -124,3 +124,16 @@ formal consumers and preserve original theorem statements and provenance.
   contain at most one bound per event. The retained product-law example
   checks an interval that misses the mean on a sample of probability 1/4.
   [Event risk and realized interval record](../release/formal-handoffs/GL-W13/event-risk-and-realized-coverage.json)
+- `GL-E2E-SOLVER-FEM` replays the archived affine-remapped report and its
+  separate original request. It checks the assembled reduced solve, mixed
+  weak problem, conforming trial, and continuum output interval
+  `[-125/64, 131/64]`. The kernel confirms rejection of the substituted
+  published bound and the changed request.
+  [macOS replay](../release/formal-handoffs/GL-E2E-SOLVER-FEM/macos-retained-two-cell.json)
+  · [Offline Linux replay](../release/formal-handoffs/GL-E2E-SOLVER-FEM/linux-retained-two-cell.json)
+- `GL-E2E-COUPLED-DYNAMICS` has a source-bound composition theorem for the
+  registered continuum output and the complete checked trajectory. Lean
+  decodes both frozen registrations and rejects a zero gain. Replay of the
+  matching registered numerical report and trajectory remains open.
+  [Composition theorem](../lean/GeoLean/Dynamics/RegisteredFEMReplay.lean)
+  · [Registration fixtures](../tests/lean/accept/RegisteredFEMInputs.lean)
