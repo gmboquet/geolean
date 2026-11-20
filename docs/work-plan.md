@@ -177,8 +177,8 @@ formal consumers and preserve original theorem statements and provenance.
   both continuous modes. It encloses a positive common normalizer and
   the four history-mode probabilities using the original fitted counts.
   The proof constructs an affine ODE solution at the registered initial
-  state and rejects a changed readout digest. The SciCert candidate's
-  shared-age projection and publication remain open.
+  state and rejects a changed readout digest. A fresh CLI run rebuilt
+  all four proof modules from the original inputs.
   [Source-bound fitted count theorem](../lean/GeoLean/Statistics/E2EFossilPosterior.lean)
   · [Joint mode theorems](../lean/GeoLean/Statistics/E2EJointFittedModes.lean)
   · [Registered readout bound](../lean/GeoLean/Statistics/E2ETrajectoryReadout.lean)
@@ -186,3 +186,12 @@ formal consumers and preserve original theorem statements and provenance.
   · [Archived affine mode replay](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-affine-modes.json)
   · [Registered posterior replay](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-registered-posterior.json)
   · [Replay command](proof-environment.md#registered-affine-posterior)
+- The shared-age checker proves that the registered dyadic cells cover
+  the entire continuum interval. Its outer fit projection requires an
+  audited trajectory and age set for every cell. A kernel fixture keeps
+  the fitted cell despite an empty confirmation window, rejects an omitted
+  cell and an invented age set, and checks the singleton partition for an
+  exact continuum value. The candidate's original cell trajectories and
+  the final shared-age publication still need a bound replay.
+  [Projection theorem](../lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean)
+  · [Positive and adverse controls](../tests/lean/accept/RegisteredSharedAge.lean)

@@ -249,7 +249,17 @@ def splitAcquisitionAgeControl : Option ReadoutAgeWindows :=
     some (reading.intersects value value)
 
 theorem splitAcquisitionAgeControl_replayed :
-    splitAcquisitionAgeControl = some ⟨[("first", [101]), ("second", [100])], [], true⟩ := by decide +kernel
+    splitAcquisitionAgeControl = some ⟨[("first", [101]), ("second", [100])], [], true⟩ := by
+  norm_num [splitAcquisitionAgeControl, checkReadoutAgeWindows, ValidScan, guard, Group.ages,
+    Group.timeAt, Reading.intersects, List.range_succ, retain]
+  have names : ("first" : String) ≠ "second" := by decide +kernel
+  have sorted : List.Pairwise (fun (a b : String × List ℕ) => (compare a.1 b.1 != .gt) = true)
+      [("first", [101]), ("second", [100])] := by
+    refine .cons ?_ (.cons (by simp) .nil)
+    intro row member
+    rcases List.mem_singleton.mp member with rfl
+    decide +kernel
+  simp [names, List.mergeSort_of_sorted sorted]
 
 #print axioms splitAcquisitionAgeControl_replayed
 
@@ -265,7 +275,7 @@ private theorem reading_enclosed {h : History} {trace : List TraceStep} {g : Gro
   cases channel : reading.secondChannel
   · simpa only [Reading.bounds,Reading.actual,channel,Bool.false_eq_true,if_false,
       observationBounds,History.PublishedRowEnclosed] using output.1
-  · simpa only [Reading.bounds,Reading.actual,channel,Bool.true_eq_true,if_true,
+  · simpa only [Reading.bounds,Reading.actual,channel,if_true,
       observationBounds,History.PublishedRowEnclosed] using output.2
 
 private theorem reading_possible {h : History} {trace : List TraceStep} {g : Group} {age : ℕ}
@@ -292,8 +302,8 @@ private theorem compatible_true {query : Reading → Option Bool} {rows : List R
   | nil => exact (Option.some.inj checked).symm
   | cons head tail ih =>
     unfold compatible at checked
-    obtain ⟨first,queried,continue⟩ := Option.bind_eq_some_iff.mp checked
-    obtain ⟨rest,recur,result⟩ := Option.bind_eq_some_iff.mp continue
+    obtain ⟨first,queried,remaining⟩ := Option.bind_eq_some_iff.mp checked
+    obtain ⟨rest,recur,result⟩ := Option.bind_eq_some_iff.mp remaining
     have accepted := possible head (by simp) first queried
     have tailAccepted := ih recur (fun r member => possible r (List.mem_cons_of_mem _ member))
     simpa [accepted,tailAccepted] using (Option.some.inj result).symm
@@ -305,8 +315,8 @@ private theorem retain_preserves {query : ℕ → Option Bool} {ages kept : List
   | nil => simp at member
   | cons head tail ih =>
     unfold retain at checked
-    obtain ⟨first,queried,continue⟩ := Option.bind_eq_some_iff.mp checked
-    obtain ⟨rest,recur,result⟩ := Option.bind_eq_some_iff.mp continue
+    obtain ⟨first,queried,remaining⟩ := Option.bind_eq_some_iff.mp checked
+    obtain ⟨rest,recur,result⟩ := Option.bind_eq_some_iff.mp remaining
     rw [← Option.some.inj result]
     rcases List.mem_cons.mp member with rfl | later
     · rw [possible first queried]
@@ -523,7 +533,7 @@ def replayCellAges (bits resultBits : Nat) (baseDoc candidateDoc cellDoc : Value
   let base ← decodeOriginalHistory bits resultBits baseDoc
   let candidate ← decodeOriginalHistory bits resultBits candidateDoc
   let cell ← decodeOriginalHistory bits resultBits cellDoc
-  let result ← cell.replay
+  let _ ← cell.replayEnclosure
   let law := candidateRegistration reg base.history candidate.history
   if CellIsRecentered law candidate.history cell.history lo hi ∧
       TransferConditions law p cell.history lo hi then
@@ -547,6 +557,7 @@ theorem replayCellAges_sound {bits resultBits : Nat} {baseDoc candidateDoc cellD
   obtain ⟨candidate, candidateRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨cell, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨result, bounded, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  dsimp only at remaining
   split at remaining
   next verified =>
     obtain ⟨trace, traceRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
@@ -556,7 +567,7 @@ theorem replayCellAges_sound {bits resultBits : Nat} {baseDoc candidateDoc cellD
     next same =>
       refine ⟨base,candidate,roster,baseRead,candidateRead,rosterRead,?_⟩
       intro q enclosed
-      have initial := (History.check_view (OriginalHistory.replay_checked bounded)).1.1
+      have initial := (History.enclosure_view (OriginalHistory.replayEnclosure_checked bounded)).1.1
       exact recentered_groups verified.1
         (bounded_groups_sound enclosed verified.2 traceRead initial (checked.trans (congrArg some same)))
     next _ => contradiction
@@ -638,7 +649,7 @@ private theorem checkWitness_sound {h : History} {trace : List TraceStep} {g : G
   cases choice with
   | none => trivial
   | some age =>
-    unfold checkWitness at checked
+    simp only [checkWitness] at checked
     split at checked
     next member =>
       obtain ⟨passed, scanned, accepted⟩ := Option.bind_eq_some_iff.mp checked
@@ -714,6 +725,7 @@ theorem replayCellWitness_sound {bits resultBits : Nat} {baseDoc candidateDoc ce
   obtain ⟨candidate, candidateRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨cell, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨result, bounded, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  dsimp only at remaining
   split at remaining
   next verified =>
     obtain ⟨trace, traceRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
@@ -823,6 +835,45 @@ def registeredAgeLagWindows (alignment : Value) (groups : Option (List Group)) :
 def InClosedCells (q : ℝ) (cells : List (ℚ × ℚ)) : Prop :=
   ∃ cell ∈ cells, q ∈ Icc (cell.1 : ℝ) (cell.2 : ℝ)
 
+/-- The dyadic subdivision preserves the entire continuum enclosure,
+including endpoints and the case of a single exact quantity. -/
+theorem dyadicCells_cover (depth : ℕ) {lo hi : ℚ} {q : ℝ} (ordered : lo ≤ hi) :
+    InClosedCells q (dyadicCells depth lo hi) ↔ q ∈ Icc (lo : ℝ) (hi : ℝ) := by
+  induction depth generalizing lo hi with
+  | zero => simp [dyadicCells, InClosedCells]
+  | succ depth ih =>
+    by_cases same : lo = hi
+    · simp only [dyadicCells, if_pos same, InClosedCells, List.mem_singleton, exists_eq_left]
+    let mid := (lo + hi) / 2
+    have leftOrder : lo ≤ mid := by dsimp [mid]; linarith
+    have rightOrder : mid ≤ hi := by dsimp [mid]; linarith
+    rw [dyadicCells, if_neg same]
+    change InClosedCells q (dyadicCells depth lo mid ++ dyadicCells depth mid hi) ↔ _
+    constructor
+    · rintro ⟨cell, member, bounded⟩
+      rcases List.mem_append.mp member with left | right
+      · exact Icc_subset_Icc_right (by exact_mod_cast rightOrder) ((ih leftOrder).mp ⟨cell, left, bounded⟩)
+      · exact Icc_subset_Icc_left (by exact_mod_cast leftOrder) ((ih rightOrder).mp ⟨cell, right, bounded⟩)
+    · intro bounded
+      rcases closed_cells_cover (middle := (mid : ℝ)) bounded with left | right
+      · obtain ⟨cell, member, enclosed⟩ := (ih leftOrder).mpr left
+        exact ⟨cell, List.mem_append_left _ member, enclosed⟩
+      · obtain ⟨cell, member, enclosed⟩ := (ih rightOrder).mpr right
+        exact ⟨cell, List.mem_append_right _ member, enclosed⟩
+
+theorem registeredDyadicCells_sound {alignment : Value} {lo hi : ℚ} {cells : List (ℚ × ℚ)}
+    (accepted : registeredDyadicCells alignment lo hi = some cells) (q : ℝ) :
+    InClosedCells q cells ↔ q ∈ Icc (lo : ℝ) (hi : ℝ) := by
+  cases alignment <;> simp only [registeredDyadicCells] at accepted <;> try contradiction
+  case object fields =>
+    obtain ⟨_, _, remaining⟩ := Option.bind_eq_some_iff.mp accepted
+    obtain ⟨depth, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+    by_cases ordered : lo ≤ hi
+    · have computed : dyadicCells depth lo hi = cells := by simpa [guard, ordered] using remaining
+      rw [← computed]
+      exact dyadicCells_cover depth ordered
+    · simp [guard, ordered] at remaining
+
 theorem InClosedCells.of_checked_members {q : ℝ} {cells cover : List (ℚ × ℚ)}
     (enclosed : InClosedCells q cells)
     (checked : cells.all (fun cell => decide (cell ∈ cover)) = true) :
@@ -931,12 +982,12 @@ def decodePosterior (bits : Nat) (histories : List String) (custody : PosteriorC
     let .null := probabilities | none
     return ⟨status,normalizer,none⟩
 
-def changeSection (value : Value) (section key : String) (change : Value → Option Value) : Option Value := do
+def changeSection (value : Value) (sectionName key : String) (change : Value → Option Value) : Option Value := do
   let .object root := value | none
-  let .object fields ← field? root section | none
+  let .object fields ← field? root sectionName | none
   let modified ← field? fields key >>= change
   let replacement : Value := .object (fields.map fun (name, entry) => if name = key then (name, modified) else (name, entry))
-  return .object (root.map fun (name, entry) => if name = section then (name, replacement) else (name, entry))
+  return .object (root.map fun (name, entry) => if name = sectionName then (name, replacement) else (name, entry))
 
 /-- Preserve the decoded document while changing one existing fit field. -/
 def changeFit (value : Value) (key : String) (change : Value → Option Value) : Option Value :=
@@ -1259,12 +1310,12 @@ def decode (names : List String) (axes : List (ℕ × String × String)) (partit
     (fitted : InversePublication.PosteriorProjection) (value : Value) : Option Projection := do
   let .object root := value | none
   literal? "scicert-e2e-shared-age-inverse-uq/1" (← field? root "format")
-  let section ← field? root "fitted_age_ordering_posterior"
+  let published ← field? root "fitted_age_ordering_posterior"
   let registered ← registered
   guard (!partition.isEmpty)
   let keys := ["format", "orientation", "posterior_sha256", "alignment_sha256", "continuum_fem_packet_sha256",
     "history_order", "scope", "confirmation_used_in_fit", "status", "pairs"]
-  let fields ← object? (if registered.isEmpty then keys else keys ++ ["lag_windows"]) section
+  let fields ← object? (if registered.isEmpty then keys else keys ++ ["lag_windows"]) published
   literal? "scicert-e2e-fitted-age-ordering-posterior/1" (← field? fields "format")
   literal? "first-minus-second-years-before-present/v1" (← field? fields "orientation")
   literal? "fitted-registered-readouts-and-original-counts/v1" (← field? fields "scope")
@@ -1304,15 +1355,15 @@ def changeFirstLagWindow (value : Value) : Option Value := do
   let .object root := value | none
   let key := "fitted_age_ordering_posterior"
   let .object fields ← field? root key | none
-  let updated ← match field? fields "lag_windows" with
+  let updated : List (String × Value) ← match field? fields "lag_windows" with
     | none => some (("lag_windows", .array [.null]) :: fields)
     | some (.array (.object first :: rest)) => do
       let .integer hi ← field? first "upper_years" | none
       let changed : Value := .array (.object (first.map fun (name, row) =>
         (name, if name = "upper_years" then Value.integer (hi + 1) else row)) :: rest)
-      return fields.map (fun (name, row) => (name, if name = "lag_windows" then changed else row))
+      pure (fields.map (fun (name, row) => (name, if name = "lag_windows" then changed else row)))
     | _ => none
-  return .object (root.map fun (name, section) => (name, if name = key then .object updated else section))
+  return .object (root.map fun (name, entry) => (name, if name = key then .object updated else entry))
 
 end AgeOrderingPublication
 
@@ -1431,7 +1482,7 @@ def continuumFitMasks (groups : Option (List Group)) (cells : List (List (List �
   let fitAndConfirmation := cells.map fun ages => ages.all fun kept => !kept.isEmpty
   return (fit,fitAndConfirmation)
 
-/-- The finite likelihood is conditioned on the original clock and the actual
+/- The finite likelihood is conditioned on the original clock and the actual
 physical solution. The posterior registration supplies the product law. -/
 namespace FittedReadouts
 
@@ -1528,6 +1579,7 @@ theorem agePopulation_nonempty (groups : List Group) (h : History) (solution : �
 theorem ageEventRectangle_subset (groups : List Group) (h : History) (solution : ℝ → RealPoint) :
     ageRectangle ((ageEventAxes groups h solution).map Prod.snd) ⊆
       ageRectangle ((ageEventAxes groups h solution).map Prod.fst) := by
+  classical
   apply ageRectangle_mono
   induction groups with
   | nil => exact .nil
@@ -1675,6 +1727,7 @@ private theorem innerAge_subset {h candidate : History} {trace : List TraceStep}
     {certain : List ℕ} {solution : ℝ → RealPoint} (maps : h.maps = candidate.maps)
     (covers : ∀ time row, h.observe trace time = some row → h.PublishedRowEnclosed solution (observationBounds row))
     (contains : checkInner h trace g certain = true) : certain.toFinset ⊆ accepted g candidate solution := by
+  classical
   intro age included
   have someWitness := List.all_eq_true.mp contains age (List.mem_toFinset.mp included)
   have witness : checkWitness h trace g (some age) = some () := by
@@ -1691,6 +1744,7 @@ private theorem outerAge_subset {reg : Registration} {h : History} {q : ℝ} {g 
     (initial : dist h.initial.value.real (solution (h.initial.time : ℝ)) ≤ (h.initial.numerical : ℝ))
     (laws : ∀ entry ∈ h.stages, FollowsConstant h.model reg.slowForcing entry.1 solution (reg.transferReal q)) :
     accepted g h solution ⊆ possible.toFinset := by
+  classical
   intro age included
   unfold accepted at included
   obtain ⟨registered, fits⟩ := Finset.mem_filter.mp included
@@ -1737,7 +1791,7 @@ private theorem checkBand_sound {h candidate : History} {trace : List TraceStep}
         obtain ⟨tail, tailRead, result⟩ := Option.bind_eq_some_iff.mp remaining
         have lower := innerAge_subset same.2.2.1 covers contains
         have upper := outerAge_subset (outer g possible computed) initial laws
-        have bounded := mul_enclosed (ageMass_enclosed lower upper) (ih tailRead)
+        have bounded := mul_enclosed (ageMass_enclosed (population := g.ages.toFinset) lower upper) (ih tailRead)
         rw [← Option.some.inj result]
         exact bounded
       next _ => contradiction
@@ -1827,6 +1881,7 @@ theorem replayAgeOrder_sound {bits resultBits : Nat} {baseDoc candidateDoc cellD
   obtain ⟨candidate, candidateRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨cell, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨result, bounded, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  dsimp only at remaining
   split at remaining
   next verified =>
     obtain ⟨trace, traceRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
@@ -2051,6 +2106,69 @@ theorem originalFit_requires_mask {bits resultBits : Nat} {baseDoc candidateDoc 
   subst roster'
   rw [rosterRead]
   exact congrArg some (fitCellSupported_necessary trajectory checked observations)
+
+/-- One cell of the registered continuum partition with its original trajectory
+document and outward shared-age sets. -/
+structure FitCell where
+  interval : ℚ × ℚ
+  trajectory : Value
+  outerAges : List (List ℕ)
+
+private def retainFitCells (roster : List Group) (rows : List FitCell) : List (ℚ × ℚ) :=
+  (rows.filter fun row => fitCellSupported roster row.outerAges).map FitCell.interval
+
+/-- Check the trajectories and outward sets for every cell in the exact
+registered partition before computing the outer fitted support. -/
+def replayFitCells (bits resultBits : Nat) (alignment baseDoc candidateDoc : Value)
+    (reg : Registration) (packet : Packet) (lo hi : ℚ) (groups : Option (List Group))
+    (rows : List FitCell) : Option (List (ℚ × ℚ)) := do
+  let partition ← registeredDyadicCells alignment lo hi
+  guard (rows.map FitCell.interval = partition)
+  let roster ← groups
+  guard (rows.all fun row =>
+    (replayCellAges bits resultBits baseDoc candidateDoc row.trajectory reg packet
+      row.interval.1 row.interval.2 (some roster) row.outerAges).isSome)
+  return retainFitCells roster rows
+
+/-- A compatible history and continuum value fall within the computed
+outer support. Each input cell must have an audited outward replay. -/
+theorem replayFitCells_sound {bits resultBits : Nat} {alignment baseDoc candidateDoc : Value}
+    {reg : Registration} {packet : Packet} {lo hi : ℚ} {groups : Option (List Group)}
+    {rows : List FitCell} {kept : List (ℚ × ℚ)} {q : ℝ}
+    (accepted : replayFitCells bits resultBits alignment baseDoc candidateDoc reg packet lo hi groups rows = some kept)
+    (bounded : q ∈ Icc (lo : ℝ) (hi : ℝ))
+    (fitted : OriginalFitAt bits resultBits baseDoc candidateDoc reg groups q) :
+    InClosedCells q kept := by
+  unfold replayFitCells at accepted
+  obtain ⟨partition, registered, remaining⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨_, orderCheck, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨roster, rosterRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨_, cellCheck, result⟩ := Option.bind_eq_some_iff.mp remaining
+  have exactPartition : rows.map FitCell.interval = partition := by
+    by_contra wrong
+    simp [guard, wrong] at orderCheck
+  obtain ⟨cell, member, enclosed⟩ := (registeredDyadicCells_sound registered q).mpr bounded
+  rw [← exactPartition] at member
+  obtain ⟨row, listed, rfl⟩ := List.mem_map.mp member
+  have allChecked : ∀ r ∈ rows,
+      replayCellAges bits resultBits baseDoc candidateDoc r.trajectory reg packet
+        r.interval.1 r.interval.2 (some roster) r.outerAges ≠ none := by
+    simpa [guard] using cellCheck
+  have checkedRow : replayCellAges bits resultBits baseDoc candidateDoc row.trajectory reg packet
+      row.interval.1 row.interval.2 (some roster) row.outerAges = some () := by
+    cases decision : replayCellAges bits resultBits baseDoc candidateDoc row.trajectory reg packet
+        row.interval.1 row.interval.2 (some roster) row.outerAges with
+    | none => exact (allChecked row listed decision).elim
+    | some value => cases value; rfl
+  obtain ⟨base, candidate, decoded, baseRead, candidateRead, groupRead, supportAt⟩ :=
+    replayCellAges_sound checkedRow
+  have support := originalFit_requires_mask
+    ⟨base, candidate, decoded, baseRead, candidateRead, rosterRead.trans groupRead, supportAt q enclosed⟩ fitted
+  rw [rosterRead] at support
+  have retained := Option.some.inj support
+  change some (retainFitCells roster rows) = some kept at result
+  rw [← Option.some.inj result]
+  exact ⟨row.interval, List.mem_map.mpr ⟨row, List.mem_filter.mpr ⟨listed, retained⟩, rfl⟩, enclosed⟩
 
 /-- Held-out agreement needs one admissible trajectory for all original readouts. -/
 def OriginalAllReadoutsAt (bits resultBits : Nat) (baseDoc candidateDoc : Value)
@@ -2439,12 +2557,15 @@ theorem replay_sound {bits resultBits : Nat} {baseDoc candidateDoc cellDoc : Val
   obtain ⟨candidate, candidateRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨cell, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨result, bounded, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  dsimp only at remaining
   split at remaining
   next verified =>
     obtain ⟨trace, traceRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
     obtain ⟨roster, rosterRead, checked⟩ := Option.bind_eq_some_iff.mp remaining
     refine ⟨base,candidate,roster,baseRead,candidateRead,rosterRead,?_⟩
-    intro q enclosed solution initial laws
+    intro q enclosed solution
+    dsimp only
+    intro initial laws
     have zeroForcing := (History.check_view (OriginalHistory.replay_checked bounded)).1.1
     have cellInitial :
         dist cell.history.initial.value.real (solution (cell.history.initial.time : ℝ)) ≤
