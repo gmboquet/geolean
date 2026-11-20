@@ -69,10 +69,12 @@ def render_source(numerical, request, registration, affine, history, publication
     for name, original in zip(_DOCUMENTS, (registration, affine, history, publication), strict=True):
         parts.append(wire_document_native.render_document(
             name, original, limits=limits, source_limit=source_limit,
+            piece_length=512, noncomputable=True,
         ))
     model = "MixedSquareInput"
     parts.append(f"""
 open GeoLean.Dynamics.RegisteredFEMPublication
+noncomputable section
 set_option maxRecDepth 100000
 set_option maxHeartbeats 360000000
 
@@ -94,7 +96,7 @@ theorem certified : FromOriginal {model}.bits {result_bits} registrationDigest a
     registrationValid affineSourceValid historyValid publicationValid {model}.checked accepted useful
 """)
     parts.extend(f"#print axioms {name}Valid\n" for name in _DOCUMENTS)
-    parts.append(f"#print axioms certified\nend {_NAMESPACE}\n")
+    parts.append(f"#print axioms certified\nend\nend {_NAMESPACE}\n")
     source = "".join(parts)
     require(len(source.encode("utf-8")) <= source_limit, "KERNEL_SOURCE_BYTE_LIMIT")
     budget.tick()

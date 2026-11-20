@@ -19,7 +19,8 @@ _LITERALS = {"t": "true", "f": "false", "n": "null"}
 _PIECE_LENGTH = 64
 
 
-def render_document(name, raw, *, limits=None, source_limit=262_144):
+def render_document(name, raw, *, limits=None, source_limit=262_144,
+                    piece_length=_PIECE_LENGTH, noncomputable=False):
     """Return a Lean declaration block for nameBytes, nameValue and nameValid.
 
     Import MODULE at the top of the generated file. Each token proof checks
@@ -64,7 +65,7 @@ def render_document(name, raw, *, limits=None, source_limit=262_144):
         match = _SPACE.match(text, offset)
         offset = match.end()
         spelling = match.group()
-        parts = [spelling[i:i + _PIECE_LENGTH] for i in range(0, len(spelling), _PIECE_LENGTH)]
+        parts = [spelling[i:i + piece_length] for i in range(0, len(spelling), piece_length)]
         return join("joinSpaces", [define(f"space {json.dumps(p)} (by rfl)") for p in parts or [""]])
 
     def token():
@@ -74,12 +75,12 @@ def render_document(name, raw, *, limits=None, source_limit=262_144):
         offset = match.end()
         spelling = match.group()
         body = spelling[1:-1]
-        if len(body) <= _PIECE_LENGTH:
+        if len(body) <= piece_length:
             return define(f"token {json.dumps(body)} {json.dumps(json.loads(spelling))} (by rfl)")
         pieces = []
         start = 0
         for atom in _ATOM.finditer(body):
-            if atom.end() - start >= _PIECE_LENGTH or atom.end() == len(body):
+            if atom.end() - start >= piece_length or atom.end() == len(body):
                 chunk = body[start:atom.end()]
                 decoded = json.loads('"' + chunk + '"')
                 pieces.append(define(f"piece {json.dumps(chunk)} {json.dumps(decoded)} (by rfl)"))
@@ -141,7 +142,8 @@ def render_document(name, raw, *, limits=None, source_limit=262_144):
             node = define(f"intNode {json.dumps(spelling)} ({spelling}) (by rfl)")
         return define(f"framed {left} {node} {whitespace()}")
 
-    for line in ("section", "set_option maxRecDepth 40000", "set_option maxHeartbeats 6000000",
+    for line in ("noncomputable section" if noncomputable else "section",
+                 "set_option maxRecDepth 40000", "set_option maxHeartbeats 6000000",
                  f"namespace {namespace}", f"open {MODULE}"):
         emit(line)
     root = f"{namespace}.{document()}"
