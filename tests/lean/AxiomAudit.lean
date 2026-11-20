@@ -182,3 +182,6 @@ import GeoLean.Wire.CanonicalCompleteness
 #print axioms GeoLean.Scientific.Predicates.TaylorBound.sound
 #print axioms GeoLean.Scientific.Roots.CheckedTaylorWitness.original
 #print axioms GeoLean.Scientific.Roots.CheckedTaylorWitness.sound
+
+#print axioms GeoLean.Scientific.Predicates.MeanTailCompatible.sound
+#print axioms GeoLean.Scientific.Methods.mean_from_pointwise
