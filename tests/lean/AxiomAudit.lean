@@ -134,3 +134,19 @@ import GeoLean.Wire.CanonicalCompleteness
 #print axioms GeoLean.Scientific.Guards.guardedBytes_source_and_safety
 #print axioms GeoLean.Scientific.Guards.guardedBytes_real_evaluation
 #print axioms GeoLean.Scientific.NumericText.rational_iff_independent_text
+
+#print axioms GeoLean.Scientific.Predicates.matrix_solution_exists_unique
+#print axioms GeoLean.Scientific.Predicates.numerical_statistical_composition
+#print axioms GeoLean.Scientific.Predicates.concentrationCertificate_sound
+#print axioms GeoLean.Scientific.Predicates.procedureCertificate_original_source
+#print axioms GeoLean.Scientific.Predicates.procedureCertificate_simultaneous
+#print axioms GeoLean.Scientific.Claims.coreMeaning_coherent
+#print axioms GeoLean.Scientific.Claims.typedStatement_exact_source
+#print axioms GeoLean.Scientific.Claims.statementMeaning_coherent
+#print axioms GeoLean.Scientific.Claims.reflectedQuantity_unique
+#print axioms GeoLean.Scientific.Roots.selectedCertificate_original_root
+#print axioms GeoLean.Scientific.Roots.cut_preserves_self_dependency
+#print axioms GeoLean.Scientific.Roots.ProofDAG.sound
+#print axioms GeoLean.Scientific.Roots.scientificRoot_original_bytes
+#print axioms GeoLean.Scientific.Roots.scientificRoot_without_assumptions
+#print axioms GeoLean.Scientific.Roots.certifyRoot_sound
