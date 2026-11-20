@@ -160,3 +160,17 @@ import GeoLean.Wire.CanonicalCompleteness
 
 #print axioms GeoLean.General.LinearSystem.claim_sound
 #print axioms GeoLean.Scientific.Roots.foreign_matrix_stability_rejected
+
+#print axioms GeoLean.Scientific.Methods.certifyMethodRoot_sound
+#print axioms GeoLean.Scientific.Methods.certifyResidual
+#print axioms GeoLean.Scientific.Methods.certifyCoordinate
+#print axioms GeoLean.Scientific.Methods.EnclosureRange.sound
+#print axioms GeoLean.Scientific.Methods.ExactSolution.real_solves
+#print axioms GeoLean.Scientific.Methods.ExactRange.sound
+#print axioms GeoLean.Scientific.Methods.certifyEnclosure
+#print axioms GeoLean.Scientific.Methods.certifyMean
+#print axioms GeoLean.Scientific.Methods.canonical_event_bound
+#print axioms GeoLean.Scientific.Methods.inclusion_transports_bound
+#print axioms GeoLean.Scientific.Methods.joint_from_bounds
+#print axioms GeoLean.Scientific.Methods.physical_from_mean
+#print axioms GeoLean.Scientific.Methods.decision_from_coverage

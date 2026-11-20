@@ -13,8 +13,8 @@
     "lean/GeoLean.lean": {
       "source": "scicert/proofs/SciCert.lean",
       "upstream_sha256": "9f1e034a27ead5fe83f970dce63d8355c86354c04478f0969e002767bace63ae",
-      "standalone_sha256": "94c1fa635e61d7335ebcf191c48466bf86502f672f1a58cd634b53088517aa02",
-      "adaptation": "Added the verified canonical wire library to the standalone imports. Expose the selected-root graph proof and fixture modules in Lake targets. Expose the verified scientific term wire and elaboration module. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate."
+      "standalone_sha256": "9a11e314826260dd285fe3ed5b0d4c0950318d38239545794a80ea0b42e077cf",
+      "adaptation": "Added the verified canonical wire library to the standalone imports. Expose the selected-root graph proof and fixture modules in Lake targets. Expose the verified scientific term wire and elaboration module. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Expose and audit the source-bound method dispatcher."
     },
     "lean/GeoLean/Analysis.lean": {
       "source": "scicert/proofs/SciCert/Analysis.lean",
@@ -3127,6 +3127,72 @@
       "upstream_sha256": "ddb456a22624c68b202a939b779bc556ee6c0afd2be7c2293ddc10c33613364d",
       "standalone_sha256": "6fb504fac8bdf40962ef132ba5c2d7854acec40ada7846cc08ae15724a548730"
     },
+    "lean/GeoLean/Wire/Scientific/Methods/CanonicalCoverageEvent.lean": {
+      "source": "research/semantic-bridge/scientific-methods/CanonicalCoverageEvent.lean",
+      "upstream_sha256": "323fc247027a41b422d626f69ce9b6dcd2faad07b0cd3875ed2d7039d1477155",
+      "standalone_sha256": "ed4a8afc7b8ef8a8a14ff83f0c10362a002f26d3b01c521456442749ce66ffa2"
+    },
+    "lean/GeoLean/Wire/Scientific/Methods/ClosedClaims.lean": {
+      "source": "research/semantic-bridge/scientific-methods/ClosedClaims.lean",
+      "upstream_sha256": "b488f2a72abf93bb9c98df89e006577b392154da20938f4381505c355baa12aa",
+      "standalone_sha256": "d524dc870d7011d905550d574ebeb2721df048deffaf4b923d5f411c6214fe12"
+    },
+    "lean/GeoLean/Wire/Scientific/Methods/CoverageDescriptions.lean": {
+      "source": "research/semantic-bridge/scientific-methods/CoverageDescriptions.lean",
+      "upstream_sha256": "608fc03f84285002128f1325a3125dc52a4976e9135ee02943f1c545bc3ec9e1",
+      "standalone_sha256": "3237b20271621266d9f35170383c129aa42dd10cba860147b97ebb3427022223"
+    },
+    "lean/GeoLean/Wire/Scientific/Methods/EnclosureMeanRules.lean": {
+      "source": "research/semantic-bridge/scientific-methods/EnclosureMeanRules.lean",
+      "upstream_sha256": "c90664f2368df548cbf0084a3b358da657c4577acf3b98a386ee699ad2842648",
+      "standalone_sha256": "eac63b50c7e536c4c8dd061e448fb1443e4037ca876a970083c4a8d804f9d32b"
+    },
+    "lean/GeoLean/Wire/Scientific/Methods/EventImplicationRule.lean": {
+      "source": "research/semantic-bridge/scientific-methods/EventImplicationRule.lean",
+      "upstream_sha256": "3edab04ca1560bce68283ff8a876bd6a9d23355d3bc363419b894cd9d9dcbea9",
+      "standalone_sha256": "27c2961044b678a62561a320f8c23c5bb6005bbe57fd1bf751f11561301b5797"
+    },
+    "lean/GeoLean/Wire/Scientific/Methods/EventUnionRule.lean": {
+      "source": "research/semantic-bridge/scientific-methods/EventUnionRule.lean",
+      "upstream_sha256": "14893a49b5a78144745550bc035abb8a1360b80886c946e2a424b22c04dc9a3b",
+      "standalone_sha256": "2327996f285599e1ef352aa48581ab465f75e65e38d8137257f25e7e022bc7d2"
+    },
+    "lean/GeoLean/Wire/Scientific/Methods/ExactLinearSolution.lean": {
+      "source": "research/semantic-bridge/scientific-methods/ExactLinearSolution.lean",
+      "upstream_sha256": "0512a66a7bf18ebf0d62743f128dc112b1705f51e6e8b32b415afc9db74ad855",
+      "standalone_sha256": "8fd6cfd7369e9266ee37d7964718177bca24958e66e3aadc4731bcab0814237c"
+    },
+    "lean/GeoLean/Wire/Scientific/Methods/MethodConstruction.lean": {
+      "source": "research/semantic-bridge/scientific-methods/MethodConstruction.lean",
+      "upstream_sha256": "5ac16993aafca2935302a83891b95f96abf1ac6e12ceb3be071a4ab9c88339e3",
+      "standalone_sha256": "1adfd8f04ca4cbc64d08767857e9eec28e37fb7cc25b82a97f7b1a0fad2e5e26",
+      "adaptation": "Share the verifier-owned graph recursion between primitive and method dispatch."
+    },
+    "lean/GeoLean/Wire/Scientific/Methods/NumericalDescriptions.lean": {
+      "source": "research/semantic-bridge/scientific-methods/NumericalDescriptions.lean",
+      "upstream_sha256": "3aaaf3b2d943344088b9872c8b3d4f245cb9cb85ed2faa752520c0272fe2eef7",
+      "standalone_sha256": "394438cca14d7a468f0ffb5092b4361c17854b49f5a46bcd87b46a16aa0ddafd"
+    },
+    "lean/GeoLean/Wire/Scientific/Methods/PhysicalDecisionRules.lean": {
+      "source": "research/semantic-bridge/scientific-methods/PhysicalDecisionRules.lean",
+      "upstream_sha256": "884145ce57adb86966646c1c95690363c58888571ca175ae76f6f7e33a633c09",
+      "standalone_sha256": "a8401c3bb3e5e616dc3886de86886de7a25238b613e2a94e42080bd238bf7db4"
+    },
+    "lean/GeoLean/Wire/Scientific/Methods/ResidualCoordinateRules.lean": {
+      "source": "research/semantic-bridge/scientific-methods/ResidualCoordinateRules.lean",
+      "upstream_sha256": "c9096f59eccfea9bae7a62a3b4f81ceb94321a80fda7f64c47a5f50823ec05bd",
+      "standalone_sha256": "328504f872a3aa30f1bd95164fe7d42f6631aa071d9f62a07a573fa1110a1dd0"
+    },
+    "lean/GeoLean/Wire/Scientific/Methods/ScopedEvents.lean": {
+      "source": "research/semantic-bridge/scientific-methods/ScopedEvents.lean",
+      "upstream_sha256": "732cafd69538a792c0c1dad8a646326faa4e1be3e0364dad1c7916bf8cfe74d5",
+      "standalone_sha256": "392164a4a5e7630090ad7839d521f617267ea167ab4d3b8bc07376afc7096239"
+    },
+    "lean/GeoLean/Wire/Scientific/Methods/ScopedJointEvents.lean": {
+      "source": "research/semantic-bridge/scientific-methods/ScopedJointEvents.lean",
+      "upstream_sha256": "d1facc973376e0af8920b12045ea52d8b9ba57daf1027bd231e8d19677539916",
+      "standalone_sha256": "c0588bfc74ae2d5e44faef2bf5a3d267a25a4dde3a02776b84448271252d06e0"
+    },
     "lean/GeoLean/Wire/Scientific/NumericText.lean": {
       "source": "research/semantic-bridge/scientific-numeric-grammar/NumericTextMeaning.lean",
       "upstream_sha256": "7fde12ccdeabe5626785a0a07926da5f17a4b57f0f3d8c4e60484c6c6cd182f2",
@@ -3226,7 +3292,8 @@
     "lean/GeoLean/Wire/Scientific/Roots/ProofConstruction.lean": {
       "source": "research/semantic-bridge/scientific-roots/ProofConstruction.lean",
       "upstream_sha256": "ea3cf525fc94a868942e7173afa70cfb7647c7bc83510299a9c9817880d5cd0a",
-      "standalone_sha256": "91a4c6e250e73112000576fece86967328b5eb634c287c3a881fea1379fe116c"
+      "standalone_sha256": "9fcbe3f719b8b72e77d0affd184f421ef792a0fa7969bcac0261caa8118916f3",
+      "adaptation": "Share the verifier-owned graph recursion between primitive and method dispatch."
     },
     "lean/GeoLean/Wire/Scientific/Roots/RootComposition.lean": {
       "source": "research/semantic-bridge/scientific-roots/RootComposition.lean",
@@ -3472,8 +3539,8 @@
     "tests/lean/AxiomAudit.lean": {
       "source": "lean/tests/AxiomAudit.lean",
       "upstream_sha256": "8e76317240650aa6e11ad9ebce2cb8478ab5784118f9de81f72af6719940bff2",
-      "standalone_sha256": "51ca321e9460d2549609fd15b87dccef248bcd02ee02f5ec8b85ad4981f80805",
-      "adaptation": "Audited named strict decoder and canonical preimage theorems in the standalone library. Audit the public graph decoding, selected-root and canonical presentation theorems. Audit scientific typing, information flow, decoding and evaluation. Prove and audit invariance under object storage permutation. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Verify rejection of a stability witness for a foreign matrix."
+      "standalone_sha256": "eddfa5cf0f5777f4db3fc2793504bff1c28ece2ac570c7168d641128a990632b",
+      "adaptation": "Audited named strict decoder and canonical preimage theorems in the standalone library. Audit the public graph decoding, selected-root and canonical presentation theorems. Audit scientific typing, information flow, decoding and evaluation. Prove and audit invariance under object storage permutation. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Verify rejection of a stability witness for a foreign matrix. Expose and audit the source-bound method dispatcher."
     },
     "tests/lean/accept/CanonicalCompletenessTests.lean": {
       "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalCompletenessTests.lean",
@@ -3580,6 +3647,11 @@
       "source": "lean/tests/reject/WrongBernoulliMean.lean",
       "upstream_sha256": "e14b4b0dd35fa2b3736094b82de04fc03cab238b69ff3dfc4655e7000f7a5098",
       "standalone_sha256": "03c58ed25eace8f1102027102c41542594b5c21b5ed0ddcd6a694adee37c2d30"
+    },
+    "tests/lean/support/MethodRuntimeHarness.lean": {
+      "source": "research/semantic-bridge/scientific-methods/MethodRuntimeHarness.lean",
+      "upstream_sha256": "1f587f76371f1228ac3f55156e2bc83fec305f3a7fa41935f3321277786dffc0",
+      "standalone_sha256": "dfa3ae621f8196f9ff3450a9a69fae35f47f8b94c54d80ca184c8121899e79d9"
     }
   }
 }
