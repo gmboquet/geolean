@@ -13,8 +13,8 @@
     "lean/GeoLean.lean": {
       "source": "scicert/proofs/SciCert.lean",
       "upstream_sha256": "9f1e034a27ead5fe83f970dce63d8355c86354c04478f0969e002767bace63ae",
-      "standalone_sha256": "23b32d55ef92105f8beb84f83f58821e15863080f01d845136b45984507b0bde",
-      "adaptation": "Default import list limited to the standalone core. The full upstream list is in lean/GeoLean/Research.lean."
+      "standalone_sha256": "62f879742abee8303c41f0db0df279f648a9e127d73c02c39af078c1e7d2adaa",
+      "adaptation": "Added the verified canonical wire library to the standalone imports."
     },
     "lean/GeoLean/Analysis.lean": {
       "source": "scicert/proofs/SciCert/Analysis.lean",
@@ -2817,6 +2817,47 @@
       "upstream_sha256": "cc3ea8f9b45b2d52ca8fed6241677221c6bb4570745fe91b34cb98d19161bc03",
       "standalone_sha256": "91d5ad9e2b151ecbdf0685abd7a94bd4866a59b41897a8985fe06d7e560ef374"
     },
+    "lean/GeoLean/Wire/CanonicalCompleteness.lean": {
+      "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalCompleteness.lean",
+      "upstream_sha256": "c4e0490e1cdee49b89b684c12259dc1622af537f0383cb59fad386e09f41a2f0",
+      "standalone_sha256": "776c173eecc145569b001d48054d20ebcc0ebeeb6451e9b86e2bbaffed7f8513"
+    },
+    "lean/GeoLean/Wire/CanonicalEncoding.lean": {
+      "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalEncoding.lean",
+      "upstream_sha256": "66fb7296f74638990dfc604dec2fe472fffa487063a1b6e4c9fec47b8431dc54",
+      "standalone_sha256": "67bab50314a6b46ee6a6ccb39a4bbd1c0ae55e841c630bb9092ab21c4e451817",
+      "adaptation": "Renamed owned modules and added a separate GeoLean digest preimage domain."
+    },
+    "lean/GeoLean/Wire/CanonicalRuntime.lean": {
+      "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalRuntime.lean",
+      "upstream_sha256": "40d2c4de66d6f8f1f3429922ee6819af4fac22c0d79b15126e8d638152a3137a",
+      "standalone_sha256": "16813074f8d93a2d48caa60b79e0a352dc111cb477b7d6c15b228b5a8aa19917"
+    },
+    "lean/GeoLean/Wire/CanonicalSort.lean": {
+      "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalSort.lean",
+      "upstream_sha256": "d3a710971d4e325de9cd26b842687892206704e5008a51e2cb889e817a28755f",
+      "standalone_sha256": "7fb1e2e9ef8658eb772d41cbd4c40f10822e7389015a738d8c509314ccabcd38"
+    },
+    "lean/GeoLean/Wire/CanonicalValue.lean": {
+      "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalValue.lean",
+      "upstream_sha256": "9aca5aa1c3a022eea999eab576754c8bcd3d37b6d62535559166f0a8ce2fc8cb",
+      "standalone_sha256": "923759ba1930d84dadce236c9ffc281b16008425ae09dc30f1f3ea73f20f44ba"
+    },
+    "lean/GeoLean/Wire/CompletenessSupport.lean": {
+      "source": "scicert/proofs/semantic-bridge/strict-json/CompletenessSupport.lean",
+      "upstream_sha256": "3ab32eb85c75d8811635010aa6e33871b348c706a29c44fc6125f42bff4f5e89",
+      "standalone_sha256": "81304a16682acc61fb9a5c86af967a2bd8554ba2dabe72c01fb9f73731d5aee2"
+    },
+    "lean/GeoLean/Wire/ContainerCompleteness.lean": {
+      "source": "scicert/proofs/semantic-bridge/strict-json/ContainerCompleteness.lean",
+      "upstream_sha256": "a743725412595a3c1473b1a899e0f246f30dd3e86d1d43c74edb880ed92d3b00",
+      "standalone_sha256": "b6028a423d61ba242e6a05d6c64b30a757f112faed977223cbb9b09394dc6b65"
+    },
+    "lean/GeoLean/Wire/DecimalGeneration.lean": {
+      "source": "scicert/proofs/semantic-bridge/canonical-json/DecimalGeneration.lean",
+      "upstream_sha256": "f1d479f0818bcd6a9bc5d2c09fb39a68bfdc34dd9d221147d244c00193a2770e",
+      "standalone_sha256": "0e877fbb1add6fcc703513b60b2cff31d3801f049ee97bfd153bb051f7013747"
+    },
     "lean/GeoLean/Wire/DocumentAssembly.lean": {
       "source": "scicert/proofs/SciCert/Wire/DocumentAssembly.lean",
       "upstream_sha256": "efdebcfda09b69c780f13b3c7774b23c607bc81195c5db3339f8715d95dc7c5c",
@@ -2832,10 +2873,30 @@
       "upstream_sha256": "0e16235125d3cb637616a86ff4c56be9127477098271c86f74178da8111f0096",
       "standalone_sha256": "18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53"
     },
+    "lean/GeoLean/Wire/GrammarAscii.lean": {
+      "source": "scicert/proofs/semantic-bridge/canonical-json/GrammarAscii.lean",
+      "upstream_sha256": "e6574aa013cb31ad56c6d6490f60f00d5f93928074f5d7da514cd31e92adc1a0",
+      "standalone_sha256": "fb52f09aa739646afab52faef6a02d72c4c4a5bf420a49be0174b7906ed4d32b"
+    },
+    "lean/GeoLean/Wire/GrammarCompleteness.lean": {
+      "source": "scicert/proofs/semantic-bridge/strict-json/GrammarCompleteness.lean",
+      "upstream_sha256": "bce05c7be4e7110bf0f6f8acea583f57ad4b69a69cfa393813b0c14a809f9f47",
+      "standalone_sha256": "e9a0e95cedd33ba38b02c961bb71c783b69672cff57ef94a463fb9064607f2d5"
+    },
     "lean/GeoLean/Wire/GrammarLemmas.lean": {
       "source": "scicert/proofs/SciCert/Wire/GrammarLemmas.lean",
       "upstream_sha256": "b57d35c7a90395d01de284e2b56eb9334bf13815991ecd117375fede00b2facd",
       "standalone_sha256": "e9173e17e92183dbbc81031bc70c848267e526dcf8ced2c76baab1a815745c36"
+    },
+    "lean/GeoLean/Wire/LexicalCompleteness.lean": {
+      "source": "scicert/proofs/semantic-bridge/strict-json/LexicalCompleteness.lean",
+      "upstream_sha256": "935b0bbfe977d5b544197be0615cf22c5900afc6fc09f48b1f4ae441f398a088",
+      "standalone_sha256": "27a0b9bb52a4c0735503914ec2268434031bc62cac6585a434548a3650f9c50d"
+    },
+    "lean/GeoLean/Wire/NormalizationResources.lean": {
+      "source": "scicert/proofs/semantic-bridge/canonical-json/NormalizationResources.lean",
+      "upstream_sha256": "9762d60a83b3f96dbdb7fa3214aa3f5882cc9068a4f6865e0376d6b77d52a23a",
+      "standalone_sha256": "74e78c13272a026583b2559b5ce2d2a8e6677bd8b6a8bd1f23be40f0c8855364"
     },
     "lean/GeoLean/Wire/ParserSoundness.lean": {
       "source": "scicert/proofs/SciCert/Wire/ParserSoundness.lean",
@@ -2852,6 +2913,16 @@
       "upstream_sha256": "da26fb24a331da974812f82726934df9079d8beb2f751f4158c147802594fe5d",
       "standalone_sha256": "e05ebf11efdfbfd51bdf07fac358fa311288d4619b3c00bfa28db8d737f83640"
     },
+    "lean/GeoLean/Wire/RenderingGrammar.lean": {
+      "source": "scicert/proofs/semantic-bridge/canonical-json/RenderingGrammar.lean",
+      "upstream_sha256": "ba13b19b93e95d351169476e24b751b8127a5994f5232f042da43919b0bf5d71",
+      "standalone_sha256": "68084efb54e20fad8dcacdf0aa797900195261abee27021e5561372bbf5d3e61"
+    },
+    "lean/GeoLean/Wire/RenderingSize.lean": {
+      "source": "scicert/proofs/semantic-bridge/canonical-json/RenderingSize.lean",
+      "upstream_sha256": "52c3e4ea82d99deaa2e6db9cbfdc5fb539064332c2662c1d2dab7347132c3fd8",
+      "standalone_sha256": "c7fe064daa2358808b176beb6260f48294d43f6c29c9d0e3a3d8719d16ed1c49"
+    },
     "lean/GeoLean/Wire/ResourceSoundness.lean": {
       "source": "scicert/proofs/SciCert/Wire/ResourceSoundness.lean",
       "upstream_sha256": "a5b3f4b232b249d38a3d39215c807311d3b2f10fc07c30de04ca841fbf41ace9",
@@ -2861,6 +2932,11 @@
       "source": "scicert/proofs/SciCert/Wire/StrictJson.lean",
       "upstream_sha256": "d0bd82502f9f2f633b949e508973b9517d4654490feceb2ead820066d55d85f2",
       "standalone_sha256": "82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43"
+    },
+    "lean/GeoLean/Wire/ValueEquality.lean": {
+      "source": "scicert/proofs/semantic-bridge/canonical-json/ValueEquality.lean",
+      "upstream_sha256": "1b7d4e189585c33ff882c30690ead815f85505b87ee2da7d91c83f3b487f4956",
+      "standalone_sha256": "bbbdfe61d67b6a629468dba0d14561ab805e863842a0e98bbe9b74608249aecc"
     },
     "lean/GeoLeanCache.lean": {
       "source": "lean/SciCertCache.lean",
@@ -3000,7 +3076,19 @@
     "tests/lean/AxiomAudit.lean": {
       "source": "lean/tests/AxiomAudit.lean",
       "upstream_sha256": "8e76317240650aa6e11ad9ebce2cb8478ab5784118f9de81f72af6719940bff2",
-      "standalone_sha256": "90c69b7ef9801d6a49c29867ba0d9c419b07dd653800df048dd7070d8c615427"
+      "standalone_sha256": "3768e2ee455f0da0d9b3ba598316e168f80e8f116c5ceab64e32ea3febe0506c",
+      "adaptation": "Audited named strict decoder and canonical preimage theorems in the standalone library."
+    },
+    "tests/lean/accept/CanonicalCompletenessTests.lean": {
+      "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalCompletenessTests.lean",
+      "upstream_sha256": "b2ac9a6c5b731cbc0ba2aedeed10a9c01a6d1acfa6150141ebdd76af62e9e39d",
+      "standalone_sha256": "e379851b0e4f2b8eab8b7947c2b9308f9872c3e535745c5a885925f8f72d50f9"
+    },
+    "tests/lean/accept/CanonicalEncodingTests.lean": {
+      "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalEncodingTests.lean",
+      "upstream_sha256": "20557a285b29253eb79085ba9b2724fd89b69336c0b9cad9f0a751184e106083",
+      "standalone_sha256": "6e6b578d590e136a923de0ddea1f054065a59b297a4fa2bc6ec629fec31f1c79",
+      "adaptation": "Renamed owned modules and checked both exact digest preimage domains."
     },
     "tests/lean/accept/LogicalSemantics.lean": {
       "source": "lean/tests/accept/LogicalSemantics.lean",
