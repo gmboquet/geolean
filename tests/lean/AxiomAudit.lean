@@ -157,3 +157,6 @@ import GeoLean.Wire.CanonicalCompleteness
 
 #print axioms GeoLean.General.SolverSource.OriginalCertificate.source_meaning
 #print axioms GeoLean.General.SolverSource.OriginalCertificate.sound
+
+#print axioms GeoLean.General.LinearSystem.claim_sound
+#print axioms GeoLean.Scientific.Roots.foreign_matrix_stability_rejected
