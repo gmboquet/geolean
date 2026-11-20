@@ -5,6 +5,7 @@ import GeoLean.General.ScientificTypes
 import GeoLean.General.SourceCorrespondence
 import GeoLean.Wire.CanonicalCompleteness
 import GeoLean.Statistics.E2ETrajectoryReadout
+import GeoLean.Dynamics.RegisteredFEMPublication
 
 #print axioms GeoLean.Wire.Grammar.decoder_sound
 #print axioms GeoLean.Wire.Grammar.decoder_complete
@@ -206,6 +207,8 @@ import GeoLean.Statistics.E2ETrajectoryReadout
 #print axioms GeoLean.Dynamics.ForcedMultirateHistory.checkChain_continuous
 #print axioms GeoLean.Dynamics.FEMForcingTransfer.couple
 #print axioms GeoLean.Dynamics.RegisteredFEMReplay.original_coupled
+#print axioms GeoLean.Dynamics.RegisteredFEMPublication.replay_sound
+#print axioms GeoLean.Dynamics.RegisteredFEMPublication.original_publication
 #print axioms GeoLean.Statistics.E2EChronologyObservations.registeredCovariance_psd
 #print axioms GeoLean.Statistics.E2EObservationReplay.original_observations
 #print axioms GeoLean.UQ.CalibratedPolygonPosterior.partitionCalibration_setIntegral

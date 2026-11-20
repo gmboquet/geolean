@@ -105,8 +105,8 @@
     "lean/GeoLean/Dynamics/ForcedMultirateHistory.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ForcedMultirateHistory.lean",
       "upstream_sha256": "38fd25a16caed174325950b15af5a112e44d5dc1d1348f0ac0d45198d68b4cd3",
-      "standalone_sha256": "2b78a53d293570d7f8600bd7bdb51278bb6b101261e26e9fda6cc94f010e9854",
-      "adaptation": "Decode uniform and unequal schedules with explicit option-producing branches under the pinned compiler. Retain a source-matched enclosure on an out-of-tolerance trajectory and preserve the strict replay through its usefulness filter."
+      "standalone_sha256": "095f0ac4fc333059dca2ceb4ab1d59e8c135f3cf23e9e7e1b671c1590ac938dc",
+      "adaptation": "Decode uniform and unequal schedules with explicit option-producing branches under the pinned compiler. Retain a source-matched enclosure on an out-of-tolerance trajectory and preserve the strict replay through its usefulness filter. Expose the checked trace and result from one recurrence for exact stage-publication comparisons."
     },
     "lean/GeoLean/Dynamics/ForcedMultirateSource.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ForcedMultirateSource.lean",
@@ -132,6 +132,11 @@
       "source": "scicert/proofs/SciCert/Dynamics/ProducerWitnessSource.lean",
       "upstream_sha256": "aeae0e3df9e1c3d64134681c5f1d75c7aa097c047699d6273ade1ecf6584d0ae",
       "standalone_sha256": "6e052f882db6776867b699f5993873aa82945f4598c22817e04b81e73b241053"
+    },
+    "lean/GeoLean/Dynamics/RegisteredFEMPublication.lean": {
+      "source": "GeoLean original",
+      "adaptation": "Check the original stage and output publications with the registered FEM forcing and the same verified trace, retaining the declared usefulness outcome.",
+      "standalone_sha256": "aae5e58b015d21d40deed51b7b5ddd332bb55dee39651fad63af36defb0375bb"
     },
     "lean/GeoLean/Dynamics/RegisteredFEMReplay.lean": {
       "source": "GeoLean original",
