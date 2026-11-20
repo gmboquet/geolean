@@ -695,7 +695,7 @@ def replayCellWitness (bits resultBits : Nat) (baseDoc candidateDoc cellDoc : Va
   let base ← decodeOriginalHistory bits resultBits baseDoc
   let candidate ← decodeOriginalHistory bits resultBits candidateDoc
   let cell ← decodeOriginalHistory bits resultBits cellDoc
-  let result ← cell.replay
+  let _ ← cell.replayEnclosure
   let law := candidateRegistration reg base.history candidate.history
   if CellIsRecentered law candidate.history cell.history lo hi ∧
       TransferConditions law p cell.history lo hi then
@@ -732,7 +732,7 @@ theorem replayCellWitness_sound {bits resultBits : Nat} {baseDoc candidateDoc ce
     obtain ⟨roster, rosterRead, checked⟩ := Option.bind_eq_some_iff.mp remaining
     refine ⟨base,candidate,roster,baseRead,candidateRead,rosterRead,?_⟩
     intro q enclosed
-    have conditions := (History.check_view (OriginalHistory.replay_checked bounded)).1
+    have conditions := (History.enclosure_view (OriginalHistory.replayEnclosure_checked bounded)).1
     obtain ⟨zeroForcing,_,_,_,_,nonnegative,_⟩ := conditions
     have candidateNonnegative : 0 ≤ candidate.history.initial.numerical := by
       simpa only [verified.1.2.1] using nonnegative
@@ -2129,6 +2129,29 @@ def replayFitCells (bits resultBits : Nat) (alignment baseDoc candidateDoc : Val
     (replayCellAges bits resultBits baseDoc candidateDoc row.trajectory reg packet
       row.interval.1 row.interval.2 (some roster) row.outerAges).isSome)
   return retainFitCells roster rows
+
+/-- Recover the exact registered grid and the containment of the computed
+outer support in that grid. -/
+theorem replayFitCells_partition {bits resultBits : Nat} {alignment baseDoc candidateDoc : Value}
+    {reg : Registration} {packet : Packet} {lo hi : ℚ} {groups : Option (List Group)}
+    {rows : List FitCell} {kept : List (ℚ × ℚ)}
+    (replayed : replayFitCells bits resultBits alignment baseDoc candidateDoc reg packet lo hi groups rows = some kept) :
+    registeredDyadicCells alignment lo hi = some (rows.map FitCell.interval) ∧
+      ∀ cell ∈ kept, cell ∈ rows.map FitCell.interval := by
+  unfold replayFitCells at replayed
+  obtain ⟨partition, registered, remaining⟩ := Option.bind_eq_some_iff.mp replayed
+  obtain ⟨_, orderCheck, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨roster, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨_, _, returned⟩ := Option.bind_eq_some_iff.mp remaining
+  have exactPartition : rows.map FitCell.interval = partition := by
+    by_contra wrong
+    simp [guard, wrong] at orderCheck
+  refine ⟨registered.trans (congrArg some exactPartition.symm), ?_⟩
+  change some (retainFitCells roster rows) = some kept at returned
+  rw [← Option.some.inj returned]
+  intro cell member
+  obtain ⟨row, selected, rfl⟩ := List.mem_map.mp member
+  exact List.mem_map.mpr ⟨row, (List.mem_filter.mp selected).1, rfl⟩
 
 /-- A compatible history and continuum value fall within the computed
 outer support. Each input cell must have an audited outward replay. -/
