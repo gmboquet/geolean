@@ -124,10 +124,10 @@ private def decodeGroupRows {α : Type} (finish : DateGroup → String → Group
   bindings.mapM fun (dateName,readoutName,reference) => do
     let date ← dates.groups.find? (fun row => row.name == dateName)
     let selected := readouts.filter fun row => row.group == readoutName
+    guard (date.lower ≤ reference ∧ reference ≤ date.upper ∧
+      selected.all (fun row => row.partition == date.partition))
     let measurements := selected.mergeSort (fun a b =>
       decide (a.time < b.time ∨ (a.time = b.time ∧ a.channel ≤ b.channel)))
-    guard (date.lower ≤ reference ∧ reference ≤ date.upper ∧
-      measurements.all (fun row => row.partition == date.partition))
     let readings := measurements.map fun row =>
       let second := row.channel == 1
       Reading.mk row.time second row.readout (if second then secondError else firstError)

@@ -191,7 +191,10 @@ formal consumers and preserve original theorem statements and provenance.
   audited trajectory and age set for every cell. A kernel fixture keeps
   the fitted cell despite an empty confirmation window, rejects an omitted
   cell and an invented age set, and checks the singleton partition for an
-  exact continuum value. The candidate's original cell trajectories and
-  the final shared-age publication still need a bound replay.
+  exact continuum value. A fresh replay reconstructs all three archived
+  shared-age groups, the two equal prior weights and the four closed
+  continuum cells. The candidate's attached protocol, original cell
+  trajectories and final publication still need a bound replay.
   [Projection theorem](../lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean)
   · [Positive and adverse controls](../tests/lean/accept/RegisteredSharedAge.lean)
+  · [Archived registration replay](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-shared-age-registration.json)
