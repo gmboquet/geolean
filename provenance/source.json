@@ -1537,12 +1537,14 @@
     "lean/GeoLean/Statistics/E2EAffineLikelihood.lean": {
       "source": "scicert/proofs/SciCert/Statistics/E2EAffineLikelihood.lean",
       "upstream_sha256": "7dc085633acb2ada62f895b6a55981c583f40682942d251522a9f98bb84d2b80",
-      "standalone_sha256": "8ea38b39d7f4d784e1f21c5cf4000bfb84c6e6cbb46af3404bbdb7b3ec857494"
+      "standalone_sha256": "9cb83aacccf6e1fa35aa2bfc221860597d76d9cdbec88feff955329be32c2eb5",
+      "adaptation": "Bind the affine likelihood integrability proof to Lebesgue measure and audit the exact integral formula."
     },
     "lean/GeoLean/Statistics/E2EChronologyObservations.lean": {
       "source": "scicert/proofs/SciCert/Statistics/E2EChronologyObservations.lean",
       "upstream_sha256": "4aef5d7081a274f7139873798b1301e1880112c258355edd96da3e9628db72a5",
-      "standalone_sha256": "d74dc6646fc2e5bac699f9f0dc590841939344a3d4bb61deffb5d90c9363cfb3"
+      "standalone_sha256": "1743610ab683f9c2c57123e97970af756fb80e3188978bf1bfd25e59297843e8",
+      "adaptation": "Put the entire affine date in the finite sum to remove the implicit free index and prove the intended mean and calendar conversion."
     },
     "lean/GeoLean/Statistics/E2EContinuousIdentification.lean": {
       "source": "scicert/proofs/SciCert/Statistics/E2EContinuousIdentification.lean",
@@ -1647,7 +1649,8 @@
     "lean/GeoLean/Statistics/PoissonCountBounds.lean": {
       "source": "scicert/proofs/SciCert/Statistics/PoissonCountBounds.lean",
       "upstream_sha256": "ae449bc58dedfa77d36c3c8b652d0156c455a0ca61f6ade6ddf872bfdc58d4b0",
-      "standalone_sha256": "82d5492390c9d4112fa470f5b1f4e9543bd1e80dba33630eb10d8bc5d22b5f10"
+      "standalone_sha256": "b3992ad359bec9b53e90ccd081882876f2bf275ccc4c83f650d21763cc64359e",
+      "adaptation": "Rename locals that collide with the pinned Lean reserved token, preserving the exact Poisson count and censoring bounds."
     },
     "lean/GeoLean/Statistics/ProcedureCoverage.lean": {
       "source": "scicert/proofs/SciCert/Statistics/ProcedureCoverage.lean",

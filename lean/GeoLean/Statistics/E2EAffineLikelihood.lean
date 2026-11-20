@@ -31,12 +31,16 @@ theorem Mode.mass_integral (m : Mode) (f : Line) :
     (m.mass f : ℝ) = (f.chronology : ℝ) *
       (∫ u in (m.lower : ℝ)..(m.upper : ℝ), (f.intercept : ℝ) + u * (f.slope : ℝ)) := by
   unfold Mode.mass
-  rw [intervalIntegral.integral_add intervalIntegrable_const
-    ((continuous_id.mul continuous_const).intervalIntegrable _ _),
+  have linearTerm : IntervalIntegrable (fun u : ℝ => u * (f.slope : ℝ)) volume
+      (m.lower : ℝ) (m.upper : ℝ) :=
+    (continuous_id.mul continuous_const).intervalIntegrable _ _
+  rw [intervalIntegral.integral_add intervalIntegrable_const linearTerm,
     intervalIntegral.integral_mul_const, integral_id, intervalIntegral.integral_const]
   simp only [smul_eq_mul]
   push_cast
   ring
+
+#print axioms Mode.mass_integral
 
 structure AffineReading where
   name : String

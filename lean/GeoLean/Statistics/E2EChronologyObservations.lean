@@ -187,7 +187,7 @@ private theorem squareSum (n : ℕ) :
     ring
 
 theorem mean_formula (group : DateGroup) :
-    (∑ i ∈ Finset.range group.size, (group.lower : ℚ) + (i : ℚ)) / (group.size : ℚ) =
+    (∑ i ∈ Finset.range group.size, ((group.lower : ℚ) + (i : ℚ))) / (group.size : ℚ) =
       group.mean := by
   have positive : 0 < group.size := by simp [DateGroup.size]
   have nonzero : (group.size : ℚ) ≠ 0 := by exact_mod_cast positive.ne'
