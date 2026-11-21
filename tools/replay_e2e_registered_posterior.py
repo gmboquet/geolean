@@ -28,7 +28,7 @@ DOCUMENTS = ("numerical", "request", "registration", "affine", "history", "publi
 FLAGS = ("-j", "1", "--tstack=65536", "-M", "24576")
 
 
-def trajectory_source():
+def trajectory_documents():
     with tarfile.open(FIXTURE / "development-inputs.tar.gz") as archive:
         documents = {
             Path(member.name).name: archive.extractfile(member).read()
@@ -37,6 +37,11 @@ def trajectory_source():
     identities = {name: raw_digest(data) for name, data in documents.items()}
     if identities != json.loads((FIXTURE / "identities.json").read_bytes()):
         raise ValueError("Registered FEM development inputs changed")
+    return documents, identities
+
+
+def trajectory_source():
+    documents, identities = trajectory_documents()
     source, useful = render_source(
         *(documents[name + ".json"] for name in DOCUMENTS),
         coordinate_radius=Fraction(1, 6), discrete_output=Fraction(1, 12),

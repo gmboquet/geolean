@@ -1,0 +1,203 @@
+{
+  "audit": {
+    "ControlledObservationInput.contextValid": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "ControlledObservationInput.fittedCertified": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "ControlledObservationInput.protocolValid": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Dynamics.SharedAgeInverseInputs.replay_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Dynamics.SharedAgeInverseInputs.resolve_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "compiler_flags": [
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-M",
+    "24576"
+  ],
+  "fixture": {
+    "audit": {
+      "RegisteredSharedAgeFixture.confirmation_term_cannot_share_a_fitted_count_key": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.each_source_cell_bound_to_original_bytes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.invalid_second_cell_document_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.missing_original_cell_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:1b717788a9fe63196913095732c3406b413a49c867fc03281ee219d3ca07afa1",
+    "path": "tests/lean/accept/RegisteredSharedAge.lean",
+    "source_sha256": "sha256:bf8bfc1a2f12bc66aa7cc7be2b6b5afde39f92edd71af1e0575c96e952d2914a"
+  },
+  "format": "geolean-local-shared-age-original-input-resolution/1",
+  "full_inverse_report_replayed": false,
+  "history_document_scope": "The archived trajectory is reused for roster and cell document resolution.",
+  "independent_host_approval": false,
+  "input_sha256": {
+    "affine.json": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3",
+    "alignment.json": "sha256:bcd39ec20e88e865a78dfe7d303c724a90f894405412ee54d8c13ff35aabcf99",
+    "changed-request.json": "sha256:42c21223bb0f5e0d957906d2510b3884537d96c341ced86bda07eb0dcf46f921",
+    "chronology.csv": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8",
+    "context.json": "sha256:bdcb563e3d9137db0d52a265d94b338dcd0c15dc47ccf05ca3e9339942827acf",
+    "fossils.csv": "sha256:83039fdef561256498cda81c9fe54a7b60d106d86ed866e774181eedaa9dbe1a",
+    "history.json": "sha256:6b4667ab33f1d34825fc0850569f69185fff6d4605f3100cb7b7431284f52b74",
+    "numerical.json": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80",
+    "observation-publication.json": "sha256:42ac17b5e2395df271c886ee8f42ec7d95d0aec95513d19ea3f8e3f258aa0c65",
+    "protocol.json": "sha256:096e84d5dc6de2d9abed4093e4feb4eeb306a0bf9f5c309330e816034e797953",
+    "publication.json": "sha256:91b430298a7e110fb51071b2339d8cd2d603a9b6c5c7fa26f417da76b3dfcdaf",
+    "readouts.csv": "sha256:b60a5691490f0724151e1cf3689c1788535fa12a0c2b3ba09dfc06095cba5f5d",
+    "registration.json": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1",
+    "request.json": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2"
+  },
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "method_audit": {
+    "GeoLean.Dynamics.SharedAgeInverseInputs.readCells_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Dynamics.SharedAgeInverseInputs.replay_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Dynamics.SharedAgeInverseInputs.resolve_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FEM.MixedSquareReplay.replay_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Statistics.E2EFossilPosterior.checkFit_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Statistics.E2EObservationReplay.replay_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "method_sources": {
+    "lean/GeoLean/Dynamics/SharedAgeInverseInputs.lean": {
+      "object_sha256": "sha256:1581623bdf6234a05c0fcd99f617cbc1402af19b3520d499201dd2a8681c1d56",
+      "source_sha256": "sha256:1329c358cb029be34f92f3f7049680303efe3a8d387b917e52ac284c02889a24"
+    },
+    "lean/GeoLean/FEM/MixedSquareReplay.lean": {
+      "object_sha256": "sha256:e95115f4cba889aadfa286db2938e40d766968c9542c2804796e7e3c36036655",
+      "source_sha256": "sha256:7cce418b42a544037fe85ce7c7aa53db8c32e97ff6c826d028ac15a77720d964"
+    },
+    "lean/GeoLean/Statistics/E2EFossilPosterior.lean": {
+      "object_sha256": "sha256:5079a5fe1eb8409d56ff8df0ba38a69f3e5a1fb86fbf5a488d76866832377097",
+      "source_sha256": "sha256:26e62b214cc34595f274d89d319de3e0cb47625d72b1956abd12a90ab88e1f43"
+    },
+    "lean/GeoLean/Statistics/E2EObservationReplay.lean": {
+      "object_sha256": "sha256:12d9be0626daec923153280d406b6b603360615f749977d87d9ad0d31ae3b2a4",
+      "source_sha256": "sha256:b1837abfcefa9682594ecc9bbe5555a9fa4e7aa14024467bc3c9af3b3ae8cb13"
+    }
+  },
+  "observed": [
+    "Resolved 3 age groups, 2 histories, 4 cells per history, 6 fossil observations, and 24 count terms",
+    "Refused changed FEM request, missing original cell, and inconsistent chronology pins"
+  ],
+  "proof_source_sha256": "sha256:cb6badce6efd11e43f0d0f6543c2509a6098f9aec5e0222a45c19bf56fa7be4e",
+  "runner_sources": {
+    "tests/lean/support/OriginalInverseInputs.lean.in": "sha256:76880168e2f41b670d2a58a35f737b0d36b797f1348f986b66e4384baf926069",
+    "tools/replay_e2e_inverse_inputs.py": "sha256:6bf1d04800d88c6fd8bffae6a412b578b9a40de5314dc7dfca5198636fa8b415"
+  },
+  "scicert_candidate_binding_established": false,
+  "scope": "Archived FEM and observations under a development protocol with registered forcing and alignment."
+}

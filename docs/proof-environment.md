@@ -223,7 +223,27 @@ reuses the verified fit. `original_registered_inverse` takes the
 matching source binding and observation checks and proves all four
 results for one physical continuum output.
 
+Use `SharedAgeInverseInputs.replay` to obtain those checks from the
+submitted documents. Supply the measured custody pins, wire limits,
+coarse and cell age witnesses, requested FEM bounds, and the observation
+publication. The verifier reconstructs the FEM packet and trajectory
+enclosures, original age groups and count terms, and indexes the
+original history documents by the declared roster and continuum
+partition. It checks that the fitted count keys exclude confirmation
+terms before passing the result to the combined inverse replay.
+
+The archived input-resolution run registers the existing forcing and
+alignment in a development copy of the protocol. Its trajectory copies
+exercise the history document and cell roster. Candidate qualification
+requires the published inverse report and its own history and cell
+trajectories.
+
 ```sh
-"$LAKE" build +GeoLean.Dynamics.SharedAgeInversePublication
+python3 tools/replay_e2e_inverse_inputs.py --lake "$LAKE" \
+  --destination /path/to/new/inverse-input-resolution
+```
+
+```sh
+"$LAKE" build +GeoLean.Dynamics.SharedAgeInverseInputs
 "$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/RegisteredSharedAge.lean
 ```

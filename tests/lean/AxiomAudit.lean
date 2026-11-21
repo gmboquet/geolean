@@ -14,6 +14,7 @@ import GeoLean.Dynamics.SharedAgePosteriorPublication
 import GeoLean.Dynamics.SharedAgeOrderingPublication
 import GeoLean.Dynamics.SharedAgeDifferencePublication
 import GeoLean.Dynamics.SharedAgeInversePublication
+import GeoLean.Dynamics.SharedAgeInverseInputs
 
 #print axioms GeoLean.Wire.Grammar.decoder_sound
 #print axioms GeoLean.Wire.Grammar.decoder_complete
@@ -209,6 +210,7 @@ import GeoLean.Dynamics.SharedAgeInversePublication
 #print axioms GeoLean.FEM.MixedSquareP1.energy_enclosure
 #print axioms GeoLean.FEM.MixedSquareQoI.continuous_qoi_enclosure
 #print axioms GeoLean.FEM.MixedSquareReplay.original_enclosures
+#print axioms GeoLean.FEM.MixedSquareReplay.replay_sound
 #print axioms GeoLean.Dynamics.ForcedMultirateHistory.decoded_enclosure_sound
 #print axioms GeoLean.Dynamics.ForcedMultirateHistory.decoded_retained_enclosure_sound
 #print axioms GeoLean.Dynamics.ForcedMultirateHistory.checkChain_cover
@@ -219,10 +221,12 @@ import GeoLean.Dynamics.SharedAgeInversePublication
 #print axioms GeoLean.Dynamics.RegisteredFEMPublication.original_publication
 #print axioms GeoLean.Statistics.E2EChronologyObservations.registeredCovariance_psd
 #print axioms GeoLean.Statistics.E2EObservationReplay.original_observations
+#print axioms GeoLean.Statistics.E2EObservationReplay.replay_sound
 #print axioms GeoLean.UQ.CalibratedPolygonPosterior.partitionCalibration_setIntegral
 #print axioms GeoLean.UQ.CalibratedPosteriorBounds.scenario_normalizer
 #print axioms GeoLean.UQ.CalibratedPosteriorBounds.scenario_alternatives
 #print axioms GeoLean.Statistics.E2EFossilPosterior.original_fitted_counts
+#print axioms GeoLean.Statistics.E2EFossilPosterior.checkFit_sound
 #print axioms GeoLean.Statistics.E2EFossilPosterior.mode_sound
 #print axioms GeoLean.Statistics.E2EJointFittedModes.posterior_sound
 #print axioms GeoLean.Statistics.E2EJointFittedModes.affine_curve_error_sound
@@ -254,3 +258,6 @@ import GeoLean.Dynamics.SharedAgeInversePublication
 #print axioms GeoLean.Dynamics.SharedAgeInversePublication.replay_sound
 #print axioms GeoLean.Dynamics.SharedAgeInversePublication.replayBytes_sound
 #print axioms GeoLean.Dynamics.SharedAgeInversePublication.original_registered_inverse
+#print axioms GeoLean.Dynamics.SharedAgeInverseInputs.readCells_sound
+#print axioms GeoLean.Dynamics.SharedAgeInverseInputs.resolve_sound
+#print axioms GeoLean.Dynamics.SharedAgeInverseInputs.replay_sound

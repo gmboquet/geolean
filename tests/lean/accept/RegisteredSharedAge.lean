@@ -1,4 +1,4 @@
-import GeoLean.Dynamics.SharedAgeInversePublication
+import GeoLean.Dynamics.SharedAgeInverseInputs
 import GeoLean.Wire.CanonicalCompleteness
 
 /-! A constant-slope reservoir with one fitted and one withheld reading.
@@ -648,6 +648,45 @@ theorem original_inverse_certified_at_physical_output :
 #print axioms inverse_replayed_from_original_bytes
 #print axioms inverse_byte_limit_enforced
 #print axioms original_inverse_certified_at_physical_output
+
+private def cellSourceBytes (name : String) : List UInt8 :=
+  Canonical.toBytes ("{\"cell\":\"" ++ name ++ "\"}").toList
+
+private def sourceCellWitnesses : List SharedAgeInverseInputs.CellWitness :=
+  [⟨[[100]], [some 100]⟩, ⟨[[]], [none]⟩]
+
+private def reconstructedCells : List GeoLean.Dynamics.SharedAgeFitPublication.CellInput :=
+  [⟨⟨(0, 1/2), .object [("cell", .string "first")], [[100]]⟩, [some 100]⟩,
+   ⟨⟨(1/2, 1), .object [("cell", .string "second")], [[]]⟩, [none]⟩]
+
+private theorem decoded_cells : SharedAgeInverseInputs.readCells {}
+    expectedCells [cellSourceBytes "first", cellSourceBytes "second"] sourceCellWitnesses =
+      some reconstructedCells := rfl
+
+theorem each_source_cell_bound_to_original_bytes :
+    List.Forall₂ (fun (cell : GeoLean.Dynamics.SharedAgeFitPublication.CellInput) raw =>
+      Grammar.ByteDocument raw cell.trajectory) reconstructedCells [cellSourceBytes "first", cellSourceBytes "second"] ∧
+    reconstructedCells.map (fun row => row.interval) = expectedCells :=
+  SharedAgeInverseInputs.readCells_sound decoded_cells
+
+theorem missing_original_cell_refused :
+    (SharedAgeInverseInputs.readCells {} expectedCells [cellSourceBytes "first"] sourceCellWitnesses).isNone := by
+  decide +kernel
+
+theorem invalid_second_cell_document_refused :
+    (SharedAgeInverseInputs.readCells {} expectedCells [cellSourceBytes "first", []] sourceCellWitnesses).isNone := by
+  decide +kernel
+
+theorem confirmation_term_cannot_share_a_fitted_count_key :
+    E2EFossilPosterior.checkFit positiveCounts.publication positiveCounts.terms = some () ∧
+    E2EFossilPosterior.checkFit positiveCounts.publication
+      (positiveCounts.terms ++ [countTerm "count" "confirmation" "gradual" 1]) = none := by
+  decide +kernel
+
+#print axioms each_source_cell_bound_to_original_bytes
+#print axioms missing_original_cell_refused
+#print axioms invalid_second_cell_document_refused
+#print axioms confirmation_term_cannot_share_a_fitted_count_key
 
 end PosteriorPublication
 
