@@ -1,0 +1,484 @@
+ 
+	{
+  "format": "scicert-historical-identification/0.1",
+  "model": {
+    "identity": "synthetic-climate-preservation-identification/v1",
+    "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "study_sampling": "synthetic",
+    "target": {
+      "target_id": "diversity-change",
+      "canonical_meaning": "diversity-index/v1",
+      "display_unit": "centi-index",
+      "unit_scale": "100/1",
+      "unit_offset": "3/1",
+      "source_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "historical_uq": {
+    "format": "scicert-historical-uq/0.1",
+    "model": {
+      "identity": "synthetic-uplift-forcing-preservation-histories/v1",
+      "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "study_sampling": "synthetic",
+      "inference_authority": "robust-model-conditional-enclosure/v1",
+      "sampler_kind": "not-used"
+    },
+    "chronology": {
+      "format": "scicert-chronology-inference/0.1",
+      "model": {
+        "identity": "synthetic-shared-basin-age-state/v1",
+        "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "study_sampling": "synthetic",
+        "calibration_group": "shared-basin-calibration/v1",
+        "calibration_representation_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "prior_premise_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "likelihood_premise_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "date_sampling": "joint-within-mode/v1",
+        "material_mass_threshold": "1/4"
+      },
+      "dates": [
+        {
+          "date_id": "event-a",
+          "shared_group": "shared-basin-dates/v1"
+        },
+        {
+          "date_id": "event-b",
+          "shared_group": "shared-basin-dates/v1"
+        }
+      ],
+      "modes": [
+        {
+          "mode_id": "a-before-b",
+          "prior_weight": "1/2",
+          "likelihood_weight": "1/1",
+          "ages": {
+            "event-a": "10/1",
+            "event-b": "20/1"
+          },
+          "state": "4/1"
+        },
+        {
+          "mode_id": "b-before-a",
+          "prior_weight": "1/4",
+          "likelihood_weight": "1/1",
+          "ages": {
+            "event-a": "30/1",
+            "event-b": "20/1"
+          },
+          "state": "-2/1"
+        }
+      ],
+      "withheld": {
+        "observation_id": "withheld-event-a-proxy",
+        "proxy_type": "synthetic-proxy/v1",
+        "date_id": "event-a",
+        "observed_value": "10/1",
+        "observation_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "age_coefficient": "1/2",
+        "state_coefficient": "1/2",
+        "intercept": "0/1"
+      },
+      "integration_error": {
+        "age": "1/10",
+        "state": "1/20",
+        "prediction": "1/5",
+        "error_witness": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "prior_alternatives": [
+        {
+          "alternative_id": "late-history-prior/v1",
+          "premise_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "prior_weights": {
+            "a-before-b": "1/5",
+            "b-before-a": "4/5"
+          }
+        }
+      ],
+      "claim": {
+        "normalizer": "3/4",
+        "age_means": {
+          "event-a": "50/3",
+          "event-b": "20/1"
+        },
+        "age_enclosures": {
+          "event-a": {
+            "lower": "497/30",
+            "upper": "503/30"
+          },
+          "event-b": {
+            "lower": "199/10",
+            "upper": "201/10"
+          }
+        },
+        "state_mean": "2/1",
+        "state_enclosure": {
+          "lower": "39/20",
+          "upper": "41/20"
+        },
+        "retained_modes": [
+          "a-before-b",
+          "b-before-a"
+        ],
+        "temporal_order": {
+          "first_date_id": "event-a",
+          "second_date_id": "event-b",
+          "model_probability": "2/3",
+          "status": "unestablished"
+        },
+        "withheld_prediction": {
+          "mean": "28/3",
+          "lower": "34/5",
+          "upper": "71/5"
+        }
+      }
+    },
+    "histories": [
+      {
+        "history_id": "gradual-uplift",
+        "uplift": "1/1",
+        "forcing_gain": "2/1",
+        "preservation": "1/2",
+        "state_coefficient": "1/1",
+        "forward_approximation_error": "1/10",
+        "structural_discrepancy": "1/20",
+        "model_premise_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "history_id": "rapid-uplift",
+        "uplift": "5/1",
+        "forcing_gain": "1/1",
+        "preservation": "-1/2",
+        "state_coefficient": "1/2",
+        "forward_approximation_error": "1/5",
+        "structural_discrepancy": "1/10",
+        "model_premise_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ],
+    "inverse_observation": {
+      "observed_value": "8/1",
+      "observation_error": "1/10",
+      "forcing": "3/1",
+      "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "held_out": {
+      "observation_id": "withheld-physical-proxy",
+      "proxy_type": "physical-proxy/v1",
+      "forcing": "2/1",
+      "observed_value": "15/2",
+      "observation_error": "1/10",
+      "source_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "claim": {
+      "retained_histories": [
+        "gradual-uplift",
+        "rapid-uplift"
+      ],
+      "selection": "none",
+      "inverse_enclosures": {
+        "gradual-uplift": {
+          "lower": "-4/5",
+          "upper": "13/5"
+        },
+        "rapid-uplift": {
+          "lower": "163/40",
+          "upper": "253/40"
+        }
+      },
+      "prediction_enclosures": {
+        "gradual-uplift": {
+          "lower": "9/2",
+          "upper": "77/10"
+        },
+        "rapid-uplift": {
+          "lower": "231/40",
+          "upper": "313/40"
+        }
+      },
+      "global_inverse_enclosure": {
+        "lower": "-4/5",
+        "upper": "253/40"
+      },
+      "global_prediction_enclosure": {
+        "lower": "9/2",
+        "upper": "313/40"
+      }
+    },
+    "continuous_reference": {
+      "kind": "independently-integrable-affine-age-history/v1",
+      "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "integration_error": {
+        "age": "1/20",
+        "inverse": "1/20",
+        "prediction": "1/20",
+        "error_witness": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "components": [
+        {
+          "component_id": "gradual-early",
+          "history_id": "gradual-uplift",
+          "age_mode_id": "early",
+          "age_interval": {
+            "lower": "0/1",
+            "upper": "1/1"
+          },
+          "prior_density": {
+            "slope": "0/1",
+            "intercept": "1/1"
+          },
+          "likelihood": {
+            "slope": "1/1",
+            "intercept": "1/1"
+          },
+          "state": {
+            "slope": "1/10",
+            "intercept": "1/2"
+          }
+        },
+        {
+          "component_id": "gradual-late",
+          "history_id": "gradual-uplift",
+          "age_mode_id": "late",
+          "age_interval": {
+            "lower": "2/1",
+            "upper": "3/1"
+          },
+          "prior_density": {
+            "slope": "0/1",
+            "intercept": "1/1"
+          },
+          "likelihood": {
+            "slope": "0/1",
+            "intercept": "1/1"
+          },
+          "state": {
+            "slope": "1/10",
+            "intercept": "3/10"
+          }
+        },
+        {
+          "component_id": "rapid-early",
+          "history_id": "rapid-uplift",
+          "age_mode_id": "early",
+          "age_interval": {
+            "lower": "0/1",
+            "upper": "1/1"
+          },
+          "prior_density": {
+            "slope": "0/1",
+            "intercept": "1/1"
+          },
+          "likelihood": {
+            "slope": "1/1",
+            "intercept": "1/1"
+          },
+          "state": {
+            "slope": "1/10",
+            "intercept": "1/1"
+          }
+        },
+        {
+          "component_id": "rapid-late",
+          "history_id": "rapid-uplift",
+          "age_mode_id": "late",
+          "age_interval": {
+            "lower": "2/1",
+            "upper": "3/1"
+          },
+          "prior_density": {
+            "slope": "0/1",
+            "intercept": "1/1"
+          },
+          "likelihood": {
+            "slope": "0/1",
+            "intercept": "1/1"
+          },
+          "state": {
+            "slope": "1/10",
+            "intercept": "4/5"
+          }
+        }
+      ],
+      "claim": {
+        "normalizer": "5/1",
+        "component_weights": {
+          "gradual-early": "3/10",
+          "gradual-late": "1/5",
+          "rapid-early": "3/10",
+          "rapid-late": "1/5"
+        },
+        "age_means": {
+          "gradual-early": "5/9",
+          "gradual-late": "5/2",
+          "rapid-early": "5/9",
+          "rapid-late": "5/2"
+        },
+        "age_enclosures": {
+          "gradual-early": {
+            "lower": "91/180",
+            "upper": "109/180"
+          },
+          "gradual-late": {
+            "lower": "49/20",
+            "upper": "51/20"
+          },
+          "rapid-early": {
+            "lower": "91/180",
+            "upper": "109/180"
+          },
+          "rapid-late": {
+            "lower": "49/20",
+            "upper": "51/20"
+          }
+        },
+        "state_means": {
+          "gradual-early": "5/9",
+          "gradual-late": "11/20",
+          "rapid-early": "19/18",
+          "rapid-late": "21/20"
+        },
+        "retained_components": [
+          "gradual-early",
+          "gradual-late",
+          "rapid-early",
+          "rapid-late"
+        ]
+      }
+    },
+    "continuous_claim": {
+      "retained_components": [
+        "gradual-early",
+        "gradual-late",
+        "rapid-early",
+        "rapid-late"
+      ],
+      "inverse_enclosures": {
+        "gradual-early": {
+          "lower": "3/5",
+          "upper": "13/10"
+        },
+        "gradual-late": {
+          "lower": "3/5",
+          "upper": "13/10"
+        },
+        "rapid-early": {
+          "lower": "9/2",
+          "upper": "109/20"
+        },
+        "rapid-late": {
+          "lower": "9/2",
+          "upper": "109/20"
+        }
+      },
+      "prediction_enclosures": {
+        "gradual-early": {
+          "lower": "29/5",
+          "upper": "63/10"
+        },
+        "gradual-late": {
+          "lower": "29/5",
+          "upper": "63/10"
+        },
+        "rapid-early": {
+          "lower": "133/20",
+          "upper": "37/5"
+        },
+        "rapid-late": {
+          "lower": "133/20",
+          "upper": "37/5"
+        }
+      },
+      "model_conditional_coverage": "1/1"
+    }
+  },
+  "worlds": [
+    {
+      "world_id": "climate-forcing",
+      "history_id": "gradual-uplift",
+      "mechanism_id": "climate-forcing/v1",
+      "target_value": "1/100",
+      "baseline_likelihood": "3/4",
+      "assumptions": {
+        "chronology_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "physics_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "observation_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sampling_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "predictions": {
+        "independent-biological-marker": {
+          "predicted_value": "1/20",
+          "prediction_error": "1/200",
+          "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "independent-common-temperature": {
+          "predicted_value": "1/10",
+          "prediction_error": "1/100",
+          "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "world_id": "preservation-shift",
+      "history_id": "rapid-uplift",
+      "mechanism_id": "preservation-sampling/v1",
+      "target_value": "0/1",
+      "baseline_likelihood": "3/4",
+      "assumptions": {
+        "chronology_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "physics_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "observation_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sampling_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "predictions": {
+        "independent-biological-marker": {
+          "predicted_value": "0/1",
+          "prediction_error": "1/200",
+          "source_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "independent-common-temperature": {
+          "predicted_value": "1/10",
+          "prediction_error": "1/100",
+          "source_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      }
+    }
+  ],
+  "discriminating_observations": [
+    {
+      "observation_id": "independent-common-temperature",
+      "observed_value": "1/10",
+      "observation_error": "1/100",
+      "dependence": "independent-of-candidate/v1",
+      "source_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "exclusion_assumption_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "observation_id": "independent-biological-marker",
+      "observed_value": "1/20",
+      "observation_error": "1/200",
+      "dependence": "independent-of-candidate/v1",
+      "source_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "exclusion_assumption_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "causal_identification": {
+    "argument": "none/v1",
+    "excluded_confounders": [],
+    "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "claim": {
+    "baseline_compatible_worlds": [
+      "climate-forcing",
+      "preservation-shift"
+    ],
+    "retained_worlds": [
+      "climate-forcing"
+    ],
+    "identified_target_enclosure": {
+      "lower": "4/1",
+      "upper": "4/1"
+    },
+    "mechanism_selection": "model-conditional-mechanism/v1",
+    "target_identification": "point-model-conditional/v1",
+    "causal_authority": "not-established"
+  }
+}
