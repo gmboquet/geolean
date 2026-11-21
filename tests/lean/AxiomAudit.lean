@@ -289,6 +289,14 @@ import GeoLean.Historical.SharedStudyIdentification
 #print axioms GeoLean.RecordedRun.FixedCampaign.withdrawn_excludes_credit
 #print axioms GeoLean.RecordedRun.FixedCampaign.noncompleted_excludes_credit
 #print axioms GeoLean.RecordedRun.FixedCampaign.replay_sound
+#print axioms GeoLean.Statistics.JointRisk.Plan.refused_outside_success
+#print axioms GeoLean.Statistics.JointRisk.selected_calibration_budget
+#print axioms GeoLean.Statistics.JointRisk.evidence_on_same_law
+#print axioms GeoLean.Statistics.JointRisk.failure_budget
+#print axioms GeoLean.Statistics.JointRisk.coverage
+#print axioms GeoLean.Statistics.AdaptiveComposition.stopped_budget
+#print axioms GeoLean.Statistics.AdaptiveComposition.stopped_selected_failure_coverage
+#print axioms GeoLean.Statistics.AdaptiveCompositionSource.OriginalCertificate.sound
 #print axioms GeoLean.Dynamics.AffineForcedFlow.exists_history_solution
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.splitAcquisitionAgeControl_replayed
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.registeredDyadicCells_sound

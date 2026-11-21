@@ -1,0 +1,210 @@
+{
+  "audit": {
+    "GeoLean.JointRiskFixture.five_channel_coverage": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.JointRiskFixture.fixed_time_risk": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.JointRiskFixture.selected_calibration_mass": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.JointRiskFixture.single_branch_risk_invalid": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.JointRiskFixture.stopped_risk": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.RetainedAdaptiveFixture.archival_packet": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.RetainedAdaptiveFixture.archival_request": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.RetainedAdaptiveFixture.exact_original_coverage": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.RetainedAdaptiveFixture.stale_law_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.RetainedAdaptiveFixture.stale_theorem_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Statistics.AdaptiveComposition.stopped_budget": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Statistics.AdaptiveComposition.stopped_selected_failure_coverage": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Statistics.AdaptiveCompositionSource.OriginalCertificate.sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Statistics.JointRisk.Plan.refused_outside_success": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Statistics.JointRisk.coverage": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Statistics.JointRisk.evidence_on_same_law": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Statistics.JointRisk.failure_budget": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Statistics.JointRisk.selected_calibration_budget": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "continuous_control": {
+    "fixed_branch_failure": "1/8",
+    "fixed_time_failure": "1/8",
+    "joint_coverage_lower": "11/32",
+    "law": "normalized-unit-lebesgue/v1",
+    "risk": {
+      "calibration_family": "1/4",
+      "execution": "1/16",
+      "numerical": "1/16",
+      "sampling": "1/4",
+      "selection_refusal": "1/32"
+    },
+    "selected_calibration_failure": "7/32",
+    "stopped_failure": "1/4"
+  },
+  "fixture_object_sha256": {
+    "JointRiskFixture": "sha256:264ea6fc2b1cd7e7da9f563215d86120b722fc6b4360d31379a4731e67626cc6",
+    "RetainedAdaptiveFixture": "sha256:8700a7c2c49d1ed71088564ed135a4276c33c30323da32048bda66b3e01d6000"
+  },
+  "format": "geolean-local-joint-risk/1",
+  "lake_manifest_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "original_bytes": {
+    "research/joint-calibration/adaptive-consumer.json": "sha256:d84988b842459b98e4e5b9a56ea426db1e5175197744ae49c27c095f070e2823",
+    "research/joint-calibration/adaptive-request.json": "sha256:a8d3e03ebbdf831646028a583668cb3b49857acaacf622adc13077796851b047"
+  },
+  "original_commit": "70bedd863f9854d7c922280b2efc7a35a4ca5fca",
+  "remaining_obligations": [
+    "published actual study law and procedure identities",
+    "matching five-channel marginal evidence and stopping scope",
+    "shared-FEM candidate composition"
+  ],
+  "retained_adaptive_request": {
+    "joint_coverage_lower": "7/16",
+    "substituted_law_refused": true,
+    "substituted_theorem_refused": true
+  },
+  "source_sha256": {
+    "lean/GeoLean/Statistics/AdaptiveCompositionSource.lean": "sha256:2393178735306693c9225a2b61501f365be2eb846519c5bb428869b5fa65259d",
+    "lean/GeoLean/Statistics/JointRisk.lean": "sha256:e9f7481bd490249300bfcdc204aacef0a6622e1429a9a6bb4050a7da4a515de3",
+    "lean/GeoLean/Statistics/StatisticalProcedureSource.lean": "sha256:983d09ab250201cf721cbbac54b99a664572b58a3982123404201f5bb14aa518",
+    "tests/lean/accept/JointRisk.lean": "sha256:faccf59cf594f4f096db0b19df053c6862e355e3b7952c992e9aaad4d6effda3",
+    "tests/lean/accept/RetainedAdaptiveComposition.lean": "sha256:c491486aa0b03e8b53580ad2290a012f5eb2e8a93928b9cae1e6dfc2982925a6"
+  }
+}

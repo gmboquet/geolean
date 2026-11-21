@@ -170,6 +170,13 @@ def generalDigest : String :=
 
 def lawIdentity : String := "normalized-unit-lebesgue/v1"
 
+/-- The retained inputs use the upstream spelling of this exact theorem.
+The packet decoder checks its pinned source digest before this alias. -/
+def decodeTheorem : Value → Option Unit
+  | .string "SciCert.Statistics.AdaptiveComposition.stopped_selected_failure_coverage" => some ()
+  | .string "GeoLean.Statistics.AdaptiveComposition.stopped_selected_failure_coverage" => some ()
+  | _ => none
+
 def decodeLaw (value : Value) : Option Unit := do
   let fields ← object? ["identity", "measurable_space", "probability_witness", "study_sampling"] value
   literal? lawIdentity (← field? fields "identity")
@@ -244,8 +251,7 @@ def decodePacket (value : Value) : Option Claim := do
   literal? "scicert-adaptive-composition/0.1" (← field? fields "format")
   let native ← object? ["source_sha256", "theorem"] (← field? fields "native")
   literal? adaptiveDigest (← field? native "source_sha256")
-  literal? "GeoLean.Statistics.AdaptiveComposition.stopped_selected_failure_coverage"
-    (← field? native "theorem")
+  decodeTheorem (← field? native "theorem")
   decodeClaim (← field? fields "claim")
 
 abbrev decodeBytes := @Fields.decodeBytes

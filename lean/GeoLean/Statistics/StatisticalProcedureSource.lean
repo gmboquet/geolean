@@ -45,8 +45,7 @@ def decodeProcedureHeader (value : Value) : Option Unit := do
   let fields ← object? ["method", "source_digest", "theorem_profile"] value
   literal? "measurable-joint-calibration/v1" (← field? fields "method")
   literal? compositionDigest (← field? fields "source_digest")
-  literal? "GeoLean.Statistics.AdaptiveComposition.stopped_selected_failure_coverage"
-    (← field? fields "theorem_profile")
+  decodeTheorem (← field? fields "theorem_profile")
 
 def decodeExecution (value : Value) : Option Execution := do
   let fields ← object? ["stopping", "selection_family", "numerical_failure"] value
