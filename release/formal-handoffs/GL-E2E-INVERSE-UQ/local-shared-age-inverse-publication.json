@@ -116,6 +116,7 @@
   "original_report_sha256": "sha256:7a3d4751eb57092ddcd043bfb051a7f18ba940507fa47c74390f9b8f3680f6ee",
   "scicert_candidate_binding_established": false,
   "scope": "Development inverse report serialized from the two-history Lean fixture.",
+  "source_revision": "8fac0a66ca1c52c974890e4f043c9fb165bc63db",
   "sections": [
     "fit_support",
     "fitted_posterior",

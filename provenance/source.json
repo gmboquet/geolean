@@ -155,6 +155,11 @@
       "standalone_sha256": "1ebc9bcb8a40d9331c1446c6fc198628f231a08c71b8a067d90979bfcb4ba679",
       "adaptation": "Check the published fitted-history roster, witnesses, exact cell masks and union against source-bound continuum and trajectory evidence. Retain the source-checked outward age sets and ordinal cell grid for dependent inverse publications."
     },
+    "lean/GeoLean/Dynamics/SharedAgeInverseInputs.lean": {
+      "source": "GeoLean original",
+      "standalone_sha256": "1329c358cb029be34f92f3f7049680303efe3a8d387b917e52ac284c02889a24",
+      "adaptation": "Resolve original shared-age input documents and reconstruct the verified context, FEM evidence, histories and fossil terms for one inverse replay."
+    },
     "lean/GeoLean/Dynamics/SharedAgeInversePublication.lean": {
       "source": "GeoLean original",
       "standalone_sha256": "3b4b69c7509739bca0e15c797811ac4f0349fa5281172f0714a71a50de08bfa3",
@@ -362,8 +367,8 @@
     },
     "lean/GeoLean/FEM/MixedSquareReplay.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "0b6fcb05ecca069399959a02ca83c24fc996ff93d3c688d50a562aa3875c3faf",
-      "adaptation": "Bind the separate original request, original numerical report and selected-continuum FEM claim in one checked proposition."
+      "standalone_sha256": "7cce418b42a544037fe85ce7c7aa53db8c32e97ff6c826d028ac15a77720d964",
+      "adaptation": "Reconstruct and verify the selected-continuum FEM claim from the original numerical report and separate request."
     },
     "lean/GeoLean/FEM/Mollifier.lean": {
       "source": "scicert/proofs/SciCert/FEM/Mollifier.lean",
@@ -1592,8 +1597,8 @@
     "lean/GeoLean/Statistics/E2EFossilPosterior.lean": {
       "source": "scicert/proofs/SciCert/Statistics/E2EFossilPosterior.lean",
       "upstream_sha256": "c7b2f02b93f53aa38294a1b36b39ec235fc261b99b88c86564bfc0ba25e7860f",
-      "standalone_sha256": "c2031482ee87e370a385d01a22b8d8c585c700bc29744051cdc6edd48af41011",
-      "adaptation": "Bind the fitted count product to the original observation proof and audited conditional count bands, with explicit fitted-key completeness and absence of confirmation contributions."
+      "standalone_sha256": "26e62b214cc34595f274d89d319de3e0cb47625d72b1956abd12a90ab88e1f43",
+      "adaptation": "Bind the fitted count product to the original observation proof and audited conditional count bands. Check fitted-key completeness and absence of confirmation contributions."
     },
     "lean/GeoLean/Statistics/E2EJointFittedModes.lean": {
       "source": "GeoLean original",
@@ -1602,8 +1607,8 @@
     },
     "lean/GeoLean/Statistics/E2EObservationReplay.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "5c3808a3a537411186039190fa324e8e79681c7a2f42f304955f16970c298e64",
-      "adaptation": "Bind strict protocol and temporal context documents, measured original CSVs, shared dates and censored conditional likelihoods. Also verify the original affine JSON and readout CSV attachment sizes and measured digests."
+      "standalone_sha256": "b1837abfcefa9682594ecc9bbe5555a9fa4e7aa14024467bc3c9af3b3ae8cb13",
+      "adaptation": "Bind strict protocol and temporal context documents, measured original CSVs, shared dates and censored conditional likelihoods. Verify the original affine JSON and readout CSV attachment sizes and measured digests. Reconstruct and check the observation and latent count rosters."
     },
     "lean/GeoLean/Statistics/E2ERegisteredPosterior.lean": {
       "source": "GeoLean original",

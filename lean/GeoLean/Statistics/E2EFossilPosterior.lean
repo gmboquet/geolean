@@ -160,6 +160,25 @@ structure FitChecks (publication : Publication) (terms : List Term) : Prop where
     (t.observation.name, t.history) ∈ fittedKeys terms →
       t.observation.partition = "fit" ∨ t.observation.partition = "calibration"
 
+def checkFit (publication : Publication) (terms : List Term) : Option Unit := do
+  guard (List.Perm ((fittedBands publication terms).map CountBand.key) (fittedKeys terms))
+  guard (terms.all (fun t => decide ((t.observation.name, t.history) ∈ fittedKeys terms →
+    t.observation.partition = "fit" ∨ t.observation.partition = "calibration")))
+
+theorem checkFit_sound {publication terms} (accepted : checkFit publication terms = some ()) :
+    FitChecks publication terms := by
+  unfold checkFit at accepted
+  obtain ⟨_, complete, partitions⟩ := Option.bind_eq_some_iff.mp accepted
+  have checked : (terms.all (fun t => decide ((t.observation.name, t.history) ∈ fittedKeys terms →
+      t.observation.partition = "fit" ∨ t.observation.partition = "calibration"))) = true := by
+    unfold guard at partitions
+    split at partitions
+    · assumption
+    · change none = some () at partitions
+      contradiction
+  exact ⟨by simpa [guard] using complete,
+    fun i => of_decide_eq_true (List.all_eq_true.mp checked _ (List.get_mem terms i))⟩
+
 /-- The published conditional count intervals bound the original fitted product,
 using the same recorded chronology, original specimen rows and latent count terms. -/
 theorem original_fitted_counts {pins protocolBytes contextBytes protocol context chronology fossils

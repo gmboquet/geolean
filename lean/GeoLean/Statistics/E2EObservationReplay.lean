@@ -119,6 +119,52 @@ structure Checks (pins : SourcePins) (protocol context : Value) (chronology foss
   validTerms : ∀ i : Fin terms.length, (terms.get i).Valid
   covers : ∀ i : Fin publication.countBands.length, (publication.countBands.get i).Covers terms
 
+structure Replayed where
+  roster : Roster
+  observations : List OriginalCountRow
+  terms : List Term
+
+/-- Reconstruct the observation and latent count rosters from the submitted
+records, and validate the requested summaries and count bands. -/
+def replay (pins : SourcePins) (protocol context : Value) (chronology fossils : List UInt8)
+    (publication : Publication) : Option Replayed := do
+  checkSources pins protocol context chronology fossils
+  checkUncertainty protocol
+  let roster ← reconstruct protocol chronology
+  let observations ← readOriginalRoster fossils
+  guard (comesFrom roster observations)
+  let targets ← EpochFrame.replay context roster
+  guard (targets = publication.temporalTargets ∧ roster.groups.map DateSummary.ofGroup = publication.dates)
+  let terms ← reconstructValues protocol fossils
+  guard (publication.countBands.map CountBand.key = observedKeys terms)
+  guard (terms.all (fun term => decide term.Valid) ∧
+    publication.countBands.all (fun band => decide (band.Covers terms)))
+  return ⟨roster, observations, terms⟩
+
+theorem replay_sound {pins protocol context chronology fossils publication result}
+    (accepted : replay pins protocol context chronology fossils publication = some result) :
+    Checks pins protocol context chronology fossils result.roster result.observations result.terms publication := by
+  unfold replay at accepted
+  obtain ⟨_, sources, remaining⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨_, uncertainty, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨roster, dates, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨observations, countRows, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨_, joined, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨targets, temporal, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨_, summaries, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨terms, counted, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨_, complete, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨_, bands, returned⟩ := Option.bind_eq_some_iff.mp remaining
+  have same : Replayed.mk roster observations terms = result := Option.some.inj returned
+  subst result
+  have matched : targets = publication.temporalTargets ∧ roster.groups.map DateSummary.ofGroup = publication.dates := by
+    simpa [guard] using summaries
+  have validated : (∀ t ∈ terms, t.Valid) ∧ (∀ band ∈ publication.countBands, band.Covers terms) := by
+    simpa [guard] using bands
+  exact ⟨by simpa using sources, by simpa using uncertainty, dates, countRows, by simpa [guard] using joined,
+    temporal.trans (congrArg some matched.1), matched.2, counted, by simpa [guard] using complete,
+    fun i => validated.1 _ (List.get_mem terms i), fun i => validated.2 _ (List.get_mem publication.countBands i)⟩
+
 structure Consequences (roster : Roster) (observations : List OriginalCountRow) (terms : List Term)
     (publication : Publication) : Prop where
   joined : ∀ fossil ∈ observations, ∃ date ∈ roster.rows,
@@ -157,6 +203,7 @@ theorem original_observations {pins protocolBytes contextBytes protocol context 
   exact checked.validTerms j
 
 #print axioms CountBand.sound
+#print axioms replay_sound
 #print axioms original_observations
 
 end GeoLean.Statistics.E2EObservationReplay

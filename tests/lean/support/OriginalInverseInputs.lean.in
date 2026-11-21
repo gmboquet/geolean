@@ -1,0 +1,56 @@
+open GeoLean.Dynamics.SharedAgeInverseInputs
+open GeoLean.Wire
+
+private def readBytes (directory : System.FilePath) (name : String) : IO (List UInt8) := do
+  return (← IO.FS.readBinFile (directory / name)).data.toList
+
+def main (args : List String) : IO Unit := do
+  let [directory] := args | throw (IO.userError "Expected the development fixture directory")
+  let read := readBytes ⟨directory⟩
+  let protocol ← read "protocol.json"
+  let alignment ← read "alignment.json"
+  let numerical ← read "numerical.json"
+  let request ← read "request.json"
+  let registration ← read "registration.json"
+  let affine ← read "affine.json"
+  let base ← read "history.json"
+  let basePublication ← read "publication.json"
+  let chronology ← read "chronology.csv"
+  let fossils ← read "fossils.csv"
+  let readouts ← read "readouts.csv"
+  let observationContext ← read "context.json"
+  let changedRequest ← read "changed-request.json"
+  let outward : List (List ℕ) := [[], [], []]
+  let history : HistoryWitness := ⟨outward, List.replicate 4 ⟨outward, [none, none, none]⟩⟩
+  let witness : Witnesses := ⟨⟨1/6, 1/12, -47/24, 49/24⟩,
+    ControlledObservationInput.requested, history, history, []⟩
+  -- Resolve the raw history roster and cell shapes. This fixture reuses the
+  -- archived trajectory as a byte document and supplies no inverse report.
+  let rawHistory : GeoLean.Dynamics.SharedAgeFitPublication.HistoryDocuments := ⟨base, List.replicate 4 base⟩
+  let original : OriginalRequest := ⟨⟨protocol, alignment, numerical, request, registration,
+    affine, base, basePublication, chronology, readouts, [], [rawHistory, rawHistory]⟩, observationContext, fossils⟩
+  let pins : Custody := ⟨⟨@PROTOCOL@, @ALIGNMENT@, @PACKET@, 2, "development-identification", "development-posterior"⟩,
+    ⟨@AFFINE@, @CHRONOLOGY@, @READOUTS@, @REGISTRATION@⟩, ControlledObservationInput.pins⟩
+  let some accepted := resolve {} 4096 16384 pins original witness
+    | throw (IO.userError "Development original sources did not resolve")
+  unless accepted.context.groups.length == 3 && accepted.observations.observations.length == 6 &&
+      accepted.histories.names == ["history_gradual", "history_pulsed"] &&
+      accepted.trajectory.trace.length == 32 && accepted.observations.terms.length == 24 &&
+      accepted.histories.first.cells.length == 4 && accepted.histories.second.cells.length == 4 do
+    throw (IO.userError "Resolved source roster mismatch")
+  unless (resolve {} 4096 16384 pins
+      {original with inverse := {original.inverse with request := changedRequest}} witness).isNone do
+    throw (IO.userError "Accepted changed separate FEM request")
+  unless (resolve {} 4096 16384 pins
+      {original with inverse := {
+        original.inverse with histories := [rawHistory, {rawHistory with cells := rawHistory.cells.drop 1}]}}
+      witness).isNone do
+    throw (IO.userError "Accepted missing original cell")
+  unless (resolve {} 4096 16384
+      {pins with ageSources := {pins.ageSources with chronology := "changed"}} original witness).isNone do
+    throw (IO.userError "Accepted inconsistent chronology pins")
+  IO.println s!"Resolved {accepted.context.groups.length} age groups, {accepted.histories.names.length} histories, {accepted.histories.first.cells.length} cells per history, {accepted.observations.observations.length} fossil observations, and {accepted.observations.terms.length} count terms"
+  IO.println "Refused changed FEM request, missing original cell, and inconsistent chronology pins"
+
+#print axioms GeoLean.Dynamics.SharedAgeInverseInputs.resolve_sound
+#print axioms GeoLean.Dynamics.SharedAgeInverseInputs.replay_sound

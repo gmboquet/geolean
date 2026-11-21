@@ -209,7 +209,11 @@ formal consumers and preserve original theorem statements and provenance.
   ordering claimed at the physical continuum quantity. The combined
   inverse checker reads a single original report and checks all four
   sections using one fit replay and one set of posterior cells.
-  Binding to a published SciCert candidate request remains open.
+  The input resolver reconstructs the checked context, trajectories and
+  fossil terms from the submitted documents. The archived-input run
+  resolves three age groups, six fossil observations, and four cells
+  per history under a development registration. Binding to a published
+  SciCert candidate request remains open.
   [Projection theorem](../lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean)
   · [Positive and adverse controls](../tests/lean/accept/RegisteredSharedAge.lean)
   · [Archived registration replay](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-shared-age-registration.json)
@@ -223,3 +227,5 @@ formal consumers and preserve original theorem statements and provenance.
   · [Signed age-difference controls](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-shared-age-difference-publication.json)
   · [Combined inverse checker](../lean/GeoLean/Dynamics/SharedAgeInversePublication.lean)
   · [Combined inverse replay](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-shared-age-inverse-publication.json)
+  · [Original input resolver](../lean/GeoLean/Dynamics/SharedAgeInverseInputs.lean)
+  · [Archived input-resolution run](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-shared-age-input-resolution.json)
