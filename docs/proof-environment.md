@@ -214,7 +214,16 @@ age assignment on the declared original trajectory. The proof root
 `original_registered_differences` binds the outer intervals and the
 published witnesses to the same physical continuum quantity.
 
+Use `SharedAgeInversePublication.replayBytes` to check all four sections
+of the same inverse report. Supply the original report bytes, wire
+limits, registered context, custody pins, exact candidate and cell
+trajectories, fitted count terms and inner ages. The ordering check
+reuses the verified posterior cells. The signed difference check
+reuses the verified fit. `original_registered_inverse` takes the
+matching source binding and observation checks and proves all four
+results for one physical continuum output.
+
 ```sh
-"$LAKE" build +GeoLean.Dynamics.SharedAgeOrderingPublication +GeoLean.Dynamics.SharedAgeDifferencePublication
+"$LAKE" build +GeoLean.Dynamics.SharedAgeInversePublication
 "$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/RegisteredSharedAge.lean
 ```

@@ -244,6 +244,7 @@ def Consequences (ctx : Context) (pins : PosteriorCustody) (histories : Historie
 
 structure CellConsequences (ctx : Context) (pins : PosteriorCustody) (histories : Histories)
     (counts : Counts) (publication : Value) (result : Replayed) : Prop where
+  fit : SharedAgeFitPublication.Consequences ctx [histories.first, histories.second] publication result.fit
   posterior : Consequences ctx pins histories counts publication result.posterior
   registeredPrior : likelihoodPrior ctx.bits ctx.protocol ctx.alignment = some result.prior
   distinct : histories.first.name ≠ histories.second.name
@@ -292,7 +293,8 @@ theorem replayWithCells_sound {ctx : Context} {pins : PosteriorCustody} {histori
     obtain ⟨row, listed, checked⟩ := forall2_left (mapM_some_relation (readCell ctx histories inner) run) present
     obtain ⟨interval, fitted⟩ :=
       readCell_pair checked bounded distinct (fun _ => fitted_mass_bounds distinct fossils)
-    refine ⟨⟨⟨fit, SharedAgeFitPublication.replay_sound fem fitRun⟩, decoded, prior, priorRead, ?_⟩,
+    have verifiedFit := SharedAgeFitPublication.replay_sound fem fitRun
+    refine ⟨verifiedFit, ⟨⟨fit, verifiedFit⟩, decoded, prior, priorRead, ?_⟩,
       priorRead, distinct, weights, ⟨row, listed, ?_, fitted⟩⟩
     · rw [agreement]
       exact fitted.imp (fun _ bounds => summarize_sound listed weights bounds)

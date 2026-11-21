@@ -1,0 +1,135 @@
+{
+  "compiler_flags": [
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-M",
+    "24576"
+  ],
+  "fixture": {
+    "audit": {
+      "RegisteredSharedAgeFixture.all_inverse_sections_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.inconsistent_inverse_section_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.inverse_byte_limit_enforced": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.inverse_replayed_from_original_bytes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredSharedAgeFixture.original_inverse_certified_at_physical_output": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:3809fc6804d95a6a383491d59df6082e028d4cc4fb0ebe45cd6fdac12f2ff08b",
+    "path": "tests/lean/accept/RegisteredSharedAge.lean",
+    "source_sha256": "sha256:d0b002d4f8f92b5029026fb3d83be3d92ef23b2dea4651dbe9269d9092e6d3ca"
+  },
+  "format": "geolean-local-shared-age-inverse-publication/1",
+  "independent_host_approval": false,
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "method_audit": {
+    "GeoLean.Dynamics.SharedAgeInversePublication.original_registered_inverse": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Dynamics.SharedAgeInversePublication.replayBytes_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Dynamics.SharedAgeInversePublication.replay_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "method_sources": {
+    "SharedAgeDifferencePublication": {
+      "object_sha256": "sha256:88fe5e327641541f3819a54ae9f480a0cc0cc6f834c214117841e1245cb78715",
+      "source_sha256": "sha256:1897de7f3c788a2e3c3300b943e47c6ce0a082714ba43ba9c5853bbb4db1952d"
+    },
+    "SharedAgeFitPublication": {
+      "object_sha256": "sha256:c70f5382de45ec8bc7bcb94fe67c6a06e169bbcdfae48f23c46cb85ba0292caf",
+      "source_sha256": "sha256:1ebc9bcb8a40d9331c1446c6fc198628f231a08c71b8a067d90979bfcb4ba679"
+    },
+    "SharedAgeInversePublication": {
+      "object_sha256": "sha256:74b7673b332cf38bfb58a1d862278c5ad614a87a3355b5d74d2b542178ae24a7",
+      "source_sha256": "sha256:3b4b69c7509739bca0e15c797811ac4f0349fa5281172f0714a71a50de08bfa3"
+    },
+    "SharedAgeOrderingPublication": {
+      "object_sha256": "sha256:fbdaa7fb741bdca9c8c0f5d9688240ea75a10b7c2bb085f60116f0725df0b25b",
+      "source_sha256": "sha256:e3442f0824fb8232fa9ee573b2e9f09c8b1fa649a7fc2180a4b99d16c845a413"
+    },
+    "SharedAgePosteriorPublication": {
+      "object_sha256": "sha256:c1ec132e4af2495f67ade5a718341f65e1d498b9a9932f97f42c7f61a45d6faf",
+      "source_sha256": "sha256:2005f137eb2acc2e3468df9908191298b54f053f87a182515cc8f159f8eb0691"
+    }
+  },
+  "original_report_bytes": 6284,
+  "original_report_sha256": "sha256:7a3d4751eb57092ddcd043bfb051a7f18ba940507fa47c74390f9b8f3680f6ee",
+  "scicert_candidate_binding_established": false,
+  "scope": "Development inverse report serialized from the two-history Lean fixture.",
+  "sections": [
+    "fit_support",
+    "fitted_posterior",
+    "fitted_age_ordering_posterior",
+    "fitted_age_differences"
+  ],
+  "verified_normalizer": {
+    "lower": "1/2",
+    "upper": "1/2"
+  },
+  "verified_signed_age_union_bp_years": [
+    {
+      "lower": -1,
+      "upper": -1
+    }
+  ]
+}

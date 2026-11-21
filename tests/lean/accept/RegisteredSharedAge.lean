@@ -1,5 +1,4 @@
-import GeoLean.Dynamics.SharedAgeOrderingPublication
-import GeoLean.Dynamics.SharedAgeDifferencePublication
+import GeoLean.Dynamics.SharedAgeInversePublication
 import GeoLean.Wire.CanonicalCompleteness
 
 /-! A constant-slope reservoir with one fitted and one withheld reading.
@@ -587,6 +586,68 @@ theorem age_differences_verified_at_physical_output :
 #print axioms omitted_difference_witness_refused
 #print axioms inverted_difference_orientation_refused
 #print axioms age_differences_verified_at_physical_output
+
+private def inverseDocument (shift : Int) : Value :=
+  match orderingReport false false, differenceReport shift 0 with
+  | .object orderRows, .object differenceRows =>
+    .object (orderRows ++ differenceRows.filter (fun row => row.1 == "fitted_age_differences"))
+  | _, _ => .null
+
+private def inverseProjection : SharedAgeInversePublication.Projection :=
+  ⟨expected, positivePosterior, expectedOrdering, expectedDifferences⟩
+
+private def verifyInverse (document : Value) : Option SharedAgeInversePublication.Projection :=
+  SharedAgeInversePublication.replay orderingContext posteriorCustody
+    orderingHistories positiveCounts orderingAges document
+
+theorem all_inverse_sections_replayed :
+    verifyInverse (inverseDocument 0) = some inverseProjection := by decide +kernel
+
+theorem inconsistent_inverse_section_refused : verifyInverse (inverseDocument 1) = none := by decide +kernel
+
+open GeoLean.Wire
+
+private def inverseBytes : List UInt8 :=
+  (Canonical.render (inverseDocument 0)).map (fun c => UInt8.ofNat c.toNat)
+
+private theorem inverse_decoded : parseBytes inverseBytes {} = .ok (inverseDocument 0) := by
+  have checked : (parseBytes inverseBytes {}).toOption.any
+      (fun value => Canonical.valueEq value (inverseDocument 0)) = true := by decide +kernel
+  cases read : parseBytes inverseBytes {} with
+  | error reason => simp [read, Except.toOption] at checked
+  | ok doc =>
+    have agrees : Canonical.valueEq doc (inverseDocument 0) = true := by
+      simpa only [read, Except.toOption, Option.any_some] using checked
+    exact congrArg Except.ok ((Canonical.valueEq_iff _ _).mp agrees)
+
+private def originalInverse : SharedAgeInversePublication.OriginalReplay := ⟨inverseDocument 0, inverseProjection⟩
+
+theorem inverse_replayed_from_original_bytes :
+    SharedAgeInversePublication.replayBytes orderingContext posteriorCustody
+      orderingHistories positiveCounts orderingAges inverseBytes = some originalInverse := by
+  unfold SharedAgeInversePublication.replayBytes Fields.decodeBytes
+  rw [inverse_decoded]
+  have ran := all_inverse_sections_replayed
+  unfold verifyInverse at ran
+  simp only [ran, Option.map_some, originalInverse]
+
+theorem inverse_byte_limit_enforced :
+    (SharedAgeInversePublication.replayBytes orderingContext posteriorCustody
+      orderingHistories positiveCounts orderingAges inverseBytes {bytes := 16}).isNone = true := by decide +kernel
+
+theorem original_inverse_certified_at_physical_output :
+    Grammar.ByteDocument inverseBytes originalInverse.document ∧
+    Grammar.Admissible {} inverseBytes originalInverse.document ∧
+    SharedAgeInversePublication.Consequences orderingContext posteriorCustody orderingHistories positiveCounts
+      originalInverse.document originalInverse.projection :=
+  SharedAgeInversePublication.replayBytes_sound zero_quantity_enclosed positive_count_bounds
+    inverse_replayed_from_original_bytes
+
+#print axioms all_inverse_sections_replayed
+#print axioms inconsistent_inverse_section_refused
+#print axioms inverse_replayed_from_original_bytes
+#print axioms inverse_byte_limit_enforced
+#print axioms original_inverse_certified_at_physical_output
 
 end PosteriorPublication
 

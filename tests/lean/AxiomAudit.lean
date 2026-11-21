@@ -13,6 +13,7 @@ import GeoLean.Dynamics.SharedAgeFitPublication
 import GeoLean.Dynamics.SharedAgePosteriorPublication
 import GeoLean.Dynamics.SharedAgeOrderingPublication
 import GeoLean.Dynamics.SharedAgeDifferencePublication
+import GeoLean.Dynamics.SharedAgeInversePublication
 
 #print axioms GeoLean.Wire.Grammar.decoder_sound
 #print axioms GeoLean.Wire.Grammar.decoder_complete
@@ -250,3 +251,6 @@ import GeoLean.Dynamics.SharedAgeDifferencePublication
 #print axioms GeoLean.Dynamics.SharedAgeOrderingPublication.original_registered_ordering
 #print axioms GeoLean.Dynamics.SharedAgeDifferencePublication.replay_sound
 #print axioms GeoLean.Dynamics.SharedAgeDifferencePublication.original_registered_differences
+#print axioms GeoLean.Dynamics.SharedAgeInversePublication.replay_sound
+#print axioms GeoLean.Dynamics.SharedAgeInversePublication.replayBytes_sound
+#print axioms GeoLean.Dynamics.SharedAgeInversePublication.original_registered_inverse

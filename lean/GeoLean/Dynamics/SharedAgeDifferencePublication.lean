@@ -54,15 +54,18 @@ private def checkPair (ctx : Context) (inputs : List HistoryInput) (cellCount : 
   let _ ← pair.witnesses.mapM (checkWitness ctx inputs indices)
   return ()
 
-/-- Check the published cell bounds against the outward age sets already
-verified by the fit replay. Check every reported joint age assignment. -/
-def replay (ctx : Context) (pins : Custody) (inputs : List HistoryInput) (publication : Value) : Option Projection := do
-  let fit ← SharedAgeFitPublication.replay ctx pins inputs publication
+/-- Check the signed differences and witnesses using an existing fit projection. -/
+def replayFromFit (ctx : Context) (inputs : List HistoryInput) (fit : InversePublication.Projection)
+    (publication : Value) : Option Projection := do
   let partition ← registeredDyadicCells ctx.alignment ctx.lower ctx.upper
   let axes ← fittedAgeDifferenceAxes ctx.alignment (some ctx.groups)
   let report ← AgeDifferencePublication.decode ctx.groups.length partition.length axes fit.masks publication
   let _ ← report.pairs.mapM (checkPair ctx inputs partition.length fit axes)
   return report
+
+def replay (ctx : Context) (pins : Custody) (inputs : List HistoryInput) (publication : Value) : Option Projection := do
+  let fit ← SharedAgeFitPublication.replay ctx pins inputs publication
+  replayFromFit ctx inputs fit publication
 
 def DifferenceAt (ctx : Context) (input : HistoryInput) (q : ℝ) (indices : ℕ × ℕ)
     (bound : CellBound) (intervals : List (Int × Int)) : Prop :=
@@ -250,24 +253,30 @@ private theorem pair_sound {ctx : Context} {inputs : List HistoryInput} {partiti
     subst witnessedCell
     exact ⟨witness, inReport, equalities.2, input, active, named, sign, original _ enclosed⟩
 
-theorem replay_sound {ctx : Context} {pins : Custody} {inputs : List HistoryInput} {publication : Value}
-    {report : Projection} (fem : QoI ctx.packet ctx.lower ctx.upper)
-    (accepted : replay ctx pins inputs publication = some report) :
+theorem replayFromFit_sound {ctx : Context} {inputs : List HistoryInput} {publication : Value}
+    {fit : InversePublication.Projection} {report : Projection} (fem : QoI ctx.packet ctx.lower ctx.upper)
+    (fitted : SharedAgeFitPublication.Consequences ctx inputs publication fit)
+    (accepted : replayFromFit ctx inputs fit publication = some report) :
     Consequences ctx inputs publication report := by
-  unfold replay at accepted
-  obtain ⟨fit, fitRun, remaining⟩ := Option.bind_eq_some_iff.mp accepted
-  obtain ⟨partition, grid, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  unfold replayFromFit at accepted
+  obtain ⟨partition, grid, remaining⟩ := Option.bind_eq_some_iff.mp accepted
   obtain ⟨axes, axesRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨actual, decoded, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨_, verified, returned⟩ := Option.bind_eq_some_iff.mp remaining
   have same : actual = report := Option.some.inj returned
   subst report
-  have fitted := SharedAgeFitPublication.replay_sound fem fitRun
   refine ⟨fit, partition, axes, fitted, grid, axesRead, decoded, ?_⟩
   intro pair member
   obtain ⟨done, _, checked⟩ := forall2_left (mapM_some_relation _ verified) member
   cases done
   exact pair_sound fem grid fitted checked
+
+theorem replay_sound {ctx : Context} {pins : Custody} {inputs : List HistoryInput} {publication : Value}
+    {report : Projection} (fem : QoI ctx.packet ctx.lower ctx.upper)
+    (accepted : replay ctx pins inputs publication = some report) :
+    Consequences ctx inputs publication report := by
+  obtain ⟨_, fitRun, checked⟩ := Option.bind_eq_some_iff.mp accepted
+  exact replayFromFit_sound fem (SharedAgeFitPublication.replay_sound fem fitRun) checked
 
 theorem original_registered_differences {ctx : Context} {bytes : SharedAgeFitPublication.OriginalDocuments}
     {ids : OriginalIdentities} {pins : Custody} {inputs : List HistoryInput}

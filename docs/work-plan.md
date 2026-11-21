@@ -206,8 +206,10 @@ formal consumers and preserve original theorem statements and provenance.
   cells. For a positive lag lower bound it encloses both updated history
   weights. The signed age-difference checker verifies exact per-cell
   age extrema, their union, and complete age assignments for every
-  ordering claimed at the physical continuum quantity. Candidate-bound
-  original replay still needs verification.
+  ordering claimed at the physical continuum quantity. The combined
+  inverse checker reads a single original report and checks all four
+  sections using one fit replay and one set of posterior cells.
+  Binding to a published SciCert candidate request remains open.
   [Projection theorem](../lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean)
   · [Positive and adverse controls](../tests/lean/accept/RegisteredSharedAge.lean)
   · [Archived registration replay](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-shared-age-registration.json)
@@ -219,3 +221,5 @@ formal consumers and preserve original theorem statements and provenance.
   · [Ordering and lag controls](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-shared-age-ordering-publication.json)
   · [Signed age-difference checker](../lean/GeoLean/Dynamics/SharedAgeDifferencePublication.lean)
   · [Signed age-difference controls](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-shared-age-difference-publication.json)
+  · [Combined inverse checker](../lean/GeoLean/Dynamics/SharedAgeInversePublication.lean)
+  · [Combined inverse replay](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-shared-age-inverse-publication.json)
