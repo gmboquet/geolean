@@ -144,6 +144,13 @@ formal consumers and preserve original theorem statements and provenance.
   this result to the installed SciCert candidate before using it for system
   qualification.
   [Bounded-iteration replay record](../release/formal-handoffs/GL-W39-LANG03/macos-bounded-iteration.json)
+- `GL-W39-A04` kernel-checks the archived composed solver and bounded-IID
+  proof program and its exact root request. Replay checks the full typed
+  inventory, binds source and object hashes, and preserves the selected
+  assumptions. Controls cover an invalid unused node, a changed root
+  selector, dropped assumptions, and a stale digest preimage.
+  [Local proof-program replay](../release/formal-handoffs/GL-W39-A04/local-proof-program-replay.json)
+  · [Replay procedure](proof-environment.md#original-composed-proof-programs)
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect

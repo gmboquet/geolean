@@ -1,0 +1,188 @@
+{
+  "audit": {
+    "GeoLean.Proof.Replay.Checked.bound_identities": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Proof.Replay.Checked.sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Proof.Replay.Checked.source_meaning": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.ProofProgramReplayFixture.changed_packet_bytes_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.ProofProgramReplayFixture.retained_composition": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.ProofProgramReplayFixture.retained_replayed": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.ProofProgramScopeFixture.changed_selector_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.ProofProgramScopeFixture.dropped_assumption_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.ProofProgramScopeFixture.selected_context_is_required": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.ProofProgramScopeFixture.separate_root_preserves_closed_effect": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.ProofProgramScopeFixture.stale_digest_preimage_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.ProofProgramScopeFixture.unused_wrong_context_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "fixture_object_sha256": {
+    "tests/lean/accept/ProofProgramReplay.lean": "sha256:93d4213fd00119b9d6c6ef0c25e5291cd87ad302ac4200290a27235c7fe8a5ea",
+    "tests/lean/accept/ProofProgramScope.lean": "sha256:12a4e50fa08fd596ac628aa1201e985ead53e92aaa2334819bc0e665105e27c3"
+  },
+  "format": "geolean-local-proof-program-replay/1",
+  "hash_binding": "SHA-256 was measured independently from exact packet, detached attachment and domain-prefixed canonical object bytes. The Lean archive fixture uses a lookup keyed by every full measured preimage.",
+  "lake_manifest_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "object_identities": {
+    "mean": {
+      "envelope": "tests/fixtures/proof_program_replay/mean-object.json",
+      "reference": "sha256:c36f09333bea6f6554d9ff32f11ee876be983f1b59f7b3a88ca1d49e75d9aa61"
+    },
+    "root": {
+      "envelope": "tests/fixtures/proof_program_replay/root-object.json",
+      "reference": "sha256:a3fc70ca6419e322b04306a23960233f69d9b3777b25ca8ce4d0cb600e7f51b1"
+    },
+    "solver": {
+      "envelope": "tests/fixtures/proof_program_replay/solver-object.json",
+      "reference": "sha256:d1f7847012bbd50da10442cc76f11f2443b6b055a0fcee68a1092caba11ef684"
+    }
+  },
+  "original_bytes": {
+    "tests/fixtures/proof_program_replay/mean-request.json": {
+      "bytes": 219,
+      "sha256": "sha256:bf6c7ffef6ab0c6f3ed3a3aaba3f8a9196f5d5a8428878f539fde65f5e65dd45",
+      "source": "examples/proof_program/store/attachment/bf/6c7ffef6ab0c6f3ed3a3aaba3f8a9196f5d5a8428878f539fde65f5e65dd45"
+    },
+    "tests/fixtures/proof_program_replay/mean-source.json": {
+      "bytes": 382,
+      "sha256": "sha256:f3bfb2263083d0546c1da707259edaf48ef8c1fe70f18203cbc54ba3d857d8d0",
+      "source": "examples/proof_program/store/attachment/f3/bfb2263083d0546c1da707259edaf48ef8c1fe70f18203cbc54ba3d857d8d0"
+    },
+    "tests/fixtures/proof_program_replay/program.json": {
+      "bytes": 3655,
+      "sha256": "sha256:334d6f6746b3f3a0dcb244c4c7fa7340b8e1d202ca9bd3d453fa8971fd6c9504",
+      "source": "examples/proof_program/program.json"
+    },
+    "tests/fixtures/proof_program_replay/request.json": {
+      "bytes": 909,
+      "sha256": "sha256:30c41127df45fcc4f44896bc30f2cb99706e907e28657182468383cf91b45a49",
+      "source": "examples/proof_program/request.json"
+    },
+    "tests/fixtures/proof_program_replay/solver-request.json": {
+      "bytes": 268,
+      "sha256": "sha256:8434b8cc0c6acbebfd3180691fd949c8d7af236d119d3e6860df617e664ed898",
+      "source": "examples/proof_program/store/attachment/84/34b8cc0c6acbebfd3180691fd949c8d7af236d119d3e6860df617e664ed898"
+    },
+    "tests/fixtures/solver_replay/approximate-inverse-packet.json": {
+      "bytes": 2147,
+      "sha256": "sha256:e1695427843f3c11d3f130feb3e2e84d0c0d4d98e5ee8d56c692dedfaf43007b",
+      "source": "examples/proof_program/store/attachment/e1/695427843f3c11d3f130feb3e2e84d0c0d4d98e5ee8d56c692dedfaf43007b"
+    }
+  },
+  "original_commit": "70bedd863f9854d7c922280b2efc7a35a4ca5fca",
+  "remaining_obligations": [
+    "current candidate proof program and original typed leaf publication",
+    "installed consumer replay with its verifier-owned SHA-256 provider",
+    "formal handoff dependencies GL-W06-HANDOFF and GL-W07-A01-HANDOFF"
+  ],
+  "replay_commands": [
+    "lake env lean -j 1 --tstack=65536 tests/lean/accept/ProofProgramReplay.lean",
+    "lake env lean -j 1 --tstack=65536 tests/lean/accept/ProofProgramScope.lean"
+  ],
+  "root": "sha256:a3fc70ca6419e322b04306a23960233f69d9b3777b25ca8ce4d0cb600e7f51b1",
+  "root_assumptions": [],
+  "root_conclusion": "The retained CSR solve has the requested coordinate radius 1 and affine QoI bound, and the bounded-IID mean interval has the requested coverage under its sampling conditions.",
+  "root_index": 0,
+  "scope": "local archived proof program and host-bypassed controls",
+  "source_sha256": {
+    "lean/GeoLean/Proof/Replay.lean": "sha256:1d2dbaac84da5c83fcc0b2aa6239193dce94fdd74d5b54a309a0ec2d61016ce6",
+    "lean/GeoLean/Proof/Source.lean": "sha256:e9e3313d05c13c47c0dd1933431d8809be5dd7494d841fd00acf184b7fc1b9cc",
+    "tests/lean/accept/ProofProgramReplay.lean": "sha256:71867a684f3ed40a3199c832fd0d294aee847a8fb92a612898b73727e9d0c103",
+    "tests/lean/accept/ProofProgramScope.lean": "sha256:3326a707ee353e2cd57c379f2a64eefe7f73c9c6c8ed548d67464a8a8eea96ae"
+  },
+  "task": "GL-W39-A04"
+}

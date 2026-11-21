@@ -245,15 +245,17 @@ structure RawEntry where
   reference : String
   kind : String
   payload : Value
+  envelope : Value
 
 def entry? (value : Value) : Option RawEntry := do
   let f ← object? ["digest","object"] value
   let reference ← digest? (← field? f "digest")
-  let o ← object? ["kind","schema_version","payload"] (← field? f "object")
+  let envelope ← field? f "object"
+  let o ← object? ["kind","schema_version","payload"] envelope
   literal? "0.5" (← field? o "schema_version")
   let kind ← string? (← field? o "kind")
   if kind = "certificate" ∨ kind = "assumption" then
-    some ⟨reference,kind,← field? o "payload"⟩ else none
+    some ⟨reference,kind,← field? o "payload",envelope⟩ else none
 
 structure Raw where
   entries : List RawEntry
@@ -322,12 +324,14 @@ def request? (bits fuel : Nat) (value : Value) : Option Request := do
   let assumptions ← array? (reference? "assumption") (← field? f "assumptions")
   if assumptions.Nodup then some ⟨source,index,reference,claim,assumptions⟩ else none
 
-def project (bits formulaFuel graphFuel : Nat) (request : Request) (value : Value) : Option Selected := do
-  let raw ← raw? value
+def selectRoot (bits formulaFuel graphFuel : Nat) (request : Request) (raw : Raw) : Option Selected := do
   if raw.roots[request.index]? = some request.reference then
     let state ← visit bits formulaFuel graphFuel raw request.reference ⟨[],[]⟩
     some ⟨state.declarations,state.nodes,request.reference⟩
   else none
+
+def project (bits formulaFuel graphFuel : Nat) (request : Request) (value : Value) : Option Selected := do
+  selectRoot bits formulaFuel graphFuel request (← raw? value)
 
 structure OriginalCertificate (packet requestBytes : List UInt8) (limits : Limits)
     (bits formulaFuel graphFuel : Nat) (sourceHash : String) (inputs : List Blob) where
