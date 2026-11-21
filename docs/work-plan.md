@@ -91,10 +91,10 @@ wire formats for actual proof and consumer records.
 
 | GeoLean assignment | Prerequisites and exit evidence |
 | --- | --- |
-| `GL-E2E-INVERSE-UQ-CHANGE-01` | Use `GL-E2E-INVERSE-UQ-SCOPE` and the request's declared file roles. Extend the owned replay driver in [replay_e2e_inverse_inputs.py](../tools/replay_e2e_inverse_inputs.py) to read a published candidate inventory and pass the original files and measured pins to the resolver. Record any further driver or proof edit as a numbered continuation. |
+| `GL-E2E-INVERSE-UQ-CHANGE-01` | Use `GL-E2E-INVERSE-UQ-SCOPE` and the request's declared file roles. Extend the owned replay driver in [replay_e2e_inverse_inputs.py](../tools/replay_e2e_inverse_inputs.py) to read a published candidate inventory and pass the original files and measured pins to the resolver. The development controls check this ingress and prove refusal of a false FEM witness. Candidate performance and positive replay remain open. |
 | `GL-E2E-INVERSE-UQ-REPLAY-POSITIVE` and `GL-E2E-INVERSE-UQ-REPLAY-NEGATIVE` | Use the ready proof implementation and the coupled-dynamics, fossil-likelihood and W45-A02 formal handoffs. Replay the standalone fixture and a changed original input. Record exact proof targets and observed outcomes. |
 | `GL-E2E-INVERSE-UQ-AUDIT` | Use both scoped replays. Record the named axioms, selected runtime and import/object identities, theorem statement and premises. |
-| `GL-E2E-INVERSE-UQ-BIND-REQUEST` | Use the audit, SciCert's `PROOF-REQUEST-E2E-INVERSE-UQ` and `E2E-INVERSE-UQ-PUBLISH-INPUTS`. Match the original file digests and artifact roles to the request. Replay the published original bytes with `GeoLean.Dynamics.SharedAgeInverseInputs.replay` and audit `replay_sound`. Record a separate continuation for any remaining scoped replay. |
+| `GL-E2E-INVERSE-UQ-BIND-REQUEST` | Use the audit, SciCert's `PROOF-REQUEST-E2E-INVERSE-UQ` and `E2E-INVERSE-UQ-PUBLISH-INPUTS`. Match the original file digests and artifact roles to the request. Use the [candidate replay command](proof-environment.md#registered-shared-ages) and audit `SharedAgeCandidateInput.certified` and `replay_sound`. Record a separate continuation for any remaining scoped replay. |
 | `GL-E2E-INVERSE-UQ-HANDOFF` | Use the completed candidate binding and audit. Supply the verified input/report identities, proof statement and residual premises to `GEOLEAN-IN-E2E-INVERSE-UQ`. |
 
 ## Starting evidence
@@ -243,3 +243,4 @@ formal consumers and preserve original theorem statements and provenance.
   · [Combined inverse replay](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-shared-age-inverse-publication.json)
   · [Original input resolver](../lean/GeoLean/Dynamics/SharedAgeInverseInputs.lean)
   · [Archived input-resolution run](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-shared-age-input-resolution.json)
+  · [Candidate ingress controls](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-candidate-ingress-controls.json)

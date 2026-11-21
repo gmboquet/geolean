@@ -2,6 +2,8 @@
 
 Lake provides the development build. If you already have compiled GeoLean and dependency objects on `LEAN_PATH`, `python3 tools/check_lean.py --lean "$LEAN"` runs the fixture and axiom checks with that compiler. The replay API in `geolean.core` also supports an independently pinned dependency environment for checking verifier-owned proof templates. It inventories the selected compiler and import closure, binds replays to their sources and outputs, and checks the named axiom reports. The allowed axioms are `propext`, `Classical.choice`, and `Quot.sound`.
 
+## Export and restore
+
 Use a Lean project with the dependency tree populated in `.lake/packages`. Export the compiler and dependency environment with the following command. Set `LEAN` to the path of the actual Lean executable in its toolchain and `BUNDLE` to a new directory outside that project and toolchain.
 
 ```sh
@@ -231,6 +233,35 @@ enclosures, original age groups and count terms, and indexes the
 original history documents by the declared roster and continuum
 partition. It checks that the fitted count keys exclude confirmation
 terms before passing the result to the combined inverse replay.
+
+For a candidate, run the verifier with the original publication inventory,
+the host-selected inventory and proof request digests, and the approved
+[proof environment](#export-and-restore). The inventory is
+`scicert-e2e-shared-age-original-inputs/1`. Its fields are `format`,
+`proof_request_sha256`, `exact_discrete_output`, `files` and `histories`.
+The numerical witness `exact_discrete_output` uses a reduced rational string.
+The exact file roles are listed in
+[`shared_age_inverse_native.py`](../geolean/core/shared_age_inverse_native.py).
+Each file has a relative `path` and `sha256`. Each entry in `histories` has a
+`history_id`, a `trajectory` file and an ordered list of `cells` files.
+Use the registered protocol order for the histories and increasing continuum
+cell order within each history. A trajectory role may refer to a file already
+published under another role when the original bytes are identical.
+
+```sh
+python3 tools/replay_e2e_inverse_inputs.py \
+  --inventory /path/to/original-inputs.json --inventory-sha256 "$INVENTORY_SHA256" \
+  --request-sha256 "$PROOF_REQUEST_SHA256" --bundle /path/to/environment \
+  --expected "$ENVIRONMENT_SHA256" --destination /path/to/new/inverse-replay
+```
+
+The driver measures each original file, checks the protocol, FEM packet,
+identification and posterior identities, and reads the age witnesses
+from the original identification publication. Lean checks the submitted
+report and derives `SharedAgeCandidateInput.certified` from the exact
+replay. A successful run retains the per-input Lean source, object, named
+axiom audits and measured input digests. Qualification in SciCert consumes
+the result with the matching installed candidate and its host policy.
 
 The archived input-resolution run registers the existing forcing and
 alignment in a development copy of the protocol. Its trajectory copies

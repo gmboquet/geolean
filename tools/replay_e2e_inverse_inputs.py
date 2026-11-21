@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resolve the archived shared-age inputs under a development registration."""
+"""Replay original shared-age inputs and audit their exact Lean conclusion."""
 
 import argparse
 import json
@@ -10,10 +10,12 @@ from time import monotonic
 
 from replay_e2e_observations import FIXTURES, ROOT, fixture
 from replay_e2e_registered_posterior import FLAGS, trajectory_documents
-from geolean.core.budget import Budget
+from geolean.core.budget import Budget, Limits
 from geolean.core.codec import canonical, decode, raw_digest
 from geolean.core.lean_audit import audit
+from geolean.core.lean_bridge import LeanInstallation
 from geolean.core.observation_native import render_source
+from geolean.core.shared_age_inverse_native import replay as replay_candidate
 
 MODULE = "GeoLean.Dynamics.SharedAgeInverseInputs"
 TEMPLATE = ROOT / "tests/lean/support/OriginalInverseInputs.lean.in"
@@ -119,13 +121,54 @@ def replay(lake, destination, seconds):
     return report
 
 
+def candidate_replay(args):
+    bundle = args.bundle.resolve()
+    installation = LeanInstallation(
+        bundle / "data/toolchain/bin/lean", bundle / "data/project/.lake/packages",
+        environment_root=bundle / "data", environment_manifest=bundle / "manifest.json",
+        expected_environment=args.expected, timeout=args.seconds, measure_compiler=True,
+    )
+    destination = args.destination.absolute()
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".geolean-inverse-candidate-", dir=destination.parent) as scratch:
+        output = Path(scratch) / "replay"
+        report = replay_candidate(
+            args.inventory, args.inventory_sha256, args.request_sha256, installation, output / "Proof.lean",
+            budget=Budget(Limits(seconds=args.seconds)),
+        )
+        (output / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+        if destination.exists() or destination.is_symlink():
+            raise RuntimeError("Replay destination appeared concurrently")
+        output.rename(destination)
+    print(json.dumps({"accepted": report["theorem"], "inventory_sha256": report["inventory_sha256"]}))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--lake", default="lake")
+    parser.add_argument("--lake", help="Lake executable for the archived development inputs")
+    parser.add_argument("--inventory", type=Path, help="Path to the candidate's original-inputs.json")
+    parser.add_argument("--inventory-sha256", help="Independently selected original inventory digest")
+    parser.add_argument("--request-sha256", help="Independently selected proof request digest")
+    parser.add_argument("--bundle", type=Path, help="Approved proof environment bundle")
+    parser.add_argument("--expected", help="Independently selected environment manifest digest")
     parser.add_argument("--destination", required=True, type=Path)
-    parser.add_argument("--seconds", type=int, default=360)
+    parser.add_argument("--seconds", type=int)
     args = parser.parse_args()
-    lake = str(Path(args.lake).resolve()) if "/" in args.lake else args.lake
+    args.seconds = args.seconds if args.seconds is not None else (1200 if args.inventory else 360)
+    if args.seconds <= 0:
+        parser.error("--seconds must be positive")
+    if args.destination.exists() or args.destination.is_symlink():
+        parser.error("Replay destination already exists")
+    context = (args.inventory_sha256, args.request_sha256, args.bundle, args.expected)
+    if args.inventory:
+        if args.lake or not all(context):
+            parser.error("Candidate replay requires --inventory-sha256, --request-sha256, --bundle and --expected")
+        candidate_replay(args)
+        return
+    if any(context):
+        parser.error("Candidate replay options require --inventory")
+    lake = args.lake or "lake"
+    lake = str(Path(lake).resolve()) if "/" in lake else lake
     result = replay(lake, args.destination.absolute(), args.seconds)
     print("\n".join(result["observed"]))
 

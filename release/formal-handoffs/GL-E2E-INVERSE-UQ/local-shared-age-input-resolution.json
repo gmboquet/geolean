@@ -199,5 +199,6 @@
     "tools/replay_e2e_inverse_inputs.py": "sha256:6bf1d04800d88c6fd8bffae6a412b578b9a40de5314dc7dfca5198636fa8b415"
   },
   "scicert_candidate_binding_established": false,
-  "scope": "Archived FEM and observations under a development protocol with registered forcing and alignment."
+  "scope": "Archived FEM and observations under a development protocol with registered forcing and alignment.",
+  "source_revision": "af20ae4e2aec1b280b4da8d6a9c0f848aeadefc0"
 }
