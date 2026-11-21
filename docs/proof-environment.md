@@ -61,6 +61,27 @@ original packet, selected reference, and parsed request to the proved
 proposition under the recorded assumptions. The host confirms selected object
 digests using the reported canonical preimages.
 
+`GeoLean.Scientific.Methods.certifyAssumptionReceipt` checks the public
+`root`, `conclusion`, and `assumptions` fields against a proof reconstructed
+from the original bundle. Supply the canonical JSON projection of those
+three fields, the exact root selector and inventory paths, and the approved
+environment. The verifier confirms the selected object hashes and the
+dependency lock. The receipt theorem proves the selected conclusion under
+the exact listed assumptions. A circular replacement retains its original
+hypothesis. An alternate proof of the same statement carries its own
+hypothesis identity, and an independent proof can discharge the cut.
+
+```sh
+"$LAKE" build +GeoLean.Wire.Scientific.Methods.AssumptionReceipt
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/AssumptionReceipt.lean
+python3 -m pytest -q tests/test_lean_audit.py
+```
+
+The fixture reconstructs the seven W07 inputs from the pinned SciCert
+recipe and checks them with Lean's executable evaluator. The library audit
+checks the general source and soundness theorems. A bounded kernel proof
+artifact for the entire reconstructed bundle remains open.
+
 `tools/bootstrap_dependencies.py` can populate a new dependency project from the checksum-pinned source archives in [the dependency lock](../provenance/lean-archive-sources.json). Its `--help` lists offline archive seeds and optional precompiled caches.
 
 A replay establishes the formal proposition checked by Lean with the stated hypotheses and imported foundations. An empirical application still requires evidence for its premises.
