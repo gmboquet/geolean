@@ -1,0 +1,574 @@
+{
+  "format": "scicert-e2e-native-graph/0.2",
+  "graph_id": "pp10/executed-controlled-stages-and-bounded-iid-native-subgraph/v2",
+  "scope": "PP10-EXECUTED-CONTROLLED-STAGES",
+  "authority": "MODEL_CONDITIONAL_DEMONSTRATION_ONLY",
+  "study_sampling": "synthetic",
+  "required_stages": [
+    "raw_ingestion",
+    "frozen_protocol",
+    "actual_producer",
+    "solver_fem",
+    "coupled_dynamics",
+    "chronology",
+    "fossil_likelihood",
+    "campaign_exposure",
+    "statistical_coverage",
+    "native_graph",
+    "real_validation_control",
+    "typed_reward_export"
+  ],
+  "stage_records": [
+    {
+      "stage": "raw_ingestion",
+      "evidence_kind": "host-stage-record/pp10-v1",
+      "required": true,
+      "selected": false,
+      "artifacts": [
+        {
+          "path": "protocol.json",
+          "bytes": 16532,
+          "sha256": "sha256:43a471fef5d10b04bacbb1bd4b4f92008f435af66db4b3c06f15d291d0c329fe"
+        },
+        {
+          "path": "run.py",
+          "bytes": 136564,
+          "sha256": "sha256:080fecbf032a31bc5042692afa3f413e3d288e6336079c654ed762cdfc95cd61"
+        },
+        {
+          "path": "report/protocol_and_source_manifest.json",
+          "bytes": 5732,
+          "sha256": "sha256:f55ce7d35e3d27300595245d1b58eb38420f5f76449cf8c096b8089fd6673782"
+        },
+        {
+          "path": "report/raw_observations.json",
+          "bytes": 9545,
+          "sha256": "sha256:1e5c0e9dbd07a8c5852c8e84904958155368381f3c73d2c4b99123ca315d597c"
+        },
+        {
+          "path": "data/affine_source.json",
+          "bytes": 993,
+          "sha256": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3"
+        },
+        {
+          "path": "data/affine_observations.csv",
+          "bytes": 3722,
+          "sha256": "sha256:b60a5691490f0724151e1cf3689c1788535fa12a0c2b3ba09dfc06095cba5f5d"
+        },
+        {
+          "path": "data/chronology.csv",
+          "bytes": 379,
+          "sha256": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8"
+        },
+        {
+          "path": "data/fossil_counts.csv",
+          "bytes": 1185,
+          "sha256": "sha256:83039fdef561256498cda81c9fe54a7b60d106d86ed866e774181eedaa9dbe1a"
+        },
+        {
+          "path": "producer.py",
+          "bytes": 16169,
+          "sha256": "sha256:a7218cdd6305b5a507f2e0d9b3edbaa47f4d342761975b6bb49347982eda34c3"
+        },
+        {
+          "path": "reference.py",
+          "bytes": 14280,
+          "sha256": "sha256:eaa92cade3f32a4b6bc2f4b3971e3fb09ab431c49dbf3d82df99d712f9180bf6"
+        },
+        {
+          "path": "real-control/real-candidate.json",
+          "bytes": 40095,
+          "sha256": "sha256:c9f48199462a9e7c6a698754c55490e45181b4ece65eea47e4c12d0023e67915"
+        },
+        {
+          "path": "real-control/source-manifest.json",
+          "bytes": 4532,
+          "sha256": "sha256:f15a5cab3fdf814f0e54126c75dc634d5caf8dcc5f8ff6af02463cdfa6782cda"
+        }
+      ],
+      "dependencies": [],
+      "native_nodes": []
+    },
+    {
+      "stage": "frozen_protocol",
+      "evidence_kind": "host-stage-record/pp10-v1",
+      "required": true,
+      "selected": false,
+      "artifacts": [
+        {
+          "path": "protocol.json",
+          "bytes": 16532,
+          "sha256": "sha256:43a471fef5d10b04bacbb1bd4b4f92008f435af66db4b3c06f15d291d0c329fe"
+        },
+        {
+          "path": "run.py",
+          "bytes": 136564,
+          "sha256": "sha256:080fecbf032a31bc5042692afa3f413e3d288e6336079c654ed762cdfc95cd61"
+        },
+        {
+          "path": "report/protocol_and_source_manifest.json",
+          "bytes": 5732,
+          "sha256": "sha256:f55ce7d35e3d27300595245d1b58eb38420f5f76449cf8c096b8089fd6673782"
+        },
+        {
+          "path": "report/artifact_manifest.json",
+          "bytes": 6405,
+          "sha256": "sha256:5ef2546c4c31e33ebdd6b7d822bdca6a27bb0b264bac6ea430f51aed796749d8"
+        },
+        {
+          "path": "report/report.json",
+          "bytes": 30242,
+          "sha256": "sha256:361024591209d3c7476a829da717f8641ea58e112a288423adfa2025d7efc80f"
+        }
+      ],
+      "dependencies": [
+        {
+          "dependency_id": "frozen_protocol:raw_ingestion",
+          "role": "stage",
+          "stage": "raw_ingestion",
+          "record_sha256": "sha256:06ac2d21e93274e53e9717e3fb601b9b7fd970c6b1815b69a8bffd51edaf8228"
+        }
+      ],
+      "native_nodes": []
+    },
+    {
+      "stage": "actual_producer",
+      "evidence_kind": "host-stage-record/pp10-v1",
+      "required": true,
+      "selected": false,
+      "artifacts": [
+        {
+          "path": "producer.py",
+          "bytes": 16169,
+          "sha256": "sha256:a7218cdd6305b5a507f2e0d9b3edbaa47f4d342761975b6bb49347982eda34c3"
+        },
+        {
+          "path": "reference.py",
+          "bytes": 14280,
+          "sha256": "sha256:eaa92cade3f32a4b6bc2f4b3971e3fb09ab431c49dbf3d82df99d712f9180bf6"
+        },
+        {
+          "path": "data/affine_source.json",
+          "bytes": 993,
+          "sha256": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3"
+        },
+        {
+          "path": "data/affine_observations.csv",
+          "bytes": 3722,
+          "sha256": "sha256:b60a5691490f0724151e1cf3689c1788535fa12a0c2b3ba09dfc06095cba5f5d"
+        },
+        {
+          "path": "data/chronology.csv",
+          "bytes": 379,
+          "sha256": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8"
+        },
+        {
+          "path": "report/candidate_manifest.json",
+          "bytes": 503,
+          "sha256": "sha256:114e31d8ebfaa7b450eb4db3101fdae7d75ec71c1197607acbc18272c0e015e8"
+        },
+        {
+          "path": "report/producer_commands_and_outputs.json",
+          "bytes": 8558,
+          "sha256": "sha256:d5bcc8e073651220e6f59091a52c9de2ae1cb8a0ab0a7b965e5481ab2310fadd"
+        },
+        {
+          "path": "report/reference_results.json",
+          "bytes": 2728,
+          "sha256": "sha256:e715cb5457f7714cde4685ce8a78df1b16a08063eb346f2737aa2d29208c2106"
+        },
+        {
+          "path": "report/producer.json",
+          "bytes": 153660,
+          "sha256": "sha256:2782152fe2b24b6e88d9065cd11e5dcae9e339707177b8ec9e428bb46d010be6"
+        },
+        {
+          "path": "report/reference.json",
+          "bytes": 52236,
+          "sha256": "sha256:e938921509e193950aa8a9b604625cb6056bff821c5d8ff2db27793b94f5fb83"
+        },
+        {
+          "path": "report/scientific_context.json",
+          "bytes": 29985,
+          "sha256": "sha256:cae38d978362c7b7eb7b4aeab231a80d32bee3e700c17ae5b31f42cfdc2d46f5"
+        }
+      ],
+      "dependencies": [
+        {
+          "dependency_id": "actual_producer:frozen_protocol",
+          "role": "stage",
+          "stage": "frozen_protocol",
+          "record_sha256": "sha256:1f669b0854bb2d7f3847668f0ff99df7871215e869ec8ea3bdba756d01a180ee"
+        }
+      ],
+      "native_nodes": []
+    },
+    {
+      "stage": "solver_fem",
+      "evidence_kind": "host-stage-record/pp10-v1",
+      "required": true,
+      "selected": false,
+      "artifacts": [
+        {
+          "path": "report/numerical_result.json",
+          "bytes": 19141,
+          "sha256": "sha256:cd38f3e7e656a75d53f7909b1a09540bc48934282c5793245324f812be91b872"
+        }
+      ],
+      "dependencies": [
+        {
+          "dependency_id": "solver_fem:actual_producer",
+          "role": "stage",
+          "stage": "actual_producer",
+          "record_sha256": "sha256:6b05269b6327ad41a6da4ba3149402eb03f66306eebb8faedfabd115fce69c6c"
+        }
+      ],
+      "native_nodes": []
+    },
+    {
+      "stage": "coupled_dynamics",
+      "evidence_kind": "host-stage-record/pp10-v1",
+      "required": true,
+      "selected": false,
+      "artifacts": [
+        {
+          "path": "report/numerical_and_dynamics_witnesses.json",
+          "bytes": 631609,
+          "sha256": "sha256:fb36128dbf356f73f982301f04e25e588f738faf9fc56d8c6f54fb3cf86f76c1"
+        },
+        {
+          "path": "report/forced_multirate_history.json",
+          "bytes": 163479,
+          "sha256": "sha256:f2d32038bb93f81f424d8519a26d352a2b3d2ebc26eb00d703680866eb7b99ef"
+        },
+        {
+          "path": "report/forced_multirate_result.json",
+          "bytes": 509874,
+          "sha256": "sha256:aec4f7d56ba0e56f5b10c207480a3825b315e5a60518e262502ce522dfb0925e"
+        }
+      ],
+      "dependencies": [
+        {
+          "dependency_id": "coupled_dynamics:solver_fem",
+          "role": "stage",
+          "stage": "solver_fem",
+          "record_sha256": "sha256:77bfe6ce0bd2ddb6bb5b5e94a4f3e3702f9a5500e550d308e297a32f904046bc"
+        }
+      ],
+      "native_nodes": []
+    },
+    {
+      "stage": "chronology",
+      "evidence_kind": "host-stage-record/pp10-v1",
+      "required": true,
+      "selected": false,
+      "artifacts": [
+        {
+          "path": "data/chronology.csv",
+          "bytes": 379,
+          "sha256": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8"
+        },
+        {
+          "path": "report/chronology_observations.json",
+          "bytes": 2525,
+          "sha256": "sha256:5257c2cad8f5fe21effedf648ce85e46fa87bb0e314bd74869f2e459ce813d81"
+        }
+      ],
+      "dependencies": [
+        {
+          "dependency_id": "chronology:coupled_dynamics",
+          "role": "stage",
+          "stage": "coupled_dynamics",
+          "record_sha256": "sha256:b23d64a744ec1309fd7f921796aaec8df967ed48d7fb94c9d1a9958af5ca300d"
+        }
+      ],
+      "native_nodes": []
+    },
+    {
+      "stage": "fossil_likelihood",
+      "evidence_kind": "host-stage-record/pp10-v1",
+      "required": true,
+      "selected": false,
+      "artifacts": [
+        {
+          "path": "data/fossil_counts.csv",
+          "bytes": 1185,
+          "sha256": "sha256:83039fdef561256498cda81c9fe54a7b60d106d86ed866e774181eedaa9dbe1a"
+        },
+        {
+          "path": "report/fossil_observations.json",
+          "bytes": 12959,
+          "sha256": "sha256:2a591e258930606f1c085893b0ba97e862d2afa42e4a7fd7529ed564a646cdf6"
+        },
+        {
+          "path": "report/likelihood_and_posterior.json",
+          "bytes": 17659,
+          "sha256": "sha256:96168eef5717ea3dadc638b6251a05c616361a626ae15af41dca42454796e7a6"
+        }
+      ],
+      "dependencies": [
+        {
+          "dependency_id": "fossil_likelihood:chronology",
+          "role": "stage",
+          "stage": "chronology",
+          "record_sha256": "sha256:de68df58c3fabcffa5ad240c9bcefd23ba5311160ff7bfaacbf8411b5b7761e7"
+        }
+      ],
+      "native_nodes": []
+    },
+    {
+      "stage": "campaign_exposure",
+      "evidence_kind": "host-stage-record/pp10-v1",
+      "required": true,
+      "selected": false,
+      "artifacts": [
+        {
+          "path": "report/sample_and_exposure_ledger.json",
+          "bytes": 509632,
+          "sha256": "sha256:6c1a69fc9f19522e9456f015f492278a87b6142b8f5da4e9f0a62be7bb84ae95"
+        },
+        {
+          "path": "report/sample_and_exposure_ledger.sqlite",
+          "bytes": 8810496,
+          "sha256": "sha256:a8823be15636a0c9f18da24586c99f86bad60cb7cc4be00721cd1e708aeb0c53"
+        },
+        {
+          "path": "report/controlled_procedure.json",
+          "bytes": 330344,
+          "sha256": "sha256:72c4d6deec3cea21fcb0da15367a16f14aff74bc68ccde80d811339f34a705d8"
+        },
+        {
+          "path": "report/controlled_outcomes.json",
+          "bytes": 579649,
+          "sha256": "sha256:a787bd1425b262d641937d9750bb65ad03dad75e78353b7d5351ad8749314c4a"
+        }
+      ],
+      "dependencies": [
+        {
+          "dependency_id": "campaign_exposure:fossil_likelihood",
+          "role": "stage",
+          "stage": "fossil_likelihood",
+          "record_sha256": "sha256:159ab1d75150bad4ccd6752e0cd9e63c85a99cef42307bbff376a9ed9e9d3755"
+        }
+      ],
+      "native_nodes": []
+    },
+    {
+      "stage": "statistical_coverage",
+      "evidence_kind": "host-stage-record/pp10-v1",
+      "required": true,
+      "selected": false,
+      "artifacts": [
+        {
+          "path": "report/risk_allocation_and_native_coverage.json",
+          "bytes": 17254,
+          "sha256": "sha256:c53d79d0d0960550014a9550627656aef59209b6e7fd89a6b28327d80dded03f"
+        }
+      ],
+      "dependencies": [
+        {
+          "dependency_id": "statistical_coverage:campaign_exposure",
+          "role": "stage",
+          "stage": "campaign_exposure",
+          "record_sha256": "sha256:89c952c3c49b86ac86e966381126ee6efa9a83bb486368116f176b009db52d55"
+        }
+      ],
+      "native_nodes": []
+    },
+    {
+      "stage": "native_graph",
+      "evidence_kind": "derived-native-graph/v1",
+      "required": true,
+      "selected": true,
+      "artifacts": [
+        {
+          "path": "report/native_graph_logs_and_receipts.json",
+          "bytes": 1678,
+          "sha256": "sha256:0196691adfbe034b7139260eddf2802b5f86409101317a53465fa2fbc2159782"
+        },
+        {
+          "path": "report/installed_replay.json",
+          "bytes": 7293,
+          "sha256": "sha256:e6d8a5a0511185ce0fbe91770448207ecf1f21e9ffe69948e5d289832566af30"
+        },
+        {
+          "path": "report/independent_review.json",
+          "bytes": 389,
+          "sha256": "sha256:ae919f89f70fbae9cb37cbd12dec2d3616ab9648d50d6ecead44e47e868a8455"
+        },
+        {
+          "path": "report/resource_measurements.json",
+          "bytes": 933,
+          "sha256": "sha256:299dbf55e28b367814d76fe190add1778d89a22f2fb6069a64b369a9cc70dec3"
+        },
+        {
+          "path": "report/mutation_results.json",
+          "bytes": 1111,
+          "sha256": "sha256:62e4a68e84ba6fc6a882d92931ac6ae45dda104576819ef1dbdc3c9561a6d3b5"
+        }
+      ],
+      "dependencies": [
+        {
+          "dependency_id": "native_graph:statistical_coverage",
+          "role": "stage",
+          "stage": "statistical_coverage",
+          "record_sha256": "sha256:bcac1c8d646ea9e02efa0894c6ff9291533844ffbd8c316c32b85e8fcf54c7dd"
+        }
+      ],
+      "native_nodes": [
+        "bounded-iid:diffusion_qoi",
+        "bounded-iid:reservoir_slow",
+        "bounded-iid:reservoir_fast",
+        "bounded-iid:history_posterior_probability"
+      ]
+    },
+    {
+      "stage": "real_validation_control",
+      "evidence_kind": "host-stage-record/pp10-v1",
+      "required": true,
+      "selected": false,
+      "artifacts": [
+        {
+          "path": "report/real_control_report.json",
+          "bytes": 4690,
+          "sha256": "sha256:e70adaf4cc44af1e193333be50e8b882cf8574103f0d7fe47b42fc70b8fb0d87"
+        },
+        {
+          "path": "real-control/real-candidate.json",
+          "bytes": 40095,
+          "sha256": "sha256:c9f48199462a9e7c6a698754c55490e45181b4ece65eea47e4c12d0023e67915"
+        },
+        {
+          "path": "real-control/source-manifest.json",
+          "bytes": 4532,
+          "sha256": "sha256:f15a5cab3fdf814f0e54126c75dc634d5caf8dcc5f8ff6af02463cdfa6782cda"
+        },
+        {
+          "path": "real-control/evidence/CEN_month.csv",
+          "bytes": 100222,
+          "sha256": "sha256:f65908e42887e10b69b4d4396bee7b21c3305575900cf9e072266d29663020de"
+        },
+        {
+          "path": "real-control/evidence/DY2_month.csv",
+          "bytes": 124766,
+          "sha256": "sha256:703cc813118e1e49c982a6dde1b3ade3c9ac361b8fd6222db76bbcbbfd2a6638"
+        },
+        {
+          "path": "real-control/evidence/AWS_data_readme.pdf",
+          "bytes": 104376,
+          "sha256": "sha256:77e54e49b1c1d0c4432703b43ca17eda62bdbf2ef0481d27ed14ffc727d3a80b"
+        },
+        {
+          "path": "real-control/evidence/AWS_sites_metadata.csv",
+          "bytes": 6436,
+          "sha256": "sha256:463fb683c04bd7604ebd8b89d94705ae7e8da806aae962335ab3caf1be672d4f"
+        },
+        {
+          "path": "real-control/evidence/variables.csv",
+          "bytes": 14326,
+          "sha256": "sha256:62cf6478420493a50575313979d123165a689e8355f318b11cbc7b7ec788b5eb"
+        },
+        {
+          "path": "real-control/evidence/dataset-metadata.json",
+          "bytes": 229437,
+          "sha256": "sha256:4db85f9e2e630de8d7dc4b5258ac84c5b4c1c194b9bcbd155c571fad90cb839a"
+        }
+      ],
+      "dependencies": [
+        {
+          "dependency_id": "real_validation_control:frozen_protocol",
+          "role": "stage",
+          "stage": "frozen_protocol",
+          "record_sha256": "sha256:1f669b0854bb2d7f3847668f0ff99df7871215e869ec8ea3bdba756d01a180ee"
+        }
+      ],
+      "native_nodes": []
+    },
+    {
+      "stage": "typed_reward_export",
+      "evidence_kind": "derived-typed-reward/v1",
+      "required": true,
+      "selected": true,
+      "artifacts": [
+        {
+          "path": "report/training_export.json",
+          "bytes": 385,
+          "sha256": "sha256:424173ba4842b26d117e41d7f121a433a48a1d5ad8d9ca9f08246a3e6584388e"
+        }
+      ],
+      "dependencies": [
+        {
+          "dependency_id": "typed_reward_export:native_graph",
+          "role": "stage",
+          "stage": "native_graph",
+          "record_sha256": "sha256:1ad32156ca2d84ec474a40ab1b7a00f09055348012711379856a8475be3af73f"
+        },
+        {
+          "dependency_id": "typed_reward_export:real_validation_control",
+          "role": "stage",
+          "stage": "real_validation_control",
+          "record_sha256": "sha256:d17d2b00431febabb4ed6c1f977a67269916a082c710667a11c65d287e3a914c"
+        }
+      ],
+      "native_nodes": []
+    }
+  ],
+  "nodes": [
+    {
+      "node_id": "bounded-iid:diffusion_qoi",
+      "stage": "statistical_coverage",
+      "evidence_kind": "native-source/v1",
+      "target": "diffusion_qoi",
+      "profile": "bounded-iid/v1",
+      "backend": "strict-lean/approved-native",
+      "required": true,
+      "selected": false,
+      "source_sha256": "sha256:1db73d657386a544f9c903b15d9834a5824c1de7b750fc16c81378e2b4395cd8",
+      "claim_sha256": "sha256:2f315f058ffbb30653a611ac777eb75bdf69c0087309eec478b46bf9b06db823",
+      "artifacts": [],
+      "dependencies": []
+    },
+    {
+      "node_id": "bounded-iid:reservoir_slow",
+      "stage": "statistical_coverage",
+      "evidence_kind": "native-source/v1",
+      "target": "reservoir_slow",
+      "profile": "bounded-iid/v1",
+      "backend": "strict-lean/approved-native",
+      "required": true,
+      "selected": false,
+      "source_sha256": "sha256:1db73d657386a544f9c903b15d9834a5824c1de7b750fc16c81378e2b4395cd8",
+      "claim_sha256": "sha256:2f315f058ffbb30653a611ac777eb75bdf69c0087309eec478b46bf9b06db823",
+      "artifacts": [],
+      "dependencies": []
+    },
+    {
+      "node_id": "bounded-iid:reservoir_fast",
+      "stage": "statistical_coverage",
+      "evidence_kind": "native-source/v1",
+      "target": "reservoir_fast",
+      "profile": "bounded-iid/v1",
+      "backend": "strict-lean/approved-native",
+      "required": true,
+      "selected": false,
+      "source_sha256": "sha256:1db73d657386a544f9c903b15d9834a5824c1de7b750fc16c81378e2b4395cd8",
+      "claim_sha256": "sha256:2f315f058ffbb30653a611ac777eb75bdf69c0087309eec478b46bf9b06db823",
+      "artifacts": [],
+      "dependencies": []
+    },
+    {
+      "node_id": "bounded-iid:history_posterior_probability",
+      "stage": "statistical_coverage",
+      "evidence_kind": "native-source/v1",
+      "target": "history_posterior_probability",
+      "profile": "bounded-iid/v1",
+      "backend": "strict-lean/approved-native",
+      "required": true,
+      "selected": false,
+      "source_sha256": "sha256:1db73d657386a544f9c903b15d9834a5824c1de7b750fc16c81378e2b4395cd8",
+      "claim_sha256": "sha256:2f315f058ffbb30653a611ac777eb75bdf69c0087309eec478b46bf9b06db823",
+      "artifacts": [],
+      "dependencies": []
+    }
+  ]
+}
