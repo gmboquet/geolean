@@ -330,3 +330,12 @@ formal consumers and preserve original theorem statements and provenance.
   binding remain open.
   [Fixed-count lineage replay](../release/formal-handoffs/GL-W49-E2E01/local-fixed-campaign-lineage.json)
   · [Replay procedure](proof-environment.md#retained-fixed-count-campaign-lineage)
+- `GL-W44-A04` has a joint coverage theorem on one declared law for
+  numerical, sampling, execution, calibration and selection failures.
+  The proof requires each marginal bound and charges calibration across
+  the selectable family and all stopping times. Lean checks the retained
+  adaptive packet and request and proves continuous-law controls where a
+  single-branch or fixed-time bound is too small after adaptation.
+  Candidate-specific law, procedure and marginal witness binding remain open.
+  [Joint-risk proof and replay](../release/formal-handoffs/GL-W44-A04/local-joint-risk.json)
+  · [Replay procedure](proof-environment.md#joint-risk-under-adaptation)

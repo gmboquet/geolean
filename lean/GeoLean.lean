@@ -39,6 +39,8 @@ import GeoLean.Dynamics.ValidatedEvolution
 import GeoLean.Dynamics.RegisteredFEMReplay
 import GeoLean.Dynamics.E2EForwardPublication
 import GeoLean.Statistics.ProcedureCoverage
+import GeoLean.Statistics.JointRisk
+import GeoLean.Statistics.StatisticalProcedureSource
 import GeoLean.Statistics.RegisteredJointConfirmation
 import GeoLean.Statistics.E2EObservationReplay
 import GeoLean.Statistics.UniformUnit

@@ -354,6 +354,34 @@ approval, acquisition and RNG provenance, and the current shared-FEM
 candidate's ledger remain open.
 [Replay record](../release/formal-handoffs/GL-W49-E2E01/local-fixed-campaign-lineage.json)
 
+## Joint risk under adaptation
+
+Run these checks from the GeoLean root with the pinned Lake environment.
+
+```sh
+"$LAKE" build +GeoLean.Statistics.JointRisk +GeoLean.Statistics.StatisticalProcedureSource
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/JointRisk.lean
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/RetainedAdaptiveComposition.lean
+```
+
+The coverage theorem requires evidence on one measure for numerical error,
+sampling error, execution failure, the calibration family and selection
+refusal. It treats refusal as failure and requires a time-uniform bound
+for every selectable calibration branch. The continuous fixture proves a
+joint lower bound of `11/32` after charging all five channels. It derives
+selected calibration failure of `7/32` when each individual branch fails
+with probability `1/8`. A separate control has risk `1/8` at every fixed
+time and `1/4` at the data-dependent stopping time.
+
+The retained packet and independent request are exact bytes from
+`research/joint-calibration/` at SciCert commit
+`70bedd863f9854d7c922280b2efc7a35a4ca5fca`. Lean checks the declared
+unit-interval procedure and proves its original `7/16` lower bound.
+The controls reject a substituted law and theorem name. Applying the
+theorem to an actual study requires the candidate's procedure, law and
+event evidence, including evidence for each marginal bound.
+[Joint-risk proof and replay record](../release/formal-handoffs/GL-W44-A04/local-joint-risk.json)
+
 The development command resolves the archived inverse inputs and checks
 the forward publication on the exact same execution protocol. It refuses
 a separately valid forward publication tied to a different protocol. The
