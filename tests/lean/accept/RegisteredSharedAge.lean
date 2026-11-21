@@ -1,4 +1,5 @@
 import GeoLean.Dynamics.SharedAgeInverseInputs
+import GeoLean.Historical.SharedStudyIdentification
 import GeoLean.Wire.CanonicalCompleteness
 
 /-! A constant-slope reservoir with one fitted and one withheld reading.
@@ -687,6 +688,115 @@ theorem confirmation_term_cannot_share_a_fitted_count_key :
 #print axioms missing_original_cell_refused
 #print axioms invalid_second_cell_document_refused
 #print axioms confirmation_term_cannot_share_a_fitted_count_key
+
+section Identification
+
+open GeoLean.Historical.SharedStudyIdentification (Compatible Decision decideSupport decision_point_sound)
+
+private def jointContext (narrow : Bool) : SharedAgeFitPublication.Context :=
+  { context with groups :=
+    [⟨100, 100, 100, 1, [⟨1, false, 5/2, 5/2⟩], "fit"⟩,
+     ⟨101, 101, 101, 1, [⟨1, false, if narrow then 5/4 else 5/2,
+       if narrow then 5/4 else 5/2⟩], "confirmation"⟩] }
+
+private def jointHistory (source : SharedAgeFitPublication.HistoryInput) (confirm : Bool) :
+    SharedAgeFitPublication.HistoryInput :=
+  { source with
+    coarseAges := [[100], [101]]
+    cells := source.cells.map fun cell =>
+      { cell with
+        outerAges := [[100], if confirm then [101] else []]
+        chosenAges := [some 100, if confirm then some 101 else none] } }
+
+private def jointHistories (narrow : Bool) : Histories :=
+  ⟨jointHistory gradual true, jointHistory pulsed (!narrow)⟩
+
+private def fullFit : InversePublication.Projection :=
+  ⟨"NONEMPTY_WITNESSED", "OUTER_ENCLOSURE", ["gradual", "pulsed"], ["gradual", "pulsed"],
+    [("gradual", [0, 1]), ("pulsed", [0, 1])], expectedCells, false⟩
+
+private def fullPosterior : InversePublication.PosteriorProjection :=
+  ⟨"BOUNDED", (1, 1), some [("gradual", (1/2, 1/2)), ("pulsed", (1/2, 1/2))]⟩
+
+private def jointReport : Value :=
+  let allNames : Value := .array [.string "gradual", .string "pulsed"]
+  let bothCells : Value := .array [.integer 0, .integer 1]
+  let half := intervalValue "1/2" "1/2"
+  .object (fields [("format", "scicert-e2e-shared-age-inverse-uq/1"), ("protocol_digest", "protocol"),
+    ("alignment_sha256", "alignment"), ("continuum_fem_packet_sha256", "packet"),
+    ("identification_sha256", "identification")] ++ [
+    ("continuum_dyadic_depth", .integer 1),
+    ("fit_support", .object (fields [("status", "NONEMPTY_WITNESSED"), ("target", "registered_continuum_fem_qoi"),
+      ("semantics", "OUTER_ENCLOSURE"), ("criterion", "FIT_AND_CALIBRATION_AFFINE_READOUT_BANDS")] ++ [
+      ("retained_histories", allNames), ("fit_attained_histories", allNames),
+      ("cell_indices_by_history", .object [("gradual", bothCells), ("pulsed", bothCells)]),
+      ("outer_union_of_closed_cells", .array [intervalValue "0/1" "1/2", intervalValue "1/2" "1/1"]),
+      ("confirmation_used_in_fit", .bool false)])),
+    ("fitted_posterior", .object (fields [("status", "BOUNDED"), ("posterior_sha256", "posterior")] ++ [
+      ("normalizer", intervalValue "1/1" "1/1"),
+      ("history_probabilities", .object [("gradual", half), ("pulsed", half)])]))])
+
+private def jointCounts : List InnerAges := List.replicate 2 ⟨[[100]], [[100]]⟩
+
+private def chooseAfterReadout (narrow : Bool) : Option Decision := do
+  let ctx := jointContext narrow
+  let histories := jointHistories narrow
+  let summary ← replayWithCells ctx posteriorCustody histories positiveCounts jointCounts jointReport
+  return decideSupport ctx histories summary.fit summary.posterior
+
+theorem indistinguishable_readouts_preserve_both_histories :
+    chooseAfterReadout false = some ⟨["gradual", "pulsed"], none⟩ := by decide +kernel
+
+theorem registered_confirmation_distinguishes :
+    chooseAfterReadout true = some ⟨["gradual"], some "gradual"⟩ := by decide +kernel
+
+private theorem fitted_both : SharedAgeFitPublication.replay (jointContext true) custody
+    [(jointHistories true).first, (jointHistories true).second] jointReport = some fullFit := by decide +kernel
+
+private theorem jointFEM : FEMForcingTransfer.QoI (jointContext true).packet
+    (jointContext true).lower (jointContext true).upper := zero_quantity_enclosed
+
+theorem selected_history_is_compatible_at_physical_output :
+    Compatible (jointContext true) (jointHistories true).first ∧
+    ¬ Compatible (jointContext true) (jointHistories true).second := by
+  have verified := SharedAgeFitPublication.replay_sound jointFEM fitted_both
+  obtain ⟨partition, grid, cells⟩ := verified.cellsChecked
+  have chosen : (decideSupport (jointContext true) (jointHistories true) fullFit fullPosterior).point = some "gradual" :=
+    by decide +kernel
+  obtain ⟨⟨input, present, named, actual⟩, unique, _⟩ :=
+    decision_point_sound grid jointFEM cells chosen
+  constructor
+  · simp only [List.mem_cons, List.not_mem_nil, or_false] at present
+    rcases present with rfl | rfl
+    · exact actual
+    · simp [jointHistories, jointHistory, pulsed] at named
+  · intro impossible
+    have nameEq := unique (jointHistories true).second (by simp) impossible
+    simp [jointHistories, jointHistory, pulsed] at nameEq
+
+theorem absent_confirmation_witness_leaves_outer_set :
+    let histories := jointHistories true
+    let reduced := { histories with first := {histories.first with cells := histories.first.cells.map fun cell =>
+      {cell with chosenAges := [some 100, none]}} }
+    decideSupport (jointContext true) reduced fullFit fullPosterior = ⟨["gradual"], none⟩ := by decide +kernel
+
+theorem unresolved_normalizer_leaves_outer_set :
+    decideSupport (jointContext true) (jointHistories true) fullFit
+      ⟨"POSITIVE_NORMALIZER_UNRESOLVED", (0, 1), none⟩ = ⟨["gradual"], none⟩ := by decide +kernel
+
+theorem zero_fitted_weight_withholds_point :
+    decideSupport (jointContext true) (jointHistories true) fullFit
+      {fullPosterior with historyProbabilities := some [("gradual", (0, 0)), ("pulsed", (1, 1))]} =
+      ⟨["gradual"], none⟩ := by decide +kernel
+
+#print axioms indistinguishable_readouts_preserve_both_histories
+#print axioms registered_confirmation_distinguishes
+#print axioms selected_history_is_compatible_at_physical_output
+#print axioms absent_confirmation_witness_leaves_outer_set
+#print axioms unresolved_normalizer_leaves_outer_set
+#print axioms zero_fitted_weight_withholds_point
+
+end Identification
 
 end PosteriorPublication
 

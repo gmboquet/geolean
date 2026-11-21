@@ -21,6 +21,7 @@ import GeoLean.UQ.PosteriorSource
 import GeoLean.UQ.RobustSource
 import GeoLean.UQ.GuardedSource
 import GeoLean.Historical.IdentificationWarrant
+import GeoLean.Historical.SharedStudyIdentification
 
 #print axioms GeoLean.Wire.Grammar.decoder_sound
 #print axioms GeoLean.Wire.Grammar.decoder_complete
@@ -44,6 +45,13 @@ import GeoLean.Historical.IdentificationWarrant
 #print axioms GeoLean.Historical.IdentificationWarrant.packet_sound
 #print axioms GeoLean.Historical.IdentificationWarrant.Consequences.excluded_has_conflict
 #print axioms GeoLean.Historical.IdentificationWarrant.replay_sound
+#print axioms GeoLean.Historical.SharedStudyIdentification.possible_sound
+#print axioms GeoLean.Historical.SharedStudyIdentification.witnessed_sound
+#print axioms GeoLean.Historical.SharedStudyIdentification.decision_retains
+#print axioms GeoLean.Historical.SharedStudyIdentification.decision_point_sound
+#print axioms GeoLean.Historical.SharedStudyIdentification.checkFitted_sound
+#print axioms GeoLean.Historical.SharedStudyIdentification.mismatched_originals_refused
+#print axioms GeoLean.Historical.SharedStudyIdentification.replay_sound
 
 #print axioms GeoLean.badCount_mono
 #print axioms GeoLean.badCount_conj

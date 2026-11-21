@@ -49,6 +49,7 @@ def main (args : List String) : IO Unit := do
   unless (resolve {} 4096 16384
       {pins with ageSources := {pins.ageSources with chronology := "changed"}} original witness).isNone do
     throw (IO.userError "Accepted inconsistent chronology pins")
+@FORWARD_BINDING@
   IO.println s!"Resolved {accepted.context.groups.length} age groups, {accepted.histories.names.length} histories, {accepted.histories.first.cells.length} cells per history, {accepted.observations.observations.length} fossil observations, and {accepted.observations.terms.length} count terms"
   IO.println "Refused changed FEM request, missing original cell, and inconsistent chronology pins"
 
