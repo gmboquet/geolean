@@ -114,6 +114,11 @@ def Fit (ctx : Context) (input : HistoryInput) : Prop :=
   OriginalFitAt ctx.bits ctx.resultBits ctx.base input.trajectory ctx.registration
     (some ctx.groups) (physicalOutput ctx.packet)
 
+def VerifiedCells (ctx : Context) (partition : List (ℚ × ℚ)) (input : HistoryInput) : Prop :=
+  input.cells.map (fun row => row.interval) = partition ∧
+    ∀ row ∈ input.cells, replayCellAges ctx.bits ctx.resultBits ctx.base input.trajectory row.trajectory
+      ctx.registration ctx.packet row.interval.1 row.interval.2 (some ctx.groups) row.outerAges = some ()
+
 structure Consequences (ctx : Context) (inputs : List HistoryInput) (publication : Value)
     (result : Projection) : Prop where
   custodyDecoded : InversePublication.decode ctx.bits (inputs.map HistoryInput.name) publication = some result
@@ -124,6 +129,8 @@ structure Consequences (ctx : Context) (inputs : List HistoryInput) (publication
       ∃ cell ∈ cells, cell ∈ result.cells ∧
         physicalOutput ctx.packet ∈ Icc (cell.1 : ℝ) (cell.2 : ℝ)
   witnessed : ∀ name ∈ result.witnessed, ∃ input ∈ inputs, input.name = name ∧ Fit ctx input
+  cellsChecked : ∃ partition, registeredDyadicCells ctx.alignment ctx.lower ctx.upper = some partition ∧
+    ∀ input ∈ inputs, VerifiedCells ctx partition input
 
 private theorem replayHistory_sound {ctx : Context} {partition : List (ℚ × ℚ)}
     {input : HistoryInput} {row : HistoryResult}
@@ -133,7 +140,7 @@ private theorem replayHistory_sound {ctx : Context} {partition : List (ℚ × �
     row.name = input.name ∧
     (∀ cell ∈ row.outer, cell ∈ partition) ∧
     (Fit ctx input → InClosedCells (physicalOutput ctx.packet) row.outer) ∧
-    (row.attained = true → Fit ctx input) := by
+    (row.attained = true → Fit ctx input) ∧ VerifiedCells ctx partition input := by
   unfold replayHistory at checked
   obtain ⟨_, coarseRun, remaining⟩ := Option.bind_eq_some_iff.mp checked
   obtain ⟨fine, fineRun, remaining⟩ := Option.bind_eq_some_iff.mp remaining
@@ -145,7 +152,7 @@ private theorem replayHistory_sound {ctx : Context} {partition : List (ℚ × �
   subst row
   obtain ⟨cellGrid, fineSubset⟩ := replayFitCells_partition fineRun
   have sameGrid := Option.some.inj (cellGrid.symm.trans grid)
-  refine ⟨rfl, ?_, ?_, ?_⟩
+  refine ⟨rfl, ?_, ?_, ?_, ?_⟩
   · intro cell inside
     have found : cell ∈ fine := by
       change cell ∈ (if fitCellSupported ctx.groups input.coarseAges then fine else []) at inside
@@ -173,6 +180,10 @@ private theorem replayHistory_sound {ctx : Context} {partition : List (ℚ × �
     cases validated
     have complete := List.all_eq_true.mp attained cell member
     exact fit_at_of_witness (replayCellFit_sound evaluated (congrArg some complete) _ enclosed)
+  · refine ⟨?_, ?_⟩
+    · simpa only [List.map_map] using sameGrid
+    · intro cell member
+      exact replayFitCells_checked fineRun cell.toFitCell (List.mem_map.mpr ⟨cell, member, rfl⟩)
 
 /-- Actual fits lie in the published union, and each published witness has
 an actual compatible trajectory at the same FEM quantity. -/
@@ -202,7 +213,7 @@ theorem replay_sound {ctx : Context} {pins : Custody} {inputs : List HistoryInpu
     simpa [guard] using masks
   rw [projected] at decoded decodedMasks ⊢
   have paired := mapM_some_relation (replayHistory ctx partition) run
-  refine ⟨by simpa only [sameNames] using decoded, by simpa only [sameNames] using registeredNames, ?_, ?_⟩
+  refine ⟨by simpa only [sameNames] using decoded, by simpa only [sameNames] using registeredNames, ?_, ?_, ?_⟩
   · intro input member fit
     obtain ⟨row, listed, checked⟩ := forall2_left paired member
     obtain ⟨name, subset, outer, _⟩ := replayHistory_sound grid fem checked
@@ -221,8 +232,12 @@ theorem replay_sound {ctx : Context} {pins : Custody} {inputs : List HistoryInpu
     obtain ⟨row, retained, named⟩ := List.mem_map.mp member
     obtain ⟨listed, attained⟩ := List.mem_filter.mp retained
     obtain ⟨input, submitted, checked⟩ := forall2_right paired listed
-    obtain ⟨eq, _, _, witness⟩ := replayHistory_sound grid fem checked
+    obtain ⟨eq, _, _, witness, _⟩ := replayHistory_sound grid fem checked
     exact ⟨input, submitted, eq.symm.trans named, witness attained⟩
+  · refine ⟨partition, grid, ?_⟩
+    intro input member
+    obtain ⟨_, _, checked⟩ := forall2_left paired member
+    exact (replayHistory_sound grid fem checked).2.2.2.2
 
 /-- The checked fit section belongs to the exact submitted publication. The
 formal consequences use the separately checked continuum FEM enclosure. -/

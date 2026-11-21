@@ -170,5 +170,6 @@
     ]
   },
   "scicert_candidate_binding_established": false,
-  "scope": "Typed development publication with a confirmation group between the fitted axes and two registered continuum cells."
+  "scope": "Typed development publication with a confirmation group between the fitted axes and two registered continuum cells.",
+  "source_revision": "8896f7fd6bb7f3225d277885a3bc1889dcb20712"
 }

@@ -205,7 +205,16 @@ cell. Lag-conditioned updates require a strictly positive event lower
 bound. The proof root `original_registered_ordering` binds these results
 to the original records.
 
+Use `SharedAgeDifferencePublication.replay` for the signed
+first-minus-second BP age differences. The checker reuses the fit's
+outward age sets to verify each retained history and cell's exact age
+extrema and signed interval. It checks that the published union encloses
+each interval. For every reported ordering witness, supply its complete
+age assignment on the declared original trajectory. The proof root
+`original_registered_differences` binds the outer intervals and the
+published witnesses to the same physical continuum quantity.
+
 ```sh
-"$LAKE" build +GeoLean.Dynamics.SharedAgeOrderingPublication
+"$LAKE" build +GeoLean.Dynamics.SharedAgeOrderingPublication +GeoLean.Dynamics.SharedAgeDifferencePublication
 "$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/RegisteredSharedAge.lean
 ```

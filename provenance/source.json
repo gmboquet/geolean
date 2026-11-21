@@ -122,8 +122,8 @@
     "lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ForcedSharedAgeSupport.lean",
       "upstream_sha256": "8c4d4ecacff5781598585c5eb4dede51306f08e85d571f51bd6a9698eb20bce1",
-      "standalone_sha256": "543bac7edde1a08f69444724aef8c1a515f70064f359e8ba0378b5c2c197ce83",
-      "adaptation": "Restore Lean 4.24 elaboration and prove coverage of the registered dyadic partition and the computed all-cell outer fit projection. Check partition labels before sorting the acquisition rows so the kernel can decide the archived age-axis projection. Expose the exact partition and check inner witnesses on verified enclosures, including singleton cells. Prove that fitted readout bounds on a cell apply to a real solution at every continuum quantity in that cell. Verify age order on the same enclosure path, including singleton cells."
+      "standalone_sha256": "326363d0fb09f880f67a37ee1562d75bad36402097e9be9b09914f4e6b0e5e72",
+      "adaptation": "Restore Lean 4.24 elaboration and prove coverage of the registered dyadic partition and the computed all-cell outer fit projection. Check partition labels before sorting the acquisition rows so the kernel can decide the archived age-axis projection. Expose the exact partition and check inner witnesses on verified enclosures, including singleton cells. Prove that fitted readout bounds on a cell apply to a real solution at every continuum quantity in that cell. Verify age order on the same enclosure path, including singleton cells. Retain every checked outward age set and share the age-difference publication's sign and cell-key rules."
     },
     "lean/GeoLean/Dynamics/ProducerWitness.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ProducerWitness.lean",
@@ -145,10 +145,15 @@
       "standalone_sha256": "7a093671e8461ee1325392ac803a3f52676c23e7586685f6b0e892f57390c28b",
       "adaptation": "Bind the registered FEM forcing and continuous trajectory to all five original byte documents."
     },
+    "lean/GeoLean/Dynamics/SharedAgeDifferencePublication.lean": {
+      "source": "GeoLean original",
+      "standalone_sha256": "2b8f1e59acce1073d1e6795fc07e7a5fa0878713b5540602dc28fe31c2a39cbd",
+      "adaptation": "Verify signed BP-age difference bands and coherent witnesses against the original fitted trajectories and exact continuum grid."
+    },
     "lean/GeoLean/Dynamics/SharedAgeFitPublication.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "6d73154f1df46328e460039d37358c83b3c851e3bbffcc85e04b8d836d2aaf37",
-      "adaptation": "Check the published fitted-history roster, witnesses, exact cell masks and union against source-bound continuum and trajectory evidence."
+      "standalone_sha256": "1ebc9bcb8a40d9331c1446c6fc198628f231a08c71b8a067d90979bfcb4ba679",
+      "adaptation": "Check the published fitted-history roster, witnesses, exact cell masks and union against source-bound continuum and trajectory evidence. Retain the source-checked outward age sets and ordinal cell grid for dependent inverse publications."
     },
     "lean/GeoLean/Dynamics/SharedAgeOrderingPublication.lean": {
       "source": "GeoLean original",

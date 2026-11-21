@@ -1,4 +1,5 @@
 import GeoLean.Dynamics.SharedAgeOrderingPublication
+import GeoLean.Dynamics.SharedAgeDifferencePublication
 import GeoLean.Wire.CanonicalCompleteness
 
 /-! A constant-slope reservoir with one fitted and one withheld reading.
@@ -513,6 +514,79 @@ theorem ordering_certified_at_physical_output :
 #print axioms incorrect_lag_update_refused
 #print axioms unregistered_lag_refused
 #print axioms ordering_certified_at_physical_output
+
+private def integerBand (lower upper : Int) : Value :=
+  .object [("lower", .integer lower), ("upper", .integer upper)]
+
+private def differenceReport (boundShift witnessShift : Int) : Value :=
+  let indices : List Int := [0, 1]
+  let cellBounds := indices.map fun index =>
+    .object [("history_id", .string "gradual"), ("cell_index", .integer index),
+      ("first_age_bounds_bp", integerBand (100 + boundShift) (100 + boundShift)),
+      ("second_age_bounds_bp", integerBand (101 + boundShift) (101 + boundShift)),
+      ("bounds", integerBand (-1) (-1))]
+  let witnesses := indices.map fun index =>
+    .object [("history_id", .string "gradual"), ("cell_index", .integer index),
+      ("ordering", .string "FIRST_YOUNGER"), ("difference_years", .integer (-1)),
+      ("ages_bp_by_group", .object [("first", .integer (100 + witnessShift)),
+        ("second", .integer (101 + witnessShift))])]
+  let axis (index : Int) (group partition : String) : Value :=
+    .object (fields [("readout_group", group), ("partition", partition)] ++ [("group_index", .integer index)])
+  let comparison : Value := .object (fields [("first_group", "first"), ("second_group", "second")] ++
+    [("outer_union_of_closed_integer_intervals", .array [integerBand (-1) (-1)]),
+      ("orderings_in_outer_enclosure", .array [.string "FIRST_YOUNGER"]),
+      ("cell_bounds", .array cellBounds), ("ordering_witnesses", .array witnesses),
+      ("orderings_witnessed_at_original_fem_output", .array [.string "FIRST_YOUNGER"])])
+  let differences : Value := .object (fields [("format", "scicert-e2e-fitted-age-differences/1"),
+      ("orientation", "first-minus-second-years-before-present/v1"), ("unit", "year"), ("semantics", "OUTER_ENCLOSURE"),
+      ("ordering_witness_scope", "fixed-physical-value-in-registered-continuum-cell/v1")] ++
+    [("confirmation_used_in_fit", .bool false),
+      ("axes", .array [axis 0 "first" "fit", axis 2 "second" "calibration"]), ("pairs", .array [comparison])])
+  match report with
+  | .object rows => .object (rows ++ [("fitted_age_differences", differences)])
+  | _ => .null
+
+private def expectedDifferencePair : AgeDifferencePublication.Pair :=
+  ⟨"first", "second", [(-1, -1)], ["FIRST_YOUNGER"],
+    ([0, 1] : List ℕ).map (fun index => ⟨"gradual", index, (100, 100), (101, 101), (-1, -1)⟩),
+    ([0, 1] : List ℕ).map (fun index => ⟨"gradual", index, "FIRST_YOUNGER", [some 100, none, some 101], -1⟩),
+    ["FIRST_YOUNGER"]⟩
+
+private def expectedDifferences : AgeDifferencePublication.Projection :=
+  ⟨[(0, "first", "fit"), (2, "second", "calibration")], [expectedDifferencePair]⟩
+
+private def verifyDifferences (document : Value) : Option AgeDifferencePublication.Projection :=
+  SharedAgeDifferencePublication.replay orderingContext custody [orderingHistories.first, orderingHistories.second] document
+
+theorem age_differences_and_witnesses_replayed :
+    verifyDifferences (differenceReport 0 0) = some expectedDifferences := by decide +kernel
+
+theorem coherent_shifted_bounds_refused :
+    (AgeDifferencePublication.decode 3 2 expectedDifferences.axes expected.masks (differenceReport 1 0)).isSome = true ∧
+    verifyDifferences (differenceReport 1 0) = none := by decide +kernel
+
+theorem same_difference_with_unregistered_ages_refused :
+    (AgeDifferencePublication.decode 3 2 expectedDifferences.axes expected.masks (differenceReport 0 1)).isSome = true ∧
+    verifyDifferences (differenceReport 0 1) = none := by decide +kernel
+
+theorem omitted_difference_witness_refused :
+    (AgeDifferencePublication.changeFirstWitnesses (differenceReport 0 0)).bind verifyDifferences = none := by decide +kernel
+
+theorem inverted_difference_orientation_refused :
+    (AgeDifferencePublication.changeHeader (differenceReport 0 0) "orientation"
+      (.string "second-minus-first-years-before-present/v1")).bind verifyDifferences = none := by decide +kernel
+
+theorem age_differences_verified_at_physical_output :
+    SharedAgeDifferencePublication.Consequences orderingContext [orderingHistories.first, orderingHistories.second]
+      (differenceReport 0 0) expectedDifferences :=
+  SharedAgeDifferencePublication.replay_sound zero_quantity_enclosed age_differences_and_witnesses_replayed
+
+#print axioms age_differences_and_witnesses_replayed
+#print axioms coherent_shifted_bounds_refused
+#print axioms same_difference_with_unregistered_ages_refused
+#print axioms omitted_difference_witness_refused
+#print axioms inverted_difference_orientation_refused
+#print axioms age_differences_verified_at_physical_output
 
 end PosteriorPublication
 
