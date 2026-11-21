@@ -1,0 +1,96 @@
+{
+  "attempted_campaigns": 20,
+  "audit": {
+    "GeoLean.RegisteredJointFixture.changed_count_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.RegisteredJointFixture.changed_stopping_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.RegisteredJointFixture.four_target_coverage": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.RegisteredJointFixture.original_accepted": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "binomial_95pct_diagnostic_interval": [
+    "1785775523/2147483648",
+    "1/1"
+  ],
+  "changed_campaign_interval_refused": true,
+  "checker_source_sha256": "sha256:927cf888965ba26b0af4c097aecf12a7a4b4d70188abbd3bbf2eae53d8252a39",
+  "finite_law_source_sha256": "sha256:f2ec98dfd3a9f1c23e3059e545e241c49cddebf0ec45c6db94a48e9dce622b19",
+  "format": "geolean-local-joint-confirmation/1",
+  "gradual_counts": [
+    199,
+    188,
+    197,
+    200,
+    187,
+    209,
+    198,
+    198,
+    190,
+    201,
+    191,
+    205,
+    194,
+    203,
+    196,
+    194,
+    195,
+    201,
+    200,
+    196
+  ],
+  "lake_manifest_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "modeled_simultaneous_lower": "19/20",
+  "nominal_minimum_rows": 254,
+  "original_bytes": {
+    "attempt.json": "sha256:06febbb467ac3bb722d56d7c2da76b330b3d998bedc6f724d8e87eed83f835d3",
+    "collection.json": "sha256:7b4f76ee6c509afc151284fc1a12ecdd3777eb7f75493b9e51cbf939be640474",
+    "fit-request.json": "sha256:e299c9bdca865a8a24e047582e85b538138e51124cac009d28fcc8b3ce7954c5",
+    "protocol.json": "sha256:43a471fef5d10b04bacbb1bd4b4f92008f435af66db4b3c06f15d291d0c329fe",
+    "registration.json": "sha256:4463ba7b11b1112b034233b75f06615e73d0fbe12534dc87bc6e5c116c4216c2",
+    "report.json": "sha256:9910dda947ce0fa87726c9367ae1ead58d79d1cbe6f9f432fc60bc06ecf9003d"
+  },
+  "original_commit": "70bedd863f9854d7c922280b2efc7a35a4ca5fca",
+  "proof_object_sha256": "sha256:d01f5fcc791a0ed4f040f5e60474419200e76423b77b43090014290ba3c6ee57",
+  "proof_source_sha256": "sha256:3e4124b57ebcdaf0cd26fed9931f33e6727733f3a27eea33a61865485d774784",
+  "remaining_premises": [
+    "uniform product law for rows",
+    "frozen scientific reference enclosures",
+    "independent tape custody and acquisition",
+    "shared-FEM candidate binding"
+  ],
+  "replay_source_sha256": "sha256:36c65d6c4b55a8ec7d5009477ed6cbfb2d1d8222ad19a35f7423e960e9206402",
+  "rows_per_campaign": 256,
+  "successful_campaigns": 20,
+  "tape_sha256": "sha256:ce7763a0bdfbf46c67ff31d5b8ddc63724216185b53d2997fbd4df3c72b730c4"
+}
