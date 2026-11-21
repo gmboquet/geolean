@@ -357,6 +357,25 @@ structure OriginalCertificate (source request lawBytes pushBytes : List UInt8)
   numeric_valid : packet.Valid
   request_accepts : claim.Accepts packet
 
+/-- Reconstruct the original certificate with the digests measured by the
+verifier. A decoded declaration alone supplies no execution event evidence. -/
+def replay (source request lawBytes pushBytes : List UInt8) (limits : Limits) (bits : Nat)
+    (sourceDigest lawDigest pushDigest : String) :
+    Option (OriginalCertificate source request lawBytes pushBytes limits bits sourceDigest lawDigest pushDigest) :=
+  match sourceRead : decodeBytes (decodePacket bits) source limits,
+      requestRead : decodeBytes (decodeRequest bits) request limits,
+      lawRead : decodeBytes decodeLawArtifact lawBytes limits,
+      pushRead : decodeBytes (decodePushArtifact bits) pushBytes limits with
+  | some packet, some claim, some law, some push =>
+    if checked : claim.sourceDigest = sourceDigest ∧ packet.law.sourceDigest = lawDigest ∧
+        packet.profile.pushforwardDigest = pushDigest ∧ law.Projects packet ∧ push.Projects packet ∧
+        packet.Valid ∧ claim.Accepts packet then
+      let ⟨sourcePin, lawPin, pushPin, lawProjection, pushProjection, valid, accepted⟩ := checked
+      some ⟨packet, claim, law, push, sourceRead, requestRead, lawRead, pushRead,
+        sourcePin, lawPin, pushPin, lawProjection, pushProjection, valid, accepted⟩
+    else none
+  | _, _, _, _ => none
+
 theorem OriginalCertificate.source_meaning {source request lawBytes pushBytes limits bits
     sourceDigest lawDigest pushDigest}
     (certificate : OriginalCertificate source request lawBytes pushBytes limits bits

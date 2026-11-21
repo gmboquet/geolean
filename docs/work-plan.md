@@ -179,6 +179,14 @@ formal consumers and preserve original theorem statements and provenance.
   registered numerical and trajectory results remains open.
   [macOS replay](../release/formal-handoffs/GL-E2E-CHRONOLOGY/macos-retained-observations.json)
   · [Offline Linux replay](../release/formal-handoffs/GL-E2E-CHRONOLOGY/linux-retained-observations.json)
+- `GL-W45-A01` replays the original `forward/v2` certificate, request and
+  law artifacts. The execution theorem combines all six checked increments
+  and both failure events under the same joint law. The continuous fixture
+  proves exact coverage of `7/10` and refuses the tighter ceiling implied by
+  multiplying the two marginal success probabilities. The SciCert
+  consumer needs candidate-specific marginal and execution evidence.
+  [Execution theorem](../lean/GeoLean/UQ/ForwardExecution.lean)
+  · [Development handoff](../release/formal-handoffs/GL-W45-A01/local-forward-execution.json)
 - `GL-E2E-FORWARD-UQ` binds the forward publication to the source and
   execution protocols, the separate numerical request, and the registered
   FEM loads. Its proof covers the exact diffusion mean and both reservoirs

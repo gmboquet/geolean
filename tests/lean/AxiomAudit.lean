@@ -16,12 +16,18 @@ import GeoLean.Dynamics.SharedAgeOrderingPublication
 import GeoLean.Dynamics.SharedAgeDifferencePublication
 import GeoLean.Dynamics.SharedAgeInversePublication
 import GeoLean.Dynamics.SharedAgeInverseInputs
+import GeoLean.UQ.ForwardExecution
 
 #print axioms GeoLean.Wire.Grammar.decoder_sound
 #print axioms GeoLean.Wire.Grammar.decoder_complete
 #print axioms GeoLean.Wire.Canonical.canonicalizeBytesFast_complete
 #print axioms GeoLean.Wire.Canonical.hashPreimage_meaning_iff
 #print axioms GeoLean.Wire.Canonical.geoleanHashPreimage_meaning_iff
+
+#print axioms GeoLean.UQ.ForwardExecution.trace_error
+#print axioms GeoLean.UQ.ForwardExecution.execution_risk
+#print axioms GeoLean.UQ.ForwardExecution.execution_coverage
+#print axioms GeoLean.UQ.ForwardExecution.original_execution_coverage
 
 #print axioms GeoLean.badCount_mono
 #print axioms GeoLean.badCount_conj

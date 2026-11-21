@@ -38,7 +38,9 @@ import GeoLean.Dynamics.RegisteredFEMReplay
 import GeoLean.Dynamics.E2EForwardPublication
 import GeoLean.Statistics.ProcedureCoverage
 import GeoLean.Statistics.E2EObservationReplay
+import GeoLean.Statistics.UniformUnit
 import GeoLean.UQ.Transport
+import GeoLean.UQ.ForwardExecution
 import GeoLean.UQ.CoupledFlowCalculus
 import GeoLean.Language.V1.CompilerIteration
 
