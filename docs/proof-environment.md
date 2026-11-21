@@ -410,6 +410,36 @@ graph fails the eight-branch binding. The proof fixture and archive replay
 leave the current candidate's branch proofs and scientific composition open.
 [Graph binding and archive record](../release/formal-handoffs/GL-W48-E2E01/local-controlled-study-graph.json)
 
+## Original solver certificates
+
+Run the retained solver replays from the GeoLean root.
+
+```sh
+"$LAKE" build +GeoLean.General.SolverReplay
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/SolverReplay.lean
+```
+
+`GeoLean.General.SolverReplay.replay` decodes the original certificate
+packet and separate request. It compares the full sparse operator, RHS,
+candidate and affine quantity of interest before checking the residual
+and the original operator's stability witness. For the inverse profile,
+Lean computes the least nonnegative bound on `|R(b - Av)|` across all
+coordinates. It proves existence and uniqueness for the requested discrete
+equation and the computed and requested error bounds. A wider request
+leaves the computed radius unchanged.
+
+The nonsymmetric packet and request preserve the exact bytes of
+`examples/approximate_inverse/program.json` and `claim.json` at SciCert
+commit `70bedd863f9854d7c922280b2efc7a35a4ca5fca`. The dominance fixture
+retains the `packetBytes` and `requestBytes` literals from the same
+commit's `examples/approximate_inverse/source_bound/cases/valid-dominance.lean`.
+The two replays derive radius `1`. The nonsymmetric case derives a
+transformed residual bound of `9/10`. The IEEE control adds exact binary64
+encoding of the dominance residual bound and rejects an altered upper
+encoding. Physical error channels, large sparse capacity, and current
+candidate qualification remain separate obligations.
+[Solver replay record](../release/formal-handoffs/GL-W41-A01/local-solver-replay.json)
+
 The development command resolves the archived inverse inputs and checks
 the forward publication on the exact same execution protocol. It refuses
 a separately valid forward publication tied to a different protocol. The

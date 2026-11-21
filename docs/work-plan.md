@@ -348,3 +348,12 @@ formal consumers and preserve original theorem statements and provenance.
   candidate still requires the same-candidate branch proofs and root rule.
   [Graph binding and archive replay](../release/formal-handoffs/GL-W48-E2E01/local-controlled-study-graph.json)
   · [Replay procedure](proof-environment.md#controlled-study-proof-graph)
+- `GL-W41-A01` replays original solver packets and separate requests for the
+  retained dominance and approximate-inverse profiles. The checker binds
+  the CSR operator, RHS, candidate and affine quantity of interest. It
+  computes the transformed residual bound and proves the reported
+  algebraic radius. The controls reject a singular operator even when its
+  residual is zero, as well as substituted inputs and a changed IEEE bound.
+  Physical error channels and large sparse capacity remain open.
+  [Solver replay record](../release/formal-handoffs/GL-W41-A01/local-solver-replay.json)
+  · [Replay procedure](proof-environment.md#original-solver-certificates)

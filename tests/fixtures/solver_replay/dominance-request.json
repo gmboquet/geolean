@@ -1,0 +1,1 @@
+{"candidate":["0/1","0/1"],"coordinate_radius":"1/1","format":"scicert-linear-solve-claim/0.1","operator":{"columns":[0,1,0,1],"kind":"csr/v1","n":2,"rows":[0,2,4],"values":["4/1","1/1","1/1","3/1"]},"qoi":{"offset":"2/1","weights":["4/1","-3/1"]},"rhs":["1/1","1/1"]}
