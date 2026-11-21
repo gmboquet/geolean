@@ -1560,8 +1560,8 @@
     {
       "id": "GL-E2E-INVERSE-UQ",
       "package": "PP06",
-      "proof_scope": "Prove normalized continuous-history bounds for the two competing alternatives using the exact likelihood.",
-      "geolean_source": "lean/GeoLean/UQ",
+      "proof_scope": "Reconstruct the registered FEM, trajectory, chronology, fossil likelihood and ordered history cells from original bytes. Check the same fit, posterior, ordering and signed age-difference sections against the registered continuum quantity and publish the audited replay.",
+      "geolean_source": "lean/GeoLean/Dynamics/SharedAgeInverseInputs.lean",
       "proof_prerequisites": [
         "GL-E2E-COUPLED-DYNAMICS",
         "GL-E2E-FOSSIL-LIKELIHOOD",
@@ -1575,6 +1575,9 @@
       ],
       "scicert_request_prerequisites": [
         "E2E-INVERSE-UQ-MAP"
+      ],
+      "scicert_publication_prerequisites": [
+        "E2E-INVERSE-UQ-PUBLISH-INPUTS"
       ]
     },
     {

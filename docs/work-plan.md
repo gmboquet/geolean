@@ -6,6 +6,9 @@ Use the [SciCert work plan](../../scicert/docs/implementation-tasks.md) to assig
 public contracts and adapters, scientific and field execution, actual
 provenance and statistical procedures, independent system review, and release
 decisions. GeoLean's pinned SciCert references supply shared requirements.
+Each active GeoLean assignment appears in this register with an owner and
+editable GeoLean source. The [execution procedure](work-plan/execution.md#responsibility-boundary)
+identifies the artifacts each owner supplies to SciCert.
 
 The [handoff manifest](../provenance/scicert-formal-task-handoffs.json)
 assigns each cross-repository formal artifact one GeoLean producer, names its
@@ -33,8 +36,9 @@ python3 tools/work_plan.py check --scicert-root ../scicert
 The paired check reads both registers, compares their handoff manifests and
 checks the combined dependency graph. It verifies unique task IDs and
 prerequisite order, including the exact SciCert request for each binding,
-the exact GeoLean handoff for each intake, and the intake required by every
-listed SciCert acceptance scenario.
+the required original-input publication for the inverse study, the exact
+GeoLean handoff for each intake, and the intake required by every listed
+SciCert acceptance scenario.
 
 The register contains 154 formal outputs with 1,440 ordered tasks. Each row
 assigns one operation, owner, prerequisites, instructions and exit evidence.
@@ -82,6 +86,16 @@ original input or adoption record is pending, record the exact missing item
 and its owner in the binding task. Complete any original-input replay in a
 numbered continuation before closing the candidate handoff. Use the existing
 wire formats for actual proof and consumer records.
+
+### Controlled inverse-study replay
+
+| GeoLean assignment | Prerequisites and exit evidence |
+| --- | --- |
+| `GL-E2E-INVERSE-UQ-CHANGE-01` | Use `GL-E2E-INVERSE-UQ-SCOPE` and the request's declared file roles. Extend the owned replay driver in [replay_e2e_inverse_inputs.py](../tools/replay_e2e_inverse_inputs.py) to read a published candidate inventory and pass the original files and measured pins to the resolver. Record any further driver or proof edit as a numbered continuation. |
+| `GL-E2E-INVERSE-UQ-REPLAY-POSITIVE` and `GL-E2E-INVERSE-UQ-REPLAY-NEGATIVE` | Use the ready proof implementation and the coupled-dynamics, fossil-likelihood and W45-A02 formal handoffs. Replay the standalone fixture and a changed original input. Record exact proof targets and observed outcomes. |
+| `GL-E2E-INVERSE-UQ-AUDIT` | Use both scoped replays. Record the named axioms, selected runtime and import/object identities, theorem statement and premises. |
+| `GL-E2E-INVERSE-UQ-BIND-REQUEST` | Use the audit, SciCert's `PROOF-REQUEST-E2E-INVERSE-UQ` and `E2E-INVERSE-UQ-PUBLISH-INPUTS`. Match the original file digests and artifact roles to the request. Replay the published original bytes with `GeoLean.Dynamics.SharedAgeInverseInputs.replay` and audit `replay_sound`. Record a separate continuation for any remaining scoped replay. |
+| `GL-E2E-INVERSE-UQ-HANDOFF` | Use the completed candidate binding and audit. Supply the verified input/report identities, proof statement and residual premises to `GEOLEAN-IN-E2E-INVERSE-UQ`. |
 
 ## Starting evidence
 

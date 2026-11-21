@@ -18,8 +18,9 @@
    fixture. Record commands, exact source and actual proof output.
 4. Inspect the named axiom reports and exact statement. Record every
    residual assumption, proof failure and scope limit. For `GL-*-BIND-REQUEST`,
-   retrieve the SciCert request named by `show`. Compare the original input
-   identities and the versioned model, target and premises with the audit.
+   retrieve the SciCert request and any original-input publication named by
+   `show`. Compare the original input identities and the versioned model,
+   target and premises with the audit.
    If the audit used a fixture, record the exact remaining proof or replay
    command. Track the first follow-up as `GL-*-BIND-REQUEST-02` and link its
    result to the binding. Keep the candidate handoff open while a required
@@ -52,6 +53,7 @@ restore or replay as separate continuations with exact output paths.
 | Proof statement, verifier-owned generated proof source, object and audit | GeoLean | SciCert exact-request installed verifier |
 | Standalone Lean build, import/cache policy, compiler bundle and standalone restore and proof fixture evidence | GeoLean | SciCert host policy, installer and independent deployment audit |
 | Scientific original inputs, model/target adoption, actual producer execution and reference | SciCert with external owners | GeoLean scoped proof request and SciCert scientific validation |
+| Original inverse report, registered inputs and ordered cell documents and witnesses | SciCert PP10-DELIVERY | `GL-E2E-INVERSE-UQ-BIND-REQUEST` consumes their digests and replays their original bytes |
 | Public API/CLI receipts, model-conditional application, qualification and final decision | SciCert | Independent reviewers and release authority |
 
 For example, `GL-W38-A05-HANDOFF` supplies the chart, measure and operator
