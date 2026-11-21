@@ -241,6 +241,37 @@ The adverse controls change a terminal endpoint, declare observation use, and
 substitute the separate FEM request. The SciCert proof request and independent
 candidate environment remain required for the formal handoff.
 
+## Two-world identification warrants
+
+`GeoLean.Historical.IdentificationWarrant.replay` checks the original
+two-world historical identification packet, including its nested UQ
+calculation, model and observation roles, and published claim. The proof
+relates retention to the existence of a common reading in each registered
+observation interval and prediction interval. Both worlds satisfy the
+baseline check. Any exclusion needs a conflict with a declared
+distinguishing reading whose source identity is separate from the fitting
+sources.
+
+The target proof witnesses a nonempty singleton before returning a point
+warrant. For a set it proves both endpoints are realized and every
+compatible target lies in their enclosure. Empty compatibility gives an
+explicit empty result. When both mechanisms remain compatible, the
+mechanism decision abstains. Source authenticity, the observational
+assumptions and causal authority require their own evidence.
+
+```sh
+"$LAKE" build +GeoLean.Historical.IdentificationWarrant
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/IdentificationWarrant.lean
+```
+
+The retained original uses a scaled target and a distinguishing marker
+and warrants the model-conditional target `4`. A fixed change makes both
+worlds compatible and warrants the enclosure `[3, 4]`. The same change
+with the stale point publication is refused. The fixture also checks the
+empty-world decision, reuse of a fitting source and an unsupported causal
+claim. This verifies the two-world method for `GL-W47-A02`. The controlled
+study needs its own registered forward and inverse publications.
+
 ## Registered affine posterior
 
 From a GeoLean checkout with the pinned Lake dependencies, replay the

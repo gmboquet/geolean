@@ -211,6 +211,15 @@ formal consumers and preserve original theorem statements and provenance.
   remains open.
   [Replay procedure](proof-environment.md#guarded-uq-requests)
   · [Development handoff](../release/formal-handoffs/GL-W45-A03/local-uq-guards.json)
+- `GL-W47-A02` replays an original two-world historical packet and proves
+  the corresponding nonempty point or set warrant from compatible
+  readings under its declared model. The fixtures warrant the point `4`
+  and the enclosure `[3, 4]` with mechanism abstention, and handle the
+  empty-world case. The replay refuses the stale point claim, reused
+  fitting source and unsupported causal claim. The controlled study's
+  exact upstream bindings remain open.
+  [Replay procedure](proof-environment.md#two-world-identification-warrants)
+  · [Development handoff](../release/formal-handoffs/GL-W47-A02/local-identification-warrants.json)
 - `GL-E2E-FORWARD-UQ` binds the forward publication to the source and
   execution protocols, the separate numerical request, and the registered
   FEM loads. Its proof covers the exact diffusion mean and both reservoirs

@@ -20,6 +20,7 @@ import GeoLean.UQ.ForwardExecution
 import GeoLean.UQ.PosteriorSource
 import GeoLean.UQ.RobustSource
 import GeoLean.UQ.GuardedSource
+import GeoLean.Historical.IdentificationWarrant
 
 #print axioms GeoLean.Wire.Grammar.decoder_sound
 #print axioms GeoLean.Wire.Grammar.decoder_complete
@@ -38,6 +39,11 @@ import GeoLean.UQ.GuardedSource
 #print axioms GeoLean.UQ.GuardedSource.Certificate.scope_sound
 #print axioms GeoLean.UQ.GuardedSource.Certificate.sound
 #print axioms GeoLean.UQ.GuardedSource.selected_sound
+#print axioms GeoLean.Historical.IdentificationWarrant.common_reading_iff
+#print axioms GeoLean.Historical.IdentificationWarrant.computed_target_warrant
+#print axioms GeoLean.Historical.IdentificationWarrant.packet_sound
+#print axioms GeoLean.Historical.IdentificationWarrant.Consequences.excluded_has_conflict
+#print axioms GeoLean.Historical.IdentificationWarrant.replay_sound
 
 #print axioms GeoLean.badCount_mono
 #print axioms GeoLean.badCount_conj
