@@ -9,13 +9,7 @@ def checkGeneratedPacketRoot (bytes : List UInt8) (limits : Limits) (selector : 
   match decodePacketBytes bytes limits with
   | .error cause => .error (.envelope cause)
   | .ok packet =>
-    if checkInventory packet inventory then
-      match checkRoot packet selector (generateRootWitnessFast packet.objects selector.expected) depth with
-      | none => .error .rootWitness
-      | some order => match order.mapM (resolve packet.objects) with
-        | none => .error .resolution
-        | some entries => .ok ⟨packet,selector,order,entries,hashRequests entries⟩
-    else .error .inventory
+    checkDecodedPacketRoot packet selector inventory (fun _ => generateRootWitnessFast packet.objects selector.expected) depth
 
 theorem checkGeneratedPacketRoot_eq {bytes : List UInt8} {limits : Limits} {selector : RootSelector}
     {inventory : InventoryWitness} {depth : Nat} {packet : Packet}
@@ -23,7 +17,6 @@ theorem checkGeneratedPacketRoot_eq {bytes : List UInt8} {limits : Limits} {sele
     checkGeneratedPacketRoot bytes limits selector inventory depth=
       checkPacketRoot bytes limits selector inventory (generateRootWitnessFast packet.objects selector.expected) depth := by
   simp only [checkGeneratedPacketRoot,checkPacketRoot,decoded]
-  rfl
 
 
 theorem checkGeneratedPacketRoot_sound {bytes : List UInt8} {limits : Limits} {selector : RootSelector}

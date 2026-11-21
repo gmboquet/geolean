@@ -1,6 +1,7 @@
 import GeoLean.Wire.CanonicalCompleteness
 import GeoLean.Wire.DocumentAssembly
 import GeoLean.Wire.Graph.GeneratedView
+import GeoLean.Wire.Graph.ConfirmedRoot
 import GeoLean.Wire.Graph.PresentationEncoding
 import GeoLean.Proof.ControlledStudy
 import GeoLean.Proof.Replay

@@ -158,6 +158,12 @@ import GeoLean.Historical.SharedStudyIdentification
 #print axioms GeoLean.Wire.Graph.generated_witness_iff_admissible
 #print axioms GeoLean.Wire.Graph.checkGeneratedPacketRoot_sound
 #print axioms GeoLean.Wire.Graph.checkGeneratedPacketRoot_complete
+#print axioms GeoLean.Wire.Graph.checkOrderedPacketRoot_sound
+#print axioms GeoLean.Wire.Graph.checkOrderedPacketRoot_complete
+#print axioms GeoLean.Wire.Graph.checkOrderedPacketRoot_permuted
+#print axioms GeoLean.Wire.Graph.confirmPacketRoot_permuted
+#print axioms GeoLean.Wire.Graph.ConfirmedRoot.source
+#print axioms GeoLean.Wire.Graph.confirmPacketRoot_complete
 #print axioms GeoLean.Wire.Graph.presentationBytes_witness_independent
 #print axioms GeoLean.Wire.Graph.checked_presentation_bytes_grammar
 

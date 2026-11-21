@@ -431,6 +431,28 @@ graph fails the eight-branch binding. The proof fixture and archive replay
 leave the current candidate's branch proofs and scientific composition open.
 [Graph binding and archive record](../release/formal-handoffs/GL-W48-E2E01/local-controlled-study-graph.json)
 
+## Original typed object graphs
+
+`GeoLean.Wire.Graph.confirmPacketRoot` reads a `scicert-bundle/0.2` packet
+and checks its selected root and inventory paths. It generates a checked
+dependency schedule from digest-sorted entries and keeps the original
+decoded packet in the result. The verifier supplies its SHA-256 function.
+The checker confirms every declared object digest against the canonical
+envelope bytes with the historical `scicert-core/0.2` domain.
+
+```sh
+"$LAKE" build +GeoLean.Wire.Graph.ConfirmedRoot
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/ConfirmedGraph.lean
+```
+
+The fixture reconstructs the eight pinned W03 packets byte for byte and
+uses independently measured hashes keyed by full preimage. Both object
+orders produce the same dependency schedule and selected vector. Tests
+cover incorrect references, a stale object digest, an unreachable object,
+a missing object, a duplicate digest, and a cycle. The confirmation covers
+the graph envelope and the selected root's dependencies. The packet's
+scientific claim and any detached attachment bytes have their own checks.
+
 ## Original composed proof programs
 
 `GeoLean.Proof.Replay.replay` reads the original `scicert-proof-program/0.5`

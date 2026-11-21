@@ -16,20 +16,22 @@ inductive GraphError where
   | resolution
   deriving Repr, DecidableEq
 
-/-- Representation-only result. Hash requests are PENDING until the trusted host
-    hashes these exact preimages. No mathematical/scientific acceptance is issued. -/
+def checkDecodedPacketRoot (packet : Packet) (selector : RootSelector)
+    (inventory : InventoryWitness) (root : Unit → RootWitness) (depth : Nat) : Except GraphError RootView :=
+  if checkInventory packet inventory then
+    match checkRoot packet selector (root ()) depth with
+    | none => .error .rootWitness
+    | some order => match order.mapM (resolve packet.objects) with
+      | none => .error .resolution
+      | some entries => .ok ⟨packet,selector,order,entries,hashRequests entries⟩
+  else .error .inventory
+
+/-- The result carries the selected closure and its exact hash requests. -/
 def checkPacketRoot (bytes : List UInt8) (limits : Limits) (selector : RootSelector)
     (inventory : InventoryWitness) (root : RootWitness) (depth : Nat := 4096) : Except GraphError RootView :=
   match decodePacketBytes bytes limits with
   | .error cause => .error (.envelope cause)
-  | .ok packet =>
-    if checkInventory packet inventory then
-      match checkRoot packet selector root depth with
-      | none => .error .rootWitness
-      | some order => match order.mapM (resolve packet.objects) with
-        | none => .error .resolution
-        | some entries => .ok ⟨packet,selector,order,entries,hashRequests entries⟩
-    else .error .inventory
+  | .ok packet => checkDecodedPacketRoot packet selector inventory (fun _ => root) depth
 
 theorem checkPacketRoot_sound {bytes : List UInt8} {limits : Limits} {selector : RootSelector}
     {inventory : InventoryWitness} {root : RootWitness} {depth : Nat} {view : RootView}
@@ -37,7 +39,7 @@ theorem checkPacketRoot_sound {bytes : List UInt8} {limits : Limits} {selector :
     view.selector=selector ∧ decodePacketBytes bytes limits=.ok view.packet ∧
     checkInventory view.packet inventory=true ∧ checkRoot view.packet selector root depth=some view.order ∧
     view.order.mapM (resolve view.packet.objects)=some view.entries ∧ view.requests=hashRequests view.entries := by
-  unfold checkPacketRoot at h
+  unfold checkPacketRoot checkDecodedPacketRoot at h
   cases decoded : decodePacketBytes bytes limits with
   | error cause => simp [decoded] at h
   | ok packet =>
@@ -73,7 +75,8 @@ theorem checkPacketRoot_complete {bytes : List UInt8} {limits : Limits} {selecto
   have inventoryOK := (checkInventory_iff packet inventory).mpr inv
   obtain ⟨entries,resolved⟩ := resolve_list_exists packet.objects root.order
     (fun r member => (node_resolves_and_depth (rootValid.2.2.2.2.2.1 r member)).1)
-  exact ⟨⟨packet,selector,root.order,entries,hashRequests entries⟩,by simp [checkPacketRoot,decoded,inventoryOK,checked,resolved]⟩
+  exact ⟨⟨packet,selector,root.order,entries,hashRequests entries⟩,
+    by simp [checkPacketRoot,checkDecodedPacketRoot,decoded,inventoryOK,checked,resolved]⟩
 
 theorem view_entries_from_packet {bytes : List UInt8} {limits : Limits} {selector : RootSelector}
     {inventory : InventoryWitness} {root : RootWitness} {depth : Nat} {view : RootView}
