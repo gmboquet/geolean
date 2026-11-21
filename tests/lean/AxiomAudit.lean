@@ -30,6 +30,10 @@ import GeoLean.Historical.SharedStudyIdentification
 #print axioms GeoLean.Wire.Canonical.hashPreimage_meaning_iff
 #print axioms GeoLean.Wire.Canonical.geoleanHashPreimage_meaning_iff
 
+#print axioms GeoLean.Proof.Replay.Checked.source_meaning
+#print axioms GeoLean.Proof.Replay.Checked.bound_identities
+#print axioms GeoLean.Proof.Replay.Checked.sound
+
 #print axioms GeoLean.UQ.ForwardExecution.trace_error
 #print axioms GeoLean.UQ.ForwardExecution.execution_risk
 #print axioms GeoLean.UQ.ForwardExecution.execution_coverage

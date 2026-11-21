@@ -1,0 +1,19 @@
+{
+  "format": "scicert-bounded-iid/0.1",
+  "claim": {
+    "format": "scicert-bounded-iid-claim/0.1",
+    "count": 1000,
+    "support": {
+      "lower": "0/1",
+      "upper": "1/1"
+    },
+    "numerical_error": "1/1000",
+    "sampling_radius": "1/20",
+    "total_radius": "51/1000",
+    "risk": "1/20",
+    "target": "common-expectation/v1"
+  },
+  "witness": {
+    "degree": 4
+  }
+}

@@ -410,6 +410,30 @@ graph fails the eight-branch binding. The proof fixture and archive replay
 leave the current candidate's branch proofs and scientific composition open.
 [Graph binding and archive record](../release/formal-handoffs/GL-W48-E2E01/local-controlled-study-graph.json)
 
+## Original composed proof programs
+
+`GeoLean.Proof.Replay.replay` reads the original `scicert-proof-program/0.5`
+packet and separate `scicert-proof-request/0.5` request. Provide the original
+attachments, their descriptors, and the typed leaf certificates indexed by
+those bytes. The verifier supplies the hash function. Replay checks the raw
+packet and attachment hashes, the attachment lengths, and every object hash
+over the canonical envelope with the historical `scicert-core/0.2` domain.
+It checks the typed rules of every listed root and confirms that the roots
+account for all entries. The resulting proof uses the claim and exact
+assumption set of the requested root.
+
+```sh
+"$LAKE" build +GeoLean.Proof.Replay
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/ProofProgramReplay.lean
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/ProofProgramScope.lean
+```
+
+The archival fixture uses independently measured SHA-256 results keyed by
+full preimage. Its proof gives the retained linear solve bound and the
+bounded-IID mean coverage under the mean theorem's sampling conditions. The
+scope fixture checks root selection, assumption effects, a changed context
+in an unused node, and a re-pinned packet with a stale object digest.
+
 ## Original solver certificates
 
 Run the retained solver replays from the GeoLean root.
