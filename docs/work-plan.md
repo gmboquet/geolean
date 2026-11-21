@@ -179,6 +179,15 @@ formal consumers and preserve original theorem statements and provenance.
   registered numerical and trajectory results remains open.
   [macOS replay](../release/formal-handoffs/GL-E2E-CHRONOLOGY/macos-retained-observations.json)
   · [Offline Linux replay](../release/formal-handoffs/GL-E2E-CHRONOLOGY/linux-retained-observations.json)
+- `GL-E2E-FORWARD-UQ` binds the forward publication to the source and
+  execution protocols, the separate numerical request, and the registered
+  FEM loads. Its proof covers the exact diffusion mean and both reservoirs
+  in both histories at the same continuum output. It proves the exact
+  continuous-time response integral and constructs solutions for the
+  registered coefficients. SciCert candidate binding remains open.
+  [Forward checker and proofs](../lean/GeoLean/Dynamics/E2EForwardPublication.lean)
+  · [Development replay](../release/formal-handoffs/GL-E2E-FORWARD-UQ/local-registered-forward-publication.json)
+  · [Replay command](proof-environment.md#registered-forward-publication)
 - `GL-E2E-INVERSE-UQ` has a proof binding the fitted count products to
   the original observation replay. The development kernel replay verifies
   eight fit and calibration count factors across the two registered histories,

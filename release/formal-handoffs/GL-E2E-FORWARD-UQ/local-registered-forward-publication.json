@@ -1,0 +1,131 @@
+{
+  "compiler_flags": [
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-M",
+    "24576"
+  ],
+  "format": "geolean-local-registered-forward-publication/1",
+  "histories": [
+    "history_gradual",
+    "history_pulsed"
+  ],
+  "independent_host_approval": false,
+  "independent_reference_endpoints": 8,
+  "inputs": {
+    "changedObservationUse": "sha256:1e5be97a1ba8da048e20644112f684699d7681c229adc63f6c942d3e40006b3b",
+    "changedRequest": "sha256:42c21223bb0f5e0d957906d2510b3884537d96c341ced86bda07eb0dcf46f921",
+    "changedTerminal": "sha256:7345c4209ba6914c97f5a29c5905e1af8792cf8e271a9b4a782d38850851f9c8",
+    "executionProtocol": "sha256:88483821839009fa772f45482b3bce94b36837d11fa747b000ebc66edabda530",
+    "forward": "sha256:4a107376f9ee482d5f43a74ceaebd6108d2c1014dbb999e638853b67d8afd6b5",
+    "numerical": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80",
+    "registration": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1",
+    "request": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2",
+    "sourceProtocol": "sha256:fba2dc3816376119fe8363e5c004f20a556297205b315627671542cbc26c166a"
+  },
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mean": "0/1",
+  "method_audit": {
+    "GeoLean.Dynamics.E2EForwardPublication.Consequences.realized": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Dynamics.E2EForwardPublication.forcedTerminal_eq_integral": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Dynamics.E2EForwardPublication.replayBytes_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Dynamics.E2EForwardPublication.replay_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "method_sources": {
+    "lean/GeoLean/Dynamics/E2EForwardPublication.lean": {
+      "object_sha256": "sha256:8ad678309c0ba4a79b601a876a004614af91bd912b63f0482eb7116ec611f7df",
+      "source_sha256": "sha256:998e183904247372186979577609c5b9d35c59f63ef10f20118b948665bc04f2"
+    }
+  },
+  "proof": {
+    "audit": {
+      "ArchivedForward.certified": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ArchivedForward.checked": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ArchivedForward.observationUseRefused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ArchivedForward.wrongFEMRequestRefused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ArchivedForward.wrongTerminalRefused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:8fc92a4c1561f412b717e8d185126536cc857d233810abd8e6770ec262b0d7e2",
+    "source_sha256": "sha256:3f18612d8861188ea14e52bcffbdc4fef1081eecc15d67448ac659818ab3480f"
+  },
+  "runner_sources": {
+    "tests/lean/support/RegisteredForwardPublication.lean.in": "sha256:32c20252c0d7edd972828ca8c0bbc70385f5e7ff3e68c9fea61866f92aeb163b",
+    "tools/replay_e2e_forward.py": "sha256:54f25a5206228bac1637dba58565f7f9102ef58d8fcc7e84977d9ddb1aa6f7dd"
+  },
+  "scicert_candidate_binding_established": false,
+  "scope": "Development publication from the archived registered FEM and controlled study protocols.",
+  "terminal_time": "3/4"
+}
