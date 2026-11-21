@@ -17,6 +17,8 @@ import GeoLean.Dynamics.SharedAgeDifferencePublication
 import GeoLean.Dynamics.SharedAgeInversePublication
 import GeoLean.Dynamics.SharedAgeInverseInputs
 import GeoLean.UQ.ForwardExecution
+import GeoLean.UQ.PosteriorSource
+import GeoLean.UQ.RobustSource
 
 #print axioms GeoLean.Wire.Grammar.decoder_sound
 #print axioms GeoLean.Wire.Grammar.decoder_complete
@@ -28,6 +30,10 @@ import GeoLean.UQ.ForwardExecution
 #print axioms GeoLean.UQ.ForwardExecution.execution_risk
 #print axioms GeoLean.UQ.ForwardExecution.execution_coverage
 #print axioms GeoLean.UQ.ForwardExecution.original_execution_coverage
+#print axioms GeoLean.UQ.PosteriorSource.OriginalCertificate.application_sound
+#print axioms GeoLean.UQ.RobustSource.packet_dual_sound
+#print axioms GeoLean.UQ.RobustSource.feasible_value_attained
+#print axioms GeoLean.UQ.RobustSource.OriginalCertificate.global_bounds
 
 #print axioms GeoLean.badCount_mono
 #print axioms GeoLean.badCount_conj

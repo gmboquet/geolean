@@ -1,0 +1,228 @@
+{
+  "candidate_remaining_premises": [
+    "Bind the actual prior, likelihoods, test integrability, four projection integrals and computed gap to the installed request and measured inputs.",
+    "Bind the robust objective and moment to the candidate law and verify its fixed-moment and integrability premises.",
+    "Record the independently approved environment and replay the original candidate inputs."
+  ],
+  "commands": {
+    "build": "lake build +GeoLean.UQ.PosteriorSource +GeoLean.UQ.RobustSource",
+    "fixture": "lake env lean -j 1 --tstack=65536 --root=. -o ContinuousUQ.olean tests/lean/accept/ContinuousUQ.lean"
+  },
+  "compiler_flags": [
+    "-j",
+    "1",
+    "--tstack=65536"
+  ],
+  "controls": {
+    "endpoint_only_dual_with_updated_source_request_and_witness": "refused",
+    "endpoint_only_residual_at_interior_vertex": "-1/16",
+    "stale_likelihood_pin": "refused",
+    "zero_normalizer_lower_bound_with_updated_source_request": "refused"
+  },
+  "development_environment": {
+    "architecture": "arm64",
+    "lake_manifest_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lean_executable_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lean_toolchain_sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+    "os": "Darwin"
+  },
+  "fixture": {
+    "audit": {
+      "ContinuousUQFixture.endpoint_only_dual_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ContinuousUQFixture.endpoint_residual_has_interior_dip": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ContinuousUQFixture.posterior_applied_from_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ContinuousUQFixture.posterior_originals_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ContinuousUQFixture.posterior_reference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ContinuousUQFixture.robust_global_from_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ContinuousUQFixture.robust_originals_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ContinuousUQFixture.robust_uniform_reference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ContinuousUQFixture.stale_likelihood_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ContinuousUQFixture.zero_normalizer_lower_bound_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:498f5de9795bf3ec70b043fa6dd769ec47a6baac0aa23c8912ceae01687ce47b",
+    "path": "tests/lean/accept/ContinuousUQ.lean",
+    "source_sha256": "sha256:de7d116024ec6f2ac5411b4903863b44ad42c827fb136cb7b6ca6fc2f593da3a"
+  },
+  "format": "geolean-local-continuous-uq/1",
+  "independent_host_approval": false,
+  "input_sha256": {
+    "dual": "sha256:b5339e73be60e7c29bb2bf1bf8b842790e72b19bfed95ec00b9d604b525f8c6b",
+    "endpointDual": "sha256:0441169d3cabf3cbdc2036afb58e6dda95c4f1aa3ee8f88c6ff07c41e077ccaa",
+    "endpointRequest": "sha256:de972e4f4340086d3638a951d26ce31db3b4300048d1e80d79a009c9e972df4b",
+    "endpointSource": "sha256:ffef4287f6fc6c6be98409878a8ad14e34de2c9275e6c0c071d850a130403945",
+    "likelihood": "sha256:b6aa3a0c4bf7e801b874003fcf336b63a5ce40aa9bbe52ca8d74542e2a722d90",
+    "posteriorLaw": "sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c",
+    "posteriorRequest": "sha256:8cdc7a46511a36b76fa5361c06c318c6bcc67e6757a65c315aaae86061431a72",
+    "posteriorSource": "sha256:8fb5458f158edff8ccedc2931fda384a9b9f3a95e48e1e5bbb943ef5663f17b9",
+    "robustLaw": "sha256:83bee42f404191727693c4aed6678050d5808bfd0163c7d954622d33c1bc533f",
+    "robustRequest": "sha256:4e02721b75cee9edb37cfba5b0f5627c06631d4de8a60f8e9bbe4191b84575e8",
+    "robustSource": "sha256:2a54b394c53de53621e319f114bb497c3f9ae6c7d19e13569884d9ecaec73326",
+    "zeroRequest": "sha256:41746cea488df51043f6e17ad82fbfaf824700b95a6c412523fdb26f34da824b",
+    "zeroSource": "sha256:66603ac9ee9685701522eef0c61d3626d53723558607fef649ea27c754148054"
+  },
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "method_audit": {
+    "GeoLean.UQ.PosteriorSource.OriginalCertificate.application_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.UQ.RobustSource.OriginalCertificate.global_bounds": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.UQ.RobustSource.feasible_value_attained": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.UQ.RobustSource.packet_dual_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "method_sources": {
+    "lean/GeoLean/UQ/PosteriorSource.lean": {
+      "object_sha256": "sha256:ff0ac4eaff100734b09514011c95c897dacdda96e72fd98edeffe9e7ef9e6c56",
+      "source_sha256": "sha256:f2c95a3107501741113497697a25889242e9435233167de2508d338d58fab8ff"
+    },
+    "lean/GeoLean/UQ/RobustSource.lean": {
+      "object_sha256": "sha256:5de99bb5294477776a449291e12333008d7f30308f240cb25cc8164c1ad0eb5d",
+      "source_sha256": "sha256:8e903159879dee3d79eecb04a0d5952cbef2ee0bc51533c861cb5f553bda9750"
+    },
+    "lean/GeoLean/UQ/Transport.lean": {
+      "archive_reference_sha256": "sha256:0a766c4520cf1815c72350056e6b2264c108d1b9b358591dad02836141d8284a",
+      "object_sha256": "sha256:7ccd306fce08904327c41208eec5e48f8ac1c466f1e263970e628e9cd1ab35ab",
+      "source_sha256": "sha256:dd2059eeef4ea56e077b691fe7b96c57116e192eee240d87c2e791facd0edee5"
+    }
+  },
+  "posterior": {
+    "approximate_normalizer": "1",
+    "approximate_unnormalized_first_moment": "1/2",
+    "atomless": true,
+    "computed": "51/100",
+    "domain": [
+      "0",
+      "1"
+    ],
+    "exact_error": "13/6300",
+    "exact_mean": "32/63",
+    "exact_normalizer": "21/20",
+    "exact_unnormalized_first_moment": "8/15",
+    "requested_upper": "3/25"
+  },
+  "robust": {
+    "attaining_law": "Dirac at 1/2",
+    "domain": [
+      "0",
+      "1"
+    ],
+    "exact_global_dual_upper": "0",
+    "feasible_value": "0",
+    "fixed_first_moment": "1/2",
+    "requested_upper": "1/100",
+    "uniform_law_objective": "-1/12"
+  },
+  "scicert_candidate_binding_established": false,
+  "scope": "Development replay of a continuous posterior and a continuous-domain moment problem with the original certificate, separate request, law and likelihood or dual artifact.",
+  "task": "GL-W45-A02"
+}

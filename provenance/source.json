@@ -13,8 +13,8 @@
     "lean/GeoLean.lean": {
       "source": "scicert/proofs/SciCert.lean",
       "upstream_sha256": "9f1e034a27ead5fe83f970dce63d8355c86354c04478f0969e002767bace63ae",
-      "standalone_sha256": "385ec5f408f7bd1d20e7a8ad1857d44276f25e62db5e9018e971ff31679ea430",
-      "adaptation": "Added the verified canonical wire library to the standalone imports. Expose the selected-root graph proof and fixture modules in Lake targets. Expose the verified scientific term wire and elaboration module. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Expose and audit the source-bound method dispatcher. Expose and audit the exact Bernoulli report arithmetic. Share the exact Taylor witness check and its source-bound theorem. Bind the selected formal root to the full requested statement bytes. Load the repaired selected mixed-square FEM and affine forcing transfer with the standalone library. Expose and audit original-source composition of the registered FEM forcing and trajectory. Load the original controlled-study observation and chronology replay."
+      "standalone_sha256": "ebab0e25e63fb0ea91df650a9e3830e4789e4ae189545b0fb8345b704c19fc14",
+      "adaptation": "Added the verified canonical wire library to the standalone imports. Expose the selected-root graph proof and fixture modules in Lake targets. Expose the verified scientific term wire and elaboration module. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Expose and audit the source-bound method dispatcher. Expose and audit the exact Bernoulli report arithmetic. Share the exact Taylor witness check and its source-bound theorem. Bind the selected formal root to the full requested statement bytes. Load the repaired selected mixed-square FEM and affine forcing transfer with the standalone library. Expose and audit original-source composition of the registered FEM forcing and trajectory. Load the original controlled-study observation and chronology replay. Expose the original-byte continuous posterior and global dual proof applications."
     },
     "lean/GeoLean/Analysis.lean": {
       "source": "scicert/proofs/SciCert/Analysis.lean",
@@ -2671,7 +2671,8 @@
     "lean/GeoLean/UQ/PosteriorSource.lean": {
       "source": "scicert/proofs/SciCert/UQ/PosteriorSource.lean",
       "upstream_sha256": "713a62ebff0d05f4dde31e4cc1dc6e687e4ce1603c08f1a4f7e2e8d3c32faace",
-      "standalone_sha256": "1cbd4e97cb7f1e6c59f9712834e86a04bde4b328a0107264cb1af8d7d6cbd534"
+      "standalone_sha256": "f2c95a3107501741113497697a25889242e9435233167de2508d338d58fab8ff",
+      "adaptation": "Replay original requests and artifacts and prove normalized posterior expectation bounds with explicit integrability and moment evidence."
     },
     "lean/GeoLean/UQ/ProspectiveProxyGraph.lean": {
       "source": "scicert/proofs/SciCert/UQ/ProspectiveProxyGraph.lean",
@@ -2719,7 +2720,8 @@
     "lean/GeoLean/UQ/RobustSource.lean": {
       "source": "scicert/proofs/SciCert/UQ/RobustSource.lean",
       "upstream_sha256": "dd862c77de94d180efbff1c2b0297c5c56a0a71938802cd2071b78ac533a1bff",
-      "standalone_sha256": "dc76cb71d73937922e726e07f9c890525a0a3b7374a64e0c6406e04339d3c1ad"
+      "standalone_sha256": "8e903159879dee3d79eecb04a0d5952cbef2ee0bc51533c861cb5f553bda9750",
+      "adaptation": "Replay original law and dual artifacts, prove the exact global bound, and construct an attaining law for the feasible value."
     },
     "lean/GeoLean/UQ/SharedTriangularReadingLaw.lean": {
       "source": "scicert/proofs/SciCert/UQ/SharedTriangularReadingLaw.lean",

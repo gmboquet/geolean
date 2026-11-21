@@ -155,6 +155,31 @@ success probabilities gives `18/25`, which exceeds the actual coverage.
 The kernel also refuses a stale source identity, that product-based risk
 ceiling and a report omitting one channel's expansion.
 
+## Continuous posterior and global dual
+
+`GeoLean.UQ.PosteriorSource.replay` and `GeoLean.UQ.RobustSource.replay`
+read the original certificate, separate request, law artifact and likelihood
+or dual artifact with verifier-measured digests. The posterior application
+proof uses integrable likelihoods and weighted test functions, the four
+declared integrals, and the approximate computation gap. It establishes
+the two normalized probability laws and the requested expectation bound.
+The global dual proof checks the residual over the entire compact domain,
+proves the mathematical and requested upper bounds, and constructs a law
+in the moment class that attains the feasible value.
+
+```sh
+"$LAKE" build +GeoLean.UQ.PosteriorSource +GeoLean.UQ.RobustSource
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/ContinuousUQ.lean
+```
+
+The fixture integrates a nonconstant likelihood under a uniform prior
+and obtains an atomless posterior with mean `32/63`. The robust example
+has a fixed first moment, a feasible value of zero, an exact dual bound
+of zero and a uniform-law objective of `-1/12`. The kernel refuses a zero
+normalizer lower bound, a stale likelihood digest, and an endpoint-only
+dual with a negative residual at the interior vertex.
+Candidate applications supply their own likelihood and moment evidence.
+
 ## Registered forward publication
 
 The forward checker reconstructs the separate FEM request and numerical report,
