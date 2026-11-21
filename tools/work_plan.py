@@ -16,6 +16,11 @@ MANIFEST = ROOT / "provenance/scicert-formal-task-handoffs.json"
 LEDGER = ROOT / "provenance/scicert-plan/release/work-items.json"
 HANDOFF_PREFIX = "GL-"
 REQUEST_PREFIX = "PROOF-REQUEST-"
+RUNTIME_REPLAY = {
+    "GL-KERNEL-POLICY": "python3 -m pytest -q tests/test_lean_process_policy.py",
+    "GL-LIBRARY-LEASE": "python3 -m pytest -q tests/test_owned_replay.py tests/test_bounded_lean_replay.py",
+    "GL-LIBRARY-RELEASE": "lake build GeoLean GeoLeanExamples",
+}
 
 
 def request_for(artifact_id):
@@ -64,7 +69,8 @@ def build_register():
         requirements_text = "\n".join(
             f"{check} — {requirements[check]}" for check in artifact["scicert_checks"]
         )
-        dependencies = tuple(f"{upstream}-HANDOFF" for upstream in artifact["proof_prerequisites"])
+        audits = tuple(f"{upstream}-AUDIT" for upstream in artifact["proof_prerequisites"])
+        handoffs = tuple(f"{upstream}-HANDOFF" for upstream in artifact["proof_prerequisites"])
         intake = "GEOLEAN-IN-" + key.removeprefix(HANDOFF_PREFIX)
         runtime = not source.startswith(("lean/", "tests/lean/"))
         if key.startswith("GL-ENV-"):
@@ -73,9 +79,11 @@ def build_register():
                 "Use lean-toolchain and lake-manifest.json to bind the exact source and imported libraries."
             )
             command = (
-                "Use the locked toolchain and run lake build for the selected targets. Export the compiler "
-                "and dependency project with tools/proof_environment.py. Use continuations for build, "
-                "export, independently approved restore and fixture replay."
+                "On the specified platform, build with lake build GeoLean GeoLeanExamples using the locked toolchain. "
+                "Export with python3 tools/proof_environment.py export --lean LEAN --project . --destination BUNDLE. "
+                "Use separate continuations for the build, export, independently approved restore and fixture replay. "
+                "Use the approved pin for python3 tools/proof_environment.py restore --bundle BUNDLE "
+                "--expected MANIFEST_SHA256 --destination RESTORED."
             )
         elif runtime:
             implementation = (
@@ -83,18 +91,31 @@ def build_register():
                 "Keep the actual proof outcome and named audit bound to the selected runtime."
             )
             command = (
-                "Run the applicable owned replay or environment check with the scoped fixture "
-                "and independently selected compiler and import identity."
+                f"Start with {RUNTIME_REPLAY[key]}. Run the scoped fixture under the independently selected "
+                "compiler and imports and record the expected proof or runtime outcome."
             )
         else:
             implementation = (
                 "Add or repair one definition, lemma or verifier-owned proof template in the selected Lean module. "
                 "Keep the requested target and remaining premises unchanged unless the input contract is revised."
             )
-            command = (
-                "From the GeoLean root build the chosen Lean target with lake, then invoke "
-                "lake env lean on the selected fixture. Capture the named proof and axiom output."
-            )
+            if source.startswith("tests/lean/"):
+                command = f"Run lake env lean -j 1 --tstack=65536 {source} against the built library."
+            else:
+                target = (
+                    source.removeprefix("lean/").removesuffix(".lean").replace("/", ".")
+                    if source.endswith(".lean") else "MODULE"
+                )
+                selection = (
+                    f"Use the module recorded by SCOPE under {source} for MODULE. "
+                    "Drop lean/ and .lean and replace slashes with dots. "
+                    if target == "MODULE" else ""
+                )
+                command = (
+                    f"{selection}Run lake build +{target}, then run "
+                    "lake env lean -j 1 --tstack=65536 FIXTURE using the positive fixture's recorded path. "
+                    "Capture the named proof and axiom output."
+                )
 
         add(f"{key}-SCOPE", owner,
             f"Select one exact obligation and owning module under {source}. {scope}\n{requirements_text}",
@@ -118,9 +139,10 @@ def build_register():
             "or runtime requirement. Identify the exact commands and candidate.",
             "Implementation ready for scoped proof replay, or a named blocker for any remaining obligation.",
             (f"{key}-CHANGE-01",), minutes=15)
-        add(f"{key}-REPLAY-POSITIVE", owner, command,
-            "Actual scoped proof or proof-runtime result with exact compiler, input and object identity.",
-            (f"{key}-READY", f"{key}-FIXTURE-POSITIVE", *dependencies), minutes=25)
+        add(f"{key}-REPLAY-POSITIVE", owner,
+            f"{command} Use the scoped formal results from any upstream audits listed as prerequisites.",
+            "Actual scoped standalone proof or proof-runtime result with exact compiler, input and object identity.",
+            (f"{key}-READY", f"{key}-FIXTURE-POSITIVE", *audits), minutes=25)
         add(f"{key}-REPLAY-NEGATIVE", owner,
             "Replay the changed fixture with the same candidate and approved environment. Compare "
             "the actual formal outcome with the failed obligation recorded by the fixture.",
@@ -143,12 +165,15 @@ def build_register():
             add(binding, owner,
                 f"Take the candidate request from SciCert's {request}.{publication_text} Match its version, "
                 "original input identities, target, model and upstream receipt roles to the audited proof. "
-                "Record its exact statement and remaining premises. If the audit covers a provisional fixture, "
+                "Check that every required upstream handoff uses compatible candidate inputs and premises. "
+                "Record the exact statement and remaining premises. If the audit covers a provisional fixture, "
                 "record the exact original-input replay or additional proof needed and complete it as a continuation.",
                 "A request-to-proof binding with the required original-input result or a named open obligation. "
                 "Retain the standalone audit as scoped evidence while the request binding is open.",
-                (f"{key}-AUDIT",), minutes=20, external_depends=(request, *publications))
+                (f"{key}-AUDIT", *handoffs), minutes=20, external_depends=(request, *publications))
             handoff_prerequisites.append(binding)
+        else:
+            handoff_prerequisites.extend(handoffs)
         add(f"{key}-HANDOFF", owner,
             f"Publish the versioned formal interface, proof and fixture evidence to SciCert's {intake}. "
             "Include the exact statement and premises, source/objects, environment, observed replay, "
@@ -174,6 +199,11 @@ def continuation(identifier, tasks):
 
 
 def validate(tasks):
+    def needs(consumer, prerequisites):
+        missing = set(prerequisites) - set(tasks[consumer].depends)
+        if missing:
+            raise ValueError(f"{consumer} lacks formal prerequisites: {', '.join(sorted(missing))}")
+
     manifest = json.loads(MANIFEST.read_bytes())
     if manifest["formal_execution_owner"] != "geolean" or manifest["system_execution_owner"] != "scicert":
         raise ValueError("Incorrect repository ownership")
@@ -194,11 +224,12 @@ def validate(tasks):
             raise ValueError(f"Missing GeoLean implementation path for {key}")
         if not artifact["scicert_checks"] and not artifact["scicert_task_inputs"]:
             raise ValueError(f"Consumer missing for {key}")
-        expected = {f"{dep}-HANDOFF" for dep in artifact["proof_prerequisites"]}
-        if expected - set(tasks[f"{key}-REPLAY-POSITIVE"].depends):
-            raise ValueError(f"Missing formal proof dependency for {key}")
-        if f"{key}-AUDIT" not in tasks[f"{key}-HANDOFF"].depends:
-            raise ValueError(f"Missing formal audit for {key}")
+        replay = f"{key}-REPLAY-POSITIVE"
+        upstream = artifact["proof_prerequisites"]
+        needs(replay, (f"{key}-READY", f"{key}-FIXTURE-POSITIVE", *(f"{dep}-AUDIT" for dep in upstream)))
+        if any(dep.endswith(("-HANDOFF", "-BIND-REQUEST")) for dep in tasks[replay].depends):
+            raise ValueError(f"{replay} requires a candidate handoff for a standalone fixture")
+        needs(f"{key}-HANDOFF", (f"{key}-AUDIT",))
         publication_ids = set(artifact.get("scicert_publication_prerequisites", ()))
         if bool(publication_ids) != bool(artifact.get("scicert_request_prerequisites")):
             raise ValueError(f"Missing request or original-input publication for {key}")
@@ -208,8 +239,10 @@ def validate(tasks):
         if publication_ids:
             binding = f"{key}-BIND-REQUEST"
             expected_requests[binding] = binding_inputs(artifact)
-            if binding not in tasks[f"{key}-HANDOFF"].depends or f"{key}-AUDIT" not in tasks[binding].depends:
-                raise ValueError(f"Missing formal request binding or audit for {key}")
+            needs(f"{key}-HANDOFF", (binding,))
+            needs(binding, (f"{key}-AUDIT", *(f"{dep}-HANDOFF" for dep in upstream)))
+        else:
+            needs(f"{key}-HANDOFF", (f"{dep}-HANDOFF" for dep in upstream))
     actual_requests = {name: task.external_depends for name, task in tasks.items() if task.external_depends}
     if actual_requests != expected_requests:
         raise ValueError("SciCert request prerequisites differ from the formal handoff manifest")
@@ -242,6 +275,10 @@ def validate_pair(tasks, scicert_root):
         for artifact in artifacts
         for publication in artifact.get("scicert_publication_prerequisites", ())
     }
+    expected_intake_inputs = {
+        "GEOLEAN-IN-" + artifact["id"].removeprefix(HANDOFF_PREFIX): binding_inputs(artifact)
+        for artifact in artifacts if artifact.get("scicert_request_prerequisites")
+    }
     dependencies = {name: (*task.depends, *task.external_depends) for name, task in tasks.items()}
     seen_intakes = set()
     seen_requests = set()
@@ -258,6 +295,9 @@ def validate_pair(tasks, scicert_root):
         if external != ((producer,) if producer else ()):
             raise ValueError(f"Incorrect GeoLean prerequisite for SciCert task {name}")
         if producer:
+            intake_inputs = {"IMPLEMENTATION-READY", *expected_intake_inputs.get(name, ())}
+            if phase != "validate" or not intake_inputs <= set(required):
+                raise ValueError(f"Incorrect SciCert intake prerequisites for {name}")
             seen_intakes.add(name)
         if name.startswith(REQUEST_PREFIX):
             if phase != "prepare" or expected_requests.get(name) != required:

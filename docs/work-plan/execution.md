@@ -12,20 +12,21 @@
    adverse proof fixtures in parallel. Preserve their original byte identities
    and expected outcomes.
 3. Resolve the `READY` continuations and retrieve each required upstream
-   GeoLean handoff. Build the applicable Lean module and replay both fixtures
+   GeoLean audit. Build the applicable Lean module and replay both fixtures
    in the approved formal environment. For a Lean source change, build the
    selected module with `lake`, then run `lake env lean` on the resolved
    fixture. Record commands, exact source and actual proof output.
 4. Inspect the named axiom reports and exact statement. Record every
    residual assumption, proof failure and scope limit. For `GL-*-BIND-REQUEST`,
-   retrieve the SciCert request and any original-input publication named by
-   `show`. Compare the original input identities and the versioned model,
-   target and premises with the audit.
+   retrieve the SciCert request, original-input publication and upstream
+   GeoLean handoffs named by `show`. Compare their input identities and the
+   versioned model, target and premises with the audit.
    If the audit used a fixture, record the exact remaining proof or replay
    command. Track the first follow-up as `GL-*-BIND-REQUEST-02` and link its
    result to the binding. Keep the candidate handoff open while a required
    original input or proof result is missing.
-5. Publish `GL-*-HANDOFF` with the audit, applicable request identity,
+5. Check the listed upstream handoffs for artifacts without a separate
+   request binding. Publish `GL-*-HANDOFF` with the audit, applicable request identity,
    compiler/environment and proof identities. The SciCert task named in the
    manifest retrieves it through `GEOLEAN-IN-*`.
 
