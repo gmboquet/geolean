@@ -132,6 +132,29 @@ use the frozen registration with a GeoLean-assembled numerical report and
 trajectory publication. They use coordinate radius `1/6`, discrete output
 `1/12`, lower bound `-47/24`, and upper bound `49/24`.
 
+## Forward execution and confidence
+
+`GeoLean.UQ.ForwardSource.replay` opens the exact `forward/v2` certificate,
+separate request, input-law artifact and pushforward artifact. Supply the
+digests measured from the original documents. Replay checks all six error
+channels, the widened enclosure and both request ceilings.
+
+`GeoLean.UQ.ForwardExecution.original_execution_coverage` applies that
+certificate to an actual joint law. The application supplies a measurable
+input map with the declared marginal law, a reference failure bound, an
+execution failure bound and a trace with one increment per channel. Lean
+adds the six radii once and bounds the union of the two failure events on
+the joint law. The decoded certificate supplies the numerical and risk budgets.
+The marginal and execution event bounds require application evidence.
+
+The [continuous fixture](../tests/lean/accept/ForwardExecution.lean) uses the
+uniform unit interval and two failure events on the same draw. All six
+channel radii are nonzero. The reported output satisfies the requested
+enclosure with probability exactly `7/10`. Multiplying the two marginal
+success probabilities gives `18/25`, which exceeds the actual coverage.
+The kernel also refuses a stale source identity, that product-based risk
+ceiling and a report omitting one channel's expansion.
+
 ## Registered forward publication
 
 The forward checker reconstructs the separate FEM request and numerical report,
