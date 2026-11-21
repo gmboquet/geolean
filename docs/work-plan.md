@@ -321,3 +321,12 @@ formal consumers and preserve original theorem statements and provenance.
   acquisition and custody evidence.
   [Original registration and tape replay](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-joint-confirmation.json)
   · [Replay procedure](proof-environment.md#retained-joint-confirmation)
+- `GL-W49-E2E01` replays the original fixed-count study database and its
+  3,844-event hash chain. The proof checks all 768 declared slots across
+  the three partitions, registration and exposure order, and uniqueness of
+  reward and observation identities. It preserves failed and aborted slots,
+  proves replay idempotence, and checks the effect of a supplied withdrawal.
+  Independent chronology, acquisition and exact shared-FEM candidate
+  binding remain open.
+  [Fixed-count lineage replay](../release/formal-handoffs/GL-W49-E2E01/local-fixed-campaign-lineage.json)
+  · [Replay procedure](proof-environment.md#retained-fixed-count-campaign-lineage)
