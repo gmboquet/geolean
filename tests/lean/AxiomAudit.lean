@@ -302,6 +302,12 @@ import GeoLean.Historical.SharedStudyIdentification
 #print axioms GeoLean.Proof.ControlledStudy.replay_sound
 #print axioms GeoLean.Proof.ControlledStudy.Rules.all
 #print axioms GeoLean.Proof.ControlledStudy.compose
+#print axioms GeoLean.General.SolverReplay.transformedPeak_is_least
+#print axioms GeoLean.General.SolverReplay.computed_eta_preserves_validity
+#print axioms GeoLean.General.SolverReplay.radius_within_request
+#print axioms GeoLean.General.SolverReplay.computed_radius_valid
+#print axioms GeoLean.General.SolverReplay.replay_sound
+#print axioms GeoLean.General.SolverReplay.replay_of_valid_witness
 #print axioms GeoLean.Dynamics.AffineForcedFlow.exists_history_solution
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.splitAcquisitionAgeControl_replayed
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.registeredDyadicCells_sound

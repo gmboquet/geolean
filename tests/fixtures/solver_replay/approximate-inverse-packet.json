@@ -1,0 +1,116 @@
+{
+  "format": "scicert-solver-certificate/0.1",
+  "operator": {
+    "kind": "csr/v1",
+    "n": 2,
+    "rows": [
+      0,
+      2,
+      4
+    ],
+    "columns": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "values": [
+      "1/1",
+      "2/1",
+      "3/1",
+      "4/1"
+    ]
+  },
+  "rhs": [
+    "1/1",
+    "1/1"
+  ],
+  "candidate": [
+    "0/1",
+    "0/1"
+  ],
+  "stability": {
+    "model": "verified-approximate-inverse/v1",
+    "operator": "original",
+    "inverse": {
+      "kind": "csr/v1",
+      "n": 2,
+      "rows": [
+        0,
+        2,
+        4
+      ],
+      "columns": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "values": [
+        "-9/5",
+        "9/10",
+        "27/20",
+        "-9/20"
+      ]
+    },
+    "contraction": "1/10"
+  },
+  "residual": {
+    "norm": "euclidean/v1",
+    "upper": "2/1"
+  },
+  "arithmetic": {
+    "model": "exact-rational/v1",
+    "outward_rounding": "not-required"
+  },
+  "preconditioner": null,
+  "error_channels": {
+    "data": {
+      "status": "unresolved",
+      "bound": null,
+      "basis": "Separate physical/model certificate required"
+    },
+    "algebraic": {
+      "status": "unresolved",
+      "bound": null,
+      "basis": "Separate physical/model certificate required"
+    },
+    "roundoff": {
+      "status": "unresolved",
+      "bound": null,
+      "basis": "Separate physical/model certificate required"
+    },
+    "quadrature": {
+      "status": "unresolved",
+      "bound": null,
+      "basis": "Separate physical/model certificate required"
+    },
+    "geometry": {
+      "status": "unresolved",
+      "bound": null,
+      "basis": "Separate physical/model certificate required"
+    },
+    "boundary": {
+      "status": "unresolved",
+      "bound": null,
+      "basis": "Separate physical/model certificate required"
+    },
+    "reconstruction": {
+      "status": "unresolved",
+      "bound": null,
+      "basis": "Separate physical/model certificate required"
+    }
+  },
+  "qoi": {
+    "offset": "2/1",
+    "weights": [
+      "4/1",
+      "-3/1"
+    ]
+  },
+  "resource_bounds": {
+    "max_dimension": 2,
+    "max_nonzeros": 8,
+    "max_arithmetic_bits": 256
+  }
+}
