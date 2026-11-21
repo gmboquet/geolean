@@ -220,6 +220,16 @@ formal consumers and preserve original theorem statements and provenance.
   exact upstream bindings remain open.
   [Replay procedure](proof-environment.md#two-world-identification-warrants)
   · [Development handoff](../release/formal-handoffs/GL-W47-A02/local-identification-warrants.json)
+- `GL-E2E-IDENTIFICATION` composes the forward and inverse proof paths on
+  the same original protocol, FEM report, request, registration and
+  ordered histories. It derives confirmation support from the original
+  checked age cells and separates an outer support set from a witnessed
+  point. The archived development replay binds the forward result to
+  the resolved inverse inputs and refuses a cross-protocol substitution.
+  A positive replay of the complete candidate inverse and identification
+  publications in the same run remains open.
+  [Replay procedure](proof-environment.md#registered-study-identification)
+  · [Development handoff](../release/formal-handoffs/GL-E2E-IDENTIFICATION/local-study-binding.json)
 - `GL-E2E-FORWARD-UQ` binds the forward publication to the source and
   execution protocols, the separate numerical request, and the registered
   FEM loads. Its proof covers the exact diffusion mean and both reservoirs

@@ -272,6 +272,40 @@ empty-world decision, reuse of a fitting source and an unsupported causal
 claim. This verifies the two-world method for `GL-W47-A02`. The controlled
 study needs its own registered forward and inverse publications.
 
+## Registered study identification
+
+`GeoLean.Historical.SharedStudyIdentification.replay` uses the existing
+forward publication, original shared-age inverse report and fitted
+identification document. The verifier measures the custody pins on the
+actual submitted files. Lean matches the execution protocol, numerical
+report, FEM request and forcing registration byte for byte and compares
+the resolved FEM packet, enclosure, registration and ordered histories.
+It replays the two upstream proofs and compares the published fitted
+decision with the age cells and witnesses from the inverse result.
+
+The separate confirmation decision retains every history with a jointly
+compatible age assignment at the shared physical output. It reports a
+point only when both histories have fitted witnesses, the selected
+history has a positive fitted probability lower bound, and the checked
+trajectory and ages satisfy the original fit and confirmation readouts.
+Otherwise the retained names give an outer support set. Empirical
+authority and confirmation-source independence remain application
+obligations.
+
+```sh
+python3 tools/replay_e2e_inverse_inputs.py --check-forward-binding --lake "$LAKE" \
+  --destination /path/to/new/study-binding
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/RegisteredSharedAge.lean
+```
+
+The development command resolves the archived inverse inputs and checks
+the forward publication on the exact same execution protocol. It refuses
+a separately valid forward publication tied to a different protocol. The
+Lean fixture exercises the conservative and witnessed decisions at a
+checked continuum output. Completing the combined replay requires the
+actual candidate inverse report, its history cells and the SciCert
+identification publication and request.
+
 ## Registered affine posterior
 
 From a GeoLean checkout with the pinned Lake dependencies, replay the

@@ -15,7 +15,7 @@ consumes the completed upstream formal artifacts under the same scoped model.
 | `GL-E2E-FOSSIL-LIKELIHOOD` | Chronology and raw observation premises. |
 | `GL-E2E-FORWARD-UQ` | Coupled dynamics and chronology. |
 | `GL-E2E-INVERSE-UQ` | Coupled dynamics, fossil likelihood and `GL-W45-A02-HANDOFF`. Candidate binding also consumes SciCert's original inverse publication and proof request. |
-| `GL-E2E-IDENTIFICATION` | Forward and inverse UQ results. |
+| `GL-E2E-IDENTIFICATION` | Forward and inverse UQ results for the same original protocol, FEM report, request and registration. Match the fitted decision publication and use the checked age cells for the separate confirmation support decision. |
 | `GL-E2E-STATISTICAL-COVERAGE` | Identification and the applicable formal law/procedure and exposure invariants. |
 
 `GL-W48-E2E01-HANDOFF` supplies the formal composition result linked to

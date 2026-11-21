@@ -31,6 +31,7 @@ import GeoLean.General.SolverCertificates
 import GeoLean.General.SolverSource
 import GeoLean.General.AuthorityEffects
 import GeoLean.Historical.IdentificationWarrant
+import GeoLean.Historical.SharedStudyIdentification
 import GeoLean.FEM.WeakSolution
 import GeoLean.FEM.Reliability
 import GeoLean.FEM.MixedSquareReplay

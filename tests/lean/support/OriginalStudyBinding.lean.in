@@ -1,0 +1,25 @@
+  let forwardSource ← read "forward-source.json"
+  let forwardReport ← read "matched-forward.json"
+  let otherExecution ← read "separate-execution.json"
+  let otherReport ← read "separate-forward.json"
+  let forwardPins : GeoLean.Dynamics.E2EForwardPublication.Custody := ⟨@FORWARD_PINS@⟩
+  let forwardOriginal : GeoLean.Dynamics.E2EForwardPublication.OriginalDocuments :=
+    ⟨forwardSource, protocol, numerical, request, registration, forwardReport⟩
+  let some actualForward := GeoLean.Dynamics.E2EForwardPublication.replayBytes {} 8192 forwardPins
+      forwardOriginal witness.bounds | throw (IO.userError "Matched original forward publication refused")
+  let jointPins : GeoLean.Historical.SharedStudyIdentification.Custody :=
+    ⟨forwardPins, pins, pins.inverse.identification⟩
+  let joined : GeoLean.Historical.SharedStudyIdentification.Originals := ⟨forwardOriginal, original, []⟩
+  if !(decide (GeoLean.Historical.SharedStudyIdentification.SameOriginals jointPins joined) &&
+      decide (GeoLean.Historical.SharedStudyIdentification.SameModel actualForward accepted)) then
+    throw (IO.userError "Matched original protocol, FEM or history roster did not agree")
+  let separate := {forwardOriginal with execution := otherExecution, publication := otherReport}
+  unless (GeoLean.Dynamics.E2EForwardPublication.replayBytes {} 8192 forwardPins separate witness.bounds).isSome do
+    throw (IO.userError "Separate development forward publication did not independently replay")
+  let substituted := {joined with forward := separate}
+  if decide (GeoLean.Historical.SharedStudyIdentification.SameOriginals jointPins substituted) then
+    throw (IO.userError "Accepted a valid forward publication with a different execution protocol")
+  unless (GeoLean.Historical.SharedStudyIdentification.replay {} 4096 16384 jointPins substituted witness).isNone do
+    throw (IO.userError "Accepted a cross-protocol combination")
+  IO.println "Matched the original forward publication and resolved inverse inputs on one protocol and FEM quantity"
+  IO.println "Refused a separately verified forward publication with a different execution protocol"
