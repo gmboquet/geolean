@@ -26,11 +26,16 @@ def test_missing_formal_dependency_is_detected_even_with_acyclic_graph(consumer,
         validate(tasks)
 
 
-def test_candidate_binding_requires_the_exact_scicert_request():
+@pytest.mark.parametrize(("suffix", "publication"), [
+    ("W39-LANG03", "W39-LANG03-PUBLISH-INPUTS"),
+    ("E2E-INVERSE-UQ", "E2E-INVERSE-UQ-PUBLISH-INPUTS"),
+    ("PILOT-FLOODING-R03", "PILOT-FLOODING-R03-WITNESS"),
+    ("L-WATER-CARBON", "L-WATER-CARBON-INPUTS"),
+])
+def test_candidate_binding_requires_exact_scicert_request_and_original_inputs(suffix, publication):
     tasks = build_register()
-    binding = "GL-E2E-INVERSE-UQ-BIND-REQUEST"
-    request = "PROOF-REQUEST-E2E-INVERSE-UQ"
-    publication = "E2E-INVERSE-UQ-PUBLISH-INPUTS"
+    binding = f"GL-{suffix}-BIND-REQUEST"
+    request = f"PROOF-REQUEST-{suffix}"
     assert tasks[binding].external_depends == (request, publication)
     tasks[binding] = replace(tasks[binding], external_depends=("PROOF-REQUEST-E2E-FORWARD-UQ", publication))
     with pytest.raises(ValueError, match="SciCert request prerequisites differ"):

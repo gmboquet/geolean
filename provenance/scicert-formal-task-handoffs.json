@@ -425,6 +425,9 @@
       "scicert_task_inputs": [],
       "scicert_request_prerequisites": [
         "W39-LANG01-SCOPE"
+      ],
+      "scicert_publication_prerequisites": [
+        "W39-LANG01-PUBLISH-INPUTS"
       ]
     },
     {
@@ -442,6 +445,9 @@
       "scicert_task_inputs": [],
       "scicert_request_prerequisites": [
         "W39-LANG02-SCOPE"
+      ],
+      "scicert_publication_prerequisites": [
+        "W39-LANG02-PUBLISH-INPUTS"
       ]
     },
     {
@@ -463,6 +469,9 @@
       ],
       "scicert_request_prerequisites": [
         "W39-LANG03-SCOPE"
+      ],
+      "scicert_publication_prerequisites": [
+        "W39-LANG03-PUBLISH-INPUTS"
       ]
     },
     {
@@ -1478,6 +1487,9 @@
       ],
       "scicert_request_prerequisites": [
         "E2E-SOLVER-FEM-MAP"
+      ],
+      "scicert_publication_prerequisites": [
+        "E2E-SOLVER-FEM-PUBLISH-INPUTS"
       ]
     },
     {
@@ -1497,6 +1509,9 @@
       ],
       "scicert_request_prerequisites": [
         "E2E-COUPLED-DYNAMICS-MAP"
+      ],
+      "scicert_publication_prerequisites": [
+        "E2E-COUPLED-DYNAMICS-PUBLISH-INPUTS"
       ]
     },
     {
@@ -1516,6 +1531,9 @@
       ],
       "scicert_request_prerequisites": [
         "E2E-CHRONOLOGY-MAP"
+      ],
+      "scicert_publication_prerequisites": [
+        "E2E-CHRONOLOGY-PUBLISH-INPUTS"
       ]
     },
     {
@@ -1535,6 +1553,9 @@
       ],
       "scicert_request_prerequisites": [
         "E2E-FOSSIL-LIKELIHOOD-MAP"
+      ],
+      "scicert_publication_prerequisites": [
+        "E2E-FOSSIL-LIKELIHOOD-PUBLISH-INPUTS"
       ]
     },
     {
@@ -1555,6 +1576,9 @@
       ],
       "scicert_request_prerequisites": [
         "E2E-FORWARD-UQ-MAP"
+      ],
+      "scicert_publication_prerequisites": [
+        "E2E-FORWARD-UQ-PUBLISH-INPUTS"
       ]
     },
     {
@@ -1598,6 +1622,9 @@
       ],
       "scicert_request_prerequisites": [
         "E2E-IDENTIFICATION-MAP"
+      ],
+      "scicert_publication_prerequisites": [
+        "E2E-IDENTIFICATION-PUBLISH-INPUTS"
       ]
     },
     {
@@ -1618,6 +1645,9 @@
       ],
       "scicert_request_prerequisites": [
         "E2E-STATISTICAL-COVERAGE-MAP"
+      ],
+      "scicert_publication_prerequisites": [
+        "E2E-STATISTICAL-COVERAGE-PUBLISH-INPUTS"
       ]
     },
     {
@@ -1639,6 +1669,9 @@
         "PILOT-ONESTRATA-R01-DESIGN",
         "PILOT-ONESTRATA-CHARTER",
         "PILOT-ONESTRATA-R01-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-ONESTRATA-R01-WITNESS"
       ]
     },
     {
@@ -1660,6 +1693,9 @@
         "PILOT-ONESTRATA-R02-DESIGN",
         "PILOT-ONESTRATA-CHARTER",
         "PILOT-ONESTRATA-R02-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-ONESTRATA-R02-WITNESS"
       ]
     },
     {
@@ -1681,6 +1717,9 @@
         "PILOT-ONESTRATA-R03-DESIGN",
         "PILOT-ONESTRATA-CHARTER",
         "PILOT-ONESTRATA-R03-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-ONESTRATA-R03-WITNESS"
       ]
     },
     {
@@ -1702,6 +1741,9 @@
         "PILOT-ONESTRATA-R04-DESIGN",
         "PILOT-ONESTRATA-CHARTER",
         "PILOT-ONESTRATA-R04-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-ONESTRATA-R04-WITNESS"
       ]
     },
     {
@@ -1723,6 +1765,9 @@
         "PILOT-FLOODING-R01-DESIGN",
         "PILOT-FLOODING-CHARTER",
         "PILOT-FLOODING-R01-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-FLOODING-R01-WITNESS"
       ]
     },
     {
@@ -1744,6 +1789,9 @@
         "PILOT-FLOODING-R02-DESIGN",
         "PILOT-FLOODING-CHARTER",
         "PILOT-FLOODING-R02-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-FLOODING-R02-WITNESS"
       ]
     },
     {
@@ -1765,6 +1813,9 @@
         "PILOT-FLOODING-R03-DESIGN",
         "PILOT-FLOODING-CHARTER",
         "PILOT-FLOODING-R03-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-FLOODING-R03-WITNESS"
       ]
     },
     {
@@ -1786,6 +1837,9 @@
         "PILOT-FLOODING-R04-DESIGN",
         "PILOT-FLOODING-CHARTER",
         "PILOT-FLOODING-R04-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-FLOODING-R04-WITNESS"
       ]
     },
     {
@@ -1807,6 +1861,9 @@
         "PILOT-CARBON-R01-DESIGN",
         "PILOT-CARBON-CHARTER",
         "PILOT-CARBON-R01-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-CARBON-R01-WITNESS"
       ]
     },
     {
@@ -1828,6 +1885,9 @@
         "PILOT-CARBON-R02-DESIGN",
         "PILOT-CARBON-CHARTER",
         "PILOT-CARBON-R02-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-CARBON-R02-WITNESS"
       ]
     },
     {
@@ -1849,6 +1909,9 @@
         "PILOT-CARBON-R03-DESIGN",
         "PILOT-CARBON-CHARTER",
         "PILOT-CARBON-R03-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-CARBON-R03-WITNESS"
       ]
     },
     {
@@ -1870,6 +1933,9 @@
         "PILOT-CARBON-R04-DESIGN",
         "PILOT-CARBON-CHARTER",
         "PILOT-CARBON-R04-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-CARBON-R04-WITNESS"
       ]
     },
     {
@@ -1891,6 +1957,9 @@
         "PILOT-OIL-R01-DESIGN",
         "PILOT-OIL-CHARTER",
         "PILOT-OIL-R01-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-OIL-R01-WITNESS"
       ]
     },
     {
@@ -1912,6 +1981,9 @@
         "PILOT-OIL-R02-DESIGN",
         "PILOT-OIL-CHARTER",
         "PILOT-OIL-R02-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-OIL-R02-WITNESS"
       ]
     },
     {
@@ -1933,6 +2005,9 @@
         "PILOT-OIL-R03-DESIGN",
         "PILOT-OIL-CHARTER",
         "PILOT-OIL-R03-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-OIL-R03-WITNESS"
       ]
     },
     {
@@ -1954,6 +2029,9 @@
         "PILOT-OIL-R04-DESIGN",
         "PILOT-OIL-CHARTER",
         "PILOT-OIL-R04-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-OIL-R04-WITNESS"
       ]
     },
     {
@@ -1975,6 +2053,9 @@
         "PILOT-MINERALS-R01-DESIGN",
         "PILOT-MINERALS-CHARTER",
         "PILOT-MINERALS-R01-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-MINERALS-R01-WITNESS"
       ]
     },
     {
@@ -1996,6 +2077,9 @@
         "PILOT-MINERALS-R02-DESIGN",
         "PILOT-MINERALS-CHARTER",
         "PILOT-MINERALS-R02-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-MINERALS-R02-WITNESS"
       ]
     },
     {
@@ -2017,6 +2101,9 @@
         "PILOT-MINERALS-R03-DESIGN",
         "PILOT-MINERALS-CHARTER",
         "PILOT-MINERALS-R03-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-MINERALS-R03-WITNESS"
       ]
     },
     {
@@ -2038,6 +2125,9 @@
         "PILOT-MINERALS-R04-DESIGN",
         "PILOT-MINERALS-CHARTER",
         "PILOT-MINERALS-R04-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-MINERALS-R04-WITNESS"
       ]
     },
     {
@@ -2059,6 +2149,9 @@
         "PILOT-WILDFIRE-R01-DESIGN",
         "PILOT-WILDFIRE-CHARTER",
         "PILOT-WILDFIRE-R01-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-WILDFIRE-R01-WITNESS"
       ]
     },
     {
@@ -2080,6 +2173,9 @@
         "PILOT-WILDFIRE-R02-DESIGN",
         "PILOT-WILDFIRE-CHARTER",
         "PILOT-WILDFIRE-R02-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-WILDFIRE-R02-WITNESS"
       ]
     },
     {
@@ -2101,6 +2197,9 @@
         "PILOT-WILDFIRE-R03-DESIGN",
         "PILOT-WILDFIRE-CHARTER",
         "PILOT-WILDFIRE-R03-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-WILDFIRE-R03-WITNESS"
       ]
     },
     {
@@ -2122,6 +2221,9 @@
         "PILOT-WILDFIRE-R04-DESIGN",
         "PILOT-WILDFIRE-CHARTER",
         "PILOT-WILDFIRE-R04-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-WILDFIRE-R04-WITNESS"
       ]
     },
     {
@@ -2143,6 +2245,9 @@
         "PILOT-HAB-R01-DESIGN",
         "PILOT-HAB-CHARTER",
         "PILOT-HAB-R01-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-HAB-R01-WITNESS"
       ]
     },
     {
@@ -2164,6 +2269,9 @@
         "PILOT-HAB-R02-DESIGN",
         "PILOT-HAB-CHARTER",
         "PILOT-HAB-R02-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-HAB-R02-WITNESS"
       ]
     },
     {
@@ -2185,6 +2293,9 @@
         "PILOT-HAB-R03-DESIGN",
         "PILOT-HAB-CHARTER",
         "PILOT-HAB-R03-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-HAB-R03-WITNESS"
       ]
     },
     {
@@ -2206,6 +2317,9 @@
         "PILOT-HAB-R04-DESIGN",
         "PILOT-HAB-CHARTER",
         "PILOT-HAB-R04-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-HAB-R04-WITNESS"
       ]
     },
     {
@@ -2227,6 +2341,9 @@
         "PILOT-RIVER_FORMATION-R01-DESIGN",
         "PILOT-RIVER_FORMATION-CHARTER",
         "PILOT-RIVER_FORMATION-R01-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-RIVER_FORMATION-R01-WITNESS"
       ]
     },
     {
@@ -2248,6 +2365,9 @@
         "PILOT-RIVER_FORMATION-R02-DESIGN",
         "PILOT-RIVER_FORMATION-CHARTER",
         "PILOT-RIVER_FORMATION-R02-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-RIVER_FORMATION-R02-WITNESS"
       ]
     },
     {
@@ -2269,6 +2389,9 @@
         "PILOT-RIVER_FORMATION-R03-DESIGN",
         "PILOT-RIVER_FORMATION-CHARTER",
         "PILOT-RIVER_FORMATION-R03-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-RIVER_FORMATION-R03-WITNESS"
       ]
     },
     {
@@ -2290,6 +2413,9 @@
         "PILOT-RIVER_FORMATION-R04-DESIGN",
         "PILOT-RIVER_FORMATION-CHARTER",
         "PILOT-RIVER_FORMATION-R04-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-RIVER_FORMATION-R04-WITNESS"
       ]
     },
     {
@@ -2311,6 +2437,9 @@
         "PILOT-RESERVOIR_FORMATION-R01-DESIGN",
         "PILOT-RESERVOIR_FORMATION-CHARTER",
         "PILOT-RESERVOIR_FORMATION-R01-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-RESERVOIR_FORMATION-R01-WITNESS"
       ]
     },
     {
@@ -2332,6 +2461,9 @@
         "PILOT-RESERVOIR_FORMATION-R02-DESIGN",
         "PILOT-RESERVOIR_FORMATION-CHARTER",
         "PILOT-RESERVOIR_FORMATION-R02-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-RESERVOIR_FORMATION-R02-WITNESS"
       ]
     },
     {
@@ -2353,6 +2485,9 @@
         "PILOT-RESERVOIR_FORMATION-R03-DESIGN",
         "PILOT-RESERVOIR_FORMATION-CHARTER",
         "PILOT-RESERVOIR_FORMATION-R03-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-RESERVOIR_FORMATION-R03-WITNESS"
       ]
     },
     {
@@ -2374,6 +2509,9 @@
         "PILOT-RESERVOIR_FORMATION-R04-DESIGN",
         "PILOT-RESERVOIR_FORMATION-CHARTER",
         "PILOT-RESERVOIR_FORMATION-R04-INPUT"
+      ],
+      "scicert_publication_prerequisites": [
+        "PILOT-RESERVOIR_FORMATION-R04-WITNESS"
       ]
     },
     {
@@ -2397,6 +2535,9 @@
         "PILOT-MINERALS-CHARTER",
         "PILOT-RIVER_FORMATION-CHARTER",
         "PILOT-RESERVOIR_FORMATION-CHARTER"
+      ],
+      "scicert_publication_prerequisites": [
+        "L-TIME-GEOLOGY-INPUTS"
       ]
     },
     {
@@ -2416,6 +2557,9 @@
         "L-WATER-CARBON-MAP",
         "PILOT-FLOODING-CHARTER",
         "PILOT-CARBON-CHARTER"
+      ],
+      "scicert_publication_prerequisites": [
+        "L-WATER-CARBON-INPUTS"
       ]
     },
     {
@@ -2437,6 +2581,9 @@
         "PILOT-MINERALS-CHARTER",
         "PILOT-FLOODING-CHARTER",
         "PILOT-CARBON-CHARTER"
+      ],
+      "scicert_publication_prerequisites": [
+        "L-EXTRACTION-WATER-INPUTS"
       ]
     },
     {
@@ -2458,6 +2605,9 @@
         "PILOT-OIL-CHARTER",
         "PILOT-MINERALS-CHARTER",
         "PILOT-FLOODING-CHARTER"
+      ],
+      "scicert_publication_prerequisites": [
+        "L-REACTION-PROPERTIES-INPUTS"
       ]
     },
     {
@@ -2480,6 +2630,9 @@
         "PILOT-RIVER_FORMATION-CHARTER",
         "PILOT-CARBON-CHARTER",
         "PILOT-HAB-CHARTER"
+      ],
+      "scicert_publication_prerequisites": [
+        "L-FIRE-LAND-WATER-CARBON-INPUTS"
       ]
     },
     {
@@ -2501,6 +2654,9 @@
         "PILOT-FLOODING-CHARTER",
         "PILOT-CARBON-CHARTER",
         "PILOT-HAB-CHARTER"
+      ],
+      "scicert_publication_prerequisites": [
+        "L-RIVER-NUTRIENT-HAB-INPUTS"
       ]
     },
     {
@@ -2523,6 +2679,9 @@
         "PILOT-CARBON-CHARTER",
         "PILOT-RESERVOIR_FORMATION-CHARTER",
         "PILOT-OIL-CHARTER"
+      ],
+      "scicert_publication_prerequisites": [
+        "L-SOURCE-TO-RESERVOIR-INPUTS"
       ]
     },
     {

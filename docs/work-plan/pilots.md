@@ -19,11 +19,14 @@ the SciCert consumer and domain owner.
 2. Implement the selected Lean obligation and prepare positive and adverse
    proof fixtures. Use the regime details below to keep the proposition,
    support, error terms and residual premises exact.
-3. Audit the exact statement, source/environment and scope. Publish the
-   formal handoff to the corresponding SciCert regime consumer. SciCert
+3. Audit the exact statement, source/environment and scope. Use the matching
+   SciCert `PROOF-REQUEST-PILOT-*-Rnn` and `PILOT-*-Rnn-WITNESS` records to
+   replay the original candidate input and witness. Publish the formal
+   handoff to the corresponding SciCert regime consumer. SciCert
    owns the actual field input, producer runs, scientific comparison,
    measurement and installed verdict.
-4. For links, receive both exact endpoint contracts as inputs. Prove the
+4. For links, receive the exact endpoint inputs and root identities from
+   SciCert's `L-*-INPUTS` publication. Prove the
    applicable transfer, conservation, error and dependence conditions.
    Publish the result to the receiving SciCert link-binding task.
 
