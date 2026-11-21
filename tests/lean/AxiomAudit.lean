@@ -6,6 +6,7 @@ import GeoLean.General.SourceCorrespondence
 import GeoLean.Wire.CanonicalCompleteness
 import GeoLean.Statistics.E2ETrajectoryReadout
 import GeoLean.Statistics.E2ERegisteredPosterior
+import GeoLean.Statistics.RegisteredJointConfirmation
 import GeoLean.Dynamics.RegisteredFEMPublication
 import GeoLean.Dynamics.E2EForwardPublication
 import GeoLean.Dynamics.AffineForcedFlow
@@ -269,6 +270,16 @@ import GeoLean.Historical.SharedStudyIdentification
 #print axioms GeoLean.Statistics.E2ETrajectoryReadout.registered_mode_readout_sound
 #print axioms GeoLean.Statistics.E2ETrajectoryReadout.published_mode_readout_sound
 #print axioms GeoLean.Statistics.E2ERegisteredPosterior.original_fitted_posterior
+#print axioms GeoLean.CoupledJoint.tapeExpect_eq
+#print axioms GeoLean.Statistics.RegisteredJointConfirmation.registration_sound
+#print axioms GeoLean.Statistics.RegisteredJointConfirmation.Registration.Valid.disjoint
+#print axioms GeoLean.Statistics.RegisteredJointConfirmation.fitting_sound
+#print axioms GeoLean.Statistics.RegisteredJointConfirmation.coverage
+#print axioms GeoLean.Statistics.RegisteredJointConfirmation.nominal_count_minimum
+#print axioms GeoLean.Statistics.RegisteredJointConfirmation.history_byte_in_tape
+#print axioms GeoLean.Statistics.RegisteredJointConfirmation.interval_matches_event
+#print axioms GeoLean.Statistics.RegisteredJointConfirmation.reference_containment_sound
+#print axioms GeoLean.Statistics.RegisteredJointConfirmation.report_sound
 #print axioms GeoLean.Dynamics.AffineForcedFlow.exists_history_solution
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.splitAcquisitionAgeControl_replayed
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.registeredDyadicCells_sound

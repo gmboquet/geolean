@@ -35,6 +35,30 @@ theorem byte_expect (f : ℕ → ℕ → ℚ) (n g p : ℕ) :
   push_cast
   ring
 
+/-- The first sixteen bytes enumerate `256^16` prefixes. Every prefix has
+the same average over the independent last byte. -/
+private noncomputable def rowAverage (f : ℕ → ℚ) : ℚ :=
+  ((List.range (256 ^ 16)).map (fun _ => ((List.range 256).map f).sum)).sum /
+    ((256 : ℚ) ^ 16 * 256)
+
+private theorem rowAverage_eq (f : ℕ → ℚ) :
+    rowAverage f = ((List.range 256).map f).sum / 256 := by
+  unfold rowAverage
+  norm_num
+  ring
+
+/-- Finite product expectation on complete seventeen-byte rows. The two
+parameter words are marginalized only for functions of the history counts. -/
+noncomputable def tapeExpect (f : ℕ → ℕ → ℚ) : ℕ → ℕ → ℕ → ℚ
+  | 0, g, p => f g p
+  | n+1, g, p => rowAverage (fun i => if i % 128 < 99
+      then tapeExpect f n (g+1) p else tapeExpect f n g (p+1))
+
+theorem tapeExpect_eq (f : ℕ → ℕ → ℚ) (n g p : ℕ) : tapeExpect f n g p = expect f n g p := by
+  induction n generalizing g p with
+  | zero => rfl
+  | succ n ih => simp only [tapeExpect, rowAverage_eq, ih, ← byte_expect]
+
 private theorem monoTerminal (f h : ℕ → ℕ → ℚ) (n g p : ℕ)
     (bound : ∀ x y, x+y = g+p+n → f x y ≤ h x y) :
     expect f n g p ≤ expect h n g p := by
@@ -171,6 +195,7 @@ end GeoLean.CoupledJoint
 
 #print axioms GeoLean.CoupledJoint.byte_counts
 #print axioms GeoLean.CoupledJoint.byte_expect
+#print axioms GeoLean.CoupledJoint.tapeExpect_eq
 #print axioms GeoLean.CoupledJoint.shared_failure
 #print axioms GeoLean.CoupledJoint.simultaneous
 #print axioms GeoLean.CoupledJoint.fromBounds

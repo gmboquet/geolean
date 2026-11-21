@@ -298,6 +298,34 @@ python3 tools/replay_e2e_inverse_inputs.py --check-forward-binding --lake "$LAKE
 "$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/RegisteredSharedAge.lean
 ```
 
+## Retained joint confirmation
+
+From the GeoLean root, replay the retained registration, prior and partition
+checks, and the 20 campaign reports with the pinned Lake environment.
+
+```sh
+PYTHONPATH=. python3 tools/replay_e2e_joint_confirmation.py --lake "$LAKE"
+```
+
+The runner measures the archived inputs, verifies their recorded ordering,
+and decodes the original 87,040-byte tape. It recomputes each campaign's
+tape and row-output digests from the frozen branch outputs, the finite
+count-tail bounds, and the outward-rounded binomial diagnostic interval.
+Lean decodes the original registration and verifies the fit and calibration
+roles, posterior arithmetic and rounding threshold. It reads the tape and
+recomputes the sample means, clipped intervals, reference containment,
+and success across all 20 campaigns. The controls reject a changed sample
+count, stopping rule and reported interval.
+
+The kernel fixture proves simultaneous coverage of at least `19/20` for
+one campaign under the uniform product law and the registered scientific
+enclosures. The nominal risk threshold first holds at 254 rows and the
+frozen experiment has 256 rows per campaign. The retained report records
+20 successes and the diagnostic interval `[1785775523/2147483648, 1]`.
+Independent tape custody, the acquisition law and the source-bound
+enclosures of the shared-FEM candidate remain separate obligations.
+[Retained replay record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-joint-confirmation.json)
+
 The development command resolves the archived inverse inputs and checks
 the forward publication on the exact same execution protocol. It refuses
 a separately valid forward publication tied to a different protocol. The

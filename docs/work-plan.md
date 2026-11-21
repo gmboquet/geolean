@@ -312,3 +312,12 @@ formal consumers and preserve original theorem statements and provenance.
   · [Original input resolver](../lean/GeoLean/Dynamics/SharedAgeInverseInputs.lean)
   · [Archived input-resolution run](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-shared-age-input-resolution.json)
   · [Candidate ingress controls](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-candidate-ingress-controls.json)
+- `GL-E2E-STATISTICAL-COVERAGE` has a kernel proof bound to the original
+  17-byte-row registration. It proves the fixed nominal row threshold and
+  at least `19/20` joint coverage of the four targets under the registered
+  enclosures and uniform product law. The retained tape replay checks all
+  20 campaign intervals and their successful containment. The candidate
+  binding still requires the shared-FEM study publication and independent
+  acquisition and custody evidence.
+  [Original registration and tape replay](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-joint-confirmation.json)
+  · [Replay procedure](proof-environment.md#retained-joint-confirmation)
