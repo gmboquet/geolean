@@ -202,6 +202,15 @@ formal consumers and preserve original theorem statements and provenance.
   remains open.
   [Replay procedure](proof-environment.md#continuous-posterior-and-global-dual)
   · [Development handoff](../release/formal-handoffs/GL-W45-A02/local-continuous-uq.json)
+- `GL-W45-A03` selects the exact UQ theorem profile from the original
+  request and carries the checked law and evidence premises through the
+  receipt. Owned replays distinguish conditional posterior transport,
+  affine enclosure and global moment bounds. They record refusals for a
+  sample-only submission, a local optimum, an unresolved surrogate and
+  changed profile or premise claims. Installed candidate consumption
+  remains open.
+  [Replay procedure](proof-environment.md#guarded-uq-requests)
+  · [Development handoff](../release/formal-handoffs/GL-W45-A03/local-uq-guards.json)
 - `GL-E2E-FORWARD-UQ` binds the forward publication to the source and
   execution protocols, the separate numerical request, and the registered
   FEM loads. Its proof covers the exact diffusion mean and both reservoirs

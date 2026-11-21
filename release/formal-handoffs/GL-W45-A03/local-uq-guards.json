@@ -1,0 +1,643 @@
+{
+  "candidate_remaining_premises": [
+    "Bind the actual installed request and original model, surrogate, posterior or dual evidence to the corresponding GeoLean theorem profile.",
+    "Establish coverage or scientific adequacy using the separately required application and execution evidence.",
+    "Use the selected candidate and independently approved release environment for installed consumption."
+  ],
+  "cases": {
+    "changed-model-premises": {
+      "compiler_execution_sha256": "sha256:09e769a90fcdf7e26beaad15d7a05395bcf20a819f7a56a3658364e7d4206fdb",
+      "format": "geolean-guarded-uq-original-replay/1",
+      "input_audits": {
+        "GuardedUQInput.refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_sha256": {
+        "evidence": "sha256:3fab3ae475d0bf1d7803a58734d4c99cde71e1d85aa3f3966532058208e79d35",
+        "law": "sha256:9d8048f70b2083873bffbb445bd1ddf6473c4942adff17c371e12425a855c53f",
+        "request": "sha256:dce78aa0d2b31fe3c8c4fc1f234f39d8d0fe0502dd4becf87314054beb91ec58",
+        "source": "sha256:2355d5407ecabcf74f8a225e0c1246e58ce56ed67fa046ad48f431f89219b4a7"
+      },
+      "outcome": "refused",
+      "owned_library": {
+        "binding_sha256": "sha256:59bccb7b943eb24b01a0709f41dcc3165f39585d56b247aa019480ebfd5431da",
+        "build_origin": "fresh-local-build",
+        "compiled_imports_in_tcb": true,
+        "compiler_execution_sha256s": [],
+        "format": "geolean-owned-library/0.1",
+        "fresh_compilations": 0,
+        "host_pin": null,
+        "input_proof_reused": false,
+        "manifest_sha256": "sha256:261d5b80718c060f5e34bd06283d11fc930177ba00bb154cae2121dc5cfa56e1",
+        "modules": 13,
+        "origin": "local-cohort-reuse",
+        "requested_binding_sha256": "sha256:59bccb7b943eb24b01a0709f41dcc3165f39585d56b247aa019480ebfd5431da",
+        "requested_modules": 13
+      },
+      "proof_object_sha256": "sha256:f85855d52b8967c29140962689e8cf6465aa294e58c34f89e9600af9c63d6ee1",
+      "proof_source_sha256": "sha256:011506d72321e05d42e3bf66d436eea18103cf6cf53979612735e3feafb965e4",
+      "requested_profile": "forward/v2",
+      "theorem": "GuardedUQInput.refused"
+    },
+    "conditional-posterior": {
+      "compiler_execution_sha256": "sha256:c698f896dc4b3fdfc9a697e3e41ebbd34b3aa011529c059288f3f2866bd76a0a",
+      "format": "geolean-guarded-uq-original-replay/1",
+      "input_audits": {
+        "GuardedUQInput.certified": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GuardedUQInput.selected_scope": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_sha256": {
+        "evidence": "sha256:b6aa3a0c4bf7e801b874003fcf336b63a5ce40aa9bbe52ca8d74542e2a722d90",
+        "law": "sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c",
+        "request": "sha256:8cdc7a46511a36b76fa5361c06c318c6bcc67e6757a65c315aaae86061431a72",
+        "source": "sha256:8fb5458f158edff8ccedc2931fda384a9b9f3a95e48e1e5bbb943ef5663f17b9"
+      },
+      "outcome": "conditional-formal-result",
+      "owned_library": {
+        "binding_sha256": "sha256:59bccb7b943eb24b01a0709f41dcc3165f39585d56b247aa019480ebfd5431da",
+        "build_origin": "fresh-local-build",
+        "compiled_imports_in_tcb": true,
+        "compiler_execution_sha256s": [],
+        "format": "geolean-owned-library/0.1",
+        "fresh_compilations": 0,
+        "host_pin": null,
+        "input_proof_reused": false,
+        "manifest_sha256": "sha256:261d5b80718c060f5e34bd06283d11fc930177ba00bb154cae2121dc5cfa56e1",
+        "modules": 13,
+        "origin": "local-cohort-reuse",
+        "requested_binding_sha256": "sha256:59bccb7b943eb24b01a0709f41dcc3165f39585d56b247aa019480ebfd5431da",
+        "requested_modules": 13
+      },
+      "proof_object_sha256": "sha256:a23ffa032689fd9b9adeb6f85c9f81e181879573298687cecfa4eb757f7816dc",
+      "proof_source_sha256": "sha256:ca0f36231f7884067876057c362baccc728042272b421bea42957973353786ed",
+      "requested_profile": "continuous-posterior/v2",
+      "scope": {
+        "evidence": {
+          "assumptions": [
+            "uniform-affine-integral-reference"
+          ],
+          "origin": "synthetic-fixture"
+        },
+        "law": {
+          "assumptions": [
+            "uniform-unit-prior"
+          ],
+          "family": "continuous-nonfinite/v1",
+          "model_premises": [
+            "uniform-unit-prior"
+          ],
+          "origin": "synthetic-fixture"
+        },
+        "surrogate_basis": "fixture-exact-error"
+      },
+      "theorem": "GuardedUQInput.certified"
+    },
+    "coverage-overclaim": {
+      "compiler_execution_sha256": "sha256:c0424008d2989012f5dc6df3e309fb9f2f7bff3cfea3e4cd890e3e6c1966cdce",
+      "format": "geolean-guarded-uq-original-replay/1",
+      "input_audits": {
+        "GuardedUQInput.refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_sha256": {
+        "evidence": "sha256:3fab3ae475d0bf1d7803a58734d4c99cde71e1d85aa3f3966532058208e79d35",
+        "law": "sha256:9d8048f70b2083873bffbb445bd1ddf6473c4942adff17c371e12425a855c53f",
+        "request": "sha256:39510cfcfa995abafd74948cb3700806f9c66046e6644fdb5534de373647af98",
+        "source": "sha256:ffcbf3f8f09726a609df0061a7eee26b77bf63e0516416f30874c90427ad13d5"
+      },
+      "outcome": "refused",
+      "owned_library": {
+        "binding_sha256": "sha256:59bccb7b943eb24b01a0709f41dcc3165f39585d56b247aa019480ebfd5431da",
+        "build_origin": "fresh-local-build",
+        "compiled_imports_in_tcb": true,
+        "compiler_execution_sha256s": [],
+        "format": "geolean-owned-library/0.1",
+        "fresh_compilations": 0,
+        "host_pin": null,
+        "input_proof_reused": false,
+        "manifest_sha256": "sha256:261d5b80718c060f5e34bd06283d11fc930177ba00bb154cae2121dc5cfa56e1",
+        "modules": 13,
+        "origin": "local-cohort-reuse",
+        "requested_binding_sha256": "sha256:59bccb7b943eb24b01a0709f41dcc3165f39585d56b247aa019480ebfd5431da",
+        "requested_modules": 13
+      },
+      "proof_object_sha256": "sha256:b9b53eb3cf90c798e52664856fb8c8afecd4a7402b5598c574f47b863bbad2ce",
+      "proof_source_sha256": "sha256:671ec9d56c9dada4a50f0d61d5be740558102ccfe72641bee9f90dbe4a09b35d",
+      "requested_profile": "forward/v2",
+      "theorem": "GuardedUQInput.refused"
+    },
+    "forward-enclosure": {
+      "compiler_execution_sha256": "sha256:0de32d7ba3d4e34f15c66cc9bb1b96f368e885a39e96832a816c4400980f30ff",
+      "format": "geolean-guarded-uq-original-replay/1",
+      "input_audits": {
+        "GuardedUQInput.certified": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GuardedUQInput.selected_scope": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_sha256": {
+        "evidence": "sha256:3fab3ae475d0bf1d7803a58734d4c99cde71e1d85aa3f3966532058208e79d35",
+        "law": "sha256:9d8048f70b2083873bffbb445bd1ddf6473c4942adff17c371e12425a855c53f",
+        "request": "sha256:9e6b1ed7ac6449019cfe75df9962cd7f335340de9e91fb00c768869e54ea08e7",
+        "source": "sha256:bde123a2bf5edfd33d8c9c90540c2a18dad7c36463612f6cfda98b130d5f7bb4"
+      },
+      "outcome": "conditional-formal-result",
+      "owned_library": {
+        "binding_sha256": "sha256:59bccb7b943eb24b01a0709f41dcc3165f39585d56b247aa019480ebfd5431da",
+        "build_origin": "fresh-local-build",
+        "compiled_imports_in_tcb": true,
+        "compiler_execution_sha256s": [
+          "sha256:d05770b303469b76a5fb40625a690639c73b3ada64bf2122fe30e2da8b8c1474",
+          "sha256:e25c31682dafc2ca97cbccab08c44a33241118316d7985c7c674cae7fc006ddd",
+          "sha256:e63feb388c9b0756285a8026966e56c31d130bd6f5fa410d7362a4ddbe472f14",
+          "sha256:dc8bb5a2a14164f80edb6dc3f45f6a54dbadecdf2a8d668d4586b07238e1c21c",
+          "sha256:123601bc8d063934cd9919df2f9a90e4f8572cc477f5de03d0b98671ae17bc41",
+          "sha256:d722a4cb7e7e66b4c37dff3e83f9be4485d1f45aa57eaf9635c0c271f6dc1fb5",
+          "sha256:782801e565e79fcca4e51b4962d57e70b2016bf442ef9a4877bc03f8f84146f3",
+          "sha256:a3b4650ce1b934550a66d00aebb0a762784ba5fe4111538b1f91b81a2b96646f",
+          "sha256:94677820af40454cc1f5c2675c24b8d7ce2ac25cce0c5778bd95f84383892269",
+          "sha256:890b016dbf178e1d3c8f4a463370d598925effd251d996d57ab46cae28489a3c",
+          "sha256:b48486e72dff8fbfa144d9b088e9016b0bfa331679c6d2936724d9f86eb94529",
+          "sha256:ace1b7093937c3ac52d778237f647824777403f3c644243a256ca2050a0083db",
+          "sha256:03bb8a0ea83715dfd4e7d46bf8b9bfeef6d1492efb3263e9634e04458c54d013"
+        ],
+        "format": "geolean-owned-library/0.1",
+        "fresh_compilations": 13,
+        "host_pin": null,
+        "input_proof_reused": false,
+        "manifest_sha256": "sha256:261d5b80718c060f5e34bd06283d11fc930177ba00bb154cae2121dc5cfa56e1",
+        "modules": 13,
+        "origin": "fresh-local-build",
+        "requested_binding_sha256": "sha256:59bccb7b943eb24b01a0709f41dcc3165f39585d56b247aa019480ebfd5431da",
+        "requested_modules": 13
+      },
+      "proof_object_sha256": "sha256:02412371e33f80a495628b1c2ccd2de0898123b34dae29e0db67fe56481ff47b",
+      "proof_source_sha256": "sha256:d15abab00de4802ba998252706d67bdd77a37e68db89dc9787df3bb813dd0a75",
+      "requested_profile": "forward/v2",
+      "scope": {
+        "evidence": {
+          "assumptions": [
+            "same-joint-law"
+          ],
+          "origin": "synthetic-fixture"
+        },
+        "law": {
+          "assumptions": [
+            "same-joint-law"
+          ],
+          "family": "continuous-nonfinite/v1",
+          "model_premises": [
+            "uniform-unit-interval"
+          ],
+          "origin": "synthetic-fixture"
+        },
+        "surrogate_basis": "checked-stage-surrogate"
+      },
+      "theorem": "GuardedUQInput.certified"
+    },
+    "global-dual": {
+      "compiler_execution_sha256": "sha256:7c44b4b7cead1ce57e0da2164ef6819a3e2eb4340dc8e4c0964844a652163cc8",
+      "format": "geolean-guarded-uq-original-replay/1",
+      "input_audits": {
+        "GuardedUQInput.certified": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GuardedUQInput.selected_scope": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_sha256": {
+        "evidence": "sha256:b5339e73be60e7c29bb2bf1bf8b842790e72b19bfed95ec00b9d604b525f8c6b",
+        "law": "sha256:83bee42f404191727693c4aed6678050d5808bfd0163c7d954622d33c1bc533f",
+        "request": "sha256:4e02721b75cee9edb37cfba5b0f5627c06631d4de8a60f8e9bbe4191b84575e8",
+        "source": "sha256:2a54b394c53de53621e319f114bb497c3f9ae6c7d19e13569884d9ecaec73326"
+      },
+      "outcome": "conditional-formal-result",
+      "owned_library": {
+        "binding_sha256": "sha256:59bccb7b943eb24b01a0709f41dcc3165f39585d56b247aa019480ebfd5431da",
+        "build_origin": "fresh-local-build",
+        "compiled_imports_in_tcb": true,
+        "compiler_execution_sha256s": [],
+        "format": "geolean-owned-library/0.1",
+        "fresh_compilations": 0,
+        "host_pin": null,
+        "input_proof_reused": false,
+        "manifest_sha256": "sha256:261d5b80718c060f5e34bd06283d11fc930177ba00bb154cae2121dc5cfa56e1",
+        "modules": 13,
+        "origin": "local-cohort-reuse",
+        "requested_binding_sha256": "sha256:59bccb7b943eb24b01a0709f41dcc3165f39585d56b247aa019480ebfd5431da",
+        "requested_modules": 13
+      },
+      "proof_object_sha256": "sha256:794e181b0b8bdd29167727daf73280d655b0cf585e03f6f601a4c8c0d802ec7a",
+      "proof_source_sha256": "sha256:9e01bf74e92992f92b1463f451ea40505142dcae1a4d1f29b1715614ea99fecd",
+      "requested_profile": "robust-global-dual/v2",
+      "scope": {
+        "evidence": {
+          "assumptions": [
+            "global-quadratic-residual-reference"
+          ],
+          "origin": "synthetic-fixture"
+        },
+        "law": {
+          "assumptions": [
+            "unit-support"
+          ],
+          "family": "general-nonfinite/v1",
+          "model_premises": [
+            "unit-support",
+            "first-moment-one-half"
+          ],
+          "origin": "synthetic-fixture"
+        },
+        "surrogate_basis": "fixture-exact-error"
+      },
+      "theorem": "GuardedUQInput.certified"
+    },
+    "local-optimum": {
+      "compiler_execution_sha256": "sha256:a50bd37fabdbb8825c2362ce180949b6fe788f5b790baa627aac5cb68b14d288",
+      "format": "geolean-guarded-uq-original-replay/1",
+      "input_audits": {
+        "GuardedUQInput.refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_sha256": {
+        "evidence": "sha256:b5339e73be60e7c29bb2bf1bf8b842790e72b19bfed95ec00b9d604b525f8c6b",
+        "law": "sha256:83bee42f404191727693c4aed6678050d5808bfd0163c7d954622d33c1bc533f",
+        "request": "sha256:c2f4a80231e354f139118ca9cec8f86dca3ae2d78f58d168f0c757d5b4cd797e",
+        "source": "sha256:ca0bb9f33f04894b087cacd607e5bd42b82bb15a2cdac18ddd07bfc1c22a7941"
+      },
+      "outcome": "refused",
+      "owned_library": {
+        "binding_sha256": "sha256:59bccb7b943eb24b01a0709f41dcc3165f39585d56b247aa019480ebfd5431da",
+        "build_origin": "fresh-local-build",
+        "compiled_imports_in_tcb": true,
+        "compiler_execution_sha256s": [],
+        "format": "geolean-owned-library/0.1",
+        "fresh_compilations": 0,
+        "host_pin": null,
+        "input_proof_reused": false,
+        "manifest_sha256": "sha256:261d5b80718c060f5e34bd06283d11fc930177ba00bb154cae2121dc5cfa56e1",
+        "modules": 13,
+        "origin": "local-cohort-reuse",
+        "requested_binding_sha256": "sha256:59bccb7b943eb24b01a0709f41dcc3165f39585d56b247aa019480ebfd5431da",
+        "requested_modules": 13
+      },
+      "proof_object_sha256": "sha256:661000888417e42b23dc7f9526bf88928b015922028447465293432aef7a3da6",
+      "proof_source_sha256": "sha256:6efe5156662ff5a4fd996a1f4f1505c4bf434894799f01fd3833c353c20482d1",
+      "requested_profile": "robust-global-dual/v2",
+      "theorem": "GuardedUQInput.refused"
+    },
+    "optimistic-diagnostics": {
+      "compiler_execution_sha256": "sha256:27295fdf1d7373fc75ab70ad409c1829a673eeffbf659d8acfd8bf670b4c06f3",
+      "format": "geolean-guarded-uq-original-replay/1",
+      "input_audits": {
+        "GuardedUQInput.certified": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GuardedUQInput.selected_scope": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_sha256": {
+        "evidence": "sha256:b6aa3a0c4bf7e801b874003fcf336b63a5ce40aa9bbe52ca8d74542e2a722d90",
+        "law": "sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c",
+        "request": "sha256:20acf90a47636c7b8ec3352d6eb6280b4faed73abfe6b3c972062afb6c545408",
+        "source": "sha256:7eba6b16a1a75c265cc44a47bcbd21b8f1356c2fdf3a9423b318fa9fb09a9b75"
+      },
+      "outcome": "conditional-formal-result",
+      "owned_library": {
+        "binding_sha256": "sha256:59bccb7b943eb24b01a0709f41dcc3165f39585d56b247aa019480ebfd5431da",
+        "build_origin": "fresh-local-build",
+        "compiled_imports_in_tcb": true,
+        "compiler_execution_sha256s": [],
+        "format": "geolean-owned-library/0.1",
+        "fresh_compilations": 0,
+        "host_pin": null,
+        "input_proof_reused": false,
+        "manifest_sha256": "sha256:261d5b80718c060f5e34bd06283d11fc930177ba00bb154cae2121dc5cfa56e1",
+        "modules": 13,
+        "origin": "local-cohort-reuse",
+        "requested_binding_sha256": "sha256:59bccb7b943eb24b01a0709f41dcc3165f39585d56b247aa019480ebfd5431da",
+        "requested_modules": 13
+      },
+      "proof_object_sha256": "sha256:f1657e8f09a976c2c83f064fb29fe4807123939b000fd1117144f1a7d64e715e",
+      "proof_source_sha256": "sha256:84865d90082ff6d20e7b8473b725f6b183ab08dec135c0414f57b04722eeb3c3",
+      "requested_profile": "continuous-posterior/v2",
+      "scope": {
+        "evidence": {
+          "assumptions": [
+            "uniform-affine-integral-reference"
+          ],
+          "origin": "synthetic-fixture"
+        },
+        "law": {
+          "assumptions": [
+            "uniform-unit-prior"
+          ],
+          "family": "continuous-nonfinite/v1",
+          "model_premises": [
+            "uniform-unit-prior"
+          ],
+          "origin": "synthetic-fixture"
+        },
+        "surrogate_basis": "fixture-exact-error"
+      },
+      "theorem": "GuardedUQInput.certified"
+    },
+    "sample-only": {
+      "compiler_execution_sha256": "sha256:a380e69d7b3003dda20e6ff6bae657c73d0ab3359a9b22cbc768bd70092eb063",
+      "format": "geolean-guarded-uq-original-replay/1",
+      "input_audits": {
+        "GuardedUQInput.refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_sha256": {
+        "evidence": "sha256:2e41c84a611ec3faecd81738daded7575cf5199eb90621d4dcdd2c410f288bb8",
+        "law": "sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c",
+        "request": "sha256:6db73cc695335ed8e750e452a77f5affaf3574e0080c666312d2c9d85194ae62",
+        "source": "sha256:19b74a7c8609f0672473f33448e4ab0654c52c6eb16f41a2c2af76b2ca5a5b07"
+      },
+      "outcome": "refused",
+      "owned_library": {
+        "binding_sha256": "sha256:59bccb7b943eb24b01a0709f41dcc3165f39585d56b247aa019480ebfd5431da",
+        "build_origin": "fresh-local-build",
+        "compiled_imports_in_tcb": true,
+        "compiler_execution_sha256s": [],
+        "format": "geolean-owned-library/0.1",
+        "fresh_compilations": 0,
+        "host_pin": null,
+        "input_proof_reused": false,
+        "manifest_sha256": "sha256:261d5b80718c060f5e34bd06283d11fc930177ba00bb154cae2121dc5cfa56e1",
+        "modules": 13,
+        "origin": "local-cohort-reuse",
+        "requested_binding_sha256": "sha256:59bccb7b943eb24b01a0709f41dcc3165f39585d56b247aa019480ebfd5431da",
+        "requested_modules": 13
+      },
+      "proof_object_sha256": "sha256:b92304b0cb3f85acadd07093c795c2526d0a3c1e44dfe2dc4b44255434064ec5",
+      "proof_source_sha256": "sha256:f98842f4d099a1bbaa5a55316658befcec73487450419be51ea0c37dcd4f8d92",
+      "requested_profile": "continuous-posterior/v2",
+      "theorem": "GuardedUQInput.refused"
+    },
+    "unresolved-fit": {
+      "compiler_execution_sha256": "sha256:95c80beb2fff936c83e3e4fc0d040bc3fd3a11a798b5af67e004375bf1aea18e",
+      "format": "geolean-guarded-uq-original-replay/1",
+      "input_audits": {
+        "GuardedUQInput.refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_sha256": {
+        "evidence": "sha256:b5339e73be60e7c29bb2bf1bf8b842790e72b19bfed95ec00b9d604b525f8c6b",
+        "law": "sha256:83bee42f404191727693c4aed6678050d5808bfd0163c7d954622d33c1bc533f",
+        "request": "sha256:2a43d035bfb611c9543ede70565750f6a91cb0632aa16a92cd322e4d33724c45",
+        "source": "sha256:de016c5fd353b8bd1ee931bd0c30d2fd3fe3c2091736d6d061b17d73a9aac20b"
+      },
+      "outcome": "refused",
+      "owned_library": {
+        "binding_sha256": "sha256:59bccb7b943eb24b01a0709f41dcc3165f39585d56b247aa019480ebfd5431da",
+        "build_origin": "fresh-local-build",
+        "compiled_imports_in_tcb": true,
+        "compiler_execution_sha256s": [],
+        "format": "geolean-owned-library/0.1",
+        "fresh_compilations": 0,
+        "host_pin": null,
+        "input_proof_reused": false,
+        "manifest_sha256": "sha256:261d5b80718c060f5e34bd06283d11fc930177ba00bb154cae2121dc5cfa56e1",
+        "modules": 13,
+        "origin": "local-cohort-reuse",
+        "requested_binding_sha256": "sha256:59bccb7b943eb24b01a0709f41dcc3165f39585d56b247aa019480ebfd5431da",
+        "requested_modules": 13
+      },
+      "proof_object_sha256": "sha256:00f12ba65b4b8872c165a3c9fb02ee10fbf07c4dd95c528a47c065ef8f8b602d",
+      "proof_source_sha256": "sha256:e21a1e1bf2330984e930a7d65d4da93fac29ff8806bbe9896ea28dc62401a218",
+      "requested_profile": "robust-global-dual/v2",
+      "theorem": "GuardedUQInput.refused"
+    },
+    "wrong-request-profile": {
+      "compiler_execution_sha256": "sha256:f361bb41ecafbf8a80a97321a5b0fe59a61461095ae17c3a191bf8497ee28ef3",
+      "format": "geolean-guarded-uq-original-replay/1",
+      "input_audits": {
+        "GuardedUQInput.refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_sha256": {
+        "evidence": "sha256:b6aa3a0c4bf7e801b874003fcf336b63a5ce40aa9bbe52ca8d74542e2a722d90",
+        "law": "sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c",
+        "request": "sha256:8cdc7a46511a36b76fa5361c06c318c6bcc67e6757a65c315aaae86061431a72",
+        "source": "sha256:8fb5458f158edff8ccedc2931fda384a9b9f3a95e48e1e5bbb943ef5663f17b9"
+      },
+      "outcome": "refused",
+      "owned_library": {
+        "binding_sha256": "sha256:59bccb7b943eb24b01a0709f41dcc3165f39585d56b247aa019480ebfd5431da",
+        "build_origin": "fresh-local-build",
+        "compiled_imports_in_tcb": true,
+        "compiler_execution_sha256s": [],
+        "format": "geolean-owned-library/0.1",
+        "fresh_compilations": 0,
+        "host_pin": null,
+        "input_proof_reused": false,
+        "manifest_sha256": "sha256:261d5b80718c060f5e34bd06283d11fc930177ba00bb154cae2121dc5cfa56e1",
+        "modules": 13,
+        "origin": "local-cohort-reuse",
+        "requested_binding_sha256": "sha256:59bccb7b943eb24b01a0709f41dcc3165f39585d56b247aa019480ebfd5431da",
+        "requested_modules": 13
+      },
+      "proof_object_sha256": "sha256:884bd2c70a8681776f3b16e4e387a0b460ab76b78acb8592446c568dc5f2fa72",
+      "proof_source_sha256": "sha256:d82c047b4a0c55656590b8b3b1dbd53175846d32c15f330a763970863636c7dd",
+      "requested_profile": "forward/v2",
+      "theorem": "GuardedUQInput.refused"
+    }
+  },
+  "checker_build": "sha256:6cdb05e8d92b6251a2d68061184446eda13a8f853a1906c30b63dcf854b9e305",
+  "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+  "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "environment_scope": "The recorded historical Darwin arm64 dependency bundle supplies this development replay.",
+  "environment_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+  "format": "geolean-local-uq-guard-controls/1",
+  "helper_sources": {
+    "geolean/core/lean_audit.py": "sha256:d4278761d64feda00eb12ef8767d9941a8e618ce62ccad8d04a63fe8d8bfcf13",
+    "geolean/core/lean_bridge.py": "sha256:8118552b45368bd2861d91d7389133fccd69455c41b14ed0d19703e9dfac004e",
+    "geolean/core/owned_kernel.py": "sha256:bdbf3fcc43c24afb2fb8b93615855f0407d365626d74a8667ffedfdd7b66bab1",
+    "geolean/core/owned_library.py": "sha256:722c0f5e4b9bba392c67875d91b8b1af1ddc9d8de0ca45b3da89c203c12b2e9a",
+    "geolean/core/uq_guarded_native.py": "sha256:4a53dc4f96f74a1d145cd8fe57c95c011374313fcdf1fb9f041ee1dca76687a2"
+  },
+  "independent_host_approval": false,
+  "method_audits": {
+    "GeoLean.UQ.GuardedSource.Certificate.scope_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.UQ.GuardedSource.Certificate.sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.UQ.GuardedSource.selected_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "method_objects": {
+    "GeoLean.UQ.ForwardSource": "sha256:d804420896ff57b67bb6cd498593d6a7f7d1c8d11b69f960f51b17e92c5377d8",
+    "GeoLean.UQ.GuardedSource": "sha256:aacb713427c00bd851f3095733c5b37f709f7ce3bf045641568e43024005a199",
+    "GeoLean.UQ.PosteriorSource": "sha256:ff0ac4eaff100734b09514011c95c897dacdda96e72fd98edeffe9e7ef9e6c56",
+    "GeoLean.UQ.RobustSource": "sha256:5de99bb5294477776a449291e12333008d7f30308f240cb25cc8164c1ad0eb5d",
+    "GeoLean.UQ.Transport": "sha256:7ccd306fce08904327c41208eec5e48f8ac1c466f1e263970e628e9cd1ab35ab",
+    "GeoLean.Wire.Fields": "sha256:affa8f756072edf7e19a21a6725b03606825bec908fa01458685a466ff1d7cc9",
+    "GeoLean.Wire.FormalGrammar": "sha256:7619d0d8e2fa0b618c94d2bf93c47fa738d1db5063369b4391455b1bddb35629",
+    "GeoLean.Wire.GrammarLemmas": "sha256:a49471f989fdcc9c5389d9624b56bf23f5df2bd4047224436f6520d8459c97fd",
+    "GeoLean.Wire.ParserSoundness": "sha256:0042d7be62961aa2df197d27a8867ed10cb2a3627e1debb20b9f1c7b185fd30b",
+    "GeoLean.Wire.RationalText": "sha256:570601f655bf07fbba7446404e300a35e4dbbb773d735dbbf7dc689967c0308b",
+    "GeoLean.Wire.RecursiveSoundness": "sha256:43486a68e772adefeba246e325c3b40c3b304dd863e60b6e2de2382fba558ffd",
+    "GeoLean.Wire.ResourceSoundness": "sha256:4783e87b9325f31d49a5d0340feabec1dd766da144aed14e6409a52d0be09cda",
+    "GeoLean.Wire.StrictJson": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58"
+  },
+  "method_sources": {
+    "GeoLean/UQ/ForwardSource.lean": "sha256:7f0de91b7a9d7ff794ad3590e8c732b9ff6569e7613368d1567d737ae89f4387",
+    "GeoLean/UQ/GuardedSource.lean": "sha256:3126b37097c919dd844f710da2eb3b78bb37ec90f127003fad320571adcf04ee",
+    "GeoLean/UQ/PosteriorSource.lean": "sha256:f2c95a3107501741113497697a25889242e9435233167de2508d338d58fab8ff",
+    "GeoLean/UQ/RobustSource.lean": "sha256:8e903159879dee3d79eecb04a0d5952cbef2ee0bc51533c861cb5f553bda9750",
+    "GeoLean/UQ/Transport.lean": "sha256:dd2059eeef4ea56e077b691fe7b96c57116e192eee240d87c2e791facd0edee5",
+    "GeoLean/Wire/Fields.lean": "sha256:bf3b085406a52c1e3df200965768310bf56ad11be053b91940a8add412c2be28",
+    "GeoLean/Wire/FormalGrammar.lean": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53",
+    "GeoLean/Wire/GrammarLemmas.lean": "sha256:e9173e17e92183dbbc81031bc70c848267e526dcf8ced2c76baab1a815745c36",
+    "GeoLean/Wire/ParserSoundness.lean": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a",
+    "GeoLean/Wire/RationalText.lean": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb",
+    "GeoLean/Wire/RecursiveSoundness.lean": "sha256:e05ebf11efdfbfd51bdf07fac358fa311288d4619b3c00bfa28db8d737f83640",
+    "GeoLean/Wire/ResourceSoundness.lean": "sha256:87cf14d25a194981720655267636287ec0f769b6e6d0aa4ce351d5d4bb445c72",
+    "GeoLean/Wire/StrictJson.lean": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43"
+  },
+  "optimistic_diagnostics_scope_unchanged": true,
+  "proof_environment": {
+    "external_tcb": [
+      "Python runtime and dependencies",
+      "host OS, loader and hardware"
+    ],
+    "file_bytes": 5175024865,
+    "filesystem_assumption": "trusted administrator; no hostile concurrent filesystem mutation",
+    "imported_binaries_in_tcb": true,
+    "inventory_entries": 48892,
+    "manifest_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+    "platform": {
+      "machine": "arm64",
+      "system": "Darwin"
+    },
+    "publisher_authentication_established": false,
+    "source_rebuild_established": false,
+    "trust_mode": "measured-binary-TCB",
+    "validation": "complete inventory before and after verification session"
+  },
+  "registry": "sha256:002d5544a2cc4afce267861437f718a67244003b7cddf3a44ac59c7022beb76f",
+  "scicert_candidate_binding_established": false,
+  "scope": "Four model-conditional original-byte claims and six separately audited guard refusals. The optimistic sampler changes diagnostic fields only.",
+  "task": "GL-W45-A03"
+}
