@@ -180,6 +180,42 @@ normalizer lower bound, a stale likelihood digest, and an endpoint-only
 dual with a negative residual at the interior vertex.
 Candidate applications supply their own likelihood and moment evidence.
 
+## Guarded UQ requests
+
+`geolean.core.uq_guarded_native.replay` takes the verifier-selected profile,
+the four original byte arrays under `source`, `request`, `law` and `evidence`,
+and the independently selected request SHA-256. Pass the selected
+`LeanInstallation` and a new `.lean` proof output path. The kernel matches
+the source and request to that profile and checks the original artifact
+projections and error guards. The receipt includes the exact model family,
+model premises, law and evidence assumptions, surrogate error basis, and
+the theorem and compiled proof identities.
+
+`forward/v2` establishes an enclosure for the declared affine pushforward.
+Execution coverage uses the additional event evidence described in
+[forward execution and confidence](#forward-execution-and-confidence).
+`continuous-posterior/v2` establishes conditional expectation transport.
+Apply the [posterior application theorem](#continuous-posterior-and-global-dual)
+with the actual likelihoods and integrals for a concrete posterior result.
+`robust-global-dual/v2` establishes the global upper bound on the stated
+moment class, the feasible value and the requested padded upper bound.
+
+Use the recorded complete development provenance to replay the controls.
+
+```sh
+python3 tools/replay_uq_guards.py --bundle "$BUNDLE" \
+  --expected "$APPROVED_SHA256" --destination /path/to/new/uq-guard-replay
+```
+
+The runner records the original documents, generated source, compiled
+object and named audits for each case. The rehashed controls exercise an
+approximate posterior sample in place of likelihood evidence, a local
+optimum, an unresolved surrogate channel, a mismatched model premise and
+an enclosure overclaim. It also checks a request routed to the wrong
+profile. Optimistic sampler diagnostics preserve the original conditional
+scope. Kernel acceptance of a refusal proof records the adverse verdict
+`refused`.
+
 ## Registered forward publication
 
 The forward checker reconstructs the separate FEM request and numerical report,
