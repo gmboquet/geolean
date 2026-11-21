@@ -65,7 +65,7 @@ def build_register():
             f"{check} — {requirements[check]}" for check in artifact["scicert_checks"]
         )
         dependencies = tuple(f"{upstream}-HANDOFF" for upstream in artifact["proof_prerequisites"])
-        consumers = [*artifact["scicert_checks"], *artifact["scicert_task_inputs"]]
+        intake = "GEOLEAN-IN-" + key.removeprefix(HANDOFF_PREFIX)
         runtime = not source.startswith(("lean/", "tests/lean/"))
         if key.startswith("GL-ENV-"):
             implementation = (
@@ -150,7 +150,7 @@ def build_register():
                 (f"{key}-AUDIT",), minutes=20, external_depends=(request, *publications))
             handoff_prerequisites.append(binding)
         add(f"{key}-HANDOFF", owner,
-            f"Publish the versioned formal interface, proof and fixture evidence to {', '.join(consumers)}. "
+            f"Publish the versioned formal interface, proof and fixture evidence to SciCert's {intake}. "
             "Include the exact statement and premises, source/objects, environment, observed replay, "
             "audit and limitations. Supply the verified proof inputs for fresh SciCert consumer replay.",
             "A candidate-bound GeoLean artifact ready for SciCert's external input task, or a named proof blocker.",
@@ -187,6 +187,7 @@ def validate(tasks):
         if not task.identifier.startswith(HANDOFF_PREFIX) or not 0 < task.minutes < 30:
             raise ValueError(f"Invalid GeoLean task or time estimate: {task.identifier}")
     expected_requests = {}
+    publications = set()
     for artifact in manifest["artifacts"]:
         key = artifact["id"]
         if not (ROOT / artifact["geolean_source"]).exists():
@@ -198,7 +199,13 @@ def validate(tasks):
             raise ValueError(f"Missing formal proof dependency for {key}")
         if f"{key}-AUDIT" not in tasks[f"{key}-HANDOFF"].depends:
             raise ValueError(f"Missing formal audit for {key}")
-        if artifact.get("scicert_request_prerequisites"):
+        publication_ids = set(artifact.get("scicert_publication_prerequisites", ()))
+        if bool(publication_ids) != bool(artifact.get("scicert_request_prerequisites")):
+            raise ValueError(f"Missing request or original-input publication for {key}")
+        if publications & publication_ids:
+            raise ValueError(f"Original-input publication assigned to more than one request for {key}")
+        publications.update(publication_ids)
+        if publication_ids:
             binding = f"{key}-BIND-REQUEST"
             expected_requests[binding] = binding_inputs(artifact)
             if binding not in tasks[f"{key}-HANDOFF"].depends or f"{key}-AUDIT" not in tasks[binding].depends:
@@ -302,8 +309,8 @@ def validate_pair(tasks, scicert_root):
     if missing:
         raise ValueError(f"Unknown prerequisites in combined plan: {sorted(missing)}")
     tuple(TopologicalSorter(dependencies).static_order())
-    print(f"Checked {len(dependencies) - len(tasks)} SciCert tasks, {len(expected_requests)} SciCert requests "
-          f"and {len(expected_producers)} GeoLean handoffs.")
+    print(f"Checked {len(dependencies) - len(tasks)} SciCert tasks, {len(expected_requests)} SciCert requests, "
+          f"{len(expected_publications)} original-input publications and {len(expected_producers)} GeoLean handoffs.")
 
 
 def main():

@@ -20,9 +20,10 @@ consumes the completed upstream formal artifacts under the same scoped model.
 
 `GL-W48-E2E01-HANDOFF` supplies the formal composition result linked to
 all eight branch proofs. The formal fixtures can use scoped inputs supplied
-by the pinned study. SciCert's installed run supplies the actual producer
-evidence, performs the original-input and changed-input consumer checks,
-and reports the scientific and empirical layers.
+by the pinned study. SciCert's `E2E-*-PUBLISH-INPUTS` tasks supply the
+original inputs for candidate binding. Its installed tasks consume the
+resulting proofs, perform the original-input and changed-input consumer
+checks and report the scientific and empirical layers.
 
 ## Language, pilots and review
 

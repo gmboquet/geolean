@@ -53,7 +53,8 @@ restore or replay as separate continuations with exact output paths.
 | Proof statement, verifier-owned generated proof source, object and audit | GeoLean | SciCert exact-request installed verifier |
 | Standalone Lean build, import/cache policy, compiler bundle and standalone restore and proof fixture evidence | GeoLean | SciCert host policy, installer and independent deployment audit |
 | Scientific original inputs, model/target adoption, actual producer execution and reference | SciCert with external owners | GeoLean scoped proof request and SciCert scientific validation |
-| Original inverse report, registered inputs and ordered cell documents and witnesses | SciCert PP10-DELIVERY | `GL-E2E-INVERSE-UQ-BIND-REQUEST` consumes their digests and replays their original bytes |
+| Original inputs and producer results for language and controlled-study branches | SciCert `*-PUBLISH-INPUTS` owners | The matching GeoLean candidate binding checks the role inventory and replays the original bytes |
+| Original regime input and witness, or selected transfer endpoint inputs | SciCert pilot producer or link owner | The matching GeoLean regime or transfer binding replays the candidate artifacts |
 | Public API/CLI receipts, model-conditional application, qualification and final decision | SciCert | Independent reviewers and release authority |
 
 For example, `GL-W38-A05-HANDOFF` supplies the chart, measure and operator

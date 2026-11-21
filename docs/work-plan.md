@@ -36,7 +36,7 @@ python3 tools/work_plan.py check --scicert-root ../scicert
 The paired check reads both registers, compares their handoff manifests and
 checks the combined dependency graph. It verifies unique task IDs and
 prerequisite order, including the exact SciCert request for each binding,
-the required original-input publication for the inverse study, the exact
+the required original-input publication for every request, the exact
 GeoLean handoff for each intake, and the intake required by every listed
 SciCert acceptance scenario.
 
@@ -71,11 +71,18 @@ the actual request and checks the consumed proof and scientific scope
 against its own inputs.
 
 The 54 `GL-*-BIND-REQUEST` tasks consume named `PROOF-REQUEST-*` records
-from SciCert and the associated GeoLean audit. For example,
-`GL-W39-LANG03-BIND-REQUEST` uses `PROOF-REQUEST-W39-LANG03` and
+from SciCert, their original-input publications and the associated GeoLean
+audits. For example, `GL-W39-LANG03-BIND-REQUEST` uses
+`PROOF-REQUEST-W39-LANG03`, `W39-LANG03-PUBLISH-INPUTS` and
 `GL-W39-LANG03-AUDIT`. It establishes the candidate match needed by
 `GL-W39-LANG03-HANDOFF`. SciCert's `GEOLEAN-IN-W39-LANG03` then consumes
 the handoff after its own `IMPLEMENTATION-READY` gate.
+
+The controlled-study bindings consume `E2E-*-PUBLISH-INPUTS`. A pilot
+regime binding consumes `PILOT-*-Rnn-WITNESS`, and a transfer binding
+consumes `L-*-INPUTS` for the endpoints selected by SciCert. Use the exact
+publication ID printed by `show` and check each original file against its
+declared role and digest before candidate replay.
 
 Scope, implementation and standalone fixture work can use the pinned
 contracts before candidate requests arrive. Each replay still follows the
