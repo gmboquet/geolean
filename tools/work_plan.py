@@ -22,6 +22,10 @@ def request_for(artifact_id):
     return REQUEST_PREFIX + artifact_id.removeprefix(HANDOFF_PREFIX)
 
 
+def binding_inputs(artifact):
+    return (request_for(artifact["id"]), *artifact.get("scicert_publication_prerequisites", ()))
+
+
 @dataclass(frozen=True)
 class Task:
     identifier: str
@@ -129,16 +133,21 @@ def build_register():
             (f"{key}-REPLAY-POSITIVE", f"{key}-REPLAY-NEGATIVE"), minutes=20)
         handoff_prerequisites = [f"{key}-AUDIT"]
         if artifact.get("scicert_request_prerequisites"):
-            request = request_for(key)
+            request, *publications = binding_inputs(artifact)
             binding = f"{key}-BIND-REQUEST"
+            publication_text = (
+                f" Retrieve the original inputs from {', '.join(publications)} and verify the "
+                "file digests against the request's declared producer and artifact roles."
+                if publications else ""
+            )
             add(binding, owner,
-                f"Take the candidate request from SciCert's {request}. Match its version, "
+                f"Take the candidate request from SciCert's {request}.{publication_text} Match its version, "
                 "original input identities, target, model and upstream receipt roles to the audited proof. "
                 "Record its exact statement and remaining premises. If the audit covers a provisional fixture, "
                 "record the exact original-input replay or additional proof needed and complete it as a continuation.",
                 "A request-to-proof binding with the required original-input result or a named open obligation. "
                 "Retain the standalone audit as scoped evidence while the request binding is open.",
-                (f"{key}-AUDIT",), minutes=20, external_depends=(request,))
+                (f"{key}-AUDIT",), minutes=20, external_depends=(request, *publications))
             handoff_prerequisites.append(binding)
         add(f"{key}-HANDOFF", owner,
             f"Publish the versioned formal interface, proof and fixture evidence to {', '.join(consumers)}. "
@@ -191,7 +200,7 @@ def validate(tasks):
             raise ValueError(f"Missing formal audit for {key}")
         if artifact.get("scicert_request_prerequisites"):
             binding = f"{key}-BIND-REQUEST"
-            expected_requests[binding] = (request_for(key),)
+            expected_requests[binding] = binding_inputs(artifact)
             if binding not in tasks[f"{key}-HANDOFF"].depends or f"{key}-AUDIT" not in tasks[binding].depends:
                 raise ValueError(f"Missing formal request binding or audit for {key}")
     actual_requests = {name: task.external_depends for name, task in tasks.items() if task.external_depends}
@@ -220,6 +229,11 @@ def validate_pair(tasks, scicert_root):
     expected_requests = {
         request_for(artifact["id"]): tuple(artifact["scicert_request_prerequisites"])
         for artifact in artifacts if artifact.get("scicert_request_prerequisites")
+    }
+    expected_publications = {
+        publication: request_for(artifact["id"])
+        for artifact in artifacts
+        for publication in artifact.get("scicert_publication_prerequisites", ())
     }
     dependencies = {name: (*task.depends, *task.external_depends) for name, task in tasks.items()}
     seen_intakes = set()
@@ -254,6 +268,10 @@ def validate_pair(tasks, scicert_root):
     for request in expected_requests:
         if any(phases.get(name) not in {"prepare", "implement"} for name in dependencies[request]):
             raise ValueError(f"SciCert request {request} depends on candidate validation")
+    for publication, request in expected_publications.items():
+        if (phases.get(publication) != "validate"
+                or not {request, "IMPLEMENTATION-READY"} <= set(dependencies[publication])):
+            raise ValueError(f"Incorrect SciCert original-input publication prerequisites for {publication}")
     ledger = json.loads(LEDGER.read_bytes())
     check_runs = {}
     for work in ledger:
@@ -267,6 +285,10 @@ def validate_pair(tasks, scicert_root):
             check_runs[check_id] = runs or (f"{check_id}-RUN",)
     for artifact in artifacts:
         intake = "GEOLEAN-IN-" + artifact["id"].removeprefix(HANDOFF_PREFIX)
+        publications = artifact.get("scicert_publication_prerequisites", ())
+        for consumer in artifact["scicert_task_inputs"]:
+            if not set(publications) <= set(dependencies.get(consumer, ())):
+                raise ValueError(f"SciCert task {consumer} lacks its original-input publication")
         consumers = [
             *artifact["scicert_task_inputs"],
             *(run for check in artifact["scicert_checks"]
