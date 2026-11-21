@@ -7,6 +7,7 @@ import GeoLean.Wire.CanonicalCompleteness
 import GeoLean.Statistics.E2ETrajectoryReadout
 import GeoLean.Statistics.E2ERegisteredPosterior
 import GeoLean.Dynamics.RegisteredFEMPublication
+import GeoLean.Dynamics.E2EForwardPublication
 import GeoLean.Dynamics.AffineForcedFlow
 import GeoLean.Dynamics.ForcedSharedAgeSupport
 import GeoLean.Dynamics.SharedAgeFitPublication
@@ -219,6 +220,10 @@ import GeoLean.Dynamics.SharedAgeInverseInputs
 #print axioms GeoLean.Dynamics.RegisteredFEMReplay.original_coupled
 #print axioms GeoLean.Dynamics.RegisteredFEMPublication.replay_sound
 #print axioms GeoLean.Dynamics.RegisteredFEMPublication.original_publication
+#print axioms GeoLean.Dynamics.E2EForwardPublication.replay_sound
+#print axioms GeoLean.Dynamics.E2EForwardPublication.forcedTerminal_eq_integral
+#print axioms GeoLean.Dynamics.E2EForwardPublication.Consequences.realized
+#print axioms GeoLean.Dynamics.E2EForwardPublication.replayBytes_sound
 #print axioms GeoLean.Statistics.E2EChronologyObservations.registeredCovariance_psd
 #print axioms GeoLean.Statistics.E2EObservationReplay.original_observations
 #print axioms GeoLean.Statistics.E2EObservationReplay.replay_sound

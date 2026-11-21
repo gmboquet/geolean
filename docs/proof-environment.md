@@ -132,6 +132,31 @@ use the frozen registration with a GeoLean-assembled numerical report and
 trajectory publication. They use coordinate radius `1/6`, discrete output
 `1/12`, lower bound `-47/24`, and upper bound `49/24`.
 
+## Registered forward publication
+
+The forward checker reconstructs the separate FEM request and numerical report,
+binds the selected packet to the registered cell loads, and reads the same
+diffusion model and two histories from the source and execution protocols.
+It checks the published diffusion mean, derivative shift and all four terminal
+intervals. The proof encloses the classical reservoir solutions at the same
+continuum FEM quantity. It identifies the terminal response with the
+continuous-time integral of the registered drive against the exponential
+response. It also constructs a common diffusion flow and reservoir solutions
+for the registered coefficients.
+
+```sh
+python3 tools/replay_e2e_forward.py --lake "$LAKE" \
+  --destination /path/to/new/forward-publication
+```
+
+The development command checks a forward report assembled from the archived
+registered FEM inputs and controlled protocol. It retains the original bytes,
+per-input proof source, compiled object and named axiom audits. An independent
+alternating series checks both continuum endpoints for each terminal interval.
+The adverse controls change a terminal endpoint, declare observation use, and
+substitute the separate FEM request. The SciCert proof request and independent
+candidate environment remain required for the formal handoff.
+
 ## Registered affine posterior
 
 From a GeoLean checkout with the pinned Lake dependencies, replay the

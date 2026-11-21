@@ -13,7 +13,7 @@
     "lean/GeoLean.lean": {
       "source": "scicert/proofs/SciCert.lean",
       "upstream_sha256": "9f1e034a27ead5fe83f970dce63d8355c86354c04478f0969e002767bace63ae",
-      "standalone_sha256": "b913cd0505dc5e9082077421aeba5a9d39c2b34b4f10dba672bbf8e04bfe616b",
+      "standalone_sha256": "ed1e37fa626af6d964d647033b8c6a36086206fd2ca7013388ee180da673cb81",
       "adaptation": "Added the verified canonical wire library to the standalone imports. Expose the selected-root graph proof and fixture modules in Lake targets. Expose the verified scientific term wire and elaboration module. Expose and audit source-resolved scientific objects and guarded numeric terms. Integrate and audit the original-byte scientific root calculus. Include the signed finite IEEE proof interface. Include the original-byte CSR certificate. Expose and audit the source-bound method dispatcher. Expose and audit the exact Bernoulli report arithmetic. Share the exact Taylor witness check and its source-bound theorem. Bind the selected formal root to the full requested statement bytes. Load the repaired selected mixed-square FEM and affine forcing transfer with the standalone library. Expose and audit original-source composition of the registered FEM forcing and trajectory. Load the original controlled-study observation and chronology replay."
     },
     "lean/GeoLean/Analysis.lean": {
@@ -80,7 +80,8 @@
     "lean/GeoLean/Dynamics/E2EForwardPublication.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/E2EForwardPublication.lean",
       "upstream_sha256": "fde55f78c6aa3b1f3a0007218afeb10d7b5386a8dd2b139ca95538a72870f889",
-      "standalone_sha256": "21c719a01ce0aee0441e32a82ede00db08a2dc449a41bfd74939df874e1da044"
+      "standalone_sha256": "998e183904247372186979577609c5b9d35c59f63ef10f20118b948665bc04f2",
+      "adaptation": "Verify original forward publication bytes, prove the shared continuum terminal enclosures and drive integral, and construct the registered diffusion and reservoir solutions."
     },
     "lean/GeoLean/Dynamics/FEMForcingTransfer.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/FEMForcingTransfer.lean",

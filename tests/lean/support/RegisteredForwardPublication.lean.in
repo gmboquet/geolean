@@ -1,0 +1,41 @@
+import GeoLean.Dynamics.E2EForwardPublication
+
+namespace ArchivedForward
+
+open GeoLean.Dynamics.E2EForwardPublication
+open GeoLean.Wire
+set_option maxRecDepth 100000
+set_option maxHeartbeats 360000000
+
+@DOCS@
+def pins : Custody := ⟨@PINS@⟩
+def original : OriginalDocuments := ⟨sourceProtocol, executionProtocol, numerical, request, registration, forward⟩
+def bounds : GeoLean.FEM.MixedSquareReplay.RequestedBounds := ⟨1/6, 1/12, -47/24, 49/24⟩
+def result := replayBytes {} 8192 pins original bounds
+
+theorem checked : result.isSome = true := by decide +kernel
+
+theorem certified : ∃ replayed, result = some replayed ∧ FromOriginal {} 8192 pins original replayed := by
+  let replayed := result.get checked
+  have accepted : result = some replayed := Option.eq_some_of_isSome checked
+  exact ⟨replayed, accepted, replayBytes_sound accepted⟩
+
+theorem wrongTerminalRefused :
+    (replayBytes {} 8192 pins {original with publication := changedTerminal} bounds).isNone = true :=
+  by decide +kernel
+
+theorem observationUseRefused :
+    (replayBytes {} 8192 pins {original with publication := changedObservationUse} bounds).isNone = true :=
+  by decide +kernel
+
+theorem wrongFEMRequestRefused :
+    (replayBytes {} 8192 pins {original with request := changedRequest} bounds).isNone = true :=
+  by decide +kernel
+
+#print axioms checked
+#print axioms certified
+#print axioms wrongTerminalRefused
+#print axioms observationUseRefused
+#print axioms wrongFEMRequestRefused
+
+end ArchivedForward

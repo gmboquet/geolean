@@ -35,6 +35,7 @@ import GeoLean.FEM.Reliability
 import GeoLean.FEM.MixedSquareReplay
 import GeoLean.Dynamics.ValidatedEvolution
 import GeoLean.Dynamics.RegisteredFEMReplay
+import GeoLean.Dynamics.E2EForwardPublication
 import GeoLean.Statistics.ProcedureCoverage
 import GeoLean.Statistics.E2EObservationReplay
 import GeoLean.UQ.Transport
