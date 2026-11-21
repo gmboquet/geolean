@@ -280,6 +280,15 @@ import GeoLean.Historical.SharedStudyIdentification
 #print axioms GeoLean.Statistics.RegisteredJointConfirmation.interval_matches_event
 #print axioms GeoLean.Statistics.RegisteredJointConfirmation.reference_containment_sound
 #print axioms GeoLean.Statistics.RegisteredJointConfirmation.report_sound
+#print axioms GeoLean.RecordedRun.FixedCampaign.declared_slot
+#print axioms GeoLean.RecordedRun.FixedCampaign.audit_slots_complete
+#print axioms GeoLean.RecordedRun.FixedCampaign.bound_and_ordered
+#print axioms GeoLean.RecordedRun.FixedCampaign.exact_reward_identity
+#print axioms GeoLean.RecordedRun.FixedCampaign.replay_no_new_samples
+#print axioms GeoLean.RecordedRun.FixedCampaign.replay_no_new_credit
+#print axioms GeoLean.RecordedRun.FixedCampaign.withdrawn_excludes_credit
+#print axioms GeoLean.RecordedRun.FixedCampaign.noncompleted_excludes_credit
+#print axioms GeoLean.RecordedRun.FixedCampaign.replay_sound
 #print axioms GeoLean.Dynamics.AffineForcedFlow.exists_history_solution
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.splitAcquisitionAgeControl_replayed
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.registeredDyadicCells_sound

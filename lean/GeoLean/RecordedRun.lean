@@ -1,4 +1,5 @@
 import GeoLean.TotalProcedure
+import GeoLean.RecordedRun.FixedCampaign
 import Mathlib.Data.Rat.BigOperators
 
 open scoped BigOperators

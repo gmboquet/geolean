@@ -326,6 +326,34 @@ Independent tape custody, the acquisition law and the source-bound
 enclosures of the shared-FEM candidate remain separate obligations.
 [Retained replay record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-joint-confirmation.json)
 
+## Retained fixed-count campaign lineage
+
+Use the historical SQLite ledger and its report to check the declared
+campaign scope. Run from the GeoLean root with the pinned Lake environment.
+
+```sh
+PYTHONPATH=. python3 tools/replay_fixed_campaign.py --lake "$LAKE"
+```
+
+The host checks both original file digests. It recomputes the 3,844 event
+digests and their links, binds declaration and audit payload identities to
+the database rows, and compares the derived counts to the report. It
+passes a typed projection with 768 slots to the Lean checker. The checker
+requires one registered slot and one terminal outcome per declared index,
+distinct source, specimen and reward identities, and exposure before
+feedback. Each of the fit, calibration and confirmation partitions contains
+256 slots in this ledger.
+
+Lean proves that replaying the same projection adds zero sample or reward
+identities. The fixture retains failed and aborted slots, excludes those
+slots from completed rewards, and rejects an omitted failure, repeated
+reward, derived source and premature feedback. A supplied withdrawal
+removes the corresponding completed reward. The replay establishes
+declared-scope record consistency. Independent recorder and chronology
+approval, acquisition and RNG provenance, and the current shared-FEM
+candidate's ledger remain open.
+[Replay record](../release/formal-handoffs/GL-W49-E2E01/local-fixed-campaign-lineage.json)
+
 The development command resolves the archived inverse inputs and checks
 the forward publication on the exact same execution protocol. It refuses
 a separately valid forward publication tied to a different protocol. The
