@@ -12,6 +12,7 @@ import GeoLean.Dynamics.ForcedSharedAgeSupport
 import GeoLean.Dynamics.SharedAgeFitPublication
 import GeoLean.Dynamics.SharedAgePosteriorPublication
 import GeoLean.Dynamics.SharedAgeOrderingPublication
+import GeoLean.Dynamics.SharedAgeDifferencePublication
 
 #print axioms GeoLean.Wire.Grammar.decoder_sound
 #print axioms GeoLean.Wire.Grammar.decoder_complete
@@ -235,6 +236,7 @@ import GeoLean.Dynamics.SharedAgeOrderingPublication
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.replayCellFit_sound
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.replayFitCells_sound
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.replayFitCells_partition
+#print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.replayFitCells_checked
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.replay_sound
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.replay_likelihood_and_trajectory
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.replayAgeOrder_sound
@@ -246,3 +248,5 @@ import GeoLean.Dynamics.SharedAgeOrderingPublication
 #print axioms GeoLean.Dynamics.SharedAgePosteriorPublication.replayWithCells_sound
 #print axioms GeoLean.Dynamics.SharedAgeOrderingPublication.replay_sound
 #print axioms GeoLean.Dynamics.SharedAgeOrderingPublication.original_registered_ordering
+#print axioms GeoLean.Dynamics.SharedAgeDifferencePublication.replay_sound
+#print axioms GeoLean.Dynamics.SharedAgeDifferencePublication.original_registered_differences

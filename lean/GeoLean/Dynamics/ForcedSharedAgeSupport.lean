@@ -1064,6 +1064,9 @@ private def cell? (value : Value) : Option CellBound := do
   return ⟨← field? fields "history_id" >>= string?, ← field? fields "cell_index" >>= natural? 65536,
     first, second, difference⟩
 
+def orderingOf (difference : Int) : String :=
+  if difference < 0 then "FIRST_YOUNGER" else if difference = 0 then "SAME_AGE" else "FIRST_OLDER"
+
 private def witness? (axes : List (ℕ × String × String)) (groupCount first second : ℕ)
     (value : Value) : Option Witness := do
   let fields ← object? ["history_id", "cell_index", "ordering", "ages_bp_by_group", "difference_years"] value
@@ -1076,8 +1079,7 @@ private def witness? (axes : List (ℕ × String × String)) (groupCount first s
   let secondAge ← (choices[second]?).bind id
   let difference ← field? fields "difference_years" >>= integer?
   guard (difference = (firstAge : Int) - (secondAge : Int))
-  let ordering := if difference < 0 then "FIRST_YOUNGER"
-    else if difference = 0 then "SAME_AGE" else "FIRST_OLDER"
+  let ordering := orderingOf difference
   literal? ordering (← field? fields "ordering")
   return ⟨← field? fields "history_id" >>= string?, ← field? fields "cell_index" >>= natural? 65536,
     ordering, choices, difference⟩
@@ -1090,6 +1092,12 @@ private def insertInterval : List (Int × Int) → (Int × Int) → List (Int ×
     else insertInterval rest (min added.1 current.1, max added.2 current.2)
 
 private def orderings := ["FIRST_YOUNGER", "SAME_AGE", "FIRST_OLDER"]
+
+def orderCovers (cellCount : ℕ) (witnesses : List Witness) (order : String) : Bool :=
+  (List.range cellCount).all (fun index => witnesses.any (fun row => row.index == index && row.ordering == order))
+
+def fittedCellKeys (masks : List (String × List ℕ)) : List (String × ℕ) :=
+  masks.flatMap (fun (name, indices) => indices.map (fun index => (name, index)))
 
 private def possibleOrderings (intervals : List (Int × Int)) : List String :=
   (if intervals.any (fun band => decide (band.1 < 0)) then ["FIRST_YOUNGER"] else []) ++
@@ -1113,8 +1121,7 @@ private def pair? (axes : List (ℕ × String × String)) (groupCount cellCount 
   let witnesses ← field? fields "ordering_witnesses" >>= array? (witness? axes groupCount a.1 b.1)
   guard (witnesses.all (fun row => expectedCells.contains (row.history, row.index)))
   let witnessed ← field? fields "orderings_witnessed_at_original_fem_output" >>= array? string?
-  guard (witnessed = orderings.filter (fun order =>
-    (List.range cellCount).all (fun index => witnesses.any (fun row => row.index == index && row.ordering == order))))
+  guard (witnessed = orderings.filter (orderCovers cellCount witnesses))
   return ⟨first, second, intervals, possible, cells, witnesses, witnessed⟩
 
 def axisPairs : List (ℕ × String × String) → List (String × String)
@@ -1136,7 +1143,7 @@ def decode (groupCount cellCount : ℕ) (axes : List (ℕ × String × String))
   let .bool false ← field? fields "confirmation_used_in_fit" | none
   let decodedAxes ← field? fields "axes" >>= array? axis?
   guard (decodedAxes = axes ∧ 0 < cellCount)
-  let expectedCells := masks.flatMap (fun (name, indices) => indices.map (fun index => (name, index)))
+  let expectedCells := fittedCellKeys masks
   let pairs ← field? fields "pairs" >>= array? (pair? axes groupCount cellCount expectedCells)
   guard (pairs.map (fun pair => (pair.first, pair.second)) = axisPairs axes)
   return ⟨decodedAxes, pairs⟩
@@ -2153,6 +2160,30 @@ theorem replayFitCells_partition {bits resultBits : Nat} {alignment baseDoc cand
   obtain ⟨row, selected, rfl⟩ := List.mem_map.mp member
   exact List.mem_map.mpr ⟨row, (List.mem_filter.mp selected).1, rfl⟩
 
+/-- Retain the original outward support checks for subsequent publications
+on the same fitted continuum grid. -/
+theorem replayFitCells_checked {bits resultBits : Nat} {alignment baseDoc candidateDoc : Value}
+    {reg : Registration} {packet : Packet} {lo hi : ℚ} {groups : Option (List Group)}
+    {rows : List FitCell} {kept : List (ℚ × ℚ)}
+    (accepted : replayFitCells bits resultBits alignment baseDoc candidateDoc reg packet lo hi groups rows = some kept) :
+    ∀ row ∈ rows, replayCellAges bits resultBits baseDoc candidateDoc row.trajectory reg packet
+      row.interval.1 row.interval.2 groups row.outerAges = some () := by
+  unfold replayFitCells at accepted
+  obtain ⟨_, _, remaining⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨_, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨roster, present, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨_, checked, _⟩ := Option.bind_eq_some_iff.mp remaining
+  have allChecked : ∀ row ∈ rows,
+      replayCellAges bits resultBits baseDoc candidateDoc row.trajectory reg packet
+        row.interval.1 row.interval.2 (some roster) row.outerAges ≠ none := by
+    simpa [guard] using checked
+  rw [present]
+  intro row member
+  cases ran : replayCellAges bits resultBits baseDoc candidateDoc row.trajectory reg packet
+      row.interval.1 row.interval.2 (some roster) row.outerAges with
+  | none => exact (allChecked row member ran).elim
+  | some returned => cases returned; rfl
+
 /-- A compatible history and continuum value fall within the computed
 outer support. Each input cell must have an audited outward replay. -/
 theorem replayFitCells_sound {bits resultBits : Nat} {alignment baseDoc candidateDoc : Value}
@@ -2162,27 +2193,20 @@ theorem replayFitCells_sound {bits resultBits : Nat} {alignment baseDoc candidat
     (bounded : q ∈ Icc (lo : ℝ) (hi : ℝ))
     (fitted : OriginalFitAt bits resultBits baseDoc candidateDoc reg groups q) :
     InClosedCells q kept := by
+  have checkedCells := replayFitCells_checked accepted
   unfold replayFitCells at accepted
   obtain ⟨partition, registered, remaining⟩ := Option.bind_eq_some_iff.mp accepted
   obtain ⟨_, orderCheck, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨roster, rosterRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
-  obtain ⟨_, cellCheck, result⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨_, _, result⟩ := Option.bind_eq_some_iff.mp remaining
   have exactPartition : rows.map FitCell.interval = partition := by
     by_contra wrong
     simp [guard, wrong] at orderCheck
   obtain ⟨cell, member, enclosed⟩ := (registeredDyadicCells_sound registered q).mpr bounded
   rw [← exactPartition] at member
   obtain ⟨row, listed, rfl⟩ := List.mem_map.mp member
-  have allChecked : ∀ r ∈ rows,
-      replayCellAges bits resultBits baseDoc candidateDoc r.trajectory reg packet
-        r.interval.1 r.interval.2 (some roster) r.outerAges ≠ none := by
-    simpa [guard] using cellCheck
-  have checkedRow : replayCellAges bits resultBits baseDoc candidateDoc row.trajectory reg packet
-      row.interval.1 row.interval.2 (some roster) row.outerAges = some () := by
-    cases decision : replayCellAges bits resultBits baseDoc candidateDoc row.trajectory reg packet
-        row.interval.1 row.interval.2 (some roster) row.outerAges with
-    | none => exact (allChecked row listed decision).elim
-    | some value => cases value; rfl
+  have checkedRow := checkedCells row listed
+  rw [rosterRead] at checkedRow
   obtain ⟨base, candidate, decoded, baseRead, candidateRead, groupRead, supportAt⟩ :=
     replayCellAges_sound checkedRow
   have support := originalFit_requires_mask

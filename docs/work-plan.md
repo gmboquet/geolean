@@ -204,8 +204,10 @@ formal consumers and preserve original theorem statements and provenance.
   The ordering checker verifies the published ordering and registered
   lag-window probabilities with those weights on the same continuum
   cells. For a positive lag lower bound it encloses both updated history
-  weights. The candidate-bound original replay and the signed age
-  difference publication still need verification.
+  weights. The signed age-difference checker verifies exact per-cell
+  age extrema, their union, and complete age assignments for every
+  ordering claimed at the physical continuum quantity. Candidate-bound
+  original replay still needs verification.
   [Projection theorem](../lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean)
   · [Positive and adverse controls](../tests/lean/accept/RegisteredSharedAge.lean)
   · [Archived registration replay](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-shared-age-registration.json)
@@ -215,3 +217,5 @@ formal consumers and preserve original theorem statements and provenance.
   · [Posterior publication controls](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-shared-age-posterior-publication.json)
   · [Ordering and lag publication checker](../lean/GeoLean/Dynamics/SharedAgeOrderingPublication.lean)
   · [Ordering and lag controls](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-shared-age-ordering-publication.json)
+  · [Signed age-difference checker](../lean/GeoLean/Dynamics/SharedAgeDifferencePublication.lean)
+  · [Signed age-difference controls](../release/formal-handoffs/GL-E2E-INVERSE-UQ/local-shared-age-difference-publication.json)
