@@ -10,6 +10,7 @@ import GeoLean.Wire.Scientific.Objects.Packets
 import GeoLean.Wire.Scientific.Guards.Requests
 import GeoLean.Wire.Scientific.NumericText
 import GeoLean.Wire.Scientific.Methods.RequestedRoot
+import GeoLean.Wire.Scientific.Methods.AssumptionReceipt
 import GeoLean.Wire.Scientific.Methods.RecordedReport
 import GeoLean.Wire.Scientific.Roots.TaylorWitness
 import GeoLean.Finite

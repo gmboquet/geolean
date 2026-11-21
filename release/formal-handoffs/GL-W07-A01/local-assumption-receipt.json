@@ -1,0 +1,193 @@
+{
+  "audit": {
+    "GeoLean.Scientific.Methods.CheckedAssumptionReceipt.original": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Scientific.Methods.CheckedAssumptionReceipt.sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "audit_controls": [
+    "axiom-free",
+    "multiline approved axioms",
+    "identical repeated observation",
+    "forbidden axiom",
+    "conflicting reports",
+    "forbidden alias",
+    "missing report"
+  ],
+  "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "fixtures": {
+    "tests/fixtures/assumption_receipt/bundle.json": "sha256:31d4c019fad40ddadac4de7104740c871d7fd1705ce49e7ed529cac8224919ed",
+    "tests/fixtures/assumption_receipt/cases.json": "sha256:9385a5f4bdd361b4973dbafbb90cc2d6ee318f9e4bdac5512ea561ee50d499f8",
+    "tests/fixtures/assumption_receipt/dependency-lock.json": "sha256:d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8"
+  },
+  "format": "geolean-local-assumption-receipt/1",
+  "kernel_reduction_probe": {
+    "original_bundle_bytes": 13410,
+    "outcome": "Lean reported stack overflow for direct decide +kernel reduction of the selected receipt from the entire original bundle.",
+    "selected_root": "self-dependent-cut"
+  },
+  "lake_manifest_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+  "lean_fixture_object_sha256": "sha256:6aac08410602692aed67750be1e98130fb471f869456d28a54a5a6f6446c6164",
+  "object_hashes_checked": 19,
+  "pinned_source": {
+    "checker_build": "sha256:46178011e9042f83881c347def3c3c5515a0143ebfd5e07cbfd8c218581b4625",
+    "commit": "70bedd863f9854d7c922280b2efc7a35a4ca5fca",
+    "identity_algorithm": "scicert/core/identity.py",
+    "identity_algorithm_sha256": "sha256:1a42a41cfa3e5832ca46bf4b194bf6b3977db8ae07079183677fbd4ee0860bac",
+    "recipe": "scicert/evidence/assumption_closure_semantic.py",
+    "recipe_sha256": "sha256:31501d49d6a912d9403ac821c4d2c71fa96b157ab0bb2b813b299fd89360ff18",
+    "registry_digest": "sha256:168af0d4ab850bdd26d0318d1e296375a7b298470259c30aea43ef93876790ef"
+  },
+  "real_forbidden_axiom_control": {
+    "declaration": "GeoLean.AssumptionReceiptAuditFixture.transitive",
+    "result": {
+      "axioms": [
+        "GeoLean.AssumptionReceiptAuditFixture.unapproved"
+      ],
+      "passed": false,
+      "printed": true
+    },
+    "source": "import GeoLean.Wire.Scientific.Methods.AssumptionReceipt\n\n#print axioms GeoLean.Scientific.Methods.CheckedAssumptionReceipt.original\n#print axioms GeoLean.Scientific.Methods.CheckedAssumptionReceipt.sound\n\nnamespace GeoLean.AssumptionReceiptAuditFixture\naxiom unapproved : False\nprivate theorem premise : False := unapproved\ntheorem transitive : False := premise\n#print axioms transitive\nend GeoLean.AssumptionReceiptAuditFixture\n"
+  },
+  "receipt_changes_refused": [
+    "omit self-dependent hypothesis",
+    "substitute equal-claim hypothesis from another scope",
+    "reinsert discharged hypothesis",
+    "duplicate hypothesis",
+    "replace root",
+    "replace conclusion"
+  ],
+  "remaining_obligations": [
+    "bounded original-bundle kernel proof artifact",
+    "GL-W03-A01-HANDOFF",
+    "installed candidate and verifier environment binding"
+  ],
+  "replay_commands": [
+    "lake env lean -j 1 --tstack=65536 tests/lean/accept/AssumptionReceipt.lean",
+    "python3 -m pytest -q tests/test_lean_audit.py"
+  ],
+  "root_outcomes": {
+    "alternate-assumption": {
+      "accepted": true,
+      "index": 3,
+      "submitted_receipt": {
+        "assumptions": [
+          "sha256:ff794b760e3a45c24da05c1c1900c0dddb0ad8f509c696618da17f3bfaae63cc"
+        ],
+        "conclusion": "sha256:ffeb124d69f7662540d2bda363bcd06109aab4e83d26f5e7d2e7a52ce19e9a14",
+        "root": {
+          "digest": "sha256:27bf0471050aca2b2ebba888b7ad0af76ae2a5451915d521b5246fe3ee698f84",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        }
+      }
+    },
+    "broadened-axiom-policy": {
+      "accepted": false,
+      "index": 6,
+      "submitted_receipt": {
+        "assumptions": [
+          "sha256:7a2d09e191e33b0a1128f851ab73d48134d29e3181007613d0b57e7dda13bc45"
+        ],
+        "conclusion": "sha256:ffeb124d69f7662540d2bda363bcd06109aab4e83d26f5e7d2e7a52ce19e9a14",
+        "root": {
+          "digest": "sha256:87bb7572f89e0bd2d47329a1a2fab89a1010b9614c00701bc3c9bb9ab4008bc1",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        }
+      }
+    },
+    "conditional": {
+      "accepted": true,
+      "index": 0,
+      "submitted_receipt": {
+        "assumptions": [
+          "sha256:bee82b5b190dfd3e3eb91deb334de5e0b2567f52570d150cd667cda234478e61"
+        ],
+        "conclusion": "sha256:ffeb124d69f7662540d2bda363bcd06109aab4e83d26f5e7d2e7a52ce19e9a14",
+        "root": {
+          "digest": "sha256:f29184d4fe0f013af2b66cc925405d443da297b07c662cd5ce8fa0140f4f52cd",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        }
+      }
+    },
+    "false-hypothesis-visible": {
+      "accepted": true,
+      "index": 1,
+      "submitted_receipt": {
+        "assumptions": [
+          "sha256:22dddf2febbd996a5275ea52ed20b9c8d0e1bb35326799c22ff406e1c62c3f59"
+        ],
+        "conclusion": "sha256:9a4498896893111d78573dfa6c68f429382bdd49ca3ca4ca21c88aed1c036969",
+        "root": {
+          "digest": "sha256:1776a28a9cd8c630150a2ff901cef4295e595774d43916766e8e69218f16737f",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        }
+      }
+    },
+    "independent-discharge": {
+      "accepted": true,
+      "index": 4,
+      "submitted_receipt": {
+        "assumptions": [],
+        "conclusion": "sha256:ffeb124d69f7662540d2bda363bcd06109aab4e83d26f5e7d2e7a52ce19e9a14",
+        "root": {
+          "digest": "sha256:adece89b02db2cbd3fc0317b6007a3edf095ef820a84dfceae00be258b92a509",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        }
+      }
+    },
+    "self-dependent-cut": {
+      "accepted": true,
+      "index": 2,
+      "submitted_receipt": {
+        "assumptions": [
+          "sha256:bee82b5b190dfd3e3eb91deb334de5e0b2567f52570d150cd667cda234478e61"
+        ],
+        "conclusion": "sha256:ffeb124d69f7662540d2bda363bcd06109aab4e83d26f5e7d2e7a52ce19e9a14",
+        "root": {
+          "digest": "sha256:a670864c8ed8dfaa1663878d70b587fa672323e80c727f62dfaadedb8377dfc3",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        }
+      }
+    },
+    "wrong-replacement": {
+      "accepted": false,
+      "index": 5,
+      "submitted_receipt": {
+        "assumptions": [],
+        "conclusion": "sha256:ffeb124d69f7662540d2bda363bcd06109aab4e83d26f5e7d2e7a52ce19e9a14",
+        "root": {
+          "digest": "sha256:55869a61991326154f8c4f2b9d6404fa50c6ad3536e45fec785707c717ab5f8a",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        }
+      }
+    }
+  },
+  "scope": "Executable replay of the reconstructed W07 archive recipe and kernel audit of the general receipt theorems",
+  "sources": {
+    "lean/GeoLean/Wire/Scientific/Methods/AssumptionReceipt.lean": "sha256:115152874fc8daac08c1ea8d709eecb3559798ec84301cfa3ddbfb601a3ed543",
+    "tests/lean/accept/AssumptionReceipt.lean": "sha256:9891b56dc0d9bb68aad66bb13bece8dd0acb601ea1bbc360824916a0f417dccf",
+    "tests/test_lean_audit.py": "sha256:a09bccc7bfd237acdce35e69a8721f14404281927e448aa000c56c7dca180602"
+  },
+  "task": "GL-W07-A01"
+}

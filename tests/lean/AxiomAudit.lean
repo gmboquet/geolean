@@ -238,6 +238,8 @@ import GeoLean.Historical.SharedStudyIdentification
 
 #print axioms GeoLean.Scientific.Methods.CheckedStatementRequest.original
 #print axioms GeoLean.Scientific.Methods.RequestedMethodRoot.sound
+#print axioms GeoLean.Scientific.Methods.CheckedAssumptionReceipt.original
+#print axioms GeoLean.Scientific.Methods.CheckedAssumptionReceipt.sound
 
 #print axioms GeoLean.Wire.DocumentAssembly.Doc.bytes_sound
 #print axioms GeoLean.FEM.E2ETwoCellReplay.unique_free

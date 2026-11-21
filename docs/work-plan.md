@@ -151,6 +151,13 @@ formal consumers and preserve original theorem statements and provenance.
   selector, dropped assumptions, and a stale digest preimage.
   [Local proof-program replay](../release/formal-handoffs/GL-W39-A04/local-proof-program-replay.json)
   · [Replay procedure](proof-environment.md#original-composed-proof-programs)
+- `GL-W07-A01` binds the original selected proof's active assumptions to
+  the public receipt fields. The reconstructed W07 inputs replay five
+  valid cases and reject an incompatible replacement and expanded axiom
+  policy. The local checks also reject altered receipt fields and missing,
+  conflicting or forbidden named axiom reports. A whole-bundle kernel
+  artifact and installed replay remain open.
+  [Assumption receipt replay](../release/formal-handoffs/GL-W07-A01/local-assumption-receipt.json)
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect
