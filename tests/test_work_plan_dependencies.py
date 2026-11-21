@@ -9,9 +9,10 @@ from tools.work_plan import build_register, validate
 @pytest.mark.parametrize(
     ("consumer", "prerequisite"),
     [
-        ("GL-E2E-INVERSE-UQ-REPLAY-POSITIVE", "GL-E2E-FOSSIL-LIKELIHOOD-HANDOFF"),
-        ("GL-PILOT-FLOODING-R03-REPLAY-POSITIVE", "GL-W48-PIL01-HANDOFF"),
-        ("GL-LIBRARY-RELEASE-REPLAY-POSITIVE", "GL-ENV-MACOS-HANDOFF"),
+        ("GL-E2E-INVERSE-UQ-REPLAY-POSITIVE", "GL-E2E-FOSSIL-LIKELIHOOD-AUDIT"),
+        ("GL-E2E-INVERSE-UQ-BIND-REQUEST", "GL-E2E-FOSSIL-LIKELIHOOD-HANDOFF"),
+        ("GL-PILOT-FLOODING-R03-REPLAY-POSITIVE", "GL-W48-PIL01-AUDIT"),
+        ("GL-LIBRARY-RELEASE-HANDOFF", "GL-ENV-MACOS-HANDOFF"),
         ("GL-W39-LANG03-HANDOFF", "GL-W39-LANG03-AUDIT"),
         ("GL-E2E-INVERSE-UQ-HANDOFF", "GL-E2E-INVERSE-UQ-BIND-REQUEST"),
     ],
@@ -22,7 +23,16 @@ def test_missing_formal_dependency_is_detected_even_with_acyclic_graph(consumer,
     assert prerequisite in task.depends
     tasks[consumer] = replace(task, depends=tuple(item for item in task.depends if item != prerequisite))
     tuple(TopologicalSorter({name: item.depends for name, item in tasks.items()}).static_order())
-    with pytest.raises(ValueError, match=consumer.removesuffix("-REPLAY-POSITIVE").removesuffix("-HANDOFF")):
+    with pytest.raises(ValueError, match=consumer):
+        validate(tasks)
+
+
+def test_standalone_replay_can_finish_before_scicert_candidate_publication():
+    tasks = build_register()
+    consumer = "GL-E2E-INVERSE-UQ-REPLAY-POSITIVE"
+    replay = tasks[consumer]
+    tasks[consumer] = replace(replay, depends=(*replay.depends, "GL-E2E-FOSSIL-LIKELIHOOD-HANDOFF"))
+    with pytest.raises(ValueError, match="requires a candidate handoff for a standalone fixture"):
         validate(tasks)
 
 

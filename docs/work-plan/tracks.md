@@ -4,8 +4,9 @@
 
 For the frozen study, implement the exact original-source theorem selected
 by the [E2E contract](../../provenance/scicert-plan/contracts/e2e-demonstration.json).
-The following labels refer to GeoLean's proof tasks. Each downstream replay
-consumes the completed upstream formal artifacts under the same scoped model.
+The following labels refer to GeoLean's proof tasks. Use upstream audits for
+standalone fixture replay, and completed upstream formal handoffs for binding
+to the same candidate and scientific model.
 
 | Formal branch | Required upstream study proof outputs |
 | --- | --- |

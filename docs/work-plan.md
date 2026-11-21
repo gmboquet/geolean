@@ -37,8 +37,8 @@ The paired check reads both registers, compares their handoff manifests and
 checks the combined dependency graph. It verifies unique task IDs and
 prerequisite order, including the exact SciCert request for each binding,
 the required original-input publication for every request, the exact
-GeoLean handoff for each intake, and the intake required by every listed
-SciCert acceptance scenario.
+GeoLean handoff and SciCert inputs for each intake, and the intake required
+by every listed SciCert acceptance scenario.
 
 The register contains 154 formal outputs with 1,440 ordered tasks. Each row
 assigns one operation, owner, prerequisites, instructions and exit evidence.
@@ -70,13 +70,21 @@ fixture command and actual outcome. SciCert's installed candidate supplies
 the actual request and checks the consumed proof and scientific scope
 against its own inputs.
 
+| GeoLean stage | Dependency and exit evidence |
+| --- | --- |
+| `GL-<name>-REPLAY-POSITIVE` | Complete `-READY` and `-FIXTURE-POSITIVE` and use the listed upstream `-AUDIT` records. Build and replay against pinned inputs. Record the named declarations, exact input identities and outcome. |
+| `GL-<name>-AUDIT` | Use both fixture replays. Record the proof statement or proof-runtime behavior, named axiom results, and remaining premises. |
+| `GL-<name>-BIND-REQUEST` | For candidate-specific artifacts, use the local audit, matching upstream `-HANDOFF` records, SciCert's proof request and its original-input publication. Replay the published originals and record candidate and dependency identities. |
+| `GL-<name>-HANDOFF` | Publish the audited formal result and completed request binding when applicable. For artifacts without a separate binding task, verify scope and candidate compatibility with upstream handoffs here. |
+
 The 54 `GL-*-BIND-REQUEST` tasks consume named `PROOF-REQUEST-*` records
 from SciCert, their original-input publications and the associated GeoLean
 audits. For example, `GL-W39-LANG03-BIND-REQUEST` uses
 `PROOF-REQUEST-W39-LANG03`, `W39-LANG03-PUBLISH-INPUTS` and
 `GL-W39-LANG03-AUDIT`. It establishes the candidate match needed by
 `GL-W39-LANG03-HANDOFF`. SciCert's `GEOLEAN-IN-W39-LANG03` then consumes
-the handoff after its own `IMPLEMENTATION-READY` gate.
+the handoff, exact request and original publication after its
+`IMPLEMENTATION-READY` gate.
 
 The controlled-study bindings consume `E2E-*-PUBLISH-INPUTS`. A pilot
 regime binding consumes `PILOT-*-Rnn-WITNESS`, and a transfer binding
@@ -85,8 +93,8 @@ publication ID printed by `show` and check each original file against its
 declared role and digest before candidate replay.
 
 Scope, implementation and standalone fixture work can use the pinned
-contracts before candidate requests arrive. Each replay still follows the
-formal prerequisite handoffs shown by `show`. Use the
+contracts before candidate requests arrive. Use the exact upstream audit
+or handoff printed by `show` for that stage. Use the
 [responsibility boundary](work-plan/execution.md#responsibility-boundary)
 to assign delivery and validation for the same evidence. If a required
 original input or adoption record is pending, record the exact missing item
@@ -99,9 +107,9 @@ wire formats for actual proof and consumer records.
 | GeoLean assignment | Prerequisites and exit evidence |
 | --- | --- |
 | `GL-E2E-INVERSE-UQ-CHANGE-01` | Use `GL-E2E-INVERSE-UQ-SCOPE` and the request's declared file roles. Extend the owned replay driver in [replay_e2e_inverse_inputs.py](../tools/replay_e2e_inverse_inputs.py) to read a published candidate inventory and pass the original files and measured pins to the resolver. The development controls check this ingress and prove refusal of a false FEM witness. Candidate performance and positive replay remain open. |
-| `GL-E2E-INVERSE-UQ-REPLAY-POSITIVE` and `GL-E2E-INVERSE-UQ-REPLAY-NEGATIVE` | Use the ready proof implementation and the coupled-dynamics, fossil-likelihood and W45-A02 formal handoffs. Replay the standalone fixture and a changed original input. Record exact proof targets and observed outcomes. |
+| `GL-E2E-INVERSE-UQ-REPLAY-POSITIVE` and `GL-E2E-INVERSE-UQ-REPLAY-NEGATIVE` | Use the ready proof implementation and the coupled-dynamics, fossil-likelihood and W45-A02 audits. Replay a standalone fixture and a changed fixture input. Record exact proof targets and observed outcomes. |
 | `GL-E2E-INVERSE-UQ-AUDIT` | Use both scoped replays. Record the named axioms, selected runtime and import/object identities, theorem statement and premises. |
-| `GL-E2E-INVERSE-UQ-BIND-REQUEST` | Use the audit, SciCert's `PROOF-REQUEST-E2E-INVERSE-UQ` and `E2E-INVERSE-UQ-PUBLISH-INPUTS`. Match the original file digests and artifact roles to the request. Use the [candidate replay command](proof-environment.md#registered-shared-ages) and audit `SharedAgeCandidateInput.certified` and `replay_sound`. Record a separate continuation for any remaining scoped replay. |
+| `GL-E2E-INVERSE-UQ-BIND-REQUEST` | Use the audit, the coupled-dynamics, fossil-likelihood and W45-A02 handoffs, and SciCert's `PROOF-REQUEST-E2E-INVERSE-UQ` and `E2E-INVERSE-UQ-PUBLISH-INPUTS`. Match the original file digests and artifact roles to the request. Use the [candidate replay command](proof-environment.md#registered-shared-ages) and audit `SharedAgeCandidateInput.certified` and `replay_sound`. Record a separate continuation for any remaining scoped replay. |
 | `GL-E2E-INVERSE-UQ-HANDOFF` | Use the completed candidate binding and audit. Supply the verified input/report identities, proof statement and residual premises to `GEOLEAN-IN-E2E-INVERSE-UQ`. |
 
 ## Starting evidence
