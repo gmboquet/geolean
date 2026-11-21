@@ -147,23 +147,28 @@
     },
     "lean/GeoLean/Dynamics/SharedAgeDifferencePublication.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "2b8f1e59acce1073d1e6795fc07e7a5fa0878713b5540602dc28fe31c2a39cbd",
-      "adaptation": "Verify signed BP-age difference bands and coherent witnesses against the original fitted trajectories and exact continuum grid."
+      "standalone_sha256": "1897de7f3c788a2e3c3300b943e47c6ce0a082714ba43ba9c5853bbb4db1952d",
+      "adaptation": "Verify signed BP-age difference bands and coherent witnesses against the original fitted trajectories and exact continuum grid. Reuse a verified fit from the same publication."
     },
     "lean/GeoLean/Dynamics/SharedAgeFitPublication.lean": {
       "source": "GeoLean original",
       "standalone_sha256": "1ebc9bcb8a40d9331c1446c6fc198628f231a08c71b8a067d90979bfcb4ba679",
       "adaptation": "Check the published fitted-history roster, witnesses, exact cell masks and union against source-bound continuum and trajectory evidence. Retain the source-checked outward age sets and ordinal cell grid for dependent inverse publications."
     },
+    "lean/GeoLean/Dynamics/SharedAgeInversePublication.lean": {
+      "source": "GeoLean original",
+      "standalone_sha256": "3b4b69c7509739bca0e15c797811ac4f0349fa5281172f0714a71a50de08bfa3",
+      "adaptation": "Check the four fitted sections of one original inverse report with a shared fit replay, posterior cells and original-input proof."
+    },
     "lean/GeoLean/Dynamics/SharedAgeOrderingPublication.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "400c101ca4747ea1733ee90b92b60623886a4d12490099cbfdc4b918da296865",
-      "adaptation": "Bind published ordering and lag probabilities and the lag-conditioned history updates to the same fitted posterior evidence and verified trajectories in each registered cell."
+      "standalone_sha256": "e3442f0824fb8232fa9ee573b2e9f09c8b1fa649a7fc2180a4b99d16c845a413",
+      "adaptation": "Bind published ordering and lag probabilities and the lag-conditioned history updates to the same fitted posterior evidence and verified trajectories in each registered cell. Reuse the checked posterior cells from the same publication."
     },
     "lean/GeoLean/Dynamics/SharedAgePosteriorPublication.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "887411af53b0f361a9b2afb5fd6b0f10f0efdfb0fdcb3add85557dba7f8dcae3",
-      "adaptation": "Check the published shared-age posterior over the registered continuum cells using the fitted readouts and original count products for both histories at the same continuum quantity. Retain the checked cell and prior evidence for subsequent inference on the same law."
+      "standalone_sha256": "2005f137eb2acc2e3468df9908191298b54f053f87a182515cc8f159f8eb0691",
+      "adaptation": "Check the published shared-age posterior over the registered continuum cells using the fitted readouts and original count products for both histories at the same continuum quantity. Retain the exact checked fit, cell and prior evidence for subsequent inference on the same law."
     },
     "lean/GeoLean/Dynamics/ValidatedEvolution.lean": {
       "source": "scicert/proofs/SciCert/Dynamics/ValidatedEvolution.lean",

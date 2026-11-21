@@ -107,9 +107,8 @@ private def checkWindow (ctx : Context) (histories : Histories) (counts : Counts
 
 /-- Replay the complete ordering section against the previously checked fit
 weights, including all declared lag windows and their posterior updates. -/
-def replay (ctx : Context) (pins : PosteriorCustody) (histories : Histories) (counts : Counts)
-    (ages : List InnerAges) (publication : Value) : Option Projection := do
-  let result ← replayWithCells ctx pins histories counts ages publication
+def replayFromPosterior (ctx : Context) (pins : PosteriorCustody) (histories : Histories) (counts : Counts)
+    (ages : List InnerAges) (result : Replayed) (publication : Value) : Option Projection := do
   let axes ← fittedAgeDifferenceAxes ctx.alignment (some ctx.groups)
   let projection ← AgeOrderingPublication.decode histories.names axes (result.cells.map CellReadouts.interval)
     (result.cells.map (cellNormalizer histories counts result.prior))
@@ -118,6 +117,11 @@ def replay (ctx : Context) (pins : PosteriorCustody) (histories : Histories) (co
     pair.orderings.all (checkOrder ctx histories counts ages result pair.groupIndices)) ∧
     projection.windows.all (checkWindow ctx histories counts ages result))
   return projection
+
+def replay (ctx : Context) (pins : PosteriorCustody) (histories : Histories) (counts : Counts)
+    (ages : List InnerAges) (publication : Value) : Option Projection := do
+  let result ← replayWithCells ctx pins histories counts ages publication
+  replayFromPosterior ctx pins histories counts ages result publication
 
 noncomputable def firstWeight (histories : Histories) (counts : Counts) (prior : List (String × ℚ))
     (readouts : String → ℝ) : ℝ :=
@@ -377,22 +381,17 @@ def Consequences (ctx : Context) (histories : Histories) (counts : Counts) (proj
       (window.registration.1, window.registration.2.1)
       (ageLagWindow window.registration.2.2.1 window.registration.2.2.2) window.event (some window.historyGiven))
 
-theorem replay_sound {ctx : Context} {pins : PosteriorCustody} {histories : Histories} {counts : Counts}
-    {ages : List InnerAges} {publication : Value} {projection : Projection}
-    (fem : QoI ctx.packet ctx.lower ctx.upper)
-    (fossils : ∀ name ∈ histories.names,
-      MassBound (E2EFossilPosterior.fittedHistoryBand counts.publication counts.terms name)
-        (E2EFossilPosterior.originalCountProduct counts.terms name))
-    (accepted : replay ctx pins histories counts ages publication = some projection) :
+theorem replayFromPosterior_sound {ctx : Context} {pins : PosteriorCustody} {histories : Histories} {counts : Counts}
+    {ages : List InnerAges} {publication : Value} {result : Replayed} {projection : Projection}
+    (fitted : CellConsequences ctx pins histories counts publication result)
+    (accepted : replayFromPosterior ctx pins histories counts ages result publication = some projection) :
     Consequences ctx histories counts projection := by
-  unfold replay at accepted
-  obtain ⟨result, fitRun, remaining⟩ := Option.bind_eq_some_iff.mp accepted
-  obtain ⟨_, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  unfold replayFromPosterior at accepted
+  obtain ⟨_, _, remaining⟩ := Option.bind_eq_some_iff.mp accepted
   obtain ⟨decoded, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨_, checked, returned⟩ := Option.bind_eq_some_iff.mp remaining
   have same : decoded = projection := Option.some.inj returned
   subst projection
-  have fitted := replayWithCells_sound fem fossils fitRun
   have all : decoded.pairs.all (fun pair =>
       pair.orderings.all (checkOrder ctx histories counts ages result pair.groupIndices)) = true ∧
       decoded.windows.all (checkWindow ctx histories counts ages result) = true := by
@@ -406,6 +405,17 @@ theorem replay_sound {ctx : Context} {pins : PosteriorCustody} {histories : Hist
     have ran := List.all_eq_true.mp all.2 window member
     simp only [checkWindow, decide_eq_true_eq] at ran
     exact replayEvent_sound fitted ran.1 (fun _ same => Option.some.inj same ▸ ran.2)
+
+theorem replay_sound {ctx : Context} {pins : PosteriorCustody} {histories : Histories} {counts : Counts}
+    {ages : List InnerAges} {publication : Value} {projection : Projection}
+    (fem : QoI ctx.packet ctx.lower ctx.upper)
+    (fossils : ∀ name ∈ histories.names,
+      MassBound (E2EFossilPosterior.fittedHistoryBand counts.publication counts.terms name)
+        (E2EFossilPosterior.originalCountProduct counts.terms name))
+    (accepted : replay ctx pins histories counts ages publication = some projection) :
+    Consequences ctx histories counts projection := by
+  obtain ⟨_, fitted, checked⟩ := Option.bind_eq_some_iff.mp accepted
+  exact replayFromPosterior_sound (replayWithCells_sound fem fossils fitted) checked
 
 theorem original_registered_ordering {ctx : Context} {pins : PosteriorCustody}
     {histories : Histories} {counts : Counts} {ages : List InnerAges} {projection : Projection}
