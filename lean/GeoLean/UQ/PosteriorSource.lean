@@ -287,6 +287,26 @@ structure OriginalCertificate (source request lawBytes likelihoodBytes : List UI
   numeric_valid : packet.Valid
   request_accepts : claim.Accepts packet
 
+/-- The host measures the original digests. Lean rebuilds the certificate
+from all four byte arrays and checks the two projections and request. -/
+def replay (source request lawBytes likelihoodBytes : List UInt8) (limits : Limits) (bits : Nat)
+    (sourceDigest lawDigest likelihoodDigest : String) :
+    Option (OriginalCertificate source request lawBytes likelihoodBytes limits bits
+      sourceDigest lawDigest likelihoodDigest) :=
+  match sourceRead : decodeBytes (decodePacket bits) source limits,
+      requestRead : decodeBytes (decodeRequest bits) request limits,
+      lawRead : decodeBytes decodeLawArtifact lawBytes limits,
+      likelihoodRead : decodeBytes (decodeLikelihoodArtifact bits) likelihoodBytes limits with
+  | some packet, some claim, some law, some likelihood =>
+    if checked : claim.sourceDigest = sourceDigest ∧ packet.law.sourceDigest = lawDigest ∧
+        packet.profile.priorDigest = lawDigest ∧ packet.profile.likelihoodDigest = likelihoodDigest ∧
+        LawProjection law packet ∧ likelihood.Projects packet ∧ packet.Valid ∧ claim.Accepts packet then
+      let ⟨sourcePin, lawPin, priorPin, likelihoodPin, lawProjection, projected, valid, accepted⟩ := checked
+      some ⟨packet, claim, law, likelihood, sourceRead, requestRead, lawRead, likelihoodRead,
+        sourcePin, lawPin, priorPin, likelihoodPin, lawProjection, projected, valid, accepted⟩
+    else none
+  | _, _, _, _ => none
+
 theorem OriginalCertificate.source_meaning {source request lawBytes likelihoodBytes limits bits
     sourceDigest lawDigest likelihoodDigest}
     (certificate : OriginalCertificate source request lawBytes likelihoodBytes limits bits
@@ -325,9 +345,85 @@ theorem OriginalCertificate.sound {source request lawBytes likelihoodBytes limit
       PosteriorConclusion certificate.packet :=
   ⟨certificate.source_meaning, packet_sound certificate.packet certificate.numeric_valid⟩
 
+abbrev Parameters (packet : Packet) :=
+  Set.Icc (packet.profile.domain.lower : ℝ) (packet.profile.domain.upper : ℝ)
+
+structure Application (packet : Packet) (prior : Measure (Parameters packet))
+    (exact approximate test : Parameters packet → ℝ) (computed : ℝ) : Prop where
+  exact_integrable : Integrable exact prior
+  approximate_integrable : Integrable approximate prior
+  exact_moment_integrable : Integrable (fun x => test x * exact x) prior
+  approximate_moment_integrable : Integrable (fun x => test x * approximate x) prior
+  test_measurable : AEMeasurable test prior
+  exact_nonnegative : 0 ≤ᵐ[prior] exact
+  approximate_nonnegative : 0 ≤ᵐ[prior] approximate
+  exact_normalizer : (∫ x, exact x ∂prior) = (packet.profile.exactNormalizer : ℝ)
+  approximate_normalizer : (∫ x, approximate x ∂prior) = (packet.profile.approximateNormalizer : ℝ)
+  exact_moment : (∫ x, test x * exact x ∂prior) = (packet.profile.exactUnnormalizedExpectation : ℝ)
+  approximate_moment :
+    (∫ x, test x * approximate x ∂prior) = (packet.profile.approximateUnnormalizedExpectation : ℝ)
+  computed_gap :
+    |(∫ x, test x ∂normalizedPosterior prior approximate (packet.profile.approximateNormalizer : ℝ)) -
+        computed| ≤ (packet.profile.approximationError : ℝ) + (packet.channels.total : ℝ)
+
+private theorem integrable_normalized_test {Θ : Type*} [MeasurableSpace Θ]
+    {prior : Measure Θ} {likelihood test : Θ → ℝ} {normalizer : ℝ}
+    (measurable : AEMeasurable likelihood prior) (nonnegative : 0 ≤ᵐ[prior] likelihood)
+    (positive : 0 < normalizer) (moment : Integrable (fun x => test x * likelihood x) prior) :
+    Integrable test (normalizedPosterior prior likelihood normalizer) := by
+  rw [normalizedPosterior, integrable_withDensity_iff_integrable_smul₀'
+    (measurable.div_const normalizer).ennreal_ofReal
+    (Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)]
+  refine (moment.div_const normalizer).congr ?_
+  filter_upwards [nonnegative] with x nonnegativeAt
+  simp [ENNReal.toReal_ofReal (div_nonneg nonnegativeAt positive.le), smul_eq_mul]
+  ring
+
+/-- Bind normalization and expectation transport to the same concrete
+likelihoods and moments, keeping application evidence explicit. -/
+theorem OriginalCertificate.application_sound {source request lawBytes likelihoodBytes limits bits
+    sourceDigest lawDigest likelihoodDigest}
+    (certificate : OriginalCertificate source request lawBytes likelihoodBytes limits bits
+      sourceDigest lawDigest likelihoodDigest)
+    (prior : Measure (Parameters certificate.packet)) [IsProbabilityMeasure prior]
+    {exact approximate test : Parameters certificate.packet → ℝ} {computed : ℝ}
+    (application : Application certificate.packet prior exact approximate test computed) :
+    let p := certificate.packet.profile
+    let exactLaw := normalizedPosterior prior exact (p.exactNormalizer : ℝ)
+    let approximateLaw := normalizedPosterior prior approximate (p.approximateNormalizer : ℝ)
+    Meaning source request lawBytes likelihoodBytes limits bits sourceDigest lawDigest likelihoodDigest ∧
+      IsProbabilityMeasure exactLaw ∧ IsProbabilityMeasure approximateLaw ∧
+      Integrable test exactLaw ∧ Integrable test approximateLaw ∧
+      (∫ x, test x ∂exactLaw) = (p.exactUnnormalizedExpectation : ℝ) / (p.exactNormalizer : ℝ) ∧
+      |(∫ x, test x ∂exactLaw) - computed| ≤ (certificate.claim.endToEndUpper : ℝ) := by
+  let p := certificate.packet.profile
+  obtain ⟨_, positive, exactLower, approxLower, _⟩ := certificate.numeric_valid.2.2
+  have exactPositive : (0 : ℝ) < (p.exactNormalizer : ℝ) := by exact_mod_cast positive.trans_le exactLower
+  have approxPositive : (0 : ℝ) < (p.approximateNormalizer : ℝ) := by
+    exact_mod_cast positive.trans_le approxLower
+  have exactMeasurable := application.exact_integrable.1.aemeasurable
+  have approximateMeasurable := application.approximate_integrable.1.aemeasurable
+  have transport := certificate.sound.2 prior exact approximate test exactMeasurable
+    approximateMeasurable application.test_measurable application.exact_nonnegative
+    application.approximate_nonnegative application.exact_normalizer application.approximate_normalizer
+    application.exact_moment application.approximate_moment computed application.computed_gap
+  refine ⟨certificate.source_meaning,
+    normalizedPosterior_isProbability application.exact_integrable application.exact_nonnegative
+      application.exact_normalizer exactPositive,
+    normalizedPosterior_isProbability application.approximate_integrable application.approximate_nonnegative
+      application.approximate_normalizer approxPositive,
+    integrable_normalized_test exactMeasurable application.exact_nonnegative exactPositive
+      application.exact_moment_integrable,
+    integrable_normalized_test approximateMeasurable application.approximate_nonnegative approxPositive
+      application.approximate_moment_integrable,
+    ?_, transport.trans (by exact_mod_cast certificate.request_accepts.2.1)⟩
+  rw [integral_normalizedPosterior exactMeasurable application.exact_nonnegative exactPositive,
+    application.exact_moment]
+
 #print axioms packet_sound
 #print axioms OriginalCertificate.source_meaning
 #print axioms meaning_sound
 #print axioms OriginalCertificate.sound
+#print axioms OriginalCertificate.application_sound
 
 end GeoLean.UQ.PosteriorSource

@@ -293,18 +293,22 @@ def PrimalDualConclusion (packet : Packet) : Prop :=
     (packet.profile.dualBound : ℝ) - (packet.profile.feasibleValue : ℝ) =
       (packet.profile.dualityGap : ℝ)
 
-def RobustConclusion (packet : Packet) : Prop :=
-  PrimalDualConclusion packet ∧
-    ∀ (law : Measure (Set.Icc (packet.profile.domain.lower : ℝ)
-        (packet.profile.domain.upper : ℝ))) [IsProbabilityMeasure law],
+abbrev Parameters (packet : Packet) :=
+  Set.Icc (packet.profile.domain.lower : ℝ) (packet.profile.domain.upper : ℝ)
+
+def GlobalUpper (packet : Packet) (upper : ℝ) : Prop :=
+  ∀ (law : Measure (Parameters packet)) [IsProbabilityMeasure law],
       Integrable (fun point => quadraticReal packet.profile.objective point.1) law →
       Integrable (fun point => affineReal packet.profile.moment point.1) law →
       (∫ point, affineReal packet.profile.moment point.1 ∂law) =
         (packet.profile.momentTarget : ℝ) →
-      (∫ point, quadraticReal packet.profile.objective point.1 ∂law) ≤
-        (packet.profile.endToEndUpper : ℝ)
+      (∫ point, quadraticReal packet.profile.objective point.1 ∂law) ≤ upper
 
-theorem packet_sound (packet : Packet) (valid : packet.Valid) : RobustConclusion packet := by
+def RobustConclusion (packet : Packet) : Prop :=
+  PrimalDualConclusion packet ∧ GlobalUpper packet (packet.profile.endToEndUpper : ℝ)
+
+theorem packet_dual_sound (packet : Packet) (valid : packet.Valid) :
+    PrimalDualConclusion packet ∧ GlobalUpper packet (packet.profile.dualBound : ℝ) := by
   rcases valid with ⟨channels, confidence, profileValid⟩
   rcases profileValid with ⟨domain, numericalNonnegative, residual, primalLower, primalUpper,
     primalMoment, primalObjective, dualValue, feasibleDual, gapNonnegative, gapExact, endComposition⟩
@@ -385,12 +389,15 @@ theorem packet_sound (packet : Packet) (valid : packet.Valid) : RobustConclusion
   have dualValueReal : (packet.profile.dual.intercept : ℝ) +
       (packet.profile.dual.slope : ℝ) * (packet.profile.momentTarget : ℝ) =
       (packet.profile.dualBound : ℝ) := by exact_mod_cast dualValue.symm
-  rw [dualValueReal] at dualUpper
-  have numericalReal : (0 : ℝ) ≤ (packet.channels.total : ℝ) := by
-    exact_mod_cast numericalNonnegative
-  have endReal : (packet.profile.dualBound : ℝ) + (packet.channels.total : ℝ) =
-      (packet.profile.endToEndUpper : ℝ) := by exact_mod_cast endComposition.symm
-  nlinarith
+  simpa only [dualValueReal] using dualUpper
+
+theorem packet_sound (packet : Packet) (valid : packet.Valid) : RobustConclusion packet := by
+  obtain ⟨primal, dual⟩ := packet_dual_sound packet valid
+  have upper : (packet.profile.dualBound : ℝ) ≤ (packet.profile.endToEndUpper : ℝ) := by
+    rcases valid.2.2 with ⟨_, numerical, _, _, _, _, _, _, _, _, _, endToEnd⟩
+    exact_mod_cast (by rw [endToEnd]; exact le_add_of_nonneg_right numerical :
+      packet.profile.dualBound ≤ packet.profile.endToEndUpper)
+  exact ⟨primal, fun law _ objective moment fixed => (dual law objective moment fixed).trans upper⟩
 
 def Meaning (source request lawBytes dualBytes : List UInt8) (limits : Limits) (bits : Nat)
     (sourceDigest lawDigest dualDigest : String) : Prop :=
@@ -424,6 +431,23 @@ structure OriginalCertificate (source request lawBytes dualBytes : List UInt8)
   dual_projection : dual.Projects packet
   numeric_valid : packet.Valid
   request_accepts : claim.Accepts packet
+
+def replay (source request lawBytes dualBytes : List UInt8) (limits : Limits) (bits : Nat)
+    (sourceDigest lawDigest dualDigest : String) :
+    Option (OriginalCertificate source request lawBytes dualBytes limits bits sourceDigest lawDigest dualDigest) :=
+  match sourceRead : decodeBytes (decodePacket bits) source limits,
+      requestRead : decodeBytes (decodeRequest bits) request limits,
+      lawRead : decodeBytes decodeLawArtifact lawBytes limits,
+      dualRead : decodeBytes (decodeDualArtifact bits) dualBytes limits with
+  | some packet, some claim, some law, some dual =>
+    if checked : claim.sourceDigest = sourceDigest ∧ packet.law.sourceDigest = lawDigest ∧
+        packet.profile.dualWitnessDigest = dualDigest ∧ LawProjection law packet ∧ dual.Projects packet ∧
+        packet.Valid ∧ claim.Accepts packet then
+      let ⟨sourcePin, lawPin, dualPin, lawProjection, dualProjection, valid, accepted⟩ := checked
+      some ⟨packet, claim, law, dual, sourceRead, requestRead, lawRead, dualRead,
+        sourcePin, lawPin, dualPin, lawProjection, dualProjection, valid, accepted⟩
+    else none
+  | _, _, _, _ => none
 
 theorem OriginalCertificate.source_meaning {source request lawBytes dualBytes limits bits
     sourceDigest lawDigest dualDigest}
@@ -462,10 +486,48 @@ theorem OriginalCertificate.sound {source request lawBytes dualBytes limits bits
       RobustConclusion certificate.packet :=
   ⟨certificate.source_meaning, packet_sound certificate.packet certificate.numeric_valid⟩
 
+/-- The primal point supplies an admissible probability measure attaining
+the declared feasible value in the same continuous-domain moment class. -/
+def FeasibleValueAttained (packet : Packet) : Prop :=
+  ∃ law : Measure (Parameters packet), IsProbabilityMeasure law ∧
+    Integrable (fun x => quadraticReal packet.profile.objective x.val) law ∧
+    Integrable (fun x => affineReal packet.profile.moment x.val) law ∧
+    (∫ x, affineReal packet.profile.moment x.val ∂law) = (packet.profile.momentTarget : ℝ) ∧
+    (∫ x, quadraticReal packet.profile.objective x.val ∂law) = (packet.profile.feasibleValue : ℝ)
+
+theorem feasible_value_attained {packet : Packet} (primal : PrimalDualConclusion packet) :
+    FeasibleValueAttained packet := by
+  let x : Parameters packet := ⟨(packet.profile.primalPoint : ℝ), primal.1, primal.2.1⟩
+  refine ⟨Measure.dirac x, inferInstance, ?_, ?_, ?_, ?_⟩
+  · apply integrable_dirac
+    simp
+  · apply integrable_dirac
+    simp
+  · rw [integral_dirac]; exact primal.2.2.1
+  · rw [integral_dirac]; exact primal.2.2.2.1
+
+theorem OriginalCertificate.global_bounds {source request lawBytes dualBytes limits bits
+    sourceDigest lawDigest dualDigest}
+    (certificate : OriginalCertificate source request lawBytes dualBytes limits bits
+      sourceDigest lawDigest dualDigest) :
+    Meaning source request lawBytes dualBytes limits bits sourceDigest lawDigest dualDigest ∧
+      PrimalDualConclusion certificate.packet ∧ FeasibleValueAttained certificate.packet ∧
+      GlobalUpper certificate.packet (certificate.packet.profile.dualBound : ℝ) ∧
+      GlobalUpper certificate.packet (certificate.claim.endToEndUpper : ℝ) := by
+  obtain ⟨primal, dual⟩ := packet_dual_sound certificate.packet certificate.numeric_valid
+  have requested : (certificate.packet.profile.endToEndUpper : ℝ) ≤
+      (certificate.claim.endToEndUpper : ℝ) := by exact_mod_cast certificate.request_accepts.2.1
+  have endToEnd := (packet_sound certificate.packet certificate.numeric_valid).2
+  exact ⟨certificate.source_meaning, primal, feasible_value_attained primal, dual,
+    fun law _ objective moment fixed => (endToEnd law objective moment fixed).trans requested⟩
+
 #print axioms quadratic_nonnegative_on_interval
+#print axioms packet_dual_sound
 #print axioms packet_sound
 #print axioms OriginalCertificate.source_meaning
 #print axioms meaning_sound
 #print axioms OriginalCertificate.sound
+#print axioms feasible_value_attained
+#print axioms OriginalCertificate.global_bounds
 
 end GeoLean.UQ.RobustSource

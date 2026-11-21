@@ -194,6 +194,14 @@ formal consumers and preserve original theorem statements and provenance.
   consumer needs candidate-specific marginal and execution evidence.
   [Execution theorem](../lean/GeoLean/UQ/ForwardExecution.lean)
   · [Development handoff](../release/formal-handoffs/GL-W45-A01/local-forward-execution.json)
+- `GL-W45-A02` replays the continuous posterior and global dual certificates
+  from their original requests and artifacts. The continuous fixture proves
+  a normalized atomless posterior with mean `32/63`, an exact global dual
+  bound with an attaining feasible law, and refusal of a dual whose residual
+  fails at its interior vertex. Candidate-specific application evidence
+  remains open.
+  [Replay procedure](proof-environment.md#continuous-posterior-and-global-dual)
+  · [Development handoff](../release/formal-handoffs/GL-W45-A02/local-continuous-uq.json)
 - `GL-E2E-FORWARD-UQ` binds the forward publication to the source and
   execution protocols, the separate numerical request, and the registered
   FEM loads. Its proof covers the exact diffusion mean and both reservoirs
