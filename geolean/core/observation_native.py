@@ -23,10 +23,8 @@ _REFUSALS = {
 }
 
 
-def render_source(protocol, context, chronology, fossils, publication, *, budget, refusal=None, fitted=False):
-    """Check the supplied table against reconstructed source quantities in Lean."""
-    limits = budget.limits
-    source_limit = min(_SOURCE_LIMIT, limits.bytes)
+def publication_literal(publication, limits):
+    """Render the exact published summary, temporal identities and count bounds."""
     expected = decode(publication, limits)
     require(type(expected) is dict and set(expected) == {"dates", "temporal_targets", "count_bands"},
             "OBSERVATION_PUBLICATION")
@@ -51,12 +49,6 @@ def render_source(protocol, context, chronology, fossils, publication, *, budget
         require(width <= min(256, limits.input_integer_bits), "OBSERVATION_PUBLICATION_RATIONAL")
         return f"(({amount.numerator} : ℚ) / {amount.denominator})"
 
-    def csv_literal(raw):
-        require(type(raw) is bytes and 0 < len(raw) <= min(16_384, limits.bytes),
-                "OBSERVATION_CSV_BYTES")
-        require(all(32 <= byte <= 126 or byte == 10 for byte in raw), "OBSERVATION_CSV_ASCII")
-        return json.dumps(raw.decode("ascii"))
-
     date_fields = ("group", "size", "mass", "mean_bp", "mean_ce", "variance")
     dates = []
     for row in entries("dates", date_fields):
@@ -72,8 +64,23 @@ def render_source(protocol, context, chronology, fossils, publication, *, budget
         f"⟨{quote(row['observation'])}, {quote(row['history'])}, {rational(row['lower'])}, {rational(row['upper'])}⟩"
         for row in entries("count_bands", ("observation", "history", "lower", "upper"))
     ]
+    return f"⟨[{', '.join(dates)}], [{', '.join(temporal)}], [{', '.join(bands)}]⟩"
+
+
+def render_source(protocol, context, chronology, fossils, publication, *, budget, refusal=None, fitted=False):
+    """Check the supplied table against reconstructed source quantities in Lean."""
+    limits = budget.limits
+    source_limit = min(_SOURCE_LIMIT, limits.bytes)
+    requested = publication_literal(publication, limits)
+
+    def csv_literal(raw):
+        require(type(raw) is bytes and 0 < len(raw) <= min(16_384, limits.bytes),
+                "OBSERVATION_CSV_BYTES")
+        require(all(32 <= byte <= 126 or byte == 10 for byte in raw), "OBSERVATION_CSV_ASCII")
+        return json.dumps(raw.decode("ascii"))
+
     csv_inputs = (csv_literal(chronology), csv_literal(fossils))
-    pins = ", ".join(quote(raw_digest(value)) for value in (protocol, chronology, fossils))
+    pins = ", ".join(json.dumps(raw_digest(value)) for value in (protocol, chronology, fossils))
     require(refusal is None or (type(refusal) is str and refusal in _REFUSALS), "OBSERVATION_PROFILE")
     require(not fitted or refusal is None, "OBSERVATION_PROFILE")
     parts = [
@@ -91,7 +98,7 @@ set_option maxHeartbeats 8000000
 def chronology : List UInt8 := Canonical.toBytes {csv_inputs[0]}.toList
 def fossils : List UInt8 := Canonical.toBytes {csv_inputs[1]}.toList
 def pins : SourcePins := ⟨{pins}⟩
-def requested : Publication := ⟨[{", ".join(dates)}], [{", ".join(temporal)}], [{", ".join(bands)}]⟩
+def requested : Publication := {requested}
 
 def decodedDates := GeoLean.Statistics.E2EChronologyObservations.reconstruct protocolValue chronology
 def decodedFossils := readOriginalRoster fossils

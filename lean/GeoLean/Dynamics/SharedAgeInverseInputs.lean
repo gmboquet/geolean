@@ -152,18 +152,18 @@ before handing the resolved inputs to the inverse report checker. -/
 def resolve (limits : Limits) (bits resultBits : ℕ) (pins : Custody) (raw : OriginalRequest)
     (witnesses : Witnesses) : Option Resolved := do
   guard (pins.ageSources.chronology = pins.observations.chronology)
-  let protocol ← readValue limits raw.inverse.protocol
-  let alignment ← readValue limits raw.inverse.alignment
   let numerical ← readValue limits raw.inverse.numerical
   let request ← readValue limits raw.inverse.request
+  let fem ← MixedSquareReplay.replay bits numerical request witnesses.bounds
   let registration ← readValue limits raw.inverse.registration
   let affine ← readValue limits raw.inverse.affine
   let base ← readValue limits raw.inverse.baseTrajectory
   let publication ← readValue limits raw.inverse.basePublication
-  let observationContext ← readValue limits raw.observationContext
-  let fem ← MixedSquareReplay.replay bits numerical request witnesses.bounds
   let trajectory ← RegisteredFEMPublication.replay bits resultBits pins.ageSources.forcing pins.ageSources.affineSource
     numerical registration affine base publication fem.packet fem.claim
+  let protocol ← readValue limits raw.inverse.protocol
+  let alignment ← readValue limits raw.inverse.alignment
+  let observationContext ← readValue limits raw.observationContext
   let groups ← readOriginalGroups bits protocol alignment pins.ageSources raw.inverse.affine
     raw.inverse.chronology raw.inverse.readouts
   let observed ← E2EObservationReplay.replay pins.observations protocol observationContext
@@ -194,17 +194,17 @@ theorem resolve_sound {limits bits resultBits pins raw witnesses result}
     Checks pins raw witnesses result := by
   unfold resolve at accepted
   obtain ⟨_, _, remaining⟩ := Option.bind_eq_some_iff.mp accepted
-  obtain ⟨protocol, protocolRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
-  obtain ⟨alignment, alignmentRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨numerical, numericalRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨request, requestRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨fem, femRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨registration, registrationRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨affine, affineRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨base, baseRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨publication, publicationRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
-  obtain ⟨observationContext, contextRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
-  obtain ⟨fem, femRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨trajectory, trajectoryRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨protocol, protocolRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨alignment, alignmentRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨observationContext, contextRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨groups, groupRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨observed, observedRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨_, fitRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
