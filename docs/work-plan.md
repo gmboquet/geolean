@@ -158,6 +158,13 @@ formal consumers and preserve original theorem statements and provenance.
   conflicting or forbidden named axiom reports. A whole-bundle kernel
   artifact and installed replay remain open.
   [Assumption receipt replay](../release/formal-handoffs/GL-W07-A01/local-assumption-receipt.json)
+- `GL-W03-A01` checks the exact retained graph packets. The confirmed
+  root theorem binds whole-inventory object digests and the selected typed
+  closure to the original bytes. The order theorem preserves the checked
+  dependency schedule, resolved entries, and verdict when object storage
+  order changes. Host qualification and the W02 handoff remain open.
+  [Typed graph replay](../release/formal-handoffs/GL-W03-A01/local-confirmed-graph.json)
+  · [Replay procedure](proof-environment.md#original-typed-object-graphs)
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect
