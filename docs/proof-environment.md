@@ -382,6 +382,34 @@ theorem to an actual study requires the candidate's procedure, law and
 event evidence, including evidence for each marginal bound.
 [Joint-risk proof and replay record](../release/formal-handoffs/GL-W44-A04/local-joint-risk.json)
 
+## Controlled study proof graph
+
+Run the common graph binding checks from the GeoLean root.
+
+```sh
+"$LAKE" build +GeoLean.Proof.ControlledStudy
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/ControlledStudyGraph.lean
+```
+
+The verifier supplies the selected root, candidate scope, and each branch's
+original request identity, theorem name and profile. The binding requires
+the full branch roster, distinct proof roots and receipt identities, and
+matching candidate, protocol, law, target, environment and trust snapshot.
+It compares the required receipt links with direct references in the actual
+selected graph. A derivation of the root proposition requires the measured
+object hashes, the profile's branch proofs, and the proof rule that
+combines them for the selected root.
+
+The structural fixture exercises the generated-root reader and rejects a
+missing branch, a different candidate, a substituted receipt and a missing
+direct edge even when the upstream root remains reachable. Lean also reads
+the original `native_graph.json` at SciCert commit
+`70bedd863f9854d7c922280b2efc7a35a4ca5fca`. Its four unselected bounded-IID
+nodes cover individual targets and carry empty dependency lists. The archived
+graph fails the eight-branch binding. The proof fixture and archive replay
+leave the current candidate's branch proofs and scientific composition open.
+[Graph binding and archive record](../release/formal-handoffs/GL-W48-E2E01/local-controlled-study-graph.json)
+
 The development command resolves the archived inverse inputs and checks
 the forward publication on the exact same execution protocol. It refuses
 a separately valid forward publication tied to a different protocol. The

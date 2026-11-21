@@ -297,6 +297,11 @@ import GeoLean.Historical.SharedStudyIdentification
 #print axioms GeoLean.Statistics.AdaptiveComposition.stopped_budget
 #print axioms GeoLean.Statistics.AdaptiveComposition.stopped_selected_failure_coverage
 #print axioms GeoLean.Statistics.AdaptiveCompositionSource.OriginalCertificate.sound
+#print axioms GeoLean.Proof.ControlledStudy.bind_sound
+#print axioms GeoLean.Proof.ControlledStudy.required_edge
+#print axioms GeoLean.Proof.ControlledStudy.replay_sound
+#print axioms GeoLean.Proof.ControlledStudy.Rules.all
+#print axioms GeoLean.Proof.ControlledStudy.compose
 #print axioms GeoLean.Dynamics.AffineForcedFlow.exists_history_solution
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.splitAcquisitionAgeControl_replayed
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.registeredDyadicCells_sound

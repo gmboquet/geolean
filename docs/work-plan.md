@@ -339,3 +339,12 @@ formal consumers and preserve original theorem statements and provenance.
   Candidate-specific law, procedure and marginal witness binding remain open.
   [Joint-risk proof and replay](../release/formal-handoffs/GL-W44-A04/local-joint-risk.json)
   · [Replay procedure](proof-environment.md#joint-risk-under-adaptation)
+- `GL-W48-E2E01` reconstructs the selected common graph from original bytes
+  and checks all eight branch roots and their required direct edges. It
+  compares each handoff with the selected candidate, request, environment
+  and trust scope. The composition theorem requires confirmed object hashes
+  and proofs of the exact branch and root propositions. The archived graph
+  supplies four marginal bounded-IID nodes only. Replaying the full
+  candidate still requires the same-candidate branch proofs and root rule.
+  [Graph binding and archive replay](../release/formal-handoffs/GL-W48-E2E01/local-controlled-study-graph.json)
+  · [Replay procedure](proof-environment.md#controlled-study-proof-graph)

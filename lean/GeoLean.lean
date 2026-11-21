@@ -2,6 +2,7 @@ import GeoLean.Wire.CanonicalCompleteness
 import GeoLean.Wire.DocumentAssembly
 import GeoLean.Wire.Graph.GeneratedView
 import GeoLean.Wire.Graph.PresentationEncoding
+import GeoLean.Proof.ControlledStudy
 import GeoLean.Wire.IEEE
 import GeoLean.Wire.Scientific.Requests
 import GeoLean.Wire.Scientific.Objects.Packets
