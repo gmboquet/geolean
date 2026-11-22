@@ -154,12 +154,12 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-38"
+      "GL-W38-A01-CHANGE-39"
     ],
-    "exit_evidence": "An audited exact domain admission rule with an original frame and rational lower and upper coordinate values.",
-    "procedure": "Add a total RectangularDomain checker for exact rational coordinate bounds in the selected frame. Use finite coordinate ordering to construct the checked domain and prove both original bounds survive.",
+    "exit_evidence": "An audited admitted-domain membership theorem with original source endpoints.",
+    "procedure": "Use the exact decoded bounds and existing RectangularDomain membership denotation. Prove that membership in the selected rectangle means exactly the original coordinate inequalities.",
     "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-A01-CHANGE-39"
+    "task": "GL-W38-A01-CHANGE-40"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -993,6 +993,36 @@
       "sha256": "sha256:dd328c8bf7055c6e98ab8f7813a9417879191deb01ae4b9be2a2a29ab8597b95",
       "task": "GL-W04-A01-AUDIT"
     }
+  },
+  "rectangular_domain_admission": {
+    "audit": {
+      "GeoLean.General.RectangularDomain.fromBounds_accepts": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.RectangularDomain.fromBounds_exact": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "ff692b3efb173cba0604725e1f01e5f3e93330f1",
+    "build_command": "lake build +GeoLean.General.ScientificTypes +GeoLean.Scientific.UnitFEMMeanSource",
+    "compiled_object_sha256": "sha256:fbbe47c36b1b17f7156c8570c20d65dc7f393756df7a213144ae45351a29862f",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-38"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:56c4f97d509303e3b8b392659ebb2cf9cae4679d27a71d1e041103f0c93b75f4",
+    "statement": "The total rectangular domain checker accepts exactly ordered lower and upper coordinates in the selected frame and retains both original rational coordinate functions.",
+    "task": "GL-W38-A01-CHANGE-39"
   },
   "referenced_elaboration": {
     "audit": {
