@@ -381,10 +381,13 @@ formal consumers and preserve original theorem statements and provenance.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
 - `GL-W38-A02-CHANGE-01` proves that two distinct values in the actual
   variational output image force the explicit set-valued mode.
-- `GL-W38-A02-CHANGE-02` depends on CHANGE-01. In
-  `General/ScientificTypes.lean`, recover a nonempty image in both modes
-  and obtain an actual solving state. Prove that a model without
-  solutions cannot carry a resolved target.
+- `GL-W38-A02-CHANGE-02` proves that both target modes have an actual
+  output and solving state. A model without a solution admits no resolved
+  target.
+- `GL-W38-A02-CHANGE-03` uses CHANGE-01 and CHANGE-02. In
+  `VariationalTargetModes.lean`, use a zero form and zero load with an
+  identity QoI to witness two outputs. Change the load to the identity to
+  show the resulting model admits no resolved target. Audit both outcomes.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

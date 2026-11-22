@@ -1,12 +1,54 @@
 {
-  "continuation": {
+  "actual_solution": {
+    "audit": {
+      "GeoLean.General.ResolvedVariationalTarget.actual_solution_exists": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ResolvedVariationalTarget.isEmpty_of_no_solution": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ResolvedVariationalTarget.values_nonempty": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "aeb670857d0813671f77fed7530c8903110c9db3",
+    "build_command": "lake build +GeoLean.General.ScientificTypes",
+    "compiled_object_sha256": "sha256:6a8ce488b92858e561deada0a01f6d396029bd47c0d634afe36c178ef9be601d",
     "depends_on": [
       "GL-W38-A02-CHANGE-01"
     ],
-    "exit_evidence": "An audited nonvacuity theorem for the model solution and output image, with refusal of a model without solutions.",
-    "procedure": "Recover a nonempty output image in both modes. Invert image membership to obtain an actual variational solution, and prove an empty solution set cannot carry a resolved target.",
     "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:fbd8fb9f7b4ecc843aa80a1c97c6ed34425bcc6af0e5de81590ba19eaf701861",
+    "statement": "Both resolved target modes have an actual output value realized by a solving state. If no solving state exists, the type of resolved targets is empty.",
     "task": "GL-W38-A02-CHANGE-02"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W38-A02-CHANGE-01",
+      "GL-W38-A02-CHANGE-02"
+    ],
+    "exit_evidence": "Named positive set-valued and adverse empty-model fixture proofs.",
+    "procedure": "Check an identity QoI for a zero-form zero-load model with two actual outputs. Use a zero form and identity load to prove no resolved target can be supplied. Audit both original model equations and outcomes.",
+    "source": "tests/lean/accept/VariationalTargetModes.lean",
+    "task": "GL-W38-A02-CHANGE-03"
   },
   "distinct_output_mode": {
     "audit": {
