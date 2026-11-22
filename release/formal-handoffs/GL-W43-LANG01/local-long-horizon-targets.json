@@ -1,11 +1,43 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W43-LANG01-HORIZON-CHANGE-04"
+    ],
+    "exit_evidence": "Original-byte replay with bounded rational and discrete inputs, disjoint tagged shapes and audited correspondence.",
+    "procedure": "Decode the independently selected request and submitted report from original strict JSON, bind the selected admission limit and export the original result and proofs through GeoLean.",
+    "source": "lean/GeoLean/Dynamics/DoublingHorizon.lean",
+    "task": "GL-W43-LANG01-HORIZON-CHANGE-05"
+  },
+  "exact_selected_target_certificate": {
+    "audit": {
+      "GeoLean.Dynamics.DoublingHorizon.Certificate.mathematical_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DoublingHorizon.Target.report_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c97909e0eb3244813dd812bacfefbff7dd4a9da4",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43DoublingTarget.olean PROJECT/lean/GeoLean/Dynamics/DoublingHorizon.lean",
+    "compiled_object_sha256": "sha256:48d4d3c36f141fd1c2939944bb19f04f98a1805a6d8d8ca6022929a8a1cdba32",
+    "depends_on": [
       "GL-W43-LANG01-HORIZON-CHANGE-03"
     ],
-    "exit_evidence": "Typed verifier and mathematical result for each accepted target class plus explicit refusal of scope, law, transient and generic report substitutions.",
-    "procedure": "Select and check each target independently with original model, observable, initial or ensemble identity, exact metric, window, transient policy, law status and proof authority. Tie each report to its distinct real proposition and bound computation by an independent step maximum.",
     "source": "lean/GeoLean/Dynamics/DoublingHorizon.lean",
+    "source_sha256": "sha256:53794f12fcb8d338303917f65486ecc22ceed3044f7eb521f7968f793ea98665",
+    "statement": "A typed verifier requires exact independent source indices for model, observable, assumptions and initial or law. Each target carries its own exact report, authority, stationarity status and transient policy. The verifier enforces the finite-work bound before constructing the report and proves the corresponding real property.",
     "task": "GL-W43-LANG01-HORIZON-CHANGE-04"
   },
   "format": "geolean-local-long-horizon-targets/1",
