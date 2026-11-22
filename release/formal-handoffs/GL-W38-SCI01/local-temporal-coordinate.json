@@ -358,15 +358,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-SCI01-CHANGE-12",
-      "GL-W38-SCI01-CHANGE-24",
-      "GL-W38-SCI01-CHANGE-26",
-      "GL-W38-SCI01-CHANGE-27"
+      "GL-W38-SCI01-AUDIT",
+      "GL-W04-A01-HANDOFF"
     ],
-    "exit_evidence": "The formal scope records exact source checks, proved real chronology and rigid spatial interpretations, and surviving scientific and installed premises.",
-    "procedure": "Audit the original bounded temporal and age-depth entry and the exact real moving-frame support. Preserve independent geological calibration and installed proof requests.",
+    "procedure": "Use the exact candidate inputs and W04-A01 source replay prerequisite before publication.",
     "source": "release/formal-handoffs/GL-W38-SCI01/local-temporal-coordinate.json",
-    "task": "GL-W38-SCI01-CHANGE-28"
+    "status": "pending_candidate_correspondence",
+    "task": "GL-W38-SCI01-HANDOFF"
   },
   "exact_continuous_and_hiatus_contacts": {
     "audit": {
@@ -478,6 +476,31 @@
     "task": "GL-W38-SCI01-CHANGE-05"
   },
   "format": "geolean-local-formal-scope/0.1",
+  "local_temporal_archive_and_rigid_frame_audit": {
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-12",
+      "GL-W38-SCI01-CHANGE-24",
+      "GL-W38-SCI01-CHANGE-26",
+      "GL-W38-SCI01-CHANGE-27"
+    ],
+    "linked_evidence": [
+      "actual_temporal_support_measure_and_mean_audit",
+      "original_archive_bytes_selected_raw_section",
+      "original_archive_sample_entry_soundness",
+      "exact_original_archive_depth_fixture",
+      "timed_rigid_frame_real_geometry",
+      "timed_frame_exact_reference_guard",
+      "original_timed_frame_fixture"
+    ],
+    "remaining": [
+      "Independent geological age-depth and spatial frame calibration for the original study.",
+      "Geological deformation and transport across uncertain motion histories outside the selected rigid isometry scope.",
+      "Exact installed source-proof correspondence after GL-W04-A01-HANDOFF."
+    ],
+    "scope": "The exact original temporal axes, finite-duration average, selected archive depth, chronology and two distinct real scoped frame maps retain their original references and proofs.",
+    "source_revision": "6287e18f39935f339e74478f86e0a844d5967a23",
+    "task": "GL-W38-SCI01-CHANGE-28"
+  },
   "original_accepted_segment_real_age_order": {
     "audit": {
       "GeoLean.Statistics.ChronologyOriginals.reconstruct_sound": {
