@@ -1482,9 +1482,12 @@ formal consumers and preserve original theorem statements and provenance.
   nonnegative receiver means.
 - `GL-W42-SCI01-CHANGE-02` uses CHANGE-01. Local receiver accuracy
   requires a separate bound for every positively overlapping donor.
-- `GL-W42-SCI01-CHANGE-03` uses CHANGE-02. Derive overlap weights
-  from actual selected half-open cell geometry and prove real measure
-  correspondence.
+- `GL-W42-SCI01-CHANGE-03` uses CHANGE-02. The actual half-open
+  cell widths and intersections realize the computed rational overlap
+  measures.
+- `GL-W42-SCI01-CHANGE-04` uses CHANGE-03. Bind the independent grids,
+  exact source field, disjoint cell rosters and balanced geometry before
+  checking the receiver field.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

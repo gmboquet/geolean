@@ -1,6 +1,8 @@
 import GeoLean.Analysis
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 namespace GeoLean.FEM.ConservativeCellTransfer
+open MeasureTheory
 open scoped BigOperators
 
 structure Weights (Source Destination : Type*) where
@@ -71,8 +73,38 @@ theorem Weights.remap_local_error (weights : Weights Source Destination) (balanc
         simp [absent]
     _ = _ := by rw [← Finset.sum_mul, balanced.destination_partition, mul_comm]
 
+structure Interval where
+  lower : ℚ
+  upper : ℚ
+  deriving DecidableEq
+
+def Interval.domain (interval : Interval) : Set ℝ :=
+  Set.Ico (interval.lower : ℝ) (interval.upper : ℝ)
+
+def Interval.width (interval : Interval) : ℚ := interval.upper - interval.lower
+
+def Interval.overlapWidth (receiver donor : Interval) : ℚ :=
+  max (min receiver.upper donor.upper - max receiver.lower donor.lower) 0
+
+theorem Interval.width_is_measure (interval : Interval) (ordered : interval.lower ≤ interval.upper) :
+    volume.real interval.domain = (interval.width : ℝ) := by
+  rw [domain, Real.volume_real_Ico_of_le (by exact_mod_cast ordered), width, Rat.cast_sub]
+
+theorem Interval.overlap_is_measure (receiver donor : Interval) :
+    volume.real (receiver.domain ∩ donor.domain) = (receiver.overlapWidth donor : ℝ) := by
+  simp only [domain, Set.Ico_inter_Ico, Real.volume_real_Ico,
+    overlapWidth, Rat.cast_sub, Rat.cast_min, Rat.cast_max, Rat.cast_zero]
+
+def intervalWeights (source : Source → Interval) (destination : Destination → Interval) :
+    Weights Source Destination where
+  sourceVolume donor := (source donor).width
+  destinationVolume receiver := (destination receiver).width
+  overlap receiver donor := (destination receiver).overlapWidth (source donor)
+
 #print axioms Weights.remap_conserves_integral
 #print axioms Weights.remap_nonnegative
 #print axioms Weights.remap_local_error
+#print axioms Interval.width_is_measure
+#print axioms Interval.overlap_is_measure
 
 end GeoLean.FEM.ConservativeCellTransfer
