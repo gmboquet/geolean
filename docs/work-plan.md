@@ -571,8 +571,11 @@ formal consumers and preserve original theorem statements and provenance.
   named vector retains its exact indices. Zero extent and an invalid
   frame are refused separately.
 - `GL-W38-A01-CHANGE-87` depends on CHANGE-79, CHANGE-85 and
-  CHANGE-86. Connect the versioned tensor declaration's bounded axes
-  and independent row and column indices to its actual finite carrier.
+  CHANGE-86. The versioned tensor preserves exact source, axes,
+  independent references and the actual checked finite matrix carrier.
+- `GL-W38-A01-CHANGE-88` depends on CHANGE-80 and CHANGE-87.
+  Replay a versioned nonsquare declaration and independently reject
+  malformed original row and column references.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)

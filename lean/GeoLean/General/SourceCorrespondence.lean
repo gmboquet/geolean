@@ -85,6 +85,17 @@ theorem VectorType.decodeOriginalBytes_sound {source bytes limits result}
     exact ⟨exactCount, exactType.2.2.1, original, document, admitted, selected⟩
   · contradiction
 
+private theorem decodedDeclarationAxes_exact {axes unit}
+    (parsed : GeoLean.Scientific.MeasureSource.dimension? (.array (axes.map GeoLean.Wire.Value.integer)) =
+      some unit) :
+    GeoLean.Scientific.Dimensions.integerWire unit = axes ∧
+      GeoLean.Scientific.Dimensions.integerWireBounded unit := by
+  obtain ⟨encoded, bounded⟩ := GeoLean.Scientific.MeasureSource.integerDimension_exact.mp parsed
+  have injective : Function.Injective GeoLean.Wire.Value.integer := fun _ _ same =>
+    GeoLean.Wire.Value.integer.inj same
+  have exactAxes := List.map_injective_iff.mpr injective (GeoLean.Wire.Value.array.inj encoded)
+  exact ⟨exactAxes.symm, bounded⟩
+
 /-- Interpret the versioned scientific vector declaration using its exact named references. -/
 def VectorType.decodeDeclaration (source : SourceIndex) (original : GeoLean.Wire.Value) :
     Option VectorType := do
@@ -105,13 +116,35 @@ theorem VectorType.decodeDeclaration_exact {source original result}
   simp [decodeDeclaration, Option.bind_eq_some_iff] at accepted
   obtain ⟨declaration, originalRead, unit, parsed, checked⟩ := accepted
   obtain ⟨sourceExact, length, unitExact, frame, domain, carrier⟩ := check_source checked
-  obtain ⟨encoded, bounded⟩ := GeoLean.Scientific.MeasureSource.integerDimension_exact.mp parsed
-  have injective : Function.Injective GeoLean.Wire.Value.integer := fun _ _ same =>
-    GeoLean.Wire.Value.integer.inj same
-  have exactAxes : declaration.unit = GeoLean.Scientific.Dimensions.integerWire unit :=
-    List.map_injective_iff.mpr injective (GeoLean.Wire.Value.array.inj encoded)
-  exact ⟨declaration, originalRead, sourceExact, length, unitExact ▸ exactAxes.symm,
+  obtain ⟨exactAxes, bounded⟩ := decodedDeclarationAxes_exact parsed
+  exact ⟨declaration, originalRead, sourceExact, length, unitExact ▸ exactAxes,
     unitExact ▸ bounded, frame, domain, carrier⟩
+
+def TensorType.decodeDeclaration (source : SourceIndex) (original : GeoLean.Wire.Value) :
+    Option TensorType := do
+  let declaration ← ScientificTypeSource.tensorDeclaration? original
+  let unit ← GeoLean.Scientific.MeasureSource.dimension?
+    (.array (declaration.unit.map GeoLean.Wire.Value.integer))
+  check source declaration.rows declaration.columns unit declaration.rowFrame declaration.columnFrame
+    declaration.rowDomain declaration.columnDomain
+
+theorem TensorType.decodeDeclaration_exact {source original result}
+    (accepted : decodeDeclaration source original = some result) :
+    ∃ declaration,
+      ScientificTypeSource.tensorDeclaration? original = some declaration ∧
+      result.source = source ∧ result.rows = declaration.rows ∧ result.columns = declaration.columns ∧
+      GeoLean.Scientific.Dimensions.integerWire result.unit = declaration.unit ∧
+      GeoLean.Scientific.Dimensions.integerWireBounded result.unit ∧
+      result.rowFrame = declaration.rowFrame ∧ result.columnFrame = declaration.columnFrame ∧
+      result.rowDomain = declaration.rowDomain ∧ result.columnDomain = declaration.columnDomain ∧
+      result.Carrier = (Fin declaration.rows → Fin declaration.columns → ℚ) := by
+  simp [decodeDeclaration, Option.bind_eq_some_iff] at accepted
+  obtain ⟨declaration, originalRead, unit, parsed, checked⟩ := accepted
+  obtain ⟨sourceExact, rows, columns, unitExact, rowFrame, columnFrame, rowDomain, columnDomain, carrier⟩ :=
+    check_source checked
+  obtain ⟨exactAxes, bounded⟩ := decodedDeclarationAxes_exact parsed
+  exact ⟨declaration, originalRead, sourceExact, rows, columns, unitExact ▸ exactAxes,
+    unitExact ▸ bounded, rowFrame, columnFrame, rowDomain, columnDomain, carrier⟩
 
 /-- Every accepted contraction type has the exact tensor-vector output in its own carrier. -/
 theorem checked_tensor_contraction_values {tensor : TensorType} {vector result : VectorType}
@@ -514,6 +547,7 @@ theorem ingress_limits_exact (first second : IngressRoute)
 #print axioms VectorType.decodeOriginal_exact
 #print axioms VectorType.decodeOriginalBytes_sound
 #print axioms VectorType.decodeDeclaration_exact
+#print axioms TensorType.decodeDeclaration_exact
 #print axioms ConstitutiveLaw.fluxValue_coordinate
 #print axioms ConstitutiveLaw.checked_flux_values
 #print axioms SteadyConservation.residualValue_coordinate
