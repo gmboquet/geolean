@@ -186,7 +186,9 @@ formal consumers and preserve original theorem statements and provenance.
   root theorem binds whole-inventory object digests and the selected typed
   closure to the original bytes. The order theorem preserves the checked
   dependency schedule, resolved entries, and verdict when object storage
-  order changes. Host qualification and the W02 handoff remain open.
+  order changes. `GL-W03-A01-AUDIT` records the exact signatures, fixture
+  object, and measured preimages against the pinned W02 audit. Host
+  qualification and the W02 handoff remain open.
   [Typed graph replay](../release/formal-handoffs/GL-W03-A01/local-confirmed-graph.json)
   · [Replay procedure](proof-environment.md#original-typed-object-graphs)
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14

@@ -151,6 +151,43 @@
   },
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "fixture_object_sha256": "sha256:40a8ce8979cd866d111f72b48e00a178b94ad0c7f28da882f6856c4df3dcf66d",
+  "formal_audit": {
+    "checked_revision": "936dc950bf0fa618b097620b4e795ba1d7aa6249",
+    "claim_scope": "The proved root binds the original bytes, inventory, typed closure and every measured object hash. Permuting the input object entries preserves the selected dependency order, resolved entries and verdict.",
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "declaration_signatures": {
+      "GeoLean.Wire.Graph.ConfirmedRoot.source": "GeoLean.Wire.Graph.ConfirmedRoot.source {hash : List UInt8 → String} {bytes : List UInt8} {limits : GeoLean.Wire.Limits}\n  {selector : GeoLean.Wire.Graph.RootSelector} {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : Nat}\n  (root : GeoLean.Wire.Graph.ConfirmedRoot hash bytes limits selector inventory depth) :\n  GeoLean.Wire.Graph.decodePacketBytes bytes limits = Except.ok root.view.packet ∧\n    GeoLean.Wire.Graph.InventoryConditions root.view.packet inventory ∧\n      GeoLean.Wire.Graph.AdmissibleRoot root.view.packet selector depth ∧\n        List.mapM (GeoLean.Wire.Graph.resolve root.view.packet.objects) root.view.order = some root.view.entries ∧\n          GeoLean.Wire.Graph.ObjectsHashBound hash root.view.packet.objects",
+      "GeoLean.Wire.Graph.checkOrderedPacketRoot_complete": "GeoLean.Wire.Graph.checkOrderedPacketRoot_complete {bytes : List UInt8} {limits : GeoLean.Wire.Limits}\n  {selector : GeoLean.Wire.Graph.RootSelector} {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : Nat}\n  {packet : GeoLean.Wire.Graph.Packet} (decoded : GeoLean.Wire.Graph.decodePacketBytes bytes limits = Except.ok packet)\n  (inventoryValid : GeoLean.Wire.Graph.InventoryConditions packet inventory)\n  (valid : GeoLean.Wire.Graph.AdmissibleRoot packet selector depth) :\n  ∃ view, GeoLean.Wire.Graph.checkOrderedPacketRoot bytes limits selector inventory depth = Except.ok view",
+      "GeoLean.Wire.Graph.checkOrderedPacketRoot_permuted": "GeoLean.Wire.Graph.checkOrderedPacketRoot_permuted {bytes otherBytes : List UInt8} {limits : GeoLean.Wire.Limits}\n  {selector : GeoLean.Wire.Graph.RootSelector} {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : Nat}\n  {packet : GeoLean.Wire.Graph.Packet} {objects : List GeoLean.Wire.Graph.Entry}\n  (original : GeoLean.Wire.Graph.decodePacketBytes bytes limits = Except.ok packet)\n  (reordered :\n    GeoLean.Wire.Graph.decodePacketBytes otherBytes limits =\n      Except.ok { objects := objects, roots := packet.roots, attachments := packet.attachments })\n  (permutation : packet.objects.Perm objects) :\n  Except.map (fun view => (view.order, view.entries, view.requests))\n      (GeoLean.Wire.Graph.checkOrderedPacketRoot bytes limits selector inventory depth) =\n    Except.map (fun view => (view.order, view.entries, view.requests))\n      (GeoLean.Wire.Graph.checkOrderedPacketRoot otherBytes limits selector inventory depth)",
+      "GeoLean.Wire.Graph.checkOrderedPacketRoot_sound": "GeoLean.Wire.Graph.checkOrderedPacketRoot_sound {bytes : List UInt8} {limits : GeoLean.Wire.Limits}\n  {selector : GeoLean.Wire.Graph.RootSelector} {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : Nat}\n  {view : GeoLean.Wire.Graph.RootView}\n  (checked : GeoLean.Wire.Graph.checkOrderedPacketRoot bytes limits selector inventory depth = Except.ok view) :\n  ∃ witness, GeoLean.Wire.Graph.checkPacketRoot bytes limits selector inventory witness depth = Except.ok view",
+      "GeoLean.Wire.Graph.confirmPacketRoot_complete": "GeoLean.Wire.Graph.confirmPacketRoot_complete {hash : List UInt8 → String} {bytes : List UInt8}\n  {limits : GeoLean.Wire.Limits} {selector : GeoLean.Wire.Graph.RootSelector}\n  {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : Nat} {packet : GeoLean.Wire.Graph.Packet}\n  (decoded : GeoLean.Wire.Graph.decodePacketBytes bytes limits = Except.ok packet)\n  (inventoryValid : GeoLean.Wire.Graph.InventoryConditions packet inventory)\n  (valid : GeoLean.Wire.Graph.AdmissibleRoot packet selector depth)\n  (hashes : GeoLean.Wire.Graph.ObjectsHashBound hash packet.objects) :\n  ∃ root, GeoLean.Wire.Graph.confirmPacketRoot hash bytes limits selector inventory depth = Except.ok root",
+      "GeoLean.Wire.Graph.confirmPacketRoot_permuted": "GeoLean.Wire.Graph.confirmPacketRoot_permuted {hash : List UInt8 → String} {bytes otherBytes : List UInt8}\n  {limits : GeoLean.Wire.Limits} {selector : GeoLean.Wire.Graph.RootSelector}\n  {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : Nat} {packet : GeoLean.Wire.Graph.Packet}\n  {objects : List GeoLean.Wire.Graph.Entry}\n  (original : GeoLean.Wire.Graph.decodePacketBytes bytes limits = Except.ok packet)\n  (reordered :\n    GeoLean.Wire.Graph.decodePacketBytes otherBytes limits =\n      Except.ok { objects := objects, roots := packet.roots, attachments := packet.attachments })\n  (permutation : packet.objects.Perm objects) :\n  Except.map (fun root => (root.view.order, root.view.entries, root.view.requests))\n      (GeoLean.Wire.Graph.confirmPacketRoot hash bytes limits selector inventory depth) =\n    Except.map (fun root => (root.view.order, root.view.entries, root.view.requests))\n      (GeoLean.Wire.Graph.confirmPacketRoot hash otherBytes limits selector inventory depth)"
+    },
+    "depends_on": [
+      "GL-W03-A01-REPLAY-POSITIVE",
+      "GL-W03-A01-REPLAY-NEGATIVE"
+    ],
+    "replayed_fixture": {
+      "named_audits": 11,
+      "object_sha256": "sha256:40a8ce8979cd866d111f72b48e00a178b94ad0c7f28da882f6856c4df3dcf66d",
+      "source": "tests/lean/accept/ConfirmedGraph.lean"
+    },
+    "residual_premises": [
+      "Declared selector, trusted limits and depth",
+      "Host SHA-256 measurement of the full preimages",
+      "W02 handoff and same-candidate installed qualification"
+    ],
+    "selected_imports_sha256": {
+      "ConfirmedRoot.olean": "sha256:b2aab9cef4501c70d55c8cf01aaa70c86378dbd81012c9993cc8404216242e5e",
+      "GeneratedView.olean": "sha256:bad61a5180c41cc28fa3c08d5aff3f49f888ddfaa8ed0ee4a0d198e0f16964d7",
+      "GraphView.olean": "sha256:72b086acc187b39728c0eec0f1ceca52865e7d175461641c631ca1e12f74262d"
+    },
+    "task": "GL-W03-A01-AUDIT",
+    "upstream_audit": {
+      "record_sha256": "sha256:2a69c43fe00309112e328cc9a43201fddff2d0ce218d20c2170ede6013bc0bed",
+      "task": "GL-W02-A01-AUDIT"
+    }
+  },
   "format": "geolean-local-confirmed-graph/1",
   "hash_boundary": "The verifier supplies SHA-256. The kernel fixture keys independently measured digests by full canonical preimage.",
   "lake_manifest_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
