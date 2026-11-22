@@ -1149,8 +1149,11 @@ formal consumers and preserve original theorem statements and provenance.
   The exact original separate request selects the pinned graph, report
   root and procedure premise and retains the original raw report claim.
 - `GL-W39-A01-CHANGE-09` depends on CHANGE-07 and CHANGE-08.
-  Compose those original byte fields with the checked original report
-  to reconstruct the exact normal typed request.
+  The normal byte decoder reconstructs the exact observed report formula
+  and the original root, source and procedure assumption.
+- `GL-W39-A01-CHANGE-10` depends on CHANGE-05 and CHANGE-09.
+  Compose original packet byte admission and selected root decoding
+  to recover the exact normal typed graph projection.
 - `GL-W39-A03-SCOPE` selects object and original-byte ingress under
   one exact limits record. Legacy authority and assumption migration
   retain their separate original proof obligation.
