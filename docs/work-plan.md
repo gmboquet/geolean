@@ -316,10 +316,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-09` proves `readStatement_exact`. The projected
   original entry and data must match the resolver's selection, the exact
   payload, statement validity, and sufficient syntax fuel.
-- `GL-W38-A01-CHANGE-10` depends on CHANGE-09 and CHANGE-07. Combine
-  exact reads with logical elaboration sufficiency in
-  `PropositionElaboration.lean`. Audit the resulting equivalence for the
-  original graph-selected statement and its context.
+- `GL-W38-A01-CHANGE-10` proves `elaborateStatement_logical_exact`.
+  The elaborated statement retains the selected graph entry, payload and
+  logical context at the exact syntax fuel bound.
+- `GL-W38-A01-CHANGE-11` depends on CHANGE-10 and CHANGE-08. Wrap the
+  literal statement from `StatementSyntaxFuel.lean` in its typed graph
+  envelope. Check the exact selection, then refuse a changed digest and
+  insufficient fuel. Audit the named fixture outcomes.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
