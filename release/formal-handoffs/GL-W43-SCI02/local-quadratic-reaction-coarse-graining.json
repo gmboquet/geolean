@@ -33,13 +33,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-SCI02-SCOPE",
-      "GL-W43-SCI02-CHANGE-05"
+      "GL-W43-SCI02-FIXTURE-POSITIVE"
     ],
-    "exit_evidence": "Verified report and proof of uniform compatibility beyond one fitted fine trajectory.",
-    "procedure": "Check one independently derived reduced report against two different exact resolved priors with the same admitted total, stored product and spread cap but distinct actual mean concentrations. Record the exact closure, residual and radius.",
+    "exit_evidence": "Executable typed refusals for stale memory, domain, conservation, reconstruction and tolerance.",
+    "procedure": "Keep the otherwise fitted coarse candidate while attempting to omit closure, substitute memory authority or move outside the parameter, time or spread domain. Check exact refusal reasons including distorted concentration and insufficient uncertainty.",
     "source": "tests/lean/accept/QuadraticReactionCoarseGraining.lean",
-    "task": "GL-W43-SCI02-FIXTURE-POSITIVE"
+    "task": "GL-W43-SCI02-FIXTURE-NEGATIVE"
   },
   "exact_resolved_sum_and_retained_memory": {
     "audit": {
@@ -93,6 +92,58 @@
     "task": "GL-W43-SCI02-CHANGE-01"
   },
   "format": "geolean-local-quadratic-reaction-coarse-graining/1",
+  "positive_uniform_over_two_resolved_priors": {
+    "audit": {
+      "GeoLean.QuadraticReactionCoarseGrainingFixture.actual_reduced_report_accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactionCoarseGrainingFixture.both_independent_resolved_endpoints_are_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactionCoarseGrainingFixture.coarse_concentration_radius_retains_both_errors": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactionCoarseGrainingFixture.compatible_outcomes_have_distinct_means": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "29036e0f3d5e6bc18a774a1c605b10cabd86600b",
+    "command": "lake env lean -j 1 --tstack=65536 --root=EVIDENCE -o W43CoarsePositive.olean EVIDENCE/tests/lean/accept/QuadraticReactionCoarseGraining.lean",
+    "depends_on": [
+      "GL-W43-SCI02-SCOPE",
+      "GL-W43-SCI02-CHANGE-05"
+    ],
+    "diagnostic_sha256": "sha256:fc27be9563a8d4e1b2d1f516555ac1a7b7cabbec6a424bb7d0fb51906cd2874e",
+    "object_sha256": "sha256:e6bcc8e038af3379a29b4f87a3c988bbeb057c54dbc413cf0673ea030612acfc",
+    "scope": "Two different exact fine initial states share mobile mass 17/4, product 3 and prior spread at most 7/4. Their actual means 3/2 and 125/82 both satisfy the same reported enclosure. Computed closure and solver contributions are 49/256 and 17/256, and the concentration radius is 33/256.",
+    "source": "tests/lean/accept/QuadraticReactionCoarseGraining.lean",
+    "source_sha256": "sha256:b1cbda8d02b16f8d08fc37b6a1b5f797ee558fdf5dfc47d112bb9b12c0d2e63d",
+    "task": "GL-W43-SCI02-FIXTURE-POSITIVE"
+  },
   "scope": {
     "depends_on": [],
     "input_contract": "geolean-quadratic-reaction-coarse-graining/1",
