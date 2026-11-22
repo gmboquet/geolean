@@ -622,11 +622,15 @@ formal consumers and preserve original theorem statements and provenance.
   `GL-W38-A05-CHANGE-11` and `GL-W38-A01-CHANGE-46`. The checked
   H1 declaration and positive weight evaluate the actual selected
   quadratic diffusion integral under explicit density premises.
-- `GL-W38-A04-CHANGE-18` depends on CHANGE-17. In
-  `tests/lean/accept/FunctionNormSource.lean`, use identity diffusion,
-  a nonzero two-coordinate gradient, and a Dirac measure to compute
-  the exact energy. Refuse wrong regularity and incompatible norm kinds.
-  Add the exact energy operation and theorem to the checked matrix.
+- `GL-W38-A04-CHANGE-18` depends on CHANGE-17. The identity
+  diffusion and original gradient give the actual weighted energy 10.
+  Wrong regularity and incompatible norm use are refused. The
+  matrix resolves both measured energy names.
+- `GL-W38-A04-CHANGE-19` depends on CHANGE-11, CHANGE-18 and
+  `GL-W38-A01-CHANGE-54`. In `General/SourceCorrespondence.lean`,
+  compute the signed scalar Fourier or Darcy flux from the actual
+  accepted material and driving values. Use the checked contraction
+  output and the original flux extent to construct the declared carrier.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)
