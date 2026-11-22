@@ -6,6 +6,7 @@ mathematical claim is fixed by the separately decoded model and candidate;
 finite witness checks prove that actual claim rather than a host JSON echo. -/
 namespace GeoLean.FEM.Source.Wire
 open GeoLean.Wire GeoLean.Wire.Fields
+open GeoLean.FEM.SimplexIntegration
 
 def decodeModel (bits d : Nat) (value : Value) : Option Model := do
   if d≠1 ∧ d≠2 then none else do
@@ -139,6 +140,23 @@ theorem OriginalCertificate.oracle_free_weak_solution {packet request limits bit
   exact ⟨good, (slab.stable (requested.model.diffusion : ℝ) requested.model.load
     (requested.model.positive good)).defined⟩
 
+/-- The actual realized mesh contains every original vertex and one load per original cell. -/
+theorem OriginalCertificate.realized_mesh_exact {packet request limits bits d requested}
+    (certificate : OriginalCertificate packet request limits bits d requested) :
+    ∃ good : requested.model.Good d,
+      0 < requested.model.cellCount ∧ requested.model.loads.length = requested.model.cellCount ∧
+      (∀ (cell : Fin requested.model.cellCount) (vertex : Fin (d + 2)) (coordinate : Fin (d + 1)),
+        ((requested.model.mesh good).cell cell).vertex vertex coordinate =
+          (requested.model.vertices d cell vertex coordinate : ℝ)) ∧
+      (requested.model.problem good).Defined ∧ requested.Holds d := by
+  obtain ⟨good, _, _, _, _, ⟨slab⟩, _⟩ := certificate.sound.2
+  obtain ⟨_, cells, _, _, _, loads⟩ := good.1
+  refine ⟨good, cells, loads, ?_, (slab.stable (requested.model.diffusion : ℝ) requested.model.load
+    (requested.model.positive good)).defined, certificate.sound.2⟩
+  intro cell vertex coordinate
+  rw [requested.model.source_cell good cell, Cell.ofRationalVertices_vertex]
+  rfl
+
 inductive ReplayRefusal where
   | request | packet | differentProblem | numerical | radius
   deriving DecidableEq, Repr
@@ -208,6 +226,7 @@ theorem replay_of_checked_inputs {packet request limits bits d requested data}
 #print axioms OriginalCertificate.supported_dimension
 #print axioms OriginalCertificate.computed_residual_bound
 #print axioms OriginalCertificate.oracle_free_weak_solution
+#print axioms OriginalCertificate.realized_mesh_exact
 #print axioms replay_decoded_inputs
 #print axioms replay_of_checked_inputs
 end GeoLean.FEM.Source.Wire
