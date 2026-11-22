@@ -1,0 +1,1 @@
+Normalized restricted Lebesgue probability on the half-open interval (0,1].

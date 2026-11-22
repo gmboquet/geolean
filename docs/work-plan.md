@@ -1989,10 +1989,12 @@ formal consumers and preserve original theorem statements and provenance.
   1/8 and the proposal second moment is 9/32.
 - `GL-W44-A01-RARE-CHANGE-10` uses RARE-CHANGE-09. For every finite
   bound, a positive proposal interval has strictly larger weights.
-- `GL-W44-A01-RARE-CHANGE-11` uses RARE-CHANGE-10. Verify original
-  conditional risk 9/256 and independently check separate closed and
-  empty realized intervals. Bind the continuous reference to the exact
-  mathematical scope and observed report distinction.
+- `GL-W44-A01-RARE-CHANGE-11` uses RARE-CHANGE-10. Original replay
+  verifies risk 9/256 for the continuous proposal. The separate numerical
+  reports replay a closed and an empty realized interval with exact weights.
+- `GL-W44-A01-RARE-CHANGE-12` uses RARE-CHANGE-11. Refuse altered target,
+  proposal, moment or risk, incomplete observations and false interval or
+  probability authority. Keep all three original successes.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

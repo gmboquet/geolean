@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A01-RARE-CHANGE-10"
+      "GL-W44-A01-RARE-CHANGE-11"
     ],
-    "exit_evidence": "Audited original risk and observed cases, exact interpretation and an explicit mathematical distinction between probability coverage and a realized interval.",
-    "procedure": "Pin original independent proposal, target, event, moment and numerical contexts and replay the exact conditional risk at n=512. Separately replay two-draw observed closed and empty intervals, and use the continuous model to prove the declared risk applies while the realized closed report may exclude the true target.",
+    "exit_evidence": "Original typed refusals at all main gates and all three original successes retained.",
+    "procedure": "Refuse changed target/proposal, lost event-local support or moment evidence, invalid sample/risk policy, understated risk, swapped realized and conditional authority, missing or duplicated draws and false clipping.",
     "source": "tests/lean/accept/ImportanceMoment.lean",
-    "task": "GL-W44-A01-RARE-CHANGE-11"
+    "task": "GL-W44-A01-RARE-CHANGE-12"
   },
   "event_local_support_and_likelihood_expectation": {
     "audit": {
@@ -267,6 +267,48 @@
     "source_sha256": "sha256:a08b2b9ebc81f6e03cd97c64d0099b095cfd49afa8e1aa7640205656c7eaf81e",
     "statement": "Strict original independent policy and report bytes bind exact count, target, proposal, event and interpretation rules. An original probability-risk report can only carry the recomputed conditional coverage theorem under the matched mathematical interpretation.",
     "task": "GL-W44-A01-RARE-CHANGE-06"
+  },
+  "original_unbounded_importance_reference": {
+    "audit": {
+      "GeoLean.ImportanceMomentFixture.continuous_original_risk": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImportanceMomentFixture.independent_observed_weights": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImportanceMomentFixture.realized_closed_report_excludes_the_true_target": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "53e70d57fb9260326312667f5e3703d7182772c3",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44ImportanceFixture.olean tests/lean/accept/ImportanceMoment.lean",
+    "depends_on": [
+      "GL-W44-A01-RARE-CHANGE-10"
+    ],
+    "diagnostic_sha256": "sha256:b8cb628058dcd1ece0a22d9e98d02b553705a90110d36840500112faec883062",
+    "object_sha256": "sha256:ff9ae7cf7383eea7532c87968b577f81d895fcd9081c43cef0df69ebba8d7dee",
+    "scope": "Strict original bytes accept risk 9/256 under the exact typed continuous policy with count 512 and radius 1/8. Separate original observations give closed [1/4,1] and an explicit empty interval. The continuous target event is 1/8 and can lie outside the realized closed interval. The recorded reference weights are independently derived.",
+    "source": "tests/lean/accept/ImportanceMoment.lean",
+    "source_sha256": "sha256:175f48e6c37ce1ba0946628e14dfdfd52a053027b0db0e62bef2c54e840b4842",
+    "task": "GL-W44-A01-RARE-CHANGE-11"
   },
   "proposal_coordinate_transport_and_independence": {
     "audit": {
