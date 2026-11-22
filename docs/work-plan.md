@@ -311,10 +311,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-07` proves `elaborateLogical_exact` by inverting
   successful builder cases. The equivalence requires valid source syntax
   with height strictly below the supplied fuel.
-- `GL-W38-A01-CHANGE-08` depends on CHANGE-07 and FIXTURE-POSITIVE.
-  Classify the original nested statement in `StatementSyntaxFuel.lean` as
-  logical. Use the equivalence to check that its proposition elaborates at
-  fuel four and is refused at fuel three, then audit both declarations.
+- `GL-W38-A01-CHANGE-08` checks the decoded proposition's elaboration
+  in its original context at fuel four and verifies refusal at fuel three.
+- `GL-W38-A01-CHANGE-09` depends on CHANGE-08. In `ClaimTerms.lean`,
+  project the source entry and data from `readStatement`. Prove that
+  successful reads match the graph resolver, exact payload, valid
+  statement, and sufficient syntax fuel. Audit the equivalence.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

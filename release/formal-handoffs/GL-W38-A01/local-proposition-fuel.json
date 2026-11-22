@@ -38,18 +38,61 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-07",
-      "GL-W38-A01-FIXTURE-POSITIVE"
+      "GL-W38-A01-CHANGE-08"
     ],
-    "exit_evidence": "Named kernel-checked fixture declarations for both sides of the original fuel boundary.",
-    "procedure": "Classify the original statement fixture as logical and use the equivalence to check shared success at fuel four and elaboration refusal at fuel three.",
-    "source": "tests/lean/accept/StatementSyntaxFuel.lean",
-    "task": "GL-W38-A01-CHANGE-08"
+    "exit_evidence": "A named equivalence between successful graph statement reads and the exact selected payload, validity, and syntax fuel.",
+    "procedure": "Project the exact entry and statement data from readStatement. Characterize the pair using graph resolution and the original payload decoder fuel equivalence.",
+    "source": "lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.lean",
+    "task": "GL-W38-A01-CHANGE-09"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
   ],
   "fixtures": {
+    "logical_elaboration": {
+      "accepted_fuel": 4,
+      "audit": {
+        "GeoLean.StatementSyntaxFuelFixture.exact_fuel_accepts_original": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.StatementSyntaxFuelFixture.exact_fuel_elaborates_original": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.StatementSyntaxFuelFixture.insufficient_elaboration_fuel_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "base_revision": "61bf85ae7719b8a19b1ed9e5fa1436eb562781c4",
+      "build_command": "lake env lean -j 1 --tstack=65536 -o W38LogicalFixture.olean tests/lean/accept/StatementSyntaxFuel.lean",
+      "depends_on": [
+        "GL-W38-A01-CHANGE-07",
+        "GL-W38-A01-FIXTURE-POSITIVE"
+      ],
+      "object_sha256": "sha256:4e7b40b884da60ca2fcc8f403d8aa7571e536b8d104038796905f6c0ea8686b4",
+      "refused_fuel": 3,
+      "scope": "The proposition obtained from the literal original statement elaborates in its own context at the exact sufficient fuel.",
+      "source": "tests/lean/accept/StatementSyntaxFuel.lean",
+      "source_sha256": "sha256:e510a42762fed147775a38d0003e99076897a73908935f0308d8cea838ffb4a6",
+      "task": "GL-W38-A01-CHANGE-08"
+    },
     "negative": {
       "audit": {
         "GeoLean.StatementSyntaxFuelFixture.duplicate_context_information_refused": {
