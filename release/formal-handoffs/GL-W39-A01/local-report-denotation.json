@@ -270,13 +270,15 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W39-A01-CHANGE-11",
-      "GL-W39-A01-CHANGE-12"
+      "GL-W39-A01-FIXTURE-POSITIVE",
+      "GL-W39-A01-FIXTURE-NEGATIVE",
+      "GL-W39-A01-CHANGE-12",
+      "GL-W39-A01-CHANGE-13"
     ],
-    "exit_evidence": "The normal selected typed graph cannot satisfy a changed claim or dropped original premise.",
-    "procedure": "Hold the original graph selection fixed and independently change the request's report claim and its original assumption list. Require the typed checker to reject both.",
-    "source": "tests/lean/accept/OriginalMeanReport.lean",
-    "task": "GL-W39-A01-CHANGE-13"
+    "exit_evidence": "The scoped original certificate and named proof and fixture checks are recorded. The candidate still supplies its exact approved request and original leaf evidence.",
+    "procedure": "Audit the original proof and request construction, exact report statement, and independent changed report and premise controls. Preserve the exact selected source digest and external provenance gate.",
+    "source": "release/formal-handoffs/GL-W39-A01/local-report-denotation.json",
+    "task": "GL-W39-A01-CHANGE-14"
   },
   "exact_original_byte_typed_report_request": {
     "audit": {
@@ -395,6 +397,158 @@
     "task": "GL-W39-A01-CHANGE-09"
   },
   "format": "geolean-local-original-report-denotation/1",
+  "original_graph_refuses_shifted_request_and_missing_premise": {
+    "audit": {
+      "GeoLean.OriginalMeanReportFixture.exact_original_graph_refuses_changed_claim_and_dropped_premise": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_byte_certificate_denotes_exact_observed_report": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_bytes_supply_observed_mean_rule": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_graph_selects_exact_typed_report_and_procedure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_observed_arithmetic_checks_the_typed_report_graph": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_ordered_observations_and_center": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_packet_bytes_reconstruct_exact_typed_graph": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_packet_bytes_select_the_exact_ordered_graph": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_packet_has_expected_canonical_size": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_packet_retains_exact_root_and_ordered_graph": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_request_serializes_separately": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_shape_with_changed_center_fails_arithmetic": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_shape_with_too_small_radius_fails_arithmetic": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.separate_original_bytes_reconstruct_exact_typed_request": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.staged_original_byte_request_keeps_the_original_report_claim": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.staged_original_byte_request_retains_exact_references": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "6b97897ab8d11df84dfd20e29b0ef6b5f12d9cc3",
+    "command": "lake env lean -j 1 --tstack=65536 -M 8192 --root=w39-evidence -o W39ReportRequestRefusals.olean w39-evidence/tests/lean/accept/OriginalMeanReport.lean",
+    "depends_on": [
+      "GL-W39-A01-CHANGE-11",
+      "GL-W39-A01-CHANGE-12"
+    ],
+    "diagnostic_sha256": "sha256:dab812549224d5190f7fe7e37b8159e434a2c7e818af6c160c4902e2aa7974ff",
+    "object_sha256": "sha256:6abb288b6227cae4654e766d6606a3ae5f076ca30bd10297cf69adb325a69748",
+    "scope": "The typed certificate checker on the same exact original completed graph refuses an independently changed requested report center and separately a dropped original procedure premise.",
+    "source": "tests/lean/accept/OriginalMeanReport.lean",
+    "source_sha256": "sha256:1acc414317151c950aa11df8a0e6519d4a561cbfb300b1a731e2daee4746a39f",
+    "task": "GL-W39-A01-CHANGE-13"
+  },
   "original_mean_report_field_selection": {
     "audit": {
       "GeoLean.Statistics.MeanReportSource.claim_source_fields": {

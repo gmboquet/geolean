@@ -332,6 +332,39 @@ theorem original_byte_certificate_denotes_exact_observed_report :
   exact ⟨packet, observed, certificate, originalPacket, exactObserved, rfl, rfl,
     (certificate.meanReport_denotation rfl).2.2.2.2⟩
 
+private def changedReportRequest (report : MeanReport.Claim) : Request :=
+  {typedRequest report with claim := .atom (.meanReport {report with center := report.center + 1})}
+
+private def missingProcedureRequest (report : MeanReport.Claim) : Request :=
+  {typedRequest report with assumptions := []}
+
+private theorem typed_graph_refuses_changed_report (report : MeanReport.Claim) (valid : MeanReport.Valid report) :
+    (certify (typedPacket report) (changedReportRequest report) [] []).isNone = true := by
+  have different : report ≠ {report with center := report.center + 1} := by
+    intro same
+    have centers := congrArg MeanReport.Claim.center same
+    change report.center = report.center + 1 at centers
+    linarith
+  simp [certify, typedPacket, typedRequest, changedReportRequest, buildNodes, buildRule, findNode,
+    GeoLean.Proof.Program.assumption, valid, assumptionDigest, coverageDigest, reportDigest, different]
+
+private theorem typed_graph_refuses_missing_procedure (report : MeanReport.Claim) (valid : MeanReport.Valid report) :
+    (certify (typedPacket report) (missingProcedureRequest report) [] []).isNone = true := by
+  simp [certify, typedPacket, typedRequest, missingProcedureRequest, buildNodes, buildRule, findNode,
+    GeoLean.Proof.Program.assumption, GeoLean.Scientific.Shared.Logic.merge,
+    valid, assumptionDigest, coverageDigest, reportDigest]
+
+theorem exact_original_graph_refuses_changed_claim_and_dropped_premise :
+    ∃ packet observed, packetBytes = some packet ∧ replay "1/2" = some observed ∧
+      Fields.decodeBytes (GeoLean.Proof.Source.project 96 1 2 (typedRequest observed.val)) packet graphLimits =
+        some (typedPacket observed.val) ∧
+      (certify (typedPacket observed.val) (changedReportRequest observed.val) [] []).isNone = true ∧
+      (certify (typedPacket observed.val) (missingProcedureRequest observed.val) [] []).isNone = true := by
+  obtain ⟨packet, observed, raw, original, exactGraph⟩ := original_packet_bytes_reconstruct_exact_typed_graph
+  exact ⟨packet, observed, raw, original, exactGraph,
+    typed_graph_refuses_changed_report observed.val observed.property,
+    typed_graph_refuses_missing_procedure observed.val observed.property⟩
+
 #print axioms original_ordered_observations_and_center
 #print axioms original_bytes_supply_observed_mean_rule
 #print axioms original_shape_with_changed_center_fails_arithmetic
@@ -347,5 +380,6 @@ theorem original_byte_certificate_denotes_exact_observed_report :
 #print axioms original_packet_bytes_select_the_exact_ordered_graph
 #print axioms original_packet_bytes_reconstruct_exact_typed_graph
 #print axioms original_byte_certificate_denotes_exact_observed_report
+#print axioms exact_original_graph_refuses_changed_claim_and_dropped_premise
 
 end GeoLean.OriginalMeanReportFixture
