@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W42-SCI01-CHANGE-01"
+      "GL-W42-SCI01-CHANGE-02"
     ],
-    "exit_evidence": "A local error statement requiring the actual donor-to-target assumptions beyond the conserved budget.",
-    "procedure": "Derive the exact receiver average error using independent bounds for each positively overlapping donor relative to the selected receiving target.",
+    "exit_evidence": "The conservative rational calculation uses the actual real geometry rather than a submitted mixing table.",
+    "procedure": "Construct exact interval-cell and overlap measures from original rational endpoints, and prove the actual real half-open overlap and width agree.",
     "source": "lean/GeoLean/FEM/ConservativeCellTransfer.lean",
-    "task": "GL-W42-SCI01-CHANGE-02"
+    "task": "GL-W42-SCI01-CHANGE-03"
   },
   "exact_remap_conservation_and_nonnegative_field": {
     "audit": {
@@ -41,6 +41,29 @@
     "task": "GL-W42-SCI01-CHANGE-01"
   },
   "format": "geolean-local-conservative-cell-transfer/1",
+  "local_accuracy_from_actual_donors": {
+    "audit": {
+      "GeoLean.FEM.ConservativeCellTransfer.Weights.remap_local_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "248f0373b8bfc81d3c99f4f1b0a1e434ab33cf32",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W42LocalTransferError.olean PROJECT/lean/GeoLean/FEM/ConservativeCellTransfer.lean",
+    "compiled_object_sha256": "sha256:e87872ff9f058a1f63b95a3a14b2891092f196b1cef93ce0f4b99bd7334324aa",
+    "depends_on": [
+      "GL-W42-SCI01-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/FEM/ConservativeCellTransfer.lean",
+    "source_sha256": "sha256:828a290ff84b1bfd39d5a07422ff0a263874e4023ad90425edfeea2a560034c5",
+    "statement": "The actual receiver mean stays within an independently proved local radius if every donor with a strictly positive geometric overlap lies within that same radius of the selected receiving quantity.",
+    "task": "GL-W42-SCI01-CHANGE-02"
+  },
   "scope": {
     "contract": "geolean-conservative-cell-transfer/1",
     "depends_on": [],

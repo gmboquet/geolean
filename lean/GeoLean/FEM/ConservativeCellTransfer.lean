@@ -43,7 +43,36 @@ theorem Weights.remap_nonnegative (weights : Weights Source Destination) (balanc
     (balanced.overlap_nonnegative receiver donor) (nonnegative donor))
     (balanced.destination_positive receiver).le
 
+/-- A receiver's local error uses bounds for the actual positively overlapping donors. -/
+theorem Weights.remap_local_error (weights : Weights Source Destination) (balanced : Balanced weights)
+    (field : Source → ℚ) (receiver : Destination) (target radius : ℚ)
+    (localBounds : ∀ donor, 0 < weights.overlap receiver donor → |field donor - target| ≤ radius) :
+    |weights.remap field receiver - target| ≤ radius := by
+  have positive := balanced.destination_positive receiver
+  have difference : weights.remap field receiver - target =
+      (∑ donor, weights.overlap receiver donor * (field donor - target)) / weights.destinationVolume receiver := by
+    apply (eq_div_iff positive.ne').mpr
+    rw [remap, sub_mul, div_mul_cancel₀ _ positive.ne']
+    simp only [mul_sub, Finset.sum_sub_distrib]
+    rw [← Finset.sum_mul, balanced.destination_partition, mul_comm target]
+  rw [difference, abs_div, abs_of_pos positive]
+  apply (div_le_iff₀ positive).mpr
+  calc
+    _ ≤ ∑ donor, |weights.overlap receiver donor * (field donor - target)| :=
+      Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ donor, weights.overlap receiver donor * radius := by
+      apply Finset.sum_le_sum
+      intro donor _
+      have nonnegative := balanced.overlap_nonnegative receiver donor
+      rw [abs_mul, abs_of_nonneg nonnegative]
+      by_cases overlaps : 0 < weights.overlap receiver donor
+      · exact mul_le_mul_of_nonneg_left (localBounds donor overlaps) nonnegative
+      · have absent := le_antisymm (le_of_not_gt overlaps) nonnegative
+        simp [absent]
+    _ = _ := by rw [← Finset.sum_mul, balanced.destination_partition, mul_comm]
+
 #print axioms Weights.remap_conserves_integral
 #print axioms Weights.remap_nonnegative
+#print axioms Weights.remap_local_error
 
 end GeoLean.FEM.ConservativeCellTransfer
