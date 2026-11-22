@@ -3197,7 +3197,8 @@
     "lean/GeoLean/Wire/Scientific/Claims/CoreMeaning.lean": {
       "source": "research/semantic-bridge/scientific-claims/CoreMeaning.lean",
       "upstream_sha256": "816a720a2f70817a2780a63491897ffdc0a4ccbeb257ce05fc3b7be0f34abae3",
-      "standalone_sha256": "bd0344e562daf85fde6a6cf5255f6bbe2546e7eb89578551e7054773a72b6dcd"
+      "standalone_sha256": "6029899e56c022d4e8d249bb3fbbda0ed0c4896a499cf75b29ee18b46427888d",
+      "adaptation": "Match the accepted exponential atom's real denotation to its two original source terms."
     },
     "lean/GeoLean/Wire/Scientific/Claims/PropositionCoherence.lean": {
       "source": "research/semantic-bridge/scientific-claims/PropositionCoherence.lean",
