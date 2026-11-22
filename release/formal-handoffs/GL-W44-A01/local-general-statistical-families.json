@@ -50,12 +50,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W44-A01-DEPENDENCE-CHANGE-05"
+      "GL-W44-A01-DEPENDENCE-AUDIT"
     ],
-    "exit_evidence": "Completed local dependent study proof record and next independent rare-event slice.",
-    "procedure": "Pin the exact original declarations and witnesses and retain the continuous proof of lower success than multiplication, together with the eleven typed independent controls.",
-    "source": "tests/lean/accept/DependentRiskSource.lean",
-    "task": "GL-W44-A01-DEPENDENCE-AUDIT"
+    "exit_evidence": "A staged independent proof, typed original ingress and positive/adverse reference plan for the unbounded-ratio method.",
+    "procedure": "Scope rare-event change of measure with an event-local Radon\u2013Nikodym witness, unbounded but square-integrable proposal weight and exact numerical interval enclosures. Specify a truly unbounded continuous reference and the allocated probability and numerical premises.",
+    "source": "lean/GeoLean/Statistics/ImportanceMoment.lean",
+    "task": "GL-W44-A01-RARE-SCOPE"
   },
   "continuous_dependent_repeated_event_reference": {
     "audit": {
@@ -165,6 +165,91 @@
     "task": "GL-W44-A01-DEPENDENCE-CHANGE-05"
   },
   "format": "geolean-local-general-statistical-families/1",
+  "local_dependent_risk_audit": {
+    "candidate_revision": "4c8e08afe595e56ff129a318cb9c2f4a17e7f621",
+    "context_inventory": [
+      {
+        "bytes": 64,
+        "path": "tests/fixtures/dependent_risk/law.txt",
+        "sha256": "sha256:5edfb3b543eafb684fc55d71be982e99ee5b3f728f04442dbc46a5483912f89a"
+      },
+      {
+        "bytes": 67,
+        "path": "tests/fixtures/dependent_risk/left-tail-warrant.txt",
+        "sha256": "sha256:328379500b82c0d46a0a3225db3566667c1d4a63789c06618c9ee62ba9216566"
+      },
+      {
+        "bytes": 37,
+        "path": "tests/fixtures/dependent_risk/left-tail.txt",
+        "sha256": "sha256:c5a56709ea5f78d2f28c6f918a18ae537e06f0ae0b1b425c200556de8621608f"
+      },
+      {
+        "bytes": 72,
+        "path": "tests/fixtures/dependent_risk/right-tail-warrant.txt",
+        "sha256": "sha256:528e313c9a0730c67f23685d3c7297d90bea4dbd32559b8deaef5ed063c8bb7f"
+      },
+      {
+        "bytes": 37,
+        "path": "tests/fixtures/dependent_risk/right-tail.txt",
+        "sha256": "sha256:dd5bf19ac6413d994e9683cfe11e4f323439de9cb93c98c113e4ca1816300e7b"
+      }
+    ],
+    "depends_on": [
+      "GL-W44-A01-DEPENDENCE-CHANGE-05"
+    ],
+    "exact_reference": {
+      "joint_success": "17/20",
+      "product_of_marginal_successes": "171/200",
+      "union_failure": "3/20"
+    },
+    "executable_adverse_count": 11,
+    "executable_positive_count": 1,
+    "fixture": {
+      "bytes": 8181,
+      "path": "tests/lean/accept/DependentRiskSource.lean",
+      "sha256": "sha256:cdb21ce5b9997ea1fb4b9a125a798ab58b1bf868ad61d8263c52b32bd45f797c"
+    },
+    "fixture_diagnostic_sha256": "sha256:f0c6a86bc72498c9ed7735503f4b82d5b0a2dcfdff494cb47f5d5d6cd56402b1",
+    "fixture_object_sha256": "sha256:c1b4fe5ef74eecf1cd121e938a2585f256f893c1b16cfd701e8f9d904d470df0",
+    "law": "tests/fixtures/dependent_risk/law.txt",
+    "ordered_uses": [
+      "tests/fixtures/dependent_risk/left-tail.txt",
+      "tests/fixtures/dependent_risk/right-tail.txt",
+      "tests/fixtures/dependent_risk/left-tail.txt"
+    ],
+    "remaining": [
+      "Original producer and study-law admission, empirical dependence and measurability attestations and independently qualified statistical review.",
+      "Installed execution and exact formal prerequisite handoffs."
+    ],
+    "report": {
+      "bytes": 1006,
+      "path": "tests/fixtures/dependent_risk/report.json",
+      "sha256": "sha256:d14953fb3307bf9d0a029749f3d0bd6027492421eeb5ac1bea1367ce51d51119"
+    },
+    "request": {
+      "bytes": 949,
+      "path": "tests/fixtures/dependent_risk/request.json",
+      "sha256": "sha256:c1e27c3f89a4d38b50dec1b79601e4a2adf271ac77514a0eaddada89738d89f3"
+    },
+    "source": {
+      "bytes": 11859,
+      "path": "lean/GeoLean/Statistics/DependentRiskSource.lean",
+      "sha256": "sha256:81d2786a8a3ba7a890cec767126707e14c9d423da908aa78c090d06fb69b7716"
+    },
+    "task": "GL-W44-A01-DEPENDENCE-AUDIT",
+    "unique_marginal_warrants": [
+      {
+        "event": "tests/fixtures/dependent_risk/left-tail.txt",
+        "risk": "1/20",
+        "warrant": "tests/fixtures/dependent_risk/left-tail-warrant.txt"
+      },
+      {
+        "event": "tests/fixtures/dependent_risk/right-tail.txt",
+        "risk": "1/10",
+        "warrant": "tests/fixtures/dependent_risk/right-tail-warrant.txt"
+      }
+    ]
+  },
   "original_dependent_risk_replay": {
     "audit": {
       "GeoLean.Statistics.DependentRiskSource.OriginalCertificate.coverage": {

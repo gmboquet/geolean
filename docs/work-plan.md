@@ -1953,9 +1953,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-DEPENDENCE-CHANGE-05` uses DEPENDENCE-CHANGE-04. Eleven
   original controls reject duplicated or omitted risk, different original
   law or marginal, a false product and unsupported report authority.
-- `GL-W44-A01-DEPENDENCE-AUDIT` uses DEPENDENCE-CHANGE-05. Pin
-  both original byte documents, the law and marginal evidence sources,
-  and the exact continuous result with its control output.
+- `GL-W44-A01-DEPENDENCE-AUDIT` uses DEPENDENCE-CHANGE-05. Pin the exact
+  independent requests, marginal warrants and source-bound continuum
+  proof. The joint success is 17/20 and the inflated product is 171/200.
+- `GL-W44-A01-RARE-SCOPE` uses DEPENDENCE-AUDIT. Specify event-local
+  change of measure, square-integrable unbounded weights and the exact
+  scope of the numerical and conditional probability guarantees.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
