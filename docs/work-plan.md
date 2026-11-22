@@ -1666,8 +1666,12 @@ formal consumers and preserve original theorem statements and provenance.
   clock. Construct the real reference trajectory and carry the
   three accumulated errors and mass total to its endpoint.
 - `GL-W43-SCI01-CHANGE-07` uses CHANGE-06 and W42-PIL01-CHANGE-03.
-  Bind each stiff subcycle to its actual post-transport cell amount
-  and independent prior product and volume. Derive its real error.
+  Bind each stiff subcycle to the exact post-transport amount, old
+  product stock and independent prior volume. Its real split reference
+  starts at that computed state and proves the propagated bound.
+- `GL-W43-SCI01-CHANGE-08` uses CHANGE-07. Verify all selected cells
+  and match the complete reported terminal field. Use spatial and local
+  reaction conservation to prove the full grid mass.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
