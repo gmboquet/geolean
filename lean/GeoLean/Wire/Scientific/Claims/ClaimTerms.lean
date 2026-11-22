@@ -64,6 +64,24 @@ def readObject (kind : String) : Argument → Option (TypedRef kind)
 
 def objectArgument {kind} (r : TypedRef kind) : Argument := .object r.raw
 
+theorem readObject_source {kind arg} {reference : TypedRef kind}
+    (checked : readObject kind arg = some reference) : arg = objectArgument reference := by
+  cases arg with
+  | term input => cases checked
+  | object original =>
+    by_cases valid : Graph.RefValid original
+    · by_cases matched : original.kind = kind
+      · simp [readObject, valid, matched] at checked
+        cases checked
+        rfl
+      · simp [readObject, valid, matched] at checked
+    · simp [readObject, valid] at checked
+
+theorem readObject_complete {kind} (reference : TypedRef kind) :
+    readObject kind (objectArgument reference) = some reference := by
+  obtain ⟨wire, valid, matched⟩ := reference
+  simp [readObject, objectArgument, valid, matched]
+
 def readCandidate {entries reference} (m : ModelView entries reference) (arg : Argument) : Option (AlignedCandidate m) := do
   let reference ← readObject "vector" arg
   let vector ← resolveVector entries reference
@@ -103,6 +121,21 @@ def readCoordinate (fuel : Nat) (Γ : Context) (extent : Extent) (arg : Argument
     else none
   | _ => CoordinateTerm.finite <$> readTerm fuel Γ (.index extent) arg
 
+theorem readCoordinate_source {fuel Γ extent arg} {coordinate : CoordinateTerm Γ extent}
+    (checked : readCoordinate fuel Γ extent arg = some coordinate) : arg = coordinateArgument coordinate := by
+  unfold readCoordinate at checked
+  split at checked
+  · split at checked <;> try contradiction
+    split at checked <;> try contradiction
+    cases checked
+    rfl
+  · cases decoded : readTerm fuel Γ (.index extent) arg with
+    | none => simp [decoded] at checked
+    | some term =>
+      simp [decoded] at checked
+      cases checked
+      exact readTerm_source decoded
+
 structure StatementView (entries : List Graph.Entry) (reference : TypedRef "statement") where
   entry : Graph.Entry
   member : entry ∈ entries
@@ -128,6 +161,9 @@ theorem statementView_original_source {entries reference} (s : StatementView ent
 
 #print axioms readTerm_source
 #print axioms readTerm_accepts_iff
+#print axioms readObject_source
+#print axioms readObject_complete
+#print axioms readCoordinate_source
 #print axioms checkedTerm_original_type_and_guard
 #print axioms statementView_original_source
 end GeoLean.Scientific.Claims

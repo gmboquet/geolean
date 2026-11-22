@@ -221,13 +221,17 @@ formal consumers and preserve original theorem statements and provenance.
   `readTerm_accepts_iff` after the predicate signature proof. A checked
   argument preserves the original value. Admission requires the exact
   decoded type and a successful guard discharge.
-- `GL-W04-A01-CHANGE-05` uses the guarded source theorem. In
+- `GL-W04-A01-CHANGE-05` uses the guarded source theorem. It proves that
+  `readObject` preserves and round-trips the original typed reference,
+  and that `readCoordinate` preserves both a guarded index term and a
+  bounded natural literal.
+- `GL-W04-A01-CHANGE-06` uses those source theorems. In
   `lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.lean`, prove that
-  `readObject` preserves the original typed reference and round-trips a
-  valid typed reference. Prove that `readCoordinate` preserves both the
-  original finite index term and the original bounded natural literal.
-  Build `+GeoLean.Wire.Scientific.Claims.ClaimTerms` and audit the named
-  source results before proving exact source binding for core predicates.
+  `readCandidate` preserves the selected vector argument. In `CoreAtoms.lean`,
+  use `readTerm_source` to prove exact source and acceptance for
+  `exp_lower/v1` with two guarded dimensionless quantities. Build
+  `+GeoLean.Wire.Scientific.Claims.CoreAtoms` and audit the results before
+  extending source binding to the remaining core predicates.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect
