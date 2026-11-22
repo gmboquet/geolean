@@ -909,8 +909,11 @@ formal consumers and preserve original theorem statements and provenance.
   real interpolation. The accepted archive and location give both
   endpoint age bounds across the stated parameter interval.
 - `GL-W38-SCI01-CHANGE-22` depends on CHANGE-18 and CHANGE-21.
-  Retain the exact named raw profile entry and owned byte document
-  in the archive-selection proof.
+  The audited exact named raw profile belongs to the admitted original
+  history, whose archive retains the bounded byte document.
+- `GL-W38-SCI01-CHANGE-23` depends on CHANGE-21 and CHANGE-22.
+  Check the original-byte selected depth sample at an exact interpolated
+  age and independently refuse missing side selection at a hiatus.
 - `GL-W38-E2E01-SCOPE` selects the original per-date chronology
   target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
   CE, BP-kiloyear, and round-trip representations that the controlled
