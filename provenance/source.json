@@ -1726,7 +1726,8 @@
     "lean/GeoLean/Statistics/MeanReportSource.lean": {
       "source": "scicert/proofs/SciCert/Statistics/MeanReportSource.lean",
       "upstream_sha256": "b0f02ee9a80c9d667e164ff37aaf6dd1c77b2ecc10c3afe506904b62cf7cc3cb",
-      "standalone_sha256": "213c6cc1f1d6291c50ecd47a00a1353bf3adb34e2645eea7284fe079b07ab59c"
+      "standalone_sha256": "2585ec7ed01b03851bd9815bf077b0a3b5c5ee6f805674f9c0f40d95a9bb2b00",
+      "adaptation": "Proves original realized report fields and bounded ordered roster in its existing claim decoder."
     },
     "lean/GeoLean/Statistics/NumericalEvents.lean": {
       "source": "scicert/proofs/SciCert/Statistics/NumericalEvents.lean",
