@@ -759,8 +759,11 @@ formal consumers and preserve original theorem statements and provenance.
   `GL-W38-A01-CHANGE-79`. The 148-name matrix resolves both actual
   difference round trips and the original vector and tensor checks.
 - `GL-W38-A04-CHANGE-38` depends on CHANGE-37 and
-  `GL-W38-A01-CHANGE-81`. Resolve the original vector wire adapter
-  and exact canonical dimensional interpretation in the vector row.
+  `GL-W38-A01-CHANGE-81`. The 150-name matrix resolves the existing
+  original vector wire and canonical dimension correspondences.
+- `GL-W38-A04-CHANGE-39` depends on CHANGE-35, CHANGE-37 and
+  CHANGE-38. Audit the exact resolved constructor coverage and retain
+  the independent candidate and source matching requirements.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)

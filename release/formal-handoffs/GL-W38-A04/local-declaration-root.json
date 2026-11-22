@@ -493,13 +493,14 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W38-A04-CHANGE-35",
       "GL-W38-A04-CHANGE-37",
-      "GL-W38-A01-CHANGE-81"
+      "GL-W38-A04-CHANGE-38"
     ],
-    "exit_evidence": "Resolve the exact normal-path declarations and retain the separate installed candidate inputs.",
-    "procedure": "Bring the exact existing vector wire adapter and canonical dimension link into the vector constructor row.",
-    "source": "tests/lean/accept/DeclarationRootMatrix.lean",
-    "task": "GL-W38-A04-CHANGE-38"
+    "exit_evidence": "The retained matrix is scoped to the exact resolved names and exposes each remaining source obligation.",
+    "procedure": "Audit coverage of the exact registration matrix and summarize the still-required source-to-installed-candidate correspondence.",
+    "source": "release/formal-handoffs/GL-W38-A04/local-declaration-root.json",
+    "task": "GL-W38-A04-CHANGE-39"
   },
   "difference_transform_round_trips": {
     "audit": {
@@ -803,6 +804,24 @@
     "source": "tests/lean/accept/ScientificSpaceSource.lean",
     "source_sha256": "sha256:71aeb347562101ac504dcc08a4e0be295827ec0af971671f9e1893eb484352bf",
     "task": "GL-W38-A04-CHANGE-33"
+  },
+  "exact_original_vector_wire_matrix": {
+    "base_revision": "6826565553cfd7fde3f2c168a153932b75675125",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-37",
+      "GL-W38-A01-CHANGE-81"
+    ],
+    "matrix_resolution": {
+      "command": "lake env lean -j 1 --tstack=65536 --root=w38-evidence -o W38MatrixOriginalVectorWire.olean w38-evidence/DeclarationRootMatrix.lean",
+      "constructors": 21,
+      "declarations_adapters_and_roots_resolved": 150,
+      "diagnostic_sha256": "sha256:c3fdbdd17507ca1168af3cbd03297f226fb51e6bc1452e5f34b45d45b8545faa",
+      "fixture_sha256": "sha256:abd01f6ac0b4d3d3ac7b0971e971fbe59809e333839a7f21276bc4efa26f7ecf",
+      "matrix_sha256": "sha256:65f6e9f3697cfb73c9b5385c67b4a2c03b250bd15e0ca0f70dde5fbe557c8128",
+      "object_sha256": "sha256:689906f741f42eb366d7dcff68fd9358801806fe8e24cc6573a4d9b9ebbede8a"
+    },
+    "scope": "The vector constructor row resolves its existing nominal wire decoder and the exact carrier and canonical dimension adapter.",
+    "task": "GL-W38-A04-CHANGE-38"
   },
   "exact_rational_difference_transform_fixture": {
     "audit": {

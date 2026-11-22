@@ -119,15 +119,17 @@
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.VectorType.Carrier",
-        "GeoLean.General.TensorType.contractValue"
+        "GeoLean.General.TensorType.contractValue",
+        "GeoLean.General.VectorType.decodeOriginal"
       ],
       "existing_adapters": [
         "GeoLean.General.VectorType.check_accepts",
         "GeoLean.General.VectorType.check_source",
+        "GeoLean.General.VectorType.decodeOriginal_exact",
         "GeoLean.General.VectorType.substitute_preserves_shape",
         "GeoLean.General.TensorType.contractValue_coordinate"
       ],
-      "open": "Bind original vector fields and values to the selected finite carrier and frame."
+      "open": "Match the admitted wire vector axes and nominal references to the installed original values and selected candidate frame."
     },
     {
       "constructor": "tensor",
