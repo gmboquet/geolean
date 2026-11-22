@@ -805,6 +805,42 @@ theorem ResolvedVariationalTarget.world_realizes_value {V : Type*} [NormedAddCom
   obtain ⟨member⟩ := world.nonempty
   exact ⟨member, realization.state member, realization.solves member, rfl⟩
 
+section VariationalOutputTransport
+
+variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+variable {sourceModel : VariationalModel V} {destination : VariationalModel W}
+
+/-- Transport a resolved target along an actual checked output map. -/
+def ResolvedVariationalTarget.transportOutput (target : ResolvedVariationalTarget sourceModel)
+    (transport : GeoLean.Scientific.VariationalTransport.Transport sourceModel.problem destination.problem)
+    (destinationSource : SourceIndex) (destinationOutput : W →L[ℝ] ℝ) (convert : ℝ → ℝ)
+    (outputMap : ∀ state ∈ sourceModel.solutionSet,
+      destinationOutput (transport.map state) = convert (target.output state))
+    (injective : Set.InjOn convert target.values) : ResolvedVariationalTarget destination where
+  source := destinationSource
+  output := destinationOutput
+  mode := target.mode
+  mode_valid := by
+    have image := transport.outputTarget_image target.output destinationOutput convert outputMap
+    change target.mode.Valid
+      (GeoLean.Scientific.VariationalTransport.outputTarget destination.problem destinationOutput)
+    rw [image]
+    exact (TargetMode.valid_image_iff target.mode injective).mpr target.mode_valid
+
+theorem ResolvedVariationalTarget.transportOutput_exact (target : ResolvedVariationalTarget sourceModel)
+    (transport : GeoLean.Scientific.VariationalTransport.Transport sourceModel.problem destination.problem)
+    (destinationSource : SourceIndex) (destinationOutput : W →L[ℝ] ℝ) (convert : ℝ → ℝ)
+    (outputMap : ∀ state ∈ sourceModel.solutionSet,
+      destinationOutput (transport.map state) = convert (target.output state))
+    (injective : Set.InjOn convert target.values) :
+    let result :=
+      target.transportOutput transport destinationSource destinationOutput convert outputMap injective
+    result.source = destinationSource ∧ result.mode = target.mode ∧ result.values = convert '' target.values :=
+  ⟨rfl, rfl, transport.outputTarget_image target.output destinationOutput convert outputMap⟩
+
+end VariationalOutputTransport
+
 /-- Actual solution/QoI set transport between two source-indexed variational
 models.  Candidate data plays no role in either side of the equality. -/
 theorem variational_target_transport {V W : Type*}
@@ -899,6 +935,7 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms ResolvedVariationalTarget.defined_values
 #print axioms VariationalRealization.actual_solution_exists
 #print axioms ResolvedVariationalTarget.world_realizes_value
+#print axioms ResolvedVariationalTarget.transportOutput_exact
 #print axioms variational_target_transport
 #print axioms substituteReference_nil
 #print axioms substituteReference_of_absent
