@@ -1,12 +1,13 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W38-A03-CHANGE-05"
+      "GL-W38-A03-CHANGE-06",
+      "GL-W38-A03-CHANGE-04"
     ],
-    "exit_evidence": "An audited theorem preserving the physical target value and its typed context under numerical report changes.",
-    "procedure": "Lift the source claim invariance to the typed FEM report. Preserve the nominal frame and dimension declaration, show compatibility is unchanged, and prove equality of the actual integral targets.",
-    "source": "lean/GeoLean/Scientific/TypedFEM.lean",
-    "task": "GL-W38-A03-CHANGE-06"
+    "exit_evidence": "A named typed FEM fixture checking candidate and tolerance independence under explicit model witnesses.",
+    "procedure": "Check the retained typed output for two independently selected candidate coefficient lists and radii under a fixed valid model, density, frame and physical parameter. Audit the exact unchanged context and target.",
+    "source": "tests/lean/accept/VariationalTargetSignatures.lean",
+    "task": "GL-W38-A03-CHANGE-07"
   },
   "exact_output_image": {
     "audit": {
@@ -169,5 +170,28 @@
     "source": "tests/lean/accept/VariationalTargetModes.lean",
     "source_sha256": "sha256:4429583e0386e250b1a529778bf20d789beff1513d7b0774fd8044dd7b86eaec",
     "task": "GL-W38-A03-CHANGE-04"
+  },
+  "typed_fem_numerical_invariance": {
+    "audit": {
+      "GeoLean.Scientific.TypedFEM.IntegralClaim.target_after_numerical_update": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f6a941346aea8af58a0b3ee64f187ba080ef23aa",
+    "build_command": "lake build +GeoLean.Scientific.TypedFEM",
+    "compiled_object_sha256": "sha256:da92aefc93550dabb329b718b3b0d2a283b2a9aa5e23bc84346413d18ba347c1",
+    "depends_on": [
+      "GL-W38-A03-CHANGE-05"
+    ],
+    "source": "lean/GeoLean/Scientific/TypedFEM.lean",
+    "source_sha256": "sha256:a3c4442575ceb11e3600454fee9a940e4974725190c9b82bf48e1c7c7f838031",
+    "statement": "Replacing the typed FEM numerical candidate and radii retains the exact declaration, the same dimensional compatibility, and the actual model-defined output target.",
+    "task": "GL-W38-A03-CHANGE-06"
   }
 }

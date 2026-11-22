@@ -455,10 +455,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A03-CHANGE-05` proves that changing the family candidate
   and both numerical radii leaves the actual FEM integral target
   unchanged for the fixed original model, density, and parameter.
-- `GL-W38-A03-CHANGE-06` depends on CHANGE-05. In
-  `Scientific/TypedFEM.lean`, lift the result to the typed claim. Keep
-  its original frame and dimension declaration, preserve compatibility,
-  and prove equality of the actual output target.
+- `GL-W38-A03-CHANGE-06` lifts numerical invariance to the typed FEM
+  report. The original declaration and dimensional compatibility remain
+  exact, and the actual target agrees.
+- `GL-W38-A03-CHANGE-07` uses CHANGE-06 and CHANGE-04. In
+  `VariationalTargetSignatures.lean`, check two original coefficient
+  lists and radii against the same model, density, frame, and parameter.
+  Audit the unchanged typed context and actual target.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

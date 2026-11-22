@@ -1427,7 +1427,8 @@
     "lean/GeoLean/Scientific/TypedFEM.lean": {
       "source": "scicert/proofs/SciCert/Scientific/TypedFEM.lean",
       "upstream_sha256": "5d734a78997f685af2ad2ce4eed2b415361e4103e5deadbdadd4ae70c71c54b7",
-      "standalone_sha256": "f7c7820677b8dfd07d13a7f81b0dfbbc725ef696790e182347b921c9dbda5c8c"
+      "standalone_sha256": "a3c4442575ceb11e3600454fee9a940e4974725190c9b82bf48e1c7c7f838031",
+      "adaptation": "Lift actual FEM target invariance through the typed report while preserving declaration and compatibility."
     },
     "lean/GeoLean/Scientific/TypedFEMSource.lean": {
       "source": "scicert/proofs/SciCert/Scientific/TypedFEMSource.lean",
