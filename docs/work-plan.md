@@ -721,9 +721,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A04-CHANGE-32` depends on CHANGE-30, CHANGE-31 and
   `GL-W38-A01-CHANGE-70`. The original random variable yields the
   actual PMF on its declared carrier with exact preimage masses.
-- `GL-W38-A04-CHANGE-33` depends on CHANGE-31 and CHANGE-32. Add
-  a many-to-one original law fixture and verify the combined mass
-  and the distinct zero-mass output.
+- `GL-W38-A04-CHANGE-33` depends on CHANGE-31 and CHANGE-32.
+  Both original samples map to an exact output of mass one. The other
+  output has mass zero.
+- `GL-W38-A04-CHANGE-34` depends on CHANGE-30, CHANGE-32 and
+  CHANGE-33. Add the actual original law and image PMF roots to the
+  matrix and resolve both exact checked correspondences.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)
