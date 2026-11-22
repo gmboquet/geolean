@@ -355,11 +355,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-17` proves `statementMeaning_source_iff`. The
   original typing index determines the statement denotation on all real
   contexts. This uses coherence across every admitted wire proposition.
-- `GL-W38-A01-CHANGE-18` depends on CHANGE-17. In
-  `Scientific/DimensionSource.lean`, characterize the canonical rational
-  dimension decoder by the seven original rational texts, their order
-  and the effective bit bound. Prove that each returned axis reads an
-  in-bounds element and audit the resulting equivalence.
+- `GL-W38-A01-CHANGE-18` proves `exponents_exact`. A canonical
+  dimension accepts exactly seven ordered rational texts at the composed
+  bit bound. All SI axes refer to their original in-bounds elements.
+- `GL-W38-A01-CHANGE-19` depends on CHANGE-18. In
+  `Scientific/DimensionSource.lean`, compose exact dimension admission
+  with the verified original byte grammar and input limits. Audit both
+  directions of the resulting equivalence.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
