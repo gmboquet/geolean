@@ -142,9 +142,9 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-ENV-MACOS-CHANGE-03` exports the current GeoLean Lean source and
   dependency lock with the historical compiler and compiled dependencies.
   The Darwin arm64 manifest inventories all files and identifies the license
-  material. `GL-ENV-MACOS-CHANGE-04` restores this exact export locally,
-  checks refusal of a wrong manifest pin, and replays the owned kernel
-  fixtures against the restored copy. Independent approval remains open.
+  material. `GL-ENV-MACOS-CHANGE-04` restored the exact export locally,
+  refused a wrong manifest pin, and replayed three accepted and two
+  adverse owned kernel cases. Independent approval remains open.
   [Current export evidence](../release/formal-handoffs/GL-ENV-MACOS/current-dependency-export.json)
 - `GL-KERNEL-POLICY-SCOPE` selects method source and object identity for
   each verifier-owned compiler invocation. `GL-KERNEL-POLICY-CHANGE-01`
