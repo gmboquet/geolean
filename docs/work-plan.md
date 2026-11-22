@@ -2229,9 +2229,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-PIL01-CHANGE-03` uses PIL01-CHANGE-02. Every original criterion
   must pass for overall success. A single adverse result persists, and
   one conditional joint-law theorem bounds failure of any target.
-- `GL-W44-PIL01-CHANGE-04` uses PIL01-CHANGE-03. Decode exact original
-  held-out support, authority and observed endpoint decisions. Recompute
-  every separate verdict and the declared joint-risk bound.
+- `GL-W44-PIL01-CHANGE-04` uses PIL01-CHANGE-03. Original replay binds
+  frozen physical supports, regime, lead, evidence authority and every
+  separate observed endpoint decision to the exact declared joint risk.
+- `GL-W44-PIL01-CHANGE-05` uses PIL01-CHANGE-04. Replay original wildfire,
+  bloom, river and reservoir reference endpoints, including a separate
+  adverse result, and prove the mathematical same-law joint risk.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

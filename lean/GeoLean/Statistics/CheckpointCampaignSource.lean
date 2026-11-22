@@ -57,7 +57,7 @@ private def block? (value : Value) : Option Block := do
   return ⟨← source? (← Fields.field? fields "original"), ← source? (← Fields.field? fields "dependence"),
     ← support? (← Fields.field? fields "support"), ← Fields.array? source? (← Fields.field? fields "observations")⟩
 
-private def roster? (value : Value) : Option Roster := do
+def decodeRoster (value : Value) : Option Roster := do
   let fields ← Fields.object? ["original", "development", "protected_blocks"] value
   return ⟨← source? (← Fields.field? fields "original"), ← Fields.array? source? (← Fields.field? fields "development"),
     ← Fields.array? block? (← Fields.field? fields "protected_blocks")⟩
@@ -97,7 +97,7 @@ private def campaign? (value : Value) : Option Campaign := do
 private def declaration? (value : Value) : Option Declaration := do
   let fields ← Fields.object? ["family", "law", "selection_rule", "roster", "maximum_risk", "campaigns"] value
   return ⟨← source? (← Fields.field? fields "family"), ← source? (← Fields.field? fields "law"),
-    ← source? (← Fields.field? fields "selection_rule"), ← roster? (← Fields.field? fields "roster"),
+    ← source? (← Fields.field? fields "selection_rule"), ← decodeRoster (← Fields.field? fields "roster"),
     ← rational? (← Fields.field? fields "maximum_risk"), ← Fields.array? campaign? (← Fields.field? fields "campaigns")⟩
 
 def decodeRequest (value : Value) : Option Declaration := do

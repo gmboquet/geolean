@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-PIL01-CHANGE-03"
+      "GL-W44-PIL01-CHANGE-04"
     ],
-    "exit_evidence": "Public original-byte certificates retain the whole ordered endpoint vector, explicit adverse/open report, and a separate conditional risk proof.",
-    "procedure": "Decode original scoped endpoint requests and observed reports. Reuse the exact protected block decoder, bind all held-out controls and per-criterion original procedure, law, stopping and power scope, and recompute each verdict and the joint risk.",
-    "source": "lean/GeoLean/Statistics/PilotEndpointSource.lean",
-    "task": "GL-W44-PIL01-CHANGE-04"
+    "exit_evidence": "Original replay proves independent endpoint status and a complete positive bound while a separate adverse endpoint survives the portfolio decision.",
+    "procedure": "Retain exact synthetic wildfire whole-event/no-event and spread trials with both favorable and adverse originals. Retain separate bloom species/toxin/no-event, river pathway/timing and reservoir charge/dry-hole cases and their exact endpoints. Bind a continuous same-law risk proof to the positive original.",
+    "source": "tests/lean/accept/PilotEndpointRisk.lean",
+    "task": "GL-W44-PIL01-CHANGE-05"
   },
   "dependent_portfolio_without_compensation": {
     "audit": {
@@ -104,6 +104,38 @@
     "source_sha256": "sha256:da5a2990c3e8bc6412861d8fecf7d4d5951f612b4e91d533b39291a120227737",
     "statement": "A passing endpoint uses the exact typed metric, registered threshold and original power evidence, sufficient frozen whole-block support, lawful fixed or registered stopping and a matching frequentist warrant. Every enclosed ideal target meets its own registered direction. Adverse arithmetic stays explicit and uncertain or insufficient proposals remain unresolved.",
     "task": "GL-W44-PIL01-CHANGE-02"
+  },
+  "original_pilot_scope_and_report": {
+    "audit": {
+      "GeoLean.Statistics.PilotEndpointSource.OriginalCertificate.conditional_joint_failure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PilotEndpointSource.OriginalCertificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a2148efbab66450778c0fcea2325f27d8e5971d8",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44PilotEndpointSource.olean PROJECT/lean/GeoLean/Statistics/PilotEndpointSource.lean",
+    "compiled_object_sha256": "sha256:dcaa520ec09b733a151a2f837a58cb88221b0e03460a61fa23d203a05a2392d5",
+    "depends_on": [
+      "GL-W44-PIL01-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Statistics/PilotEndpointSource.lean",
+    "source_sha256": "sha256:c2e8170dae9e47dd68970ac737299a2dc0425e7e2bd64d070898a5916f49651e",
+    "statement": "Public replay uses the exact existing protected-block decoder and binds all selected regimes, leads, whole supports, scientific endpoints, evidence profiles, original reports, independent threshold decisions and joint risk. The native coverage theorem applies only under same-law evidence and a complete original passing portfolio.",
+    "task": "GL-W44-PIL01-CHANGE-04"
   },
   "required_pilot_endpoints_and_support": {
     "audit": {
