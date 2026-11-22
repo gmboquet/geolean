@@ -298,6 +298,34 @@ def elaborateStatement (fuel : Nat) (entries : List Graph.Entry) (reference : Ty
   let proposition ← elaborateProposition fuel entries source.data.context source.data.proposition
   some ⟨source,proposition⟩
 
+/-- A graph-selected logical statement elaborates at the exact syntax fuel. -/
+theorem elaborateStatement_logical_exact {fuel entries reference entry data}
+    (logical : LogicalProposition data.proposition) :
+    (elaborateStatement fuel entries reference).map
+          (fun result => (result.source.entry, result.source.data)) = some (entry, data) ↔
+      Graph.resolve entries reference.raw = some entry ∧
+        entry.object.payload = statementValue data ∧ StatementValid data ∧ data.proposition.height < fuel := by
+  rw [← readStatement_exact]
+  cases read : readStatement fuel entries reference with
+  | none => simp [elaborateStatement, read]
+  | some view =>
+    constructor
+    · intro accepted
+      cases typed : elaborateProposition fuel entries view.data.context view.data.proposition with
+      | none => simp [elaborateStatement, read, typed] at accepted
+      | some _ => simpa [elaborateStatement, read, typed] using accepted
+    · intro selected
+      have projected :
+          (readStatement fuel entries reference).map (fun result => (result.entry, result.data)) =
+            some (entry, data) := by simpa [read] using selected
+      have dataEq : view.data = data := by simpa using congrArg (Option.map Prod.snd) selected
+      have enough : view.data.proposition.height < fuel := by
+        simpa [dataEq] using (readStatement_exact.mp projected).2.2.2
+      have typed : (elaborateProposition fuel entries view.data.context view.data.proposition).isSome = true :=
+        elaborateLogical_complete (by simpa [dataEq] using logical) view.valid.2 enough
+      obtain ⟨_, checked⟩ := Option.isSome_iff_exists.mp typed
+      simpa [elaborateStatement, read, checked] using selected
+
 theorem typedStatement_exact_source {entries reference} (s : TypedStatement entries reference) :
     s.source.entry.object.payload = statementValue s.source.data ∧
     Nonempty (TypedProposition entries s.source.data.context (propositionValue s.source.data.proposition)) :=
@@ -308,5 +336,6 @@ theorem typedStatement_exact_source {entries reference} (s : TypedStatement entr
 #print axioms elaborateProposition_accepts
 #print axioms elaborateLogical_complete
 #print axioms elaborateLogical_exact
+#print axioms elaborateStatement_logical_exact
 #print axioms typedStatement_exact_source
 end GeoLean.Scientific.Claims
