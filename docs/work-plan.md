@@ -720,10 +720,13 @@ formal consumers and preserve original theorem statements and provenance.
   an admitted axis on either side of an original temporal conversion.
   The contract is `scicert-temporal-target-conversion/0.1`.
   [Temporal coordinate scope](../release/formal-handoffs/GL-W38-SCI01/local-temporal-coordinate.json)
-- `GL-W38-SCI01-CHANGE-01` depends on SCOPE. In
-  `General/TemporalTargetSource.lean`, extend the admitted original
-  coordinate map and inverse to real values. Prove exact rational
-  agreement and both real inverse identities for either orientation.
+- `GL-W38-SCI01-CHANGE-01` depends on SCOPE. The original forward
+  and inverse temporal coordinate algorithms agree over the reals
+  and rationals, and are actual inverses in either orientation.
+- `GL-W38-SCI01-CHANGE-02` depends on CHANGE-01. In
+  `General/TemporalTargetSource.lean`, define actual closed real
+  support and prove the exact image under each original axis.
+  Retain the orientation through endpoint reordering.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

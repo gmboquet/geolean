@@ -1,14 +1,64 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W38-SCI01-SCOPE"
+      "GL-W38-SCI01-CHANGE-01"
     ],
-    "exit_evidence": "Lean audits the exact original affine factors, real roundtrips and rational agreement for both orientations.",
-    "procedure": "Extend the existing axis to actual real forward and inverse maps. Use the admitted unit and direction to prove both inverse identities and agreement with the original rational methods.",
+    "exit_evidence": "Lean identifies the actual real image of every valid closed original interval with the interval between the exact mapped endpoints.",
+    "procedure": "Define actual real closed-interval support. Prove order preservation on forward axes and order reversal on reverse axes. Use both inverse identities to prove exact set image for either orientation.",
     "source": "lean/GeoLean/General/TemporalTargetSource.lean",
-    "task": "GL-W38-SCI01-CHANGE-01"
+    "task": "GL-W38-SCI01-CHANGE-02"
   },
   "format": "geolean-local-formal-scope/0.1",
+  "real_axis_roundtrips": {
+    "audit": {
+      "GeoLean.General.TemporalTargetSource.Axis.fromCanonicalReal_rational": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.Axis.from_toCanonicalReal": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.Axis.toCanonicalReal_rational": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.Axis.to_fromCanonicalReal": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f9b00e6cf152994f5134ef09d8c5d3cf0252d0f0",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38TemporalAxisRealPinned.olean PROJECT/lean/GeoLean/General/TemporalTargetSource.lean",
+    "compiled_object_sha256": "sha256:603aecf4de072e38fa501294dc75f778c61662df57df06ee87219dea0950a3de",
+    "depends_on": [
+      "GL-W38-SCI01-SCOPE"
+    ],
+    "source": "lean/GeoLean/General/TemporalTargetSource.lean",
+    "source_sha256": "sha256:22579fd69aa24dcf76d9005438df55b845780d3ccf1616a42cbad1fc55ff9c5a",
+    "statement": "The exact real forward and inverse temporal axes agree with their original rational algorithms and are actual inverses under either registered unit and direction.",
+    "task": "GL-W38-SCI01-CHANGE-01"
+  },
   "remaining_obligations": [
     "Exact source and destination support equality as real sets",
     "Uncertain chronology measures and joint ancestry",
