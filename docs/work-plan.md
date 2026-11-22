@@ -1966,9 +1966,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-RARE-CHANGE-02` uses RARE-CHANGE-01. Each actual product
   projection retains its square moment, expectation and variance under
   the explicitly independent proposal law.
-- `GL-W44-A01-RARE-CHANGE-03` uses RARE-CHANGE-02. Prove square
-  integrability of the selected sample mean, its exact expectation, and
-  its variance divided by the positive registered count.
+- `GL-W44-A01-RARE-CHANGE-03` uses RARE-CHANGE-02. The finite sample
+  mean is square integrable with the exact target expectation and the
+  single-draw variance divided by the positive count.
+- `GL-W44-A01-RARE-CHANGE-04` uses RARE-CHANGE-03. Prove the second-moment
+  probability bound and its transfer to per-draw numerical intervals.
+  Clip the final bounds using the target probability range.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
