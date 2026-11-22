@@ -1,0 +1,30 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W38-A05-SCOPE"
+    ],
+    "exit_evidence": "A kernel-audited real affine chart ready to supply measurable transport.",
+    "procedure": "Define the exact two-axis real coordinate map from the checked rational matrix and translation. Prove agreement on rational source coordinates and continuity.",
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "task": "GL-W38-A05-CHANGE-01"
+  },
+  "format": "geolean-local-physical-chart/1",
+  "scope": {
+    "check": "W38-A05",
+    "local_transport_audit": {
+      "path": "release/formal-handoffs/GL-W38-A03/local-target-transport.json",
+      "sha256": "sha256:0f185a4d3236500117b92be1e1b2a6b4b7722f14acd985168804e0ab91b51e0d",
+      "task": "GL-W38-A03-AUDIT"
+    },
+    "open": [
+      "Physical calibration and model-domain interpretation of a selected original chart.",
+      "Exact determinant scaling for the selected physical reference measure and three-axis transport.",
+      "Same-candidate installation and matching upstream handoffs."
+    ],
+    "selected_formal_claim": "A declared invertible two-axis physical chart acts on real coordinates and induces an actual measure pushforward and pullback integral using its exact affine entries.",
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_revision": "80bc5db2b71ee9adc21dba7b476a14e525c25be0",
+    "source_sha256": "sha256:05e463741095c918e2c1086a70a667709fc8875c78af89df769e6af2641c215b",
+    "task": "GL-W38-A05-SCOPE"
+  }
+}
