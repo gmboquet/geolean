@@ -155,7 +155,24 @@ theorem claim_exact {bits input result} :
     · simp [claim?, object?, keys, ExactClaim]
   | _ => simp [claim?, object?, ExactClaim]
 
+/-- The verified source documents and root equations prove the model-defined scale enclosure. -/
+theorem originalDocuments_sound {bits claimBytes witnessBytes claimLimits witnessLimits claim witness}
+    (claimAccepted : decodeBytes (claim? bits) claimBytes claimLimits = some claim)
+    (witnessAccepted : decodeBytes witness? witnessBytes witnessLimits = some witness)
+    (valid : claim.Valid witness) :
+    (∃ claimInput, Grammar.ByteDocument claimBytes claimInput ∧
+      Grammar.Admissible claimLimits claimBytes claimInput ∧ ExactClaim bits claimInput claim) ∧
+    (∃ witnessInput, Grammar.ByteDocument witnessBytes witnessInput ∧
+      Grammar.Admissible witnessLimits witnessBytes witnessInput ∧ ExactWitness witnessInput witness) ∧
+    claim.denotation := by
+  obtain ⟨claimInput, claimDocument, claimAdmissible, decodedClaim⟩ := decodeBytes_sound claimAccepted
+  obtain ⟨witnessInput, witnessDocument, witnessAdmissible, decodedWitness⟩ := decodeBytes_sound witnessAccepted
+  exact ⟨⟨claimInput, claimDocument, claimAdmissible, claim_exact.mp decodedClaim⟩,
+    ⟨witnessInput, witnessDocument, witnessAdmissible, witness_exact.mp decodedWitness⟩,
+    claim.sound witness valid⟩
+
 #print axioms witness_exact
 #print axioms claim_exact
+#print axioms originalDocuments_sound
 
 end GeoLean.Scientific.UnitScaleSource

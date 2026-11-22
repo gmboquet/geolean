@@ -154,13 +154,12 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-32",
-      "GL-W38-A01-CHANGE-31"
+      "GL-W38-A01-CHANGE-33"
     ],
-    "exit_evidence": "A named original-document proof of the real scale enclosure, retaining exact mathematical and source premises.",
-    "procedure": "Recover both original byte grammars and resource checks from the admitted claim and witness. Bind their exact independent source relations and apply UnitScale.Claim.sound under the checked witness equations and bounds.",
-    "source": "lean/GeoLean/Scientific/UnitScaleSource.lean",
-    "task": "GL-W38-A01-CHANGE-33"
+    "exit_evidence": "An audited real enclosure plus source-bound wrong-power and bounded-degree controls.",
+    "procedure": "Check original signed rational bases, a single half exponent and a degree-two witness. Prove the real scale lies in [7/5,3/2], and refuse a changed power that violates its exponent equation and a malformed degree over the allowed cap.",
+    "source": "tests/lean/accept/ScientificUnitScaleSource.lean",
+    "task": "GL-W38-A01-CHANGE-34"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -1358,6 +1357,30 @@
     "source_sha256": "sha256:688ba53e38f896b4c28747706838d5b53f6377e7b6122351280416f06f7d6df3",
     "statement": "The unit-scale claim decoder accepts exactly the original format, ordered bases and dimensions, and two rational endpoint texts at their bounded bit budget.",
     "task": "GL-W38-A01-CHANGE-31"
+  },
+  "unit_scale_original_soundness": {
+    "audit": {
+      "GeoLean.Scientific.UnitScaleSource.originalDocuments_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "91352a25309423b9b9b7ac2d28a64b9644c5d631",
+    "build_command": "lake build +GeoLean.Scientific.UnitScaleSource",
+    "compiled_object_sha256": "sha256:d4f78b83085ffd749ac58685124de3c6ad1a71b71bd0c67d661300b2dd8bc298",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-32",
+      "GL-W38-A01-CHANGE-31"
+    ],
+    "source": "lean/GeoLean/Scientific/UnitScaleSource.lean",
+    "source_sha256": "sha256:c1337c217511189be4584316b9710838dccd31bdb8d52a308a49a4d9da07485d",
+    "statement": "The two admitted original byte documents and the checked root witness conditions retain their exact source denotations and prove the selected real unit-scale enclosure.",
+    "task": "GL-W38-A01-CHANGE-33"
   },
   "unit_scale_original_witness": {
     "audit": {

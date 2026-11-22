@@ -1454,8 +1454,8 @@
     "lean/GeoLean/Scientific/UnitScaleSource.lean": {
       "source": "scicert/proofs/SciCert/Scientific/UnitScaleSource.lean",
       "upstream_sha256": "723a6d5d15635002768366db752d70306b108404616bbe4153d4505a14678798",
-      "standalone_sha256": "a816fbfc9b05c67cd8a599ef193922125fb1e074ec73b3f2b53f72d85bf13ba9",
-      "adaptation": "Prove exact original claim shape and rational denotation for the unit-scale enclosure. Bind a unit-scale witness to its exact bounded degree and original ordered powers."
+      "standalone_sha256": "c1337c217511189be4584316b9710838dccd31bdb8d52a308a49a4d9da07485d",
+      "adaptation": "Prove exact original claim shape and rational denotation for the unit-scale enclosure. Bind a unit-scale witness to its exact bounded degree and original ordered powers. Connect both original unit-scale documents and their checked mathematical premises to the real scale bound."
     },
     "lean/GeoLean/Scientific/UnitScales.lean": {
       "source": "scicert/proofs/SciCert/Scientific/UnitScales.lean",
