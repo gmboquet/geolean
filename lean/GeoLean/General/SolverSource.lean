@@ -14,6 +14,31 @@ def decodeCSR (bits : Nat) (value : Value) : Option CSR := do
   let data : CSR := ⟨n, rows, columns, values⟩
   if data.Valid then some data else none
 
+/-- Reconstruct the exact accepted CSR fields and their structural invariants. -/
+theorem decodeCSR_exact {bits : Nat} {value : Value} {data : CSR} :
+    decodeCSR bits value = some data ↔
+      data.Valid ∧ ∃ fields,
+        object? ["kind", "n", "rows", "columns", "values"] value = some fields ∧
+        (field? fields "kind").bind (literal? "csr/v1") = some () ∧
+        (field? fields "n").bind (natural? 100000) = some data.n ∧
+        (field? fields "rows").bind (array? (natural? 2000000)) = some data.rows ∧
+        (field? fields "columns").bind (array? (natural? 99999)) = some data.columns ∧
+        (field? fields "values").bind (array? (rational? bits)) = some data.values := by
+  cases data
+  simp [decodeCSR, Option.bind_eq_some_iff]
+  constructor
+  · rintro ⟨fields, opened, kind, kindFound, ⟨decodedTag, kindRead⟩, dimension, dimensionFound,
+      _, dimensionRead, rows, rowsFound, _, rowsRead, columns, columnsFound, _, columnsRead,
+      values, valuesFound, valuesRead, valid, rfl, rfl, rfl⟩
+    cases decodedTag
+    exact ⟨valid, fields, opened, ⟨kind, kindFound, kindRead⟩, ⟨dimension, dimensionFound, dimensionRead⟩,
+      ⟨rows, rowsFound, rowsRead⟩, ⟨columns, columnsFound, columnsRead⟩, ⟨values, valuesFound, valuesRead⟩⟩
+  · rintro ⟨valid, fields, opened, ⟨kind, kindFound, kindRead⟩, ⟨dimension, dimensionFound, dimensionRead⟩,
+      ⟨rows, rowsFound, rowsRead⟩, ⟨columns, columnsFound, columnsRead⟩, ⟨values, valuesFound, valuesRead⟩⟩
+    exact ⟨fields, opened, kind, kindFound, ⟨(), kindRead⟩, dimension, dimensionFound, _, dimensionRead,
+      rows, rowsFound, _, rowsRead, columns, columnsFound, _, columnsRead, values, valuesFound,
+      valuesRead, valid, rfl, rfl, rfl⟩
+
 def decodeQoi (bits : Nat) : Value → Option (Option Affine)
   | .null => some none
   | value => do
@@ -163,4 +188,6 @@ theorem OriginalCertificate.sound {packet request limits bits requested}
 #print axioms OriginalCertificate.source_meaning
 #print axioms meaning_sound
 #print axioms OriginalCertificate.sound
+#print axioms decodeCSR_exact
+
 end GeoLean.General.SolverSource

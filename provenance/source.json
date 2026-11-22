@@ -1040,7 +1040,8 @@
     "lean/GeoLean/General/SolverSource.lean": {
       "source": "scicert/proofs/SciCert/General/SolverSource.lean",
       "upstream_sha256": "f1d82b27fc270e53274b728b0e57fb7c38f112a9932ed87fc40e3aca62c870fc",
-      "standalone_sha256": "1010827c12b3095f9305537b881f76f4b9d3e6df6b4bd1014672cbf3824050dc"
+      "standalone_sha256": "7d26559c2d58c8bdec97cab2cafa8ab6e4224203ae3c4bc7e5f82e57d14d1e0b",
+      "adaptation": "Prove exact sparse field and invariant reconstruction."
     },
     "lean/GeoLean/General/SourceCorrespondence.lean": {
       "source": "scicert/proofs/SciCert/General/SourceCorrespondence.lean",
