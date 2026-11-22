@@ -173,14 +173,40 @@
     "statement": "The total scalar Fourier/Darcy checker uses exactly the existing four process dimensions, scalar extent, contraction index identities and flux product, retaining each original type.",
     "task": "GL-W38-A01-CHANGE-53"
   },
-  "continuation": {
+  "constitutive_source_and_flux": {
+    "audit": {
+      "GeoLean.General.ConstitutiveLaw.check_source": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ConstitutiveLaw.checked_flux_type": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "b6f6b9cc9c581ffbc1e160049476d24125ff2e2b",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ConstitutiveSourcePinned.olean PROJECT/lean/GeoLean/General/ScientificTypes.lean",
+    "compiled_object_sha256": "sha256:1a7c2d396f2fb8ca35013e0f32bd01252c308578a4b80275f7616367c4f21192",
     "depends_on": [
       "GL-W38-A01-CHANGE-53"
     ],
-    "exit_evidence": "The audited theorem preserves all six fields. A second theorem proves that the original driving type passes material contraction and the output agrees with the flux declaration's extent, unit, frame and domain.",
-    "procedure": "Invert successful admission and prove exact preservation of the original source, process, state, driving, material and flux. Expose compatibility with the original material contraction for the next consumer root.",
     "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:5edad68526e213ab01e69e54bada3b3ea54513e5e77fe217778c5234ff16b9c4",
+    "statement": "Successful admission preserves all six original law fields. Checked contraction of the original material and driving types produces the declared flux extent, unit, frame and domain.",
     "task": "GL-W38-A01-CHANGE-54"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W38-A01-CHANGE-54"
+    ],
+    "exit_evidence": "Both exact laws are accepted and both original index and dimension corruptions are refused in the owned fixture.",
+    "procedure": "Declare exact scalar Fourier and Darcy witnesses with the original state, driving, material and flux types. Check both admissions and the exact Fourier flux type. Mutate one tensor frame and one material dimension independently.",
+    "source": "tests/lean/accept/ConstitutiveLawSource.lean",
+    "task": "GL-W38-A01-CHANGE-55"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"

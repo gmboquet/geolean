@@ -470,11 +470,13 @@ formal consumers and preserve original theorem statements and provenance.
   The total scalar Fourier/Darcy checker verifies original typed
   state, driving, material and flux declarations. It checks the same
   source dimensions as the existing law and the material contraction indices.
-- `GL-W38-A01-CHANGE-54` depends on CHANGE-53. In
-  `General/ScientificTypes.lean`, invert successful law admission and
-  retain all six original fields. Prove that material contraction on the
-  original driving type produces the expected flux extent, unit, frame
-  and domain.
+- `GL-W38-A01-CHANGE-54` depends on CHANGE-53. It retains all six
+  original constitutive declaration fields. Checked material
+  contraction preserves the declared flux extent, unit, frame and domain.
+- `GL-W38-A01-CHANGE-55` depends on CHANGE-54. In
+  `tests/lean/accept/ConstitutiveLawSource.lean`, check exact scalar
+  Fourier and Darcy inputs and the original Fourier flux type. Refuse
+  an independent tensor-index change and an independent material-unit change.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
