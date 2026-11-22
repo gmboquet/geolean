@@ -1510,9 +1510,12 @@ formal consumers and preserve original theorem statements and provenance.
   [Scalar finite-volume scope](../release/formal-handoffs/GL-W42-PIL01/local-finite-volume-transport.json)
 - `GL-W42-PIL01-CHANGE-01` uses SCOPE. Derive the exact Courant
   number, local flux balance and nonnegative receiver values.
-- `GL-W42-PIL01-CHANGE-02` uses CHANGE-01. The exact periodic
-  permutation conserves mass and the admitted update dissipates
+- `GL-W42-PIL01-CHANGE-02` uses CHANGE-01. The exact periodic stencil
+  conserves the entire finite sum, and the admitted update dissipates
   quadratic entropy.
+- `GL-W42-PIL01-CHANGE-03` uses CHANGE-02. Bind the original context,
+  Courant inputs and exact stencil, then check all values, fluxes and
+  wet/dry classifications.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

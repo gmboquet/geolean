@@ -49,8 +49,43 @@ theorem Parameters.advance_nonnegative {Cell : Type*} {parameters : Parameters} 
   add_nonneg (mul_nonneg (sub_nonneg.mpr valid.2.2.2) (nonnegative cell))
     (mul_nonneg (parameters.courant_nonnegative valid) (nonnegative (upstream cell)))
 
+theorem Parameters.advance_preserves_sum {Cell : Type*} [Fintype Cell] (parameters : Parameters)
+    (upstream : Equiv.Perm Cell) (field : Cell → ℚ) :
+    (∑ cell, parameters.advance upstream field cell) = ∑ cell, field cell := by
+  have reordered : (∑ cell, field (upstream cell)) = ∑ cell, field cell := Equiv.sum_comp upstream field
+  simp only [advance, Finset.sum_add_distrib, ← Finset.mul_sum]
+  rw [reordered]
+  ring
+
+theorem Parameters.mass_conserved {Cell : Type*} [Fintype Cell] (parameters : Parameters)
+    (upstream : Equiv.Perm Cell) (field : Cell → ℚ) :
+    (∑ cell, parameters.width * parameters.advance upstream field cell) =
+      ∑ cell, parameters.width * field cell := by
+  simp only [← Finset.mul_sum, parameters.advance_preserves_sum upstream field]
+
+theorem Parameters.quadratic_entropy_nonincreasing {Cell : Type*} [Fintype Cell]
+    {parameters : Parameters} (valid : parameters.Valid) (upstream : Equiv.Perm Cell) (field : Cell → ℚ) :
+    (∑ cell, (parameters.advance upstream field cell) ^ 2) ≤ ∑ cell, (field cell) ^ 2 := by
+  calc
+    _ ≤ ∑ cell, parameters.advance upstream (fun index => (field index) ^ 2) cell := by
+      apply Finset.sum_le_sum
+      intro cell _
+      apply sub_nonneg.mp
+      have difference :
+          parameters.advance upstream (fun index => (field index) ^ 2) cell -
+            (parameters.advance upstream field cell) ^ 2 =
+          parameters.courant * (1 - parameters.courant) * (field cell - field (upstream cell)) ^ 2 := by
+        unfold advance
+        ring
+      rw [difference]
+      exact mul_nonneg (mul_nonneg (parameters.courant_nonnegative valid) (sub_nonneg.mpr valid.2.2.2))
+        (sq_nonneg _)
+    _ = _ := parameters.advance_preserves_sum upstream (fun index => (field index) ^ 2)
+
 #print axioms Parameters.courant_nonnegative
 #print axioms Parameters.local_flux_balance
 #print axioms Parameters.advance_nonnegative
+#print axioms Parameters.mass_conserved
+#print axioms Parameters.quadratic_entropy_nonincreasing
 
 end GeoLean.FEM.FiniteVolumeTransport
