@@ -132,13 +132,13 @@
   "continuation": {
     "depends_on": [
       "GL-W38-A05-CHANGE-19",
-      "GL-W38-A05-CHANGE-24",
-      "GL-W38-A05-CHANGE-25"
+      "GL-W38-A05-CHANGE-25",
+      "GL-W38-A05-CHANGE-26"
     ],
-    "exit_evidence": "The fixture exercises the new bound region adapter with original measure and independent domain mismatch.",
-    "procedure": "Attach the original reflected shear to a typed compact rectangle. Check its exact domain identifier, actual measured region image and original restricted scale. Refuse a changed domain identifier for the same bounded declaration.",
-    "source": "tests/lean/accept/PhysicalChartTransport.lean",
-    "task": "GL-W38-A05-CHANGE-26"
+    "exit_evidence": "The scoped local audit references both original arities, exact inputs and hostile controls while preserving the candidate and scientific premises.",
+    "procedure": "Collect the exact chart, region, measure, derivative and diffusion theorem identities in a scoped audit. Record required field/calibration inputs and the missing candidate-specific W04 consumer approval explicitly.",
+    "source": "release/formal-handoffs/GL-W38-A05/local-physical-chart.json",
+    "task": "GL-W38-A05-CHANGE-27"
   },
   "declared_real_rectangle_pushforward": {
     "audit": {
@@ -1014,5 +1014,121 @@
     "source_sha256": "sha256:99cc32a0e140d7bef79d607ba3dad0363415e3196ec35896ecaa38d204b7c701",
     "statement": "Both exact real charts transport actual Lebesgue weak-form integrals and preserve integrability under matched operator and covector fields and the physical density integrability premise.",
     "task": "GL-W38-A05-CHANGE-18"
+  },
+  "typed_original_chart_region_fixture": {
+    "audit": {
+      "GeoLean.PhysicalChartTransportFixture.actual_field_derivative_on_original_chart": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.actual_three_axis_field_derivative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.changed_measure_factor_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.changed_three_axis_measure_factor_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.foreign_domain_cannot_reuse_original_chart": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.nonzero_original_three_axis_density": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.original_measure_factor": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.original_three_axis_measure_factor": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.original_typed_restricted_image": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.reflected_shear_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.reflected_three_axis_chart_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f140bda1480eb0f488685017cb0fd1a37d025dae",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38TypedChartFixture.olean tests/lean/accept/PhysicalChartTransport.lean",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-19",
+      "GL-W38-A05-CHANGE-24",
+      "GL-W38-A05-CHANGE-25"
+    ],
+    "diagnostic_sha256": "sha256:def9d3bd85f43f0ce579db67347d42b507b61356603ac6a2b920c218e1647c0c",
+    "object_sha256": "sha256:8a2b9decdda9dbc8d48423c6fef40338aaf0fe6bd15b8b7e0bcca65625dab939",
+    "scope": "The exact typed reflected shear maps the original compact rectangle's Lebesgue volume to the declared chart image with factor one half. The original declaration cannot be reused under a changed typed domain.",
+    "source": "tests/lean/accept/PhysicalChartTransport.lean",
+    "source_sha256": "sha256:0d84082323e63ec4563336403b2d9b7d8002fa58c137bca82d0944ab759948dc",
+    "task": "GL-W38-A05-CHANGE-26"
   }
 }

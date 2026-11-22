@@ -763,9 +763,13 @@ formal consumers and preserve original theorem statements and provenance.
   actual weak-form integral identity and integrability under the
   stated matched-field premises.
 - `GL-W38-A05-CHANGE-26` depends on CHANGE-19, CHANGE-24 and
-  CHANGE-25. Extend the chart fixture with an original typed compact
-  rectangle. Check its exact domain and restricted image measure,
-  and refuse a changed domain identifier.
+  CHANGE-25. The original typed rectangle and reflected chart yield
+  the actual restricted measure with factor one half. A changed typed
+  domain cannot reuse the original declaration.
+- `GL-W38-A05-CHANGE-27` depends on CHANGE-19, CHANGE-25 and
+  CHANGE-26. Collect the exact local chart and bounded field proofs
+  into the scoped audit. Identify the calibration, selected field
+  and exact installed correspondence still needed.
 - `GL-W38-SCI01-SCOPE` selects the actual real support denoted by
   an admitted axis on either side of an original temporal conversion.
   The contract is `scicert-temporal-target-conversion/0.1`.
