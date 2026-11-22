@@ -148,6 +148,38 @@
     "CanonicalSourceReplay": "sha256:a3951a4718b36aa691ec17d9400b9d9fd4452647a3ea0bb72de1cf9f8dee04a1",
     "ConfirmedGraph": "sha256:40a8ce8979cd866d111f72b48e00a178b94ad0c7f28da882f6856c4df3dcf66d"
   },
+  "formal_audit": {
+    "checked_revision": "a15edab0f98d2438bf48008735e22fb2ce1356f3",
+    "claim_scope": "Accepted original JSON and canonical output satisfy the same grammar and limits. Both ingresses derive the same canonical bytes, and equality of preimages in either fixed domain is equivalent to equality of parsed meaning.",
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "declaration_signatures": {
+      "GeoLean.Wire.Canonical.CheckedSource.ingress_agrees": "GeoLean.Wire.Canonical.CheckedSource.ingress_agrees {input : List UInt8} {limits : GeoLean.Wire.Limits}\n  (checked : GeoLean.Wire.Canonical.CheckedSource input limits) :\n  GeoLean.Wire.Canonical.canonicalizeBytesFast input limits = Except.ok checked.canonical ∧\n    GeoLean.Wire.Canonical.canonicalEncodeFast checked.value limits = Except.ok checked.canonical",
+      "GeoLean.Wire.Canonical.CheckedSource.preimage_meaning_iff": "GeoLean.Wire.Canonical.CheckedSource.preimage_meaning_iff {a b : List UInt8} {limitsA limitsB : GeoLean.Wire.Limits}\n  (first : GeoLean.Wire.Canonical.CheckedSource a limitsA) (second : GeoLean.Wire.Canonical.CheckedSource b limitsB)\n  (domain : GeoLean.Wire.Canonical.DigestDomain) :\n  first.preimage domain = second.preimage domain ↔ GeoLean.Wire.Canonical.Same first.value second.value",
+      "GeoLean.Wire.Canonical.CheckedSource.sound": "GeoLean.Wire.Canonical.CheckedSource.sound {input : List UInt8} {limits : GeoLean.Wire.Limits}\n  (checked : GeoLean.Wire.Canonical.CheckedSource input limits) :\n  GeoLean.Wire.Grammar.ByteDocument input checked.value ∧\n    GeoLean.Wire.Grammar.Admissible limits input checked.value ∧\n      GeoLean.Wire.Grammar.ByteDocument checked.canonical (GeoLean.Wire.Canonical.normalize checked.value) ∧\n        GeoLean.Wire.Grammar.Admissible limits checked.canonical (GeoLean.Wire.Canonical.normalize checked.value) ∧\n          checked.canonical.length ≤ input.length"
+    },
+    "depends_on": [
+      "GL-W02-A01-REPLAY-POSITIVE",
+      "GL-W02-A01-REPLAY-NEGATIVE"
+    ],
+    "geolean_codec_tests_passed": 17,
+    "replayed_fixture": {
+      "named_audits": 15,
+      "object_sha256": "sha256:a3951a4718b36aa691ec17d9400b9d9fd4452647a3ea0bb72de1cf9f8dee04a1",
+      "source": "tests/lean/accept/CanonicalSourceReplay.lean"
+    },
+    "residual_premises": [
+      "Strict wire decoder acceptance and explicit resource limits",
+      "One selected digest domain for each comparison",
+      "Hash measurement by the host",
+      "Installed SciCert codec equivalence and candidate verification"
+    ],
+    "selected_imports_sha256": {
+      "CanonicalSource.olean": "sha256:3d412035a9c75f5e0a92be79c2937deda4185424029e041f46cf793eadf270b6",
+      "Graph/EnvelopeCodec.olean": "sha256:023a30d3586e3e1754ec513d4c7f1ab264c059b343a813ba992e672b0b2d3e79"
+    },
+    "task": "GL-W02-A01-AUDIT",
+    "toolchain_file_sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+  },
   "format": "geolean-local-canonical-source/1",
   "golden_vectors": {
     "canonical-escapes": {
