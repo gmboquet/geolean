@@ -413,17 +413,142 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-77",
-      "GL-W38-A01-CHANGE-81"
+      "GL-W38-A01-CHANGE-81",
+      "GL-W38-A01-CHANGE-82"
     ],
-    "exit_evidence": "The normal owned type entry preserves source and indices and refuses independent invalid wire substitutions.",
-    "procedure": "Supply the canonical original vector wire, then independently change frame syntax and the dimension axes. Check the exact source-indexed result.",
-    "source": "tests/lean/accept/TypedTensorContraction.lean",
-    "task": "GL-W38-A01-CHANGE-82"
+    "exit_evidence": "Successful original bytes retain the admissible document and source-indexed checked wire. The named digest remains a host premise.",
+    "procedure": "Use the owned bounded byte decoder to select the existing original vector wire and bind the exact byte count and source index.",
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "task": "GL-W38-A01-CHANGE-83"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
   ],
+  "exact_existing_wire_vector_fixture": {
+    "audit": {
+      "GeoLean.TypedTensorContractionFixture.changed_domain_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.changed_extent_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.changed_frame_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.contraction_selects_exact_type": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.contraction_values_are_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.malformed_original_wire_dimension_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.malformed_original_wire_frame_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.original_nonsquare_tensor_check_and_carrier": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.original_nonsquare_tensor_exact_coordinates": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.original_vector_check_retains_indices_and_carrier": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.original_wire_vector_indices_retained": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.shear_preserves_exact_rational_coordinates": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.shear_round_trips_on_original_values": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.zero_original_vector_extent_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.zero_tensor_columns_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.zero_tensor_rows_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "71bdf973c6e931d51ceb2272f368ce58a4f72ef7",
+    "command": "lake env lean -j 1 --tstack=65536 --root=w38-evidence -o W38OriginalVectorWireFixture.olean w38-evidence/TypedTensorContraction.lean",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-77",
+      "GL-W38-A01-CHANGE-81"
+    ],
+    "diagnostic_sha256": "sha256:1e0619ddd335b22ac1439f9f5e418c27cba236fb8949be6645b5546c7acc381b",
+    "object_sha256": "sha256:dfc9be12363eb381efac29db509e344c9b7c3d1d3f39aa885749a9c0e52e1888",
+    "scope": "The canonical admitted wire vector selects its exact source, dimension, extent, frame and domain. An invalid frame pin and malformed unit axes each reject.",
+    "source": "tests/lean/accept/TypedTensorContraction.lean",
+    "source_sha256": "sha256:cc795d21b8ee9250b65b2eb20b22e5242fc0989a753c5fcd66365cee47bd40e8",
+    "task": "GL-W38-A01-CHANGE-82"
+  },
   "exact_original_model_transport_maps": {
     "audit": {
       "GeoLean.General.Transport.check_maps": {
