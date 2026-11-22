@@ -1,14 +1,15 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W40-A01-SCOPE",
+      "GL-W40-A01-CHANGE-01",
       "GL-W40-A01-CHANGE-02",
-      "GL-W40-A01-FIXTURE-POSITIVE"
+      "GL-W40-A01-FIXTURE-POSITIVE",
+      "GL-W40-A01-FIXTURE-NEGATIVE"
     ],
-    "exit_evidence": "Each exact negative request is refused by the same admission function.",
-    "procedure": "Independently change a semantic identity, the verifier identity, the original producer/reviewer independence, and the host authentication result.",
-    "source": "tests/lean/accept/OriginIndependentProfile.lean",
-    "task": "GL-W40-A01-FIXTURE-NEGATIVE"
+    "exit_evidence": "The local checked scope and complete named proof and fixture evidence remain separate from an installed versioned profile approval.",
+    "procedure": "Audit exact origin-independent review and the four independently changed controls. Record the separate installed host review and profile-admission handoff gate.",
+    "source": "release/formal-handoffs/GL-W40-A01/local-origin-independent-admission.json",
+    "task": "GL-W40-A01-CHANGE-03"
   },
   "format": "geolean-local-origin-independent-admission/1",
   "one_exact_profile_gate_executable": {
@@ -57,6 +58,48 @@
     "source_sha256": "sha256:d6764925c3ba43951ba4024179f8a68d73c52a3e89665e3830bf6de81fe5d1e6",
     "statement": "With one verifier and an authenticated independent approval of the exact versioned profile contract, changing only the built-in or independent origin classification leaves the formal admission requirements identical.",
     "task": "GL-W40-A01-CHANGE-01"
+  },
+  "original_profile_independent_refusals": {
+    "audit": {
+      "GeoLean.OriginIndependentProfileFixture.authenticated_self_review_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginIndependentProfileFixture.changed_original_profile_semantics_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginIndependentProfileFixture.changed_verifier_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginIndependentProfileFixture.missing_host_authentication_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginIndependentProfileFixture.same_review_admits_both_profile_origins": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "32ed2622ff9aaaa78ab32e97c9865ded6eda33eb",
+    "command": "lake env lean -j 1 --tstack=65536 -o W40IndependentProfileNegative.olean tests/lean/accept/OriginIndependentProfile.lean",
+    "depends_on": [
+      "GL-W40-A01-SCOPE",
+      "GL-W40-A01-CHANGE-02",
+      "GL-W40-A01-FIXTURE-POSITIVE"
+    ],
+    "diagnostic_sha256": "sha256:093ec64ca3b28034c9f039df653cae78c26c0257781155fa06f1cce623c15bdd",
+    "object_sha256": "sha256:a0b4dd904302d4db8769c75735fdaa2dedfac92374a547479b099b46bbaeacb8",
+    "scope": "Independent edits to original semantics, selected verifier, reviewer independence and host authentication are each refused by the same admission checker.",
+    "source": "tests/lean/accept/OriginIndependentProfile.lean",
+    "source_sha256": "sha256:1c31ef7ae3763a32ad6af43696b6222b97a95f791e8cc61c1b8cff61030e837e",
+    "task": "GL-W40-A01-FIXTURE-NEGATIVE"
   },
   "same_review_both_origins_fixture": {
     "audit": {
