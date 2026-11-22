@@ -562,8 +562,11 @@ formal consumers and preserve original theorem statements and provenance.
   A successful owned byte entry retains the original admissible document,
   checked vector indices and exact byte count.
 - `GL-W38-A01-CHANGE-84` depends on CHANGE-82 and CHANGE-83.
-  Check exact original vector bytes and independently refuse a changed
-  recorded count and a smaller byte limit.
+  The exact vector JSON selects the original source and type indices.
+  A wrong recorded length and tighter byte limit are refused separately.
+- `GL-W38-A01-CHANGE-85` depends on CHANGE-81 and CHANGE-84.
+  Connect the existing versioned scientific vector declaration's original
+  named axes and references to the exact finite vector denotation.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
