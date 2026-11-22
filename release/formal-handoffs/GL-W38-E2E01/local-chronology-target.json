@@ -25,12 +25,12 @@
   "continuation": {
     "depends_on": [
       "GL-W38-E2E01-CHANGE-06",
-      "GL-W38-E2E01-CHANGE-07"
+      "GL-W38-E2E01-CHANGE-08"
     ],
-    "exit_evidence": "The local audit records grammar, original row order and real support and identifies the physical-context and candidate premises.",
-    "procedure": "Collect the exact original dated support proof and both hostile replays. Keep original source roster identity, physical/nondimensional calibration and separate installed whole-study requests explicit in the scoped audit.",
-    "source": "release/formal-handoffs/GL-W38-E2E01/local-chronology-target.json",
-    "task": "GL-W38-E2E01-CHANGE-08"
+    "exit_evidence": "The scoped law proof uses the exact original date group and actual finite uncertainty measure rather than the reported calendar support alone.",
+    "procedure": "Bind the accepted original study date to its actual selected finite integer age law. Preserve each shared draw under exact BP/CE representation and keep physical-model clock registration a separate input.",
+    "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "task": "GL-W38-E2E01-CHANGE-09"
   },
   "exact_original_shared_chronology_fixture": {
     "audit": {
@@ -179,6 +179,93 @@
     "source_sha256": "sha256:8406e80eda1c6f1be3c1533bc118be828bc2616de8698a0984d5e7d047dd569a",
     "task": "GL-W38-E2E01-SCOPE"
   },
+  "shared_original_chronology_local_audit": {
+    "audit": {
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.DateCoordinates.canonical_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.DateCoordinates.real_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.checkDate_projection": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.replayCoordinates_actual_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.replayCoordinates_original_order": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.replayCoordinates_projection": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.replayOriginalCoordinates_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "build_command": "lake build +GeoLean.General.SourceCorrespondence +GeoLean.Statistics.E2EChronologyObservations",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-06",
+      "GL-W38-E2E01-CHANGE-07"
+    ],
+    "diagnostic_sha256": "sha256:f62999a0cf9ec54c266e3de3012d8f79ffdedae987a32ea6389c62f20077d964",
+    "fixture_evidence_key": "exact_original_shared_chronology_fixture",
+    "object_sha256": "sha256:aa9a2d1b6bda3228f604edd149030255da855172de337c02994f6711aac5f120",
+    "remaining": [
+      "Physical and nondimensional model-time map and measured field, supported separately",
+      "Original candidate whole-study context publication and installed consumer",
+      "Independent scientific interpretation and acceptance"
+    ],
+    "scope": "Exact original shared-study scientific context and per-date coordinate representations audited locally.",
+    "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "source_revision": "691469ca71e236cd563e5ad4f4e8d6c0b42cc2da",
+    "source_sha256": "sha256:36680a81356dc5088780abcc2172fefd0b1ab4b206db24e4928965e884d4efec",
+    "task": "GL-W38-E2E01-CHANGE-08"
+  },
   "shared_study_retained_ordered_rows": {
     "audit": {
       "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.replayCoordinates_projection": {
@@ -201,6 +288,15 @@
     "source_sha256": "sha256:ec265969dc69a322b39cfd90d7f22255509603b161ad699eee9415747809bd2a",
     "statement": "Detailed context replay retains individual original roster rows with their four exact typed targets. Projection recovers the previous name and identity output of the same checked ordered replay.",
     "task": "GL-W38-E2E01-CHANGE-04"
+  },
+  "standalone_suite_through_original_average_and_roster": {
+    "accepted_proofs": 50,
+    "command": "python3 -B tools/check_lean.py --lake LAKE",
+    "diagnostic_sha256": "sha256:44a09fd6522e372bd1718862321060488ca56d3f0b5dcfa0a85e609273f48744",
+    "expected_rejections": 17,
+    "matched_source_fixture_and_runner_files": 796,
+    "named_axiom_audits": 301,
+    "source_revision": "2196f85ac501a9c64ab355d286bc3e7b22e127b7"
   },
   "study_original_context_bytes_support": {
     "audit": {
