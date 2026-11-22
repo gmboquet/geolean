@@ -139,6 +139,13 @@ formal consumers and preserve original theorem statements and provenance.
   With those two objects absent initially, the command rebuilt them and
   passed the complete standalone suite.
   [Standalone audit build evidence](../release/formal-handoffs/GL-ENV-MACOS/standalone-audit-build.json)
+- `GL-ENV-MACOS-CHANGE-03` exports the current GeoLean Lean source and
+  dependency lock with the historical compiler and compiled dependencies.
+  The Darwin arm64 manifest inventories all files and identifies the license
+  material. `GL-ENV-MACOS-CHANGE-04` restores this exact export locally,
+  checks refusal of a wrong manifest pin, and replays the owned kernel
+  fixtures against the restored copy. Independent approval remains open.
+  [Current export evidence](../release/formal-handoffs/GL-ENV-MACOS/current-dependency-export.json)
 - `GL-KERNEL-POLICY-SCOPE` selects method source and object identity for
   each verifier-owned compiler invocation. `GL-KERNEL-POLICY-CHANGE-01`
   pins the source before invocation, checks it on return, and publishes a
