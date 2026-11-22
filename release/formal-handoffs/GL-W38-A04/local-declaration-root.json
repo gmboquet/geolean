@@ -161,6 +161,30 @@
     "statement": "The difference of the actual L\u00b2 weak divergence and the original L\u00b2 source is an actual L\u00b2 signed residual on the selected region. It vanishes almost everywhere exactly when the original divergence and source agree there.",
     "task": "GL-W38-A04-CHANGE-24"
   },
+  "admitted_h1_actual_p1_state": {
+    "audit": {
+      "GeoLean.General.FunctionSpace.checked_p1_h1": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "7d1f55099d0d698222a8ea1102274dfe4157d922",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38OriginalP1H1Pinned.olean PROJECT/lean/GeoLean/General/SourceCorrespondence.lean",
+    "compiled_object_sha256": "sha256:b86b49d742e720334ba8f8928433f66a058e95fefc34552d700cb580ac484b36",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-26",
+      "GL-W38-A01-CHANGE-52"
+    ],
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "source_sha256": "sha256:2108a33d7ca26810dbe56b90e4a5dfef644d64086fce5eec70bb7b3778600afe",
+    "statement": "The exact checked H1 declaration retains its source and region. Matched original P1 data produce the actual H1 value and weak gradient, and both underlying fields vanish outside the original typed real support.",
+    "task": "GL-W38-A04-CHANGE-27"
+  },
   "affine_calculation_fixture": {
     "audit": {
       "GeoLean.AffineUnitSourceFixture.changed_calculation_origin_refused": {
@@ -340,13 +364,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-26",
-      "GL-W38-A01-CHANGE-52"
+      "GL-W38-A04-CHANGE-27"
     ],
-    "exit_evidence": "The audited theorem binds actual H1 or Dirichlet H1 membership, field and weak gradient to the original checked function-space region.",
-    "procedure": "Use the existing rational P1 weak-gradient theorem and the original typed H1 declaration. Match the selected mesh region to the exact original real function region and retain the actual L\u00b2 value and weak gradient.",
+    "exit_evidence": "The audited theorem has the actual H1 carrier and its original P1 measure-backed norm, with explicit matched source inputs.",
+    "procedure": "Combine the exact checked H1 P1 state with the existing real L2-value norm theorem. Retain its original region and prove the actual carrier's squared L2 value norm is the original checked finite element value.",
     "source": "lean/GeoLean/General/SourceCorrespondence.lean",
-    "task": "GL-W38-A04-CHANGE-27"
+    "task": "GL-W38-A04-CHANGE-28"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",

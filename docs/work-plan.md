@@ -682,9 +682,12 @@ formal consumers and preserve original theorem statements and provenance.
   process and model rows resolve the actual H(div) and residual
   consumers. All 131 declarations, adapters, and roots resolve.
 - `GL-W38-A04-CHANGE-27` depends on CHANGE-26 and
-  `GL-W38-A01-CHANGE-52`. In `General/SourceCorrespondence.lean`,
-  link the original H1 function-space declaration to the actual
-  rational P1 field and weak gradient on the matched original region.
+  `GL-W38-A01-CHANGE-52`. The original checked H1 space and matched
+  P1 mesh carry the actual H1 value and weak gradient. Both underlying
+  fields vanish outside the same real region.
+- `GL-W38-A04-CHANGE-28` depends on CHANGE-27. In
+  `General/SourceCorrespondence.lean`, bind its actual P1 value norm to
+  the original exact finite-element L² norm and matched typed declaration.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)
