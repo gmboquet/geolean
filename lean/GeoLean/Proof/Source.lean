@@ -361,6 +361,25 @@ theorem OriginalCertificate.sound {packet requestBytes limits bits formulaFuel g
     Logic.holds Program.atomMeaning (Program.assumption c.selected.declarations) c.request.assumptions () →
       Logic.meaning Program.atomMeaning c.request.claim () := c.checked.sound
 
+theorem OriginalCertificate.meanReport_denotation
+    {packet requestBytes limits bits formulaFuel graphFuel sourceHash inputs}
+    (c : OriginalCertificate packet requestBytes limits bits formulaFuel graphFuel sourceHash inputs)
+    {report : GeoLean.Statistics.MeanReport.Claim}
+    (requested : c.request.claim = .atom (.meanReport report)) :
+    c.request.source = sourceHash ∧ c.checked.node.claim = .atom (.meanReport report) ∧
+      (∃ p, Grammar.ByteDocument packet p ∧ Grammar.Admissible limits packet p ∧
+        project bits formulaFuel graphFuel c.request p = some c.selected) ∧
+      (∃ r, Grammar.ByteDocument requestBytes r ∧ Grammar.Admissible limits requestBytes r ∧
+        request? bits formulaFuel r = some c.request) ∧
+      (Logic.holds Program.atomMeaning (Program.assumption c.selected.declarations) c.request.assumptions () →
+        report.denotation) := by
+  obtain ⟨source, request⟩ := c.source_meaning
+  refine ⟨c.source_exact, c.checked.exact_claim.trans requested, source, request, fun assumptions => ?_⟩
+  have certified := c.sound assumptions
+  rw [requested] at certified
+  exact certified
+
 #print axioms OriginalCertificate.source_meaning
 #print axioms OriginalCertificate.sound
+#print axioms OriginalCertificate.meanReport_denotation
 end GeoLean.Proof.Source
