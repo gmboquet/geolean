@@ -404,10 +404,15 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-33` proves `originalDocuments_sound`. The
   admitted original claim and witness retain their source meaning and
   checked root conditions yield the real scale enclosure.
-- `GL-W38-A01-CHANGE-34` depends on CHANGE-33. In
-  `ScientificUnitScaleSource.lean`, replay the original half exponent
-  and degree-two witness. Check the real enclosure from 7/5 to 3/2,
-  and refuse a changed power and a degree above the cap.
+- `GL-W38-A01-CHANGE-34` verifies the real enclosure from 7/5 to 3/2
+  for the original half exponent. The changed power fails the checked
+  root equations and degree 4097 fails source admission.
+  [Unit-scale fixture](../tests/lean/accept/ScientificUnitScaleSource.lean)
+- `GL-W38-A01-CHANGE-35` depends on CHANGE-34. In
+  `General/ScientificTypes.lean`, connect the typed tensor contraction
+  to actual matrix-vector application. Carry the extent equality through
+  the finite index, require the frame and domain equalities, and audit
+  the exact coordinate sum.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
