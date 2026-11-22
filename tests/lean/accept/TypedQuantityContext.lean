@@ -36,6 +36,20 @@ theorem nontemporal_quantities_admitted :
     checkedBoolean (compare none none) = some true := by
   decide +kernel
 
+private def originalSource : SourcedExpr := ⟨⟨"original-source", 5, 19⟩, compare sharedTime sharedTime⟩
+
+theorem exact_sourced_comparison_admitted :
+    (match originalSource.checkPure with
+     | some (.boolean, .boolean value) => some value
+     | _ => none) = some true := by
+  decide +kernel
+
+theorem reversed_original_span_refused :
+    ({originalSource with span := ⟨"original-source", 19, 5⟩}.checkPure).isNone = true := by
+  decide +kernel
+
+#print axioms exact_sourced_comparison_admitted
+#print axioms reversed_original_span_refused
 #print axioms same_original_time_compares_exact_readings
 #print axioms distinct_original_clocks_refused
 #print axioms missing_original_clock_refused
