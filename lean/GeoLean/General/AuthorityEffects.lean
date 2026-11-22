@@ -87,6 +87,41 @@ theorem profileOrigin_preserves_admission (authenticated : ProfileApproval → P
       ProfileAdmissionRequirements authenticated verifier {application with origin := origin} approval :=
   Iff.rfl
 
+instance (authenticated : ProfileApproval → Prop) (verifier : SourceIndex)
+    (application : ProfileApplication) (approval : ProfileApproval)
+    [Decidable (authenticated approval)] :
+    Decidable (ProfileAdmissionRequirements authenticated verifier application approval) := by
+  unfold ProfileAdmissionRequirements
+  infer_instance
+
+structure ProfileAdmission (authenticated : ProfileApproval → Prop) (verifier : SourceIndex)
+    (application : ProfileApplication) (approval : ProfileApproval) : Type where
+  admitted : ProfileAdmissionRequirements authenticated verifier application approval
+
+/-- Check exact references against a host-selected authentication result. -/
+def ProfileAdmission.check (authenticate : ProfileApproval → Bool) (verifier : SourceIndex)
+    (application : ProfileApplication) (approval : ProfileApproval) :
+    Option (ProfileAdmission (fun review => authenticate review = true) verifier application approval) :=
+  if accepted : ProfileAdmissionRequirements (fun review => authenticate review = true)
+      verifier application approval then
+    some ⟨accepted⟩
+  else none
+
+theorem ProfileAdmission.check_accepts {authenticate verifier application approval} :
+    (check authenticate verifier application approval).isSome = true ↔
+      ProfileAdmissionRequirements (fun review => authenticate review = true) verifier application approval := by
+  unfold check
+  split <;> simp_all
+
+theorem ProfileAdmission.check_preserves_origin (authenticate : ProfileApproval → Bool)
+    (verifier : SourceIndex) (application : ProfileApplication) (approval : ProfileApproval)
+    (origin : ProfileOrigin) :
+    (check authenticate verifier application approval).isSome =
+      (check authenticate verifier {application with origin := origin} approval).isSome := by
+  apply Bool.eq_iff_iff.mpr
+  exact check_accepts.trans ((profileOrigin_preserves_admission
+    (fun review => authenticate review = true) verifier application approval origin).trans check_accepts.symm)
+
 inductive MilestoneRole where
   | forecastIssue | inputAvailability | targetAvailability | ignition | assayAvailability
   deriving DecidableEq
@@ -221,6 +256,8 @@ theorem causal_point_is_identified {Value : Type*} (causal : ObservationalCausal
 
 #print axioms empirical_cut_cannot_create_mathematical_authority
 #print axioms profileOrigin_preserves_admission
+#print axioms ProfileAdmission.check_accepts
+#print axioms ProfileAdmission.check_preserves_origin
 #print axioms causal_point_is_identified
 #print axioms ForecastChronology.check_accepts
 #print axioms ForecastChronology.check_source
