@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-A03-CHANGE-02"
+      "GL-W43-A03-CHANGE-03"
     ],
-    "exit_evidence": "Original ODE replay and certificate preserving the complete independently selected model and conditional continuous scope.",
-    "procedure": "Connect the native affine forced multirate original-history decoder and final enclosure proof to independent model, schedule, initial states, forcing and observations. Compare counted series, stages and microsteps against the common budget.",
+    "exit_evidence": "A public Lean verification entry whose success retains each profile proof and satisfies the common workload budget.",
+    "procedure": "Expose one typed dispatch across the three verifier-owned profiles with shared resource accounting. Preserve branch-specific proofs and endpoint, solver and condition semantics, and use original bytes for each profile.",
     "source": "lean/GeoLean/Dynamics/RegisteredReplay.lean",
-    "task": "GL-W43-A03-CHANGE-03"
+    "task": "GL-W43-A03-CHANGE-04"
   },
   "format": "geolean-local-registered-dynamics-replay/1",
   "original_coupled_exchange_wire": {
@@ -32,6 +32,29 @@
     "source_sha256": "sha256:78d4698603eca58152d696414bd20deb9ffbd50c2c7111851f30f3ccf4d8ac51",
     "statement": "The owned original-byte parser reconstructs the exact exchange key sequence, consumed and produced fields, and every reported checkpoint and discrepancy channel. The approved model and maximum error remain independent verifier inputs.",
     "task": "GL-W43-A03-CHANGE-02"
+  },
+  "original_independently_selected_ode": {
+    "audit": {
+      "GeoLean.Dynamics.RegisteredReplay.ForcedODE.Certificate.sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "b6920a9b72669e5ae0da968b60f284dfd8b7de61",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43RegisteredODE.olean PROJECT/lean/GeoLean/Dynamics/RegisteredReplay.lean",
+    "compiled_object_sha256": "sha256:fa7a86a2bf33dadd177cf5ec19b9717b8e8101c84b19b0cbfef5c947b9b28d5d",
+    "depends_on": [
+      "GL-W43-A03-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Dynamics/RegisteredReplay.lean",
+    "source_sha256": "sha256:dc94d8b346f34b62eb02b38b6ce799ca6f0da4b72fa9928ff6d57da725640568",
+    "statement": "Replay admits the actual original affine multirate history against independent model, initial approximation, forces, exact macro and micro schedule, observation times and maps, and numerical limits. Its actual output enclosure and separate selected radius are checked after workload admission. The conditional continuous theorem remains tied to this exact original model.",
+    "task": "GL-W43-A03-CHANGE-03"
   },
   "owned_original_and_workload_caps": {
     "audit": {
