@@ -280,19 +280,27 @@ noncomputable def Chart.realPhysicalDiffusion (chart : Chart)
     (diffusion : Matrix (Fin 2) (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   |(chart.matrix.det : ℝ)|⁻¹ • (chart.realMatrix * diffusion * chart.realMatrix.transpose)
 
+private theorem real_diffusion_density_fin {dimension : Nat}
+    (matrix : Matrix (Fin dimension) (Fin dimension) ℝ) (nonzero : matrix.det ≠ 0)
+    (diffusion : Matrix (Fin dimension) (Fin dimension) ℝ)
+    (left right : Fin dimension → ℝ) :
+    |matrix.det| * dotProduct ((matrix⁻¹).transpose.mulVec left)
+        ((|matrix.det|⁻¹ • (matrix * diffusion * matrix.transpose)).mulVec
+          ((matrix⁻¹).transpose.mulVec right)) =
+      dotProduct left (diffusion.mulVec right) := by
+  rw [Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul, ← mul_assoc,
+    mul_inv_cancel₀ (abs_ne_zero.mpr nonzero), one_mul,
+    mul_assoc, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, inverse_transpose_cancels matrix nonzero,
+    Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, inverse_transpose_cancels matrix nonzero]
+
 theorem Chart.real_diffusion_density (chart : Chart)
     (diffusion : Matrix (Fin 2) (Fin 2) ℝ) (left right : Fin 2 → ℝ) :
     |(chart.matrix.det : ℝ)| *
         dotProduct (chart.realPhysicalCovector left)
           ((chart.realPhysicalDiffusion diffusion).mulVec (chart.realPhysicalCovector right)) =
       dotProduct left (diffusion.mulVec right) := by
-  have determinant : (chart.matrix.det : ℝ) ≠ 0 := by
-    rw [← chart.realMatrix_det]
-    exact chart.realMatrix_det_ne_zero
-  rw [Chart.realPhysicalDiffusion, Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul,
-    ← mul_assoc, mul_inv_cancel₀ (abs_ne_zero.mpr determinant), one_mul,
-    mul_assoc, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, chart.real_covector_pullback,
-    Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, chart.real_covector_pullback]
+  simpa only [Chart.realPhysicalCovector, Chart.realPhysicalDiffusion, chart.realMatrix_det] using
+    real_diffusion_density_fin chart.realMatrix chart.realMatrix_det_ne_zero diffusion left right
 
 structure DiffusionFields where
   operator : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ
@@ -625,6 +633,19 @@ theorem Chart3.hasFDerivAt_covector_pullback (chart : Chart3) (point : Fin 3 →
     (matrixLinear chart.realMatrix)) _ at derivative
   rwa [covectorForm_comp_matrix, chart.real_covector_pullback] at derivative
 
+noncomputable def Chart3.realPhysicalDiffusion (chart : Chart3)
+    (diffusion : Matrix (Fin 3) (Fin 3) ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+  |(chart.matrix.det : ℝ)|⁻¹ • (chart.realMatrix * diffusion * chart.realMatrix.transpose)
+
+theorem Chart3.real_diffusion_density (chart : Chart3)
+    (diffusion : Matrix (Fin 3) (Fin 3) ℝ) (left right : Fin 3 → ℝ) :
+    |(chart.matrix.det : ℝ)| *
+        dotProduct (chart.realPhysicalCovector left)
+          ((chart.realPhysicalDiffusion diffusion).mulVec (chart.realPhysicalCovector right)) =
+      dotProduct left (diffusion.mulVec right) := by
+  simpa only [Chart3.realPhysicalCovector, Chart3.realPhysicalDiffusion, chart.realMatrix_det] using
+    real_diffusion_density_fin chart.realMatrix chart.realMatrix_det_ne_zero diffusion left right
+
 def Chart3.inverseMap (chart : Chart3) (physical : Vector3) : Vector3 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
 
@@ -796,6 +817,7 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Chart3.real_covector_pullback
 #print axioms Chart3.hasFDerivAt_realMapFin
 #print axioms Chart3.hasFDerivAt_covector_pullback
+#print axioms Chart3.real_diffusion_density
 #print axioms Chart3.inverseMap_map
 #print axioms Chart3.signed_volume_orientation
 #print axioms Chart3.gradient_pullback

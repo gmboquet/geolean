@@ -98,13 +98,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A05-CHANGE-10",
-      "GL-W38-A05-CHANGE-16"
+      "GL-W38-A05-CHANGE-11",
+      "GL-W38-A05-CHANGE-15",
+      "GL-W38-A05-CHANGE-17"
     ],
-    "exit_evidence": "Both named diffusion density declarations produce exact equality, using their original chart matrix and determinant.",
-    "procedure": "Extract the shared real bilinear diffusion-density transport. Normalize the original three-axis pushforward by its nonzero absolute determinant and prove exact scalar density equality under both covector transforms.",
+    "exit_evidence": "The audited original three-axis weak-form theorem proves reference integrability and exact equality of actual Lebesgue integrals.",
+    "procedure": "Share the exact Bochner transport for reference and physical densities related by the original determinant. Instantiate with the original three-axis pointwise diffusion law and explicitly matched operator and covector fields.",
     "source": "lean/GeoLean/General/PhysicalChart.lean",
-    "task": "GL-W38-A05-CHANGE-17"
+    "task": "GL-W38-A05-CHANGE-18"
   },
   "finite_chart_matrix": {
     "audit": {
@@ -605,5 +606,38 @@
     "source_sha256": "sha256:705fa6a56d5d8111f631c61bf5d917bb79911bc7662550ddbe0e1654f456f00e",
     "statement": "Both real chart arities share exact inverse-transpose cancellation and continuous dual representation. The original three-axis affine matrix is its Fr\u00e9chet derivative and recovers the reference covector of an actual scalar pullback.",
     "task": "GL-W38-A05-CHANGE-16"
+  },
+  "three_axis_real_diffusion_density": {
+    "audit": {
+      "GeoLean.General.PhysicalChart.Chart.real_diffusion_density": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.real_diffusion_density": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c45556905723dc2c28c8981ab9f38bcfa20a4bf5",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38Chart3DiffusionPinned.olean PROJECT/lean/GeoLean/General/PhysicalChart.lean",
+    "compiled_object_sha256": "sha256:9289ad3ede612726fbee294bb4c61220641a50e72f1a7d9345d3746d2c2daf07",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-10",
+      "GL-W38-A05-CHANGE-16"
+    ],
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_sha256": "sha256:1b042597ad506cc1adef843192b6a58cc9e16a43d6849195eed7ac250b52ed77",
+    "statement": "Both original chart arities evaluate exact real diffusion density under their original determinant normalization and two applied inverse-transpose covectors.",
+    "task": "GL-W38-A05-CHANGE-17"
   }
 }

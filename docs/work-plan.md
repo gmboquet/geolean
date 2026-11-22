@@ -687,10 +687,13 @@ formal consumers and preserve original theorem statements and provenance.
   CHANGE-13 and CHANGE-15. The exact three-axis chart and scalar
   pullback have the stated actual Fréchet derivatives and share the
   finite-coordinate inverse-transpose proof.
-- `GL-W38-A05-CHANGE-17` depends on CHANGE-10 and CHANGE-16. In
-  `General/PhysicalChart.lean`, derive the original three-axis real
-  diffusion density under its normalized matrix and both exact
-  covector transforms. Share the finite-coordinate bilinear proof.
+- `GL-W38-A05-CHANGE-17` depends on CHANGE-10 and CHANGE-16. The
+  original three-axis density preserves the normalized real bilinear
+  form with the same finite-coordinate proof as the two-axis case.
+- `GL-W38-A05-CHANGE-18` depends on CHANGE-11, CHANGE-15 and
+  CHANGE-17. In `General/PhysicalChart.lean`, derive the actual
+  three-axis weak-form integral equality using its exact pointwise
+  density, determinant and the matched operator and covector fields.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
