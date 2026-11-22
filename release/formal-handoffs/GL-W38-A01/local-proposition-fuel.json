@@ -243,12 +243,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-59"
+      "GL-W38-A01-CHANGE-58",
+      "GL-W38-A01-CHANGE-60"
     ],
-    "exit_evidence": "The proof preserves exact original model, process and boundary fields and exposes both original domains in the accepted model.",
-    "procedure": "Invert successful physical-model admission and prove exact retention of the model, domain, selected process and dependent typed boundary, including state and flux domain agreement.",
-    "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-A01-CHANGE-60"
+    "exit_evidence": "The accepted fixture binds its original process and domain while all independent guard changes fail.",
+    "procedure": "Extend the original Fourier process fixture with its declared model, physical domain and typed boundary. Check acceptance and separate refusals for a missing process, changed model-space domain and changed boundary.",
+    "source": "tests/lean/accept/ConstitutiveLawSource.lean",
+    "task": "GL-W38-A01-CHANGE-61"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -1322,6 +1323,27 @@
     "source_sha256": "sha256:bbaee928cf416befc4cb0ae550a9a6f22d3a66080690cbd7ba297eb7d1c714b7",
     "statement": "Physical model admission is equivalent to exact model-space and flux-space domain agreement, actual membership of the original selected process, and exact declared boundary agreement.",
     "task": "GL-W38-A01-CHANGE-59"
+  },
+  "physical_model_source": {
+    "audit": {
+      "GeoLean.General.PhysicalModel.check_source": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "842f2d580e35bc6eadfc7b822c79c6f3432ce977",
+    "build_command": "lake build +GeoLean.General.SourceCorrespondence",
+    "compiled_object_sha256": "sha256:f9630e26af88e75c7b49472fa28e131ad2ff13ea0aebc57b4976b60e4f61384f",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-59"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:ffb38ca89d220311a77c4de3c21a4a12ae620ce3fe12eed2e6e9f48af115ca53",
+    "statement": "The accepted model retains its exact original model, domain, selected process and instantiated typed boundary. Model, state and flux coincide on the original domain.",
+    "task": "GL-W38-A01-CHANGE-60"
   },
   "proposition": {
     "audit": {
