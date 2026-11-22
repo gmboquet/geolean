@@ -173,6 +173,48 @@
     "statement": "The total scalar Fourier/Darcy checker uses exactly the existing four process dimensions, scalar extent, contraction index identities and flux product, retaining each original type.",
     "task": "GL-W38-A01-CHANGE-53"
   },
+  "constitutive_law_fixture": {
+    "audit": {
+      "GeoLean.ConstitutiveLawSourceFixture.changed_material_dimension_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_material_frame_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_darcy_admitted": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_fourier_admitted": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_fourier_flux_type": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "60673fa43bd42f0d09b26aeb55d6caa55bfaf309",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38ConstitutiveFixture.olean tests/lean/accept/ConstitutiveLawSource.lean",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-54"
+    ],
+    "diagnostic_sha256": "sha256:2187435adacf8dda3587697b5188a05f0ed52837edd5f2ca2c2f92d44808451b",
+    "object_sha256": "sha256:b1c07eb32afdc3036a0870d7efa0ac1aa43bc69e6b36d2e1c6591de57e64a98b",
+    "scope": "Both original scalar Fourier and Darcy types are admitted. The Fourier material contraction exactly matches the original flux signature. A foreign tensor frame and a changed Darcy material unit are refused independently.",
+    "source": "tests/lean/accept/ConstitutiveLawSource.lean",
+    "source_sha256": "sha256:35490730a7b9114d74b008fd4bc9069b57749f944373e246237acc8892755f70",
+    "task": "GL-W38-A01-CHANGE-55"
+  },
   "constitutive_source_and_flux": {
     "audit": {
       "GeoLean.General.ConstitutiveLaw.check_source": {
@@ -201,12 +243,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-54"
+      "GL-W38-A01-CHANGE-52",
+      "GL-W38-A01-CHANGE-55"
     ],
-    "exit_evidence": "Both exact laws are accepted and both original index and dimension corruptions are refused in the owned fixture.",
-    "procedure": "Declare exact scalar Fourier and Darcy witnesses with the original state, driving, material and flux types. Check both admissions and the exact Fourier flux type. Mutate one tensor frame and one material dimension independently.",
-    "source": "tests/lean/accept/ConstitutiveLawSource.lean",
-    "task": "GL-W38-A01-CHANGE-55"
+    "exit_evidence": "The total checker builds the existing conservation structure only for exact source, residual and original type compatibility.",
+    "procedure": "Use the existing SteadyConservation record to check original state and flux spaces, H1 and H(div) regularity, and source and residual quantity identities. Retain the original declaration fields and selected constitutive law.",
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "task": "GL-W38-A01-CHANGE-56"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
