@@ -763,6 +763,18 @@ theorem PhysicalModel.check_accepts {model domain process boundary} :
   unfold check
   split <;> simp_all
 
+theorem PhysicalModel.check_source {model domain process boundary result}
+    (accepted : check model domain process boundary = some result) :
+    result.model = model ∧ result.domain = domain ∧ result.process = process ∧
+      HEq result.typedBoundary boundary ∧ result.model.space.domain = domain ∧
+      result.process.stateSpace.domain = domain ∧ result.process.fluxSpace.domain = domain := by
+  unfold check at accepted
+  split at accepted
+  · rename_i valid
+    cases accepted
+    exact ⟨rfl, rfl, rfl, HEq.rfl, valid.1, boundary.domain_exact, valid.2.1⟩
+  · contradiction
+
 theorem PhysicalModel.process_is_declared (physical : PhysicalModel) :
     physical.process ∈ physical.model.processes :=
   physical.process_member
@@ -1349,6 +1361,7 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms SteadyConservation.checked_signatures
 #print axioms SteadyConservation.source_matches_divergence
 #print axioms PhysicalModel.check_accepts
+#print axioms PhysicalModel.check_source
 #print axioms PhysicalModel.process_is_declared
 #print axioms TypedQoi.target_unit
 #print axioms PhysicalChart.coordinate_zero
