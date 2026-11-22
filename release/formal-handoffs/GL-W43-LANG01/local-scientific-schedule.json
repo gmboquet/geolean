@@ -1,14 +1,46 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-DF04-CHANGE-02"
+      "GL-W43-LANG01-DF04-CHANGE-03"
     ],
-    "exit_evidence": "A checked original run projection establishing exact reference matrix recurrence and the error budget for every original checkpoint.",
-    "procedure": "Bind the exact temporal call, model stage matrices, physical links, actual received values and output to the existing checked coupled trace. Preserve separately bounded initial, interface and numerical residuals over the original full stage sequence.",
+    "exit_evidence": "Original slot accounting with separate draw/solve work bounds and typed post-draw and missing-draw failures.",
+    "procedure": "Require a fixed original ordered slot for every scheduled call. Preserve the actual draw, solve completion or explicit failure, and original digest. Check exact attempt coverage, consistency with allowed effects and finite abstract work independently of statistical arithmetic.",
     "source": "lean/GeoLean/Dynamics/ScientificSchedule.lean",
-    "task": "GL-W43-LANG01-DF04-CHANGE-03"
+    "task": "GL-W43-LANG01-DF04-CHANGE-04"
   },
   "format": "geolean-local-scientific-schedule/1",
+  "original_coupled_run_reference_and_error": {
+    "audit": {
+      "GeoLean.Dynamics.ScientificSchedule.CheckedRun.errors_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ScientificSchedule.CheckedRun.reference_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "0a52686e3c95a0ad600d1efe269810f0e003a87b",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43ScientificCoupled.olean PROJECT/lean/GeoLean/Dynamics/ScientificSchedule.lean",
+    "compiled_object_sha256": "sha256:78d4489500c17e2ef636e2d97918c06fa6bc22d09f07bf165d6b39c7fad58f1c",
+    "depends_on": [
+      "GL-W43-LANG01-DF04-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Dynamics/ScientificSchedule.lean",
+    "source_sha256": "sha256:f412d1af536317101523a47e7a41ef9f487bc5129d2d2c9c9fd184a4710a24c3",
+    "statement": "The temporal run preserves the exact horizon and original initial condition, every planned stage key and both actual exchange identities. Its original checkpoints agree with the selected nested affine matrix recurrence and retain separately propagated initial, numerical and interface error within the independent budget.",
+    "task": "GL-W43-LANG01-DF04-CHANGE-03"
+  },
   "scope": {
     "depends_on": [
       "GL-W43-LANG01-HORIZON-AUDIT",

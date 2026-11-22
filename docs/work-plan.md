@@ -1903,9 +1903,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-LANG01-DF04-CHANGE-02` uses DF04-CHANGE-01. Check the exact
   two directed links and compatible observable, unit and chart. The
   original nested rational matrix denotes the same affine vector update.
-- `GL-W43-LANG01-DF04-CHANGE-03` uses DF04-CHANGE-02. Bind exact stage keys,
-  both original route traces and the independent initial state. Reuse the
-  coupled trace proof for reference recurrence and all reported error channels.
+- `GL-W43-LANG01-DF04-CHANGE-03` uses DF04-CHANGE-02. The selected
+  stage keys, directed link identities and initial source reach the
+  shared coupled replay. Its checkpoints prove the nested reference
+  recurrence and exact original error channels under an independent budget.
+- `GL-W43-LANG01-DF04-CHANGE-04` uses DF04-CHANGE-03. Implement all
+  fixed attempt slots, successful and failed draw/solve outcomes, and
+  independently limited draw and solver work. Preserve run order and
+  explicit failure semantics.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
