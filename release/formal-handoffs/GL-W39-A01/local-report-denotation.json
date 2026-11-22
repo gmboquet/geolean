@@ -1,14 +1,15 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W39-A01-SCOPE",
-      "GL-W39-A01-CHANGE-03",
-      "GL-W39-A01-FIXTURE-POSITIVE"
+      "GL-W39-A01-CHANGE-01",
+      "GL-W39-A01-CHANGE-04",
+      "GL-W39-A01-FIXTURE-POSITIVE",
+      "GL-W39-A01-FIXTURE-NEGATIVE"
     ],
-    "exit_evidence": "Both original-shaped changes independently fail the native observed arithmetic check.",
-    "procedure": "Change only the center and then only the radius of the original report. Check structural admission on both and arithmetic rejection.",
+    "exit_evidence": "The conditional original root retains the exact report and assumption. An otherwise valid request with a changed claim or dropped assumption fails.",
+    "procedure": "Wrap the exact original report in its allowed typed proof program. Use one explicit procedure-coverage assumption, a separate unchanged request and the exact root names, and run the original certificate entry.",
     "source": "tests/lean/accept/OriginalMeanReport.lean",
-    "task": "GL-W39-A01-FIXTURE-NEGATIVE"
+    "task": "GL-W39-A01-CHANGE-05"
   },
   "format": "geolean-local-original-report-denotation/1",
   "original_mean_report_field_selection": {
@@ -33,6 +34,59 @@
     "source_sha256": "sha256:2585ec7ed01b03851bd9815bf077b0a3b5c5ee6f805674f9c0f40d95a9bb2b00",
     "statement": "The existing mean report decoder retains the exact original format, procedure, ordered inputs and outputs, numeric execution error, center and radius. The original bounds on roster and per-row size remain explicit.",
     "task": "GL-W39-A01-CHANGE-02"
+  },
+  "original_mean_report_negative_fixture": {
+    "audit": {
+      "GeoLean.OriginalMeanReportFixture.original_bytes_supply_observed_mean_rule": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_ordered_observations_and_center": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_shape_with_changed_center_fails_arithmetic": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_shape_with_too_small_radius_fails_arithmetic": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "ddbd788334d3f90874c1db9de4fc7803d9baf224",
+    "command": "lake env lean -j 1 --tstack=65536 -o W39OriginalReportNegative.olean tests/lean/accept/OriginalMeanReport.lean",
+    "depends_on": [
+      "GL-W39-A01-SCOPE",
+      "GL-W39-A01-CHANGE-03",
+      "GL-W39-A01-FIXTURE-POSITIVE"
+    ],
+    "diagnostic_sha256": "sha256:c5e555e3a5fcfcad302ef383011d529a5dc50306d0508adf6d7ba2b659a4d446",
+    "object_sha256": "sha256:521841268cf91ce35a25e9ef9fc193a7af261a4a8d3505b3880973cb28d1b082",
+    "scope": "Changing only the center to 3/4 and independently changing the radius to 1 preserves exact source shape admission but fails observed arithmetic.",
+    "source": "tests/lean/accept/OriginalMeanReport.lean",
+    "source_sha256": "sha256:58171d300d186a011eddd063e34a0096dd69863091b6c67c10f44e1f29073813",
+    "task": "GL-W39-A01-FIXTURE-NEGATIVE"
   },
   "original_mean_report_positive_fixture": {
     "audit": {
