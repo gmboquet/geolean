@@ -1,12 +1,36 @@
 {
-  "continuation": {
+  "bounded_real_typed_original_refusals": {
+    "audit": {
+      "GeoLean.ContinuousBoundedIIDFixture.original_bounds_apply_to_a_continuous_sample": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "3f6a546c6b18fc70ddf152b88316c4acba09e157",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44ContinuousBoundedControls.olean tests/lean/accept/ContinuousBoundedIID.lean",
     "depends_on": [
       "GL-W44-A01-BOUNDED-CHANGE-03"
     ],
-    "exit_evidence": "Adverse controls leave the exact continuous positive replay and mathematical proof unchanged.",
-    "procedure": "Refuse changed claim, target, support, units, count and risk arithmetic. Check that a too-small Taylor proof degree, a discarded numerical radius and a malformed original document fail in their own typed stages.",
+    "diagnostic_sha256": "sha256:6ac35ccf3fa508bda931c0aff0173c546967a982a55db15d25e456e018839ef4",
+    "object_sha256": "sha256:d87bf07d6e5fb4e3b440f0ba0cfbf78b48ef6d487a951f6f9931d79781ba2bb8",
+    "scope": "Twelve original substitutions trigger distinct inadmissible source, wrong requested bound, damaged witness, lost numerical error, unsupported realized target authority and byte/resource outcomes. The positive exact continuous application still passes.",
     "source": "tests/lean/accept/ContinuousBoundedIID.lean",
+    "source_sha256": "sha256:826074060cf1a8573f1526abefa528b129560f0e0c8ce9e65e1e967902f321f0",
     "task": "GL-W44-A01-BOUNDED-CHANGE-04"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W44-A01-BOUNDED-CHANGE-04"
+    ],
+    "exit_evidence": "Exact bounded-real local audit and planned predictable-variance original proof.",
+    "procedure": "Pin the same existing claim/witness originals and compare them with the graph leaf references. Retain the current exact application proof and all adverse controls. Record remaining actual-law and installed scope.",
+    "source": "tests/lean/accept/ContinuousBoundedIID.lean",
+    "task": "GL-W44-A01-BOUNDED-AUDIT"
   },
   "continuous_nonatomic_bounded_real_reference": {
     "audit": {

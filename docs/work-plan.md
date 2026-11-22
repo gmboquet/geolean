@@ -2013,9 +2013,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-BOUNDED-CHANGE-03` uses BOUNDED-CHANGE-02. Apply the
   retained typed original proof to the exact non-atomic continuous
   sample, with positive declared numerical error and exact risk.
-- `GL-W44-A01-BOUNDED-CHANGE-04` uses BOUNDED-CHANGE-03. Refuse
-  underspecified proofs, altered original scope and a silently dropped
-  numerical allowance.
+- `GL-W44-A01-BOUNDED-CHANGE-04` uses BOUNDED-CHANGE-03. Twelve original
+  controls refuse changed scope, malformed source and missing numerical or
+  statistical evidence while preserving the continuous result.
+- `GL-W44-A01-BOUNDED-AUDIT` uses BOUNDED-CHANGE-04. Pin the exact original
+  retained producer and request bytes and cross-check their graph refs.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
