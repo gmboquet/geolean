@@ -1533,9 +1533,13 @@ formal consumers and preserve original theorem statements and provenance.
   solver stages and compare their continuous interpolant against a
   solution of the declared ODE that stays in the selected box.
   [Nonlinear trajectory scope](../release/formal-handoffs/GL-W43-A01/local-vector-quadratic-trajectory.json)
-- `GL-W43-A01-CHANGE-01` uses SCOPE. Construct the actual linear
-  half-stage and prove the continuous error estimate from the exact
-  quadratic residual and the checked Lipschitz constant.
+- `GL-W43-A01-CHANGE-01` uses SCOPE. The exact linear half-stage has
+  the two stated endpoints and its continuous derivative supplies the
+  actual coupled quadratic defect. The checked box Lipschitz bound
+  gives the sup-norm estimate throughout the half-stage.
+- `GL-W43-A01-CHANGE-02` uses CHANGE-01. Compose each checked
+  half-stage across exact shared states and clock boundaries. Retain
+  both the terminal and interior error estimates.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
