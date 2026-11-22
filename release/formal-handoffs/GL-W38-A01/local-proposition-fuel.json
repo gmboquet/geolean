@@ -154,12 +154,13 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
+      "GL-W38-A01-CHANGE-43",
       "GL-W38-A01-CHANGE-42"
     ],
-    "exit_evidence": "An audited accepted boundary source and exact declared unit theorem.",
-    "procedure": "Invert a successful TypedBoundary check to prove it retains the original boundary, source and ordered conditions. Apply the existing Dirichlet theorem to the same accepted conditions.",
-    "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-A01-CHANGE-43"
+    "exit_evidence": "An audited typed boundary fixture and three independent mismatch controls.",
+    "procedure": "Check a selected original boundary and ordered condition list. Independently alter the boundary domain, function-space domain and Dirichlet reading unit, and prove each altered input is rejected.",
+    "source": "tests/lean/accept/TypedBoundarySource.lean",
+    "task": "GL-W38-A01-CHANGE-44"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -1666,6 +1667,34 @@
     "source_sha256": "sha256:0c8cd7344c3cb16a44c519764308d2e7da111782dd18880154345e9c691c674f",
     "statement": "The typed-boundary executable check admits precisely the selected original domain on the boundary and function space and matches every declared Dirichlet value unit to that space.",
     "task": "GL-W38-A01-CHANGE-42"
+  },
+  "typed_boundary_source": {
+    "audit": {
+      "GeoLean.General.TypedBoundary.check_dirichlet_unit": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TypedBoundary.check_source": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "24b8d246a27592875a76e1d73017621640dd6df1",
+    "build_command": "lake build +GeoLean.General.ScientificTypes",
+    "compiled_object_sha256": "sha256:f486b4a3498cf2ebdb814912f5c901c5b8842ffefac0afd70fe15e02dbdde4a4",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-42"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:ee2197892696e2da30ff7e22385461472a34fd618967ff76efdb700c6f500121",
+    "statement": "A successful boundary check retains the selected source identity, original boundary declaration and complete ordered conditions. Its unit theorem applies to those exact conditions.",
+    "task": "GL-W38-A01-CHANGE-43"
   },
   "typed_tensor_contraction": {
     "audit": {

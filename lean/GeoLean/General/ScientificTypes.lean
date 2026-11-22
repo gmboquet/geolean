@@ -305,6 +305,25 @@ theorem TypedBoundary.dirichlet_unit {domain : Domain} {space : FunctionSpace}
     condition.valueUnit = space.value.unit :=
   boundary.dirichlet_units condition membership dirichlet
 
+/-- Successful typing retains the complete selected boundary and ordered conditions. -/
+theorem TypedBoundary.check_source {source : SourceIndex} {domain : Domain} {space : FunctionSpace}
+    {boundary : Boundary} {conditions : List BoundaryCondition} {result : TypedBoundary domain space}
+    (accepted : check source domain space boundary conditions = some result) :
+    result.source = source ∧ result.boundary = boundary ∧ result.conditions = conditions := by
+  unfold check at accepted
+  split at accepted
+  · cases accepted
+    exact ⟨rfl, rfl, rfl⟩
+  · contradiction
+
+theorem TypedBoundary.check_dirichlet_unit {source : SourceIndex} {domain : Domain} {space : FunctionSpace}
+    {boundary : Boundary} {conditions : List BoundaryCondition} {result : TypedBoundary domain space}
+    (accepted : check source domain space boundary conditions = some result)
+    {condition : BoundaryCondition} (member : condition ∈ conditions) (kind : condition.kind = .dirichlet) :
+    condition.valueUnit = space.value.unit := by
+  apply result.dirichlet_unit condition _ kind
+  rwa [(check_source accepted).2.2]
+
 structure ScientificSpace where
   source : SourceIndex
   extent : Nat
@@ -1065,6 +1084,8 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms DifferenceTransform.apply_zero
 #print axioms TensorType.contract_unit
 #print axioms TypedBoundary.check_accepts
+#print axioms TypedBoundary.check_source
+#print axioms TypedBoundary.check_dirichlet_unit
 #print axioms TypedBoundary.dirichlet_unit
 #print axioms FunctionNorm.energy_weight_positive
 #print axioms FunctionNorm.energy_requires_h1
