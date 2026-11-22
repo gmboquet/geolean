@@ -152,6 +152,16 @@ theorem CheckedPath.ordered {defect start finish : ℝ} {initial terminal : Stat
   | done => exact le_rfl
   | cons valid _ next => exact valid.ordered.le.trans next
 
+theorem CheckedPath.finish_le {defect start finish : ℝ} {initial terminal : State}
+    {segments : List Segment} (path : CheckedPath defect start initial segments finish terminal)
+    {segment : Segment} (member : segment ∈ segments) : segment.finish ≤ finish := by
+  induction path with
+  | done => simp at member
+  | @cons head tail finish terminal valid rest next =>
+    rcases List.mem_cons.mp member with rfl | member
+    · exact rest.ordered
+    · exact next member
+
 private theorem gronwall_join (incoming defect left right : ℝ) :
     gronwallBound (gronwallBound incoming 3 defect left) 3 defect right =
       gronwallBound incoming 3 defect (left + right) := by
@@ -273,6 +283,43 @@ theorem checked_segments {claim : Claim} (valid : Valid claim) :
   · exact fun tau lower upper => (second01 tau lower upper).trans (by norm_num [sd01])
   · exact fun tau lower upper => (second11 tau lower upper).trans (by norm_num [sd11])
 
+theorem accumulated_radius {elapsed : ℝ} (elapsed_le : elapsed ≤ 1 / 5) :
+    gronwallBound 0 3 1 elapsed ≤ (lotkaVolterraTwoStepTrajectoryError : ℝ) := by
+  have growth := lotka_volterra_exp_le_growth
+  have growth_nonnegative : 0 ≤ (lotkaVolterraGrowth : ℝ) :=
+    (Real.exp_pos _).le.trans growth
+  have exp_bound : Real.exp (3 * elapsed) ≤
+      (lotkaVolterraGrowth : ℝ) * (lotkaVolterraGrowth : ℝ) := by
+    calc
+      _ ≤ Real.exp (3 / 10 + 3 / 10) := Real.exp_le_exp.mpr (by linarith)
+      _ = Real.exp (3 / 10) * Real.exp (3 / 10) := Real.exp_add _ _
+      _ ≤ _ := mul_le_mul growth growth (Real.exp_pos _).le growth_nonnegative
+  simp only [gronwallBound_of_K_ne_0 (by norm_num : (3 : ℝ) ≠ 0), zero_mul, zero_add]
+  calc
+    _ ≤ 1 / 3 * ((lotkaVolterraGrowth : ℝ) * (lotkaVolterraGrowth : ℝ) - 1) :=
+      mul_le_mul_of_nonneg_left (sub_le_sub_right exp_bound 1) (by norm_num)
+    _ = _ := by
+      rw [lotka_volterra_two_step_trajectory_error_cast, gronwallStep,
+        lotka_volterra_trajectory_error_cast, gronwallStep]
+      ring
+
+/-- The encoded accumulated radius bounds the real error everywhere along the
+actual candidate path, conditional on the exact in-box solution premises. -/
+theorem checked_trajectory_bound {claim : Claim} (valid : Valid claim)
+    {solution : ℝ → State} (exactSolution : FollowsModel solution 0 (1 / 5))
+    (initial : solution 0 = initialState) :
+    dist (finalState claim) (solution (1 / 5)) ≤ (claim.second.trajectoryError : ℝ) ∧
+    ∀ segment ∈ segments claim, ∀ t ∈ Icc segment.start segment.finish,
+      dist (segment.at t) (solution t) ≤ (claim.second.trajectoryError : ℝ) := by
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, radius⟩ := valid.2
+  rw [radius]
+  have path := checked_segments valid
+  obtain ⟨endpoint, interior⟩ :=
+    path.error_bound (incoming := 0) (by norm_num) exactSolution (by simp [initial])
+  simp only [sub_zero] at endpoint interior
+  exact ⟨endpoint.trans (accumulated_radius le_rfl), fun segment member t time =>
+    (interior segment member t time).trans (accumulated_radius (time.2.trans (path.finish_le member)))⟩
+
 #print axioms box_lipschitz
 #print axioms Segment.at_finish
 #print axioms Segment.in_box
@@ -280,5 +327,7 @@ theorem checked_segments {claim : Claim} (valid : Valid claim) :
 #print axioms CheckedPath.ordered
 #print axioms CheckedPath.error_bound
 #print axioms checked_segments
+#print axioms accumulated_radius
+#print axioms checked_trajectory_bound
 
 end GeoLean.Dynamics.VectorQuadraticTrajectory
