@@ -2123,9 +2123,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A03-CHANGE-04` uses A03-CHANGE-03. Original-byte replay retains
   the exact plan, ordered attempts, typed status and unique-ticket risk.
   Issuance must name a completed original attempt.
-- `GL-W44-A03-CHANGE-05` uses A03-CHANGE-04. Prove exact selected failure
-  on the shared continuous reference and replay issued and declined
-  originals while retaining completed, failed and withheld attempts.
+- `GL-W44-A03-CHANGE-05` uses A03-CHANGE-04. Exact issued and declined
+  reports retain three attempts and two risk tickets. The selected failure
+  on the continuous reference is 3/20, above both fixed-candidate risks.
+- `GL-W44-A03-CHANGE-05-WARRANTS` uses A03-CHANGE-03 and A03-CHANGE-05.
+  Apply the new typed ticket transport to the retained predictable stop and
+  continuous importance fixtures with their original scope and event law.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

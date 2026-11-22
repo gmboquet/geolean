@@ -1,12 +1,13 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A03-CHANGE-04"
+      "GL-W44-A03-CHANGE-03",
+      "GL-W44-A03-CHANGE-05"
     ],
-    "exit_evidence": "The original reports and dependent selector pass with 3/20 unique-event risk, retaining completed, failed and withheld attempts.",
-    "procedure": "Retain the two measured marginal events and three exact enrolled attempts of a shared continuous reference. Replay original issued and declined packets. Prove the selected failure can exceed either fixed candidate's risk, while repeated use of its exact original incurs no extra charge.",
-    "source": "tests/lean/accept/AdaptiveRiskUse.lean",
-    "task": "GL-W44-A03-CHANGE-05"
+    "exit_evidence": "Two existing continuous source fixtures apply the new ticket transports under the same original method scope and exact risk amount.",
+    "procedure": "Link the existing retained predictable-stop and importance originals to typed adaptive tickets, prove measure/event correspondence and replay their risk bounds without rewriting original source packets.",
+    "source": "tests/lean/accept/PredictableSequence.lean and tests/lean/accept/ImportanceMoment.lean",
+    "task": "GL-W44-A03-CHANGE-05-WARRANTS"
   },
   "format": "geolean-local-adaptive-risk-use-work/1",
   "optional_selection_and_idempotence": {
@@ -86,6 +87,57 @@
     "source_sha256": "sha256:829a3765599ac40c4513f89aad9d72e4da581a58d1f0eecc073b35e14baf5809",
     "statement": "Public original-byte replay preserves the exact declared schedule, all ordered attempt identities and typed status and outcome originals. A reported issuance must match a completed attempt, and the conditional failure bound uses the exact unique-ticket budget on the declared law. Actual study correspondence remains separate.",
     "task": "GL-W44-A03-CHANGE-04"
+  },
+  "original_continuous_issued_and_declined": {
+    "audit": {
+      "GeoLean.AdaptiveRiskUseFixture.declined_retains_every_attempt": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AdaptiveRiskUseFixture.exact_failure_exceeds_both_fixed_candidate_risks": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AdaptiveRiskUseFixture.original_issued_failure_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AdaptiveRiskUseFixture.repeated_original_has_one_ticket": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "ca41f00ba8c254d939e6ddf658d53e6fccea3aa8",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44AdaptiveRiskFixture.olean tests/lean/accept/AdaptiveRiskUse.lean",
+    "depends_on": [
+      "GL-W44-A03-CHANGE-04"
+    ],
+    "diagnostic_sha256": "sha256:102cfe6aec52588d8820b1d081f40322b9e68053ab90cb8a4b8c097292c1af59",
+    "object_sha256": "sha256:7c8f1e918a941aaa5241e18bed0e333a9fa0d208a0cab8d3b3efe3498e07f3fc",
+    "scope": "Original issued and declined packets preserve the same three attempt outcomes and two charged events. On the shared continuous unit-interval law, the selector's exact issued failure probability is 3/20 and exceeds both individual fixed-candidate risks 1/20 and 1/10. The repeated left event adds no charge.",
+    "source": "tests/lean/accept/AdaptiveRiskUse.lean",
+    "source_sha256": "sha256:6944137b217fa31bc6ab620dfa42c54c36ff2c98cae0b8b1df2f5aa802a80fa6",
+    "task": "GL-W44-A03-CHANGE-05"
   },
   "original_roles_and_tickets": {
     "audit": {
@@ -230,7 +282,18 @@
     },
     {
       "depends_on": [
+        "CHANGE-03",
         "CHANGE-05"
+      ],
+      "execute": "Connect the retained predictable stopping and continuous importance fixture certificates to the new typed ticket transports and audit the exact events, measures and risk bounds.",
+      "exit": "Two method-specific original reference proofs exercise their permitted ticket joins.",
+      "id": "CHANGE-05-WARRANTS",
+      "minutes": 24
+    },
+    {
+      "depends_on": [
+        "CHANGE-05",
+        "CHANGE-05-WARRANTS"
       ],
       "execute": "Check independent adverse substitutions of held-out role, order, risk ticket, method, stopping, weight support, budget and actual-study conclusion.",
       "exit": "Each control has its expected typed refusal and every original positive remains admitted.",
