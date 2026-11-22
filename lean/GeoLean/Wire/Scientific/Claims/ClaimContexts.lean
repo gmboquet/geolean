@@ -72,6 +72,12 @@ def readCoverageOrigin (fuel : Nat) (entries : List Graph.Entry) (arg : Argument
     else none
   else none
 
+theorem readCoverageOrigin_source {fuel entries arg} {origin : CoverageOrigin entries}
+    (checked : readCoverageOrigin fuel entries arg = some origin) : arg = objectArgument origin.reference := by
+  simp [readCoverageOrigin, Option.bind_eq_some_iff] at checked
+  obtain ⟨_, original, _, _, _, _, _, _, _, _, rfl⟩ := checked
+  exact readObject_source original
+
 noncomputable def coverageTarget {entries} (unique : Graph.UniqueEntries entries) (world : World)
     (claim : CoverageClaim entries) : GeoLean.Bernoulli.Parameter → ℝ :=
   match claim.kind with
@@ -94,4 +100,5 @@ theorem coverageOrigin_actual_conclusion {entries} (origin : CoverageOrigin entr
 
 #print axioms eventView_contexts_are_exact
 #print axioms coverageOrigin_actual_conclusion
+#print axioms readCoverageOrigin_source
 end GeoLean.Scientific.Claims
