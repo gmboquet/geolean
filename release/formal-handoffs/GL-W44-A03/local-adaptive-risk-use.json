@@ -1,14 +1,46 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A03-SCOPE"
+      "GL-W44-A03-CHANGE-01"
     ],
-    "exit_evidence": "Audit the role-separation and exactly-once ticket lookup lemmas.",
-    "procedure": "Define original roles, attempts, method identities and unique risk assignments. Check distinct original fit and protected inputs and exact joined event/warrant/method identities for every attempt.",
+    "exit_evidence": "An audited selection theorem covers data-dependent enrolled choices and a separate theorem preserves idempotent event accounting.",
+    "procedure": "Use the projected shared-law risk plan to bound failure of any enrolled selector on the entire same-law union. Prove that a repeated registered event use leaves the charged failure union unchanged.",
     "source": "lean/GeoLean/Statistics/AdaptiveRiskUse.lean",
-    "task": "GL-W44-A03-CHANGE-01"
+    "task": "GL-W44-A03-CHANGE-02"
   },
   "format": "geolean-local-adaptive-risk-use-work/1",
+  "original_roles_and_tickets": {
+    "audit": {
+      "GeoLean.Statistics.AdaptiveRiskUse.Declaration.exact_ticket": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.AdaptiveRiskUse.Declaration.protected_use_disjoint": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e4665e807b9bd32a156d8a4be351ce9e5001f3cf",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44AdaptiveRiskUse.olean PROJECT/lean/GeoLean/Statistics/AdaptiveRiskUse.lean",
+    "compiled_object_sha256": "sha256:371b21895750065d7f9187e20ea527dd5a22d868904f9e30b11d44bcf650857a",
+    "depends_on": [
+      "GL-W44-A03-SCOPE"
+    ],
+    "source": "lean/GeoLean/Statistics/AdaptiveRiskUse.lean",
+    "source_sha256": "sha256:6c9ed51509826d46f69040796131fc18938d6e0502756277fe61d833dc5986f2",
+    "statement": "Every registered attempt has a distinct original identity and a nonempty list of distinct protected input originals disjoint from development. Its event matches exactly one preregistered risk ticket with the same mode and scientific warrant. A fixed-size or importance attempt retains its exact predeclared input count.",
+    "task": "GL-W44-A03-CHANGE-01"
+  },
   "scope": {
     "contract": "geolean-adaptive-risk-use-request/1",
     "depends_on": [],
