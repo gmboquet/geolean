@@ -934,8 +934,11 @@ formal consumers and preserve original theorem statements and provenance.
   Two accepted original same-group rows have an actual shared draw
   with diagonal support and exact original marginals.
 - `GL-W38-E2E01-CHANGE-13` depends on CHANGE-11 and CHANGE-12.
-  Extend the original two-row fixture to check the exact shared group
-  and both actual marginals. Refuse an off-diagonal draw.
+  The two exact original rows share one group and its exact marginals.
+  The actual law gives zero mass to the off-diagonal pair (50, 51).
+- `GL-W38-E2E01-CHANGE-14` depends on CHANGE-10, CHANGE-12 and
+  CHANGE-13. Audit the original group measure, both transports and
+  joint support. Record distinct physical and installed premises.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.

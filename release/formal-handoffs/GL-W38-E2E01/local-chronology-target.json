@@ -90,12 +90,92 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W38-E2E01-CHANGE-10",
+      "GL-W38-E2E01-CHANGE-12",
+      "GL-W38-E2E01-CHANGE-13"
+    ],
+    "exit_evidence": "The scoped local study record links actual original groups, measure, joint law and fixtures, with remaining whole-study premises.",
+    "procedure": "Audit exact original study law and both coordinate transports. Record shared-group joint support and exact marginals, and the missing physical-time calibration and installed whole-study evidence.",
+    "source": "release/formal-handoffs/GL-W38-E2E01/local-chronology-target.json",
+    "task": "GL-W38-E2E01-CHANGE-14"
+  },
+  "exact_original_group_shared_draw_fixture": {
+    "audit": {
+      "GeoLean.SharedChronologyContextFixture.actual_original_group_atom_mass": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SharedChronologyContextFixture.checked_context_retains_two_actual_canonical_laws": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SharedChronologyContextFixture.exact_ordered_original_date_supports": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SharedChronologyContextFixture.foreign_original_epoch_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SharedChronologyContextFixture.original_joint_draw_has_exact_marginals_and_no_off_diagonal_mass": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SharedChronologyContextFixture.original_two_dates_share_exact_group": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SharedChronologyContextFixture.swapped_original_rows_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "722f92303a6c541c8e1f97f9a492325f20c6b007",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38SharedAgePairFixture.olean tests/lean/accept/SharedChronologyContext.lean",
+    "depends_on": [
       "GL-W38-E2E01-CHANGE-11",
       "GL-W38-E2E01-CHANGE-12"
     ],
-    "exit_evidence": "The pinned grouped fixture links its original rows and refuses independent off-diagonal probability mass.",
-    "procedure": "Preserve the exact original two-row replay and prove both rows have the original shared group. Evaluate the actual joint on an off-diagonal pair and retain both exact marginal measures.",
+    "diagnostic_sha256": "sha256:84572c9b0b05387634a43a83b961197454c965d3f49d5c99e3bd7cb607a4ccf0",
+    "object_sha256": "sha256:7de118f076219a478b746a134a0c182f1dbbcb186b78ba287d43b3053f71dd1c",
+    "scope": "Both exact original rows retain the same group. The joint actual age draw has both exact original marginals and zero mass at the off-diagonal pair (50, 51).",
     "source": "tests/lean/accept/SharedChronologyContext.lean",
+    "source_sha256": "sha256:087e75cdf74de96aeb5da3e8bcf18740189c9a0ba79b85ae4fd4c8ab94507c25",
     "task": "GL-W38-E2E01-CHANGE-13"
   },
   "exact_original_shared_chronology_fixture": {
