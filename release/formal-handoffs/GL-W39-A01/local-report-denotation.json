@@ -1,13 +1,13 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W39-A01-CHANGE-05",
-      "GL-W39-A01-CHANGE-07"
+      "GL-W39-A01-CHANGE-07",
+      "GL-W39-A01-CHANGE-08"
     ],
-    "exit_evidence": "The fixture checks the exact original request root, assumption list and report fields in separate bounded evaluations.",
-    "procedure": "Replay an original report request by checking its exact source and header first, then the retained original typed report claim in the staged entry.",
+    "exit_evidence": "The normal proof request entry reconstructs the exact selected report formula and the original single assumption.",
+    "procedure": "Use the actual staged input from the original separate request and the checked exact original report value. Compose the proof of exact bytes and typed claim without repeating the full reduction.",
     "source": "tests/lean/accept/OriginalMeanReport.lean",
-    "task": "GL-W39-A01-CHANGE-08"
+    "task": "GL-W39-A01-CHANGE-09"
   },
   "format": "geolean-local-original-report-denotation/1",
   "original_mean_report_field_selection": {
@@ -166,6 +166,113 @@
     "source_sha256": "sha256:7cf05d3919c8e65be994baeadba32aec25e6b9d7a27376a1c6f841e75f386bd5",
     "statement": "The original separate proof request retains its exact source pin, selected index and certificate reference, original claim field and parsed formula, and unique original declared assumptions.",
     "task": "GL-W39-A01-CHANGE-04"
+  },
+  "original_report_request_header_and_source_claim": {
+    "audit": {
+      "GeoLean.OriginalMeanReportFixture.original_bytes_supply_observed_mean_rule": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_observed_arithmetic_checks_the_typed_report_graph": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_ordered_observations_and_center": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_packet_bytes_select_the_exact_ordered_graph": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_packet_has_expected_canonical_size": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_packet_retains_exact_root_and_ordered_graph": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_request_serializes_separately": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_shape_with_changed_center_fails_arithmetic": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_shape_with_too_small_radius_fails_arithmetic": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.staged_original_byte_request_keeps_the_original_report_claim": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.staged_original_byte_request_retains_exact_references": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "48a7dc7f7e7e2655c7e1f934c3860c5aa6b004b2",
+    "command": "lake env lean -j 1 --tstack=65536 -M 8192 --root=w39-evidence -o W39StagedByteRequestFixture.olean w39-evidence/tests/lean/accept/OriginalMeanReport.lean",
+    "depends_on": [
+      "GL-W39-A01-CHANGE-05",
+      "GL-W39-A01-CHANGE-07"
+    ],
+    "diagnostic_sha256": "sha256:35344d3db5e6ac44c61234030cff906e09a7e0c179bc87197c3eb144a493da60",
+    "object_sha256": "sha256:109df05982a76c31da933ed4d27448cf2bd7823554452cd876e2c9d39fab292f",
+    "scope": "The exact separate original request bytes retain the SHA-256 source pin, root, ordinal and explicit single original assumption. The exact raw claim equals the original typed report atom. The fixture source pin was corrected and its raw 3,700-byte packet and three object SHA-256 identities were independently recomputed.",
+    "source": "tests/lean/accept/OriginalMeanReport.lean",
+    "source_sha256": "sha256:6dcb6ba84320139475846e0b9313740675286cd706964f71084a17676240ba37",
+    "task": "GL-W39-A01-CHANGE-08"
   },
   "original_selected_mean_report_denotation": {
     "audit": {

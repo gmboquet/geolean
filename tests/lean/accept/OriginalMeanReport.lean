@@ -77,7 +77,7 @@ theorem original_shape_with_too_small_radius_fails_arithmetic :
 private def assumptionDigest := "sha256:f3100f9f18a81f457ec4248bbdaaac140ed1b045292e9a270ae5b38d8bbb8c4f"
 private def coverageDigest := "sha256:8f7ad864229eb7244ab8459345f1d35a5a8bb3557247394d1dfd1064f68dc7dd"
 private def reportDigest := "sha256:da147e57f339a93068afb3d1833ac78917db4043e8ae2405c24e9bfa9d61bbe6"
-private def packetDigest := "sha256:076166d439d9f2751f43cd2eef47746876a5b9f1d209e3ba67229d27a5a9b2"
+private def packetDigest := "sha256:076166d439d9f2751f43cd2eef47746876a5b9f9f1d209e3ba67229d27a5a9b2"
 private def graphLimits : Limits := {bytes := 8192, depth := 32, nodes := 1024}
 
 private def reference (kind digest : String) : Value :=
@@ -186,6 +186,35 @@ theorem original_request_serializes_separately :
     (requestBytes "1/2" [assumptionDigest]).isSome = true := by
   decide +kernel
 
+private def requestReferenceText (kind digest : String) : String :=
+  r#"{"digest":""# ++ digest ++ r#"","kind":""# ++ kind ++ r#"","schema_version":"0.5"}"#
+
+private def rawSeparateRequest : List UInt8 :=
+  (r#"{"format":"scicert-proof-request/0.5","source":""# ++ packetDigest ++
+    r#"","index":0,"expected":"# ++ requestReferenceText "certificate" reportDigest ++
+    r#","assumptions":["# ++ requestReferenceText "assumption" assumptionDigest ++
+    r#"],"claim":{"claim":"# ++ reportText "1/2" "2/1" ++
+    r#","profile":"mean-report/v1","tag":"atom"}}"#).toUTF8.data.toList
+
+private def separateRequestInput : Option GeoLean.Proof.Source.RequestInput :=
+  Fields.decodeBytes GeoLean.Proof.Source.requestInput? rawSeparateRequest graphLimits
+
+set_option maxRecDepth 8000 in
+theorem staged_original_byte_request_retains_exact_references :
+    separateRequestInput.map (fun input => (input.source, input.index, input.reference, input.assumptions)) =
+      some (packetDigest, 0, reportDigest, [assumptionDigest]) := by
+  decide +kernel
+
+private def exactRetainedClaim : Option Bool := do
+  let input ← separateRequestInput
+  let report ← decodedReport "1/2"
+  return Canonical.valueEq input.claim (typedAtom "mean-report/v1" report)
+
+set_option maxRecDepth 8000 in
+theorem staged_original_byte_request_keeps_the_original_report_claim :
+    exactRetainedClaim = some true := by
+  decide +kernel
+
 theorem original_packet_bytes_select_the_exact_ordered_graph :
     ∃ bytes, packetBytes = some bytes ∧ Fields.decodeBytes packetRosterFrom bytes graphLimits =
       some ([reportDigest], [assumptionDigest, coverageDigest, reportDigest]) := by
@@ -209,6 +238,8 @@ theorem original_packet_bytes_select_the_exact_ordered_graph :
 #print axioms original_observed_arithmetic_checks_the_typed_report_graph
 #print axioms original_packet_has_expected_canonical_size
 #print axioms original_request_serializes_separately
+#print axioms staged_original_byte_request_retains_exact_references
+#print axioms staged_original_byte_request_keeps_the_original_report_claim
 #print axioms original_packet_bytes_select_the_exact_ordered_graph
 
 end GeoLean.OriginalMeanReportFixture
