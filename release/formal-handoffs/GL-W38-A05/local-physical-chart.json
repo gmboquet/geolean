@@ -98,13 +98,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A05-CHANGE-16",
-      "GL-W38-A05-CHANGE-19"
+      "GL-W38-A05-CHANGE-14",
+      "GL-W38-A05-CHANGE-20"
     ],
-    "exit_evidence": "The audited real affine equivalences are available to interpret exact chart images of bounded spatial domains.",
-    "procedure": "Construct exact real inverse maps for both chart arities from the actual original matrix inverse and translation. Prove both inverse identities and continuity of the inverses.",
+    "exit_evidence": "Lean audits the restricted actual measure identities for both exact chart maps and every measurable original region.",
+    "procedure": "Use both inverse and continuity proofs to build real homeomorphisms for both arities. Prove that mapping a measure restricted to an original measurable region restricts the mapped measure to the exact chart image. Instantiate with the original Lebesgue determinant factors.",
     "source": "lean/GeoLean/General/PhysicalChart.lean",
-    "task": "GL-W38-A05-CHANGE-20"
+    "task": "GL-W38-A05-CHANGE-21"
   },
   "finite_chart_matrix": {
     "audit": {
@@ -237,6 +237,75 @@
     "source_sha256": "sha256:573b96d1c68044c59f0ad0d041394e44eaef762b522266f5b1282f7b3bc2ef0f",
     "statement": "Composition of every Lebesgue-integrable real field with the exact affine chart on Fin 2 \u2192 \u211d is integrable, and its Bochner integral scales by the absolute inverse original determinant.",
     "task": "GL-W38-A05-CHANGE-06"
+  },
+  "real_chart_inverse_both_arities": {
+    "audit": {
+      "GeoLean.General.PhysicalChart.Chart.continuous_realInverseMapFin": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.realInverseMapFin_map": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.realMapFin_inverse": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.continuous_realInverseMapFin": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.realInverseMapFin_map": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.realMapFin_inverse": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "cdab8ca353d3644ce5ebeb418afe1eb5305e24a8",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ChartRealInversePinned.olean PROJECT/lean/GeoLean/General/PhysicalChart.lean",
+    "compiled_object_sha256": "sha256:8f334fb3afac1b5eccc081eeb63b907389b947e25a8b64bd90e18d6288066c4b",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-16",
+      "GL-W38-A05-CHANGE-19"
+    ],
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_sha256": "sha256:0b6019843147889aa21f4d78a40b6948567b17fbcb6ba124bcf46e181e0c9796",
+    "statement": "Both original actual real charts have a continuous inverse built from the exact matrix inverse and translation. Both inverse compositions hold on all real points.",
+    "task": "GL-W38-A05-CHANGE-20"
   },
   "real_chart_three_axis": {
     "audit": {

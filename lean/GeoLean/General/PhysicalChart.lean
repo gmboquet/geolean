@@ -346,6 +346,44 @@ theorem Chart.integral_diffusion_density (chart : Chart) (reference physical : D
   simpa only [DiffusionFields.density, operator point, left point, right point] using
     chart.real_diffusion_density (reference.operator point) (reference.left point) (reference.right point)
 
+private noncomputable def affineInverse {dimension : Nat}
+    (matrix : Matrix (Fin dimension) (Fin dimension) ℝ) (translation point : Fin dimension → ℝ) :
+    Fin dimension → ℝ :=
+  (matrix⁻¹).mulVec (point - translation)
+
+private theorem affineInverse_left {dimension : Nat}
+    (matrix : Matrix (Fin dimension) (Fin dimension) ℝ) (nonzero : matrix.det ≠ 0)
+    (translation point : Fin dimension → ℝ) :
+    affineInverse matrix translation (matrix.mulVec point + translation) = point := by
+  rw [affineInverse, add_sub_cancel_right, Matrix.mulVec_mulVec,
+    Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr nonzero), Matrix.one_mulVec]
+
+private theorem affineInverse_right {dimension : Nat}
+    (matrix : Matrix (Fin dimension) (Fin dimension) ℝ) (nonzero : matrix.det ≠ 0)
+    (translation point : Fin dimension → ℝ) :
+    matrix.mulVec (affineInverse matrix translation point) + translation = point := by
+  rw [affineInverse, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr nonzero),
+    Matrix.one_mulVec, sub_add_cancel]
+
+private theorem continuous_affineInverse {dimension : Nat}
+    (matrix : Matrix (Fin dimension) (Fin dimension) ℝ) (translation : Fin dimension → ℝ) :
+    Continuous (affineInverse matrix translation) :=
+  (LinearMap.continuous_on_pi (matrix⁻¹).toLin').comp (continuous_id.sub continuous_const)
+
+noncomputable def Chart.realInverseMapFin (chart : Chart) (point : Fin 2 → ℝ) : Fin 2 → ℝ :=
+  affineInverse chart.realMatrix chart.realTranslation point
+
+theorem Chart.realInverseMapFin_map (chart : Chart) (point : Fin 2 → ℝ) :
+    chart.realInverseMapFin (chart.realMapFin point) = point :=
+  affineInverse_left chart.realMatrix chart.realMatrix_det_ne_zero chart.realTranslation point
+
+theorem Chart.realMapFin_inverse (chart : Chart) (point : Fin 2 → ℝ) :
+    chart.realMapFin (chart.realInverseMapFin point) = point :=
+  affineInverse_right chart.realMatrix chart.realMatrix_det_ne_zero chart.realTranslation point
+
+theorem Chart.continuous_realInverseMapFin (chart : Chart) : Continuous chart.realInverseMapFin :=
+  continuous_affineInverse chart.realMatrix chart.realTranslation
+
 def Chart.inverseMap (chart : Chart) (physical : Vector2) : Vector2 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
 
@@ -675,6 +713,20 @@ theorem Chart3.integral_diffusion_density (chart : Chart3) (reference physical :
   simpa only [DiffusionFields.density, operator point, left point, right point] using
     chart.real_diffusion_density (reference.operator point) (reference.left point) (reference.right point)
 
+noncomputable def Chart3.realInverseMapFin (chart : Chart3) (point : Fin 3 → ℝ) : Fin 3 → ℝ :=
+  affineInverse chart.realMatrix chart.translation.realCoordinates point
+
+theorem Chart3.realInverseMapFin_map (chart : Chart3) (point : Fin 3 → ℝ) :
+    chart.realInverseMapFin (chart.realMapFin point) = point :=
+  affineInverse_left chart.realMatrix chart.realMatrix_det_ne_zero chart.translation.realCoordinates point
+
+theorem Chart3.realMapFin_inverse (chart : Chart3) (point : Fin 3 → ℝ) :
+    chart.realMapFin (chart.realInverseMapFin point) = point :=
+  affineInverse_right chart.realMatrix chart.realMatrix_det_ne_zero chart.translation.realCoordinates point
+
+theorem Chart3.continuous_realInverseMapFin (chart : Chart3) : Continuous chart.realInverseMapFin :=
+  continuous_affineInverse chart.realMatrix chart.translation.realCoordinates
+
 def Chart3.inverseMap (chart : Chart3) (physical : Vector3) : Vector3 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
 
@@ -829,6 +881,9 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Chart.hasFDerivAt_covector_pullback
 #print axioms Chart.real_diffusion_density
 #print axioms Chart.integral_diffusion_density
+#print axioms Chart.realInverseMapFin_map
+#print axioms Chart.realMapFin_inverse
+#print axioms Chart.continuous_realInverseMapFin
 #print axioms Chart.inverseMap_map
 #print axioms Chart.signed_volume_orientation
 #print axioms Chart.gradient_pullback
@@ -848,6 +903,9 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Chart3.hasFDerivAt_covector_pullback
 #print axioms Chart3.real_diffusion_density
 #print axioms Chart3.integral_diffusion_density
+#print axioms Chart3.realInverseMapFin_map
+#print axioms Chart3.realMapFin_inverse
+#print axioms Chart3.continuous_realInverseMapFin
 #print axioms Chart3.inverseMap_map
 #print axioms Chart3.signed_volume_orientation
 #print axioms Chart3.gradient_pullback

@@ -714,10 +714,13 @@ formal consumers and preserve original theorem statements and provenance.
   CHANGE-18. The original reflected three-axis fixture checks the
   exact coordinates, measure factor one sixth, actual derivative,
   and nonzero diffusion density 14. It refuses factor one third.
-- `GL-W38-A05-CHANGE-20` depends on CHANGE-16 and CHANGE-19. In
-  `General/PhysicalChart.lean`, construct the real inverse maps of
-  both chart arities from the original translation and matrix.
-  Prove both inverse identities and continuity.
+- `GL-W38-A05-CHANGE-20` depends on CHANGE-16 and CHANGE-19.
+  The two original real maps have continuous inverse maps and both
+  compositions are the identity.
+- `GL-W38-A05-CHANGE-21` depends on CHANGE-14 and CHANGE-20. In
+  `General/PhysicalChart.lean`, assemble their actual homeomorphisms
+  and transport a restricted Lebesgue measure to the exact chart image
+  using each original determinant's factor.
 - `GL-W38-SCI01-SCOPE` selects the actual real support denoted by
   an admitted axis on either side of an original temporal conversion.
   The contract is `scicert-temporal-target-conversion/0.1`.
