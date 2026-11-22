@@ -3,6 +3,7 @@ import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import Mathlib.MeasureTheory.Measure.Map
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-! Bounded two-dimensional affine physical charts.
 
@@ -11,6 +12,7 @@ calibration.  The source measure is represented by its finite total volume and
 the diffusion identity is an algebraic weak-form density identity. -/
 namespace GeoLean.General.PhysicalChart
 open MeasureTheory
+open scoped Matrix
 
 structure Vector2 where
   x : ℚ
@@ -128,6 +130,29 @@ theorem Chart.integral_pushforward (chart : Chart) (source : Measure (ℝ × ℝ
     (field : ℝ × ℝ → ℝ) (integrable : Integrable field (chart.pushforward source)) :
     (∫ point, field point ∂(chart.pushforward source)) = ∫ point, field (chart.realMap point) ∂source :=
   integral_map chart.continuous_realMap.measurable.aemeasurable integrable.aestronglyMeasurable
+
+/-- The original two-axis chart as an exact real matrix and translation. -/
+def Chart.realMatrix (chart : Chart) : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![(chart.matrix.a : ℝ), (chart.matrix.b : ℝ); (chart.matrix.c : ℝ), (chart.matrix.d : ℝ)]
+
+def Chart.realTranslation (chart : Chart) : Fin 2 → ℝ :=
+  ![(chart.translation.x : ℝ), (chart.translation.y : ℝ)]
+
+def Chart.realMapFin (chart : Chart) (point : Fin 2 → ℝ) : Fin 2 → ℝ :=
+  chart.realMatrix.mulVec point + chart.realTranslation
+
+theorem Chart.realMapFin_pair (chart : Chart) (point : Fin 2 → ℝ) :
+    (chart.realMapFin point 0, chart.realMapFin point 1) = chart.realMap (point 0, point 1) := by
+  simp [Chart.realMapFin, Chart.realMap, Chart.realMatrix, Chart.realTranslation,
+    dotProduct, Fin.sum_univ_two]
+
+theorem Chart.realMatrix_det (chart : Chart) :
+    chart.realMatrix.det = (chart.matrix.det : ℝ) := by
+  simp [Chart.realMatrix, Matrix.det_fin_two_of, Matrix2.det]
+
+theorem Chart.realMatrix_det_ne_zero (chart : Chart) : chart.realMatrix.det ≠ 0 := by
+  rw [chart.realMatrix_det]
+  exact_mod_cast chart.jacobian_nonzero
 
 def Chart.inverseMap (chart : Chart) (physical : Vector2) : Vector2 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
@@ -496,6 +521,9 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Chart.pushforward_null_iff
 #print axioms Chart.integrable_pullback
 #print axioms Chart.integral_pushforward
+#print axioms Chart.realMapFin_pair
+#print axioms Chart.realMatrix_det
+#print axioms Chart.realMatrix_det_ne_zero
 #print axioms Chart.inverseMap_map
 #print axioms Chart.signed_volume_orientation
 #print axioms Chart.gradient_pullback

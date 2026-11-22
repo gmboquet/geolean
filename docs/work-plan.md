@@ -564,10 +564,12 @@ formal consumers and preserve original theorem statements and provenance.
   measurable set masses and null conditions from source preimages.
 - `GL-W38-A05-CHANGE-03` proves actual integrability of the
   pullback and equality of the source and pushed-forward integrals.
-- `GL-W38-A05-CHANGE-04` uses CHANGE-01 and CHANGE-03. In
-  `General/PhysicalChart.lean`, express the same chart on a finite
-  two-axis space, prove agreement with the original pair coordinates,
-  and verify the exact original determinant.
+- `GL-W38-A05-CHANGE-04` proves that the finite two-axis map agrees
+  exactly with the original real chart and retains its nonzero determinant.
+- `GL-W38-A05-CHANGE-05` uses CHANGE-02 and CHANGE-04. In
+  `General/PhysicalChart.lean`, apply Lebesgue matrix transport and
+  translation invariance to the exact finite chart. Audit the original
+  determinant factor.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
