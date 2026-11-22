@@ -64,6 +64,7 @@ import GeoLean.Statistics.ProcedureCoverage
 import GeoLean.Statistics.CompleteExecutionSource
 import GeoLean.Statistics.JointRisk
 import GeoLean.Statistics.DependentRiskSource
+import GeoLean.Statistics.AdaptiveRiskUseSource
 import GeoLean.Statistics.ImportanceMomentSource
 import GeoLean.Statistics.PredictableSequenceSource
 import GeoLean.Statistics.SplitConformalSource

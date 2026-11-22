@@ -2120,9 +2120,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A03-CHANGE-03` uses A03-CHANGE-02. Registered stopping and
   importance warrants apply only after law, method, original scope and
   exact failure events are bound. Acquired sampling has separate evidence.
-- `GL-W44-A03-CHANGE-04` uses A03-CHANGE-03. Check original declarations,
-  conditional risk and every ordered attempt. Issuance must refer to a
-  completed attempt, and actual-study conclusions require separate evidence.
+- `GL-W44-A03-CHANGE-04` uses A03-CHANGE-03. Original-byte replay retains
+  the exact plan, ordered attempts, typed status and unique-ticket risk.
+  Issuance must name a completed original attempt.
+- `GL-W44-A03-CHANGE-05` uses A03-CHANGE-04. Prove exact selected failure
+  on the shared continuous reference and replay issued and declined
+  originals while retaining completed, failed and withheld attempts.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
