@@ -5,6 +5,7 @@ import sys
 from time import sleep
 
 import pytest
+from geolean.core.codec import raw_digest
 from geolean.core.errors import VerificationError
 from geolean.core.lean_bridge import CHECKER_STACK_KIB,LeanInstallation,require_compiler_success
 
@@ -32,6 +33,61 @@ def test_actual_proof_rejection_retains_its_stage_and_never_accepts_a_crash():
 
 def test_successful_diagnostics_do_not_trigger_resource_classification():
     require_compiler_success(0,'warning: observed stack overflow counter is zero','INPUT_KERNEL_REJECTED')
+
+
+@pytest.fixture
+def method_compilation(tmp_path):
+    installation = object.__new__(LeanInstallation)
+    installation._compiler = Path('/approved/lean')
+    installation.sources = tmp_path / 'sources'
+    installation.sources.mkdir()
+    installation.library_cache = tmp_path / 'objects'
+    installation.library_cache.mkdir()
+    installation.version = 'fixture compiler'
+    installation.timeout = 10
+    source = installation.sources / 'Example.lean'
+    source.write_bytes(b'def example := 1\n')
+    return installation, source, installation.library_cache / 'Example.olean'
+
+
+def test_method_compile_publishes_the_fresh_output(method_compilation, monkeypatch):
+    installation, source, output = method_compilation
+    output.write_bytes(b'older object')
+
+    def compile_method(command, **kwargs):
+        pending = Path(command[-2])
+        assert pending != output and not pending.exists()
+        pending.write_bytes(b'fresh object')
+        return subprocess.CompletedProcess(command, 0, '', ''), None
+
+    monkeypatch.setattr(installation, 'run_compiler', compile_method)
+    result = installation._compile('Example')
+    assert result['accepted']
+    assert result['source_sha256'] == raw_digest(source.read_bytes())
+    assert result['object_sha256'] == raw_digest(b'fresh object')
+    assert output.read_bytes() == b'fresh object'
+
+
+@pytest.mark.parametrize('failure', ['missing', 'symlink', 'changed-source'])
+def test_method_compile_requires_fresh_object_and_unchanged_source(method_compilation, monkeypatch, failure):
+    installation, source, output = method_compilation
+    output.write_bytes(b'older object')
+
+    def compile_method(command, **kwargs):
+        pending = Path(command[-2])
+        if failure == 'symlink':
+            pending.symlink_to(output)
+        elif failure == 'changed-source':
+            pending.write_bytes(b'output from original source')
+            source.write_bytes(b'def example := 2\n')
+        return subprocess.CompletedProcess(command, 0, '', ''), None
+
+    monkeypatch.setattr(installation, 'run_compiler', compile_method)
+    error = 'METHOD_SOURCE_CHANGED' if failure == 'changed-source' else 'KERNEL_OBJECT_MISSING'
+    with pytest.raises(VerificationError, match=error):
+        installation._compile('Example')
+    assert output.read_bytes() == b'older object'
+    assert list(output.parent.iterdir()) == [output]
 
 
 @pytest.mark.skipif(os.name != 'posix', reason='Unix compiler process groups')
