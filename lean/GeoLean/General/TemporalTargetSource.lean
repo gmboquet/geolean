@@ -1,4 +1,6 @@
 import GeoLean.Wire.Fields
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic
 
 /-! Original-byte replay for one bounded temporal-target axis conversion.
 The wrapper is verifier-owned. Lean strictly decodes a source target, a
@@ -184,6 +186,33 @@ def Axis.toCanonical (axis : Axis) (value : ℚ) : ℚ :=
 def Axis.fromCanonical (axis : Axis) (value : ℚ) : ℚ :=
   axis.sign * (value - axis.epochOffset) / axis.scale
 
+/-- Exact real interpretation of the original epoch, direction and unit. -/
+noncomputable def Axis.toCanonicalReal (axis : Axis) (value : ℝ) : ℝ :=
+  (axis.epochOffset : ℝ) + (axis.sign : ℝ) * (axis.scale : ℝ) * value
+
+noncomputable def Axis.fromCanonicalReal (axis : Axis) (value : ℝ) : ℝ :=
+  (axis.sign : ℝ) * (value - (axis.epochOffset : ℝ)) / (axis.scale : ℝ)
+
+theorem Axis.toCanonicalReal_rational (axis : Axis) (value : ℚ) :
+    axis.toCanonicalReal (value : ℝ) = (axis.toCanonical value : ℝ) := by
+  simp [Axis.toCanonicalReal, Axis.toCanonical]
+
+theorem Axis.fromCanonicalReal_rational (axis : Axis) (value : ℚ) :
+    axis.fromCanonicalReal (value : ℝ) = (axis.fromCanonical value : ℝ) := by
+  simp [Axis.fromCanonicalReal, Axis.fromCanonical]
+
+theorem Axis.from_toCanonicalReal (axis : Axis) (value : ℝ) :
+    axis.fromCanonicalReal (axis.toCanonicalReal value) = value := by
+  obtain ⟨_, unit, direction, _, _⟩ := axis
+  cases unit <;> cases direction <;>
+    norm_num [Axis.fromCanonicalReal, Axis.toCanonicalReal, Axis.scale, Axis.sign]
+
+theorem Axis.to_fromCanonicalReal (axis : Axis) (value : ℝ) :
+    axis.toCanonicalReal (axis.fromCanonicalReal value) = value := by
+  obtain ⟨_, unit, direction, _, _⟩ := axis
+  cases unit <;> cases direction <;>
+    norm_num [Axis.fromCanonicalReal, Axis.toCanonicalReal, Axis.scale, Axis.sign] <;> ring
+
 def ordered (first second : ℚ) : Interval :=
   ⟨min first second, max first second⟩
 
@@ -299,4 +328,9 @@ theorem OriginalCertificate.sound {packet limits requested}
 #print axioms decodeReplay_sound
 #print axioms OriginalCertificate.source_meaning
 #print axioms OriginalCertificate.sound
+#print axioms Axis.toCanonicalReal_rational
+#print axioms Axis.fromCanonicalReal_rational
+#print axioms Axis.from_toCanonicalReal
+#print axioms Axis.to_fromCanonicalReal
+
 end GeoLean.General.TemporalTargetSource
