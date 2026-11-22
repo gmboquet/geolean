@@ -1,13 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W38-PIL01-CHANGE-02",
-      "GL-W38-PIL01-CHANGE-03"
+      "GL-W38-PIL01-CHANGE-04"
     ],
-    "exit_evidence": "The formal roster checker admits the complete original list exactly, with independent late and wrong-clock input refusals.",
-    "procedure": "Check a whole original forecast input roster against the one selected issue and target. Preserve input order and prove every accepted original input is on the exact clock and available before target.",
-    "source": "lean/GeoLean/General/AuthorityEffects.lean",
-    "task": "GL-W38-PIL01-CHANGE-04"
+    "exit_evidence": "The exact original order and independent adverse controls check without external data.",
+    "procedure": "Check two original roster inputs including one exactly at issue. Refuse a changed clock in the second event and an empty roster with an invalid issue-target boundary.",
+    "source": "tests/lean/accept/ForecastChronologySource.lean",
+    "task": "GL-W38-PIL01-CHANGE-05"
   },
   "exact_original_forecast_milestones": {
     "audit": {
@@ -76,6 +75,38 @@
     "source": "tests/lean/accept/ForecastChronologySource.lean",
     "source_sha256": "sha256:3dc006774d426034e2610ab51dbd122e2cfc3e765ade101aa31c15979c72e434",
     "task": "GL-W38-PIL01-CHANGE-03"
+  },
+  "original_forecast_input_roster": {
+    "audit": {
+      "GeoLean.General.ForecastRoster.check_accepts": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ForecastRoster.check_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "094c6abb2813b117aaf9c67a4801e890ab6f4f20",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ForecastOriginalRoster.olean PROJECT/lean/GeoLean/General/AuthorityEffects.lean",
+    "compiled_object_sha256": "sha256:4f051c37148e42e850ee484b61aa43f252e58d07134599a2d846839ed805ffad",
+    "depends_on": [
+      "GL-W38-PIL01-CHANGE-02",
+      "GL-W38-PIL01-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/General/AuthorityEffects.lean",
+    "source_sha256": "sha256:03312a77e2531570edefe1eb7ccf2c868c9fcec2ffa6669081d12d52721410a1",
+    "statement": "The exact ordered original roster returns only when every input passes individual availability on the same issue and target clock. The issue and target must meet their own same-clock and strict-order conditions even when the roster is empty.",
+    "task": "GL-W38-PIL01-CHANGE-04"
   },
   "remaining_obligations": [
     "Scientifically selected clock map, timestamp originals and chronological custody proofs",

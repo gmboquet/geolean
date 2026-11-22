@@ -100,6 +100,62 @@ theorem ForecastChronology.check_source {issue input target result}
       admitted.2.2.2, lt_of_le_of_lt admitted.2.2.1 admitted.2.2.2⟩
   · contradiction
 
+structure ForecastRoster where
+  issue : ClockedMilestone .forecastIssue
+  inputs : List (ClockedMilestone .inputAvailability)
+  target : ClockedMilestone .targetAvailability
+  commonClock : issue.clock = target.clock
+  issuedBeforeTarget : issue.coordinate < target.coordinate
+  available : ∀ input ∈ inputs, ForecastChronologyAdmissible issue input target
+
+/-- Retain the supplied order and check each input against one issue and target. -/
+def ForecastRoster.check (issue : ClockedMilestone .forecastIssue)
+    (inputs : List (ClockedMilestone .inputAvailability)) (target : ClockedMilestone .targetAvailability) :
+    Option ForecastRoster :=
+  if common : issue.clock = target.clock ∧ issue.coordinate < target.coordinate then
+    if allAvailable : inputs.all (fun input => (ForecastChronology.check issue input target).isSome) then
+      some ⟨issue, inputs, target, common.1, common.2, fun input member =>
+        ForecastChronology.check_accepts.mp (List.all_eq_true.mp allAvailable input member)⟩
+    else none
+  else none
+
+theorem ForecastRoster.check_accepts {issue inputs target} :
+    (check issue inputs target).isSome = true ↔
+      issue.clock = target.clock ∧ issue.coordinate < target.coordinate ∧
+        ∀ input ∈ inputs, ForecastChronologyAdmissible issue input target := by
+  constructor
+  · intro accepted
+    unfold check at accepted
+    split at accepted
+    · rename_i common
+      split at accepted
+      · rename_i available
+        exact ⟨common.1, common.2, fun input member =>
+          ForecastChronology.check_accepts.mp (List.all_eq_true.mp available input member)⟩
+      · contradiction
+    · contradiction
+  · rintro ⟨clock, issueTime, available⟩
+    have common := And.intro clock issueTime
+    have allAvailable := List.all_eq_true.mpr (fun input member =>
+      ForecastChronology.check_accepts.mpr (available input member))
+    simp [check, common, allAvailable]
+
+theorem ForecastRoster.check_source {issue inputs target result}
+    (accepted : check issue inputs target = some result) :
+    result.issue = issue ∧ result.inputs = inputs ∧ result.target = target ∧
+      ∀ input ∈ inputs, input.clock = target.clock ∧ input.coordinate < target.coordinate := by
+  unfold check at accepted
+  split at accepted
+  · rename_i common
+    split at accepted
+    · rename_i available
+      cases accepted
+      refine ⟨rfl, rfl, rfl, fun input member => ?_⟩
+      have ready := ForecastChronology.check_accepts.mp (List.all_eq_true.mp available input member)
+      exact ⟨ready.1.symm.trans common.1, lt_of_le_of_lt ready.2.2.1 common.2⟩
+    · contradiction
+  · contradiction
+
 structure IdentifiedSet (Value : Type*) where
   values : Value → Prop
   nonempty : ∃ value, values value
@@ -125,5 +181,7 @@ theorem causal_point_is_identified {Value : Type*} (causal : ObservationalCausal
 #print axioms causal_point_is_identified
 #print axioms ForecastChronology.check_accepts
 #print axioms ForecastChronology.check_source
+#print axioms ForecastRoster.check_accepts
+#print axioms ForecastRoster.check_source
 
 end GeoLean.General
