@@ -481,10 +481,14 @@ formal consumers and preserve original theorem statements and provenance.
   total steady conservation checker verifies exact state and flux
   space types, H1 and H(div) regularity, and both original quantity
   signatures before building the declaration.
-- `GL-W38-A01-CHANGE-57` depends on CHANGE-56. In
-  `General/ScientificTypes.lean`, prove that checking preserves each of
-  the six original fields. Expose the accepted source and residual
-  dimensions and the original regularity in the result.
+- `GL-W38-A01-CHANGE-57` depends on CHANGE-56. It retains all
+  six original conservation inputs and proves both regularity tags
+  and the full source and residual signature.
+- `GL-W38-A01-CHANGE-58` depends on CHANGE-55 and CHANGE-57.
+  Extend `tests/lean/accept/ConstitutiveLawSource.lean` with the
+  original H1 state and H(div) flux spaces and exact source/residual
+  declarations. Refuse changes to the flux regularity and residual unit
+  in independent controls.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
