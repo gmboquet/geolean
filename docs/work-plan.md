@@ -1800,9 +1800,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-LANG01-CHANGE-02` uses CHANGE-01. Compute exact separate
   forward and derivative radii and prove both real bounds throughout
   the admitted closed domain.
-- `GL-W43-LANG01-CHANGE-03` uses CHANGE-02. Bind exact primal and
-  variable, domain, derivative and approximation notions, normalized
-  dimensions and explicit evidence applicability.
+- `GL-W43-LANG01-CHANGE-03` uses CHANGE-02. Bind exact original
+  model, variable, normalization, domain, derivative notion and
+  analytic approximation. Derive the output-per-variable dimensions
+  and type the three explicit nonapplicable evidence slots.
+- `GL-W43-LANG01-CHANGE-04` uses CHANGE-03. Read the independent
+  original request and exact submitted model and report. Preserve
+  both tolerances and all actual original coefficients and fields.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
