@@ -439,7 +439,8 @@
     "lean/GeoLean/FEM/RefinementConvergence.lean": {
       "source": "scicert/proofs/SciCert/FEM/RefinementConvergence.lean",
       "upstream_sha256": "bd8150c826c5456cf41497d9988b5192eab717ed9a9e8852f55de8611c85877c",
-      "standalone_sha256": "0e088344201b6d28a2db3eafafbfbc9cbc8ce0b6e5ad7adcc897d41f8269cc0d"
+      "standalone_sha256": "3fc94e5a9ae01101c0050a70e70c124b965793658e23b3cb51d3ea4d33f3a013",
+      "adaptation": "Proves finite refinement QoI telescoping and separate finest-state and coarse solver radius composition."
     },
     "lean/GeoLean/FEM/Regularization.lean": {
       "source": "scicert/proofs/SciCert/FEM/Regularization.lean",
