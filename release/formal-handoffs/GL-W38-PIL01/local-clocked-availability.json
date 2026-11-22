@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W38-PIL01-SCOPE"
+      "GL-W38-PIL01-CHANGE-01"
     ],
-    "exit_evidence": "The checker preserves original issue, input and target chronology and refuses a distinct clock or wrong availability order.",
-    "procedure": "Define source-indexed role-typed milestones with an explicit original forward clock. Implement the exact bounded same-clock comparison for original forecast chronology and prove the full admission equivalence.",
+    "exit_evidence": "The audited theorem binds the exact three original milestones and their common-clock order.",
+    "procedure": "Invert accepted chronology to retain all original issue, input and target fields, including the clock identity and source. Derive input-before-target from the exact admitted original sequence.",
     "source": "lean/GeoLean/General/AuthorityEffects.lean",
-    "task": "GL-W38-PIL01-CHANGE-01"
+    "task": "GL-W38-PIL01-CHANGE-02"
   },
   "format": "geolean-local-formal-scope/0.1",
   "remaining_obligations": [
@@ -22,5 +22,26 @@
     "source": "lean/GeoLean/General/AuthorityEffects.lean",
     "source_sha256": "sha256:3fa83dcd370035423d9c96ec9674b964d96b525873ded75979740266a510782c",
     "task": "GL-W38-PIL01-SCOPE"
+  },
+  "typed_original_forecast_clock_check": {
+    "audit": {
+      "GeoLean.General.ForecastChronology.check_accepts": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "bcfad51587a3ed463ff274a0b1df28f4e5d476e0",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38PilotForecastChronologyPinned.olean PROJECT/lean/GeoLean/General/AuthorityEffects.lean",
+    "compiled_object_sha256": "sha256:5ecfa41304d9665d098096384645a6ea90da7ea5353a0a12242017f89f7c549b",
+    "depends_on": [
+      "GL-W38-PIL01-SCOPE"
+    ],
+    "source": "lean/GeoLean/General/AuthorityEffects.lean",
+    "source_sha256": "sha256:3cbc72e4324a6ad3937520d8fdf71dcc9d1ec5c3ba6772c459af9f01f6411ae3",
+    "statement": "The forecast issue, input availability, and target availability have distinct typed roles. The total check admits precisely the original common clock and the original availability inequalities.",
+    "task": "GL-W38-PIL01-CHANGE-01"
   }
 }

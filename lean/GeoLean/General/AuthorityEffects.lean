@@ -45,6 +45,47 @@ theorem empirical_cut_cannot_create_mathematical_authority
     transport.destinationAuthority ≠ .mathematical :=
   conservative.no_promotion empirical
 
+inductive MilestoneRole where
+  | forecastIssue | inputAvailability | targetAvailability | ignition | assayAvailability
+  deriving DecidableEq
+
+/-- A supplied forward clock provides the meaning of each original rational coordinate. -/
+structure ClockedMilestone (role : MilestoneRole) where
+  source : SourceIndex
+  clock : SourceIndex
+  coordinate : ℚ
+  deriving DecidableEq
+
+def ForecastChronologyAdmissible (issue : ClockedMilestone .forecastIssue)
+    (input : ClockedMilestone .inputAvailability) (target : ClockedMilestone .targetAvailability) : Prop :=
+  issue.clock = input.clock ∧ issue.clock = target.clock ∧
+    input.coordinate ≤ issue.coordinate ∧ issue.coordinate < target.coordinate
+
+instance (issue : ClockedMilestone .forecastIssue)
+    (input : ClockedMilestone .inputAvailability) (target : ClockedMilestone .targetAvailability) :
+    Decidable (ForecastChronologyAdmissible issue input target) := by
+  unfold ForecastChronologyAdmissible
+  infer_instance
+
+structure ForecastChronology where
+  issue : ClockedMilestone .forecastIssue
+  input : ClockedMilestone .inputAvailability
+  target : ClockedMilestone .targetAvailability
+  admitted : ForecastChronologyAdmissible issue input target
+
+/-- Admit the three original milestones by their exact common clock and availability order. -/
+def ForecastChronology.check (issue : ClockedMilestone .forecastIssue)
+    (input : ClockedMilestone .inputAvailability) (target : ClockedMilestone .targetAvailability) :
+    Option ForecastChronology :=
+  if admitted : ForecastChronologyAdmissible issue input target then
+    some ⟨issue, input, target, admitted⟩
+  else none
+
+theorem ForecastChronology.check_accepts {issue input target} :
+    (check issue input target).isSome = true ↔ ForecastChronologyAdmissible issue input target := by
+  unfold check
+  split <;> simp_all
+
 structure IdentifiedSet (Value : Type*) where
   values : Value → Prop
   nonempty : ∃ value, values value
@@ -68,5 +109,6 @@ theorem causal_point_is_identified {Value : Type*} (causal : ObservationalCausal
 
 #print axioms empirical_cut_cannot_create_mathematical_authority
 #print axioms causal_point_is_identified
+#print axioms ForecastChronology.check_accepts
 
 end GeoLean.General
