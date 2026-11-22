@@ -1609,9 +1609,12 @@ formal consumers and preserve original theorem statements and provenance.
   affine exchange history. Apply independent resource selection and
   preserve each native model’s checked constants and proof scope.
   [Registered dynamics replay scope](../release/formal-handoffs/GL-W43-A03/local-registered-dynamics-replay.json)
-- `GL-W43-A03-CHANGE-01` uses SCOPE. Check original bytes, macro
-  stages, updates, observation points and finite series terms against
-  the selected limits. Prove the exact admission conditions.
+- `GL-W43-A03-CHANGE-01` uses SCOPE. Check the actual total byte
+  lengths and five workload caps independently. Prove exactly when
+  the common resource gate admits the data.
+- `GL-W43-A03-CHANGE-02` uses CHANGE-01 and the W43-A02
+  source verifier. Decode the retained exchange provenance,
+  actual consumed states and complete reported checkpoints.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
