@@ -342,10 +342,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-13` proves `elaborateExpLower_fuel_exact`. Both
   ordered dimensionless arguments must fit the fuel budget and discharge
   their own guards.
-- `GL-W38-A01-CHANGE-14` depends on CHANGE-13. In `CoreMeaning.lean`,
-  invert successful `exp_lower` construction. Match both checked terms
-  against the original source terms and audit the resulting real-valued
-  comparison.
+- `GL-W38-A01-CHANGE-14` proves `buildExpLower_meaning_exact`. A
+  successfully built exponential atom compares the two original typed
+  expressions in the selected real environment.
+- `GL-W38-A01-CHANGE-15` depends on CHANGE-13 and CHANGE-14. Extend
+  `PredicateWireRegistry.lean` with an exponential predicate containing
+  dimensionless addition. Use fuel two for the core builder, refuse
+  fuel one and exact zero division, and audit an instantiated real
+  denotation with the original rational operands.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

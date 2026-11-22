@@ -54,6 +54,36 @@ noncomputable def coreMeaning {entries Γ raw} (unique : Graph.UniqueEntries ent
       (procedureLower p.procedure) (procedureUpper p.procedure) (procedureNumerical p.procedure)
       (procedureRadius p.procedure) (quantityDenote ρ parameter) (denote ρ observations.term)
 
+private theorem resolvedTerm_eq_original {fuel Γ τ input} {checked : CheckedTerm Γ τ}
+    (read : readTerm fuel Γ τ (.term input) = some checked)
+    (original : Term Γ τ) (wire : WireTerm input (erase original)) : checked.term = original := by
+  have sameInput : input = checked.input := Argument.term.inj (readTerm_source read)
+  have checkedWire : WireTerm input (erase checked.term) := sameInput.symm ▸ checked.source
+  exact eq_of_heq (Sigma.mk.inj (typedTerm_source_unique checked.term original checkedWire wire)).2
+
+/-- The built exponential atom compares the two original real-valued terms. -/
+theorem buildExpLower_meaning_exact {fuel entries Γ argumentInput lowerInput}
+    (unique : Graph.UniqueEntries entries) (world : World) (environment : Env realModel Γ)
+    (argument lower : Term Γ (.quantity dimensionless))
+    (argumentSource : WireTerm argumentInput (erase argument))
+    (lowerSource : WireTerm lowerInput (erase lower))
+    {result : (input : Json) × CoreAtom entries Γ input}
+    (built : buildCoreAtom fuel entries Γ
+      (.atom .expLower [.term argumentInput, .term lowerInput]) = some result) :
+    coreMeaning unique world environment result.2 ↔
+      Real.exp (denote environment argument) ≥ denote environment lower := by
+  cases first : readTerm fuel Γ (.quantity dimensionless) (.term argumentInput) with
+  | none => simp [buildCoreAtom, first] at built
+  | some argumentChecked =>
+    cases second : readTerm fuel Γ (.quantity dimensionless) (.term lowerInput) with
+    | none => simp [buildCoreAtom, first, second] at built
+    | some lowerChecked =>
+      simp [buildCoreAtom, first, second] at built
+      cases built
+      have checkedArgument := resolvedTerm_eq_original first argument argumentSource
+      have checkedLower := resolvedTerm_eq_original second lower lowerSource
+      simp [coreMeaning, quantityDenote, checkedArgument, checkedLower]
+
 theorem meanCoverage_same_shared_meaning {entries reference} (unique : Graph.UniqueEntries entries)
     (p : MeanProcedure entries reference) :
     MeanCoverage unique p.procedure p.stable ↔
@@ -70,6 +100,7 @@ theorem meanCoverage_witness_independent {entries reference} (unique : Graph.Uni
     (procedureNumerical p) (procedureRadius p) (procedureFailure p))
       (modelCoefficient_witness_independent unique p.experiment.model first second))
 
+#print axioms buildExpLower_meaning_exact
 #print axioms meanCoverage_same_shared_meaning
 #print axioms meanCoverage_witness_independent
 end GeoLean.Scientific.Claims

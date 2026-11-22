@@ -38,12 +38,13 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
+      "GL-W38-A01-CHANGE-14",
       "GL-W38-A01-CHANGE-13"
     ],
-    "exit_evidence": "An audited equivalence between the exact built atom and the original ordered real-valued exponential comparison.",
-    "procedure": "Invert exp_lower construction, match the checked terms to the selected source expressions by wire-term uniqueness, and reduce coreMeaning.",
-    "source": "lean/GeoLean/Wire/Scientific/Claims/CoreMeaning.lean",
-    "task": "GL-W38-A01-CHANGE-14"
+    "exit_evidence": "Named standalone fixture proofs for guarded scientific constructor typing and denotation.",
+    "procedure": "Check an original exponential predicate with addition in its argument. Exercise the least sufficient fuel, one missing fuel unit and signed division-by-zero, then instantiate its original real comparison.",
+    "source": "tests/lean/accept/PredicateWireRegistry.lean",
+    "task": "GL-W38-A01-CHANGE-15"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -70,6 +71,29 @@
     "source_sha256": "sha256:b2d87775cb1842ca2dc48d760a922bcc9c0faddad797df79dbb0d4f04b8bf2da",
     "statement": "The registered exp_lower predicate with two selected original dimensionless typed terms elaborates if and only if both have sufficient syntax fuel and checked guards.",
     "task": "GL-W38-A01-CHANGE-13"
+  },
+  "exp_lower_meaning": {
+    "audit": {
+      "GeoLean.Scientific.Claims.buildExpLower_meaning_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "28fc80e0a1ab72f03d50c7bcf1ec6cd45eab8cf1",
+    "build_command": "lake build +GeoLean.Wire.Scientific.Claims.CoreMeaning",
+    "compiled_object_sha256": "sha256:046a143f4f49920e9afcd7d404d1b96901cb041808a7b2b9bbe25a8ffa0b8c65",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-13"
+    ],
+    "source": "lean/GeoLean/Wire/Scientific/Claims/CoreMeaning.lean",
+    "source_sha256": "sha256:6029899e56c022d4e8d249bb3fbbda0ed0c4896a499cf75b29ee18b46427888d",
+    "statement": "The real denotation of a successfully built exponential atom is exactly the comparison of the original ordered typed expressions in the selected environment.",
+    "task": "GL-W38-A01-CHANGE-14"
   },
   "fixtures": {
     "logical_elaboration": {
