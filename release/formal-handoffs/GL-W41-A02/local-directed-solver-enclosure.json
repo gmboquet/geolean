@@ -1,0 +1,29 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W41-A02-SCOPE",
+      "GL-W08-A01-CHANGE-02"
+    ],
+    "procedure": "Reuse the finite signed IEEE checker in the selected solver packet path. Retain checked rational endpoint containment and the original directed bit equalities.",
+    "task": "GL-W41-A02-CHANGE-01"
+  },
+  "format": "geolean-local-directed-solver-enclosure/1",
+  "scope": {
+    "contracts": [
+      "scicert-solver-certificate/0.1",
+      "finite-ieee-enclosure/v1"
+    ],
+    "depends_on": [
+      "GL-W08-A01-CHANGE-02"
+    ],
+    "obligation": "Replay verifies the finite directed IEEE words from the original solver packet, recovers the exact signed rational endpoints, and derives a squared Euclidean residual bound for the original operator and candidate from the checked outward upper endpoint.",
+    "remaining": [
+      "Candidate-selected original solver and separate claim request.",
+      "Other arithmetic operations, physical error channels and resource evidence remain separate."
+    ],
+    "source": "lean/GeoLean/General/SolverIEEESource.lean",
+    "source_revision": "feea6d0fd46bacfa9039c9d12af9600d478010b3",
+    "source_sha256": "sha256:3cd4921bbc102260e53b749e3c0c901493e83aae6564f5958836236f2796639e",
+    "task": "GL-W41-A02-SCOPE"
+  }
+}
