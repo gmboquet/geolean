@@ -1,12 +1,62 @@
 {
-  "continuation": {
+  "all_parameters_and_executions": {
+    "audit": {
+      "GeoLean.Statistics.CompleteExecution.Interpretation.commonSuccess_measurable": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CompleteExecution.RiskEvidence.all_executions_failure_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CompleteExecution.RiskEvidence.common_success": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CompleteExecution.fixed_target_evidence_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d93d2e6968c5918811db18f5d9503311a5323ea6",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44AllExecutions.olean PROJECT/lean/GeoLean/Statistics/CompleteExecution.lean",
+    "compiled_object_sha256": "sha256:fff1ade11208fe12d318b8d0abb4fada5a1a66f45b159c1438ddea0bf0c9d0a0",
     "depends_on": [
       "GL-W44-A02-CHANGE-01"
     ],
-    "exit_evidence": "Kernel proves quantification over every parameter and conforming complete execution, with explicit sampling and execution risks.",
-    "procedure": "Bind both marginal failure proofs to the same parameter-indexed law. Derive a simultaneous outer bound on the existence of any failed or non-covering execution and a measurable common success lower bound. Isolate the direct fixed-target membership witness.",
     "source": "lean/GeoLean/Statistics/CompleteExecution.lean",
+    "source_sha256": "sha256:ad88b65d095a22b824e2804aa3a60624d17623a70f1ff33da59eb24a7f4c4ca8",
+    "statement": "For every parameter, separate marginal sampling and completion bounds on its one declared probability law give a measurable common success lower bound and the total-risk outer bound on existence of any failed or non-covering complete execution. A fixed-target witness exists exactly when its realized interval contains that target.",
     "task": "GL-W44-A02-CHANGE-02"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W44-A02-CHANGE-02"
+    ],
+    "exit_evidence": "Original request and matched report bytes check to either a conditional-risk certificate or a realized-outcome certificate, with exact typed refusal of substituted scope or conclusion.",
+    "procedure": "Implement separate original conditional-risk and observed-execution requests and reports. Bind the original observed parameter, input and attempt identities and report endpoints or typed failure. Keep conclusions separate and retain exact decodes.",
+    "source": "lean/GeoLean/Statistics/CompleteExecutionSource.lean",
+    "task": "GL-W44-A02-CHANGE-03"
   },
   "format": "geolean-local-complete-execution-work/1",
   "parameter_law_and_execution": {

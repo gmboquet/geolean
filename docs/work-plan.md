@@ -2086,9 +2086,13 @@ formal consumers and preserve original theorem statements and provenance.
   space carries one law and typed target per parameter. Each complete
   execution retains ordinary, fallback and typed failure branches. Every
   typed failure lies in the common declared execution envelope.
-- `GL-W44-A02-CHANGE-02` uses A02-CHANGE-01. Prove a joint common-law bound
-  for every parameter and every data-dependent complete execution. Require
-  separate interval membership evidence for each fixed realized target.
+- `GL-W44-A02-CHANGE-02` uses A02-CHANGE-01. The proved measurable
+  common success event simultaneously covers all complete executions on
+  each declared parameter law. The failure union is bounded by the exact
+  sampling and execution total. Fixed-target membership has its own proof.
+- `GL-W44-A02-CHANGE-03` uses A02-CHANGE-02. Bind separate risk and observed
+  reports to original request bytes. Observed outputs pin parameter, input,
+  attempt and exact endpoints or typed failure.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

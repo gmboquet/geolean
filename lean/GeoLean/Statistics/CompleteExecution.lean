@@ -95,8 +95,75 @@ theorem Execution.success_on_common_event {Parameter Ω : Type*} [MeasurableSpac
     (execution.outcome ω).contains (meaning.target parameter).value :=
   execution.enclose ω good.2 (meaning.target parameter).value good.1
 
+def Declaration.totalRisk (selected : Declaration) : ℚ :=
+  selected.samplingRisk + selected.executionRisk
+
+structure RiskEvidence {Parameter Ω : Type*} [MeasurableSpace Ω] {selected : Declaration}
+    (meaning : Interpretation Parameter Ω selected) : Prop where
+  sampling : ∀ parameter, Risk.Bound (meaning.law parameter).measure (meaning.sampling parameter).bad
+    (selected.samplingRisk : ℝ)
+  execution : ∀ parameter, Risk.Bound (meaning.law parameter).measure (meaning.completed parameter).bad
+    (selected.executionRisk : ℝ)
+
+/-- One measurable event witnesses simultaneous success for every numerical
+execution consistent with the declared pointwise contract. -/
+def Interpretation.commonSuccess {Parameter Ω : Type*} [MeasurableSpace Ω] {selected : Declaration}
+    (meaning : Interpretation Parameter Ω selected) (parameter : Parameter) : Set Ω :=
+  (meaning.sampling parameter).good ∩ (meaning.completed parameter).good
+
+theorem Interpretation.commonSuccess_measurable {Parameter Ω : Type*} [MeasurableSpace Ω]
+    {selected : Declaration} (meaning : Interpretation Parameter Ω selected) (parameter : Parameter) :
+    MeasurableSet (meaning.commonSuccess parameter) :=
+  (meaning.sampling parameter).measurable.inter (meaning.completed parameter).measurable
+
+theorem RiskEvidence.common_success {Parameter Ω : Type*} [MeasurableSpace Ω] {selected : Declaration}
+    {meaning : Interpretation Parameter Ω selected} (evidence : RiskEvidence meaning) (parameter : Parameter) :
+    1 - (selected.totalRisk : ℝ) ≤ (meaning.law parameter).measure.real (meaning.commonSuccess parameter) := by
+  simpa only [Interpretation.commonSuccess, Declaration.totalRisk, Rat.cast_add, sub_sub] using
+    JointCalibration.joint_coverage (meaning.law parameter) (meaning.sampling parameter) (meaning.completed parameter)
+      _ _ (evidence.sampling parameter) (evidence.execution parameter)
+
+/-- No execution-specific measure or assumption on the selection of numerical
+paths is needed. Every failed or non-covering path is inside the same union. -/
+theorem RiskEvidence.all_executions_failure_bound {Parameter Ω : Type*} [MeasurableSpace Ω]
+    {selected : Declaration} {meaning : Interpretation Parameter Ω selected} (evidence : RiskEvidence meaning) :
+    ∀ parameter, (meaning.law parameter).measure.real {ω | ∃ execution : Execution meaning parameter,
+      ¬ (execution.outcome ω).contains (meaning.target parameter).value} ≤ (selected.totalRisk : ℝ) := by
+  intro parameter
+  letI := (meaning.law parameter).isProbability
+  have included : {ω | ∃ execution : Execution meaning parameter,
+        ¬ (execution.outcome ω).contains (meaning.target parameter).value} ⊆
+      (meaning.sampling parameter).bad ∪ (meaning.completed parameter).bad := by
+    intro ω ⟨execution, misses⟩
+    by_contra outside
+    have sampling : ω ∈ (meaning.sampling parameter).good := by
+      by_contra missing
+      exact outside (Or.inl missing)
+    have completed : ω ∈ (meaning.completed parameter).good := by
+      by_contra failed
+      exact outside (Or.inr failed)
+    exact misses (execution.success_on_common_event ⟨sampling, completed⟩)
+  calc
+    _ ≤ (meaning.law parameter).measure.real
+        ((meaning.sampling parameter).bad ∪ (meaning.completed parameter).bad) :=
+      measureReal_mono included
+    _ ≤ (meaning.law parameter).measure.real (meaning.sampling parameter).bad +
+        (meaning.law parameter).measure.real (meaning.completed parameter).bad :=
+      measureReal_union_le _ _
+    _ ≤ (selected.totalRisk : ℝ) := by
+      simpa only [Declaration.totalRisk, Rat.cast_add] using
+        add_le_add (evidence.sampling parameter).bound (evidence.execution parameter).bound
+
+theorem fixed_target_evidence_iff {target : ℝ} {report : RealizedReport} :
+    Nonempty (FixedTargetEvidence target report) ↔ report.contains target :=
+  ⟨fun provided => provided.elim FixedTargetEvidence.membership, fun member => ⟨⟨member⟩⟩⟩
+
 #print axioms Execution.failed_in_envelope
 #print axioms Execution.success_on_common_event
+#print axioms Interpretation.commonSuccess_measurable
+#print axioms RiskEvidence.common_success
+#print axioms RiskEvidence.all_executions_failure_bound
+#print axioms fixed_target_evidence_iff
 
 end CompleteExecution
 end GeoLean.Statistics
