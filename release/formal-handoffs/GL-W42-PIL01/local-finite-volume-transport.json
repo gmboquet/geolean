@@ -1,11 +1,18 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W42-PIL01-REPLAY-POSITIVE",
-      "GL-W42-PIL01-REPLAY-NEGATIVE"
+      "GL-W42-PIL01-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W38-A01-HANDOFF"
     ],
-    "procedure": "Match the exact original algorithm, source fixture, physical limits and every actual refusal, keeping the installed scientific and geometry premises open.",
-    "task": "GL-W42-PIL01-AUDIT"
+    "missing": [
+      "Independently approved periodic scalar transport model and installed trial or compatible exact scenario.",
+      "Scientific wave propagation, nonlinear or moving physical geometry and local reconstruction/error claims.",
+      "Upstream GL-W41-A01 and GL-W38-A01 candidate handoffs."
+    ],
+    "procedure": "Bind the exact solver, grid, clock and field originals of an approved actual pilot to the scoped selected transport proof.",
+    "status": "open",
+    "task": "GL-W42-PIL01-HANDOFF"
   },
   "exact_periodic_method_and_full_state_report": {
     "audit": {
@@ -58,6 +65,44 @@
     "task": "GL-W42-PIL01-CHANGE-03"
   },
   "format": "geolean-local-finite-volume-transport/1",
+  "local_audit": {
+    "checked": {
+      "GL-W42-PIL01-CHANGE-01": {
+        "diagnostic_sha256": "sha256:c0e400834815284b21213e731a30df3c66085a51cb97ae8f0a18d22642497034",
+        "named_declarations_passed": 3,
+        "source_revision": "cf0d6ac"
+      },
+      "GL-W42-PIL01-CHANGE-02": {
+        "diagnostic_sha256": "sha256:5c9e00e07ca2a6adc82fcf2e1a80046bbb0f681b5286fdd9833bb6c9e4b73af4",
+        "named_declarations_passed": 2,
+        "source_revision": "a87d97e"
+      },
+      "GL-W42-PIL01-CHANGE-03": {
+        "diagnostic_sha256": "sha256:51ded3d514d05bf388b8f74d19eed6fae53d9290d5de2e8086b6ea1b6d5ef26b",
+        "named_declarations_passed": 4,
+        "source_revision": "161b078"
+      },
+      "GL-W42-PIL01-FIXTURE-NEGATIVE": {
+        "diagnostic_sha256": "sha256:2d0a991efbf134abbd6a02ed066ac93e628ab68337ddd9d30b4a524d0621987a",
+        "named_declarations_passed": 13,
+        "source_revision": "7591ffa"
+      },
+      "GL-W42-PIL01-FIXTURE-POSITIVE": {
+        "diagnostic_sha256": "sha256:0b26962cf8fe9da3cc3f31f316257f68d0201762a4c7ce0f943f38134eef2c05",
+        "named_declarations_passed": 6,
+        "source_revision": "eae3b42"
+      }
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "remaining": [
+      "Independently approved periodic scalar transport model and installed trial or compatible exact scenario.",
+      "Scientific wave propagation, nonlinear or moving physical geometry and local reconstruction/error claims.",
+      "Upstream GL-W41-A01 and GL-W38-A01 candidate handoffs."
+    ],
+    "scope": "Three equal-width periodic cells, exact clock and stencil, checked Courant one half, local dry-cell inflow/outflow, nonnegative update, conserved mass and quadratic scalar entropy. Seven independent changed controls.",
+    "task": "GL-W42-PIL01-AUDIT"
+  },
   "negative_fixture": {
     "audit": {
       "GeoLean.FiniteVolumeTransportFixture.actual_dry_cell_balance_uses_incoming_flux": {

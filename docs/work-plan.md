@@ -1523,8 +1523,10 @@ formal consumers and preserve original theorem statements and provenance.
   Refuse bad Courant, zero width, foreign clock, wrong stencil,
   false flux/classification and a different field with the same mass
   and lower entropy.
-- `GL-W42-PIL01-AUDIT` uses both original replays. Check the exact
-  finite-volume source and scoped same-regime proof evidence.
+- `GL-W42-PIL01-AUDIT` uses both original replays. The local audit
+  records exact periodic scalar flux, admissibility, mass, entropy
+  and seven refused controls. Installed model, actual geometry and
+  W41-A01 and W38-A01 handoffs remain open.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
