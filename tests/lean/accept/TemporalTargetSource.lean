@@ -1,7 +1,8 @@
 import GeoLean.General.TemporalTargetSource
+import Mathlib.MeasureTheory.Measure.Dirac
 
 namespace GeoLean.TemporalTargetSourceFixture
-open GeoLean.General.TemporalTargetSource GeoLean.Wire
+open GeoLean.General.TemporalTargetSource GeoLean.Wire MeasureTheory
 
 private def pin := "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 
@@ -56,6 +57,34 @@ theorem changed_converted_kind_refused :
     (fromText (valueText "1950/1" "1900/1" "physical-time")).isNone = true := by
   decide +kernel
 
+private noncomputable def ageLaw : Measure ℝ :=
+  (1 / 2 : ENNReal) • (Measure.dirac 50 + Measure.dirac 100)
+
+private noncomputable def canonicalLaw : Measure ℝ :=
+  (1 / 2 : ENNReal) • (Measure.dirac 1850 + Measure.dirac 1900)
+
+theorem original_uncertainty_atoms_are_exact :
+    Measure.map bp.toCanonicalReal ageLaw = canonicalLaw := by
+  have measurable := bp.continuous_toCanonicalReal.measurable
+  have younger : bp.toCanonicalReal 50 = 1900 := by
+    norm_num [bp, Axis.toCanonicalReal, Axis.sign, Axis.scale]
+  have older : bp.toCanonicalReal 100 = 1850 := by
+    norm_num [bp, Axis.toCanonicalReal, Axis.sign, Axis.scale]
+  rw [ageLaw, canonicalLaw, Measure.map_smul, Measure.map_add _ _ measurable,
+    Measure.map_dirac measurable, Measure.map_dirac measurable, younger, older, add_comm]
+
+theorem original_packet_preserves_real_two_point_law :
+    Measure.map ce.toCanonicalReal (Measure.map (bp.convertReal ce) ageLaw) = canonicalLaw := by
+  have accepted : fromText original = some ⟨source, ce, destination⟩ := by decide +kernel
+  obtain ⟨originalAxis, axisExact, _, _, sameLaw⟩ :=
+    decodeBytes_temporal_law_exact (bytes := original.toUTF8.data.toList) (limits := limits)
+      (packet := ⟨source, ce, destination⟩) accepted ageLaw
+  change some bp = some originalAxis at axisExact
+  cases Option.some.inj axisExact
+  exact sameLaw.trans original_uncertainty_atoms_are_exact
+
+#print axioms original_uncertainty_atoms_are_exact
+#print axioms original_packet_preserves_real_two_point_law
 #print axioms accepted_original_temporal_support
 #print axioms changed_original_epoch_refused
 #print axioms changed_converted_endpoint_refused
