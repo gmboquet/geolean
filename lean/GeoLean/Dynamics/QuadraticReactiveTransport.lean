@@ -527,6 +527,96 @@ theorem CheckedCell.real_reference {transport submitted cell selected original}
   exact checked.history.steps.real_reference realMobile realProduct
     (by simp [Radius.Encloses, Radius.zero, State.real])
 
+open scoped BigOperators
+
+structure SplitSelection where
+  transport : FiniteVolumeTransport.Selection
+  maximumCells : Nat
+  cells : Fin transport.initial.length → CellSelection
+
+structure SplitOriginal (selected : SplitSelection) where
+  transport : FiniteVolumeTransport.Selection
+  transportReport : FiniteVolumeTransport.Report
+  cells : Fin selected.transport.initial.length → CellObservations
+  terminal : Fin selected.transport.initial.length → State ℚ
+
+inductive SplitFailure where
+  | cellLimit
+  | transportRejected
+  | transportReportMismatch
+  | cellRejected (index : Nat) (reason : Failure)
+  | terminalMismatch (index : Nat)
+  deriving DecidableEq, Repr
+
+structure CheckedCellReport (transport : FiniteVolumeTransport.Selection)
+    (cell : Fin transport.initial.length) (selected : CellSelection) (original : CellObservations)
+    (reported : State ℚ) where
+  reaction : CheckedCell transport cell selected original
+  reported_exact : reported = reaction.history.terminal.value
+
+private def collectCells :
+    (n : Nat) → {Result : Fin n → Type} →
+    ((cell : Fin n) → Except SplitFailure (Result cell)) →
+      Except SplitFailure ((cell : Fin n) → Result cell)
+  | 0, _, _ => .ok (fun cell => Fin.elim0 cell)
+  | n + 1, _, compute => do
+    let first ← compute 0
+    let rest ← collectCells n (fun cell => compute cell.succ)
+    return Fin.cases first rest
+
+structure CheckedSplit (selected : SplitSelection) (original : SplitOriginal selected) where
+  cell_budget : selected.transport.initial.length ≤ selected.maximumCells
+  transport : FiniteVolumeTransport.CheckedStep selected.transport original.transport
+  transport_fields : original.transportReport = transport.report
+  cells : ∀ cell, CheckedCellReport selected.transport cell (selected.cells cell)
+    (original.cells cell) (original.terminal cell)
+
+/-- Perform one registered Lie-split spatial and local reaction step. Every
+cell keeps its own original schedule, reset observations and terminal field. -/
+def CheckedSplit.check (selected : SplitSelection) (original : SplitOriginal selected) :
+    Except SplitFailure (CheckedSplit selected original) :=
+  if within : selected.transport.initial.length ≤ selected.maximumCells then
+    match FiniteVolumeTransport.CheckedStep.check selected.transport original.transport with
+    | none => .error .transportRejected
+    | some grid =>
+      if exactTransport : original.transportReport = grid.report then do
+        let cells ← collectCells selected.transport.initial.length fun cell => do
+          let reaction ← (CheckedCell.check selected.transport cell
+            (selected.cells cell) (original.cells cell)).mapError (.cellRejected cell.val)
+          if serves : original.terminal cell = reaction.history.terminal.value then
+            return ⟨reaction, serves⟩
+          else .error (.terminalMismatch cell.val)
+        return ⟨within, grid, exactTransport, cells⟩
+      else .error .transportReportMismatch
+  else .error .cellLimit
+
+theorem CheckedSplit.grid_mass_conserved {selected original} (certificate : CheckedSplit selected original) :
+    (∑ cell, (original.terminal cell).total) =
+      ∑ cell : Fin selected.transport.initial.length,
+        (selected.transport.parameters.width * selected.transport.value cell +
+          (selected.cells cell).storedProduct) := by
+  calc
+    _ = ∑ cell : Fin selected.transport.initial.length,
+        (selected.transport.parameters.width * selected.transport.next cell +
+          (selected.cells cell).storedProduct) := by
+      apply Finset.sum_congr rfl
+      intro cell _
+      rw [(certificate.cells cell).reported_exact]
+      exact (certificate.cells cell).reaction.mass_balance
+    _ = _ := by
+      simp only [Finset.sum_add_distrib, FiniteVolumeTransport.Selection.next]
+      rw [selected.transport.parameters.mass_conserved selected.transport.periodic selected.transport.value]
+
+theorem CheckedSplit.real_outputs {selected original} (certificate : CheckedSplit selected original)
+    (cell : Fin selected.transport.initial.length) :
+    let selectedCell := selected.cells cell
+    let initial := (selectedCell.initial selected.transport cell).value.real
+    ∃ reference, RealReactionPath initial selectedCell.schedule reference ∧ reference.total = initial.total ∧
+      (selectedCell.schedule.foldl Radius.advance Radius.zero).Encloses (original.terminal cell) reference := by
+  have checked := certificate.cells cell
+  rw [checked.reported_exact]
+  exact checked.reaction.real_reference certificate.transport
+
 #print axioms Reaction.balance_is_physical
 #print axioms Reaction.mass_error_le_balance_error
 #print axioms Reaction.residual_bounds_mobile
@@ -544,5 +634,7 @@ theorem CheckedCell.real_reference {transport submitted cell selected original}
 #print axioms CheckedChain.real_reference
 #print axioms CheckedCell.mass_balance
 #print axioms CheckedCell.real_reference
+#print axioms CheckedSplit.grid_mass_conserved
+#print axioms CheckedSplit.real_outputs
 
 end GeoLean.Dynamics.QuadraticReactiveTransport

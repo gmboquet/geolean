@@ -1669,9 +1669,13 @@ formal consumers and preserve original theorem statements and provenance.
   Bind each stiff subcycle to the exact post-transport amount, old
   product stock and independent prior volume. Its real split reference
   starts at that computed state and proves the propagated bound.
-- `GL-W43-SCI01-CHANGE-08` uses CHANGE-07. Verify all selected cells
-  and match the complete reported terminal field. Use spatial and local
-  reaction conservation to prove the full grid mass.
+- `GL-W43-SCI01-CHANGE-08` uses CHANGE-07. Verify original transport,
+  all selected cells and exact terminal field. The full grid conserves
+  mass, and each actual output has a real reference enclosure for the
+  stated split-discretization scope.
+- `GL-W43-SCI01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-08. Replay
+  two periodic cells, one originally dry, with two stiff substeps
+  and one volume reset. Check total mass and exact real concentrations.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

@@ -50,6 +50,7 @@ import GeoLean.Dynamics.ValidatedEvolution
 import GeoLean.Dynamics.VectorQuadraticTrajectory
 import GeoLean.Dynamics.CoupledExchangeHistory
 import GeoLean.Dynamics.RegisteredReplay
+import GeoLean.Dynamics.QuadraticReactiveTransport
 import GeoLean.Dynamics.RegisteredFEMReplay
 import GeoLean.Dynamics.E2EForwardPublication
 import GeoLean.Statistics.ProcedureCoverage
