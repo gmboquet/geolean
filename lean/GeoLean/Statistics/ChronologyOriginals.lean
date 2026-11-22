@@ -118,6 +118,28 @@ private def connected (domain : ℚ × ℚ) (a b : Segment) : Bool :=
      (b.contact = "hiatus" ∧ atParameter a.endAge domain.1 < atParameter b.startAge domain.1 ∧
       atParameter a.endAge domain.2 < atParameter b.startAge domain.2)))
 
+theorem connected_on_support {domain : ℚ × ℚ} {first second : Segment}
+    (accepted : connected domain first second = true) {parameter : ℝ}
+    (support : (domain.1 : ℝ) ≤ parameter ∧ parameter ≤ (domain.2 : ℝ)) :
+    first.depth.2 = second.depth.1 ∧
+      ((second.contact = "continuous" ∧
+        atParameterReal first.endAge parameter = atParameterReal second.startAge parameter) ∨
+       (second.contact = "hiatus" ∧
+        atParameterReal first.endAge parameter < atParameterReal second.startAge parameter)) := by
+  have contact : first.depth.2 = second.depth.1 ∧
+      ((second.contact = "continuous" ∧ first.endAge = second.startAge) ∨
+       (second.contact = "hiatus" ∧
+         atParameter first.endAge domain.1 < atParameter second.startAge domain.1 ∧
+         atParameter first.endAge domain.2 < atParameter second.startAge domain.2)) := by
+    simpa [connected] using accepted
+  obtain ⟨depth, continuous | hiatus⟩ := contact
+  · exact ⟨depth, Or.inl ⟨continuous.1, congrArg (fun age => atParameterReal age parameter) continuous.2⟩⟩
+  · refine ⟨depth, Or.inr ⟨hiatus.1, ?_⟩⟩
+    unfold atParameterReal
+    apply ChronologyAffineCells.affine_strict_order_on_interval ?_ ?_ support
+    · exact_mod_cast hiatus.2.1
+    · exact_mod_cast hiatus.2.2
+
 private def profile? (axis domain : ℚ × ℚ) (v : Value) : Option (List Segment) := do
   let profile ← (← entries? v 1 64).mapM (segment? axis domain)
   let head :: rest := profile | none
@@ -334,4 +356,5 @@ theorem reconstruct_sound {request files selected released result}
 
 #print axioms reconstruct_sound
 #print axioms segment_order_on_support
+#print axioms connected_on_support
 end GeoLean.Statistics.ChronologyOriginals

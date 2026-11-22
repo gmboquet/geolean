@@ -359,11 +359,35 @@
   "continuation": {
     "depends_on": [
       "GL-W38-SCI01-CHANGE-14",
+      "GL-W38-SCI01-CHANGE-16"
+    ],
+    "exit_evidence": "The audited source-level profile proof applies the segment and contact laws to the complete ordered original profile.",
+    "procedure": "Expose the exact original profile admission. Prove every admitted segment is ordered and every adjacent original pair carries the checked contact law on the same exact real support.",
+    "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "task": "GL-W38-SCI01-CHANGE-17"
+  },
+  "exact_continuous_and_hiatus_contacts": {
+    "audit": {
+      "GeoLean.Statistics.ChronologyOriginals.connected_on_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "7a396cb34182873026318d90905a6822fc8544f9",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ChronologyContactPinned.olean PROJECT/lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "compiled_object_sha256": "sha256:033f1215774d5c6923a98fd26169f8f2f7f5bb952b29fa4353a1b33cbffd4024",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-14",
       "GL-W38-SCI01-CHANGE-15"
     ],
-    "exit_evidence": "The named contact proof distinguishes continuous and hiatus alternatives within the exact original registered support.",
-    "procedure": "Invert the accepted original adjacent segment contact. Prove that continuous contacts preserve equal depths and ages, while the exact original strict hiatus checks give a strict age gap for every real parameter.",
     "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "source_sha256": "sha256:abb4653366be73ca2119066811ce45737315c40537c53ad8a88c7f4c04477b6a",
+    "statement": "The exact accepted adjacent segments share their original depth. Continuous contacts have equal ages everywhere on the exact parameter support and hiatus contacts have strict age gaps everywhere.",
     "task": "GL-W38-SCI01-CHANGE-16"
   },
   "exact_temporal_measure_pushforward": {
