@@ -33,13 +33,18 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-FIXTURE-POSITIVE",
-      "GL-W43-LANG01-FIXTURE-NEGATIVE"
+      "GL-W43-LANG01-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W42-A03-HANDOFF"
     ],
-    "exit_evidence": "Commit-pinned scoped derivative audit and clear remaining language and formal handoff scope.",
-    "procedure": "Pin both original byte documents, the typed scope, real derivative proof, independent reference and exact refusal results. Record the scoped nature of this SCL-115 increment and all remaining W43 language obligations.",
-    "source": "lean/GeoLean/Dynamics/DerivativeMeaning.lean",
-    "task": "GL-W43-LANG01-AUDIT"
+    "missing": [
+      "Independent enrolled scientific originals, physical normalization authority, installed proof and external reference controls.",
+      "Hybrid event/reset, implicit, stochastic, vector and general coupled PDE/ODE derivative and primary-language semantics.",
+      "Separate SCL-116, SCL-117 and DF04 scopes, GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+    ],
+    "procedure": "Publish independently approved and installed actual proof and original reference results, with the remaining SCL-116, SCL-117 and language requirements.",
+    "status": "open",
+    "task": "GL-W43-LANG01-HANDOFF"
   },
   "exact_request_and_derivative_originals": {
     "audit": {
@@ -65,6 +70,73 @@
     "task": "GL-W43-LANG01-CHANGE-04"
   },
   "format": "geolean-local-derivative-meaning/1",
+  "local_audit": {
+    "checked": {
+      "GL-W43-LANG01-CHANGE-01": {
+        "diagnostic_sha256": "sha256:3c72fab15b112c85dd23230050358b506840831ea3175cdfd782120f4b938171",
+        "named_declarations_passed": 2,
+        "source_revision": "f023ab169c5a15a0ca1ae5fb51a515957e84cab1"
+      },
+      "GL-W43-LANG01-CHANGE-02": {
+        "diagnostic_sha256": "sha256:4d7e8099acd269959e35e6203ab71f0f1b36c4ca7f547703abc9ff9e46e45e81",
+        "named_declarations_passed": 2,
+        "source_revision": "10dda7c0fbd20fa16faa1af67d7944b7394d0a4a"
+      },
+      "GL-W43-LANG01-CHANGE-03": {
+        "diagnostic_sha256": "sha256:ec4654f1e072af5e04caf6a0ad69a3be4d36a70938fdebc351425bc5644b23a4",
+        "named_declarations_passed": 2,
+        "source_revision": "930cf0975e9c96fb8cdb35b24e2064d34305f71f"
+      },
+      "GL-W43-LANG01-CHANGE-04": {
+        "diagnostic_sha256": "sha256:facbf52dae7edbcf72a5cea3f9217234bd28a92a2412402a758e1a8fb25e1999",
+        "named_declarations_passed": 1,
+        "source_revision": "ca592c90e14a3480f596acfb121e891ff79eb2a0"
+      },
+      "GL-W43-LANG01-CHANGE-05": {
+        "diagnostic_sha256": "sha256:f5654efa93fe081e356f5b76dc4b5d281e76cd1122c27b498a232aecf1b07ab3",
+        "named_declarations_passed": 2,
+        "source_revision": "eec5853bcabbd86ea45c3cbf85e9e049b105a87c"
+      },
+      "GL-W43-LANG01-FIXTURE-NEGATIVE": {
+        "diagnostic_sha256": "sha256:c403132df6e1c18dd03a25996813d9f190c3d57353b7f04fca02058b090cbd5f",
+        "named_declarations_passed": 3,
+        "source_revision": "23a18a06d05c56d1ad42be8ea29112035f069d8f"
+      },
+      "GL-W43-LANG01-FIXTURE-POSITIVE": {
+        "diagnostic_sha256": "sha256:3115d9eac2cb1739478bf8ff3bc8efc7f9b70d38ca89219fafd284eb6ebbcaa6",
+        "named_declarations_passed": 3,
+        "source_revision": "f3c5f1645497c39366f075fa28161c9b16f05ac7"
+      }
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "depends_on": [
+      "GL-W43-LANG01-FIXTURE-POSITIVE",
+      "GL-W43-LANG01-FIXTURE-NEGATIVE"
+    ],
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "executable_guards": {
+      "accepted": 1,
+      "expected_refusals": 14
+    },
+    "originals": {
+      "tests/fixtures/derivative_meaning/packet.json": {
+        "bytes": 1125,
+        "sha256": "sha256:ab3e7e4d719af0ef2dfab7f4fe7f80c79f0a577ebef7e2a19d901281118a29b9"
+      },
+      "tests/fixtures/derivative_meaning/request.json": {
+        "bytes": 1029,
+        "sha256": "sha256:5857978d7e5f2f1562305c7f307d53bfeba2b7bec43f0ae0b9a375b29bba1732"
+      }
+    },
+    "remaining": [
+      "Independent enrolled scientific originals, physical normalization authority, installed proof and external reference controls.",
+      "Hybrid event/reset, implicit, stochastic, vector and general coupled PDE/ODE derivative and primary-language semantics.",
+      "Separate SCL-116, SCL-117 and DF04 scopes, GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+    ],
+    "scope": "SCL-115 bounded nontemporal ordinary scalar quadratic derivative from exact two original documents. Both actual analytic derivatives and quantitative uniform forward and derivative errors are separately checked. All irrelevant effect fields are explicitly inapplicable, with no extra dynamic authority.",
+    "status": "locally_replayed",
+    "task": "GL-W43-LANG01-AUDIT"
+  },
   "negative_lost_derivative_authority_controls": {
     "audit": {
       "GeoLean.DerivativeMeaningFixture.analytic_primal_and_model_derivatives_match_originals": {

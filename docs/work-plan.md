@@ -1818,8 +1818,10 @@ formal consumers and preserve original theorem statements and provenance.
   borrowed forward tolerance, false derivative form and lost error,
   changed source or interval, unsupported notion or approximation,
   wrong dimensions and fabricated or missing applicability.
-- `GL-W43-LANG01-AUDIT` uses both original replays. Pin the exact
-  mathematical support, independent references and fourteen controls.
+- `GL-W43-LANG01-AUDIT` uses both original replays in the SCL-115
+  profile. Pin both original byte documents, the actual derivative
+  witnesses and fourteen controls. Separate SCL-116, SCL-117 and DF04
+  profiles and installed candidate handoffs remain open.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
