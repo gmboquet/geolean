@@ -340,12 +340,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W44-A04-BOUND-CHANGE-03"
+      "GL-W44-A04-BOUND-CHANGE-04"
     ],
-    "exit_evidence": "Original coverage reports prove the expected rational five-channel failure and success probabilities and preserve original candidate and scope.",
-    "procedure": "Bind the existing continuous two-branch risk reference to actual original request/report bytes, including all direct event/warrant rows, registered filtration, lawful stop and selector. Check the full report and a realized selector refusal on the original law.",
+    "exit_evidence": "Each adverse variant fails with the predicted typed refusal, and the original model and risk proofs still pass.",
+    "procedure": "Add exact typed negative controls for candidate/law substitution, missing or altered channel evidence, duplicate, missing or reordered calibration branches, altered stop authorities, arbitrary risk arithmetic and unsupported realized conclusions.",
     "source": "tests/lean/accept/JointRisk.lean",
-    "task": "GL-W44-A04-BOUND-CHANGE-04"
+    "task": "GL-W44-A04-BOUND-CHANGE-05"
   },
   "continuous_control": {
     "fixed_branch_failure": "1/8",
@@ -361,6 +361,93 @@
     },
     "selected_calibration_failure": "7/32",
     "stopped_failure": "1/4"
+  },
+  "five_channel_original_reference": {
+    "audit": {
+      "GeoLean.JointRiskFixture.five_channel_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.JointRiskFixture.fixed_time_risk": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.JointRiskFixture.original_five_channel_probability_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.JointRiskFixture.original_selector_refusal_is_retained": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.JointRiskFixture.original_selects_registered_left_branch": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.JointRiskFixture.selected_calibration_mass": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.JointRiskFixture.single_branch_risk_invalid": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.JointRiskFixture.stopped_risk": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "9529a95db0b397e06c60a68cc55da322b39e38f2",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44JointRiskFixture.olean tests/lean/accept/JointRisk.lean",
+    "depends_on": [
+      "GL-W44-A04-BOUND-CHANGE-03"
+    ],
+    "diagnostic_sha256": "sha256:8d3954d5463b1d6eb8839c131e4642768898f638287c31149cd640b9de3913ef",
+    "object_sha256": "sha256:54d7cdf2336bf13954709bfb811c3fd732f9d874983d07a85340af8bfbfb2f95",
+    "scope": "The original five-channel candidate and report replay with both registered calibration branches, a legal stop and the continuous dependent law. They prove conditional failure at most 21/32 and success at least 11/32. The selected left branch at one-half and the retained refusal at zero satisfy the original declared selector.",
+    "source": "tests/lean/accept/JointRisk.lean",
+    "source_sha256": "sha256:ffc6e34a00ac8b0537ad0053549112a606d3ca7ccbb9b081a36cec97c7303f1e",
+    "task": "GL-W44-A04-BOUND-CHANGE-04"
   },
   "fixture_object_sha256": {
     "JointRiskFixture": "sha256:264ea6fc2b1cd7e7da9f563215d86120b722fc6b4360d31379a4731e67626cc6",
