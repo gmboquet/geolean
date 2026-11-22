@@ -225,13 +225,16 @@
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.Scientific.FEMContext.Field.energy",
-        "GeoLean.Scientific.FEMContext.Field.l2"
+        "GeoLean.Scientific.FEMContext.Field.l2",
+        "GeoLean.General.FunctionNorm.finiteSquaredValue"
       ],
       "existing_adapters": [
         "GeoLean.General.FunctionNorm.energy_weight_positive",
-        "GeoLean.General.L2SquaredTransport.physicalWeight_positive"
+        "GeoLean.General.L2SquaredTransport.physicalWeight_positive",
+        "GeoLean.General.FunctionNorm.checked_euclidean_squared",
+        "GeoLean.General.FunctionNorm.checked_weighted_euclidean_squared"
       ],
-      "open": "Bind the original weight and norm declaration to the actual carrier and norm operator."
+      "open": "Bind the original measured L2 and H1 energy norms to the actual domain and physical measure. The Euclidean branches already evaluate the exact squared magnitude in the finite carrier."
     },
     {
       "constructor": "randomVariable",

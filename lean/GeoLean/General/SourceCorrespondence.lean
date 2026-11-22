@@ -57,6 +57,32 @@ theorem ScientificSpace.checked_vector_type {source extent unit frame domain bou
     congrArg (fun coordinateFrame : CoordinateFrame => coordinateFrame.source.digest) frameExact,
     congrArg Domain.identifier domainExact, congrArg (fun size : Nat => Fin size → ℚ) extentExact⟩
 
+/-- Squared magnitude on the exact finite carrier of a function norm. -/
+def FunctionNorm.finiteSquaredValue {space : FunctionSpace} (norm : FunctionNorm space)
+    (value : space.value.Carrier) : Option ℚ :=
+  match norm.kind, norm.weight with
+  | .euclidean, none => some (∑ index, value index ^ 2)
+  | .weightedEuclidean, some weight => some (weight * ∑ index, value index ^ 2)
+  | _, _ => none
+
+theorem FunctionNorm.checked_euclidean_squared {source : SourceIndex} {space : FunctionSpace}
+    {norm : FunctionNorm space} (accepted : check source space .euclidean none = some norm)
+    (value : space.value.Carrier) :
+    norm.source = source ∧ norm.finiteSquaredValue value = some (∑ index, value index ^ 2) := by
+  obtain ⟨exactSource, exactKind, exactWeight⟩ := check_source accepted
+  exact ⟨exactSource, by simp [finiteSquaredValue, exactKind, exactWeight]⟩
+
+theorem FunctionNorm.checked_weighted_euclidean_squared {source : SourceIndex}
+    {space : FunctionSpace} {weight : ℚ} {norm : FunctionNorm space}
+    (accepted : check source space .weightedEuclidean (some weight) = some norm)
+    (value : space.value.Carrier) :
+    norm.source = source ∧ 0 < weight ∧
+      norm.finiteSquaredValue value = some (weight * ∑ index, value index ^ 2) := by
+  obtain ⟨exactSource, exactKind, exactWeight⟩ := check_source accepted
+  have positive := norm.weight_valid
+  rw [exactKind, exactWeight] at positive
+  exact ⟨exactSource, positive, by simp [finiteSquaredValue, exactKind, exactWeight]⟩
+
 /-- Reports retain procedure semantics. There is no field or constructor that
 turns realized coverage into deterministic fixed-target membership. -/
 structure CoverageReport (Procedure : Type) where
@@ -114,6 +140,8 @@ theorem ingress_limits_exact (first second : IngressRoute)
 
 #print axioms checked_tensor_contraction_values
 #print axioms ScientificSpace.checked_vector_type
+#print axioms FunctionNorm.checked_euclidean_squared
+#print axioms FunctionNorm.checked_weighted_euclidean_squared
 #print axioms requested_claim_is_denoted
 #print axioms report_denotation
 #print axioms migration_preserves_authority

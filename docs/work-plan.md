@@ -578,10 +578,13 @@ formal consumers and preserve original theorem statements and provenance.
   `GL-W38-A01-CHANGE-49`. It binds an accepted scientific space to the
   actual vector carrier, preserving source, shape, unit, frame, and domain.
 - `GL-W38-A04-CHANGE-13` depends on CHANGE-12 and
-  `GL-W38-A01-CHANGE-46`. In `General/SourceCorrespondence.lean`, use
-  the accepted Euclidean or weighted Euclidean norm in the original
-  finite vector carrier. Prove pointwise equality with the explicit
-  sum of squares, including the exact accepted weight.
+  `GL-W38-A01-CHANGE-46`. The accepted Euclidean and weighted
+  Euclidean norms evaluate the exact squared magnitude of their typed
+  vector. The weighted branch keeps the original positive weight.
+- `GL-W38-A04-CHANGE-14` depends on CHANGE-13. Extend
+  `tests/lean/accept/FunctionNormSource.lean` with a typed vector.
+  Verify exact plain and weighted squared values, refusal of a changed
+  nonpositive weight, and refusal to use the finite adapter for H1 energy.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)

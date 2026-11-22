@@ -15,8 +15,11 @@ import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
 #check GeoLean.General.CoordinateFrame
 #check GeoLean.General.Domain
 #check GeoLean.General.FunctionNorm
+#check GeoLean.General.FunctionNorm.checked_euclidean_squared
+#check GeoLean.General.FunctionNorm.checked_weighted_euclidean_squared
 #check GeoLean.General.FunctionNorm.energy_requires_h1
 #check GeoLean.General.FunctionNorm.energy_weight_positive
+#check GeoLean.General.FunctionNorm.finiteSquaredValue
 #check GeoLean.General.FunctionSpace
 #check GeoLean.General.L2SquaredTransport.physicalWeight_positive
 #check GeoLean.General.PhysicalChart

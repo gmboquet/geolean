@@ -1049,8 +1049,8 @@
     "lean/GeoLean/General/SourceCorrespondence.lean": {
       "source": "scicert/proofs/SciCert/General/SourceCorrespondence.lean",
       "upstream_sha256": "eb2c21360098a841db1f95d67189a17f0934624b7ef720be9fedd335b797b109",
-      "standalone_sha256": "d8cb5238efc4f92ad5522d64ee304d6159d357ea14ab315cce28728d99589590",
-      "adaptation": "Connect checked tensor declaration typing to actual values and the exact original coordinate sum. Connect accepted finite scientific spaces to their exact typed vector carriers."
+      "standalone_sha256": "5bc233fbea27a225f62259a2b130fb024cd1aed8efd33655c7f6efb766311560",
+      "adaptation": "Connect checked tensor declaration typing to actual values and the exact original coordinate sum. Connect accepted finite scientific spaces to their exact typed vector carriers. Connect finite Euclidean function norms to exact squared magnitudes and accepted weights."
     },
     "lean/GeoLean/General/TemporalTargetSource.lean": {
       "source": "scicert/proofs/SciCert/General/TemporalTargetSource.lean",

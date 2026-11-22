@@ -178,13 +178,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-12",
-      "GL-W38-A01-CHANGE-46"
+      "GL-W38-A04-CHANGE-13"
     ],
-    "exit_evidence": "The Euclidean and weighted Euclidean branches evaluate the exact squared magnitudes with accepted weights and retain the original source and space.",
-    "procedure": "Connect an accepted Euclidean or weighted Euclidean function norm to an explicit sum-of-squares operation in its selected finite vector carrier. Keep H1 energy and measure-backed norms outside this adapter.",
-    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
-    "task": "GL-W38-A04-CHANGE-13"
+    "exit_evidence": "The fixture evaluates two distinct values in the original carrier and refuses both a hostile weight and the non-Euclidean use.",
+    "procedure": "Extend the function norm fixture with a typed three-coordinate vector. Check the exact plain and weighted squared values and refusal of a changed nonpositive weight. Verify that the admitted H1 energy branch cannot use the finite Euclidean adapter.",
+    "source": "tests/lean/accept/FunctionNormSource.lean",
+    "task": "GL-W38-A04-CHANGE-14"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",
@@ -197,6 +196,48 @@
     "path": "release/formal-handoffs/GL-W38-A04/declaration-root-matrix.json",
     "sha256": "sha256:d732a8552457a15aad41bdb3832aedcc9d6612722f74e9cdba7d3b333068e4b0",
     "task": "GL-W38-A04-CHANGE-02"
+  },
+  "finite_squared_norm_root": {
+    "audit": {
+      "GeoLean.General.FunctionNorm.checked_euclidean_squared": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.FunctionNorm.checked_weighted_euclidean_squared": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "8808b700f5abc5d46d9ad553642543136c350c27",
+    "build_command": "lake build +GeoLean.General.SourceCorrespondence",
+    "compiled_object_sha256": "sha256:c42241ac84cdf8273645b77b4b835242ec0d742bba0049411f6ff7e7e2d6e822",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-12",
+      "GL-W38-A01-CHANGE-46"
+    ],
+    "matrix_resolution": {
+      "command": "lake env lean -j 1 --tstack=65536 -o W38DeclarationMatrixNorm.olean tests/lean/accept/DeclarationRootMatrix.lean",
+      "constructors": 21,
+      "declarations_adapters_and_roots_resolved": 119,
+      "diagnostic_sha256": "sha256:32f6ed60336e1dc4576089fdbaccbfa5e10812ae971d696d1ba55adcbffa88dc",
+      "fixture_sha256": "sha256:50d8d78b5a59d034fa9fd170b1d68c172d1964b7d56a1db25676795b357aa860",
+      "matrix_sha256": "sha256:3e7eed292cc1a24a1cf728bca5a50891c45b3abad7a4a2200c27bb1958d2bb9b",
+      "object_sha256": "sha256:47bb0013b041e90a9dd3a4e54112700f3046a22bddec9753f72d26fe4ee45711"
+    },
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "source_sha256": "sha256:5bc233fbea27a225f62259a2b130fb024cd1aed8efd33655c7f6efb766311560",
+    "statement": "The accepted finite Euclidean and weighted Euclidean functions evaluate the exact squared magnitude of their actual typed vector. The latter retains the original positive weight and both preserve their source.",
+    "task": "GL-W38-A04-CHANGE-13"
   },
   "format": "geolean-local-declaration-root/1",
   "legacy_dimension_adapter": {
