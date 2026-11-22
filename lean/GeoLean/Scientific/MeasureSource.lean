@@ -1,6 +1,7 @@
 import GeoLean.Scientific.Measures
 import GeoLean.Scientific.MeasureCalculation
 import GeoLean.Wire.Fields
+import GeoLean.Wire.GrammarCompleteness
 import GeoLean.Scientific.DimensionSource
 
 namespace GeoLean.Scientific.MeasureSource
@@ -233,6 +234,19 @@ theorem affineUnit_exact {bits input result} :
   | _ => simp [unit?, object?, ExactUnit]
 
 
+/-- Original bytes, resource limits and exact field meanings select the same unit. -/
+theorem affineUnitBytes_exact {bits bytes limits result} :
+    Fields.decodeBytes (unit? bits) bytes limits = some result ↔
+      ∃ input, Grammar.ByteDocument bytes input ∧ Grammar.Admissible limits bytes input ∧
+        ExactUnit bits input result := by
+  constructor
+  · intro accepted
+    obtain ⟨input, document, admissible, decoded⟩ := Fields.decodeBytes_sound accepted
+    exact ⟨input, document, admissible, affineUnit_exact.mp decoded⟩
+  · rintro ⟨input, document, admissible, original⟩
+    have parsed := Grammar.decoder_complete _ _ _ document admissible
+    simpa [Fields.decodeBytes, parsed] using affineUnit_exact.mpr original
+
 theorem decodedUnit_valid {bits input unit} (decoded : unit? bits input = some unit) : unit.Valid := by
   obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, valid⟩ := affineUnit_exact.mp decoded
   exact valid
@@ -280,6 +294,7 @@ def calculation? (bits : Nat) (value : GeoLean.Wire.Value) : Option MeasureCalcu
 #print axioms pointType_exact
 #print axioms measureType_exact
 #print axioms affineUnit_exact
+#print axioms affineUnitBytes_exact
 #print axioms decodedUnit_reference_roundtrip
 #print axioms decodedDifference_reference_scale
 
