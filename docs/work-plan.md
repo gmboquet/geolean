@@ -1528,6 +1528,15 @@ formal consumers and preserve original theorem statements and provenance.
   and seven refused controls. Installed model, actual geometry and
   W41-A01 and W38-A01 handoffs remain open.
 
+- `GL-W43-A01-SCOPE` selects the bounded two-step coupled
+  Lotka–Volterra explicit midpoint trajectory. Use the exact finite
+  solver stages and compare their continuous interpolant against a
+  solution of the declared ODE that stays in the selected box.
+  [Nonlinear trajectory scope](../release/formal-handoffs/GL-W43-A01/local-vector-quadratic-trajectory.json)
+- `GL-W43-A01-CHANGE-01` uses SCOPE. Construct the actual linear
+  half-stage and prove the continuous error estimate from the exact
+  quadratic residual and the checked Lipschitz constant.
+
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

@@ -1,0 +1,25 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W43-A01-SCOPE"
+    ],
+    "exit_evidence": "Owned kernel theorem comparing the interpolated stage with any exact in-box solution, and the next ordered-stage proof step.",
+    "procedure": "Derive the continuous comparison for a linear half-stage from the actual component residual and the model\u2019s box Lipschitz theorem. Prove the exact clock and endpoint normalizations.",
+    "source": "lean/GeoLean/Dynamics/VectorQuadraticTrajectory.lean",
+    "task": "GL-W43-A01-CHANGE-01"
+  },
+  "format": "geolean-local-vector-quadratic-trajectory/1",
+  "scope": {
+    "depends_on": [],
+    "remaining": [
+      "Independent scientific model and archived solver bytes selected by the receiving verifier.",
+      "Existence and box invariance for a separately approved physical solution.",
+      "Candidate-bound installed GeoLean proof inputs and W41-A01 and W42-A03 formal handoffs."
+    ],
+    "request_contract": "geolean-vector-quadratic-trajectory-request/1",
+    "solver_contract": "scicert-dynamics-certificate/0.6",
+    "source": "lean/GeoLean/Dynamics/VectorQuadraticTrajectory.lean",
+    "statement": "Independently select the complete coupled Lotka\u2013Volterra model, initial box and state, exact two 1/10 explicit midpoint steps, final endpoint and maximum error. A checked result bounds actual sup-norm error against a continuous solution of the declared ODE on the selected interval that stays in the box. It uses the actual RK2 midpoints and endpoints, their piecewise linear residuals and the rational accumulated error.",
+    "task": "GL-W43-A01-SCOPE"
+  }
+}
