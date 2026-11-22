@@ -1,14 +1,68 @@
 {
   "continuation": {
-    "depends_on": ["GL-W44-A01-RARE-SCOPE"],
-    "exit_evidence": "Audited event-local support and exact expectation theorem on arbitrary measurable probability spaces.",
-    "procedure": "Require the target restricted to the declared measurable event to equal the proposal with the independently witnessed density. Require the density to be finite almost everywhere and translate its lower integral to the real expectation.",
+    "depends_on": [
+      "GL-W44-A01-RARE-CHANGE-01"
+    ],
+    "exit_evidence": "Audited coordinate transport and independence theorems for the admitted likelihood weight.",
+    "procedure": "Use the existing product proposal law and exact coordinate projection. Prove each draw has the required square integrability, variance and expectation, and joint independence of the weighted draws under the selected product law.",
     "source": "lean/GeoLean/Statistics/ImportanceMoment.lean",
+    "task": "GL-W44-A01-RARE-CHANGE-02"
+  },
+  "event_local_support_and_likelihood_expectation": {
+    "audit": {
+      "GeoLean.Statistics.ImportanceMoment.EventDensity.event_local_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ImportanceMoment.EventDensity.expected_weight": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ImportanceMoment.EventDensity.no_missing_target_mass": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ImportanceMoment.EventDensity.weight_measurable": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "ea8878adc45747542318ada405aa1c7862eb41d5",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44EventDensity.olean PROJECT/lean/GeoLean/Statistics/ImportanceMoment.lean",
+    "compiled_object_sha256": "sha256:191c91d2fea0b9addd958eafd3d1e7a4eeb722586855a72ac518fd16605ac5ce",
+    "depends_on": [
+      "GL-W44-A01-RARE-SCOPE"
+    ],
+    "source": "lean/GeoLean/Statistics/ImportanceMoment.lean",
+    "source_sha256": "sha256:404f6c14eb1c2bf9b588ce69f312ce84687978337f4e2242626d61da0047e0b9",
+    "statement": "The original measurable event restriction is exactly the proposal weighted by an almost-everywhere finite density. Proposal-null sets carry no target mass inside the event, while the real single-draw weight expectation equals the exact target event probability without a global target/proposal support assumption.",
     "task": "GL-W44-A01-RARE-CHANGE-01"
   },
   "format": "geolean-local-unbounded-importance/1",
   "scope": {
-    "depends_on": ["GL-W44-A01-DEPENDENCE-AUDIT"],
+    "depends_on": [
+      "GL-W44-A01-DEPENDENCE-AUDIT"
+    ],
     "implementation_sequence": [
       "Prove event-local density correspondence, absolute continuity and exact first moment.",
       "Transport square integrability and variance across finite proposal coordinate maps.",
