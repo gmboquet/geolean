@@ -84,6 +84,28 @@ theorem affineUnit_exact {bits input result} :
   | _ => simp [unit?, object?, ExactUnit]
 
 
+theorem decodedUnit_valid {bits input unit} (decoded : unit? bits input = some unit) : unit.Valid := by
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, valid⟩ := affineUnit_exact.mp decoded
+  exact valid
+
+/-- The reference conversion is invertible for a decoded valid unit. -/
+theorem decodedUnit_reference_roundtrip {bits input unit} (decoded : unit? bits input = some unit) :
+    (∀ reading : Measures.Reading unit ℝ,
+      Measures.fromReference unit (Measures.toReference unit reading) = reading) ∧
+    (∀ value : Measures.Value unit.type ℝ,
+      Measures.toReference unit (Measures.fromReference unit value) = value) :=
+  ⟨Measures.from_to_reference unit (decodedUnit_valid decoded),
+    Measures.to_from_reference unit (decodedUnit_valid decoded)⟩
+
+/-- A decoded difference uses scale alone in its reference reading. -/
+theorem decodedDifference_reference_scale {bits input unit dimension}
+    (decoded : unit? bits input = some unit) (difference : unit.type = .difference dimension)
+    (reading : Measures.Reading unit ℝ) :
+    (Measures.toReference unit reading).value = (unit.scale : ℝ) * reading.value := by
+  have offset : unit.offset = 0 := by
+    simpa [difference] using (decodedUnit_valid decoded).2.2
+  simp [Measures.toReference, offset]
+
 def datum? (bits : Nat) (value : GeoLean.Wire.Value) : Option MeasureCalculation.Datum := do
   let f ← object? ["unit","value"] value
   some ⟨← unit? bits (← field? f "unit"),← rational? bits (← field? f "value")⟩
@@ -105,5 +127,7 @@ def calculation? (bits : Nat) (value : GeoLean.Wire.Value) : Option MeasureCalcu
   let result ← datum? bits (← field? f "result")
   some ⟨op,left,right,result⟩
 #print axioms affineUnit_exact
+#print axioms decodedUnit_reference_roundtrip
+#print axioms decodedDifference_reference_scale
 
 end GeoLean.Scientific.MeasureSource
