@@ -1352,9 +1352,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W41-PIL01-CHANGE-01` uses SCOPE. The exact implicit update is
   unique, nonnegative and conservative, and its denominator is at
   least one for every admitted rate and positive duration.
-- `GL-W41-PIL01-CHANGE-02` uses CHANGE-01. Compute the actual residual
-  of the original positive conservative candidate and prove a bound
-  for each phase under the declared residual tolerance.
+- `GL-W41-PIL01-CHANGE-02` uses CHANGE-01. The candidate proves
+  nonnegative phases and conservation, and both phase errors are
+  bounded by the declared residual tolerance over the denominator.
+- `GL-W41-PIL01-CHANGE-03` uses CHANGE-02. Check the independently
+  selected clock, regime, exact step and ordered events. Refuse an
+  interior switch in the single fixed-rate update.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

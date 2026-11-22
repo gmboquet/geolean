@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W41-PIL01-CHANGE-01"
+      "GL-W41-PIL01-CHANGE-02"
     ],
-    "exit_evidence": "A decidable proof-producing candidate check and error bound at most the declared residual tolerance divided by the independently computed implicit denominator.",
-    "procedure": "Check the exact candidate and total-mass equality. Compute the original implicit residual, compare with the declared tolerance, and prove an error allowance for each phase.",
+    "exit_evidence": "A source-indexed checked step admitting only the original chronological switch selection and preserving the algebraic consequences.",
+    "procedure": "Bind the candidate to exact independently selected step, clock, regime and ordered switch events. Refuse a switch inside the single fixed-rate update and check adjacent endpoint regime identities.",
     "source": "lean/GeoLean/General/ImplicitPhaseTransfer.lean",
-    "task": "GL-W41-PIL01-CHANGE-02"
+    "task": "GL-W41-PIL01-CHANGE-03"
   },
   "exact_phase_update_conservation_positivity": {
     "audit": {
@@ -59,6 +59,38 @@
     "task": "GL-W41-PIL01-CHANGE-01"
   },
   "format": "geolean-local-implicit-phase-transfer/1",
+  "original_phase_candidate_residual_bounds": {
+    "audit": {
+      "GeoLean.General.ImplicitPhaseTransfer.CheckedCandidate.check_accepts": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ImplicitPhaseTransfer.CheckedCandidate.phase_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f6d0375c2b59179dae01db113250f33c4d5f741d",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W41ImplicitPhaseCandidate.olean PROJECT/lean/GeoLean/General/ImplicitPhaseTransfer.lean",
+    "compiled_object_sha256": "sha256:6de8b6d399f658bc6533f9b5713fc2b33278d7cad02eb3fb80e42fdd39c29d5c",
+    "depends_on": [
+      "GL-W41-PIL01-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/General/ImplicitPhaseTransfer.lean",
+    "source_sha256": "sha256:27df268da1a7b3b87a0e517abf4bb78f884344133a1fcfdf5fa9fb7a1207d5a0",
+    "statement": "The exact candidate check requires nonnegative phases, conserved total, original admissible step and computed residual within tolerance. The error in both discrete phase amounts is bounded by that tolerance divided by the original implicit denominator.",
+    "task": "GL-W41-PIL01-CHANGE-02"
+  },
   "scope": {
     "base_solver_revision": "c9523a4aae6d5bfb585fccf533e202505958cefc",
     "base_solver_sha256": "sha256:1fc89a4a1ead3cddddec2466c40fe50675aaaf208908c02aacac0ffc34376a04",
