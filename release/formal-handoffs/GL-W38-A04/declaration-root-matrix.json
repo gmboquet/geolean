@@ -273,12 +273,14 @@
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.ConstitutiveLaw.flux_unit_from_contraction",
-        "GeoLean.General.SteadyConservation"
+        "GeoLean.General.SteadyConservation",
+        "GeoLean.General.ConstitutiveLaw.fluxValue"
       ],
       "existing_adapters": [
-        "GeoLean.General.ConstitutiveLaw.flux_unit_from_contraction"
+        "GeoLean.General.ConstitutiveLaw.flux_unit_from_contraction",
+        "GeoLean.General.ConstitutiveLaw.checked_flux_values"
       ],
-      "open": "Connect the original material operator and driving field to the actual weak form."
+      "open": "Connect the original spatial material operator and driving field to the weak form. The admitted scalar law evaluates the actual signed flux in its declared type."
     },
     {
       "constructor": "process",

@@ -1,4 +1,94 @@
 {
+  "actual_constitutive_flux_fixture": {
+    "audit": {
+      "GeoLean.ConstitutiveLawSourceFixture.actual_darcy_flux": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.actual_fourier_flux": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_flux_regularity_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_material_dimension_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_material_frame_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_residual_unit_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_darcy_admitted": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_fourier_admitted": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_fourier_conservation_admitted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_fourier_flux_type": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "5d69210f7c6df908d11f188e4455c119073b463c",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38ConstitutiveFluxFixture.olean tests/lean/accept/ConstitutiveLawSource.lean",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-19"
+    ],
+    "diagnostic_sha256": "sha256:9f62cd5911e3147127a48e17d90cf18793afac928dd9c6a8d9eada8272a5e4a3",
+    "matrix_resolution": {
+      "command": "lake env lean -j 1 --tstack=65536 -o W38DeclarationMatrixFlux.olean tests/lean/accept/DeclarationRootMatrix.lean",
+      "constructors": 21,
+      "declarations_adapters_and_roots_resolved": 125,
+      "diagnostic_sha256": "sha256:a649008a1d6093af6288be7676ee822b81508cd9aa8f8fea375940d85999ceae",
+      "fixture_sha256": "sha256:69a1d98f3ee94247126d354329f9e68b949d092b55e7744cd2e46fd749d79acd",
+      "matrix_sha256": "sha256:aadbdb87961ea53255a290a0a116e28b272a7e4f34c1c99a43df70aa22e77fd1",
+      "object_sha256": "sha256:47bb0013b041e90a9dd3a4e54112700f3046a22bddec9753f72d26fe4ee45711"
+    },
+    "object_sha256": "sha256:8d5592682193b0a6e948d1b71752c6fa3a66abac50bcd80512a1cd0fdcf0ec86",
+    "scope": "Both actual original scalar flux carriers evaluate negative material action. Fourier inputs 3 and 4 give -12. Darcy inputs 7 and 2 give -14.",
+    "source": "tests/lean/accept/ConstitutiveLawSource.lean",
+    "source_sha256": "sha256:8e8725e09db87ffcf273a0347278b294f98eef7f22f936af8159a56cee56be4f",
+    "task": "GL-W38-A04-CHANGE-20"
+  },
   "affine_calculation_fixture": {
     "audit": {
       "GeoLean.AffineUnitSourceFixture.changed_calculation_origin_refused": {
@@ -178,12 +268,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-19"
+      "GL-W38-A04-CHANGE-20",
+      "GL-W38-A01-CHANGE-57"
     ],
-    "exit_evidence": "Both numerical flux signs and values match their original accepted typed inputs. The checked matrix resolves the new names.",
-    "procedure": "Evaluate the actual signed flux for both exact admitted laws in the existing fixture, with a nonzero original material and driving. Update the declaration matrix for the new exact operation and audited correspondence.",
-    "source": "tests/lean/accept/ConstitutiveLawSource.lean",
-    "task": "GL-W38-A04-CHANGE-20"
+    "exit_evidence": "The audited theorem evaluates the pointwise residual in its exact declared quantity carrier and preserves original frame, domain and unit.",
+    "procedure": "Evaluate the actual residual in its declared carrier from an admitted divergence value and the original scalar source. Match both exact extents and compute divergence minus source. Keep the spatial weak-divergence construction an explicit separate premise.",
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "task": "GL-W38-A04-CHANGE-21"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",

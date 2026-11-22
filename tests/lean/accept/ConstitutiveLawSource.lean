@@ -1,4 +1,4 @@
-import GeoLean.General.ScientificTypes
+import GeoLean.General.SourceCorrespondence
 
 namespace GeoLean.ConstitutiveLawSourceFixture
 open GeoLean.General
@@ -76,6 +76,18 @@ theorem changed_residual_unit_refused :
       {heatResidual with unit := GeoLean.length}).isNone = true := by
   decide +kernel
 
+private def darcyLaw : ConstitutiveLaw :=
+  (ConstitutiveLaw.check source .darcyFlow head headGradient conductivity discharge).get
+    exact_darcy_admitted
+
+theorem actual_fourier_flux : fourierLaw.fluxValue (fun _ _ => 3) (fun _ => 4) ⟨0, by decide +kernel⟩ = -12 := by
+  decide +kernel
+
+theorem actual_darcy_flux : darcyLaw.fluxValue (fun _ _ => 7) (fun _ => 2) ⟨0, by decide +kernel⟩ = -14 := by
+  decide +kernel
+
+#print axioms actual_fourier_flux
+#print axioms actual_darcy_flux
 #print axioms exact_fourier_conservation_admitted
 #print axioms changed_flux_regularity_refused
 #print axioms changed_residual_unit_refused
