@@ -243,13 +243,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-44",
-      "GL-W38-A01-CHANGE-58"
+      "GL-W38-A01-CHANGE-59"
     ],
-    "exit_evidence": "The total checker and audit reject missing process membership and incompatible boundary/domain before returning the original physical declaration.",
-    "procedure": "Check composition of a selected original steady process and typed boundary into the existing physical model. Require the model's exact domain, declared process membership and exact boundary, and preserve the selected process.",
+    "exit_evidence": "The proof preserves exact original model, process and boundary fields and exposes both original domains in the accepted model.",
+    "procedure": "Invert successful physical-model admission and prove exact retention of the model, domain, selected process and dependent typed boundary, including state and flux domain agreement.",
     "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-A01-CHANGE-59"
+    "task": "GL-W38-A01-CHANGE-60"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -1301,6 +1300,28 @@
     "source_sha256": "sha256:cfbc41693536630f6072543f1f1e4facdfb72ad91f367285974b8f0f33e34bb6",
     "statement": "Both measure type alternatives admit exactly their specified keys, original kind and bounded axes. A point also binds its original origin and requires the declared digest syntax.",
     "task": "GL-W38-A01-CHANGE-28"
+  },
+  "physical_model_admission": {
+    "audit": {
+      "GeoLean.General.PhysicalModel.check_accepts": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "5e129d2ec92388fdbfde722f3e1308fba2b5eea4",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38PhysicalModelCheckPinned.olean PROJECT/lean/GeoLean/General/ScientificTypes.lean",
+    "compiled_object_sha256": "sha256:69fb8cc91751a40d47d7cd7c43f0d508ae79ce9637473340ef6c3aef0d446066",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-44",
+      "GL-W38-A01-CHANGE-58"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:bbaee928cf416befc4cb0ae550a9a6f22d3a66080690cbd7ba297eb7d1c714b7",
+    "statement": "Physical model admission is equivalent to exact model-space and flux-space domain agreement, actual membership of the original selected process, and exact declared boundary agreement.",
+    "task": "GL-W38-A01-CHANGE-59"
   },
   "proposition": {
     "audit": {

@@ -748,6 +748,21 @@ structure PhysicalModel where
   process_member : process ∈ model.processes
   boundary_exact : model.boundary = typedBoundary.boundary
 
+/-- Compose only the exact declared process and boundary of the original physical model. -/
+def PhysicalModel.check (model : Model) (domain : Domain) (process : SteadyConservation)
+    (boundary : TypedBoundary domain process.stateSpace) : Option PhysicalModel :=
+  if valid : model.space.domain = domain ∧ process.fluxSpace.domain = domain ∧
+      process ∈ model.processes ∧ model.boundary = boundary.boundary then
+    some ⟨model, domain, process, boundary, valid.2.2.1, valid.2.2.2⟩
+  else none
+
+theorem PhysicalModel.check_accepts {model domain process boundary} :
+    (check model domain process boundary).isSome = true ↔
+      model.space.domain = domain ∧ process.fluxSpace.domain = domain ∧
+      process ∈ model.processes ∧ model.boundary = boundary.boundary := by
+  unfold check
+  split <;> simp_all
+
 theorem PhysicalModel.process_is_declared (physical : PhysicalModel) :
     physical.process ∈ physical.model.processes :=
   physical.process_member
@@ -1333,6 +1348,7 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms SteadyConservation.check_source
 #print axioms SteadyConservation.checked_signatures
 #print axioms SteadyConservation.source_matches_divergence
+#print axioms PhysicalModel.check_accepts
 #print axioms PhysicalModel.process_is_declared
 #print axioms TypedQoi.target_unit
 #print axioms PhysicalChart.coordinate_zero
