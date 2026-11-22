@@ -370,20 +370,34 @@ def calculation? (bits : Nat) (value : GeoLean.Wire.Value) : Option MeasureCalcu
   let result ← datum? bits (← field? fields "result")
   some ⟨operation, left, right, result⟩
 
+/-- Selected original document fields for a typed affine calculation. -/
+def ExactCalculation (bits : Nat) (input : GeoLean.Wire.Value)
+    (result : MeasureCalculation.Claim) : Prop :=
+  ∃ fields leftInput rightInput resultInput,
+    object? ["format", "operation", "left", "right", "result"] input = some fields ∧
+    field? fields "format" = some (.string "scicert-measure-calculation/0.1") ∧
+    field? fields "operation" = some (.string (operationName result.operation)) ∧
+    field? fields "left" = some leftInput ∧ ExactDatum bits leftInput result.left ∧
+    field? fields "right" = some rightInput ∧ ExactOptionalDatum bits rightInput result.right ∧
+    field? fields "result" = some resultInput ∧ ExactDatum bits resultInput result.result
+
 set_option maxHeartbeats 1500000 in
 /-- The selected operation and operands come from their exact original fields. -/
 theorem calculation_original_source {bits input result}
     (accepted : calculation? bits input = some result) :
-    ∃ fields leftInput rightInput resultInput,
-      object? ["format", "operation", "left", "right", "result"] input = some fields ∧
-      field? fields "operation" = some (.string (operationName result.operation)) ∧
-      field? fields "left" = some leftInput ∧ ExactDatum bits leftInput result.left ∧
-      field? fields "right" = some rightInput ∧ ExactOptionalDatum bits rightInput result.right ∧
-      field? fields "result" = some resultInput ∧ ExactDatum bits resultInput result.result := by
+    ExactCalculation bits input result := by
   unfold calculation? at accepted
   obtain ⟨fields, readFields, read⟩ := Option.bind_eq_some_iff.mp accepted
-  obtain ⟨_, _, read⟩ := Option.bind_eq_some_iff.mp read
-  obtain ⟨_, _, read⟩ := Option.bind_eq_some_iff.mp read
+  obtain ⟨format, readFormat, read⟩ := Option.bind_eq_some_iff.mp read
+  obtain ⟨_, checkedFormat, read⟩ := Option.bind_eq_some_iff.mp read
+  have originalFormat : format = .string "scicert-measure-calculation/0.1" := by
+    cases format with
+    | string name =>
+      by_cases same : name = "scicert-measure-calculation/0.1"
+      · subst name
+        rfl
+      · simp [literal?, same] at checkedFormat
+    | _ => cases checkedFormat
   obtain ⟨tag, tagField, read⟩ := Option.bind_eq_some_iff.mp read
   obtain ⟨_, readOperation, read⟩ := Option.bind_eq_some_iff.mp read
   obtain ⟨leftInput, leftField, read⟩ := Option.bind_eq_some_iff.mp read
@@ -393,7 +407,8 @@ theorem calculation_original_source {bits input result}
   obtain ⟨resultInput, resultField, read⟩ := Option.bind_eq_some_iff.mp read
   obtain ⟨_, readResult, built⟩ := Option.bind_eq_some_iff.mp read
   cases built
-  exact ⟨fields, leftInput, rightInput, resultInput, readFields, (operation_exact.mp readOperation) ▸ tagField,
+  exact ⟨fields, leftInput, rightInput, resultInput, readFields, originalFormat ▸ readFormat,
+    (operation_exact.mp readOperation) ▸ tagField,
     leftField, datum_exact.mp readLeft,
     rightField, optionalDatum_exact.mp readRight, resultField, datum_exact.mp readResult⟩
 
@@ -405,9 +420,19 @@ theorem calculation_operands_source {bits input result}
       field? fields "left" = some leftInput ∧ ExactDatum bits leftInput result.left ∧
       field? fields "right" = some rightInput ∧ ExactOptionalDatum bits rightInput result.right ∧
       field? fields "result" = some resultInput ∧ ExactDatum bits resultInput result.result := by
-  obtain ⟨fields, leftInput, rightInput, resultInput, readFields, _, operands⟩ :=
+  obtain ⟨fields, leftInput, rightInput, resultInput, readFields, _, _, operands⟩ :=
     calculation_original_source accepted
   exact ⟨fields, leftInput, rightInput, resultInput, readFields, operands⟩
+
+/-- An admitted original calculation and successful check give the real mathematical result. -/
+theorem calculation_original_bytes_sound {bits bytes limits result}
+    (accepted : decodeBytes (calculation? bits) bytes limits = some result)
+    (checked : (MeasureCalculation.check result).isSome = true) :
+    (∃ input, Grammar.ByteDocument bytes input ∧ Grammar.Admissible limits bytes input ∧
+      ExactCalculation bits input result) ∧ result.denotation := by
+  obtain ⟨input, document, admissible, decoded⟩ := decodeBytes_sound accepted
+  obtain ⟨certificate, _⟩ := Option.isSome_iff_exists.mp checked
+  exact ⟨⟨input, document, admissible, calculation_original_source decoded⟩, certificate.sound⟩
 
 #print axioms integerDimension_exact
 #print axioms canonicalDimension_exact
@@ -425,5 +450,6 @@ theorem calculation_operands_source {bits input result}
 #print axioms operation_exact
 #print axioms operation_unknown
 #print axioms calculation_original_source
+#print axioms calculation_original_bytes_sound
 #print axioms calculation_operands_source
 end GeoLean.Scientific.MeasureSource

@@ -1,4 +1,28 @@
 {
+  "affine_calculation_root": {
+    "audit": {
+      "GeoLean.Scientific.MeasureSource.calculation_original_bytes_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "fd18e967dd8d3be73d60dd561b62ecadb9b56f01",
+    "build_command": "lake build +GeoLean.General.ScientificTypes +GeoLean.Scientific.MeasureSource",
+    "compiled_object_sha256": "sha256:86f1e08faecf31fd27bde2baad359157e1968f3bf1b30629d3f3ee24f392be89",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-07",
+      "GL-W38-A04-CHANGE-05"
+    ],
+    "source": "lean/GeoLean/Scientific/MeasureSource.lean",
+    "source_sha256": "sha256:0e8b41e9611a1135d145415f05fff41cf1e6685d2416904defbb9e2c6f085d18",
+    "statement": "The decoded original byte document and the actual canonical calculation checker retain the exact format, operation, units and readings, and prove the real calculation denotation.",
+    "task": "GL-W38-A04-CHANGE-08"
+  },
   "calculation_operands": {
     "audit": {
       "GeoLean.Scientific.MeasureSource.calculation_operands_source": {
@@ -73,13 +97,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-07",
-      "GL-W38-A04-CHANGE-05"
+      "GL-W38-A04-CHANGE-08"
     ],
-    "exit_evidence": "An audited original-source path to the canonical affine calculation root.",
-    "procedure": "Compose original byte admission, exact operation and operand evidence, and the actual MeasureCalculation certificate check. Prove the real calculation denotation and retain the exact matched input fields.",
-    "source": "lean/GeoLean/Scientific/MeasureSource.lean",
-    "task": "GL-W38-A04-CHANGE-08"
+    "exit_evidence": "Named real calculation and original arithmetic and typing controls.",
+    "procedure": "Check an original affine point plus a difference producing a point in the same origin. Run the actual calculation check and refuse a changed result, a changed origin and an unknown operation.",
+    "source": "tests/lean/accept/AffineUnitSource.lean",
+    "task": "GL-W38-A04-CHANGE-09"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",
