@@ -698,6 +698,31 @@ def SteadyConservation.check (sourceIndex : SourceIndex) (stateSpace fluxSpace :
     }
   else none
 
+/-- The accepted conservation declaration retains the entire original process. -/
+theorem SteadyConservation.check_source {sourceIndex stateSpace fluxSpace law source residual result}
+    (accepted : check sourceIndex stateSpace fluxSpace law source residual = some result) :
+    result.sourceIndex = sourceIndex ∧ result.stateSpace = stateSpace ∧
+      result.fluxSpace = fluxSpace ∧ result.law = law ∧
+      result.source = source ∧ result.residual = residual := by
+  unfold check at accepted
+  split at accepted
+  · rename_i valid
+    rcases valid with ⟨_, _, _, _, _, _, _, _, _⟩
+    cases accepted
+    exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+  · contradiction
+
+theorem SteadyConservation.checked_signatures
+    {sourceIndex stateSpace fluxSpace law source residual result}
+    (accepted : check sourceIndex stateSpace fluxSpace law source residual = some result) :
+    stateSpace.regularity = .sobolevH1 ∧ fluxSpace.regularity = .hDiv ∧
+      source.unit = law.process.sourceUnit ∧ residual.length = source.length ∧
+      residual.unit = source.unit ∧ residual.frame = source.frame ∧
+      residual.domain = source.domain := by
+  obtain ⟨_, stateExact, fluxExact, lawExact, sourceExact, residualExact⟩ := check_source accepted
+  subst stateSpace fluxSpace law source residual
+  exact ⟨result.state_regular, result.flux_regular, result.source_unit, result.residual_type⟩
+
 theorem SteadyConservation.source_matches_divergence (process : SteadyConservation) :
     process.source.unit = match process.law.process with
       | .fourierConduction => { length := -1, mass := 1, time := -3 : GeoLean.Dimension }
@@ -1305,6 +1330,8 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms ConstitutiveLaw.checked_flux_type
 #print axioms ConstitutiveLaw.flux_unit_from_contraction
 #print axioms SteadyConservation.check
+#print axioms SteadyConservation.check_source
+#print axioms SteadyConservation.checked_signatures
 #print axioms SteadyConservation.source_matches_divergence
 #print axioms PhysicalModel.process_is_declared
 #print axioms TypedQoi.target_unit

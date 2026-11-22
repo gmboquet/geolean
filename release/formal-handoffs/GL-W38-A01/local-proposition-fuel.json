@@ -243,12 +243,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-56"
+      "GL-W38-A01-CHANGE-55",
+      "GL-W38-A01-CHANGE-57"
     ],
-    "exit_evidence": "The audited theorem directly relates the result to its six original inputs and exposes the source and residual signature.",
-    "procedure": "Invert successful steady conservation checking and prove preservation of all original source, spaces, law and residual fields, including exact output type dimensions and regularity.",
-    "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-A01-CHANGE-57"
+    "exit_evidence": "The exact conservation declaration is accepted. Changed regularity and changed residual dimension are refused independently.",
+    "procedure": "Extend the controlled Fourier fixture with original H1 and H(div) spaces, a source and exact residual signature. Refuse a changed flux regularity and a changed residual dimension separately.",
+    "source": "tests/lean/accept/ConstitutiveLawSource.lean",
+    "task": "GL-W38-A01-CHANGE-58"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -2011,6 +2012,34 @@
     "source_sha256": "sha256:0815693847c224e36aed21c2c0f53c8fdc80b40324c4805159a1b1ae6a30e93c",
     "statement": "The steady conservation checker admits the original spaces, constitutive law and source/residual declarations only after checking the existing source type, regularity and residual compatibility conditions.",
     "task": "GL-W38-A01-CHANGE-56"
+  },
+  "steady_conservation_source_and_signatures": {
+    "audit": {
+      "GeoLean.General.SteadyConservation.check_source": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.SteadyConservation.checked_signatures": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "b10afc81afd7385e3e042025185a63801c91f7d3",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ConservationSourcePinned.olean PROJECT/lean/GeoLean/General/ScientificTypes.lean",
+    "compiled_object_sha256": "sha256:893dd9d81e3bde95c6cb87d336bef69eca42f5b784483a580c7741f33f6c4731",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-56"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:6cfcbf964fa8a532584ab46af6497c3871c2acb60b8e0d9ac3889cbd01caf887",
+    "statement": "The exact checked process retains six original fields and carries both original regularity tags and the entire source/residual quantity signatures.",
+    "task": "GL-W38-A01-CHANGE-57"
   },
   "task": "GL-W38-A01-CHANGE-01",
   "tensor_contraction_admission": {
