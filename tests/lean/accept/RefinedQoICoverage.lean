@@ -95,9 +95,59 @@ theorem original_scoped_refinement_report_has_half_coverage :
   norm_num [evidence] at computed
   exact computed
 
+theorem reordered_original_meshes_refused :
+    (CheckedSelection.check original {original with meshLevels := original.meshLevels.reverse}).isNone = true := by
+  decide +kernel
+
+theorem foreign_quantity_refused :
+    (CheckedSelection.check original {original with quantity := ⟨"foreign-volume-qoi", 29⟩}).isNone = true := by
+  decide +kernel
+
+theorem foreign_law_refused :
+    (CheckedSelection.check original {original with law := ⟨"foreign-law", 43⟩}).isNone = true := by
+  decide +kernel
+
+theorem foreign_procedure_refused :
+    (CheckedSelection.check original {original with procedure := ⟨"foreign-observation-procedure", 47⟩}).isNone =
+      true := by
+  decide +kernel
+
+theorem missing_second_refinement_contribution_refused :
+    let amended := {original with radii := {original.radii with adjacent := [1 / 4]}}
+    (CheckedSelection.check amended amended).isNone = true := by
+  decide +kernel
+
+private def omittedSolver : Selection := {original with radii := {original.radii with solver := 0}}
+
+private noncomputable def traceWithoutSolver : Trace Bool omittedSolver where
+  target := trace.target
+  mesh := trace.mesh
+  solver := trace.solver
+  reported := trace.reported
+
+theorem exact_coarse_solver_difference_prevents_zero_allowance :
+    ¬ traceWithoutSolver.NumericalAt false := by
+  intro falseWitness
+  have bound := falseWitness.2.2
+  norm_num [Trace.level, traceWithoutSolver, omittedSolver, trace, original] at bound
+
+theorem same_law_refuses_zero_statistical_failure_risk :
+    ¬ Risk.Bound law.measure statisticalEvent.bad 0 := by
+  intro falseBudget
+  have bound := falseBudget.bound
+  rw [failed_statistical_event_has_half_mass] at bound
+  norm_num at bound
+
 #print axioms original_three_mesh_selection_admitted
 #print axioms exact_refined_and_total_radii
 #print axioms reported_worlds_remain_distinguishable
 #print axioms original_scoped_refinement_report_has_half_coverage
+#print axioms reordered_original_meshes_refused
+#print axioms foreign_quantity_refused
+#print axioms foreign_law_refused
+#print axioms foreign_procedure_refused
+#print axioms missing_second_refinement_contribution_refused
+#print axioms exact_coarse_solver_difference_prevents_zero_allowance
+#print axioms same_law_refuses_zero_statistical_failure_risk
 
 end GeoLean.RefinedQoICoverageFixture

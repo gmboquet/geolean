@@ -1,11 +1,11 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W42-A03-FIXTURE-POSITIVE",
-      "GL-W42-A03-CHANGE-04"
+      "GL-W42-A03-REPLAY-POSITIVE",
+      "GL-W42-A03-REPLAY-NEGATIVE"
     ],
-    "procedure": "Independently substitute mesh order, quantity, procedure or law, omit an adjacent radius, attempt to zero the true solver error, and try a false zero statistical risk on the same law.",
-    "task": "GL-W42-A03-FIXTURE-NEGATIVE"
+    "procedure": "Match the checked finite differences, total radius, actual common-law evaluation and refusal semantics with their exact source scope.",
+    "task": "GL-W42-A03-AUDIT"
   },
   "exact_refinement_qoi_and_law_selection": {
     "audit": {
@@ -70,6 +70,121 @@
     "task": "GL-W42-A03-CHANGE-01"
   },
   "format": "geolean-local-refinement-qoi-coverage/1",
+  "negative_fixture": {
+    "audit": {
+      "GeoLean.RefinedQoICoverageFixture.exact_coarse_solver_difference_prevents_zero_allowance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.exact_refined_and_total_radii": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.foreign_law_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.foreign_procedure_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.foreign_quantity_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.missing_second_refinement_contribution_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.original_scoped_refinement_report_has_half_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.original_three_mesh_selection_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.reordered_original_meshes_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.reported_worlds_remain_distinguishable": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.same_law_refuses_zero_statistical_failure_risk": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "829b363aca55713a3397db25be907bcc3e6d534d",
+    "command": "Under the pinned Lake environment and corresponding isolated GeoLean import tree, lean -j 1 --tstack=65536 --root=w41-evidence -o W42RefinementCoverageNegative.olean w41-evidence/tests/lean/accept/RefinedQoICoverage.lean",
+    "depends_on": [
+      "GL-W42-A03-FIXTURE-POSITIVE",
+      "GL-W42-A03-CHANGE-04"
+    ],
+    "diagnostic_sha256": "sha256:c6baece4ffbde8c77707ff09873407dc9f981c92aaa4eec59ede005e321218ac",
+    "object_sha256": "sha256:60cc23f81331379a506bc1fd9dba0754a7b213e528ff487752bc7f5598e8f4e0",
+    "scope": "Reordered mesh levels, foreign requested QoI, law or procedure, missing adjacent radius, zero allowance for the actual nonzero original solver difference, and zero failure risk on the same law are independently refused.",
+    "source": "tests/lean/accept/RefinedQoICoverage.lean",
+    "source_sha256": "sha256:626589b4c9c9ef330950d8b95b92b7e891e5b1b886e071c89d9bcc281f3735fa",
+    "task": "GL-W42-A03-FIXTURE-NEGATIVE"
+  },
   "positive_fixture": {
     "audit": {
       "GeoLean.RefinedQoICoverageFixture.exact_refined_and_total_radii": {
