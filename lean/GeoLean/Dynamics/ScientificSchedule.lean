@@ -7,7 +7,7 @@ import Mathlib.Data.Matrix.Mul
 namespace GeoLean.Dynamics.ScientificSchedule
 
 open GeoLean.General (SourceIndex)
-open CoupledExchangeHistory (ClockPath StageKey State peer)
+open CoupledExchangeHistory (Checkpoint ClockPath Observation StageKey State peer)
 open ModelRelationLimits (StaticSystem StaticAnswer)
 
 structure Horizon where
@@ -163,10 +163,126 @@ def decodeOperator (bits : ℕ) (value : GeoLean.Wire.Value) : Option Operator :
   let row1 : State := ![← read secondLeft, ← read secondRight]
   return ⟨![row0, row1], ![← read firstOffset, ← read secondOffset]⟩
 
+structure PlannedStage where
+  key : StageKey
+  links : Links
+  operator : Operator
+  deriving DecidableEq
+
+def PlannedStage.declaration (stage : PlannedStage) : CoupledExchangeHistory.Declaration :=
+  ⟨stage.key, stage.operator.model⟩
+
+def PlannedStage.originalLinks (stage : PlannedStage) : Fin 2 → SourceIndex :=
+  fun i => (stage.links.incoming i).original
+
+structure ObservedStage where
+  key : StageKey
+  originalLinks : Fin 2 → SourceIndex
+  observation : Observation
+  deriving DecidableEq
+
+def ObservedStage.recorded (stage : ObservedStage) : CoupledExchangeHistory.RecordedStage :=
+  ⟨stage.key, stage.observation⟩
+
+structure ScheduledModel where
+  method : SourceIndex
+  horizon : Horizon
+  initialReference : State
+  planned : List PlannedStage
+  maximumError : State
+
+def ScheduledModel.call (schedule : ScheduledModel) : Call :=
+  ⟨schedule.method, .temporal schedule.horizon⟩
+
+def ScheduledModel.selection (schedule : ScheduledModel) : CoupledExchangeHistory.Selection :=
+  ⟨schedule.horizon.clock, schedule.horizon.initial, schedule.initialReference,
+    schedule.horizon.opening, schedule.horizon.closing, schedule.horizon.maximumStages,
+    schedule.planned.map PlannedStage.declaration⟩
+
+def ScheduledModel.PortsAndClock (schedule : ScheduledModel) : Prop :=
+  schedule.planned.map PlannedStage.key = schedule.horizon.stages ∧
+    ∀ stage ∈ schedule.planned, stage.links.Valid
+
+instance (schedule : ScheduledModel) : Decidable schedule.PortsAndClock := by
+  unfold ScheduledModel.PortsAndClock
+  infer_instance
+
+structure RecordedRun where
+  method : SourceIndex
+  horizon : Horizon
+  initialField : State
+  observed : List ObservedStage
+  reported : List Checkpoint
+
+def RecordedRun.call (run : RecordedRun) : Call := ⟨run.method, .temporal run.horizon⟩
+
+def RecordedRun.originals (run : RecordedRun) : CoupledExchangeHistory.Originals :=
+  ⟨run.horizon.clock, run.horizon.initial, run.initialField, run.observed.map ObservedStage.recorded⟩
+
+def ScheduledModel.UsesLinks (schedule : ScheduledModel) (run : RecordedRun) : Prop :=
+  run.observed.map ObservedStage.originalLinks = schedule.planned.map PlannedStage.originalLinks
+
+instance (schedule : ScheduledModel) (run : RecordedRun) : Decidable (schedule.UsesLinks run) := by
+  unfold ScheduledModel.UsesLinks
+  infer_instance
+
+inductive RunFailure where
+  | call (reason : Failure)
+  | modelPortsOrStages
+  | observedLinks
+  | coupled (reason : CoupledExchangeHistory.Failure)
+  deriving DecidableEq, Repr
+
+structure CheckedRun (schedule : ScheduledModel) (run : RecordedRun) where
+  call : CheckedCall schedule.call run.call
+  scope : schedule.PortsAndClock
+  links : schedule.UsesLinks run
+  trace : CoupledExchangeHistory.CheckedHistory schedule.selection run.originals schedule.maximumError run.reported
+
+def checkRun (schedule : ScheduledModel) (run : RecordedRun) : Except RunFailure (CheckedRun schedule run) :=
+  match checkCall schedule.call run.call with
+  | .error failure => .error (.call failure)
+  | .ok admitted =>
+    if scope : schedule.PortsAndClock then
+      if links : schedule.UsesLinks run then
+        match CoupledExchangeHistory.check schedule.selection run.originals schedule.maximumError run.reported with
+        | .error failure => .error (.coupled failure)
+        | .ok trace => .ok ⟨admitted, scope, links, trace⟩
+      else .error .observedLinks
+    else .error .modelPortsOrStages
+
+def ScheduledModel.reference (schedule : ScheduledModel) : List State :=
+  schedule.planned.scanl (fun state stage => stage.operator.coefficients.mulVec state + stage.operator.offset)
+    schedule.initialReference
+
+private theorem reference_recursion (initial : State) (stages : List PlannedStage) :
+    (stages.map (fun stage => stage.operator.model)).scanl (fun state model => model.exact state) initial =
+    stages.scanl (fun state stage => stage.operator.coefficients.mulVec state + stage.operator.offset) initial := by
+  induction stages generalizing initial with
+  | nil => rfl
+  | cons stage rest next =>
+    rw [List.map_cons, List.scanl_cons, List.scanl_cons, Operator.affine_matrix_exact]
+    simp only [next]
+
+theorem CheckedRun.reference_exact {schedule : ScheduledModel} {run : RecordedRun}
+    (checked : CheckedRun schedule run) : run.reported.map Checkpoint.reference = schedule.reference := by
+  rw [checked.trace.claim_sound.1]
+  simp only [ScheduledModel.selection, ScheduledModel.reference, List.map_map]
+  exact reference_recursion schedule.initialReference schedule.planned
+
+theorem CheckedRun.errors_enclosed {schedule : ScheduledModel} {run : RecordedRun}
+    (checked : CheckedRun schedule run) :
+    ∀ point ∈ run.reported, point.channels.Nonnegative ∧
+      ∀ i, |point.candidate i - point.reference i| ≤ point.channels.total i ∧
+        point.channels.total i ≤ schedule.maximumError i :=
+  checked.trace.claim_sound.2
+
 #print axioms Horizon.positive_duration
 #print axioms CheckedCall.temporal_scope
 #print axioms CheckedCall.static_scope
 #print axioms Links.incoming_signal
 #print axioms Operator.affine_matrix_exact
+#print axioms CheckedRun.reference_exact
+#print axioms CheckedRun.errors_enclosed
 
 end GeoLean.Dynamics.ScientificSchedule
