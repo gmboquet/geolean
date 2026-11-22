@@ -1,4 +1,46 @@
 {
+  "actual_study_original_group_age_law": {
+    "audit": {
+      "GeoLean.Statistics.E2EChronologyObservations.DateGroup.ageIndexPMF_mass": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.E2EChronologyObservations.DateGroup.agePMF_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.DateCoordinates.original_age_law": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "656b88440f1115e4318eb36bbea1dbb9ccb3aa9b",
+    "build_command": "lake build +GeoLean.Statistics.ChronologyAffineCells +GeoLean.Statistics.E2EChronologyObservations",
+    "compiled_object_sha256": "sha256:088d578b75753b8d1ee32c18de44343397e1dfb38bea494c1b43c4e75f250c7c",
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-06",
+      "GL-W38-E2E01-CHANGE-08"
+    ],
+    "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "source_sha256": "sha256:c6d6f4cc2f3055ddf3b5724d5f05a192c71b11189ad39b82af39116f990109ec",
+    "statement": "Each original group has an actual uniform finite age law, with exact atom mass and real BP support within the exact accepted original age band. Its original BP axis is retained.",
+    "task": "GL-W38-E2E01-CHANGE-09"
+  },
   "all_four_dates_real_temporal_support": {
     "audit": {
       "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.DateCoordinates.real_support": {
@@ -24,13 +66,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-E2E01-CHANGE-06",
-      "GL-W38-E2E01-CHANGE-08"
+      "GL-W38-E2E01-CHANGE-04",
+      "GL-W38-E2E01-CHANGE-09"
     ],
-    "exit_evidence": "The scoped law proof uses the exact original date group and actual finite uncertainty measure rather than the reported calendar support alone.",
-    "procedure": "Bind the accepted original study date to its actual selected finite integer age law. Preserve each shared draw under exact BP/CE representation and keep physical-model clock registration a separate input.",
+    "exit_evidence": "Lean audits exact canonical representations of the actual original group measure, preserving the same shared draw under both accepted conversions.",
+    "procedure": "Retain the actual accepted CE and kiloyear axis conversion identities in the checked date evidence, then apply the existing canonical pushforward theorem to the original finite age-law measure.",
     "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
-    "task": "GL-W38-E2E01-CHANGE-09"
+    "task": "GL-W38-E2E01-CHANGE-10"
   },
   "exact_original_shared_chronology_fixture": {
     "audit": {
