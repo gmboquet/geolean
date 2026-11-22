@@ -586,10 +586,16 @@ formal consumers and preserve original theorem statements and provenance.
   `GL-W38-A01-CHANGE-46`. The accepted Euclidean and weighted
   Euclidean norms evaluate the exact squared magnitude of their typed
   vector. The weighted branch keeps the original positive weight.
-- `GL-W38-A04-CHANGE-14` depends on CHANGE-13. Extend
-  `tests/lean/accept/FunctionNormSource.lean` with a typed vector.
-  Verify exact plain and weighted squared values, refusal of a changed
-  nonpositive weight, and refusal to use the finite adapter for H1 energy.
+- `GL-W38-A04-CHANGE-14` depends on CHANGE-13 and
+  `GL-W38-A01-CHANGE-52`. The fixture checks squared magnitudes 14
+  and 28, rejects a negative weight, and refuses the finite adapter
+  for the accepted H1 energy norm.
+  [Function norm fixture](../tests/lean/accept/FunctionNormSource.lean)
+- `GL-W38-A04-CHANGE-15` depends on CHANGE-14 and
+  `GL-W38-A01-CHANGE-46`. In `General/SourceCorrespondence.lean`,
+  evaluate an accepted L2-squared norm as the actual weighted integral
+  of a square-integrable field. Prove nonnegativity and retain the
+  original source, the exact positive weight, and the selected measure.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)

@@ -178,12 +178,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-13"
+      "GL-W38-A04-CHANGE-14",
+      "GL-W38-A01-CHANGE-46"
     ],
-    "exit_evidence": "The fixture evaluates two distinct values in the original carrier and refuses both a hostile weight and the non-Euclidean use.",
-    "procedure": "Extend the function norm fixture with a typed three-coordinate vector. Check the exact plain and weighted squared values and refusal of a changed nonpositive weight. Verify that the admitted H1 energy branch cannot use the finite Euclidean adapter.",
-    "source": "tests/lean/accept/FunctionNormSource.lean",
-    "task": "GL-W38-A04-CHANGE-14"
+    "exit_evidence": "An audited declaration proves the exact original weighted integral and nonnegativity under its stated field and measure premises.",
+    "procedure": "Interpret the accepted weighted L2-squared declaration as a Bochner integral over a selected real measure. Require square integrability and keep the original checked weight and source in the theorem. Keep measure selection a premise.",
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "task": "GL-W38-A04-CHANGE-15"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",
@@ -196,6 +197,75 @@
     "path": "release/formal-handoffs/GL-W38-A04/declaration-root-matrix.json",
     "sha256": "sha256:d732a8552457a15aad41bdb3832aedcc9d6612722f74e9cdba7d3b333068e4b0",
     "task": "GL-W38-A04-CHANGE-02"
+  },
+  "finite_squared_norm_fixture": {
+    "audit": {
+      "GeoLean.FunctionNormSourceFixture.changed_nonpositive_weight_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FunctionNormSourceFixture.exact_plain_and_weighted_magnitudes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FunctionNormSourceFixture.h1_energy_has_no_finite_euclidean_value": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FunctionNormSourceFixture.missing_weighted_norm_weight_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FunctionNormSourceFixture.non_h1_energy_space_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FunctionNormSourceFixture.original_energy_and_euclidean_norms_admitted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FunctionNormSourceFixture.zero_energy_weight_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "465c20b774dec00711fafeca45e6acc52aaeb41d",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38FunctionNormFixture.olean tests/lean/accept/FunctionNormSource.lean",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-13",
+      "GL-W38-A01-CHANGE-52"
+    ],
+    "diagnostic_sha256": "sha256:83a28e44eddc691b05cec7fcf309bf3a91823de71064e2326892f83f99f93fe1",
+    "object_sha256": "sha256:7180772dacdcd63fa75b4dbb6603b603869c1a1e26854206fc1855e558d89ce2",
+    "scope": "The actual vector (2,-1,3) gives squared magnitude 14 and weighted squared magnitude 28. The changed negative weight is rejected. Accepted H1 energy has no finite Euclidean interpretation.",
+    "source": "tests/lean/accept/FunctionNormSource.lean",
+    "source_sha256": "sha256:127e94a338bf5482b022d0e9224307279ff5622fff8e90b050579b06ecd55509",
+    "task": "GL-W38-A04-CHANGE-14"
   },
   "finite_squared_norm_root": {
     "audit": {
