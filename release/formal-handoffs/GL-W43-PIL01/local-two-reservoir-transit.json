@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-PIL01-CHANGE-01"
+      "GL-W43-PIL01-CHANGE-02"
     ],
-    "exit_evidence": "Exact event model with matching original pulses and runnable local admission predicates.",
-    "procedure": "Admit a source-bound pulse only under the exact selected route, positive lag and actual ordered clock. Enforce available sending stock, fresh dispatch identity, an outstanding exact receipt and no skipped due delivery. Prove step conservation and nonnegativity.",
+    "exit_evidence": "Typed event replay and single-use original pulse invariants.",
+    "procedure": "Add executable event admission with typed refusals. Prove the pending list and retained dispatch history preserve distinct original identities and that a successful receipt removes its exact pending identity.",
     "source": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
-    "task": "GL-W43-PIL01-CHANGE-02"
+    "task": "GL-W43-PIL01-CHANGE-03"
   },
   "exact_dispatch_and_delivery_conservation": {
     "audit": {
@@ -70,5 +70,46 @@
     "source": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
     "statement": "Verify finite bidirectional source-to-reservoir exchange with separately selected direction, original source, dispatch and arrival times, route lag, and exact mass. Explicitly charge in-flight stock; a delivery must consume the exact previous dispatch once. The complete horizon closes on the exact observed terminal stocks and outstanding pulses.",
     "task": "GL-W43-PIL01-SCOPE"
+  },
+  "selected_direction_time_and_stock_admission": {
+    "audit": {
+      "GeoLean.Dynamics.TwoReservoirTransit.Event.conserves": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Event.preserves_nonnegative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Pulse.arrival_after_dispatch": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "3ad9c2feccbec976eecc4a22d18f4115b670574e",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43TransitAdmission.olean PROJECT/lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+    "compiled_object_sha256": "sha256:7d78f4586e039136f718b201777d115166bebf89449218367313543432bd522a",
+    "depends_on": [
+      "GL-W43-PIL01-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+    "source_sha256": "sha256:66061691ba0bf3b808091a588ad3198d5b66cb4df6ad51db9267976fb4f00fd0",
+    "statement": "A pulse matches its precise route and positive lag, and both stocks and unsettled cargo stay nonnegative. Each selected event obeys the actual monotone clock, pending deadlines and exact receipt or available dispatch requirement.",
+    "task": "GL-W43-PIL01-CHANGE-02"
   }
 }
