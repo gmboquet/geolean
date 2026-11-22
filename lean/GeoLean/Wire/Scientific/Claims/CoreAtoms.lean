@@ -1,4 +1,4 @@
-import GeoLean.Wire.Scientific.Claims.ClaimTerms
+import GeoLean.Wire.Scientific.Claims.TermUniqueness
 
 namespace GeoLean.Scientific.Claims
 open GeoLean.Wire GeoLean.Scientific.Objects GeoLean.Scientific.Predicates
@@ -168,6 +168,18 @@ theorem elaborateExpLower_accepts_iff {fuel entries Γ first second} :
     | some b =>
       simp [elaborateCoreAtom, buildCoreAtom, firstTerm, secondTerm, expLower_source_of_terms firstTerm secondTerm]
 
+/-- Both original dimensionless terms need sufficient fuel and a checked guard. -/
+theorem elaborateExpLower_fuel_exact {fuel entries Γ argumentInput lowerInput}
+    (argument lower : Term Γ (.quantity dimensionless))
+    (argumentSource : WireTerm argumentInput (erase argument))
+    (lowerSource : WireTerm lowerInput (erase lower)) :
+    (elaborateCoreAtom fuel entries Γ
+      (.atom .expLower [.term argumentInput, .term lowerInput])).isSome = true ↔
+      ((erase argument).height < fuel ∧ (Guards.discharge argument).isSome = true) ∧
+      ((erase lower).height < fuel ∧ (Guards.discharge lower).isSome = true) := by
+  rw [elaborateExpLower_accepts_iff, readTerm_fuel_exact argument argumentSource,
+    readTerm_fuel_exact lower lowerSource]
+
 theorem buildCoreAtom_source {fuel entries Γ raw} {result : (input : Json) × CoreAtom entries Γ input}
     (built : buildCoreAtom fuel entries Γ raw = some result) : result.1 = propositionValue raw := by
   fun_cases buildCoreAtom fuel entries Γ raw <;> simp_all [buildCoreAtom, Option.bind_eq_some_iff]
@@ -218,6 +230,7 @@ theorem elaborateCoreAtom_accepts {fuel entries Γ raw} :
 #print axioms elaborateCoreAtom_typed
 #print axioms buildExpLower_source
 #print axioms elaborateExpLower_accepts_iff
+#print axioms elaborateExpLower_fuel_exact
 #print axioms buildCoreAtom_source
 #print axioms elaborateCoreAtom_accepts
 end GeoLean.Scientific.Claims
