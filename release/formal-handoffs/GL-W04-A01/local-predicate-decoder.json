@@ -24,19 +24,51 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W04-A01-CHANGE-03"
+      "GL-W04-A01-CHANGE-04"
     ],
-    "exit_evidence": "Audited source and acceptance theorems from lake build +GeoLean.Wire.Scientific.Claims.ClaimTerms.",
-    "procedure": "Prove readTerm preserves its exact argument and accepts exactly when decodeTerm has the required type and Guards.discharge succeeds.",
+    "exit_evidence": "Named original-argument theorems audited with lake build +GeoLean.Wire.Scientific.Claims.ClaimTerms.",
+    "procedure": "Prove exact original object reference and its typed round-trip, then prove coordinate source equality for the bounded natural and guarded finite term paths.",
     "source": "lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.lean",
-    "task": "GL-W04-A01-CHANGE-04"
+    "task": "GL-W04-A01-CHANGE-05"
   },
   "depends_on": [
     "GL-W04-A01-CHANGE-02"
   ],
   "format": "geolean-local-predicate-decoder/1",
+  "guarded_arguments": {
+    "audit": {
+      "GeoLean.Scientific.Claims.readTerm_accepts_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Claims.readTerm_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a9858abd4760419410601f5445f3a00f16b5970e",
+    "build_command": "lake build +GeoLean.Wire.Scientific.Claims.ClaimTerms",
+    "compiled_object_sha256": "sha256:f8d13852eb88d9cb12ee0fbb02962cdd3ea39e0b648c194e27b2d39d2cb4c221",
+    "depends_on": [
+      "GL-W04-A01-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.lean",
+    "source_sha256": "sha256:42272f8515b500d3635b5873f3917c9b997463dc52b1aaa016410089ca6b5f4f",
+    "statement": "An accepted guarded argument preserves its exact source. It is admitted precisely when the wire decoder returns the requested type and the guard discharger succeeds.",
+    "task": "GL-W04-A01-CHANGE-04"
+  },
   "remaining_obligations": [
-    "Exact guarded argument source and type admission",
+    "Exact object-reference and finite-coordinate argument source",
     "Typed predicate elaboration",
     "Candidate correspondence and installed SciCert qualification"
   ],

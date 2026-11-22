@@ -3172,7 +3172,8 @@
     "lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.lean": {
       "source": "research/semantic-bridge/scientific-claims/ClaimTerms.lean",
       "upstream_sha256": "9e64916812040eb82c5684c78608bfed27d99552171f2766702178f2a75193d6",
-      "standalone_sha256": "f578c7ffd66f9e0f66e15787ab13cbd3ad0b687bd737d369c6b89e1ea859830b"
+      "standalone_sha256": "42272f8515b500d3635b5873f3917c9b997463dc52b1aaa016410089ca6b5f4f",
+      "adaptation": "Prove guarded term source and exact type admission."
     },
     "lean/GeoLean/Wire/Scientific/Claims/ContextCoherence.lean": {
       "source": "research/semantic-bridge/scientific-claims/ContextCoherence.lean",
