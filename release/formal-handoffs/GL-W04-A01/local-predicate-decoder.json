@@ -24,12 +24,12 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W04-A01-CHANGE-04"
+      "GL-W04-A01-CHANGE-05"
     ],
-    "exit_evidence": "Named original-argument theorems audited with lake build +GeoLean.Wire.Scientific.Claims.ClaimTerms.",
-    "procedure": "Prove exact original object reference and its typed round-trip, then prove coordinate source equality for the bounded natural and guarded finite term paths.",
-    "source": "lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.lean",
-    "task": "GL-W04-A01-CHANGE-05"
+    "exit_evidence": "Named source and acceptance theorems audited with lake build +GeoLean.Wire.Scientific.Claims.CoreAtoms.",
+    "procedure": "Prove that readCandidate preserves the selected vector argument. Prove source binding and exact admission of exp_lower/v1 for its two guarded dimensionless quantities.",
+    "source": "lean/GeoLean/Wire/Scientific/Claims/CoreAtoms.lean",
+    "task": "GL-W04-A01-CHANGE-06"
   },
   "depends_on": [
     "GL-W04-A01-CHANGE-02"
@@ -67,8 +67,45 @@
     "statement": "An accepted guarded argument preserves its exact source. It is admitted precisely when the wire decoder returns the requested type and the guard discharger succeeds.",
     "task": "GL-W04-A01-CHANGE-04"
   },
+  "reference_arguments": {
+    "audit": {
+      "GeoLean.Scientific.Claims.readCoordinate_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Claims.readObject_complete": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Claims.readObject_source": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e103877b3a72c730b400340de63aece382d421a4",
+    "build_command": "lake build +GeoLean.Wire.Scientific.Claims.ClaimTerms",
+    "compiled_object_sha256": "sha256:0e17892644503952deadbd1b501661a307485bf12e99cd12515be16a9c07c003",
+    "depends_on": [
+      "GL-W04-A01-CHANGE-04"
+    ],
+    "source": "lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.lean",
+    "source_sha256": "sha256:f569053a8ee6b85fe529a9449d73ad52f8af36920a6ba83d57ff9837f531c3bf",
+    "statement": "Object arguments round-trip their validated typed reference. Both coordinate decoders preserve the exact admitted source argument.",
+    "task": "GL-W04-A01-CHANGE-05"
+  },
   "remaining_obligations": [
-    "Exact object-reference and finite-coordinate argument source",
+    "Source binding and acceptance for core predicate elaboration",
     "Typed predicate elaboration",
     "Candidate correspondence and installed SciCert qualification"
   ],
