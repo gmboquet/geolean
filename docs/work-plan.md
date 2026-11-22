@@ -414,9 +414,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A02-REPLAY-NEGATIVE` records two same-candidate refusals.
   The identity load makes both the resolved target and every inhabited
   world realization impossible.
-- `GL-W38-A02-AUDIT` uses both replay records. Check the exact proof
-  signatures, compare the named axioms, and record the remaining
-  physical interpretation and installed evidence obligations.
+- `GL-W38-A02-AUDIT` checks five explicit mathematical signatures and
+  four scoped fixtures for target mode, nonvacuity, and world realization.
+  [Variational signature checks](../tests/lean/accept/VariationalTargetSignatures.lean)
+- `GL-W38-A02-HANDOFF` remains open for the W04 upstream handoff,
+  independently established physical interpretation, and matching
+  original-candidate evidence.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

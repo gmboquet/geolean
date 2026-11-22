@@ -42,13 +42,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A02-REPLAY-POSITIVE",
-      "GL-W38-A02-REPLAY-NEGATIVE"
+      "GL-W38-A02-AUDIT",
+      "GL-W04-A01-HANDOFF"
     ],
-    "exit_evidence": "A scoped exact theorem audit with physical-world interpretation and same-candidate handoff still identified.",
-    "procedure": "Compile explicit mathematical signatures for distinct outputs, actual solution nonemptiness, refusal of empty solution sets and inhabited-world realization. Audit all named signatures and both fixture results.",
+    "exit_evidence": "A candidate-bound variational target handoff for GEOLEAN-IN-W38-A02, with explicit authorization scope.",
+    "procedure": "Use the audited model and actual separately selected physical world. Bind the original model and output-map identities, measured executable proof inputs and upstream W04 handoff to the same consumer candidate.",
     "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-A02-AUDIT"
+    "status": "OPEN_UPSTREAM_AND_CANDIDATE",
+    "task": "GL-W38-A02-HANDOFF"
   },
   "distinct_output_mode": {
     "audit": {
@@ -198,6 +199,73 @@
     "source_revision": "2f48e929cad555500fbb1756cffd942b10a72ce9",
     "source_sha256": "sha256:1ad32762b0d088bb27112216bde5c3c1da67f7ff405102883171f5da202323d5",
     "task": "GL-W38-A02-SCOPE"
+  },
+  "scoped_audit": {
+    "depends_on": [
+      "GL-W38-A02-REPLAY-POSITIVE",
+      "GL-W38-A02-REPLAY-NEGATIVE"
+    ],
+    "fixture_count": 4,
+    "open": [
+      "Independently established physical interpretation and original-candidate applicability.",
+      "Same-candidate GL-W04-A01-HANDOFF and installed correspondence."
+    ],
+    "scope": "Model-defined variational target mode, actual state existence, empty-model refusal and world realization.",
+    "signature_audits": {
+      "GeoLean.VariationalTargetSignature.actualState": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetSignature.distinctOutputs": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetSignature.noSolution": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetSignature.worldOutput": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetSignature.worldState": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "signature_command": "lake env lean -j 1 --tstack=65536 -o W38VariationalTargetAudit.olean tests/lean/accept/VariationalTargetSignatures.lean",
+    "signature_count": 5,
+    "signature_diagnostic_sha256": "sha256:491c3e6a978e49162991db1e4fb801e5381eb31d10430df080f371979a228513",
+    "signature_object_sha256": "sha256:ec533bd736937adb5ed33b31e9a890b27e219adf646990070766d85388a96a44",
+    "signature_source": "tests/lean/accept/VariationalTargetSignatures.lean",
+    "signature_source_sha256": "sha256:d9ae0aec900736f10f78f3c7884d6db54cd76b5bdd25d76ede2e6acc201a1404",
+    "source_revision": "4d857080108ebdaa0022b30b16ab3d65027d4bbc",
+    "task": "GL-W38-A02-AUDIT"
   },
   "target_fixtures": {
     "audit": {
