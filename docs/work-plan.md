@@ -1612,9 +1612,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-A03-CHANGE-01` uses SCOPE. Check the actual total byte
   lengths and five workload caps independently. Prove exactly when
   the common resource gate admits the data.
-- `GL-W43-A03-CHANGE-02` uses CHANGE-01 and the W43-A02
-  source verifier. Decode the retained exchange provenance,
-  actual consumed states and complete reported checkpoints.
+- `GL-W43-A03-CHANGE-02` uses CHANGE-01 and W43-A02-CHANGE-05.
+  Decode the exchange identities, exact consumed and produced values,
+  and all reported checkpoint channels through the owned wire parser.
+- `GL-W43-A03-CHANGE-03` uses CHANGE-02. Replay the actual affine
+  forced multirate ODE against the independently selected model, clock,
+  forcing, observations and budget, preserving the continuous premise.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

@@ -1,4 +1,5 @@
 import GeoLean.Wire.Fields
+import GeoLean.Dynamics.CoupledExchangeHistory
 
 /-! Common admission for the registered finite dynamics replays. -/
 namespace GeoLean.Dynamics.RegisteredReplay
@@ -49,7 +50,67 @@ theorem Budget.admit_exact (budget : Budget) (work : Workload) :
     (budget.admit work).isSome = true ↔ work.Fits budget := by
   by_cases within : work.Fits budget <;> simp [Budget.admit, within]
 
+open GeoLean.General (SourceIndex)
+
+private def sourceIndex? (value : Value) : Option SourceIndex := do
+  let fields ← Fields.object? ["digest", "bytes"] value
+  let .string digest ← Fields.field? fields "digest" | none
+  let .integer bytes ← Fields.field? fields "bytes" | none
+  guard (!digest.isEmpty ∧ 0 ≤ bytes)
+  return ⟨digest, bytes.toNat⟩
+
+private def state? (bits : Nat) (value : Value) : Option CoupledExchangeHistory.State := do
+  let .array [first, second] := value | none
+  return ![← Fields.rational? bits first, ← Fields.rational? bits second]
+
+private def recordedStage? (bits : Nat) (value : Value) :
+    Option CoupledExchangeHistory.RecordedStage := do
+  let fields ← Fields.object? ["model", "exchange", "start", "finish", "received", "after"] value
+  let model ← sourceIndex? (← Fields.field? fields "model")
+  let exchange ← sourceIndex? (← Fields.field? fields "exchange")
+  let start ← Fields.rational? bits (← Fields.field? fields "start")
+  let finish ← Fields.rational? bits (← Fields.field? fields "finish")
+  let received ← state? bits (← Fields.field? fields "received")
+  let after ← state? bits (← Fields.field? fields "after")
+  return ⟨⟨model, exchange, start, finish⟩, ⟨received, after⟩⟩
+
+private def channels? (bits : Nat) (value : Value) : Option CoupledExchangeHistory.Channels := do
+  let fields ← Fields.object? ["initial", "solver", "interface"] value
+  return ⟨← state? bits (← Fields.field? fields "initial"),
+    ← state? bits (← Fields.field? fields "solver"),
+    ← state? bits (← Fields.field? fields "interface")⟩
+
+private def checkpoint? (bits : Nat) (value : Value) : Option CoupledExchangeHistory.Checkpoint := do
+  let fields ← Fields.object? ["reference", "candidate", "channels"] value
+  return ⟨← state? bits (← Fields.field? fields "reference"),
+    ← state? bits (← Fields.field? fields "candidate"),
+    ← channels? bits (← Fields.field? fields "channels")⟩
+
+structure ExchangeInputs where
+  observations : CoupledExchangeHistory.Originals
+  reported : List CoupledExchangeHistory.Checkpoint
+
+/-- Decode the original submitted observations and full report. The selected
+scientific model and error limits are separate verifier inputs. -/
+def decodeExchange (bits : Nat) (value : Value) : Option ExchangeInputs := do
+  let fields ← Fields.object? ["format", "clock", "initial_source", "initial_field",
+    "stages", "checkpoints"] value
+  Fields.literal? "geolean-affine-coupled-exchange-originals/1" (← Fields.field? fields "format")
+  let clock ← sourceIndex? (← Fields.field? fields "clock")
+  let initialSource ← sourceIndex? (← Fields.field? fields "initial_source")
+  let initialField ← state? bits (← Fields.field? fields "initial_field")
+  let stages ← Fields.array? (recordedStage? bits) (← Fields.field? fields "stages")
+  let reported ← Fields.array? (checkpoint? bits) (← Fields.field? fields "checkpoints")
+  return ⟨⟨clock, initialSource, initialField, stages⟩, reported⟩
+
+theorem decoded_exchange_original {bits : Nat} {packet : Bytes} {limits : Limits}
+    {inputs : ExchangeInputs} (read : Fields.decodeBytes (decodeExchange bits) packet limits = some inputs) :
+    ∃ original, Grammar.ByteDocument packet original ∧ Grammar.Admissible limits packet original ∧
+      decodeExchange bits original = some inputs :=
+  Fields.decodeBytes_sound read
+
 #print axioms Budget.acceptsBytes_exact
 #print axioms Budget.admit_exact
+#print axioms decoded_exchange_original
 
 end GeoLean.Dynamics.RegisteredReplay
