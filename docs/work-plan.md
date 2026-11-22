@@ -1396,8 +1396,10 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W42-A01-FIXTURE-NEGATIVE` uses CHANGE-04 and the positive fixture.
   Original-byte edits to load, candidate, requested radius and flux
   divergence are refused with their exact typed causes.
-- `GL-W42-A01-AUDIT` uses both original replays. Record the real
-  coercive weak problem, exact rational residual and open dependencies.
+- `GL-W42-A01-AUDIT` uses both original replays. The local audit records
+  the actual coercive weak problem, exact rational residual and four
+  original-byte refusals. Installed input and W41-A01 and W38-A01
+  handoffs remain open.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

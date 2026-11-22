@@ -24,13 +24,63 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W42-A01-REPLAY-POSITIVE",
-      "GL-W42-A01-REPLAY-NEGATIVE"
+      "GL-W42-A01-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W38-A01-HANDOFF"
     ],
-    "procedure": "Match original source and decoder proof, exact rational energy bound, continuum coercive problem, fixture failure modes and remaining installed prerequisites.",
-    "task": "GL-W42-A01-AUDIT"
+    "missing": [
+      "Exact independent installed source model, packet and request under the selected candidate.",
+      "Independent resource evidence and scientific scope for the chosen boundary/model family.",
+      "Candidate handoffs GL-W41-A01 and GL-W38-A01."
+    ],
+    "procedure": "Select independently approved installed model originals and exact separate claim, check prior formal handoffs, and replay the proof for that exact selection.",
+    "status": "open",
+    "task": "GL-W42-A01-HANDOFF"
   },
   "format": "geolean-local-oracle-free-fem/1",
+  "local_audit": {
+    "checked": {
+      "GL-W42-A01-CHANGE-01": {
+        "diagnostic_sha256": "sha256:eaca882a8a3ff554a70e2c0c784ebd5acac3924b5b1570dda84d4fc4d13903e2",
+        "named_declarations_passed": 1,
+        "source_revision": "8fdabeb"
+      },
+      "GL-W42-A01-CHANGE-02": {
+        "diagnostic_sha256": "sha256:75f7418f59bce083984498ed7590ddf8040b6b32607e677477aa1b4745d1cb1c",
+        "named_declarations_passed": 1,
+        "source_revision": "435feab"
+      },
+      "GL-W42-A01-CHANGE-03": {
+        "diagnostic_sha256": "sha256:703fc6088a47c5ab2399ea3f30e6cbd501bae9b2793a6fa49105b021112fe931",
+        "named_declarations_passed": 1,
+        "source_revision": "db9401a"
+      },
+      "GL-W42-A01-CHANGE-04": {
+        "diagnostic_sha256": "sha256:fbf99d37ecfa5b31bee5d450f275044682759042f8a92abb49e8667289c02037",
+        "named_declarations_passed": 2,
+        "source_revision": "50ef48f"
+      },
+      "GL-W42-A01-FIXTURE-NEGATIVE": {
+        "diagnostic_sha256": "sha256:c7678f77dfa6d0ead56965b7ad2760a014fce62016fbd0360c87ebfe706ec628",
+        "named_declarations_passed": 7,
+        "source_revision": "46dbc91"
+      },
+      "GL-W42-A01-FIXTURE-POSITIVE": {
+        "diagnostic_sha256": "sha256:7e3d7ebb5c6679e4178d4d463e8526450fbb15c5cc1c56cf4b1087e06e2f402f",
+        "named_declarations_passed": 3,
+        "source_revision": "2ee7efd"
+      }
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "remaining": [
+      "Exact independent installed source model, packet and request under the selected candidate.",
+      "Independent resource evidence and scientific scope for the chosen boundary/model family.",
+      "Candidate handoffs GL-W41-A01 and GL-W38-A01."
+    ],
+    "scope": "Original unit triangle, independently declared load 3 and diffusion 2, zero nodal candidate, rational residual majorant and actual unique coercive weak solution. Four original-byte changes have distinct typed refusal.",
+    "task": "GL-W42-A01-AUDIT"
+  },
   "negative_fixture": {
     "audit": {
       "GeoLean.OriginalFEMWeakSolutionFixture.computed_original_residual_and_requested_radius": {
@@ -198,6 +248,14 @@
     "source": "tests/lean/accept/OriginalFEMWeakSolution.lean",
     "source_sha256": "sha256:68f919f58c8403a7dbe5a1b373410a6684b073b52d8439ed94222784a5efe56a",
     "task": "GL-W42-A01-FIXTURE-POSITIVE"
+  },
+  "prior_standalone_baseline": {
+    "accepted": 63,
+    "diagnostic_sha256": "sha256:fe4289ff0a8e518c49a444e53001eaf962fdf2805e2f6ca4be8f697046101ad7",
+    "expected_refusals": 17,
+    "named_axiom_checks": 301,
+    "revision": "72fc47c3c73d92c86f4754c4acb53d80e6087237",
+    "source_fixture_input_runner_files": 815
   },
   "scope": {
     "contracts": [
