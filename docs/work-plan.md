@@ -1394,8 +1394,10 @@ formal consumers and preserve original theorem statements and provenance.
   Staged replay is equal to ordinary original replay after the two
   independently checked source decodes.
 - `GL-W42-A01-FIXTURE-NEGATIVE` uses CHANGE-04 and the positive fixture.
-  Refuse altered original load, candidate, radius and flux divergence
-  with the corresponding typed replay result.
+  Original-byte edits to load, candidate, requested radius and flux
+  divergence are refused with their exact typed causes.
+- `GL-W42-A01-AUDIT` uses both original replays. Record the real
+  coercive weak problem, exact rational residual and open dependencies.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

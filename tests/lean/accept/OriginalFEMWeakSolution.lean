@@ -1,4 +1,5 @@
 import GeoLean.FEM.SourceWire
+import Mathlib.Tactic.Eval
 
 namespace GeoLean.OriginalFEMWeakSolutionFixture
 open GeoLean.FEM.Source GeoLean.FEM.Source.Wire
@@ -67,8 +68,55 @@ theorem independently_declared_load_has_unique_weak_solution :
       selectedClaim.Holds 1 ∧ ∃ good : model.Good 1, (model.problem good).Defined :=
   checked.oracle_free_weak_solution
 
+private def foreignLoad : String := eval% (originalRequest.replace r#""loads":["3/1"]"# r#""loads":["4/1"]"#)
+private def foreignCandidate : String :=
+  eval% (originalRequest.replace r#""nodal_values":["0/1","0/1","0/1"]"# r#""nodal_values":["0/1","0/1","1/1"]"#)
+private def narrowRadius : String := eval% (originalRequest.replace r#""energy_radius":"1/2""# r#""energy_radius":"1/4""#)
+private def falseDivergence : String := eval% (originalPacket.replace r#""flux_drifts":["-3/2"]"# r#""flux_drifts":["-1/1"]"#)
+
+theorem substituted_original_load_refused :
+    replay (bytes originalPacket) (bytes foreignLoad) limits 4096 1 = .error .differentProblem := by
+  have decoded : Fields.decodeBytes (decodeClaim 4096 1) (bytes foreignLoad) limits =
+      some {selectedClaim with model := {model with loads := [4]}} := by decide +kernel
+  rw [replay_decoded_inputs packet_loaded decoded]
+  rfl
+
+theorem substituted_original_candidate_refused :
+    replay (bytes originalPacket) (bytes foreignCandidate) limits 4096 1 = .error .differentProblem := by
+  have decoded : Fields.decodeBytes (decodeClaim 4096 1) (bytes foreignCandidate) limits =
+      some {selectedClaim with candidate := ⟨[0, 0, 1]⟩} := by decide +kernel
+  rw [replay_decoded_inputs packet_loaded decoded]
+  rfl
+
+theorem narrower_original_radius_refused :
+    replay (bytes originalPacket) (bytes narrowRadius) limits 4096 1 = .error .radius := by
+  have decoded : Fields.decodeBytes (decodeClaim 4096 1) (bytes narrowRadius) limits =
+      some {selectedClaim with radius := 1 / 4} := by decide +kernel
+  have exactProblem : selectedPacket.model = selectedClaim.model ∧ selectedPacket.candidate =
+      selectedClaim.candidate := ⟨rfl, rfl⟩
+  have valid : selectedPacket.witness.Valid selectedPacket.model selectedPacket.candidate 1 := valid_witness
+  have tooNarrow : ¬ selectedPacket.witness.radius ≤ (1 / 4 : ℚ) := by decide +kernel
+  rw [replay_decoded_inputs packet_loaded decoded, checkDecoded, dif_pos exactProblem, dif_pos valid,
+    dif_neg tooNarrow]
+  rfl
+
+theorem false_flux_divergence_refused :
+    replay (bytes falseDivergence) (bytes originalRequest) limits 4096 1 = .error .numerical := by
+  let invalid : Witness := {witness with fluxDrifts := [-1]}
+  have decoded : Fields.decodeBytes (decodePacket 4096 1) (bytes falseDivergence) limits =
+      some {selectedPacket with witness := invalid} := by decide +kernel
+  have exactProblem : selectedPacket.model = selectedClaim.model ∧ selectedPacket.candidate =
+      selectedClaim.candidate := ⟨rfl, rfl⟩
+  have unbalanced : ¬ invalid.Valid selectedPacket.model selectedPacket.candidate 1 := by decide +kernel
+  rw [replay_decoded_inputs decoded request_loaded, checkDecoded, dif_pos exactProblem, dif_neg unbalanced]
+  rfl
+
 #print axioms exact_original_packet_and_claim_replayed
 #print axioms computed_original_residual_and_requested_radius
 #print axioms independently_declared_load_has_unique_weak_solution
+#print axioms substituted_original_load_refused
+#print axioms substituted_original_candidate_refused
+#print axioms narrower_original_radius_refused
+#print axioms false_flux_divergence_refused
 
 end GeoLean.OriginalFEMWeakSolutionFixture
