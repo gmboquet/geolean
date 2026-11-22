@@ -368,8 +368,8 @@
     },
     "lean/GeoLean/FEM/MixedSquareReplay.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "7cce418b42a544037fe85ce7c7aa53db8c32e97ff6c826d028ac15a77720d964",
-      "adaptation": "Reconstruct and verify the selected-continuum FEM claim from the original numerical report and separate request."
+      "standalone_sha256": "3a1dd8e16834cb910cb0cc52ca7048c81672a353014e74af49a76a7116f13aa8",
+      "adaptation": "Reconstruct and verify the selected-continuum FEM claim from the original numerical report and separate request. Exposes the exact resolved physical context of the same original mixed FEM solve and quantity under the actual restricted mesh measure."
     },
     "lean/GeoLean/FEM/Mollifier.lean": {
       "source": "scicert/proofs/SciCert/FEM/Mollifier.lean",

@@ -1453,8 +1453,12 @@ formal consumers and preserve original theorem statements and provenance.
   FEM report and separate request. Bind the actual selected mesh,
   material, boundary, assembly, measure and continuum QoI.
   [Resolved FEM context](../release/formal-handoffs/GL-W42-A04/local-resolved-fem-context.json)
-- `GL-W42-A04-CHANGE-01` uses SCOPE. Recover the exact physical context
-  and QoI from the same original decoded and checked system.
+- `GL-W42-A04-CHANGE-01` uses SCOPE. The same exact selected mesh,
+  material, boundary, loads and QoI determine the assembled and
+  continuous domains and their volume measure.
+- `GL-W42-A04-CHANGE-02` uses CHANGE-01. Bind that resolved physical
+  context and the actual enclosure to the same two original byte inputs.
+
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

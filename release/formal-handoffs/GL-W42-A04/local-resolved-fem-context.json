@@ -1,12 +1,37 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W42-A04-SCOPE"
+      "GL-W42-A04-CHANGE-01"
     ],
-    "procedure": "Expose the exact original resolved material, boundary, load, assembled solve and QoI together with its actual restricted real mesh measure in one owned Lean result.",
-    "task": "GL-W42-A04-CHANGE-01"
+    "exit_evidence": "One exact source-bound proposition for real original context and mathematical claim, with safe projection to the existing interface.",
+    "procedure": "Add an original-byte composed theorem carrying resolved context plus original mathematical enclosures and allow existing formal consumers to recover their unchanged original proof scope.",
+    "source": "lean/GeoLean/FEM/MixedSquareReplay.lean",
+    "task": "GL-W42-A04-CHANGE-02"
   },
   "format": "geolean-local-resolved-fem-context/1",
+  "resolved_mixed_fem_context": {
+    "audit": {
+      "GeoLean.FEM.MixedSquareReplay.Checks.resolved_context": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "94b3526684747ec99df8e9f380e4e62a7e61af80",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W42ResolvedMixedContext.olean PROJECT/lean/GeoLean/FEM/MixedSquareReplay.lean",
+    "compiled_object_sha256": "sha256:938aba04cdd37bfc5bb7f7ed236ed0867fb87641482ad619205f287a48992251",
+    "depends_on": [
+      "GL-W42-A04-SCOPE"
+    ],
+    "source": "lean/GeoLean/FEM/MixedSquareReplay.lean",
+    "source_sha256": "sha256:3a1dd8e16834cb910cb0cc52ca7048c81672a353014e74af49a76a7116f13aa8",
+    "statement": "The accepted real mixed FEM context retains the entire exact original mesh, exact material and boundary records, Dirichlet values, actual loads, derived row and QoI of the independent request. The continuum measure is the restricted volume of those physical cells.",
+    "task": "GL-W42-A04-CHANGE-01"
+  },
   "scope": {
     "contracts": [
       "scicert-e2e-two-cell-numerics-result/0.1",
