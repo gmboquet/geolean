@@ -50,12 +50,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W44-A01-DEPENDENCE-CHANGE-02"
+      "GL-W44-A01-DEPENDENCE-CHANGE-03"
     ],
-    "exit_evidence": "Proof-bearing dependent-risk replay from original selected and reported bytes, with conditional law/event interpretation maintained.",
-    "procedure": "Decode original common law, event identities, marginal warrant identities, exact ordered uses, risk cap and reported endpoints under strict byte and rational bounds. Replay via the typed verifier and expose original use through the public library.",
-    "source": "lean/GeoLean/Statistics/DependentRiskSource.lean",
-    "task": "GL-W44-A01-DEPENDENCE-CHANGE-03"
+    "exit_evidence": "Positive original replay and exact non-enumerative measurable reference whose true success probability is 17/20.",
+    "procedure": "Use a continuous uniform law with disjoint left and right tails and two uses of the same left-tail event. Bind exact original request/packet and measured tail proofs. Compare true union coverage with the incorrect product-of-marginals result.",
+    "source": "tests/lean/accept/DependentRiskSource.lean",
+    "task": "GL-W44-A01-DEPENDENCE-CHANGE-04"
   },
   "dependent_coverage_with_exact_report": {
     "audit": {
@@ -99,6 +99,38 @@
     "task": "GL-W44-A01-DEPENDENCE-CHANGE-02"
   },
   "format": "geolean-local-general-statistical-families/1",
+  "original_dependent_risk_replay": {
+    "audit": {
+      "GeoLean.Statistics.DependentRiskSource.OriginalCertificate.coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DependentRiskSource.OriginalCertificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c58531154d79e40bd77e26fbb85a656c7c3d49f9",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44DependentOriginal.olean PROJECT/lean/GeoLean/Statistics/DependentRiskSource.lean",
+    "compiled_object_sha256": "sha256:f825eb463cac3ff0cc0b8db8daf83dfeed3b0186542783120b955266debb1931",
+    "depends_on": [
+      "GL-W44-A01-DEPENDENCE-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Statistics/DependentRiskSource.lean",
+    "source_sha256": "sha256:81d2786a8a3ba7a890cec767126707e14c9d423da908aa78c090d06fb69b7716",
+    "statement": "The strict source path preserves the exact original independent declaration, marginal proofs, law and uses, plus the separate original claimed bounds. The resulting public certificate derives a conditional continuum probability statement from those exact byte shapes and the independent interpretation.",
+    "task": "GL-W44-A01-DEPENDENCE-CHANGE-03"
+  },
   "scope": {
     "depends_on": [
       "GL-W43-LANG01-DF04-AUDIT"

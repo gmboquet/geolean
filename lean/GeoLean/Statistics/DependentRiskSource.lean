@@ -1,5 +1,7 @@
 import GeoLean.General.ScientificTypes
+import GeoLean.Scientific.Measures
 import GeoLean.Statistics.Risk
+import GeoLean.Wire.Fields
 
 /-! Source-indexed risk accounting for reused events on one joint law. -/
 namespace GeoLean.Statistics.DependentRiskSource
@@ -129,6 +131,8 @@ structure Certificate (selected : Declaration) (packet : Packet) : Type where
   exact_report : packet.report = selected.report
 
 inductive Failure where
+  | requestRejected
+  | packetRejected
   | scopeMismatch
   | invalidRiskPlan
   | reportMismatch
@@ -154,6 +158,75 @@ theorem Certificate.coverage {Ω : Type*} [MeasurableSpace Ω] {selected : Decla
     selected.dependent_success certificate.valid interpretation⟩
   exact_mod_cast certificate.valid.2.2.2.2.2.1
 
+open GeoLean.Wire
+
+private def source? (value : Value) : Option SourceIndex := do
+  let fields ← Fields.object? ["sha256", "bytes"] value
+  let .string digest ← Fields.field? fields "sha256" | none
+  let bytes ← Fields.natural? 9223372036854775807 (← Fields.field? fields "bytes")
+  guard (GeoLean.Scientific.Measures.digestSyntax digest ∧ 0 < bytes)
+  return ⟨digest, bytes⟩
+
+private def risk? := Fields.rational? 256
+
+private def marginal? (value : Value) : Option Marginal := do
+  let fields ← Fields.object? ["event", "warrant", "risk"] value
+  return ⟨← source? (← Fields.field? fields "event"), ← source? (← Fields.field? fields "warrant"),
+    ← risk? (← Fields.field? fields "risk")⟩
+
+def decodeDeclaration (value : Value) : Option Declaration := do
+  let fields ← Fields.object? ["law", "uses", "marginals", "maximum_risk"] value
+  return ⟨← source? (← Fields.field? fields "law"), ← Fields.array? source? (← Fields.field? fields "uses"),
+    ← Fields.array? marginal? (← Fields.field? fields "marginals"), ← risk? (← Fields.field? fields "maximum_risk")⟩
+
+def decodeRequest (value : Value) : Option Declaration := do
+  let fields ← Fields.object? ["format", "declaration"] value
+  Fields.literal? "geolean-dependent-risk-request/1" (← Fields.field? fields "format")
+  decodeDeclaration (← Fields.field? fields "declaration")
+
+def decodePacket (value : Value) : Option Packet := do
+  let fields ← Fields.object? ["format", "declaration", "report"] value
+  Fields.literal? "geolean-dependent-risk-report/1" (← Fields.field? fields "format")
+  let declared ← decodeDeclaration (← Fields.field? fields "declaration")
+  let report ← Fields.object? ["failure_upper", "success_lower"] (← Fields.field? fields "report")
+  return ⟨declared, ⟨← risk? (← Fields.field? report "failure_upper"),
+    ← risk? (← Fields.field? report "success_lower")⟩⟩
+
+structure OriginalCertificate (requestBytes packetBytes : List UInt8) (limits : Limits) where
+  selected : Declaration
+  packet : Packet
+  original_request : Fields.decodeBytes decodeRequest requestBytes limits = some selected
+  original_packet : Fields.decodeBytes decodePacket packetBytes limits = some packet
+  checked : Certificate selected packet
+
+def replay (requestBytes packetBytes : List UInt8) (limits : Limits) :
+    Except Failure (OriginalCertificate requestBytes packetBytes limits) :=
+  match requestExact : Fields.decodeBytes decodeRequest requestBytes limits with
+  | none => .error .requestRejected
+  | some selected =>
+    match packetExact : Fields.decodeBytes decodePacket packetBytes limits with
+    | none => .error .packetRejected
+    | some packet =>
+      (check selected packet).map (fun checked => ⟨selected, packet, requestExact, packetExact, checked⟩)
+
+theorem OriginalCertificate.original_documents {requestBytes packetBytes : List UInt8} {limits : Limits}
+    (certificate : OriginalCertificate requestBytes packetBytes limits) :
+    (∃ value, Grammar.ByteDocument requestBytes value ∧ Grammar.Admissible limits requestBytes value ∧
+      decodeRequest value = some certificate.selected) ∧
+    (∃ value, Grammar.ByteDocument packetBytes value ∧ Grammar.Admissible limits packetBytes value ∧
+      decodePacket value = some certificate.packet) :=
+  ⟨Fields.decodeBytes_sound certificate.original_request, Fields.decodeBytes_sound certificate.original_packet⟩
+
+theorem OriginalCertificate.coverage {Ω : Type*} [MeasurableSpace Ω]
+    {requestBytes packetBytes : List UInt8} {limits : Limits}
+    (certificate : OriginalCertificate requestBytes packetBytes limits)
+    (interpretation : Interpretation (Ω := Ω) certificate.selected) :
+    let bad := eventUnion interpretation.event certificate.selected.uses
+    interpretation.law.real bad ≤ (certificate.packet.report.failureUpper : ℝ) ∧
+      (certificate.packet.report.failureUpper : ℝ) ≤ (certificate.selected.maximumRisk : ℝ) ∧
+      (certificate.packet.report.successLower : ℝ) ≤ interpretation.law.real badᶜ :=
+  certificate.checked.coverage interpretation
+
 #print axioms eventUnion_cons
 #print axioms Declaration.same_events
 #print axioms Declaration.dependent_union
@@ -161,5 +234,7 @@ theorem Certificate.coverage {Ω : Type*} [MeasurableSpace Ω] {selected : Decla
 #print axioms measurable_eventUnion
 #print axioms Declaration.dependent_success
 #print axioms Certificate.coverage
+#print axioms OriginalCertificate.original_documents
+#print axioms OriginalCertificate.coverage
 
 end GeoLean.Statistics.DependentRiskSource
