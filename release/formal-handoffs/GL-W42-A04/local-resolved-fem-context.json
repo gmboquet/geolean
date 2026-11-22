@@ -1,11 +1,10 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W42-A04-SCOPE",
-      "GL-W42-A04-CHANGE-03"
+      "GL-W42-A04-FIXTURE-POSITIVE"
     ],
-    "procedure": "Match both archived source bytes, exact numerical bounds, method proof object and generated semantic theorem evidence in a concrete retained fixture.",
-    "task": "GL-W42-A04-FIXTURE-POSITIVE"
+    "procedure": "Use the retained runner's independent single-field request edits to test foreign constant tensors, boundary assignments and gradient quantity weights under the same labels and original report.",
+    "task": "GL-W42-A04-FIXTURE-NEGATIVE"
   },
   "format": "geolean-local-resolved-fem-context/1",
   "owned_original_context_proof_ingress": {
@@ -60,6 +59,55 @@
       "geolean/core/registered_fem_native.py": "sha256:9c08469ff784c17ff40a7f1ea47ab59cd16d2873bb6665e322eb05c67f440faa"
     },
     "task": "GL-W42-A04-CHANGE-03"
+  },
+  "positive_fixture": {
+    "assertion_diagnostic_sha256": "sha256:75f090c8ee079298a62d33d49359223573debda52383de3d62c2e35e3a1dc6bf",
+    "assertion_object_sha256": "sha256:59280589b483af44fae5c851d0d0d6447d2fd1c0fba0e9aa18bdaa2899256414",
+    "assertion_source_sha256": "sha256:5fed97aa5a2fe85f9c6c1bba0e2784fca40e58406c4f4874da607c96da217c18",
+    "audit": {
+      "GeoLean.ResolvedMixedContextFixture.absolute_bound_and_exact_scientific_inputs": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ResolvedMixedContextFixture.resolved_original_report_and_request": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ResolvedMixedContextFixture.same_actual_measure_and_continuum_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "depends_on": [
+      "GL-W42-A04-SCOPE",
+      "GL-W42-A04-CHANGE-03"
+    ],
+    "execution": "Render the retained exact two-cell inputs with geolean.core.mixed_square_native.render_source using coordinate 3/16, discrete output 3/32 and low and high bounds -125/64 and 131/64. Compile under Lake with the exact updated MixedSquareReplay.olean, then import the compiled original and audit its resolved context and continuum consequence.",
+    "generated_diagnostic_sha256": "sha256:84dec1582b104ef366fafa5626f728579f305e7ac1ff7d4cb6f3bddf29e53581",
+    "generated_object_sha256": "sha256:677021bde0a06b8a18b09c024e5fe0c9689c3848dbd1f21deb162db25f5933fc",
+    "generated_proof_sha256": "sha256:31b3ce2ac43066625bd44e92f6920d0a39303f8d6beaa444226fddc2ce4e8c39",
+    "originals": {
+      "tests/fixtures/e2e_two_cell/numerical_result.json": "sha256:0eb53500ca6e98ad4a68f24c2e90434dde5bc22b05e2bc05d1a131a59a76530b",
+      "tests/fixtures/e2e_two_cell/request.json": "sha256:a2ac87d7d7d36907b7bbdaae7b9ada10c587d530598be9f2094e98f2c4fce1f8"
+    },
+    "scope": "The original affine-remapped report and separate request certify the exact two loads, identity tensors, mixed Dirichlet/Neumann boundary, actual physical volume restriction, discrete solver and continuum QoI.",
+    "source_revision": "bb7ce126ec3aed16b649675bcdaf184f958f4ac7",
+    "task": "GL-W42-A04-FIXTURE-POSITIVE"
   },
   "resolved_mixed_fem_context": {
     "audit": {
