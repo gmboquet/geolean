@@ -1259,9 +1259,11 @@ formal consumers and preserve original theorem statements and provenance.
   The original proof cannot authorize a withdrawn scope or changed
   regime, domain, closure or ordered assumption roster. An excessive
   flux lacks the required applicability proof.
-- `GL-W40-PIL01-AUDIT` requires the positive and negative replays.
-  Match the actual proof to the versioned scope and record the
-  independently authorized installed and field premises.
+- `GL-W40-PIL01-AUDIT` requires positive and negative replay.
+  The local audit covers the exact two-cell transfer and its six
+  refusal controls. Candidate review still requires
+  `GL-W39-A01-HANDOFF`, independent current approval and actual
+  scoped applicability and method proofs for the selected regimes.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
