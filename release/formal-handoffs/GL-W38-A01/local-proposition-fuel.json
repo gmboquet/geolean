@@ -243,13 +243,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-58",
-      "GL-W38-A01-CHANGE-60"
+      "GL-W38-A01-CHANGE-41",
+      "GL-W38-A01-CHANGE-50"
     ],
-    "exit_evidence": "The accepted fixture binds its original process and domain while all independent guard changes fail.",
-    "procedure": "Extend the original Fourier process fixture with its declared model, physical domain and typed boundary. Check acceptance and separate refusals for a missing process, changed model-space domain and changed boundary.",
-    "source": "tests/lean/accept/ConstitutiveLawSource.lean",
-    "task": "GL-W38-A01-CHANGE-61"
+    "exit_evidence": "The theorem carries the same finite axis count and agrees on every original rational point.",
+    "procedure": "Extend the selected original rectangular domain to the actual real coordinate carrier and prove exact rational-membership reflection. Keep the original frame size and lower and upper coordinates.",
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "task": "GL-W38-A01-CHANGE-62"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -1323,6 +1323,116 @@
     "source_sha256": "sha256:bbaee928cf416befc4cb0ae550a9a6f22d3a66080690cbd7ba297eb7d1c714b7",
     "statement": "Physical model admission is equivalent to exact model-space and flux-space domain agreement, actual membership of the original selected process, and exact declared boundary agreement.",
     "task": "GL-W38-A01-CHANGE-59"
+  },
+  "physical_model_fixture": {
+    "audit": {
+      "GeoLean.ConstitutiveLawSourceFixture.actual_darcy_flux": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.actual_fourier_flux": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_flux_regularity_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_material_dimension_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_material_frame_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_model_boundary_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_model_space_domain_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_residual_unit_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_darcy_admitted": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_fourier_admitted": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_fourier_conservation_admitted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_fourier_flux_type": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.missing_original_process_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.original_physical_model_admitted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "cdeeb783c39b9aaf4c41b7cbf06062ecf526b7b3",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38PhysicalModelFixture.olean tests/lean/accept/ConstitutiveLawSource.lean",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-58",
+      "GL-W38-A01-CHANGE-60"
+    ],
+    "diagnostic_sha256": "sha256:7eecd9ae6399f47cb130a5be82bfeb9804dd45ed6220649d0bd9339ffd50cbd7",
+    "object_sha256": "sha256:315ba77cfff5598ec606ac0db461dff3e312d9837d69d1cdb9a72073416e7100",
+    "scope": "The original Fourier model admits the exact selected process, dependent typed wall and common domain. Missing process, changed model-space domain and changed boundary trigger independent refusals.",
+    "source": "tests/lean/accept/ConstitutiveLawSource.lean",
+    "source_sha256": "sha256:7e50f088bb1c3d753a9b89a209846a15cd2a8073580f9f2fae08c02346c622c8",
+    "task": "GL-W38-A01-CHANGE-61"
   },
   "physical_model_source": {
     "audit": {

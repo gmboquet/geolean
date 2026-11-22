@@ -86,6 +86,50 @@ theorem actual_fourier_flux : fourierLaw.fluxValue (fun _ _ => 3) (fun _ => 4) �
 theorem actual_darcy_flux : darcyLaw.fluxValue (fun _ _ => 7) (fun _ => 2) ⟨0, by decide +kernel⟩ = -14 := by
   decide +kernel
 
+private def process : SteadyConservation :=
+  (SteadyConservation.check source stateSpace fluxSpace fourierLaw heatSource heatResidual).get
+    (by decide +kernel)
+
+private def walls : Boundary := ⟨⟨"walls", 0⟩, domain, ["wall"]⟩
+private def wall : BoundaryCondition := ⟨"wall", .dirichlet, temperature.unit⟩
+
+private def boundary : TypedBoundary domain process.stateSpace :=
+  ⟨⟨"boundary", 0⟩, walls, rfl, rfl, [wall], by
+    intro condition membership _
+    have exactWall : condition = wall := List.mem_singleton.mp membership
+    subst condition
+    rfl⟩
+
+private def space : ScientificSpace :=
+  ⟨⟨"space", 0⟩, 1, temperature.unit, domain.frame, domain, walls, by decide⟩
+
+private def law : ProbabilityLaw := ⟨⟨"law", 0⟩, "registered", space, space⟩
+private def model : Model := ⟨⟨"model", 0⟩, space, law, walls, [process], []⟩
+
+theorem original_physical_model_admitted :
+    (PhysicalModel.check model domain process boundary).map
+        (fun result => (result.model, result.domain, result.process, result.typedBoundary.boundary)) =
+      some (model, domain, process, walls) := by
+  decide +kernel
+
+theorem missing_original_process_refused :
+    (PhysicalModel.check {model with processes := []} domain process boundary).isNone = true := by
+  decide +kernel
+
+theorem changed_model_space_domain_refused :
+    (PhysicalModel.check {model with space := {space with domain := {domain with identifier := "other"}}}
+      domain process boundary).isNone = true := by
+  decide +kernel
+
+theorem changed_model_boundary_refused :
+    (PhysicalModel.check {model with boundary := {walls with regions := ["outlet"]}}
+      domain process boundary).isNone = true := by
+  decide +kernel
+
+#print axioms original_physical_model_admitted
+#print axioms missing_original_process_refused
+#print axioms changed_model_space_domain_refused
+#print axioms changed_model_boundary_refused
 #print axioms actual_fourier_flux
 #print axioms actual_darcy_flux
 #print axioms exact_fourier_conservation_admitted
