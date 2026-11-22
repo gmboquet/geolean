@@ -1274,7 +1274,11 @@ formal consumers and preserve original theorem statements and provenance.
   and an unresolved contribution has no allowance.
 - `GL-W41-A03-CHANGE-02` uses CHANGE-01. Check every channel and
   prove that the sum of checked allowances bounds the stated exact
-  error decomposition.
+  error decomposition. One unresolved channel prevents total admission.
+- `GL-W41-A03-CHANGE-03` uses CHANGE-02. Supply the algebraic
+  allowance directly from the original discrete operator, right-hand
+  side and exact solution and candidate correspondence. Keep all
+  other channel evidence explicit.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

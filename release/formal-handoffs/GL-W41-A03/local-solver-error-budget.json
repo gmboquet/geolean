@@ -1,12 +1,53 @@
 {
-  "continuation": {
+  "complete_proof_backed_budget": {
+    "audit": {
+      "GeoLean.General.CheckedSolverErrorBudget.check_accepts": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.CheckedSolverErrorBudget.refuses_unresolved": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.CheckedSolverErrorBudget.sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "80e047749767e41f48ae74bff4763a8acad15cc8",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W41SolverErrorBudget.olean PROJECT/lean/GeoLean/General/SolverCertificates.lean",
+    "compiled_object_sha256": "sha256:c92e0a4d78a1899dba56e20b075e059fbb5a93ebc20f94594904cee0bf0ad728",
     "depends_on": [
       "GL-W41-A03-CHANGE-01"
     ],
-    "exit_evidence": "A total radius only when all channels have evidence, and a theorem using the exact difference decomposition.",
-    "procedure": "Check the seven-channel roster for complete proof-backed allowances. Prove that the sum bounds the exact reported error given the stated decomposition.",
     "source": "lean/GeoLean/General/SolverCertificates.lean",
+    "source_sha256": "sha256:74ce62f08787e64c081dc1b10f39a12e950a990df82c213e56454e39e639b5ce",
+    "statement": "An aggregate solver budget is checked exactly when all seven differences have proof-backed radii. Under the exact decomposition, the sum of radii bounds the absolute difference between reference and reported values.",
     "task": "GL-W41-A03-CHANGE-02"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W41-A03-CHANGE-02"
+    ],
+    "exit_evidence": "The original stability and residual proof supplies only the verified algebraic radius in the complete budget.",
+    "procedure": "Connect the exact original discrete system solution and candidate coordinate to the algebraic channel, keeping all remaining physical and numerical channel witnesses explicit.",
+    "source": "lean/GeoLean/General/SolverCertificates.lean",
+    "task": "GL-W41-A03-CHANGE-03"
   },
   "format": "geolean-local-solver-error-budget/1",
   "proof_backed_channel_allowance": {
