@@ -1960,10 +1960,12 @@ formal consumers and preserve original theorem statements and provenance.
   change of measure, square-integrable unbounded weights and the exact
   scope of the numerical and conditional probability guarantees in the
   [rare-event evidence ledger](../release/formal-handoffs/GL-W44-A01/local-unbounded-importance.json).
-- `GL-W44-A01-RARE-CHANGE-01` uses RARE-SCOPE. Bind the density to the
-  original target measure restricted to the selected event. Show local
-  absolute continuity and prove the finite density's expectation equals
-  the target event probability.
+- `GL-W44-A01-RARE-CHANGE-01` uses RARE-SCOPE. The exact event-target
+  restriction is the proposal with its finite density. Prove local
+  support and its real expected weight equals the target probability.
+- `GL-W44-A01-RARE-CHANGE-02` uses RARE-CHANGE-01. Under the selected
+  proposal product law, prove each draw retains square integrability,
+  expectation and variance. Expose product-coordinate independence.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
