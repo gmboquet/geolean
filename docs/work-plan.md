@@ -729,8 +729,12 @@ formal consumers and preserve original theorem statements and provenance.
   Both original samples map to an exact output of mass one. The other
   output has mass zero.
 - `GL-W38-A04-CHANGE-34` depends on CHANGE-30, CHANGE-32 and
-  CHANGE-33. Add the actual original law and image PMF roots to the
-  matrix and resolve both exact checked correspondences.
+  CHANGE-33. The law and variable rows resolve the actual finite PMF
+  and its exact image in the full 139-name matrix.
+- `GL-W38-A04-CHANGE-35` depends on CHANGE-11 and CHANGE-34. In
+  `General/ScientificTypes.lean`, use the existing matrix
+  and inverse witnesses to prove both actual difference frame
+  round trips on exact finite coordinates.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)

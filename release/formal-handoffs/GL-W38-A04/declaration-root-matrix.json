@@ -249,13 +249,15 @@
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.Scientific.Predicates.experimentSample",
-        "GeoLean.Scientific.Predicates.experimentLaw"
+        "GeoLean.Scientific.Predicates.experimentLaw",
+        "GeoLean.General.RandomVariable.imagePMF"
       ],
       "existing_adapters": [
         "GeoLean.Scientific.Predicates.experimentSample_eq",
-        "GeoLean.Scientific.Predicates.experiment_sample_mean"
+        "GeoLean.Scientific.Predicates.experiment_sample_mean",
+        "GeoLean.General.RandomVariable.checked_image_mass"
       ],
-      "open": "Bind a selected original variable, its output space and its measurability to the actual law."
+      "open": "Bind the selected exact random-variable map and original data to the installed scientific request. The finite law now has its exact output probability masses."
     },
     {
       "constructor": "law",
@@ -263,12 +265,15 @@
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.Scientific.Predicates.experimentLaw",
-        "GeoLean.Scientific.Predicates.MeanCoverage"
+        "GeoLean.Scientific.Predicates.MeanCoverage",
+        "GeoLean.General.FiniteLawData.pmf",
+        "GeoLean.General.FiniteLawData"
       ],
       "existing_adapters": [
-        "GeoLean.Scientific.Predicates.meanCoverage_all_executions"
+        "GeoLean.Scientific.Predicates.meanCoverage_all_executions",
+        "GeoLean.General.ProbabilityLaw.checked_mass_values"
       ],
-      "open": "Identify the original parameter space, probability law and support with the selected declared law family."
+      "open": "Bind the selected exact finite weights and original parameter law to the installed scientific input. The checked sample carrier now has its actual finite probability law."
     },
     {
       "constructor": "constitutive",

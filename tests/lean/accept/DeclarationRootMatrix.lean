@@ -18,6 +18,8 @@ import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
 #check GeoLean.General.ConstitutiveLaw.flux_unit_from_contraction
 #check GeoLean.General.CoordinateFrame
 #check GeoLean.General.Domain
+#check GeoLean.General.FiniteLawData
+#check GeoLean.General.FiniteLawData.pmf
 #check GeoLean.General.FunctionNorm
 #check GeoLean.General.FunctionNorm.checked_energy_squared
 #check GeoLean.General.FunctionNorm.checked_euclidean_squared
@@ -45,9 +47,12 @@ import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
 #check GeoLean.General.PhysicalModel.process_is_declared
 #check GeoLean.General.PhysicalModel.typedBoundary
 #check GeoLean.General.ProbabilityLaw
+#check GeoLean.General.ProbabilityLaw.checked_mass_values
 #check GeoLean.General.ProbabilityLaw.parameterSpace
 #check GeoLean.General.ProbabilityLaw.sampleSpace
 #check GeoLean.General.RandomVariable
+#check GeoLean.General.RandomVariable.checked_image_mass
+#check GeoLean.General.RandomVariable.imagePMF
 #check GeoLean.General.RationalDimension
 #check GeoLean.General.RectangularDomain.fromBounds_exact
 #check GeoLean.General.RectangularDomain.membership

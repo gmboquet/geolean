@@ -181,6 +181,25 @@
     "scope": "The function-space and norm rows resolve the actual P1 H1 state, its weak gradient and exact measure-backed L\u00b2 value norm.",
     "task": "GL-W38-A04-CHANGE-29"
   },
+  "actual_probability_and_variable_matrix": {
+    "base_revision": "cba3a2f7f2f6ff2e07e5a3750f526a008dc2b1c7",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-30",
+      "GL-W38-A04-CHANGE-32",
+      "GL-W38-A04-CHANGE-33"
+    ],
+    "matrix_resolution": {
+      "command": "lake env lean -j 1 --tstack=65536 -o W38DeclarationMatrixProbability.olean tests/lean/accept/DeclarationRootMatrix.lean",
+      "constructors": 21,
+      "declarations_adapters_and_roots_resolved": 139,
+      "diagnostic_sha256": "sha256:c5fb32e7ac77746205b41f1b2ef816d83ab8dc93d33089d2dc9e149535c1d5ea",
+      "fixture_sha256": "sha256:94f951b597e57cbb806af8e9f1727e057b112531f00df1fb309044ab1211bf80",
+      "matrix_sha256": "sha256:19a54dba45d6ad94daeffe75a4085d022eac65c0714ebfec7c71f4b77a97d3c5",
+      "object_sha256": "sha256:47bb0013b041e90a9dd3a4e54112700f3046a22bddec9753f72d26fe4ee45711"
+    },
+    "scope": "The exact original finite PMF and random-variable distribution roots resolve in the complete declaration matrix.",
+    "task": "GL-W38-A04-CHANGE-34"
+  },
   "actual_random_variable_original_pushforward": {
     "audit": {
       "GeoLean.General.RandomVariable.checked_image_mass": {
@@ -455,14 +474,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-30",
-      "GL-W38-A04-CHANGE-32",
-      "GL-W38-A04-CHANGE-33"
+      "GL-W38-A04-CHANGE-11",
+      "GL-W38-A04-CHANGE-34"
     ],
-    "exit_evidence": "The named matrix roots cover actual finite law and exact many-to-one mass transport.",
-    "procedure": "Add the actual finite PMF and random-variable image roots to the law and variable declaration rows. Resolve exact qualified names and retain scientific law and installed selection premises.",
-    "source": "tests/lean/accept/DeclarationRootMatrix.lean",
-    "task": "GL-W38-A04-CHANGE-34"
+    "exit_evidence": "The audited finite difference-frame transform and its inverse act on actual values in both directions.",
+    "procedure": "Apply the existing exact inverse matrix witnesses to an actual finite difference vector. Prove both origin-free frame round trips and preserve the exact finite coordinate extent.",
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "task": "GL-W38-A04-CHANGE-35"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",
