@@ -90,6 +90,78 @@ theorem decodeProposition_complete (p : RawProposition) (valid : rawValid p = tr
     (enough : p.height < fuel) : decodeProposition fuel (propositionValue p) = some p :=
   Graph.checkedDecode_complete (extractProposition_complete p valid fuel enough) rfl valid
 
+private theorem mapM_same_inputs {α β : Type} (encode : α → β) (decode : β → Option α)
+    (items : List α) (accepted : (items.map encode).mapM decode = some items) :
+    ∀ item ∈ items, decode (encode item) = some item := by
+  induction items with
+  | nil => simp
+  | cons head rest ih =>
+    simp [List.mapM_cons, Option.bind_eq_some_iff] at accepted
+    intro item member
+    rcases List.mem_cons.mp member with rfl | tail
+    · exact accepted.1
+    · exact ih (by simpa using accepted.2) item tail
+
+private theorem foldrMaximum_lt {values : List Nat} {fuel : Nat} (positive : 0 < fuel)
+    (bounded : ∀ height ∈ values, height < fuel) : values.foldr max 0 < fuel := by
+  induction values with
+  | nil => exact positive
+  | cons head tail ih =>
+    exact max_lt (bounded head (by simp)) (ih (fun height member => bounded height (by simp [member])))
+
+theorem extractProposition_height (p : RawProposition) (fuel : Nat)
+    (valid : rawValid p = true) (accepted : extractProposition fuel (propositionValue p) = some p) :
+    p.height < fuel := by
+  induction fuel generalizing p with
+  | zero => simp [extractProposition] at accepted
+  | succ fuel ih =>
+    cases p with
+    | truth | falsity | atom => simp [RawProposition.height]
+    | conjunction items | disjunction items =>
+      have checked : (items.map propositionValue).mapM (extractProposition fuel) = some items := by
+        simpa [propositionValue, propositionValues_eq, extractProposition, Option.map_eq_some_iff] using accepted
+      have validItems : (decide (2 ≤ items.length) && items.all rawValid) = true := by
+        simpa only [rawValid, rawItemsValid_eq] using valid
+      obtain ⟨arity, every⟩ := Bool.and_eq_true_iff.mp validItems
+      have childHeight (p : RawProposition) (member : p ∈ items) : p.height < fuel :=
+        ih p (List.all_eq_true.mp every p member)
+          (mapM_same_inputs propositionValue (extractProposition fuel) items checked p member)
+      have positive : 0 < fuel := by
+        cases items with
+        | nil => simp at arity
+        | cons first rest => exact Nat.zero_lt_of_lt (childHeight first (by simp))
+      have maximum : (items.attach.map (fun p => p.val.height)).foldr max 0 < fuel := by
+        apply foldrMaximum_lt positive
+        intro height member
+        obtain ⟨p, _, rfl⟩ := List.mem_map.mp member
+        exact childHeight p.val p.property
+      simpa [RawProposition.height] using Nat.succ_lt_succ maximum
+    | implication a b =>
+      have both : rawValid a = true ∧ rawValid b = true := by
+        simpa only [rawValid, Bool.and_eq_true] using valid
+      simp [propositionValue, extractProposition, Option.bind_eq_some_iff] at accepted
+      simpa [RawProposition.height] using Nat.succ_lt_succ
+        (max_lt (ih a both.1 accepted.1) (ih b both.2 accepted.2))
+    | universal binder body | existential binder body =>
+      have both : decide (BinderValid binder) = true ∧ rawValid body = true := by
+        simpa only [rawValid, Bool.and_eq_true] using valid
+      have binderValid := of_decide_eq_true both.1
+      have bodyRead : extractProposition fuel (propositionValue body) = some body := by
+        simpa [propositionValue, extractProposition, decodeBinder_complete binder binderValid,
+          Option.map_eq_some_iff, Option.bind_eq_some_iff] using accepted
+      simpa [RawProposition.height] using Nat.succ_lt_succ (ih body both.2 bodyRead)
+
+/-- A valid proposition decodes at precisely the strict upper bounds on its syntax height. -/
+theorem decodeProposition_exact {fuel input p} :
+    decodeProposition fuel input = some p ↔
+      input = propositionValue p ∧ rawValid p = true ∧ p.height < fuel := by
+  constructor
+  · intro accepted
+    obtain ⟨extracted, source, valid⟩ := Graph.checkedDecode_exact.mp accepted
+    exact ⟨source, valid, extractProposition_height p fuel valid (source ▸ extracted)⟩
+  · rintro ⟨rfl, valid, enough⟩
+    exact decodeProposition_complete p valid fuel enough
+
 /-- A predicate with the original registered name and exact valid argument
     signature round-trips at any positive proposition fuel. -/
 theorem decodePredicate_iff {fuel name inputArgs symbol args} :
@@ -121,6 +193,8 @@ theorem decodePredicate_unknown {fuel name inputArgs} (unknown : ∀ symbol : Sy
 #print axioms decodeArgument_complete
 #print axioms extractProposition_complete
 #print axioms decodeProposition_complete
+#print axioms extractProposition_height
+#print axioms decodeProposition_exact
 #print axioms decodePredicate_iff
 #print axioms decodePredicate_unknown
 end GeoLean.Scientific.Claims
