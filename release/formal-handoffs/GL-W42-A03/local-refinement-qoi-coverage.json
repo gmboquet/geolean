@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W42-A03-CHANGE-02"
+      "GL-W42-A03-CHANGE-03"
     ],
-    "exit_evidence": "Exact selected rational radius interpretation in the real observation error theorem, retaining all premises.",
-    "procedure": "Define scoped actual QoI values and prove a pointwise enclosure from the separately certified refinement, terminal, solver and statistical inequalities.",
+    "exit_evidence": "A conditional, named coverage inequality on a single actual measure with no independence assumption or missing-procedure upgrade.",
+    "procedure": "Form a measurable covered event for the selected QoI and use the existing joint risk theorem under the same probability law for both numerical and statistical failure budgets.",
     "source": "lean/GeoLean/FEM/RefinedQoICoverage.lean",
-    "task": "GL-W42-A03-CHANGE-03"
+    "task": "GL-W42-A03-CHANGE-04"
   },
   "exact_refinement_qoi_and_law_selection": {
     "audit": {
@@ -86,5 +86,37 @@
     "source_revision": "508b7c9a8a6d2724263fc201471bb68dd146b5a3",
     "source_sha256": "sha256:0e088344201b6d28a2db3eafafbfbc9cbc8ce0b6e5ad7adcc897d41f8269cc0d",
     "task": "GL-W42-A03-SCOPE"
+  },
+  "scoped_refinement_and_statistical_pointwise_radius": {
+    "audit": {
+      "GeoLean.FEM.RefinedQoICoverage.Trace.covered_of_layered": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.RefinedQoICoverage.Trace.numerical_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f5d311ee9561f2fa277b7b87bac2441da75b6735",
+    "build_command": "Under the pinned Lake environment and isolated GeoLean import tree, lean -j 1 --tstack=65536 --root=PROJECT/lean -o W42RefinementPointwise.olean PROJECT/lean/GeoLean/FEM/RefinedQoICoverage.lean",
+    "compiled_object_sha256": "sha256:9e91410a7ae5dd50e034e24ec5fa3f57372ac601db594e6c1a550f64abe646b7",
+    "depends_on": [
+      "GL-W42-A03-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/FEM/RefinedQoICoverage.lean",
+    "source_sha256": "sha256:145b95ccf4d85deae7e8070eee2ca61620c0f07dc240d6d5db35e2ec81a4f4c0",
+    "statement": "The original scoped mesh-indexed real values compose with the terminal and solver witnesses. On a world meeting both numerical and statistical predicates, the actual target and reported value differ by at most the original exact rational total.",
+    "task": "GL-W42-A03-CHANGE-03"
   }
 }
