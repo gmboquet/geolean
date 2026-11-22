@@ -49,6 +49,73 @@
     "GL-W04-A01-CHANGE-01"
   ],
   "fixtures": {
+    "negative": {
+      "audit": {
+        "GeoLean.TermWireRefusalsFixture.dead_branch_effect_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRefusalsFixture.incompatible_dimensions_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRefusalsFixture.insufficient_fuel_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRefusalsFixture.missing_binder_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRefusalsFixture.unknown_operator_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRefusalsFixture.wrong_operator_version_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "command": "lake env lean -j 1 --tstack=65536 tests/lean/accept/TermWireRefusals.lean",
+      "depends_on": [
+        "GL-W04-A01-SCOPE"
+      ],
+      "object_sha256": "sha256:fcc2b0065e739a696caaa274422a1ab0b4b8ddbfbd10baa0aa1bb75c0c1c83e8",
+      "scope": "Unknown and mismatched symbol versions, unbound variables, incompatible units, and too little fuel are refused. A policy that forbids the latent effect refutes EffectBound in both unused-branch placements.",
+      "source": "tests/lean/accept/TermWireRefusals.lean",
+      "source_sha256": "sha256:96fbccbcba5d2944ec2d8b99decd63e535666e725e3c0161499f8e821718c2d0",
+      "task": "GL-W04-A01-FIXTURE-NEGATIVE"
+    },
     "positive": {
       "audit": {
         "GeoLean.TermWireRegistryFixture.arithmetic_types": {

@@ -207,10 +207,11 @@ formal consumers and preserve original theorem statements and provenance.
   binary operators and `if/v1`, including resulting dimensions and the
   conditional's observed, calibration, and latent effects.
   [Accepted term fixture](../tests/lean/accept/TermWireRegistry.lean)
-  `GL-W04-A01-FIXTURE-NEGATIVE` uses the same scope to prepare independent
-  controls for an unknown or version-mismatched symbol, a missing binder,
-  unequal dimensions, insufficient fuel, and a forbidden effect in either
-  branch. Predicate coverage and candidate correspondence remain open.
+- `GL-W04-A01-FIXTURE-NEGATIVE` checks unknown and version-mismatched
+  symbols, a missing binder, unequal dimensions, insufficient fuel, and a
+  denied latent effect retained in either unused conditional branch.
+  Predicate coverage and candidate correspondence remain open.
+  [Term refusal fixture](../tests/lean/accept/TermWireRefusals.lean)
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect
