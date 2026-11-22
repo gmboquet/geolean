@@ -42,11 +42,52 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W44-SCI01-CHANGE-02"
+    ],
+    "exit_evidence": "Shared-source equality and the conditional same-law coverage theorem audit for every original row.",
+    "procedure": "Bind the rows and risks to the same selected original law. Interpret original chronology, calibrations, forcing and ancestry as shared functions by source key. Prove exact bounded-error outputs simultaneously and under adaptive original selection.",
+    "source": "lean/GeoLean/Statistics/JointProxyStudy.lean",
+    "task": "GL-W44-SCI01-CHANGE-03"
+  },
+  "dated_and_censored_affine_projection": {
+    "audit": {
+      "GeoLean.Statistics.JointProxyInference.Transfer.age_image_contains": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.Transfer.incompatible_excludes_joint_premises": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.Transfer.project_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "bbf4a0ece9e0d2c14f1ec65f0fab6986d899ba5c",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44ProxyProjection.olean PROJECT/lean/GeoLean/Statistics/JointProxyInference.lean",
+    "compiled_object_sha256": "sha256:53f5e176f85c32987b965d2164f0aae319076ef16513ebe73c7ce8f6447f100f",
+    "depends_on": [
       "GL-W44-SCI01-CHANGE-01"
     ],
-    "exit_evidence": "The output interval soundly contains the ideal signal under the complete registered premises, and contradictory original observations produce the explicit empty result.",
-    "procedure": "Define exact directed affine images of registered age bands, widened measurement constraints and their closed/empty result. Preserve exact, ranged, below/above bound and missing observations. Audit the mathematical implication from in-band chronology and bounded observation error.",
     "source": "lean/GeoLean/Statistics/JointProxyInference.lean",
+    "source_sha256": "sha256:38ed1bc7e944e73da08da3ed245da6da34d915506aca235cfb9e1bdecc360b52",
+    "statement": "Exact signed calibration maps the variable-width age band to the directed ideal signal interval. The reported projection intersects this with the original observation bounds widened by the shared error budgets. Exact, ranged, one-sided and missing forms remain distinct. An empty intersection excludes the combined chronology, observation and bounded-error premises.",
     "task": "GL-W44-SCI01-CHANGE-02"
   },
   "format": "geolean-local-joint-proxy-inference-work/1",

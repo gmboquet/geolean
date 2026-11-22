@@ -2197,9 +2197,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-SCI01-CHANGE-01` uses SCI01-SCOPE. Each use resolves to one
   exact product. A shared archive or specimen determines one effective
   unit across encodings and cannot be reused from development.
-- `GL-W44-SCI01-CHANGE-02` uses SCI01-CHANGE-01. Propagate dated
-  resolution and measured error through exact affine intervals. Preserve
-  exact, ranged, one-sided, missing and inconsistent observations.
+- `GL-W44-SCI01-CHANGE-02` uses SCI01-CHANGE-01. Propagate each signed
+  affine age window and widened original observation through an exact
+  interval. The theorem applies to all reading kinds and exposes conflict.
+- `GL-W44-SCI01-CHANGE-03` uses SCI01-CHANGE-02. Interpret the shared
+  source-keyed world and prove simultaneous and adaptively selected
+  projection bounds on its declared law.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
