@@ -181,6 +181,31 @@
     "scope": "The function-space and norm rows resolve the actual P1 H1 state, its weak gradient and exact measure-backed L\u00b2 value norm.",
     "task": "GL-W38-A04-CHANGE-29"
   },
+  "actual_random_variable_original_pushforward": {
+    "audit": {
+      "GeoLean.General.RandomVariable.checked_image_mass": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "09a1820abf6a94168342cb8eccddb50ecc2d6fc9",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38RandomVariablePMFPinned.olean PROJECT/lean/GeoLean/General/SourceCorrespondence.lean",
+    "compiled_object_sha256": "sha256:1e785d0bac8029413b8153ccbc0b467745d59b06e9ea504dd4c43bd05f173940",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-30",
+      "GL-W38-A04-CHANGE-31",
+      "GL-W38-A01-CHANGE-70"
+    ],
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "source_sha256": "sha256:c90034645617e26b468421cc58022668de09ba01d82c0027e3653684d35787dc",
+    "statement": "An admitted original random variable pushes the actual original conditional PMF into its exact output carrier. Each mass is the sum of the original preimage weights, while the exact output and law are retained.",
+    "task": "GL-W38-A04-CHANGE-32"
+  },
   "actual_spatial_residual": {
     "audit": {
       "GeoLean.General.SteadyConservation.spatial_residual_iff": {
@@ -430,14 +455,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-30",
       "GL-W38-A04-CHANGE-31",
-      "GL-W38-A01-CHANGE-70"
+      "GL-W38-A04-CHANGE-32"
     ],
-    "exit_evidence": "The audited pushforward is an actual PMF and its mass at an output is the sum of exactly the original preimage masses.",
-    "procedure": "Map the original actual finite sample law through the supplied typed random-variable function to its exact output carrier. Use the existing PMF map law and retain exact original law and output type on successful variable admission.",
-    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
-    "task": "GL-W38-A04-CHANGE-32"
+    "exit_evidence": "The audited fixture verifies actual many-to-one mass addition in the original output carrier.",
+    "procedure": "Use the original two-point law and checked variable to map both samples to one output. Check the full combined mass on that output and zero mass at a distinct output.",
+    "source": "tests/lean/accept/ScientificSpaceSource.lean",
+    "task": "GL-W38-A04-CHANGE-33"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",

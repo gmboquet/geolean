@@ -717,9 +717,11 @@ formal consumers and preserve original theorem statements and provenance.
   has masses one quarter and three quarters, and zero mass outside
   its support. An altered total cannot satisfy the original law.
 - `GL-W38-A04-CHANGE-32` depends on CHANGE-30, CHANGE-31 and
-  `GL-W38-A01-CHANGE-70`. In `General/SourceCorrespondence.lean`,
-  map the actual original law through the typed random variable.
-  Prove the exact preimage mass sum on its declared output.
+  `GL-W38-A01-CHANGE-70`. The original random variable yields the
+  actual PMF on its declared carrier with exact preimage masses.
+- `GL-W38-A04-CHANGE-33` depends on CHANGE-31 and CHANGE-32. Add
+  a many-to-one original law fixture and verify the combined mass
+  and the distinct zero-mass output.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)
