@@ -592,10 +592,14 @@ formal consumers and preserve original theorem statements and provenance.
   for the accepted H1 energy norm.
   [Function norm fixture](../tests/lean/accept/FunctionNormSource.lean)
 - `GL-W38-A04-CHANGE-15` depends on CHANGE-14 and
-  `GL-W38-A01-CHANGE-46`. In `General/SourceCorrespondence.lean`,
-  evaluate an accepted L2-squared norm as the actual weighted integral
-  of a square-integrable field. Prove nonnegativity and retain the
-  original source, the exact positive weight, and the selected measure.
+  `GL-W38-A01-CHANGE-46`. It proves the accepted L² declaration's
+  actual weighted integral and its nonnegativity under explicit square
+  integrability and measure premises.
+- `GL-W38-A04-CHANGE-16` depends on CHANGE-15. Extend
+  `tests/lean/accept/FunctionNormSource.lean` with a finite original
+  measure and a constant real field. Compute the actual weighted
+  integral and verify kind and weight refusal. Add the measured
+  operation and audited theorem to the declaration matrix.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)
