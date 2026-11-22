@@ -326,10 +326,13 @@ formal consumers and preserve original theorem statements and provenance.
   imported binaries, source files, and fixture. Its scope covers syntax
   and logical elaboration. Scientific atoms and installed correspondence
   remain open.
-- `GL-W38-A01-REPLAY-POSITIVE` uses READY, FIXTURE-POSITIVE, and the
-  W04-A01 scoped audit. Build `PropositionElaboration` and run the pinned
-  command for `StatementSyntaxFuel.lean`. Capture the original byte,
-  graph envelope, and compiled identities for acceptance at fuel four.
+- `GL-W38-A01-REPLAY-POSITIVE` compiles the original statement fixture
+  and checks its exact byte, direct elaboration, and graph-selected
+  results at fuel four. The evidence pins the compiled fixture.
+- `GL-W38-A01-REPLAY-NEGATIVE` uses that candidate and the negative
+  fixture. Audit the same fixture's refusals for fuel three, duplicate
+  binder context information, a tight byte limit, and a changed graph
+  digest. Record the pin for each changed input.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
