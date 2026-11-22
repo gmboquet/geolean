@@ -34,12 +34,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W44-A01-SEQUENCE-CHANGE-06"
+      "GL-W44-A01-SEQUENCE-AUDIT"
     ],
-    "exit_evidence": "Audited predictable variance source and original scope with formal handoff still pending and conformal next.",
-    "procedure": "Pin exact original claims and risk records under their retained scope, including all context documents and stopping source. Verify recorded references, both mathematical hierarchies and fourteen typed refusals.",
-    "source": "tests/lean/accept/PredictableSequence.lean",
-    "task": "GL-W44-A01-SEQUENCE-AUDIT"
+    "exit_evidence": "A dependency-ordered original proof and independent verification plan for real exchangeable split conformal.",
+    "procedure": "Inventory the existing exchangeable-score and cutoff theorems. Select original training, calibration and test roles with an exact legal split. Compose a tied cutoff, distinct numerical margins, and a full-set result while preserving conditional exchangeability.",
+    "source": "lean/GeoLean/Statistics/ConformalSource.lean",
+    "task": "GL-W44-A01-CONFORMAL-SCOPE"
   },
   "continuous_nonconstant_stochastic_process_premises": {
     "audit": {
@@ -110,6 +110,132 @@
     "task": "GL-W44-A01-SEQUENCE-CHANGE-03"
   },
   "format": "geolean-local-predictable-sequence/1",
+  "local_predictable_sequence_audit": {
+    "candidate_revision": "ed607333848220022d418c5f44878184b970cd36",
+    "context_inventory": [
+      {
+        "bytes": 102,
+        "path": "tests/fixtures/predictable_sequence/filtration.txt",
+        "sha256": "sha256:a3e47f6f81c1d35997bcb34794dcde6c8b95f24bad5a78bd91017857a8148dbd"
+      },
+      {
+        "bytes": 109,
+        "path": "tests/fixtures/predictable_sequence/ideal-process.txt",
+        "sha256": "sha256:9fb45e3b98fcd993bf25fd810e46d07a6a20bb8ce0d00bec6aa8ec8854f072dc"
+      },
+      {
+        "bytes": 84,
+        "path": "tests/fixtures/predictable_sequence/law.txt",
+        "sha256": "sha256:c89bfc1b7539b2e0ed142c6237f9949b4ff436cfd0bcc5a388cc1c104a56217b"
+      },
+      {
+        "bytes": 88,
+        "path": "tests/fixtures/predictable_sequence/numerical-process.txt",
+        "sha256": "sha256:a8074a74a868e413b85f21fcae817459cce13058ab1518ee67e0494b37bb3310"
+      },
+      {
+        "bytes": 108,
+        "path": "tests/fixtures/predictable_sequence/stopping-rule.txt",
+        "sha256": "sha256:a170e1e73ad39c69f17059e860c00320f731e5d6b552df92e33adc49a2e13635"
+      }
+    ],
+    "depends_on": [
+      "GL-W44-A01-SEQUENCE-CHANGE-06"
+    ],
+    "exact_reference": {
+      "cumulative_proxies": [
+        "1/4",
+        "3/8",
+        "7/16"
+      ],
+      "global_risk": "1/20",
+      "radii": [
+        "3751/1000",
+        "4377/2000",
+        "9881/6000"
+      ],
+      "stop_time_0_probability": "1/2",
+      "stop_time_2_probability": "1/2"
+    },
+    "executable_adverse_count": 14,
+    "executable_positive_count": 2,
+    "fixture": {
+      "bytes": 6140,
+      "path": "tests/lean/accept/PredictableSequence.lean",
+      "sha256": "sha256:48257b3e790cdcd90c87db34e8866fceb231a903f9fb924c41fd85168899c7e8"
+    },
+    "fixture_diagnostic_sha256": "sha256:05a383e4531d9e1736c2b1b9488c8f596e523c24a29d60dbe787e7e3c32a9903",
+    "fixture_object_sha256": "sha256:7cc0a10269b2fc6f274158c7032e9bf4cefb78e1c62487276e88e114523da9c8",
+    "original_cases": [
+      {
+        "context_by_role": {
+          "filtration": "tests/fixtures/predictable_sequence/filtration.txt",
+          "ideal_process": "tests/fixtures/predictable_sequence/ideal-process.txt",
+          "law": "tests/fixtures/predictable_sequence/law.txt",
+          "numerical_process": "tests/fixtures/predictable_sequence/numerical-process.txt"
+        },
+        "global_risk": "1/20",
+        "original_goal": {
+          "kind": "all_times"
+        },
+        "report": {
+          "bytes": 803,
+          "path": "tests/fixtures/predictable_sequence/all-times-risk.json",
+          "sha256": "sha256:2aeabd0ee9b4d6ba625d59aa5387a891174479f767785330ed35674644919726"
+        },
+        "request": {
+          "bytes": 785,
+          "path": "tests/fixtures/predictable_sequence/all-times-request.json",
+          "sha256": "sha256:0843cddc05976f038f1a18096d5fdde8e65d76db5c95b7fa6c3c87eec5703058"
+        }
+      },
+      {
+        "context_by_role": {
+          "filtration": "tests/fixtures/predictable_sequence/filtration.txt",
+          "ideal_process": "tests/fixtures/predictable_sequence/ideal-process.txt",
+          "law": "tests/fixtures/predictable_sequence/law.txt",
+          "numerical_process": "tests/fixtures/predictable_sequence/numerical-process.txt",
+          "stopping_rule": "tests/fixtures/predictable_sequence/stopping-rule.txt"
+        },
+        "global_risk": "1/20",
+        "original_goal": {
+          "kind": "stopped",
+          "original": {
+            "bytes": 108,
+            "sha256": "sha256:a170e1e73ad39c69f17059e860c00320f731e5d6b552df92e33adc49a2e13635"
+          }
+        },
+        "report": {
+          "bytes": 909,
+          "path": "tests/fixtures/predictable_sequence/stopped-risk.json",
+          "sha256": "sha256:529291cb118734c6206d7316785e71ddbc72113deca6f509c17635883c9fc167"
+        },
+        "request": {
+          "bytes": 891,
+          "path": "tests/fixtures/predictable_sequence/stopped-request.json",
+          "sha256": "sha256:546b49d459dda67233a23f3671504a49b146e610493249508ec7d69140fbb241"
+        }
+      }
+    ],
+    "remaining": [
+      "Actual study protocol and matched sampled filtration and execution originals.",
+      "Source admission and installed and formal prerequisite handoffs.",
+      "The separately planned exchangeable conformal scope."
+    ],
+    "sources": [
+      {
+        "bytes": 9770,
+        "path": "lean/GeoLean/Statistics/PredictableSequenceSource.lean",
+        "sha256": "sha256:ab0d8965480c3652d812a35859d0bd49bbf94dd8b33b22357d2e25fc32f629b7"
+      },
+      {
+        "bytes": 6365,
+        "path": "lean/GeoLean/Statistics/ContinuousPredictableSequence.lean",
+        "sha256": "sha256:6acc914636cc814b8e734ba8ae09bf7b4c59921b1ac43be9d337c34f89f15119"
+      }
+    ],
+    "task": "GL-W44-A01-SEQUENCE-AUDIT"
+  },
   "predictable_sequence_original_controls": {
     "audit": {
       "GeoLean.PredictableSequenceFixture.original_all_times_covers_the_continuous_process": {
