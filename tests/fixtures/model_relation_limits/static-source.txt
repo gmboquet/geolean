@@ -1,0 +1,1 @@
+Real simultaneous equations left+right=total and left-right=difference, with optional exact left pin.

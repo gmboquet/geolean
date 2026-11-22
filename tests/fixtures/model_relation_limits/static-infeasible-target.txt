@@ -1,0 +1,1 @@
+Simultaneous total one, difference zero and a left pin equal to zero.

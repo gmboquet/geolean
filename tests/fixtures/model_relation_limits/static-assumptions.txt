@@ -1,0 +1,1 @@
+Both rows and any declared pin are exact simultaneous constraints.

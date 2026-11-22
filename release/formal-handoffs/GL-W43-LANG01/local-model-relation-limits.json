@@ -1,11 +1,53 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W43-LANG01-LIMITS-CHANGE-06"
+    ],
+    "exit_evidence": "Original-byte adverse controls fail in the expected category, while all five original positives still pass.",
+    "procedure": "Exercise order changes, missing or wrong authority and remainder, observable identity, finite values presented as limits, out-of-regime parameters, and static results that change the pin or introduce a clock.",
+    "source": "tests/lean/accept/ModelRelationLimits.lean",
+    "task": "GL-W43-LANG01-LIMITS-CHANGE-07"
+  },
+  "five_separate_original_reference_pairs": {
+    "audit": {
+      "GeoLean.ModelRelationLimitsFixture.independent_finite_reference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ModelRelationLimitsFixture.independent_static_references": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ModelRelationLimitsFixture.ordered_references_differ": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "63c5f08cf0fa51af8683234fb39d28239b9a20bd",
+    "command": "lake env lean -j 1 --tstack=65536 -o W43ModelRelationFixture.olean tests/lean/accept/ModelRelationLimits.lean",
+    "depends_on": [
       "GL-W43-LANG01-LIMITS-CHANGE-05"
     ],
-    "exit_evidence": "Five accepted real conclusions over independently authored original-byte pairs and an independently checked noncommutation proposition.",
-    "procedure": "Store separately declared original requests and packets for the finite half, both ordered limits, a feasible half-and-half static system and an incompatible pin. Replay the original bytes and prove the independent numerical and semantic distinctions.",
+    "diagnostic_sha256": "sha256:fe3b7f925264a05227ca5d522106f8974fa622e83c0d21abfb1e69a1293d5f8e",
+    "object_sha256": "sha256:146786019db187806a7b1a612bdc7716032c10df92358e11e4a28e074b0b3005",
+    "scope": "Five original-byte pairs match independently declared outcomes. The same normalized model yields finite one-half and distinct limit values zero and one. The static constraints yield a unique real half-and-half pair, and adding a zero pin produces infeasibility.",
     "source": "tests/lean/accept/ModelRelationLimits.lean",
+    "source_sha256": "sha256:85256fae189db460b0936630ba94e012d3d34061d43dd5054e41a3550257d99c",
     "task": "GL-W43-LANG01-LIMITS-CHANGE-06"
   },
   "format": "geolean-local-model-relation-limits/1",

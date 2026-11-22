@@ -1,0 +1,1 @@
+Exact finite scalar response at epsilon=1/100 and N=100.
