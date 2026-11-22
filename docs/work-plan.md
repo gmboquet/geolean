@@ -951,8 +951,12 @@ formal consumers and preserve original theorem statements and provenance.
   time selects its exact real isometry only with the original clock
   and both original frame references. It preserves Euclidean distance.
 - `GL-W38-SCI01-CHANGE-27` depends on CHANGE-25 and CHANGE-26.
-  Check different real maps at two supported clock values, and refuse
-  independent changes to a clock or frame reference.
+  Two supported times select distinct actual real isometries. Independent
+  changes to the original clock and frame are refused.
+  [Timed frame fixture](../tests/lean/accept/TimedFrameTransform.lean)
+- `GL-W38-SCI01-CHANGE-28` depends on CHANGE-12, CHANGE-24,
+  CHANGE-26 and CHANGE-27. Audit the exact original temporal entry,
+  age-depth selection and moving-frame scope with their remaining premises.
 - `GL-W38-E2E01-SCOPE` selects the original per-date chronology
   target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
   CE, BP-kiloyear, and round-trip representations that the controlled
