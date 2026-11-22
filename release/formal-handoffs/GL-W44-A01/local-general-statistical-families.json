@@ -1,0 +1,46 @@
+{
+  "continuation": {
+    "depends_on": ["GL-W44-A01-SCOPE"],
+    "exit_evidence": "An arbitrary-measurable-space shared event union theorem with exact source-indexed marginal premises and unique charged rows for all registered event uses.",
+    "procedure": "Define an independent single-law risk declaration with original events, risk allocations, marginal evidence and repeated uses. Require the unique spent event identities to cover every use and use the existing general risk calculus to prove a probability bound with no independence premise.",
+    "source": "lean/GeoLean/Statistics/DependentRiskSource.lean",
+    "task": "GL-W44-A01-DEPENDENCE-CHANGE-01"
+  },
+  "format": "geolean-local-general-statistical-families/1",
+  "scope": {
+    "depends_on": ["GL-W43-LANG01-DF04-AUDIT"],
+    "formal_prerequisites": ["GL-W11-A01-HANDOFF", "GL-W13-HANDOFF", "GL-W38-A01-HANDOFF"],
+    "families": {
+      "bounded_real": {
+        "correspondence": ["lean/GeoLean/Statistics/BoundedIIDSource.lean", "lean/GeoLean/Statistics/MeanReportSource.lean"],
+        "gap": "Prove independent positive and adverse original replay for the exact real-valued target and retain numerical execution and source law premises.",
+        "semantics": "lean/GeoLean/Statistics/BoundedIID.lean"
+      },
+      "conformal": {
+        "correspondence": ["lean/GeoLean/Statistics/ConformalSource.lean"],
+        "gap": "Audit general exchangeable score-law premises and original source correspondence, including quantile ties, distinct training/calibration/test identities and realized interval scope.",
+        "semantics": "lean/GeoLean/Statistics/Conformal.lean"
+      },
+      "dependent_event_risk": {
+        "correspondence": ["lean/GeoLean/Statistics/ProxyDependenceSource.lean"],
+        "gap": "Bind general same-law marginal event and dependence premises, including shared event identity and nonduplicated budgets, beyond the existing fixed threshold profile.",
+        "semantics": "lean/GeoLean/Statistics/Risk.lean"
+      },
+      "rare_event": {
+        "correspondence": ["lean/GeoLean/Statistics/ImportanceEventSource.lean"],
+        "gap": "Retain the existing bounded event-local profile and add an explicit moment/tail entry for an unbounded likelihood ratio with typed target/proposal/support correspondence.",
+        "semantics": "lean/GeoLean/Statistics/ImportanceEvent.lean"
+      },
+      "sequential": {
+        "correspondence": ["lean/GeoLean/Statistics/SequentialSource.lean"],
+        "gap": "Audit the predictable-variance confidence sequence, original risk/filtration declaration and time-uniform/stopped distinction through the registered proof entry.",
+        "semantics": "lean/GeoLean/Statistics/SequentialPredictable.lean"
+      }
+    },
+    "remaining": [
+      "Original producer and study-law admission, empirical dependence and measurability attestations and independently qualified statistical review.",
+      "Installed execution and exact formal prerequisite handoffs."
+    ],
+    "task": "GL-W44-A01-SCOPE"
+  }
+}
