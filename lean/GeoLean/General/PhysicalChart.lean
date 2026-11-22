@@ -302,16 +302,32 @@ theorem Chart.real_diffusion_density (chart : Chart)
   simpa only [Chart.realPhysicalCovector, Chart.realPhysicalDiffusion, chart.realMatrix_det] using
     real_diffusion_density_fin chart.realMatrix chart.realMatrix_det_ne_zero diffusion left right
 
-structure DiffusionFields where
-  operator : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ
-  left : (Fin 2 → ℝ) → Fin 2 → ℝ
-  right : (Fin 2 → ℝ) → Fin 2 → ℝ
+structure DiffusionFields (dimension : Nat := 2) where
+  operator : (Fin dimension → ℝ) → Matrix (Fin dimension) (Fin dimension) ℝ
+  left : (Fin dimension → ℝ) → Fin dimension → ℝ
+  right : (Fin dimension → ℝ) → Fin dimension → ℝ
 
-def DiffusionFields.density (fields : DiffusionFields) (point : Fin 2 → ℝ) : ℝ :=
+def DiffusionFields.density {dimension : Nat} (fields : DiffusionFields dimension)
+    (point : Fin dimension → ℝ) : ℝ :=
   dotProduct (fields.left point) ((fields.operator point).mulVec (fields.right point))
 
+private theorem integral_normalized_density {dimension : Nat}
+    (map : (Fin dimension → ℝ) → Fin dimension → ℝ) (determinant : ℝ) (nonzero : determinant ≠ 0)
+    (reference physical : DiffusionFields dimension)
+    (pullback : Integrable (fun point => physical.density (map point)) volume ∧
+      (∫ point, physical.density (map point)) = |determinant⁻¹| * (∫ point, physical.density point))
+    (pointwise : ∀ point, |determinant| * physical.density (map point) = reference.density point) :
+    Integrable reference.density volume ∧
+      (∫ point, reference.density point) = ∫ point, physical.density point := by
+  have exactDensity : reference.density = fun point => |determinant| * physical.density (map point) :=
+    funext fun point => (pointwise point).symm
+  rw [exactDensity]
+  refine ⟨pullback.1.const_mul _, ?_⟩
+  rw [integral_const_mul, pullback.2, abs_inv, ← mul_assoc,
+    mul_inv_cancel₀ (abs_ne_zero.mpr nonzero), one_mul]
+
 /-- Exact transport of the actual weak-form integral for matched real fields. -/
-theorem Chart.integral_diffusion_density (chart : Chart) (reference physical : DiffusionFields)
+theorem Chart.integral_diffusion_density (chart : Chart) (reference physical : DiffusionFields 2)
     (operator : ∀ point, physical.operator (chart.realMapFin point) =
       chart.realPhysicalDiffusion (reference.operator point))
     (left : ∀ point, physical.left (chart.realMapFin point) =
@@ -321,20 +337,14 @@ theorem Chart.integral_diffusion_density (chart : Chart) (reference physical : D
     (integrable : Integrable physical.density volume) :
     Integrable reference.density volume ∧
       (∫ point, reference.density point) = ∫ point, physical.density point := by
-  obtain ⟨pullback, integral⟩ := chart.integral_realMapFin_volume physical.density integrable
   have determinant : (chart.matrix.det : ℝ) ≠ 0 := by
     rw [← chart.realMatrix_det]
     exact chart.realMatrix_det_ne_zero
-  have exactDensity : reference.density =
-      fun point => |(chart.matrix.det : ℝ)| * physical.density (chart.realMapFin point) := by
-    funext point
-    simp only [DiffusionFields.density, operator point, left point, right point]
-    exact (chart.real_diffusion_density (reference.operator point)
-      (reference.left point) (reference.right point)).symm
-  rw [exactDensity]
-  refine ⟨pullback.const_mul _, ?_⟩
-  rw [integral_const_mul, integral, abs_inv, ← mul_assoc,
-    mul_inv_cancel₀ (abs_ne_zero.mpr determinant), one_mul]
+  refine integral_normalized_density chart.realMapFin _ determinant reference physical
+    (chart.integral_realMapFin_volume physical.density integrable) ?_
+  intro point
+  simpa only [DiffusionFields.density, operator point, left point, right point] using
+    chart.real_diffusion_density (reference.operator point) (reference.left point) (reference.right point)
 
 def Chart.inverseMap (chart : Chart) (physical : Vector2) : Vector2 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
@@ -646,6 +656,25 @@ theorem Chart3.real_diffusion_density (chart : Chart3)
   simpa only [Chart3.realPhysicalCovector, Chart3.realPhysicalDiffusion, chart.realMatrix_det] using
     real_diffusion_density_fin chart.realMatrix chart.realMatrix_det_ne_zero diffusion left right
 
+theorem Chart3.integral_diffusion_density (chart : Chart3) (reference physical : DiffusionFields 3)
+    (operator : ∀ point, physical.operator (chart.realMapFin point) =
+      chart.realPhysicalDiffusion (reference.operator point))
+    (left : ∀ point, physical.left (chart.realMapFin point) =
+      chart.realPhysicalCovector (reference.left point))
+    (right : ∀ point, physical.right (chart.realMapFin point) =
+      chart.realPhysicalCovector (reference.right point))
+    (integrable : Integrable physical.density volume) :
+    Integrable reference.density volume ∧
+      (∫ point, reference.density point) = ∫ point, physical.density point := by
+  have determinant : (chart.matrix.det : ℝ) ≠ 0 := by
+    rw [← chart.realMatrix_det]
+    exact chart.realMatrix_det_ne_zero
+  refine integral_normalized_density chart.realMapFin _ determinant reference physical
+    (chart.integral_realMapFin_volume physical.density integrable) ?_
+  intro point
+  simpa only [DiffusionFields.density, operator point, left point, right point] using
+    chart.real_diffusion_density (reference.operator point) (reference.left point) (reference.right point)
+
 def Chart3.inverseMap (chart : Chart3) (physical : Vector3) : Vector3 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
 
@@ -818,6 +847,7 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Chart3.hasFDerivAt_realMapFin
 #print axioms Chart3.hasFDerivAt_covector_pullback
 #print axioms Chart3.real_diffusion_density
+#print axioms Chart3.integral_diffusion_density
 #print axioms Chart3.inverseMap_map
 #print axioms Chart3.signed_volume_orientation
 #print axioms Chart3.gradient_pullback

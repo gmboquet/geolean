@@ -98,14 +98,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A05-CHANGE-11",
-      "GL-W38-A05-CHANGE-15",
-      "GL-W38-A05-CHANGE-17"
+      "GL-W38-A05-CHANGE-14",
+      "GL-W38-A05-CHANGE-16",
+      "GL-W38-A05-CHANGE-18"
     ],
-    "exit_evidence": "The audited original three-axis weak-form theorem proves reference integrability and exact equality of actual Lebesgue integrals.",
-    "procedure": "Share the exact Bochner transport for reference and physical densities related by the original determinant. Instantiate with the original three-axis pointwise diffusion law and explicitly matched operator and covector fields.",
-    "source": "lean/GeoLean/General/PhysicalChart.lean",
-    "task": "GL-W38-A05-CHANGE-18"
+    "exit_evidence": "The pinned fixture validates exact three-axis coordinates, orientation, scaled measure, real derivative and nonzero transported density.",
+    "procedure": "Add a nontrivial three-axis reflected chart fixture with determinant -6, nonzero translation and an explicit scalar field derivative. Check the exact measure factor, refuse an altered factor and evaluate transported nonzero diffusion density.",
+    "source": "tests/lean/accept/PhysicalChartTransport.lean",
+    "task": "GL-W38-A05-CHANGE-19"
   },
   "finite_chart_matrix": {
     "audit": {
@@ -639,5 +639,39 @@
     "source_sha256": "sha256:1b042597ad506cc1adef843192b6a58cc9e16a43d6849195eed7ac250b52ed77",
     "statement": "Both original chart arities evaluate exact real diffusion density under their original determinant normalization and two applied inverse-transpose covectors.",
     "task": "GL-W38-A05-CHANGE-17"
+  },
+  "three_axis_real_diffusion_integral": {
+    "audit": {
+      "GeoLean.General.PhysicalChart.Chart.integral_diffusion_density": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.integral_diffusion_density": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "0385eb5bd8cef98373b88cb0e09a32db0cbe5bfc",
+    "build_command": "lake build +GeoLean.General.SourceCorrespondence",
+    "compiled_object_sha256": "sha256:a58db68a8aa5243679bb368fa7a9e68bc572a65f55230cfb89cd84b4309bcb38",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-11",
+      "GL-W38-A05-CHANGE-15",
+      "GL-W38-A05-CHANGE-17"
+    ],
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_sha256": "sha256:99cc32a0e140d7bef79d607ba3dad0363415e3196ec35896ecaa38d204b7c701",
+    "statement": "Both exact real charts transport actual Lebesgue weak-form integrals and preserve integrability under matched operator and covector fields and the physical density integrability premise.",
+    "task": "GL-W38-A05-CHANGE-18"
   }
 }
