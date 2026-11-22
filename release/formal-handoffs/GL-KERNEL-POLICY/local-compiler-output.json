@@ -9,6 +9,67 @@
     "no_fresh_output": "KERNEL_OBJECT_MISSING",
     "symlinked_output": "KERNEL_OBJECT_MISSING"
   },
+  "fixtures": {
+    "positive": {
+      "archive_sha256": "sha256:352d5e4d6f4ad9774a5e9327fc23eff66e4d7b53e8f9fe629c6cc309915d4a9f",
+      "cases": {
+        "for_accumulation": {
+          "expected": "ACCEPTED",
+          "original_source_sha256": "sha256:c52e389a555373c4c98ff628a37214a67f87a00386eeb1ee5d0c0dba24ff6ec3",
+          "owned_proof_sha256": "sha256:1ce28a3f3964f0a2322e1ec94e5be85da37043122bc0c2d02538109b1dfb097b",
+          "required_input_axioms": [
+            "GeoLean.Language.V1.CompilerNative.Input.source_bytes",
+            "GeoLean.Language.V1.CompilerNative.Input.typed_translation",
+            "GeoLean.Language.V1.CompilerNative.Input.source_replay",
+            "GeoLean.Language.V1.CompilerNative.Input.ir_replay",
+            "GeoLean.Language.V1.CompilerNative.Input.meaning_preservation"
+          ],
+          "required_method_axioms": [
+            "GeoLean.Language.V1.CompilerIteration.translation_preserves"
+          ],
+          "retained_reference_sha256": "sha256:3ea19ae13138d021686de9326708459b2dc47611d631e6033abbe3c79c8c9e82"
+        },
+        "while_bound_once": {
+          "expected": "ACCEPTED",
+          "original_source_sha256": "sha256:1a558a6771e4b1e2087c4280697cbce0914699e838f15b7eaa7526290bb288b2",
+          "owned_proof_sha256": "sha256:2fbe65aae14a3d4f419ce0dfe97b8dfc8572b20cb4e3b8c094b8acb508b7ea92",
+          "required_input_axioms": [
+            "GeoLean.Language.V1.CompilerNative.Input.source_bytes",
+            "GeoLean.Language.V1.CompilerNative.Input.typed_translation",
+            "GeoLean.Language.V1.CompilerNative.Input.source_replay",
+            "GeoLean.Language.V1.CompilerNative.Input.ir_replay",
+            "GeoLean.Language.V1.CompilerNative.Input.meaning_preservation"
+          ],
+          "required_method_axioms": [
+            "GeoLean.Language.V1.CompilerIteration.translation_preserves"
+          ],
+          "retained_reference_sha256": "sha256:690a03f5e5b7209f7fca035159f06cd308c2b77fba030fd5d9a82811412883d2"
+        },
+        "while_exhaustion": {
+          "expected": "ACCEPTED",
+          "original_source_sha256": "sha256:b4da3fe5267ba8141a4b669558a226f9b9f898b051094ac669a5a0ce171210d5",
+          "owned_proof_sha256": "sha256:7f38f6b24851b777fb8d1c81cf3b2d7dcfdcef29a44af2952613a3bdea7fd116",
+          "required_input_axioms": [
+            "GeoLean.Language.V1.CompilerNative.Input.source_bytes",
+            "GeoLean.Language.V1.CompilerNative.Input.typed_translation",
+            "GeoLean.Language.V1.CompilerNative.Input.source_replay",
+            "GeoLean.Language.V1.CompilerNative.Input.ir_replay",
+            "GeoLean.Language.V1.CompilerNative.Input.meaning_preservation"
+          ],
+          "required_method_axioms": [
+            "GeoLean.Language.V1.CompilerIteration.translation_preserves"
+          ],
+          "retained_reference_sha256": "sha256:3f83524da6c77a45e976ffbda25d4cd4a2916414b08cccc0091cd64e52af05bc"
+        }
+      },
+      "depends_on": [
+        "GL-KERNEL-POLICY-SCOPE"
+      ],
+      "runner": "tools/replay_bounded_iteration.py",
+      "runner_sha256": "sha256:0695df2b5293d6528ba33e5046cc28efe4c3852375dedb9dc09c72725ca83a91",
+      "task": "GL-KERNEL-POLICY-FIXTURE-POSITIVE"
+    }
+  },
   "format": "geolean-local-compiler-output/1",
   "geoLean_python_tests": {
     "command": "python -m pytest -q",
