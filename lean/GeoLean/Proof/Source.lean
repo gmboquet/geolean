@@ -314,15 +314,55 @@ def visit (bits formulaFuel : Nat) : Nat → Raw → String → State → Option
       if state.nodes.length < 256 ∧ state.declarations.length ≤ 256 then
         some {state with nodes := state.nodes ++ [node]} else none
 
-def request? (bits fuel : Nat) (value : Value) : Option Request := do
+structure RequestInput where
+  source : String
+  index : Nat
+  reference : String
+  claim : Value
+  assumptions : List String
+
+/-- Decode the original request references and retain the claim value for typed interpretation. -/
+def requestInput? (value : Value) : Option RequestInput := do
   let f ← object? ["format","source","index","expected","claim","assumptions"] value
   literal? "scicert-proof-request/0.5" (← field? f "format")
   let source ← digest? (← field? f "source")
   let index ← natural? 63 (← field? f "index")
   let reference ← reference? "certificate" (← field? f "expected")
-  let claim ← formula? bits fuel (← field? f "claim")
+  let claim ← field? f "claim"
   let assumptions ← array? (reference? "assumption") (← field? f "assumptions")
   if assumptions.Nodup then some ⟨source,index,reference,claim,assumptions⟩ else none
+
+def request? (bits fuel : Nat) (value : Value) : Option Request := do
+  let original ← requestInput? value
+  let claim ← formula? bits fuel original.claim
+  return ⟨original.source, original.index, original.reference, claim, original.assumptions⟩
+
+theorem requestInput_source_fields {original request}
+    (accepted : requestInput? original = some request) :
+    ∃ fields,
+      object? ["format","source","index","expected","claim","assumptions"] original = some fields ∧
+      (field? fields "source").bind digest? = some request.source ∧
+      (field? fields "index").bind (natural? 63) = some request.index ∧
+      (field? fields "expected").bind (reference? "certificate") = some request.reference ∧
+      field? fields "claim" = some request.claim ∧
+      (field? fields "assumptions").bind (array? (reference? "assumption")) = some request.assumptions ∧
+      request.assumptions.Nodup := by
+  simp [requestInput?, Option.bind_eq_some_iff] at accepted
+  obtain ⟨fields, originalFields, _, _, _, sourceOriginal, sourceField, source, sourceRead,
+    indexOriginal, indexField, index, indexRead, expectedOriginal, expectedField, expected, expectedRead,
+    rawClaim, claimField, assumptionsOriginal, assumptionsField, assumptions,
+    assumptionsRead, unique, rfl⟩ := accepted
+  exact ⟨fields, originalFields,
+    Option.bind_eq_some_iff.mpr ⟨sourceOriginal, sourceField, sourceRead⟩,
+    Option.bind_eq_some_iff.mpr ⟨indexOriginal, indexField, indexRead⟩,
+    Option.bind_eq_some_iff.mpr ⟨expectedOriginal, expectedField, expectedRead⟩,
+    claimField, Option.bind_eq_some_iff.mpr ⟨assumptionsOriginal, assumptionsField, assumptionsRead⟩,
+    unique⟩
+
+theorem request_from_input {bits fuel value input claim}
+    (opened : requestInput? value = some input) (typed : formula? bits fuel input.claim = some claim) :
+    request? bits fuel value = some ⟨input.source, input.index, input.reference, claim, input.assumptions⟩ := by
+  simp [request?, opened, typed]
 
 theorem request_source_fields {bits fuel original request}
     (accepted : request? bits fuel original = some request) :
@@ -335,16 +375,10 @@ theorem request_source_fields {bits fuel original request}
       (field? fields "assumptions").bind (array? (reference? "assumption")) = some request.assumptions ∧
       request.assumptions.Nodup := by
   simp [request?, Option.bind_eq_some_iff] at accepted
-  obtain ⟨fields, originalFields, _, _, _, sourceOriginal, sourceField, source, sourceRead,
-    indexOriginal, indexField, index, indexRead, expectedOriginal, expectedField, expected, expectedRead,
-    rawClaim, claimField, claim, claimRead, assumptionsOriginal, assumptionsField, assumptions,
-    assumptionsRead, unique, rfl⟩ := accepted
-  exact ⟨fields, rawClaim, originalFields,
-    Option.bind_eq_some_iff.mpr ⟨sourceOriginal, sourceField, sourceRead⟩,
-    Option.bind_eq_some_iff.mpr ⟨indexOriginal, indexField, indexRead⟩,
-    Option.bind_eq_some_iff.mpr ⟨expectedOriginal, expectedField, expectedRead⟩,
-    claimField, claimRead, Option.bind_eq_some_iff.mpr ⟨assumptionsOriginal, assumptionsField, assumptionsRead⟩,
-    unique⟩
+  obtain ⟨input, originalRead, typedClaim, typed, rfl⟩ := accepted
+  obtain ⟨fields, opened, source, index, reference, claim, assumptions, unique⟩ :=
+    requestInput_source_fields originalRead
+  exact ⟨fields, input.claim, opened, source, index, reference, claim, typed, assumptions, unique⟩
 
 def selectRoot (bits formulaFuel graphFuel : Nat) (request : Request) (raw : Raw) : Option Selected := do
   if raw.roots[request.index]? = some request.reference then
@@ -404,5 +438,7 @@ theorem OriginalCertificate.meanReport_denotation
 #print axioms OriginalCertificate.source_meaning
 #print axioms OriginalCertificate.sound
 #print axioms OriginalCertificate.meanReport_denotation
+#print axioms requestInput_source_fields
+#print axioms request_from_input
 #print axioms request_source_fields
 end GeoLean.Proof.Source
