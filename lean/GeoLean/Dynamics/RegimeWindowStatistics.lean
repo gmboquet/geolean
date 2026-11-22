@@ -212,6 +212,107 @@ theorem Regime.with_bias {regime : Regime} (valid : regime.Valid) (initial : ℝ
     (regime.center : ℝ)).trans (add_le_add bias (regime.physical_mean valid initial initial_error))
   simpa only [Regime.radius, Rat.cast_add, add_comm] using combined
 
+theorem weightedMean_cast (leftDuration rightDuration left right : ℚ) :
+    ((weightedMean leftDuration rightDuration left right : ℚ) : ℝ) =
+      weightedMean (leftDuration : ℝ) (rightDuration : ℝ) (left : ℝ) (right : ℝ) := by
+  simp only [weightedMean, Rat.cast_div, Rat.cast_add, Rat.cast_mul]
+
+structure Window where
+  clock : SourceIndex
+  response : SourceIndex
+  before : Regime
+  after : Regime
+  deriving DecidableEq
+
+def Window.Valid (window : Window) : Prop :=
+  window.before.Valid ∧ window.after.Valid ∧ window.before.finish = window.after.start ∧
+    window.after.origin = window.after.start
+
+instance (window : Window) : Decidable window.Valid := by
+  unfold Window.Valid
+  infer_instance
+
+structure MeanReport where
+  center : ℚ
+  transient : ℚ
+  discretization : ℚ
+  deriving DecidableEq
+
+def MeanReport.radius (report : MeanReport) : ℚ := report.transient + report.discretization
+
+def Window.report (window : Window) : MeanReport :=
+  let combine := weightedMean window.before.duration window.after.duration
+  ⟨combine window.before.center window.after.center,
+    combine window.before.transient window.after.transient,
+    combine window.before.discretizationBias window.after.discretizationBias⟩
+
+theorem Window.radius_exact (window : Window) :
+    window.report.radius =
+      weightedMean window.before.duration window.after.duration window.before.radius window.after.radius := by
+  simp only [Window.report, MeanReport.radius, weightedMean, Regime.radius]
+  rw [← add_div]
+  congr 1
+  ring
+
+theorem Window.encloses {window : Window} (valid : window.Valid) (response : ℝ → ℝ)
+    (left : window.before.MeanEvidence response) (right : window.after.MeanEvidence response) :
+    |integralMean response (window.before.start : ℝ) (window.after.finish : ℝ) -
+      (window.report.center : ℝ)| ≤ (window.report.radius : ℝ) := by
+  have first := valid.1.2.1
+  have second := valid.2.1.2.1
+  have join : (window.before.finish : ℝ) = (window.after.start : ℝ) := by
+    exact_mod_cast valid.2.2.1
+  have before : (window.before.start : ℝ) < (window.before.finish : ℝ) := by exact_mod_cast first
+  have after : (window.before.finish : ℝ) < (window.after.finish : ℝ) := by
+    rw [join]
+    exact_mod_cast second
+  have right_integrable : IntervalIntegrable response volume (window.before.finish : ℝ) (window.after.finish : ℝ) :=
+    join ▸ right.integrable
+  have right_bound : |integralMean response (window.before.finish : ℝ) (window.after.finish : ℝ) -
+      (window.after.center : ℝ)| ≤ (window.after.radius : ℝ) := by
+    rw [join]
+    exact right.mean_enclosure
+  have bound := adjacent_window_enclosure before after left.integrable right_integrable
+    left.mean_enclosure right_bound
+  rw [window.radius_exact, weightedMean_cast]
+  simp only [Window.report, weightedMean_cast, Regime.duration, Rat.cast_sub]
+  rw [← join]
+  exact bound
+
+inductive Failure where
+  | originalMismatch
+  | unsupportedRegime
+  | reportMismatch
+  | accuracyExceeded
+  deriving DecidableEq, Repr
+
+structure CheckedWindow (selected submitted : Window) (reported : MeanReport) (maximumRadius : ℚ) : Type where
+  originals : submitted = selected
+  valid : selected.Valid
+  computed : reported = selected.report
+  useful : reported.radius ≤ maximumRadius
+
+def CheckedWindow.check (selected submitted : Window) (reported : MeanReport) (maximumRadius : ℚ) :
+    Except Failure (CheckedWindow selected submitted reported maximumRadius) :=
+  if originals : submitted = selected then
+    if valid : selected.Valid then
+      if computed : reported = selected.report then
+        if useful : reported.radius ≤ maximumRadius then .ok ⟨originals, valid, computed, useful⟩
+        else .error .accuracyExceeded
+      else .error .reportMismatch
+    else .error .unsupportedRegime
+  else .error .originalMismatch
+
+theorem CheckedWindow.physical_mean {selected submitted reported maximumRadius}
+    (certificate : CheckedWindow selected submitted reported maximumRadius) (response : ℝ → ℝ)
+    (left : selected.before.MeanEvidence response) (right : selected.after.MeanEvidence response) :
+    |integralMean response (selected.before.start : ℝ) (selected.after.finish : ℝ) -
+      (reported.center : ℝ)| ≤ (reported.radius : ℝ) ∧ (reported.radius : ℝ) ≤ (maximumRadius : ℝ) := by
+  constructor
+  · rw [certificate.computed]
+    exact selected.encloses certificate.valid response left right
+  · exact_mod_cast certificate.useful
+
 #print axioms integralMean_adjacent
 #print axioms weightedMean_error
 #print axioms adjacent_window_enclosure
@@ -220,5 +321,8 @@ theorem Regime.with_bias {regime : Regime} (valid : regime.Valid) (initial : ℝ
 #print axioms integralMean_shift
 #print axioms Regime.physical_mean
 #print axioms Regime.with_bias
+#print axioms Window.radius_exact
+#print axioms Window.encloses
+#print axioms CheckedWindow.physical_mean
 
 end GeoLean.Dynamics.RegimeWindowStatistics
