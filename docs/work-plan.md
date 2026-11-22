@@ -2235,8 +2235,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-PIL01-CHANGE-05` uses PIL01-CHANGE-04. Five mathematical
   original portfolios preserve the separate wildfire, bloom, river and
   reservoir outcomes, including adverse spread and interim toxin.
-- `GL-W44-PIL01-CHANGE-06` uses PIL01-CHANGE-05. Refuse changed original
-  blocks, evidence authority, required endpoints, timing and risk.
+- `GL-W44-PIL01-CHANGE-06` uses PIL01-CHANGE-05. Twenty-seven typed controls
+  reject duplicated support, omitted endpoints, premature exposure,
+  posterior promotion, overclaimed power and changed original risk.
+- `GL-W44-PIL01-LOCAL-AUDIT` uses PIL01-CHANGE-06. Recompute every original
+  physical and statistical digest, endpoint verdict and declared risk.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

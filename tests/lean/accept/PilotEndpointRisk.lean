@@ -356,6 +356,74 @@ theorem spread_and_no_event_use_different_controls :
     Endpoint.eligibleControl .fireConditionalSpread .noEvent = false ∧
       Endpoint.eligibleControl .fireNoEvent .event = false := ⟨rfl, rfl⟩
 
+private def refusal (request report : String) : Option Failure :=
+  match replay (raw request) (raw report) limits with
+  | .ok _ => none
+  | .error error => some error
+
+private def changeFire (original replacement : String) : Option Failure :=
+  refusal (fireRequest.replace original replacement) (fireReport.replace original replacement)
+
+private def originalJson (source : SourceIndex) : String :=
+  "{\"bytes\":" ++ toString source.bytes ++ ",\"sha256\":\"" ++ source.digest ++ "\"}"
+
+private def resultJson (entry : Case) (outcome : String) : String :=
+  r#"{"criterion":"# ++ originalJson entry.criterion.original ++ r#","decision":""# ++ outcome ++
+  r#"","observation":"# ++ originalJson entry.observation.original ++
+  r#","registration":"# ++ originalJson entry.criterion.registration.original ++ "}"
+
+private def frequentistOriginal : String :=
+  r#"{"kind":"frequentist","law":"# ++ originalJson lawOriginal ++ r#","procedure":"# ++
+  originalJson procedureOriginal ++ r#","warrant":"# ++ originalJson coverageWarrant ++ "}"
+
+private def posteriorOriginal : String :=
+  r#"{"kind":"posterior","law":"# ++ originalJson lawOriginal ++ r#","model":"# ++
+  originalJson procedureOriginal ++ "}"
+
+#guard changeFire (originalJson block2Dependence) (originalJson block1Dependence) == some .invalidDeclaration
+#guard changeFire (originalJson block2Observation) (originalJson block1Observation) == some .invalidDeclaration
+#guard changeFire (r#""support":["# ++ originalJson block1Original ++ "]")
+  (r#""support":["# ++ originalJson block1Original ++ "," ++ originalJson block1Original ++ "]") == some .invalidDeclaration
+#guard changeFire r#""control":"no_event""# r#""control":"event""# == some .invalidDeclaration
+#guard changeFire r#""control":"event""# r#""control":"no_event""# == some .invalidDeclaration
+#guard changeFire r#""endpoint":"fire_no_event""# r#""endpoint":"fire_occurrence""# == some .invalidDeclaration
+#guard refusal (bloomRequest.replace r#""lead_hours":24"# r#""lead_hours":null"#)
+  (bloomReport.replace r#""lead_hours":24"# r#""lead_hours":null"#) == some .invalidDeclaration
+#guard changeFire (r#""observed_blocks":["# ++ originalJson block2Original ++ "]")
+  (r#""observed_blocks":["# ++ originalJson block1Original ++ "]") == some .invalidDeclaration
+#guard changeFire (r#"{"kind":"rare_event","original":"# ++ originalJson lateEvent ++ "},") "" == some .invalidDeclaration
+#guard changeFire r#""minimum_blocks":1"# r#""minimum_blocks":2"# == some .endpointsMismatch
+#guard changeFire r#""frozen_at":10"# r#""frozen_at":20"# == some .endpointsMismatch
+#guard changeFire r#""first_exposure":20"# r#""first_exposure":null"# == some .endpointsMismatch
+#guard changeFire r#""count":1"# r#""count":2"# == some .endpointsMismatch
+#guard changeFire frequentistOriginal posteriorOriginal == some .endpointsMismatch
+#guard refusal bloomInterimRequest (bloomInterimReport.replace r#""decision":"open""# r#""decision":"pass""#) ==
+  some .endpointsMismatch
+
+#guard refusal fireRequest (fireReport.replace (originalJson candidateOriginal) (originalJson studyOriginal)) ==
+  some .scopeMismatch
+#guard refusal fireRequest (fireReport.replace (originalJson lawOriginal) (originalJson procedureOriginal)) ==
+  some .scopeMismatch
+#guard refusal fireRequest (fireReport.replace (originalJson powerOriginal) (originalJson coverageWarrant)) ==
+  some .scopeMismatch
+#guard refusal fireRequest (fireReport.replace r#""dimension":[1,0,0,0,0,0,0]"#
+  r#""dimension":[0,0,1,0,0,0,0]"#) == some .scopeMismatch
+#guard refusal fireRequest fireAdverseReport == some .scopeMismatch
+#guard refusal fireAdverseRequest (fireAdverseReport.replace ("," ++ resultJson adverseSpread "adverse") "") ==
+  some .endpointsMismatch
+#guard refusal fireRequest (fireReport.replace
+  (resultJson occurrenceCase "pass" ++ "," ++ resultJson noEventCase "pass")
+  (resultJson noEventCase "pass" ++ "," ++ resultJson occurrenceCase "pass")) == some .endpointsMismatch
+#guard refusal fireAdverseRequest (fireAdverseReport.replace r#""overall":"adverse""# r#""overall":"pass""#) ==
+  some .decisionMismatch
+#guard refusal fireRequest (fireReport.replace r#""conditional_risk_upper":"3/20""# r#""conditional_risk_upper":"1/20""#) ==
+  some .riskMismatch
+#guard refusal fireRequest (fireReport.replace r#""overall":"# r#""field_qualification":true,"overall":"#) ==
+  some .reportRejected
+#guard refusal fireRequest (fireReport.replace r#""overall":"# r#""realized_target_membership":true,"overall":"#) ==
+  some .reportRejected
+#guard refusal fireReport fireReport == some .requestRejected
+
 #print axioms original_pilot_joint_failure_bound
 #print axioms original_spread_failure_is_retained
 #print axioms spread_and_no_event_use_different_controls
