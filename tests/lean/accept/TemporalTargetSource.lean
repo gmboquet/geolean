@@ -88,11 +88,13 @@ private def averageTargetText (axis loss lower upper : String) : String :=
     pin ++ r#"","id":"uniform-time-mean","loss_contract":""# ++ loss ++
     r#""},"scale":"1/1","support":{"lower":""# ++ lower ++ r#"","upper":""# ++ upper ++ r#""}}"#
 
-private def averageValueText (destinationLoss : String) : String :=
+private def averageValueText (destinationLoss : String) (collapsed : Bool := false) : String :=
   let ce := axisText "ce" "forward" "0/1"
-  r#"{"converted":"# ++ averageTargetText ce destinationLoss "1850/1" "1900/1" ++
+  let calendarLower := if collapsed then "1900/1" else "1850/1"
+  let bpUpper := if collapsed then "50/1" else "100/1"
+  r#"{"converted":"# ++ averageTargetText ce destinationLoss calendarLower "1900/1" ++
     r#","destination":"# ++ ce ++ r#","format":"scicert-temporal-target-conversion/0.1","target":"# ++
-    averageTargetText (axisText "bp-1950" "reverse" "1950/1") "retained-loss" "50/1" "100/1" ++ "}"
+    averageTargetText (axisText "bp-1950" "reverse" "1950/1") "retained-loss" "50/1" bpUpper ++ "}"
 
 private def averageOperator : AverageOperator := ⟨"uniform-time-mean", pin, "retained-loss"⟩
 private def averagedSource : Target :=
@@ -121,10 +123,10 @@ theorem actual_uniform_window_mean_preserved :
     exact ENNReal.ofReal_lt_top⟩
   have integrable : IntegrableOn (fun _ : ℝ => (7 : ℝ)) averagedSource.realSupport :=
     integrable_const _
-  have same := (decodeBytes_uniformCanonicalMean_exact
+  have same := (decodeBytes_admittedUniformMean_exact
     (bytes := averagedOriginal.toUTF8.data.toList) (limits := limits)
     (packet := ⟨averagedSource, ce, averagedDestination⟩) accepted rfl
-    averageOperator rfl (fun _ => 7) integrable (by rw [massReal]; norm_num)).2.2.2.2
+    averageOperator rfl (fun _ => 7) integrable).2.2.2.2
   have actual : averagedSource.uniformCanonicalMean (fun _ => 7) = 7 := by
     rw [Target.uniformCanonicalMean, massReal, integral_const, Measure.real,
       Measure.restrict_apply_univ, massReal, smul_eq_mul]
@@ -135,6 +137,11 @@ theorem changed_averaging_loss_refused :
     (fromText (averageValueText "foreign-loss")).isNone = true := by
   decide +kernel
 
+theorem collapsed_averaged_window_refused :
+    (fromText (averageValueText "retained-loss" true)).isNone = true := by
+  decide +kernel
+
+#print axioms collapsed_averaged_window_refused
 #print axioms actual_uniform_window_mean_preserved
 #print axioms changed_averaging_loss_refused
 #print axioms original_uncertainty_atoms_are_exact

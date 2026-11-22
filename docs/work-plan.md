@@ -833,8 +833,12 @@ formal consumers and preserve original theorem statements and provenance.
   Accepted averaged-state bytes prove their actual positive finite
   canonical support from the exact coordinate bounds and inverse.
 - `GL-W38-SCI01-CHANGE-11` depends on CHANGE-09 and CHANGE-10.
-  Exercise the new admission theorem in the original-byte average
-  fixture and refuse a collapsed averaged-state window independently.
+  The original averaged-state fixture derives its actual duration.
+  It independently refuses a collapsed window.
+- `GL-W38-SCI01-CHANGE-12` depends on CHANGE-07, CHANGE-10 and
+  CHANGE-11. Audit the original byte decoder, actual support, selected
+  uncertainty law and mean. Record remaining chronology, calibration
+  and installed correspondence obligations.
 - `GL-W38-E2E01-SCOPE` selects the original per-date chronology
   target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
   CE, BP-kiloyear, and round-trip representations that the controlled

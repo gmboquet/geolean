@@ -111,6 +111,103 @@
     "statement": "A selected uniform canonical-time observation mean over the same actual integrable field and positive measure support is preserved under an exact accepted averaged-state conversion. The original operator and its declared loss identity remain exact.",
     "task": "GL-W38-SCI01-CHANGE-08"
   },
+  "admitted_positive_average_original_fixture": {
+    "audit": {
+      "GeoLean.TemporalTargetSourceFixture.accepted_original_temporal_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.actual_uniform_window_mean_preserved": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.changed_averaging_loss_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.changed_converted_endpoint_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.changed_converted_kind_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.changed_original_epoch_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.collapsed_averaged_window_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.original_packet_preserves_real_two_point_law": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.original_uncertainty_atoms_are_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "eacb716028b21edb01cb902fce1f21ae48e700ab",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38PositiveAverageFixture.olean tests/lean/accept/TemporalTargetSource.lean",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-09",
+      "GL-W38-SCI01-CHANGE-10"
+    ],
+    "diagnostic_sha256": "sha256:e801a9e77556f1fa18acfed7717a2ca7c9c7c76114dcbe9bf579852c3cdf072d",
+    "object_sha256": "sha256:a6976389a6d35b1d668902f36dcb3adcad33dc5b76abebe030f448f0770d7030",
+    "scope": "The original raw averaged-state fixture derives its real nonzero duration from admission and computes the exact canonical mean. Collapsing the corresponding raw and canonical windows is refused independently of epoch or loss changes.",
+    "source": "tests/lean/accept/TemporalTargetSource.lean",
+    "source_sha256": "sha256:de549d9519f25405eca1c74265550f4676c05c528e89f9c3952edc15fb0c9800",
+    "task": "GL-W38-SCI01-CHANGE-11"
+  },
   "admitted_positive_finite_average_support": {
     "audit": {
       "GeoLean.General.TemporalTargetSource.Target.averaged_realSupport_measure": {
@@ -146,13 +243,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-SCI01-CHANGE-09",
-      "GL-W38-SCI01-CHANGE-10"
+      "GL-W38-SCI01-CHANGE-07",
+      "GL-W38-SCI01-CHANGE-10",
+      "GL-W38-SCI01-CHANGE-11"
     ],
-    "exit_evidence": "The exact accepted window provides the same mean with no supplied duration premise. An admitted typed averaged-state window cannot collapse to one point.",
-    "procedure": "Route the exact original-byte averaged-state fixture through the newer theorem with derived positive finite support. Include an independent collapsed-window refusal as a control.",
-    "source": "tests/lean/accept/TemporalTargetSource.lean",
-    "task": "GL-W38-SCI01-CHANGE-11"
+    "exit_evidence": "The scoped temporal record names exact source and accepted/refused fixtures. Broader scientific and installed tasks retain their open prerequisites.",
+    "procedure": "Refresh the scoped local temporal audit from the final original-byte decoder, canonical measure and selected mean. Record the full suite checkpoint and remaining scientific chronology/calibration and installed input obligations.",
+    "source": "release/formal-handoffs/GL-W38-SCI01/local-temporal-coordinate.json",
+    "task": "GL-W38-SCI01-CHANGE-12"
   },
   "exact_temporal_measure_pushforward": {
     "audit": {
