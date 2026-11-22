@@ -709,10 +709,13 @@ formal consumers and preserve original theorem statements and provenance.
   three-axis chart preserves the actual Lebesgue weak-form integrals and
   reference integrability under the audited premises.
 - `GL-W38-A05-CHANGE-19` depends on CHANGE-14, CHANGE-16 and
-  CHANGE-18. Extend the chart fixture with a reflected three-axis
-  chart, nonzero translation and determinant minus six. Check
-  coordinates, actual measure factor, scalar derivative and nonzero
-  diffusion density. Refuse an altered factor.
+  CHANGE-18. The original reflected three-axis fixture checks the
+  exact coordinates, measure factor one sixth, actual derivative,
+  and nonzero diffusion density 14. It refuses factor one third.
+- `GL-W38-A05-CHANGE-20` depends on CHANGE-16 and CHANGE-19. In
+  `General/PhysicalChart.lean`, construct the real inverse maps of
+  both chart arities from the original translation and matrix.
+  Prove both inverse identities and continuity.
 - `GL-W38-SCI01-SCOPE` selects the actual real support denoted by
   an admitted axis on either side of an original temporal conversion.
   The contract is `scicert-temporal-target-conversion/0.1`.
