@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-CHANGE-02"
+      "GL-W43-LANG01-CHANGE-03"
     ],
-    "exit_evidence": "Executable typed nontemporal scientific declaration with an audited derivative unit and declared obligations.",
-    "procedure": "Define the independent original model and differentiation variable, physical dimensions, closed supported interval, explicit derivative notion and approximation relation. Type the nonapplicable event, implicit and estimator evidence explicitly and reject incompatible scope.",
+    "exit_evidence": "Exact owned original-byte decoders and proved preservation of both original documents.",
+    "procedure": "Decode both the independently selected original request and submitted packet. Preserve every complete model coefficient, declared scientific field, explicit nonapplicability and independent forward and derivative accuracy targets.",
     "source": "lean/GeoLean/Dynamics/DerivativeMeaning.lean",
-    "task": "GL-W43-LANG01-CHANGE-03"
+    "task": "GL-W43-LANG01-CHANGE-04"
   },
   "format": "geolean-local-derivative-meaning/1",
   "owned_real_quadratic_analytic_derivative": {
@@ -84,5 +84,37 @@
     "source_sha256": "sha256:8de1d302f98b57408df4543319e7051c53573db38462f66e54cd1651448a8ddb",
     "statement": "The declared domain controls every real input's absolute extent. Exact coefficient differences give separately computed and proved forward and derivative radii. The constant perturbation contributes only to forward error and the quadratic derivative has its own scaling.",
     "task": "GL-W43-LANG01-CHANGE-02"
+  },
+  "typed_original_derivative_scope": {
+    "audit": {
+      "GeoLean.Dynamics.DerivativeMeaning.Declaration.eligible_dimension": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DerivativeMeaning.derivative_dimension_meaning": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "10dda7c0fbd20fa16faa1af67d7944b7394d0a4a",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43DerivativeDeclaration.olean PROJECT/lean/GeoLean/Dynamics/DerivativeMeaning.lean",
+    "compiled_object_sha256": "sha256:65a2fabae9fdc0cc41d7b21204cfc3322630d38c81642b685ac41d192eec7b54",
+    "depends_on": [
+      "GL-W43-LANG01-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Dynamics/DerivativeMeaning.lean",
+    "source_sha256": "sha256:555e3b8c48a844389682b9ea7bd442db66032750d4dc970008be86e931c103b6",
+    "statement": "The nontemporal scope explicitly specifies the original primal and comparison model, actual differentiation variable, normalization, domain, derivative and approximation notion, and required effect applicability. In the ordinary analytic branch the derivative units are exactly output dimensions minus variable dimensions and event/reset, implicit and estimator evidence must be marked nonapplicable.",
+    "task": "GL-W43-LANG01-CHANGE-03"
   }
 }

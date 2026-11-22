@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Tactic
+import GeoLean.General.ScientificTypes
 
 /-! Ordinary derivatives of a source-selected smooth scalar profile. -/
 namespace GeoLean.Dynamics.DerivativeMeaning
@@ -109,9 +110,76 @@ theorem Domain.derivative_enclosed (domain : Domain) (primal approximation : Qua
       simp only [Domain.derivativeRadius, Rat.cast_abs, Rat.cast_mul, Rat.cast_sub, Rat.cast_ofNat,
         Rat.cast_add, square, linear]
 
+open GeoLean.General (SourceIndex)
+open GeoLean.Scientific.Dimensions (embed)
+
+def derivativeDimension (output input : GeoLean.Dimension) : GeoLean.Dimension :=
+  ⟨output.length - input.length, output.mass - input.mass, output.time - input.time,
+    output.current - input.current, output.temperature - input.temperature,
+    output.amount - input.amount, output.luminousIntensity - input.luminousIntensity⟩
+
+theorem derivative_dimension_meaning (output input : GeoLean.Dimension) :
+    embed (derivativeDimension output input) = embed output - embed input := by
+  funext axis
+  fin_cases axis <;> simp [derivativeDimension, embed]
+
+inductive Notion where
+  | ordinary
+  | weak
+  | eventTime
+  | stochastic
+  deriving DecidableEq
+
+inductive ApproximationRelation where
+  | analytic
+  | finiteDifference
+  | surrogate
+  deriving DecidableEq
+
+inductive Applicability where
+  | notApplicable
+  | supplied (original : SourceIndex)
+  deriving DecidableEq
+
+structure Declaration where
+  primalSource : SourceIndex
+  approximationSource : SourceIndex
+  differentiationVariable : SourceIndex
+  normalization : SourceIndex
+  variableDimension : GeoLean.Dimension
+  outputDimension : GeoLean.Dimension
+  slopeDimension : GeoLean.Dimension
+  domain : Domain
+  primal : Quadratic
+  approximation : Quadratic
+  notion : Notion
+  relation : ApproximationRelation
+  eventAndReset : Applicability
+  implicitSolve : Applicability
+  estimatorStatistics : Applicability
+  deriving DecidableEq
+
+/-- This verifier applies to the ordinary analytic profile with normalized
+coordinates. An irrelevant effect must be explicitly marked nonapplicable. -/
+def Declaration.Eligible (declared : Declaration) : Prop :=
+  declared.notion = .ordinary ∧ declared.relation = .analytic ∧ declared.domain.lower < declared.domain.upper ∧
+    declared.slopeDimension = derivativeDimension declared.outputDimension declared.variableDimension ∧
+    declared.eventAndReset = .notApplicable ∧ declared.implicitSolve = .notApplicable ∧
+    declared.estimatorStatistics = .notApplicable
+
+instance (declared : Declaration) : Decidable declared.Eligible := by
+  unfold Declaration.Eligible
+  infer_instance
+
+theorem Declaration.eligible_dimension {declared : Declaration} (admitted : declared.Eligible) :
+    embed declared.slopeDimension = embed declared.outputDimension - embed declared.variableDimension := by
+  rw [admitted.2.2.2.1, derivative_dimension_meaning]
+
 #print axioms Quadratic.hasDerivAt
 #print axioms Quadratic.derivative_unique
 #print axioms Domain.forward_enclosed
 #print axioms Domain.derivative_enclosed
+#print axioms derivative_dimension_meaning
+#print axioms Declaration.eligible_dimension
 
 end GeoLean.Dynamics.DerivativeMeaning
