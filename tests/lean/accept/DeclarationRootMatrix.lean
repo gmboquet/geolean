@@ -6,6 +6,7 @@ import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
 #check GeoLean.FEM.DirichletGraph.Space
 #check GeoLean.FEM.Source.Family.Model.domain
 #check GeoLean.FEM.Source.Integral.Claim.target
+#check GeoLean.FEM.SimplexIntegration.InHdivOn
 #check GeoLean.FEM.Variational.Problem.IsSolution
 #check GeoLean.General.BoundedAffinePhysicalChart
 #check GeoLean.General.BoundedAffinePhysicalChart.change_of_variables
@@ -35,6 +36,8 @@ import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
 #check GeoLean.General.PhysicalChart.jacobian_positive
 #check GeoLean.General.PhysicalChart.physicalVolume_eq
 #check GeoLean.General.PhysicalModel
+#check GeoLean.General.PhysicalModel.checked_mesh_hdiv
+#check GeoLean.General.PhysicalModel.checked_mesh_residual
 #check GeoLean.General.PhysicalModel.process
 #check GeoLean.General.PhysicalModel.process_is_declared
 #check GeoLean.General.PhysicalModel.typedBoundary
@@ -60,6 +63,7 @@ import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
 #check GeoLean.General.SteadyConservation.checked_residual_values
 #check GeoLean.General.SteadyConservation.residualValue
 #check GeoLean.General.SteadyConservation.source_matches_divergence
+#check GeoLean.General.SteadyConservation.spatial_residual_iff
 #check GeoLean.General.TensorType
 #check GeoLean.General.TensorType.contract?
 #check GeoLean.General.TensorType.contractValue
