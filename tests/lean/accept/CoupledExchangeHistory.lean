@@ -99,10 +99,76 @@ theorem checked_terminal_error_respects_selected_cap (i : Fin 2) :
   have sound := (verified.claim_sound.2 terminal member).2 i
   exact sound.1.trans sound.2
 
+private def failureCode {selected original maximum reported} :
+    Except Failure (CheckedHistory selected original maximum reported) → Option Failure
+  | .error failure => some failure
+  | .ok _ => none
+
+theorem foreign_clock_refused :
+    failureCode (check selected {actual with clock := ⟨"other-clock", 11⟩} maximum report) =
+      some .originalMismatch := by
+  decide +kernel
+
+theorem reversed_stage_order_refused :
+    failureCode (check selected {actual with stages := actual.stages.reverse} maximum report) =
+      some .originalMismatch := by
+  decide +kernel
+
+theorem missing_stage_refused :
+    failureCode (check selected {actual with stages := actual.stages.take 1} maximum report) =
+      some .originalMismatch := by
+  decide +kernel
+
+theorem independently_matching_but_gapped_stage_refused :
+    let shifted := {key2 with start := 3 / 2}
+    let declaration := {selected with declarations := [⟨key1, model1⟩, ⟨shifted, model2⟩]}
+    let original := {actual with stages := [⟨key1, firstExchange⟩, ⟨shifted, secondExchange⟩]}
+    failureCode (check declaration original maximum report) = some .invalidClockPath := by
+  decide +kernel
+
+theorem unselected_stage_horizon_refused :
+    failureCode (check {selected with maximumStages := 1} actual maximum report) =
+      some .horizonOutsideSelection := by
+  decide +kernel
+
+private theorem original_alignment : ∃ aligned, checkAlignment selected actual = .ok aligned := by
+  have same : selected.Aligned actual := by decide +kernel
+  have horizon : selected.AdmittedHorizon := by decide +kernel
+  have clockPath : ClockPath selected.start selected.finish (selected.declarations.map Declaration.key) := by
+    decide +kernel
+  refine ⟨⟨same, horizon, clockPath⟩, ?_⟩
+  simp [checkAlignment, same, horizon, clockPath]
+
+theorem producer_omitted_interface_channel_refused :
+    let incomplete := {terminal with channels := {terminal.channels with interface := ![0, 0]}}
+    failureCode (check selected actual maximum [initial, first, incomplete]) = some .reportMismatch := by
+  dsimp only
+  obtain ⟨aligned, inputs⟩ := original_alignment
+  have different : [initial, first, {terminal with channels := {terminal.channels with interface := ![0, 0]}}] ≠
+      report := by decide +kernel
+  have altered : [initial, first, {terminal with channels := {terminal.channels with interface := ![0, 0]}}] ≠
+      selected.trace actual := by simpa only [exact_trace] using different
+  simp only [check, inputs, dif_neg altered]
+  rfl
+
+theorem tighter_cap_that_drops_interface_refused :
+    failureCode (check selected actual ![7 / 4, 5 / 4] report) = some .amplifiedBudgetExceeded := by
+  obtain ⟨aligned, inputs⟩ := original_alignment
+  have exceeded : ¬ WithinBudget report ![7 / 4, 5 / 4] := by decide +kernel
+  simp only [check, inputs, dif_pos exact_trace.symm, dif_neg exceeded]
+  rfl
+
 #print axioms original_two_stage_report_accepted
 #print axioms checked_trace_has_independent_reference
 #print axioms stale_delivery_and_solver_defect_are_distinct
 #print axioms amplified_interface_is_needed_for_actual_final_error
 #print axioms checked_terminal_error_respects_selected_cap
+#print axioms foreign_clock_refused
+#print axioms reversed_stage_order_refused
+#print axioms missing_stage_refused
+#print axioms independently_matching_but_gapped_stage_refused
+#print axioms unselected_stage_horizon_refused
+#print axioms producer_omitted_interface_channel_refused
+#print axioms tighter_cap_that_drops_interface_refused
 
 end GeoLean.CoupledExchangeHistoryFixture

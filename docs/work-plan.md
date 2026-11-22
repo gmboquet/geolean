@@ -1596,8 +1596,12 @@ formal consumers and preserve original theorem statements and provenance.
   A later current exchange still inherits 1/4 in each direction.
   Omitting the interface yields 7/4 against the actual error of 2.
 - `GL-W43-A02-FIXTURE-NEGATIVE` uses the positive fixture. Refuse
-  foreign or reordered records, a gap, an unapproved horizon,
-  dropped channels and deficient amplified budget.
+  a foreign clock, lost or reordered stages, an independently matched
+  gap, an exceeded horizon, a missing interface channel and a cap
+  that the dropped channel would falsely satisfy.
+- `GL-W43-A02-AUDIT` uses both replays. Pin the complete verified
+  history, original indexes and refusal results, and state the
+  remaining installed and upstream premises.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
