@@ -1,11 +1,43 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W38-A03-CHANGE-01"
+    ],
+    "exit_evidence": "An audited target-mode equivalence for witness-backed injective output transport.",
+    "procedure": "Prove the two target modes are preserved in both directions by a scalar map injective on the source output set. Separate existence from uniqueness and require actual image membership.",
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "task": "GL-W38-A03-CHANGE-02"
+  },
+  "exact_output_image": {
+    "audit": {
+      "GeoLean.Scientific.VariationalTransport.Transport.outputTarget": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.VariationalTransport.Transport.outputTarget_image": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "633babb640cdac812e03ba644d2f16624369f70d",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38TargetTransportPinned.olean PROJECT/lean/GeoLean/Scientific/VariationalTransport.lean",
+    "compiled_object_sha256": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349",
+    "depends_on": [
       "GL-W38-A03-SCOPE"
     ],
-    "exit_evidence": "A named output-image theorem depending only on actual solution transport and checked output compatibility.",
-    "procedure": "Lift the existing exact solution-set transport to an arbitrary scalar output map defined on source solutions. Preserve the current equal-output result as the identity specialization.",
     "source": "lean/GeoLean/Scientific/VariationalTransport.lean",
+    "source_sha256": "sha256:a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9",
+    "statement": "A checked variational transport maps the actual source output set to the destination output set under a scalar conversion justified on every source solving state. The previous equality theorem is the identity case.",
     "task": "GL-W38-A03-CHANGE-01"
   },
   "format": "geolean-local-target-transport/1",
