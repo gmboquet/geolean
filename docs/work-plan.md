@@ -1321,8 +1321,12 @@ formal consumers and preserve original theorem statements and provenance.
   identities. Keep the original solver replay and all error channels.
   [Scientific assembly scope](../release/formal-handoffs/GL-W41-A04/local-scientific-assembly.json)
 - `GL-W41-A04-CHANGE-01` uses SCOPE and `GL-W41-A02-CHANGE-03`.
-  Compare the complete submitted selection, independently reconstructed
-  approximation and actual checked solver request.
+  Exact model identities, independent assembly and selected full solver
+  request are mandatory and preserve all original solver consequences.
+- `GL-W41-A04-CHANGE-02` uses CHANGE-01. Run ordinary exact replay
+  and distinguish inherited numerical or arithmetic refusal from an
+  independent scientific assembly mismatch.
+
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
