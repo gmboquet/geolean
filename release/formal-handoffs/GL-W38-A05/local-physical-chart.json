@@ -98,16 +98,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A05-CHANGE-07",
-      "GL-W38-A05-CHANGE-08",
-      "GL-W38-A05-CHANGE-09",
-      "GL-W38-A05-CHANGE-13",
-      "GL-W38-A05-CHANGE-15"
+      "GL-W38-A05-CHANGE-10",
+      "GL-W38-A05-CHANGE-16"
     ],
-    "exit_evidence": "Lean audits the original three-axis covector, derivative and pullback while preserving existing two-axis theorem types.",
-    "procedure": "Share the finite-coordinate real covector cancellation and continuous-dual representation proofs. Add the exact three-axis affine derivative, inverse-transpose action and pulled-back scalar derivative.",
+    "exit_evidence": "Both named diffusion density declarations produce exact equality, using their original chart matrix and determinant.",
+    "procedure": "Extract the shared real bilinear diffusion-density transport. Normalize the original three-axis pushforward by its nonzero absolute determinant and prove exact scalar density equality under both covector transforms.",
     "source": "lean/GeoLean/General/PhysicalChart.lean",
-    "task": "GL-W38-A05-CHANGE-16"
+    "task": "GL-W38-A05-CHANGE-17"
   },
   "finite_chart_matrix": {
     "audit": {
@@ -545,5 +542,68 @@
     "source_sha256": "sha256:67192bf26c2a64ca93d5308ad56452cdba956dd2a231118ce724df3e4268ad41",
     "statement": "The original three-axis Lebesgue pushforward has the exact reciprocal absolute determinant multiplier. Both two- and three-axis statements share the finite-coordinate matrix and translation proof.",
     "task": "GL-W38-A05-CHANGE-14"
+  },
+  "three_axis_real_covector_and_derivative": {
+    "audit": {
+      "GeoLean.General.PhysicalChart.Chart.hasFDerivAt_covector_pullback": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.real_covector_pullback": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.hasFDerivAt_covector_pullback": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.hasFDerivAt_realMapFin": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.real_covector_pullback": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "167a46a556994d68caaf08ce5229808774f27dec",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38Chart3DerivativePinned.olean PROJECT/lean/GeoLean/General/PhysicalChart.lean",
+    "compiled_object_sha256": "sha256:c9ac315c59c4ec64ee749ea08a0a68eb516e6d9dc2226ba89f0673421f52c561",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-07",
+      "GL-W38-A05-CHANGE-08",
+      "GL-W38-A05-CHANGE-09",
+      "GL-W38-A05-CHANGE-13",
+      "GL-W38-A05-CHANGE-15"
+    ],
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_sha256": "sha256:705fa6a56d5d8111f631c61bf5d917bb79911bc7662550ddbe0e1654f456f00e",
+    "statement": "Both real chart arities share exact inverse-transpose cancellation and continuous dual representation. The original three-axis affine matrix is its Fr\u00e9chet derivative and recovers the reference covector of an actual scalar pullback.",
+    "task": "GL-W38-A05-CHANGE-16"
   }
 }

@@ -215,17 +215,27 @@ noncomputable def Chart.realPhysicalCovector (chart : Chart) (covector : Fin 2 �
     Fin 2 → ℝ :=
   (chart.realMatrix⁻¹).transpose.mulVec covector
 
+private theorem inverse_transpose_cancels {dimension : Nat}
+    (matrix : Matrix (Fin dimension) (Fin dimension) ℝ) (nonzero : matrix.det ≠ 0)
+    (covector : Fin dimension → ℝ) :
+    matrix.transpose.mulVec ((matrix⁻¹).transpose.mulVec covector) = covector := by
+  have inverse : matrix⁻¹ * matrix = 1 :=
+    Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr nonzero)
+  rw [Matrix.mulVec_mulVec, ← Matrix.transpose_mul, inverse, Matrix.transpose_one,
+    Matrix.one_mulVec]
+
 theorem Chart.real_covector_pullback (chart : Chart) (covector : Fin 2 → ℝ) :
-    chart.realMatrix.transpose.mulVec (chart.realPhysicalCovector covector) =
-      covector := by
-  have inverse : chart.realMatrix⁻¹ * chart.realMatrix = 1 :=
-    Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr chart.realMatrix_det_ne_zero)
-  rw [Chart.realPhysicalCovector, Matrix.mulVec_mulVec, ← Matrix.transpose_mul,
-    inverse, Matrix.transpose_one, Matrix.one_mulVec]
+    chart.realMatrix.transpose.mulVec (chart.realPhysicalCovector covector) = covector :=
+  inverse_transpose_cancels chart.realMatrix chart.realMatrix_det_ne_zero covector
+
+private def matrixLinear {dimension : Nat}
+    (matrix : Matrix (Fin dimension) (Fin dimension) ℝ) :
+    (Fin dimension → ℝ) →L[ℝ] (Fin dimension → ℝ) :=
+  ⟨matrix.toLin', LinearMap.continuous_on_pi matrix.toLin'⟩
 
 /-- The affine chart has the original matrix as its derivative at every point. -/
 def Chart.realLinear (chart : Chart) : (Fin 2 → ℝ) →L[ℝ] (Fin 2 → ℝ) :=
-  ⟨chart.realMatrix.toLin', LinearMap.continuous_on_pi chart.realMatrix.toLin'⟩
+  matrixLinear chart.realMatrix
 
 theorem Chart.hasFDerivAt_realMapFin (chart : Chart) (point : Fin 2 → ℝ) :
     HasFDerivAt chart.realMapFin chart.realLinear point :=
@@ -238,18 +248,23 @@ theorem Chart.hasFDerivAt_pullback (chart : Chart) (point : Fin 2 → ℝ)
     HasFDerivAt (field ∘ chart.realMapFin) (derivative.comp chart.realLinear) point :=
   differentiable.comp point (chart.hasFDerivAt_realMapFin point)
 
-/-- Interpret a real two-coordinate covector in the continuous dual space. -/
-noncomputable def covectorForm (covector : Fin 2 → ℝ) :
-    (Fin 2 → ℝ) →L[ℝ] ℝ :=
+def covectorForm {dimension : Nat} (covector : Fin dimension → ℝ) :
+    (Fin dimension → ℝ) →L[ℝ] ℝ :=
   LinearMap.toContinuousLinearMap (dotProductBilin ℝ ℝ covector)
+
+private theorem covectorForm_comp_matrix {dimension : Nat}
+    (matrix : Matrix (Fin dimension) (Fin dimension) ℝ) (covector : Fin dimension → ℝ) :
+    (covectorForm covector).comp (matrixLinear matrix) =
+      covectorForm (matrix.transpose.mulVec covector) := by
+  ext direction
+  change dotProduct covector (matrix.mulVec direction) =
+    dotProduct (matrix.transpose.mulVec covector) direction
+  rw [Matrix.dotProduct_mulVec, Matrix.mulVec_transpose]
 
 theorem Chart.covectorForm_comp (chart : Chart) (covector : Fin 2 → ℝ) :
     (covectorForm covector).comp chart.realLinear =
-      covectorForm (chart.realMatrix.transpose.mulVec covector) := by
-  ext direction
-  change dotProduct covector (chart.realMatrix.mulVec direction) =
-    dotProduct (chart.realMatrix.transpose.mulVec covector) direction
-  rw [Matrix.dotProduct_mulVec, Matrix.mulVec_transpose]
+      covectorForm (chart.realMatrix.transpose.mulVec covector) :=
+  covectorForm_comp_matrix chart.realMatrix covector
 
 /-- The reference covector describes the derivative of the actual pulled-back field. -/
 theorem Chart.hasFDerivAt_covector_pullback (chart : Chart) (point : Fin 2 → ℝ)
@@ -585,6 +600,31 @@ theorem Chart3.integral_realMapFin_volume (chart : Chart3) (field : (Fin 3 → �
   integral_volume_pullback chart.realMapFin chart.continuous_realMapFin.measurable.aemeasurable
     _ chart.map_volume_fin field integrable
 
+noncomputable def Chart3.realPhysicalCovector (chart : Chart3) (covector : Fin 3 → ℝ) :
+    Fin 3 → ℝ :=
+  (chart.realMatrix⁻¹).transpose.mulVec covector
+
+theorem Chart3.real_covector_pullback (chart : Chart3) (covector : Fin 3 → ℝ) :
+    chart.realMatrix.transpose.mulVec (chart.realPhysicalCovector covector) = covector :=
+  inverse_transpose_cancels chart.realMatrix chart.realMatrix_det_ne_zero covector
+
+def Chart3.realLinear (chart : Chart3) : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ) :=
+  matrixLinear chart.realMatrix
+
+theorem Chart3.hasFDerivAt_realMapFin (chart : Chart3) (point : Fin 3 → ℝ) :
+    HasFDerivAt chart.realMapFin chart.realLinear point :=
+  chart.realLinear.hasFDerivAt.add_const chart.translation.realCoordinates
+
+theorem Chart3.hasFDerivAt_covector_pullback (chart : Chart3) (point : Fin 3 → ℝ)
+    (field : (Fin 3 → ℝ) → ℝ) (referenceCovector : Fin 3 → ℝ)
+    (physicalDerivative : HasFDerivAt field
+      (covectorForm (chart.realPhysicalCovector referenceCovector)) (chart.realMapFin point)) :
+    HasFDerivAt (field ∘ chart.realMapFin) (covectorForm referenceCovector) point := by
+  have derivative := physicalDerivative.comp point (chart.hasFDerivAt_realMapFin point)
+  change HasFDerivAt _ ((covectorForm (chart.realPhysicalCovector referenceCovector)).comp
+    (matrixLinear chart.realMatrix)) _ at derivative
+  rwa [covectorForm_comp_matrix, chart.real_covector_pullback] at derivative
+
 def Chart3.inverseMap (chart : Chart3) (physical : Vector3) : Vector3 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
 
@@ -753,6 +793,9 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Chart3.continuous_realMapFin
 #print axioms Chart3.map_volume_fin
 #print axioms Chart3.integral_realMapFin_volume
+#print axioms Chart3.real_covector_pullback
+#print axioms Chart3.hasFDerivAt_realMapFin
+#print axioms Chart3.hasFDerivAt_covector_pullback
 #print axioms Chart3.inverseMap_map
 #print axioms Chart3.signed_volume_orientation
 #print axioms Chart3.gradient_pullback

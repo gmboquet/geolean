@@ -678,10 +678,13 @@ formal consumers and preserve original theorem statements and provenance.
   finite-axis Bochner proof now gives actual integrability and the
   original determinant scaling for both original chart arities.
 - `GL-W38-A05-CHANGE-16` depends on CHANGE-07, CHANGE-08, CHANGE-09,
-  CHANGE-13 and CHANGE-15. In `General/PhysicalChart.lean`, extend the
-  shared real covector and continuous linear derivative proofs to the
-  original three-axis chart. Audit exact inverse-transpose cancellation
-  and the derivative of an actual scalar field pulled back by that chart.
+  CHANGE-13 and CHANGE-15. The exact three-axis chart and scalar
+  pullback have the stated actual Fréchet derivatives and share the
+  finite-coordinate inverse-transpose proof.
+- `GL-W38-A05-CHANGE-17` depends on CHANGE-10 and CHANGE-16. In
+  `General/PhysicalChart.lean`, derive the original three-axis real
+  diffusion density under its normalized matrix and both exact
+  covector transforms. Share the finite-coordinate bilinear proof.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
