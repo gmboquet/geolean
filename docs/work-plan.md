@@ -1834,10 +1834,10 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-LANG01-LIMITS-CHANGE-02` uses LIMITS-CHANGE-01. Each
   order has actual inner and outer filter meaning. Their unique
   values are zero and one, respectively.
-- `GL-W43-LANG01-LIMITS-CHANGE-04` uses LIMITS-CHANGE-03. Bind an
-  independent model relation to the source, target, observable map, regime,
-  assumptions, authority and nonapplicability of truncation and remainder.
-  Require the corresponding finite, ordered-limit or static mathematical result.
+- `GL-W43-LANG01-LIMITS-CHANGE-05` uses LIMITS-CHANGE-04. Decode independent
+  declarations and reported packets from strict original JSON, preserving relation
+  tags, authority and exact rational values. Expose the owned decoder and its
+  proof-bearing replay from the public GeoLean import.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
