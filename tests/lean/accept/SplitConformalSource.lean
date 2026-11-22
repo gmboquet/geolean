@@ -112,6 +112,67 @@ theorem full_original_region (response : ℝ) :
       fullSelection.procedure.test fullSelection.procedure.calibrationError fullSelection.procedure.testError) :=
   (fullObservedCertificate.checked.observed_region response).mp trivial
 
+private def riskRefusal (request report : String) : Option Failure :=
+  match replayRisk (raw request) (raw report) limits with
+  | .ok _ => none
+  | .error error => some error
+
+private def observedRefusal (request report : String) : Option ObservedFailure :=
+  match replayObserved (raw request) (raw report) limits with
+  | .ok _ => none
+  | .error error => some error
+
+private def originalJson (source : SourceIndex) : String :=
+  "{\"bytes\":" ++ toString source.bytes ++ ",\"sha256\":\"" ++ source.digest ++ "\"}"
+
+private def rowJson (source : SourceIndex) : String :=
+  "{\"original\":" ++ originalJson source ++ ",\"residual\":\"1/4\"}"
+
+private def changeRiskSelection (original replacement : String) : Option Failure :=
+  riskRefusal (tiedRequest.replace original replacement) (tiedRisk.replace original replacement)
+
+#guard changeRiskSelection (originalJson originalTraining) (originalJson calibration1) == some .roleMismatch
+#guard changeRiskSelection (originalJson originalTest) (originalJson originalTraining) == some .roleMismatch
+#guard changeRiskSelection (originalJson calibration2) (originalJson calibration1) == some .roleMismatch
+#guard changeRiskSelection r#""calibration_count":3"# r#""calibration_count":2"# == some .roleMismatch
+#guard changeRiskSelection r#""rank":2"# r#""rank":5"# == some .invalidProcedure
+#guard changeRiskSelection r#""risk":"1/2""# r#""risk":"1/4""# == some .invalidProcedure
+#guard changeRiskSelection r#""test_error":"1/50""# r#""test_error":"-1/50""# == some .invalidProcedure
+#guard riskRefusal tiedRequest (tiedRisk.replace (originalJson originalLaw) (originalJson originalPredictor)) ==
+  some .scopeMismatch
+#guard riskRefusal tiedRequest (tiedRisk.replace r#""failure_upper":"1/2""# r#""failure_upper":"1/20""#) ==
+  some .riskMismatch
+#guard riskRefusal tiedRequest tiedObserved == some .reportRejected
+#guard riskRefusal tiedRisk tiedRisk == some .requestRejected
+
+#guard observedRefusal tiedRequest
+  (tiedObserved.replace (originalJson originalPredictor) (originalJson originalLaw)) == some .scopeMismatch
+#guard observedRefusal tiedRequest (tiedObserved.replace r#""dimension":[0,0,0,0,0,0,0]"#
+  r#""dimension":[1,0,0,0,0,0,0]"#) == some .scopeMismatch
+#guard observedRefusal tiedRequest (tiedObserved.replace
+  (rowJson calibration1 ++ "," ++ rowJson calibration2)
+  (rowJson calibration2 ++ "," ++ rowJson calibration1)) == some .calibrationMismatch
+#guard observedRefusal tiedRequest (tiedObserved.replace (rowJson calibration1) (rowJson originalTraining)) ==
+  some .calibrationMismatch
+#guard observedRefusal tiedRequest (tiedObserved.replace (rowJson calibration1 ++ ",") "") ==
+  some .calibrationMismatch
+#guard observedRefusal tiedRequest (tiedObserved.replace r#""cutoff":"1/4""# r#""cutoff":"1/5""#) ==
+  some .cutoffMismatch
+#guard observedRefusal tiedRequest (tiedObserved.replace r#""cutoff":"1/4""# r#""cutoff":null"#) ==
+  some .cutoffMismatch
+#guard observedRefusal fullRequest (fullObserved.replace r#""cutoff":null"# r#""cutoff":"1/4""#) ==
+  some .cutoffMismatch
+#guard observedRefusal tiedRequest (tiedObserved.replace r#""lower":"11/50""# r#""lower":"23/100""#) ==
+  some .regionMismatch
+#guard observedRefusal tiedRequest (tiedObserved.replace r#""region":{"lower":"11/50","upper":"39/50"}"# r#""region":"full""#) ==
+  some .regionMismatch
+#guard observedRefusal fullRequest (fullObserved.replace r#""region":"full""# r#""region":{"lower":"0/1","upper":"1/1"}"#) ==
+  some .regionMismatch
+#guard observedRefusal tiedRequest
+  (tiedObserved.replace r#""region":"# r#""fixed_target_covered":true,"region":"#) == some .reportRejected
+#guard observedRefusal tiedRequest tiedRisk == some .reportRejected
+#guard observedRefusal tiedObserved tiedObserved == some .requestRejected
+
 #print axioms tied_original_conditional_risk
 #print axioms full_original_conditional_risk
 #print axioms tied_original_region
