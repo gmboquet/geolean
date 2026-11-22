@@ -358,7 +358,7 @@
       "source": "scicert/proofs/SciCert/FEM/MixedSquareProblem.lean",
       "upstream_sha256": "c5570aeadd2c275f9dd3e5c8fd97f18a19812ac17ac7bbed884691bf3d5df902",
       "standalone_sha256": "4a7c27a1d9499f9f6017d94474e18330fd4aa199f573f0c3c4c169ad75d74c55",
-      "adaptation": "Resolve the restricted-measure instance and chart composition, preserving the Poincar\u00e9 and equilibrium statements."
+      "adaptation": "Resolve the restricted-measure instance and chart composition, preserving the Poincaré and equilibrium statements."
     },
     "lean/GeoLean/FEM/MixedSquareQoI.lean": {
       "source": "scicert/proofs/SciCert/FEM/MixedSquareQoI.lean",
@@ -3207,8 +3207,8 @@
     "lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.lean": {
       "source": "research/semantic-bridge/scientific-claims/PropositionElaboration.lean",
       "upstream_sha256": "87c0d61d7740b0b4c44c1c46305aba46fcfe023ba78494ce5de05bc5819f7eb2",
-      "standalone_sha256": "696e8ec6a797c48f2fe2435afd4c111323def2858fd46d1e2bafc5308179d958",
-      "adaptation": "Prove exact proposition indices for every elaboration branch."
+      "standalone_sha256": "71328b1382696e9a11e593eaa2b84de7d4029badfb5dcfefb2529216cefa016c",
+      "adaptation": "Prove exact proposition indices for every elaboration branch. Prove ordered child elaboration acceptance exactly from each source child."
     },
     "lean/GeoLean/Wire/Scientific/Claims/PropositionForms.lean": {
       "source": "research/semantic-bridge/scientific-claims/PropositionForms.lean",
