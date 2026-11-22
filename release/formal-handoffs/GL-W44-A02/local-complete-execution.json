@@ -51,11 +51,79 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W44-A02-CHANGE-04"
+    ],
+    "exit_evidence": "Four original replays and audited exact conditional-coverage and observed-outcome theorems apply to the same reference law and declared outputs.",
+    "procedure": "Retain exact mathematical original declarations and attempts. Replay the conditional family risk and the ordinary, fallback and interrupted reports. Prove that the ordinary interval at the selected original reference input excludes its fixed target and that the fallback and interrupted cases retain their actual kinds.",
+    "source": "tests/lean/accept/CompleteExecution.lean",
+    "task": "GL-W44-A02-CHANGE-05"
+  },
+  "continuous_parameter_reference": {
+    "audit": {
+      "GeoLean.Statistics.ContinuousCompleteExecution.evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousCompleteExecution.exact_execution_misses_with_positive_mass": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousCompleteExecution.interruption_mass_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousCompleteExecution.observation_can_miss": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousCompleteExecution.sample_failure_mass": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousCompleteExecution.sample_good_mass": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e63e14004b47708f039f1d652dceab18139ac9e3",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44ContinuousExecution.olean PROJECT/lean/GeoLean/Statistics/ContinuousCompleteExecution.lean",
+    "compiled_object_sha256": "sha256:9775cd800be1bafb01de05c0ac8b2067f4f23f5d26b178a0e09c90eb892b6646",
+    "depends_on": [
       "GL-W44-A02-CHANGE-03"
     ],
-    "exit_evidence": "The all-parameter theorem holds on the explicitly verified continuous family, with every retained execution branch represented.",
-    "procedure": "Prove both risk components for the translated continuous reference law and construct exact, conservative fallback and interrupted executions. Show the positive-probability missed-target branch.",
     "source": "lean/GeoLean/Statistics/ContinuousCompleteExecution.lean",
+    "source_sha256": "sha256:8fa139897317427f9c061168dc273f398df4d1710eedf77b4b3e4191b41c1a13",
+    "statement": "Each parameter theta in the real unit interval induces its shifted uniform observation law and exact target theta. The ideal interval misses with probability 1/4 under each law. A fixed observed-data cutoff gives at most 1/4 interruption risk, and exact, conservative fallback and interrupted executions satisfy the same pointwise contract. The draw 7/8 gives a realized miss.",
     "task": "GL-W44-A02-CHANGE-04"
   },
   "format": "geolean-local-complete-execution-work/1",

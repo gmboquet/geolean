@@ -2093,9 +2093,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A02-CHANGE-03` uses A02-CHANGE-02. Public replay checks the
   original risk and observed-report formats separately. Observed replay
   retains the exact parameter, input, attempt, endpoints or typed failure.
-- `GL-W44-A02-CHANGE-04` uses A02-CHANGE-03. Prove both risk components
-  for a shifted continuous law and construct exact, fallback and
-  interrupted executions together with the observed adverse event.
+- `GL-W44-A02-CHANGE-04` uses A02-CHANGE-03. Each real unit-interval
+  parameter induces a shifted continuous observation law. The ideal
+  interval misses with mass 1/4, and the fixed data-dependent interruption
+  rule contributes at most 1/4. All three execution kinds satisfy the contract.
+- `GL-W44-A02-CHANGE-05` uses A02-CHANGE-04. Replay the original conditional
+  budget and three observed attempt outcomes. Prove the exact ordinary
+  interval excludes the selected reference target and retain the failure.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
