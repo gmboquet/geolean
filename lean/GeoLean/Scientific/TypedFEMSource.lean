@@ -27,6 +27,28 @@ def type? (bits : Nat) (kind : String) (value : Value) : Option Dimensions.Expon
   literal? kind (← field? f "kind")
   exponents? bits (← field? f "dimension")
 
+/-- A FEM quantity type is bound to its original kind and seven-axis dimension field. -/
+def ExactQuantityType (bits : Nat) (kind : String) (input : Value) (result : Dimensions.Exponents) : Prop :=
+  ∃ fields, input = .object fields ∧ List.Perm (fields.map Prod.fst) ["kind", "dimension"] ∧
+    field? fields "kind" = some (.string kind) ∧
+    ∃ dimension, field? fields "dimension" = some dimension ∧
+      DimensionSource.ExactExponents bits dimension result
+
+private theorem literal_exact {kind : String} {input : Value} {result : Unit} :
+    literal? kind input = some result ↔ input = .string kind := by
+  cases result
+  cases input <;> simp [literal?, eq_comm]
+
+theorem quantityType_exact {bits kind input result} :
+    type? bits kind input = some result ↔ ExactQuantityType bits kind input result := by
+  cases input with
+  | object fields =>
+    by_cases keys : List.Perm (fields.map Prod.fst) ["kind", "dimension"]
+    · simp [type?, ExactQuantityType, object?, keys, Option.bind_eq_some_iff, literal_exact,
+        DimensionSource.exponents_exact]
+    · simp [type?, ExactQuantityType, object?, keys]
+  | _ => simp [type?, ExactQuantityType, object?]
+
 def integral? (bits d : Nat) (value : Value) : Option IntegralClaim := do
   let f ← object? ["format","base","context","energy_type","output_type"] value
   literal? "scicert-fem-typed-integral-claim/0.1" (← field? f "format")
@@ -52,5 +74,7 @@ def dimension? (value : Value) : Option Nat := do
 def meanDimension? (value : Value) : Option Nat := do
   let f ← object? ["format","procedure","context","energy_type","output_type"] value
   GeoLean.Statistics.FEMMeanSource.boxDimension? (← field? f "procedure")
+
+#print axioms quantityType_exact
 
 end GeoLean.Scientific.TypedFEMSource

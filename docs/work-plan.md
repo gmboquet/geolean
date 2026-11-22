@@ -365,16 +365,13 @@ formal consumers and preserve original theorem statements and provenance.
   four refusals. It pins the changed original bytes, the short rational
   bit bound, and the short byte limit.
   [Dimension fixture](../tests/lean/accept/ScientificDimensionSource.lean)
-- `GL-W38-A01-CHANGE-21` uses CHANGE-18 and CHANGE-20. In
-  `Scientific/TypedFEMSource.lean`, characterize quantity type admission
-  by the exact field set, original magnitude or difference tag, and the
-  original canonical dimension. Audit both directions.
-- `GL-W38-A02-SCOPE` selects the model-defined variational output set in
-  `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
-  [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
-- `GL-W38-A02-CHANGE-01` depends on SCOPE. Use the two exact output
-  memberships and their inequality to rule out unique mode. Audit the
-  theorem that the admitted target must declare set-valued mode.
+- `GL-W38-A01-CHANGE-21` proves `quantityType_exact`. The FEM quantity
+  selector requires the exact field set, requested original kind and
+  original rational dimension.
+- `GL-W38-A01-CHANGE-22` uses CHANGE-21 and CHANGE-18. In
+  `Scientific/TypedFEMSource.lean`, invert successful reference-context
+  decoding. Retain the frame field and prove that length, state, diffusion
+  and density each denote their exact original rational axes.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

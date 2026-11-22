@@ -38,13 +38,13 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-18",
-      "GL-W38-A01-CHANGE-20"
+      "GL-W38-A01-CHANGE-21",
+      "GL-W38-A01-CHANGE-18"
     ],
-    "exit_evidence": "An audited original-value equivalence for both magnitude and difference FEM quantity fields.",
-    "procedure": "Describe the exact original fields of a typed FEM quantity. Prove type? requires the requested kind and the original dimension text to denote the returned canonical exponents, and that the same inputs are sufficient.",
+    "exit_evidence": "An audited original-axis certificate for every decoded FEM reference context.",
+    "procedure": "Invert the accepted reference-context declaration. Recover its original frame field and typed signature, and bind each of length, state, diffusion and density to the field's exact original seven-axis dimension.",
     "source": "lean/GeoLean/Scientific/TypedFEMSource.lean",
-    "task": "GL-W38-A01-CHANGE-21"
+    "task": "GL-W38-A01-CHANGE-22"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -94,6 +94,30 @@
     "source_sha256": "sha256:6029899e56c022d4e8d249bb3fbbda0ed0c4896a499cf75b29ee18b46427888d",
     "statement": "The real denotation of a successfully built exponential atom is exactly the comparison of the original ordered typed expressions in the selected environment.",
     "task": "GL-W38-A01-CHANGE-14"
+  },
+  "fem_quantity_type": {
+    "audit": {
+      "GeoLean.Scientific.TypedFEMSource.quantityType_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e1de8622a59882f08855bad60c254783c1af8a98",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38FEMQuantityPinned.olean PROJECT/lean/GeoLean/Scientific/TypedFEMSource.lean",
+    "compiled_object_sha256": "sha256:0d3e084c6d2b77d65ffe341f11039935d85b6279994e8e8dd0c35f748f78d797",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-18",
+      "GL-W38-A01-CHANGE-20"
+    ],
+    "source": "lean/GeoLean/Scientific/TypedFEMSource.lean",
+    "source_sha256": "sha256:d221e8bad6fd4317a53234ce8180eabade640790efaab8cea38c65221afe65e8",
+    "statement": "The FEM type selector accepts exactly the original kind and dimension fields, with the specified kind and canonical source denotation of its seven exponents.",
+    "task": "GL-W38-A01-CHANGE-21"
   },
   "fixtures": {
     "exponential": {
