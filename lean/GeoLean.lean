@@ -48,6 +48,7 @@ import GeoLean.FEM.ConservativeCellTransfer
 import GeoLean.FEM.FiniteVolumeTransport
 import GeoLean.Dynamics.ValidatedEvolution
 import GeoLean.Dynamics.VectorQuadraticTrajectory
+import GeoLean.Dynamics.CoupledExchangeHistory
 import GeoLean.Dynamics.RegisteredFEMReplay
 import GeoLean.Dynamics.E2EForwardPublication
 import GeoLean.Statistics.ProcedureCoverage

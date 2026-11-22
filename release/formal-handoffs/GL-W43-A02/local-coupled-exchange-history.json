@@ -40,14 +40,38 @@
     "statement": "The rational source model determines a unique affine reference update. The direct candidate residual is computed from the actual consumed values. The weighted peer mismatch and both previous-state errors enter the per-direction bound using the actual signed model coefficients.",
     "task": "GL-W43-A02-CHANGE-01"
   },
-  "continuation": {
+  "complete_report_and_error_cap": {
+    "audit": {
+      "GeoLean.Dynamics.CoupledExchangeHistory.CheckedHistory.claim_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "0c82101ffc41486f639addbac9ebb391c8eb5e95",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43ExchangeChecked.olean PROJECT/lean/GeoLean/Dynamics/CoupledExchangeHistory.lean",
+    "compiled_object_sha256": "sha256:ae73d3459b5bc29d0cb709f796d9c9c8f2d0f1bf89764274484d33c6cc0ffd28",
     "depends_on": [
       "GL-W43-A02-CHANGE-04"
     ],
-    "exit_evidence": "Compiled verifier with strict trace correspondence and the checked budget for every actual candidate state.",
-    "procedure": "Verify the complete producer report against the computed exact trace and enforce the independently permitted per-direction error cap at every checkpoint, with distinct refusal labels.",
     "source": "lean/GeoLean/Dynamics/CoupledExchangeHistory.lean",
+    "source_sha256": "sha256:68ca7eaf65e48b84114abee4dbcb9b567a4f88ac7e5df7e6bdabdbfefb625c9c",
+    "statement": "The checked report equals the full source-linked trace. Its reference states arise from the independent model. Every candidate error is bounded by the three nonnegative channels, and their total stays below the independent per-direction maximum at every checkpoint.",
     "task": "GL-W43-A02-CHANGE-05"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W43-A02-SCOPE",
+      "GL-W43-A02-CHANGE-05"
+    ],
+    "exit_evidence": "Compiled exact original-typed fixture whose final discrepancy exceeds the hypothetical budget with the interface channel dropped.",
+    "procedure": "Independently calculate a two-stage coupled history with stale consumed input on the first stage, signed cross coupling on the second, nonzero initial discrepancy and a quarter-unit solver residual. Check exact trace and budgets.",
+    "source": "tests/lean/accept/CoupledExchangeHistory.lean",
+    "task": "GL-W43-A02-FIXTURE-POSITIVE"
   },
   "finite_reference_and_error_trace": {
     "audit": {

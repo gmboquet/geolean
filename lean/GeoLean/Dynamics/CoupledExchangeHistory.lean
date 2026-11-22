@@ -262,6 +262,8 @@ inductive Failure where
   | originalMismatch
   | horizonOutsideSelection
   | invalidClockPath
+  | reportMismatch
+  | amplifiedBudgetExceeded
   deriving DecidableEq, Repr
 
 structure AlignedHistory (selected : Selection) (original : Originals) : Type where
@@ -293,6 +295,44 @@ theorem AlignedHistory.all_checkpoints {selected original} (_history : AlignedHi
     ∀ point ∈ selected.trace original, point.Sound :=
   Checkpoint.trace_sound (Checkpoint.start_sound _ _) _
 
+def WithinBudget (trace : List Checkpoint) (maximum : State) : Prop :=
+  ∀ point ∈ trace, ∀ i, point.channels.total i ≤ maximum i
+
+instance (trace : List Checkpoint) (maximum : State) : Decidable (WithinBudget trace maximum) := by
+  unfold WithinBudget
+  infer_instance
+
+structure CheckedHistory (selected : Selection) (original : Originals) (maximum : State)
+    (reported : List Checkpoint) : Type where
+  inputs : AlignedHistory selected original
+  original_trace : reported = selected.trace original
+  within_budget : WithinBudget reported maximum
+
+/-- A finite-history claim explicitly accepts the observed amplification against
+the selected budget and must retain every channel at every checkpoint. -/
+def check (selected : Selection) (original : Originals) (maximum : State)
+    (reported : List Checkpoint) : Except Failure (CheckedHistory selected original maximum reported) :=
+  match checkAlignment selected original with
+  | .error failure => .error failure
+  | .ok inputs =>
+    if unchanged : reported = selected.trace original then
+      if bounded : WithinBudget reported maximum then
+        .ok ⟨inputs, unchanged, bounded⟩
+      else .error .amplifiedBudgetExceeded
+    else .error .reportMismatch
+
+theorem CheckedHistory.claim_sound {selected original maximum reported}
+    (history : CheckedHistory selected original maximum reported) :
+    (reported.map Checkpoint.reference =
+      (selected.declarations.map Declaration.model).scanl (fun previous model => model.exact previous)
+        selected.initialReference) ∧
+    ∀ point ∈ reported, point.channels.Nonnegative ∧
+      ∀ i, |point.candidate i - point.reference i| ≤ point.channels.total i ∧
+        point.channels.total i ≤ maximum i := by
+  refine ⟨history.original_trace ▸ history.inputs.reference_exact, fun point member => ?_⟩
+  have sound := history.inputs.all_checkpoints point (history.original_trace ▸ member)
+  exact ⟨sound.1, fun i => ⟨sound.2 i, history.within_budget point member i⟩⟩
+
 #print axioms Model.exact_iff
 #print axioms Model.amplify_mono
 #print axioms Model.step_bound
@@ -306,5 +346,6 @@ theorem AlignedHistory.all_checkpoints {selected original} (_history : AlignedHi
 #print axioms ClockPath.ordered
 #print axioms AlignedHistory.reference_exact
 #print axioms AlignedHistory.all_checkpoints
+#print axioms CheckedHistory.claim_sound
 
 end GeoLean.Dynamics.CoupledExchangeHistory
