@@ -64,9 +64,41 @@ theorem original_residual_bounded_by_exact_outward_word :
   have same := Option.some.inj (decoded.symm.trans selected)
   simpa only [same, IEEE.FiniteValue.rational, if_false] using bound
 
+private theorem refused_arithmetic {source : String} {enclosure : GeoLean.General.IEEEResidual.Enclosure}
+    (decoded : Fields.decodeBytes (decodeWitness 4096) (bytes source) limits =
+      some (.ieee {ieee with residualEnclosure := enclosure}))
+    (invalid : ¬ ValidArithmetic {ieee with residualEnclosure := enclosure}) :
+    run source = .error .arithmetic := by
+  unfold run replay
+  rw [request_loaded, decoded]
+  simp [expected, Witness.linear, Witness.arithmetic, invalid]
+  rfl
+
+private def wideLower : String := eval% (packet.replace "0x3fd55555" "0x3fd55554")
+private def wideUpper : String := eval% (packet.replace "0x3fd55556" "0x3fd55557")
+private def infiniteUpper : String := eval% (packet.replace "0x3fd55556" "0x7f800000")
+
+theorem nonadjacent_lower_refused :
+    run wideLower = .error .arithmetic :=
+  refused_arithmetic (enclosure := {ieee.residualEnclosure with lower := 0x3fd55554})
+    (by decide +kernel) (by unfold ValidArithmetic; decide +kernel)
+
+theorem nonadjacent_upper_refused :
+    run wideUpper = .error .arithmetic :=
+  refused_arithmetic (enclosure := {ieee.residualEnclosure with upper := 0x3fd55557})
+    (by decide +kernel) (by unfold ValidArithmetic; decide +kernel)
+
+theorem infinite_upper_refused :
+    run infiniteUpper = .error .arithmetic :=
+  refused_arithmetic (enclosure := {ieee.residualEnclosure with upper := 0x7f800000})
+    (by decide +kernel) (by unfold ValidArithmetic; decide +kernel)
+
 #print axioms original_adjacent_enclosure_replayed
 #print axioms exact_adjacent_rationals
 #print axioms original_coordinate_radius
 #print axioms original_residual_bounded_by_exact_outward_word
+#print axioms nonadjacent_lower_refused
+#print axioms nonadjacent_upper_refused
+#print axioms infinite_upper_refused
 
 end GeoLean.DirectedSolverEnclosureFixture
