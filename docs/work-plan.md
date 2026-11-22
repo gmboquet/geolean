@@ -423,6 +423,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A02-HANDOFF` remains open for the W04 upstream handoff,
   independently established physical interpretation, and matching
   original-candidate evidence.
+- `GL-W38-A03-SCOPE` selects model-defined output-set transport in
+  `Scientific/VariationalTransport.lean`. The input is the checked
+  variational form, load, inverse map, and scalar output compatibility.
+  [Target transport scope](../release/formal-handoffs/GL-W38-A03/local-target-transport.json)
+- `GL-W38-A03-CHANGE-01` depends on SCOPE. Lift exact solution-set
+  transport to a scalar output map on the actual source solutions.
+  Preserve the equal-output theorem as the identity case and audit
+  the generalized theorem.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
