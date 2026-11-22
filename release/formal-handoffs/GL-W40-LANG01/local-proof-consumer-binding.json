@@ -23,12 +23,85 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W40-LANG01-FIXTURE-POSITIVE"
+      "GL-W40-LANG01-REPLAY-POSITIVE",
+      "GL-W40-LANG01-REPLAY-NEGATIVE"
     ],
-    "procedure": "Independently modify the original logical foundation, answer slot, and typed target while preserving a valid proof for each submitted target.",
-    "task": "GL-W40-LANG01-FIXTURE-NEGATIVE"
+    "procedure": "Compare the exact source and fixture audit outputs, replay environment, declared premises, and open installed input.",
+    "task": "GL-W40-LANG01-AUDIT"
   },
   "format": "geolean-local-proof-consumer-binding/1",
+  "negative_fixture": {
+    "audit": {
+      "GeoLean.OriginIndependentProfileFixture.alternate_true_typed_target_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginIndependentProfileFixture.answer_slot_mismatch_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginIndependentProfileFixture.authenticated_self_review_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginIndependentProfileFixture.changed_original_profile_semantics_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginIndependentProfileFixture.changed_verifier_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginIndependentProfileFixture.exact_admitted_consumer_retains_requested_bound": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginIndependentProfileFixture.logical_foundation_mismatch_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginIndependentProfileFixture.missing_host_authentication_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginIndependentProfileFixture.original_request_mismatch_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginIndependentProfileFixture.proof_consumer_profile_version_mismatch_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginIndependentProfileFixture.same_review_admits_both_profile_origins": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "3108183054ed4f2b678b4a44fdc7e94b971a6e77",
+    "command": "lake env lean -j 1 --tstack=65536 -o W40ExactProofConsumerNegative.olean tests/lean/accept/OriginIndependentProfile.lean",
+    "depends_on": [
+      "GL-W40-LANG01-FIXTURE-POSITIVE"
+    ],
+    "diagnostic_sha256": "sha256:3c088c11a0e59525406a2542dc1af321e5a0871eba972bd037e1f3e3d69eb524",
+    "object_sha256": "sha256:c562794da10f7977244c5168f41d89ddb5f65aded3ac57d1f537b9090578fc5a",
+    "scope": "Each separately modified original request, foundation, answer slot, typed target, and profile version is refused. The alternate target still carries a genuine proof.",
+    "source": "tests/lean/accept/OriginIndependentProfile.lean",
+    "source_sha256": "sha256:7db9c88ef6e268bf0b738b1f946956e8890f2665a2b78c7c46b96f830527e0aa",
+    "task": "GL-W40-LANG01-FIXTURE-NEGATIVE"
+  },
   "positive_fixture": {
     "audit": {
       "GeoLean.OriginIndependentProfileFixture.authenticated_self_review_refused": {

@@ -1235,8 +1235,12 @@ formal consumers and preserve original theorem statements and provenance.
   The original exact admitted consumer returns a checked proof of its
   requested bound.
 - `GL-W40-LANG01-FIXTURE-NEGATIVE` uses the positive fixture.
-  Independently modify the original logical foundation, answer slot,
-  and typed target despite a valid submitted proof.
+  A changed original request, logical foundation, answer slot, typed target
+  or profile version is refused independently. The changed target still
+  carries a valid proof.
+- `GL-W40-LANG01-AUDIT` requires positive and negative replay.
+  Match the source and fixture declarations and record the selected
+  environment and remaining installed premises.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

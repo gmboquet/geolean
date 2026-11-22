@@ -80,11 +80,49 @@ theorem exact_admitted_consumer_retains_requested_bound :
   | none => simp [result] at present
   | some checked => exact ⟨checked, rfl, checked.checked⟩
 
+theorem original_request_mismatch_refused :
+    (bindCheckedConsumer exactConsumer
+      {exactConsumer with request := ⟨"independent-original-request", 74⟩}
+      originalBoundProof).isNone = true := by
+  decide +kernel
+
+theorem logical_foundation_mismatch_refused :
+    (bindCheckedConsumer exactConsumer
+      {exactConsumer with logicalFoundation := ⟨"alternate-logical-foundation", 79⟩}
+      originalBoundProof).isNone = true := by
+  decide +kernel
+
+theorem answer_slot_mismatch_refused :
+    (bindCheckedConsumer exactConsumer
+      {exactConsumer with answerSlot := ⟨"original-answer-slot", 84⟩}
+      originalBoundProof).isNone = true := by
+  decide +kernel
+
+private theorem alternateBoundProof :
+    denotesBound ({exactConsumer with target := (3, 6)} : ProofConsumerBinding (Nat × Nat)).target := by
+  change (3 : Nat) ≤ 6
+  decide
+
+theorem alternate_true_typed_target_refused :
+    (bindCheckedConsumer exactConsumer {exactConsumer with target := (3, 6)}
+      alternateBoundProof).isNone = true := by
+  decide +kernel
+
+theorem proof_consumer_profile_version_mismatch_refused :
+    (bindCheckedConsumer exactConsumer {exactConsumer with consumer := {contract with version := "1.0.1"}}
+      originalBoundProof).isNone = true := by
+  decide +kernel
+
 #print axioms same_review_admits_both_profile_origins
 #print axioms changed_original_profile_semantics_refused
 #print axioms changed_verifier_refused
 #print axioms authenticated_self_review_refused
 #print axioms missing_host_authentication_refused
 #print axioms exact_admitted_consumer_retains_requested_bound
+#print axioms original_request_mismatch_refused
+#print axioms logical_foundation_mismatch_refused
+#print axioms answer_slot_mismatch_refused
+#print axioms alternate_true_typed_target_refused
+#print axioms proof_consumer_profile_version_mismatch_refused
 
 end GeoLean.OriginIndependentProfileFixture
