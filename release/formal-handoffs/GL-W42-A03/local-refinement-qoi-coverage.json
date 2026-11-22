@@ -1,11 +1,18 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W42-A03-REPLAY-POSITIVE",
-      "GL-W42-A03-REPLAY-NEGATIVE"
+      "GL-W42-A03-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W38-A01-HANDOFF"
     ],
-    "procedure": "Match the checked finite differences, total radius, actual common-law evaluation and refusal semantics with their exact source scope.",
-    "task": "GL-W42-A03-AUDIT"
+    "missing": [
+      "Approved exact installed original refinement outputs, solver and tail proofs, scientific QoI, procedure and actual law.",
+      "Independent coverage premises and candidate bindings for each error contribution.",
+      "Upstream GL-W41-A01 and GL-W38-A01 candidate handoffs."
+    ],
+    "procedure": "Select the independent complete original refinement/QoI context, all actual certified errors and same candidate law, and publish a bound against that exact installed model.",
+    "status": "open",
+    "task": "GL-W42-A03-HANDOFF"
   },
   "exact_refinement_qoi_and_law_selection": {
     "audit": {
@@ -70,6 +77,49 @@
     "task": "GL-W42-A03-CHANGE-01"
   },
   "format": "geolean-local-refinement-qoi-coverage/1",
+  "local_audit": {
+    "checked": {
+      "GL-W42-A03-CHANGE-01": {
+        "diagnostic_sha256": "sha256:32c3c66bb870418a4585d8dd81deac990d11a90982a5ee6078813c3773b59b1f",
+        "named_declarations_passed": 2,
+        "source_revision": "c48c78d"
+      },
+      "GL-W42-A03-CHANGE-02": {
+        "diagnostic_sha256": "sha256:b894fd8c78265ad2cc2f3c25e6de73d8f52ad73339f5b4c0620a45257a83ad5e",
+        "named_declarations_passed": 2,
+        "source_revision": "f5d311e"
+      },
+      "GL-W42-A03-CHANGE-03": {
+        "diagnostic_sha256": "sha256:579d91224671b4bfce63843cdae3794d49eda414ef0db03a0653f4448fafdab9",
+        "named_declarations_passed": 2,
+        "source_revision": "8a91563"
+      },
+      "GL-W42-A03-CHANGE-04": {
+        "diagnostic_sha256": "sha256:a27e67862bd582ff1ef2f27acf992e76cd0f46616c19206e2ea4aa0ba506cc0b",
+        "named_declarations_passed": 1,
+        "source_revision": "7ae822a"
+      },
+      "GL-W42-A03-FIXTURE-NEGATIVE": {
+        "diagnostic_sha256": "sha256:c6baece4ffbde8c77707ff09873407dc9f981c92aaa4eec59ede005e321218ac",
+        "named_declarations_passed": 11,
+        "source_revision": "5ea95ea"
+      },
+      "GL-W42-A03-FIXTURE-POSITIVE": {
+        "diagnostic_sha256": "sha256:1f77cd269b893186e097ca681d7be14deacd6e6e1d56cb0b6f5f0fad60e86a25",
+        "named_declarations_passed": 4,
+        "source_revision": "829b363"
+      }
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "remaining": [
+      "Approved exact installed original refinement outputs, solver and tail proofs, scientific QoI, procedure and actual law.",
+      "Independent coverage premises and candidate bindings for each error contribution.",
+      "Upstream GL-W41-A01 and GL-W38-A01 candidate handoffs."
+    ],
+    "scope": "Finite exact refinement, same original mesh-indexed QoI, checked total radii and two-point same-law coverage with explicit adverse outcome. Seven refused source and proof controls.",
+    "task": "GL-W42-A03-AUDIT"
+  },
   "negative_fixture": {
     "audit": {
       "GeoLean.RefinedQoICoverageFixture.exact_coarse_solver_difference_prevents_zero_allowance": {
@@ -236,6 +286,14 @@
     "source": "tests/lean/accept/RefinedQoICoverage.lean",
     "source_sha256": "sha256:ddc8c785ec105f3456014367c1e326a169578b10aefe3ac023e79e87c8498b61",
     "task": "GL-W42-A03-FIXTURE-POSITIVE"
+  },
+  "prior_standalone_baseline": {
+    "accepted": 65,
+    "diagnostic_sha256": "sha256:88d506bc2d239a0f7a977a3ad1e4523336ea1ebc27311c413e5d7fe5801e4b60",
+    "expected_refusals": 17,
+    "named_axiom_checks": 301,
+    "revision": "fb45408881c801c6c183a8353b7803015aa0ab59",
+    "source_fixture_input_runner_files": 819
   },
   "same_law_enclosure_with_joint_failure_budget": {
     "audit": {
