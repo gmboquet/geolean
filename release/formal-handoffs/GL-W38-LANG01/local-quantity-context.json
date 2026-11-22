@@ -33,12 +33,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-LANG01-CHANGE-02"
+      "GL-W38-LANG01-CHANGE-02",
+      "GL-W38-LANG01-CHANGE-03"
     ],
-    "exit_evidence": "The pinned fixture exercises exact comparable and incomparable original context cases through the existing checked entry.",
-    "procedure": "Use the same temporal context for a real exact affine quantity comparison and verify its boolean result. Refuse a changed time and one missing time independently. Check that two nontemporal quantities remain comparable without an invented clock.",
-    "source": "tests/lean/accept/TypedQuantityContext.lean",
-    "task": "GL-W38-LANG01-CHANGE-03"
+    "exit_evidence": "The named mounted source-level proof retains checked span and comparison types across the exact existing sourced pure route.",
+    "procedure": "Invert original sourced pure evaluation for a checked comparison. Bind the exact source span and original typed frame, coordinate and optional time metadata to the same accepted boolean calculation.",
+    "source": "lean/GeoLean/Language/Types.lean",
+    "task": "GL-W38-LANG01-CHANGE-04"
   },
   "exact_original_quantity_comparison_typing": {
     "audit": {
@@ -69,6 +70,57 @@
     "source_sha256": "sha256:fd534ad7f89238c587fdff75580c4b8a5c5d539c6506bb90f76cf80624e8775b",
     "statement": "The existing typed quantity comparison admits exactly the same original measure type, frame, coordinate and optional time. Accepted pure checking retains its actual typing and denotation.",
     "task": "GL-W38-LANG01-CHANGE-01"
+  },
+  "exact_typed_time_context_fixture": {
+    "audit": {
+      "GeoLean.TypedQuantityContextFixture.distinct_original_clocks_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.missing_original_clock_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.nontemporal_quantities_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.same_original_time_compares_exact_readings": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d1bd9bcbc5488d398c24ba48d7aa4f94d27d9ff8",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38TypedQuantityContextFixture.olean tests/lean/accept/TypedQuantityContext.lean",
+    "depends_on": [
+      "GL-W38-LANG01-CHANGE-02"
+    ],
+    "diagnostic_sha256": "sha256:797d305f47b95276f4040a3d62cef9c1fdc972300d8ede1f358418c2361a5019",
+    "object_sha256": "sha256:e5e84a44b6517a7f424a11e418190301ea2e3a9fb65e9bfd85123b9df5f2c0ce",
+    "scope": "The checked comparison converts the original same-clock readings and returns the exact true comparison. An independently changed or missing time is refused. Two original nontemporal quantities remain comparable without a clock.",
+    "source": "tests/lean/accept/TypedQuantityContext.lean",
+    "source_sha256": "sha256:31e5a1852048add55c09622f25fdb998a9b46b28f01286c28160e3f9ceaa862f",
+    "task": "GL-W38-LANG01-CHANGE-03"
   },
   "format": "geolean-local-formal-scope/0.1",
   "remaining_obligations": [
