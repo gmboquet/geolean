@@ -51,14 +51,14 @@ theorem reversed_original_span_refused :
 private def quantityInterval (time : Option TimeId) : Expr :=
   .interval (reading sharedTime 2 2) (reading time 1 5)
 
-private def checkedEndpoints (expected : Ty) (expression : Expr) : Option (Bool × ℚ × ℚ) :=
-  match checkPure expression with
+private def intervalValues (expected : Ty) (checked : Option (Ty × Value)) : Option (Bool × ℚ × ℚ) :=
+  match checked with
   | some (type, .interval (.quantity _ lower) (.quantity _ upper)) => some (type == expected, lower, upper)
   | _ => none
 
 theorem original_interval_has_exact_type_and_ordered_readings :
-    checkedEndpoints (.interval (.quantity (timeUnit 1) frame coordinate sharedTime))
-      (quantityInterval sharedTime) = some (true, 4, 5) := by
+    intervalValues (.interval (.quantity (timeUnit 1) frame coordinate sharedTime))
+      (checkPure (quantityInterval sharedTime)) = some (true, 4, 5) := by
   decide +kernel
 
 theorem original_interval_foreign_clock_refused :
@@ -67,6 +67,21 @@ theorem original_interval_foreign_clock_refused :
 
 theorem original_interval_reversed_readings_refused :
     (checkPure (.interval (reading sharedTime 1 5) (reading sharedTime 2 2))).isNone = true := by
+  decide +kernel
+
+private def sourcedInterval : SourcedExpr := ⟨⟨"original-source", 21, 36⟩, quantityInterval sharedTime⟩
+
+theorem original_sourced_interval_has_exact_values :
+    intervalValues (.interval (.quantity (timeUnit 1) frame coordinate sharedTime))
+      sourcedInterval.checkPure = some (true, 4, 5) := by
+  decide +kernel
+
+theorem sourced_interval_reversed_span_refused :
+    ({sourcedInterval with span := ⟨"original-source", 36, 21⟩}.checkPure).isNone = true := by
+  decide +kernel
+
+theorem sourced_interval_foreign_clock_refused :
+    ({sourcedInterval with expression := quantityInterval foreignTime}.checkPure).isNone = true := by
   decide +kernel
 
 #print axioms exact_sourced_comparison_admitted
@@ -78,5 +93,8 @@ theorem original_interval_reversed_readings_refused :
 #print axioms original_interval_has_exact_type_and_ordered_readings
 #print axioms original_interval_foreign_clock_refused
 #print axioms original_interval_reversed_readings_refused
+#print axioms original_sourced_interval_has_exact_values
+#print axioms sourced_interval_reversed_span_refused
+#print axioms sourced_interval_foreign_clock_refused
 
 end GeoLean.TypedQuantityContextFixture

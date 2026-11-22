@@ -33,13 +33,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-LANG01-CHANGE-08",
-      "GL-W38-LANG01-CHANGE-09"
+      "GL-W38-LANG01-CHANGE-06",
+      "GL-W38-LANG01-CHANGE-09",
+      "GL-W38-LANG01-CHANGE-10"
     ],
-    "exit_evidence": "The normal sourced checker returns exact normalized endpoints and rejects both independent edits.",
-    "procedure": "Replay the accepted original interval with a bounded source span. Change only that span and independently change one endpoint context.",
-    "source": "tests/lean/accept/TypedQuantityContext.lean",
-    "task": "GL-W38-LANG01-CHANGE-10"
+    "exit_evidence": "The local record audits named normal-path theorems and exact fixtures and lists the candidate requirements.",
+    "procedure": "Audit the combined typed comparison and interval context proofs and original source span fixtures. Retain the versioned compiler and installed correspondence premises.",
+    "source": "release/formal-handoffs/GL-W38-LANG01/local-quantity-context.json",
+    "task": "GL-W38-LANG01-CHANGE-11"
   },
   "exact_original_quantity_comparison_typing": {
     "audit": {
@@ -343,6 +344,130 @@
     "source_sha256": "sha256:25c63ca54d3ce40d24d19df79da80378d7c69a3eb4c972d6d7a76af976f459dc",
     "statement": "Accepted original sourced comparison retains the valid source span and exact numeric denotation, with the original measure, frame, coordinate, and optional time equalities inferred at checked admission.",
     "task": "GL-W38-LANG01-CHANGE-04"
+  },
+  "original_sourced_quantity_interval_fixture": {
+    "audit": {
+      "GeoLean.TypedQuantityContextFixture.distinct_original_clocks_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.exact_sourced_comparison_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.missing_original_clock_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.nontemporal_quantities_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.original_interval_foreign_clock_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.original_interval_has_exact_type_and_ordered_readings": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.original_interval_reversed_readings_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.original_sourced_interval_has_exact_values": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.reversed_original_span_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.same_original_time_compares_exact_readings": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.sourced_interval_foreign_clock_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.sourced_interval_reversed_span_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "b700b72a514319b2a3ed561d059e219f50bee1cb",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38SourcedQuantityIntervalFixture.olean tests/lean/accept/TypedQuantityContext.lean",
+    "depends_on": [
+      "GL-W38-LANG01-CHANGE-08",
+      "GL-W38-LANG01-CHANGE-09"
+    ],
+    "diagnostic_sha256": "sha256:e5afc9ea31ea531a8d2f26ac89d31ea74dabf9efd86abdcf08fbd3d2547baa52",
+    "object_sha256": "sha256:e976b25c8846060b5a9adca60bb1d1ef487308ce8967dfc21cf44ab6ab09d2a8",
+    "scope": "The original valid source span admits the checked interval with exact normalized type and endpoints 4 and 5. An independently reversed span or changed clock fails.",
+    "source": "tests/lean/accept/TypedQuantityContext.lean",
+    "source_sha256": "sha256:b6fd7180ae5e7ba12daefd6c27a5ce989a64426c60ef974879b5b928d21bd271",
+    "task": "GL-W38-LANG01-CHANGE-10"
   },
   "remaining_obligations": [
     "Exact typed comparison in the versioned source compiler and installed adapter",
