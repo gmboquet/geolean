@@ -785,6 +785,16 @@ formal consumers and preserve original theorem statements and provenance.
   Add a two-point real uncertainty measure to the original BP/CE
   conversion fixture. Check both actual canonical coordinates and
   equality of the complete canonical measure.
+- `GL-W38-E2E01-SCOPE` selects the original per-date chronology
+  target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
+  CE, BP-kiloyear, and round-trip representations that the controlled
+  study checks against its original chronology roster.
+  [Shared chronology scope](../release/formal-handoffs/GL-W38-E2E01/local-chronology-target.json)
+- `GL-W38-E2E01-CHANGE-01` depends on SCOPE and
+  `GL-W38-SCI01-CHANGE-03`. In
+  `Statistics/E2EChronologyObservations.lean`, retain the four
+  accepted target representations in each checked chronology row.
+  Preserve the current replay's projected name and target identity.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
