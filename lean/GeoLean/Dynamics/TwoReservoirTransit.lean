@@ -195,6 +195,11 @@ inductive Failure where
   | duplicateDispatch
   | insufficientStock
   | unmatchedReceipt
+  | originalsMismatch
+  | openingOrHorizonRejected
+  | eventAfterClosing
+  | unsettledAtOrBeforeClosing
+  | reportMismatch
   deriving DecidableEq, Repr
 
 structure CheckedEvent (model : Model) (inventory : Inventory) (event : Event) : Type where
@@ -319,6 +324,91 @@ theorem CheckedHistory.retains_dispatch {model opening events terminal}
   | done => exact seen
   | @step _ _ event _ _ _ next => exact next (event.retains_dispatch seen)
 
+structure Selection where
+  model : Model
+  openingSource : SourceIndex
+  rosterSource : SourceIndex
+  start : ℚ
+  finish : ℚ
+  initial : Stocks
+  events : List Event
+  deriving DecidableEq
+
+def Selection.Valid (selected : Selection) (maximumEvents : Nat) : Prop :=
+  selected.start < selected.finish ∧ selected.initial.Nonnegative ∧
+    0 < selected.model.forward.lag ∧ 0 < selected.model.reverse.lag ∧
+    selected.events.length ≤ maximumEvents
+
+instance (selected : Selection) (maximumEvents : Nat) : Decidable (selected.Valid maximumEvents) := by
+  unfold Selection.Valid Stocks.Nonnegative
+  infer_instance
+
+def Inventory.AllDueSettled (inventory : Inventory) (finish : ℚ) : Prop :=
+  ∀ pulse ∈ inventory.unsettled, finish < pulse.arrival
+
+instance (inventory : Inventory) (finish : ℚ) : Decidable (inventory.AllDueSettled finish) := by
+  unfold Inventory.AllDueSettled
+  infer_instance
+
+structure ClosingReport where
+  time : ℚ
+  stocks : Stocks
+  outstanding : List Pulse
+  dispatched : List SourceIndex
+  inFlight : ℚ
+  total : ℚ
+  deriving DecidableEq
+
+def ClosingReport.ofInventory (inventory : Inventory) (finish : ℚ) : ClosingReport :=
+  ⟨finish, inventory.stocks, inventory.unsettled, inventory.dispatched, inventory.inFlight, inventory.total⟩
+
+structure CheckedLedger (selected submitted : Selection) (maximumEvents : Nat)
+    (reported : ClosingReport) where
+  originals : submitted = selected
+  valid : selected.Valid maximumEvents
+  terminal : Inventory
+  history : CheckedHistory selected.model (Inventory.opening selected.start selected.initial)
+    selected.events terminal
+  closing : terminal.time ≤ selected.finish
+  due : terminal.AllDueSettled selected.finish
+  printed : reported = ClosingReport.ofInventory terminal selected.finish
+
+/-- Settlement is inclusive at closing. A future shipment remains in flight
+and an already due shipment must appear as its exact receipt. -/
+def CheckedLedger.check (selected submitted : Selection) (maximumEvents : Nat)
+    (reported : ClosingReport) : Except Failure (CheckedLedger selected submitted maximumEvents reported) :=
+  if originals : submitted = selected then
+    if valid : selected.Valid maximumEvents then
+      match checkHistory selected.model (Inventory.opening selected.start selected.initial) selected.events with
+      | .error failure => .error failure
+      | .ok ⟨terminal, history⟩ =>
+        if closing : terminal.time ≤ selected.finish then
+          if due : terminal.AllDueSettled selected.finish then
+            if printed : reported = ClosingReport.ofInventory terminal selected.finish then
+              .ok ⟨originals, valid, terminal, history, closing, due, printed⟩
+            else .error .reportMismatch
+          else .error .unsettledAtOrBeforeClosing
+        else .error .eventAfterClosing
+    else .error .openingOrHorizonRejected
+  else .error .originalsMismatch
+
+theorem CheckedLedger.verifies_stock_and_custody {selected submitted maximumEvents reported}
+    (ledger : CheckedLedger selected submitted maximumEvents reported) :
+    reported.time = selected.finish ∧ reported.total = selected.initial.total ∧
+    reported.stocks.Nonnegative ∧ (reported.outstanding.map Pulse.original).Nodup ∧
+    reported.dispatched.Nodup ∧
+    (∀ pulse ∈ reported.outstanding, selected.finish < pulse.arrival ∧
+      pulse.original ∈ reported.dispatched ∧ 0 ≤ pulse.amount) := by
+  obtain ⟨mass, _, certificate⟩ :=
+    ledger.history.preserves (Inventory.opening_valid _ ledger.valid.2.1)
+  rw [ledger.printed]
+  refine ⟨rfl, ?_, certificate.nonnegative.1, certificate.lineage.unique_pending,
+    certificate.lineage.unique_dispatches, fun pulse pending => ?_⟩
+  · simpa only [ClosingReport.ofInventory, Inventory.total, Inventory.inFlight, Inventory.opening,
+      List.map_nil, List.sum_nil, add_zero] using mass
+  · exact ⟨ledger.due pulse pending, certificate.lineage.pending_dispatched pulse pending,
+      certificate.nonnegative.2 pulse pending⟩
+
 #print axioms Stocks.debit_exact
 #print axioms Stocks.credit_exact
 #print axioms Inventory.launch_conserves
@@ -333,5 +423,6 @@ theorem CheckedHistory.retains_dispatch {model opening events terminal}
 #print axioms Inventory.opening_valid
 #print axioms CheckedHistory.preserves
 #print axioms CheckedHistory.retains_dispatch
+#print axioms CheckedLedger.verifies_stock_and_custody
 
 end GeoLean.Dynamics.TwoReservoirTransit
