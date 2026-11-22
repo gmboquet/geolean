@@ -1,11 +1,18 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W41-A02-REPLAY-POSITIVE",
-      "GL-W41-A02-REPLAY-NEGATIVE"
+      "GL-W41-A02-AUDIT",
+      "GL-W09-A01-HANDOFF",
+      "GL-W10-A01-HANDOFF",
+      "GL-W12-A01-HANDOFF"
     ],
-    "procedure": "Match the complete original replay and separately checked arithmetic proofs. Confirm retained rational and IEEE solver compatibility and record both endpoint paths and scope.",
-    "task": "GL-W41-A02-AUDIT"
+    "missing": [
+      "Exact installed independent solver source packet and separate request under current placement.",
+      "Independent resource evidence and arithmetic and physical channels outside the exact residual enclosure."
+    ],
+    "procedure": "Replay the exact original IEEE candidate packet and independent request under the approved compiler and selected upstream intake.",
+    "status": "open",
+    "task": "GL-W41-A02-HANDOFF"
   },
   "exact_squared_residual_widening": {
     "audit": {
@@ -31,6 +38,49 @@
     "task": "GL-W41-A02-CHANGE-02"
   },
   "format": "geolean-local-directed-solver-enclosure/1",
+  "local_audit": {
+    "checked": {
+      "GL-W41-A02-CHANGE-01": {
+        "diagnostic_sha256": "sha256:466d179ed436664422b35c1ee32faf410cab26c0ef499e27806f1908a9d40f7e",
+        "named_declarations_passed": 1,
+        "source_revision": "e113a88"
+      },
+      "GL-W41-A02-CHANGE-02": {
+        "diagnostic_sha256": "sha256:81782c4012682fd60abd4a03123fa78fdb7ab95b0b779f07d6682aa220cf4a2c",
+        "named_declarations_passed": 1,
+        "source_revision": "f163bb7"
+      },
+      "GL-W41-A02-CHANGE-03": {
+        "diagnostic_sha256": "sha256:570cb1ab117f571ab646c0856b841efcbb68975cd48b535427b238ca0f57b9af",
+        "named_declarations_passed": 2,
+        "source_revision": "4049fa4"
+      },
+      "GL-W41-A02-FIXTURE-NEGATIVE": {
+        "diagnostic_sha256": "sha256:608612f4b9863e74a1660b86bb22e2cea535b6d8a0b4fd9c5d80bddb6c37fa74",
+        "named_declarations_passed": 7,
+        "source_revision": "538d234"
+      },
+      "GL-W41-A02-FIXTURE-POSITIVE": {
+        "diagnostic_sha256": "sha256:a76f6443f4d858f001e3428b13653fce79fbeb7a9358bb3e97f868dc83f5cce1",
+        "named_declarations_passed": 4,
+        "source_revision": "98545bc"
+      }
+    },
+    "compatibility_replay": {
+      "diagnostic_sha256": "sha256:82ac9c646307c7bf7e949ca60fd20be0c8b606b86c6e8c2627e2eb7edc7aec38",
+      "named_declarations_passed": 15,
+      "sha256": "sha256:8236c362745a65082ad2b9d6e29664571848ea0863470069ab6fc988fc57992a",
+      "source": "tests/lean/accept/SolverReplay.lean"
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "remaining": [
+      "Exact installed independent solver source packet and separate request under current placement.",
+      "Independent resource evidence and arithmetic and physical channels outside the exact residual enclosure."
+    ],
+    "scope": "Original discrete solver replay proves that the exact rational outward upper word bounds the squared residual of the original operator and candidate. Both endpoints must be finite, directed and rationally containing.",
+    "task": "GL-W41-A02-AUDIT"
+  },
   "negative_fixture": {
     "audit": {
       "GeoLean.DirectedSolverEnclosureFixture.exact_adjacent_rationals": {
