@@ -39,7 +39,79 @@ theorem Quadratic.derivative_unique (quadratic : Quadratic) (point sensitivity :
     sensitivity = quadratic.derivative.at point :=
   evidence.unique (quadratic.hasDerivAt point)
 
+structure Domain where
+  lower : ℚ
+  upper : ℚ
+  deriving DecidableEq
+
+def Domain.extent (domain : Domain) : ℚ := max |domain.lower| |domain.upper|
+
+theorem Domain.abs_le_extent (domain : Domain) {point : ℝ}
+    (support : point ∈ Set.Icc (domain.lower : ℝ) (domain.upper : ℝ)) :
+    |point| ≤ (domain.extent : ℝ) := by
+  rw [Domain.extent, Rat.cast_max, Rat.cast_abs, Rat.cast_abs]
+  apply abs_le.mpr
+  constructor
+  · have lower := le_max_left |(domain.lower : ℝ)| |(domain.upper : ℝ)|
+    exact (neg_le_neg lower).trans ((neg_abs_le _).trans support.1)
+  · exact support.2.trans ((le_abs_self _).trans (le_max_right _ _))
+
+def Domain.forwardRadius (domain : Domain) (primal approximation : Quadratic) : ℚ :=
+  |approximation.square - primal.square| * domain.extent ^ 2 +
+    |approximation.linear - primal.linear| * domain.extent + |approximation.offset - primal.offset|
+
+def Domain.derivativeRadius (domain : Domain) (primal approximation : Quadratic) : ℚ :=
+  2 * |approximation.square - primal.square| * domain.extent + |approximation.linear - primal.linear|
+
+theorem Domain.forward_enclosed (domain : Domain) (primal approximation : Quadratic)
+    {point : ℝ} (support : point ∈ Set.Icc (domain.lower : ℝ) (domain.upper : ℝ)) :
+    |approximation.at point - primal.at point| ≤ (domain.forwardRadius primal approximation : ℝ) := by
+  let square := (approximation.square : ℝ) - (primal.square : ℝ)
+  let linear := (approximation.linear : ℝ) - (primal.linear : ℝ)
+  let offset := (approximation.offset : ℝ) - (primal.offset : ℝ)
+  have exactDifference : approximation.at point - primal.at point =
+      square * point ^ 2 + linear * point + offset := by
+    unfold Quadratic.at
+    dsimp [square, linear, offset]
+    ring
+  have extent := domain.abs_le_extent support
+  rw [exactDifference]
+  calc
+    _ ≤ (|square * point ^ 2| + |linear * point|) + |offset| :=
+      (abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)
+    _ = |square| * |point| ^ 2 + |linear| * |point| + |offset| := by rw [abs_mul, abs_pow, abs_mul]
+    _ ≤ |square| * (domain.extent : ℝ) ^ 2 + |linear| * (domain.extent : ℝ) + |offset| :=
+      add_le_add_right (add_le_add
+        (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (abs_nonneg _) extent 2) (abs_nonneg _))
+        (mul_le_mul_of_nonneg_left extent (abs_nonneg _))) _
+    _ = _ := by
+      simp only [Domain.forwardRadius, Rat.cast_abs, Rat.cast_mul, Rat.cast_sub, Rat.cast_pow, Rat.cast_add,
+        square, linear, offset]
+
+theorem Domain.derivative_enclosed (domain : Domain) (primal approximation : Quadratic)
+    {point : ℝ} (support : point ∈ Set.Icc (domain.lower : ℝ) (domain.upper : ℝ)) :
+    |approximation.derivative.at point - primal.derivative.at point| ≤
+      (domain.derivativeRadius primal approximation : ℝ) := by
+  let square := (approximation.square : ℝ) - (primal.square : ℝ)
+  let linear := (approximation.linear : ℝ) - (primal.linear : ℝ)
+  have exactDifference : approximation.derivative.at point - primal.derivative.at point =
+      (2 * square) * point + linear := by
+    simp only [Affine.at, Quadratic.derivative, Rat.cast_mul, Rat.cast_ofNat, square, linear]
+    ring
+  rw [exactDifference]
+  calc
+    _ ≤ |2 * square * point| + |linear| := abs_add_le _ _
+    _ = (2 * |square|) * |point| + |linear| := by
+      rw [abs_mul, abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
+    _ ≤ (2 * |square|) * (domain.extent : ℝ) + |linear| :=
+      add_le_add_right (mul_le_mul_of_nonneg_left (domain.abs_le_extent support) (by positivity)) _
+    _ = _ := by
+      simp only [Domain.derivativeRadius, Rat.cast_abs, Rat.cast_mul, Rat.cast_sub, Rat.cast_ofNat,
+        Rat.cast_add, square, linear]
+
 #print axioms Quadratic.hasDerivAt
 #print axioms Quadratic.derivative_unique
+#print axioms Domain.forward_enclosed
+#print axioms Domain.derivative_enclosed
 
 end GeoLean.Dynamics.DerivativeMeaning
