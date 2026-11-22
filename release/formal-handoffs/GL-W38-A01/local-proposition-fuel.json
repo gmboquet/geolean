@@ -154,14 +154,12 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-37",
-      "GL-W38-A01-CHANGE-36",
-      "GL-W38-A01-CHANGE-35"
+      "GL-W38-A01-CHANGE-38"
     ],
-    "exit_evidence": "A named kernel-audited typed contraction value and three mismatched-input controls.",
-    "procedure": "Check a 2-by-2 matrix against the exact input type and original vector values. Verify the output values and product dimension. Independently refuse changed input frame, domain and extent.",
-    "source": "tests/lean/accept/TypedTensorContraction.lean",
-    "task": "GL-W38-A01-CHANGE-38"
+    "exit_evidence": "An audited exact domain admission rule with an original frame and rational lower and upper coordinate values.",
+    "procedure": "Add a total RectangularDomain checker for exact rational coordinate bounds in the selected frame. Use finite coordinate ordering to construct the checked domain and prove both original bounds survive.",
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "task": "GL-W38-A01-CHANGE-39"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -673,6 +671,83 @@
       "source": "tests/lean/accept/ScientificDimensionSource.lean",
       "source_sha256": "sha256:50e9767a70e0847087e2db43de7d935f3b2d290d78fb2f4ff4f81a49ddd6a498",
       "task": "GL-W38-A01-CHANGE-20"
+    },
+    "tensor_contraction": {
+      "audit": {
+        "GeoLean.TypedTensorContractionFixture.changed_domain_refused": {
+          "axioms": [],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TypedTensorContractionFixture.changed_extent_refused": {
+          "axioms": [],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TypedTensorContractionFixture.changed_frame_refused": {
+          "axioms": [],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TypedTensorContractionFixture.contraction_selects_exact_type": {
+          "axioms": [],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TypedTensorContractionFixture.contraction_values_are_exact": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "base_revision": "c272b1e832b6d49c38854b91bd749563365c323a",
+      "command": "lake env lean -j 1 --tstack=65536 -o W38TensorFixture.olean tests/lean/accept/TypedTensorContraction.lean",
+      "depends_on": [
+        "GL-W38-A01-CHANGE-37",
+        "GL-W38-A01-CHANGE-36",
+        "GL-W38-A01-CHANGE-35"
+      ],
+      "diagnostic_sha256": "sha256:5d80e184b5741be9ae700351fc6e975998a3ab2e79a233a0eae5d5bbdfcd0b61",
+      "expected": [
+        19,
+        43
+      ],
+      "matrix": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "object_sha256": "sha256:98b4065fcdfab05a7b3d3dbd0907bca4ba8a6fd14867db9b72b3b5f3d2f82a38",
+      "refusals": [
+        "changed frame",
+        "changed domain",
+        "changed extent"
+      ],
+      "result_unit_axes": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source": "tests/lean/accept/TypedTensorContraction.lean",
+      "source_sha256": "sha256:86be4288458a950192b42b6491bac3dd98783b73bfedfd5b3729479e16627ba5",
+      "task": "GL-W38-A01-CHANGE-38",
+      "vector": [
+        5,
+        7
+      ]
     },
     "unit_scale": {
       "audit": {
