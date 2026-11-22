@@ -33,13 +33,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-SCOPE",
-      "GL-W43-LANG01-CHANGE-05"
+      "GL-W43-LANG01-FIXTURE-POSITIVE"
     ],
-    "exit_evidence": "Original-byte executable admission and analytic real witnesses for independent 1/100 primal and 1/5 derivative errors.",
-    "procedure": "Retain independent original request and packet for zero and square on the symmetric one-tenth domain. Verify exact source identity, both derivative forms and their independent errors at the domain endpoints.",
+    "exit_evidence": "Executable semantic and original-byte controls for separate derivative and forward authority.",
+    "procedure": "Replay the same eligible originals under insufficient independent forward or derivative limits. Tamper exact scope, derivative assertion, unrelated authority fields, physical unit or analytical profile and observe typed refusal.",
     "source": "tests/lean/accept/DerivativeMeaning.lean",
-    "task": "GL-W43-LANG01-FIXTURE-POSITIVE"
+    "task": "GL-W43-LANG01-FIXTURE-NEGATIVE"
   },
   "exact_request_and_derivative_originals": {
     "audit": {
@@ -96,6 +95,59 @@
     "source_sha256": "sha256:126e62248e73c1800496c19457f3577743dfb7bffcc5256ddb9a95b6835c2717",
     "statement": "The analytic derivative is the exact affine form derived from the selected original scalar quadratic's coefficients. Its actual real denotation admits an ordinary derivative at each point, and any valid derivative there equals the declared affine form.",
     "task": "GL-W43-LANG01-CHANGE-01"
+  },
+  "positive_separate_analytic_errors": {
+    "audit": {
+      "GeoLean.DerivativeMeaningFixture.analytic_primal_and_model_derivatives_match_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DerivativeMeaningFixture.exact_endpoint_errors_are_independent": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DerivativeMeaningFixture.reported_derivative_cap_does_not_follow_from_the_forward_cap": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "eec5853bcabbd86ea45c3cbf85e9e049b105a87c",
+    "command": "lake env lean -j 1 --tstack=65536 --root=EVIDENCE -o W43DerivativePositive.olean EVIDENCE/tests/lean/accept/DerivativeMeaning.lean",
+    "depends_on": [
+      "GL-W43-LANG01-SCOPE",
+      "GL-W43-LANG01-CHANGE-05"
+    ],
+    "diagnostic_sha256": "sha256:3115d9eac2cb1739478bf8ff3bc8efc7f9b70d38ca89219fafd284eb6ebbcaa6",
+    "object_sha256": "sha256:c0042cc83c6d9619c1f70d572b620109606d925ec0b4e8799f5a8c16cc32163d",
+    "originals": {
+      "tests/fixtures/derivative_meaning/packet.json": {
+        "bytes": 1125,
+        "sha256": "sha256:ab3e7e4d719af0ef2dfab7f4fe7f80c79f0a577ebef7e2a19d901281118a29b9"
+      },
+      "tests/fixtures/derivative_meaning/request.json": {
+        "bytes": 1029,
+        "sha256": "sha256:5857978d7e5f2f1562305c7f307d53bfeba2b7bec43f0ae0b9a375b29bba1732"
+      }
+    },
+    "scope": "Separate original request and packet for zero and square over [-1/10,1/10] use length input and area output. Their actual ordinary derivatives are respectively zero and 2x. The forward maximum 1/100 and derivative maximum 1/5 are distinct and attained at the endpoint.",
+    "source": "tests/lean/accept/DerivativeMeaning.lean",
+    "source_sha256": "sha256:ef4f8251e613dea0cd53e5d71fb3cd7478e6393f3c90c32d538cc576e97a9402",
+    "task": "GL-W43-LANG01-FIXTURE-POSITIVE"
   },
   "scope": {
     "depends_on": [],
