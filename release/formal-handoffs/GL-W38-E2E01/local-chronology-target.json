@@ -1,14 +1,46 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W38-E2E01-CHANGE-01"
+      "GL-W38-E2E01-CHANGE-02"
     ],
-    "exit_evidence": "The named Lean correspondence retains exact source chronology identity and all four validated presentation values.",
-    "procedure": "Use the existing temporal target valid decoder and same checked representation keys. Prove that successful per-date admission keeps the exact chronology row, all valid axis targets and their common canonical support identity.",
+    "exit_evidence": "Lean audits one theorem linking all four actual real supports of the same checked original chronology target.",
+    "procedure": "Use the validated original target bounds and same canonical support to prove equality of each actual real support in CE coordinates, preserving the exact original date record.",
     "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
-    "task": "GL-W38-E2E01-CHANGE-02"
+    "task": "GL-W38-E2E01-CHANGE-03"
   },
   "format": "geolean-local-formal-scope/0.1",
+  "original_canonical_chronology_target": {
+    "audit": {
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.DateCoordinates.canonical_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.checkDate_projection": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e00e668bc14e2565de830f4511f0a9b3c6850481",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38E2ECanonicalTargetsPinned.olean PROJECT/lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "compiled_object_sha256": "sha256:3f2ec89a6deca0abe4a6d1e48f03b5e2af9854f128a1edd08709150f7b586b91",
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "source_sha256": "sha256:c984eb4bbcd7f1c87cd8cdcef862222f3d649d79d38d9f2016829b7548e0a444",
+    "statement": "The accepted row is indexed by its exact original chronology and retains validity of all four target records, exact original BP target, common canonical support and exact returned round-trip target.",
+    "task": "GL-W38-E2E01-CHANGE-02"
+  },
   "remaining_obligations": [
     "Actual observation support and group law on the complete accepted original roster",
     "The distinct physical/nondimensional model-time and spatial-field contracts",
