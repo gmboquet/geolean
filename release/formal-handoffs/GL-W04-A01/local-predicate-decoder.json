@@ -24,12 +24,12 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W04-A01-CHANGE-09"
+      "GL-W04-A01-CHANGE-10"
     ],
-    "exit_evidence": "Named fixture outcomes audited by lake env lean on the pinned GeoLean environment.",
-    "procedure": "Prepare all 15 predicate signature fixtures and controls for unknown names, wrong reference kinds, and joint arity. Check accepted and rejected guarded exponential typing.",
-    "source": "tests/lean/accept/PredicateWireRegistry.lean",
-    "task": "GL-W04-A01-CHANGE-10"
+    "exit_evidence": "Audited executable noninterference theorems for typed terms and decoded source terms.",
+    "procedure": "Combine denote_noninterference and safe_noninterference, and apply the result to decoded original wire terms.",
+    "source": "lean/GeoLean/Wire/Scientific/Terms.lean",
+    "task": "GL-W04-A01-CHANGE-11"
   },
   "core_leaf": {
     "audit": {
@@ -181,6 +181,69 @@
     "statement": "An accepted guarded argument preserves its exact source. It is admitted precisely when the wire decoder returns the requested type and the guard discharger succeeds.",
     "task": "GL-W04-A01-CHANGE-04"
   },
+  "predicate_fixture": {
+    "audit": {
+      "GeoLean.PredicateWireRegistryFixture.guarded_exp_invalid_terms_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PredicateWireRegistryFixture.guarded_exp_terms_accept": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PredicateWireRegistryFixture.joint_failure_needs_event_and_risk": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PredicateWireRegistryFixture.registered_signatures_round_trip": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PredicateWireRegistryFixture.unknown_predicate_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PredicateWireRegistryFixture.wrong_reference_kind_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "command": "lake env lean -j 1 --tstack=65536 tests/lean/accept/PredicateWireRegistry.lean",
+    "depends_on": [
+      "GL-W04-A01-CHANGE-09"
+    ],
+    "object_sha256": "sha256:8bc8e8c89cb7c6159b9b042fd4d55a801a6f8650254bc18903627d657753fdb3",
+    "scope": "All 15 independently specified signatures round-trip; unknown, wrong-kind, and insufficient joint arity are refused. Guarded exponential typing admits dimensionless safe terms and rejects a dimensional argument and an unsafe divisor.",
+    "source": "tests/lean/accept/PredicateWireRegistry.lean",
+    "source_sha256": "sha256:b1b67bab902184205cada72075fb58663e7596a880233a106775f2731c856ba4",
+    "task": "GL-W04-A01-CHANGE-10"
+  },
   "proposition_source": {
     "audit": {
       "GeoLean.Scientific.Claims.buildProposition_source": {
@@ -251,7 +314,7 @@
     "task": "GL-W04-A01-CHANGE-05"
   },
   "remaining_obligations": [
-    "Fixed all-symbol predicate signature fixtures",
+    "Source-bound executable information-flow theorem",
     "Global fuel adequacy for richer scientific contexts",
     "Candidate correspondence and installed SciCert qualification"
   ],
