@@ -2,6 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import Mathlib.MeasureTheory.Measure.Map
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-! Bounded two-dimensional affine physical charts.
 
@@ -115,6 +116,18 @@ theorem Chart.pushforward_null_iff (chart : Chart) (source : Measure (ℝ × ℝ
     {target : Set (ℝ × ℝ)} (measurable : MeasurableSet target) :
     chart.pushforward source target = 0 ↔ source (chart.realMap ⁻¹' target) = 0 := by
   rw [chart.pushforward_apply source measurable]
+
+/-- A physically integrable field has an integrable pullback on the selected source measure. -/
+theorem Chart.integrable_pullback (chart : Chart) (source : Measure (ℝ × ℝ))
+    (field : ℝ × ℝ → ℝ) (integrable : Integrable field (chart.pushforward source)) :
+    Integrable (fun point => field (chart.realMap point)) source :=
+  (integrable_map_measure integrable.aestronglyMeasurable
+    chart.continuous_realMap.measurable.aemeasurable).mp integrable
+
+theorem Chart.integral_pushforward (chart : Chart) (source : Measure (ℝ × ℝ))
+    (field : ℝ × ℝ → ℝ) (integrable : Integrable field (chart.pushforward source)) :
+    (∫ point, field point ∂(chart.pushforward source)) = ∫ point, field (chart.realMap point) ∂source :=
+  integral_map chart.continuous_realMap.measurable.aemeasurable integrable.aestronglyMeasurable
 
 def Chart.inverseMap (chart : Chart) (physical : Vector2) : Vector2 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
@@ -481,6 +494,8 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Chart.continuous_realMap
 #print axioms Chart.pushforward_apply
 #print axioms Chart.pushforward_null_iff
+#print axioms Chart.integrable_pullback
+#print axioms Chart.integral_pushforward
 #print axioms Chart.inverseMap_map
 #print axioms Chart.signed_volume_orientation
 #print axioms Chart.gradient_pullback
