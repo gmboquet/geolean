@@ -60,12 +60,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W44-RSI01-CHANGE-03"
+      "GL-W44-RSI01-CHANGE-04"
     ],
-    "exit_evidence": "Public replay retains exact original bytes and yields typed scope, chronology, risk and issuance decisions. The familywise theorem remains conditional.",
-    "procedure": "Decode the verifier-selected original journal snapshot and separate report. Require every ordered reservation disposition, original receipt and bound, and exact charged prefix amount. Allow issued decisions only for a matching completed slot.",
-    "source": "lean/GeoLean/Statistics/CheckpointCampaignSource.lean",
-    "task": "GL-W44-RSI01-CHANGE-04"
+    "exit_evidence": "Original journal and report replay retains all outcome dispositions and an audited probability proof with exact original history.",
+    "procedure": "Retain two exact mathematical campaigns sharing one continuous law, with a failed and withheld original reservation plus completed selections. Compute their exact total risk and prove the selected false-promotion probability exceeds a single comparison's charge.",
+    "source": "tests/lean/accept/CheckpointCampaign.lean",
+    "task": "GL-W44-RSI01-CHANGE-05"
   },
   "format": "geolean-local-checkpoint-campaign-work/1",
   "immutable_checkpoint_reservations": {
@@ -117,6 +117,38 @@
     "source_sha256": "sha256:98716162427039107be1337893e47def08fed77a4d37e277f89de155e9b67a4a",
     "statement": "Each ordered checkpoint comparison binds its exact prompt, checkpoint pair, task/source roles, generation, evaluation rule, prior-history warrant and whole protected blocks. An irreversible ordinal is charged exactly once at the registered amount in every disposition. The row froze before reservation and any observed exposure occurred after it.",
     "task": "GL-W44-RSI01-CHANGE-02"
+  },
+  "original_journal_replay": {
+    "audit": {
+      "GeoLean.Statistics.CheckpointCampaignSource.OriginalCertificate.conditional_issued_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CheckpointCampaignSource.OriginalCertificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "b6cc072bad7780ed9d27488c637c585c1b1ea576",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44CheckpointSource.olean PROJECT/lean/GeoLean/Statistics/CheckpointCampaignSource.lean",
+    "compiled_object_sha256": "sha256:5c174787316086cf499c35b4815d01f8bfdc9c426652e5e4a310ac5a6f3a203f",
+    "depends_on": [
+      "GL-W44-RSI01-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Statistics/CheckpointCampaignSource.lean",
+    "source_sha256": "sha256:e2c703662d557df5bcc3fb1aa7f7fa5a59deb167dda16af7731c9617aa4a45a1",
+    "statement": "Original-byte replay retains the verifier-selected complete journal snapshot and every ordered receipt with its exact disposition and original result. It recomputes all irreversible charges, preserves the distinct conditional family limit, and checks any issued original names a completed slot. The probability theorem requires the shared original history witnesses.",
+    "task": "GL-W44-RSI01-CHANGE-04"
   },
   "prior_history_validity": {
     "audit": {

@@ -2176,9 +2176,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-RSI01-CHANGE-03` uses RSI01-CHANGE-03-HISTORY. Exact original
   history witnesses justify the summable ordinal and weighted family
   bound for all recorded opportunities and any selected comparison.
-- `GL-W44-RSI01-CHANGE-04` uses RSI01-CHANGE-03. Replay the selected
-  original journal and ordered receipts, with exact risk arithmetic and
-  issuance through a completed original slot.
+- `GL-W44-RSI01-CHANGE-04` uses RSI01-CHANGE-03. Replay the exact
+  original journal and receipts, distinguish charged risk from the
+  conditional family limit, and allow issuance only from a completed slot.
+- `GL-W44-RSI01-CHANGE-05` uses RSI01-CHANGE-04. Replay two mathematical
+  dependent campaigns with failed, withheld and completed slots, and prove
+  the exact combined selector risk on their common continuous law.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
