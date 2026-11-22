@@ -1,13 +1,47 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W41-A04-CHANGE-01"
+    ],
+    "exit_evidence": "An ordinary entry point running both real replay and independently selected assembly comparison over the same original solver inputs.",
+    "procedure": "Invoke ordinary replay on exact original solver packet and request. On accepted solver results apply the assembly selection check, preserving ordinary failure and a distinct assembly mismatch.",
+    "source": "lean/GeoLean/General/ScientificSolverAssembly.lean",
+    "task": "GL-W41-A04-CHANGE-02"
+  },
+  "format": "geolean-local-scientific-solver-assembly/1",
+  "original_assembly_and_scientific_solver_request": {
+    "audit": {
+      "GeoLean.General.ScientificSolverAssembly.Checked.scientific_request": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ScientificSolverAssembly.check_accepts": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c6366983b094976feb02b48f7931a1144c1cd888",
+    "build_command": "In the pinned Lake environment and corresponding isolated GeoLean import tree, lean -j 1 --tstack=65536 --root=PROJECT/lean -o W41ScientificAssembly.olean PROJECT/lean/GeoLean/General/ScientificSolverAssembly.lean",
+    "compiled_object_sha256": "sha256:db10e870b6d89fc23c2d1f1eaaa94ebe3760e46a48740d0064927073d33cbdc2",
+    "depends_on": [
       "GL-W41-A04-SCOPE",
       "GL-W41-A02-CHANGE-03"
     ],
-    "procedure": "Check submitted context and source references against the independent selection, compare reconstructed exact operator, right-hand side, candidate and QoI with the requested approximation, and tie exact replay consequences to the selected complete request.",
+    "source": "lean/GeoLean/General/ScientificSolverAssembly.lean",
+    "source_sha256": "sha256:767934a46add81ce20df8c11ebbf60f1b94e3397102241ae5c208174b0fc7275",
+    "statement": "A replayed solver proves the selected scientific request only with exact original selected model, mesh, material, load and quantity identities, exact approximation reconstructed from the selected model, and exact replayed request. The full original solver consequences remain attached.",
     "task": "GL-W41-A04-CHANGE-01"
   },
-  "format": "geolean-local-scientific-solver-assembly/1",
   "scope": {
     "base_solver_revision": "e7ea11d5a21cf1ce447b71833286a0bca3f7885b",
     "base_solver_sha256": "sha256:3cf87d0308bcd4857c81d27d865a0ba0e076ec281dc35ee7bdcc488a9b84db16",
