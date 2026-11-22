@@ -865,9 +865,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-SCI01-CHANGE-15` depends on CHANGE-13 and CHANGE-14.
   Strict order at both original affine endpoints gives strict real
   chronological order everywhere on the selected interval.
-- `GL-W38-SCI01-CHANGE-16` depends on CHANGE-14 and CHANGE-15. In
-  `Statistics/ChronologyOriginals.lean`, distinguish an admitted
-  continuous contact from a strict hiatus over the entire original support.
+- `GL-W38-SCI01-CHANGE-16` depends on CHANGE-14 and CHANGE-15.
+  Accepted adjacent depths coincide. Continuous contacts give equal
+  ages and original hiatuses give strict gaps across the real support.
+- `GL-W38-SCI01-CHANGE-17` depends on CHANGE-14 and CHANGE-16.
+  Use the actual admitted original profile to prove both laws for
+  every accepted segment and exact adjacent original pair.
 - `GL-W38-E2E01-SCOPE` selects the original per-date chronology
   target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
   CE, BP-kiloyear, and round-trip representations that the controlled
