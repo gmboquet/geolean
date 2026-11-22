@@ -1412,9 +1412,12 @@ formal consumers and preserve original theorem statements and provenance.
   coordinates and load roster are retained by the actual weak
   problem and the continuum error claim.
 - `GL-W42-A02-FIXTURE-POSITIVE` uses SCOPE and CHANGE-02.
-  Replay two translated tetrahedra with independently declared
-  nonzero loads and exact cellwise flux witnesses through the same
-  generic original-source proof.
+  Exact two-tetrahedra originals preserve the distinct loads 3 and 6,
+  rational residual squared 1/4, actual translated real vertices,
+  unique weak solution and energy bound.
+- `GL-W42-A02-FIXTURE-NEGATIVE` uses the positive fixture.
+  Refuse a wrong dimension, degenerate cell, swapped loads or
+  out-of-range pairing index without relying on host checks.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

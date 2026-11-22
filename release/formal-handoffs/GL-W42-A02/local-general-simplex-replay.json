@@ -24,13 +24,11 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W42-A02-SCOPE",
+      "GL-W42-A02-FIXTURE-POSITIVE",
       "GL-W42-A02-CHANGE-02"
     ],
-    "exit_evidence": "An admitted original three-dimensional multi-cell case with cell-specific loads, nonzero flux and exact real vertices through the same generic route.",
-    "procedure": "Prepare two disjoint translated unit tetrahedra with independent loads 3 and 6, diffusion 2, exact separation planes, per-cell flux and original weak request. Check true real coordinates, exact residual and generic existence and reliability.",
-    "source": "tests/lean/accept/GeneralSimplexReplay.lean",
-    "task": "GL-W42-A02-FIXTURE-POSITIVE"
+    "procedure": "Request the same originals under the wrong dimension. Also change matching packet and claim to a degenerate tetrahedron or swapped exact cell loads, and submit an out-of-range pairing slot that would otherwise wrap.",
+    "task": "GL-W42-A02-FIXTURE-NEGATIVE"
   },
   "format": "geolean-local-general-simplex-replay/1",
   "original_claim_checked_simplex_dimension": {
@@ -65,6 +63,49 @@
     "source_sha256": "sha256:bf680cea1e5b9101830c5a78e0cebf9a7b09ddc3f170d2d1e4022031accbedc1",
     "statement": "Every checked original independent FEM claim determines ambient dimension two or three, with no dependence on a fixed number of source cells.",
     "task": "GL-W42-A02-CHANGE-01"
+  },
+  "positive_fixture": {
+    "audit": {
+      "GeoLean.GeneralSimplexReplayFixture.original_real_mesh_retains_both_tetrahedra_and_weak_claim": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.GeneralSimplexReplayFixture.original_three_dimensional_mesh_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.GeneralSimplexReplayFixture.two_independent_cell_loads_and_exact_residual": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "cedcef534e048d28211627139ff81b5a7aecdade",
+    "command": "Under the pinned Lake environment and corresponding isolated GeoLean import tree, lean -j 1 -M 8192 --tstack=65536 --root=w41-evidence -o W42GeneralSimplexPositive.olean w41-evidence/tests/lean/accept/GeneralSimplexReplay.lean",
+    "depends_on": [
+      "GL-W42-A02-SCOPE",
+      "GL-W42-A02-CHANGE-02"
+    ],
+    "diagnostic_sha256": "sha256:3f9696c40a5b482f39fce80e19376a4c5d60aff1b5025e24909a97ae83d8104e",
+    "object_sha256": "sha256:73464b3c629fb765f360549bb6744d2b495bf20226ec88dafbd0de6b5547b904",
+    "scope": "The exact original two-cell tetrahedral packet and separate request retain loads 3 and 6, rational residual squared 1/4, original realized vertices distinct at x=1 and x=3, and the real unique weak solution and energy bound.",
+    "source": "tests/lean/accept/GeneralSimplexReplay.lean",
+    "source_sha256": "sha256:6e1d64d964c6735e3206479dbff4aa7da7b2874721d119e36d0ef48d9a2df68e",
+    "task": "GL-W42-A02-FIXTURE-POSITIVE"
   },
   "scope": {
     "contracts": [
