@@ -1,0 +1,100 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W44-SCI01-SCOPE"
+    ],
+    "exit_evidence": "Audited archive/specimen coalescence and unique unit counting over exact protected originals.",
+    "procedure": "Bind declared study, product roots, shared archive/specimen/site, chronological and observation lineage and exact original attempt uses. Check shared physical unit identity across different encodings.",
+    "source": "lean/GeoLean/Statistics/JointProxyInference.lean",
+    "task": "GL-W44-SCI01-CHANGE-01"
+  },
+  "format": "geolean-local-joint-proxy-inference-work/1",
+  "scope": {
+    "contract": "geolean-joint-proxy-inference-request/1",
+    "depends_on": [],
+    "external_scope": "Field chronology and observation law, external calibration/forcing/model adoption and archive aliases, pre-exposure protocol, actual producer outcome, and evidence for the field procedure remain independent selected inputs.",
+    "local_preceding": "GL-W44-RSI01-LOCAL-AUDIT",
+    "qualified_handoff_prerequisites": [
+      "GL-W11-A01-HANDOFF",
+      "GL-W13-HANDOFF",
+      "GL-W38-A01-HANDOFF"
+    ],
+    "requirement": "Bind shared archives, specimens, sites, dating, calibration, forcing and ancestry to one joint law. Propagate random chronology and bounded physical observation errors through the exact original inference. Retain differences in temporal resolution, censoring and adaptive reuse.",
+    "reuse": [
+      "GeoLean.Statistics.ProxyDependenceSource",
+      "GeoLean.Statistics.DependentRiskSource",
+      "GeoLean.UQ.CoupledChronologyPosteriorLaw",
+      "GeoLean.UQ.CoupledCensoredPosteriorLaw",
+      "GeoLean.UQ.CalibrationChronologyOriginals",
+      "GeoLean.Statistics.AdaptiveRiskUse"
+    ],
+    "selected_profile": "A bounded affine-coordinate reference takes each original registered age window and directed calibration slope. It intersects the implied ideal signal range with eligible widened original measurement bounds, preserving missing and one-sided censoring. On the same world, chronology/calibration/forcing/ancestry errors are shared functions of their exact original role keys. Same-archive or same-specimen products preserve one selected physical unit under adaptive use.",
+    "source": "lean/GeoLean/Statistics/JointProxyInference.lean",
+    "task": "GL-W44-SCI01-SCOPE"
+  },
+  "slices": [
+    {
+      "depends_on": [
+        "SCOPE"
+      ],
+      "execute": "Define exact product roots, archive/specimen/site and shared scientific lineage, and an ordered original use roster. Reject another inference unit for an encoding of the same archive or specimen and count unique physical units exactly.",
+      "exit": "Kernel proves archive/specimen coalescence and an unchanged effective unit count under re-encoding.",
+      "id": "CHANGE-01",
+      "minutes": 23
+    },
+    {
+      "depends_on": [
+        "CHANGE-01"
+      ],
+      "execute": "Define bounded rational temporal resolution bands, affine calibration and shared signed error terms. Intersect the exact implied signal range with widened original exact, ranged, or one-sided measurements. Represent missing and incompatible observations explicitly.",
+      "exit": "Exact observed range checks and a directed analytical enclosure theorem preserve every observation kind.",
+      "id": "CHANGE-02",
+      "minutes": 24
+    },
+    {
+      "depends_on": [
+        "CHANGE-02"
+      ],
+      "execute": "Interpret source-keyed shared chronology, calibration, forcing and ancestry in one measurable world. Prove arbitrary admitted adaptive choices remain inside the same measured marginal failure union and hold every stated conditional output enclosure.",
+      "exit": "Audited joint-law theorem uses only declared evidence and preserves the shared lineage.",
+      "id": "CHANGE-03",
+      "minutes": 26
+    },
+    {
+      "depends_on": [
+        "CHANGE-03"
+      ],
+      "execute": "Decode bounded original request and observed projection bytes. Require exact study/procedure/interpreted roots, every admitted row and reuse reference, and recompute exact reported band and unit counts. Keep risk separate from an observed target claim.",
+      "exit": "Public replay binds both exact originals and typed controls through one original conditional scope.",
+      "id": "CHANGE-04",
+      "minutes": 27
+    },
+    {
+      "depends_on": [
+        "CHANGE-04"
+      ],
+      "execute": "Construct an atomless shared-chronology reference with three products from two units and a numerical original observation for uncensored, one-sided and missing cases. Prove useful bounds and explicitly retain an adverse compatible completion or empty projection.",
+      "exit": "Audited original cases exercise variable resolution, shared error and adaptive archive reuse.",
+      "id": "CHANGE-05",
+      "minutes": 27
+    },
+    {
+      "depends_on": [
+        "CHANGE-05"
+      ],
+      "execute": "Reject alias splitting, omitted data, changed chronology or calibration roots, forcing/ancestry substitutions, altered units, loss of censoring and unsupported actual-study conclusions.",
+      "exit": "Typed adverse scenarios and all original candidates replay as intended.",
+      "id": "CHANGE-06",
+      "minutes": 23
+    },
+    {
+      "depends_on": [
+        "CHANGE-06"
+      ],
+      "execute": "Verify every exact original, interval arithmetic and conditional scope. Record audited proof constants and candidate evidence still needed.",
+      "exit": "Exact standalone proof and input scope with a reusable qualified handoff entry point.",
+      "id": "LOCAL-AUDIT",
+      "minutes": 19
+    }
+  ]
+}
