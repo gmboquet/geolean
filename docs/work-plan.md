@@ -689,9 +689,13 @@ formal consumers and preserve original theorem statements and provenance.
   `GL-W38-A01-CHANGE-52`. The original checked H1 space and matched
   P1 mesh carry the actual H1 value and weak gradient. Both underlying
   fields vanish outside the same real region.
-- `GL-W38-A04-CHANGE-28` depends on CHANGE-27. In
-  `General/SourceCorrespondence.lean`, bind its actual P1 value norm to
-  the original exact finite-element L² norm and matched typed declaration.
+- `GL-W38-A04-CHANGE-28` depends on CHANGE-27. The original
+  checked H1 space retains the actual P1 state and weak gradient.
+  Its actual squared L² norm is the original finite element value.
+- `GL-W38-A04-CHANGE-29` depends on CHANGE-27 and CHANGE-28.
+  Add the original P1 H1 and measure-backed L² declarations to
+  the matrix. Retain separate Dirichlet completion and installed
+  exact selection premises.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)

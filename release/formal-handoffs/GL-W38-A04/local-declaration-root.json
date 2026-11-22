@@ -185,6 +185,29 @@
     "statement": "The exact checked H1 declaration retains its source and region. Matched original P1 data produce the actual H1 value and weak gradient, and both underlying fields vanish outside the original typed real support.",
     "task": "GL-W38-A04-CHANGE-27"
   },
+  "admitted_h1_exact_p1_l2_norm": {
+    "audit": {
+      "GeoLean.General.FunctionSpace.checked_p1_h1_norm": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "cd56b9ce07aa8f46957801c0e93c51758127c36d",
+    "build_command": "lake build +GeoLean.General.SourceCorrespondence +GeoLean.Statistics.E2EChronologyObservations",
+    "compiled_object_sha256": "sha256:012f2a419dcedf62cb037473631b298bb17aec68c8c3e7bb19df03535f2d2d52",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-27"
+    ],
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "source_sha256": "sha256:0dc75270be703092c0cc4a8643a4fbb43d3e47d670f0aa6578a466e9361f0280",
+    "statement": "The admitted original typed H1 space retains the actual P1 values and weak gradient on the exact matched original region. Its actual squared L\u00b2 value norm is the original finite element norm.",
+    "task": "GL-W38-A04-CHANGE-28"
+  },
   "affine_calculation_fixture": {
     "audit": {
       "GeoLean.AffineUnitSourceFixture.changed_calculation_origin_refused": {
@@ -364,12 +387,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-27"
+      "GL-W38-A04-CHANGE-27",
+      "GL-W38-A04-CHANGE-28"
     ],
-    "exit_evidence": "The audited theorem has the actual H1 carrier and its original P1 measure-backed norm, with explicit matched source inputs.",
-    "procedure": "Combine the exact checked H1 P1 state with the existing real L2-value norm theorem. Retain its original region and prove the actual carrier's squared L2 value norm is the original checked finite element value.",
-    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
-    "task": "GL-W38-A04-CHANGE-28"
+    "exit_evidence": "The expanded matrix resolves each new qualified P1 H1 consumer and records its original case and remaining assumptions.",
+    "procedure": "Add the actual checked P1 H1 state and measure-backed norm to the function-space and norm declaration rows. Resolve every Lean name and keep the separate Dirichlet completion and installed selection premises visible.",
+    "source": "tests/lean/accept/DeclarationRootMatrix.lean",
+    "task": "GL-W38-A04-CHANGE-29"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",
