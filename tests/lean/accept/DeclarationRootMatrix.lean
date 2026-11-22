@@ -97,6 +97,8 @@ import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
 #check GeoLean.General.VectorType.Carrier
 #check GeoLean.General.VectorType.check_accepts
 #check GeoLean.General.VectorType.check_source
+#check GeoLean.General.VectorType.decodeOriginal
+#check GeoLean.General.VectorType.decodeOriginal_exact
 #check GeoLean.General.VectorType.substitute_preserves_shape
 #check GeoLean.General.World
 #check GeoLean.General.admitted_world_is_nonempty
