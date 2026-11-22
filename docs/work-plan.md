@@ -1513,9 +1513,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W42-PIL01-CHANGE-02` uses CHANGE-01. The exact periodic stencil
   conserves the entire finite sum, and the admitted update dissipates
   quadratic entropy.
-- `GL-W42-PIL01-CHANGE-03` uses CHANGE-02. Bind the original context,
-  Courant inputs and exact stencil, then check all values, fluxes and
-  wet/dry classifications.
+- `GL-W42-PIL01-CHANGE-03` uses CHANGE-02. Admit only the exact
+  independently selected periodic scalar step and complete computed
+  report. Zero source state implies zero outgoing flux.
+- `GL-W42-PIL01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-03.
+  Replay three exact periodic cells with one initially dry and check
+  the rewetting flux, mass, reported values and entropy.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
