@@ -1,4 +1,6 @@
 import GeoLean
+import GeoLean.Statistics.ContinuousBoundedIID
+import GeoLean.Statistics.PowerLawRareEvent
 
 namespace GeoLeanExamples.Statistical
 open GeoLean
