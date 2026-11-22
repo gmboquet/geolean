@@ -1154,6 +1154,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W39-A01-CHANGE-10` depends on CHANGE-05 and CHANGE-09.
   Compose original packet byte admission and selected root decoding
   to recover the exact normal typed graph projection.
+- `GL-W39-A02-SCOPE` selects the exact checked graph replay and
+  the host digest function's retained input preimages.
+  [Original graph trust scope](../release/formal-handoffs/GL-W39-A02/local-replay-trust.json)
+- `GL-W39-A02-CHANGE-01` depends on SCOPE. Rebind the same checked
+  proof to a host digest function that agrees on its retained preimages.
 - `GL-W39-A03-SCOPE` selects object and original-byte ingress under
   one exact limits record. Legacy authority and assumption migration
   retain their separate original proof obligation.
