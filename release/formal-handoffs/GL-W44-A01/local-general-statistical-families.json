@@ -50,11 +50,52 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W44-A01-DEPENDENCE-CHANGE-02"
+    ],
+    "exit_evidence": "Proof-bearing dependent-risk replay from original selected and reported bytes, with conditional law/event interpretation maintained.",
+    "procedure": "Decode original common law, event identities, marginal warrant identities, exact ordered uses, risk cap and reported endpoints under strict byte and rational bounds. Replay via the typed verifier and expose original use through the public library.",
+    "source": "lean/GeoLean/Statistics/DependentRiskSource.lean",
+    "task": "GL-W44-A01-DEPENDENCE-CHANGE-03"
+  },
+  "dependent_coverage_with_exact_report": {
+    "audit": {
+      "GeoLean.Statistics.DependentRiskSource.Certificate.coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DependentRiskSource.Declaration.dependent_success": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DependentRiskSource.measurable_eventUnion": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d4c58888fc4525dd7d7acef3e7d9bea7e2c741b7",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44DependentCoverage.olean PROJECT/lean/GeoLean/Statistics/DependentRiskSource.lean",
+    "compiled_object_sha256": "sha256:6ae0edd8e205676878a7b63037526a17ef901239376927aec43f765934ca975c",
+    "depends_on": [
       "GL-W44-A01-DEPENDENCE-CHANGE-01"
     ],
-    "exit_evidence": "A proof-bearing exact risk/coverage report indexed by the selected original identities and common-law premises.",
-    "procedure": "Prove measurability of the selected failure union and the lower probability bound for its complement. Bind the independently selected law, events, uses and marginal warrants to exact conservative budget and coverage claims in one typed verifier.",
     "source": "lean/GeoLean/Statistics/DependentRiskSource.lean",
+    "source_sha256": "sha256:a72e480cefbf3bde9841b977899dc86dcd01ceafebb815df9b349f276b714f30",
+    "statement": "An accepted typed report preserves the independently selected common-law use plan, preserves exact marginal allocations and returns their sum as the conservative failure bound and its complement as the success lower bound. Both are proved on the actual selected measurable event union.",
     "task": "GL-W44-A01-DEPENDENCE-CHANGE-02"
   },
   "format": "geolean-local-general-statistical-families/1",
