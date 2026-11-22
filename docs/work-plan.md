@@ -1708,9 +1708,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-SCI02-CHANGE-05` uses CHANGE-04. Construct the actual real
   reference for every compatible prior. The same reported bound and
   selected maximum enclose every compatible resolved endpoint.
-- `GL-W43-SCI02-FIXTURE-POSITIVE` uses SCOPE and CHANGE-05. Verify
-  one reduced report and two distinct real resolved outcomes behind
-  the same aggregate and prior spread admission.
+- `GL-W43-SCI02-FIXTURE-POSITIVE` uses SCOPE and CHANGE-05. The
+  same report encloses both compatible resolved means, 3/2 and 125/82,
+  and retains the independent solver, closure and concentration errors.
+- `GL-W43-SCI02-FIXTURE-NEGATIVE` uses the positive fixture. Refuse
+  omitted closure, changed memory or model, unsupported duration
+  and spread, nonconservation and false concentration or tolerance.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
