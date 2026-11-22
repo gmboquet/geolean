@@ -140,6 +140,20 @@ theorem VectorType.check_accepts {source length unit frame domain} :
   unfold check
   split <;> simp_all
 
+/-- Admit both original tensor extents and retain the independent row and column indices. -/
+def TensorType.check (source : SourceIndex) (rows columns : Nat) (unit : GeoLean.Dimension)
+    (rowFrame columnFrame rowDomain columnDomain : String) : Option TensorType :=
+  if positive : 0 < rows ∧ 0 < columns then
+    some ⟨source, rows, columns, unit, rowFrame, columnFrame, rowDomain, columnDomain,
+      positive.1, positive.2⟩
+  else none
+
+theorem TensorType.check_accepts {source rows columns unit rowFrame columnFrame rowDomain columnDomain} :
+    (check source rows columns unit rowFrame columnFrame rowDomain columnDomain).isSome = true ↔
+      0 < rows ∧ 0 < columns := by
+  unfold check
+  split <;> simp_all
+
 def TensorType.contract (tensor : TensorType) (vector : VectorType)
     (_frame_equal : tensor.columnFrame = vector.frame)
     (_domain_equal : tensor.columnDomain = vector.domain)
@@ -1092,6 +1106,18 @@ theorem VectorType.check_source {source length unit frame domain result}
     exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
   · contradiction
 
+theorem TensorType.check_source {source rows columns unit rowFrame columnFrame rowDomain columnDomain result}
+    (accepted : check source rows columns unit rowFrame columnFrame rowDomain columnDomain = some result) :
+    result.source = source ∧ result.rows = rows ∧ result.columns = columns ∧ result.unit = unit ∧
+      result.rowFrame = rowFrame ∧ result.columnFrame = columnFrame ∧
+      result.rowDomain = rowDomain ∧ result.columnDomain = columnDomain ∧
+      result.Carrier = (Fin rows → Fin columns → ℚ) := by
+  unfold check at accepted
+  split at accepted
+  · cases accepted
+    exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  · contradiction
+
 theorem TensorType.contractValue_coordinate (tensor : TensorType) (vector : VectorType)
     (frame : tensor.columnFrame = vector.frame) (domain : tensor.columnDomain = vector.domain)
     (extent : tensor.columns = vector.length) (matrix : tensor.Carrier) (value : vector.Carrier)
@@ -1592,6 +1618,8 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms TensorType.apply_add
 #print axioms VectorType.check_accepts
 #print axioms VectorType.check_source
+#print axioms TensorType.check_accepts
+#print axioms TensorType.check_source
 #print axioms TensorType.contractValue_coordinate
 #print axioms TensorType.contract_indices
 #print axioms TensorType.contract_exact

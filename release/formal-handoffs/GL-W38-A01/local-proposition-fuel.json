@@ -413,13 +413,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-77",
-      "GL-W38-A01-CHANGE-78"
+      "GL-W38-A01-CHANGE-79"
     ],
-    "exit_evidence": "The accepted result retains each original tensor index and the exact finite matrix carrier. Nonpositive original rows or columns reject separately.",
-    "procedure": "Check tensor declarations from all original dimensions, frame and domain indices before contraction.",
-    "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-A01-CHANGE-79"
+    "exit_evidence": "The exact checked original carrier has unequal extents, yields the expected rational outputs and rejects both zero-extent changes.",
+    "procedure": "Check a nonsquare original tensor in the closed fixture. Evaluate it and independently refuse zero rows and zero columns.",
+    "source": "tests/lean/accept/TypedTensorContraction.lean",
+    "task": "GL-W38-A01-CHANGE-80"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -1693,6 +1692,37 @@
     "source": "tests/lean/accept/ConstitutiveLawSource.lean",
     "source_sha256": "sha256:ee59393fdd61edce37d76ca9e1e354686bf3946cb496b44b0c49e5b7940b2d75",
     "task": "GL-W38-A01-CHANGE-75"
+  },
+  "original_tensor_type_indices": {
+    "audit": {
+      "GeoLean.General.TensorType.check_accepts": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TensorType.check_source": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "5f4a4c2bf869033d8e4a9837b35218bd62259cd7",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38OriginalTensorTypes.olean PROJECT/lean/GeoLean/General/ScientificTypes.lean",
+    "compiled_object_sha256": "sha256:9aca7f280a45bee6922df134034ea7b90c97d695f8b9f1ef4a8f66a60e69221d",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-77",
+      "GL-W38-A01-CHANGE-78"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:cd8b41c5179f9605441cb10cae0f551fdf3f2c428baa99110d65babe42d12d6b",
+    "statement": "Both original extents are independently positive. The accepted type retains exact source, unit, row and column frames and domains, and the actual finite rational matrix carrier.",
+    "task": "GL-W38-A01-CHANGE-79"
   },
   "original_vector_indices_fixture": {
     "audit": {
