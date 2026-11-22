@@ -661,10 +661,13 @@ formal consumers and preserve original theorem statements and provenance.
   `GL-W38-A01-CHANGE-60` and `GL-W38-A01-CHANGE-63`. The exact
   model region and matched mesh traces yield actual weak-divergence
   and H(div) membership on its real interior.
-- `GL-W38-A04-CHANGE-24` depends on CHANGE-23. In
-  `General/SourceCorrespondence.lean`, subtract the original real
-  source field from the derived divergence. Prove the actual residual
-  is L² and vanishes almost everywhere exactly when both fields agree.
+- `GL-W38-A04-CHANGE-24` depends on CHANGE-23. The actual
+  divergence-minus-source residual is L² and vanishes almost everywhere
+  exactly when the supplied original fields agree.
+- `GL-W38-A04-CHANGE-25` depends on CHANGE-23 and CHANGE-24. In
+  `General/SourceCorrespondence.lean`, compose the actual selected
+  mesh and exact original model region with the real source residual.
+  Retain the model/domain bindings and the explicit source premise.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)
