@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A01-RARE-CHANGE-03"
+      "GL-W44-A01-RARE-CHANGE-04"
     ],
-    "exit_evidence": "Audited non-enumerative probability bound on missing the target under explicit moment, radius, support and enclosure hypotheses.",
-    "procedure": "Use the bounded second moment and Chebyshev to bound the sample mean deviation. Compose with numerically enclosed values on every execution and probability clipping under the exact same product proposal law.",
-    "source": "lean/GeoLean/Statistics/ImportanceMoment.lean",
-    "task": "GL-W44-A01-RARE-CHANGE-04"
+    "exit_evidence": "An executable typed parameter verifier and source-indexed conditional law certificate, separately from observed interval arithmetic.",
+    "procedure": "Create the independent typed original scope and exact rational count, second moment, radius and failure calculation. Verify the claimed bound against the selected cap and expose the conditional theorem. Reserve a separate source form for any realized interval; it cannot change the theorem's scientific status.",
+    "source": "lean/GeoLean/Statistics/ImportanceMomentSource.lean",
+    "task": "GL-W44-A01-RARE-CHANGE-05"
   },
   "event_local_support_and_likelihood_expectation": {
     "audit": {
@@ -188,5 +188,37 @@
     ],
     "source": "lean/GeoLean/Statistics/ImportanceMoment.lean",
     "task": "GL-W44-A01-RARE-SCOPE"
+  },
+  "second_moment_deviation_and_numerical_enclosure": {
+    "audit": {
+      "GeoLean.Statistics.ImportanceMoment.EventDensity.deviation_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ImportanceMoment.EventDensity.enclosed_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d2e0ca854a08b1bc9652fa85f3d0a10064cbd49f",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44ImportanceCoverage.olean PROJECT/lean/GeoLean/Statistics/ImportanceMoment.lean",
+    "compiled_object_sha256": "sha256:694946b376070345f72201a0a02c806025861c8f54301cfd5d7131b270ac7ddf",
+    "depends_on": [
+      "GL-W44-A01-RARE-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Statistics/ImportanceMoment.lean",
+    "source_sha256": "sha256:005d9c4ba7ac1f1939d7a83907cbe1141e8e35f37b2a6034151ef10f0513affd",
+    "statement": "Chebyshev gives the checked second-moment divided by count times radius squared as the probability bound. Exact numerical per-draw intervals may depend on all selected observations. Their clipped mean interval has the same repeated-sampling bound under the explicit event density, product law and pointwise numerical premises.",
+    "task": "GL-W44-A01-RARE-CHANGE-04"
   }
 }

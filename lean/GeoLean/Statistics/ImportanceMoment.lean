@@ -116,6 +116,62 @@ theorem EventDensity.mean_variance {target proposal : Measure Ω} [IsProbability
   simp_rw [witness.draw_variance, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   field_simp [countNonzero]
 
+theorem EventDensity.deviation_bound {target proposal : Measure Ω} [IsProbabilityMeasure proposal] {event : Set Ω}
+    (witness : EventDensity target proposal event) (square : MemLp witness.weight 2 proposal)
+    {n : ℕ} (positive : 0 < n) {radius moment : ℝ} (radiusPositive : 0 < radius)
+    (momentBound : (∫ x, (witness.weight x) ^ 2 ∂proposal) ≤ moment) :
+    (Importance.samples proposal n).real {sample | radius ≤ |witness.sampleMean n sample - target.real event|} ≤
+      moment / ((n : ℝ) * radius ^ 2) := by
+  have tail := meas_ge_le_variance_div_sq (witness.mean_memLp square n) radiusPositive
+  rw [witness.mean_expectation square positive, witness.mean_variance square positive] at tail
+  have finite := ENNReal.toReal_mono ENNReal.ofReal_ne_top tail
+  have nonnegative : 0 ≤ variance witness.weight proposal / (n : ℝ) / radius ^ 2 := by
+    exact div_nonneg (div_nonneg (variance_nonneg _ _) (Nat.cast_nonneg _)) (sq_nonneg _)
+  rw [ENNReal.toReal_ofReal nonnegative] at finite
+  have varianceBound : variance witness.weight proposal ≤ moment :=
+    (variance_le_expectation_sq witness.weight_measurable.aestronglyMeasurable).trans momentBound
+  calc
+    _ ≤ variance witness.weight proposal / (n : ℝ) / radius ^ 2 := finite
+    _ ≤ _ := by
+      rw [div_div]
+      exact div_le_div_of_nonneg_right varianceBound (by positivity)
+
+noncomputable def numericalLower {n : ℕ} (lower : Fin n → (Fin n → Ω) → ℝ) (radius : ℝ)
+    (sample : Fin n → Ω) : ℝ :=
+  (∑ i, lower i sample) / (n : ℝ) - radius
+
+noncomputable def numericalUpper {n : ℕ} (upper : Fin n → (Fin n → Ω) → ℝ) (radius : ℝ)
+    (sample : Fin n → Ω) : ℝ :=
+  (∑ i, upper i sample) / (n : ℝ) + radius
+
+/-- The numerical observations can depend on the entire realized sample.
+The checked pointwise enclosure preserves the same repeated-sampling risk. -/
+theorem EventDensity.enclosed_coverage {target proposal : Measure Ω} [IsProbabilityMeasure proposal]
+    [IsProbabilityMeasure target] {event : Set Ω}
+    (witness : EventDensity target proposal event) (square : MemLp witness.weight 2 proposal)
+    {n : ℕ} (positive : 0 < n) {radius moment : ℝ} (radiusPositive : 0 < radius)
+    (momentBound : (∫ x, (witness.weight x) ^ 2 ∂proposal) ≤ moment)
+    (lower upper : Fin n → (Fin n → Ω) → ℝ)
+    (enclosure : ∀ i sample, lower i sample ≤ witness.draw i sample ∧ witness.draw i sample ≤ upper i sample) :
+    (Importance.samples proposal n).real {sample | ¬
+      (max 0 (numericalLower lower radius sample) ≤ target.real event ∧
+        target.real event ≤ min 1 (numericalUpper upper radius sample))} ≤
+      moment / ((n : ℝ) * radius ^ 2) := by
+  apply Importance.clip_probability _ _ _ _ _ measureReal_nonneg measureReal_le_one
+  refine (measureReal_mono ?_).trans (witness.deviation_bound square positive radiusPositive momentBound)
+  intro sample missed
+  simp only [Set.mem_setOf_eq] at missed ⊢
+  contrapose! missed
+  have centered := abs_lt.mp missed
+  have lowerMean : (∑ i, lower i sample) / (n : ℝ) ≤ witness.sampleMean n sample := by
+    rw [witness.mean_value]
+    exact div_le_div_of_nonneg_right (Finset.sum_le_sum (fun i _ => (enclosure i sample).1)) (Nat.cast_nonneg _)
+  have upperMean : witness.sampleMean n sample ≤ (∑ i, upper i sample) / (n : ℝ) := by
+    rw [witness.mean_value]
+    exact div_le_div_of_nonneg_right (Finset.sum_le_sum (fun i _ => (enclosure i sample).2)) (Nat.cast_nonneg _)
+  unfold numericalLower numericalUpper
+  exact ⟨by linarith [centered.2], by linarith [centered.1]⟩
+
 #print axioms EventDensity.weight_measurable
 #print axioms EventDensity.event_local_support
 #print axioms EventDensity.no_missing_target_mass
@@ -128,5 +184,7 @@ theorem EventDensity.mean_variance {target proposal : Measure Ω} [IsProbability
 #print axioms EventDensity.mean_memLp
 #print axioms EventDensity.mean_expectation
 #print axioms EventDensity.mean_variance
+#print axioms EventDensity.deviation_bound
+#print axioms EventDensity.enclosed_coverage
 
 end GeoLean.Statistics.ImportanceMoment
