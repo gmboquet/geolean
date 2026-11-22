@@ -98,13 +98,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A05-CHANGE-05",
-      "GL-W38-A05-CHANGE-13"
+      "GL-W38-A05-CHANGE-06",
+      "GL-W38-A05-CHANGE-14"
     ],
-    "exit_evidence": "Both pinned chart declarations give the exact reciprocal absolute determinant factor over their actual real coordinate measure.",
-    "procedure": "Extract the existing finite-axis affine measure proof shared by both chart arities. Use the original three-axis determinant and translation to prove its Lebesgue pushforward, retaining the existing two-axis theorem signature.",
+    "exit_evidence": "The audited two- and three-axis integrals use the exact original determinant factor and actual Lebesgue-integrable scalar fields.",
+    "procedure": "Extract the existing real integral transport proof over a scaled pushforward and use the exact three-axis factor and continuity. Preserve the two-axis theorem while adding the three-axis integrability statement and integral identity.",
     "source": "lean/GeoLean/General/PhysicalChart.lean",
-    "task": "GL-W38-A05-CHANGE-14"
+    "task": "GL-W38-A05-CHANGE-15"
   },
   "finite_chart_matrix": {
     "audit": {
@@ -464,5 +464,38 @@
     "source_revision": "80bc5db2b71ee9adc21dba7b476a14e525c25be0",
     "source_sha256": "sha256:05e463741095c918e2c1086a70a667709fc8875c78af89df769e6af2641c215b",
     "task": "GL-W38-A05-SCOPE"
+  },
+  "three_axis_lebesgue_pushforward": {
+    "audit": {
+      "GeoLean.General.PhysicalChart.Chart.map_volume_fin": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.map_volume_fin": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "cd5ba58beb23cc9dfc5eed6bdea0129ae31f6d16",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38Chart3VolumePinned.olean PROJECT/lean/GeoLean/General/PhysicalChart.lean",
+    "compiled_object_sha256": "sha256:24ae3e9d48189a118e1a4be3efff8beabd6d3d285c7bdc4b78f5c87ff5bfb1aa",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-05",
+      "GL-W38-A05-CHANGE-13"
+    ],
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_sha256": "sha256:67192bf26c2a64ca93d5308ad56452cdba956dd2a231118ce724df3e4268ad41",
+    "statement": "The original three-axis Lebesgue pushforward has the exact reciprocal absolute determinant multiplier. Both two- and three-axis statements share the finite-coordinate matrix and translation proof.",
+    "task": "GL-W38-A05-CHANGE-14"
   }
 }

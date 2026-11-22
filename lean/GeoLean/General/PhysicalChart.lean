@@ -160,22 +160,30 @@ theorem Chart.realMatrix_det_ne_zero (chart : Chart) : chart.realMatrix.det ≠ 
 theorem Chart.continuous_realMapFin (chart : Chart) : Continuous chart.realMapFin := by
   exact (LinearMap.continuous_on_pi chart.realMatrix.toLin').add continuous_const
 
+private theorem map_affine_volume_fin {dimension : Nat}
+    (matrix : Matrix (Fin dimension) (Fin dimension) ℝ) (translation : Fin dimension → ℝ)
+    (nonzero : matrix.det ≠ 0) :
+    Measure.map (fun point => matrix.mulVec point + translation)
+        (volume : Measure (Fin dimension → ℝ)) =
+      ENNReal.ofReal |matrix.det⁻¹| • volume := by
+  let linear := matrix.toLin'
+  let translate : (Fin dimension → ℝ) → Fin dimension → ℝ := fun point => point + translation
+  have measurableLinear : Measurable (linear : (Fin dimension → ℝ) → Fin dimension → ℝ) :=
+    (LinearMap.continuous_on_pi linear).measurable
+  have measurableTranslation : Measurable translate := measurable_id.add measurable_const
+  change Measure.map (translate ∘ linear) volume = ENNReal.ofReal |matrix.det⁻¹| • volume
+  rw [← Measure.map_map measurableTranslation measurableLinear,
+    Real.map_matrix_volume_pi_eq_smul_volume_pi nonzero, Measure.map_smul]
+  change ENNReal.ofReal |matrix.det⁻¹| • Measure.map (fun point => point + translation) volume =
+    ENNReal.ofReal |matrix.det⁻¹| • volume
+  rw [map_add_right_eq_self]
+
 /-- The actual Lebesgue pushforward retains the absolute determinant factor. -/
 theorem Chart.map_volume_fin (chart : Chart) :
     Measure.map chart.realMapFin (volume : Measure (Fin 2 → ℝ)) =
       ENNReal.ofReal |(chart.matrix.det : ℝ)⁻¹| • volume := by
-  let linear := chart.realMatrix.toLin'
-  let translate : (Fin 2 → ℝ) → Fin 2 → ℝ := fun point => point + chart.realTranslation
-  have shape : chart.realMapFin = translate ∘ linear := rfl
-  have measurableLinear : Measurable (linear : (Fin 2 → ℝ) → Fin 2 → ℝ) :=
-    (LinearMap.continuous_on_pi linear).measurable
-  have measurableTranslation : Measurable translate := measurable_id.add measurable_const
-  have scaled := Real.map_matrix_volume_pi_eq_smul_volume_pi chart.realMatrix_det_ne_zero
-  rw [shape, ← Measure.map_map measurableTranslation measurableLinear, scaled, Measure.map_smul]
-  change ENNReal.ofReal |chart.realMatrix.det⁻¹| •
-      Measure.map (fun point => point + chart.realTranslation) volume =
-    ENNReal.ofReal |(chart.matrix.det : ℝ)⁻¹| • volume
-  rw [map_add_right_eq_self, chart.realMatrix_det]
+  simpa only [Chart.realMapFin, chart.realMatrix_det] using
+    map_affine_volume_fin chart.realMatrix chart.realTranslation chart.realMatrix_det_ne_zero
 
 /-- Actual Lebesgue integration follows the original affine determinant. -/
 theorem Chart.integral_realMapFin_volume (chart : Chart) (field : (Fin 2 → ℝ) → ℝ)
@@ -556,6 +564,13 @@ theorem Chart3.realMatrix_det_ne_zero (chart : Chart3) : chart.realMatrix.det �
 theorem Chart3.continuous_realMapFin (chart : Chart3) : Continuous chart.realMapFin :=
   (LinearMap.continuous_on_pi chart.realMatrix.toLin').add continuous_const
 
+/-- The actual three-axis Lebesgue pushforward uses the original affine determinant. -/
+theorem Chart3.map_volume_fin (chart : Chart3) :
+    Measure.map chart.realMapFin (volume : Measure (Fin 3 → ℝ)) =
+      ENNReal.ofReal |(chart.matrix.det : ℝ)⁻¹| • volume := by
+  simpa only [Chart3.realMapFin, chart.realMatrix_det] using
+    map_affine_volume_fin chart.realMatrix chart.translation.realCoordinates chart.realMatrix_det_ne_zero
+
 def Chart3.inverseMap (chart : Chart3) (physical : Vector3) : Vector3 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
 
@@ -722,6 +737,7 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Chart3.realMatrix_det
 #print axioms Chart3.realMatrix_det_ne_zero
 #print axioms Chart3.continuous_realMapFin
+#print axioms Chart3.map_volume_fin
 #print axioms Chart3.inverseMap_map
 #print axioms Chart3.signed_volume_orientation
 #print axioms Chart3.gradient_pullback
