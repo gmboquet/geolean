@@ -331,6 +331,28 @@ theorem Group.modelTimeAtCalendarReal_image_closed (g : Group) (reading : Readin
       rw [roundTrip]
       exact within.2
 
+theorem Group.calibratedMeasure_roundTrips (g : Group) (reading : Reading)
+    (scale : 0 < g.modelTimePerYear) (law : MeasureTheory.Measure ℝ) :
+    MeasureTheory.Measure.map (g.calendarAtModelTimeReal reading)
+        (MeasureTheory.Measure.map (g.modelTimeAtCalendarReal reading) law) = law ∧
+      MeasureTheory.Measure.map (g.modelTimeAtCalendarReal reading)
+        (MeasureTheory.Measure.map (g.calendarAtModelTimeReal reading) law) = law := by
+  have forward : Continuous (g.modelTimeAtCalendarReal reading) := by
+    unfold modelTimeAtCalendarReal
+    fun_prop
+  have backward : Continuous (g.calendarAtModelTimeReal reading) := by
+    unfold calendarAtModelTimeReal
+    fun_prop
+  have calendarIdentity : g.calendarAtModelTimeReal reading ∘ g.modelTimeAtCalendarReal reading = id :=
+    funext (g.calendarAtModelTimeReal_roundTrip reading scale)
+  have modelIdentity : g.modelTimeAtCalendarReal reading ∘ g.calendarAtModelTimeReal reading = id :=
+    funext (g.modelTimeAtCalendarReal_roundTrip reading scale)
+  constructor
+  · rw [MeasureTheory.Measure.map_map backward.measurable forward.measurable,
+      calendarIdentity, MeasureTheory.Measure.map_id]
+  · rw [MeasureTheory.Measure.map_map forward.measurable backward.measurable,
+      modelIdentity, MeasureTheory.Measure.map_id]
+
 #print axioms Group.timeAt_calendar
 #print axioms alignmentClock_source
 #print axioms Group.timeAt_eq_modelTimeAtCalendar
@@ -343,6 +365,7 @@ theorem Group.modelTimeAtCalendarReal_image_closed (g : Group) (reading : Readin
 #print axioms Group.modelTimeAtCalendarReal_roundTrip
 #print axioms Group.modelTimeAtCalendarReal_strictMono
 #print axioms Group.modelTimeAtCalendarReal_image_closed
+#print axioms Group.calibratedMeasure_roundTrips
 
 abbrev ObservedRow := ℚ × Point × OutputValue × OutputValue
 

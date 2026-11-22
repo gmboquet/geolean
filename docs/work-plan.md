@@ -1020,8 +1020,11 @@ formal consumers and preserve original theorem statements and provenance.
   The positive real calendar map sends the entire closed source window
   to precisely the interval between its exact model-clock endpoints.
 - `GL-W38-E2E01-CHANGE-21` depends on CHANGE-14, CHANGE-19 and
-  CHANGE-20. Prove actual uncertainty-measure pushforward round trips
-  through the two registered real time conversions.
+  CHANGE-20. Actual uncertainty measures round trip exactly through
+  both measurable real time conversions.
+- `GL-W38-E2E01-CHANGE-22` depends on CHANGE-17 and CHANGE-21.
+  Instantiate the exact transport with the selected original registered
+  age group and its finite calendar law.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.
