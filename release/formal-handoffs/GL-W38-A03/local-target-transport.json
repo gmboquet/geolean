@@ -1,18 +1,14 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W38-A03-CHANGE-01",
-      "GL-W38-A03-CHANGE-02",
-      "GL-W38-A03-CHANGE-03",
-      "GL-W38-A03-CHANGE-04",
-      "GL-W38-A03-CHANGE-05",
-      "GL-W38-A03-CHANGE-06",
-      "GL-W38-A03-CHANGE-07"
+      "GL-W38-A03-READY",
+      "GL-W38-A03-FIXTURE-POSITIVE",
+      "GL-W04-A01-AUDIT"
     ],
-    "exit_evidence": "A scoped target-transport and numerical-invariance readiness record.",
-    "procedure": "Pin the exact GeoLean candidate, transport and typed FEM sources, both fixtures, compiler and matching import inventory. Record the exact replay and identify the remaining physical calibration and installed premises.",
-    "source": "tests/lean/accept/VariationalTargetSignatures.lean",
-    "task": "GL-W38-A03-READY"
+    "exit_evidence": "Two named scoped positive results with exact proof object and compiler identities.",
+    "procedure": "Compile both pinned fixture files and record the exact output image under the checked doubling transport and the fixed-input FEM target across changed numerical claim records.",
+    "source": "tests/lean/accept/VariationalTargetModes.lean",
+    "task": "GL-W38-A03-REPLAY-POSITIVE"
   },
   "exact_output_image": {
     "audit": {
@@ -90,6 +86,48 @@
     "source_sha256": "sha256:1f64e14ddccbef074f4fc43cd64bf105e4868f02a97b769511428a522cf349f4",
     "statement": "A map injective on the actual output set preserves both set-valued nonemptiness and unique-mode existence and uniqueness in either direction.",
     "task": "GL-W38-A03-CHANGE-02"
+  },
+  "readiness": {
+    "build_command": "lake build +GeoLean.General.ScientificTypes +GeoLean.Scientific.TypedFEM",
+    "build_project_dependency_lock_sha256": "sha256:4cf7222811ed1afa736c02ff13f522d679c02660fed33c77df8adba4dbf770f2",
+    "build_project_package_override_sha256": "sha256:df561317679d06227e53b8eee8ca2f9c50a7cc402b7b22fff6d64607b8fef280",
+    "candidate_dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_archive_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "depends_on": [
+      "GL-W38-A03-CHANGE-01",
+      "GL-W38-A03-CHANGE-02",
+      "GL-W38-A03-CHANGE-03",
+      "GL-W38-A03-CHANGE-04",
+      "GL-W38-A03-CHANGE-05",
+      "GL-W38-A03-CHANGE-06",
+      "GL-W38-A03-CHANGE-07"
+    ],
+    "environment_scope": "Pinned macOS compiler and copied import binaries in the standalone GeoLean scratch project.",
+    "fixture_commands": {
+      "numerical": "lake env lean -j 1 --tstack=65536 -o W38NumericalScoped.olean tests/lean/accept/VariationalTargetSignatures.lean",
+      "transport": "lake env lean -j 1 --tstack=65536 -o W38TransportScoped.olean tests/lean/accept/VariationalTargetModes.lean"
+    },
+    "open": [
+      "Original physical domain and frame calibration, plus any experiment or law transport.",
+      "Correspondence to the actual installed candidate and matching upstream GL-W04-A01-HANDOFF."
+    ],
+    "source_revision": "15d7e2148312b71a32dd0c975e1bfee9b694814b",
+    "source_sha256": {
+      "lean/GeoLean/FEM/SourceIntegral.lean": "sha256:a557a31bbfcfbb022612f00129f6b9d817e8aeda868df6d076645af5dd85d169",
+      "lean/GeoLean/General/ScientificTypes.lean": "sha256:40221a90a2942d8a0ed133e758937cd636b343a0343da360794fa3093c92f491",
+      "lean/GeoLean/Scientific/TypedFEM.lean": "sha256:a3c4442575ceb11e3600454fee9a940e4974725190c9b82bf48e1c7c7f838031",
+      "lean/GeoLean/Scientific/VariationalTransport.lean": "sha256:a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9",
+      "tests/lean/accept/VariationalTargetModes.lean": "sha256:4429583e0386e250b1a529778bf20d789beff1513d7b0774fd8044dd7b86eaec",
+      "tests/lean/accept/VariationalTargetSignatures.lean": "sha256:07478da06bb28c8f79e64059db921ef99e00a168f73ce5044be006b4379025a4"
+    },
+    "task": "GL-W38-A03-READY",
+    "upstream_development_audit": {
+      "path": "release/formal-handoffs/GL-W04-A01/local-predicate-decoder.json",
+      "sha256": "sha256:dd328c8bf7055c6e98ab8f7813a9417879191deb01ae4b9be2a2a29ab8597b95",
+      "task": "GL-W04-A01-AUDIT"
+    }
   },
   "resolved_output_transport": {
     "audit": {
