@@ -107,6 +107,57 @@ theorem independent_observed_weights :
     rw [event_weight, indicator_of_mem within, powerDensity, smallest]
     norm_num
 
+private def riskRefusal (selectedOriginal reportOriginal : String) : Option Failure :=
+  match replay (raw selectedOriginal) (raw reportOriginal) limits with
+  | .error failure => some failure
+  | .ok _ => none
+
+private def changedPolicy (before after : String) : Option Failure :=
+  riskRefusal (requestText.replace before after) (riskText.replace before after)
+
+private def observedRefusal (selectedOriginal reportOriginal : String) : Option ObservedFailure :=
+  match replayObserved (raw selectedOriginal) (raw reportOriginal) limits with
+  | .error failure => some failure
+  | .ok _ => none
+
+#guard riskRefusal requestText (riskText.replace
+    "f8ab2f222630a241fad58850dd7012ce72c793ca909812c64b8c89cb7f198828"
+    "08ab2f222630a241fad58850dd7012ce72c793ca909812c64b8c89cb7f198828") == some .scopeMismatch
+#guard riskRefusal requestText (riskText.replace
+    "f13888d612fc68e4b11894293715bdce48c449ebf62967e80d16cd2b294ffc7c"
+    "013888d612fc68e4b11894293715bdce48c449ebf62967e80d16cd2b294ffc7c") == some .scopeMismatch
+#guard riskRefusal requestText (riskText.replace r#""density":"# r#""support_unverified":"#) ==
+  some .reportRejected
+#guard riskRefusal (requestText.replace r#""moment":"# r#""moment_unverified":"#) riskText ==
+  some .requestRejected
+#guard changedPolicy r#""maximum_risk":"1/20""# r#""maximum_risk":"1/32""# == some .invalidPolicy
+#guard changedPolicy r#""count":512"# r#""count":0"# == some .invalidPolicy
+#guard changedPolicy r#""radius":"1/8""# r#""radius":"0/1""# == some .invalidPolicy
+#guard changedPolicy r#""second_moment":"9/32""# r#""second_moment":"-9/32""# == some .invalidPolicy
+#guard riskRefusal requestText (riskText.replace r#""failure_upper":"9/256""# r#""failure_upper":"1/32""#) ==
+  some .boundMismatch
+#guard riskRefusal requestText closedText == some .reportRejected
+#guard observedRefusal observedRequest riskText == some .reportRejected
+
+private def firstReceipt : String :=
+  r#"{"bytes":62,"sha256":"sha256:704f231c8babdce49fd2022d99a7e4e739e3722a025676ecba270c7ebc8e80c6"}"#
+private def secondReceipt : String :=
+  r#"{"bytes":72,"sha256":"sha256:5da018f185f40fb8901f80c29365439da93367010ef545dd5a5136cf8941ab23"}"#
+private def secondDraw := r#",{"lower":"0/1","ordinal":1,"original":"# ++ secondReceipt ++ r#","upper":"0/1"}"#
+
+#guard observedRefusal observedRequest (closedText.replace secondDraw "") == some .drawMismatch
+#guard observedRefusal observedRequest (closedText.replace secondReceipt firstReceipt) == some .drawMismatch
+#guard observedRefusal observedRequest (closedText.replace r#""ordinal":1"# r#""ordinal":0"#) ==
+  some .drawMismatch
+#guard observedRefusal observedRequest (closedText.replace r#""upper":"3/2""# r#""upper":"1/1""#) ==
+  some .drawMismatch
+#guard observedRefusal observedRequest (emptyText.replace r#""interval":"empty""#
+    r#""interval":{"lower":"1/1","upper":"1/1"}"#) == some .intervalMismatch
+#guard observedRefusal observedRequest (closedText.replace r#""interval":{"lower":"1/4","upper":"1/1"}"#
+    r#""interval":{"lower":"1/8","upper":"1/1"}"#) == some .intervalMismatch
+#guard observedRefusal observedRequest (closedText.replace r#""interval":"# r#""target_covered":true,"interval":"#) ==
+  some .reportRejected
+
 #print axioms continuous_original_risk
 #print axioms realized_closed_report_excludes_the_true_target
 #print axioms independent_observed_weights

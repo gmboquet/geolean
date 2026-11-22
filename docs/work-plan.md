@@ -1992,9 +1992,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-RARE-CHANGE-11` uses RARE-CHANGE-10. Original replay
   verifies risk 9/256 for the continuous proposal. The separate numerical
   reports replay a closed and an empty realized interval with exact weights.
-- `GL-W44-A01-RARE-CHANGE-12` uses RARE-CHANGE-11. Refuse altered target,
-  proposal, moment or risk, incomplete observations and false interval or
-  probability authority. Keep all three original successes.
+- `GL-W44-A01-RARE-CHANGE-12` uses RARE-CHANGE-11. Eighteen original
+  controls reject altered evidence, impossible risk, incorrect observation
+  custody, false clipping and wrong authority.
+- `GL-W44-A01-RARE-AUDIT` uses RARE-CHANGE-12. Record the actual original
+  contexts, the exact power-law and selected probability proof and all
+  three successes and eighteen refusals.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
