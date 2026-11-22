@@ -1,4 +1,6 @@
 import GeoLean.Wire.Scientific.Claims.ClaimSyntax
+import GeoLean.Wire.Fields
+import GeoLean.Wire.GrammarCompleteness
 
 namespace GeoLean.Scientific.Claims
 open GeoLean.Wire GeoLean.Scientific.Objects
@@ -183,6 +185,23 @@ theorem decodeStatement_exact {fuel input s} :
       apply Graph.checkedDecode_complete _ rfl valid
       simp [statementValue, extractStatement, contextRead, propositionRead]
 
+/-- Byte admission spells the exact statement and checks both resource bounds. -/
+theorem decodeStatementBytes_exact {fuel bytes limits statement} :
+    Fields.decodeBytes (decodeStatement fuel) bytes limits = some statement ↔
+      Grammar.ByteDocument bytes (statementValue statement) ∧
+      Grammar.Admissible limits bytes (statementValue statement) ∧
+      StatementValid statement ∧ statement.proposition.height < fuel := by
+  constructor
+  · intro accepted
+    obtain ⟨input, document, admissible, decoded⟩ := Fields.decodeBytes_sound accepted
+    obtain ⟨source, valid, enough⟩ := decodeStatement_exact.mp decoded
+    subst input
+    exact ⟨document, admissible, valid, enough⟩
+  · rintro ⟨document, admissible, valid, enough⟩
+    have source := Grammar.decoder_complete _ _ _ document admissible
+    have decoded := decodeStatement_exact.mpr ⟨rfl, valid, enough⟩
+    simpa [Fields.decodeBytes, source] using decoded
+
 /-- A predicate with the original registered name and exact valid argument
     signature round-trips at any positive proposition fuel. -/
 theorem decodePredicate_iff {fuel name inputArgs symbol args} :
@@ -217,6 +236,7 @@ theorem decodePredicate_unknown {fuel name inputArgs} (unknown : ∀ symbol : Sy
 #print axioms extractProposition_height
 #print axioms decodeProposition_exact
 #print axioms decodeStatement_exact
+#print axioms decodeStatementBytes_exact
 #print axioms decodePredicate_iff
 #print axioms decodePredicate_unknown
 end GeoLean.Scientific.Claims

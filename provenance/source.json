@@ -3152,8 +3152,8 @@
     "lean/GeoLean/Wire/Scientific/Claims/ClaimCompleteness.lean": {
       "source": "research/semantic-bridge/scientific-claims/ClaimCompleteness.lean",
       "upstream_sha256": "29c793219dbee175fe23ec09154bf6880e749f6ed52fa35e2a03e1d5e70d25bf",
-      "standalone_sha256": "a57bec95ece27012df3215ed969436cb5561ac2bca77595a6a6591273c676be6",
-      "adaptation": "Use the same list encoding and validation in structural kernel reduction. Prove exact predicate signature admission and rejection of unknown names. Prove exact source proposition decoder fuel adequacy. Prove exact statement and context admission with syntax fuel."
+      "standalone_sha256": "bc6c132467275d1cdb7f659e034b8e952c4c780848079744199207a5c31b8fee",
+      "adaptation": "Use the same list encoding and validation in structural kernel reduction. Prove exact predicate signature admission and rejection of unknown names. Prove exact source proposition decoder fuel adequacy. Prove exact statement and context admission with syntax fuel. Bind exact original statement bytes to grammar and both resource bounds."
     },
     "lean/GeoLean/Wire/Scientific/Claims/ClaimContexts.lean": {
       "source": "research/semantic-bridge/scientific-claims/ClaimContexts.lean",
