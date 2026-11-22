@@ -236,6 +236,38 @@
     "statement": "The candidate-selected originals identify one law, procedure and selector, four direct event/warrant rows and an ordered distinct preregistered calibration family. Every rational charge, including the capped combined calibration cost and total risk, casts exactly to the existing five-channel theorem's budget.",
     "task": "GL-W44-A04-BOUND-CHANGE-01"
   },
+  "candidate_bound_original_replay": {
+    "audit": {
+      "GeoLean.Statistics.JointRiskProfileSource.OriginalCertificate.conditional_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointRiskProfileSource.OriginalCertificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "06e145fa3ad5a40a1a13eb70350bdf80921478cd",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44JointRiskProfileSource.olean PROJECT/lean/GeoLean/Statistics/JointRiskProfileSource.lean",
+    "compiled_object_sha256": "sha256:24e5e6babd53bb4bd936fb5890f7d7e02c8b7058b66e6b59126725a9e7ca1186",
+    "depends_on": [
+      "GL-W44-A04-BOUND-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Statistics/JointRiskProfileSource.lean",
+    "source_sha256": "sha256:85f313c6a4a58af3de96fc4ba7633f70d791bae2e03ce80e84f0ff1d84e54955",
+    "statement": "Bounded original-byte replay selects exactly one candidate, law, procedure, selector, four additional direct rows and the ordered registered calibration family. It checks the exact total risk and its complementary success bound, which are conditional on the exact semantic witnesses.",
+    "task": "GL-W44-A04-BOUND-CHANGE-03"
+  },
   "candidate_bound_scope": {
     "contract": "geolean-joint-risk-profile-request/1",
     "depends_on": [],
@@ -308,12 +340,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W44-A04-BOUND-CHANGE-02"
+      "GL-W44-A04-BOUND-CHANGE-03"
     ],
-    "exit_evidence": "Public replay preserves exact selected candidate, law, procedure and every role and closed output under original bytes.",
-    "procedure": "Add bounded original request and conditional report decoders for the exact typed five-channel and branch profiles. Recompute the exact reported total failure and complementary coverage and retain distinct typed refusals.",
-    "source": "lean/GeoLean/Statistics/JointRiskProfileSource.lean",
-    "task": "GL-W44-A04-BOUND-CHANGE-03"
+    "exit_evidence": "Original coverage reports prove the expected rational five-channel failure and success probabilities and preserve original candidate and scope.",
+    "procedure": "Bind the existing continuous two-branch risk reference to actual original request/report bytes, including all direct event/warrant rows, registered filtration, lawful stop and selector. Check the full report and a realized selector refusal on the original law.",
+    "source": "tests/lean/accept/JointRisk.lean",
+    "task": "GL-W44-A04-BOUND-CHANGE-04"
   },
   "continuous_control": {
     "fixed_branch_failure": "1/8",

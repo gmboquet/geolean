@@ -63,6 +63,7 @@ import GeoLean.Dynamics.E2EForwardPublication
 import GeoLean.Statistics.ProcedureCoverage
 import GeoLean.Statistics.CompleteExecutionSource
 import GeoLean.Statistics.JointRisk
+import GeoLean.Statistics.JointRiskProfileSource
 import GeoLean.Statistics.DependentRiskSource
 import GeoLean.Statistics.AdaptiveRiskUseSource
 import GeoLean.Statistics.ImportanceMomentSource
