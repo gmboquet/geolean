@@ -516,9 +516,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-68` depends on CHANGE-50 and CHANGE-67.
   The total checker retains the exact named law and both original typed
   carriers, including their frame and boundary alignments.
-- `GL-W38-A01-CHANGE-69` depends on CHANGE-68. In the finite
-  scientific-space fixture, check both original parameter and sample
-  carriers and refuse missing family and independently changed geometry.
+- `GL-W38-A01-CHANGE-69` depends on CHANGE-68. The fixture accepts
+  distinct exact parameter and sample carriers. It independently refuses
+  missing family, changed sample frame, and changed parameter boundary.
+- `GL-W38-A01-CHANGE-70` depends on CHANGE-68 and CHANGE-69. In
+  `General/ScientificTypes.lean`, check the original random-variable
+  declaration, output dimension, and typed output region. Retain its
+  exact prior law and declaration fields.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)

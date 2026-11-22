@@ -391,12 +391,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-68"
+      "GL-W38-A01-CHANGE-68",
+      "GL-W38-A01-CHANGE-69"
     ],
-    "exit_evidence": "Lean audits the original family plus both distinct and exact carrier admissions and each independent refusal.",
-    "procedure": "Extend the finite carrier fixture with independently sized original parameter and sample spaces. Check the exact accepted named law and refuse a missing family and changed sample or parameter geometry independently.",
-    "source": "tests/lean/accept/ScientificSpaceSource.lean",
-    "task": "GL-W38-A01-CHANGE-69"
+    "exit_evidence": "The named proof retains every original random-variable field and the exact declared output dimension, without claiming its law or measurability.",
+    "procedure": "Add total source-preserving admission for the original random variable and its already checked law and output space. Match the declared output dimension and the complete output frame/domain/boundary indices.",
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "task": "GL-W38-A01-CHANGE-70"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -1680,6 +1681,84 @@
     "source": "tests/lean/accept/RectangularDomainSource.lean",
     "source_sha256": "sha256:56ebffc9cda3bf327dc77a342f1ef9669497684908f14ac6de4466a3d38e1220",
     "task": "GL-W38-A01-CHANGE-67"
+  },
+  "probability_law_carrier_fixture": {
+    "audit": {
+      "GeoLean.ScientificSpaceSourceFixture.accepted_carrier_is_exact": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_boundary_domain_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_frame_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_law_parameter_boundary_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_law_sample_frame_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.exact_space_accepted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.missing_original_law_family_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.original_probability_carriers_admitted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.zero_extent_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "cab7b651d9bc5ba4b588957c36d405a7646bea54",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38LawCarriersFixture.olean tests/lean/accept/ScientificSpaceSource.lean",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-68"
+    ],
+    "diagnostic_sha256": "sha256:48e8d19090868120610a772deb57a426e19cc86ddf11c99473abc85400c8dd3e",
+    "object_sha256": "sha256:f769c230a028b5221cdc9dd58552c5e6a795dbd1ee6db541088b86186395bbe7",
+    "scope": "The named original law retains its distinct three-coordinate parameter and two-coordinate sample carriers. Missing family, changed sample frame and changed parameter boundary are refused independently.",
+    "source": "tests/lean/accept/ScientificSpaceSource.lean",
+    "source_sha256": "sha256:13e386b87187bb67b7cad47fd5f30b3400f6332e15173cd0caba363efdb4d77c",
+    "task": "GL-W38-A01-CHANGE-69"
   },
   "proposition": {
     "audit": {

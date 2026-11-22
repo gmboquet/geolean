@@ -36,6 +36,35 @@ theorem changed_boundary_domain_refused :
       {boundary with domain := {domain with identifier := "different"}}).isNone = true := by
   decide +kernel
 
+private def sampleSpace : ScientificSpace :=
+  {space with source := ⟨"sample-space", 0⟩, extent := 2, extent_positive := by decide}
+
+private def lawSource : SourceIndex := ⟨"selected-law", 0⟩
+
+theorem original_probability_carriers_admitted :
+    ProbabilityLaw.check lawSource "registered-finite" space sampleSpace =
+      some ⟨lawSource, "registered-finite", space, sampleSpace⟩ := by
+  decide +kernel
+
+theorem missing_original_law_family_refused :
+    (ProbabilityLaw.check lawSource "" space sampleSpace).isNone = true := by
+  decide +kernel
+
+theorem changed_law_sample_frame_refused :
+    (ProbabilityLaw.check lawSource "registered-finite" space
+      {sampleSpace with frame := {frame with parent := "foreign-frame"}}).isNone = true := by
+  decide +kernel
+
+theorem changed_law_parameter_boundary_refused :
+    (ProbabilityLaw.check lawSource "registered-finite"
+      {space with boundary := {boundary with domain := {domain with identifier := "other"}}}
+      sampleSpace).isNone = true := by
+  decide +kernel
+
+#print axioms original_probability_carriers_admitted
+#print axioms missing_original_law_family_refused
+#print axioms changed_law_sample_frame_refused
+#print axioms changed_law_parameter_boundary_refused
 #print axioms exact_space_accepted
 #print axioms accepted_carrier_is_exact
 #print axioms zero_extent_refused
