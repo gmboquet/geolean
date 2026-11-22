@@ -141,6 +141,39 @@ theorem SteadyConservation.spatial_residual_iff {dimension : Nat}
     filter_upwards [equal] with point same
     exact sub_eq_zero.mpr same
 
+/-- Compose actual weak divergence and residual on the exact checked physical region. -/
+theorem PhysicalModel.checked_mesh_residual {model domain process boundary physical}
+    (accepted : check model domain process boundary = some physical)
+    (rectangle : RectangularDomain domain.frame)
+    {n cellCount : Nat} (dimension : domain.frame.spatialDimension = n + 1)
+    {mesh : GeoLean.FEM.SimplexIntegration.SeparatedMesh (n + 1) cellCount}
+    {pairing : GeoLean.FEM.SimplexIntegration.FacetPairing mesh}
+    (meshBoundary : GeoLean.FEM.SimplexIntegration.MeshBoundary pairing)
+    (domainExact : mesh.domain = {point |
+      (fun axis => point (Fin.cast dimension axis)) ∈ rectangle.realMembership})
+    {flux : Fin cellCount → (Fin (n + 1) → ℝ) → Fin (n + 1) → ℝ}
+    (smooth : ∀ i, ContDiff ℝ 1 (flux i))
+    (traces : ∀ slot (internal : pairing.mate slot ≠ slot) point,
+      (mesh.cell slot.1).facetFlux (flux slot.1) slot.2 point +
+        (mesh.cell (pairing.mate slot).1).facetFlux (flux (pairing.mate slot).1) (pairing.mate slot).2
+          (GeoLean.FEM.SimplexIntegration.permuteSimplex
+            (pairing.matching slot internal).permutation point) = 0)
+    (source : (Fin (n + 1) → ℝ) → ℝ)
+    (finiteSource : MemLp source 2 (volume.restrict (interior mesh.domain))) :
+    let region := interior {point |
+      (fun axis => point (Fin.cast dimension axis)) ∈ rectangle.realMembership}
+    let measure := volume.restrict region
+    let divergence := mesh.fluxDivergence flux
+    physical.domain = domain ∧ physical.process.fluxSpace.regularity = .hDiv ∧
+      GeoLean.FEM.SimplexIntegration.InHdivOn region (mesh.flux flux) divergence ∧
+      MemLp (fun point => divergence point - source point) 2 measure ∧
+      ((fun point => divergence point - source point) =ᵐ[measure] (fun _ => 0) ↔
+        divergence =ᵐ[measure] source) := by
+  obtain ⟨exactDomain, exactRegularity, actual⟩ :=
+    checked_mesh_hdiv accepted rectangle dimension meshBoundary domainExact smooth traces
+  rw [domainExact] at finiteSource
+  exact ⟨exactDomain, exactRegularity, actual, SteadyConservation.spatial_residual_iff actual finiteSource⟩
+
 /-- The finite scientific space and its vector representation share the original indices. -/
 def ScientificSpace.vectorType (space : ScientificSpace) : VectorType where
   source := space.source
@@ -313,6 +346,7 @@ theorem ingress_limits_exact (first second : IngressRoute)
 #print axioms SteadyConservation.checked_residual_values
 #print axioms PhysicalModel.checked_mesh_hdiv
 #print axioms SteadyConservation.spatial_residual_iff
+#print axioms PhysicalModel.checked_mesh_residual
 #print axioms ScientificSpace.checked_vector_type
 #print axioms FunctionNorm.checked_euclidean_squared
 #print axioms FunctionNorm.checked_weighted_euclidean_squared

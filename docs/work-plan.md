@@ -669,10 +669,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A04-CHANGE-24` depends on CHANGE-23. The actual
   divergence-minus-source residual is L² and vanishes almost everywhere
   exactly when the supplied original fields agree.
-- `GL-W38-A04-CHANGE-25` depends on CHANGE-23 and CHANGE-24. In
-  `General/SourceCorrespondence.lean`, compose the actual selected
-  mesh and exact original model region with the real source residual.
-  Retain the model/domain bindings and the explicit source premise.
+- `GL-W38-A04-CHANGE-25` depends on CHANGE-23 and CHANGE-24.
+  The admitted original model and exact selected mesh prove spatial
+  weak-divergence membership and the actual L² residual equivalence.
+- `GL-W38-A04-CHANGE-26` depends on CHANGE-25. Add the actual
+  mesh and residual consumers to the process and model rows. Resolve
+  every exact name in the Lean declaration matrix and retain their
+  scientific and installed correspondence premises.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)
