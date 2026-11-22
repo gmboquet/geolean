@@ -1,11 +1,17 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W40-PIL01-REPLAY-POSITIVE",
-      "GL-W40-PIL01-REPLAY-NEGATIVE"
+      "GL-W40-PIL01-AUDIT",
+      "GL-W39-A01-HANDOFF"
     ],
-    "procedure": "Match the declared admitted proposition, source and fixture evidence. Record the installed and field limitations and the open upstream handoff.",
-    "task": "GL-W40-PIL01-AUDIT"
+    "missing": [
+      "GL-W39-A01-HANDOFF and exact independent installation and current authority originals.",
+      "Domain adoption, applicability and checked obligations for each independently selected operational regime.",
+      "A physical solver, numerical error, actual mesh and field qualification remain separate from the exact-rational transfer fixture."
+    ],
+    "procedure": "Select the current independent installed approval and approve operational regimes and closures with exact applicability and proof obligations. Replay the owned method for the selected inputs.",
+    "status": "open",
+    "task": "GL-W40-PIL01-HANDOFF"
   },
   "exact_current_pilot_method_admission": {
     "audit": {
@@ -30,6 +36,34 @@
     "task": "GL-W40-PIL01-CHANGE-01"
   },
   "format": "geolean-local-pilot-method-admission/1",
+  "local_audit": {
+    "checked": {
+      "GL-W40-PIL01-CHANGE-01": {
+        "diagnostic_sha256": "sha256:5c1205b3e3c57bca5e032d3c7559e38a5352054825b47fef820d27a2d0ac4e92",
+        "named_declarations_passed": 1,
+        "source_revision": "7f6f355"
+      },
+      "GL-W40-PIL01-FIXTURE-NEGATIVE": {
+        "diagnostic_sha256": "sha256:ce2d9d6e7c4d232534a65c10768d853f14e8168a2fd1fb9de6cf0b857759bc5b",
+        "named_declarations_passed": 8,
+        "source_revision": "f50832b"
+      },
+      "GL-W40-PIL01-FIXTURE-POSITIVE": {
+        "diagnostic_sha256": "sha256:73dde3fb45c5d31187f21a862d0ff5d7f2340f7c58e8652c58525311d56fb5fb",
+        "named_declarations_passed": 2,
+        "source_revision": "4cc56a7"
+      }
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "remaining": [
+      "GL-W39-A01-HANDOFF and exact independent installation and current authority originals.",
+      "Domain adoption, applicability and checked obligations for each independently selected operational regime.",
+      "A physical solver, numerical error, actual mesh and field qualification remain separate from the exact-rational transfer fixture."
+    ],
+    "scope": "Closed two-cell interior transfer with exact rational arithmetic under an explicit flux cap. Current authorization and original regime, domain, closure and assumption identities are required separately.",
+    "task": "GL-W40-PIL01-AUDIT"
+  },
   "negative_fixture": {
     "audit": {
       "GeoLean.PilotMethodAdmissionFixture.admitted_transfer_keeps_applicability_and_conservation": {
