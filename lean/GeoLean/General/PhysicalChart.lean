@@ -246,6 +246,25 @@ theorem Chart.hasFDerivAt_covector_pullback (chart : Chart) (point : Fin 2 → �
   have derivative := chart.hasFDerivAt_pullback point field _ physicalDerivative
   rwa [chart.covectorForm_comp, chart.real_covector_pullback] at derivative
 
+/-- The real diffusion matrix transforms with the original volume factor. -/
+noncomputable def Chart.realPhysicalDiffusion (chart : Chart)
+    (diffusion : Matrix (Fin 2) (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  |(chart.matrix.det : ℝ)|⁻¹ • (chart.realMatrix * diffusion * chart.realMatrix.transpose)
+
+theorem Chart.real_diffusion_density (chart : Chart)
+    (diffusion : Matrix (Fin 2) (Fin 2) ℝ) (left right : Fin 2 → ℝ) :
+    |(chart.matrix.det : ℝ)| *
+        dotProduct (chart.realPhysicalCovector left)
+          ((chart.realPhysicalDiffusion diffusion).mulVec (chart.realPhysicalCovector right)) =
+      dotProduct left (diffusion.mulVec right) := by
+  have determinant : (chart.matrix.det : ℝ) ≠ 0 := by
+    rw [← chart.realMatrix_det]
+    exact chart.realMatrix_det_ne_zero
+  rw [Chart.realPhysicalDiffusion, Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul,
+    ← mul_assoc, mul_inv_cancel₀ (abs_ne_zero.mpr determinant), one_mul,
+    mul_assoc, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, chart.real_covector_pullback,
+    Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, chart.real_covector_pullback]
+
 def Chart.inverseMap (chart : Chart) (physical : Vector2) : Vector2 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
 
@@ -624,6 +643,7 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Chart.hasFDerivAt_pullback
 #print axioms Chart.covectorForm_comp
 #print axioms Chart.hasFDerivAt_covector_pullback
+#print axioms Chart.real_diffusion_density
 #print axioms Chart.inverseMap_map
 #print axioms Chart.signed_volume_orientation
 #print axioms Chart.gradient_pullback

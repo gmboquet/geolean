@@ -99,13 +99,12 @@
   "continuation": {
     "depends_on": [
       "GL-W38-A05-CHANGE-06",
-      "GL-W38-A05-CHANGE-07",
-      "GL-W38-A05-CHANGE-09"
+      "GL-W38-A05-CHANGE-10"
     ],
-    "exit_evidence": "The audited pointwise identity holds for the original two-axis chart, arbitrary real diffusion matrix and arbitrary real covectors.",
-    "procedure": "Define the real diffusion pushforward with the absolute original determinant normalization. Prove the exact bilinear density identity using both inverse-transpose cancellations.",
+    "exit_evidence": "The pinned named theorem integrates the original normalization without a leftover Jacobian factor, and its stated premise requires physical density integrability.",
+    "procedure": "Compose the real diffusion density with an exact physical/reference field relation over the original real chart. Prove integrability of the reference density and equality of the actual Lebesgue integrals under explicit operator and covector matching premises.",
     "source": "lean/GeoLean/General/PhysicalChart.lean",
-    "task": "GL-W38-A05-CHANGE-10"
+    "task": "GL-W38-A05-CHANGE-11"
   },
   "finite_chart_matrix": {
     "audit": {
@@ -295,6 +294,31 @@
     "source_sha256": "sha256:eb05d7fe756c83015efbd54a31bc0a1589d6643838545fb8b6f4a2d8459b3a59",
     "statement": "The transpose of the exact real chart matrix cancels its inverse transpose on every real reference covector. Invertibility follows from the determinant of the original rational chart.",
     "task": "GL-W38-A05-CHANGE-07"
+  },
+  "real_diffusion_density": {
+    "audit": {
+      "GeoLean.General.PhysicalChart.Chart.real_diffusion_density": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d560759351ec0c89785d18455f95bd28bdb6497b",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ChartDiffusionPinned.olean PROJECT/lean/GeoLean/General/PhysicalChart.lean",
+    "compiled_object_sha256": "sha256:98100e170d98be1b34705b77f48b0016a88b05068ed25c98a8f0cb34255dd73a",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-06",
+      "GL-W38-A05-CHANGE-07",
+      "GL-W38-A05-CHANGE-09"
+    ],
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_sha256": "sha256:36e91ebf8df626926162973cb0a435b2a9485897664920cedde42ebf1e4c7687",
+    "statement": "The absolute determinant and the two original inverse-transpose covector actions cancel exactly in the normalized real diffusion bilinear density.",
+    "task": "GL-W38-A05-CHANGE-10"
   },
   "scope": {
     "check": "W38-A05",
