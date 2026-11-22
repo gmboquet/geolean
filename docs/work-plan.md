@@ -497,10 +497,12 @@ formal consumers and preserve original theorem statements and provenance.
   original Fourier model and typed wall preserve the selected process
   and common domain. Missing process, changed model-space domain, and
   changed boundary each fail.
-- `GL-W38-A01-CHANGE-62` depends on CHANGE-41 and CHANGE-50. In
-  `General/ScientificTypes.lean`, interpret the original rectangular
-  domain as a subset of its actual real finite-coordinate carrier.
-  Preserve original bounds and prove exact membership for rational points.
+- `GL-W38-A01-CHANGE-62` depends on CHANGE-41 and CHANGE-50. The
+  checked rectangle denotes its actual real coordinate set and reflects
+  exact rational membership. All original real bounds remain exact.
+- `GL-W38-A01-CHANGE-63` depends on CHANGE-62. In
+  `General/ScientificTypes.lean`, express the actual rectangle through
+  coordinate interval preimages and prove it closed and measurable.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)

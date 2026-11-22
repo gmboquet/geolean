@@ -1025,6 +1025,23 @@ theorem RectangularDomain.mem_fromBounds {frame : CoordinateFrame}
   obtain ⟨originalLower, originalUpper⟩ := fromBounds_exact.mp accepted
   rw [result.mem_membership, originalLower, originalUpper]
 
+def RectangularDomain.realMembership {frame : CoordinateFrame} (domain : RectangularDomain frame) :
+    Set (Fin frame.spatialDimension → ℝ) :=
+  {point | ∀ axis, (domain.lower axis : ℝ) ≤ point axis ∧ point axis ≤ (domain.upper axis : ℝ)}
+
+theorem RectangularDomain.mem_realMembership_rat {frame : CoordinateFrame}
+    (domain : RectangularDomain frame) (point : Fin frame.spatialDimension → ℚ) :
+    (fun axis => (point axis : ℝ)) ∈ domain.realMembership ↔ point ∈ domain.membership := by
+  simp [RectangularDomain.realMembership, RectangularDomain.membership]
+
+theorem RectangularDomain.mem_real_fromBounds {frame : CoordinateFrame}
+    {lower upper : Fin frame.spatialDimension → ℚ} {result : RectangularDomain frame}
+    (accepted : fromBounds? frame lower upper = some result) (point : Fin frame.spatialDimension → ℝ) :
+    point ∈ result.realMembership ↔
+      ∀ axis, (lower axis : ℝ) ≤ point axis ∧ point axis ≤ (upper axis : ℝ) := by
+  obtain ⟨originalLower, originalUpper⟩ := fromBounds_exact.mp accepted
+  simp only [RectangularDomain.realMembership, Set.mem_setOf_eq, originalLower, originalUpper]
+
 /-- Chart coordinates act componentwise; this is separate from the fixed-unit
 reading conversions in `Scientific.Measures` and `Scientific.UnitScales`. -/
 def PhysicalChart.coordinateVector {domain : Domain} (chart : PhysicalChart domain)
@@ -1314,6 +1331,8 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms RectangularDomain.fromBounds_accepts
 #print axioms RectangularDomain.mem_membership
 #print axioms RectangularDomain.mem_fromBounds
+#print axioms RectangularDomain.mem_realMembership_rat
+#print axioms RectangularDomain.mem_real_fromBounds
 #print axioms PhysicalChart.coordinateVector_zero
 #print axioms ResolvedAffineUnit.point_valid
 #print axioms ResolvedAffineUnit.difference_valid
