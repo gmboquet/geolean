@@ -65,12 +65,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-A01-FIXTURE-POSITIVE"
+      "GL-W43-A01-FIXTURE-POSITIVE",
+      "GL-W43-A01-FIXTURE-NEGATIVE"
     ],
-    "exit_evidence": "Verified rejection of solver and request mutations without relying on a decode error for the arithmetic, endpoint or radius controls.",
-    "procedure": "Use the original JSON fixture to stage distinct changed-request and changed-stage packets. Retain the solver digests and apparent envelope wherever possible. Check exact typed refusals for model, clock, midpoint, foreign target and maximum radius.",
-    "source": "tests/lean/accept/VectorQuadraticTrajectoryReplay.lean",
-    "task": "GL-W43-A01-FIXTURE-NEGATIVE"
+    "exit_evidence": "Commit-pinned original replay evidence and named installed and upstream requirements.",
+    "procedure": "Audit exact implementation and fixture commits and the retained original byte hashes. Record checked axioms, compiled sources, exact conditional solution premise and the distinct candidate handoff dependencies.",
+    "source": "lean/GeoLean/Dynamics/VectorQuadraticTrajectory.lean",
+    "task": "GL-W43-A01-AUDIT"
   },
   "continuous_half_stage": {
     "audit": {
@@ -177,6 +178,102 @@
     "source_sha256": "sha256:dcb37db5a4974c4c7c8b814bfda6a378eafe82c5eeb45acd12d4e45bece8fb7e",
     "statement": "The separate exact request and original solver bytes are admitted through owned JSON decoding. The request selects the actual complete model, interval and demand. Accepted packets have correct midpoint formulas and stage provenance and give a proof over the exact requested final field and maximum error, conditional on the true solution premises.",
     "task": "GL-W43-A01-CHANGE-05"
+  },
+  "negative_original_trajectory_controls": {
+    "audit": {
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.changed_quadratic_model_refused_by_both_original_readers": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.changed_second_clock_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.convergence_header_alone_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.independently_selected_foreign_endpoint_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.independently_selected_tighter_radius_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.original_model_request_and_solver_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.original_outputs_bound_actual_in_box_solution": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.readable_false_second_midpoint_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.selected_radius_is_between_quarter_and_third": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "833c2d32a0513a759138dd1f100aebbf9563e80f",
+    "command": "lake env lean -j 1 --tstack=65536 --root=EVIDENCE -o W43QuadraticNegative.olean EVIDENCE/tests/lean/accept/VectorQuadraticTrajectoryReplay.lean",
+    "depends_on": [
+      "GL-W43-A01-FIXTURE-POSITIVE"
+    ],
+    "diagnostic_sha256": "sha256:d8de2bb7ff5ae791fa4a153e350cf4eed76f315276e9f9bf8b9356e30cc5cb9a",
+    "object_sha256": "sha256:b88eed6be88a2c7b3e4690e57c23f2b47a7b0c143e192dd366ab83f4e83ebb5e",
+    "scope": "Seven requests or packets refuse at the expected check: changed coefficient in both independent readers, foreign second clock, convergence-only flag, well-formed wrong midpoint, well-formed independent foreign endpoint, and unchanged actual stage evidence with an insufficient quarter-unit radius limit.",
+    "source": "tests/lean/accept/VectorQuadraticTrajectoryReplay.lean",
+    "source_sha256": "sha256:cad1ddeac8bcfc77833022fb58b8681c24a024a61e2ca81f880779170c282cd8",
+    "task": "GL-W43-A01-FIXTURE-NEGATIVE"
   },
   "positive_original_trajectory": {
     "audit": {
