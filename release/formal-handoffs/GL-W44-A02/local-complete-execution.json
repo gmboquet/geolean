@@ -51,12 +51,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W44-A02-CHANGE-05"
+      "GL-W44-A02-CHANGE-06"
     ],
-    "exit_evidence": "Each selected adverse condition returns the corresponding typed rejection.",
-    "procedure": "Use exact original controls for changed parameter, law, target, attempt and envelope, missing typed failure, inconsistent budget, reversed endpoints and attempted membership promotion. Check expected typed failures and keep the positives unchanged.",
-    "source": "tests/lean/accept/CompleteExecution.lean",
-    "task": "GL-W44-A02-CHANGE-06"
+    "exit_evidence": "The local candidate preserves exact mathematical scope, the original adversarial example, and the unresolved candidate, installation and study correspondences.",
+    "procedure": "Check the exact committed original-byte packets, reconstruct their referenced model, parameter, input and attempt identities, and independently recompute the reports and risk. Audit the exact scoped proof and controls.",
+    "source": "release/formal-handoffs/GL-W44-A02/local-complete-execution.json",
+    "task": "GL-W44-A02-LOCAL-AUDIT"
   },
   "continuous_parameter_reference": {
     "audit": {
@@ -127,6 +127,75 @@
     "task": "GL-W44-A02-CHANGE-04"
   },
   "format": "geolean-local-complete-execution-work/1",
+  "original_complete_execution_controls": {
+    "audit": {
+      "GeoLean.CompleteExecutionFixture.interrupted_input_is_in_declared_envelope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CompleteExecutionFixture.original_all_parameters_and_executions": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CompleteExecutionFixture.original_fallback_contains_zero": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CompleteExecutionFixture.original_interruption_is_retained": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CompleteExecutionFixture.original_report_excludes_target": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CompleteExecutionFixture.original_report_has_no_fixed_target_witness": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "b786e5ab4158df56aec75a13545fe26948ce578d",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44CompleteExecutionControls.olean tests/lean/accept/CompleteExecution.lean",
+    "depends_on": [
+      "GL-W44-A02-CHANGE-05"
+    ],
+    "diagnostic_sha256": "sha256:38fd3815b4016247982632fd9b35a86d67e868c02232c3f8a4a665b86303f17c",
+    "object_sha256": "sha256:5fbfa0780b210924760faaffa61ca76cbc2bd741418ebf51e6e5e6f03e3f4b77",
+    "scope": "Twenty-two typed controls refuse substituted law, envelope, parameter, input, attempt and output type, absent or inadmissible risk and failure fields, reversed intervals and fixed membership promotion. All four original positive reports still replay.",
+    "source": "tests/lean/accept/CompleteExecution.lean",
+    "source_sha256": "sha256:77508d2f29b7e0ea2d5f02d48697eea67002f9c2f5d59c1424055955330ea3ba",
+    "task": "GL-W44-A02-CHANGE-06"
+  },
   "original_risk_and_observed_reports": {
     "audit": {
       "GeoLean.Statistics.CompleteExecutionSource.OriginalObservedCertificate.original_documents": {

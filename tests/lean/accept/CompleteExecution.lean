@@ -125,6 +125,60 @@ theorem interrupted_input_is_in_declared_envelope :
       else Outcome.reported (ContinuousCompleteExecution.ideal (1 / 8))) = .failed .interrupted
   norm_num
 
+private def riskRefusal (request report : String) : Option Failure :=
+  match replayRisk (raw request) (raw report) limits with
+  | .ok _ => none
+  | .error error => some error
+
+private def observedRefusal (request report : String) : Option Failure :=
+  match replayObserved (raw request) (raw report) limits with
+  | .ok _ => none
+  | .error error => some error
+
+private def originalJson (source : SourceIndex) : String :=
+  "{\"bytes\":" ++ toString source.bytes ++ ",\"sha256\":\"" ++ source.digest ++ "\"}"
+
+private def changeRiskSelection (original replacement : String) : Option Failure :=
+  riskRefusal (riskRequest.replace original replacement) (riskReport.replace original replacement)
+
+#guard riskRefusal riskRequest (riskReport.replace (originalJson lawFamily) (originalJson fixedTarget)) ==
+  some .scopeMismatch
+#guard riskRefusal riskRequest (riskReport.replace (originalJson envelope) (originalJson procedure)) ==
+  some .scopeMismatch
+#guard riskRefusal riskRequest (riskReport.replace r#""failure_upper":"1/2""# r#""failure_upper":"1/4""#) ==
+  some .riskMismatch
+#guard changeRiskSelection r#""execution_risk":"1/4""# r#""execution_risk":"-1/4""# == some .invalidDeclaration
+#guard changeRiskSelection r#""sampling_risk":"1/4""# r#""sampling_risk":"4/5""# == some .invalidDeclaration
+#guard riskRefusal riskRequest (riskReport.replace r#""execution_risk":"1/4","# "") == some .reportRejected
+#guard riskRefusal riskRequest (riskReport.replace r#""failure_upper":"# r#""realized_target_member":true,"failure_upper":"#) ==
+  some .reportRejected
+#guard riskRefusal riskRequest reportedReport == some .reportRejected
+#guard riskRefusal reportedRequest riskReport == some .requestRejected
+
+#guard observedRefusal reportedRequest
+  (reportedReport.replace (originalJson midpointParameter) (originalJson zeroParameter)) == some .scopeMismatch
+#guard observedRefusal reportedRequest (reportedReport.replace (originalJson lateInput) (originalJson earlyInput)) ==
+  some .scopeMismatch
+#guard observedRefusal fallbackRequest interruptedReport == some .scopeMismatch
+#guard observedRefusal reportedRequest (reportedReport.replace r#""dimension":[0,0,0,0,0,0,0]"#
+  r#""dimension":[0,1,0,0,0,0,0]"#) == some .scopeMismatch
+#guard observedRefusal reportedRequest (reportedReport.replace r#""lower":"5/8""# r#""lower":"3/2""#) ==
+  some .reversedInterval
+#guard observedRefusal fallbackRequest (fallbackReport.replace r#""upper":"9/8""# r#""upper":"-9/8""#) ==
+  some .reversedInterval
+#guard observedRefusal interruptedRequest (interruptedReport.replace r#","reason":"interrupted""# "") ==
+  some .reportRejected
+#guard observedRefusal interruptedRequest (interruptedReport.replace r#""reason":"interrupted""# r#""reason":"unknown""#) ==
+  some .reportRejected
+#guard observedRefusal interruptedRequest (interruptedReport.replace r#""reason":"interrupted""#
+  r#""reason":"interrupted","interval":{"lower":"0/1","upper":"1/1"}"#) == some .reportRejected
+#guard observedRefusal reportedRequest (reportedReport.replace r#""outcome":"# r#""realized_target_member":true,"outcome":"#) ==
+  some .reportRejected
+#guard observedRefusal fallbackRequest (fallbackReport.replace r#""outcome":"# r#""failure_upper":"1/2","outcome":"#) ==
+  some .reportRejected
+#guard observedRefusal reportedRequest riskReport == some .reportRejected
+#guard observedRefusal riskRequest reportedReport == some .requestRejected
+
 #print axioms original_all_parameters_and_executions
 #print axioms original_report_excludes_target
 #print axioms original_report_has_no_fixed_target_witness
