@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-TRACE-CHANGE-02"
+      "GL-W44-LANG01-TRACE-CHANGE-03"
     ],
-    "exit_evidence": "The kernel proves exact weighted real enclosure and conditional success without treating declared seeds or an observed interval as empirical evidence.",
-    "procedure": "Prove positive weighted enclosures over the whole retained trace and apply the same-law conditional risk proof. Require actual law independence for IID scope and lawful registered stop on the interpreted trace.",
-    "source": "lean/GeoLean/Statistics/StatisticalProgramMeaning.lean",
-    "task": "GL-W44-LANG01-TRACE-CHANGE-03"
+    "exit_evidence": "Source replay produces independently indexed exact originals and only the committed conditional scope, with typed refusals for changed source or arithmetic.",
+    "procedure": "Decode the original selected typed request, original complete trace and separate reported interval/risk bytes. Check the exact original trace binding, all source roles, weighted interval and every retained slot.",
+    "source": "lean/GeoLean/Statistics/StatisticalProgramReplay.lean",
+    "task": "GL-W44-LANG01-TRACE-CHANGE-04"
   },
   "format": "geolean-local-statistical-program-work/1",
   "frozen_stochastic_roles_and_streams": {
@@ -220,5 +220,46 @@
       "id": "TRACE-LOCAL-AUDIT",
       "minutes": 19
     }
-  ]
+  ],
+  "weighted_total_trace_and_scientific_law": {
+    "audit": {
+      "GeoLean.Statistics.StatisticalProgram.Interpretation.conditional_failure_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.StatisticalProgram.Interpretation.shared_draw_value": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.StatisticalProgram.Trace.weighted_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "43e4c875d82e3e96c3fe127369c348ad6ed22345",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44StatisticalProgramMeaning.olean PROJECT/lean/GeoLean/Statistics/StatisticalProgramMeaning.lean",
+    "compiled_object_sha256": "sha256:e671806b791a23f9d828d9f2656958c1905973f71927a0a7d4d738d529b5a23a",
+    "depends_on": [
+      "GL-W44-LANG01-TRACE-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Statistics/StatisticalProgramMeaning.lean",
+    "source_sha256": "sha256:d057fa59756c438bb02f28fab9c0bf6f6d6b260efb1e85676e1ea47739abd8d7",
+    "statement": "Nonnegative frozen weights transport per-slot numerical and fallback bounds to one full-trace typed weighted region. Realizations consume exactly source-keyed draw coordinates, actual mathematical independence when the original demands it, a separate lawful registered stop and a same-law event budget. Conditional coverage still requires the exact semantic estimand and per-slot enclosures.",
+    "task": "GL-W44-LANG01-TRACE-CHANGE-03"
+  }
 }
