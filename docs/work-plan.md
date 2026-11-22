@@ -1620,8 +1620,12 @@ formal consumers and preserve original theorem statements and provenance.
   schedule and forcing, observations and bounds. Reuse its actual
   continuous enclosure theorem under the selected assumptions.
 - `GL-W43-A03-CHANGE-04` uses CHANGE-03 and W43-A01-CHANGE-05.
-  Run the three methods through one typed dispatcher. Preserve
-  original provenance and branch-specific proofs and workload limits.
+  Dispatch all three original-byte methods through the same public
+  entry. The type of the result preserves exact branch semantics,
+  constants and the checked budget for its original input.
+- `GL-W43-A03-FIXTURE-POSITIVE` uses SCOPE and CHANGE-04. Replay
+  independent originals for the bounded RK2, affine ODE and finite
+  exchange cases. Verify exact outputs and counted workloads.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

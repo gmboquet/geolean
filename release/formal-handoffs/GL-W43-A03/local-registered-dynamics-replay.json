@@ -1,14 +1,48 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-A03-CHANGE-03"
+      "GL-W43-A03-SCOPE",
+      "GL-W43-A03-CHANGE-04"
     ],
-    "exit_evidence": "A public Lean verification entry whose success retains each profile proof and satisfies the common workload budget.",
-    "procedure": "Expose one typed dispatch across the three verifier-owned profiles with shared resource accounting. Preserve branch-specific proofs and endpoint, solver and condition semantics, and use original bytes for each profile.",
-    "source": "lean/GeoLean/Dynamics/RegisteredReplay.lean",
-    "task": "GL-W43-A03-CHANGE-04"
+    "exit_evidence": "Three accepted executable original-byte replays with independently expected results and workload measurements.",
+    "procedure": "Retain small original affine ODE and two-way exchange documents beside the existing actual RK2 originals. Compile the common entry against all three and assert exact terminal values, resource counts and underlying proof scopes.",
+    "source": "tests/lean/accept/RegisteredDynamicsReplay.lean",
+    "task": "GL-W43-A03-FIXTURE-POSITIVE"
   },
   "format": "geolean-local-registered-dynamics-replay/1",
+  "host_selected_three_profile_dispatch": {
+    "audit": {
+      "GeoLean.Dynamics.RegisteredReplay.Certificate.work_fits": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegisteredReplay.ExchangeCertificate.originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "06cf339063ac48447a871bdd9a1c1405ba3e76de",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43RegisteredDispatch.olean PROJECT/lean/GeoLean/Dynamics/RegisteredReplay.lean",
+    "compiled_object_sha256": "sha256:8e07d2953f6306afa7c7e44164d7dc4402ae306bce32abc025607d74b041ef84",
+    "depends_on": [
+      "GL-W43-A03-CHANGE-03",
+      "GL-W43-A01-CHANGE-05"
+    ],
+    "source": "lean/GeoLean/Dynamics/RegisteredReplay.lean",
+    "source_sha256": "sha256:d74ecd316ce15c8f494eabb0a92d7aaecdf9110fa21bfad63d29882ac66b12ab",
+    "statement": "A closed host-selected request type dispatches three exact original-byte inputs. The result type is indexed by selected method and input, preserves the actual native proof and computed constants, and proves its original-byte and work count budgets. Branch payload declarations cannot select another method.",
+    "task": "GL-W43-A03-CHANGE-04"
+  },
   "original_coupled_exchange_wire": {
     "audit": {
       "GeoLean.Dynamics.RegisteredReplay.decoded_exchange_original": {
