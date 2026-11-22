@@ -210,8 +210,20 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W04-A01-FIXTURE-NEGATIVE` checks unknown and version-mismatched
   symbols, a missing binder, unequal dimensions, insufficient fuel, and a
   denied latent effect retained in either unused conditional branch.
-  Predicate coverage and candidate correspondence remain open.
   [Term refusal fixture](../tests/lean/accept/TermWireRefusals.lean)
+- `GL-W04-A01-CHANGE-03` builds on the term registry proofs. It proves
+  `decodePredicate_iff` and `decodePredicate_unknown` for all 15 predicate
+  names. A named predicate round-trips at positive fuel exactly when its
+  original arguments match a valid signature. Unregistered names fail
+  closed for every fuel budget.
+  [Predicate decoder evidence](../release/formal-handoffs/GL-W04-A01/local-predicate-decoder.json)
+- `GL-W04-A01-CHANGE-04` consumes the predicate signature proof. In
+  `lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.lean`, prove that
+  `readTerm` preserves the original argument and accepts exactly when
+  `decodeTerm` returns the required type and `Guards.discharge` succeeds.
+  Build `+GeoLean.Wire.Scientific.Claims.ClaimTerms` and audit the named
+  source and acceptance theorems. The full predicate elaborator and
+  candidate correspondence remain open.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect

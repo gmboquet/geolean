@@ -90,8 +90,37 @@ theorem decodeProposition_complete (p : RawProposition) (valid : rawValid p = tr
     (enough : p.height < fuel) : decodeProposition fuel (propositionValue p) = some p :=
   Graph.checkedDecode_complete (extractProposition_complete p valid fuel enough) rfl valid
 
+/-- A predicate with the original registered name and exact valid argument
+    signature round-trips at any positive proposition fuel. -/
+theorem decodePredicate_iff {fuel name inputArgs symbol args} :
+    decodeProposition (fuel + 1)
+      (.object [("args", .array inputArgs), ("symbol", .string name), ("tag", .string "predicate")]) =
+        some (.atom symbol args) ↔
+      inputArgs = args.map argumentValue ∧ name = symbol.name ∧ SignatureValid symbol args := by
+  constructor
+  · intro decoded
+    obtain ⟨source, valid⟩ := decodeProposition_source decoded
+    simp [propositionValue] at source
+    exact ⟨source.1, source.2, of_decide_eq_true (by simpa only [rawValid] using valid)⟩
+  · rintro ⟨rfl, rfl, valid⟩
+    exact decodeProposition_complete (.atom symbol args) (decide_eq_true valid) (fuel + 1)
+      (by simp [RawProposition.height])
+
+theorem decodePredicate_unknown {fuel name inputArgs} (unknown : ∀ symbol : Symbol, symbol.name ≠ name) :
+    decodeProposition fuel (.object [("args", .array inputArgs), ("symbol", .string name), ("tag", .string "predicate")]) =
+      none := by
+  cases decoded : decodeProposition fuel
+      (.object [("args", .array inputArgs), ("symbol", .string name), ("tag", .string "predicate")]) with
+  | none => rfl
+  | some raw =>
+    have source := (decodeProposition_source decoded).1
+    cases raw <;> simp [propositionValue] at source
+    case atom symbol args => exact (unknown symbol source.2.symm).elim
+
 #print axioms decodeSymbol_complete
 #print axioms decodeArgument_complete
 #print axioms extractProposition_complete
 #print axioms decodeProposition_complete
+#print axioms decodePredicate_iff
+#print axioms decodePredicate_unknown
 end GeoLean.Scientific.Claims
