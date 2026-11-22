@@ -91,12 +91,13 @@
   "continuation": {
     "depends_on": [
       "GL-W38-E2E01-CHANGE-15",
-      "GL-W38-E2E01-CHANGE-17"
+      "GL-W38-E2E01-CHANGE-17",
+      "GL-W38-E2E01-CHANGE-18"
     ],
-    "exit_evidence": "Check original alignment bytes and original registered groups and readouts. One independent nonpositive scale must fail.",
-    "procedure": "Extend the existing original shared-age registration fixture with a changed-scale refusal and an exact registered reading/model-calendar round trip.",
-    "source": "tests/lean/support/RegisteredAgeDeclaration.lean.in",
-    "task": "GL-W38-E2E01-CHANGE-18"
+    "exit_evidence": "The explicit original group scale and reference point give an actual real map. Model and physical-time correspondence remains scoped to this registered calibration.",
+    "procedure": "Lift the existing registered calendar/model-time conversion to the real readings and prove both inverses and consistency with the exact rational acquisition times.",
+    "source": "lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean",
+    "task": "GL-W38-E2E01-CHANGE-19"
   },
   "exact_original_group_shared_draw_fixture": {
     "audit": {
@@ -242,6 +243,199 @@
     "source_sha256": "sha256:24fadfe2f5310d7cecf4a53f016e4de9f93138c7cb317052cb2c1e0332196e49",
     "statement": "The normal shared-age group reader uses the exact rational model_time_per_bp_year field accepted by the bounded rational decoder, with a retained strict positivity witness.",
     "task": "GL-W38-E2E01-CHANGE-16"
+  },
+  "exact_registered_calendar_clock_fixture": {
+    "base_revision": "feb235308fb084f65b4a04e44ca31b6996981c74",
+    "command": "python -B tools/replay_e2e_shared_age_registration.py --lake LAKE --destination OUTPUT --seconds 360",
+    "dependency_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-15",
+      "GL-W38-E2E01-CHANGE-17"
+    ],
+    "report": {
+      "candidate_protocol_attachment_established": false,
+      "format": "geolean-local-shared-age-registration/1",
+      "independent_host_approval": false,
+      "inputs": {
+        "AFFINE_SHA": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3",
+        "ALIGNMENT_SHA": "sha256:bcd39ec20e88e865a78dfe7d303c724a90f894405412ee54d8c13ff35aabcf99",
+        "CHRONOLOGY_SHA": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8",
+        "FORCING_SHA": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1",
+        "READOUT_SHA": "sha256:b60a5691490f0724151e1cf3689c1788535fa12a0c2b3ba09dfc06095cba5f5d",
+        "protocol": "sha256:fa3eeb56756f179f8b530f67c7ee6ca8c7850244a6bf936bcdbd3041deaf8d04"
+      },
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "proofs": {
+        "ControlledAffineModes": {
+          "audit": {
+            "ControlledObservationInput.confirmationCannotEnterFit": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "ControlledObservationInput.contextValid": {
+              "axioms": [
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "ControlledObservationInput.fittedCertified": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "ControlledObservationInput.originalComponentRoster": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "ControlledObservationInput.originalModeRoster": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "ControlledObservationInput.protocolValid": {
+              "axioms": [
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "ControlledObservationInput.retainedNominalEnclosed": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "ControlledObservationInput.retainedNormalizes": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            }
+          },
+          "object_sha256": "sha256:2aacad9d760f0ef6eb4c8126ff357d14189d520340e6903a8150e46633f60be3",
+          "source_sha256": "sha256:3994a3c2fd7dd105c8d6b912678eafd1d2848a23d07db00dbd69e5c779c93aee"
+        },
+        "RegisteredAgeDeclaration": {
+          "audit": {
+            "RegisteredAgeDeclaration.absentAttachmentRefused": {
+              "axioms": [
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "RegisteredAgeDeclaration.alignmentValid": {
+              "axioms": [
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "RegisteredAgeDeclaration.firstOriginalClockRoundTrip": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "RegisteredAgeDeclaration.fullContinuum": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "RegisteredAgeDeclaration.preservedSharedAgeAxes": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "RegisteredAgeDeclaration.registeredPartition": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "RegisteredAgeDeclaration.registeredPrior": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "RegisteredAgeDeclaration.substitutedReadoutsRefused": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "RegisteredAgeDeclaration.zeroOriginalClockScaleRefused": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            }
+          },
+          "object_sha256": "sha256:e2e2144329d4c501b87f9fcb602703e4b15c92b0a287bf19f6acde11e64ccdd4",
+          "source_sha256": "sha256:4d0dd7f21e02eb939cb6f8cc0f859a0f400469da743543ae7a6d9896db6e52e8"
+        }
+      },
+      "scope": "Archived alignment, original observation axes, prior and registered continuum partition"
+    },
+    "report_sha256": "sha256:34745f4a36e1355be384c7bcf860685c7657cf1661b009fef1aa0e40783996eb",
+    "runner_sha256": "sha256:9c43b28f906e3cc05691589f23bfbc6748b6b50e36881abf6fc439948c8cd9bd",
+    "scope": "The first exact archived age group retains a positive scale of 1/1600. With the supplied model origin, the registered 1000 BP date moves by exactly 1/16 model-time unit and round trips to 950 CE. The same original with just zero scale rejects.",
+    "source_sha256": "sha256:a2ca58260d18927a3dcea49653916e45c84b841f3cd208c595f3f3142f0fa2e2",
+    "task": "GL-W38-E2E01-CHANGE-18",
+    "template_sha256": "sha256:adeb030924351efddb8ff2445fc389a1f964a6e6101279b4f25a29b27a9278cc"
   },
   "exact_shared_group_joint_age_measure": {
     "audit": {

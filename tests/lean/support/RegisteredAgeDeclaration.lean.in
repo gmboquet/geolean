@@ -13,10 +13,10 @@ open ControlledObservationInput (protocolValue decodedDates affineCSV)
 private def pins : OriginalIdentities :=
   ⟨"@AFFINE_SHA@", "@CHRONOLOGY_SHA@", "@READOUT_SHA@", "@FORCING_SHA@"⟩
 
-private def axes (ids : OriginalIdentities) : Option (List ProductAgeAxis) := do
+private def axes (ids : OriginalIdentities) (alignment := alignmentValue) : Option (List ProductAgeAxis) := do
   let dates ← decodedDates
   let readings ← GeoLean.Statistics.E2EAffineLikelihood.readAffineRoster protocolValue affineCSV
-  registeredProductAgeGroups 4096 ids dates readings alignmentValue
+  registeredProductAgeGroups 4096 ids dates readings alignment
 
 private structure AxisSummary where
   date : String
@@ -42,6 +42,39 @@ theorem preservedSharedAgeAxes :
       ⟨"chronology-confirmation", "affine-confirmation", "confirmation", 800, 900, 800, 1/1600⟩] :=
   by decide +kernel
 
+theorem firstOriginalClockRoundTrip :
+    ∃ axis, (axes pins).bind List.head? = some axis ∧
+      ∀ reading : Reading, axis.group.timeAt reading 1000 - reading.nominalTime = 1/16 ∧
+        axis.group.calendarAtModelTime reading (axis.group.timeAt reading 1000) = 950 := by
+  have original := preservedSharedAgeAxes
+  cases selected : axes pins with
+  | none => simp [selected] at original
+  | some groups =>
+    cases groups with
+    | nil => simp [selected] at original
+    | cons axis rest =>
+      have head : summarize axis = ⟨"chronology-fit", "affine-fit", "fit", 1000, 1100, 1100, 1/1600⟩ := by
+        have first := congrArg (fun data : Option (List AxisSummary) => data.bind List.head?) original
+        simpa [selected] using first
+      have scale : axis.group.modelTimePerYear = 1/1600 := congrArg AxisSummary.scale head
+      have reference : axis.group.referenceAge = 1100 := congrArg AxisSummary.reference head
+      have positive : 0 < axis.group.modelTimePerYear := by rw [scale]; norm_num
+      refine ⟨axis, rfl, fun reading => ⟨?_, ?_⟩⟩
+      · rw [Group.timeAt, scale, reference]
+        norm_num
+      · rw [Group.timeAt_eq_modelTimeAtCalendar, Group.calendarAtModelTime_roundTrip _ _ positive]
+        norm_num [GeoLean.Statistics.E2EChronologyObservations.EpochFrame.calendarYear_eq]
+
+private def withZeroClockScale : GeoLean.Wire.Value :=
+  match alignmentValue with
+  | .object fields =>
+    .object (fields.map fun entry =>
+      if entry.1 = "model_time_per_bp_year" then (entry.1, .string "0/1") else entry)
+  | other => other
+
+theorem zeroOriginalClockScaleRefused : (axes pins withZeroClockScale).isNone = true := by
+  decide +kernel
+
 theorem registeredPrior :
     likelihoodPrior 4096 protocolValue alignmentValue =
       some [("history_gradual", 1/2), ("history_pulsed", 1/2)] := by decide +kernel
@@ -64,6 +97,8 @@ theorem absentAttachmentRefused :
 
 #print axioms alignmentValid
 #print axioms preservedSharedAgeAxes
+#print axioms firstOriginalClockRoundTrip
+#print axioms zeroOriginalClockScaleRefused
 #print axioms registeredPrior
 #print axioms registeredPartition
 #print axioms fullContinuum
