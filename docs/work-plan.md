@@ -1439,8 +1439,11 @@ formal consumers and preserve original theorem statements and provenance.
   independently checked marginal failure risks give measured coverage
   for the same exact selected QoI.
 - `GL-W42-A03-FIXTURE-POSITIVE` uses SCOPE and CHANGE-04.
-  Check an actual three-mesh chain and its reported target enclosure
-  under a two-outcome law with one adverse observation.
+  The exact three-mesh chain has radius 3/4 and verified coverage at
+  least 1/2 under the two-atom law, with one actual failed world.
+- `GL-W42-A03-FIXTURE-NEGATIVE` uses the positive fixture.
+  Refuse wrong original selection, missing contributions and an
+  understated probability risk on the same exact law.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
