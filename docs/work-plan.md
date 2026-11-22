@@ -459,11 +459,13 @@ formal consumers and preserve original theorem statements and provenance.
   three-coordinate space and carrier. It refuses zero extent, a changed
   frame, and a changed boundary domain independently.
   [Scientific space fixture](../tests/lean/accept/ScientificSpaceSource.lean)
-- `GL-W38-A01-CHANGE-51` depends on CHANGE-44 and CHANGE-50. In
-  `General/ScientificTypes.lean`, add total admission for the original
-  function domain, vector value type, and regularity tag. Check the
-  vector's declared domain and frame against the function domain.
-  Prove exact acceptance and show the checker preserves each input field.
+- `GL-W38-A01-CHANGE-51` depends on CHANGE-44 and CHANGE-50. It
+  checks both original function-space indices and preserves the full
+  source, domain, vector value declaration, and regularity.
+- `GL-W38-A01-CHANGE-52` depends on CHANGE-51. In
+  `tests/lean/accept/FunctionSpaceSource.lean`, accept an original H1
+  function-space declaration and preserve its fields and value carrier.
+  Refuse a changed frame and a changed domain in separate controls.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
