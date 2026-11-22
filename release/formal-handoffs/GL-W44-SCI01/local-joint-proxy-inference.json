@@ -1,12 +1,53 @@
 {
-  "continuation": {
+  "archive_specimen_and_inference_unit": {
+    "audit": {
+      "GeoLean.Statistics.JointProxyInference.Roster.exact_product_for_use": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.Roster.protected_origin_excludes_development": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.Roster.reencoding_preserves_unit_roster": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.Roster.same_archive_or_specimen_same_unit": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c20561a371ff99a097d82df93de7e1f8b13f81fd",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44ProxyRoster.olean PROJECT/lean/GeoLean/Statistics/JointProxyInference.lean",
+    "compiled_object_sha256": "sha256:a51c0a9ba641154a579c7c03674d09e1754df3dbbb64ee0fde682b4368302962",
     "depends_on": [
       "GL-W44-SCI01-SCOPE"
     ],
-    "exit_evidence": "Audited archive/specimen coalescence and unique unit counting over exact protected originals.",
-    "procedure": "Bind declared study, product roots, shared archive/specimen/site, chronological and observation lineage and exact original attempt uses. Check shared physical unit identity across different encodings.",
     "source": "lean/GeoLean/Statistics/JointProxyInference.lean",
+    "source_sha256": "sha256:8cabd10c3f61fc2383c6938c7ea86b0dfa53ecd54f8520e97e6739b34902efc0",
+    "statement": "Every selected use names one exact source product. Products of one archive or specimen have one physical inference unit even after re-encoding. The unique-unit roster is unchanged by repeated use of that origin, and development origins cannot contribute as protected originals.",
     "task": "GL-W44-SCI01-CHANGE-01"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W44-SCI01-CHANGE-01"
+    ],
+    "exit_evidence": "The output interval soundly contains the ideal signal under the complete registered premises, and contradictory original observations produce the explicit empty result.",
+    "procedure": "Define exact directed affine images of registered age bands, widened measurement constraints and their closed/empty result. Preserve exact, ranged, below/above bound and missing observations. Audit the mathematical implication from in-band chronology and bounded observation error.",
+    "source": "lean/GeoLean/Statistics/JointProxyInference.lean",
+    "task": "GL-W44-SCI01-CHANGE-02"
   },
   "format": "geolean-local-joint-proxy-inference-work/1",
   "scope": {

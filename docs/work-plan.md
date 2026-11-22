@@ -2194,9 +2194,12 @@ formal consumers and preserve original theorem statements and provenance.
   [joint proxy ledger](../release/formal-handoffs/GL-W44-SCI01/local-joint-proxy-inference.json)
   specifies bounded variable resolution, censoring, joint inference and
   exact original proof and replay tasks.
-- `GL-W44-SCI01-CHANGE-01` uses SCI01-SCOPE. Bind shared physical and
-  scientific origins, ordered attempts and the effective inference units.
-  Re-encoding a specimen or archive preserves its unit.
+- `GL-W44-SCI01-CHANGE-01` uses SCI01-SCOPE. Each use resolves to one
+  exact product. A shared archive or specimen determines one effective
+  unit across encodings and cannot be reused from development.
+- `GL-W44-SCI01-CHANGE-02` uses SCI01-CHANGE-01. Propagate dated
+  resolution and measured error through exact affine intervals. Preserve
+  exact, ranged, one-sided, missing and inconsistent observations.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
