@@ -1269,8 +1269,13 @@ formal consumers and preserve original theorem statements and provenance.
   their signed difference decomposition. Require actual evidence of each
   contribution, including a proof for any zero.
   [Solver error budget scope](../release/formal-handoffs/GL-W41-A03/local-solver-error-budget.json)
-- `GL-W41-A03-CHANGE-01` uses SCOPE. Index checked bounds, exact-zero
-  proofs and unresolved states by the actual signed difference.
+- `GL-W41-A03-CHANGE-01` uses SCOPE. Each checked allowance
+  covers its actual signed difference. A zero allowance proves zero,
+  and an unresolved contribution has no allowance.
+- `GL-W41-A03-CHANGE-02` uses CHANGE-01. Check every channel and
+  prove that the sum of checked allowances bounds the stated exact
+  error decomposition.
+
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
