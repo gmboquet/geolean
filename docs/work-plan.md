@@ -1283,8 +1283,11 @@ formal consumers and preserve original theorem statements and provenance.
   The exact discrete solve proves a radius of 1/2. The full error
   budget proves a radius of 7/8 for the exact difference 5/8.
 - `GL-W41-A03-FIXTURE-NEGATIVE` uses the original fixture.
-  Check one unresolved contribution, a false zero radius and a
-  changed decomposition under the same original solve.
+  An unresolved proof for any channel refuses the total. The true
+  boundary error cannot have a zero radius. An altered reference cannot
+  reuse the original signed decomposition.
+- `GL-W41-A03-AUDIT` uses both replays. Record the exact installed,
+  scientific error decomposition and sparse resource premises.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

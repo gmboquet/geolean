@@ -90,8 +90,30 @@ theorem verified_total_coordinate_enclosure :
   rw [sum_channels]
   norm_num [difference, certificate, solution]
 
+private noncomputable def unresolvedAt (missing : ErrorChannel) (channel : ErrorChannel) :
+    SolverErrorEvidence (difference channel) :=
+  if channel = missing then .unresolved else evidence channel
+
+theorem every_unresolved_channel_refuses_original_total (missing : ErrorChannel) :
+    (CheckedSolverErrorBudget.check (unresolvedAt missing)).isSome = false :=
+  CheckedSolverErrorBudget.refuses_unresolved (unresolvedAt missing) missing (by simp [unresolvedAt])
+
+theorem nonzero_boundary_cannot_supply_zero_allowance :
+    ¬ ∃ allowance : {radius : ℝ // |difference .boundary| ≤ radius}, allowance.val = 0 := by
+  rintro ⟨allowance, zero⟩
+  have falseZero := SolverErrorEvidence.zeroAllowance_sound allowance zero
+  norm_num [difference] at falseZero
+
+theorem changed_reference_cannot_reuse_original_decomposition :
+    (2 : ℝ) - 1 ≠ ∑ channel, difference channel := by
+  rw [sum_channels]
+  norm_num [difference, certificate, solution]
+
 #print axioms exact_original_algebraic_radius
 #print axioms exact_total_radius
 #print axioms verified_total_coordinate_enclosure
+#print axioms every_unresolved_channel_refuses_original_total
+#print axioms nonzero_boundary_cannot_supply_zero_allowance
+#print axioms changed_reference_cannot_reuse_original_decomposition
 
 end GeoLean.SolverErrorBudgetFixture
