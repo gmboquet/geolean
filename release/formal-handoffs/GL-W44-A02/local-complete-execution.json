@@ -50,13 +50,12 @@
     "task": "GL-W44-A02-CHANGE-02"
   },
   "continuation": {
-    "depends_on": [
-      "GL-W44-A02-CHANGE-06"
-    ],
-    "exit_evidence": "The local candidate preserves exact mathematical scope, the original adversarial example, and the unresolved candidate, installation and study correspondences.",
-    "procedure": "Check the exact committed original-byte packets, reconstruct their referenced model, parameter, input and attempt identities, and independently recompute the reports and risk. Audit the exact scoped proof and controls.",
-    "source": "release/formal-handoffs/GL-W44-A02/local-complete-execution.json",
-    "task": "GL-W44-A02-LOCAL-AUDIT"
+    "depends_on": [],
+    "exit_evidence": "Each next implementation slice has an exact named source, prerequisites and exit evidence.",
+    "local_preceding": "GL-W44-A02-LOCAL-AUDIT",
+    "procedure": "Select an adaptive campaign that binds original fit and protected data roles, timing authority, distinct risk tickets and importance premises to the declared common law.",
+    "source": "docs/work-plan.md",
+    "task": "GL-W44-A03-SCOPE"
   },
   "continuous_parameter_reference": {
     "audit": {
@@ -127,6 +126,187 @@
     "task": "GL-W44-A02-CHANGE-04"
   },
   "format": "geolean-local-complete-execution-work/1",
+  "local_candidate_audit": {
+    "axiom_audit": {
+      "GeoLean.CompleteExecutionFixture.interrupted_input_is_in_declared_envelope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CompleteExecutionFixture.original_all_parameters_and_executions": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CompleteExecutionFixture.original_fallback_contains_zero": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CompleteExecutionFixture.original_interruption_is_retained": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CompleteExecutionFixture.original_report_excludes_target": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CompleteExecutionFixture.original_report_has_no_fixed_target_witness": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "candidate": "869def66465b53140cc1e3275a4ea46173131ef3",
+    "compile_diagnostics_sha256": "sha256:38fd3815b4016247982632fd9b35a86d67e868c02232c3f8a4a665b86303f17c",
+    "depends_on": [
+      "GL-W44-A02-CHANGE-06"
+    ],
+    "object_sha256": "sha256:5fbfa0780b210924760faaffa61ca76cbc2bd741418ebf51e6e5e6f03e3f4b77",
+    "originals": {
+      "tests/fixtures/complete_execution/attempt-fallback.json": {
+        "bytes": 60,
+        "sha256": "sha256:1e21edab312de21eeeaa20e454e6a99db65e87cd7366299a0069b7c677fb4fa5"
+      },
+      "tests/fixtures/complete_execution/attempt-interrupted.json": {
+        "bytes": 63,
+        "sha256": "sha256:f2a3fca3cd0cc5a986b48ecd710b7d0a5cce3d8a90c8470d847ab142f29ff8f3"
+      },
+      "tests/fixtures/complete_execution/attempt-reported.json": {
+        "bytes": 60,
+        "sha256": "sha256:fead8395a1bd0f2b815d82b2c9f18be3c5923aaf7818814c7dd67777cd49bbf7"
+      },
+      "tests/fixtures/complete_execution/execution-envelope.json": {
+        "bytes": 61,
+        "sha256": "sha256:e3e8f0f0fa8e8dbd728e1698cb2a1d3395872ea852cadfe6b77b8b3da7f3938e"
+      },
+      "tests/fixtures/complete_execution/fallback-report.json": {
+        "bytes": 1170,
+        "sha256": "sha256:c7f1d66805d9f41fb25c9144072cec9eeaea75ebda451ce29c293f4513f277af"
+      },
+      "tests/fixtures/complete_execution/fallback-request.json": {
+        "bytes": 1093,
+        "sha256": "sha256:e1574623a0d5cad9ac9e2eaa57c9680831fb735e1909482d053047abb4309df6"
+      },
+      "tests/fixtures/complete_execution/input-early.json": {
+        "bytes": 70,
+        "sha256": "sha256:247cc8c3a274ef784f045265f645547ab15d73ff8e6bcb15b2e1d36c46a931ee"
+      },
+      "tests/fixtures/complete_execution/input-late.json": {
+        "bytes": 71,
+        "sha256": "sha256:f8f95fb01b4507cd617d8dc921f65f8099117fb7311d06ff8532ca6ce572bce7"
+      },
+      "tests/fixtures/complete_execution/interrupted-report.json": {
+        "bytes": 1136,
+        "sha256": "sha256:a53d675a000f96cbda29b51af443a87b7312abe63693cfbbf501bb2e1e9b3174"
+      },
+      "tests/fixtures/complete_execution/interrupted-request.json": {
+        "bytes": 1093,
+        "sha256": "sha256:267d0d822d3a48120ff05a4a2351f4cae7a16c7756b910038a3128ef6c47379d"
+      },
+      "tests/fixtures/complete_execution/law-family.json": {
+        "bytes": 108,
+        "sha256": "sha256:855aedbf32d0ce44b5a37af1772ca06abf93e07bd38d5058400be3e70d0d61ee"
+      },
+      "tests/fixtures/complete_execution/parameter-midpoint.json": {
+        "bytes": 45,
+        "sha256": "sha256:e9f88d576b877c1406e6d5c5ac6108459fe01e4dece096250198b5477a0f2ba2"
+      },
+      "tests/fixtures/complete_execution/parameter-space.json": {
+        "bytes": 72,
+        "sha256": "sha256:6dabcc6b959b4d89e6ffa7353f1b2ff3e5955c9307f58563b7051b3ded6cdb59"
+      },
+      "tests/fixtures/complete_execution/parameter-zero.json": {
+        "bytes": 45,
+        "sha256": "sha256:8b1674fb4dc1f7fe23c281e3d4c6bcabe316d65428e3c06972a080a776d5fe2d"
+      },
+      "tests/fixtures/complete_execution/procedure.json": {
+        "bytes": 117,
+        "sha256": "sha256:c6dd8331e7ab4c53d16cd08d8bfe8e9e304356894e286edaea7b1f088cf6853a"
+      },
+      "tests/fixtures/complete_execution/reported-report.json": {
+        "bytes": 1157,
+        "sha256": "sha256:5af0509d65269c64a999ec80b6660069c40708df8128f5f10718712c73bd9036"
+      },
+      "tests/fixtures/complete_execution/reported-request.json": {
+        "bytes": 1093,
+        "sha256": "sha256:df84d3dc317e569405d8c56ac1eacfe13f4287f2d4554b873285c899e317d8cd"
+      },
+      "tests/fixtures/complete_execution/risk-report.json": {
+        "bytes": 763,
+        "sha256": "sha256:2be12315e86aaaa6b5bfcb90e1e78162e0393572a26a443e02212fba9851ba38"
+      },
+      "tests/fixtures/complete_execution/risk-request.json": {
+        "bytes": 749,
+        "sha256": "sha256:db1ae16f0dfe159eb525cd6c2b7f6bfb248e822a20e7318bef939cedef0b9c9c"
+      },
+      "tests/fixtures/complete_execution/target.json": {
+        "bytes": 50,
+        "sha256": "sha256:0cf912adb471bdc6e735395de3e095d04c5cf4b3312a02fc2975a2ba2cb96163"
+      }
+    },
+    "positive_replays": 4,
+    "scope": {
+      "actual_study_sampling": "open",
+      "execution_risk_upper": "1/4",
+      "fallback": {
+        "contains_target": true,
+        "interval": [
+          "-7/8",
+          "9/8"
+        ],
+        "target": "0/1"
+      },
+      "interrupted": {
+        "original_observation": "1/8",
+        "reason": "interrupted"
+      },
+      "law": "theta + uniform unit draw",
+      "original_correspondence": "Mathematical reference inputs and outputs match the selected hashes and exact arithmetic. Independent producer custody is still required for field originals.",
+      "parameter": "arbitrary theta in the real closed unit interval",
+      "qualified_installed_handoff": "open",
+      "reported": {
+        "contains_target": false,
+        "interval": [
+          "5/8",
+          "11/8"
+        ],
+        "target": "1/2"
+      },
+      "sampling_risk": "1/4",
+      "total_upper": "1/2"
+    },
+    "source": "tests/lean/accept/CompleteExecution.lean",
+    "source_sha256": "sha256:77508d2f29b7e0ea2d5f02d48697eea67002f9c2f5d59c1424055955330ea3ba",
+    "task": "GL-W44-A02-LOCAL-AUDIT",
+    "typed_refusals": 22
+  },
   "original_complete_execution_controls": {
     "audit": {
       "GeoLean.CompleteExecutionFixture.interrupted_input_is_in_declared_envelope": {
