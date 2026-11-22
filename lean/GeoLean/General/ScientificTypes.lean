@@ -106,6 +106,16 @@ theorem DifferenceTransform.apply_zero {dimension : Nat} (transform : Difference
   funext i
   simp [DifferenceTransform.apply]
 
+/-- Admit the original extent and reference identities of a standalone vector type. -/
+def VectorType.check (source : SourceIndex) (length : Nat) (unit : GeoLean.Dimension)
+    (frame domain : String) : Option VectorType :=
+  if positive : 0 < length then some ⟨source, length, unit, frame, domain, positive⟩ else none
+
+theorem VectorType.check_accepts {source length unit frame domain} :
+    (check source length unit frame domain).isSome = true ↔ 0 < length := by
+  unfold check
+  split <;> simp_all
+
 def TensorType.contract (tensor : TensorType) (vector : VectorType)
     (_frame_equal : tensor.columnFrame = vector.frame)
     (_domain_equal : tensor.columnDomain = vector.domain)
@@ -1048,6 +1058,16 @@ def TensorType.contractValue (tensor : TensorType) (vector : VectorType)
     (tensor.contract vector frame domain extent).Carrier :=
   tensor.apply matrix (fun index => value (Fin.cast extent index))
 
+theorem VectorType.check_source {source length unit frame domain result}
+    (accepted : check source length unit frame domain = some result) :
+    result.source = source ∧ result.length = length ∧ result.unit = unit ∧
+      result.frame = frame ∧ result.domain = domain ∧ result.Carrier = (Fin length → ℚ) := by
+  unfold check at accepted
+  split at accepted
+  · cases accepted
+    exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+  · contradiction
+
 theorem TensorType.contractValue_coordinate (tensor : TensorType) (vector : VectorType)
     (frame : tensor.columnFrame = vector.frame) (domain : tensor.columnDomain = vector.domain)
     (extent : tensor.columns = vector.length) (matrix : tensor.Carrier) (value : vector.Carrier)
@@ -1546,6 +1566,8 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms rationalDimension_product
 #print axioms TensorType.apply_zero
 #print axioms TensorType.apply_add
+#print axioms VectorType.check_accepts
+#print axioms VectorType.check_source
 #print axioms TensorType.contractValue_coordinate
 #print axioms TensorType.contract_indices
 #print axioms TensorType.contract_exact

@@ -541,8 +541,11 @@ formal consumers and preserve original theorem statements and provenance.
   declaration and real geometry proofs. The broader original wire
   and installed correspondence remain open.
 - `GL-W38-A01-CHANGE-77` depends on CHANGE-38 and CHANGE-76.
-  Add total direct vector-type admission and preserve its original
-  source, extent, unit, frame, domain and actual rational carrier.
+  The original vector checker keeps its exact declared fields and
+  rational carrier with positive extent.
+- `GL-W38-A01-CHANGE-78` depends on CHANGE-77. Use the exact vector
+  in the tensor fixture and refuse zero extent and invalid contraction
+  indices.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)

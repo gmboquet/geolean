@@ -413,13 +413,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-38",
-      "GL-W38-A01-CHANGE-76"
+      "GL-W38-A01-CHANGE-77"
     ],
-    "exit_evidence": "The exact standalone typed vector declaration preserves source and all original indices and admits only a positive size.",
-    "procedure": "Add total direct vector-type admission for an original declared size, unit, frame and domain. Prove exact sized rational-carrier reconstruction and independent zero-length refusal.",
-    "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-A01-CHANGE-77"
+    "exit_evidence": "The pinned vector fixture preserves all original fields and the actual finite carrier, with zero extent refused.",
+    "procedure": "Accept an exact original typed vector and verify its actual finite dimension. Refuse zero extent and check that changed frame or domain reaches the existing independent contraction refusal.",
+    "source": "tests/lean/accept/TypedTensorContraction.lean",
+    "task": "GL-W38-A01-CHANGE-78"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -445,6 +444,37 @@
     "source_sha256": "sha256:13c5a49cebd5159eedd92019c6084b56b80a83eb25c868dcc15b35e358f7462a",
     "statement": "The total transport check retains the exact four original maps and source/destination model indices. It explicitly checks dimensions and frame, domain, law and boundary identities.",
     "task": "GL-W38-A01-CHANGE-74"
+  },
+  "exact_standalone_vector_carrier": {
+    "audit": {
+      "GeoLean.General.VectorType.check_accepts": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.VectorType.check_source": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e486fc6dbdbada963c4d433c6b381f2184d7a628",
+    "build_command": "lake build +GeoLean.General.AuthorityEffects +GeoLean.Language.Types +GeoLean.Statistics.E2EChronologyObservations +GeoLean.Statistics.ChronologyOriginals",
+    "compiled_object_sha256": "sha256:9bdea85a3aeb21f90f307375ca1510e075ef870f6ff9c2a0fa7037efbae767b8",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-38",
+      "GL-W38-A01-CHANGE-76"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:a4dbbc95e10cba89c4403889aa40ccc059f2e8ac02c6bcc15d4e8c6f018a3ccf",
+    "statement": "Direct original finite vector admission requires positive extent and retains exact source, unit, frame, domain and actual rational finite-coordinate carrier.",
+    "task": "GL-W38-A01-CHANGE-77"
   },
   "exp_lower_fuel": {
     "audit": {
