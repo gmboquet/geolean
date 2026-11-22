@@ -537,8 +537,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-75` depends on CHANGE-74. The four original
   nonidentity maps pass. A foreign domain map and inconsistent unit fail.
 - `GL-W38-A01-CHANGE-76` depends on CHANGE-61, CHANGE-73 and
-  CHANGE-75. Audit the scoped original model, QoI, law, and transport
-  declaration checks and retain the remaining source and installed work.
+  CHANGE-75. The scoped audit covers eleven original scientific
+  declaration and real geometry proofs. The broader original wire
+  and installed correspondence remain open.
+- `GL-W38-A01-CHANGE-77` depends on CHANGE-38 and CHANGE-76.
+  Add total direct vector-type admission and preserve its original
+  source, extent, unit, frame, domain and actual rational carrier.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
