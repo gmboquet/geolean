@@ -449,10 +449,11 @@ formal consumers and preserve original theorem statements and provenance.
   weight-free Euclidean norm. It refuses zero weight, missing weight,
   and an energy norm on a non-H1 space.
   [Function norm fixture](../tests/lean/accept/FunctionNormSource.lean)
-- `GL-W38-A01-CHANGE-48` depends on CHANGE-47. In
-  `General/ScientificTypes.lean`, implement total checking for a finite
-  scientific space with positive extent and shared frame, domain, and
-  boundary. Audit the exact admission rule.
+- `GL-W38-A01-CHANGE-48` checks positive finite extent and exact
+  shared frame, domain, and boundary.
+- `GL-W38-A01-CHANGE-49` depends on CHANGE-48. In
+  `General/ScientificTypes.lean`, invert a successful space check and
+  prove that it preserves every original field and its two alignments.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
