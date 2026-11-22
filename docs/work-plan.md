@@ -1298,8 +1298,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W41-A02-CHANGE-01` uses SCOPE and `GL-W08-A01-CHANGE-02`.
   The ordinary original packet checker recovers the signed finite
   rationals, original directed bit equalities and containment.
-- `GL-W41-A02-CHANGE-02` uses CHANGE-01. Bound the exact original
-  squared residual by the checked outward upper endpoint squared.
+- `GL-W41-A02-CHANGE-02` uses CHANGE-01. The original squared
+  residual is bounded by the exact checked outward upper rational
+  squared.
+- `GL-W41-A02-CHANGE-03` uses CHANGE-02. Recover the same proof and
+  original endpoint decoding from successful solver packet and
+  independent request replay.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

@@ -5,6 +5,7 @@ import GeoLean.Wire.IEEE
 legacy solver decoder and certificate are imported unchanged. -/
 namespace GeoLean.General.SolverSource
 open GeoLean.Wire GeoLean.Wire.Fields GeoLean.General.LinearSystem
+open scoped BigOperators
 
 structure SourcePacket where
   linear : Packet
@@ -31,6 +32,11 @@ theorem ValidArithmetic.directed_rounding {packet : SourcePacket} (verified : Va
   exact ⟨nonnegative,
     by simpa only [IEEE.directedBits, if_neg nonnegativeBranch] using checked.lowerRounded,
     by simpa only [IEEE.directedBits, if_neg nonnegativeBranch] using checked.upperRounded⟩
+
+theorem ValidArithmetic.residual_squared_le_outward_upper {packet : SourcePacket}
+    (verified : ValidArithmetic packet) {eta radius : ℚ} (numeric : Valid packet.linear eta radius) :
+    (∑ i, residual packet.linear.approximation i ^ 2) ≤ verified.checkedEnclosure.upper.rational ^ 2 :=
+  numeric.2.2.2.1.trans (pow_le_pow_left₀ verified.1 verified.checkedEnclosure.containment.2 2)
 
 def decodeIEEEPacket (bits : Nat) (value : Value) : Option SourcePacket := do
   let fields ← object? ["format", "operator", "rhs", "candidate", "stability", "residual",
@@ -94,6 +100,7 @@ theorem IEEEOriginalCertificate.sound {packet request limits bits requested}
 
 #print axioms IEEEOriginalCertificate.source_meaning
 #print axioms ValidArithmetic.directed_rounding
+#print axioms ValidArithmetic.residual_squared_le_outward_upper
 #print axioms ieee_meaning_sound
 #print axioms IEEEOriginalCertificate.sound
 end GeoLean.General.SolverSource
