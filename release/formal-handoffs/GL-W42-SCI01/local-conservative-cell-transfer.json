@@ -1,4 +1,45 @@
 {
+  "actual_disjoint_grid_integral_conservation": {
+    "audit": {
+      "GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.conserves_real_integral": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.ConservativeCellTransfer.Grid.disjoint_domains": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.ConservativeCellTransfer.Grid.integral_piecewiseConstant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f602409080f0046ac4a4b106dc6932ddda409341",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W42ActualTransferIntegral.olean PROJECT/lean/GeoLean/FEM/ConservativeCellTransfer.lean",
+    "compiled_object_sha256": "sha256:1999dadad9d46061ac8a65df7cea3c39d2d639dd5c05d19a9e3229263a00e692",
+    "depends_on": [
+      "GL-W42-SCI01-CHANGE-04"
+    ],
+    "source": "lean/GeoLean/FEM/ConservativeCellTransfer.lean",
+    "source_sha256": "sha256:5afafff4fb124b2079be566577ea97e2b73b1731cb596a5c149bd3d4f1873178",
+    "statement": "The original ordered intervals represent actually disjoint real cells. Integrating their piecewise constant fields over real Lebesgue measure yields precisely the checked conserved original and receiver integrals.",
+    "task": "GL-W42-SCI01-CHANGE-05"
+  },
   "actual_interval_and_overlap_measure": {
     "audit": {
       "GeoLean.FEM.ConservativeCellTransfer.Interval.overlap_is_measure": {
@@ -65,12 +106,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W42-SCI01-CHANGE-04"
+      "GL-W42-SCI01-CHANGE-05"
     ],
-    "exit_evidence": "A genuine continuum integral conservation theorem using the exact source and receiver grid geometry and fields.",
-    "procedure": "Show every checked grid has disjoint real half-open cells. Interpret the field as the finite sum of its original cell indicators and prove equality of the actual real integrals through the checked transfer.",
+    "exit_evidence": "The actual local overlap integral is exactly represented by the checked receiver mean, independently of the separate modeling-error premises.",
+    "procedure": "Restrict the donor field's measure to each actual receiver cell and relate its integral to the computed receiver average and width.",
     "source": "lean/GeoLean/FEM/ConservativeCellTransfer.lean",
-    "task": "GL-W42-SCI01-CHANGE-05"
+    "task": "GL-W42-SCI01-CHANGE-06"
   },
   "exact_remap_conservation_and_nonnegative_field": {
     "audit": {

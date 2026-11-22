@@ -177,6 +177,53 @@ theorem CheckedTransfer.matchesReceiver_exact {selected submitted : Selection}
     checked.matchesReceiver reported = true ↔ reported = List.ofFn checked.remap := by
   simp [matchesReceiver]
 
+theorem Grid.disjoint_domains (grid : Grid) (ordered : grid.Ordered) :
+    Pairwise (fun first second : Fin grid.cells.length =>
+      Disjoint (grid.cell first).domain (grid.cell second).domain) := by
+  have orderedPair {first second : Fin grid.cells.length} (before : first < second) :
+      Disjoint (grid.cell first).domain (grid.cell second).domain := by
+    have orderedEndpoints : (grid.cell first).upper ≤ (grid.cell second).lower :=
+      List.pairwise_iff_get.mp ordered.2 first second before
+    have orderedReal : ((grid.cell first).upper : ℝ) ≤ ((grid.cell second).lower : ℝ) := by
+      exact_mod_cast orderedEndpoints
+    apply Set.disjoint_left.mpr
+    intro point firstMember secondMember
+    exact (not_lt_of_ge (orderedReal.trans secondMember.1)) firstMember.2
+  intro first second distinct
+  exact (lt_or_gt_of_ne distinct).elim orderedPair (fun before => (orderedPair before).symm)
+
+noncomputable def Grid.piecewiseConstant (grid : Grid) (values : Fin grid.cells.length → ℝ) (point : ℝ) : ℝ :=
+  ∑ cell, (grid.cell cell).domain.indicator (fun _ => values cell) point
+
+theorem Grid.integral_piecewiseConstant (grid : Grid) (values : Fin grid.cells.length → ℝ) :
+    (∫ point, grid.piecewiseConstant values point) =
+      ∑ cell, volume.real (grid.cell cell).domain * values cell := by
+  have integrable (cell : Fin grid.cells.length) :
+      Integrable ((grid.cell cell).domain.indicator (fun _ => values cell)) volume := by
+    have measurable : MeasurableSet (grid.cell cell).domain := measurableSet_Ico
+    rw [integrable_indicator_iff measurable]
+    exact integrableOn_const (by simp [Interval.domain])
+  unfold piecewiseConstant
+  rw [integral_finset_sum _ (fun cell _ => integrable cell)]
+  apply Finset.sum_congr rfl
+  intro cell _
+  exact integral_indicator_const (values cell) measurableSet_Ico
+
+theorem CheckedTransfer.conserves_real_integral {selected submitted : Selection}
+    (checked : CheckedTransfer selected submitted) :
+    (∫ point, selected.receiver.piecewiseConstant (fun cell => (checked.remap cell : ℝ)) point) =
+      ∫ point, selected.donor.piecewiseConstant (fun cell => (checked.donorValue cell : ℝ)) point := by
+  have balanced := checked.valid.2.2.2
+  have donorLength (cell : Fin selected.donor.cells.length) :
+      volume.real (selected.donor.cell cell).domain = (selected.weights.sourceVolume cell : ℝ) :=
+    (selected.donor.cell cell).width_is_measure (sub_nonneg.mp (balanced.source_positive cell).le)
+  have receiverLength (cell : Fin selected.receiver.cells.length) :
+      volume.real (selected.receiver.cell cell).domain = (selected.weights.destinationVolume cell : ℝ) :=
+    (selected.receiver.cell cell).width_is_measure (sub_nonneg.mp (balanced.destination_positive cell).le)
+  rw [Grid.integral_piecewiseConstant, Grid.integral_piecewiseConstant]
+  simp_rw [donorLength, receiverLength]
+  exact_mod_cast selected.weights.remap_conserves_integral balanced checked.donorValue
+
 #print axioms Weights.remap_conserves_integral
 #print axioms Weights.remap_nonnegative
 #print axioms Weights.remap_local_error
@@ -184,5 +231,8 @@ theorem CheckedTransfer.matchesReceiver_exact {selected submitted : Selection}
 #print axioms Interval.overlap_is_measure
 #print axioms CheckedTransfer.check_accepts
 #print axioms CheckedTransfer.matchesReceiver_exact
+#print axioms Grid.disjoint_domains
+#print axioms Grid.integral_piecewiseConstant
+#print axioms CheckedTransfer.conserves_real_integral
 
 end GeoLean.FEM.ConservativeCellTransfer
