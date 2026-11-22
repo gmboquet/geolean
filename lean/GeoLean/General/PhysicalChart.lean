@@ -175,6 +175,25 @@ theorem Chart.map_volume_fin (chart : Chart) :
     ENNReal.ofReal |(chart.matrix.det : ℝ)⁻¹| • volume
   rw [map_add_right_eq_self, chart.realMatrix_det]
 
+/-- Actual Lebesgue integration follows the original affine determinant. -/
+theorem Chart.integral_realMapFin_volume (chart : Chart) (field : (Fin 2 → ℝ) → ℝ)
+    (integrable : Integrable field volume) :
+    Integrable (fun point => field (chart.realMapFin point)) volume ∧
+      (∫ point, field (chart.realMapFin point)) =
+        |(chart.matrix.det : ℝ)⁻¹| * (∫ point, field point) := by
+  have mapped : Integrable field (Measure.map chart.realMapFin volume) := by
+    rw [chart.map_volume_fin]
+    exact integrable.smul_measure ENNReal.ofReal_ne_top
+  have measurable : AEMeasurable chart.realMapFin volume :=
+    chart.continuous_realMapFin.measurable.aemeasurable
+  refine ⟨(integrable_map_measure mapped.aestronglyMeasurable measurable).mp mapped, ?_⟩
+  calc
+    (∫ point, field (chart.realMapFin point)) =
+        ∫ point, field point ∂(Measure.map chart.realMapFin volume) :=
+      (integral_map measurable mapped.aestronglyMeasurable).symm
+    _ = |(chart.matrix.det : ℝ)⁻¹| * (∫ point, field point) := by
+      simp only [chart.map_volume_fin, integral_smul_measure, ENNReal.toReal_ofReal (abs_nonneg _), smul_eq_mul]
+
 def Chart.inverseMap (chart : Chart) (physical : Vector2) : Vector2 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
 
@@ -547,6 +566,7 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Chart.realMatrix_det_ne_zero
 #print axioms Chart.continuous_realMapFin
 #print axioms Chart.map_volume_fin
+#print axioms Chart.integral_realMapFin_volume
 #print axioms Chart.inverseMap_map
 #print axioms Chart.signed_volume_orientation
 #print axioms Chart.gradient_pullback
