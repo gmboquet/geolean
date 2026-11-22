@@ -11,6 +11,8 @@ import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
 #check GeoLean.General.BoundedAffinePhysicalChart.change_of_variables
 #check GeoLean.General.BoundedAffinePhysicalChart3.change_of_variables
 #check GeoLean.General.ConstitutiveLaw
+#check GeoLean.General.ConstitutiveLaw.checked_flux_values
+#check GeoLean.General.ConstitutiveLaw.fluxValue
 #check GeoLean.General.ConstitutiveLaw.flux_unit_from_contraction
 #check GeoLean.General.CoordinateFrame
 #check GeoLean.General.Domain
