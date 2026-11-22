@@ -1,0 +1,24 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W43-LANG01-SCOPE"
+    ],
+    "exit_evidence": "Kernel theorem for the actual primal and analytic sensitivity, including constant and affine cases.",
+    "procedure": "Define an owned exact rational scalar quadratic primal normal form and the real denotation of its analytical ordinary derivative. Prove that the source denotation has that derivative at every point.",
+    "source": "lean/GeoLean/Dynamics/DerivativeMeaning.lean",
+    "task": "GL-W43-LANG01-CHANGE-01"
+  },
+  "format": "geolean-local-derivative-meaning/1",
+  "scope": {
+    "depends_on": [],
+    "input_contract": "geolean-scalar-analytic-derivative/1",
+    "remaining": [
+      "Fresh independent original model and scientific approval and installed consumer and reference review.",
+      "Hybrid event and reset derivatives, implicit and stochastic derivatives, general PDE/ODE and coupled model declarations and language dogfood completion.",
+      "Separate SCL-116 regime-relation and SCL-117 long-horizon language profiles and candidate-specific GL-W41-A01 and GL-W42-A03 handoffs."
+    ],
+    "source": "lean/GeoLean/Dynamics/DerivativeMeaning.lean",
+    "statement": "Implement the SCL-115 nontemporal smooth scalar quadratic profile. Bind the original primal model, exactly one differentiation variable, derivative notion, closed domain, normalized units and explicit analytic approximation relation. Prove the derivative and separate computable forward and derivative errors. Reject fabricated event/reset, implicit-solver or estimator authority.",
+    "task": "GL-W43-LANG01-SCOPE"
+  }
+}
