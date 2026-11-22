@@ -1046,8 +1046,9 @@ formal consumers and preserve original theorem statements and provenance.
   two-input roster retains its supplied order. A changed second clock
   and an invalid issue-target boundary in an empty roster are refused.
 - `GL-W38-PIL01-CHANGE-06` depends on CHANGE-03 through CHANGE-05.
-  Audit both clocked checker scopes and record the separate original
-  host, clock and candidate premises.
+  The scoped local audit records four single-event and ordered-roster
+  checks and eight exact fixture theorems. Authenticated original clock
+  and source records and `GL-W04-A01-HANDOFF` still gate publication.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
