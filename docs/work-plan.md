@@ -1745,9 +1745,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-SCI03-CHANGE-06` uses CHANGE-05. The public entry
   binds independent original target and report kind. Each result
   requires its exact physical evidence and own error check.
-- `GL-W43-SCI03-FIXTURE-POSITIVE` uses SCOPE and CHANGE-06. Verify
-  a true response with different left and right limits and durations.
-  Check the three exact and independently computed report targets.
+- `GL-W43-SCI03-FIXTURE-POSITIVE` uses SCOPE and CHANGE-06. The
+  actual response is 2 on one unit and 6 on three units. The true
+  mean 5, endpoint 6 and one-sided jump 4 each pass their own
+  proof. The mean retains transient 5/16 and bias 7/16.
+- `GL-W43-SCI03-FIXTURE-NEGATIVE` uses the positive fixture. Refuse
+  target substitution, wrong physical datum or clock, stale second
+  startup, dropped bias, false weighting or signed jump and tight cap.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
