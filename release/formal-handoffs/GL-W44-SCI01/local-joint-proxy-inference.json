@@ -42,12 +42,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W44-SCI01-CHANGE-02"
+      "GL-W44-SCI01-CHANGE-03"
     ],
-    "exit_evidence": "Shared-source equality and the conditional same-law coverage theorem audit for every original row.",
-    "procedure": "Bind the rows and risks to the same selected original law. Interpret original chronology, calibrations, forcing and ancestry as shared functions by source key. Prove exact bounded-error outputs simultaneously and under adaptive original selection.",
-    "source": "lean/GeoLean/Statistics/JointProxyStudy.lean",
-    "task": "GL-W44-SCI01-CHANGE-03"
+    "exit_evidence": "The public source checker binds exact original documents, numeric intervals and scientific scope, and separates conditional risk from the observed report.",
+    "procedure": "Implement strict bounded original declaration and observed projection replay. Match full shared-lineage source metadata and ordered projection rows; recompute enrolled and informative units, conditional risk, and any explicitly selected original attempt.",
+    "source": "lean/GeoLean/Statistics/JointProxyStudySource.lean",
+    "task": "GL-W44-SCI01-CHANGE-04"
   },
   "dated_and_censored_affine_projection": {
     "audit": {
@@ -113,6 +113,56 @@
     "selected_profile": "A bounded affine-coordinate reference takes each original registered age window and directed calibration slope. It intersects the implied ideal signal range with eligible widened original measurement bounds, preserving missing and one-sided censoring. On the same world, chronology/calibration/forcing/ancestry errors are shared functions of their exact original role keys. Same-archive or same-specimen products preserve one selected physical unit under adaptive use.",
     "source": "lean/GeoLean/Statistics/JointProxyInference.lean",
     "task": "GL-W44-SCI01-SCOPE"
+  },
+  "shared_law_propagation_and_adaptive_use": {
+    "audit": {
+      "GeoLean.Statistics.JointProxyInference.Interpretation.all_rows_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.Interpretation.issued_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.SharedWorld.Admitted.signal_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.SharedWorld.shared_chronology": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "215f04b2be5831e240c2156420af2f67e6f3d20e",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44ProxyStudy.olean PROJECT/lean/GeoLean/Statistics/JointProxyStudy.lean",
+    "compiled_object_sha256": "sha256:04fe8703353a83fed7d664774b11b7efc3cbd956469e96698605e6326e04de3a",
+    "depends_on": [
+      "GL-W44-SCI01-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Statistics/JointProxyStudy.lean",
+    "source_sha256": "sha256:1d00c37d98efeec2f6f8b9127befc1612ed83aaecb07750d608fb173d38e10d0",
+    "statement": "Chronology, calibration, forcing, ancestry and instrument errors share one world and their exact scientific source keys. Declared joint evidence preserves every row's directed interval and the risk of any admitted adaptive selection. The informational unit count preserves original archive grouping and excludes missing or incompatible rows.",
+    "task": "GL-W44-SCI01-CHANGE-03"
   },
   "slices": [
     {
