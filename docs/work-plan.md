@@ -747,10 +747,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-SCI01-CHANGE-02` depends on CHANGE-01. The real affine
   image of the original closed interval is exactly the interval
   between its mapped endpoints in either orientation.
-- `GL-W38-SCI01-CHANGE-03` depends on CHANGE-02. In
-  `General/TemporalTargetSource.lean`, link the exact set image to
-  the original canonical support key. Derive source and destination
-  equality of the real sets from the admitted original packet.
+- `GL-W38-SCI01-CHANGE-03` depends on CHANGE-02. The accepted
+  original conversion bytes preserve actual real support, target kind
+  and the declared observation operator.
+- `GL-W38-SCI01-CHANGE-04` depends on CHANGE-03. In
+  `tests/lean/accept/TemporalTargetSource.lean`, check original
+  reversed BP and forward CE coordinates with a nonzero epoch.
+  Prove the actual support and refuse changes to epoch, endpoint and kind.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
