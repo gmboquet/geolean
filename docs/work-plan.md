@@ -1712,8 +1712,11 @@ formal consumers and preserve original theorem statements and provenance.
   same report encloses both compatible resolved means, 3/2 and 125/82,
   and retains the independent solver, closure and concentration errors.
 - `GL-W43-SCI02-FIXTURE-NEGATIVE` uses the positive fixture. Refuse
-  omitted closure, changed memory or model, unsupported duration
-  and spread, nonconservation and false concentration or tolerance.
+  foreign or erased memory, out-of-domain duration, coefficient or
+  spread, discarded variance or product, substituted concentration,
+  and an insufficient requested error.
+- `GL-W43-SCI02-AUDIT` uses both replays. Pin the exact uniform
+  scientific premises, source evidence and ten independent controls.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
