@@ -1427,8 +1427,12 @@ formal consumers and preserve original theorem statements and provenance.
   scalar quantity. Compose separately proved refinement, residual
   discretization, solver and statistical errors on the same law.
   [Refinement QoI coverage scope](../release/formal-handoffs/GL-W42-A03/local-refinement-qoi-coverage.json)
-- `GL-W42-A03-CHANGE-01` uses SCOPE. Prove the finite refinement
-  inequality and combine the last-state and solver contributions.
+- `GL-W42-A03-CHANGE-01` uses SCOPE. Every checked finite refinement
+  difference contributes, together with the finest-state tail and
+  original coarse solver error.
+- `GL-W42-A03-CHANGE-02` uses CHANGE-01. Bind the exact scientific
+  context, QoI, ordered original meshes, law, procedure and radii.
+
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

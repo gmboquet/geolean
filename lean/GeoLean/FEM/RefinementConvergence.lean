@@ -9,7 +9,7 @@ steps satisfy the uniform contraction hypothesis. -/
 namespace GeoLean.FEM.RefinementConvergence
 
 open Filter
-open scoped Topology
+open scoped Topology BigOperators
 
 /-- A nonnegative ratio and a one-step contraction bound give the exact
 geometric envelope at every natural-number level. -/
@@ -40,6 +40,38 @@ theorem geometric_envelope_tendsto_zero (E : ℕ → ℝ) (E0 ρ : ℝ)
   simpa using (tendsto_const_nhds.mul decay :
     Tendsto (fun n : ℕ => E0 * ρ ^ n) atTop (𝓝 (E0 * 0)))
 
+/-- Sum the certified differences of the actual finite refinement history. -/
+theorem finite_qoi_telescoping (values radius : ℕ → ℝ) (steps : ℕ)
+    (adjacent : ∀ i < steps, |values (i + 1) - values i| ≤ radius i) :
+    |values steps - values 0| ≤ ∑ i ∈ Finset.range steps, radius i := by
+  induction steps with
+  | zero => simp
+  | succ steps previous =>
+    rw [Finset.sum_range_succ]
+    calc
+      _ ≤ |values (steps + 1) - values steps| + |values steps - values 0| := abs_sub_le _ _ _
+      _ ≤ radius steps + ∑ i ∈ Finset.range steps, radius i :=
+        add_le_add (adjacent steps (Nat.lt_succ_self steps))
+          (previous fun i before => adjacent i (Nat.lt_trans before (Nat.lt_succ_self steps)))
+      _ = _ := add_comm _ _
+
+/-- A fine-state error and the original coarse-solve error bound the same reported quantity. -/
+theorem finite_qoi_solver_enclosure (values radius : ℕ → ℝ) (steps : ℕ)
+    (target delivered tail solver : ℝ)
+    (adjacent : ∀ i < steps, |values (i + 1) - values i| ≤ radius i)
+    (tailBound : |target - values steps| ≤ tail) (solverBound : |values 0 - delivered| ≤ solver) :
+    |target - delivered| ≤ tail + (∑ i ∈ Finset.range steps, radius i) + solver := by
+  have middle := finite_qoi_telescoping values radius steps adjacent
+  calc
+    _ ≤ |target - values steps| + |values steps - delivered| := abs_sub_le _ _ _
+    _ ≤ tail + (|values steps - values 0| + |values 0 - delivered|) :=
+      add_le_add tailBound (abs_sub_le _ _ _)
+    _ ≤ tail + ((∑ i ∈ Finset.range steps, radius i) + solver) :=
+      add_le_add_left (add_le_add middle solverBound) _
+    _ = _ := (add_assoc _ _ _).symm
+
+#print axioms finite_qoi_telescoping
+#print axioms finite_qoi_solver_enclosure
 #print axioms GeoLean.FEM.RefinementConvergence.geometric_envelope
 #print axioms GeoLean.FEM.RefinementConvergence.geometric_envelope_tendsto_zero
 

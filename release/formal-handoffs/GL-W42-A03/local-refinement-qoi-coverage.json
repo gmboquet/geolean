@@ -1,9 +1,43 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W42-A03-CHANGE-01"
+    ],
+    "exit_evidence": "A checked source selection with every mesh and error field preserved and missing, duplicate-shifted or foreign claims refused under an independent selection.",
+    "procedure": "Bind the exact scientific context, original ordered mesh roster, requested QoI, probability law, procedure and original error radii. Require one more mesh than certified adjacent contributions.",
+    "source": "lean/GeoLean/FEM/RefinedQoICoverage.lean",
+    "task": "GL-W42-A03-CHANGE-02"
+  },
+  "finite_refinement_and_solver_radius": {
+    "audit": {
+      "GeoLean.FEM.RefinementConvergence.finite_qoi_solver_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.RefinementConvergence.finite_qoi_telescoping": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "60deab877da90a282006106d93ea58f44c0ae620",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W42FiniteQoIEnclosure.olean PROJECT/lean/GeoLean/FEM/RefinementConvergence.lean",
+    "compiled_object_sha256": "sha256:17a581f605eac5355e5f2f72ea17e3cc51ff1da932d1a3ad14b665d7950d0a7b",
+    "depends_on": [
       "GL-W42-A03-SCOPE"
     ],
-    "procedure": "Prove a finite telescoping bound for the ordered QoI differences, then compose it with separate final discretization and solver radii.",
+    "source": "lean/GeoLean/FEM/RefinementConvergence.lean",
+    "source_sha256": "sha256:3fc94e5a9ae01101c0050a70e70c124b965793658e23b3cb51d3ea4d33f3a013",
+    "statement": "The original finite chronological QoI differences telescope within the sum of their separate radii. The checked terminal discretization and coarse numerical solve extend that same bound without assuming future refinement.",
     "task": "GL-W42-A03-CHANGE-01"
   },
   "format": "geolean-local-refinement-qoi-coverage/1",
