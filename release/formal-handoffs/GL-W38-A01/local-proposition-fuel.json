@@ -15,12 +15,12 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-02"
+      "GL-W38-A01-CHANGE-03"
     ],
-    "exit_evidence": "An audited exact original statement, context, and syntax budget theorem.",
-    "procedure": "Compose exact proposition decoding with complete context decoding and the checked statement encoding.",
+    "exit_evidence": "An audited statement byte admission equivalence.",
+    "procedure": "Compose exact statement decoding with sound and complete byte grammar acceptance and resource limits.",
     "source": "lean/GeoLean/Wire/Scientific/Claims/ClaimCompleteness.lean",
-    "task": "GL-W38-A01-CHANGE-03"
+    "task": "GL-W38-A01-CHANGE-04"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -60,6 +60,28 @@
   },
   "source": "lean/GeoLean/Wire/Graph/EnvelopeCodec.lean",
   "source_sha256": "sha256:81e31542e23bfbc21a47df0db5b48e005e2b8248023b7652320508aae9596542",
-  "statement": "A checked decode succeeds with exactly the extracted value if and only if the original value is its encoding and its validation predicate holds.",
+  "statement": {
+    "audit": {
+      "GeoLean.Scientific.Claims.decodeStatement_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d4a82ee5985b6d754a8f57da88bf9dfb73524a7c",
+    "build_command": "lake build +GeoLean.Wire.Scientific.Claims.ClaimCompleteness",
+    "compiled_object_sha256": "sha256:1f164d4bbe3a3c6a453317474473f806b9d9f49cdb10ce397367cf3691eb986c",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Wire/Scientific/Claims/ClaimCompleteness.lean",
+    "source_sha256": "sha256:a57bec95ece27012df3215ed969436cb5561ac2bca77595a6a6591273c676be6",
+    "statement": "Acceptance of a statement is equivalent to exact original encoding, a valid context and proposition, and syntax height below the supplied fuel.",
+    "task": "GL-W38-A01-CHANGE-03"
+  },
   "task": "GL-W38-A01-CHANGE-01"
 }

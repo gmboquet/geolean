@@ -290,12 +290,15 @@ formal consumers and preserve original theorem statements and provenance.
   greater than its syntax height. The proof covers child lists,
   implications, and quantified bodies.
   [Proposition fuel evidence](../release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json)
-- `GL-W38-A01-CHANGE-03` uses that bound and `decodeContext_complete`.
-  In `lean/GeoLean/Wire/Scientific/Claims/ClaimCompleteness.lean`, prove
-  both directions of `decodeStatement` acceptance with the exact original
-  statement, its valid context and proposition, and sufficient fuel.
-  Build `+GeoLean.Wire.Scientific.Claims.ClaimCompleteness` and audit the
-  named statement equivalence.
+- `GL-W38-A01-CHANGE-03` proves `decodeStatement_exact` for the exact
+  statement encoding, its valid context and proposition, and sufficient
+  fuel.
+- `GL-W38-A01-CHANGE-04` lifts the statement theorem to raw bytes in
+  `lean/GeoLean/Wire/Scientific/Claims/ClaimCompleteness.lean`. Use
+  `Fields.decodeBytes_sound` and `Grammar.decoder_complete` to prove an
+  equivalence with the original byte grammar, resource admissibility,
+  statement validity, and fuel bound. Audit the result after building
+  `+GeoLean.Wire.Scientific.Claims.ClaimCompleteness`.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

@@ -162,6 +162,27 @@ theorem decodeProposition_exact {fuel input p} :
   · rintro ⟨rfl, valid, enough⟩
     exact decodeProposition_complete p valid fuel enough
 
+/-- Statement decoding preserves the exact context and proposition, with a
+    sufficient fuel bound for the proposition's original syntax. -/
+theorem decodeStatement_exact {fuel input s} :
+    decodeStatement fuel input = some s ↔
+      input = statementValue s ∧ StatementValid s ∧ s.proposition.height < fuel := by
+  cases s with
+  | mk context proposition =>
+    constructor
+    · intro accepted
+      obtain ⟨extracted, source, valid⟩ := Graph.checkedDecode_exact.mp accepted
+      rw [source] at extracted
+      have contextRead := decodeContext_complete context valid.1
+      have propositionRead : decodeProposition fuel (propositionValue proposition) = some proposition := by
+        simpa [statementValue, extractStatement, contextRead, Option.bind_eq_some_iff] using extracted
+      exact ⟨source, valid, (decodeProposition_exact.mp propositionRead).2.2⟩
+    · rintro ⟨rfl, valid, enough⟩
+      have contextRead := decodeContext_complete context valid.1
+      have propositionRead := decodeProposition_complete proposition valid.2 fuel enough
+      apply Graph.checkedDecode_complete _ rfl valid
+      simp [statementValue, extractStatement, contextRead, propositionRead]
+
 /-- A predicate with the original registered name and exact valid argument
     signature round-trips at any positive proposition fuel. -/
 theorem decodePredicate_iff {fuel name inputArgs symbol args} :
@@ -195,6 +216,7 @@ theorem decodePredicate_unknown {fuel name inputArgs} (unknown : ∀ symbol : Sy
 #print axioms decodeProposition_complete
 #print axioms extractProposition_height
 #print axioms decodeProposition_exact
+#print axioms decodeStatement_exact
 #print axioms decodePredicate_iff
 #print axioms decodePredicate_unknown
 end GeoLean.Scientific.Claims
