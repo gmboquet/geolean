@@ -473,10 +473,15 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-54` depends on CHANGE-53. It retains all six
   original constitutive declaration fields. Checked material
   contraction preserves the declared flux extent, unit, frame and domain.
-- `GL-W38-A01-CHANGE-55` depends on CHANGE-54. In
-  `tests/lean/accept/ConstitutiveLawSource.lean`, check exact scalar
-  Fourier and Darcy inputs and the original Fourier flux type. Refuse
-  an independent tensor-index change and an independent material-unit change.
+- `GL-W38-A01-CHANGE-55` depends on CHANGE-54. The exact Fourier
+  and Darcy fixtures accept both original laws, recover the Fourier flux
+  signature, and refuse independent tensor-frame and dimension changes.
+  [Constitutive law fixture](../tests/lean/accept/ConstitutiveLawSource.lean)
+- `GL-W38-A01-CHANGE-56` depends on CHANGE-52 and CHANGE-55. In
+  `General/ScientificTypes.lean`, check steady conservation from
+  the exact state and flux spaces and original constitutive law.
+  Match H1 and H(div) regularity, source domain and dimensions, and
+  the whole original residual type before constructing the result.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
