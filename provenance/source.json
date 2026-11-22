@@ -3175,8 +3175,8 @@
     "lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.lean": {
       "source": "research/semantic-bridge/scientific-claims/ClaimTerms.lean",
       "upstream_sha256": "9e64916812040eb82c5684c78608bfed27d99552171f2766702178f2a75193d6",
-      "standalone_sha256": "7179644c31443d148fbfb00b3096a25b11cffb9e502a4b44a097b031c80e5daf",
-      "adaptation": "Prove guarded term source and exact type admission. Audit original object and coordinate arguments. Bind aligned candidates to the original vector argument. Prove ordered object traversal source identity."
+      "standalone_sha256": "1187e19a9383c3ed87e867eb5506f0ae4922bb83ecc5c2386acc8c21531e6d6e",
+      "adaptation": "Prove guarded term source and exact type admission. Audit original object and coordinate arguments. Bind aligned candidates to the original vector argument. Prove ordered object traversal source identity. Characterize original graph statement selection, validity, and decoder fuel exactly."
     },
     "lean/GeoLean/Wire/Scientific/Claims/ContextCoherence.lean": {
       "source": "research/semantic-bridge/scientific-claims/ContextCoherence.lean",
