@@ -1692,8 +1692,11 @@ formal consumers and preserve original theorem statements and provenance.
   certify the average concentration and conserved product.
   [Quadratic closure scope](../release/formal-handoffs/GL-W43-SCI02/local-quadratic-reaction-coarse-graining.json)
 - `GL-W43-SCI02-CHANGE-01` uses SCOPE and W43-SCI01-CHANGE-02.
-  Derive the actual total resolved balance, unresolved squared
-  term and first-step difference contraction.
+  Derive the original two-cell reaction total and conservation. The
+  unresolved difference has an exact recurrence and bounded magnitude.
+- `GL-W43-SCI02-CHANGE-02` uses CHANGE-01. Compute the centered
+  interval for the unresolved term from the original spread domain
+  and prove the exact mean concentration reconstruction.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
