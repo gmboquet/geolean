@@ -1,11 +1,18 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W41-PIL01-REPLAY-POSITIVE",
-      "GL-W41-PIL01-REPLAY-NEGATIVE"
+      "GL-W41-PIL01-AUDIT",
+      "GL-W09-A01-HANDOFF",
+      "GL-W10-A01-HANDOFF",
+      "GL-W12-A01-HANDOFF"
     ],
-    "procedure": "Match the source, approved discrete statements, actual two-step composition and exact adverse controls. Record scientific and installation premises.",
-    "task": "GL-W41-PIL01-AUDIT"
+    "missing": [
+      "Independently approved exact phase-law model, original schedule, clock and installed pilot candidate.",
+      "Measured resources and independently justified discretization, nonlinear iteration, model applicability and external physical regimes."
+    ],
+    "procedure": "Select independently approved installed model, original ordered clocks and candidate states for each operational regime. Bind the checked continuity and exact error evidence to the chosen inputs.",
+    "status": "open",
+    "task": "GL-W41-PIL01-HANDOFF"
   },
   "exact_phase_update_conservation_positivity": {
     "audit": {
@@ -58,6 +65,48 @@
     "task": "GL-W41-PIL01-CHANGE-01"
   },
   "format": "geolean-local-implicit-phase-transfer/1",
+  "local_audit": {
+    "checked": {
+      "GL-W41-PIL01-CHANGE-01": {
+        "diagnostic_sha256": "sha256:e46c1f37e56ab016731a96eac769461c2abc238978dbd42cf4685179dee84c48",
+        "named_declarations_passed": 4,
+        "source_revision": "f6d0375"
+      },
+      "GL-W41-PIL01-CHANGE-02": {
+        "diagnostic_sha256": "sha256:77dccad4f2b4436787851005619064d5b60a31cc92f2ab4368f5377d4b85b3d8",
+        "named_declarations_passed": 2,
+        "source_revision": "f361dfd"
+      },
+      "GL-W41-PIL01-CHANGE-03": {
+        "diagnostic_sha256": "sha256:2c3f1f1927bdc2ddf7981a1793357b18ec339e53fa770e812617e15bd2685ecb",
+        "named_declarations_passed": 2,
+        "source_revision": "18d6e0c"
+      },
+      "GL-W41-PIL01-CHANGE-04": {
+        "diagnostic_sha256": "sha256:a81e8816459bc679645148b3d8008936e4a3214e6c38ae0475bc27928b4f2120",
+        "named_declarations_passed": 1,
+        "source_revision": "e194c50"
+      },
+      "GL-W41-PIL01-FIXTURE-NEGATIVE": {
+        "diagnostic_sha256": "sha256:b083ca45dbcfbd9290bd5382a2b47d17aff2a4456af5c7344bfc75fd8f88520d",
+        "named_declarations_passed": 12,
+        "source_revision": "cf09373"
+      },
+      "GL-W41-PIL01-FIXTURE-POSITIVE": {
+        "diagnostic_sha256": "sha256:cb226f7cc1732bae666128eff6be4bcd5f137133932faff5db663ce99815ad6e",
+        "named_declarations_passed": 4,
+        "source_revision": "791bb3b"
+      }
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "remaining": [
+      "Independently approved exact phase-law model, original schedule, clock and installed pilot candidate.",
+      "Measured resources and independently justified discretization, nonlinear iteration, model applicability and external physical regimes."
+    ],
+    "scope": "Two nonnegative conservative discrete implicit steps under the exact selected switch, with propagating original residual bounds and eight independent refusal controls.",
+    "task": "GL-W41-PIL01-AUDIT"
+  },
   "negative_fixture": {
     "audit": {
       "GeoLean.ImplicitPhaseTransferFixture.consecutive_switch_steps_are_checked": {
