@@ -12,25 +12,38 @@ def checkedDecode {α : Type} (extract : Value → Option α) (encode : α → V
   | none => none
   | some candidate => if input = encode candidate ∧ valid candidate then some candidate else none
 
+/-- A checked decode returns the exact extracted value with its source and validity proofs. -/
+theorem checkedDecode_exact {α : Type} {extract : Value → Option α} {encode : α → Value}
+    {valid : α → Prop} [DecidablePred valid] {input : Value} {result : α} :
+    checkedDecode extract encode valid input = some result ↔
+      extract input = some result ∧ input = encode result ∧ valid result := by
+  constructor
+  · intro accepted
+    unfold checkedDecode at accepted
+    cases extracted : extract input with
+    | none => simp [extracted] at accepted
+    | some candidate =>
+      by_cases guard : input = encode candidate ∧ valid candidate
+      · have same : candidate = result := by
+          simpa only [extracted, if_pos guard, Option.some.injEq] using accepted
+        subst result
+        exact ⟨rfl, guard⟩
+      · simp [extracted, guard] at accepted
+  · rintro ⟨extracted, source, allowed⟩
+    unfold checkedDecode
+    rw [extracted]
+    simp [source, allowed]
+
 theorem checkedDecode_sound {α : Type} {extract : Value → Option α} {encode : α → Value}
     {valid : α → Prop} [DecidablePred valid] {input : Value} {result : α}
-    (h : checkedDecode extract encode valid input = some result) : input = encode result ∧ valid result := by
-  unfold checkedDecode at h
-  cases extracted : extract input with
-  | none => simp [extracted] at h
-  | some candidate =>
-    by_cases guard : input = encode candidate ∧ valid candidate
-    · have same : candidate=result := by simpa only [extracted,if_pos guard,Option.some.injEq] using h
-      subst result; exact guard
-    · simp [extracted,guard] at h
+    (h : checkedDecode extract encode valid input = some result) : input = encode result ∧ valid result :=
+  (checkedDecode_exact.mp h).2
 
 theorem checkedDecode_complete {α : Type} {extract : Value → Option α} {encode : α → Value}
     {valid : α → Prop} [DecidablePred valid] {input : Value} {result : α}
-    (extracted : extract input = some result) (same : input=encode result) (allowed : valid result) :
-    checkedDecode extract encode valid input = some result := by
-  unfold checkedDecode
-  rw [extracted]
-  simp [same,allowed]
+    (extracted : extract input = some result) (same : input = encode result) (allowed : valid result) :
+    checkedDecode extract encode valid input = some result :=
+  checkedDecode_exact.mpr ⟨extracted, same, allowed⟩
 
 def extractRef : Value → Option Ref
   | .object [(_, .string digest),(_, .string kind),(_, .string version)] => some ⟨digest,kind,version⟩
@@ -164,4 +177,6 @@ theorem decodePacketBytes_complete {bytes : List UInt8} {limits : Limits} {origi
 #print axioms decodePacket_complete
 #print axioms decodePacketBytes_sound
 #print axioms decodePacketBytes_complete
+#print axioms checkedDecode_exact
+
 end GeoLean.Wire.Graph
