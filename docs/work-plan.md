@@ -898,10 +898,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-LANG01-CHANGE-02` depends on CHANGE-01. The existing
   checked pure entry preserves exact comparison contexts and refuses
   an independently changed original time index.
-- `GL-W38-LANG01-CHANGE-03` depends on CHANGE-02. In
-  `tests/lean/accept/TypedQuantityContext.lean`, check one exact
-  common temporal context and two nontemporal inputs. Refuse an
-  independently changed or missing time.
+- `GL-W38-LANG01-CHANGE-03` depends on CHANGE-02. The fixture
+  checks exact same-clock and nontemporal comparisons. A changed
+  clock or one missing clock is refused independently.
+  [Typed context fixture](../tests/lean/accept/TypedQuantityContext.lean)
+- `GL-W38-LANG01-CHANGE-04` depends on CHANGE-02 and CHANGE-03.
+  In `Language/Types.lean`, bind checked source-span admission to the
+  exact original quantity comparison and its frame, coordinate and time.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
