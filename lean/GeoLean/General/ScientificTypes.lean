@@ -106,6 +106,30 @@ theorem DifferenceTransform.apply_zero {dimension : Nat} (transform : Difference
   funext i
   simp [DifferenceTransform.apply]
 
+/-- Reverse a difference transport by using its admitted inverse as the forward map. -/
+def DifferenceTransform.reverse {dimension : Nat} (transform : DifferenceTransform dimension) :
+    DifferenceTransform dimension where
+  matrix := transform.inverse
+  inverse := transform.matrix
+  left_inverse := transform.right_inverse
+  right_inverse := transform.left_inverse
+
+theorem DifferenceTransform.reverse_apply_apply {dimension : Nat}
+    (transform : DifferenceTransform dimension) (value : Fin dimension → ℚ) :
+    transform.reverse.apply (transform.apply value) = value := by
+  let forward : Matrix (Fin dimension) (Fin dimension) ℚ := transform.matrix
+  let backward : Matrix (Fin dimension) (Fin dimension) ℚ := transform.inverse
+  have inverseProduct : backward * forward = 1 := by
+    ext i j
+    simpa [backward, forward, Matrix.mul_apply, Matrix.one_apply] using transform.left_inverse i j
+  change backward.mulVec (forward.mulVec value) = value
+  rw [Matrix.mulVec_mulVec, inverseProduct, Matrix.one_mulVec]
+
+theorem DifferenceTransform.apply_reverse_apply {dimension : Nat}
+    (transform : DifferenceTransform dimension) (value : Fin dimension → ℚ) :
+    transform.apply (transform.reverse.apply value) = value :=
+  transform.reverse.reverse_apply_apply value
+
 /-- Admit the original extent and reference identities of a standalone vector type. -/
 def VectorType.check (source : SourceIndex) (length : Nat) (unit : GeoLean.Dimension)
     (frame domain : String) : Option VectorType :=
@@ -1613,6 +1637,8 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms uniqueValue_eq
 #print axioms numerical_fields_cannot_change_target
 #print axioms DifferenceTransform.apply_zero
+#print axioms DifferenceTransform.reverse_apply_apply
+#print axioms DifferenceTransform.apply_reverse_apply
 #print axioms TensorType.contract_unit
 #print axioms TypedBoundary.check_accepts
 #print axioms TypedBoundary.check_source
