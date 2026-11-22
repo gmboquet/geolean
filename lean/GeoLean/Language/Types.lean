@@ -226,6 +226,16 @@ def inferComparison (left right : Ty) : Option Ty :=
   | some _ => some .boolean
   | none => none
 
+theorem inferComparison_quantity_indices (left right : Unit)
+    (leftFrame rightFrame : Option FrameId) (leftCoordinate rightCoordinate : Option CoordinateId)
+    (leftTime rightTime : Option TimeId) :
+    inferComparison (.quantity left leftFrame leftCoordinate leftTime)
+        (.quantity right rightFrame rightCoordinate rightTime) = some .boolean ↔
+      left.type = right.type ∧ leftFrame = rightFrame ∧
+        leftCoordinate = rightCoordinate ∧ leftTime = rightTime := by
+  simp [inferComparison, compatibleNumeric, and_assoc]
+  split <;> simp_all
+
 def inferConditional (left right : Ty) : Option Ty := compatibleNumeric left right
 
 mutual
@@ -442,6 +452,18 @@ def checkPure (expression : Expr) : Option (Ty × Value) :=
     | _, _ => none
   else none
 
+theorem checkPure_retains_typing {expression type value}
+    (accepted : checkPure expression = some (type, value)) :
+    typeOf expression = some type ∧ denote expression = some value := by
+  unfold checkPure at accepted
+  split at accepted
+  · split at accepted
+    · rename_i actualType actualValue typed evaluated
+      cases accepted
+      exact ⟨typed, evaluated⟩
+    · contradiction
+  · contradiction
+
 structure SourcedExpr where
   span : SourceSpan
   expression : Expr
@@ -594,6 +616,8 @@ def nativeContract : Bool :=
 #print axioms negative_comparison_type
 #print axioms negative_conditional_type
 #print axioms negative_conditional_effect
+#print axioms inferComparison_quantity_indices
+#print axioms checkPure_retains_typing
 #print axioms positive_array_type
 #print axioms positive_affine_denotation
 #print axioms positive_interval
