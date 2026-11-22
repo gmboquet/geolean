@@ -1201,6 +1201,12 @@ formal consumers and preserve original theorem statements and provenance.
   both ingress fixtures. The local audit records exact matching limits,
   typed refusal outcomes, and complete checked receipt preservation.
   The installed candidate and the W06 and W07 handoffs remain open.
+- `GL-W40-A01-SCOPE` selects one fixed verifier and independently
+  reviewed versioned profile contract for both origin classes.
+  [Profile admission scope](../release/formal-handoffs/GL-W40-A01/local-origin-independent-admission.json)
+- `GL-W40-A01-CHANGE-01` depends on SCOPE. Define the exact profile
+  and approval references and prove the same admission requirement
+  applies to built-in and independently supplied profiles.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

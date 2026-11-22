@@ -1,0 +1,28 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W40-A01-SCOPE"
+    ],
+    "exit_evidence": "Both origin classes consume the same current independent review, authenticated host premise, fixed verifier and exact interface identities.",
+    "procedure": "Define the exact profile and review indices used by one origin-independent admission predicate. Prove that varying only the source origin classification leaves that predicate unchanged.",
+    "source": "lean/GeoLean/General/AuthorityEffects.lean",
+    "task": "GL-W40-A01-CHANGE-01"
+  },
+  "format": "geolean-local-origin-independent-admission/1",
+  "scope": {
+    "contracts": [
+      "scicert-profile-candidate/0.1",
+      "scicert-profile-admission-policy/0.1"
+    ],
+    "depends_on": [],
+    "obligation": "The same explicit independently approved profile obligations apply to an independently supplied profile and a built-in one under one fixed verifier.",
+    "remaining": [
+      "Host validation of approval, test and resource original records, and installed third-party admission.",
+      "Exact original source correspondence from GL-W39-A01-HANDOFF."
+    ],
+    "source": "lean/GeoLean/General/AuthorityEffects.lean",
+    "source_revision": "b2d40a44686272514252ad338fbb2ae7445ceb57",
+    "source_sha256": "sha256:03312a77e2531570edefe1eb7ccf2c868c9fcec2ffa6669081d12d52721410a1",
+    "task": "GL-W40-A01-SCOPE"
+  }
+}
