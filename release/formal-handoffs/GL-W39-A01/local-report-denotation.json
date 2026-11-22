@@ -1,15 +1,13 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W39-A01-CHANGE-01",
       "GL-W39-A01-CHANGE-04",
-      "GL-W39-A01-FIXTURE-POSITIVE",
-      "GL-W39-A01-FIXTURE-NEGATIVE"
+      "GL-W39-A01-CHANGE-05"
     ],
-    "exit_evidence": "The conditional original root retains the exact report and assumption. An otherwise valid request with a changed claim or dropped assumption fails.",
-    "procedure": "Wrap the exact original report in its allowed typed proof program. Use one explicit procedure-coverage assumption, a separate unchanged request and the exact root names, and run the original certificate entry.",
-    "source": "tests/lean/accept/OriginalMeanReport.lean",
-    "task": "GL-W39-A01-CHANGE-05"
+    "exit_evidence": "A staged parse recovers the exact original header and the claim is the same formula decoded through the normal byte entry.",
+    "procedure": "Separate original request metadata and claim payload parsing in the existing owned reader. Preserve the original grammar, identities, assumptions and normal decoder result.",
+    "source": "lean/GeoLean/Proof/Source.lean",
+    "task": "GL-W39-A01-CHANGE-06"
   },
   "format": "geolean-local-original-report-denotation/1",
   "original_mean_report_field_selection": {
@@ -215,5 +213,96 @@
     "source_revision": "9c3ede9d6cc1e7da7614c23853f591ef153a2ca7",
     "source_sha256": "sha256:e9e3313d05c13c47c0dd1933431d8809be5dd7494d841fd00acf184b7fc1b9cc",
     "task": "GL-W39-A01-SCOPE"
+  },
+  "staged_original_mean_report_graph_fixture": {
+    "audit": {
+      "GeoLean.OriginalMeanReportFixture.original_bytes_supply_observed_mean_rule": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_observed_arithmetic_checks_the_typed_report_graph": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_ordered_observations_and_center": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_packet_bytes_select_the_exact_ordered_graph": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_packet_has_expected_canonical_size": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_packet_retains_exact_root_and_ordered_graph": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_request_serializes_separately": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_shape_with_changed_center_fails_arithmetic": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_shape_with_too_small_radius_fails_arithmetic": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a716f8516ed4f1aa472685a4f1bc01818d503a48",
+    "command": "lake env lean -j 1 --tstack=65536 -M 8192 -o W39OriginalMeanReportGraph.olean tests/lean/accept/OriginalMeanReport.lean",
+    "depends_on": [
+      "GL-W39-A01-CHANGE-01",
+      "GL-W39-A01-CHANGE-04",
+      "GL-W39-A01-FIXTURE-POSITIVE",
+      "GL-W39-A01-FIXTURE-NEGATIVE"
+    ],
+    "diagnostic_sha256": "sha256:d0ace1829f6ee5c609b44dbedb83dca3c26c76e5ed416d1717421b9cdea6f53c",
+    "object_sha256": "sha256:eea857328521ef11780c8a0daa0b4cd6f89f2c3fbf71ade5a504765e882398a8",
+    "scope": "The 3,700 canonical original bytes select the exact report root and three original graph entries in order. The separate request serializes. A typed reification of the original observed report certifies the exact root and preserves its explicit uniform-box procedure assumption. Joining the original typed graph and separate request remains open.",
+    "source": "tests/lean/accept/OriginalMeanReport.lean",
+    "source_sha256": "sha256:286f88681596d21140e0c9c55a2f70692bf075aa3e6a25f670128980a27ed660",
+    "task": "GL-W39-A01-CHANGE-05"
   }
 }
