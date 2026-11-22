@@ -1,14 +1,60 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A03-CHANGE-01"
+      "GL-W44-A03-CHANGE-02"
     ],
-    "exit_evidence": "An audited selection theorem covers data-dependent enrolled choices and a separate theorem preserves idempotent event accounting.",
-    "procedure": "Use the projected shared-law risk plan to bound failure of any enrolled selector on the entire same-law union. Prove that a repeated registered event use leaves the charged failure union unchanged.",
-    "source": "lean/GeoLean/Statistics/AdaptiveRiskUse.lean",
-    "task": "GL-W44-A03-CHANGE-02"
+    "exit_evidence": "Audited per-ticket risk proofs consume the complete original stopping or importance premises and the exact law/event binding.",
+    "procedure": "Transport the exact selected registered stopping and importance driver premises to the ticket's common law and event. Require original scope, method roles, proof-backed event correspondence, and charged amount. Keep acquired sampling law separate.",
+    "source": "lean/GeoLean/Statistics/AdaptiveRiskWarrants.lean",
+    "task": "GL-W44-A03-CHANGE-03"
   },
   "format": "geolean-local-adaptive-risk-use-work/1",
+  "optional_selection_and_idempotence": {
+    "audit": {
+      "GeoLean.Statistics.AdaptiveRiskUse.Declaration.repeat_original_keeps_union": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.AdaptiveRiskUse.Selector.declined_has_no_issued_claim": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.AdaptiveRiskUse.Selector.issued_failure_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.AdaptiveRiskUse.Selector.issued_failure_in_declared_union": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "098f59124067e4a42b5e79f5e221eb66409a2a73",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44AdaptiveSelection.olean PROJECT/lean/GeoLean/Statistics/AdaptiveRiskUse.lean",
+    "compiled_object_sha256": "sha256:1c6b2d105312f917144cdac5e3ce725e6f87ea3337f09f5f97c8051493af0897",
+    "depends_on": [
+      "GL-W44-A03-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Statistics/AdaptiveRiskUse.lean",
+    "source_sha256": "sha256:9532718dbdbcddf17494acb66cf497522b0a96855b379326ba5842e26dac6ff1",
+    "statement": "Any issued data-dependent choice is one exact enrolled attempt. Its failure lies inside the same-law union of uniquely charged original events, and duplicating use of an enrolled event preserves that union. Declining to issue a claim supplies no realized claim.",
+    "task": "GL-W44-A03-CHANGE-02"
+  },
   "original_roles_and_tickets": {
     "audit": {
       "GeoLean.Statistics.AdaptiveRiskUse.Declaration.exact_ticket": {

@@ -97,7 +97,53 @@ theorem Declaration.exact_ticket {selected : Declaration} (valid : selected.Vali
       using valid.2.2.2.2.2.1
   exact List.inj_on_of_nodup_map uniqueEvent accepted.1 present (accepted.2.1.symm.trans exactMatch.1)
 
+/-- An adaptive selector may decline to make a claim. When it does issue a
+claim, its exact attempt and event come from the frozen candidate roster. -/
+structure Selector (Ω : Type*) (selected : Declaration) where
+  choose : Ω → Option Use
+  enrolled : ∀ ω use, choose ω = some use → use ∈ selected.uses
+
+def Selector.issuedFailure {Ω : Type*} {selected : Declaration} (selector : Selector Ω selected)
+    (resolve : SourceIndex → Set Ω) : Set Ω :=
+  {ω | ∃ use, selector.choose ω = some use ∧ ω ∈ resolve use.event}
+
+theorem Selector.issued_failure_in_declared_union {Ω : Type*} {selected : Declaration}
+    (selector : Selector Ω selected) (resolve : SourceIndex → Set Ω) :
+    selector.issuedFailure resolve ⊆ DependentRiskSource.eventUnion resolve selected.riskPlan.uses := by
+  intro ω ⟨use, chosen, failure⟩
+  exact ⟨use.event, List.mem_map.mpr ⟨use, selector.enrolled ω use chosen, rfl⟩, failure⟩
+
+theorem Selector.declined_has_no_issued_claim {Ω : Type*} {selected : Declaration}
+    (selector : Selector Ω selected) (resolve : SourceIndex → Set Ω) {ω : Ω}
+    (declined : selector.choose ω = none) : ω ∉ selector.issuedFailure resolve := by
+  rintro ⟨use, chosen, _⟩
+  rw [declined] at chosen
+  cases chosen
+
+open MeasureTheory
+
+theorem Selector.issued_failure_bound {Ω : Type*} [MeasurableSpace Ω] {selected : Declaration}
+    (valid : selected.Valid) (selector : Selector Ω selected)
+    (interpretation : DependentRiskSource.Interpretation (Ω := Ω) selected.riskPlan) :
+    Risk.Bound interpretation.law (selector.issuedFailure interpretation.event) (selected.riskPlan.total : ℝ) := by
+  letI := interpretation.probability
+  have included := selector.issued_failure_in_declared_union interpretation.event
+  exact ⟨(measureReal_mono included).trans (selected.riskPlan.dependent_union valid.2.2.2.2 interpretation).bound⟩
+
+theorem Declaration.repeat_original_keeps_union {Ω : Type*} (selected : Declaration)
+    (resolve : SourceIndex → Set Ω) {use : Use} (enrolled : use ∈ selected.uses) :
+    DependentRiskSource.eventUnion resolve (use.event :: selected.riskPlan.uses) =
+      DependentRiskSource.eventUnion resolve selected.riskPlan.uses := by
+  rw [DependentRiskSource.eventUnion_cons]
+  apply Set.union_eq_right.mpr
+  intro ω failure
+  exact ⟨use.event, List.mem_map.mpr ⟨use, enrolled, rfl⟩, failure⟩
+
 #print axioms Declaration.protected_use_disjoint
 #print axioms Declaration.exact_ticket
+#print axioms Selector.issued_failure_in_declared_union
+#print axioms Selector.declined_has_no_issued_claim
+#print axioms Selector.issued_failure_bound
+#print axioms Declaration.repeat_original_keeps_union
 
 end GeoLean.Statistics.AdaptiveRiskUse
