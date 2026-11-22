@@ -90,14 +90,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-E2E01-CHANGE-10",
-      "GL-W38-E2E01-CHANGE-12",
-      "GL-W38-E2E01-CHANGE-13"
+      "GL-W38-E2E01-CHANGE-14",
+      "GL-W38-SCI01-CHANGE-05"
     ],
-    "exit_evidence": "The scoped local study record links actual original groups, measure, joint law and fixtures, with remaining whole-study premises.",
-    "procedure": "Audit exact original study law and both coordinate transports. Record shared-group joint support and exact marginals, and the missing physical-time calibration and installed whole-study evidence.",
-    "source": "release/formal-handoffs/GL-W38-E2E01/local-chronology-target.json",
-    "task": "GL-W38-E2E01-CHANGE-14"
+    "exit_evidence": "An explicit calibration carries its own source, model identity, physical origin and positive scale. A nominal age conversion provides no such declaration.",
+    "procedure": "Define the separate exact assumptions for a positive affine model-time calibration from admitted calibration source and model identities, and prove both rational conversions are inverse.",
+    "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "task": "GL-W38-E2E01-CHANGE-15"
   },
   "exact_original_group_shared_draw_fixture": {
     "audit": {
@@ -308,6 +307,67 @@
     "task": "GL-W38-E2E01-CHANGE-11"
   },
   "format": "geolean-local-formal-scope/0.1",
+  "local_original_joint_chronology_audit": {
+    "audit": {
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.AcceptedDate.shared_age_law": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.DateCoordinates.canonical_group_law": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.DateCoordinates.original_age_law": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.replayOriginalCoordinates_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "build_command": "lake build +GeoLean.General.ScientificTypes +GeoLean.Language.Types +GeoLean.General.AuthorityEffects +GeoLean.Statistics.E2EChronologyObservations",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-10",
+      "GL-W38-E2E01-CHANGE-12",
+      "GL-W38-E2E01-CHANGE-13"
+    ],
+    "diagnostic_sha256": "sha256:5b9f75870d4d098781f7904947231698e1467ec4a1879a9ba85dbc235d531c4d",
+    "fixture_evidence_key": "exact_original_group_shared_draw_fixture",
+    "object_sha256": "sha256:e8f3b9bfd0e7e396e5412c7e48881305ff8cd7b6d8f8b376bf7be10df869956a",
+    "remaining": [
+      "Original calibration between model time and physical time, with clock or model identity bound separately",
+      "Original matched spatial fields and measured coordinate evidence",
+      "Independent installed whole-study context, replay and candidate correspondence"
+    ],
+    "scope": "The retained original date supports determine an actual finite group law. Both coordinate transports give the same canonical law. Same-group rows share one draw with exact marginals and zero mass off the diagonal.",
+    "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "source_revision": "155111bf99390060db0cf247b86e9cb795fca6e7",
+    "source_sha256": "sha256:00a66b3a07c5fcc759d7b4f112aad9b1c180e158d54126d49c431fc12683bb68",
+    "task": "GL-W38-E2E01-CHANGE-14"
+  },
   "original_canonical_chronology_target": {
     "audit": {
       "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.DateCoordinates.canonical_support": {
@@ -529,6 +589,15 @@
     "matched_source_fixture_and_runner_files": 796,
     "named_axiom_audits": 301,
     "source_revision": "2196f85ac501a9c64ab355d286bc3e7b22e127b7"
+  },
+  "standalone_suite_through_original_finite_age_laws": {
+    "accepted_proofs": 52,
+    "command": "python3 -B tools/check_lean.py --lake LAKE",
+    "diagnostic_sha256": "sha256:f8ac89101ebac0098da393fcd26cec4a5aab3516df22628665d95f8d173403e7",
+    "expected_rejections": 17,
+    "matched_source_fixture_and_runner_files": 798,
+    "named_axiom_audits": 301,
+    "source_revision": "78b7e5526d0f19af1441081e0eecee7938a52144"
   },
   "study_original_context_bytes_support": {
     "audit": {
