@@ -154,13 +154,12 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-46",
-      "GL-W38-A01-CHANGE-45"
+      "GL-W38-A01-CHANGE-47"
     ],
-    "exit_evidence": "Named positive norm-admission and three adverse typing proofs.",
-    "procedure": "Check an exact positive-weight energy norm on an H1 space and a weight-free Euclidean norm. Independently refuse zero energy weight, missing weighted norm weight, and a non-H1 energy space.",
-    "source": "tests/lean/accept/FunctionNormSource.lean",
-    "task": "GL-W38-A01-CHANGE-47"
+    "exit_evidence": "An audited finite space admission rule suitable for later law and variable adapters.",
+    "procedure": "Define the total finite scientific-space checker using positive extent and exact shared frame, domain and boundary. Prove the original tuple is admitted exactly when those structural conditions hold.",
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "task": "GL-W38-A01-CHANGE-48"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -431,6 +430,58 @@
       "source": "tests/lean/accept/ScientificDimensionSource.lean",
       "source_sha256": "sha256:5eace40b3a60fdcb7ef843eba2be72812458ecea683522841b6174730756d20f",
       "task": "GL-W38-A01-CHANGE-23"
+    },
+    "function_norm": {
+      "accepted": [
+        "positive energy weight on H1",
+        "unweighted Euclidean norm"
+      ],
+      "audit": {
+        "GeoLean.FunctionNormSourceFixture.missing_weighted_norm_weight_refused": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.FunctionNormSourceFixture.non_h1_energy_space_refused": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.FunctionNormSourceFixture.original_energy_and_euclidean_norms_admitted": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.FunctionNormSourceFixture.zero_energy_weight_refused": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "base_revision": "9b07ae83dcd46ebafd932d935b7d0107fcc63e63",
+      "command": "lake env lean -j 1 --tstack=65536 -o W38FunctionNormFixture.olean tests/lean/accept/FunctionNormSource.lean",
+      "depends_on": [
+        "GL-W38-A01-CHANGE-46",
+        "GL-W38-A01-CHANGE-45"
+      ],
+      "diagnostic_sha256": "sha256:fb5c2195053d159d66f9d97be533b9cdb0ce7b9b91c70d61b1acf0c4d035c6b6",
+      "object_sha256": "sha256:f20ed48d0dbf08d492ce0741aaedf75a3cdfb0da6057d0a45dd0718f17924a08",
+      "refusals": [
+        "zero energy weight",
+        "missing weighted Euclidean weight",
+        "continuous space for energy"
+      ],
+      "source": "tests/lean/accept/FunctionNormSource.lean",
+      "source_sha256": "sha256:ce1bdc4117c2e00f87002cc295da2760280b3f8ff98619171fe3d62c9eb22cf7",
+      "task": "GL-W38-A01-CHANGE-47"
     },
     "logical_elaboration": {
       "accepted_fuel": 4,
