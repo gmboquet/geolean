@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-SCI02-CHANGE-01"
+      "GL-W43-SCI02-CHANGE-02"
     ],
-    "exit_evidence": "Conditional uniform closure uncertainty and an exact coarse-to-average concentration formula on the admitted two-cell domain.",
-    "procedure": "Enclose the unresolved squared difference uniformly from the independently admitted original prior spread bound and the common reaction coefficient. Verify exact reconstruction of mean concentration from coarse mass and common volume.",
+    "exit_evidence": "A computable uniform enclosure of the selected real aggregate outputs from a reduced candidate.",
+    "procedure": "Bound a rational coarse solver candidate by the actual centered residual and unresolved closure radius. Convert that bound into conserved-product and mean-concentration errors.",
     "source": "lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
-    "task": "GL-W43-SCI02-CHANGE-02"
+    "task": "GL-W43-SCI02-CHANGE-03"
   },
   "exact_resolved_sum_and_retained_memory": {
     "audit": {
@@ -71,5 +71,37 @@
     "source": "lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
     "statement": "Average two nonnegative reaction cells with the same declared volume, duration and quadratic rate. The resolved sum retains an exact unresolved squared difference. Carry an independent bound on the original prior difference into a uniform closure interval; select its midpoint and propagate the candidate residual and closure uncertainty into average concentration and conserved product. The theorem covers every compatible resolved substep.",
     "task": "GL-W43-SCI02-SCOPE"
+  },
+  "uniform_centered_closure_and_readout": {
+    "audit": {
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair.Equations.average_reconstructed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair.Equations.closure_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "846d2e8387d0522c92ca3617770c8da6be685265",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43CoarseClosure.olean PROJECT/lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
+    "compiled_object_sha256": "sha256:1198c20bf80546e067a7481182a4939946de30b13206da739ac087d53b6bf94a",
+    "depends_on": [
+      "GL-W43-SCI02-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
+    "source_sha256": "sha256:85d6cad143f799aa2ce4747a3ebd92cee870b067fbbb67ace8008ab9344328d2",
+    "statement": "The retained original spread bound analytically bounds every admissible unresolved squared contribution. The midpoint and radius both equal the declared coefficient times the squared spread over four. The mean concentration reconstructs exactly from total mobile mass in the common volume.",
+    "task": "GL-W43-SCI02-CHANGE-02"
   }
 }
