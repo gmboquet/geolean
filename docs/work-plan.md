@@ -1694,9 +1694,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-SCI02-CHANGE-01` uses SCOPE and W43-SCI01-CHANGE-02.
   Derive the original two-cell reaction total and conservation. The
   unresolved difference has an exact recurrence and bounded magnitude.
-- `GL-W43-SCI02-CHANGE-02` uses CHANGE-01. Compute the centered
-  interval for the unresolved term from the original spread domain
-  and prove the exact mean concentration reconstruction.
+- `GL-W43-SCI02-CHANGE-02` uses CHANGE-01. Use the retained
+  original spread to compute the uniform closure interval, and
+  reconstruct actual mean concentration from aggregate mass and volume.
+- `GL-W43-SCI02-CHANGE-03` uses CHANGE-02. Combine the actual reduced
+  solver residual with the uniform closure uncertainty. Propagate the
+  resulting bound to average concentration and conserved product.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
