@@ -474,12 +474,46 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W38-A04-CHANGE-35",
+      "GL-W38-A04-CHANGE-36",
+      "GL-W38-A01-CHANGE-79"
+    ],
+    "exit_evidence": "Resolve every added exact name, update the construction rows and preserve the remaining installed-source requirements.",
+    "procedure": "Add the exact original difference transform round trips and vector and tensor source-index checkers to the declaration matrix.",
+    "source": "tests/lean/accept/DeclarationRootMatrix.lean",
+    "task": "GL-W38-A04-CHANGE-37"
+  },
+  "difference_transform_round_trips": {
+    "audit": {
+      "GeoLean.General.DifferenceTransform.apply_reverse_apply": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.DifferenceTransform.reverse_apply_apply": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "b05ffee5c58a66c812112c0e7cc68a2469773caf",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38DifferenceRoundtrip.olean PROJECT/lean/GeoLean/General/ScientificTypes.lean",
+    "compiled_object_sha256": "sha256:c427e20ccd348c75de86a99796f49c4e8bd0551590fa36957493884a40dba97a",
+    "depends_on": [
       "GL-W38-A04-CHANGE-11",
       "GL-W38-A04-CHANGE-34"
     ],
-    "exit_evidence": "The audited finite difference-frame transform and its inverse act on actual values in both directions.",
-    "procedure": "Apply the existing exact inverse matrix witnesses to an actual finite difference vector. Prove both origin-free frame round trips and preserve the exact finite coordinate extent.",
     "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:c8ef9aec6f5d8f9b0e290d8abe2abab8b4bec0d0079c18ef49629d18b6721de0",
+    "statement": "Both applications of the admitted forward and inverse matrices compose to the identity on actual dimension-indexed rational difference vectors.",
     "task": "GL-W38-A04-CHANGE-35"
   },
   "dimension_matrix": {
@@ -751,6 +785,80 @@
     "source": "tests/lean/accept/ScientificSpaceSource.lean",
     "source_sha256": "sha256:71aeb347562101ac504dcc08a4e0be295827ec0af971671f9e1893eb484352bf",
     "task": "GL-W38-A04-CHANGE-33"
+  },
+  "exact_rational_difference_transform_fixture": {
+    "audit": {
+      "GeoLean.TypedTensorContractionFixture.changed_domain_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.changed_extent_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.changed_frame_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.contraction_selects_exact_type": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.contraction_values_are_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.original_vector_check_retains_indices_and_carrier": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.shear_preserves_exact_rational_coordinates": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.shear_round_trips_on_original_values": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.zero_original_vector_extent_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "0780d886ca88e580788cff472b9a9eecea971639",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38RationalShearFixture.olean tests/lean/accept/TypedTensorContraction.lean",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-35"
+    ],
+    "diagnostic_sha256": "sha256:923b9503cce33b0059efa55259dac7913d055918216268a13b6c0eca722e86cd",
+    "object_sha256": "sha256:8fa91b6d22f1793af685ebbd9e1dd706a5d3e950b8cac4912979bf28261fc72d",
+    "scope": "The exact rational shear maps the original coordinates (2, 3) to (5, 3) and its inverse recovers (2, 3). Both composition orders are certified over actual vector values.",
+    "source": "tests/lean/accept/TypedTensorContraction.lean",
+    "source_sha256": "sha256:4b6563598f63f651f8392ed07ae3d87750a7f9b22280b0018d2bab0d84fd02b4",
+    "task": "GL-W38-A04-CHANGE-36"
   },
   "finite_squared_norm_fixture": {
     "audit": {

@@ -742,9 +742,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A04-CHANGE-35` depends on CHANGE-11 and CHANGE-34. Both
   orders of the original finite difference transform and its inverse
   yield the actual input vector. The two declaration audits are recorded.
-- `GL-W38-A04-CHANGE-36` depends on CHANGE-35. Verify a two-axis
-  shear and its inverse on the actual rational vector coordinates,
-  including exact expected components.
+- `GL-W38-A04-CHANGE-36` depends on CHANGE-35. The two-axis
+  rational shear sends (2, 3) to (5, 3) and recovers the original vector.
+  Both round-trip directions check on the actual finite carrier.
+- `GL-W38-A04-CHANGE-37` depends on CHANGE-35, CHANGE-36 and
+  `GL-W38-A01-CHANGE-79`. Resolve the new difference transform,
+  vector and tensor source-checking declarations in the matrix.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)

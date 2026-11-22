@@ -1,88 +1,90 @@
 {
+  "format": "geolean-declaration-root-matrix/1",
+  "scope": "Standalone source adapters and mathematical roots for W38-A04",
   "constructors": [
     {
       "constructor": "dimension",
+      "denotation": "GeoLean.Scientific.Dimensions.Exponents",
       "consumers": [
         {
-          "adapter_proofs": [
-            "GeoLean.Scientific.MeasureSource.integerDimension_exact",
-            "GeoLean.Scientific.MeasureSource.canonicalDimension_exact",
-            "GeoLean.Scientific.MeasureSource.canonicalDimension_source_unique"
-          ],
-          "input": "Seven ordered bounded integer SI axes",
-          "open": "Bind the selected installed measure statement and normalized rational dimension to the same original source.",
+          "source": "lean/GeoLean/Scientific/MeasureSource.lean",
           "reads": [
             "GeoLean.Scientific.MeasureSource.dimension?",
             "GeoLean.Scientific.MeasureSource.type?",
             "GeoLean.Scientific.MeasureSource.canonicalDimension?"
           ],
+          "input": "Seven ordered bounded integer SI axes",
+          "adapter_proofs": [
+            "GeoLean.Scientific.MeasureSource.integerDimension_exact",
+            "GeoLean.Scientific.MeasureSource.canonicalDimension_exact",
+            "GeoLean.Scientific.MeasureSource.canonicalDimension_source_unique"
+          ],
           "root": "GeoLean.Scientific.Measures.Ty.Valid",
-          "source": "lean/GeoLean/Scientific/MeasureSource.lean"
+          "open": "Bind the selected installed measure statement and normalized rational dimension to the same original source."
         },
         {
-          "adapter_proofs": [
-            "GeoLean.Scientific.DimensionSource.exponents_exact",
-            "GeoLean.Scientific.TypedFEMSource.declaration_axes_sound",
-            "GeoLean.Scientific.TypedFEMSource.quantityType_exact"
-          ],
-          "input": "Seven ordered rational texts for each declaration and quantity dimension",
-          "open": "Bind the installed integral and mean requests and their checked model and frame.",
+          "source": "lean/GeoLean/Scientific/TypedFEMSource.lean",
           "reads": [
             "GeoLean.Scientific.TypedFEMSource.declaration?",
             "GeoLean.Scientific.TypedFEMSource.type?",
             "GeoLean.Scientific.TypedFEMSource.integral?",
             "GeoLean.Scientific.TypedFEMSource.mean?"
           ],
+          "input": "Seven ordered rational texts for each declaration and quantity dimension",
+          "adapter_proofs": [
+            "GeoLean.Scientific.DimensionSource.exponents_exact",
+            "GeoLean.Scientific.TypedFEMSource.declaration_axes_sound",
+            "GeoLean.Scientific.TypedFEMSource.quantityType_exact"
+          ],
           "roots": [
             "GeoLean.Scientific.TypedFEM.IntegralClaim.denotation",
             "GeoLean.Scientific.TypedFEM.MeanClaim.coverage"
           ],
-          "source": "lean/GeoLean/Scientific/TypedFEMSource.lean"
+          "open": "Bind the installed integral and mean requests and their checked model and frame."
         },
         {
+          "source": "lean/GeoLean/Scientific/UnitScaleSource.lean",
+          "reads": [
+            "GeoLean.Scientific.UnitScaleSource.claim?",
+            "GeoLean.Scientific.UnitScaleSource.witness?"
+          ],
+          "input": "Original rational bases and dimension with bounded integer witness powers",
           "adapter_proofs": [
             "GeoLean.Scientific.UnitScaleSource.claim_exact",
             "GeoLean.Scientific.UnitScaleSource.witness_exact",
             "GeoLean.Scientific.UnitScaleSource.originalDocuments_sound"
           ],
-          "input": "Original rational bases and dimension with bounded integer witness powers",
-          "open": "Bind both originals and the actual scale root to the selected installed candidate.",
-          "reads": [
-            "GeoLean.Scientific.UnitScaleSource.claim?",
-            "GeoLean.Scientific.UnitScaleSource.witness?"
-          ],
           "root": "GeoLean.Scientific.UnitScale.Claim.denotation",
-          "source": "lean/GeoLean/Scientific/UnitScaleSource.lean"
+          "open": "Bind both originals and the actual scale root to the selected installed candidate."
         },
         {
+          "source": "lean/GeoLean/Scientific/UnitFEMMeanSource.lean",
+          "reads": [
+            "GeoLean.Scientific.UnitFEMMeanSource.claim?"
+          ],
+          "input": "Seven ordered rational texts in the original units field and typed base claim",
           "adapter_proofs": [
             "GeoLean.Scientific.DimensionSource.exponents_exact",
             "GeoLean.Scientific.TypedFEMSource.declaration_axes_sound",
             "GeoLean.Scientific.UnitFEMMeanSource.claim_units_source"
           ],
-          "input": "Seven ordered rational texts in the original units field and typed base claim",
-          "open": "Bind the full installed mean claim, physical frame and calibration to the same candidate.",
-          "reads": [
-            "GeoLean.Scientific.UnitFEMMeanSource.claim?"
-          ],
           "root": "GeoLean.Scientific.UnitFEMMean.Claim.denotation",
-          "source": "lean/GeoLean/Scientific/UnitFEMMeanSource.lean"
+          "open": "Bind the full installed mean claim, physical frame and calibration to the same candidate."
         }
       ],
       "declaration": "GeoLean.General.RationalDimension",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
-      "denotation": "GeoLean.Scientific.Dimensions.Exponents"
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean"
     },
     {
       "constructor": "affineUnit",
+      "declaration": "GeoLean.General.ResolvedAffineUnit",
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.Scientific.MeasureSource.unit?",
         "GeoLean.Scientific.Measures.toReference",
         "GeoLean.Scientific.MeasureSource.datum?",
         "GeoLean.Scientific.MeasureCalculation.Claim.denotation"
       ],
-      "declaration": "GeoLean.General.ResolvedAffineUnit",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "existing_adapters": [
         "GeoLean.Scientific.MeasureSource.affineUnitBytes_exact",
         "GeoLean.Scientific.MeasureSource.decodedUnit_reference_roundtrip",
@@ -95,12 +97,12 @@
     },
     {
       "constructor": "frame",
+      "declaration": "GeoLean.General.CoordinateFrame",
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.Scientific.TypedFEMSource.declaration?",
         "GeoLean.Scientific.FEMContext.Context"
       ],
-      "declaration": "GeoLean.General.CoordinateFrame",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "existing_adapters": [
         "GeoLean.Scientific.TypedFEMSource.declaration_axes_sound"
       ],
@@ -108,12 +110,12 @@
     },
     {
       "constructor": "vector",
+      "declaration": "GeoLean.General.VectorType",
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.VectorType.Carrier",
         "GeoLean.General.TensorType.contractValue"
       ],
-      "declaration": "GeoLean.General.VectorType",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "existing_adapters": [
         "GeoLean.General.VectorType.substitute_preserves_shape",
         "GeoLean.General.TensorType.contractValue_coordinate"
@@ -122,13 +124,13 @@
     },
     {
       "constructor": "tensor",
+      "declaration": "GeoLean.General.TensorType",
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.TensorType.contract?",
         "GeoLean.General.TensorType.contractValue",
         "GeoLean.General.checked_tensor_contraction_values"
       ],
-      "declaration": "GeoLean.General.TensorType",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "existing_adapters": [
         "GeoLean.General.TensorType.contract_exact",
         "GeoLean.General.TensorType.contract_indices",
@@ -139,12 +141,12 @@
     },
     {
       "constructor": "domain",
+      "declaration": "GeoLean.General.Domain",
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.RectangularDomain.membership",
         "GeoLean.FEM.Source.Family.Model.domain"
       ],
-      "declaration": "GeoLean.General.Domain",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "existing_adapters": [
         "GeoLean.General.RectangularDomain.fromBounds_exact"
       ],
@@ -152,12 +154,12 @@
     },
     {
       "constructor": "chart",
+      "declaration": "GeoLean.General.PhysicalChart",
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.PhysicalChart.Chart.map",
         "GeoLean.General.PhysicalChart.Chart.inverseMap"
       ],
-      "declaration": "GeoLean.General.PhysicalChart",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "existing_adapters": [
         "GeoLean.General.PhysicalChart.Chart.inverseMap_map"
       ],
@@ -165,12 +167,12 @@
     },
     {
       "constructor": "physicalChart",
+      "declaration": "GeoLean.General.BoundedAffinePhysicalChart",
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.BoundedAffinePhysicalChart.change_of_variables",
         "GeoLean.General.BoundedAffinePhysicalChart3.change_of_variables"
       ],
-      "declaration": "GeoLean.General.BoundedAffinePhysicalChart",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "existing_adapters": [
         "GeoLean.General.PhysicalChart.jacobian_positive",
         "GeoLean.General.PhysicalChart.physicalVolume_eq"
@@ -179,12 +181,12 @@
     },
     {
       "constructor": "boundary",
+      "declaration": "GeoLean.General.TypedBoundary",
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.PhysicalModel.typedBoundary",
         "GeoLean.FEM.DirichletGraph.Space"
       ],
-      "declaration": "GeoLean.General.TypedBoundary",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "existing_adapters": [
         "GeoLean.General.TypedBoundary.dirichlet_unit"
       ],
@@ -192,28 +194,28 @@
     },
     {
       "constructor": "space",
+      "declaration": "GeoLean.General.ScientificSpace",
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.ProbabilityLaw.parameterSpace",
         "GeoLean.General.ProbabilityLaw.sampleSpace",
         "GeoLean.General.ScientificSpace.vectorType"
       ],
-      "declaration": "GeoLean.General.ScientificSpace",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
+      "open": "Construct the actual function and measurement carriers beyond the exact fixed finite vector carrier.",
       "existing_adapters": [
         "GeoLean.General.ScientificSpace.checked_vector_type"
-      ],
-      "open": "Construct the actual function and measurement carriers beyond the exact fixed finite vector carrier."
+      ]
     },
     {
       "constructor": "functionSpace",
+      "declaration": "GeoLean.General.FunctionSpace",
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.FunctionNorm",
         "GeoLean.FEM.DirichletGraph.Space",
         "GeoLean.General.FunctionSpace.checked_p1_h1",
         "GeoLean.FEM.DirichletGraph.H1"
       ],
-      "declaration": "GeoLean.General.FunctionSpace",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "existing_adapters": [
         "GeoLean.General.FunctionNorm.energy_requires_h1"
       ],
@@ -221,6 +223,8 @@
     },
     {
       "constructor": "norm",
+      "declaration": "GeoLean.General.FunctionNorm",
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.Scientific.FEMContext.Field.energy",
         "GeoLean.Scientific.FEMContext.Field.l2",
@@ -228,8 +232,6 @@
         "GeoLean.General.FunctionNorm.l2SquaredValue",
         "GeoLean.General.FunctionNorm.energySquaredValue"
       ],
-      "declaration": "GeoLean.General.FunctionNorm",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "existing_adapters": [
         "GeoLean.General.FunctionNorm.energy_weight_positive",
         "GeoLean.General.L2SquaredTransport.physicalWeight_positive",
@@ -243,13 +245,13 @@
     },
     {
       "constructor": "randomVariable",
+      "declaration": "GeoLean.General.RandomVariable",
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.Scientific.Predicates.experimentSample",
         "GeoLean.Scientific.Predicates.experimentLaw",
         "GeoLean.General.RandomVariable.imagePMF"
       ],
-      "declaration": "GeoLean.General.RandomVariable",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "existing_adapters": [
         "GeoLean.Scientific.Predicates.experimentSample_eq",
         "GeoLean.Scientific.Predicates.experiment_sample_mean",
@@ -259,14 +261,14 @@
     },
     {
       "constructor": "law",
+      "declaration": "GeoLean.General.ProbabilityLaw",
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.Scientific.Predicates.experimentLaw",
         "GeoLean.Scientific.Predicates.MeanCoverage",
         "GeoLean.General.FiniteLawData.pmf",
         "GeoLean.General.FiniteLawData"
       ],
-      "declaration": "GeoLean.General.ProbabilityLaw",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "existing_adapters": [
         "GeoLean.Scientific.Predicates.meanCoverage_all_executions",
         "GeoLean.General.ProbabilityLaw.checked_mass_values"
@@ -275,13 +277,13 @@
     },
     {
       "constructor": "constitutive",
+      "declaration": "GeoLean.General.ConstitutiveLaw",
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.ConstitutiveLaw.flux_unit_from_contraction",
         "GeoLean.General.SteadyConservation",
         "GeoLean.General.ConstitutiveLaw.fluxValue"
       ],
-      "declaration": "GeoLean.General.ConstitutiveLaw",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "existing_adapters": [
         "GeoLean.General.ConstitutiveLaw.flux_unit_from_contraction",
         "GeoLean.General.ConstitutiveLaw.checked_flux_values"
@@ -290,6 +292,8 @@
     },
     {
       "constructor": "process",
+      "declaration": "GeoLean.General.SteadyConservation",
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.PhysicalModel.process",
         "GeoLean.FEM.Variational.Problem.IsSolution",
@@ -297,8 +301,6 @@
         "GeoLean.General.PhysicalModel.checked_mesh_hdiv",
         "GeoLean.FEM.SimplexIntegration.InHdivOn"
       ],
-      "declaration": "GeoLean.General.SteadyConservation",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "existing_adapters": [
         "GeoLean.General.SteadyConservation.source_matches_divergence",
         "GeoLean.General.PhysicalModel.process_is_declared",
@@ -309,13 +311,13 @@
     },
     {
       "constructor": "model",
+      "declaration": "GeoLean.General.PhysicalModel",
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.VariationalModel.solutionSet",
         "GeoLean.Scientific.FEMContext.target",
         "GeoLean.General.PhysicalModel.checked_mesh_residual"
       ],
-      "declaration": "GeoLean.General.PhysicalModel",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "existing_adapters": [
         "GeoLean.General.PhysicalModel.process_is_declared",
         "GeoLean.General.VariationalModel.solutionSet"
@@ -324,12 +326,12 @@
     },
     {
       "constructor": "target",
+      "declaration": "GeoLean.General.ResolvedVariationalTarget",
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.ResolvedVariationalTarget.values",
         "GeoLean.General.VariationalModel.outputTarget"
       ],
-      "declaration": "GeoLean.General.ResolvedVariationalTarget",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "existing_adapters": [
         "GeoLean.General.ResolvedVariationalTarget.nonunique_requires_setValued",
         "GeoLean.General.ResolvedVariationalTarget.actual_solution_exists"
@@ -338,12 +340,12 @@
     },
     {
       "constructor": "qoi",
+      "declaration": "GeoLean.General.TypedQoi",
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.VariationalModel.outputTarget",
         "GeoLean.FEM.Source.Integral.Claim.target"
       ],
-      "declaration": "GeoLean.General.TypedQoi",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "existing_adapters": [
         "GeoLean.General.TypedQoi.target_unit",
         "GeoLean.Scientific.TypedFEM.IntegralClaim.target_after_numerical_update"
@@ -352,12 +354,12 @@
     },
     {
       "constructor": "transport",
+      "declaration": "GeoLean.General.Transport",
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.Scientific.VariationalTransport.Transport.solutionSet",
         "GeoLean.General.ResolvedVariationalTarget.transportOutput"
       ],
-      "declaration": "GeoLean.General.Transport",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "existing_adapters": [
         "GeoLean.Scientific.VariationalTransport.Transport.outputTarget_image",
         "GeoLean.General.ResolvedVariationalTarget.transportOutput_exact"
@@ -366,12 +368,12 @@
     },
     {
       "constructor": "world",
+      "declaration": "GeoLean.General.World",
+      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.VariationalRealization",
         "GeoLean.General.ResolvedVariationalTarget.world_realizes_value"
       ],
-      "declaration": "GeoLean.General.World",
-      "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "existing_adapters": [
         "GeoLean.General.admitted_world_is_nonempty",
         "GeoLean.General.ResolvedVariationalTarget.world_realizes_value"
@@ -379,53 +381,9 @@
       "open": "Bind the physical realization and original assumptions to independent evidence authority."
     }
   ],
-  "continuation": {
-    "depends_on": [
-      "GL-W38-A04-CHANGE-35"
-    ],
-    "exit_evidence": "Exact expected vectors and both named round trips check in a finite fixture.",
-    "procedure": "Use two-dimensional coordinates and an invertible nonsymmetric shear to check exact transformed components and both directions.",
-    "source": "tests/lean/accept/TypedTensorContraction.lean",
-    "task": "GL-W38-A04-CHANGE-36"
-  },
-  "difference_transform_round_trips": {
-    "audit": {
-      "GeoLean.General.DifferenceTransform.apply_reverse_apply": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "passed": true,
-        "printed": true
-      },
-      "GeoLean.General.DifferenceTransform.reverse_apply_apply": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "passed": true,
-        "printed": true
-      }
-    },
-    "base_revision": "b05ffee5c58a66c812112c0e7cc68a2469773caf",
-    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38DifferenceRoundtrip.olean PROJECT/lean/GeoLean/General/ScientificTypes.lean",
-    "compiled_object_sha256": "sha256:c427e20ccd348c75de86a99796f49c4e8bd0551590fa36957493884a40dba97a",
-    "depends_on": [
-      "GL-W38-A04-CHANGE-11",
-      "GL-W38-A04-CHANGE-34"
-    ],
-    "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "source_sha256": "sha256:c8ef9aec6f5d8f9b0e290d8abe2abab8b4bec0d0079c18ef49629d18b6721de0",
-    "statement": "Both applications of the admitted forward and inverse matrices compose to the identity on actual dimension-indexed rational difference vectors.",
-    "task": "GL-W38-A04-CHANGE-35"
-  },
-  "format": "geolean-declaration-root-matrix/1",
   "registry": {
-    "body_sha256": "sha256:5ffb6eb8decea21ac04cb74581006827303147f33dc0deee6cfc95b8cdc92ac6",
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
     "declaration": "GeoLean.General.allConstructors",
-    "source": "lean/GeoLean/General/ScientificTypes.lean"
-  },
-  "scope": "Standalone source adapters and mathematical roots for W38-A04"
+    "body_sha256": "sha256:5ffb6eb8decea21ac04cb74581006827303147f33dc0deee6cfc95b8cdc92ac6"
+  }
 }
