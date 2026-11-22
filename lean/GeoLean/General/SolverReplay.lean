@@ -169,6 +169,20 @@ structure Consequences (originalPacket originalRequest : List UInt8) (limits : L
   derivedSolution : (Claim.mk result.requested.approximation result.radius).denotation
   solution : result.requested.denotation
 
+theorem Consequences.ieee_outward_residual_upper
+    {originalPacket originalRequest limits bits result data}
+    (accepted : Consequences originalPacket originalRequest limits bits result)
+    (profile : result.witness = .ieee data) :
+    ∃ upper,
+      IEEE.decode data.residualEnclosure.format data.residualEnclosure.upper = some upper ∧
+      (∑ i, residual data.linear.approximation i ^ 2) ≤ upper.rational ^ 2 := by
+  have arithmetic : ValidArithmetic data := by
+    simpa only [profile, Witness.arithmetic] using accepted.arithmetic
+  have numeric : Valid data.linear result.eta result.requested.radius := by
+    simpa only [profile, Witness.linear] using accepted.witnesses
+  exact ⟨arithmetic.checkedEnclosure.upper, arithmetic.checkedEnclosure.upperDecoded,
+    arithmetic.residual_squared_le_outward_upper numeric⟩
+
 theorem replay_sound {originalPacket originalRequest limits bits result}
     (accepted : replay originalPacket originalRequest limits bits = .ok result) :
     Consequences originalPacket originalRequest limits bits result := by
@@ -208,6 +222,7 @@ theorem replay_of_valid_witness {originalPacket originalRequest limits bits requ
 #print axioms computed_eta_preserves_validity
 #print axioms radius_within_request
 #print axioms computed_radius_valid
+#print axioms Consequences.ieee_outward_residual_upper
 #print axioms replay_sound
 #print axioms replay_of_valid_witness
 

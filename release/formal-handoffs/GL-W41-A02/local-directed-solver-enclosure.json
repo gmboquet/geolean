@@ -1,12 +1,13 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W41-A02-CHANGE-02"
+      "GL-W41-A02-SCOPE",
+      "GL-W41-A02-CHANGE-03"
     ],
-    "exit_evidence": "A named soundness theorem for the ordinary successful IEEE replay result, retaining its exact finite endpoint bits.",
-    "procedure": "Export the exact original IEEE upper endpoint and the derived residual inequality through the successful original packet and request replay consequences.",
-    "source": "lean/GeoLean/General/SolverReplay.lean",
-    "task": "GL-W41-A02-CHANGE-03"
+    "exit_evidence": "Exact original solver replay with the two expected binary32 words, rounded upper rational and derived squared residual consequence.",
+    "procedure": "Use the retained dominant CSR solver and separate request with a binary32 enclosure for the nonrepresentable residual radius 5/3. Check the exact adjacent endpoints and the stored-coordinate and squared-residual bounds.",
+    "source": "tests/lean/accept/DirectedSolverEnclosure.lean",
+    "task": "GL-W41-A02-FIXTURE-POSITIVE"
   },
   "exact_squared_residual_widening": {
     "audit": {
@@ -32,6 +33,38 @@
     "task": "GL-W41-A02-CHANGE-02"
   },
   "format": "geolean-local-directed-solver-enclosure/1",
+  "original_replay_exact_ieee_residual_upper": {
+    "audit": {
+      "GeoLean.General.SolverReplay.Consequences.ieee_outward_residual_upper": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.SolverReplay.replay_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f163bb7532a8c9b2ae18f64fa208945c8f728083",
+    "build_command": "In the pinned Lake environment and isolated GeoLean import tree with the exact checked SolverIEEESource.olean, lean -j 1 --tstack=65536 --root=PROJECT/lean -o W41OriginalDirectedReplay.olean PROJECT/lean/GeoLean/General/SolverReplay.lean",
+    "compiled_object_sha256": "sha256:cd5a6a5a9966727dcf072a1ee3049e477797e590c6908bbdfe3244e2376d4a1c",
+    "depends_on": [
+      "GL-W41-A02-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/General/SolverReplay.lean",
+    "source_sha256": "sha256:3cf87d0308bcd4857c81d27d865a0ba0e076ec281dc35ee7bdcc488a9b84db16",
+    "statement": "From successful original solver packet and independent request replay, the exact decoded IEEE upper word supplies a kernel-checked bound on the original discrete residual squared.",
+    "task": "GL-W41-A02-CHANGE-03"
+  },
   "replay_checked_signed_finite_endpoints": {
     "audit": {
       "GeoLean.General.SolverSource.ValidArithmetic.directed_rounding": {
