@@ -266,6 +266,59 @@ theorem CheckedEvent.preserves_due {model inventory event} (checked : CheckedEve
   | receipt pulse =>
     exact fun pending member => checked.admitted.2.2.1 pending (List.mem_of_mem_erase member)
 
+theorem Event.effect_clock (event : Event) (inventory : Inventory) :
+    (event.effect inventory).time = event.time := by cases event <;> rfl
+
+structure Inventory.Valid (inventory : Inventory) : Prop where
+  nonnegative : inventory.Nonnegative
+  lineage : inventory.Lineage
+  timely : inventory.NoOverdueAt inventory.time
+
+def Inventory.opening (time : ℚ) (stocks : Stocks) : Inventory := ⟨time, stocks, [], []⟩
+
+theorem Inventory.opening_valid (time : ℚ) {stocks : Stocks} (nonnegative : stocks.Nonnegative) :
+    (Inventory.opening time stocks).Valid := by
+  refine ⟨⟨nonnegative, by simp [Inventory.opening]⟩, ?_, ?_⟩
+  · constructor <;> simp [Inventory.opening]
+  · simp [Inventory.NoOverdueAt, Inventory.opening]
+
+inductive CheckedHistory (model : Model) : Inventory → List Event → Inventory → Type
+  | done (inventory : Inventory) : CheckedHistory model inventory [] inventory
+  | step {inventory terminal : Inventory} {event : Event} {remaining : List Event}
+      (head : CheckedEvent model inventory event)
+      (tail : CheckedHistory model (event.effect inventory) remaining terminal) :
+      CheckedHistory model inventory (event :: remaining) terminal
+
+def checkHistory (model : Model) (inventory : Inventory) :
+    (events : List Event) → Except Failure (Σ terminal, CheckedHistory model inventory events terminal)
+  | [] => .ok ⟨inventory, .done inventory⟩
+  | event :: remaining => do
+    let first ← CheckedEvent.check model inventory event
+    let ⟨terminal, rest⟩ ← checkHistory model (event.effect inventory) remaining
+    return ⟨terminal, .step first rest⟩
+
+theorem CheckedHistory.preserves {model opening events terminal}
+    (history : CheckedHistory model opening events terminal) (valid : opening.Valid) :
+    terminal.total = opening.total ∧ opening.time ≤ terminal.time ∧ terminal.Valid := by
+  induction history with
+  | done => exact ⟨rfl, le_rfl, valid⟩
+  | @step inventory terminal event remaining first _ next =>
+    have new : (event.effect inventory).Valid :=
+      ⟨Event.preserves_nonnegative first.admitted valid.nonnegative,
+        first.retains_lineage valid.lineage, first.preserves_due⟩
+    obtain ⟨conserved, later, final⟩ := next new
+    have monotone : inventory.time ≤ (event.effect inventory).time := by
+      rw [Event.effect_clock]
+      exact first.admitted.2.1
+    exact ⟨conserved.trans (Event.conserves first.admitted), monotone.trans later, final⟩
+
+theorem CheckedHistory.retains_dispatch {model opening events terminal}
+    (history : CheckedHistory model opening events terminal) {key : SourceIndex}
+    (seen : key ∈ opening.dispatched) : key ∈ terminal.dispatched := by
+  induction history with
+  | done => exact seen
+  | @step _ _ event _ _ _ next => exact next (event.retains_dispatch seen)
+
 #print axioms Stocks.debit_exact
 #print axioms Stocks.credit_exact
 #print axioms Inventory.launch_conserves
@@ -277,5 +330,8 @@ theorem CheckedEvent.preserves_due {model inventory event} (checked : CheckedEve
 #print axioms CheckedEvent.receipt_consumes_identity
 #print axioms Event.retains_dispatch
 #print axioms CheckedEvent.preserves_due
+#print axioms Inventory.opening_valid
+#print axioms CheckedHistory.preserves
+#print axioms CheckedHistory.retains_dispatch
 
 end GeoLean.Dynamics.TwoReservoirTransit

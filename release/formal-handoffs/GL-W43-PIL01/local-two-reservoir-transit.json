@@ -1,12 +1,52 @@
 {
-  "continuation": {
+  "actual_ordered_event_history": {
+    "audit": {
+      "GeoLean.Dynamics.TwoReservoirTransit.CheckedHistory.preserves": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.CheckedHistory.retains_dispatch": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Inventory.opening_valid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f2f77fc15969589a5f54b4b688173d908756778b",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43TransitHistory.olean PROJECT/lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+    "compiled_object_sha256": "sha256:9240497a7fb847c2c6c27958ab3631aaa956c6f17bc5c7aa55c427602a0729ee",
     "depends_on": [
       "GL-W43-PIL01-CHANGE-03"
     ],
-    "exit_evidence": "Executable proof-bearing history over all observed events and exact ordered settlement.",
-    "procedure": "Replay the complete ordered finite event list from the actual opening stock. Prove all event footprints preserve total, nonnegative physical stocks, unique retained original lineage, monotone clock and due-delivery obligation.",
     "source": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+    "source_sha256": "sha256:28ecb20cc2fe5e6188a42337b96212e7d925c8bb35f720037141becee89b7ecb",
+    "statement": "The whole original ordered event list is replayed from the declared opening stocks. True events preserve exact ledger mass and nonnegative stocks, chronological progress and pending lineage. Every previously dispatched identity stays in the original ledger.",
     "task": "GL-W43-PIL01-CHANGE-04"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W43-PIL01-CHANGE-04"
+    ],
+    "exit_evidence": "Public typed ledger replay with final exact mass, stock, lineage and closure theorems.",
+    "procedure": "Check the full independently selected clock, two route sources, opening stock and event roster. Enforce the selected event count and inclusive closing cutoff, retain still-future in-flight stock, and demand the exact complete terminal report.",
+    "source": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+    "task": "GL-W43-PIL01-CHANGE-05"
   },
   "exact_dispatch_and_delivery_conservation": {
     "audit": {
