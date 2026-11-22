@@ -1681,9 +1681,10 @@ formal consumers and preserve original theorem statements and provenance.
   changed spatial report or initial mass, absent or shifted volume
   reset, stale concentration, foreign rate, missed or excessive
   subcycles, insufficient residual cap and foreign terminal field.
-- `GL-W43-SCI01-AUDIT` uses both original replays. Retain the exact
-  spatial, implicit and volume scope and the actual rejection evidence.
-  Record outstanding continuum and installed proof obligations.
+- `GL-W43-SCI01-AUDIT` uses both original replays. Pin the actual
+  finite split path, real nonlinear and algebraic enclosure, total
+  mass and ten controls. Scientific original inputs, continuum and
+  splitting error, and W41-A01 and W42-A03 handoffs remain open.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
