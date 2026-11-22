@@ -256,6 +256,19 @@ theorem separate_original_bytes_reconstruct_exact_typed_request :
       simpa [typedRequest, source, index, root, assumptions] using
         GeoLean.Proof.Source.request_from_original_input opened claimRead
 
+private def selectedOriginalReportMatches : Option Bool := do
+  let (report, procedure) ← originalValues
+  let observed ← replay "1/2"
+  let selected ← GeoLean.Proof.Source.project 96 1 2 (typedRequest observed.val)
+    (Canonical.normalizeFast (packetValue report procedure))
+  return decide (selected = typedPacket observed.val)
+
+set_option maxRecDepth 12000 in
+set_option maxHeartbeats 5000000 in
+theorem original_graph_selects_exact_typed_report_and_procedure :
+    selectedOriginalReportMatches = some true := by
+  decide +kernel
+
 theorem original_packet_bytes_select_the_exact_ordered_graph :
     ∃ bytes, packetBytes = some bytes ∧ Fields.decodeBytes packetRosterFrom bytes graphLimits =
       some ([reportDigest], [assumptionDigest, coverageDigest, reportDigest]) := by
@@ -282,6 +295,7 @@ theorem original_packet_bytes_select_the_exact_ordered_graph :
 #print axioms staged_original_byte_request_retains_exact_references
 #print axioms staged_original_byte_request_keeps_the_original_report_claim
 #print axioms separate_original_bytes_reconstruct_exact_typed_request
+#print axioms original_graph_selects_exact_typed_report_and_procedure
 #print axioms original_packet_bytes_select_the_exact_ordered_graph
 
 end GeoLean.OriginalMeanReportFixture
