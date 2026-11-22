@@ -2220,9 +2220,12 @@ formal consumers and preserve original theorem statements and provenance.
   prospective whole-event or whole-site evidence route. The
   [pilot endpoint ledger](../release/formal-handoffs/GL-W44-PIL01/local-pilot-endpoint-risk.json)
   specifies frozen criteria, separate decisions, conditional risk and audit.
-- `GL-W44-PIL01-CHANGE-01` uses PIL01-SCOPE. Define the required endpoint
-  roles and prove distinct original whole-block support, with exact regime,
-  lead and event/no-event labels.
+- `GL-W44-PIL01-CHANGE-01` uses PIL01-SCOPE. Each selected domain,
+  regime and lead has distinct required endpoints and eligible whole
+  physical blocks, with explicit no-event controls.
+- `GL-W44-PIL01-CHANGE-02` uses PIL01-CHANGE-01. Apply exact per-endpoint
+  thresholds, minimum independent support, declared timing and
+  frequentist authority to separate pass, adverse and open results.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

@@ -1,14 +1,45 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-PIL01-SCOPE"
+      "GL-W44-PIL01-CHANGE-01"
     ],
-    "exit_evidence": "Kernel proof binds eligible original roles and protected physical identities with distinct regime, lead and event/no-event labels.",
-    "procedure": "Define mandatory per-domain endpoint roles and the exact prospective whole-block support registry. Prove role completeness and no duplicate protected block counting.",
+    "exit_evidence": "Prove passed endpoints meet the registered scalar decision for every enclosed value, and inadequate or wrong-authority evidence cannot pass.",
+    "procedure": "Bind exact original metric type, threshold direction, prospective minimum independent support and power, procedure and lawful timing/evidence profile. Compute exact interval verdicts and preserve adverse or open evidence.",
     "source": "lean/GeoLean/Statistics/PilotEndpointRisk.lean",
-    "task": "GL-W44-PIL01-CHANGE-01"
+    "task": "GL-W44-PIL01-CHANGE-02"
   },
   "format": "geolean-local-pilot-endpoint-risk-work/1",
+  "required_pilot_endpoints_and_support": {
+    "audit": {
+      "GeoLean.Statistics.PilotEndpointRisk.Cohort.exact_endpoint_registration": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PilotEndpointRisk.Cohort.whole_block_eligible_once": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "1aa421fbe8a069ec1ec577c165da06849e03cf37",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44PilotEndpointRoster.olean PROJECT/lean/GeoLean/Statistics/PilotEndpointRisk.lean",
+    "compiled_object_sha256": "sha256:19617f770692cdc61cbc45c539f2cad9de1f236f460ff5b29047687bb1920456",
+    "depends_on": [
+      "GL-W44-PIL01-SCOPE"
+    ],
+    "source": "lean/GeoLean/Statistics/PilotEndpointRisk.lean",
+    "source_sha256": "sha256:d1ad7adb6691d0f0e72b233a06a0fe16a3813dff1cf2560d1c87e4ed0d7eabb8",
+    "statement": "Every selected domain, regime and lead has its mandatory separate endpoint registrations, including no-event controls, conditional spread, species, toxins, pathway/timing and reservoir charge/dry-hole distinctions. Each protected input resolves to one registered whole physical block and receives one incidence in its endpoint, with the exact event/control applicability.",
+    "task": "GL-W44-PIL01-CHANGE-01"
+  },
   "scope": {
     "contract": "geolean-pilot-endpoint-risk-request/1",
     "depends_on": [],
