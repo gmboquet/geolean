@@ -1,4 +1,5 @@
 import GeoLean.FEM.SourceWire
+import Mathlib.Tactic.Eval
 
 namespace GeoLean.GeneralSimplexReplayFixture
 open GeoLean.FEM.Source GeoLean.FEM.Source.Wire
@@ -74,8 +75,70 @@ theorem original_real_mesh_retains_both_tetrahedra_and_weak_claim :
   · rw [coordinate second, originalSecond]
     norm_num
 
+private theorem refusesUnreadableRequest {source demand : List UInt8} {dimension : Nat}
+    (unreadable : Fields.decodeBytes (decodeClaim 4096 dimension) demand limits = none) :
+    replay source demand limits 4096 dimension = .error .request := by
+  unfold replay
+  split
+  · rfl
+  · rename_i _ decoded
+    rw [unreadable] at decoded
+    contradiction
+
+theorem wrong_ambient_dimension_refused :
+    replay (bytes packetSource) (bytes requestSource) limits 4096 1 = .error .request :=
+  refusesUnreadableRequest (by decide +kernel)
+
+private theorem refusesInvalid {source demand : List UInt8} {data : Packet} {selected : Claim}
+    (packetRead : Fields.decodeBytes (decodePacket 4096 2) source limits = some data)
+    (claimRead : Fields.decodeBytes (decodeClaim 4096 2) demand limits = some selected)
+    (same : data.model = selected.model ∧ data.candidate = selected.candidate)
+    (invalid : ¬ data.witness.Valid data.model data.candidate 2) :
+    replay source demand limits 4096 2 = .error .numerical := by
+  rw [replay_decoded_inputs packetRead claimRead, checkDecoded, dif_pos same, dif_neg invalid]
+  rfl
+
+private def flatPacket : String := eval% (packetSource.replace r#"["2/1","0/1","1/1"]"# r#"["2/1","0/1","0/1"]"#)
+private def flatClaim : String := eval% (requestSource.replace r#"["2/1","0/1","1/1"]"# r#"["2/1","0/1","0/1"]"#)
+
+theorem degenerate_second_original_cell_refused :
+    replay (bytes flatPacket) (bytes flatClaim) limits 4096 2 = .error .numerical := by
+  let degenerate := {model with points := model.points.set 7 [2, 0, 0]}
+  apply refusesInvalid (data := {packet with model := degenerate}) (selected := {claim with model := degenerate})
+  · decide +kernel
+  · decide +kernel
+  · exact ⟨rfl, rfl⟩
+  · decide +kernel
+
+private def swappedPacket : String := eval% (packetSource.replace r#""loads":["3/1","6/1"]"# r#""loads":["6/1","3/1"]"#)
+private def swappedClaim : String := eval% (requestSource.replace r#""loads":["3/1","6/1"]"# r#""loads":["6/1","3/1"]"#)
+
+theorem swapped_cell_loads_refused_with_same_flux :
+    replay (bytes swappedPacket) (bytes swappedClaim) limits 4096 2 = .error .numerical := by
+  let swapped := {model with loads := [6, 3]}
+  apply refusesInvalid (data := {packet with model := swapped}) (selected := {claim with model := swapped})
+  · decide +kernel
+  · decide +kernel
+  · exact ⟨rfl, rfl⟩
+  · decide +kernel
+
+private def wrappedMate : String :=
+  eval% (packetSource.replace r#""mates":[0,1,2,3,4,5,6,7]"# r#""mates":[8,1,2,3,4,5,6,7]"#)
+
+theorem out_of_range_pairing_slot_refused :
+    replay (bytes wrappedMate) (bytes requestSource) limits 4096 2 = .error .numerical := by
+  let invalidGeometry := {geometry with mates := [8, 1, 2, 3, 4, 5, 6, 7]}
+  apply refusesInvalid (data := {packet with witness := {witness with geometry := invalidGeometry}})
+    (selected := claim) _ request_loaded ⟨rfl, rfl⟩
+  · decide +kernel
+  · decide +kernel
+
 #print axioms original_three_dimensional_mesh_replayed
 #print axioms two_independent_cell_loads_and_exact_residual
 #print axioms original_real_mesh_retains_both_tetrahedra_and_weak_claim
+#print axioms wrong_ambient_dimension_refused
+#print axioms degenerate_second_original_cell_refused
+#print axioms swapped_cell_loads_refused_with_same_flux
+#print axioms out_of_range_pairing_slot_refused
 
 end GeoLean.GeneralSimplexReplayFixture
