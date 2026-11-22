@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-LIMITS-CHANGE-01"
+      "GL-W43-LANG01-LIMITS-CHANGE-02"
     ],
-    "exit_evidence": "Typed exact real interpretation and attained unique value of both noncommuting limit orders.",
-    "procedure": "Construct both actual iterated limits as distinct ordered propositions and prove the result is uniquely zero and one under the corresponding order.",
+    "exit_evidence": "Exact nontemporal static solver and a proof-bearing unique-witness or valid infeasible verdict.",
+    "procedure": "Provide a separately named static coupled sum-and-difference equation with optional exact pinned component. Compute the unique real solution or prove typed infeasibility without inventing a clock.",
     "source": "lean/GeoLean/Dynamics/ModelRelationLimits.lean",
-    "task": "GL-W43-LANG01-LIMITS-CHANGE-02"
+    "task": "GL-W43-LANG01-LIMITS-CHANGE-03"
   },
   "format": "geolean-local-model-relation-limits/1",
   "inner_limits_of_actual_normalized_response": {
@@ -63,5 +63,37 @@
     "source": "lean/GeoLean/Dynamics/ModelRelationLimits.lean",
     "statement": "Implement the SCL-116 exact bounded normalized regulator/cutoff relation epsilon*N/(1+epsilon*N), with finite evaluation distinct from the two independently ordered iterated limits. Bind source and target, observable, selected regulator, cutoff, regime and original mathematical authority. Also support a separately declared static coupled algebraic equality without a time coordinate.",
     "task": "GL-W43-LANG01-LIMITS-SCOPE"
+  },
+  "unique_noncommuting_real_iterated_limits": {
+    "audit": {
+      "GeoLean.Dynamics.ModelRelationLimits.LimitOrder.exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ModelRelationLimits.iterated_limits_do_not_commute": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "56c424c0891c15338ff2debabe90897805564366",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43OrderedModelLimits.olean PROJECT/lean/GeoLean/Dynamics/ModelRelationLimits.lean",
+    "compiled_object_sha256": "sha256:64052837140dec9f229f60e8bc57c6640c668d7f7dda6c5ec8b94f3a0be1edaf",
+    "depends_on": [
+      "GL-W43-LANG01-LIMITS-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Dynamics/ModelRelationLimits.lean",
+    "source_sha256": "sha256:ec0fcbccbbebd4e102889bd071cad790c5e7801c410d6cb1baab4d00d26f9606",
+    "statement": "Each limit-order proposition requires its actual family of inner limits and independent outer limit. The regulator-then-cutoff order has unique result zero, and the reverse order has unique result one.",
+    "task": "GL-W43-LANG01-LIMITS-CHANGE-02"
   }
 }

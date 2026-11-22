@@ -1831,8 +1831,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-LANG01-LIMITS-CHANGE-01` uses LIMITS-SCOPE. The actual
   exact response has distinct inner limits for fixed finite cutoff
   and fixed positive regulator. Rational values realize the same law.
-- `GL-W43-LANG01-LIMITS-CHANGE-02` uses LIMITS-CHANGE-01. Define the
-  two ordered real propositions and prove their unique values.
+- `GL-W43-LANG01-LIMITS-CHANGE-02` uses LIMITS-CHANGE-01. Each
+  order has actual inner and outer filter meaning. Their unique
+  values are zero and one, respectively.
+- `GL-W43-LANG01-LIMITS-CHANGE-03` uses LIMITS-CHANGE-02. Define
+  the separate nontemporal coupled algebraic equation and prove
+  its unique real solution or exact infeasibility.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
