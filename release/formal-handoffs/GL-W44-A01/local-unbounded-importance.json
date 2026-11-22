@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A01-RARE-CHANGE-07"
+      "GL-W44-A01-RARE-CHANGE-08"
     ],
-    "exit_evidence": "A verified nonconstant real target and proposal with a measurable finite event-local importance density.",
-    "procedure": "Build the continuous unit-interval Lebesgue proposal and the density (3/4)*x^(-1/4). Prove the exact normalization and local restriction lemma from original selected events.",
+    "exit_evidence": "Audited exact first and second moments on the continuous selected event.",
+    "procedure": "Express the selected event weight by its actual measurable indicator and prove its square has exponent -1/2. Integrate the exact event and its square to derive probability 1/8, second moment 9/32 and square integrability.",
     "source": "lean/GeoLean/Statistics/PowerLawRareEvent.lean",
-    "task": "GL-W44-A01-RARE-CHANGE-08"
+    "task": "GL-W44-A01-RARE-CHANGE-09"
   },
   "event_local_support_and_likelihood_expectation": {
     "audit": {
@@ -108,6 +108,74 @@
     "source_sha256": "sha256:2f2256fe3c4ffb323d5a24cdf581df33dba2c697b42a48b12233d734e223770c",
     "statement": "The sample mean is the exact normalized sum of the selected proposal coordinates. It remains square integrable, has expectation equal to the target probability and has variance exactly equal to single-draw variance divided by the positive count.",
     "task": "GL-W44-A01-RARE-CHANGE-03"
+  },
+  "normalized_continuous_proposal_and_target": {
+    "audit": {
+      "GeoLean.Statistics.PowerLawRareEvent.eventDensity": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PowerLawRareEvent.powerDensity_integrable": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PowerLawRareEvent.powerDensity_integral": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PowerLawRareEvent.powerDensity_measurable": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PowerLawRareEvent.proposal_normalized": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PowerLawRareEvent.target_normalized": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "205a227290ad243804b17844f4e587e28d04ecbf",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44PowerLawTarget.olean PROJECT/lean/GeoLean/Statistics/PowerLawRareEvent.lean",
+    "compiled_object_sha256": "sha256:154122ff9ef9add54a9f7c953667270d052a2f29bcee51e001160d876a1b2e14",
+    "depends_on": [
+      "GL-W44-A01-RARE-CHANGE-07"
+    ],
+    "source": "lean/GeoLean/Statistics/PowerLawRareEvent.lean",
+    "source_sha256": "sha256:5e120d504084d9cad4e420ae58250b27d742e355a92145182baaa2430ed445e2",
+    "statement": "A unit-interval continuous Lebesgue proposal and the explicit power-law target are normalized. The measurable power density integrates to the exact power CDF. Its indicator on each selected interval yields the exact restricted target under the proposal measure.",
+    "task": "GL-W44-A01-RARE-CHANGE-08"
   },
   "original_rare_event_policy_and_risk": {
     "audit": {
