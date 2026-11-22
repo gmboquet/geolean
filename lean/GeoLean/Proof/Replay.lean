@@ -108,4 +108,31 @@ theorem Checked.bound_identities {hash packet requestBytes limits bits formulaFu
         List.mem_map.mpr ⟨entry, member, rfl⟩
       exact checked.hashes (objectRequest entry) (by rw [← exactRequests]; simp [found])
 
+/-- Reuse the checked proof under another digest provider on the same retained preimages. -/
+def Checked.rebindHash {hash replacement : List UInt8 → String}
+    {packet requestBytes limits bits formulaFuel graphFuel inputs}
+    (checked : Checked hash packet requestBytes limits bits formulaFuel graphFuel inputs)
+    (agree : ∀ request ∈ checked.requests, replacement request.preimage = hash request.preimage) :
+    Checked replacement packet requestBytes limits bits formulaFuel graphFuel inputs where
+  request := checked.request
+  view := checked.view
+  request_decoded := checked.request_decoded
+  view_decoded := checked.view_decoded
+  requests := checked.requests
+  exact_preimages := checked.exact_preimages
+  hashes := fun request member => (agree request member).trans (checked.hashes request member)
+  leaves := checked.leaves
+  inventory_valid := checked.inventory_valid
+  root := checked.root
+
+theorem Checked.rebound_sound {hash replacement : List UInt8 → String}
+    {packet requestBytes limits bits formulaFuel graphFuel inputs}
+    (checked : Checked hash packet requestBytes limits bits formulaFuel graphFuel inputs)
+    (agree : ∀ request ∈ checked.requests, replacement request.preimage = hash request.preimage) :
+    Logic.holds Program.atomMeaning (Program.assumption checked.view.selected.declarations)
+      checked.request.assumptions () → Logic.meaning Program.atomMeaning checked.request.claim () :=
+  (checked.rebindHash agree).sound
+
+#print axioms Checked.rebound_sound
+
 end GeoLean.Proof.Replay

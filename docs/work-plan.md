@@ -1163,8 +1163,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W39-A02-SCOPE` selects the exact checked graph replay and
   the host digest function's retained input preimages.
   [Original graph trust scope](../release/formal-handoffs/GL-W39-A02/local-replay-trust.json)
-- `GL-W39-A02-CHANGE-01` depends on SCOPE. Rebind the same checked
-  proof to a host digest function that agrees on its retained preimages.
+- `GL-W39-A02-CHANGE-01` depends on SCOPE. Agreement on the exact
+  retained preimages preserves the original checked data and typed proof.
+- `GL-W39-A02-FIXTURE-POSITIVE` uses SCOPE and CHANGE-01.
+  Rebind the retained original graph to a provider that agrees on those
+  exact preimages and check the same request and proof identities.
 - `GL-W39-A03-SCOPE` selects object and original-byte ingress under
   one exact limits record. Legacy authority and assumption migration
   retain their separate original proof obligation.

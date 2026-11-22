@@ -1,12 +1,35 @@
 {
-  "continuation": {
+  "checked_exact_host_hash_preimage_boundary": {
+    "audit": {
+      "GeoLean.Proof.Replay.Checked.rebound_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "92ceaa0b61200a4c85bc38411e1cad8f711abb01",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W39ReplayBoundHashProvider.olean PROJECT/lean/GeoLean/Proof/Replay.lean",
+    "compiled_object_sha256": "sha256:aaf715abfe1f0c28dccc55af299a238bd3f5434a973f1d8fe20e7a0323f36637",
     "depends_on": [
       "GL-W39-A02-SCOPE"
     ],
-    "exit_evidence": "The same attributed typed theorem follows from the rebound original record. No source echo or supplied proof text changes the checked semantics.",
-    "procedure": "Rebind a checked original replay from one host digest function to another that agrees on every retained preimage. Preserve the same original data, selected proof, and exact source and assumptions.",
     "source": "lean/GeoLean/Proof/Replay.lean",
+    "source_sha256": "sha256:050c09d77444ea6b9f483a423e837119fa8c3ff4b30c8d1095092f7e1aca2220",
+    "statement": "Changing the abstract host digest provider subject to agreement on every exact retained preimage preserves the original checked replay and typed theorem with its original assumption scope.",
     "task": "GL-W39-A02-CHANGE-01"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W39-A02-CHANGE-01"
+    ],
+    "exit_evidence": "The replacement preserves the exact original checked report or proof claim and named dependencies.",
+    "procedure": "Reuse the actual retained small original program and rebind its checked result to a replacement provider agreeing on only retained original preimages.",
+    "source": "tests/lean/accept/ProofProgramScope.lean",
+    "task": "GL-W39-A02-FIXTURE-POSITIVE"
   },
   "format": "geolean-local-proof-replay-trust/1",
   "scope": {
