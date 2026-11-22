@@ -2633,7 +2633,8 @@
     "lean/GeoLean/UQ/DissipativeWindowMean.lean": {
       "source": "scicert/proofs/SciCert/UQ/DissipativeWindowMean.lean",
       "upstream_sha256": "fb57f2cfdedf085cae901177cc5b698dee1f6b29214191fc3a75f8e11d6620ab",
-      "standalone_sha256": "98611795aa50f74fd32eb4e8476365efca0f0aef7ea15fd73da1944b00a7a3e7"
+      "standalone_sha256": "ec3250cb11f4fea6f7379b0ff6ee8769341fafbf87a9dc2da0a90c0346ccd7f9",
+      "adaptation": "Uses the shared audited DissipativeDecay.exponential_average theorem without repeating its proof."
     },
     "lean/GeoLean/UQ/DissipativeWindowOriginals.lean": {
       "source": "scicert/proofs/SciCert/UQ/DissipativeWindowOriginals.lean",

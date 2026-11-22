@@ -1728,9 +1728,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-SCI03-CHANGE-01` uses SCOPE. Prove exact adjacent real
   interval mean composition with both selected durations and an
   independent error on each side of the transition.
-- `GL-W43-SCI03-CHANGE-02` uses CHANGE-01. Bind the declared local
-  startup and damping margin to a supported true affine solution.
-  Prove the computed rational transient for each local window.
+- `GL-W43-SCI03-CHANGE-02` uses CHANGE-01. The admitted scalar
+  signal solves the selected linear decay equation. Local spin-up
+  uses its own exact origin and positive margin, and the verified
+  rational transient decreases with elapsed start and window length.
+- `GL-W43-SCI03-CHANGE-03` uses CHANGE-02. Translate the proof
+  to the actual physical clock and independently account for the
+  mean bias between the real response and the selected decay law.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

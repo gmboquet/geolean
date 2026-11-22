@@ -1,5 +1,5 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Tactic
+import GeoLean.Dynamics.DissipativeDecay
+import GeoLean.General.ScientificTypes
 
 /-! Exact duration weighting across one independently selected regime change. -/
 namespace GeoLean.Dynamics.RegimeWindowStatistics
@@ -65,8 +65,115 @@ theorem adjacent_window_enclosure {response : ℝ → ℝ} {start change finish 
   rw [integralMean_adjacent before after before_integrable after_integrable]
   exact weightedMean_error (sub_pos.mpr before) (sub_pos.mpr after) left right
 
+open GeoLean.General (SourceIndex)
+open GeoLean.Dynamics.DissipativeDecay (exponential_average)
+
+structure Regime where
+  lawSource : SourceIndex
+  origin : ℚ
+  supportFinish : ℚ
+  start : ℚ
+  finish : ℚ
+  center : ℚ
+  scale : ℚ
+  initialRadius : ℚ
+  margin : ℚ
+  discretizationBias : ℚ
+  deriving DecidableEq
+
+def Regime.duration (regime : Regime) : ℚ := regime.finish - regime.start
+def Regime.elapsedStart (regime : Regime) : ℚ := regime.start - regime.origin
+def Regime.elapsedFinish (regime : Regime) : ℚ := regime.finish - regime.origin
+
+def Regime.Valid (regime : Regime) : Prop :=
+  regime.origin ≤ regime.start ∧ regime.start < regime.finish ∧ regime.finish ≤ regime.supportFinish ∧
+    0 < regime.scale ∧ 0 ≤ regime.initialRadius ∧ 0 < regime.margin ∧ 0 ≤ regime.discretizationBias
+
+instance (regime : Regime) : Decidable regime.Valid := by
+  unfold Regime.Valid
+  infer_instance
+
+def Regime.spinUp (regime : Regime) : ℚ :=
+  1 / (1 + regime.margin * regime.elapsedStart)
+
+def Regime.averaging (regime : Regime) : ℚ :=
+  min 1 (1 / (regime.margin * regime.duration))
+
+def Regime.transient (regime : Regime) : ℚ :=
+  regime.scale * regime.initialRadius * regime.spinUp * regime.averaging
+
+noncomputable def Regime.elapsedSignal (regime : Regime) (initial : ℝ) (time : ℝ) : ℝ :=
+  (regime.center : ℝ) + (initial - (regime.center : ℝ)) * Real.exp (-((regime.margin : ℝ) * time))
+
+theorem Regime.elapsedSignal_solves (regime : Regime) (initial time : ℝ) :
+    regime.elapsedSignal initial 0 = initial ∧
+    HasDerivAt (regime.elapsedSignal initial)
+      (-((regime.margin : ℝ) * (regime.elapsedSignal initial time - (regime.center : ℝ)))) time := by
+  constructor
+  · simp [Regime.elapsedSignal]
+  · have exponential := ((hasDerivAt_id time).const_mul (-(regime.margin : ℝ))).exp
+    have solution := (exponential.const_mul (initial - (regime.center : ℝ))).const_add (regime.center : ℝ)
+    convert solution using 1
+    · funext x
+      simp [Regime.elapsedSignal]
+    · simp [Regime.elapsedSignal] <;> ring
+
+theorem Regime.dissipative_mean {regime : Regime} (valid : regime.Valid) (initial : ℝ)
+    (initial_error : |initial - (regime.center : ℝ)| ≤ (regime.scale : ℝ) * (regime.initialRadius : ℝ)) :
+    |integralMean (regime.elapsedSignal initial) (regime.elapsedStart : ℝ) (regime.elapsedFinish : ℝ) -
+      (regime.center : ℝ)| ≤ (regime.transient : ℝ) := by
+  obtain ⟨origin, ordered, _, _, _, damping, _⟩ := valid
+  let start := (regime.elapsedStart : ℝ)
+  let finishTime := (regime.elapsedFinish : ℝ)
+  let k := (regime.margin : ℝ)
+  let kernel := fun t : ℝ => Real.exp (-(k * t))
+  have nonnegative : 0 ≤ (regime.elapsedStart : ℝ) := by
+    exact_mod_cast (show 0 ≤ regime.elapsedStart from sub_nonneg.mpr origin)
+  have increasing : (regime.elapsedStart : ℝ) < (regime.elapsedFinish : ℝ) := by
+    exact_mod_cast (show regime.elapsedStart < regime.elapsedFinish from sub_lt_sub_right ordered regime.origin)
+  have positive : 0 < k := by
+    change 0 < (regime.margin : ℝ)
+    exact_mod_cast damping
+  have width : 0 < finishTime - start := sub_pos.mpr increasing
+  have continuous : Continuous kernel := by dsimp [kernel]; fun_prop
+  have integral_nonnegative : 0 ≤ ∫ t in start..finishTime, kernel t :=
+    intervalIntegral.integral_nonneg increasing.le (fun t _ => (Real.exp_pos (-(k * t))).le)
+  have mean_nonnegative : 0 ≤ (∫ t in start..finishTime, kernel t) / (finishTime - start) :=
+    div_nonneg integral_nonnegative width.le
+  have expansion : integralMean (regime.elapsedSignal initial) start finishTime - (regime.center : ℝ) =
+      (initial - (regime.center : ℝ)) * ((∫ t in start..finishTime, kernel t) / (finishTime - start)) := by
+    unfold integralMean
+    change (∫ t in start..finishTime, (regime.center : ℝ) +
+      (initial - (regime.center : ℝ)) * kernel t) / (finishTime - start) - (regime.center : ℝ) = _
+    rw [intervalIntegral.integral_add intervalIntegrable_const
+      ((continuous_const.mul continuous).intervalIntegrable _ _), intervalIntegral.integral_const, smul_eq_mul,
+      intervalIntegral.integral_const_mul]
+    field_simp [width.ne']
+    ring
+  have span : (regime.elapsedFinish : ℝ) - (regime.elapsedStart : ℝ) = (regime.duration : ℝ) := by
+    unfold Regime.elapsedFinish Regime.elapsedStart Regime.duration
+    push_cast
+    ring
+  have estimate := exponential_average k start finishTime positive nonnegative increasing
+  have factor_nonnegative := mean_nonnegative.trans estimate
+  rw [expansion, abs_mul, abs_of_nonneg mean_nonnegative]
+  calc
+    _ ≤ |initial - (regime.center : ℝ)| *
+        ((1 / (1 + k * start)) * min 1 (1 / (k * (finishTime - start)))) :=
+      mul_le_mul_of_nonneg_left estimate (abs_nonneg _)
+    _ ≤ (regime.scale : ℝ) * (regime.initialRadius : ℝ) *
+        ((1 / (1 + k * start)) * min 1 (1 / (k * (finishTime - start)))) :=
+      mul_le_mul_of_nonneg_right initial_error factor_nonnegative
+    _ = _ := by
+      dsimp only [start, finishTime, k]
+      rw [span]
+      simp only [Regime.transient, Regime.spinUp, Regime.averaging, Rat.cast_mul, Rat.cast_div,
+        Rat.cast_add, Rat.cast_one, Rat.cast_min, mul_assoc]
+
 #print axioms integralMean_adjacent
 #print axioms weightedMean_error
 #print axioms adjacent_window_enclosure
+#print axioms Regime.elapsedSignal_solves
+#print axioms Regime.dissipative_mean
 
 end GeoLean.Dynamics.RegimeWindowStatistics

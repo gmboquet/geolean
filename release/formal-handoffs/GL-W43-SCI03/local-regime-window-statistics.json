@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-SCI03-CHANGE-01"
+      "GL-W43-SCI03-CHANGE-02"
     ],
-    "exit_evidence": "Proof of local elapsed-time mean enclosure for the declared exact model, positive margin and separately selected initial error.",
-    "procedure": "Define the independent local regime parameters and compute rational spin-up and duration factors. Bind the actual bounded dissipative continuous law to the claimed steady coordinate and supported local window before applying its checked transient theorem.",
+    "exit_evidence": "Actual regime mean enclosure on absolute time with separate transient and observed-discretization obligations.",
+    "procedure": "Translate the local solution and mean to physical time. Require independently justified bias for the same actual response over the selected support and retain the bias as a separate contribution.",
     "source": "lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
-    "task": "GL-W43-SCI03-CHANGE-02"
+    "task": "GL-W43-SCI03-CHANGE-03"
   },
   "exact_partitioned_real_window_mean": {
     "audit": {
@@ -50,6 +50,56 @@
     "task": "GL-W43-SCI03-CHANGE-01"
   },
   "format": "geolean-local-regime-window-statistics/1",
+  "scalar_dissipative_solution_and_transient": {
+    "audit": {
+      "GeoLean.Dynamics.RegimeWindowStatistics.Regime.dissipative_mean": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.Regime.elapsedSignal_solves": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "34130cc40fa7cb93bfd072006d618e7869c27139",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43RegimeTransient.olean PROJECT/lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+    "compiled_object_sha256": "sha256:7b105d276e158290b274a2008576178e0e5e7a371cadf47f1e4c19c0b65d4030",
+    "depends_on": [
+      "GL-W43-SCI03-CHANGE-01"
+    ],
+    "shared_decay": {
+      "audit": {
+        "GeoLean.Dynamics.DissipativeDecay.exponential_average": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "compiled_object_sha256": "sha256:8f0e68d02512a5ad5f19c1f8803a587bc8f125014884628cf49ae9232dcc4b19",
+      "legacy_caller": "lean/GeoLean/UQ/DissipativeWindowMean.lean",
+      "legacy_status": "CoupledDissipation and CoupledHistoryFlow have pre-existing parser and elaboration errors at this pinned compiler. This local evidence covers the shared exponential bound and the scalar signal only.",
+      "source": "lean/GeoLean/Dynamics/DissipativeDecay.lean",
+      "source_sha256": "sha256:28bd7eee20fc508ba0415e0a3a79fff7c8fcc292a23960e28db1d9a5ac8d6257"
+    },
+    "source": "lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+    "source_sha256": "sha256:19e314eb0a8042e6818d38db2d3a411d95e1dd821b2a07efcafd0ded20a99ae0",
+    "statement": "The scoped scalar signal solves the exact declared linear decay equation from its independently allowed startup state. The real local integral satisfies the rational transient based on the selected origin, margin, initial radius, scale and duration.",
+    "task": "GL-W43-SCI03-CHANGE-02"
+  },
   "scope": {
     "depends_on": [],
     "input_contract": "geolean-regime-window-statistics/1",
