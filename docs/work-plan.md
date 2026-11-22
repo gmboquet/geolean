@@ -553,10 +553,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A05-CHANGE-01` defines the real chart from its actual
   rational scale, shear, and translation. It proves exact agreement
   on rational coordinates and continuity.
-- `GL-W38-A05-CHANGE-02` depends on CHANGE-01. In
-  `General/PhysicalChart.lean`, transport an actual source measure by
-  the real chart. Prove exact measurable preimage masses and retain
-  the source-null condition.
+- `GL-W38-A05-CHANGE-02` proves the actual measure pushforward's
+  measurable set masses and null conditions from source preimages.
+- `GL-W38-A05-CHANGE-03` depends on CHANGE-02. In
+  `General/PhysicalChart.lean`, prove actual integrability of the
+  pulled-back field and equality of the transported integral.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

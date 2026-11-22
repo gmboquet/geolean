@@ -1,5 +1,7 @@
 import Mathlib.Tactic
 import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
+import Mathlib.MeasureTheory.Measure.Map
 
 /-! Bounded two-dimensional affine physical charts.
 
@@ -7,6 +9,7 @@ This is coordinate transport, not fixed-reference unit conversion or empirical
 calibration.  The source measure is represented by its finite total volume and
 the diffusion identity is an algebraic weak-form density identity. -/
 namespace GeoLean.General.PhysicalChart
+open MeasureTheory
 
 structure Vector2 where
   x : ℚ
@@ -98,6 +101,20 @@ theorem Chart.realMap_rational (chart : Chart) (source : Vector2) :
 theorem Chart.continuous_realMap (chart : Chart) : Continuous chart.realMap := by
   unfold Chart.realMap
   fun_prop
+
+/-- Push the selected source measure forward along the actual real chart. -/
+noncomputable def Chart.pushforward (chart : Chart) (source : Measure (ℝ × ℝ)) : Measure (ℝ × ℝ) :=
+  Measure.map chart.realMap source
+
+theorem Chart.pushforward_apply (chart : Chart) (source : Measure (ℝ × ℝ))
+    {target : Set (ℝ × ℝ)} (measurable : MeasurableSet target) :
+    chart.pushforward source target = source (chart.realMap ⁻¹' target) :=
+  Measure.map_apply chart.continuous_realMap.measurable measurable
+
+theorem Chart.pushforward_null_iff (chart : Chart) (source : Measure (ℝ × ℝ))
+    {target : Set (ℝ × ℝ)} (measurable : MeasurableSet target) :
+    chart.pushforward source target = 0 ↔ source (chart.realMap ⁻¹' target) = 0 := by
+  rw [chart.pushforward_apply source measurable]
 
 def Chart.inverseMap (chart : Chart) (physical : Vector2) : Vector2 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
@@ -462,6 +479,8 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Matrix2.mul_inverse
 #print axioms Chart.realMap_rational
 #print axioms Chart.continuous_realMap
+#print axioms Chart.pushforward_apply
+#print axioms Chart.pushforward_null_iff
 #print axioms Chart.inverseMap_map
 #print axioms Chart.signed_volume_orientation
 #print axioms Chart.gradient_pullback
