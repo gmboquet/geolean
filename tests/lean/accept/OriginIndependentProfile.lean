@@ -33,6 +33,29 @@ theorem same_review_admits_both_profile_origins :
         approval).isSome = true := by
   decide +kernel
 
+theorem changed_original_profile_semantics_refused :
+    (ProfileAdmission.check hostAuthenticates verifier
+      {application with contract := {contract with semantics := ⟨"substituted-semantics", 47⟩}}
+      approval).isNone = true := by
+  decide +kernel
+
+theorem changed_verifier_refused :
+    (ProfileAdmission.check hostAuthenticates {verifier with bytes := 30} application approval).isNone = true := by
+  decide +kernel
+
+theorem authenticated_self_review_refused :
+    (ProfileAdmission.check hostAuthenticates verifier {application with producer := reviewer}
+      approval).isNone = true := by
+  decide +kernel
+
+theorem missing_host_authentication_refused :
+    (ProfileAdmission.check (fun _ => false) verifier application approval).isNone = true := by
+  decide +kernel
+
 #print axioms same_review_admits_both_profile_origins
+#print axioms changed_original_profile_semantics_refused
+#print axioms changed_verifier_refused
+#print axioms authenticated_self_review_refused
+#print axioms missing_host_authentication_refused
 
 end GeoLean.OriginIndependentProfileFixture

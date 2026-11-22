@@ -1217,9 +1217,12 @@ formal consumers and preserve original theorem statements and provenance.
   One exact independently authenticated review admits either producer
   origin through the same checker.
   [Profile admission fixture](../tests/lean/accept/OriginIndependentProfile.lean)
-- `GL-W40-A01-FIXTURE-NEGATIVE` uses the positive fixture. Change
-  the semantic record, verifier, producer independence or host approval
-  one at a time and require every variant to fail.
+- `GL-W40-A01-FIXTURE-NEGATIVE` uses the original positive
+  fixture. A changed semantic record, verifier, producer independence
+  or authentication is independently refused.
+- `GL-W40-A01-CHANGE-03` depends on CHANGE-01, CHANGE-02 and
+  both fixtures. Audit exact profile requirements and the selected
+  origin-independent review and retain the installed prerequisites.
 - `GL-W40-LANG01-SCOPE` uses `GL-W40-A01-CHANGE-02` and
   selects SCL-107's independently bound proof consumer, typed target,
   logical foundation and answer slot.
