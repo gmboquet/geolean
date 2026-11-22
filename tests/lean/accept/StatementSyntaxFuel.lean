@@ -30,7 +30,23 @@ theorem exact_fuel_accepts_original :
   rw [nested_statement_height]
   decide
 
+private def duplicateInformation :=
+  r#"{"context":[{"information":["Public","Public"],"type":{"tag":"nat"}}],"proposition":{"binder":{"information":["Observed:gate"],"type":{"tag":"bool"}},"body":{"items":[{"tag":"true"},{"conclusion":{"tag":"true"},"premise":{"tag":"false"},"tag":"implies"}],"tag":"and"},"tag":"forall"}}"#
+
+theorem insufficient_fuel_refused :
+    (Fields.decodeBytes (decodeStatement 3) (bytes original) limits).isNone = true := by decide +kernel
+
+theorem duplicate_context_information_refused :
+    (Fields.decodeBytes (decodeStatement 4) (bytes duplicateInformation) limits).isNone = true := by decide +kernel
+
+theorem tight_original_byte_limit_refused :
+    (Fields.decodeBytes (decodeStatement 4) (bytes original) {limits with bytes := 128}).isNone = true :=
+  by decide +kernel
+
 #print axioms nested_statement_height
 #print axioms exact_fuel_accepts_original
+#print axioms insufficient_fuel_refused
+#print axioms duplicate_context_information_refused
+#print axioms tight_original_byte_limit_refused
 
 end GeoLean.StatementSyntaxFuelFixture
