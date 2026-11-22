@@ -436,9 +436,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-43` proves that the boundary checker keeps the
   exact source, declaration, and ordered conditions, including each
   original Dirichlet unit.
-- `GL-W38-A01-CHANGE-44` uses CHANGE-42 and CHANGE-43. In
-  `TypedBoundarySource.lean`, check the original ordered conditions.
-  Refuse an altered boundary domain, space domain, and Dirichlet unit.
+- `GL-W38-A01-CHANGE-44` checks the original wall and outlet in
+  declaration order. It refuses changed boundary and space domains and
+  a changed Dirichlet unit independently.
+  [Boundary fixture](../tests/lean/accept/TypedBoundarySource.lean)
+- `GL-W38-A01-CHANGE-45` depends on CHANGE-44. In
+  `General/ScientificTypes.lean`, implement total function norm typing
+  against the existing weight and regularity rules. Prove the exact
+  acceptance criteria for each declared norm kind.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
