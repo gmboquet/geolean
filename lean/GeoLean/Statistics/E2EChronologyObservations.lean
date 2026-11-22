@@ -203,18 +203,59 @@ theorem DateCoordinates.real_support {original : DateRow} (checked : DateCoordin
   · rw [checked.kiloyear.realSupport_canonical checked.kiloyear_valid.2.2.1,
       checked.bp.realSupport_canonical checked.bp_valid.2.2.1, kiloyear]
 
-def replay (context : Value) (roster : Roster) : Option (List (String × String)) := do
+private def readDateRows (context : Value) (roster : Roster) : Option (List (DateRow × Value)) := do
   let .object fields := context | none
   literal? "scicert-e2e-scientific-context/0.1" (← field? fields "format")
   literal? "e2e-geoscience/v1" (← field? fields "case_id")
   checkEpoch (← field? fields "epoch_map")
   let .array dates ← field? fields "chronology" | none
   guard (dates.length = roster.rows.length)
-  (roster.rows.zip dates).mapM (fun (row, value) => checkDate row value)
+  return roster.rows.zip dates
+
+structure AcceptedDate where
+  original : DateRow
+  coordinates : DateCoordinates original
+
+def AcceptedDate.identityProjection (date : AcceptedDate) : String × String :=
+  (date.original.name, date.coordinates.identity)
+
+private def retainDate (row : DateRow × Value) : Option AcceptedDate :=
+  (checkDateCoordinates row.1 row.2).map (AcceptedDate.mk row.1)
+
+/-- The same checked roster now retains its exact per-row temporal evidence. -/
+def replayCoordinates (context : Value) (roster : Roster) : Option (List AcceptedDate) := do
+  let rows ← readDateRows context roster
+  rows.mapM retainDate
+
+def replay (context : Value) (roster : Roster) : Option (List (String × String)) := do
+  let rows ← readDateRows context roster
+  rows.mapM fun row => checkDate row.1 row.2
+
+private theorem project_retained_dates (rows : List (DateRow × Value)) :
+    (rows.mapM retainDate).map (List.map AcceptedDate.identityProjection) =
+      rows.mapM (fun row => checkDate row.1 row.2) := by
+  induction rows with
+  | nil => rfl
+  | cons row rows ih =>
+    cases decoded : checkDateCoordinates row.1 row.2 with
+    | none => simp [List.mapM_cons, retainDate, checkDate, decoded]
+    | some accepted =>
+      have head := checkDate_projection decoded
+      cases tail : rows.mapM retainDate <;>
+        simp [List.mapM_cons, retainDate, decoded, head, ← ih, tail, AcceptedDate.identityProjection]
+
+theorem replayCoordinates_projection (context : Value) (roster : Roster) :
+    (replayCoordinates context roster).map (List.map AcceptedDate.identityProjection) =
+      replay context roster := by
+  cases decoded : readDateRows context roster with
+  | none => simp [replayCoordinates, replay, decoded]
+  | some rows =>
+    simpa [replayCoordinates, replay, decoded] using project_retained_dates rows
 
 #print axioms checkDate_projection
 #print axioms DateCoordinates.canonical_support
 #print axioms DateCoordinates.real_support
+#print axioms replayCoordinates_projection
 
 end EpochFrame
 

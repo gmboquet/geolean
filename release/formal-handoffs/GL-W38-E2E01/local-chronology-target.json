@@ -24,12 +24,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-E2E01-CHANGE-03"
+      "GL-W38-E2E01-CHANGE-03",
+      "GL-W38-E2E01-CHANGE-04"
     ],
-    "exit_evidence": "The detailed replay retains all original rows in order with their actual temporal support proof available, while the existing public output remains identical.",
-    "procedure": "Retain the complete checked ordered roster through the existing scientific-context replay. Keep the historical name/identity output as its projection and prove exact original line order and per-row support linkage.",
+    "exit_evidence": "The audited context replay preserves complete original row order, identities and actual real support of each admitted representation.",
+    "procedure": "Prove that the successful detailed replay's projected original rows equal the original roster list, using exact zip length and row admission. Extract the per-row real support equality theorem under the complete original roster check.",
     "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
-    "task": "GL-W38-E2E01-CHANGE-04"
+    "task": "GL-W38-E2E01-CHANGE-05"
   },
   "format": "geolean-local-formal-scope/0.1",
   "original_canonical_chronology_target": {
@@ -101,5 +102,28 @@
     "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
     "source_sha256": "sha256:8406e80eda1c6f1be3c1533bc118be828bc2616de8698a0984d5e7d047dd569a",
     "task": "GL-W38-E2E01-SCOPE"
+  },
+  "shared_study_retained_ordered_rows": {
+    "audit": {
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.replayCoordinates_projection": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "de66e92b7443349d03273c90333bf8a56a82f7a3",
+    "build_command": "lake build +GeoLean.General.SourceCorrespondence +GeoLean.Statistics.E2EChronologyObservations",
+    "compiled_object_sha256": "sha256:a211900581f46881b52b2bc7e817393e967c86e22db32b3beb22c66b16bce2da",
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "source_sha256": "sha256:ec265969dc69a322b39cfd90d7f22255509603b161ad699eee9415747809bd2a",
+    "statement": "Detailed context replay retains individual original roster rows with their four exact typed targets. Projection recovers the previous name and identity output of the same checked ordered replay.",
+    "task": "GL-W38-E2E01-CHANGE-04"
   }
 }
