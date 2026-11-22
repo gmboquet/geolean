@@ -2130,9 +2130,11 @@ formal consumers and preserve original theorem statements and provenance.
   The original stopped request bounds its exact ticket at 1/20. The
   original continuous importance request bounds its exact ticket at 9/256
   with the correct proposal sample law and measurable failure.
-- `GL-W44-A03-CHANGE-06` uses A03-CHANGE-05 and CHANGE-05-WARRANTS. Refuse
-  substituted data, method authority, risk, attempt order, issuance and
-  actual-study claims while retaining the exact original reports.
+- `GL-W44-A03-CHANGE-06` uses A03-CHANGE-05 and CHANGE-05-WARRANTS.
+  Twenty-four typed refusals cover original role, event, ticket, scope,
+  support, attempt order, issuance and unsupported sampling conclusions.
+- `GL-W44-A03-LOCAL-AUDIT` uses A03-CHANGE-06. Recompute the original
+  attempt, method and risk bindings and audit the exact reference candidate.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
