@@ -2182,9 +2182,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-RSI01-CHANGE-05` uses RSI01-CHANGE-04. The two original
   reports retain four reservations and charged risk 1/15. The false
   promotion mass 1/60 exceeds either completed opportunity's 1/120.
-- `GL-W44-RSI01-CHANGE-06` uses RSI01-CHANGE-05. Refuse changed physical
-  blocks, observation identities, chronology, comparison scope, ordinal,
-  disposition, family risk and unsupported actual-study claims.
+- `GL-W44-RSI01-CHANGE-06` uses RSI01-CHANGE-05. Thirty typed refusals
+  cover original blocks, scope, chronology, failed receipt and ordinal
+  reuse, risk arithmetic and issuance through inadmissible dispositions.
+- `GL-W44-RSI01-LOCAL-AUDIT` uses RSI01-CHANGE-06. Rehash every original,
+  account for all reserved ordinals and audit the exact proof outputs.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
