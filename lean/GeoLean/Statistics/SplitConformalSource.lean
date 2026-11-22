@@ -94,7 +94,89 @@ theorem RiskCertificate.conditional_coverage {Ω : Type} [MeasurableSpace Ω]
   exact Conformal.coverage selected.procedure proof.admissible meaning.law meaning.response meaning.predictor
     meaning.numerical meaning.measurable_scores meaning.exchangeable_scores meaning.calibration_error meaning.test_error
 
+structure CalibrationScore where
+  original : SourceIndex
+  residual : ℚ
+  deriving DecidableEq
+
+inductive Region where
+  | full
+  | interval (lower upper : ℚ)
+  deriving DecidableEq
+
+def Region.Contains : Region → ℝ → Prop
+  | .full, _ => True
+  | .interval lower upper, value => (lower : ℝ) ≤ value ∧ value ≤ (upper : ℝ)
+
+structure ObservedReport where
+  declaration : Declaration
+  calibration : List CalibrationScore
+  cutoff : Option ℚ
+  center : ℚ
+  region : Region
+
+def ObservedReport.cutoffClaim (report : ObservedReport) (procedure : Conformal.Claim) : ConformalCutoff.Claim :=
+  ⟨procedure, report.calibration.map CalibrationScore.residual, report.cutoff⟩
+
+def ObservedReport.prediction (report : ObservedReport) (procedure : Conformal.Claim) : Region :=
+  match report.cutoff with
+  | none => .full
+  | some cutoff =>
+    let radius := cutoff + procedure.calibrationError + procedure.testError
+    .interval (report.center - radius) (report.center + radius)
+
+structure ObservedCertificate (selected : Declaration) (report : ObservedReport) : Type where
+  exact_scope : report.declaration = selected
+  roles : selected.split.Valid selected.procedure.calibration
+  original_calibration : report.calibration.map CalibrationScore.original = selected.split.calibration
+  cutoff_valid : ConformalCutoff.Valid (report.cutoffClaim selected.procedure)
+  region_exact : report.region = report.prediction selected.procedure
+
+inductive ObservedFailure where
+  | scopeMismatch
+  | roleMismatch
+  | calibrationMismatch
+  | cutoffMismatch
+  | regionMismatch
+  deriving DecidableEq, Repr
+
+def checkObserved (selected : Declaration) (report : ObservedReport) :
+    Except ObservedFailure (ObservedCertificate selected report) :=
+  if scope : report.declaration = selected then
+    if roles : selected.split.Valid selected.procedure.calibration then
+      if calibration : report.calibration.map CalibrationScore.original = selected.split.calibration then
+        if cutoff : ConformalCutoff.Valid (report.cutoffClaim selected.procedure) then
+          if region : report.region = report.prediction selected.procedure then
+            .ok ⟨scope, roles, calibration, cutoff, region⟩
+          else .error .regionMismatch
+        else .error .cutoffMismatch
+      else .error .calibrationMismatch
+    else .error .roleMismatch
+  else .error .scopeMismatch
+
+theorem ObservedCertificate.observed_region {selected : Declaration} {report : ObservedReport}
+    (checked : ObservedCertificate selected report) (response : ℝ) :
+    report.region.Contains response ↔
+      ¬ (selected.procedure.rank ≤ Conformal.numericalCount
+        ((report.cutoffClaim selected.procedure).vector |response - (report.center : ℝ)|)
+        selected.procedure.test selected.procedure.calibrationError selected.procedure.testError) := by
+  rw [checked.region_exact]
+  unfold ObservedReport.prediction
+  cases cutoff : report.cutoff with
+  | none =>
+    have characterized := (ConformalCutoff.sound _ checked.cutoff_valid).2.1 |response - (report.center : ℝ)|
+    have missing : (report.cutoffClaim selected.procedure).cutoff = none := cutoff
+    rw [missing] at characterized
+    change True ↔ _
+    exact ⟨fun _ => fun failure => characterized.mp failure, fun _ => trivial⟩
+  | some value =>
+    have original : (report.cutoffClaim selected.procedure).cutoff = some value := cutoff
+    have characterized := ConformalCutoff.interval_characterization _ checked.cutoff_valid value original
+      (⟨(report.center : ℝ)⟩ : Value selected.procedure.outputType ℝ) ⟨response⟩
+    simpa only [Region.Contains, Rat.cast_sub, Rat.cast_add] using characterized.symm
+
 #print axioms Split.disjoint_roles
 #print axioms RiskCertificate.conditional_coverage
+#print axioms ObservedCertificate.observed_region
 
 end GeoLean.Statistics.SplitConformalSource
