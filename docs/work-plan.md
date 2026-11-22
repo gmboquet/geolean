@@ -1828,8 +1828,11 @@ formal consumers and preserve original theorem statements and provenance.
   and a separate nontemporal static coupled equation. Keep finite
   evaluation and both limit orders distinct.
   [Regulated observable scope](../release/formal-handoffs/GL-W43-LANG01/local-model-relation-limits.json)
-- `GL-W43-LANG01-LIMITS-CHANGE-01` uses LIMITS-SCOPE. Prove both
-  inner limits from the actual normalized response expression.
+- `GL-W43-LANG01-LIMITS-CHANGE-01` uses LIMITS-SCOPE. The actual
+  exact response has distinct inner limits for fixed finite cutoff
+  and fixed positive regulator. Rational values realize the same law.
+- `GL-W43-LANG01-LIMITS-CHANGE-02` uses LIMITS-CHANGE-01. Define the
+  two ordered real propositions and prove their unique values.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

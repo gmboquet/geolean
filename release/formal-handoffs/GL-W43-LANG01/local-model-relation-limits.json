@@ -1,14 +1,55 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-LIMITS-SCOPE"
+      "GL-W43-LANG01-LIMITS-CHANGE-01"
     ],
-    "exit_evidence": "Owned exact real tendsto theorems and a source-aligned finite evaluation formula.",
-    "procedure": "Use the actual exact normalized response to prove its two distinct inner limits with fixed finite cutoff or fixed positive regulator. Provide the finite evaluation from the same rational expression.",
+    "exit_evidence": "Typed exact real interpretation and attained unique value of both noncommuting limit orders.",
+    "procedure": "Construct both actual iterated limits as distinct ordered propositions and prove the result is uniquely zero and one under the corresponding order.",
     "source": "lean/GeoLean/Dynamics/ModelRelationLimits.lean",
-    "task": "GL-W43-LANG01-LIMITS-CHANGE-01"
+    "task": "GL-W43-LANG01-LIMITS-CHANGE-02"
   },
   "format": "geolean-local-model-relation-limits/1",
+  "inner_limits_of_actual_normalized_response": {
+    "audit": {
+      "GeoLean.Dynamics.ModelRelationLimits.raise_cutoff_at_fixed_regulator": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ModelRelationLimits.regulated_cast": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ModelRelationLimits.remove_regulator_at_fixed_cutoff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "2b1d5f47dc206874c31f67021a18d9ec929ed23e",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43InnerModelLimits.olean PROJECT/lean/GeoLean/Dynamics/ModelRelationLimits.lean",
+    "compiled_object_sha256": "sha256:cc286dee862505d96942cc374164ef818450ab3a0200de25f02f8eb7956f137d",
+    "depends_on": [
+      "GL-W43-LANG01-LIMITS-SCOPE"
+    ],
+    "source": "lean/GeoLean/Dynamics/ModelRelationLimits.lean",
+    "source_sha256": "sha256:bab499add3eee20c218cba08352217f3728289d506154ef71d431b11cbf25087",
+    "statement": "The same exact scalar model yields the computable rational finite response. Removing the positive regulator at fixed finite cutoff gives zero; increasing cutoff at fixed positive regulator gives one. The respective limit filters are part of the proof.",
+    "task": "GL-W43-LANG01-LIMITS-CHANGE-01"
+  },
   "scope": {
     "depends_on": [
       "GL-W43-LANG01-AUDIT"
