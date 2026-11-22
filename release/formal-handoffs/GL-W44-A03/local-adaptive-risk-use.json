@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A03-CHANGE-03"
+      "GL-W44-A03-CHANGE-04"
     ],
-    "exit_evidence": "Public original replay preserves both documents and refuses unsupported selection, inconsistent accounting and authority substitutions.",
-    "procedure": "Implement original bounded request and risk/attempt replay. Retain exact enrollment order and exact conditional total budget, record every typed attempt status, and refuse issuance through a withheld or failed attempt.",
-    "source": "lean/GeoLean/Statistics/AdaptiveRiskUseSource.lean",
-    "task": "GL-W44-A03-CHANGE-04"
+    "exit_evidence": "The original reports and dependent selector pass with 3/20 unique-event risk, retaining completed, failed and withheld attempts.",
+    "procedure": "Retain the two measured marginal events and three exact enrolled attempts of a shared continuous reference. Replay original issued and declined packets. Prove the selected failure can exceed either fixed candidate's risk, while repeated use of its exact original incurs no extra charge.",
+    "source": "tests/lean/accept/AdaptiveRiskUse.lean",
+    "task": "GL-W44-A03-CHANGE-05"
   },
   "format": "geolean-local-adaptive-risk-use-work/1",
   "optional_selection_and_idempotence": {
@@ -54,6 +54,38 @@
     "source_sha256": "sha256:9532718dbdbcddf17494acb66cf497522b0a96855b379326ba5842e26dac6ff1",
     "statement": "Any issued data-dependent choice is one exact enrolled attempt. Its failure lies inside the same-law union of uniquely charged original events, and duplicating use of an enrolled event preserves that union. Declining to issue a claim supplies no realized claim.",
     "task": "GL-W44-A03-CHANGE-02"
+  },
+  "original_adaptive_risk_and_attempt_replay": {
+    "audit": {
+      "GeoLean.Statistics.AdaptiveRiskUseSource.OriginalCertificate.conditional_issued_failure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.AdaptiveRiskUseSource.OriginalCertificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "deb4d6a5952f1de8ff78f9725f14fc43080c4487",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44AdaptiveRiskUseSource.olean PROJECT/lean/GeoLean/Statistics/AdaptiveRiskUseSource.lean",
+    "compiled_object_sha256": "sha256:48257bafe1704ba4981b280728f55862f6403c95c11750f5754fb9d26fd84639",
+    "depends_on": [
+      "GL-W44-A03-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Statistics/AdaptiveRiskUseSource.lean",
+    "source_sha256": "sha256:829a3765599ac40c4513f89aad9d72e4da581a58d1f0eecc073b35e14baf5809",
+    "statement": "Public original-byte replay preserves the exact declared schedule, all ordered attempt identities and typed status and outcome originals. A reported issuance must match a completed attempt, and the conditional failure bound uses the exact unique-ticket budget on the declared law. Actual study correspondence remains separate.",
+    "task": "GL-W44-A03-CHANGE-04"
   },
   "original_roles_and_tickets": {
     "audit": {
