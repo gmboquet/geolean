@@ -1110,6 +1110,9 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W39-A01-CHANGE-03` depends on CHANGE-01 and CHANGE-02.
   The owned byte entry recovers the exact checked observed arithmetic
   and proves that the real recorded average equals the original center.
+- `GL-W39-A01-CHANGE-04` depends on CHANGE-01. Preserve the
+  separate request's exact original claim field and parsed formula,
+  selected root, source and unique declared assumptions.
 - `GL-W39-A01-FIXTURE-POSITIVE` uses the scope and CHANGE-03.
   Replay the two ordered readings and their exact original mean.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values

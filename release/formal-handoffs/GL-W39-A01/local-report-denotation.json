@@ -3,8 +3,8 @@
     "depends_on": [
       "GL-W39-A01-CHANGE-03"
     ],
-    "exit_evidence": "An exact original report returns (1/4, 3/4), center 1/2 and the checked original observed rule.",
-    "procedure": "Replay the original byte document for the one-coordinate identity model and its two ordered observations. Confirm the exact observed average and retained arithmetic rule.",
+    "exit_evidence": "The report selects both ordered observations, exact center and checked observed arithmetic rule.",
+    "procedure": "Replay the exact original byte report and its two ordered observations.",
     "source": "tests/lean/accept/OriginalMeanReport.lean",
     "task": "GL-W39-A01-FIXTURE-POSITIVE"
   },
@@ -55,6 +55,29 @@
     "source_sha256": "sha256:e2904c58182333700e9adf520753403eea86e1c9ccd363e9053cf33be26ec7f1",
     "statement": "Original admissible report bytes select the exact typed realized arithmetic. The observed rule and actual recorded average equal the report's exact center. Application coverage still uses the separate typed procedure proof.",
     "task": "GL-W39-A01-CHANGE-03"
+  },
+  "original_public_request_exact_fields": {
+    "audit": {
+      "GeoLean.Proof.Source.request_source_fields": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e6bacd8c538ae14e1159841286b1982d6bbe3a79",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W39OriginalTypedRequestFields.olean PROJECT/lean/GeoLean/Proof/Source.lean",
+    "compiled_object_sha256": "sha256:6dca7c436f94d6e1865bf045f6a92ca3f9f57bd66defc9f79b81fb10c834c5c2",
+    "depends_on": [
+      "GL-W39-A01-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Proof/Source.lean",
+    "source_sha256": "sha256:7cf05d3919c8e65be994baeadba32aec25e6b9d7a27376a1c6f841e75f386bd5",
+    "statement": "The original separate proof request retains its exact source pin, selected index and certificate reference, original claim field and parsed formula, and unique original declared assumptions.",
+    "task": "GL-W39-A01-CHANGE-04"
   },
   "original_selected_mean_report_denotation": {
     "audit": {
