@@ -138,11 +138,18 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W42-SCI01-REPLAY-POSITIVE",
-      "GL-W42-SCI01-REPLAY-NEGATIVE"
+      "GL-W42-SCI01-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W38-A01-HANDOFF"
     ],
-    "procedure": "Match the real interval and whole- and local-integral evidence, scoped amplitude premises, and original alignment controls.",
-    "task": "GL-W42-SCI01-AUDIT"
+    "missing": [
+      "Exact installed source and receiver trial originals, independent domain geometry, and candidate quantities.",
+      "Physical local reconstruction, boundary flux and actual evolving-grid scope.",
+      "Upstream GL-W41-A01 and GL-W38-A01 candidate handoffs."
+    ],
+    "procedure": "Bind exact installed grid and endpoint observations to the actual local volume and receiver mean proof, with separate physical and field bounds.",
+    "status": "open",
+    "task": "GL-W42-SCI01-HANDOFF"
   },
   "exact_remap_conservation_and_nonnegative_field": {
     "audit": {
@@ -199,6 +206,59 @@
     "source_sha256": "sha256:828a290ff84b1bfd39d5a07422ff0a263874e4023ad90425edfeea2a560034c5",
     "statement": "The actual receiver mean stays within an independently proved local radius if every donor with a strictly positive geometric overlap lies within that same radius of the selected receiving quantity.",
     "task": "GL-W42-SCI01-CHANGE-02"
+  },
+  "local_audit": {
+    "checked": {
+      "GL-W42-SCI01-CHANGE-01": {
+        "diagnostic_sha256": "sha256:ad8df9599bae769adbcc93d9da99986bb21e7620bcc2eb3d2756773499c571e4",
+        "named_declarations_passed": 2,
+        "source_revision": "248f037"
+      },
+      "GL-W42-SCI01-CHANGE-02": {
+        "diagnostic_sha256": "sha256:0193932e8de29158c6c48ad9f3c3eaddc3eb7c63ac68af6b9b86a36158caa097",
+        "named_declarations_passed": 1,
+        "source_revision": "34a226a"
+      },
+      "GL-W42-SCI01-CHANGE-03": {
+        "diagnostic_sha256": "sha256:9caebd48146bf4a000e7bfd96386e75386675f19cea0afb1e9e2262679901400",
+        "named_declarations_passed": 2,
+        "source_revision": "0d43e5a"
+      },
+      "GL-W42-SCI01-CHANGE-04": {
+        "diagnostic_sha256": "sha256:274e1b1964731c2a4056b0b783f51e0660df6fa29d159144194ad503b7414a75",
+        "named_declarations_passed": 2,
+        "source_revision": "f602409"
+      },
+      "GL-W42-SCI01-CHANGE-05": {
+        "diagnostic_sha256": "sha256:0c435dfdd7e4dace388bab506821991f437abc5f2ed5fd5931bec167362758f7",
+        "named_declarations_passed": 3,
+        "source_revision": "a46d149"
+      },
+      "GL-W42-SCI01-CHANGE-06": {
+        "diagnostic_sha256": "sha256:3270667c812cb034bf3b2bdd51967a853af07c895b421d6b927810777df15b35",
+        "named_declarations_passed": 2,
+        "source_revision": "80e36b4"
+      },
+      "GL-W42-SCI01-FIXTURE-NEGATIVE": {
+        "diagnostic_sha256": "sha256:8f6cd3e104d10b7233b351eb6baf4942bc57e43c6039f55f6b55b9975c862a81",
+        "named_declarations_passed": 10,
+        "source_revision": "146ecbc"
+      },
+      "GL-W42-SCI01-FIXTURE-POSITIVE": {
+        "diagnostic_sha256": "sha256:9915a7a0edec66dc2cefb939e110299ae71285bb3ffdcc5e437b1f25db9c16a9",
+        "named_declarations_passed": 5,
+        "source_revision": "09a0869"
+      }
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "remaining": [
+      "Exact installed source and receiver trial originals, independent domain geometry, and candidate quantities.",
+      "Physical local reconstruction, boundary flux and actual evolving-grid scope.",
+      "Upstream GL-W41-A01 and GL-W38-A01 candidate handoffs."
+    ],
+    "scope": "Actual independent half-open donor and receiver geometries, exact overlap widths, finite rational remap, nonnegative fields, global real integral and actual restricted integral per receiver. An independently checked local error premise is retained. Five source, geometry and field controls refuse.",
+    "task": "GL-W42-SCI01-AUDIT"
   },
   "negative_fixture": {
     "audit": {
@@ -366,6 +426,14 @@
     "source": "tests/lean/accept/ConservativeCellTransfer.lean",
     "source_sha256": "sha256:708e37538c356ea29a03407676c2b623b1d7e926f712f69e56053506424a374a",
     "task": "GL-W42-SCI01-FIXTURE-POSITIVE"
+  },
+  "prior_standalone_baseline": {
+    "accepted": 66,
+    "diagnostic_sha256": "sha256:74ab3c950d6e2a58703f91849ca2d7d8d266594d10d40d3913ac045312393571",
+    "expected_refusals": 17,
+    "named_axiom_checks": 301,
+    "revision": "27ffe1a690e464881b2820d0e89c5d4d0423396f",
+    "source_fixture_input_runner_files": 823
   },
   "scope": {
     "contract": "geolean-conservative-cell-transfer/1",
