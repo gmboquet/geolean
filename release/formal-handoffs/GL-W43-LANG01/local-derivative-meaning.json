@@ -1,12 +1,45 @@
 {
-  "continuation": {
+  "actual_derivative_replay_and_independent_error_limits": {
+    "audit": {
+      "GeoLean.Dynamics.DerivativeMeaning.Certificate.independent_limits": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DerivativeMeaning.Certificate.real_errors": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "ca592c90e14a3480f596acfb121e891ff79eb2a0",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43DerivativeReplay.olean PROJECT/lean/GeoLean/Dynamics/DerivativeMeaning.lean",
+    "compiled_object_sha256": "sha256:405e60736621a6db3ec047def6c01d5fcb1ac2efcaf3c19834158b402b5c4ba4",
     "depends_on": [
       "GL-W43-LANG01-CHANGE-04"
     ],
-    "exit_evidence": "Executable derivative replay with typed scientific refusal reasons and separate mathematical conclusions.",
-    "procedure": "Join owned original decoding, independent scientific scope equality and separate error tolerances. Reconstruct and check both derivative forms and forward and derivative errors, and expose a scoped kernel proof over the requested real interval.",
     "source": "lean/GeoLean/Dynamics/DerivativeMeaning.lean",
+    "source_sha256": "sha256:189f3d7becb678a570be16c7f1664182ad45a9467f4773ce945a3c0af3a94fae",
+    "statement": "The native entry admits exact selected original model scope and declared analytic applicability, with exact primal and approximation derivatives and exact forward and derivative error fields. Each error has its independent cap and distinct refusal. The certificate proves both true real derivatives throughout the selected domain and their uniform comparison.",
     "task": "GL-W43-LANG01-CHANGE-05"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W43-LANG01-SCOPE",
+      "GL-W43-LANG01-CHANGE-05"
+    ],
+    "exit_evidence": "Original-byte executable admission and analytic real witnesses for independent 1/100 primal and 1/5 derivative errors.",
+    "procedure": "Retain independent original request and packet for zero and square on the symmetric one-tenth domain. Verify exact source identity, both derivative forms and their independent errors at the domain endpoints.",
+    "source": "tests/lean/accept/DerivativeMeaning.lean",
+    "task": "GL-W43-LANG01-FIXTURE-POSITIVE"
   },
   "exact_request_and_derivative_originals": {
     "audit": {

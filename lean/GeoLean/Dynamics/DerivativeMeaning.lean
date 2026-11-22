@@ -287,6 +287,75 @@ theorem original_documents {requestBytes packetBytes : List UInt8} {limits : Lim
       decodePacket value = some packet) :=
   ⟨Fields.decodeBytes_sound readRequest, Fields.decodeBytes_sound readPacket⟩
 
+def Declaration.report (declared : Declaration) : Report :=
+  ⟨declared.primal.derivative, declared.approximation.derivative,
+    declared.domain.forwardRadius declared.primal declared.approximation,
+    declared.domain.derivativeRadius declared.primal declared.approximation⟩
+
+inductive Failure where
+  | requestRejected
+  | packetRejected
+  | scopeMismatch
+  | unsupportedProfile
+  | reportMismatch
+  | forwardErrorExceeded
+  | derivativeErrorExceeded
+  deriving DecidableEq, Repr
+
+structure Certificate (requestBytes packetBytes : List UInt8) (limits : Limits) where
+  request : Request
+  packet : Packet
+  original_request : Fields.decodeBytes decodeRequest requestBytes limits = some request
+  original_packet : Fields.decodeBytes decodePacket packetBytes limits = some packet
+  exact_scope : packet.declaration = request.declaration
+  eligible : request.declaration.Eligible
+  exact_report : packet.report = request.declaration.report
+  forward_limit : packet.report.forwardError ≤ request.maximumForward
+  derivative_limit : packet.report.derivativeError ≤ request.maximumDerivative
+
+def replay (requestBytes packetBytes : List UInt8) (limits : Limits) :
+    Except Failure (Certificate requestBytes packetBytes limits) :=
+  match requested : Fields.decodeBytes decodeRequest requestBytes limits with
+  | none => .error .requestRejected
+  | some request =>
+    match submitted : Fields.decodeBytes decodePacket packetBytes limits with
+    | none => .error .packetRejected
+    | some packet =>
+      if scope : packet.declaration = request.declaration then
+        if eligible : request.declaration.Eligible then
+          if report : packet.report = request.declaration.report then
+            if forward : packet.report.forwardError ≤ request.maximumForward then
+              if derivative : packet.report.derivativeError ≤ request.maximumDerivative then
+                .ok ⟨request, packet, requested, submitted, scope, eligible, report, forward, derivative⟩
+              else .error .derivativeErrorExceeded
+            else .error .forwardErrorExceeded
+          else .error .reportMismatch
+        else .error .unsupportedProfile
+      else .error .scopeMismatch
+
+theorem Certificate.real_errors {requestBytes packetBytes limits}
+    (checked : Certificate requestBytes packetBytes limits) {point : ℝ}
+    (inDomain : point ∈ Set.Icc (checked.request.declaration.domain.lower : ℝ)
+      (checked.request.declaration.domain.upper : ℝ)) :
+    let scope := checked.request.declaration
+    HasDerivAt scope.primal.at (checked.packet.report.primalDerivative.at point) point ∧
+    HasDerivAt scope.approximation.at (checked.packet.report.approximationDerivative.at point) point ∧
+    |scope.approximation.at point - scope.primal.at point| ≤ (checked.packet.report.forwardError : ℝ) ∧
+    |checked.packet.report.approximationDerivative.at point - checked.packet.report.primalDerivative.at point| ≤
+      (checked.packet.report.derivativeError : ℝ) := by
+  dsimp only
+  rw [checked.exact_report]
+  let scope := checked.request.declaration
+  exact ⟨scope.primal.hasDerivAt point, scope.approximation.hasDerivAt point,
+    scope.domain.forward_enclosed scope.primal scope.approximation inDomain,
+    scope.domain.derivative_enclosed scope.primal scope.approximation inDomain⟩
+
+theorem Certificate.independent_limits {requestBytes packetBytes limits}
+    (checked : Certificate requestBytes packetBytes limits) :
+    (checked.packet.report.forwardError : ℝ) ≤ (checked.request.maximumForward : ℝ) ∧
+      (checked.packet.report.derivativeError : ℝ) ≤ (checked.request.maximumDerivative : ℝ) := by
+  exact ⟨by exact_mod_cast checked.forward_limit, by exact_mod_cast checked.derivative_limit⟩
+
 #print axioms Quadratic.hasDerivAt
 #print axioms Quadratic.derivative_unique
 #print axioms Domain.forward_enclosed
@@ -294,5 +363,7 @@ theorem original_documents {requestBytes packetBytes : List UInt8} {limits : Lim
 #print axioms derivative_dimension_meaning
 #print axioms Declaration.eligible_dimension
 #print axioms original_documents
+#print axioms Certificate.real_errors
+#print axioms Certificate.independent_limits
 
 end GeoLean.Dynamics.DerivativeMeaning
