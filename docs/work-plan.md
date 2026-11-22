@@ -1140,8 +1140,21 @@ formal consumers and preserve original theorem statements and provenance.
   both fixtures. The serialized graph retains its exact root and roster.
   The typed report checks with its explicit procedure assumption.
 - `GL-W39-A01-CHANGE-06` depends on CHANGE-04 and CHANGE-05.
-  Separate the original request metadata and typed claim parsing so
-  the original request can be checked in bounded stages.
+  The normal request reader retains its exact original header and
+  claim value. The staged fields and typed claim give the same result.
+- `GL-W39-A01-CHANGE-07` depends on CHANGE-05 and CHANGE-06.
+  Replay the original separate request in the staged field parser and
+  retain its exact byte document, selected root, source and premise.
+- `GL-W39-A03-SCOPE` selects object and original-byte ingress under
+  one exact limits record. Legacy authority and assumption migration
+  retain their separate original proof obligation.
+  [Ingress correspondence scope](../release/formal-handoffs/GL-W39-A03/local-ingress-correspondence.json)
+- `GL-W39-A03-CHANGE-01` depends on SCOPE. The accepted canonical
+  object bytes reopen through the original byte entry with the same
+  limits, unchanged canonical bytes and exact normalized value.
+- `GL-W39-A03-FIXTURE-POSITIVE` uses SCOPE and CHANGE-01.
+  Check the same well-keyed object and original canonical bytes under
+  explicit limits and retain both existing versioned preimages.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
