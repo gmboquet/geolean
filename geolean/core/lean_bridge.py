@@ -195,14 +195,40 @@ class LeanInstallation:
         with self.session():return self._compile(module,timeout=timeout)
     def _compile(self,module,*,timeout=None):
         require(type(module) is str and re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)*',module) is not None,'LEAN_MODULE_NAME')
-        relative=Path(*module.split('.'));source=(self.sources/relative).with_suffix('.lean');require(source.resolve().is_relative_to(self.sources) and source.is_file(),'LEAN_SOURCE_MISSING')
-        output=(self.library_cache/relative).with_suffix('.olean');output.parent.mkdir(parents=True,exist_ok=True)
-        try:
-            run, measurement = self.run_compiler(
-                self.proof_command('-o',str(output),str(relative.with_suffix('.lean'))),
-                cwd=self.sources, timeout=timeout or self.timeout, kind='method')
-        except subprocess.TimeoutExpired as e:raise VerificationError('TIME_LIMIT','Lean compilation exceeded budget') from e
-        if run.returncode != 0 and compiler_resource_exhausted(run.stdout+run.stderr):
-            require_compiler_success(run.returncode,run.stdout+run.stderr,'LEAN_LIBRARY_REJECTED')
-        return {'module':module,'compiler':self.version,'source_sha256':raw_digest(source.read_bytes()),'object_sha256':raw_digest(output.read_bytes()) if run.returncode==0 else None,'accepted':run.returncode==0,'exit_code':run.returncode,'diagnostics':run.stdout+run.stderr,
-                **({'execution_sha256':measurement} if measurement is not None else {})}
+        relative = Path(*module.split('.'))
+        source = (self.sources / relative).with_suffix('.lean')
+        require(source.resolve().is_relative_to(self.sources) and source.is_file(), 'LEAN_SOURCE_MISSING')
+        source_digest = raw_digest(source.read_bytes())
+        output = (self.library_cache / relative).with_suffix('.olean')
+        output.parent.mkdir(parents=True, exist_ok=True)
+        object_digest = None
+
+        with tempfile.TemporaryDirectory(prefix='.compile-', dir=output.parent) as staging:
+            pending = Path(staging) / output.name
+            try:
+                run, measurement = self.run_compiler(
+                    self.proof_command('-o', str(pending), str(relative.with_suffix('.lean'))),
+                    cwd=self.sources, timeout=timeout or self.timeout, kind='method',
+                )
+            except subprocess.TimeoutExpired as exc:
+                raise VerificationError('TIME_LIMIT', 'Lean compilation exceeded budget') from exc
+            try:
+                observed_digest = raw_digest(source.read_bytes())
+            except OSError as exc:
+                raise VerificationError('METHOD_SOURCE_CHANGED', str(source)) from exc
+            require(observed_digest == source_digest, 'METHOD_SOURCE_CHANGED', str(source))
+
+            diagnostic = run.stdout + run.stderr
+            if run.returncode != 0 and compiler_resource_exhausted(diagnostic):
+                require_compiler_success(run.returncode, diagnostic, 'LEAN_LIBRARY_REJECTED')
+            if run.returncode == 0:
+                require(pending.is_file() and not pending.is_symlink(), 'KERNEL_OBJECT_MISSING', module)
+                object_digest = raw_digest(pending.read_bytes())
+                pending.replace(output)
+
+        return {
+            'module': module, 'compiler': self.version, 'source_sha256': source_digest,
+            'object_sha256': object_digest, 'accepted': run.returncode == 0,
+            'exit_code': run.returncode, 'diagnostics': diagnostic,
+            **({'execution_sha256': measurement} if measurement is not None else {}),
+        }

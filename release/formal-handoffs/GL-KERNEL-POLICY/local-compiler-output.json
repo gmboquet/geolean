@@ -1,0 +1,35 @@
+{
+  "base_revision": "7b103a62325ea50ada2fa5d4b4ac892390cc3719",
+  "depends_on": [
+    "GL-KERNEL-POLICY-SCOPE"
+  ],
+  "fixture_outcomes": {
+    "changed_source": "METHOD_SOURCE_CHANGED",
+    "fresh_regular_output": "ACCEPTED",
+    "no_fresh_output": "KERNEL_OBJECT_MISSING",
+    "symlinked_output": "KERNEL_OBJECT_MISSING"
+  },
+  "format": "geolean-local-compiler-output/1",
+  "geoLean_python_tests": {
+    "command": "python -m pytest -q",
+    "passed": 96
+  },
+  "local_compiler_case": {
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "object_sha256": "sha256:58c350a0c8df25546f84c3ec7d757e2560355ea6e2af0fd646b294d65a9cbd37",
+    "result": "Fresh compiled object published under the correct source identity",
+    "source": "import Std\ntheorem exactNat : (2 : Nat) * 3 = 6 := rfl\n",
+    "source_sha256": "sha256:6dbade16f80c1cbd77cc6c1177806ea3d55678fbcb4b06e84988d7fa36d0849b"
+  },
+  "policy": "A method compilation pins source bytes before execution, observes the same bytes on return, and publishes only a regular object emitted in its fresh staging directory.",
+  "remaining_obligations": [
+    "End-to-end proof-environment cohort and named axiom replay",
+    "Approved deployment isolation and measured native capacity"
+  ],
+  "sources_sha256": {
+    "geolean/core/lean_bridge.py": "sha256:b8f3dc9cfe62b8ac36eafe71619d530e85cc5bb77de04db81567c435313eff39",
+    "tests/test_lean_process_policy.py": "sha256:8aa12b26dd614c875c52a788be60188a23b7cd96b699206db40190ee3e083b56"
+  },
+  "task": "GL-KERNEL-POLICY-CHANGE-01"
+}
