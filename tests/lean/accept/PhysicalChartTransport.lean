@@ -1,7 +1,8 @@
-import GeoLean.General.PhysicalChart
+import GeoLean.General.ScientificTypes
 
 namespace GeoLean.PhysicalChartTransportFixture
 open GeoLean.General.PhysicalChart MeasureTheory
+open GeoLean.General (BoundedAffinePhysicalChart CoordinateFrame Domain RectangularDomain)
 open scoped Matrix
 
 private def chart : Chart := ⟨⟨2, 1, 0, -1⟩, ⟨3, 5⟩, by norm_num [Matrix2.det]⟩
@@ -75,6 +76,54 @@ theorem nonzero_original_three_axis_density :
   change (5 : ℝ) + 3 * 3 = 14
   norm_num
 
+private def frame : CoordinateFrame := ⟨⟨"reference-frame", 0⟩, "reference", 2⟩
+private def domain : Domain := ⟨⟨"trial-domain", 0⟩, frame, "trial-region", .none⟩
+private def rectangle : RectangularDomain frame := ⟨![0, 0], ![1, 2], by decide +kernel⟩
+
+private def declaration : Declaration where
+  identifier := "reflected-shear"
+  domain := domain.identifier
+  physicalFrame := "field-frame"
+  measureSource := "trial-volume"
+  gradientSource := "trial-gradient"
+  operatorSource := "trial-operator"
+  sourceVolume := 2
+  matrix := chart.matrix
+  translation := chart.translation
+  sourceGradient := ⟨1, 0⟩
+  sourceDiffusion := Matrix2.identity
+  jacobian_nonzero := chart.jacobian_nonzero
+  source_volume_nonnegative := by decide
+  diffusion_symmetric := rfl
+
+private def typedChart : BoundedAffinePhysicalChart domain :=
+  ⟨⟨"original-chart", 0⟩, declaration, rfl⟩
+
+theorem original_typed_restricted_image :
+    let region := rectangle.realRegion (dimension := 2) rfl
+    typedChart.declaration.domain = domain.identifier ∧
+      Measure.map chart.realMapFin (volume.restrict region) =
+        ENNReal.ofReal (1 / 2 : ℝ) • volume.restrict (chart.realMapFin '' region) := by
+  obtain ⟨exactDomain, actualMeasure⟩ := typedChart.original_rectangle_pushforward rectangle rfl
+  change Measure.map chart.realMapFin (volume.restrict (rectangle.realRegion (dimension := 2) rfl)) =
+    ENNReal.ofReal |(chart.matrix.det : ℝ)⁻¹| •
+      volume.restrict (chart.realMapFin '' rectangle.realRegion (dimension := 2) rfl) at actualMeasure
+  rw [reflected_shear_exact.2] at actualMeasure
+  norm_num at actualMeasure
+  exact ⟨exactDomain, actualMeasure⟩
+
+private def changedDomain : Domain := {domain with identifier := "foreign-trial"}
+
+theorem foreign_domain_cannot_reuse_original_chart :
+    ¬ ∃ admitted : BoundedAffinePhysicalChart changedDomain,
+      admitted.declaration = declaration := by
+  rintro ⟨admitted, same⟩
+  have identity := admitted.domain_exact
+  rw [same] at identity
+  exact (by decide +kernel : declaration.domain ≠ changedDomain.identifier) identity
+
+#print axioms original_typed_restricted_image
+#print axioms foreign_domain_cannot_reuse_original_chart
 #print axioms reflected_three_axis_chart_exact
 #print axioms original_three_axis_measure_factor
 #print axioms changed_three_axis_measure_factor_refused
