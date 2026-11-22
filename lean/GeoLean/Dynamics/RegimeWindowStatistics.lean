@@ -313,6 +313,112 @@ theorem CheckedWindow.physical_mean {selected submitted reported maximumRadius}
     exact selected.encloses certificate.valid response left right
   · exact_mod_cast certificate.useful
 
+def Regime.pointRadius (regime : Regime) (time : ℚ) : ℚ :=
+  regime.scale * regime.initialRadius / (1 + regime.margin * (time - regime.origin))
+
+theorem Regime.point_error {regime : Regime} (valid : regime.Valid) (initial : ℝ) (time : ℚ)
+    (afterOrigin : regime.origin ≤ time)
+    (initial_error : |initial - (regime.center : ℝ)| ≤ (regime.scale : ℝ) * (regime.initialRadius : ℝ)) :
+    |regime.physicalSignal initial (time : ℝ) - (regime.center : ℝ)| ≤ (regime.pointRadius time : ℝ) := by
+  let elapsed := (time : ℝ) - (regime.origin : ℝ)
+  let argument := (regime.margin : ℝ) * elapsed
+  have time_nonnegative : 0 ≤ elapsed := by
+    change 0 ≤ (time : ℝ) - (regime.origin : ℝ)
+    exact sub_nonneg.mpr (by exact_mod_cast afterOrigin)
+  have margin : 0 ≤ (regime.margin : ℝ) := by exact_mod_cast valid.2.2.2.2.2.1.le
+  have exp_bound : Real.exp (-argument) ≤ 1 / (1 + argument) := by
+    have nonnegative : 0 ≤ argument := mul_nonneg margin time_nonnegative
+    have positive : 0 < 1 + argument := by linarith
+    have tangent : 1 + argument ≤ Real.exp argument := by linarith [Real.add_one_le_exp argument]
+    simpa only [Real.exp_neg, one_div] using one_div_le_one_div_of_le positive tangent
+  have centered : regime.physicalSignal initial (time : ℝ) - (regime.center : ℝ) =
+      (initial - (regime.center : ℝ)) * Real.exp (-argument) := by
+    simp [Regime.physicalSignal, Regime.elapsedSignal, argument, elapsed]
+  rw [centered, abs_mul, abs_of_pos (Real.exp_pos _)]
+  calc
+    _ ≤ |initial - (regime.center : ℝ)| * (1 / (1 + argument)) :=
+      mul_le_mul_of_nonneg_left exp_bound (abs_nonneg _)
+    _ ≤ (regime.scale : ℝ) * (regime.initialRadius : ℝ) * (1 / (1 + argument)) :=
+      mul_le_mul_of_nonneg_right initial_error ((Real.exp_pos _).le.trans exp_bound)
+    _ = _ := by
+      simp only [Regime.pointRadius, Rat.cast_div, Rat.cast_mul, Rat.cast_add, Rat.cast_sub, Rat.cast_one,
+        argument, elapsed, mul_one_div]
+
+structure Band where
+  center : ℚ
+  radius : ℚ
+  deriving DecidableEq
+
+structure Endpoint where
+  clock : SourceIndex
+  response : SourceIndex
+  lawSource : SourceIndex
+  time : ℚ
+  report : Band
+  deriving DecidableEq
+
+def Endpoint.Evidence (endpoint : Endpoint) (response : ℝ → ℝ) : Prop :=
+  |response (endpoint.time : ℝ) - (endpoint.report.center : ℝ)| ≤ (endpoint.report.radius : ℝ)
+
+structure Endpoint.MatchesRegime (endpoint : Endpoint) (regime : Regime) (pointBias : ℚ) : Prop where
+  law_exact : endpoint.lawSource = regime.lawSource
+  before_support_end : endpoint.time ≤ regime.supportFinish
+  after_origin : regime.origin ≤ endpoint.time
+  center_exact : endpoint.report.center = regime.center
+  radius_includes_bias : regime.pointRadius endpoint.time + pointBias ≤ endpoint.report.radius
+
+theorem Endpoint.with_regime {endpoint : Endpoint} {regime : Regime} {pointBias : ℚ}
+    (valid : regime.Valid) (selected : endpoint.MatchesRegime regime pointBias)
+    (initial : ℝ) (response : ℝ → ℝ)
+    (initial_error : |initial - (regime.center : ℝ)| ≤ (regime.scale : ℝ) * (regime.initialRadius : ℝ))
+    (bias : |response (endpoint.time : ℝ) - regime.physicalSignal initial (endpoint.time : ℝ)| ≤
+      (pointBias : ℝ)) : endpoint.Evidence response := by
+  have estimate := regime.point_error valid initial endpoint.time selected.after_origin initial_error
+  unfold Endpoint.Evidence
+  rw [selected.center_exact]
+  have limit : (regime.pointRadius endpoint.time : ℝ) + (pointBias : ℝ) ≤ (endpoint.report.radius : ℝ) := by
+    exact_mod_cast selected.radius_includes_bias
+  have combined := (abs_sub_le (response (endpoint.time : ℝ))
+    (regime.physicalSignal initial (endpoint.time : ℝ)) (regime.center : ℝ)).trans
+    (add_le_add bias estimate)
+  rw [add_comm] at combined
+  exact combined.trans limit
+
+structure BoundaryJump where
+  time : ℚ
+  before : Endpoint
+  after : Endpoint
+  deriving DecidableEq
+
+def BoundaryJump.Valid (jump : BoundaryJump) : Prop :=
+  jump.before.clock = jump.after.clock ∧ jump.before.response = jump.after.response ∧
+    jump.before.time = jump.time ∧ jump.after.time = jump.time ∧
+    0 ≤ jump.before.report.radius ∧ 0 ≤ jump.after.report.radius
+
+instance (jump : BoundaryJump) : Decidable jump.Valid := by
+  unfold BoundaryJump.Valid
+  infer_instance
+
+def BoundaryJump.report (jump : BoundaryJump) : Band :=
+  ⟨jump.after.report.center - jump.before.report.center, jump.after.report.radius + jump.before.report.radius⟩
+
+open Filter
+
+structure BoundaryJump.LimitEvidence (jump : BoundaryJump) (response : ℝ → ℝ)
+    (before after : ℝ) : Prop where
+  left_limit : Tendsto response (nhdsWithin (jump.time : ℝ) (Set.Iio (jump.time : ℝ))) (nhds before)
+  right_limit : Tendsto response (nhdsWithin (jump.time : ℝ) (Set.Ioi (jump.time : ℝ))) (nhds after)
+  before_bound : |before - (jump.before.report.center : ℝ)| ≤ (jump.before.report.radius : ℝ)
+  after_bound : |after - (jump.after.report.center : ℝ)| ≤ (jump.after.report.radius : ℝ)
+
+theorem BoundaryJump.encloses {jump : BoundaryJump} {response : ℝ → ℝ} {before after : ℝ}
+    (evidence : jump.LimitEvidence response before after) :
+    |(after - before) - (jump.report.center : ℝ)| ≤ (jump.report.radius : ℝ) := by
+  simp only [BoundaryJump.report, Rat.cast_sub, Rat.cast_add]
+  rw [show after - before - ((jump.after.report.center : ℝ) - (jump.before.report.center : ℝ)) =
+    (after - (jump.after.report.center : ℝ)) - (before - (jump.before.report.center : ℝ)) by ring]
+  exact (abs_sub _ _).trans (add_le_add evidence.after_bound evidence.before_bound)
+
 #print axioms integralMean_adjacent
 #print axioms weightedMean_error
 #print axioms adjacent_window_enclosure
@@ -324,5 +430,8 @@ theorem CheckedWindow.physical_mean {selected submitted reported maximumRadius}
 #print axioms Window.radius_exact
 #print axioms Window.encloses
 #print axioms CheckedWindow.physical_mean
+#print axioms Regime.point_error
+#print axioms Endpoint.with_regime
+#print axioms BoundaryJump.encloses
 
 end GeoLean.Dynamics.RegimeWindowStatistics

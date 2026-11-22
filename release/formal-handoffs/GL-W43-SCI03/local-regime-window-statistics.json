@@ -83,11 +83,52 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W43-SCI03-CHANGE-05"
+    ],
+    "exit_evidence": "Public verifier with separate tagged mean, point and jump certificates and exact real conclusions.",
+    "procedure": "Connect the independent window, point and one-sided transition selections to a single typed entry with distinct actual evidence. Refuse cross-kind reuse, foreign normalized quantity, wrong original support and unsupported radius.",
+    "source": "lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+    "task": "GL-W43-SCI03-CHANGE-06"
+  },
+  "distinct_point_and_one_sided_jump_semantics": {
+    "audit": {
+      "GeoLean.Dynamics.RegimeWindowStatistics.BoundaryJump.encloses": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.Endpoint.with_regime": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.Regime.point_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "169728a050337531a1d650f23d6d3b63ab6172e8",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43RegimePoints.olean PROJECT/lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+    "compiled_object_sha256": "sha256:90023ac208f726ac225fe24a200433f0bfc9649dbb56b90f6eab04e0ef72388b",
+    "depends_on": [
       "GL-W43-SCI03-CHANGE-04"
     ],
-    "exit_evidence": "Distinct endpoint and transition readouts with different checked uncertainty on the same physical response.",
-    "procedure": "Define independent point and one-sided jump semantics on the original selected clock. Derive the finite-time endpoint enclosure from actual scalar decay and separately evidenced point bias, and prove the signed jump interval from the two actual one-sided limits.",
     "source": "lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+    "source_sha256": "sha256:3adaa07b60627be7f5130a8df4072b2ba1d001f8b9b3ca6255f1395664525adf",
+    "statement": "A finite point at the selected supported time has its own scalar decay and independent point bias bound. A boundary jump encloses the signed difference of the two actual one-sided response limits at the exact selected clock, with independent pre- and post-event radii.",
     "task": "GL-W43-SCI03-CHANGE-05"
   },
   "exact_partitioned_real_window_mean": {
