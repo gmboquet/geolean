@@ -1,0 +1,25 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W41-PIL01-SCOPE"
+    ],
+    "procedure": "Derive the exact rational backwards Euler update. Prove the implicit denominator is at least one for all admitted rates, with uniqueness, nonnegative phase masses and total conservation.",
+    "task": "GL-W41-PIL01-CHANGE-01"
+  },
+  "format": "geolean-local-implicit-phase-transfer/1",
+  "scope": {
+    "base_solver_revision": "c9523a4aae6d5bfb585fccf533e202505958cefc",
+    "base_solver_sha256": "sha256:1fc89a4a1ead3cddddec2466c40fe50675aaaf208908c02aacac0ffc34376a04",
+    "base_solver_source": "lean/GeoLean/General/SolverCertificates.lean",
+    "contract": "geolean-implicit-phase-transfer/1",
+    "depends_on": [],
+    "obligation": "Check the exact original backward Euler two-reservoir phase-transfer step with nonnegative rate, positive duration, conservative total and nonnegative phase amounts. Prove that the actual candidate residual bounds both phase amount errors and require a match to the independently selected switching sequence.",
+    "remaining": [
+      "A domain-approved operational phase model, clock/event semantics and installed original inputs.",
+      "Discretization, roundoff, field validity, nonlinear iteration and resource premises remain explicit.",
+      "Other stiff, constrained and switching pilot methods need separate applicability and error proofs."
+    ],
+    "source": "lean/GeoLean/General/ImplicitPhaseTransfer.lean",
+    "task": "GL-W41-PIL01-SCOPE"
+  }
+}
