@@ -258,6 +258,12 @@ theorem decoded_evaluation {Γ input} (result : TypedWire Γ input) {K}
     evaluate ρ result.term = some v ↔ Safe ρ result.term ∧ denote ρ result.term = v :=
   evaluate_exact ρ result.term v
 
+theorem decoded_evaluation_noninterference {Γ input} (result : TypedWire Γ input)
+    {K} {ρ η : Env K Γ} {permitted : Source → Prop}
+    (related : Related permitted ρ η) (bound : EffectBound result.term permitted) :
+    evaluate ρ result.term = evaluate η result.term :=
+  evaluate_noninterference related result.term bound
+
 #print axioms decodeRaw_sound
 #print axioms binary_complete
 #print axioms decodeRaw_complete
@@ -268,4 +274,5 @@ theorem decoded_evaluation {Γ input} (result : TypedWire Γ input) {K}
 #print axioms WireTerm.call_registered
 #print axioms decodeTerm_unknown_call
 #print axioms decoded_evaluation
+#print axioms decoded_evaluation_noninterference
 end GeoLean.Scientific
