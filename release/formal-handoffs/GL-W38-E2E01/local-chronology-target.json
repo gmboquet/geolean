@@ -90,13 +90,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-E2E01-CHANGE-17",
-      "GL-W38-E2E01-CHANGE-21"
+      "GL-W38-E2E01-CHANGE-14",
+      "GL-W38-E2E01-CHANGE-18",
+      "GL-W38-E2E01-CHANGE-22"
     ],
-    "exit_evidence": "The selected registered group and its exact positive scale give recovery of the actual original law within the declared calendar encoding.",
-    "procedure": "Use the exact accepted registered product-age group and its original finite age law to instantiate calendar/model uncertainty transport.",
-    "source": "lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean",
-    "task": "GL-W38-E2E01-CHANGE-22"
+    "exit_evidence": "The local record identifies the original group law, calibrated real support and measure transport and their exact remaining premises.",
+    "procedure": "Audit the exact original context and registered alignment proof and fixture. Record the remaining selected physical fields, independent candidate attachments and composed-study evidence.",
+    "source": "release/formal-handoffs/GL-W38-E2E01/local-chronology-target.json",
+    "task": "GL-W38-E2E01-CHANGE-23"
   },
   "exact_original_group_shared_draw_fixture": {
     "audit": {
@@ -615,6 +616,30 @@
     "source_sha256": "sha256:c984eb4bbcd7f1c87cd8cdcef862222f3d649d79d38d9f2016829b7548e0a444",
     "statement": "The accepted row is indexed by its exact original chronology and retains validity of all four target records, exact original BP target, common canonical support and exact returned round-trip target.",
     "task": "GL-W38-E2E01-CHANGE-02"
+  },
+  "original_registered_calendar_age_law": {
+    "audit": {
+      "GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.registeredProductAgeGroups_calendarLaw": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c58b52adb00b83471dbe5ddbab6d85c744ef7909",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38OriginalCalendarAgeMeasure.olean PROJECT/lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean",
+    "compiled_object_sha256": "sha256:67ac208dfce2b27307694b60945ccfbebcfd15540abeb2d022da3eff38c81fe9",
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-17",
+      "GL-W38-E2E01-CHANGE-21"
+    ],
+    "source": "lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean",
+    "source_sha256": "sha256:b061f7fb4596d3c80da8eb9c75cc4320ce91197174bb09e0a133f8ba7aeb3a73",
+    "statement": "A selected registration axis and matching exact original date row identify the original finite age law. Its actual canonical calendar measure is recovered exactly after both calibrated real model-time conversions.",
+    "task": "GL-W38-E2E01-CHANGE-22"
   },
   "original_roster_order_and_actual_support": {
     "audit": {

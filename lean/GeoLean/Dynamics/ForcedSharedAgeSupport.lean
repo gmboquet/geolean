@@ -1740,7 +1740,26 @@ theorem registeredProductAgeGroups_clock {bits identities dates readouts alignme
     obtain ⟨_, decoded⟩ := checked
     exact decodeGroupRows_clock (groupOf := ProductAgeAxis.group) (fun _ _ _ _ => rfl) decoded
 
+theorem registeredProductAgeGroups_calendarLaw {bits identities dates readouts alignment axes}
+    (accepted : registeredProductAgeGroups bits identities dates readouts alignment = some axes)
+    {axis : ProductAgeAxis} (selected : axis ∈ axes) (reading : Reading)
+    {original : GeoLean.Statistics.E2EChronologyObservations.DateRow}
+    (coordinates : GeoLean.Statistics.E2EChronologyObservations.EpochFrame.DateCoordinates original)
+    (sameGroup : axis.date = original.group) :
+    ∃ bp, coordinates.bp.axis = some bp ∧
+      let calendar := MeasureTheory.Measure.map bp.toCanonicalReal axis.date.agePMF.toMeasure
+      MeasureTheory.Measure.map (axis.group.calendarAtModelTimeReal reading)
+        (MeasureTheory.Measure.map (axis.group.modelTimeAtCalendarReal reading) calendar) = calendar := by
+  obtain ⟨_, _, _, _, _, _, positive, exactScale⟩ := registeredProductAgeGroups_clock accepted
+  have groupScale : 0 < axis.group.modelTimePerYear := by
+    rwa [exactScale axis selected]
+  obtain ⟨exactBP, _, _, _, _⟩ := coordinates.canonical_group_law
+  refine ⟨_, exactBP, ?_⟩
+  rw [sameGroup]
+  exact (axis.group.calibratedMeasure_roundTrips reading groupScale _).1
+
 #print axioms registeredProductAgeGroups_clock
+#print axioms registeredProductAgeGroups_calendarLaw
 
 def changeRegisteredAgeLaw (alignment replacement : Value) : Option Value := do
   let .object fields := alignment | none
