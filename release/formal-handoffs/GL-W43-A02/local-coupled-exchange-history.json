@@ -1,0 +1,24 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W43-A02-SCOPE"
+    ],
+    "exit_evidence": "Named theorem relating the actual candidate stage to the unique exact step, with all error channels weighted by the admitted model.",
+    "procedure": "Derive the two exact affine equations and prove a componentwise error bound from the original consumed values. Keep the marginal solver residual and opposite-field mismatch as separate factors.",
+    "source": "lean/GeoLean/Dynamics/CoupledExchangeHistory.lean",
+    "task": "GL-W43-A02-CHANGE-01"
+  },
+  "format": "geolean-local-coupled-exchange-history/1",
+  "scope": {
+    "depends_on": [],
+    "input_contract": "geolean-coupled-affine-exchange-history/1",
+    "remaining": [
+      "Independent source authentication for the installed model, exact exchange observations, clock, and common state units.",
+      "Correspondence with a separately admitted continuous PDE, ODE or DAE and stable or chaotic long-time behavior.",
+      "Candidate-specific GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+    ],
+    "source": "lean/GeoLean/Dynamics/CoupledExchangeHistory.lean",
+    "statement": "Verify a finite sequence of synchronous two-component discrete affine updates with normalized scalar interfaces. The independently selected model provides each signed row and forcing. The source observation supplies the actual values consumed at each exchange and the actual next state. Prove unique discrete reference semantics and propagate initial, solver residual and interface mismatch channels separately through each absolute gain row.",
+    "task": "GL-W43-A02-SCOPE"
+  }
+}
