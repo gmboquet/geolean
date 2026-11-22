@@ -2103,9 +2103,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A02-CHANGE-06` uses A02-CHANGE-05. Twenty-two typed controls
   reject scope substitutions, malformed or overspent risk, reversed
   endpoints, omitted failure information and claimed realized membership.
-- `GL-W44-A02-LOCAL-AUDIT` uses A02-CHANGE-06. Recompute the original
-  source hashes, selected observation arithmetic, exact risk and all
-  proof and rejection evidence for the local candidate.
+- `GL-W44-A02-LOCAL-AUDIT` uses A02-CHANGE-06. Twenty exact originals
+  establish the mathematical selection and four original replays. The
+  closed observed interval [5/8, 11/8] excludes its fixed target 1/2.
+  All 22 typed refusal controls passed. Installed handoff remains open.
+- `GL-W44-A03-SCOPE` selects adaptive risk accounting across registered
+  original data roles, stopping authority, optional selection and
+  importance-sampling support and moment evidence.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
