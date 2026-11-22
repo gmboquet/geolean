@@ -522,6 +522,29 @@ structure RandomVariable where
   outputUnit : GeoLean.Dimension
   deriving DecidableEq
 
+/-- Check the original random variable's output signature and typed geometry. -/
+def RandomVariable.check (source : SourceIndex) (law : ProbabilityLaw)
+    (outputSpace : ScientificSpace) (outputUnit : GeoLean.Dimension) : Option RandomVariable :=
+  if valid : ProbabilityLaw.check law.source law.family law.parameterSpace law.sampleSpace = some law ∧
+      outputUnit = outputSpace.unit ∧ outputSpace.frame = outputSpace.domain.frame ∧
+      outputSpace.boundary.domain = outputSpace.domain then
+    some ⟨source, law, outputSpace, outputUnit⟩
+  else none
+
+theorem RandomVariable.check_source {source law outputSpace outputUnit result}
+    (accepted : check source law outputSpace outputUnit = some result) :
+    result.source = source ∧ result.law = law ∧ result.outputSpace = outputSpace ∧
+      result.outputUnit = outputUnit ∧
+      ProbabilityLaw.check law.source law.family law.parameterSpace law.sampleSpace = some law ∧
+      outputUnit = outputSpace.unit ∧ outputSpace.frame = outputSpace.domain.frame ∧
+      outputSpace.boundary.domain = outputSpace.domain := by
+  unfold check at accepted
+  split at accepted
+  · rename_i valid
+    cases accepted
+    exact ⟨rfl, rfl, rfl, rfl, valid⟩
+  · contradiction
+
 inductive ConstitutiveProcess where
   | fourierConduction | darcyFlow
   deriving DecidableEq
@@ -1530,6 +1553,7 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms FunctionSpace.check_accepts
 #print axioms FunctionSpace.check_source
 #print axioms ProbabilityLaw.check_source
+#print axioms RandomVariable.check_source
 #print axioms FunctionNorm.check_accepts
 #print axioms FunctionNorm.energy_weight_positive
 #print axioms FunctionNorm.energy_requires_h1
