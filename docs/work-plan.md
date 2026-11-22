@@ -1864,9 +1864,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-LANG01-HORIZON-CHANGE-01` uses HORIZON-SCOPE. The rational
   modulo step and every exact selected orbit agree with the real unit
   circle map. The canonical scalar observation at initial zero is always zero.
-- `GL-W43-LANG01-HORIZON-CHANGE-02` uses HORIZON-CHANGE-01. Check
-  invariance of normalized Haar volume and integrate the same scalar angle
-  over that law. Derive its one-half mean independently of the zero orbit.
+- `GL-W43-LANG01-HORIZON-CHANGE-02` uses HORIZON-CHANGE-01. Prove
+  normalized Haar invariance and its one-half angular mean, including at
+  every iterate when the initial law is uniform.
+- `GL-W43-LANG01-HORIZON-CHANGE-03` uses HORIZON-CHANGE-02. Compute and
+  prove a finite same-initial history on an exact discrete window. Compute
+  the first threshold crossing or prove there was no hit in that window.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

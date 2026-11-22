@@ -1,14 +1,64 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-HORIZON-CHANGE-01"
+      "GL-W43-LANG01-HORIZON-CHANGE-02"
     ],
-    "exit_evidence": "Kernel-audited invariance and exact mean of the original observable under the selected uniform law.",
-    "procedure": "Show that normalized Haar volume is invariant for precisely the same map, then integrate the canonical angle to obtain the uniform-law mean one-half. Preserve the initial/ensemble and proof distinctions.",
+    "exit_evidence": "Audited complete history, first crossing and no-crossing real propositions, with exact one-quarter trajectory as a later independent control.",
+    "procedure": "Implement ordered finite history from the exact admitted initial angle and a specified discrete window. Use the same ordered states for first threshold crossing or an explicit no-hit result, with proofs about the real orbit and the precise selected window.",
     "source": "lean/GeoLean/Dynamics/DoublingHorizon.lean",
-    "task": "GL-W43-LANG01-HORIZON-CHANGE-02"
+    "task": "GL-W43-LANG01-HORIZON-CHANGE-03"
   },
   "format": "geolean-local-long-horizon-targets/1",
+  "invariant_uniform_law_and_exact_mean": {
+    "audit": {
+      "GeoLean.Dynamics.DoublingHorizon.uniform_angular_mean": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DoublingHorizon.uniform_invariant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DoublingHorizon.uniform_mean_after_iterate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DoublingHorizon.uniform_total": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "4cc3d86973f1b9cbbc6813fb12945cbf0a5e8c95",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43DoublingUniform.olean PROJECT/lean/GeoLean/Dynamics/DoublingHorizon.lean",
+    "compiled_object_sha256": "sha256:89eebe63afe1d252b8ffe17b37f9c7042159aa1b662b969856481d31b99ec87f",
+    "depends_on": [
+      "GL-W43-LANG01-HORIZON-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Dynamics/DoublingHorizon.lean",
+    "source_sha256": "sha256:3bc34d15147c5a31869572d4aa9a9df0f6662d1de0547271de694e890195c9ed",
+    "statement": "Normalized Haar volume on the unit additive circle has total probability one and is invariant under the exact doubling map. The canonical angle integrates to one-half, including after every iterate when the initial law is uniform.",
+    "task": "GL-W43-LANG01-HORIZON-CHANGE-02"
+  },
   "rational_orbit_matches_real_modular_map": {
     "audit": {
       "GeoLean.Dynamics.DoublingHorizon.angle_measurable": {
