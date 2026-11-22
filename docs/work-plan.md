@@ -1984,9 +1984,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-RARE-CHANGE-08` uses RARE-CHANGE-07. The continuous
   proposal and target normalize exactly, and the target's selected event
   restriction has the proved power-law density.
-- `GL-W44-A01-RARE-CHANGE-09` uses RARE-CHANGE-08. Prove exact event
-  probability and square integrability from the measurable indicator.
-  Derive the original probability 1/8 and second moment 9/32.
+- `GL-W44-A01-RARE-CHANGE-09` uses RARE-CHANGE-08. Integrate the exact
+  indicator and its square. The selected continuous event probability is
+  1/8 and the proposal second moment is 9/32.
+- `GL-W44-A01-RARE-CHANGE-10` uses RARE-CHANGE-09. Prove a positive
+  proposal interval exceeds every proposed finite uniform bound for this
+  same square-integrable weight.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
