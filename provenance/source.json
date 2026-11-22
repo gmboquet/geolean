@@ -521,8 +521,8 @@
     "lean/GeoLean/FEM/SourceWire.lean": {
       "source": "scicert/proofs/SciCert/FEM/SourceWire.lean",
       "upstream_sha256": "410ccb7413dde58e6fc8a070d6b6f989524f3d6507ec9061cea104428bfce3db",
-      "standalone_sha256": "fa50447d05b3289647f50b5c42a4312a7a826cb8ff5383a584532058706e75d4",
-      "adaptation": "Adds an executable original-byte replay of the chosen discrete finite witnesses, independent problem identity and exact requested error radius. Exposes the computed rational majorant using the exact independent original model diffusion and requested radius. Recovers unique real weak-solution existence and the original error claim from the checked rational FEM geometry and diffusion witnesses. Exposes staged exact original FEM replay over separate checked packet and claim decodes."
+      "standalone_sha256": "bf680cea1e5b9101830c5a78e0cebf9a7b09ddc3f170d2d1e4022031accbedc1",
+      "adaptation": "Adds an executable original-byte replay of the chosen discrete finite witnesses, independent problem identity and exact requested error radius. Exposes the computed rational majorant using the exact independent original model diffusion and requested radius. Recovers unique real weak-solution existence and the original error claim from the checked rational FEM geometry and diffusion witnesses. Exposes staged exact original FEM replay over separate checked packet and claim decodes. Derives the exact supported ambient dimension from any admitted original independent FEM claim."
     },
     "lean/GeoLean/FEM/SourceWitness.lean": {
       "source": "scicert/proofs/SciCert/FEM/SourceWitness.lean",
