@@ -1,5 +1,6 @@
 import GeoLean.Wire.Fields
 import GeoLean.Dynamics.CoupledExchangeHistory
+import GeoLean.Dynamics.ForcedMultirateContinuous
 
 /-! Common admission for the registered finite dynamics replays. -/
 namespace GeoLean.Dynamics.RegisteredReplay
@@ -109,8 +110,101 @@ theorem decoded_exchange_original {bits : Nat} {packet : Bytes} {limits : Limits
       decodeExchange bits original = some inputs :=
   Fields.decodeBytes_sound read
 
+inductive Failure where
+  | inputByteLimit
+  | workloadLimit
+  | originalRejected
+  | selectionMismatch
+  | enclosureRejected
+  | outputRadiusExceeded
+  deriving DecidableEq, Repr
+
+namespace ForcedODE
+
+open GeoLean.Dynamics.ForcedMultirateHistory
+
+structure StageDeclaration where
+  start : ℚ
+  finish : ℚ
+  microsteps : Nat
+  forcing : Forcing
+  deriving DecidableEq
+
+structure Declaration where
+  model : Model
+  initial : State
+  finalTime : ℚ
+  degree : Nat
+  growthLimit : ℚ
+  numericalLimit : ℚ
+  slowForcing : Bool
+  stages : List StageDeclaration
+  observationTimes : List ℚ
+  outputMaps : OutputMap × OutputMap
+  deriving DecidableEq
+
+def declaredBy (original : OriginalHistory) : Declaration :=
+  let history := original.history
+  ⟨history.model, history.initial, original.finalTime, history.degree, history.growthLimit,
+    history.accuracy, history.slowForcing,
+    history.stages.map (fun (stage, forcing) => ⟨stage.start, stage.finish, stage.ratio, forcing⟩),
+    history.times, history.maps⟩
+
+structure Selection where
+  declaration : Declaration
+  inputBits : Nat
+  outputBits : Nat
+  maximumRadius : ℚ
+
+def workload (packet : Bytes) (history : History) : Workload :=
+  ⟨inputBytes [packet], history.stages.length, (history.stages.map (fun (stage, _) => stage.ratio + 1)).sum,
+    history.times.length, history.stages.length * (history.degree + 1)⟩
+
+structure Certificate (budget : Budget) (selected : Selection) (packet : Bytes) where
+  original : OriginalHistory
+  original_decoded : Fields.decodeBytes (decodeOriginalHistory selected.inputBits selected.outputBits)
+    packet budget.wire = some original
+  model_selected : declaredBy original = selected.declaration
+  resources : AdmittedWork budget (workload packet original.history)
+  result : Result
+  result_replayed : original.replayEnclosure = some result
+  output_radius : result.maxRadius ≤ selected.maximumRadius
+
+def replay (budget : Budget) (selected : Selection) (packet : Bytes) :
+    Except Failure (Certificate budget selected packet) :=
+  if budget.acceptsBytes [packet] then
+    match read : Fields.decodeBytes (decodeOriginalHistory selected.inputBits selected.outputBits)
+        packet budget.wire with
+    | none => .error .originalRejected
+    | some original =>
+      if declaration : declaredBy original = selected.declaration then
+        match budget.admit (workload packet original.history) with
+        | none => .error .workloadLimit
+        | some resources =>
+          match replayed : original.replayEnclosure with
+          | none => .error .enclosureRejected
+          | some result =>
+            if within : result.maxRadius ≤ selected.maximumRadius then
+              .ok ⟨original, read, declaration, resources, result, replayed, within⟩
+            else .error .outputRadiusExceeded
+      else .error .selectionMismatch
+  else .error .inputByteLimit
+
+theorem Certificate.sound {budget selected packet} (certificate : Certificate budget selected packet) :
+    (∃ value, Grammar.ByteDocument packet value ∧ Grammar.Admissible budget.wire packet value ∧
+      decodeOriginalHistory selected.inputBits selected.outputBits value = some certificate.original) ∧
+      declaredBy certificate.original = selected.declaration ∧
+      certificate.original.history.ContinuousEnclosure certificate.result ∧
+      certificate.result.maxRadius ≤ selected.maximumRadius :=
+  ⟨Fields.decodeBytes_sound certificate.original_decoded, certificate.model_selected,
+    History.checked_enclosure_sound (OriginalHistory.replayEnclosure_checked certificate.result_replayed),
+    certificate.output_radius⟩
+
+end ForcedODE
+
 #print axioms Budget.acceptsBytes_exact
 #print axioms Budget.admit_exact
 #print axioms decoded_exchange_original
+#print axioms ForcedODE.Certificate.sound
 
 end GeoLean.Dynamics.RegisteredReplay

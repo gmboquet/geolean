@@ -1615,9 +1615,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-A03-CHANGE-02` uses CHANGE-01 and W43-A02-CHANGE-05.
   Decode the exchange identities, exact consumed and produced values,
   and all reported checkpoint channels through the owned wire parser.
-- `GL-W43-A03-CHANGE-03` uses CHANGE-02. Replay the actual affine
-  forced multirate ODE against the independently selected model, clock,
-  forcing, observations and budget, preserving the continuous premise.
+- `GL-W43-A03-CHANGE-03` uses CHANGE-02. Check the original forced
+  multirate solve against the independently selected model, complete
+  schedule and forcing, observations and bounds. Reuse its actual
+  continuous enclosure theorem under the selected assumptions.
+- `GL-W43-A03-CHANGE-04` uses CHANGE-03 and W43-A01-CHANGE-05.
+  Run the three methods through one typed dispatcher. Preserve
+  original provenance and branch-specific proofs and workload limits.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
