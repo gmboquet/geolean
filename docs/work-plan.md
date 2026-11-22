@@ -1362,8 +1362,11 @@ formal consumers and preserve original theorem statements and provenance.
   reference with the same total mass, propagate the prior donor error
   and current residual through the exact implicit denominator.
 - `GL-W41-PIL01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-04.
-  Check consecutive rates 100 and 1 under the exact boundary switch
-  roster and propagate the first-step perturbation.
+  Two consecutive fixed-rate steps preserve the selected switch and
+  total 101, with propagated error at most 1/100 in both phases.
+- `GL-W41-PIL01-FIXTURE-NEGATIVE` uses the positive fixture.
+  Independently change phase amount, error tolerance, source clock
+  or ordered boundary events, including an interior switch.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
