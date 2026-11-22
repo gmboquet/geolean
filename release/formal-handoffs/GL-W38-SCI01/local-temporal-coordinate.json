@@ -358,13 +358,15 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-SCI01-CHANGE-25",
-      "GL-W38-SCI01-CHANGE-26"
+      "GL-W38-SCI01-CHANGE-12",
+      "GL-W38-SCI01-CHANGE-24",
+      "GL-W38-SCI01-CHANGE-26",
+      "GL-W38-SCI01-CHANGE-27"
     ],
-    "exit_evidence": "The fixture distinguishes the two actual maps and each mismatched original reference fails.",
-    "procedure": "Use a bounded original clock and frames, with distinct isometries at two supported times. Check exact selected maps and independent foreign clock and frame controls.",
-    "source": "tests/lean/accept/TimedFrameTransform.lean",
-    "task": "GL-W38-SCI01-CHANGE-27"
+    "exit_evidence": "The formal scope records exact source checks, proved real chronology and rigid spatial interpretations, and surviving scientific and installed premises.",
+    "procedure": "Audit the original bounded temporal and age-depth entry and the exact real moving-frame support. Preserve independent geological calibration and installed proof requests.",
+    "source": "release/formal-handoffs/GL-W38-SCI01/local-temporal-coordinate.json",
+    "task": "GL-W38-SCI01-CHANGE-28"
   },
   "exact_continuous_and_hiatus_contacts": {
     "audit": {
@@ -891,6 +893,67 @@
     "source": "tests/lean/accept/TemporalTargetSource.lean",
     "source_sha256": "sha256:e33f14d68bc6083bc52cd4e8cc086c5c500994ffb668d1cefc07f79ba40629d7",
     "task": "GL-W38-SCI01-CHANGE-07"
+  },
+  "original_timed_frame_fixture": {
+    "audit": {
+      "GeoLean.TimedFrameTransformFixture.changed_original_clock_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TimedFrameTransformFixture.changed_original_frame_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TimedFrameTransformFixture.exact_original_time_selects_identity": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TimedFrameTransformFixture.next_original_map_moves_the_first_basis_point": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TimedFrameTransformFixture.next_original_time_selects_cycle": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "131bc07f01f99208718e1a4f57cd076ba3196aaa",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38TimedFrameFixture.olean tests/lean/accept/TimedFrameTransform.lean",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-25",
+      "GL-W38-SCI01-CHANGE-26"
+    ],
+    "diagnostic_sha256": "sha256:959d8183f184dcb0e37db61b6b91da44c4db10a75101047deb3f45fd72fc1010",
+    "object_sha256": "sha256:4ee7766fbff9b0be9f88f83b9f19fa0293ffd75fccad942505d91450acc76b74",
+    "scope": "The original supported phase at time zero uses the identity. Time one uses the cyclic coordinate map and changes the first basis point's original coordinate from one to zero. Independently mismatched clock and frame references are refused.",
+    "source": "tests/lean/accept/TimedFrameTransform.lean",
+    "source_sha256": "sha256:410e7a948509ea8a715b1e4320bffe4f7ee0978285ae526794da1f3ff355473d",
+    "task": "GL-W38-SCI01-CHANGE-27"
   },
   "real_affine_chronology_endpoint_order": {
     "audit": {
