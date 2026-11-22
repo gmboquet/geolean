@@ -141,8 +141,14 @@ def receipt_checks(packet, controls):
     circular_ref = ", ".join(json.dumps(circular_root[key]) for key in ("digest", "kind", "schema_version"))
     statements.append(f"theorem circularSourceSelected : selection {circular['index']} ⟨{circular_ref}⟩ = true :=\n"
                       "  by decide +kernel\n#print axioms circularSourceSelected")
+    receipt_bytes = canonical(circular["receipt"])
+    receipt_source = (
+        f"private def circularReceiptBytes := ({json.dumps(receipt_bytes.decode('ascii'))}).toUTF8.data.toList\n"
+        f"private def circularReceiptValue : Value := {lean_value(json.loads(receipt_bytes))}"
+    )
     return (TEMPLATE.read_text().replace("-- GRAPH_INPUT", graph_input(packet))
-            .replace("-- RECEIPT_INPUTS", declarations).replace("-- RECEIPT_CHECKS", "\n\n".join(statements)))
+            .replace("-- RECEIPT_INPUTS", declarations).replace("-- RECEIPT_CHECKS", "\n\n".join(statements))
+            .replace("-- CIRCULAR_RECEIPT", receipt_source))
 
 
 def replay(lake, destination, seconds):

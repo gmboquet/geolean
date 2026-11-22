@@ -25,6 +25,24 @@
     },
     "AssumptionSourceKernel": {
       "audit": {
+        "GeoLean.AssumptionKernel.checkedCircularReceipt": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.AssumptionKernel.checkedCircularSource": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
         "GeoLean.AssumptionKernel.checkedConditionalMethod": {
           "axioms": [
             "Classical.choice",
@@ -45,6 +63,15 @@
         },
         "GeoLean.AssumptionKernel.circularConclusionExact": {
           "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.AssumptionKernel.circularContextRetained": {
+          "axioms": [
+            "Classical.choice",
             "Quot.sound",
             "propext"
           ],
@@ -115,23 +142,26 @@
           "printed": true
         }
       },
-      "object_sha256": "sha256:913ca23218f4b45717a7a69a42be25253854c9625a1e255713421f1ff45009fb",
-      "source_sha256": "sha256:5c4bbc668a9715daddc33891ef17437acd964e831dd3fe012ee20840ce82841e"
+      "object_sha256": "sha256:43dbd28e64b920df57323298fa624100fe80f8d199d09a6d489a532afb3fdf03",
+      "source_sha256": "sha256:cd319979160dd1b4ad58bb5694edecb7da33b15dcdfa34e84bc5bbdc70e1309d"
+    }
+  },
+  "circular_receipt": {
+    "assumptions": [
+      "sha256:bee82b5b190dfd3e3eb91deb334de5e0b2567f52570d150cd667cda234478e61"
+    ],
+    "bytes_sha256": "sha256:8ee10d376fcb0c8a302d894f8385a08cbfe0aaa95347de7ac2251f1644581cf3",
+    "conclusion": "sha256:ffeb124d69f7662540d2bda363bcd06109aab4e83d26f5e7d2e7a52ce19e9a14",
+    "encoding": "GeoLean canonical JSON",
+    "root": {
+      "digest": "sha256:a670864c8ed8dfaa1663878d70b587fa672323e80c727f62dfaadedb8377dfc3",
+      "kind": "certificate",
+      "schema_version": "0.2"
     }
   },
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
-  "continuation": {
-    "depends_on": [
-      "GL-W07-A01-CHANGE-03"
-    ],
-    "exit_evidence": "A CheckedAssumptionReceipt whose original-source theorem and exact singleton assumption list are kernel-checked.",
-    "procedure": "Isolate the resolved conditional witness and its context, then use cutClosure to identify the retained singleton hypothesis. Bind the exact original parsed receipt to the selected root and compile and audit it with tools/replay_assumption_receipt_sources.py.",
-    "resource_observation": "The monolithic scheduled kernel reduction reached a resident set of 61,623,776 KiB before termination.",
-    "source": "tests/lean/support/AssumptionSourceKernel.lean",
-    "task": "GL-W07-A01-CHANGE-04"
-  },
   "depends_on": [
-    "GL-W07-A01-CHANGE-02"
+    "GL-W07-A01-CHANGE-03"
   ],
   "executable_receipt_cases": 13,
   "format": "geolean-local-assumption-source/1",
@@ -145,15 +175,17 @@
     "bounded grammar and graph decoder equality",
     "selected circular-cut statement read from the checked graph",
     "checked conditional premise certificate, method and proof node from the same graph",
-    "exact circular witness, admitted cut hypothesis and conclusion, and soundness of the cut derivation under the computed context"
+    "exact circular witness, admitted cut hypothesis and conclusion, and soundness of the cut derivation under the computed context",
+    "original canonical circular-cut receipt, its exact retained assumption list, and proof-to-source binding"
   ],
   "original_bytes": 13410,
   "remaining_obligations": [
-    "kernel equality of the computed circular-cut context and the original public receipt assumption list",
+    "GL-W07-A01-AUDIT",
     "GL-W03-A01-HANDOFF",
+    "GL-W07-A01-HANDOFF",
     "selected installed SciCert replay"
   ],
-  "scope": "Kernel proof of the original document, decoded graph, circular-cut selection and method derivation under its computed assumption context. Executable replay of seven archived receipts and six altered receipts.",
+  "scope": "Kernel proof of the original document, decoded graph, pinned circular-cut source, method, and exact public receipt. Executable replay of seven archived receipts and six altered receipts.",
   "source_sha256": {
     "lean/GeoLean.lean": "sha256:e0e0135d2591e2f4fba7413d02c3f7ee51dc7498ed5277041b980f4fca5e4dc5",
     "lean/GeoLean/Wire/DocumentLimits.lean": "sha256:9b3d7ee447781e4cabb132993e2387ea39daed7be176883a515dc8423f802a22",
@@ -163,9 +195,9 @@
     "lean/GeoLean/Wire/Scientific/Roots/ProofConstruction.lean": "sha256:aa2cf504d8e9e4bbf661b2e0f863a7daf611453610a0b098470812fb731f7e4b",
     "lean/GeoLean/Wire/Scientific/Roots/SelectedRoot.lean": "sha256:3a4b8b06915ab380e2e1da619a68d96f33aca7584ce80de1ad2acfc96f88d825",
     "tests/lean/AxiomAudit.lean": "sha256:8e7a7d433aef6bf8108f6c92d1d341b4db45097c526ad71751319b28236aa8ac",
-    "tests/lean/support/AssumptionSourceKernel.lean": "sha256:f31df8fef301912efc50c4aa63b0537de6917669796fc1152e2c64951ef3c602",
-    "tools/replay_assumption_receipt_sources.py": "sha256:5d2f9b463c261c56fbc2e30e9595d709ff71c13b99c180c7183285a36da9033b"
+    "tests/lean/support/AssumptionSourceKernel.lean": "sha256:3e4518404b12883ab8dfbd0f1f8612d2f5977398ee0ddba83a946b6f6310b98f",
+    "tools/replay_assumption_receipt_sources.py": "sha256:334b0229f3553b7c1f9155d5eff13bb170803b4119915b368fba9cacccad8362"
   },
-  "task": "GL-W07-A01-CHANGE-03",
+  "task": "GL-W07-A01-CHANGE-04",
   "validation_deferral": "SciCert installed, smoke, test and replay verification remain deferred until implementation is complete."
 }
