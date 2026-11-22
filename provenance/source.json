@@ -3551,7 +3551,8 @@
     "lean/GeoLeanExamples/Statistical.lean": {
       "source": "scicert/proofs/Examples/Statistical.lean",
       "upstream_sha256": "5598aa5265c381830a888f8b9e622a8e2b65e901fedb6239d1fa5e1afc3ead12",
-      "standalone_sha256": "f61d6b67cb0e8587e1283d8900ac64d6b60bb8abe4ee0269bc637df07d950a64"
+      "standalone_sha256": "dabb5d1b0a01e21c912bece9b5df455fcaa739ba26789eeef5b17b03f5b16e3f",
+      "adaptation": "Build the standalone continuous bounded-IID and power-law rare-event reference modules with the statistical examples."
     },
     "lean/GeoLeanExamples/Wire/Graph/GenerationTests.lean": {
       "source": "research/semantic-bridge/reference-graph/GenerationTests.lean",

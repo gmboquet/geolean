@@ -2020,6 +2020,10 @@ formal consumers and preserve original theorem statements and provenance.
   originals match the retained proof-program leaf. The new standalone
   proof applies to the continuous sample with numerical error 1/1000,
   total radius 51/1000 and risk 1/20 under its verified law.
+- `GL-W44-A01-BUILD-FIX-01` uses RARE-AUDIT and BOUNDED-AUDIT. Add the
+  two continuous reference modules to the normal statistical examples
+  build. Verify both original fixture replays on the standard load path.
+
 - `GL-W44-A01-SEQUENCE-SCOPE` uses BOUNDED-AUDIT. Audit the existing
   predictable-variance proof route and define the exact original
   sequence, stopping, law and numerical witness scope in the

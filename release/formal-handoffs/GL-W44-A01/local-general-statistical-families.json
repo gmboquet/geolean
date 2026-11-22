@@ -90,6 +90,23 @@
     "source_sha256": "sha256:a0f30b8f2be230b9cdc8eb70d5782084eef57c37e6eff2833cc39087011660b6",
     "task": "GL-W44-A01-DEPENDENCE-CHANGE-04"
   },
+  "continuous_reference_build_registration": {
+    "baseline_revision": "3193b87e29d3a0c35a39decd7db547eb36e0b243",
+    "build_sha256": "sha256:de247f2f874371bbd55eccfc538d719c2fb1e232d39ad4aa66421294fffc94d1",
+    "depends_on": [
+      "GL-W44-A01-RARE-AUDIT",
+      "GL-W44-A01-BOUNDED-AUDIT"
+    ],
+    "native_fixture_diagnostic_sha256": {
+      "w44-normal-bounded-replay.log": "sha256:2ec9ed9b4c07d569a32673ad9db52302e0e372473b2f3a3bedc4c2307984a501",
+      "w44-normal-importance-replay.log": "sha256:edd516ea8d8ae3124a4de9c2f34c3055c2c76302ad0324ce6f467511c836c6c7"
+    },
+    "observed_failure": "The exact f12f6a9 full runner succeeded at assembling GeoLean and then failed to find the specialized PowerLawRareEvent object when compiling the rare-event fixture.",
+    "resolution": "Add both specialized continuous reference modules to the existing GeoLeanExamples.Statistical build. Both original fixtures now replay with the standard library path.",
+    "source": "lean/GeoLeanExamples/Statistical.lean",
+    "source_sha256": "sha256:dabb5d1b0a01e21c912bece9b5df455fcaa739ba26789eeef5b17b03f5b16e3f",
+    "task": "GL-W44-A01-BUILD-FIX-01"
+  },
   "dependent_coverage_with_exact_report": {
     "audit": {
       "GeoLean.Statistics.DependentRiskSource.Certificate.coverage": {
