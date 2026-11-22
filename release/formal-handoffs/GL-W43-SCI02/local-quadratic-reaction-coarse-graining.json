@@ -33,12 +33,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-SCI02-FIXTURE-POSITIVE"
+      "GL-W43-SCI02-FIXTURE-POSITIVE",
+      "GL-W43-SCI02-FIXTURE-NEGATIVE"
     ],
-    "exit_evidence": "Executable typed refusals for stale memory, domain, conservation, reconstruction and tolerance.",
-    "procedure": "Keep the otherwise fitted coarse candidate while attempting to omit closure, substitute memory authority or move outside the parameter, time or spread domain. Check exact refusal reasons including distorted concentration and insufficient uncertainty.",
-    "source": "tests/lean/accept/QuadraticReactionCoarseGraining.lean",
-    "task": "GL-W43-SCI02-FIXTURE-NEGATIVE"
+    "exit_evidence": "Exact local verification and candidate handoff requirements for the scoped uniformly checked reduction.",
+    "procedure": "Pin source objects, compatible resolved-prior facts, actual report and typed controls. Record the exact one-step homogeneous conservative premises and independent scientific and installed handoff requirements.",
+    "source": "lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
+    "task": "GL-W43-SCI02-AUDIT"
   },
   "exact_resolved_sum_and_retained_memory": {
     "audit": {
@@ -92,6 +93,57 @@
     "task": "GL-W43-SCI02-CHANGE-01"
   },
   "format": "geolean-local-quadratic-reaction-coarse-graining/1",
+  "negative_coarse_authority_and_uniformity_controls": {
+    "audit": {
+      "GeoLean.QuadraticReactionCoarseGrainingFixture.actual_reduced_report_accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactionCoarseGrainingFixture.both_independent_resolved_endpoints_are_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactionCoarseGrainingFixture.coarse_concentration_radius_retains_both_errors": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactionCoarseGrainingFixture.compatible_outcomes_have_distinct_means": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "bfaafc7cb5fba7c84fa5a1e42592aa5b504f4162",
+    "command": "lake env lean -j 1 --tstack=65536 --root=EVIDENCE -o W43CoarseNegative.olean EVIDENCE/tests/lean/accept/QuadraticReactionCoarseGraining.lean",
+    "depends_on": [
+      "GL-W43-SCI02-FIXTURE-POSITIVE"
+    ],
+    "diagnostic_sha256": "sha256:9dcb53025f00cb60cd43e19352b937ecf49cfc222027b66dda0d89b239fc939e",
+    "object_sha256": "sha256:ba601a6a6f26e2dff515a4c777a8585da60dded414ddd70da1c52cd5f35f23c7",
+    "scope": "Ten controls refuse foreign or falsely zero memory, a foreign reaction, smaller duration or coefficient or spread domain, an omitted closure, missing conserved product, a substituted true resolved mean instead of the original coarse reconstruct, and insufficient concentration tolerance.",
+    "source": "tests/lean/accept/QuadraticReactionCoarseGraining.lean",
+    "source_sha256": "sha256:5725436805a17aee67ec0d71a453cf00228b577807481c2a94bb8045c278cd22",
+    "task": "GL-W43-SCI02-FIXTURE-NEGATIVE"
+  },
   "positive_uniform_over_two_resolved_priors": {
     "audit": {
       "GeoLean.QuadraticReactionCoarseGrainingFixture.actual_reduced_report_accepted": {

@@ -54,6 +54,32 @@ theorem coarse_concentration_radius_retains_both_errors :
       report.errors.concentrationRadius ≤ selected.maximumMeanError := by
   decide +kernel
 
+private def reason (demand : Selection) (inputs : Inputs) (output : Report) :
+    Option GeoLean.Dynamics.QuadraticReactionCoarseGraining.Failure :=
+  match CheckedReduction.check demand inputs output with
+  | .error failure => some failure
+  | .ok _ => none
+
+#guard reason selected {original with priorSpread := ⟨"foreign-memory", 14⟩} report ==
+  some .originalMismatch
+#guard reason selected {original with spreadUpper := 0} report == some .originalMismatch
+#guard reason selected {original with reaction := {reaction with rate := 1 / 8}} report ==
+  some .originalMismatch
+#guard reason {selected with domain := {selected.domain with maximumDuration := 1 / 2}} original report ==
+  some .outsideDeclaredDomain
+#guard reason {selected with domain := {selected.domain with maximumCoefficient := 1 / 8}} original report ==
+  some .outsideDeclaredDomain
+#guard reason {selected with domain := {selected.domain with maximumPriorSpread := 1}} original report ==
+  some .outsideDeclaredDomain
+#guard reason selected original {report with errors := {report.errors with closureCenter := 0, closureRadius := 0}} ==
+  some .reportMismatch
+#guard reason selected original {report with state := {report.state with product := 3}} ==
+  some .reportMismatch
+#guard reason selected original {report with state := {report.state with concentration := 125 / 82}} ==
+  some .reportMismatch
+#guard reason {selected with maximumMeanError := 1 / 8} original report ==
+  some .requestedAccuracyExceeded
+
 #print axioms actual_reduced_report_accepted
 #print axioms both_independent_resolved_endpoints_are_enclosed
 #print axioms compatible_outcomes_have_distinct_means
