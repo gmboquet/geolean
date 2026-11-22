@@ -396,10 +396,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-30` proves `affineUnitBytes_exact`. Point and
   difference units bind their complete original typing and rational
   fields to grammar-admissible bytes.
-- `GL-W38-A01-CHANGE-31` uses CHANGE-30 and CHANGE-18. In
-  `Scientific/UnitScaleSource.lean`, characterize a scale-enclosure
-  claim by its exact field set, format, bases, dimension, and rational
-  endpoint texts. Audit the original-source equivalence.
+- `GL-W38-A01-CHANGE-31` proves `claim_exact`. The unit-scale
+  claim retains the original format, ordered bases and dimension, and
+  rational enclosure endpoints within the bit budget.
+- `GL-W38-A01-CHANGE-32` uses CHANGE-31 and CHANGE-27. In
+  `Scientific/UnitScaleSource.lean`, characterize the exact root degree
+  and seven bounded integer powers. Verify that each axis retains its
+  original in-bounds value.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
