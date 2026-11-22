@@ -424,6 +424,14 @@ theorem sampleAge_original_bounds {original : Value} {archive : Archive} {histor
   rw [ageCoefficients_real]
   exact segment_interpolated_age_bounds chosen.depth_positive within ordered
 
+/-- Read the original age-depth archive and location through the same decoders as reconstruction. -/
+def sampleOriginalArchive (archiveBytes locationBytes : List UInt8) (historyName : String) :
+    Option (ℚ × ℚ) := do
+  let archive ← archive? (← read archiveBytes)
+  let location ← location? (← read locationBytes)
+  let sections ← archive.histories.lookup historyName
+  sampleAge sections location
+
 private structure Calibration where
   parameter : String
   knots : List ℚ
