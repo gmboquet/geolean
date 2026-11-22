@@ -2137,8 +2137,13 @@ formal consumers and preserve original theorem statements and provenance.
   bind the conditional references and attempt outcomes. Two original
   reports, two alternate method formats, 24 typed refusals and both
   exact transport theorems passed. Acquired-study sampling remains open.
-- `GL-W44-A04-BOUND-SCOPE` selects the outstanding original-source and
-  candidate correspondence for the existing five-channel risk theorem.
+- `GL-W44-A04-BOUND-SCOPE` selects the candidate, original law, procedure,
+  selector, five primitive risk sources and calibrated stopping scope.
+  The [joint-risk ledger](../release/formal-handoffs/GL-W44-A04/local-joint-risk.json)
+  specifies source binding, proof, original replay and control tasks.
+- `GL-W44-A04-BOUND-CHANGE-01` uses BOUND-SCOPE. Define the exact
+  candidate and typed ordered sources. Prove the original rational budget
+  maps to the existing five-channel probability theorem's real budget.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
