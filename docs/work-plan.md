@@ -1383,9 +1383,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W42-A01-CHANGE-02` uses CHANGE-01. The actual checked
   rational flux residual, scaled by the independent original model
   diffusion, is at most the requested radius squared.
-- `GL-W42-A01-CHANGE-03` uses CHANGE-02. Derive the existence and
-  uniqueness of the actual source weak solution under the same
-  original certificate and retain the continuum error conclusion.
+- `GL-W42-A01-CHANGE-03` uses CHANGE-02. The same original
+  certificate establishes the unique real weak solution and
+  requested continuum energy error through the checked geometry
+  and coercivity witnesses.
+- `GL-W42-A01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-03.
+  Check the exact unit-triangle source, nonzero load and finite
+  flux witness with a distinct original claim.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
