@@ -1752,8 +1752,10 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-SCI03-FIXTURE-NEGATIVE` uses the positive fixture. Exact
   failures distinguish wrong report kind, foreign quantity, gap,
   stale origin, false weighting or bias or jump and tight radius.
-- `GL-W43-SCI03-AUDIT` uses both replays. Retain full source proofs,
-  actual real target evidence and eleven independent refusals.
+- `GL-W43-SCI03-AUDIT` uses both replays. Pin the scalar decay,
+  the three real targets and their exact proof scopes, and eleven typed
+  refusal checks. Installed original assumptions, coupled historical
+  compatibility, and W41-A01 and W42-A03 handoffs remain open.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
