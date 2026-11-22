@@ -795,10 +795,13 @@ formal consumers and preserve original theorem statements and provenance.
   study checks against its original chronology roster.
   [Shared chronology scope](../release/formal-handoffs/GL-W38-E2E01/local-chronology-target.json)
 - `GL-W38-E2E01-CHANGE-01` depends on SCOPE and
-  `GL-W38-SCI01-CHANGE-03`. In
-  `Statistics/E2EChronologyObservations.lean`, retain the four
-  accepted target representations in each checked chronology row.
-  Preserve the current replay's projected name and target identity.
+  `GL-W38-SCI01-CHANGE-03`. The checked row retains each of its four
+  accepted target representations. The existing replay projects the
+  same original chronology name and target identity.
+- `GL-W38-E2E01-CHANGE-02` depends on CHANGE-01. In
+  `Statistics/E2EChronologyObservations.lean`, prove that successful
+  per-date admission preserves the exact chronology row and validated
+  axis values, with their common canonical support identity.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

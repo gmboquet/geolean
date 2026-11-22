@@ -1608,8 +1608,8 @@
     "lean/GeoLean/Statistics/E2EChronologyObservations.lean": {
       "source": "scicert/proofs/SciCert/Statistics/E2EChronologyObservations.lean",
       "upstream_sha256": "4aef5d7081a274f7139873798b1301e1880112c258355edd96da3e9628db72a5",
-      "standalone_sha256": "8406e80eda1c6f1be3c1533bc118be828bc2616de8698a0984d5e7d047dd569a",
-      "adaptation": "Put the entire affine date in the finite sum to remove the implicit free index and prove the intended mean and calendar conversion. Use kernel-reducible CSV decimals and prove positive semidefiniteness of the shared-date covariance on the whole roster."
+      "standalone_sha256": "bbbe9fb8834300ada2ad9e67f5170d92d324de8c2fbafd41c3bb8fc0a0861ff1",
+      "adaptation": "Put the entire affine date in the finite sum to remove the implicit free index and prove the intended mean and calendar conversion. Use kernel-reducible CSV decimals and prove positive semidefiniteness of the shared-date covariance on the whole roster. Retain accepted shared-study chronology target representations and preserve the prior replay projection."
     },
     "lean/GeoLean/Statistics/E2EContinuousIdentification.lean": {
       "source": "scicert/proofs/SciCert/Statistics/E2EContinuousIdentification.lean",
