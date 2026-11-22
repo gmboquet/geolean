@@ -83,6 +83,46 @@ theorem rational_bounds_cover_nonzero_wet_concentration_error :
   refine ⟨by decide +kernel, ?_⟩
   norm_num [wetTerminal, exactWet]
 
+private def failureCode (demand : SplitSelection) (observation : SplitOriginal demand) : Option SplitFailure :=
+  match CheckedSplit.check demand observation with
+  | .error failure => some failure
+  | .ok _ => none
+
+private def wetFailure (demand : CellSelection) (observation : CellObservations) : Option SplitFailure :=
+  let grid : SplitSelection := {selected with cells := ![demand, dryCell]}
+  failureCode grid ⟨transport, gridReport, ![observation, observedDry], ![wetTerminal, dryTerminal]⟩
+
+private def withSecondObservation (second : SubstepObservation) : CellObservations :=
+  {observedWet with stages := [observedWetFirst, second]}
+
+private def withSecondReset (event : Option VolumeReset) : CellSelection :=
+  {wetCell with schedule := [⟨wetFirstKey, firstWet, none, 0⟩,
+    ⟨wetSecondKey, secondWet, event, 25 / 128⟩]}
+
+#guard failureCode selected {original with transportReport := {gridReport with values := [20, 0]}} ==
+  some .transportReportMismatch
+#guard wetFailure wetCell {observedWet with postTransport := wetMiddle} ==
+  some (.cellRejected 0 .initialAfterTransportMismatch)
+#guard wetFailure wetCell (withSecondObservation {observedWetSecond with prepared := wetMiddle}) ==
+  some (.cellRejected 0 .boundaryRejected)
+#guard wetFailure (withSecondReset none) (withSecondObservation {observedWetSecond with reset := none}) ==
+  some (.cellRejected 0 .boundaryRejected)
+#guard (let shifted := {reset with time := 3 / 4}
+  wetFailure (withSecondReset (some shifted))
+    (withSecondObservation {observedWetSecond with reset := some shifted})) ==
+  some (.cellRejected 0 .boundaryRejected)
+#guard wetFailure wetCell (withSecondObservation {observedWetSecond with reaction := {secondWet with rate := 15}}) ==
+  some (.cellRejected 0 .foreignSubstep)
+#guard wetFailure wetCell {observedWet with stages := [observedWetFirst]} ==
+  some (.cellRejected 0 .sequenceMismatch)
+#guard wetFailure {wetCell with maximumSubsteps := 1} observedWet ==
+  some (.cellRejected 0 .unapprovedHorizon)
+#guard wetFailure {wetCell with schedule := [⟨wetFirstKey, firstWet, none, 0⟩,
+    ⟨wetSecondKey, secondWet, some reset, 1 / 10⟩]} observedWet ==
+  some (.cellRejected 0 .reactionRejected)
+#guard failureCode selected {original with terminal := ![⟨1 / 2, 19 / 2, 1 / 4⟩, dryTerminal]} ==
+  some (.terminalMismatch 0)
+
 #print axioms reported_grid_mass_is_twenty_two
 #print axioms actual_wet_substep_keeps_its_stiff_residual
 #print axioms independently_solved_wet_real_reference

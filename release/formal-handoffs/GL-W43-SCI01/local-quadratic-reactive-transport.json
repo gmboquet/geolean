@@ -147,12 +147,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-SCI01-FIXTURE-POSITIVE"
+      "GL-W43-SCI01-FIXTURE-POSITIVE",
+      "GL-W43-SCI01-FIXTURE-NEGATIVE"
     ],
-    "exit_evidence": "Executable controls with exact failures distinguishing identity, spatial proof, chronology, nonlinear solve, budget and terminal report.",
-    "procedure": "Preserve actual observations while changing one spatial field, declared ratio, boundary event, stale prepared concentration, substep closure, and terminal output or tolerance. Check typed failures and cell attribution.",
-    "source": "tests/lean/accept/QuadraticReactiveTransport.lean",
-    "task": "GL-W43-SCI01-FIXTURE-NEGATIVE"
+    "exit_evidence": "Exact candidate-specific local replay record and remaining independent installed premises.",
+    "procedure": "Review the original typed proof and executable controls against the scoped split discretization. Pin every source and fixture step, and list the remaining original scientific inputs, continuum and installed handoffs.",
+    "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+    "task": "GL-W43-SCI01-AUDIT"
   },
   "exact_boundary_reset_projection": {
     "audit": {
@@ -220,6 +221,57 @@
     "task": "GL-W43-SCI01-CHANGE-07"
   },
   "format": "geolean-local-quadratic-reactive-transport/1",
+  "negative_transport_subcycle_controls": {
+    "audit": {
+      "GeoLean.QuadraticReactiveTransportFixture.actual_wet_substep_keeps_its_stiff_residual": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactiveTransportFixture.independently_solved_wet_real_reference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactiveTransportFixture.rational_bounds_cover_nonzero_wet_concentration_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactiveTransportFixture.reported_grid_mass_is_twenty_two": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "042b33829d457b6b8405ab99d0e5decd8c288f79",
+    "command": "lake env lean -j 1 --tstack=65536 --root=EVIDENCE -o W43ReactiveNegative.olean EVIDENCE/tests/lean/accept/QuadraticReactiveTransport.lean",
+    "depends_on": [
+      "GL-W43-SCI01-FIXTURE-POSITIVE"
+    ],
+    "diagnostic_sha256": "sha256:f9b84ef53d47676b1d01389d4ebd4ff0b8c6f5590ec2578023141625088dcac3",
+    "object_sha256": "sha256:b6db9a34b3f8f4981895d34f0628844f4ed2bbda5870a3f67c4e0709e7771dc7",
+    "scope": "Ten executable controls refuse altered mass-preserving transport, foreign local stock, stale algebraic concentration, absent or shifted volume reset, changed reaction rate, missing step, inadmissible subcycle count, deficient nonlinear tolerance and a foreign reported terminal state even when it is the true reference.",
+    "source": "tests/lean/accept/QuadraticReactiveTransport.lean",
+    "source_sha256": "sha256:2208ce5564f613d0f4ff8989e7a25475a5eb8cb076efdb4111e287b1cf4258a4",
+    "task": "GL-W43-SCI01-FIXTURE-NEGATIVE"
+  },
   "positive_stiff_reactive_transport_grid": {
     "audit": {
       "GeoLean.QuadraticReactiveTransportFixture.actual_wet_substep_keeps_its_stiff_residual": {

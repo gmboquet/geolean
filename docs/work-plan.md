@@ -1678,8 +1678,12 @@ formal consumers and preserve original theorem statements and provenance.
   Total mass remains 22. The actual first-cell concentration error
   of 1/32 is within its independently derived bound 25/256.
 - `GL-W43-SCI01-FIXTURE-NEGATIVE` uses the positive fixture. Refuse
-  changed spatial field, ratio, volume event, stale concentration,
-  incomplete closure, insufficient residual cap and foreign terminal.
+  changed spatial report or initial mass, absent or shifted volume
+  reset, stale concentration, foreign rate, missed or excessive
+  subcycles, insufficient residual cap and foreign terminal field.
+- `GL-W43-SCI01-AUDIT` uses both original replays. Retain the exact
+  spatial, implicit and volume scope and the actual rejection evidence.
+  Record outstanding continuum and installed proof obligations.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
