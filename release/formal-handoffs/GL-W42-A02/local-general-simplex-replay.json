@@ -1,0 +1,33 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W42-A02-SCOPE",
+      "GL-W42-A01-CHANGE-04"
+    ],
+    "procedure": "Derive exact supported geometric dimension directly from admitted independent claim bytes, without a fixed cell count or fixed source geometry.",
+    "task": "GL-W42-A02-CHANGE-01"
+  },
+  "format": "geolean-local-general-simplex-replay/1",
+  "scope": {
+    "contracts": [
+      "scicert-fem-energy-certificate/0.1",
+      "scicert-fem-energy-claim/0.1"
+    ],
+    "depends_on": [
+      "GL-W42-A01-CHANGE-04"
+    ],
+    "obligation": "For every admitted nonempty original triangular or tetrahedral mesh and model, preserve the dimension, actual source vertices, cellwise loads and weak target while applying the generic real reliability theorem.",
+    "positive_controls": [
+      "A single tetrahedron in three dimensions with nonzero independently declared load.",
+      "Where possible, one distinct quantitative multi-cell mesh using the same generic source theorem."
+    ],
+    "remaining": [
+      "Installed exact original independent mesh and model, and upstream W41-A01 and W38-A01 handoffs.",
+      "Meshes and physical model forms outside the declared rational simplicial Dirichlet profile."
+    ],
+    "source": "lean/GeoLean/FEM/SourceWire.lean",
+    "source_revision": "da1d4ff40cc6b104203b122c4bd7c1237e77ccd6",
+    "source_sha256": "sha256:fa50447d05b3289647f50b5c42a4312a7a826cb8ff5383a584532058706e75d4",
+    "task": "GL-W42-A02-SCOPE"
+  }
+}
