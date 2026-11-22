@@ -172,8 +172,10 @@ formal consumers and preserve original theorem statements and provenance.
   conditional context from the resolved assumption witness, computes the
   cut's exact retained singleton, and constructs `checkedCircularReceipt`
   from the archived receipt and selected root. The original-source replay
-  audits `circularContextRetained` and `checkedCircularSource`. Formal
-  handoff still depends on `GL-W03-A01-HANDOFF` and the W07 audit.
+  audits `circularContextRetained` and `checkedCircularSource`.
+  `GL-W07-A01-AUDIT` records the exact signatures, selected compiler and
+  imports, receipt outcomes, and measured object preimages. Formal handoff
+  still depends on `GL-W03-A01-HANDOFF`.
 - `GL-W02-A01` binds the original strict JSON bytes, canonical output, and
   exact digest preimages. Lean replays the pinned canonical values and
   malformed packets. GeoLean's file reader and in-memory codec agree on
