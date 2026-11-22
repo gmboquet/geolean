@@ -658,10 +658,13 @@ formal consumers and preserve original theorem statements and provenance.
   scales the actual pushforward by one half. The fixture refuses factor
   two and checks the derivative of an actual linear scalar field.
   [Reflected shear fixture](../tests/lean/accept/PhysicalChartTransport.lean)
-- `GL-W38-A05-CHANGE-13` depends on CHANGE-04 and CHANGE-12. In
-  `General/PhysicalChart.lean`, construct the three-axis real affine
-  map from its original entries, prove agreement on rational points,
-  and prove the determinant cast, nonzero determinant, and continuity.
+- `GL-W38-A05-CHANGE-13` depends on CHANGE-04 and CHANGE-12. The
+  real three-axis chart agrees with every original rational point and
+  preserves the exact determinant and continuity.
+- `GL-W38-A05-CHANGE-14` depends on CHANGE-05 and CHANGE-13. In
+  `General/PhysicalChart.lean`, share the finite-axis affine measure
+  proof between both fixed arities. Prove the actual three-axis
+  Lebesgue pushforward from the original determinant and translation.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
