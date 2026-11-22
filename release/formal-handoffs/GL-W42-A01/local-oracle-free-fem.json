@@ -1,12 +1,35 @@
 {
-  "continuation": {
+  "actual_rational_fem_residual_bound": {
+    "audit": {
+      "GeoLean.FEM.Source.Wire.OriginalCertificate.computed_residual_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "8fdabeb3b7336645aaf5376085e860f93b596f21",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W42OriginalFEMResidualBound.olean PROJECT/lean/GeoLean/FEM/SourceWire.lean",
+    "compiled_object_sha256": "sha256:6c3bb70eb8f147c9584c2028076ed0cacf63e72108ef557dcd357121e1da1056",
     "depends_on": [
       "GL-W42-A01-CHANGE-01"
     ],
-    "exit_evidence": "A named exact residual bound retaining the original diffusion and candidate association.",
-    "procedure": "Expose the computed rational residual majorant for the independent original model and requested radius directly from the checked certificate.",
     "source": "lean/GeoLean/FEM/SourceWire.lean",
+    "source_sha256": "sha256:5838e39e521c7e3cc36c98908990465fd9ec54130ff4cdadf31257ef0be2de76",
+    "statement": "Certificate acceptance proves a nonnegative requested radius and bounds the exact rational integrated witness residual scaled by the independent original model's diffusion by that radius squared.",
     "task": "GL-W42-A01-CHANGE-02"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W42-A01-CHANGE-02"
+    ],
+    "exit_evidence": "The original mathematical weak solution and the claimed error follow from the source load and witness, with no exact target demanded from the producer.",
+    "procedure": "Use the existing source weak problem and coercivity witnesses to expose unique real weak solution existence and its error enclosure directly from the checked original certificate.",
+    "source": "lean/GeoLean/FEM/SourceWire.lean",
+    "task": "GL-W42-A01-CHANGE-03"
   },
   "format": "geolean-local-oracle-free-fem/1",
   "original_packet_and_independent_fem_claim_replay": {
