@@ -1,0 +1,23 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W42-PIL01-SCOPE"
+    ],
+    "procedure": "Implement the rational upwind step with independently derived Courant parameter and prove the actual local flux identity and preservation of nonnegative cell values.",
+    "task": "GL-W42-PIL01-CHANGE-01"
+  },
+  "format": "geolean-local-finite-volume-transport/1",
+  "scope": {
+    "contract": "geolean-periodic-scalar-upwind/1",
+    "depends_on": [],
+    "obligation": "For the fixed equal-width periodic first-order upwind scalar regime, check original width, duration, speed, source field and upstream stencil. Under the computed Courant bound prove exact local flux balance, conserved total, sign preservation, computed wet/dry classification and quadratic entropy dissipation.",
+    "prior_spatial_transfer_sha256": "sha256:62a21d6cd2b70ef294348d3dab24a086b7b648562b0436ce966b3006555abb2d",
+    "remaining": [
+      "Installed original field and grid, domain review and independently validated relevance of the scalar transport model.",
+      "Nonlinear shallow-water shocks, moving geometry, general boundary flux, and domain-specific cutoff and solution error require separate proofs."
+    ],
+    "source": "lean/GeoLean/FEM/FiniteVolumeTransport.lean",
+    "source_revision": "ad7f208d74c24fcbf590d775c113c48867ef5110",
+    "task": "GL-W42-PIL01-SCOPE"
+  }
+}
