@@ -3172,8 +3172,8 @@
     "lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.lean": {
       "source": "research/semantic-bridge/scientific-claims/ClaimTerms.lean",
       "upstream_sha256": "9e64916812040eb82c5684c78608bfed27d99552171f2766702178f2a75193d6",
-      "standalone_sha256": "f569053a8ee6b85fe529a9449d73ad52f8af36920a6ba83d57ff9837f531c3bf",
-      "adaptation": "Prove guarded term source and exact type admission. Audit original object and coordinate arguments."
+      "standalone_sha256": "dfb53d435a329c7d659bab41bfda053110bf311f3350ff9d74b5b095747ee885",
+      "adaptation": "Prove guarded term source and exact type admission. Audit original object and coordinate arguments. Bind aligned candidates to the original vector argument."
     },
     "lean/GeoLean/Wire/Scientific/Claims/ContextCoherence.lean": {
       "source": "research/semantic-bridge/scientific-claims/ContextCoherence.lean",
@@ -3183,7 +3183,8 @@
     "lean/GeoLean/Wire/Scientific/Claims/CoreAtoms.lean": {
       "source": "research/semantic-bridge/scientific-claims/CoreAtoms.lean",
       "upstream_sha256": "2bde3da5e8430c6ff12989180e11d9f56573ad06c91293272a5845104d6cb858",
-      "standalone_sha256": "8e18874328ca7ccf7bebb9ce1ed9059a4fa0e1f665795c59e8073eb3d8be3bb6"
+      "standalone_sha256": "97ba9501406db14c44038be76f04c57feb35749981da5b55ee9e1f544f8cb655",
+      "adaptation": "Prove exact source and type admission for the guarded exponential atom."
     },
     "lean/GeoLean/Wire/Scientific/Claims/CoreCoherence.lean": {
       "source": "research/semantic-bridge/scientific-claims/CoreCoherence.lean",
