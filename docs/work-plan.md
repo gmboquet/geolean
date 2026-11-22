@@ -445,10 +445,14 @@ formal consumers and preserve original theorem statements and provenance.
   positive weight for an accepted energy norm.
 - `GL-W38-A01-CHANGE-46` binds the accepted norm to its source, kind,
   and weight. An accepted energy input retains the H1 requirement.
-- `GL-W38-A01-CHANGE-47` uses CHANGE-45 and CHANGE-46. In
-  `FunctionNormSource.lean`, check the original H1 energy and unweighted
-  Euclidean cases. Refuse zero weight, missing weight, and an energy
-  request on a non-H1 space.
+- `GL-W38-A01-CHANGE-47` checks a positive-weight H1 energy norm and
+  weight-free Euclidean norm. It refuses zero weight, missing weight,
+  and an energy norm on a non-H1 space.
+  [Function norm fixture](../tests/lean/accept/FunctionNormSource.lean)
+- `GL-W38-A01-CHANGE-48` depends on CHANGE-47. In
+  `General/ScientificTypes.lean`, implement total checking for a finite
+  scientific space with positive extent and shared frame, domain, and
+  boundary. Audit the exact admission rule.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
