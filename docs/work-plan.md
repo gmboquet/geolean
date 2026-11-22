@@ -902,8 +902,11 @@ formal consumers and preserve original theorem statements and provenance.
   required positive segment depth and preserved age order give exact real
   interpolation bounds at every in-range depth and admitted parameter.
 - `GL-W38-SCI01-CHANGE-20` depends on CHANGE-18 and CHANGE-19.
-  Retain the segment selected by the original side-aware interpolation.
-  Prove membership in the exact named profile and its depth interval.
+  The sampled affine coefficients retain the chosen segment of the
+  exact named profile, bounded depth, and checked hiatus and side.
+- `GL-W38-SCI01-CHANGE-21` depends on CHANGE-18 through CHANGE-20.
+  Match the returned coefficients to actual real endpoint interpolation
+  and prove the age bounds for the selected original archive.
 - `GL-W38-E2E01-SCOPE` selects the original per-date chronology
   target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
   CE, BP-kiloyear, and round-trip representations that the controlled

@@ -339,18 +339,59 @@ theorem original_segment_interpolated_age_bounds {axis domain : ℚ × ℚ} {ori
       interpolateAgeReal segment depth parameter ≤ atParameterReal segment.endAge parameter :=
   segment_interpolated_age_bounds segment.depth_positive within (segment_order_on_support accepted support)
 
-private def sampleAge (segments : Sections) (loc : Location) : Option (ℚ × ℚ) := do
-  let profile ← segments.lookup loc.section
-  let covering := profile.filter (fun p => decide (p.depth.1 ≤ loc.depth ∧ loc.depth ≤ p.depth.2))
-  if let [_, downstream] := covering then
-    guard (downstream.contact != "hiatus" || loc.side != "unique")
-  let chosen ← (covering.filter fun p =>
-    if loc.side = "shallower" then decide (p.depth.1 < loc.depth)
-    else if loc.side = "deeper" then decide (loc.depth < p.depth.2) else true).head?
+private def coversDepth (loc : Location) (segment : Segment) : Bool :=
+  decide (segment.depth.1 ≤ loc.depth ∧ loc.depth ≤ segment.depth.2)
+
+private def allowsHiatusSide (loc : Location) : List Segment → Bool
+  | [_, downstream] => downstream.contact != "hiatus" || loc.side != "unique"
+  | _ => true
+
+private def onSelectedSide (loc : Location) (segment : Segment) : Bool :=
+  if loc.side = "shallower" then decide (segment.depth.1 < loc.depth)
+  else if loc.side = "deeper" then decide (loc.depth < segment.depth.2) else true
+
+private def sampleSegment (sections : Sections) (loc : Location) : Option Segment := do
+  let profile ← sections.lookup loc.section
+  let covering := profile.filter (coversDepth loc)
+  if allowsHiatusSide loc covering then
+    (covering.filter (onSelectedSide loc)).head?
+  else none
+
+theorem sampleSegment_source {sections : Sections} {loc : Location} {chosen : Segment}
+    (selected : sampleSegment sections loc = some chosen) :
+    ∃ profile, sections.lookup loc.section = some profile ∧ chosen ∈ profile ∧
+      chosen.depth.1 ≤ loc.depth ∧ loc.depth ≤ chosen.depth.2 ∧
+      allowsHiatusSide loc (profile.filter (coversDepth loc)) = true ∧ onSelectedSide loc chosen = true := by
+  cases named : sections.lookup loc.section with
+  | none => simp [sampleSegment, named] at selected
+  | some profile =>
+    by_cases permitted : allowsHiatusSide loc (profile.filter (coversDepth loc)) = true
+    · have head : ((profile.filter (coversDepth loc)).filter (onSelectedSide loc)).head? =
+          some chosen := by simpa [sampleSegment, named, permitted] using selected
+      have checkedSide := List.mem_filter.mp (List.mem_of_head? head)
+      have checkedDepth := List.mem_filter.mp checkedSide.1
+      have bounded := of_decide_eq_true checkedDepth.2
+      exact ⟨profile, rfl, checkedDepth.1, bounded.1, bounded.2, permitted, checkedSide.2⟩
+    · simp [sampleSegment, named, permitted] at selected
+
+private def ageCoefficients (loc : Location) (chosen : Segment) : ℚ × ℚ :=
   let t := (loc.depth - chosen.depth.1) / (chosen.depth.2 - chosen.depth.1)
   let (a,c) := chosen.startAge
   let (b,d) := chosen.endAge
-  return (a + t * (b - a), c + t * (d - c))
+  (a + t * (b - a), c + t * (d - c))
+
+private def sampleAge (sections : Sections) (loc : Location) : Option (ℚ × ℚ) :=
+  (sampleSegment sections loc).map (ageCoefficients loc)
+
+theorem sampleAge_source {sections : Sections} {loc : Location} {coefficients : ℚ × ℚ}
+    (sampled : sampleAge sections loc = some coefficients) :
+    ∃ chosen profile, sampleSegment sections loc = some chosen ∧
+      sections.lookup loc.section = some profile ∧ chosen ∈ profile ∧
+      chosen.depth.1 ≤ loc.depth ∧ loc.depth ≤ chosen.depth.2 ∧
+      coefficients = ageCoefficients loc chosen := by
+  obtain ⟨chosen, selection, generated⟩ := Option.map_eq_some_iff.mp sampled
+  obtain ⟨profile, named, member, lower, upper, _, _⟩ := sampleSegment_source selection
+  exact ⟨chosen, profile, selection, named, member, lower, upper, generated.symm⟩
 
 private structure Calibration where
   parameter : String
@@ -532,4 +573,6 @@ theorem reconstruct_sound {request files selected released result}
 #print axioms selected_archive_profile_chronology
 #print axioms segment_interpolated_age_bounds
 #print axioms original_segment_interpolated_age_bounds
+#print axioms sampleSegment_source
+#print axioms sampleAge_source
 end GeoLean.Statistics.ChronologyOriginals

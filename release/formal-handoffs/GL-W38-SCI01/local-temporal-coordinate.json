@@ -359,12 +359,13 @@
   "continuation": {
     "depends_on": [
       "GL-W38-SCI01-CHANGE-18",
-      "GL-W38-SCI01-CHANGE-19"
+      "GL-W38-SCI01-CHANGE-19",
+      "GL-W38-SCI01-CHANGE-20"
     ],
-    "exit_evidence": "The selection proof includes exact profile lookup and bounded depth membership, and the existing hiatus-side guard is preserved.",
-    "procedure": "Separate original segment selection from coefficient interpolation. Prove the selected row belongs to the original named profile and covers the requested depth.",
+    "exit_evidence": "Successful original archive selection and sample decoding imply exact physical age bounds throughout the stated parameter support.",
+    "procedure": "Prove that evaluating the returned rational affine coefficients over the reals is the actual endpoint interpolation. Compose with the selected archive profile and its preserved age order.",
     "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
-    "task": "GL-W38-SCI01-CHANGE-20"
+    "task": "GL-W38-SCI01-CHANGE-21"
   },
   "exact_continuous_and_hiatus_contacts": {
     "audit": {
@@ -885,6 +886,38 @@
     "source_sha256": "sha256:d616a4e08590baa43e53a66b4893cd874b65b1dc69202933afa15ab362836af6",
     "statement": "When the owned original archive decoder admits the archive and picks a profile by name, the selected segments equal the row decoded from the exact named original archive entry and satisfy the real chronology predicate across the archived parameter support.",
     "task": "GL-W38-SCI01-CHANGE-18"
+  },
+  "selected_original_depth_segment": {
+    "audit": {
+      "GeoLean.Statistics.ChronologyOriginals.sampleAge_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ChronologyOriginals.sampleSegment_source": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "9fa41f5b16479db9d5ba883eee037fcae2d361b6",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38OriginalSelectedDepth.olean PROJECT/lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "compiled_object_sha256": "sha256:20f94d077bedc4add001a877c9df2079f50e440d7d299a90afbb0e5334312c57",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-18",
+      "GL-W38-SCI01-CHANGE-19"
+    ],
+    "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "source_sha256": "sha256:bdaf2e6301f5bff9b40cfc561b871159a6382e0cf4648f69cea8a07eb88d7b6f",
+    "statement": "The accepted sample retains the exact selected row in the named profile and its in-range depth with the existing checked hiatus and selected side. The returned affine coefficients are those computed from that row.",
+    "task": "GL-W38-SCI01-CHANGE-20"
   },
   "standalone_suite_through_original_average_and_roster": {
     "accepted_proofs": 50,
