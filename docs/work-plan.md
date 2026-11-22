@@ -577,8 +577,9 @@ formal consumers and preserve original theorem statements and provenance.
   The exact versioned nonsquare declaration preserves all original
   indices. Malformed row and column frames are refused separately.
 - `GL-W38-A01-CHANGE-89` depends on CHANGE-83 and CHANGE-86
-  through CHANGE-88. Audit the vector and tensor source paths, checked
-  finite carriers, and remaining installed correspondence.
+  through CHANGE-88. The scoped audit records five source and carrier
+  theorems and 25 fixture checks. Exact installed request correspondence
+  and `GL-W04-A01-HANDOFF` still gate candidate publication.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)

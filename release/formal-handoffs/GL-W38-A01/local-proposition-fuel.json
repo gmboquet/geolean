@@ -413,15 +413,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-83",
-      "GL-W38-A01-CHANGE-86",
-      "GL-W38-A01-CHANGE-87",
-      "GL-W38-A01-CHANGE-88"
+      "GL-W38-A01-AUDIT",
+      "GL-W04-A01-HANDOFF"
     ],
-    "exit_evidence": "The local audit links exact proof and independent controls for each supported source path and states what the candidate still must supply.",
-    "procedure": "Audit the scoped original vector and tensor inertial and declaration paths against the same finite carriers and the installed correspondence boundary.",
-    "source": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
-    "task": "GL-W38-A01-CHANGE-89"
+    "procedure": "Bind the compiled source-indexed theorem and controls to the exact installed original request and W04-A01 prerequisite.",
+    "source": "docs/work-plan/acceptance-index.md",
+    "status": "pending_candidate_correspondence",
+    "task": "GL-W38-A01-HANDOFF"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -1945,6 +1943,77 @@
     "source": "tests/lean/accept/FunctionSpaceSource.lean",
     "source_sha256": "sha256:4e459ef0a0f5795454aa5084c9dea358d3d9f65e6d4404b33dedc5f689a9777a",
     "task": "GL-W38-A01-CHANGE-52"
+  },
+  "local_original_vector_tensor_source_audit": {
+    "audit": {
+      "GeoLean.General.TensorType.decodeDeclaration_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.VectorType.decodeDeclaration_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.VectorType.decodeOriginalBytes_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.VectorType.decodeOriginal_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.checked_tensor_contraction_values": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "build_command": "lake build +GeoLean.General.SourceCorrespondence",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-83",
+      "GL-W38-A01-CHANGE-86",
+      "GL-W38-A01-CHANGE-87",
+      "GL-W38-A01-CHANGE-88"
+    ],
+    "diagnostic_sha256": "sha256:90559406323bcf9b82d6d0403e80275331c2bf43b77e26239c2062fb9e23f3db",
+    "fixture_evidence_key": "exact_versioned_tensor_contract_fixture",
+    "object_sha256": "sha256:11e31b5c06002283716f8c5e1586eab68df1c95525e504edb0058d200fd049bb",
+    "remaining": [
+      "Exact mathematical and source correspondence of the installed family and candidate across the full constructor inventory",
+      "The external exact versioned proof request and matching W04-A01 handoff",
+      "Independent current installed consumer replay"
+    ],
+    "scope": "Five named original carrier/source declarations and 25 original fixture theorem audits cover exact vector and tensor extents, axes, references, matrix actions, both wire modes and independent changes.",
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "source_revision": "feefdf9af2011e0e035a610cb04983bc056d6b7e",
+    "source_sha256": "sha256:b8c64120f1beb346468ab2c51cf0bbd187048feb60a296a610a680780cfaf35e",
+    "task": "GL-W38-A01-CHANGE-89"
   },
   "logical_complete": {
     "audit": {
@@ -3777,6 +3846,15 @@
     "matched_source_fixture_and_runner_files": 781,
     "named_axiom_audits": 301,
     "source_revision": "2f48e929cad555500fbb1756cffd942b10a72ce9"
+  },
+  "standalone_suite_through_original_timed_frames_and_report": {
+    "accepted_proofs": 55,
+    "command": "python3 -B tools/check_lean.py --lake LAKE",
+    "diagnostic_sha256": "sha256:e4c5ee5d589a1785729d3317a5bb8c2adc326888db581d992fbc74d75db5c210",
+    "expected_rejections": 17,
+    "matched_source_fixture_and_runner_files": 801,
+    "named_axiom_audits": 301,
+    "source_revision": "cc6d5a7cea97b8a5ec04551fa977622cda1ff2a8"
   },
   "standalone_suite_through_probability_age_and_language": {
     "accepted_proofs": 52,
