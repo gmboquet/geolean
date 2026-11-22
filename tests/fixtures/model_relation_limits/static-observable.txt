@@ -1,0 +1,1 @@
+Read the ordered pair (left,right) or the infeasibility decision.

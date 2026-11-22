@@ -1,0 +1,1 @@
+Finite pairs have epsilon>0 and N>=0. Limiting filters are epsilon down to 0 on positive reals and N to +infinity.

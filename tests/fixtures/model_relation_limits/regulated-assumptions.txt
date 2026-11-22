@@ -1,0 +1,1 @@
+Exact analytic profile. No truncated expansion or external remainder.

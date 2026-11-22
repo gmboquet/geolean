@@ -1,0 +1,1 @@
+Static real algebra with exact rational coefficients.
