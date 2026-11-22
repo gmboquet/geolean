@@ -464,6 +464,29 @@ theorem checkPure_retains_typing {expression type value}
     · contradiction
   · contradiction
 
+theorem checkPure_comparison_indices {left right : Expr} {operator : CompareOp} {result : Value}
+    {leftUnit rightUnit : Unit} {leftFrame rightFrame : Option FrameId}
+    {leftCoordinate rightCoordinate : Option CoordinateId} {leftTime rightTime : Option TimeId}
+    (leftTyped : typeOf left = some (.quantity leftUnit leftFrame leftCoordinate leftTime))
+    (rightTyped : typeOf right = some (.quantity rightUnit rightFrame rightCoordinate rightTime))
+    (accepted : checkPure (.comparison operator left right) = some (.boolean, result)) :
+    leftUnit.type = rightUnit.type ∧ leftFrame = rightFrame ∧
+      leftCoordinate = rightCoordinate ∧ leftTime = rightTime := by
+  have typed := (checkPure_retains_typing accepted).1
+  simp only [typeOf, leftTyped, rightTyped] at typed
+  exact (inferComparison_quantity_indices _ _ _ _ _ _ _ _).mp typed
+
+theorem checkPure_comparison_foreign_time_refused {left right : Expr} {operator : CompareOp}
+    {leftUnit rightUnit : Unit} {leftFrame rightFrame : Option FrameId}
+    {leftCoordinate rightCoordinate : Option CoordinateId} {leftTime rightTime : Option TimeId}
+    (leftTyped : typeOf left = some (.quantity leftUnit leftFrame leftCoordinate leftTime))
+    (rightTyped : typeOf right = some (.quantity rightUnit rightFrame rightCoordinate rightTime))
+    (different : leftTime ≠ rightTime) :
+    checkPure (.comparison operator left right) = none := by
+  have untyped : typeOf (.comparison operator left right) = none := by
+    simp [typeOf, leftTyped, rightTyped, inferComparison, compatibleNumeric, different]
+  simp [checkPure, untyped]
+
 structure SourcedExpr where
   span : SourceSpan
   expression : Expr
@@ -618,6 +641,8 @@ def nativeContract : Bool :=
 #print axioms negative_conditional_effect
 #print axioms inferComparison_quantity_indices
 #print axioms checkPure_retains_typing
+#print axioms checkPure_comparison_indices
+#print axioms checkPure_comparison_foreign_time_refused
 #print axioms positive_array_type
 #print axioms positive_affine_denotation
 #print axioms positive_interval

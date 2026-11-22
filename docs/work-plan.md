@@ -880,9 +880,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-LANG01-CHANGE-01` depends on SCOPE. The existing typed
   comparison requires identical original measure type, frame,
   coordinate, and optional time. Checked evaluation retains typing.
-- `GL-W38-LANG01-CHANGE-02` depends on CHANGE-01. In
-  `Language/Types.lean`, connect the ordinary checked pure evaluator
-  to the exact comparison contexts and prove a changed time index refuses admission.
+- `GL-W38-LANG01-CHANGE-02` depends on CHANGE-01. The existing
+  checked pure entry preserves exact comparison contexts and refuses
+  an independently changed original time index.
+- `GL-W38-LANG01-CHANGE-03` depends on CHANGE-02. In
+  `tests/lean/accept/TypedQuantityContext.lean`, check one exact
+  common temporal context and two nontemporal inputs. Refuse an
+  independently changed or missing time.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
