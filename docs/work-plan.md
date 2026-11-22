@@ -1981,9 +1981,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-RARE-CHANGE-07` uses RARE-CHANGE-06. The original
   realized interval preserves every ordered bracket, exact clipping and
   a distinct empty outcome from a conditional risk report.
-- `GL-W44-A01-RARE-CHANGE-08` uses RARE-CHANGE-07. Construct the exact
-  continuous unit-interval proposal and multiply by the power-law target
-  density. Prove both normalizations and the event-local density.
+- `GL-W44-A01-RARE-CHANGE-08` uses RARE-CHANGE-07. The continuous
+  proposal and target normalize exactly, and the target's selected event
+  restriction has the proved power-law density.
+- `GL-W44-A01-RARE-CHANGE-09` uses RARE-CHANGE-08. Prove exact event
+  probability and square integrability from the measurable indicator.
+  Derive the original probability 1/8 and second moment 9/32.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
