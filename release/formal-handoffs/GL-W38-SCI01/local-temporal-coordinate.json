@@ -111,15 +111,48 @@
     "statement": "A selected uniform canonical-time observation mean over the same actual integrable field and positive measure support is preserved under an exact accepted averaged-state conversion. The original operator and its declared loss identity remain exact.",
     "task": "GL-W38-SCI01-CHANGE-08"
   },
-  "continuation": {
+  "admitted_positive_finite_average_support": {
+    "audit": {
+      "GeoLean.General.TemporalTargetSource.Target.averaged_realSupport_measure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.decodeBytes_admittedUniformMean_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "2196f85ac501a9c64ab355d286bc3e7b22e127b7",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38PositiveAveragePinned.olean PROJECT/lean/GeoLean/General/TemporalTargetSource.lean",
+    "compiled_object_sha256": "sha256:f7ac3a02ca81e359afae3901f3636d17bdbd0ebbaea3ae620929a4d080c2b543",
     "depends_on": [
       "GL-W38-SCI01-CHANGE-03",
       "GL-W38-SCI01-CHANGE-09"
     ],
-    "exit_evidence": "The audited original-byte mean theorem requires actual field integrability and operator association, with positive finite support derived from original admission.",
-    "procedure": "Prove that every accepted averaged-state packet has strictly positive finite original canonical Lebesgue support from the exact axes and strictly increasing original bounds. Discharge the positive-measure premise of the averaged-state mean theorem.",
     "source": "lean/GeoLean/General/TemporalTargetSource.lean",
+    "source_sha256": "sha256:77bd57b03c7ea257663fbd476a406e48ecb596eb8fc3905db2108910b1d7b5cc",
+    "statement": "An accepted averaged-state declaration has actual positive finite canonical Lebesgue support from its strict original bounds and invertible epoch orientation. The exact original-byte mean requires the selected operator and field integrability.",
     "task": "GL-W38-SCI01-CHANGE-10"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-09",
+      "GL-W38-SCI01-CHANGE-10"
+    ],
+    "exit_evidence": "The exact accepted window provides the same mean with no supplied duration premise. An admitted typed averaged-state window cannot collapse to one point.",
+    "procedure": "Route the exact original-byte averaged-state fixture through the newer theorem with derived positive finite support. Include an independent collapsed-window refusal as a control.",
+    "source": "tests/lean/accept/TemporalTargetSource.lean",
+    "task": "GL-W38-SCI01-CHANGE-11"
   },
   "exact_temporal_measure_pushforward": {
     "audit": {

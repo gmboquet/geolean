@@ -821,8 +821,11 @@ formal consumers and preserve original theorem statements and provenance.
   The exact original averaged-state packet gives the actual mean
   seven on a 50-year region. A changed loss declaration is refused.
 - `GL-W38-SCI01-CHANGE-10` depends on CHANGE-03 and CHANGE-09.
-  Derive positive finite canonical Lebesgue support for the admitted
-  averaged-state packet from its exact original bounds and axis.
+  Accepted averaged-state bytes prove their actual positive finite
+  canonical support from the exact coordinate bounds and inverse.
+- `GL-W38-SCI01-CHANGE-11` depends on CHANGE-09 and CHANGE-10.
+  Exercise the new admission theorem in the original-byte average
+  fixture and refuse a collapsed averaged-state window independently.
 - `GL-W38-E2E01-SCOPE` selects the original per-date chronology
   target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
   CE, BP-kiloyear, and round-trip representations that the controlled
