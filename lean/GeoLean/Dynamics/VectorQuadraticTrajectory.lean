@@ -320,6 +320,101 @@ theorem checked_trajectory_bound {claim : Claim} (valid : Valid claim)
   exact ⟨endpoint.trans (accumulated_radius le_rfl), fun segment member t time =>
     (interior segment member t time).trans (accumulated_radius (time.2.trans (path.finish_le member)))⟩
 
+open GeoLean.Wire
+open VectorQuadraticSource (object? field? literal? rational? rationalLiteral?
+  rationals? decodeCompleteModel decodeDomain)
+
+structure Demand where
+  endpoint0 : ℚ
+  endpoint1 : ℚ
+  maximumError : ℚ
+  deriving DecidableEq
+
+noncomputable def Demand.endpoint (demand : Demand) : State :=
+  ![(demand.endpoint0 : ℝ), (demand.endpoint1 : ℝ)]
+
+def Demand.Matches (demand : Demand) (claim : Claim) : Prop :=
+  demand.endpoint0 = claim.second.next0 ∧ demand.endpoint1 = claim.second.next1
+
+instance (demand : Demand) (claim : Claim) : Decidable (demand.Matches claim) := by
+  unfold Demand.Matches
+  infer_instance
+
+/-- The request selects the entire registered model and interval separately from
+the producer, together with its exact expected endpoint and admissible error. -/
+def decodeDemand (value : Value) : Option Demand := do
+  let fields ← object? ["format", "scheme", "model", "domain", "initial_time", "initial_state",
+    "initial_error", "final_time", "endpoint", "maximum_error"] value
+  literal? "geolean-vector-quadratic-trajectory-request/1" (← field? fields "format")
+  literal? "explicit_midpoint" (← field? fields "scheme")
+  decodeCompleteModel (← field? fields "model")
+  decodeDomain (← field? fields "domain")
+  rationalLiteral? 0 (← field? fields "initial_time")
+  rationals? [1 / 2, 1 / 2] (← field? fields "initial_state")
+  rationalLiteral? 0 (← field? fields "initial_error")
+  rationalLiteral? (1 / 5) (← field? fields "final_time")
+  match ← field? fields "endpoint" with
+  | .array [first, second] =>
+    some ⟨← rational? first, ← rational? second, ← rational? (← field? fields "maximum_error")⟩
+  | _ => none
+
+inductive Failure where
+  | requestRejected
+  | packetRejected
+  | stageArithmeticRejected
+  | endpointMismatch
+  | maximumErrorExceeded
+  deriving DecidableEq, Repr
+
+structure OriginalReplay (request packet : List UInt8) (limits : Limits) where
+  demand : Demand
+  requested : Fields.decodeBytes decodeDemand request limits = some demand
+  claim : Claim
+  solver : VectorQuadraticTwoStepSource.OriginalCertificate packet limits claim
+  endpoint_matches : demand.Matches claim
+  within_limit : claim.second.trajectoryError ≤ demand.maximumError
+
+/-- Failure reports preserve the distinction between original wire admission,
+solver stage accuracy, the selected exact output and the requested radius. -/
+def replay (request packet : List UInt8) (limits : Limits) :
+    Except Failure (OriginalReplay request packet limits) :=
+  match requested : Fields.decodeBytes decodeDemand request limits with
+  | none => .error .requestRejected
+  | some demand =>
+    match decoded : Fields.decodeBytes VectorQuadraticTwoStepSource.decodePacket packet limits with
+    | none => .error .packetRejected
+    | some claim =>
+      if checked : Valid claim then
+        if endpoint : demand.Matches claim then
+          if radius : claim.second.trajectoryError ≤ demand.maximumError then
+            .ok ⟨demand, requested, claim, ⟨claim, decoded, rfl, checked⟩, endpoint, radius⟩
+          else .error .maximumErrorExceeded
+        else .error .endpointMismatch
+      else .error .stageArithmeticRejected
+
+theorem OriginalReplay.originals {request packet limits} (result : OriginalReplay request packet limits) :
+    (∃ value, Grammar.ByteDocument request value ∧ Grammar.Admissible limits request value ∧
+      decodeDemand value = some result.demand) ∧
+      VectorQuadraticTwoStepSource.Meaning packet limits result.claim ∧ result.claim.correct :=
+  ⟨Fields.decodeBytes_sound result.requested, result.solver.sound⟩
+
+theorem OriginalReplay.continuous {request packet limits} (result : OriginalReplay request packet limits)
+    {solution : ℝ → State} (exactSolution : FollowsModel solution 0 (1 / 5))
+    (initial : solution 0 = initialState) :
+    dist result.demand.endpoint (solution (1 / 5)) ≤ (result.demand.maximumError : ℝ) ∧
+    ∀ segment ∈ segments result.claim, ∀ t ∈ Icc segment.start segment.finish,
+      dist (segment.at t) (solution t) ≤ (result.demand.maximumError : ℝ) := by
+  have valid : Valid result.claim := by
+    simpa only [result.solver.exact_claim] using result.solver.valid
+  have exactEndpoint : result.demand.endpoint = finalState result.claim := by
+    unfold Demand.endpoint finalState
+    rw [result.endpoint_matches.1, result.endpoint_matches.2]
+  have limit : (result.claim.second.trajectoryError : ℝ) ≤ (result.demand.maximumError : ℝ) := by
+    exact_mod_cast result.within_limit
+  obtain ⟨endpoint, interior⟩ := checked_trajectory_bound valid exactSolution initial
+  rw [exactEndpoint]
+  exact ⟨endpoint.trans limit, fun segment member t time => (interior segment member t time).trans limit⟩
+
 #print axioms box_lipschitz
 #print axioms Segment.at_finish
 #print axioms Segment.in_box
@@ -329,5 +424,7 @@ theorem checked_trajectory_bound {claim : Claim} (valid : Valid claim)
 #print axioms checked_segments
 #print axioms accumulated_radius
 #print axioms checked_trajectory_bound
+#print axioms OriginalReplay.originals
+#print axioms OriginalReplay.continuous
 
 end GeoLean.Dynamics.VectorQuadraticTrajectory

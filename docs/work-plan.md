@@ -1547,9 +1547,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-A01-CHANGE-04` uses CHANGE-03. Prove that the degree-64
   rational accumulated radius dominates the analytical Grönwall
   envelope up to the final time. Apply it to the actual trajectory.
-- `GL-W43-A01-CHANGE-05` uses CHANGE-04. Compare the independently
-  decoded original trajectory request with the exact original stage
-  packet. Check model, method, clock, endpoint and requested tolerance.
+- `GL-W43-A01-CHANGE-05` uses CHANGE-04. Decode the independent
+  trajectory request and the original solver packet. Require the
+  complete model, box, clock, scheme, exact endpoint and error cap.
+  Export the original correspondence and conditional error proof.
+- `GL-W43-A01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-05. Retain
+  independent original request and solver documents for the exact
+  two-step trajectory. Derive both midpoint and final state vectors
+  independently and replay the 1/3 error demand.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

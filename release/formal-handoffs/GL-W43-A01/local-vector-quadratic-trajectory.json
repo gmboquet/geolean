@@ -65,12 +65,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-A01-CHANGE-04"
+      "GL-W43-A01-SCOPE",
+      "GL-W43-A01-CHANGE-05"
     ],
-    "exit_evidence": "Executable original-byte replay and exact output-admission and continuous semantics theorems.",
-    "procedure": "Independently decode the requested model, box, method, clock, initial state, endpoint and maximum error. Verify the true stage packet and compare exact endpoint and radius. Return typed refusals and a proof from both original byte documents.",
-    "source": "lean/GeoLean/Dynamics/VectorQuadraticTrajectory.lean",
-    "task": "GL-W43-A01-CHANGE-05"
+    "exit_evidence": "Original inputs replay in the Lean kernel and prove the requested final and interior bounds.",
+    "procedure": "Independently derive both exact midpoint and next states from rational RK2 arithmetic, retain separate original request and solver files, and test acceptance and continuous semantics for the exact selected trajectory.",
+    "source": "tests/lean/accept/VectorQuadraticTrajectoryReplay.lean",
+    "task": "GL-W43-A01-FIXTURE-POSITIVE"
   },
   "continuous_half_stage": {
     "audit": {
@@ -145,6 +146,38 @@
     "source_sha256": "sha256:794e57d9ad84445f70e70b709c490a51ff9099536cc677f954542f1af93ab1b2",
     "statement": "Every admitted original RK2 claim constructs four connected stages directly from its two actual midpoints and two endpoint field vectors. All five states are checked in the complete coupled model box and every actual continuous component defect is bounded by the declared defect one.",
     "task": "GL-W43-A01-CHANGE-03"
+  },
+  "independent_original_replay": {
+    "audit": {
+      "GeoLean.Dynamics.VectorQuadraticTrajectory.OriginalReplay.continuous": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.VectorQuadraticTrajectory.OriginalReplay.originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e6590ee59afd27f7b7b4edd3d7283fb4f9a53265",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43QuadraticReplay.olean PROJECT/lean/GeoLean/Dynamics/VectorQuadraticTrajectory.lean",
+    "compiled_object_sha256": "sha256:0a54d5fd3bb8fd6730a575412da5f4c17c8a5dad93041ecdfd9de07612c411c2",
+    "depends_on": [
+      "GL-W43-A01-CHANGE-04"
+    ],
+    "source": "lean/GeoLean/Dynamics/VectorQuadraticTrajectory.lean",
+    "source_sha256": "sha256:dcb37db5a4974c4c7c8b814bfda6a378eafe82c5eeb45acd12d4e45bece8fb7e",
+    "statement": "The separate exact request and original solver bytes are admitted through owned JSON decoding. The request selects the actual complete model, interval and demand. Accepted packets have correct midpoint formulas and stage provenance and give a proof over the exact requested final field and maximum error, conditional on the true solution premises.",
+    "task": "GL-W43-A01-CHANGE-05"
   },
   "scope": {
     "depends_on": [],
