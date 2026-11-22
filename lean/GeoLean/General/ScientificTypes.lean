@@ -585,6 +585,31 @@ def ConstitutiveLaw.check (source : SourceIndex) (process : ConstitutiveProcess)
     }
   else none
 
+/-- Admission binds the typed law to all six original declaration fields. -/
+theorem ConstitutiveLaw.check_source {source process state driving material flux result}
+    (accepted : check source process state driving material flux = some result) :
+    result.source = source ∧ result.process = process ∧ result.state = state ∧
+      result.driving = driving ∧ result.material = material ∧ result.flux = flux := by
+  unfold check at accepted
+  split at accepted
+  · rename_i valid
+    rcases valid with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
+    cases accepted
+    exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+  · contradiction
+
+theorem ConstitutiveLaw.checked_flux_type {source process state driving material flux result}
+    (accepted : check source process state driving material flux = some result) :
+    ∃ output, material.contract? driving = some output ∧ output.length = flux.length ∧
+      output.unit = flux.unit ∧ output.frame = flux.frame ∧ output.domain = flux.domain := by
+  obtain ⟨_, _, _, drivingExact, materialExact, fluxExact⟩ := check_source accepted
+  subst driving material flux
+  refine ⟨result.material.contract result.driving result.input_frame result.input_domain
+    result.input_extent, ?_, result.output_extent, result.flux_product.symm,
+    result.output_frame, result.output_domain⟩
+  exact TensorType.contract_exact.mpr
+    ⟨result.input_frame, result.input_domain, result.input_extent, rfl⟩
+
 theorem ConstitutiveLaw.flux_unit_from_contraction (law : ConstitutiveLaw) :
     law.flux.unit = law.material.unit.product law.driving.unit :=
   law.flux_product
@@ -1243,6 +1268,8 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms FunctionNorm.check_source
 #print axioms FunctionNorm.checked_energy_requires_h1
 #print axioms ConstitutiveLaw.check
+#print axioms ConstitutiveLaw.check_source
+#print axioms ConstitutiveLaw.checked_flux_type
 #print axioms ConstitutiveLaw.flux_unit_from_contraction
 #print axioms SteadyConservation.source_matches_divergence
 #print axioms PhysicalModel.process_is_declared
