@@ -8,6 +8,7 @@ namespace GeoLean.FEM.MixedSquareReplay
 open GeoLean.Wire
 open GeoLean.FEM.AnisotropicSource
 open GeoLean.FEM.E2ETwoCellReplay
+open MeasureTheory
 
 structure Claim where
   request : Request
@@ -103,6 +104,30 @@ structure Enclosures (packet : Packet) (claim : Claim) : Prop where
   energy : MixedSquareP1.EnergyEnclosure packet
   continuumOutput : MixedSquareQoI.Enclosure packet claim.lower claim.upper
 
+/-- The same resolved originals determine the material, boundary, weak measure and output. -/
+structure ResolvedContext (packet : Packet) (claim : Claim) : Prop where
+  geometry : selectedMesh packet
+  mesh_exact : packet.model.mesh = claim.request.model.mesh
+  material_exact : packet.model.mesh.materials = claim.request.model.mesh.materials
+  boundary_exact : packet.model.mesh.boundaries = claim.request.model.mesh.boundaries
+  values_exact : packet.model.dirichlet = claim.request.model.dirichlet
+  cell_load : ∀ cell : Fin 2, E2ETwoCellBalance.cellLoad packet cell = claim.request.model.loads[cell.val]!
+  assembled : deriveRow packet = some claim.row
+  measure_exact : MixedSquareProblem.measure = volume.restrict E2ETwoCellBalance.mesh.domain
+  qoi_exact : packet.qoi = claim.request.qoi
+
+theorem Checks.resolved_context {bits report request packet claim}
+    (checked : Checks bits report request packet claim) : ResolvedContext packet claim where
+  geometry := checked.physical.1
+  mesh_exact := congrArg Model.mesh checked.sameModel
+  material_exact := congrArg (fun model : Model => model.mesh.materials) checked.sameModel
+  boundary_exact := congrArg (fun model : Model => model.mesh.boundaries) checked.sameModel
+  values_exact := congrArg Model.dirichlet checked.sameModel
+  cell_load cell := by rw [E2ETwoCellBalance.cellLoad, checked.sameModel]
+  assembled := checked.assembled
+  measure_exact := by rw [MixedSquareProblem.measure, E2ETwoCellBalance.domain_eq_square]
+  qoi_exact := checked.sameOutput
+
 def FromOriginal (bits : Nat) (reportBytes requestBytes : List UInt8) (claim : Claim) : Prop :=
   ∃ report request packet,
     Grammar.ByteDocument reportBytes report ∧ Grammar.ByteDocument requestBytes request ∧
@@ -131,6 +156,7 @@ theorem original_enclosures {bits reportBytes requestBytes report request packet
   ⟨report, request, packet, reportSource, requestSource, checked, checked.enclosures⟩
 
 #print axioms Checks.enclosures
+#print axioms Checks.resolved_context
 #print axioms replay_sound
 #print axioms original_enclosures
 
