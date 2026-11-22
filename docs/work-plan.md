@@ -1143,8 +1143,11 @@ formal consumers and preserve original theorem statements and provenance.
   The normal request reader retains its exact original header and
   claim value. The staged fields and typed claim give the same result.
 - `GL-W39-A01-CHANGE-07` depends on CHANGE-05 and CHANGE-06.
-  Replay the original separate request in the staged field parser and
-  retain its exact byte document, selected root, source and premise.
+  The staged request preserves the exact normal byte result, and an
+  admitted original certificate exposes the same typed staged fields.
+- `GL-W39-A01-CHANGE-08` depends on CHANGE-05 and CHANGE-07.
+  Check the exact original report request root and premise and its
+  retained typed report claim in separate bounded evaluations.
 - `GL-W39-A03-SCOPE` selects object and original-byte ingress under
   one exact limits record. Legacy authority and assumption migration
   retain their separate original proof obligation.
