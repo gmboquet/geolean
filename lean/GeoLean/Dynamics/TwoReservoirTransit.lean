@@ -79,9 +79,121 @@ theorem Inventory.deliver_conserves (inventory : Inventory) (pulse : Pulse)
   simp only [Inventory.total, Inventory.inFlight, Inventory.deliver, Stocks.credit_exact]
   linarith
 
+structure Route where
+  original : SourceIndex
+  lag : ℚ
+  deriving DecidableEq
+
+structure Model where
+  clock : SourceIndex
+  forward : Route
+  reverse : Route
+  deriving DecidableEq
+
+def Model.route (model : Model) : Direction → Route
+  | .toReservoir => model.forward
+  | .toSource => model.reverse
+
+def Pulse.Valid (pulse : Pulse) (model : Model) : Prop :=
+  pulse.route = (model.route pulse.direction).original ∧ 0 ≤ pulse.amount ∧
+    0 < (model.route pulse.direction).lag ∧ pulse.arrival = pulse.dispatch + (model.route pulse.direction).lag
+
+instance (pulse : Pulse) (model : Model) : Decidable (pulse.Valid model) := by
+  unfold Pulse.Valid
+  infer_instance
+
+theorem Pulse.arrival_after_dispatch {pulse : Pulse} {model : Model} (valid : pulse.Valid model) :
+    pulse.dispatch < pulse.arrival := by
+  rw [valid.2.2.2]
+  exact lt_add_of_pos_right _ valid.2.2.1
+
+def Stocks.available (stocks : Stocks) : Direction → ℚ
+  | .toReservoir => stocks.source
+  | .toSource => stocks.reservoir
+
+def Stocks.Nonnegative (stocks : Stocks) : Prop := 0 ≤ stocks.source ∧ 0 ≤ stocks.reservoir
+
+theorem Stocks.debit_nonnegative {stocks : Stocks} (valid : stocks.Nonnegative) (direction : Direction)
+    {amount : ℚ} (available : amount ≤ stocks.available direction) :
+    (stocks.debit direction amount).Nonnegative := by
+  cases direction
+  · exact ⟨sub_nonneg.mpr available, valid.2⟩
+  · exact ⟨valid.1, sub_nonneg.mpr available⟩
+
+theorem Stocks.credit_nonnegative {stocks : Stocks} (valid : stocks.Nonnegative) (direction : Direction)
+    {amount : ℚ} (nonnegative : 0 ≤ amount) : (stocks.credit direction amount).Nonnegative := by
+  cases direction
+  · exact ⟨valid.1, add_nonneg valid.2 nonnegative⟩
+  · exact ⟨add_nonneg valid.1 nonnegative, valid.2⟩
+
+/-- At an event time no previously due delivery can be skipped. Events at the
+same selected clock coordinate can be processed in their declared order. -/
+def Inventory.NoOverdueAt (inventory : Inventory) (time : ℚ) : Prop :=
+  ∀ pulse ∈ inventory.unsettled, time ≤ pulse.arrival
+
+instance (inventory : Inventory) (time : ℚ) : Decidable (inventory.NoOverdueAt time) := by
+  unfold Inventory.NoOverdueAt
+  infer_instance
+
+def Inventory.Nonnegative (inventory : Inventory) : Prop :=
+  inventory.stocks.Nonnegative ∧ ∀ pulse ∈ inventory.unsettled, 0 ≤ pulse.amount
+
+inductive Event where
+  | dispatch (pulse : Pulse)
+  | receipt (pulse : Pulse)
+  deriving DecidableEq
+
+def Event.pulse : Event → Pulse
+  | .dispatch pulse | .receipt pulse => pulse
+
+def Event.time : Event → ℚ
+  | .dispatch pulse => pulse.dispatch
+  | .receipt pulse => pulse.arrival
+
+def Event.effect (event : Event) (inventory : Inventory) : Inventory :=
+  match event with
+  | .dispatch pulse => inventory.launch pulse
+  | .receipt pulse => inventory.deliver pulse
+
+def Event.ActionValid (event : Event) (inventory : Inventory) : Prop :=
+  match event with
+  | .dispatch pulse => pulse.original ∉ inventory.dispatched ∧
+    pulse.amount ≤ inventory.stocks.available pulse.direction
+  | .receipt pulse => pulse ∈ inventory.unsettled
+
+instance (event : Event) (inventory : Inventory) : Decidable (event.ActionValid inventory) := by
+  cases event <;> unfold Event.ActionValid <;> infer_instance
+
+def Event.Valid (event : Event) (model : Model) (inventory : Inventory) : Prop :=
+  event.pulse.Valid model ∧ inventory.time ≤ event.time ∧ inventory.NoOverdueAt event.time ∧
+    event.ActionValid inventory
+
+theorem Event.conserves {event : Event} {model : Model} {inventory : Inventory}
+    (admitted : event.Valid model inventory) : (event.effect inventory).total = inventory.total := by
+  cases event with
+  | dispatch pulse => exact inventory.launch_conserves pulse
+  | receipt pulse => exact inventory.deliver_conserves pulse admitted.2.2.2
+
+theorem Event.preserves_nonnegative {event : Event} {model : Model} {inventory : Inventory}
+    (admitted : event.Valid model inventory) (valid : inventory.Nonnegative) :
+    (event.effect inventory).Nonnegative := by
+  have amount := admitted.1.2.1
+  cases event with
+  | dispatch pulse =>
+    refine ⟨Stocks.debit_nonnegative valid.1 pulse.direction admitted.2.2.2.2, fun packet member => ?_⟩
+    rcases List.mem_cons.mp member with rfl | carried
+    · exact amount
+    · exact valid.2 packet carried
+  | receipt pulse =>
+    exact ⟨Stocks.credit_nonnegative valid.1 pulse.direction amount,
+      fun original member => valid.2 original (List.mem_of_mem_erase member)⟩
+
 #print axioms Stocks.debit_exact
 #print axioms Stocks.credit_exact
 #print axioms Inventory.launch_conserves
 #print axioms Inventory.deliver_conserves
+#print axioms Pulse.arrival_after_dispatch
+#print axioms Event.conserves
+#print axioms Event.preserves_nonnegative
 
 end GeoLean.Dynamics.TwoReservoirTransit
