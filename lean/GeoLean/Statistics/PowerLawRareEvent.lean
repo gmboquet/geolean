@@ -70,11 +70,86 @@ noncomputable def eventDensity (endpoint : ℝ) : EventDensity target proposal (
   exact_restriction := by
     rw [target, restrict_withDensity measurableSet_Ioc, withDensity_indicator measurableSet_Ioc]
 
+theorem event_weight (endpoint x : ℝ) :
+    (eventDensity endpoint).weight x = (Ioc 0 endpoint).indicator powerDensity x := by
+  by_cases inside : x ∈ Ioc 0 endpoint
+  · simp [EventDensity.weight, eventDensity, density, inside, ENNReal.toReal_ofReal (powerDensity_nonnegative inside.1.le)]
+  · simp [EventDensity.weight, eventDensity, inside]
+
+theorem powerDensity_squared {x : ℝ} (nonnegative : 0 ≤ x) :
+    (powerDensity x) ^ 2 = (9 / 16 : ℝ) * x ^ (-1 / 2 : ℝ) := by
+  have power : (x ^ (-1 / 4 : ℝ)) ^ 2 = x ^ (-1 / 2 : ℝ) := by
+    rw [← Real.rpow_natCast (x ^ (-1 / 4 : ℝ)) 2, ← Real.rpow_mul nonnegative]
+    norm_num
+  rw [powerDensity, mul_pow, power]
+  norm_num
+
+theorem event_weight_squared (endpoint x : ℝ) :
+    ((eventDensity endpoint).weight x) ^ 2 =
+      (Ioc 0 endpoint).indicator (fun point => (9 / 16 : ℝ) * point ^ (-1 / 2 : ℝ)) x := by
+  rw [event_weight]
+  by_cases inside : x ∈ Ioc 0 endpoint
+  · simp [inside, powerDensity_squared inside.1.le]
+  · simp [inside]
+
+theorem proposal_restrict_event {endpoint : ℝ} (within : endpoint ≤ 1) :
+    proposal.restrict (Ioc 0 endpoint) = (volume : Measure ℝ).restrict (Ioc 0 endpoint) :=
+  Measure.restrict_restrict_of_subset (Ioc_subset_Ioc_right within)
+
+theorem event_probability {endpoint : ℝ} (nonnegative : 0 ≤ endpoint) (within : endpoint ≤ 1) :
+    target.real (Ioc 0 endpoint) = endpoint ^ (3 / 4 : ℝ) := by
+  rw [← (eventDensity endpoint).expected_weight]
+  simp_rw [event_weight]
+  rw [integral_indicator measurableSet_Ioc, proposal_restrict_event within, powerDensity_integral nonnegative]
+
+theorem event_square_integrable {endpoint : ℝ} (within : endpoint ≤ 1) :
+    MemLp (eventDensity endpoint).weight 2 proposal := by
+  apply (memLp_two_iff_integrable_sq (eventDensity endpoint).weight_measurable.aestronglyMeasurable).mpr
+  change Integrable (fun x => ((eventDensity endpoint).weight x) ^ 2) proposal
+  simp_rw [event_weight_squared]
+  rw [integrable_indicator_iff measurableSet_Ioc, IntegrableOn, proposal_restrict_event within]
+  exact (intervalIntegral.intervalIntegrable_rpow' (a := 0) (b := endpoint)
+    (r := (-1 / 2 : ℝ)) (by norm_num)).1.const_mul _
+
+theorem event_second_moment {endpoint : ℝ} (nonnegative : 0 ≤ endpoint) (within : endpoint ≤ 1) :
+    (∫ x, ((eventDensity endpoint).weight x) ^ 2 ∂proposal) = (9 / 8 : ℝ) * endpoint ^ (1 / 2 : ℝ) := by
+  simp_rw [event_weight_squared]
+  rw [integral_indicator measurableSet_Ioc, proposal_restrict_event within,
+    ← intervalIntegral.integral_of_le nonnegative, intervalIntegral.integral_const_mul,
+    integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < -1 / 2))]
+  rw [show (-1 / 2 : ℝ) + 1 = 1 / 2 by norm_num, Real.zero_rpow (by norm_num : (1 / 2 : ℝ) ≠ 0), sub_zero]
+  ring
+
+private theorem sixteenth_pow (exponent : ℝ) :
+    (1 / 16 : ℝ) ^ exponent = (1 / 2 : ℝ) ^ ((4 : ℝ) * exponent) := by
+  calc
+    _ = ((1 / 2 : ℝ) ^ (4 : ℕ)) ^ exponent := by
+      rw [show (1 / 2 : ℝ) ^ (4 : ℕ) = 1 / 16 by norm_num]
+    _ = _ := by
+      simpa only [Nat.cast_ofNat] using
+        (Real.rpow_natCast_mul (x := (1 / 2 : ℝ)) (by norm_num) 4 exponent).symm
+
+theorem rare_event_probability : target.real (Ioc (0 : ℝ) (1 / 16)) = 1 / 8 := by
+  rw [event_probability (by norm_num) (by norm_num), sixteenth_pow,
+    show (4 : ℝ) * (3 / 4) = (↑(3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+  norm_num
+
+theorem rare_event_second_moment :
+    (∫ x, ((eventDensity (1 / 16)).weight x) ^ 2 ∂proposal) = (9 / 32 : ℝ) := by
+  rw [event_second_moment (by norm_num) (by norm_num), sixteenth_pow,
+    show (4 : ℝ) * (1 / 2) = (↑(2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+  norm_num
+
 #print axioms powerDensity_measurable
 #print axioms powerDensity_integrable
 #print axioms powerDensity_integral
 #print axioms proposal_normalized
 #print axioms target_normalized
 #print axioms eventDensity
+#print axioms event_weight
+#print axioms event_weight_squared
+#print axioms event_square_integrable
+#print axioms rare_event_probability
+#print axioms rare_event_second_moment
 
 end GeoLean.Statistics.PowerLawRareEvent

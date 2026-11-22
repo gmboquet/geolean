@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A01-RARE-CHANGE-08"
+      "GL-W44-A01-RARE-CHANGE-09"
     ],
-    "exit_evidence": "Audited exact first and second moments on the continuous selected event.",
-    "procedure": "Express the selected event weight by its actual measurable indicator and prove its square has exponent -1/2. Integrate the exact event and its square to derive probability 1/8, second moment 9/32 and square integrability.",
+    "exit_evidence": "A kernel-audited proof of essential unboundedness for the same exact positive reference model.",
+    "procedure": "For every proposed bound, choose a positive subinterval near zero on which the exact event weight exceeds the bound. Its positive proposal mass rules out an almost-everywhere uniform bound while retaining the verified finite second moment.",
     "source": "lean/GeoLean/Statistics/PowerLawRareEvent.lean",
-    "task": "GL-W44-A01-RARE-CHANGE-09"
+    "task": "GL-W44-A01-RARE-CHANGE-10"
   },
   "event_local_support_and_likelihood_expectation": {
     "audit": {
@@ -57,6 +57,65 @@
     "source_sha256": "sha256:404f6c14eb1c2bf9b588ce69f312ce84687978337f4e2242626d61da0047e0b9",
     "statement": "The original measurable event restriction is exactly the proposal weighted by an almost-everywhere finite density. Proposal-null sets carry no target mass inside the event, while the real single-draw weight expectation equals the exact target event probability without a global target/proposal support assumption.",
     "task": "GL-W44-A01-RARE-CHANGE-01"
+  },
+  "exact_continuous_power_law_event_moments": {
+    "audit": {
+      "GeoLean.Statistics.PowerLawRareEvent.event_square_integrable": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PowerLawRareEvent.event_weight": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PowerLawRareEvent.event_weight_squared": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PowerLawRareEvent.rare_event_probability": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PowerLawRareEvent.rare_event_second_moment": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "8c457806f90a9afc8c08b0ac2abd340dd50afb19",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44PowerLawMoments.olean PROJECT/lean/GeoLean/Statistics/PowerLawRareEvent.lean",
+    "compiled_object_sha256": "sha256:243f49e0fe908280e570e7f6081206bcefdfea15ef8c743f12145cbdc34048a6",
+    "depends_on": [
+      "GL-W44-A01-RARE-CHANGE-08"
+    ],
+    "source": "lean/GeoLean/Statistics/PowerLawRareEvent.lean",
+    "source_sha256": "sha256:ab0ca2fd66af3d575905a09145b255969a23528c2e7fc56d3e24031c1f6db82a",
+    "statement": "The exact selected event weight is the power-law indicator. Its square reduces to an integrable -1/2 exponent. For the selected continuous event, probability is exactly 1/8 and the proposal second moment is exactly 9/32.",
+    "task": "GL-W44-A01-RARE-CHANGE-09"
   },
   "format": "geolean-local-unbounded-importance/1",
   "iid_sample_mean_with_exact_moments": {
