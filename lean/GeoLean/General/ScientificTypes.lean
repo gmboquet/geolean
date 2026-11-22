@@ -639,6 +639,16 @@ theorem TensorType.contractValue_coordinate (tensor : TensorType) (vector : Vect
       ∑ column : Fin tensor.columns, matrix row column * value (Fin.cast extent column) :=
   rfl
 
+/-- Checked contraction retains the row indices and multiplies the original units. -/
+theorem TensorType.contract_indices (tensor : TensorType) (vector : VectorType)
+    (frame : tensor.columnFrame = vector.frame) (domain : tensor.columnDomain = vector.domain)
+    (extent : tensor.columns = vector.length) :
+    let result := tensor.contract vector frame domain extent
+    result.source = tensor.source ∧ result.length = tensor.rows ∧
+      result.frame = tensor.rowFrame ∧ result.domain = tensor.rowDomain ∧
+      rationalDimension result.unit = rationalDimension tensor.unit + rationalDimension vector.unit :=
+  ⟨rfl, rfl, rfl, rfl, rationalDimension_product tensor.unit vector.unit⟩
+
 /-- A rectangular domain denotes a subset of its frame's rational coordinates. -/
 structure RectangularDomain (frame : CoordinateFrame) where
   lower : Fin frame.spatialDimension → ℚ
@@ -935,6 +945,7 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms TensorType.apply_zero
 #print axioms TensorType.apply_add
 #print axioms TensorType.contractValue_coordinate
+#print axioms TensorType.contract_indices
 #print axioms RectangularDomain.mem_membership
 #print axioms PhysicalChart.coordinateVector_zero
 #print axioms ResolvedAffineUnit.point_valid
