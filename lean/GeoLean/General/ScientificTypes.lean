@@ -738,6 +738,30 @@ theorem ResolvedVariationalTarget.nonunique_requires_setValued {V : Type*} [Norm
     exact False.elim (distinct ((unique first firstMember).trans (unique second secondMember).symm))
   | setValued => rfl
 
+theorem ResolvedVariationalTarget.values_nonempty {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] {model : VariationalModel V} (target : ResolvedVariationalTarget model) :
+    target.values.Nonempty := by
+  have valid := target.mode_valid
+  cases mode : target.mode with
+  | unique =>
+    rw [mode, TargetMode.Valid] at valid
+    obtain ⟨value, member, _⟩ := valid
+    exact ⟨value, member⟩
+  | setValued =>
+    simpa only [mode, TargetMode.Valid] using valid
+
+theorem ResolvedVariationalTarget.actual_solution_exists {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] {model : VariationalModel V} (target : ResolvedVariationalTarget model) :
+    model.solutionSet.Nonempty := by
+  obtain ⟨_, state, solution, _⟩ := target.values_nonempty
+  exact ⟨state, solution⟩
+
+/-- A model without an actual solving state admits neither target mode. -/
+theorem ResolvedVariationalTarget.isEmpty_of_no_solution {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] {model : VariationalModel V} (empty : ¬ model.solutionSet.Nonempty) :
+    IsEmpty (ResolvedVariationalTarget model) :=
+  ⟨fun target => empty target.actual_solution_exists⟩
+
 theorem ResolvedVariationalTarget.defined_values {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] (model : VariationalModel V) (output : V →L[ℝ] ℝ)
     (defined : model.problem.Defined) :
@@ -831,6 +855,9 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms ResolvedAffineUnit.difference_reading_roundtrip
 #print axioms ResolvedVariationalTarget.mode_holds
 #print axioms ResolvedVariationalTarget.nonunique_requires_setValued
+#print axioms ResolvedVariationalTarget.values_nonempty
+#print axioms ResolvedVariationalTarget.actual_solution_exists
+#print axioms ResolvedVariationalTarget.isEmpty_of_no_solution
 #print axioms ResolvedVariationalTarget.defined_values
 #print axioms variational_target_transport
 #print axioms substituteReference_nil
