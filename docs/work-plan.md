@@ -1301,9 +1301,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W41-A02-CHANGE-02` uses CHANGE-01. The original squared
   residual is bounded by the exact checked outward upper rational
   squared.
-- `GL-W41-A02-CHANGE-03` uses CHANGE-02. Recover the same proof and
-  original endpoint decoding from successful solver packet and
-  independent request replay.
+- `GL-W41-A02-CHANGE-03` uses CHANGE-02. Successful original solver
+  packet and independent request replay preserve the exact outward
+  upper bits and certify the original squared residual.
+- `GL-W41-A02-FIXTURE-POSITIVE` uses SCOPE and CHANGE-03.
+  Check the actual adjacent binary32 enclosure for an original solver
+  radius of 5/3 against the retained separately selected CSR request.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
