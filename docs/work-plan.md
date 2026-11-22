@@ -322,10 +322,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-11` proves the typed envelope's exact original
   hash preimage and verifies the graph-selected statement at fuel four.
   The fixtures independently refuse a changed digest and fuel three.
-- `GL-W38-A01-READY` uses CHANGE-11 for the scoped syntax and logical
-  elaboration slice. Select the exact candidate and compiler for the
-  named fixture and proof audits. Record scientific-atom adequacy and
-  installed correspondence as remaining W38-A01 work.
+- `GL-W38-A01-READY` pins the GeoLean candidate, standalone compiler,
+  imported binaries, source files, and fixture. Its scope covers syntax
+  and logical elaboration. Scientific atoms and installed correspondence
+  remain open.
+- `GL-W38-A01-REPLAY-POSITIVE` uses READY, FIXTURE-POSITIVE, and the
+  W04-A01 scoped audit. Build `PropositionElaboration` and run the pinned
+  command for `StatementSyntaxFuel.lean`. Capture the original byte,
+  graph envelope, and compiled identities for acceptance at fuel four.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
