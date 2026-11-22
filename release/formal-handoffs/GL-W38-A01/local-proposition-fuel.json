@@ -38,12 +38,13 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-08"
+      "GL-W38-A01-CHANGE-09",
+      "GL-W38-A01-CHANGE-07"
     ],
-    "exit_evidence": "A named equivalence between successful graph statement reads and the exact selected payload, validity, and syntax fuel.",
-    "procedure": "Project the exact entry and statement data from readStatement. Characterize the pair using graph resolution and the original payload decoder fuel equivalence.",
-    "source": "lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.lean",
-    "task": "GL-W38-A01-CHANGE-09"
+    "exit_evidence": "One audited theorem for the original graph selection and exact valid logical context.",
+    "procedure": "Use the exact read equivalence with logical elaboration sufficiency to characterize the graph-selected logical result of elaborateStatement.",
+    "source": "lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.lean",
+    "task": "GL-W38-A01-CHANGE-10"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -250,6 +251,32 @@
     "source_sha256": "sha256:c23b0a4838f91164a05d5216a4643847ad2740bbad754376399211e6eb7d22cb",
     "statement": "Decoding yields a valid proposition with its exact original encoding if and only if its syntax height is strictly below the supplied fuel. The proof handles all proposition constructors.",
     "task": "GL-W38-A01-CHANGE-02"
+  },
+  "referenced_statement": {
+    "audit": {
+      "GeoLean.Scientific.Claims.readStatement_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "cbf2bc198abe2877f198432c0be1f8734b56419d",
+    "build_command": "lake build +GeoLean.Wire.Scientific.Claims.PropositionElaboration",
+    "compiled_object_sha256": "sha256:c3299349da94b60c4ff547dfe69efe9bb733bac78d2a4023f28fc2ac9aba97a7",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-08"
+    ],
+    "imports": {
+      "lean/GeoLean/Wire/Scientific/Claims/ClaimCompleteness.lean": "sha256:997a5b7d422d16f673ec5bfaef83359d37338452696fa2410493306824fda7b2"
+    },
+    "source": "lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.lean",
+    "source_sha256": "sha256:1187e19a9383c3ed87e867eb5506f0ae4922bb83ecc5c2386acc8c21531e6d6e",
+    "statement": "An exact graph-selected original statement pair is read if and only if its reference resolves to the entry and the original payload is valid with enough syntax fuel.",
+    "task": "GL-W38-A01-CHANGE-09"
   },
   "remaining_obligations": [
     "Scoped original statement fixture replay",

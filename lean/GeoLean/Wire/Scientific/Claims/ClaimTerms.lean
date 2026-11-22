@@ -1,3 +1,4 @@
+import GeoLean.Wire.Scientific.Claims.ClaimCompleteness
 import GeoLean.Wire.Scientific.Claims.ClaimObjects
 import GeoLean.Wire.Scientific.Guards.Discharge
 import GeoLean.Wire.Scientific.Predicates.Certificate
@@ -180,6 +181,36 @@ def readStatement (fuel : Nat) (entries : List Graph.Entry) (reference : TypedRe
     | some data => some ⟨entry,(Graph.resolve_sound found).1,(Graph.resolve_sound found).2,
       data,(decodeStatement_source parsed).1,(decodeStatement_source parsed).2⟩
 
+/-- The graph reader retains the resolver-selected entry and its exact valid statement. -/
+theorem readStatement_exact {fuel entries reference entry data} :
+    (readStatement fuel entries reference).map (fun result => (result.entry, result.data)) =
+        some (entry, data) ↔
+      Graph.resolve entries reference.raw = some entry ∧
+        entry.object.payload = statementValue data ∧ StatementValid data ∧ data.proposition.height < fuel := by
+  rw [← decodeStatement_exact]
+  unfold readStatement
+  split
+  · rename_i missing
+    simp [missing]
+  · rename_i selected found
+    split
+    · rename_i refused
+      constructor
+      · simp
+      · rintro ⟨same, checked⟩
+        have original : selected = entry := Option.some.inj (found.symm.trans same)
+        subst entry
+        simp [refused] at checked
+    · rename_i parsed decoded
+      simp only [Option.map_some, Option.some.injEq, Prod.mk.injEq]
+      constructor
+      · rintro ⟨rfl, rfl⟩
+        exact ⟨found, decoded⟩
+      · rintro ⟨same, checked⟩
+        have original : selected = entry := Option.some.inj (found.symm.trans same)
+        subst entry
+        exact ⟨rfl, Option.some.inj (decoded.symm.trans checked)⟩
+
 theorem checkedTerm_original_type_and_guard {Γ τ} (t : CheckedTerm Γ τ) :
     WireTerm t.input (erase t.term) ∧ ∀ ρ : Env realModel Γ, Safe ρ t.term := ⟨t.source,t.safe⟩
 theorem statementView_original_source {entries reference} (s : StatementView entries reference) :
@@ -194,5 +225,6 @@ theorem statementView_original_source {entries reference} (s : StatementView ent
 #print axioms readCoordinate_source
 #print axioms readCandidate_source
 #print axioms checkedTerm_original_type_and_guard
+#print axioms readStatement_exact
 #print axioms statementView_original_source
 end GeoLean.Scientific.Claims
