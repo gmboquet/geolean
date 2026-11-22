@@ -90,14 +90,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-E2E01-CHANGE-15",
       "GL-W38-E2E01-CHANGE-17",
-      "GL-W38-E2E01-CHANGE-18"
+      "GL-W38-E2E01-CHANGE-19"
     ],
-    "exit_evidence": "The explicit original group scale and reference point give an actual real map. Model and physical-time correspondence remains scoped to this registered calibration.",
-    "procedure": "Lift the existing registered calendar/model-time conversion to the real readings and prove both inverses and consistency with the exact rational acquisition times.",
+    "exit_evidence": "The actual mapped support is exactly the closed interval of the two calibrated endpoint transforms.",
+    "procedure": "Use the admitted positive scale and inverse map to prove exact real closed-window translation from the selected calendar endpoints onto model time.",
     "source": "lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean",
-    "task": "GL-W38-E2E01-CHANGE-19"
+    "task": "GL-W38-E2E01-CHANGE-20"
   },
   "exact_original_group_shared_draw_fixture": {
     "audit": {
@@ -724,6 +723,58 @@
     "source_sha256": "sha256:e31643c0ff60a4b4314d96426ca3adf10f19ed343234609bc79e968e96472c2c",
     "statement": "The existing registered shared-age group scale and reference age, together with its original reading's nominal time, determine the rational calendar and dimensionless model clock conversions. Positive scale gives both inverse directions and forward order. The nominal BP conversion still grants no calibration.",
     "task": "GL-W38-E2E01-CHANGE-15"
+  },
+  "registered_real_model_and_calendar_clocks": {
+    "audit": {
+      "GeoLean.Dynamics.ForcedSharedAgeSupport.Group.calendarAtModelTimeReal_roundTrip": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ForcedSharedAgeSupport.Group.modelTimeAtCalendarReal_atAge": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ForcedSharedAgeSupport.Group.modelTimeAtCalendarReal_cast": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ForcedSharedAgeSupport.Group.modelTimeAtCalendarReal_roundTrip": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "47f8869c58fa820b88ae44f2777e81c76757af73",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38RegisteredRealModelClock.olean PROJECT/lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean",
+    "compiled_object_sha256": "sha256:dfba50e184cfe14b587fbc37004be085349ba0844f72771ed65e3d206141b718",
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-15",
+      "GL-W38-E2E01-CHANGE-17",
+      "GL-W38-E2E01-CHANGE-18"
+    ],
+    "source": "lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean",
+    "source_sha256": "sha256:cc9a793853d9c31f828a6f60a5ea845c1e2e56ce773a31ebbb42f56943118881",
+    "statement": "The exact registered origin and scale define an actual real model/calendar map with inverse in both directions. Exact rational acquisitions cast to that same map.",
+    "task": "GL-W38-E2E01-CHANGE-19"
   },
   "remaining_obligations": [
     "Actual observation support and group law on the complete accepted original roster",
