@@ -317,6 +317,9 @@ inductive Failure where
   | foreignSubstep
   | boundaryRejected
   | reactionRejected
+  | sequenceMismatch
+  | unapprovedHorizon
+  | terminalClockMismatch
   deriving DecidableEq, Repr
 
 structure CheckedSubstep (previous : ClockedState) (selected : SubstepSelection)
@@ -375,6 +378,84 @@ theorem CheckedSubstep.encloses {previous selected observed}
   simpa only [Radius.Encloses, Radius.advance, SubstepSelection.next, Rat.cast_add, Rat.cast_mul,
     Rat.cast_ofNat, Rat.cast_div] using result
 
+inductive CheckedChain : ClockedState → List SubstepSelection → List SubstepObservation → ClockedState → Type
+  | nil (current : ClockedState) : CheckedChain current [] [] current
+  | cons {current terminal : ClockedState} {selected : SubstepSelection} {observed : SubstepObservation}
+      {schedule : List SubstepSelection} {observations : List SubstepObservation}
+      (head : CheckedSubstep current selected observed)
+      (tail : CheckedChain (selected.next observed) schedule observations terminal) :
+      CheckedChain current (selected :: schedule) (observed :: observations) terminal
+
+def checkChain (current : ClockedState) :
+    (schedule : List SubstepSelection) → (observations : List SubstepObservation) →
+      Except Failure (Σ terminal, CheckedChain current schedule observations terminal)
+  | [], [] => .ok ⟨current, .nil current⟩
+  | selected :: remaining, observed :: observations => do
+      let first ← CheckedSubstep.check current selected observed
+      let ⟨terminal, checked⟩ ← checkChain (selected.next observed) remaining observations
+      return ⟨terminal, .cons first checked⟩
+  | [], _ :: _ | _ :: _, [] => .error .sequenceMismatch
+
+theorem CheckedChain.conserves {initial schedule observations terminal}
+    (chain : CheckedChain initial schedule observations terminal) :
+    terminal.value.total = initial.value.total := by
+  induction chain with
+  | nil => rfl
+  | cons head _ tail => exact tail.trans head.conserves
+
+theorem CheckedChain.clock_ordered {initial schedule observations terminal}
+    (chain : CheckedChain initial schedule observations terminal) :
+    initial.time ≤ terminal.time := by
+  induction chain with
+  | nil => exact le_rfl
+  | cons head _ tail => exact head.clock_advances.le.trans tail
+
+inductive RealReactionPath : State ℝ → List SubstepSelection → State ℝ → Prop
+  | nil (state : State ℝ) : RealReactionPath state [] state
+  | cons {start next terminal : State ℝ} {selected : SubstepSelection} {rest : List SubstepSelection}
+      (step : selected.reaction.Equations start.mobile start.product next)
+      (tail : RealReactionPath next rest terminal) :
+      RealReactionPath start (selected :: rest) terminal
+
+/-- The true constrained real trajectory exists for the entire checked
+schedule. Its actual endpoint conserves total mass and satisfies the
+computably accumulated three-variable error bound. -/
+theorem CheckedChain.real_reference {initial schedule observations terminal}
+    (chain : CheckedChain initial schedule observations terminal)
+    {initialReal : State ℝ} (mobile_nonnegative : 0 ≤ initialReal.mobile)
+    (product_nonnegative : 0 ≤ initialReal.product) {incoming : Radius}
+    (initial_error : incoming.Encloses initial.value initialReal) :
+    ∃ reference, RealReactionPath initialReal schedule reference ∧
+      reference.total = initialReal.total ∧
+      (schedule.foldl Radius.advance incoming).Encloses terminal.value reference := by
+  induction chain generalizing initialReal incoming with
+  | nil => exact ⟨initialReal, .nil _, rfl, initial_error⟩
+  | cons head _ later =>
+    obtain ⟨next, law, _⟩ :=
+      Reaction.exists_unique head.reaction.admitted.1 mobile_nonnegative product_nonnegative
+    have nextError := head.encloses initial_error law
+    obtain ⟨reference, equations, conserved, bound⟩ :=
+      later law.mobile_nonnegative law.product_nonnegative nextError
+    exact ⟨reference, .cons law equations, conserved.trans law.mass_balance, bound⟩
+
+structure CheckedHistory (initial : ClockedState) (finish : ℚ) (maximumSubsteps : Nat)
+    (schedule : List SubstepSelection) (observations : List SubstepObservation) where
+  terminal : ClockedState
+  admitted_horizon : 0 < schedule.length ∧ schedule.length ≤ maximumSubsteps
+  steps : CheckedChain initial schedule observations terminal
+  finish_exact : terminal.time = finish
+
+def CheckedHistory.check (initial : ClockedState) (finish : ℚ) (maximumSubsteps : Nat)
+    (schedule : List SubstepSelection) (observations : List SubstepObservation) :
+    Except Failure (CheckedHistory initial finish maximumSubsteps schedule observations) :=
+  if horizon : 0 < schedule.length ∧ schedule.length ≤ maximumSubsteps then
+    match checkChain initial schedule observations with
+    | .error reason => .error reason
+    | .ok ⟨terminal, steps⟩ =>
+      if exact : terminal.time = finish then .ok ⟨terminal, horizon, steps, exact⟩
+      else .error .terminalClockMismatch
+  else .error .unapprovedHorizon
+
 #print axioms Reaction.balance_is_physical
 #print axioms Reaction.mass_error_le_balance_error
 #print axioms Reaction.residual_bounds_mobile
@@ -387,5 +468,8 @@ theorem CheckedSubstep.encloses {previous selected observed}
 #print axioms CheckedSubstep.conserves
 #print axioms CheckedSubstep.clock_advances
 #print axioms CheckedSubstep.encloses
+#print axioms CheckedChain.conserves
+#print axioms CheckedChain.clock_ordered
+#print axioms CheckedChain.real_reference
 
 end GeoLean.Dynamics.QuadraticReactiveTransport

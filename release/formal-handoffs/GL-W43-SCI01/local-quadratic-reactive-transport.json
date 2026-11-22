@@ -72,14 +72,55 @@
     "statement": "The exact scalar balance is the original backward Euler quadratic reaction with the declared concentration volume, rate and clock. Its exact rational residual encloses real nonnegative mobile mass error without a smallness condition on the implicit step.",
     "task": "GL-W43-SCI01-CHANGE-01"
   },
-  "continuation": {
+  "complete_subcycled_reaction_history": {
+    "audit": {
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedChain.clock_ordered": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedChain.conserves": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedChain.real_reference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f9a64255be88e9413a29720d823416905700f339",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43ReactiveHistory.olean PROJECT/lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+    "compiled_object_sha256": "sha256:09ad48b4f4f3832e8b904b155074efbc699d7367f4b52cd6d6bc161d7aad3e29",
     "depends_on": [
       "GL-W43-SCI01-CHANGE-05"
     ],
-    "exit_evidence": "Executable finished subcycle check with exact history membership, conservative mass and real reference enclosure.",
-    "procedure": "Verify the entire exact scheduled subcycling with no dropped stages, strict adjacent clocks, exact finish and independent maximum count. Compose local real constrained updates, accumulated error and total conservation.",
     "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+    "source_sha256": "sha256:67a84055786d7eeb09a0df454e6735fa38dd6e1084dad93d4b16bdbfb4cc2f48",
+    "statement": "The executable verifier checks every substep against its actual previous result and refuses lost or extra observations and foreign clocks. The selected bounded history reaches exactly the demanded finish. Its real discrete reference exists, conserves total mass and is bounded by the rationally propagated errors.",
     "task": "GL-W43-SCI01-CHANGE-06"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W43-SCI01-CHANGE-06"
+    ],
+    "exit_evidence": "Proof-bearing per-cell coupling with exact initial source correspondence and scoped discrete split error.",
+    "procedure": "Tie each cell's initial stiff subcycle to the admitted periodic transport result multiplied by its exact width and to the independent product and volume selection. Derive the cell's real reference and mass balance from that exact post-transport state.",
+    "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+    "task": "GL-W43-SCI01-CHANGE-07"
   },
   "exact_boundary_reset_projection": {
     "audit": {
