@@ -525,6 +525,37 @@ def Chart3.map (chart : Chart3) (source : Vector3) : Vector3 where
   y := (chart.matrix.apply source).y + chart.translation.y
   z := (chart.matrix.apply source).z + chart.translation.z
 
+/-- Embed the three original rational coordinates into the real chart carrier. -/
+def Vector3.realCoordinates (point : Vector3) : Fin 3 → ℝ :=
+  ![(point.x : ℝ), (point.y : ℝ), (point.z : ℝ)]
+
+def Chart3.realMatrix (chart : Chart3) : Matrix (Fin 3) (Fin 3) ℝ :=
+  !![(chart.matrix.a : ℝ), (chart.matrix.b : ℝ), (chart.matrix.c : ℝ);
+     (chart.matrix.d : ℝ), (chart.matrix.e : ℝ), (chart.matrix.f : ℝ);
+     (chart.matrix.g : ℝ), (chart.matrix.h : ℝ), (chart.matrix.i : ℝ)]
+
+def Chart3.realMapFin (chart : Chart3) (point : Fin 3 → ℝ) : Fin 3 → ℝ :=
+  chart.realMatrix.mulVec point + chart.translation.realCoordinates
+
+theorem Chart3.realMapFin_rational (chart : Chart3) (point : Vector3) :
+    chart.realMapFin point.realCoordinates = (chart.map point).realCoordinates := by
+  funext index
+  fin_cases index <;>
+    simp [Chart3.realMapFin, Chart3.realMatrix, Chart3.map, Vector3.realCoordinates,
+      Matrix3.apply] <;> ring
+
+theorem Chart3.realMatrix_det (chart : Chart3) :
+    chart.realMatrix.det = (chart.matrix.det : ℝ) := by
+  simp [Chart3.realMatrix, Matrix.det_fin_three, Matrix3.det]
+  ring
+
+theorem Chart3.realMatrix_det_ne_zero (chart : Chart3) : chart.realMatrix.det ≠ 0 := by
+  rw [chart.realMatrix_det]
+  exact_mod_cast chart.jacobian_nonzero
+
+theorem Chart3.continuous_realMapFin (chart : Chart3) : Continuous chart.realMapFin :=
+  (LinearMap.continuous_on_pi chart.realMatrix.toLin').add continuous_const
+
 def Chart3.inverseMap (chart : Chart3) (physical : Vector3) : Vector3 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
 
@@ -687,6 +718,10 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Declaration.orientation_sign
 #print axioms Matrix3.inverse_mul
 #print axioms Matrix3.mul_inverse
+#print axioms Chart3.realMapFin_rational
+#print axioms Chart3.realMatrix_det
+#print axioms Chart3.realMatrix_det_ne_zero
+#print axioms Chart3.continuous_realMapFin
 #print axioms Chart3.inverseMap_map
 #print axioms Chart3.signed_volume_orientation
 #print axioms Chart3.gradient_pullback

@@ -98,13 +98,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A05-CHANGE-04",
-      "GL-W38-A05-CHANGE-12"
+      "GL-W38-A05-CHANGE-05",
+      "GL-W38-A05-CHANGE-13"
     ],
-    "exit_evidence": "The audited three-axis map agrees with the original map on all rational points and preserves all determinant and continuity obligations.",
-    "procedure": "Construct the actual three-axis finite-coordinate real chart from the original nine rational matrix entries and translation. Relate it pointwise to the rational chart, audit the exact nonzero determinant cast and prove continuity.",
+    "exit_evidence": "Both pinned chart declarations give the exact reciprocal absolute determinant factor over their actual real coordinate measure.",
+    "procedure": "Extract the existing finite-axis affine measure proof shared by both chart arities. Use the original three-axis determinant and translation to prove its Lebesgue pushforward, retaining the existing two-axis theorem signature.",
     "source": "lean/GeoLean/General/PhysicalChart.lean",
-    "task": "GL-W38-A05-CHANGE-13"
+    "task": "GL-W38-A05-CHANGE-14"
   },
   "finite_chart_matrix": {
     "audit": {
@@ -237,6 +237,57 @@
     "source_sha256": "sha256:573b96d1c68044c59f0ad0d041394e44eaef762b522266f5b1282f7b3bc2ef0f",
     "statement": "Composition of every Lebesgue-integrable real field with the exact affine chart on Fin 2 \u2192 \u211d is integrable, and its Bochner integral scales by the absolute inverse original determinant.",
     "task": "GL-W38-A05-CHANGE-06"
+  },
+  "real_chart_three_axis": {
+    "audit": {
+      "GeoLean.General.PhysicalChart.Chart3.continuous_realMapFin": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.realMapFin_rational": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.realMatrix_det": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.realMatrix_det_ne_zero": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "20ccfcc6fa2d27e814cb3ba40486a5ca92b3c134",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38Chart3RealPinned.olean PROJECT/lean/GeoLean/General/PhysicalChart.lean",
+    "compiled_object_sha256": "sha256:5fcb34b49fef70335ecc2e91d9e4c839576ffe925fd1b9b13c71538caf48a4c1",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-04",
+      "GL-W38-A05-CHANGE-12"
+    ],
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_sha256": "sha256:1b33d74cc535da532c1a86c9637b9492392989992dac1fe21bcef32b7928686f",
+    "statement": "The real three-axis affine chart uses the original rational entries and translation, agrees on all original rational points, and is continuous with the same nonzero determinant.",
+    "task": "GL-W38-A05-CHANGE-13"
   },
   "real_covector_frechet_derivative": {
     "audit": {
