@@ -1807,9 +1807,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-LANG01-CHANGE-04` uses CHANGE-03. The two original
   decoders retain both scientific declarations and independent limits.
   Their proof binds the exact request and submitted byte documents.
-- `GL-W43-LANG01-CHANGE-05` uses CHANGE-04. Match the original
-  requested scope, recompute both exact derivative forms and errors,
-  and enforce both independent tolerances.
+- `GL-W43-LANG01-CHANGE-05` uses CHANGE-04. Check exact scope,
+  both analytic derivative forms, computed errors and independent
+  requested limits. The result supplies both real derivative proofs
+  and uniform bounds on the full original domain.
+- `GL-W43-LANG01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-05. Verify
+  the independently retained zero and square originals. Compute
+  their distinct exact forward and derivative errors.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
