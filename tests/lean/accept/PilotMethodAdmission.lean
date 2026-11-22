@@ -1,0 +1,99 @@
+import GeoLean.General.AuthorityEffects
+
+namespace GeoLean.PilotMethodAdmissionFixture
+open GeoLean.General
+
+private structure CellTransfer where
+  sending : ℚ
+  receiving : ℚ
+  transferred : ℚ
+  deriving DecidableEq
+
+private def transferredMasses (transfer : CellTransfer) : ℚ × ℚ :=
+  (transfer.sending - transfer.transferred, transfer.receiving + transfer.transferred)
+
+private def applicable (target : PilotMethodTarget CellTransfer) : Prop :=
+  target.scope.family = .freeSurfaceConservation ∧
+    0 ≤ target.claim.receiving ∧ 0 ≤ target.claim.transferred ∧
+      target.claim.transferred ≤ target.claim.sending
+
+private def conserved (target : PilotMethodTarget CellTransfer) : Prop :=
+  let masses := transferredMasses target.claim
+  0 ≤ masses.1 ∧ 0 ≤ masses.2 ∧ masses.1 + masses.2 = target.claim.sending + target.claim.receiving
+
+private theorem conservativeTransfer (target : PilotMethodTarget CellTransfer)
+    (eligible : applicable target) : conserved target := by
+  rcases eligible with ⟨_, receiving, flux, cap⟩
+  exact ⟨sub_nonneg.mpr cap, add_nonneg receiving flux, by
+    simp only [transferredMasses]
+    ring⟩
+
+private def contract : ProfileContract where
+  name := "bounded-conservative-cell-transfer"
+  version := "1.0.0"
+  source := ⟨"discrete-transfer-source", 31⟩
+  build := ⟨"discrete-transfer-build", 37⟩
+  semantics := ⟨"rational-discrete-transfer", 41⟩
+  evidenceRules := ⟨"flux-cap-proof-rules", 43⟩
+  claimScope := ⟨"one-interior-interface", 47⟩
+  positiveTests := ⟨"two-cell-reference", 53⟩
+  negativeTests := ⟨"two-cell-rejection-controls", 59⟩
+  resourceLimits := ⟨"two-cell-bounded-replay", 61⟩
+
+private def verifier : SourceIndex := ⟨"selected-method-verifier", 67⟩
+private def application : ProfileApplication := ⟨.independent, ⟨"method-producer", 71⟩, contract⟩
+private def approval : ProfileApproval :=
+  ⟨⟨"original-approval", 73⟩, ⟨"independent-method-review", 79⟩, verifier, contract⟩
+
+private def hostAuthenticates (review : ProfileApproval) : Bool :=
+  decide (review.record = approval.record ∧ review.reviewer = approval.reviewer ∧
+    review.verifier = verifier ∧ review.contract = contract)
+
+private def scope : PilotMethodScope where
+  family := .freeSurfaceConservation
+  regime := ⟨"one-step-free-surface-regime-v1", 83⟩
+  domain := ⟨"closed-pair-interior-transfer", 89⟩
+  closures := [⟨"flux-limited-interior-transfer", 97⟩]
+  assumptions := [⟨"nonnegative-initial-receiver", 101⟩, ⟨"nonnegative-bounded-oriented-flux", 103⟩]
+
+private def original : ProofConsumerBinding (PilotMethodTarget CellTransfer) where
+  consumer := contract
+  request := ⟨"original-two-cell-request", 107⟩
+  logicalFoundation := ⟨"lean-rational-ordered-field", 109⟩
+  answerSlot := ⟨"nonnegative-and-conserved", 113⟩
+  target := ⟨scope, ⟨5 / 2, 1 / 2, 3 / 4⟩⟩
+
+private def hostAuthorizes (candidate : ProfileContract) (method : PilotMethodScope) : Bool :=
+  decide (candidate = contract ∧ method = scope)
+
+private def checkMethod (isCurrent : ProfileContract → PilotMethodScope → Bool)
+    (supplied : ProofConsumerBinding (PilotMethodTarget CellTransfer))
+    (proof : supplied.target.satisfies applicable conserved) :
+    Option (CheckedPilotMethod applicable conserved isCurrent contract original) := do
+  let admitted ← ProfileAdmission.check hostAuthenticates verifier application approval
+  admitted.admitPilotMethod applicable conserved isCurrent original supplied proof
+
+private theorem originalProof : original.target.satisfies applicable conserved := by
+  have eligible : applicable original.target := by
+    change PilotMethodFamily.freeSurfaceConservation = .freeSurfaceConservation ∧
+      (0 : ℚ) ≤ 1 / 2 ∧ (0 : ℚ) ≤ 3 / 4 ∧ (3 / 4 : ℚ) ≤ 5 / 2
+    decide +kernel
+  exact ⟨eligible, conservativeTransfer original.target eligible⟩
+
+theorem original_transfer_exact_projected_masses :
+    transferredMasses original.target.claim = ((7 / 4 : ℚ), (5 / 4 : ℚ)) := by
+  decide +kernel
+
+theorem admitted_transfer_keeps_applicability_and_conservation :
+    ∃ checked, checkMethod hostAuthorizes original originalProof = some checked ∧
+      applicable original.target ∧ conserved original.target := by
+  have present : (checkMethod hostAuthorizes original originalProof).isSome = true := by
+    decide +kernel
+  cases result : checkMethod hostAuthorizes original originalProof with
+  | none => simp [result] at present
+  | some checked => exact ⟨checked, rfl, checked.proof.checked⟩
+
+#print axioms original_transfer_exact_projected_masses
+#print axioms admitted_transfer_keeps_applicability_and_conservation
+
+end GeoLean.PilotMethodAdmissionFixture

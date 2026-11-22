@@ -1253,8 +1253,11 @@ formal consumers and preserve original theorem statements and provenance.
   applicability and the method obligation under the exact regime, domain,
   closure and assumption binding and current host authorization.
 - `GL-W40-PIL01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-01.
-  Prove conservation and nonnegative masses for one exact two-cell
-  transfer under its stated flux cap, then check the ordinary admission.
+  Check the computed masses of 7/4 and 5/4 and the admitted proof of
+  the exact flux-cap applicability, nonnegativity and conservation.
+- `GL-W40-PIL01-FIXTURE-NEGATIVE` uses the positive fixture.
+  Independently withdraw current authority or alter the selected regime,
+  closure and assumption roster while retaining a true transfer claim.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
