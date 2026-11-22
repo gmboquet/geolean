@@ -649,10 +649,15 @@ formal consumers and preserve original theorem statements and provenance.
   `GL-W38-A01-CHANGE-57`. The declared residual evaluates the
   supplied typed divergence minus the original source, with exact
   indices. The actual spatial divergence remains a premise.
-- `GL-W38-A04-CHANGE-22` depends on CHANGE-21. Extend the
-  constitutive fixture with matched and different scalar divergence
-  values. Check their zero and signed nonzero residuals and add
-  the audited residual roots to the declaration matrix.
+- `GL-W38-A04-CHANGE-22` depends on CHANGE-21. The checked
+  process evaluates zero and minus three in its actual residual carrier.
+  The matrix resolves its operation and exact correspondence.
+- `GL-W38-A04-CHANGE-23` depends on CHANGE-22,
+  `GL-W38-A01-CHANGE-60` and `GL-W38-A01-CHANGE-63`. In
+  `General/SourceCorrespondence.lean`, apply the existing mesh
+  boundary H(div) theorem to the selected flux and matching facet
+  traces. Require exact mesh and original real rectangle agreement
+  and prove actual weak divergence on the original model's interior.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)

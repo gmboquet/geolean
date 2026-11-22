@@ -57,6 +57,8 @@ import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
 #check GeoLean.General.ScientificSpace.checked_vector_type
 #check GeoLean.General.ScientificSpace.vectorType
 #check GeoLean.General.SteadyConservation
+#check GeoLean.General.SteadyConservation.checked_residual_values
+#check GeoLean.General.SteadyConservation.residualValue
 #check GeoLean.General.SteadyConservation.source_matches_divergence
 #check GeoLean.General.TensorType
 #check GeoLean.General.TensorType.contract?

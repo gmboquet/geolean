@@ -268,12 +268,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-21"
+      "GL-W38-A04-CHANGE-22",
+      "GL-W38-A01-CHANGE-60",
+      "GL-W38-A01-CHANGE-63"
     ],
-    "exit_evidence": "Both exact residuals match their typed inputs. Lean resolves the updated process matrix names.",
-    "procedure": "Evaluate zero residual for matched scalar divergence and source and nonzero signed residual for a different divergence. Update the process declaration matrix with actual residual roots and audited correspondence.",
-    "source": "tests/lean/accept/ConstitutiveLawSource.lean",
-    "task": "GL-W38-A04-CHANGE-22"
+    "exit_evidence": "The audited theorem binds the admitted physical model and original rectangle to actual spatial flux and divergence rather than a nominal H(div) label.",
+    "procedure": "Use FEM.SimplexIntegration.MeshBoundary.hdiv for an actual selected mesh, flux and matching facet traces. Match the exact mesh domain to the original typed model's real rectangle and transport actual H(div) and weak-divergence membership to its interior.",
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "task": "GL-W38-A04-CHANGE-23"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",
@@ -552,6 +554,142 @@
     "source_sha256": "sha256:cb93041b0ae8d4339dd927267cf64b09124149e5bf2bedb450930e24b8cbb888",
     "statement": "The actual signed scalar flux is an element of the declared carrier and evaluates the negative row sum of the original material and driving. Unit, row frame and row domain remain exact.",
     "task": "GL-W38-A04-CHANGE-19"
+  },
+  "steady_conservation_residual_fixture": {
+    "audit": {
+      "GeoLean.ConstitutiveLawSourceFixture.actual_darcy_flux": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.actual_fourier_flux": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_flux_regularity_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_material_dimension_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_material_frame_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_model_boundary_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_model_space_domain_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_residual_unit_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_balance_has_zero_residual": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_darcy_admitted": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_fourier_admitted": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_fourier_conservation_admitted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_fourier_flux_type": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_imbalance_has_signed_residual": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.missing_original_process_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.original_physical_model_admitted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "6b45086323c5d16f3c52dc5e9f1644612c6524ae",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38ResidualValuesFixture.olean tests/lean/accept/ConstitutiveLawSource.lean",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-21"
+    ],
+    "diagnostic_sha256": "sha256:2415a6f1017b94c7582f1e5759398b4b8c49c877228dcbdf7a2a4b8d3951ea4e",
+    "matrix_resolution": {
+      "command": "lake env lean -j 1 --tstack=65536 -o W38DeclarationMatrixResidual.olean tests/lean/accept/DeclarationRootMatrix.lean",
+      "constructors": 21,
+      "declarations_adapters_and_roots_resolved": 127,
+      "diagnostic_sha256": "sha256:c72ff50878965bd304f208844ac8628fe91e6b6c3a72442c22b78aad96925176",
+      "fixture_sha256": "sha256:6b5bddd685c73f9d38fd05b5ee76c5fb075b0051f92caafdc63a0562dfb0d8e5",
+      "matrix_sha256": "sha256:2d9b8df05522394c4763ffa305977def93f390a7807a70bc41e44f780f61123f",
+      "object_sha256": "sha256:47bb0013b041e90a9dd3a4e54112700f3046a22bddec9753f72d26fe4ee45711"
+    },
+    "object_sha256": "sha256:fe59ce3aeaa070a59450d46b9a6da65cc9b5ec007728bf632620f7f013cea379",
+    "scope": "The exact original scalar process produces zero for equal divergence and source and minus three for divergence one and source four. The original unit, domain and frame are given by the checked process.",
+    "source": "tests/lean/accept/ConstitutiveLawSource.lean",
+    "source_sha256": "sha256:0c2dd58dca52cc186a5750149d9b0baa5b6a28bf36b928a6e8805f9f09bb45a1",
+    "task": "GL-W38-A04-CHANGE-22"
   },
   "steady_conservation_residual_values": {
     "audit": {
