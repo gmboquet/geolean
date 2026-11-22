@@ -2253,9 +2253,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-LANG01-TRACE-CHANGE-02` uses LANG01-CHANGE-01. Exact total
   traces preserve original random state, timing, stop authority, weights,
   failed slots and pending fallback under the selected program.
-- `GL-W44-LANG01-TRACE-CHANGE-03` uses TRACE-CHANGE-02. Prove weighted
-  real enclosure and same-law conditional risk. Bind actual independence
-  evidence and the separately witnessed lawful stop.
+- `GL-W44-LANG01-TRACE-CHANGE-03` uses TRACE-CHANGE-02. Every enrolled
+  slot contributes to the exact weighted real enclosure. Law-specific
+  risk, independence and registered stopping require separate witnesses.
+- `GL-W44-LANG01-TRACE-CHANGE-04` uses TRACE-CHANGE-03. Replay the exact
+  selected request, original complete trace and observed report, and
+  recompute slot count, weight enclosure and conditional risk.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
