@@ -1,14 +1,46 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W42-PIL01-CHANGE-01"
+      "GL-W42-PIL01-CHANGE-02"
     ],
-    "exit_evidence": "Global conservation and exact nontransient quadratic entropy inequality on the original arbitrary finite stencil.",
-    "procedure": "Use periodic stencil permutation to conserve total cell mass, and prove the verified update is nonincreasing in total quadratic entropy under the same Courant bound.",
+    "exit_evidence": "A source-indexed executable acceptance path that refuses mismatched original inputs, invalid time/Courant, or altered cell/flux/classification output.",
+    "procedure": "Bind independently selected original method, clock, complete field, Courant inputs and actual periodic stencil. Check each exactly computed cell value, outgoing rate and wet/dry flag.",
     "source": "lean/GeoLean/FEM/FiniteVolumeTransport.lean",
-    "task": "GL-W42-PIL01-CHANGE-02"
+    "task": "GL-W42-PIL01-CHANGE-03"
   },
   "format": "geolean-local-finite-volume-transport/1",
+  "periodic_mass_and_quadratic_entropy": {
+    "audit": {
+      "GeoLean.FEM.FiniteVolumeTransport.Parameters.mass_conserved": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.FiniteVolumeTransport.Parameters.quadratic_entropy_nonincreasing": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "cf0d6acfa955b6effb935b3c75d31f8c94681937",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W42FiniteVolumeEntropy.olean PROJECT/lean/GeoLean/FEM/FiniteVolumeTransport.lean",
+    "compiled_object_sha256": "sha256:7cdf9bd1cf3d1d90a6e06c23555e5050c1a5c46ebb6a1a4428b2c0151c31ca52",
+    "depends_on": [
+      "GL-W42-PIL01-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/FEM/FiniteVolumeTransport.lean",
+    "source_sha256": "sha256:f29b886358e06ea01e007cb9c177d5c0e5ca353443b99aa10caf053eaa6757a4",
+    "statement": "Reindexing the exact periodic neighbor permutation conserves the original width-weighted total. The admitted upwind convex mixing step dissipates quadratic scalar entropy.",
+    "task": "GL-W42-PIL01-CHANGE-02"
+  },
   "periodic_rational_local_flux_and_positivity": {
     "audit": {
       "GeoLean.FEM.FiniteVolumeTransport.Parameters.advance_nonnegative": {
