@@ -1,0 +1,1 @@
+Use the uniform unit interval CDF to bound the left event by 1/20.
