@@ -2022,7 +2022,12 @@ formal consumers and preserve original theorem statements and provenance.
   total radius 51/1000 and risk 1/20 under its verified law.
 - `GL-W44-A01-SEQUENCE-SCOPE` uses BOUNDED-AUDIT. Audit the existing
   predictable-variance proof route and define the exact original
-  sequence, stopping, law and numerical witness scope.
+  sequence, stopping, law and numerical witness scope in the
+  [predictable-variance ledger](../release/formal-handoffs/GL-W44-A01/local-predictable-sequence.json).
+- `GL-W44-A01-SEQUENCE-CHANGE-01` uses SEQUENCE-SCOPE. Bind separately
+  selected all-times and stopped reports to the exact original law,
+  filtration, geometric schedule and numerical assumptions. Expose the
+  two distinct proof conclusions.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
