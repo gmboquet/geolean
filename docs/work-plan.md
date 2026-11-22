@@ -1430,8 +1430,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W42-A03-CHANGE-01` uses SCOPE. Every checked finite refinement
   difference contributes, together with the finest-state tail and
   original coarse solver error.
-- `GL-W42-A03-CHANGE-02` uses CHANGE-01. Bind the exact scientific
+- `GL-W42-A03-CHANGE-02` uses CHANGE-01. Match the exact scientific
   context, QoI, ordered original meshes, law, procedure and radii.
+  Both mesh indices exist for every accepted step.
+- `GL-W42-A03-CHANGE-03` uses CHANGE-02. Derive an enclosure of
+  the actual scoped observed QoI from every exact selected contribution.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

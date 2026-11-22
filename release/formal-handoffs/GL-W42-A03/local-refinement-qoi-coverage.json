@@ -1,11 +1,41 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W42-A03-CHANGE-02"
+    ],
+    "exit_evidence": "Exact selected rational radius interpretation in the real observation error theorem, retaining all premises.",
+    "procedure": "Define scoped actual QoI values and prove a pointwise enclosure from the separately certified refinement, terminal, solver and statistical inequalities.",
+    "source": "lean/GeoLean/FEM/RefinedQoICoverage.lean",
+    "task": "GL-W42-A03-CHANGE-03"
+  },
+  "exact_refinement_qoi_and_law_selection": {
+    "audit": {
+      "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.check_accepts": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.mesh_has_every_step": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c48c78dc0a2b802cc71c4386b8b267c09ce7ace2",
+    "build_command": "Under the pinned Lake environment and isolated GeoLean import tree containing the exact preceding numerical theorem, lean -j 1 --tstack=65536 --root=PROJECT/lean -o W42RefinementSelection.olean PROJECT/lean/GeoLean/FEM/RefinedQoICoverage.lean",
+    "compiled_object_sha256": "sha256:43326f06923f61ea7b693226da59fb513e36e62dde108b8cc1e21ff1949c59f1",
+    "depends_on": [
       "GL-W42-A03-CHANGE-01"
     ],
-    "exit_evidence": "A checked source selection with every mesh and error field preserved and missing, duplicate-shifted or foreign claims refused under an independent selection.",
-    "procedure": "Bind the exact scientific context, original ordered mesh roster, requested QoI, probability law, procedure and original error radii. Require one more mesh than certified adjacent contributions.",
     "source": "lean/GeoLean/FEM/RefinedQoICoverage.lean",
+    "source_sha256": "sha256:17698fdb708010eca62642f60b3a9999007ac9073f1b3e666e99f1c5addd892d",
+    "statement": "Checked selection requires the exact independent science, QoI, mesh, statistical law and procedure identities and all exact original nonnegative radii. Both mesh indices exist for every checked step.",
     "task": "GL-W42-A03-CHANGE-02"
   },
   "finite_refinement_and_solver_radius": {
