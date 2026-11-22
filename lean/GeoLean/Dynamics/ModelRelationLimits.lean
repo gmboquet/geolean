@@ -95,10 +95,91 @@ theorem iterated_limits_do_not_commute :
   norm_num [LimitOrder.value] at zero one
   linarith
 
+/-- Static coupled source syntax. The optional independent equality is an
+additional constraint on the first component and can be inconsistent. -/
+structure StaticSystem where
+  total : ℚ
+  difference : ℚ
+  fixedLeft : Option ℚ
+  deriving DecidableEq
+
+def StaticSystem.candidate (system : StaticSystem) : ℚ × ℚ :=
+  ((system.total + system.difference) / 2, (system.total - system.difference) / 2)
+
+def StaticSystem.Compatible (system : StaticSystem) : Prop :=
+  match system.fixedLeft with
+  | none => True
+  | some left => system.candidate.1 = left
+
+instance (system : StaticSystem) : Decidable system.Compatible := by
+  cases pinned : system.fixedLeft <;> simp only [StaticSystem.Compatible, pinned] <;> infer_instance
+
+def StaticSystem.Holds (system : StaticSystem) (value : ℝ × ℝ) : Prop :=
+  value.1 + value.2 = (system.total : ℝ) ∧ value.1 - value.2 = (system.difference : ℝ) ∧
+  match system.fixedLeft with
+  | none => True
+  | some left => value.1 = (left : ℝ)
+
+noncomputable def StaticSystem.realCandidate (system : StaticSystem) : ℝ × ℝ :=
+  ((system.candidate.1 : ℝ), (system.candidate.2 : ℝ))
+
+theorem StaticSystem.exact {system : StaticSystem} {value : ℝ × ℝ} :
+    system.Holds value ↔ value = system.realCandidate ∧ system.Compatible := by
+  have rows : system.realCandidate.1 + system.realCandidate.2 = (system.total : ℝ) ∧
+      system.realCandidate.1 - system.realCandidate.2 = (system.difference : ℝ) := by
+    constructor <;> simp only [StaticSystem.realCandidate, StaticSystem.candidate, Rat.cast_div, Rat.cast_ofNat,
+      Rat.cast_add, Rat.cast_sub] <;> ring
+  constructor
+  · rintro ⟨sum, difference, pinned⟩
+    have exactValue : value = system.realCandidate := by
+      apply Prod.ext
+      · linarith only [sum, difference, rows.1, rows.2]
+      · linarith only [sum, difference, rows.1, rows.2]
+    refine ⟨exactValue, ?_⟩
+    rw [exactValue] at pinned
+    cases fixed : system.fixedLeft with
+    | none => simp only [StaticSystem.Compatible, fixed]
+    | some left =>
+      simp only [fixed, StaticSystem.realCandidate] at pinned
+      simp only [StaticSystem.Compatible, fixed]
+      exact_mod_cast pinned
+  · rintro ⟨rfl, compatible⟩
+    refine ⟨rows.1, rows.2, ?_⟩
+    cases fixed : system.fixedLeft with
+    | none => exact True.intro
+    | some left =>
+      change (system.candidate.1 : ℝ) = (left : ℝ)
+      simp only [StaticSystem.Compatible, fixed] at compatible
+      exact_mod_cast compatible
+
+inductive StaticAnswer where
+  | solution (left right : ℚ)
+  | infeasible
+  deriving DecidableEq
+
+def StaticSystem.answer (system : StaticSystem) : StaticAnswer :=
+  if system.Compatible then .solution system.candidate.1 system.candidate.2 else .infeasible
+
+def StaticAnswer.Sound (answer : StaticAnswer) (system : StaticSystem) : Prop :=
+  match answer with
+  | .solution left right =>
+    system.Holds ((left : ℝ), (right : ℝ)) ∧
+      ∀ value, system.Holds value → value = ((left : ℝ), (right : ℝ))
+  | .infeasible => ¬ ∃ value, system.Holds value
+
+theorem StaticSystem.answer_sound (system : StaticSystem) : system.answer.Sound system := by
+  by_cases compatible : system.Compatible
+  · simp only [StaticSystem.answer, if_pos compatible, StaticAnswer.Sound]
+    exact ⟨StaticSystem.exact.mpr ⟨rfl, compatible⟩, fun _ holds => (StaticSystem.exact.mp holds).1⟩
+  · simp only [StaticSystem.answer, if_neg compatible, StaticAnswer.Sound]
+    exact fun ⟨_, holds⟩ => compatible (StaticSystem.exact.mp holds).2
+
 #print axioms regulated_cast
 #print axioms remove_regulator_at_fixed_cutoff
 #print axioms raise_cutoff_at_fixed_regulator
 #print axioms LimitOrder.exact
 #print axioms iterated_limits_do_not_commute
+#print axioms StaticSystem.exact
+#print axioms StaticSystem.answer_sound
 
 end GeoLean.Dynamics.ModelRelationLimits

@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-LIMITS-CHANGE-02"
+      "GL-W43-LANG01-LIMITS-CHANGE-03"
     ],
-    "exit_evidence": "Exact nontemporal static solver and a proof-bearing unique-witness or valid infeasible verdict.",
-    "procedure": "Provide a separately named static coupled sum-and-difference equation with optional exact pinned component. Compute the unique real solution or prove typed infeasibility without inventing a clock.",
+    "exit_evidence": "Proof-bearing typed verifier rejecting mismatched relations, unsuitable authority and unknown remainder.",
+    "procedure": "Bind independently selected source, target, observable, regime, assumptions and exact authority to three disjoint relation modes. Require explicit truncation and correlated-remainder scope. Check the reported finite, ordered-limit or static conclusion.",
     "source": "lean/GeoLean/Dynamics/ModelRelationLimits.lean",
-    "task": "GL-W43-LANG01-LIMITS-CHANGE-03"
+    "task": "GL-W43-LANG01-LIMITS-CHANGE-04"
   },
   "format": "geolean-local-model-relation-limits/1",
   "inner_limits_of_actual_normalized_response": {
@@ -63,6 +63,38 @@
     "source": "lean/GeoLean/Dynamics/ModelRelationLimits.lean",
     "statement": "Implement the SCL-116 exact bounded normalized regulator/cutoff relation epsilon*N/(1+epsilon*N), with finite evaluation distinct from the two independently ordered iterated limits. Bind source and target, observable, selected regulator, cutoff, regime and original mathematical authority. Also support a separately declared static coupled algebraic equality without a time coordinate.",
     "task": "GL-W43-LANG01-LIMITS-SCOPE"
+  },
+  "static_coupled_equation_exact_verdict": {
+    "audit": {
+      "GeoLean.Dynamics.ModelRelationLimits.StaticSystem.answer_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ModelRelationLimits.StaticSystem.exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e9a3a61a0c31a486150fbddc848674fb666d3eb1",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43StaticCoupling.olean PROJECT/lean/GeoLean/Dynamics/ModelRelationLimits.lean",
+    "compiled_object_sha256": "sha256:a3786d566648f670873ddc8da8218cc585a7e0908ba11c2d145cb66bf23efad1",
+    "depends_on": [
+      "GL-W43-LANG01-LIMITS-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Dynamics/ModelRelationLimits.lean",
+    "source_sha256": "sha256:e17d36a9ed4d8de7e17e6cc787ae15b1a095d77c7197b1236f6ac316a21a7e98",
+    "statement": "Exact sum-and-difference equations admit a uniquely identified real pair if the optional independent first-component pin is compatible. Otherwise the solver proves infeasibility. The static type has no time coordinate.",
+    "task": "GL-W43-LANG01-LIMITS-CHANGE-03"
   },
   "unique_noncommuting_real_iterated_limits": {
     "audit": {
