@@ -1249,8 +1249,13 @@ formal consumers and preserve original theorem statements and provenance.
   ordered closure and assumption rosters, and separate current authority.
   [Pilot method scope](../release/formal-handoffs/GL-W40-PIL01/local-pilot-method-admission.json)
 - `GL-W40-PIL01-CHANGE-01` uses SCOPE and
-  `GL-W40-LANG01-CHANGE-01`. Define and check the typed method target,
-  applicability and exact obligation under current host authority.
+  `GL-W40-LANG01-CHANGE-01`. The admission interface requires a proof of
+  applicability and the method obligation under the exact regime, domain,
+  closure and assumption binding and current host authorization.
+- `GL-W40-PIL01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-01.
+  Prove conservation and nonnegative masses for one exact two-cell
+  transfer under its stated flux cap, then check the ordinary admission.
+
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
