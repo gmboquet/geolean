@@ -1686,6 +1686,15 @@ formal consumers and preserve original theorem statements and provenance.
   mass and ten controls. Scientific original inputs, continuum and
   splitting error, and W41-A01 and W42-A03 handoffs remain open.
 
+- `GL-W43-SCI02-SCOPE` selects two-cell coarse graining for the
+  same implicit quadratic reaction and common positive volume. Carry
+  prior unresolved variation into a uniform closure interval and
+  certify the average concentration and conserved product.
+  [Quadratic closure scope](../release/formal-handoffs/GL-W43-SCI02/local-quadratic-reaction-coarse-graining.json)
+- `GL-W43-SCI02-CHANGE-01` uses SCOPE and W43-SCI01-CHANGE-02.
+  Derive the actual total resolved balance, unresolved squared
+  term and first-step difference contraction.
+
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

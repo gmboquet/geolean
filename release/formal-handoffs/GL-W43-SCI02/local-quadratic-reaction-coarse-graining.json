@@ -1,0 +1,25 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W43-SCI02-SCOPE",
+      "GL-W43-SCI01-CHANGE-02"
+    ],
+    "exit_evidence": "Exact resolved balance, conservation and non-growing difference for each compatible pair under the selected model.",
+    "procedure": "Derive the exact aggregate squared unresolved term from both real nonlinear balances and prove the exact shrinkage formula for the unresolved difference. Use the existing nonnegative cell reaction theorem.",
+    "source": "lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
+    "task": "GL-W43-SCI02-CHANGE-01"
+  },
+  "format": "geolean-local-quadratic-reaction-coarse-graining/1",
+  "scope": {
+    "depends_on": [],
+    "input_contract": "geolean-quadratic-reaction-coarse-graining/1",
+    "remaining": [
+      "Independently selected scientific model, original state and memory observation, normalization and capacity for an actual case.",
+      "Unequal-volume, heterogeneous-rate and multistep closure, actual interstage memory, continuum dynamics and model and scale-separation premises.",
+      "Candidate-specific installed proof and GL-W41-A01 and GL-W42-A03 handoffs."
+    ],
+    "source": "lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
+    "statement": "Average two nonnegative reaction cells with the same declared volume, duration and quadratic rate. The resolved sum retains an exact unresolved squared difference. Carry an independent bound on the original prior difference into a uniform closure interval; select its midpoint and propagate the candidate residual and closure uncertainty into average concentration and conserved product. The theorem covers every compatible resolved substep.",
+    "task": "GL-W43-SCI02-SCOPE"
+  }
+}
