@@ -2173,9 +2173,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-RSI01-CHANGE-03-HISTORY` uses RSI01-CHANGE-02. Integrating
   the exact prior-history conditional false-promotion bound gives the
   marginal bound on the same law.
-- `GL-W44-RSI01-CHANGE-03` uses RSI01-CHANGE-03-HISTORY. Bind every
-  recorded ordinal to the shared filtration and compose its summable
-  campaign charge and family weights under optional selection.
+- `GL-W44-RSI01-CHANGE-03` uses RSI01-CHANGE-03-HISTORY. Exact original
+  history witnesses justify the summable ordinal and weighted family
+  bound for all recorded opportunities and any selected comparison.
+- `GL-W44-RSI01-CHANGE-04` uses RSI01-CHANGE-03. Replay the selected
+  original journal and ordered receipts, with exact risk arithmetic and
+  issuance through a completed original slot.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

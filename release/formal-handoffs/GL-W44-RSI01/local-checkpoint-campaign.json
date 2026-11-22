@@ -1,12 +1,71 @@
 {
-  "continuation": {
+  "conditional_between_checkpoint_family_risk": {
+    "audit": {
+      "GeoLean.Statistics.CheckpointCampaign.Campaign.ordinal_at": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CheckpointCampaign.Interpretation.campaign_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CheckpointCampaign.Interpretation.family_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CheckpointCampaign.Interpretation.issued_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CheckpointCampaign.allocation_cast": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "dce1959215701820a5a8164703ee3bbb5fd433e4",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44CheckpointFamilyRisk.olean PROJECT/lean/GeoLean/Statistics/CheckpointCampaignRisk.lean",
+    "compiled_object_sha256": "sha256:621cfc2fd04d49cf8305e377f4188b0b4e942c48b7adf9141dbcc713fc028d01",
     "depends_on": [
       "GL-W44-RSI01-CHANGE-03-HISTORY"
     ],
-    "exit_evidence": "The familywise false-promotion theorem consumes the exact original roster and shared-history marginal witnesses, and permits arbitrary dependence.",
-    "procedure": "Bind each historical conditional event to its exact recorded ordinal, original warrant and global shared prior filtration. Sum the countably summable spending schedule within each campaign and compose campaign weights. Bound any optional selected original through the same joint event.",
     "source": "lean/GeoLean/Statistics/CheckpointCampaignRisk.lean",
+    "source_sha256": "sha256:d808d319919bee94169be681a8b6d36375cefd92948f4fc359301e977988f974",
+    "statement": "The exact recorded ordinal and original conditional false-promotion witness use one shared prior filtration at reservation. The summable reciprocal charge family bounds every recorded campaign and its weighted union on the declared measure. Any data-dependent issued checkpoint choice inherits that same bound.",
     "task": "GL-W44-RSI01-CHANGE-03"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W44-RSI01-CHANGE-03"
+    ],
+    "exit_evidence": "Public replay retains exact original bytes and yields typed scope, chronology, risk and issuance decisions. The familywise theorem remains conditional.",
+    "procedure": "Decode the verifier-selected original journal snapshot and separate report. Require every ordered reservation disposition, original receipt and bound, and exact charged prefix amount. Allow issued decisions only for a matching completed slot.",
+    "source": "lean/GeoLean/Statistics/CheckpointCampaignSource.lean",
+    "task": "GL-W44-RSI01-CHANGE-04"
   },
   "format": "geolean-local-checkpoint-campaign-work/1",
   "immutable_checkpoint_reservations": {
