@@ -1674,8 +1674,12 @@ formal consumers and preserve original theorem statements and provenance.
   mass, and each actual output has a real reference enclosure for the
   stated split-discretization scope.
 - `GL-W43-SCI01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-08. Replay
-  two periodic cells, one originally dry, with two stiff substeps
-  and one volume reset. Check total mass and exact real concentrations.
+  both exact transported cells and the checked implicit subcycles.
+  Total mass remains 22. The actual first-cell concentration error
+  of 1/32 is within its independently derived bound 25/256.
+- `GL-W43-SCI01-FIXTURE-NEGATIVE` uses the positive fixture. Refuse
+  changed spatial field, ratio, volume event, stale concentration,
+  incomplete closure, insufficient residual cap and foreign terminal.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

@@ -147,13 +147,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-SCI01-SCOPE",
-      "GL-W43-SCI01-CHANGE-08"
+      "GL-W43-SCI01-FIXTURE-POSITIVE"
     ],
-    "exit_evidence": "Executable full original typed split replay with declared spatial flux, changed volume, closed mass and finite real concentration error.",
-    "procedure": "Prepare two original periodic cells with a dry initial cell, transported mass 10 in both cells, exact two-stage stiff chemistry and one volume reset. Compare to the real reference and check a bounded nonzero residual and complete global mass.",
+    "exit_evidence": "Executable controls with exact failures distinguishing identity, spatial proof, chronology, nonlinear solve, budget and terminal report.",
+    "procedure": "Preserve actual observations while changing one spatial field, declared ratio, boundary event, stale prepared concentration, substep closure, and terminal output or tolerance. Check typed failures and cell attribution.",
     "source": "tests/lean/accept/QuadraticReactiveTransport.lean",
-    "task": "GL-W43-SCI01-FIXTURE-POSITIVE"
+    "task": "GL-W43-SCI01-FIXTURE-NEGATIVE"
   },
   "exact_boundary_reset_projection": {
     "audit": {
@@ -221,6 +220,58 @@
     "task": "GL-W43-SCI01-CHANGE-07"
   },
   "format": "geolean-local-quadratic-reactive-transport/1",
+  "positive_stiff_reactive_transport_grid": {
+    "audit": {
+      "GeoLean.QuadraticReactiveTransportFixture.actual_wet_substep_keeps_its_stiff_residual": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactiveTransportFixture.independently_solved_wet_real_reference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactiveTransportFixture.rational_bounds_cover_nonzero_wet_concentration_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.QuadraticReactiveTransportFixture.reported_grid_mass_is_twenty_two": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "8f44a8fa799e4dd573e394a0059c3ce4464033bf",
+    "command": "lake env lean -j 1 --tstack=65536 --root=EVIDENCE -o W43ReactivePositive.olean EVIDENCE/tests/lean/accept/QuadraticReactiveTransport.lean",
+    "depends_on": [
+      "GL-W43-SCI01-SCOPE",
+      "GL-W43-SCI01-CHANGE-08"
+    ],
+    "diagnostic_sha256": "sha256:c145260b90ce4b247d50173c454930ac43f578c92a0b51489e2f822d23dcf5f6",
+    "object_sha256": "sha256:df96281409e8fb73c5eda50a5e78488aa2b1e5b00a199c9ab62cba3c6ba0534a",
+    "scope": "The originally dry second cell is supplied by the exact periodic transport. Both cell masses are 10 at reaction start. The first cell uses implicit stiffness coefficient nine, then an exact volume reset from one to two at the half-time boundary. Global mass remains 22. The true first-cell concentration 1/4 and admitted 9/32 differ by 1/32, inside the computed radius 25/256.",
+    "source": "tests/lean/accept/QuadraticReactiveTransport.lean",
+    "source_sha256": "sha256:bf8ce8a9af805399ad22273befa248a42790eb480c4b4f10d99a1c55c52688a7",
+    "task": "GL-W43-SCI01-FIXTURE-POSITIVE"
+  },
   "scope": {
     "depends_on": [],
     "input_contract": "geolean-quadratic-reactive-transport/1",
