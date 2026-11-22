@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-LIMITS-CHANGE-07"
+      "GL-W43-LANG01-LIMITS-AUDIT"
     ],
-    "exit_evidence": "A local audit with exact original manifests and compiled evidence plus the next independent language scope.",
-    "procedure": "Verify original context references by exact content and retain the fixture and implementation identities, the positive and adverse scope, and open installed or correlated-model claims.",
-    "source": "tests/lean/accept/ModelRelationLimits.lean",
-    "task": "GL-W43-LANG01-LIMITS-AUDIT"
+    "exit_evidence": "An explicit new scope with dependencies, reference outcomes and separate local and formal handoff conditions.",
+    "procedure": "Define exact same-initial, invariant-law and finite nonstationary history or transition targets for the SCL-117 normalized doubling map. State the observable, scope and target-specific authority separately.",
+    "source": "lean/GeoLean/Dynamics/DoublingHorizon.lean",
+    "task": "GL-W43-LANG01-HORIZON-SCOPE"
   },
   "five_separate_original_reference_pairs": {
     "audit": {
@@ -91,6 +91,217 @@
     "source_sha256": "sha256:bab499add3eee20c218cba08352217f3728289d506154ef71d431b11cbf25087",
     "statement": "The same exact scalar model yields the computable rational finite response. Removing the positive regulator at fixed finite cutoff gives zero; increasing cutoff at fixed positive regulator gives one. The respective limit filters are part of the proof.",
     "task": "GL-W43-LANG01-LIMITS-CHANGE-01"
+  },
+  "local_model_relation_audit": {
+    "candidate_revision": "5cedcff1baa15bc83604b41b8439842f0419ace7",
+    "checked_scope": "Original declaration/report grammar and exact normalized finite, iterated filter and real static algebra semantics. Caller-selected source references identify the scope. Fixture context hashes were checked independently against original bytes.",
+    "context_inventory": [
+      {
+        "bytes": 72,
+        "path": "tests/fixtures/model_relation_limits/cutoff-first-target.txt",
+        "sha256": "sha256:00a96b9ed98ad6591049a9750fd24ee719be86027638c96db01513f8f7694840"
+      },
+      {
+        "bytes": 57,
+        "path": "tests/fixtures/model_relation_limits/finite-target.txt",
+        "sha256": "sha256:a200092b2a6720a089b6160fd80ac0bb7c612edacae07b00585f7dfe87bd49b7"
+      },
+      {
+        "bytes": 70,
+        "path": "tests/fixtures/model_relation_limits/regulated-assumptions.txt",
+        "sha256": "sha256:7ffb52883676e7e3fe27429be16c1e82c2169352e5b8647b8a2efc94c3b58278"
+      },
+      {
+        "bytes": 47,
+        "path": "tests/fixtures/model_relation_limits/regulated-observable.txt",
+        "sha256": "sha256:1cfea4661170840cd6caac3e7947d1a2e223eb3a1559849b0cf52fbf14167e38"
+      },
+      {
+        "bytes": 115,
+        "path": "tests/fixtures/model_relation_limits/regulated-regime.txt",
+        "sha256": "sha256:f3f84f3a5c0a12f678180e7cb99eee008b9ef3296e9457183913a8f43d70c363"
+      },
+      {
+        "bytes": 65,
+        "path": "tests/fixtures/model_relation_limits/regulated-source.txt",
+        "sha256": "sha256:5ab911208398415877fa48628cfbc91062d9790618788e2bf24862063919e69d"
+      },
+      {
+        "bytes": 72,
+        "path": "tests/fixtures/model_relation_limits/regulator-first-target.txt",
+        "sha256": "sha256:b6e9ace6504aef4695191f5912a8b64658f9cfdeeb42857502fbd41cf6c5b4ca"
+      },
+      {
+        "bytes": 67,
+        "path": "tests/fixtures/model_relation_limits/static-assumptions.txt",
+        "sha256": "sha256:971252fc1b9d6d73d4acf8e1fe8783139d11cf3ceb6fcc83bcf7c75cce6ad7e7"
+      },
+      {
+        "bytes": 58,
+        "path": "tests/fixtures/model_relation_limits/static-feasible-target.txt",
+        "sha256": "sha256:7046b361f51200f5a3392778c9ecbb161e330343d34b8476006e2f36480eed72"
+      },
+      {
+        "bytes": 70,
+        "path": "tests/fixtures/model_relation_limits/static-infeasible-target.txt",
+        "sha256": "sha256:da7139dbb8c6fc1aaa3143eb2f35bf816ff0be3798fe7331e0d2ab30e0566cd1"
+      },
+      {
+        "bytes": 66,
+        "path": "tests/fixtures/model_relation_limits/static-observable.txt",
+        "sha256": "sha256:ee5bf76010db2e093eeb6de383236b0588054cf6d14725087038937ddcffbd53"
+      },
+      {
+        "bytes": 54,
+        "path": "tests/fixtures/model_relation_limits/static-regime.txt",
+        "sha256": "sha256:07d8293cc25acfdc4db4e891d8f8c250ad6f309620c9cf41fd83a641151e22c7"
+      },
+      {
+        "bytes": 102,
+        "path": "tests/fixtures/model_relation_limits/static-source.txt",
+        "sha256": "sha256:04eddf209359a1cece7570c29a28ad491eb4e86f5cc7c5e88498732bec5e20be"
+      }
+    ],
+    "depends_on": [
+      "GL-W43-LANG01-LIMITS-CHANGE-07"
+    ],
+    "executable_adverse_count": 15,
+    "executable_positive_count": 5,
+    "fixture": {
+      "bytes": 6306,
+      "path": "tests/lean/accept/ModelRelationLimits.lean",
+      "sha256": "sha256:4a4d6c24649ec6542d41f609f41788743ac5af18459bad2d57cd83ba4686f3f1"
+    },
+    "fixture_diagnostic_sha256": "sha256:8543a19dee4ceed40a84f539e3b56135daf5ea6564816e46c924c2615f8a2ea9",
+    "fixture_object_sha256": "sha256:aa60953b692f683fa5f2307e4169241c88e639ad1cc9630c78aef1b5b8237513",
+    "original_cases": [
+      {
+        "contexts": {
+          "assumptions": "tests/fixtures/model_relation_limits/regulated-assumptions.txt",
+          "observable_map": "tests/fixtures/model_relation_limits/regulated-observable.txt",
+          "regime": "tests/fixtures/model_relation_limits/regulated-regime.txt",
+          "source_model": "tests/fixtures/model_relation_limits/regulated-source.txt",
+          "target_model": "tests/fixtures/model_relation_limits/cutoff-first-target.txt"
+        },
+        "expected": {
+          "kind": "iterated_limit",
+          "value": "1/1"
+        },
+        "report": {
+          "bytes": 829,
+          "path": "tests/fixtures/model_relation_limits/cutoff-first-packet.json",
+          "sha256": "sha256:536355f13d78e14ffa64105856814fbe2228262783ef87f0e3d67b56ab8af828"
+        },
+        "request": {
+          "bytes": 781,
+          "path": "tests/fixtures/model_relation_limits/cutoff-first-request.json",
+          "sha256": "sha256:edd00463df795c9c4287d194e529f937a3934e8851e4f680fcb4f3ecb1d6ede3"
+        }
+      },
+      {
+        "contexts": {
+          "assumptions": "tests/fixtures/model_relation_limits/regulated-assumptions.txt",
+          "observable_map": "tests/fixtures/model_relation_limits/regulated-observable.txt",
+          "regime": "tests/fixtures/model_relation_limits/regulated-regime.txt",
+          "source_model": "tests/fixtures/model_relation_limits/regulated-source.txt",
+          "target_model": "tests/fixtures/model_relation_limits/finite-target.txt"
+        },
+        "expected": {
+          "kind": "finite",
+          "value": "1/2"
+        },
+        "report": {
+          "bytes": 820,
+          "path": "tests/fixtures/model_relation_limits/finite-packet.json",
+          "sha256": "sha256:6f3930fec425fb2ff71c1bd2b064a3b3546611281f1b14025752eab581fea3ae"
+        },
+        "request": {
+          "bytes": 780,
+          "path": "tests/fixtures/model_relation_limits/finite-request.json",
+          "sha256": "sha256:880e74c08a00f8a8f17839c40c7ac719bbdf89b2bee3f0cca2641e5d1d0bfe5f"
+        }
+      },
+      {
+        "contexts": {
+          "assumptions": "tests/fixtures/model_relation_limits/regulated-assumptions.txt",
+          "observable_map": "tests/fixtures/model_relation_limits/regulated-observable.txt",
+          "regime": "tests/fixtures/model_relation_limits/regulated-regime.txt",
+          "source_model": "tests/fixtures/model_relation_limits/regulated-source.txt",
+          "target_model": "tests/fixtures/model_relation_limits/regulator-first-target.txt"
+        },
+        "expected": {
+          "kind": "iterated_limit",
+          "value": "0/1"
+        },
+        "report": {
+          "bytes": 829,
+          "path": "tests/fixtures/model_relation_limits/regulator-first-packet.json",
+          "sha256": "sha256:b21239a6fc8af63c67605adf4ad004d4e07b292e9531ba488978f1a51660957d"
+        },
+        "request": {
+          "bytes": 781,
+          "path": "tests/fixtures/model_relation_limits/regulator-first-request.json",
+          "sha256": "sha256:a64f1f31ce70355fcef4fcc102cd1231134b7f7767f04fd55cb2f0c69961201b"
+        }
+      },
+      {
+        "contexts": {
+          "assumptions": "tests/fixtures/model_relation_limits/static-assumptions.txt",
+          "observable_map": "tests/fixtures/model_relation_limits/static-observable.txt",
+          "regime": "tests/fixtures/model_relation_limits/static-regime.txt",
+          "source_model": "tests/fixtures/model_relation_limits/static-source.txt",
+          "target_model": "tests/fixtures/model_relation_limits/static-feasible-target.txt"
+        },
+        "expected": {
+          "kind": "static_solution",
+          "left": "1/2",
+          "right": "1/2"
+        },
+        "report": {
+          "bytes": 865,
+          "path": "tests/fixtures/model_relation_limits/static-feasible-packet.json",
+          "sha256": "sha256:0e349cbbcc54bdb9ad7d7ed55626ac74118a579d938fa8b3d659d4d86733d427"
+        },
+        "request": {
+          "bytes": 803,
+          "path": "tests/fixtures/model_relation_limits/static-feasible-request.json",
+          "sha256": "sha256:3ead3cc16f38dd0c7648442804178297fdb0dade40c0584e85ac1a98770071ae"
+        }
+      },
+      {
+        "contexts": {
+          "assumptions": "tests/fixtures/model_relation_limits/static-assumptions.txt",
+          "observable_map": "tests/fixtures/model_relation_limits/static-observable.txt",
+          "regime": "tests/fixtures/model_relation_limits/static-regime.txt",
+          "source_model": "tests/fixtures/model_relation_limits/static-source.txt",
+          "target_model": "tests/fixtures/model_relation_limits/static-infeasible-target.txt"
+        },
+        "expected": {
+          "kind": "static_infeasible"
+        },
+        "report": {
+          "bytes": 841,
+          "path": "tests/fixtures/model_relation_limits/static-infeasible-packet.json",
+          "sha256": "sha256:7568cd128e98593c3bbaf8fa4afd588d7e49a1e9ba5bbe788206be7e0c9fd8a1"
+        },
+        "request": {
+          "bytes": 804,
+          "path": "tests/fixtures/model_relation_limits/static-infeasible-request.json",
+          "sha256": "sha256:a30f1a839200c899abda8943fbcdf6e43f86ec12dfe9c12afc361bd13241b2e6"
+        }
+      }
+    ],
+    "remaining": [
+      "Independent accepted original physical model and observable authority and installed end-to-end language acceptance.",
+      "Genuine correlated remainder, truncation and gauge models outside the scoped exact normalized profile.",
+      "Separate SCL-117 and DF04 profiles, original-use controls and formal W41-A01 and W42-A03 handoffs."
+    ],
+    "source": {
+      "bytes": 19380,
+      "path": "lean/GeoLean/Dynamics/ModelRelationLimits.lean",
+      "sha256": "sha256:e568f1b956479e0969d7245515b30fc077c944806de4d7ae17c266ff7d0749a2"
+    },
+    "task": "GL-W43-LANG01-LIMITS-AUDIT"
   },
   "original_declaration_and_report_decoder": {
     "audit": {
