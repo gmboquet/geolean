@@ -45,6 +45,48 @@ theorem empirical_cut_cannot_create_mathematical_authority
     transport.destinationAuthority ≠ .mathematical :=
   conservative.no_promotion empirical
 
+inductive ProfileOrigin where
+  | builtIn | independent
+  deriving DecidableEq
+
+/-- Exact identities submitted for a versioned profile's review. -/
+structure ProfileContract where
+  name : String
+  version : String
+  source : SourceIndex
+  build : SourceIndex
+  semantics : SourceIndex
+  evidenceRules : SourceIndex
+  claimScope : SourceIndex
+  positiveTests : SourceIndex
+  negativeTests : SourceIndex
+  resourceLimits : SourceIndex
+  deriving DecidableEq
+
+structure ProfileApplication where
+  origin : ProfileOrigin
+  producer : SourceIndex
+  contract : ProfileContract
+
+structure ProfileApproval where
+  record : SourceIndex
+  reviewer : SourceIndex
+  verifier : SourceIndex
+  contract : ProfileContract
+
+/-- The host supplies the current authentication predicate for the exact independent approval. -/
+def ProfileAdmissionRequirements (authenticated : ProfileApproval → Prop) (verifier : SourceIndex)
+    (application : ProfileApplication) (approval : ProfileApproval) : Prop :=
+  approval.contract = application.contract ∧ approval.verifier = verifier ∧
+    approval.reviewer ≠ application.producer ∧ authenticated approval
+
+theorem profileOrigin_preserves_admission (authenticated : ProfileApproval → Prop)
+    (verifier : SourceIndex) (application : ProfileApplication) (approval : ProfileApproval)
+    (origin : ProfileOrigin) :
+    ProfileAdmissionRequirements authenticated verifier application approval ↔
+      ProfileAdmissionRequirements authenticated verifier {application with origin := origin} approval :=
+  Iff.rfl
+
 inductive MilestoneRole where
   | forecastIssue | inputAvailability | targetAvailability | ignition | assayAvailability
   deriving DecidableEq
@@ -178,6 +220,7 @@ theorem causal_point_is_identified {Value : Type*} (causal : ObservationalCausal
   causal.point
 
 #print axioms empirical_cut_cannot_create_mathematical_authority
+#print axioms profileOrigin_preserves_admission
 #print axioms causal_point_is_identified
 #print axioms ForecastChronology.check_accepts
 #print axioms ForecastChronology.check_source

@@ -986,8 +986,8 @@
     "lean/GeoLean/General/AuthorityEffects.lean": {
       "source": "scicert/proofs/SciCert/General/AuthorityEffects.lean",
       "upstream_sha256": "cbf987c6cd545f4a816f411f10934adc5bbb94411e87a797fdbf1ef262fbe0cc",
-      "standalone_sha256": "03312a77e2531570edefe1eb7ccf2c868c9fcec2ffa6669081d12d52721410a1",
-      "adaptation": "Check exact pilot forecast availability roles, common original clock, and chronological order. Retain all original pilot forecast chronology fields and derive exact input-before-target order. Retains the original ordered forecast roster and proves every original input was available before the target."
+      "standalone_sha256": "d6764925c3ba43951ba4024179f8a68d73c52a3e89665e3830bf6de81fe5d1e6",
+      "adaptation": "Check exact pilot forecast availability roles, common original clock, and chronological order. Retain all original pilot forecast chronology fields and derive exact input-before-target order. Retains the original ordered forecast roster and proves every original input was available before the target. Models one exact origin-independent profile review under a fixed verifier and independent host approval."
     },
     "lean/GeoLean/General/E2EDiffusionMean.lean": {
       "source": "scicert/proofs/SciCert/General/E2EDiffusionMean.lean",
