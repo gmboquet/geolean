@@ -1,12 +1,62 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W43-SCI02-CHANGE-01"
+    ],
+    "exit_evidence": "Conditional uniform closure uncertainty and an exact coarse-to-average concentration formula on the admitted two-cell domain.",
+    "procedure": "Enclose the unresolved squared difference uniformly from the independently admitted original prior spread bound and the common reaction coefficient. Verify exact reconstruction of mean concentration from coarse mass and common volume.",
+    "source": "lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
+    "task": "GL-W43-SCI02-CHANGE-02"
+  },
+  "exact_resolved_sum_and_retained_memory": {
+    "audit": {
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair.Equations.mass_conserved": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair.Equations.mobile_balance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair.Equations.spread_contracts": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.Pair.Equations.spread_memory": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "3afdc74496de4a919eeeb8a33a0651faed3b62d5",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43CoarseBalance.olean PROJECT/lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
+    "compiled_object_sha256": "sha256:cc0a32502d04ae604f3f70dd37bc92b279c2e37822879777c2f63b5b62ff2b22",
+    "depends_on": [
       "GL-W43-SCI02-SCOPE",
       "GL-W43-SCI01-CHANGE-02"
     ],
-    "exit_evidence": "Exact resolved balance, conservation and non-growing difference for each compatible pair under the selected model.",
-    "procedure": "Derive the exact aggregate squared unresolved term from both real nonlinear balances and prove the exact shrinkage formula for the unresolved difference. Use the existing nonnegative cell reaction theorem.",
     "source": "lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
+    "source_sha256": "sha256:6a0fa17cc59d8177586ce3bfc962dae7587baefc7e589046af0525f221752a97",
+    "statement": "The two independent actual implicit equations retain an exact squared difference in their common coarse balance and conserve global mobile plus product mass. The unresolved spread has an exact recurrence and cannot grow under the common nonnegative quadratic reaction.",
     "task": "GL-W43-SCI02-CHANGE-01"
   },
   "format": "geolean-local-quadratic-reaction-coarse-graining/1",
