@@ -65,13 +65,18 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-A01-FIXTURE-POSITIVE",
-      "GL-W43-A01-FIXTURE-NEGATIVE"
+      "GL-W43-A01-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W42-A03-HANDOFF"
     ],
-    "exit_evidence": "Commit-pinned original replay evidence and named installed and upstream requirements.",
-    "procedure": "Audit exact implementation and fixture commits and the retained original byte hashes. Record checked axioms, compiled sources, exact conditional solution premise and the distinct candidate handoff dependencies.",
-    "source": "lean/GeoLean/Dynamics/VectorQuadraticTrajectory.lean",
-    "task": "GL-W43-A01-AUDIT"
+    "missing": [
+      "Independently selected scientific model, clock, initial data and original archived solver bytes for an operational candidate.",
+      "Existence and box invariance for the approved solution, or separately retained premises justifying that solution and its physical domain.",
+      "Installed GeoLean proof inputs plus the candidate-bound GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+    ],
+    "procedure": "Publish the exact installed original-byte proof and results for approved eligible model and solver inputs, with the candidate-specific assumptions and resource evidence.",
+    "status": "open",
+    "task": "GL-W43-A01-HANDOFF"
   },
   "continuous_half_stage": {
     "audit": {
@@ -178,6 +183,63 @@
     "source_sha256": "sha256:dcb37db5a4974c4c7c8b814bfda6a378eafe82c5eeb45acd12d4e45bece8fb7e",
     "statement": "The separate exact request and original solver bytes are admitted through owned JSON decoding. The request selects the actual complete model, interval and demand. Accepted packets have correct midpoint formulas and stage provenance and give a proof over the exact requested final field and maximum error, conditional on the true solution premises.",
     "task": "GL-W43-A01-CHANGE-05"
+  },
+  "local_audit": {
+    "checked": {
+      "GL-W43-A01-CHANGE-01": {
+        "diagnostic_sha256": "sha256:377bd3164d09ee8cc9ac0feccd93d0a14115d6ea0e28f73cde63da8464b551d3",
+        "named_declarations_passed": 4,
+        "source_revision": "a9a5b89b40f711b5e427dc203d471715b43973bd"
+      },
+      "GL-W43-A01-CHANGE-02": {
+        "diagnostic_sha256": "sha256:f44d85f8812b29e436e1aab679ecdb17aa766357594671863f8e568f94f3b725",
+        "named_declarations_passed": 2,
+        "source_revision": "f250bc7ede65bc4c58ff1db2b7990e78cb87cbb4"
+      },
+      "GL-W43-A01-CHANGE-03": {
+        "diagnostic_sha256": "sha256:c66ae24bf860bc31f9881825c9fc0bde3386fc3cbf2a882c9621f9167915f18c",
+        "named_declarations_passed": 1,
+        "source_revision": "c14ec543b4eb549bb44fea701f80dc7c2e3d2580"
+      },
+      "GL-W43-A01-CHANGE-04": {
+        "diagnostic_sha256": "sha256:4e03e73463a2479858e9080074c9197edee3f41d18f343befd97ca7929330243",
+        "named_declarations_passed": 2,
+        "source_revision": "e6590ee59afd27f7b7b4edd3d7283fb4f9a53265"
+      },
+      "GL-W43-A01-CHANGE-05": {
+        "diagnostic_sha256": "sha256:98d0541010b0399ac00f619dcbf05427a26d5be3d87cba6a9fa6a6b03aa60ee5",
+        "named_declarations_passed": 2,
+        "source_revision": "3c6f11434d692f7bb5b9dd5ffba7576f7aaaf03e"
+      },
+      "GL-W43-A01-FIXTURE-NEGATIVE": {
+        "diagnostic_sha256": "sha256:d8de2bb7ff5ae791fa4a153e350cf4eed76f315276e9f9bf8b9356e30cc5cb9a",
+        "named_declarations_passed": 9,
+        "source_revision": "9134226a3a4d7dc582d141031136d40977545fe2"
+      },
+      "GL-W43-A01-FIXTURE-POSITIVE": {
+        "diagnostic_sha256": "sha256:d409662f4952aa476e2da01e220e3aa0350d3cda53d8f700eac3c4d9de3db1ef",
+        "named_declarations_passed": 3,
+        "source_revision": "833c2d32a0513a759138dd1f100aebbf9563e80f"
+      }
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "depends_on": [
+      "GL-W43-A01-FIXTURE-POSITIVE",
+      "GL-W43-A01-FIXTURE-NEGATIVE"
+    ],
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "original_sha256": {
+      "tests/fixtures/vector_quadratic_trajectory/request.json": "sha256:06ae8df1cddc64e7b9900770f80865a6c3fb7c7f6f437816861fffd340409b38",
+      "tests/fixtures/vector_quadratic_trajectory/solver.json": "sha256:9ce2daf76bf64f06ff5abc2388d59f061d17571f77a055cfc16094cd01f5400f"
+    },
+    "remaining": [
+      "Independently selected scientific model, clock, initial data and original archived solver bytes for an operational candidate.",
+      "Existence and box invariance for the approved solution, or separately retained premises justifying that solution and its physical domain.",
+      "Installed GeoLean proof inputs plus the candidate-bound GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+    ],
+    "scope": "Exact coupled two-step RK2 on the selected clock and model box. The original exact endpoint and all four affine half-stages are compared with an exact solution that satisfies right derivatives of the declared ODE, continuity, initial-state equality and whole-interval box membership.",
+    "status": "locally_replayed",
+    "task": "GL-W43-A01-AUDIT"
   },
   "negative_original_trajectory_controls": {
     "audit": {
