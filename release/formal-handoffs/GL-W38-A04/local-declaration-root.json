@@ -114,6 +114,29 @@
     "source_sha256": "sha256:8e8725e09db87ffcf273a0347278b294f98eef7f22f936af8159a56cee56be4f",
     "task": "GL-W38-A04-CHANGE-20"
   },
+  "actual_spatial_residual": {
+    "audit": {
+      "GeoLean.General.SteadyConservation.spatial_residual_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f925767eea5d4d5d2dbcc27290cbeef187c8db57",
+    "build_command": "lake build +GeoLean.General.SourceCorrespondence +GeoLean.General.TemporalTargetSource",
+    "compiled_object_sha256": "sha256:f6f2a345b0024242a6888da15409865a42844d07c62b357def0d2ae2d62051d5",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-23"
+    ],
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "source_sha256": "sha256:83abf2dc3c1185f2d74da24efba9a87113c9045d5756eb1ced3c2c81dd3b12cd",
+    "statement": "The difference of the actual L\u00b2 weak divergence and the original L\u00b2 source is an actual L\u00b2 signed residual on the selected region. It vanishes almost everywhere exactly when the original divergence and source agree there.",
+    "task": "GL-W38-A04-CHANGE-24"
+  },
   "affine_calculation_fixture": {
     "audit": {
       "GeoLean.AffineUnitSourceFixture.changed_calculation_origin_refused": {
@@ -293,12 +316,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-23"
+      "GL-W38-A04-CHANGE-23",
+      "GL-W38-A04-CHANGE-24"
     ],
-    "exit_evidence": "The audited theorem retains real H(div) and proves residual L\u00b2 and zero equivalence after subtracting the actual source.",
-    "procedure": "Construct the real scalar residual on the selected spatial domain from the actual divergence field and original source field. Derive its L\u00b2 property and exact zero-almost-everywhere criterion under explicit source admissibility.",
+    "exit_evidence": "The audited declaration gives actual H(div), original model/domain retention and exact almost-everywhere residual equivalence as one source-bound consumer.",
+    "procedure": "Compose the exact selected mesh and original model domain theorem with the real source residual theorem. Use the original model and exact matched region for both measures, and expose the remaining source integrability premise.",
     "source": "lean/GeoLean/General/SourceCorrespondence.lean",
-    "task": "GL-W38-A04-CHANGE-24"
+    "task": "GL-W38-A04-CHANGE-25"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",

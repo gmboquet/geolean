@@ -6,6 +6,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 /-! Exact source/request correspondence and authority-preserving migration. -/
 namespace GeoLean.General
 open scoped BigOperators
+open MeasureTheory
 
 structure Request (Claim : Type) where
   source : SourceIndex
@@ -121,6 +122,24 @@ theorem PhysicalModel.checked_mesh_hdiv {model domain process boundary physical}
   have actual := meshBoundary.hdiv smooth traces
   rw [domainExact] at actual
   exact ⟨exactDomain, by rw [exactProcess, process.flux_regular], actual⟩
+
+/-- Actual L² divergence determines the signed residual against the selected source. -/
+theorem SteadyConservation.spatial_residual_iff {dimension : Nat}
+    {region : Set (Fin dimension → ℝ)} {flux : (Fin dimension → ℝ) → Fin dimension → ℝ}
+    {divergence source : (Fin dimension → ℝ) → ℝ}
+    (actual : GeoLean.FEM.SimplexIntegration.InHdivOn region flux divergence)
+    (finiteSource : MemLp source 2 (volume.restrict region)) :
+    MemLp (fun point => divergence point - source point) 2 (volume.restrict region) ∧
+      ((fun point => divergence point - source point) =ᵐ[volume.restrict region] (fun _ => 0) ↔
+        divergence =ᵐ[volume.restrict region] source) := by
+  refine ⟨actual.2.1.sub finiteSource, ?_⟩
+  constructor
+  · intro zero
+    filter_upwards [zero] with point equal
+    exact sub_eq_zero.mp equal
+  · intro equal
+    filter_upwards [equal] with point same
+    exact sub_eq_zero.mpr same
 
 /-- The finite scientific space and its vector representation share the original indices. -/
 def ScientificSpace.vectorType (space : ScientificSpace) : VectorType where
@@ -293,6 +312,7 @@ theorem ingress_limits_exact (first second : IngressRoute)
 #print axioms SteadyConservation.residualValue_coordinate
 #print axioms SteadyConservation.checked_residual_values
 #print axioms PhysicalModel.checked_mesh_hdiv
+#print axioms SteadyConservation.spatial_residual_iff
 #print axioms ScientificSpace.checked_vector_type
 #print axioms FunctionNorm.checked_euclidean_squared
 #print axioms FunctionNorm.checked_weighted_euclidean_squared
