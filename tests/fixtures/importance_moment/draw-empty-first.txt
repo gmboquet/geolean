@@ -1,0 +1,1 @@
+Original draw at x=1/256 with exact selected event weight 3.

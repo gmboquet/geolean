@@ -1,0 +1,1 @@
+The exact reference uses the analytical event weight as both per-draw numerical endpoints.
