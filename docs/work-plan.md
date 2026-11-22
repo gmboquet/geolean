@@ -983,8 +983,11 @@ formal consumers and preserve original theorem statements and provenance.
   alignment reader uses an exact bounded rational model-clock field
   and rejects every nonpositive scale.
 - `GL-W38-E2E01-CHANGE-17` depends on CHANGE-15 and CHANGE-16.
-  Carry the admitted scale and original alignment field through to every
-  successfully selected registered group.
+  Every admitted product age axis has the exact positive scale from the
+  original alignment object. The existing header and source checks hold.
+- `GL-W38-E2E01-CHANGE-18` depends on CHANGE-15 and CHANGE-17.
+  Check the registered reading's original model/calendar round trip and
+  refuse a changed nonpositive alignment scale in the original fixture.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.

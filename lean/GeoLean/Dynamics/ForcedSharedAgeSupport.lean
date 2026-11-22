@@ -111,9 +111,7 @@ theorem alignmentClock_source {bits fields clock}
         exact ⟨raw, rfl, parsed.trans (congrArg (fun value => some value.val) checked)⟩
       · simp [alignmentClock?, field, parsed, positive] at accepted
 
-private def decodeGroupRows {α : Type} (finish : DateGroup → String → Group → List AffineReading → α)
-    (bits : Nat) (identities : OriginalIdentities) (dates : Roster)
-    (readouts : List AffineReading) (original : Value) : Option (List α) := do
+private def alignmentFields? (original : Value) : Option (List (String × Value)) :=
   let keys := ["format","sources","geological_age_unit","model_time_unit","model_time_per_bp_year",
     "absolute_error_by_channel","groups"]
   let candidateKeys := "candidate_forcing_law" :: keys
@@ -121,10 +119,17 @@ private def decodeGroupRows {α : Type} (finish : DateGroup → String → Group
   let witnessKeys := "fit_witness" :: continuumKeys
   let posteriorKeys := "posterior_model" :: witnessKeys
   let targetKeys := "target_projection" :: posteriorKeys
-  let fields ← (object? keys original).or ((object? candidateKeys original).or
-    ((object? continuumKeys original).or ((object? witnessKeys original).or
-      ((object? posteriorKeys original).or ((object? targetKeys original).or
-        (object? ("continuum_dyadic_depth" :: targetKeys) original))))))
+  [keys, candidateKeys, continuumKeys, witnessKeys, posteriorKeys, targetKeys,
+    "continuum_dyadic_depth" :: targetKeys].findSome? (fun keys => object? keys original)
+
+private theorem alignmentFields_source {original fields}
+    (accepted : alignmentFields? original = some fields) : original = .object fields := by
+  obtain ⟨keys, _, parsed⟩ := List.exists_of_findSome?_eq_some accepted
+  cases original <;> simp only [object?, reduceCtorEq] at parsed
+  split at parsed <;> simp_all
+
+private def checkAlignmentHeader (identities : OriginalIdentities) (fields : List (String × Value)) :
+    Option Unit := do
   if (field? fields "candidate_forcing_law").isSome then
     checkCandidateLaw fields
   else
@@ -137,23 +142,84 @@ private def decodeGroupRows {α : Type} (finish : DateGroup → String → Group
   literal? identities.chronology (← field? sources "chronology")
   literal? identities.readouts (← field? sources "affine_observations")
   literal? identities.forcing (← field? sources "forcing_registration")
-  let scale ← alignmentClock? bits fields
+
+private def checkedAlignmentFields? (identities : OriginalIdentities) (original : Value) :
+    Option (List (String × Value)) :=
+  (alignmentFields? original).filter (fun fields => (checkAlignmentHeader identities fields).isSome)
+
+private theorem checkedAlignmentFields_source {identities original fields}
+    (accepted : checkedAlignmentFields? identities original = some fields) : original = .object fields := by
+  exact alignmentFields_source (Option.filter_eq_some_iff.mp accepted).1
+
+private structure AlignmentRows where
+  firstError : ℚ
+  secondError : ℚ
+  bindings : List (String × String × ℕ)
+
+private def alignmentRows? (bits : Nat) (fields : List (String × Value)) : Option AlignmentRows := do
   let [firstError,secondError] ← array? (rational? bits) (← field? fields "absolute_error_by_channel") | none
   guard (0 ≤ firstError ∧ 0 ≤ secondError)
   let bindings ← array? binding? (← field? fields "groups")
-  guard (List.Perm (bindings.map Prod.fst) (dates.groups.map DateGroup.name) ∧
-    List.Perm (bindings.map fun row => row.2.1) (readouts.map AffineReading.group).eraseDups)
-  bindings.mapM fun (dateName,readoutName,reference) => do
-    let date ← dates.groups.find? (fun row => row.name == dateName)
-    let selected := readouts.filter fun row => row.group == readoutName
-    guard (date.lower ≤ reference ∧ reference ≤ date.upper ∧
-      selected.all (fun row => row.partition == date.partition))
-    let measurements := selected.mergeSort (fun a b =>
-      decide (a.time < b.time ∨ (a.time = b.time ∧ a.channel ≤ b.channel)))
-    let readings := measurements.map fun row =>
-      let second := row.channel == 1
-      Reading.mk row.time second row.readout (if second then secondError else firstError)
-    return finish date readoutName ⟨date.lower,date.upper,reference,scale.val,readings,date.partition⟩ measurements
+  return ⟨firstError, secondError, bindings⟩
+
+private def decodeGroupRow {α : Type} (finish : DateGroup → String → Group → List AffineReading → α)
+    (dates : Roster) (readouts : List AffineReading) (scale : ℚ) (rows : AlignmentRows)
+    (binding : String × String × ℕ) : Option α := do
+  let (dateName,readoutName,reference) := binding
+  let date ← dates.groups.find? (fun row => row.name == dateName)
+  let selected := readouts.filter fun row => row.group == readoutName
+  guard (date.lower ≤ reference ∧ reference ≤ date.upper ∧
+    selected.all (fun row => row.partition == date.partition))
+  let measurements := selected.mergeSort (fun a b =>
+    decide (a.time < b.time ∨ (a.time = b.time ∧ a.channel ≤ b.channel)))
+  let readings := measurements.map fun row =>
+    let second := row.channel == 1
+    Reading.mk row.time second row.readout (if second then rows.secondError else rows.firstError)
+  return finish date readoutName ⟨date.lower,date.upper,reference,scale,readings,date.partition⟩ measurements
+
+private def decodeGroupRows {α : Type} (finish : DateGroup → String → Group → List AffineReading → α)
+    (bits : Nat) (identities : OriginalIdentities) (dates : Roster)
+    (readouts : List AffineReading) (original : Value) : Option (List α) := do
+  let fields ← checkedAlignmentFields? identities original
+  let scale ← alignmentClock? bits fields
+  let rows ← alignmentRows? bits fields
+  guard (List.Perm (rows.bindings.map Prod.fst) (dates.groups.map DateGroup.name) ∧
+    List.Perm (rows.bindings.map fun row => row.2.1) (readouts.map AffineReading.group).eraseDups)
+  rows.bindings.mapM (decodeGroupRow finish dates readouts scale.val rows)
+
+private theorem decodedGroupRows_useScale {α : Type} {dates readouts scale rows}
+    {finish : DateGroup → String → Group → List AffineReading → α} {groupOf : α → Group}
+    (retainsGroup : ∀ date name group readings, groupOf (finish date name group readings) = group)
+    {bindings : List (String × String × ℕ)} {results : List α}
+    (accepted : bindings.mapM (decodeGroupRow finish dates readouts scale rows) = some results) :
+    ∀ output ∈ results, (groupOf output).modelTimePerYear = scale := by
+  induction bindings generalizing results with
+  | nil => simp_all
+  | cons binding rest induction =>
+    simp [List.mapM_cons, Option.bind_eq_some_iff] at accepted
+    obtain ⟨row, decoded, tail, remaining, rfl⟩ := accepted
+    intro output member
+    rcases List.mem_cons.mp member with rfl | inTail
+    · rcases binding with ⟨name, readout, reference⟩
+      simp [decodeGroupRow, Option.bind_eq_some_iff] at decoded
+      obtain ⟨date, _, _, rfl⟩ := decoded
+      rw [retainsGroup]
+    · exact induction remaining output inTail
+
+private theorem decodeGroupRows_clock {α : Type} {bits identities dates readouts original results}
+    {finish : DateGroup → String → Group → List AffineReading → α} {groupOf : α → Group}
+    (retainsGroup : ∀ date name group readings, groupOf (finish date name group readings) = group)
+    (accepted : decodeGroupRows finish bits identities dates readouts original = some results) :
+    ∃ fields raw scale, original = .object fields ∧
+      field? fields "model_time_per_bp_year" = some raw ∧ rational? bits raw = some scale ∧
+      0 < scale ∧ ∀ row ∈ results, (groupOf row).modelTimePerYear = scale := by
+  simp [decodeGroupRows, Option.bind_eq_some_iff] at accepted
+  obtain ⟨fields, checked, clock, parsed, rows, _, _, authority⟩ := accepted
+  obtain ⟨selectedClock, originalClock, rfl⟩ := Option.map_eq_some_iff.mp
+    (show (alignmentClock? bits fields).map Subtype.val = some clock from parsed)
+  obtain ⟨⟨raw, field, value⟩, positive⟩ := alignmentClock_source originalClock
+  exact ⟨fields, raw, selectedClock.val, checkedAlignmentFields_source checked, field, value,
+    positive, decodedGroupRows_useScale retainsGroup authority⟩
 
 def decodeGroups (bits : Nat) (identities : OriginalIdentities) (dates : Roster)
     (readouts : List AffineReading) (original : Value) : Option (List Group) :=
@@ -1571,6 +1637,21 @@ def registeredProductAgeGroups (bits : Nat) (identities : OriginalIdentities) (d
   let .object model ← field? fields "posterior_model" | none
   independentAgeLaw model
   decodeGroupRows (fun date name group _ => ⟨date, name, group⟩) bits identities dates readouts alignment
+
+theorem registeredProductAgeGroups_clock {bits identities dates readouts alignment axes}
+    (accepted : registeredProductAgeGroups bits identities dates readouts alignment = some axes) :
+    ∃ fields raw scale, alignment = .object fields ∧
+      field? fields "model_time_per_bp_year" = some raw ∧ rational? bits raw = some scale ∧
+      0 < scale ∧ ∀ axis ∈ axes, axis.group.modelTimePerYear = scale := by
+  cases alignment <;> simp only [registeredProductAgeGroups, reduceCtorEq] at accepted
+  next fields =>
+    simp [Option.bind_eq_some_iff] at accepted
+    obtain ⟨model, _, checked⟩ := accepted
+    cases model <;> simp [Option.bind_eq_some_iff] at checked
+    obtain ⟨_, decoded⟩ := checked
+    exact decodeGroupRows_clock (groupOf := ProductAgeAxis.group) (fun _ _ _ _ => rfl) decoded
+
+#print axioms registeredProductAgeGroups_clock
 
 def changeRegisteredAgeLaw (alignment replacement : Value) : Option Value := do
   let .object fields := alignment | none
