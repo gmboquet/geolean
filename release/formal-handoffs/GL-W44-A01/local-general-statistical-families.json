@@ -50,11 +50,44 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W44-A01-DEPENDENCE-CHANGE-04"
+    ],
+    "exit_evidence": "Typed refusals distinguish shape, original identity, budget validity and incorrect result.",
+    "procedure": "Mutate the originals to reuse an event as a second charged row, remove a required event, change the law or marginal proof, understate risk through unit-independent multiplication, and assert unsupported report authority.",
+    "source": "tests/lean/accept/DependentRiskSource.lean",
+    "task": "GL-W44-A01-DEPENDENCE-CHANGE-05"
+  },
+  "continuous_dependent_repeated_event_reference": {
+    "audit": {
+      "GeoLean.DependentRiskFixture.actual_success_is_below_the_product_of_marginals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DependentRiskFixture.original_bound_applies_to_the_continuous_law": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "03b3ccf93250d234cf046c779eaec86815eb1733",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44DependentRiskFixture.olean tests/lean/accept/DependentRiskSource.lean",
+    "depends_on": [
       "GL-W44-A01-DEPENDENCE-CHANGE-03"
     ],
-    "exit_evidence": "Positive original replay and exact non-enumerative measurable reference whose true success probability is 17/20.",
-    "procedure": "Use a continuous uniform law with disjoint left and right tails and two uses of the same left-tail event. Bind exact original request/packet and measured tail proofs. Compare true union coverage with the incorrect product-of-marginals result.",
+    "diagnostic_sha256": "sha256:143c9316f0d7c7a0fea6a2c98ccae409858b77302c31270480a0ade3bdda1287",
+    "object_sha256": "sha256:423f4dc1e29a41886906431b378d4340bddd137f71500f0b7e5e7ff50df647e6",
+    "scope": "The original packet has three uses of two exact measurable events. The proved continuous uniform law gives true joint success 17/20, less than the product of marginal success probabilities 171/200. The public replay and exact source decodes retain the audited union bound.",
     "source": "tests/lean/accept/DependentRiskSource.lean",
+    "source_sha256": "sha256:a0f30b8f2be230b9cdc8eb70d5782084eef57c37e6eff2833cc39087011660b6",
     "task": "GL-W44-A01-DEPENDENCE-CHANGE-04"
   },
   "dependent_coverage_with_exact_report": {

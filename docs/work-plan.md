@@ -1947,10 +1947,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-DEPENDENCE-CHANGE-03` uses DEPENDENCE-CHANGE-02. Strict
   original request and report replay retains each source identity and the
   conditional common-law interpretation through GeoLean.
-- `GL-W44-A01-DEPENDENCE-CHANGE-04` uses DEPENDENCE-CHANGE-03. Replay
-  a continuous uniform original with repeated uses of the left-tail
-  event and a disjoint right tail. Check the true union and compare it
-  with the product of marginal success probabilities.
+- `GL-W44-A01-DEPENDENCE-CHANGE-04` uses DEPENDENCE-CHANGE-03. Original
+  replay counts the repeated left-tail event once. The certified continuous
+  exact success is 17/20, less than the product of marginal successes.
+- `GL-W44-A01-DEPENDENCE-CHANGE-05` uses DEPENDENCE-CHANGE-04. Refuse
+  duplicate charges, omitted marginals, changed law and warrant, reduced
+  budget, product-of-marginal coverage and invented report authority.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
