@@ -159,6 +159,48 @@ theorem changed_qoi_output_unit_refused :
       .stateL2Squared).isNone = true := by
   decide +kernel
 
+private def destinationFrame : CoordinateFrame :=
+  {domain.frame with source := ⟨"destination-frame", 0⟩}
+
+private def destinationDomain : Domain :=
+  {domain with source := ⟨"destination-domain", 0⟩, frame := destinationFrame}
+
+private def destinationBoundary : Boundary :=
+  {walls with source := ⟨"destination-boundary", 0⟩, domain := destinationDomain}
+
+private def destinationSpace : ScientificSpace :=
+  {space with frame := destinationFrame, domain := destinationDomain, boundary := destinationBoundary}
+
+private def destinationLaw : ProbabilityLaw :=
+  {law with source := ⟨"destination-law", 0⟩}
+
+private def destinationModel : Model :=
+  {model with space := destinationSpace, law := destinationLaw, boundary := destinationBoundary}
+
+private def remap (original destination : String) (reference : String) : String :=
+  if reference = original then destination else reference
+
+private def frameMap := remap domain.frame.source.digest destinationFrame.source.digest
+private def domainMap := remap domain.source.digest destinationDomain.source.digest
+private def lawMap := remap law.source.digest destinationLaw.source.digest
+private def boundaryMap := remap walls.source.digest destinationBoundary.source.digest
+
+theorem original_model_transport_maps_admitted :
+    (Transport.check model destinationModel frameMap domainMap lawMap boundaryMap).isSome = true := by
+  decide +kernel
+
+theorem foreign_original_domain_map_refused :
+    (Transport.check model destinationModel frameMap id lawMap boundaryMap).isNone = true := by
+  decide +kernel
+
+theorem changed_destination_dimension_refused :
+    (Transport.check model {destinationModel with space := {destinationSpace with unit := GeoLean.length}}
+      frameMap domainMap lawMap boundaryMap).isNone = true := by
+  decide +kernel
+
+#print axioms original_model_transport_maps_admitted
+#print axioms foreign_original_domain_map_refused
+#print axioms changed_destination_dimension_refused
 #print axioms original_qoi_dimensions_admitted
 #print axioms changed_qoi_functional_refused
 #print axioms changed_qoi_output_unit_refused
