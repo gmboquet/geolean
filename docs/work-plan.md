@@ -225,13 +225,16 @@ formal consumers and preserve original theorem statements and provenance.
   `readObject` preserves and round-trips the original typed reference,
   and that `readCoordinate` preserves both a guarded index term and a
   bounded natural literal.
-- `GL-W04-A01-CHANGE-06` uses those source theorems. In
-  `lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.lean`, prove that
-  `readCandidate` preserves the selected vector argument. In `CoreAtoms.lean`,
-  use `readTerm_source` to prove exact source and acceptance for
-  `exp_lower/v1` with two guarded dimensionless quantities. Build
-  `+GeoLean.Wire.Scientific.Claims.CoreAtoms` and audit the results before
-  extending source binding to the remaining core predicates.
+- `GL-W04-A01-CHANGE-06` proves that a validated vector candidate retains
+  its original argument. It also proves exact source and acceptance for
+  `exp_lower/v1` with two guarded dimensionless quantities.
+- `GL-W04-A01-CHANGE-07` uses the argument and `exp_lower/v1` source
+  theorems. In `lean/GeoLean/Wire/Scientific/Claims/CoreAtoms.lean`, prove
+  that every successful `buildCoreAtom` returns an atom indexed by the
+  original raw predicate value. Discharge each constructor using its
+  decoded argument equalities and the selected experiment equality where
+  required. Build `+GeoLean.Wire.Scientific.Claims.CoreAtoms` and audit the
+  universal source theorem.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect

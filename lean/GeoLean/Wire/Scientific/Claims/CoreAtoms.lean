@@ -135,5 +135,40 @@ def elaborateCoreAtom (fuel : Nat) (entries : List Graph.Entry) (Γ : Context) (
 theorem elaborateCoreAtom_typed {fuel entries Γ p} {result : CoreAtom entries Γ (propositionValue p)}
     (_ : elaborateCoreAtom fuel entries Γ p = some result) : Nonempty (CoreAtom entries Γ (propositionValue p)) := ⟨result⟩
 
+private theorem expLower_source_of_terms {fuel Γ first second}
+    {a b : CheckedTerm Γ (.quantity dimensionless)}
+    (firstTerm : readTerm fuel Γ (.quantity dimensionless) first = some a)
+    (secondTerm : readTerm fuel Γ (.quantity dimensionless) second = some b) :
+    atomInput .expLower [termArgument a, termArgument b] = propositionValue (.atom .expLower [first, second]) := by
+  rw [readTerm_source firstTerm, readTerm_source secondTerm]
+  rfl
+
+theorem buildExpLower_source {fuel entries Γ first second} {result : (input : Json) × CoreAtom entries Γ input}
+    (built : buildCoreAtom fuel entries Γ (.atom .expLower [first, second]) = some result) :
+    result.1 = propositionValue (.atom .expLower [first, second]) := by
+  cases firstTerm : readTerm fuel Γ (.quantity dimensionless) first with
+  | none => simp [buildCoreAtom, firstTerm] at built
+  | some a =>
+    cases secondTerm : readTerm fuel Γ (.quantity dimensionless) second with
+    | none => simp [buildCoreAtom, firstTerm, secondTerm] at built
+    | some b =>
+      simp [buildCoreAtom, firstTerm, secondTerm] at built
+      cases built
+      exact expLower_source_of_terms firstTerm secondTerm
+
+theorem elaborateExpLower_accepts_iff {fuel entries Γ first second} :
+    (elaborateCoreAtom fuel entries Γ (.atom .expLower [first, second])).isSome = true ↔
+      (readTerm fuel Γ (.quantity dimensionless) first).isSome = true ∧
+        (readTerm fuel Γ (.quantity dimensionless) second).isSome = true := by
+  cases firstTerm : readTerm fuel Γ (.quantity dimensionless) first with
+  | none => simp [elaborateCoreAtom, buildCoreAtom, firstTerm]
+  | some a =>
+    cases secondTerm : readTerm fuel Γ (.quantity dimensionless) second with
+    | none => simp [elaborateCoreAtom, buildCoreAtom, firstTerm, secondTerm]
+    | some b =>
+      simp [elaborateCoreAtom, buildCoreAtom, firstTerm, secondTerm, expLower_source_of_terms firstTerm secondTerm]
+
 #print axioms elaborateCoreAtom_typed
+#print axioms buildExpLower_source
+#print axioms elaborateExpLower_accepts_iff
 end GeoLean.Scientific.Claims

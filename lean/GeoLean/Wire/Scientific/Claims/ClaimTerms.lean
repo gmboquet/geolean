@@ -88,6 +88,21 @@ def readCandidate {entries reference} (m : ModelView entries reference) (arg : A
   if same : vector.object.payload.value.space = m.matrix.object.payload.value.space then some ⟨reference,vector,same⟩
   else none
 
+theorem readCandidate_source {entries reference} {model : ModelView entries reference} {arg}
+    {candidate : AlignedCandidate model} (checked : readCandidate model arg = some candidate) :
+    arg = objectArgument candidate.reference := by
+  cases resolved : readObject "vector" arg with
+  | none => simp [readCandidate, resolved] at checked
+  | some ref =>
+    cases vectorFound : resolveVector entries ref with
+    | none => simp [readCandidate, resolved, vectorFound] at checked
+    | some vector =>
+      by_cases aligned : vector.object.payload.value.space = model.matrix.object.payload.value.space
+      · simp [readCandidate, resolved, vectorFound, aligned] at checked
+        cases checked
+        exact readObject_source resolved
+      · simp [readCandidate, resolved, vectorFound, aligned] at checked
+
 structure MeanModel (entries : List Graph.Entry) (reference : TypedRef "model") where
   model : ModelView entries reference
   stable : MatrixStability model.matrix
@@ -164,6 +179,7 @@ theorem statementView_original_source {entries reference} (s : StatementView ent
 #print axioms readObject_source
 #print axioms readObject_complete
 #print axioms readCoordinate_source
+#print axioms readCandidate_source
 #print axioms checkedTerm_original_type_and_guard
 #print axioms statementView_original_source
 end GeoLean.Scientific.Claims
