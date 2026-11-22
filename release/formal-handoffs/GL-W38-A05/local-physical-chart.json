@@ -98,13 +98,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A05-CHANGE-06",
-      "GL-W38-A05-CHANGE-10"
+      "GL-W38-A05-CHANGE-09",
+      "GL-W38-A05-CHANGE-11"
     ],
-    "exit_evidence": "The pinned named theorem integrates the original normalization without a leftover Jacobian factor, and its stated premise requires physical density integrability.",
-    "procedure": "Compose the real diffusion density with an exact physical/reference field relation over the original real chart. Prove integrability of the reference density and equality of the actual Lebesgue integrals under explicit operator and covector matching premises.",
-    "source": "lean/GeoLean/General/PhysicalChart.lean",
-    "task": "GL-W38-A05-CHANGE-11"
+    "exit_evidence": "The pinned fixture checks the original orientation, exact transform and derivative without assuming physical calibration.",
+    "procedure": "Use an original reflected shear chart with translations and determinant -2. Check the exact finite-coordinate output, reciprocal absolute factor and actual derivation for a linear physical field. Include a changed determinant-factor proof control. Preserve actual field integrability as a separate premise for full-space weak forms.",
+    "source": "tests/lean/accept/PhysicalChartTransport.lean",
+    "task": "GL-W38-A05-CHANGE-12"
   },
   "finite_chart_matrix": {
     "audit": {
@@ -319,6 +319,30 @@
     "source_sha256": "sha256:36e91ebf8df626926162973cb0a435b2a9485897664920cedde42ebf1e4c7687",
     "statement": "The absolute determinant and the two original inverse-transpose covector actions cancel exactly in the normalized real diffusion bilinear density.",
     "task": "GL-W38-A05-CHANGE-10"
+  },
+  "real_diffusion_integral": {
+    "audit": {
+      "GeoLean.General.PhysicalChart.Chart.integral_diffusion_density": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "20655e4cfcd20d0ad71ca579d4b1a26085d06526",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ChartDiffusionIntegralPinned.olean PROJECT/lean/GeoLean/General/PhysicalChart.lean",
+    "compiled_object_sha256": "sha256:52249daa4b42b342c1fbc5391910438f27deca0a1ed3b9d4ddf4d37b3d521c19",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-06",
+      "GL-W38-A05-CHANGE-10"
+    ],
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_sha256": "sha256:e7059f3f303f8faa1f1f3586de9a97189c60d845067a2e201ea2194ce357af55",
+    "statement": "For the actual two-axis chart with exact pointwise operator and covector correspondence and a Lebesgue-integrable physical density, the reference density is integrable and both Bochner weak-form integrals are exactly equal.",
+    "task": "GL-W38-A05-CHANGE-11"
   },
   "scope": {
     "check": "W38-A05",
