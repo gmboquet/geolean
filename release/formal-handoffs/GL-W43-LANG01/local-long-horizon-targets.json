@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-HORIZON-CHANGE-06"
+      "GL-W43-LANG01-HORIZON-CHANGE-07"
     ],
-    "exit_evidence": "Compiled rejections in the expected categories and the same five accepted original references.",
-    "procedure": "Use original modifications that swap targets, initial states, observable, law status, authority, windows or first crossings. Check exact typed refusals and independent work-limit enforcement.",
+    "exit_evidence": "Audited five positives, eighteen refusals and next independently actionable DF04 task.",
+    "procedure": "Pin all exact original request/report bytes and the separately referenced contexts. Record the executed cases, proof and control identities and distinguish mathematical authority from installed and physical scope.",
     "source": "tests/lean/accept/DoublingHorizon.lean",
-    "task": "GL-W43-LANG01-HORIZON-CHANGE-07"
+    "task": "GL-W43-LANG01-HORIZON-AUDIT"
   },
   "exact_selected_target_certificate": {
     "audit": {
@@ -41,6 +41,48 @@
     "task": "GL-W43-LANG01-HORIZON-CHANGE-04"
   },
   "format": "geolean-local-long-horizon-targets/1",
+  "horizon_claim_substitution_controls": {
+    "audit": {
+      "GeoLean.DoublingHorizonFixture.original_crossing_is_lost_after_selected_trim": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DoublingHorizonFixture.quarter_history_uses_exact_original_orbit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DoublingHorizonFixture.zero_orbit_differs_from_uniform_law_mean": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "93248576a6833cc46240371688ca772371cecf4e",
+    "command": "lake env lean -j 1 --tstack=65536 -o W43DoublingControls.olean tests/lean/accept/DoublingHorizon.lean",
+    "depends_on": [
+      "GL-W43-LANG01-HORIZON-CHANGE-06"
+    ],
+    "diagnostic_sha256": "sha256:9df0459e32239cfcaa727b245ae2f330b725762e4e6c65474056e543cd8c2011",
+    "object_sha256": "sha256:7fb655ef0e0e67fd1353dde44b6b381b29bc48194800c53b2bd7ee6af2cab870",
+    "scope": "Eighteen original-byte controls reject target swaps, nearby initial conditions or shadowing, trend or mixing authority, stationarity changes, wrong metric, lost initial binding, changed observable, crossing threshold, window or report, history ordering, and independent step-cap violations.",
+    "source": "tests/lean/accept/DoublingHorizon.lean",
+    "source_sha256": "sha256:373feaf6214cf84d8fc0a62a769a039d0dd8ccd7a16045eefa918ec6b93379ac",
+    "task": "GL-W43-LANG01-HORIZON-CHANGE-07"
+  },
   "invariant_uniform_law_and_exact_mean": {
     "audit": {
       "GeoLean.Dynamics.DoublingHorizon.uniform_angular_mean": {
