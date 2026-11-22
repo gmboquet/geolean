@@ -1920,9 +1920,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-LANG01-DF04-CHANGE-07` uses DF04-CHANGE-06. The independent
   strict byte decoder retains exact separated time or static scope and
   the selected model inputs, budgets and attempt plan.
-- `GL-W43-LANG01-DF04-CHANGE-08` uses DF04-CHANGE-07. Decode the original
-  submitted stage and checkpoint history, all attempts and exact outcome.
-  Expose verifier-selected static or temporal replay from GeoLean.
+- `GL-W43-LANG01-DF04-CHANGE-08` uses DF04-CHANGE-07. Strict replay
+  decodes exact submitted attempt and checkpoint histories. Dependent
+  evidence retains every original and the selected typed dispatch.
+- `GL-W43-LANG01-DF04-CHANGE-09` uses DF04-CHANGE-08. Replay the
+  two-component temporal history with a retained stale exchange, failed
+  solve and missing draw. Verify independently calculated answers and
+  both separate nontemporal outcomes.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

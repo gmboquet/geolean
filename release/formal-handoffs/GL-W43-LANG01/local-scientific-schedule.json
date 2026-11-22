@@ -29,12 +29,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-DF04-CHANGE-07"
+      "GL-W43-LANG01-DF04-CHANGE-08"
     ],
-    "exit_evidence": "Proof-bearing replay from exact original selection and submission bytes, with distinct static and temporal results.",
-    "procedure": "Decode the original compiled result, stage/port custody, numerical checkpoints, full attempt trace and exact static or temporal outcome. Compose original decoding with the typed verifier and public library entry point.",
-    "source": "lean/GeoLean/Dynamics/ScientificScheduleSource.lean",
-    "task": "GL-W43-LANG01-DF04-CHANGE-08"
+    "exit_evidence": "Original-byte positive fixtures proving reference outputs, interface contribution, resource and attempt accounting, fixed-count interval, and static conclusions.",
+    "procedure": "Replay independently authored temporal original pairs over a nontrivial two-stage matrix and a deliberately stale exchange. Check the full retained failed-solve statistic and a missing-bit incomplete result. Run standalone static success and infeasibility without time.",
+    "source": "tests/lean/accept/ScientificSchedule.lean",
+    "task": "GL-W43-LANG01-DF04-CHANGE-09"
   },
   "fixed_count_statistic_with_complete_attempts": {
     "audit": {
@@ -132,6 +132,38 @@
     "source_sha256": "sha256:b80caf4dfc232a666aa05b51baf3145d62309ecb02db89339c87c47ab52b13d5",
     "statement": "The independent original selection has strict separate static and temporal field shapes. Its source indices, clock path, matrices, ports, initial reference, independent numerical budget, and fixed statistical policy are preserved in the typed decoder.",
     "task": "GL-W43-LANG01-DF04-CHANGE-07"
+  },
+  "public_original_schedule_replay": {
+    "audit": {
+      "GeoLean.Dynamics.ScientificSchedule.Source.CheckedOriginal.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ScientificSchedule.Source.Evidence.static_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "2590fe3162bee69a039f6bc048412500b514d5a9",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43ScientificScheduleReplay.olean PROJECT/lean/GeoLean/Dynamics/ScientificScheduleSource.lean",
+    "compiled_object_sha256": "sha256:0d91acf3860d6052301d9c1ff9ac52a3d8c290533a2f63cf88d46152c3c3f025",
+    "depends_on": [
+      "GL-W43-LANG01-DF04-CHANGE-07"
+    ],
+    "source": "lean/GeoLean/Dynamics/ScientificScheduleSource.lean",
+    "source_sha256": "sha256:16ceb3a22c54d8e27d89f01f72eaec4c84f17bfe284a9024215b4d27a657cc77",
+    "statement": "Replay composes independently read original selections and reported model observation, checkpoints, exact work and complete attempt entries. Static and temporal modes remain separate in both byte decoding and the dependent proof certificate. The static branch proves the supplied exact result.",
+    "task": "GL-W43-LANG01-DF04-CHANGE-08"
   },
   "realized_denominator_and_conditional_coverage": {
     "audit": {
