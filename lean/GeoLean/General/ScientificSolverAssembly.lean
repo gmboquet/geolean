@@ -89,6 +89,54 @@ theorem Checked.affineAlgebraicError_radius
       some (affineRadius (n := selected.request.approximation.operator.n) quantity result.radius) :=
   rfl
 
+structure AffineErrorModel {Model : Type} (selected : Selection Model) (reference : Model → ℝ)
+    (state : Index selected.request.approximation → ℝ) (quantity : Affine) where
+  difference : ErrorChannel → ℝ
+  algebraic_exact : difference .algebraic =
+    affineValue quantity state - affineValue quantity (fun i => (selected.request.approximation.v i : ℝ))
+  total_exact : reference selected.model -
+    affineValue quantity (fun i => (selected.request.approximation.v i : ℝ)) = ∑ channel, difference channel
+
+theorem AffineErrorModel.total_enclosure {Model : Type} {selected : Selection Model} {reference state quantity}
+    (errors : AffineErrorModel selected reference state quantity)
+    (budget : CheckedSolverErrorBudget errors.difference) :
+    |reference selected.model - affineValue quantity (fun i => (selected.request.approximation.v i : ℝ))| ≤
+      budget.totalRadius :=
+  budget.sound _ _ errors.total_exact
+
+/-- The same checked solve supplies the algebraic channel; every other channel needs its own witness. -/
+noncomputable def Checked.checkAffineErrorBudget
+    {Model : Type} {assemble : Model → Option Approximation} {selected submitted : Selection Model}
+    {originalPacket originalRequest limits bits result}
+    (checked : Checked assemble selected submitted originalPacket originalRequest limits bits result)
+    {reference state quantity} (solves : solution selected.request.approximation state)
+    (recorded : selected.request.approximation.qoi = some quantity)
+    (errors : AffineErrorModel selected reference state quantity)
+    (other : ∀ channel, channel ≠ .algebraic → SolverErrorEvidence (errors.difference channel)) :
+    Option (CheckedSolverErrorBudget errors.difference) :=
+  CheckedSolverErrorBudget.check fun channel =>
+    if algebraic : channel = .algebraic then
+      by
+        subst channel
+        rw [errors.algebraic_exact]
+        exact checked.affineAlgebraicError state solves quantity recorded
+    else other channel algebraic
+
+theorem Checked.checkAffineErrorBudget_refuses_unresolved
+    {Model : Type} {assemble : Model → Option Approximation} {selected submitted : Selection Model}
+    {originalPacket originalRequest limits bits result}
+    (checked : Checked assemble selected submitted originalPacket originalRequest limits bits result)
+    {reference state quantity} (solves : solution selected.request.approximation state)
+    (recorded : selected.request.approximation.qoi = some quantity)
+    (errors : AffineErrorModel selected reference state quantity)
+    (other : ∀ channel, channel ≠ .algebraic → SolverErrorEvidence (errors.difference channel))
+    (channel : ErrorChannel) (nonalgebraic : channel ≠ .algebraic)
+    (missing : other channel nonalgebraic = .unresolved) :
+    (checked.checkAffineErrorBudget solves recorded errors other).isSome = false := by
+  unfold checkAffineErrorBudget
+  apply CheckedSolverErrorBudget.refuses_unresolved _ channel
+  simp [nonalgebraic, missing]
+
 inductive Refusal where
   | solver (reason : SolverReplay.Refusal)
   | assembly
@@ -128,6 +176,8 @@ theorem replayScientific_checks {Model : Type} [DecidableEq Model] (assemble : M
 #print axioms check_accepts
 #print axioms Checked.scientific_request
 #print axioms Checked.affineAlgebraicError_radius
+#print axioms AffineErrorModel.total_enclosure
+#print axioms Checked.checkAffineErrorBudget_refuses_unresolved
 #print axioms replayScientific_checks
 
 end GeoLean.General.ScientificSolverAssembly
