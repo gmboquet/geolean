@@ -1,0 +1,1 @@
+{"kind":"mathematical_adaptive_reference","selector":"issue left repeat if U<=1/40, left if U<=1/20, right if U>9/10, decline otherwise"}
