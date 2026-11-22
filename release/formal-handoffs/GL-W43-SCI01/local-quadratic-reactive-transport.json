@@ -1,4 +1,36 @@
 {
+  "checked_local_reaction_propagation": {
+    "audit": {
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedReaction.accepts_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedReaction.errors": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f9fbcce2416ccea2a6ffe6dd5e77d435dd025a76",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43ReactiveCandidate.olean PROJECT/lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+    "compiled_object_sha256": "sha256:715f1b7e05597a70deb560f73c5db4113defb454b67fd065752f195eb1798d4b",
+    "depends_on": [
+      "GL-W43-SCI01-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+    "source_sha256": "sha256:ff33a3d30d244cf25f2f67c4c050046cb25ae85dfb90df683789eed1d1193bc5",
+    "statement": "An actual rational candidate passes only with both exact concentration constraints, nonnegative masses, conserved total, nonincreasing mobile mass and admitted local residual. Real errors in both input masses propagate to explicit output bounds for mobile mass, product and concentration.",
+    "task": "GL-W43-SCI01-CHANGE-03"
+  },
   "coercive_nonlinear_implicit_residual": {
     "audit": {
       "GeoLean.Dynamics.QuadraticReactiveTransport.Reaction.balance_is_physical": {
@@ -42,12 +74,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-SCI01-CHANGE-02"
+      "GL-W43-SCI01-CHANGE-03"
     ],
-    "exit_evidence": "Typed checker and explicit residual-based enclosure for the algebraically constrained update with uncertain inputs.",
-    "procedure": "Check the actual rational candidate for nonnegative mass, exact concentration and total balance and residual cap. Derive propagation of the incoming mass errors to mobile, product and concentration of the unique real reference.",
+    "exit_evidence": "Proof-bearing boundary check that refuses stale concentration, an interior reset and unselected volume change.",
+    "procedure": "Use the independently selected boundary and original volume-reset event to check the exact clock, old and new volume, unchanged masses and recomputed algebraic concentration.",
     "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
-    "task": "GL-W43-SCI01-CHANGE-03"
+    "task": "GL-W43-SCI01-CHANGE-04"
   },
   "format": "geolean-local-quadratic-reactive-transport/1",
   "scope": {

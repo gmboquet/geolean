@@ -138,10 +138,93 @@ theorem Reaction.exists_unique {reaction : Reaction} (valid : reaction.Valid)
   cases other
   exact State.mk.injEq _ _ _ _ _ _ |>.mpr ⟨mobile, product, concentration⟩
 
+def State.ValidAt (state : State ℚ) (volume : ℚ) : Prop :=
+  0 ≤ state.mobile ∧ 0 ≤ state.product ∧ volume * state.concentration = state.mobile
+
+instance (state : State ℚ) (volume : ℚ) : Decidable (state.ValidAt volume) := by
+  unfold State.ValidAt
+  infer_instance
+
+def Reaction.CandidateValid (reaction : Reaction) (before after : State ℚ) (tolerance : ℚ) : Prop :=
+  reaction.Valid ∧ before.ValidAt reaction.volume ∧ after.ValidAt reaction.volume ∧
+    after.total = before.total ∧ after.mobile ≤ before.mobile ∧
+    reaction.residual before.mobile after.mobile ≤ tolerance
+
+instance (reaction : Reaction) (before after : State ℚ) (tolerance : ℚ) :
+    Decidable (reaction.CandidateValid before after tolerance) := by
+  unfold Reaction.CandidateValid
+  infer_instance
+
+structure CheckedReaction (reaction : Reaction) (before after : State ℚ) (tolerance : ℚ) : Type where
+  admitted : reaction.CandidateValid before after tolerance
+
+def CheckedReaction.check (reaction : Reaction) (before after : State ℚ) (tolerance : ℚ) :
+    Option (CheckedReaction reaction before after tolerance) :=
+  if admissible : reaction.CandidateValid before after tolerance then some ⟨admissible⟩ else none
+
+theorem CheckedReaction.accepts_exact {reaction before after tolerance} :
+    (check reaction before after tolerance).isSome = true ↔ reaction.CandidateValid before after tolerance := by
+  by_cases admissible : reaction.CandidateValid before after tolerance <;> simp [check, admissible]
+
+/-- Match an admissible local candidate to a real reference with possibly
+different initial masses. The algebraic variable uses the same actual volume. -/
+theorem CheckedReaction.errors {reaction before after tolerance}
+    (checked : CheckedReaction reaction before after tolerance) {prior reference : State ℝ}
+    (equations : reaction.Equations prior.mobile prior.product reference)
+    {incomingMobile incomingProduct : ℝ}
+    (previousMobile : |(before.mobile : ℝ) - prior.mobile| ≤ incomingMobile)
+    (previousProduct : |(before.product : ℝ) - prior.product| ≤ incomingProduct) :
+    |(after.mobile : ℝ) - reference.mobile| ≤ incomingMobile + (tolerance : ℝ) ∧
+    |(after.product : ℝ) - reference.product| ≤ 2 * incomingMobile + incomingProduct + (tolerance : ℝ) ∧
+    |(after.concentration : ℝ) - reference.concentration| ≤
+      (incomingMobile + (tolerance : ℝ)) / (reaction.volume : ℝ) := by
+  obtain ⟨valid, _, candidate, conservation, _, localResidual⟩ := checked.admitted
+  have candidate_nonnegative : 0 ≤ (after.mobile : ℝ) := by exact_mod_cast candidate.1
+  have coercive := reaction.mass_error_le_balance_error valid candidate_nonnegative equations.mobile_nonnegative
+  rw [equations.implicit_balance] at coercive
+  have castResidual : (reaction.residual before.mobile after.mobile : ℝ) ≤ (tolerance : ℝ) := by
+    exact_mod_cast localResidual
+  have actualResidual : |reaction.balance (after.mobile : ℝ) - (before.mobile : ℝ)| ≤ (tolerance : ℝ) := by
+    simpa only [Reaction.residual, Rat.cast_abs, Rat.cast_sub, Rat.cast_add, Rat.cast_mul, Rat.cast_pow,
+      Reaction.balance] using castResidual
+  have mobile : |(after.mobile : ℝ) - reference.mobile| ≤ incomingMobile + (tolerance : ℝ) := by
+    apply coercive.trans
+    rw [show reaction.balance (after.mobile : ℝ) - prior.mobile =
+      ((before.mobile : ℝ) - prior.mobile) + (reaction.balance (after.mobile : ℝ) - (before.mobile : ℝ))
+      by ring]
+    exact (abs_add_le _ _).trans (add_le_add previousMobile actualResidual)
+  have conserved : (after.mobile : ℝ) + (after.product : ℝ) =
+      (before.mobile : ℝ) + (before.product : ℝ) := by
+    exact_mod_cast (show after.mobile + after.product = before.mobile + before.product from conservation)
+  have realConservation := equations.mass_balance
+  unfold State.total at realConservation
+  have productDifference : (after.product : ℝ) - reference.product =
+      ((before.mobile : ℝ) - prior.mobile + ((before.product : ℝ) - prior.product)) -
+        ((after.mobile : ℝ) - reference.mobile) := by linarith
+  have product : |(after.product : ℝ) - reference.product| ≤
+      2 * incomingMobile + incomingProduct + (tolerance : ℝ) := by
+    rw [productDifference]
+    have sum := (abs_sub _ _).trans
+      (add_le_add ((abs_add_le _ _).trans (add_le_add previousMobile previousProduct)) mobile)
+    linarith only [sum]
+  have volume : 0 < (reaction.volume : ℝ) := by exact_mod_cast valid.2.1
+  have afterConstraint : (reaction.volume : ℝ) * (after.concentration : ℝ) = (after.mobile : ℝ) := by
+    exact_mod_cast candidate.2.2
+  have concentrationDifference : (after.concentration : ℝ) - reference.concentration =
+      ((after.mobile : ℝ) - reference.mobile) / (reaction.volume : ℝ) := by
+    apply (eq_div_iff volume.ne').mpr
+    rw [sub_mul, mul_comm _ (reaction.volume : ℝ), mul_comm _ (reaction.volume : ℝ),
+      afterConstraint, equations.concentration_constraint]
+  refine ⟨mobile, product, ?_⟩
+  rw [concentrationDifference, abs_div, abs_of_pos volume]
+  exact div_le_div_of_nonneg_right mobile volume.le
+
 #print axioms Reaction.balance_is_physical
 #print axioms Reaction.mass_error_le_balance_error
 #print axioms Reaction.residual_bounds_mobile
 #print axioms Reaction.Equations.mobile_le_before
 #print axioms Reaction.exists_unique
+#print axioms CheckedReaction.accepts_exact
+#print axioms CheckedReaction.errors
 
 end GeoLean.Dynamics.QuadraticReactiveTransport
