@@ -108,9 +108,37 @@ theorem OriginalCertificate.sound {packet request limits requested}
     Meaning packet request limits requested ∧ requested.coverage :=
   ⟨certificate.source_meaning, meaning_coverage certificate.source_meaning⟩
 
+inductive Failure where
+  | requestRejected
+  | packetRejected
+  | claimMismatch
+  | invalidWitness
+  deriving DecidableEq, Repr
+
+/-- Check the selected claim and the original producer witness at the standalone source entry. -/
+def replay (packet request : List UInt8) (limits : Limits) :
+    Except Failure (Σ requested : Claim, OriginalCertificate packet request limits requested) :=
+  match requestExact : decodeBytes decodeClaim request limits with
+  | none => .error .requestRejected
+  | some requested =>
+    match packetExact : decodeBytes decodePacket packet limits with
+    | none => .error .packetRejected
+    | some parameters =>
+      if exactClaim : claim parameters = requested then
+        if valid : Valid parameters then
+          .ok ⟨requested, ⟨parameters, packetExact, requestExact, exactClaim, valid⟩⟩
+        else .error .invalidWitness
+      else .error .claimMismatch
+
+theorem replay_result_meaning {packet request : List UInt8} {limits : Limits}
+    (checked : Σ requested : Claim, OriginalCertificate packet request limits requested) :
+    Meaning packet request limits checked.1 ∧ checked.1.coverage :=
+  checked.2.sound
+
 #print axioms rational_has_text_meaning
 #print axioms decodeBytes_sound
 #print axioms OriginalCertificate.source_meaning
 #print axioms meaning_coverage
 #print axioms OriginalCertificate.sound
+#print axioms replay_result_meaning
 end GeoLean.Statistics.BoundedIIDSource
