@@ -51,12 +51,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W44-A02-CHANGE-04"
+      "GL-W44-A02-CHANGE-05"
     ],
-    "exit_evidence": "Four original replays and audited exact conditional-coverage and observed-outcome theorems apply to the same reference law and declared outputs.",
-    "procedure": "Retain exact mathematical original declarations and attempts. Replay the conditional family risk and the ordinary, fallback and interrupted reports. Prove that the ordinary interval at the selected original reference input excludes its fixed target and that the fallback and interrupted cases retain their actual kinds.",
+    "exit_evidence": "Each selected adverse condition returns the corresponding typed rejection.",
+    "procedure": "Use exact original controls for changed parameter, law, target, attempt and envelope, missing typed failure, inconsistent budget, reversed endpoints and attempted membership promotion. Check expected typed failures and keep the positives unchanged.",
     "source": "tests/lean/accept/CompleteExecution.lean",
-    "task": "GL-W44-A02-CHANGE-05"
+    "task": "GL-W44-A02-CHANGE-06"
   },
   "continuous_parameter_reference": {
     "audit": {
@@ -167,6 +167,75 @@
     "source_sha256": "sha256:42eb41bb81a0e47fbd54fbf7b2069889a6b8ef3fd3916847a02f41604a6b7970",
     "statement": "The public risk wire entry binds declared model and risk identities to exact source documents and gives only conditional all-parameter/execution coverage. The separate observed wire entry binds the exact parameter, input and attempt originals, preserves typed endpoints or failure reasons, and disallows extra conclusions.",
     "task": "GL-W44-A02-CHANGE-03"
+  },
+  "original_shifted_reference": {
+    "audit": {
+      "GeoLean.CompleteExecutionFixture.interrupted_input_is_in_declared_envelope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CompleteExecutionFixture.original_all_parameters_and_executions": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CompleteExecutionFixture.original_fallback_contains_zero": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CompleteExecutionFixture.original_interruption_is_retained": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CompleteExecutionFixture.original_report_excludes_target": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CompleteExecutionFixture.original_report_has_no_fixed_target_witness": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f8738c05ab53d3973f539aa4c502b35b54bfd340",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44CompleteExecutionFixture.olean tests/lean/accept/CompleteExecution.lean",
+    "depends_on": [
+      "GL-W44-A02-CHANGE-04"
+    ],
+    "diagnostic_sha256": "sha256:b24939dce041eb048a9ec6bfd5c6cfece4503acd0fa5d128172f626849ba792e",
+    "object_sha256": "sha256:d35ce3f018ec4929792fe1790e11617423ea0e68331aec926d9811d0ee48cedc",
+    "scope": "Four independent original replays retain the total conditional risk 1/2 and all three observed outcome kinds. The ordinary exact interval [5/8,11/8] at the original selected target 1/2 excludes that target and provides no fixed-target evidence. The original fallback includes its zero target, and the interrupted outcome and its exact early-input envelope are preserved.",
+    "source": "tests/lean/accept/CompleteExecution.lean",
+    "source_sha256": "sha256:9675c9b1950e9c77263a4f610263845b085ebe7cbffa958dd515510d3b716de5",
+    "task": "GL-W44-A02-CHANGE-05"
   },
   "parameter_law_and_execution": {
     "audit": {
