@@ -1883,9 +1883,15 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-LANG01-HORIZON-CHANGE-07` uses HORIZON-CHANGE-06. Eighteen
   adverse originals refuse changed target, observable, initial, threshold,
   window, report, authority or law. Exercise the independent step cap.
-- `GL-W43-LANG01-HORIZON-AUDIT` uses HORIZON-CHANGE-07. Bind the exact
-  original byte pairs, context documents, mathematical proofs and control
-  output, then record the remaining release and physical scope.
+- `GL-W43-LANG01-HORIZON-AUDIT` uses HORIZON-CHANGE-07. The
+  [doubling-map evidence ledger](../release/formal-handoffs/GL-W43-LANG01/local-long-horizon-targets.json)
+  pins the five accepted originals, context references, eighteen
+  typed refusals and the real orbit, volume and finite-window proofs.
+  Installed correspondence and general mixing or model evidence remain open.
+- `GL-W43-LANG01-DF04-SCOPE` uses HORIZON-AUDIT, LIMITS-AUDIT and
+  GL-W43-A03-AUDIT. Identify the DF04 typed method boundary, original
+  model ports, timed exchanges and exact nontemporal constraints.
+  Record the separate follow-on tasks for statistical attempts and resources.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

@@ -1,12 +1,14 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-HORIZON-CHANGE-07"
+      "GL-W43-LANG01-HORIZON-AUDIT",
+      "GL-W43-A03-AUDIT",
+      "GL-W43-LANG01-LIMITS-AUDIT"
     ],
-    "exit_evidence": "Audited five positives, eighteen refusals and next independently actionable DF04 task.",
-    "procedure": "Pin all exact original request/report bytes and the separately referenced contexts. Record the executed cases, proof and control identities and distinguish mathematical authority from installed and physical scope.",
-    "source": "tests/lean/accept/DoublingHorizon.lean",
-    "task": "GL-W43-LANG01-HORIZON-AUDIT"
+    "exit_evidence": "A dependency-ordered implementation slice and explicit original-input and independent reference contract.",
+    "procedure": "Scope typed temporal and static method calls, exact coupled matrix/port semantics, retained stochastic attempts, separate resource and numerical evidence and claim-specific authority for DF04.",
+    "source": "lean/GeoLean/Dynamics/ScientificSchedule.lean",
+    "task": "GL-W43-LANG01-DF04-SCOPE"
   },
   "exact_selected_target_certificate": {
     "audit": {
@@ -132,6 +134,187 @@
     "source_sha256": "sha256:3bc34d15147c5a31869572d4aa9a9df0f6662d1de0547271de694e890195c9ed",
     "statement": "Normalized Haar volume on the unit additive circle has total probability one and is invariant under the exact doubling map. The canonical angle integrates to one-half, including after every iterate when the initial law is uniform.",
     "task": "GL-W43-LANG01-HORIZON-CHANGE-02"
+  },
+  "local_horizon_audit": {
+    "candidate_revision": "280ba5855a0512c47b64bc58463d311e4734507e",
+    "checked_scope": "Original strict data and separate exact trajectory, invariant law, nonstationary history and finite transition claims from the unit-circle doubling map. The 0 orbit and the mean 1/2 genuinely differ under their selected initial and ensemble premises.",
+    "context_inventory": [
+      {
+        "bytes": 71,
+        "path": "tests/fixtures/doubling_horizon/canonical-angle.txt",
+        "sha256": "sha256:4badcf390317823081d4569ce6db01c85870329b5877cb5ef25e1c5049015926"
+      },
+      {
+        "bytes": 59,
+        "path": "tests/fixtures/doubling_horizon/doubling-map.txt",
+        "sha256": "sha256:f1cf9ea2d0e56a738e64be51a22f9f44faf98bdfd5130fa03a2771cf0387bde4"
+      },
+      {
+        "bytes": 93,
+        "path": "tests/fixtures/doubling_horizon/exact-orbit-assumptions.txt",
+        "sha256": "sha256:1e0d05ba48cd926d0eb9e3f46a8f4a2b6885dcaa4a77008b7c32a7959eb0177e"
+      },
+      {
+        "bytes": 52,
+        "path": "tests/fixtures/doubling_horizon/initial-quarter.txt",
+        "sha256": "sha256:acc271cc4abcad19412f8d9bb94f2af5d30d1b99bd513293ff275d03ba5b4765"
+      },
+      {
+        "bytes": 50,
+        "path": "tests/fixtures/doubling_horizon/initial-zero.txt",
+        "sha256": "sha256:4305caf2b750cb81cc21cbe863c0594f4e0a8e837c167b7eda591adc49711ed2"
+      },
+      {
+        "bytes": 65,
+        "path": "tests/fixtures/doubling_horizon/uniform-initial-law.txt",
+        "sha256": "sha256:a11deaf46eb6c464d649d784d34de5c14fa192c68d89d9d9494a1e2af827a2fc"
+      },
+      {
+        "bytes": 86,
+        "path": "tests/fixtures/doubling_horizon/uniform-law-assumptions.txt",
+        "sha256": "sha256:a5a01ec7ba7d49e5ae944981c1dedc700faba424262e636867a20fe92dfd8fd2"
+      }
+    ],
+    "depends_on": [
+      "GL-W43-LANG01-HORIZON-CHANGE-07"
+    ],
+    "executable_adverse_count": 18,
+    "executable_positive_count": 5,
+    "fixture": {
+      "bytes": 6123,
+      "path": "tests/lean/accept/DoublingHorizon.lean",
+      "sha256": "sha256:373feaf6214cf84d8fc0a62a769a039d0dd8ccd7a16045eefa918ec6b93379ac"
+    },
+    "fixture_diagnostic_sha256": "sha256:9df0459e32239cfcaa727b245ae2f330b725762e4e6c65474056e543cd8c2011",
+    "fixture_object_sha256": "sha256:7fb655ef0e0e67fd1353dde44b6b381b29bc48194800c53b2bd7ee6af2cab870",
+    "mathlib_dependency_build": "lake -Kjobs=2 build +Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic +Mathlib.Dynamics.Ergodic.AddCircle",
+    "original_cases": [
+      {
+        "contexts": {
+          "assumptions": "tests/fixtures/doubling_horizon/exact-orbit-assumptions.txt",
+          "initial_or_law": "tests/fixtures/doubling_horizon/initial-quarter.txt",
+          "model": "tests/fixtures/doubling_horizon/doubling-map.txt",
+          "observable": "tests/fixtures/doubling_horizon/canonical-angle.txt"
+        },
+        "expected": {
+          "kind": "first_hit",
+          "offset": 1
+        },
+        "report": {
+          "bytes": 761,
+          "path": "tests/fixtures/doubling_horizon/first-crossing-packet.json",
+          "sha256": "sha256:fbea76f10a99c361d5f2114de49cd18802393344f67991a06beaaa63198c86c1"
+        },
+        "request": {
+          "bytes": 721,
+          "path": "tests/fixtures/doubling_horizon/first-crossing-request.json",
+          "sha256": "sha256:1ab642dea845ae2d0be4da87054cc936c5e5591094d838f606fc217713441135"
+        }
+      },
+      {
+        "contexts": {
+          "assumptions": "tests/fixtures/doubling_horizon/exact-orbit-assumptions.txt",
+          "initial_or_law": "tests/fixtures/doubling_horizon/initial-quarter.txt",
+          "model": "tests/fixtures/doubling_horizon/doubling-map.txt",
+          "observable": "tests/fixtures/doubling_horizon/canonical-angle.txt"
+        },
+        "expected": {
+          "kind": "history",
+          "values": [
+            "1/4",
+            "1/2",
+            "0/1"
+          ]
+        },
+        "report": {
+          "bytes": 758,
+          "path": "tests/fixtures/doubling_horizon/quarter-history-packet.json",
+          "sha256": "sha256:a670c5a6c0d27396a9f41f0b0bc0e57bf493057f8ae2eb524e124e3a1ad38587"
+        },
+        "request": {
+          "bytes": 702,
+          "path": "tests/fixtures/doubling_horizon/quarter-history-request.json",
+          "sha256": "sha256:81f8af12363a04cf52bcac131ba867e4cc59c8cfdd7cd098187156e476b83684"
+        }
+      },
+      {
+        "contexts": {
+          "assumptions": "tests/fixtures/doubling_horizon/exact-orbit-assumptions.txt",
+          "initial_or_law": "tests/fixtures/doubling_horizon/initial-quarter.txt",
+          "model": "tests/fixtures/doubling_horizon/doubling-map.txt",
+          "observable": "tests/fixtures/doubling_horizon/canonical-angle.txt"
+        },
+        "expected": {
+          "kind": "first_hit",
+          "offset": null
+        },
+        "report": {
+          "bytes": 760,
+          "path": "tests/fixtures/doubling_horizon/trimmed-no-hit-packet.json",
+          "sha256": "sha256:d4330af209a50753d58574768afbb2b3a30c07a8a4d0d05c3a54d0c90c5fb03c"
+        },
+        "request": {
+          "bytes": 717,
+          "path": "tests/fixtures/doubling_horizon/trimmed-no-hit-request.json",
+          "sha256": "sha256:bcac0ed1713242374889acc6c14b2ca295c1262c66e1b43b0ee59a3a215e5fa8"
+        }
+      },
+      {
+        "contexts": {
+          "assumptions": "tests/fixtures/doubling_horizon/uniform-law-assumptions.txt",
+          "initial_or_law": "tests/fixtures/doubling_horizon/uniform-initial-law.txt",
+          "model": "tests/fixtures/doubling_horizon/doubling-map.txt",
+          "observable": "tests/fixtures/doubling_horizon/canonical-angle.txt"
+        },
+        "expected": {
+          "kind": "angular_mean",
+          "value": "1/2"
+        },
+        "report": {
+          "bytes": 696,
+          "path": "tests/fixtures/doubling_horizon/uniform-mean-packet.json",
+          "sha256": "sha256:d49e6c6fed94a685a62c6be2548cd30b09259de9e622d4c1a0e5c1d56a9558e6"
+        },
+        "request": {
+          "bytes": 650,
+          "path": "tests/fixtures/doubling_horizon/uniform-mean-request.json",
+          "sha256": "sha256:9f4b9f5f96d9159790dd825234407e8eab26440a574c7fd561de75c3ea1329fd"
+        }
+      },
+      {
+        "contexts": {
+          "assumptions": "tests/fixtures/doubling_horizon/exact-orbit-assumptions.txt",
+          "initial_or_law": "tests/fixtures/doubling_horizon/initial-zero.txt",
+          "model": "tests/fixtures/doubling_horizon/doubling-map.txt",
+          "observable": "tests/fixtures/doubling_horizon/canonical-angle.txt"
+        },
+        "expected": {
+          "kind": "constant_orbit",
+          "value": "0/1"
+        },
+        "report": {
+          "bytes": 715,
+          "path": "tests/fixtures/doubling_horizon/zero-orbit-packet.json",
+          "sha256": "sha256:9178b6b71e6e2d64f9649c9357f46ba77be93a7417f975198a1b23c8ccdfae86"
+        },
+        "request": {
+          "bytes": 667,
+          "path": "tests/fixtures/doubling_horizon/zero-orbit-request.json",
+          "sha256": "sha256:bd4a29eda85ad883b86d0d10fbfb5727d915bb0a88007c3f001649f21d68f00a"
+        }
+      }
+    ],
+    "remaining": [
+      "Independent scientific model correspondence beyond the exact normalized map and its canonical angle.",
+      "Installed acceptance and exact formal W41-A01 and W42-A03 handoff admissions.",
+      "General mixing rates, nearby-trajectory shadowing, error propagation for approximate orbits and observational inference outside the specified exact profile."
+    ],
+    "source": {
+      "bytes": 21856,
+      "path": "lean/GeoLean/Dynamics/DoublingHorizon.lean",
+      "sha256": "sha256:b03302ef5c241d86dc7f7e4599f1d404113d1725224195c85dccc146ed94992e"
+    },
+    "task": "GL-W43-LANG01-HORIZON-AUDIT"
   },
   "ordered_finite_history_and_first_crossing": {
     "audit": {
