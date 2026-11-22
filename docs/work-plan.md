@@ -461,10 +461,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A03-CHANGE-06` lifts numerical invariance to the typed FEM
   report. The original declaration and dimensional compatibility remain
   exact, and the actual target agrees.
-- `GL-W38-A03-CHANGE-07` uses CHANGE-06 and CHANGE-04. In
-  `VariationalTargetSignatures.lean`, check two original coefficient
-  lists and radii against the same model, density, frame, and parameter.
-  Audit the unchanged typed context and actual target.
+- `GL-W38-A03-CHANGE-07` checks distinct coefficient lists and
+  distinct energy and output radii. With the original model, density,
+  frame, and parameter fixed, the typed declaration, compatibility, and
+  target all agree.
+- `GL-W38-A03-READY` uses the seven changes and both fixtures. Pin the
+  sources, compiler, import archive, and matching W04 scoped audit.
+  Record the replay commands and remaining physical and installed
+  prerequisites.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
