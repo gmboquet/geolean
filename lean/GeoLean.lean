@@ -56,6 +56,7 @@ import GeoLean.Dynamics.RegimeWindowStatistics
 import GeoLean.Dynamics.TwoReservoirTransit
 import GeoLean.Dynamics.DerivativeMeaning
 import GeoLean.Dynamics.ModelRelationLimits
+import GeoLean.Dynamics.DoublingHorizon
 import GeoLean.Dynamics.RegisteredFEMReplay
 import GeoLean.Dynamics.E2EForwardPublication
 import GeoLean.Statistics.ProcedureCoverage

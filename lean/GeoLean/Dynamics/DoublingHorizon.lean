@@ -5,6 +5,8 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.Tactic
 import GeoLean.General.ScientificTypes
+import GeoLean.Scientific.Measures
+import GeoLean.Wire.Fields
 
 /-! Distinct exact trajectory, law and finite-window targets on the unit circle. -/
 namespace GeoLean.Dynamics.DoublingHorizon
@@ -297,6 +299,8 @@ theorem Certificate.mathematical_result {selected : Declaration} {packet : Packe
   exact Target.report_sound certificate.admitted
 
 inductive Failure where
+  | requestRejected
+  | packetRejected
   | scopeMismatch
   | inadmissibleTarget
   | metricMismatch
@@ -324,6 +328,142 @@ def check (selected : Declaration) (packet : Packet) (maximumSteps : ℕ) :
     else .error .inadmissibleTarget
   else .error .scopeMismatch
 
+open GeoLean.Wire
+
+private def source? (value : Value) : Option SourceIndex := do
+  let fields ← Fields.object? ["sha256", "bytes"] value
+  let .string digest ← Fields.field? fields "sha256" | none
+  let bytes ← Fields.natural? 9223372036854775807 (← Fields.field? fields "bytes")
+  guard (GeoLean.Scientific.Measures.digestSyntax digest ∧ 0 < bytes)
+  return ⟨digest, bytes⟩
+
+private def rational := Fields.rational? 256
+private def step? := Fields.natural? 65535
+
+private def tagged? : Value → Option Value
+  | .object fields => Fields.field? fields "kind"
+  | _ => none
+
+private def window? (value : Value) : Option Window := do
+  let fields ← Fields.object? ["first", "count"] value
+  return ⟨← step? (← Fields.field? fields "first"), ← step? (← Fields.field? fields "count")⟩
+
+private def target? (value : Value) : Option Target := do
+  match ← tagged? value with
+  | .string "same_initial" =>
+    let fields ← Fields.object? ["kind", "initial"] value
+    return .sameInitial (← rational (← Fields.field? fields "initial"))
+  | .string "uniform_mean" =>
+    let _ ← Fields.object? ["kind"] value
+    return .uniformMean
+  | .string "finite_history" =>
+    let fields ← Fields.object? ["kind", "initial", "window"] value
+    return .finiteHistory (← rational (← Fields.field? fields "initial"))
+      (← window? (← Fields.field? fields "window"))
+  | .string "first_crossing" =>
+    let fields ← Fields.object? ["kind", "initial", "threshold", "window"] value
+    return .firstCrossing (← rational (← Fields.field? fields "initial"))
+      (← rational (← Fields.field? fields "threshold")) (← window? (← Fields.field? fields "window"))
+  | _ => none
+
+private def metric? : Value → Option Metric
+  | .string "exact_angle" => some .exactAngle
+  | .string "absolute_error" => some .absoluteError
+  | _ => none
+
+private def transient? : Value → Option Transient
+  | .string "retain_from_initial" => some .retainFromInitial
+  | .string "not_applicable" => some .notApplicable
+  | value => do
+    let fields ← Fields.object? ["drop_before"] value
+    return .dropBefore (← step? (← Fields.field? fields "drop_before"))
+
+private def law? : Value → Option LawStatus
+  | .string "no_stationarity_assumed" => some .noStationarityAssumed
+  | .string "uniform_invariant" => some .uniformInvariant
+  | .string "mixing_rate_claimed" => some .mixingRateClaimed
+  | _ => none
+
+private def authority? : Value → Option Authority
+  | .string "exact_orbit" => some .exactOrbit
+  | .string "invariant_probability" => some .invariantProbability
+  | .string "exact_history" => some .exactHistory
+  | .string "exact_crossing" => some .exactCrossing
+  | .string "nearby_shadowing" => some .nearbyShadowing
+  | .string "stability_trend" => some .stabilityTrend
+  | _ => none
+
+def decodeDeclaration (value : Value) : Option Declaration := do
+  let fields ← Fields.object? ["model", "observable", "initial_or_law", "assumptions",
+    "target", "metric", "transient", "law_status", "authority"] value
+  return ⟨← source? (← Fields.field? fields "model"), ← source? (← Fields.field? fields "observable"),
+    ← source? (← Fields.field? fields "initial_or_law"), ← source? (← Fields.field? fields "assumptions"),
+    ← target? (← Fields.field? fields "target"), ← metric? (← Fields.field? fields "metric"),
+    ← transient? (← Fields.field? fields "transient"), ← law? (← Fields.field? fields "law_status"),
+    ← authority? (← Fields.field? fields "authority")⟩
+
+def decodeReport (value : Value) : Option Report := do
+  match ← tagged? value with
+  | .string "constant_orbit" =>
+    let fields ← Fields.object? ["kind", "value"] value
+    return .constantOrbit (← rational (← Fields.field? fields "value"))
+  | .string "angular_mean" =>
+    let fields ← Fields.object? ["kind", "value"] value
+    return .angularMean (← rational (← Fields.field? fields "value"))
+  | .string "history" =>
+    let fields ← Fields.object? ["kind", "values"] value
+    return .history (← Fields.array? rational (← Fields.field? fields "values"))
+  | .string "first_hit" =>
+    let fields ← Fields.object? ["kind", "offset"] value
+    let offset ← match ← Fields.field? fields "offset" with
+      | .null => some none
+      | number => some <$> step? number
+    return .firstHit offset
+  | _ => none
+
+def decodeRequest (value : Value) : Option Declaration := do
+  let fields ← Fields.object? ["format", "declaration"] value
+  Fields.literal? "geolean-long-horizon-request/1" (← Fields.field? fields "format")
+  decodeDeclaration (← Fields.field? fields "declaration")
+
+def decodePacket (value : Value) : Option Packet := do
+  let fields ← Fields.object? ["format", "declaration", "report"] value
+  Fields.literal? "geolean-long-horizon-report/1" (← Fields.field? fields "format")
+  return ⟨← decodeDeclaration (← Fields.field? fields "declaration"),
+    ← decodeReport (← Fields.field? fields "report")⟩
+
+structure OriginalCertificate (requestBytes packetBytes : List UInt8)
+    (limits : Limits) (maximumSteps : ℕ) where
+  requested : Declaration
+  packet : Packet
+  original_request : Fields.decodeBytes decodeRequest requestBytes limits = some requested
+  original_packet : Fields.decodeBytes decodePacket packetBytes limits = some packet
+  checked : Certificate requested packet maximumSteps
+
+def replay (requestBytes packetBytes : List UInt8) (limits : Limits) (maximumSteps : ℕ) :
+    Except Failure (OriginalCertificate requestBytes packetBytes limits maximumSteps) :=
+  match originalRequest : Fields.decodeBytes decodeRequest requestBytes limits with
+  | none => .error .requestRejected
+  | some requested =>
+    match originalPacket : Fields.decodeBytes decodePacket packetBytes limits with
+    | none => .error .packetRejected
+    | some packet =>
+      (check requested packet maximumSteps).map
+        (fun checked => ⟨requested, packet, originalRequest, originalPacket, checked⟩)
+
+theorem OriginalCertificate.original_documents {requestBytes packetBytes : List UInt8} {limits : Limits}
+    {maximumSteps : ℕ} (certificate : OriginalCertificate requestBytes packetBytes limits maximumSteps) :
+    (∃ value, Grammar.ByteDocument requestBytes value ∧ Grammar.Admissible limits requestBytes value ∧
+      decodeRequest value = some certificate.requested) ∧
+    (∃ value, Grammar.ByteDocument packetBytes value ∧ Grammar.Admissible limits packetBytes value ∧
+      decodePacket value = some certificate.packet) :=
+  ⟨Fields.decodeBytes_sound certificate.original_request, Fields.decodeBytes_sound certificate.original_packet⟩
+
+theorem OriginalCertificate.mathematical_result {requestBytes packetBytes : List UInt8} {limits : Limits}
+    {maximumSteps : ℕ} (certificate : OriginalCertificate requestBytes packetBytes limits maximumSteps) :
+    certificate.packet.report.Sound certificate.requested.target :=
+  certificate.checked.mathematical_result
+
 #print axioms angle_real
 #print axioms angle_measurable
 #print axioms rational_advance_exact
@@ -337,5 +477,7 @@ def check (selected : Declaration) (packet : Packet) (maximumSteps : ℕ) :
 #print axioms Window.firstCrossing_sound
 #print axioms Target.report_sound
 #print axioms Certificate.mathematical_result
+#print axioms OriginalCertificate.original_documents
+#print axioms OriginalCertificate.mathematical_result
 
 end GeoLean.Dynamics.DoublingHorizon
