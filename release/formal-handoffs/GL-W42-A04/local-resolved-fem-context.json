@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W42-A04-CHANGE-01"
+      "GL-W42-A04-CHANGE-02"
     ],
-    "exit_evidence": "One exact source-bound proposition for real original context and mathematical claim, with safe projection to the existing interface.",
-    "procedure": "Add an original-byte composed theorem carrying resolved context plus original mathematical enclosures and allow existing formal consumers to recover their unchanged original proof scope.",
-    "source": "lean/GeoLean/FEM/MixedSquareReplay.lean",
-    "task": "GL-W42-A04-CHANGE-02"
+    "exit_evidence": "Ordinary local kernel proof generation constructs and audits the resolved original typed context.",
+    "procedure": "Emit and audit the actual resolved original result via the existing owned proof generator. Keep existing exact enclosure consumers working through the checked projection.",
+    "source": "geolean/core/mixed_square_native.py",
+    "task": "GL-W42-A04-CHANGE-03"
   },
   "format": "geolean-local-resolved-fem-context/1",
   "resolved_mixed_fem_context": {
@@ -31,6 +31,38 @@
     "source_sha256": "sha256:3a1dd8e16834cb910cb0cc52ca7048c81672a353014e74af49a76a7116f13aa8",
     "statement": "The accepted real mixed FEM context retains the entire exact original mesh, exact material and boundary records, Dirichlet values, actual loads, derived row and QoI of the independent request. The continuum measure is the restricted volume of those physical cells.",
     "task": "GL-W42-A04-CHANGE-01"
+  },
+  "resolved_two_original_byte_fem_enclosures": {
+    "audit": {
+      "GeoLean.FEM.MixedSquareReplay.ResolvedFromOriginal.source_enclosures": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.MixedSquareReplay.resolved_original_enclosures": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "70aad0bb71b666cdcce557db0d66234a0a4af1b3",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W42ResolvedMixedOriginals.olean PROJECT/lean/GeoLean/FEM/MixedSquareReplay.lean",
+    "compiled_object_sha256": "sha256:188a4e571034e5473ee943a622745741bbf9ed0f098a8f02e17174ed55fe1fd1",
+    "depends_on": [
+      "GL-W42-A04-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/FEM/MixedSquareReplay.lean",
+    "source_sha256": "sha256:bbc1d62773a89d0f8bbc5d00aaca29cd6ad710fb3119fa3bba54cd06b4bc07a4",
+    "statement": "The original report and independent request bytes jointly imply the same exact resolved material, boundary, real measure, assembled solver and continuum output evidence. The prior named enclosure is a projection of the complete checked original.",
+    "task": "GL-W42-A04-CHANGE-02"
   },
   "scope": {
     "contracts": [
