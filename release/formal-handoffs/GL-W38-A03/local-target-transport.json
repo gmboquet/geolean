@@ -1,12 +1,13 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W38-A03-CHANGE-02",
       "GL-W38-A03-CHANGE-01"
     ],
-    "exit_evidence": "An audited target-mode equivalence for witness-backed injective output transport.",
-    "procedure": "Prove the two target modes are preserved in both directions by a scalar map injective on the source output set. Separate existence from uniqueness and require actual image membership.",
+    "exit_evidence": "A typed transport constructor with a named theorem for its exact declared mode and original output image.",
+    "procedure": "Combine the checked state transport and its scalar output image with mode preservation. Construct a destination ResolvedVariationalTarget carrying the original mode and the supplied destination source and output map.",
     "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-A03-CHANGE-02"
+    "task": "GL-W38-A03-CHANGE-03"
   },
   "exact_output_image": {
     "audit": {
@@ -41,6 +42,27 @@
     "task": "GL-W38-A03-CHANGE-01"
   },
   "format": "geolean-local-target-transport/1",
+  "output_mode_image": {
+    "audit": {
+      "GeoLean.General.TargetMode.valid_image_iff": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "92e32cea3d2b878b3ff8a7a3d8b226c314ae9cba",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38TargetModeTransportPinned.olean PROJECT/lean/GeoLean/General/ScientificTypes.lean",
+    "compiled_object_sha256": "sha256:b0e6eb9b6a943a952157d8ec40aa8fa1e799b20ed25e333a1dba391efbefb212",
+    "depends_on": [
+      "GL-W38-A03-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:1f64e14ddccbef074f4fc43cd64bf105e4868f02a97b769511428a522cf349f4",
+    "statement": "A map injective on the actual output set preserves both set-valued nonemptiness and unique-mode existence and uniqueness in either direction.",
+    "task": "GL-W38-A03-CHANGE-02"
+  },
   "scope": {
     "check": "W38-A03",
     "local_upstream_audit": {
@@ -57,5 +79,15 @@
     "source_revision": "333af4faa3635828084cece88d0ee3a2c02ac554",
     "source_sha256": "sha256:2445abe3aac27817b53824463aefd17e8ba9468bcbef37fd798e9b46febc34ef",
     "task": "GL-W38-A03-SCOPE"
+  },
+  "standalone_baseline_suite": {
+    "accepted_proofs": 38,
+    "command": "python3 -B tools/check_lean.py --lake LAKE",
+    "diagnostic_sha256": "sha256:82ddff426a8a9b5c343e2da911440675ac72872af4a9465240ab27b310410c5c",
+    "expected_rejections": 17,
+    "matched_source_fixture_and_runner_files": 784,
+    "named_axiom_audits": 301,
+    "scope": "Full GeoLean suite before the new target-transport definitions. Current individual transport modules compiled separately.",
+    "source_revision": "333af4faa3635828084cece88d0ee3a2c02ac554"
   }
 }

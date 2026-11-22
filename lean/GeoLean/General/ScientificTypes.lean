@@ -709,6 +709,23 @@ def TargetMode.Valid {Output : Type} (mode : TargetMode) (values : Set Output) :
   | .unique => ∃! value, value ∈ values
   | .setValued => values.Nonempty
 
+/-- Injectivity on the actual output set preserves either declared target mode. -/
+theorem TargetMode.valid_image_iff {α β : Type} (mode : TargetMode)
+    {values : Set α} {convert : α → β} (injective : Set.InjOn convert values) :
+    mode.Valid (convert '' values) ↔ mode.Valid values := by
+  cases mode with
+  | setValued => simp [TargetMode.Valid]
+  | unique =>
+    change (∃! value, value ∈ convert '' values) ↔ ∃! value, value ∈ values
+    constructor
+    · rintro ⟨_, ⟨source, member, rfl⟩, unique⟩
+      refine ⟨source, member, fun other otherMember => ?_⟩
+      exact injective otherMember member (unique (convert other) ⟨other, otherMember, rfl⟩)
+    · rintro ⟨source, member, unique⟩
+      refine ⟨convert source, ⟨source, member, rfl⟩, ?_⟩
+      rintro _ ⟨other, otherMember, rfl⟩
+      rw [unique other otherMember]
+
 structure ResolvedVariationalTarget {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (model : VariationalModel V) where
   source : SourceIndex
@@ -873,6 +890,7 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms ResolvedAffineUnit.difference_offset
 #print axioms ResolvedAffineUnit.point_reading_roundtrip
 #print axioms ResolvedAffineUnit.difference_reading_roundtrip
+#print axioms TargetMode.valid_image_iff
 #print axioms ResolvedVariationalTarget.mode_holds
 #print axioms ResolvedVariationalTarget.nonunique_requires_setValued
 #print axioms ResolvedVariationalTarget.values_nonempty
