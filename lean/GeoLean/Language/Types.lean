@@ -541,6 +541,27 @@ theorem SourcedExpr.checked_comparison_context {sourced : SourcedExpr} {left rig
     exact ⟨span, denoted, checkPure_comparison_indices leftTyped rightTyped accepted⟩
   · contradiction
 
+theorem SourcedExpr.checked_interval_context {sourced : SourcedExpr} {lower upper : Expr}
+    {resultType : Ty} {result : Value}
+    {leftUnit rightUnit : Unit} {leftFrame rightFrame : Option FrameId}
+    {leftCoordinate rightCoordinate : Option CoordinateId} {leftTime rightTime : Option TimeId}
+    (original : sourced.expression = .interval lower upper)
+    (lowerTyped : typeOf lower = some (.quantity leftUnit leftFrame leftCoordinate leftTime))
+    (upperTyped : typeOf upper = some (.quantity rightUnit rightFrame rightCoordinate rightTime))
+    (accepted : sourced.checkPure = some (resultType, result)) :
+    sourced.span.Valid = true ∧ denote sourced.expression = some result ∧
+      leftUnit.type = rightUnit.type ∧ leftFrame = rightFrame ∧
+      leftCoordinate = rightCoordinate ∧ leftTime = rightTime ∧
+      resultType = .interval (.quantity ⟨leftUnit.type, 1, 0⟩ leftFrame leftCoordinate leftTime) := by
+  unfold SourcedExpr.checkPure at accepted
+  split at accepted
+  · rename_i span
+    rw [original] at accepted ⊢
+    obtain ⟨unit, frame, coordinate, time, resultType, denoted⟩ :=
+      checkPure_interval_indices lowerTyped upperTyped accepted
+    exact ⟨span, denoted, unit, frame, coordinate, time, resultType⟩
+  · contradiction
+
 /-- Empirical premises remain explicit and are never transformed into validity. -/
 structure EmpiricalAssumption where
   identity : AssumptionId
@@ -693,6 +714,7 @@ def nativeContract : Bool :=
 #print axioms SourcedExpr.checked_comparison_context
 #print axioms inferInterval_quantity_indices
 #print axioms checkPure_interval_indices
+#print axioms SourcedExpr.checked_interval_context
 #print axioms positive_array_type
 #print axioms positive_affine_denotation
 #print axioms positive_interval

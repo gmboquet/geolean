@@ -33,14 +33,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-LANG01-CHANGE-04",
-      "GL-W38-LANG01-CHANGE-07",
-      "GL-W38-LANG01-CHANGE-08"
+      "GL-W38-LANG01-CHANGE-08",
+      "GL-W38-LANG01-CHANGE-09"
     ],
-    "exit_evidence": "For any accepted sourced interval, the span is valid, exact endpoint indices and normal type are retained, and the pure denotation is unchanged.",
-    "procedure": "Apply the existing pure interval index theorem through the sourced expression entry and retain the original span and evaluated endpoints.",
-    "source": "lean/GeoLean/Language/Types.lean",
-    "task": "GL-W38-LANG01-CHANGE-09"
+    "exit_evidence": "The normal sourced checker returns exact normalized endpoints and rejects both independent edits.",
+    "procedure": "Replay the accepted original interval with a bounded source span. Change only that span and independently change one endpoint context.",
+    "source": "tests/lean/accept/TypedQuantityContext.lean",
+    "task": "GL-W38-LANG01-CHANGE-10"
   },
   "exact_original_quantity_comparison_typing": {
     "audit": {
@@ -425,6 +424,31 @@
     "source_revision": "b6835710b7eaea9bb6fe760c3ec3c8d24e151856",
     "source_sha256": "sha256:25c63ca54d3ce40d24d19df79da80378d7c69a3eb4c972d6d7a76af976f459dc",
     "task": "GL-W38-LANG01-CHANGE-06"
+  },
+  "sourced_interval_context": {
+    "audit": {
+      "GeoLean.Language.TypedIR.SourcedExpr.checked_interval_context": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "5facb5e8bd8cab16b43a722046c2d60f3d6cbaa8",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38SourcedIntervalContext.olean PROJECT/lean/GeoLean/Language/Types.lean",
+    "compiled_object_sha256": "sha256:840d3263ccb3ccee064d4104440b2d449fd3b34afb91c3f956de0abd55fe5d66",
+    "depends_on": [
+      "GL-W38-LANG01-CHANGE-04",
+      "GL-W38-LANG01-CHANGE-07",
+      "GL-W38-LANG01-CHANGE-08"
+    ],
+    "source": "lean/GeoLean/Language/Types.lean",
+    "source_sha256": "sha256:1ef0d25557a4affb70e269f13c4902b8f87668c833d20486179fab642605e20b",
+    "statement": "Accepted sourced quantity intervals retain the original valid span, exact endpoint measure and reference indices, normalized interval type, and ordinary denotation.",
+    "task": "GL-W38-LANG01-CHANGE-09"
   },
   "standalone_suite_through_probability_age_and_language": {
     "accepted_proofs": 52,
