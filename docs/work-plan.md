@@ -443,9 +443,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-45` implements the total function norm checker
   for the original weight and regularity rules. The proof retains a
   positive weight for an accepted energy norm.
-- `GL-W38-A01-CHANGE-46` depends on CHANGE-45. In
-  `General/ScientificTypes.lean`, prove the exact source, kind, and
-  weight of a successful check and preserve its H1 requirement.
+- `GL-W38-A01-CHANGE-46` binds the accepted norm to its source, kind,
+  and weight. An accepted energy input retains the H1 requirement.
+- `GL-W38-A01-CHANGE-47` uses CHANGE-45 and CHANGE-46. In
+  `FunctionNormSource.lean`, check the original H1 energy and unweighted
+  Euclidean cases. Refuse zero weight, missing weight, and an energy
+  request on a non-H1 space.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
