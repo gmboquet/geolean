@@ -1,0 +1,29 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W38-A03-SCOPE"
+    ],
+    "exit_evidence": "A named output-image theorem depending only on actual solution transport and checked output compatibility.",
+    "procedure": "Lift the existing exact solution-set transport to an arbitrary scalar output map defined on source solutions. Preserve the current equal-output result as the identity specialization.",
+    "source": "lean/GeoLean/Scientific/VariationalTransport.lean",
+    "task": "GL-W38-A03-CHANGE-01"
+  },
+  "format": "geolean-local-target-transport/1",
+  "scope": {
+    "check": "W38-A03",
+    "local_upstream_audit": {
+      "path": "release/formal-handoffs/GL-W04-A01/local-predicate-decoder.json",
+      "sha256": "sha256:dd328c8bf7055c6e98ab8f7813a9417879191deb01ae4b9be2a2a29ab8597b95",
+      "task": "GL-W04-A01-AUDIT"
+    },
+    "open": [
+      "Physical and frame calibration require independently justified interpretation.",
+      "Candidate handoff requires matching original source identities and W04."
+    ],
+    "selected_formal_claim": "Actual variational output sets transport under checked inverse map, form and load equations, and output compatibility on the source solution set.",
+    "source": "lean/GeoLean/Scientific/VariationalTransport.lean",
+    "source_revision": "333af4faa3635828084cece88d0ee3a2c02ac554",
+    "source_sha256": "sha256:2445abe3aac27817b53824463aefd17e8ba9468bcbef37fd798e9b46febc34ef",
+    "task": "GL-W38-A03-SCOPE"
+  }
+}
