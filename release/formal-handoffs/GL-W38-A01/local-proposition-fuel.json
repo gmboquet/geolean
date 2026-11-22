@@ -13,15 +13,6 @@
   "build_command": "lake build +GeoLean.Wire.Graph.EnvelopeCodec +GeoLean.Wire.Scientific.Claims.ClaimCompleteness",
   "compiled_object_sha256": "sha256:6d0775c9f2585a7b4a9f70dcaddea4e7fba30746a1552364fbdfd6309051152b",
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
-  "continuation": {
-    "depends_on": [
-      "GL-W38-A01-CHANGE-03"
-    ],
-    "exit_evidence": "An audited statement byte admission equivalence.",
-    "procedure": "Compose exact statement decoding with sound and complete byte grammar acceptance and resource limits.",
-    "source": "lean/GeoLean/Wire/Scientific/Claims/ClaimCompleteness.lean",
-    "task": "GL-W38-A01-CHANGE-04"
-  },
   "depends_on": [
     "GL-W38-A01-SCOPE"
   ],
@@ -58,6 +49,11 @@
     "statement": "Decoding yields a valid proposition with its exact original encoding if and only if its syntax height is strictly below the supplied fuel. The proof handles all proposition constructors.",
     "task": "GL-W38-A01-CHANGE-02"
   },
+  "remaining_obligations": [
+    "Scoped original statement fixture replay",
+    "Fuel for referenced statements and semantic elaboration",
+    "Scientific constructor families and installed candidate correspondence"
+  ],
   "source": "lean/GeoLean/Wire/Graph/EnvelopeCodec.lean",
   "source_sha256": "sha256:81e31542e23bfbc21a47df0db5b48e005e2b8248023b7652320508aae9596542",
   "statement": {
@@ -82,6 +78,29 @@
     "source_sha256": "sha256:a57bec95ece27012df3215ed969436cb5561ac2bca77595a6a6591273c676be6",
     "statement": "Acceptance of a statement is equivalent to exact original encoding, a valid context and proposition, and syntax height below the supplied fuel.",
     "task": "GL-W38-A01-CHANGE-03"
+  },
+  "statement_bytes": {
+    "audit": {
+      "GeoLean.Scientific.Claims.decodeStatementBytes_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c37aa3ba6559b97016a1857d115725d9556926db",
+    "build_command": "lake build +GeoLean.Wire.Scientific.Claims.ClaimCompleteness",
+    "compiled_object_sha256": "sha256:897f14d260d9947d1165851119c35ebffbe02b36f90f83f36f5a913446eb7539",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Wire/Scientific/Claims/ClaimCompleteness.lean",
+    "source_sha256": "sha256:bc6c132467275d1cdb7f659e034b8e952c4c780848079744199207a5c31b8fee",
+    "statement": "Original statement bytes are admitted exactly when they spell the selected statement under the verified grammar, satisfy input resources, and admit its exact context and syntax fuel.",
+    "task": "GL-W38-A01-CHANGE-04"
   },
   "task": "GL-W38-A01-CHANGE-01"
 }
