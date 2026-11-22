@@ -1861,9 +1861,12 @@ formal consumers and preserve original theorem statements and provenance.
   exact transition and history evidence under the normalized doubling map.
   The [horizon evidence ledger](../release/formal-handoffs/GL-W43-LANG01/local-long-horizon-targets.json)
   states the inputs and remaining formal dependencies.
-- `GL-W43-LANG01-HORIZON-CHANGE-01` uses HORIZON-SCOPE. Define the doubling
-  map on the unit additive circle and its scalar observation in `[0,1)`.
-  Prove an exact rational step and orbit agree with the real dynamics.
+- `GL-W43-LANG01-HORIZON-CHANGE-01` uses HORIZON-SCOPE. The rational
+  modulo step and every exact selected orbit agree with the real unit
+  circle map. The canonical scalar observation at initial zero is always zero.
+- `GL-W43-LANG01-HORIZON-CHANGE-02` uses HORIZON-CHANGE-01. Check
+  invariance of normalized Haar volume and integrate the same scalar angle
+  over that law. Derive its one-half mean independently of the zero orbit.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
