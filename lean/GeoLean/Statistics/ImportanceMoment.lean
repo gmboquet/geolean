@@ -1,10 +1,11 @@
 import GeoLean.Statistics.Importance
 import Mathlib.MeasureTheory.Measure.WithDensity
+import Mathlib.Probability.Moments.Variance
 
 /-! Event-local importance weighting with a finite moment instead of a uniform bound. -/
 namespace GeoLean.Statistics.ImportanceMoment
 
-open MeasureTheory Set
+open MeasureTheory ProbabilityTheory Set
 open scoped ENNReal
 
 variable {Ω : Type*} [MeasurableSpace Ω]
@@ -46,9 +47,45 @@ theorem EventDensity.expected_weight {target proposal : Measure Ω} {event : Set
   rw [integral_toReal witness.density_measurable.aemeasurable witness.density_finite, ← total]
   rfl
 
+noncomputable def EventDensity.draw {target proposal : Measure Ω} {event : Set Ω}
+    (witness : EventDensity target proposal event) {n : ℕ}
+    (i : Fin n) (sample : Fin n → Ω) : ℝ :=
+  witness.weight (sample i)
+
+theorem EventDensity.draw_memLp {target proposal : Measure Ω} [IsProbabilityMeasure proposal] {event : Set Ω}
+    (witness : EventDensity target proposal event) (square : MemLp witness.weight 2 proposal)
+    {n : ℕ} (i : Fin n) : MemLp (witness.draw i) 2 (Importance.samples proposal n) :=
+  square.comp_measurePreserving (measurePreserving_eval (fun _ : Fin n => proposal) i)
+
+theorem EventDensity.draw_variance {target proposal : Measure Ω} [IsProbabilityMeasure proposal] {event : Set Ω}
+    (witness : EventDensity target proposal event) {n : ℕ} (i : Fin n) :
+    variance (witness.draw i) (Importance.samples proposal n) = variance witness.weight proposal :=
+  (measurePreserving_eval (fun _ : Fin n => proposal) i).variance_fun_comp witness.weight_measurable.aemeasurable
+
+theorem EventDensity.draw_expectation {target proposal : Measure Ω} [IsProbabilityMeasure proposal] {event : Set Ω}
+    (witness : EventDensity target proposal event) {n : ℕ} (i : Fin n) :
+    (∫ sample, witness.draw i sample ∂Importance.samples proposal n) = target.real event := by
+  let μ := Importance.samples proposal n
+  have preserving : MeasurePreserving (fun sample : Fin n → Ω => sample i) μ proposal :=
+    measurePreserving_eval _ i
+  have expectation := integral_map (μ := μ) preserving.measurable.aemeasurable
+    witness.weight_measurable.aestronglyMeasurable
+  rw [preserving.map_eq, witness.expected_weight] at expectation
+  exact expectation.symm
+
+theorem EventDensity.draw_independent {target proposal : Measure Ω} [IsProbabilityMeasure proposal] {event : Set Ω}
+    (witness : EventDensity target proposal event) (n : ℕ) :
+    iIndepFun (fun i : Fin n => witness.draw i) (Importance.samples proposal n) :=
+  iIndepFun_pi (μ := fun _ : Fin n => proposal) (X := fun _ => witness.weight)
+    (fun _ => witness.weight_measurable.aemeasurable)
+
 #print axioms EventDensity.weight_measurable
 #print axioms EventDensity.event_local_support
 #print axioms EventDensity.no_missing_target_mass
 #print axioms EventDensity.expected_weight
+#print axioms EventDensity.draw_memLp
+#print axioms EventDensity.draw_variance
+#print axioms EventDensity.draw_expectation
+#print axioms EventDensity.draw_independent
 
 end GeoLean.Statistics.ImportanceMoment

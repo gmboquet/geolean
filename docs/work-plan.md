@@ -1963,9 +1963,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-RARE-CHANGE-01` uses RARE-SCOPE. The exact event-target
   restriction is the proposal with its finite density. Prove local
   support and its real expected weight equals the target probability.
-- `GL-W44-A01-RARE-CHANGE-02` uses RARE-CHANGE-01. Under the selected
-  proposal product law, prove each draw retains square integrability,
-  expectation and variance. Expose product-coordinate independence.
+- `GL-W44-A01-RARE-CHANGE-02` uses RARE-CHANGE-01. Each actual product
+  projection retains its square moment, expectation and variance under
+  the explicitly independent proposal law.
+- `GL-W44-A01-RARE-CHANGE-03` uses RARE-CHANGE-02. Prove square
+  integrability of the selected sample mean, its exact expectation, and
+  its variance divided by the positive registered count.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
