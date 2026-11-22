@@ -2,6 +2,7 @@ import GeoLean.General.SourceCorrespondence
 
 namespace GeoLean.FunctionNormSourceFixture
 open GeoLean.General MeasureTheory
+open scoped Matrix
 
 private def source : SourceIndex := ⟨"function-norm", 0⟩
 private def frame : CoordinateFrame := ⟨⟨"norm-frame", 0⟩, "reference", 2⟩
@@ -90,6 +91,44 @@ theorem euclidean_and_energy_have_no_measured_value :
         (fun norm => norm.l2SquaredValue pointMeasure field) = some none := by
   constructor <;> rfl
 
+private def energyNorm : FunctionNorm finiteSpace :=
+  ⟨source, .energy, some 2, by decide, by decide⟩
+
+private noncomputable def energyMeasure : Measure (Fin 2 → ℝ) := .dirac 0
+
+private def energyOperator (_ : Fin 2 → ℝ) : Matrix (Fin 2) (Fin 2) ℝ := 1
+private def energyGradient (_ : Fin 2 → ℝ) : Fin 2 → ℝ := ![2, -1]
+
+theorem weighted_energy_over_original_measure :
+    energyNorm.energySquaredValue energyMeasure energyOperator energyGradient = some 10 := by
+  have accepted : FunctionNorm.check source finiteSpace .energy (some 2) = some energyNorm := rfl
+  have densityExact : (quadraticDiffusionFields energyOperator energyGradient).density = fun _ => 5 := by
+    funext point
+    norm_num [quadraticDiffusionFields, GeoLean.General.PhysicalChart.DiffusionFields.density,
+      energyOperator, energyGradient, dotProduct, Fin.sum_univ_two]
+  have integrable : Integrable (quadraticDiffusionFields energyOperator energyGradient).density
+      energyMeasure := by
+    rw [densityExact]
+    unfold energyMeasure
+    exact integrable_const _
+  have positive : ∀ᵐ point ∂energyMeasure,
+      0 ≤ (quadraticDiffusionFields energyOperator energyGradient).density point := by
+    rw [densityExact]
+    exact Filter.Eventually.of_forall fun _ => by norm_num
+  have result := (FunctionNorm.checked_energy_squared accepted energyMeasure
+    energyOperator energyGradient integrable positive).2.2.2.2.1
+  rw [result, densityExact, integral_const]
+  norm_num [energyMeasure, Measure.real]
+
+theorem incompatible_norms_have_no_energy_value :
+    (FunctionNorm.check source finiteSpace .euclidean none).map
+        (fun norm => norm.energySquaredValue energyMeasure energyOperator energyGradient) = some none ∧
+      (FunctionNorm.check source finiteSpace .l2Squared (some 2)).map
+        (fun norm => norm.energySquaredValue energyMeasure energyOperator energyGradient) = some none := by
+  constructor <;> rfl
+
+#print axioms weighted_energy_over_original_measure
+#print axioms incompatible_norms_have_no_energy_value
 #print axioms weighted_l2_over_original_measure
 #print axioms changed_l2_weight_refused
 #print axioms euclidean_and_energy_have_no_measured_value
