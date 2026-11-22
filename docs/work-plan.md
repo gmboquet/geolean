@@ -863,9 +863,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-E2E01-CHANGE-06` depends on CHANGE-05. The owned original
   decoder retains exact grammar and limits, ordered dates, and each
   selected real temporal support from the actual context bytes.
-- `GL-W38-E2E01-CHANGE-07` depends on CHANGE-05 and CHANGE-06. In
-  `tests/lean/accept/SharedChronologyContext.lean`, check two ordered
-  exact original date rows. Refuse swapped order and a changed epoch.
+- `GL-W38-E2E01-CHANGE-07` depends on CHANGE-05 and CHANGE-06.
+  Two original-byte date rows retain the exact original order and
+  four actual supports. Swapped order and changed epoch are refused.
+  [Shared chronology fixture](../tests/lean/accept/SharedChronologyContext.lean)
+- `GL-W38-E2E01-CHANGE-08` depends on CHANGE-06 and CHANGE-07.
+  Audit the exact original chronology and the hostile replays.
+  Record the separate physical and installed context obligations.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.
