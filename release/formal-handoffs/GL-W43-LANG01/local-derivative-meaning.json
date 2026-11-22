@@ -33,12 +33,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-FIXTURE-POSITIVE"
+      "GL-W43-LANG01-FIXTURE-POSITIVE",
+      "GL-W43-LANG01-FIXTURE-NEGATIVE"
     ],
-    "exit_evidence": "Executable semantic and original-byte controls for separate derivative and forward authority.",
-    "procedure": "Replay the same eligible originals under insufficient independent forward or derivative limits. Tamper exact scope, derivative assertion, unrelated authority fields, physical unit or analytical profile and observe typed refusal.",
-    "source": "tests/lean/accept/DerivativeMeaning.lean",
-    "task": "GL-W43-LANG01-FIXTURE-NEGATIVE"
+    "exit_evidence": "Commit-pinned scoped derivative audit and clear remaining language and formal handoff scope.",
+    "procedure": "Pin both original byte documents, the typed scope, real derivative proof, independent reference and exact refusal results. Record the scoped nature of this SCL-115 increment and all remaining W43 language obligations.",
+    "source": "lean/GeoLean/Dynamics/DerivativeMeaning.lean",
+    "task": "GL-W43-LANG01-AUDIT"
   },
   "exact_request_and_derivative_originals": {
     "audit": {
@@ -64,6 +65,48 @@
     "task": "GL-W43-LANG01-CHANGE-04"
   },
   "format": "geolean-local-derivative-meaning/1",
+  "negative_lost_derivative_authority_controls": {
+    "audit": {
+      "GeoLean.DerivativeMeaningFixture.analytic_primal_and_model_derivatives_match_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DerivativeMeaningFixture.exact_endpoint_errors_are_independent": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DerivativeMeaningFixture.reported_derivative_cap_does_not_follow_from_the_forward_cap": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f3c5f1645497c39366f075fa28161c9b16f05ac7",
+    "command": "lake env lean -j 1 --tstack=65536 --root=EVIDENCE -o W43DerivativeNegative.olean EVIDENCE/tests/lean/accept/DerivativeMeaning.lean",
+    "depends_on": [
+      "GL-W43-LANG01-FIXTURE-POSITIVE"
+    ],
+    "diagnostic_sha256": "sha256:c403132df6e1c18dd03a25996813d9f190c3d57353b7f04fca02058b090cbd5f",
+    "object_sha256": "sha256:9b1740aa8a9158e9ee52036f3609c0e611a520a9b4e7b745dc7026515333b869",
+    "scope": "Fourteen original-byte controls distinguish independent forward and derivative tolerance failures, wrong analytical form or lost error, changed primal, domain or variable, unsupported event notion, surrogate relation, wrong derivative dimensions, fabricated evidence in each of the three nonapplicable slots, and a missing slot.",
+    "source": "tests/lean/accept/DerivativeMeaning.lean",
+    "source_sha256": "sha256:8118cb8ecd65e984dea170f9283cae25c19c4011b92f7c2c9cbee1ba9ea27150",
+    "task": "GL-W43-LANG01-FIXTURE-NEGATIVE"
+  },
   "owned_real_quadratic_analytic_derivative": {
     "audit": {
       "GeoLean.Dynamics.DerivativeMeaning.Quadratic.derivative_unique": {

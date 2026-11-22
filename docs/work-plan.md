@@ -1815,8 +1815,11 @@ formal consumers and preserve original theorem statements and provenance.
   independently retained original documents decode. The true forward
   and derivative errors attain 1/100 and 1/5, respectively.
 - `GL-W43-LANG01-FIXTURE-NEGATIVE` uses the positive fixture. Refuse
-  borrowed forward tolerance, wrong derivative form, altered domain,
-  source, derivative notion, approximation relation or effect.
+  borrowed forward tolerance, false derivative form and lost error,
+  changed source or interval, unsupported notion or approximation,
+  wrong dimensions and fabricated or missing applicability.
+- `GL-W43-LANG01-AUDIT` uses both original replays. Pin the exact
+  mathematical support, independent references and fourteen controls.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
