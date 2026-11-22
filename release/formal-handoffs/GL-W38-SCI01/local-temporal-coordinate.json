@@ -358,13 +358,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-SCI01-CHANGE-13",
-      "GL-W38-SCI01-CHANGE-14"
+      "GL-W38-SCI01-CHANGE-14",
+      "GL-W38-SCI01-CHANGE-15"
     ],
-    "exit_evidence": "A named theorem proves actual strict chronological order between distinct affine endpoints on the entire original support.",
-    "procedure": "Prove the strict analogue of the endpoint ordering lemma for an actual positive gap throughout the exact real interval. Use both original strict inequalities and no uniform date assumption.",
-    "source": "lean/GeoLean/Statistics/ChronologyAffineCells.lean",
-    "task": "GL-W38-SCI01-CHANGE-15"
+    "exit_evidence": "The named contact proof distinguishes continuous and hiatus alternatives within the exact original registered support.",
+    "procedure": "Invert the accepted original adjacent segment contact. Prove that continuous contacts preserve equal depths and ages, while the exact original strict hiatus checks give a strict age gap for every real parameter.",
+    "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "task": "GL-W38-SCI01-CHANGE-16"
   },
   "exact_temporal_measure_pushforward": {
     "audit": {
@@ -782,5 +782,38 @@
     "matched_source_fixture_and_runner_files": 796,
     "named_axiom_audits": 301,
     "source_revision": "2196f85ac501a9c64ab355d286bc3e7b22e127b7"
+  },
+  "standalone_suite_through_probability_age_and_language": {
+    "accepted_proofs": 52,
+    "command": "python3 -B tools/check_lean.py --lake LAKE",
+    "diagnostic_sha256": "sha256:f8ac89101ebac0098da393fcd26cec4a5aab3516df22628665d95f8d173403e7",
+    "expected_rejections": 17,
+    "matched_source_fixture_and_runner_files": 798,
+    "named_axiom_audits": 301,
+    "source_revision": "78b7e5526d0f19af1441081e0eecee7938a52144"
+  },
+  "strict_affine_chronology_endpoint_gap": {
+    "audit": {
+      "GeoLean.Statistics.ChronologyAffineCells.affine_strict_order_on_interval": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "015b3a794cae2468a3cc2cc9c10a2d8d408b4398",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38StrictChronologyPinned.olean PROJECT/lean/GeoLean/Statistics/ChronologyAffineCells.lean",
+    "compiled_object_sha256": "sha256:6f9e92ea58d1654ff34e925a9d95680d9f0c90c4dee80edd521b3e2da7f7e2be",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-13",
+      "GL-W38-SCI01-CHANGE-14"
+    ],
+    "source": "lean/GeoLean/Statistics/ChronologyAffineCells.lean",
+    "source_sha256": "sha256:4a823a875b4943485d426f3366a328bb65c40cf0531a1a305fdad410971020d9",
+    "statement": "Two strict original affine endpoint inequalities imply an actual strict chronological gap at every real parameter of the exact interval.",
+    "task": "GL-W38-SCI01-CHANGE-15"
   }
 }
