@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A01-RARE-CHANGE-12"
+      "GL-W44-A01-RARE-AUDIT"
     ],
-    "exit_evidence": "A candidate-pinned local rare-event handoff with open actual-study and installed validation and the next bounded-real original audit.",
-    "procedure": "Verify exact final implementation and reference model identities, every original selected and submitted document and context, the verified quantitative and essential unboundedness results and each successful and adverse replay.",
-    "source": "tests/lean/accept/ImportanceMoment.lean",
-    "task": "GL-W44-A01-RARE-AUDIT"
+    "exit_evidence": "A bounded-real original replay and universal/application distinction consistent with the existing typed proof-program method.",
+    "procedure": "Review the exact original source-witness ingress for the registered general bounded-real law, then use the same certificate on a non-atomic exact continuous sample and independently bounded numerical execution.",
+    "source": "lean/GeoLean/Statistics/BoundedIIDSource.lean",
+    "task": "GL-W44-A01-BOUNDED-SCOPE"
   },
   "event_local_support_and_likelihood_expectation": {
     "audit": {
@@ -167,6 +167,185 @@
     "source_sha256": "sha256:2f2256fe3c4ffb323d5a24cdf581df33dba2c697b42a48b12233d734e223770c",
     "statement": "The sample mean is the exact normalized sum of the selected proposal coordinates. It remains square integrable, has expectation equal to the target probability and has variance exactly equal to single-draw variance divided by the positive count.",
     "task": "GL-W44-A01-RARE-CHANGE-03"
+  },
+  "local_unbounded_importance_audit": {
+    "candidate_revision": "0b10b349086d2153e1ee5969e0ceb8afae4431c8",
+    "context_inventory": [
+      {
+        "bytes": 103,
+        "path": "tests/fixtures/importance_moment/density-warrant.txt",
+        "sha256": "sha256:f25bc8ccf14c59db6e6f84afa3f387c44698d56bb16f04f60be4063eb369d480"
+      },
+      {
+        "bytes": 62,
+        "path": "tests/fixtures/importance_moment/draw-closed-first.txt",
+        "sha256": "sha256:704f231c8babdce49fd2022d99a7e4e739e3722a025676ecba270c7ebc8e80c6"
+      },
+      {
+        "bytes": 72,
+        "path": "tests/fixtures/importance_moment/draw-closed-second.txt",
+        "sha256": "sha256:5da018f185f40fb8901f80c29365439da93367010ef545dd5a5136cf8941ab23"
+      },
+      {
+        "bytes": 61,
+        "path": "tests/fixtures/importance_moment/draw-empty-first.txt",
+        "sha256": "sha256:dc63756b3352bdce7f696dafd5876756e3f0f710f4f00c7211df3cfdfde0da5f"
+      },
+      {
+        "bytes": 69,
+        "path": "tests/fixtures/importance_moment/draw-empty-second.txt",
+        "sha256": "sha256:2631a49f1109b3c3ddf7d566d3edb1cfc289d33e3befc0c0fb6b47353425ee0d"
+      },
+      {
+        "bytes": 91,
+        "path": "tests/fixtures/importance_moment/enclosure-rule.txt",
+        "sha256": "sha256:86749b68fbc44bc8cc06f5059f3977c67279c098c82c622c3681f7bc6dee3044"
+      },
+      {
+        "bytes": 60,
+        "path": "tests/fixtures/importance_moment/event.txt",
+        "sha256": "sha256:7ca09b8e447f5021bb1a888544feb29c036c3f8f72effe70defd4f1ce7c04d1f"
+      },
+      {
+        "bytes": 58,
+        "path": "tests/fixtures/importance_moment/moment-warrant.txt",
+        "sha256": "sha256:5d9f1c492cdf45a9abf5c511a8bdf8876da3c140c8693af1ffd47181d7559b1d"
+      },
+      {
+        "bytes": 76,
+        "path": "tests/fixtures/importance_moment/proposal-law.txt",
+        "sha256": "sha256:f13888d612fc68e4b11894293715bdce48c449ebf62967e80d16cd2b294ffc7c"
+      },
+      {
+        "bytes": 78,
+        "path": "tests/fixtures/importance_moment/target-law.txt",
+        "sha256": "sha256:f8ab2f222630a241fad58850dd7012ce72c793ca909812c64b8c89cb7f198828"
+      }
+    ],
+    "depends_on": [
+      "GL-W44-A01-RARE-CHANGE-12"
+    ],
+    "exact_reference": {
+      "closed_report": [
+        "1/4",
+        "1/1"
+      ],
+      "closed_report_contains_target": false,
+      "conditional_risk_upper": "9/256",
+      "proposal_weights_essentially_unbounded": true,
+      "second_moment": "9/32",
+      "selected_cap": "1/20",
+      "target_probability": "1/8"
+    },
+    "executable_adverse_count": 18,
+    "executable_positive_count": 3,
+    "fixture": {
+      "bytes": 8530,
+      "path": "tests/lean/accept/ImportanceMoment.lean",
+      "sha256": "sha256:05532efebb96d8e56c1c13536c8dacf7a7086949110cb39f14d8cebee2a96e96"
+    },
+    "fixture_diagnostic_sha256": "sha256:3b42eedf8d7a8d8348b08bf75e2b98573c35080a7f46c61a7cf761c9a779f467",
+    "fixture_object_sha256": "sha256:c6f57854bfedbc62d69af94caed6a115adca622b4ec25191df26fd8d3f38f76c",
+    "original_cases": [
+      {
+        "context_by_role": {
+          "density": "tests/fixtures/importance_moment/density-warrant.txt",
+          "enclosure": "tests/fixtures/importance_moment/enclosure-rule.txt",
+          "event": "tests/fixtures/importance_moment/event.txt",
+          "moment": "tests/fixtures/importance_moment/moment-warrant.txt",
+          "proposal_law": "tests/fixtures/importance_moment/proposal-law.txt",
+          "target_law": "tests/fixtures/importance_moment/target-law.txt"
+        },
+        "ordered_original_draws": [],
+        "report": {
+          "bytes": 812,
+          "path": "tests/fixtures/importance_moment/conditional-risk.json",
+          "sha256": "sha256:7f2191dffb5085de1ccbe22ed3431945ed8bf672576cae93613198f3be0178ab"
+        },
+        "request": {
+          "bytes": 791,
+          "path": "tests/fixtures/importance_moment/conditional-request.json",
+          "sha256": "sha256:a482419f967d277562320a414808a8fb60c15ffcd4b1b81ac4a13e2fda87b6df"
+        },
+        "result": "9/256"
+      },
+      {
+        "context_by_role": {
+          "density": "tests/fixtures/importance_moment/density-warrant.txt",
+          "enclosure": "tests/fixtures/importance_moment/enclosure-rule.txt",
+          "event": "tests/fixtures/importance_moment/event.txt",
+          "moment": "tests/fixtures/importance_moment/moment-warrant.txt",
+          "proposal_law": "tests/fixtures/importance_moment/proposal-law.txt",
+          "target_law": "tests/fixtures/importance_moment/target-law.txt"
+        },
+        "ordered_original_draws": [
+          "tests/fixtures/importance_moment/draw-closed-first.txt",
+          "tests/fixtures/importance_moment/draw-closed-second.txt"
+        ],
+        "report": {
+          "bytes": 1138,
+          "path": "tests/fixtures/importance_moment/observed-closed.json",
+          "sha256": "sha256:14f9db393ece18c8d93049b5c7883888c928a59509ce6acf8623b0ed6101913d"
+        },
+        "request": {
+          "bytes": 788,
+          "path": "tests/fixtures/importance_moment/observed-request.json",
+          "sha256": "sha256:21c9b0f4f12bbbac156d1458e8223affc9aa01703206958218f86c5c219dfcc6"
+        },
+        "result": {
+          "lower": "1/4",
+          "upper": "1/1"
+        }
+      },
+      {
+        "context_by_role": {
+          "density": "tests/fixtures/importance_moment/density-warrant.txt",
+          "enclosure": "tests/fixtures/importance_moment/enclosure-rule.txt",
+          "event": "tests/fixtures/importance_moment/event.txt",
+          "moment": "tests/fixtures/importance_moment/moment-warrant.txt",
+          "proposal_law": "tests/fixtures/importance_moment/proposal-law.txt",
+          "target_law": "tests/fixtures/importance_moment/target-law.txt"
+        },
+        "ordered_original_draws": [
+          "tests/fixtures/importance_moment/draw-empty-first.txt",
+          "tests/fixtures/importance_moment/draw-empty-second.txt"
+        ],
+        "report": {
+          "bytes": 1116,
+          "path": "tests/fixtures/importance_moment/observed-empty.json",
+          "sha256": "sha256:0c55e8e2d48264d33700c2de64e466aaf1b4913b95ee7829593e72d36cb58724"
+        },
+        "request": {
+          "bytes": 788,
+          "path": "tests/fixtures/importance_moment/observed-request.json",
+          "sha256": "sha256:21c9b0f4f12bbbac156d1458e8223affc9aa01703206958218f86c5c219dfcc6"
+        },
+        "result": "empty"
+      }
+    ],
+    "remaining": [
+      "Actual study target and proposal admission, original independent application witness and producer measurement evidence.",
+      "Installed and prerequisite handoff qualification.",
+      "Adaptive and dependent proposal extensions with separately proved moments, stopping and joint-event semantics."
+    ],
+    "sources": [
+      {
+        "bytes": 11402,
+        "path": "lean/GeoLean/Statistics/ImportanceMoment.lean",
+        "sha256": "sha256:005d9c4ba7ac1f1939d7a83907cbe1141e8e35f37b2a6034151ef10f0513affd"
+      },
+      {
+        "bytes": 15389,
+        "path": "lean/GeoLean/Statistics/ImportanceMomentSource.lean",
+        "sha256": "sha256:684355ab92325aaf0d586dee60a9134960c1f2bc921abbf980be6d3eedf3e6c5"
+      },
+      {
+        "bytes": 10165,
+        "path": "lean/GeoLean/Statistics/PowerLawRareEvent.lean",
+        "sha256": "sha256:abde970f02616e806dbddf40c292d82b46da8c0c17c97016cc412925bfa40afc"
+      }
+    ],
+    "task": "GL-W44-A01-RARE-AUDIT"
   },
   "normalized_continuous_proposal_and_target": {
     "audit": {
