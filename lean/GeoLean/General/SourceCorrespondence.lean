@@ -1,4 +1,5 @@
 import GeoLean.General.ScientificTypes
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-! Exact source/request correspondence and authority-preserving migration. -/
 namespace GeoLean.General
@@ -83,6 +84,31 @@ theorem FunctionNorm.checked_weighted_euclidean_squared {source : SourceIndex}
   rw [exactKind, exactWeight] at positive
   exact ⟨exactSource, positive, by simp [finiteSquaredValue, exactKind, exactWeight]⟩
 
+/-- Weighted L² magnitude of a real scalar field over the selected measure. -/
+noncomputable def FunctionNorm.l2SquaredValue {space : FunctionSpace} (norm : FunctionNorm space)
+    {Point : Type*} [MeasurableSpace Point] (measure : MeasureTheory.Measure Point)
+    (field : Point → ℝ) : Option ℝ :=
+  match norm.kind, norm.weight with
+  | .l2Squared, some weight => some ((weight : ℝ) * ∫ point, field point ^ 2 ∂measure)
+  | _, _ => none
+
+theorem FunctionNorm.checked_l2_squared {source : SourceIndex} {space : FunctionSpace}
+    {weight : ℚ} {norm : FunctionNorm space}
+    (accepted : check source space .l2Squared (some weight) = some norm)
+    {Point : Type*} [MeasurableSpace Point] (measure : MeasureTheory.Measure Point)
+    (field : Point → ℝ) (integrable : MeasureTheory.Integrable (fun point => field point ^ 2) measure) :
+    norm.source = source ∧ 0 < weight ∧
+      MeasureTheory.Integrable (fun point => (weight : ℝ) * field point ^ 2) measure ∧
+      norm.l2SquaredValue measure field = some (∫ point, (weight : ℝ) * field point ^ 2 ∂measure) ∧
+      0 ≤ ∫ point, (weight : ℝ) * field point ^ 2 ∂measure := by
+  obtain ⟨exactSource, exactKind, exactWeight⟩ := check_source accepted
+  have positive := norm.weight_valid
+  rw [exactKind, exactWeight] at positive
+  have nonnegative : (0 : ℝ) ≤ (weight : ℝ) := by exact_mod_cast (le_of_lt positive : 0 ≤ weight)
+  refine ⟨exactSource, positive, integrable.const_mul _, ?_, ?_⟩
+  · simp [l2SquaredValue, exactKind, exactWeight, MeasureTheory.integral_const_mul]
+  · exact MeasureTheory.integral_nonneg fun point => mul_nonneg nonnegative (sq_nonneg (field point))
+
 /-- Reports retain procedure semantics. There is no field or constructor that
 turns realized coverage into deterministic fixed-target membership. -/
 structure CoverageReport (Procedure : Type) where
@@ -142,6 +168,7 @@ theorem ingress_limits_exact (first second : IngressRoute)
 #print axioms ScientificSpace.checked_vector_type
 #print axioms FunctionNorm.checked_euclidean_squared
 #print axioms FunctionNorm.checked_weighted_euclidean_squared
+#print axioms FunctionNorm.checked_l2_squared
 #print axioms requested_claim_is_denoted
 #print axioms report_denotation
 #print axioms migration_preserves_authority
