@@ -2189,9 +2189,14 @@ formal consumers and preserve original theorem statements and provenance.
   binds 57 original files, two reports, 30 typed refusals and the
   selected-risk counterexample. Actual physical blocks, independent
   chronology and deployment conditional validity remain open.
-- `GL-W44-SCI01-SCOPE` selects original shared archive, chronology,
-  calibration, observation and forcing lineage for a single joint
-  interpretation with variable resolution, censoring and adaptive reuse.
+- `GL-W44-SCI01-SCOPE` selects original shared archive, random chronology,
+  calibration, forcing and observation lineage. The
+  [joint proxy ledger](../release/formal-handoffs/GL-W44-SCI01/local-joint-proxy-inference.json)
+  specifies bounded variable resolution, censoring, joint inference and
+  exact original proof and replay tasks.
+- `GL-W44-SCI01-CHANGE-01` uses SCI01-SCOPE. Bind shared physical and
+  scientific origins, ordered attempts and the effective inference units.
+  Re-encoding a specimen or archive preserves its unit.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
