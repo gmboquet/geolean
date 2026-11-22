@@ -98,13 +98,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A05-CHANGE-14",
-      "GL-W38-A05-CHANGE-20"
+      "GL-W38-A05-CHANGE-15",
+      "GL-W38-A05-CHANGE-21"
     ],
-    "exit_evidence": "Lean audits the restricted actual measure identities for both exact chart maps and every measurable original region.",
-    "procedure": "Use both inverse and continuity proofs to build real homeomorphisms for both arities. Prove that mapping a measure restricted to an original measurable region restricts the mapped measure to the exact chart image. Instantiate with the original Lebesgue determinant factors.",
+    "exit_evidence": "The audited real integrals use precisely the original source region and exact derived destination region under the preserved determinant factor.",
+    "procedure": "Generalize the existing exact integral scaling proof to selected source and destination measures. Use the proven map of restricted original Lebesgue measures to derive actual bounded-region pullback integrability and integral equality for both chart arities.",
     "source": "lean/GeoLean/General/PhysicalChart.lean",
-    "task": "GL-W38-A05-CHANGE-21"
+    "task": "GL-W38-A05-CHANGE-22"
   },
   "finite_chart_matrix": {
     "audit": {
@@ -306,6 +306,39 @@
     "source_sha256": "sha256:0b6019843147889aa21f4d78a40b6948567b17fbcb6ba124bcf46e181e0c9796",
     "statement": "Both original actual real charts have a continuous inverse built from the exact matrix inverse and translation. Both inverse compositions hold on all real points.",
     "task": "GL-W38-A05-CHANGE-20"
+  },
+  "real_chart_restricted_measure_both_arities": {
+    "audit": {
+      "GeoLean.General.PhysicalChart.Chart.map_restrict_volume_fin": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.map_restrict_volume_fin": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "df91d618d77e821d10dd20019601c42102fdf462",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ChartRegionPinned.olean PROJECT/lean/GeoLean/General/PhysicalChart.lean",
+    "compiled_object_sha256": "sha256:db37aaf796446f9c3b63b7258f441a1d6c8bba7d7ba8e69cc492499f2866f395",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-14",
+      "GL-W38-A05-CHANGE-20"
+    ],
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_sha256": "sha256:d1d95955c3b3aec0402088a6826236e81f193d2ad1c29b5a06029fbc8aecd232",
+    "statement": "The actual real affine homeomorphisms map original restricted Lebesgue measure to Lebesgue measure restricted to the exact real chart image, with the original reciprocal absolute determinant.",
+    "task": "GL-W38-A05-CHANGE-21"
   },
   "real_chart_three_axis": {
     "audit": {

@@ -384,6 +384,31 @@ theorem Chart.realMapFin_inverse (chart : Chart) (point : Fin 2 → ℝ) :
 theorem Chart.continuous_realInverseMapFin (chart : Chart) : Continuous chart.realInverseMapFin :=
   continuous_affineInverse chart.realMatrix chart.realTranslation
 
+noncomputable def Chart.realHomeomorphism (chart : Chart) : (Fin 2 → ℝ) ≃ₜ (Fin 2 → ℝ) where
+  toFun := chart.realMapFin
+  invFun := chart.realInverseMapFin
+  left_inv := chart.realInverseMapFin_map
+  right_inv := chart.realMapFin_inverse
+  continuous_toFun := chart.continuous_realMapFin
+  continuous_invFun := chart.continuous_realInverseMapFin
+
+private theorem map_restrict_homeomorphism {X : Type*} [TopologicalSpace X]
+    [MeasurableSpace X] [BorelSpace X] (map : X ≃ₜ X) (measure : Measure X) (region : Set X) :
+    Measure.map map (measure.restrict region) = (Measure.map map measure).restrict (map '' region) := by
+  ext target measurable
+  rw [map.measurableEmbedding.map_apply, Measure.restrict_apply (map.continuous.measurable measurable),
+    Measure.restrict_apply measurable, map.measurableEmbedding.map_apply,
+    Set.preimage_inter, Set.preimage_image_eq _ map.injective]
+
+/-- Original restricted volume transports to the exact real chart image. -/
+theorem Chart.map_restrict_volume_fin (chart : Chart) (region : Set (Fin 2 → ℝ)) :
+    Measure.map chart.realMapFin (volume.restrict region) =
+      ENNReal.ofReal |(chart.matrix.det : ℝ)⁻¹| • volume.restrict (chart.realMapFin '' region) := by
+  have mapped := map_restrict_homeomorphism chart.realHomeomorphism volume region
+  change Measure.map chart.realMapFin (volume.restrict region) =
+    (Measure.map chart.realMapFin volume).restrict (chart.realMapFin '' region) at mapped
+  rw [mapped, chart.map_volume_fin, Measure.restrict_smul]
+
 def Chart.inverseMap (chart : Chart) (physical : Vector2) : Vector2 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
 
@@ -727,6 +752,22 @@ theorem Chart3.realMapFin_inverse (chart : Chart3) (point : Fin 3 → ℝ) :
 theorem Chart3.continuous_realInverseMapFin (chart : Chart3) : Continuous chart.realInverseMapFin :=
   continuous_affineInverse chart.realMatrix chart.translation.realCoordinates
 
+noncomputable def Chart3.realHomeomorphism (chart : Chart3) : (Fin 3 → ℝ) ≃ₜ (Fin 3 → ℝ) where
+  toFun := chart.realMapFin
+  invFun := chart.realInverseMapFin
+  left_inv := chart.realInverseMapFin_map
+  right_inv := chart.realMapFin_inverse
+  continuous_toFun := chart.continuous_realMapFin
+  continuous_invFun := chart.continuous_realInverseMapFin
+
+theorem Chart3.map_restrict_volume_fin (chart : Chart3) (region : Set (Fin 3 → ℝ)) :
+    Measure.map chart.realMapFin (volume.restrict region) =
+      ENNReal.ofReal |(chart.matrix.det : ℝ)⁻¹| • volume.restrict (chart.realMapFin '' region) := by
+  have mapped := map_restrict_homeomorphism chart.realHomeomorphism volume region
+  change Measure.map chart.realMapFin (volume.restrict region) =
+    (Measure.map chart.realMapFin volume).restrict (chart.realMapFin '' region) at mapped
+  rw [mapped, chart.map_volume_fin, Measure.restrict_smul]
+
 def Chart3.inverseMap (chart : Chart3) (physical : Vector3) : Vector3 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
 
@@ -884,6 +925,7 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Chart.realInverseMapFin_map
 #print axioms Chart.realMapFin_inverse
 #print axioms Chart.continuous_realInverseMapFin
+#print axioms Chart.map_restrict_volume_fin
 #print axioms Chart.inverseMap_map
 #print axioms Chart.signed_volume_orientation
 #print axioms Chart.gradient_pullback
@@ -906,6 +948,7 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Chart3.realInverseMapFin_map
 #print axioms Chart3.realMapFin_inverse
 #print axioms Chart3.continuous_realInverseMapFin
+#print axioms Chart3.map_restrict_volume_fin
 #print axioms Chart3.inverseMap_map
 #print axioms Chart3.signed_volume_orientation
 #print axioms Chart3.gradient_pullback
