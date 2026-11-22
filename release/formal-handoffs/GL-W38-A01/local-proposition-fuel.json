@@ -154,13 +154,14 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-35",
-      "GL-W38-A01-CHANGE-36"
+      "GL-W38-A01-CHANGE-37",
+      "GL-W38-A01-CHANGE-36",
+      "GL-W38-A01-CHANGE-35"
     ],
-    "exit_evidence": "A named exact output typing rule and a success equivalence for the total checker.",
-    "procedure": "Add the total contract? type check. Match original input frame, domain and extent. Admit exactly the existing typed contraction on success and refuse every mismatched triple.",
-    "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-A01-CHANGE-37"
+    "exit_evidence": "A named kernel-audited typed contraction value and three mismatched-input controls.",
+    "procedure": "Check a 2-by-2 matrix against the exact input type and original vector values. Verify the output values and product dimension. Independently refuse changed input frame, domain and extent.",
+    "source": "tests/lean/accept/TypedTensorContraction.lean",
+    "task": "GL-W38-A01-CHANGE-38"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -1378,6 +1379,35 @@
     "task": "GL-W38-A01-CHANGE-17"
   },
   "task": "GL-W38-A01-CHANGE-01",
+  "tensor_contraction_admission": {
+    "audit": {
+      "GeoLean.General.TensorType.contract_accepts": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TensorType.contract_exact": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "703a5f7a56f551391830d535f7f969b0831856cc",
+    "build_command": "lake build +GeoLean.General.ScientificTypes",
+    "compiled_object_sha256": "sha256:802bf8d42d074413b4f5bcf60f209cfaaa778c57604d28e50d1fe38f7aa95de5",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-35",
+      "GL-W38-A01-CHANGE-36"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:5760cb2352eb7a6a37fd2d08bbfe5da8ba6ad9d6dbc0a107df202500cb7f5ba6",
+    "statement": "The total checker accepts precisely equal original columns, input frame and input domain, and returns exactly the existing typed contraction result.",
+    "task": "GL-W38-A01-CHANGE-37"
+  },
   "tensor_contraction_indices": {
     "audit": {
       "GeoLean.General.TensorType.contract_indices": {
