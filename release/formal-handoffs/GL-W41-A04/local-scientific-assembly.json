@@ -57,11 +57,11 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W41-A04-FIXTURE-POSITIVE",
-      "GL-W41-A04-CHANGE-04"
+      "GL-W41-A04-REPLAY-POSITIVE",
+      "GL-W41-A04-REPLAY-NEGATIVE"
     ],
-    "procedure": "Use the same original solver replay with independently changed source identity, reconstructed operator, load, or QoI. Refuse a separately valid different request and an unresolved scientific error channel.",
-    "task": "GL-W41-A04-FIXTURE-NEGATIVE"
+    "procedure": "Compare source assembly, original ordinary solver replay, proof-derived budget and independent adverse inputs. Record the external source and scientific premises.",
+    "task": "GL-W41-A04-AUDIT"
   },
   "exact_assembled_affine_algebraic_allowance": {
     "audit": {
@@ -87,6 +87,130 @@
     "task": "GL-W41-A04-CHANGE-03"
   },
   "format": "geolean-local-scientific-solver-assembly/1",
+  "negative_fixture": {
+    "audit": {
+      "GeoLean.ScientificSolverAssemblyFixture.changed_assembled_load_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSolverAssemblyFixture.changed_assembled_operator_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSolverAssemblyFixture.changed_assembled_quantity_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSolverAssemblyFixture.changed_material_source_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSolverAssemblyFixture.changed_model_source_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSolverAssemblyFixture.exact_affine_target_value": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSolverAssemblyFixture.independently_valid_foreign_solver_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSolverAssemblyFixture.original_scientific_algebraic_radius": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSolverAssemblyFixture.original_scientific_assembly_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSolverAssemblyFixture.original_scientific_target_proved": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSolverAssemblyFixture.original_scientific_total_error_checked": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSolverAssemblyFixture.unresolved_geometry_prevents_scientific_total": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "be30d1b53c2bb692b59ceaae874fcbefbf00e1b2",
+    "command": "Under the pinned Lake environment and corresponding isolated GeoLean import tree, lean -j 1 -M 8192 --tstack=65536 --root=w41-evidence -o W41ScientificAssemblyNegative.olean w41-evidence/tests/lean/accept/ScientificSolverAssembly.lean",
+    "depends_on": [
+      "GL-W41-A04-FIXTURE-POSITIVE",
+      "GL-W41-A04-CHANGE-04"
+    ],
+    "diagnostic_sha256": "sha256:eb06e6fe99e85d3119facd683f506ab2b91f7357d4ca23d2491952d52a2b7699",
+    "object_sha256": "sha256:c0330f617d146973b6daf7b17973d37b861db847d9aa50e8eaccf55cc07d81a5",
+    "scope": "The original solve cannot authorize different model and material identities or different assembled operator, load or QoI. A separately valid foreign solve cannot be used for the selected original assembly. An unresolved geometry contribution prevents certifying the total.",
+    "source": "tests/lean/accept/ScientificSolverAssembly.lean",
+    "source_sha256": "sha256:4915d850efe7ca748190381d5f7fee93c9d21889aa9fe97f12180862d341e96a",
+    "task": "GL-W41-A04-FIXTURE-NEGATIVE"
+  },
   "original_assembly_and_scientific_solver_request": {
     "audit": {
       "GeoLean.General.ScientificSolverAssembly.Checked.scientific_request": {
