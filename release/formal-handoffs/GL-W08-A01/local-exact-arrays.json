@@ -243,6 +243,101 @@
       "task": "GL-W08-A01-FIXTURE-POSITIVE"
     }
   },
+  "formal_audit": {
+    "checked_revision": "f6b4f4aea54aeb696ce6da7b78c7f1fd210562fc",
+    "claim_scope": "Finite IEEE words preserve signed zero and exact decoded rational values. Enclosure acceptance checks exact directed words and containment. Accepted CSR rows are dimensionally scoped and unique, and the verified operator is the one decoded from the original request.",
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "declaration_signatures": {
+      "GeoLean.General.SolverSource.OriginalCertificate.sound": "GeoLean.General.SolverSource.OriginalCertificate.sound {packet request : List UInt8} {limits : GeoLean.Wire.Limits}\n  {bits : ℕ} {requested : GeoLean.General.LinearSystem.Claim}\n  (certificate : GeoLean.General.SolverSource.OriginalCertificate packet request limits bits requested) :\n  GeoLean.General.SolverSource.Meaning packet request limits bits requested ∧ requested.denotation",
+      "GeoLean.General.SolverSource.decodeCSR_exact": "GeoLean.General.SolverSource.decodeCSR_exact {bits : ℕ} {value : GeoLean.Wire.Value}\n  {data : GeoLean.General.LinearSystem.CSR} :\n  GeoLean.General.SolverSource.decodeCSR bits value = some data ↔\n    data.Valid ∧\n      ∃ fields,\n        GeoLean.Wire.Fields.object? [\"kind\", \"n\", \"rows\", \"columns\", \"values\"] value = some fields ∧\n          (GeoLean.Wire.Fields.field? fields \"kind\").bind (GeoLean.Wire.Fields.literal? \"csr/v1\") = some () ∧\n            (GeoLean.Wire.Fields.field? fields \"n\").bind (GeoLean.Wire.Fields.natural? 100000) = some data.n ∧\n              (GeoLean.Wire.Fields.field? fields \"rows\").bind\n                    (GeoLean.Wire.Fields.array? (GeoLean.Wire.Fields.natural? 2000000)) =\n                  some data.rows ∧\n                (GeoLean.Wire.Fields.field? fields \"columns\").bind\n                      (GeoLean.Wire.Fields.array? (GeoLean.Wire.Fields.natural? 99999)) =\n                    some data.columns ∧\n                  (GeoLean.Wire.Fields.field? fields \"values\").bind\n                      (GeoLean.Wire.Fields.array? (GeoLean.Wire.Fields.rational? bits)) =\n                    some data.values",
+      "GeoLean.General.SolverSource.decodeCSR_row_unique": "GeoLean.General.SolverSource.decodeCSR_row_unique {bits : ℕ} {value : GeoLean.Wire.Value}\n  {data : GeoLean.General.LinearSystem.CSR} (decoded : GeoLean.General.SolverSource.decodeCSR bits value = some data)\n  (row : Fin data.n) : (List.map Prod.fst (data.row ↑row)).Nodup",
+      "GeoLean.General.SolverSource.decodeClaim_operator_bytes": "GeoLean.General.SolverSource.decodeClaim_operator_bytes {bits : ℕ} {bytes : List UInt8} {limits : GeoLean.Wire.Limits}\n  {request : GeoLean.General.LinearSystem.Claim}\n  (decoded :\n    GeoLean.Wire.Fields.decodeBytes (GeoLean.General.SolverSource.decodeClaim bits) bytes limits = some request) :\n  ∃ value fields operator,\n    GeoLean.Wire.Grammar.ByteDocument bytes value ∧\n      GeoLean.Wire.Grammar.Admissible limits bytes value ∧\n        GeoLean.Wire.Fields.object? [\"format\", \"operator\", \"rhs\", \"candidate\", \"qoi\", \"coordinate_radius\"] value =\n            some fields ∧\n          GeoLean.Wire.Fields.field? fields \"operator\" = some operator ∧\n            GeoLean.General.SolverSource.decodeCSR bits operator = some request.approximation.operator",
+      "GeoLean.Wire.IEEE.checkEnclosure_exact": "GeoLean.Wire.IEEE.checkEnclosure_exact {value : ℚ} {bounds : GeoLean.General.IEEEResidual.Enclosure} :\n  (GeoLean.Wire.IEEE.checkEnclosure value bounds).isSome = true ↔\n    ∃ lower upper,\n      GeoLean.Wire.IEEE.decode bounds.format bounds.lower = some lower ∧\n        GeoLean.Wire.IEEE.decode bounds.format bounds.upper = some upper ∧\n          GeoLean.Wire.IEEE.directedBits bounds.format false value = some bounds.lower ∧\n            GeoLean.Wire.IEEE.directedBits bounds.format true value = some bounds.upper ∧\n              lower.rational ≤ value ∧ value ≤ upper.rational",
+      "GeoLean.Wire.IEEE.decode_exact": "GeoLean.Wire.IEEE.decode_exact {format : GeoLean.General.IEEEResidual.Format} {bits : ℕ}\n  {value : GeoLean.Wire.IEEE.FiniteValue} :\n  GeoLean.Wire.IEEE.decode format bits = some value ↔\n    bits < format.signBit + format.signBit ∧\n      value.negative = decide (format.signBit ≤ bits) ∧\n        GeoLean.General.IEEEResidual.decodeFinite format\n            (if value.negative = true then bits - format.signBit else bits) =\n          some value.magnitude"
+    },
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "depends_on": [
+      "GL-W08-A01-REPLAY-POSITIVE",
+      "GL-W08-A01-REPLAY-NEGATIVE"
+    ],
+    "fixture_declarations": {
+      "negative": 10,
+      "positive": 5
+    },
+    "named_axioms": {
+      "GeoLean.General.SolverSource.OriginalCertificate.sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.SolverSource.decodeCSR_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.SolverSource.decodeCSR_row_unique": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.SolverSource.decodeClaim_operator_bytes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Wire.IEEE.checkEnclosure_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Wire.IEEE.decode_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "residual_premises": [
+      "Finite binary32/binary64 profile and exact supplied rounding words",
+      "Scoped exact-rational CSR solver and accepted structural and numeric obligations",
+      "Upstream W02 handoff and cross-platform installed candidate qualification"
+    ],
+    "selected_imports_sha256": {
+      "General/IEEEResidual.olean": "sha256:6c1e33b18923268a921f25930f518445733270e70a97ead169ffd2a39a4efb3b",
+      "General/LinearSystem.olean": "sha256:b7b4ce4334187a2abc01d65e3629c631a593200ecf753a5fdaa544229346a0a2",
+      "General/SolverSource.olean": "sha256:4d4805089cb1340f5abbd28099816a1625f9eba473c296df45922e67c7628047",
+      "Wire/Fields.olean": "sha256:affa8f756072edf7e19a21a6725b03606825bec908fa01458685a466ff1d7cc9",
+      "Wire/IEEE.olean": "sha256:67aee5b9ecf0d5ecdef4ac2d72ccc474a88a3a08762efd4518ec425e7346e8a0"
+    },
+    "task": "GL-W08-A01-AUDIT",
+    "upstream_audit": {
+      "record_sha256": "sha256:2a69c43fe00309112e328cc9a43201fddff2d0ce218d20c2170ede6013bc0bed",
+      "task": "GL-W02-A01-AUDIT"
+    }
+  },
   "format": "geolean-local-exact-arrays/1",
   "negative_replay": {
     "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
@@ -516,7 +611,8 @@
     }
   },
   "remaining_obligations": [
-    "Named scoped positive and adverse fixture replay",
+    "GL-W02-A01-HANDOFF",
+    "GL-W08-A01-HANDOFF",
     "Installed SciCert cross-platform correspondence"
   ],
   "source": "lean/GeoLean/Wire/IEEE.lean",

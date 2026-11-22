@@ -284,6 +284,10 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W08-A01-READY` pins the exact decoder and fixture sources, compiler,
   and build commands to the scoped standalone replay and the W02 audit.
   Cross-platform candidate correspondence remains open.
+- `GL-W08-A01-AUDIT` records six exact Lean signatures, five positive
+  fixture declarations, and ten adverse declarations. It binds the
+  proof objects, selected imports, and compiler to the replay sources.
+  Formal handoff still depends on `GL-W02-A01-HANDOFF`.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect
