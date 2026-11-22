@@ -2,9 +2,33 @@
   "continuation": {
     "depends_on": [
       "GL-W40-PIL01-SCOPE",
+      "GL-W40-PIL01-CHANGE-01"
+    ],
+    "exit_evidence": "An original positive scope, exact projected masses, and the admitted proof of the requested conservation and positivity claim.",
+    "procedure": "Prove conservation and nonnegative masses for one exact two-cell flux transfer. Supply its regime-specific applicability proof and replay the ordinary admitted method check.",
+    "source": "tests/lean/accept/PilotMethodAdmission.lean",
+    "task": "GL-W40-PIL01-FIXTURE-POSITIVE"
+  },
+  "exact_current_pilot_method_admission": {
+    "audit": {
+      "GeoLean.General.ProfileAdmission.admitPilotMethod_accepts": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "439824462e26fe3c5c5abac6109637cd2b51b9f2",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W40PilotMethodAdmission.olean PROJECT/lean/GeoLean/General/AuthorityEffects.lean",
+    "compiled_object_sha256": "sha256:23eaadecb841a081d111a47f5918031383e112d83277f1ca2b18ac0c44afad1a",
+    "depends_on": [
+      "GL-W40-PIL01-SCOPE",
       "GL-W40-LANG01-CHANGE-01"
     ],
-    "procedure": "Add a typed method scope and authorized proof path that validates the exact independent target, consumes applicability and scientific proofs, and refuses a currently unavailable profile and regime.",
+    "source": "lean/GeoLean/General/AuthorityEffects.lean",
+    "source_sha256": "sha256:e67ea33599a0811e70931436cba6349c52b950268f6cbb42e22467b3a7ab53bb",
+    "statement": "A proof of applicability and the typed obligation is accepted only for the exact independently selected regime, domain, closures, assumptions and binding, and only while the selected host authorizes that profile and scope.",
     "task": "GL-W40-PIL01-CHANGE-01"
   },
   "format": "geolean-local-pilot-method-admission/1",

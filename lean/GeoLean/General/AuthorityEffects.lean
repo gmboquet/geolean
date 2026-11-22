@@ -155,6 +155,69 @@ theorem ProfileAdmission.bindProofConsumer_accepts {Statement : Type} [Decidable
   unfold bindProofConsumer
   split <;> simp_all
 
+inductive PilotMethodFamily where
+  | freeSurfaceConservation | hydrology | biogeochemistry | multiphaseFlow
+  | reactiveTransport | mechanicsFractureExcavation | basinEvolution | geophysical
+  | learnedModel | combustionFront | spotting | speciesToxinEcology
+  | morphodynamics | networkEvolution | petroleumGeneration | petroleumMigration
+  | petroleumFormation
+  deriving DecidableEq
+
+/-- The approved regime, domain, closures and assumptions are original-source identities. -/
+structure PilotMethodScope where
+  family : PilotMethodFamily
+  regime : SourceIndex
+  domain : SourceIndex
+  closures : List SourceIndex
+  assumptions : List SourceIndex
+  deriving DecidableEq
+
+structure PilotMethodTarget (Statement : Type) where
+  scope : PilotMethodScope
+  claim : Statement
+  deriving DecidableEq
+
+def PilotMethodTarget.satisfies {Statement : Type} (applicable : PilotMethodTarget Statement → Prop)
+    (obligation : PilotMethodTarget Statement → Prop) (target : PilotMethodTarget Statement) : Prop :=
+  applicable target ∧ obligation target
+
+structure CheckedPilotMethod {Statement : Type}
+    (applicable obligation : PilotMethodTarget Statement → Prop)
+    (isCurrent : ProfileContract → PilotMethodScope → Bool)
+    (contract : ProfileContract) (expected : ProofConsumerBinding (PilotMethodTarget Statement)) : Type where
+  proof : CheckedProofConsumer (PilotMethodTarget.satisfies applicable obligation) contract expected
+  current : isCurrent contract expected.target.scope = true
+
+/-- Check exactly one selected regime and consume both its applicability proof and method proof.
+Current authorization comes from the host for the exact profile and method scope. -/
+def ProfileAdmission.admitPilotMethod {Statement : Type} [DecidableEq Statement]
+    {authenticated : ProfileApproval → Prop} {verifier application approval}
+    (admitted : ProfileAdmission authenticated verifier application approval)
+    (applicable obligation : PilotMethodTarget Statement → Prop)
+    (isCurrent : ProfileContract → PilotMethodScope → Bool)
+    (expected supplied : ProofConsumerBinding (PilotMethodTarget Statement))
+    (proof : PilotMethodTarget.satisfies applicable obligation supplied.target) :
+    Option (CheckedPilotMethod applicable obligation isCurrent application.contract expected) :=
+  if current : isCurrent application.contract expected.target.scope = true then
+    (admitted.bindProofConsumer (PilotMethodTarget.satisfies applicable obligation) expected supplied proof).map
+      fun checked => ⟨checked, current⟩
+  else none
+
+theorem ProfileAdmission.admitPilotMethod_accepts {Statement : Type} [DecidableEq Statement]
+    {authenticated : ProfileApproval → Prop} {verifier application approval}
+    (admitted : ProfileAdmission authenticated verifier application approval)
+    (applicable obligation : PilotMethodTarget Statement → Prop)
+    (isCurrent : ProfileContract → PilotMethodScope → Bool)
+    (expected supplied : ProofConsumerBinding (PilotMethodTarget Statement))
+    (proof : PilotMethodTarget.satisfies applicable obligation supplied.target) :
+    (admitted.admitPilotMethod applicable obligation isCurrent expected supplied proof).isSome = true ↔
+      isCurrent application.contract expected.target.scope = true ∧
+        expected.consumer = application.contract ∧ supplied = expected := by
+  unfold admitPilotMethod
+  by_cases current : isCurrent application.contract expected.target.scope = true
+  · simp [current, bindProofConsumer_accepts]
+  · simp [current]
+
 inductive MilestoneRole where
   | forecastIssue | inputAvailability | targetAvailability | ignition | assayAvailability
   deriving DecidableEq
@@ -292,6 +355,7 @@ theorem causal_point_is_identified {Value : Type*} (causal : ObservationalCausal
 #print axioms ProfileAdmission.check_accepts
 #print axioms ProfileAdmission.check_preserves_origin
 #print axioms ProfileAdmission.bindProofConsumer_accepts
+#print axioms ProfileAdmission.admitPilotMethod_accepts
 #print axioms causal_point_is_identified
 #print axioms ForecastChronology.check_accepts
 #print axioms ForecastChronology.check_source
