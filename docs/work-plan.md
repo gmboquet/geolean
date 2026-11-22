@@ -1834,6 +1834,23 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-LANG01-LIMITS-CHANGE-02` uses LIMITS-CHANGE-01. Each
   order has actual inner and outer filter meaning. Their unique
   values are zero and one, respectively.
+- `GL-W43-LANG01-LIMITS-CHANGE-03` uses LIMITS-CHANGE-02. Solve the static
+  sum-and-difference equations over the reals. Prove the candidate is the
+  unique witness when the optional independent left pin agrees, and prove
+  infeasibility otherwise.
+- `GL-W43-LANG01-LIMITS-CHANGE-04` uses LIMITS-CHANGE-03. Bind source,
+  target, observable map, regime, assumptions and matching proof authority
+  to the exact finite, iterated or static relation. Require explicit scope
+  for truncation and correlated remainder.
+- `GL-W43-LANG01-LIMITS-CHANGE-05` uses LIMITS-CHANGE-04. Decode the original
+  selected declaration and original submitted report with exact field
+  sets, tags and rationals. Export proof-bearing replay through GeoLean.
+- `GL-W43-LANG01-LIMITS-CHANGE-06` uses LIMITS-CHANGE-05. Replay five
+  original pairs for the finite half, both limit orders, the static
+  half-and-half solution and the incompatible pin. Check each real result.
+- `GL-W43-LANG01-LIMITS-CHANGE-07` uses LIMITS-CHANGE-06. Alter original
+  order, authority, observable, regime, remainder, time and static results.
+  Require the expected refusal for each of fifteen controls.
 - `GL-W43-LANG01-LIMITS-AUDIT` uses LIMITS-CHANGE-07. The
   [model relation evidence ledger](../release/formal-handoffs/GL-W43-LANG01/local-model-relation-limits.json)
   pins all five accepted byte pairs, their exact context documents, fifteen
@@ -1842,7 +1859,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-LANG01-HORIZON-SCOPE` uses LIMITS-AUDIT. Scope SCL-117 to the
   same-initial zero trajectory, uniform invariant-law average and distinct
   exact transition and history evidence under the normalized doubling map.
-  Identify the prerequisites and results for each target class.
+  The [horizon evidence ledger](../release/formal-handoffs/GL-W43-LANG01/local-long-horizon-targets.json)
+  states the inputs and remaining formal dependencies.
+- `GL-W43-LANG01-HORIZON-CHANGE-01` uses HORIZON-SCOPE. Define the doubling
+  map on the unit additive circle and its scalar observation in `[0,1)`.
+  Prove an exact rational step and orbit agree with the real dynamics.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
