@@ -1345,6 +1345,12 @@ formal consumers and preserve original theorem statements and provenance.
   affine problem and budget, and seven refusal controls. Candidate
   selection and W09, W10 and W12 handoffs are open.
 
+- `GL-W41-PIL01-SCOPE` selects one implicit exact-rational phase
+  transfer with positive elapsed time and nonnegative rate and masses.
+  Check the actual residual and independently selected event sequence.
+  [Implicit phase transfer scope](../release/formal-handoffs/GL-W41-PIL01/local-implicit-phase-transfer.json)
+- `GL-W41-PIL01-CHANGE-01` uses SCOPE. Prove the exact implicit solution,
+  nonnegative phases, mass conservation and denominator lower bound.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
