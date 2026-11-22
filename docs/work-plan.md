@@ -876,8 +876,11 @@ formal consumers and preserve original theorem statements and provenance.
   four actual supports. Swapped order and changed epoch are refused.
   [Shared chronology fixture](../tests/lean/accept/SharedChronologyContext.lean)
 - `GL-W38-E2E01-CHANGE-08` depends on CHANGE-06 and CHANGE-07.
-  Audit the exact original chronology and the hostile replays.
-  Record the separate physical and installed context obligations.
+  The local audit records seven exact original context, roster, and
+  date-support declarations and the independent hostile controls.
+- `GL-W38-E2E01-CHANGE-09` depends on CHANGE-06 and CHANGE-08.
+  In `Statistics/E2EChronologyObservations.lean`, bind an actual
+  selected finite age law to the exact original group and calendar axes.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.
