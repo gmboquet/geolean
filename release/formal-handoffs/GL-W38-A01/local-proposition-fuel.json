@@ -97,13 +97,13 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-26",
-      "GL-W38-A01-CHANGE-18"
+      "GL-W38-A01-CHANGE-27",
+      "GL-W38-A01-CHANGE-24"
     ],
-    "exit_evidence": "A named exact original integer-axes equivalence reusable by both measure type alternatives.",
-    "procedure": "Prove the bounded integer measure dimension decoder returns exactly its original seven SI exponents. Match the original array to Dimensions.integerWire and the exponent bounds.",
+    "exit_evidence": "Named original source equivalences for points and differences, reusable by the affine unit proof.",
+    "procedure": "Use the exact integer-axis rule to characterize both measure type alternatives. Check their exact key sets, original kind tag, and original point-origin digest syntax.",
     "source": "lean/GeoLean/Scientific/MeasureSource.lean",
-    "task": "GL-W38-A01-CHANGE-27"
+    "task": "GL-W38-A01-CHANGE-28"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -669,6 +669,30 @@
     "source_sha256": "sha256:ec2a0d73d958f903ccbb50a83565e685d3d67ba70173286a4dad26b9e6e681be",
     "statement": "Logical elaboration succeeds exactly when the original syntax is valid and its height is strictly below the fuel.",
     "task": "GL-W38-A01-CHANGE-07"
+  },
+  "measure_integer_dimension": {
+    "audit": {
+      "GeoLean.Scientific.MeasureSource.integerDimension_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "0de7d18447385baf743359dc3c4c4a387d90725c",
+    "build_command": "lake build +GeoLean.Scientific.MeasureSource",
+    "compiled_object_sha256": "sha256:cacc0ffe9545d683245e6c3ea6e7e2937928f71ff70781663ad7c482237942a0",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-26",
+      "GL-W38-A01-CHANGE-18"
+    ],
+    "source": "lean/GeoLean/Scientific/MeasureSource.lean",
+    "source_sha256": "sha256:9d1ae85050be1d461281a7bd30532615ec411d64e6dc39b4eb7741440a221a58",
+    "statement": "The legacy measure dimension decoder admits exactly the canonical bounded seven integer axes in the original array. Every returned index is in bounds.",
+    "task": "GL-W38-A01-CHANGE-27"
   },
   "proposition": {
     "audit": {

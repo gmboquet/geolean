@@ -6,14 +6,74 @@ import GeoLean.Scientific.DimensionSource
 namespace GeoLean.Scientific.MeasureSource
 open GeoLean.Wire GeoLean.Wire.Fields Measures
 
+private def readAxis : GeoLean.Wire.Value → Option Int
+  | .integer exponent => if -127 ≤ exponent ∧ exponent ≤ 127 then some exponent else none
+  | _ => none
+
 def dimension? (value : GeoLean.Wire.Value) : Option GeoLean.Dimension := do
-  let exponents ← array? (fun value => match value with
-    | .integer n => if -127 ≤ n ∧ n ≤ 127 then some n else none
-    | _ => none) value
+  let exponents ← array? readAxis value
   if exponents.length = 7 then
     some ⟨exponents[0]?.getD 0,exponents[1]?.getD 0,exponents[2]?.getD 0,
       exponents[3]?.getD 0,exponents[4]?.getD 0,exponents[5]?.getD 0,exponents[6]?.getD 0⟩
   else none
+
+private theorem readAxis_exact {input exponent} :
+    readAxis input = some exponent ↔ input = .integer exponent ∧ -127 ≤ exponent ∧ exponent ≤ 127 := by
+  cases input <;> simp [readAxis]
+  case integer number =>
+    constructor
+    · rintro ⟨bounds, rfl⟩
+      exact ⟨rfl, bounds⟩
+    · rintro ⟨rfl, bounds⟩
+      exact ⟨bounds, rfl⟩
+
+private theorem readAxes_exact (inputs : List GeoLean.Wire.Value) (exponents : List Int) :
+    inputs.mapM readAxis = some exponents ↔
+      inputs = exponents.map GeoLean.Wire.Value.integer ∧ ∀ exponent ∈ exponents, -127 ≤ exponent ∧ exponent ≤ 127 := by
+  induction inputs generalizing exponents with
+  | nil => cases exponents <;> simp
+  | cons current tail ih =>
+    cases exponents with
+    | nil => simp [List.mapM_cons, Option.bind_eq_some_iff]
+    | cons exponent rest =>
+      simp [List.mapM_cons, Option.bind_eq_some_iff, readAxis_exact, ih]
+      tauto
+
+private theorem integerWire_from_accepted_axes {axes : List Int} (length : axes.length = 7) :
+    Dimensions.integerWire ⟨axes[0]?.getD 0, axes[1]?.getD 0, axes[2]?.getD 0,
+      axes[3]?.getD 0, axes[4]?.getD 0, axes[5]?.getD 0, axes[6]?.getD 0⟩ = axes := by
+  apply List.ext_getElem (by simp [Dimensions.integerWire, length])
+  intro index inside original
+  have bounded : index < 7 := by simpa [length] using original
+  interval_cases index <;>
+    simp [Dimensions.integerWire, List.getElem?_eq_getElem original]
+
+/-- Every admitted legacy measure dimension has the original bounded integer axes. -/
+theorem integerDimension_exact {input dimension} :
+    dimension? input = some dimension ↔
+      input = .array ((Dimensions.integerWire dimension).map GeoLean.Wire.Value.integer) ∧
+        Dimensions.integerWireBounded dimension := by
+  constructor
+  · intro decoded
+    unfold dimension? at decoded
+    obtain ⟨axes, selected, checked⟩ := Option.bind_eq_some_iff.mp decoded
+    cases input <;> try contradiction
+    case array inputs =>
+      have original := (readAxes_exact inputs axes).mp selected
+      split at checked
+      · rename_i length
+        cases checked
+        simp only [Dimensions.integerWireBounded, integerWire_from_accepted_axes length]
+        exact ⟨congrArg GeoLean.Wire.Value.array original.1, original.2⟩
+      · contradiction
+  · rintro ⟨rfl, bounded⟩
+    have decoded := (readAxes_exact ((Dimensions.integerWire dimension).map GeoLean.Wire.Value.integer)
+      (Dimensions.integerWire dimension)).mpr ⟨rfl, bounded⟩
+    unfold dimension?
+    apply Option.bind_eq_some_iff.mpr
+    refine ⟨Dimensions.integerWire dimension, decoded, ?_⟩
+    cases dimension
+    rfl
 
 def type? (value : GeoLean.Wire.Value) : Option Ty := do
   match value with
@@ -126,6 +186,7 @@ def calculation? (bits : Nat) (value : GeoLean.Wire.Value) : Option MeasureCalcu
     | value => some (some (← datum? bits value))
   let result ← datum? bits (← field? f "result")
   some ⟨op,left,right,result⟩
+#print axioms integerDimension_exact
 #print axioms affineUnit_exact
 #print axioms decodedUnit_reference_roundtrip
 #print axioms decodedDifference_reference_scale
