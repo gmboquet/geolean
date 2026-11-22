@@ -66,6 +66,15 @@ def decodeClaim (bits d : Nat) (value : Value) : Option Claim := do
   some ⟨← decodeModel bits d (← field? fields "model"),
     ← decodeCandidate bits (← field? fields "candidate"),← rational? bits (← field? fields "energy_radius")⟩
 
+theorem decodeClaim_supported_dimension {bits d source requested}
+    (decoded : decodeClaim bits d source = some requested) : d = 1 ∨ d = 2 := by
+  by_contra outside
+  have neither := not_or.mp outside
+  have refused : decodeClaim bits d source = none := by
+    simp [decodeClaim, decodeModel, neither]
+  rw [refused] at decoded
+  contradiction
+
 def Meaning (packet request : List UInt8) (limits : Limits) (bits d : Nat) (requested : Claim) : Prop :=
   ∃ source goal data,
     Grammar.ByteDocument packet source ∧ Grammar.Admissible limits packet source ∧
@@ -101,6 +110,13 @@ theorem OriginalCertificate.sound {packet request limits bits d requested}
     (certificate : OriginalCertificate packet request limits bits d requested) :
     Meaning packet request limits bits d requested ∧ requested.Holds d :=
   ⟨certificate.source_meaning,meaning_sound certificate.source_meaning⟩
+
+theorem OriginalCertificate.supported_dimension {packet request limits bits d requested}
+    (certificate : OriginalCertificate packet request limits bits d requested) : d + 1 = 2 ∨ d + 1 = 3 := by
+  obtain ⟨_, _, _, decoded⟩ := decodeBytes_sound certificate.request_decoded
+  rcases decodeClaim_supported_dimension decoded with rfl | rfl
+  · exact Or.inl rfl
+  · exact Or.inr rfl
 
 theorem OriginalCertificate.computed_residual_bound {packet request limits bits d requested}
     (certificate : OriginalCertificate packet request limits bits d requested) :
@@ -188,6 +204,8 @@ theorem replay_of_checked_inputs {packet request limits bits d requested data}
 #print axioms GeoLean.FEM.Source.Wire.OriginalCertificate.source_meaning
 #print axioms GeoLean.FEM.Source.Wire.meaning_sound
 #print axioms GeoLean.FEM.Source.Wire.OriginalCertificate.sound
+#print axioms decodeClaim_supported_dimension
+#print axioms OriginalCertificate.supported_dimension
 #print axioms OriginalCertificate.computed_residual_bound
 #print axioms OriginalCertificate.oracle_free_weak_solution
 #print axioms replay_decoded_inputs
