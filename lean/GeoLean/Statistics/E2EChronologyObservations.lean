@@ -295,12 +295,30 @@ theorem replayCoordinates_actual_support {context roster results}
         row.coordinates.roundtrip.realSupport = row.coordinates.bp.realSupport :=
   ⟨replayCoordinates_original_order accepted, fun row _ => row.coordinates.real_support⟩
 
+def replayOriginalCoordinates (roster : Roster) (bytes : List UInt8) (limits : Limits) :
+    Option (List AcceptedDate) :=
+  decodeBytes (fun context => replayCoordinates context roster) bytes limits
+
+/-- The exact original context bytes retain their admitted grammar and date support. -/
+theorem replayOriginalCoordinates_support {roster bytes limits results}
+    (accepted : replayOriginalCoordinates roster bytes limits = some results) :
+    (∃ context, Grammar.ByteDocument bytes context ∧ Grammar.Admissible limits bytes context ∧
+      replayCoordinates context roster = some results) ∧
+      results.map AcceptedDate.original = roster.rows ∧
+      ∀ row ∈ results, row.coordinates.bp = originalTarget row.original ∧
+        row.coordinates.ce.realSupport = row.coordinates.bp.realSupport ∧
+        row.coordinates.kiloyear.realSupport = row.coordinates.bp.realSupport ∧
+        row.coordinates.roundtrip.realSupport = row.coordinates.bp.realSupport := by
+  obtain ⟨context, grammar, admitted, replayed⟩ := decodeBytes_sound accepted
+  exact ⟨⟨context, grammar, admitted, replayed⟩, replayCoordinates_actual_support replayed⟩
+
 #print axioms checkDate_projection
 #print axioms DateCoordinates.canonical_support
 #print axioms DateCoordinates.real_support
 #print axioms replayCoordinates_projection
 #print axioms replayCoordinates_original_order
 #print axioms replayCoordinates_actual_support
+#print axioms replayOriginalCoordinates_support
 
 end EpochFrame
 
