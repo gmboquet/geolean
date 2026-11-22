@@ -154,12 +154,13 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-49"
+      "GL-W38-A01-CHANGE-44",
+      "GL-W38-A01-CHANGE-50"
     ],
-    "exit_evidence": "The pinned Lean fixture accepts the exact space and refuses all three single-field changes.",
-    "procedure": "Build an original finite space with concrete frame, domain, boundary, unit and extent. Check exact emitted fields and exercise independent zero extent, changed frame and changed boundary-domain guards.",
-    "source": "tests/lean/accept/ScientificSpaceSource.lean",
-    "task": "GL-W38-A01-CHANGE-50"
+    "exit_evidence": "The total checker and exact admission proof retain the original function domain, value frame and regularity, with an audit of both declarations.",
+    "procedure": "Check the existing FunctionSpace representation against the declared domain and vector-frame identities. Keep the original ordered fields and accepted regularity tag.",
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "task": "GL-W38-A01-CHANGE-51"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -1531,6 +1532,57 @@
     "statement": "The finite scientific space checker accepts precisely positive extent and consistent original frame, domain and boundary identities.",
     "task": "GL-W38-A01-CHANGE-48"
   },
+  "scientific_space_fixture": {
+    "audit": {
+      "GeoLean.ScientificSpaceSourceFixture.accepted_carrier_is_exact": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_boundary_domain_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_frame_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.exact_space_accepted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.zero_extent_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c26d25ce762b397ada1fe4041859cf9d99927f31",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38SpaceSourceFixture.olean tests/lean/accept/ScientificSpaceSource.lean",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-49",
+      "GL-W38-A04-CHANGE-12"
+    ],
+    "diagnostic_sha256": "sha256:4fd76112501dc3c763310f33a1328d8b6fc2b382747ab2daecef46ef993eca66",
+    "object_sha256": "sha256:f46af44a6b7de8d46719ae2e44c583c23e61fa48219ceee924e9b85c59a982ce",
+    "scope": "The original space has three rational coordinates. Independent controls refuse zero extent, changed coordinate frame and changed boundary domain.",
+    "source": "tests/lean/accept/ScientificSpaceSource.lean",
+    "source_sha256": "sha256:93e9b868bf569eb8fd6a2de51c68e6650fd8ba9b2a1611c7be60bbadb7c8ef2f",
+    "task": "GL-W38-A01-CHANGE-50"
+  },
   "scientific_space_source": {
     "audit": {
       "GeoLean.General.ScientificSpace.check_source": {
@@ -1657,6 +1709,15 @@
   },
   "source": "lean/GeoLean/Wire/Graph/EnvelopeCodec.lean",
   "source_sha256": "sha256:81e31542e23bfbc21a47df0db5b48e005e2b8248023b7652320508aae9596542",
+  "standalone_suite_through_boundary_and_norm": {
+    "accepted_proofs": 45,
+    "command": "python3 -B tools/check_lean.py --lake LAKE",
+    "diagnostic_sha256": "sha256:6e256a8e0725568bfd283d33d9e4717ece8db24690088a67eab8bccb0305ee2a",
+    "expected_rejections": 17,
+    "matched_source_fixture_and_runner_files": 791,
+    "named_axiom_audits": 301,
+    "source_revision": "c64ca570d58045b85f78b2d4d24b6c12774d828a"
+  },
   "standalone_suite_through_dimension": {
     "accepted_proofs": 35,
     "command": "python3 -B tools/check_lean.py --lake LAKE",
