@@ -2259,9 +2259,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-LANG01-TRACE-CHANGE-04` uses TRACE-CHANGE-03. The public
   bounded replay retains the exact selected request, complete trace and
   observed report and recomputes weighted enclosure, count and risk.
-- `GL-W44-LANG01-TRACE-CHANGE-05` uses TRACE-CHANGE-04. Build fixed and
-  registered stopped originals with a shared continuous draw, one typed
-  failure, retained fallback and an independently justified joint bound.
+- `GL-W44-LANG01-TRACE-CHANGE-05` uses TRACE-CHANGE-04. The two
+  original reports retain all weights and distinguish fixed execution
+  from measurable registered stopping. One shared continuous draw
+  supplies the analytical conditional failure bound for both.
+- `GL-W44-LANG01-TRACE-CHANGE-06` uses TRACE-CHANGE-05. Add original
+  document substitutions for missing attempts, shared random state,
+  timing, source roles, weighted reports and unsupported authority.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
