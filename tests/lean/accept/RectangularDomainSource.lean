@@ -46,6 +46,28 @@ theorem changed_real_coordinate_refused :
   have upperBound : (7 / 2 : ℝ) ≤ 3 := bound.2
   norm_num at upperBound
 
+theorem original_rectangle_has_volume_nine :
+    (MeasureTheory.volume rectangle.realMembership).toReal = (9 : ℝ) := by
+  rw [rectangle.realMembership_eq_Icc, Real.volume_Icc_pi_toReal]
+  · change (∏ axis : Fin 2, ((upper axis : ℝ) - (lower axis : ℝ))) = 9
+    norm_num [upper, lower, Fin.prod_univ_two]
+  · intro axis
+    exact Rat.cast_le.mpr (rectangle.ordered axis)
+
+private def flatRectangle : RectangularDomain frame :=
+  ⟨lower, ![2, 0], by decide +kernel⟩
+
+theorem degenerate_rectangle_has_zero_volume_but_contains_corner :
+    MeasureTheory.volume flatRectangle.realMembership = 0 ∧
+      (fun axis => (lower axis : ℝ)) ∈ flatRectangle.realMembership := by
+  refine ⟨?_, flatRectangle.realMembership_lower⟩
+  rw [flatRectangle.volume_realMembership]
+  change (∏ axis : Fin 2, ENNReal.ofReal
+    (((![2, 0] : Fin 2 → ℚ) axis : ℝ) - (lower axis : ℝ))) = 0
+  simp [Fin.prod_univ_two, lower]
+
+#print axioms original_rectangle_has_volume_nine
+#print axioms degenerate_rectangle_has_zero_volume_but_contains_corner
 #print axioms admitted_rectangle_real_support
 #print axioms changed_real_coordinate_refused
 #print axioms original_bounds_admit_selected_rectangle

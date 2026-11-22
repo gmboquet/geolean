@@ -369,12 +369,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-66"
+      "GL-W38-A01-CHANGE-50",
+      "GL-W38-A01-CHANGE-67"
     ],
-    "exit_evidence": "Lean audits the exact positive and degenerate original-volume computations in the source fixture.",
-    "procedure": "Evaluate the checked rectangle's original volume using the exact two coordinate widths. Collapse one width in a separate valid rectangle and check zero Lebesgue mass while retaining its original lower corner.",
-    "source": "tests/lean/accept/RectangularDomainSource.lean",
-    "task": "GL-W38-A01-CHANGE-67"
+    "exit_evidence": "The named theorem proves exact retention of the source, family and both typed carriers. Actual probability-measure construction remains a separate consumer obligation.",
+    "procedure": "Add total admission for the original registered probability-law declaration. Match a nonempty family identifier and explicitly checked parameter and sample spaces without changing the existing ProbabilityLaw representation.",
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "task": "GL-W38-A01-CHANGE-68"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -1579,6 +1580,85 @@
     "source_sha256": "sha256:ffb38ca89d220311a77c4de3c21a4a12ae620ce3fe12eed2e6e9f48af115ca53",
     "statement": "The accepted model retains its exact original model, domain, selected process and instantiated typed boundary. Model, state and flux coincide on the original domain.",
     "task": "GL-W38-A01-CHANGE-60"
+  },
+  "positive_and_degenerate_rectangle_volume": {
+    "audit": {
+      "GeoLean.RectangularDomainSourceFixture.admitted_rectangle_real_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RectangularDomainSourceFixture.changed_real_coordinate_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RectangularDomainSourceFixture.degenerate_rectangle_has_zero_volume_but_contains_corner": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RectangularDomainSourceFixture.exterior_point_is_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RectangularDomainSourceFixture.one_reversed_axis_is_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RectangularDomainSourceFixture.original_boundary_point_is_admitted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RectangularDomainSourceFixture.original_bounds_admit_selected_rectangle": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RectangularDomainSourceFixture.original_rectangle_has_volume_nine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "dad06c03f372823e6ecc4534a271ca47125199b7",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38RectangleVolumeFixture.olean tests/lean/accept/RectangularDomainSource.lean",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-66"
+    ],
+    "diagnostic_sha256": "sha256:66e7fece1a6170dfae34914abb526ceda7ac947307dbfd1234b97a890e00166c",
+    "object_sha256": "sha256:f006f208e4df0970d4c4fc0c272145fe1e54c0b6ae4c97aa780d6fe841b97d93",
+    "scope": "The original two nonzero coordinate widths yield Lebesgue volume nine. Setting the second width to zero retains the corner and yields actual Lebesgue volume zero.",
+    "source": "tests/lean/accept/RectangularDomainSource.lean",
+    "source_sha256": "sha256:56ebffc9cda3bf327dc77a342f1ef9669497684908f14ac6de4466a3d38e1220",
+    "task": "GL-W38-A01-CHANGE-67"
   },
   "proposition": {
     "audit": {
