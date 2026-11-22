@@ -86,6 +86,20 @@ theorem ForecastChronology.check_accepts {issue input target} :
   unfold check
   split <;> simp_all
 
+theorem ForecastChronology.check_source {issue input target result}
+    (accepted : check issue input target = some result) :
+    result.issue = issue ∧ result.input = input ∧ result.target = target ∧
+      issue.clock = input.clock ∧ issue.clock = target.clock ∧
+      input.coordinate ≤ issue.coordinate ∧ issue.coordinate < target.coordinate ∧
+      input.coordinate < target.coordinate := by
+  unfold check at accepted
+  split at accepted
+  · rename_i admitted
+    cases accepted
+    exact ⟨rfl, rfl, rfl, admitted.1, admitted.2.1, admitted.2.2.1,
+      admitted.2.2.2, lt_of_le_of_lt admitted.2.2.1 admitted.2.2.2⟩
+  · contradiction
+
 structure IdentifiedSet (Value : Type*) where
   values : Value → Prop
   nonempty : ∃ value, values value
@@ -110,5 +124,6 @@ theorem causal_point_is_identified {Value : Type*} (causal : ObservationalCausal
 #print axioms empirical_cut_cannot_create_mathematical_authority
 #print axioms causal_point_is_identified
 #print axioms ForecastChronology.check_accepts
+#print axioms ForecastChronology.check_source
 
 end GeoLean.General
