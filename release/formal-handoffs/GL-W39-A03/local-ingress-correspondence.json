@@ -1,14 +1,146 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W39-A03-CHANGE-01"
+      "GL-W39-A03-SCOPE",
+      "GL-W39-A03-CHANGE-01",
+      "GL-W39-A03-FIXTURE-POSITIVE"
     ],
-    "exit_evidence": "The exact object and canonical byte path emit equal normalized meaning and bytes.",
-    "procedure": "Use the same explicit bounded object and its canonical bytes. Check both native ingress outcomes and the two versioned preimages under one original limit record.",
+    "exit_evidence": "Both native paths report the expected typed refusals for each individually tightened limit.",
+    "procedure": "Use the same canonical object bytes and independently reduce byte and node budgets. Check typed refusal on both the original value and byte path.",
     "source": "tests/lean/accept/CanonicalSourceReplay.lean",
-    "task": "GL-W39-A03-FIXTURE-POSITIVE"
+    "task": "GL-W39-A03-FIXTURE-NEGATIVE"
   },
   "format": "geolean-local-ingress-correspondence/1",
+  "object_and_file_same_bounded_fixture": {
+    "audit": {
+      "GeoLean.CanonicalSourceFixture.bom_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.bundle_shape_refused_in_both_forms": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.duplicate_key_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.empty_nested_container_refused_in_both_forms": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.excessive_depth_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.float_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.integer_overflow_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.invalid_utf8_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.negative_zero_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.non_ascii_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.retained_bundle_root": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.retained_canonical_escapes": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.retained_empty": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.retained_order_and_integer_bounds": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.surrogate_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.well_keyed_object_reopens_under_the_same_limits": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "107b93e7dc7fd51f550013ecf82ebb6719a6cf9b",
+    "command": "lake env lean -j 1 --tstack=65536 -o W39CanonicalObjectFixture.olean tests/lean/accept/CanonicalSourceReplay.lean",
+    "depends_on": [
+      "GL-W39-A03-SCOPE",
+      "GL-W39-A03-CHANGE-01"
+    ],
+    "diagnostic_sha256": "sha256:ee39c659119c55b2bc0f0fc979a44c87561bf63a7df3a9a28309ace5b243b996",
+    "object_sha256": "sha256:d8668c339d51d12bbe6f95d85887503ec85ca0164bc075c4e1f30340cbdc2710",
+    "scope": "Under one explicit byte, depth and node limit record, the exact in-memory object and canonical byte entry yield the original normalized value, same canonical bytes, and exact independently versioned preimages.",
+    "source": "tests/lean/accept/CanonicalSourceReplay.lean",
+    "source_sha256": "sha256:9b23d43afb60f91a613be54b96d252901c6cacea0593dd2d06383ff5f4444507",
+    "task": "GL-W39-A03-FIXTURE-POSITIVE"
+  },
   "object_reopens_same_under_original_limits": {
     "audit": {
       "GeoLean.Wire.Canonical.checkSource_of_canonicalEncodeFast": {

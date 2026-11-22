@@ -1153,8 +1153,10 @@ formal consumers and preserve original theorem statements and provenance.
   object bytes reopen through the original byte entry with the same
   limits, unchanged canonical bytes and exact normalized value.
 - `GL-W39-A03-FIXTURE-POSITIVE` uses SCOPE and CHANGE-01.
-  Check the same well-keyed object and original canonical bytes under
-  explicit limits and retain both existing versioned preimages.
+  Both native ingress paths retain the exact normalized object bytes and
+  both independently versioned preimages under the same limits.
+- `GL-W39-A03-FIXTURE-NEGATIVE` uses the original positive fixture.
+  Tighten the byte and node limits independently and check both refusals.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
