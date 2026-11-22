@@ -64,13 +64,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-PIL01-SCOPE",
-      "GL-W43-PIL01-CHANGE-05"
+      "GL-W43-PIL01-FIXTURE-POSITIVE"
     ],
-    "exit_evidence": "Executable replay with known bidirectional causal order, settled and future stocks, and maintained exact mass.",
-    "procedure": "Replay unequal directional lags, an in-transit pulse delivered after a later send on the other route, one return enabled by the forward arrival, and one future closing cargo. Independently compute whole mass and all closed fields.",
+    "exit_evidence": "Typed adversarial replay for route, clock, stock, receipt, closure, resource and original identity.",
+    "procedure": "Refuse changed source, direction or lag, premature and duplicated dispatch, mislabeled receipt, skipped due delivery and same-total incomplete report. Check inclusive deadline and total event limits.",
     "source": "tests/lean/accept/TwoReservoirTransit.lean",
-    "task": "GL-W43-PIL01-FIXTURE-POSITIVE"
+    "task": "GL-W43-PIL01-FIXTURE-NEGATIVE"
   },
   "exact_dispatch_and_delivery_conservation": {
     "audit": {
@@ -173,6 +172,58 @@
     "task": "GL-W43-PIL01-CHANGE-03"
   },
   "format": "geolean-local-two-reservoir-transit/1",
+  "positive_bidirectional_settlement_history": {
+    "audit": {
+      "GeoLean.TwoReservoirTransitFixture.complete_bidirectional_original_report_accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TwoReservoirTransitFixture.forward_arrival_funds_the_later_larger_return": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TwoReservoirTransitFixture.report_future_pulse_retains_exact_dispatch_and_due_date": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TwoReservoirTransitFixture.report_mass_conserved_with_future_cargo": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "105a217efd34b7d82144991934b00ec8cfa44309",
+    "command": "lake env lean -j 1 --tstack=65536 --root=EVIDENCE -o W43TransitPositive.olean EVIDENCE/tests/lean/accept/TwoReservoirTransit.lean",
+    "depends_on": [
+      "GL-W43-PIL01-SCOPE",
+      "GL-W43-PIL01-CHANGE-05"
+    ],
+    "diagnostic_sha256": "sha256:1b834e833e8c93bf3226f7818169f6ca684e16cae52b33f77e207505b89973a3",
+    "object_sha256": "sha256:5fca9ec5ee26126a418089e7f38ce2b2aa29ea2788812fb75572954c043f4100",
+    "scope": "The return dispatched at 2 settles before the upward pulse dispatched at 1. The later outward delivery raises reservoir stock from 2 to 7 and enables a return of 6. The complete closing report has settled mass 13 and in-flight mass 3 for conserved 16, with unique outstanding identity and actual due date 12 after closing 10.",
+    "source": "tests/lean/accept/TwoReservoirTransit.lean",
+    "source_sha256": "sha256:e66cef8567811caeef178a68a35d8c2bab90196aa31d14b4825cf3960106c616",
+    "task": "GL-W43-PIL01-FIXTURE-POSITIVE"
+  },
   "scope": {
     "depends_on": [],
     "input_contract": "geolean-two-reservoir-transit/1",
