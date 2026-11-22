@@ -182,6 +182,32 @@ theorem versioned_invalid_vector_reference_refused :
     (VectorType.decodeDeclaration vector.source (versionedVector 2 "foreign frame")).isNone = true := by
   decide +kernel
 
+private def versionedTensor (rowFrame columnFrame : String) : GeoLean.Wire.Value :=
+  .object [
+    ("format", .string "scicert-scientific-types/0.1"),
+    ("id", .string "tensor-original"),
+    ("kind", .string "tensor"),
+    ("payload", .object [
+      ("rows", .integer 2), ("columns", .integer 3),
+      ("unit", .array ((GeoLean.Scientific.Dimensions.integerWire tensor.unit).map GeoLean.Wire.Value.integer)),
+      ("row_frame", .string rowFrame), ("column_frame", .string columnFrame),
+      ("row_domain", .string tensor.rowDomain), ("column_domain", .string tensor.columnDomain)
+    ])
+  ]
+
+theorem versioned_tensor_keeps_exact_independent_indices :
+    TensorType.decodeDeclaration source (versionedTensor tensor.rowFrame tensor.columnFrame) =
+      some nonsquareTensor := by
+  decide +kernel
+
+theorem versioned_tensor_invalid_row_reference_refused :
+    (TensorType.decodeDeclaration source (versionedTensor "foreign row" tensor.columnFrame)).isNone = true := by
+  decide +kernel
+
+theorem versioned_tensor_invalid_column_reference_refused :
+    (TensorType.decodeDeclaration source (versionedTensor tensor.rowFrame "foreign column")).isNone = true := by
+  decide +kernel
+
 #print axioms original_vector_check_retains_indices_and_carrier
 #print axioms zero_original_vector_extent_refused
 #print axioms contraction_selects_exact_type
@@ -204,5 +230,8 @@ theorem versioned_invalid_vector_reference_refused :
 #print axioms versioned_vector_keeps_exact_named_references
 #print axioms versioned_zero_vector_extent_refused
 #print axioms versioned_invalid_vector_reference_refused
+#print axioms versioned_tensor_keeps_exact_independent_indices
+#print axioms versioned_tensor_invalid_row_reference_refused
+#print axioms versioned_tensor_invalid_column_reference_refused
 
 end GeoLean.TypedTensorContractionFixture
