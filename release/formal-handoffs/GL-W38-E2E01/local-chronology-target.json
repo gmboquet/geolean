@@ -1,4 +1,28 @@
 {
+  "actual_shared_age_law_canonical_axes": {
+    "audit": {
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.DateCoordinates.canonical_group_law": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "1d940f21ea2c77a7d8085cf72ffe7626a7230696",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38E2ECanonicalAgeLawPinned.olean PROJECT/lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "compiled_object_sha256": "sha256:02f39bbd0355b237d0813166c40fe26535eed1160ca97350dea1988665e5e106",
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-04",
+      "GL-W38-E2E01-CHANGE-09"
+    ],
+    "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "source_sha256": "sha256:00d4b1aa6ae1b72f8dd3c450cdc8aff565b246e46a794d9a9a661eb81d48ce5e",
+    "statement": "The actual original finite study group law keeps the same canonical uncertainty measure under both accepted CE and BP-kiloyear conversions. Each exact original selected axis is retained in the checked date.",
+    "task": "GL-W38-E2E01-CHANGE-10"
+  },
   "actual_study_original_group_age_law": {
     "audit": {
       "GeoLean.Statistics.E2EChronologyObservations.DateGroup.ageIndexPMF_mass": {
@@ -66,13 +90,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-E2E01-CHANGE-04",
-      "GL-W38-E2E01-CHANGE-09"
+      "GL-W38-E2E01-CHANGE-07",
+      "GL-W38-E2E01-CHANGE-09",
+      "GL-W38-E2E01-CHANGE-10"
     ],
-    "exit_evidence": "Lean audits exact canonical representations of the actual original group measure, preserving the same shared draw under both accepted conversions.",
-    "procedure": "Retain the actual accepted CE and kiloyear axis conversion identities in the checked date evidence, then apply the existing canonical pushforward theorem to the original finite age-law measure.",
-    "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
-    "task": "GL-W38-E2E01-CHANGE-10"
+    "exit_evidence": "The original ordered context fixture verifies both actual canonical uncertainty-law identities.",
+    "procedure": "Extend exact original context replay to retain the actual shared group PMF from each row. Check an exact original unit mass and the canonical law equality from both accepted coordinates.",
+    "source": "tests/lean/accept/SharedChronologyContext.lean",
+    "task": "GL-W38-E2E01-CHANGE-11"
   },
   "exact_original_shared_chronology_fixture": {
     "audit": {

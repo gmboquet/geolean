@@ -184,6 +184,8 @@ structure DateCoordinates (original : DateRow) where
   ce_key : ce.key = bp.key
   kiloyear_key : kiloyear.key = bp.key
   roundtrip_exact : roundtrip = bp
+  ce_conversion : convert bp ceYear = some ce
+  kiloyear_conversion : convert bp bpKiloyear = some kiloyear
 
 /-- Retain the same four representations used by controlled-study replay. -/
 def checkDateCoordinates (original : DateRow) (value : Value) : Option (DateCoordinates original) := do
@@ -199,12 +201,13 @@ def checkDateCoordinates (original : DateRow) (value : Value) : Option (DateCoor
   let ⟨roundtrip, roundtripId, roundtripValid⟩ ← publishedTarget (← field? row "roundtrip_bp_year")
   literal? bpId (← field? row "target_identity")
   if exact : bp = originalTarget original ∧ ceId = bpId ∧ kyrId = bpId ∧ roundtripId = bpId then
-    guard (convert bp ceYear = some ce ∧ convert bp bpKiloyear = some kyr)
-    let kyrCE ← convert kyr ceYear
-    if returned : convert kyrCE bpYear = some roundtrip ∧ roundtrip = bp then
-      if keys : ce.key = bp.key ∧ kyr.key = bp.key then
-        return ⟨bpId, bp, ce, kyr, roundtrip, exact.1, bpValid, ceValid, kyrValid,
-          roundtripValid, keys.1, keys.2, returned.2⟩
+    if converted : convert bp ceYear = some ce ∧ convert bp bpKiloyear = some kyr then
+      let kyrCE ← convert kyr ceYear
+      if returned : convert kyrCE bpYear = some roundtrip ∧ roundtrip = bp then
+        if keys : ce.key = bp.key ∧ kyr.key = bp.key then
+          return ⟨bpId, bp, ce, kyr, roundtrip, exact.1, bpValid, ceValid, kyrValid,
+            roundtripValid, keys.1, keys.2, returned.2, converted.1, converted.2⟩
+        else none
       else none
     else none
   else none
@@ -245,6 +248,27 @@ theorem DateCoordinates.original_age_law {original : DateRow} (checked : DateCoo
   refine ⟨rfl, ?_⟩
   simpa only [originalTarget, Interval.realSupport, Rat.cast_natCast] using
     DateGroup.agePMF_support naturalOrder
+
+private theorem converted_axis {source : Target} {destination : Axis} {result : Target}
+    (accepted : convert source destination = some result) : result.axis = some destination := by
+  cases original : source.axis with
+  | none => simp [convert, original] at accepted
+  | some axis =>
+    simp only [convert, original, Option.some.injEq] at accepted
+    exact congrArg Target.axis accepted.symm
+
+theorem DateCoordinates.canonical_group_law {original : DateRow} (checked : DateCoordinates original) :
+    let law : MeasureTheory.Measure ℝ := original.group.agePMF.toMeasure
+    checked.bp.axis = some bpYear ∧ checked.ce.axis = some ceYear ∧ checked.kiloyear.axis = some bpKiloyear ∧
+      MeasureTheory.Measure.map ceYear.toCanonicalReal
+        (MeasureTheory.Measure.map (bpYear.convertReal ceYear) law) =
+          MeasureTheory.Measure.map bpYear.toCanonicalReal law ∧
+      MeasureTheory.Measure.map bpKiloyear.toCanonicalReal
+        (MeasureTheory.Measure.map (bpYear.convertReal bpKiloyear) law) =
+          MeasureTheory.Measure.map bpYear.toCanonicalReal law :=
+  ⟨checked.original_age_law.1, converted_axis checked.ce_conversion,
+    converted_axis checked.kiloyear_conversion, bpYear.map_canonical_converted_law ceYear _,
+    bpYear.map_canonical_converted_law bpKiloyear _⟩
 
 private structure DateInputs (roster : Roster) where
   rows : List (DateRow × Value)
@@ -359,6 +383,7 @@ theorem replayOriginalCoordinates_support {roster bytes limits results}
 #print axioms DateCoordinates.canonical_support
 #print axioms DateCoordinates.real_support
 #print axioms DateCoordinates.original_age_law
+#print axioms DateCoordinates.canonical_group_law
 #print axioms replayCoordinates_projection
 #print axioms replayCoordinates_original_order
 #print axioms replayCoordinates_actual_support
