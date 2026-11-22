@@ -1311,8 +1311,10 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W41-A02-FIXTURE-NEGATIVE` uses the positive fixture.
   A wider nonadjacent lower or upper word, or infinity, is refused by
   the arithmetic gate for the same discrete system and request.
-- `GL-W41-A02-AUDIT` uses both replays. Match the exact outward
-  proof and keep the compatibility replay and external premises.
+- `GL-W41-A02-AUDIT` uses both replays. The local audit binds the
+  original IEEE predicate, proof and fixture outputs. All 15 retained
+  solver fixture declarations also pass, including rational replay.
+  The installed input and W09, W10 and W12 handoffs remain open.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
