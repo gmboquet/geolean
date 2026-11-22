@@ -1,11 +1,24 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W38-A04-CHANGE-02",
+      "GL-W38-A01-CHANGE-18"
+    ],
+    "exit_evidence": "A named original-field proof for the fourth dimension consumer.",
+    "procedure": "Invert the actual unit-aware FEM mean claim decoder and retain the original units field, exact canonical exponents, and paired typed base claim. Reuse the checked dimension adapter.",
+    "source": "lean/GeoLean/Scientific/UnitFEMMeanSource.lean",
+    "task": "GL-W38-A04-CHANGE-03"
+  },
+  "dimension_matrix": {
+    "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",
+    "constructor_count": 1,
+    "consumer_count": 4,
+    "depends_on": [
       "GL-W38-A04-CHANGE-01"
     ],
-    "exit_evidence": "The first source-to-root matrix row with three actual checked consumer paths.",
-    "procedure": "Publish the dimension row with actual source formats, decoder evidence and named consuming roots for legacy measure, typed FEM and unit-scale inputs. Distinguish checked source adapters and open installed correspondence.",
-    "source": "release/formal-handoffs/GL-W38-A04/declaration-root-matrix.json",
+    "open": "Remaining constructor families, full outer UnitFEMMean source binding and installed correspondence.",
+    "path": "release/formal-handoffs/GL-W38-A04/declaration-root-matrix.json",
+    "sha256": "sha256:d732a8552457a15aad41bdb3832aedcc9d6612722f74e9cdba7d3b333068e4b0",
     "task": "GL-W38-A04-CHANGE-02"
   },
   "format": "geolean-local-declaration-root/1",
