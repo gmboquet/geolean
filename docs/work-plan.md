@@ -613,10 +613,14 @@ formal consumers and preserve original theorem statements and provenance.
   integral is 18. Zero weight and incompatible norm kinds are refused.
   The matrix resolves both qualified measured L² names.
 - `GL-W38-A04-CHANGE-17` depends on CHANGE-16,
-  `GL-W38-A05-CHANGE-11` and `GL-W38-A01-CHANGE-46`. In
-  `General/SourceCorrespondence.lean`, bind the original H1 weight
-  to the actual integrable quadratic diffusion density over a selected
-  two-axis measure. Prove nonnegativity from the supplied density sign.
+  `GL-W38-A05-CHANGE-11` and `GL-W38-A01-CHANGE-46`. The checked
+  H1 declaration and positive weight evaluate the actual selected
+  quadratic diffusion integral under explicit density premises.
+- `GL-W38-A04-CHANGE-18` depends on CHANGE-17. In
+  `tests/lean/accept/FunctionNormSource.lean`, use identity diffusion,
+  a nonzero two-coordinate gradient, and a Dirac measure to compute
+  the exact energy. Refuse wrong regularity and incompatible norm kinds.
+  Add the exact energy operation and theorem to the checked matrix.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)

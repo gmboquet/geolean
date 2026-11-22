@@ -1,4 +1,5 @@
 import GeoLean.General.ScientificTypes
+import GeoLean.General.PhysicalChart
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-! Exact source/request correspondence and authority-preserving migration. -/
@@ -109,6 +110,45 @@ theorem FunctionNorm.checked_l2_squared {source : SourceIndex} {space : Function
   · simp [l2SquaredValue, exactKind, exactWeight, MeasureTheory.integral_const_mul]
   · exact MeasureTheory.integral_nonneg fun point => mul_nonneg nonnegative (sq_nonneg (field point))
 
+def quadraticDiffusionFields
+    (operator : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ)
+    (gradient : (Fin 2 → ℝ) → Fin 2 → ℝ) : PhysicalChart.DiffusionFields :=
+  ⟨operator, gradient, gradient⟩
+
+/-- A selected positive weight multiplies the actual quadratic diffusion integral. -/
+noncomputable def FunctionNorm.energySquaredValue {space : FunctionSpace} (norm : FunctionNorm space)
+    (measure : MeasureTheory.Measure (Fin 2 → ℝ))
+    (operator : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ)
+    (gradient : (Fin 2 → ℝ) → Fin 2 → ℝ) : Option ℝ :=
+  let density := (quadraticDiffusionFields operator gradient).density
+  match norm.kind, norm.weight with
+  | .energy, some weight => some ((weight : ℝ) * ∫ point, density point ∂measure)
+  | _, _ => none
+
+theorem FunctionNorm.checked_energy_squared {source : SourceIndex} {space : FunctionSpace}
+    {weight : ℚ} {norm : FunctionNorm space}
+    (accepted : check source space .energy (some weight) = some norm)
+    (measure : MeasureTheory.Measure (Fin 2 → ℝ))
+    (operator : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ)
+    (gradient : (Fin 2 → ℝ) → Fin 2 → ℝ)
+    (integrable : MeasureTheory.Integrable (quadraticDiffusionFields operator gradient).density measure)
+    (nonnegative : ∀ᵐ point ∂measure, 0 ≤ (quadraticDiffusionFields operator gradient).density point) :
+    let density := (quadraticDiffusionFields operator gradient).density
+    norm.source = source ∧ space.regularity = .sobolevH1 ∧ 0 < weight ∧
+      MeasureTheory.Integrable (fun point => (weight : ℝ) * density point) measure ∧
+      norm.energySquaredValue measure operator gradient =
+        some (∫ point, (weight : ℝ) * density point ∂measure) ∧
+      0 ≤ ∫ point, (weight : ℝ) * density point ∂measure := by
+  obtain ⟨exactSource, exactKind, exactWeight⟩ := check_source accepted
+  have positive := norm.weight_valid
+  rw [exactKind, exactWeight] at positive
+  have weightNonnegative : (0 : ℝ) ≤ (weight : ℝ) := by exact_mod_cast (le_of_lt positive : 0 ≤ weight)
+  refine ⟨exactSource, checked_energy_requires_h1 accepted, positive, integrable.const_mul _, ?_, ?_⟩
+  · simp [energySquaredValue, exactKind, exactWeight, MeasureTheory.integral_const_mul]
+  · apply MeasureTheory.integral_nonneg_of_ae
+    filter_upwards [nonnegative] with point pointNonnegative
+    exact mul_nonneg weightNonnegative pointNonnegative
+
 /-- Reports retain procedure semantics. There is no field or constructor that
 turns realized coverage into deterministic fixed-target membership. -/
 structure CoverageReport (Procedure : Type) where
@@ -169,6 +209,7 @@ theorem ingress_limits_exact (first second : IngressRoute)
 #print axioms FunctionNorm.checked_euclidean_squared
 #print axioms FunctionNorm.checked_weighted_euclidean_squared
 #print axioms FunctionNorm.checked_l2_squared
+#print axioms FunctionNorm.checked_energy_squared
 #print axioms requested_claim_is_denoted
 #print axioms report_denotation
 #print axioms migration_preserves_authority
