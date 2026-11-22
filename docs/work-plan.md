@@ -522,9 +522,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-70` depends on CHANGE-68 and CHANGE-69. The
   random-variable checker retains the exact original law, output
   carrier and unit after checking law and output geometry.
-- `GL-W38-A01-CHANGE-71` depends on CHANGE-69 and CHANGE-70. Add an
-  exact original random variable to the finite-space fixture. Refuse
-  an independently changed unit, geometry and original law family.
+- `GL-W38-A01-CHANGE-71` depends on CHANGE-69 and CHANGE-70.
+  The exact original random variable retains its law and output.
+  Independent unit, frame, and family changes are refused.
+- `GL-W38-A01-CHANGE-72` depends on CHANGE-61 and CHANGE-71. In
+  `General/ScientificTypes.lean`, check the original typed QoI and
+  retain its exact declared input, output, unit and domain.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)

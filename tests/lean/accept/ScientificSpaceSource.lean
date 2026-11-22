@@ -61,6 +61,32 @@ theorem changed_law_parameter_boundary_refused :
       sampleSpace).isNone = true := by
   decide +kernel
 
+private def originalLaw : ProbabilityLaw := ⟨lawSource, "registered-finite", space, sampleSpace⟩
+private def variableSource : SourceIndex := ⟨"selected-variable", 0⟩
+
+theorem exact_random_variable_admitted :
+    RandomVariable.check variableSource originalLaw sampleSpace lengthUnit =
+      some ⟨variableSource, originalLaw, sampleSpace, lengthUnit⟩ := by
+  decide +kernel
+
+theorem changed_variable_unit_refused :
+    (RandomVariable.check variableSource originalLaw sampleSpace {time := 1}).isNone = true := by
+  decide +kernel
+
+theorem changed_variable_geometry_refused :
+    (RandomVariable.check variableSource originalLaw
+      {sampleSpace with frame := {frame with parent := "foreign"}} lengthUnit).isNone = true := by
+  decide +kernel
+
+theorem changed_variable_law_refused :
+    (RandomVariable.check variableSource {originalLaw with family := ""} sampleSpace
+      lengthUnit).isNone = true := by
+  decide +kernel
+
+#print axioms exact_random_variable_admitted
+#print axioms changed_variable_unit_refused
+#print axioms changed_variable_geometry_refused
+#print axioms changed_variable_law_refused
 #print axioms original_probability_carriers_admitted
 #print axioms missing_original_law_family_refused
 #print axioms changed_law_sample_frame_refused
