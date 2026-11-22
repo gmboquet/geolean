@@ -1452,7 +1452,8 @@
     "lean/GeoLean/Scientific/UnitScaleSource.lean": {
       "source": "scicert/proofs/SciCert/Scientific/UnitScaleSource.lean",
       "upstream_sha256": "723a6d5d15635002768366db752d70306b108404616bbe4153d4505a14678798",
-      "standalone_sha256": "2a73e7d462ba8cadf78130cbd29b1e25cb6b25a9411f46636e319eb7dd77cabf"
+      "standalone_sha256": "688ba53e38f896b4c28747706838d5b53f6377e7b6122351280416f06f7d6df3",
+      "adaptation": "Prove exact original claim shape and rational denotation for the unit-scale enclosure."
     },
     "lean/GeoLean/Scientific/UnitScales.lean": {
       "source": "scicert/proofs/SciCert/Scientific/UnitScales.lean",
