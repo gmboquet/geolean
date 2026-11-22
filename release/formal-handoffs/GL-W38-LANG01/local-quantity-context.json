@@ -1,12 +1,44 @@
 {
-  "continuation": {
+  "checked_quantity_context_comparison": {
+    "audit": {
+      "GeoLean.Language.TypedIR.checkPure_comparison_foreign_time_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Language.TypedIR.checkPure_comparison_indices": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "b046b88eb8e1aa3de2a206f1483ac81b3e800c04",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38LanguageCheckedComparisonPinned.olean PROJECT/lean/GeoLean/Language/Types.lean",
+    "compiled_object_sha256": "sha256:6cb9577f653f5d42184d735baac2d14fc0bc04f77f9312b2236fcda5e8765aad",
     "depends_on": [
       "GL-W38-LANG01-CHANGE-01"
     ],
-    "exit_evidence": "The existing checked evaluator exposes exact temporal compatibility and rejects an incomparable original temporal context before scientific execution.",
-    "procedure": "Invert the ordinary checkPure entry of an accepted quantity comparison and connect its exact original quantity metadata to the operator result. Prove that a changed original time index prevents admission at this entrypoint.",
     "source": "lean/GeoLean/Language/Types.lean",
+    "source_sha256": "sha256:cad64feb0cf9f774b6a974b8e28e946f024f411c12ed08d94b2d3e04a451162b",
+    "statement": "The existing checkPure entry retains the exact comparison quantity type, frame, coordinate and optional temporal context. An independently changed time prevents admission at that entry.",
     "task": "GL-W38-LANG01-CHANGE-02"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W38-LANG01-CHANGE-02"
+    ],
+    "exit_evidence": "The pinned fixture exercises exact comparable and incomparable original context cases through the existing checked entry.",
+    "procedure": "Use the same temporal context for a real exact affine quantity comparison and verify its boolean result. Refuse a changed time and one missing time independently. Check that two nontemporal quantities remain comparable without an invented clock.",
+    "source": "tests/lean/accept/TypedQuantityContext.lean",
+    "task": "GL-W38-LANG01-CHANGE-03"
   },
   "exact_original_quantity_comparison_typing": {
     "audit": {
