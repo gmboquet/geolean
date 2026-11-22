@@ -3,6 +3,7 @@ import GeoLean.Scientific.MeasureSource
 import GeoLean.Scientific.UnitFEMMeanSource
 import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
 
+#check GeoLean.FEM.DirichletGraph.H1
 #check GeoLean.FEM.DirichletGraph.Space
 #check GeoLean.FEM.Source.Family.Model.domain
 #check GeoLean.FEM.Source.Integral.Claim.target
@@ -28,6 +29,8 @@ import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
 #check GeoLean.General.FunctionNorm.finiteSquaredValue
 #check GeoLean.General.FunctionNorm.l2SquaredValue
 #check GeoLean.General.FunctionSpace
+#check GeoLean.General.FunctionSpace.checked_p1_h1
+#check GeoLean.General.FunctionSpace.checked_p1_h1_norm
 #check GeoLean.General.L2SquaredTransport.physicalWeight_positive
 #check GeoLean.General.PhysicalChart
 #check GeoLean.General.PhysicalChart.Chart.inverseMap

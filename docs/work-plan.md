@@ -695,9 +695,13 @@ formal consumers and preserve original theorem statements and provenance.
   checked H1 space retains the actual P1 state and weak gradient.
   Its actual squared L² norm is the original finite element value.
 - `GL-W38-A04-CHANGE-29` depends on CHANGE-27 and CHANGE-28.
-  Add the original P1 H1 and measure-backed L² declarations to
-  the matrix. Retain separate Dirichlet completion and installed
-  exact selection premises.
+  The actual P1 H1 state and squared L² norm resolve in the full
+  134-name matrix. Dirichlet completion and installed selection remain
+  separate premises.
+- `GL-W38-A04-CHANGE-30` depends on CHANGE-12, CHANGE-29 and
+  `GL-W38-A01-CHANGE-68`. In `General/SourceCorrespondence.lean`,
+  construct an actual finite-support PMF on the original typed
+  sample carrier at each parameter. Check and preserve original masses.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)

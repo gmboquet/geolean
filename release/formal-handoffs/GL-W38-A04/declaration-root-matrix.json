@@ -212,12 +212,14 @@
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.FunctionNorm",
-        "GeoLean.FEM.DirichletGraph.Space"
+        "GeoLean.FEM.DirichletGraph.Space",
+        "GeoLean.General.FunctionSpace.checked_p1_h1",
+        "GeoLean.FEM.DirichletGraph.H1"
       ],
       "existing_adapters": [
         "GeoLean.General.FunctionNorm.energy_requires_h1"
       ],
-      "open": "Bind the original domain and regularity declaration to the actual Sobolev or weak-divergence membership."
+      "open": "Match the exact original P1 field and region to an installed request. Checked P1 fields prove actual H1 and weak gradient, and genuine Dirichlet completion remains a separate premise."
     },
     {
       "constructor": "norm",
@@ -236,9 +238,10 @@
         "GeoLean.General.FunctionNorm.checked_euclidean_squared",
         "GeoLean.General.FunctionNorm.checked_weighted_euclidean_squared",
         "GeoLean.General.FunctionNorm.checked_l2_squared",
-        "GeoLean.General.FunctionNorm.checked_energy_squared"
+        "GeoLean.General.FunctionNorm.checked_energy_squared",
+        "GeoLean.General.FunctionSpace.checked_p1_h1_norm"
       ],
-      "open": "Bind the selected L2 measure, H1 field and operator to the original physical domain. The three local adapters evaluate the actual finite or measured values under their explicit premises."
+      "open": "Bind the selected L2 measure, H1 field and operator to the exact installed physical domain. The matched original P1 data now supply their actual H1 value and exact squared L2 norm."
     },
     {
       "constructor": "randomVariable",
