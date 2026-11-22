@@ -219,6 +219,70 @@ theorem CheckedReaction.errors {reaction before after tolerance}
   rw [concentrationDifference, abs_div, abs_of_pos volume]
   exact div_le_div_of_nonneg_right mobile volume.le
 
+open GeoLean.General (SourceIndex)
+
+structure VolumeReset where
+  original : SourceIndex
+  time : ℚ
+  fromVolume : ℚ
+  toVolume : ℚ
+  deriving DecidableEq
+
+def VolumeReset.Admitted (time before after : ℚ) : Option VolumeReset → Prop
+  | none => before = after
+  | some event =>
+      event.time = time ∧ event.fromVolume = before ∧ event.toVolume = after ∧ before ≠ after
+
+instance (time before after : ℚ) (event : Option VolumeReset) :
+    Decidable (VolumeReset.Admitted time before after event) := by
+  cases event <;> unfold VolumeReset.Admitted <;> infer_instance
+
+def State.atVolume {Scalar : Type} [Div Scalar] (state : State Scalar) (volume : Scalar) : State Scalar :=
+  {state with concentration := state.mobile / volume}
+
+theorem State.atVolume_valid {state : State ℚ} {previousVolume volume : ℚ}
+    (previous : state.ValidAt previousVolume) (positive : 0 < volume) :
+    (state.atVolume volume).ValidAt volume :=
+  ⟨previous.1, previous.2.1, mul_div_cancel₀ _ positive.ne'⟩
+
+def BoundaryValid (time previousVolume : ℚ) (next : Reaction) (reset : Option VolumeReset)
+    (previous prepared : State ℚ) : Prop :=
+  time = next.start ∧ 0 < previousVolume ∧ 0 < next.volume ∧ previous.ValidAt previousVolume ∧
+    VolumeReset.Admitted time previousVolume next.volume reset ∧
+    prepared = previous.atVolume next.volume
+
+instance (time previousVolume : ℚ) (next : Reaction) (reset : Option VolumeReset)
+    (previous prepared : State ℚ) : Decidable (BoundaryValid time previousVolume next reset previous prepared) := by
+  unfold BoundaryValid
+  infer_instance
+
+structure CheckedBoundary (time previousVolume : ℚ) (next : Reaction) (reset : Option VolumeReset)
+    (previous prepared : State ℚ) : Type where
+  admitted : BoundaryValid time previousVolume next reset previous prepared
+
+/-- Only a selected boundary can change the active volume. The prepared
+state must carry forward both masses and realize the new concentration. -/
+def CheckedBoundary.check (time previousVolume : ℚ) (next : Reaction) (reset : Option VolumeReset)
+    (previous prepared : State ℚ) :
+    Option (CheckedBoundary time previousVolume next reset previous prepared) :=
+  if accepted : BoundaryValid time previousVolume next reset previous prepared then
+    some ⟨accepted⟩
+  else none
+
+theorem CheckedBoundary.accepts_exact {time previousVolume next reset previous prepared} :
+    (check time previousVolume next reset previous prepared).isSome = true ↔
+      BoundaryValid time previousVolume next reset previous prepared := by
+  by_cases admitted : BoundaryValid time previousVolume next reset previous prepared <;>
+    simp [check, admitted]
+
+theorem CheckedBoundary.realizes {time previousVolume next reset previous prepared}
+    (boundary : CheckedBoundary time previousVolume next reset previous prepared) :
+    prepared.mobile = previous.mobile ∧ prepared.product = previous.product ∧
+    prepared.total = previous.total ∧ prepared.ValidAt next.volume := by
+  obtain ⟨_, _, positive, old, _, exactState⟩ := boundary.admitted
+  rw [exactState]
+  exact ⟨rfl, rfl, rfl, previous.atVolume_valid old positive⟩
+
 #print axioms Reaction.balance_is_physical
 #print axioms Reaction.mass_error_le_balance_error
 #print axioms Reaction.residual_bounds_mobile
@@ -226,5 +290,7 @@ theorem CheckedReaction.errors {reaction before after tolerance}
 #print axioms Reaction.exists_unique
 #print axioms CheckedReaction.accepts_exact
 #print axioms CheckedReaction.errors
+#print axioms CheckedBoundary.accepts_exact
+#print axioms CheckedBoundary.realizes
 
 end GeoLean.Dynamics.QuadraticReactiveTransport

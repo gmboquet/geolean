@@ -74,11 +74,43 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W43-SCI01-CHANGE-04"
+    ],
+    "exit_evidence": "A proof-bearing source-indexed substep verifier with distinct source, reset and nonlinear failure diagnostics.",
+    "procedure": "Bind the original observed substep to its selected model, event and input identity. Join boundary and local nonlinear check to retain the exact next clock and state and prove combined conservation and error propagation.",
+    "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+    "task": "GL-W43-SCI01-CHANGE-05"
+  },
+  "exact_boundary_reset_projection": {
+    "audit": {
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedBoundary.accepts_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedBoundary.realizes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "57a78ab9ede818ef5bc43f29f8411ef49ff4d86c",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43ReactiveReset.olean PROJECT/lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+    "compiled_object_sha256": "sha256:49117186eed85243b1696d7172934c106333e910701d3cbb1ce4afc35778ac49",
+    "depends_on": [
       "GL-W43-SCI01-CHANGE-03"
     ],
-    "exit_evidence": "Proof-bearing boundary check that refuses stale concentration, an interior reset and unselected volume change.",
-    "procedure": "Use the independently selected boundary and original volume-reset event to check the exact clock, old and new volume, unchanged masses and recomputed algebraic concentration.",
     "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+    "source_sha256": "sha256:7235edf7dfc640e54f25894bb1029706d9ed8c593242459568e43defcfd88f14",
+    "statement": "The previous finish and next start coincide. A changed positive volume requires a selected reset at that exact boundary and matching old and new volumes. The actual prepared state retains both masses and total and satisfies concentration at the new volume.",
     "task": "GL-W43-SCI01-CHANGE-04"
   },
   "format": "geolean-local-quadratic-reactive-transport/1",
