@@ -2074,9 +2074,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-CONFORMAL-CHANGE-06` uses CONFORMAL-CHANGE-05. Twenty-five
   typed controls refuse source reuse, reordered or missing originals,
   altered risk, cutoff and region, and promotion to fixed-target coverage.
-- `GL-W44-A01-CONFORMAL-AUDIT` uses CONFORMAL-CHANGE-06. Match all retained
-  original bytes to their recorded sizes and digests. Recompute the exact
-  endpoints, review the proof audits and record the remaining sampling scope.
+- `GL-W44-A01-CONFORMAL-AUDIT` uses CONFORMAL-CHANGE-06. All thirteen
+  original documents match the retained candidate. Independent rational
+  arithmetic gives the tied range [11/50, 39/50]. Four original positives
+  and 25 typed refusals passed. Actual-study sampling stays open.
+- `GL-W44-A02-SCOPE` uses GL-W44-A01-CONFORMAL-AUDIT. Define the declared
+  parameter-indexed law and common risk envelope for every complete
+  execution. Plan original observed-report admission separately from
+  fixed-target membership evidence.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
