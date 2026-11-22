@@ -203,14 +203,19 @@ theorem DateCoordinates.real_support {original : DateRow} (checked : DateCoordin
   · rw [checked.kiloyear.realSupport_canonical checked.kiloyear_valid.2.2.1,
       checked.bp.realSupport_canonical checked.bp_valid.2.2.1, kiloyear]
 
-private def readDateRows (context : Value) (roster : Roster) : Option (List (DateRow × Value)) := do
+private structure DateInputs (roster : Roster) where
+  rows : List (DateRow × Value)
+  original : rows.map Prod.fst = roster.rows
+
+private def readDateRows (context : Value) (roster : Roster) : Option (DateInputs roster) := do
   let .object fields := context | none
   literal? "scicert-e2e-scientific-context/0.1" (← field? fields "format")
   literal? "e2e-geoscience/v1" (← field? fields "case_id")
   checkEpoch (← field? fields "epoch_map")
   let .array dates ← field? fields "chronology" | none
-  guard (dates.length = roster.rows.length)
-  return roster.rows.zip dates
+  if lengths : dates.length = roster.rows.length then
+    return ⟨roster.rows.zip dates, List.map_fst_zip (Nat.le_of_eq lengths.symm)⟩
+  else none
 
 structure AcceptedDate where
   original : DateRow
@@ -225,11 +230,11 @@ private def retainDate (row : DateRow × Value) : Option AcceptedDate :=
 /-- The same checked roster now retains its exact per-row temporal evidence. -/
 def replayCoordinates (context : Value) (roster : Roster) : Option (List AcceptedDate) := do
   let rows ← readDateRows context roster
-  rows.mapM retainDate
+  rows.rows.mapM retainDate
 
 def replay (context : Value) (roster : Roster) : Option (List (String × String)) := do
   let rows ← readDateRows context roster
-  rows.mapM fun row => checkDate row.1 row.2
+  rows.rows.mapM fun row => checkDate row.1 row.2
 
 private theorem project_retained_dates (rows : List (DateRow × Value)) :
     (rows.mapM retainDate).map (List.map AcceptedDate.identityProjection) =
@@ -250,12 +255,52 @@ theorem replayCoordinates_projection (context : Value) (roster : Roster) :
   cases decoded : readDateRows context roster with
   | none => simp [replayCoordinates, replay, decoded]
   | some rows =>
-    simpa [replayCoordinates, replay, decoded] using project_retained_dates rows
+    simpa [replayCoordinates, replay, decoded] using project_retained_dates rows.rows
+
+private theorem retained_original {input result} (accepted : retainDate input = some result) :
+    result.original = input.1 := by
+  unfold retainDate at accepted
+  obtain ⟨_, _, same⟩ := Option.map_eq_some_iff.mp accepted
+  cases same
+  rfl
+
+private theorem retained_date_order {inputs : List (DateRow × Value)} {results : List AcceptedDate}
+    (accepted : inputs.mapM retainDate = some results) :
+    results.map AcceptedDate.original = inputs.map Prod.fst := by
+  induction inputs generalizing results with
+  | nil =>
+    have empty : results = [] := by simpa using accepted.symm
+    simp [empty]
+  | cons input rest ih =>
+    simp [List.mapM_cons, Option.bind_eq_some_iff] at accepted
+    obtain ⟨head, headAdmitted, tail, tailAdmitted, rfl⟩ := accepted
+    simp [retained_original headAdmitted, ih tailAdmitted]
+
+theorem replayCoordinates_original_order {context roster results}
+    (accepted : replayCoordinates context roster = some results) :
+    results.map AcceptedDate.original = roster.rows := by
+  cases decoded : readDateRows context roster with
+  | none => simp [replayCoordinates, decoded] at accepted
+  | some input =>
+    have retained : input.rows.mapM retainDate = some results := by
+      simpa [replayCoordinates, decoded] using accepted
+    exact (retained_date_order retained).trans input.original
+
+theorem replayCoordinates_actual_support {context roster results}
+    (accepted : replayCoordinates context roster = some results) :
+    results.map AcceptedDate.original = roster.rows ∧
+      ∀ row ∈ results, row.coordinates.bp = originalTarget row.original ∧
+        row.coordinates.ce.realSupport = row.coordinates.bp.realSupport ∧
+        row.coordinates.kiloyear.realSupport = row.coordinates.bp.realSupport ∧
+        row.coordinates.roundtrip.realSupport = row.coordinates.bp.realSupport :=
+  ⟨replayCoordinates_original_order accepted, fun row _ => row.coordinates.real_support⟩
 
 #print axioms checkDate_projection
 #print axioms DateCoordinates.canonical_support
 #print axioms DateCoordinates.real_support
 #print axioms replayCoordinates_projection
+#print axioms replayCoordinates_original_order
+#print axioms replayCoordinates_actual_support
 
 end EpochFrame
 
