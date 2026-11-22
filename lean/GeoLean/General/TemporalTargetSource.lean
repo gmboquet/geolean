@@ -436,6 +436,29 @@ theorem decodeBytes_realSupport_exact {bytes limits packet}
     rw [Target.realSupport_canonical _ sourceValid.2.2.1,
       Target.realSupport_canonical _ convertedValid.2.2.1, support]
 
+theorem Packet.ValidConversion.exact_axes {packet : Packet} (valid : packet.ValidConversion) :
+    ∃ sourceAxis, packet.target.axis = some sourceAxis ∧
+      packet.converted.axis = some packet.destination := by
+  cases source : packet.target.axis with
+  | none => simp [Packet.ValidConversion, convert, source] at valid
+  | some axis =>
+    have admitted := valid
+    simp only [Packet.ValidConversion, convert, source] at admitted
+    exact ⟨axis, rfl, congrArg Target.axis admitted.1.symm⟩
+
+theorem decodeBytes_temporal_law_exact {bytes limits packet}
+    (accepted : decodeBytes decodeValidPacket bytes limits = some packet)
+    (law : MeasureTheory.Measure ℝ) :
+    ∃ sourceAxis, packet.target.axis = some sourceAxis ∧
+      packet.converted.axis = some packet.destination ∧
+      packet.target.realSupport = packet.converted.realSupport ∧
+      MeasureTheory.Measure.map packet.destination.toCanonicalReal
+          (MeasureTheory.Measure.map (sourceAxis.convertReal packet.destination) law) =
+        MeasureTheory.Measure.map sourceAxis.toCanonicalReal law := by
+  obtain ⟨axis, source, destination⟩ := (decodeBytes_valid accepted).exact_axes
+  exact ⟨axis, source, destination, (decodeBytes_realSupport_exact accepted).1,
+    axis.map_canonical_converted_law packet.destination law⟩
+
 /-- Byte-indexed meaning retains strict grammar/resource acceptance and the full
 native conversion, not merely a source digest or host-computed target. -/
 def Meaning (packet : List UInt8) (limits : Limits) (requested : Target) : Prop :=
@@ -483,5 +506,7 @@ theorem OriginalCertificate.sound {packet limits requested}
 #print axioms Axis.image_realSupport
 #print axioms Target.realSupport_canonical
 #print axioms decodeBytes_realSupport_exact
+#print axioms Packet.ValidConversion.exact_axes
+#print axioms decodeBytes_temporal_law_exact
 
 end GeoLean.General.TemporalTargetSource
