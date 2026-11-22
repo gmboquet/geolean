@@ -1739,9 +1739,12 @@ formal consumers and preserve original theorem statements and provenance.
   supports and the new startup origin at the change. The weighted
   report retains independent transient and bias and bounds the real
   integral mean under the selected local evidence.
-- `GL-W43-SCI03-CHANGE-05` uses CHANGE-04. Derive the original
-  finite-time point and one-sided jump as separate physical targets
-  and compute their respective bands.
+- `GL-W43-SCI03-CHANGE-05` uses CHANGE-04. The original endpoint
+  retains its own pointwise decay and supported bias. The original
+  transition compares two actual one-sided limits with separate bounds.
+- `GL-W43-SCI03-CHANGE-06` uses CHANGE-05. Check three distinct
+  requested targets and reports through a typed entry. Refuse evidence
+  issued for a different kind or physical scope.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
