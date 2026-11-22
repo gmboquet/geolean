@@ -89,6 +89,22 @@ theorem SolverErrorEvidence.zeroAllowance_sound {difference : ℝ}
   rw [isZero] at covered
   exact abs_eq_zero.mp (le_antisymm covered (abs_nonneg difference))
 
+/-- The original discrete solve supplies only the algebraic error contribution. -/
+noncomputable def SolverCertificate.algebraicErrorEvidence {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (certificate : SolverCertificate ι) (solution : ι → ℝ)
+    (exact : GeoLean.MatrixBounds.applyMatrix certificate.operator solution = certificate.rhs)
+    (coordinate : ι) : SolverErrorEvidence (solution coordinate - certificate.candidate coordinate) :=
+  .bounded (certificate.residualUpper / certificate.stabilityLower)
+    (coordinate_enclosure certificate solution exact coordinate)
+
+theorem SolverCertificate.algebraicErrorEvidence_radius {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (certificate : SolverCertificate ι) (solution : ι → ℝ)
+    (exact : GeoLean.MatrixBounds.applyMatrix certificate.operator solution = certificate.rhs)
+    (coordinate : ι) :
+    ((certificate.algebraicErrorEvidence solution exact coordinate).allowance.map Subtype.val) =
+      some (certificate.residualUpper / certificate.stabilityLower) :=
+  rfl
+
 /-- A complete budget covers every declared channel of the same error decomposition. -/
 structure CheckedSolverErrorBudget (difference : ErrorChannel → ℝ) where
   allowance : ∀ channel, {radius : ℝ // |difference channel| ≤ radius}
@@ -132,6 +148,7 @@ theorem CheckedSolverErrorBudget.sound {difference : ErrorChannel → ℝ}
 #print axioms unresolved_channel_prevents_total_resolution
 #print axioms SolverErrorEvidence.allowance_missing_iff
 #print axioms SolverErrorEvidence.zeroAllowance_sound
+#print axioms SolverCertificate.algebraicErrorEvidence_radius
 #print axioms CheckedSolverErrorBudget.check_accepts
 #print axioms CheckedSolverErrorBudget.refuses_unresolved
 #print axioms CheckedSolverErrorBudget.sound
