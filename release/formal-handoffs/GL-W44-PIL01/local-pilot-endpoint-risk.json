@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-PIL01-CHANGE-05"
+      "GL-W44-PIL01-CHANGE-06"
     ],
-    "exit_evidence": "Independent typed refusals preserve exact positive, adverse and open originals.",
-    "procedure": "Exercise typed substitutions of physical dependence identity, missing distinct endpoints and no-event controls, early or interchanged evidence, limited fixed support or posterior authority, altered scientific scope and claimed risk. Verify exact reporting of adverse and unresolved outcomes.",
-    "source": "tests/lean/accept/PilotEndpointRisk.lean",
-    "task": "GL-W44-PIL01-CHANGE-06"
+    "exit_evidence": "An exact local candidate reports all original scope and external field dependencies.",
+    "procedure": "Rehash every selected physical and statistical original. Recompute all endpoint intervals, eligibility statuses, required domain roles and exact budget independently, then audit the accepted proof and candidate scopes.",
+    "source": "release/formal-handoffs/GL-W44-PIL01/local-pilot-endpoint-risk.json",
+    "task": "GL-W44-PIL01-LOCAL-AUDIT"
   },
   "dependent_portfolio_without_compensation": {
     "audit": {
@@ -174,6 +174,44 @@
     "source_sha256": "sha256:c2e8170dae9e47dd68970ac737299a2dc0425e7e2bd64d070898a5916f49651e",
     "statement": "Public replay uses the exact existing protected-block decoder and binds all selected regimes, leads, whole supports, scientific endpoints, evidence profiles, original reports, independent threshold decisions and joint risk. The native coverage theorem applies only under same-law evidence and a complete original passing portfolio.",
     "task": "GL-W44-PIL01-CHANGE-04"
+  },
+  "pilot_scope_and_evidence_controls": {
+    "audit": {
+      "GeoLean.PilotEndpointRiskFixture.original_pilot_joint_failure_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotEndpointRiskFixture.original_spread_failure_is_retained": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotEndpointRiskFixture.spread_and_no_event_use_different_controls": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e12a2a628ab76722f3492ee82c16f27de91925e8",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44PilotEndpointControls.olean tests/lean/accept/PilotEndpointRisk.lean",
+    "depends_on": [
+      "GL-W44-PIL01-CHANGE-05"
+    ],
+    "diagnostic_sha256": "sha256:9ffb063001f7a25da42bdce99907d49a9ff39a33ba7d4455c7901d157c17dbce",
+    "object_sha256": "sha256:7e4ee0c4162d532cc284410694aec6fae4871c885401f455e83dc8973f2185b4",
+    "scope": "Twenty-seven adverse controls cover duplicated physical blocks and observation originals, omitted no-event or rare-event material, wrong lead or physical metric, early exposure and inflated power, fixed stopping substitution, posterior promotion, silenced endpoint outcomes and incorrect risk. All five original portfolio reports still replay.",
+    "source": "tests/lean/accept/PilotEndpointRisk.lean",
+    "source_sha256": "sha256:d8e15a46f7f2218adcdbd0304dd46d18fb208c8db06fedd69304c6f75e4961dd",
+    "task": "GL-W44-PIL01-CHANGE-06"
   },
   "required_pilot_endpoints_and_support": {
     "audit": {
