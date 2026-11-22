@@ -1,4 +1,119 @@
 {
+  "actual_temporal_support_measure_and_mean_audit": {
+    "audit": {
+      "GeoLean.General.TemporalTargetSource.Axis.from_toCanonicalReal": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.Axis.image_realSupport": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.Axis.map_canonical_converted_law": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.Axis.to_fromCanonicalReal": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.Packet.ValidConversion.exact_axes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.Target.averaged_realSupport_measure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.Target.realSupport_canonical": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.decodeBytes_admittedUniformMean_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.decodeBytes_realSupport_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.decodeBytes_temporal_law_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "build_command": "lake build +GeoLean.General.SourceCorrespondence +GeoLean.Statistics.E2EChronologyObservations",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-07",
+      "GL-W38-SCI01-CHANGE-10",
+      "GL-W38-SCI01-CHANGE-11"
+    ],
+    "diagnostic_sha256": "sha256:f62999a0cf9ec54c266e3de3012d8f79ffdedae987a32ea6389c62f20077d964",
+    "fixture_evidence_key": "admitted_positive_average_original_fixture",
+    "object_sha256": "sha256:f7ac3a02ca81e359afae3901f3636d17bdbd0ebbaea3ae620929a4d080c2b543",
+    "remaining": [
+      "Matched installed candidate and original chronology interpretation request",
+      "Actual geological age/depth/deposition model and declared scientific assumptions",
+      "Independent observation and physical calibration evidence"
+    ],
+    "scope": "Exact original temporal-axis, support, selected law, and selected uniform averaging scope audited locally.",
+    "source": "lean/GeoLean/General/TemporalTargetSource.lean",
+    "source_revision": "67ca91613dc42333f3f8349f96331fb4fd2021aa",
+    "source_sha256": "sha256:77bd57b03c7ea257663fbd476a406e48ecb596eb8fc3905db2108910b1d7b5cc",
+    "task": "GL-W38-SCI01-CHANGE-12"
+  },
   "actual_uniform_average_original_fixture": {
     "audit": {
       "GeoLean.TemporalTargetSourceFixture.accepted_original_temporal_support": {
@@ -243,14 +358,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-SCI01-CHANGE-07",
-      "GL-W38-SCI01-CHANGE-10",
-      "GL-W38-SCI01-CHANGE-11"
+      "GL-W38-SCI01-CHANGE-12"
     ],
-    "exit_evidence": "The scoped temporal record names exact source and accepted/refused fixtures. Broader scientific and installed tasks retain their open prerequisites.",
-    "procedure": "Refresh the scoped local temporal audit from the final original-byte decoder, canonical measure and selected mean. Record the full suite checkpoint and remaining scientific chronology/calibration and installed input obligations.",
-    "source": "release/formal-handoffs/GL-W38-SCI01/local-temporal-coordinate.json",
-    "task": "GL-W38-SCI01-CHANGE-12"
+    "exit_evidence": "The audited theorem covers every real point of the exact affine support and keeps the original endpoint hypotheses.",
+    "procedure": "Use the exact existing affine age and depth model to prove that ordering checked at both original parameter endpoints holds over the entire real parameter interval.",
+    "source": "lean/GeoLean/Statistics/ChronologyAffineCells.lean",
+    "task": "GL-W38-SCI01-CHANGE-13"
   },
   "exact_temporal_measure_pushforward": {
     "audit": {
@@ -586,5 +699,14 @@
     "source": "lean/GeoLean/General/TemporalTargetSource.lean",
     "source_sha256": "sha256:f5a6757b063c301e3731f79b1fae7d06c97fd10a040b1efc351cb825ca3467c6",
     "task": "GL-W38-SCI01-SCOPE"
+  },
+  "standalone_suite_through_original_average_and_roster": {
+    "accepted_proofs": 50,
+    "command": "python3 -B tools/check_lean.py --lake LAKE",
+    "diagnostic_sha256": "sha256:44a09fd6522e372bd1718862321060488ca56d3f0b5dcfa0a85e609273f48744",
+    "expected_rejections": 17,
+    "matched_source_fixture_and_runner_files": 796,
+    "named_axiom_audits": 301,
+    "source_revision": "2196f85ac501a9c64ab355d286bc3e7b22e127b7"
   }
 }
