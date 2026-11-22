@@ -1,11 +1,41 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W38-LANG01-CHANGE-01"
+    ],
+    "exit_evidence": "The existing checked evaluator exposes exact temporal compatibility and rejects an incomparable original temporal context before scientific execution.",
+    "procedure": "Invert the ordinary checkPure entry of an accepted quantity comparison and connect its exact original quantity metadata to the operator result. Prove that a changed original time index prevents admission at this entrypoint.",
+    "source": "lean/GeoLean/Language/Types.lean",
+    "task": "GL-W38-LANG01-CHANGE-02"
+  },
+  "exact_original_quantity_comparison_typing": {
+    "audit": {
+      "GeoLean.Language.TypedIR.checkPure_retains_typing": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Language.TypedIR.inferComparison_quantity_indices": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "420b3563785a961fd421350d897cce142e5c40dd",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38LanguageContextPinned.olean PROJECT/lean/GeoLean/Language/Types.lean",
+    "compiled_object_sha256": "sha256:f7a71ee720ad9b5f12f0f7a0e2b2f527539bd396394b09bcc411c4819c0570c1",
+    "depends_on": [
       "GL-W38-LANG01-SCOPE"
     ],
-    "exit_evidence": "The named total typing equivalence holds in Lean and preserves the existing interpreter.",
-    "procedure": "Invert the existing comparison type inference on two original quantity types. Prove the original measure type, frame, coordinate and temporal metadata match exactly, including independent optional absences.",
     "source": "lean/GeoLean/Language/Types.lean",
+    "source_sha256": "sha256:fd534ad7f89238c587fdff75580c4b8a5c5d539c6506bb90f76cf80624e8775b",
+    "statement": "The existing typed quantity comparison admits exactly the same original measure type, frame, coordinate and optional time. Accepted pure checking retains its actual typing and denotation.",
     "task": "GL-W38-LANG01-CHANGE-01"
   },
   "format": "geolean-local-formal-scope/0.1",

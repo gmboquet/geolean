@@ -859,10 +859,12 @@ formal consumers and preserve original theorem statements and provenance.
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.
   [Quantity context scope](../release/formal-handoffs/GL-W38-LANG01/local-quantity-context.json)
-- `GL-W38-LANG01-CHANGE-01` depends on SCOPE. In
-  `Language/Types.lean`, invert quantity comparison inference.
-  Prove exact agreement of the original measure type, frame,
-  coordinate, and time context, including independent optional absence.
+- `GL-W38-LANG01-CHANGE-01` depends on SCOPE. The existing typed
+  comparison requires identical original measure type, frame,
+  coordinate, and optional time. Checked evaluation retains typing.
+- `GL-W38-LANG01-CHANGE-02` depends on CHANGE-01. In
+  `Language/Types.lean`, connect the ordinary checked pure evaluator
+  to the exact comparison contexts and prove a changed time index refuses admission.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
