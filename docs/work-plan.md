@@ -694,9 +694,14 @@ formal consumers and preserve original theorem statements and provenance.
   original three-axis density preserves the normalized real bilinear
   form with the same finite-coordinate proof as the two-axis case.
 - `GL-W38-A05-CHANGE-18` depends on CHANGE-11, CHANGE-15 and
-  CHANGE-17. In `General/PhysicalChart.lean`, derive the actual
-  three-axis weak-form integral equality using its exact pointwise
-  density, determinant and the matched operator and covector fields.
+  CHANGE-17. With matched operator and covector fields, the original
+  three-axis chart preserves the actual Lebesgue weak-form integrals and
+  reference integrability under the audited premises.
+- `GL-W38-A05-CHANGE-19` depends on CHANGE-14, CHANGE-16 and
+  CHANGE-18. Extend the chart fixture with a reflected three-axis
+  chart, nonzero translation and determinant minus six. Check
+  coordinates, actual measure factor, scalar derivative and nonzero
+  diffusion density. Refuse an altered factor.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
