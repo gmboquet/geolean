@@ -1159,7 +1159,10 @@ formal consumers and preserve original theorem statements and provenance.
   Both native ingress paths retain the exact normalized object bytes and
   both independently versioned preimages under the same limits.
 - `GL-W39-A03-FIXTURE-NEGATIVE` uses the original positive fixture.
-  Tighten the byte and node limits independently and check both refusals.
+  Tightened byte and node bounds both give matching typed refusals.
+- `GL-W39-A03-CHANGE-02` depends on CHANGE-01 and the negative
+  fixture. Use the existing checked migration to prove exact preservation
+  of all downstream receipt predicates.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

@@ -1,14 +1,13 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W39-A03-SCOPE",
       "GL-W39-A03-CHANGE-01",
-      "GL-W39-A03-FIXTURE-POSITIVE"
+      "GL-W39-A03-FIXTURE-NEGATIVE"
     ],
-    "exit_evidence": "Both native paths report the expected typed refusals for each individually tightened limit.",
-    "procedure": "Use the same canonical object bytes and independently reduce byte and node budgets. Check typed refusal on both the original value and byte path.",
-    "source": "tests/lean/accept/CanonicalSourceReplay.lean",
-    "task": "GL-W39-A03-FIXTURE-NEGATIVE"
+    "exit_evidence": "Checked legacy migration preserves source, request, conclusion, authority and assumptions together. No wider installed claim is inferred.",
+    "procedure": "Use the existing checked LegacyReceipt Migration to prove complete equality of interpreted receipt fields and preservation of every downstream receipt predicate.",
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "task": "GL-W39-A03-CHANGE-02"
   },
   "format": "geolean-local-ingress-correspondence/1",
   "object_and_file_same_bounded_fixture": {
@@ -163,6 +162,151 @@
     "source_sha256": "sha256:e4238d765b43b051d70a2b2f4995852877cf348839e62ac825c8a9b0de64f82b",
     "statement": "Every accepted canonical encoding of a well-keyed original value reopens through the existing byte ingress under exactly the same limits. It retains the normalized value and the identical canonical bytes.",
     "task": "GL-W39-A03-CHANGE-01"
+  },
+  "original_object_and_byte_limit_refusals": {
+    "audit": {
+      "GeoLean.CanonicalSourceFixture.bom_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.bundle_shape_refused_in_both_forms": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.duplicate_key_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.empty_nested_container_refused_in_both_forms": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.excessive_depth_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.float_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.integer_overflow_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.invalid_utf8_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.negative_zero_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.non_ascii_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.retained_bundle_root": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.retained_canonical_escapes": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.retained_empty": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.retained_order_and_integer_bounds": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.surrogate_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.tightened_byte_limit_refuses_both_original_paths": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.tightened_node_limit_refuses_both_original_paths": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceFixture.well_keyed_object_reopens_under_the_same_limits": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "56465e4e73cde537674a8475b2fdb10b7b5079df",
+    "command": "lake env lean -j 1 --tstack=65536 --root=w39-evidence -o W39CanonicalIngressLimitFixture.olean w39-evidence/tests/lean/accept/CanonicalSourceReplay.lean",
+    "depends_on": [
+      "GL-W39-A03-SCOPE",
+      "GL-W39-A03-CHANGE-01",
+      "GL-W39-A03-FIXTURE-POSITIVE"
+    ],
+    "diagnostic_sha256": "sha256:30463665af0de1eb95fcf47543af371a7ae649d340610911deca99dafb6d0be0",
+    "object_sha256": "sha256:0a8f64bbe0729016e80ad4fd85265b841330a18d628efde5120c34fa3b722c34",
+    "scope": "Both native ingress forms give the same explicit byte-limit refusal and separately the same node-limit refusal for the exact original object.",
+    "source": "tests/lean/accept/CanonicalSourceReplay.lean",
+    "source_sha256": "sha256:13dd5e5f5f3524c0984b3754fc946617e05ff1024e0fac6b917a1abcd9ef1578",
+    "task": "GL-W39-A03-FIXTURE-NEGATIVE"
   },
   "scope": {
     "contracts": [
