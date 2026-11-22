@@ -1028,9 +1028,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-PIL01-CHANGE-04` depends on CHANGE-02 and CHANGE-03.
   The exact ordered original roster preserves all inputs on the same
   clock. The issue-target boundary is independently required.
-- `GL-W38-PIL01-CHANGE-05` depends on CHANGE-04. Check an ordered
-  two-input roster and isolated changes to the second event and the
-  issue-target boundary of an empty roster.
+- `GL-W38-PIL01-CHANGE-05` depends on CHANGE-04. The original
+  two-input roster retains its supplied order. A changed second clock
+  and an invalid issue-target boundary in an empty roster are refused.
+- `GL-W38-PIL01-CHANGE-06` depends on CHANGE-03 through CHANGE-05.
+  Audit both clocked checker scopes and record the separate original
+  host, clock and candidate premises.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
