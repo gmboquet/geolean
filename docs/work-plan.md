@@ -1631,9 +1631,10 @@ formal consumers and preserve original theorem statements and provenance.
   each independently lowered resource dimension, a replaced model,
   an insufficient output radius, a substituted profile, an omitted
   interface channel, and unexpected original data.
-- `GL-W43-A03-AUDIT` uses both original replays. Pin the proof
-  changes, original bytes and executable controls, and document
-  remaining domain and installed proof obligations.
+- `GL-W43-A03-AUDIT` uses both original replays. Pin four original
+  byte documents, source, the checked workloads, six positive results
+  and ten refusal checks. Independent installed resource measurements,
+  scientific premises and W41-A01 and W42-A03 handoffs remain open.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

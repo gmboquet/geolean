@@ -1,13 +1,18 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-A03-FIXTURE-POSITIVE",
-      "GL-W43-A03-FIXTURE-NEGATIVE"
+      "GL-W43-A03-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W42-A03-HANDOFF"
     ],
-    "exit_evidence": "Commit-pinned positive and refusal evidence for verification through the common entry.",
-    "procedure": "Pin the exact three-profile native sources, input bytes and replay observations. Audit the accepted proof scope by profile, independent budgets and installed dependencies.",
-    "source": "lean/GeoLean/Dynamics/RegisteredReplay.lean",
-    "task": "GL-W43-A03-AUDIT"
+    "missing": [
+      "Independent, approved original inputs, scientific unit and source authority, and broader admitted physical profiles.",
+      "Candidate-installed resource measurements and exact binding to the receiving verifier.",
+      "Established model-specific continuous and forcing premises and upstream GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+    ],
+    "procedure": "Publish the exact installed selected replay profiles, matched originals, resource evidence, statement scopes and remaining premises.",
+    "status": "open",
+    "task": "GL-W43-A03-HANDOFF"
   },
   "format": "geolean-local-registered-dynamics-replay/1",
   "host_selected_three_profile_dispatch": {
@@ -42,6 +47,76 @@
     "source_sha256": "sha256:d74ecd316ce15c8f494eabb0a92d7aaecdf9110fa21bfad63d29882ac66b12ab",
     "statement": "A closed host-selected request type dispatches three exact original-byte inputs. The result type is indexed by selected method and input, preserves the actual native proof and computed constants, and proves its original-byte and work count budgets. Branch payload declarations cannot select another method.",
     "task": "GL-W43-A03-CHANGE-04"
+  },
+  "local_audit": {
+    "checked": {
+      "GL-W43-A03-CHANGE-01": {
+        "diagnostic_sha256": "sha256:23dbb1e8fffe392ec416c05a0d502705603c15e0a56e5fde571400fb9802f4a8",
+        "named_declarations_passed": 2,
+        "source_revision": "8f6e93142aab9158832aec8a64483b5691252dcb"
+      },
+      "GL-W43-A03-CHANGE-02": {
+        "diagnostic_sha256": "sha256:a47cf204d4972dbbdd38ac31a5f9114949c070e3c6f3a2107a90ef1bf371421c",
+        "named_declarations_passed": 1,
+        "source_revision": "b6920a9b72669e5ae0da968b60f284dfd8b7de61"
+      },
+      "GL-W43-A03-CHANGE-03": {
+        "diagnostic_sha256": "sha256:1e2eac0ec5cecccd04999922d4c96242012bd21d7f653eaf899ca947fce76d2c",
+        "named_declarations_passed": 1,
+        "source_revision": "06cf339063ac48447a871bdd9a1c1405ba3e76de"
+      },
+      "GL-W43-A03-CHANGE-04": {
+        "diagnostic_sha256": "sha256:558cef20c1889f164f8dfadde5de7ecf5bb3e7dba411de745eba09256518b3d2",
+        "named_declarations_passed": 2,
+        "source_revision": "46b7a33ab1893d7b7ac710ff01827253f0b942b0"
+      },
+      "GL-W43-A03-FIXTURE-NEGATIVE": {
+        "diagnostic_sha256": "sha256:1dcc76fd644bdd08d35fb1ad18330ad4b7f4c15832e6888475caff56b447811d",
+        "named_declarations_passed": 2,
+        "source_revision": "9b1371da1b0e2055f62a4b2f7f074d57ceba5927"
+      },
+      "GL-W43-A03-FIXTURE-POSITIVE": {
+        "diagnostic_sha256": "sha256:f87dd4bf588c078041ffc666f929874bd910714854a0761eef8762b6e901d90a",
+        "named_declarations_passed": 2,
+        "source_revision": "5d09ea3b45f4b98d567200799c8ee8594a100498"
+      }
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "depends_on": [
+      "GL-W43-A03-FIXTURE-POSITIVE",
+      "GL-W43-A03-FIXTURE-NEGATIVE"
+    ],
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "executable_guards": {
+      "accepted_and_measured": 6,
+      "expected_refusals": 10
+    },
+    "originals": {
+      "tests/fixtures/registered_dynamics/affine-ode.json": {
+        "bytes": 2369,
+        "sha256": "sha256:a1011b981bfa12329c472edfb2e46165088f18ebb6d239febab0a84b951a989e"
+      },
+      "tests/fixtures/registered_dynamics/exchange.json": {
+        "bytes": 1005,
+        "sha256": "sha256:b26f57a21304b0362cab92c250008f7c7b415906f675c2c5c76e99279caca85a"
+      },
+      "tests/fixtures/vector_quadratic_trajectory/request.json": {
+        "bytes": 557,
+        "sha256": "sha256:06ae8df1cddc64e7b9900770f80865a6c3fb7c7f6f437816861fffd340409b38"
+      },
+      "tests/fixtures/vector_quadratic_trajectory/solver.json": {
+        "bytes": 1321,
+        "sha256": "sha256:9ce2daf76bf64f06ff5abc2388d59f061d17571f77a055cfc16094cd01f5400f"
+      }
+    },
+    "remaining": [
+      "Independent, approved original inputs, scientific unit and source authority, and broader admitted physical profiles.",
+      "Candidate-installed resource measurements and exact binding to the receiving verifier.",
+      "Established model-specific continuous and forcing premises and upstream GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+    ],
+    "scope": "A closed three-profile native verifier with original-byte limits, counted workloads and branch-indexed mathematical results. Analytical ODE and RK2 conclusions are conditional. The finite exchange is proved against its actually selected discrete model.",
+    "status": "locally_replayed",
+    "task": "GL-W43-A03-AUDIT"
   },
   "original_coupled_exchange_wire": {
     "audit": {
