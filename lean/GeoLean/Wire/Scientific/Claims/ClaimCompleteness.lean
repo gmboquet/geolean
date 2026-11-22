@@ -59,17 +59,17 @@ theorem extractProposition_complete (p : RawProposition) (valid : rawValid p = t
         (fun arg member => decodeArgument_complete arg (allowed.2.2.2 arg member))
       simp [propositionValue,extractProposition,decodeSymbol_complete,decoded,allowed]
     | conjunction items | disjunction items =>
-      have allValid : items.attach.all (fun p => rawValid p.val) = true :=
-        (Bool.and_eq_true_iff.mp (by simpa only [rawValid] using valid)).2
+      have allValid : items.all rawValid = true :=
+        (Bool.and_eq_true_iff.mp (by simpa only [rawValid,rawItemsValid_eq] using valid)).2
       have children : ∀ p ∈ items,extractProposition fuel (propositionValue p) = some p := by
         intro p member
-        have good : rawValid p = true := (List.all_eq_true.mp allValid) ⟨p,member⟩ (List.mem_attach _ _)
+        have good : rawValid p = true := (List.all_eq_true.mp allValid) p member
         have bound := child_height member
         apply ih p good
         simp only [RawProposition.height] at enough
         omega
       have decoded := mapM_encoded propositionValue (extractProposition fuel) items children
-      simp only [propositionValue,extractProposition,decoded]
+      simp only [propositionValue,propositionValues_eq,extractProposition,decoded]
       rfl
     | implication a b =>
       obtain ⟨va,vb⟩ := Bool.and_eq_true_iff.mp (by simpa only [rawValid] using valid)

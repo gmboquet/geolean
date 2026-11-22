@@ -4,6 +4,7 @@ import GeoLean.Semantics
 import GeoLean.General.ScientificTypes
 import GeoLean.General.SourceCorrespondence
 import GeoLean.Wire.CanonicalSource
+import GeoLean.Wire.DocumentLimits
 import GeoLean.Statistics.E2ETrajectoryReadout
 import GeoLean.Statistics.E2ERegisteredPosterior
 import GeoLean.Statistics.RegisteredJointConfirmation
@@ -26,6 +27,7 @@ import GeoLean.Historical.SharedStudyIdentification
 
 #print axioms GeoLean.Wire.Grammar.decoder_sound
 #print axioms GeoLean.Wire.Grammar.decoder_complete
+#print axioms GeoLean.Wire.Grammar.checkDocumentLimits_sound
 #print axioms GeoLean.Wire.Canonical.canonicalizeBytesFast_complete
 #print axioms GeoLean.Wire.Canonical.CheckedSource.sound
 #print axioms GeoLean.Wire.Canonical.CheckedSource.ingress_agrees
@@ -249,6 +251,8 @@ import GeoLean.Historical.SharedStudyIdentification
 #print axioms GeoLean.Scientific.Methods.RequestedMethodRoot.sound
 #print axioms GeoLean.Scientific.Methods.CheckedAssumptionReceipt.original
 #print axioms GeoLean.Scientific.Methods.CheckedAssumptionReceipt.sound
+#print axioms GeoLean.Scientific.Claims.rawItemsValid_eq
+#print axioms GeoLean.Scientific.Claims.propositionValues_eq
 
 #print axioms GeoLean.Wire.DocumentAssembly.Doc.bytes_sound
 #print axioms GeoLean.FEM.E2ETwoCellReplay.unique_free

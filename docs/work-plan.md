@@ -155,9 +155,21 @@ formal consumers and preserve original theorem statements and provenance.
   the public receipt fields. The reconstructed W07 inputs replay five
   valid cases and reject an incompatible replacement and expanded axiom
   policy. The local checks also reject altered receipt fields and missing,
-  conflicting or forbidden named axiom reports. A whole-bundle kernel
-  artifact and installed replay remain open.
+  conflicting or forbidden named axiom reports. `GL-W07-A01-CHANGE-02`
+  proves the complete archived packet's source binding, circular-cut
+  selection, and checked conditional premise. It replays all 13 receipt
+  cases from that source. Installed validation remains deferred.
   [Assumption receipt replay](../release/formal-handoffs/GL-W07-A01/local-assumption-receipt.json)
+  · [Compositional source evidence](../release/formal-handoffs/GL-W07-A01/local-assumption-source.json)
+  · [Replay procedure](proof-environment.md#original-assumption-receipts)
+- `GL-W07-A01-CHANGE-03` consumes the compositional W07 source artifact.
+  Extract the checked conditional premise from `checkedConditionalNode` and
+  reuse it for the two cut inputs. Check each input's conclusion and retained
+  context before assembling the circular-cut proof at `buildProofStep` in
+  `lean/GeoLean/Wire/Scientific/Roots/ProofConstruction.lean`. Compile the W07
+  proof against the original bundle and audit an accepted circular-cut receipt
+  with its retained hypothesis. The whole derivation exceeded the local
+  reduction budget when evaluated in one step.
 - `GL-W02-A01` binds the original strict JSON bytes, canonical output, and
   exact digest preimages. Lean replays the pinned canonical values and
   malformed packets. GeoLean's file reader and in-memory codec agree on

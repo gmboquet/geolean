@@ -98,26 +98,44 @@ inductive RawProposition where
   | implication (premise conclusion : RawProposition)
   | universal (binder : Binder) (body : RawProposition)
   | existential (binder : Binder) (body : RawProposition)
-def propositionValue : RawProposition → Json
-  | .truth => .object [("tag",.string "true")]
-  | .falsity => .object [("tag",.string "false")]
-  | .atom s args => .object [("args",.array (args.map argumentValue)),("symbol",.string s.name),("tag",.string "predicate")]
-  | .conjunction items => .object [("items",.array (items.map propositionValue)),("tag",.string "and")]
-  | .disjunction items => .object [("items",.array (items.map propositionValue)),("tag",.string "or")]
-  | .implication a b => .object [("conclusion",propositionValue b),("premise",propositionValue a),("tag",.string "implies")]
-  | .universal b p => .object [("binder",binderValue b),("body",propositionValue p),("tag",.string "forall")]
-  | .existential b p => .object [("binder",binderValue b),("body",propositionValue p),("tag",.string "exists")]
+mutual
+  def propositionValue : RawProposition → Json
+    | .truth => .object [("tag",.string "true")]
+    | .falsity => .object [("tag",.string "false")]
+    | .atom s args => .object [("args",.array (args.map argumentValue)),("symbol",.string s.name),("tag",.string "predicate")]
+    | .conjunction items => .object [("items",.array (propositionValues items)),("tag",.string "and")]
+    | .disjunction items => .object [("items",.array (propositionValues items)),("tag",.string "or")]
+    | .implication a b => .object [("conclusion",propositionValue b),("premise",propositionValue a),("tag",.string "implies")]
+    | .universal b p => .object [("binder",binderValue b),("body",propositionValue p),("tag",.string "forall")]
+    | .existential b p => .object [("binder",binderValue b),("body",propositionValue p),("tag",.string "exists")]
 
-def rawValid : RawProposition → Bool
-  | .truth | .falsity => true
-  | .atom s args => decide (SignatureValid s args)
-  | .conjunction items | .disjunction items => decide (2 ≤ items.length) && items.attach.all (fun p => rawValid p.val)
-  | .implication a b => rawValid a && rawValid b
-  | .universal b p | .existential b p => decide (BinderValid b) && rawValid p
-termination_by p => sizeOf p
-decreasing_by
-  all_goals simp_wf
-  all_goals first | omega | (have := List.sizeOf_lt_of_mem p.property; omega)
+  def propositionValues : List RawProposition → List Json
+    | [] => []
+    | head :: tail => propositionValue head :: propositionValues tail
+end
+
+theorem propositionValues_eq (items : List RawProposition) : propositionValues items = items.map propositionValue := by
+  induction items with
+  | nil => rfl
+  | cons head tail ih => simp only [propositionValues, List.map_cons, ih]
+
+mutual
+  def rawValid : RawProposition → Bool
+    | .truth | .falsity => true
+    | .atom s args => decide (SignatureValid s args)
+    | .conjunction items | .disjunction items => decide (2 ≤ items.length) && rawItemsValid items
+    | .implication a b => rawValid a && rawValid b
+    | .universal b p | .existential b p => decide (BinderValid b) && rawValid p
+
+  def rawItemsValid : List RawProposition → Bool
+    | [] => true
+    | head :: tail => rawValid head && rawItemsValid tail
+end
+
+theorem rawItemsValid_eq (items : List RawProposition) : rawItemsValid items = items.all rawValid := by
+  induction items with
+  | nil => rfl
+  | cons head tail ih => simp only [rawItemsValid, List.all_cons, ih]
 
 def extractProposition : Nat → Json → Option RawProposition
   | 0,_ => none

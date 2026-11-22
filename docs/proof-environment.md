@@ -61,6 +61,8 @@ original packet, selected reference, and parsed request to the proved
 proposition under the recorded assumptions. The host confirms selected object
 digests using the reported canonical preimages.
 
+## Original assumption receipts
+
 `GeoLean.Scientific.Methods.certifyAssumptionReceipt` checks the public
 `root`, `conclusion`, and `assumptions` fields against a proof reconstructed
 from the original bundle. Supply the canonical JSON projection of those
@@ -78,9 +80,21 @@ python3 -m pytest -q tests/test_lean_audit.py
 ```
 
 The fixture reconstructs the seven W07 inputs from the pinned SciCert
-recipe and checks them with Lean's executable evaluator. The library audit
-checks the general source and soundness theorems. A bounded kernel proof
-artifact for the entire reconstructed bundle remains open.
+recipe and checks them with Lean's executable evaluator. The following
+command also retains a compositional kernel proof of the whole bundle's
+original bytes, resource bounds, decoded graph, circular-cut root selection,
+and the cut's checked conditional premise. It checks all seven original
+receipts and six altered receipts through the proof builder in dependency
+order.
+
+```sh
+python3 tools/replay_assumption_receipt_sources.py --lake "$LAKE" \
+  --destination /path/to/new/w07-source-replay
+```
+
+The generated source and objects record the kernel-checked source binding.
+The receipt outcomes are executable checks. Kernel reduction of the
+complete method derivation for the retained cut remains open.
 
 `tools/bootstrap_dependencies.py` can populate a new dependency project from the checksum-pinned source archives in [the dependency lock](../provenance/lean-archive-sources.json). Its `--help` lists offline archive seeds and optional precompiled caches.
 

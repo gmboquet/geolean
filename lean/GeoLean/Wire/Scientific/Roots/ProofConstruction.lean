@@ -55,17 +55,23 @@ def buildInference {entries unique approval reference} (fuel : Nat)
     Option ((assumptions : List (TypedRef "assumption")) × ProofDAG entries unique approval reference assumptions) :=
   buildInferenceWith certifyPrimitive fuel build view
 
+abbrev BuiltProof {entries} (unique : Graph.UniqueEntries entries) (approval : EnvironmentApproval)
+    (reference : TypedRef "certificate") :=
+  (assumptions : List (TypedRef "assumption")) × ProofDAG entries unique approval reference assumptions
+
+private def buildProofStep (rule : RuleBuilder) {entries} (unique : Graph.UniqueEntries entries)
+    (approval : EnvironmentApproval) (fuel : Nat)
+    (premise : (r : TypedRef "certificate") → Option (BuiltProof unique approval r))
+    (reference : TypedRef "certificate") : Option (BuiltProof unique approval reference) := do
+  let view ← readCertificate fuel entries approval reference
+  match witness : view.witness with
+  | .cut assumption replacement source => buildCut fuel premise view assumption replacement source witness
+  | _ => buildInferenceWith rule fuel premise view
+
 def buildProofWith (rule : RuleBuilder) {entries} (unique : Graph.UniqueEntries entries)
-    (approval : EnvironmentApproval) :
-    Nat → (reference : TypedRef "certificate") →
-    Option ((assumptions : List (TypedRef "assumption")) × ProofDAG entries unique approval reference assumptions)
+    (approval : EnvironmentApproval) : Nat → (r : TypedRef "certificate") → Option (BuiltProof unique approval r)
   | 0,_ => none
-  | fuel+1,reference => do
-    let view ← readCertificate (fuel+1) entries approval reference
-    match witness : view.witness with
-    | .cut assumption replacement source =>
-      buildCut (fuel+1) (buildProofWith rule unique approval fuel) view assumption replacement source witness
-    | _ => buildInferenceWith rule (fuel+1) (buildProofWith rule unique approval fuel) view
+  | fuel+1,reference => buildProofStep rule unique approval (fuel+1) (buildProofWith rule unique approval fuel) reference
 
 def buildProof {entries} (unique : Graph.UniqueEntries entries) (approval : EnvironmentApproval)
     (fuel : Nat) (reference : TypedRef "certificate") :
@@ -79,6 +85,28 @@ def certifyRootWith (rule : RuleBuilder) (bytes : List UInt8) (limits : Limits) 
   let build := buildProofWith rule selected.source.unique approval fuel
   let proof ← build selected.reference
   let validated ← buildPremises build (rootCertificateRefs selected.source.view.order)
+  some ⟨selected,proof.1,proof.2,validated.1,validated.2⟩
+
+private def findBuiltProof {entries unique approval} (reference : TypedRef "certificate") :
+    List ((r : TypedRef "certificate") × @BuiltProof entries unique approval r) →
+    Option (BuiltProof unique approval reference)
+  | [] => none
+  | node :: tail =>
+    if same : node.1 = reference then some (same ▸ node.2) else findBuiltProof reference tail
+
+/-- Build each certificate once in the verified dependency order. Every
+    premise comes from an earlier certificate and `fuel` bounds the reading
+    and typing of each certificate's own statement and rule. -/
+def certifySelectedRootInOrder (rule : RuleBuilder) {bytes limits selector inventory depth}
+    (selected : SelectedCertificateSyntax bytes limits selector inventory depth)
+    (fuel : Nat) (approval : EnvironmentApproval) :
+    Option (ScientificRoot bytes limits selector inventory depth approval) := do
+  let references := rootCertificateRefs selected.source.view.order
+  let built ← references.foldlM (fun done reference => do
+    let proof ← buildProofStep rule selected.source.unique approval fuel (fun r => findBuiltProof r done) reference
+    some (⟨reference, proof⟩ :: done)) []
+  let proof ← findBuiltProof selected.reference built
+  let validated ← buildPremises (fun r => findBuiltProof r built) references
   some ⟨selected,proof.1,proof.2,validated.1,validated.2⟩
 
 def certifyRoot (bytes : List UInt8) (limits : Limits) (selector : Graph.RootSelector)
