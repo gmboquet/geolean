@@ -154,12 +154,12 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-33"
+      "GL-W38-A01-CHANGE-34"
     ],
-    "exit_evidence": "An audited real enclosure plus source-bound wrong-power and bounded-degree controls.",
-    "procedure": "Check original signed rational bases, a single half exponent and a degree-two witness. Prove the real scale lies in [7/5,3/2], and refuse a changed power that violates its exponent equation and a malformed degree over the allowed cap.",
-    "source": "tests/lean/accept/ScientificUnitScaleSource.lean",
-    "task": "GL-W38-A01-CHANGE-34"
+    "exit_evidence": "A named typed contraction denotation for actual pointwise matrix-vector multiplication.",
+    "procedure": "Connect TensorType.contract and TensorType.apply to an actual typed vector value. Pass the equal input extent through Fin.cast, require frame and domain equality, and prove the output coordinate sum uses the exact matrix and vector entries.",
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "task": "GL-W38-A01-CHANGE-35"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -671,6 +671,63 @@
       "source": "tests/lean/accept/ScientificDimensionSource.lean",
       "source_sha256": "sha256:50e9767a70e0847087e2db43de7d935f3b2d290d78fb2f4ff4f81a49ddd6a498",
       "task": "GL-W38-A01-CHANGE-20"
+    },
+    "unit_scale": {
+      "audit": {
+        "GeoLean.ScientificUnitScaleFixture.changed_power_fails_mathematical_check": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ScientificUnitScaleFixture.excessive_degree_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ScientificUnitScaleFixture.original_scale_has_real_enclosure": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "base_revision": "ccffd9f102f8ba9893a0e0689172e1d2bbf0a4f7",
+      "command": "lake env lean -j 1 --tstack=65536 -o W38UnitScaleFixture.olean tests/lean/accept/ScientificUnitScaleSource.lean",
+      "controls": {
+        "changed_power": 2,
+        "degree_above_cap": 4097
+      },
+      "depends_on": [
+        "GL-W38-A01-CHANGE-33"
+      ],
+      "diagnostic_sha256": "sha256:0bf310b45c4d1c782bc5075ae643b7b7e9a85f424293ca5aa50fcd664662a41e",
+      "enclosure": {
+        "lower": "7/5",
+        "root_degree": 2,
+        "unit_exponent": "1/2",
+        "upper": "3/2"
+      },
+      "object_sha256": "sha256:a6b78b7d212eb2f0fee7e9183d5d958de47b5111dacdf483331ec8578a46e5bf",
+      "original_sha256": {
+        "changedWitness": "sha256:48ceddd2d5d5e1266f054b2c49beaaf86fdeee120ae39c8dec544533060d3f08",
+        "excessiveDegree": "sha256:1d88198755f27b52905ec237f006d31e6fee9367959ded7467b6f2315d7f9261",
+        "originalClaim": "sha256:89b7db0c068978603dc3e63d6d7f0408fd892a1322faa8ed9e02af9e02903039",
+        "originalWitness": "sha256:3ec2dfa342732b80a799d22425323b3c7890339ce44f1c9a418993b34a8fa537"
+      },
+      "source": "tests/lean/accept/ScientificUnitScaleSource.lean",
+      "source_sha256": "sha256:e0226b83baeb0903c546d66f4babe59cfe94ecc551d8fee431b71d5fc990846f",
+      "task": "GL-W38-A01-CHANGE-34"
     }
   },
   "format": "geolean-local-proposition-fuel/1",
