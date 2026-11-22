@@ -1024,8 +1024,9 @@ formal consumers and preserve original theorem statements and provenance.
   The sourced interval returns its exact type and values. Independent
   changes to its source span and endpoint clock fail.
 - `GL-W38-LANG01-CHANGE-11` depends on CHANGE-06, CHANGE-09 and
-  CHANGE-10. Audit the complete scoped context and span proof paths.
-  Record the versioned compiler and installed premises.
+  CHANGE-10. The scoped local audit records eight source-typing and
+  evaluation statements and their twelve fixture checks. Exact versioned
+  compiler correspondence and `GL-W04-A01-HANDOFF` still gate publication.
 - `GL-W38-PIL01-SCOPE` selects exact formal forecast-issue,
   input-availability, and target-availability chronology. The
   host's custody and authenticated clock evidence remain separate inputs.
