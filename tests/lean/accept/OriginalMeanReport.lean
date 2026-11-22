@@ -215,6 +215,47 @@ theorem staged_original_byte_request_keeps_the_original_report_claim :
     exactRetainedClaim = some true := by
   decide +kernel
 
+private theorem formula_from_report {original : Value} {report : MeanReport.Claim}
+    (decoded : claim? 96 original = some report) :
+    GeoLean.Proof.Source.formula? 96 16 (typedAtom "mean-report/v1" original) =
+      some (.atom (.meanReport report)) := by
+  change (claim? 96 original).bind
+      (fun checked => some (.atom (.meanReport checked) : GeoLean.Proof.Program.Formula)) =
+    some (.atom (.meanReport report) : GeoLean.Proof.Program.Formula)
+  simp [decoded]
+
+theorem separate_original_bytes_reconstruct_exact_typed_request :
+    ∃ observed, replay "1/2" = some observed ∧
+      Fields.decodeBytes (GeoLean.Proof.Source.request? 96 16) rawSeparateRequest graphLimits =
+        some (typedRequest observed.val) := by
+  have originalHeader := staged_original_byte_request_retains_exact_references
+  cases opened : separateRequestInput with
+  | none => simp [opened] at originalHeader
+  | some input =>
+    have present : (replay "1/2").isSome = true := by decide +kernel
+    cases checked : replay "1/2" with
+    | none => simp [checked] at present
+    | some observed =>
+      obtain ⟨⟨original, document, admitted, reportRead⟩, _, _⟩ :=
+        replayObservedArithmetic_sound checked
+      have parsed := Grammar.decoder_complete _ _ _ document admitted
+      have decoded : decodedReport "1/2" = some original := by
+        simp [decodedReport, Fields.decodeBytes, parsed]
+      have sameClaim : input.claim = typedAtom "mean-report/v1" original :=
+        (Canonical.valueEq_iff _ _).mp (by
+          simpa [exactRetainedClaim, opened, decoded] using staged_original_byte_request_keeps_the_original_report_claim)
+      have claimRead : GeoLean.Proof.Source.formula? 96 16 input.claim =
+          some (.atom (.meanReport observed.val)) := by
+        rw [sameClaim]
+        exact formula_from_report reportRead
+      obtain ⟨source, index, root, assumptions⟩ :
+          input.source = packetDigest ∧ input.index = 0 ∧
+            input.reference = reportDigest ∧ input.assumptions = [assumptionDigest] := by
+        simpa [opened] using originalHeader
+      refine ⟨observed, rfl, ?_⟩
+      simpa [typedRequest, source, index, root, assumptions] using
+        GeoLean.Proof.Source.request_from_original_input opened claimRead
+
 theorem original_packet_bytes_select_the_exact_ordered_graph :
     ∃ bytes, packetBytes = some bytes ∧ Fields.decodeBytes packetRosterFrom bytes graphLimits =
       some ([reportDigest], [assumptionDigest, coverageDigest, reportDigest]) := by
@@ -240,6 +281,7 @@ theorem original_packet_bytes_select_the_exact_ordered_graph :
 #print axioms original_request_serializes_separately
 #print axioms staged_original_byte_request_retains_exact_references
 #print axioms staged_original_byte_request_keeps_the_original_report_claim
+#print axioms separate_original_bytes_reconstruct_exact_typed_request
 #print axioms original_packet_bytes_select_the_exact_ordered_graph
 
 end GeoLean.OriginalMeanReportFixture
