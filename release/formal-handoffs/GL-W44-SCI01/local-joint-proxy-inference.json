@@ -42,12 +42,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W44-SCI01-CHANGE-03"
+      "GL-W44-SCI01-CHANGE-04"
     ],
-    "exit_evidence": "The public source checker binds exact original documents, numeric intervals and scientific scope, and separates conditional risk from the observed report.",
-    "procedure": "Implement strict bounded original declaration and observed projection replay. Match full shared-lineage source metadata and ordered projection rows; recompute enrolled and informative units, conditional risk, and any explicitly selected original attempt.",
-    "source": "lean/GeoLean/Statistics/JointProxyStudySource.lean",
-    "task": "GL-W44-SCI01-CHANGE-04"
+    "exit_evidence": "Original projected outputs retain all scope and an explicit empty projection, while conditional coverage applies only with complete same-world premises.",
+    "procedure": "Create three original products from two physical units. Retain ranged, one-sided and missing observations and an independently selected incompatible original. Prove the continuous shared-age and shared-error model for the applicable reference and check exact adaptive bound.",
+    "source": "tests/lean/accept/JointProxyStudy.lean",
+    "task": "GL-W44-SCI01-CHANGE-05"
   },
   "dated_and_censored_affine_projection": {
     "audit": {
@@ -89,6 +89,38 @@
     "source_sha256": "sha256:38ed1bc7e944e73da08da3ed245da6da34d915506aca235cfb9e1bdecc360b52",
     "statement": "Exact signed calibration maps the variable-width age band to the directed ideal signal interval. The reported projection intersects this with the original observation bounds widened by the shared error budgets. Exact, ranged, one-sided and missing forms remain distinct. An empty intersection excludes the combined chronology, observation and bounded-error premises.",
     "task": "GL-W44-SCI01-CHANGE-02"
+  },
+  "exact_original_joint_proxy_replay": {
+    "audit": {
+      "GeoLean.Statistics.JointProxyStudySource.OriginalCertificate.conditional_selection_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyStudySource.OriginalCertificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "28a52a1480d1e7665041a3544161ee928bd4a5db",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44ProxyStudySource.olean PROJECT/lean/GeoLean/Statistics/JointProxyStudySource.lean",
+    "compiled_object_sha256": "sha256:bbbe7b06732d5821910ae045b6a2340db68d5059de50c6b6d8e12f65de04f483",
+    "depends_on": [
+      "GL-W44-SCI01-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Statistics/JointProxyStudySource.lean",
+    "source_sha256": "sha256:cb496d75553a77f0a11b74a41bdebcb771f30400004ee0054a013d8731a8153d",
+    "statement": "Exact original-byte replay checks the selected study, candidate, protected origins and source lineages, ordered projection arithmetic, distinct enrolled and informative unit counts and the declared conditional risk. A selected result must belong to one original admitted attempt and have a nonempty projection.",
+    "task": "GL-W44-SCI01-CHANGE-04"
   },
   "format": "geolean-local-joint-proxy-inference-work/1",
   "scope": {
