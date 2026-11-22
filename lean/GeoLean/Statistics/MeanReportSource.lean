@@ -45,5 +45,32 @@ theorem claim_source_fields {bits original report} (accepted : claim? bits origi
     Option.bind_eq_some_iff.mpr ⟨radiusOriginal, radiusField, exactRadius⟩,
     bounded.1, bounded.2.1, List.all_eq_true.mpr fun row member => decide_eq_true (bounded.2.2 row member)⟩
 
+private def observedArithmetic? (bits : Nat) (original : Value) :
+    Option {report : MeanReport.Claim // MeanReport.Valid report} := do
+  let report ← claim? bits original
+  if valid : MeanReport.Valid report then some ⟨report, valid⟩ else none
+
+/-- Replay the arithmetic for the original recorded observations. -/
+def replayObservedArithmetic (bits : Nat) (bytes : List UInt8) (limits : Limits) :
+    Option {report : MeanReport.Claim // MeanReport.Valid report} :=
+  decodeBytes (observedArithmetic? bits) bytes limits
+
+theorem replayObservedArithmetic_sound {bits bytes limits result}
+    (accepted : replayObservedArithmetic bits bytes limits = some result) :
+    (∃ original, Grammar.ByteDocument bytes original ∧ Grammar.Admissible limits bytes original ∧
+      claim? bits original = some result.val) ∧
+      MeanReport.ObservedRule result.val ∧
+      MeanReport.average (fun i => (MeanReport.recordedOutput result.val i).value) = (result.val.center : ℝ) := by
+  obtain ⟨original, document, admitted, checked⟩ := decodeBytes_sound accepted
+  refine ⟨⟨original, document, admitted, ?_⟩,
+    MeanReport.observed_rule result.val result.property, MeanReport.recorded_center result.val result.property⟩
+  unfold observedArithmetic? at checked
+  obtain ⟨report, parsed, valid⟩ := Option.bind_eq_some_iff.mp checked
+  split at valid
+  · cases valid
+    exact parsed
+  · contradiction
+
 #print axioms claim_source_fields
+#print axioms replayObservedArithmetic_sound
 end GeoLean.Statistics.MeanReportSource

@@ -1108,8 +1108,10 @@ formal consumers and preserve original theorem statements and provenance.
   decoder retains the actual ordered observations, procedure and exact
   error, center, radius and declared roster bounds.
 - `GL-W39-A01-CHANGE-03` depends on CHANGE-01 and CHANGE-02.
-  Validate realized arithmetic from original bytes and prove the
-  observed rule using the existing typed report predicate.
+  The owned byte entry recovers the exact checked observed arithmetic
+  and proves that the real recorded average equals the original center.
+- `GL-W39-A01-FIXTURE-POSITIVE` uses the scope and CHANGE-03.
+  Replay the two ordered readings and their exact original mean.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
