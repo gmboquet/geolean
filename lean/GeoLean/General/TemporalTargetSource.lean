@@ -482,6 +482,51 @@ theorem decodeBytes_uniformCanonicalMean_exact {bytes limits packet}
   · rwa [← sameRegion]
   · simp only [Target.uniformCanonicalMean, sameRegion]
 
+/-- The admitted averaged support has positive finite real duration. -/
+theorem Target.averaged_realSupport_measure (target : Target) (valid : target.Valid)
+    (kind : target.kind = .averagedState) :
+    0 < (MeasureTheory.volume target.realSupport).toReal ∧
+      MeasureTheory.volume target.realSupport < ⊤ := by
+  have required := valid.2.2.2
+  rw [kind] at required
+  have bounds : target.support.lower < target.support.upper := required.2.1
+  cases originalAxis : target.axis with
+  | none => simp [originalAxis] at required
+  | some axis =>
+    let first := axis.toCanonicalReal target.support.lower
+    let last := axis.toCanonicalReal target.support.upper
+    have distinct : first ≠ last := by
+      intro same
+      have original := congrArg axis.fromCanonicalReal same
+      change axis.fromCanonicalReal (axis.toCanonicalReal target.support.lower) =
+        axis.fromCanonicalReal (axis.toCanonicalReal target.support.upper) at original
+      rw [axis.from_toCanonicalReal, axis.from_toCanonicalReal] at original
+      exact (ne_of_lt (by exact_mod_cast bounds : (target.support.lower : ℝ) < target.support.upper)) original
+    have width : 0 < max first last - min first last := by
+      rcases lt_or_gt_of_ne distinct with increasing | decreasing
+      · rw [max_eq_right increasing.le, min_eq_left increasing.le]
+        exact sub_pos.mpr increasing
+      · rw [max_eq_left decreasing.le, min_eq_right decreasing.le]
+        exact sub_pos.mpr decreasing
+    simp only [Target.realSupport, originalAxis]
+    rw [axis.image_realSupport target.support bounds.le, Real.volume_Icc,
+      ENNReal.toReal_ofReal (le_of_lt width)]
+    exact ⟨width, ENNReal.ofReal_lt_top⟩
+
+theorem decodeBytes_admittedUniformMean_exact {bytes limits packet}
+    (accepted : decodeBytes decodeValidPacket bytes limits = some packet)
+    (mode : packet.target.kind = .averagedState)
+    (operator : AverageOperator) (selected : packet.target.operator = some operator)
+    (field : ℝ → ℝ) (integrable : MeasureTheory.IntegrableOn field packet.target.realSupport) :
+    packet.converted.kind = .averagedState ∧ packet.converted.operator = some operator ∧
+      MeasureTheory.IntegrableOn field packet.converted.realSupport ∧
+      0 < (MeasureTheory.volume packet.converted.realSupport).toReal ∧
+      packet.target.uniformCanonicalMean field = packet.converted.uniformCanonicalMean field := by
+  obtain ⟨_, _, _, decoded⟩ := decodeBytes_sound accepted
+  have valid := (decodeValidPacket_targets_valid decoded).1
+  exact decodeBytes_uniformCanonicalMean_exact accepted mode operator selected field integrable
+    (packet.target.averaged_realSupport_measure valid mode).1
+
 /-- Byte-indexed meaning retains strict grammar/resource acceptance and the full
 native conversion, not merely a source digest or host-computed target. -/
 def Meaning (packet : List UInt8) (limits : Limits) (requested : Target) : Prop :=
@@ -532,5 +577,7 @@ theorem OriginalCertificate.sound {packet limits requested}
 #print axioms Packet.ValidConversion.exact_axes
 #print axioms decodeBytes_temporal_law_exact
 #print axioms decodeBytes_uniformCanonicalMean_exact
+#print axioms Target.averaged_realSupport_measure
+#print axioms decodeBytes_admittedUniformMean_exact
 
 end GeoLean.General.TemporalTargetSource
