@@ -178,14 +178,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-16",
-      "GL-W38-A05-CHANGE-11",
-      "GL-W38-A01-CHANGE-46"
+      "GL-W38-A04-CHANGE-17"
     ],
-    "exit_evidence": "The audited declaration retains the H1 type, exact weight and selected measure. It proves equality with the weighted physical integral and the sign with its explicit premise.",
-    "procedure": "Bind an accepted H1 energy weight to the actual integrable diffusion density on a selected two-axis measure. Use one shared gradient for both covector operands and require nonnegativity of the supplied quadratic density for the energy sign theorem.",
-    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
-    "task": "GL-W38-A04-CHANGE-17"
+    "exit_evidence": "The audited fixture computes the expected actual energy value and records exact controls. Lean resolves the updated matrix names.",
+    "procedure": "Use the identity diffusion, an explicit nonzero two-coordinate gradient and a Dirac measure to verify an exact checked H1 energy value. Verify a wrong regularity and incompatible norm kinds cannot use this operation. Add the new energy root and theorem to the declaration matrix.",
+    "source": "tests/lean/accept/FunctionNormSource.lean",
+    "task": "GL-W38-A04-CHANGE-18"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",
@@ -480,6 +478,31 @@
     "statement": "An accepted unit-aware FEM mean request retains the original base claim and exact canonical units field. Both the energy and output scale branches use those same original units.",
     "task": "GL-W38-A04-CHANGE-03",
     "updated_matrix_sha256": "sha256:24ee0ba83f6062e5cbeb9d6f54d28358f27b8b8737837f11e4d4c55cac27ecb0"
+  },
+  "weighted_h1_energy_root": {
+    "audit": {
+      "GeoLean.General.FunctionNorm.checked_energy_squared": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "7fbe7700875c3e8769f973b054c68afba7528c6e",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38EnergySquaredPinned.olean PROJECT/lean/GeoLean/General/SourceCorrespondence.lean",
+    "compiled_object_sha256": "sha256:7af65402f5b68df2ec636aa428939a58c4159f8c2ed3b208999bdc45cc916d50",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-16",
+      "GL-W38-A05-CHANGE-11",
+      "GL-W38-A01-CHANGE-46"
+    ],
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "source_sha256": "sha256:f40930d1fb287de628af608293a722375e4ebb3f18c70c40fe9d24975d819966",
+    "statement": "The accepted positive weight and H1 declaration evaluate the actual selected quadratic diffusion integral with both covector operands equal to the supplied gradient. Density integrability and nonnegativity are explicit premises.",
+    "task": "GL-W38-A04-CHANGE-17"
   },
   "weighted_l2_squared_fixture": {
     "audit": {
