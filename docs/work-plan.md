@@ -676,10 +676,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A04-CHANGE-25` depends on CHANGE-23 and CHANGE-24.
   The admitted original model and exact selected mesh prove spatial
   weak-divergence membership and the actual L² residual equivalence.
-- `GL-W38-A04-CHANGE-26` depends on CHANGE-25. Add the actual
-  mesh and residual consumers to the process and model rows. Resolve
-  every exact name in the Lean declaration matrix and retain their
-  scientific and installed correspondence premises.
+- `GL-W38-A04-CHANGE-26` depends on CHANGE-25. The updated
+  process and model rows resolve the actual H(div) and residual
+  consumers. All 131 declarations, adapters, and roots resolve.
+- `GL-W38-A04-CHANGE-27` depends on CHANGE-26 and
+  `GL-W38-A01-CHANGE-52`. In `General/SourceCorrespondence.lean`,
+  link the original H1 function-space declaration to the actual
+  rational P1 field and weak gradient on the matched original region.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)

@@ -289,14 +289,17 @@
       "consumer_roots": [
         "GeoLean.General.PhysicalModel.process",
         "GeoLean.FEM.Variational.Problem.IsSolution",
-        "GeoLean.General.SteadyConservation.residualValue"
+        "GeoLean.General.SteadyConservation.residualValue",
+        "GeoLean.General.PhysicalModel.checked_mesh_hdiv",
+        "GeoLean.FEM.SimplexIntegration.InHdivOn"
       ],
       "existing_adapters": [
         "GeoLean.General.SteadyConservation.source_matches_divergence",
         "GeoLean.General.PhysicalModel.process_is_declared",
-        "GeoLean.General.SteadyConservation.checked_residual_values"
+        "GeoLean.General.SteadyConservation.checked_residual_values",
+        "GeoLean.General.SteadyConservation.spatial_residual_iff"
       ],
-      "open": "Bind the original constitutive flux to the actual spatial weak divergence and the real variational problem. The declared scalar residual evaluates a supplied typed divergence and the original source."
+      "open": "Bind the selected original mesh and fields to the governing variational problem and installed request. The actual matched mesh proves weak divergence and the signed residual over its original real interior."
     },
     {
       "constructor": "model",
@@ -304,13 +307,14 @@
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.VariationalModel.solutionSet",
-        "GeoLean.Scientific.FEMContext.target"
+        "GeoLean.Scientific.FEMContext.target",
+        "GeoLean.General.PhysicalModel.checked_mesh_residual"
       ],
       "existing_adapters": [
         "GeoLean.General.PhysicalModel.process_is_declared",
         "GeoLean.General.VariationalModel.solutionSet"
       ],
-      "open": "Bind the original model declaration and governing problem to a selected physical interpretation."
+      "open": "Bind the selected original model and governing problem to an installed physical interpretation. The local checked composition proves H(div) and residual meaning on the exact supplied mesh region."
     },
     {
       "constructor": "target",
