@@ -912,8 +912,11 @@ formal consumers and preserve original theorem statements and provenance.
   clock or one missing clock is refused independently.
   [Typed context fixture](../tests/lean/accept/TypedQuantityContext.lean)
 - `GL-W38-LANG01-CHANGE-04` depends on CHANGE-02 and CHANGE-03.
-  In `Language/Types.lean`, bind checked source-span admission to the
-  exact original quantity comparison and its frame, coordinate and time.
+  Accepted original sourced comparison retains its valid span, actual
+  denotation and exact checked contexts.
+- `GL-W38-LANG01-CHANGE-05` depends on CHANGE-03 and CHANGE-04.
+  Extend the typed context fixture with the original source span and
+  independently reverse that span without modifying the expression.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

@@ -494,6 +494,25 @@ structure SourcedExpr where
 def SourcedExpr.checkPure (sourced : SourcedExpr) : Option (Ty × Value) :=
   if sourced.span.Valid then TypedIR.checkPure sourced.expression else none
 
+theorem SourcedExpr.checked_comparison_context {sourced : SourcedExpr} {left right : Expr}
+    {operator : CompareOp} {result : Value}
+    {leftUnit rightUnit : Unit} {leftFrame rightFrame : Option FrameId}
+    {leftCoordinate rightCoordinate : Option CoordinateId} {leftTime rightTime : Option TimeId}
+    (original : sourced.expression = .comparison operator left right)
+    (leftTyped : typeOf left = some (.quantity leftUnit leftFrame leftCoordinate leftTime))
+    (rightTyped : typeOf right = some (.quantity rightUnit rightFrame rightCoordinate rightTime))
+    (accepted : sourced.checkPure = some (.boolean, result)) :
+    sourced.span.Valid = true ∧ denote sourced.expression = some result ∧
+      leftUnit.type = rightUnit.type ∧ leftFrame = rightFrame ∧
+      leftCoordinate = rightCoordinate ∧ leftTime = rightTime := by
+  unfold SourcedExpr.checkPure at accepted
+  split at accepted
+  · rename_i span
+    have denoted := (checkPure_retains_typing accepted).2
+    rw [original] at accepted
+    exact ⟨span, denoted, checkPure_comparison_indices leftTyped rightTyped accepted⟩
+  · contradiction
+
 /-- Empirical premises remain explicit and are never transformed into validity. -/
 structure EmpiricalAssumption where
   identity : AssumptionId
@@ -643,6 +662,7 @@ def nativeContract : Bool :=
 #print axioms checkPure_retains_typing
 #print axioms checkPure_comparison_indices
 #print axioms checkPure_comparison_foreign_time_refused
+#print axioms SourcedExpr.checked_comparison_context
 #print axioms positive_array_type
 #print axioms positive_affine_denotation
 #print axioms positive_interval

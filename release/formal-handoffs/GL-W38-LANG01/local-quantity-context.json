@@ -33,13 +33,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-LANG01-CHANGE-02",
-      "GL-W38-LANG01-CHANGE-03"
+      "GL-W38-LANG01-CHANGE-03",
+      "GL-W38-LANG01-CHANGE-04"
     ],
-    "exit_evidence": "The named mounted source-level proof retains checked span and comparison types across the exact existing sourced pure route.",
-    "procedure": "Invert original sourced pure evaluation for a checked comparison. Bind the exact source span and original typed frame, coordinate and optional time metadata to the same accepted boolean calculation.",
-    "source": "lean/GeoLean/Language/Types.lean",
-    "task": "GL-W38-LANG01-CHANGE-04"
+    "exit_evidence": "The pinned normal sourced entry returns the exact result for the original span and refuses the changed span.",
+    "procedure": "Lift the original passing comparison through its valid source span and independently reverse the span while keeping the expression and reference contexts unchanged.",
+    "source": "tests/lean/accept/TypedQuantityContext.lean",
+    "task": "GL-W38-LANG01-CHANGE-05"
   },
   "exact_original_quantity_comparison_typing": {
     "audit": {
@@ -123,6 +123,30 @@
     "task": "GL-W38-LANG01-CHANGE-03"
   },
   "format": "geolean-local-formal-scope/0.1",
+  "original_sourced_quantity_comparison": {
+    "audit": {
+      "GeoLean.Language.TypedIR.SourcedExpr.checked_comparison_context": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "116e9eb148f4c0bbe8797a70bf11d848c8aac081",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38SourceComparisonPinned.olean PROJECT/lean/GeoLean/Language/Types.lean",
+    "compiled_object_sha256": "sha256:fb2297bc27fc6beeffff410ed273cf60a91177c96f4e15f9f0cd89a27b7d74db",
+    "depends_on": [
+      "GL-W38-LANG01-CHANGE-02",
+      "GL-W38-LANG01-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Language/Types.lean",
+    "source_sha256": "sha256:25c63ca54d3ce40d24d19df79da80378d7c69a3eb4c972d6d7a76af976f459dc",
+    "statement": "Accepted original sourced comparison retains the valid source span and exact numeric denotation, with the original measure, frame, coordinate, and optional time equalities inferred at checked admission.",
+    "task": "GL-W38-LANG01-CHANGE-04"
+  },
   "remaining_obligations": [
     "Exact typed comparison in the versioned source compiler and installed adapter",
     "Explicit causal edges and transport beyond one shared reference context",
