@@ -1,11 +1,62 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W42-PIL01-SCOPE",
+      "GL-W42-PIL01-CHANGE-03"
+    ],
+    "exit_evidence": "An executable first-order periodic scalar fixture through actual flux, positivity and wet/dry classification.",
+    "procedure": "Replay three exact periodic cells with one initially dry, Courant one half, preserved total and computed entropy. Check the independent original field, actual dry-cell inflow, and complete final report.",
+    "source": "tests/lean/accept/FiniteVolumeTransport.lean",
+    "task": "GL-W42-PIL01-FIXTURE-POSITIVE"
+  },
+  "exact_periodic_method_and_full_state_report": {
+    "audit": {
+      "GeoLean.FEM.FiniteVolumeTransport.CheckedStep.check_accepts": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.FiniteVolumeTransport.CheckedStep.matchesReport_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.FiniteVolumeTransport.CheckedStep.no_dry_outflow": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.FiniteVolumeTransport.CheckedStep.nonnegative_output": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a87d97ed62bea34e440a46485f11b3242fec6f27",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W42CheckedFiniteVolume.olean PROJECT/lean/GeoLean/FEM/FiniteVolumeTransport.lean",
+    "compiled_object_sha256": "sha256:7962fc94d190dd110e75eb8f4805eb9fe740eb1e63912e1d3002883fcba81c37",
+    "depends_on": [
       "GL-W42-PIL01-CHANGE-02"
     ],
-    "exit_evidence": "A source-indexed executable acceptance path that refuses mismatched original inputs, invalid time/Courant, or altered cell/flux/classification output.",
-    "procedure": "Bind independently selected original method, clock, complete field, Courant inputs and actual periodic stencil. Check each exactly computed cell value, outgoing rate and wet/dry flag.",
     "source": "lean/GeoLean/FEM/FiniteVolumeTransport.lean",
+    "source_sha256": "sha256:ec0a82509e71d37ed49b07d8c88aede2d68026a1af5b323c171f5617dda661b7",
+    "statement": "The exact original method, grid, clock and field are checked before using the canonical periodic neighbor permutation and computed Courant number. A receiver report must match every value, outgoing flux and wet/dry flag. A zero source state has zero outgoing flux.",
     "task": "GL-W42-PIL01-CHANGE-03"
   },
   "format": "geolean-local-finite-volume-transport/1",

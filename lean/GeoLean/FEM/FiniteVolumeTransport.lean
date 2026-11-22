@@ -1,7 +1,10 @@
 import GeoLean.Analysis
+import GeoLean.General.ScientificTypes
+import Mathlib.Logic.Equiv.Fin.Rotate
 
 /-! Exact first-order scalar upwind transport on an equal-width periodic stencil. -/
 namespace GeoLean.FEM.FiniteVolumeTransport
+open GeoLean.General
 open scoped BigOperators
 
 structure Parameters where
@@ -82,10 +85,87 @@ theorem Parameters.quadratic_entropy_nonincreasing {Cell : Type*} [Fintype Cell]
         (sq_nonneg _)
     _ = _ := parameters.advance_preserves_sum upstream (fun index => (field index) ^ 2)
 
+structure Selection where
+  method : SourceIndex
+  grid : SourceIndex
+  clock : SourceIndex
+  originalField : SourceIndex
+  parameters : Parameters
+  initial : List ℚ
+  upstream : List Nat
+  deriving DecidableEq
+
+def Selection.periodic (selected : Selection) : Equiv.Perm (Fin selected.initial.length) :=
+  (finRotate selected.initial.length).symm
+
+def Selection.Valid (selected : Selection) : Prop :=
+  selected.parameters.Valid ∧ 0 < selected.initial.length ∧
+    (∀ value ∈ selected.initial, 0 ≤ value) ∧
+    selected.upstream = List.ofFn (fun cell => (selected.periodic cell).val)
+
+instance (selected : Selection) : Decidable selected.Valid := by
+  unfold Selection.Valid
+  infer_instance
+
+def Selection.value (selected : Selection) (cell : Fin selected.initial.length) : ℚ :=
+  selected.initial[cell.val]
+
+def Selection.next (selected : Selection) (cell : Fin selected.initial.length) : ℚ :=
+  selected.parameters.advance selected.periodic selected.value cell
+
+structure Report where
+  values : List ℚ
+  outgoing : List ℚ
+  initiallyWet : List Bool
+  finallyWet : List Bool
+  deriving DecidableEq
+
+structure CheckedStep (selected submitted : Selection) : Type where
+  original : submitted = selected
+  valid : selected.Valid
+
+def CheckedStep.check (selected submitted : Selection) : Option (CheckedStep selected submitted) :=
+  if exact : submitted = selected ∧ selected.Valid then some ⟨exact.1, exact.2⟩ else none
+
+theorem CheckedStep.check_accepts {selected submitted} :
+    (check selected submitted).isSome = true ↔ submitted = selected ∧ selected.Valid := by
+  unfold check
+  split <;> simp_all
+
+def CheckedStep.report {selected submitted : Selection} (_checked : CheckedStep selected submitted) : Report :=
+  ⟨List.ofFn selected.next, List.ofFn (selected.parameters.outgoing selected.value),
+    List.ofFn (fun cell => decide (0 < selected.value cell)),
+    List.ofFn (fun cell => decide (0 < selected.next cell))⟩
+
+def CheckedStep.matchesReport {selected submitted : Selection} (checked : CheckedStep selected submitted)
+    (reported : Report) : Bool :=
+  decide (reported = checked.report)
+
+theorem CheckedStep.matchesReport_exact {selected submitted : Selection}
+    (checked : CheckedStep selected submitted) (reported : Report) :
+    checked.matchesReport reported = true ↔ reported = checked.report := by
+  simp [matchesReport]
+
+theorem CheckedStep.nonnegative_output {selected submitted : Selection}
+    (checked : CheckedStep selected submitted) (cell : Fin selected.initial.length) :
+    0 ≤ selected.next cell :=
+  selected.parameters.advance_nonnegative checked.valid.1 selected.periodic selected.value
+    (fun original => checked.valid.2.2.1 _ (List.getElem_mem original.isLt)) cell
+
+theorem CheckedStep.no_dry_outflow {selected submitted : Selection}
+    (_checked : CheckedStep selected submitted) (cell : Fin selected.initial.length)
+    (dry : selected.value cell = 0) :
+    selected.parameters.outgoing selected.value cell = 0 := by
+  simp [Parameters.outgoing, dry]
+
 #print axioms Parameters.courant_nonnegative
 #print axioms Parameters.local_flux_balance
 #print axioms Parameters.advance_nonnegative
 #print axioms Parameters.mass_conserved
 #print axioms Parameters.quadratic_entropy_nonincreasing
+#print axioms CheckedStep.check_accepts
+#print axioms CheckedStep.matchesReport_exact
+#print axioms CheckedStep.nonnegative_output
+#print axioms CheckedStep.no_dry_outflow
 
 end GeoLean.FEM.FiniteVolumeTransport
