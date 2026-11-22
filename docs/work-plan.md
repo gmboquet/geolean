@@ -194,14 +194,18 @@ formal consumers and preserve original theorem statements and provenance.
   [Typed graph replay](../release/formal-handoffs/GL-W03-A01/local-confirmed-graph.json)
   · [Replay procedure](proof-environment.md#original-typed-object-graphs)
 - `GL-W04-A01-SCOPE` selects the legacy 0.2 term wire and its `v1` operator
-  registry. `GL-W04-A01-CHANGE-01` uses `WireTerm`, `HasType`, and
-  `RawTerm.height` in `lean/GeoLean/Wire/Scientific/TermWire.lean` to prove
-  that decoding succeeds exactly when the original value admits a typed
-  term in the supplied context at the supplied fuel. Build
-  `+GeoLean.Wire.Scientific.TermWire` and audit the named acceptance theorem.
-  Follow with registered-symbol refusal and context, dimension, and
-  information-flow controls. Predicate coverage and candidate correspondence
-  remain separate W04 obligations.
+  registry. `GL-W04-A01-CHANGE-01` proves `decodeTerm_accepts_iff`. The
+  original wire value admits a typed term exactly when decoding succeeds
+  with the supplied context and a fuel budget greater than its syntax
+  height. The module build audits the acceptance and height theorems.
+  [Term decoder evidence](../release/formal-handoffs/GL-W04-A01/local-term-decoder.json)
+- `GL-W04-A01-CHANGE-02` consumes the acceptance theorem. In
+  `lean/GeoLean/Wire/Scientific/TermWire.lean`, prove that a decoded call
+  uses a registered binary symbol or `if/v1`. Use this result to derive
+  refusal of any other name. Build `+GeoLean.Wire.Scientific.TermWire`
+  and audit the named refusal theorem before preparing the context,
+  dimension, and information-flow controls. Predicate coverage and
+  candidate correspondence remain separate W04 obligations.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect

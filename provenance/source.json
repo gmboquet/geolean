@@ -3460,7 +3460,8 @@
     "lean/GeoLean/Wire/Scientific/TermWire.lean": {
       "source": "research/semantic-bridge/scientific-ir/ScientificTermWire.lean",
       "upstream_sha256": "9302ca5e16788f5c001358ae924f198810b4b150d2208779020b40be04cfabd3",
-      "standalone_sha256": "5cdfc8f1d1ef52390aea736a0db5eba5d1838541a8eb48c3b2c95fa3fdb695fe"
+      "standalone_sha256": "8b45c523646f60f9546b38f570f273cfaab85990d2bc90ec8ab4ee2369a2f82f",
+      "adaptation": "Prove exact wire typing acceptance and decoding fuel adequacy."
     },
     "lean/GeoLean/Wire/Scientific/Terms.lean": {
       "source": "research/semantic-bridge/scientific-ir/ScientificTerms.lean",

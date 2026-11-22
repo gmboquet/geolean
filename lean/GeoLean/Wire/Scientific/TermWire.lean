@@ -172,6 +172,68 @@ theorem decodeTerm_sound {fuel Γ input} {result : TypedWire Γ input}
     WireTerm input (erase result.term) ∧ HasType Γ (erase result.term) result.type :=
   ⟨result.source,⟨result.term,rfl⟩⟩
 
+theorem decodeRaw_height {fuel input} {result : {r // WireTerm input r}}
+    (decoded : decodeRaw fuel input = some result) : result.val.height < fuel := by
+  fun_induction decodeRaw fuel input
+  all_goals try solve
+    | contradiction
+    | cases decoded; exact Nat.zero_lt_succ _
+  case case9 fuel a b symbol heightA heightB =>
+    cases registered : binary? symbol with
+    | none => simp [registered] at decoded
+    | some op =>
+      cases first : decodeRaw fuel a with
+      | none => simp [registered, first] at decoded
+      | some ra =>
+        cases second : decodeRaw fuel b with
+        | none => simp [registered, first, second] at decoded
+        | some rb =>
+          simp [registered, first, second] at decoded
+          subst result
+          have bounded := max_lt (heightA first) (heightB second)
+          change (op.val.raw ra.val rb.val).height < fuel + 1
+          have operatorHeight (operator : Binary) :
+              (operator.raw ra.val rb.val).height = max ra.val.height rb.val.height + 1 := by
+            cases operator <;> rfl
+          rw [operatorHeight]
+          exact Nat.succ_lt_succ bounded
+  case case10 fuel c a b heightC heightA heightB =>
+    cases condition : decodeRaw fuel c with
+    | none => simp [condition] at decoded
+    | some rc =>
+      cases first : decodeRaw fuel a with
+      | none => simp [condition, first] at decoded
+      | some ra =>
+        cases second : decodeRaw fuel b with
+        | none => simp [condition, first, second] at decoded
+        | some rb =>
+          simp [condition, first, second] at decoded
+          subst result
+          simp only [RawTerm.height]
+          exact Nat.succ_lt_succ (max_lt (heightC condition) (max_lt (heightA first) (heightB second)))
+
+/-- The typed wire decoder accepts exactly the source terms admitted by the
+    supplied context and a strict upper bound on syntax height. -/
+theorem decodeTerm_accepts_iff {fuel Γ input} :
+    (decodeTerm fuel Γ input).isSome = true ↔
+      ∃ raw τ, WireTerm input raw ∧ HasType Γ raw τ ∧ raw.height < fuel := by
+  constructor
+  · intro accepted
+    unfold decodeTerm at accepted
+    cases found : decodeRaw fuel input with
+    | none => simp [found] at accepted
+    | some raw =>
+      simp [found] at accepted
+      split at accepted
+      · simp at accepted
+      · rename_i type term typed
+        exact ⟨raw.val, type, raw.property, (elaborate_sound typed).2, decodeRaw_height found⟩
+  · rintro ⟨raw, τ, wire, ⟨term, rfl⟩, enough⟩
+    have decoded := decodeTerm_complete term wire fuel enough
+    cases result : decodeTerm fuel Γ input with
+    | none => simp [result] at decoded
+    | some result => rfl
+
 /- Successful source-bound terms can be interpreted only with their exact Γ/τ.
    Safe is still an explicit obligation; decoding does not discharge division. -/
 theorem decoded_evaluation {Γ input} (result : TypedWire Γ input) {K}
@@ -184,5 +246,7 @@ theorem decoded_evaluation {Γ input} (result : TypedWire Γ input) {K}
 #print axioms decodeRaw_complete
 #print axioms decodeTerm_sound
 #print axioms decodeTerm_complete
+#print axioms decodeRaw_height
+#print axioms decodeTerm_accepts_iff
 #print axioms decoded_evaluation
 end GeoLean.Scientific
