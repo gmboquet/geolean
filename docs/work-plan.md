@@ -2212,8 +2212,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-SCI01-CHANGE-06` uses SCI01-CHANGE-05. Twenty-seven typed refusals
   preserve original physical grouping, source scope, censoring, projection,
   risk, informative counts and the incompatible observation.
-- `GL-W44-SCI01-LOCAL-AUDIT` uses SCI01-CHANGE-06. Recompute original byte
-  references, exact bands and the shared conditional scope.
+- `GL-W44-SCI01-LOCAL-AUDIT` uses SCI01-CHANGE-06. Fifty-four original
+  files and independent arithmetic confirm both reports, shared
+  original ages, the late selected miss and 27 rejection controls.
+  Actual-study law and source correspondence remain separate premises.
+- `GL-W44-PIL01-SCOPE` selects per-endpoint dependent-risk and eligibility
+  proofs for prospective whole-event and whole-site pilots.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
