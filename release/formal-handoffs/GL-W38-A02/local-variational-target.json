@@ -42,13 +42,16 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W38-A02-CHANGE-01",
+      "GL-W38-A02-CHANGE-02",
       "GL-W38-A02-CHANGE-03",
-      "GL-W38-A02-CHANGE-04"
+      "GL-W38-A02-CHANGE-04",
+      "GL-W38-A02-CHANGE-05"
     ],
-    "exit_evidence": "Named positive world realization and negative inconsistent-world proof fixtures.",
-    "procedure": "Map the inhabited real world into solving states of the zero model and recover an actual target value. Prove that no inhabited world can realize the inconsistent input model.",
+    "exit_evidence": "A scoped replay readiness record with the remaining physical authority and candidate handoff premises.",
+    "procedure": "Pin the original model proofs, fixture source, standalone compiler, copied import inventory and W04 scoped audit. Record exact positive and negative fixture commands.",
     "source": "tests/lean/accept/VariationalTargetModes.lean",
-    "task": "GL-W38-A02-CHANGE-05"
+    "task": "GL-W38-A02-READY"
   },
   "distinct_output_mode": {
     "audit": {
@@ -127,6 +130,41 @@
     "source": "tests/lean/accept/VariationalTargetModes.lean",
     "source_sha256": "sha256:38c2cb4cd33803c570cc671d7504a4028b469e8ee44aca27a2f85afbd12009c7",
     "task": "GL-W38-A02-CHANGE-03"
+  },
+  "world_fixtures": {
+    "accepted": "The inhabited real world maps its members to actual solving states of the zero form and zero load, producing a value in the typed output image.",
+    "audit": {
+      "GeoLean.VariationalTargetFixture.inconsistent_model_cannot_realize_world": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetFixture.inhabited_world_realizes_target": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "14329620b716b03926756666542e5d724f2859b5",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38WorldRealizationFixture.olean tests/lean/accept/VariationalTargetModes.lean",
+    "depends_on": [
+      "GL-W38-A02-CHANGE-03",
+      "GL-W38-A02-CHANGE-04"
+    ],
+    "diagnostic_sha256": "sha256:dea4fb421db4f73e00792aed2295ab5dbebf3ebeaa91efcfc66e19949625584f",
+    "object_sha256": "sha256:53a4aba4519b4ec33d0b3373acec42252b873b0ee72c21c24c6f02a247b8ed38",
+    "refused": "No inhabited world has a realization when the zero form must equal the identity load.",
+    "source": "tests/lean/accept/VariationalTargetModes.lean",
+    "source_sha256": "sha256:a07e5d835e900cf53195e941eddbc461b8f9b1eb12efff4d6593bc7957118187",
+    "task": "GL-W38-A02-CHANGE-05"
   },
   "world_realization": {
     "audit": {
