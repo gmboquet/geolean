@@ -1,0 +1,35 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W38-A04-SCOPE",
+      "GL-W38-A01-CHANGE-27"
+    ],
+    "exit_evidence": "An audited source-to-canonical dimension adapter with exact original field relation.",
+    "procedure": "Define the legacy-to-canonical rational dimension adapter on the actual measure wire decoder. Prove original bounded integer axes yield exactly the canonical rational embedding in both directions.",
+    "source": "lean/GeoLean/Scientific/MeasureSource.lean",
+    "task": "GL-W38-A04-CHANGE-01"
+  },
+  "format": "geolean-local-declaration-root/1",
+  "scope": {
+    "check": "W38-A04",
+    "local_adapter_evidence": {
+      "path": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+      "sha256": "sha256:4a6eea09ace81af75d4d18dc13c76f6f98bf18fa8d79c1cb4aa288ae37ebd557",
+      "task": "GL-W38-A01-CHANGE-27"
+    },
+    "open": [
+      "Populate the declaration-to-root matrix for the dimension source formats and the remaining constructor families.",
+      "Independently selected original consumer request and installed correspondence."
+    ],
+    "root_consumers": [
+      "GeoLean.Scientific.Measures",
+      "GeoLean.Scientific.TypedFEM",
+      "GeoLean.Scientific.UnitScale"
+    ],
+    "selected_formal_claim": "The legacy bounded integer measure dimension reaches the same canonical rational exponent vector from the exact original wire array.",
+    "source": "lean/GeoLean/Scientific/MeasureSource.lean",
+    "source_revision": "b61ab4b869238e607e8163cff3e8ee124ca8a334",
+    "source_sha256": "sha256:ff617319377bd0cea39ed9eccd8ae6b7184a8937bf5a8f09fc8adbe418e532fe",
+    "task": "GL-W38-A04-SCOPE"
+  }
+}

@@ -492,6 +492,13 @@ formal consumers and preserve original theorem statements and provenance.
   [Transport signature checks](../tests/lean/accept/VariationalTransportSignatures.lean)
 - `GL-W38-A03-HANDOFF` remains open for the W04 upstream handoff,
   original physical calibration, and matching installed evidence.
+- `GL-W38-A04-SCOPE` starts the declaration-to-root matrix with the
+  actual legacy measure dimension and its canonical rational embedding.
+  [Declaration adapter scope](../release/formal-handoffs/GL-W38-A04/local-declaration-root.json)
+- `GL-W38-A04-CHANGE-01` uses SCOPE and W38-A01-CHANGE-27. In
+  `Scientific/MeasureSource.lean`, adapt admitted original measure axes
+  to the canonical rational dimension and prove the exact source
+  equivalence.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
