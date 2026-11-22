@@ -1391,8 +1391,11 @@ formal consumers and preserve original theorem statements and provenance.
   The exact unit-triangle originals prescribe load 3, diffusion 2,
   residual square 3/8, and a proved weak energy radius of 1/2.
 - `GL-W42-A01-CHANGE-04` uses CHANGE-03 and the positive fixture.
-  Expose staged replay over exact separately checked source decodes
-  so original demand, numerical and radius refusal can be audited.
+  Staged replay is equal to ordinary original replay after the two
+  independently checked source decodes.
+- `GL-W42-A01-FIXTURE-NEGATIVE` uses CHANGE-04 and the positive fixture.
+  Refuse altered original load, candidate, radius and flux divergence
+  with the corresponding typed replay result.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

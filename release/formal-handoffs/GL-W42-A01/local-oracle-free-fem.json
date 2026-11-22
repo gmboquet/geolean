@@ -25,10 +25,12 @@
   "continuation": {
     "depends_on": [
       "GL-W42-A01-FIXTURE-POSITIVE",
-      "GL-W42-A01-CHANGE-03"
+      "GL-W42-A01-CHANGE-04"
     ],
-    "procedure": "Expose staged replay over separately kernel-checked byte decoder equalities so the adverse controls can classify original problem, numeric witness and radius refusal without repeatedly reducing the full source.",
-    "task": "GL-W42-A01-CHANGE-04"
+    "exit_evidence": "Original bytes for changed independent inputs and exact associated problem, arithmetic or radius refusal.",
+    "procedure": "Independently modify the separate original load, candidate or energy radius and alter the supplied flux divergence in its original packet. Check the distinct typed failures through the ordinary replay theorem.",
+    "source": "tests/lean/accept/OriginalFEMWeakSolution.lean",
+    "task": "GL-W42-A01-FIXTURE-NEGATIVE"
   },
   "format": "geolean-local-oracle-free-fem/1",
   "original_oracle_free_weak_solution": {
@@ -135,5 +137,38 @@
     "source_revision": "72fc47c3c73d92c86f4754c4acb53d80e6087237",
     "source_sha256": "sha256:bed3c05719938427f057bc14e3c3381e9c378916d8c0736f3f44a6031a2251a8",
     "task": "GL-W42-A01-SCOPE"
+  },
+  "staged_exact_original_fem_replay": {
+    "audit": {
+      "GeoLean.FEM.Source.Wire.replay_decoded_inputs": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.Source.Wire.replay_of_checked_inputs": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "2ee7efd7e255c5e922ab61d31acc06df5d225c67",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W42StagedFEMReplay.olean PROJECT/lean/GeoLean/FEM/SourceWire.lean",
+    "compiled_object_sha256": "sha256:91857a373c8297eed69d796d7e0149f6797a2682f63656d7a4c2f6ac58af581f",
+    "depends_on": [
+      "GL-W42-A01-CHANGE-03",
+      "GL-W42-A01-FIXTURE-POSITIVE"
+    ],
+    "source": "lean/GeoLean/FEM/SourceWire.lean",
+    "source_sha256": "sha256:fa50447d05b3289647f50b5c42a4312a7a826cb8ff5383a584532058706e75d4",
+    "statement": "Ordinary replay of independently decoded original packet and demand bytes equals the staged numeric and semantic checker on precisely those values; successful and typed refusal proofs can use separately verified decoder equalities.",
+    "task": "GL-W42-A01-CHANGE-04"
   }
 }
