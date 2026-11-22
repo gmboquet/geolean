@@ -49,6 +49,16 @@ private def failure (input : List UInt8) (limits : Limits := {}) : Option Error 
   | .error error => some error
   | .ok _ => none
 
+theorem tightened_byte_limit_refuses_both_original_paths :
+    canonicalEncodeFast originalObject {ingressLimits with bytes := 15} = .error (.decoding .byteLimit) ∧
+      failure (bytes r#"{"A":true,"z":1}"#) {ingressLimits with bytes := 15} = some .byteLimit := by
+  exact ⟨rfl, rfl⟩
+
+theorem tightened_node_limit_refuses_both_original_paths :
+    canonicalEncodeFast originalObject {ingressLimits with nodes := 2} = .error (.decoding .nodeLimit) ∧
+      failure (bytes r#"{"A":true,"z":1}"#) {ingressLimits with nodes := 2} = some .nodeLimit := by
+  exact ⟨rfl, rfl⟩
+
 theorem duplicate_key_refused : failure (bytes r#"{"x":1,"x":2}"#) = some .duplicateKey := by rfl
 theorem negative_zero_refused : failure (bytes "-0") = some .noncanonicalInteger := by rfl
 theorem invalid_utf8_refused : failure [255] = some .nonAscii := by rfl
@@ -81,6 +91,8 @@ theorem retained_bundle_root : bundleRoots = some [expectedRoot] := by decide +k
 #print axioms retained_order_and_integer_bounds
 #print axioms retained_canonical_escapes
 #print axioms well_keyed_object_reopens_under_the_same_limits
+#print axioms tightened_byte_limit_refuses_both_original_paths
+#print axioms tightened_node_limit_refuses_both_original_paths
 #print axioms duplicate_key_refused
 #print axioms negative_zero_refused
 #print axioms invalid_utf8_refused
