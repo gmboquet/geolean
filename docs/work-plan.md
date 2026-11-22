@@ -447,9 +447,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A03-CHANGE-03` constructs the destination target from
   checked state transport and an injective output map. The proof retains
   its declared source, mode, and exact converted output set.
-- `GL-W38-A03-CHANGE-04` depends on CHANGE-03. In
-  `VariationalTargetModes.lean`, verify a doubling map of the actual
-  outputs and refuse a constant map that collapses distinct outputs.
+- `GL-W38-A03-CHANGE-04` verifies an actual doubled output and
+  preserves the declared set-valued mode. The adverse fixture refuses
+  injectivity for a constant map on the two original values.
+- `GL-W38-A03-CHANGE-05` depends on CHANGE-04. In
+  `FEM/SourceIntegral.lean`, change the numerical family candidate,
+  energy tolerance, and claimed output radius. With the model, density,
+  and physical parameter fixed, prove the actual FEM target is unchanged.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

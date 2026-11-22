@@ -56,8 +56,59 @@ theorem inconsistent_model_cannot_realize_world (world : World) :
     IsEmpty (VariationalRealization inconsistentModel world) :=
   ⟨fun realization => inconsistent_model_no_solution realization.actual_solution_exists⟩
 
+private noncomputable def destinationModel : VariationalModel ℝ :=
+  ⟨⟨"transported-zero-model", 0⟩, ⟨0, 0⟩⟩
+
+private noncomputable def checkedTransport :
+    GeoLean.Scientific.VariationalTransport.Transport zeroModel.problem destinationModel.problem where
+  map := ContinuousLinearEquiv.refl ℝ ℝ
+  formScale := 1
+  nonzero := one_ne_zero
+  form := by intro u v; simp [zeroModel, destinationModel]
+  load := by intro v; simp [zeroModel, destinationModel]
+
+private noncomputable def doubledOutput : ℝ →L[ℝ] ℝ :=
+  (2 : ℝ) • ContinuousLinearMap.id ℝ ℝ
+
+private noncomputable def doubleValue (value : ℝ) : ℝ := 2 * value
+
+private theorem doubling_matches_output (state : ℝ) (_ : state ∈ zeroModel.solutionSet) :
+    doubledOutput (checkedTransport.map state) = doubleValue (zeroTarget.output state) := by
+  simp [doubledOutput, checkedTransport, doubleValue, zeroTarget, smul_eq_mul]
+
+private theorem doubling_injective : Set.InjOn doubleValue zeroTarget.values := by
+  intro first _ second _ same
+  unfold doubleValue at same
+  linarith
+
+private def transportedTargetSource : SourceIndex := ⟨"doubled-identity-qoi", 0⟩
+
+private noncomputable def transportedTarget : ResolvedVariationalTarget destinationModel :=
+  zeroTarget.transportOutput checkedTransport transportedTargetSource doubledOutput doubleValue
+    doubling_matches_output doubling_injective
+
+theorem checked_transport_preserves_mode_and_output_image :
+    transportedTarget.source = transportedTargetSource ∧
+      transportedTarget.mode = .setValued ∧
+      transportedTarget.values = doubleValue '' zeroTarget.values ∧
+      (2 : ℝ) ∈ transportedTarget.values := by
+  have exactTarget := zeroTarget.transportOutput_exact checkedTransport transportedTargetSource
+    doubledOutput doubleValue doubling_matches_output doubling_injective
+  refine ⟨exactTarget.1, exactTarget.2.1, exactTarget.2.2, ?_⟩
+  change (2 : ℝ) ∈ (zeroTarget.transportOutput checkedTransport transportedTargetSource
+    doubledOutput doubleValue doubling_matches_output doubling_injective).values
+  rw [exactTarget.2.2]
+  exact ⟨1, realized 1, by norm_num [doubleValue]⟩
+
+theorem constant_output_map_collapses_distinct_values :
+    ¬ Set.InjOn (fun _ : ℝ => (0 : ℝ)) zeroTarget.values := by
+  intro injective
+  exact zero_ne_one (injective (realized 0) (realized 1) rfl)
+
 #print axioms zero_model_target_is_set_valued
 #print axioms inconsistent_model_cannot_have_target
 #print axioms inhabited_world_realizes_target
 #print axioms inconsistent_model_cannot_realize_world
+#print axioms checked_transport_preserves_mode_and_output_image
+#print axioms constant_output_map_collapses_distinct_values
 end GeoLean.VariationalTargetFixture
