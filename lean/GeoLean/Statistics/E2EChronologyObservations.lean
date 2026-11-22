@@ -71,6 +71,17 @@ theorem DateGroup.agePMF_support {group : DateGroup} (ordered : group.lower ≤ 
     unfold DateGroup.ageAt
     exact_mod_cast exactUpper
 
+/-- Two dates in the same original group use one shared age draw. -/
+noncomputable def DateGroup.sharedAgePMF (group : DateGroup) : PMF (ℝ × ℝ) :=
+  group.agePMF.map (fun age => (age, age))
+
+theorem DateGroup.sharedAgePMF_support (group : DateGroup) :
+    ∀ pair ∈ group.sharedAgePMF.support, pair.1 = pair.2 := by
+  intro pair member
+  rw [DateGroup.sharedAgePMF, PMF.support_map] at member
+  obtain ⟨_, _, rfl⟩ := member
+  rfl
+
 def Roster.fittedScale (roster : Roster) : ℚ :=
   ((roster.groups.filter fun group => group.partition != "confirmation").map DateGroup.ageMass).prod
 
@@ -291,6 +302,18 @@ structure AcceptedDate where
 def AcceptedDate.identityProjection (date : AcceptedDate) : String × String :=
   (date.original.name, date.coordinates.identity)
 
+theorem AcceptedDate.shared_age_law (first second : AcceptedDate)
+    (shared : first.original.group = second.original.group) :
+    let joint := first.original.group.sharedAgePMF
+    (∀ pair ∈ joint.support, pair.1 = pair.2) ∧
+      joint.map Prod.fst = first.original.group.agePMF ∧
+      joint.map Prod.snd = second.original.group.agePMF := by
+  refine ⟨first.original.group.sharedAgePMF_support, ?_, ?_⟩
+  · rw [DateGroup.sharedAgePMF, PMF.map_comp]
+    exact PMF.map_id _
+  · rw [DateGroup.sharedAgePMF, PMF.map_comp, ← shared]
+    exact PMF.map_id _
+
 private def retainDate (row : DateRow × Value) : Option AcceptedDate :=
   (checkDateCoordinates row.1 row.2).map (AcceptedDate.mk row.1)
 
@@ -384,6 +407,7 @@ theorem replayOriginalCoordinates_support {roster bytes limits results}
 #print axioms DateCoordinates.real_support
 #print axioms DateCoordinates.original_age_law
 #print axioms DateCoordinates.canonical_group_law
+#print axioms AcceptedDate.shared_age_law
 #print axioms replayCoordinates_projection
 #print axioms replayCoordinates_original_order
 #print axioms replayCoordinates_actual_support
