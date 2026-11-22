@@ -1423,6 +1423,12 @@ formal consumers and preserve original theorem statements and provenance.
   weak reliability and four typed refusals. Exact installed input and
   the W41-A01 and W38-A01 handoffs remain open.
 
+- `GL-W42-A03-SCOPE` selects a finite refinement roster and exact
+  scalar quantity. Compose separately proved refinement, residual
+  discretization, solver and statistical errors on the same law.
+  [Refinement QoI coverage scope](../release/formal-handoffs/GL-W42-A03/local-refinement-qoi-coverage.json)
+- `GL-W42-A03-CHANGE-01` uses SCOPE. Prove the finite refinement
+  inequality and combine the last-state and solver contributions.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
