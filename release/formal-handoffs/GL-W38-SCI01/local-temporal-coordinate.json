@@ -1,14 +1,55 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W38-SCI01-CHANGE-01"
+      "GL-W38-SCI01-CHANGE-02"
     ],
-    "exit_evidence": "Lean identifies the actual real image of every valid closed original interval with the interval between the exact mapped endpoints.",
-    "procedure": "Define actual real closed-interval support. Prove order preservation on forward axes and order reversal on reverse axes. Use both inverse identities to prove exact set image for either orientation.",
+    "exit_evidence": "The audited source-bound conversion theorem proves exact real support equality while retaining target kind and operator identity.",
+    "procedure": "Associate each accepted original target with the actual real interpretation of its canonical support. Tie the exact image of the real raw support to the key's rational canonical interval, and prove accepted source/destination equality from the existing original packet theorem.",
     "source": "lean/GeoLean/General/TemporalTargetSource.lean",
-    "task": "GL-W38-SCI01-CHANGE-02"
+    "task": "GL-W38-SCI01-CHANGE-03"
   },
   "format": "geolean-local-formal-scope/0.1",
+  "original_axis_real_interval_image": {
+    "audit": {
+      "GeoLean.General.TemporalTargetSource.Axis.image_realSupport": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.Axis.toCanonicalReal_le_forward": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.Axis.toCanonicalReal_le_reverse": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "ea19a408c5e2782e65e6ff2f5c606a14673b3366",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38TemporalRealSupportPinned.olean PROJECT/lean/GeoLean/General/TemporalTargetSource.lean",
+    "compiled_object_sha256": "sha256:7355c82df5d708e1be32913cd12c5862001dc582a3e8cd061dbb471bab1eeaf6",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/General/TemporalTargetSource.lean",
+    "source_sha256": "sha256:be7b40e888eba6205c409df534ca626898e93a9b57533e7dfaeac8f3a24bd9a8",
+    "statement": "The actual affine image of a valid original real closed time support is the interval between its exact image endpoints. Forward and reverse orientation have the corresponding order relations and both image inclusions are exact.",
+    "task": "GL-W38-SCI01-CHANGE-02"
+  },
   "real_axis_roundtrips": {
     "audit": {
       "GeoLean.General.TemporalTargetSource.Axis.fromCanonicalReal_rational": {

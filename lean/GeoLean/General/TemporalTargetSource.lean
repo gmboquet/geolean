@@ -213,6 +213,63 @@ theorem Axis.to_fromCanonicalReal (axis : Axis) (value : ℝ) :
   cases unit <;> cases direction <;>
     norm_num [Axis.fromCanonicalReal, Axis.toCanonicalReal, Axis.scale, Axis.sign] <;> ring
 
+def Interval.realSupport (bounds : Interval) : Set ℝ :=
+  Set.Icc (bounds.lower : ℝ) (bounds.upper : ℝ)
+
+theorem Axis.toCanonicalReal_le_forward {axis : Axis} (direction : axis.direction = .forward)
+    {left right : ℝ} :
+    axis.toCanonicalReal left ≤ axis.toCanonicalReal right ↔ left ≤ right := by
+  obtain ⟨_, unit, orientation, _, _⟩ := axis
+  change orientation = .forward at direction
+  subst orientation
+  cases unit <;> norm_num [Axis.toCanonicalReal, Axis.scale, Axis.sign] <;>
+    constructor <;> intro compared <;> linarith
+
+theorem Axis.toCanonicalReal_le_reverse {axis : Axis} (direction : axis.direction = .reverse)
+    {left right : ℝ} :
+    axis.toCanonicalReal left ≤ axis.toCanonicalReal right ↔ right ≤ left := by
+  obtain ⟨_, unit, orientation, _, _⟩ := axis
+  change orientation = .reverse at direction
+  subst orientation
+  cases unit <;> norm_num [Axis.toCanonicalReal, Axis.scale, Axis.sign] <;>
+    constructor <;> intro compared <;> linarith
+
+theorem Axis.image_realSupport (axis : Axis) (bounds : Interval)
+    (ordered : bounds.lower ≤ bounds.upper) :
+    axis.toCanonicalReal '' bounds.realSupport =
+      Set.Icc (min (axis.toCanonicalReal bounds.lower) (axis.toCanonicalReal bounds.upper))
+        (max (axis.toCanonicalReal bounds.lower) (axis.toCanonicalReal bounds.upper)) := by
+  have endpoints : (bounds.lower : ℝ) ≤ bounds.upper := by exact_mod_cast ordered
+  cases direction : axis.direction
+  · have imageOrder : axis.toCanonicalReal bounds.lower ≤ axis.toCanonicalReal bounds.upper :=
+      (axis.toCanonicalReal_le_forward direction).mpr endpoints
+    rw [min_eq_left imageOrder, max_eq_right imageOrder]
+    ext value
+    constructor
+    · rintro ⟨original, originalBounds, rfl⟩
+      exact ⟨(axis.toCanonicalReal_le_forward direction).mpr originalBounds.1,
+        (axis.toCanonicalReal_le_forward direction).mpr originalBounds.2⟩
+    · intro mappedBounds
+      refine ⟨axis.fromCanonicalReal value, ?_, axis.to_fromCanonicalReal value⟩
+      refine ⟨(axis.toCanonicalReal_le_forward direction).mp ?_,
+        (axis.toCanonicalReal_le_forward direction).mp ?_⟩
+      · simpa only [axis.to_fromCanonicalReal] using mappedBounds.1
+      · simpa only [axis.to_fromCanonicalReal] using mappedBounds.2
+  · have imageOrder : axis.toCanonicalReal bounds.upper ≤ axis.toCanonicalReal bounds.lower :=
+      (axis.toCanonicalReal_le_reverse direction).mpr endpoints
+    rw [min_eq_right imageOrder, max_eq_left imageOrder]
+    ext value
+    constructor
+    · rintro ⟨original, originalBounds, rfl⟩
+      exact ⟨(axis.toCanonicalReal_le_reverse direction).mpr originalBounds.2,
+        (axis.toCanonicalReal_le_reverse direction).mpr originalBounds.1⟩
+    · intro mappedBounds
+      refine ⟨axis.fromCanonicalReal value, ?_, axis.to_fromCanonicalReal value⟩
+      refine ⟨(axis.toCanonicalReal_le_reverse direction).mp ?_,
+        (axis.toCanonicalReal_le_reverse direction).mp ?_⟩
+      · simpa only [axis.to_fromCanonicalReal] using mappedBounds.2
+      · simpa only [axis.to_fromCanonicalReal] using mappedBounds.1
+
 def ordered (first second : ℚ) : Interval :=
   ⟨min first second, max first second⟩
 
@@ -332,5 +389,8 @@ theorem OriginalCertificate.sound {packet limits requested}
 #print axioms Axis.fromCanonicalReal_rational
 #print axioms Axis.from_toCanonicalReal
 #print axioms Axis.to_fromCanonicalReal
+#print axioms Axis.toCanonicalReal_le_forward
+#print axioms Axis.toCanonicalReal_le_reverse
+#print axioms Axis.image_realSupport
 
 end GeoLean.General.TemporalTargetSource
