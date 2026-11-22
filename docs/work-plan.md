@@ -399,10 +399,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-31` proves `claim_exact`. The unit-scale
   claim retains the original format, ordered bases and dimension, and
   rational enclosure endpoints within the bit budget.
-- `GL-W38-A01-CHANGE-32` uses CHANGE-31 and CHANGE-27. In
-  `Scientific/UnitScaleSource.lean`, characterize the exact root degree
-  and seven bounded integer powers. Verify that each axis retains its
-  original in-bounds value.
+- `GL-W38-A01-CHANGE-32` proves `witness_exact`. The root witness
+  retains its bounded degree and all seven original integer powers.
+- `GL-W38-A01-CHANGE-33` uses CHANGE-31 and CHANGE-32. In
+  `Scientific/UnitScaleSource.lean`, bind the exact claim and witness
+  to their admitted original bytes. Use the checked equations and
+  bounds to prove the model-defined real unit-scale enclosure.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)

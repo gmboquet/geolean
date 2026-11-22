@@ -19,6 +19,20 @@ def natural? (maximum : Nat) : Value → Option Nat
   | .integer n => if 0 ≤ n ∧ n ≤ maximum then some n.toNat else none
   | _ => none
 
+/-- A decoded natural integer retains its exact original value and supplied maximum. -/
+theorem natural_exact {maximum input result} :
+    natural? maximum input = some result ↔ input = .integer (Int.ofNat result) ∧ result ≤ maximum := by
+  cases input with
+  | integer n =>
+    cases n with
+    | ofNat n =>
+      simp [natural?, and_comm]
+      intro same
+      subst result
+      rfl
+    | negSucc n => simp [natural?]
+  | _ => simp [natural?]
+
 def rational? (bits : Nat) : Value → Option ℚ
   | .string text => NumericText.rational? bits text
   | _ => none
@@ -26,6 +40,20 @@ def rational? (bits : Nat) : Value → Option ℚ
 def array? {α : Type} (decode : Value → Option α) : Value → Option (List α)
   | .array entries => entries.mapM decode
   | _ => none
+
+/-- Exact admission of each original value gives exact admission of the ordered list. -/
+theorem mapM_exact_encoding {α β : Type} {decode : β → Option α} {encode : α → β}
+    {valid : α → Prop}
+    (item : ∀ {input result}, decode input = some result ↔ input = encode result ∧ valid result)
+    (inputs : List β) (outputs : List α) :
+    inputs.mapM decode = some outputs ↔ inputs = outputs.map encode ∧ ∀ result ∈ outputs, valid result := by
+  induction inputs generalizing outputs with
+  | nil => cases outputs <;> simp
+  | cons head tail ih =>
+    cases outputs with
+    | nil => simp [List.mapM_cons, Option.bind_eq_some_iff]
+    | cons result rest =>
+      simp [List.mapM_cons, Option.bind_eq_some_iff, item, ih, and_assoc, and_left_comm, and_comm]
 
 theorem rational_has_text_meaning {bits value q} (accepted : rational? bits value = some q) :
     ∃ text, value = .string text ∧ NumericText.RationalText bits text q := by
@@ -51,6 +79,8 @@ theorem decodeBytes_sound {α : Type} {decode : Value → Option α}
     exact ⟨value, (Grammar.decoder_sound _ _ _ parsing).1,
       (Grammar.decoder_sound _ _ _ parsing).2, accepted⟩
 
+#print axioms natural_exact
+#print axioms mapM_exact_encoding
 #print axioms rational_has_text_meaning
 #print axioms decodeBytes_sound
 end GeoLean.Wire.Fields

@@ -14,6 +14,79 @@ def witness? (value : Value) : Option UnitScale.Witness := do
   let powers ← array? integerPower? (← field? f "powers")
   if powers.length=7 then some ⟨degree,fun i => powers.getD i.val 0⟩ else none
 
+private theorem integerPower_exact {input result} :
+    integerPower? input = some result ↔ input = .integer result ∧ -4096 ≤ result ∧ result ≤ 4096 := by
+  cases input <;> simp [integerPower?]
+  case integer n =>
+    constructor
+    · rintro ⟨bounds, rfl⟩
+      exact ⟨rfl, bounds⟩
+    · rintro ⟨rfl, bounds⟩
+      exact ⟨bounds, rfl⟩
+
+/-- Original degree and ordered power evidence for a root witness. -/
+def ExactWitness (input : Value) (witness : UnitScale.Witness) : Prop :=
+  ∃ (fields : List (String × Value)) (powers : List Int), input = .object fields ∧ List.Perm (fields.map Prod.fst) ["degree", "powers"] ∧
+    field? fields "degree" = some (.integer (Int.ofNat witness.degree)) ∧ witness.degree ≤ 4096 ∧
+    field? fields "powers" = some (.array (powers.map Value.integer)) ∧
+    (∀ power ∈ powers, -4096 ≤ power ∧ power ≤ 4096) ∧
+    ∃ length : powers.length = 7, ∀ axis : Fin 7,
+      witness.powers axis = powers[axis.val]'(by rw [length]; exact axis.isLt)
+
+set_option maxHeartbeats 1500000 in
+/-- The decoded witness retains its exact bounded original degree and powers. -/
+theorem witness_exact {input result} :
+    witness? input = some result ↔ ExactWitness input result := by
+  cases input with
+  | object fields =>
+    by_cases keys : List.Perm (fields.map Prod.fst) ["degree", "powers"]
+    · constructor
+      · intro accepted
+        unfold witness? at accepted
+        obtain ⟨actual, readFields, checked⟩ := Option.bind_eq_some_iff.mp accepted
+        have same : fields = actual := by simpa [object?, keys] using readFields
+        subst actual
+        obtain ⟨degreeValue, readDegree, checked⟩ := Option.bind_eq_some_iff.mp checked
+        obtain ⟨degree, decodedDegree, checked⟩ := Option.bind_eq_some_iff.mp checked
+        obtain ⟨original, readPowers, checked⟩ := Option.bind_eq_some_iff.mp checked
+        obtain ⟨powers, decodedPowers, built⟩ := Option.bind_eq_some_iff.mp checked
+        cases original with
+        | array powerInputs =>
+          obtain ⟨powerSource, bounds⟩ :=
+            (Fields.mapM_exact_encoding integerPower_exact powerInputs powers).mp decodedPowers
+          obtain ⟨degreeSource, degreeBound⟩ := Fields.natural_exact.mp decodedDegree
+          split at built
+          · rename_i length
+            cases built
+            refine ⟨fields, powers, rfl, keys, degreeSource ▸ readDegree, degreeBound,
+              powerSource ▸ readPowers, bounds, length, ?_⟩
+            intro axis
+            have bound : axis.val < powers.length := by rw [length]; exact axis.isLt
+            simp [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem bound]
+          · contradiction
+        | _ => contradiction
+      · rintro ⟨_, powers, same, _, degreeField, degreeBound, powerField, bounds, length, axes⟩
+        cases same
+        have parsed :
+            array? integerPower? (.array (powers.map Value.integer)) = some powers :=
+          (Fields.mapM_exact_encoding integerPower_exact _ _).mpr ⟨rfl, bounds⟩
+        have mapEq : (fun axis : Fin 7 => powers.getD axis.val 0) = result.powers := by
+          funext axis
+          have bound : axis.val < powers.length := by rw [length]; exact axis.isLt
+          rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem bound]
+          exact (axes axis).symm
+        have degreeExact : natural? 4096 (.integer (Int.ofNat result.degree)) = some result.degree :=
+          Fields.natural_exact.mpr ⟨rfl, degreeBound⟩
+        unfold witness?
+        refine Option.bind_eq_some_iff.mpr ⟨fields, by simp [object?, keys], ?_⟩
+        refine Option.bind_eq_some_iff.mpr ⟨_, degreeField, ?_⟩
+        refine Option.bind_eq_some_iff.mpr ⟨_, degreeExact, ?_⟩
+        refine Option.bind_eq_some_iff.mpr ⟨_, powerField, ?_⟩
+        refine Option.bind_eq_some_iff.mpr ⟨_, parsed, ?_⟩
+        rw [if_pos length, mapEq]
+    · simp [witness?, object?, keys, ExactWitness]
+  | _ => simp [witness?, object?, ExactWitness]
+
 def claim? (bits : Nat) (value : Value) : Option UnitScale.Claim := do
   let f ← object? ["format","bases","dimension","lower","upper"] value
   literal? "scicert-unit-scale-claim/0.1" (← field? f "format")
@@ -82,6 +155,7 @@ theorem claim_exact {bits input result} :
     · simp [claim?, object?, keys, ExactClaim]
   | _ => simp [claim?, object?, ExactClaim]
 
+#print axioms witness_exact
 #print axioms claim_exact
 
 end GeoLean.Scientific.UnitScaleSource

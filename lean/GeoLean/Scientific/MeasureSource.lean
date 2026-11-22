@@ -28,18 +28,6 @@ private theorem readAxis_exact {input exponent} :
     · rintro ⟨rfl, bounds⟩
       exact ⟨bounds, rfl⟩
 
-private theorem readAxes_exact (inputs : List GeoLean.Wire.Value) (exponents : List Int) :
-    inputs.mapM readAxis = some exponents ↔
-      inputs = exponents.map GeoLean.Wire.Value.integer ∧ ∀ exponent ∈ exponents, -127 ≤ exponent ∧ exponent ≤ 127 := by
-  induction inputs generalizing exponents with
-  | nil => cases exponents <;> simp
-  | cons current tail ih =>
-    cases exponents with
-    | nil => simp [List.mapM_cons, Option.bind_eq_some_iff]
-    | cons exponent rest =>
-      simp [List.mapM_cons, Option.bind_eq_some_iff, readAxis_exact, ih]
-      tauto
-
 private theorem integerWire_from_accepted_axes {axes : List Int} (length : axes.length = 7) :
     Dimensions.integerWire ⟨axes[0]?.getD 0, axes[1]?.getD 0, axes[2]?.getD 0,
       axes[3]?.getD 0, axes[4]?.getD 0, axes[5]?.getD 0, axes[6]?.getD 0⟩ = axes := by
@@ -60,7 +48,7 @@ theorem integerDimension_exact {input dimension} :
     obtain ⟨axes, selected, checked⟩ := Option.bind_eq_some_iff.mp decoded
     cases input <;> try contradiction
     case array inputs =>
-      have original := (readAxes_exact inputs axes).mp selected
+      have original := (Fields.mapM_exact_encoding readAxis_exact inputs axes).mp selected
       split at checked
       · rename_i length
         cases checked
@@ -68,7 +56,8 @@ theorem integerDimension_exact {input dimension} :
         exact ⟨congrArg GeoLean.Wire.Value.array original.1, original.2⟩
       · contradiction
   · rintro ⟨rfl, bounded⟩
-    have decoded := (readAxes_exact ((Dimensions.integerWire dimension).map GeoLean.Wire.Value.integer)
+    have decoded := (Fields.mapM_exact_encoding readAxis_exact
+      ((Dimensions.integerWire dimension).map GeoLean.Wire.Value.integer)
       (Dimensions.integerWire dimension)).mpr ⟨rfl, bounded⟩
     unfold dimension?
     apply Option.bind_eq_some_iff.mpr

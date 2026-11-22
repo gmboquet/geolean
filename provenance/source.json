@@ -1396,8 +1396,8 @@
     "lean/GeoLean/Scientific/MeasureSource.lean": {
       "source": "scicert/proofs/SciCert/Scientific/MeasureSource.lean",
       "upstream_sha256": "818093a10cd1a3bbb5f2c758a59c035f435cc6a25a570f665335e8bac744bf5c",
-      "standalone_sha256": "281fc3308fc51d13c2709085260f439732e3b4fb97a51c3a857a129b734fd91b",
-      "adaptation": "Prove exact original affine-unit field admission, including rational scale and offset and checked unit validity. Prove invertible reference conversion for decoded units and no affine offset in decoded differences. Prove exact source axes and component bounds for legacy integer measure dimensions. Specify exact source admission for difference and point types, including the original point origin. Use exact original type fields throughout the affine-unit specification. Bind valid affine point and difference denotations to exact admitted original bytes."
+      "standalone_sha256": "ff617319377bd0cea39ed9eccd8ae6b7184a8937bf5a8f09fc8adbe418e532fe",
+      "adaptation": "Prove exact original affine-unit field admission, including rational scale and offset and checked unit validity. Prove invertible reference conversion for decoded units and no affine offset in decoded differences. Prove exact source axes and component bounds for legacy integer measure dimensions. Specify exact source admission for difference and point types, including the original point origin. Use exact original type fields throughout the affine-unit specification. Bind valid affine point and difference denotations to exact admitted original bytes. Reuse the shared ordered-list exact admission theorem."
     },
     "lean/GeoLean/Scientific/Measures.lean": {
       "source": "scicert/proofs/SciCert/Scientific/Measures.lean",
@@ -1453,8 +1453,8 @@
     "lean/GeoLean/Scientific/UnitScaleSource.lean": {
       "source": "scicert/proofs/SciCert/Scientific/UnitScaleSource.lean",
       "upstream_sha256": "723a6d5d15635002768366db752d70306b108404616bbe4153d4505a14678798",
-      "standalone_sha256": "688ba53e38f896b4c28747706838d5b53f6377e7b6122351280416f06f7d6df3",
-      "adaptation": "Prove exact original claim shape and rational denotation for the unit-scale enclosure."
+      "standalone_sha256": "a816fbfc9b05c67cd8a599ef193922125fb1e074ec73b3f2b53f72d85bf13ba9",
+      "adaptation": "Prove exact original claim shape and rational denotation for the unit-scale enclosure. Bind a unit-scale witness to its exact bounded degree and original ordered powers."
     },
     "lean/GeoLean/Scientific/UnitScales.lean": {
       "source": "scicert/proofs/SciCert/Scientific/UnitScales.lean",
@@ -2997,7 +2997,8 @@
     "lean/GeoLean/Wire/Fields.lean": {
       "source": "scicert/proofs/SciCert/Wire/Fields.lean",
       "upstream_sha256": "77e04e6c87d329c3aaaf8d40e444e9125e52c8e07318ba6e0c71dadac2daca6e",
-      "standalone_sha256": "bf3b085406a52c1e3df200965768310bf56ad11be053b91940a8add412c2be28"
+      "standalone_sha256": "92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3",
+      "adaptation": "Prove exact natural and ordered-list admission for shared source decoders."
     },
     "lean/GeoLean/Wire/FormalGrammar.lean": {
       "source": "scicert/proofs/SciCert/Wire/FormalGrammar.lean",
