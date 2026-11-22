@@ -98,13 +98,14 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W38-A05-CHANGE-06",
       "GL-W38-A05-CHANGE-07",
-      "GL-W38-A05-CHANGE-08"
+      "GL-W38-A05-CHANGE-09"
     ],
-    "exit_evidence": "Lean audits exact representation of the original reference derivative using the inverse-transpose physical covector.",
-    "procedure": "Interpret finite real covectors as continuous dot-product linear forms. Relate their exact pullback to the original transpose and prove that an actual physical field derivative represented by the inverse transpose yields the original reference derivative.",
+    "exit_evidence": "The audited pointwise identity holds for the original two-axis chart, arbitrary real diffusion matrix and arbitrary real covectors.",
+    "procedure": "Define the real diffusion pushforward with the absolute original determinant normalization. Prove the exact bilinear density identity using both inverse-transpose cancellations.",
     "source": "lean/GeoLean/General/PhysicalChart.lean",
-    "task": "GL-W38-A05-CHANGE-09"
+    "task": "GL-W38-A05-CHANGE-10"
   },
   "finite_chart_matrix": {
     "audit": {
@@ -237,6 +238,39 @@
     "source_sha256": "sha256:573b96d1c68044c59f0ad0d041394e44eaef762b522266f5b1282f7b3bc2ef0f",
     "statement": "Composition of every Lebesgue-integrable real field with the exact affine chart on Fin 2 \u2192 \u211d is integrable, and its Bochner integral scales by the absolute inverse original determinant.",
     "task": "GL-W38-A05-CHANGE-06"
+  },
+  "real_covector_frechet_derivative": {
+    "audit": {
+      "GeoLean.General.PhysicalChart.Chart.covectorForm_comp": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.hasFDerivAt_covector_pullback": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "1a675621756f2cdb26b838b77c82c91198fa866d",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ChartCovectorDerivativePinned.olean PROJECT/lean/GeoLean/General/PhysicalChart.lean",
+    "compiled_object_sha256": "sha256:e6416595f26c11684f45cb2acf68b7fc5c7f30e860c20e4c7847969bbc76609a",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-07",
+      "GL-W38-A05-CHANGE-08"
+    ],
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_sha256": "sha256:b7a90380c87ffaaaaf2f290d820479cfecb67573a8b8fbb8eea3a48d0d56c65e",
+    "statement": "The finite covector form is an actual continuous linear derivative. Composition with the chart gives its exact transpose action, and the inverse-transpose physical derivative gives the original reference derivative of the pulled-back field.",
+    "task": "GL-W38-A05-CHANGE-09"
   },
   "real_covector_transport": {
     "audit": {

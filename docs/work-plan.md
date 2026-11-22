@@ -608,11 +608,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A05-CHANGE-08` depends on CHANGE-04 and CHANGE-07. It
   proves the actual affine chart derivative and the chain rule for a
   differentiable real field composed with the chart.
-- `GL-W38-A05-CHANGE-09` depends on CHANGE-07 and CHANGE-08. In
-  `lean/GeoLean/General/PhysicalChart.lean`, interpret a finite covector as
-  a continuous dot-product linear form and prove that composition with
-  the chart derivative applies the exact transpose. Use the cancellation
-  theorem to recover the corresponding original reference derivative.
+- `GL-W38-A05-CHANGE-09` depends on CHANGE-07 and CHANGE-08. It
+  proves the exact transpose action on real continuous linear derivative
+  forms and recovers the original reference derivative of the pullback.
+- `GL-W38-A05-CHANGE-10` depends on CHANGE-06, CHANGE-07 and
+  CHANGE-09. In `General/PhysicalChart.lean`, normalize the real diffusion
+  pushforward by the absolute original determinant. Prove pointwise
+  equality of the original and transformed bilinear density after
+  both inverse-transpose cancellations.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

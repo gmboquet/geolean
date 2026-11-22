@@ -224,6 +224,28 @@ theorem Chart.hasFDerivAt_pullback (chart : Chart) (point : Fin 2 → ℝ)
     HasFDerivAt (field ∘ chart.realMapFin) (derivative.comp chart.realLinear) point :=
   differentiable.comp point (chart.hasFDerivAt_realMapFin point)
 
+/-- Interpret a real two-coordinate covector in the continuous dual space. -/
+noncomputable def covectorForm (covector : Fin 2 → ℝ) :
+    (Fin 2 → ℝ) →L[ℝ] ℝ :=
+  LinearMap.toContinuousLinearMap (dotProductBilin ℝ ℝ covector)
+
+theorem Chart.covectorForm_comp (chart : Chart) (covector : Fin 2 → ℝ) :
+    (covectorForm covector).comp chart.realLinear =
+      covectorForm (chart.realMatrix.transpose.mulVec covector) := by
+  ext direction
+  change dotProduct covector (chart.realMatrix.mulVec direction) =
+    dotProduct (chart.realMatrix.transpose.mulVec covector) direction
+  rw [Matrix.dotProduct_mulVec, Matrix.mulVec_transpose]
+
+/-- The reference covector describes the derivative of the actual pulled-back field. -/
+theorem Chart.hasFDerivAt_covector_pullback (chart : Chart) (point : Fin 2 → ℝ)
+    (field : (Fin 2 → ℝ) → ℝ) (referenceCovector : Fin 2 → ℝ)
+    (physicalDerivative : HasFDerivAt field
+      (covectorForm (chart.realPhysicalCovector referenceCovector)) (chart.realMapFin point)) :
+    HasFDerivAt (field ∘ chart.realMapFin) (covectorForm referenceCovector) point := by
+  have derivative := chart.hasFDerivAt_pullback point field _ physicalDerivative
+  rwa [chart.covectorForm_comp, chart.real_covector_pullback] at derivative
+
 def Chart.inverseMap (chart : Chart) (physical : Vector2) : Vector2 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
 
@@ -600,6 +622,8 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Chart.real_covector_pullback
 #print axioms Chart.hasFDerivAt_realMapFin
 #print axioms Chart.hasFDerivAt_pullback
+#print axioms Chart.covectorForm_comp
+#print axioms Chart.hasFDerivAt_covector_pullback
 #print axioms Chart.inverseMap_map
 #print axioms Chart.signed_volume_orientation
 #print axioms Chart.gradient_pullback
