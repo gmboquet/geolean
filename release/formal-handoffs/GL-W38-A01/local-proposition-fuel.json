@@ -38,12 +38,12 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-18"
+      "GL-W38-A01-CHANGE-19"
     ],
-    "exit_evidence": "An audited byte-level equivalence for the canonical rational dimension constructor.",
-    "procedure": "Compose exact axis decoding with verified byte grammar and admissibility. Prove both directions on original bytes.",
-    "source": "lean/GeoLean/Scientific/DimensionSource.lean",
-    "task": "GL-W38-A01-CHANGE-19"
+    "exit_evidence": "A named positive and four adverse kernel-checked original dimension fixtures.",
+    "procedure": "Replay a seven-axis original containing signed fractional exponents. Check its exact ordered projection and reject a missing axis, a JSON number instead of a rational string, an insufficient rational bit bound, and an insufficient byte limit.",
+    "source": "tests/lean/accept/ScientificDimensionSource.lean",
+    "task": "GL-W38-A01-CHANGE-20"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -657,6 +657,29 @@
     "source_sha256": "sha256:4b0cf4f42b4c02c5820d49d43e63eac0fa380c439052f6341ed61015eac54a0c",
     "statement": "The canonical rational dimension decoder accepts exactly seven ordered rational texts at the effective bit bound, with every resulting SI axis equal to its in-bounds original element.",
     "task": "GL-W38-A01-CHANGE-18"
+  },
+  "scientific_dimension_bytes": {
+    "audit": {
+      "GeoLean.Scientific.DimensionSource.exponentsBytes_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "6fbc5f5d68198f8e32c92e19e99669983fabd76a",
+    "build_command": "lake build +GeoLean.Scientific.DimensionSource",
+    "compiled_object_sha256": "sha256:ef925943972e275397ba4b93748cc0187a51baf52ecac7b0011c7bf2b104903a",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-18"
+    ],
+    "source": "lean/GeoLean/Scientific/DimensionSource.lean",
+    "source_sha256": "sha256:ef5db2a54034e0501f57018792b89295285915787a41a5e24e2ff3794edf00c6",
+    "statement": "Original byte decoding is equivalent to a grammar-valid and resource-admissible document whose seven rational texts denote the selected axes in SI order.",
+    "task": "GL-W38-A01-CHANGE-19"
   },
   "scoped_audit": {
     "depends_on": [
