@@ -303,6 +303,34 @@ theorem Group.modelTimeAtCalendarReal_roundTrip (g : Group) (reading : Reading)
   field_simp [ne_of_gt positive]
   ring
 
+theorem Group.modelTimeAtCalendarReal_strictMono (g : Group) (reading : Reading)
+    (scale : 0 < g.modelTimePerYear) : StrictMono (g.modelTimeAtCalendarReal reading) := by
+  have positive : 0 < (g.modelTimePerYear : ℝ) := by exact_mod_cast scale
+  intro earlier later ordered
+  unfold modelTimeAtCalendarReal
+  exact add_lt_add_left (mul_lt_mul_of_pos_left (sub_lt_sub_right ordered _) positive) _
+
+theorem Group.modelTimeAtCalendarReal_image_closed (g : Group) (reading : Reading)
+    (scale : 0 < g.modelTimePerYear) (lower upper : ℝ) :
+    g.modelTimeAtCalendarReal reading '' Set.Icc lower upper =
+      Set.Icc (g.modelTimeAtCalendarReal reading lower) (g.modelTimeAtCalendarReal reading upper) := by
+  have order := g.modelTimeAtCalendarReal_strictMono reading scale
+  ext modelTime
+  constructor
+  · rintro ⟨physicalTime, within, rfl⟩
+    exact ⟨order.monotone within.1, order.monotone within.2⟩
+  · intro within
+    let physicalTime := g.calendarAtModelTimeReal reading modelTime
+    have roundTrip : g.modelTimeAtCalendarReal reading physicalTime = modelTime :=
+      g.modelTimeAtCalendarReal_roundTrip reading scale modelTime
+    refine ⟨physicalTime, ⟨?_, ?_⟩, roundTrip⟩
+    · apply order.le_iff_le.mp
+      rw [roundTrip]
+      exact within.1
+    · apply order.le_iff_le.mp
+      rw [roundTrip]
+      exact within.2
+
 #print axioms Group.timeAt_calendar
 #print axioms alignmentClock_source
 #print axioms Group.timeAt_eq_modelTimeAtCalendar
@@ -313,6 +341,8 @@ theorem Group.modelTimeAtCalendarReal_roundTrip (g : Group) (reading : Reading)
 #print axioms Group.modelTimeAtCalendarReal_atAge
 #print axioms Group.calendarAtModelTimeReal_roundTrip
 #print axioms Group.modelTimeAtCalendarReal_roundTrip
+#print axioms Group.modelTimeAtCalendarReal_strictMono
+#print axioms Group.modelTimeAtCalendarReal_image_closed
 
 abbrev ObservedRow := ℚ × Point × OutputValue × OutputValue
 
