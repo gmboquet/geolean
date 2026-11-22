@@ -945,8 +945,11 @@ formal consumers and preserve original theorem statements and provenance.
   The exact original source span admits the comparison. Reversing
   only that source span fails.
 - `GL-W38-LANG01-CHANGE-06` depends on CHANGE-03 through CHANGE-05.
-  Audit the original span and reference comparison. Record the
-  separate compiler and remaining scientific language obligations.
+  The scoped local audit records five original comparison and span
+  declarations with independent adverse controls.
+- `GL-W38-LANG01-CHANGE-07` depends on CHANGE-01 and CHANGE-06.
+  Prove exact reference context for original quantity endpoints under
+  the existing interval type and checked denotation.
 - `GL-W38-PIL01-SCOPE` selects exact formal forecast-issue,
   input-availability, and target-availability chronology. The
   host's custody and authenticated clock evidence remain separate inputs.
