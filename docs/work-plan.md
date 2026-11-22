@@ -2111,9 +2111,12 @@ formal consumers and preserve original theorem statements and provenance.
   original data roles, stopping authority and importance-sampling premises.
   The [adaptive risk ledger](../release/formal-handoffs/GL-W44-A03/local-adaptive-risk-use.json)
   gives the proof, source-admission, controls and exact audit steps.
-- `GL-W44-A03-CHANGE-01` uses A03-SCOPE. Bind the original data partition,
-  enrolled attempts, typed method authority and unique risk tickets. Prove
-  the disjointness and exact ticket assigned to every selected use.
+- `GL-W44-A03-CHANGE-01` uses A03-SCOPE. Distinct original protected
+  attempts bind every input, method and scientific warrant. Each attempt
+  has exactly one selected risk ticket, and its inputs exclude development.
+- `GL-W44-A03-CHANGE-02` uses A03-CHANGE-01. Bound the failure of any
+  enrolled data-dependent selector on the same-law union and prove
+  idempotence for repeated use of an already charged event.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
