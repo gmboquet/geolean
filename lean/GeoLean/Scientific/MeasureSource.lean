@@ -91,6 +91,81 @@ def type? (value : GeoLean.Wire.Value) : Option Ty := do
     | _ => none
   | _ => none
 
+/-- A difference retains the exact original kind and bounded dimensions. -/
+theorem differenceType_exact {input dimension} :
+    type? input = some (.difference dimension) ↔
+      ∃ fields, input = .object fields ∧ List.Perm (fields.map Prod.fst) ["kind", "dimension"] ∧
+        field? fields "kind" = some (.string "difference") ∧
+        field? fields "dimension" =
+          some (.array ((Dimensions.integerWire dimension).map GeoLean.Wire.Value.integer)) ∧
+        Dimensions.integerWireBounded dimension := by
+  cases input with
+  | object fields =>
+    cases tag : field? fields "kind" with
+    | none => simp [type?, tag]
+    | some tagValue =>
+      cases tagValue with
+      | string kind =>
+        by_cases difference : kind = "difference"
+        · subst kind
+          by_cases keys : List.Perm (fields.map Prod.fst) ["kind", "dimension"]
+          · simp [type?, tag, object?, keys, Option.bind_eq_some_iff, integerDimension_exact]
+          · simp [type?, tag, object?, keys]
+        · by_cases point : kind = "point"
+          · subst kind
+            simp [type?, tag, Option.bind_eq_some_iff]
+            intro _ _ _ _ _ _ value _
+            cases value <;> simp
+          · simp [type?, tag, difference, point]
+      | _ => simp [type?, tag]
+  | _ => simp [type?]
+
+/-- A point also retains its exact original nominal origin. -/
+theorem pointType_exact {input dimension origin} :
+    type? input = some (.point dimension origin) ↔
+      ∃ fields, input = .object fields ∧ List.Perm (fields.map Prod.fst) ["kind", "dimension", "origin"] ∧
+        field? fields "kind" = some (.string "point") ∧
+        field? fields "dimension" =
+          some (.array ((Dimensions.integerWire dimension).map GeoLean.Wire.Value.integer)) ∧
+        field? fields "origin" = some (.string origin) ∧
+        Dimensions.integerWireBounded dimension ∧ Measures.digestSyntax origin = true := by
+  cases input with
+  | object fields =>
+    cases tag : field? fields "kind" with
+    | none => simp [type?, tag]
+    | some tagValue =>
+      cases tagValue with
+      | string kind =>
+        by_cases point : kind = "point"
+        · subst kind
+          by_cases keys : List.Perm (fields.map Prod.fst) ["kind", "dimension", "origin"]
+          · cases originRead : field? fields "origin" with
+            | none => simp [type?, tag, object?, keys, originRead]
+            | some originValue =>
+              cases originValue with
+              | string readOrigin =>
+                by_cases valid : Measures.digestSyntax readOrigin = true
+                · simp [type?, tag, object?, keys, originRead, valid, Option.bind_eq_some_iff,
+                    integerDimension_exact]
+                  intro _
+                  constructor
+                  · rintro ⟨bounded, rfl⟩
+                    exact ⟨rfl, bounded, valid⟩
+                  · rintro ⟨rfl, bounded, _⟩
+                    exact ⟨bounded, rfl⟩
+                · simp [type?, tag, object?, keys, originRead, valid]
+                  intro _ same _
+                  subst origin
+                  simpa using valid
+              | _ => simp [type?, tag, object?, keys, originRead]
+          · simp [type?, object?, tag, keys]
+        · by_cases difference : kind = "difference"
+          · subst kind
+            simp [type?, tag, Option.bind_eq_some_iff]
+          · simp [type?, tag, difference, point]
+      | _ => simp [type?, tag]
+  | _ => simp [type?]
+
 def unit? (bits : Nat) (value : GeoLean.Wire.Value) : Option Measures.Unit := do
   let f ← object? ["type","scale","offset"] value
   let type ← type? (← field? f "type")
@@ -187,6 +262,8 @@ def calculation? (bits : Nat) (value : GeoLean.Wire.Value) : Option MeasureCalcu
   let result ← datum? bits (← field? f "result")
   some ⟨op,left,right,result⟩
 #print axioms integerDimension_exact
+#print axioms differenceType_exact
+#print axioms pointType_exact
 #print axioms affineUnit_exact
 #print axioms decodedUnit_reference_roundtrip
 #print axioms decodedDifference_reference_scale

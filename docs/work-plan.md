@@ -387,10 +387,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-27` proves `integerDimension_exact`. The
   legacy measure type admits exactly the seven original bounded integer
   exponents in canonical SI order.
-- `GL-W38-A01-CHANGE-28` uses CHANGE-27 and CHANGE-24. In
-  `Scientific/MeasureSource.lean`, derive original-source rules for
-  differences and points. Bind the required keys, kind, axes, and
-  point-origin digest and audit both directions.
+- `GL-W38-A01-CHANGE-28` proves exact point and difference typing.
+  Both retain the required keys, original tag, and integer axes. A point
+  also retains its original origin digest.
+- `GL-W38-A01-CHANGE-29` uses CHANGE-28 and CHANGE-24. In
+  `Scientific/MeasureSource.lean`, combine the exact typing rules into a
+  source relation and use it in the affine unit contract. Audit the
+  strengthened original type clause.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)

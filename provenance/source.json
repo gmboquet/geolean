@@ -1395,8 +1395,8 @@
     "lean/GeoLean/Scientific/MeasureSource.lean": {
       "source": "scicert/proofs/SciCert/Scientific/MeasureSource.lean",
       "upstream_sha256": "818093a10cd1a3bbb5f2c758a59c035f435cc6a25a570f665335e8bac744bf5c",
-      "standalone_sha256": "9d1ae85050be1d461281a7bd30532615ec411d64e6dc39b4eb7741440a221a58",
-      "adaptation": "Prove exact original affine-unit field admission, including rational scale and offset and checked unit validity. Prove invertible reference conversion for decoded units and no affine offset in decoded differences. Prove exact source axes and component bounds for legacy integer measure dimensions."
+      "standalone_sha256": "cfbc41693536630f6072543f1f1e4facdfb72ad91f367285974b8f0f33e34bb6",
+      "adaptation": "Prove exact original affine-unit field admission, including rational scale and offset and checked unit validity. Prove invertible reference conversion for decoded units and no affine offset in decoded differences. Prove exact source axes and component bounds for legacy integer measure dimensions. Specify exact source admission for difference and point types, including the original point origin."
     },
     "lean/GeoLean/Scientific/Measures.lean": {
       "source": "scicert/proofs/SciCert/Scientific/Measures.lean",
