@@ -334,6 +334,19 @@ structure ScientificSpace where
   extent_positive : 0 < extent
   deriving DecidableEq
 
+/-- Check the original finite extent and shared frame, domain and boundary. -/
+def ScientificSpace.check (source : SourceIndex) (extent : Nat) (unit : GeoLean.Dimension)
+    (frame : CoordinateFrame) (domain : Domain) (boundary : Boundary) : Option ScientificSpace :=
+  if valid : 0 < extent ∧ frame = domain.frame ∧ boundary.domain = domain then
+    some ⟨source, extent, unit, frame, domain, boundary, valid.1⟩
+  else none
+
+theorem ScientificSpace.check_accepts {source extent unit frame domain boundary} :
+    (check source extent unit frame domain boundary).isSome = true ↔
+      0 < extent ∧ frame = domain.frame ∧ boundary.domain = domain := by
+  unfold check
+  split <;> simp_all
+
 inductive NormKind where
   | euclidean | weightedEuclidean | energy | l2Squared
   deriving DecidableEq
@@ -1135,6 +1148,7 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms TypedBoundary.check_source
 #print axioms TypedBoundary.check_dirichlet_unit
 #print axioms TypedBoundary.dirichlet_unit
+#print axioms ScientificSpace.check_accepts
 #print axioms FunctionNorm.check_accepts
 #print axioms FunctionNorm.energy_weight_positive
 #print axioms FunctionNorm.energy_requires_h1
