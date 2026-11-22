@@ -1,13 +1,11 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W40-PIL01-SCOPE",
+      "GL-W40-PIL01-FIXTURE-POSITIVE",
       "GL-W40-PIL01-CHANGE-01"
     ],
-    "exit_evidence": "An original positive scope, exact projected masses, and the admitted proof of the requested conservation and positivity claim.",
-    "procedure": "Prove conservation and nonnegative masses for one exact two-cell flux transfer. Supply its regime-specific applicability proof and replay the ordinary admitted method check.",
-    "source": "tests/lean/accept/PilotMethodAdmission.lean",
-    "task": "GL-W40-PIL01-FIXTURE-POSITIVE"
+    "procedure": "Refuse independently withdrawn authorization, altered regime and closure, and changed assumption roster, while preserving the true discrete transfer claim.",
+    "task": "GL-W40-PIL01-FIXTURE-NEGATIVE"
   },
   "exact_current_pilot_method_admission": {
     "audit": {
@@ -32,6 +30,40 @@
     "task": "GL-W40-PIL01-CHANGE-01"
   },
   "format": "geolean-local-pilot-method-admission/1",
+  "positive_fixture": {
+    "audit": {
+      "GeoLean.PilotMethodAdmissionFixture.admitted_transfer_keeps_applicability_and_conservation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.original_transfer_exact_projected_masses": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "7f6f35589efcd0cff91e82995aa63fa726304655",
+    "command": "Under the pinned Lake environment with the exact AuthorityEffects.olean in the isolated GeoLean import tree, lean -j 1 --tstack=65536 --root=w40-evidence -o W40PilotMethodPositive.olean w40-evidence/tests/lean/accept/PilotMethodAdmission.lean",
+    "depends_on": [
+      "GL-W40-PIL01-SCOPE",
+      "GL-W40-PIL01-CHANGE-01"
+    ],
+    "diagnostic_sha256": "sha256:73dde3fb45c5d31187f21a862d0ff5d7f2340f7c58e8652c58525311d56fb5fb",
+    "object_sha256": "sha256:b512619cb5f09cfca997d935ac17a88059c9ed1a38f97c8c1395e3f102a02859",
+    "scope": "The exact rational conservative flux step gives the original sending and receiving outputs 7/4 and 5/4. Admission carries the original applicability and conservation proof.",
+    "source": "tests/lean/accept/PilotMethodAdmission.lean",
+    "source_sha256": "sha256:d44aa6e6cd51e41167c019f5304faa72111914d9587130672ee2bbcd08bfc48f",
+    "task": "GL-W40-PIL01-FIXTURE-POSITIVE"
+  },
   "scope": {
     "contract": "geolean-pilot-method-binding/1",
     "depends_on": [
