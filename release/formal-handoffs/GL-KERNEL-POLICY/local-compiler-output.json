@@ -99,11 +99,31 @@
       "task": "GL-KERNEL-POLICY-FIXTURE-POSITIVE"
     }
   },
-  "format": "geolean-local-compiler-output/1",
-  "geoLean_python_tests": {
-    "command": "python -m pytest -q",
-    "passed": 96
+  "formal_audit": {
+    "accepted_input_proofs": 3,
+    "checker_build": "sha256:bfd07183214652f7d7b5d4d9314b4fedfc2f582d49d56a1950a1f5df22d83c46",
+    "depends_on": [
+      "GL-KERNEL-POLICY-REPLAY-POSITIVE",
+      "GL-KERNEL-POLICY-REPLAY-NEGATIVE"
+    ],
+    "input_axiom_reports": 15,
+    "method_attachment_origin": {
+      "for_accumulation": "fresh-local-build",
+      "while_bound_once": "local-cohort-reuse",
+      "while_exhaustion": "local-cohort-reuse"
+    },
+    "rejected_input_controls": 2,
+    "replay_report_sha256": "sha256:0a6b58ff08ab59fd9ea247bd491b34b19618929030280b05554e2cab2ee93d98",
+    "scope": "Verifier-owned source and fresh object custody, approved dependency inventory, checked method-library reuse, fresh named input proofs, and input rejection boundary.",
+    "scope_limits": [
+      "Historically approved Darwin runtime on this host",
+      "Approved hard deployment isolation and native cross-platform capacity remain open",
+      "Current release approval remains open"
+    ],
+    "source_environment_manifest_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+    "task": "GL-KERNEL-POLICY-AUDIT"
   },
+  "format": "geolean-local-compiler-output/1",
   "local_compiler_case": {
     "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
     "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
@@ -447,6 +467,10 @@
     "replay_report_sha256": "sha256:0a6b58ff08ab59fd9ea247bd491b34b19618929030280b05554e2cab2ee93d98",
     "task": "GL-KERNEL-POLICY-REPLAY-POSITIVE"
   },
+  "python_tests": {
+    "command": "python -m pytest -q",
+    "passed": 96
+  },
   "readiness": {
     "candidate_revision": "676fefade1eac0115ac67f50393972025041021b",
     "checker_build": "sha256:bfd07183214652f7d7b5d4d9314b4fedfc2f582d49d56a1950a1f5df22d83c46",
@@ -466,7 +490,7 @@
     "task": "GL-KERNEL-POLICY-READY"
   },
   "remaining_obligations": [
-    "End-to-end proof-environment cohort and named axiom replay",
+    "GL-KERNEL-POLICY-HANDOFF",
     "Approved deployment isolation and measured native capacity"
   ],
   "sources_sha256": {

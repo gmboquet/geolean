@@ -146,6 +146,11 @@ formal consumers and preserve original theorem statements and provenance.
   success, missing and symlinked outputs, and changed source. Deployment
   isolation and platform capacity remain open.
   [Compiler custody evidence](../release/formal-handoffs/GL-KERNEL-POLICY/local-compiler-output.json)
+- `GL-KERNEL-POLICY-AUDIT` records fresh proofs for three retained programs
+  and kernel refusal of changed source and a false execution result. It
+  ties the named axiom reports and proof objects to the pinned compiler
+  and local environment. The inspected run also confirms reuse of the
+  verified method library with a fresh proof for each accepted input.
 - `GL-LIBRARY-LEASE` exercised a locally selected library export, verified
   import and reuse with fresh input proofs, and rejected a wrong pin and a
   substituted compiled object. The record identifies the exact approval
