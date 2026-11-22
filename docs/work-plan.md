@@ -992,8 +992,11 @@ formal consumers and preserve original theorem statements and provenance.
   and an already available target each fail.
   [Forecast chronology fixture](../tests/lean/accept/ForecastChronologySource.lean)
 - `GL-W38-PIL01-CHANGE-04` depends on CHANGE-02 and CHANGE-03.
-  Prove exact ordered admission of the complete forecast input roster
-  on the same clock and under the same issue and target.
+  The exact ordered original roster preserves all inputs on the same
+  clock. The issue-target boundary is independently required.
+- `GL-W38-PIL01-CHANGE-05` depends on CHANGE-04. Check an ordered
+  two-input roster and isolated changes to the second event and the
+  issue-target boundary of an empty roster.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
