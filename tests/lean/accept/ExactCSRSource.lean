@@ -1,5 +1,7 @@
 import GeoLean.General.SolverSource
 
+namespace GeoLean.ExactCSRSourceFixture
+
 open GeoLean.Wire GeoLean.Wire.Fields
 open GeoLean.General.LinearSystem GeoLean.General.SolverSource
 
@@ -52,7 +54,12 @@ private def soundFixture :
   exact_problem := rfl
   numeric_valid := by decide +kernel
 
-example : request.denotation := soundFixture.sound.2
+theorem original_request_denotation : request.denotation := soundFixture.sound.2
+
+theorem original_request_operator_exact :
+    (decodeBytes (decodeClaim 32) (requestBytes originalOperator) limits).map
+      (fun claim => claim.approximation.operator) = some originalCSR :=
+  congrArg (Option.map (fun claim : Claim => claim.approximation.operator)) soundFixture.request_decoded
 
 private def duplicateColumn :=
   r#"{"kind":"csr/v1","n":2,"rows":[0,2,2],"columns":[0,0],"values":["1/1","2/1"]}"#
@@ -78,3 +85,8 @@ example :
   have equal := congrArg Packet.approximation (Option.some.inj (decoded.symm.trans certificate.packet_decoded))
   have foreign : (packet alternateCSR).approximation ≠ request.approximation := by decide +kernel
   exact foreign (equal.trans certificate.exact_problem)
+
+#print axioms original_request_denotation
+#print axioms original_request_operator_exact
+
+end GeoLean.ExactCSRSourceFixture
