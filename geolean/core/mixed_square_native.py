@@ -12,7 +12,8 @@ from .owned_kernel import check_owned_source
 MODULE = "GeoLean.FEM.MixedSquareReplay"
 _NAMESPACE = "MixedSquareInput"
 _INPUT_AUDITS = tuple(f"{_NAMESPACE}.{name}" for name in
-                      ("originalReportValid", "originalRequestValid", "certified"))
+                      ("originalReportValid", "originalRequestValid", "resolved", "certified"))
+_METHOD_AUDITS = (MODULE + ".resolved_original_enclosures", MODULE + ".ResolvedFromOriginal.source_enclosures")
 _SOURCE_LIMIT = 262_144
 
 
@@ -100,11 +101,15 @@ theorem checked : Checks bits originalReportValue originalRequestValue packet ex
   sameMoment := by decide +kernel
   output := by decide +kernel
 
+theorem resolved : ResolvedFromOriginal bits originalReportBytes originalRequestBytes expected :=
+  resolved_original_enclosures originalReportValid originalRequestValid checked
+
 theorem certified : FromOriginal bits originalReportBytes originalRequestBytes expected :=
-  original_enclosures originalReportValid originalRequestValid checked
+  resolved.source_enclosures
 
 #print axioms originalReportValid
 #print axioms originalRequestValid
+#print axioms resolved
 #print axioms certified
 end {_NAMESPACE}
 """,
@@ -122,7 +127,7 @@ def replay(report, request, installation, proof_source, *, coordinate_radius, di
                            lower=lower, upper=upper, budget=budget)
     evidence = check_owned_source(
         installation, [MODULE, wire_document_native.MODULE],
-        [MODULE + ".original_enclosures", wire_document_native.MODULE + ".Doc.bytes_sound"],
+        [*_METHOD_AUDITS, wire_document_native.MODULE + ".Doc.bytes_sound"],
         _INPUT_AUDITS, source, proof_source, budget,
         helpers=(Path(__file__), Path(wire_document_native.__file__)),
         source_limit=min(_SOURCE_LIMIT, budget.limits.bytes),

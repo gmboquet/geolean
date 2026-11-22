@@ -113,6 +113,7 @@ def replay(numerical, request, registration, affine, history, publication, insta
     evidence = check_owned_source(
         installation, [MODULE, wire_document_native.MODULE],
         [MODULE + ".original_publication", mixed_square_native.MODULE + ".original_enclosures",
+         *mixed_square_native._METHOD_AUDITS,
          wire_document_native.MODULE + ".Doc.bytes_sound"],
         _INPUT_AUDITS, source, proof_source, budget,
         helpers=(Path(__file__), Path(mixed_square_native.__file__), Path(wire_document_native.__file__)),
