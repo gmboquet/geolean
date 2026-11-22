@@ -1316,6 +1316,13 @@ formal consumers and preserve original theorem statements and provenance.
   solver fixture declarations also pass, including rational replay.
   The installed input and W09, W10 and W12 handoffs remain open.
 
+- `GL-W41-A04-SCOPE` selects independently reconstructed scientific
+  assembly with explicit model, mesh, material, load and quantity source
+  identities. Keep the original solver replay and all error channels.
+  [Scientific assembly scope](../release/formal-handoffs/GL-W41-A04/local-scientific-assembly.json)
+- `GL-W41-A04-CHANGE-01` uses SCOPE and `GL-W41-A02-CHANGE-03`.
+  Compare the complete submitted selection, independently reconstructed
+  approximation and actual checked solver request.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
