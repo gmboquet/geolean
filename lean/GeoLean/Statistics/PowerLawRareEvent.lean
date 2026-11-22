@@ -140,6 +140,51 @@ theorem rare_event_second_moment :
     show (4 : ℝ) * (1 / 2) = (↑(2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
   norm_num
 
+theorem rare_event_essentially_unbounded (cap : ℝ) :
+    ¬ ∀ᵐ x ∂proposal, (eventDensity (1 / 16)).weight x ≤ cap := by
+  let scale : ℝ := 2 + (4 / 3) * max cap 0
+  let endpoint := (scale⁻¹) ^ (4 : ℕ)
+  have scaleLower : 2 ≤ scale := by
+    unfold scale
+    linarith [mul_nonneg (by norm_num : (0 : ℝ) ≤ 4 / 3) (le_max_right cap 0)]
+  have scalePositive : 0 < scale := lt_of_lt_of_le (by norm_num) scaleLower
+  have inverseSmall : scale⁻¹ ≤ (1 / 2 : ℝ) := by
+    simpa only [one_div] using one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 2) scaleLower
+  have endpointPositive : 0 < endpoint := pow_pos (inv_pos.mpr scalePositive) _
+  have endpointSmall : endpoint ≤ (1 / 16 : ℝ) := by
+    calc
+      endpoint ≤ (1 / 2 : ℝ) ^ (4 : ℕ) :=
+        pow_le_pow_left₀ (inv_nonneg.mpr scalePositive.le) inverseSmall 4
+      _ = _ := by norm_num
+  have endpointPower : endpoint ^ (-1 / 4 : ℝ) = scale := by
+    calc
+      _ = (scale⁻¹) ^ ((↑(4 : ℕ) : ℝ) * (-1 / 4 : ℝ)) :=
+        (Real.rpow_natCast_mul (inv_nonneg.mpr scalePositive.le) 4 _).symm
+      _ = _ := by
+        rw [show (↑(4 : ℕ) : ℝ) * (-1 / 4 : ℝ) = -1 by norm_num, Real.rpow_neg_one, inv_inv]
+  have exceeds : cap < (3 / 4 : ℝ) * scale := by
+    unfold scale
+    linarith [le_max_left cap (0 : ℝ)]
+  have positiveMass : 0 < proposal (Ioc 0 endpoint) := by
+    have insideUnit : Ioc 0 endpoint ⊆ Ioc (0 : ℝ) 1 :=
+      Ioc_subset_Ioc_right (endpointSmall.trans (by norm_num))
+    rw [proposal, Measure.restrict_apply measurableSet_Ioc, inter_eq_left.mpr insideUnit,
+      Real.volume_Ioc, sub_zero]
+    exact ENNReal.ofReal_pos.mpr endpointPositive
+  have exceedsOn : Ioc 0 endpoint ⊆ {x | ¬ (eventDensity (1 / 16)).weight x ≤ cap} := by
+    intro point inside
+    have insideEvent : point ∈ Ioc (0 : ℝ) (1 / 16) :=
+      ⟨inside.1, inside.2.trans endpointSmall⟩
+    have monotonePower := Real.rpow_le_rpow_of_nonpos inside.1 inside.2 (by norm_num : (-1 / 4 : ℝ) ≤ 0)
+    rw [endpointPower] at monotonePower
+    simp only [Set.mem_setOf_eq, event_weight, Set.indicator_of_mem insideEvent, powerDensity, not_le]
+    exact exceeds.trans_le (mul_le_mul_of_nonneg_left monotonePower (by norm_num))
+  intro bounded
+  have null := ae_iff.mp bounded
+  have massBound := measure_mono (μ := proposal) exceedsOn
+  rw [null] at massBound
+  exact (not_lt_of_ge massBound) positiveMass
+
 #print axioms powerDensity_measurable
 #print axioms powerDensity_integrable
 #print axioms powerDensity_integral
@@ -151,5 +196,6 @@ theorem rare_event_second_moment :
 #print axioms event_square_integrable
 #print axioms rare_event_probability
 #print axioms rare_event_second_moment
+#print axioms rare_event_essentially_unbounded
 
 end GeoLean.Statistics.PowerLawRareEvent
