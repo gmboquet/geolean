@@ -43,6 +43,28 @@ theorem CheckedSource.ingress_agrees {input limits} (checked : CheckedSource inp
   rw [checked.exactCanonical, canonicalEncodeFast_eq]
   exact ⟨canonicalizeBytesFast_complete checked.parsed, canonicalEncode_complete checked.parsed⟩
 
+theorem checkSource_of_canonicalEncodeFast {value : Value} {limits : Limits} {bytes : List UInt8}
+    (keys : WellKeyed value) (encoded : canonicalEncodeFast value limits = .ok bytes) :
+    ∃ reopened : CheckedSource bytes limits, checkSource bytes limits = .ok reopened ∧
+      reopened.value = normalize value ∧ reopened.canonical = bytes := by
+  have encodedExact : canonicalEncode value limits = .ok bytes := by
+    simpa only [canonicalEncodeFast_eq] using encoded
+  obtain ⟨exactBytes, parsed⟩ := canonicalEncode_sound encodedExact
+  refine ⟨⟨normalize value, candidateFast (normalize value), parsed, candidateFast_eq _⟩,
+    ?_, rfl, ?_⟩
+  · unfold checkSource
+    split
+    · rename_i error failed
+      rw [parsed] at failed
+      contradiction
+    · rename_i observed read
+      have same : observed = normalize value := Except.ok.inj (read.symm.trans parsed)
+      subst observed
+      rfl
+  · change candidateFast (normalize value) = bytes
+    rw [candidateFast_eq, exactBytes]
+    simp [candidate, normalize_idempotent keys]
+
 theorem CheckedSource.preimage_meaning_iff {a b limitsA limitsB}
     (first : CheckedSource a limitsA) (second : CheckedSource b limitsB) (domain : DigestDomain) :
     first.preimage domain = second.preimage domain ↔ Same first.value second.value := by
@@ -55,5 +77,7 @@ theorem CheckedSource.preimage_meaning_iff {a b limitsA limitsB}
   cases domain with
   | geoLeanCoreV02 => exact geoleanHashPreimage_meaning_iff firstKeys secondKeys firstEncoded secondEncoded
   | sciCertCoreV02 => exact hashPreimage_meaning_iff firstKeys secondKeys firstEncoded secondEncoded
+
+#print axioms checkSource_of_canonicalEncodeFast
 
 end GeoLean.Wire.Canonical
