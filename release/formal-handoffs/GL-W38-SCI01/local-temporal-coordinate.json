@@ -358,13 +358,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-SCI01-CHANGE-14",
-      "GL-W38-SCI01-CHANGE-16"
+      "GL-W38-SCI01-CHANGE-17"
     ],
-    "exit_evidence": "The audited source-level profile proof applies the segment and contact laws to the complete ordered original profile.",
-    "procedure": "Expose the exact original profile admission. Prove every admitted segment is ordered and every adjacent original pair carries the checked contact law on the same exact real support.",
+    "exit_evidence": "The audited archive-level theorem applies the full real chronology result to the exact ordered selected original profile and registered parameter range.",
+    "procedure": "Use the original chronology archive reader and selected profile lookup to retain the exact registered parameter support and every checked original segment and contact admission.",
     "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
-    "task": "GL-W38-SCI01-CHANGE-17"
+    "task": "GL-W38-SCI01-CHANGE-18"
   },
   "exact_continuous_and_hiatus_contacts": {
     "audit": {
@@ -570,6 +569,30 @@
     "source_sha256": "sha256:8f17dbb977ffc18181dcc4bd208d4fc72ae371b810db84aae4e8dd4efcae1238",
     "statement": "The accepted original conversion bytes preserve actual real support, target kind, and declared observation operator. The exact raw affine image agrees with the audited rational canonical support whenever the original bounds are valid.",
     "task": "GL-W38-SCI01-CHANGE-03"
+  },
+  "original_profile_real_chronology": {
+    "audit": {
+      "GeoLean.Statistics.ChronologyOriginals.original_profile_chronology": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e1f9a8c2c29d1b021b82b5c1320f2cbe209ae824",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38OriginalProfileChronologyPinned.olean PROJECT/lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "compiled_object_sha256": "sha256:8440c363c44c5e6039ab218091a0441d34fc4498b24acf4200cc6a9bf4635fe9",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-14",
+      "GL-W38-SCI01-CHANGE-16"
+    ],
+    "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "source_sha256": "sha256:dffc7ea09ebd0ba23fe8942dd50a4b78d0ac3c83bb0fd9e6cf876fd3b93d43a5",
+    "statement": "Every accepted original profile preserves exact segment ordering and every original adjacent contact throughout its actual real parameter support.",
+    "task": "GL-W38-SCI01-CHANGE-17"
   },
   "original_temporal_support_fixture": {
     "audit": {
