@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Tactic
 import GeoLean.General.ScientificTypes
+import GeoLean.Scientific.MeasureSource
 
 /-! Ordinary derivatives of a source-selected smooth scalar profile. -/
 namespace GeoLean.Dynamics.DerivativeMeaning
@@ -175,11 +176,123 @@ theorem Declaration.eligible_dimension {declared : Declaration} (admitted : decl
     embed declared.slopeDimension = embed declared.outputDimension - embed declared.variableDimension := by
   rw [admitted.2.2.2.1, derivative_dimension_meaning]
 
+structure Request where
+  declaration : Declaration
+  maximumForward : ℚ
+  maximumDerivative : ℚ
+  deriving DecidableEq
+
+structure Report where
+  primalDerivative : Affine
+  approximationDerivative : Affine
+  forwardError : ℚ
+  derivativeError : ℚ
+  deriving DecidableEq
+
+structure Packet where
+  declaration : Declaration
+  report : Report
+  deriving DecidableEq
+
+open GeoLean.Wire
+
+private def source? (value : Value) : Option SourceIndex := do
+  let fields ← Fields.object? ["sha256", "bytes"] value
+  let .string digest ← Fields.field? fields "sha256" | none
+  let .integer bytes ← Fields.field? fields "bytes" | none
+  guard (GeoLean.Scientific.Measures.digestSyntax digest ∧ 0 < bytes)
+  return ⟨digest, bytes.toNat⟩
+
+private def rational := Fields.rational? 256
+
+private def model? (value : Value) : Option (SourceIndex × Quadratic) := do
+  let fields ← Fields.object? ["original", "square", "linear", "offset"] value
+  let original ← source? (← Fields.field? fields "original")
+  return (original, ⟨← rational (← Fields.field? fields "square"),
+    ← rational (← Fields.field? fields "linear"), ← rational (← Fields.field? fields "offset")⟩)
+
+private def domain? (value : Value) : Option Domain := do
+  let fields ← Fields.object? ["lower", "upper"] value
+  return ⟨← rational (← Fields.field? fields "lower"), ← rational (← Fields.field? fields "upper")⟩
+
+private def notion? : Value → Option Notion
+  | .string "ordinary" => some .ordinary
+  | .string "weak" => some .weak
+  | .string "event_time" => some .eventTime
+  | .string "stochastic" => some .stochastic
+  | _ => none
+
+private def relation? : Value → Option ApproximationRelation
+  | .string "analytic" => some .analytic
+  | .string "finite_difference" => some .finiteDifference
+  | .string "surrogate" => some .surrogate
+  | _ => none
+
+private def applicable? : Value → Option Applicability
+  | .string "not_applicable" => some .notApplicable
+  | value => do
+    let fields ← Fields.object? ["evidence"] value
+    return .supplied (← source? (← Fields.field? fields "evidence"))
+
+def decodeDeclaration (value : Value) : Option Declaration := do
+  let fields ← Fields.object? ["primal", "approximation", "differentiation_variable", "normalization",
+    "units", "domain", "derivative_notion", "approximation_relation", "evidence"] value
+  let (primalSource, primal) ← model? (← Fields.field? fields "primal")
+  let (approximationSource, approximation) ← model? (← Fields.field? fields "approximation")
+  let binding ← source? (← Fields.field? fields "differentiation_variable")
+  let normalization ← source? (← Fields.field? fields "normalization")
+  let units ← Fields.object? ["variable", "output", "derivative"] (← Fields.field? fields "units")
+  let inputUnit ← GeoLean.Scientific.MeasureSource.dimension? (← Fields.field? units "variable")
+  let outputUnit ← GeoLean.Scientific.MeasureSource.dimension? (← Fields.field? units "output")
+  let slopeUnit ← GeoLean.Scientific.MeasureSource.dimension? (← Fields.field? units "derivative")
+  let domain ← domain? (← Fields.field? fields "domain")
+  let notion ← notion? (← Fields.field? fields "derivative_notion")
+  let relation ← relation? (← Fields.field? fields "approximation_relation")
+  let evidence ← Fields.object? ["event_and_reset", "implicit_solve", "estimator_statistics"]
+    (← Fields.field? fields "evidence")
+  return ⟨primalSource, approximationSource, binding, normalization, inputUnit, outputUnit, slopeUnit,
+    domain, primal, approximation, notion, relation,
+    ← applicable? (← Fields.field? evidence "event_and_reset"),
+    ← applicable? (← Fields.field? evidence "implicit_solve"),
+    ← applicable? (← Fields.field? evidence "estimator_statistics")⟩
+
+private def affine? (value : Value) : Option Affine := do
+  let fields ← Fields.object? ["slope", "offset"] value
+  return ⟨← rational (← Fields.field? fields "slope"), ← rational (← Fields.field? fields "offset")⟩
+
+def decodeRequest (value : Value) : Option Request := do
+  let fields ← Fields.object? ["format", "declaration", "maximum_forward_error", "maximum_derivative_error"] value
+  Fields.literal? "geolean-scalar-analytic-derivative-request/1" (← Fields.field? fields "format")
+  return ⟨← decodeDeclaration (← Fields.field? fields "declaration"),
+    ← rational (← Fields.field? fields "maximum_forward_error"),
+    ← rational (← Fields.field? fields "maximum_derivative_error")⟩
+
+def decodePacket (value : Value) : Option Packet := do
+  let fields ← Fields.object? ["format", "declaration", "report"] value
+  Fields.literal? "geolean-scalar-analytic-derivative/1" (← Fields.field? fields "format")
+  let declaration ← decodeDeclaration (← Fields.field? fields "declaration")
+  let report ← Fields.object? ["primal_derivative", "approximation_derivative", "forward_error", "derivative_error"]
+    (← Fields.field? fields "report")
+  return ⟨declaration, ⟨← affine? (← Fields.field? report "primal_derivative"),
+    ← affine? (← Fields.field? report "approximation_derivative"),
+    ← rational (← Fields.field? report "forward_error"), ← rational (← Fields.field? report "derivative_error")⟩⟩
+
+theorem original_documents {requestBytes packetBytes : List UInt8} {limits : Limits}
+    {request : Request} {packet : Packet}
+    (readRequest : Fields.decodeBytes decodeRequest requestBytes limits = some request)
+    (readPacket : Fields.decodeBytes decodePacket packetBytes limits = some packet) :
+    (∃ value, Grammar.ByteDocument requestBytes value ∧ Grammar.Admissible limits requestBytes value ∧
+      decodeRequest value = some request) ∧
+    (∃ value, Grammar.ByteDocument packetBytes value ∧ Grammar.Admissible limits packetBytes value ∧
+      decodePacket value = some packet) :=
+  ⟨Fields.decodeBytes_sound readRequest, Fields.decodeBytes_sound readPacket⟩
+
 #print axioms Quadratic.hasDerivAt
 #print axioms Quadratic.derivative_unique
 #print axioms Domain.forward_enclosed
 #print axioms Domain.derivative_enclosed
 #print axioms derivative_dimension_meaning
 #print axioms Declaration.eligible_dimension
+#print axioms original_documents
 
 end GeoLean.Dynamics.DerivativeMeaning
