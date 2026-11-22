@@ -194,6 +194,19 @@ theorem Chart.integral_realMapFin_volume (chart : Chart) (field : (Fin 2 → ℝ
     _ = |(chart.matrix.det : ℝ)⁻¹| * (∫ point, field point) := by
       simp only [chart.map_volume_fin, integral_smul_measure, ENNReal.toReal_ofReal (abs_nonneg _), smul_eq_mul]
 
+/-- The inverse transpose sends a reference covector to physical coordinates. -/
+noncomputable def Chart.realPhysicalCovector (chart : Chart) (covector : Fin 2 → ℝ) :
+    Fin 2 → ℝ :=
+  (chart.realMatrix⁻¹).transpose.mulVec covector
+
+theorem Chart.real_covector_pullback (chart : Chart) (covector : Fin 2 → ℝ) :
+    chart.realMatrix.transpose.mulVec (chart.realPhysicalCovector covector) =
+      covector := by
+  have inverse : chart.realMatrix⁻¹ * chart.realMatrix = 1 :=
+    Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr chart.realMatrix_det_ne_zero)
+  rw [Chart.realPhysicalCovector, Matrix.mulVec_mulVec, ← Matrix.transpose_mul,
+    inverse, Matrix.transpose_one, Matrix.one_mulVec]
+
 def Chart.inverseMap (chart : Chart) (physical : Vector2) : Vector2 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
 
@@ -567,6 +580,7 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Chart.continuous_realMapFin
 #print axioms Chart.map_volume_fin
 #print axioms Chart.integral_realMapFin_volume
+#print axioms Chart.real_covector_pullback
 #print axioms Chart.inverseMap_map
 #print axioms Chart.signed_volume_orientation
 #print axioms Chart.gradient_pullback
