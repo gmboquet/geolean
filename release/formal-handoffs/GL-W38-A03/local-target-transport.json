@@ -1,13 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W38-A03-CHANGE-02",
-      "GL-W38-A03-CHANGE-01"
+      "GL-W38-A03-CHANGE-03"
     ],
-    "exit_evidence": "A typed transport constructor with a named theorem for its exact declared mode and original output image.",
-    "procedure": "Combine the checked state transport and its scalar output image with mode preservation. Construct a destination ResolvedVariationalTarget carrying the original mode and the supplied destination source and output map.",
-    "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-A03-CHANGE-03"
+    "exit_evidence": "Named valid transport and collapsed-output refusal fixtures tied to the actual original model.",
+    "procedure": "Transport the zero model along a checked state identity and a doubling output map. Prove the resulting set-valued output and source identity and refuse injectivity of a constant map on the two realized values.",
+    "source": "tests/lean/accept/VariationalTargetModes.lean",
+    "task": "GL-W38-A03-CHANGE-04"
   },
   "exact_output_image": {
     "audit": {
@@ -62,6 +61,30 @@
     "source_sha256": "sha256:1f64e14ddccbef074f4fc43cd64bf105e4868f02a97b769511428a522cf349f4",
     "statement": "A map injective on the actual output set preserves both set-valued nonemptiness and unique-mode existence and uniqueness in either direction.",
     "task": "GL-W38-A03-CHANGE-02"
+  },
+  "resolved_output_transport": {
+    "audit": {
+      "GeoLean.General.ResolvedVariationalTarget.transportOutput_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "715e7103877dcf219cf0b354e735e0f6b82b3ac3",
+    "build_command": "lake build +GeoLean.General.ScientificTypes",
+    "compiled_object_sha256": "sha256:5da8dc22b7a7f70816ac64d722d06d2834b9eaf744800ae2af3b5eed2f2a1228",
+    "depends_on": [
+      "GL-W38-A03-CHANGE-02",
+      "GL-W38-A03-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:40221a90a2942d8a0ed133e758937cd636b343a0343da360794fa3093c92f491",
+    "statement": "The checked transporter constructs the destination target with the supplied destination source, the original mode and exactly the mapped source values.",
+    "task": "GL-W38-A03-CHANGE-03"
   },
   "scope": {
     "check": "W38-A03",
