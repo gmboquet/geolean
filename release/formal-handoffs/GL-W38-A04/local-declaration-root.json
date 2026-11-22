@@ -138,6 +138,31 @@
     "source_sha256": "sha256:8e8725e09db87ffcf273a0347278b294f98eef7f22f936af8159a56cee56be4f",
     "task": "GL-W38-A04-CHANGE-20"
   },
+  "actual_finite_probability_mass": {
+    "audit": {
+      "GeoLean.General.ProbabilityLaw.checked_mass_values": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "682b158ea739ed72757e2d48cf72a5415d6d0bdf",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38FiniteLawPMFPinned.olean PROJECT/lean/GeoLean/General/SourceCorrespondence.lean",
+    "compiled_object_sha256": "sha256:b9b82b516b91ec0dc8c6e4b416f12ec5cce015ba8ee3acf4a46cf0b293d726f2",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-12",
+      "GL-W38-A04-CHANGE-29",
+      "GL-W38-A01-CHANGE-68"
+    ],
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "source_sha256": "sha256:253401d6fa666a1e57a45322e8042b51d535139e981b9fe6c7850c15b7b354fe",
+    "statement": "Exact original normalized finite rational weights form an actual PMF at every typed parameter. Its actual mass is the original selected rational mass at every point of the exact sample carrier.",
+    "task": "GL-W38-A04-CHANGE-30"
+  },
   "actual_p1_h1_matrix_resolution": {
     "base_revision": "3cf6c998a9416d606c83892bb8b6bc7effe94fd5",
     "depends_on": [
@@ -405,14 +430,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-12",
-      "GL-W38-A04-CHANGE-29",
-      "GL-W38-A01-CHANGE-68"
+      "GL-W38-A04-CHANGE-30"
     ],
-    "exit_evidence": "The audited law produces a genuine PMF for each original typed parameter and returns exactly the selected mass at every original typed sample.",
-    "procedure": "Use Mathlib's finite-support PMF construction on the original checked rational sample carrier. Require original selected nonnegative weights with sum one and zero outside the selected support. Preserve the actual parameter index and original mass values.",
-    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
-    "task": "GL-W38-A04-CHANGE-30"
+    "exit_evidence": "The selected original PMF has its exact individual and outside masses. An incorrect total cannot inhabit the law data witness.",
+    "procedure": "Use the original selected finite law with two actual sample points. Compute their exact mass and zero mass outside the original support. Refuse an altered mass normalization.",
+    "source": "tests/lean/accept/ScientificSpaceSource.lean",
+    "task": "GL-W38-A04-CHANGE-31"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",

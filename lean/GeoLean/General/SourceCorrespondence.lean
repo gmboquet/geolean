@@ -3,6 +3,7 @@ import GeoLean.General.PhysicalChart
 import GeoLean.FEM.HDiv
 import GeoLean.FEM.P1WeakGradient
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Probability.ProbabilityMassFunction.Constructions
 
 /-! Exact source/request correspondence and authority-preserving migration. -/
 namespace GeoLean.General
@@ -234,6 +235,36 @@ theorem ScientificSpace.checked_vector_type {source extent unit frame domain bou
     congrArg (fun coordinateFrame : CoordinateFrame => coordinateFrame.source.digest) frameExact,
     congrArg Domain.identifier domainExact, congrArg (fun size : Nat => Fin size → ℚ) extentExact⟩
 
+structure FiniteLawData (law : ProbabilityLaw) where
+  support : law.parameterSpace.vectorType.Carrier → Finset law.sampleSpace.vectorType.Carrier
+  weight : law.parameterSpace.vectorType.Carrier → law.sampleSpace.vectorType.Carrier → ℚ
+  nonnegative : ∀ parameter sample, 0 ≤ weight parameter sample
+  normalized : ∀ parameter, ∑ sample ∈ support parameter, weight parameter sample = 1
+  zero_outside : ∀ parameter sample, sample ∉ support parameter → weight parameter sample = 0
+
+/-- The original finite masses form an actual probability law on the typed sample carrier. -/
+noncomputable def FiniteLawData.pmf {law : ProbabilityLaw} (data : FiniteLawData law)
+    (parameter : law.parameterSpace.vectorType.Carrier) : PMF law.sampleSpace.vectorType.Carrier :=
+  PMF.ofFinset (fun sample => ENNReal.ofReal (data.weight parameter sample : ℝ))
+    (data.support parameter) (by
+      have exactSum : (∑ sample ∈ data.support parameter, (data.weight parameter sample : ℝ)) = 1 := by
+        exact_mod_cast data.normalized parameter
+      rw [← ENNReal.ofReal_sum_of_nonneg
+        (fun sample _ => by exact_mod_cast data.nonnegative parameter sample), exactSum, ENNReal.ofReal_one])
+    (by
+      intro sample outside
+      change ENNReal.ofReal (data.weight parameter sample : ℝ) = 0
+      rw [data.zero_outside parameter sample outside, Rat.cast_zero, ENNReal.ofReal_zero])
+
+theorem ProbabilityLaw.checked_mass_values {source family parameterSpace sampleSpace law}
+    (accepted : check source family parameterSpace sampleSpace = some law)
+    (data : FiniteLawData law) (parameter : law.parameterSpace.vectorType.Carrier) :
+    law.source = source ∧ law.family = family ∧
+      law.parameterSpace = parameterSpace ∧ law.sampleSpace = sampleSpace ∧
+      ∀ sample, data.pmf parameter sample = ENNReal.ofReal (data.weight parameter sample : ℝ) := by
+  obtain ⟨exactSource, exactFamily, exactParameters, exactSamples, _⟩ := check_source accepted
+  exact ⟨exactSource, exactFamily, exactParameters, exactSamples, fun _ => rfl⟩
+
 /-- Squared magnitude on the exact finite carrier of a function norm. -/
 def FunctionNorm.finiteSquaredValue {space : FunctionSpace} (norm : FunctionNorm space)
     (value : space.value.Carrier) : Option ℚ :=
@@ -390,6 +421,7 @@ theorem ingress_limits_exact (first second : IngressRoute)
 #print axioms FunctionSpace.checked_p1_h1
 #print axioms FunctionSpace.checked_p1_h1_norm
 #print axioms ScientificSpace.checked_vector_type
+#print axioms ProbabilityLaw.checked_mass_values
 #print axioms FunctionNorm.checked_euclidean_squared
 #print axioms FunctionNorm.checked_weighted_euclidean_squared
 #print axioms FunctionNorm.checked_l2_squared
