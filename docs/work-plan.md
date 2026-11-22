@@ -623,10 +623,13 @@ formal consumers and preserve original theorem statements and provenance.
   proves the exact transpose action on real continuous linear derivative
   forms and recovers the original reference derivative of the pullback.
 - `GL-W38-A05-CHANGE-10` depends on CHANGE-06, CHANGE-07 and
-  CHANGE-09. In `General/PhysicalChart.lean`, normalize the real diffusion
-  pushforward by the absolute original determinant. Prove pointwise
-  equality of the original and transformed bilinear density after
-  both inverse-transpose cancellations.
+  CHANGE-09. It proves exact real diffusion density equality after
+  normalizing the operator and transporting both covectors.
+- `GL-W38-A05-CHANGE-11` depends on CHANGE-06 and CHANGE-10. In
+  `General/PhysicalChart.lean`, over the actual two-axis real chart,
+  require exact correspondence of the physical and reference operator
+  and covector fields. Use physical density integrability and the
+  change of variables to prove equality of the actual weak-form integrals.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
