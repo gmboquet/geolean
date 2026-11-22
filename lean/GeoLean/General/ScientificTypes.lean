@@ -1057,6 +1057,24 @@ theorem RectangularDomain.realMembership_measurable {frame : CoordinateFrame}
     (domain : RectangularDomain frame) : MeasurableSet domain.realMembership :=
   domain.realMembership_closed.measurableSet
 
+theorem RectangularDomain.realMembership_compact {frame : CoordinateFrame}
+    (domain : RectangularDomain frame) : IsCompact domain.realMembership := by
+  have shape : domain.realMembership =
+      Set.pi Set.univ (fun axis => Set.Icc (domain.lower axis : ℝ) (domain.upper axis : ℝ)) := by
+    ext point
+    simp only [RectangularDomain.realMembership, Set.mem_setOf_eq, Set.mem_pi, Set.mem_univ,
+      true_implies, Set.mem_Icc]
+  rw [shape]
+  exact isCompact_univ_pi fun _ => isCompact_Icc
+
+theorem RectangularDomain.realMembership_lower {frame : CoordinateFrame}
+    (domain : RectangularDomain frame) :
+    (fun axis => (domain.lower axis : ℝ)) ∈ domain.realMembership := by
+  intro axis
+  change (domain.lower axis : ℝ) ≤ (domain.lower axis : ℝ) ∧
+    (domain.lower axis : ℝ) ≤ (domain.upper axis : ℝ)
+  exact ⟨le_rfl, Rat.cast_le.mpr (domain.ordered axis)⟩
+
 /-- Chart coordinates act componentwise; this is separate from the fixed-unit
 reading conversions in `Scientific.Measures` and `Scientific.UnitScales`. -/
 def PhysicalChart.coordinateVector {domain : Domain} (chart : PhysicalChart domain)
@@ -1350,6 +1368,8 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms RectangularDomain.mem_real_fromBounds
 #print axioms RectangularDomain.realMembership_closed
 #print axioms RectangularDomain.realMembership_measurable
+#print axioms RectangularDomain.realMembership_compact
+#print axioms RectangularDomain.realMembership_lower
 #print axioms PhysicalChart.coordinateVector_zero
 #print axioms ResolvedAffineUnit.point_valid
 #print axioms ResolvedAffineUnit.difference_valid
