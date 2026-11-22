@@ -33,13 +33,18 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-SCI02-FIXTURE-POSITIVE",
-      "GL-W43-SCI02-FIXTURE-NEGATIVE"
+      "GL-W43-SCI02-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W42-A03-HANDOFF"
     ],
-    "exit_evidence": "Exact local verification and candidate handoff requirements for the scoped uniformly checked reduction.",
-    "procedure": "Pin source objects, compatible resolved-prior facts, actual report and typed controls. Record the exact one-step homogeneous conservative premises and independent scientific and installed handoff requirements.",
-    "source": "lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
-    "task": "GL-W43-SCI02-AUDIT"
+    "missing": [
+      "Independent approval and original scientific case, common units, rate, exact original aggregate state and admitted spread evidence.",
+      "Unequal volumes or rates, successive memory and reconstructed fine states, scale separation and other continuum reduction premises.",
+      "Independent installed GeoLean proof and GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+    ],
+    "procedure": "Bind exact independently approved original common model, state and prior spread inputs to the installed reduction proof and retain the verified output and conditional domain.",
+    "status": "open",
+    "task": "GL-W43-SCI02-HANDOFF"
   },
   "exact_resolved_sum_and_retained_memory": {
     "audit": {
@@ -93,6 +98,62 @@
     "task": "GL-W43-SCI02-CHANGE-01"
   },
   "format": "geolean-local-quadratic-reaction-coarse-graining/1",
+  "local_audit": {
+    "checked": {
+      "GL-W43-SCI02-CHANGE-01": {
+        "diagnostic_sha256": "sha256:1bede30f3f25264c057dd70a60709a0aea3f448c1ed04938f1d98e49598a6086",
+        "named_declarations_passed": 4,
+        "source_revision": "846d2e8387d0522c92ca3617770c8da6be685265"
+      },
+      "GL-W43-SCI02-CHANGE-02": {
+        "diagnostic_sha256": "sha256:cb8c23131f9fedf8d2c3f8e61cc38f56e05113d9f3f9de2861d60ff4948e6dd6",
+        "named_declarations_passed": 2,
+        "source_revision": "27845af845dce8bb4a45d9ae5cf1101636d228f3"
+      },
+      "GL-W43-SCI02-CHANGE-03": {
+        "diagnostic_sha256": "sha256:5bc4bf94d044a8a515e63f9293640ac7fc68dded73268f41d34b7cd1ec01adb6",
+        "named_declarations_passed": 2,
+        "source_revision": "5103d6d6b87fc3b67f890d3a53a0dcf54af4c19a"
+      },
+      "GL-W43-SCI02-CHANGE-04": {
+        "diagnostic_sha256": "sha256:25fd8901b0b2f6e68aebeee53047653b975518817407a2a2f87e070393977371",
+        "named_declarations_passed": 1,
+        "source_revision": "05202f9f6b8ae61961756718815729f5c32375bd"
+      },
+      "GL-W43-SCI02-CHANGE-05": {
+        "diagnostic_sha256": "sha256:609060e9bce4e529705f3730f1d8f585985ffc86d299574b7dec51c5273e38f2",
+        "named_declarations_passed": 2,
+        "source_revision": "29036e0f3d5e6bc18a774a1c605b10cabd86600b"
+      },
+      "GL-W43-SCI02-FIXTURE-NEGATIVE": {
+        "diagnostic_sha256": "sha256:9dcb53025f00cb60cd43e19352b937ecf49cfc222027b66dda0d89b239fc939e",
+        "named_declarations_passed": 4,
+        "source_revision": "60995f2307284754a1b8db970a79794e7de6d149"
+      },
+      "GL-W43-SCI02-FIXTURE-POSITIVE": {
+        "diagnostic_sha256": "sha256:fc27be9563a8d4e1b2d1f516555ac1a7b7cabbec6a424bb7d0fb51906cd2874e",
+        "named_declarations_passed": 4,
+        "source_revision": "bfaafc7cb5fba7c84fa5a1e42592aa5b504f4162"
+      }
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "depends_on": [
+      "GL-W43-SCI02-FIXTURE-POSITIVE",
+      "GL-W43-SCI02-FIXTURE-NEGATIVE"
+    ],
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "executable_guards": {
+      "expected_refusals": 10
+    },
+    "remaining": [
+      "Independent approval and original scientific case, common units, rate, exact original aggregate state and admitted spread evidence.",
+      "Unequal volumes or rates, successive memory and reconstructed fine states, scale separation and other continuum reduction premises.",
+      "Independent installed GeoLean proof and GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+    ],
+    "scope": "Uniform conditional reduction for the one-step sum of two nonnegative homogeneous backward Euler quadratic reactions. The original prior spread bounds the unresolved square term, preserves aggregate mass and adds its spread-dependent radius to the actual coarse residual. Both verified distinct compatible real responses are covered.",
+    "status": "locally_replayed",
+    "task": "GL-W43-SCI02-AUDIT"
+  },
   "negative_coarse_authority_and_uniformity_controls": {
     "audit": {
       "GeoLean.QuadraticReactionCoarseGrainingFixture.actual_reduced_report_accepted": {
