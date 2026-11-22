@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-HORIZON-CHANGE-02"
+      "GL-W43-LANG01-HORIZON-CHANGE-03"
     ],
-    "exit_evidence": "Audited complete history, first crossing and no-crossing real propositions, with exact one-quarter trajectory as a later independent control.",
-    "procedure": "Implement ordered finite history from the exact admitted initial angle and a specified discrete window. Use the same ordered states for first threshold crossing or an explicit no-hit result, with proofs about the real orbit and the precise selected window.",
+    "exit_evidence": "Typed verifier and mathematical result for each accepted target class plus explicit refusal of scope, law, transient and generic report substitutions.",
+    "procedure": "Select and check each target independently with original model, observable, initial or ensemble identity, exact metric, window, transient policy, law status and proof authority. Tie each report to its distinct real proposition and bound computation by an independent step maximum.",
     "source": "lean/GeoLean/Dynamics/DoublingHorizon.lean",
-    "task": "GL-W43-LANG01-HORIZON-CHANGE-03"
+    "task": "GL-W43-LANG01-HORIZON-CHANGE-04"
   },
   "format": "geolean-local-long-horizon-targets/1",
   "invariant_uniform_law_and_exact_mean": {
@@ -58,6 +58,38 @@
     "source_sha256": "sha256:3bc34d15147c5a31869572d4aa9a9df0f6662d1de0547271de694e890195c9ed",
     "statement": "Normalized Haar volume on the unit additive circle has total probability one and is invariant under the exact doubling map. The canonical angle integrates to one-half, including after every iterate when the initial law is uniform.",
     "task": "GL-W43-LANG01-HORIZON-CHANGE-02"
+  },
+  "ordered_finite_history_and_first_crossing": {
+    "audit": {
+      "GeoLean.Dynamics.DoublingHorizon.Window.firstCrossing_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DoublingHorizon.Window.history_angle": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "54b1e35ed45edaf0205b46431349d10706656527",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43DoublingHistory.olean PROJECT/lean/GeoLean/Dynamics/DoublingHorizon.lean",
+    "compiled_object_sha256": "sha256:c5f7cfe61f0af378db9887c9c64478f20d8760f6089c826a1f5b87860556745d",
+    "depends_on": [
+      "GL-W43-LANG01-HORIZON-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Dynamics/DoublingHorizon.lean",
+    "source_sha256": "sha256:4464fa7f9a6830f0ca1903f51bc9d482f5673621939eec4f5bfecec0cea05368",
+    "statement": "Calculate the admitted initial orbit through a declared opening and collect its exact sequence in one pass. Every retained offset corresponds to the original discrete step. The finite threshold result is either the first true crossing in the selected window or a proof every retained observation is below threshold.",
+    "task": "GL-W43-LANG01-HORIZON-CHANGE-03"
   },
   "rational_orbit_matches_real_modular_map": {
     "audit": {
