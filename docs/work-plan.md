@@ -1520,8 +1520,11 @@ formal consumers and preserve original theorem statements and provenance.
   The actual originally dry cell receives mass 2 with no outgoing
   flux; total mass stays 6 and quadratic entropy falls from 20 to 14.
 - `GL-W42-PIL01-FIXTURE-NEGATIVE` uses the positive fixture.
-  Refuse bad Courant, clock, stencil, flux, wet/dry flags and a wrong
-  endpoint despite same mass and lower entropy.
+  Refuse bad Courant, zero width, foreign clock, wrong stencil,
+  false flux/classification and a different field with the same mass
+  and lower entropy.
+- `GL-W42-PIL01-AUDIT` uses both original replays. Check the exact
+  finite-volume source and scoped same-regime proof evidence.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

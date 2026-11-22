@@ -1,11 +1,11 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W42-PIL01-FIXTURE-POSITIVE",
-      "GL-W42-PIL01-CHANGE-03"
+      "GL-W42-PIL01-REPLAY-POSITIVE",
+      "GL-W42-PIL01-REPLAY-NEGATIVE"
     ],
-    "procedure": "Refuse supercritical Courant input, foreign source clock, wrong stencil, invented dry outflow, incorrect wet/dry flag and a different endpoint vector with the same total and lower entropy.",
-    "task": "GL-W42-PIL01-FIXTURE-NEGATIVE"
+    "procedure": "Match the exact original algorithm, source fixture, physical limits and every actual refusal, keeping the installed scientific and geometry premises open.",
+    "task": "GL-W42-PIL01-AUDIT"
   },
   "exact_periodic_method_and_full_state_report": {
     "audit": {
@@ -58,6 +58,139 @@
     "task": "GL-W42-PIL01-CHANGE-03"
   },
   "format": "geolean-local-finite-volume-transport/1",
+  "negative_fixture": {
+    "audit": {
+      "GeoLean.FiniteVolumeTransportFixture.actual_dry_cell_balance_uses_incoming_flux": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteVolumeTransportFixture.actual_entropy_dissipation_under_original_courant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteVolumeTransportFixture.conservative_and_quadratic_entropy_checked": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteVolumeTransportFixture.exact_admitted_report_matches": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteVolumeTransportFixture.exact_original_periodic_step_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteVolumeTransportFixture.false_dry_outflow_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteVolumeTransportFixture.false_final_dry_flag_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteVolumeTransportFixture.foreign_source_clock_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteVolumeTransportFixture.initially_dry_cell_wets_with_no_outflow": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteVolumeTransportFixture.same_mass_and_lower_entropy_cannot_replace_local_update": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteVolumeTransportFixture.supercritical_courant_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteVolumeTransportFixture.wrong_periodic_stencil_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteVolumeTransportFixture.zero_width_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "eae3b429485b656a532bff160439198e3d46b468",
+    "command": "Under the pinned Lake environment and isolated GeoLean import tree, lean -j 1 --tstack=65536 --root=w41-evidence -o W42FiniteVolumeNegative.olean w41-evidence/tests/lean/accept/FiniteVolumeTransport.lean",
+    "depends_on": [
+      "GL-W42-PIL01-FIXTURE-POSITIVE",
+      "GL-W42-PIL01-CHANGE-03"
+    ],
+    "diagnostic_sha256": "sha256:2d0a991efbf134abbd6a02ed066ac93e628ab68337ddd9d30b4a524d0621987a",
+    "object_sha256": "sha256:06ebf456312f2c5b613c11bc95ddbab6fd95653d9efd8b1b0d89a1f9d06b7064",
+    "scope": "The checker independently refuses supercritical Courant, zero width, wrong periodic stencil, foreign clock, invented dry outflow, false final dry flag and an altered endpoint that preserves mass and further lowers entropy.",
+    "source": "tests/lean/accept/FiniteVolumeTransport.lean",
+    "source_sha256": "sha256:fd5d8f0821fe0ea12b0a772fb93bfff8e5325a216078235f5fb043a0a39138fb",
+    "task": "GL-W42-PIL01-FIXTURE-NEGATIVE"
+  },
   "periodic_mass_and_quadratic_entropy": {
     "audit": {
       "GeoLean.FEM.FiniteVolumeTransport.Parameters.mass_conserved": {
