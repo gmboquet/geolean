@@ -1720,6 +1720,15 @@ formal consumers and preserve original theorem statements and provenance.
   Physical source authority, broader reduction and W41-A01 and W42-A03
   handoffs remain open.
 
+- `GL-W43-SCI03-SCOPE` selects a two-regime duration-weighted
+  response mean with exact change point and separate local transient
+  and discretization bounds. Keep endpoint and boundary jump claims
+  tied to their own evidence.
+  [Regime window scope](../release/formal-handoffs/GL-W43-SCI03/local-regime-window-statistics.json)
+- `GL-W43-SCI03-CHANGE-01` uses SCOPE. Prove true adjacent real
+  interval mean composition and preserve both response enclosures
+  across the independently selected exact transition.
+
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
