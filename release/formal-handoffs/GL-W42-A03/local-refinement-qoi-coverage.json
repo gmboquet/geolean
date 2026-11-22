@@ -1,12 +1,13 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W42-A03-CHANGE-03"
+      "GL-W42-A03-SCOPE",
+      "GL-W42-A03-CHANGE-04"
     ],
-    "exit_evidence": "A conditional, named coverage inequality on a single actual measure with no independence assumption or missing-procedure upgrade.",
-    "procedure": "Form a measurable covered event for the selected QoI and use the existing joint risk theorem under the same probability law for both numerical and statistical failure budgets.",
-    "source": "lean/GeoLean/FEM/RefinedQoICoverage.lean",
-    "task": "GL-W42-A03-CHANGE-04"
+    "exit_evidence": "The exact rational original total radius and independently measured event probabilities yield a verified joint coverage inequality.",
+    "procedure": "Check an exact three-mesh scalar chain and reported interval on a two-outcome law. Retain the observed out-of-coverage outcome and prove the resulting positive probability bound.",
+    "source": "tests/lean/accept/RefinedQoICoverage.lean",
+    "task": "GL-W42-A03-FIXTURE-POSITIVE"
   },
   "exact_refinement_qoi_and_law_selection": {
     "audit": {
@@ -71,6 +72,29 @@
     "task": "GL-W42-A03-CHANGE-01"
   },
   "format": "geolean-local-refinement-qoi-coverage/1",
+  "same_law_enclosure_with_joint_failure_budget": {
+    "audit": {
+      "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.same_law_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "8a915631034f78d5ecaafe02df991496f26e2b5e",
+    "build_command": "Under the pinned Lake environment and isolated GeoLean import tree, lean -j 1 --tstack=65536 --root=PROJECT/lean -o W42SameLawRefinementCoverage.olean PROJECT/lean/GeoLean/FEM/RefinedQoICoverage.lean",
+    "compiled_object_sha256": "sha256:bfce34fc1f5d38089447ac84ca0fa3e058626116a999568ddf09e47480d515d0",
+    "depends_on": [
+      "GL-W42-A03-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/FEM/RefinedQoICoverage.lean",
+    "source_sha256": "sha256:b02da18242053d024d64d0e908ed6ea4a1b5979456b63e7026a94e2628342ff9",
+    "statement": "With selected original coverage scope and explicit numerical and statistical bad event bounds on the same actual law, the measurable reported target enclosure has coverage at least one minus both risks, regardless of event dependence.",
+    "task": "GL-W42-A03-CHANGE-04"
+  },
   "scope": {
     "contract": "geolean-refinement-qoi-coverage/1",
     "depends_on": [

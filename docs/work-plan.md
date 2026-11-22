@@ -1435,8 +1435,12 @@ formal consumers and preserve original theorem statements and provenance.
   Both mesh indices exist for every accepted step.
 - `GL-W42-A03-CHANGE-03` uses CHANGE-02. Every original selected
   contribution enters the pointwise actual QoI enclosure.
-- `GL-W42-A03-CHANGE-04` uses CHANGE-03. Derive coverage of the same
-  measurable QoI from both checked marginal risk bounds on one law.
+- `GL-W42-A03-CHANGE-04` uses CHANGE-03. One actual law and two
+  independently checked marginal failure risks give measured coverage
+  for the same exact selected QoI.
+- `GL-W42-A03-FIXTURE-POSITIVE` uses SCOPE and CHANGE-04.
+  Check an actual three-mesh chain and its reported target enclosure
+  under a two-outcome law with one adverse observation.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

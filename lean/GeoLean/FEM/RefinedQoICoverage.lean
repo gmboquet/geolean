@@ -1,8 +1,10 @@
 import GeoLean.FEM.RefinementConvergence
 import GeoLean.General.ScientificTypes
+import GeoLean.Statistics.JointCalibration
 
 namespace GeoLean.FEM.RefinedQoICoverage
 open GeoLean.General
+open GeoLean.Statistics MeasureTheory JointCalibration
 open scoped BigOperators
 
 structure ErrorRadii where
@@ -95,9 +97,44 @@ theorem Trace.covered_of_layered {Ω : Type*} {selected : Selection} (trace : Tr
   rw [CoveredAt, ErrorRadii.total, Rat.cast_add]
   exact (abs_sub_le _ (trace.solver world) _).trans (add_le_add (trace.numerical_enclosure world numerical) statistical)
 
+def Trace.coverageEvent {Ω : Type*} [MeasurableSpace Ω] {selected : Selection} (trace : Trace Ω selected)
+    (targetMeasurable : Measurable trace.target) (reportMeasurable : Measurable trace.reported) : Event Ω where
+  good := {world | trace.CoveredAt world}
+  measurable := measurableSet_le (targetMeasurable.sub reportMeasurable).abs measurable_const
+
+structure CoverageEvidence {Ω : Type*} [MeasurableSpace Ω] {selected : Selection} (trace : Trace Ω selected) where
+  lawSource : SourceIndex
+  lawSource_exact : lawSource = selected.law
+  law : Law Ω
+  numerical : Event Ω
+  statistical : Event Ω
+  numericalRisk : ℝ
+  statisticalRisk : ℝ
+  numerical_sound : ∀ world ∈ numerical.good, trace.NumericalAt world
+  statistical_sound : ∀ world ∈ statistical.good, trace.StatisticalAt world
+  numerical_budget : Risk.Bound law.measure numerical.bad numericalRisk
+  statistical_budget : Risk.Bound law.measure statistical.bad statisticalRisk
+
+/-- Compose marginal failure budgets on one selected probability law without an independence premise. -/
+theorem CheckedSelection.same_law_coverage {Ω : Type*} [MeasurableSpace Ω] {selected submitted : Selection}
+    (_checked : CheckedSelection selected submitted) (trace : Trace Ω selected)
+    (evidence : CoverageEvidence trace) (targetMeasurable : Measurable trace.target)
+    (reportMeasurable : Measurable trace.reported) :
+    evidence.lawSource = selected.law ∧
+      1 - evidence.numericalRisk - evidence.statisticalRisk ≤
+        evidence.law.measure.real (trace.coverageEvent targetMeasurable reportMeasurable).good := by
+  letI := evidence.law.isProbability
+  refine ⟨evidence.lawSource_exact, (joint_coverage evidence.law evidence.numerical evidence.statistical
+    evidence.numericalRisk evidence.statisticalRisk evidence.numerical_budget evidence.statistical_budget).trans ?_⟩
+  refine measureReal_mono ?_ (measure_ne_top _ _)
+  intro world both
+  exact trace.covered_of_layered world (evidence.numerical_sound world both.1)
+    (evidence.statistical_sound world both.2)
+
 #print axioms CheckedSelection.check_accepts
 #print axioms CheckedSelection.mesh_has_every_step
 #print axioms Trace.numerical_enclosure
 #print axioms Trace.covered_of_layered
+#print axioms CheckedSelection.same_law_coverage
 
 end GeoLean.FEM.RefinedQoICoverage
