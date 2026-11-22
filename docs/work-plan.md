@@ -228,13 +228,17 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W04-A01-CHANGE-06` proves that a validated vector candidate retains
   its original argument. It also proves exact source and acceptance for
   `exp_lower/v1` with two guarded dimensionless quantities.
-- `GL-W04-A01-CHANGE-07` uses the argument and `exp_lower/v1` source
-  theorems. In `lean/GeoLean/Wire/Scientific/Claims/CoreAtoms.lean`, prove
-  that every successful `buildCoreAtom` returns an atom indexed by the
-  original raw predicate value. Discharge each constructor using its
-  decoded argument equalities and the selected experiment equality where
-  required. Build `+GeoLean.Wire.Scientific.Claims.CoreAtoms` and audit the
-  universal source theorem.
+- `GL-W04-A01-CHANGE-07` proves `buildCoreAtom_source` for all 11 core
+  constructors and ties elaboration acceptance to successful construction.
+  The proof uses the exact decoded arguments and selected experiment where
+  the rule checks that identity.
+- `GL-W04-A01-CHANGE-08` extends the source argument proofs to the remaining
+  branches. In `lean/GeoLean/Wire/Scientific/Claims/ClaimContexts.lean`,
+  prove that `readCoverageOrigin` retains its original certificate argument.
+  In `ClaimTerms.lean`, prove that mapping `readObject` over ordered arguments
+  retains their exact order and references. Build and audit
+  `+GeoLean.Wire.Scientific.Claims.ClaimContexts` before applying both
+  results to `buildProposition`.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect

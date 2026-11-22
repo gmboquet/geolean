@@ -168,7 +168,56 @@ theorem elaborateExpLower_accepts_iff {fuel entries Γ first second} :
     | some b =>
       simp [elaborateCoreAtom, buildCoreAtom, firstTerm, secondTerm, expLower_source_of_terms firstTerm secondTerm]
 
+theorem buildCoreAtom_source {fuel entries Γ raw} {result : (input : Json) × CoreAtom entries Γ input}
+    (built : buildCoreAtom fuel entries Γ raw = some result) : result.1 = propositionValue raw := by
+  fun_cases buildCoreAtom fuel entries Γ raw <;> simp_all [buildCoreAtom, Option.bind_eq_some_iff]
+  case case1 =>
+    rcases built with ⟨_, matrix, _, _, _, bound, rfl⟩
+    simp only [atomInput, readObject_source matrix, readTerm_source bound]
+  case case2 =>
+    rcases built with ⟨_, model, _, _, _, candidate, _, rhs, _, error, rfl⟩
+    simp only [atomInput, readObject_source model, readCandidate_source candidate, readCandidate_source rhs,
+      readTerm_source error]
+  case case3 =>
+    rcases built with ⟨_, model, _, _, _, candidate, _, rhs, _, coordinate, _, error, rfl⟩
+    simp only [atomInput, readObject_source model, readCandidate_source candidate, readCandidate_source rhs,
+      readCoordinate_source coordinate, readTerm_source error]
+  case case4 =>
+    rcases built with ⟨_, model, _, _, _, candidate, _, error, rfl⟩
+    simp only [atomInput, readObject_source model, readCandidate_source candidate, readTerm_source error]
+  case case5 =>
+    rcases built with ⟨_, argument, _, lower, rfl⟩
+    simp only [atomInput, readTerm_source argument, readTerm_source lower]
+  case case6 =>
+    rcases built with ⟨_, procedure, _, _, experiment, rfl⟩
+    simp only [atomInput, readObject_source procedure, readObject_source experiment]
+  case case7 =>
+    rcases built with ⟨_, procedure, _, _, _, target, _, _, _, _, discrepancy, rfl⟩
+    simp only [atomInput, readObject_source procedure, readObject_source target, readTerm_source discrepancy]
+  case case8 =>
+    rcases built with ⟨_, model, _, _, _, target, _, _, _, _, discrepancy, rfl⟩
+    simp only [atomInput, readObject_source model, readObject_source target, readTerm_source discrepancy]
+  case case9 =>
+    rcases built with ⟨_, experiment, _, _, rfl⟩
+    simp only [atomInput, readObject_source experiment]
+  case case10 =>
+    rcases built with ⟨_, experiment, _, _, _, parameter, rfl⟩
+    simp only [atomInput, readObject_source experiment, readTerm_source parameter]
+  case case11 =>
+    rcases built with ⟨_, procedure, _, _, experiment, _, parameter, _, observations, rfl⟩
+    simp only [atomInput, readObject_source procedure, readObject_source experiment,
+      readTerm_source parameter, readTerm_source observations]
+
+/-- Once the branch constructs a typed core atom, its source index already matches. -/
+theorem elaborateCoreAtom_accepts {fuel entries Γ raw} :
+    (elaborateCoreAtom fuel entries Γ raw).isSome = (buildCoreAtom fuel entries Γ raw).isSome := by
+  cases built : buildCoreAtom fuel entries Γ raw with
+  | none => simp [elaborateCoreAtom, built]
+  | some value => simp [elaborateCoreAtom, built, buildCoreAtom_source built]
+
 #print axioms elaborateCoreAtom_typed
 #print axioms buildExpLower_source
 #print axioms elaborateExpLower_accepts_iff
+#print axioms buildCoreAtom_source
+#print axioms elaborateCoreAtom_accepts
 end GeoLean.Scientific.Claims
