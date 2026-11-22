@@ -934,8 +934,11 @@ formal consumers and preserve original theorem statements and provenance.
   Accepted original sourced comparison retains its valid span, actual
   denotation and exact checked contexts.
 - `GL-W38-LANG01-CHANGE-05` depends on CHANGE-03 and CHANGE-04.
-  Extend the typed context fixture with the original source span and
-  independently reverse that span without modifying the expression.
+  The exact original source span admits the comparison. Reversing
+  only that source span fails.
+- `GL-W38-LANG01-CHANGE-06` depends on CHANGE-03 through CHANGE-05.
+  Audit the original span and reference comparison. Record the
+  separate compiler and remaining scientific language obligations.
 - `GL-W38-PIL01-SCOPE` selects exact formal forecast-issue,
   input-availability, and target-availability chronology. The
   host's custody and authenticated clock evidence remain separate inputs.
