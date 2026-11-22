@@ -1323,9 +1323,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W41-A04-CHANGE-01` uses SCOPE and `GL-W41-A02-CHANGE-03`.
   Exact model identities, independent assembly and selected full solver
   request are mandatory and preserve all original solver consequences.
-- `GL-W41-A04-CHANGE-02` uses CHANGE-01. Run ordinary exact replay
-  and distinguish inherited numerical or arithmetic refusal from an
-  independent scientific assembly mismatch.
+- `GL-W41-A04-CHANGE-02` uses CHANGE-01. Ordinary replay supplies
+  the full original solver result. The composed replay distinguishes
+  its refusals from mismatched scientific assembly.
+- `GL-W41-A04-CHANGE-03` uses CHANGE-02. Carry the original affine
+  quantity's proof-backed algebraic allowance through the same checked
+  assembly.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

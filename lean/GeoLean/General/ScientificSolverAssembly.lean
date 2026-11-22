@@ -53,7 +53,44 @@ theorem Checked.scientific_request {Model : Type} {assemble : Model → Option A
     selected.request.denotation :=
   checked.request_exact ▸ checked.solver.solution
 
+inductive Refusal where
+  | solver (reason : SolverReplay.Refusal)
+  | assembly
+  deriving DecidableEq, Repr
+
+/-- Recheck original solver bytes and bind their result to the independently selected assembly. -/
+def replayScientific {Model : Type} [DecidableEq Model] (assemble : Model → Option Approximation)
+    (selected submitted : Selection Model) (originalPacket originalRequest : List UInt8)
+    (limits : GeoLean.Wire.Limits) (bits : Nat) :
+    Except Refusal (Σ result, Checked assemble selected submitted originalPacket originalRequest limits bits result) :=
+  match original : SolverReplay.replay originalPacket originalRequest limits bits with
+  | .error reason => .error (.solver reason)
+  | .ok result =>
+    match check assemble selected submitted (replay_sound original) with
+    | none => .error .assembly
+    | some checked => .ok ⟨result, checked⟩
+
+theorem replayScientific_checks {Model : Type} [DecidableEq Model] (assemble : Model → Option Approximation)
+    (selected submitted : Selection Model) {originalPacket originalRequest limits bits result}
+    (replayed : SolverReplay.replay originalPacket originalRequest limits bits = .ok result) :
+    (replayScientific assemble selected submitted originalPacket originalRequest limits bits).toOption.isSome = true ↔
+      submitted = selected ∧ assemble selected.model = some selected.request.approximation ∧
+        result.requested = selected.request := by
+  calc
+    _ ↔ (check assemble selected submitted (replay_sound replayed)).isSome = true := by
+      unfold replayScientific
+      split
+      · rename_i reason refused
+        rw [replayed] at refused
+        contradiction
+      · rename_i actual accepted
+        have same := Except.ok.inj (accepted.symm.trans replayed)
+        subst actual
+        cases check assemble selected submitted (replay_sound replayed) <;> rfl
+    _ ↔ _ := check_accepts assemble selected submitted (replay_sound replayed)
+
 #print axioms check_accepts
 #print axioms Checked.scientific_request
+#print axioms replayScientific_checks
 
 end GeoLean.General.ScientificSolverAssembly
