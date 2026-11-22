@@ -1,5 +1,6 @@
 import GeoLean.General.ScientificTypes
 import GeoLean.Statistics.SequentialPredictable
+import GeoLean.Statistics.SequentialSource
 import Mathlib.Probability.Process.Stopping
 
 /-! Original-law scope for predictable-variance all-times and stopped claims. -/
@@ -47,6 +48,8 @@ structure Certificate (selected : Declaration) (reported : Packet) : Type where
   risk_exact : reported.globalRisk = selected.claim.risk
 
 inductive Failure where
+  | requestRejected
+  | packetRejected
   | scopeMismatch
   | unsupportedGoal
   | invalidSchedule
@@ -117,7 +120,78 @@ theorem Certificate.at_registered_stop {Ω : Type} [MeasurableSpace Ω] [Standar
     interpretation.proxies stopping.time interpretation.exact_proxies interpretation.adapted
     interpretation.initial_moment interpretation.conditional_moments interpretation.numerical_error
 
+open GeoLean.Wire
+
+private def source? (value : GeoLean.Wire.Value) : Option SourceIndex := do
+  let fields ← Fields.object? ["sha256", "bytes"] value
+  let .string digest ← Fields.field? fields "sha256" | none
+  let bytes ← Fields.natural? 9223372036854775807 (← Fields.field? fields "bytes")
+  guard (GeoLean.Scientific.Measures.digestSyntax digest ∧ 0 < bytes)
+  return ⟨digest, bytes⟩
+
+private def scope? (value : GeoLean.Wire.Value) : Option Scope := do
+  let fields ← Fields.object? ["law", "filtration", "ideal_process", "numerical_process"] value
+  return ⟨← source? (← Fields.field? fields "law"), ← source? (← Fields.field? fields "filtration"),
+    ← source? (← Fields.field? fields "ideal_process"), ← source? (← Fields.field? fields "numerical_process")⟩
+
+private def goal? (value : GeoLean.Wire.Value) : Option Goal := do
+  let .object fields := value | none
+  match ← Fields.field? fields "kind" with
+  | .string "all_times" =>
+    let _ ← Fields.object? ["kind"] value
+    return .allTimes
+  | .string "stopped" =>
+    let selected ← Fields.object? ["kind", "original"] value
+    return .stopped (← source? (← Fields.field? selected "original"))
+  | .string "fixed_time" =>
+    let selected ← Fields.object? ["kind", "time"] value
+    return .fixedTime (← Fields.natural? 2147483647 (← Fields.field? selected "time"))
+  | _ => none
+
+def decodeDeclaration (value : GeoLean.Wire.Value) : Option Declaration := do
+  let fields ← Fields.object? ["originals", "claim", "goal"] value
+  return ⟨← scope? (← Fields.field? fields "originals"),
+    ← SequentialSource.predictableClaim? 256 (← Fields.field? fields "claim"),
+    ← goal? (← Fields.field? fields "goal")⟩
+
+def decodeRequest (value : GeoLean.Wire.Value) : Option Declaration := do
+  let fields ← Fields.object? ["format", "declaration"] value
+  Fields.literal? "geolean-predictable-sequence-request/1" (← Fields.field? fields "format")
+  decodeDeclaration (← Fields.field? fields "declaration")
+
+def decodePacket (value : GeoLean.Wire.Value) : Option Packet := do
+  let fields ← Fields.object? ["format", "declaration", "global_risk"] value
+  Fields.literal? "geolean-predictable-sequence-risk/1" (← Fields.field? fields "format")
+  return ⟨← decodeDeclaration (← Fields.field? fields "declaration"),
+    ← Fields.rational? 256 (← Fields.field? fields "global_risk")⟩
+
+structure OriginalCertificate (requestBytes packetBytes : List UInt8) (limits : Limits) where
+  selected : Declaration
+  packet : Packet
+  original_request : Fields.decodeBytes decodeRequest requestBytes limits = some selected
+  original_packet : Fields.decodeBytes decodePacket packetBytes limits = some packet
+  checked : Certificate selected packet
+
+def replay (requestBytes packetBytes : List UInt8) (limits : Limits) :
+    Except Failure (OriginalCertificate requestBytes packetBytes limits) :=
+  match requestExact : Fields.decodeBytes decodeRequest requestBytes limits with
+  | none => .error .requestRejected
+  | some selected =>
+    match packetExact : Fields.decodeBytes decodePacket packetBytes limits with
+    | none => .error .packetRejected
+    | some packet =>
+      (check selected packet).map (fun checked => ⟨selected, packet, requestExact, packetExact, checked⟩)
+
+theorem OriginalCertificate.original_documents {requestBytes packetBytes : List UInt8} {limits : Limits}
+    (certificate : OriginalCertificate requestBytes packetBytes limits) :
+    (∃ value, Grammar.ByteDocument requestBytes value ∧ Grammar.Admissible limits requestBytes value ∧
+      decodeRequest value = some certificate.selected) ∧
+    (∃ value, Grammar.ByteDocument packetBytes value ∧ Grammar.Admissible limits packetBytes value ∧
+      decodePacket value = some certificate.packet) :=
+  ⟨Fields.decodeBytes_sound certificate.original_request, Fields.decodeBytes_sound certificate.original_packet⟩
+
 #print axioms Certificate.all_times
 #print axioms Certificate.at_registered_stop
+#print axioms OriginalCertificate.original_documents
 
 end GeoLean.Statistics.PredictableSequenceSource

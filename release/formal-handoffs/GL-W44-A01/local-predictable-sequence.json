@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A01-SEQUENCE-CHANGE-01"
+      "GL-W44-A01-SEQUENCE-CHANGE-02"
     ],
-    "exit_evidence": "Proof-bearing strict original replay of both exact supported result targets.",
-    "procedure": "Decode exact original law and processing scope, existing predictable scientific claim, selected all-times or stopped identity and separate risk report. Expose original source replay through GeoLean with no new unconditional sampling authority.",
-    "source": "lean/GeoLean/Statistics/PredictableSequenceSource.lean",
-    "task": "GL-W44-A01-SEQUENCE-CHANGE-02"
+    "exit_evidence": "Kernel-checked nonconstant continuous predictable-variance premisses and an exact numerical process ready for original application.",
+    "procedure": "Use the exact UniformUnit law and its half mean. At time zero observe the actual continuous coordinate; all later ideal observations equal the mean. Prove the initial supported sub-Gaussian moment, later conditional zero moments and fixed geometric proxy under its actual filtration.",
+    "source": "lean/GeoLean/Statistics/ContinuousPredictableSequence.lean",
+    "task": "GL-W44-A01-SEQUENCE-CHANGE-03"
   },
   "format": "geolean-local-predictable-sequence/1",
   "scope": {
@@ -78,5 +78,46 @@
     "source_sha256": "sha256:243071ae6baff37280273dec7aa33544be83a78a3f95a29058f15b12c427f6e3",
     "statement": "Declared original law, filtration, ideal/numerical process and exact geometric claim bind an independently selected all-times or registered stopping request. The all-times certificate and stopped certificate require their own typed reading and all regular moment and numerical premises.",
     "task": "GL-W44-A01-SEQUENCE-CHANGE-01"
+  },
+  "strict_original_predictable_sequence_replay": {
+    "audit": {
+      "GeoLean.Statistics.PredictableSequenceSource.Certificate.all_times": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PredictableSequenceSource.Certificate.at_registered_stop": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PredictableSequenceSource.OriginalCertificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "ee99e07d16950b7c8c40ef77c08f8e71ac49ec5e",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44PredictableOriginal.olean PROJECT/lean/GeoLean/Statistics/PredictableSequenceSource.lean",
+    "compiled_object_sha256": "sha256:336cf73d9867c6d31699986e0a3a9afd4979b5bd75447c2f2b862523aa7ef07b",
+    "depends_on": [
+      "GL-W44-A01-SEQUENCE-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Statistics/PredictableSequenceSource.lean",
+    "source_sha256": "sha256:ab0d8965480c3652d812a35859d0bd49bbf94dd8b33b22357d2e25fc32f629b7",
+    "statement": "The public original replay uses the existing typed variance claim decoder and strictly retains law, filtration, execution, goal and source bytes. The reported risk is matched to the exact selected all-times or independently registered stopped declaration.",
+    "task": "GL-W44-A01-SEQUENCE-CHANGE-02"
   }
 }
