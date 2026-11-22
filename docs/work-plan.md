@@ -919,8 +919,12 @@ formal consumers and preserve original theorem statements and provenance.
   The audited exact named raw profile belongs to the admitted original
   history, whose archive retains the bounded byte document.
 - `GL-W38-SCI01-CHANGE-23` depends on CHANGE-21 and CHANGE-22.
-  Check the original-byte selected depth sample at an exact interpolated
-  age and independently refuse missing side selection at a hiatus.
+  The original archive and event sample produce coefficients (12, 1).
+  An unspecified hiatus side fails and both explicit sides retain distinct ages.
+  [Original archive sample fixture](../tests/lean/accept/ChronologyArchiveSampling.lean)
+- `GL-W38-SCI01-CHANGE-24` depends on CHANGE-21 through CHANGE-23.
+  Prove original bytes, source selection and real interpolation bounds
+  through the public source sampling entry.
 - `GL-W38-E2E01-SCOPE` selects the original per-date chronology
   target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
   CE, BP-kiloyear, and round-trip representations that the controlled

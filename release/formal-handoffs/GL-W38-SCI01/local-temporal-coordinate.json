@@ -359,12 +359,13 @@
   "continuation": {
     "depends_on": [
       "GL-W38-SCI01-CHANGE-21",
-      "GL-W38-SCI01-CHANGE-22"
+      "GL-W38-SCI01-CHANGE-22",
+      "GL-W38-SCI01-CHANGE-23"
     ],
-    "exit_evidence": "An original sample produces its exact rational affine ages. A missing side at an original hiatus is independently refused.",
-    "procedure": "Expose the small exact source observation route for a pinned archive and named depth location and construct one closed original-byte interpolation and hiatus control.",
+    "exit_evidence": "The public sample entry has owned byte, selection, and actual physical-age correspondence under the admitted parameter support.",
+    "procedure": "Prove original byte documents and the exact original archive/history/location selection for every accepted sampleOriginalArchive result, and carry the real age bounds.",
     "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
-    "task": "GL-W38-SCI01-CHANGE-23"
+    "task": "GL-W38-SCI01-CHANGE-24"
   },
   "exact_continuous_and_hiatus_contacts": {
     "audit": {
@@ -389,6 +390,49 @@
     "source_sha256": "sha256:abb4653366be73ca2119066811ce45737315c40537c53ad8a88c7f4c04477b6a",
     "statement": "The exact accepted adjacent segments share their original depth. Continuous contacts have equal ages everywhere on the exact parameter support and hiatus contacts have strict age gaps everywhere.",
     "task": "GL-W38-SCI01-CHANGE-16"
+  },
+  "exact_original_archive_depth_fixture": {
+    "audit": {
+      "GeoLean.ChronologyArchiveSamplingFixture.original_hiatus_requires_explicit_side": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ChronologyArchiveSamplingFixture.original_hiatus_sides_retain_distinct_ages": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ChronologyArchiveSamplingFixture.original_interior_sample_has_exact_affine_age": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "fec13b0fce2a8432c3559be92664be345df53bda",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38OriginalArchiveSampleFixture.olean tests/lean/accept/ChronologyArchiveSampling.lean",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-21",
+      "GL-W38-SCI01-CHANGE-22"
+    ],
+    "diagnostic_sha256": "sha256:30ba1c2393a93e6acda668ea42b24ff7ffb5db340b48081b0c21a4ec598360f1",
+    "object_sha256": "sha256:e2e54d810f6737a26d58757bb0405699fcd9ab41ac6bd6fd28c3f98a028aaadf",
+    "scope": "The exact original archive and event bytes give the rational affine age coefficients (12,1) at interior depth 1. At the original hiatus, a unique-side request fails, and explicit alternatives select (14,1) and (18,2).",
+    "source": "tests/lean/accept/ChronologyArchiveSampling.lean",
+    "source_sha256": "sha256:e75000f71fe71e1847c9eac5272610fe3f0e6a481fface57ea0e26a74d7c4fd6",
+    "task": "GL-W38-SCI01-CHANGE-23"
   },
   "exact_temporal_measure_pushforward": {
     "audit": {
