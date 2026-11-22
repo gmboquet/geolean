@@ -83,12 +83,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-SCI03-FIXTURE-POSITIVE"
+      "GL-W43-SCI03-FIXTURE-POSITIVE",
+      "GL-W43-SCI03-FIXTURE-NEGATIVE"
     ],
-    "exit_evidence": "Compiled adversarial checks for actual target substitution and unsupported changes to exact physical inputs.",
-    "procedure": "Mutate target kind, quantity, adjacency, second startup, duration weighting, bias, radius and exact transition endpoint while retaining all other inputs. Confirm the precise refusal.",
-    "source": "tests/lean/accept/RegimeWindowStatistics.lean",
-    "task": "GL-W43-SCI03-FIXTURE-NEGATIVE"
+    "exit_evidence": "Candidate-linked local proof for all three independent target kinds and named remaining premises.",
+    "procedure": "Pin the checked source, reusable decay theorem and all actual target and refusal evidence. Record the remaining independent scientific observations and installed proof conditions.",
+    "source": "lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+    "task": "GL-W43-SCI03-AUDIT"
   },
   "distinct_point_and_one_sided_jump_semantics": {
     "audit": {
@@ -173,6 +174,57 @@
     "task": "GL-W43-SCI03-CHANGE-01"
   },
   "format": "geolean-local-regime-window-statistics/1",
+  "negative_time_target_and_regime_controls": {
+    "audit": {
+      "GeoLean.RegimeWindowStatisticsFixture.all_three_original_targets_accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RegimeWindowStatisticsFixture.selected_endpoint_has_own_physical_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RegimeWindowStatisticsFixture.signed_jump_covers_the_two_actual_limits": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RegimeWindowStatisticsFixture.true_whole_mean_and_report_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "8e084459eb00ce7796f765df37d3b439657bec16",
+    "command": "lake env lean -j 1 --tstack=65536 --root=EVIDENCE -o W43RegimeNegative.olean EVIDENCE/tests/lean/accept/RegimeWindowStatistics.lean",
+    "depends_on": [
+      "GL-W43-SCI03-FIXTURE-POSITIVE"
+    ],
+    "diagnostic_sha256": "sha256:ed563e11f0a6a351a2ea3554d1ac3e5bca28acffbfd870cd2588ab558e8970d6",
+    "object_sha256": "sha256:d7e8c32008164e604b2f9e4f0cc1b92581d342fc42664e42f3c121091d86a2ee",
+    "scope": "Eleven checks refuse a submitted or output target kind substitution, equal instead of duration weighting, an omitted bias, a foreign quantity, a gap, a stale startup origin, a cross-quantity jump, an off-boundary endpoint, insufficient precision cap and a reversed reported jump.",
+    "source": "tests/lean/accept/RegimeWindowStatistics.lean",
+    "source_sha256": "sha256:cf14f5dbeda8d8498f00031fb8c5ce31a9732d219ce601bf178597241464adcb",
+    "task": "GL-W43-SCI03-FIXTURE-NEGATIVE"
+  },
   "positive_physical_mean_point_and_jump": {
     "audit": {
       "GeoLean.RegimeWindowStatisticsFixture.all_three_original_targets_accepted": {
