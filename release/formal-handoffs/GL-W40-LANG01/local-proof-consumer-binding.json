@@ -23,13 +23,41 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W40-LANG01-REPLAY-POSITIVE",
-      "GL-W40-LANG01-REPLAY-NEGATIVE"
+      "GL-W40-LANG01-AUDIT",
+      "GL-W39-A01-HANDOFF"
     ],
-    "procedure": "Compare the exact source and fixture audit outputs, replay environment, declared premises, and open installed input.",
-    "task": "GL-W40-LANG01-AUDIT"
+    "procedure": "Select the exact installed consumer and original proof request under current host trust and publish the replay of the independently checked typed obligation.",
+    "status": "open",
+    "task": "GL-W40-LANG01-HANDOFF"
   },
   "format": "geolean-local-proof-consumer-binding/1",
+  "local_audit": {
+    "checked": {
+      "GL-W40-LANG01-CHANGE-01": {
+        "diagnostic_sha256": "sha256:9be5b7ef15c0240463fa45d608788b6149b852c33db507d842e37fcdb14cba09",
+        "named_declarations_passed": 1,
+        "source_revision": "32ed262"
+      },
+      "GL-W40-LANG01-FIXTURE-NEGATIVE": {
+        "diagnostic_sha256": "sha256:3c088c11a0e59525406a2542dc1af321e5a0871eba972bd037e1f3e3d69eb524",
+        "named_declarations_passed": 11,
+        "source_revision": "896e2a2"
+      },
+      "GL-W40-LANG01-FIXTURE-POSITIVE": {
+        "diagnostic_sha256": "sha256:eae88c3de72074c6f9fae95a41062f74c4ab96e384153bc80a2819e2033a3ad1",
+        "named_declarations_passed": 6,
+        "source_revision": "3108183"
+      }
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "remaining": [
+      "Independent approved interpretation, authentication and installed consumer originals.",
+      "GL-W39-A01-HANDOFF and a candidate-bound W40-LANG01 replay."
+    ],
+    "scope": "Exact host-selected typed proof binding under one admitted current review. The checker carries the supplied Lean proof to the original proposition through exact equality and refuses distinct binding fields.",
+    "task": "GL-W40-LANG01-AUDIT"
+  },
   "negative_fixture": {
     "audit": {
       "GeoLean.OriginIndependentProfileFixture.alternate_true_typed_target_refused": {
