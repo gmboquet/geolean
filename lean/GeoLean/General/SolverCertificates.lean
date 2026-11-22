@@ -1,4 +1,5 @@
 import GeoLean.MatrixBounds
+import Mathlib.Tactic.DeriveFintype
 
 /-! Source-indexed solver certificates use the original operator.  A residualUpper
 is useful only together with a stabilityLower witness; all other error channels
@@ -10,7 +11,7 @@ open scoped BigOperators
 
 inductive ErrorChannel where
   | data | algebraic | roundoff | quadrature | geometry | boundary | reconstruction
-  deriving DecidableEq
+  deriving DecidableEq, Fintype
 
 inductive ChannelStatus where
   | bound (radius : ℝ) (nonnegative : 0 ≤ radius)
@@ -88,10 +89,51 @@ theorem SolverErrorEvidence.zeroAllowance_sound {difference : ℝ}
   rw [isZero] at covered
   exact abs_eq_zero.mp (le_antisymm covered (abs_nonneg difference))
 
+/-- A complete budget covers every declared channel of the same error decomposition. -/
+structure CheckedSolverErrorBudget (difference : ErrorChannel → ℝ) where
+  allowance : ∀ channel, {radius : ℝ // |difference channel| ≤ radius}
+
+def CheckedSolverErrorBudget.check {difference : ErrorChannel → ℝ}
+    (evidence : ∀ channel, SolverErrorEvidence (difference channel)) :
+    Option (CheckedSolverErrorBudget difference) :=
+  if complete : ∀ channel, (evidence channel).allowance.isSome = true then
+    some ⟨fun channel => (evidence channel).allowance.get (complete channel)⟩
+  else none
+
+theorem CheckedSolverErrorBudget.check_accepts {difference : ErrorChannel → ℝ}
+    (evidence : ∀ channel, SolverErrorEvidence (difference channel)) :
+    (check evidence).isSome = true ↔ ∀ channel, (evidence channel).allowance.isSome = true := by
+  unfold check
+  split <;> simp_all
+
+theorem CheckedSolverErrorBudget.refuses_unresolved {difference : ErrorChannel → ℝ}
+    (evidence : ∀ channel, SolverErrorEvidence (difference channel)) (channel : ErrorChannel)
+    (unresolved : evidence channel = .unresolved) :
+    (check evidence).isSome = false := by
+  cases accepted : (check evidence).isSome
+  · rfl
+  · have complete := (check_accepts evidence).mp accepted channel
+    simp [unresolved, SolverErrorEvidence.allowance] at complete
+
+def CheckedSolverErrorBudget.totalRadius {difference : ErrorChannel → ℝ}
+    (budget : CheckedSolverErrorBudget difference) : ℝ :=
+  ∑ channel, (budget.allowance channel).val
+
+theorem CheckedSolverErrorBudget.sound {difference : ErrorChannel → ℝ}
+    (budget : CheckedSolverErrorBudget difference) (reference reported : ℝ)
+    (decomposes : reference - reported = ∑ channel, difference channel) :
+    |reference - reported| ≤ budget.totalRadius := by
+  rw [decomposes]
+  exact (Finset.abs_sum_le_sum_abs _ _).trans
+    (Finset.sum_le_sum fun channel _ => (budget.allowance channel).property)
+
 #print axioms coordinate_enclosure
 #print axioms unique_original_solution
 #print axioms unresolved_channel_prevents_total_resolution
 #print axioms SolverErrorEvidence.allowance_missing_iff
 #print axioms SolverErrorEvidence.zeroAllowance_sound
+#print axioms CheckedSolverErrorBudget.check_accepts
+#print axioms CheckedSolverErrorBudget.refuses_unresolved
+#print axioms CheckedSolverErrorBudget.sound
 
 end GeoLean.General

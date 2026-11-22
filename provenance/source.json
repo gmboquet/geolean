@@ -1034,8 +1034,8 @@
     "lean/GeoLean/General/SolverCertificates.lean": {
       "source": "scicert/proofs/SciCert/General/SolverCertificates.lean",
       "upstream_sha256": "73d7cf6387abb312930d8c35703d2929e256de99b9d9e170e11190b04c1573f0",
-      "standalone_sha256": "aee68dacef030ba019eaa3e3175978de251ed0422872b5ae2a511edc9a417824",
-      "adaptation": "Indexes checked error evidence by the actual signed difference, with proof-required bounded and zero constructors and separate unresolved status."
+      "standalone_sha256": "74ce62f08787e64c081dc1b10f39a12e950a990df82c213e56454e39e639b5ce",
+      "adaptation": "Indexes checked error evidence by the actual signed difference, with proof-required bounded and zero constructors and separate unresolved status. Checks completeness across all seven fixed solver error channels and derives a total radius from the exact difference decomposition."
     },
     "lean/GeoLean/General/SolverIEEESource.lean": {
       "source": "scicert/proofs/SciCert/General/SolverIEEESource.lean",
