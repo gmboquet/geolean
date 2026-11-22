@@ -988,8 +988,11 @@ formal consumers and preserve original theorem statements and provenance.
   original frame, coordinate and clock yield the ordered scaled readings
   4 and 5. A changed clock and reversed readings are refused independently.
 - `GL-W38-LANG01-CHANGE-09` depends on CHANGE-04, CHANGE-07 and
-  CHANGE-08. Apply the interval theorem at the sourced expression entry
-  and retain the original valid span and pure denotation.
+  CHANGE-08. The sourced interval theorem retains the exact original
+  valid span, endpoint indices, normalized type, and pure denotation.
+- `GL-W38-LANG01-CHANGE-10` depends on CHANGE-08 and CHANGE-09.
+  Check the sourced interval and independently refuse a reversed span
+  and a changed endpoint context.
 - `GL-W38-PIL01-SCOPE` selects exact formal forecast-issue,
   input-availability, and target-availability chronology. The
   host's custody and authenticated clock evidence remain separate inputs.
