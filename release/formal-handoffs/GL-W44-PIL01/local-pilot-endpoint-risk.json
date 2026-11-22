@@ -1,14 +1,62 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-PIL01-CHANGE-01"
+      "GL-W44-PIL01-CHANGE-02"
     ],
-    "exit_evidence": "Prove passed endpoints meet the registered scalar decision for every enclosed value, and inadequate or wrong-authority evidence cannot pass.",
-    "procedure": "Bind exact original metric type, threshold direction, prospective minimum independent support and power, procedure and lawful timing/evidence profile. Compute exact interval verdicts and preserve adverse or open evidence.",
-    "source": "lean/GeoLean/Statistics/PilotEndpointRisk.lean",
-    "task": "GL-W44-PIL01-CHANGE-02"
+    "exit_evidence": "Formal portfolio conclusions keep individual typed outcomes and apply dependence-aware total risk to every passing original endpoint.",
+    "procedure": "Bind all registered endpoint rows to the same law, with exact failure sources and joint marginal witnesses. Prove that an adverse endpoint prevents a passing portfolio and that every target meets its own criterion outside the union.",
+    "source": "lean/GeoLean/Statistics/PilotEndpointPortfolio.lean",
+    "task": "GL-W44-PIL01-CHANGE-03"
   },
   "format": "geolean-local-pilot-endpoint-risk-work/1",
+  "frozen_endpoint_eligibility_and_threshold": {
+    "audit": {
+      "GeoLean.Statistics.PilotEndpointRisk.Criterion.favorable_meets_target": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PilotEndpointRisk.assess_nonqualifying_cannot_pass": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PilotEndpointRisk.assess_pass_evidence": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PilotEndpointRisk.assess_pass_threshold": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "1bee0210e09ebe575d521b261e98b7bc15be98df",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44PilotEndpointThreshold.olean PROJECT/lean/GeoLean/Statistics/PilotEndpointRisk.lean",
+    "compiled_object_sha256": "sha256:eb82dd6a8c9a749715cb7cb9ef7cffec0361c82fddc7274c7454e2b50a198710",
+    "depends_on": [
+      "GL-W44-PIL01-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Statistics/PilotEndpointRisk.lean",
+    "source_sha256": "sha256:da5a2990c3e8bc6412861d8fecf7d4d5951f612b4e91d533b39291a120227737",
+    "statement": "A passing endpoint uses the exact typed metric, registered threshold and original power evidence, sufficient frozen whole-block support, lawful fixed or registered stopping and a matching frequentist warrant. Every enclosed ideal target meets its own registered direction. Adverse arithmetic stays explicit and uncertain or insufficient proposals remain unresolved.",
+    "task": "GL-W44-PIL01-CHANGE-02"
+  },
   "required_pilot_endpoints_and_support": {
     "audit": {
       "GeoLean.Statistics.PilotEndpointRisk.Cohort.exact_endpoint_registration": {
