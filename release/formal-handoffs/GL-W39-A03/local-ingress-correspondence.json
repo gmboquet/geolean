@@ -1,0 +1,28 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W39-A03-SCOPE"
+    ],
+    "exit_evidence": "The owned proof relates admitted object ingress and exact canonical byte ingress without changing their limits or source meaning.",
+    "procedure": "Reopen the exact accepted canonical object bytes through the existing CheckedSource original byte entry using the same limits. Prove that its normalized value and canonical bytes are unchanged.",
+    "source": "lean/GeoLean/Wire/CanonicalSource.lean",
+    "task": "GL-W39-A03-CHANGE-01"
+  },
+  "format": "geolean-local-ingress-correspondence/1",
+  "scope": {
+    "contracts": [
+      "GeoLean.Wire.Limits",
+      "GeoLean.Wire.Canonical.DigestDomain"
+    ],
+    "depends_on": [],
+    "obligation": "Under one original limits record, an admitted object ingress and the original-byte ingress of its canonical bytes agree on normalized meaning and the same canonical preimage.",
+    "separate_premises": [
+      "The in-memory object has unique original keys.",
+      "Installed ingress and the legacy authority and assumption migration remain separate original scopes."
+    ],
+    "source": "lean/GeoLean/Wire/CanonicalSource.lean",
+    "source_revision": "fc10df720f83913cf62994d4b3e88472345de16c",
+    "source_sha256": "sha256:3fa664db409c41bba67127fc9d97ccda91fd412478965c7253e26eba1637340b",
+    "task": "GL-W39-A03-SCOPE"
+  }
+}
