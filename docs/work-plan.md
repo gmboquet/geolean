@@ -2200,9 +2200,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-SCI01-CHANGE-02` uses SCI01-CHANGE-01. Propagate each signed
   affine age window and widened original observation through an exact
   interval. The theorem applies to all reading kinds and exposes conflict.
-- `GL-W44-SCI01-CHANGE-03` uses SCI01-CHANGE-02. Interpret the shared
-  source-keyed world and prove simultaneous and adaptively selected
-  projection bounds on its declared law.
+- `GL-W44-SCI01-CHANGE-03` uses SCI01-CHANGE-02. Source-keyed chronology
+  and errors share one world. The joint-law theorem applies simultaneously
+  to all registered projections and any permitted adaptive selection.
+- `GL-W44-SCI01-CHANGE-04` uses SCI01-CHANGE-03. Decode exact original
+  lineage and observations, check projected bands and used original
+  attempts, and distinguish enrolled units from informative units.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
