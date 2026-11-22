@@ -122,9 +122,88 @@ theorem Segment.error_bound (s : Segment) (ordered : s.start < s.finish)
     (by simpa only [s.at_start] using initial_error) t time
   simpa using estimate
 
+theorem FollowsModel.restrict {solution : ℝ → State} {start finish a b : ℝ}
+    (original : FollowsModel solution start finish) (left : start ≤ a) (right : b ≤ finish) :
+    FollowsModel solution a b :=
+  ⟨original.continuous.mono (Icc_subset_Icc left right),
+    fun t time => original.stays_in_box t ⟨left.trans time.1, time.2.trans right⟩,
+    fun t time => original.equation t ⟨left.trans time.1, time.2.trans_le right⟩⟩
+
+structure Segment.Valid (s : Segment) (defect : ℝ) : Prop where
+  ordered : s.start < s.finish
+  initial_in_box : inLotkaVolterraBox s.initial
+  terminal_in_box : inLotkaVolterraBox s.terminal
+  residual : ∀ tau ∈ Icc (0 : ℝ) 1, ∀ i,
+    |vectorQuadraticStageDefect lotkaVolterraField s.initial s.terminal
+      (s.finish - s.start) tau i| ≤ defect
+
+/-- Exact time and state sharing is part of the path indices. -/
+inductive CheckedPath (defect : ℝ) : ℝ → State → List Segment → ℝ → State → Prop
+  | done (t : ℝ) (state : State) : CheckedPath defect t state [] t state
+  | cons {head : Segment} {tail : List Segment} {finish : ℝ} {terminal : State}
+      (valid : head.Valid defect)
+      (rest : CheckedPath defect head.finish head.terminal tail finish terminal) :
+      CheckedPath defect head.start head.initial (head :: tail) finish terminal
+
+theorem CheckedPath.ordered {defect start finish : ℝ} {initial terminal : State}
+    {segments : List Segment} (path : CheckedPath defect start initial segments finish terminal) :
+    start ≤ finish := by
+  induction path with
+  | done => exact le_rfl
+  | cons valid _ next => exact valid.ordered.le.trans next
+
+private theorem gronwall_join (incoming defect left right : ℝ) :
+    gronwallBound (gronwallBound incoming 3 defect left) 3 defect right =
+      gronwallBound incoming 3 defect (left + right) := by
+  simp only [gronwallBound_of_K_ne_0 (by norm_num : (3 : ℝ) ≠ 0), mul_add, Real.exp_add]
+  ring
+
+theorem CheckedPath.error_bound {defect start finish incoming : ℝ} {solution : ℝ → State}
+    {initial terminal : State} {segments : List Segment}
+    (path : CheckedPath defect start initial segments finish terminal)
+    (defect_nonnegative : 0 ≤ defect)
+    (exactSolution : FollowsModel solution start finish)
+    (initial_error : dist initial (solution start) ≤ incoming) :
+    dist terminal (solution finish) ≤ gronwallBound incoming 3 defect (finish - start) ∧
+    ∀ segment ∈ segments, ∀ t ∈ Icc segment.start segment.finish,
+      dist (segment.at t) (solution t) ≤ gronwallBound incoming 3 defect (t - start) := by
+  induction path generalizing incoming with
+  | done =>
+    constructor
+    · simpa only [sub_self, gronwallBound_x0] using initial_error
+    · simp
+  | @cons head tail finish terminal valid rest next =>
+    have localBound (t : ℝ) (time : t ∈ Icc head.start head.finish) :
+        dist (head.at t) (solution t) ≤ gronwallBound incoming 3 defect (t - head.start) :=
+      head.error_bound valid.ordered valid.initial_in_box valid.terminal_in_box
+        defect_nonnegative valid.residual (exactSolution.restrict le_rfl rest.ordered)
+        initial_error time
+    have jointBound : dist head.terminal (solution head.finish) ≤
+        gronwallBound incoming 3 defect (head.finish - head.start) := by
+      rw [← head.at_finish valid.ordered]
+      exact localBound _ ⟨valid.ordered.le, le_rfl⟩
+    obtain ⟨last, interior⟩ :=
+      next (exactSolution.restrict valid.ordered.le le_rfl) jointBound
+    have combine (t : ℝ) :
+        gronwallBound (gronwallBound incoming 3 defect (head.finish - head.start))
+          3 defect (t - head.finish) = gronwallBound incoming 3 defect (t - head.start) := by
+      rw [gronwall_join]
+      congr 1
+      ring
+    constructor
+    · rw [← combine]
+      exact last
+    · intro segment member t time
+      rcases List.mem_cons.mp member with rfl | member
+      · exact localBound t time
+      · rw [← combine]
+        exact interior segment member t time
+
 #print axioms box_lipschitz
 #print axioms Segment.at_finish
 #print axioms Segment.in_box
 #print axioms Segment.error_bound
+#print axioms CheckedPath.ordered
+#print axioms CheckedPath.error_bound
 
 end GeoLean.Dynamics.VectorQuadraticTrajectory

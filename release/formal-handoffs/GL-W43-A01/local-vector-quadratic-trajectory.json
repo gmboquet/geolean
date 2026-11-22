@@ -1,12 +1,44 @@
 {
-  "continuation": {
+  "contiguous_path": {
+    "audit": {
+      "GeoLean.Dynamics.VectorQuadraticTrajectory.CheckedPath.error_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.VectorQuadraticTrajectory.CheckedPath.ordered": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a9a5b89b40f711b5e427dc203d471715b43973bd",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43QuadraticPath.olean PROJECT/lean/GeoLean/Dynamics/VectorQuadraticTrajectory.lean",
+    "compiled_object_sha256": "sha256:97312f9742efb82ab161a0ae6adb105a32e98194f68974e30aba920107683772",
     "depends_on": [
       "GL-W43-A01-CHANGE-01"
     ],
-    "exit_evidence": "Kernel theorem for a contiguous path with terminal and per-stage interior estimates.",
-    "procedure": "Compose consecutive half-stages whose clocks and exact endpoint states agree. Restrict the exact solution premises and prove a single global comparison with the accumulated elapsed time.",
     "source": "lean/GeoLean/Dynamics/VectorQuadraticTrajectory.lean",
+    "source_sha256": "sha256:bb447624777a2a98c342a0e5b91d7044befee87bfd64bf0efaee0b7656b6c5f8",
+    "statement": "Exact state and clock sharing are part of the path indices. A bound for the declared continuous model is propagated across all contiguous segments and applies to every interior point and the final state.",
     "task": "GL-W43-A01-CHANGE-02"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W43-A01-CHANGE-02"
+    ],
+    "exit_evidence": "CheckedPath over the four half-stage outputs read from the original solver certificate.",
+    "procedure": "Build the four clocked segments from the staged exact original RK2 claim. Use its proved component residuals, exact stage continuity, and compared state to establish the admitted path.",
+    "source": "lean/GeoLean/Dynamics/VectorQuadraticTrajectory.lean",
+    "task": "GL-W43-A01-CHANGE-03"
   },
   "continuous_half_stage": {
     "audit": {

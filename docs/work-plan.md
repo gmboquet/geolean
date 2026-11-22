@@ -1537,9 +1537,12 @@ formal consumers and preserve original theorem statements and provenance.
   the two stated endpoints and its continuous derivative supplies the
   actual coupled quadratic defect. The checked box Lipschitz bound
   gives the sup-norm estimate throughout the half-stage.
-- `GL-W43-A01-CHANGE-02` uses CHANGE-01. Compose each checked
-  half-stage across exact shared states and clock boundaries. Retain
-  both the terminal and interior error estimates.
+- `GL-W43-A01-CHANGE-02` uses CHANGE-01. Exact state and clock
+  sharing are part of the path indices. Compose the continuous bound
+  at each joint and prove it at the terminal and interior times.
+- `GL-W43-A01-CHANGE-03` uses CHANGE-02. Assemble four segments
+  from the exact decoded RK2 midpoint and accepted state at each
+  step. Reuse the checked componentwise residuals.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
