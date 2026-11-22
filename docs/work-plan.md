@@ -1624,8 +1624,12 @@ formal consumers and preserve original theorem statements and provenance.
   entry. The type of the result preserves exact branch semantics,
   constants and the checked budget for its original input.
 - `GL-W43-A03-FIXTURE-POSITIVE` uses SCOPE and CHANGE-04. Replay
-  independent originals for the bounded RK2, affine ODE and finite
-  exchange cases. Verify exact outputs and counted workloads.
+  all three original inputs through the common entry. The observed
+  byte and workload counts agree with independent expectations, as
+  do the endpoint, continuous and exchange results.
+- `GL-W43-A03-FIXTURE-NEGATIVE` uses the positive fixture. Tighten
+  each resource dimension independently and refuse a replaced model,
+  substituted profile or report with the amplified channel omitted.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
