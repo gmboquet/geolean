@@ -1972,9 +1972,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-RARE-CHANGE-04` uses RARE-CHANGE-03. Chebyshev and exact
   per-draw enclosures prove the same bound for the clipped interval under
   the selected probability law and the moment premise.
-- `GL-W44-A01-RARE-CHANGE-05` uses RARE-CHANGE-04. Type the original target,
-  proposal, event, density and moment evidence with numerical enclosure and
-  risk policy. Check the exact rational bound and expose conditional coverage.
+- `GL-W44-A01-RARE-CHANGE-05` uses RARE-CHANGE-04. The typed original
+  scope carries target, proposal, event, density, moment and enclosure.
+  Recompute the exact declared bound before using the conditional proof.
+- `GL-W44-A01-RARE-CHANGE-06` uses RARE-CHANGE-05. Decode both original
+  policy and report from strict bounded bytes. Return the original
+  proof-bearing conditional-risk certificate through GeoLean.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
