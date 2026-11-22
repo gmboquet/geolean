@@ -42,11 +42,61 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W43-A02-CHANGE-03"
+    ],
+    "exit_evidence": "Executable finite input alignment and clock admissibility with typed refusals and the complete reference trace proof.",
+    "procedure": "Match the independent clock, initial state and complete ordered stage keys against the consumed exchange originals. Check every interval and the overall finite horizon, and certify that the reference uses every declared model exactly once.",
+    "source": "lean/GeoLean/Dynamics/CoupledExchangeHistory.lean",
+    "task": "GL-W43-A02-CHANGE-04"
+  },
+  "finite_reference_and_error_trace": {
+    "audit": {
+      "GeoLean.Dynamics.CoupledExchangeHistory.Checkpoint.advance_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.CoupledExchangeHistory.Checkpoint.start_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.CoupledExchangeHistory.Checkpoint.trace_reference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.CoupledExchangeHistory.Checkpoint.trace_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "012cbfba33cf54ae5def5fb9e7302f1367568248",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43ExchangeTrace.olean PROJECT/lean/GeoLean/Dynamics/CoupledExchangeHistory.lean",
+    "compiled_object_sha256": "sha256:05c577a34acc9108885ff37ec2404331d7bb74996609d8d9437479a19cabf8f9",
+    "depends_on": [
       "GL-W43-A02-CHANGE-02"
     ],
-    "exit_evidence": "Executable checkpoint trace and an inductive statement for every state emitted by it.",
-    "procedure": "Build the exact finite reference and bounded candidate traces from each actual consecutive stage output. Prove the three-channel error bound at every checkpoint, including the final one.",
     "source": "lean/GeoLean/Dynamics/CoupledExchangeHistory.lean",
+    "source_sha256": "sha256:473f374f53877eaa063cf5c143c68fe6ab333e367f8b327897c53f19512d83e8",
+    "statement": "The entire finite trace uses each actual reported output as the next candidate state and preserves the separated error channels. The exact reference trace depends only on the selected model rows and initial reference state.",
     "task": "GL-W43-A02-CHANGE-03"
   },
   "format": "geolean-local-coupled-exchange-history/1",

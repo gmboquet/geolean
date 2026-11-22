@@ -1,4 +1,5 @@
 import GeoLean.General.ScientificTypes
+import Mathlib.Data.List.Scan
 
 /-! Exact finite coupled affine updates with independently recorded interface inputs. -/
 namespace GeoLean.Dynamics.CoupledExchangeHistory
@@ -113,11 +114,70 @@ theorem Channels.advance_sound (channels : Channels) (model : Model) (reference 
   simp only [Channels.total, Channels.advance, Model.amplify]
   ring
 
+structure Stage where
+  model : Model
+  observed : Observation
+
+structure Checkpoint where
+  reference : State
+  candidate : State
+  channels : Channels
+  deriving DecidableEq
+
+def Checkpoint.Sound (point : Checkpoint) : Prop :=
+  point.channels.Nonnegative ∧ ∀ i, |point.candidate i - point.reference i| ≤ point.channels.total i
+
+def Checkpoint.start (reference candidate : State) : Checkpoint :=
+  ⟨reference, candidate, Channels.start reference candidate⟩
+
+def Checkpoint.advance (point : Checkpoint) (stage : Stage) : Checkpoint :=
+  ⟨stage.model.exact point.reference, stage.observed.after,
+    point.channels.advance stage.model point.candidate stage.observed⟩
+
+theorem Checkpoint.start_sound (reference candidate : State) :
+    (Checkpoint.start reference candidate).Sound := by
+  refine ⟨Channels.start_nonnegative _ _, fun i => ?_⟩
+  exact le_of_eq (by simp [Checkpoint.start, Channels.start, Channels.total])
+
+theorem Checkpoint.advance_sound {point : Checkpoint} (sound : point.Sound) (stage : Stage) :
+    (point.advance stage).Sound :=
+  ⟨Channels.advance_nonnegative sound.1 _ _ _, point.channels.advance_sound _ _ _ _ sound.2⟩
+
+def Checkpoint.trace (initial : Checkpoint) (stages : List Stage) : List Checkpoint :=
+  stages.scanl Checkpoint.advance initial
+
+theorem Checkpoint.trace_sound {initial : Checkpoint} (sound : initial.Sound) (stages : List Stage) :
+    ∀ point ∈ initial.trace stages, point.Sound := by
+  induction stages generalizing initial with
+  | nil => simpa [Checkpoint.trace] using sound
+  | cons stage rest later =>
+    intro point member
+    simp only [Checkpoint.trace, List.scanl_cons, List.singleton_append, List.mem_cons] at member
+    rcases member with rfl | after
+    · exact sound
+    · exact later (Checkpoint.advance_sound sound stage) point after
+
+/-- The reference history is generated only from the approved model rows and
+the independently selected initial state. -/
+theorem Checkpoint.trace_reference (initial : Checkpoint) (stages : List Stage) :
+    (initial.trace stages).map Checkpoint.reference =
+      (stages.map Stage.model).scanl (fun previous model => model.exact previous) initial.reference := by
+  induction stages generalizing initial with
+  | nil => simp [Checkpoint.trace]
+  | cons stage rest later =>
+    simp only [Checkpoint.trace, List.scanl_cons, List.singleton_append, List.map_cons,
+      List.cons.injEq, true_and]
+    exact later (initial.advance stage)
+
 #print axioms Model.exact_iff
 #print axioms Model.amplify_mono
 #print axioms Model.step_bound
 #print axioms Channels.start_nonnegative
 #print axioms Channels.advance_nonnegative
 #print axioms Channels.advance_sound
+#print axioms Checkpoint.start_sound
+#print axioms Checkpoint.advance_sound
+#print axioms Checkpoint.trace_sound
+#print axioms Checkpoint.trace_reference
 
 end GeoLean.Dynamics.CoupledExchangeHistory

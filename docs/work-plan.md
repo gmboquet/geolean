@@ -1579,9 +1579,13 @@ formal consumers and preserve original theorem statements and provenance.
   solver and interface discrepancy vectors independently through
   both absolute model rows. All channels remain nonnegative and
   their sum bounds the actual two-component error.
-- `GL-W43-A02-CHANGE-03` uses CHANGE-02. Compute the exact reference
-  and candidate traces. At every checkpoint, use the previous actual
-  candidate as the next producer input and preserve the three bounds.
+- `GL-W43-A02-CHANGE-03` uses CHANGE-02. Compute every reference
+  and candidate checkpoint. Use each actual stage output as the
+  next candidate input. The reference depends only on the selected
+  rows and initial reference state, and all bounds hold throughout.
+- `GL-W43-A02-CHANGE-04` uses CHANGE-03. Match the independently
+  selected clock, initial state and every ordered stage identity to
+  the true consumed records. Check the entire finite horizon.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
