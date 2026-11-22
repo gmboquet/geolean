@@ -163,6 +163,47 @@
       "printed": true
     }
   },
+  "candidate_bound_conditional_coverage": {
+    "audit": {
+      "GeoLean.Statistics.JointRiskProfile.Interpretation.conditional_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointRiskProfile.Interpretation.declined_is_failure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointRiskProfile.Interpretation.joint_evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "bac0a91e348e4450ec957fbc5d7bc6957b706f67",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44JointRiskMeaning.olean PROJECT/lean/GeoLean/Statistics/JointRiskProfile.lean",
+    "compiled_object_sha256": "sha256:47710e3dddcbf14838c19574d01c0b833465701548f202fe4a0311a0d306b539",
+    "depends_on": [
+      "GL-W44-A04-BOUND-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Statistics/JointRiskProfile.lean",
+    "source_sha256": "sha256:dddf299dbe93193b0f3e782ca98d465a94f30e2cfd94d927f76037611a31cd95",
+    "statement": "Every selected channel and calibration family uses the same probability law. Each ordered branch keeps its original filtration and lawful stop and requires an all-times failure bound. The exact rational budget gives both joint success lower and failure upper bounds, with a declined choice retained as failure.",
+    "task": "GL-W44-A04-BOUND-CHANGE-02"
+  },
   "candidate_bound_declaration": {
     "audit": {
       "GeoLean.Statistics.JointRiskProfile.Declaration.exact_charge": {
@@ -267,12 +308,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W44-A04-BOUND-CHANGE-01"
+      "GL-W44-A04-BOUND-CHANGE-02"
     ],
-    "exit_evidence": "Both failure upper and success lower bounds follow under the complete premises, and selector abstention remains a failure.",
-    "procedure": "Construct the shared-law plan from exact selected channel and branch interpretations, lawful registered stops and measured selector decisions. Apply the existing joint theorem to the checked rational budget.",
-    "source": "lean/GeoLean/Statistics/JointRiskProfile.lean",
-    "task": "GL-W44-A04-BOUND-CHANGE-02"
+    "exit_evidence": "Public replay preserves exact selected candidate, law, procedure and every role and closed output under original bytes.",
+    "procedure": "Add bounded original request and conditional report decoders for the exact typed five-channel and branch profiles. Recompute the exact reported total failure and complementary coverage and retain distinct typed refusals.",
+    "source": "lean/GeoLean/Statistics/JointRiskProfileSource.lean",
+    "task": "GL-W44-A04-BOUND-CHANGE-03"
   },
   "continuous_control": {
     "fixed_branch_failure": "1/8",
