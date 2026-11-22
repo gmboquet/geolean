@@ -406,10 +406,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A02-CHANGE-05` checks an actual realization of the zero
   model in an inhabited real world. The adverse fixture proves that the
   inconsistent model has no realization in any inhabited world.
-- `GL-W38-A02-READY` uses the five changes, both fixture cases, and the
-  W04 scoped audit. Pin the GeoLean sources, compiler and dependency
-  archive, and record the fixture command and remaining physical and
-  installed prerequisites.
+- `GL-W38-A02-READY` pins the five changes, both fixture cases, the W04
+  scoped audit, source, compiler, and dependency archive. Physical
+  interpretation and same-candidate installation remain open.
+- `GL-W38-A02-REPLAY-POSITIVE` uses READY, the positive fixture, and W04's
+  scoped audit. Run the pinned fixture and record its exact proof object
+  for the realized output values and inhabited model world.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

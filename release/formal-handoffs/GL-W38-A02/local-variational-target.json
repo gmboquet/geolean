@@ -42,16 +42,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A02-CHANGE-01",
-      "GL-W38-A02-CHANGE-02",
-      "GL-W38-A02-CHANGE-03",
-      "GL-W38-A02-CHANGE-04",
-      "GL-W38-A02-CHANGE-05"
+      "GL-W38-A02-READY",
+      "GL-W38-A02-FIXTURE-POSITIVE",
+      "GL-W04-A01-AUDIT"
     ],
-    "exit_evidence": "A scoped replay readiness record with the remaining physical authority and candidate handoff premises.",
-    "procedure": "Pin the original model proofs, fixture source, standalone compiler, copied import inventory and W04 scoped audit. Record exact positive and negative fixture commands.",
+    "exit_evidence": "Two positive original-mode and realization proof outcomes in the pinned environment.",
+    "procedure": "Compile the pinned fixture and capture the named set-valued and inhabited-world results. Record the exact proof object and compiler identities.",
     "source": "tests/lean/accept/VariationalTargetModes.lean",
-    "task": "GL-W38-A02-READY"
+    "task": "GL-W38-A02-REPLAY-POSITIVE"
   },
   "distinct_output_mode": {
     "audit": {
@@ -77,6 +75,41 @@
     "task": "GL-W38-A02-CHANGE-01"
   },
   "format": "geolean-local-variational-target/1",
+  "readiness": {
+    "build_command": "lake build +GeoLean.General.ScientificTypes",
+    "build_project_dependency_lock_sha256": "sha256:4cf7222811ed1afa736c02ff13f522d679c02660fed33c77df8adba4dbf770f2",
+    "build_project_package_override_sha256": "sha256:df561317679d06227e53b8eee8ca2f9c50a7cc402b7b22fff6d64607b8fef280",
+    "candidate_dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_archive_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "depends_on": [
+      "GL-W38-A02-CHANGE-01",
+      "GL-W38-A02-CHANGE-02",
+      "GL-W38-A02-CHANGE-03",
+      "GL-W38-A02-CHANGE-04",
+      "GL-W38-A02-CHANGE-05"
+    ],
+    "environment_scope": "Pinned macOS compiler and copied import binaries in the standalone GeoLean scratch project.",
+    "fixture_command": "lake env lean -j 1 --tstack=65536 -o W38VariationalScopedReplay.olean tests/lean/accept/VariationalTargetModes.lean",
+    "open": [
+      "Independent interpretation, calibration and physical-world applicability.",
+      "Same-candidate installation evidence and the matching upstream GL-W04-A01-HANDOFF."
+    ],
+    "source_revision": "4d857080108ebdaa0022b30b16ab3d65027d4bbc",
+    "source_sha256": {
+      "lean/GeoLean/FEM/CoerciveProblem.lean": "sha256:2ac09eea2f7fbebc4396203918ebd50cf764f29b3174dd069ac55813cd4545c2",
+      "lean/GeoLean/General/ScientificTypes.lean": "sha256:7dde07894be3ca440bc1be549844d34b8b4a82254137aa7ff88964bf08a905ba",
+      "lean/GeoLean/Scientific/VariationalTransport.lean": "sha256:2445abe3aac27817b53824463aefd17e8ba9468bcbef37fd798e9b46febc34ef",
+      "tests/lean/accept/VariationalTargetModes.lean": "sha256:a07e5d835e900cf53195e941eddbc461b8f9b1eb12efff4d6593bc7957118187"
+    },
+    "task": "GL-W38-A02-READY",
+    "upstream_development_audit": {
+      "path": "release/formal-handoffs/GL-W04-A01/local-predicate-decoder.json",
+      "sha256": "sha256:dd328c8bf7055c6e98ab8f7813a9417879191deb01ae4b9be2a2a29ab8597b95",
+      "task": "GL-W04-A01-AUDIT"
+    }
+  },
   "scope": {
     "candidate_dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
     "check": "W38-A02",
