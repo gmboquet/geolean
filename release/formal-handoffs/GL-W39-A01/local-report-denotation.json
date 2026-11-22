@@ -1,0 +1,36 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W39-A01-SCOPE"
+    ],
+    "exit_evidence": "The same exact selected root and separately requested claim yield the decoded report semantics under the original assumptions.",
+    "procedure": "Specialize the existing original proof certificate to the exact requested mean report atom. Retain both original byte documents and derive the actual report denotation with its observed rule and conditional coverage.",
+    "source": "lean/GeoLean/Proof/Source.lean",
+    "task": "GL-W39-A01-CHANGE-01"
+  },
+  "format": "geolean-local-original-report-denotation/1",
+  "scope": {
+    "denotation": "GeoLean.Statistics.MeanReport.Claim.denotation",
+    "depends_on": [],
+    "input_contracts": [
+      "scicert-proof-request/0.5",
+      "scicert-mean-report-claim/0.1",
+      "mean-report/v1"
+    ],
+    "premises": [
+      "The exact graph root and requested typed claim match.",
+      "The original report and procedure are admitted by the existing typed graph.",
+      "The exact selected mathematical assumptions hold."
+    ],
+    "remaining": [
+      "Authenticate the host-bound original source digest and acquire the exact candidate wrapper.",
+      "The observed rule and application coverage preserve their acquisition-law and execution premises.",
+      "Candidate handoff also requires GL-W06-HANDOFF and GL-W07-A01-HANDOFF."
+    ],
+    "requested_root": "GeoLean.Proof.Program.Atom.meanReport",
+    "source": "lean/GeoLean/Proof/Source.lean",
+    "source_revision": "9c3ede9d6cc1e7da7614c23853f591ef153a2ca7",
+    "source_sha256": "sha256:e9e3313d05c13c47c0dd1933431d8809be5dd7494d841fd00acf184b7fc1b9cc",
+    "task": "GL-W39-A01-SCOPE"
+  }
+}
