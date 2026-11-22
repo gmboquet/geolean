@@ -1591,9 +1591,13 @@ formal consumers and preserve original theorem statements and provenance.
   reported trace, both fields and all accumulated channels equal the
   computed trace. Enforce the independently selected directional
   cap at every checkpoint.
-- `GL-W43-A02-FIXTURE-POSITIVE` uses SCOPE and CHANGE-05. Calculate
-  an independent two-stage trace with stale consumption, signed
-  feedback, initial discrepancy and a nonzero solver residual.
+- `GL-W43-A02-FIXTURE-POSITIVE` uses SCOPE and CHANGE-05. The
+  first stale delivery contributes 1/2 without solver residual.
+  A later current exchange still inherits 1/4 in each direction.
+  Omitting the interface yields 7/4 against the actual error of 2.
+- `GL-W43-A02-FIXTURE-NEGATIVE` uses the positive fixture. Refuse
+  foreign or reordered records, a gap, an unapproved horizon,
+  dropped channels and deficient amplified budget.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
