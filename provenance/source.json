@@ -1055,8 +1055,8 @@
     "lean/GeoLean/General/TemporalTargetSource.lean": {
       "source": "scicert/proofs/SciCert/General/TemporalTargetSource.lean",
       "upstream_sha256": "1bc4c7d4abdb322f932cdc21dc283e6b7e0bd6c983c8cea3c507e4a62fcc9ac3",
-      "standalone_sha256": "f4107ef06f4430ef4a9ccccd286e67f007fb73742c93902a46386a22bdd6e307",
-      "adaptation": "Interpret the original temporal-axis conversion as inverse affine maps on real coordinates. Interpret actual real closed time support and prove its exact original image for either orientation. Bind actual real temporal supports and preserved target/observation type to accepted original conversion bytes. Prove selected actual uncertainty measures invariant under exact temporal coordinate conversion. Link actual canonical uncertainty-law preservation to exact axes of the accepted original temporal packet."
+      "standalone_sha256": "33a05eb5120cbf2682adb5ccb017e20bde20c241ccaed349f39f1629456ce484",
+      "adaptation": "Interpret the original temporal-axis conversion as inverse affine maps on real coordinates. Interpret actual real closed time support and prove its exact original image for either orientation. Bind actual real temporal supports and preserved target/observation type to accepted original conversion bytes. Prove selected actual uncertainty measures invariant under exact temporal coordinate conversion. Link actual canonical uncertainty-law preservation to exact axes of the accepted original temporal packet. Evaluate a selected actual uniform canonical-time average without changing observation or loss identity."
     },
     "lean/GeoLean/Geometry/FacetConormal.lean": {
       "source": "scicert/proofs/SciCert/Geometry/FacetConormal.lean",

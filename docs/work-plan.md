@@ -805,10 +805,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-SCI01-CHANGE-07` depends on CHANGE-04 and CHANGE-06.
   Both real uncertainty atoms map to their exact calendar years
   and the original accepted packet preserves the canonical measure.
-- `GL-W38-SCI01-CHANGE-08` depends on CHANGE-03 and CHANGE-07. In
-  `General/TemporalTargetSource.lean`, evaluate a selected uniform
-  average over the actual positive-length canonical support. Prove
-  invariance with the same field and retain the declared loss identity.
+- `GL-W38-SCI01-CHANGE-08` depends on CHANGE-03 and CHANGE-07.
+  The selected actual uniform mean of the same canonical field is
+  preserved over the positive-measure original region. Its operator
+  and loss declaration remain exact.
+- `GL-W38-SCI01-CHANGE-09` depends on CHANGE-04 and CHANGE-08.
+  Extend the original-byte fixture with an averaged-state conversion,
+  a selected constant canonical field, and an independent changed loss.
 - `GL-W38-E2E01-SCOPE` selects the original per-date chronology
   target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
   CE, BP-kiloyear, and round-trip representations that the controlled
