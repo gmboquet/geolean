@@ -101,12 +101,17 @@
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.Scientific.TypedFEMSource.declaration?",
-        "GeoLean.Scientific.FEMContext.Context"
+        "GeoLean.Scientific.FEMContext.Context",
+        "GeoLean.General.DifferenceTransform",
+        "GeoLean.General.DifferenceTransform.apply",
+        "GeoLean.General.DifferenceTransform.reverse"
       ],
       "existing_adapters": [
-        "GeoLean.Scientific.TypedFEMSource.declaration_axes_sound"
+        "GeoLean.Scientific.TypedFEMSource.declaration_axes_sound",
+        "GeoLean.General.DifferenceTransform.reverse_apply_apply",
+        "GeoLean.General.DifferenceTransform.apply_reverse_apply"
       ],
-      "open": "Link the declared parent and orientation to an actual invertible frame map and checked domain."
+      "open": "Bind the decoded parent and orientation and its declared matrices to the installed difference transport on the checked domain."
     },
     {
       "constructor": "vector",
@@ -117,6 +122,8 @@
         "GeoLean.General.TensorType.contractValue"
       ],
       "existing_adapters": [
+        "GeoLean.General.VectorType.check_accepts",
+        "GeoLean.General.VectorType.check_source",
         "GeoLean.General.VectorType.substitute_preserves_shape",
         "GeoLean.General.TensorType.contractValue_coordinate"
       ],
@@ -132,6 +139,8 @@
         "GeoLean.General.checked_tensor_contraction_values"
       ],
       "existing_adapters": [
+        "GeoLean.General.TensorType.check_accepts",
+        "GeoLean.General.TensorType.check_source",
         "GeoLean.General.TensorType.contract_exact",
         "GeoLean.General.TensorType.contract_indices",
         "GeoLean.General.TensorType.contractValue_coordinate",
