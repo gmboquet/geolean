@@ -92,6 +92,42 @@ theorem checked_context_retains_two_actual_canonical_laws :
   intro row _
   exact ⟨_, _, _, row.coordinates.canonical_group_law⟩
 
+theorem original_two_dates_share_exact_group :
+    ∃ first second, replayOriginal original = some [first, second] ∧
+      first.original.group = group ∧ second.original.group = group := by
+  obtain ⟨retained, accepted, ordered, _⟩ := exact_ordered_original_date_supports
+  cases retained with
+  | nil => simp [roster] at ordered
+  | cons first tail =>
+    cases tail with
+    | nil => simp [roster] at ordered
+    | cons second tail =>
+      cases tail with
+      | nil =>
+        have originals : first.original = ⟨"date-a", group⟩ ∧ second.original = ⟨"date-b", group⟩ := by
+          simpa [roster] using ordered
+        exact ⟨first, second, accepted, congrArg DateRow.group originals.1, congrArg DateRow.group originals.2⟩
+      | cons third tail => simp [roster] at ordered
+
+theorem original_joint_draw_has_exact_marginals_and_no_off_diagonal_mass :
+    ∃ first second, replayOriginal original = some [first, second] ∧
+      group.sharedAgePMF.map Prod.fst = first.original.group.agePMF ∧
+      group.sharedAgePMF.map Prod.snd = second.original.group.agePMF ∧
+      group.sharedAgePMF (50, 51) = 0 := by
+  obtain ⟨first, second, accepted, firstGroup, secondGroup⟩ := original_two_dates_share_exact_group
+  have same := firstGroup.trans secondGroup.symm
+  obtain ⟨diagonal, left, right⟩ := first.shared_age_law second same
+  rw [firstGroup] at diagonal left right
+  refine ⟨first, second, accepted, ?_, right, ?_⟩
+  · rw [firstGroup]
+    exact left
+  · apply (PMF.apply_eq_zero_iff _ _).2
+    intro member
+    have equal := diagonal (50, 51) member
+    norm_num at equal
+
+#print axioms original_two_dates_share_exact_group
+#print axioms original_joint_draw_has_exact_marginals_and_no_off_diagonal_mass
 #print axioms actual_original_group_atom_mass
 #print axioms checked_context_retains_two_actual_canonical_laws
 #print axioms exact_ordered_original_date_supports
