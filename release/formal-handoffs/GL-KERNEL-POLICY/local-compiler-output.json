@@ -112,6 +112,52 @@
     "source": "import Std\ntheorem exactNat : (2 : Nat) * 3 = 6 := rfl\n",
     "source_sha256": "sha256:6dbade16f80c1cbd77cc6c1177806ea3d55678fbcb4b06e84988d7fa36d0849b"
   },
+  "negative_replay": {
+    "checker_build": "sha256:bfd07183214652f7d7b5d4d9314b4fedfc2f582d49d56a1950a1f5df22d83c46",
+    "depends_on": [
+      "GL-KERNEL-POLICY-REPLAY-POSITIVE",
+      "GL-KERNEL-POLICY-FIXTURE-NEGATIVE"
+    ],
+    "environment": {
+      "external_tcb": [
+        "Python runtime and dependencies",
+        "host OS, loader and hardware"
+      ],
+      "file_bytes": 5175024865,
+      "filesystem_assumption": "trusted administrator; no hostile concurrent filesystem mutation",
+      "imported_binaries_in_tcb": true,
+      "inventory_entries": 48892,
+      "manifest_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+      "platform": {
+        "machine": "arm64",
+        "system": "Darwin"
+      },
+      "publisher_authentication_established": false,
+      "source_rebuild_established": false,
+      "trust_mode": "measured-binary-TCB",
+      "validation": "complete inventory before and after verification session"
+    },
+    "outcomes": {
+      "changed_source": {
+        "diagnostic": {
+          "code": "INPUT_KERNEL_REJECTED",
+          "message": "/private/tmp/geolean-w07.QjVsQm/kernel-policy-native/.geolean-iteration-5t7c3ovb/replay/changed_source/Proof.lean:14:60: error: Tactic `decide` proved that the proposition\n  layoutValid original ir = true\nis false\n/private/tmp/geolean-w07.QjVsQm/kernel-policy-native/.geolean-iteration-5t7c3ovb/replay/changed_source/Proof.lean:15:84: error: Tactic `decide` proved that the proposition\n  sourceProgram original syntaxRows marks = some ir\nis false\n'GeoLean.Language.V1.CompilerNative.Input.source_bytes' depends on axioms: [propext, sorryAx]\n'GeoLean.Language.V1.CompilerNative.Input.typed_translation' depends on axioms: [propext, sorryAx]\n'GeoLean.Language.V1.CompilerNative.Input.source_replay' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'GeoLean.Language.V1.CompilerNative.Input.ir_replay' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GeoLean.Language.V1.CompilerNative.Input.meaning_preservation' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+          "path": ""
+        },
+        "proof_source_sha256": "sha256:dd4ab9168220a5ece8f5a92afb92d00399b3cf611386989acd6448cb2c05c0f5"
+      },
+      "wrong_result": {
+        "diagnostic": {
+          "code": "INPUT_KERNEL_REJECTED",
+          "message": "/private/tmp/geolean-w07.QjVsQm/kernel-policy-native/.geolean-iteration-5t7c3ovb/replay/wrong_result/Proof.lean:16:51: error: Tactic `decide` failed for proposition\n  execute limits ir = none\nbecause its `Decidable` instance\n  (execute limits ir).instDecidableEq none\ndid not reduce to `isTrue` or `isFalse`.\n\nReduction got stuck at the `Decidable` instance\n  match execute limits ir, none with\n  | none, none => isTrue \u22ef\n  | none, some val => isFalse \u22ef\n  | some val, none => isFalse \u22ef\n  | some a, some b => if h : a = b then h \u25b8 isTrue \u22ef else isFalse \u22ef\n/private/tmp/geolean-w07.QjVsQm/kernel-policy-native/.geolean-iteration-5t7c3ovb/replay/wrong_result/Proof.lean:20:29: error: Application type mismatch: The argument\n  ir_replay\nhas type\n  execute limits ir = none\nbut is expected to have type\n  execute limits ir = some expected\nin the application\n  Eq.trans meaning_preservation ir_replay\n'GeoLean.Language.V1.CompilerNative.Input.source_bytes' depends on axioms: [propext]\n'GeoLean.Language.V1.CompilerNative.Input.typed_translation' depends on axioms: [propext]\n'GeoLean.Language.V1.CompilerNative.Input.source_replay' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'GeoLean.Language.V1.CompilerNative.Input.ir_replay' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'GeoLean.Language.V1.CompilerNative.Input.meaning_preservation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+          "path": ""
+        },
+        "proof_source_sha256": "sha256:a03b29b536dff6749b238ad95224977b792fcb0e2a11b245b5b1846bcfee3dd7"
+      }
+    },
+    "replay_report_sha256": "sha256:0a6b58ff08ab59fd9ea247bd491b34b19618929030280b05554e2cab2ee93d98",
+    "task": "GL-KERNEL-POLICY-REPLAY-NEGATIVE"
+  },
   "policy": "A method compilation pins source bytes before execution, observes the same bytes on return, and publishes only a regular object emitted in its fresh staging directory.",
   "positive_replay": {
     "checker_build": "sha256:bfd07183214652f7d7b5d4d9314b4fedfc2f582d49d56a1950a1f5df22d83c46",
