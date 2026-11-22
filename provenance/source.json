@@ -3152,8 +3152,8 @@
     "lean/GeoLean/Wire/Scientific/Claims/ClaimCompleteness.lean": {
       "source": "research/semantic-bridge/scientific-claims/ClaimCompleteness.lean",
       "upstream_sha256": "29c793219dbee175fe23ec09154bf6880e749f6ed52fa35e2a03e1d5e70d25bf",
-      "standalone_sha256": "bc6c132467275d1cdb7f659e034b8e952c4c780848079744199207a5c31b8fee",
-      "adaptation": "Use the same list encoding and validation in structural kernel reduction. Prove exact predicate signature admission and rejection of unknown names. Prove exact source proposition decoder fuel adequacy. Prove exact statement and context admission with syntax fuel. Bind exact original statement bytes to grammar and both resource bounds."
+      "standalone_sha256": "32e48d51ca5bbad411b0e95d110b34dcafc098b77487c4c136481f9010dcf44d",
+      "adaptation": "Use the same list encoding and validation in structural kernel reduction. Prove exact predicate signature admission and rejection of unknown names. Prove exact source proposition decoder fuel adequacy. Prove exact statement and context admission with syntax fuel. Bind exact original statement bytes to grammar and both resource bounds. Share the child syntax height bound with logical elaboration."
     },
     "lean/GeoLean/Wire/Scientific/Claims/ClaimContexts.lean": {
       "source": "research/semantic-bridge/scientific-claims/ClaimContexts.lean",
@@ -3207,8 +3207,8 @@
     "lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.lean": {
       "source": "research/semantic-bridge/scientific-claims/PropositionElaboration.lean",
       "upstream_sha256": "87c0d61d7740b0b4c44c1c46305aba46fcfe023ba78494ce5de05bc5819f7eb2",
-      "standalone_sha256": "71328b1382696e9a11e593eaa2b84de7d4029badfb5dcfefb2529216cefa016c",
-      "adaptation": "Prove exact proposition indices for every elaboration branch. Prove ordered child elaboration acceptance exactly from each source child."
+      "standalone_sha256": "e11407585cfc8e9cd8f27cfd445021dbee5a07914287eec99fa58d0fe2ff0b65",
+      "adaptation": "Prove exact proposition indices for every elaboration branch. Prove ordered child elaboration acceptance exactly from each source child. Prove validity and sufficient syntax fuel imply elaboration for the logical fragment."
     },
     "lean/GeoLean/Wire/Scientific/Claims/PropositionForms.lean": {
       "source": "research/semantic-bridge/scientific-claims/PropositionForms.lean",

@@ -305,11 +305,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-05` proves `elaborateChildren_accepts_iff` by
   induction on the ordered list. Acceptance requires successful elaboration
   of every original child in the same context.
-- `GL-W38-A01-CHANGE-06` depends on CHANGE-05. Define the reference-free
-  logical fragment in `PropositionElaboration.lean`. Prove by induction on
-  fuel that validity and the existing syntax height bound suffice for
-  elaboration, in both shared list contexts and extended binder contexts.
-  Audit the named theorem.
+- `GL-W38-A01-CHANGE-06` defines `LogicalProposition` and proves
+  `elaborateLogical_complete`. Validity and sufficient syntax fuel imply
+  elaboration in any ambient context, including contexts extended by a binder.
+- `GL-W38-A01-CHANGE-07` depends on CHANGE-06. Invert the accepted
+  builder cases in `PropositionElaboration.lean` to recover each child's
+  validity and strict fuel bound. Combine with sufficiency and audit the
+  resulting logical elaboration equivalence.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

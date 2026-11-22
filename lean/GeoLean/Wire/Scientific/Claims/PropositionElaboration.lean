@@ -1,3 +1,4 @@
+import GeoLean.Wire.Scientific.Claims.ClaimCompleteness
 import GeoLean.Wire.Scientific.Claims.ScientificPropositions
 
 namespace GeoLean.Scientific.Claims
@@ -176,6 +177,58 @@ theorem elaborateProposition_accepts {fuel entries Γ raw} :
   | none => simp [elaborateProposition, built]
   | some value => simp [elaborateProposition, built, buildProposition_source built]
 
+/-- The truth, falsity, connective, and quantified binder fragment. -/
+inductive LogicalProposition : RawProposition → Prop where
+  | truth : LogicalProposition .truth
+  | falsity : LogicalProposition .falsity
+  | conjunction {items} (children : ∀ p ∈ items, LogicalProposition p) : LogicalProposition (.conjunction items)
+  | disjunction {items} (children : ∀ p ∈ items, LogicalProposition p) : LogicalProposition (.disjunction items)
+  | implication {a b} (premise : LogicalProposition a) (conclusion : LogicalProposition b) :
+      LogicalProposition (.implication a b)
+  | universal {binder body} (child : LogicalProposition body) : LogicalProposition (.universal binder body)
+  | existential {binder body} (child : LogicalProposition body) : LogicalProposition (.existential binder body)
+
+/-- Valid logical syntax elaborates at the same sufficient fuel as decoding. -/
+theorem elaborateLogical_complete {entries Γ raw fuel} (logical : LogicalProposition raw)
+    (valid : rawValid raw = true) (enough : raw.height < fuel) :
+    (elaborateProposition fuel entries Γ raw).isSome = true := by
+  induction fuel generalizing Γ raw with
+  | zero => omega
+  | succ fuel ih =>
+    rw [elaborateProposition_accepts]
+    cases logical with
+    | truth | falsity => rfl
+    | @conjunction items children | @disjunction items children =>
+      have validItems : (decide (2 ≤ items.length) && items.all rawValid) = true := by
+        simpa only [rawValid, rawItemsValid_eq] using valid
+      obtain ⟨arity, every⟩ := Bool.and_eq_true_iff.mp validItems
+      have branchArity := of_decide_eq_true arity
+      have childMaximum : (items.attach.map (fun p => p.val.height)).foldr max 0 < fuel :=
+        Nat.lt_of_succ_lt_succ (by simpa [RawProposition.height] using enough)
+      have each : ∀ p ∈ items, (elaborateProposition fuel entries Γ p).isSome = true := by
+        intro p member
+        exact ih (children p member) (List.all_eq_true.mp every p member)
+          ((child_height member).trans_lt childMaximum)
+      obtain ⟨_, childrenRead⟩ := Option.isSome_iff_exists.mp
+        ((elaborateChildren_accepts_iff _ items).mpr each)
+      simp [buildProposition, branchArity, childrenRead]
+    | @implication a b premise conclusion =>
+      have both : rawValid a = true ∧ rawValid b = true := by simpa only [rawValid, Bool.and_eq_true] using valid
+      have childMaximum : max a.height b.height < fuel :=
+        Nat.lt_of_succ_lt_succ (by simpa [RawProposition.height] using enough)
+      obtain ⟨_, premiseRead⟩ := Option.isSome_iff_exists.mp
+        (ih (Γ := Γ) premise both.1 ((Nat.le_max_left _ _).trans_lt childMaximum))
+      obtain ⟨_, conclusionRead⟩ := Option.isSome_iff_exists.mp
+        (ih (Γ := Γ) conclusion both.2 ((Nat.le_max_right _ _).trans_lt childMaximum))
+      simp [buildProposition, premiseRead, conclusionRead]
+    | @universal binder body logicalBody | @existential binder body logicalBody =>
+      have both : decide (BinderValid binder) = true ∧ rawValid body = true := by
+        simpa only [rawValid, Bool.and_eq_true] using valid
+      have binderValid := of_decide_eq_true both.1
+      have bodyEnough : body.height < fuel := Nat.lt_of_succ_lt_succ (by simpa [RawProposition.height] using enough)
+      obtain ⟨_, bodyRead⟩ := Option.isSome_iff_exists.mp (ih (Γ := binder :: Γ) logicalBody both.2 bodyEnough)
+      simp [buildProposition, binderValid, bodyRead]
+
 structure TypedStatement (entries : List Graph.Entry) (reference : TypedRef "statement") where
   source : StatementView entries reference
   proposition : TypedProposition entries source.data.context (propositionValue source.data.proposition)
@@ -193,5 +246,6 @@ theorem typedStatement_exact_source {entries reference} (s : TypedStatement entr
 #print axioms buildProposition_source
 #print axioms elaborateChildren_accepts_iff
 #print axioms elaborateProposition_accepts
+#print axioms elaborateLogical_complete
 #print axioms typedStatement_exact_source
 end GeoLean.Scientific.Claims
