@@ -1001,8 +1001,11 @@ formal consumers and preserve original theorem statements and provenance.
   The original age group gives an exact model-time shift of 1/16 and
   round trips to 950 CE. Changing just the clock scale to zero fails.
 - `GL-W38-E2E01-CHANGE-19` depends on CHANGE-15, CHANGE-17 and
-  CHANGE-18. Lift the registered conversion to the actual real model and
-  physical clocks and bind it to exact rational acquisition times.
+  CHANGE-18. Both inverse relations hold for the existing registered
+  real clocks. The values agree with the exact rational acquisitions.
+- `GL-W38-E2E01-CHANGE-20` depends on CHANGE-17 and CHANGE-19.
+  Prove exact closed-window transport between the two real clocks
+  from the original positive scale and endpoint conversions.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.

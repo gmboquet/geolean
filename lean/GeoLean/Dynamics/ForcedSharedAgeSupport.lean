@@ -271,12 +271,48 @@ theorem Group.modelTimeAtCalendar_strictMono (g : Group) (reading : Reading)
   unfold modelTimeAtCalendar
   exact add_lt_add_left (mul_lt_mul_of_pos_left (sub_lt_sub_right ordered _) scale) _
 
+noncomputable def Group.modelTimeAtCalendarReal (g : Group) (reading : Reading) (physicalYear : ℝ) : ℝ :=
+  (reading.nominalTime : ℝ) + (g.modelTimePerYear : ℝ) *
+    (physicalYear - (calendarYear g.referenceAge : ℝ))
+
+noncomputable def Group.calendarAtModelTimeReal (g : Group) (reading : Reading) (modelTime : ℝ) : ℝ :=
+  (calendarYear g.referenceAge : ℝ) + (modelTime - (reading.nominalTime : ℝ)) / (g.modelTimePerYear : ℝ)
+
+theorem Group.modelTimeAtCalendarReal_cast (g : Group) (reading : Reading) (physicalYear : ℚ) :
+    g.modelTimeAtCalendarReal reading (physicalYear : ℝ) =
+      (g.modelTimeAtCalendar reading physicalYear : ℝ) := by
+  simp [modelTimeAtCalendarReal, modelTimeAtCalendar]
+
+theorem Group.modelTimeAtCalendarReal_atAge (g : Group) (reading : Reading) (age : ℕ) :
+    g.modelTimeAtCalendarReal reading (calendarYear age : ℝ) = (g.timeAt reading age : ℝ) := by
+  rw [modelTimeAtCalendarReal_cast, timeAt_eq_modelTimeAtCalendar]
+
+theorem Group.calendarAtModelTimeReal_roundTrip (g : Group) (reading : Reading)
+    (scale : 0 < g.modelTimePerYear) (physicalYear : ℝ) :
+    g.calendarAtModelTimeReal reading (g.modelTimeAtCalendarReal reading physicalYear) = physicalYear := by
+  have positive : 0 < (g.modelTimePerYear : ℝ) := by exact_mod_cast scale
+  unfold calendarAtModelTimeReal modelTimeAtCalendarReal
+  field_simp [ne_of_gt positive]
+  ring
+
+theorem Group.modelTimeAtCalendarReal_roundTrip (g : Group) (reading : Reading)
+    (scale : 0 < g.modelTimePerYear) (modelTime : ℝ) :
+    g.modelTimeAtCalendarReal reading (g.calendarAtModelTimeReal reading modelTime) = modelTime := by
+  have positive : 0 < (g.modelTimePerYear : ℝ) := by exact_mod_cast scale
+  unfold modelTimeAtCalendarReal calendarAtModelTimeReal
+  field_simp [ne_of_gt positive]
+  ring
+
 #print axioms Group.timeAt_calendar
 #print axioms alignmentClock_source
 #print axioms Group.timeAt_eq_modelTimeAtCalendar
 #print axioms Group.calendarAtModelTime_roundTrip
 #print axioms Group.modelTimeAtCalendar_roundTrip
 #print axioms Group.modelTimeAtCalendar_strictMono
+#print axioms Group.modelTimeAtCalendarReal_cast
+#print axioms Group.modelTimeAtCalendarReal_atAge
+#print axioms Group.calendarAtModelTimeReal_roundTrip
+#print axioms Group.modelTimeAtCalendarReal_roundTrip
 
 abbrev ObservedRow := ℚ × Point × OutputValue × OutputValue
 
