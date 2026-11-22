@@ -58,6 +58,39 @@
     "statement": "Affine-unit decoding is equivalent to the exact three original fields, the decoded type, the original valid rational scale and offset texts, and canonical unit validity.",
     "task": "GL-W38-A01-CHANGE-24"
   },
+  "affine_unit_original_type": {
+    "audit": {
+      "GeoLean.Scientific.MeasureSource.affineUnit_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.MeasureSource.measureType_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d5cc4a8d039a8d1e74b0f42bb6b05e7814d09ba0",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ExactUnitPinned.olean PROJECT/lean/GeoLean/Scientific/MeasureSource.lean",
+    "compiled_object_sha256": "sha256:5c397fe437534c78b61272ff359a3a86678ee3276f8fe0534e2c5939e5327a12",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-28",
+      "GL-W38-A01-CHANGE-24"
+    ],
+    "source": "lean/GeoLean/Scientific/MeasureSource.lean",
+    "source_sha256": "sha256:a7357f327c600842dcf0c2b8abee7359b98fadb0b95aaee5fda6891672cdf416",
+    "statement": "The affine-unit source relation now requires independent original kind, axes and origin evidence for its nested type, together with the original scale and offset texts and canonical validity.",
+    "task": "GL-W38-A01-CHANGE-29"
+  },
   "audit": {
     "GeoLean.Wire.Graph.checkedDecode_exact": {
       "axioms": [
@@ -97,13 +130,13 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-28",
-      "GL-W38-A01-CHANGE-24"
+      "GL-W38-A01-CHANGE-29",
+      "GL-W38-A01-CHANGE-19"
     ],
-    "exit_evidence": "An audited affine unit equivalence with an independent original type clause.",
-    "procedure": "Name the independent source relation for the two measure types and use the kind-specific equivalences to strengthen the unit contract. The final type clause must refer to original fields and axes.",
+    "exit_evidence": "An audited exact byte-level specification for both point and difference units.",
+    "procedure": "Compose the exact affine unit relation with the verified byte grammar and limits. Prove the original source document admits exactly the valid unit and its independent nested type fields.",
     "source": "lean/GeoLean/Scientific/MeasureSource.lean",
-    "task": "GL-W38-A01-CHANGE-29"
+    "task": "GL-W38-A01-CHANGE-30"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"

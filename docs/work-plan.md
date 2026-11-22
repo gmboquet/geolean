@@ -390,10 +390,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-28` proves exact point and difference typing.
   Both retain the required keys, original tag, and integer axes. A point
   also retains its original origin digest.
-- `GL-W38-A01-CHANGE-29` uses CHANGE-28 and CHANGE-24. In
-  `Scientific/MeasureSource.lean`, combine the exact typing rules into a
-  source relation and use it in the affine unit contract. Audit the
-  strengthened original type clause.
+- `GL-W38-A01-CHANGE-29` proves `measureType_exact` and uses it in
+  the affine-unit source relation. That relation now names the original
+  nested kind, axes, origin, scale, and offset.
+- `GL-W38-A01-CHANGE-30` uses CHANGE-29 and CHANGE-19. In
+  `Scientific/MeasureSource.lean`, combine the exact unit relation with
+  verified byte grammar and resource limits. Audit the resulting
+  original-byte proof for both points and differences.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)

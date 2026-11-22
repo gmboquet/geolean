@@ -91,14 +91,26 @@ def type? (value : GeoLean.Wire.Value) : Option Ty := do
     | _ => none
   | _ => none
 
+/-- Original field evidence for a difference or a nominal affine point. -/
+def ExactMeasureType (input : GeoLean.Wire.Value) : Ty → Prop
+  | .difference dimension =>
+    ∃ fields, input = .object fields ∧ List.Perm (fields.map Prod.fst) ["kind", "dimension"] ∧
+      field? fields "kind" = some (.string "difference") ∧
+      field? fields "dimension" =
+        some (.array ((Dimensions.integerWire dimension).map GeoLean.Wire.Value.integer)) ∧
+      Dimensions.integerWireBounded dimension
+  | .point dimension origin =>
+    ∃ fields, input = .object fields ∧ List.Perm (fields.map Prod.fst) ["kind", "dimension", "origin"] ∧
+      field? fields "kind" = some (.string "point") ∧
+      field? fields "dimension" =
+        some (.array ((Dimensions.integerWire dimension).map GeoLean.Wire.Value.integer)) ∧
+      field? fields "origin" = some (.string origin) ∧
+      Dimensions.integerWireBounded dimension ∧ Measures.digestSyntax origin = true
+
 /-- A difference retains the exact original kind and bounded dimensions. -/
 theorem differenceType_exact {input dimension} :
-    type? input = some (.difference dimension) ↔
-      ∃ fields, input = .object fields ∧ List.Perm (fields.map Prod.fst) ["kind", "dimension"] ∧
-        field? fields "kind" = some (.string "difference") ∧
-        field? fields "dimension" =
-          some (.array ((Dimensions.integerWire dimension).map GeoLean.Wire.Value.integer)) ∧
-        Dimensions.integerWireBounded dimension := by
+    type? input = some (.difference dimension) ↔ ExactMeasureType input (.difference dimension) := by
+  unfold ExactMeasureType
   cases input with
   | object fields =>
     cases tag : field? fields "kind" with
@@ -122,13 +134,8 @@ theorem differenceType_exact {input dimension} :
 
 /-- A point also retains its exact original nominal origin. -/
 theorem pointType_exact {input dimension origin} :
-    type? input = some (.point dimension origin) ↔
-      ∃ fields, input = .object fields ∧ List.Perm (fields.map Prod.fst) ["kind", "dimension", "origin"] ∧
-        field? fields "kind" = some (.string "point") ∧
-        field? fields "dimension" =
-          some (.array ((Dimensions.integerWire dimension).map GeoLean.Wire.Value.integer)) ∧
-        field? fields "origin" = some (.string origin) ∧
-        Dimensions.integerWireBounded dimension ∧ Measures.digestSyntax origin = true := by
+    type? input = some (.point dimension origin) ↔ ExactMeasureType input (.point dimension origin) := by
+  unfold ExactMeasureType
   cases input with
   | object fields =>
     cases tag : field? fields "kind" with
@@ -166,6 +173,13 @@ theorem pointType_exact {input dimension origin} :
       | _ => simp [type?, tag]
   | _ => simp [type?]
 
+/-- Measure type admission is equivalent to the original field evidence. -/
+theorem measureType_exact {input result} :
+    type? input = some result ↔ ExactMeasureType input result := by
+  cases result
+  · exact differenceType_exact
+  · exact pointType_exact
+
 def unit? (bits : Nat) (value : GeoLean.Wire.Value) : Option Measures.Unit := do
   let f ← object? ["type","scale","offset"] value
   let type ← type? (← field? f "type")
@@ -178,7 +192,7 @@ def unit? (bits : Nat) (value : GeoLean.Wire.Value) : Option Measures.Unit := do
 def ExactUnit (bits : Nat) (input : GeoLean.Wire.Value) (unit : Measures.Unit) : Prop :=
   ∃ fields originalType originalScale originalOffset,
     input = .object fields ∧ List.Perm (fields.map Prod.fst) ["type", "scale", "offset"] ∧
-    field? fields "type" = some originalType ∧ type? originalType = some unit.type ∧
+    field? fields "type" = some originalType ∧ ExactMeasureType originalType unit.type ∧
     field? fields "scale" = some originalScale ∧
     DimensionSource.RationalField bits originalScale unit.scale ∧
     field? fields "offset" = some originalOffset ∧
@@ -206,14 +220,14 @@ theorem affineUnit_exact {bits input result} :
         split at accepted
         · rename_i valid
           cases accepted
-          exact ⟨fields, originalType, originalScale, originalOffset, rfl, keys, typeField, checkedType,
+          exact ⟨fields, originalType, originalScale, originalOffset, rfl, keys, typeField, measureType_exact.mp checkedType,
             scaleField, DimensionSource.rationalField_exact.mp checkedScale, offsetField, DimensionSource.rationalField_exact.mp checkedOffset, valid⟩
         · contradiction
       · rintro ⟨_, originalType, originalScale, originalOffset, same, _, typeField, checkedType,
               scaleField, scaleText, offsetField, offsetText, valid⟩
         cases same
         cases result
-        simp [unit?, object?, keys, typeField, checkedType, scaleField, DimensionSource.rationalField_exact.mpr scaleText,
+        simp [unit?, object?, keys, typeField, measureType_exact.mpr checkedType, scaleField, DimensionSource.rationalField_exact.mpr scaleText,
           offsetField, DimensionSource.rationalField_exact.mpr offsetText, valid]
     · simp [unit?, object?, keys, ExactUnit]
   | _ => simp [unit?, object?, ExactUnit]
@@ -264,6 +278,7 @@ def calculation? (bits : Nat) (value : GeoLean.Wire.Value) : Option MeasureCalcu
 #print axioms integerDimension_exact
 #print axioms differenceType_exact
 #print axioms pointType_exact
+#print axioms measureType_exact
 #print axioms affineUnit_exact
 #print axioms decodedUnit_reference_roundtrip
 #print axioms decodedDifference_reference_scale
