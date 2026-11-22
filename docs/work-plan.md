@@ -1367,8 +1367,10 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W41-PIL01-FIXTURE-NEGATIVE` uses the positive fixture.
   The checker refuses insufficient residual tolerance, invalid mass,
   a foreign clock or rate, and three independent switch errors.
-- `GL-W41-PIL01-AUDIT` uses both original replays. Record the scope
-  of the exact discrete model, two-step check and scientific limits.
+- `GL-W41-PIL01-AUDIT` uses both original replays. The local audit
+  records the exact two-step phase update and eight refusal controls.
+  Independent model, installed candidate, measured resources and W09,
+  W10 and W12 handoffs remain open.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
