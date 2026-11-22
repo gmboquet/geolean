@@ -358,13 +358,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-SCI01-CHANGE-18",
-      "GL-W38-SCI01-CHANGE-21"
+      "GL-W38-SCI01-CHANGE-21",
+      "GL-W38-SCI01-CHANGE-22"
     ],
-    "exit_evidence": "The selected original raw profile is shown to be a member of the decoded named history, and the bounded-byte archive entry proves its grammar and limits.",
-    "procedure": "Expose the exact named raw section entry and original archive byte document in the selection theorem.",
+    "exit_evidence": "An original sample produces its exact rational affine ages. A missing side at an original hiatus is independently refused.",
+    "procedure": "Expose the small exact source observation route for a pinned archive and named depth location and construct one closed original-byte interpolation and hiatus control.",
     "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
-    "task": "GL-W38-SCI01-CHANGE-22"
+    "task": "GL-W38-SCI01-CHANGE-23"
   },
   "exact_continuous_and_hiatus_contacts": {
     "audit": {
@@ -464,6 +464,39 @@
     "source_sha256": "sha256:cb7f21d1e1b328a6855ca58a08a20d28e0ffaab5925c2ea7faa44859a3ec1d61",
     "statement": "Each admitted original affine age-depth segment is ordered across its entire exact registered real parameter support. The existing reconstruction theorem also compiles after preserving section identity and the intended held-out roster branch.",
     "task": "GL-W38-SCI01-CHANGE-14"
+  },
+  "original_archive_bytes_selected_raw_section": {
+    "audit": {
+      "GeoLean.Statistics.ChronologyOriginals.selected_archive_profile_original_bytes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ChronologyOriginals.selected_archive_profile_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "1f93617bc32504ce4535cfc12b68044261643efe",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ArchiveSelectedRawSection.olean PROJECT/lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "compiled_object_sha256": "sha256:e3e03eac82ec282ecf378db5a7315dd45d892f64380c0c82e61e3a0f9fad9501",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-18",
+      "GL-W38-SCI01-CHANGE-21"
+    ],
+    "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "source_sha256": "sha256:7ff2077be135049c46a47a0d44602fe9dc8db63ceeea8b34ae7e08c685fdf4cf",
+    "statement": "An accepted selected raw section is a named member of the original decoded history. The owned archive bytes give the exact admissible original document, which directly contains that history.",
+    "task": "GL-W38-SCI01-CHANGE-22"
   },
   "original_archive_depth_sample_real_bounds": {
     "audit": {

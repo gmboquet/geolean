@@ -266,10 +266,12 @@ theorem selected_archive_profile_source {original : Value} {archive : Archive}
     (accepted : archive? original = some archive)
     (selectedHistory : archive.histories.lookup historyName = some sections)
     (selectedSection : sections.lookup sectionName = some profile) :
-    ∃ input originalHistory rawSection,
+    ∃ input originalHistory originalSections rawSection,
       archiveInputs? original = some input ∧ archive.domain = input.domain ∧
       originalHistory ∈ input.histories ∧
       history? input.axis input.domain originalHistory = some (historyName, sections) ∧
+      historyInput? originalHistory = some (historyName, originalSections) ∧
+      (sectionName, rawSection) ∈ originalSections ∧
       profile? input.axis input.domain rawSection = some profile := by
   simp [archive?, Option.bind_eq_some_iff] at accepted
   obtain ⟨input, originalRead, histories, historiesRead, rfl⟩ := accepted
@@ -278,13 +280,17 @@ theorem selected_archive_profile_source {original : Value} {archive : Archive}
     decoded_entry_from_list parsed _ (lookup_original_pair selectedHistory)
   have decodedHistory := originalChecked
   simp [history?, Option.bind_eq_some_iff] at decodedHistory
-  obtain ⟨originalSections, _, decodedSections, sectionsChecked, _, rfl⟩ := decodedHistory
-  obtain ⟨originalSection, _, sectionChecked⟩ :=
+  obtain ⟨_, originalSections, originalInput, sectionsChecked, _, rfl⟩ := decodedHistory
+  obtain ⟨originalSection, originalMember, sectionChecked⟩ :=
     decoded_entry_from_list sectionsChecked _ (lookup_original_pair selectedSection)
   obtain ⟨originalProfile, profileChecked, exactProfile⟩ := Option.map_eq_some_iff.mp sectionChecked
   have profileExact : originalProfile = profile := congrArg Prod.snd exactProfile
-  refine ⟨input, originalHistory, originalSection.2, originalRead, rfl, member, originalChecked, ?_⟩
-  rwa [← profileExact]
+  have nameExact : originalSection.1 = sectionName := congrArg Prod.fst exactProfile
+  have pairExact : originalSection = (sectionName, originalSection.2) := Prod.ext nameExact rfl
+  refine ⟨input, originalHistory, originalSections, originalSection.2,
+    originalRead, rfl, member, originalChecked, originalInput, ?_, ?_⟩
+  · rwa [← pairExact]
+  · rwa [← profileExact]
 
 theorem selected_archive_profile_chronology {original : Value} {archive : Archive}
     {historyName sectionName : String} {sections : Sections} {profile : List Segment}
@@ -299,7 +305,7 @@ theorem selected_archive_profile_chronology {original : Value} {archive : Archiv
             atParameterReal adjacent.1.endAge parameter = atParameterReal adjacent.2.startAge parameter) ∨
            (adjacent.2.contact = "hiatus" ∧
             atParameterReal adjacent.1.endAge parameter < atParameterReal adjacent.2.startAge parameter)) := by
-  obtain ⟨input, _, _, _, exactDomain, _, _, admitted⟩ :=
+  obtain ⟨input, _, _, _, _, exactDomain, _, _, _, _, admitted⟩ :=
     selected_archive_profile_source accepted selectedHistory selectedSection
   rw [exactDomain] at support
   exact original_profile_chronology admitted support
@@ -579,6 +585,24 @@ private theorem document_of_read {bytes value} (h : read bytes = some value) : D
   cases same
   exact ⟨doc, adm⟩
 
+theorem selected_archive_profile_original_bytes {bytes : List UInt8} {original : Value}
+    {archive : Archive} {historyName sectionName : String} {sections : Sections} {profile : List Segment}
+    (decoded : read bytes = some original) (accepted : archive? original = some archive)
+    (selectedHistory : archive.histories.lookup historyName = some sections)
+    (selectedSection : sections.lookup sectionName = some profile) :
+    Document bytes original ∧
+      ∃ input originalHistory originalSections rawSection,
+        archiveInputs? original = some input ∧ archive.domain = input.domain ∧
+        originalHistory ∈ input.histories ∧
+        historyInput? originalHistory = some (historyName, originalSections) ∧
+        (sectionName, rawSection) ∈ originalSections ∧
+        profile? input.axis input.domain rawSection = some profile := by
+  obtain ⟨input, originalHistory, originalSections, rawSection,
+    source, domain, historyMember, _, history, sectionMember, parsed⟩ :=
+    selected_archive_profile_source accepted selectedHistory selectedSection
+  exact ⟨document_of_read decoded, input, originalHistory, originalSections, rawSection,
+    source, domain, historyMember, history, sectionMember, parsed⟩
+
 theorem reconstruct_sound {request files selected released result}
     (h : reconstruct request files selected released = some result) :
     ∃ r originals, Document request r ∧
@@ -596,6 +620,7 @@ theorem reconstruct_sound {request files selected released result}
 #print axioms original_profile_chronology
 #print axioms selected_archive_profile_source
 #print axioms selected_archive_profile_chronology
+#print axioms selected_archive_profile_original_bytes
 #print axioms segment_interpolated_age_bounds
 #print axioms original_segment_interpolated_age_bounds
 #print axioms sampleSegment_source
