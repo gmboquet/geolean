@@ -3205,7 +3205,8 @@
     "lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.lean": {
       "source": "research/semantic-bridge/scientific-claims/PropositionElaboration.lean",
       "upstream_sha256": "87c0d61d7740b0b4c44c1c46305aba46fcfe023ba78494ce5de05bc5819f7eb2",
-      "standalone_sha256": "b7018ae194836fa77d4e6095fdd23b3aa216fc2bb6c0adf4eb76b3f0807d06a6"
+      "standalone_sha256": "696e8ec6a797c48f2fe2435afd4c111323def2858fd46d1e2bafc5308179d958",
+      "adaptation": "Prove exact proposition indices for every elaboration branch."
     },
     "lean/GeoLean/Wire/Scientific/Claims/PropositionForms.lean": {
       "source": "research/semantic-bridge/scientific-claims/PropositionForms.lean",
