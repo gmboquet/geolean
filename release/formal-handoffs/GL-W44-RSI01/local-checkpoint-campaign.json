@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-RSI01-CHANGE-02"
+      "GL-W44-RSI01-CHANGE-03-HISTORY"
     ],
-    "exit_evidence": "Kernel-audited bound applies the law of total probability and requires actual conditional history evidence.",
-    "procedure": "Bind each issued true-null rejection event to its original prior-history warrant. Prove that the conditional probability bound with respect to the selected history sigma-algebra implies the same marginal on the declared law.",
+    "exit_evidence": "The familywise false-promotion theorem consumes the exact original roster and shared-history marginal witnesses, and permits arbitrary dependence.",
+    "procedure": "Bind each historical conditional event to its exact recorded ordinal, original warrant and global shared prior filtration. Sum the countably summable spending schedule within each campaign and compose campaign weights. Bound any optional selected original through the same joint event.",
     "source": "lean/GeoLean/Statistics/CheckpointCampaignRisk.lean",
-    "task": "GL-W44-RSI01-CHANGE-03-HISTORY"
+    "task": "GL-W44-RSI01-CHANGE-03"
   },
   "format": "geolean-local-checkpoint-campaign-work/1",
   "immutable_checkpoint_reservations": {
@@ -58,6 +58,29 @@
     "source_sha256": "sha256:98716162427039107be1337893e47def08fed77a4d37e277f89de155e9b67a4a",
     "statement": "Each ordered checkpoint comparison binds its exact prompt, checkpoint pair, task/source roles, generation, evaluation rule, prior-history warrant and whole protected blocks. An irreversible ordinal is charged exactly once at the registered amount in every disposition. The row froze before reservation and any observed exposure occurred after it.",
     "task": "GL-W44-RSI01-CHANGE-02"
+  },
+  "prior_history_validity": {
+    "audit": {
+      "GeoLean.Statistics.CheckpointCampaign.HistoryEvidence.bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "97e28fe7c1b6b6f89225933029c9ee631d520f9e",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44CheckpointHistory.olean PROJECT/lean/GeoLean/Statistics/CheckpointCampaignRisk.lean",
+    "compiled_object_sha256": "sha256:b75be0705082f933379da4e3ff3684028f285fa2923dfda4452eef12f3fcc12a",
+    "depends_on": [
+      "GL-W44-RSI01-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Statistics/CheckpointCampaignRisk.lean",
+    "source_sha256": "sha256:7d1504eebe6786e9e00b5cd19a4f85a310f042ff93836505a076bfba96a0f6ad",
+    "statement": "The exact original prior-history witness supplies a conditional expectation bound for the indicator of a measurable false-promotion event. Integrating over the same declared probability law derives the required marginal risk without assuming independence.",
+    "task": "GL-W44-RSI01-CHANGE-03-HISTORY"
   },
   "scope": {
     "contract": "geolean-checkpoint-campaign-request/1",
