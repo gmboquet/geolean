@@ -547,9 +547,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A04-CHANGE-08` proves the real calculation denotation from
   the admitted original byte document and the canonical checker. The
   original format, operation, and all typed datum fields remain exact.
-- `GL-W38-A04-CHANGE-09` depends on CHANGE-08. In
-  `AffineUnitSource.lean`, check the original point plus difference.
-  Refuse a changed result, changed origin, and unknown operation.
+- `GL-W38-A04-CHANGE-09` checks the original point plus difference
+  and the real result. The fixtures reject a changed reading, changed
+  origin, and unknown operation.
+- `GL-W38-A04-CHANGE-10` uses CHANGE-09, CHANGE-04, and the W38-A01
+  boundary fixture. Resolve the matrix's declaration, adapter, and root
+  names to exact Lean constants. Compile their names, and retain the
+  open mathematical or installed bindings in each row.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)
