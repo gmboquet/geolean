@@ -1,14 +1,13 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W38-PIL01-CHANGE-03",
-      "GL-W38-PIL01-CHANGE-04",
-      "GL-W38-PIL01-CHANGE-05"
+      "GL-W38-PIL01-AUDIT",
+      "GL-W04-A01-HANDOFF"
     ],
-    "exit_evidence": "The scope record distinguishes exact formal order and the still-required original host sources, authenticated clock and candidate binding.",
-    "procedure": "Audit the single-input and roster source and acceptance theorems and both exact fixtures. Record local and candidate-observation premises.",
-    "source": "release/formal-handoffs/GL-W38-PIL01/local-clocked-availability.json",
-    "task": "GL-W38-PIL01-CHANGE-06"
+    "procedure": "Use this local evidence after the matching W04-A01 handoff and exact host-selected candidate inputs are available.",
+    "source": "docs/work-plan/acceptance-index.md",
+    "status": "pending_candidate_correspondence",
+    "task": "GL-W38-PIL01-HANDOFF"
   },
   "exact_original_forecast_milestones": {
     "audit": {
@@ -109,6 +108,64 @@
     "task": "GL-W38-PIL01-CHANGE-05"
   },
   "format": "geolean-local-formal-scope/0.1",
+  "local_original_forecast_roster_scope_audit": {
+    "audit": {
+      "GeoLean.General.ForecastChronology.check_accepts": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ForecastChronology.check_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ForecastRoster.check_accepts": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ForecastRoster.check_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "build_command": "lake build +GeoLean.General.ScientificTypes +GeoLean.General.AuthorityEffects",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "depends_on": [
+      "GL-W38-PIL01-CHANGE-03",
+      "GL-W38-PIL01-CHANGE-04",
+      "GL-W38-PIL01-CHANGE-05"
+    ],
+    "diagnostic_sha256": "sha256:efcc3e86aae929eeb927fae9014fba7f13c7347f7eefd709b3caa226cc88e6b7",
+    "fixture_evidence_key": "exact_original_forecast_roster_fixture",
+    "object_sha256": "sha256:4f051c37148e42e850ee484b61aa43f252e58d07134599a2d846839ed805ffad",
+    "remaining": [
+      "Authenticated source originals and clock interpretation from the host",
+      "Original issue and roster custody and actual target-access decisions",
+      "The exact candidate-facing GeoLean handoff after GL-W04-A01-HANDOFF"
+    ],
+    "scope": "Four normal-path declarations check original single-event and whole ordered roster availabilities. Eight exact fixture declarations cover issue-time equality, order, an empty roster and independent event changes.",
+    "source": "lean/GeoLean/General/AuthorityEffects.lean",
+    "source_revision": "d7dad41b13c529b495aacf82e04164e1c12f6431",
+    "source_sha256": "sha256:03312a77e2531570edefe1eb7ccf2c868c9fcec2ffa6669081d12d52721410a1",
+    "task": "GL-W38-PIL01-CHANGE-06"
+  },
   "original_forecast_clock_fixture": {
     "audit": {
       "GeoLean.ForecastChronologySourceFixture.changed_clock_identity_refused": {
@@ -198,6 +255,15 @@
     "source": "lean/GeoLean/General/AuthorityEffects.lean",
     "source_sha256": "sha256:3fa83dcd370035423d9c96ec9674b964d96b525873ded75979740266a510782c",
     "task": "GL-W38-PIL01-SCOPE"
+  },
+  "standalone_suite_through_original_segment_and_forecast_roster": {
+    "accepted_proofs": 53,
+    "command": "python3 -B tools/check_lean.py --lake LAKE",
+    "diagnostic_sha256": "sha256:91199c5d19a5a45fc2dc74ddf30522944493086a6ece6f6fcba9a33b1d643a43",
+    "expected_rejections": 17,
+    "matched_source_fixture_and_runner_files": 799,
+    "named_axiom_audits": 301,
+    "source_revision": "5f4a4c2bf869033d8e4a9837b35218bd62259cd7"
   },
   "typed_original_forecast_clock_check": {
     "audit": {
