@@ -1950,9 +1950,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-DEPENDENCE-CHANGE-04` uses DEPENDENCE-CHANGE-03. Original
   replay counts the repeated left-tail event once. The certified continuous
   exact success is 17/20, less than the product of marginal successes.
-- `GL-W44-A01-DEPENDENCE-CHANGE-05` uses DEPENDENCE-CHANGE-04. Refuse
-  duplicate charges, omitted marginals, changed law and warrant, reduced
-  budget, product-of-marginal coverage and invented report authority.
+- `GL-W44-A01-DEPENDENCE-CHANGE-05` uses DEPENDENCE-CHANGE-04. Eleven
+  original controls reject duplicated or omitted risk, different original
+  law or marginal, a false product and unsupported report authority.
+- `GL-W44-A01-DEPENDENCE-AUDIT` uses DEPENDENCE-CHANGE-05. Pin
+  both original byte documents, the law and marginal evidence sources,
+  and the exact continuous result with its control output.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
