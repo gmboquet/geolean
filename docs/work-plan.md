@@ -929,8 +929,11 @@ formal consumers and preserve original theorem statements and provenance.
   An unspecified hiatus side fails and both explicit sides retain distinct ages.
   [Original archive sample fixture](../tests/lean/accept/ChronologyArchiveSampling.lean)
 - `GL-W38-SCI01-CHANGE-24` depends on CHANGE-21 through CHANGE-23.
-  Prove original bytes, source selection and real interpolation bounds
-  through the public source sampling entry.
+  Accepted original archive and location bytes retain their exact source
+  selection and bound the actual sampled age over the parameter support.
+- `GL-W38-SCI01-CHANGE-25` depends on CHANGE-12 and CHANGE-24.
+  Use an explicit time-indexed rigid spatial map on the real three-
+  dimensional carrier and prove same-time distance preservation.
 - `GL-W38-E2E01-SCOPE` selects the original per-date chronology
   target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
   CE, BP-kiloyear, and round-trip representations that the controlled

@@ -611,6 +611,36 @@ theorem selected_archive_profile_original_bytes {bytes : List UInt8} {original :
   exact ⟨document_of_read decoded, input, originalHistory, originalSections, rawSection,
     source, domain, historyMember, history, sectionMember, parsed⟩
 
+theorem sampleOriginalArchive_sound {archiveBytes locationBytes historyName coefficients}
+    (accepted : sampleOriginalArchive archiveBytes locationBytes historyName = some coefficients) :
+    ∃ archiveOriginal locationOriginal archive location sections,
+      Document archiveBytes archiveOriginal ∧ Document locationBytes locationOriginal ∧
+      archive? archiveOriginal = some archive ∧ location? locationOriginal = some location ∧
+      archive.histories.lookup historyName = some sections ∧ sampleAge sections location = some coefficients := by
+  simp [sampleOriginalArchive, Option.bind_eq_some_iff] at accepted
+  obtain ⟨archiveOriginal, archiveRead, archive, archived, locationOriginal, locationRead,
+    location, located, sections, selected, sampled⟩ := accepted
+  exact ⟨archiveOriginal, locationOriginal, archive, location, sections, document_of_read archiveRead,
+    document_of_read locationRead, archived, located, selected, sampled⟩
+
+theorem sampleOriginalArchive_real_bounds {archiveBytes locationBytes historyName coefficients}
+    (accepted : sampleOriginalArchive archiveBytes locationBytes historyName = some coefficients) :
+    ∃ archiveOriginal locationOriginal archive location,
+      Document archiveBytes archiveOriginal ∧ Document locationBytes locationOriginal ∧
+      archive? archiveOriginal = some archive ∧ location? locationOriginal = some location ∧
+      ∀ parameter : ℝ, (archive.domain.1 : ℝ) ≤ parameter ∧ parameter ≤ (archive.domain.2 : ℝ) →
+        ∃ sections profile chosen, archive.histories.lookup historyName = some sections ∧
+          sections.lookup location.section = some profile ∧ chosen ∈ profile ∧
+          atParameterReal chosen.startAge parameter ≤ atParameterReal coefficients parameter ∧
+          atParameterReal coefficients parameter ≤ atParameterReal chosen.endAge parameter := by
+  obtain ⟨archiveOriginal, locationOriginal, archive, location, sections, archiveBytesExact,
+    locationBytesExact, archived, located, named, sampled⟩ := sampleOriginalArchive_sound accepted
+  refine ⟨archiveOriginal, locationOriginal, archive, location,
+    archiveBytesExact, locationBytesExact, archived, located, fun parameter support => ?_⟩
+  obtain ⟨chosen, profile, _, selected, member, lower, upper⟩ :=
+    sampleAge_original_bounds archived named sampled support
+  exact ⟨sections, profile, chosen, named, selected, member, lower, upper⟩
+
 theorem reconstruct_sound {request files selected released result}
     (h : reconstruct request files selected released = some result) :
     ∃ r originals, Document request r ∧
@@ -635,4 +665,6 @@ theorem reconstruct_sound {request files selected released result}
 #print axioms sampleAge_source
 #print axioms ageCoefficients_real
 #print axioms sampleAge_original_bounds
+#print axioms sampleOriginalArchive_sound
+#print axioms sampleOriginalArchive_real_bounds
 end GeoLean.Statistics.ChronologyOriginals

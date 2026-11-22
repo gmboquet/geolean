@@ -358,14 +358,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-SCI01-CHANGE-21",
-      "GL-W38-SCI01-CHANGE-22",
-      "GL-W38-SCI01-CHANGE-23"
+      "GL-W38-SCI01-CHANGE-12",
+      "GL-W38-SCI01-CHANGE-24"
     ],
-    "exit_evidence": "The public sample entry has owned byte, selection, and actual physical-age correspondence under the admitted parameter support.",
-    "procedure": "Prove original byte documents and the exact original archive/history/location selection for every accepted sampleOriginalArchive result, and carry the real age bounds.",
-    "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
-    "task": "GL-W38-SCI01-CHANGE-24"
+    "exit_evidence": "An admitted same-time frame map is an actual isometry on the declared carrier. The original rigid motion and physical calibration remain separately justified.",
+    "procedure": "Represent an explicit time-indexed rigid spatial frame map in the existing real three-dimensional geometry. State the clock and supported time and prove same-time Euclidean distance invariance.",
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "task": "GL-W38-SCI01-CHANGE-25"
   },
   "exact_continuous_and_hiatus_contacts": {
     "audit": {
@@ -575,6 +574,40 @@
     "source_sha256": "sha256:3e54f34390d35c55115301bcf5a946c4fd324d06fec7bbdab55aa8b8312b6523",
     "statement": "The exact sampled rational coefficient pair has the same real denotation as endpoint interpolation. The selected original archive and sampled named location bound the result between the selected real endpoint ages across the registered parameter support.",
     "task": "GL-W38-SCI01-CHANGE-21"
+  },
+  "original_archive_sample_entry_soundness": {
+    "audit": {
+      "GeoLean.Statistics.ChronologyOriginals.sampleOriginalArchive_real_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ChronologyOriginals.sampleOriginalArchive_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "2d56f48b50934af60912de25fe3017e84fc67deb",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38OriginalArchiveEntryBounds.olean PROJECT/lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "compiled_object_sha256": "sha256:b095f78fcad36d2b5517e50b81ceec3174718cc1d66140aceab79e997ba40ca3",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-21",
+      "GL-W38-SCI01-CHANGE-22",
+      "GL-W38-SCI01-CHANGE-23"
+    ],
+    "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "source_sha256": "sha256:a5cd2101307511f9017cba4edc2f1b5a7e9709fa07f87dc8161c0daea0fd40e4",
+    "statement": "Successful source sampling provides both exact bounded original byte documents, the exact decoded location and selected original named history, and the actual sample age between the selected endpoint ages throughout the registered parameter interval.",
+    "task": "GL-W38-SCI01-CHANGE-24"
   },
   "original_axis_real_interval_image": {
     "audit": {
