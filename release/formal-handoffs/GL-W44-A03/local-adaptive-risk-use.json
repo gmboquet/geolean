@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A03-CHANGE-02"
+      "GL-W44-A03-CHANGE-03"
     ],
-    "exit_evidence": "Audited per-ticket risk proofs consume the complete original stopping or importance premises and the exact law/event binding.",
-    "procedure": "Transport the exact selected registered stopping and importance driver premises to the ticket's common law and event. Require original scope, method roles, proof-backed event correspondence, and charged amount. Keep acquired sampling law separate.",
-    "source": "lean/GeoLean/Statistics/AdaptiveRiskWarrants.lean",
-    "task": "GL-W44-A03-CHANGE-03"
+    "exit_evidence": "Public original replay preserves both documents and refuses unsupported selection, inconsistent accounting and authority substitutions.",
+    "procedure": "Implement original bounded request and risk/attempt replay. Retain exact enrollment order and exact conditional total budget, record every typed attempt status, and refuse issuance through a withheld or failed attempt.",
+    "source": "lean/GeoLean/Statistics/AdaptiveRiskUseSource.lean",
+    "task": "GL-W44-A03-CHANGE-04"
   },
   "format": "geolean-local-adaptive-risk-use-work/1",
   "optional_selection_and_idempotence": {
@@ -86,6 +86,47 @@
     "source_sha256": "sha256:6c9ed51509826d46f69040796131fc18938d6e0502756277fe61d833dc5986f2",
     "statement": "Every registered attempt has a distinct original identity and a nonempty list of distinct protected input originals disjoint from development. Its event matches exactly one preregistered risk ticket with the same mode and scientific warrant. A fixed-size or importance attempt retains its exact predeclared input count.",
     "task": "GL-W44-A03-CHANGE-01"
+  },
+  "original_stopping_importance_and_sampling": {
+    "audit": {
+      "GeoLean.Statistics.AdaptiveRiskUse.ImportanceWarrant.bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.AdaptiveRiskUse.StoppedWarrant.bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.AdaptiveRiskUse.StudySampling.family_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "5ff4cc2739ee1517987048fe39b9de73b5010826",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44AdaptiveRiskWarrants.olean PROJECT/lean/GeoLean/Statistics/AdaptiveRiskWarrants.lean",
+    "compiled_object_sha256": "sha256:162166324e13e0a870ccaaf257311a2c56c8b182dd2f135eac1c57fd62e6969e",
+    "depends_on": [
+      "GL-W44-A03-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Statistics/AdaptiveRiskWarrants.lean",
+    "source_sha256": "sha256:0ec8f74b3613263d3407cc478d38c938e17ef968657af6ee5c200c5d9c821459",
+    "statement": "Registered stopping consumes the original predictable certificate, exact filtration, law and registered stop, and transports the bound to the ticket's exact failure event. Importance transport binds count, target and proposal laws, target event, density-support, moment and enclosure originals and requires a measure-preserving selected proposal sample. Acquired sampling needs independently selected originals and a separate measure-preserving correspondence.",
+    "task": "GL-W44-A03-CHANGE-03"
   },
   "scope": {
     "contract": "geolean-adaptive-risk-use-request/1",
