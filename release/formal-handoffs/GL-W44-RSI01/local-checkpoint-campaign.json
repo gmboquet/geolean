@@ -60,12 +60,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W44-RSI01-CHANGE-05"
+      "GL-W44-RSI01-CHANGE-06"
     ],
-    "exit_evidence": "Typed controls check every distinct journal and source authority boundary without permitting blocked or failed issuance.",
-    "procedure": "Mutate the exact physical and observation originals, reservation ordering and chronology, retained status, comparison scope, risk amounts and selected disposition. Check typed refusals and retain both original reports.",
-    "source": "tests/lean/accept/CheckpointCampaign.lean",
-    "task": "GL-W44-RSI01-CHANGE-06"
+    "exit_evidence": "An exact local candidate binds the original complete campaign prefix and applicable conditional probability scope.",
+    "procedure": "Rehash every selected family, camp, block, checkpoint comparison and attempted outcome. Independently compute exact arithmetic and discrete chronology, validate the two originals and type controls, and record remaining external premises.",
+    "source": "release/formal-handoffs/GL-W44-RSI01/local-checkpoint-campaign.json",
+    "task": "GL-W44-RSI01-LOCAL-AUDIT"
   },
   "format": "geolean-local-checkpoint-campaign-work/1",
   "immutable_checkpoint_reservations": {
@@ -117,6 +117,48 @@
     "source_sha256": "sha256:98716162427039107be1337893e47def08fed77a4d37e277f89de155e9b67a4a",
     "statement": "Each ordered checkpoint comparison binds its exact prompt, checkpoint pair, task/source roles, generation, evaluation rule, prior-history warrant and whole protected blocks. An irreversible ordinal is charged exactly once at the registered amount in every disposition. The row froze before reservation and any observed exposure occurred after it.",
     "task": "GL-W44-RSI01-CHANGE-02"
+  },
+  "original_checkpoint_and_scope_controls": {
+    "audit": {
+      "GeoLean.CheckpointCampaignFixture.checkpoint_selection_exceeds_one_completed_charge": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CheckpointCampaignFixture.declined_still_charges_failed_and_withheld": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CheckpointCampaignFixture.original_familywise_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a686fe0bf945cc9ec1094748b743b8de607a1499",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44CheckpointControls.olean tests/lean/accept/CheckpointCampaign.lean",
+    "depends_on": [
+      "GL-W44-RSI01-CHANGE-05"
+    ],
+    "diagnostic_sha256": "sha256:6d9b4113f7784f1d48b98d701e718b2ecb9087c432b9bcf46d8d9b04b7c7227e",
+    "object_sha256": "sha256:5b72168f4e01599d465f3d6dc9ed0906e62583e3b16ce23119722bf9d86a5d7b",
+    "scope": "Thirty typed refusals cover split dependence and physical blocks, repeated observation and development overlap, premature exposure, original adaptation keys, ordinal or campaign reuse, omitted receipts, invalid budget and issuance through failed, withheld or rolled-back slots. Both original mathematical reference reports still replay.",
+    "source": "tests/lean/accept/CheckpointCampaign.lean",
+    "source_sha256": "sha256:4130aa12b92f409ed094fdc458123a21fa0694a25a86053bcfb90ad5f045a1b7",
+    "task": "GL-W44-RSI01-CHANGE-06"
   },
   "original_journal_replay": {
     "audit": {

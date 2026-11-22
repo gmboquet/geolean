@@ -381,6 +381,78 @@ theorem declined_still_charges_failed_and_withheld :
         [.failed, .completed, .withheld, .completed] ∧ declinedCertificate.report.issued = none :=
   ⟨rfl, rfl, rfl⟩
 
+private def refusal (request packet : String) : Option Failure :=
+  match replay (raw request) (raw packet) limits with
+  | .ok _ => none
+  | .error error => some error
+
+private def changeBoth (original replacement : String) : Option Failure :=
+  refusal (requestText.replace original replacement) (issuedText.replace original replacement)
+
+private def originalJson (source : SourceIndex) : String :=
+  "{\"bytes\":" ++ toString source.bytes ++ ",\"sha256\":\"" ++ source.digest ++ "\"}"
+
+private def supportJson (footprint window event instrument : SourceIndex) : String :=
+  r#"{"event":"# ++ originalJson event ++ r#","footprint":"# ++ originalJson footprint ++
+  r#","instrument":"# ++ originalJson instrument ++ r#","time_window":"# ++ originalJson window ++ "}"
+
+private def receiptJson (reservation outcome : SourceIndex) (status : String) : String :=
+  r#"{"disposition":""# ++ status ++ r#"","outcome_original":"# ++ originalJson outcome ++
+  r#","reservation":"# ++ originalJson reservation ++ "}"
+
+private def a0Receipt := receiptJson a0ReservationOriginal a0Outcome "failed"
+private def a1Receipt := receiptJson a1ReservationOriginal a1Outcome "completed"
+private def b0Receipt := receiptJson b0ReservationOriginal b0Outcome "withheld"
+private def b1Receipt := receiptJson b1ReservationOriginal b1Outcome "completed"
+private def expectedIssue := r#""issued":"# ++ originalJson b1ReservationOriginal
+
+#guard changeBoth (originalJson block2Dependence) (originalJson block1Dependence) == some .invalidJournal
+#guard changeBoth (supportJson block2Footprint block2Window block2Event block2Instrument)
+  (supportJson block1Footprint block1Window block1Event block1Instrument) == some .invalidJournal
+#guard changeBoth (originalJson block2Observation1) (originalJson block1Observation1) == some .invalidJournal
+#guard changeBoth (originalJson developmentOriginal) (originalJson block1Observation1) == some .invalidJournal
+#guard changeBoth (originalJson block2Original) (originalJson block1Original) == some .invalidJournal
+#guard changeBoth (r#""observations":["# ++ originalJson block2Observation1 ++ "," ++ originalJson block2Observation2 ++ "]")
+  r#""observations":[]"# == some .invalidJournal
+#guard changeBoth (r#""blocks":["# ++ originalJson block1Original ++ "," ++ originalJson block2Original ++ "]")
+  (r#""blocks":["# ++ originalJson block1Original ++ "," ++ originalJson block1Observation1 ++ "]") == some .invalidJournal
+#guard changeBoth r#""first_exposure":11"# r#""first_exposure":3"# == some .invalidJournal
+#guard changeBoth r#""frozen_at":4"# r#""frozen_at":5"# == some .invalidJournal
+#guard changeBoth r#""ordinal":1"# r#""ordinal":0"# == some .invalidJournal
+#guard changeBoth (originalJson b0ReservationOriginal) (originalJson a0ReservationOriginal) == some .invalidJournal
+#guard changeBoth (originalJson bCampaignOriginal) (originalJson aCampaignOriginal) == some .invalidJournal
+#guard changeBoth r#""reserved_risk":"1/40""# r#""reserved_risk":"0/1""# == some .invalidJournal
+#guard changeBoth r#""weight":"1/2""# r#""weight":"3/4""# == some .invalidJournal
+#guard changeBoth r#""disposition":"withheld""# r#""disposition":"completed""# == some .invalidJournal
+
+#guard refusal requestText (issuedText.replace (originalJson boundPrompt) (originalJson boundTaskFamily)) ==
+  some .journalMismatch
+#guard refusal requestText (issuedText.replace (originalJson a1Candidate) (originalJson a0Candidate)) ==
+  some .journalMismatch
+#guard refusal requestText (issuedText.replace (originalJson b1Generation) (originalJson b0Generation)) ==
+  some .journalMismatch
+#guard refusal requestText (issuedText.replace (originalJson boundSourceFamily) (originalJson boundTaskFamily)) ==
+  some .journalMismatch
+#guard refusal requestText (issuedText.replace (originalJson b1Prior) (originalJson a1Prior)) ==
+  some .journalMismatch
+#guard refusal requestText (issuedText.replace (a0Receipt ++ "," ++ a1Receipt) (a1Receipt ++ "," ++ a0Receipt)) ==
+  some .receiptsMismatch
+#guard refusal requestText (issuedText.replace ("," ++ b0Receipt) "") == some .receiptsMismatch
+#guard refusal requestText (issuedText.replace b1Receipt (receiptJson b1ReservationOriginal b1Outcome "rolled_back")) ==
+  some .receiptsMismatch
+#guard refusal requestText (issuedText.replace r#""charged_risk":"1/15""# r#""charged_risk":"1/40""#) ==
+  some .chargeMismatch
+#guard refusal requestText (issuedText.replace r#""conditional_family_limit":"1/10""# r#""conditional_family_limit":"1/20""#) ==
+  some .familyLimitMismatch
+#guard refusal requestText (issuedText.replace expectedIssue (r#""issued":"# ++ originalJson a0ReservationOriginal)) ==
+  some .issuanceMismatch
+#guard refusal requestText (issuedText.replace expectedIssue (r#""issued":"# ++ originalJson b0ReservationOriginal)) ==
+  some .issuanceMismatch
+#guard changeBoth r#""disposition":"completed""# r#""disposition":"rolled_back""# == some .issuanceMismatch
+#guard refusal requestText (issuedText.replace r#""charged_risk":"# r#""study_sampling_proved":true,"charged_risk":"#) ==
+  some .reportRejected
+#guard refusal issuedText issuedText == some .requestRejected
+
 #print axioms original_familywise_bound
 #print axioms checkpoint_selection_exceeds_one_completed_charge
 #print axioms declined_still_charges_failed_and_withheld
