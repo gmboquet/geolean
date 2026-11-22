@@ -67,11 +67,66 @@ theorem exact_numerical_error (time : ℕ) (observation : I) :
   rw [difference]
   norm_num [claim]
 
+noncomputable def stopping (observation : I) : ℕ :=
+  if (observation : ℝ) ≤ 1 / 2 then 0 else 2
+
+theorem stopping_measurable : Measurable stopping := by
+  unfold stopping
+  exact measurable_const.piecewise (measurableSet_le measurable_subtype_coe measurable_const) measurable_const
+
+theorem stopping_lawful : IsStoppingTime information stopping := by
+  intro time
+  change MeasurableSet {observation : I | stopping observation ≤ time}
+  exact measurableSet_le stopping_measurable measurable_const
+
+theorem stopping_masses :
+    UniformUnit.law.real {observation | stopping observation = 0} = (1 / 2 : ℝ) ∧
+      UniformUnit.law.real {observation | stopping observation = 2} = (1 / 2 : ℝ) := by
+  let early : Set I := {observation | (observation : ℝ) ≤ 1 / 2}
+  have earlyExact : {observation | stopping observation = 0} = early := by
+    ext observation
+    simp only [Set.mem_setOf_eq, stopping, early]
+    split_ifs <;> simp_all
+  have lateExact : {observation | stopping observation = 2} = earlyᶜ := by
+    ext observation
+    simp only [Set.mem_compl_iff, Set.mem_setOf_eq, stopping, early]
+    split_ifs <;> simp_all
+  have earlyMass : UniformUnit.law.real early = 1 / 2 := UniformUnit.threshold_mass _ (by norm_num) (by norm_num)
+  have earlyMeasurable : MeasurableSet early := measurableSet_le measurable_subtype_coe measurable_const
+  have combined := measureReal_add_measureReal_compl (μ := UniformUnit.law) earlyMeasurable
+  rw [measureReal_univ_eq_one, earlyMass] at combined
+  rw [earlyExact, lateExact]
+  exact ⟨earlyMass, by linarith⟩
+
+theorem exact_prefix_proxies :
+    claim.cumulative 0 = 1 / 4 ∧ claim.cumulative 1 = 3 / 8 ∧ claim.cumulative 2 = 7 / 16 := by
+  decide +kernel
+
+theorem exact_prefix_radii :
+    claim.radius 0 = 3751 / 1000 ∧ claim.radius 1 = 4377 / 2000 ∧ claim.radius 2 = 9881 / 6000 := by
+  have quotient0 : (claim.reciprocalRisk 0).num.natAbs = 80 := by decide +kernel
+  have quotient1 : (claim.reciprocalRisk 1).num.natAbs = 240 := by decide +kernel
+  have quotient2 : (claim.reciprocalRisk 2).num.natAbs = 480 := by decide +kernel
+  have log80 : Nat.log 2 80 = 6 := Nat.log_eq_of_pow_le_of_lt_pow (by decide) (by decide)
+  have log240 : Nat.log 2 240 = 7 := Nat.log_eq_of_pow_le_of_lt_pow (by decide) (by decide)
+  have log480 : Nat.log 2 480 = 8 := Nat.log_eq_of_pow_le_of_lt_pow (by decide) (by decide)
+  have log0 : claim.logBound 0 = 7 := by simp [SequentialPredictable.Claim.logBound, quotient0, log80]
+  have log1 : claim.logBound 1 = 8 := by simp [SequentialPredictable.Claim.logBound, quotient1, log240]
+  have log2 : claim.logBound 2 = 9 := by simp [SequentialPredictable.Claim.logBound, quotient2, log480]
+  obtain ⟨prefix0, prefix1, prefix2⟩ := exact_prefix_proxies
+  simp only [SequentialPredictable.Claim.radius, prefix0, prefix1, prefix2, log0, log1, log2]
+  norm_num [claim]
+
 #print axioms exact_proxies
 #print axioms initial_observation_is_distinct
 #print axioms adapted
 #print axioms initial_moment
 #print axioms later_moment
 #print axioms exact_numerical_error
+#print axioms stopping_measurable
+#print axioms stopping_lawful
+#print axioms stopping_masses
+#print axioms exact_prefix_proxies
+#print axioms exact_prefix_radii
 
 end GeoLean.Statistics.ContinuousPredictableSequence
