@@ -1365,8 +1365,10 @@ formal consumers and preserve original theorem statements and provenance.
   Two consecutive fixed-rate steps preserve the selected switch and
   total 101, with propagated error at most 1/100 in both phases.
 - `GL-W41-PIL01-FIXTURE-NEGATIVE` uses the positive fixture.
-  Independently change phase amount, error tolerance, source clock
-  or ordered boundary events, including an interior switch.
+  The checker refuses insufficient residual tolerance, invalid mass,
+  a foreign clock or rate, and three independent switch errors.
+- `GL-W41-PIL01-AUDIT` uses both original replays. Record the scope
+  of the exact discrete model, two-step check and scientific limits.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

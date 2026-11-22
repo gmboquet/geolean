@@ -1,11 +1,11 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W41-PIL01-FIXTURE-POSITIVE",
-      "GL-W41-PIL01-CHANGE-04"
+      "GL-W41-PIL01-REPLAY-POSITIVE",
+      "GL-W41-PIL01-REPLAY-NEGATIVE"
     ],
-    "procedure": "Try residual understatement, nonconservative or negative phase amounts, foreign clock, reordered switch roster, wrong endpoint regime, and an actual interior switch while keeping the original discrete candidate.",
-    "task": "GL-W41-PIL01-FIXTURE-NEGATIVE"
+    "procedure": "Match the source, approved discrete statements, actual two-step composition and exact adverse controls. Record scientific and installation premises.",
+    "task": "GL-W41-PIL01-AUDIT"
   },
   "exact_phase_update_conservation_positivity": {
     "audit": {
@@ -58,6 +58,130 @@
     "task": "GL-W41-PIL01-CHANGE-01"
   },
   "format": "geolean-local-implicit-phase-transfer/1",
+  "negative_fixture": {
+    "audit": {
+      "GeoLean.ImplicitPhaseTransferFixture.consecutive_switch_steps_are_checked": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImplicitPhaseTransferFixture.conservative_candidates_after_switch": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImplicitPhaseTransferFixture.foreign_event_clock_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImplicitPhaseTransferFixture.interior_switch_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImplicitPhaseTransferFixture.negative_phase_refused_despite_conservation_and_residual": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImplicitPhaseTransferFixture.nonconservative_candidate_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImplicitPhaseTransferFixture.reordered_switches_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImplicitPhaseTransferFixture.stiff_step_has_exact_nonnegative_conservative_update": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImplicitPhaseTransferFixture.submitted_rate_cannot_replace_original": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImplicitPhaseTransferFixture.switched_second_step_propagates_first_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImplicitPhaseTransferFixture.understated_residual_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImplicitPhaseTransferFixture.wrong_final_regime_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "791bb3b379a11e60f9cef5ccf3aa22b5c47b7eb3",
+    "command": "Under the pinned Lake environment and corresponding isolated GeoLean import tree, lean -j 1 --tstack=65536 --root=w41-evidence -o W41ImplicitPhaseNegative.olean w41-evidence/tests/lean/accept/ImplicitPhaseTransfer.lean",
+    "depends_on": [
+      "GL-W41-PIL01-FIXTURE-POSITIVE",
+      "GL-W41-PIL01-CHANGE-04"
+    ],
+    "diagnostic_sha256": "sha256:b083ca45dbcfbd9290bd5382a2b47d17aff2a4456af5c7344bfc75fd8f88520d",
+    "object_sha256": "sha256:614206b0449443e2df26b009897139e9f148d5c5ea2da044a9a6af0ea1816a81",
+    "scope": "Understated residual, nonconservative or negative phases, foreign event clock, changed rate, reordered switches, wrong endpoint regime and an interior switch are independently refused. The negative-phase control still meets conservation and residual tolerance.",
+    "source": "tests/lean/accept/ImplicitPhaseTransfer.lean",
+    "source_sha256": "sha256:c94358bf98be932ac76eda4a991bd143a9052f235277f55b8f5cd60e3d9e4b11",
+    "task": "GL-W41-PIL01-FIXTURE-NEGATIVE"
+  },
   "original_ordered_phase_switch_selection": {
     "audit": {
       "GeoLean.General.ImplicitPhaseTransfer.CheckedScheduledStep.check_accepts": {

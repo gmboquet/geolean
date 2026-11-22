@@ -58,9 +58,60 @@ theorem switched_second_step_propagates_first_error :
       second.step.denominator = (1 / 100 : ℚ) := by decide +kernel
   simpa only [exactSecond, radius] using propagated
 
+theorem understated_residual_refused :
+    let tightened := {first with tolerance := 1}
+    (CheckedScheduledStep.check tightened tightened firstCandidate).isNone = true := by
+  decide +kernel
+
+theorem nonconservative_candidate_refused :
+    let wrong := {firstCandidate with recipient := firstCandidate.recipient + 1}
+    (CheckedScheduledStep.check first first wrong).isNone = true := by
+  decide +kernel
+
+theorem negative_phase_refused_despite_conservation_and_residual :
+    let zeroDonor := {first with step := {first.step with before := ⟨0, 1⟩}}
+    let negative : Mass := ⟨-(1 / 100), 101 / 100⟩
+    negative.total = zeroDonor.step.before.total ∧
+      |zeroDonor.step.residual negative| ≤ zeroDonor.tolerance ∧
+      (CheckedScheduledStep.check zeroDonor zeroDonor negative).isNone = true := by
+  decide +kernel
+
+theorem foreign_event_clock_refused :
+    let altered := {first with switches := [startEvent, {rateChange with clock := ⟨"foreign-clock", 13⟩}]}
+    (CheckedScheduledStep.check altered altered firstCandidate).isNone = true := by
+  decide +kernel
+
+theorem submitted_rate_cannot_replace_original :
+    let altered := {first with step := {first.step with rate := 99}}
+    (CheckedScheduledStep.check first altered firstCandidate).isNone = true := by
+  decide +kernel
+
+theorem reordered_switches_refused :
+    let reversed := {first with switches := [rateChange, startEvent]}
+    (CheckedScheduledStep.check reversed reversed firstCandidate).isNone = true := by
+  decide +kernel
+
+theorem wrong_final_regime_refused :
+    let altered := {first with switches := [startEvent, {rateChange with priorRegime := previous}]}
+    (CheckedScheduledStep.check altered altered firstCandidate).isNone = true := by
+  decide +kernel
+
+theorem interior_switch_refused :
+    let altered := {first with switches := [startEvent, {rateChange with time := 1 / 2}]}
+    (CheckedScheduledStep.check altered altered firstCandidate).isNone = true := by
+  decide +kernel
+
 #print axioms consecutive_switch_steps_are_checked
 #print axioms stiff_step_has_exact_nonnegative_conservative_update
 #print axioms conservative_candidates_after_switch
 #print axioms switched_second_step_propagates_first_error
+#print axioms understated_residual_refused
+#print axioms nonconservative_candidate_refused
+#print axioms negative_phase_refused_despite_conservation_and_residual
+#print axioms foreign_event_clock_refused
+#print axioms submitted_rate_cannot_replace_original
+#print axioms reordered_switches_refused
+#print axioms wrong_final_regime_refused
+#print axioms interior_switch_refused
 
 end GeoLean.ImplicitPhaseTransferFixture
