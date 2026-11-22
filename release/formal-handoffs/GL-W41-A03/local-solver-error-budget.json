@@ -42,13 +42,11 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W41-A03-SCOPE",
+      "GL-W41-A03-FIXTURE-POSITIVE",
       "GL-W41-A03-CHANGE-03"
     ],
-    "exit_evidence": "Original algebraic radius, exact total radius and checked final enclosure from the seven verified allowances.",
-    "procedure": "Supply the exact one-coordinate stable solve and an explicit decomposition with nonzero data, algebraic and boundary differences. Give exact-zero proofs only where supported.",
-    "source": "tests/lean/accept/SolverErrorBudget.lean",
-    "task": "GL-W41-A03-FIXTURE-POSITIVE"
+    "procedure": "Change one channel to unresolved while keeping the same solver proof. Separately prove that the true boundary difference cannot carry a zero radius and that an incorrect decomposition cannot use the total budget statement.",
+    "task": "GL-W41-A03-FIXTURE-NEGATIVE"
   },
   "exact_original_algebraic_channel": {
     "audit": {
@@ -74,6 +72,49 @@
     "task": "GL-W41-A03-CHANGE-03"
   },
   "format": "geolean-local-solver-error-budget/1",
+  "positive_fixture": {
+    "audit": {
+      "GeoLean.SolverErrorBudgetFixture.exact_original_algebraic_radius": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SolverErrorBudgetFixture.exact_total_radius": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SolverErrorBudgetFixture.verified_total_coordinate_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "2b8c0be7c7f13599369d81786a738fd17a08f97b",
+    "command": "Under the pinned Lake environment and isolated GeoLean import tree containing the exact SolverCertificates.olean, lean -j 1 --tstack=65536 --root=w41-evidence -o W41SolverBudgetPositive.olean w41-evidence/tests/lean/accept/SolverErrorBudget.lean",
+    "depends_on": [
+      "GL-W41-A03-SCOPE",
+      "GL-W41-A03-CHANGE-03"
+    ],
+    "diagnostic_sha256": "sha256:40fda61aa418ce0127e80176c2e5f7e66f6f6f0c714b8fbe8654bea4e2a31484",
+    "object_sha256": "sha256:fe76b1e8cd5d8ce3ba3dd79520b55914278da2f9f5010e2392787560501657de",
+    "scope": "The original one-coordinate solve gives algebraic error radius 1/2. Exact nonzero data and boundary witnesses plus four exact-zero proofs give a total radius of 7/8 for the final difference of 5/8.",
+    "source": "tests/lean/accept/SolverErrorBudget.lean",
+    "source_sha256": "sha256:c3e468d938f89a9399c065ec5d61d7070dff2249fd0627c3dd2641c8d12a6586",
+    "task": "GL-W41-A03-FIXTURE-POSITIVE"
+  },
   "proof_backed_channel_allowance": {
     "audit": {
       "GeoLean.General.SolverErrorEvidence.allowance_missing_iff": {

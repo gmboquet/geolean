@@ -1280,9 +1280,11 @@ formal consumers and preserve original theorem statements and provenance.
   side and exact solution and candidate correspondence. Keep all
   other channel evidence explicit.
 - `GL-W41-A03-FIXTURE-POSITIVE` uses SCOPE and CHANGE-03.
-  Check a one-coordinate stable solve with explicit data, algebraic
-  and boundary differences and genuine zero evidence for the other
-  four channels.
+  The exact discrete solve proves a radius of 1/2. The full error
+  budget proves a radius of 7/8 for the exact difference 5/8.
+- `GL-W41-A03-FIXTURE-NEGATIVE` uses the original fixture.
+  Check one unresolved contribution, a false zero radius and a
+  changed decomposition under the same original solve.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
