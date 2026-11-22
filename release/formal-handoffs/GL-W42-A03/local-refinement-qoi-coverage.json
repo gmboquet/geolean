@@ -1,0 +1,26 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W42-A03-SCOPE"
+    ],
+    "procedure": "Prove a finite telescoping bound for the ordered QoI differences, then compose it with separate final discretization and solver radii.",
+    "task": "GL-W42-A03-CHANGE-01"
+  },
+  "format": "geolean-local-refinement-qoi-coverage/1",
+  "scope": {
+    "contract": "geolean-refinement-qoi-coverage/1",
+    "depends_on": [
+      "GL-W42-A02-CHANGE-02",
+      "GL-W41-A04-CHANGE-04"
+    ],
+    "obligation": "Compose every finite checked refinement contribution, a distinct finer-mesh tail and original solver QoI error, then widen a statistical report on the same selected model, quantity, mesh roster, and probability law. The coverage calculation uses joint failure control on the same law.",
+    "remaining": [
+      "Exact installed originals and scientific definitions for each chosen refinement step, certified tail and procedure.",
+      "Declared calibration, sampling and physical premises and upstream W41-A01 and W38-A01 formal bindings."
+    ],
+    "source": "lean/GeoLean/FEM/RefinementConvergence.lean",
+    "source_revision": "508b7c9a8a6d2724263fc201471bb68dd146b5a3",
+    "source_sha256": "sha256:0e088344201b6d28a2db3eafafbfbc9cbc8ce0b6e5ad7adcc897d41f8269cc0d",
+    "task": "GL-W42-A03-SCOPE"
+  }
+}
