@@ -553,8 +553,11 @@ formal consumers and preserve original theorem statements and provenance.
   original tensor has its indexed carrier and produces (10, 13). A zero
   row and a zero column are refused independently.
 - `GL-W38-A01-CHANGE-81` depends on CHANGE-77 and CHANGE-80.
-  Use the existing wire vector type decoder to prove the exact encoded
-  extent, unit, frame, domain, and actual source-indexed carrier.
+  The existing vector wire entry retains the exact original type and
+  source, its bounded axes, canonical dimension and actual finite carrier.
+- `GL-W38-A01-CHANGE-82` depends on CHANGE-77 and CHANGE-81.
+  Exercise the exact original vector wire and independently refuse
+  invalid frame syntax and malformed unit axes.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)

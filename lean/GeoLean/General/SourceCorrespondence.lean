@@ -2,6 +2,8 @@ import GeoLean.General.ScientificTypes
 import GeoLean.General.PhysicalChart
 import GeoLean.FEM.HDiv
 import GeoLean.FEM.P1WeakGradient
+import GeoLean.Scientific.MeasureSource
+import GeoLean.Wire.Scientific.TypeWire
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Probability.ProbabilityMassFunction.Constructions
 
@@ -30,6 +32,40 @@ theorem requested_claim_is_denoted {Declaration Claim : Type}
     (request : Request Claim)
     (proof : Correspondence denote declaration request) :
     (denote declaration).2 = request.target := proof.conclusion_exact
+
+/-- Reuse the admitted scientific vector wire and its bounded SI axes. -/
+def VectorType.decodeOriginal (source : SourceIndex) (original : GeoLean.Wire.Value) :
+    Option VectorType := do
+  let .vector extent wireUnit frame domain ← GeoLean.Scientific.decodeType original | none
+  let unit ← GeoLean.Scientific.MeasureSource.dimension? (GeoLean.Scientific.dimensionValue wireUnit)
+  VectorType.check source extent.val unit frame domain
+
+theorem VectorType.decodeOriginal_exact {source original result}
+    (accepted : decodeOriginal source original = some result) :
+    ∃ extent wireUnit frame domain,
+      let wireType := GeoLean.Scientific.Ty.vector extent wireUnit frame domain
+      original = GeoLean.Scientific.typeValue wireType ∧ GeoLean.Scientific.TyValid wireType ∧
+      result.source = source ∧ result.length = extent.val ∧ result.frame = frame ∧ result.domain = domain ∧
+      GeoLean.Scientific.dimensionValue wireUnit =
+        .array ((GeoLean.Scientific.Dimensions.integerWire result.unit).map GeoLean.Wire.Value.integer) ∧
+      GeoLean.Scientific.MeasureSource.canonicalDimension? (GeoLean.Scientific.dimensionValue wireUnit) =
+        some (rationalDimension result.unit) ∧
+      result.Carrier = GeoLean.Scientific.Value GeoLean.Scientific.rationalModel wireType := by
+  cases typed : GeoLean.Scientific.decodeType original with
+  | none => simp [decodeOriginal, typed] at accepted
+  | some wire =>
+    cases wire <;> simp [decodeOriginal, typed, Option.bind_eq_some_iff] at accepted
+    case vector extent wireUnit frame domain =>
+      obtain ⟨unit, unitRead, checked⟩ := accepted
+      obtain ⟨wire, valid⟩ := GeoLean.Scientific.decodeType_sound typed
+      obtain ⟨sourceExact, length, unitExact, frameExact, domainExact, carrier⟩ :=
+        VectorType.check_source checked
+      have axes := (GeoLean.Scientific.MeasureSource.integerDimension_exact.mp unitRead).1
+      have canonical : GeoLean.Scientific.MeasureSource.canonicalDimension?
+          (GeoLean.Scientific.dimensionValue wireUnit) = some (rationalDimension result.unit) := by
+        simp [GeoLean.Scientific.MeasureSource.canonicalDimension?, unitRead, unitExact, rationalDimension]
+      exact ⟨extent, wireUnit, frame, domain, wire, valid, sourceExact, length, frameExact,
+        domainExact, unitExact ▸ axes, canonical, carrier⟩
 
 /-- Every accepted contraction type has the exact tensor-vector output in its own carrier. -/
 theorem checked_tensor_contraction_values {tensor : TensorType} {vector result : VectorType}
@@ -429,6 +465,7 @@ theorem ingress_limits_exact (first second : IngressRoute)
     (same : first.limits = second.limits) : first.limits = second.limits := same
 
 #print axioms checked_tensor_contraction_values
+#print axioms VectorType.decodeOriginal_exact
 #print axioms ConstitutiveLaw.fluxValue_coordinate
 #print axioms ConstitutiveLaw.checked_flux_values
 #print axioms SteadyConservation.residualValue_coordinate
