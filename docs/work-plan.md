@@ -1725,9 +1725,12 @@ formal consumers and preserve original theorem statements and provenance.
   and discretization bounds. Keep endpoint and boundary jump claims
   tied to their own evidence.
   [Regime window scope](../release/formal-handoffs/GL-W43-SCI03/local-regime-window-statistics.json)
-- `GL-W43-SCI03-CHANGE-01` uses SCOPE. Prove true adjacent real
-  interval mean composition and preserve both response enclosures
-  across the independently selected exact transition.
+- `GL-W43-SCI03-CHANGE-01` uses SCOPE. Prove exact adjacent real
+  interval mean composition with both selected durations and an
+  independent error on each side of the transition.
+- `GL-W43-SCI03-CHANGE-02` uses CHANGE-01. Bind the declared local
+  startup and damping margin to a supported true affine solution.
+  Prove the computed rational transient for each local window.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

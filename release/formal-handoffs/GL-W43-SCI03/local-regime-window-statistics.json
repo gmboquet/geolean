@@ -1,11 +1,52 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W43-SCI03-CHANGE-01"
+    ],
+    "exit_evidence": "Proof of local elapsed-time mean enclosure for the declared exact model, positive margin and separately selected initial error.",
+    "procedure": "Define the independent local regime parameters and compute rational spin-up and duration factors. Bind the actual bounded dissipative continuous law to the claimed steady coordinate and supported local window before applying its checked transient theorem.",
+    "source": "lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+    "task": "GL-W43-SCI03-CHANGE-02"
+  },
+  "exact_partitioned_real_window_mean": {
+    "audit": {
+      "GeoLean.Dynamics.RegimeWindowStatistics.adjacent_window_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.integralMean_adjacent": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.weightedMean_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "94f6ec7c371be59ee832ee121f10ea8ecb186635",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43RegimeMean.olean PROJECT/lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+    "compiled_object_sha256": "sha256:68c7b202e5d701aee16e15492d8950e132dc339e383eda735b943ce881fbc8d4",
+    "depends_on": [
       "GL-W43-SCI03-SCOPE"
     ],
-    "exit_evidence": "A checked weighted real mean enclosure that retains the exact change point and both durations.",
-    "procedure": "Prove the actual whole-window real integral mean equals the duration-weighted means of its two exact adjacent subintervals. Combine their separate error radii without requiring signal continuity at the transition.",
     "source": "lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+    "source_sha256": "sha256:f7605be604d4adb096c585efeb3d5ae24a123e5e5d2eb19278d7f4930dc937fa",
+    "statement": "The actual real whole-window mean is the duration-weighted mean of the same response on its two selected adjacent pieces. The separate center and error enclosures compose exactly even when the response jumps at the boundary.",
     "task": "GL-W43-SCI03-CHANGE-01"
   },
   "format": "geolean-local-regime-window-statistics/1",
