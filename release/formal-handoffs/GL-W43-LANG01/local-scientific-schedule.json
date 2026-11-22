@@ -29,12 +29,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-DF04-CHANGE-10"
+      "GL-W43-LANG01-DF04-AUDIT"
     ],
-    "exit_evidence": "A complete local DF04 replay evidence record with scope, dependencies and exact compiled artifacts.",
-    "procedure": "Pin both implementation modules, all exact original selection/report pairs and their original contexts, the four positives, twenty-one controls and the deferred independent/installed obligations.",
-    "source": "tests/lean/accept/ScientificSchedule.lean",
-    "task": "GL-W43-LANG01-DF04-AUDIT"
+    "exit_evidence": "Independent real-valued, sequential, dependent, conformal and rare-event method plan with exact proof prerequisites and correspondence controls.",
+    "procedure": "Inventory the named general law-indexed statistical methods and exact source ingress. Select the existing proof and independent original validation for each named family, then close gaps in dependency order.",
+    "source": "lean/GeoLean/Statistics",
+    "task": "GL-W44-A01-SCOPE"
   },
   "fixed_count_statistic_with_complete_attempts": {
     "audit": {
@@ -78,6 +78,308 @@
     "task": "GL-W43-LANG01-DF04-CHANGE-05"
   },
   "format": "geolean-local-scientific-schedule/1",
+  "local_schedule_audit": {
+    "candidate_revision": "698d7999dde04517362a23c85e3e84e013c44101",
+    "context_inventory": [
+      {
+        "bytes": 46,
+        "path": "tests/fixtures/scientific_schedule/a-input.txt",
+        "sha256": "sha256:36fbc4284e584bad0a80cb287b5e7223738a5bd7e334ce712277f4c785b42312"
+      },
+      {
+        "bytes": 47,
+        "path": "tests/fixtures/scientific_schedule/a-output.txt",
+        "sha256": "sha256:bcb1c7feb10c98d40a1007246b285331d1d302d02dd7f973779e457a889dd1b6"
+      },
+      {
+        "bytes": 91,
+        "path": "tests/fixtures/scientific_schedule/attempt-first.txt",
+        "sha256": "sha256:4ed3711fe86c0cd5b5b7287a641829610b42401c7a5c7637fc03a222e5ead19d"
+      },
+      {
+        "bytes": 60,
+        "path": "tests/fixtures/scientific_schedule/attempt-second-cancelled.txt",
+        "sha256": "sha256:0eb18f79de993f214c02918801808ac2a1db022b456e2292afa42270b0630769"
+      },
+      {
+        "bytes": 67,
+        "path": "tests/fixtures/scientific_schedule/attempt-second-fallback.txt",
+        "sha256": "sha256:4fdf9755388072dece1c68b511f26cadde2623d67edcfda7bc57fe472d1cea2e"
+      },
+      {
+        "bytes": 47,
+        "path": "tests/fixtures/scientific_schedule/b-input.txt",
+        "sha256": "sha256:cadcea9a5d64767f517296dc6a3122bae30876ab04c31907fbdb688851bd2058"
+      },
+      {
+        "bytes": 48,
+        "path": "tests/fixtures/scientific_schedule/b-output.txt",
+        "sha256": "sha256:4df50c96001c842a37a2b48b8626edea986b6ad54c81be6b153c8c704e38a2b4"
+      },
+      {
+        "bytes": 32,
+        "path": "tests/fixtures/scientific_schedule/chart.txt",
+        "sha256": "sha256:7f063b4d9916608b2504fea3b051400829febda2a5dd26a46d98a7581a0778a9"
+      },
+      {
+        "bytes": 62,
+        "path": "tests/fixtures/scientific_schedule/clock.txt",
+        "sha256": "sha256:142f5c444276b526fde8ccf57b115fa77bc2c9213889b9f8239782c5088cebf4"
+      },
+      {
+        "bytes": 60,
+        "path": "tests/fixtures/scientific_schedule/component-a.txt",
+        "sha256": "sha256:3f9c5fe33b188f0ca99ab35a15db8438514d50f3dc9f57cc8b4610c9185f5ef6"
+      },
+      {
+        "bytes": 61,
+        "path": "tests/fixtures/scientific_schedule/component-b.txt",
+        "sha256": "sha256:a8d46d19ae2d3d618c116699f4fcd793e502b75de5a56a36c280037ace35c1bc"
+      },
+      {
+        "bytes": 77,
+        "path": "tests/fixtures/scientific_schedule/exchange-first.txt",
+        "sha256": "sha256:c7dc961bbc53073af15763188725341e4a74828589192d669c2faf13b6ae0498"
+      },
+      {
+        "bytes": 78,
+        "path": "tests/fixtures/scientific_schedule/exchange-second.txt",
+        "sha256": "sha256:990102c980568ee5f92dcf1aa30b68d7cb480b30f93d52c735282438f7b95dcf"
+      },
+      {
+        "bytes": 42,
+        "path": "tests/fixtures/scientific_schedule/initial-condition.txt",
+        "sha256": "sha256:5a708f6fbda359d35a6d8a84b9fe692c8aa885194da624b037110f50512b8177"
+      },
+      {
+        "bytes": 75,
+        "path": "tests/fixtures/scientific_schedule/law.txt",
+        "sha256": "sha256:c3089714c4ca6bfa0f3a3e7266ba5f4682219ff6201d41604bf1d802f78b5fdd"
+      },
+      {
+        "bytes": 69,
+        "path": "tests/fixtures/scientific_schedule/matrix-model.txt",
+        "sha256": "sha256:22e9682b991b0c050f5d181b62f87e2d6b67f745b1f446d44467c52d97c78ca8"
+      },
+      {
+        "bytes": 89,
+        "path": "tests/fixtures/scientific_schedule/procedure.txt",
+        "sha256": "sha256:e579a1db6e9a26dfd67f77560db3449334328f5bde929238b648585bd4db9a45"
+      },
+      {
+        "bytes": 67,
+        "path": "tests/fixtures/scientific_schedule/route-a-b.txt",
+        "sha256": "sha256:e2efa9c6a4f72aea416e27efafe52cbc10c4096dfa5625e1343b668f9d1fc785"
+      },
+      {
+        "bytes": 67,
+        "path": "tests/fixtures/scientific_schedule/route-b-a.txt",
+        "sha256": "sha256:aa2d2d33620942f82ce205b2621e4fa1dc4d404ab3328dad8b0ce697dfb5b947"
+      },
+      {
+        "bytes": 69,
+        "path": "tests/fixtures/scientific_schedule/signal.txt",
+        "sha256": "sha256:0fa63b0dc7e91c16d5a4a28569e7fdb3c438008bd567ebf1d6d90124cf4b6aaa"
+      },
+      {
+        "bytes": 68,
+        "path": "tests/fixtures/scientific_schedule/slot-first.txt",
+        "sha256": "sha256:0d6a4aff28b96e32bcdbd97708d7f225a7e9a580044c0c62a22fc07f66ade2b7"
+      },
+      {
+        "bytes": 69,
+        "path": "tests/fixtures/scientific_schedule/slot-second.txt",
+        "sha256": "sha256:4c1bef12beee543deb34302acd6350b7b2bf2012902dae197a27fcdd757bd729"
+      },
+      {
+        "bytes": 71,
+        "path": "tests/fixtures/scientific_schedule/static-method.txt",
+        "sha256": "sha256:a2842d4986436ae9c8f259848c60e6b26155cb1ae858cc12ed96dff55447fa9d"
+      },
+      {
+        "bytes": 66,
+        "path": "tests/fixtures/scientific_schedule/temporal-method.txt",
+        "sha256": "sha256:4f2480ca325f8cab2e39d4dd4d5acc0028a2e5a54774d6e9403191f30966942e"
+      },
+      {
+        "bytes": 32,
+        "path": "tests/fixtures/scientific_schedule/unit.txt",
+        "sha256": "sha256:0369f42b0b3deca4a0fc2bf70812bec8e2006df956c16f231fae3983e7271cdd"
+      }
+    ],
+    "depends_on": [
+      "GL-W43-LANG01-DF04-CHANGE-10"
+    ],
+    "executable_adverse_count": 21,
+    "executable_positive_count": 4,
+    "fixture": {
+      "bytes": 8154,
+      "path": "tests/lean/accept/ScientificSchedule.lean",
+      "sha256": "sha256:feb99a83301728aa8b7fea32c503d9d6801515770c7c16ef4644e0a03067b89a"
+    },
+    "fixture_diagnostic_sha256": "sha256:c0877a39a9206b7345f92c42da1e012e60bed796f706b5125eb97df9d77f2e5a",
+    "fixture_object_sha256": "sha256:ec2848f93c16434805ac4c2ec8743945c7da0dabffcf0ce99f8b8895b2700725",
+    "independent_references": {
+      "complete_attempts": 2,
+      "conditional_failure_risk_example": "2/3",
+      "fallback_interval": [
+        "-21/32",
+        "45/32"
+      ],
+      "final_observed_candidate": [
+        "1/4",
+        "1/4"
+      ],
+      "final_reference": [
+        "5/16",
+        "1/4"
+      ],
+      "interface_error": [
+        "1/16",
+        "0/1"
+      ]
+    },
+    "original_cases": [
+      {
+        "contexts": [
+          "tests/fixtures/scientific_schedule/static-method.txt"
+        ],
+        "exact_result": {
+          "kind": "solution",
+          "left": "1/2",
+          "right": "1/2"
+        },
+        "report": {
+          "bytes": 289,
+          "path": "tests/fixtures/scientific_schedule/static-feasible-report.json",
+          "sha256": "sha256:8b2e4dd8c2d8b6719ee95e0d1cba6e00389673ead4523981915c9500b03a57f4"
+        },
+        "selection": {
+          "bytes": 236,
+          "path": "tests/fixtures/scientific_schedule/static-feasible-selection.json",
+          "sha256": "sha256:d0669c0efcc1e720b0902d1ed91c94d0b93aed5bf5505f90583371ca4ba63606"
+        }
+      },
+      {
+        "contexts": [
+          "tests/fixtures/scientific_schedule/static-method.txt"
+        ],
+        "exact_result": {
+          "kind": "infeasible"
+        },
+        "report": {
+          "bytes": 265,
+          "path": "tests/fixtures/scientific_schedule/static-infeasible-report.json",
+          "sha256": "sha256:819edaa07669e3da9faf2e0aff49576818f22016823024088d39f907849ab631"
+        },
+        "selection": {
+          "bytes": 237,
+          "path": "tests/fixtures/scientific_schedule/static-infeasible-selection.json",
+          "sha256": "sha256:003dfd049f40aa5c9043f33231cb8754354a88ec72c2bf3721a1f1212e897a13"
+        }
+      },
+      {
+        "contexts": [
+          "tests/fixtures/scientific_schedule/a-input.txt",
+          "tests/fixtures/scientific_schedule/a-output.txt",
+          "tests/fixtures/scientific_schedule/attempt-first.txt",
+          "tests/fixtures/scientific_schedule/attempt-second-fallback.txt",
+          "tests/fixtures/scientific_schedule/b-input.txt",
+          "tests/fixtures/scientific_schedule/b-output.txt",
+          "tests/fixtures/scientific_schedule/chart.txt",
+          "tests/fixtures/scientific_schedule/clock.txt",
+          "tests/fixtures/scientific_schedule/component-a.txt",
+          "tests/fixtures/scientific_schedule/component-b.txt",
+          "tests/fixtures/scientific_schedule/exchange-first.txt",
+          "tests/fixtures/scientific_schedule/exchange-second.txt",
+          "tests/fixtures/scientific_schedule/initial-condition.txt",
+          "tests/fixtures/scientific_schedule/law.txt",
+          "tests/fixtures/scientific_schedule/matrix-model.txt",
+          "tests/fixtures/scientific_schedule/procedure.txt",
+          "tests/fixtures/scientific_schedule/route-a-b.txt",
+          "tests/fixtures/scientific_schedule/route-b-a.txt",
+          "tests/fixtures/scientific_schedule/signal.txt",
+          "tests/fixtures/scientific_schedule/slot-first.txt",
+          "tests/fixtures/scientific_schedule/slot-second.txt",
+          "tests/fixtures/scientific_schedule/temporal-method.txt",
+          "tests/fixtures/scientific_schedule/unit.txt"
+        ],
+        "exact_result": {
+          "kind": "bounded",
+          "lower": "-21/32",
+          "upper": "45/32"
+        },
+        "report": {
+          "bytes": 3379,
+          "path": "tests/fixtures/scientific_schedule/temporal-fallback-report.json",
+          "sha256": "sha256:a36ff6c7b6fe610dfe68c0972567706e672664ee636edac7cd523a06e3973a5b"
+        },
+        "selection": {
+          "bytes": 10324,
+          "path": "tests/fixtures/scientific_schedule/temporal-selection.json",
+          "sha256": "sha256:f77ac6f040140aa63fe3b4b083545e859857d2ea054cbd11472838cf4fd5221a"
+        }
+      },
+      {
+        "contexts": [
+          "tests/fixtures/scientific_schedule/a-input.txt",
+          "tests/fixtures/scientific_schedule/a-output.txt",
+          "tests/fixtures/scientific_schedule/attempt-first.txt",
+          "tests/fixtures/scientific_schedule/attempt-second-cancelled.txt",
+          "tests/fixtures/scientific_schedule/b-input.txt",
+          "tests/fixtures/scientific_schedule/b-output.txt",
+          "tests/fixtures/scientific_schedule/chart.txt",
+          "tests/fixtures/scientific_schedule/clock.txt",
+          "tests/fixtures/scientific_schedule/component-a.txt",
+          "tests/fixtures/scientific_schedule/component-b.txt",
+          "tests/fixtures/scientific_schedule/exchange-first.txt",
+          "tests/fixtures/scientific_schedule/exchange-second.txt",
+          "tests/fixtures/scientific_schedule/initial-condition.txt",
+          "tests/fixtures/scientific_schedule/law.txt",
+          "tests/fixtures/scientific_schedule/matrix-model.txt",
+          "tests/fixtures/scientific_schedule/procedure.txt",
+          "tests/fixtures/scientific_schedule/route-a-b.txt",
+          "tests/fixtures/scientific_schedule/route-b-a.txt",
+          "tests/fixtures/scientific_schedule/signal.txt",
+          "tests/fixtures/scientific_schedule/slot-first.txt",
+          "tests/fixtures/scientific_schedule/slot-second.txt",
+          "tests/fixtures/scientific_schedule/temporal-method.txt",
+          "tests/fixtures/scientific_schedule/unit.txt"
+        ],
+        "exact_result": {
+          "kind": "incomplete"
+        },
+        "report": {
+          "bytes": 3347,
+          "path": "tests/fixtures/scientific_schedule/temporal-incomplete-report.json",
+          "sha256": "sha256:bdf9c8aed26f8466082d10c0c20af6a951a034bca199c4b2087f24842236c413"
+        },
+        "selection": {
+          "bytes": 10324,
+          "path": "tests/fixtures/scientific_schedule/temporal-selection.json",
+          "sha256": "sha256:f77ac6f040140aa63fe3b4b083545e859857d2ea054cbd11472838cf4fd5221a"
+        }
+      }
+    ],
+    "remaining": [
+      "Actual independent clock/port correspondence, producer and observer execution, measured resources and law/effect admission beyond the local formal profile.",
+      "DF01 acceptance and exact installed original producer/consumer replay.",
+      "Formal W41-A01 and W42-A03 handoff admissions and dependent cross-workstream DF04 integration."
+    ],
+    "sources": [
+      {
+        "bytes": 16591,
+        "path": "lean/GeoLean/Dynamics/ScientificScheduleSource.lean",
+        "sha256": "sha256:16ceb3a22c54d8e27d89f01f72eaec4c84f17bfe284a9024215b4d27a657cc77"
+      },
+      {
+        "bytes": 27233,
+        "path": "lean/GeoLean/Dynamics/ScientificSchedule.lean",
+        "sha256": "sha256:ca9610508536b54929d70134843903fadc4307d3c270c457056f84637a7cd4c8"
+      }
+    ],
+    "task": "GL-W43-LANG01-DF04-AUDIT"
+  },
   "original_coupled_run_reference_and_error": {
     "audit": {
       "GeoLean.Dynamics.ScientificSchedule.CheckedRun.errors_enclosed": {

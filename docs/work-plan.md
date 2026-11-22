@@ -1929,9 +1929,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-LANG01-DF04-CHANGE-10` uses DF04-CHANGE-09. Replay twenty-one
   refused horizon, port, initial, exchange, attempt, effects, resource,
   law and output changes, keeping all four original successes.
-- `GL-W43-LANG01-DF04-AUDIT` uses DF04-CHANGE-10. Pin the original input
-  and result inventory, compiled evidence and outstanding acceptance proof
-  dependencies for the separate static and timed methods.
+- `GL-W43-LANG01-DF04-AUDIT` uses DF04-CHANGE-10. The
+  [schedule evidence ledger](../release/formal-handoffs/GL-W43-LANG01/local-scientific-schedule.json)
+  pins the four original outcomes and twenty-one refusals. The observed
+  final interface discrepancy is 1/16. The realization includes both
+  attempts and the conditional law premise stays explicit.
+- `GL-W44-A01-SCOPE` uses the DF04 local checkpoint and inventories
+  the general real-valued, sequential, dependent, conformal and rare-event
+  methods. Bind each to its source and formal prerequisites.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
