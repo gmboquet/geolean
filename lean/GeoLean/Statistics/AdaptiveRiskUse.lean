@@ -21,11 +21,11 @@ instance (partition : Partition) : Decidable partition.Valid := by
 inductive Method where
   | fixed (count : ℕ) (protocol : SourceIndex)
   | registeredStop (filtration stopRule : SourceIndex)
-  | importance (count : ℕ) (targetLaw proposalLaw support secondMoment : SourceIndex)
+  | importance (count : ℕ) (targetLaw proposalLaw targetEvent densitySupport secondMoment enclosure : SourceIndex)
   deriving DecidableEq
 
 def Method.ValidFor : Method → List SourceIndex → Prop
-  | .fixed count _, inputs | .importance count _ _ _ _, inputs => inputs.length = count
+  | .fixed count _, inputs | .importance count _ _ _ _ _ _, inputs => inputs.length = count
   | .registeredStop _ _, _ => True
 
 instance (method : Method) (inputs : List SourceIndex) : Decidable (method.ValidFor inputs) := by
