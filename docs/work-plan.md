@@ -1654,8 +1654,12 @@ formal consumers and preserve original theorem statements and provenance.
   residual cap. Propagate both incoming mass errors to all three
   actual variables of the real reaction reference.
 - `GL-W43-SCI01-CHANGE-04` uses CHANGE-03. Check exact boundary
-  clock and volume reset while retaining both masses and recomputing
-  the concentration at the admitted volume.
+  clock and reset identity, from and to volumes, and the prepared
+  algebraic concentration. Both original masses and their total are
+  preserved across the reset.
+- `GL-W43-SCI01-CHANGE-05` uses CHANGE-04. Bind the original observed
+  substep to its independent model and event and join the boundary
+  and nonlinear checks with the exact next state.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
