@@ -150,6 +150,25 @@ theorem changed_total_mass_refused (candidate : FiniteLawData originalLaw)
   rw [sameSupport] at total
   norm_num [support, distinctSamples, first, second] at total
 
+private def originalVariable : RandomVariable := ⟨variableSource, originalLaw, sampleSpace, lengthUnit⟩
+
+private def collapseSample : originalVariable.law.sampleSpace.vectorType.Carrier →
+    originalVariable.outputSpace.vectorType.Carrier := Function.const _ firstSample
+
+theorem original_random_variable_combines_both_sample_masses :
+    originalVariable.imagePMF lawData collapseSample parameter firstSample = 1 ∧
+      originalVariable.imagePMF lawData collapseSample parameter secondSample = 0 := by
+  have accepted : RandomVariable.check variableSource originalLaw sampleSpace lengthUnit =
+      some originalVariable := exact_random_variable_admitted
+  have firstMass := (RandomVariable.checked_image_mass accepted lawData collapseSample parameter firstSample).2.2.2
+  have secondMass := (RandomVariable.checked_image_mass accepted lawData collapseSample parameter secondSample).2.2.2
+  constructor
+  · rw [firstMass]
+    simpa only [collapseSample, Function.const_apply, if_pos rfl] using (lawData.pmf parameter).tsum_coe
+  · rw [secondMass]
+    simp [collapseSample, distinctSamples.symm]
+
+#print axioms original_random_variable_combines_both_sample_masses
 #print axioms exact_original_mass_and_support
 #print axioms changed_total_mass_refused
 #print axioms exact_random_variable_admitted
