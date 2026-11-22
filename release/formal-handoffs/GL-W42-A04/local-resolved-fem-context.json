@@ -1,13 +1,45 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W42-A04-REPLAY-POSITIVE",
-      "GL-W42-A04-REPLAY-NEGATIVE"
+      "GL-W42-A04-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W38-A01-HANDOFF"
     ],
-    "procedure": "Compare the retained original source and actual measure with the compiled proof, generator evidence, and three original-byte hostile controls.",
-    "task": "GL-W42-A04-AUDIT"
+    "missing": [
+      "Independent signed selection of the installed scientific context and exact original model and proof request.",
+      "Full candidate field geometry, material and mixed-boundary profiles beyond the selected two-cell original.",
+      "Upstream GL-W41-A01 and GL-W38-A01 formal handoffs."
+    ],
+    "procedure": "Run the exact installed composed proof under the independent current approval and complete the selected source-context input publication.",
+    "status": "open",
+    "task": "GL-W42-A04-HANDOFF"
   },
   "format": "geolean-local-resolved-fem-context/1",
+  "local_audit": {
+    "checked": {
+      "GL-W42-A04-CHANGE-01": {
+        "diagnostic_sha256": "sha256:96a7279d0c6587f3f0261f561c81e01907b821f03ba618e7b5885dfc963bfa91",
+        "named_declarations_passed": 1,
+        "source_revision": "70aad0b"
+      },
+      "GL-W42-A04-CHANGE-02": {
+        "diagnostic_sha256": "sha256:4decb5d22b4912b55d76856b4219b8b31a18e78778725ef9d7c1e442bd1469fe",
+        "named_declarations_passed": 2,
+        "source_revision": "5596bb8"
+      }
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "negative_fixture_revision": "02334db",
+    "positive_fixture_revision": "ba5131f",
+    "remaining": [
+      "Independent signed selection of the installed scientific context and exact original model and proof request.",
+      "Full candidate field geometry, material and mixed-boundary profiles beyond the selected two-cell original.",
+      "Upstream GL-W41-A01 and GL-W38-A01 formal handoffs."
+    ],
+    "scope": "The same exact retained original report and request specify the mesh, exact material and mixed boundary, independent loads, assembled discrete problem, actual volume and continuum quantity. Three foreign request fields are rejected, with the original report unchanged.",
+    "task": "GL-W42-A04-AUDIT"
+  },
   "negative_fixture": {
     "base_revision": "ba5131fdb46f8cc497fc697d72c195a080cf22d1",
     "controls": {
@@ -143,6 +175,14 @@
     "scope": "The original affine-remapped report and separate request certify the exact two loads, identity tensors, mixed Dirichlet/Neumann boundary, actual physical volume restriction, discrete solver and continuum QoI.",
     "source_revision": "bb7ce126ec3aed16b649675bcdaf184f958f4ac7",
     "task": "GL-W42-A04-FIXTURE-POSITIVE"
+  },
+  "prior_standalone_baseline": {
+    "accepted": 66,
+    "diagnostic_sha256": "sha256:6ce638c8ded043a472aaa6bb36eea366b2484022941478341537492863cc817b",
+    "expected_refusals": 17,
+    "named_axiom_checks": 301,
+    "revision": "5ea95eae0156534e725ba2a9e67927a2ed859d79",
+    "source_fixture_input_runner_files": 821
   },
   "resolved_mixed_fem_context": {
     "audit": {
