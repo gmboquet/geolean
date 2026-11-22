@@ -1,4 +1,5 @@
 import GeoLean.Analysis
+import GeoLean.General.ScientificTypes
 
 /-! One exact backward Euler step for transfer between two phase reservoirs. -/
 namespace GeoLean.General.ImplicitPhaseTransfer
@@ -122,11 +123,71 @@ theorem CheckedCandidate.phase_error {step candidate tolerance}
     linarith
   exact ⟨donorBound, by simpa only [recipientError, abs_neg] using donorBound⟩
 
+structure Switch where
+  source : SourceIndex
+  clock : SourceIndex
+  time : ℚ
+  priorRegime : SourceIndex
+  followingRegime : SourceIndex
+  deriving DecidableEq
+
+structure ScheduledStep where
+  source : SourceIndex
+  clock : SourceIndex
+  regime : SourceIndex
+  step : Step
+  tolerance : ℚ
+  switches : List Switch
+  deriving DecidableEq
+
+/-- One fixed-rate step cannot cross a scheduled change. Boundary events must name its regime. -/
+def ScheduledStep.ValidSwitches (request : ScheduledStep) : Prop :=
+  request.switches.Pairwise (fun first second => first.time < second.time ∧ first.source ≠ second.source) ∧
+  ∀ registered ∈ request.switches,
+    registered.clock = request.clock ∧ registered.priorRegime ≠ registered.followingRegime ∧
+    (registered.time ≤ request.step.start ∨ request.step.finish ≤ registered.time) ∧
+    (registered.time = request.step.start → registered.followingRegime = request.regime) ∧
+    (registered.time = request.step.finish → registered.priorRegime = request.regime)
+
+instance (request : ScheduledStep) : Decidable request.ValidSwitches := by
+  unfold ScheduledStep.ValidSwitches
+  infer_instance
+
+structure CheckedScheduledStep (selected submitted : ScheduledStep) (candidate : Mass) where
+  selection_exact : submitted = selected
+  switches_valid : selected.ValidSwitches
+  candidate_checked : CheckedCandidate selected.step candidate selected.tolerance
+
+def CheckedScheduledStep.check (selected submitted : ScheduledStep) (candidate : Mass) :
+    Option (CheckedScheduledStep selected submitted candidate) :=
+  if exactRoster : submitted = selected ∧ selected.ValidSwitches then
+    (CheckedCandidate.check selected.step candidate selected.tolerance).map fun checked =>
+      ⟨exactRoster.1, exactRoster.2, checked⟩
+  else none
+
+theorem CheckedScheduledStep.check_accepts {selected submitted candidate} :
+    (check selected submitted candidate).isSome = true ↔
+      (submitted = selected ∧ selected.ValidSwitches) ∧ selected.step.CandidateValid candidate selected.tolerance := by
+  unfold check
+  by_cases matching : submitted = selected ∧ selected.ValidSwitches
+  · simp [matching, CheckedCandidate.check_accepts]
+  · simp [matching]
+
+theorem CheckedScheduledStep.no_interior_switch {selected submitted candidate}
+    (checked : CheckedScheduledStep selected submitted candidate) (registered : Switch)
+    (member : registered ∈ selected.switches) :
+    ¬ (selected.step.start < registered.time ∧ registered.time < selected.step.finish) := by
+  rintro ⟨afterStart, beforeFinish⟩
+  obtain ⟨_, _, outside, _, _⟩ := checked.switches_valid.2 registered member
+  exact outside.elim (not_le_of_gt afterStart) (not_le_of_gt beforeFinish)
+
 #print axioms Step.denominator_ge_one
 #print axioms Step.exact_equation
 #print axioms Step.exact_nonnegative
 #print axioms Step.unique_update
 #print axioms CheckedCandidate.check_accepts
 #print axioms CheckedCandidate.phase_error
+#print axioms CheckedScheduledStep.check_accepts
+#print axioms CheckedScheduledStep.no_interior_switch
 
 end GeoLean.General.ImplicitPhaseTransfer

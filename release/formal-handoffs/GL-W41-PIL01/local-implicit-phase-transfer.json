@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W41-PIL01-CHANGE-02"
+      "GL-W41-PIL01-CHANGE-03"
     ],
-    "exit_evidence": "A source-indexed checked step admitting only the original chronological switch selection and preserving the algebraic consequences.",
-    "procedure": "Bind the candidate to exact independently selected step, clock, regime and ordered switch events. Refuse a switch inside the single fixed-rate update and check adjacent endpoint regime identities.",
+    "exit_evidence": "A reusable conditional phase error recurrence that can compose consecutive independently checked segments across an exact switch boundary.",
+    "procedure": "Derive propagation from a previously perturbed state under the same fixed step and total mass. Carry the preceding state error together with the new checked residual through the implicit denominator.",
     "source": "lean/GeoLean/General/ImplicitPhaseTransfer.lean",
-    "task": "GL-W41-PIL01-CHANGE-03"
+    "task": "GL-W41-PIL01-CHANGE-04"
   },
   "exact_phase_update_conservation_positivity": {
     "audit": {
@@ -59,6 +59,38 @@
     "task": "GL-W41-PIL01-CHANGE-01"
   },
   "format": "geolean-local-implicit-phase-transfer/1",
+  "original_ordered_phase_switch_selection": {
+    "audit": {
+      "GeoLean.General.ImplicitPhaseTransfer.CheckedScheduledStep.check_accepts": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ImplicitPhaseTransfer.CheckedScheduledStep.no_interior_switch": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f361dfde3d33ef86b4c90fb0c7e3eaba4eb83747",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W41ScheduledPhaseTransfer.olean PROJECT/lean/GeoLean/General/ImplicitPhaseTransfer.lean",
+    "compiled_object_sha256": "sha256:e9bb15474d949688b1b4c85af87add085eaa7c12800509d4946536761caffa00",
+    "depends_on": [
+      "GL-W41-PIL01-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/General/ImplicitPhaseTransfer.lean",
+    "source_sha256": "sha256:c62e916ec36c70c8fdd0419bc56ca3dadb9a22711f59b35d697ebc59783ba42c",
+    "statement": "A fixed-rate phase step is checked only under the exact independently selected source, clock, regime, timing, tolerance and ordered switch roster. No registered switch is interior; endpoint switches agree with the admitted regime.",
+    "task": "GL-W41-PIL01-CHANGE-03"
+  },
   "original_phase_candidate_residual_bounds": {
     "audit": {
       "GeoLean.General.ImplicitPhaseTransfer.CheckedCandidate.check_accepts": {
