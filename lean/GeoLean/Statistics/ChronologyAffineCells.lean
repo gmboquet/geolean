@@ -22,6 +22,18 @@ theorem affine_order_on_interval {lower upper point firstBase firstSlope secondB
   · have movement := mul_le_mul_of_nonpos_left inside.2 (sub_nonpos.mpr (le_of_not_ge slope))
     nlinarith
 
+/-- Strict original endpoint gaps remain strict throughout the affine chronology. -/
+theorem affine_strict_order_on_interval {lower upper point firstBase firstSlope secondBase secondSlope : ℝ}
+    (atLower : firstBase + firstSlope * lower < secondBase + secondSlope * lower)
+    (atUpper : firstBase + firstSlope * upper < secondBase + secondSlope * upper)
+    (inside : lower ≤ point ∧ point ≤ upper) :
+    firstBase + firstSlope * point < secondBase + secondSlope * point := by
+  by_cases slope : firstSlope ≤ secondSlope
+  · have movement := mul_le_mul_of_nonneg_left inside.1 (sub_nonneg.mpr slope)
+    nlinarith
+  · have movement := mul_le_mul_of_nonpos_left inside.2 (sub_nonpos.mpr (le_of_not_ge slope))
+    nlinarith
+
 structure Plane where
   calibration : ℚ
   deposition : ℚ
@@ -130,5 +142,6 @@ theorem exact_cell_iff {n : Nat} (study : CheckedStudy n) (calibration depositio
 #print axioms cell_enclosure
 #print axioms exact_cell_iff
 #print axioms affine_order_on_interval
+#print axioms affine_strict_order_on_interval
 
 end GeoLean.Statistics.ChronologyAffineCells

@@ -863,8 +863,11 @@ formal consumers and preserve original theorem statements and provenance.
   affine age-depth segments remain ordered throughout their exact real
   parameter support. The original reconstruction theorem also audits.
 - `GL-W38-SCI01-CHANGE-15` depends on CHANGE-13 and CHANGE-14.
-  Prove that strict order at both original endpoints gives a strict
-  actual chronological gap everywhere in the selected interval.
+  Strict order at both original affine endpoints gives strict real
+  chronological order everywhere on the selected interval.
+- `GL-W38-SCI01-CHANGE-16` depends on CHANGE-14 and CHANGE-15. In
+  `Statistics/ChronologyOriginals.lean`, distinguish an admitted
+  continuous contact from a strict hiatus over the entire original support.
 - `GL-W38-E2E01-SCOPE` selects the original per-date chronology
   target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
   CE, BP-kiloyear, and round-trip representations that the controlled
