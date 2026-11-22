@@ -2002,6 +2002,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-BOUNDED-SCOPE` uses RARE-AUDIT. Review the existing
   original bounded-real risk witness and prove an independent non-atomic
   reference under its own exact acquisition law and numerical enclosure.
+  The [bounded-real ledger](../release/formal-handoffs/GL-W44-A01/local-bounded-real.json)
+  records the existing typed proof-program route and prerequisites.
+- `GL-W44-A01-BOUNDED-CHANGE-01` uses BOUNDED-SCOPE. Expose standalone
+  replay of the exact independent request and original numerical witness
+  using the existing bounded-IID proof and formats. Return typed
+  decode, scope and arithmetic failures.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
