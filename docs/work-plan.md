@@ -705,9 +705,11 @@ formal consumers and preserve original theorem statements and provenance.
   134-name matrix. Dirichlet completion and installed selection remain
   separate premises.
 - `GL-W38-A04-CHANGE-30` depends on CHANGE-12, CHANGE-29 and
-  `GL-W38-A01-CHANGE-68`. In `General/SourceCorrespondence.lean`,
-  construct an actual finite-support PMF on the original typed
-  sample carrier at each parameter. Check and preserve original masses.
+  `GL-W38-A01-CHANGE-68`. The selected original weights form
+  an actual PMF for each typed parameter and preserve each exact mass.
+- `GL-W38-A04-CHANGE-31` depends on CHANGE-30. In the scientific
+  space fixture, check two exact sample masses and zero outside the
+  selected support. Refuse altered total mass.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)
