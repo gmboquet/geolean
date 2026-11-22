@@ -521,8 +521,8 @@
     "lean/GeoLean/FEM/SourceWire.lean": {
       "source": "scicert/proofs/SciCert/FEM/SourceWire.lean",
       "upstream_sha256": "410ccb7413dde58e6fc8a070d6b6f989524f3d6507ec9061cea104428bfce3db",
-      "standalone_sha256": "7d38aaa9c14fabe7efa2765c262f0f27cb1f20013e24648e13b8dfad8862d4e5",
-      "adaptation": "Adds an executable original-byte replay of the chosen discrete finite witnesses, independent problem identity and exact requested error radius."
+      "standalone_sha256": "5838e39e521c7e3cc36c98908990465fd9ec54130ff4cdadf31257ef0be2de76",
+      "adaptation": "Adds an executable original-byte replay of the chosen discrete finite witnesses, independent problem identity and exact requested error radius. Exposes the computed rational majorant using the exact independent original model diffusion and requested radius."
     },
     "lean/GeoLean/FEM/SourceWitness.lean": {
       "source": "scicert/proofs/SciCert/FEM/SourceWitness.lean",

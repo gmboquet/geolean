@@ -102,6 +102,16 @@ theorem OriginalCertificate.sound {packet request limits bits d requested}
     Meaning packet request limits bits d requested ∧ requested.Holds d :=
   ⟨certificate.source_meaning,meaning_sound certificate.source_meaning⟩
 
+theorem OriginalCertificate.computed_residual_bound {packet request limits bits d requested}
+    (certificate : OriginalCertificate packet request limits bits d requested) :
+    0 ≤ requested.radius ∧
+      requested.model.diffusion⁻¹ * certificate.data.witness.residualSquared requested.model d ≤
+        requested.radius ^ 2 := by
+  have checked := Witness.facts certificate.numeric_valid
+  refine ⟨checked.nonnegative.trans certificate.radius_widening, ?_⟩
+  rw [← certificate.exact_model]
+  exact checked.bound.trans (pow_le_pow_left₀ checked.nonnegative certificate.radius_widening 2)
+
 inductive ReplayRefusal where
   | request | packet | differentProblem | numerical | radius
   deriving DecidableEq, Repr
@@ -158,5 +168,6 @@ theorem replay_of_checked_inputs {packet request limits bits d requested data}
 #print axioms GeoLean.FEM.Source.Wire.OriginalCertificate.source_meaning
 #print axioms GeoLean.FEM.Source.Wire.meaning_sound
 #print axioms GeoLean.FEM.Source.Wire.OriginalCertificate.sound
+#print axioms OriginalCertificate.computed_residual_bound
 #print axioms replay_of_checked_inputs
 end GeoLean.FEM.Source.Wire
