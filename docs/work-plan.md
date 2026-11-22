@@ -528,9 +528,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-72` depends on CHANGE-61 and CHANGE-71.
   The original typed QoI retains source, functional, model-indexed
   target and its exact output dimension.
-- `GL-W38-A01-CHANGE-73` depends on CHANGE-61 and CHANGE-72. Add
-  original integral and squared-L² QoIs to the physical-model fixture.
-  Refuse changed output dimension and mismatched functional.
+- `GL-W38-A01-CHANGE-73` depends on CHANGE-61 and CHANGE-72. The
+  original Fourier model admits exact integral and squared-L² units.
+  Changed functional and changed output unit are refused.
+- `GL-W38-A01-CHANGE-74` depends on CHANGE-61 and CHANGE-73. In
+  `General/ScientificTypes.lean`, admit the existing transport only
+  after checking exact dimension, frame, domain, law, and boundary maps.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)

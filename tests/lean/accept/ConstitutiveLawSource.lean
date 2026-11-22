@@ -134,6 +134,34 @@ theorem exact_imbalance_has_signed_residual :
     process.residualValue (fun _ => 1) (fun _ => 4) ⟨0, by decide +kernel⟩ = -3 := by
   decide +kernel
 
+private def physical : PhysicalModel :=
+  (PhysicalModel.check model domain process boundary).get (by decide +kernel)
+
+private def integralTarget : Target physical.model ℚ :=
+  ⟨⟨"integral-target", 0⟩, {length := 2, temperature := 1}, .unique, fun value => value = 5⟩
+private def squaredTarget : Target physical.model ℚ :=
+  ⟨⟨"squared-target", 0⟩, {length := 2, temperature := 2}, .unique, fun value => value = 9⟩
+private def qoiSource : SourceIndex := ⟨"selected-qoi", 0⟩
+
+theorem original_qoi_dimensions_admitted :
+    ((TypedQoi.check qoiSource physical integralTarget .stateIntegral).map
+      (fun qoi => (qoi.source, qoi.functional))) = some (qoiSource, .stateIntegral) ∧
+    ((TypedQoi.check qoiSource physical squaredTarget .stateL2Squared).map
+      (fun qoi => (qoi.source, qoi.functional))) = some (qoiSource, .stateL2Squared) := by
+  decide +kernel
+
+theorem changed_qoi_functional_refused :
+    (TypedQoi.check qoiSource physical integralTarget .stateL2Squared).isNone = true := by
+  decide +kernel
+
+theorem changed_qoi_output_unit_refused :
+    (TypedQoi.check qoiSource physical {squaredTarget with outputUnit := {temperature := 2}}
+      .stateL2Squared).isNone = true := by
+  decide +kernel
+
+#print axioms original_qoi_dimensions_admitted
+#print axioms changed_qoi_functional_refused
+#print axioms changed_qoi_output_unit_refused
 #print axioms exact_balance_has_zero_residual
 #print axioms exact_imbalance_has_signed_residual
 #print axioms original_physical_model_admitted
