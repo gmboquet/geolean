@@ -1,0 +1,24 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W43-SCI03-SCOPE"
+    ],
+    "exit_evidence": "A checked weighted real mean enclosure that retains the exact change point and both durations.",
+    "procedure": "Prove the actual whole-window real integral mean equals the duration-weighted means of its two exact adjacent subintervals. Combine their separate error radii without requiring signal continuity at the transition.",
+    "source": "lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+    "task": "GL-W43-SCI03-CHANGE-01"
+  },
+  "format": "geolean-local-regime-window-statistics/1",
+  "scope": {
+    "depends_on": [],
+    "input_contract": "geolean-regime-window-statistics/1",
+    "remaining": [
+      "Independent scientific evidence for the actual two laws, startup reference, original time support, bias certification and field response.",
+      "Unbounded statistical mixing or ergodicity, unknown exogenous regime changes, and time-of-first-event inference.",
+      "Candidate-specific installed proof and the upstream GL-W41-A01 and GL-W42-A03 handoffs."
+    ],
+    "source": "lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+    "statement": "Verify a duration-weighted mean of one independently selected physical response over two exact adjacent time supports separated by a selected transition. Retain each regime center, supported transient with its own local origin, and discretization bias. Endpoint response and one-sided boundary jump are separate selected targets with separate evidence and generators.",
+    "task": "GL-W43-SCI03-SCOPE"
+  }
+}
