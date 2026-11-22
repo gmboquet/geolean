@@ -1,13 +1,11 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W41-A02-SCOPE",
+      "GL-W41-A02-FIXTURE-POSITIVE",
       "GL-W41-A02-CHANGE-03"
     ],
-    "exit_evidence": "Exact original solver replay with the two expected binary32 words, rounded upper rational and derived squared residual consequence.",
-    "procedure": "Use the retained dominant CSR solver and separate request with a binary32 enclosure for the nonrepresentable residual radius 5/3. Check the exact adjacent endpoints and the stored-coordinate and squared-residual bounds.",
-    "source": "tests/lean/accept/DirectedSolverEnclosure.lean",
-    "task": "GL-W41-A02-FIXTURE-POSITIVE"
+    "procedure": "Independently widen either endpoint without altering the exact mathematical system, residual declaration or request, and supply an infinite upper word. Require the original replay to return arithmetic refusal.",
+    "task": "GL-W41-A02-FIXTURE-NEGATIVE"
   },
   "exact_squared_residual_widening": {
     "audit": {
@@ -64,6 +62,58 @@
     "source_sha256": "sha256:3cf87d0308bcd4857c81d27d865a0ba0e076ec281dc35ee7bdcc488a9b84db16",
     "statement": "From successful original solver packet and independent request replay, the exact decoded IEEE upper word supplies a kernel-checked bound on the original discrete residual squared.",
     "task": "GL-W41-A02-CHANGE-03"
+  },
+  "positive_fixture": {
+    "audit": {
+      "GeoLean.DirectedSolverEnclosureFixture.exact_adjacent_rationals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DirectedSolverEnclosureFixture.original_adjacent_enclosure_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DirectedSolverEnclosureFixture.original_coordinate_radius": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DirectedSolverEnclosureFixture.original_residual_bounded_by_exact_outward_word": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "4049fa4dd59f68ee730bae2241473f96cb9e056b",
+    "command": "Under the pinned Lake environment and corresponding isolated GeoLean import tree, lean -j 1 -M 8192 --tstack=65536 --root=w41-evidence -o W41DirectedSolverPositive.olean w41-evidence/tests/lean/accept/DirectedSolverEnclosure.lean",
+    "depends_on": [
+      "GL-W41-A02-SCOPE",
+      "GL-W41-A02-CHANGE-03"
+    ],
+    "diagnostic_sha256": "sha256:a76f6443f4d858f001e3428b13653fce79fbeb7a9358bb3e97f868dc83f5cce1",
+    "object_sha256": "sha256:34f44a8d76409c980116b62a9df422d001931a3cc7b6adf961ebcbd48a06c7bb",
+    "scope": "The retained original discrete problem with supplied radius 5/3 has adjacent finite binary32 endpoints 0x3fd55555 and 0x3fd55556 and a derived coordinate radius of 5/6. The exact squared residual lies below the squared upper rational 6990507/4194304.",
+    "source": "tests/lean/accept/DirectedSolverEnclosure.lean",
+    "source_sha256": "sha256:7a450bd6b0b0f09403a44cb12a2d46bdc3bbe6a36b65c6bff5ee08cb267a26da",
+    "task": "GL-W41-A02-FIXTURE-POSITIVE"
   },
   "replay_checked_signed_finite_endpoints": {
     "audit": {
