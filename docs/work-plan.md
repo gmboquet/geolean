@@ -1030,8 +1030,11 @@ formal consumers and preserve original theorem statements and provenance.
   CHANGE-20. Actual uncertainty measures round trip exactly through
   both measurable real time conversions.
 - `GL-W38-E2E01-CHANGE-22` depends on CHANGE-17 and CHANGE-21.
-  Instantiate the exact transport with the selected original registered
-  age group and its finite calendar law.
+  The matching original date and selected registration instantiate the
+  measure round trip for the original finite calendar age law.
+- `GL-W38-E2E01-CHANGE-23` depends on CHANGE-14, CHANGE-18 and
+  CHANGE-22. Audit original chronology and calibrated model evidence
+  and record remaining physical fields and composed-study premises.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.
