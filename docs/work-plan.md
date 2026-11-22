@@ -730,10 +730,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A05-CHANGE-21` depends on CHANGE-14 and CHANGE-20. Both
   original real affine homeomorphisms transport restricted Lebesgue
   measure to their exact chart image with the original factor.
-- `GL-W38-A05-CHANGE-22` depends on CHANGE-15 and CHANGE-21. In
-  `General/PhysicalChart.lean`, derive integrability and exact
-  integral scaling over the source region and its actual real chart
-  image using the newly checked restricted measure law.
+- `GL-W38-A05-CHANGE-22` depends on CHANGE-15 and CHANGE-21.
+  Both chart arities transport integrability and actual Lebesgue
+  integrals over an original region and its exact chart image.
+- `GL-W38-A05-CHANGE-23` depends on CHANGE-18 and CHANGE-22. In
+  `General/PhysicalChart.lean`, use the normalized diffusion law
+  over the exact original region and image. Prove equality of the
+  actual restricted weak forms for the matched fields.
 - `GL-W38-SCI01-SCOPE` selects the actual real support denoted by
   an admitted axis on either side of an original temporal conversion.
   The contract is `scicert-temporal-target-conversion/0.1`.
