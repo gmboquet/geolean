@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A01-RARE-CHANGE-02"
+      "GL-W44-A01-RARE-CHANGE-03"
     ],
-    "exit_evidence": "Audited mean expectation and exact normalized variance on the selected finite sample product.",
-    "procedure": "Define the finite sample mean over the exact proposal product coordinates. Use sum and scalar transport for mean, L2 and variance, and prove the variance is the single-draw variance divided by the positive registered count.",
+    "exit_evidence": "Audited non-enumerative probability bound on missing the target under explicit moment, radius, support and enclosure hypotheses.",
+    "procedure": "Use the bounded second moment and Chebyshev to bound the sample mean deviation. Compose with numerically enclosed values on every execution and probability clipping under the exact same product proposal law.",
     "source": "lean/GeoLean/Statistics/ImportanceMoment.lean",
-    "task": "GL-W44-A01-RARE-CHANGE-03"
+    "task": "GL-W44-A01-RARE-CHANGE-04"
   },
   "event_local_support_and_likelihood_expectation": {
     "audit": {
@@ -59,6 +59,56 @@
     "task": "GL-W44-A01-RARE-CHANGE-01"
   },
   "format": "geolean-local-unbounded-importance/1",
+  "iid_sample_mean_with_exact_moments": {
+    "audit": {
+      "GeoLean.Statistics.ImportanceMoment.EventDensity.mean_expectation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ImportanceMoment.EventDensity.mean_memLp": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ImportanceMoment.EventDensity.mean_value": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ImportanceMoment.EventDensity.mean_variance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "763c9ea6095561420a8a94905d112440f52ebbad",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44ImportanceMean.olean PROJECT/lean/GeoLean/Statistics/ImportanceMoment.lean",
+    "compiled_object_sha256": "sha256:1175f7d176ae40c20849fda2945b5eae381b0c05f217b8bccf7299244c35ca77",
+    "depends_on": [
+      "GL-W44-A01-RARE-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Statistics/ImportanceMoment.lean",
+    "source_sha256": "sha256:2f2256fe3c4ffb323d5a24cdf581df33dba2c697b42a48b12233d734e223770c",
+    "statement": "The sample mean is the exact normalized sum of the selected proposal coordinates. It remains square integrable, has expectation equal to the target probability and has variance exactly equal to single-draw variance divided by the positive count.",
+    "task": "GL-W44-A01-RARE-CHANGE-03"
+  },
   "proposal_coordinate_transport_and_independence": {
     "audit": {
       "GeoLean.Statistics.ImportanceMoment.EventDensity.draw_expectation": {

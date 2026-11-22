@@ -6,7 +6,7 @@ import Mathlib.Probability.Moments.Variance
 namespace GeoLean.Statistics.ImportanceMoment
 
 open MeasureTheory ProbabilityTheory Set
-open scoped ENNReal
+open scoped ENNReal BigOperators
 
 variable {Ω : Type*} [MeasurableSpace Ω]
 
@@ -79,6 +79,43 @@ theorem EventDensity.draw_independent {target proposal : Measure Ω} [IsProbabil
   iIndepFun_pi (μ := fun _ : Fin n => proposal) (X := fun _ => witness.weight)
     (fun _ => witness.weight_measurable.aemeasurable)
 
+noncomputable def EventDensity.sampleMean {target proposal : Measure Ω} {event : Set Ω}
+    (witness : EventDensity target proposal event) (n : ℕ) : (Fin n → Ω) → ℝ :=
+  ((n : ℝ)⁻¹) • ∑ i : Fin n, witness.draw i
+
+theorem EventDensity.mean_value {target proposal : Measure Ω} {event : Set Ω}
+    (witness : EventDensity target proposal event) (n : ℕ) (sample : Fin n → Ω) :
+    witness.sampleMean n sample = (∑ i, witness.draw i sample) / (n : ℝ) := by
+  simp only [EventDensity.sampleMean, Pi.smul_apply, Finset.sum_apply, smul_eq_mul, div_eq_mul_inv, mul_comm]
+
+theorem EventDensity.mean_memLp {target proposal : Measure Ω} [IsProbabilityMeasure proposal] {event : Set Ω}
+    (witness : EventDensity target proposal event) (square : MemLp witness.weight 2 proposal) (n : ℕ) :
+    MemLp (witness.sampleMean n) 2 (Importance.samples proposal n) :=
+  (memLp_finset_sum' Finset.univ (fun i _ => witness.draw_memLp square (i : Fin n))).const_smul _
+
+theorem EventDensity.mean_expectation {target proposal : Measure Ω} [IsProbabilityMeasure proposal] {event : Set Ω}
+    (witness : EventDensity target proposal event) (square : MemLp witness.weight 2 proposal)
+    {n : ℕ} (positive : 0 < n) :
+    (∫ sample, witness.sampleMean n sample ∂Importance.samples proposal n) = target.real event := by
+  have countNonzero : (n : ℝ) ≠ 0 := by exact_mod_cast positive.ne'
+  simp only [EventDensity.sampleMean, Pi.smul_apply, Finset.sum_apply]
+  rw [integral_smul, integral_finset_sum Finset.univ (fun i _ => (witness.draw_memLp square i).integrable (by norm_num))]
+  simp_rw [witness.draw_expectation, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+    smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ countNonzero, one_mul]
+
+theorem EventDensity.mean_variance {target proposal : Measure Ω} [IsProbabilityMeasure proposal] {event : Set Ω}
+    (witness : EventDensity target proposal event) (square : MemLp witness.weight 2 proposal)
+    {n : ℕ} (positive : 0 < n) :
+    variance (witness.sampleMean n) (Importance.samples proposal n) =
+      variance witness.weight proposal / (n : ℝ) := by
+  have countNonzero : (n : ℝ) ≠ 0 := by exact_mod_cast positive.ne'
+  have summed := IndepFun.variance_sum (s := (Finset.univ : Finset (Fin n)))
+    (X := fun i => witness.draw i) (fun i _ => witness.draw_memLp square i)
+    (fun _ _ _ _ different => (witness.draw_independent n).indepFun different)
+  rw [EventDensity.sampleMean, variance_smul, summed]
+  simp_rw [witness.draw_variance, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  field_simp [countNonzero]
+
 #print axioms EventDensity.weight_measurable
 #print axioms EventDensity.event_local_support
 #print axioms EventDensity.no_missing_target_mass
@@ -87,5 +124,9 @@ theorem EventDensity.draw_independent {target proposal : Measure Ω} [IsProbabil
 #print axioms EventDensity.draw_variance
 #print axioms EventDensity.draw_expectation
 #print axioms EventDensity.draw_independent
+#print axioms EventDensity.mean_value
+#print axioms EventDensity.mean_memLp
+#print axioms EventDensity.mean_expectation
+#print axioms EventDensity.mean_variance
 
 end GeoLean.Statistics.ImportanceMoment
