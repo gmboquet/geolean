@@ -277,6 +277,137 @@ theorem CheckedRun.errors_enclosed {schedule : ScheduledModel} {run : RecordedRu
         point.channels.total i ≤ schedule.maximumError i :=
   checked.trace.claim_sound.2
 
+structure Work where
+  drawCalls : ℕ
+  solverSteps : ℕ
+  deriving DecidableEq
+
+def Work.Fits (observed limit : Work) : Prop :=
+  observed.drawCalls ≤ limit.drawCalls ∧ observed.solverSteps ≤ limit.solverSteps
+
+instance (observed limit : Work) : Decidable (observed.Fits limit) := by
+  unfold Work.Fits
+  infer_instance
+
+inductive SolverFailure where
+  | rejected
+  | timedOut
+  | interrupted
+  deriving DecidableEq
+
+inductive DrawFailure where
+  | cancelledBeforeDraw
+  | sourceRejected
+  deriving DecidableEq
+
+inductive AttemptOutcome where
+  | completed (bit : Bool) (candidate error : ℚ)
+  | solverFailed (bit : Bool) (reason : SolverFailure)
+  | drawFailed (reason : DrawFailure)
+  deriving DecidableEq
+
+def AttemptOutcome.drawBit : AttemptOutcome → Option Bool
+  | .completed bit .. | .solverFailed bit _ => some bit
+  | .drawFailed _ => none
+
+def AttemptOutcome.WorkConsistent (outcome : AttemptOutcome) (work : Work) : Prop :=
+  match outcome with
+  | .completed .. => work.drawCalls = 1 ∧ 0 < work.solverSteps
+  | .solverFailed .. => work.drawCalls = 1
+  | .drawFailed .cancelledBeforeDraw => work.drawCalls = 0 ∧ work.solverSteps = 0
+  | .drawFailed .sourceRejected => work.drawCalls = 1 ∧ work.solverSteps = 0
+
+instance (outcome : AttemptOutcome) (work : Work) : Decidable (outcome.WorkConsistent work) := by
+  cases outcome with
+  | drawFailed reason => cases reason <;> unfold AttemptOutcome.WorkConsistent <;> infer_instance
+  | completed | solverFailed => unfold AttemptOutcome.WorkConsistent; infer_instance
+
+structure Attempt where
+  slot : SourceIndex
+  original : SourceIndex
+  outcome : AttemptOutcome
+  work : Work
+  deriving DecidableEq
+
+structure AttemptPlan where
+  procedure : SourceIndex
+  law : SourceIndex
+  slots : List SourceIndex
+  maximumAttempts : ℕ
+  maximumWork : Work
+  deriving DecidableEq
+
+def AttemptPlan.Valid (plan : AttemptPlan) : Prop :=
+  0 < plan.slots.length ∧ plan.slots.length ≤ plan.maximumAttempts ∧ plan.slots.Nodup
+
+instance (plan : AttemptPlan) : Decidable plan.Valid := by
+  unfold AttemptPlan.Valid
+  infer_instance
+
+structure AttemptTrace where
+  procedure : SourceIndex
+  law : SourceIndex
+  attempts : List Attempt
+
+def AttemptTrace.work (trace : AttemptTrace) : Work :=
+  ⟨(trace.attempts.map (·.work.drawCalls)).sum, (trace.attempts.map (·.work.solverSteps)).sum⟩
+
+def AttemptTrace.Aligned (trace : AttemptTrace) (plan : AttemptPlan) : Prop :=
+  trace.procedure = plan.procedure ∧ trace.law = plan.law ∧ trace.attempts.map Attempt.slot = plan.slots ∧
+    (trace.attempts.map Attempt.original).Nodup
+
+instance (trace : AttemptTrace) (plan : AttemptPlan) : Decidable (trace.Aligned plan) := by
+  unfold AttemptTrace.Aligned
+  infer_instance
+
+def AttemptTrace.Consistent (trace : AttemptTrace) : Prop :=
+  ∀ attempt ∈ trace.attempts, attempt.outcome.WorkConsistent attempt.work
+
+instance (trace : AttemptTrace) : Decidable trace.Consistent := by
+  unfold AttemptTrace.Consistent
+  infer_instance
+
+inductive AttemptRefusal where
+  | invalidPlan
+  | traceMismatch
+  | workInconsistency
+  | workLimit
+  deriving DecidableEq, Repr
+
+structure CheckedAttempts (plan : AttemptPlan) (trace : AttemptTrace) : Type where
+  plan_valid : plan.Valid
+  trace_exact : trace.Aligned plan
+  consistent : trace.Consistent
+  within_budget : trace.work.Fits plan.maximumWork
+
+def checkAttempts (plan : AttemptPlan) (trace : AttemptTrace) :
+    Except AttemptRefusal (CheckedAttempts plan trace) :=
+  if valid : plan.Valid then
+    if aligned : trace.Aligned plan then
+      if consistent : trace.Consistent then
+        if within : trace.work.Fits plan.maximumWork then
+          .ok ⟨valid, aligned, consistent, within⟩
+        else .error .workLimit
+      else .error .workInconsistency
+    else .error .traceMismatch
+  else .error .invalidPlan
+
+theorem CheckedAttempts.all_attempts_retained {plan : AttemptPlan} {trace : AttemptTrace}
+    (checked : CheckedAttempts plan trace) :
+    trace.attempts.length = plan.slots.length ∧ 0 < trace.attempts.length ∧
+      trace.attempts.length ≤ plan.maximumAttempts := by
+  have same : trace.attempts.length = plan.slots.length := by
+    simpa only [List.length_map] using congrArg List.length checked.trace_exact.2.2.1
+  exact ⟨same, same ▸ checked.plan_valid.1, same ▸ checked.plan_valid.2.1⟩
+
+theorem CheckedAttempts.recorded_draw_charged {plan : AttemptPlan} {trace : AttemptTrace}
+    (checked : CheckedAttempts plan trace) {attempt : Attempt} (included : attempt ∈ trace.attempts)
+    (recorded : attempt.outcome.drawBit.isSome = true) : attempt.work.drawCalls = 1 := by
+  have accounting := checked.consistent attempt included
+  cases outcome : attempt.outcome <;>
+    simp_all only [AttemptOutcome.WorkConsistent, AttemptOutcome.drawBit, Option.isSome_some,
+      Option.isSome_none, Bool.false_eq_true]
+
 #print axioms Horizon.positive_duration
 #print axioms CheckedCall.temporal_scope
 #print axioms CheckedCall.static_scope
@@ -284,5 +415,7 @@ theorem CheckedRun.errors_enclosed {schedule : ScheduledModel} {run : RecordedRu
 #print axioms Operator.affine_matrix_exact
 #print axioms CheckedRun.reference_exact
 #print axioms CheckedRun.errors_enclosed
+#print axioms CheckedAttempts.all_attempts_retained
+#print axioms CheckedAttempts.recorded_draw_charged
 
 end GeoLean.Dynamics.ScientificSchedule

@@ -1,12 +1,40 @@
 {
-  "continuation": {
+  "complete_attempt_order_and_resource_bounds": {
+    "audit": {
+      "GeoLean.Dynamics.ScientificSchedule.CheckedAttempts.all_attempts_retained": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ScientificSchedule.CheckedAttempts.recorded_draw_charged": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "37911f6789d79d69362887b7824b3bfa66eff7e4",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43ScientificAttempts.olean PROJECT/lean/GeoLean/Dynamics/ScientificSchedule.lean",
+    "compiled_object_sha256": "sha256:e1671124ab6a35b439f3a626b084b9b799860db96266b178cac77e3b5d041475",
     "depends_on": [
       "GL-W43-LANG01-DF04-CHANGE-03"
     ],
-    "exit_evidence": "Original slot accounting with separate draw/solve work bounds and typed post-draw and missing-draw failures.",
-    "procedure": "Require a fixed original ordered slot for every scheduled call. Preserve the actual draw, solve completion or explicit failure, and original digest. Check exact attempt coverage, consistency with allowed effects and finite abstract work independently of statistical arithmetic.",
     "source": "lean/GeoLean/Dynamics/ScientificSchedule.lean",
+    "source_sha256": "sha256:7da0cf1619f3886aed713338e5777723aff86364ce2e5e021bda74148c52b9c9",
+    "statement": "A selected fixed schedule binds exact unique ordered original attempt slots and source/law identities. The whole trace retains completed solves, original draws with solver failure, and cancellations or source failures before an original draw is available. Abstract draw calls and solver steps are accounted for independently before statistics.",
     "task": "GL-W43-LANG01-DF04-CHANGE-04"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W43-LANG01-DF04-CHANGE-04"
+    ],
+    "exit_evidence": "Audited complete descriptive interval using all draw slots, typed missing-draw result, and trace-preserving statistical semantics.",
+    "procedure": "Bind each successful draw/solve outcome to the checked terminal component and numerical error. Project observed bits into the existing fixed-count Bernoulli report with support-wide fallback for solver failures; mark missing original draws incomplete without closing the attempt ledger.",
+    "source": "lean/GeoLean/Dynamics/ScientificSchedule.lean",
+    "task": "GL-W43-LANG01-DF04-CHANGE-05"
   },
   "format": "geolean-local-scientific-schedule/1",
   "original_coupled_run_reference_and_error": {
