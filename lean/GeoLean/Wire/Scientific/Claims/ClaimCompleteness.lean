@@ -104,7 +104,7 @@ private theorem mapM_same_inputs {α β : Type} (encode : α → β) (decode : �
     · exact accepted.1
     · exact ih (by simpa using accepted.2) item tail
 
-private theorem foldrMaximum_lt {values : List Nat} {fuel : Nat} (positive : 0 < fuel)
+theorem foldrMaximum_lt {values : List Nat} {fuel : Nat} (positive : 0 < fuel)
     (bounded : ∀ height ∈ values, height < fuel) : values.foldr max 0 < fuel := by
   induction values with
   | nil => exact positive
