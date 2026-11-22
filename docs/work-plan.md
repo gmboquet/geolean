@@ -1958,7 +1958,12 @@ formal consumers and preserve original theorem statements and provenance.
   proof. The joint success is 17/20 and the inflated product is 171/200.
 - `GL-W44-A01-RARE-SCOPE` uses DEPENDENCE-AUDIT. Specify event-local
   change of measure, square-integrable unbounded weights and the exact
-  scope of the numerical and conditional probability guarantees.
+  scope of the numerical and conditional probability guarantees in the
+  [rare-event evidence ledger](../release/formal-handoffs/GL-W44-A01/local-unbounded-importance.json).
+- `GL-W44-A01-RARE-CHANGE-01` uses RARE-SCOPE. Bind the density to the
+  original target measure restricted to the selected event. Show local
+  absolute continuity and prove the finite density's expectation equals
+  the target event probability.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
