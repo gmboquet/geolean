@@ -1,9 +1,43 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W42-SCI01-CHANGE-01"
+    ],
+    "exit_evidence": "A local error statement requiring the actual donor-to-target assumptions beyond the conserved budget.",
+    "procedure": "Derive the exact receiver average error using independent bounds for each positively overlapping donor relative to the selected receiving target.",
+    "source": "lean/GeoLean/FEM/ConservativeCellTransfer.lean",
+    "task": "GL-W42-SCI01-CHANGE-02"
+  },
+  "exact_remap_conservation_and_nonnegative_field": {
+    "audit": {
+      "GeoLean.FEM.ConservativeCellTransfer.Weights.remap_conserves_integral": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.ConservativeCellTransfer.Weights.remap_nonnegative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "640491aeb3c2c607e380c6298d4cef270432d2aa",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W42ConservativeCellTransfer.olean PROJECT/lean/GeoLean/FEM/ConservativeCellTransfer.lean",
+    "compiled_object_sha256": "sha256:26384481a26d8fbd95500feb561a6332b929f9957521f9e816543f079cc71e7a",
+    "depends_on": [
       "GL-W42-SCI01-SCOPE"
     ],
-    "procedure": "Define the finite exact overlap transfer. Use nonnegative overlaps and independently checked source- and destination-volume sums to prove mass conservation and positivity.",
+    "source": "lean/GeoLean/FEM/ConservativeCellTransfer.lean",
+    "source_sha256": "sha256:f5e332fb04b4f10e54c72b65cd39b23c76853ff171f7799c3e40205c6613bf40",
+    "statement": "Exact nonnegative balancing overlaps between positive source and receiver cell volumes preserve the original field's measure-weighted total and nonnegative receiver averages.",
     "task": "GL-W42-SCI01-CHANGE-01"
   },
   "format": "geolean-local-conservative-cell-transfer/1",
