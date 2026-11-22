@@ -42,13 +42,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A02-CHANGE-02",
-      "GL-W38-A02-CHANGE-03"
+      "GL-W38-A02-CHANGE-03",
+      "GL-W38-A02-CHANGE-04"
     ],
-    "exit_evidence": "A named nonvacuous world-to-target theorem with exact model and explicit realization premises.",
-    "procedure": "Require a world-to-model realization that maps each inhabitant to an actual variational solving state. Compose it with the typed output map to certify at least one realized target value on the selected model.",
-    "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-A02-CHANGE-04"
+    "exit_evidence": "Named positive world realization and negative inconsistent-world proof fixtures.",
+    "procedure": "Map the inhabited real world into solving states of the zero model and recover an actual target value. Prove that no inhabited world can realize the inconsistent input model.",
+    "source": "tests/lean/accept/VariationalTargetModes.lean",
+    "task": "GL-W38-A02-CHANGE-05"
   },
   "distinct_output_mode": {
     "audit": {
@@ -127,5 +127,38 @@
     "source": "tests/lean/accept/VariationalTargetModes.lean",
     "source_sha256": "sha256:38c2cb4cd33803c570cc671d7504a4028b469e8ee44aca27a2f85afbd12009c7",
     "task": "GL-W38-A02-CHANGE-03"
+  },
+  "world_realization": {
+    "audit": {
+      "GeoLean.General.ResolvedVariationalTarget.world_realizes_value": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.VariationalRealization.actual_solution_exists": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "0b303d03f0a4a4fea03b4665ba4e30a49b83f2ce",
+    "build_command": "lake build +GeoLean.General.ScientificTypes",
+    "compiled_object_sha256": "sha256:1e7cd9a2c2ccb215aa5bec2046985b99995f383548f3acf2cc25f9a867fd99de",
+    "depends_on": [
+      "GL-W38-A02-CHANGE-02",
+      "GL-W38-A02-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:7dde07894be3ca440bc1be549844d34b8b4a82254137aa7ff88964bf08a905ba",
+    "statement": "An inhabited world realizes the exact variational model only with an explicit map to its solving states. The typed QoI then reaches an actual member of the same model's selected target.",
+    "task": "GL-W38-A02-CHANGE-04"
   }
 }

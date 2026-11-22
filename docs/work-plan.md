@@ -393,10 +393,13 @@ formal consumers and preserve original theorem statements and provenance.
   actual outputs under the identity QoI. Substituting the identity load
   leaves no solving state and no resolved target.
   [Variational fixtures](../tests/lean/accept/VariationalTargetModes.lean)
-- `GL-W38-A02-CHANGE-04` uses CHANGE-02 and CHANGE-03. In
-  `General/ScientificTypes.lean`, require a map from the selected world's
-  inhabitants to actual solving states of the exact model. Compose the
-  map with the typed QoI and audit that it realizes a target value.
+- `GL-W38-A02-CHANGE-04` introduces `VariationalRealization`. An
+  inhabited world yields an actual target value through a checked map to
+  the original model's solving states.
+- `GL-W38-A02-CHANGE-05` uses CHANGE-03 and CHANGE-04. In
+  `VariationalTargetModes.lean`, construct a realizing world for the zero
+  model. Prove that the inconsistent model has no realization in any
+  inhabited world. Audit both cases.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
