@@ -102,7 +102,61 @@ theorem OriginalCertificate.sound {packet request limits bits d requested}
     Meaning packet request limits bits d requested ∧ requested.Holds d :=
   ⟨certificate.source_meaning,meaning_sound certificate.source_meaning⟩
 
+inductive ReplayRefusal where
+  | request | packet | differentProblem | numerical | radius
+  deriving DecidableEq, Repr
+
+private def checkDecoded {packet request limits bits d requested data}
+    (packetRead : decodeBytes (decodePacket bits d) packet limits = some data)
+    (requestRead : decodeBytes (decodeClaim bits d) request limits = some requested) :
+    Except ReplayRefusal (OriginalCertificate packet request limits bits d requested) :=
+  if exactProblem : data.model = requested.model ∧ data.candidate = requested.candidate then
+    if numeric : data.witness.Valid data.model data.candidate d then
+      if widening : data.witness.radius ≤ requested.radius then
+        .ok ⟨data, packetRead, requestRead, exactProblem.1, exactProblem.2, numeric, widening⟩
+      else .error .radius
+    else .error .numerical
+  else .error .differentProblem
+
+/-- Check the original independent claim and witness bytes, with no exact solution input. -/
+def replay (packet request : List UInt8) (limits : Limits) (bits d : Nat) :
+    Except ReplayRefusal (Σ requested, OriginalCertificate packet request limits bits d requested) :=
+  match requestRead : decodeBytes (decodeClaim bits d) request limits with
+  | none => .error .request
+  | some requested =>
+    match packetRead : decodeBytes (decodePacket bits d) packet limits with
+    | none => .error .packet
+    | some _ =>
+      (checkDecoded packetRead requestRead).map fun certificate => ⟨requested, certificate⟩
+
+theorem replay_of_checked_inputs {packet request limits bits d requested data}
+    (packetRead : decodeBytes (decodePacket bits d) packet limits = some data)
+    (requestRead : decodeBytes (decodeClaim bits d) request limits = some requested)
+    (exactModel : data.model = requested.model) (exactCandidate : data.candidate = requested.candidate)
+    (numeric : data.witness.Valid data.model data.candidate d) (widening : data.witness.radius ≤ requested.radius) :
+    (replay packet request limits bits d).toOption.isSome = true := by
+  unfold replay
+  split
+  · rename_i absent
+    rw [requestRead] at absent
+    contradiction
+  · rename_i actual actualRead
+    have same := Option.some.inj (actualRead.symm.trans requestRead)
+    subst actual
+    split
+    · rename_i absent
+      rw [packetRead] at absent
+      contradiction
+    · rename_i actual actualRead
+      have same := Option.some.inj (actualRead.symm.trans packetRead)
+      subst actual
+      have exactProblem : data.model = requested.model ∧ data.candidate = requested.candidate :=
+        ⟨exactModel, exactCandidate⟩
+      rw [checkDecoded, dif_pos exactProblem, dif_pos numeric, dif_pos widening]
+      rfl
+
 #print axioms GeoLean.FEM.Source.Wire.OriginalCertificate.source_meaning
 #print axioms GeoLean.FEM.Source.Wire.meaning_sound
 #print axioms GeoLean.FEM.Source.Wire.OriginalCertificate.sound
+#print axioms replay_of_checked_inputs
 end GeoLean.FEM.Source.Wire
