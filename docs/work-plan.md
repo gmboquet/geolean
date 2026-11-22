@@ -1456,8 +1456,10 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W42-A04-CHANGE-01` uses SCOPE. The same exact selected mesh,
   material, boundary, loads and QoI determine the assembled and
   continuous domains and their volume measure.
-- `GL-W42-A04-CHANGE-02` uses CHANGE-01. Bind that resolved physical
-  context and the actual enclosure to the same two original byte inputs.
+- `GL-W42-A04-CHANGE-02` uses CHANGE-01. Both original documents
+  are tied to the exact resolved physical context and real enclosures.
+- `GL-W42-A04-CHANGE-03` uses CHANGE-02. Generate and audit the
+  composed proof through the normal certificate entry points.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

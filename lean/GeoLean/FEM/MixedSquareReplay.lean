@@ -133,6 +133,11 @@ def FromOriginal (bits : Nat) (reportBytes requestBytes : List UInt8) (claim : C
     Grammar.ByteDocument reportBytes report ∧ Grammar.ByteDocument requestBytes request ∧
       Checks bits report request packet claim ∧ Enclosures packet claim
 
+def ResolvedFromOriginal (bits : Nat) (reportBytes requestBytes : List UInt8) (claim : Claim) : Prop :=
+  ∃ report request packet,
+    Grammar.ByteDocument reportBytes report ∧ Grammar.ByteDocument requestBytes request ∧
+      Checks bits report request packet claim ∧ ResolvedContext packet claim ∧ Enclosures packet claim
+
 theorem Checks.enclosures {bits report request packet claim}
     (checked : Checks bits report request packet claim) : Enclosures packet claim := by
   have energy := MixedSquareP1.energy_enclosure packet checked.physical checked.gradient
@@ -155,9 +160,24 @@ theorem original_enclosures {bits reportBytes requestBytes report request packet
     FromOriginal bits reportBytes requestBytes claim :=
   ⟨report, request, packet, reportSource, requestSource, checked, checked.enclosures⟩
 
+theorem resolved_original_enclosures {bits reportBytes requestBytes report request packet claim}
+    (reportSource : Grammar.ByteDocument reportBytes report)
+    (requestSource : Grammar.ByteDocument requestBytes request)
+    (checked : Checks bits report request packet claim) :
+    ResolvedFromOriginal bits reportBytes requestBytes claim :=
+  ⟨report, request, packet, reportSource, requestSource, checked, checked.resolved_context, checked.enclosures⟩
+
+theorem ResolvedFromOriginal.source_enclosures {bits reportBytes requestBytes claim}
+    (resolved : ResolvedFromOriginal bits reportBytes requestBytes claim) :
+    FromOriginal bits reportBytes requestBytes claim := by
+  obtain ⟨report, request, packet, reportSource, requestSource, checked, _, enclosed⟩ := resolved
+  exact ⟨report, request, packet, reportSource, requestSource, checked, enclosed⟩
+
 #print axioms Checks.enclosures
 #print axioms Checks.resolved_context
 #print axioms replay_sound
 #print axioms original_enclosures
+#print axioms resolved_original_enclosures
+#print axioms ResolvedFromOriginal.source_enclosures
 
 end GeoLean.FEM.MixedSquareReplay
