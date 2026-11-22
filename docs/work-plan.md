@@ -1418,8 +1418,10 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W42-A02-FIXTURE-NEGATIVE` uses the positive fixture.
   Wrong ambient dimension, degenerate cell, swapped cell loads and
   an out-of-range pairing index are refused by original byte replay.
-- `GL-W42-A02-AUDIT` uses both replays. Audit the realized geometry,
-  original loads and real weak reliability under the exact scope.
+- `GL-W42-A02-AUDIT` uses both replays. The local audit records
+  the original three-dimensional two-cell geometry, ordered loads,
+  weak reliability and four typed refusals. Exact installed input and
+  the W41-A01 and W38-A01 handoffs remain open.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
