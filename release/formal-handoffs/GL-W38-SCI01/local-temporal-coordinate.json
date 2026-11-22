@@ -1,0 +1,27 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W38-SCI01-SCOPE"
+    ],
+    "exit_evidence": "Lean audits the exact original affine factors, real roundtrips and rational agreement for both orientations.",
+    "procedure": "Extend the existing axis to actual real forward and inverse maps. Use the admitted unit and direction to prove both inverse identities and agreement with the original rational methods.",
+    "source": "lean/GeoLean/General/TemporalTargetSource.lean",
+    "task": "GL-W38-SCI01-CHANGE-01"
+  },
+  "format": "geolean-local-formal-scope/0.1",
+  "remaining_obligations": [
+    "Exact source and destination support equality as real sets",
+    "Uncertain chronology measures and joint ancestry",
+    "Spatial and averaging maps with declared physical and loss premises",
+    "Original upstream request and installed candidate correspondence"
+  ],
+  "scope": {
+    "base_revision": "0ee3ba3a0a676519bd05521d5f95040eefc61bae",
+    "input_contract": "scicert-temporal-target-conversion/0.1",
+    "obligation": "Interpret exact admitted affine axes as invertible maps on actual real coordinates. Prove the exact source and destination support images agree under conversion.",
+    "selection": "Exact original rational target axes and closed supports with canonical years-CE/v1, including forward CE and reversed BP coordinates.",
+    "source": "lean/GeoLean/General/TemporalTargetSource.lean",
+    "source_sha256": "sha256:f5a6757b063c301e3731f79b1fae7d06c97fd10a040b1efc351cb825ca3467c6",
+    "task": "GL-W38-SCI01-SCOPE"
+  }
+}
