@@ -17,6 +17,11 @@ import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
 #check GeoLean.General.ConstitutiveLaw.fluxValue
 #check GeoLean.General.ConstitutiveLaw.flux_unit_from_contraction
 #check GeoLean.General.CoordinateFrame
+#check GeoLean.General.DifferenceTransform
+#check GeoLean.General.DifferenceTransform.apply
+#check GeoLean.General.DifferenceTransform.apply_reverse_apply
+#check GeoLean.General.DifferenceTransform.reverse
+#check GeoLean.General.DifferenceTransform.reverse_apply_apply
 #check GeoLean.General.Domain
 #check GeoLean.General.FiniteLawData
 #check GeoLean.General.FiniteLawData.pmf
@@ -73,6 +78,8 @@ import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
 #check GeoLean.General.SteadyConservation.source_matches_divergence
 #check GeoLean.General.SteadyConservation.spatial_residual_iff
 #check GeoLean.General.TensorType
+#check GeoLean.General.TensorType.check_accepts
+#check GeoLean.General.TensorType.check_source
 #check GeoLean.General.TensorType.contract?
 #check GeoLean.General.TensorType.contractValue
 #check GeoLean.General.TensorType.contractValue_coordinate
@@ -88,6 +95,8 @@ import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
 #check GeoLean.General.VariationalRealization
 #check GeoLean.General.VectorType
 #check GeoLean.General.VectorType.Carrier
+#check GeoLean.General.VectorType.check_accepts
+#check GeoLean.General.VectorType.check_source
 #check GeoLean.General.VectorType.substitute_preserves_shape
 #check GeoLean.General.World
 #check GeoLean.General.admitted_world_is_nonempty

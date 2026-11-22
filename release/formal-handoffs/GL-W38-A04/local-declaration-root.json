@@ -138,6 +138,25 @@
     "source_sha256": "sha256:8e8725e09db87ffcf273a0347278b294f98eef7f22f936af8159a56cee56be4f",
     "task": "GL-W38-A04-CHANGE-20"
   },
+  "actual_difference_and_typed_indices_matrix": {
+    "base_revision": "f01cf61441a2a4826f57dcb846984f31c87eef10",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-35",
+      "GL-W38-A04-CHANGE-36",
+      "GL-W38-A01-CHANGE-79"
+    ],
+    "matrix_resolution": {
+      "command": "lake env lean -j 1 --tstack=65536 -o W38MatrixDifferenceTensor.olean tests/lean/accept/DeclarationRootMatrix.lean",
+      "constructors": 21,
+      "declarations_adapters_and_roots_resolved": 148,
+      "diagnostic_sha256": "sha256:db6e721f4a498dea0dc991b97a45686704e9f10d7a3a5810f40948695bece3bd",
+      "fixture_sha256": "sha256:7b697738f07f2edb043058b6dac7e50568a344d50fde42de1cd92d62dc9cd009",
+      "matrix_sha256": "sha256:d494ffe756d79a36855d3b1e33590fde34af76d485cdd8ae21c52f1ce9363824",
+      "object_sha256": "sha256:47bb0013b041e90a9dd3a4e54112700f3046a22bddec9753f72d26fe4ee45711"
+    },
+    "scope": "The existing frame, vector and tensor rows now resolve actual inverses and original type checks. The associated original installed sources and candidate declaration matching remain open.",
+    "task": "GL-W38-A04-CHANGE-37"
+  },
   "actual_finite_probability_mass": {
     "audit": {
       "GeoLean.General.ProbabilityLaw.checked_mass_values": {
@@ -474,14 +493,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-35",
-      "GL-W38-A04-CHANGE-36",
-      "GL-W38-A01-CHANGE-79"
+      "GL-W38-A04-CHANGE-37",
+      "GL-W38-A01-CHANGE-81"
     ],
-    "exit_evidence": "Resolve every added exact name, update the construction rows and preserve the remaining installed-source requirements.",
-    "procedure": "Add the exact original difference transform round trips and vector and tensor source-index checkers to the declaration matrix.",
+    "exit_evidence": "Resolve the exact normal-path declarations and retain the separate installed candidate inputs.",
+    "procedure": "Bring the exact existing vector wire adapter and canonical dimension link into the vector constructor row.",
     "source": "tests/lean/accept/DeclarationRootMatrix.lean",
-    "task": "GL-W38-A04-CHANGE-37"
+    "task": "GL-W38-A04-CHANGE-38"
   },
   "difference_transform_round_trips": {
     "audit": {
