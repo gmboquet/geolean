@@ -1,13 +1,11 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W42-PIL01-SCOPE",
+      "GL-W42-PIL01-FIXTURE-POSITIVE",
       "GL-W42-PIL01-CHANGE-03"
     ],
-    "exit_evidence": "An executable first-order periodic scalar fixture through actual flux, positivity and wet/dry classification.",
-    "procedure": "Replay three exact periodic cells with one initially dry, Courant one half, preserved total and computed entropy. Check the independent original field, actual dry-cell inflow, and complete final report.",
-    "source": "tests/lean/accept/FiniteVolumeTransport.lean",
-    "task": "GL-W42-PIL01-FIXTURE-POSITIVE"
+    "procedure": "Refuse supercritical Courant input, foreign source clock, wrong stencil, invented dry outflow, incorrect wet/dry flag and a different endpoint vector with the same total and lower entropy.",
+    "task": "GL-W42-PIL01-FIXTURE-NEGATIVE"
   },
   "exact_periodic_method_and_full_state_report": {
     "audit": {
@@ -132,6 +130,76 @@
     "source_sha256": "sha256:77771687d09a896f8be546cc6915774c918f411d733a10abd9f93a42d277782a",
     "statement": "The original width, elapsed time and nonnegative velocity determine the exact Courant parameter. The upwind update satisfies its actual incoming-minus-outgoing balance and preserves nonnegative states below the admissible cap.",
     "task": "GL-W42-PIL01-CHANGE-01"
+  },
+  "positive_fixture": {
+    "audit": {
+      "GeoLean.FiniteVolumeTransportFixture.actual_dry_cell_balance_uses_incoming_flux": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteVolumeTransportFixture.actual_entropy_dissipation_under_original_courant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteVolumeTransportFixture.conservative_and_quadratic_entropy_checked": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteVolumeTransportFixture.exact_admitted_report_matches": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteVolumeTransportFixture.exact_original_periodic_step_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteVolumeTransportFixture.initially_dry_cell_wets_with_no_outflow": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "161b078521e224f3fdd212d211d2c72e18d1f8c7",
+    "command": "Under the pinned Lake environment and isolated GeoLean import tree, lean -j 1 --tstack=65536 --root=w41-evidence -o W42FiniteVolumePositive.olean w41-evidence/tests/lean/accept/FiniteVolumeTransport.lean",
+    "depends_on": [
+      "GL-W42-PIL01-SCOPE",
+      "GL-W42-PIL01-CHANGE-03"
+    ],
+    "diagnostic_sha256": "sha256:0b26962cf8fe9da3cc3f31f316257f68d0201762a4c7ce0f943f38134eef2c05",
+    "object_sha256": "sha256:f358e920fe7c486d53996496b7cca625d8708bcb06ebe01f73130fc342297182",
+    "scope": "The exact periodic scalar step from 4,0,2 gives 3,2,1 with actual initial dry cell zero outflow and checked incoming mass 2, preserved total 6 and quadratic entropy from 20 to 14.",
+    "source": "tests/lean/accept/FiniteVolumeTransport.lean",
+    "source_sha256": "sha256:c0dd29fef08bb4afaffa706c173c8ff605edfbfd74ed8a70300fcdafc436ec8a",
+    "task": "GL-W42-PIL01-FIXTURE-POSITIVE"
   },
   "scope": {
     "contract": "geolean-periodic-scalar-upwind/1",
