@@ -1,4 +1,4 @@
-import GeoLean.General.ScientificTypes
+import GeoLean.General.SourceCorrespondence
 
 namespace GeoLean.FunctionNormSourceFixture
 open GeoLean.General
@@ -32,6 +32,38 @@ theorem non_h1_energy_space_refused :
     (FunctionNorm.check source (space .continuous) .energy (some 2)).isNone = true := by
   decide +kernel
 
+private def finiteSpace : FunctionSpace where
+  source := ⟨"finite-norm-space", 0⟩
+  domain := domain
+  value := ⟨⟨"finite-value", 0⟩, 3, {length := 1}, frame.source.digest, domain.identifier, by decide⟩
+  regularity := .sobolevH1
+  domain_exact := rfl
+
+private def finiteValue : finiteSpace.value.Carrier := fun index =>
+  match index.val with
+  | 0 => 2
+  | 1 => -1
+  | _ => 3
+
+theorem exact_plain_and_weighted_magnitudes :
+    ((FunctionNorm.check source finiteSpace .euclidean none).bind
+        (fun norm => norm.finiteSquaredValue finiteValue)) = some 14 ∧
+      ((FunctionNorm.check source finiteSpace .weightedEuclidean (some 2)).bind
+        (fun norm => norm.finiteSquaredValue finiteValue)) = some 28 := by
+  decide +kernel
+
+theorem changed_nonpositive_weight_refused :
+    (FunctionNorm.check source finiteSpace .weightedEuclidean (some (-1))).isNone = true := by
+  decide +kernel
+
+theorem h1_energy_has_no_finite_euclidean_value :
+    (FunctionNorm.check source finiteSpace .energy (some 2)).map
+        (fun norm => norm.finiteSquaredValue finiteValue) = some none := by
+  decide +kernel
+
+#print axioms exact_plain_and_weighted_magnitudes
+#print axioms changed_nonpositive_weight_refused
+#print axioms h1_energy_has_no_finite_euclidean_value
 #print axioms original_energy_and_euclidean_norms_admitted
 #print axioms zero_energy_weight_refused
 #print axioms missing_weighted_norm_weight_refused
