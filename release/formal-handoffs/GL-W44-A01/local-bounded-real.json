@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A01-BOUNDED-CHANGE-02"
+      "GL-W44-A01-BOUNDED-CHANGE-03"
     ],
-    "exit_evidence": "The original registered bound is applied to the real non-atomic sample, with all typed law and execution premises verified.",
-    "procedure": "Reuse the independent existing bounded-IID source/claim originals. Check their standalone typed proof-witness replay and apply its exact finite risk theorem to the continuous independent law with the actual positive numerical offset.",
+    "exit_evidence": "Adverse controls leave the exact continuous positive replay and mathematical proof unchanged.",
+    "procedure": "Refuse changed claim, target, support, units, count and risk arithmetic. Check that a too-small Taylor proof degree, a discarded numerical radius and a malformed original document fail in their own typed stages.",
     "source": "tests/lean/accept/ContinuousBoundedIID.lean",
-    "task": "GL-W44-A01-BOUNDED-CHANGE-03"
+    "task": "GL-W44-A01-BOUNDED-CHANGE-04"
   },
   "continuous_nonatomic_bounded_real_reference": {
     "audit": {
@@ -86,6 +86,30 @@
     "task": "GL-W44-A01-BOUNDED-CHANGE-02"
   },
   "format": "geolean-local-bounded-real/1",
+  "original_bounded_real_continuous_application": {
+    "audit": {
+      "GeoLean.ContinuousBoundedIIDFixture.original_bounds_apply_to_a_continuous_sample": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "104516a69ca83bf68471874a2e9bc879e49b452a",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44ContinuousBoundedFixture.olean tests/lean/accept/ContinuousBoundedIID.lean",
+    "depends_on": [
+      "GL-W44-A01-BOUNDED-CHANGE-02"
+    ],
+    "diagnostic_sha256": "sha256:9d963872ad842bd761d72cba0f40480b3f65df2f6d5591b3786f157e1d6f3785",
+    "object_sha256": "sha256:f5c6abe8db7f1b3432f5fe57c54d2f015dd4d6a0bbffc15dcb651c6339af59c7",
+    "scope": "The retained original request and witness replay exact count 1000 and degree four. The proved conditional theorem applies to independent non-atomic uniform coordinates with exact mean one-half and pointwise numerical offset 1/1000. The resulting interval radius is 51/1000 at repetition risk 1/20.",
+    "source": "tests/lean/accept/ContinuousBoundedIID.lean",
+    "source_sha256": "sha256:7610123561b34785f155293e6516252fd9a2ccf6c521957032b5f239a3cf5c41",
+    "task": "GL-W44-A01-BOUNDED-CHANGE-03"
+  },
   "scope": {
     "depends_on": [
       "GL-W44-A01-RARE-AUDIT"
