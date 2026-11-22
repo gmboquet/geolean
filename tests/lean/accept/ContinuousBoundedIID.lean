@@ -47,6 +47,32 @@ theorem original_bounds_apply_to_a_continuous_sample :
   simpa only [requested, Claim.parameters, claim, parameters, Rat.cast_div, Rat.cast_one,
     Rat.cast_ofNat, Nat.cast_ofNat] using result
 
+private def refusal (packet request : String) (caps : Limits := limits) : Option Failure :=
+  match replay (raw packet) (raw request) caps with
+  | .error failure => some failure
+  | .ok _ => none
+
+#guard refusal packetText (requestText.replace "common-expectation/v1" "upper-quantile/v1") ==
+  some .requestRejected
+#guard refusal (packetText.replace r#""upper": "1/1""# r#""upper": "2/1""#) requestText ==
+  some .claimMismatch
+#guard refusal packetText (requestText.replace r#""count":1000"# r#""count":999"#) == some .claimMismatch
+#guard refusal (packetText.replace r#""degree": 4"# r#""degree": 0"#) requestText == some .invalidWitness
+#guard refusal (packetText.replace r#""degree": 4"# r#""degree": 33"#) requestText == some .packetRejected
+#guard refusal (packetText.replace r#""51/1000""# r#""1/20""#)
+    (requestText.replace r#""51/1000""# r#""1/20""#) == some .invalidWitness
+#guard refusal (packetText.replace r#""risk": "1/20""# r#""risk": "1/100""#)
+    (requestText.replace r#""risk":"1/20""# r#""risk":"1/100""#) == some .invalidWitness
+#guard refusal (packetText.replace r#""lower": "0/1""# r#""lower": "1/1""#)
+    (requestText.replace r#""lower":"0/1""# r#""lower":"1/1""#) == some .invalidWitness
+#guard refusal (packetText.replace r#""1/1000""# r#""-1/1000""#)
+    (requestText.replace r#""1/1000""# r#""-1/1000""#) == some .invalidWitness
+#guard refusal packetText (requestText.replace r#""target":"# r#""observed_membership":true,"target":"#) ==
+  some .requestRejected
+#guard refusal packetText requestText {limits with bytes := 128} == some .requestRejected
+#guard refusal (packetText.replace r#""degree": 4"# r#""degree": 4, "degree": 4"#) requestText ==
+  some .packetRejected
+
 #print axioms original_bounds_apply_to_a_continuous_sample
 
 end GeoLean.ContinuousBoundedIIDFixture
