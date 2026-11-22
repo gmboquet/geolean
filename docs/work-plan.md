@@ -849,10 +849,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-E2E01-CHANGE-05` depends on CHANGE-03 and CHANGE-04.
   Detailed replay preserves the complete original roster order and
   the actual support of every retained date representation.
-- `GL-W38-E2E01-CHANGE-06` depends on CHANGE-05. In
-  `Statistics/E2EChronologyObservations.lean`, apply the owned original
-  byte decoder and prove the original grammar, retained row order, and
-  actual per-date real support.
+- `GL-W38-E2E01-CHANGE-06` depends on CHANGE-05. The owned original
+  decoder retains exact grammar and limits, ordered dates, and each
+  selected real temporal support from the actual context bytes.
+- `GL-W38-E2E01-CHANGE-07` depends on CHANGE-05 and CHANGE-06. In
+  `tests/lean/accept/SharedChronologyContext.lean`, check two ordered
+  exact original date rows. Refuse swapped order and a changed epoch.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.

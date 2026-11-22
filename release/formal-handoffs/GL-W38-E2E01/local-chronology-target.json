@@ -24,12 +24,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-E2E01-CHANGE-05"
+      "GL-W38-E2E01-CHANGE-05",
+      "GL-W38-E2E01-CHANGE-06"
     ],
-    "exit_evidence": "The named original-byte theorem anchors ordered exact roster evidence in the supplied actual context bytes and retains all real supports.",
-    "procedure": "Use the owned byte decoder to persist the exact retained scientific-context original. Prove original-byte grammar and resource admission, original row order and the real support outcome of each original row.",
-    "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
-    "task": "GL-W38-E2E01-CHANGE-06"
+    "exit_evidence": "The pinned fixtures prove ordered original-byte admission, actual canonical support, and the two hostile controls.",
+    "procedure": "Serialize the exact stored context format for two ordered original dates. Check the detailed original-byte replay and exact actual support. Refuse independently swapped order and a changed epoch declaration.",
+    "source": "tests/lean/accept/SharedChronologyContext.lean",
+    "task": "GL-W38-E2E01-CHANGE-07"
   },
   "format": "geolean-local-formal-scope/0.1",
   "original_canonical_chronology_target": {
@@ -157,5 +158,28 @@
     "source_sha256": "sha256:ec265969dc69a322b39cfd90d7f22255509603b161ad699eee9415747809bd2a",
     "statement": "Detailed context replay retains individual original roster rows with their four exact typed targets. Projection recovers the previous name and identity output of the same checked ordered replay.",
     "task": "GL-W38-E2E01-CHANGE-04"
+  },
+  "study_original_context_bytes_support": {
+    "audit": {
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.replayOriginalCoordinates_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f9c0bbc0135c6d13bee563ddb68f9f52fb5c4755",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38E2EOriginalBytesPinned.olean PROJECT/lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "compiled_object_sha256": "sha256:aa9a2d1b6bda3228f604edd149030255da855172de337c02994f6711aac5f120",
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-05"
+    ],
+    "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "source_sha256": "sha256:36680a81356dc5088780abcc2172fefd0b1ab4b206db24e4928965e884d4efec",
+    "statement": "The exact original scientific-context bytes satisfy owned grammar and resource limits, replay the complete ordered chronology roster, and retain actual temporal support in all admitted representations.",
+    "task": "GL-W38-E2E01-CHANGE-06"
   }
 }
