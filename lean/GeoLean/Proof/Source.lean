@@ -324,6 +324,28 @@ def request? (bits fuel : Nat) (value : Value) : Option Request := do
   let assumptions ← array? (reference? "assumption") (← field? f "assumptions")
   if assumptions.Nodup then some ⟨source,index,reference,claim,assumptions⟩ else none
 
+theorem request_source_fields {bits fuel original request}
+    (accepted : request? bits fuel original = some request) :
+    ∃ fields rawClaim,
+      object? ["format","source","index","expected","claim","assumptions"] original = some fields ∧
+      (field? fields "source").bind digest? = some request.source ∧
+      (field? fields "index").bind (natural? 63) = some request.index ∧
+      (field? fields "expected").bind (reference? "certificate") = some request.reference ∧
+      field? fields "claim" = some rawClaim ∧ formula? bits fuel rawClaim = some request.claim ∧
+      (field? fields "assumptions").bind (array? (reference? "assumption")) = some request.assumptions ∧
+      request.assumptions.Nodup := by
+  simp [request?, Option.bind_eq_some_iff] at accepted
+  obtain ⟨fields, originalFields, _, _, _, sourceOriginal, sourceField, source, sourceRead,
+    indexOriginal, indexField, index, indexRead, expectedOriginal, expectedField, expected, expectedRead,
+    rawClaim, claimField, claim, claimRead, assumptionsOriginal, assumptionsField, assumptions,
+    assumptionsRead, unique, rfl⟩ := accepted
+  exact ⟨fields, rawClaim, originalFields,
+    Option.bind_eq_some_iff.mpr ⟨sourceOriginal, sourceField, sourceRead⟩,
+    Option.bind_eq_some_iff.mpr ⟨indexOriginal, indexField, indexRead⟩,
+    Option.bind_eq_some_iff.mpr ⟨expectedOriginal, expectedField, expectedRead⟩,
+    claimField, claimRead, Option.bind_eq_some_iff.mpr ⟨assumptionsOriginal, assumptionsField, assumptionsRead⟩,
+    unique⟩
+
 def selectRoot (bits formulaFuel graphFuel : Nat) (request : Request) (raw : Raw) : Option Selected := do
   if raw.roots[request.index]? = some request.reference then
     let state ← visit bits formulaFuel graphFuel raw request.reference ⟨[],[]⟩
@@ -382,4 +404,5 @@ theorem OriginalCertificate.meanReport_denotation
 #print axioms OriginalCertificate.source_meaning
 #print axioms OriginalCertificate.sound
 #print axioms OriginalCertificate.meanReport_denotation
+#print axioms request_source_fields
 end GeoLean.Proof.Source
