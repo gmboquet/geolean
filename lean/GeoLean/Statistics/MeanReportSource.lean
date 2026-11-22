@@ -14,4 +14,36 @@ def claim? (bits : Nat) (value : Value) : Option MeanReport.Claim := do
     some ⟨procedure,inputs,values,← rational? bits (← field? f "execution_error"),
       ← rational? bits (← field? f "center"),← rational? bits (← field? f "radius")⟩
   else none
+
+theorem claim_source_fields {bits original report} (accepted : claim? bits original = some report) :
+    ∃ fields,
+      object? ["format","procedure","inputs","values","execution_error","center","radius"] original = some fields ∧
+      (field? fields "format").bind (literal? "scicert-mean-report-claim/0.1") = some () ∧
+      (field? fields "procedure").bind (UniformBoxSource.claim? bits) = some report.procedure ∧
+      (field? fields "inputs").bind (array? (array? (rational? bits))) = some report.inputs ∧
+      (field? fields "values").bind (array? (rational? bits)) = some report.values ∧
+      (field? fields "execution_error").bind (rational? bits) = some report.executionError ∧
+      (field? fields "center").bind (rational? bits) = some report.center ∧
+      (field? fields "radius").bind (rational? bits) = some report.radius ∧
+      report.inputs.length ≤ 128 ∧ report.values.length ≤ 128 ∧
+      (report.inputs.all (fun row => row.length ≤ 16)) = true := by
+  simp [claim?, Option.bind_eq_some_iff] at accepted
+  obtain ⟨fields, originalFields, format, formatField, exactFormat, procedureOriginal, procedureField,
+    procedure, exactProcedure, inputsOriginal, inputsField, inputs, exactInputs,
+    valuesOriginal, valuesField, values, exactValues, accepted⟩ := accepted
+  obtain ⟨bounded, errorOriginal, errorField, executionError, exactError, centerOriginal, centerField, center,
+    exactCenter, radiusOriginal, radiusField, radius, exactRadius, rfl⟩ := accepted
+  obtain ⟨marker, exactFormat⟩ := exactFormat
+  cases marker
+  exact ⟨fields, originalFields,
+    Option.bind_eq_some_iff.mpr ⟨format, formatField, exactFormat⟩,
+    Option.bind_eq_some_iff.mpr ⟨procedureOriginal, procedureField, exactProcedure⟩,
+    Option.bind_eq_some_iff.mpr ⟨inputsOriginal, inputsField, exactInputs⟩,
+    Option.bind_eq_some_iff.mpr ⟨valuesOriginal, valuesField, exactValues⟩,
+    Option.bind_eq_some_iff.mpr ⟨errorOriginal, errorField, exactError⟩,
+    Option.bind_eq_some_iff.mpr ⟨centerOriginal, centerField, exactCenter⟩,
+    Option.bind_eq_some_iff.mpr ⟨radiusOriginal, radiusField, exactRadius⟩,
+    bounded.1, bounded.2.1, List.all_eq_true.mpr fun row member => decide_eq_true (bounded.2.2 row member)⟩
+
+#print axioms claim_source_fields
 end GeoLean.Statistics.MeanReportSource
