@@ -1210,9 +1210,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W40-A01-CHANGE-01` depends on SCOPE. The exact profile,
   fixed verifier and authenticated independent reviewer give the same
   admission requirements for either producer origin.
-- `GL-W40-A01-CHANGE-02` depends on CHANGE-01. Implement the
-  executable finite check over that exact profile, review and host
-  authentication result and prove its equivalence.
+- `GL-W40-A01-CHANGE-02` depends on CHANGE-01. The executable
+  check accepts exactly the original matching contract, fixed verifier,
+  independent reviewer and selected current host authentication result.
+- `GL-W40-A01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-02.
+  Call the same checker for both origins with the same original contract
+  and one independently authenticated review.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

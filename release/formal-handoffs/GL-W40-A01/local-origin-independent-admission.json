@@ -1,14 +1,42 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W40-A01-CHANGE-01"
+      "GL-W40-A01-CHANGE-02"
     ],
-    "exit_evidence": "Acceptance is equivalent to the formal requirements, with the same code and identity checks for both origin classifications.",
-    "procedure": "Add an executable finite admission check that consumes the host authentication decision and exact original profile and reviewer identities.",
-    "source": "lean/GeoLean/General/AuthorityEffects.lean",
-    "task": "GL-W40-A01-CHANGE-02"
+    "exit_evidence": "Both forms are admitted by the same formal checker with identical original contract and verifier references.",
+    "procedure": "Use one independently authenticated original profile and fixed verifier. Call the same ordinary gate for its built-in and independent origin forms.",
+    "source": "tests/lean/accept/OriginIndependentProfile.lean",
+    "task": "GL-W40-A01-FIXTURE-POSITIVE"
   },
   "format": "geolean-local-origin-independent-admission/1",
+  "one_exact_profile_gate_executable": {
+    "audit": {
+      "GeoLean.General.ProfileAdmission.check_accepts": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ProfileAdmission.check_preserves_origin": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a255c13f2500a48820c3368ef1b539dcc6d15721",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W40ExactProfileAdmission.olean PROJECT/lean/GeoLean/General/AuthorityEffects.lean",
+    "compiled_object_sha256": "sha256:949e15c922dc0930a18490cf49b5a2a84a79491948144ddac20882aec44fb1ac",
+    "depends_on": [
+      "GL-W40-A01-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/General/AuthorityEffects.lean",
+    "source_sha256": "sha256:67d13892715aa28fa90a18bf8ba0c99f6099530de20602a39155023c34b38e66",
+    "statement": "The executable check accepts exactly matching original profile and immutable verifier, a distinct assigned reviewer and positive host authentication. Its success is identical for either origin classification.",
+    "task": "GL-W40-A01-CHANGE-02"
+  },
   "origin_independent_exact_profile_review": {
     "audit": {
       "GeoLean.General.profileOrigin_preserves_admission": {
