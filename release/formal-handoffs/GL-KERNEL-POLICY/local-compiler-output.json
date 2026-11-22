@@ -113,6 +113,294 @@
     "source_sha256": "sha256:6dbade16f80c1cbd77cc6c1177806ea3d55678fbcb4b06e84988d7fa36d0849b"
   },
   "policy": "A method compilation pins source bytes before execution, observes the same bytes on return, and publishes only a regular object emitted in its fresh staging directory.",
+  "positive_replay": {
+    "checker_build": "sha256:bfd07183214652f7d7b5d4d9314b4fedfc2f582d49d56a1950a1f5df22d83c46",
+    "depends_on": [
+      "GL-KERNEL-POLICY-READY",
+      "GL-KERNEL-POLICY-FIXTURE-POSITIVE"
+    ],
+    "environment": {
+      "external_tcb": [
+        "Python runtime and dependencies",
+        "host OS, loader and hardware"
+      ],
+      "file_bytes": 5175024865,
+      "filesystem_assumption": "trusted administrator; no hostile concurrent filesystem mutation",
+      "imported_binaries_in_tcb": true,
+      "inventory_entries": 48892,
+      "manifest_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+      "platform": {
+        "machine": "arm64",
+        "system": "Darwin"
+      },
+      "publisher_authentication_established": false,
+      "source_rebuild_established": false,
+      "trust_mode": "measured-binary-TCB",
+      "validation": "complete inventory before and after verification session"
+    },
+    "outcomes": {
+      "for_accumulation": {
+        "input_audits": {
+          "GeoLean.Language.V1.CompilerNative.Input.ir_replay": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.meaning_preservation": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.source_bytes": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.source_replay": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.typed_translation": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "method_audits": {
+          "GeoLean.Language.V1.CompilerIteration.translation_preserves": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "method_compilations": [
+          {
+            "exit_code": 0,
+            "module": "GeoLean.Language.V1.CompilerNative",
+            "object_sha256": "sha256:e479e1518a04c79e534ebaca6e56a1458b60a4c9e337208dcdcba7856d0f526f",
+            "source_sha256": "sha256:9c2712a5161e30557975297b5f7ef55041cb310ea4f4b79e1f60dc077cd82f6f"
+          },
+          {
+            "exit_code": 0,
+            "module": "GeoLean.Language.V1.CompilerIteration",
+            "object_sha256": "sha256:4be526f7803ae4a0e39ce7862485000e7e34da4b7f6868190957f90cfe297782",
+            "source_sha256": "sha256:6058da16eddfb6fd2a19d1ed145b368da203b7a40debbc55db25b8e7a0867c0f"
+          }
+        ],
+        "owned_library": {
+          "binding_sha256": "sha256:3e2b2056dbf77879bfcf04775503fb176ac0dbf8fbea7b748f6b1a7a03c2f8b6",
+          "build_origin": "fresh-local-build",
+          "compiled_imports_in_tcb": true,
+          "format": "geolean-owned-library/0.1",
+          "fresh_compilations": 2,
+          "host_pin": null,
+          "input_proof_reused": false,
+          "manifest_sha256": "sha256:e162a363a9d7cbdcd0d30a8ae33d0489883594aca5fd4b38d22b2e747fcf9aad",
+          "modules": 2,
+          "origin": "fresh-local-build",
+          "requested_binding_sha256": "sha256:3e2b2056dbf77879bfcf04775503fb176ac0dbf8fbea7b748f6b1a7a03c2f8b6",
+          "requested_modules": 2
+        },
+        "proof_object_sha256": "sha256:c431d214d30a213b92ecda5ae6ab46991aa170db989ddbd89e78052e5f621cc8",
+        "proof_source_sha256": "sha256:1ce28a3f3964f0a2322e1ec94e5be85da37043122bc0c2d02538109b1dfb097b"
+      },
+      "while_bound_once": {
+        "input_audits": {
+          "GeoLean.Language.V1.CompilerNative.Input.ir_replay": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.meaning_preservation": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.source_bytes": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.source_replay": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.typed_translation": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "method_audits": {
+          "GeoLean.Language.V1.CompilerIteration.translation_preserves": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "method_compilations": [
+          {
+            "exit_code": 0,
+            "module": "GeoLean.Language.V1.CompilerNative",
+            "object_sha256": "sha256:e479e1518a04c79e534ebaca6e56a1458b60a4c9e337208dcdcba7856d0f526f",
+            "source_sha256": "sha256:9c2712a5161e30557975297b5f7ef55041cb310ea4f4b79e1f60dc077cd82f6f"
+          },
+          {
+            "exit_code": 0,
+            "module": "GeoLean.Language.V1.CompilerIteration",
+            "object_sha256": "sha256:4be526f7803ae4a0e39ce7862485000e7e34da4b7f6868190957f90cfe297782",
+            "source_sha256": "sha256:6058da16eddfb6fd2a19d1ed145b368da203b7a40debbc55db25b8e7a0867c0f"
+          }
+        ],
+        "owned_library": {
+          "binding_sha256": "sha256:3e2b2056dbf77879bfcf04775503fb176ac0dbf8fbea7b748f6b1a7a03c2f8b6",
+          "build_origin": "fresh-local-build",
+          "compiled_imports_in_tcb": true,
+          "format": "geolean-owned-library/0.1",
+          "fresh_compilations": 0,
+          "host_pin": null,
+          "input_proof_reused": false,
+          "manifest_sha256": "sha256:e162a363a9d7cbdcd0d30a8ae33d0489883594aca5fd4b38d22b2e747fcf9aad",
+          "modules": 2,
+          "origin": "local-cohort-reuse",
+          "requested_binding_sha256": "sha256:3e2b2056dbf77879bfcf04775503fb176ac0dbf8fbea7b748f6b1a7a03c2f8b6",
+          "requested_modules": 2
+        },
+        "proof_object_sha256": "sha256:267469174806accef1dc91d445d73c8de322b119ca94054233f685b1a638ed6f",
+        "proof_source_sha256": "sha256:2fbe65aae14a3d4f419ce0dfe97b8dfc8572b20cb4e3b8c094b8acb508b7ea92"
+      },
+      "while_exhaustion": {
+        "input_audits": {
+          "GeoLean.Language.V1.CompilerNative.Input.ir_replay": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.meaning_preservation": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.source_bytes": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.source_replay": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.Language.V1.CompilerNative.Input.typed_translation": {
+            "axioms": [
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "method_audits": {
+          "GeoLean.Language.V1.CompilerIteration.translation_preserves": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "method_compilations": [
+          {
+            "exit_code": 0,
+            "module": "GeoLean.Language.V1.CompilerNative",
+            "object_sha256": "sha256:e479e1518a04c79e534ebaca6e56a1458b60a4c9e337208dcdcba7856d0f526f",
+            "source_sha256": "sha256:9c2712a5161e30557975297b5f7ef55041cb310ea4f4b79e1f60dc077cd82f6f"
+          },
+          {
+            "exit_code": 0,
+            "module": "GeoLean.Language.V1.CompilerIteration",
+            "object_sha256": "sha256:4be526f7803ae4a0e39ce7862485000e7e34da4b7f6868190957f90cfe297782",
+            "source_sha256": "sha256:6058da16eddfb6fd2a19d1ed145b368da203b7a40debbc55db25b8e7a0867c0f"
+          }
+        ],
+        "owned_library": {
+          "binding_sha256": "sha256:3e2b2056dbf77879bfcf04775503fb176ac0dbf8fbea7b748f6b1a7a03c2f8b6",
+          "build_origin": "fresh-local-build",
+          "compiled_imports_in_tcb": true,
+          "format": "geolean-owned-library/0.1",
+          "fresh_compilations": 0,
+          "host_pin": null,
+          "input_proof_reused": false,
+          "manifest_sha256": "sha256:e162a363a9d7cbdcd0d30a8ae33d0489883594aca5fd4b38d22b2e747fcf9aad",
+          "modules": 2,
+          "origin": "local-cohort-reuse",
+          "requested_binding_sha256": "sha256:3e2b2056dbf77879bfcf04775503fb176ac0dbf8fbea7b748f6b1a7a03c2f8b6",
+          "requested_modules": 2
+        },
+        "proof_object_sha256": "sha256:fdbb5e40b60218a8c845d3f24dea9b5d3fa973b6ea769da788662cb4e58511d2",
+        "proof_source_sha256": "sha256:7f38f6b24851b777fb8d1c81cf3b2d7dcfdcef29a44af2952613a3bdea7fd116"
+      }
+    },
+    "replay_report_sha256": "sha256:0a6b58ff08ab59fd9ea247bd491b34b19618929030280b05554e2cab2ee93d98",
+    "task": "GL-KERNEL-POLICY-REPLAY-POSITIVE"
+  },
   "readiness": {
     "candidate_revision": "676fefade1eac0115ac67f50393972025041021b",
     "checker_build": "sha256:bfd07183214652f7d7b5d4d9314b4fedfc2f582d49d56a1950a1f5df22d83c46",
