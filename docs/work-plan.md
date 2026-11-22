@@ -2041,9 +2041,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-SEQUENCE-CHANGE-04` uses SEQUENCE-CHANGE-03. The exact
   threshold rule is a valid stopping time with two half-mass branches.
   Its first three proxy sums and confidence radii are independently proved.
-- `GL-W44-A01-SEQUENCE-CHANGE-05` uses SEQUENCE-CHANGE-04. Replay both
-  exact reference originals and prove the selected all-times and stopped
-  risk on the same nonconstant continuous process.
+- `GL-W44-A01-SEQUENCE-CHANGE-05` uses SEQUENCE-CHANGE-04. Both exact
+  original reports replay with the same verified continuous process and
+  the independently registered stopping rule.
+- `GL-W44-A01-SEQUENCE-CHANGE-06` uses SEQUENCE-CHANGE-05. Refuse borrowed
+  fixed-time authority, swapped stopping/law/execution scope, bad schedule
+  and false risk or realized membership.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
