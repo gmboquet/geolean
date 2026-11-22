@@ -1025,7 +1025,8 @@
     "lean/GeoLean/General/ScientificTypes.lean": {
       "source": "scicert/proofs/SciCert/General/ScientificTypes.lean",
       "upstream_sha256": "23e0f55114bf6530d0a18f581f022b8743b8e37c692fe726f81b7980a225926b",
-      "standalone_sha256": "1ad32762b0d088bb27112216bde5c3c1da67f7ff405102883171f5da202323d5"
+      "standalone_sha256": "b1f3a4520949fad82d4d99c1d4eecfbeb7931740a58e611a575ddf82f834e9ae",
+      "adaptation": "Prove that distinct realized variational output values require declared set-valued mode."
     },
     "lean/GeoLean/General/SolverCertificates.lean": {
       "source": "scicert/proofs/SciCert/General/SolverCertificates.lean",

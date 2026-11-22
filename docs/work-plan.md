@@ -376,6 +376,15 @@ formal consumers and preserve original theorem statements and provenance.
   `ScientificDimensionSource.lean`. Verify the exact frame and named
   dimension order. Refuse a malformed frame, swapped kind, and missing
   signature field.
+- `GL-W38-A02-SCOPE` selects the model-defined variational output set in
+  `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
+  [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
+- `GL-W38-A02-CHANGE-01` proves that two distinct values in the actual
+  variational output image force the explicit set-valued mode.
+- `GL-W38-A02-CHANGE-02` depends on CHANGE-01. In
+  `General/ScientificTypes.lean`, recover a nonempty image in both modes
+  and obtain an actual solving state. Prove that a model without
+  solutions cannot carry a resolved target.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
