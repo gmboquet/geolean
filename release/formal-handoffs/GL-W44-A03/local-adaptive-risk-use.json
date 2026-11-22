@@ -1,13 +1,13 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A03-CHANGE-03",
-      "GL-W44-A03-CHANGE-05"
+      "GL-W44-A03-CHANGE-05",
+      "GL-W44-A03-CHANGE-05-WARRANTS"
     ],
-    "exit_evidence": "Two existing continuous source fixtures apply the new ticket transports under the same original method scope and exact risk amount.",
-    "procedure": "Link the existing retained predictable-stop and importance originals to typed adaptive tickets, prove measure/event correspondence and replay their risk bounds without rewriting original source packets.",
-    "source": "tests/lean/accept/PredictableSequence.lean and tests/lean/accept/ImportanceMoment.lean",
-    "task": "GL-W44-A03-CHANGE-05-WARRANTS"
+    "exit_evidence": "Typed controls refuse every changed plan and unsupported actual-study conclusion while the original method and selector proofs still pass.",
+    "procedure": "Independently mutate declared role, attempts, proof identity, method, support and maximum risk, or reported receipt, budget and issuance. Check typed refusal and preserve the issued and declined fixtures.",
+    "source": "tests/lean/accept/AdaptiveRiskUse.lean",
+    "task": "GL-W44-A03-CHANGE-06"
   },
   "format": "geolean-local-adaptive-risk-use-work/1",
   "optional_selection_and_idempotence": {
@@ -211,6 +211,63 @@
     "source_sha256": "sha256:0ec8f74b3613263d3407cc478d38c938e17ef968657af6ee5c200c5d9c821459",
     "statement": "Registered stopping consumes the original predictable certificate, exact filtration, law and registered stop, and transports the bound to the ticket's exact failure event. Importance transport binds count, target and proposal laws, target event, density-support, moment and enclosure originals and requires a measure-preserving selected proposal sample. Acquired sampling needs independently selected originals and a separate measure-preserving correspondence.",
     "task": "GL-W44-A03-CHANGE-03"
+  },
+  "retained_method_warrant_transports": {
+    "base_revision": "0693c5a45755621a31e8661ff1e99e56612174d4",
+    "depends_on": [
+      "GL-W44-A03-CHANGE-03",
+      "GL-W44-A03-CHANGE-05"
+    ],
+    "fixtures": {
+      "importance": {
+        "audit": {
+          "GeoLean.ImportanceMomentFixture.original_importance_bounds_the_adaptive_ticket": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "budget": "9/256",
+        "diagnostic_sha256": "sha256:b186bbf1cdcf90f250aeed2e2edc033996d0345c19cecd436372f7b7376f7a06",
+        "object_sha256": "sha256:42054e99ea63c32008ccf937c4f9737ee017ece3d914c1150b64dced78ca501b",
+        "originals": {
+          "tests/fixtures/adaptive_risk_use/failure-event-importance.json": "sha256:993c1bc40990f6745608745dd84213defabd64b59524b24d8133ac3e0c155e6d",
+          "tests/fixtures/importance_moment/conditional-request.json": "sha256:a482419f967d277562320a414808a8fb60c15ffcd4b1b81ac4a13e2fda87b6df",
+          "tests/fixtures/importance_moment/conditional-risk.json": "sha256:7f2191dffb5085de1ccbe22ed3431945ed8bf672576cae93613198f3be0178ab"
+        },
+        "source": "tests/lean/accept/ImportanceMoment.lean",
+        "source_sha256": "sha256:ad445954c1cc5b5f98a5f58a53e189da488ea786dd9547c8829e43f71c97056b"
+      },
+      "stop": {
+        "audit": {
+          "GeoLean.PredictableSequenceFixture.original_stop_bounds_the_adaptive_ticket": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "budget": "1/20",
+        "diagnostic_sha256": "sha256:3da6744e858faacf56e7a60b499d76834b64d7de60fbc65c12197ea657bc2a8d",
+        "object_sha256": "sha256:1cb68f61f0f4c6da2fccf77a24302fd274a9f2ac9db32e2e18d9a1c440c5589b",
+        "originals": {
+          "tests/fixtures/adaptive_risk_use/failure-event-stopped.json": "sha256:5bcbf8b1e74e68cc6c6bd0c501d5340577009a5c051bc1a1cc9005de8c7a5722",
+          "tests/fixtures/predictable_sequence/stopped-request.json": "sha256:546b49d459dda67233a23f3671504a49b146e610493249508ec7d69140fbb241",
+          "tests/fixtures/predictable_sequence/stopped-risk.json": "sha256:529291cb118734c6206d7316785e71ddbc72113deca6f509c17635883c9fc167"
+        },
+        "source": "tests/lean/accept/PredictableSequence.lean",
+        "source_sha256": "sha256:f80145d58447b57195894b1078f785e5fa02f9fee2391f002f5f0615d9e95433"
+      }
+    },
+    "scope": "The exact registered stop and real unbounded-weight importance originals replay into typed risk tickets under their witnessed laws and failure events. This is method-specific conditional evidence.",
+    "task": "GL-W44-A03-CHANGE-05-WARRANTS"
   },
   "scope": {
     "contract": "geolean-adaptive-risk-use-request/1",

@@ -1,5 +1,6 @@
 import GeoLean.Statistics.ImportanceMomentSource
 import GeoLean.Statistics.PowerLawRareEvent
+import GeoLean.Statistics.AdaptiveRiskWarrants
 
 namespace GeoLean.ImportanceMomentFixture
 
@@ -158,6 +159,43 @@ private def secondDraw := r#",{"lower":"0/1","ordinal":1,"original":"# ++ second
 #guard observedRefusal observedRequest (closedText.replace r#""interval":"# r#""target_covered":true,"interval":"#) ==
   some .reportRejected
 
+private def importanceTicket : AdaptiveRiskUse.Ticket :=
+  ⟨⟨⟨"sha256:993c1bc40990f6745608745dd84213defabd64b59524b24d8133ac3e0c155e6d", 128⟩, ⟨"sha256:7f2191dffb5085de1ccbe22ed3431945ed8bf672576cae93613198f3be0178ab", 812⟩, 9 / 256⟩,
+    .importance selected.count exactScope.targetLaw exactScope.proposalLaw exactScope.event
+      exactScope.densityWarrant exactScope.momentWarrant exactScope.enclosureRule⟩
+
+private theorem original_failure_measurable : MeasurableSet interpreted.failure := by
+  have draw (i : Fin 512) : Measurable ((eventDensity (1 / 16)).draw i) :=
+    (eventDensity (1 / 16)).weight_measurable.comp (measurable_pi_apply i)
+  have lower : Measurable (ImportanceMoment.numericalLower (n := 512) (eventDensity (1 / 16)).draw (selected.radius : ℝ)) := by
+    unfold ImportanceMoment.numericalLower
+    fun_prop
+  have upper : Measurable (ImportanceMoment.numericalUpper (n := 512) (eventDensity (1 / 16)).draw (selected.radius : ℝ)) := by
+    unfold ImportanceMoment.numericalUpper
+    fun_prop
+  exact ((measurableSet_le (measurable_const.max lower) measurable_const).inter
+    (measurableSet_le measurable_const (measurable_const.min upper))).compl
+
+theorem original_importance_bounds_the_adaptive_ticket :
+    Risk.Bound (Importance.samples proposal 512) interpreted.failure (9 / 256 : ℝ) := by
+  let witness : AdaptiveRiskUse.ImportanceWarrant (Ξ := ℝ)
+      importanceTicket (Importance.samples proposal 512) interpreted.failure :=
+    { requestBytes := raw requestText
+      reportBytes := raw riskText
+      limits := limits
+      certificate := checked
+      meaning := interpreted
+      exact_method := rfl
+      exact_warrant_size := by decide +kernel
+      samples := id
+      sample_law := MeasurePreserving.id _
+      failure_measurable := original_failure_measurable
+      exact_event := rfl
+      charged_risk := le_rfl }
+  have bound := witness.bound
+  simpa only [importanceTicket, Rat.cast_div, Rat.cast_ofNat] using bound
+
+#print axioms original_importance_bounds_the_adaptive_ticket
 #print axioms continuous_original_risk
 #print axioms realized_closed_report_excludes_the_true_target
 #print axioms independent_observed_weights

@@ -1,4 +1,5 @@
 import GeoLean.Statistics.ContinuousPredictableSequence
+import GeoLean.Statistics.AdaptiveRiskWarrants
 
 namespace GeoLean.PredictableSequenceFixture
 
@@ -110,6 +111,33 @@ private def changeAll (before after : String) : Option Failure :=
 #guard refusal stopRequest (stopPacket.replace r#""global_risk":"# r#""fixed_target_covered":true,"global_risk":"#) ==
   some .packetRejected
 
+private def stoppedTicket : AdaptiveRiskUse.Ticket :=
+  ⟨⟨⟨"sha256:5bcbf8b1e74e68cc6c6bd0c501d5340577009a5c051bc1a1cc9005de8c7a5722", 119⟩, ⟨"sha256:529291cb118734c6206d7316785e71ddbc72113deca6f509c17635883c9fc167", 909⟩, 1 / 20⟩,
+    .registeredStop exactScope.filtration stopOriginal⟩
+
+theorem original_stop_bounds_the_adaptive_ticket (campaign : AdaptiveRiskUse.Declaration)
+    (sameLaw : exactScope.law = campaign.law) :
+    Risk.Bound UniformUnit.law
+      {observation | (interpreted (.stopped stopOriginal)).misses (stopping observation) observation}
+      (1 / 20 : ℝ) := by
+  let witness : AdaptiveRiskUse.StoppedWarrant campaign stoppedTicket UniformUnit.law
+      {observation | (interpreted (.stopped stopOriginal)).misses (stopping observation) observation} :=
+    { requestBytes := raw stopRequest
+      reportBytes := raw stopPacket
+      limits := limits
+      certificate := stopChecked
+      meaning := interpreted (.stopped stopOriginal)
+      stopping := registered
+      exact_law_original := sameLaw
+      exact_method := rfl
+      exact_warrant_size := by decide +kernel
+      exact_law := rfl
+      exact_event := rfl
+      charged_risk := le_rfl }
+  have bound := witness.bound
+  simpa only [stoppedTicket, Rat.cast_div, Rat.cast_one, Rat.cast_ofNat] using bound
+
+#print axioms original_stop_bounds_the_adaptive_ticket
 #print axioms original_all_times_covers_the_continuous_process
 #print axioms original_registered_stop_uses_the_declared_rule
 

@@ -2127,8 +2127,12 @@ formal consumers and preserve original theorem statements and provenance.
   reports retain three attempts and two risk tickets. The selected failure
   on the continuous reference is 3/20, above both fixed-candidate risks.
 - `GL-W44-A03-CHANGE-05-WARRANTS` uses A03-CHANGE-03 and A03-CHANGE-05.
-  Apply the new typed ticket transport to the retained predictable stop and
-  continuous importance fixtures with their original scope and event law.
+  The original stopped request bounds its exact ticket at 1/20. The
+  original continuous importance request bounds its exact ticket at 9/256
+  with the correct proposal sample law and measurable failure.
+- `GL-W44-A03-CHANGE-06` uses A03-CHANGE-05 and CHANGE-05-WARRANTS. Refuse
+  substituted data, method authority, risk, attempt order, issuance and
+  actual-study claims while retaining the exact original reports.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
