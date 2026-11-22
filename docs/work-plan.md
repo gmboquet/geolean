@@ -377,10 +377,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-24` proves `affineUnit_exact`. It admits the
   original type, scale, and offset fields exactly when the selected unit
   is valid.
-- `GL-W38-A01-CHANGE-25` depends on CHANGE-24. In
-  `Scientific/MeasureSource.lean`, apply the canonical round-trip theorem
-  to the accepted unit. Prove that a decoded difference reading scales
-  without an offset. Audit both original-source claims.
+- `GL-W38-A01-CHANGE-25` proves invertible reference conversion for
+  each accepted original unit. A decoded difference reading uses the
+  scale with zero offset.
+- `GL-W38-A01-CHANGE-26` uses CHANGE-24 and CHANGE-25. In
+  `AffineUnitSource.lean`, replay original point and difference units with
+  the same scale. Verify their reference readings and refuse a shifted
+  difference, zero scale, and a missing point origin.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
