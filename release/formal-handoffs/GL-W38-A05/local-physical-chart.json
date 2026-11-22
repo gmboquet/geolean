@@ -65,12 +65,54 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W38-A05-CHANGE-04",
+      "GL-W38-A05-CHANGE-02"
+    ],
+    "exit_evidence": "A named exact Lebesgue pushforward formula with the original determinant and translation.",
+    "procedure": "Apply the pinned Lebesgue matrix transport theorem and translation invariance to the exact finite coordinate map. Express the actual pushforward factor using the original rational determinant.",
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "task": "GL-W38-A05-CHANGE-05"
+  },
+  "finite_chart_matrix": {
+    "audit": {
+      "GeoLean.General.PhysicalChart.Chart.realMapFin_pair": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.realMatrix_det": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.realMatrix_det_ne_zero": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "90d95d6aeecd54f1b2e293108324aa18dcfe3bbb",
+    "build_command": "lake build +GeoLean.General.PhysicalChart",
+    "compiled_object_sha256": "sha256:bf451537a61dada33f3f0a396f31ca18dca0a7ee3fff56bab6bd2644d747beba",
+    "depends_on": [
       "GL-W38-A05-CHANGE-03",
       "GL-W38-A05-CHANGE-01"
     ],
-    "exit_evidence": "A named matrix input for actual finite-coordinate Lebesgue determinant transport.",
-    "procedure": "Express the exact original real chart on the canonical finite two-axis space. Check row-by-row agreement with the pair representation and identify the exact original nonzero determinant.",
     "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_sha256": "sha256:1ebd5668dccc0202503e7d435762d3201b58e7dd2acf152772007c4c4b06e899",
+    "statement": "The canonical finite coordinate map is exactly the original real chart, and its determinant is exactly the original rational determinant embedded in the reals and remains nonzero.",
     "task": "GL-W38-A05-CHANGE-04"
   },
   "format": "geolean-local-physical-chart/1",
