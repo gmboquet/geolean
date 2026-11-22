@@ -1647,8 +1647,11 @@ formal consumers and preserve original theorem statements and provenance.
   Prove the actual rational residual encloses mobile mass error
   without a restriction on the implicit reaction size.
 - `GL-W43-SCI01-CHANGE-02` uses CHANGE-01. Construct the unique
-  nonnegative real reaction update. Prove the actual product mass,
-  exact concentration constraint and total balance.
+  nonnegative real root, prove consumption does not increase mobile
+  mass, and establish the exact stored product and concentration.
+- `GL-W43-SCI01-CHANGE-03` uses CHANGE-02. Admit exact algebraic
+  concentration and mass balance and check the actual residual.
+  Propagate incoming errors through the nonlinear implicit step.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
