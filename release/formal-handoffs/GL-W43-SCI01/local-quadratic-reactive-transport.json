@@ -147,13 +147,18 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-SCI01-FIXTURE-POSITIVE",
-      "GL-W43-SCI01-FIXTURE-NEGATIVE"
+      "GL-W43-SCI01-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W42-A03-HANDOFF"
     ],
-    "exit_evidence": "Exact candidate-specific local replay record and remaining independent installed premises.",
-    "procedure": "Review the original typed proof and executable controls against the scoped split discretization. Pin every source and fixture step, and list the remaining original scientific inputs, continuum and installed handoffs.",
-    "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
-    "task": "GL-W43-SCI01-AUDIT"
+    "missing": [
+      "Approved spatial and reaction model, source originals and normalized unit correspondence for the actual selected case.",
+      "Continuum discretization, splitting and lag error for the unsplit PDE/ODE/DAE, and broader nonlinear reaction, geometry and event regimes.",
+      "Independent installed observations and GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+    ],
+    "procedure": "Bind approved installed original model, grid, clock, reset and reaction inputs and publish exact source, replay and remaining mathematical premises.",
+    "status": "open",
+    "task": "GL-W43-SCI01-HANDOFF"
   },
   "exact_boundary_reset_projection": {
     "audit": {
@@ -221,6 +226,78 @@
     "task": "GL-W43-SCI01-CHANGE-07"
   },
   "format": "geolean-local-quadratic-reactive-transport/1",
+  "local_audit": {
+    "checked": {
+      "GL-W43-SCI01-CHANGE-01": {
+        "diagnostic_sha256": "sha256:67b2f9f7383101b8ca03db9cfad4af74ea7bb209c31dd5e582e2827eae742cdb",
+        "named_declarations_passed": 3,
+        "source_revision": "524b4c8f1278e3d51a7680f6030efc2b08c81875"
+      },
+      "GL-W43-SCI01-CHANGE-02": {
+        "diagnostic_sha256": "sha256:1ae8369277ac82e9c6611ad35f376b265d66e7e847ef8bdb596c772eadd8b55f",
+        "named_declarations_passed": 2,
+        "source_revision": "f9fbcce2416ccea2a6ffe6dd5e77d435dd025a76"
+      },
+      "GL-W43-SCI01-CHANGE-03": {
+        "diagnostic_sha256": "sha256:bb1eddeb3c5fe06bf04a0d278324286f19a627af9a3a06f6e611acfd331d9bd7",
+        "named_declarations_passed": 2,
+        "source_revision": "57a78ab9ede818ef5bc43f29f8411ef49ff4d86c"
+      },
+      "GL-W43-SCI01-CHANGE-04": {
+        "diagnostic_sha256": "sha256:1e237ba75cb193727d1bafcd11295e702d047c69910e644c9bda838e469daeca",
+        "named_declarations_passed": 2,
+        "source_revision": "1537d4922b16685c96debcaa3d93be929704373a"
+      },
+      "GL-W43-SCI01-CHANGE-05": {
+        "diagnostic_sha256": "sha256:6995c81081d0b3c7df0b9b97b399315d2dd13f1005a217621af85c5a52b05886",
+        "named_declarations_passed": 3,
+        "source_revision": "f9a64255be88e9413a29720d823416905700f339"
+      },
+      "GL-W43-SCI01-CHANGE-06": {
+        "diagnostic_sha256": "sha256:90ac4861106789b689b69134f37e3dfecf13a4d636f11006a109f2e67312289a",
+        "named_declarations_passed": 3,
+        "source_revision": "39012559c59db0f9d0cdb6dc22bbe5ddfc45ad08"
+      },
+      "GL-W43-SCI01-CHANGE-07": {
+        "diagnostic_sha256": "sha256:518400ef0f3291b38532a72cf579cfc879f695984d8d22145c7b18e30f72bdab",
+        "named_declarations_passed": 2,
+        "source_revision": "d70a605f1333797e8bd1e84b9d3ba1e651721d37"
+      },
+      "GL-W43-SCI01-CHANGE-08": {
+        "diagnostic_sha256": "sha256:5ae8129958d9c6333e2f0baf4078dede308f0e31ec61921cd0a097029e73d766",
+        "named_declarations_passed": 2,
+        "source_revision": "8f44a8fa799e4dd573e394a0059c3ce4464033bf"
+      },
+      "GL-W43-SCI01-FIXTURE-NEGATIVE": {
+        "diagnostic_sha256": "sha256:f9b84ef53d47676b1d01389d4ebd4ff0b8c6f5590ec2578023141625088dcac3",
+        "named_declarations_passed": 4,
+        "source_revision": "47153a43b91752d8b379c2a5a4225f82a9156c01"
+      },
+      "GL-W43-SCI01-FIXTURE-POSITIVE": {
+        "diagnostic_sha256": "sha256:c145260b90ce4b247d50173c454930ac43f578c92a0b51489e2f822d23dcf5f6",
+        "named_declarations_passed": 4,
+        "source_revision": "042b33829d457b6b8405ab99d0e5decd8c288f79"
+      }
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "depends_on": [
+      "GL-W43-SCI01-FIXTURE-POSITIVE",
+      "GL-W43-SCI01-FIXTURE-NEGATIVE"
+    ],
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "executable_guards": {
+      "accepted": 1,
+      "expected_refusals": 10
+    },
+    "remaining": [
+      "Approved spatial and reaction model, source originals and normalized unit correspondence for the actual selected case.",
+      "Continuum discretization, splitting and lag error for the unsplit PDE/ODE/DAE, and broader nonlinear reaction, geometry and event regimes.",
+      "Independent installed observations and GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+    ],
+    "scope": "Exact finite periodic upwind plus per-cell backward Euler quadratic reaction and algebraic reset. Checks rely on the original selected typed observations. The real reference is the selected split discretization. Exact field, total mass, local real reference and algebraic concentration radius are established.",
+    "status": "locally_replayed",
+    "task": "GL-W43-SCI01-AUDIT"
+  },
   "negative_transport_subcycle_controls": {
     "audit": {
       "GeoLean.QuadraticReactiveTransportFixture.actual_wet_substep_keeps_its_stiff_residual": {
