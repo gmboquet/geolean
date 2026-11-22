@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-CHANGE-01"
+      "GL-W43-LANG01-CHANGE-02"
     ],
-    "exit_evidence": "Separate exact executable radii and uniform real bounds for both primal and derivative difference.",
-    "procedure": "Prove distinct forward and derivative comparison radii from the exact coefficient discrepancies and admitted closed domain. Keep independent constants and witness obligations.",
+    "exit_evidence": "Executable typed nontemporal scientific declaration with an audited derivative unit and declared obligations.",
+    "procedure": "Define the independent original model and differentiation variable, physical dimensions, closed supported interval, explicit derivative notion and approximation relation. Type the nonapplicable event, implicit and estimator evidence explicitly and reject incompatible scope.",
     "source": "lean/GeoLean/Dynamics/DerivativeMeaning.lean",
-    "task": "GL-W43-LANG01-CHANGE-02"
+    "task": "GL-W43-LANG01-CHANGE-03"
   },
   "format": "geolean-local-derivative-meaning/1",
   "owned_real_quadratic_analytic_derivative": {
@@ -52,5 +52,37 @@
     "source": "lean/GeoLean/Dynamics/DerivativeMeaning.lean",
     "statement": "Implement the SCL-115 nontemporal smooth scalar quadratic profile. Bind the original primal model, exactly one differentiation variable, derivative notion, closed domain, normalized units and explicit analytic approximation relation. Prove the derivative and separate computable forward and derivative errors. Reject fabricated event/reset, implicit-solver or estimator authority.",
     "task": "GL-W43-LANG01-SCOPE"
+  },
+  "separate_uniform_forward_and_derivative_errors": {
+    "audit": {
+      "GeoLean.Dynamics.DerivativeMeaning.Domain.derivative_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DerivativeMeaning.Domain.forward_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f023ab169c5a15a0ca1ae5fb51a515957e84cab1",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43IndependentDerivativeBounds.olean PROJECT/lean/GeoLean/Dynamics/DerivativeMeaning.lean",
+    "compiled_object_sha256": "sha256:f099956c05a347ca6185d82b792b7c925935ce61ffd80f156ff1c99402098a20",
+    "depends_on": [
+      "GL-W43-LANG01-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Dynamics/DerivativeMeaning.lean",
+    "source_sha256": "sha256:8de1d302f98b57408df4543319e7051c53573db38462f66e54cd1651448a8ddb",
+    "statement": "The declared domain controls every real input's absolute extent. Exact coefficient differences give separately computed and proved forward and derivative radii. The constant perturbation contributes only to forward error and the quadratic derivative has its own scaling.",
+    "task": "GL-W43-LANG01-CHANGE-02"
   }
 }

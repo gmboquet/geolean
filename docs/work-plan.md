@@ -1797,9 +1797,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-LANG01-CHANGE-01` uses SCOPE. The original quadratic
   has the computed affine ordinary derivative by the kernel proof.
   Its actual derivative is unique at every selected coordinate.
-- `GL-W43-LANG01-CHANGE-02` uses CHANGE-01. Compute and prove
-  independent uniform forward and derivative losses from the exact
-  coefficient differences over the admitted closed domain.
+- `GL-W43-LANG01-CHANGE-02` uses CHANGE-01. Compute exact separate
+  forward and derivative radii and prove both real bounds throughout
+  the admitted closed domain.
+- `GL-W43-LANG01-CHANGE-03` uses CHANGE-02. Bind exact primal and
+  variable, domain, derivative and approximation notions, normalized
+  dimensions and explicit evidence applicability.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
