@@ -520,10 +520,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A04-CHANGE-04` expands the matrix to all 21 registered
   constructors. Each row records its source declaration, existing
   adapters, candidate consumer roots, and open original binding.
-- `GL-W38-A04-CHANGE-05` uses CHANGE-04 and W38-A01-CHANGE-30. In
-  `Scientific/MeasureSource.lean`, retain the original affine datum's
-  typed unit and rational reading. Bind its canonical reference reading
-  and link the proof to the affine-unit matrix row.
+- `GL-W38-A04-CHANGE-05` proves exact original affine datum admission
+  and reference reading. The matrix links the proof to the affine-unit
+  and measure calculation consumer.
+- `GL-W38-A04-CHANGE-06` depends on CHANGE-05. In
+  `Scientific/MeasureSource.lean`, bind the left, optional right, and
+  result to their exact original datum values. Retain explicit null
+  for the absent right operand.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

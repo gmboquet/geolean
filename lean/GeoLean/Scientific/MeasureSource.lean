@@ -280,6 +280,46 @@ def datum? (bits : Nat) (value : GeoLean.Wire.Value) : Option MeasureCalculation
   let f ← object? ["unit","value"] value
   some ⟨← unit? bits (← field? f "unit"),← rational? bits (← field? f "value")⟩
 
+/-- Exact source fields for the typed unit and original rational reading. -/
+def ExactDatum (bits : Nat) (input : GeoLean.Wire.Value) (datum : MeasureCalculation.Datum) : Prop :=
+  ∃ fields originalUnit originalReading,
+    input = .object fields ∧ List.Perm (fields.map Prod.fst) ["unit", "value"] ∧
+    field? fields "unit" = some originalUnit ∧ ExactUnit bits originalUnit datum.unit ∧
+    field? fields "value" = some originalReading ∧
+      DimensionSource.RationalField bits originalReading datum.value
+
+theorem datum_exact {bits input result} :
+    datum? bits input = some result ↔ ExactDatum bits input result := by
+  cases input with
+  | object fields =>
+    by_cases keys : List.Perm (fields.map Prod.fst) ["unit", "value"]
+    · constructor
+      · intro accepted
+        unfold datum? at accepted
+        obtain ⟨actualFields, readFields, checked⟩ := Option.bind_eq_some_iff.mp accepted
+        have selected : fields = actualFields := by simpa [object?, keys] using readFields
+        subst actualFields
+        obtain ⟨originalUnit, unitField, checked⟩ := Option.bind_eq_some_iff.mp checked
+        obtain ⟨_, readUnit, checked⟩ := Option.bind_eq_some_iff.mp checked
+        obtain ⟨originalReading, readingField, checked⟩ := Option.bind_eq_some_iff.mp checked
+        obtain ⟨_, readReading, built⟩ := Option.bind_eq_some_iff.mp checked
+        cases built
+        exact ⟨fields, originalUnit, originalReading, rfl, keys, unitField, affineUnit_exact.mp readUnit,
+          readingField, DimensionSource.rationalField_exact.mp readReading⟩
+      · rintro ⟨_, originalUnit, originalReading, selected, _, unitField, readUnit, readingField, readReading⟩
+        cases selected
+        cases result
+        simp [datum?, object?, keys, unitField, affineUnit_exact.mpr readUnit,
+          readingField, DimensionSource.rationalField_exact.mpr readReading]
+    · simp [datum?, object?, keys, ExactDatum]
+  | _ => simp [datum?, object?, ExactDatum]
+
+/-- The selected reference reading uses the scale and offset of the admitted original datum. -/
+theorem datum_reference_source {bits input result} (accepted : datum? bits input = some result) :
+    ExactDatum bits input result ∧
+      result.reference.value = (result.unit.scale : ℝ) * (result.value : ℝ) + (result.unit.offset : ℝ) :=
+  ⟨datum_exact.mp accepted, rfl⟩
+
 def calculation? (bits : Nat) (value : GeoLean.Wire.Value) : Option MeasureCalculation.Claim := do
   let f ← object? ["format","operation","left","right","result"] value
   literal? "scicert-measure-calculation/0.1" (← field? f "format")
@@ -307,4 +347,6 @@ def calculation? (bits : Nat) (value : GeoLean.Wire.Value) : Option MeasureCalcu
 #print axioms decodedUnit_reference_roundtrip
 #print axioms decodedDifference_reference_scale
 
+#print axioms datum_exact
+#print axioms datum_reference_source
 end GeoLean.Scientific.MeasureSource
