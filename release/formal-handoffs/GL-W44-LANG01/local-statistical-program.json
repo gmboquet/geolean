@@ -1,14 +1,63 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-SCOPE"
+      "GL-W44-LANG01-CHANGE-01"
     ],
-    "exit_evidence": "Audited disjointness and original stream policy for both declared joint and IID outputs.",
-    "procedure": "Define original typed stochastic program, input partitions and every weighted lane and stream. Check exact root reuse and keep proof-bearing independence separate from distinct seeds.",
+    "exit_evidence": "The kernel verifies all original trace identities and every failed or unattempted slot contributes its original fallback.",
+    "procedure": "Record one exact trace outcome for each frozen slot, with scope and named random-state transitions, timing, stopping prefix and retained full-range fallback. Validate adaptive completion time and declared physical draw alias consistency.",
     "source": "lean/GeoLean/Statistics/StatisticalProgram.lean",
-    "task": "GL-W44-LANG01-CHANGE-01"
+    "task": "GL-W44-LANG01-TRACE-CHANGE-02"
   },
   "format": "geolean-local-statistical-program-work/1",
+  "frozen_stochastic_roles_and_streams": {
+    "audit": {
+      "GeoLean.Statistics.StatisticalProgram.Declaration.exact_stream": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.StatisticalProgram.Declaration.independence_requires_distinct_registered_streams": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.StatisticalProgram.Declaration.selected_input_is_held_out": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.StatisticalProgram.Partitions.held_out_excludes_preparation": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "05b1c2c9c7abe464ef2fdb3e98e427f9a22b2cdf",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44StatisticalProgram.olean PROJECT/lean/GeoLean/Statistics/StatisticalProgram.lean",
+    "compiled_object_sha256": "sha256:013d371764339aee1c5165b146734cea226ad920f61e4f323114a8e5b4057c4a",
+    "depends_on": [
+      "GL-W44-LANG01-SCOPE"
+    ],
+    "source": "lean/GeoLean/Statistics/StatisticalProgram.lean",
+    "source_sha256": "sha256:9d4b3db2fe5018dd04c386ea0a92fc94d3eb8299df31894fa535337a361f049d",
+    "statement": "The original program binds one law, typed estimand, scope and frozen partition, plus an ordered ensemble of nonnegative normalized weights. Each slot resolves to one exact named stream and a held-out original, with its complete fallback band. Independent shape requires distinct physical stream roots and draw coordinates; the later probability interpretation supplies separate actual independence evidence.",
+    "task": "GL-W44-LANG01-CHANGE-01"
+  },
   "remaining_language_routes": [
     {
       "depends_on": [

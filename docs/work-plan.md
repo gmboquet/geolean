@@ -2247,8 +2247,12 @@ formal consumers and preserve original theorem statements and provenance.
   [statistical program ledger](../release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json)
   gives task dependencies and the remaining inference, discovery, measured
   gain and frontier bindings.
-- `GL-W44-LANG01-CHANGE-01` uses LANG01-SCOPE. Check disjoint original
-  roles, exact scheduled ensemble slots and shared or distinct stream roots.
+- `GL-W44-LANG01-CHANGE-01` uses LANG01-SCOPE. The typed original
+  stochastic program binds disjoint fit/calibration and held-out roles,
+  exact random-state stream roots and normalized ordered weights.
+- `GL-W44-LANG01-TRACE-CHANGE-02` uses LANG01-CHANGE-01. Bind every slot's
+  original trace, state and observed scope. Retain attempts, fixed or
+  registered stopping, and the full original fallback.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
