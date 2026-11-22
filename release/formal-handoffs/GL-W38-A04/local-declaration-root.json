@@ -430,12 +430,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-30"
+      "GL-W38-A04-CHANGE-30",
+      "GL-W38-A04-CHANGE-31",
+      "GL-W38-A01-CHANGE-70"
     ],
-    "exit_evidence": "The selected original PMF has its exact individual and outside masses. An incorrect total cannot inhabit the law data witness.",
-    "procedure": "Use the original selected finite law with two actual sample points. Compute their exact mass and zero mass outside the original support. Refuse an altered mass normalization.",
-    "source": "tests/lean/accept/ScientificSpaceSource.lean",
-    "task": "GL-W38-A04-CHANGE-31"
+    "exit_evidence": "The audited pushforward is an actual PMF and its mass at an output is the sum of exactly the original preimage masses.",
+    "procedure": "Map the original actual finite sample law through the supplied typed random-variable function to its exact output carrier. Use the existing PMF map law and retain exact original law and output type on successful variable admission.",
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "task": "GL-W38-A04-CHANGE-32"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",
@@ -448,6 +450,130 @@
     "path": "release/formal-handoffs/GL-W38-A04/declaration-root-matrix.json",
     "sha256": "sha256:d732a8552457a15aad41bdb3832aedcc9d6612722f74e9cdba7d3b333068e4b0",
     "task": "GL-W38-A04-CHANGE-02"
+  },
+  "exact_finite_real_pmf_fixture": {
+    "audit": {
+      "GeoLean.ScientificSpaceSourceFixture.accepted_carrier_is_exact": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_boundary_domain_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_frame_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_law_parameter_boundary_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_law_sample_frame_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_total_mass_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_variable_geometry_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_variable_law_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_variable_unit_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.exact_original_mass_and_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.exact_random_variable_admitted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.exact_space_accepted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.missing_original_law_family_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.original_probability_carriers_admitted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.zero_extent_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "99ff2b575e506071c6281b17100e0d85f1183264",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38ExactPMFFixture.olean tests/lean/accept/ScientificSpaceSource.lean",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-30"
+    ],
+    "diagnostic_sha256": "sha256:c89727301b14406ffb6c85667299e8f803fddcef422284d9bc2db6465886cc1e",
+    "object_sha256": "sha256:6771cde1bf7d488f1e2bd73ae8e897ca45e07f0293bb09b80f459254efe6062d",
+    "scope": "Two original typed sample values have actual masses one quarter and three quarters. The outside sample has mass zero and an alternative total two thirds cannot satisfy the finite-law witness.",
+    "source": "tests/lean/accept/ScientificSpaceSource.lean",
+    "source_sha256": "sha256:95815029db7533f52b1093806463bfcf21fff7aa0812416681ba83728532cb0e",
+    "task": "GL-W38-A04-CHANGE-31"
   },
   "finite_squared_norm_fixture": {
     "audit": {

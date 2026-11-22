@@ -710,9 +710,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A04-CHANGE-30` depends on CHANGE-12, CHANGE-29 and
   `GL-W38-A01-CHANGE-68`. The selected original weights form
   an actual PMF for each typed parameter and preserve each exact mass.
-- `GL-W38-A04-CHANGE-31` depends on CHANGE-30. In the scientific
-  space fixture, check two exact sample masses and zero outside the
-  selected support. Refuse altered total mass.
+- `GL-W38-A04-CHANGE-31` depends on CHANGE-30. The original PMF
+  has masses one quarter and three quarters, and zero mass outside
+  its support. An altered total cannot satisfy the original law.
+- `GL-W38-A04-CHANGE-32` depends on CHANGE-30, CHANGE-31 and
+  `GL-W38-A01-CHANGE-70`. In `General/SourceCorrespondence.lean`,
+  map the actual original law through the typed random variable.
+  Prove the exact preimage mass sum on its declared output.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)

@@ -2,6 +2,7 @@ import GeoLean.General.SourceCorrespondence
 
 namespace GeoLean.ScientificSpaceSourceFixture
 open GeoLean.General
+open scoped BigOperators
 
 private def source : SourceIndex := ⟨"scientific-space", 0⟩
 private def frame : CoordinateFrame := ⟨⟨"frame", 0⟩, "reference", 2⟩
@@ -83,6 +84,74 @@ theorem changed_variable_law_refused :
       lengthUnit).isNone = true := by
   decide +kernel
 
+private def firstSample : originalLaw.sampleSpace.vectorType.Carrier := fun _ => 0
+private def secondSample : originalLaw.sampleSpace.vectorType.Carrier := fun _ => 1
+private def outsideSample : originalLaw.sampleSpace.vectorType.Carrier := fun _ => 2
+private def parameter : originalLaw.parameterSpace.vectorType.Carrier := fun _ => 0
+
+private theorem distinctSamples : firstSample ≠ secondSample := by
+  intro same
+  have reading := congrFun same ⟨0, by decide +kernel⟩
+  norm_num [firstSample, secondSample] at reading
+
+private theorem outsideFirst : outsideSample ≠ firstSample := by
+  intro same
+  have reading := congrFun same ⟨0, by decide +kernel⟩
+  norm_num [outsideSample, firstSample] at reading
+
+private theorem outsideSecond : outsideSample ≠ secondSample := by
+  intro same
+  have reading := congrFun same ⟨0, by decide +kernel⟩
+  norm_num [outsideSample, secondSample] at reading
+
+private noncomputable def support : Finset originalLaw.sampleSpace.vectorType.Carrier := by
+  classical
+  exact {firstSample, secondSample}
+
+private noncomputable def weight (sample : originalLaw.sampleSpace.vectorType.Carrier) : ℚ := by
+  classical
+  exact if sample = firstSample then 1 / 4 else if sample = secondSample then 3 / 4 else 0
+
+private noncomputable def lawData : FiniteLawData originalLaw where
+  support := fun _ => support
+  weight := fun _ => weight
+  nonnegative := by
+    classical
+    intro _ sample
+    unfold weight
+    split <;> norm_num <;> split <;> norm_num
+  normalized := by
+    classical
+    intro _
+    norm_num [support, weight, distinctSamples, distinctSamples.symm]
+  zero_outside := by
+    classical
+    intro _ sample outside
+    have notFirst : sample ≠ firstSample := fun same => outside (by simp [support, same])
+    have notSecond : sample ≠ secondSample := fun same => outside (by simp [support, same])
+    simp [weight, notFirst, notSecond]
+
+theorem exact_original_mass_and_support :
+    lawData.pmf parameter firstSample = ENNReal.ofReal (1 / 4 : ℝ) ∧
+      lawData.pmf parameter secondSample = ENNReal.ofReal (3 / 4 : ℝ) ∧
+      lawData.pmf parameter outsideSample = 0 := by
+  have accepted : ProbabilityLaw.check lawSource "registered-finite" space sampleSpace = some originalLaw :=
+    original_probability_carriers_admitted
+  have masses := (ProbabilityLaw.checked_mass_values accepted lawData parameter).2.2.2.2
+  rw [masses, masses, masses]
+  norm_num [lawData, weight, distinctSamples, distinctSamples.symm, outsideFirst, outsideSecond]
+
+theorem changed_total_mass_refused (candidate : FiniteLawData originalLaw)
+    (sameSupport : candidate.support parameter = support)
+    (first : candidate.weight parameter firstSample = 1 / 3)
+    (second : candidate.weight parameter secondSample = 1 / 3) : False := by
+  classical
+  have total := candidate.normalized parameter
+  rw [sameSupport] at total
+  norm_num [support, distinctSamples, first, second] at total
+
+#print axioms exact_original_mass_and_support
+#print axioms changed_total_mass_refused
 #print axioms exact_random_variable_admitted
 #print axioms changed_variable_unit_refused
 #print axioms changed_variable_geometry_refused
