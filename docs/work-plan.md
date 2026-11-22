@@ -462,10 +462,15 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-51` depends on CHANGE-44 and CHANGE-50. It
   checks both original function-space indices and preserves the full
   source, domain, vector value declaration, and regularity.
-- `GL-W38-A01-CHANGE-52` depends on CHANGE-51. In
-  `tests/lean/accept/FunctionSpaceSource.lean`, accept an original H1
-  function-space declaration and preserve its fields and value carrier.
-  Refuse a changed frame and a changed domain in separate controls.
+- `GL-W38-A01-CHANGE-52` depends on CHANGE-51. The original H1
+  declaration preserves its actual finite carrier and regularity. Separate
+  controls refuse a changed frame and a changed domain.
+  [Function space fixture](../tests/lean/accept/FunctionSpaceSource.lean)
+- `GL-W38-A01-CHANGE-53` depends on CHANGE-23, CHANGE-39 and CHANGE-52.
+  In `General/ScientificTypes.lean`, check the input and output
+  indices of the original scalar Fourier or Darcy law and its
+  original process-specific dimensions. Build the existing law
+  only when the tensor and all typed values satisfy those guards.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
