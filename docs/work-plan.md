@@ -134,6 +134,13 @@ formal consumers and preserve original theorem statements and provenance.
   restored copy. Approval of a new standalone release environment remains
   open.
   [macOS restore record](../release/formal-handoffs/GL-ENV-MACOS/historical-bundle-restore.json)
+- `GL-KERNEL-POLICY-SCOPE` selects method source and object identity for
+  each verifier-owned compiler invocation. `GL-KERNEL-POLICY-CHANGE-01`
+  owns `geolean/core/lean_bridge.py`. Pin the source before invocation,
+  require the same bytes on return, and publish only a fresh regular
+  compiler object from that invocation. Exercise success, source change,
+  and missing output in `tests/test_lean_process_policy.py`. Deployment
+  isolation and platform capacity remain distinct proof-environment tasks.
 - `GL-LIBRARY-LEASE` exercised a locally selected library export, verified
   import and reuse with fresh input proofs, and rejected a wrong pin and a
   substituted compiled object. The record identifies the exact approval
