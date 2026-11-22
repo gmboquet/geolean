@@ -1,8 +1,10 @@
 import GeoLean.General.ScientificTypes
 import GeoLean.General.SolverReplay
+import GeoLean.General.SolverCertificates
 
 namespace GeoLean.General.ScientificSolverAssembly
 open GeoLean.General.LinearSystem GeoLean.General.SolverReplay
+open scoped BigOperators
 
 /-- Independently selected originals for the assembled scientific problem. -/
 structure Sources where
@@ -53,6 +55,40 @@ theorem Checked.scientific_request {Model : Type} {assemble : Model → Option A
     selected.request.denotation :=
   checked.request_exact ▸ checked.solver.solution
 
+def affineValue {n : Nat} (quantity : Affine) (state : Fin n → ℝ) : ℝ :=
+  (quantity.offset : ℝ) + ∑ i, (quantity.weights[i.val]?.getD 0 : ℚ) * state i
+
+noncomputable def affineRadius {n : Nat} (quantity : Affine) (radius : ℚ) : ℝ :=
+  (∑ i : Fin n, |((quantity.weights[i.val]?.getD 0 : ℚ) : ℝ)|) * (radius : ℝ)
+
+/-- Use the original checked affine quantity to derive its algebraic allowance. -/
+noncomputable def Checked.affineAlgebraicError
+    {Model : Type} {assemble : Model → Option Approximation} {selected submitted : Selection Model}
+    {originalPacket originalRequest limits bits result}
+    (checked : Checked assemble selected submitted originalPacket originalRequest limits bits result)
+    (state : Index selected.request.approximation → ℝ)
+    (solves : solution selected.request.approximation state)
+    (quantity : Affine) (recorded : selected.request.approximation.qoi = some quantity) :
+    SolverErrorEvidence
+      (affineValue quantity state - affineValue quantity (fun i => (selected.request.approximation.v i : ℝ))) := by
+  have exact : (Claim.mk selected.request.approximation result.radius).denotation := by
+    rw [← checked.request_exact]
+    exact checked.solver.derivedSolution
+  have enclosure := (exact.2 state solves).2
+  refine .bounded (affineRadius (n := selected.request.approximation.operator.n) quantity result.radius) ?_
+  simpa [qoiBound, recorded, affineValue, affineRadius] using enclosure
+
+theorem Checked.affineAlgebraicError_radius
+    {Model : Type} {assemble : Model → Option Approximation} {selected submitted : Selection Model}
+    {originalPacket originalRequest limits bits result}
+    (checked : Checked assemble selected submitted originalPacket originalRequest limits bits result)
+    (state : Index selected.request.approximation → ℝ)
+    (solves : solution selected.request.approximation state)
+    (quantity : Affine) (recorded : selected.request.approximation.qoi = some quantity) :
+    ((checked.affineAlgebraicError state solves quantity recorded).allowance.map Subtype.val) =
+      some (affineRadius (n := selected.request.approximation.operator.n) quantity result.radius) :=
+  rfl
+
 inductive Refusal where
   | solver (reason : SolverReplay.Refusal)
   | assembly
@@ -91,6 +127,7 @@ theorem replayScientific_checks {Model : Type} [DecidableEq Model] (assemble : M
 
 #print axioms check_accepts
 #print axioms Checked.scientific_request
+#print axioms Checked.affineAlgebraicError_radius
 #print axioms replayScientific_checks
 
 end GeoLean.General.ScientificSolverAssembly
