@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-LIMITS-CHANGE-06"
+      "GL-W43-LANG01-LIMITS-CHANGE-07"
     ],
-    "exit_evidence": "Original-byte adverse controls fail in the expected category, while all five original positives still pass.",
-    "procedure": "Exercise order changes, missing or wrong authority and remainder, observable identity, finite values presented as limits, out-of-regime parameters, and static results that change the pin or introduce a clock.",
+    "exit_evidence": "A local audit with exact original manifests and compiled evidence plus the next independent language scope.",
+    "procedure": "Verify original context references by exact content and retain the fixture and implementation identities, the positive and adverse scope, and open installed or correlated-model claims.",
     "source": "tests/lean/accept/ModelRelationLimits.lean",
-    "task": "GL-W43-LANG01-LIMITS-CHANGE-07"
+    "task": "GL-W43-LANG01-LIMITS-AUDIT"
   },
   "five_separate_original_reference_pairs": {
     "audit": {
@@ -201,6 +201,48 @@
     "source_sha256": "sha256:4b4685286adf4e69b12401f217a4f9a95d0b1e5a896bccc6c84881faf4773993",
     "statement": "The independent selection binds exact source, target, observable map, regime and assumptions. A typed accepted report denotes exactly the selected finite real value, ordered iterated limit, or static feasibility result. The exact profile requires the matching kind of authority and explicit nonapplicability for truncation and correlation.",
     "task": "GL-W43-LANG01-LIMITS-CHANGE-04"
+  },
+  "typed_original_scope_and_authority_controls": {
+    "audit": {
+      "GeoLean.ModelRelationLimitsFixture.independent_finite_reference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ModelRelationLimitsFixture.independent_static_references": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ModelRelationLimitsFixture.ordered_references_differ": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "752f2e9a391fdfbd0f9e5c84fc7fdd2ac5b8acea",
+    "command": "lake env lean -j 1 --tstack=65536 -o W43ModelRelationControls.olean tests/lean/accept/ModelRelationLimits.lean",
+    "depends_on": [
+      "GL-W43-LANG01-LIMITS-CHANGE-06"
+    ],
+    "diagnostic_sha256": "sha256:8543a19dee4ceed40a84f539e3b56135daf5ea6564816e46c924c2615f8a2ea9",
+    "object_sha256": "sha256:aa60953b692f683fa5f2307e4169241c88e639ad1cc9630c78aef1b5b8237513",
+    "scope": "Fifteen original-byte controls reject swapped limit order, a finite value carried as a limit, trend authority, missing and unsupported error scope, changed observable and regime, and false static feasibility or time.",
+    "source": "tests/lean/accept/ModelRelationLimits.lean",
+    "source_sha256": "sha256:4a4d6c24649ec6542d41f609f41788743ac5af18459bad2d57cd83ba4686f3f1",
+    "task": "GL-W43-LANG01-LIMITS-CHANGE-07"
   },
   "unique_noncommuting_real_iterated_limits": {
     "audit": {

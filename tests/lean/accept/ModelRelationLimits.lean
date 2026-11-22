@@ -54,6 +54,50 @@ theorem independent_static_references :
     have report : (StaticSystem.mk 1 0 (some 0)).answer = .infeasible := by decide +kernel
     simpa only [report] using verified
 
+private def refusal (requested submitted : String) : Option Failure :=
+  match replay (raw requested) (raw submitted) limits with
+  | .error failure => some failure
+  | .ok _ => none
+
+private def changeBoth (requested submitted before after : String) : Option Failure :=
+  refusal (requested.replace before after) (submitted.replace before after)
+
+#guard refusal regulatorFirstRequest (regulatorFirstPacket.replace "regulator_then_cutoff"
+    "cutoff_then_regulator") == some .scopeMismatch
+#guard changeBoth regulatorFirstRequest regulatorFirstPacket "regulator_then_cutoff" "cutoff_then_regulator" ==
+  some .reportMismatch
+#guard refusal cutoffFirstRequest (cutoffFirstPacket.replace
+    r#""report":{"kind":"iterated_limit","value":"1/1"}"# r#""report":{"kind":"finite","value":"1/2"}"#) ==
+  some .reportMismatch
+#guard refusal finiteRequest (finitePacket.replace
+    r#""report":{"kind":"finite","value":"1/2"}"# r#""report":{"kind":"iterated_limit","value":"1/2"}"#) ==
+  some .reportMismatch
+#guard changeBoth regulatorFirstRequest regulatorFirstPacket "analytic_limit" "empirical_trend" ==
+  some .authorityMismatch
+#guard changeBoth finiteRequest finitePacket r#""truncation":"not_applicable""# r#""truncation":"unknown""# ==
+  some .unsupportedTruncation
+#guard changeBoth finiteRequest finitePacket r#""correlated_remainder":"not_applicable""#
+    r#""correlated_remainder":"unassessed""# == some .unsupportedRemainder
+#guard refusal finiteRequest (finitePacket.replace r#""correlated_remainder":"not_applicable","# "") ==
+  some .packetRejected
+#guard refusal finiteRequest (finitePacket.replace
+    "1cfea4661170840cd6caac3e7947d1a2e223eb3a1559849b0cf52fbf14167e38"
+    "0cfea4661170840cd6caac3e7947d1a2e223eb3a1559849b0cf52fbf14167e38") == some .scopeMismatch
+#guard refusal finiteRequest (finitePacket.replace
+    "f3f84f3a5c0a12f678180e7cb99eee008b9ef3296e9457183913a8f43d70c363"
+    "03f84f3a5c0a12f678180e7cb99eee008b9ef3296e9457183913a8f43d70c363") == some .scopeMismatch
+#guard changeBoth finiteRequest finitePacket r#""regulator":"1/100""# r#""regulator":"0/1""# ==
+  some .outsideRegime
+#guard refusal feasibleRequest (feasiblePacket.replace r#""fixed_left":null"# r#""fixed_left":"0/1""#) ==
+  some .scopeMismatch
+#guard refusal feasibleRequest (feasiblePacket.replace r#""kind":"static_constraint""#
+    r#""kind":"static_constraint","time":"0/1""#) == some .packetRejected
+#guard refusal feasibleRequest (feasiblePacket.replace
+    r#""kind":"static_solution","left":"1/2","right":"1/2""# r#""kind":"static_infeasible""#) ==
+  some .reportMismatch
+#guard refusal infeasibleRequest (infeasiblePacket.replace r#""kind":"static_infeasible""#
+    r#""kind":"static_solution","left":"1/2","right":"1/2""#) == some .reportMismatch
+
 #print axioms independent_finite_reference
 #print axioms ordered_references_differ
 #print axioms independent_static_references
