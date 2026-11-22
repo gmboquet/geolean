@@ -559,10 +559,13 @@ formal consumers and preserve original theorem statements and provenance.
   matrix rows. Each row retains its unresolved proof and installed
   correspondence.
   [Matrix declaration checks](../tests/lean/accept/DeclarationRootMatrix.lean)
-- `GL-W38-A04-CHANGE-11` uses CHANGE-10 and the W38-A01 contraction
-  fixture. In `General/SourceCorrespondence.lean`, connect the accepted
-  result type to actual vector values of that type. Prove the exact
-  original coordinate sum and update its consumer-root row.
+- `GL-W38-A04-CHANGE-11` binds the accepted tensor result type to
+  actual values in its carrier. Every output row is the exact original
+  matrix-vector sum.
+- `GL-W38-A04-CHANGE-12` depends on CHANGE-11 and the W38-A01 finite
+  space admission theorem. In `General/SourceCorrespondence.lean`,
+  bind the admitted space to the actual vector carrier and preserve its
+  source, shape, unit, frame, and domain.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)

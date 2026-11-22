@@ -2,6 +2,7 @@ import GeoLean.General.ScientificTypes
 
 /-! Exact source/request correspondence and authority-preserving migration. -/
 namespace GeoLean.General
+open scoped BigOperators
 
 structure Request (Claim : Type) where
   source : SourceIndex
@@ -23,6 +24,18 @@ theorem requested_claim_is_denoted {Declaration Claim : Type}
     (request : Request Claim)
     (proof : Correspondence denote declaration request) :
     (denote declaration).2 = request.target := proof.conclusion_exact
+
+/-- Every accepted contraction type has the exact tensor-vector output in its own carrier. -/
+theorem checked_tensor_contraction_values {tensor : TensorType} {vector result : VectorType}
+    (accepted : tensor.contract? vector = some result)
+    (matrix : tensor.Carrier) (input : vector.Carrier) :
+    ∃ (extent : tensor.columns = vector.length) (outputExtent : tensor.rows = result.length)
+      (values : result.Carrier), ∀ row : Fin tensor.rows,
+        values (Fin.cast outputExtent row) =
+          ∑ column : Fin tensor.columns, matrix row column * input (Fin.cast extent column) := by
+  obtain ⟨frame, domain, extent, rfl⟩ := TensorType.contract_exact.mp accepted
+  exact ⟨extent, rfl, tensor.contractValue vector frame domain extent matrix input,
+    tensor.contractValue_coordinate vector frame domain extent matrix input⟩
 
 /-- Reports retain procedure semantics. There is no field or constructor that
 turns realized coverage into deterministic fixed-target membership. -/
@@ -79,6 +92,7 @@ structure IngressRoute where
 theorem ingress_limits_exact (first second : IngressRoute)
     (same : first.limits = second.limits) : first.limits = second.limits := same
 
+#print axioms checked_tensor_contraction_values
 #print axioms requested_claim_is_denoted
 #print axioms report_denotation
 #print axioms migration_preserves_authority

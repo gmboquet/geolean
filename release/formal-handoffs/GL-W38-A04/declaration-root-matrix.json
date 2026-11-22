@@ -128,12 +128,14 @@
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.TensorType.contract?",
-        "GeoLean.General.TensorType.contractValue"
+        "GeoLean.General.TensorType.contractValue",
+        "GeoLean.General.checked_tensor_contraction_values"
       ],
       "existing_adapters": [
         "GeoLean.General.TensorType.contract_exact",
         "GeoLean.General.TensorType.contract_indices",
-        "GeoLean.General.TensorType.contractValue_coordinate"
+        "GeoLean.General.TensorType.contractValue_coordinate",
+        "GeoLean.General.checked_tensor_contraction_values"
       ],
       "open": "Bind the original tensor coefficients and declared row and column indices to the installed contraction."
     },
