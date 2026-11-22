@@ -42,13 +42,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A02-CHANGE-01",
-      "GL-W38-A02-CHANGE-02"
+      "GL-W38-A02-CHANGE-02",
+      "GL-W38-A02-CHANGE-03"
     ],
-    "exit_evidence": "Named positive set-valued and adverse empty-model fixture proofs.",
-    "procedure": "Check an identity QoI for a zero-form zero-load model with two actual outputs. Use a zero form and identity load to prove no resolved target can be supplied. Audit both original model equations and outcomes.",
-    "source": "tests/lean/accept/VariationalTargetModes.lean",
-    "task": "GL-W38-A02-CHANGE-03"
+    "exit_evidence": "A named nonvacuous world-to-target theorem with exact model and explicit realization premises.",
+    "procedure": "Require a world-to-model realization that maps each inhabitant to an actual variational solving state. Compose it with the typed output map to certify at least one realized target value on the selected model.",
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "task": "GL-W38-A02-CHANGE-04"
   },
   "distinct_output_mode": {
     "audit": {
@@ -92,5 +92,40 @@
     "source_revision": "2f48e929cad555500fbb1756cffd942b10a72ce9",
     "source_sha256": "sha256:1ad32762b0d088bb27112216bde5c3c1da67f7ff405102883171f5da202323d5",
     "task": "GL-W38-A02-SCOPE"
+  },
+  "target_fixtures": {
+    "audit": {
+      "GeoLean.VariationalTargetFixture.inconsistent_model_cannot_have_target": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetFixture.zero_model_target_is_set_valued": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d316487527b9772afc2653cfd776aead3be07cc9",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38VariationalTargetFixture.olean tests/lean/accept/VariationalTargetModes.lean",
+    "depends_on": [
+      "GL-W38-A02-CHANGE-01",
+      "GL-W38-A02-CHANGE-02"
+    ],
+    "diagnostic_sha256": "sha256:3dd3555470b4daa4f7d3bf03463fd8176e9c043e4538776038ef9c197be90170",
+    "empty_model": "For the real zero form and identity load, testing against 1 contradicts the variational equation for every proposed solution.",
+    "object_sha256": "sha256:8da22b6346bfcadbe9143e66309ffdefd4cd0c0acf883e6d6fe9c90fef8b2be8",
+    "set_valued_model": "For the real zero form and zero load, 0 and 1 both solve and are distinct outputs under the identity QoI.",
+    "source": "tests/lean/accept/VariationalTargetModes.lean",
+    "source_sha256": "sha256:38c2cb4cd33803c570cc671d7504a4028b469e8ee44aca27a2f85afbd12009c7",
+    "task": "GL-W38-A02-CHANGE-03"
   }
 }

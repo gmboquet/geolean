@@ -386,10 +386,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A02-CHANGE-02` proves that both target modes have an actual
   output and solving state. A model without a solution admits no resolved
   target.
-- `GL-W38-A02-CHANGE-03` uses CHANGE-01 and CHANGE-02. In
-  `VariationalTargetModes.lean`, use a zero form and zero load with an
-  identity QoI to witness two outputs. Change the load to the identity to
-  show the resulting model admits no resolved target. Audit both outcomes.
+- `GL-W38-A02-CHANGE-03` checks a zero-form, zero-load model with two
+  actual outputs under the identity QoI. Substituting the identity load
+  leaves no solving state and no resolved target.
+  [Variational fixtures](../tests/lean/accept/VariationalTargetModes.lean)
+- `GL-W38-A02-CHANGE-04` uses CHANGE-02 and CHANGE-03. In
+  `General/ScientificTypes.lean`, require a map from the selected world's
+  inhabitants to actual solving states of the exact model. Compose the
+  map with the typed QoI and audit that it realizes a target value.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
