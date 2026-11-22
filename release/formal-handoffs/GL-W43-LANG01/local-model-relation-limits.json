@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-LIMITS-CHANGE-03"
+      "GL-W43-LANG01-LIMITS-CHANGE-04"
     ],
-    "exit_evidence": "Proof-bearing typed verifier rejecting mismatched relations, unsuitable authority and unknown remainder.",
-    "procedure": "Bind independently selected source, target, observable, regime, assumptions and exact authority to three disjoint relation modes. Require explicit truncation and correlated-remainder scope. Check the reported finite, ordered-limit or static conclusion.",
+    "exit_evidence": "Audited original decoding and replay from the public GeoLean import.",
+    "procedure": "Decode independently selected original declaration and original reported packet using the owned strict byte ingress. Preserve exact operator, order, source identities, typed appearance of missing assessment, and absence of time for static studies.",
     "source": "lean/GeoLean/Dynamics/ModelRelationLimits.lean",
-    "task": "GL-W43-LANG01-LIMITS-CHANGE-04"
+    "task": "GL-W43-LANG01-LIMITS-CHANGE-05"
   },
   "format": "geolean-local-model-relation-limits/1",
   "inner_limits_of_actual_normalized_response": {
@@ -95,6 +95,38 @@
     "source_sha256": "sha256:e17d36a9ed4d8de7e17e6cc787ae15b1a095d77c7197b1236f6ac316a21a7e98",
     "statement": "Exact sum-and-difference equations admit a uniquely identified real pair if the optional independent first-component pin is compatible. Otherwise the solver proves infeasibility. The static type has no time coordinate.",
     "task": "GL-W43-LANG01-LIMITS-CHANGE-03"
+  },
+  "typed_exact_relation_replay": {
+    "audit": {
+      "GeoLean.Dynamics.ModelRelationLimits.Certificate.mathematical_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ModelRelationLimits.Mode.report_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "21c5ce76b96e1da11f7fcdd5790fc51e89687946",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43SelectedModelRelation.olean PROJECT/lean/GeoLean/Dynamics/ModelRelationLimits.lean",
+    "compiled_object_sha256": "sha256:c2f2267e7b06c92afd8bd946919de583f0acec60c91f49a71359d589332d19f8",
+    "depends_on": [
+      "GL-W43-LANG01-LIMITS-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Dynamics/ModelRelationLimits.lean",
+    "source_sha256": "sha256:4b4685286adf4e69b12401f217a4f9a95d0b1e5a896bccc6c84881faf4773993",
+    "statement": "The independent selection binds exact source, target, observable map, regime and assumptions. A typed accepted report denotes exactly the selected finite real value, ordered iterated limit, or static feasibility result. The exact profile requires the matching kind of authority and explicit nonapplicability for truncation and correlation.",
+    "task": "GL-W43-LANG01-LIMITS-CHANGE-04"
   },
   "unique_noncommuting_real_iterated_limits": {
     "audit": {

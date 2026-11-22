@@ -1,11 +1,13 @@
 import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Tactic
+import GeoLean.General.ScientificTypes
 
 /-! Exact finite observation and limiting relations for one regulated model. -/
 namespace GeoLean.Dynamics.ModelRelationLimits
 
 open Filter Set
+open GeoLean.General (SourceIndex)
 
 def regulated {Scalar : Type*} [Field Scalar] (regulator cutoff : Scalar) : Scalar :=
   regulator * cutoff / (1 + regulator * cutoff)
@@ -174,6 +176,123 @@ theorem StaticSystem.answer_sound (system : StaticSystem) : system.answer.Sound 
   · simp only [StaticSystem.answer, if_neg compatible, StaticAnswer.Sound]
     exact fun ⟨_, holds⟩ => compatible (StaticSystem.exact.mp holds).2
 
+inductive Mode where
+  | finite (regulator cutoff : ℚ)
+  | iterated (order : LimitOrder)
+  | static (system : StaticSystem)
+  deriving DecidableEq
+
+inductive Authority where
+  | exactEvaluation
+  | analyticLimit
+  | staticAlgebra
+  | empiricalTrend
+  deriving DecidableEq
+
+def Mode.authority : Mode → Authority
+  | .finite .. => .exactEvaluation
+  | .iterated _ => .analyticLimit
+  | .static _ => .staticAlgebra
+
+def Mode.InRegime : Mode → Prop
+  | .finite regulator cutoff => 0 < regulator ∧ 0 ≤ cutoff
+  | .iterated _ | .static _ => True
+
+instance (mode : Mode) : Decidable mode.InRegime := by
+  cases mode <;> unfold Mode.InRegime <;> infer_instance
+
+inductive Truncation where
+  | notApplicable
+  | unknown
+  | declaredOrder (order : Nat)
+  deriving DecidableEq
+
+inductive Remainder where
+  | notApplicable
+  | unassessed
+  | declaredJointBound (original : SourceIndex)
+  deriving DecidableEq
+
+/-- The caller selects the exact normalized model and observable correspondence.
+These references identify the scope under which the mathematical proof applies. -/
+structure Declaration where
+  sourceModel : SourceIndex
+  targetModel : SourceIndex
+  observableMap : SourceIndex
+  regime : SourceIndex
+  assumptions : SourceIndex
+  mode : Mode
+  authority : Authority
+  truncation : Truncation
+  remainder : Remainder
+  deriving DecidableEq
+
+inductive Report where
+  | evaluation (value : ℚ)
+  | limit (value : ℚ)
+  | constraint (value : StaticAnswer)
+  deriving DecidableEq
+
+def Mode.report : Mode → Report
+  | .finite regulator cutoff => .evaluation (regulated regulator cutoff)
+  | .iterated order => .limit order.value
+  | .static system => .constraint system.answer
+
+def Report.Sound : Report → Mode → Prop
+  | .evaluation value, .finite regulator cutoff =>
+    (value : ℝ) = regulated (regulator : ℝ) (cutoff : ℝ)
+  | .limit value, .iterated order => order.Holds (value : ℝ)
+  | .constraint answer, .static system => answer.Sound system
+  | _, _ => False
+
+theorem Mode.report_sound (mode : Mode) : mode.report.Sound mode := by
+  cases mode with
+  | finite regulator cutoff => exact regulated_cast regulator cutoff
+  | iterated order => exact (LimitOrder.exact order _).mpr rfl
+  | static system => exact system.answer_sound
+
+structure Packet where
+  declaration : Declaration
+  report : Report
+  deriving DecidableEq
+
+structure Certificate (selected : Declaration) (packet : Packet) : Type where
+  exact_scope : packet.declaration = selected
+  exact_authority : selected.authority = selected.mode.authority
+  in_regime : selected.mode.InRegime
+  no_truncation : selected.truncation = .notApplicable
+  no_remainder : selected.remainder = .notApplicable
+  exact_report : packet.report = selected.mode.report
+
+theorem Certificate.mathematical_result {selected : Declaration} {packet : Packet}
+    (certificate : Certificate selected packet) : packet.report.Sound selected.mode := by
+  rw [certificate.exact_report]
+  exact selected.mode.report_sound
+
+inductive Failure where
+  | scopeMismatch
+  | outsideRegime
+  | authorityMismatch
+  | unsupportedTruncation
+  | unsupportedRemainder
+  | reportMismatch
+  deriving DecidableEq, Repr
+
+def check (selected : Declaration) (packet : Packet) : Except Failure (Certificate selected packet) :=
+  if scope : packet.declaration = selected then
+    if regime : selected.mode.InRegime then
+      if authority : selected.authority = selected.mode.authority then
+        if truncation : selected.truncation = .notApplicable then
+          if remainder : selected.remainder = .notApplicable then
+            if report : packet.report = selected.mode.report then
+              .ok ⟨scope, authority, regime, truncation, remainder, report⟩
+            else .error .reportMismatch
+          else .error .unsupportedRemainder
+        else .error .unsupportedTruncation
+      else .error .authorityMismatch
+    else .error .outsideRegime
+  else .error .scopeMismatch
+
 #print axioms regulated_cast
 #print axioms remove_regulator_at_fixed_cutoff
 #print axioms raise_cutoff_at_fixed_regulator
@@ -181,5 +300,7 @@ theorem StaticSystem.answer_sound (system : StaticSystem) : system.answer.Sound 
 #print axioms iterated_limits_do_not_commute
 #print axioms StaticSystem.exact
 #print axioms StaticSystem.answer_sound
+#print axioms Mode.report_sound
+#print axioms Certificate.mathematical_result
 
 end GeoLean.Dynamics.ModelRelationLimits
