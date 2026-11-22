@@ -1358,8 +1358,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W41-PIL01-CHANGE-03` uses CHANGE-02. Check the independently
   selected original step, versioned regime, common clock and ordered
   switch roster. Refuse a fixed-rate step with an interior switch.
-- `GL-W41-PIL01-CHANGE-04` uses CHANGE-03. Carry previous-state error
-  and the new residual through the same implicit denominator.
+- `GL-W41-PIL01-CHANGE-04` uses CHANGE-03. Against a nonnegative
+  reference with the same total mass, propagate the prior donor error
+  and current residual through the exact implicit denominator.
+- `GL-W41-PIL01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-04.
+  Check consecutive rates 100 and 1 under the exact boundary switch
+  roster and propagate the first-step perturbation.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

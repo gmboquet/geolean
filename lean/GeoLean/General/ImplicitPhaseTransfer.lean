@@ -123,6 +123,38 @@ theorem CheckedCandidate.phase_error {step candidate tolerance}
     linarith
   exact ⟨donorBound, by simpa only [recipientError, abs_neg] using donorBound⟩
 
+/-- Propagate a preceding state error and the new residual through the same implicit step. -/
+theorem CheckedCandidate.propagated_phase_error {step candidate tolerance}
+    (checked : CheckedCandidate step candidate tolerance) (reference : Mass)
+    (referenceNonnegative : reference.Nonnegative) (sameTotal : reference.total = step.before.total) :
+    let rebased := {step with before := reference}
+    let radius := (tolerance + |step.before.donor - reference.donor|) / step.denominator
+    |candidate.donor - rebased.exact.donor| ≤ radius ∧
+      |candidate.recipient - rebased.exact.recipient| ≤ radius := by
+  let rebased := {step with before := reference}
+  change |candidate.donor - rebased.exact.donor| ≤
+      (tolerance + |step.before.donor - reference.donor|) / step.denominator ∧
+    |candidate.recipient - rebased.exact.recipient| ≤
+      (tolerance + |step.before.donor - reference.donor|) / step.denominator
+  have positive := step.denominator_positive checked.valid.1
+  have referenceAdmitted : rebased.Admissible := ⟨referenceNonnegative, checked.valid.1.2⟩
+  have gap : |step.exact.donor - rebased.exact.donor| =
+      |step.before.donor - reference.donor| / step.denominator := by
+    change |step.before.donor / step.denominator - reference.donor / step.denominator| = _
+    rw [← sub_div, abs_div, abs_of_pos positive]
+  have donor : |candidate.donor - rebased.exact.donor| ≤
+      (tolerance + |step.before.donor - reference.donor|) / step.denominator := calc
+    _ ≤ |candidate.donor - step.exact.donor| + |step.exact.donor - rebased.exact.donor| := abs_sub_le _ _ _
+    _ ≤ tolerance / step.denominator + |step.before.donor - reference.donor| / step.denominator :=
+      add_le_add checked.phase_error.1 gap.le
+    _ = _ := (add_div _ _ _).symm
+  have total : candidate.total = rebased.exact.total :=
+    checked.valid.2.2.1.trans (sameTotal.symm.trans (rebased.exact_equation referenceAdmitted).2.symm)
+  have recipient : candidate.recipient - rebased.exact.recipient = -(candidate.donor - rebased.exact.donor) := by
+    unfold Mass.total at total
+    linarith
+  exact ⟨donor, by simpa only [recipient, abs_neg] using donor⟩
+
 structure Switch where
   source : SourceIndex
   clock : SourceIndex
@@ -187,6 +219,7 @@ theorem CheckedScheduledStep.no_interior_switch {selected submitted candidate}
 #print axioms Step.unique_update
 #print axioms CheckedCandidate.check_accepts
 #print axioms CheckedCandidate.phase_error
+#print axioms CheckedCandidate.propagated_phase_error
 #print axioms CheckedScheduledStep.check_accepts
 #print axioms CheckedScheduledStep.no_interior_switch
 
