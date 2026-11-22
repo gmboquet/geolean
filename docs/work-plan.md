@@ -163,13 +163,18 @@ formal consumers and preserve original theorem statements and provenance.
   · [Compositional source evidence](../release/formal-handoffs/GL-W07-A01/local-assumption-source.json)
   · [Replay procedure](proof-environment.md#original-assumption-receipts)
 - `GL-W07-A01-CHANGE-03` consumes the compositional W07 source artifact.
-  Extract the checked conditional premise from `checkedConditionalNode` and
-  reuse it for the two cut inputs. Check each input's conclusion and retained
-  context before assembling the circular-cut proof at `buildProofStep` in
-  `lean/GeoLean/Wire/Scientific/Roots/ProofConstruction.lean`. Compile the W07
-  proof against the original bundle and audit an accepted circular-cut receipt
-  with its retained hypothesis. The whole derivation exceeded the local
-  reduction budget when evaluated in one step.
+  It resolves the cut witness, the admitted hypothesis, and both input
+  conclusions from the original graph. It reuses the checked conditional
+  derivation in `ProofDAG.cut` and audits `circularSound` under the computed
+  assumption context. The staged proof avoids reducing the entire verifier
+  in one step.
+- `GL-W07-A01-CHANGE-04` consumes `GL-W07-A01-CHANGE-03`. In
+  `tests/lean/support/AssumptionSourceKernel.lean`, project the checked
+  conditional derivation's context using its resolved assumption witness.
+  Prove that the cut's computed context equals the receipt's singleton list
+  using `cutClosure`. Construct `CheckedAssumptionReceipt` with the original
+  parsed receipt and selected root. Run the original-source replay and audit
+  the retained hypothesis and receipt source theorem.
 - `GL-W02-A01` binds the original strict JSON bytes, canonical output, and
   exact digest preimages. Lean replays the pinned canonical values and
   malformed packets. GeoLean's file reader and in-memory codec agree on
