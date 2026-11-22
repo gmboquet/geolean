@@ -500,9 +500,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-62` depends on CHANGE-41 and CHANGE-50. The
   checked rectangle denotes its actual real coordinate set and reflects
   exact rational membership. All original real bounds remain exact.
-- `GL-W38-A01-CHANGE-63` depends on CHANGE-62. In
-  `General/ScientificTypes.lean`, express the actual rectangle through
-  coordinate interval preimages and prove it closed and measurable.
+- `GL-W38-A01-CHANGE-63` depends on CHANGE-62. The original
+  rectangle is closed and measurable in its real coordinate frame.
+- `GL-W38-A01-CHANGE-64` depends on CHANGE-63. In
+  `General/ScientificTypes.lean`, use the original finite product of
+  coordinate intervals to prove compactness and membership of the
+  original lower corner, including degenerate coordinates.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
