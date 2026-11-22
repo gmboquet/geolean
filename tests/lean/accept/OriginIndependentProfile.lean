@@ -52,10 +52,39 @@ theorem missing_host_authentication_refused :
     (ProfileAdmission.check (fun _ => false) verifier application approval).isNone = true := by
   decide +kernel
 
+private def denotesBound (statement : Nat × Nat) : Prop := statement.1 ≤ statement.2
+
+private def exactConsumer : ProofConsumerBinding (Nat × Nat) where
+  consumer := contract
+  request := ⟨"independent-original-request", 73⟩
+  logicalFoundation := ⟨"original-logical-foundation", 79⟩
+  answerSlot := ⟨"original-answer-slot", 83⟩
+  target := (3, 5)
+
+private def bindCheckedConsumer (expected supplied : ProofConsumerBinding (Nat × Nat))
+    (proof : denotesBound supplied.target) :
+    Option (CheckedProofConsumer denotesBound contract expected) := do
+  let admitted ← ProfileAdmission.check hostAuthenticates verifier application approval
+  admitted.bindProofConsumer denotesBound expected supplied proof
+
+private theorem originalBoundProof : denotesBound exactConsumer.target := by
+  change (3 : Nat) ≤ 5
+  decide
+
+theorem exact_admitted_consumer_retains_requested_bound :
+    ∃ checked, bindCheckedConsumer exactConsumer exactConsumer originalBoundProof = some checked ∧
+      denotesBound exactConsumer.target := by
+  have present : (bindCheckedConsumer exactConsumer exactConsumer originalBoundProof).isSome = true := by
+    decide +kernel
+  cases result : bindCheckedConsumer exactConsumer exactConsumer originalBoundProof with
+  | none => simp [result] at present
+  | some checked => exact ⟨checked, rfl, checked.checked⟩
+
 #print axioms same_review_admits_both_profile_origins
 #print axioms changed_original_profile_semantics_refused
 #print axioms changed_verifier_refused
 #print axioms authenticated_self_review_refused
 #print axioms missing_host_authentication_refused
+#print axioms exact_admitted_consumer_retains_requested_bound
 
 end GeoLean.OriginIndependentProfileFixture
