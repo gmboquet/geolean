@@ -1449,6 +1449,12 @@ formal consumers and preserve original theorem statements and provenance.
   independent refusal controls. Exact installed proofs and W41-A01
   and W38-A01 handoffs remain open.
 
+- `GL-W42-A04-SCOPE` selects the retained mixed-boundary two-cell
+  FEM report and separate request. Bind the actual selected mesh,
+  material, boundary, assembly, measure and continuum QoI.
+  [Resolved FEM context](../release/formal-handoffs/GL-W42-A04/local-resolved-fem-context.json)
+- `GL-W42-A04-CHANGE-01` uses SCOPE. Recover the exact physical context
+  and QoI from the same original decoded and checked system.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
