@@ -42,11 +42,19 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W41-A03-REPLAY-POSITIVE",
-      "GL-W41-A03-REPLAY-NEGATIVE"
+      "GL-W41-A03-AUDIT",
+      "GL-W09-A01-HANDOFF",
+      "GL-W10-A01-HANDOFF",
+      "GL-W12-A01-HANDOFF"
     ],
-    "procedure": "Compare exact proof source and fixture identities and note that attribution of physical errors and large sparse profiling require separate selected evidence.",
-    "task": "GL-W41-A03-AUDIT"
+    "missing": [
+      "Exact installed original problem, target and independently selected scientific decomposition with physical witnesses.",
+      "Measured sparse solver resource bounds under selected independent runtime and fixture.",
+      "Upstream GL-W09-A01, GL-W10-A01 and GL-W12-A01 candidate handoffs."
+    ],
+    "procedure": "Choose the installed original operator and scientific quantity decomposition, check all matching witnesses and independently measure representative sparse candidate performance.",
+    "status": "open",
+    "task": "GL-W41-A03-HANDOFF"
   },
   "exact_original_algebraic_channel": {
     "audit": {
@@ -72,6 +80,44 @@
     "task": "GL-W41-A03-CHANGE-03"
   },
   "format": "geolean-local-solver-error-budget/1",
+  "local_audit": {
+    "checked": {
+      "GL-W41-A03-CHANGE-01": {
+        "diagnostic_sha256": "sha256:2e52cae30714c00b9017ad28d8908b390492cb9aa54a698208c0371aa593de75",
+        "named_declarations_passed": 2,
+        "source_revision": "80e0477"
+      },
+      "GL-W41-A03-CHANGE-02": {
+        "diagnostic_sha256": "sha256:a7a20481377c12e3ddf5113c2e7f215957550f2c43a8ce426f6dff8632ee0239",
+        "named_declarations_passed": 3,
+        "source_revision": "399f027"
+      },
+      "GL-W41-A03-CHANGE-03": {
+        "diagnostic_sha256": "sha256:754ccb6118f78b75b310e23359fd0fc5b2a04d2b45d25a21eeb11cf35c34de94",
+        "named_declarations_passed": 1,
+        "source_revision": "2b8c0be"
+      },
+      "GL-W41-A03-FIXTURE-NEGATIVE": {
+        "diagnostic_sha256": "sha256:d3c3a72534f9171cea9b032efccad03f0b6cfaafa1c53b247a15af5854bb536e",
+        "named_declarations_passed": 6,
+        "source_revision": "a5cad27"
+      },
+      "GL-W41-A03-FIXTURE-POSITIVE": {
+        "diagnostic_sha256": "sha256:40fda61aa418ce0127e80176c2e5f7e66f6f6f0c714b8fbe8654bea4e2a31484",
+        "named_declarations_passed": 3,
+        "source_revision": "30524e8"
+      }
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "remaining": [
+      "Exact installed original problem, target and independently selected scientific decomposition with physical witnesses.",
+      "Measured sparse solver resource bounds under selected independent runtime and fixture.",
+      "Upstream GL-W09-A01, GL-W10-A01 and GL-W12-A01 candidate handoffs."
+    ],
+    "scope": "All seven exact signed error contributions, including the algebraic witness for the original one-coordinate discrete solve, are covered under the stated decomposition. Any unresolved contribution prevents total admission.",
+    "task": "GL-W41-A03-AUDIT"
+  },
   "negative_fixture": {
     "audit": {
       "GeoLean.SolverErrorBudgetFixture.changed_reference_cannot_reuse_original_decomposition": {
