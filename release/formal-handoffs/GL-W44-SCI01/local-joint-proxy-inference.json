@@ -42,12 +42,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W44-SCI01-CHANGE-05"
+      "GL-W44-SCI01-CHANGE-06"
     ],
-    "exit_evidence": "Every independent source or conclusion substitution returns the intended typed refusal while both originals still replay.",
-    "procedure": "Test shared archive splitting, changed temporal and error origins, role reuse, substituted attempt order or projection, unsupported use of missing or conflicting rows, incorrect joint risk and promoted actual-study claims.",
-    "source": "tests/lean/accept/JointProxyStudy.lean",
-    "task": "GL-W44-SCI01-CHANGE-06"
+    "exit_evidence": "A local exact candidate preserves complete original sources and a clear qualified handoff boundary.",
+    "procedure": "Recompute every selected original digest, cross-check shared keys and reuse, compute independent rational projection and distinct unit counts, and audit the exact original conditional and adverse proofs.",
+    "source": "release/formal-handoffs/GL-W44-SCI01/local-joint-proxy-inference.json",
+    "task": "GL-W44-SCI01-LOCAL-AUDIT"
   },
   "dated_and_censored_affine_projection": {
     "audit": {
@@ -173,6 +173,57 @@
     "source": "tests/lean/accept/JointProxyStudy.lean",
     "source_sha256": "sha256:6111fff5d993c47f754d30e2a4b42ddc7fc8d5e332ef264528e7f8e706282a6c",
     "task": "GL-W44-SCI01-CHANGE-05"
+  },
+  "original_joint_proxy_controls": {
+    "audit": {
+      "GeoLean.JointProxyStudyFixture.conflict_retains_empty_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.JointProxyStudyFixture.original_adaptive_projection_risk": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.JointProxyStudyFixture.original_late_draw_misses_the_selected_projection": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.JointProxyStudyFixture.originals_share_age_but_have_distinct_information": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "44087ea259a841ed6aaf01a10e8b7110eea09478",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44ProxyStudyControls.olean tests/lean/accept/JointProxyStudy.lean",
+    "depends_on": [
+      "GL-W44-SCI01-CHANGE-05"
+    ],
+    "diagnostic_sha256": "sha256:9f9cb21b56869e8e3892c431d097c90fcd9c87e028dd4a4b62e3800f3b035e16",
+    "object_sha256": "sha256:2db618f1dd1194edb9427645ba28f48b3e2da28b29fa55279c14871ff183979c",
+    "scope": "Twenty-seven typed adverse controls refuse archive splitting, development reuse, dropped or substituted shared chronologies, calibration, forcing and ancestry, incorrect censoring/projection and risk, promoted information counts and issuance of an empty region. The two exact original reports and scoped analytic proofs still pass.",
+    "source": "tests/lean/accept/JointProxyStudy.lean",
+    "source_sha256": "sha256:89416f1ad232ee8184513f0b2597488605da807f1be68b101748b7c359609e58",
+    "task": "GL-W44-SCI01-CHANGE-06"
   },
   "scope": {
     "contract": "geolean-joint-proxy-inference-request/1",

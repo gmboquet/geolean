@@ -430,6 +430,82 @@ theorem original_late_draw_misses_the_selected_projection :
     rw [exact_band]
     norm_num [Projection.Contains, Band.Contains, world, SharedWorld.signal, SharedWorld.age, Transfer.signal, row2]
 
+private def refusal (request report : String) : Option Failure :=
+  match replay (raw request) (raw report) limits with
+  | .ok _ => none
+  | .error error => some error
+
+private def changeBoth (original replacement : String) : Option Failure :=
+  refusal (sharedRequest.replace original replacement) (sharedReport.replace original replacement)
+
+private def originalJson (source : SourceIndex) : String :=
+  "{\"bytes\":" ++ toString source.bytes ++ ",\"sha256\":\"" ++ source.digest ++ "\"}"
+
+private def originJson (origin : Origin) : String :=
+  r#"{"archive":"# ++ originalJson origin.archive ++ r#","site":"# ++ originalJson origin.site ++
+  r#","specimen":"# ++ originalJson origin.specimen ++ "}"
+
+private def productJson (product : Product) (unit : SourceIndex) : String :=
+  r#"{"lineage":{"calibration":"# ++ originalJson product.lineage.calibration ++
+  r#","chronology":"# ++ originalJson product.lineage.chronology ++ r#","dating":"# ++ originalJson product.lineage.dating ++
+  r#","forcing":"# ++ originalJson product.lineage.forcing ++ r#","model_ancestry":"# ++
+  originalJson product.lineage.modelAncestry ++ r#","origin":"# ++ originJson product.lineage.origin ++
+  r#","proxy_family":"# ++ originalJson product.lineage.proxyFamily ++ r#"},"original":"# ++ originalJson product.original ++
+  r#","unit":"# ++ originalJson unit ++ "}"
+
+private def useJson (use : Use) : String :=
+  r#"{"attempt":"# ++ originalJson use.attempt ++ r#","inference":"# ++ originalJson use.inference ++
+  r#","product":"# ++ originalJson use.product ++ "}"
+
+private def expectedThirdResult : String :=
+  r#"{"observation":"# ++ originalJson row3Observation ++ r#","product":"# ++ originalJson row3Product ++
+  r#","projection":{"lower":"-1/2","upper":"1/2"},"transfer":"# ++ originalJson row3Transfer ++ "}"
+
+#guard changeBoth (productJson row2.product unitA) (productJson row2.product unitB) == some .invalidDeclaration
+#guard changeBoth (originalJson developmentArchive) (originalJson originAArchive) == some .invalidDeclaration
+#guard changeBoth (originalJson developmentSpecimen) (originalJson originASpecimen) == some .invalidDeclaration
+#guard changeBoth (originalJson row2Product) (originalJson row1Product) == some .invalidDeclaration
+#guard changeBoth (originalJson firstAttempt) (originalJson reuseAttempt) == some .invalidDeclaration
+#guard changeBoth (useJson firstUse) (useJson {firstUse with product := row1Transfer}) == some .invalidDeclaration
+#guard changeBoth r#""forcing_error":"1/20""# r#""forcing_error":"-1/20""# == some .invalidDeclaration
+#guard changeBoth r#""window":{"lower":"0/1","upper":"19/20"}"# r#""window":{"lower":"1/1","upper":"19/20"}"# ==
+  some .invalidDeclaration
+#guard changeBoth (r#""uses":["# ++ originalJson earlyEvent ++ "," ++ originalJson earlyEvent ++ "," ++ originalJson lateEvent)
+  (r#""uses":["# ++ originalJson earlyEvent ++ "," ++ originalJson lateEvent) == some .invalidDeclaration
+#guard changeBoth r#""maximum_risk":"3/10""# r#""maximum_risk":"1/4""# == some .invalidDeclaration
+#guard changeBoth r#"{"kind":"at_most","upper":"129/160"}"# r#"{"kind":"at_least","lower":"129/160"}"# ==
+  some .projectionsMismatch
+
+#guard refusal sharedRequest (sharedReport.replace (originalJson studyOriginal) (originalJson conflictStudy)) ==
+  some .scopeMismatch
+#guard refusal sharedRequest (sharedReport.replace (originalJson sharedChronology) (originalJson row1Dating)) ==
+  some .scopeMismatch
+#guard refusal sharedRequest (sharedReport.replace (originalJson sharedCalibration) (originalJson sharedForcing)) ==
+  some .scopeMismatch
+#guard refusal sharedRequest (sharedReport.replace (originalJson sharedForcing) (originalJson sharedAncestry)) ==
+  some .scopeMismatch
+#guard refusal sharedRequest (sharedReport.replace (originalJson sharedAncestry) (originalJson originAArchive)) ==
+  some .scopeMismatch
+#guard refusal sharedRequest (sharedReport.replace (originalJson row1Observation) (originalJson row2Observation)) ==
+  some .scopeMismatch
+#guard refusal sharedRequest conflictReport == some .scopeMismatch
+#guard refusal sharedRequest (sharedReport.replace ("," ++ expectedThirdResult) "") == some .projectionsMismatch
+#guard refusal sharedRequest (sharedReport.replace r#""upper":"149/160""# r#""upper":"161/160""#) ==
+  some .projectionsMismatch
+#guard refusal sharedRequest (sharedReport.replace r#""informative_units":1"# r#""informative_units":2"#) ==
+  some .unitsMismatch
+#guard refusal sharedRequest (sharedReport.replace r#""enrolled_units":2"# r#""enrolled_units":3"#) ==
+  some .unitsMismatch
+#guard refusal sharedRequest (sharedReport.replace r#""conditional_risk_upper":"3/10""# r#""conditional_risk_upper":"1/20""#) ==
+  some .riskMismatch
+#guard refusal conflictRequest (conflictReport.replace r#""issued":null"# (r#""issued":"# ++ originalJson reuseAttempt)) ==
+  some .issuanceMismatch
+#guard refusal sharedRequest (sharedReport.replace r#""conditional_risk_upper":"#
+  r#""actual_study_sampling":true,"conditional_risk_upper":"#) == some .reportRejected
+#guard refusal sharedRequest (sharedReport.replace r#""enrolled_units":"#
+  r#""proven_fixed_target_membership":true,"enrolled_units":"#) == some .reportRejected
+#guard refusal sharedReport sharedReport == some .requestRejected
+
 #print axioms original_adaptive_projection_risk
 #print axioms originals_share_age_but_have_distinct_information
 #print axioms conflict_retains_empty_result
