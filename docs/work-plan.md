@@ -487,10 +487,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-58` depends on CHANGE-55 and CHANGE-57. The
   original Fourier process preserves its H1 and H(div) spaces and
   source/residual declarations, and rejects each independent mutation.
-- `GL-W38-A01-CHANGE-59` depends on CHANGE-44 and CHANGE-58. In
-  `General/ScientificTypes.lean`, compose an original model and typed
-  boundary with the selected original process. Require exact model
-  domain, boundary and actual membership in the declared process list.
+- `GL-W38-A01-CHANGE-59` depends on CHANGE-44 and CHANGE-58. The
+  physical-model checker requires exact model and flux domains, actual
+  declared process membership, and agreement of the original boundary.
+- `GL-W38-A01-CHANGE-60` depends on CHANGE-59. In
+  `General/ScientificTypes.lean`, invert accepted composition to
+  retain the original model, domain, process and dependent boundary.
+  Prove exact state and flux domains for the accepted process.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
