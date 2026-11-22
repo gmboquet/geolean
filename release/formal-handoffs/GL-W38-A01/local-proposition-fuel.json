@@ -413,12 +413,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-77"
+      "GL-W38-A01-CHANGE-77",
+      "GL-W38-A01-CHANGE-78"
     ],
-    "exit_evidence": "The pinned vector fixture preserves all original fields and the actual finite carrier, with zero extent refused.",
-    "procedure": "Accept an exact original typed vector and verify its actual finite dimension. Refuse zero extent and check that changed frame or domain reaches the existing independent contraction refusal.",
-    "source": "tests/lean/accept/TypedTensorContraction.lean",
-    "task": "GL-W38-A01-CHANGE-78"
+    "exit_evidence": "The accepted result retains each original tensor index and the exact finite matrix carrier. Nonpositive original rows or columns reject separately.",
+    "procedure": "Check tensor declarations from all original dimensions, frame and domain indices before contraction.",
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "task": "GL-W38-A01-CHANGE-79"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -1692,6 +1693,62 @@
     "source": "tests/lean/accept/ConstitutiveLawSource.lean",
     "source_sha256": "sha256:ee59393fdd61edce37d76ca9e1e354686bf3946cb496b44b0c49e5b7940b2d75",
     "task": "GL-W38-A01-CHANGE-75"
+  },
+  "original_vector_indices_fixture": {
+    "audit": {
+      "GeoLean.TypedTensorContractionFixture.changed_domain_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.changed_extent_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.changed_frame_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.contraction_selects_exact_type": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.contraction_values_are_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.original_vector_check_retains_indices_and_carrier": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.zero_original_vector_extent_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d1b7b1fac20c7ed11d8716b27ee058888a5e329d",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38OriginalVectorFixture.olean tests/lean/accept/TypedTensorContraction.lean",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-77"
+    ],
+    "diagnostic_sha256": "sha256:6c2f38a11c17116b475039c7880dfb697ea7a74e8000d95c3c95a05fe07d5f41",
+    "object_sha256": "sha256:76200ed67da43ca5b7724484b5b94f3cd687645b0f4a383e921da95d8709f893",
+    "scope": "The exact original vector inputs select the expected vector type and actual Fin 2 rational carrier. An independently zero extent is refused. The original contraction retains all indices and refuses independent frame, domain, and extent changes.",
+    "source": "tests/lean/accept/TypedTensorContraction.lean",
+    "source_sha256": "sha256:6f91eb5902b1dbc552f3b59ce96718d4630d4963d09236fa46e33790f0cfb1d7",
+    "task": "GL-W38-A01-CHANGE-78"
   },
   "physical_model_admission": {
     "audit": {

@@ -38,6 +38,17 @@ private def components : vector.Carrier := ![5, 7]
 
 private def contracted : Fin 2 → ℚ := tensor.contractValue vector rfl rfl rfl matrix components
 
+theorem original_vector_check_retains_indices_and_carrier :
+    VectorType.check ⟨"vector-declaration", 0⟩ 2 {time := 1} "input-frame" "input-domain" =
+      some vector ∧ vector.Carrier = (Fin 2 → ℚ) := by
+  constructor
+  · decide +kernel
+  · rfl
+
+theorem zero_original_vector_extent_refused :
+    (VectorType.check ⟨"vector-declaration", 0⟩ 0 {time := 1} "input-frame" "input-domain").isNone = true := by
+  decide +kernel
+
 theorem contraction_selects_exact_type : tensor.contract? vector = some expected := by
   decide +kernel
 
@@ -56,6 +67,8 @@ theorem changed_extent_refused :
     (tensor.contract? {vector with length := 3, length_positive := by decide}).isNone = true := by
   decide +kernel
 
+#print axioms original_vector_check_retains_indices_and_carrier
+#print axioms zero_original_vector_extent_refused
 #print axioms contraction_selects_exact_type
 #print axioms contraction_values_are_exact
 #print axioms changed_frame_refused
