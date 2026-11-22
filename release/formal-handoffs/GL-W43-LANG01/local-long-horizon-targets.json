@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-HORIZON-CHANGE-04"
+      "GL-W43-LANG01-HORIZON-CHANGE-05"
     ],
-    "exit_evidence": "Original-byte replay with bounded rational and discrete inputs, disjoint tagged shapes and audited correspondence.",
-    "procedure": "Decode the independently selected request and submitted report from original strict JSON, bind the selected admission limit and export the original result and proofs through GeoLean.",
-    "source": "lean/GeoLean/Dynamics/DoublingHorizon.lean",
-    "task": "GL-W43-LANG01-HORIZON-CHANGE-05"
+    "exit_evidence": "Five byte-level successes and audited independent reference outcomes for trajectory, law, history, crossing and absence of crossing.",
+    "procedure": "Create original request and report pairs for zero orbit, uniform mean one-half, exact quarter-state history, crossing at offset one and an explicitly trimmed window with no further crossing. Check reference claims and original replay.",
+    "source": "tests/lean/accept/DoublingHorizon.lean",
+    "task": "GL-W43-LANG01-HORIZON-CHANGE-06"
   },
   "exact_selected_target_certificate": {
     "audit": {
@@ -122,6 +122,38 @@
     "source_sha256": "sha256:4464fa7f9a6830f0ca1903f51bc9d482f5673621939eec4f5bfecec0cea05368",
     "statement": "Calculate the admitted initial orbit through a declared opening and collect its exact sequence in one pass. Every retained offset corresponds to the original discrete step. The finite threshold result is either the first true crossing in the selected window or a proof every retained observation is below threshold.",
     "task": "GL-W43-LANG01-HORIZON-CHANGE-03"
+  },
+  "original_horizon_target_replay": {
+    "audit": {
+      "GeoLean.Dynamics.DoublingHorizon.OriginalCertificate.mathematical_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DoublingHorizon.OriginalCertificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "3eda72b03d4b0ca80d56112aa6610eddb76f6eaf",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43DoublingOriginal.olean PROJECT/lean/GeoLean/Dynamics/DoublingHorizon.lean",
+    "compiled_object_sha256": "sha256:f92a30a6b3f33c41b3c3df54a903b1e063bf11e28596031a2468095f82cf80e2",
+    "depends_on": [
+      "GL-W43-LANG01-HORIZON-CHANGE-04"
+    ],
+    "source": "lean/GeoLean/Dynamics/DoublingHorizon.lean",
+    "source_sha256": "sha256:b03302ef5c241d86dc7f7e4599f1d404113d1725224195c85dccc146ed94992e",
+    "statement": "The strict byte ingress decodes from two independent originals, with exact structure, rational syntax and bounded integer fields. Public replay retains the caller's step cap and both original documents and proves the distinct selected scientific proposition.",
+    "task": "GL-W43-LANG01-HORIZON-CHANGE-05"
   },
   "rational_orbit_matches_real_modular_map": {
     "audit": {

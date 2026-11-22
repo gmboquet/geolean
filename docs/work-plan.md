@@ -1874,9 +1874,12 @@ formal consumers and preserve original theorem statements and provenance.
   observable, initial or law, exact metric, transient policy and proof
   authority. Enforce the independent finite-work cap, then prove each
   accepted report has its own selected real meaning.
-- `GL-W43-LANG01-HORIZON-CHANGE-05` uses HORIZON-CHANGE-04. Decode original
-  request and packet under strict field, value and resource bounds. Export
-  proof-bearing replay from the public GeoLean import.
+- `GL-W43-LANG01-HORIZON-CHANGE-05` uses HORIZON-CHANGE-04. The strict
+  original decoder binds both documents, the caller's work cap and the
+  selected proof-bearing result through the public library.
+- `GL-W43-LANG01-HORIZON-CHANGE-06` uses HORIZON-CHANGE-05. Replay
+  original exact zero orbit, uniform mean, quarter-state history, first
+  hit and trimmed no-hit pairs. Check each report against its own target.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
