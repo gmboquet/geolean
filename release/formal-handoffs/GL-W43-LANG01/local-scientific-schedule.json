@@ -1,0 +1,40 @@
+{
+  "continuation": {
+    "depends_on": ["GL-W43-LANG01-DF04-SCOPE"],
+    "exit_evidence": "A typed temporal and static dispatch contract with exact initial binding and a proof of every admitted positive contiguous horizon.",
+    "procedure": "Reuse the coupled exchange clock path and the independently verified static solver. Introduce typed clock and initial/method binding for temporal calls and a separate static equation call. Match original submitted horizon fields against the selection.",
+    "source": "lean/GeoLean/Dynamics/ScientificSchedule.lean",
+    "task": "GL-W43-LANG01-DF04-CHANGE-01"
+  },
+  "format": "geolean-local-scientific-schedule/1",
+  "scope": {
+    "depends_on": [
+      "GL-W43-LANG01-HORIZON-AUDIT",
+      "GL-W43-LANG01-LIMITS-AUDIT",
+      "GL-W43-A03-AUDIT"
+    ],
+    "execution_slices": [
+      "Separate timed and static call inputs and prove exact nonempty temporal coverage.",
+      "Admit exactly two directed links between exact matching named input and output ports. Interpret the nested rational 2-by-2 matrix as the shared two-component update.",
+      "Bind the selected model, independent initial state and per-stage observed exchanges to the established numerical propagation certificate.",
+      "Define scheduled random attempt slots and their original successes and typed failures. Account for all attempts, original random draws, and independently selected abstract resource maxima.",
+      "Bind the fixed statistical procedure to the candidate and exact numerical result. Report all attempts and a descriptive observable under explicit failure semantics. Prove the bounded statistical statement only under separately given law premises.",
+      "Admit original typed method and report documents, keep static/time and resource authorities separate, and use the library entry point.",
+      "Replay clean timed and nontemporal originals, failed samples and adverse port, horizon, initial, trace and resource controls. Audit exact evidence and dependencies."
+    ],
+    "remaining": [
+      "Actual independent clock/port correspondence, producer and observer execution, measured resources and law/effect admission beyond the local formal profile.",
+      "DF01 acceptance and exact installed original producer/consumer replay.",
+      "Formal W41-A01 and W42-A03 handoff admissions and dependent cross-workstream DF04 integration."
+    ],
+    "required_original_bindings": [
+      "exact method, clock and initial source for temporal execution",
+      "nested matrix, directed component ports and stage exchanges",
+      "independent numerical budget and model-indexed reports",
+      "statistical law, ordered full attempts with failures, effects and resource limits",
+      "separately typed nontemporal original equations and result"
+    ],
+    "source": "lean/GeoLean/Dynamics/ScientificSchedule.lean",
+    "task": "GL-W43-LANG01-DF04-SCOPE"
+  }
+}

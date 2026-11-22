@@ -1889,9 +1889,14 @@ formal consumers and preserve original theorem statements and provenance.
   typed refusals and the real orbit, volume and finite-window proofs.
   Installed correspondence and general mixing or model evidence remain open.
 - `GL-W43-LANG01-DF04-SCOPE` uses HORIZON-AUDIT, LIMITS-AUDIT and
-  GL-W43-A03-AUDIT. Identify the DF04 typed method boundary, original
-  model ports, timed exchanges and exact nontemporal constraints.
-  Record the separate follow-on tasks for statistical attempts and resources.
+  GL-W43-A03-AUDIT. The [schedule ledger](../release/formal-handoffs/GL-W43-LANG01/local-scientific-schedule.json)
+  identifies the independent model, method and attempt inputs, planned
+  sequence and release dependencies.
+- `GL-W43-LANG01-DF04-CHANGE-01` uses DF04-SCOPE. Define the temporal
+  call with a selected clock, initial source and positive contiguous
+  stage windows. Define the static equivalent with algebraic rows and
+  no clock field. Prove that every admitted temporal plan spans its
+  selected bounds and has positive duration.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
