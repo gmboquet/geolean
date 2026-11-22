@@ -169,6 +169,130 @@ theorem Checkpoint.trace_reference (initial : Checkpoint) (stages : List Stage) 
       List.cons.injEq, true_and]
     exact later (initial.advance stage)
 
+open GeoLean.General (SourceIndex)
+
+structure StageKey where
+  model : SourceIndex
+  exchange : SourceIndex
+  start : ℚ
+  finish : ℚ
+  deriving DecidableEq
+
+def ClockPath (start finish : ℚ) : List StageKey → Prop
+  | [] => start = finish
+  | stage :: rest => stage.start = start ∧ stage.start < stage.finish ∧ ClockPath stage.finish finish rest
+
+instance (start finish : ℚ) (stages : List StageKey) : Decidable (ClockPath start finish stages) := by
+  induction stages generalizing start with
+  | nil =>
+    change Decidable (start = finish)
+    infer_instance
+  | cons stage rest previous =>
+    letI := previous stage.finish
+    change Decidable (stage.start = start ∧ stage.start < stage.finish ∧ ClockPath stage.finish finish rest)
+    infer_instance
+
+theorem ClockPath.ordered {start finish : ℚ} {stages : List StageKey} (clock : ClockPath start finish stages) :
+    start ≤ finish := by
+  induction stages generalizing start with
+  | nil => exact (show start = finish from clock).le
+  | cons stage rest next =>
+    obtain ⟨rfl, ordered, tail⟩ := clock
+    exact ordered.le.trans (next tail)
+
+structure Declaration where
+  key : StageKey
+  model : Model
+
+structure RecordedStage where
+  key : StageKey
+  observed : Observation
+
+structure Selection where
+  clock : SourceIndex
+  initialOriginal : SourceIndex
+  initialReference : State
+  start : ℚ
+  finish : ℚ
+  maximumStages : Nat
+  declarations : List Declaration
+
+structure Originals where
+  clock : SourceIndex
+  initialSource : SourceIndex
+  initialField : State
+  stages : List RecordedStage
+
+def Selection.Aligned (selected : Selection) (original : Originals) : Prop :=
+  original.clock = selected.clock ∧ original.initialSource = selected.initialOriginal ∧
+    original.stages.map RecordedStage.key = selected.declarations.map Declaration.key
+
+instance (selected : Selection) (original : Originals) : Decidable (selected.Aligned original) := by
+  unfold Selection.Aligned
+  infer_instance
+
+def Selection.AdmittedHorizon (selected : Selection) : Prop :=
+  0 < selected.declarations.length ∧ selected.declarations.length ≤ selected.maximumStages
+
+instance (selected : Selection) : Decidable selected.AdmittedHorizon := by
+  unfold Selection.AdmittedHorizon
+  infer_instance
+
+private def pairStages (declared : List Declaration) (recorded : List RecordedStage) : List Stage :=
+  declared.zipWith (fun planned original => ⟨planned.model, original.observed⟩) recorded
+
+private theorem paired_models {declared : List Declaration} {recorded : List RecordedStage}
+    (complete : declared.length = recorded.length) :
+    (pairStages declared recorded).map Stage.model = declared.map Declaration.model := by
+  induction declared generalizing recorded with
+  | nil => simp [pairStages]
+  | cons first rest next =>
+    cases recorded with
+    | nil => simp at complete
+    | cons entry tail =>
+      have sameLength : rest.length = tail.length := Nat.succ.inj complete
+      simpa only [pairStages, List.zipWith_cons_cons, List.map_cons, List.cons.injEq, true_and] using
+        next sameLength
+
+def Selection.trace (selected : Selection) (original : Originals) : List Checkpoint :=
+  (Checkpoint.start selected.initialReference original.initialField).trace
+    (pairStages selected.declarations original.stages)
+
+inductive Failure where
+  | originalMismatch
+  | horizonOutsideSelection
+  | invalidClockPath
+  deriving DecidableEq, Repr
+
+structure AlignedHistory (selected : Selection) (original : Originals) : Type where
+  aligned : selected.Aligned original
+  horizon : selected.AdmittedHorizon
+  clock : ClockPath selected.start selected.finish (selected.declarations.map Declaration.key)
+
+def checkAlignment (selected : Selection) (original : Originals) :
+    Except Failure (AlignedHistory selected original) :=
+  if aligned : selected.Aligned original then
+    if horizon : selected.AdmittedHorizon then
+      if clock : ClockPath selected.start selected.finish (selected.declarations.map Declaration.key) then
+        .ok ⟨aligned, horizon, clock⟩
+      else .error .invalidClockPath
+    else .error .horizonOutsideSelection
+  else .error .originalMismatch
+
+theorem AlignedHistory.reference_exact {selected original} (history : AlignedHistory selected original) :
+    (selected.trace original).map Checkpoint.reference =
+      (selected.declarations.map Declaration.model).scanl (fun previous model => model.exact previous)
+        selected.initialReference := by
+  have length : selected.declarations.length = original.stages.length := by
+    simpa using congrArg List.length history.aligned.2.2.symm
+  unfold Selection.trace
+  rw [Checkpoint.trace_reference, paired_models length]
+  rfl
+
+theorem AlignedHistory.all_checkpoints {selected original} (_history : AlignedHistory selected original) :
+    ∀ point ∈ selected.trace original, point.Sound :=
+  Checkpoint.trace_sound (Checkpoint.start_sound _ _) _
+
 #print axioms Model.exact_iff
 #print axioms Model.amplify_mono
 #print axioms Model.step_bound
@@ -179,5 +303,8 @@ theorem Checkpoint.trace_reference (initial : Checkpoint) (stages : List Stage) 
 #print axioms Checkpoint.advance_sound
 #print axioms Checkpoint.trace_sound
 #print axioms Checkpoint.trace_reference
+#print axioms ClockPath.ordered
+#print axioms AlignedHistory.reference_exact
+#print axioms AlignedHistory.all_checkpoints
 
 end GeoLean.Dynamics.CoupledExchangeHistory

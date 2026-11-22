@@ -1583,9 +1583,13 @@ formal consumers and preserve original theorem statements and provenance.
   and candidate checkpoint. Use each actual stage output as the
   next candidate input. The reference depends only on the selected
   rows and initial reference state, and all bounds hold throughout.
-- `GL-W43-A02-CHANGE-04` uses CHANGE-03. Match the independently
-  selected clock, initial state and every ordered stage identity to
-  the true consumed records. Check the entire finite horizon.
+- `GL-W43-A02-CHANGE-04` uses CHANGE-03. Check the exact
+  source-indexed clock, initial field, model and exchange identities
+  and complete ordered path. Enforce positive contiguous intervals
+  and the selected stage budget before claiming the actual trace.
+- `GL-W43-A02-CHANGE-05` uses CHANGE-04. Match the full claimed
+  trace, including all three error channels, to the computed trace.
+  Check the per-direction bound against the independent maximum.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
