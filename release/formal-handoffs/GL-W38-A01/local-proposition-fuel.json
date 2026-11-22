@@ -38,14 +38,13 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-22",
-      "GL-W38-A01-CHANGE-21",
-      "GL-W38-A01-CHANGE-20"
+      "GL-W38-A01-CHANGE-23",
+      "GL-W38-A01-CHANGE-18"
     ],
-    "exit_evidence": "Named fixture evidence for exact FEM frame, source axes, and malformed inputs.",
-    "procedure": "Add a literal two-dimensional FEM reference context with distinct source dimensions and a canonical frame digest. Replay exact frame and all named dimensions and refuse a malformed frame, quantity kind substitution, and an omitted signature member.",
-    "source": "tests/lean/accept/ScientificDimensionSource.lean",
-    "task": "GL-W38-A01-CHANGE-23"
+    "exit_evidence": "A named original-source equivalence covering both affine points and zero-offset differences.",
+    "procedure": "Characterize accepted affine-unit originals by their exact input fields, type selection, original rational scale and offset texts, and Measures.Unit.Valid. Audit the exact necessary and sufficient rule.",
+    "source": "lean/GeoLean/Scientific/MeasureSource.lean",
+    "task": "GL-W38-A01-CHANGE-24"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -190,6 +189,69 @@
       "source": "tests/lean/accept/PredicateWireRegistry.lean",
       "source_sha256": "sha256:52ecf271e7ad6b08c0833aa54a290af44c7d01e9ac72f1796291b97c31dfa744",
       "task": "GL-W38-A01-CHANGE-15"
+    },
+    "fem_reference_context": {
+      "audit": {
+        "GeoLean.ScientificDimensionSourceFixture.fem_frame_and_dimensions_keep_original_names": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ScientificDimensionSourceFixture.fem_quantity_refuses_kind_substitution": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ScientificDimensionSourceFixture.fem_refuses_malformed_frame": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ScientificDimensionSourceFixture.fem_refuses_missing_density": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "base_revision": "204e5b91ec07959a590608b4878b44d20c35ca44",
+      "checked_dimensions": [
+        "length",
+        "state",
+        "diffusion",
+        "density"
+      ],
+      "command": "lake env lean -j 1 --tstack=65536 -o W38FEMSourceFixture.olean tests/lean/accept/ScientificDimensionSource.lean",
+      "depends_on": [
+        "GL-W38-A01-CHANGE-22",
+        "GL-W38-A01-CHANGE-21",
+        "GL-W38-A01-CHANGE-20"
+      ],
+      "diagnostic_sha256": "sha256:fb2f965d0d00b16cc4f7ffdb5a6aa6a8b0991eaf275e0b290004dafc12903349",
+      "invalid_frame_bytes_sha256": "sha256:d20fd3e6fb8de042882e92897f660606b96842ecd14318afae34b56cfa003c66",
+      "magnitude_bytes_sha256": "sha256:bd1b208f7a28fa455871acd0562cb282a05b85b6e84a3225bacb3f4a8fc8b5f3",
+      "missing_density_bytes_sha256": "sha256:fe640ce3a1a3308d5a8f3222ac36ab37e7d32712e961f35f881a11579d287cb5",
+      "object_sha256": "sha256:0f021e916274142e63cda6704b76c8a0f965857d8f737dedca1e3958b69ab0f6",
+      "original_bytes_sha256": "sha256:79eba566b96857979418825312a3fd5578bccfd4e31d1188b9ee0559d9ff151c",
+      "original_frame": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source": "tests/lean/accept/ScientificDimensionSource.lean",
+      "source_sha256": "sha256:5eace40b3a60fdcb7ef843eba2be72812458ecea683522841b6174730756d20f",
+      "task": "GL-W38-A01-CHANGE-23"
     },
     "logical_elaboration": {
       "accepted_fuel": 4,

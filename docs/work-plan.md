@@ -371,11 +371,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-22` proves `declaration_axes_sound`. Every
   admitted reference FEM context retains the original frame and exact
   dimensions for length, state, diffusion, and density.
-- `GL-W38-A01-CHANGE-23` uses CHANGE-22, CHANGE-21, and CHANGE-20.
-  Add a literal two-dimensional reference context and quantity type in
-  `ScientificDimensionSource.lean`. Verify the exact frame and named
-  dimension order. Refuse a malformed frame, swapped kind, and missing
-  signature field.
+- `GL-W38-A01-CHANGE-23` checks the original FEM frame and all four
+  named dimensions. It refuses a malformed frame, a missing density
+  field, and substitution of a difference for a magnitude.
+- `GL-W38-A01-CHANGE-24` uses CHANGE-23 and CHANGE-18. In
+  `Scientific/MeasureSource.lean`, characterize an accepted affine unit
+  by the exact original fields, type, rational scale and offset texts,
+  and unit validity. Audit both point and difference admission.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
