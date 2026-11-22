@@ -2035,9 +2035,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-SEQUENCE-CHANGE-02` uses SEQUENCE-CHANGE-01. The public
   source replay retains both strict original byte documents through the
   typed variance claim and exact selected goal.
-- `GL-W44-A01-SEQUENCE-CHANGE-03` uses SEQUENCE-CHANGE-02. Prove the
-  nonconstant first continuous observation and future conditional zero
-  moments under the actual filtration and selected proxy schedule.
+- `GL-W44-A01-SEQUENCE-CHANGE-03` uses SEQUENCE-CHANGE-02. The first
+  continuous observation is nonconstant. Its centered moment and later
+  conditional zero moments hold in the exact original filtration.
+- `GL-W44-A01-SEQUENCE-CHANGE-04` uses SEQUENCE-CHANGE-03. Define the
+  registered threshold stopping time. Prove its filtration validity,
+  both positive-mass outcomes and the first exact proxy and radius values.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

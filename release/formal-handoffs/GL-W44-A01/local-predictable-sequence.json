@@ -1,11 +1,79 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W44-A01-SEQUENCE-CHANGE-03"
+    ],
+    "exit_evidence": "Audited original-rule stopping validity and both continuous decision probabilities, with exact geometric and numerical prefix evidence.",
+    "procedure": "Define the selected threshold stopping time on the observed initial coordinate and prove it is adapted to the retained filtration. Test its two positive-mass outcomes and the independent exact first three cumulative variance and radius calculations.",
+    "source": "lean/GeoLean/Statistics/ContinuousPredictableSequence.lean",
+    "task": "GL-W44-A01-SEQUENCE-CHANGE-04"
+  },
+  "continuous_nonconstant_stochastic_process_premises": {
+    "audit": {
+      "GeoLean.Statistics.ContinuousPredictableSequence.adapted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousPredictableSequence.exact_numerical_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousPredictableSequence.exact_proxies": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousPredictableSequence.initial_moment": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousPredictableSequence.initial_observation_is_distinct": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousPredictableSequence.later_moment": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "aa78e5eb22b290a6e9aee2c1cb703597b9025534",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44PredictableContinuous.olean PROJECT/lean/GeoLean/Statistics/ContinuousPredictableSequence.lean",
+    "compiled_object_sha256": "sha256:ae27d84b8aea9b68d8abd013a027ba529ac555bb2664625e34d30425de7d9dab",
+    "depends_on": [
       "GL-W44-A01-SEQUENCE-CHANGE-02"
     ],
-    "exit_evidence": "Kernel-checked nonconstant continuous predictable-variance premisses and an exact numerical process ready for original application.",
-    "procedure": "Use the exact UniformUnit law and its half mean. At time zero observe the actual continuous coordinate; all later ideal observations equal the mean. Prove the initial supported sub-Gaussian moment, later conditional zero moments and fixed geometric proxy under its actual filtration.",
     "source": "lean/GeoLean/Statistics/ContinuousPredictableSequence.lean",
+    "source_sha256": "sha256:6392928842928d9c773f0563b9a46a6e4a8dfe95cee6c8e70ebd479a1fd3ca9e",
+    "statement": "The nonconstant continuous initial coordinate has a proved centered sub-Gaussian moment. The future exact observations equal their common mean and satisfy conditional zero moments under the actual selected filtration. The geometric variance schedule and positive numerical offset are exact.",
     "task": "GL-W44-A01-SEQUENCE-CHANGE-03"
   },
   "format": "geolean-local-predictable-sequence/1",
