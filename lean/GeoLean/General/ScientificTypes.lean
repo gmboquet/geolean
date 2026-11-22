@@ -347,6 +347,19 @@ theorem ScientificSpace.check_accepts {source extent unit frame domain boundary}
   unfold check
   split <;> simp_all
 
+/-- An accepted finite space retains all input fields and their common indices. -/
+theorem ScientificSpace.check_source {source extent unit frame domain boundary result}
+    (accepted : check source extent unit frame domain boundary = some result) :
+    result.source = source ∧ result.extent = extent ∧ result.unit = unit ∧
+      result.frame = frame ∧ result.domain = domain ∧ result.boundary = boundary ∧
+      frame = domain.frame ∧ boundary.domain = domain := by
+  unfold check at accepted
+  split at accepted
+  · rename_i valid
+    cases accepted
+    exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, valid.2.1, valid.2.2⟩
+  · contradiction
+
 inductive NormKind where
   | euclidean | weightedEuclidean | energy | l2Squared
   deriving DecidableEq
@@ -1149,6 +1162,7 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms TypedBoundary.check_dirichlet_unit
 #print axioms TypedBoundary.dirichlet_unit
 #print axioms ScientificSpace.check_accepts
+#print axioms ScientificSpace.check_source
 #print axioms FunctionNorm.check_accepts
 #print axioms FunctionNorm.energy_weight_positive
 #print axioms FunctionNorm.energy_requires_h1

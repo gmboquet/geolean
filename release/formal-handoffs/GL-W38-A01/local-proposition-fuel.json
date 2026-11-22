@@ -154,12 +154,12 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-48"
+      "GL-W38-A01-CHANGE-49"
     ],
-    "exit_evidence": "A named exact source guarantee for the accepted finite scientific space.",
-    "procedure": "Invert the accepted finite-space record and prove it preserves the original source, extent, unit, frame, domain and boundary. Retain the two alignment conditions.",
-    "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-A01-CHANGE-49"
+    "exit_evidence": "The pinned Lean fixture accepts the exact space and refuses all three single-field changes.",
+    "procedure": "Build an original finite space with concrete frame, domain, boundary, unit and extent. Check exact emitted fields and exercise independent zero extent, changed frame and changed boundary-domain guards.",
+    "source": "tests/lean/accept/ScientificSpaceSource.lean",
+    "task": "GL-W38-A01-CHANGE-50"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -1530,6 +1530,27 @@
     "source_sha256": "sha256:f08d9ce3a31add6b5b3a81cff588ef16d58d237e05133a32dfe667c7f4ab5efe",
     "statement": "The finite scientific space checker accepts precisely positive extent and consistent original frame, domain and boundary identities.",
     "task": "GL-W38-A01-CHANGE-48"
+  },
+  "scientific_space_source": {
+    "audit": {
+      "GeoLean.General.ScientificSpace.check_source": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "aa6bd32e07ee9258ebe11cc09e2d9e27798d1122",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ScientificSpaceSourcePinned.olean PROJECT/lean/GeoLean/General/ScientificTypes.lean",
+    "compiled_object_sha256": "sha256:04c4ad39d45da466c1a10484381292f6753d933b07435c76167c25f5a344cada",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-48"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:7ec9108d4e89af4d5360be615950f2e5b321307d3b9a37c7b67490bc03362339",
+    "statement": "The accepted finite scientific space retains the original source, positive finite extent, unit, frame, domain and boundary, with exact domain-to-frame and boundary-to-domain correspondence.",
+    "task": "GL-W38-A01-CHANGE-49"
   },
   "scoped_audit": {
     "depends_on": [
