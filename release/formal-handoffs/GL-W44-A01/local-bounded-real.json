@@ -1,11 +1,88 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W44-A01-BOUNDED-CHANGE-02"
+    ],
+    "exit_evidence": "The original registered bound is applied to the real non-atomic sample, with all typed law and execution premises verified.",
+    "procedure": "Reuse the independent existing bounded-IID source/claim originals. Check their standalone typed proof-witness replay and apply its exact finite risk theorem to the continuous independent law with the actual positive numerical offset.",
+    "source": "tests/lean/accept/ContinuousBoundedIID.lean",
+    "task": "GL-W44-A01-BOUNDED-CHANGE-03"
+  },
+  "continuous_nonatomic_bounded_real_reference": {
+    "audit": {
+      "GeoLean.Statistics.ContinuousBoundedIID.coordinate_no_atom": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousBoundedIID.ideal_expectation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousBoundedIID.ideal_independent": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousBoundedIID.ideal_measurable": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousBoundedIID.ideal_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousBoundedIID.observed_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousBoundedIID.uniform_mean": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "951e4b0acc8b742c4d40add17f8df6a9547ee0a2",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44ContinuousBounded.olean PROJECT/lean/GeoLean/Statistics/ContinuousBoundedIID.lean",
+    "compiled_object_sha256": "sha256:aa916b7641d26ef4835eaf6c5b672152b5fb8820a7457455dcf4157e20dd13fe",
+    "depends_on": [
       "GL-W44-A01-BOUNDED-CHANGE-01"
     ],
-    "exit_evidence": "Audited non-atomic unit-interval reference and exact numerical enclosure, ready to apply the original theorem.",
-    "procedure": "Reuse the exact continuous uniform unit law. Prove its half mean, product coordinate independence and absence of atoms. Use a retained positive constant numerical offset with a pointwise exact error theorem.",
     "source": "lean/GeoLean/Statistics/ContinuousBoundedIID.lean",
+    "source_sha256": "sha256:1ce1913473820772471466b95d3330cf75c741ea67fb2da7a76a1a1a7c727042",
+    "statement": "The continuous unit-interval law has mean one-half. Each exact coordinate project has no atom and stock product independence, support and expectation. Shifting the numerical realization by an explicit nonnegative constant produces exactly that pointwise numerical discrepancy.",
     "task": "GL-W44-A01-BOUNDED-CHANGE-02"
   },
   "format": "geolean-local-bounded-real/1",
