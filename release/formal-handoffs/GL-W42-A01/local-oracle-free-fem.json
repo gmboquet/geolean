@@ -24,15 +24,92 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W42-A01-REPLAY-POSITIVE",
+      "GL-W42-A01-REPLAY-NEGATIVE"
+    ],
+    "procedure": "Match original source and decoder proof, exact rational energy bound, continuum coercive problem, fixture failure modes and remaining installed prerequisites.",
+    "task": "GL-W42-A01-AUDIT"
+  },
+  "format": "geolean-local-oracle-free-fem/1",
+  "negative_fixture": {
+    "audit": {
+      "GeoLean.OriginalFEMWeakSolutionFixture.computed_original_residual_and_requested_radius": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalFEMWeakSolutionFixture.exact_original_packet_and_claim_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalFEMWeakSolutionFixture.false_flux_divergence_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalFEMWeakSolutionFixture.independently_declared_load_has_unique_weak_solution": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalFEMWeakSolutionFixture.narrower_original_radius_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalFEMWeakSolutionFixture.substituted_original_candidate_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalFEMWeakSolutionFixture.substituted_original_load_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "50ef48f455196047ced21a28089b0542a73ef0ac",
+    "command": "Under the pinned Lake environment and corresponding isolated GeoLean import tree, lean -j 1 -M 8192 --tstack=65536 --root=w41-evidence -o W42OriginalFEMNegative.olean w41-evidence/tests/lean/accept/OriginalFEMWeakSolution.lean",
+    "depends_on": [
       "GL-W42-A01-FIXTURE-POSITIVE",
       "GL-W42-A01-CHANGE-04"
     ],
-    "exit_evidence": "Original bytes for changed independent inputs and exact associated problem, arithmetic or radius refusal.",
-    "procedure": "Independently modify the separate original load, candidate or energy radius and alter the supplied flux divergence in its original packet. Check the distinct typed failures through the ordinary replay theorem.",
+    "diagnostic_sha256": "sha256:c7678f77dfa6d0ead56965b7ad2760a014fce62016fbd0360c87ebfe706ec628",
+    "object_sha256": "sha256:fb7c4531ea9e950cd8e433090098b4e38aeb04c204b81775f05b8352ab1960c8",
+    "scope": "Independent byte modifications to declared load, original candidate, requested radius and supplied flux drift cause the ordinary source replay to return respectively problem mismatch, problem mismatch, radius refusal and numerical refusal.",
     "source": "tests/lean/accept/OriginalFEMWeakSolution.lean",
+    "source_sha256": "sha256:ce933c1d57f39d8cfc9092ffeb794ae685c70a45888caffbc345fe4014831420",
     "task": "GL-W42-A01-FIXTURE-NEGATIVE"
   },
-  "format": "geolean-local-oracle-free-fem/1",
   "original_oracle_free_weak_solution": {
     "audit": {
       "GeoLean.FEM.Source.Wire.OriginalCertificate.oracle_free_weak_solution": {
