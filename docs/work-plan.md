@@ -754,10 +754,14 @@ formal consumers and preserve original theorem statements and provenance.
   `GL-W38-A01-CHANGE-64`. Both original typed chart declarations
   map the related real rectangle to its exact image and retain the
   original domain and determinant.
-- `GL-W38-A05-CHANGE-25` depends on CHANGE-23 and CHANGE-24. In
-  `General/ScientificTypes.lean`, specialize the bounded weak-form
-  result to both actual original typed rectangles. Preserve explicit
-  operator, covector and integrability hypotheses.
+- `GL-W38-A05-CHANGE-25` depends on CHANGE-23 and CHANGE-24.
+  The exact original typed rectangles and their images retain the
+  actual weak-form integral identity and integrability under the
+  stated matched-field premises.
+- `GL-W38-A05-CHANGE-26` depends on CHANGE-19, CHANGE-24 and
+  CHANGE-25. Extend the chart fixture with an original typed compact
+  rectangle. Check its exact domain and restricted image measure,
+  and refuse a changed domain identifier.
 - `GL-W38-SCI01-SCOPE` selects the actual real support denoted by
   an admitted axis on either side of an original temporal conversion.
   The contract is `scicert-temporal-target-conversion/0.1`.

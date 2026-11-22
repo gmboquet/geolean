@@ -131,13 +131,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A05-CHANGE-23",
-      "GL-W38-A05-CHANGE-24"
+      "GL-W38-A05-CHANGE-19",
+      "GL-W38-A05-CHANGE-24",
+      "GL-W38-A05-CHANGE-25"
     ],
-    "exit_evidence": "Both fixed-arity typed declarations carry their exact original source region and prove the actual weak-form identity on that region's image under the supplied field premises.",
-    "procedure": "Use the actual measurable original typed rectangle to specialize each bounded weak-form identity. Keep operator, left/right gradient and physical integrability correspondence explicit on the exact original region.",
-    "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-A05-CHANGE-25"
+    "exit_evidence": "The fixture exercises the new bound region adapter with original measure and independent domain mismatch.",
+    "procedure": "Attach the original reflected shear to a typed compact rectangle. Check its exact domain identifier, actual measured region image and original restricted scale. Refuse a changed domain identifier for the same bounded declaration.",
+    "source": "tests/lean/accept/PhysicalChartTransport.lean",
+    "task": "GL-W38-A05-CHANGE-26"
   },
   "declared_real_rectangle_pushforward": {
     "audit": {
@@ -772,6 +773,39 @@
     "source_revision": "80bc5db2b71ee9adc21dba7b476a14e525c25be0",
     "source_sha256": "sha256:05e463741095c918e2c1086a70a667709fc8875c78af89df769e6af2641c215b",
     "task": "GL-W38-A05-SCOPE"
+  },
+  "source_declared_region_weak_form": {
+    "audit": {
+      "GeoLean.General.BoundedAffinePhysicalChart.original_rectangle_weak_form": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.BoundedAffinePhysicalChart3.original_rectangle_weak_form": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d1eb9f6df998eeb23354474a94ac5b13509cee19",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38DeclaredWeakFormPinned.olean PROJECT/lean/GeoLean/General/ScientificTypes.lean",
+    "compiled_object_sha256": "sha256:4aa68b45d5e091c316f860a9babd7e191f0d05e4436f53c07730d1f339f83f9e",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-23",
+      "GL-W38-A05-CHANGE-24"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:9216dccc88fb040fe1845e20b4ca94e0145545b90af7c2c25ffd9b2b1aaaaa18",
+    "statement": "The typed chart's original real rectangle and exact chart image carry the actual bounded weak-form identity under operator, covector and integrability correspondence. The declaration retains its original domain and fixed spatial arity.",
+    "task": "GL-W38-A05-CHANGE-25"
   },
   "standalone_suite_through_reflected_shear": {
     "accepted_proofs": 49,
