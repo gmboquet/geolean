@@ -32,15 +32,26 @@ private def negativeUnderflow : Enclosure := ⟨binary64, 0x8000000000000001, 0x
 
 theorem directed_third_enclosure : (checkEnclosure (1/3) third).isSome = true := by decide +kernel
 theorem negative_underflow_enclosure : (checkEnclosure tinyNegative negativeUnderflow).isSome = true := by decide +kernel
-example : (checkEnclosure tinyNegative {negativeUnderflow with upper := 0}).isNone = true := by
+theorem wrong_zero_sign_refused : (checkEnclosure tinyNegative {negativeUnderflow with upper := 0}).isNone = true := by
   decide +kernel
-example : (decode binary64 0x7ff0000000000000).isNone = true := by decide +kernel
-example : (decode binary64 0xfff8000000000000).isNone = true := by decide +kernel
-example : (decode binary64 (2^64)).isNone = true := by decide +kernel
-example : (directedBits binary64 true ((2^53 - 1) * 2^971 + 1)).isNone = true := by decide +kernel
+theorem binary64_infinity_refused : (decode binary64 0x7ff0000000000000).isNone = true := by decide +kernel
+theorem binary64_nan_refused : (decode binary64 0xfff8000000000000).isNone = true := by decide +kernel
+theorem binary64_excess_width_refused : (decode binary64 (2^64)).isNone = true := by decide +kernel
+theorem binary64_upward_overflow_refused :
+    (directedBits binary64 true ((2^53 - 1) * 2^971 + 1)).isNone = true := by decide +kernel
+theorem binary32_nonfinite_and_excess_width_refused :
+    (decode binary32 0x7f800000).isNone = true ∧
+    (decode binary32 0xffc00000).isNone = true ∧
+    (decode binary32 (2^32)).isNone = true := by decide +kernel
 
 #print axioms signed_words_exact
 #print axioms directed_third_enclosure
 #print axioms negative_underflow_enclosure
+#print axioms wrong_zero_sign_refused
+#print axioms binary64_infinity_refused
+#print axioms binary64_nan_refused
+#print axioms binary64_excess_width_refused
+#print axioms binary64_upward_overflow_refused
+#print axioms binary32_nonfinite_and_excess_width_refused
 
 end GeoLean.SignedIEEEFixture

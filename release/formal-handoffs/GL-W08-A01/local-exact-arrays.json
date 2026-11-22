@@ -61,6 +61,119 @@
     "task": "GL-W08-A01-CHANGE-02"
   },
   "fixtures": {
+    "negative": {
+      "depends_on": [
+        "GL-W08-A01-SCOPE"
+      ],
+      "outcomes": {
+        "ExactCSRSource": {
+          "audit": {
+            "GeoLean.ExactCSRSourceFixture.column_outside_dimension_refused": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.ExactCSRSourceFixture.duplicate_column_refused": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.ExactCSRSourceFixture.foreign_operator_refused": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.ExactCSRSourceFixture.incomplete_operator_refused": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            }
+          },
+          "fixture": "tests/lean/accept/ExactCSRSource.lean",
+          "object_sha256": "sha256:f4d935c4db3506a1fc543965fb9de1e82ded1e523d3876904d943d1839902332",
+          "source_sha256": "sha256:d78db4ff3d888c6a7d1c431fcb030d24ca1b6f657981a8c8f4881fe31d3adfff"
+        },
+        "SignedIEEE": {
+          "audit": {
+            "GeoLean.SignedIEEEFixture.binary32_nonfinite_and_excess_width_refused": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.SignedIEEEFixture.binary64_excess_width_refused": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.SignedIEEEFixture.binary64_infinity_refused": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.SignedIEEEFixture.binary64_nan_refused": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.SignedIEEEFixture.binary64_upward_overflow_refused": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.SignedIEEEFixture.wrong_zero_sign_refused": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            }
+          },
+          "fixture": "tests/lean/accept/SignedIEEE.lean",
+          "object_sha256": "sha256:afe1f03ddd9b64da3cf201d700dd42c3e02b542748a619fa968b218e8c9bbf9c",
+          "source_sha256": "sha256:1ec88c3db0c8925dac8460d8b4f0269841ee947313e1e8c74782c4b5b9c37633"
+        }
+      },
+      "scope": "Nonfinite and excess-width words, overflow, changed zero sign, duplicate and out-of-range columns, incomplete CSR fields, and a foreign original request operator are refused.",
+      "task": "GL-W08-A01-FIXTURE-NEGATIVE"
+    },
     "positive": {
       "depends_on": [
         "GL-W08-A01-SCOPE"

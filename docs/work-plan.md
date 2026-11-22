@@ -277,9 +277,10 @@ formal consumers and preserve original theorem statements and provenance.
   original CSR request and operator.
   [IEEE fixture](../tests/lean/accept/SignedIEEE.lean)
   · [CSR fixture](../tests/lean/accept/ExactCSRSource.lean)
-- `GL-W08-A01-FIXTURE-NEGATIVE` names the nonfinite, overflow, altered
-  bound, duplicate column, incomplete operator, and foreign operator
-  controls in the same files.
+- `GL-W08-A01-FIXTURE-NEGATIVE` checks nonfinite and out-of-width words,
+  upward overflow, the altered zero sign, duplicate and out-of-range CSR
+  columns, an incomplete operator, and a numerically valid foreign
+  operator in the same fixtures.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect

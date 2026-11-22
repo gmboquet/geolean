@@ -67,17 +67,25 @@ private def duplicateColumn :=
 private def incompleteOperator :=
   r#"{"kind":"csr/v1","n":2,"rows":[0,2,4],"values":["4/1","1/1","1/1","3/1"]}"#
 
-example : (decodeBytes (decodeCSR 32) (ascii duplicateColumn) limits).isNone = true := by
+private def outOfRangeColumn :=
+  r#"{"kind":"csr/v1","n":2,"rows":[0,1,2],"columns":[0,2],"values":["1/1","2/1"]}"#
+
+theorem duplicate_column_refused : (decodeBytes (decodeCSR 32) (ascii duplicateColumn) limits).isNone = true := by
   decide +kernel
 
-example : (decodeBytes (decodeClaim 32) (requestBytes incompleteOperator) limits).isNone = true := by
+theorem column_outside_dimension_refused :
+    (decodeBytes (decodeCSR 32) (ascii outOfRangeColumn) limits).isNone = true := by
+  decide +kernel
+
+theorem incomplete_operator_refused :
+    (decodeBytes (decodeClaim 32) (requestBytes incompleteOperator) limits).isNone = true := by
   decide +kernel
 
 /-- The alternative matrix satisfies the same residual and radius bound.
 Only exact request binding rejects it for the original solve. -/
 example : Valid (packet alternateCSR) 0 0 := by decide +kernel
 
-example :
+theorem foreign_operator_refused :
     ¬ Nonempty (OriginalCertificate (packetBytes alternateOperator) (requestBytes originalOperator) limits 32 request) := by
   rintro ⟨certificate⟩
   have decoded : decodeBytes (decodePacket 32) (packetBytes alternateOperator) limits =
@@ -88,5 +96,9 @@ example :
 
 #print axioms original_request_denotation
 #print axioms original_request_operator_exact
+#print axioms duplicate_column_refused
+#print axioms column_outside_dimension_refused
+#print axioms incomplete_operator_refused
+#print axioms foreign_operator_refused
 
 end GeoLean.ExactCSRSourceFixture
