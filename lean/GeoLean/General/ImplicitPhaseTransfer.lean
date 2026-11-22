@@ -79,9 +79,54 @@ theorem Step.unique_update {step : Step} (admitted : step.Admissible) :
   · exact donorExact
   · linarith
 
+def Step.residual (step : Step) (candidate : Mass) : ℚ :=
+  step.denominator * candidate.donor - step.before.donor
+
+def Step.CandidateValid (step : Step) (candidate : Mass) (tolerance : ℚ) : Prop :=
+  step.Admissible ∧ candidate.Nonnegative ∧ candidate.total = step.before.total ∧
+    |step.residual candidate| ≤ tolerance
+
+instance (step : Step) (candidate : Mass) (tolerance : ℚ) :
+    Decidable (step.CandidateValid candidate tolerance) := by
+  unfold Step.CandidateValid
+  infer_instance
+
+structure CheckedCandidate (step : Step) (candidate : Mass) (tolerance : ℚ) : Type where
+  valid : step.CandidateValid candidate tolerance
+
+def CheckedCandidate.check (step : Step) (candidate : Mass) (tolerance : ℚ) :
+    Option (CheckedCandidate step candidate tolerance) :=
+  if valid : step.CandidateValid candidate tolerance then some ⟨valid⟩ else none
+
+theorem CheckedCandidate.check_accepts {step candidate tolerance} :
+    (check step candidate tolerance).isSome = true ↔ step.CandidateValid candidate tolerance := by
+  unfold check
+  split <;> simp_all
+
+theorem CheckedCandidate.phase_error {step candidate tolerance}
+    (checked : CheckedCandidate step candidate tolerance) :
+    |candidate.donor - step.exact.donor| ≤ tolerance / step.denominator ∧
+      |candidate.recipient - step.exact.recipient| ≤ tolerance / step.denominator := by
+  obtain ⟨admitted, _, conserved, bounded⟩ := checked.valid
+  have exact := step.exact_equation admitted
+  have positive := step.denominator_positive admitted
+  have scaled : step.residual candidate = step.denominator * (candidate.donor - step.exact.donor) := by
+    rw [Step.residual, ← exact.1]
+    ring
+  have donorBound : |candidate.donor - step.exact.donor| ≤ tolerance / step.denominator := by
+    apply (le_div_iff₀ positive).mpr
+    simpa only [scaled, abs_mul, abs_of_pos positive, mul_comm] using bounded
+  have sameTotal := conserved.trans exact.2.symm
+  unfold Mass.total at sameTotal
+  have recipientError : candidate.recipient - step.exact.recipient = -(candidate.donor - step.exact.donor) := by
+    linarith
+  exact ⟨donorBound, by simpa only [recipientError, abs_neg] using donorBound⟩
+
 #print axioms Step.denominator_ge_one
 #print axioms Step.exact_equation
 #print axioms Step.exact_nonnegative
 #print axioms Step.unique_update
+#print axioms CheckedCandidate.check_accepts
+#print axioms CheckedCandidate.phase_error
 
 end GeoLean.General.ImplicitPhaseTransfer
