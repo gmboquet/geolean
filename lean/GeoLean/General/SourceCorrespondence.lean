@@ -525,6 +525,17 @@ theorem migration_preserves_assumptions {old new : LegacyReceipt}
     (migration : Migration old new) : old.assumptions = new.assumptions :=
   migration.assumptions_exact
 
+theorem Migration.receipt_exact {old new : LegacyReceipt} (migration : Migration old new) :
+    old = new := by
+  cases old
+  cases new
+  cases migration
+  simp_all
+
+theorem Migration.acceptance_iff {old new : LegacyReceipt} (migration : Migration old new)
+    (accepted : LegacyReceipt → Prop) : accepted old ↔ accepted new := by
+  rw [migration.receipt_exact]
+
 /-- All ingress routes share one resource descriptor; a second route cannot
 silently relax depth, node, string, integer or byte limits. -/
 structure IngressLimits where
@@ -568,6 +579,8 @@ theorem ingress_limits_exact (first second : IngressRoute)
 #print axioms report_denotation
 #print axioms migration_preserves_authority
 #print axioms migration_preserves_assumptions
+#print axioms Migration.receipt_exact
+#print axioms Migration.acceptance_iff
 #print axioms ingress_limits_exact
 
 end GeoLean.General

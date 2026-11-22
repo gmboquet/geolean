@@ -1,13 +1,41 @@
 {
-  "continuation": {
+  "checked_legacy_migration_exact_receipt": {
+    "audit": {
+      "GeoLean.General.Migration.acceptance_iff": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.Migration.receipt_exact": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "ba193dc917576b6d8b96aeaebdf02bc56bb8ee8c",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W39ExactLegacyMigration.olean PROJECT/lean/GeoLean/General/SourceCorrespondence.lean",
+    "compiled_object_sha256": "sha256:f315ddbeef3c4e1f4656451a4ef32a27960e207d0861e2000594df7f887755f3",
     "depends_on": [
       "GL-W39-A03-CHANGE-01",
       "GL-W39-A03-FIXTURE-NEGATIVE"
     ],
-    "exit_evidence": "Checked legacy migration preserves source, request, conclusion, authority and assumptions together. No wider installed claim is inferred.",
-    "procedure": "Use the existing checked LegacyReceipt Migration to prove complete equality of interpreted receipt fields and preservation of every downstream receipt predicate.",
     "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "source_sha256": "sha256:11824c7d80d3c87cadf90fa738de945e7add621e3531fa51a04956341cccaf45",
+    "statement": "A checked legacy migration retains source, request, conclusion, authority and assumptions together. The original and migrated typed receipt satisfy exactly the same downstream receipt predicates.",
     "task": "GL-W39-A03-CHANGE-02"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W39-A03-CHANGE-02"
+    ],
+    "exit_evidence": "The original predicate is preserved and both hostile changes contradict exact migration.",
+    "procedure": "Use one exact original receipt and check identity migration. Independently try to change authority or drop the original assumption.",
+    "source": "tests/lean/accept/LegacyReceiptMigration.lean",
+    "task": "GL-W39-A03-CHANGE-03"
   },
   "format": "geolean-local-ingress-correspondence/1",
   "object_and_file_same_bounded_fixture": {
