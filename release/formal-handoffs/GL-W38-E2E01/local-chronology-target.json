@@ -1,0 +1,27 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W38-E2E01-SCOPE",
+      "GL-W38-SCI01-CHANGE-03"
+    ],
+    "exit_evidence": "The checked row exposes original accepted target values and leaves the existing replay type and successful projection intact.",
+    "procedure": "Retain the checked row's original BP, CE, BP-kiloyear and round-trip targets during admission. Project the same original name and target identity for the current replay caller.",
+    "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "task": "GL-W38-E2E01-CHANGE-01"
+  },
+  "format": "geolean-local-formal-scope/0.1",
+  "remaining_obligations": [
+    "Actual observation support and group law on the complete accepted original roster",
+    "The distinct physical/nondimensional model-time and spatial-field contracts",
+    "Original candidate publication, exact integrated consumer and independent acceptance"
+  ],
+  "scope": {
+    "base_revision": "dcd78f68b15da91de059dac2600c112195058709",
+    "input_contract": "scicert-e2e-scientific-context/0.1",
+    "obligation": "Preserve the original chronology name, partition, shared-error group, target identity and actual real support through all checked coordinate representations.",
+    "selection": "Exact per-date target from the original chronology roster, including BP years, CE years, BP kiloyears and round-trip BP years.",
+    "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "source_sha256": "sha256:8406e80eda1c6f1be3c1533bc118be828bc2616de8698a0984d5e7d047dd569a",
+    "task": "GL-W38-E2E01-SCOPE"
+  }
+}
