@@ -31,6 +31,39 @@
     "statement": "The actual real coordinate map transports a selected source measure. Measurable destination-set masses and null events equal their original preimage masses and null events.",
     "task": "GL-W38-A05-CHANGE-02"
   },
+  "affine_chart_frechet_derivative": {
+    "audit": {
+      "GeoLean.General.PhysicalChart.Chart.hasFDerivAt_pullback": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.hasFDerivAt_realMapFin": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "81d9a03bdb6a626a8448bbffbee0b8819eecbe58",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ChartDerivativePinned.olean PROJECT/lean/GeoLean/General/PhysicalChart.lean",
+    "compiled_object_sha256": "sha256:7b006e60c16f0d46d179e24c750a0f6e4e93e612e93a88a1afae7a464554487b",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-04",
+      "GL-W38-A05-CHANGE-07"
+    ],
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_sha256": "sha256:8e6c936b3d11b4330cf41e8524bb40a9758d03541f73bb484be7ae76dffd4fd7",
+    "statement": "The continuous linear part of the actual affine chart is its Fr\u00e9chet derivative at every point. An actual differentiable real field composed with the chart has composite derivative at the original mapped point.",
+    "task": "GL-W38-A05-CHANGE-08"
+  },
   "chart_integral_pullback": {
     "audit": {
       "GeoLean.General.PhysicalChart.Chart.integrable_pullback": {
@@ -65,13 +98,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A05-CHANGE-04",
-      "GL-W38-A05-CHANGE-07"
+      "GL-W38-A05-CHANGE-07",
+      "GL-W38-A05-CHANGE-08"
     ],
-    "exit_evidence": "Audited Lean declarations return the original chart derivative and the exact composite derivative.",
-    "procedure": "Build the continuous linear part of the real affine chart. Show that its Fr\u00e9chet derivative is exactly this map at every point and apply the chain rule to a differentiable scalar field composed with the original chart.",
+    "exit_evidence": "Lean audits exact representation of the original reference derivative using the inverse-transpose physical covector.",
+    "procedure": "Interpret finite real covectors as continuous dot-product linear forms. Relate their exact pullback to the original transpose and prove that an actual physical field derivative represented by the inverse transpose yields the original reference derivative.",
     "source": "lean/GeoLean/General/PhysicalChart.lean",
-    "task": "GL-W38-A05-CHANGE-08"
+    "task": "GL-W38-A05-CHANGE-09"
   },
   "finite_chart_matrix": {
     "audit": {

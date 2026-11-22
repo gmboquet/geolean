@@ -1,4 +1,6 @@
 import Mathlib.Tactic
+import Mathlib.Analysis.Calculus.FDeriv.Comp
+import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import Mathlib.MeasureTheory.Measure.Map
@@ -6,11 +8,11 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
-/-! Bounded two-dimensional affine physical charts.
+/-! Bounded affine physical charts and their real geometric transport.
 
-This is coordinate transport, not fixed-reference unit conversion or empirical
-calibration.  The source measure is represented by its finite total volume and
-the diffusion identity is an algebraic weak-form density identity. -/
+The two-axis chart includes exact transport of measures, real integrals and
+coordinate derivatives. The rational diffusion identity gives a pointwise
+weak-form density law. -/
 namespace GeoLean.General.PhysicalChart
 open MeasureTheory
 open scoped Matrix
@@ -206,6 +208,21 @@ theorem Chart.real_covector_pullback (chart : Chart) (covector : Fin 2 → ℝ) 
     Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr chart.realMatrix_det_ne_zero)
   rw [Chart.realPhysicalCovector, Matrix.mulVec_mulVec, ← Matrix.transpose_mul,
     inverse, Matrix.transpose_one, Matrix.one_mulVec]
+
+/-- The affine chart has the original matrix as its derivative at every point. -/
+def Chart.realLinear (chart : Chart) : (Fin 2 → ℝ) →L[ℝ] (Fin 2 → ℝ) :=
+  ⟨chart.realMatrix.toLin', LinearMap.continuous_on_pi chart.realMatrix.toLin'⟩
+
+theorem Chart.hasFDerivAt_realMapFin (chart : Chart) (point : Fin 2 → ℝ) :
+    HasFDerivAt chart.realMapFin chart.realLinear point :=
+  chart.realLinear.hasFDerivAt.add_const chart.realTranslation
+
+/-- The derivative of the actual field pullback is the original chain rule. -/
+theorem Chart.hasFDerivAt_pullback (chart : Chart) (point : Fin 2 → ℝ)
+    (field : (Fin 2 → ℝ) → ℝ) (derivative : (Fin 2 → ℝ) →L[ℝ] ℝ)
+    (differentiable : HasFDerivAt field derivative (chart.realMapFin point)) :
+    HasFDerivAt (field ∘ chart.realMapFin) (derivative.comp chart.realLinear) point :=
+  differentiable.comp point (chart.hasFDerivAt_realMapFin point)
 
 def Chart.inverseMap (chart : Chart) (physical : Vector2) : Vector2 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
@@ -581,6 +598,8 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Chart.map_volume_fin
 #print axioms Chart.integral_realMapFin_volume
 #print axioms Chart.real_covector_pullback
+#print axioms Chart.hasFDerivAt_realMapFin
+#print axioms Chart.hasFDerivAt_pullback
 #print axioms Chart.inverseMap_map
 #print axioms Chart.signed_volume_orientation
 #print axioms Chart.gradient_pullback

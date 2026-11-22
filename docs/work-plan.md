@@ -600,11 +600,14 @@ formal consumers and preserve original theorem statements and provenance.
   The pinned local audit records its declaration and original source.
 - `GL-W38-A05-CHANGE-07` proves that the transpose of the original
   real chart matrix cancels its inverse transpose on every real covector.
-- `GL-W38-A05-CHANGE-08` depends on CHANGE-04 and CHANGE-07. In
-  `lean/GeoLean/General/PhysicalChart.lean`, use the continuous linear
-  map of the original real matrix as the Fréchet derivative of the
-  affine chart. Apply the chain rule to an actual differentiable scalar
-  field pulled back by the chart and audit both derivative declarations.
+- `GL-W38-A05-CHANGE-08` depends on CHANGE-04 and CHANGE-07. It
+  proves the actual affine chart derivative and the chain rule for a
+  differentiable real field composed with the chart.
+- `GL-W38-A05-CHANGE-09` depends on CHANGE-07 and CHANGE-08. In
+  `lean/GeoLean/General/PhysicalChart.lean`, interpret a finite covector as
+  a continuous dot-product linear form and prove that composition with
+  the chart derivative applies the exact transpose. Use the cancellation
+  theorem to recover the corresponding original reference derivative.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
