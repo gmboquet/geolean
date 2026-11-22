@@ -3186,8 +3186,8 @@
     "lean/GeoLean/Wire/Scientific/Claims/CoreAtoms.lean": {
       "source": "research/semantic-bridge/scientific-claims/CoreAtoms.lean",
       "upstream_sha256": "2bde3da5e8430c6ff12989180e11d9f56573ad06c91293272a5845104d6cb858",
-      "standalone_sha256": "3f2a0b876a7f0ab39b28e81c84d2953f100193fe9bb0e7041fd1a55c5343d0d1",
-      "adaptation": "Prove exact source and type admission for the guarded exponential atom. Prove the exact source index for all core branches."
+      "standalone_sha256": "b2d87775cb1842ca2dc48d760a922bcc9c0faddad797df79dbb0d4f04b8bf2da",
+      "adaptation": "Prove exact source and type admission for the guarded exponential atom. Prove the exact source index for all core branches. Prove exact syntax fuel and guard conditions for both original exp_lower arguments."
     },
     "lean/GeoLean/Wire/Scientific/Claims/CoreCoherence.lean": {
       "source": "research/semantic-bridge/scientific-claims/CoreCoherence.lean",
