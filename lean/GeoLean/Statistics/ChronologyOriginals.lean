@@ -61,7 +61,7 @@ private def atParameter (affine : ℚ × ℚ) (y : ℚ) : ℚ := affine.1 + affi
 
 structure Location where
   name : String
-  section : String
+  «section» : String
   depth : ℚ
   side : String
   family : String
@@ -70,12 +70,12 @@ structure Location where
 private def location? (v : Value) : Option Location := do
   let f ← object? ["id","section","depth","side","family"] v
   let name ← id? (← field? f "id")
-  let section ← id? (← field? f "section")
+  let selectedSection ← id? (← field? f "section")
   let depth ← rational? 96 (← field? f "depth")
   let .string side ← field? f "side" | none
   guard (["unique","shallower","deeper"].contains side)
   let family ← id? (← field? f "family")
-  return ⟨name, section, depth, side, family⟩
+  return ⟨name, selectedSection, depth, side, family⟩
 
 private structure Segment where
   depth : ℚ × ℚ
@@ -83,16 +83,34 @@ private structure Segment where
   endAge : ℚ × ℚ
   contact : String
 
-private def segment? (axis domain : ℚ × ℚ) (v : Value) : Option Segment := do
+private def segmentFields? (axis : ℚ × ℚ) (v : Value) : Option Segment := do
   let f ← object? ["depth","start_age","end_age","contact"] v
   let depth ← interval? (← field? f "depth")
   guard (depth.1 < depth.2)
   let startAge := affineInAxis axis (← pair? (← field? f "start_age"))
   let endAge := affineInAxis axis (← pair? (← field? f "end_age"))
-  guard (atParameter startAge domain.1 ≤ atParameter endAge domain.1 ∧
-         atParameter startAge domain.2 ≤ atParameter endAge domain.2)
   let .string contact ← field? f "contact" | none
   return ⟨depth, startAge, endAge, contact⟩
+
+private def segment? (axis domain : ℚ × ℚ) (v : Value) : Option Segment :=
+  (segmentFields? axis v).filter fun segment => decide
+    (atParameter segment.startAge domain.1 ≤ atParameter segment.endAge domain.1 ∧
+      atParameter segment.startAge domain.2 ≤ atParameter segment.endAge domain.2)
+
+private def atParameterReal (affine : ℚ × ℚ) (parameter : ℝ) : ℝ :=
+  (affine.1 : ℝ) + (affine.2 : ℝ) * parameter
+
+theorem segment_order_on_support {axis domain : ℚ × ℚ} {original : Value} {segment : Segment}
+    (accepted : segment? axis domain original = some segment) {parameter : ℝ}
+    (support : (domain.1 : ℝ) ≤ parameter ∧ parameter ≤ (domain.2 : ℝ)) :
+    atParameterReal segment.startAge parameter ≤ atParameterReal segment.endAge parameter := by
+  have endpoints : atParameter segment.startAge domain.1 ≤ atParameter segment.endAge domain.1 ∧
+      atParameter segment.startAge domain.2 ≤ atParameter segment.endAge domain.2 :=
+    of_decide_eq_true (Option.filter_eq_some_iff.mp accepted).2
+  unfold atParameterReal
+  apply ChronologyAffineCells.affine_order_on_interval ?_ ?_ support
+  · exact_mod_cast endpoints.1
+  · exact_mod_cast endpoints.2
 
 private def connected (domain : ℚ × ℚ) (a b : Segment) : Bool :=
   decide (a.depth.2 = b.depth.1 ∧
@@ -275,7 +293,7 @@ def reconstructValues (request : Value) (files : Fields) (selected : List String
     | some (name, pin) => do
       guard (selected.isEmpty && registered.length < 64)
       let entry := Value.object [("id", .string name), ("source", .string pin), ("role", .string "withheld")]
-      return (registered ++ [entry], [name])
+      pure (registered ++ [entry], [name])
   let controls ← roster.mapM (control? files curve)
   guard (controls.map (fun c => c.location.name)).Nodup
   let pins := modelPin :: curvePin :: controls.map Control.pin
@@ -315,4 +333,5 @@ theorem reconstruct_sound {request files selected released result}
   exact ⟨r, originals, document_of_read hr, readFiles_sound hf, h⟩
 
 #print axioms reconstruct_sound
+#print axioms segment_order_on_support
 end GeoLean.Statistics.ChronologyOriginals
