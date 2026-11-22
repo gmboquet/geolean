@@ -1,0 +1,29 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W42-A04-SCOPE"
+    ],
+    "procedure": "Expose the exact original resolved material, boundary, load, assembled solve and QoI together with its actual restricted real mesh measure in one owned Lean result.",
+    "task": "GL-W42-A04-CHANGE-01"
+  },
+  "format": "geolean-local-resolved-fem-context/1",
+  "scope": {
+    "contracts": [
+      "scicert-e2e-two-cell-numerics-result/0.1",
+      "geolean-mixed-square-fem-replay/1"
+    ],
+    "depends_on": [
+      "GL-W42-A02-CHANGE-02",
+      "GL-W41-A04-CHANGE-04"
+    ],
+    "obligation": "From exact original mixed FEM report and separate request, compose the actual selected mesh, material, assembled reduced solver, boundary and loads in one physical domain measure and continuum QoI. Scope must hold at the exact same original context and field values.",
+    "remaining": [
+      "Other materials, boundary forms and matched computational geometry require their own independently checked mathematical realization.",
+      "Exact installed candidate and independent scientific approval remain open."
+    ],
+    "source": "lean/GeoLean/FEM/MixedSquareReplay.lean",
+    "source_revision": "929cd96978ce71d7596eb30734f349529835f6bf",
+    "source_sha256": "sha256:7cce418b42a544037fe85ce7c7aa53db8c32e97ff6c826d028ac15a77720d964",
+    "task": "GL-W42-A04-SCOPE"
+  }
+}
