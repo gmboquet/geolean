@@ -98,13 +98,16 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A05-CHANGE-06",
-      "GL-W38-A05-CHANGE-14"
+      "GL-W38-A05-CHANGE-07",
+      "GL-W38-A05-CHANGE-08",
+      "GL-W38-A05-CHANGE-09",
+      "GL-W38-A05-CHANGE-13",
+      "GL-W38-A05-CHANGE-15"
     ],
-    "exit_evidence": "The audited two- and three-axis integrals use the exact original determinant factor and actual Lebesgue-integrable scalar fields.",
-    "procedure": "Extract the existing real integral transport proof over a scaled pushforward and use the exact three-axis factor and continuity. Preserve the two-axis theorem while adding the three-axis integrability statement and integral identity.",
+    "exit_evidence": "Lean audits the original three-axis covector, derivative and pullback while preserving existing two-axis theorem types.",
+    "procedure": "Share the finite-coordinate real covector cancellation and continuous-dual representation proofs. Add the exact three-axis affine derivative, inverse-transpose action and pulled-back scalar derivative.",
     "source": "lean/GeoLean/General/PhysicalChart.lean",
-    "task": "GL-W38-A05-CHANGE-15"
+    "task": "GL-W38-A05-CHANGE-16"
   },
   "finite_chart_matrix": {
     "audit": {
@@ -464,6 +467,51 @@
     "source_revision": "80bc5db2b71ee9adc21dba7b476a14e525c25be0",
     "source_sha256": "sha256:05e463741095c918e2c1086a70a667709fc8875c78af89df769e6af2641c215b",
     "task": "GL-W38-A05-SCOPE"
+  },
+  "standalone_suite_through_reflected_shear": {
+    "accepted_proofs": 49,
+    "command": "python3 -B tools/check_lean.py --lake LAKE",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "diagnostic_sha256": "sha256:1f8b48873e047a168c01ee75215529a1250337ced9fd3ed302cdd5296765c46e",
+    "expected_rejections": 17,
+    "matched_source_fixture_and_runner_files": 795,
+    "mathlib_inventory_entries_matched": 30740,
+    "named_axiom_audits": 301,
+    "source_revision": "585fd981532251ce732b03902370caec9d49b243"
+  },
+  "three_axis_lebesgue_integral": {
+    "audit": {
+      "GeoLean.General.PhysicalChart.Chart.integral_realMapFin_volume": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.integral_realMapFin_volume": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "5b84a4dec23844a1ccf7f6c1db89b4662a93a7dc",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38Chart3IntegralPinned.olean PROJECT/lean/GeoLean/General/PhysicalChart.lean",
+    "compiled_object_sha256": "sha256:36b874e1bd18708def1e7970c360c8cd02eb35a05a8fef7dd9158fc4e072d53b",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-06",
+      "GL-W38-A05-CHANGE-14"
+    ],
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_sha256": "sha256:a8fa26344dba52145c352aa8f935fd61e1099304306956ae16be75f5842a30c7",
+    "statement": "Actual integrability and Bochner integral scaling for the original three-axis real chart use the same finite-coordinate transport proof as the original two-axis chart.",
+    "task": "GL-W38-A05-CHANGE-15"
   },
   "three_axis_lebesgue_pushforward": {
     "audit": {

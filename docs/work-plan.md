@@ -668,11 +668,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A05-CHANGE-14` depends on CHANGE-05 and CHANGE-13. Both
   real charts share the finite-axis affine measure proof. The new
   three-axis theorem retains the exact original determinant factor.
-- `GL-W38-A05-CHANGE-15` depends on CHANGE-06 and CHANGE-14. In
-  `General/PhysicalChart.lean`, use the scaled pushforward and chart
-  continuity to share actual real Bochner integral transport between
-  both fixed arities. Prove three-axis pullback integrability and the
-  original determinant scaling.
+- `GL-W38-A05-CHANGE-15` depends on CHANGE-06 and CHANGE-14. The
+  finite-axis Bochner proof now gives actual integrability and the
+  original determinant scaling for both original chart arities.
+- `GL-W38-A05-CHANGE-16` depends on CHANGE-07, CHANGE-08, CHANGE-09,
+  CHANGE-13 and CHANGE-15. In `General/PhysicalChart.lean`, extend the
+  shared real covector and continuous linear derivative proofs to the
+  original three-axis chart. Audit exact inverse-transpose cancellation
+  and the derivative of an actual scalar field pulled back by that chart.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
