@@ -83,13 +83,18 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-SCI03-FIXTURE-POSITIVE",
-      "GL-W43-SCI03-FIXTURE-NEGATIVE"
+      "GL-W43-SCI03-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W42-A03-HANDOFF"
     ],
-    "exit_evidence": "Candidate-linked local proof for all three independent target kinds and named remaining premises.",
-    "procedure": "Pin the checked source, reusable decay theorem and all actual target and refusal evidence. Record the remaining independent scientific observations and installed proof conditions.",
-    "source": "lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
-    "task": "GL-W43-SCI03-AUDIT"
+    "missing": [
+      "Independent physical model, actual applicable time support, normalization, observed regime and basis for the per-kind bias and limit assumptions.",
+      "Nonscalar coupled historical model compatibility, unbounded mixing or ergodicity, and inference of an unobserved event time.",
+      "Independent installed measurements and GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+    ],
+    "procedure": "Bind original trusted physical inputs, proof of local model and regime evidence, independent elapsed supports and installed results for each selected target.",
+    "status": "open",
+    "task": "GL-W43-SCI03-HANDOFF"
   },
   "distinct_point_and_one_sided_jump_semantics": {
     "audit": {
@@ -174,6 +179,67 @@
     "task": "GL-W43-SCI03-CHANGE-01"
   },
   "format": "geolean-local-regime-window-statistics/1",
+  "local_audit": {
+    "checked": {
+      "GL-W43-SCI03-CHANGE-01": {
+        "diagnostic_sha256": "sha256:f3697bf57edb0fbc14480923bc753f0faf90260a192d009ca1bf107d6e06cdc8",
+        "named_declarations_passed": 3,
+        "source_revision": "34130cc40fa7cb93bfd072006d618e7869c27139"
+      },
+      "GL-W43-SCI03-CHANGE-02": {
+        "diagnostic_sha256": "sha256:115036f0b6ee19e867b976ee3850d9446a2984f2672d1e4d56496fd0adc33e4c",
+        "named_declarations_passed": 2,
+        "source_revision": "11ba14526ea9fdf850f87e9078da69591275c68e"
+      },
+      "GL-W43-SCI03-CHANGE-03": {
+        "diagnostic_sha256": "sha256:2ef1af8bd2b90302b69029e801e711403ab0408c0b021864945fa54df5304fa3",
+        "named_declarations_passed": 3,
+        "source_revision": "89f4326ab1a854de92256372c13f243a6f5197a4"
+      },
+      "GL-W43-SCI03-CHANGE-04": {
+        "diagnostic_sha256": "sha256:79d1d4c5a057370bc149a34aae00449c00d4c2caf7a3df0eccc514c7d09cf82f",
+        "named_declarations_passed": 3,
+        "source_revision": "169728a050337531a1d650f23d6d3b63ab6172e8"
+      },
+      "GL-W43-SCI03-CHANGE-05": {
+        "diagnostic_sha256": "sha256:1a0c153e866d65b96314f687f7e6f704a52a1a5cd092ba2f3d8689cbe4e37a6f",
+        "named_declarations_passed": 3,
+        "source_revision": "a1c695ce11372108994ed01bd8a81cb4bb9b41e6"
+      },
+      "GL-W43-SCI03-CHANGE-06": {
+        "diagnostic_sha256": "sha256:375919b7f99cd30f03d8bc46d65e459a0e1d3ccb5578c7884d71617f48ab16d1",
+        "named_declarations_passed": 3,
+        "source_revision": "d7d5aab7de364ac8b38e780efedb83667a092690"
+      },
+      "GL-W43-SCI03-FIXTURE-NEGATIVE": {
+        "diagnostic_sha256": "sha256:ed563e11f0a6a351a2ea3554d1ac3e5bca28acffbfd870cd2588ab558e8970d6",
+        "named_declarations_passed": 4,
+        "source_revision": "1ce8100cae9cc97c221207477b58d58111a926ce"
+      },
+      "GL-W43-SCI03-FIXTURE-POSITIVE": {
+        "diagnostic_sha256": "sha256:715503792089659818b837797adca81f4ca582a66e3891cf45b06eb2163c90df",
+        "named_declarations_passed": 4,
+        "source_revision": "8e084459eb00ce7796f765df37d3b439657bec16"
+      }
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "depends_on": [
+      "GL-W43-SCI03-FIXTURE-POSITIVE",
+      "GL-W43-SCI03-FIXTURE-NEGATIVE"
+    ],
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "executable_guards": {
+      "expected_refusals": 11
+    },
+    "remaining": [
+      "Independent physical model, actual applicable time support, normalization, observed regime and basis for the per-kind bias and limit assumptions.",
+      "Nonscalar coupled historical model compatibility, unbounded mixing or ergodicity, and inference of an unobserved event time.",
+      "Independent installed measurements and GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+    ],
+    "scope": "Two exact adjacent response regimes, no cross-transition continuity requirement, verified scalar model transient and independent physical bias assumptions. Separate supported endpoint and exact one-sided response-limit changes retain their own proofs and useful radii.",
+    "status": "locally_replayed",
+    "task": "GL-W43-SCI03-AUDIT"
+  },
   "negative_time_target_and_regime_controls": {
     "audit": {
       "GeoLean.RegimeWindowStatisticsFixture.all_three_original_targets_accepted": {
