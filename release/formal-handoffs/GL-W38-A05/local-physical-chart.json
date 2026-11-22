@@ -98,13 +98,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A05-CHANGE-15",
-      "GL-W38-A05-CHANGE-21"
+      "GL-W38-A05-CHANGE-18",
+      "GL-W38-A05-CHANGE-22"
     ],
-    "exit_evidence": "The audited real integrals use precisely the original source region and exact derived destination region under the preserved determinant factor.",
-    "procedure": "Generalize the existing exact integral scaling proof to selected source and destination measures. Use the proven map of restricted original Lebesgue measures to derive actual bounded-region pullback integrability and integral equality for both chart arities.",
+    "exit_evidence": "Lean audits the actual weak-form integral identity on the exact source region and physical chart image in both arities.",
+    "procedure": "Apply the exact normalized pointwise diffusion and restricted integral laws to matched fields on both original chart regions. Require only their exact pointwise correspondences on the source region and actual physical integrability there.",
     "source": "lean/GeoLean/General/PhysicalChart.lean",
-    "task": "GL-W38-A05-CHANGE-22"
+    "task": "GL-W38-A05-CHANGE-23"
   },
   "finite_chart_matrix": {
     "audit": {
@@ -646,6 +646,39 @@
     "source": "tests/lean/accept/PhysicalChartTransport.lean",
     "source_sha256": "sha256:3785a604bb2064ed66683ef1ff71af82d9571b3762a457d18fa7c7859504140e",
     "task": "GL-W38-A05-CHANGE-19"
+  },
+  "restricted_real_integral_both_arities": {
+    "audit": {
+      "GeoLean.General.PhysicalChart.Chart.integral_realMapFin_restrict_volume": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.integral_realMapFin_restrict_volume": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "3712e16392013b6709d7e2c47cb76e73b043f035",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ChartRegionIntegralPinned.olean PROJECT/lean/GeoLean/General/PhysicalChart.lean",
+    "compiled_object_sha256": "sha256:574a7fbbe065cf0dc1dfb7586d75d3706d8cceb6a8a8ad8b6b08c06f5ca377d2",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-15",
+      "GL-W38-A05-CHANGE-21"
+    ],
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_sha256": "sha256:84a1aa71e3ef5a757272ead58295bd5ab794025b8e1482bfe94f2e2bc2c42fd3",
+    "statement": "Lebesgue integration over the exact original chart region pulls back from its actual image with the original reciprocal determinant factor. Both restricted integrability and exact equality are proved for both chart arities.",
+    "task": "GL-W38-A05-CHANGE-22"
   },
   "scope": {
     "check": "W38-A05",

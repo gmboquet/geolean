@@ -185,20 +185,21 @@ theorem Chart.map_volume_fin (chart : Chart) :
   simpa only [Chart.realMapFin, chart.realMatrix_det] using
     map_affine_volume_fin chart.realMatrix chart.realTranslation chart.realMatrix_det_ne_zero
 
-private theorem integral_volume_pullback {dimension : Nat}
-    (map : (Fin dimension → ℝ) → Fin dimension → ℝ) (measurable : AEMeasurable map volume)
-    (factor : ℝ) (scaling : Measure.map map volume = ENNReal.ofReal |factor| • volume)
-    (field : (Fin dimension → ℝ) → ℝ) (integrable : Integrable field volume) :
-    Integrable (fun point => field (map point)) volume ∧
-      (∫ point, field (map point)) = |factor| * (∫ point, field point) := by
-  have mapped : Integrable field (Measure.map map volume) := by
+private theorem integral_measure_pullback {dimension : Nat}
+    (source target : Measure (Fin dimension → ℝ))
+    (map : (Fin dimension → ℝ) → Fin dimension → ℝ) (measurable : AEMeasurable map source)
+    (factor : ℝ) (scaling : Measure.map map source = ENNReal.ofReal |factor| • target)
+    (field : (Fin dimension → ℝ) → ℝ) (integrable : Integrable field target) :
+    Integrable (fun point => field (map point)) source ∧
+      (∫ point, field (map point) ∂source) = |factor| * (∫ point, field point ∂target) := by
+  have mapped : Integrable field (Measure.map map source) := by
     rw [scaling]
     exact integrable.smul_measure ENNReal.ofReal_ne_top
   refine ⟨(integrable_map_measure mapped.aestronglyMeasurable measurable).mp mapped, ?_⟩
   calc
-    (∫ point, field (map point)) = ∫ point, field point ∂(Measure.map map volume) :=
+    (∫ point, field (map point) ∂source) = ∫ point, field point ∂(Measure.map map source) :=
       (integral_map measurable mapped.aestronglyMeasurable).symm
-    _ = |factor| * (∫ point, field point) := by
+    _ = |factor| * (∫ point, field point ∂target) := by
       simp only [scaling, integral_smul_measure, ENNReal.toReal_ofReal (abs_nonneg _), smul_eq_mul]
 
 /-- Actual Lebesgue integration follows the original affine determinant. -/
@@ -207,7 +208,7 @@ theorem Chart.integral_realMapFin_volume (chart : Chart) (field : (Fin 2 → ℝ
     Integrable (fun point => field (chart.realMapFin point)) volume ∧
       (∫ point, field (chart.realMapFin point)) =
         |(chart.matrix.det : ℝ)⁻¹| * (∫ point, field point) :=
-  integral_volume_pullback chart.realMapFin chart.continuous_realMapFin.measurable.aemeasurable
+  integral_measure_pullback volume volume chart.realMapFin chart.continuous_realMapFin.measurable.aemeasurable
     _ chart.map_volume_fin field integrable
 
 /-- The inverse transpose sends a reference covector to physical coordinates. -/
@@ -408,6 +409,16 @@ theorem Chart.map_restrict_volume_fin (chart : Chart) (region : Set (Fin 2 → �
   change Measure.map chart.realMapFin (volume.restrict region) =
     (Measure.map chart.realMapFin volume).restrict (chart.realMapFin '' region) at mapped
   rw [mapped, chart.map_volume_fin, Measure.restrict_smul]
+
+theorem Chart.integral_realMapFin_restrict_volume (chart : Chart) (region : Set (Fin 2 → ℝ))
+    (field : (Fin 2 → ℝ) → ℝ)
+    (integrable : IntegrableOn field (chart.realMapFin '' region)) :
+    IntegrableOn (fun point => field (chart.realMapFin point)) region ∧
+      (∫ point in region, field (chart.realMapFin point)) =
+        |(chart.matrix.det : ℝ)⁻¹| * (∫ point in chart.realMapFin '' region, field point) :=
+  integral_measure_pullback (volume.restrict region) (volume.restrict (chart.realMapFin '' region))
+    chart.realMapFin chart.continuous_realMapFin.measurable.aemeasurable _ (chart.map_restrict_volume_fin region)
+    field integrable
 
 def Chart.inverseMap (chart : Chart) (physical : Vector2) : Vector2 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
@@ -678,7 +689,7 @@ theorem Chart3.integral_realMapFin_volume (chart : Chart3) (field : (Fin 3 → �
     Integrable (fun point => field (chart.realMapFin point)) volume ∧
       (∫ point, field (chart.realMapFin point)) =
         |(chart.matrix.det : ℝ)⁻¹| * (∫ point, field point) :=
-  integral_volume_pullback chart.realMapFin chart.continuous_realMapFin.measurable.aemeasurable
+  integral_measure_pullback volume volume chart.realMapFin chart.continuous_realMapFin.measurable.aemeasurable
     _ chart.map_volume_fin field integrable
 
 noncomputable def Chart3.realPhysicalCovector (chart : Chart3) (covector : Fin 3 → ℝ) :
@@ -767,6 +778,16 @@ theorem Chart3.map_restrict_volume_fin (chart : Chart3) (region : Set (Fin 3 →
   change Measure.map chart.realMapFin (volume.restrict region) =
     (Measure.map chart.realMapFin volume).restrict (chart.realMapFin '' region) at mapped
   rw [mapped, chart.map_volume_fin, Measure.restrict_smul]
+
+theorem Chart3.integral_realMapFin_restrict_volume (chart : Chart3) (region : Set (Fin 3 → ℝ))
+    (field : (Fin 3 → ℝ) → ℝ)
+    (integrable : IntegrableOn field (chart.realMapFin '' region)) :
+    IntegrableOn (fun point => field (chart.realMapFin point)) region ∧
+      (∫ point in region, field (chart.realMapFin point)) =
+        |(chart.matrix.det : ℝ)⁻¹| * (∫ point in chart.realMapFin '' region, field point) :=
+  integral_measure_pullback (volume.restrict region) (volume.restrict (chart.realMapFin '' region))
+    chart.realMapFin chart.continuous_realMapFin.measurable.aemeasurable _ (chart.map_restrict_volume_fin region)
+    field integrable
 
 def Chart3.inverseMap (chart : Chart3) (physical : Vector3) : Vector3 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
@@ -926,6 +947,7 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Chart.realMapFin_inverse
 #print axioms Chart.continuous_realInverseMapFin
 #print axioms Chart.map_restrict_volume_fin
+#print axioms Chart.integral_realMapFin_restrict_volume
 #print axioms Chart.inverseMap_map
 #print axioms Chart.signed_volume_orientation
 #print axioms Chart.gradient_pullback
@@ -949,6 +971,7 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Chart3.realMapFin_inverse
 #print axioms Chart3.continuous_realInverseMapFin
 #print axioms Chart3.map_restrict_volume_fin
+#print axioms Chart3.integral_realMapFin_restrict_volume
 #print axioms Chart3.inverseMap_map
 #print axioms Chart3.signed_volume_orientation
 #print axioms Chart3.gradient_pullback
