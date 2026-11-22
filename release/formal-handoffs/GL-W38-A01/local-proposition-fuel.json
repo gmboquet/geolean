@@ -16,6 +16,42 @@
   "depends_on": [
     "GL-W38-A01-SCOPE"
   ],
+  "fixtures": {
+    "positive": {
+      "accepted_fuel": 4,
+      "audit": {
+        "GeoLean.StatementSyntaxFuelFixture.exact_fuel_accepts_original": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.StatementSyntaxFuelFixture.nested_statement_height": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "depends_on": [
+        "GL-W38-A01-SCOPE"
+      ],
+      "object_sha256": "sha256:ed9251ccd2812e7336fbadb5c0b0de03ed07a92870a9655989343a4450642b4e",
+      "original_byte_count": 275,
+      "original_bytes_sha256": "sha256:339a33ffd8f8cefb107cc7a873867dde48775a304fd64cc0a03c99e679fdd115",
+      "scope": "Decode a literal original statement with its nonempty public context and a valid observed binder over nested logic at the least sufficient syntax fuel.",
+      "source": "tests/lean/accept/StatementSyntaxFuel.lean",
+      "source_sha256": "sha256:a5d426ae033a137f1980ff442ede55e1d70cecef05cf3768e912b13fd4cbefaa",
+      "syntax_height": 3,
+      "task": "GL-W38-A01-FIXTURE-POSITIVE"
+    }
+  },
   "format": "geolean-local-proposition-fuel/1",
   "proposition": {
     "audit": {
