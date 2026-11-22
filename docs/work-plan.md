@@ -1706,8 +1706,11 @@ formal consumers and preserve original theorem statements and provenance.
   declared duration, coefficient and initial support. Recompute all
   errors and check the exact reported concentration and useful radius.
 - `GL-W43-SCI02-CHANGE-05` uses CHANGE-04. Construct the actual real
-  reference for any compatible nonnegative prior state, and enclose
-  all compatible resolved endpoints with the same checked report.
+  reference for every compatible prior. The same reported bound and
+  selected maximum enclose every compatible resolved endpoint.
+- `GL-W43-SCI02-FIXTURE-POSITIVE` uses SCOPE and CHANGE-05. Verify
+  one reduced report and two distinct real resolved outcomes behind
+  the same aggregate and prior spread admission.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

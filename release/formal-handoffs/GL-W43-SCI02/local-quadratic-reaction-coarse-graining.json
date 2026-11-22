@@ -33,12 +33,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-SCI02-CHANGE-04"
+      "GL-W43-SCI02-SCOPE",
+      "GL-W43-SCI02-CHANGE-05"
     ],
-    "exit_evidence": "A uniform proof-bearing coarse contract for all compatible resolved states rather than a fitted trajectory comparison.",
-    "procedure": "Prove a real resolved pair exists for every compatible prior state and show the admitted reported and requested bounds enclose all such actual outputs. Keep prior variation as an explicit premise.",
-    "source": "lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
-    "task": "GL-W43-SCI02-CHANGE-05"
+    "exit_evidence": "Verified report and proof of uniform compatibility beyond one fitted fine trajectory.",
+    "procedure": "Check one independently derived reduced report against two different exact resolved priors with the same admitted total, stored product and spread cap but distinct actual mean concentrations. Record the exact closure, residual and radius.",
+    "source": "tests/lean/accept/QuadraticReactionCoarseGraining.lean",
+    "task": "GL-W43-SCI02-FIXTURE-POSITIVE"
   },
   "exact_resolved_sum_and_retained_memory": {
     "audit": {
@@ -158,5 +159,37 @@
     "source_sha256": "sha256:85d6cad143f799aa2ce4747a3ebd92cee870b067fbbb67ace8008ab9344328d2",
     "statement": "The retained original spread bound analytically bounds every admissible unresolved squared contribution. The midpoint and radius both equal the declared coefficient times the squared spread over four. The mean concentration reconstructs exactly from total mobile mass in the common volume.",
     "task": "GL-W43-SCI02-CHANGE-02"
+  },
+  "uniform_selected_resolved_reference": {
+    "audit": {
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.CheckedReduction.encloses": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.CheckedReduction.real_reference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "05202f9f6b8ae61961756718815729f5c32375bd",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43CoarseUniform.olean PROJECT/lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
+    "compiled_object_sha256": "sha256:6be548ac04b2f27ff75fa7f83327d696fd6b8f60f10c1afae71c695882d5d4f8",
+    "depends_on": [
+      "GL-W43-SCI02-CHANGE-04"
+    ],
+    "source": "lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
+    "source_sha256": "sha256:6d0bd9dde0328f9e2fb83824623860363eb70920341ea0ef0db08b3d375fa32c",
+    "statement": "Every nonnegative resolved prior admitted by the exact coarse aggregates and original spread has a resolved real reaction endpoint. Every such endpoint has the same conserved total as the reduced report, and its mobile, product and mean concentration are enclosed within the reported radii and independent requested concentration tolerance.",
+    "task": "GL-W43-SCI02-CHANGE-05"
   }
 }

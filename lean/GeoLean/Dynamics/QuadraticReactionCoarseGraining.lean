@@ -279,6 +279,58 @@ theorem CheckedReduction.retains_all_bounds {selected submitted report}
   rw [← proof.originals]
   exact ⟨proof.report_valid.2, proof.useful⟩
 
+structure Inputs.Compatible (inputs : Inputs) (previous : Pair ℝ) : Prop where
+  left_mobile : 0 ≤ previous.left.mobile
+  left_product : 0 ≤ previous.left.product
+  right_mobile : 0 ≤ previous.right.mobile
+  right_product : 0 ≤ previous.right.product
+  mobile : previous.mobile = (inputs.mobile : ℝ)
+  product : previous.product = (inputs.product : ℝ)
+  spread : |previous.spread| ≤ (inputs.spreadUpper : ℝ)
+
+structure Enclosure (report : Report) (after : Pair ℝ) : Prop where
+  same_total : after.mobile + after.product = (report.state.total : ℝ)
+  mobile : |(report.state.mobile : ℝ) - after.mobile| ≤ (report.errors.massRadius : ℝ)
+  product : |(report.state.product : ℝ) - after.product| ≤ (report.errors.massRadius : ℝ)
+  mean : |(report.state.concentration : ℝ) - after.averageConcentration| ≤
+    (report.errors.concentrationRadius : ℝ)
+
+theorem CheckedReduction.encloses {selected submitted report}
+    (proof : CheckedReduction selected submitted report) {previous after : Pair ℝ}
+    (selectedPrior : selected.originals.Compatible previous)
+    (selectedModel : Pair.Equations selected.originals.reaction previous after) :
+    Enclosure report after ∧
+      |(report.state.concentration : ℝ) - after.averageConcentration| ≤ (selected.maximumMeanError : ℝ) := by
+  have prior : submitted.Compatible previous := by simpa only [proof.originals] using selectedPrior
+  have model : Pair.Equations submitted.reaction previous after := by
+    simpa only [proof.originals] using selectedModel
+  obtain ⟨⟨nonnegative, _, _, total, reconstruct⟩, exactErrors⟩ := proof.report_valid
+  obtain ⟨mobile, product, mean⟩ := resolved_output_errors proof.within.1 model
+    prior.mobile prior.product prior.spread nonnegative total reconstruct
+  have conserved : after.mobile + after.product = (report.state.total : ℝ) := by
+    rw [model.mass_conserved, prior.mobile, prior.product, total, Rat.cast_add]
+  have enclosure : Enclosure report after := by
+    constructor
+    · exact conserved
+    · simpa only [exactErrors, Inputs.outputErrors] using mobile
+    · simpa only [exactErrors, Inputs.outputErrors] using product
+    · simpa only [exactErrors, Inputs.outputErrors] using mean
+  exact ⟨enclosure, enclosure.mean.trans (by exact_mod_cast proof.useful)⟩
+
+/-- Every compatible complete prior has a resolved real update, and every
+exact update is enclosed by the checked reduced concentration. -/
+theorem CheckedReduction.real_reference {selected submitted report}
+    (proof : CheckedReduction selected submitted report) {previous : Pair ℝ}
+    (prior : selected.originals.Compatible previous) :
+    ∃ after, Pair.Equations selected.originals.reaction previous after ∧ Enclosure report after ∧
+      |(report.state.concentration : ℝ) - after.averageConcentration| ≤ (selected.maximumMeanError : ℝ) := by
+  have valid : selected.originals.reaction.Valid := by simpa only [proof.originals] using proof.within.1
+  obtain ⟨left, leftLaw, _⟩ := Reaction.exists_unique valid prior.left_mobile prior.left_product
+  obtain ⟨right, rightLaw, _⟩ := Reaction.exists_unique valid prior.right_mobile prior.right_product
+  have exactPair : Pair.Equations selected.originals.reaction previous ⟨left, right⟩ :=
+    ⟨leftLaw, rightLaw⟩
+  exact ⟨⟨left, right⟩, exactPair, proof.encloses prior exactPair⟩
+
 #print axioms Pair.Equations.mobile_balance
 #print axioms Pair.Equations.mass_conserved
 #print axioms Pair.Equations.spread_memory
@@ -288,5 +340,7 @@ theorem CheckedReduction.retains_all_bounds {selected submitted report}
 #print axioms resolved_mobile_error
 #print axioms resolved_output_errors
 #print axioms CheckedReduction.retains_all_bounds
+#print axioms CheckedReduction.encloses
+#print axioms CheckedReduction.real_reference
 
 end GeoLean.Dynamics.QuadraticReactionCoarseGraining
