@@ -1715,8 +1715,10 @@ formal consumers and preserve original theorem statements and provenance.
   foreign or erased memory, out-of-domain duration, coefficient or
   spread, discarded variance or product, substituted concentration,
   and an insufficient requested error.
-- `GL-W43-SCI02-AUDIT` uses both replays. Pin the exact uniform
-  scientific premises, source evidence and ten independent controls.
+- `GL-W43-SCI02-AUDIT` uses both original replays. Pin the exact
+  source, two verified fine outcomes and ten refusal controls.
+  Physical source authority, broader reduction and W41-A01 and W42-A03
+  handoffs remain open.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
