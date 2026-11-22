@@ -1917,9 +1917,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-LANG01-DF04-CHANGE-06` uses DF04-CHANGE-05. Prove that the
   reported interval includes every original attempt in its denominator.
   A separate coverage theorem uses the selected law and risk premises.
-- `GL-W43-LANG01-DF04-CHANGE-07` uses DF04-CHANGE-06. Decode the original
-  independent selection with strict separate temporal and static field
-  sets. Retain the original model, stage ports, budgets and attempt plan.
+- `GL-W43-LANG01-DF04-CHANGE-07` uses DF04-CHANGE-06. The independent
+  strict byte decoder retains exact separated time or static scope and
+  the selected model inputs, budgets and attempt plan.
+- `GL-W43-LANG01-DF04-CHANGE-08` uses DF04-CHANGE-07. Decode the original
+  submitted stage and checkpoint history, all attempts and exact outcome.
+  Expose verifier-selected static or temporal replay from GeoLean.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
