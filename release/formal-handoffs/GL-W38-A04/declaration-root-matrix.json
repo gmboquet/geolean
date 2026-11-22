@@ -8,7 +8,11 @@
       "consumers": [
         {
           "source": "lean/GeoLean/Scientific/MeasureSource.lean",
-          "reads": ["dimension?", "type?", "canonicalDimension?"],
+          "reads": [
+            "dimension?",
+            "type?",
+            "canonicalDimension?"
+          ],
           "input": "Seven ordered bounded integer SI axes",
           "adapter_proofs": [
             "GeoLean.Scientific.MeasureSource.integerDimension_exact",
@@ -20,7 +24,12 @@
         },
         {
           "source": "lean/GeoLean/Scientific/TypedFEMSource.lean",
-          "reads": ["declaration?", "type?", "integral?", "mean?"],
+          "reads": [
+            "declaration?",
+            "type?",
+            "integral?",
+            "mean?"
+          ],
           "input": "Seven ordered rational texts for each declaration and quantity dimension",
           "adapter_proofs": [
             "GeoLean.Scientific.DimensionSource.exponents_exact",
@@ -35,7 +44,10 @@
         },
         {
           "source": "lean/GeoLean/Scientific/UnitScaleSource.lean",
-          "reads": ["claim?", "witness?"],
+          "reads": [
+            "claim?",
+            "witness?"
+          ],
           "input": "Original rational bases and dimension with bounded integer witness powers",
           "adapter_proofs": [
             "GeoLean.Scientific.UnitScaleSource.claim_exact",
@@ -47,14 +59,17 @@
         },
         {
           "source": "lean/GeoLean/Scientific/UnitFEMMeanSource.lean",
-          "reads": ["claim?"],
+          "reads": [
+            "claim?"
+          ],
           "input": "Seven ordered rational texts in the original units field and typed base claim",
           "adapter_proofs": [
             "GeoLean.Scientific.DimensionSource.exponents_exact",
-            "GeoLean.Scientific.TypedFEMSource.declaration_axes_sound"
+            "GeoLean.Scientific.TypedFEMSource.declaration_axes_sound",
+            "GeoLean.Scientific.UnitFEMMeanSource.claim_units_source"
           ],
           "root": "GeoLean.Scientific.UnitFEMMean.Claim.denotation",
-          "open": "Prove the outer units field reaches the typed mean claim with its original axes and shared dimensions."
+          "open": "Bind the full installed mean claim, physical frame and calibration to the same candidate."
         }
       ]
     }

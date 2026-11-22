@@ -507,9 +507,13 @@ formal consumers and preserve original theorem statements and provenance.
   actual consumers. The matrix links the source adapters to the
   mathematical roots and identifies each remaining binding.
   [Declaration-to-root matrix](../release/formal-handoffs/GL-W38-A04/declaration-root-matrix.json)
-- `GL-W38-A04-CHANGE-03` uses CHANGE-02 and W38-A01-CHANGE-18. In
-  `Scientific/UnitFEMMeanSource.lean`, retain the exact outer units
-  field, its canonical exponents, and the paired typed base claim.
+- `GL-W38-A04-CHANGE-03` proves that the original unit-aware FEM
+  mean request retains its exact units and typed base claim. Both scale
+  branches consume the same original exponents.
+- `GL-W38-A04-CHANGE-04` uses CHANGE-02 and CHANGE-03. Expand the
+  declaration-to-root matrix to all 21 registered constructors. For each
+  row, retain the owning declaration, actual adapter and root scopes,
+  and the missing proof or candidate binding.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
