@@ -937,6 +937,30 @@ structure Transport (source destination : Model) where
   law_exact : law_map source.law.source.digest = destination.law.source.digest
   boundary_exact : boundary_map source.boundary.source.digest = destination.boundary.source.digest
 
+/-- Check each selected original reference map of the model transport. -/
+def Transport.check (source destination : Model)
+    (frame domain law boundary : String → String) : Option (Transport source destination) :=
+  if exact : source.space.unit = destination.space.unit ∧
+      frame source.space.frame.source.digest = destination.space.frame.source.digest ∧
+      domain source.space.domain.source.digest = destination.space.domain.source.digest ∧
+      law source.law.source.digest = destination.law.source.digest ∧
+      boundary source.boundary.source.digest = destination.boundary.source.digest then
+    some ⟨exact.1, frame, domain, law, boundary,
+      exact.2.1, exact.2.2.1, exact.2.2.2.1, exact.2.2.2.2⟩
+  else none
+
+theorem Transport.check_maps {source destination : Model} {frame domain law boundary : String → String}
+    {result : Transport source destination}
+    (accepted : check source destination frame domain law boundary = some result) :
+    result.frame_map = frame ∧ result.domain_map = domain ∧ result.law_map = law ∧
+      result.boundary_map = boundary ∧ source.space.unit = destination.space.unit := by
+  unfold check at accepted
+  split at accepted
+  · rename_i aligned
+    cases accepted
+    exact ⟨rfl, rfl, rfl, rfl, aligned.1⟩
+  · contradiction
+
 inductive Authority where
   | mathematical | empirical | review | operational
   deriving DecidableEq
@@ -1595,6 +1619,7 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms PhysicalModel.check_source
 #print axioms PhysicalModel.process_is_declared
 #print axioms TypedQoi.check_source
+#print axioms Transport.check_maps
 #print axioms TypedQoi.target_unit
 #print axioms PhysicalChart.coordinate_zero
 #print axioms PhysicalChart.jacobian_positive
