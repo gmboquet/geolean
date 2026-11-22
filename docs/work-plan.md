@@ -2226,9 +2226,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-PIL01-CHANGE-02` uses PIL01-CHANGE-01. Each passing endpoint
   preserves the original metric, timing, power, independent block floor
   and calibrated frequentist scope. Exact adverse and open outcomes remain.
-- `GL-W44-PIL01-CHANGE-03` uses PIL01-CHANGE-02. Compose the separate
-  endpoint decisions under the same declared joint-risk event. Any
-  adverse required endpoint prevents an overall pass.
+- `GL-W44-PIL01-CHANGE-03` uses PIL01-CHANGE-02. Every original criterion
+  must pass for overall success. A single adverse result persists, and
+  one conditional joint-law theorem bounds failure of any target.
+- `GL-W44-PIL01-CHANGE-04` uses PIL01-CHANGE-03. Decode exact original
+  held-out support, authority and observed endpoint decisions. Recompute
+  every separate verdict and the declared joint-risk bound.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
