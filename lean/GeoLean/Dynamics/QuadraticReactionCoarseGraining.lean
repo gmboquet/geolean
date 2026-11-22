@@ -184,6 +184,101 @@ theorem resolved_output_errors {reaction : Reaction} {previous after : Pair ℝ}
     simpa only [meanRadius, Rat.cast_div, Rat.cast_mul, Rat.cast_ofNat] using
       div_le_div_of_nonneg_right mobile (by positivity : 0 ≤ 2 * (reaction.volume : ℝ))
 
+open GeoLean.General (SourceIndex)
+
+structure Inputs where
+  model : SourceIndex
+  priorState : SourceIndex
+  priorSpread : SourceIndex
+  reaction : Reaction
+  mobile : ℚ
+  product : ℚ
+  spreadUpper : ℚ
+  deriving DecidableEq
+
+structure Domain where
+  maximumDuration : ℚ
+  maximumCoefficient : ℚ
+  maximumPriorMobile : ℚ
+  maximumPriorSpread : ℚ
+
+def Inputs.Within (inputs : Inputs) (domain : Domain) : Prop :=
+  inputs.reaction.Valid ∧ inputs.reaction.finish - inputs.reaction.start ≤ domain.maximumDuration ∧
+    inputs.reaction.coefficient ≤ domain.maximumCoefficient ∧
+    0 ≤ inputs.mobile ∧ inputs.mobile ≤ domain.maximumPriorMobile ∧ 0 ≤ inputs.product ∧
+    0 ≤ inputs.spreadUpper ∧ inputs.spreadUpper ≤ domain.maximumPriorSpread
+
+instance (inputs : Inputs) (domain : Domain) : Decidable (inputs.Within domain) := by
+  unfold Inputs.Within
+  infer_instance
+
+structure Selection where
+  originals : Inputs
+  domain : Domain
+  maximumMeanError : ℚ
+
+structure OutputErrors where
+  closureCenter : ℚ
+  closureRadius : ℚ
+  solverResidual : ℚ
+  massRadius : ℚ
+  concentrationRadius : ℚ
+  deriving DecidableEq
+
+def Inputs.outputErrors (inputs : Inputs) (afterMobile : ℚ) : OutputErrors :=
+  let center := closureRadius inputs.reaction inputs.spreadUpper
+  ⟨center, center,
+    reducedResidual inputs.reaction inputs.mobile inputs.spreadUpper afterMobile,
+    mobileRadius inputs.reaction inputs.mobile inputs.spreadUpper afterMobile,
+    meanRadius inputs.reaction inputs.mobile inputs.spreadUpper afterMobile⟩
+
+structure Report where
+  state : State ℚ
+  errors : OutputErrors
+  deriving DecidableEq
+
+def Report.Valid (report : Report) (inputs : Inputs) : Prop :=
+  (0 ≤ report.state.mobile ∧ 0 ≤ report.state.product ∧ report.state.mobile ≤ inputs.mobile ∧
+    report.state.total = inputs.mobile + inputs.product ∧
+    report.state.concentration = report.state.mobile / (2 * inputs.reaction.volume)) ∧
+  report.errors = inputs.outputErrors report.state.mobile
+
+instance (report : Report) (inputs : Inputs) : Decidable (report.Valid inputs) := by
+  unfold Report.Valid
+  infer_instance
+
+inductive Failure where
+  | originalMismatch
+  | outsideDeclaredDomain
+  | reportMismatch
+  | requestedAccuracyExceeded
+  deriving DecidableEq, Repr
+
+structure CheckedReduction (selected : Selection) (submitted : Inputs) (report : Report) : Type where
+  originals : submitted = selected.originals
+  within : submitted.Within selected.domain
+  report_valid : report.Valid submitted
+  useful : report.errors.concentrationRadius ≤ selected.maximumMeanError
+
+def CheckedReduction.check (selected : Selection) (submitted : Inputs) (report : Report) :
+    Except Failure (CheckedReduction selected submitted report) :=
+  if originals : submitted = selected.originals then
+    if within : submitted.Within selected.domain then
+      if valid : report.Valid submitted then
+        if useful : report.errors.concentrationRadius ≤ selected.maximumMeanError then
+          .ok ⟨originals, within, valid, useful⟩
+        else .error .requestedAccuracyExceeded
+      else .error .reportMismatch
+    else .error .outsideDeclaredDomain
+  else .error .originalMismatch
+
+theorem CheckedReduction.retains_all_bounds {selected submitted report}
+    (proof : CheckedReduction selected submitted report) :
+    report.errors = selected.originals.outputErrors report.state.mobile ∧
+      report.errors.concentrationRadius ≤ selected.maximumMeanError := by
+  rw [← proof.originals]
+  exact ⟨proof.report_valid.2, proof.useful⟩
+
 #print axioms Pair.Equations.mobile_balance
 #print axioms Pair.Equations.mass_conserved
 #print axioms Pair.Equations.spread_memory
@@ -192,5 +287,6 @@ theorem resolved_output_errors {reaction : Reaction} {previous after : Pair ℝ}
 #print axioms Pair.Equations.average_reconstructed
 #print axioms resolved_mobile_error
 #print axioms resolved_output_errors
+#print axioms CheckedReduction.retains_all_bounds
 
 end GeoLean.Dynamics.QuadraticReactionCoarseGraining
