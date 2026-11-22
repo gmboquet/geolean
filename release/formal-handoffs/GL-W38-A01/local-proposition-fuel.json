@@ -275,6 +275,28 @@
     "statement": "The total named probability law checker retains the exact original family and finite parameter and sample carriers. Admission requires both original frame and boundary alignments and nonempty family identity.",
     "task": "GL-W38-A01-CHANGE-68"
   },
+  "checked_random_variable_declaration": {
+    "audit": {
+      "GeoLean.General.RandomVariable.check_source": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "eef6fe6d82dad6db81a124a20f186b25ccf31efd",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38RandomVariablePinned.olean PROJECT/lean/GeoLean/General/ScientificTypes.lean",
+    "compiled_object_sha256": "sha256:80c7a90f2b000036853882c0f20e261e4fcd8ec2a2f13d5892e3baaec68be662",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-68",
+      "GL-W38-A01-CHANGE-69"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:f5447c7d2faed474f3740c03cc88dec8f15ff05a97adab7a797a819d18ee7390",
+    "statement": "The named random variable retains its exact original law, output space and dimension. Admission verifies the original law through its checker and checks output unit, frame and boundary/domain alignment.",
+    "task": "GL-W38-A01-CHANGE-70"
+  },
   "children": {
     "audit": {
       "GeoLean.Scientific.Claims.elaborateChildren_accepts_iff": {
@@ -391,13 +413,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-68",
-      "GL-W38-A01-CHANGE-69"
+      "GL-W38-A01-CHANGE-69",
+      "GL-W38-A01-CHANGE-70"
     ],
-    "exit_evidence": "The named proof retains every original random-variable field and the exact declared output dimension, without claiming its law or measurability.",
-    "procedure": "Add total source-preserving admission for the original random variable and its already checked law and output space. Match the declared output dimension and the complete output frame/domain/boundary indices.",
-    "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-A01-CHANGE-70"
+    "exit_evidence": "Lean audits the exact original admission and each independent refusal.",
+    "procedure": "Check an exact original variable with its selected original law and output carrier. Independently change the unit, output geometry, and original law family.",
+    "source": "tests/lean/accept/ScientificSpaceSource.lean",
+    "task": "GL-W38-A01-CHANGE-71"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
