@@ -39,6 +39,34 @@ theorem checked_tensor_contraction_values {tensor : TensorType} {vector result :
   exact ⟨extent, rfl, tensor.contractValue vector frame domain extent matrix input,
     tensor.contractValue_coordinate vector frame domain extent matrix input⟩
 
+/-- The original material acts on the original driving value in the declared flux carrier. -/
+def ConstitutiveLaw.fluxValue (law : ConstitutiveLaw) (operator : law.material.Carrier)
+    (driving : law.driving.Carrier) : law.flux.Carrier :=
+  fun row => -(law.material.contractValue law.driving law.input_frame law.input_domain
+    law.input_extent operator driving) (Fin.cast law.output_extent.symm row)
+
+theorem ConstitutiveLaw.fluxValue_coordinate (law : ConstitutiveLaw) (operator : law.material.Carrier)
+    (driving : law.driving.Carrier) (row : Fin law.flux.length) :
+    law.fluxValue operator driving row =
+      -(∑ column : Fin law.material.columns,
+        operator (Fin.cast law.output_extent.symm row) column * driving (Fin.cast law.input_extent column)) :=
+  rfl
+
+theorem ConstitutiveLaw.checked_flux_values {source process state driving material flux law}
+    (accepted : check source process state driving material flux = some law)
+    (operator : material.Carrier) (value : driving.Carrier) :
+    ∃ (columns : material.columns = driving.length) (rows : material.rows = flux.length)
+      (output : flux.Carrier),
+      flux.unit = material.unit.product driving.unit ∧
+      flux.frame = material.rowFrame ∧ flux.domain = material.rowDomain ∧
+      ∀ row : Fin flux.length, output row =
+        -(∑ column : Fin material.columns,
+          operator (Fin.cast rows.symm row) column * value (Fin.cast columns column)) := by
+  obtain ⟨_, _, _, drivingExact, materialExact, fluxExact⟩ := check_source accepted
+  subst driving material flux
+  exact ⟨law.input_extent, law.output_extent, law.fluxValue operator value, law.flux_product,
+    law.output_frame.symm, law.output_domain.symm, law.fluxValue_coordinate operator value⟩
+
 /-- The finite scientific space and its vector representation share the original indices. -/
 def ScientificSpace.vectorType (space : ScientificSpace) : VectorType where
   source := space.source
@@ -205,6 +233,8 @@ theorem ingress_limits_exact (first second : IngressRoute)
     (same : first.limits = second.limits) : first.limits = second.limits := same
 
 #print axioms checked_tensor_contraction_values
+#print axioms ConstitutiveLaw.fluxValue_coordinate
+#print axioms ConstitutiveLaw.checked_flux_values
 #print axioms ScientificSpace.checked_vector_type
 #print axioms FunctionNorm.checked_euclidean_squared
 #print axioms FunctionNorm.checked_weighted_euclidean_squared

@@ -178,14 +178,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-11",
-      "GL-W38-A04-CHANGE-18",
-      "GL-W38-A01-CHANGE-54"
+      "GL-W38-A04-CHANGE-19"
     ],
-    "exit_evidence": "The audited theorem computes the original negative material action in the declared flux carrier and exposes exact frame, domain and unit correspondence.",
-    "procedure": "Construct actual signed scalar Fourier/Darcy output values from the accepted driving type and material tensor, casting only by the audited exact flux extent. Use the existing tensor contraction implementation and retain the declared flux type.",
-    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
-    "task": "GL-W38-A04-CHANGE-19"
+    "exit_evidence": "Both numerical flux signs and values match their original accepted typed inputs. The checked matrix resolves the new names.",
+    "procedure": "Evaluate the actual signed flux for both exact admitted laws in the existing fixture, with a nonzero original material and driving. Update the declaration matrix for the new exact operation and audited correspondence.",
+    "source": "tests/lean/accept/ConstitutiveLawSource.lean",
+    "task": "GL-W38-A04-CHANGE-20"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",
@@ -430,6 +428,40 @@
     "source_revision": "b61ab4b869238e607e8163cff3e8ee124ca8a334",
     "source_sha256": "sha256:ff617319377bd0cea39ed9eccd8ae6b7184a8937bf5a8f09fc8adbe418e532fe",
     "task": "GL-W38-A04-SCOPE"
+  },
+  "signed_constitutive_flux_values": {
+    "audit": {
+      "GeoLean.General.ConstitutiveLaw.checked_flux_values": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ConstitutiveLaw.fluxValue_coordinate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d7959070409e99e0fc342d0fd860848dd125ae79",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ConstitutiveFluxPinned.olean PROJECT/lean/GeoLean/General/SourceCorrespondence.lean",
+    "compiled_object_sha256": "sha256:3434f68035da6f4e09c34ce3875d2f8d7d6517789ebf1572a72d54c92dcc408c",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-11",
+      "GL-W38-A04-CHANGE-18",
+      "GL-W38-A01-CHANGE-54"
+    ],
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "source_sha256": "sha256:cb93041b0ae8d4339dd927267cf64b09124149e5bf2bedb450930e24b8cbb888",
+    "statement": "The actual signed scalar flux is an element of the declared carrier and evaluates the negative row sum of the original material and driving. Unit, row frame and row domain remain exact.",
+    "task": "GL-W38-A04-CHANGE-19"
   },
   "typed_tensor_result_root": {
     "audit": {

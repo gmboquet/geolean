@@ -630,10 +630,13 @@ formal consumers and preserve original theorem statements and provenance.
   Wrong regularity and incompatible norm use are refused. The
   matrix resolves both measured energy names.
 - `GL-W38-A04-CHANGE-19` depends on CHANGE-11, CHANGE-18 and
-  `GL-W38-A01-CHANGE-54`. In `General/SourceCorrespondence.lean`,
-  compute the signed scalar Fourier or Darcy flux from the actual
-  accepted material and driving values. Use the checked contraction
-  output and the original flux extent to construct the declared carrier.
+  `GL-W38-A01-CHANGE-54`. The signed Fourier or Darcy flux now
+  evaluates the actual negative material action in its declared
+  carrier with exact extent, unit, frame and domain.
+- `GL-W38-A04-CHANGE-20` depends on CHANGE-19. Extend the
+  constitutive fixture with concrete nonzero values for both exact
+  admitted laws. Check the signed flux and resolve the new operation
+  and correspondence in the declaration matrix.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)
