@@ -2263,9 +2263,13 @@ formal consumers and preserve original theorem statements and provenance.
   original reports retain all weights and distinguish fixed execution
   from measurable registered stopping. One shared continuous draw
   supplies the analytical conditional failure bound for both.
-- `GL-W44-LANG01-TRACE-CHANGE-06` uses TRACE-CHANGE-05. Add original
-  document substitutions for missing attempts, shared random state,
-  timing, source roles, weighted reports and unsupported authority.
+- `GL-W44-LANG01-TRACE-CHANGE-06` uses TRACE-CHANGE-05. Thirty-one
+  original-document controls reject substituted streams, timing, missing
+  attempts, weights, laws, risks and unsupported observed membership.
+  Physical stream aliases share initial state, generator and successor state.
+- `GL-W44-LANG01-TRACE-LOCAL-AUDIT` uses TRACE-CHANGE-06. Pin the
+  exact originals and compiled methods, reconstruct both decisions and
+  audit the positive and adverse candidates in the standalone build.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

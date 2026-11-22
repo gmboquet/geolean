@@ -362,9 +362,124 @@ theorem lawful_stop_can_also_take_the_later_branch :
   have outside : (1 : I) ∉ earlyStop := by norm_num [earlyStop]
   exact ⟨stopLawful, stopObserved, by simp [stop, outside]⟩
 
+private def refusal (request trace report : String) : Option Failure :=
+  match replay (raw request) (raw trace) (raw report) limits with
+  | .error failure => some failure
+  | .ok _ => none
+
+private def pin (source : SourceIndex) : String :=
+  r#"{"bytes":"# ++ toString source.bytes ++ r#","sha256":""# ++ source.digest ++ "\"}"
+
+private def withLength (traceOriginal : SourceIndex) (trace : String) (document : String) : String :=
+  document.replace (pin traceOriginal) (pin { traceOriginal with bytes := trace.toUTF8.size })
+
+private def fixedChanged (request trace : String) : Option Failure :=
+  refusal (withLength fixedTraceOriginal trace request) trace (withLength fixedTraceOriginal trace fixedReportText)
+
+private def fixedChange (trace : String) : Option Failure := fixedChanged fixedRequestText trace
+
+private def stoppedChange (trace : String) : Option Failure :=
+  refusal (withLength stoppedTraceOriginal trace stoppedRequestText) trace
+    (withLength stoppedTraceOriginal trace stoppedReportText)
+
+private def snapshotField (field : String) (source : SourceIndex) : String :=
+  "\"" ++ field ++ "\":" ++ pin source
+
+#guard refusal (fixedRequestText.replace "geolean-statistical-program-request/1"
+  "geolean-statistical-program-request/9") fixedTraceText fixedReportText == some .requestRejected
+#guard refusal (fixedRequestText.replace "\"frozen_at\":1" "\"frozen_at\":1,\"frozen_at\":0")
+  fixedTraceText fixedReportText == some .requestRejected
+#guard refusal fixedRequestText (fixedTraceText ++ " ") fixedReportText == some .traceSizeMismatch
+#guard fixedChange (fixedTraceText.replace "geolean-statistical-program-trace/1"
+  "geolean-statistical-program-trace/9") == some .traceRejected
+#guard refusal fixedRequestText fixedTraceText (fixedReportText.replace
+  (pin fixedTraceOriginal) (pin stoppedTraceOriginal)) == some .traceReferenceMismatch
+
+private def rowSeparator := "},{\"generator\":"
+
+private def omittedFailure : String :=
+  match fixedTraceText.splitOn rowSeparator with
+  | [before, _, after] => before ++ rowSeparator ++ after
+  | _ => ""
+
+#guard fixedChange omittedFailure == some .invalidTrace
+#guard fixedChange (fixedTraceText.replace "\"weight\":\"1/2\"" "\"weight\":\"0/1\"")
+  == some .invalidTrace
+#guard fixedChanged (fixedRequestText.replace "\"weight\":\"1/2\"" "\"weight\":\"0/1\"")
+  (fixedTraceText.replace "\"weight\":\"1/2\"" "\"weight\":\"0/1\"") == some .invalidDeclaration
+#guard fixedChanged (fixedRequestText.replace (pin slotThree) (pin slotOne))
+  (fixedTraceText.replace (pin slotThree) (pin slotOne)) == some .invalidDeclaration
+#guard fixedChanged (fixedRequestText.replace (pin heldOut) (pin fitting))
+  (fixedTraceText.replace (pin heldOut) (pin fitting)) == some .invalidDeclaration
+#guard fixedChange (fixedTraceText.replace (snapshotField "candidate" candidateOriginal)
+  (snapshotField "candidate" jointOriginal)) == some .invalidTrace
+
+#guard fixedChanged (fixedRequestText.replace "\"kind\":\"joint\"" "\"kind\":\"independent\"")
+  fixedTraceText == some .invalidDeclaration
+
+private def aliasedStreamPrefix (generator state : SourceIndex) : String :=
+  snapshotField "generator" generator ++ "," ++ snapshotField "initial_state" state ++ "," ++
+    snapshotField "origin" streamOrigin ++ "," ++ snapshotField "original" streamB
+
+#guard fixedChanged (fixedRequestText.replace (aliasedStreamPrefix generatorOriginal initialState)
+  (aliasedStreamPrefix methodOriginal initialState)) fixedTraceText == some .invalidDeclaration
+#guard fixedChanged (fixedRequestText.replace (aliasedStreamPrefix generatorOriginal initialState)
+  (aliasedStreamPrefix generatorOriginal afterState)) fixedTraceText == some .invalidDeclaration
+
+#guard fixedChange (fixedTraceText.replace (snapshotField "before_state" initialState)
+  (snapshotField "before_state" afterState)) == some .invalidTrace
+
+private def secondSlotPrefix (ordinal : ℕ) : String :=
+  "\"draw_ordinal\":" ++ toString ordinal ++ ",\"fallback\":{\"lower\":\"0/1\",\"upper\":\"1/1\"}," ++
+    snapshotField "input" heldOut ++ "," ++ snapshotField "original" slotTwo
+
+#guard fixedChanged (fixedRequestText.replace (secondSlotPrefix 0) (secondSlotPrefix 1))
+  (fixedTraceText.replace (secondSlotPrefix 0) (secondSlotPrefix 1)) == some .invalidTrace
+
+private def completionPrefix (capture draw : SourceIndex) : String :=
+  snapshotField "draw" draw ++ ",\"opened_at\":14," ++ snapshotField "original" capture
+
+#guard fixedChange (fixedTraceText.replace (completionPrefix captureThree drawOriginal)
+  (completionPrefix captureThree captureOne)) == some .invalidTrace
+#guard fixedChange (fixedTraceText.replace (snapshotField "issued_slot" slotOne)
+  (snapshotField "issued_slot" slotTwo)) == some .invalidTrace
+#guard stoppedChange (stoppedTraceText.replace (snapshotField "issued_slot" slotOne)
+  (snapshotField "issued_slot" slotThree)) == some .invalidTrace
+#guard fixedChanged (fixedRequestText.replace "\"frozen_at\":1" "\"frozen_at\":10")
+  fixedTraceText == some .invalidTrace
+#guard fixedChange (fixedTraceText.replace "\"decision_at\":20" "\"decision_at\":14")
+  == some .invalidTrace
+#guard fixedChange (fixedTraceText.replace (snapshotField "original" fixedRule)
+  (snapshotField "original" timingWarrant)) == some .invalidTrace
+#guard fixedChange (fixedTraceText.replace "\"attempted\":3" "\"attempted\":2")
+  == some .invalidTrace
+#guard stoppedChange (stoppedTraceText.replace "\"attempted\":2" "\"attempted\":1")
+  == some .invalidTrace
+#guard stoppedChange (stoppedTraceText.replace "\"attempted\":2" "\"attempted\":3")
+  == some .invalidTrace
+
+#guard fixedChanged (fixedRequestText.replace "\"maximum_risk\":\"3/20\"" "\"maximum_risk\":\"1/20\"")
+  fixedTraceText == some .invalidRisk
+#guard fixedChanged (fixedRequestText.replace ("\"risk\":{" ++ snapshotField "law" lawOriginal)
+  ("\"risk\":{" ++ snapshotField "law" generatorOriginal)) fixedTraceText == some .invalidRisk
+#guard refusal fixedRequestText fixedTraceText (fixedReportText.replace "\"retained\":3" "\"retained\":2")
+  == some .summaryMismatch
+#guard refusal fixedRequestText fixedTraceText (fixedReportText.replace "\"upper\":\"77/80\"" "\"upper\":\"79/80\"")
+  == some .summaryMismatch
+#guard refusal fixedRequestText fixedTraceText
+  (fixedReportText.replace "\"conditional_risk_upper\":\"3/20\"" "\"conditional_risk_upper\":\"1/20\"")
+  == some .summaryMismatch
+#guard refusal fixedRequestText fixedTraceText
+  (fixedReportText.replace "\"retained\":3" "\"retained\":3,\"observed_membership\":true") == some .reportRejected
+
+theorem admitted_reports_allow_real_misses : ¬ fixedReport.band.Contains ((1 : I) : ℝ) ∧
+    ¬ stoppedReport.band.Contains ((1 : I) : ℝ) := by
+  norm_num [fixedReport, stoppedReport, Band.Contains]
+
 #print axioms fixed_original_weighted_risk
 #print axioms stopped_original_weighted_risk
 #print axioms named_aliases_share_draw_and_failed_or_pending_slots_keep_weight
 #print axioms lawful_stop_can_also_take_the_later_branch
+#print axioms admitted_reports_allow_real_misses
 
 end GeoLean.StatisticalProgramFixture

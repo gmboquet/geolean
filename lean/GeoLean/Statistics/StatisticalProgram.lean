@@ -57,6 +57,13 @@ structure Stream where
   initialState : SourceIndex
   deriving DecidableEq
 
+def Stream.Compatible (first second : Stream) : Prop :=
+  first.origin = second.origin → first.generator = second.generator ∧ first.initialState = second.initialState
+
+instance (first second : Stream) : Decidable (first.Compatible second) := by
+  unfold Stream.Compatible
+  infer_instance
+
 structure Slot where
   original : SourceIndex
   stream : SourceIndex
@@ -104,7 +111,7 @@ def Declaration.Valid (selected : Declaration) : Prop :=
     selected.streamOriginals.Nodup ∧ selected.slots ≠ [] ∧ (selected.slots.map Slot.original).Nodup ∧
     (∀ slot ∈ selected.slots, slot.stream ∈ selected.streamOriginals ∧ slot.input ∈ selected.partitions.heldOut ∧
       0 ≤ slot.weight ∧ slot.fallback.Ordered) ∧
-    selected.totalWeight = 1 ∧ selected.IndependentShape
+    selected.totalWeight = 1 ∧ selected.IndependentShape ∧ selected.streams.Pairwise Stream.Compatible
 
 instance (selected : Declaration) : Decidable selected.Valid := by
   unfold Declaration.Valid
@@ -128,8 +135,12 @@ theorem Declaration.selected_input_is_held_out {selected : Declaration} (valid :
 theorem Declaration.independence_requires_distinct_registered_streams {selected : Declaration}
     (valid : selected.Valid) {warrant : SourceIndex} (declared : selected.dependence = .independent warrant) :
     selected.streamOrigins.Nodup ∧ selected.coordinates.Nodup := by
-  have shape := valid.2.2.2.2.2.2.2
+  have shape := valid.2.2.2.2.2.2.2.1
   simpa only [Declaration.IndependentShape, declared] using shape
+
+theorem Declaration.aliases_share_generator_and_initial_state {selected : Declaration} (valid : selected.Valid) :
+    selected.streams.Pairwise Stream.Compatible :=
+  valid.2.2.2.2.2.2.2.2
 
 inductive FailureReason where
   | numerical
@@ -211,12 +222,19 @@ instance (first second : Row) : Decidable (first.Agrees second) := by
 def Row.Advances (first second : Row) : Prop :=
   ∀ left ∈ first.outcome.capture.toList, ∀ right ∈ second.outcome.capture.toList,
     left.openedAt ≤ right.openedAt ∧
-      (first.slot.stream = second.slot.stream → first.slot.drawOrdinal + 1 = second.slot.drawOrdinal →
+      (first.streamOrigin = second.streamOrigin → first.slot.drawOrdinal + 1 = second.slot.drawOrdinal →
         left.afterState = some right.beforeState ∧ left.availableAt ≤ right.openedAt)
 
 instance (first second : Row) : Decidable (first.Advances second) := by
   unfold Row.Advances
   infer_instance
+
+theorem Row.Advances.state_continues_across_aliases {first second : Row} (advances : first.Advances second)
+    {left right : Capture} (firstCapture : first.outcome.capture = some left)
+    (secondCapture : second.outcome.capture = some right) (sameOrigin : first.streamOrigin = second.streamOrigin)
+    (nextOrdinal : first.slot.drawOrdinal + 1 = second.slot.drawOrdinal) :
+    left.afterState = some right.beforeState ∧ left.availableAt ≤ right.openedAt :=
+  (advances left (by simp [firstCapture]) right (by simp [secondCapture])).2 sameOrigin nextOrdinal
 
 structure Trace where
   originals : Scope
@@ -282,6 +300,8 @@ theorem Trace.pending_suffix_fallback {selected : Declaration} {trace : Trace}
 #print axioms Declaration.exact_stream
 #print axioms Declaration.selected_input_is_held_out
 #print axioms Declaration.independence_requires_distinct_registered_streams
+#print axioms Declaration.aliases_share_generator_and_initial_state
+#print axioms Row.Advances.state_continues_across_aliases
 #print axioms Trace.all_slots_retained
 #print axioms Trace.exposure_precedes_decision
 #print axioms Row.fallback_if_incomplete
