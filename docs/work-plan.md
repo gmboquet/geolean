@@ -932,8 +932,11 @@ formal consumers and preserve original theorem statements and provenance.
   Accepted original archive and location bytes retain their exact source
   selection and bound the actual sampled age over the parameter support.
 - `GL-W38-SCI01-CHANGE-25` depends on CHANGE-12 and CHANGE-24.
-  Use an explicit time-indexed rigid spatial map on the real three-
-  dimensional carrier and prove same-time distance preservation.
+  The declared supported clock and original three-dimensional frames
+  select an actual real same-time isometry. Norm and distance are preserved.
+- `GL-W38-SCI01-CHANGE-26` depends on CHANGE-25. Check exact
+  clock, source and destination frames before using the registered
+  isometry at a time with an explicit support proof.
 - `GL-W38-E2E01-SCOPE` selects the original per-date chronology
   target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
   CE, BP-kiloyear, and round-trip representations that the controlled

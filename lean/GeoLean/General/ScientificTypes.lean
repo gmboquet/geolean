@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import GeoLean.Scientific.Dimensions
 import GeoLean.Scientific.UnitScales
 import GeoLean.Scientific.VariationalTransport
@@ -29,6 +30,29 @@ structure CoordinateFrame where
   parent : String
   spatialDimension : Nat
   deriving DecidableEq
+
+/-- A registered frame motion supplies one certified linear isometry at each admitted clock coordinate. -/
+structure TimedFrameTransform where
+  source : SourceIndex
+  clock : SourceIndex
+  origin : CoordinateFrame
+  destination : CoordinateFrame
+  timeSupport : Set ℝ
+  originDimension : origin.spatialDimension = 3
+  destinationDimension : destination.spatialDimension = 3
+  atTime : (time : ℝ) → time ∈ timeSupport →
+    EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)
+
+theorem TimedFrameTransform.dist_at_time (motion : TimedFrameTransform) {time : ℝ}
+    (supported : time ∈ motion.timeSupport) (first second : EuclideanSpace ℝ (Fin 3)) :
+    dist (motion.atTime time supported first) (motion.atTime time supported second) =
+      dist first second :=
+  (motion.atTime time supported).dist_map first second
+
+theorem TimedFrameTransform.norm_at_time (motion : TimedFrameTransform) {time : ℝ}
+    (supported : time ∈ motion.timeSupport) (point : EuclideanSpace ℝ (Fin 3)) :
+    ‖motion.atTime time supported point‖ = ‖point‖ :=
+  (motion.atTime time supported).norm_map point
 
 /-- Finite vector types are indexed by their unit, frame and domain. Component
 values remain separate numerical data. -/
@@ -1665,6 +1689,8 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms uniqueValue_eq
 #print axioms numerical_fields_cannot_change_target
 #print axioms DifferenceTransform.apply_zero
+#print axioms TimedFrameTransform.dist_at_time
+#print axioms TimedFrameTransform.norm_at_time
 #print axioms DifferenceTransform.reverse_apply_apply
 #print axioms DifferenceTransform.apply_reverse_apply
 #print axioms TensorType.contract_unit
