@@ -105,11 +105,92 @@ theorem Pair.Equations.average_reconstructed {reaction : Reaction} {previous aft
       (reaction.volume : ℝ) * after.right.concentration := by ring
     _ = _ := by rw [resolved.left.concentration_constraint, resolved.right.concentration_constraint]
 
+def reducedResidual (reaction : Reaction) (beforeMobile originalSpread candidate : ℚ) : ℚ :=
+  |candidate + reaction.coefficient / 2 * candidate ^ 2 +
+    closureRadius reaction originalSpread - beforeMobile|
+
+def mobileRadius (reaction : Reaction) (beforeMobile originalSpread candidate : ℚ) : ℚ :=
+  reducedResidual reaction beforeMobile originalSpread candidate + closureRadius reaction originalSpread
+
+def meanRadius (reaction : Reaction) (beforeMobile originalSpread candidate : ℚ) : ℚ :=
+  mobileRadius reaction beforeMobile originalSpread candidate / (2 * reaction.volume)
+
+private theorem reduced_balance_coercive {reaction : Reaction} (valid : reaction.Valid)
+    {first second : ℝ} (nonnegativeFirst : 0 ≤ first) (nonnegativeSecond : 0 ≤ second) :
+    |first - second| ≤ |reducedBalance reaction first - reducedBalance reaction second| := by
+  have coefficient : 0 ≤ (reaction.coefficient : ℝ) / 2 := by
+    apply div_nonneg _ (by norm_num)
+    exact_mod_cast reaction.coefficient_nonnegative valid
+  have factor : 1 ≤ 1 + (reaction.coefficient : ℝ) / 2 * (first + second) :=
+    le_add_of_nonneg_right (mul_nonneg coefficient (add_nonneg nonnegativeFirst nonnegativeSecond))
+  rw [show reducedBalance reaction first - reducedBalance reaction second =
+      (first - second) * (1 + (reaction.coefficient : ℝ) / 2 * (first + second))
+      by unfold reducedBalance; ring, abs_mul, abs_of_nonneg (zero_le_one.trans factor)]
+  exact le_mul_of_one_le_right (abs_nonneg _) factor
+
+theorem resolved_mobile_error {reaction : Reaction} {previous after : Pair ℝ}
+    (valid : reaction.Valid) (resolved : Pair.Equations reaction previous after)
+    {beforeMobile originalSpread candidate : ℚ}
+    (prior_total : previous.mobile = (beforeMobile : ℝ))
+    (prior_spread : |previous.spread| ≤ (originalSpread : ℝ)) (nonnegative : 0 ≤ candidate) :
+    |(candidate : ℝ) - after.mobile| ≤ (mobileRadius reaction beforeMobile originalSpread candidate : ℝ) := by
+  have nonnegativeResolved : 0 ≤ after.mobile :=
+    add_nonneg resolved.left.mobile_nonnegative resolved.right.mobile_nonnegative
+  apply (reduced_balance_coercive valid (by exact_mod_cast nonnegative) nonnegativeResolved).trans
+  have sum := resolved.mobile_balance
+  rw [prior_total] at sum
+  rw [show reducedBalance reaction (candidate : ℝ) - reducedBalance reaction after.mobile =
+    (reducedBalance reaction (candidate : ℝ) + (closureRadius reaction originalSpread : ℝ) -
+      (beforeMobile : ℝ)) + (after.closure reaction - (closureRadius reaction originalSpread : ℝ))
+    by linarith only [sum]]
+  apply (abs_add_le _ _).trans
+  rw [mobileRadius, Rat.cast_add]
+  apply add_le_add _ (resolved.closure_enclosed valid prior_spread)
+  unfold reducedResidual reducedBalance
+  push_cast
+  exact le_rfl
+
+/-- Exact aggregate conservation and the common reconstruction retain the
+closure error in both the product stock and the concentration observable. -/
+theorem resolved_output_errors {reaction : Reaction} {previous after : Pair ℝ}
+    (valid : reaction.Valid) (resolved : Pair.Equations reaction previous after)
+    {beforeMobile beforeProduct originalSpread : ℚ} {candidate : State ℚ}
+    (prior_mobile : previous.mobile = (beforeMobile : ℝ))
+    (prior_product : previous.product = (beforeProduct : ℝ))
+    (prior_spread : |previous.spread| ≤ (originalSpread : ℝ)) (nonnegative : 0 ≤ candidate.mobile)
+    (conserved : candidate.total = beforeMobile + beforeProduct)
+    (reconstruction : candidate.concentration = candidate.mobile / (2 * reaction.volume)) :
+    |(candidate.mobile : ℝ) - after.mobile| ≤
+        (mobileRadius reaction beforeMobile originalSpread candidate.mobile : ℝ) ∧
+    |(candidate.product : ℝ) - after.product| ≤
+        (mobileRadius reaction beforeMobile originalSpread candidate.mobile : ℝ) ∧
+    |(candidate.concentration : ℝ) - after.averageConcentration| ≤
+        (meanRadius reaction beforeMobile originalSpread candidate.mobile : ℝ) := by
+  have mobile := resolved_mobile_error valid resolved prior_mobile prior_spread nonnegative
+  have real_conserved : (candidate.mobile : ℝ) + (candidate.product : ℝ) =
+      (beforeMobile : ℝ) + (beforeProduct : ℝ) := by
+    exact_mod_cast (show candidate.mobile + candidate.product = beforeMobile + beforeProduct from conserved)
+  have balance := resolved.mass_conserved
+  rw [prior_mobile, prior_product] at balance
+  have product : (candidate.product : ℝ) - after.product = -((candidate.mobile : ℝ) - after.mobile) := by
+    linarith only [real_conserved, balance]
+  have actual_reconstruction : (candidate.concentration : ℝ) =
+      (candidate.mobile : ℝ) / (2 * (reaction.volume : ℝ)) := by exact_mod_cast reconstruction
+  refine ⟨mobile, ?_, ?_⟩
+  · rwa [product, abs_neg]
+  · have volume : 0 < (reaction.volume : ℝ) := by exact_mod_cast valid.2.1
+    rw [actual_reconstruction, resolved.average_reconstructed valid, ← sub_div, abs_div,
+      abs_of_pos (by positivity : 0 < 2 * (reaction.volume : ℝ))]
+    simpa only [meanRadius, Rat.cast_div, Rat.cast_mul, Rat.cast_ofNat] using
+      div_le_div_of_nonneg_right mobile (by positivity : 0 ≤ 2 * (reaction.volume : ℝ))
+
 #print axioms Pair.Equations.mobile_balance
 #print axioms Pair.Equations.mass_conserved
 #print axioms Pair.Equations.spread_memory
 #print axioms Pair.Equations.spread_contracts
 #print axioms Pair.Equations.closure_enclosed
 #print axioms Pair.Equations.average_reconstructed
+#print axioms resolved_mobile_error
+#print axioms resolved_output_errors
 
 end GeoLean.Dynamics.QuadraticReactionCoarseGraining

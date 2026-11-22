@@ -1,12 +1,44 @@
 {
-  "continuation": {
+  "coarse_residual_and_three_output_bounds": {
+    "audit": {
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.resolved_mobile_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.resolved_output_errors": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "27845af845dce8bb4a45d9ae5cf1101636d228f3",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43CoarseOutput.olean PROJECT/lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
+    "compiled_object_sha256": "sha256:ff7d2f173cab39462f1b7f378f159ec37862ce46904bfe6812375e542501b4c7",
     "depends_on": [
       "GL-W43-SCI02-CHANGE-02"
     ],
-    "exit_evidence": "A computable uniform enclosure of the selected real aggregate outputs from a reduced candidate.",
-    "procedure": "Bound a rational coarse solver candidate by the actual centered residual and unresolved closure radius. Convert that bound into conserved-product and mean-concentration errors.",
     "source": "lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
+    "source_sha256": "sha256:0f72c9f4436918e8d6fd2f69b99ae1bd052efad6e84abff6b7b0343ff89ad315",
+    "statement": "For every real resolved substep satisfying the fixed before aggregate and independent spread assumption, the actual reduced residual plus closure radius bounds mobile and conserved product error. The same bound divided by twice the admitted volume encloses the actual mean concentration.",
     "task": "GL-W43-SCI02-CHANGE-03"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W43-SCI02-CHANGE-03"
+    ],
+    "exit_evidence": "Runnable scoped uniform reduction checker with typed mismatched-source, out-of-domain and report decisions.",
+    "procedure": "Bind exact independently selected model, before aggregates and prior spread source and check the declared parameter, state and duration domain. Check the reported closing fields, full error channels and independently useful mean radius.",
+    "source": "lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
+    "task": "GL-W43-SCI02-CHANGE-04"
   },
   "exact_resolved_sum_and_retained_memory": {
     "audit": {
