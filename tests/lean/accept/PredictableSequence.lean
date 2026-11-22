@@ -77,6 +77,39 @@ theorem original_registered_stop_uses_the_declared_rule :
   have coverage := stopChecked.checked.at_registered_stop (interpreted (.stopped stopOriginal)) registered
   simpa only [stopChecked, reported, registered, Rat.cast_div, Rat.cast_one, Rat.cast_ofNat] using coverage
 
+private def refusal (selected submitted : String) : Option Failure :=
+  match replay (raw selected) (raw submitted) limits with
+  | .error failure => some failure
+  | .ok _ => none
+
+private def changeAll (before after : String) : Option Failure :=
+  refusal (allRequest.replace before after) (allPacket.replace before after)
+
+#guard refusal allRequest stopPacket == some .scopeMismatch
+#guard refusal stopRequest allPacket == some .scopeMismatch
+#guard changeAll r#"{"kind":"all_times"}"# r#"{"kind":"fixed_time","time":0}"# == some .unsupportedGoal
+#guard refusal allRequest (allPacket.replace r#""global_risk":"1/20""# r#""global_risk":"1/100""#) ==
+  some .riskMismatch
+#guard changeAll r#""variance_decay":"1/2""# r#""variance_decay":"1/1""# == some .invalidSchedule
+#guard changeAll r#""initial_variance":"1/4""# r#""initial_variance":"0/1""# == some .invalidSchedule
+#guard changeAll r#""multiplier":"2/1""# r#""multiplier":"0/1""# == some .invalidSchedule
+#guard changeAll r#""numerical_error":"1/1000""# r#""numerical_error":"-1/1000""# == some .invalidSchedule
+#guard refusal allRequest (allPacket.replace r#""dimension":[0,0,0,0,0,0,0]"#
+    r#""dimension":[1,0,0,0,0,0,0]"#) == some .scopeMismatch
+#guard refusal stopRequest (stopPacket.replace
+    "a170e1e73ad39c69f17059e860c00320f731e5d6b552df92e33adc49a2e13635"
+    "0170e1e73ad39c69f17059e860c00320f731e5d6b552df92e33adc49a2e13635") == some .scopeMismatch
+#guard refusal stopRequest (stopPacket.replace
+    "a3e47f6f81c1d35997bcb34794dcde6c8b95f24bad5a78bd91017857a8148dbd"
+    "03e47f6f81c1d35997bcb34794dcde6c8b95f24bad5a78bd91017857a8148dbd") == some .scopeMismatch
+#guard refusal allRequest (allPacket.replace
+    "c89bfc1b7539b2e0ed142c6237f9949b4ff436cfd0bcc5a388cc1c104a56217b"
+    "089bfc1b7539b2e0ed142c6237f9949b4ff436cfd0bcc5a388cc1c104a56217b") == some .scopeMismatch
+#guard refusal allRequest (allPacket.replace r#""numerical_process":"# r#""opaque_process":"#) ==
+  some .packetRejected
+#guard refusal stopRequest (stopPacket.replace r#""global_risk":"# r#""fixed_target_covered":true,"global_risk":"#) ==
+  some .packetRejected
+
 #print axioms original_all_times_covers_the_continuous_process
 #print axioms original_registered_stop_uses_the_declared_rule
 
