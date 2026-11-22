@@ -1126,9 +1126,12 @@ formal consumers and preserve original theorem statements and provenance.
   exact original inputs and values are 1/4 and 3/4, and the actual
   observed rule retains center 1/2 and radius two.
   [Original report fixture](../tests/lean/accept/OriginalMeanReport.lean)
-- `GL-W39-A01-FIXTURE-NEGATIVE` uses that fixture and CHANGE-03.
-  Change only the reported center and then only the radius. Require
-  native arithmetic to reject each otherwise admitted shape.
+- `GL-W39-A01-FIXTURE-NEGATIVE` uses the original positive fixture
+  and CHANGE-03. A changed center or smaller radius is structurally
+  admitted and independently refused by the observed arithmetic rule.
+- `GL-W39-A01-CHANGE-05` depends on CHANGE-01, CHANGE-04 and
+  both fixtures. Assemble the original report's typed proof graph and
+  separate request. Check its exact root and explicit procedure premise.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
