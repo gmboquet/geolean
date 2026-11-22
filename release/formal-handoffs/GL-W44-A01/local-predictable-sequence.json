@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A01-SEQUENCE-CHANGE-03"
+      "GL-W44-A01-SEQUENCE-CHANGE-04"
     ],
-    "exit_evidence": "Audited original-rule stopping validity and both continuous decision probabilities, with exact geometric and numerical prefix evidence.",
-    "procedure": "Define the selected threshold stopping time on the observed initial coordinate and prove it is adapted to the retained filtration. Test its two positive-mass outcomes and the independent exact first three cumulative variance and radius calculations.",
-    "source": "lean/GeoLean/Statistics/ContinuousPredictableSequence.lean",
-    "task": "GL-W44-A01-SEQUENCE-CHANGE-04"
+    "exit_evidence": "Exact positive all-times and stopped byte replay, audited concrete continuous risk and lawful stop.",
+    "procedure": "Bind original law, filtration, ideal/numerical process and stopping-rule contexts to the two exact selected byte pairs. Apply both checked risk theorems to the independent continuous process and its typed original stopping law.",
+    "source": "tests/lean/accept/PredictableSequence.lean",
+    "task": "GL-W44-A01-SEQUENCE-CHANGE-05"
   },
   "continuous_nonconstant_stochastic_process_premises": {
     "audit": {
@@ -77,6 +77,65 @@
     "task": "GL-W44-A01-SEQUENCE-CHANGE-03"
   },
   "format": "geolean-local-predictable-sequence/1",
+  "registered_stopping_and_exact_prefix": {
+    "audit": {
+      "GeoLean.Statistics.ContinuousPredictableSequence.exact_prefix_proxies": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousPredictableSequence.exact_prefix_radii": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousPredictableSequence.stopping_lawful": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousPredictableSequence.stopping_masses": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousPredictableSequence.stopping_measurable": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e1703422797823294d89ef477d6b6355e7463d5d",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44PredictableStopping.olean PROJECT/lean/GeoLean/Statistics/ContinuousPredictableSequence.lean",
+    "compiled_object_sha256": "sha256:b204b5ffece8f2526711562f04740b0ab4e840dd7f03726d0aae90059bfbb500",
+    "depends_on": [
+      "GL-W44-A01-SEQUENCE-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Statistics/ContinuousPredictableSequence.lean",
+    "source_sha256": "sha256:6acc914636cc814b8e734ba8ae09bf7b4c59921b1ac43be9d337c34f89f15119",
+    "statement": "The exact follow-up rule is a valid stopping time under the selected initial-information filtration. Both branches occur with probability one-half. Cumulative proxy and radius values for the first three time points are exact, including explicit arithmetic proofs for the log schedule.",
+    "task": "GL-W44-A01-SEQUENCE-CHANGE-04"
+  },
   "scope": {
     "depends_on": [
       "GL-W44-A01-BOUNDED-AUDIT"
