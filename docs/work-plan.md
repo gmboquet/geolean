@@ -1169,8 +1169,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W39-A02-CHANGE-01` depends on SCOPE. Agreement on the exact
   retained preimages preserves the original checked data and typed proof.
 - `GL-W39-A02-FIXTURE-POSITIVE` uses SCOPE and CHANGE-01.
-  Rebind the retained original graph to a provider that agrees on those
-  exact preimages and check the same request and proof identities.
+  The exact original checked request, original preimages and typed
+  proof are retained by a replacement provider agreeing on those bytes.
+- `GL-W39-A02-FIXTURE-NEGATIVE` uses the same original fixture.
+  Replace the digest provider's result only on the selected packet
+  preimage and require native refusal.
 - `GL-W39-A03-SCOPE` selects object and original-byte ingress under
   one exact limits record. Legacy authority and assumption migration
   retain their separate original proof obligation.

@@ -101,11 +101,33 @@ theorem stale_digest_preimage_refused :
     interpretsInventory stalePreimage (closedRequest stalePin) = some true ∧
       (run stalePreimage (closedRequest stalePin)).isNone = true := by decide +kernel
 
+private def retainedDigestProvider (requests : List GeoLean.Wire.Graph.HashRequest)
+    (preimage : List UInt8) : String :=
+  if preimage ∈ requests.map GeoLean.Wire.Graph.HashRequest.preimage then hash preimage else "outside-scope"
+
+private theorem retainedDigestProvider_agrees (requests : List GeoLean.Wire.Graph.HashRequest) :
+    ∀ request ∈ requests, retainedDigestProvider requests request.preimage = hash request.preimage := by
+  intro request member
+  have retained : request.preimage ∈ requests.map GeoLean.Wire.Graph.HashRequest.preimage :=
+    List.mem_map.mpr ⟨request, member, rfl⟩
+  simp [retainedDigestProvider, retained]
+
+theorem rebind_preserves_original_graph_request_and_proof :
+    ∃ checked, run valid (closedRequest validPin) = some checked ∧
+      let rebound := checked.rebindHash (retainedDigestProvider_agrees checked.requests)
+      rebound.request = checked.request ∧ rebound.view.selected = checked.view.selected ∧
+        rebound.requests = checked.requests ∧ rebound.root = checked.root := by
+  have present := separate_root_preserves_closed_effect
+  cases accepted : run valid (closedRequest validPin) with
+  | none => simp [accepted] at present
+  | some checked => exact ⟨checked, rfl, rfl, rfl, rfl, rfl⟩
+
 #print axioms separate_root_preserves_closed_effect
 #print axioms selected_context_is_required
 #print axioms dropped_assumption_refused
 #print axioms changed_selector_refused
 #print axioms unused_wrong_context_refused
 #print axioms stale_digest_preimage_refused
+#print axioms rebind_preserves_original_graph_request_and_proof
 
 end GeoLean.ProofProgramScopeFixture

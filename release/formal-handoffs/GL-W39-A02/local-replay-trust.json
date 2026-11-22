@@ -24,14 +24,95 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W39-A02-CHANGE-01"
+      "GL-W39-A02-SCOPE",
+      "GL-W39-A02-CHANGE-01",
+      "GL-W39-A02-FIXTURE-POSITIVE"
     ],
-    "exit_evidence": "The replacement preserves the exact original checked report or proof claim and named dependencies.",
-    "procedure": "Reuse the actual retained small original program and rebind its checked result to a replacement provider agreeing on only retained original preimages.",
+    "exit_evidence": "The packet digest mismatch rejects with identical original proof and request inputs.",
+    "procedure": "Keep the same original proof graph and request. Change only the digest provider result on the selected original packet preimage and require native rejection.",
     "source": "tests/lean/accept/ProofProgramScope.lean",
-    "task": "GL-W39-A02-FIXTURE-POSITIVE"
+    "task": "GL-W39-A02-FIXTURE-NEGATIVE"
   },
   "format": "geolean-local-proof-replay-trust/1",
+  "same_original_material_under_rebound_provider": {
+    "audit": {
+      "GeoLean.ProofProgramScopeFixture.changed_selector_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ProofProgramScopeFixture.dropped_assumption_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ProofProgramScopeFixture.rebind_preserves_original_graph_request_and_proof": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ProofProgramScopeFixture.selected_context_is_required": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ProofProgramScopeFixture.separate_root_preserves_closed_effect": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ProofProgramScopeFixture.stale_digest_preimage_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ProofProgramScopeFixture.unused_wrong_context_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "4000f7f73e29de1c841b23e98c76e961f66a4541",
+    "command": "lake env lean -j 1 --tstack=65536 -M 8192 -o W39RetainedDigestProviderFixture.olean tests/lean/accept/ProofProgramScope.lean",
+    "depends_on": [
+      "GL-W39-A02-SCOPE",
+      "GL-W39-A02-CHANGE-01"
+    ],
+    "diagnostic_sha256": "sha256:2b756be70a9cc5a83adc7051eb33953d6293f6f72544448b577ef4eb347ac0ae",
+    "object_sha256": "sha256:93ccd96248d22fcfef23d65676a8fc5d2013bb164e0a3268e8c6f8604e3dcae5",
+    "scope": "The actual original finite graph replay is rebound to a separately defined provider agreeing on every exact retained preimage. The exact logical request, selected proof, original preimages and proof object remain the same.",
+    "source": "tests/lean/accept/ProofProgramScope.lean",
+    "source_sha256": "sha256:f1f70b54216f262f9631d5149c4bf05aa6d4cac25c5d7b1dca787aba1bef3c5c",
+    "task": "GL-W39-A02-FIXTURE-POSITIVE"
+  },
   "scope": {
     "contracts": [
       "scicert-proof-program/0.5",
