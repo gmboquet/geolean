@@ -1,11 +1,59 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W44-PIL01-CHANGE-03"
+    ],
+    "exit_evidence": "Public original-byte certificates retain the whole ordered endpoint vector, explicit adverse/open report, and a separate conditional risk proof.",
+    "procedure": "Decode original scoped endpoint requests and observed reports. Reuse the exact protected block decoder, bind all held-out controls and per-criterion original procedure, law, stopping and power scope, and recompute each verdict and the joint risk.",
+    "source": "lean/GeoLean/Statistics/PilotEndpointSource.lean",
+    "task": "GL-W44-PIL01-CHANGE-04"
+  },
+  "dependent_portfolio_without_compensation": {
+    "audit": {
+      "GeoLean.Statistics.PilotEndpointRisk.Declaration.adverse_endpoint_retained": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PilotEndpointRisk.Declaration.passing_means_every_endpoint": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PilotEndpointRisk.Interpretation.each_target_on_common_success": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PilotEndpointRisk.Interpretation.joint_failure_upper": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c9fd4b5be53f110d37dad53dedc8e01e28e5a682",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44PilotEndpointPortfolio.olean PROJECT/lean/GeoLean/Statistics/PilotEndpointPortfolio.lean",
+    "compiled_object_sha256": "sha256:5972717e92411fcc365f0f4d43e2d2a8c27cbcad55dbc522e1dba77801dbcb2e",
+    "depends_on": [
       "GL-W44-PIL01-CHANGE-02"
     ],
-    "exit_evidence": "Formal portfolio conclusions keep individual typed outcomes and apply dependence-aware total risk to every passing original endpoint.",
-    "procedure": "Bind all registered endpoint rows to the same law, with exact failure sources and joint marginal witnesses. Prove that an adverse endpoint prevents a passing portfolio and that every target meets its own criterion outside the union.",
     "source": "lean/GeoLean/Statistics/PilotEndpointPortfolio.lean",
+    "source_sha256": "sha256:3b9ad87d0a43ab75db24f35aeee299c118702eea2b2fd8646bb24d1f7374ea59",
+    "statement": "A passing portfolio requires every original registered endpoint to pass its own criterion. A single adverse endpoint remains visible. All typed endpoint targets hold on the common success event under independently supplied enclosure premises, and the same-law joint failure is bounded by the declared shared marginal budget.",
     "task": "GL-W44-PIL01-CHANGE-03"
   },
   "format": "geolean-local-pilot-endpoint-risk-work/1",
