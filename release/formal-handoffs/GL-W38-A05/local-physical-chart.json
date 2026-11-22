@@ -131,14 +131,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A05-CHANGE-19",
-      "GL-W38-A05-CHANGE-25",
-      "GL-W38-A05-CHANGE-26"
+      "GL-W38-A05-CHANGE-27",
+      "GL-W38-A05-AUDIT",
+      "GL-W04-A01-HANDOFF"
     ],
-    "exit_evidence": "The scoped local audit references both original arities, exact inputs and hostile controls while preserving the candidate and scientific premises.",
-    "procedure": "Collect the exact chart, region, measure, derivative and diffusion theorem identities in a scoped audit. Record required field/calibration inputs and the missing candidate-specific W04 consumer approval explicitly.",
+    "procedure": "Match the exact installed candidate, calibration and physical field evidence to the audited real chart and bounded-region obligations. Complete the full plan audit and transfer the original sources and named proof identities.",
     "source": "release/formal-handoffs/GL-W38-A05/local-physical-chart.json",
-    "task": "GL-W38-A05-CHANGE-27"
+    "status": "waiting for matching installed consumer and original request",
+    "task": "GL-W38-A05-HANDOFF"
   },
   "declared_real_rectangle_pushforward": {
     "audit": {
@@ -181,6 +181,272 @@
     "source_sha256": "sha256:3bb1252bef1b22b11da51fab0c2c7a78e3bc9955c2335c9441209020ce17592d",
     "statement": "The fixed chart and original frame-indexed rectangle share the exact recorded arity. The actual real measure of that original region maps to its exact declared chart image, retaining the original domain and determinant.",
     "task": "GL-W38-A05-CHANGE-24"
+  },
+  "exact_bounded_geometry_local_audit": {
+    "audit": {
+      "GeoLean.General.BoundedAffinePhysicalChart.original_rectangle_pushforward": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.BoundedAffinePhysicalChart.original_rectangle_weak_form": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.BoundedAffinePhysicalChart3.original_rectangle_pushforward": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.BoundedAffinePhysicalChart3.original_rectangle_weak_form": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.hasFDerivAt_covector_pullback": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.integral_diffusion_density": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.integral_diffusion_density_on": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.integral_realMapFin_restrict_volume": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.integral_realMapFin_volume": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.map_restrict_volume_fin": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.map_volume_fin": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.realInverseMapFin_map": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.realMapFin_inverse": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.realMatrix_det_ne_zero": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.real_diffusion_density": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.hasFDerivAt_covector_pullback": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.integral_diffusion_density": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.integral_diffusion_density_on": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.integral_realMapFin_restrict_volume": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.integral_realMapFin_volume": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.map_restrict_volume_fin": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.map_volume_fin": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.realInverseMapFin_map": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.realMapFin_inverse": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.realMatrix_det_ne_zero": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.real_diffusion_density": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "command": "lake build +GeoLean.General.SourceCorrespondence +GeoLean.Statistics.E2EChronologyObservations",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-19",
+      "GL-W38-A05-CHANGE-25",
+      "GL-W38-A05-CHANGE-26"
+    ],
+    "diagnostic_sha256": "sha256:6a19a8db04f00e80090637cd66e4e2b6038fd084e00076abe2bf11dc88c0e5fd",
+    "fixture_evidence_key": "typed_original_chart_region_fixture",
+    "remaining": [
+      "Exact selected measured field, operator, frame and physical calibration originals",
+      "Matching installed W04-A01 proof-consumer handoff and original request",
+      "Target-bound independent and installed replay evidence"
+    ],
+    "source_revision": "279c32c2d61d04f5045b4abfa8b7c40d1c109c27",
+    "sources": {
+      "lean/GeoLean/General/PhysicalChart.lean": {
+        "object_sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+        "sha256": "sha256:cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5"
+      },
+      "lean/GeoLean/General/ScientificTypes.lean": {
+        "object_sha256": "sha256:4aa68b45d5e091c316f860a9babd7e191f0d05e4436f53c07730d1f339f83f9e",
+        "sha256": "sha256:9216dccc88fb040fe1845e20b4ca94e0145545b90af7c2c25ffd9b2b1aaaaa18"
+      }
+    },
+    "stage": "local exact geometry audited",
+    "task": "GL-W38-A05-CHANGE-27"
   },
   "finite_chart_matrix": {
     "audit": {
@@ -818,6 +1084,15 @@
     "mathlib_inventory_entries_matched": 30740,
     "named_axiom_audits": 301,
     "source_revision": "585fd981532251ce732b03902370caec9d49b243"
+  },
+  "standalone_suite_through_temporal_support": {
+    "accepted_proofs": 50,
+    "command": "python3 -B tools/check_lean.py --lake LAKE",
+    "diagnostic_sha256": "sha256:4639668f34545183f3305049555b8f472d8b47ca5015742588a89b97a1b7a2c6",
+    "expected_rejections": 17,
+    "matched_source_fixture_and_runner_files": 796,
+    "named_axiom_audits": 301,
+    "source_revision": "81313dcd8c0d6aa3bd5aa6cfe5104590737a4262"
   },
   "three_axis_lebesgue_integral": {
     "audit": {

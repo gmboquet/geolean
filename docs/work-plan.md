@@ -770,9 +770,10 @@ formal consumers and preserve original theorem statements and provenance.
   the actual restricted measure with factor one half. A changed typed
   domain cannot reuse the original declaration.
 - `GL-W38-A05-CHANGE-27` depends on CHANGE-19, CHANGE-25 and
-  CHANGE-26. Collect the exact local chart and bounded field proofs
-  into the scoped audit. Identify the calibration, selected field
-  and exact installed correspondence still needed.
+  CHANGE-26. The scoped local audit records 26 actual chart, measure,
+  derivative and weak-form declarations and the exact typed fixtures.
+  The matching installed consumer, original calibrated fields, and
+  candidate replay still gate the formal handoff.
 - `GL-W38-SCI01-SCOPE` selects the actual real support denoted by
   an admitted axis on either side of an original temporal conversion.
   The contract is `scicert-temporal-target-conversion/0.1`.
