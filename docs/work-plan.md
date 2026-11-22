@@ -549,8 +549,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-79` depends on CHANGE-77 and CHANGE-78. The
   original tensor check preserves all independent indices and the exact
   finite rational matrix carrier. Both extents must be positive.
-- `GL-W38-A01-CHANGE-80` depends on CHANGE-79. Exercise an exact
-  nonsquare original tensor and refuse zero rows and columns separately.
+- `GL-W38-A01-CHANGE-80` depends on CHANGE-79. The exact two-by-three
+  original tensor has its indexed carrier and produces (10, 13). A zero
+  row and a zero column are refused independently.
+- `GL-W38-A01-CHANGE-81` depends on CHANGE-77 and CHANGE-80.
+  Use the existing wire vector type decoder to prove the exact encoded
+  extent, unit, frame, domain, and actual source-indexed carrier.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
