@@ -43,12 +43,12 @@
   "continuation": {
     "depends_on": [
       "GL-W38-A02-REPLAY-POSITIVE",
-      "GL-W38-A02-FIXTURE-NEGATIVE"
+      "GL-W38-A02-REPLAY-NEGATIVE"
     ],
-    "exit_evidence": "Two named refusals with the positive compiler and proof object identities.",
-    "procedure": "Check the negative declarations from the same compiled fixture. Record that replacing the zero load with the identity makes both the resolved target and any world realization impossible.",
-    "source": "tests/lean/accept/VariationalTargetModes.lean",
-    "task": "GL-W38-A02-REPLAY-NEGATIVE"
+    "exit_evidence": "A scoped exact theorem audit with physical-world interpretation and same-candidate handoff still identified.",
+    "procedure": "Compile explicit mathematical signatures for distinct outputs, actual solution nonemptiness, refusal of empty solution sets and inhabited-world realization. Audit all named signatures and both fixture results.",
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "task": "GL-W38-A02-AUDIT"
   },
   "distinct_output_mode": {
     "audit": {
@@ -108,6 +108,41 @@
       "sha256": "sha256:dd328c8bf7055c6e98ab8f7813a9417879191deb01ae4b9be2a2a29ab8597b95",
       "task": "GL-W04-A01-AUDIT"
     }
+  },
+  "replay_negative": {
+    "audit": {
+      "GeoLean.VariationalTargetFixture.inconsistent_model_cannot_have_target": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetFixture.inconsistent_model_cannot_realize_world": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "command": "lake env lean -j 1 --tstack=65536 -o W38VariationalScopedReplay.olean tests/lean/accept/VariationalTargetModes.lean",
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_archive_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "depends_on": [
+      "GL-W38-A02-REPLAY-POSITIVE",
+      "GL-W38-A02-FIXTURE-NEGATIVE"
+    ],
+    "diagnostic_sha256": "sha256:dea4fb421db4f73e00792aed2295ab5dbebf3ebeaa91efcfc66e19949625584f",
+    "fixture_sha256": "sha256:a07e5d835e900cf53195e941eddbc461b8f9b1eb12efff4d6593bc7957118187",
+    "object_sha256": "sha256:53a4aba4519b4ec33d0b3373acec42252b873b0ee72c21c24c6f02a247b8ed38",
+    "observed": "With the form held at zero, the identity load contradicts the equation when evaluated at 1. No target and no inhabited-world realization exist.",
+    "source_revision": "4d857080108ebdaa0022b30b16ab3d65027d4bbc",
+    "task": "GL-W38-A02-REPLAY-NEGATIVE"
   },
   "replay_positive": {
     "audit": {
