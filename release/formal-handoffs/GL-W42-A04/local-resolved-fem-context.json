@@ -1,14 +1,66 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W42-A04-CHANGE-02"
+      "GL-W42-A04-SCOPE",
+      "GL-W42-A04-CHANGE-03"
     ],
-    "exit_evidence": "Ordinary local kernel proof generation constructs and audits the resolved original typed context.",
-    "procedure": "Emit and audit the actual resolved original result via the existing owned proof generator. Keep existing exact enclosure consumers working through the checked projection.",
-    "source": "geolean/core/mixed_square_native.py",
-    "task": "GL-W42-A04-CHANGE-03"
+    "procedure": "Match both archived source bytes, exact numerical bounds, method proof object and generated semantic theorem evidence in a concrete retained fixture.",
+    "task": "GL-W42-A04-FIXTURE-POSITIVE"
   },
   "format": "geolean-local-resolved-fem-context/1",
+  "owned_original_context_proof_ingress": {
+    "base_revision": "5596bb8fe4aa78d3930dad106c23eab68283db5a",
+    "depends_on": [
+      "GL-W42-A04-CHANGE-02"
+    ],
+    "generated_source_sha256": "sha256:31b3ce2ac43066625bd44e92f6920d0a39303f8d6beaa444226fddc2ce4e8c39",
+    "local_kernel_audit": {
+      "MixedSquareInput.certified": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "MixedSquareInput.originalReportValid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "MixedSquareInput.originalRequestValid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "MixedSquareInput.resolved": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "python_check": {
+      "command": "python -B -m pytest -q",
+      "passed": 96
+    },
+    "scope": "Both existing GeoLean proof-generation paths emit and audit the exact resolved original FEM context, and existing original enclosure consumers receive the compatible projection.",
+    "source_sha256": {
+      "geolean/core/mixed_square_native.py": "sha256:061d000e102a0f3f0f9c047459a546cf91fcad4bd659a4920a6dc098ced0c313",
+      "geolean/core/registered_fem_native.py": "sha256:9c08469ff784c17ff40a7f1ea47ab59cd16d2873bb6665e322eb05c67f440faa"
+    },
+    "task": "GL-W42-A04-CHANGE-03"
+  },
   "resolved_mixed_fem_context": {
     "audit": {
       "GeoLean.FEM.MixedSquareReplay.Checks.resolved_context": {
