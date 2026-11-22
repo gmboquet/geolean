@@ -40,14 +40,55 @@
     "statement": "Translate the real signal and mean to the exact physical interval. An independent mean discrepancy between the actual response and this selected local decay model is a separate premise and adds to the computed spin-up enclosure.",
     "task": "GL-W43-SCI03-CHANGE-03"
   },
-  "continuation": {
+  "checked_transition_clock_and_weighted_window": {
+    "audit": {
+      "GeoLean.Dynamics.RegimeWindowStatistics.CheckedWindow.physical_mean": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.Window.encloses": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.Window.radius_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "89f4326ab1a854de92256372c13f243a6f5197a4",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43RegimeWindow.olean PROJECT/lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+    "compiled_object_sha256": "sha256:69ce537e04a1ddbd371389384539e5d947877522a366f9ae5f39b9b2c7861222",
     "depends_on": [
       "GL-W43-SCI03-CHANGE-03"
     ],
-    "exit_evidence": "Checked two-regime physical mean with exact typed provenance, clock, computed report and requested radius.",
-    "procedure": "Validate the exact selected two-regime clock and local origin at the transition. Compile the duration-weighted center, transient and bias into independently limited reported bounds, and prove the physical whole-window enclosure.",
     "source": "lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+    "source_sha256": "sha256:9bb38233245df3189a0b221ea7c564a64197ec3504f9506f15224d186a127e78",
+    "statement": "Check original time datum, quantity and both selected support regimes. The exact transition is adjacent and the second model begins from that transition. The independent complete report has exactly duration-weighted center, transient and discretization components with accepted total radius. Conditional actual local evidence yields the full physical mean enclosure.",
     "task": "GL-W43-SCI03-CHANGE-04"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W43-SCI03-CHANGE-04"
+    ],
+    "exit_evidence": "Distinct endpoint and transition readouts with different checked uncertainty on the same physical response.",
+    "procedure": "Define independent point and one-sided jump semantics on the original selected clock. Derive the finite-time endpoint enclosure from actual scalar decay and separately evidenced point bias, and prove the signed jump interval from the two actual one-sided limits.",
+    "source": "lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+    "task": "GL-W43-SCI03-CHANGE-05"
   },
   "exact_partitioned_real_window_mean": {
     "audit": {

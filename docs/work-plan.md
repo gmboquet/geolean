@@ -1735,9 +1735,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-SCI03-CHANGE-03` uses CHANGE-02. Translate each local
   mean to physical time. The separately established bias of the
   actual physical signal adds to its own checked transient.
-- `GL-W43-SCI03-CHANGE-04` uses CHANGE-03. Require exact adjacent
-  regimes, independent local origin at the change and matched original
-  targets. Prove the exact weighted report and requested error.
+- `GL-W43-SCI03-CHANGE-04` uses CHANGE-03. Check exact adjacent
+  supports and the new startup origin at the change. The weighted
+  report retains independent transient and bias and bounds the real
+  integral mean under the selected local evidence.
+- `GL-W43-SCI03-CHANGE-05` uses CHANGE-04. Derive the original
+  finite-time point and one-sided jump as separate physical targets
+  and compute their respective bands.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
