@@ -1,11 +1,62 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W44-LANG01-TRACE-CHANGE-05"
+    ],
+    "exit_evidence": "Typed original-document refusals cover each substitution and retain the exact original fixed and stopped reports.",
+    "procedure": "Substitute scope and trace identities, erase failed/pending slots, change weights and RNG lineage, and exercise future chronology, unauthorized stopping, source-separated IID, and false conditional or observed results.",
+    "source": "tests/lean/accept/StatisticalProgram.lean",
+    "task": "GL-W44-LANG01-TRACE-CHANGE-06"
+  },
+  "fixed_and_stopped_continuous_originals": {
+    "audit": {
+      "GeoLean.StatisticalProgramFixture.fixed_original_weighted_risk": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.StatisticalProgramFixture.lawful_stop_can_also_take_the_later_branch": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.StatisticalProgramFixture.named_aliases_share_draw_and_failed_or_pending_slots_keep_weight": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.StatisticalProgramFixture.stopped_original_weighted_risk": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "b9c1fc49d4cabdcdbce9f458a3e810b50fc5c258",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44StatisticalProgramFixture.olean tests/lean/accept/StatisticalProgram.lean",
+    "depends_on": [
       "GL-W44-LANG01-TRACE-CHANGE-04"
     ],
-    "exit_evidence": "Both original reports replay with the full frozen weighted denominator and independently justified law-specific risk.",
-    "procedure": "Generate fixed and registered stopped originals with one source shared by named streams, a numerical failure, an unattempted slot, and exact weighted reports. Prove the reports under a continuous shared-draw interpretation and a measurable stopping rule.",
+    "diagnostic_sha256": "sha256:84bd316937ba3aee06092cfcc02d0a84ddc53e6358bbf2b5d9417a6966ef9c1f",
+    "object_sha256": "sha256:4624789cdb6e645916bded0d94cd0f31029b2f2cae500811a6472eeff96010e3",
+    "scope": "Both raw request, trace and summary triples replay. The three enrolled slots share one uniform continuous draw across two original aliases. Fixed weights and a retained numerical failure produce [1/80,77/80]. The lawful two-branch registered rule takes the early branch at the original observed draw and uses the third slot's frozen fallback, producing [1/80,79/80]. The same law with two exact tails bounds the miss probability of each report by 3/20. Both paths use mathematical fixtures.",
     "source": "tests/lean/accept/StatisticalProgram.lean",
+    "source_sha256": "sha256:bc0f324bc5487b6844bb38424c5c1c63581a22f84a9db14046d0d0152298b2c6",
     "task": "GL-W44-LANG01-TRACE-CHANGE-05"
   },
   "format": "geolean-local-statistical-program-work/1",
