@@ -1,13 +1,11 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W41-PIL01-SCOPE",
+      "GL-W41-PIL01-FIXTURE-POSITIVE",
       "GL-W41-PIL01-CHANGE-04"
     ],
-    "exit_evidence": "A scoped exact two-step pilot fixture with actual conservative candidates, independent schedule and propagated rational error.",
-    "procedure": "Check two consecutive segments with exact ordered boundary switches, rates 100 then 1, and a perturbed first-step candidate. Propagate the prior state error into the second step while preserving positivity and total mass.",
-    "source": "tests/lean/accept/ImplicitPhaseTransfer.lean",
-    "task": "GL-W41-PIL01-FIXTURE-POSITIVE"
+    "procedure": "Try residual understatement, nonconservative or negative phase amounts, foreign clock, reordered switch roster, wrong endpoint regime, and an actual interior switch while keeping the original discrete candidate.",
+    "task": "GL-W41-PIL01-FIXTURE-NEGATIVE"
   },
   "exact_phase_update_conservation_positivity": {
     "audit": {
@@ -146,6 +144,58 @@
     "source_sha256": "sha256:1c806797246114fe0000bd7a97efb3e33a96b8a75656aa8bd21df992a6fe269f",
     "statement": "For a nonnegative reference starting state of the same total, a checked candidate's error on both phases relative to the rebased implicit update is bounded by prior donor error plus current residual tolerance, divided by the original denominator.",
     "task": "GL-W41-PIL01-CHANGE-04"
+  },
+  "positive_fixture": {
+    "audit": {
+      "GeoLean.ImplicitPhaseTransferFixture.consecutive_switch_steps_are_checked": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImplicitPhaseTransferFixture.conservative_candidates_after_switch": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImplicitPhaseTransferFixture.stiff_step_has_exact_nonnegative_conservative_update": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImplicitPhaseTransferFixture.switched_second_step_propagates_first_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e194c509883ac6dbd1b30b38e129d184457ba9de",
+    "command": "Under the pinned Lake environment and corresponding isolated GeoLean import tree, lean -j 1 --tstack=65536 --root=w41-evidence -o W41ImplicitPhasePositive.olean w41-evidence/tests/lean/accept/ImplicitPhaseTransfer.lean",
+    "depends_on": [
+      "GL-W41-PIL01-SCOPE",
+      "GL-W41-PIL01-CHANGE-04"
+    ],
+    "diagnostic_sha256": "sha256:cb226f7cc1732bae666128eff6be4bcd5f137133932faff5db663ce99815ad6e",
+    "object_sha256": "sha256:c478614ada1b9c874879343381d415de08a8ed7edb52b2a1c28106ae668fd7b6",
+    "scope": "Two exact consecutive original scheduled regimes with rates 100 and 1 retain the switch and donor/recipient state correspondence, exact positive mass and total 101. The propagated second-step error is at most 1/100 in both phases.",
+    "source": "tests/lean/accept/ImplicitPhaseTransfer.lean",
+    "source_sha256": "sha256:040520e6de01265d3f5104736b7d1c9387eadccd86c10bee9e26d2996bc16abf",
+    "task": "GL-W41-PIL01-FIXTURE-POSITIVE"
   },
   "scope": {
     "base_solver_revision": "c9523a4aae6d5bfb585fccf533e202505958cefc",
