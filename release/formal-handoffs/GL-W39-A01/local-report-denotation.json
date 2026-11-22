@@ -1,13 +1,139 @@
 {
-  "continuation": {
+  "actual_original_graph_typed_report_selection": {
+    "audit": {
+      "GeoLean.OriginalMeanReportFixture.original_bytes_supply_observed_mean_rule": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_graph_selects_exact_typed_report_and_procedure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_observed_arithmetic_checks_the_typed_report_graph": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_ordered_observations_and_center": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_packet_bytes_select_the_exact_ordered_graph": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_packet_has_expected_canonical_size": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_packet_retains_exact_root_and_ordered_graph": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_request_serializes_separately": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_shape_with_changed_center_fails_arithmetic": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_shape_with_too_small_radius_fails_arithmetic": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.separate_original_bytes_reconstruct_exact_typed_request": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.staged_original_byte_request_keeps_the_original_report_claim": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.staged_original_byte_request_retains_exact_references": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "7e23bfb0d67c389d0d0b741102681f2aedccf3d0",
+    "command": "lake env lean -j 1 --tstack=65536 -M 8192 -o W39OriginalReportProjectedGraph.olean tests/lean/accept/OriginalMeanReport.lean",
     "depends_on": [
       "GL-W39-A01-CHANGE-09",
       "GL-W39-A01-CHANGE-10"
     ],
-    "exit_evidence": "The original graph's selected nodes and declaration are the typed originals used by the report proof.",
-    "procedure": "Select the original report graph root from the original structural packet. Check its selected ordered nodes and assumption against the separately reconstructed report request.",
+    "diagnostic_sha256": "sha256:7791e273a6850df584d2f3ab478fc54192f39f34f5a557474e44314340144096",
+    "object_sha256": "sha256:d979fdbb790c7934106955edf85a075ff941a9d3f4d3a7ccc9db5ce858b85921",
+    "scope": "Normal projection of the actual original normalized graph is exactly the same typed report selection and explicit original procedure declaration as the separately reconstructed observed report.",
     "source": "tests/lean/accept/OriginalMeanReport.lean",
+    "source_sha256": "sha256:eb40db6e47c0a83ea702a9cd70fe1fbaa3aebc386f121f8d6085467ebfcfe4a3",
     "task": "GL-W39-A01-CHANGE-11"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W39-A01-CHANGE-09",
+      "GL-W39-A01-CHANGE-10",
+      "GL-W39-A01-CHANGE-11"
+    ],
+    "exit_evidence": "One constructed original certificate proves the exact report denotation from retained original packet and request bytes and that premise.",
+    "procedure": "Use the checked original graph byte admission and the exact separately typed request to construct the normal original proof certificate. Preserve the explicit procedure premise.",
+    "source": "tests/lean/accept/OriginalMeanReport.lean",
+    "task": "GL-W39-A01-CHANGE-12"
   },
   "exact_original_byte_typed_report_request": {
     "audit": {

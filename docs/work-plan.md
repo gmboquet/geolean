@@ -1155,8 +1155,11 @@ formal consumers and preserve original theorem statements and provenance.
   The normal byte projection is equivalent to checked original raw
   packet admission and exact typed root selection.
 - `GL-W39-A01-CHANGE-11` depends on CHANGE-09 and CHANGE-10.
-  Check the original report packet's selected nodes and procedure
-  premise against the separately reconstructed typed request.
+  The original graph projects to exactly the typed report node and
+  explicit procedure declaration consumed by the separate request.
+- `GL-W39-A01-CHANGE-12` depends on CHANGE-09 through CHANGE-11.
+  Construct one normal certificate from the exact original graph and
+  separate request bytes and retain the original procedure premise.
 - `GL-W39-A02-SCOPE` selects the exact checked graph replay and
   the host digest function's retained input preimages.
   [Original graph trust scope](../release/formal-handoffs/GL-W39-A02/local-replay-trust.json)
