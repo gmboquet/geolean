@@ -1,14 +1,46 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A02-SCOPE"
+      "GL-W44-A02-CHANGE-01"
     ],
-    "exit_evidence": "Each admitted complete execution preserves pointwise ideal containment outside the declared envelope.",
-    "procedure": "Define a complete parameter-indexed law and typed run outcomes. Preserve conservative fallback and typed failures, and prove failures are within the common execution envelope.",
+    "exit_evidence": "Kernel proves quantification over every parameter and conforming complete execution, with explicit sampling and execution risks.",
+    "procedure": "Bind both marginal failure proofs to the same parameter-indexed law. Derive a simultaneous outer bound on the existence of any failed or non-covering execution and a measurable common success lower bound. Isolate the direct fixed-target membership witness.",
     "source": "lean/GeoLean/Statistics/CompleteExecution.lean",
-    "task": "GL-W44-A02-CHANGE-01"
+    "task": "GL-W44-A02-CHANGE-02"
   },
   "format": "geolean-local-complete-execution-work/1",
+  "parameter_law_and_execution": {
+    "audit": {
+      "GeoLean.Statistics.CompleteExecution.Execution.failed_in_envelope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CompleteExecution.Execution.success_on_common_event": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "67400f454f7b47ea567b90653f38ef16f757b40c",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44CompleteExecution.olean PROJECT/lean/GeoLean/Statistics/CompleteExecution.lean",
+    "compiled_object_sha256": "sha256:72c10e48e7ea6bcb44210ebe6989fe79144c4018ce6a87eeb5baa8686140b587",
+    "depends_on": [
+      "GL-W44-A02-SCOPE"
+    ],
+    "source": "lean/GeoLean/Statistics/CompleteExecution.lean",
+    "source_sha256": "sha256:b37c7912bef0c398ddef7878b0b6eca4ea8fd3ec3dea5bfd62c4e5d4f7d9c8a5",
+    "statement": "The selected parameter space is nonempty. Every parameter has its declared probability law and exact typed fixed target. Each complete data-dependent execution retains an ordinary enclosure, conservative fallback or typed failure for every world. Every failure lies inside the declared execution envelope, and every execution covers on the same ideal-sampling and completion intersection.",
+    "task": "GL-W44-A02-CHANGE-01"
+  },
   "scope": {
     "depends_on": [],
     "handoff_boundary": "Original-byte arithmetic and conditional proofs are local. An installed procedure and external sampling premises require separately selected original evidence.",

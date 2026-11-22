@@ -2082,9 +2082,13 @@ formal consumers and preserve original theorem statements and provenance.
   [complete-execution ledger](../release/formal-handoffs/GL-W44-A02/local-complete-execution.json)
   assigns the parameter-indexed law, all-execution risk theorem, observed
   and conditional wire reports, continuous counterexample and audit.
-- `GL-W44-A02-CHANGE-01` uses A02-SCOPE. Define typed complete outcomes
-  and a common measurable execution-failure envelope. Prove that every
-  failed admissible outcome occurs in the declared envelope.
+- `GL-W44-A02-CHANGE-01` uses A02-SCOPE. The selected nonempty parameter
+  space carries one law and typed target per parameter. Each complete
+  execution retains ordinary, fallback and typed failure branches. Every
+  typed failure lies in the common declared execution envelope.
+- `GL-W44-A02-CHANGE-02` uses A02-CHANGE-01. Prove a joint common-law bound
+  for every parameter and every data-dependent complete execution. Require
+  separate interval membership evidence for each fixed realized target.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
