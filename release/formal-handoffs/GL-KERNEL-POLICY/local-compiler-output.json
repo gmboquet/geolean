@@ -113,6 +113,24 @@
     "source_sha256": "sha256:6dbade16f80c1cbd77cc6c1177806ea3d55678fbcb4b06e84988d7fa36d0849b"
   },
   "policy": "A method compilation pins source bytes before execution, observes the same bytes on return, and publishes only a regular object emitted in its fresh staging directory.",
+  "readiness": {
+    "candidate_revision": "676fefade1eac0115ac67f50393972025041021b",
+    "checker_build": "sha256:bfd07183214652f7d7b5d4d9314b4fedfc2f582d49d56a1950a1f5df22d83c46",
+    "command": "python3 tools/replay_bounded_iteration.py --bundle \"$BUNDLE\" --expected \"$PIN\" --destination \"$OUTPUT\" --seconds 240",
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "depends_on": [
+      "GL-KERNEL-POLICY-CHANGE-01"
+    ],
+    "runner_sha256": "sha256:0695df2b5293d6528ba33e5046cc28efe4c3852375dedb9dc09c72725ca83a91",
+    "scope": "GeoLean verifier-owned compilation and named kernel audit on the local historically approved Darwin environment",
+    "scope_limits": [
+      "Approved deployment isolation",
+      "Second-host native capacity",
+      "Current release approval"
+    ],
+    "source_environment_manifest_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
+    "task": "GL-KERNEL-POLICY-READY"
+  },
   "remaining_obligations": [
     "End-to-end proof-environment cohort and named axiom replay",
     "Approved deployment isolation and measured native capacity"
