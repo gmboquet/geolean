@@ -413,12 +413,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-85"
+      "GL-W38-A01-CHANGE-79",
+      "GL-W38-A01-CHANGE-85",
+      "GL-W38-A01-CHANGE-86"
     ],
-    "exit_evidence": "The exact versioned named declaration maps to the correct carrier and independently rejects a zero extent and bad reference.",
-    "procedure": "Replay the existing named scientific vector declaration. Pay attention to its same-basis exact references and positive finite allowed extent.",
-    "source": "tests/lean/accept/TypedTensorContraction.lean",
-    "task": "GL-W38-A01-CHANGE-86"
+    "exit_evidence": "The original versioned tensor selects the exact source, axes, shape, frames, domains and finite matrix carrier.",
+    "procedure": "Reuse the versioned tensor declaration parser and exact bounded unit conversion for the actual finite tensor. Carry all independent row and column indices.",
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "task": "GL-W38-A01-CHANGE-87"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -600,6 +602,181 @@
     "source_sha256": "sha256:a4dbbc95e10cba89c4403889aa40ccc059f2e8ac02c6bcc15d4e8c6f018a3ccf",
     "statement": "Direct original finite vector admission requires positive extent and retains exact source, unit, frame, domain and actual rational finite-coordinate carrier.",
     "task": "GL-W38-A01-CHANGE-77"
+  },
+  "exact_versioned_named_vector_fixture": {
+    "audit": {
+      "GeoLean.TypedTensorContractionFixture.changed_domain_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.changed_extent_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.changed_frame_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.contraction_selects_exact_type": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.contraction_values_are_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.malformed_original_wire_dimension_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.malformed_original_wire_frame_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.original_nonsquare_tensor_check_and_carrier": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.original_nonsquare_tensor_exact_coordinates": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.original_vector_bytes_retain_exact_source_and_indices": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.original_vector_check_retains_indices_and_carrier": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.original_wire_vector_indices_retained": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.shear_preserves_exact_rational_coordinates": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.shear_round_trips_on_original_values": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.too_small_original_vector_byte_limit_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.versioned_invalid_vector_reference_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.versioned_vector_keeps_exact_named_references": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.versioned_zero_vector_extent_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.wrong_original_vector_byte_count_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.zero_original_vector_extent_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.zero_tensor_columns_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.zero_tensor_rows_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "3e9865f49a6069983023c05cad81d697488a6abe",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38VersionedVectorFixture.olean tests/lean/accept/TypedTensorContraction.lean",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-85"
+    ],
+    "diagnostic_sha256": "sha256:37fbe7ad88c182d841e61658ca03a6f6634ac96b9ff4d1bde466ab1f3d41e744",
+    "object_sha256": "sha256:4c5c74eb451b43f012470bccc9eb6369468a60f50aa25646412835501fc9df6c",
+    "scope": "The exact versioned named scientific vector selects the expected source-indexed vector declaration. A zero extent and independently malformed frame reference fail.",
+    "source": "tests/lean/accept/TypedTensorContraction.lean",
+    "source_sha256": "sha256:644c0ba11a6acac3972254f97fe9bf48042ea7e85ebb93469c97ae648e5105ee",
+    "task": "GL-W38-A01-CHANGE-86"
   },
   "exp_lower_fuel": {
     "audit": {
