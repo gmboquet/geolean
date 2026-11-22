@@ -90,12 +90,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-E2E01-CHANGE-15"
+      "GL-W38-E2E01-CHANGE-15",
+      "GL-W38-E2E01-CHANGE-16"
     ],
-    "exit_evidence": "The original alignment decoder retains the source rational scale and its positivity. The exact source pins remain prerequisites.",
-    "procedure": "Trace the admitted registered group scale to the exact original alignment field and prove it is positive for every selected group.",
+    "exit_evidence": "Every successfully admitted group has the same positive original scale, and actual selected acquisition times use that exact registered conversion.",
+    "procedure": "Expose the accepted alignment fields and group-row projection and prove every selected registered group retains this exact scale.",
     "source": "lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean",
-    "task": "GL-W38-E2E01-CHANGE-16"
+    "task": "GL-W38-E2E01-CHANGE-17"
   },
   "exact_original_group_shared_draw_fixture": {
     "audit": {
@@ -218,6 +219,29 @@
     "source": "tests/lean/accept/SharedChronologyContext.lean",
     "source_sha256": "sha256:3a659d40f49fa6f17849647438e0ab0d1b3903b038140e8a72817502d9a35e7a",
     "task": "GL-W38-E2E01-CHANGE-07"
+  },
+  "exact_positive_registered_alignment_scale": {
+    "audit": {
+      "GeoLean.Dynamics.ForcedSharedAgeSupport.alignmentClock_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "43efccf2d9a794eaa45cf4b48fa34a8da778f947",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38OriginalAlignmentClock.olean PROJECT/lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean",
+    "compiled_object_sha256": "sha256:593298f41c8b13493c4954e40f28aeee4ad6f76f3bd919b1bd363cb8faa239b7",
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-15"
+    ],
+    "source": "lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean",
+    "source_sha256": "sha256:24fadfe2f5310d7cecf4a53f016e4de9f93138c7cb317052cb2c1e0332196e49",
+    "statement": "The normal shared-age group reader uses the exact rational model_time_per_bp_year field accepted by the bounded rational decoder, with a retained strict positivity witness.",
+    "task": "GL-W38-E2E01-CHANGE-16"
   },
   "exact_shared_group_joint_age_measure": {
     "audit": {
