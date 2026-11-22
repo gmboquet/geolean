@@ -1,19 +1,36 @@
 {
   "continuation": {
-    "depends_on": ["GL-W44-A01-SEQUENCE-SCOPE"],
-    "exit_evidence": "Typed source-indexed certificates with independently selected all-times or stopped authority and exact shared scientific assumptions.",
-    "procedure": "Reuse SequentialPredictable.Claim and its coverage theorem. Bind law, filtration, process and numerical source independently of the selected all-times or specific stopped event. Keep the exact selected global risk and prevent a fixed-time source from satisfying an all-times or stopped request.",
+    "depends_on": [
+      "GL-W44-A01-SEQUENCE-CHANGE-01"
+    ],
+    "exit_evidence": "Proof-bearing strict original replay of both exact supported result targets.",
+    "procedure": "Decode exact original law and processing scope, existing predictable scientific claim, selected all-times or stopped identity and separate risk report. Expose original source replay through GeoLean with no new unconditional sampling authority.",
     "source": "lean/GeoLean/Statistics/PredictableSequenceSource.lean",
-    "task": "GL-W44-A01-SEQUENCE-CHANGE-01"
+    "task": "GL-W44-A01-SEQUENCE-CHANGE-02"
   },
   "format": "geolean-local-predictable-sequence/1",
   "scope": {
-    "depends_on": ["GL-W44-A01-BOUNDED-AUDIT"],
+    "depends_on": [
+      "GL-W44-A01-BOUNDED-AUDIT"
+    ],
     "existing_profile": [
       "lean/GeoLean/Statistics/SequentialPredictable.lean",
       "lean/GeoLean/Statistics/SequentialSource.lean",
       "lean/GeoLean/Proof/Program.lean",
       "lean/GeoLean/Proof/Source.lean"
+    ],
+    "reference": {
+      "initial_variance": "1/4",
+      "numerical_error": "1/1000",
+      "process": "Under the exact continuous unit-interval uniform law, time zero observes the original coordinate. Its expectation is one-half. Each subsequent ideal observation equals that mean, so the selected future centered increments have valid conditional zero moment bounds.",
+      "risk": "1/20",
+      "stopping": "Stop at time zero when the original initial value is at most one-half and at time two otherwise. The selected initial observation is in the time-zero information.",
+      "variance_decay": "1/2"
+    },
+    "remaining": [
+      "Actual study protocol and matched sampled filtration and execution originals.",
+      "Source admission and installed and formal prerequisite handoffs.",
+      "The separately planned exchangeable conformal scope."
     ],
     "required_original_bindings": [
       "dimension and exact output type, original probability law and filtration",
@@ -21,14 +38,6 @@
       "original mathematical process and original numerical projection",
       "separate exact all-times or registered stopping-rule identity"
     ],
-    "reference": {
-      "initial_variance": "1/4",
-      "variance_decay": "1/2",
-      "risk": "1/20",
-      "process": "Under the exact continuous unit-interval uniform law, time zero observes the original coordinate. Its expectation is one-half. Each subsequent ideal observation equals that mean, so the selected future centered increments have valid conditional zero moment bounds.",
-      "stopping": "Stop at time zero when the original initial value is at most one-half and at time two otherwise. The selected initial observation is in the time-zero information.",
-      "numerical_error": "1/1000"
-    },
     "sequence": [
       "Define the typed scope and expose distinct all-times and fixed registered stopping conclusions.",
       "Decode exact original requests and risk reports through the existing predictable-claim decoder.",
@@ -36,11 +45,38 @@
       "Prove the selected stopping rule is lawful and check the exact prefix proxy sums and numerical projection.",
       "Replay independent all-times and stopped originals and the adverse source and authority controls."
     ],
-    "remaining": [
-      "Actual study protocol and matched sampled filtration and execution originals.",
-      "Source admission and installed and formal prerequisite handoffs.",
-      "The separately planned exchangeable conformal scope."
-    ],
     "task": "GL-W44-A01-SEQUENCE-SCOPE"
+  },
+  "separate_all_times_and_stopping_semantics": {
+    "audit": {
+      "GeoLean.Statistics.PredictableSequenceSource.Certificate.all_times": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.PredictableSequenceSource.Certificate.at_registered_stop": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c909cfc9d3d911db114fa630f2d2e6d283aab421",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44PredictableScope.olean PROJECT/lean/GeoLean/Statistics/PredictableSequenceSource.lean",
+    "compiled_object_sha256": "sha256:3926e06da51d4af56346e88a46a147925c5b085f9c36ca1a61aa13c0cb6c6219",
+    "depends_on": [
+      "GL-W44-A01-SEQUENCE-SCOPE"
+    ],
+    "source": "lean/GeoLean/Statistics/PredictableSequenceSource.lean",
+    "source_sha256": "sha256:243071ae6baff37280273dec7aa33544be83a78a3f95a29058f15b12c427f6e3",
+    "statement": "Declared original law, filtration, ideal/numerical process and exact geometric claim bind an independently selected all-times or registered stopping request. The all-times certificate and stopped certificate require their own typed reading and all regular moment and numerical premises.",
+    "task": "GL-W44-A01-SEQUENCE-CHANGE-01"
   }
 }

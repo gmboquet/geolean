@@ -2024,10 +2024,13 @@ formal consumers and preserve original theorem statements and provenance.
   predictable-variance proof route and define the exact original
   sequence, stopping, law and numerical witness scope in the
   [predictable-variance ledger](../release/formal-handoffs/GL-W44-A01/local-predictable-sequence.json).
-- `GL-W44-A01-SEQUENCE-CHANGE-01` uses SEQUENCE-SCOPE. Bind separately
-  selected all-times and stopped reports to the exact original law,
-  filtration, geometric schedule and numerical assumptions. Expose the
-  two distinct proof conclusions.
+- `GL-W44-A01-SEQUENCE-CHANGE-01` uses SEQUENCE-SCOPE. The exact
+  law, filtration and process are shared with the geometric variance
+  declaration. Separate all-times and stopping proofs require the selected
+  original scope and exact mathematical premises.
+- `GL-W44-A01-SEQUENCE-CHANGE-02` uses SEQUENCE-CHANGE-01. Decode the
+  two independent original byte documents and reuse the existing typed
+  predictable variance decoder and proof. Export strict source replay.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
