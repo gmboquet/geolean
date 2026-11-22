@@ -882,8 +882,11 @@ formal consumers and preserve original theorem statements and provenance.
   Accepted adjacent depths coincide. Continuous contacts give equal
   ages and original hiatuses give strict gaps across the real support.
 - `GL-W38-SCI01-CHANGE-17` depends on CHANGE-14 and CHANGE-16.
-  Use the actual admitted original profile to prove both laws for
-  every accepted segment and exact adjacent original pair.
+  Every accepted original profile has exact ordered segments and the
+  stated contacts throughout its real parameter interval.
+- `GL-W38-SCI01-CHANGE-18` depends on CHANGE-17. Bind the original
+  archive and selected profile lookup to the complete ordered
+  chronology on its exact registered parameter support.
 - `GL-W38-E2E01-SCOPE` selects the original per-date chronology
   target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
   CE, BP-kiloyear, and round-trip representations that the controlled

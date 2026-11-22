@@ -140,11 +140,61 @@ theorem connected_on_support {domain : ℚ × ℚ} {first second : Segment}
     · exact_mod_cast hiatus.2.1
     · exact_mod_cast hiatus.2.2
 
-private def profile? (axis domain : ℚ × ℚ) (v : Value) : Option (List Segment) := do
-  let profile ← (← entries? v 1 64).mapM (segment? axis domain)
-  let head :: rest := profile | none
-  guard (head.contact = "top" ∧ (profile.zip rest).all (fun (a,b) => connected domain a b))
-  return profile
+private def profileSegments? (axis domain : ℚ × ℚ) (v : Value) : Option (List Segment) := do
+  let original ← entries? v 1 64
+  original.mapM (segment? axis domain)
+
+private def profileContacts (domain : ℚ × ℚ) : List Segment → Bool
+  | [] => false
+  | head :: rest =>
+    head.contact == "top" && ((head :: rest).zip rest).all (fun (first, second) => connected domain first second)
+
+private def profile? (axis domain : ℚ × ℚ) (v : Value) : Option (List Segment) :=
+  (profileSegments? axis domain v).filter (profileContacts domain)
+
+private theorem segment_from_profile_entries {axis domain : ℚ × ℚ}
+    {originals : List Value} {profile : List Segment}
+    (parsed : originals.mapM (segment? axis domain) = some profile) :
+    ∀ segment ∈ profile, ∃ original ∈ originals, segment? axis domain original = some segment := by
+  induction originals generalizing profile with
+  | nil => simp_all
+  | cons original rest induction =>
+    simp [List.mapM_cons, Option.bind_eq_some_iff] at parsed
+    obtain ⟨head, first, tail, remaining, rfl⟩ := parsed
+    intro segment member
+    simp only [List.mem_cons] at member
+    rcases member with rfl | member
+    · exact ⟨original, List.mem_cons_self, first⟩
+    · obtain ⟨item, found, admitted⟩ := induction remaining segment member
+      exact ⟨item, List.mem_cons_of_mem _ found, admitted⟩
+
+theorem original_profile_chronology {axis domain : ℚ × ℚ} {original : Value} {profile : List Segment}
+    (accepted : profile? axis domain original = some profile) {parameter : ℝ}
+    (support : (domain.1 : ℝ) ≤ parameter ∧ parameter ≤ (domain.2 : ℝ)) :
+    (∀ segment ∈ profile, atParameterReal segment.startAge parameter ≤ atParameterReal segment.endAge parameter) ∧
+      ∀ adjacent ∈ profile.zip profile.tail,
+        adjacent.1.depth.2 = adjacent.2.depth.1 ∧
+          ((adjacent.2.contact = "continuous" ∧
+            atParameterReal adjacent.1.endAge parameter = atParameterReal adjacent.2.startAge parameter) ∨
+           (adjacent.2.contact = "hiatus" ∧
+            atParameterReal adjacent.1.endAge parameter < atParameterReal adjacent.2.startAge parameter)) := by
+  obtain ⟨segments, contacts⟩ := Option.filter_eq_some_iff.mp accepted
+  have originalSegments : ∃ entries, entries? original 1 64 = some entries ∧
+      entries.mapM (segment? axis domain) = some profile := by
+    simpa [profileSegments?, Option.bind_eq_some_iff] using segments
+  obtain ⟨entries, _, originalParsed⟩ := originalSegments
+  constructor
+  · intro segment member
+    obtain ⟨_, _, admitted⟩ := segment_from_profile_entries originalParsed segment member
+    exact segment_order_on_support admitted support
+  · cases profile with
+    | nil => simp [profileContacts] at contacts
+    | cons head rest =>
+      have exactContacts : ((head :: rest).zip rest).all
+          (fun (first, second) => connected domain first second) = true :=
+        (Bool.and_eq_true_iff.mp contacts).2
+      intro pair member
+      exact connected_on_support (List.all_eq_true.mp exactContacts _ member) support
 
 private abbrev Sections := List (String × List Segment)
 
@@ -357,4 +407,5 @@ theorem reconstruct_sound {request files selected released result}
 #print axioms reconstruct_sound
 #print axioms segment_order_on_support
 #print axioms connected_on_support
+#print axioms original_profile_chronology
 end GeoLean.Statistics.ChronologyOriginals
