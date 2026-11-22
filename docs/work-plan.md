@@ -239,13 +239,18 @@ formal consumers and preserve original theorem statements and provenance.
   and predicate branches. Joint failure retains the ordered event prefix
   and final risk argument. `elaborateProposition_accepts` proves that the
   source check preserves the builder's verdict for positive fuel.
-- `GL-W04-A01-CHANGE-10` uses the exact predicate signature and source
-  results. Add `tests/lean/accept/PredicateWireRegistry.lean` with one
-  independently specified wire signature for each of the 15 predicate
-  names. Check an unknown name, wrong reference kind, and joint failure
-  below its minimum arity. Include accepted and rejected guarded
-  `exp_lower/v1` examples. Build the proposition elaborator and audit the
-  named fixtures with `lake env lean`.
+- `GL-W04-A01-CHANGE-10` checks independently specified wire signatures
+  for all 15 predicate names. The fixture rejects an unknown name, a
+  wrong reference kind, and a joint failure without an event. Typed
+  `exp_lower/v1` examples reject a dimensional argument and an unsafe
+  divisor, and admit guarded dimensionless arguments.
+  [Predicate wire fixture](../tests/lean/accept/PredicateWireRegistry.lean)
+- `GL-W04-A01-CHANGE-11` closes the term evaluation side of information
+  flow. In `lean/GeoLean/Wire/Scientific/Terms.lean`, use
+  `denote_noninterference` and `safe_noninterference` to prove equal
+  executable outcomes under related environments and an explicit effect
+  bound. Specialize the proof to decoded source terms in `TermWire.lean`.
+  Build `+GeoLean.Wire.Scientific.TermWire` and audit both theorems.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect
