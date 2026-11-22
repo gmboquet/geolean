@@ -1,4 +1,28 @@
 {
+  "accepted_model_actual_mesh_residual": {
+    "audit": {
+      "GeoLean.General.PhysicalModel.checked_mesh_residual": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "9082271dc496d5eddaae6aa811848b516cbd6ab4",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ActualMeshResidualPinned.olean PROJECT/lean/GeoLean/General/SourceCorrespondence.lean",
+    "compiled_object_sha256": "sha256:bda4ef80f0075541534a9588c8ce6d8d917d78c7cfc8d4bdf4357b6af81f9322",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-23",
+      "GL-W38-A04-CHANGE-24"
+    ],
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "source_sha256": "sha256:830c2752a5b1a07925ae4c1dddd4f70e9c40631910113b4355f8a0973c353dd5",
+    "statement": "The checked original model and exact mesh/domain match jointly retain the declared H(div) type and prove actual weak divergence, real L\u00b2 residual and exact zero equivalence with the supplied original L\u00b2 source.",
+    "task": "GL-W38-A04-CHANGE-25"
+  },
   "actual_checked_mesh_hdiv": {
     "audit": {
       "GeoLean.General.PhysicalModel.checked_mesh_hdiv": {
@@ -316,13 +340,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-23",
-      "GL-W38-A04-CHANGE-24"
+      "GL-W38-A04-CHANGE-25"
     ],
-    "exit_evidence": "The audited declaration gives actual H(div), original model/domain retention and exact almost-everywhere residual equivalence as one source-bound consumer.",
-    "procedure": "Compose the exact selected mesh and original model domain theorem with the real source residual theorem. Use the original model and exact matched region for both measures, and expose the remaining source integrability premise.",
-    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
-    "task": "GL-W38-A04-CHANGE-25"
+    "exit_evidence": "The full declaration matrix resolves the new named roots and records their source and installed boundaries.",
+    "procedure": "Add the named actual mesh weak-divergence and residual consumers to the process and model declaration rows. Resolve every exact Lean name and keep the remaining scientific, installed and original mesh-selection premises visible.",
+    "source": "tests/lean/accept/DeclarationRootMatrix.lean",
+    "task": "GL-W38-A04-CHANGE-26"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",
