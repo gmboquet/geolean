@@ -30,17 +30,46 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W39-A03-AUDIT",
+      "GL-W06-HANDOFF",
+      "GL-W07-A01-HANDOFF"
+    ],
+    "procedure": "Bind the exact original legacy and canonical ingress records to the approved installed candidate and upstream handoffs.",
+    "source": "release/formal-handoffs/GL-W39-A03/local-ingress-correspondence.json",
+    "status": "pending_candidate_correspondence",
+    "task": "GL-W39-A03-HANDOFF"
+  },
+  "format": "geolean-local-ingress-correspondence/1",
+  "local_ingress_and_migration_audit": {
+    "depends_on": [
       "GL-W39-A03-CHANGE-01",
       "GL-W39-A03-FIXTURE-POSITIVE",
       "GL-W39-A03-FIXTURE-NEGATIVE",
       "GL-W39-A03-CHANGE-03"
     ],
-    "exit_evidence": "The local release record retains positive and adverse source tests and the unresolved original legacy candidate binding.",
-    "procedure": "Audit the independently verified native ingress and checked legacy receipt scope. Retain exact source, compiler, authority and assumption evidence and the installed migration prerequisites.",
-    "source": "release/formal-handoffs/GL-W39-A03/local-ingress-correspondence.json",
+    "linked_evidence": [
+      "object_reopens_same_under_original_limits",
+      "object_and_file_same_bounded_fixture",
+      "original_object_and_byte_limit_refusals",
+      "checked_legacy_migration_exact_receipt",
+      "original_legacy_migration_scope_fixture"
+    ],
+    "remaining": [
+      "The installed boundary must show every public path uses the same approved original limits and semantics.",
+      "The actual original versioned legacy producer and consumer plus the GL-W06 and GL-W07-A01 handoffs remain open."
+    ],
+    "scope": "Two owned canonical ingress forms admit the same exact canonical value under one limit record and report the same independent resource refusals. A checked legacy migration preserves every original receipt field and downstream receipt predicate.",
+    "source_revision": "39f5699695e07ec2307007c01b5c2a47b907cbd5",
+    "standalone_checkpoint": {
+      "accepted_proofs": 56,
+      "diagnostic_sha256": "sha256:387e03703ae485f8b766f8d74ab60eacce726bd66fcefdeb6319ab5e87749b16",
+      "expected_rejections": 17,
+      "matched_source_fixture_and_runner_files": 802,
+      "named_axiom_audits": 301,
+      "source_revision": "2c6fb961e0f17e0cbabcd94e05c08512cb278848"
+    },
     "task": "GL-W39-A03-CHANGE-04"
   },
-  "format": "geolean-local-ingress-correspondence/1",
   "object_and_file_same_bounded_fixture": {
     "audit": {
       "GeoLean.CanonicalSourceFixture.bom_refused": {
