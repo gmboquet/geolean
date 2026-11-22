@@ -163,6 +163,85 @@
       "printed": true
     }
   },
+  "candidate_bound_scope": {
+    "contract": "geolean-joint-risk-profile-request/1",
+    "depends_on": [],
+    "external_scope": "A qualified publication needs the current selected exact original law, procedure, five-channel evidence and the shared-FEM candidate. Mathematical reference files instantiate the conditional theorem locally.",
+    "local_preceding": "GL-W44-A03-LOCAL-AUDIT",
+    "required_handoffs": [
+      "GL-W11-A01-HANDOFF",
+      "GL-W13-HANDOFF",
+      "GL-W38-A01-HANDOFF"
+    ],
+    "slices": [
+      {
+        "depends_on": [
+          "BOUND-SCOPE"
+        ],
+        "execute": "Define source-indexed candidate, law, procedure, selector, four direct risk rows, and ordered calibration rows. Bind all-time branch families and stopping filtrations. Prove the exact rational budget maps to JointRisk.",
+        "exit": "Typed plans carry one and only one decision scope for the five risk channels.",
+        "id": "BOUND-CHANGE-01",
+        "minutes": 24
+      },
+      {
+        "depends_on": [
+          "BOUND-CHANGE-01"
+        ],
+        "execute": "Assemble the semantic plan from same-law measured risk rows and registered stopping witnesses. Apply the existing joint theorem to the exact proved rational budget and show abstention counts as failure.",
+        "exit": "Audited law-conditional joint lower and upper probability guarantees with exact branch scope.",
+        "id": "BOUND-CHANGE-02",
+        "minutes": 24
+      },
+      {
+        "depends_on": [
+          "BOUND-CHANGE-02"
+        ],
+        "execute": "Decode separate bounded original request/report documents. Require exact candidate, law, program, selector, channel, branch and time identities and exact risk arithmetic.",
+        "exit": "Public original replay exposes the checked conditional joint-risk interface with typed refusals.",
+        "id": "BOUND-CHANGE-03",
+        "minutes": 27
+      },
+      {
+        "depends_on": [
+          "BOUND-CHANGE-03"
+        ],
+        "execute": "Use the existing continuous reference to bind the full selected five-channel declaration and two calibration branches. Verify actual chosen and refused outcomes and original exact budget arithmetic.",
+        "exit": "Reference original replays apply the audited core theorem under dependence and registered stopping.",
+        "id": "BOUND-CHANGE-04",
+        "minutes": 27
+      },
+      {
+        "depends_on": [
+          "BOUND-CHANGE-04"
+        ],
+        "execute": "Reject altered law, candidate, selector, failure rows, probability amounts, branch roster, stop original and claims of actual sampling or unconditional observed success.",
+        "exit": "Every control gives the intended typed rejection and original fixtures pass.",
+        "id": "BOUND-CHANGE-05",
+        "minutes": 24
+      },
+      {
+        "depends_on": [
+          "BOUND-CHANGE-05"
+        ],
+        "execute": "Rehash inputs and audit exact native conclusions, budget and control outcomes. Name unresolved actual-law, candidate and shared-FEM correspondence.",
+        "exit": "Exact local evidence and a remaining-premise list ready for the handoff register.",
+        "id": "BOUND-LOCAL-AUDIT",
+        "minutes": 20
+      }
+    ],
+    "source": "lean/GeoLean/Statistics/JointRiskProfile.lean",
+    "statement": "Every numerical, sampling, execution, calibration and selection risk has an exact selected event and witness on one declared law. Registered stop and branch budgets cover adaptation, and a declined choice remains a selection failure.",
+    "task": "GL-W44-A04-BOUND-SCOPE"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W44-A04-BOUND-SCOPE"
+    ],
+    "exit_evidence": "The original per-row rational risk determines the exact reported total and its default cap.",
+    "procedure": "Define the candidate and source-bound five-channel declaration, ordered calibration rows and risk syntax. Connect each channel's rational charge to JointRisk's real-valued budget.",
+    "source": "lean/GeoLean/Statistics/JointRiskProfile.lean",
+    "task": "GL-W44-A04-BOUND-CHANGE-01"
+  },
   "continuous_control": {
     "fixed_branch_failure": "1/8",
     "fixed_time_failure": "1/8",
