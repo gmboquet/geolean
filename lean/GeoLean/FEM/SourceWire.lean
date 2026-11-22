@@ -112,6 +112,17 @@ theorem OriginalCertificate.computed_residual_bound {packet request limits bits 
   rw [← certificate.exact_model]
   exact checked.bound.trans (pow_le_pow_left₀ checked.nonnegative certificate.radius_widening 2)
 
+/-- Recover the unique weak solution of the original problem from the checked geometry and coercivity. -/
+theorem OriginalCertificate.oracle_free_weak_solution {packet request limits bits d requested}
+    (certificate : OriginalCertificate packet request limits bits d requested) :
+    Meaning packet request limits bits d requested ∧ requested.Holds d ∧
+      ∃ good : requested.model.Good d, (requested.model.problem good).Defined := by
+  have checked := certificate.sound
+  refine ⟨checked.1, checked.2, ?_⟩
+  obtain ⟨good, _, _, _, _, ⟨slab⟩, _⟩ := checked.2
+  exact ⟨good, (slab.stable (requested.model.diffusion : ℝ) requested.model.load
+    (requested.model.positive good)).defined⟩
+
 inductive ReplayRefusal where
   | request | packet | differentProblem | numerical | radius
   deriving DecidableEq, Repr
@@ -169,5 +180,6 @@ theorem replay_of_checked_inputs {packet request limits bits d requested data}
 #print axioms GeoLean.FEM.Source.Wire.meaning_sound
 #print axioms GeoLean.FEM.Source.Wire.OriginalCertificate.sound
 #print axioms OriginalCertificate.computed_residual_bound
+#print axioms OriginalCertificate.oracle_free_weak_solution
 #print axioms replay_of_checked_inputs
 end GeoLean.FEM.Source.Wire

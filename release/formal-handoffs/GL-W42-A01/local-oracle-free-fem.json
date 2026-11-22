@@ -24,14 +24,38 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W42-A01-CHANGE-02"
+      "GL-W42-A01-SCOPE",
+      "GL-W42-A01-CHANGE-03"
     ],
-    "exit_evidence": "The original mathematical weak solution and the claimed error follow from the source load and witness, with no exact target demanded from the producer.",
-    "procedure": "Use the existing source weak problem and coercivity witnesses to expose unique real weak solution existence and its error enclosure directly from the checked original certificate.",
-    "source": "lean/GeoLean/FEM/SourceWire.lean",
-    "task": "GL-W42-A01-CHANGE-03"
+    "exit_evidence": "One admitted source-bound weak problem with explicit positive residual, checked exact error bound and independent unique solution derivation.",
+    "procedure": "Provide exact original packet and claim for a unit triangle, load 3, diffusion 2, zero nodal values and equilibrated RT0 drift -3/2. Check the actual rational residual and derive the actual oracle-free weak claim.",
+    "source": "tests/lean/accept/OriginalFEMWeakSolution.lean",
+    "task": "GL-W42-A01-FIXTURE-POSITIVE"
   },
   "format": "geolean-local-oracle-free-fem/1",
+  "original_oracle_free_weak_solution": {
+    "audit": {
+      "GeoLean.FEM.Source.Wire.OriginalCertificate.oracle_free_weak_solution": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "435feab05c3b55b03f525b1fe5b3ded78b601222",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W42OriginalWeakExistence.olean PROJECT/lean/GeoLean/FEM/SourceWire.lean",
+    "compiled_object_sha256": "sha256:4a47b61fc3e7645922094dc918b34b20da129ca452e22268195d8f3838f3c1a3",
+    "depends_on": [
+      "GL-W42-A01-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/FEM/SourceWire.lean",
+    "source_sha256": "sha256:597a64e4fd4f4406159568eff08cc88e326399c31176ac79b64997069cedd05e",
+    "statement": "Original certificate replay yields its exact source interpretation, independently requested continuum error bound, and existence and uniqueness of the same original weak problem by coercivity, with no submitted solution.",
+    "task": "GL-W42-A01-CHANGE-03"
+  },
   "original_packet_and_independent_fem_claim_replay": {
     "audit": {
       "GeoLean.FEM.Source.Wire.replay_of_checked_inputs": {
