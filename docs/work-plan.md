@@ -411,9 +411,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-35` implements `TensorType.contractValue`. The
   checked input extent supplies the finite index conversion and the
   output coordinate theorem confirms the actual matrix-vector sum.
-- `GL-W38-A01-CHANGE-36` depends on CHANGE-35. In
-  `General/ScientificTypes.lean`, prove the exact result source, extent,
-  frame, domain, and canonical product dimension.
+- `GL-W38-A01-CHANGE-36` proves that typed contraction retains the
+  original tensor source and row indices, with the canonical product
+  dimension.
+- `GL-W38-A01-CHANGE-37` uses CHANGE-35 and CHANGE-36. In
+  `General/ScientificTypes.lean`, add a total type checker for original
+  input frame, domain, and extent. Prove exact output admission and
+  refusal of mismatches.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)

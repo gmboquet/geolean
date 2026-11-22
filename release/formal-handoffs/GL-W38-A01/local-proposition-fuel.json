@@ -154,12 +154,13 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-35"
+      "GL-W38-A01-CHANGE-35",
+      "GL-W38-A01-CHANGE-36"
     ],
-    "exit_evidence": "An audited result-type theorem for the exact typed tensor contraction.",
-    "procedure": "Prove the result type retains the tensor source, row extent, frame and domain. Use the canonical rational dimension embedding to prove its unit is the sum of the matrix and vector exponents.",
+    "exit_evidence": "A named exact output typing rule and a success equivalence for the total checker.",
+    "procedure": "Add the total contract? type check. Match original input frame, domain and extent. Admit exactly the existing typed contraction on success and refuse every mismatched triple.",
     "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-A01-CHANGE-36"
+    "task": "GL-W38-A01-CHANGE-37"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -1273,6 +1274,16 @@
     "named_axiom_audits": 301,
     "source_revision": "2f48e929cad555500fbb1756cffd942b10a72ce9"
   },
+  "standalone_suite_through_scale_and_transport": {
+    "accepted_proofs": 40,
+    "command": "python3 -B tools/check_lean.py --lake LAKE",
+    "diagnostic_sha256": "sha256:1a373057fed93eb94b6e7b3c6773bc71e7ff5c9bb7494fd1e8d1bb94de649959",
+    "expected_rejections": 17,
+    "matched_source_fixture_and_runner_files": 786,
+    "named_axiom_audits": 301,
+    "scope": "Full GeoLean suite through the completed unit-scale and transport audits. Typed tensor contraction compiled separately.",
+    "source_revision": "1ff7ffb1fff90b9cc7e9604efba05e18c6494ca8"
+  },
   "statement": {
     "audit": {
       "GeoLean.Scientific.Claims.decodeStatement_exact": {
@@ -1367,6 +1378,29 @@
     "task": "GL-W38-A01-CHANGE-17"
   },
   "task": "GL-W38-A01-CHANGE-01",
+  "tensor_contraction_indices": {
+    "audit": {
+      "GeoLean.General.TensorType.contract_indices": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c841482cbaaf3632057ff197ea52ec7bc8449160",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38TensorIndicesPinned.olean PROJECT/lean/GeoLean/General/ScientificTypes.lean",
+    "compiled_object_sha256": "sha256:39e11da5578d678ae834a9b2b21ad82b14e4ccf6a15ff37213ee6fc74612c21b",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-35"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:29dafab588d49837f1e4fb726c4512fc0bb684280e1a1ef1f79ed1e0ddc5ef53",
+    "statement": "The typed contraction retains the original tensor source, row extent, row frame and row domain, and its output dimension is the canonical sum of the tensor and vector exponents.",
+    "task": "GL-W38-A01-CHANGE-36"
+  },
   "term_fuel": {
     "audit": {
       "GeoLean.Scientific.Claims.readTerm_fuel_exact": {
