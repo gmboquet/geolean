@@ -1,0 +1,31 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W38-A02-SCOPE"
+    ],
+    "exit_evidence": "An audited theorem tying nonunique realized output to the set-valued declaration, with no candidate-dependent selector.",
+    "procedure": "Invert the admitted target mode. Use the actual image membership and unique-mode witness to force the explicit set-valued branch for distinct outputs.",
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "task": "GL-W38-A02-CHANGE-01"
+  },
+  "format": "geolean-local-variational-target/1",
+  "scope": {
+    "candidate_dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "check": "W38-A02",
+    "formal_input": "Model-defined image of the actual variational solution set under the typed output map.",
+    "local_upstream_audit": {
+      "path": "release/formal-handoffs/GL-W04-A01/local-predicate-decoder.json",
+      "sha256": "sha256:dd328c8bf7055c6e98ab8f7813a9417879191deb01ae4b9be2a2a29ab8597b95",
+      "task": "GL-W04-A01-AUDIT"
+    },
+    "obligations": [
+      "Two distinct realized output values force the set-valued target mode.",
+      "A resolved target supplies an actual solving state. An empty solution set cannot carry that target.",
+      "Independent physical interpretation and installed candidate binding remain open."
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_revision": "2f48e929cad555500fbb1756cffd942b10a72ce9",
+    "source_sha256": "sha256:1ad32762b0d088bb27112216bde5c3c1da67f7ff405102883171f5da202323d5",
+    "task": "GL-W38-A02-SCOPE"
+  }
+}

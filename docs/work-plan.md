@@ -369,6 +369,12 @@ formal consumers and preserve original theorem statements and provenance.
   `Scientific/TypedFEMSource.lean`, characterize quantity type admission
   by the exact field set, original magnitude or difference tag, and the
   original canonical dimension. Audit both directions.
+- `GL-W38-A02-SCOPE` selects the model-defined variational output set in
+  `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
+  [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
+- `GL-W38-A02-CHANGE-01` depends on SCOPE. Use the two exact output
+  memberships and their inequality to rule out unique mode. Audit the
+  theorem that the admitted target must declare set-valued mode.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
