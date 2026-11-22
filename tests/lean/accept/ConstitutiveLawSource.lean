@@ -50,6 +50,35 @@ theorem changed_material_dimension_refused :
       {conductivity with unit := GeoLean.length} discharge).isNone = true := by
   decide +kernel
 
+private def fourierLaw : ConstitutiveLaw :=
+  (ConstitutiveLaw.check source .fourierConduction temperature gradient conduction heatFlux).get
+    exact_fourier_admitted
+
+private def domain : Domain := ⟨⟨"domain", 0⟩, ⟨⟨"frame", 0⟩, "reference", 2⟩, "domain", .none⟩
+private def stateSpace : FunctionSpace := ⟨⟨"state-space", 0⟩, domain, temperature, .sobolevH1, rfl⟩
+private def fluxSpace : FunctionSpace := ⟨⟨"flux-space", 0⟩, domain, heatFlux, .hDiv, rfl⟩
+private def heatSource := scalar "heat-source" {length := -1, mass := 1, time := -3}
+private def heatResidual := scalar "heat-residual" {length := -1, mass := 1, time := -3}
+
+theorem exact_fourier_conservation_admitted :
+    (SteadyConservation.check source stateSpace fluxSpace fourierLaw heatSource heatResidual).map
+        (fun process => (process.sourceIndex, process.stateSpace, process.fluxSpace, process.source,
+          process.residual)) = some (source, stateSpace, fluxSpace, heatSource, heatResidual) := by
+  decide +kernel
+
+theorem changed_flux_regularity_refused :
+    (SteadyConservation.check source stateSpace {fluxSpace with regularity := .continuous}
+      fourierLaw heatSource heatResidual).isNone = true := by
+  decide +kernel
+
+theorem changed_residual_unit_refused :
+    (SteadyConservation.check source stateSpace fluxSpace fourierLaw heatSource
+      {heatResidual with unit := GeoLean.length}).isNone = true := by
+  decide +kernel
+
+#print axioms exact_fourier_conservation_admitted
+#print axioms changed_flux_regularity_refused
+#print axioms changed_residual_unit_refused
 #print axioms exact_fourier_admitted
 #print axioms exact_darcy_admitted
 #print axioms exact_fourier_flux_type
