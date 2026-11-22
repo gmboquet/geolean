@@ -342,22 +342,53 @@ structure Norm (space : ScientificSpace) where
   source : SourceIndex
   kind : NormKind
 
+/-- The declared norm kind determines whether a positive weight is needed. -/
+def NormKind.ValidWeight (kind : NormKind) (weight : Option ℚ) : Prop :=
+  match kind, weight with
+  | .euclidean, none => True
+  | .weightedEuclidean, some value => 0 < value
+  | .energy, some value => 0 < value
+  | .l2Squared, some value => 0 < value
+  | _, _ => False
+
+instance (kind : NormKind) (weight : Option ℚ) : Decidable (kind.ValidWeight weight) := by
+  cases kind <;> cases weight <;> unfold NormKind.ValidWeight <;> infer_instance
+
 structure FunctionNorm (space : FunctionSpace) where
   source : SourceIndex
   kind : NormKind
   weight : Option ℚ
-  weight_valid : match kind, weight with
-    | .euclidean, none => True
-    | .weightedEuclidean, some value => 0 < value
-    | .energy, some value => 0 < value
-    | .l2Squared, some value => 0 < value
-    | _, _ => False
+  weight_valid : kind.ValidWeight weight
   regularity_valid : kind = .energy → space.regularity = .sobolevH1
+
+/-- Check the original norm kind, weight, and function-space regularity. -/
+def FunctionNorm.check (source : SourceIndex) (space : FunctionSpace) (kind : NormKind)
+    (weight : Option ℚ) : Option (FunctionNorm space) :=
+  if valid : kind.ValidWeight weight ∧ (kind = .energy → space.regularity = .sobolevH1) then
+    some ⟨source, kind, weight, valid.1, valid.2⟩
+  else none
+
+theorem FunctionNorm.check_accepts {source : SourceIndex} {space : FunctionSpace} {kind : NormKind}
+    {weight : Option ℚ} :
+    (check source space kind weight).isSome = true ↔
+      kind.ValidWeight weight ∧ (kind = .energy → space.regularity = .sobolevH1) := by
+  by_cases valid : kind.ValidWeight weight ∧ (kind = .energy → space.regularity = .sobolevH1)
+  · rw [check, dif_pos valid]
+    exact ⟨fun _ => valid, fun _ => rfl⟩
+  · rw [check, dif_neg valid]
+    constructor
+    · intro refused
+      cases refused
+    · exact fun premise => False.elim (valid premise)
 
 theorem FunctionNorm.energy_weight_positive {space : FunctionSpace} (norm : FunctionNorm space)
     (energy : norm.kind = .energy) : ∃ value, norm.weight = some value ∧ 0 < value := by
-  rcases norm with ⟨source, kind, weight, valid, regularity⟩
-  cases kind <;> cases weight <;> simp_all
+  rcases norm with ⟨_, kind, weight, valid, _⟩
+  change kind = .energy at energy
+  subst kind
+  cases weight with
+  | none => exact False.elim valid
+  | some value => exact ⟨value, rfl, valid⟩
 
 theorem FunctionNorm.energy_requires_h1 {space : FunctionSpace} (norm : FunctionNorm space)
     (energy : norm.kind = .energy) : space.regularity = .sobolevH1 :=
@@ -1087,6 +1118,7 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms TypedBoundary.check_source
 #print axioms TypedBoundary.check_dirichlet_unit
 #print axioms TypedBoundary.dirichlet_unit
+#print axioms FunctionNorm.check_accepts
 #print axioms FunctionNorm.energy_weight_positive
 #print axioms FunctionNorm.energy_requires_h1
 #print axioms ConstitutiveLaw.flux_unit_from_contraction

@@ -440,10 +440,12 @@ formal consumers and preserve original theorem statements and provenance.
   declaration order. It refuses changed boundary and space domains and
   a changed Dirichlet unit independently.
   [Boundary fixture](../tests/lean/accept/TypedBoundarySource.lean)
-- `GL-W38-A01-CHANGE-45` depends on CHANGE-44. In
-  `General/ScientificTypes.lean`, implement total function norm typing
-  against the existing weight and regularity rules. Prove the exact
-  acceptance criteria for each declared norm kind.
+- `GL-W38-A01-CHANGE-45` implements the total function norm checker
+  for the original weight and regularity rules. The proof retains a
+  positive weight for an accepted energy norm.
+- `GL-W38-A01-CHANGE-46` depends on CHANGE-45. In
+  `General/ScientificTypes.lean`, prove the exact source, kind, and
+  weight of a successful check and preserve its H1 requirement.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
