@@ -762,8 +762,9 @@ formal consumers and preserve original theorem statements and provenance.
   `GL-W38-A01-CHANGE-81`. The 150-name matrix resolves the existing
   original vector wire and canonical dimension correspondences.
 - `GL-W38-A04-CHANGE-39` depends on CHANGE-35, CHANGE-37 and
-  CHANGE-38. Audit the exact resolved constructor coverage and retain
-  the independent candidate and source matching requirements.
+  CHANGE-38. The local audit matches 21 original constructor rows and
+  150 resolved names. Exact candidate-source matching and
+  `GL-W04-A01-HANDOFF` still gate publication.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)
