@@ -1,4 +1,4 @@
-import GeoLean.Nonlinear.LotkaVolterraGronwall
+import GeoLean.Dynamics.VectorQuadraticTwoStepSource
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.ODE.Gronwall
 
@@ -199,11 +199,86 @@ theorem CheckedPath.error_bound {defect start finish incoming : ℝ} {solution :
       · rw [← combine]
         exact interior segment member t time
 
+open VectorQuadraticTwoStepSource (Claim Valid)
+
+noncomputable def initialState : State := ![1 / 2, 1 / 2]
+
+noncomputable def firstMidpoint (claim : Claim) : State :=
+  ![(claim.first.midpoint0 : ℝ), (claim.first.midpoint1 : ℝ)]
+
+noncomputable def firstEndpoint (claim : Claim) : State :=
+  ![(claim.first.next0 : ℝ), (claim.first.next1 : ℝ)]
+
+noncomputable def secondMidpoint (claim : Claim) : State :=
+  ![(claim.second.midpoint0 : ℝ), (claim.second.midpoint1 : ℝ)]
+
+noncomputable def finalState (claim : Claim) : State :=
+  ![(claim.second.next0 : ℝ), (claim.second.next1 : ℝ)]
+
+noncomputable def segments (claim : Claim) : List Segment :=
+  [⟨0, 1 / 20, initialState, firstMidpoint claim⟩,
+   ⟨1 / 20, 1 / 10, firstMidpoint claim, firstEndpoint claim⟩,
+   ⟨1 / 10, 3 / 20, firstEndpoint claim, secondMidpoint claim⟩,
+   ⟨3 / 20, 1 / 5, secondMidpoint claim, finalState claim⟩]
+
+private theorem half_stage_valid {start finish : ℝ} {initial terminal : State}
+    (half : finish - start = 1 / 20)
+    (initial_box : inLotkaVolterraBox initial) (terminal_box : inLotkaVolterraBox terminal)
+    (defect0 : ∀ tau, 0 ≤ tau → tau ≤ 1 →
+      |vectorQuadraticStageDefect lotkaVolterraField initial terminal (1 / 20) tau 0| ≤ 1)
+    (defect1 : ∀ tau, 0 ≤ tau → tau ≤ 1 →
+      |vectorQuadraticStageDefect lotkaVolterraField initial terminal (1 / 20) tau 1| ≤ 1) :
+    (Segment.mk start finish initial terminal).Valid 1 := by
+  refine ⟨by dsimp; linarith, initial_box, terminal_box, fun tau time i => ?_⟩
+  change |vectorQuadraticStageDefect lotkaVolterraField initial terminal
+    (finish - start) tau i| ≤ 1
+  rw [half]
+  fin_cases i
+  · exact defect0 tau time.1 time.2
+  · exact defect1 tau time.1 time.2
+
+/-- Reconstruct the entire affine candidate from the four actual RK2 states.
+Its continuous defect is bounded by the producer's declared defect one. -/
+theorem checked_segments {claim : Claim} (valid : Valid claim) :
+    CheckedPath 1 0 initialState (segments claim) (1 / 5) (finalState claim) := by
+  have correct := VectorQuadraticTwoStepSource.valid_correct valid
+  obtain ⟨fm0, fm1, fn0, fn1, fd00, fd01, fd10, fd11, _⟩ := valid.1
+  obtain ⟨sm0, sm1, sn0, sn1, sd00, sd01, sd10, sd11, _⟩ := valid.2
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, first00, first01, first10, first11, _⟩ := correct.1
+  obtain ⟨_, _, _, _, second00, second01, second10, second11, _⟩ := correct.2.2.2
+  have initial : initialState = (fun _ => 1 / 2) := by
+    funext i
+    fin_cases i <;> rfl
+  have midpoint1 : firstMidpoint claim = ![41 / 80, 39 / 80] := by
+    norm_num [firstMidpoint, fm0, fm1]
+  have endpoint1 : firstEndpoint claim = ![33681 / 64000, 30479 / 64000] := by
+    norm_num [firstEndpoint, fn0, fn1]
+  have midpoint2 : secondMidpoint claim = ![44240700801 / 81920000000, 38089027199 / 81920000000] := by
+    norm_num [secondMidpoint, sm0, sm1]
+  have endpoint2 : finalState claim = ![37256201209505809913601 / 67108864000000000000000,
+      30524380051970030086399 / 67108864000000000000000] := by
+    norm_num [finalState, sn0, sn1]
+  simp only [segments, initial, midpoint1, endpoint1, midpoint2, endpoint2]
+  refine .cons (half_stage_valid (by norm_num) ?_ ?_ ?_ ?_)
+    (.cons (half_stage_valid (by norm_num) ?_ ?_ ?_ ?_)
+      (.cons (half_stage_valid (by norm_num) ?_ ?_ ?_ ?_)
+        (.cons (half_stage_valid (by norm_num) ?_ ?_ ?_ ?_) (.done _ _))))
+  all_goals try solve | norm_num [inLotkaVolterraBox]
+  · exact fun tau lower upper => (first00 tau lower upper).trans (by norm_num [fd00])
+  · exact fun tau lower upper => (first10 tau lower upper).trans (by norm_num [fd10])
+  · exact fun tau lower upper => (first01 tau lower upper).trans (by norm_num [fd01])
+  · exact fun tau lower upper => (first11 tau lower upper).trans (by norm_num [fd11])
+  · exact fun tau lower upper => (second00 tau lower upper).trans (by norm_num [sd00])
+  · exact fun tau lower upper => (second10 tau lower upper).trans (by norm_num [sd10])
+  · exact fun tau lower upper => (second01 tau lower upper).trans (by norm_num [sd01])
+  · exact fun tau lower upper => (second11 tau lower upper).trans (by norm_num [sd11])
+
 #print axioms box_lipschitz
 #print axioms Segment.at_finish
 #print axioms Segment.in_box
 #print axioms Segment.error_bound
 #print axioms CheckedPath.ordered
 #print axioms CheckedPath.error_bound
+#print axioms checked_segments
 
 end GeoLean.Dynamics.VectorQuadraticTrajectory
