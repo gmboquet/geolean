@@ -1040,7 +1040,8 @@
     "lean/GeoLean/General/SolverIEEESource.lean": {
       "source": "scicert/proofs/SciCert/General/SolverIEEESource.lean",
       "upstream_sha256": "0807963bf40418659b428214429501e12bc32ace2557253f96a23cef22d8b34e",
-      "standalone_sha256": "3cd4921bbc102260e53b749e3c0c901493e83aae6564f5958836236f2796639e"
+      "standalone_sha256": "361bec968723b65474eb752b538ed8296254acc2e32f2a4eae16cb37b674291a",
+      "adaptation": "Uses the signed finite IEEE exact-checker for the original solver arithmetic path, including kernel-certified rational endpoint containment."
     },
     "lean/GeoLean/General/SolverSource.lean": {
       "source": "scicert/proofs/SciCert/General/SolverSource.lean",

@@ -1,5 +1,5 @@
 import GeoLean.General.SolverSource
-import GeoLean.General.IEEEResidual
+import GeoLean.Wire.IEEE
 
 /-! Additive original-byte finite-IEEE residual-enclosure path.  The established
 legacy solver decoder and certificate are imported unchanged. -/
@@ -12,10 +12,25 @@ structure SourcePacket where
   deriving DecidableEq
 
 def ValidArithmetic (packet : SourcePacket) : Prop :=
-  packet.residualEnclosure.Valid packet.linear.residualUpper
+  0 ≤ packet.linear.residualUpper ∧
+    (IEEE.checkEnclosure packet.linear.residualUpper packet.residualEnclosure).isSome = true
 
 instance (packet : SourcePacket) : Decidable (ValidArithmetic packet) := by
   unfold ValidArithmetic; infer_instance
+
+/-- Recover the finite endpoints, original directed bit equalities and exact containment. -/
+def ValidArithmetic.checkedEnclosure {packet : SourcePacket} (verified : ValidArithmetic packet) :
+    IEEE.CheckedEnclosure packet.linear.residualUpper packet.residualEnclosure :=
+  (IEEE.checkEnclosure packet.linear.residualUpper packet.residualEnclosure).get verified.2
+
+theorem ValidArithmetic.directed_rounding {packet : SourcePacket} (verified : ValidArithmetic packet) :
+    packet.residualEnclosure.Valid packet.linear.residualUpper := by
+  have nonnegative := verified.1
+  have nonnegativeBranch := not_lt.mpr nonnegative
+  let checked := verified.checkedEnclosure
+  exact ⟨nonnegative,
+    by simpa only [IEEE.directedBits, if_neg nonnegativeBranch] using checked.lowerRounded,
+    by simpa only [IEEE.directedBits, if_neg nonnegativeBranch] using checked.upperRounded⟩
 
 def decodeIEEEPacket (bits : Nat) (value : Value) : Option SourcePacket := do
   let fields ← object? ["format", "operator", "rhs", "candidate", "stability", "residual",
@@ -78,6 +93,7 @@ theorem IEEEOriginalCertificate.sound {packet request limits bits requested}
   ⟨certificate.source_meaning, ieee_meaning_sound certificate.source_meaning⟩
 
 #print axioms IEEEOriginalCertificate.source_meaning
+#print axioms ValidArithmetic.directed_rounding
 #print axioms ieee_meaning_sound
 #print axioms IEEEOriginalCertificate.sound
 end GeoLean.General.SolverSource
