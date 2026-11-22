@@ -1,0 +1,1 @@
+Time zero observes the original uniform coordinate. Each later ideal observation is the exact mean one-half.

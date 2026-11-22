@@ -1,0 +1,1 @@
+Stop at time zero when the observed original initial value is at most one-half. Otherwise stop at time two.

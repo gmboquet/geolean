@@ -1,0 +1,1 @@
+Original continuous UniformUnit law on the unit interval with expectation one-half.

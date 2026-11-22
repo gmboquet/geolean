@@ -1,12 +1,45 @@
 {
-  "continuation": {
+  "both_original_predictable_sequence_goals": {
+    "audit": {
+      "GeoLean.PredictableSequenceFixture.original_all_times_covers_the_continuous_process": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PredictableSequenceFixture.original_registered_stop_uses_the_declared_rule": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "7f12cc032b54a90cd8949c9521b5c60482ff3e10",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44PredictableFixture.olean tests/lean/accept/PredictableSequence.lean",
     "depends_on": [
       "GL-W44-A01-SEQUENCE-CHANGE-04"
     ],
-    "exit_evidence": "Exact positive all-times and stopped byte replay, audited concrete continuous risk and lawful stop.",
-    "procedure": "Bind original law, filtration, ideal/numerical process and stopping-rule contexts to the two exact selected byte pairs. Apply both checked risk theorems to the independent continuous process and its typed original stopping law.",
+    "diagnostic_sha256": "sha256:f9d7747289c9fa774b6ba309c42e5d7a6950118a5066e0b90c5a206b13ef455f",
+    "object_sha256": "sha256:ae8ec26ec8415a83b98e5e25bf546f9dd13d7123e35c0bb1cdfbf2e31d906697",
+    "scope": "Exact original all-times and stopped requests replay with the original geometric proxy and risk. Both proofs apply on the same nonconstant continuous process and exact numerical trace. The stopped result uses the exact registered eligible threshold rule.",
     "source": "tests/lean/accept/PredictableSequence.lean",
+    "source_sha256": "sha256:d807aa77b03de7ad0181763f44336f4a60791f281695d5112450e727f67f16c0",
     "task": "GL-W44-A01-SEQUENCE-CHANGE-05"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W44-A01-SEQUENCE-CHANGE-05"
+    ],
+    "exit_evidence": "A retained typed refusal set and the two exact accepted sample statements.",
+    "procedure": "Refuse fixed-time authority, a different stopping rule, altered output dimension, mismatched law or numerical process, invalid variance decay, understated risk and invented membership.",
+    "source": "tests/lean/accept/PredictableSequence.lean",
+    "task": "GL-W44-A01-SEQUENCE-CHANGE-06"
   },
   "continuous_nonconstant_stochastic_process_premises": {
     "audit": {
