@@ -1742,9 +1742,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-SCI03-CHANGE-05` uses CHANGE-04. The original endpoint
   retains its own pointwise decay and supported bias. The original
   transition compares two actual one-sided limits with separate bounds.
-- `GL-W43-SCI03-CHANGE-06` uses CHANGE-05. Check three distinct
-  requested targets and reports through a typed entry. Refuse evidence
-  issued for a different kind or physical scope.
+- `GL-W43-SCI03-CHANGE-06` uses CHANGE-05. The public entry
+  binds independent original target and report kind. Each result
+  requires its exact physical evidence and own error check.
+- `GL-W43-SCI03-FIXTURE-POSITIVE` uses SCOPE and CHANGE-06. Verify
+  a true response with different left and right limits and durations.
+  Check the three exact and independently computed report targets.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

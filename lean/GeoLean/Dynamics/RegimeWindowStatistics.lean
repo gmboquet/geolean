@@ -284,6 +284,7 @@ inductive Failure where
   | unsupportedRegime
   | reportMismatch
   | accuracyExceeded
+  | targetKindMismatch
   deriving DecidableEq, Repr
 
 structure CheckedWindow (selected submitted : Window) (reported : MeanReport) (maximumRadius : ℚ) : Type where
@@ -419,6 +420,93 @@ theorem BoundaryJump.encloses {jump : BoundaryJump} {response : ℝ → ℝ} {be
     (after - (jump.after.report.center : ℝ)) - (before - (jump.before.report.center : ℝ)) by ring]
   exact (abs_sub _ _).trans (add_le_add evidence.after_bound evidence.before_bound)
 
+inductive Target where
+  | mean (window : Window)
+  | point (endpoint : Endpoint)
+  | jump (transition : BoundaryJump)
+
+inductive Output where
+  | mean (report : MeanReport)
+  | point (report : Band)
+  | jump (report : Band)
+
+structure CheckedBand {Declaration : Type} (selected submitted : Declaration) (admissible : Prop)
+    (expected reported : Band) (maximum : ℚ) : Type where
+  originals : submitted = selected
+  admitted : admissible
+  computed : reported = expected
+  useful : reported.radius ≤ maximum
+
+private def checkBand {Declaration : Type} [DecidableEq Declaration] (selected submitted : Declaration)
+    (admissible : Prop) [Decidable admissible] (expected reported : Band) (maximum : ℚ) :
+    Except Failure (CheckedBand selected submitted admissible expected reported maximum) :=
+  if originals : submitted = selected then
+    if admitted : admissible then
+      if computed : reported = expected then
+        if useful : reported.radius ≤ maximum then .ok ⟨originals, admitted, computed, useful⟩
+        else .error .accuracyExceeded
+      else .error .reportMismatch
+    else .error .unsupportedRegime
+  else .error .originalMismatch
+
+inductive CheckedTarget : Target → Target → Output → ℚ → Type
+  | mean {selected submitted reported maximum} :
+      CheckedWindow selected submitted reported maximum →
+      CheckedTarget (.mean selected) (.mean submitted) (.mean reported) maximum
+  | point {selected submitted : Endpoint} {reported maximum} :
+      CheckedBand selected submitted (0 ≤ selected.report.radius) selected.report reported maximum →
+      CheckedTarget (.point selected) (.point submitted) (.point reported) maximum
+  | jump {selected submitted : BoundaryJump} {reported maximum} :
+      CheckedBand selected submitted selected.Valid selected.report reported maximum →
+      CheckedTarget (.jump selected) (.jump submitted) (.jump reported) maximum
+
+/-- The independently selected target determines both the report format and
+the physical evidence required to use the checked result. -/
+def check (selected submitted : Target) (reported : Output) (maximum : ℚ) :
+    Except Failure (CheckedTarget selected submitted reported maximum) :=
+  match selected, submitted, reported with
+  | .mean expected, .mean original, .mean report =>
+    (CheckedWindow.check expected original report maximum).map CheckedTarget.mean
+  | .point expected, .point original, .point report =>
+    (checkBand expected original (0 ≤ expected.report.radius) expected.report report maximum)
+      |>.map CheckedTarget.point
+  | .jump expected, .jump original, .jump report =>
+    (checkBand expected original expected.Valid expected.report report maximum).map CheckedTarget.jump
+  | _, _, _ => .error .targetKindMismatch
+
+theorem CheckedTarget.mean_enclosure {selected submitted reported maximum}
+    (checked : CheckedTarget (.mean selected) (.mean submitted) (.mean reported) maximum)
+    (response : ℝ → ℝ) (left : selected.before.MeanEvidence response)
+    (right : selected.after.MeanEvidence response) :
+    |integralMean response (selected.before.start : ℝ) (selected.after.finish : ℝ) -
+      (reported.center : ℝ)| ≤ (reported.radius : ℝ) ∧ (reported.radius : ℝ) ≤ (maximum : ℝ) := by
+  cases checked with
+  | mean certificate => exact certificate.physical_mean response left right
+
+theorem CheckedTarget.point_enclosure {selected submitted reported maximum} {response : ℝ → ℝ}
+    (checked : CheckedTarget (.point selected) (.point submitted) (.point reported) maximum)
+    (evidence : selected.Evidence response) :
+    |response (selected.time : ℝ) - (reported.center : ℝ)| ≤ (reported.radius : ℝ) ∧
+      (reported.radius : ℝ) ≤ (maximum : ℝ) := by
+  cases checked with
+  | point certificate =>
+    constructor
+    · rw [certificate.computed]
+      exact evidence
+    · exact_mod_cast certificate.useful
+
+theorem CheckedTarget.jump_enclosure {selected submitted reported maximum} {response : ℝ → ℝ} {before after : ℝ}
+    (checked : CheckedTarget (.jump selected) (.jump submitted) (.jump reported) maximum)
+    (evidence : selected.LimitEvidence response before after) :
+    |(after - before) - (reported.center : ℝ)| ≤ (reported.radius : ℝ) ∧
+      (reported.radius : ℝ) ≤ (maximum : ℝ) := by
+  cases checked with
+  | jump certificate =>
+    constructor
+    · rw [certificate.computed]
+      exact selected.encloses evidence
+    · exact_mod_cast certificate.useful
+
 #print axioms integralMean_adjacent
 #print axioms weightedMean_error
 #print axioms adjacent_window_enclosure
@@ -433,5 +521,8 @@ theorem BoundaryJump.encloses {jump : BoundaryJump} {response : ℝ → ℝ} {be
 #print axioms Regime.point_error
 #print axioms Endpoint.with_regime
 #print axioms BoundaryJump.encloses
+#print axioms CheckedTarget.mean_enclosure
+#print axioms CheckedTarget.point_enclosure
+#print axioms CheckedTarget.jump_enclosure
 
 end GeoLean.Dynamics.RegimeWindowStatistics

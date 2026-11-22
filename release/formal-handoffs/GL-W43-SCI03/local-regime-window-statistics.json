@@ -83,12 +83,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-SCI03-CHANGE-05"
+      "GL-W43-SCI03-SCOPE",
+      "GL-W43-SCI03-CHANGE-06"
     ],
-    "exit_evidence": "Public verifier with separate tagged mean, point and jump certificates and exact real conclusions.",
-    "procedure": "Connect the independent window, point and one-sided transition selections to a single typed entry with distinct actual evidence. Refuse cross-kind reuse, foreign normalized quantity, wrong original support and unsupported radius.",
-    "source": "lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
-    "task": "GL-W43-SCI03-CHANGE-06"
+    "exit_evidence": "Three compiled scoped acceptances, actual physical real mean, point and one-sided transition proofs.",
+    "procedure": "Verify a mean of a true piecewise response over two differently weighted stable regimes across a jump. Compute mean, endpoint and signed limits independently and check the exact reports and separate transient and bias.",
+    "source": "tests/lean/accept/RegimeWindowStatistics.lean",
+    "task": "GL-W43-SCI03-FIXTURE-POSITIVE"
   },
   "distinct_point_and_one_sided_jump_semantics": {
     "audit": {
@@ -234,5 +235,46 @@
     "source": "lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
     "statement": "Verify a duration-weighted mean of one independently selected physical response over two exact adjacent time supports separated by a selected transition. Retain each regime center, supported transient with its own local origin, and discretization bias. Endpoint response and one-sided boundary jump are separate selected targets with separate evidence and generators.",
     "task": "GL-W43-SCI03-SCOPE"
+  },
+  "typed_window_point_jump_verifier": {
+    "audit": {
+      "GeoLean.Dynamics.RegimeWindowStatistics.CheckedTarget.jump_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.CheckedTarget.mean_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.CheckedTarget.point_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a1c695ce11372108994ed01bd8a81cb4bb9b41e6",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43RegimeDispatch.olean PROJECT/lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+    "compiled_object_sha256": "sha256:78d6e4b381fddd3cff7d1de0d745de081c04a86a32a5f5dab74fe4989a0c9fa2",
+    "depends_on": [
+      "GL-W43-SCI03-CHANGE-05"
+    ],
+    "source": "lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+    "source_sha256": "sha256:7f724f9eee38271660832244ba83443b0ee26c4a5951a5cd1c893d9927618d0f",
+    "statement": "The common entry enforces exact original target identity, matching report kind and complete computed field, admissible physical clock and requested error. The typed result requires distinct proofs for a whole-window mean, an actual endpoint, or the true signed change in the one-sided limits.",
+    "task": "GL-W43-SCI03-CHANGE-06"
   }
 }
