@@ -138,13 +138,11 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W42-SCI01-SCOPE",
+      "GL-W42-SCI01-FIXTURE-POSITIVE",
       "GL-W42-SCI01-CHANGE-06"
     ],
-    "exit_evidence": "An exact real geometry fixture with receiver means 2, 4 and 6, mass 8 and separate local evidence.",
-    "procedure": "Check independently selected two donor cells and three receiver cells with an interior cut crossing the donor boundary. Prove exact receiver values, global real mass, actual middle restricted integral, and one independently justified local error allowance.",
-    "source": "tests/lean/accept/ConservativeCellTransfer.lean",
-    "task": "GL-W42-SCI01-FIXTURE-POSITIVE"
+    "procedure": "Refuse a foreign field identity, overlapping grid or lost coverage. Supply a false receiver vector that still preserves total mass and require exact receiver checking to reject.",
+    "task": "GL-W42-SCI01-FIXTURE-NEGATIVE"
   },
   "exact_remap_conservation_and_nonnegative_field": {
     "audit": {
@@ -201,6 +199,67 @@
     "source_sha256": "sha256:828a290ff84b1bfd39d5a07422ff0a263874e4023ad90425edfeea2a560034c5",
     "statement": "The actual receiver mean stays within an independently proved local radius if every donor with a strictly positive geometric overlap lies within that same radius of the selected receiving quantity.",
     "task": "GL-W42-SCI01-CHANGE-02"
+  },
+  "positive_fixture": {
+    "audit": {
+      "GeoLean.ConservativeCellTransferFixture.derived_receiver_field_has_exact_cell_means": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConservativeCellTransferFixture.middle_receiver_uses_independent_local_donor_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConservativeCellTransferFixture.original_field_integrates_on_middle_receiver": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConservativeCellTransferFixture.original_geometry_and_donor_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConservativeCellTransferFixture.receiver_real_integral_preserved": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "80e36b4a9710501a584608d9fab4cb00cbecf40d",
+    "command": "Under the pinned Lake environment and isolated GeoLean import tree, lean -j 1 --tstack=65536 --root=w41-evidence -o W42ConservativeTransferPositive.olean w41-evidence/tests/lean/accept/ConservativeCellTransfer.lean",
+    "depends_on": [
+      "GL-W42-SCI01-SCOPE",
+      "GL-W42-SCI01-CHANGE-06"
+    ],
+    "diagnostic_sha256": "sha256:9915a7a0edec66dc2cefb939e110299ae71285bb3ffdcc5e437b1f25db9c16a9",
+    "object_sha256": "sha256:b6b5c18d912ac5eaea2cb29890a7975161bd0b13f8ae10cb774c84dbed578512",
+    "scope": "Two original donor intervals with means 2 and 6 are remapped onto three different checked receiver cells. The exact receiver means are 2, 4 and 6, the real total integral is 8, and the real middle-cell donor integral equals 4 with separately proved local bounds.",
+    "source": "tests/lean/accept/ConservativeCellTransfer.lean",
+    "source_sha256": "sha256:708e37538c356ea29a03407676c2b623b1d7e926f712f69e56053506424a374a",
+    "task": "GL-W42-SCI01-FIXTURE-POSITIVE"
   },
   "scope": {
     "contract": "geolean-conservative-cell-transfer/1",

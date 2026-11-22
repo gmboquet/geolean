@@ -1494,8 +1494,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W42-SCI01-CHANGE-06` uses CHANGE-05. Each real restricted
   donor integral equals receiver width times its checked remap average.
 - `GL-W42-SCI01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-06.
-  Replay two donor cells across three receiver cells, including an
-  interior overlap, actual integral conservation and local error.
+  The actual two-source and three-receiver grids give means 2, 4 and 6,
+  real mass 8 and middle restricted integral 4.
+- `GL-W42-SCI01-FIXTURE-NEGATIVE` uses the positive fixture.
+  Refuse foreign fields, invalid geometry and an inaccurate receiver
+  vector with the same total mass.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
