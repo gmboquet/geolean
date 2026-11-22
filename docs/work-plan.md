@@ -1566,6 +1566,15 @@ formal consumers and preserve original theorem statements and provenance.
   independent model and installed evidence, in-box solution premise,
   and W41-A01 and W42-A03 handoffs remain open.
 
+- `GL-W43-A02-SCOPE` selects a finite two-component affine
+  exchange history with independent stage models and original consumed
+  interface values. Keep the direct solver, initial and interface
+  discrepancy channels separate across the admitted clock.
+  [Coupled exchange scope](../release/formal-handoffs/GL-W43-A02/local-coupled-exchange-history.json)
+- `GL-W43-A02-CHANGE-01` uses SCOPE. Derive the actual coupled
+  equations and prove the componentwise error inequality for the
+  exact step, including the discrepancy in the consumed interface.
+
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
