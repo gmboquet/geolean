@@ -1,42 +1,110 @@
 {
-  "continuation": {
-    "depends_on": ["GL-W44-A01-SCOPE"],
-    "exit_evidence": "An arbitrary-measurable-space shared event union theorem with exact source-indexed marginal premises and unique charged rows for all registered event uses.",
-    "procedure": "Define an independent single-law risk declaration with original events, risk allocations, marginal evidence and repeated uses. Require the unique spent event identities to cover every use and use the existing general risk calculus to prove a probability bound with no independence premise.",
+  "common_law_unique_event_union_bound": {
+    "audit": {
+      "GeoLean.Statistics.DependentRiskSource.Declaration.charged_once": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DependentRiskSource.Declaration.dependent_union": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DependentRiskSource.Declaration.same_events": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DependentRiskSource.eventUnion_cons": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "bc76fc31eab611ff0413420f8d60f56923d8df16",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44DependentUnion.olean PROJECT/lean/GeoLean/Statistics/DependentRiskSource.lean",
+    "compiled_object_sha256": "sha256:88af9268b40d1c88cc605c466aa91dd6c3918de791464550688fe75b8ed1751c",
+    "depends_on": [
+      "GL-W44-A01-SCOPE"
+    ],
     "source": "lean/GeoLean/Statistics/DependentRiskSource.lean",
+    "source_sha256": "sha256:f8867d490c3b21e0bba01ae3703a5602c9f2c8ab1bfcc40a69c93d6ad2676a53",
+    "statement": "Every used original event resolves on a single arbitrary probability space. Selected event identities may recur in the use history but charged original marginals are exact and unique. An independently proved marginal bound on each event yields the summed risk bound for their actual dependent union.",
     "task": "GL-W44-A01-DEPENDENCE-CHANGE-01"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W44-A01-DEPENDENCE-CHANGE-01"
+    ],
+    "exit_evidence": "A proof-bearing exact risk/coverage report indexed by the selected original identities and common-law premises.",
+    "procedure": "Prove measurability of the selected failure union and the lower probability bound for its complement. Bind the independently selected law, events, uses and marginal warrants to exact conservative budget and coverage claims in one typed verifier.",
+    "source": "lean/GeoLean/Statistics/DependentRiskSource.lean",
+    "task": "GL-W44-A01-DEPENDENCE-CHANGE-02"
   },
   "format": "geolean-local-general-statistical-families/1",
   "scope": {
-    "depends_on": ["GL-W43-LANG01-DF04-AUDIT"],
-    "formal_prerequisites": ["GL-W11-A01-HANDOFF", "GL-W13-HANDOFF", "GL-W38-A01-HANDOFF"],
+    "depends_on": [
+      "GL-W43-LANG01-DF04-AUDIT"
+    ],
     "families": {
       "bounded_real": {
-        "correspondence": ["lean/GeoLean/Statistics/BoundedIIDSource.lean", "lean/GeoLean/Statistics/MeanReportSource.lean"],
+        "correspondence": [
+          "lean/GeoLean/Statistics/BoundedIIDSource.lean",
+          "lean/GeoLean/Statistics/MeanReportSource.lean"
+        ],
         "gap": "Prove independent positive and adverse original replay for the exact real-valued target and retain numerical execution and source law premises.",
         "semantics": "lean/GeoLean/Statistics/BoundedIID.lean"
       },
       "conformal": {
-        "correspondence": ["lean/GeoLean/Statistics/ConformalSource.lean"],
+        "correspondence": [
+          "lean/GeoLean/Statistics/ConformalSource.lean"
+        ],
         "gap": "Audit general exchangeable score-law premises and original source correspondence, including quantile ties, distinct training/calibration/test identities and realized interval scope.",
         "semantics": "lean/GeoLean/Statistics/Conformal.lean"
       },
       "dependent_event_risk": {
-        "correspondence": ["lean/GeoLean/Statistics/ProxyDependenceSource.lean"],
+        "correspondence": [
+          "lean/GeoLean/Statistics/ProxyDependenceSource.lean"
+        ],
         "gap": "Bind general same-law marginal event and dependence premises, including shared event identity and nonduplicated budgets, beyond the existing fixed threshold profile.",
         "semantics": "lean/GeoLean/Statistics/Risk.lean"
       },
       "rare_event": {
-        "correspondence": ["lean/GeoLean/Statistics/ImportanceEventSource.lean"],
+        "correspondence": [
+          "lean/GeoLean/Statistics/ImportanceEventSource.lean"
+        ],
         "gap": "Retain the existing bounded event-local profile and add an explicit moment/tail entry for an unbounded likelihood ratio with typed target/proposal/support correspondence.",
         "semantics": "lean/GeoLean/Statistics/ImportanceEvent.lean"
       },
       "sequential": {
-        "correspondence": ["lean/GeoLean/Statistics/SequentialSource.lean"],
+        "correspondence": [
+          "lean/GeoLean/Statistics/SequentialSource.lean"
+        ],
         "gap": "Audit the predictable-variance confidence sequence, original risk/filtration declaration and time-uniform/stopped distinction through the registered proof entry.",
         "semantics": "lean/GeoLean/Statistics/SequentialPredictable.lean"
       }
     },
+    "formal_prerequisites": [
+      "GL-W11-A01-HANDOFF",
+      "GL-W13-HANDOFF",
+      "GL-W38-A01-HANDOFF"
+    ],
     "remaining": [
       "Original producer and study-law admission, empirical dependence and measurability attestations and independently qualified statistical review.",
       "Installed execution and exact formal prerequisite handoffs."

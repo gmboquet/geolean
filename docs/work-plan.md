@@ -1938,10 +1938,12 @@ formal consumers and preserve original theorem statements and provenance.
   the general real-valued, sequential, dependent, conformal and rare-event
   methods. The [statistical family ledger](../release/formal-handoffs/GL-W44-A01/local-general-statistical-families.json)
   records each existing owner, the remaining gap and the formal prerequisites.
-- `GL-W44-A01-DEPENDENCE-CHANGE-01` uses W44-A01-SCOPE. Define a single
-  probability law indexed by its original, exact event and marginal-warrant
-  identities, and repeated requests for use of the same original event.
-  Prove union risk once per event on the common law.
+- `GL-W44-A01-DEPENDENCE-CHANGE-01` uses W44-A01-SCOPE. The exact
+  registered use list and unique charged rows denote the same union on
+  one arbitrary probability law. Each proved marginal pays once.
+- `GL-W44-A01-DEPENDENCE-CHANGE-02` uses DEPENDENCE-CHANGE-01. Prove
+  measurability and the success probability from the original failure
+  union. Check a typed conservative bound and exact scope.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
