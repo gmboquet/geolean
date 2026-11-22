@@ -1491,8 +1491,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W42-SCI01-CHANGE-05` uses CHANGE-04. The actual half-open
   cells are disjoint, and the computed piecewise fields have equal
   real Lebesgue integrals.
-- `GL-W42-SCI01-CHANGE-06` uses CHANGE-05. Each derived receiver mean
-  equals the actual restricted donor integral divided by cell width.
+- `GL-W42-SCI01-CHANGE-06` uses CHANGE-05. Each real restricted
+  donor integral equals receiver width times its checked remap average.
+- `GL-W42-SCI01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-06.
+  Replay two donor cells across three receiver cells, including an
+  interior overlap, actual integral conservation and local error.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

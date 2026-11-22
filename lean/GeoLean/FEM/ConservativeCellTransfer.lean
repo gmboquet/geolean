@@ -195,19 +195,25 @@ theorem Grid.disjoint_domains (grid : Grid) (ordered : grid.Ordered) :
 noncomputable def Grid.piecewiseConstant (grid : Grid) (values : Fin grid.cells.length → ℝ) (point : ℝ) : ℝ :=
   ∑ cell, (grid.cell cell).domain.indicator (fun _ => values cell) point
 
-theorem Grid.integral_piecewiseConstant (grid : Grid) (values : Fin grid.cells.length → ℝ) :
-    (∫ point, grid.piecewiseConstant values point) =
-      ∑ cell, volume.real (grid.cell cell).domain * values cell := by
+private theorem Grid.integral_piecewiseConstant_under (grid : Grid) (values : Fin grid.cells.length → ℝ)
+    (measure : Measure ℝ) (finite : ∀ cell, measure (grid.cell cell).domain ≠ ⊤) :
+    (∫ point, grid.piecewiseConstant values point ∂measure) =
+      ∑ cell, measure.real (grid.cell cell).domain * values cell := by
   have integrable (cell : Fin grid.cells.length) :
-      Integrable ((grid.cell cell).domain.indicator (fun _ => values cell)) volume := by
+      Integrable ((grid.cell cell).domain.indicator (fun _ => values cell)) measure := by
     have measurable : MeasurableSet (grid.cell cell).domain := measurableSet_Ico
     rw [integrable_indicator_iff measurable]
-    exact integrableOn_const (by simp [Interval.domain])
+    exact integrableOn_const (finite cell)
   unfold piecewiseConstant
   rw [integral_finset_sum _ (fun cell _ => integrable cell)]
   apply Finset.sum_congr rfl
   intro cell _
   exact integral_indicator_const (values cell) measurableSet_Ico
+
+theorem Grid.integral_piecewiseConstant (grid : Grid) (values : Fin grid.cells.length → ℝ) :
+    (∫ point, grid.piecewiseConstant values point) =
+      ∑ cell, volume.real (grid.cell cell).domain * values cell :=
+  grid.integral_piecewiseConstant_under values volume (fun _ => by simp [Interval.domain])
 
 theorem CheckedTransfer.conserves_real_integral {selected submitted : Selection}
     (checked : CheckedTransfer selected submitted) :
@@ -224,6 +230,37 @@ theorem CheckedTransfer.conserves_real_integral {selected submitted : Selection}
   simp_rw [donorLength, receiverLength]
   exact_mod_cast selected.weights.remap_conserves_integral balanced checked.donorValue
 
+/-- The recovered receiver average is the integral of the actual donor field on that cell, per unit width. -/
+theorem CheckedTransfer.receiver_integrates_donor {selected submitted : Selection}
+    (checked : CheckedTransfer selected submitted) (receiver : Fin selected.receiver.cells.length) :
+    (∫ point in (selected.receiver.cell receiver).domain,
+      selected.donor.piecewiseConstant (fun cell => (checked.donorValue cell : ℝ)) point) =
+      volume.real (selected.receiver.cell receiver).domain * (checked.remap receiver : ℝ) := by
+  let domain := (selected.receiver.cell receiver).domain
+  have measurable (cell : Fin selected.donor.cells.length) : MeasurableSet (selected.donor.cell cell).domain :=
+    measurableSet_Ico
+  have finite (cell : Fin selected.donor.cells.length) :
+      (volume.restrict domain) (selected.donor.cell cell).domain ≠ ⊤ := by
+    rw [Measure.restrict_apply (measurable cell)]
+    have donorFinite : volume (selected.donor.cell cell).domain ≠ ⊤ := by simp [Interval.domain]
+    exact ne_top_of_le_ne_top donorFinite (measure_mono Set.inter_subset_left)
+  have overlap (cell : Fin selected.donor.cells.length) :
+      (volume.restrict domain).real (selected.donor.cell cell).domain = (selected.weights.overlap receiver cell : ℝ) := by
+    rw [measureReal_def, Measure.restrict_apply (measurable cell), ← measureReal_def, Set.inter_comm]
+    exact (selected.receiver.cell receiver).overlap_is_measure (selected.donor.cell cell)
+  have positive := checked.valid.2.2.2.destination_positive receiver
+  have width : volume.real (selected.receiver.cell receiver).domain = (selected.weights.destinationVolume receiver : ℝ) :=
+    (selected.receiver.cell receiver).width_is_measure (sub_nonneg.mp positive.le)
+  rw [selected.donor.integral_piecewiseConstant_under _ (volume.restrict domain) finite]
+  simp_rw [overlap]
+  rw [width]
+  have arithmetic :
+      (∑ donor, selected.weights.overlap receiver donor * checked.donorValue donor) =
+        selected.weights.destinationVolume receiver * checked.remap receiver := by
+    rw [CheckedTransfer.remap, Weights.remap, mul_comm (selected.weights.destinationVolume receiver),
+      div_mul_cancel₀ _ positive.ne']
+  exact_mod_cast arithmetic
+
 #print axioms Weights.remap_conserves_integral
 #print axioms Weights.remap_nonnegative
 #print axioms Weights.remap_local_error
@@ -234,5 +271,6 @@ theorem CheckedTransfer.conserves_real_integral {selected submitted : Selection}
 #print axioms Grid.disjoint_domains
 #print axioms Grid.integral_piecewiseConstant
 #print axioms CheckedTransfer.conserves_real_integral
+#print axioms CheckedTransfer.receiver_integrates_donor
 
 end GeoLean.FEM.ConservativeCellTransfer
