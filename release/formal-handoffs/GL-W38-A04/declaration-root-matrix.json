@@ -288,13 +288,15 @@
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.PhysicalModel.process",
-        "GeoLean.FEM.Variational.Problem.IsSolution"
+        "GeoLean.FEM.Variational.Problem.IsSolution",
+        "GeoLean.General.SteadyConservation.residualValue"
       ],
       "existing_adapters": [
         "GeoLean.General.SteadyConservation.source_matches_divergence",
-        "GeoLean.General.PhysicalModel.process_is_declared"
+        "GeoLean.General.PhysicalModel.process_is_declared",
+        "GeoLean.General.SteadyConservation.checked_residual_values"
       ],
-      "open": "Bind the original source, flux divergence and boundary conditions to the variational equation."
+      "open": "Bind the original constitutive flux to the actual spatial weak divergence and the real variational problem. The declared scalar residual evaluates a supplied typed divergence and the original source."
     },
     {
       "constructor": "model",

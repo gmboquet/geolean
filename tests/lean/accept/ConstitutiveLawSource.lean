@@ -126,6 +126,16 @@ theorem changed_model_boundary_refused :
       domain process boundary).isNone = true := by
   decide +kernel
 
+theorem exact_balance_has_zero_residual :
+    process.residualValue (fun _ => 4) (fun _ => 4) ⟨0, by decide +kernel⟩ = 0 := by
+  decide +kernel
+
+theorem exact_imbalance_has_signed_residual :
+    process.residualValue (fun _ => 1) (fun _ => 4) ⟨0, by decide +kernel⟩ = -3 := by
+  decide +kernel
+
+#print axioms exact_balance_has_zero_residual
+#print axioms exact_imbalance_has_signed_residual
 #print axioms original_physical_model_admitted
 #print axioms missing_original_process_refused
 #print axioms changed_model_space_domain_refused
