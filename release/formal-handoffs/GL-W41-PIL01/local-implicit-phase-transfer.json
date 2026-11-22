@@ -1,9 +1,61 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W41-PIL01-CHANGE-01"
+    ],
+    "exit_evidence": "A decidable proof-producing candidate check and error bound at most the declared residual tolerance divided by the independently computed implicit denominator.",
+    "procedure": "Check the exact candidate and total-mass equality. Compute the original implicit residual, compare with the declared tolerance, and prove an error allowance for each phase.",
+    "source": "lean/GeoLean/General/ImplicitPhaseTransfer.lean",
+    "task": "GL-W41-PIL01-CHANGE-02"
+  },
+  "exact_phase_update_conservation_positivity": {
+    "audit": {
+      "GeoLean.General.ImplicitPhaseTransfer.Step.denominator_ge_one": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ImplicitPhaseTransfer.Step.exact_equation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ImplicitPhaseTransfer.Step.exact_nonnegative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ImplicitPhaseTransfer.Step.unique_update": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "9eedd091c08955badcfc1abd6db0e74c5b0ec682",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W41ImplicitPhaseExact.olean PROJECT/lean/GeoLean/General/ImplicitPhaseTransfer.lean",
+    "compiled_object_sha256": "sha256:d15b27bcb98fd33c5d732bce30ceceedd98f0f33806a34f3fd8f185b9603721a",
+    "depends_on": [
       "GL-W41-PIL01-SCOPE"
     ],
-    "procedure": "Derive the exact rational backwards Euler update. Prove the implicit denominator is at least one for all admitted rates, with uniqueness, nonnegative phase masses and total conservation.",
+    "source": "lean/GeoLean/General/ImplicitPhaseTransfer.lean",
+    "source_sha256": "sha256:56f121ee9c932fab445c8f11e38275eee274d93a67db28dc7dd8a59a19ee8c8c",
+    "statement": "For nonnegative initial phases and rate and positive duration, the backward Euler denominator is at least one. There is one exact conservative update and its two phases are both nonnegative.",
     "task": "GL-W41-PIL01-CHANGE-01"
   },
   "format": "geolean-local-implicit-phase-transfer/1",
