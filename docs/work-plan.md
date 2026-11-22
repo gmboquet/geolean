@@ -1214,8 +1214,12 @@ formal consumers and preserve original theorem statements and provenance.
   check accepts exactly the original matching contract, fixed verifier,
   independent reviewer and selected current host authentication result.
 - `GL-W40-A01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-02.
-  Call the same checker for both origins with the same original contract
-  and one independently authenticated review.
+  One exact independently authenticated review admits either producer
+  origin through the same checker.
+  [Profile admission fixture](../tests/lean/accept/OriginIndependentProfile.lean)
+- `GL-W40-A01-FIXTURE-NEGATIVE` uses the positive fixture. Change
+  the semantic record, verifier, producer independence or host approval
+  one at a time and require every variant to fail.
 - `GL-W40-LANG01-SCOPE` uses `GL-W40-A01-CHANGE-02` and
   selects SCL-107's independently bound proof consumer, typed target,
   logical foundation and answer slot.
