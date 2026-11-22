@@ -42,12 +42,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-SCI01-CHANGE-01"
+      "GL-W43-SCI01-CHANGE-02"
     ],
-    "exit_evidence": "Unique real constrained local reference update with nonnegative phases and the exact selected conservation and concentration law.",
-    "procedure": "Prove the actual nonnegative scalar implicit root exists in the admitted mass interval. Construct the stored product and algebraic concentration and prove uniqueness and exact conservation.",
+    "exit_evidence": "Typed checker and explicit residual-based enclosure for the algebraically constrained update with uncertain inputs.",
+    "procedure": "Check the actual rational candidate for nonnegative mass, exact concentration and total balance and residual cap. Derive propagation of the incoming mass errors to mobile, product and concentration of the unique real reference.",
     "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
-    "task": "GL-W43-SCI01-CHANGE-02"
+    "task": "GL-W43-SCI01-CHANGE-03"
   },
   "format": "geolean-local-quadratic-reactive-transport/1",
   "scope": {
@@ -61,5 +61,37 @@
     "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
     "statement": "Build a finite periodic upwind transport and stiff quadratic reaction split profile. The mobile mass obeys the selected implicit quadratic reaction at every substep. Product mass closes the local balance. Concentration is an algebraic variable tied to the active volume, which can reset at an exact declared boundary while conserving mass. The original partial discretization and selected clock are kept separate from the computed candidate and exact split reference.",
     "task": "GL-W43-SCI01-SCOPE"
+  },
+  "unique_constrained_real_reaction": {
+    "audit": {
+      "GeoLean.Dynamics.QuadraticReactiveTransport.Reaction.Equations.mobile_le_before": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.Reaction.exists_unique": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "524b4c8f1278e3d51a7680f6030efc2b08c81875",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43ReactiveWellPosed.olean PROJECT/lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+    "compiled_object_sha256": "sha256:8c8a4d9c0133bf6e7a535ff02e7a415b0cdff7ea11660cd766f12d53b719c75e",
+    "depends_on": [
+      "GL-W43-SCI01-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+    "source_sha256": "sha256:887b3b51b6d06d1e28b622df168be0cc6be6c121b3c888e981d2f204188d420e",
+    "statement": "A unique nonnegative constrained real reaction state exists for every admitted substep and incoming nonnegative mobile and product mass. The root is bracketed from zero to the incoming mobile mass. The product closes mass and concentration is determined by the actual selected positive volume.",
+    "task": "GL-W43-SCI01-CHANGE-02"
   }
 }
