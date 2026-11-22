@@ -493,6 +493,28 @@ structure ProbabilityLaw where
   sampleSpace : ScientificSpace
   deriving DecidableEq
 
+/-- Admit a named law with its original checked finite parameter and sample carriers. -/
+def ProbabilityLaw.check (source : SourceIndex) (family : String)
+    (parameter sample : ScientificSpace) : Option ProbabilityLaw :=
+  if valid : family ≠ "" ∧ parameter.frame = parameter.domain.frame ∧
+      parameter.boundary.domain = parameter.domain ∧ sample.frame = sample.domain.frame ∧
+      sample.boundary.domain = sample.domain then
+    some ⟨source, family, parameter, sample⟩
+  else none
+
+theorem ProbabilityLaw.check_source {source family parameter sample result}
+    (accepted : check source family parameter sample = some result) :
+    result.source = source ∧ result.family = family ∧ result.parameterSpace = parameter ∧
+      result.sampleSpace = sample ∧ family ≠ "" ∧ parameter.frame = parameter.domain.frame ∧
+      parameter.boundary.domain = parameter.domain ∧ sample.frame = sample.domain.frame ∧
+      sample.boundary.domain = sample.domain := by
+  unfold check at accepted
+  split at accepted
+  · rename_i valid
+    cases accepted
+    exact ⟨rfl, rfl, rfl, rfl, valid⟩
+  · contradiction
+
 structure RandomVariable where
   source : SourceIndex
   law : ProbabilityLaw
@@ -1507,6 +1529,7 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms ScientificSpace.check_source
 #print axioms FunctionSpace.check_accepts
 #print axioms FunctionSpace.check_source
+#print axioms ProbabilityLaw.check_source
 #print axioms FunctionNorm.check_accepts
 #print axioms FunctionNorm.energy_weight_positive
 #print axioms FunctionNorm.energy_requires_h1
