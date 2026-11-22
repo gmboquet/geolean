@@ -226,15 +226,17 @@
       "consumer_roots": [
         "GeoLean.Scientific.FEMContext.Field.energy",
         "GeoLean.Scientific.FEMContext.Field.l2",
-        "GeoLean.General.FunctionNorm.finiteSquaredValue"
+        "GeoLean.General.FunctionNorm.finiteSquaredValue",
+        "GeoLean.General.FunctionNorm.l2SquaredValue"
       ],
       "existing_adapters": [
         "GeoLean.General.FunctionNorm.energy_weight_positive",
         "GeoLean.General.L2SquaredTransport.physicalWeight_positive",
         "GeoLean.General.FunctionNorm.checked_euclidean_squared",
-        "GeoLean.General.FunctionNorm.checked_weighted_euclidean_squared"
+        "GeoLean.General.FunctionNorm.checked_weighted_euclidean_squared",
+        "GeoLean.General.FunctionNorm.checked_l2_squared"
       ],
-      "open": "Bind the original measured L2 and H1 energy norms to the actual domain and physical measure. The Euclidean branches already evaluate the exact squared magnitude in the finite carrier."
+      "open": "Bind the selected L2 measure and H1 energy density to the original physical domain. The L2 adapter evaluates the weighted integral over its supplied measure, and the Euclidean branches use the exact finite carrier."
     },
     {
       "constructor": "randomVariable",

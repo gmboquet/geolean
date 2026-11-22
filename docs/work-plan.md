@@ -601,11 +601,14 @@ formal consumers and preserve original theorem statements and provenance.
   `GL-W38-A01-CHANGE-46`. It proves the accepted L² declaration's
   actual weighted integral and its nonnegativity under explicit square
   integrability and measure premises.
-- `GL-W38-A04-CHANGE-16` depends on CHANGE-15. Extend
-  `tests/lean/accept/FunctionNormSource.lean` with a finite original
-  measure and a constant real field. Compute the actual weighted
-  integral and verify kind and weight refusal. Add the measured
-  operation and audited theorem to the declaration matrix.
+- `GL-W38-A04-CHANGE-16` depends on CHANGE-15. The actual Dirac
+  integral is 18. Zero weight and incompatible norm kinds are refused.
+  The matrix resolves both qualified measured L² names.
+- `GL-W38-A04-CHANGE-17` depends on CHANGE-16,
+  `GL-W38-A05-CHANGE-11` and `GL-W38-A01-CHANGE-46`. In
+  `General/SourceCorrespondence.lean`, bind the original H1 weight
+  to the actual integrable quadratic diffusion density over a selected
+  two-axis measure. Prove nonnegativity from the supplied density sign.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)

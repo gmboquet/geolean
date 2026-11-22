@@ -178,12 +178,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-15"
+      "GL-W38-A04-CHANGE-16",
+      "GL-W38-A05-CHANGE-11",
+      "GL-W38-A01-CHANGE-46"
     ],
-    "exit_evidence": "The exact measure and field yield the expected integral. The per-kind boundary and names in the updated matrix pass Lean.",
-    "procedure": "Add an actual finite measure fixture with a real constant square-integrable field. Compute the exact weighted integral with the original positive weight, refuse a changed weight and verify the measured operation is unavailable to Euclidean and energy branches. Add the audited measured root to the declaration matrix.",
-    "source": "tests/lean/accept/FunctionNormSource.lean",
-    "task": "GL-W38-A04-CHANGE-16"
+    "exit_evidence": "The audited declaration retains the H1 type, exact weight and selected measure. It proves equality with the weighted physical integral and the sign with its explicit premise.",
+    "procedure": "Bind an accepted H1 energy weight to the actual integrable diffusion density on a selected two-axis measure. Use one shared gradient for both covector operands and require nonnegativity of the supplied quadratic density for the energy sign theorem.",
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "task": "GL-W38-A04-CHANGE-17"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",
@@ -478,6 +480,108 @@
     "statement": "An accepted unit-aware FEM mean request retains the original base claim and exact canonical units field. Both the energy and output scale branches use those same original units.",
     "task": "GL-W38-A04-CHANGE-03",
     "updated_matrix_sha256": "sha256:24ee0ba83f6062e5cbeb9d6f54d28358f27b8b8737837f11e4d4c55cac27ecb0"
+  },
+  "weighted_l2_squared_fixture": {
+    "audit": {
+      "GeoLean.FunctionNormSourceFixture.changed_l2_weight_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FunctionNormSourceFixture.changed_nonpositive_weight_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FunctionNormSourceFixture.euclidean_and_energy_have_no_measured_value": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FunctionNormSourceFixture.exact_plain_and_weighted_magnitudes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FunctionNormSourceFixture.h1_energy_has_no_finite_euclidean_value": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FunctionNormSourceFixture.missing_weighted_norm_weight_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FunctionNormSourceFixture.non_h1_energy_space_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FunctionNormSourceFixture.original_energy_and_euclidean_norms_admitted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FunctionNormSourceFixture.weighted_l2_over_original_measure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FunctionNormSourceFixture.zero_energy_weight_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "660eea2aa40fbb7e013b5dafa279541bef5d7ffa",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38FunctionNormL2Fixture.olean tests/lean/accept/FunctionNormSource.lean",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-15"
+    ],
+    "diagnostic_sha256": "sha256:b0242cfe72f27c2affe1fa59c3586729cfff39a7816cb981634d24970ad9b41c",
+    "matrix_resolution": {
+      "command": "lake env lean -j 1 --tstack=65536 -o W38DeclarationMatrixL2.olean tests/lean/accept/DeclarationRootMatrix.lean",
+      "constructors": 21,
+      "declarations_adapters_and_roots_resolved": 121,
+      "diagnostic_sha256": "sha256:d9598e6829b01fdedb8276974ce2d68c9eca820a44d616e5b0050ac5dc0775c4",
+      "fixture_sha256": "sha256:5a9d8faf2dd1c4bb17c276eec4b18a4a4028783a2299f009858ffa4059a6334c",
+      "matrix_sha256": "sha256:d064747a941b9e4169f594be4103ae1287e6ca92689e344001504f70e26f8626",
+      "object_sha256": "sha256:47bb0013b041e90a9dd3a4e54112700f3046a22bddec9753f72d26fe4ee45711"
+    },
+    "object_sha256": "sha256:0e06a5905817a3db17033d09d9321b2c06fc37936a83c750eff5bf631bcf4e64",
+    "scope": "The original Dirac measure at zero, real field 3 and weight 2 give the actual weighted squared integral 18. Zero weight is refused. The measured operation refuses both accepted Euclidean and H1 energy inputs.",
+    "source": "tests/lean/accept/FunctionNormSource.lean",
+    "source_sha256": "sha256:09fc7f5ae6aee0ead5b211c428fb312425aa4f24eed3a0fff3ba62251e9f0e74",
+    "task": "GL-W38-A04-CHANGE-16"
   },
   "weighted_l2_squared_root": {
     "audit": {
