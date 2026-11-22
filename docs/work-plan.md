@@ -2067,9 +2067,13 @@ formal consumers and preserve original theorem statements and provenance.
   continuous shared-draw score law is atomless in each coordinate,
   exchangeable, and has an empty exact failure event with the chosen
   predictor and registered error budgets.
-- `GL-W44-A01-CONFORMAL-CHANGE-05` uses CONFORMAL-CHANGE-04. Pin the
-  original roles, risk and observed documents. Replay the tied and
-  full-set cases and prove their respective region membership.
+- `GL-W44-A01-CONFORMAL-CHANGE-05` uses CONFORMAL-CHANGE-04. Four
+  original replays cover both report kinds for the tied finite interval
+  and the full-set rank. The exact numerical region and continuous
+  conditional coverage follow from the checked originals.
+- `GL-W44-A01-CONFORMAL-CHANGE-06` uses CONFORMAL-CHANGE-05. Check typed
+  refusals for substitutions of original identity, role, cutoff,
+  numerical margin and conclusion. Preserve the four positive originals.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
