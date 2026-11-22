@@ -139,6 +139,123 @@
     "statement": "An admitted coverage origin preserves the original certificate argument. Ordered argument traversal preserves all reference values in order.",
     "task": "GL-W04-A01-CHANGE-08"
   },
+  "formal_audit": {
+    "checked_revision": "d8ed1020e5727cf4d040797ae2486b5b16df5f21",
+    "claim_scope": "All six term names and fifteen predicate names have a checked legacy source path. Successful typed term and proposition construction retains the original wire source and enforces the context and guards in its type. Related environments preserve executable term outcomes under the stated effect bound.",
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "declaration_signatures": {
+      "GeoLean.Scientific.Claims.buildCoreAtom_source": "GeoLean.Scientific.Claims.buildCoreAtom_source {fuel : ℕ} {entries : List GeoLean.Wire.Graph.Entry}\n  {Γ : GeoLean.Scientific.Context} {raw : GeoLean.Scientific.Claims.RawProposition}\n  {result : (input : GeoLean.Scientific.Json) × GeoLean.Scientific.Claims.CoreAtom entries Γ input}\n  (built : GeoLean.Scientific.Claims.buildCoreAtom fuel entries Γ raw = some result) :\n  result.fst = GeoLean.Scientific.Claims.propositionValue raw",
+      "GeoLean.Scientific.Claims.buildProposition_source": "GeoLean.Scientific.Claims.buildProposition_source {fuel : ℕ} {entries : List GeoLean.Wire.Graph.Entry}\n  {child :\n    (Γ : GeoLean.Scientific.Context) →\n      (p : GeoLean.Scientific.Claims.RawProposition) →\n        Option (GeoLean.Scientific.Claims.TypedProposition entries Γ (GeoLean.Scientific.Claims.propositionValue p))}\n  {Γ : GeoLean.Scientific.Context} {raw : GeoLean.Scientific.Claims.RawProposition}\n  {result : (input : GeoLean.Scientific.Json) × GeoLean.Scientific.Claims.TypedProposition entries Γ input}\n  (built : GeoLean.Scientific.Claims.buildProposition fuel entries child Γ raw = some result) :\n  result.fst = GeoLean.Scientific.Claims.propositionValue raw",
+      "GeoLean.Scientific.Claims.decodePredicate_iff": "GeoLean.Scientific.Claims.decodePredicate_iff {fuel : ℕ} {name : String} {inputArgs : List GeoLean.Wire.Value}\n  {symbol : GeoLean.Scientific.Claims.Symbol} {args : List GeoLean.Scientific.Claims.Argument} :\n  GeoLean.Scientific.Claims.decodeProposition (fuel + 1)\n        (GeoLean.Wire.Value.object\n          [(\"args\", GeoLean.Wire.Value.array inputArgs), (\"symbol\", GeoLean.Wire.Value.string name),\n            (\"tag\", GeoLean.Wire.Value.string \"predicate\")]) =\n      some (GeoLean.Scientific.Claims.RawProposition.atom symbol args) ↔\n    inputArgs = List.map GeoLean.Scientific.Claims.argumentValue args ∧\n      name = symbol.name ∧ GeoLean.Scientific.Claims.SignatureValid symbol args",
+      "GeoLean.Scientific.Claims.decodePredicate_unknown": "GeoLean.Scientific.Claims.decodePredicate_unknown {fuel : ℕ} {name : String} {inputArgs : List GeoLean.Wire.Value}\n  (unknown : ∀ (symbol : GeoLean.Scientific.Claims.Symbol), symbol.name ≠ name) :\n  GeoLean.Scientific.Claims.decodeProposition fuel\n      (GeoLean.Wire.Value.object\n        [(\"args\", GeoLean.Wire.Value.array inputArgs), (\"symbol\", GeoLean.Wire.Value.string name),\n          (\"tag\", GeoLean.Wire.Value.string \"predicate\")]) =\n    none",
+      "GeoLean.Scientific.Claims.elaborateProposition_accepts": "GeoLean.Scientific.Claims.elaborateProposition_accepts {fuel : ℕ} {entries : List GeoLean.Wire.Graph.Entry}\n  {Γ : GeoLean.Scientific.Context} {raw : GeoLean.Scientific.Claims.RawProposition} :\n  (GeoLean.Scientific.Claims.elaborateProposition (fuel + 1) entries Γ raw).isSome =\n    (GeoLean.Scientific.Claims.buildProposition fuel entries\n        (GeoLean.Scientific.Claims.elaborateProposition fuel entries) Γ raw).isSome",
+      "GeoLean.Scientific.Claims.readTerm_accepts_iff": "GeoLean.Scientific.Claims.readTerm_accepts_iff {fuel : ℕ} {Γ : GeoLean.Scientific.Context} {τ : GeoLean.Scientific.Ty}\n  {input : GeoLean.Scientific.Json} :\n  (GeoLean.Scientific.Claims.readTerm fuel Γ τ (GeoLean.Scientific.Claims.Argument.term input)).isSome = true ↔\n    ∃ decoded,\n      GeoLean.Scientific.decodeTerm fuel Γ input = some decoded ∧\n        decoded.type = τ ∧ (GeoLean.Scientific.Guards.discharge decoded.term).isSome = true",
+      "GeoLean.Scientific.decodeTerm_accepts_iff": "GeoLean.Scientific.decodeTerm_accepts_iff {fuel : ℕ} {Γ : GeoLean.Scientific.Context}\n  {input : GeoLean.Scientific.Json} :\n  (GeoLean.Scientific.decodeTerm fuel Γ input).isSome = true ↔\n    ∃ raw τ, GeoLean.Scientific.WireTerm input raw ∧ GeoLean.Scientific.HasType Γ raw τ ∧ raw.height < fuel",
+      "GeoLean.Scientific.decodeTerm_unknown_call": "GeoLean.Scientific.decodeTerm_unknown_call {fuel : ℕ} {Γ : GeoLean.Scientific.Context} {symbol : String}\n  {args : List GeoLean.Scientific.Json} (unknown : ¬GeoLean.Scientific.RegisteredTermSymbol symbol) :\n  GeoLean.Scientific.decodeTerm fuel Γ (GeoLean.Scientific.callValue symbol args) = none",
+      "GeoLean.Scientific.decoded_evaluation_noninterference": "GeoLean.Scientific.decoded_evaluation_noninterference {Γ : GeoLean.Scientific.Context} {input : GeoLean.Scientific.Json}\n  (result : GeoLean.Scientific.TypedWire Γ input) {K : GeoLean.Scientific.ScalarModel}\n  {ρ η : GeoLean.Scientific.Env K Γ} {permitted : GeoLean.Scientific.Source → Prop}\n  (related : GeoLean.Scientific.Related permitted (fun {τ} => ρ) fun {τ} => η)\n  (bound : GeoLean.Scientific.EffectBound result.term permitted) :\n  GeoLean.Scientific.evaluate (fun {τ} => ρ) result.term = GeoLean.Scientific.evaluate (fun {τ} => η) result.term"
+    },
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "depends_on": [
+      "GL-W04-A01-REPLAY-POSITIVE",
+      "GL-W04-A01-REPLAY-NEGATIVE"
+    ],
+    "fixture_declarations": 16,
+    "named_axioms": {
+      "GeoLean.Scientific.Claims.buildCoreAtom_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Claims.buildProposition_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Claims.decodePredicate_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Claims.decodePredicate_unknown": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Claims.elaborateProposition_accepts": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Claims.readTerm_accepts_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.decodeTerm_accepts_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.decodeTerm_unknown_call": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.decoded_evaluation_noninterference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "residual_premises": [
+      "Trusted context, selected object graph, and supplied fuel",
+      "Guard discharge for accepted terms and relational environment/effect hypotheses",
+      "Global elaboration adequacy beyond the scoped legacy registry",
+      "Same-candidate correspondence and installed SciCert qualification"
+    ],
+    "selected_imports_sha256": {
+      "General/ScientificTypes.olean": "sha256:eafd3bade39b9b2e458785100e23cb8dda95f536eab43463a65dc69084f3cf3a",
+      "Wire/Scientific/Claims/ClaimCompleteness.olean": "sha256:758e0264b7682b27e00fbdbe98c7951d49dcedbb136f2814159562f748bb68db",
+      "Wire/Scientific/Claims/PropositionElaboration.olean": "sha256:4d5899f74e1fc30ed53b8f0c3fce56c125eaa84935b853087a76deb09b583196",
+      "Wire/Scientific/TermWire.olean": "sha256:49c96d3dac369d33bc894d9662c5f9a1e13dfcf8d807442aa889ea5deaaaf4b1"
+    },
+    "task": "GL-W04-A01-AUDIT"
+  },
   "format": "geolean-local-predicate-decoder/1",
   "guarded_arguments": {
     "audit": {
