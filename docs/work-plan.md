@@ -565,8 +565,11 @@ formal consumers and preserve original theorem statements and provenance.
   The exact vector JSON selects the original source and type indices.
   A wrong recorded length and tighter byte limit are refused separately.
 - `GL-W38-A01-CHANGE-85` depends on CHANGE-81 and CHANGE-84.
-  Connect the existing versioned scientific vector declaration's original
-  named axes and references to the exact finite vector denotation.
+  The existing versioned named vector declaration keeps its exact axes
+  and references in the actual finite vector carrier.
+- `GL-W38-A01-CHANGE-86` depends on CHANGE-85. Replay the
+  versioned named vector and refuse zero extent and a changed
+  invalid frame reference independently.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
