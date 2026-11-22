@@ -57,11 +57,18 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W41-A04-REPLAY-POSITIVE",
-      "GL-W41-A04-REPLAY-NEGATIVE"
+      "GL-W41-A04-AUDIT",
+      "GL-W09-A01-HANDOFF",
+      "GL-W10-A01-HANDOFF",
+      "GL-W12-A01-HANDOFF"
     ],
-    "procedure": "Compare source assembly, original ordinary solver replay, proof-derived budget and independent adverse inputs. Record the external source and scientific premises.",
-    "task": "GL-W41-A04-AUDIT"
+    "missing": [
+      "Independently approved scientific model originals and installed solver intake for the exact chosen candidate.",
+      "Proof of the actual scientific error decomposition, observed timing, and resource evidence for the candidate."
+    ],
+    "procedure": "Select the actual independent model, assembly and solver originals. Validate the exact affine request and each installed evidence channel against the selected model.",
+    "status": "open",
+    "task": "GL-W41-A04-HANDOFF"
   },
   "exact_assembled_affine_algebraic_allowance": {
     "audit": {
@@ -87,6 +94,54 @@
     "task": "GL-W41-A04-CHANGE-03"
   },
   "format": "geolean-local-scientific-solver-assembly/1",
+  "local_audit": {
+    "checked": {
+      "GL-W41-A04-CHANGE-01": {
+        "diagnostic_sha256": "sha256:a4d6a165b76f53784032456826dd2682c791b51dcc07e05a29389cc0e1ec8966",
+        "named_declarations_passed": 2,
+        "source_revision": "9e5d6fc"
+      },
+      "GL-W41-A04-CHANGE-02": {
+        "diagnostic_sha256": "sha256:20125d932fc91febd94acbbd55606c62210a9b8bc520d8334f36ef698196b274",
+        "named_declarations_passed": 1,
+        "source_revision": "8531d32"
+      },
+      "GL-W41-A04-CHANGE-03": {
+        "diagnostic_sha256": "sha256:10e8a4061afd5d5ec51b7f695b28ffe647cb40daeea4b342a5abb4ebdd0f7342",
+        "named_declarations_passed": 1,
+        "source_revision": "6c925d1"
+      },
+      "GL-W41-A04-CHANGE-04": {
+        "diagnostic_sha256": "sha256:fd60e1b151abcacf3aecfd60f3674d984a47f5a5554cd97fc03f0ef6e086fc20",
+        "named_declarations_passed": 2,
+        "source_revision": "92021f6"
+      },
+      "GL-W41-A04-FIXTURE-NEGATIVE": {
+        "diagnostic_sha256": "sha256:eb06e6fe99e85d3119facd683f506ab2b91f7357d4ca23d2491952d52a2b7699",
+        "named_declarations_passed": 12,
+        "source_revision": "8986e4b"
+      },
+      "GL-W41-A04-FIXTURE-POSITIVE": {
+        "diagnostic_sha256": "sha256:5a46d699f9a6a7e8f5d4aa80ed490d53131a6d0a463d898bde4b51208a7362d8",
+        "named_declarations_passed": 5,
+        "source_revision": "be30d1b"
+      }
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "original_inputs": {
+      "tests/fixtures/solver_replay/approximate-inverse-packet.json": "sha256:e1695427843f3c11d3f130feb3e2e84d0c0d4d98e5ee8d56c692dedfaf43007b",
+      "tests/fixtures/solver_replay/approximate-inverse-request.json": "sha256:6bd8064fc8d4cebdf0c2252acf94066a902c0218c3342c422426a5e62926b93f",
+      "tests/fixtures/solver_replay/dominance-packet.json": "sha256:65ef93f035405144da26cd60a05d6153f372cd1027bb831b30467aff77d7d7e9",
+      "tests/fixtures/solver_replay/dominance-request.json": "sha256:258ad888a1253215de373f08d2a269bd71dd1e509d581d8913a7d7050b74da31"
+    },
+    "remaining": [
+      "Independently approved scientific model originals and installed solver intake for the exact chosen candidate.",
+      "Proof of the actual scientific error decomposition, observed timing, and resource evidence for the candidate."
+    ],
+    "scope": "Original stable algebraic solve composed with a selected exact two-coordinate assembly, affine QoI and full fixture-specific error budget, including separately valid foreign-solver and withheld-geometry controls.",
+    "task": "GL-W41-A04-AUDIT"
+  },
   "negative_fixture": {
     "audit": {
       "GeoLean.ScientificSolverAssemblyFixture.changed_assembled_load_refused": {

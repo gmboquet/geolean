@@ -1340,8 +1340,10 @@ formal consumers and preserve original theorem statements and provenance.
   Changes to the model, material, assembled operator, load and quantity
   are refused. An independently valid foreign solve is also refused.
   Withholding geometry evidence prevents the total scientific budget.
-- `GL-W41-A04-AUDIT` uses both original replays. Check the assembly,
-  actual proof-derived affine budget and seven refusal controls.
+- `GL-W41-A04-AUDIT` uses both original replays. The local audit
+  records all four original solver and request files, the reconstructed
+  affine problem and budget, and seven refusal controls. Candidate
+  selection and W09, W10 and W12 handoffs are open.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
