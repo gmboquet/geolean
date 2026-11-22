@@ -1124,6 +1124,54 @@ theorem BoundedAffinePhysicalChart3.original_rectangle_pushforward {domain : Dom
           MeasureTheory.volume.restrict (actual.realMapFin '' region) :=
   ⟨chart.domain_exact, chart.declaration.chart.map_restrict_volume_fin (rectangle.realRegion axes)⟩
 
+theorem BoundedAffinePhysicalChart.original_rectangle_weak_form {domain : Domain}
+    (chart : BoundedAffinePhysicalChart domain) (rectangle : RectangularDomain domain.frame)
+    (axes : domain.frame.spatialDimension = 2)
+    (reference physical : GeoLean.General.PhysicalChart.DiffusionFields 2)
+    (operator : ∀ point ∈ rectangle.realRegion axes,
+      physical.operator (chart.declaration.chart.realMapFin point) =
+        chart.declaration.chart.realPhysicalDiffusion (reference.operator point))
+    (left : ∀ point ∈ rectangle.realRegion axes,
+      physical.left (chart.declaration.chart.realMapFin point) =
+        chart.declaration.chart.realPhysicalCovector (reference.left point))
+    (right : ∀ point ∈ rectangle.realRegion axes,
+      physical.right (chart.declaration.chart.realMapFin point) =
+        chart.declaration.chart.realPhysicalCovector (reference.right point))
+    (integrable : MeasureTheory.IntegrableOn physical.density
+      (chart.declaration.chart.realMapFin '' rectangle.realRegion axes)) :
+    let region := rectangle.realRegion axes
+    let image := chart.declaration.chart.realMapFin '' region
+    chart.declaration.domain = domain.identifier ∧
+      MeasureTheory.IntegrableOn reference.density region ∧
+      (∫ point in region, reference.density point) = ∫ point in image, physical.density point :=
+  ⟨chart.domain_exact, chart.declaration.chart.integral_diffusion_density_on
+    (rectangle.realRegion axes) (rectangle.realRegion_measurable axes)
+      reference physical operator left right integrable⟩
+
+theorem BoundedAffinePhysicalChart3.original_rectangle_weak_form {domain : Domain}
+    (chart : BoundedAffinePhysicalChart3 domain) (rectangle : RectangularDomain domain.frame)
+    (axes : domain.frame.spatialDimension = 3)
+    (reference physical : GeoLean.General.PhysicalChart.DiffusionFields 3)
+    (operator : ∀ point ∈ rectangle.realRegion axes,
+      physical.operator (chart.declaration.chart.realMapFin point) =
+        chart.declaration.chart.realPhysicalDiffusion (reference.operator point))
+    (left : ∀ point ∈ rectangle.realRegion axes,
+      physical.left (chart.declaration.chart.realMapFin point) =
+        chart.declaration.chart.realPhysicalCovector (reference.left point))
+    (right : ∀ point ∈ rectangle.realRegion axes,
+      physical.right (chart.declaration.chart.realMapFin point) =
+        chart.declaration.chart.realPhysicalCovector (reference.right point))
+    (integrable : MeasureTheory.IntegrableOn physical.density
+      (chart.declaration.chart.realMapFin '' rectangle.realRegion axes)) :
+    let region := rectangle.realRegion axes
+    let image := chart.declaration.chart.realMapFin '' region
+    chart.declaration.domain = domain.identifier ∧
+      MeasureTheory.IntegrableOn reference.density region ∧
+      (∫ point in region, reference.density point) = ∫ point in image, physical.density point :=
+  ⟨chart.domain_exact, chart.declaration.chart.integral_diffusion_density_on
+    (rectangle.realRegion axes) (rectangle.realRegion_measurable axes)
+      reference physical operator left right integrable⟩
+
 /-- Chart coordinates act componentwise; this is separate from the fixed-unit
 reading conversions in `Scientific.Measures` and `Scientific.UnitScales`. -/
 def PhysicalChart.coordinateVector {domain : Domain} (chart : PhysicalChart domain)
@@ -1424,6 +1472,8 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms RectangularDomain.realRegion_measurable
 #print axioms BoundedAffinePhysicalChart.original_rectangle_pushforward
 #print axioms BoundedAffinePhysicalChart3.original_rectangle_pushforward
+#print axioms BoundedAffinePhysicalChart.original_rectangle_weak_form
+#print axioms BoundedAffinePhysicalChart3.original_rectangle_weak_form
 #print axioms PhysicalChart.coordinateVector_zero
 #print axioms ResolvedAffineUnit.point_valid
 #print axioms ResolvedAffineUnit.difference_valid
