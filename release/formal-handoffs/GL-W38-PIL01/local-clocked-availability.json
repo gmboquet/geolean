@@ -1,12 +1,14 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W38-PIL01-CHANGE-04"
+      "GL-W38-PIL01-CHANGE-03",
+      "GL-W38-PIL01-CHANGE-04",
+      "GL-W38-PIL01-CHANGE-05"
     ],
-    "exit_evidence": "The exact original order and independent adverse controls check without external data.",
-    "procedure": "Check two original roster inputs including one exactly at issue. Refuse a changed clock in the second event and an empty roster with an invalid issue-target boundary.",
-    "source": "tests/lean/accept/ForecastChronologySource.lean",
-    "task": "GL-W38-PIL01-CHANGE-05"
+    "exit_evidence": "The scope record distinguishes exact formal order and the still-required original host sources, authenticated clock and candidate binding.",
+    "procedure": "Audit the single-input and roster source and acceptance theorems and both exact fixtures. Record local and candidate-observation premises.",
+    "source": "release/formal-handoffs/GL-W38-PIL01/local-clocked-availability.json",
+    "task": "GL-W38-PIL01-CHANGE-06"
   },
   "exact_original_forecast_milestones": {
     "audit": {
@@ -30,6 +32,81 @@
     "source_sha256": "sha256:9b3e658be65051be97a4c8710e16204487cbf62a74ac3798c43b24ab22976017",
     "statement": "The admitted pilot chronology retains all three exact original role-typed source milestones and their common clock. Input availability strictly precedes target availability.",
     "task": "GL-W38-PIL01-CHANGE-02"
+  },
+  "exact_original_forecast_roster_fixture": {
+    "audit": {
+      "GeoLean.ForecastChronologySourceFixture.changed_clock_identity_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForecastChronologySourceFixture.changed_second_input_clock_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForecastChronologySourceFixture.empty_original_roster_accepts_valid_issue_and_target": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForecastChronologySourceFixture.empty_roster_retains_issue_target_boundary": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForecastChronologySourceFixture.input_available_after_issue_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForecastChronologySourceFixture.original_forecast_roster_order_retained": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForecastChronologySourceFixture.original_same_clock_milestones_retained": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForecastChronologySourceFixture.target_already_available_at_issue_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "818114744c7f9f5d2b705e38cc83d872d2d07cd4",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38ForecastRosterFixture.olean tests/lean/accept/ForecastChronologySource.lean",
+    "depends_on": [
+      "GL-W38-PIL01-CHANGE-04"
+    ],
+    "diagnostic_sha256": "sha256:777c8ea525af5249691285cefee5fdf00783ade512fe6cfde62a958d68284336",
+    "object_sha256": "sha256:6d70ed1094869ea5f3973c3c2c44308b0a919d5d782d3a690d09592bad56bb1a",
+    "scope": "Retains the supplied two-input order with an input available exactly at issue. Refuses independently a changed second-input clock and an invalid issue-target boundary with no inputs. Separately accepts a valid empty roster.",
+    "source": "tests/lean/accept/ForecastChronologySource.lean",
+    "source_sha256": "sha256:dfa1bc88b10005c620538d73294642efc8b9f5c5f456676d8507fc0fb3415366",
+    "task": "GL-W38-PIL01-CHANGE-05"
   },
   "format": "geolean-local-formal-scope/0.1",
   "original_forecast_clock_fixture": {
