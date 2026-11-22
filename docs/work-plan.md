@@ -1701,9 +1701,13 @@ formal consumers and preserve original theorem statements and provenance.
   residual plus closure uncertainty bounds both aggregate masses.
   Exact conservation and reconstruction carry it to stored product
   and the average concentration observable.
-- `GL-W43-SCI02-CHANGE-04` uses CHANGE-03. Compare the exact
-  independently selected original data and domain, and verify every
-  reported output, error channel and selected tolerance.
+- `GL-W43-SCI02-CHANGE-04` uses CHANGE-03. Verify the independent
+  original model, state and retained prior spread, and enforce the
+  declared duration, coefficient and initial support. Recompute all
+  errors and check the exact reported concentration and useful radius.
+- `GL-W43-SCI02-CHANGE-05` uses CHANGE-04. Construct the actual real
+  reference for any compatible nonnegative prior state, and enclose
+  all compatible resolved endpoints with the same checked report.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

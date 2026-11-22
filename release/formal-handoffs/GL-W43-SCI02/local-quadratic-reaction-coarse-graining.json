@@ -33,12 +33,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-SCI02-CHANGE-03"
+      "GL-W43-SCI02-CHANGE-04"
     ],
-    "exit_evidence": "Runnable scoped uniform reduction checker with typed mismatched-source, out-of-domain and report decisions.",
-    "procedure": "Bind exact independently selected model, before aggregates and prior spread source and check the declared parameter, state and duration domain. Check the reported closing fields, full error channels and independently useful mean radius.",
+    "exit_evidence": "A uniform proof-bearing coarse contract for all compatible resolved states rather than a fitted trajectory comparison.",
+    "procedure": "Prove a real resolved pair exists for every compatible prior state and show the admitted reported and requested bounds enclose all such actual outputs. Keep prior variation as an explicit premise.",
     "source": "lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
-    "task": "GL-W43-SCI02-CHANGE-04"
+    "task": "GL-W43-SCI02-CHANGE-05"
   },
   "exact_resolved_sum_and_retained_memory": {
     "audit": {
@@ -103,6 +103,29 @@
     "source": "lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
     "statement": "Average two nonnegative reaction cells with the same declared volume, duration and quadratic rate. The resolved sum retains an exact unresolved squared difference. Carry an independent bound on the original prior difference into a uniform closure interval; select its midpoint and propagate the candidate residual and closure uncertainty into average concentration and conserved product. The theorem covers every compatible resolved substep.",
     "task": "GL-W43-SCI02-SCOPE"
+  },
+  "selected_domain_originals_and_complete_coarse_report": {
+    "audit": {
+      "GeoLean.Dynamics.QuadraticReactionCoarseGraining.CheckedReduction.retains_all_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "5103d6d6b87fc3b67f890d3a53a0dcf54af4c19a",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43CoarseChecked.olean PROJECT/lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
+    "compiled_object_sha256": "sha256:06cd5cf392e9c3babe3df48c6bccb8c124727f4216385d91c02d29a680890bd1",
+    "depends_on": [
+      "GL-W43-SCI02-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Dynamics/QuadraticReactionCoarseGraining.lean",
+    "source_sha256": "sha256:efed69c2ca0cb693ecaa95a238e6ca5dd2c29c6f812d72ffcad33c38c3c60d17",
+    "statement": "Require the exact independent model, prior state and spread evidence. Verify the declared clock, coefficient, mobile and prior spread domain and real-state consistency of the reported aggregate. Recompute all separate closure and solution errors and require a useful independent mean-concentration tolerance.",
+    "task": "GL-W43-SCI02-CHANGE-04"
   },
   "uniform_centered_closure_and_readout": {
     "audit": {
