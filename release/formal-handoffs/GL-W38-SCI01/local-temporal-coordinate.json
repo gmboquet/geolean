@@ -358,12 +358,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-SCI01-CHANGE-17"
+      "GL-W38-SCI01-CHANGE-18"
     ],
-    "exit_evidence": "The audited archive-level theorem applies the full real chronology result to the exact ordered selected original profile and registered parameter range.",
-    "procedure": "Use the original chronology archive reader and selected profile lookup to retain the exact registered parameter support and every checked original segment and contact admission.",
+    "exit_evidence": "Audit the two age bounds and retain explicit depth and parameter support premises.",
+    "procedure": "Use positive original segment extent and in-range depth to prove the interpolated physical age lies between the realized start and end ages.",
     "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
-    "task": "GL-W38-SCI01-CHANGE-18"
+    "task": "GL-W38-SCI01-CHANGE-19"
   },
   "exact_continuous_and_hiatus_contacts": {
     "audit": {
@@ -820,6 +820,38 @@
     "source": "lean/GeoLean/General/TemporalTargetSource.lean",
     "source_sha256": "sha256:f5a6757b063c301e3731f79b1fae7d06c97fd10a040b1efc351cb825ca3467c6",
     "task": "GL-W38-SCI01-SCOPE"
+  },
+  "selected_archive_profile": {
+    "audit": {
+      "GeoLean.Statistics.ChronologyOriginals.selected_archive_profile_chronology": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ChronologyOriginals.selected_archive_profile_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a18a6d6faef1f86ace51dfc2d3e6bcbb6074f00b",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ArchiveChronologyPinned.olean PROJECT/lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "compiled_object_sha256": "sha256:82edc03bdb63bf438f7ab73305d7756c2ea72e7a14108ca5c1ace6f44eb4abfd",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-17"
+    ],
+    "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "source_sha256": "sha256:d616a4e08590baa43e53a66b4893cd874b65b1dc69202933afa15ab362836af6",
+    "statement": "When the owned original archive decoder admits the archive and picks a profile by name, the selected segments equal the row decoded from the exact named original archive entry and satisfy the real chronology predicate across the archived parameter support.",
+    "task": "GL-W38-SCI01-CHANGE-18"
   },
   "standalone_suite_through_original_average_and_roster": {
     "accepted_proofs": 50,

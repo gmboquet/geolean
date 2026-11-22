@@ -887,9 +887,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-SCI01-CHANGE-17` depends on CHANGE-14 and CHANGE-16.
   Every accepted original profile has exact ordered segments and the
   stated contacts throughout its real parameter interval.
-- `GL-W38-SCI01-CHANGE-18` depends on CHANGE-17. Bind the original
-  archive and selected profile lookup to the complete ordered
-  chronology on its exact registered parameter support.
+- `GL-W38-SCI01-CHANGE-18` depends on CHANGE-17. Select the exact
+  named profile from the original archive and carry its chronology
+  across the registered parameter support. The local evidence records
+  both the selection and chronology theorem audits.
+- `GL-W38-SCI01-CHANGE-19` depends on CHANGE-18. Prove that an
+  in-range depth yields a physical age between the two authorized
+  endpoints using the positive original segment extent and realized
+  parameter-supported ages.
 - `GL-W38-E2E01-SCOPE` selects the original per-date chronology
   target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
   CE, BP-kiloyear, and round-trip representations that the controlled

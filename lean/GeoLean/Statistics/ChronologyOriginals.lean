@@ -152,20 +152,19 @@ private def profileContacts (domain : ℚ × ℚ) : List Segment → Bool
 private def profile? (axis domain : ℚ × ℚ) (v : Value) : Option (List Segment) :=
   (profileSegments? axis domain v).filter (profileContacts domain)
 
-private theorem segment_from_profile_entries {axis domain : ℚ × ℚ}
-    {originals : List Value} {profile : List Segment}
-    (parsed : originals.mapM (segment? axis domain) = some profile) :
-    ∀ segment ∈ profile, ∃ original ∈ originals, segment? axis domain original = some segment := by
-  induction originals generalizing profile with
+private theorem decoded_entry_from_list {Input Output : Type} {decode : Input → Option Output}
+    {originals : List Input} {decoded : List Output} (parsed : originals.mapM decode = some decoded) :
+    ∀ entry ∈ decoded, ∃ original ∈ originals, decode original = some entry := by
+  induction originals generalizing decoded with
   | nil => simp_all
   | cons original rest induction =>
     simp [List.mapM_cons, Option.bind_eq_some_iff] at parsed
     obtain ⟨head, first, tail, remaining, rfl⟩ := parsed
-    intro segment member
+    intro entry member
     simp only [List.mem_cons] at member
     rcases member with rfl | member
     · exact ⟨original, List.mem_cons_self, first⟩
-    · obtain ⟨item, found, admitted⟩ := induction remaining segment member
+    · obtain ⟨item, found, admitted⟩ := induction remaining entry member
       exact ⟨item, List.mem_cons_of_mem _ found, admitted⟩
 
 theorem original_profile_chronology {axis domain : ℚ × ℚ} {original : Value} {profile : List Segment}
@@ -185,7 +184,7 @@ theorem original_profile_chronology {axis domain : ℚ × ℚ} {original : Value
   obtain ⟨entries, _, originalParsed⟩ := originalSegments
   constructor
   · intro segment member
-    obtain ⟨_, _, admitted⟩ := segment_from_profile_entries originalParsed segment member
+    obtain ⟨_, _, admitted⟩ := decoded_entry_from_list originalParsed segment member
     exact segment_order_on_support admitted support
   · cases profile with
     | nil => simp [profileContacts] at contacts
@@ -203,21 +202,105 @@ private structure Archive where
   domain : ℚ × ℚ
   histories : List (String × Sections)
 
-private def archive? (v : Value) : Option Archive := do
+private structure ArchiveInputs where
+  parameter : String
+  domain : ℚ × ℚ
+  axis : ℚ × ℚ
+  histories : List Value
+
+private def archiveInputs? (v : Value) : Option ArchiveInputs := do
   let f ← object? ["format","time_axis","depth_axis","deposition_parameter","parameter_range","histories"] v
   literal? "scicert-joint-age-depth-histories/1" (← field? f "format")
   literal? "metre-positive-down" (← field? f "depth_axis")
   let axis ← axis? (← field? f "time_axis")
   let parameter ← id? (← field? f "deposition_parameter")
   let domain ← interval? (← field? f "parameter_range")
-  let histories ← (← entries? (← field? f "histories") 1 16).mapM fun item => do
-    let row ← object? ["id","sections"] item
-    let name ← id? (← field? row "id")
-    let sections ← (← dictionary? (← field? row "sections")).mapM fun (s, raw) => do
-      return (s, ← profile? axis domain raw)
-    return (name, sections)
-  guard (histories.map Prod.fst).Nodup
-  return ⟨parameter, domain, histories⟩
+  let histories ← entries? (← field? f "histories") 1 16
+  return ⟨parameter, domain, axis, histories⟩
+
+private def historyInput? (value : Value) : Option (String × List (String × Value)) := do
+  let row ← object? ["id","sections"] value
+  let name ← id? (← field? row "id")
+  let sections ← dictionary? (← field? row "sections")
+  return (name, sections)
+
+private def profileEntry? (axis domain : ℚ × ℚ) (entry : String × Value) :
+    Option (String × List Segment) :=
+  (profile? axis domain entry.2).map (fun profile => (entry.1, profile))
+
+private def history? (axis domain : ℚ × ℚ) (value : Value) : Option (String × Sections) := do
+  let (name, original) ← historyInput? value
+  return (name, ← original.mapM (profileEntry? axis domain))
+
+private def archiveHistories? (input : ArchiveInputs) : Option (List (String × Sections)) :=
+  (input.histories.mapM (history? input.axis input.domain)).filter
+    (fun histories => decide (histories.map Prod.fst).Nodup)
+
+private def archive? (v : Value) : Option Archive := do
+  let input ← archiveInputs? v
+  let histories ← archiveHistories? input
+  return ⟨input.parameter, input.domain, histories⟩
+
+private theorem lookup_original_pair {Output : Type} {key : String} {value : Output}
+    {rows : List (String × Output)} (selected : rows.lookup key = some value) : (key,value) ∈ rows := by
+  induction rows with
+  | nil => simp at selected
+  | cons row rest induction =>
+    rcases row with ⟨name, item⟩
+    by_cases same : key = name
+    · subst name
+      have exactItem : item = value := by simpa [List.lookup] using selected
+      subst item
+      exact List.mem_cons_self
+    · have mismatch : (key == name) = false := by
+        cases compared : key == name with
+        | false => rfl
+        | true => exact False.elim (same (beq_iff_eq.mp compared))
+      have tail : rest.lookup key = some value := by simpa [List.lookup, mismatch] using selected
+      exact List.mem_cons_of_mem _ (induction tail)
+
+theorem selected_archive_profile_source {original : Value} {archive : Archive}
+    {historyName sectionName : String} {sections : Sections} {profile : List Segment}
+    (accepted : archive? original = some archive)
+    (selectedHistory : archive.histories.lookup historyName = some sections)
+    (selectedSection : sections.lookup sectionName = some profile) :
+    ∃ input originalHistory rawSection,
+      archiveInputs? original = some input ∧ archive.domain = input.domain ∧
+      originalHistory ∈ input.histories ∧
+      history? input.axis input.domain originalHistory = some (historyName, sections) ∧
+      profile? input.axis input.domain rawSection = some profile := by
+  simp [archive?, Option.bind_eq_some_iff] at accepted
+  obtain ⟨input, originalRead, histories, historiesRead, rfl⟩ := accepted
+  have parsed := (Option.filter_eq_some_iff.mp historiesRead).1
+  obtain ⟨originalHistory, member, originalChecked⟩ :=
+    decoded_entry_from_list parsed _ (lookup_original_pair selectedHistory)
+  have decodedHistory := originalChecked
+  simp [history?, Option.bind_eq_some_iff] at decodedHistory
+  obtain ⟨originalSections, _, decodedSections, sectionsChecked, _, rfl⟩ := decodedHistory
+  obtain ⟨originalSection, _, sectionChecked⟩ :=
+    decoded_entry_from_list sectionsChecked _ (lookup_original_pair selectedSection)
+  obtain ⟨originalProfile, profileChecked, exactProfile⟩ := Option.map_eq_some_iff.mp sectionChecked
+  have profileExact : originalProfile = profile := congrArg Prod.snd exactProfile
+  refine ⟨input, originalHistory, originalSection.2, originalRead, rfl, member, originalChecked, ?_⟩
+  rwa [← profileExact]
+
+theorem selected_archive_profile_chronology {original : Value} {archive : Archive}
+    {historyName sectionName : String} {sections : Sections} {profile : List Segment}
+    (accepted : archive? original = some archive)
+    (selectedHistory : archive.histories.lookup historyName = some sections)
+    (selectedSection : sections.lookup sectionName = some profile) {parameter : ℝ}
+    (support : (archive.domain.1 : ℝ) ≤ parameter ∧ parameter ≤ (archive.domain.2 : ℝ)) :
+    (∀ segment ∈ profile, atParameterReal segment.startAge parameter ≤ atParameterReal segment.endAge parameter) ∧
+      ∀ adjacent ∈ profile.zip profile.tail,
+        adjacent.1.depth.2 = adjacent.2.depth.1 ∧
+          ((adjacent.2.contact = "continuous" ∧
+            atParameterReal adjacent.1.endAge parameter = atParameterReal adjacent.2.startAge parameter) ∨
+           (adjacent.2.contact = "hiatus" ∧
+            atParameterReal adjacent.1.endAge parameter < atParameterReal adjacent.2.startAge parameter)) := by
+  obtain ⟨input, _, _, _, exactDomain, _, _, admitted⟩ :=
+    selected_archive_profile_source accepted selectedHistory selectedSection
+  rw [exactDomain] at support
+  exact original_profile_chronology admitted support
 
 private def sampleAge (segments : Sections) (loc : Location) : Option (ℚ × ℚ) := do
   let profile ← segments.lookup loc.section
@@ -408,4 +491,6 @@ theorem reconstruct_sound {request files selected released result}
 #print axioms segment_order_on_support
 #print axioms connected_on_support
 #print axioms original_profile_chronology
+#print axioms selected_archive_profile_source
+#print axioms selected_archive_profile_chronology
 end GeoLean.Statistics.ChronologyOriginals
