@@ -38,6 +38,10 @@ def RawTerm.height : RawTerm → Nat
 def callValue (symbol : String) (args : List Json) : Json :=
   .object [("args",.array args),("symbol",.string symbol),("tag",.string "call")]
 
+/-- The legacy term call names recognized by the first-order registry. -/
+def RegisteredTermSymbol (symbol : String) : Prop :=
+  symbol = "if/v1" ∨ ∃ op : Binary, op.symbol = symbol
+
 /- Independent exact constructor/field relation on normalized JSON. It does not
    call term extraction, elaboration, or the Python checker. -/
 inductive WireTerm : Json → RawTerm → Prop where
@@ -53,6 +57,13 @@ inductive WireTerm : Json → RawTerm → Prop where
   | ite {c a b : Json} {rc ra rb : RawTerm}
       (hc : WireTerm c rc) (ha : WireTerm a ra) (hb : WireTerm b rb) :
       WireTerm (callValue "if/v1" [c,a,b]) (.ite rc ra rb)
+
+theorem WireTerm.call_registered {symbol : String} {args : List Json} {raw : RawTerm}
+    (source : WireTerm (callValue symbol args) raw) : RegisteredTermSymbol symbol := by
+  generalize same : callValue symbol args = input at source
+  cases source <;> simp [callValue] at same
+  case binary op _ _ _ _ _ _ => exact Or.inr ⟨op, same.2.symm⟩
+  case ite => exact Or.inl same.2
 
 /- Proof-producing data decoder. Fuel bounds recursion only, not CPU/memory.
    Unknown/extra fields and unknown names have no accepting constructor. -/
@@ -234,6 +245,12 @@ theorem decodeTerm_accepts_iff {fuel Γ input} :
     | none => simp [result] at decoded
     | some result => rfl
 
+theorem decodeTerm_unknown_call {fuel Γ symbol args} (unknown : ¬ RegisteredTermSymbol symbol) :
+    decodeTerm fuel Γ (callValue symbol args) = none := by
+  cases decodeTerm fuel Γ (callValue symbol args) with
+  | none => rfl
+  | some result => exact (unknown result.source.call_registered).elim
+
 /- Successful source-bound terms can be interpreted only with their exact Γ/τ.
    Safe is still an explicit obligation; decoding does not discharge division. -/
 theorem decoded_evaluation {Γ input} (result : TypedWire Γ input) {K}
@@ -248,5 +265,7 @@ theorem decoded_evaluation {Γ input} (result : TypedWire Γ input) {K}
 #print axioms decodeTerm_complete
 #print axioms decodeRaw_height
 #print axioms decodeTerm_accepts_iff
+#print axioms WireTerm.call_registered
+#print axioms decodeTerm_unknown_call
 #print axioms decoded_evaluation
 end GeoLean.Scientific
