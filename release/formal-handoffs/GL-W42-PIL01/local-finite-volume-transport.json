@@ -1,12 +1,55 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W42-PIL01-SCOPE"
+      "GL-W42-PIL01-CHANGE-01"
     ],
-    "procedure": "Implement the rational upwind step with independently derived Courant parameter and prove the actual local flux identity and preservation of nonnegative cell values.",
-    "task": "GL-W42-PIL01-CHANGE-01"
+    "exit_evidence": "Global conservation and exact nontransient quadratic entropy inequality on the original arbitrary finite stencil.",
+    "procedure": "Use periodic stencil permutation to conserve total cell mass, and prove the verified update is nonincreasing in total quadratic entropy under the same Courant bound.",
+    "source": "lean/GeoLean/FEM/FiniteVolumeTransport.lean",
+    "task": "GL-W42-PIL01-CHANGE-02"
   },
   "format": "geolean-local-finite-volume-transport/1",
+  "periodic_rational_local_flux_and_positivity": {
+    "audit": {
+      "GeoLean.FEM.FiniteVolumeTransport.Parameters.advance_nonnegative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.FiniteVolumeTransport.Parameters.courant_nonnegative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.FiniteVolumeTransport.Parameters.local_flux_balance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d1ace6f3beca95e6060ee657434f959abc768848",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W42FiniteVolumeFlux.olean PROJECT/lean/GeoLean/FEM/FiniteVolumeTransport.lean",
+    "compiled_object_sha256": "sha256:eb20f528f5c27d79b15a69b62da7a6407beaadf2449efbb604e8f109b68f5fda",
+    "depends_on": [
+      "GL-W42-PIL01-SCOPE"
+    ],
+    "source": "lean/GeoLean/FEM/FiniteVolumeTransport.lean",
+    "source_sha256": "sha256:77771687d09a896f8be546cc6915774c918f411d733a10abd9f93a42d277782a",
+    "statement": "The original width, elapsed time and nonnegative velocity determine the exact Courant parameter. The upwind update satisfies its actual incoming-minus-outgoing balance and preserves nonnegative states below the admissible cap.",
+    "task": "GL-W42-PIL01-CHANGE-01"
+  },
   "scope": {
     "contract": "geolean-periodic-scalar-upwind/1",
     "depends_on": [],
