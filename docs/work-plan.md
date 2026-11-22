@@ -2090,9 +2090,12 @@ formal consumers and preserve original theorem statements and provenance.
   common success event simultaneously covers all complete executions on
   each declared parameter law. The failure union is bounded by the exact
   sampling and execution total. Fixed-target membership has its own proof.
-- `GL-W44-A02-CHANGE-03` uses A02-CHANGE-02. Bind separate risk and observed
-  reports to original request bytes. Observed outputs pin parameter, input,
-  attempt and exact endpoints or typed failure.
+- `GL-W44-A02-CHANGE-03` uses A02-CHANGE-02. Public replay checks the
+  original risk and observed-report formats separately. Observed replay
+  retains the exact parameter, input, attempt, endpoints or typed failure.
+- `GL-W44-A02-CHANGE-04` uses A02-CHANGE-03. Prove both risk components
+  for a shifted continuous law and construct exact, fallback and
+  interrupted executions together with the observed adverse event.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
