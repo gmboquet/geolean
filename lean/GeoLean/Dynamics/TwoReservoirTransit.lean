@@ -188,6 +188,84 @@ theorem Event.preserves_nonnegative {event : Event} {model : Model} {inventory :
     exact ⟨Stocks.credit_nonnegative valid.1 pulse.direction amount,
       fun original member => valid.2 original (List.mem_of_mem_erase member)⟩
 
+inductive Failure where
+  | pulseNotAdmitted
+  | backwardsClock
+  | overdueReceipt
+  | duplicateDispatch
+  | insufficientStock
+  | unmatchedReceipt
+  deriving DecidableEq, Repr
+
+structure CheckedEvent (model : Model) (inventory : Inventory) (event : Event) : Type where
+  admitted : event.Valid model inventory
+
+private def Event.actionFailure (event : Event) (inventory : Inventory) : Failure :=
+  match event with
+  | .dispatch pulse =>
+    if pulse.original ∈ inventory.dispatched then .duplicateDispatch else .insufficientStock
+  | .receipt _ => .unmatchedReceipt
+
+def CheckedEvent.check (model : Model) (inventory : Inventory) (event : Event) :
+    Except Failure (CheckedEvent model inventory event) :=
+  if pulse : event.pulse.Valid model then
+    if clock : inventory.time ≤ event.time then
+      if due : inventory.NoOverdueAt event.time then
+        if action : event.ActionValid inventory then .ok ⟨pulse, clock, due, action⟩
+        else .error (event.actionFailure inventory)
+      else .error .overdueReceipt
+    else .error .backwardsClock
+  else .error .pulseNotAdmitted
+
+structure Inventory.Lineage (inventory : Inventory) : Prop where
+  unique_dispatches : inventory.dispatched.Nodup
+  unique_pending : (inventory.unsettled.map Pulse.original).Nodup
+  pending_dispatched : ∀ pulse ∈ inventory.unsettled, pulse.original ∈ inventory.dispatched
+
+theorem CheckedEvent.retains_lineage {model inventory event}
+    (checked : CheckedEvent model inventory event) (original : inventory.Lineage) :
+    (event.effect inventory).Lineage := by
+  cases event with
+  | dispatch pulse =>
+    have fresh : pulse.original ∉ inventory.dispatched := checked.admitted.2.2.2.1
+    have pending_fresh : pulse.original ∉ inventory.unsettled.map Pulse.original := by
+      intro claimed
+      obtain ⟨other, pending, exactKey⟩ := List.mem_map.mp claimed
+      exact fresh (exactKey ▸ original.pending_dispatched other pending)
+    refine ⟨List.nodup_cons.mpr ⟨fresh, original.unique_dispatches⟩,
+      List.nodup_cons.mpr ⟨pending_fresh, original.unique_pending⟩, fun other pending => ?_⟩
+    rcases List.mem_cons.mp pending with rfl | carried
+    · exact List.mem_cons_self
+    · exact List.mem_cons_of_mem _ (original.pending_dispatched other carried)
+  | receipt pulse =>
+    refine ⟨original.unique_dispatches, (List.erase_sublist.map Pulse.original).nodup original.unique_pending,
+      fun other pending => original.pending_dispatched other (List.mem_of_mem_erase pending)⟩
+
+theorem CheckedEvent.receipt_consumes_identity {model inventory pulse}
+    (checked : CheckedEvent model inventory (.receipt pulse)) (original : inventory.Lineage) :
+    pulse.original ∉ (inventory.deliver pulse).unsettled.map Pulse.original := by
+  have permutation := (List.perm_cons_erase checked.admitted.2.2.2).map Pulse.original
+  have unique : (pulse.original :: (inventory.deliver pulse).unsettled.map Pulse.original).Nodup :=
+    permutation.nodup_iff.mp original.unique_pending
+  exact (List.nodup_cons.mp unique).1
+
+theorem Event.retains_dispatch (event : Event) {inventory : Inventory} {key : SourceIndex}
+    (seen : key ∈ inventory.dispatched) : key ∈ (event.effect inventory).dispatched := by
+  cases event with
+  | dispatch pulse => exact List.mem_cons_of_mem pulse.original seen
+  | receipt _ => exact seen
+
+theorem CheckedEvent.preserves_due {model inventory event} (checked : CheckedEvent model inventory event) :
+    (event.effect inventory).NoOverdueAt (event.effect inventory).time := by
+  cases event with
+  | dispatch pulse =>
+    intro other member
+    rcases List.mem_cons.mp member with rfl | carried
+    · exact (Pulse.arrival_after_dispatch checked.admitted.1).le
+    · exact checked.admitted.2.2.1 other carried
+  | receipt pulse =>
+    exact fun pending member => checked.admitted.2.2.1 pending (List.mem_of_mem_erase member)
+
 #print axioms Stocks.debit_exact
 #print axioms Stocks.credit_exact
 #print axioms Inventory.launch_conserves
@@ -195,5 +273,9 @@ theorem Event.preserves_nonnegative {event : Event} {model : Model} {inventory :
 #print axioms Pulse.arrival_after_dispatch
 #print axioms Event.conserves
 #print axioms Event.preserves_nonnegative
+#print axioms CheckedEvent.retains_lineage
+#print axioms CheckedEvent.receipt_consumes_identity
+#print axioms Event.retains_dispatch
+#print axioms CheckedEvent.preserves_due
 
 end GeoLean.Dynamics.TwoReservoirTransit

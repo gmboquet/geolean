@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-PIL01-CHANGE-02"
+      "GL-W43-PIL01-CHANGE-03"
     ],
-    "exit_evidence": "Typed event replay and single-use original pulse invariants.",
-    "procedure": "Add executable event admission with typed refusals. Prove the pending list and retained dispatch history preserve distinct original identities and that a successful receipt removes its exact pending identity.",
+    "exit_evidence": "Executable proof-bearing history over all observed events and exact ordered settlement.",
+    "procedure": "Replay the complete ordered finite event list from the actual opening stock. Prove all event footprints preserve total, nonnegative physical stocks, unique retained original lineage, monotone clock and due-delivery obligation.",
     "source": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
-    "task": "GL-W43-PIL01-CHANGE-03"
+    "task": "GL-W43-PIL01-CHANGE-04"
   },
   "exact_dispatch_and_delivery_conservation": {
     "audit": {
@@ -57,6 +57,56 @@
     "source_sha256": "sha256:99ac3376e3dddae21c06cc35fc67a1f3c2767aa55b596dc836df24c831370ffb",
     "statement": "Both directions preserve the exact mass of settled stocks plus outstanding original cargo. A dispatch moves its actual amount out of its source stock into transit. A receipt moves that exact outstanding pulse into its designated destination.",
     "task": "GL-W43-PIL01-CHANGE-01"
+  },
+  "executable_event_single_use_custody": {
+    "audit": {
+      "GeoLean.Dynamics.TwoReservoirTransit.CheckedEvent.preserves_due": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.CheckedEvent.receipt_consumes_identity": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.CheckedEvent.retains_lineage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Event.retains_dispatch": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e108578509d56753e3d720a33aeb2ecc00576a6b",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43TransitLineage.olean PROJECT/lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+    "compiled_object_sha256": "sha256:4a24e9c5f636b27462e5554f8bc84f8d8534162c0d9703befb4359d6c0ecbfc0",
+    "depends_on": [
+      "GL-W43-PIL01-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+    "source_sha256": "sha256:b31848bb1326629ead52e885f564a227419be64df937502d965cf59cceaba5df",
+    "statement": "Executable event admission distinguishes bad pulse, clock, missed due event, duplicate, insufficient stock and unmatched receipts. Verified event lineage preserves unique original dispatch and pending keys, a receipt consumes one exact pending identity and earlier dispatches remain recorded.",
+    "task": "GL-W43-PIL01-CHANGE-03"
   },
   "format": "geolean-local-two-reservoir-transit/1",
   "scope": {
