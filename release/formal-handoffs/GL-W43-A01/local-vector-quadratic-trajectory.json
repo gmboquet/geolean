@@ -65,13 +65,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-A01-SCOPE",
-      "GL-W43-A01-CHANGE-05"
+      "GL-W43-A01-FIXTURE-POSITIVE"
     ],
-    "exit_evidence": "Original inputs replay in the Lean kernel and prove the requested final and interior bounds.",
-    "procedure": "Independently derive both exact midpoint and next states from rational RK2 arithmetic, retain separate original request and solver files, and test acceptance and continuous semantics for the exact selected trajectory.",
+    "exit_evidence": "Verified rejection of solver and request mutations without relying on a decode error for the arithmetic, endpoint or radius controls.",
+    "procedure": "Use the original JSON fixture to stage distinct changed-request and changed-stage packets. Retain the solver digests and apparent envelope wherever possible. Check exact typed refusals for model, clock, midpoint, foreign target and maximum radius.",
     "source": "tests/lean/accept/VectorQuadraticTrajectoryReplay.lean",
-    "task": "GL-W43-A01-FIXTURE-POSITIVE"
+    "task": "GL-W43-A01-FIXTURE-NEGATIVE"
   },
   "continuous_half_stage": {
     "audit": {
@@ -178,6 +177,53 @@
     "source_sha256": "sha256:dcb37db5a4974c4c7c8b814bfda6a378eafe82c5eeb45acd12d4e45bece8fb7e",
     "statement": "The separate exact request and original solver bytes are admitted through owned JSON decoding. The request selects the actual complete model, interval and demand. Accepted packets have correct midpoint formulas and stage provenance and give a proof over the exact requested final field and maximum error, conditional on the true solution premises.",
     "task": "GL-W43-A01-CHANGE-05"
+  },
+  "positive_original_trajectory": {
+    "audit": {
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.original_model_request_and_solver_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.original_outputs_bound_actual_in_box_solution": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VectorQuadraticTrajectoryReplayFixture.selected_radius_is_between_quarter_and_third": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "3c6f11434d692f7bb5b9dd5ffba7576f7aaaf03e",
+    "command": "lake env lean -j 1 --tstack=65536 --root=EVIDENCE -o W43QuadraticPositive.olean EVIDENCE/tests/lean/accept/VectorQuadraticTrajectoryReplay.lean",
+    "depends_on": [
+      "GL-W43-A01-SCOPE",
+      "GL-W43-A01-CHANGE-05"
+    ],
+    "diagnostic_sha256": "sha256:d409662f4952aa476e2da01e220e3aa0350d3cda53d8f700eac3c4d9de3db1ef",
+    "object_sha256": "sha256:44f4144589cb718046af45d99f25db04466850aca0bdf0f711aa2ba3d5ad3e54",
+    "original_sha256": {
+      "tests/fixtures/vector_quadratic_trajectory/request.json": "sha256:06ae8df1cddc64e7b9900770f80865a6c3fb7c7f6f437816861fffd340409b38",
+      "tests/fixtures/vector_quadratic_trajectory/solver.json": "sha256:9ce2daf76bf64f06ff5abc2388d59f061d17571f77a055cfc16094cd01f5400f"
+    },
+    "scope": "Separate original JSON request and stage packet are compiled through the executable replay. Both RK2 stages were derived using independent exact rational arithmetic. The actual rational radius is greater than 1/4 and at most 1/3. The accepted candidate bounds the actual continuous solution and selected endpoint when the original model premises hold.",
+    "source": "tests/lean/accept/VectorQuadraticTrajectoryReplay.lean",
+    "source_sha256": "sha256:2469362f4ce36921cdc64f792e4b0d733d34c66df7d19f723c8cd54bda70cfc6",
+    "task": "GL-W43-A01-FIXTURE-POSITIVE"
   },
   "scope": {
     "depends_on": [],

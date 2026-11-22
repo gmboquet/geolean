@@ -1551,10 +1551,14 @@ formal consumers and preserve original theorem statements and provenance.
   trajectory request and the original solver packet. Require the
   complete model, box, clock, scheme, exact endpoint and error cap.
   Export the original correspondence and conditional error proof.
-- `GL-W43-A01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-05. Retain
-  independent original request and solver documents for the exact
-  two-step trajectory. Derive both midpoint and final state vectors
-  independently and replay the 1/3 error demand.
+- `GL-W43-A01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-05. The
+  retained original request and exact solver stages replay in Lean.
+  Both midpoint and state vectors were derived independently. The
+  true accumulated radius exceeds 1/4 and fits the original 1/3
+  demand at the final state and along the path under the stated premises.
+- `GL-W43-A01-FIXTURE-NEGATIVE` uses the positive fixture. Refuse
+  changed model, clock or midpoint, foreign target and insufficient
+  allowed error. Use exact refusal tags.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
