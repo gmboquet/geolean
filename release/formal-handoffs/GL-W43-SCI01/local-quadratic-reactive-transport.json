@@ -1,0 +1,24 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W43-SCI01-SCOPE"
+    ],
+    "exit_evidence": "Proof of coercivity and residual enclosure for the nonlinear implicit equation with exact coupling to the concentration constraint.",
+    "procedure": "Formalize the exact backward Euler quadratic reaction using the actual duration, phase volume and reaction coefficient. Prove a computable residual controls the real dissolved mass error on the nonnegative domain without a small-step restriction.",
+    "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+    "task": "GL-W43-SCI01-CHANGE-01"
+  },
+  "format": "geolean-local-quadratic-reactive-transport/1",
+  "scope": {
+    "depends_on": [],
+    "input_contract": "geolean-quadratic-reactive-transport/1",
+    "remaining": [
+      "Independent scientific validation and eligible original case with physical units, reaction model, reset and grid authority.",
+      "Continuum spatial and temporal error and splitting/lag error against the original unsplit nonlinear PDE/ODE/DAE.",
+      "Broader stiff and coupled models, installed proof and the candidate-bound GL-W41-A01 and GL-W42-A03 handoffs."
+    ],
+    "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+    "statement": "Build a finite periodic upwind transport and stiff quadratic reaction split profile. The mobile mass obeys the selected implicit quadratic reaction at every substep. Product mass closes the local balance. Concentration is an algebraic variable tied to the active volume, which can reset at an exact declared boundary while conserving mass. The original partial discretization and selected clock are kept separate from the computed candidate and exact split reference.",
+    "task": "GL-W43-SCI01-SCOPE"
+  }
+}
