@@ -61,6 +61,7 @@ import GeoLean.Dynamics.ScientificScheduleSource
 import GeoLean.Dynamics.RegisteredFEMReplay
 import GeoLean.Dynamics.E2EForwardPublication
 import GeoLean.Statistics.ProcedureCoverage
+import GeoLean.Statistics.CompleteExecutionSource
 import GeoLean.Statistics.JointRisk
 import GeoLean.Statistics.DependentRiskSource
 import GeoLean.Statistics.ImportanceMomentSource

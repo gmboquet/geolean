@@ -51,14 +51,55 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W44-A02-CHANGE-02"
+      "GL-W44-A02-CHANGE-03"
     ],
-    "exit_evidence": "Original request and matched report bytes check to either a conditional-risk certificate or a realized-outcome certificate, with exact typed refusal of substituted scope or conclusion.",
-    "procedure": "Implement separate original conditional-risk and observed-execution requests and reports. Bind the original observed parameter, input and attempt identities and report endpoints or typed failure. Keep conclusions separate and retain exact decodes.",
-    "source": "lean/GeoLean/Statistics/CompleteExecutionSource.lean",
-    "task": "GL-W44-A02-CHANGE-03"
+    "exit_evidence": "The all-parameter theorem holds on the explicitly verified continuous family, with every retained execution branch represented.",
+    "procedure": "Prove both risk components for the translated continuous reference law and construct exact, conservative fallback and interrupted executions. Show the positive-probability missed-target branch.",
+    "source": "lean/GeoLean/Statistics/ContinuousCompleteExecution.lean",
+    "task": "GL-W44-A02-CHANGE-04"
   },
   "format": "geolean-local-complete-execution-work/1",
+  "original_risk_and_observed_reports": {
+    "audit": {
+      "GeoLean.Statistics.CompleteExecutionSource.OriginalObservedCertificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CompleteExecutionSource.OriginalRiskCertificate.conditional_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CompleteExecutionSource.OriginalRiskCertificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "1899af4153a6c459e4556075ad417dcf3c22f74f",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44CompleteExecutionSource.olean PROJECT/lean/GeoLean/Statistics/CompleteExecutionSource.lean",
+    "compiled_object_sha256": "sha256:18bc4fba3840334c5da748cc6e638cf25e56938734937c98c20c96950791a262",
+    "depends_on": [
+      "GL-W44-A02-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Statistics/CompleteExecutionSource.lean",
+    "source_sha256": "sha256:42eb41bb81a0e47fbd54fbf7b2069889a6b8ef3fd3916847a02f41604a6b7970",
+    "statement": "The public risk wire entry binds declared model and risk identities to exact source documents and gives only conditional all-parameter/execution coverage. The separate observed wire entry binds the exact parameter, input and attempt originals, preserves typed endpoints or failure reasons, and disallows extra conclusions.",
+    "task": "GL-W44-A02-CHANGE-03"
+  },
   "parameter_law_and_execution": {
     "audit": {
       "GeoLean.Statistics.CompleteExecution.Execution.failed_in_envelope": {
