@@ -345,11 +345,15 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-14` proves `buildExpLower_meaning_exact`. A
   successfully built exponential atom compares the two original typed
   expressions in the selected real environment.
-- `GL-W38-A01-CHANGE-15` depends on CHANGE-13 and CHANGE-14. Extend
-  `PredicateWireRegistry.lean` with an exponential predicate containing
-  dimensionless addition. Use fuel two for the core builder, refuse
-  fuel one and exact zero division, and audit an instantiated real
-  denotation with the original rational operands.
+- `GL-W38-A01-CHANGE-15` checks dimensionless addition in the original
+  exponential predicate. It admits fuel two, refuses fuel one and division
+  by zero, and recovers the real comparison `1 ≤ exp(3)`.
+  [Exponential fixture](../tests/lean/accept/PredicateWireRegistry.lean)
+- `GL-W38-A01-CHANGE-16` uses CHANGE-09 and CHANGE-15. In
+  `PropositionElaboration.lean`, invert a successful `elaborateStatement`
+  and apply `readStatement_exact`. Audit the original graph selection,
+  payload validity, and syntax fuel guarantee for every accepted
+  constructor.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

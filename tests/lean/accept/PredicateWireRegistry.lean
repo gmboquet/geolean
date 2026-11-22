@@ -1,4 +1,4 @@
-import GeoLean.Wire.Scientific.Claims.ClaimCompleteness
+import GeoLean.Wire.Scientific.Claims.CoreMeaning
 import GeoLean.Wire.Scientific.Claims.PropositionElaboration
 
 namespace GeoLean.PredicateWireRegistryFixture
@@ -76,11 +76,45 @@ theorem guarded_exp_invalid_terms_refused :
     checkedExp (.term (literal "1/1" length)) = false ∧
       checkedExp (.term divisionByZero) = false := by decide +kernel
 
+private def exponentialArgument : Json :=
+  callValue "q.add/v1" [literal "2/1" dimensionless, literal "1/1" dimensionless]
+
+private def exponentialClaim : RawProposition := .atom .expLower [.term exponentialArgument, quantity]
+
+theorem exponential_exact_core_fuel :
+    (elaborateCoreAtom 2 [] [] exponentialClaim).isSome = true ∧
+      (elaborateCoreAtom 1 [] [] exponentialClaim).isNone = true := by
+  decide +kernel
+
+theorem exponential_refuses_undefined_argument :
+    (elaborateCoreAtom 2 [] []
+      (.atom .expLower [.term divisionByZero, quantity])).isNone = true := by
+  decide +kernel
+
+theorem exponential_original_denotation (world : World) {result : (input : Json) × CoreAtom [] [] input}
+    (built : buildCoreAtom 2 [] [] exponentialClaim = some result) :
+    coreMeaning (by simp [Graph.UniqueEntries]) world (Guards.emptyEnv realModel) result.2 ↔
+      (1 : ℝ) ≤ Real.exp 3 := by
+  let first : Term [] (.quantity dimensionless) := .literal 2 dimensionless
+  let second : Term [] (.quantity dimensionless) := .literal 1 dimensionless
+  have fstWire : WireTerm (literal "2/1" dimensionless) (erase first) :=
+    .literal _ _ _ (rational_sound (by decide +kernel))
+  have sndWire : WireTerm (literal "1/1" dimensionless) (erase second) :=
+    .literal _ _ _ (rational_sound (by decide +kernel))
+  have source : WireTerm exponentialArgument (erase (.add first second)) := .binary .add fstWire sndWire
+  have meaning := buildExpLower_meaning_exact (by simp [Graph.UniqueEntries]) world (Guards.emptyEnv realModel)
+    (.add first second) second source sndWire built
+  norm_num [first, second, denote, realModel] at meaning ⊢
+  exact meaning
+
 #print axioms registered_signatures_round_trip
 #print axioms unknown_predicate_refused
 #print axioms wrong_reference_kind_refused
 #print axioms joint_failure_needs_event_and_risk
 #print axioms guarded_exp_terms_accept
 #print axioms guarded_exp_invalid_terms_refused
+#print axioms exponential_exact_core_fuel
+#print axioms exponential_refuses_undefined_argument
+#print axioms exponential_original_denotation
 
 end GeoLean.PredicateWireRegistryFixture
