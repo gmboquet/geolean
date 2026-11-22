@@ -1,5 +1,6 @@
 import GeoLean.Wire.Fields
-import Mathlib.Data.Real.Basic
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
+import Mathlib.MeasureTheory.Measure.Map
 import Mathlib.Tactic
 
 /-! Original-byte replay for one bounded temporal-target axis conversion.
@@ -214,6 +215,36 @@ theorem Axis.to_fromCanonicalReal (axis : Axis) (value : ℝ) :
   obtain ⟨_, unit, direction, _, _⟩ := axis
   cases unit <;> cases direction <;>
     norm_num [Axis.fromCanonicalReal, Axis.toCanonicalReal, Axis.scale, Axis.sign] <;> ring
+
+theorem Axis.continuous_toCanonicalReal (axis : Axis) : Continuous axis.toCanonicalReal := by
+  unfold Axis.toCanonicalReal
+  fun_prop
+
+theorem Axis.continuous_fromCanonicalReal (axis : Axis) : Continuous axis.fromCanonicalReal := by
+  unfold Axis.fromCanonicalReal
+  fun_prop
+
+/-- The real conversion retains the original epoch and orientation of each axis. -/
+noncomputable def Axis.convertReal (source destination : Axis) : ℝ → ℝ :=
+  destination.fromCanonicalReal ∘ source.toCanonicalReal
+
+theorem Axis.continuous_convertReal (source destination : Axis) :
+    Continuous (source.convertReal destination) :=
+  destination.continuous_fromCanonicalReal.comp source.continuous_toCanonicalReal
+
+theorem Axis.canonical_convertReal (source destination : Axis) :
+    destination.toCanonicalReal ∘ source.convertReal destination = source.toCanonicalReal := by
+  funext value
+  exact destination.to_fromCanonicalReal (source.toCanonicalReal value)
+
+/-- The selected law represents the same actual uncertainty in canonical time. -/
+theorem Axis.map_canonical_converted_law (source destination : Axis)
+    (law : MeasureTheory.Measure ℝ) :
+    MeasureTheory.Measure.map destination.toCanonicalReal
+        (MeasureTheory.Measure.map (source.convertReal destination) law) =
+      MeasureTheory.Measure.map source.toCanonicalReal law := by
+  rw [MeasureTheory.Measure.map_map destination.continuous_toCanonicalReal.measurable
+    (source.continuous_convertReal destination).measurable, source.canonical_convertReal destination]
 
 def Interval.realSupport (bounds : Interval) : Set ℝ :=
   Set.Icc (bounds.lower : ℝ) (bounds.upper : ℝ)
@@ -444,6 +475,9 @@ theorem OriginalCertificate.sound {packet limits requested}
 #print axioms Axis.fromCanonicalReal_rational
 #print axioms Axis.from_toCanonicalReal
 #print axioms Axis.to_fromCanonicalReal
+#print axioms Axis.continuous_convertReal
+#print axioms Axis.canonical_convertReal
+#print axioms Axis.map_canonical_converted_law
 #print axioms Axis.toCanonicalReal_le_forward
 #print axioms Axis.toCanonicalReal_le_reverse
 #print axioms Axis.image_realSupport

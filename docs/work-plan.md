@@ -772,9 +772,12 @@ formal consumers and preserve original theorem statements and provenance.
   Independent changes to its epoch, endpoint, and kind are refused.
   [Temporal support fixture](../tests/lean/accept/TemporalTargetSource.lean)
 - `GL-W38-SCI01-CHANGE-05` depends on CHANGE-01 and CHANGE-04.
-  In `General/TemporalTargetSource.lean`, factor the continuous
-  real map through the exact source and destination axes. Prove
-  that it preserves the actual canonical uncertainty measure.
+  The exact continuous axis conversion preserves the canonical
+  pushforward of every supplied original uncertainty measure.
+- `GL-W38-SCI01-CHANGE-06` depends on CHANGE-03 and CHANGE-05. In
+  `General/TemporalTargetSource.lean`, retain the exact axes of the
+  original accepted packet and combine its real support and actual
+  canonical-law identities under the selected original measure.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

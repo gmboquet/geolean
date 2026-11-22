@@ -1,12 +1,54 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W38-SCI01-CHANGE-03",
+      "GL-W38-SCI01-CHANGE-05"
+    ],
+    "exit_evidence": "The audited byte-level theorem connects the exact accepted axes to both real temporal support and actual selected uncertainty measure.",
+    "procedure": "Invert the existing accepted original conversion to retain the exact source axis and selected destination axis. Use both axes to derive the original packet's actual support and canonical-law identities under a selected original measure.",
+    "source": "lean/GeoLean/General/TemporalTargetSource.lean",
+    "task": "GL-W38-SCI01-CHANGE-06"
+  },
+  "exact_temporal_measure_pushforward": {
+    "audit": {
+      "GeoLean.General.TemporalTargetSource.Axis.canonical_convertReal": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.Axis.continuous_convertReal": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.Axis.map_canonical_converted_law": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "b3bac229c281241ce52887a9ff4986cec12a941e",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38TemporalLawPinned.olean PROJECT/lean/GeoLean/General/TemporalTargetSource.lean",
+    "compiled_object_sha256": "sha256:9685cae9f90cc845645ff2923eaf96159a0e02e5dbfc897359749f36fe92aea7",
+    "depends_on": [
       "GL-W38-SCI01-CHANGE-01",
       "GL-W38-SCI01-CHANGE-04"
     ],
-    "exit_evidence": "The audited measure identity preserves the actual supplied law under coordinate conversion and leaves law selection and scientific adequacy as premises.",
-    "procedure": "Define the real raw-coordinate map between original axes by inverse and forward composition. Prove its continuity and canonical factorization. For any selected original uncertainty measure, prove equality of the actual canonical pushforward before and after conversion.",
     "source": "lean/GeoLean/General/TemporalTargetSource.lean",
+    "source_sha256": "sha256:973d636716e7d4c288eb7ab8ef35ebc0cbf7d9672ebc42651f027c19c7e528f6",
+    "statement": "The original affine axes define a continuous coordinate conversion, and every selected real uncertainty measure yields exactly the same actual canonical pushforward before and after conversion.",
     "task": "GL-W38-SCI01-CHANGE-05"
   },
   "format": "geolean-local-formal-scope/0.1",
