@@ -1,4 +1,4 @@
-import GeoLean.General.ScientificTypes
+import GeoLean.General.SourceCorrespondence
 
 namespace GeoLean.TypedTensorContractionFixture
 open GeoLean.General
@@ -114,6 +114,29 @@ theorem zero_tensor_columns_refused :
       tensor.rowDomain tensor.columnDomain).isNone = true := by
   decide +kernel
 
+private def originalFrame := "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+private def originalDomain := "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+private def originalWireSource : SourceIndex := ⟨"original-vector-type-document", 173⟩
+
+private def vectorWire (frame : String) (axes : List Int) : GeoLean.Wire.Value :=
+  .object [("domain", .string originalDomain), ("frame", .string frame), ("length", .integer 2),
+    ("tag", .string "vector"), ("unit", .array (axes.map GeoLean.Wire.Value.integer))]
+
+private def originalAxes : List Int := [0, 0, 1, 0, 0, 0, 0]
+
+theorem original_wire_vector_indices_retained :
+    VectorType.decodeOriginal originalWireSource (vectorWire originalFrame originalAxes) =
+      some {vector with source := originalWireSource, frame := originalFrame, domain := originalDomain} := by
+  decide +kernel
+
+theorem malformed_original_wire_frame_refused :
+    (VectorType.decodeOriginal originalWireSource (vectorWire "foreign-frame" originalAxes)).isNone = true := by
+  decide +kernel
+
+theorem malformed_original_wire_dimension_refused :
+    (VectorType.decodeOriginal originalWireSource (vectorWire originalFrame [0, 0, 1, 0, 0, 0])).isNone = true := by
+  decide +kernel
+
 #print axioms original_vector_check_retains_indices_and_carrier
 #print axioms zero_original_vector_extent_refused
 #print axioms contraction_selects_exact_type
@@ -127,5 +150,8 @@ theorem zero_tensor_columns_refused :
 #print axioms original_nonsquare_tensor_exact_coordinates
 #print axioms zero_tensor_rows_refused
 #print axioms zero_tensor_columns_refused
+#print axioms original_wire_vector_indices_retained
+#print axioms malformed_original_wire_frame_refused
+#print axioms malformed_original_wire_dimension_refused
 
 end GeoLean.TypedTensorContractionFixture
