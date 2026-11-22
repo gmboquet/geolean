@@ -1,0 +1,1 @@
+First component of the independently selected affine model.

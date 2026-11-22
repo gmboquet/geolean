@@ -1,0 +1,1 @@
+Selected model-conditional Bernoulli product law, with parameter in [0,1].

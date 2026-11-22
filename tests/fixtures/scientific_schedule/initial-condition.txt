@@ -1,0 +1,1 @@
+Independent selected initial state [1,0].

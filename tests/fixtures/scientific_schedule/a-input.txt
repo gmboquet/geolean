@@ -1,0 +1,1 @@
+Input signal received at the first component.

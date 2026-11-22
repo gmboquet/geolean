@@ -1,0 +1,1 @@
+Both exact stages use matrix [[1/2,1/4],[1/4,1/2]] and offset [0,0].

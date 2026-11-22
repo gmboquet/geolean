@@ -1,0 +1,1 @@
+Fixed count 2, component 0, full fallback support [0,1], numerical cap 1/16, radius 3/4.

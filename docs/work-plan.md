@@ -1923,10 +1923,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-LANG01-DF04-CHANGE-08` uses DF04-CHANGE-07. Strict replay
   decodes exact submitted attempt and checkpoint histories. Dependent
   evidence retains every original and the selected typed dispatch.
-- `GL-W43-LANG01-DF04-CHANGE-09` uses DF04-CHANGE-08. Replay the
-  two-component temporal history with a retained stale exchange, failed
-  solve and missing draw. Verify independently calculated answers and
-  both separate nontemporal outcomes.
+- `GL-W43-LANG01-DF04-CHANGE-09` uses DF04-CHANGE-08. Four exact original
+  cases retain the temporal stale exchange and both failure patterns,
+  plus separate real static feasibility. Audit independent numeric outcomes.
+- `GL-W43-LANG01-DF04-CHANGE-10` uses DF04-CHANGE-09. Refuse changed scope,
+  ports, initial state, time, attempts, effects and resources, and false
+  statistical or static results. Preserve all original positive outcomes.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
