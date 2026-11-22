@@ -504,10 +504,13 @@ formal consumers and preserve original theorem statements and provenance.
   rectangle is closed and measurable in its real coordinate frame.
 - `GL-W38-A01-CHANGE-64` depends on CHANGE-63. The exact real
   rectangle is compact and retains its original lower corner.
-- `GL-W38-A01-CHANGE-65` depends on CHANGE-64. In
-  `tests/lean/accept/RectangularDomainSource.lean`, check the actual
-  real boundary point and compact region. Refuse a changed point under
-  the same exact original bounds.
+- `GL-W38-A01-CHANGE-65` depends on CHANGE-64. The exact compact
+  real rectangle contains the boundary point (2, √2). Changing only
+  its second coordinate to 7/2 is refused.
+- `GL-W38-A01-CHANGE-66` depends on CHANGE-64 and CHANGE-65. In
+  `General/ScientificTypes.lean`, relate the actual original
+  rectangle to the pointwise finite-coordinate interval. Prove its
+  original product-of-widths Lebesgue volume, including degeneracy.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
