@@ -65,13 +65,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A05-CHANGE-04",
-      "GL-W38-A05-CHANGE-02"
+      "GL-W38-A05-CHANGE-05",
+      "GL-W38-A05-CHANGE-03"
     ],
-    "exit_evidence": "A named exact Lebesgue pushforward formula with the original determinant and translation.",
-    "procedure": "Apply the pinned Lebesgue matrix transport theorem and translation invariance to the exact finite coordinate map. Express the actual pushforward factor using the original rational determinant.",
+    "exit_evidence": "An audited determinant-scaled change-of-variables identity for the actual real field integral.",
+    "procedure": "Use the exact mapped volume and finite-chart measurability to prove the real Lebesgue integral of an integrable field composed with the chart has the original determinant factor.",
     "source": "lean/GeoLean/General/PhysicalChart.lean",
-    "task": "GL-W38-A05-CHANGE-05"
+    "task": "GL-W38-A05-CHANGE-06"
   },
   "finite_chart_matrix": {
     "audit": {
@@ -116,6 +116,39 @@
     "task": "GL-W38-A05-CHANGE-04"
   },
   "format": "geolean-local-physical-chart/1",
+  "lebesgue_chart_pushforward": {
+    "audit": {
+      "GeoLean.General.PhysicalChart.Chart.continuous_realMapFin": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.map_volume_fin": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "0487f5a3c6823099295e2c12b765a3083cbd4190",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ChartVolumePinned.olean PROJECT/lean/GeoLean/General/PhysicalChart.lean",
+    "compiled_object_sha256": "sha256:999724cd9afabdbbbc1c530143d02f57ebb62100fd923437bb2ceb974945747c",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-04",
+      "GL-W38-A05-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_sha256": "sha256:ca081b39d9bef73b75ae5c01a9c45e0757f596f46b6b5833e4f89f7123278187",
+    "statement": "The actual two-axis Lebesgue measure transported by the affine chart equals the original Lebesgue measure scaled by the reciprocal absolute determinant. The added translation preserves the Lebesgue factor.",
+    "task": "GL-W38-A05-CHANGE-05"
+  },
   "real_chart_coordinates": {
     "audit": {
       "GeoLean.General.PhysicalChart.Chart.continuous_realMap": {

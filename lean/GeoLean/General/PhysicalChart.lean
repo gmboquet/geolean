@@ -2,6 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import Mathlib.MeasureTheory.Measure.Map
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
@@ -153,6 +154,26 @@ theorem Chart.realMatrix_det (chart : Chart) :
 theorem Chart.realMatrix_det_ne_zero (chart : Chart) : chart.realMatrix.det ≠ 0 := by
   rw [chart.realMatrix_det]
   exact_mod_cast chart.jacobian_nonzero
+
+theorem Chart.continuous_realMapFin (chart : Chart) : Continuous chart.realMapFin := by
+  exact (LinearMap.continuous_on_pi chart.realMatrix.toLin').add continuous_const
+
+/-- The actual Lebesgue pushforward retains the absolute determinant factor. -/
+theorem Chart.map_volume_fin (chart : Chart) :
+    Measure.map chart.realMapFin (volume : Measure (Fin 2 → ℝ)) =
+      ENNReal.ofReal |(chart.matrix.det : ℝ)⁻¹| • volume := by
+  let linear := chart.realMatrix.toLin'
+  let translate : (Fin 2 → ℝ) → Fin 2 → ℝ := fun point => point + chart.realTranslation
+  have shape : chart.realMapFin = translate ∘ linear := rfl
+  have measurableLinear : Measurable (linear : (Fin 2 → ℝ) → Fin 2 → ℝ) :=
+    (LinearMap.continuous_on_pi linear).measurable
+  have measurableTranslation : Measurable translate := measurable_id.add measurable_const
+  have scaled := Real.map_matrix_volume_pi_eq_smul_volume_pi chart.realMatrix_det_ne_zero
+  rw [shape, ← Measure.map_map measurableTranslation measurableLinear, scaled, Measure.map_smul]
+  change ENNReal.ofReal |chart.realMatrix.det⁻¹| •
+      Measure.map (fun point => point + chart.realTranslation) volume =
+    ENNReal.ofReal |(chart.matrix.det : ℝ)⁻¹| • volume
+  rw [map_add_right_eq_self, chart.realMatrix_det]
 
 def Chart.inverseMap (chart : Chart) (physical : Vector2) : Vector2 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
@@ -524,6 +545,8 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Chart.realMapFin_pair
 #print axioms Chart.realMatrix_det
 #print axioms Chart.realMatrix_det_ne_zero
+#print axioms Chart.continuous_realMapFin
+#print axioms Chart.map_volume_fin
 #print axioms Chart.inverseMap_map
 #print axioms Chart.signed_volume_orientation
 #print axioms Chart.gradient_pullback
