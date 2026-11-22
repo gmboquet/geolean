@@ -2114,9 +2114,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A03-CHANGE-01` uses A03-SCOPE. Distinct original protected
   attempts bind every input, method and scientific warrant. Each attempt
   has exactly one selected risk ticket, and its inputs exclude development.
-- `GL-W44-A03-CHANGE-02` uses A03-CHANGE-01. Bound the failure of any
-  enrolled data-dependent selector on the same-law union and prove
-  idempotence for repeated use of an already charged event.
+- `GL-W44-A03-CHANGE-02` uses A03-CHANGE-01. A conditional claim issued by
+  any enrolled data-dependent selector is covered by the same charged
+  original-event union. Reusing an event preserves that union.
+- `GL-W44-A03-CHANGE-03` uses A03-CHANGE-02. Transport the registered
+  stopping and importance risk warrants onto their exact events and
+  shared law. Keep independent actual-sampling evidence separate.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
