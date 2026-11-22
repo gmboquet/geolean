@@ -134,6 +134,11 @@ formal consumers and preserve original theorem statements and provenance.
   restored copy. Approval of a new standalone release environment remains
   open.
   [macOS restore record](../release/formal-handoffs/GL-ENV-MACOS/historical-bundle-restore.json)
+- `GL-ENV-MACOS-CHANGE-02` makes the standard GeoLean check command
+  build the trajectory readout and registered posterior audit imports.
+  With those two objects absent initially, the command rebuilt them and
+  passed the complete standalone suite.
+  [Standalone audit build evidence](../release/formal-handoffs/GL-ENV-MACOS/standalone-audit-build.json)
 - `GL-KERNEL-POLICY-SCOPE` selects method source and object identity for
   each verifier-owned compiler invocation. `GL-KERNEL-POLICY-CHANGE-01`
   pins the source before invocation, checks it on return, and publishes a
