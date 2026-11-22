@@ -2185,8 +2185,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-RSI01-CHANGE-06` uses RSI01-CHANGE-05. Thirty typed refusals
   cover original blocks, scope, chronology, failed receipt and ordinal
   reuse, risk arithmetic and issuance through inadmissible dispositions.
-- `GL-W44-RSI01-LOCAL-AUDIT` uses RSI01-CHANGE-06. Rehash every original,
-  account for all reserved ordinals and audit the exact proof outputs.
+- `GL-W44-RSI01-LOCAL-AUDIT` uses RSI01-CHANGE-06. The exact candidate
+  binds 57 original files, two reports, 30 typed refusals and the
+  selected-risk counterexample. Actual physical blocks, independent
+  chronology and deployment conditional validity remain open.
+- `GL-W44-SCI01-SCOPE` selects original shared archive, chronology,
+  calibration, observation and forcing lineage for a single joint
+  interpretation with variable resolution, censoring and adaptive reuse.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
