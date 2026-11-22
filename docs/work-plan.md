@@ -960,8 +960,11 @@ formal consumers and preserve original theorem statements and provenance.
   The scoped local audit records five original comparison and span
   declarations with independent adverse controls.
 - `GL-W38-LANG01-CHANGE-07` depends on CHANGE-01 and CHANGE-06.
-  Prove exact reference context for original quantity endpoints under
-  the existing interval type and checked denotation.
+  The existing checked pure interval retains exact quantity contexts
+  and numeric denotation.
+- `GL-W38-LANG01-CHANGE-08` depends on CHANGE-07. In the typed
+  context fixture, check actual ordered endpoints and refuse a changed
+  time and reversed endpoints separately.
 - `GL-W38-PIL01-SCOPE` selects exact formal forecast-issue,
   input-availability, and target-availability chronology. The
   host's custody and authenticated clock evidence remain separate inputs.
