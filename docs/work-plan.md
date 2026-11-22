@@ -956,9 +956,13 @@ formal consumers and preserve original theorem statements and provenance.
   [Clocked availability scope](../release/formal-handoffs/GL-W38-PIL01/local-clocked-availability.json)
 - `GL-W38-PIL01-CHANGE-01` depends on SCOPE. The total checker
   compares only the three exact original roles on their common clock.
-- `GL-W38-PIL01-CHANGE-02` depends on CHANGE-01. In
-  `General/AuthorityEffects.lean`, retain each original milestone and
-  its source and derive exact input-before-target chronology.
+- `GL-W38-PIL01-CHANGE-02` depends on CHANGE-01. All three original
+  role-typed events and common clocks are retained. The input strictly
+  precedes the target.
+- `GL-W38-PIL01-CHANGE-03` depends on CHANGE-01 and CHANGE-02.
+  In `tests/lean/accept/ForecastChronologySource.lean`, check the exact
+  issue with valid availability and three independent wrong-clock or
+  chronology controls.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

@@ -986,8 +986,8 @@
     "lean/GeoLean/General/AuthorityEffects.lean": {
       "source": "scicert/proofs/SciCert/General/AuthorityEffects.lean",
       "upstream_sha256": "cbf987c6cd545f4a816f411f10934adc5bbb94411e87a797fdbf1ef262fbe0cc",
-      "standalone_sha256": "3cbc72e4324a6ad3937520d8fdf71dcc9d1ec5c3ba6772c459af9f01f6411ae3",
-      "adaptation": "Check exact pilot forecast availability roles, common original clock, and chronological order."
+      "standalone_sha256": "9b3e658be65051be97a4c8710e16204487cbf62a74ac3798c43b24ab22976017",
+      "adaptation": "Check exact pilot forecast availability roles, common original clock, and chronological order. Retain all original pilot forecast chronology fields and derive exact input-before-target order."
     },
     "lean/GeoLean/General/E2EDiffusionMean.lean": {
       "source": "scicert/proofs/SciCert/General/E2EDiffusionMean.lean",
