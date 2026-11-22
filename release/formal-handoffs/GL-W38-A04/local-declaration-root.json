@@ -145,6 +145,25 @@
     "statement": "The five registered operation tags select exactly their declared operation, and unknown tags are refused. The actual original calculation relation retains both the tag and its operand fields.",
     "task": "GL-W38-A04-CHANGE-07"
   },
+  "checked_matrix_symbols": {
+    "checked_constants": 113,
+    "command": "lake env lean -j 1 --tstack=65536 -o W38MatrixSymbols.olean tests/lean/accept/DeclarationRootMatrix.lean",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-09",
+      "GL-W38-A04-CHANGE-04",
+      "GL-W38-A01-CHANGE-44"
+    ],
+    "diagnostic_sha256": "sha256:e2e49a69bf1f7e9a77d9a92c4bc0d2a28d3964277d9a897e6598a93ffde0ef33",
+    "fixture": "tests/lean/accept/DeclarationRootMatrix.lean",
+    "fixture_sha256": "sha256:4e2a71f2859de2d762be1a362cd86ac7b1a364eb6a6b5e005ae2d9b4abb587fe",
+    "matrix": "release/formal-handoffs/GL-W38-A04/declaration-root-matrix.json",
+    "matrix_sha256": "sha256:781b223ac1ef5452d09e33925119e5b38f9bfa339b369f7fc214a822733f1c92",
+    "object_sha256": "sha256:150ee7fbdd484ce45d132fc7226071d2cc000c8a9234f68a512a50f3ca1bbc8f",
+    "registered_constructors": 21,
+    "scope": "Every current Lean declaration, adapter and consumer-root name resolves. Each row records the outstanding proof and installed evidence.",
+    "source_revision": "637e20a09f4f052989bcb137e90788a034cdad2e",
+    "task": "GL-W38-A04-CHANGE-10"
+  },
   "constructor_inventory": {
     "base_revision": "4c270ac29f88bca7235afa66b495006a6ee1b6b2",
     "coverage": "One row per registered constructor in original registry order, with actual declarations, existing proof adapters, consumer roots, and the missing obligations.",
@@ -159,14 +178,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-09",
-      "GL-W38-A04-CHANGE-04",
-      "GL-W38-A01-CHANGE-44"
+      "GL-W38-A04-CHANGE-10",
+      "GL-W38-A01-CHANGE-38"
     ],
-    "exit_evidence": "A machine-checked original-to-root vocabulary with explicit remaining substantive evidence.",
-    "procedure": "Resolve and compile Lean checks for every current declaration, adapter, and consumer root in the matrix. Replace relative labels with exact qualified names and retain the scope of each remaining binding.",
-    "source": "release/formal-handoffs/GL-W38-A04/declaration-root-matrix.json",
-    "task": "GL-W38-A04-CHANGE-10"
+    "exit_evidence": "A named consumer-root bridge from the admitted result type to the actual typed contraction value.",
+    "procedure": "Use exact accepted contraction typing to construct actual values in the selected result carrier. Prove each returned coordinate is the original tensor-vector sum and update the tensor matrix row.",
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "task": "GL-W38-A04-CHANGE-11"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",

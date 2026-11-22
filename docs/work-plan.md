@@ -550,10 +550,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A04-CHANGE-09` checks the original point plus difference
   and the real result. The fixtures reject a changed reading, changed
   origin, and unknown operation.
-- `GL-W38-A04-CHANGE-10` uses CHANGE-09, CHANGE-04, and the W38-A01
-  boundary fixture. Resolve the matrix's declaration, adapter, and root
-  names to exact Lean constants. Compile their names, and retain the
-  open mathematical or installed bindings in each row.
+- `GL-W38-A04-CHANGE-10` resolves 113 exact Lean names across all 21
+  matrix rows. Each row retains its unresolved proof and installed
+  correspondence.
+  [Matrix declaration checks](../tests/lean/accept/DeclarationRootMatrix.lean)
+- `GL-W38-A04-CHANGE-11` uses CHANGE-10 and the W38-A01 contraction
+  fixture. In `General/SourceCorrespondence.lean`, connect the accepted
+  result type to actual vector values of that type. Prove the exact
+  original coordinate sum and update its consumer-root row.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)

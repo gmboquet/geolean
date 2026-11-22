@@ -9,9 +9,9 @@
         {
           "source": "lean/GeoLean/Scientific/MeasureSource.lean",
           "reads": [
-            "dimension?",
-            "type?",
-            "canonicalDimension?"
+            "GeoLean.Scientific.MeasureSource.dimension?",
+            "GeoLean.Scientific.MeasureSource.type?",
+            "GeoLean.Scientific.MeasureSource.canonicalDimension?"
           ],
           "input": "Seven ordered bounded integer SI axes",
           "adapter_proofs": [
@@ -25,10 +25,10 @@
         {
           "source": "lean/GeoLean/Scientific/TypedFEMSource.lean",
           "reads": [
-            "declaration?",
-            "type?",
-            "integral?",
-            "mean?"
+            "GeoLean.Scientific.TypedFEMSource.declaration?",
+            "GeoLean.Scientific.TypedFEMSource.type?",
+            "GeoLean.Scientific.TypedFEMSource.integral?",
+            "GeoLean.Scientific.TypedFEMSource.mean?"
           ],
           "input": "Seven ordered rational texts for each declaration and quantity dimension",
           "adapter_proofs": [
@@ -45,8 +45,8 @@
         {
           "source": "lean/GeoLean/Scientific/UnitScaleSource.lean",
           "reads": [
-            "claim?",
-            "witness?"
+            "GeoLean.Scientific.UnitScaleSource.claim?",
+            "GeoLean.Scientific.UnitScaleSource.witness?"
           ],
           "input": "Original rational bases and dimension with bounded integer witness powers",
           "adapter_proofs": [
@@ -60,7 +60,7 @@
         {
           "source": "lean/GeoLean/Scientific/UnitFEMMeanSource.lean",
           "reads": [
-            "claim?"
+            "GeoLean.Scientific.UnitFEMMeanSource.claim?"
           ],
           "input": "Seven ordered rational texts in the original units field and typed base claim",
           "adapter_proofs": [
@@ -80,18 +80,18 @@
       "declaration": "GeoLean.General.ResolvedAffineUnit",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
-        "MeasureSource.unit?",
-        "Measures.toReference",
-        "MeasureSource.datum?",
-        "MeasureCalculation.Claim.denotation"
+        "GeoLean.Scientific.MeasureSource.unit?",
+        "GeoLean.Scientific.Measures.toReference",
+        "GeoLean.Scientific.MeasureSource.datum?",
+        "GeoLean.Scientific.MeasureCalculation.Claim.denotation"
       ],
       "existing_adapters": [
-        "MeasureSource.affineUnitBytes_exact",
-        "MeasureSource.decodedUnit_reference_roundtrip",
-        "MeasureSource.datum_exact",
-        "MeasureSource.datum_reference_source",
-        "MeasureSource.calculation_original_source",
-        "MeasureSource.calculation_original_bytes_sound"
+        "GeoLean.Scientific.MeasureSource.affineUnitBytes_exact",
+        "GeoLean.Scientific.MeasureSource.decodedUnit_reference_roundtrip",
+        "GeoLean.Scientific.MeasureSource.datum_exact",
+        "GeoLean.Scientific.MeasureSource.datum_reference_source",
+        "GeoLean.Scientific.MeasureSource.calculation_original_source",
+        "GeoLean.Scientific.MeasureSource.calculation_original_bytes_sound"
       ],
       "open": "Bind the exact installed original calculation request and physical interpretation to the same candidate."
     },
@@ -100,11 +100,11 @@
       "declaration": "GeoLean.General.CoordinateFrame",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
-        "TypedFEMSource.declaration?",
-        "FEMContext.Context"
+        "GeoLean.Scientific.TypedFEMSource.declaration?",
+        "GeoLean.Scientific.FEMContext.Context"
       ],
       "existing_adapters": [
-        "TypedFEMSource.declaration_axes_sound"
+        "GeoLean.Scientific.TypedFEMSource.declaration_axes_sound"
       ],
       "open": "Link the declared parent and orientation to an actual invertible frame map and checked domain."
     },
@@ -113,12 +113,12 @@
       "declaration": "GeoLean.General.VectorType",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
-        "VectorType.Carrier",
-        "TensorType.contractValue"
+        "GeoLean.General.VectorType.Carrier",
+        "GeoLean.General.TensorType.contractValue"
       ],
       "existing_adapters": [
-        "VectorType.substitute_preserves_shape",
-        "TensorType.contractValue_coordinate"
+        "GeoLean.General.VectorType.substitute_preserves_shape",
+        "GeoLean.General.TensorType.contractValue_coordinate"
       ],
       "open": "Bind original vector fields and values to the selected finite carrier and frame."
     },
@@ -127,13 +127,13 @@
       "declaration": "GeoLean.General.TensorType",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
-        "TensorType.contract?",
-        "TensorType.contractValue"
+        "GeoLean.General.TensorType.contract?",
+        "GeoLean.General.TensorType.contractValue"
       ],
       "existing_adapters": [
-        "TensorType.contract_exact",
-        "TensorType.contract_indices",
-        "TensorType.contractValue_coordinate"
+        "GeoLean.General.TensorType.contract_exact",
+        "GeoLean.General.TensorType.contract_indices",
+        "GeoLean.General.TensorType.contractValue_coordinate"
       ],
       "open": "Bind the original tensor coefficients and declared row and column indices to the installed contraction."
     },
@@ -142,11 +142,11 @@
       "declaration": "GeoLean.General.Domain",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
-        "RectangularDomain.membership",
-        "FEM.Source.Family.Model.domain"
+        "GeoLean.General.RectangularDomain.membership",
+        "GeoLean.FEM.Source.Family.Model.domain"
       ],
       "existing_adapters": [
-        "RectangularDomain.fromBounds_exact"
+        "GeoLean.General.RectangularDomain.fromBounds_exact"
       ],
       "open": "Connect exact framed rational bounds to the domain used by the selected variational root."
     },
@@ -155,11 +155,11 @@
       "declaration": "GeoLean.General.PhysicalChart",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
-        "General.PhysicalChart.Chart.map",
-        "General.PhysicalChart.Chart.inverseMap"
+        "GeoLean.General.PhysicalChart.Chart.map",
+        "GeoLean.General.PhysicalChart.Chart.inverseMap"
       ],
       "existing_adapters": [
-        "General.PhysicalChart.Chart.inverseMap_map"
+        "GeoLean.General.PhysicalChart.Chart.inverseMap_map"
       ],
       "open": "Bind the original chart matrices and full source and destination frames to the checked inverse."
     },
@@ -168,12 +168,12 @@
       "declaration": "GeoLean.General.BoundedAffinePhysicalChart",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
-        "BoundedAffinePhysicalChart.change_of_variables",
-        "BoundedAffinePhysicalChart3.change_of_variables"
+        "GeoLean.General.BoundedAffinePhysicalChart.change_of_variables",
+        "GeoLean.General.BoundedAffinePhysicalChart3.change_of_variables"
       ],
       "existing_adapters": [
-        "PhysicalChart.jacobian_positive",
-        "PhysicalChart.physicalVolume_eq"
+        "GeoLean.General.PhysicalChart.jacobian_positive",
+        "GeoLean.General.PhysicalChart.physicalVolume_eq"
       ],
       "open": "Bind the physical chart variant and calibration to the original frame, bounds and installed measure consumer."
     },
@@ -182,11 +182,11 @@
       "declaration": "GeoLean.General.TypedBoundary",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
-        "PhysicalModel.typedBoundary",
-        "FEM.DirichletGraph.Space"
+        "GeoLean.General.PhysicalModel.typedBoundary",
+        "GeoLean.FEM.DirichletGraph.Space"
       ],
       "existing_adapters": [
-        "TypedBoundary.dirichlet_unit"
+        "GeoLean.General.TypedBoundary.dirichlet_unit"
       ],
       "open": "Prove exact region semantics and trace or flux membership for the original boundary conditions."
     },
@@ -195,10 +195,9 @@
       "declaration": "GeoLean.General.ScientificSpace",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
-        "ProbabilityLaw.parameterSpace",
-        "ProbabilityLaw.sampleSpace"
+        "GeoLean.General.ProbabilityLaw.parameterSpace",
+        "GeoLean.General.ProbabilityLaw.sampleSpace"
       ],
-      "existing_adapters": [],
       "open": "Construct the actual function and measurement carriers for a selected original space declaration."
     },
     {
@@ -206,11 +205,11 @@
       "declaration": "GeoLean.General.FunctionSpace",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
-        "FunctionNorm",
-        "FEM.DirichletGraph.Space"
+        "GeoLean.General.FunctionNorm",
+        "GeoLean.FEM.DirichletGraph.Space"
       ],
       "existing_adapters": [
-        "FunctionNorm.energy_requires_h1"
+        "GeoLean.General.FunctionNorm.energy_requires_h1"
       ],
       "open": "Bind the original domain and regularity declaration to the actual Sobolev or weak-divergence membership."
     },
@@ -219,12 +218,12 @@
       "declaration": "GeoLean.General.FunctionNorm",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
-        "FEMContext.Field.energy",
-        "FEMContext.Field.l2"
+        "GeoLean.Scientific.FEMContext.Field.energy",
+        "GeoLean.Scientific.FEMContext.Field.l2"
       ],
       "existing_adapters": [
-        "FunctionNorm.energy_weight_positive",
-        "L2SquaredTransport.physicalWeight_positive"
+        "GeoLean.General.FunctionNorm.energy_weight_positive",
+        "GeoLean.General.L2SquaredTransport.physicalWeight_positive"
       ],
       "open": "Bind the original weight and norm declaration to the actual carrier and norm operator."
     },
@@ -233,12 +232,12 @@
       "declaration": "GeoLean.General.RandomVariable",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
-        "Scientific.Predicates.experimentSample",
-        "Scientific.Predicates.experimentLaw"
+        "GeoLean.Scientific.Predicates.experimentSample",
+        "GeoLean.Scientific.Predicates.experimentLaw"
       ],
       "existing_adapters": [
-        "Scientific.Predicates.experimentSample_eq",
-        "Scientific.Predicates.experiment_sample_mean"
+        "GeoLean.Scientific.Predicates.experimentSample_eq",
+        "GeoLean.Scientific.Predicates.experiment_sample_mean"
       ],
       "open": "Bind a selected original variable, its output space and its measurability to the actual law."
     },
@@ -247,11 +246,11 @@
       "declaration": "GeoLean.General.ProbabilityLaw",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
-        "Scientific.Predicates.experimentLaw",
-        "Scientific.Predicates.MeanCoverage"
+        "GeoLean.Scientific.Predicates.experimentLaw",
+        "GeoLean.Scientific.Predicates.MeanCoverage"
       ],
       "existing_adapters": [
-        "Scientific.Predicates.meanCoverage_all_executions"
+        "GeoLean.Scientific.Predicates.meanCoverage_all_executions"
       ],
       "open": "Identify the original parameter space, probability law and support with the selected declared law family."
     },
@@ -260,11 +259,11 @@
       "declaration": "GeoLean.General.ConstitutiveLaw",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
-        "ConstitutiveLaw.flux_unit_from_contraction",
-        "SteadyConservation"
+        "GeoLean.General.ConstitutiveLaw.flux_unit_from_contraction",
+        "GeoLean.General.SteadyConservation"
       ],
       "existing_adapters": [
-        "ConstitutiveLaw.flux_unit_from_contraction"
+        "GeoLean.General.ConstitutiveLaw.flux_unit_from_contraction"
       ],
       "open": "Connect the original material operator and driving field to the actual weak form."
     },
@@ -273,12 +272,12 @@
       "declaration": "GeoLean.General.SteadyConservation",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
-        "PhysicalModel.process",
-        "FEM.Variational.Problem.IsSolution"
+        "GeoLean.General.PhysicalModel.process",
+        "GeoLean.FEM.Variational.Problem.IsSolution"
       ],
       "existing_adapters": [
-        "SteadyConservation.source_matches_divergence",
-        "PhysicalModel.process_is_declared"
+        "GeoLean.General.SteadyConservation.source_matches_divergence",
+        "GeoLean.General.PhysicalModel.process_is_declared"
       ],
       "open": "Bind the original source, flux divergence and boundary conditions to the variational equation."
     },
@@ -287,12 +286,12 @@
       "declaration": "GeoLean.General.PhysicalModel",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
-        "VariationalModel.solutionSet",
-        "FEMContext.target"
+        "GeoLean.General.VariationalModel.solutionSet",
+        "GeoLean.Scientific.FEMContext.target"
       ],
       "existing_adapters": [
-        "PhysicalModel.process_is_declared",
-        "VariationalModel.solutionSet"
+        "GeoLean.General.PhysicalModel.process_is_declared",
+        "GeoLean.General.VariationalModel.solutionSet"
       ],
       "open": "Bind the original model declaration and governing problem to a selected physical interpretation."
     },
@@ -301,12 +300,12 @@
       "declaration": "GeoLean.General.ResolvedVariationalTarget",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
-        "ResolvedVariationalTarget.values",
-        "VariationalModel.outputTarget"
+        "GeoLean.General.ResolvedVariationalTarget.values",
+        "GeoLean.General.VariationalModel.outputTarget"
       ],
       "existing_adapters": [
-        "ResolvedVariationalTarget.nonunique_requires_setValued",
-        "ResolvedVariationalTarget.actual_solution_exists"
+        "GeoLean.General.ResolvedVariationalTarget.nonunique_requires_setValued",
+        "GeoLean.General.ResolvedVariationalTarget.actual_solution_exists"
       ],
       "open": "Bind the installed original output map and target mode to the source model and actual physical world."
     },
@@ -315,12 +314,12 @@
       "declaration": "GeoLean.General.TypedQoi",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
-        "VariationalModel.outputTarget",
-        "FEM.Source.Integral.Claim.target"
+        "GeoLean.General.VariationalModel.outputTarget",
+        "GeoLean.FEM.Source.Integral.Claim.target"
       ],
       "existing_adapters": [
-        "TypedQoi.target_unit",
-        "Scientific.TypedFEM.IntegralClaim.target_after_numerical_update"
+        "GeoLean.General.TypedQoi.target_unit",
+        "GeoLean.Scientific.TypedFEM.IntegralClaim.target_after_numerical_update"
       ],
       "open": "Bind the original declared functional to its actual field evaluator and reference measure."
     },
@@ -329,12 +328,12 @@
       "declaration": "GeoLean.General.Transport",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
-        "Scientific.VariationalTransport.Transport.solutionSet",
-        "ResolvedVariationalTarget.transportOutput"
+        "GeoLean.Scientific.VariationalTransport.Transport.solutionSet",
+        "GeoLean.General.ResolvedVariationalTarget.transportOutput"
       ],
       "existing_adapters": [
-        "Scientific.VariationalTransport.Transport.outputTarget_image",
-        "ResolvedVariationalTarget.transportOutput_exact"
+        "GeoLean.Scientific.VariationalTransport.Transport.outputTarget_image",
+        "GeoLean.General.ResolvedVariationalTarget.transportOutput_exact"
       ],
       "open": "Bind the selected physical frame, measure and operator transport to checked original calibration witnesses."
     },
@@ -343,12 +342,12 @@
       "declaration": "GeoLean.General.World",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
-        "VariationalRealization",
-        "ResolvedVariationalTarget.world_realizes_value"
+        "GeoLean.General.VariationalRealization",
+        "GeoLean.General.ResolvedVariationalTarget.world_realizes_value"
       ],
       "existing_adapters": [
-        "admitted_world_is_nonempty",
-        "ResolvedVariationalTarget.world_realizes_value"
+        "GeoLean.General.admitted_world_is_nonempty",
+        "GeoLean.General.ResolvedVariationalTarget.world_realizes_value"
       ],
       "open": "Bind the physical realization and original assumptions to independent evidence authority."
     }
