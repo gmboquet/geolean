@@ -1,4 +1,92 @@
 {
+  "actual_uniform_average_original_fixture": {
+    "audit": {
+      "GeoLean.TemporalTargetSourceFixture.accepted_original_temporal_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.actual_uniform_window_mean_preserved": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.changed_averaging_loss_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.changed_converted_endpoint_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.changed_converted_kind_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.changed_original_epoch_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.original_packet_preserves_real_two_point_law": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.original_uncertainty_atoms_are_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "da982c12d877e9f97152aae7a3ec731aac738650",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38TemporalAverageFixture.olean tests/lean/accept/TemporalTargetSource.lean",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-04",
+      "GL-W38-SCI01-CHANGE-08"
+    ],
+    "diagnostic_sha256": "sha256:e47ae632de0e93816dfbcf5291a430fd4101db7d34bd296a422919dfc6068eea",
+    "object_sha256": "sha256:6357800344822b430bb6591874105e5717eb29f15c268dbfed52f42501e892b7",
+    "scope": "The exact original averaged-state packet preserves the actual constant-field mean seven over the original positive 50-year canonical region. Changing only the loss identity is refused.",
+    "source": "tests/lean/accept/TemporalTargetSource.lean",
+    "source_sha256": "sha256:649068b49775fde02860df1bafa6d88c9f9d9121421b88bf212c52739e601dc0",
+    "task": "GL-W38-SCI01-CHANGE-09"
+  },
   "actual_uniform_canonical_average": {
     "audit": {
       "GeoLean.General.TemporalTargetSource.decodeBytes_uniformCanonicalMean_exact": {
@@ -25,13 +113,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-SCI01-CHANGE-04",
-      "GL-W38-SCI01-CHANGE-08"
+      "GL-W38-SCI01-CHANGE-03",
+      "GL-W38-SCI01-CHANGE-09"
     ],
-    "exit_evidence": "The pinned fixture proves the actual original/converted mean and independent loss-identity refusal.",
-    "procedure": "Add a raw averaged-state conversion with an explicit registered operator and loss tag. Evaluate a constant canonical field over the positive bounded original time interval, and refuse a changed loss declaration.",
-    "source": "tests/lean/accept/TemporalTargetSource.lean",
-    "task": "GL-W38-SCI01-CHANGE-09"
+    "exit_evidence": "The audited original-byte mean theorem requires actual field integrability and operator association, with positive finite support derived from original admission.",
+    "procedure": "Prove that every accepted averaged-state packet has strictly positive finite original canonical Lebesgue support from the exact axes and strictly increasing original bounds. Discharge the positive-measure premise of the averaged-state mean theorem.",
+    "source": "lean/GeoLean/General/TemporalTargetSource.lean",
+    "task": "GL-W38-SCI01-CHANGE-10"
   },
   "exact_temporal_measure_pushforward": {
     "audit": {
