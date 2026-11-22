@@ -1914,9 +1914,12 @@ formal consumers and preserve original theorem statements and provenance.
   uses the checked terminal response and numerical budget. Failed solves
   retain original draws and use full-support fallback. A missing original
   draw produces an explicit incomplete result.
-- `GL-W43-LANG01-DF04-CHANGE-06` uses DF04-CHANGE-05. Prove denominator,
-  realized interval and separately conditional repetition coverage for a
-  completed statistic under the declared Bernoulli law and risk premises.
+- `GL-W43-LANG01-DF04-CHANGE-06` uses DF04-CHANGE-05. Prove that the
+  reported interval includes every original attempt in its denominator.
+  A separate coverage theorem uses the selected law and risk premises.
+- `GL-W43-LANG01-DF04-CHANGE-07` uses DF04-CHANGE-06. Decode the original
+  independent selection with strict separate temporal and static field
+  sets. Retain the original model, stage ports, budgets and attempt plan.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
