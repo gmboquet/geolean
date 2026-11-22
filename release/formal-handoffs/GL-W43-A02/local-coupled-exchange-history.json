@@ -1,12 +1,53 @@
 {
-  "continuation": {
+  "actual_exchange_step": {
+    "audit": {
+      "GeoLean.Dynamics.CoupledExchangeHistory.Model.amplify_mono": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.CoupledExchangeHistory.Model.exact_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.CoupledExchangeHistory.Model.step_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "aedaebc3f718ca171fe5c9f360080c62b2b9edfc",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43ExchangeStep.olean PROJECT/lean/GeoLean/Dynamics/CoupledExchangeHistory.lean",
+    "compiled_object_sha256": "sha256:a60d24fd08301528997a334f0cdcceb26abcd3f8650397cd650c14186701c4fc",
     "depends_on": [
       "GL-W43-A02-SCOPE"
     ],
-    "exit_evidence": "Named theorem relating the actual candidate stage to the unique exact step, with all error channels weighted by the admitted model.",
-    "procedure": "Derive the two exact affine equations and prove a componentwise error bound from the original consumed values. Keep the marginal solver residual and opposite-field mismatch as separate factors.",
     "source": "lean/GeoLean/Dynamics/CoupledExchangeHistory.lean",
+    "source_sha256": "sha256:39185479dbd4376dceb4eed5bc80f5e65a92df241963784f09e361787031d851",
+    "statement": "The rational source model determines a unique affine reference update. The direct candidate residual is computed from the actual consumed values. The weighted peer mismatch and both previous-state errors enter the per-direction bound using the actual signed model coefficients.",
     "task": "GL-W43-A02-CHANGE-01"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W43-A02-CHANGE-01"
+    ],
+    "exit_evidence": "Named channel and total bounds that can be iterated over actual consecutive stage observations.",
+    "procedure": "Propagate the independent initial, solver and interface error vectors through the absolute rows. Use the one-step inequality to prove the aggregate bound while preserving every channel.",
+    "source": "lean/GeoLean/Dynamics/CoupledExchangeHistory.lean",
+    "task": "GL-W43-A02-CHANGE-02"
   },
   "format": "geolean-local-coupled-exchange-history/1",
   "scope": {

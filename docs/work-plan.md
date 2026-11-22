@@ -1571,9 +1571,13 @@ formal consumers and preserve original theorem statements and provenance.
   interface values. Keep the direct solver, initial and interface
   discrepancy channels separate across the admitted clock.
   [Coupled exchange scope](../release/formal-handoffs/GL-W43-A02/local-coupled-exchange-history.json)
-- `GL-W43-A02-CHANGE-01` uses SCOPE. Derive the actual coupled
-  equations and prove the componentwise error inequality for the
-  exact step, including the discrepancy in the consumed interface.
+- `GL-W43-A02-CHANGE-01` uses SCOPE. Prove the unique exact
+  component equations and bound candidate error from the actual
+  consumed values. Retain the absolute coefficient on each previously
+  uncertain state and on each admitted interface discrepancy.
+- `GL-W43-A02-CHANGE-02` uses CHANGE-01. Propagate the initial,
+  solver and interface discrepancy vectors independently through
+  the absolute model rows and prove their total bound.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
