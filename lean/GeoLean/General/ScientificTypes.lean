@@ -394,6 +394,23 @@ theorem FunctionNorm.energy_requires_h1 {space : FunctionSpace} (norm : Function
     (energy : norm.kind = .energy) : space.regularity = .sobolevH1 :=
   norm.regularity_valid energy
 
+/-- A successful norm check preserves the selected source and complete weight declaration. -/
+theorem FunctionNorm.check_source {source : SourceIndex} {space : FunctionSpace} {kind : NormKind}
+    {weight : Option ℚ} {result : FunctionNorm space}
+    (accepted : check source space kind weight = some result) :
+    result.source = source ∧ result.kind = kind ∧ result.weight = weight := by
+  unfold check at accepted
+  split at accepted
+  · cases accepted
+    exact ⟨rfl, rfl, rfl⟩
+  · contradiction
+
+theorem FunctionNorm.checked_energy_requires_h1 {source : SourceIndex} {space : FunctionSpace}
+    {weight : Option ℚ} {result : FunctionNorm space}
+    (accepted : check source space .energy weight = some result) :
+    space.regularity = .sobolevH1 :=
+  result.energy_requires_h1 (check_source accepted).2.1
+
 /-- Squared L2 weights scale by the chart Jacobian. Unsquared norms require a
 separate square-root type and are deliberately not constructed here. -/
 structure L2SquaredTransport {domain : Domain} (space : FunctionSpace)
@@ -1121,6 +1138,8 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms FunctionNorm.check_accepts
 #print axioms FunctionNorm.energy_weight_positive
 #print axioms FunctionNorm.energy_requires_h1
+#print axioms FunctionNorm.check_source
+#print axioms FunctionNorm.checked_energy_requires_h1
 #print axioms ConstitutiveLaw.flux_unit_from_contraction
 #print axioms SteadyConservation.source_matches_divergence
 #print axioms PhysicalModel.process_is_declared
