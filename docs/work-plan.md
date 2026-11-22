@@ -574,8 +574,11 @@ formal consumers and preserve original theorem statements and provenance.
   CHANGE-86. The versioned tensor preserves exact source, axes,
   independent references and the actual checked finite matrix carrier.
 - `GL-W38-A01-CHANGE-88` depends on CHANGE-80 and CHANGE-87.
-  Replay a versioned nonsquare declaration and independently reject
-  malformed original row and column references.
+  The exact versioned nonsquare declaration preserves all original
+  indices. Malformed row and column frames are refused separately.
+- `GL-W38-A01-CHANGE-89` depends on CHANGE-83 and CHANGE-86
+  through CHANGE-88. Audit the vector and tensor source paths, checked
+  finite carriers, and remaining installed correspondence.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
