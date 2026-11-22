@@ -504,6 +504,22 @@ inductive ConstitutiveProcess where
   | fourierConduction | darcyFlow
   deriving DecidableEq
 
+def ConstitutiveProcess.stateUnit : ConstitutiveProcess → GeoLean.Dimension
+  | .fourierConduction => {temperature := 1}
+  | .darcyFlow => GeoLean.length
+
+def ConstitutiveProcess.drivingUnit : ConstitutiveProcess → GeoLean.Dimension
+  | .fourierConduction => {length := -1, temperature := 1}
+  | .darcyFlow => {}
+
+def ConstitutiveProcess.materialUnit : ConstitutiveProcess → GeoLean.Dimension
+  | .fourierConduction => {length := 1, mass := 1, time := -3, temperature := -1}
+  | .darcyFlow => GeoLean.velocity
+
+def ConstitutiveProcess.fluxUnit : ConstitutiveProcess → GeoLean.Dimension
+  | .fourierConduction => {mass := 1, time := -3}
+  | .darcyFlow => GeoLean.velocity
+
 /-- Scalar Fourier/Darcy constitutive types. Numerical material positivity,
 physical adequacy and PDE residuals are separate obligations. -/
 structure ConstitutiveLaw where
@@ -522,20 +538,52 @@ structure ConstitutiveLaw where
   output_frame : material.rowFrame = flux.frame
   output_domain : material.rowDomain = flux.domain
   output_extent : material.rows = flux.length
-  state_unit : state.unit = match process with
-    | .fourierConduction => { temperature := 1 : GeoLean.Dimension }
-    | .darcyFlow => GeoLean.length
-  driving_unit : driving.unit = match process with
-    | .fourierConduction => { length := -1, temperature := 1 : GeoLean.Dimension }
-    | .darcyFlow => { : GeoLean.Dimension }
-  material_unit : material.unit = match process with
-    | .fourierConduction => { length := 1, mass := 1, time := -3, temperature := -1 : GeoLean.Dimension }
-    | .darcyFlow => GeoLean.velocity
-  flux_unit : flux.unit = match process with
-    | .fourierConduction => { mass := 1, time := -3 : GeoLean.Dimension }
-    | .darcyFlow => GeoLean.velocity
+  state_unit : state.unit = process.stateUnit
+  driving_unit : driving.unit = process.drivingUnit
+  material_unit : material.unit = process.materialUnit
+  flux_unit : flux.unit = process.fluxUnit
   flux_product : flux.unit = material.unit.product driving.unit
   deriving DecidableEq
+
+/-- Admit the original four types only when the scalar process and contraction agree. -/
+def ConstitutiveLaw.check (source : SourceIndex) (process : ConstitutiveProcess)
+    (state driving : VectorType) (material : TensorType) (flux : VectorType) :
+    Option ConstitutiveLaw :=
+  if valid :
+    (state.length = 1 ∧ driving.length = 1 ∧ flux.length = 1) ∧
+    driving.frame = state.frame ∧ driving.domain = state.domain ∧
+    material.columnFrame = driving.frame ∧ material.columnDomain = driving.domain ∧
+    material.columns = driving.length ∧ material.rowFrame = flux.frame ∧
+    material.rowDomain = flux.domain ∧ material.rows = flux.length ∧
+    state.unit = process.stateUnit ∧ driving.unit = process.drivingUnit ∧
+    material.unit = process.materialUnit ∧ flux.unit = process.fluxUnit ∧
+    flux.unit = material.unit.product driving.unit then
+    let ⟨scalar, drivingFrame, drivingDomain, inputFrame, inputDomain, inputExtent,
+      outputFrame, outputDomain, outputExtent, stateUnit, drivingUnit, materialUnit,
+      fluxUnit, fluxProduct⟩ := valid
+    some {
+      source := source
+      process := process
+      state := state
+      driving := driving
+      material := material
+      flux := flux
+      scalar := scalar
+      driving_frame := drivingFrame
+      driving_domain := drivingDomain
+      input_frame := inputFrame
+      input_domain := inputDomain
+      input_extent := inputExtent
+      output_frame := outputFrame
+      output_domain := outputDomain
+      output_extent := outputExtent
+      state_unit := stateUnit
+      driving_unit := drivingUnit
+      material_unit := materialUnit
+      flux_unit := fluxUnit
+      flux_product := fluxProduct
+    }
+  else none
 
 theorem ConstitutiveLaw.flux_unit_from_contraction (law : ConstitutiveLaw) :
     law.flux.unit = law.material.unit.product law.driving.unit :=
@@ -1194,6 +1242,7 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms FunctionNorm.energy_requires_h1
 #print axioms FunctionNorm.check_source
 #print axioms FunctionNorm.checked_energy_requires_h1
+#print axioms ConstitutiveLaw.check
 #print axioms ConstitutiveLaw.flux_unit_from_contraction
 #print axioms SteadyConservation.source_matches_divergence
 #print axioms PhysicalModel.process_is_declared
