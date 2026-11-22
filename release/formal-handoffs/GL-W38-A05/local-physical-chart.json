@@ -1,14 +1,46 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W38-A05-SCOPE"
+      "GL-W38-A05-CHANGE-01"
     ],
-    "exit_evidence": "A kernel-audited real affine chart ready to supply measurable transport.",
-    "procedure": "Define the exact two-axis real coordinate map from the checked rational matrix and translation. Prove agreement on rational source coordinates and continuity.",
+    "exit_evidence": "A named mathematical measure pushforward with exact source preimage correspondence.",
+    "procedure": "Push an arbitrary original real-coordinate measure through the exact chart with Measure.map. Prove measurable target-set masses equal original preimage masses and source-null preimages give target-null sets.",
     "source": "lean/GeoLean/General/PhysicalChart.lean",
-    "task": "GL-W38-A05-CHANGE-01"
+    "task": "GL-W38-A05-CHANGE-02"
   },
   "format": "geolean-local-physical-chart/1",
+  "real_chart_coordinates": {
+    "audit": {
+      "GeoLean.General.PhysicalChart.Chart.continuous_realMap": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.realMap_rational": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "2f678170740d6c73915eb8a91af2a5eccf9a35be",
+    "build_command": "lake build +GeoLean.General.PhysicalChart +GeoLean.Scientific.MeasureSource",
+    "compiled_object_sha256": "sha256:55eeeaa37d36e56895b70f405a597721673db10dcc97e0dab90a797fb36142f8",
+    "depends_on": [
+      "GL-W38-A05-SCOPE"
+    ],
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_sha256": "sha256:8d544bd8e1777d6e2b34e0aa7574b67a7bde735ee717bddc6780ff8af04cba43",
+    "statement": "The actual affine chart acts continuously on real coordinate pairs and agrees exactly with its original rational coordinate map under the real embedding.",
+    "task": "GL-W38-A05-CHANGE-01"
+  },
   "scope": {
     "check": "W38-A05",
     "local_transport_audit": {

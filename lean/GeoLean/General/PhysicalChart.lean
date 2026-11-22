@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import Mathlib.Topology.Instances.Real.Lemmas
 
 /-! Bounded two-dimensional affine physical charts.
 
@@ -83,6 +84,20 @@ structure Chart where
 def Chart.map (chart : Chart) (source : Vector2) : Vector2 where
   x := (chart.matrix.apply source).x + chart.translation.x
   y := (chart.matrix.apply source).y + chart.translation.y
+
+/-- The exact rational affine entries act on real coordinates. -/
+def Chart.realMap (chart : Chart) (source : ℝ × ℝ) : ℝ × ℝ :=
+  ((chart.matrix.a : ℝ) * source.1 + (chart.matrix.b : ℝ) * source.2 + (chart.translation.x : ℝ),
+   (chart.matrix.c : ℝ) * source.1 + (chart.matrix.d : ℝ) * source.2 + (chart.translation.y : ℝ))
+
+theorem Chart.realMap_rational (chart : Chart) (source : Vector2) :
+    chart.realMap ((source.x : ℝ), (source.y : ℝ)) =
+      (((chart.map source).x : ℝ), ((chart.map source).y : ℝ)) := by
+  simp [Chart.realMap, Chart.map, Matrix2.apply]
+
+theorem Chart.continuous_realMap (chart : Chart) : Continuous chart.realMap := by
+  unfold Chart.realMap
+  fun_prop
 
 def Chart.inverseMap (chart : Chart) (physical : Vector2) : Vector2 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
@@ -445,6 +460,8 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 
 #print axioms Matrix2.inverse_mul
 #print axioms Matrix2.mul_inverse
+#print axioms Chart.realMap_rational
+#print axioms Chart.continuous_realMap
 #print axioms Chart.inverseMap_map
 #print axioms Chart.signed_volume_orientation
 #print axioms Chart.gradient_pullback
