@@ -257,6 +257,14 @@ formal consumers and preserve original theorem statements and provenance.
   16 named outcomes from the positive and adverse replays. It identifies
   the checked imports and the scope of the guard, context, and effect
   premises. The candidate handoff remains open.
+- `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
+  and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` owns
+  `lean/GeoLean/Wire/IEEE.lean`. Prove both directions of signed decoding
+  with the exact original width, sign bit, and unsigned magnitude
+  decoder. Keep signed zero in the decoded value. Build
+  `+GeoLean.Wire.IEEE` and audit the equivalence before extending the
+  enclosure and CSR results. The candidate and cross-platform installed
+  correspondence remain separate obligations.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect
