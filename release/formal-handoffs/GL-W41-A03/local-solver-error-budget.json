@@ -42,11 +42,11 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W41-A03-FIXTURE-POSITIVE",
-      "GL-W41-A03-CHANGE-03"
+      "GL-W41-A03-REPLAY-POSITIVE",
+      "GL-W41-A03-REPLAY-NEGATIVE"
     ],
-    "procedure": "Change one channel to unresolved while keeping the same solver proof. Separately prove that the true boundary difference cannot carry a zero radius and that an incorrect decomposition cannot use the total budget statement.",
-    "task": "GL-W41-A03-FIXTURE-NEGATIVE"
+    "procedure": "Compare exact proof source and fixture identities and note that attribution of physical errors and large sparse profiling require separate selected evidence.",
+    "task": "GL-W41-A03-AUDIT"
   },
   "exact_original_algebraic_channel": {
     "audit": {
@@ -72,6 +72,76 @@
     "task": "GL-W41-A03-CHANGE-03"
   },
   "format": "geolean-local-solver-error-budget/1",
+  "negative_fixture": {
+    "audit": {
+      "GeoLean.SolverErrorBudgetFixture.changed_reference_cannot_reuse_original_decomposition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SolverErrorBudgetFixture.every_unresolved_channel_refuses_original_total": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SolverErrorBudgetFixture.exact_original_algebraic_radius": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SolverErrorBudgetFixture.exact_total_radius": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SolverErrorBudgetFixture.nonzero_boundary_cannot_supply_zero_allowance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SolverErrorBudgetFixture.verified_total_coordinate_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "30524e83c947ed890539b78ff5a73912da2d77d3",
+    "command": "Under the pinned Lake environment and isolated GeoLean import tree containing the exact SolverCertificates.olean, lean -j 1 --tstack=65536 --root=w41-evidence -o W41SolverBudgetNegative.olean w41-evidence/tests/lean/accept/SolverErrorBudget.lean",
+    "depends_on": [
+      "GL-W41-A03-FIXTURE-POSITIVE",
+      "GL-W41-A03-CHANGE-03"
+    ],
+    "diagnostic_sha256": "sha256:d3c3a72534f9171cea9b032efccad03f0b6cfaafa1c53b247a15af5854bb536e",
+    "object_sha256": "sha256:f22d0d36797a646792463b7918016ccf6b244b0588356a42503254408b297b1d",
+    "scope": "Replacing any of the seven channel proofs with unresolved refuses total admission despite the remaining original witnesses. The actual negative boundary contribution cannot have a zero allowance. A changed reference does not satisfy the original decomposition.",
+    "source": "tests/lean/accept/SolverErrorBudget.lean",
+    "source_sha256": "sha256:751396e9de89d349396b5d1fa6a2bec3c806cbfa26f0a455df29540d35ce266f",
+    "task": "GL-W41-A03-FIXTURE-NEGATIVE"
+  },
   "positive_fixture": {
     "audit": {
       "GeoLean.SolverErrorBudgetFixture.exact_original_algebraic_radius": {
