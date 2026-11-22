@@ -2047,8 +2047,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-SEQUENCE-CHANGE-06` uses SEQUENCE-CHANGE-05. Fourteen
   original controls refuse wrong temporal authority, risk, variance,
   output type or source identity. Both original proofs remain valid.
-- `GL-W44-A01-SEQUENCE-AUDIT` uses SEQUENCE-CHANGE-06. Bind exact
-  original laws, scope, stopping pair, verifier and reference outcomes.
+- `GL-W44-A01-SEQUENCE-AUDIT` uses SEQUENCE-CHANGE-06. The exact
+  original all-times and stopped certificates both apply at risk 1/20.
+  The valid threshold rule stops at zero or two with probability 1/2 each.
+- `GL-W44-A01-CONFORMAL-SCOPE` uses SEQUENCE-AUDIT. Bind exact original
+  training, calibration, test and exchangeable score law to the existing
+  rank and cutoff theorems. Plan tied and full-set references and controls.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
