@@ -413,17 +413,38 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-61",
-      "GL-W38-A01-CHANGE-73"
+      "GL-W38-A01-CHANGE-74"
     ],
-    "exit_evidence": "The audited theorem retains the complete original transport identity and refuses an inconsistent original index. Actual model/field transport remains a separate premise.",
-    "procedure": "Add a total checker for the existing model transport declaration. Match original dimensions and all four explicit frame, domain, law and boundary maps. Prove that acceptance retains the exact named maps and original model indices.",
-    "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-A01-CHANGE-74"
+    "exit_evidence": "The audited original transport fixture preserves the exact selection and refuses changed map and dimension.",
+    "procedure": "Use the original Fourier model and a destination model with a distinct frame, domain, law and boundary source identity. Check all exact selected nonidentity maps and refuse a foreign domain and an incompatible dimension independently.",
+    "source": "tests/lean/accept/ConstitutiveLawSource.lean",
+    "task": "GL-W38-A01-CHANGE-75"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
   ],
+  "exact_original_model_transport_maps": {
+    "audit": {
+      "GeoLean.General.Transport.check_maps": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "78b7e5526d0f19af1441081e0eecee7938a52144",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38TransportCheckPinned.olean PROJECT/lean/GeoLean/General/ScientificTypes.lean",
+    "compiled_object_sha256": "sha256:d5787130d7ada06e238ba648f48c076236364091d9f3700a756f23210b20100b",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-61",
+      "GL-W38-A01-CHANGE-73"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:13c5a49cebd5159eedd92019c6084b56b80a83eb25c868dcc15b35e358f7462a",
+    "statement": "The total transport check retains the exact four original maps and source/destination model indices. It explicitly checks dimensions and frame, domain, law and boundary identities.",
+    "task": "GL-W38-A01-CHANGE-74"
+  },
   "exp_lower_fuel": {
     "audit": {
       "GeoLean.Scientific.Claims.elaborateExpLower_fuel_exact": {
