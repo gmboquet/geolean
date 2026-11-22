@@ -1,0 +1,1 @@
+{"components":{"ancestry_error":"1/40","calibration_error":"1/20","forcing_error":"1/20","instrument_error":"0/1","intercept":"1/1","slope":"-1/1","window":{"lower":"0/1","upper":"19/20"}},"dating":{"bytes":82,"sha256":"sha256:036f18848cbcf338efa94adf531dbd24f3ddb7dc95c4bed6e107bea1461dd45f"},"kind":"reference_selected_transfer"}

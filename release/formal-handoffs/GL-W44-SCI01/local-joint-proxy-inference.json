@@ -42,12 +42,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W44-SCI01-CHANGE-04"
+      "GL-W44-SCI01-CHANGE-05"
     ],
-    "exit_evidence": "Original projected outputs retain all scope and an explicit empty projection, while conditional coverage applies only with complete same-world premises.",
-    "procedure": "Create three original products from two physical units. Retain ranged, one-sided and missing observations and an independently selected incompatible original. Prove the continuous shared-age and shared-error model for the applicable reference and check exact adaptive bound.",
+    "exit_evidence": "Every independent source or conclusion substitution returns the intended typed refusal while both originals still replay.",
+    "procedure": "Test shared archive splitting, changed temporal and error origins, role reuse, substituted attempt order or projection, unsupported use of missing or conflicting rows, incorrect joint risk and promoted actual-study claims.",
     "source": "tests/lean/accept/JointProxyStudy.lean",
-    "task": "GL-W44-SCI01-CHANGE-05"
+    "task": "GL-W44-SCI01-CHANGE-06"
   },
   "dated_and_censored_affine_projection": {
     "audit": {
@@ -123,6 +123,57 @@
     "task": "GL-W44-SCI01-CHANGE-04"
   },
   "format": "geolean-local-joint-proxy-inference-work/1",
+  "original_continuous_shared_proxy_reference": {
+    "audit": {
+      "GeoLean.JointProxyStudyFixture.conflict_retains_empty_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.JointProxyStudyFixture.original_adaptive_projection_risk": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.JointProxyStudyFixture.original_late_draw_misses_the_selected_projection": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.JointProxyStudyFixture.originals_share_age_but_have_distinct_information": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d4d3d04006704cf03261884611558dabc0fed15f",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44ProxyStudyFixture.olean tests/lean/accept/JointProxyStudy.lean",
+    "depends_on": [
+      "GL-W44-SCI01-CHANGE-04"
+    ],
+    "diagnostic_sha256": "sha256:f48b2f61aaac999f404b8029644e2388dce188aa4877c8968219f9670efa28d6",
+    "object_sha256": "sha256:6ff4e2289768a0a5e161c11685f8626c2441c774e0a11f12456a799471ea1b6e",
+    "scope": "The two exact original requests retain a ranged reading, a one-sided reading, a missing reading and a separately selected conflicting point. Three products retain two enrolled physical units and one informative unit. The shared continuous source and correlated signed disturbances give conditional selection risk 3/10. The late draw and the incompatible point both retain adverse evidence.",
+    "source": "tests/lean/accept/JointProxyStudy.lean",
+    "source_sha256": "sha256:6111fff5d993c47f754d30e2a4b42ddc7fc8d5e332ef264528e7f8e706282a6c",
+    "task": "GL-W44-SCI01-CHANGE-05"
+  },
   "scope": {
     "contract": "geolean-joint-proxy-inference-request/1",
     "depends_on": [],
