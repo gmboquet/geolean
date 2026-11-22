@@ -1,4 +1,4 @@
-import GeoLean.General.ScientificTypes
+import GeoLean.General.SourceCorrespondence
 import GeoLean.Scientific.MeasureSource
 import GeoLean.Scientific.UnitFEMMeanSource
 import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
@@ -45,6 +45,8 @@ import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
 #check GeoLean.General.ResolvedVariationalTarget.values
 #check GeoLean.General.ResolvedVariationalTarget.world_realizes_value
 #check GeoLean.General.ScientificSpace
+#check GeoLean.General.ScientificSpace.checked_vector_type
+#check GeoLean.General.ScientificSpace.vectorType
 #check GeoLean.General.SteadyConservation
 #check GeoLean.General.SteadyConservation.source_matches_divergence
 #check GeoLean.General.TensorType
@@ -67,6 +69,7 @@ import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
 #check GeoLean.General.World
 #check GeoLean.General.admitted_world_is_nonempty
 #check GeoLean.General.allConstructors
+#check GeoLean.General.checked_tensor_contraction_values
 #check GeoLean.Scientific.DimensionSource.exponents_exact
 #check GeoLean.Scientific.Dimensions.Exponents
 #check GeoLean.Scientific.FEMContext.Context

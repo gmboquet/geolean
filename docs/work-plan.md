@@ -567,10 +567,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A04-CHANGE-11` binds the accepted tensor result type to
   actual values in its carrier. Every output row is the exact original
   matrix-vector sum.
-- `GL-W38-A04-CHANGE-12` depends on CHANGE-11 and the W38-A01 finite
-  space admission theorem. In `General/SourceCorrespondence.lean`,
-  bind the admitted space to the actual vector carrier and preserve its
-  source, shape, unit, frame, and domain.
+- `GL-W38-A04-CHANGE-12` depends on CHANGE-11 and
+  `GL-W38-A01-CHANGE-49`. It binds an accepted scientific space to the
+  actual vector carrier, preserving source, shape, unit, frame, and domain.
+- `GL-W38-A04-CHANGE-13` depends on CHANGE-12 and
+  `GL-W38-A01-CHANGE-46`. In `General/SourceCorrespondence.lean`, use
+  the accepted Euclidean or weighted Euclidean norm in the original
+  finite vector carrier. Prove pointwise equality with the explicit
+  sum of squares, including the exact accepted weight.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)

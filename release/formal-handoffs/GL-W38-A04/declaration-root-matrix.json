@@ -198,9 +198,13 @@
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.ProbabilityLaw.parameterSpace",
-        "GeoLean.General.ProbabilityLaw.sampleSpace"
+        "GeoLean.General.ProbabilityLaw.sampleSpace",
+        "GeoLean.General.ScientificSpace.vectorType"
       ],
-      "open": "Construct the actual function and measurement carriers for a selected original space declaration."
+      "open": "Construct the actual function and measurement carriers beyond the exact fixed finite vector carrier.",
+      "existing_adapters": [
+        "GeoLean.General.ScientificSpace.checked_vector_type"
+      ]
     },
     {
       "constructor": "functionSpace",
