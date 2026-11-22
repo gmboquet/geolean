@@ -336,11 +336,13 @@ formal consumers and preserve original theorem statements and provenance.
   fixture declarations for exact syntax, byte admission, logical
   elaboration, and graph selection.
   [Signature checks](../tests/lean/accept/StatementFuelSignatures.lean)
-- `GL-W38-A01-CHANGE-12` uses the scoped W38 and W04 audits.
-  In `TermUniqueness.lean`, characterize admission of a selected original
-  typed term by sufficient syntax fuel and successful guard discharge.
-  Use the exact wire decoder and existing typed-term uniqueness. Audit
-  the resulting equivalence before specializing it to a scientific atom.
+- `GL-W38-A01-CHANGE-12` proves `readTerm_fuel_exact`. Admission of a
+  selected original typed term requires both sufficient syntax fuel and
+  successful verifier-owned guard discharge.
+- `GL-W38-A01-CHANGE-13` depends on CHANGE-12. In `CoreAtoms.lean`,
+  combine exact term admission with the existing `exp_lower` builder
+  equivalence. Audit the separate fuel and guard conditions for its two
+  ordered dimensionless arguments.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
