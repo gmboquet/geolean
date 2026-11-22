@@ -159,6 +159,29 @@ theorem too_small_original_vector_byte_limit_refused :
       {vectorLimits with bytes := originalVectorBytes.length - 1}).isNone = true := by
   decide +kernel
 
+private def versionedVector (length : Int) (frame : String) : GeoLean.Wire.Value :=
+  .object [
+    ("format", .string "scicert-scientific-types/0.1"),
+    ("id", .string "vector-original"),
+    ("kind", .string "vector"),
+    ("payload", .object [
+      ("length", .integer length), ("frame", .string frame),
+      ("domain", .string "input-domain"), ("unit", .array (originalAxes.map GeoLean.Wire.Value.integer))
+    ])
+  ]
+
+theorem versioned_vector_keeps_exact_named_references :
+    VectorType.decodeDeclaration vector.source (versionedVector 2 "input-frame") = some vector := by
+  decide +kernel
+
+theorem versioned_zero_vector_extent_refused :
+    (VectorType.decodeDeclaration vector.source (versionedVector 0 "input-frame")).isNone = true := by
+  decide +kernel
+
+theorem versioned_invalid_vector_reference_refused :
+    (VectorType.decodeDeclaration vector.source (versionedVector 2 "foreign frame")).isNone = true := by
+  decide +kernel
+
 #print axioms original_vector_check_retains_indices_and_carrier
 #print axioms zero_original_vector_extent_refused
 #print axioms contraction_selects_exact_type
@@ -178,5 +201,8 @@ theorem too_small_original_vector_byte_limit_refused :
 #print axioms original_vector_bytes_retain_exact_source_and_indices
 #print axioms wrong_original_vector_byte_count_refused
 #print axioms too_small_original_vector_byte_limit_refused
+#print axioms versioned_vector_keeps_exact_named_references
+#print axioms versioned_zero_vector_extent_refused
+#print axioms versioned_invalid_vector_reference_refused
 
 end GeoLean.TypedTensorContractionFixture

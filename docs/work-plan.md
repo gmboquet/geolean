@@ -567,9 +567,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-85` depends on CHANGE-81 and CHANGE-84.
   The existing versioned named vector declaration keeps its exact axes
   and references in the actual finite vector carrier.
-- `GL-W38-A01-CHANGE-86` depends on CHANGE-85. Replay the
-  versioned named vector and refuse zero extent and a changed
-  invalid frame reference independently.
+- `GL-W38-A01-CHANGE-86` depends on CHANGE-85. The versioned
+  named vector retains its exact indices. Zero extent and an invalid
+  frame are refused separately.
+- `GL-W38-A01-CHANGE-87` depends on CHANGE-79, CHANGE-85 and
+  CHANGE-86. Connect the versioned tensor declaration's bounded axes
+  and independent row and column indices to its actual finite carrier.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
