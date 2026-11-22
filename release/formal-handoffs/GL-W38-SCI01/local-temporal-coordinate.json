@@ -1,13 +1,13 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W38-SCI01-CHANGE-03",
-      "GL-W38-SCI01-CHANGE-05"
+      "GL-W38-SCI01-CHANGE-04",
+      "GL-W38-SCI01-CHANGE-06"
     ],
-    "exit_evidence": "The audited byte-level theorem connects the exact accepted axes to both real temporal support and actual selected uncertainty measure.",
-    "procedure": "Invert the existing accepted original conversion to retain the exact source axis and selected destination axis. Use both axes to derive the original packet's actual support and canonical-law identities under a selected original measure.",
-    "source": "lean/GeoLean/General/TemporalTargetSource.lean",
-    "task": "GL-W38-SCI01-CHANGE-06"
+    "exit_evidence": "The exact raw accepted packet carries both atoms to the expected canonical years and preserves their canonical law.",
+    "procedure": "Extend the exact BP/CE packet fixture with a real two-point uncertainty measure. Compute its converted canonical support at both atom positions and use the audited original packet law theorem to show measure equality.",
+    "source": "tests/lean/accept/TemporalTargetSource.lean",
+    "task": "GL-W38-SCI01-CHANGE-07"
   },
   "exact_temporal_measure_pushforward": {
     "audit": {
@@ -92,6 +92,39 @@
     "source_sha256": "sha256:be7b40e888eba6205c409df534ca626898e93a9b57533e7dfaeac8f3a24bd9a8",
     "statement": "The actual affine image of a valid original real closed time support is the interval between its exact image endpoints. Forward and reverse orientation have the corresponding order relations and both image inclusions are exact.",
     "task": "GL-W38-SCI01-CHANGE-02"
+  },
+  "original_bytes_canonical_uncertainty_law": {
+    "audit": {
+      "GeoLean.General.TemporalTargetSource.Packet.ValidConversion.exact_axes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.decodeBytes_temporal_law_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "87bb57ef55fbdc5d3dc4a1fc6282533138c5b7f3",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38TemporalOriginalLawPinned.olean PROJECT/lean/GeoLean/General/TemporalTargetSource.lean",
+    "compiled_object_sha256": "sha256:60cf5d83f57606cc38b0517eb1417a015a678f93eb20ef5cdff3c74660c9acc8",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-03",
+      "GL-W38-SCI01-CHANGE-05"
+    ],
+    "source": "lean/GeoLean/General/TemporalTargetSource.lean",
+    "source_sha256": "sha256:f4107ef06f4430ef4a9ccccd286e67f007fb73742c93902a46386a22bdd6e307",
+    "statement": "The exact valid original byte packet retains its original source axis and selected destination. Its actual real support and canonical pushforward of the selected source uncertainty measure are invariant under that exact conversion.",
+    "task": "GL-W38-SCI01-CHANGE-06"
   },
   "original_bytes_real_temporal_support": {
     "audit": {

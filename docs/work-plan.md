@@ -778,10 +778,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-SCI01-CHANGE-05` depends on CHANGE-01 and CHANGE-04.
   The exact continuous axis conversion preserves the canonical
   pushforward of every supplied original uncertainty measure.
-- `GL-W38-SCI01-CHANGE-06` depends on CHANGE-03 and CHANGE-05. In
-  `General/TemporalTargetSource.lean`, retain the exact axes of the
-  original accepted packet and combine its real support and actual
-  canonical-law identities under the selected original measure.
+- `GL-W38-SCI01-CHANGE-06` depends on CHANGE-03 and CHANGE-05. The
+  exact accepted axes preserve both actual real support and the selected
+  uncertainty law's canonical pushforward.
+- `GL-W38-SCI01-CHANGE-07` depends on CHANGE-04 and CHANGE-06.
+  Add a two-point real uncertainty measure to the original BP/CE
+  conversion fixture. Check both actual canonical coordinates and
+  equality of the complete canonical measure.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
