@@ -1577,7 +1577,11 @@ formal consumers and preserve original theorem statements and provenance.
   uncertain state and on each admitted interface discrepancy.
 - `GL-W43-A02-CHANGE-02` uses CHANGE-01. Propagate the initial,
   solver and interface discrepancy vectors independently through
-  the absolute model rows and prove their total bound.
+  both absolute model rows. All channels remain nonnegative and
+  their sum bounds the actual two-component error.
+- `GL-W43-A02-CHANGE-03` uses CHANGE-02. Compute the exact reference
+  and candidate traces. At every checkpoint, use the previous actual
+  candidate as the next producer input and preserve the three bounds.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

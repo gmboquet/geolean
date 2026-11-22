@@ -42,14 +42,55 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-A02-CHANGE-01"
+      "GL-W43-A02-CHANGE-02"
     ],
-    "exit_evidence": "Named channel and total bounds that can be iterated over actual consecutive stage observations.",
-    "procedure": "Propagate the independent initial, solver and interface error vectors through the absolute rows. Use the one-step inequality to prove the aggregate bound while preserving every channel.",
+    "exit_evidence": "Executable checkpoint trace and an inductive statement for every state emitted by it.",
+    "procedure": "Build the exact finite reference and bounded candidate traces from each actual consecutive stage output. Prove the three-channel error bound at every checkpoint, including the final one.",
     "source": "lean/GeoLean/Dynamics/CoupledExchangeHistory.lean",
-    "task": "GL-W43-A02-CHANGE-02"
+    "task": "GL-W43-A02-CHANGE-03"
   },
   "format": "geolean-local-coupled-exchange-history/1",
+  "independent_amplified_channels": {
+    "audit": {
+      "GeoLean.Dynamics.CoupledExchangeHistory.Channels.advance_nonnegative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.CoupledExchangeHistory.Channels.advance_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.CoupledExchangeHistory.Channels.start_nonnegative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "688b19ce52c53b634d0e29611cc9ba7d8bc7ea43",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43ExchangeChannels.olean PROJECT/lean/GeoLean/Dynamics/CoupledExchangeHistory.lean",
+    "compiled_object_sha256": "sha256:22052e24069bec67efd9bb6553310d4e0197368ee13c8c375c9f4a9d8bbb1087",
+    "depends_on": [
+      "GL-W43-A02-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Dynamics/CoupledExchangeHistory.lean",
+    "source_sha256": "sha256:48271b1a00382fe1483d9bf8abf2e600841a334126bcf89b7eb903af40c86071",
+    "statement": "Exact initial discrepancy, solver residual and interface mismatch are independent nonnegative channels. The actual gain structure propagates each through both peer directions. The total is a valid bound on each component of the next exact-reference error.",
+    "task": "GL-W43-A02-CHANGE-02"
+  },
   "scope": {
     "depends_on": [],
     "input_contract": "geolean-coupled-affine-exchange-history/1",
