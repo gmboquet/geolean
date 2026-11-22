@@ -1599,9 +1599,10 @@ formal consumers and preserve original theorem statements and provenance.
   a foreign clock, lost or reordered stages, an independently matched
   gap, an exceeded horizon, a missing interface channel and a cap
   that the dropped channel would falsely satisfy.
-- `GL-W43-A02-AUDIT` uses both replays. Pin the complete verified
-  history, original indexes and refusal results, and state the
-  remaining installed and upstream premises.
+- `GL-W43-A02-AUDIT` uses both replays. Pin the source changes,
+  both fixtures, the executable acceptance and seven typed refusals.
+  Installed source and unit authentication, continuous correspondence,
+  long-horizon behavior and W41-A01 and W42-A03 handoffs remain open.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

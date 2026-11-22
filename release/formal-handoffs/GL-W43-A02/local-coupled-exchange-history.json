@@ -65,13 +65,18 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-A02-FIXTURE-POSITIVE",
-      "GL-W43-A02-FIXTURE-NEGATIVE"
+      "GL-W43-A02-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W42-A03-HANDOFF"
     ],
-    "exit_evidence": "Commit-linked formal evidence and typed refusal results for the finite dynamic interface profile.",
-    "procedure": "Pin every verified source and fixture commit and inspect exact observed proof axioms and ordered scope. Preserve source authentication, units, continuous and long-horizon limits and the installed handoff dependencies.",
-    "source": "lean/GeoLean/Dynamics/CoupledExchangeHistory.lean",
-    "task": "GL-W43-A02-AUDIT"
+    "missing": [
+      "Independent source authentication, normalized scientific unit admission, installed actual model, and original consumed interface records.",
+      "Continuous PDE, ODE or DAE correspondence and scientific long-horizon behavior.",
+      "Installed candidate evidence, GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+    ],
+    "procedure": "Bind original observed interface traces and reference model to the exact installed proof. Publish the retained per-channel bounds under the externally selected scope.",
+    "status": "open",
+    "task": "GL-W43-A02-HANDOFF"
   },
   "finite_reference_and_error_trace": {
     "audit": {
@@ -164,6 +169,64 @@
     "source_sha256": "sha256:48271b1a00382fe1483d9bf8abf2e600841a334126bcf89b7eb903af40c86071",
     "statement": "Exact initial discrepancy, solver residual and interface mismatch are independent nonnegative channels. The actual gain structure propagates each through both peer directions. The total is a valid bound on each component of the next exact-reference error.",
     "task": "GL-W43-A02-CHANGE-02"
+  },
+  "local_audit": {
+    "checked": {
+      "GL-W43-A02-CHANGE-01": {
+        "diagnostic_sha256": "sha256:d132e320d00474a520ec85671848393a529fc19c466e27c36dc83dfa541ed162",
+        "named_declarations_passed": 3,
+        "source_revision": "688b19ce52c53b634d0e29611cc9ba7d8bc7ea43"
+      },
+      "GL-W43-A02-CHANGE-02": {
+        "diagnostic_sha256": "sha256:cb7602f78ad39431322991a9c9b4956235c7b187580c08384ffa575122a3d1cf",
+        "named_declarations_passed": 3,
+        "source_revision": "012cbfba33cf54ae5def5fb9e7302f1367568248"
+      },
+      "GL-W43-A02-CHANGE-03": {
+        "diagnostic_sha256": "sha256:5aac75ba344799a666cfd2f0ca620166d4d39a7bfa93154704445e1eb79af15e",
+        "named_declarations_passed": 4,
+        "source_revision": "7e093d43a54ca816905952b9c2fbda491f1c43af"
+      },
+      "GL-W43-A02-CHANGE-04": {
+        "diagnostic_sha256": "sha256:0f85ecdef8f0aed70078cce68ba2b3d17f6c479fb3fa798b7e4113e887a603b0",
+        "named_declarations_passed": 3,
+        "source_revision": "0c82101ffc41486f639addbac9ebb391c8eb5e95"
+      },
+      "GL-W43-A02-CHANGE-05": {
+        "diagnostic_sha256": "sha256:48912a7c5ff6fd0b54c1ff1a423cccb41befff958bb22dae4c8e1678dd93829e",
+        "named_declarations_passed": 1,
+        "source_revision": "d31876a2c260de0a582efb9ff1c95e421d0bb1fe"
+      },
+      "GL-W43-A02-FIXTURE-NEGATIVE": {
+        "diagnostic_sha256": "sha256:e157f669f7941f5a0fc9ca99f47fca10554de28e93184d89cc6317ddbccd10a5",
+        "named_declarations_passed": 12,
+        "source_revision": "95bf5998406b914fc0c3784470596b0cce0a2204"
+      },
+      "GL-W43-A02-FIXTURE-POSITIVE": {
+        "diagnostic_sha256": "sha256:f9c8c9c2a322b53f19022f1d870582a2fa227a793b29c51d5c8b7a77169572a8",
+        "named_declarations_passed": 5,
+        "source_revision": "7c59685f456c6f39a4766ae44b4773ac652ad93b"
+      }
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "depends_on": [
+      "GL-W43-A02-FIXTURE-POSITIVE",
+      "GL-W43-A02-FIXTURE-NEGATIVE"
+    ],
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "executable_check": {
+      "case": "Unchanged two-stage fixture and full reported trace",
+      "diagnostic_sha256": "sha256:6d39018fa164ec7a88e622d975ca81f69be28e9af3fd351f5afe982b89c4e15e",
+      "result": true
+    },
+    "remaining": [
+      "Independent source authentication, normalized scientific unit admission, installed actual model, and original consumed interface records.",
+      "Continuous PDE, ODE or DAE correspondence and scientific long-horizon behavior.",
+      "Installed candidate evidence, GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+    ],
+    "scope": "Exact finite two-component rational affine comparison in selected normalized units. Component and exchange residuals are distinct. The true discrete reference is determined by the selected initial state and model rows. The stage history, caps, and source selectors must agree.",
+    "status": "locally_replayed",
+    "task": "GL-W43-A02-AUDIT"
   },
   "negative_original_exchange_controls": {
     "audit": {
