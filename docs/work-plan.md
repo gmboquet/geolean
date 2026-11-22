@@ -1179,7 +1179,9 @@ formal consumers and preserve original theorem statements and provenance.
   Changing only the provider output for the original packet preimage
   rejects through the normal replay.
 - `GL-W39-A02-CHANGE-02` depends on CHANGE-01 and both provider
-  fixtures. Audit the exact retained proof and explicit host digest scope.
+  fixtures. The local audit records exact proof and preimage scope,
+  agreement, and one independent mismatch. Current installed provider
+  approval and upstream handoffs remain open.
 - `GL-W39-A03-SCOPE` selects object and original-byte ingress under
   one exact limits record. Legacy authority and assumption migration
   retain their separate original proof obligation.

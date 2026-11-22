@@ -24,16 +24,39 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W39-A02-AUDIT",
+      "GL-W06-HANDOFF",
+      "GL-W07-A01-HANDOFF"
+    ],
+    "procedure": "Bind the locally checked proof inputs to the approved installed original bytes and exact prerequisite handoffs.",
+    "source": "release/formal-handoffs/GL-W39-A02/local-replay-trust.json",
+    "status": "pending_candidate_correspondence",
+    "task": "GL-W39-A02-HANDOFF"
+  },
+  "format": "geolean-local-proof-replay-trust/1",
+  "local_original_replay_hash_trust_audit": {
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "depends_on": [
       "GL-W39-A02-CHANGE-01",
       "GL-W39-A02-FIXTURE-POSITIVE",
       "GL-W39-A02-FIXTURE-NEGATIVE"
     ],
-    "exit_evidence": "The audit retains exact typed proof and original hash-preimage scope, with a pending separate installed provider approval.",
-    "procedure": "Audit original checked proof identities and provider scope. Record original inputs, exact digest agreement and mismatch, and independent approved provider obligations.",
-    "source": "release/formal-handoffs/GL-W39-A02/local-replay-trust.json",
+    "latest_fixture_object_sha256": "sha256:aafcc1ee0ed1734c27b0ea404789929886d4abbfc67c3be450bbce3b0459757f",
+    "latest_fixture_source_sha256": "sha256:bdc710627e5ed1ed243daf385a9a5f48e17c468a4477baec9976becd2595bb8d",
+    "linked_evidence": [
+      "checked_exact_host_hash_preimage_boundary",
+      "same_original_material_under_rebound_provider",
+      "original_replay_refuses_wrong_packet_digest_provider"
+    ],
+    "remaining": [
+      "Independent installation and approval of the actual source and object digest provider.",
+      "Original installed proof source and both GL-W06 and GL-W07-A01 handoffs."
+    ],
+    "scope": "The original graph admits a replacement provider agreeing on all retained preimages. One changed original packet result is refused. Original typed source derivation and root assumption meaning remain checked.",
+    "source_revision": "7d64b66e631355a0f16f2f0ba2d257a499e6a286",
     "task": "GL-W39-A02-CHANGE-02"
   },
-  "format": "geolean-local-proof-replay-trust/1",
   "original_replay_refuses_wrong_packet_digest_provider": {
     "audit": {
       "GeoLean.ProofProgramScopeFixture.changed_digest_for_original_packet_is_refused": {
