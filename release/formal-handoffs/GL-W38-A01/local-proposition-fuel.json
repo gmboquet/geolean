@@ -38,13 +38,13 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-REPLAY-POSITIVE",
-      "GL-W38-A01-REPLAY-NEGATIVE"
+      "GL-W38-A01-AUDIT",
+      "GL-W04-A01-AUDIT"
     ],
-    "exit_evidence": "Named signature and outcome audits for the scoped logical syntax and context path.",
-    "procedure": "Compile explicit check declarations at the pinned source revision. Audit exact theorem signatures and positive and adverse fixture axioms, and explain what remains for scientific atoms and candidate handoff.",
-    "source": "lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.lean",
-    "task": "GL-W38-A01-AUDIT"
+    "exit_evidence": "A named exact term admission equivalence that can be applied to finite scientific core predicates.",
+    "procedure": "Prove that a selected original well-typed term is admitted precisely at sufficient syntax fuel and successful verifier-owned guard discharge. Reuse the existing decoder and typed-term source uniqueness.",
+    "source": "lean/GeoLean/Wire/Scientific/Claims/TermUniqueness.lean",
+    "task": "GL-W38-A01-CHANGE-12"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -402,7 +402,6 @@
     "task": "GL-W38-A01-CHANGE-09"
   },
   "remaining_obligations": [
-    "Scoped audit of the exact theorem statements and both fixture outcomes.",
     "Adequacy of scientific object predicates and source-indexed denotations, including their nested references.",
     "Installed candidate correspondence and matching GL-W04-A01-HANDOFF."
   ],
@@ -544,6 +543,109 @@
     "source_revision": "cf9aee4d1e7b981a30974894cec7045af6e20639",
     "statement_original_sha256": "sha256:339a33ffd8f8cefb107cc7a873867dde48775a304fd64cc0a03c99e679fdd115",
     "task": "GL-W38-A01-REPLAY-POSITIVE"
+  },
+  "scoped_audit": {
+    "depends_on": [
+      "GL-W38-A01-REPLAY-POSITIVE",
+      "GL-W38-A01-REPLAY-NEGATIVE"
+    ],
+    "fixture_declaration_count": 11,
+    "open": [
+      "Adequacy of scientific atoms and their referenced statements and mathematical denotations.",
+      "Independently approved installed candidate and matching upstream W04 handoff."
+    ],
+    "scope": "The original byte, syntax, graph lookup, and reference-free logical elaboration statements match their checked signatures. The exact dependent typing index is preserved for the selected logical statement.",
+    "signature_audits": {
+      "GeoLean.W38StatementSignature.children": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.W38StatementSignature.codec": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.W38StatementSignature.graphLogical": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.W38StatementSignature.graphRead": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.W38StatementSignature.logical": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.W38StatementSignature.originalBytes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.W38StatementSignature.proposition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.W38StatementSignature.statement": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "signature_command": "lake env lean -j 1 --tstack=65536 -o W38ExactAudit.olean tests/lean/accept/StatementFuelSignatures.lean",
+    "signature_count": 8,
+    "signature_diagnostic_sha256": "sha256:1b53b9b4cf80e9c44ae696c16fa9242e3e0db15ae1466143f029423a66ffe454",
+    "signature_object_sha256": "sha256:112fc01a975440ff77e9bd1df6be334438f3a7a124c1e7e97579010300f03840",
+    "signature_source": "tests/lean/accept/StatementFuelSignatures.lean",
+    "signature_source_sha256": "sha256:b213e8a190735e9f7275b3f8385b359b8e27defc6c6adffd8ab909f610bb7151",
+    "source_revision": "cf9aee4d1e7b981a30974894cec7045af6e20639",
+    "standalone_suite": {
+      "accepted_proofs": 33,
+      "command": "python3 -B tools/check_lean.py --lake LAKE",
+      "diagnostic_sha256": "sha256:8453487ff177f3209a7abd576cd296a237138cbd2e2bcc6046d19c71217fa074",
+      "expected_rejections": 17,
+      "full_build_succeeded": true,
+      "named_axiom_audits": 301,
+      "scope": "Exact matched GeoLean Lean sources and fixture source at the readiness revision. The signature companion was compiled separately.",
+      "source_revision": "cf9aee4d1e7b981a30974894cec7045af6e20639"
+    },
+    "task": "GL-W38-A01-AUDIT"
   },
   "source": "lean/GeoLean/Wire/Graph/EnvelopeCodec.lean",
   "source_sha256": "sha256:81e31542e23bfbc21a47df0db5b48e005e2b8248023b7652320508aae9596542",
