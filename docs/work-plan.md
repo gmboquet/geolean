@@ -812,10 +812,12 @@ formal consumers and preserve original theorem statements and provenance.
   `GL-W38-SCI01-CHANGE-03`. The checked row retains each of its four
   accepted target representations. The existing replay projects the
   same original chronology name and target identity.
-- `GL-W38-E2E01-CHANGE-02` depends on CHANGE-01. In
-  `Statistics/E2EChronologyObservations.lean`, prove that successful
-  per-date admission preserves the exact chronology row and validated
-  axis values, with their common canonical support identity.
+- `GL-W38-E2E01-CHANGE-02` depends on CHANGE-01. The admitted date
+  representations belong to the exact original row and all retain
+  their validity and common canonical support.
+- `GL-W38-E2E01-CHANGE-03` depends on CHANGE-02. In
+  `Statistics/E2EChronologyObservations.lean`, use the checked
+  original bounds to prove equality of all four actual real supports.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

@@ -85,7 +85,7 @@ def comesFrom (roster : Roster) (fossils : List OriginalCountRow) : Bool :=
 namespace EpochFrame
 
 open GeoLean.General.TemporalTargetSource
-  (Axis Target decodeTarget decodeInterval digest? timeDimension convert)
+  (Axis Target TargetKey decodeTarget decodeTarget_valid decodeInterval digest? timeDimension convert)
 
 private def bpPin := "sha256:55032b0cc6f533ede920ba2dda5ef7a93a68f170047f20f62c8b3c7cf08b445b"
 private def bpYear : Axis := ⟨"BP1950-year/v1", .year, .reverse, 1950, bpPin⟩
@@ -118,50 +118,79 @@ private def checkEpoch (value : Value) : Option Unit := do
   literal? "sha256:ce2ff8747f997fdfe5e30d3799be28fdfc6eb6fbef857a18ef9b73194e1c3884"
     (← field? fields "identity")
 
-private def publishedTarget (value : Value) : Option (Target × String) := do
+private structure PublishedTarget where
+  target : Target
+  identity : String
+  valid : target.Valid
+
+private def publishedTarget (value : Value) : Option PublishedTarget := do
   let keys := ["id", "kind", "dimension", "scale", "axis", "support", "operator"]
   let fields ← object? (keys ++ ["canonical_support", "identity"]) value
-  let target ← decodeTarget (.object (fields.filter fun row => keys.contains row.1))
-  let support ← decodeInterval (← field? fields "canonical_support")
-  guard (support = target.canonicalSupport)
-  return (target, ← digest? (← field? fields "identity"))
+  match decoded : decodeTarget (.object (fields.filter fun row => keys.contains row.1)) with
+  | none => none
+  | some target =>
+    let support ← decodeInterval (← field? fields "canonical_support")
+    guard (support = target.canonicalSupport)
+    return ⟨target, ← digest? (← field? fields "identity"), decodeTarget_valid decoded⟩
 
-structure DateCoordinates where
-  original : DateRow
+def originalTarget (original : DateRow) : Target :=
+  ⟨"target:chronology/" ++ original.name, .nominalAge, timeDimension,
+    1, some bpYear, ⟨original.group.lower, original.group.upper⟩, none⟩
+
+structure DateCoordinates (original : DateRow) where
   identity : String
   bp : Target
   ce : Target
   kiloyear : Target
   roundtrip : Target
+  bp_exact : bp = originalTarget original
+  bp_valid : bp.Valid
+  ce_valid : ce.Valid
+  kiloyear_valid : kiloyear.Valid
+  roundtrip_valid : roundtrip.Valid
+  ce_key : ce.key = bp.key
+  kiloyear_key : kiloyear.key = bp.key
+  roundtrip_exact : roundtrip = bp
 
 /-- Retain the same four representations used by controlled-study replay. -/
-def checkDateCoordinates (original : DateRow) (value : Value) : Option DateCoordinates := do
+def checkDateCoordinates (original : DateRow) (value : Value) : Option (DateCoordinates original) := do
   let row ← object? ["chronology_id", "partition", "shared_error_group", "bp_year", "ce_year",
     "bp_kiloyear", "roundtrip_bp_year", "target_identity", "observation_support_preserved"] value
   literal? original.name (← field? row "chronology_id")
   literal? original.group.partition (← field? row "partition")
   literal? original.group.name (← field? row "shared_error_group")
   let .bool true ← field? row "observation_support_preserved" | none
-  let (bp, bpId) ← publishedTarget (← field? row "bp_year")
-  let (ce, ceId) ← publishedTarget (← field? row "ce_year")
-  let (kyr, kyrId) ← publishedTarget (← field? row "bp_kiloyear")
-  let (roundtrip, roundtripId) ← publishedTarget (← field? row "roundtrip_bp_year")
+  let ⟨bp, bpId, bpValid⟩ ← publishedTarget (← field? row "bp_year")
+  let ⟨ce, ceId, ceValid⟩ ← publishedTarget (← field? row "ce_year")
+  let ⟨kyr, kyrId, kyrValid⟩ ← publishedTarget (← field? row "bp_kiloyear")
+  let ⟨roundtrip, roundtripId, roundtripValid⟩ ← publishedTarget (← field? row "roundtrip_bp_year")
   literal? bpId (← field? row "target_identity")
-  let source : Target := ⟨"target:chronology/" ++ original.name, .nominalAge, timeDimension,
-    1, some bpYear, ⟨original.group.lower, original.group.upper⟩, none⟩
-  guard (bp = source ∧ ceId = bpId ∧ kyrId = bpId ∧ roundtripId = bpId)
-  guard (convert bp ceYear = some ce ∧ convert bp bpKiloyear = some kyr)
-  let kyrCE ← convert kyr ceYear
-  guard (convert kyrCE bpYear = some roundtrip ∧ roundtrip = bp)
-  guard (ce.key = bp.key ∧ kyr.key = bp.key)
-  return ⟨original, bpId, bp, ce, kyr, roundtrip⟩
+  if exact : bp = originalTarget original ∧ ceId = bpId ∧ kyrId = bpId ∧ roundtripId = bpId then
+    guard (convert bp ceYear = some ce ∧ convert bp bpKiloyear = some kyr)
+    let kyrCE ← convert kyr ceYear
+    if returned : convert kyrCE bpYear = some roundtrip ∧ roundtrip = bp then
+      if keys : ce.key = bp.key ∧ kyr.key = bp.key then
+        return ⟨bpId, bp, ce, kyr, roundtrip, exact.1, bpValid, ceValid, kyrValid,
+          roundtripValid, keys.1, keys.2, returned.2⟩
+      else none
+    else none
+  else none
 
 private def checkDate (original : DateRow) (value : Value) : Option (String × String) :=
-  (checkDateCoordinates original value).map fun row => (row.original.name, row.identity)
+  (checkDateCoordinates original value).map fun row => (original.name, row.identity)
 
 theorem checkDate_projection {original value row} (accepted : checkDateCoordinates original value = some row) :
-    checkDate original value = some (row.original.name, row.identity) := by
+    checkDate original value = some (original.name, row.identity) := by
   simp [checkDate, accepted]
+
+theorem DateCoordinates.canonical_support {original : DateRow} (checked : DateCoordinates original) :
+    checked.bp = originalTarget original ∧
+      checked.ce.canonicalSupport = checked.bp.canonicalSupport ∧
+      checked.kiloyear.canonicalSupport = checked.bp.canonicalSupport ∧
+      checked.roundtrip.canonicalSupport = checked.bp.canonicalSupport :=
+  ⟨checked.bp_exact, congrArg TargetKey.canonicalSupport checked.ce_key,
+    congrArg TargetKey.canonicalSupport checked.kiloyear_key,
+    congrArg Target.canonicalSupport checked.roundtrip_exact⟩
 
 def replay (context : Value) (roster : Roster) : Option (List (String × String)) := do
   let .object fields := context | none
@@ -173,6 +202,7 @@ def replay (context : Value) (roster : Roster) : Option (List (String × String)
   (roster.rows.zip dates).mapM (fun (row, value) => checkDate row value)
 
 #print axioms checkDate_projection
+#print axioms DateCoordinates.canonical_support
 
 end EpochFrame
 
