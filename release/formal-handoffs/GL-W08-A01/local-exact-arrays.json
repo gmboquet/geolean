@@ -1,0 +1,44 @@
+{
+  "audit": {
+    "GeoLean.Wire.IEEE.decode_exact": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "base_revision": "8ff89307127c5ccbb74983358c4d5ad48abc3d21",
+  "build_command": "lake build +GeoLean.Wire.IEEE",
+  "compiled_object_sha256": "sha256:06d2695e8c194a130fb027e216dd138b4c4dfdbda56082faee02dc38ba5ff1f5",
+  "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "continuation": {
+    "depends_on": [
+      "GL-W08-A01-CHANGE-01"
+    ],
+    "exit_evidence": "A named enclosure admission theorem audited with lake build +GeoLean.Wire.IEEE.",
+    "procedure": "Prove enclosure admission in both directions using finite endpoints, exact directed bit words, and rational containment.",
+    "source": "lean/GeoLean/Wire/IEEE.lean",
+    "task": "GL-W08-A01-CHANGE-02"
+  },
+  "contract": [
+    "binary32",
+    "binary64",
+    "csr/v1"
+  ],
+  "depends_on": [
+    "GL-W08-A01-SCOPE"
+  ],
+  "format": "geolean-local-exact-arrays/1",
+  "remaining_obligations": [
+    "Exact finite enclosure admission",
+    "Exact sparse field decoding and operator binding",
+    "Installed SciCert cross-platform correspondence"
+  ],
+  "source": "lean/GeoLean/Wire/IEEE.lean",
+  "source_sha256": "sha256:dfe478ea078b8c41b8a4ab701ea3c553fb2bf68c1eadc7b8698adc0a551314e6",
+  "statement": "A signed wire word decodes to a finite value exactly when it fits the original width, the retained sign equals the original sign bit, and the unsigned magnitude decoder yields the recorded rational magnitude.",
+  "task": "GL-W08-A01-CHANGE-01"
+}

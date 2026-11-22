@@ -23,6 +23,25 @@ def decode (format : Format) (bits : Nat) : Option FiniteValue :=
     (decodeFinite format magnitudeBits).map (FiniteValue.mk negative)
   else none
 
+/-- Exact acceptance and reconstruction of the sign and magnitude of a wire word. -/
+theorem decode_exact {format : Format} {bits : Nat} {value : FiniteValue} :
+    decode format bits = some value ↔
+      bits < format.signBit + format.signBit ∧
+      value.negative = decide (format.signBit ≤ bits) ∧
+      decodeFinite format (if value.negative then bits - format.signBit else bits) = some value.magnitude := by
+  constructor
+  · intro accepted
+    unfold decode at accepted
+    split at accepted
+    · rename_i width
+      obtain ⟨magnitude, decoded, rfl⟩ := Option.map_eq_some_iff.mp accepted
+      exact ⟨width, rfl, decoded⟩
+    · contradiction
+  · rintro ⟨width, sign, magnitude⟩
+    unfold decode
+    rw [if_pos width, ← sign]
+    exact Option.map_eq_some_iff.mpr ⟨value.magnitude, magnitude, by cases value; rfl⟩
+
 theorem decode_sign {format : Format} {bits : Nat} {value : FiniteValue}
     (accepted : decode format bits = some value) :
     value.negative = decide (format.signBit ≤ bits) := by
@@ -76,5 +95,7 @@ theorem checkEnclosure_sound {value : ℚ} {bounds : Enclosure}
       lower.rational ≤ value ∧ value ≤ upper.rational := by
   let checked := (checkEnclosure value bounds).get accepted
   exact ⟨checked.lower, checked.upper, checked.lowerDecoded, checked.upperDecoded, checked.containment⟩
+
+#print axioms decode_exact
 
 end GeoLean.Wire.IEEE
