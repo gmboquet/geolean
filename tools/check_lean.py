@@ -24,7 +24,11 @@ def main():
     if args.packages is not None:
         lake.append(f"--packages={args.packages.resolve()}")
     if args.lean is None:
-        subprocess.run([*lake, "build", "GeoLean", "GeoLeanExamples"], cwd=ROOT, check=True)
+        # The trajectory and posterior audits import this separate analysis target.
+        subprocess.run(
+            [*lake, "build", "GeoLean", "GeoLeanExamples", "+GeoLean.Statistics.E2ERegisteredPosterior"],
+            cwd=ROOT, check=True,
+        )
     compiler = [args.lean] if args.lean is not None else [*lake, "env", "lean"]
 
     def replay(path):
