@@ -439,10 +439,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A03-CHANGE-01` proves exact output-set transport under a
   scalar map justified on the actual source solving states. The original
   equal-output theorem remains the identity case.
-- `GL-W38-A03-CHANGE-02` depends on CHANGE-01. In
-  `General/ScientificTypes.lean`, prove that an output map injective on
-  the source set preserves both target modes. Audit existence and
-  uniqueness in both directions.
+- `GL-W38-A03-CHANGE-02` proves that an output map injective on the
+  actual source set preserves both target modes in both directions.
+- `GL-W38-A03-CHANGE-03` uses CHANGE-01 and CHANGE-02. In
+  `General/ScientificTypes.lean`, construct a resolved destination
+  target from the exact model nonemptiness, state transport, and
+  injective scalar output map. Audit the retained mode and output set.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
