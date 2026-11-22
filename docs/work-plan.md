@@ -1143,9 +1143,12 @@ formal consumers and preserve original theorem statements and provenance.
   one exact limits record. Legacy authority and assumption migration
   retain their separate original proof obligation.
   [Ingress correspondence scope](../release/formal-handoffs/GL-W39-A03/local-ingress-correspondence.json)
-- `GL-W39-A03-CHANGE-01` depends on SCOPE. Reopen the canonical
-  object bytes through the unchanged original byte entry and prove
-  exact normalized meaning and canonical bytes under the same limits.
+- `GL-W39-A03-CHANGE-01` depends on SCOPE. The accepted canonical
+  object bytes reopen through the original byte entry with the same
+  limits, unchanged canonical bytes and exact normalized value.
+- `GL-W39-A03-FIXTURE-POSITIVE` uses SCOPE and CHANGE-01.
+  Check the same well-keyed object and original canonical bytes under
+  explicit limits and retain both existing versioned preimages.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

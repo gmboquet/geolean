@@ -1,14 +1,37 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W39-A03-SCOPE"
+      "GL-W39-A03-CHANGE-01"
     ],
-    "exit_evidence": "The owned proof relates admitted object ingress and exact canonical byte ingress without changing their limits or source meaning.",
-    "procedure": "Reopen the exact accepted canonical object bytes through the existing CheckedSource original byte entry using the same limits. Prove that its normalized value and canonical bytes are unchanged.",
-    "source": "lean/GeoLean/Wire/CanonicalSource.lean",
-    "task": "GL-W39-A03-CHANGE-01"
+    "exit_evidence": "The exact object and canonical byte path emit equal normalized meaning and bytes.",
+    "procedure": "Use the same explicit bounded object and its canonical bytes. Check both native ingress outcomes and the two versioned preimages under one original limit record.",
+    "source": "tests/lean/accept/CanonicalSourceReplay.lean",
+    "task": "GL-W39-A03-FIXTURE-POSITIVE"
   },
   "format": "geolean-local-ingress-correspondence/1",
+  "object_reopens_same_under_original_limits": {
+    "audit": {
+      "GeoLean.Wire.Canonical.checkSource_of_canonicalEncodeFast": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a63983e3c8cfbca47a623a7130a58a23128a8a7e",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W39CanonicalObjectIngress.olean PROJECT/lean/GeoLean/Wire/CanonicalSource.lean",
+    "compiled_object_sha256": "sha256:2a910ca2b36d9debe68a66bea3ccf723abbd7bf0a0240786626c50eef12d0d8a",
+    "depends_on": [
+      "GL-W39-A03-SCOPE"
+    ],
+    "source": "lean/GeoLean/Wire/CanonicalSource.lean",
+    "source_sha256": "sha256:e4238d765b43b051d70a2b2f4995852877cf348839e62ac825c8a9b0de64f82b",
+    "statement": "Every accepted canonical encoding of a well-keyed original value reopens through the existing byte ingress under exactly the same limits. It retains the normalized value and the identical canonical bytes.",
+    "task": "GL-W39-A03-CHANGE-01"
+  },
   "scope": {
     "contracts": [
       "GeoLean.Wire.Limits",
