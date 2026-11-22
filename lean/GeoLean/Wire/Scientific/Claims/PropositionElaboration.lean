@@ -229,6 +229,66 @@ theorem elaborateLogical_complete {entries Γ raw fuel} (logical : LogicalPropos
       obtain ⟨_, bodyRead⟩ := Option.isSome_iff_exists.mp (ih (Γ := binder :: Γ) logicalBody both.2 bodyEnough)
       simp [buildProposition, binderValid, bodyRead]
 
+/-- A successful logical elaboration preserves validity and has sufficient syntax fuel. -/
+theorem elaborateLogical_sound {entries Γ raw fuel} (logical : LogicalProposition raw)
+    (accepted : (elaborateProposition fuel entries Γ raw).isSome = true) :
+    rawValid raw = true ∧ raw.height < fuel := by
+  induction fuel generalizing Γ raw with
+  | zero => simp [elaborateProposition] at accepted
+  | succ fuel ih =>
+    rw [elaborateProposition_accepts] at accepted
+    cases logical with
+    | truth | falsity => simp [rawValid, RawProposition.height]
+    | @conjunction items children | @disjunction items children =>
+      by_cases arity : 2 ≤ items.length
+      · have checked : (elaborateChildren (elaborateProposition fuel entries Γ) items).isSome = true := by
+          cases childRead : elaborateChildren (elaborateProposition fuel entries Γ) items with
+          | none => simp [buildProposition, arity, childRead] at accepted
+          | some _ => rfl
+        have each (p : RawProposition) (member : p ∈ items) :=
+          ih (children p member) ((elaborateChildren_accepts_iff _ items).mp checked p member)
+        have positive : 0 < fuel := by
+          cases items with
+          | nil => simp at arity
+          | cons first rest => exact Nat.zero_lt_of_lt (each first (by simp)).2
+        have maximum : (items.attach.map (fun p => p.val.height)).foldr max 0 < fuel := by
+          apply foldrMaximum_lt positive
+          intro height member
+          obtain ⟨p, _, rfl⟩ := List.mem_map.mp member
+          exact (each p.val p.property).2
+        have validItems := List.all_eq_true.mpr (fun p member => (each p member).1)
+        exact ⟨by simp [rawValid, rawItemsValid_eq, arity, validItems],
+          by simpa [RawProposition.height] using Nat.succ_lt_succ maximum⟩
+      · simp [buildProposition, arity] at accepted
+    | @implication a b premise conclusion =>
+      have checked : (elaborateProposition fuel entries Γ a).isSome = true ∧
+          (elaborateProposition fuel entries Γ b).isSome = true := by
+        cases premiseRead : elaborateProposition fuel entries Γ a with
+        | none => simp [buildProposition, premiseRead] at accepted
+        | some _ =>
+          cases conclusionRead : elaborateProposition fuel entries Γ b with
+          | none => simp [buildProposition, premiseRead, conclusionRead] at accepted
+          | some _ => exact ⟨rfl, rfl⟩
+      have aBounds := ih premise checked.1
+      have bBounds := ih conclusion checked.2
+      exact ⟨by simp [rawValid, aBounds.1, bBounds.1],
+        by simpa [RawProposition.height] using Nat.succ_lt_succ (max_lt aBounds.2 bBounds.2)⟩
+    | @universal binder body logicalBody | @existential binder body logicalBody =>
+      by_cases valid : BinderValid binder
+      · have checked : (elaborateProposition fuel entries (binder :: Γ) body).isSome = true := by
+          cases bodyRead : elaborateProposition fuel entries (binder :: Γ) body with
+          | none => simp [buildProposition, valid, bodyRead] at accepted
+          | some _ => rfl
+        have bodyBounds := ih logicalBody checked
+        exact ⟨by simp [rawValid, valid, bodyBounds.1],
+          by simpa [RawProposition.height] using Nat.succ_lt_succ bodyBounds.2⟩
+      · simp [buildProposition, valid] at accepted
+
+/-- Logical elaboration admits exactly the valid original syntax below the fuel bound. -/
+theorem elaborateLogical_exact {entries Γ raw fuel} (logical : LogicalProposition raw) :
+    (elaborateProposition fuel entries Γ raw).isSome = true ↔ rawValid raw = true ∧ raw.height < fuel :=
+  ⟨elaborateLogical_sound logical, fun ⟨valid, enough⟩ => elaborateLogical_complete logical valid enough⟩
+
 structure TypedStatement (entries : List Graph.Entry) (reference : TypedRef "statement") where
   source : StatementView entries reference
   proposition : TypedProposition entries source.data.context (propositionValue source.data.proposition)
@@ -247,5 +307,6 @@ theorem typedStatement_exact_source {entries reference} (s : TypedStatement entr
 #print axioms elaborateChildren_accepts_iff
 #print axioms elaborateProposition_accepts
 #print axioms elaborateLogical_complete
+#print axioms elaborateLogical_exact
 #print axioms typedStatement_exact_source
 end GeoLean.Scientific.Claims
