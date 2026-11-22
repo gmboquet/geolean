@@ -505,7 +505,8 @@
     "lean/GeoLean/FEM/SourceIntegral.lean": {
       "source": "scicert/proofs/SciCert/FEM/SourceIntegral.lean",
       "upstream_sha256": "6df905e20d8bd3c6c1c8c8e2518778c516f998d6790f1fa7d11eee7d4948a6b1",
-      "standalone_sha256": "a23a5e85b24ecbbc84f686b9e4c1cf98c0825cc89585ed4764093c0dc20998d9"
+      "standalone_sha256": "a557a31bbfcfbb022612f00129f6b9d817e8aeda868df6d076645af5dd85d169",
+      "adaptation": "Prove model-defined integral target invariance under changes to actual numerical claim fields."
     },
     "lean/GeoLean/FEM/SourceIntegralWire.lean": {
       "source": "scicert/proofs/SciCert/FEM/SourceIntegralWire.lean",

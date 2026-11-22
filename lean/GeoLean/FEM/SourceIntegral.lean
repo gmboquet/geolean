@@ -64,6 +64,18 @@ theorem Claim.target_independent (c : Claim) {d : Nat} (good : c.family.model.Go
   unfold Claim.target
   rw [c.family.model.target_independent good first second]
 
+/-- Numerical claim updates leave the actual model-defined integral target unchanged. -/
+theorem Claim.target_after_numerical_update (claim : Claim)
+    (candidate : Family.Candidate) (energyRadius outputRadius : ℚ)
+    {d : Nat} (good : claim.family.model.Good d)
+    (first second : MeshVariationalBridge.Slab (claim.family.model.mesh good))
+    (parameter : Fin claim.family.model.parameterCount → ℝ) :
+    ({claim with
+      family := {claim.family with candidate := candidate, radius := energyRadius}
+      radius := outputRadius}).target good second parameter =
+        claim.target good first parameter :=
+  claim.target_independent good second first parameter
+
 theorem Claim.density_norm_sq (c : Claim) {d : Nat} (good : c.family.model.Good d) :
     ‖c.densityValues good‖^2=(c.densitySquared d : ℝ) := by
   rw [Claim.densityValues,MeshVariationalBridge.IntegralOutput.density_norm_sq]
@@ -153,6 +165,7 @@ theorem Claim.compose (c : Claim) {d : Nat} (w : Witness) (valid : c.Valid d w)
   exact_mod_cast valid.2.2.2.2.2.2
 
 #print axioms GeoLean.FEM.Source.Integral.Claim.target_independent
+#print axioms GeoLean.FEM.Source.Integral.Claim.target_after_numerical_update
 #print axioms GeoLean.FEM.Source.Integral.Claim.density_norm_sq
 #print axioms GeoLean.FEM.Source.Integral.Claim.candidate_coefficient
 #print axioms GeoLean.FEM.Source.Integral.Claim.predictor_eq
