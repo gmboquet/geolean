@@ -24,13 +24,92 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W42-A02-REPLAY-POSITIVE",
+      "GL-W42-A02-REPLAY-NEGATIVE"
+    ],
+    "procedure": "Match exact source, packet and request, compiled geometry and reliability, continuity and load premises, and all typed original-byte refusal controls.",
+    "task": "GL-W42-A02-AUDIT"
+  },
+  "format": "geolean-local-general-simplex-replay/1",
+  "negative_fixture": {
+    "audit": {
+      "GeoLean.GeneralSimplexReplayFixture.degenerate_second_original_cell_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.GeneralSimplexReplayFixture.original_real_mesh_retains_both_tetrahedra_and_weak_claim": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.GeneralSimplexReplayFixture.original_three_dimensional_mesh_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.GeneralSimplexReplayFixture.out_of_range_pairing_slot_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.GeneralSimplexReplayFixture.swapped_cell_loads_refused_with_same_flux": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.GeneralSimplexReplayFixture.two_independent_cell_loads_and_exact_residual": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.GeneralSimplexReplayFixture.wrong_ambient_dimension_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "8e6174630de99b15a65cc53511737eab28b34316",
+    "command": "Under the pinned Lake environment and corresponding isolated GeoLean import tree, lean -j 1 -M 8192 --tstack=65536 --root=w41-evidence -o W42GeneralSimplexNegative.olean w41-evidence/tests/lean/accept/GeneralSimplexReplay.lean",
+    "depends_on": [
       "GL-W42-A02-FIXTURE-POSITIVE",
       "GL-W42-A02-CHANGE-02"
     ],
-    "procedure": "Request the same originals under the wrong dimension. Also change matching packet and claim to a degenerate tetrahedron or swapped exact cell loads, and submit an out-of-range pairing slot that would otherwise wrap.",
+    "diagnostic_sha256": "sha256:8dddd31fe82f7fc20bcefccabc78cfb631e1f2ff7cb0d35f6d404b4add5761c3",
+    "object_sha256": "sha256:82e8bc2aaa318f37966cc1541ecdee23b8a3f6a61fb151f5212b7dd6d756c4fa",
+    "scope": "Wrong ambient dimension, a degenerate second tetrahedron, swapped loads under the same fluxes, and a modulo-wrapping out-of-range pairing slot are independently refused by the original byte replay.",
+    "source": "tests/lean/accept/GeneralSimplexReplay.lean",
+    "source_sha256": "sha256:433eb086283aca7943ad946e3d4e27627ecc8144b739a3ad7a29c09a2a029ea9",
     "task": "GL-W42-A02-FIXTURE-NEGATIVE"
   },
-  "format": "geolean-local-general-simplex-replay/1",
   "original_claim_checked_simplex_dimension": {
     "audit": {
       "GeoLean.FEM.Source.Wire.OriginalCertificate.supported_dimension": {
