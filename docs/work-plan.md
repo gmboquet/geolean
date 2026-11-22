@@ -1811,9 +1811,12 @@ formal consumers and preserve original theorem statements and provenance.
   both analytic derivative forms, computed errors and independent
   requested limits. The result supplies both real derivative proofs
   and uniform bounds on the full original domain.
-- `GL-W43-LANG01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-05. Verify
-  the independently retained zero and square originals. Compute
-  their distinct exact forward and derivative errors.
+- `GL-W43-LANG01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-05. Both
+  independently retained original documents decode. The true forward
+  and derivative errors attain 1/100 and 1/5, respectively.
+- `GL-W43-LANG01-FIXTURE-NEGATIVE` uses the positive fixture. Refuse
+  borrowed forward tolerance, wrong derivative form, altered domain,
+  source, derivative notion, approximation relation or effect.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
