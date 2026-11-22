@@ -1,13 +1,14 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W38-A03-REPLAY-POSITIVE",
-      "GL-W38-A03-REPLAY-NEGATIVE"
+      "GL-W38-A03-AUDIT",
+      "GL-W04-A01-HANDOFF"
     ],
-    "exit_evidence": "A scoped transport and numerical-target audit tied to the pinned standalone candidate.",
-    "procedure": "Compile explicit state-transport and scalar-image signatures. Audit the exact typed target equality and fixture outcomes. Record the separate physical calibration and installed handoff obligations.",
+    "exit_evidence": "A candidate-bound checked target transport handoff for GEOLEAN-IN-W38-A03 with explicit residual scientific premises.",
+    "procedure": "Identify the exact destination proof candidate. Pin the original model, frame, domain and calibration, measured environment, mathematical witnesses and matching W04 handoff. Publish the scoped proof identities to the SciCert intake.",
     "source": "lean/GeoLean/Scientific/VariationalTransport.lean",
-    "task": "GL-W38-A03-AUDIT"
+    "status": "OPEN_UPSTREAM_AND_CANDIDATE",
+    "task": "GL-W38-A03-HANDOFF"
   },
   "exact_output_image": {
     "audit": {
@@ -249,6 +250,64 @@
     "source_revision": "333af4faa3635828084cece88d0ee3a2c02ac554",
     "source_sha256": "sha256:2445abe3aac27817b53824463aefd17e8ba9468bcbef37fd798e9b46febc34ef",
     "task": "GL-W38-A03-SCOPE"
+  },
+  "scoped_audit": {
+    "depends_on": [
+      "GL-W38-A03-REPLAY-POSITIVE",
+      "GL-W38-A03-REPLAY-NEGATIVE"
+    ],
+    "fixture_count": 3,
+    "open": [
+      "Physical calibration and experiment-law or domain interpretation of the actual original input.",
+      "Same-candidate GL-W04-A01-HANDOFF and matching installed correspondence."
+    ],
+    "scope": "Exact form/load transport, actual state image, checked scalar output transform, target mode and original model-bound FEM output after numerical updates.",
+    "signature_audits": {
+      "GeoLean.VariationalTransportSignature.resolved_target": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTransportSignature.transported_mode": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTransportSignature.transported_output": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTransportSignature.transported_states": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "signature_command": "lake env lean -j 1 --tstack=65536 -o W38TransportSignatures.olean tests/lean/accept/VariationalTransportSignatures.lean",
+    "signature_count": 4,
+    "signature_diagnostic_sha256": "sha256:f451c5557d0355418afb5f790bfb583b3a3e16dceaafd55b248fdd9ea58180cd",
+    "signature_object_sha256": "sha256:f5cb8b343ea9b5631e8e98c1045e0da38ace75b1d8201fefd6945188221c935b",
+    "signature_source": "tests/lean/accept/VariationalTransportSignatures.lean",
+    "signature_source_sha256": "sha256:0c7eccec7852331be757dd4a4b8a72475dad2f0aee5c3fcd1263086d7e73f7ed",
+    "source_revision": "15d7e2148312b71a32dd0c975e1bfee9b694814b",
+    "task": "GL-W38-A03-AUDIT"
   },
   "standalone_baseline_suite": {
     "accepted_proofs": 38,

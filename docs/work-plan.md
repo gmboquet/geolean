@@ -478,9 +478,12 @@ formal consumers and preserve original theorem statements and provenance.
   two numerical claim records.
 - `GL-W38-A03-REPLAY-NEGATIVE` records the refusal of a constant map
   on two actual source outputs using the same candidate proof object.
-- `GL-W38-A03-AUDIT` uses both replay results. Compile exact signatures
-  for checked output transport and typed target invariance. Audit the
-  declarations and retain the physical and installed premises.
+- `GL-W38-A03-AUDIT` checks four explicit signatures and three
+  positive and adverse fixture declarations. The scope includes checked
+  variational transport and numerical invariance of the typed FEM target.
+  [Transport signature checks](../tests/lean/accept/VariationalTransportSignatures.lean)
+- `GL-W38-A03-HANDOFF` remains open for the W04 upstream handoff,
+  original physical calibration, and matching installed evidence.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
