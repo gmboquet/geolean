@@ -65,6 +65,7 @@ import GeoLean.Statistics.JointRisk
 import GeoLean.Statistics.DependentRiskSource
 import GeoLean.Statistics.ImportanceMomentSource
 import GeoLean.Statistics.PredictableSequenceSource
+import GeoLean.Statistics.SplitConformalSource
 import GeoLean.Statistics.StatisticalProcedureSource
 import GeoLean.Statistics.RegisteredJointConfirmation
 import GeoLean.Statistics.E2EObservationReplay

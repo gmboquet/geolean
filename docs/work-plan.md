@@ -2060,9 +2060,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-CONFORMAL-CHANGE-02` uses CONFORMAL-CHANGE-01. The checked
   exact ordered originals, tied cutoff or full-set rank, and both
   numerical error margins characterize membership in the observed region.
-- `GL-W44-A01-CONFORMAL-CHANGE-03` uses CONFORMAL-CHANGE-02. Add separate
-  original-byte replay for conditional risk and the observed region.
-  Return typed mismatches and retain evidence for the exact decoded bytes.
+- `GL-W44-A01-CONFORMAL-CHANGE-03` uses CONFORMAL-CHANGE-02. Separate
+  original-byte replay retains exact documents and typed mismatches for
+  both the conditional risk and observed region.
+- `GL-W44-A01-CONFORMAL-CHANGE-04` uses CONFORMAL-CHANGE-03. Construct the
+  shared continuous score law on the unit interval, prove exchangeability
+  and numerical error premises, and apply conditional coverage.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

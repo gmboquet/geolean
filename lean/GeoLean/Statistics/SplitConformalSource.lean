@@ -46,6 +46,8 @@ structure RiskCertificate (selected : Declaration) (reported : RiskReport) : Typ
   risk_exact : reported.failureUpper = selected.procedure.risk
 
 inductive Failure where
+  | requestRejected
+  | reportRejected
   | scopeMismatch
   | roleMismatch
   | invalidProcedure
@@ -133,6 +135,8 @@ structure ObservedCertificate (selected : Declaration) (report : ObservedReport)
   region_exact : report.region = report.prediction selected.procedure
 
 inductive ObservedFailure where
+  | requestRejected
+  | reportRejected
   | scopeMismatch
   | roleMismatch
   | calibrationMismatch
@@ -175,8 +179,116 @@ theorem ObservedCertificate.observed_region {selected : Declaration} {report : O
       (⟨(report.center : ℝ)⟩ : Value selected.procedure.outputType ℝ) ⟨response⟩
     simpa only [Region.Contains, Rat.cast_sub, Rat.cast_add] using characterized.symm
 
+open GeoLean.Wire
+
+private def source? (value : GeoLean.Wire.Value) : Option SourceIndex := do
+  let fields ← Fields.object? ["sha256", "bytes"] value
+  let .string digest ← Fields.field? fields "sha256" | none
+  let bytes ← Fields.natural? 9223372036854775807 (← Fields.field? fields "bytes")
+  guard (GeoLean.Scientific.Measures.digestSyntax digest ∧ 0 < bytes)
+  return ⟨digest, bytes⟩
+
+private def split? (value : GeoLean.Wire.Value) : Option Split := do
+  let fields ← Fields.object? ["law", "predictor", "training", "calibration", "test"] value
+  return ⟨← source? (← Fields.field? fields "law"),
+    ← source? (← Fields.field? fields "predictor"),
+    ← Fields.array? source? (← Fields.field? fields "training"),
+    ← Fields.array? source? (← Fields.field? fields "calibration"),
+    ← source? (← Fields.field? fields "test")⟩
+
+private def declaration? (value : GeoLean.Wire.Value) : Option Declaration := do
+  let fields ← Fields.object? ["split", "procedure"] value
+  return ⟨← split? (← Fields.field? fields "split"),
+    ← ConformalSource.claim? 256 (← Fields.field? fields "procedure")⟩
+
+def decodeRequest (value : GeoLean.Wire.Value) : Option Declaration := do
+  let fields ← Fields.object? ["format", "declaration"] value
+  Fields.literal? "geolean-split-conformal-request/1" (← Fields.field? fields "format")
+  declaration? (← Fields.field? fields "declaration")
+
+def decodeRiskReport (value : GeoLean.Wire.Value) : Option RiskReport := do
+  let fields ← Fields.object? ["format", "declaration", "failure_upper"] value
+  Fields.literal? "geolean-split-conformal-risk/1" (← Fields.field? fields "format")
+  return ⟨← declaration? (← Fields.field? fields "declaration"),
+    ← Fields.rational? 256 (← Fields.field? fields "failure_upper")⟩
+
+private def calibrationScore? (value : GeoLean.Wire.Value) : Option CalibrationScore := do
+  let fields ← Fields.object? ["original", "residual"] value
+  return ⟨← source? (← Fields.field? fields "original"),
+    ← Fields.rational? 256 (← Fields.field? fields "residual")⟩
+
+private def region? : GeoLean.Wire.Value → Option Region
+  | .string "full" => some .full
+  | value => do
+    let fields ← Fields.object? ["lower", "upper"] value
+    return .interval (← Fields.rational? 256 (← Fields.field? fields "lower"))
+      (← Fields.rational? 256 (← Fields.field? fields "upper"))
+
+def decodeObservedReport (value : GeoLean.Wire.Value) : Option ObservedReport := do
+  let fields ← Fields.object? ["format", "declaration", "calibration", "cutoff", "center", "region"] value
+  Fields.literal? "geolean-split-conformal-observed/1" (← Fields.field? fields "format")
+  let cutoff ← match ← Fields.field? fields "cutoff" with
+    | .null => some none
+    | cutoff => some (some (← Fields.rational? 256 cutoff))
+  return ⟨← declaration? (← Fields.field? fields "declaration"),
+    ← Fields.array? calibrationScore? (← Fields.field? fields "calibration"), cutoff,
+    ← Fields.rational? 256 (← Fields.field? fields "center"),
+    ← region? (← Fields.field? fields "region")⟩
+
+structure OriginalRiskCertificate (requestBytes reportBytes : List UInt8) (limits : Limits) where
+  selected : Declaration
+  report : RiskReport
+  original_request : Fields.decodeBytes decodeRequest requestBytes limits = some selected
+  original_report : Fields.decodeBytes decodeRiskReport reportBytes limits = some report
+  checked : RiskCertificate selected report
+
+def replayRisk (requestBytes reportBytes : List UInt8) (limits : Limits) :
+    Except Failure (OriginalRiskCertificate requestBytes reportBytes limits) :=
+  match requestExact : Fields.decodeBytes decodeRequest requestBytes limits with
+  | none => .error .requestRejected
+  | some selected =>
+    match reportExact : Fields.decodeBytes decodeRiskReport reportBytes limits with
+    | none => .error .reportRejected
+    | some report =>
+      (checkRisk selected report).map (fun checked => ⟨selected, report, requestExact, reportExact, checked⟩)
+
+theorem OriginalRiskCertificate.original_documents {requestBytes reportBytes : List UInt8} {limits : Limits}
+    (certificate : OriginalRiskCertificate requestBytes reportBytes limits) :
+    (∃ value, Grammar.ByteDocument requestBytes value ∧ Grammar.Admissible limits requestBytes value ∧
+      decodeRequest value = some certificate.selected) ∧
+    (∃ value, Grammar.ByteDocument reportBytes value ∧ Grammar.Admissible limits reportBytes value ∧
+      decodeRiskReport value = some certificate.report) :=
+  ⟨Fields.decodeBytes_sound certificate.original_request, Fields.decodeBytes_sound certificate.original_report⟩
+
+structure OriginalObservedCertificate (requestBytes reportBytes : List UInt8) (limits : Limits) where
+  selected : Declaration
+  report : ObservedReport
+  original_request : Fields.decodeBytes decodeRequest requestBytes limits = some selected
+  original_report : Fields.decodeBytes decodeObservedReport reportBytes limits = some report
+  checked : ObservedCertificate selected report
+
+def replayObserved (requestBytes reportBytes : List UInt8) (limits : Limits) :
+    Except ObservedFailure (OriginalObservedCertificate requestBytes reportBytes limits) :=
+  match requestExact : Fields.decodeBytes decodeRequest requestBytes limits with
+  | none => .error .requestRejected
+  | some selected =>
+    match reportExact : Fields.decodeBytes decodeObservedReport reportBytes limits with
+    | none => .error .reportRejected
+    | some report =>
+      (checkObserved selected report).map (fun checked => ⟨selected, report, requestExact, reportExact, checked⟩)
+
+theorem OriginalObservedCertificate.original_documents {requestBytes reportBytes : List UInt8} {limits : Limits}
+    (certificate : OriginalObservedCertificate requestBytes reportBytes limits) :
+    (∃ value, Grammar.ByteDocument requestBytes value ∧ Grammar.Admissible limits requestBytes value ∧
+      decodeRequest value = some certificate.selected) ∧
+    (∃ value, Grammar.ByteDocument reportBytes value ∧ Grammar.Admissible limits reportBytes value ∧
+      decodeObservedReport value = some certificate.report) :=
+  ⟨Fields.decodeBytes_sound certificate.original_request, Fields.decodeBytes_sound certificate.original_report⟩
+
 #print axioms Split.disjoint_roles
 #print axioms RiskCertificate.conditional_coverage
 #print axioms ObservedCertificate.observed_region
+#print axioms OriginalRiskCertificate.original_documents
+#print axioms OriginalObservedCertificate.original_documents
 
 end GeoLean.Statistics.SplitConformalSource
