@@ -57,7 +57,47 @@ theorem CheckedSelection.mesh_has_every_step {selected submitted} (checked : Che
   rw [checked.valid.1]
   omega
 
+/-- Every discrete value is indexed by one position of the selected original mesh roster. -/
+structure Trace (Ω : Type*) (selected : Selection) where
+  target : Ω → ℝ
+  mesh : Ω → Fin selected.meshLevels.length → ℝ
+  solver : Ω → ℝ
+  reported : Ω → ℝ
+
+def Trace.level {Ω : Type*} {selected : Selection} (trace : Trace Ω selected) (world : Ω) (index : Nat) : ℝ :=
+  if recorded : index < selected.meshLevels.length then trace.mesh world ⟨index, recorded⟩ else 0
+
+def Trace.NumericalAt {Ω : Type*} {selected : Selection} (trace : Trace Ω selected) (world : Ω) : Prop :=
+  (∀ index < selected.radii.adjacent.length,
+    |trace.level world (index + 1) - trace.level world index| ≤ (selected.radii.step index : ℝ)) ∧
+  |trace.target world - trace.level world selected.radii.adjacent.length| ≤ (selected.radii.terminal : ℝ) ∧
+  |trace.level world 0 - trace.solver world| ≤ (selected.radii.solver : ℝ)
+
+def Trace.StatisticalAt {Ω : Type*} {selected : Selection} (trace : Trace Ω selected) (world : Ω) : Prop :=
+  |trace.solver world - trace.reported world| ≤ (selected.radii.statistical : ℝ)
+
+def Trace.CoveredAt {Ω : Type*} {selected : Selection} (trace : Trace Ω selected) (world : Ω) : Prop :=
+  |trace.target world - trace.reported world| ≤ (selected.radii.total : ℝ)
+
+theorem Trace.numerical_enclosure {Ω : Type*} {selected : Selection} (trace : Trace Ω selected) (world : Ω)
+    (numerical : trace.NumericalAt world) :
+    |trace.target world - trace.solver world| ≤ (selected.radii.numerical : ℝ) := by
+  obtain ⟨refinement, tail, algebraic⟩ := numerical
+  have result := RefinementConvergence.finite_qoi_solver_enclosure (trace.level world)
+    (fun index => (selected.radii.step index : ℝ)) selected.radii.adjacent.length
+    (trace.target world) (trace.solver world) (selected.radii.terminal : ℝ) (selected.radii.solver : ℝ)
+    refinement tail algebraic
+  simpa only [ErrorRadii.numerical, Rat.cast_add, Rat.cast_sum] using result
+
+theorem Trace.covered_of_layered {Ω : Type*} {selected : Selection} (trace : Trace Ω selected) (world : Ω)
+    (numerical : trace.NumericalAt world) (statistical : trace.StatisticalAt world) :
+    trace.CoveredAt world := by
+  rw [CoveredAt, ErrorRadii.total, Rat.cast_add]
+  exact (abs_sub_le _ (trace.solver world) _).trans (add_le_add (trace.numerical_enclosure world numerical) statistical)
+
 #print axioms CheckedSelection.check_accepts
 #print axioms CheckedSelection.mesh_has_every_step
+#print axioms Trace.numerical_enclosure
+#print axioms Trace.covered_of_layered
 
 end GeoLean.FEM.RefinedQoICoverage
