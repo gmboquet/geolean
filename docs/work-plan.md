@@ -408,11 +408,12 @@ formal consumers and preserve original theorem statements and provenance.
   for the original half exponent. The changed power fails the checked
   root equations and degree 4097 fails source admission.
   [Unit-scale fixture](../tests/lean/accept/ScientificUnitScaleSource.lean)
-- `GL-W38-A01-CHANGE-35` depends on CHANGE-34. In
-  `General/ScientificTypes.lean`, connect the typed tensor contraction
-  to actual matrix-vector application. Carry the extent equality through
-  the finite index, require the frame and domain equalities, and audit
-  the exact coordinate sum.
+- `GL-W38-A01-CHANGE-35` implements `TensorType.contractValue`. The
+  checked input extent supplies the finite index conversion and the
+  output coordinate theorem confirms the actual matrix-vector sum.
+- `GL-W38-A01-CHANGE-36` depends on CHANGE-35. In
+  `General/ScientificTypes.lean`, prove the exact result source, extent,
+  frame, domain, and canonical product dimension.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
