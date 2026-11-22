@@ -958,9 +958,12 @@ formal consumers and preserve original theorem statements and provenance.
   both canonical transports, exact joint law and fixture. Physical model
   calibration, measured fields and installed whole-study evidence remain open.
 - `GL-W38-E2E01-CHANGE-15` depends on CHANGE-14 and
-  `GL-W38-SCI01-CHANGE-05`. Give the separate model-time calibration
-  an exact source, model identity, physical origin and positive scale.
-  Prove both rational conversions are inverse under that declaration.
+  `GL-W38-SCI01-CHANGE-05`. Use the existing registered shared-age
+  group, its exact scale and the reading's nominal time. Both rational
+  conversions are inverse, and calendar order is preserved.
+- `GL-W38-E2E01-CHANGE-16` depends on CHANGE-15. For each
+  selected group, prove alignment-scale positivity and correspondence
+  to the exact original model-clock scale field.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.
