@@ -1497,8 +1497,10 @@ formal consumers and preserve original theorem statements and provenance.
   The actual two-source and three-receiver grids give means 2, 4 and 6,
   real mass 8 and middle restricted integral 4.
 - `GL-W42-SCI01-FIXTURE-NEGATIVE` uses the positive fixture.
-  Refuse foreign fields, invalid geometry and an inaccurate receiver
-  vector with the same total mass.
+  The proof refuses foreign fields, changed values, invalid geometry,
+  uncovered donor volume and a false field with the same total mass.
+- `GL-W42-SCI01-AUDIT` uses both fixture replays. Check all exact
+  interval, integral and local scope evidence.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
