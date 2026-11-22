@@ -67,6 +67,23 @@ theorem VectorType.decodeOriginal_exact {source original result}
       exact ⟨extent, wireUnit, frame, domain, wire, valid, sourceExact, length, frameExact,
         domainExact, unitExact ▸ axes, canonical, carrier⟩
 
+def VectorType.decodeOriginalBytes (source : SourceIndex) (bytes : List UInt8) (limits : GeoLean.Wire.Limits) :
+    Option VectorType :=
+  if source.bytes = bytes.length then GeoLean.Wire.Fields.decodeBytes (decodeOriginal source) bytes limits else none
+
+theorem VectorType.decodeOriginalBytes_sound {source bytes limits result}
+    (accepted : decodeOriginalBytes source bytes limits = some result) :
+    source.bytes = bytes.length ∧ result.source = source ∧
+      ∃ original, GeoLean.Wire.Grammar.ByteDocument bytes original ∧
+        GeoLean.Wire.Grammar.Admissible limits bytes original ∧ decodeOriginal source original = some result := by
+  unfold decodeOriginalBytes at accepted
+  split at accepted
+  · rename_i exactCount
+    obtain ⟨original, document, admitted, selected⟩ := GeoLean.Wire.Fields.decodeBytes_sound accepted
+    obtain ⟨_, _, _, _, exactType⟩ := decodeOriginal_exact selected
+    exact ⟨exactCount, exactType.2.2.1, original, document, admitted, selected⟩
+  · contradiction
+
 /-- Every accepted contraction type has the exact tensor-vector output in its own carrier. -/
 theorem checked_tensor_contraction_values {tensor : TensorType} {vector result : VectorType}
     (accepted : tensor.contract? vector = some result)
@@ -466,6 +483,7 @@ theorem ingress_limits_exact (first second : IngressRoute)
 
 #print axioms checked_tensor_contraction_values
 #print axioms VectorType.decodeOriginal_exact
+#print axioms VectorType.decodeOriginalBytes_sound
 #print axioms ConstitutiveLaw.fluxValue_coordinate
 #print axioms ConstitutiveLaw.checked_flux_values
 #print axioms SteadyConservation.residualValue_coordinate
