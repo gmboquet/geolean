@@ -1,4 +1,5 @@
 import Mathlib.Data.Rat.Floor
+import Mathlib.Data.List.Iterate
 import Mathlib.Dynamics.Ergodic.AddCircle
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
@@ -103,6 +104,61 @@ theorem uniform_mean_after_iterate (step : ℕ) :
   rw [preserved.map_eq, uniform_angular_mean] at mean
   exact mean.symm
 
+/-- A window includes exactly `count` consecutive discrete steps starting at `first`. -/
+structure Window where
+  first : ℕ
+  count : ℕ
+  deriving DecidableEq
+
+def Window.history (window : Window) (initial : ℚ) : List ℚ :=
+  List.iterate advanceRational (advanceRational^[window.first] initial) window.count
+
+@[simp] theorem Window.history_length (window : Window) (initial : ℚ) :
+    (window.history initial).length = window.count := by
+  simp [Window.history]
+
+theorem Window.history_angle (window : Window) {initial : ℚ} (admitted : initial ∈ Ico 0 1)
+    {offset : ℕ} (within : offset < (window.history initial).length) :
+    ((window.history initial)[offset] : ℝ) =
+      angle (advance^[window.first + offset] ((initial : ℝ) : UnitAddCircle)) := by
+  change ((List.iterate advanceRational (advanceRational^[window.first] initial) window.count)[offset] : ℝ) = _
+  rw [List.getElem_iterate, ← Function.iterate_add_apply, Nat.add_comm offset]
+  exact rational_orbit_angle admitted _
+
+/-- The first qualifying offset from the exact opening of the selected window. -/
+def Window.firstCrossing (window : Window) (initial threshold : ℚ) : Option ℕ :=
+  (window.history initial).findIdx? (fun value => decide (threshold ≤ value))
+
+def Window.CrossingSound (window : Window) (initial threshold : ℚ) : Option ℕ → Prop
+  | some offset => offset < window.count ∧
+    (threshold : ℝ) ≤ angle (advance^[window.first + offset] ((initial : ℝ) : UnitAddCircle)) ∧
+    ∀ earlier < offset, angle (advance^[window.first + earlier] ((initial : ℝ) : UnitAddCircle)) <
+      (threshold : ℝ)
+  | none => ∀ offset < window.count, angle (advance^[window.first + offset] ((initial : ℝ) : UnitAddCircle)) <
+    (threshold : ℝ)
+
+theorem Window.firstCrossing_sound (window : Window) {initial : ℚ} (admitted : initial ∈ Ico 0 1)
+    (threshold : ℚ) : window.CrossingSound initial threshold (window.firstCrossing initial threshold) := by
+  unfold Window.firstCrossing
+  cases found : (window.history initial).findIdx? (fun value => decide (threshold ≤ value)) with
+  | some offset =>
+    simp only [Window.CrossingSound]
+    obtain ⟨present, above, earlierBelow⟩ := List.findIdx?_eq_some_iff_getElem.mp found
+    refine ⟨by simpa using present, ?_, ?_⟩
+    · rw [← window.history_angle admitted present]
+      exact_mod_cast (of_decide_eq_true above)
+    · intro earlier before
+      rw [← window.history_angle admitted (before.trans present)]
+      have below := earlierBelow earlier before
+      exact_mod_cast (lt_of_not_ge (fun ge => below (decide_eq_true ge)))
+  | none =>
+    simp only [Window.CrossingSound]
+    intro offset inside
+    have present : offset < (window.history initial).length := by simpa using inside
+    rw [← window.history_angle admitted present]
+    have missing := List.findIdx?_eq_none_iff.mp found _ (List.getElem_mem present)
+    exact_mod_cast (lt_of_not_ge (fun ge => Bool.false_ne_true (missing.symm.trans (decide_eq_true ge))))
+
 #print axioms angle_real
 #print axioms angle_measurable
 #print axioms rational_advance_exact
@@ -112,5 +168,7 @@ theorem uniform_mean_after_iterate (step : ℕ) :
 #print axioms uniform_invariant
 #print axioms uniform_angular_mean
 #print axioms uniform_mean_after_iterate
+#print axioms Window.history_angle
+#print axioms Window.firstCrossing_sound
 
 end GeoLean.Dynamics.DoublingHorizon

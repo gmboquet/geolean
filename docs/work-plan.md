@@ -1867,9 +1867,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-LANG01-HORIZON-CHANGE-02` uses HORIZON-CHANGE-01. Prove
   normalized Haar invariance and its one-half angular mean, including at
   every iterate when the initial law is uniform.
-- `GL-W43-LANG01-HORIZON-CHANGE-03` uses HORIZON-CHANGE-02. Compute and
-  prove a finite same-initial history on an exact discrete window. Compute
-  the first threshold crossing or prove there was no hit in that window.
+- `GL-W43-LANG01-HORIZON-CHANGE-03` uses HORIZON-CHANGE-02. The finite
+  history agrees at every selected real orbit step. The threshold checker
+  returns an exact first hit offset or proves the whole window stayed below.
+- `GL-W43-LANG01-HORIZON-CHANGE-04` uses HORIZON-CHANGE-03. Bind the model,
+  observable, initial or ensemble identity, exact metric, transient policy
+  and law status to each target. Check an independent work bound and prove
+  every accepted report has its own real meaning.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
