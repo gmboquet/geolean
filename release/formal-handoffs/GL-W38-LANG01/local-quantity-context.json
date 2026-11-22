@@ -33,14 +33,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-LANG01-CHANGE-06",
-      "GL-W38-LANG01-CHANGE-09",
-      "GL-W38-LANG01-CHANGE-10"
+      "GL-W38-LANG01-AUDIT",
+      "GL-W04-A01-HANDOFF"
     ],
-    "exit_evidence": "The local record audits named normal-path theorems and exact fixtures and lists the candidate requirements.",
-    "procedure": "Audit the combined typed comparison and interval context proofs and original source span fixtures. Retain the versioned compiler and installed correspondence premises.",
-    "source": "release/formal-handoffs/GL-W38-LANG01/local-quantity-context.json",
-    "task": "GL-W38-LANG01-CHANGE-11"
+    "procedure": "Bind the audited original pure and sourced statements to the same versioned compiler candidate after the W04-A01 prerequisite handoff.",
+    "source": "docs/work-plan/acceptance-index.md",
+    "status": "pending_candidate_correspondence",
+    "task": "GL-W38-LANG01-HANDOFF"
   },
   "exact_original_quantity_comparison_typing": {
     "audit": {
@@ -225,6 +224,99 @@
     "task": "GL-W38-LANG01-CHANGE-03"
   },
   "format": "geolean-local-formal-scope/0.1",
+  "local_exact_quantity_span_audit": {
+    "audit": {
+      "GeoLean.Language.TypedIR.SourcedExpr.checked_comparison_context": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Language.TypedIR.SourcedExpr.checked_interval_context": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Language.TypedIR.checkPure_comparison_foreign_time_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Language.TypedIR.checkPure_comparison_indices": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Language.TypedIR.checkPure_interval_indices": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Language.TypedIR.checkPure_retains_typing": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Language.TypedIR.inferComparison_quantity_indices": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Language.TypedIR.inferInterval_quantity_indices": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "build_command": "lake build +GeoLean.General.SourceCorrespondence +GeoLean.Language.Types +GeoLean.Statistics.ChronologyOriginals +GeoLean.Dynamics.ForcedSharedAgeSupport",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "depends_on": [
+      "GL-W38-LANG01-CHANGE-06",
+      "GL-W38-LANG01-CHANGE-09",
+      "GL-W38-LANG01-CHANGE-10"
+    ],
+    "diagnostic_sha256": "sha256:7749118b7bca9635861788774361926de24f88df36144652dacb2eec84670fa3",
+    "fixture_evidence_key": "original_sourced_quantity_interval_fixture",
+    "object_sha256": "sha256:840d3263ccb3ccee064d4104440b2d449fd3b34afb91c3f956de0abd55fe5d66",
+    "remaining": [
+      "Match the versioned compiler original source, source spans, reference contexts and normalized IR",
+      "Replay the proposed installed case using the applicable W04 original route",
+      "Bind the scoped proof audit to the exact candidate-facing consumer"
+    ],
+    "scope": "Eight normal-path typing and exact source-span declarations preserve quantity comparison and interval contexts. Twelve named original fixture theorems cover ordered scaled endpoints and independently changed clocks and source spans.",
+    "source": "lean/GeoLean/Language/Types.lean",
+    "source_revision": "966d1ed5b9b6f0a2bd8f366f8455d5d617645d2b",
+    "source_sha256": "sha256:1ef0d25557a4affb70e269f13c4902b8f87668c833d20486179fab642605e20b",
+    "task": "GL-W38-LANG01-CHANGE-11"
+  },
   "original_quantity_interval_fixture": {
     "audit": {
       "GeoLean.TypedQuantityContextFixture.distinct_original_clocks_refused": {
@@ -574,6 +666,15 @@
     "source_sha256": "sha256:1ef0d25557a4affb70e269f13c4902b8f87668c833d20486179fab642605e20b",
     "statement": "Accepted sourced quantity intervals retain the original valid span, exact endpoint measure and reference indices, normalized interval type, and ordinary denotation.",
     "task": "GL-W38-LANG01-CHANGE-09"
+  },
+  "standalone_suite_through_original_segment_and_forecast_roster": {
+    "accepted_proofs": 53,
+    "command": "python3 -B tools/check_lean.py --lake LAKE",
+    "diagnostic_sha256": "sha256:91199c5d19a5a45fc2dc74ddf30522944493086a6ece6f6fcba9a33b1d643a43",
+    "expected_rejections": 17,
+    "matched_source_fixture_and_runner_files": 799,
+    "named_axiom_audits": 301,
+    "source_revision": "5f4a4c2bf869033d8e4a9837b35218bd62259cd7"
   },
   "standalone_suite_through_probability_age_and_language": {
     "accepted_proofs": 52,
