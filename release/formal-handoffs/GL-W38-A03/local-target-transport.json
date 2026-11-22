@@ -1,13 +1,18 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W38-A03-CHANGE-01",
+      "GL-W38-A03-CHANGE-02",
+      "GL-W38-A03-CHANGE-03",
+      "GL-W38-A03-CHANGE-04",
+      "GL-W38-A03-CHANGE-05",
       "GL-W38-A03-CHANGE-06",
-      "GL-W38-A03-CHANGE-04"
+      "GL-W38-A03-CHANGE-07"
     ],
-    "exit_evidence": "A named typed FEM fixture checking candidate and tolerance independence under explicit model witnesses.",
-    "procedure": "Check the retained typed output for two independently selected candidate coefficient lists and radii under a fixed valid model, density, frame and physical parameter. Audit the exact unchanged context and target.",
+    "exit_evidence": "A scoped target-transport and numerical-invariance readiness record.",
+    "procedure": "Pin the exact GeoLean candidate, transport and typed FEM sources, both fixtures, compiler and matching import inventory. Record the exact replay and identify the remaining physical calibration and installed premises.",
     "source": "tests/lean/accept/VariationalTargetSignatures.lean",
-    "task": "GL-W38-A03-CHANGE-07"
+    "task": "GL-W38-A03-READY"
   },
   "exact_output_image": {
     "audit": {
@@ -170,6 +175,51 @@
     "source": "tests/lean/accept/VariationalTargetModes.lean",
     "source_sha256": "sha256:4429583e0386e250b1a529778bf20d789beff1513d7b0774fd8044dd7b86eaec",
     "task": "GL-W38-A03-CHANGE-04"
+  },
+  "typed_fem_fixture": {
+    "audit": {
+      "GeoLean.VariationalTargetSignature.fixed_fem_input_retains_target": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "472e926b038f83b473e0c48602e282daad51398a",
+    "coefficient_lists": [
+      [
+        [
+          0
+        ]
+      ],
+      [
+        [
+          1
+        ]
+      ]
+    ],
+    "command": "lake env lean -j 1 --tstack=65536 -o W38FEMInvarianceFixture.olean tests/lean/accept/VariationalTargetSignatures.lean",
+    "depends_on": [
+      "GL-W38-A03-CHANGE-06",
+      "GL-W38-A03-CHANGE-04"
+    ],
+    "diagnostic_sha256": "sha256:a581807816a1d36fc6484e386a2125450167753cda1162924dce574da913b266",
+    "energy_radii": [
+      0,
+      2
+    ],
+    "object_sha256": "sha256:7b59b43ae57e51b58d97e1b9467ac64e523588011782c1838e886f7aa3706274",
+    "output_radii": [
+      1,
+      3
+    ],
+    "scope": "The statement compares distinct numerical records for an arbitrary fixed admitted model, density, typed declaration and parameter. Model and slab proof premises remain explicit.",
+    "source": "tests/lean/accept/VariationalTargetSignatures.lean",
+    "source_sha256": "sha256:07478da06bb28c8f79e64059db921ef99e00a168f73ce5044be006b4379025a4",
+    "task": "GL-W38-A03-CHANGE-07"
   },
   "typed_fem_numerical_invariance": {
     "audit": {
