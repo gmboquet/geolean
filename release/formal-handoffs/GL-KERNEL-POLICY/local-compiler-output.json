@@ -10,6 +10,35 @@
     "symlinked_output": "KERNEL_OBJECT_MISSING"
   },
   "fixtures": {
+    "negative": {
+      "archive_sha256": "sha256:352d5e4d6f4ad9774a5e9327fc23eff66e4d7b53e8f9fe629c6cc309915d4a9f",
+      "axiom_policy_controls": {
+        "expected_cases": [
+          "forbidden",
+          "forbidden-alias",
+          "conflict",
+          "missing"
+        ],
+        "source": "tests/test_lean_audit.py",
+        "source_sha256": "sha256:a09bccc7bfd237acdce35e69a8721f14404281927e448aa000c56c7dca180602"
+      },
+      "cases": {
+        "changed_source": {
+          "expected": "INPUT_KERNEL_REJECTED",
+          "owned_proof_sha256": "sha256:dd4ab9168220a5ece8f5a92afb92d00399b3cf611386989acd6448cb2c05c0f5"
+        },
+        "wrong_result": {
+          "expected": "INPUT_KERNEL_REJECTED",
+          "owned_proof_sha256": "sha256:a03b29b536dff6749b238ad95224977b792fcb0e2a11b245b5b1846bcfee3dd7"
+        }
+      },
+      "depends_on": [
+        "GL-KERNEL-POLICY-SCOPE"
+      ],
+      "runner": "tools/replay_bounded_iteration.py",
+      "runner_sha256": "sha256:0695df2b5293d6528ba33e5046cc28efe4c3852375dedb9dc09c72725ca83a91",
+      "task": "GL-KERNEL-POLICY-FIXTURE-NEGATIVE"
+    },
     "positive": {
       "archive_sha256": "sha256:352d5e4d6f4ad9774a5e9327fc23eff66e4d7b53e8f9fe629c6cc309915d4a9f",
       "cases": {
