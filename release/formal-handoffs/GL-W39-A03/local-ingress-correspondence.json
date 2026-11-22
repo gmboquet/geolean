@@ -30,12 +30,15 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W39-A03-CHANGE-02"
+      "GL-W39-A03-CHANGE-01",
+      "GL-W39-A03-FIXTURE-POSITIVE",
+      "GL-W39-A03-FIXTURE-NEGATIVE",
+      "GL-W39-A03-CHANGE-03"
     ],
-    "exit_evidence": "The original predicate is preserved and both hostile changes contradict exact migration.",
-    "procedure": "Use one exact original receipt and check identity migration. Independently try to change authority or drop the original assumption.",
-    "source": "tests/lean/accept/LegacyReceiptMigration.lean",
-    "task": "GL-W39-A03-CHANGE-03"
+    "exit_evidence": "The local release record retains positive and adverse source tests and the unresolved original legacy candidate binding.",
+    "procedure": "Audit the independently verified native ingress and checked legacy receipt scope. Retain exact source, compiler, authority and assumption evidence and the installed migration prerequisites.",
+    "source": "release/formal-handoffs/GL-W39-A03/local-ingress-correspondence.json",
+    "task": "GL-W39-A03-CHANGE-04"
   },
   "format": "geolean-local-ingress-correspondence/1",
   "object_and_file_same_bounded_fixture": {
@@ -190,6 +193,38 @@
     "source_sha256": "sha256:e4238d765b43b051d70a2b2f4995852877cf348839e62ac825c8a9b0de64f82b",
     "statement": "Every accepted canonical encoding of a well-keyed original value reopens through the existing byte ingress under exactly the same limits. It retains the normalized value and the identical canonical bytes.",
     "task": "GL-W39-A03-CHANGE-01"
+  },
+  "original_legacy_migration_scope_fixture": {
+    "audit": {
+      "GeoLean.LegacyReceiptMigrationFixture.checked_migration_preserves_exact_original_scope": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.LegacyReceiptMigrationFixture.dropped_original_assumption_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.LegacyReceiptMigrationFixture.promoted_original_authority_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "fdf2f14ed48fe95236632cd9d2ddaf83c0711a80",
+    "command": "lake env lean -j 1 --tstack=65536 -o W39ExactLegacyMigrationFixture.olean tests/lean/accept/LegacyReceiptMigration.lean",
+    "depends_on": [
+      "GL-W39-A03-CHANGE-02"
+    ],
+    "diagnostic_sha256": "sha256:2f630dea41e1bf6fb1eca360723fd52e4fae1f35ea1255167a054f02a8f7d687",
+    "object_sha256": "sha256:9e76645fdfb0b131f25403fbd622597657cbc267dd6142f34fa8677123bd0e4e",
+    "scope": "The exact checked migration retains every original receipt and acceptance field. An authority promotion and an independently dropped original assumption each contradict the checked migration relation.",
+    "source": "tests/lean/accept/LegacyReceiptMigration.lean",
+    "source_sha256": "sha256:f2d74b20a2ad0d551086a30142b94e18604ce0254b183d07f4c8ee2a14b13a87",
+    "task": "GL-W39-A03-CHANGE-03"
   },
   "original_object_and_byte_limit_refusals": {
     "audit": {

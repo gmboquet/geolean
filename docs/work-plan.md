@@ -1166,9 +1166,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W39-A03-CHANGE-02` depends on CHANGE-01 and the negative
   fixture. The existing checked migration preserves all receipt fields
   and every downstream receipt predicate.
-- `GL-W39-A03-CHANGE-03` depends on CHANGE-02. Check the
-  original exact migration and independently refuse authority and
-  assumption changes.
+- `GL-W39-A03-CHANGE-03` depends on CHANGE-02. The exact
+  original migration retains every receipt field. Promotion and a
+  dropped assumption are refused independently.
+- `GL-W39-A03-CHANGE-04` depends on CHANGE-01, CHANGE-03 and
+  both ingress fixtures. Audit both local scopes and record the
+  candidate legacy source correspondence still required.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
