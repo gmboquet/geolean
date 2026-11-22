@@ -1175,8 +1175,10 @@ formal consumers and preserve original theorem statements and provenance.
   The exact original checked request, original preimages and typed
   proof are retained by a replacement provider agreeing on those bytes.
 - `GL-W39-A02-FIXTURE-NEGATIVE` uses the same original fixture.
-  Replace the digest provider's result only on the selected packet
-  preimage and require native refusal.
+  Changing only the provider output for the original packet preimage
+  rejects through the normal replay.
+- `GL-W39-A02-CHANGE-02` depends on CHANGE-01 and both provider
+  fixtures. Audit the exact retained proof and explicit host digest scope.
 - `GL-W39-A03-SCOPE` selects object and original-byte ingress under
   one exact limits record. Legacy authority and assumption migration
   retain their separate original proof obligation.
