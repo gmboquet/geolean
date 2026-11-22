@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A01-RARE-CHANGE-11"
+      "GL-W44-A01-RARE-CHANGE-12"
     ],
-    "exit_evidence": "Original typed refusals at all main gates and all three original successes retained.",
-    "procedure": "Refuse changed target/proposal, lost event-local support or moment evidence, invalid sample/risk policy, understated risk, swapped realized and conditional authority, missing or duplicated draws and false clipping.",
+    "exit_evidence": "A candidate-pinned local rare-event handoff with open actual-study and installed validation and the next bounded-real original audit.",
+    "procedure": "Verify exact final implementation and reference model identities, every original selected and submitted document and context, the verified quantitative and essential unboundedness results and each successful and adverse replay.",
     "source": "tests/lean/accept/ImportanceMoment.lean",
-    "task": "GL-W44-A01-RARE-CHANGE-12"
+    "task": "GL-W44-A01-RARE-AUDIT"
   },
   "event_local_support_and_likelihood_expectation": {
     "audit": {
@@ -359,6 +359,48 @@
     "source_sha256": "sha256:22fb50fcab5046ad306ee36bbefceff5e3df35158bcbd13c262ddb06a9c03773",
     "statement": "The actual evaluation maps of the product proposal transport single-draw square integrability, expectation and variance to every weighted observation. Observations are independent on precisely that product law.",
     "task": "GL-W44-A01-RARE-CHANGE-02"
+  },
+  "rare_event_policy_and_realization_controls": {
+    "audit": {
+      "GeoLean.ImportanceMomentFixture.continuous_original_risk": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImportanceMomentFixture.independent_observed_weights": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ImportanceMomentFixture.realized_closed_report_excludes_the_true_target": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "545e1229014ffb7073433a8711b3f8ccc69d896f",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44ImportanceControls.olean tests/lean/accept/ImportanceMoment.lean",
+    "depends_on": [
+      "GL-W44-A01-RARE-CHANGE-11"
+    ],
+    "diagnostic_sha256": "sha256:3b42eedf8d7a8d8348b08bf75e2b98573c35080a7f46c61a7cf761c9a779f467",
+    "object_sha256": "sha256:c6f57854bfedbc62d69af94caed6a115adca622b4ec25191df26fd8d3f38f76c",
+    "scope": "Eighteen original-byte controls reject changed target and proposal, missing density and moment evidence, invalid count, radius, moment or risk, false probability/interval authority, lost, reused or misordered observations and claimed nonempty or coverage changes.",
+    "source": "tests/lean/accept/ImportanceMoment.lean",
+    "source_sha256": "sha256:05532efebb96d8e56c1c13536c8dacf7a7086949110cb39f14d8cebee2a96e96",
+    "task": "GL-W44-A01-RARE-CHANGE-12"
   },
   "scope": {
     "depends_on": [
