@@ -29,12 +29,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-DF04-CHANGE-05"
+      "GL-W43-LANG01-DF04-CHANGE-06"
     ],
-    "exit_evidence": "Kernel-checked count and realized interval correspondence separately from the law-conditional coverage proposition.",
-    "procedure": "Consume only a complete fixed-count result. Prove all original attempt slots contribute and the reported interval is the realized total procedure interval. Provide conditional probability coverage only for the explicit selected Bernoulli model and exponential radius/risk premise.",
+    "exit_evidence": "Strict original decoder admitting every selected argument with disjoint temporal and static shapes and audited byte correspondence.",
+    "procedure": "Decode the exact original independently selected policy. Keep temporal model, clock, stage and link bindings, statistical plan and numerical budgets distinct from the exact nontemporal equation policy.",
     "source": "lean/GeoLean/Dynamics/ScientificSchedule.lean",
-    "task": "GL-W43-LANG01-DF04-CHANGE-06"
+    "task": "GL-W43-LANG01-DF04-CHANGE-07"
   },
   "fixed_count_statistic_with_complete_attempts": {
     "audit": {
@@ -109,6 +109,38 @@
     "source_sha256": "sha256:f412d1af536317101523a47e7a41ef9f487bc5129d2d2c9c9fd184a4710a24c3",
     "statement": "The temporal run preserves the exact horizon and original initial condition, every planned stage key and both actual exchange identities. Its original checkpoints agree with the selected nested affine matrix recurrence and retain separately propagated initial, numerical and interface error within the independent budget.",
     "task": "GL-W43-LANG01-DF04-CHANGE-03"
+  },
+  "realized_denominator_and_conditional_coverage": {
+    "audit": {
+      "GeoLean.Dynamics.ScientificSchedule.CheckedProcedure.conditional_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ScientificSchedule.CheckedProcedure.realized_interval": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "89568b3c3f1214d2053fa6495c7abdba423c6c6b",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43ScientificCoverage.olean PROJECT/lean/GeoLean/Dynamics/ScientificSchedule.lean",
+    "compiled_object_sha256": "sha256:1cbf2f42cbaedef42186d99f204e2d57aa8032df19fbe746bcd05cca71bf7b36",
+    "depends_on": [
+      "GL-W43-LANG01-DF04-CHANGE-05"
+    ],
+    "source": "lean/GeoLean/Dynamics/ScientificSchedule.lean",
+    "source_sha256": "sha256:ca9610508536b54929d70134843903fadc4307d3c270c457056f84637a7cd4c8",
+    "statement": "A complete report's interval equals its total fixed-count procedure evaluated on the original draws and retains the whole attempt denominator. Its separate coverage theorem uses the explicit Bernoulli law, exact model coefficient, full proved support and the selected positive risk and exponential witness.",
+    "task": "GL-W43-LANG01-DF04-CHANGE-06"
   },
   "scope": {
     "depends_on": [

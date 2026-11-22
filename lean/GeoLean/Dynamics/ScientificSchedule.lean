@@ -543,6 +543,57 @@ theorem CheckedProcedure.selected_terminal_error {schedule : ScheduledModel} {pr
   have included := List.mem_of_getLast? checked.terminal_exact
   exact ((checked.coupled.errors_enclosed _ included).2 procedure.component).1
 
+theorem CheckedProcedure.realized_interval {schedule : ScheduledModel} {procedure : Procedure}
+    {original : Submission} (checked : CheckedProcedure schedule procedure original) {lower upper : ℚ}
+    (reported : original.summary = .bounded lower upper) :
+    ∃ draws : List BernoulliReport.Draw,
+      original.attempts.drawReport procedure.parameters = some draws ∧
+      draws.length = original.attempts.attempts.length ∧
+      ∃ conditions : BernoulliReport.Conditions (procedure.coefficient checked.terminal) procedure.parameters
+          ⟨true, draws, lower, upper⟩,
+        let count := BernoulliReport.checked_count conditions
+        let recorded := GeoLean.RecordedRun.trace (BernoulliReport.blocks draws) count
+          (procedure.coefficient checked.terminal : ℝ) procedure.parameters.lower procedure.parameters.upper
+          procedure.parameters.numerical (BernoulliReport.checked_entries conditions)
+        let input := GeoLean.RecordedRun.observed (BernoulliReport.blocks draws) count
+        GeoLean.Procedure.intervalLower recorded procedure.parameters.lower procedure.parameters.radius input =
+          (lower : ℝ) ∧
+        GeoLean.Procedure.intervalUpper recorded procedure.parameters.upper procedure.parameters.radius input =
+          (upper : ℝ) := by
+  have statistic : StatisticalEvidence procedure checked.terminal original.attempts (.bounded lower upper) :=
+    reported ▸ checked.statistics
+  obtain ⟨draws, projected, conditions⟩ := statistic.bounded_report
+  have count : draws.length = procedure.parameters.count := by
+    simpa only [List.length_map, List.length_range] using congrArg List.length conditions.2.2.1
+  have retained := checked.attempts.all_attempts_retained.1
+  exact ⟨draws, projected, count.trans (checked.well_formed.1.trans retained.symm),
+    conditions, BernoulliReport.checked_interval conditions⟩
+
+open MeasureTheory
+
+/-- For complete recorded statistics, the repetition claim quantifies over
+conforming executions under the specified Bernoulli law and radius premise. -/
+theorem CheckedProcedure.conditional_coverage {schedule : ScheduledModel} {procedure : Procedure}
+    {original : Submission} (checked : CheckedProcedure schedule procedure original) {lower upper : ℚ}
+    (reported : original.summary = .bounded lower upper)
+    (θ : GeoLean.Bernoulli.Parameter) {risk : ℝ} (positiveRisk : 0 < risk)
+    (witness : 2 / risk ≤ Real.exp (2 * procedure.parameters.count * (procedure.parameters.radius : ℝ) ^ 2 /
+      ((procedure.parameters.upper : ℝ) - (procedure.parameters.lower : ℝ)) ^ 2)) :
+    let p := procedure.parameters
+    let q := (procedure.coefficient checked.terminal : ℝ)
+    ∀ trace : GeoLean.Procedure.Trace p.count q p.numerical,
+      (GeoLean.Bernoulli.law p.count θ).real {ω | ¬
+        (GeoLean.Procedure.intervalLower trace p.lower p.radius ω ≤ θ.val * q ∧
+         θ.val * q ≤ GeoLean.Procedure.intervalUpper trace p.upper p.radius ω)} ≤ risk := by
+  have statistic : StatisticalEvidence procedure checked.terminal original.attempts (.bounded lower upper) :=
+    reported ▸ checked.statistics
+  obtain ⟨_, _, conditions⟩ := statistic.bounded_report
+  obtain ⟨_, count, _, lowerZero, upperZero, lowerQ, upperQ, _, radius, _⟩ := conditions
+  have strictlyOrdered := checked.well_formed.2.1
+  exact GeoLean.Procedure.mean_coverage _ count _ _ _ _ _ _
+    (by exact_mod_cast strictlyOrdered) (by exact_mod_cast lowerZero) (by exact_mod_cast upperZero)
+    (by exact_mod_cast lowerQ) (by exact_mod_cast upperQ) (by exact_mod_cast radius) positiveRisk witness θ
+
 #print axioms Horizon.positive_duration
 #print axioms CheckedCall.temporal_scope
 #print axioms CheckedCall.static_scope
@@ -555,5 +606,7 @@ theorem CheckedProcedure.selected_terminal_error {schedule : ScheduledModel} {pr
 #print axioms StatisticalEvidence.bounded_report
 #print axioms StatisticalEvidence.incomplete_draw_report
 #print axioms CheckedProcedure.selected_terminal_error
+#print axioms CheckedProcedure.realized_interval
+#print axioms CheckedProcedure.conditional_coverage
 
 end GeoLean.Dynamics.ScientificSchedule
