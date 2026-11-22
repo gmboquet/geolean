@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A01-CONFORMAL-CHANGE-03"
+      "GL-W44-A01-CONFORMAL-CHANGE-04"
     ],
-    "exit_evidence": "The exchangeability and numerical error premises are proved for a shared, atomless score distribution, and the conditional coverage theorem applies to the exact selection.",
-    "procedure": "Construct a continuous shared UniformUnit residual for every calibration and test coordinate, and prove permutation invariance and the predictor-error premises for the selected typed split.",
-    "source": "lean/GeoLean/Statistics/ContinuousSplitConformal.lean",
-    "task": "GL-W44-A01-CONFORMAL-CHANGE-04"
+    "exit_evidence": "Both requested ranks replay as original bytes. The tied score yields a closed rational interval and the full-set report includes every real response, while conditional coverage applies to the dedicated continuous law.",
+    "procedure": "Retain the exact mathematical law, fixed predictor and role originals. Replay both original risk and observation documents for rank two with three tied calibration scores and rank four with a full set. Check the exact closed endpoints and the membership implication.",
+    "source": "tests/lean/accept/SplitConformalSource.lean",
+    "task": "GL-W44-A01-CONFORMAL-CHANGE-05"
   },
   "exact_split_roles_and_conditional_score_law": {
     "audit": {
@@ -133,5 +133,64 @@
       "Replay original claims and adverse roles, alias, rank/tie, error, law and region mutations, then audit exact correspondence."
     ],
     "task": "GL-W44-A01-CONFORMAL-SCOPE"
+  },
+  "shared_continuous_law": {
+    "audit": {
+      "GeoLean.Statistics.ContinuousSplitConformal.conditional_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousSplitConformal.coordinate_no_atom": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousSplitConformal.exact_failure_empty": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousSplitConformal.score_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ContinuousSplitConformal.shared_scores_exchangeable": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "bb38ef4846003642d11d892729a6dac80e2806b3",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44ConformalContinuous.olean PROJECT/lean/GeoLean/Statistics/ContinuousSplitConformal.lean",
+    "compiled_object_sha256": "sha256:4e2df820420c071054a73db9e008d02f3f03331739fe26df46f7b3c3ec83a2f8",
+    "depends_on": [
+      "GL-W44-A01-CONFORMAL-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Statistics/ContinuousSplitConformal.lean",
+    "source_sha256": "sha256:a0c06db7fc94af3381f31e101289bf1cb1af35ec3f26b0882eecadb60a43d159",
+    "statement": "Every coordinate is the same continuous unit-interval draw, yielding an atomless marginal with exact simultaneous ties. Exact scores commute with permutation, the chosen identical ideal and numerical predictors satisfy both certified margins, and even the exact failure event is empty for this reference.",
+    "task": "GL-W44-A01-CONFORMAL-CHANGE-04"
   }
 }

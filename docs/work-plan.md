@@ -2063,9 +2063,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-CONFORMAL-CHANGE-03` uses CONFORMAL-CHANGE-02. Separate
   original-byte replay retains exact documents and typed mismatches for
   both the conditional risk and observed region.
-- `GL-W44-A01-CONFORMAL-CHANGE-04` uses CONFORMAL-CHANGE-03. Construct the
-  shared continuous score law on the unit interval, prove exchangeability
-  and numerical error premises, and apply conditional coverage.
+- `GL-W44-A01-CONFORMAL-CHANGE-04` uses CONFORMAL-CHANGE-03. The
+  continuous shared-draw score law is atomless in each coordinate,
+  exchangeable, and has an empty exact failure event with the chosen
+  predictor and registered error budgets.
+- `GL-W44-A01-CONFORMAL-CHANGE-05` uses CONFORMAL-CHANGE-04. Pin the
+  original roles, risk and observed documents. Replay the tied and
+  full-set cases and prove their respective region membership.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

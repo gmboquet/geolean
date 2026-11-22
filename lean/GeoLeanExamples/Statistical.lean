@@ -1,6 +1,7 @@
 import GeoLean
 import GeoLean.Statistics.ContinuousBoundedIID
 import GeoLean.Statistics.ContinuousPredictableSequence
+import GeoLean.Statistics.ContinuousSplitConformal
 import GeoLean.Statistics.PowerLawRareEvent
 
 namespace GeoLeanExamples.Statistical
