@@ -24,12 +24,12 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W04-A01-CHANGE-08"
+      "GL-W04-A01-CHANGE-09"
     ],
-    "exit_evidence": "Named builder source and elaboration acceptance theorems audited with lake build +GeoLean.Wire.Scientific.Claims.PropositionElaboration.",
-    "procedure": "Combine exact coverage and event arguments with logical constructors. Split joint failure into the ordered event references and final risk before applying the original-source equality.",
-    "source": "lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.lean",
-    "task": "GL-W04-A01-CHANGE-09"
+    "exit_evidence": "Named fixture outcomes audited by lake env lean on the pinned GeoLean environment.",
+    "procedure": "Prepare all 15 predicate signature fixtures and controls for unknown names, wrong reference kinds, and joint arity. Check accepted and rejected guarded exponential typing.",
+    "source": "tests/lean/accept/PredicateWireRegistry.lean",
+    "task": "GL-W04-A01-CHANGE-10"
   },
   "core_leaf": {
     "audit": {
@@ -181,6 +181,38 @@
     "statement": "An accepted guarded argument preserves its exact source. It is admitted precisely when the wire decoder returns the requested type and the guard discharger succeeds.",
     "task": "GL-W04-A01-CHANGE-04"
   },
+  "proposition_source": {
+    "audit": {
+      "GeoLean.Scientific.Claims.buildProposition_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Claims.elaborateProposition_accepts": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c9cf9205fb0838f697972975739e6b1a395f535f",
+    "build_command": "lake build +GeoLean.Wire.Scientific.Claims.PropositionElaboration",
+    "compiled_object_sha256": "sha256:4d5899f74e1fc30ed53b8f0c3fce56c125eaa84935b853087a76deb09b583196",
+    "depends_on": [
+      "GL-W04-A01-CHANGE-08"
+    ],
+    "source": "lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.lean",
+    "source_sha256": "sha256:696e8ec6a797c48f2fe2435afd4c111323def2858fd46d1e2bafc5308179d958",
+    "statement": "Every successful proposition builder keeps the exact original typed index, including the ordered event prefix and final risk for joint failure. The positive-fuel elaborator preserves the builder verdict.",
+    "task": "GL-W04-A01-CHANGE-09"
+  },
   "reference_arguments": {
     "audit": {
       "GeoLean.Scientific.Claims.readCoordinate_source": {
@@ -219,8 +251,8 @@
     "task": "GL-W04-A01-CHANGE-05"
   },
   "remaining_obligations": [
-    "Uniform original source for all non-core and logical proposition branches",
-    "Typed predicate elaboration",
+    "Fixed all-symbol predicate signature fixtures",
+    "Global fuel adequacy for richer scientific contexts",
     "Candidate correspondence and installed SciCert qualification"
   ],
   "scope": "Legacy schema 0.2 registered predicate v1 syntax and argument shape",

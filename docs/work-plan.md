@@ -235,13 +235,17 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W04-A01-CHANGE-08` proves that `readCoverageOrigin` retains the
   original certificate argument and that `readObject` traversal retains
   the order and identity of every decoded reference.
-- `GL-W04-A01-CHANGE-09` uses those source theorems. In
-  `lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.lean`, prove
-  `buildProposition_source` for the logical and remaining predicate
-  branches. For joint failure, decompose the original arguments into
-  their ordered event prefix and last risk term. Build
-  `+GeoLean.Wire.Scientific.Claims.PropositionElaboration` and audit the
-  source theorem and its elaboration acceptance consequence.
+- `GL-W04-A01-CHANGE-09` proves `buildProposition_source` for all logical
+  and predicate branches. Joint failure retains the ordered event prefix
+  and final risk argument. `elaborateProposition_accepts` proves that the
+  source check preserves the builder's verdict for positive fuel.
+- `GL-W04-A01-CHANGE-10` uses the exact predicate signature and source
+  results. Add `tests/lean/accept/PredicateWireRegistry.lean` with one
+  independently specified wire signature for each of the 15 predicate
+  names. Check an unknown name, wrong reference kind, and joint failure
+  below its minimum arity. Include accepted and rejected guarded
+  `exp_lower/v1` examples. Build the proposition elaborator and audit the
+  named fixtures with `lake env lean`.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect

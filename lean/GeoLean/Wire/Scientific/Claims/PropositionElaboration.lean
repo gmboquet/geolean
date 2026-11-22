@@ -113,6 +113,56 @@ def elaborateProposition : (fuel : Nat) → (entries : List Graph.Entry) → (Γ
     let result ← buildProposition fuel entries (elaborateProposition fuel entries) Γ raw
     if original : result.1 = propositionValue raw then some (original ▸ result.2) else none
 
+set_option maxHeartbeats 1500000 in
+/-- Every constructed proposition retains the exact source index, including
+    the order of the events and the final risk in a joint failure. -/
+theorem buildProposition_source {fuel entries child Γ raw} {result : (input : Json) × TypedProposition entries Γ input}
+    (built : buildProposition fuel entries child Γ raw = some result) : result.1 = propositionValue raw := by
+  fun_cases buildProposition fuel entries child Γ raw
+  all_goals simp [buildProposition, Option.bind_eq_some_iff] at built
+  case case1 => cases built; rfl
+  case case2 => cases built; rfl
+  case case3 | case4 | case5 | case6 =>
+    obtain ⟨_, _, _, rfl⟩ := built
+    simp only [logicalInput, propositionValue, propositionValues_eq]
+  case case7 =>
+    obtain ⟨_, _, _, _, rfl⟩ := built
+    rfl
+  case case8 | case9 | case10 | case11 =>
+    obtain ⟨_, _, _, rfl⟩ := built
+    rfl
+  case case12 =>
+    obtain ⟨_, origin, _, threshold, _, risk, rfl⟩ := built
+    simp only [atomInput, readCoverageOrigin_source origin, readTerm_source threshold, readTerm_source risk]
+  case case13 =>
+    obtain ⟨_, event, _, _, _, _, _, _, _, risk, rfl⟩ := built
+    simp only [atomInput, readObject_source event, readTerm_source risk]
+  case case14 =>
+    obtain ⟨_, first, _, second, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, rfl⟩ := built
+    simp only [atomInput, readObject_source first, readObject_source second]
+  case case15 args =>
+    obtain ⟨riskArg, last, references, ordered, checked⟩ := built
+    cases references with
+    | nil => cases checked
+    | cons first rest =>
+      simp [Option.bind_eq_some_iff] at checked
+      obtain ⟨_, _, _, _, _, _, bound, risk, rfl⟩ := checked
+      have original : (first :: rest).map objectArgument ++ [termArgument bound] = args := by
+        rw [← readObject_list_source ordered, ← readTerm_source risk]
+        exact List.dropLast_append_getLast? riskArg (by simp [last])
+      exact congrArg (atomInput .jointFailure) original
+  case case16 =>
+    obtain ⟨source, atom, core, rfl⟩ := built
+    exact buildCoreAtom_source core
+
+/-- For a positive fuel budget, source checking preserves the builder's verdict. -/
+theorem elaborateProposition_accepts {fuel entries Γ raw} :
+    (elaborateProposition (fuel + 1) entries Γ raw).isSome =
+      (buildProposition fuel entries (elaborateProposition fuel entries) Γ raw).isSome := by
+  cases built : buildProposition fuel entries (elaborateProposition fuel entries) Γ raw with
+  | none => simp [elaborateProposition, built]
+  | some value => simp [elaborateProposition, built, buildProposition_source built]
+
 structure TypedStatement (entries : List Graph.Entry) (reference : TypedRef "statement") where
   source : StatementView entries reference
   proposition : TypedProposition entries source.data.context (propositionValue source.data.proposition)
@@ -127,5 +177,7 @@ theorem typedStatement_exact_source {entries reference} (s : TypedStatement entr
     Nonempty (TypedProposition entries s.source.data.context (propositionValue s.source.data.proposition)) :=
   ⟨s.source.source,⟨s.proposition⟩⟩
 
+#print axioms buildProposition_source
+#print axioms elaborateProposition_accepts
 #print axioms typedStatement_exact_source
 end GeoLean.Scientific.Claims
