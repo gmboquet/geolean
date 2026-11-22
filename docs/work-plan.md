@@ -1291,6 +1291,13 @@ formal consumers and preserve original theorem statements and provenance.
   installed source decomposition, sparse resource measurements and
   W09, W10 and W12 candidate handoffs remain open.
 
+- `GL-W41-A02-SCOPE` selects the original finite IEEE residual enclosure
+  and separate solver claim. Use the W08 signed finite decoder and prove a
+  squared residual bound through the checked outward upper endpoint.
+  [Directed solver enclosure scope](../release/formal-handoffs/GL-W41-A02/local-directed-solver-enclosure.json)
+- `GL-W41-A02-CHANGE-01` uses SCOPE and `GL-W08-A01-CHANGE-02`.
+  Recover the exact decoded rational endpoints under the matching
+  directed bits and containment of the original rational radius.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
