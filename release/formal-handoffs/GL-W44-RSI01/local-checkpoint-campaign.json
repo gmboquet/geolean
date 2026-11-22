@@ -1,0 +1,102 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W44-RSI01-SCOPE"
+    ],
+    "exit_evidence": "The roster counts each physically registered dependence unit exactly once and rejects original observation reuse.",
+    "procedure": "Define and prove the exact disjoint protected physical block partition with nonempty complete observation originals and unique dependence blocks.",
+    "source": "lean/GeoLean/Statistics/CheckpointCampaign.lean",
+    "task": "GL-W44-RSI01-CHANGE-01"
+  },
+  "format": "geolean-local-checkpoint-campaign-work/1",
+  "scope": {
+    "contract": "geolean-checkpoint-campaign-request/1",
+    "depends_on": [],
+    "existing_proofs": [
+      "GeoLean.Statistics.DecisionFrameBounds",
+      "GeoLean.Statistics.FiniteSamplingConfidence",
+      "GeoLean.Statistics.UniformSubsetConfidence",
+      "GeoLean.Statistics.DecisionFrameConfidence",
+      "GeoLean.Statistics.CombinationRank",
+      "GeoLean.Statistics.StratifiedDraw",
+      "GeoLean.Statistics.DrawEntropy",
+      "GeoLean.RecordedRun.FixedCampaign",
+      "GeoLean.Statistics.SequentialPredictable.telescoping_risk"
+    ],
+    "local_preceding": "GL-W44-A04-BOUND-LOCAL-AUDIT",
+    "qualified_handoff_prerequisites": [
+      "GL-W11-A01-HANDOFF",
+      "GL-W13-HANDOFF",
+      "GL-W38-A01-HANDOFF"
+    ],
+    "requirement": "Retain preregistered prompts, checkpoints, task and source families and generations, whole physical inference blocks, optional stopping and every irreversible risk opportunity. Establish between-checkpoint risk on the declared common law.",
+    "scope_boundary": "Use the existing whole-panel finite-frame and sampling proofs where applicable. This local profile checks original inference units and conditional campaign assumptions. The independent chronological journal, current installed candidate, actual block correspondence and conditional null validity across exposure history require original external evidence.",
+    "source": "lean/GeoLean/Statistics/CheckpointCampaign.lean",
+    "task": "GL-W44-RSI01-SCOPE"
+  },
+  "slices": [
+    {
+      "depends_on": [
+        "SCOPE"
+      ],
+      "execute": "Define original physical block records with spatial, temporal, event and instrument identity. Validate that each declared block and complete observation identity is unique and selected protected observations are disjoint from development.",
+      "exit": "Kernel proves exact disjointness, complete block lookup and no repeated countable inference unit.",
+      "id": "CHANGE-01",
+      "minutes": 22
+    },
+    {
+      "depends_on": [
+        "CHANGE-01"
+      ],
+      "execute": "Bind each comparison's prompt, baseline and candidate checkpoints, task and source family, generation and selected inference blocks. Retain reserved, completed, failed, rolled-back and withdrawn ordinals and require exact reservation before exposure.",
+      "exit": "Exact risk policy checks a whole ordered prefix; attempts and blocks cannot silently alias or bypass their permit.",
+      "id": "CHANGE-02",
+      "minutes": 25
+    },
+    {
+      "depends_on": [
+        "CHANGE-02"
+      ],
+      "execute": "Apply the existing summable ordinal allocation to a common-law bounded true-null rejection event at each preregistered ordinal. Compose finite family campaign weights, retain optional retained selection, and derive one family risk bound without assuming independent repetitions.",
+      "exit": "Mathematical proof covers optional issuance and every eligible checkpoint opportunity under the separate prior-history validity premises.",
+      "id": "CHANGE-03",
+      "minutes": 24
+    },
+    {
+      "depends_on": [
+        "CHANGE-03"
+      ],
+      "execute": "Check a bounded original declaration and ordered receipts with exact family scope, block roster, budget, attempts and risk totals. Preserve all terminal states, and admit an observed selected result only from an eligible completed slot.",
+      "exit": "Public replay proves exact original input and report correspondence with typed adverse outcomes.",
+      "id": "CHANGE-04",
+      "minutes": 26
+    },
+    {
+      "depends_on": [
+        "CHANGE-04"
+      ],
+      "execute": "Retain a synthetic two-campaign observed prefix with withheld, failed and completed attempts, and a continuous dependent law demonstrating exact family coverage and a single-attempt reuse counterexample.",
+      "exit": "Original replay and audited probability theorems exercise physical unit grouping, irreversible spending and between-checkpoint adaptation.",
+      "id": "CHANGE-05",
+      "minutes": 23
+    },
+    {
+      "depends_on": [
+        "CHANGE-05"
+      ],
+      "execute": "Reject repeated physical or case units, exposed before reservation, altered prompt/checkpoint/generation, forged ordinals, repeated budget tickets, rolled-back selected attempts and unsupported conditional sampling.",
+      "exit": "Each typed adverse control and exact positive behave as registered.",
+      "id": "CHANGE-06",
+      "minutes": 23
+    },
+    {
+      "depends_on": [
+        "CHANGE-06"
+      ],
+      "execute": "Rehash exact inputs and toolchain, recompute each reservation amount and block count, publish canonical local proof scope and name field and runtime prerequisites.",
+      "exit": "Candidate-bound local evidence retains all precise formal and external premises.",
+      "id": "LOCAL-AUDIT",
+      "minutes": 20
+    }
+  ]
+}

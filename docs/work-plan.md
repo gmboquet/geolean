@@ -2160,9 +2160,13 @@ formal consumers and preserve original theorem statements and provenance.
   reference has 22 pinned original artifacts, conditional risk 21/32
   and success lower bound 11/32. Its original and all 22 typed refusal
   controls passed. Actual study and shared-FEM correspondence remain open.
-- `GL-W44-RSI01-SCOPE` selects registered adaptation across prompt,
-  checkpoint, task/source family and generation, with original inference
-  blocks and a separate budget across checkpoint comparisons.
+- `GL-W44-RSI01-SCOPE` selects original inference blocks and irreversible
+  shared risk across prompt, checkpoint, source-family and generation
+  adaptation. The [checkpoint campaign ledger](../release/formal-handoffs/GL-W44-RSI01/local-checkpoint-campaign.json)
+  specifies the staged proof, original replay and audit.
+- `GL-W44-RSI01-CHANGE-01` uses RSI01-SCOPE. Validate each original whole
+  physical inference block and its observations once, with protected roles
+  disjoint from development.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
