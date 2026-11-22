@@ -178,13 +178,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-11",
-      "GL-W38-A01-CHANGE-48"
+      "GL-W38-A04-CHANGE-12",
+      "GL-W38-A01-CHANGE-46"
     ],
-    "exit_evidence": "A named source-to-carrier bridge for the finite scientific space registry row.",
-    "procedure": "Connect an accepted finite scientific space to the actual vector carrier. Retain its source, unit, frame and domain in the vector type and prove the extent is unchanged.",
+    "exit_evidence": "The Euclidean and weighted Euclidean branches evaluate the exact squared magnitudes with accepted weights and retain the original source and space.",
+    "procedure": "Connect an accepted Euclidean or weighted Euclidean function norm to an explicit sum-of-squares operation in its selected finite vector carrier. Keep H1 energy and measure-backed norms outside this adapter.",
     "source": "lean/GeoLean/General/SourceCorrespondence.lean",
-    "task": "GL-W38-A04-CHANGE-12"
+    "task": "GL-W38-A04-CHANGE-13"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",
@@ -265,6 +265,37 @@
     "statement": "A decoded affine datum retains its original typed unit and rational reading exactly. Its canonical reference value uses those same original scale, offset and reading.",
     "task": "GL-W38-A04-CHANGE-05",
     "updated_matrix_sha256": "sha256:a38fa4f9b6bb60cd0690e4b6274c076c445015ddd8a56e972f2b356587aee77a"
+  },
+  "scientific_space_carrier": {
+    "audit": {
+      "GeoLean.General.ScientificSpace.checked_vector_type": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "55fabbef166b73babcbb5dde1da7f79a0c8a4a7a",
+    "build_command": "lake build +GeoLean.General.SourceCorrespondence",
+    "compiled_object_sha256": "sha256:71bb9102fe177c8fa24db21591c6d61d6d34f1d7d1ab4f2adf61869ccd6e9b10",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-11",
+      "GL-W38-A01-CHANGE-49"
+    ],
+    "matrix_resolution": {
+      "command": "lake env lean -j 1 --tstack=65536 -o W38DeclarationMatrixSpace.olean tests/lean/accept/DeclarationRootMatrix.lean",
+      "constructors": 21,
+      "declarations_adapters_and_roots_resolved": 116,
+      "diagnostic_sha256": "sha256:87ccf66f00baf066bde5a9943667bc13acc90182468374d61314bfd4252c97bf",
+      "fixture_sha256": "sha256:3bb8a77d636f18a53d3ecb8d413aa8249dea6a43ae52dda76a4f8b9e0b9b43bb",
+      "matrix_sha256": "sha256:ead1e79198755030e20386d04c148a7f2518aad67e447b366688198980a3efca",
+      "object_sha256": "sha256:47bb0013b041e90a9dd3a4e54112700f3046a22bddec9753f72d26fe4ee45711"
+    },
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "source_sha256": "sha256:d8cb5238efc4f92ad5522d64ee304d6159d357ea14ab315cce28728d99589590",
+    "statement": "The accepted original finite scientific space denotes the actual rational function type Fin extent \u2192 \u211a, preserving the original source, unit, frame and domain.",
+    "task": "GL-W38-A04-CHANGE-12"
   },
   "scope": {
     "check": "W38-A04",

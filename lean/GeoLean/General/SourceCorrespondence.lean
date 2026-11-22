@@ -37,6 +37,26 @@ theorem checked_tensor_contraction_values {tensor : TensorType} {vector result :
   exact ⟨extent, rfl, tensor.contractValue vector frame domain extent matrix input,
     tensor.contractValue_coordinate vector frame domain extent matrix input⟩
 
+/-- The finite scientific space and its vector representation share the original indices. -/
+def ScientificSpace.vectorType (space : ScientificSpace) : VectorType where
+  source := space.source
+  length := space.extent
+  unit := space.unit
+  frame := space.frame.source.digest
+  domain := space.domain.identifier
+  length_positive := space.extent_positive
+
+theorem ScientificSpace.checked_vector_type {source extent unit frame domain boundary result}
+    (accepted : check source extent unit frame domain boundary = some result) :
+    let vector := result.vectorType
+    vector.source = source ∧ vector.length = extent ∧ vector.unit = unit ∧
+      vector.frame = frame.source.digest ∧ vector.domain = domain.identifier ∧
+      vector.Carrier = (Fin extent → ℚ) := by
+  obtain ⟨sourceExact, extentExact, unitExact, frameExact, domainExact, _⟩ := check_source accepted
+  exact ⟨sourceExact, extentExact, unitExact,
+    congrArg (fun coordinateFrame : CoordinateFrame => coordinateFrame.source.digest) frameExact,
+    congrArg Domain.identifier domainExact, congrArg (fun size : Nat => Fin size → ℚ) extentExact⟩
+
 /-- Reports retain procedure semantics. There is no field or constructor that
 turns realized coverage into deterministic fixed-target membership. -/
 structure CoverageReport (Procedure : Type) where
@@ -93,6 +113,7 @@ theorem ingress_limits_exact (first second : IngressRoute)
     (same : first.limits = second.limits) : first.limits = second.limits := same
 
 #print axioms checked_tensor_contraction_values
+#print axioms ScientificSpace.checked_vector_type
 #print axioms requested_claim_is_denoted
 #print axioms report_denotation
 #print axioms migration_preserves_authority
