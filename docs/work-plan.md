@@ -266,11 +266,14 @@ formal consumers and preserve original theorem statements and provenance.
   equivalent to finite decodes of both endpoints, the exact directed
   words, and rational containment. The signed IEEE fixture replays both
   signed zeros, subnormals, finite limits, and directed rounding controls.
-- `GL-W08-A01-CHANGE-03` moves from finite words to sparse input. In
-  `lean/GeoLean/General/SolverSource.lean`, prove both directions of
-  `decodeCSR` acceptance with the exact `csr/v1` fields, original decoded
-  dimension, row offsets, columns, rational values, and `CSR.Valid`.
-  Build `+GeoLean.General.SolverSource` and audit the resulting theorem.
+- `GL-W08-A01-CHANGE-03` proves `decodeCSR_exact`. It ties acceptance to
+  the exact `csr/v1` fields, decoded dimension, row offsets, columns,
+  rational values, and `CSR.Valid`.
+- `GL-W08-A01-CHANGE-04` uses the sparse source theorem. In
+  `lean/GeoLean/General/SolverSource.lean`, prove uniqueness of each
+  decoded row's columns. Prove that a decoded claim requires an operator
+  field and that the original request bytes supply that exact CSR value.
+  Build `+GeoLean.General.SolverSource` and audit both source layers.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect
