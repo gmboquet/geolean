@@ -414,12 +414,12 @@
   "continuation": {
     "depends_on": [
       "GL-W38-A01-CHANGE-77",
-      "GL-W38-A01-CHANGE-80"
+      "GL-W38-A01-CHANGE-81"
     ],
-    "exit_evidence": "A decoded original vector has the same extent, exact bounded unit axes, frame/domain references, and finite carrier. Reuse the existing type codec.",
-    "procedure": "Use the already admitted vector type wire decoder to retain its exact encoded vector indices and actual source-indexed carrier.",
-    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
-    "task": "GL-W38-A01-CHANGE-81"
+    "exit_evidence": "The normal owned type entry preserves source and indices and refuses independent invalid wire substitutions.",
+    "procedure": "Supply the canonical original vector wire, then independently change frame syntax and the dimension axes. Check the exact source-indexed result.",
+    "source": "tests/lean/accept/TypedTensorContraction.lean",
+    "task": "GL-W38-A01-CHANGE-82"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -1880,6 +1880,30 @@
     "source": "tests/lean/accept/TypedTensorContraction.lean",
     "source_sha256": "sha256:6f91eb5902b1dbc552f3b59ce96718d4630d4963d09236fa46e33790f0cfb1d7",
     "task": "GL-W38-A01-CHANGE-78"
+  },
+  "original_wire_vector_type": {
+    "audit": {
+      "GeoLean.General.VectorType.decodeOriginal_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "224b72e04e84a91926cb489afcfaa71cf70214df",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ExistingOriginalVectorWire.olean PROJECT/lean/GeoLean/General/SourceCorrespondence.lean",
+    "compiled_object_sha256": "sha256:79c97d67d1096e5851ed3b1cd2466ff4458203dd827cce2fa2cb24e1bc107c86",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-77",
+      "GL-W38-A01-CHANGE-80"
+    ],
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "source_sha256": "sha256:e9291cd1a4dbcd3d0b9e66615a48f768624d5be7aff1688fbe13c510d4231f6d",
+    "statement": "An accepted original vector value has the exact existing wire encoding and validity. The original source, extent, nominal frame and domain, exact unit axes, canonical rational dimension, and finite carrier all agree.",
+    "task": "GL-W38-A01-CHANGE-81"
   },
   "physical_model_admission": {
     "audit": {
