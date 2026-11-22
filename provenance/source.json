@@ -1539,8 +1539,8 @@
     "lean/GeoLean/Statistics/ChronologyOriginals.lean": {
       "source": "scicert/proofs/SciCert/Statistics/ChronologyOriginals.lean",
       "upstream_sha256": "4fcb71a4cb6d7dd01c2a9291819fbc990bebd3641f60b0d13deefa23966969ce",
-      "standalone_sha256": "68a093f16ab80d13d23822cae9e44a0b5a519bbb47fa32a1eab8d54e2512c627",
-      "adaptation": "Bind real age-depth order to exact original segment acceptance and repair inherited reserved identifiers and roster branch syntax. Distinguish exact original continuous and hiatus contacts across their full real age-depth support. Bind every admitted original profile segment and adjacent contact to actual support-wide chronology. Retains exact original archive selection and proves the selected real chronology. Proves the real interpolated age envelope from the existing strict depth guard and source-supported age order."
+      "standalone_sha256": "bdaf2e6301f5bff9b40cfc561b871159a6382e0cf4648f69cea8a07eb88d7b6f",
+      "adaptation": "Bind real age-depth order to exact original segment acceptance and repair inherited reserved identifiers and roster branch syntax. Distinguish exact original continuous and hiatus contacts across their full real age-depth support. Bind every admitted original profile segment and adjacent contact to actual support-wide chronology. Retains exact original archive selection and proves the selected real chronology. Proves the real interpolated age envelope from the existing strict depth guard and source-supported age order. Retains the existing side-aware depth segment selection and proves exact membership, depth and returned affine coefficients."
     },
     "lean/GeoLean/Statistics/CombinationRank.lean": {
       "source": "scicert/proofs/SciCert/Statistics/CombinationRank.lean",
