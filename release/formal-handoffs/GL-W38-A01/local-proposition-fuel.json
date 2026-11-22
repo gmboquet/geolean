@@ -413,12 +413,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-74"
+      "GL-W38-A01-CHANGE-61",
+      "GL-W38-A01-CHANGE-73",
+      "GL-W38-A01-CHANGE-75"
     ],
-    "exit_evidence": "The audited original transport fixture preserves the exact selection and refuses changed map and dimension.",
-    "procedure": "Use the original Fourier model and a destination model with a distinct frame, domain, law and boundary source identity. Check all exact selected nonidentity maps and refuse a foreign domain and an incompatible dimension independently.",
-    "source": "tests/lean/accept/ConstitutiveLawSource.lean",
-    "task": "GL-W38-A01-CHANGE-75"
+    "exit_evidence": "The scoped local record inventories exact constructor admission and identifies the remaining installed and wire checks.",
+    "procedure": "Audit the exact checked declaration interfaces and their original/adverse fixtures across scientific spaces, models, law and variable, QoIs and model transport. Retain the separate full source/wire correspondence obligations.",
+    "source": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+    "task": "GL-W38-A01-CHANGE-76"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -1492,6 +1494,175 @@
     "source_sha256": "sha256:cfbc41693536630f6072543f1f1e4facdfb72ad91f367285974b8f0f33e34bb6",
     "statement": "Both measure type alternatives admit exactly their specified keys, original kind and bounded axes. A point also binds its original origin and requires the declared digest syntax.",
     "task": "GL-W38-A01-CHANGE-28"
+  },
+  "original_model_transport_fixture": {
+    "audit": {
+      "GeoLean.ConstitutiveLawSourceFixture.actual_darcy_flux": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.actual_fourier_flux": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_destination_dimension_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_flux_regularity_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_material_dimension_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_material_frame_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_model_boundary_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_model_space_domain_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_qoi_functional_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_qoi_output_unit_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.changed_residual_unit_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_balance_has_zero_residual": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_darcy_admitted": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_fourier_admitted": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_fourier_conservation_admitted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_fourier_flux_type": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.exact_imbalance_has_signed_residual": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.foreign_original_domain_map_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.missing_original_process_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.original_model_transport_maps_admitted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.original_physical_model_admitted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConstitutiveLawSourceFixture.original_qoi_dimensions_admitted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "59036c5c8c3faaaedbd480ffa3f82681a7e4c7b8",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38TransportMapsFixture.olean tests/lean/accept/ConstitutiveLawSource.lean",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-74"
+    ],
+    "diagnostic_sha256": "sha256:929491a447a3b6c3213ac0e56b32189cd1a04d6529d7e0cda6039fa131f97f4e",
+    "object_sha256": "sha256:8b17e1293279bfaf0c7987286ed2fddcfe64a2d60c5244af2a427a7e3aae54f0",
+    "scope": "The exact nonidentity frame, domain, law and boundary maps admit the original model transport. Foreign domain mapping and a changed destination unit are refused independently.",
+    "source": "tests/lean/accept/ConstitutiveLawSource.lean",
+    "source_sha256": "sha256:ee59393fdd61edce37d76ca9e1e354686bf3946cb496b44b0c49e5b7940b2d75",
+    "task": "GL-W38-A01-CHANGE-75"
   },
   "physical_model_admission": {
     "audit": {
