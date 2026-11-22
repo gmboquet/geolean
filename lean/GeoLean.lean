@@ -1,5 +1,6 @@
 import GeoLean.Wire.CanonicalSource
 import GeoLean.Wire.DocumentAssembly
+import GeoLean.Wire.DocumentLimits
 import GeoLean.Wire.Graph.GeneratedView
 import GeoLean.Wire.Graph.ConfirmedRoot
 import GeoLean.Wire.Graph.PresentationEncoding

@@ -21,6 +21,17 @@ structure CheckedAssumptionReceipt (packet receipt : List UInt8) (limits receipt
   parsed : parseBytes receipt receiptLimits = .ok value
   receipt_exact : Canonical.normalizeFast value = assumptionReceipt root
 
+private def checkReceipt {packet limits selector inventory depth approval}
+    (root : ScientificRoot packet limits selector inventory depth approval)
+    (receipt : List UInt8) (receiptLimits : Limits) :
+    Option (CheckedAssumptionReceipt packet receipt limits receiptLimits selector inventory depth approval) :=
+  match parsed : parseBytes receipt receiptLimits with
+  | .error _ => none
+  | .ok value =>
+    if exactReceipt : Canonical.normalizeFast value = assumptionReceipt root then
+      some ⟨root, value, parsed, exactReceipt⟩
+    else none
+
 /-- Check the public receipt projection against the proof reconstructed from
     the source. Host approval and confirmation of the selected object hashes
     are supplied by the verifier. -/
@@ -29,12 +40,16 @@ def certifyAssumptionReceipt (packet receipt : List UInt8) (limits receiptLimits
     (approval : EnvironmentApproval) :
     Option (CheckedAssumptionReceipt packet receipt limits receiptLimits selector inventory depth approval) := do
   let root ← certifyMethodRoot packet limits selector inventory depth fuel approval
-  match parsed : parseBytes receipt receiptLimits with
-  | .error _ => none
-  | .ok value =>
-    if exactReceipt : Canonical.normalizeFast value = assumptionReceipt root then
-      some ⟨root, value, parsed, exactReceipt⟩
-    else none
+  checkReceipt root receipt receiptLimits
+
+/-- Check the same receipt when source decoding was proved compositionally. -/
+def certifyAssumptionReceiptFromSource {packet limits selector inventory depth}
+    (source : SelectedSource packet limits selector inventory depth)
+    (receipt : List UInt8) (receiptLimits : Limits) (fuel : Nat) (approval : EnvironmentApproval) :
+    Option (CheckedAssumptionReceipt packet receipt limits receiptLimits selector inventory depth approval) := do
+  let selected ← readSelectedCertificateFromSource source fuel
+  let root ← certifySelectedRootInOrder certifyMethod selected fuel approval
+  checkReceipt root receipt receiptLimits
 
 theorem CheckedAssumptionReceipt.original {packet receipt limits receiptLimits selector inventory depth approval}
     (checked : CheckedAssumptionReceipt packet receipt limits receiptLimits selector inventory depth approval) :
