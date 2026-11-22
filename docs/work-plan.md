@@ -1488,8 +1488,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W42-SCI01-CHANGE-04` uses CHANGE-03. Check both independently
   selected original grids, exact field and complete overlap partitions.
   The full reported receiver field must match the derived values.
-- `GL-W42-SCI01-CHANGE-05` uses CHANGE-04. Recover actual disjoint
-  half-open cells and conserve the integral of the piecewise field.
+- `GL-W42-SCI01-CHANGE-05` uses CHANGE-04. The actual half-open
+  cells are disjoint, and the computed piecewise fields have equal
+  real Lebesgue integrals.
+- `GL-W42-SCI01-CHANGE-06` uses CHANGE-05. Each derived receiver mean
+  equals the actual restricted donor integral divided by cell width.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
