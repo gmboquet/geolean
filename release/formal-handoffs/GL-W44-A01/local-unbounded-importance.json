@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A01-RARE-CHANGE-05"
+      "GL-W44-A01-RARE-CHANGE-06"
     ],
-    "exit_evidence": "Strict original-byte conditional-risk replay from the public library.",
-    "procedure": "Decode the original typed selection and separately reported exact probability bound. Connect the proof-bearing verifier to both original byte documents, preserving the selected mathematical antecedents.",
+    "exit_evidence": "Proof-bearing original realized interval matching the exact ordered brackets and typed empty/closed outcomes.",
+    "procedure": "Decode the separate observed list of source-indexed draw brackets, enforce the exact selected draw count and order, and replay clipped interval arithmetic with explicit empty output when clipping is inconsistent. Keep the recorded interval judgment separate from conditional probability authority.",
     "source": "lean/GeoLean/Statistics/ImportanceMomentSource.lean",
-    "task": "GL-W44-A01-RARE-CHANGE-06"
+    "task": "GL-W44-A01-RARE-CHANGE-07"
   },
   "event_local_support_and_likelihood_expectation": {
     "audit": {
@@ -108,6 +108,38 @@
     "source_sha256": "sha256:2f2256fe3c4ffb323d5a24cdf581df33dba2c697b42a48b12233d734e223770c",
     "statement": "The sample mean is the exact normalized sum of the selected proposal coordinates. It remains square integrable, has expectation equal to the target probability and has variance exactly equal to single-draw variance divided by the positive count.",
     "task": "GL-W44-A01-RARE-CHANGE-03"
+  },
+  "original_rare_event_policy_and_risk": {
+    "audit": {
+      "GeoLean.Statistics.ImportanceMomentSource.OriginalCertificate.conditional_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ImportanceMomentSource.OriginalCertificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e3705aeabf97559931ae00a9aeb93b3d826560df",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44ImportanceOriginal.olean PROJECT/lean/GeoLean/Statistics/ImportanceMomentSource.lean",
+    "compiled_object_sha256": "sha256:856a27f4c179d4cd4ffcfc4dea81d75ea996fff0f311cf02bdd7b03f4a7edd1d",
+    "depends_on": [
+      "GL-W44-A01-RARE-CHANGE-05"
+    ],
+    "source": "lean/GeoLean/Statistics/ImportanceMomentSource.lean",
+    "source_sha256": "sha256:a08b2b9ebc81f6e03cd97c64d0099b095cfd49afa8e1aa7640205656c7eaf81e",
+    "statement": "Strict original independent policy and report bytes bind exact count, target, proposal, event and interpretation rules. An original probability-risk report can only carry the recomputed conditional coverage theorem under the matched mathematical interpretation.",
+    "task": "GL-W44-A01-RARE-CHANGE-06"
   },
   "proposal_coordinate_transport_and_independence": {
     "audit": {

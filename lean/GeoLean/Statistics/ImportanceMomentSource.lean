@@ -1,5 +1,7 @@
 import GeoLean.General.ScientificTypes
+import GeoLean.Scientific.Measures
 import GeoLean.Statistics.ImportanceMoment
+import GeoLean.Wire.Fields
 
 /-! Independently selected scope for the original moment-based rare-event method. -/
 namespace GeoLean.Statistics.ImportanceMomentSource
@@ -45,6 +47,8 @@ structure Certificate (selected : Declaration) (reported : RiskReport) : Type wh
   original_bound : reported.failureUpper = selected.failureUpper
 
 inductive Failure where
+  | requestRejected
+  | reportRejected
   | scopeMismatch
   | invalidPolicy
   | boundMismatch
@@ -100,7 +104,77 @@ theorem Certificate.within_risk_budget {selected : Declaration} {reported : Risk
     (checked : Certificate selected reported) : reported.failureUpper ≤ selected.maximumRisk :=
   checked.original_bound ▸ checked.valid.2.2.2.2.1
 
+open GeoLean.Wire
+
+private def source? (value : Value) : Option SourceIndex := do
+  let fields ← Fields.object? ["sha256", "bytes"] value
+  let .string digest ← Fields.field? fields "sha256" | none
+  let bytes ← Fields.natural? 9223372036854775807 (← Fields.field? fields "bytes")
+  guard (GeoLean.Scientific.Measures.digestSyntax digest ∧ 0 < bytes)
+  return ⟨digest, bytes⟩
+
+private def rational := Fields.rational? 256
+
+private def scope? (value : Value) : Option Scope := do
+  let fields ← Fields.object? ["target_law", "proposal_law", "event", "density", "moment", "enclosure"] value
+  return ⟨← source? (← Fields.field? fields "target_law"), ← source? (← Fields.field? fields "proposal_law"),
+    ← source? (← Fields.field? fields "event"), ← source? (← Fields.field? fields "density"),
+    ← source? (← Fields.field? fields "moment"), ← source? (← Fields.field? fields "enclosure")⟩
+
+def decodeDeclaration (value : Value) : Option Declaration := do
+  let fields ← Fields.object? ["scope", "count", "second_moment", "radius", "maximum_risk"] value
+  return ⟨← scope? (← Fields.field? fields "scope"),
+    ← Fields.natural? 65535 (← Fields.field? fields "count"),
+    ← rational (← Fields.field? fields "second_moment"), ← rational (← Fields.field? fields "radius"),
+    ← rational (← Fields.field? fields "maximum_risk")⟩
+
+def decodeRequest (value : Value) : Option Declaration := do
+  let fields ← Fields.object? ["format", "declaration"] value
+  Fields.literal? "geolean-importance-moment-request/1" (← Fields.field? fields "format")
+  decodeDeclaration (← Fields.field? fields "declaration")
+
+def decodeRiskReport (value : Value) : Option RiskReport := do
+  let fields ← Fields.object? ["format", "declaration", "failure_upper"] value
+  Fields.literal? "geolean-importance-moment-risk/1" (← Fields.field? fields "format")
+  return ⟨← decodeDeclaration (← Fields.field? fields "declaration"),
+    ← rational (← Fields.field? fields "failure_upper")⟩
+
+structure OriginalCertificate (requestBytes reportBytes : List UInt8) (limits : Limits) where
+  selected : Declaration
+  reported : RiskReport
+  original_request : Fields.decodeBytes decodeRequest requestBytes limits = some selected
+  original_report : Fields.decodeBytes decodeRiskReport reportBytes limits = some reported
+  checked : Certificate selected reported
+
+def replay (requestBytes reportBytes : List UInt8) (limits : Limits) :
+    Except Failure (OriginalCertificate requestBytes reportBytes limits) :=
+  match requestExact : Fields.decodeBytes decodeRequest requestBytes limits with
+  | none => .error .requestRejected
+  | some selected =>
+    match reportExact : Fields.decodeBytes decodeRiskReport reportBytes limits with
+    | none => .error .reportRejected
+    | some reported =>
+      (check selected reported).map (fun checked => ⟨selected, reported, requestExact, reportExact, checked⟩)
+
+theorem OriginalCertificate.original_documents {requestBytes reportBytes : List UInt8} {limits : Limits}
+    (certificate : OriginalCertificate requestBytes reportBytes limits) :
+    (∃ value, Grammar.ByteDocument requestBytes value ∧ Grammar.Admissible limits requestBytes value ∧
+      decodeRequest value = some certificate.selected) ∧
+    (∃ value, Grammar.ByteDocument reportBytes value ∧ Grammar.Admissible limits reportBytes value ∧
+      decodeRiskReport value = some certificate.reported) :=
+  ⟨Fields.decodeBytes_sound certificate.original_request, Fields.decodeBytes_sound certificate.original_report⟩
+
+theorem OriginalCertificate.conditional_coverage {Ω : Type*} [MeasurableSpace Ω]
+    {requestBytes reportBytes : List UInt8} {limits : Limits}
+    (certificate : OriginalCertificate requestBytes reportBytes limits)
+    (interpretation : Interpretation (Ω := Ω) certificate.selected) :
+    (Importance.samples interpretation.proposal certificate.selected.count).real interpretation.failure ≤
+      (certificate.reported.failureUpper : ℝ) :=
+  certificate.checked.conditional_coverage interpretation
+
 #print axioms Certificate.conditional_coverage
 #print axioms Certificate.within_risk_budget
+#print axioms OriginalCertificate.original_documents
+#print axioms OriginalCertificate.conditional_coverage
 
 end GeoLean.Statistics.ImportanceMomentSource

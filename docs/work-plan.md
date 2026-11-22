@@ -1975,9 +1975,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-RARE-CHANGE-05` uses RARE-CHANGE-04. The typed original
   scope carries target, proposal, event, density, moment and enclosure.
   Recompute the exact declared bound before using the conditional proof.
-- `GL-W44-A01-RARE-CHANGE-06` uses RARE-CHANGE-05. Decode both original
-  policy and report from strict bounded bytes. Return the original
-  proof-bearing conditional-risk certificate through GeoLean.
+- `GL-W44-A01-RARE-CHANGE-06` uses RARE-CHANGE-05. Public replay binds
+  the original independent request and exact mathematical risk report
+  to the proved conditional meaning.
+- `GL-W44-A01-RARE-CHANGE-07` uses RARE-CHANGE-06. Replay actual observed
+  per-draw brackets and exact clipping using a distinct original format.
+  Preserve explicit empty intervals and every selected draw slot.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
