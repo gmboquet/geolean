@@ -1880,9 +1880,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-LANG01-HORIZON-CHANGE-06` uses HORIZON-CHANGE-05. Five
   original pairs distinguish exact zero orbit, uniform mean, quarter-state
   history, first hit and trimmed no-hit. Audit the original semantics.
-- `GL-W43-LANG01-HORIZON-CHANGE-07` uses HORIZON-CHANGE-06. Change the
-  target, initial state, law, authority, observable, window and reports.
-  Require typed refusals and the original finite-work bound.
+- `GL-W43-LANG01-HORIZON-CHANGE-07` uses HORIZON-CHANGE-06. Eighteen
+  adverse originals refuse changed target, observable, initial, threshold,
+  window, report, authority or law. Exercise the independent step cap.
+- `GL-W43-LANG01-HORIZON-AUDIT` uses HORIZON-CHANGE-07. Bind the exact
+  original byte pairs, context documents, mathematical proofs and control
+  output, then record the remaining release and physical scope.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

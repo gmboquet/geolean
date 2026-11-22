@@ -59,6 +59,46 @@ theorem original_crossing_is_lost_after_selected_trim :
   exact ⟨first ▸ firstThree.firstCrossing_sound admitted (1 / 2),
     trimmed ▸ fromTwo.firstCrossing_sound admitted (1 / 2)⟩
 
+private def refusal (requested submitted : String) (cap : ℕ := maximumSteps) : Option Failure :=
+  match replay (raw requested) (raw submitted) limits cap with
+  | .error failure => some failure
+  | .ok _ => none
+
+private def changeBoth (requested submitted before after : String) : Option Failure :=
+  refusal (requested.replace before after) (submitted.replace before after)
+
+#guard refusal zeroRequest uniformPacket == some .scopeMismatch
+#guard refusal zeroRequest (zeroPacket.replace r#""initial":"0/1""# r#""initial":"1/1024""#) ==
+  some .scopeMismatch
+#guard changeBoth zeroRequest zeroPacket r#""initial":"0/1""# r#""initial":"1/1024""# ==
+  some .inadmissibleTarget
+#guard changeBoth zeroRequest zeroPacket "exact_orbit" "nearby_shadowing" == some .authorityMismatch
+#guard changeBoth uniformRequest uniformPacket "invariant_probability" "stability_trend" ==
+  some .authorityMismatch
+#guard changeBoth uniformRequest uniformPacket "uniform_invariant" "mixing_rate_claimed" == some .lawMismatch
+#guard changeBoth historyRequest historyPacket "no_stationarity_assumed" "uniform_invariant" ==
+  some .lawMismatch
+#guard changeBoth historyRequest historyPacket "exact_angle" "absolute_error" == some .metricMismatch
+#guard refusal historyRequest (historyPacket.replace
+    "4badcf390317823081d4569ce6db01c85870329b5877cb5ef25e1c5049015926"
+    "0badcf390317823081d4569ce6db01c85870329b5877cb5ef25e1c5049015926") == some .scopeMismatch
+#guard refusal crossingRequest (crossingPacket.replace r#""threshold":"1/2""# r#""threshold":"1/4""#) ==
+  some .scopeMismatch
+#guard refusal crossingRequest (crossingPacket.replace r#""count":3"# r#""count":2"#) ==
+  some .scopeMismatch
+#guard changeBoth noHitRequest noHitPacket r#""drop_before":2"# r#""drop_before":1"# ==
+  some .transientMismatch
+#guard refusal noHitRequest noHitPacket 4 == some .inadmissibleTarget
+#guard refusal crossingRequest (crossingPacket.replace r#""offset":1"# r#""offset":0"#) ==
+  some .reportMismatch
+#guard refusal crossingRequest (crossingPacket.replace r#""kind":"first_hit","offset":1"#
+    r#""kind":"angular_mean","value":"1/2""#) == some .reportMismatch
+#guard refusal historyRequest (historyPacket.replace r#""values":["1/4","1/2","0/1"]"#
+    r#""values":["1/2","1/4","0/1"]"#) == some .reportMismatch
+#guard refusal noHitRequest (noHitPacket.replace r#""offset":null"# r#""offset":1"#) ==
+  some .reportMismatch
+#guard refusal historyRequest (historyPacket.replace r#""initial":"1/4","# "") == some .packetRejected
+
 #print axioms zero_orbit_differs_from_uniform_law_mean
 #print axioms quarter_history_uses_exact_original_orbit
 #print axioms original_crossing_is_lost_after_selected_trim
