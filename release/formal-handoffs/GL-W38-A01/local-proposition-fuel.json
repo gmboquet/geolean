@@ -413,13 +413,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-81",
-      "GL-W38-A01-CHANGE-82"
+      "GL-W38-A01-CHANGE-82",
+      "GL-W38-A01-CHANGE-83"
     ],
-    "exit_evidence": "Successful original bytes retain the admissible document and source-indexed checked wire. The named digest remains a host premise.",
-    "procedure": "Use the owned bounded byte decoder to select the existing original vector wire and bind the exact byte count and source index.",
-    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
-    "task": "GL-W38-A01-CHANGE-83"
+    "exit_evidence": "The exact vector indices are admitted, and the mismatched original byte count and configured byte limit are independently refused.",
+    "procedure": "Replay the exact original vector JSON through the byte entry. Change only the declared length and independently tighten the byte limit.",
+    "source": "tests/lean/accept/TypedTensorContraction.lean",
+    "task": "GL-W38-A01-CHANGE-84"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -2005,6 +2005,30 @@
     "source": "tests/lean/accept/TypedTensorContraction.lean",
     "source_sha256": "sha256:6f91eb5902b1dbc552f3b59ce96718d4630d4963d09236fa46e33790f0cfb1d7",
     "task": "GL-W38-A01-CHANGE-78"
+  },
+  "original_wire_vector_byte_binding": {
+    "audit": {
+      "GeoLean.General.VectorType.decodeOriginalBytes_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "23bee286a2e239cdd42387db73a0f1818e54c74c",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38WireVectorByteBinding.olean PROJECT/lean/GeoLean/General/SourceCorrespondence.lean",
+    "compiled_object_sha256": "sha256:c1a0f10a16924300b45322e750f8494f90ef534040ba1e7cc6485b32e8a91762",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-81",
+      "GL-W38-A01-CHANGE-82"
+    ],
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "source_sha256": "sha256:8ddf088cbe0dc9bca6ce5fd9927b069f206abb9fef26c81849f676f6554e00ec",
+    "statement": "Accepted vector bytes retain the exact owned JSON document and admissible limits, checked original vector decoding, exact source index, and actual byte count. The source digest remains a caller-supplied host premise.",
+    "task": "GL-W38-A01-CHANGE-83"
   },
   "original_wire_vector_type": {
     "audit": {

@@ -559,8 +559,11 @@ formal consumers and preserve original theorem statements and provenance.
   The original canonical vector wire retains exact source and indices.
   An invalid frame pin and malformed unit axes are refused separately.
 - `GL-W38-A01-CHANGE-83` depends on CHANGE-81 and CHANGE-82.
-  Use the owned bounded byte path for the original vector wire and
-  prove the exact admissible document and recorded byte count.
+  A successful owned byte entry retains the original admissible document,
+  checked vector indices and exact byte count.
+- `GL-W38-A01-CHANGE-84` depends on CHANGE-82 and CHANGE-83.
+  Check exact original vector bytes and independently refuse a changed
+  recorded count and a smaller byte limit.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
