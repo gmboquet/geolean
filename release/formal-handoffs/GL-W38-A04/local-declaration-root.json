@@ -493,14 +493,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-35",
-      "GL-W38-A04-CHANGE-37",
-      "GL-W38-A04-CHANGE-38"
+      "GL-W38-A04-AUDIT",
+      "GL-W04-A01-HANDOFF"
     ],
-    "exit_evidence": "The retained matrix is scoped to the exact resolved names and exposes each remaining source obligation.",
-    "procedure": "Audit coverage of the exact registration matrix and summarize the still-required source-to-installed-candidate correspondence.",
-    "source": "release/formal-handoffs/GL-W38-A04/local-declaration-root.json",
-    "task": "GL-W38-A04-CHANGE-39"
+    "procedure": "Bind the audited declaration roots to original installed inputs and the approved same candidate.",
+    "source": "release/formal-handoffs/GL-W38-A04/declaration-root-matrix.json",
+    "status": "pending_candidate_correspondence",
+    "task": "GL-W38-A04-HANDOFF"
   },
   "difference_transform_round_trips": {
     "audit": {
@@ -1041,6 +1040,58 @@
     "source_sha256": "sha256:9ed14a9863f35d7890ea656a176274c4193f71fbcce7c6bafed8d3facd3d4766",
     "statement": "The legacy measure decoder reaches exactly the canonical rational embedding of the original bounded integer axes. Two original arrays with the same admitted canonical exponents have identical values.",
     "task": "GL-W38-A04-CHANGE-01"
+  },
+  "local_resolved_constructor_scope_audit": {
+    "constructor_rows": [
+      "dimension",
+      "affineUnit",
+      "frame",
+      "vector",
+      "tensor",
+      "domain",
+      "chart",
+      "physicalChart",
+      "boundary",
+      "space",
+      "functionSpace",
+      "norm",
+      "randomVariable",
+      "law",
+      "constitutive",
+      "process",
+      "model",
+      "target",
+      "qoi",
+      "transport",
+      "world"
+    ],
+    "depends_on": [
+      "GL-W38-A04-CHANGE-35",
+      "GL-W38-A04-CHANGE-37",
+      "GL-W38-A04-CHANGE-38"
+    ],
+    "matrix": "release/formal-handoffs/GL-W38-A04/declaration-root-matrix.json",
+    "registry": {
+      "body_sha256": "sha256:5ffb6eb8decea21ac04cb74581006827303147f33dc0deee6cfc95b8cdc92ac6",
+      "declaration": "GeoLean.General.allConstructors",
+      "source": "lean/GeoLean/General/ScientificTypes.lean"
+    },
+    "remaining": [
+      "Resolve the exact candidate request and original source-to-root matches described by the matrix.",
+      "Replay the exact installed consuming inputs after GL-W04-A01-HANDOFF."
+    ],
+    "resolution": {
+      "command": "lake env lean -j 1 --tstack=65536 --root=w38-evidence -o W38MatrixOriginalVectorWire.olean w38-evidence/DeclarationRootMatrix.lean",
+      "constructors": 21,
+      "declarations_adapters_and_roots_resolved": 150,
+      "diagnostic_sha256": "sha256:c3fdbdd17507ca1168af3cbd03297f226fb51e6bc1452e5f34b45d45b8545faa",
+      "fixture_sha256": "sha256:abd01f6ac0b4d3d3ac7b0971e971fbe59809e333839a7f21276bc4efa26f7ecf",
+      "matrix_sha256": "sha256:65f6e9f3697cfb73c9b5385c67b4a2c03b250bd15e0ca0f70dde5fbe557c8128",
+      "object_sha256": "sha256:689906f741f42eb366d7dcff68fd9358801806fe8e24cc6573a4d9b9ebbede8a"
+    },
+    "scope": "The matrix resolves the exact owned declarations, actual mathematical roots and normal-path adapter names for these registered constructors.",
+    "source_revision": "d6a83e3b34e0c8d2f3195cbeb0cec2880af3c299",
+    "task": "GL-W38-A04-CHANGE-39"
   },
   "original_affine_datum": {
     "audit": {
