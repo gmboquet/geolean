@@ -2,7 +2,7 @@ import GeoLean.Wire.Scientific.Claims.PropositionElaboration
 
 namespace GeoLean.StatementSyntaxFuelFixture
 
-open GeoLean.Wire GeoLean.Scientific GeoLean.Scientific.Claims
+open GeoLean.Wire GeoLean.Scientific GeoLean.Scientific.Claims GeoLean.Scientific.Objects
 
 set_option maxRecDepth 50000
 set_option maxHeartbeats 20000000
@@ -68,6 +68,34 @@ theorem insufficient_elaboration_fuel_refused :
     rw [nested_statement_height] at enough
     omega
 
+private def graphEntry : Graph.Entry :=
+  ⟨"sha256:66f1e72ce7246d50b095b470cf5798de22cd6eddbc88bfe7b8b6c84677686975", ⟨"statement", "0.2", statementValue statement⟩⟩
+
+private def graphReference : TypedRef "statement" :=
+  ⟨Graph.entryRef graphEntry, by decide +kernel, rfl⟩
+
+private def changedReference : TypedRef "statement" :=
+  ⟨{ graphReference.raw with digest := "sha256:06f1e72ce7246d50b095b470cf5798de22cd6eddbc88bfe7b8b6c84677686975" }, by decide +kernel, rfl⟩
+
+theorem statement_graph_preimage_matches_original :
+    (Graph.hashRequest graphEntry).preimage =
+      Canonical.hashPreimage (bytes ("{\"kind\":\"statement\",\"payload\":" ++ original ++ ",\"schema_version\":\"0.2\"}")) := by
+  decide +kernel
+
+theorem referenced_statement_accepts_exact_fuel :
+    (elaborateStatement 4 [graphEntry] graphReference).map
+      (fun result => (result.source.entry, result.source.data)) = some (graphEntry, statement) := by
+  apply (elaborateStatement_logical_exact nested_statement_logical).mpr
+  refine ⟨Graph.resolve_complete (by decide +kernel) (by simp) rfl, rfl, by decide +kernel, ?_⟩
+  rw [nested_statement_height]
+  decide
+
+theorem referenced_statement_refuses_short_fuel :
+    (elaborateStatement 3 [graphEntry] graphReference).isNone = true := by decide +kernel
+
+theorem referenced_statement_refuses_changed_digest :
+    (elaborateStatement 4 [graphEntry] changedReference).isNone = true := by decide +kernel
+
 #print axioms nested_statement_height
 #print axioms exact_fuel_accepts_original
 #print axioms insufficient_fuel_refused
@@ -75,5 +103,10 @@ theorem insufficient_elaboration_fuel_refused :
 #print axioms tight_original_byte_limit_refused
 #print axioms exact_fuel_elaborates_original
 #print axioms insufficient_elaboration_fuel_refused
+
+#print axioms statement_graph_preimage_matches_original
+#print axioms referenced_statement_accepts_exact_fuel
+#print axioms referenced_statement_refuses_short_fuel
+#print axioms referenced_statement_refuses_changed_digest
 
 end GeoLean.StatementSyntaxFuelFixture

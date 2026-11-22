@@ -319,10 +319,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-10` proves `elaborateStatement_logical_exact`.
   The elaborated statement retains the selected graph entry, payload and
   logical context at the exact syntax fuel bound.
-- `GL-W38-A01-CHANGE-11` depends on CHANGE-10 and CHANGE-08. Wrap the
-  literal statement from `StatementSyntaxFuel.lean` in its typed graph
-  envelope. Check the exact selection, then refuse a changed digest and
-  insufficient fuel. Audit the named fixture outcomes.
+- `GL-W38-A01-CHANGE-11` proves the typed envelope's exact original
+  hash preimage and verifies the graph-selected statement at fuel four.
+  The fixtures independently refuse a changed digest and fuel three.
+- `GL-W38-A01-READY` uses CHANGE-11 for the scoped syntax and logical
+  elaboration slice. Select the exact candidate and compiler for the
+  named fixture and proof audits. Record scientific-atom adequacy and
+  installed correspondence as remaining W38-A01 work.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
