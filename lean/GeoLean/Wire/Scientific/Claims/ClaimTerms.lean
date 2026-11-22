@@ -24,6 +24,38 @@ def readTerm (fuel : Nat) (Γ : Context) (τ : Ty) : Argument → Option (Checke
     else none
   | _ => none
 
+/-- A typed and guarded argument preserves the original term wire value. -/
+theorem readTerm_source {fuel Γ τ arg} {checked : CheckedTerm Γ τ}
+    (decoded : readTerm fuel Γ τ arg = some checked) : arg = termArgument checked := by
+  cases arg with
+  | object reference => cases decoded
+  | term input =>
+    cases recovered : decodeTerm fuel Γ input with
+    | none => simp [readTerm, recovered] at decoded
+    | some result =>
+      by_cases expected : result.type = τ
+      · subst τ
+        cases guard : Guards.discharge result.term with
+        | none => simp [readTerm, recovered, guard] at decoded
+        | some certificate =>
+          simp [readTerm, recovered, guard] at decoded
+          cases decoded
+          rfl
+      · simp [readTerm, recovered, expected] at decoded
+
+/-- Argument admission checks the decoded type and requires a checked guard certificate. -/
+theorem readTerm_accepts_iff {fuel Γ τ input} :
+    (readTerm fuel Γ τ (.term input)).isSome = true ↔
+      ∃ decoded : TypedWire Γ input, decodeTerm fuel Γ input = some decoded ∧ decoded.type = τ ∧
+        (Guards.discharge decoded.term).isSome = true := by
+  cases recovered : decodeTerm fuel Γ input with
+  | none => simp [readTerm, recovered]
+  | some result =>
+    by_cases expected : result.type = τ
+    · subst τ
+      cases checked : Guards.discharge result.term <;> simp [readTerm, recovered, checked]
+    · simp [readTerm, recovered, expected]
+
 def readObject (kind : String) : Argument → Option (TypedRef kind)
   | .object reference => if valid : Graph.RefValid reference then
     if same : reference.kind = kind then some ⟨reference,valid,same⟩ else none
@@ -94,6 +126,8 @@ theorem statementView_original_source {entries reference} (s : StatementView ent
     s.entry ∈ entries ∧ Graph.entryRef s.entry = reference.raw ∧ s.entry.object.payload = statementValue s.data :=
   ⟨s.member,s.identity,s.source⟩
 
+#print axioms readTerm_source
+#print axioms readTerm_accepts_iff
 #print axioms checkedTerm_original_type_and_guard
 #print axioms statementView_original_source
 end GeoLean.Scientific.Claims

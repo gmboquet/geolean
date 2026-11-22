@@ -217,13 +217,17 @@ formal consumers and preserve original theorem statements and provenance.
   original arguments match a valid signature. Unregistered names fail
   closed for every fuel budget.
   [Predicate decoder evidence](../release/formal-handoffs/GL-W04-A01/local-predicate-decoder.json)
-- `GL-W04-A01-CHANGE-04` consumes the predicate signature proof. In
+- `GL-W04-A01-CHANGE-04` proves `readTerm_source` and
+  `readTerm_accepts_iff` after the predicate signature proof. A checked
+  argument preserves the original value. Admission requires the exact
+  decoded type and a successful guard discharge.
+- `GL-W04-A01-CHANGE-05` uses the guarded source theorem. In
   `lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.lean`, prove that
-  `readTerm` preserves the original argument and accepts exactly when
-  `decodeTerm` returns the required type and `Guards.discharge` succeeds.
+  `readObject` preserves the original typed reference and round-trips a
+  valid typed reference. Prove that `readCoordinate` preserves both the
+  original finite index term and the original bounded natural literal.
   Build `+GeoLean.Wire.Scientific.Claims.ClaimTerms` and audit the named
-  source and acceptance theorems. The full predicate elaborator and
-  candidate correspondence remain open.
+  source results before proving exact source binding for core predicates.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect
