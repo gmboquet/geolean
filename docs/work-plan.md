@@ -1804,9 +1804,12 @@ formal consumers and preserve original theorem statements and provenance.
   model, variable, normalization, domain, derivative notion and
   analytic approximation. Derive the output-per-variable dimensions
   and type the three explicit nonapplicable evidence slots.
-- `GL-W43-LANG01-CHANGE-04` uses CHANGE-03. Read the independent
-  original request and exact submitted model and report. Preserve
-  both tolerances and all actual original coefficients and fields.
+- `GL-W43-LANG01-CHANGE-04` uses CHANGE-03. The two original
+  decoders retain both scientific declarations and independent limits.
+  Their proof binds the exact request and submitted byte documents.
+- `GL-W43-LANG01-CHANGE-05` uses CHANGE-04. Match the original
+  requested scope, recompute both exact derivative forms and errors,
+  and enforce both independent tolerances.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

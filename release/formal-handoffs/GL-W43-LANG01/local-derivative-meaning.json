@@ -1,11 +1,34 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W43-LANG01-CHANGE-04"
+    ],
+    "exit_evidence": "Executable derivative replay with typed scientific refusal reasons and separate mathematical conclusions.",
+    "procedure": "Join owned original decoding, independent scientific scope equality and separate error tolerances. Reconstruct and check both derivative forms and forward and derivative errors, and expose a scoped kernel proof over the requested real interval.",
+    "source": "lean/GeoLean/Dynamics/DerivativeMeaning.lean",
+    "task": "GL-W43-LANG01-CHANGE-05"
+  },
+  "exact_request_and_derivative_originals": {
+    "audit": {
+      "GeoLean.Dynamics.DerivativeMeaning.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "930cf0975e9c96fb8cdb35b24e2064d34305f71f",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43DerivativeOriginals.olean PROJECT/lean/GeoLean/Dynamics/DerivativeMeaning.lean",
+    "compiled_object_sha256": "sha256:347855db7d42835b1a458a261774ca174e99f246a0d69f0b5b5331274c3b0d03",
+    "depends_on": [
       "GL-W43-LANG01-CHANGE-03"
     ],
-    "exit_evidence": "Exact owned original-byte decoders and proved preservation of both original documents.",
-    "procedure": "Decode both the independently selected original request and submitted packet. Preserve every complete model coefficient, declared scientific field, explicit nonapplicability and independent forward and derivative accuracy targets.",
     "source": "lean/GeoLean/Dynamics/DerivativeMeaning.lean",
+    "source_sha256": "sha256:0869804030bb1c3fb608c5ae89708aae9a476ca8ff87c2d4c246e62cbc2e62e5",
+    "statement": "The original-byte request and derivative packet are decoded separately. The grammar retains the exact two models and coefficients, differentiation variable, normalization, physical axes, applicability, and both requested tolerances and submitted errors. The exact grammar/admissibility proof names both originals.",
     "task": "GL-W43-LANG01-CHANGE-04"
   },
   "format": "geolean-local-derivative-meaning/1",
