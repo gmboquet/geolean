@@ -878,6 +878,30 @@ structure TypedQoi (physical : PhysicalModel) {Output : Type}
     qoiOutputUnit physical.process.stateSpace.value.unit
       physical.domain.frame.spatialDimension functional
 
+/-- Check the original target's unit in its selected physical model and domain. -/
+def TypedQoi.check (source : SourceIndex) (physical : PhysicalModel) {Output : Type}
+    (target : Target physical.model Output) (functional : QoiFunctional) :
+    Option (TypedQoi physical target) :=
+  if exactUnit : target.outputUnit =
+      qoiOutputUnit physical.process.stateSpace.value.unit
+        physical.domain.frame.spatialDimension functional then
+    some ⟨source, functional, exactUnit⟩
+  else none
+
+theorem TypedQoi.check_source {source : SourceIndex} {physical : PhysicalModel} {Output : Type}
+    {target : Target physical.model Output} {functional : QoiFunctional}
+    {result : TypedQoi physical target}
+    (accepted : check source physical target functional = some result) :
+    result.source = source ∧ result.functional = functional ∧
+      target.outputUnit = qoiOutputUnit physical.process.stateSpace.value.unit
+        physical.domain.frame.spatialDimension functional := by
+  unfold check at accepted
+  split at accepted
+  · rename_i exactUnit
+    cases accepted
+    exact ⟨rfl, rfl, exactUnit⟩
+  · contradiction
+
 theorem TypedQoi.target_unit (physical : PhysicalModel) {Output : Type}
     (target : Target physical.model Output) (qoi : TypedQoi physical target) :
     target.outputUnit = qoiOutputUnit physical.process.stateSpace.value.unit
@@ -1570,6 +1594,7 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms PhysicalModel.check_accepts
 #print axioms PhysicalModel.check_source
 #print axioms PhysicalModel.process_is_declared
+#print axioms TypedQoi.check_source
 #print axioms TypedQoi.target_unit
 #print axioms PhysicalChart.coordinate_zero
 #print axioms PhysicalChart.jacobian_positive

@@ -525,9 +525,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-71` depends on CHANGE-69 and CHANGE-70.
   The exact original random variable retains its law and output.
   Independent unit, frame, and family changes are refused.
-- `GL-W38-A01-CHANGE-72` depends on CHANGE-61 and CHANGE-71. In
-  `General/ScientificTypes.lean`, check the original typed QoI and
-  retain its exact declared input, output, unit and domain.
+- `GL-W38-A01-CHANGE-72` depends on CHANGE-61 and CHANGE-71.
+  The original typed QoI retains source, functional, model-indexed
+  target and its exact output dimension.
+- `GL-W38-A01-CHANGE-73` depends on CHANGE-61 and CHANGE-72. Add
+  original integral and squared-L² QoIs to the physical-model fixture.
+  Refuse changed output dimension and mismatched functional.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
