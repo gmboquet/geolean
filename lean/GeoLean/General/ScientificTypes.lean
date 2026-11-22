@@ -688,6 +688,36 @@ structure RectangularDomain (frame : CoordinateFrame) where
   upper : Fin frame.spatialDimension → ℚ
   ordered : ∀ i, lower i ≤ upper i
 
+/-- Check the exact lower and upper coordinates in the selected frame. -/
+def RectangularDomain.fromBounds? (frame : CoordinateFrame)
+    (lower upper : Fin frame.spatialDimension → ℚ) : Option (RectangularDomain frame) :=
+  if ordered : ∀ axis, lower axis ≤ upper axis then some ⟨lower, upper, ordered⟩ else none
+
+theorem RectangularDomain.fromBounds_exact {frame : CoordinateFrame}
+    {lower upper : Fin frame.spatialDimension → ℚ} {result : RectangularDomain frame} :
+    fromBounds? frame lower upper = some result ↔ result.lower = lower ∧ result.upper = upper := by
+  unfold fromBounds?
+  split
+  · constructor
+    · intro selected
+      cases selected
+      exact ⟨rfl, rfl⟩
+    · rintro ⟨low, high⟩
+      cases result
+      simp_all
+  · rename_i reversed
+    simp only [reduceCtorEq, false_iff]
+    rintro ⟨low, high⟩
+    apply reversed
+    rw [← low, ← high]
+    exact result.ordered
+
+theorem RectangularDomain.fromBounds_accepts {frame : CoordinateFrame}
+    {lower upper : Fin frame.spatialDimension → ℚ} :
+    (fromBounds? frame lower upper).isSome = true ↔ ∀ axis, lower axis ≤ upper axis := by
+  unfold fromBounds?
+  split <;> simp_all
+
 def RectangularDomain.membership {frame : CoordinateFrame} (domain : RectangularDomain frame) :
     Set (Fin frame.spatialDimension → ℚ) :=
   {x | ∀ i, domain.lower i ≤ x i ∧ x i ≤ domain.upper i}
@@ -981,6 +1011,8 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms TensorType.contract_indices
 #print axioms TensorType.contract_exact
 #print axioms TensorType.contract_accepts
+#print axioms RectangularDomain.fromBounds_exact
+#print axioms RectangularDomain.fromBounds_accepts
 #print axioms RectangularDomain.mem_membership
 #print axioms PhysicalChart.coordinateVector_zero
 #print axioms ResolvedAffineUnit.point_valid

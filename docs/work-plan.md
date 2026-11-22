@@ -421,10 +421,12 @@ formal consumers and preserve original theorem statements and provenance.
   43 and the exact product dimension. It refuses a changed input frame,
   domain, or extent independently.
   [Contraction fixture](../tests/lean/accept/TypedTensorContraction.lean)
-- `GL-W38-A01-CHANGE-39` depends on CHANGE-38. In
-  `General/ScientificTypes.lean`, admit an actual rectangular domain by
-  checking the rational lower and upper coordinates in the selected
-  frame. Prove that each original bound is retained.
+- `GL-W38-A01-CHANGE-39` implements the total
+  `RectangularDomain.fromBounds?` checker. It admits exactly ordered
+  coordinates and retains both original bounds in the selected frame.
+- `GL-W38-A01-CHANGE-40` depends on CHANGE-39. In
+  `General/ScientificTypes.lean`, prove that a point belongs to the
+  admitted rectangle exactly when it satisfies the original bounds.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
