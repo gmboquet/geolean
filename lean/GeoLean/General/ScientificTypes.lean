@@ -642,6 +642,10 @@ theorem EnergySquaredTransport.physicalWeight_positive {domain : Domain} {space 
   rw [transport.weight_scale]
   exact mul_pos transport.chart_weight_positive (chart.jacobian_positive domain.frame.spatialDimension)
 
+def ConstitutiveProcess.sourceUnit : ConstitutiveProcess → GeoLean.Dimension
+  | .fourierConduction => {length := -1, mass := 1, time := -3}
+  | .darcyFlow => {time := -1}
+
 /-- Steady conservation composition. A zero residual and any numerical solution
 bound require separate witnesses; these fields only establish typed consistency. -/
 structure SteadyConservation where
@@ -658,12 +662,41 @@ structure SteadyConservation where
   source_frame : source.frame = law.flux.frame
   source_domain : source.domain = law.flux.domain
   source_scalar : source.length = 1
-  source_unit : source.unit = match law.process with
-    | .fourierConduction => { length := -1, mass := 1, time := -3 : GeoLean.Dimension }
-    | .darcyFlow => { time := -1 : GeoLean.Dimension }
+  source_unit : source.unit = law.process.sourceUnit
   residual_type : residual.length = source.length ∧ residual.unit = source.unit ∧
     residual.frame = source.frame ∧ residual.domain = source.domain
   deriving DecidableEq
+
+/-- Check the original state, flux, source and residual types for steady conservation. -/
+def SteadyConservation.check (sourceIndex : SourceIndex) (stateSpace fluxSpace : FunctionSpace)
+    (law : ConstitutiveLaw) (source residual : VectorType) : Option SteadyConservation :=
+  if valid :
+    stateSpace.value = law.state ∧ fluxSpace.value = law.flux ∧
+    stateSpace.regularity = .sobolevH1 ∧ fluxSpace.regularity = .hDiv ∧
+    source.frame = law.flux.frame ∧ source.domain = law.flux.domain ∧
+    source.length = 1 ∧ source.unit = law.process.sourceUnit ∧
+    (residual.length = source.length ∧ residual.unit = source.unit ∧
+      residual.frame = source.frame ∧ residual.domain = source.domain) then
+    let ⟨stateValue, fluxValue, stateRegular, fluxRegular, sourceFrame, sourceDomain,
+      sourceScalar, sourceUnit, residualType⟩ := valid
+    some {
+      sourceIndex := sourceIndex
+      stateSpace := stateSpace
+      fluxSpace := fluxSpace
+      law := law
+      source := source
+      residual := residual
+      state_value := stateValue
+      flux_value := fluxValue
+      state_regular := stateRegular
+      flux_regular := fluxRegular
+      source_frame := sourceFrame
+      source_domain := sourceDomain
+      source_scalar := sourceScalar
+      source_unit := sourceUnit
+      residual_type := residualType
+    }
+  else none
 
 theorem SteadyConservation.source_matches_divergence (process : SteadyConservation) :
     process.source.unit = match process.law.process with
@@ -1271,6 +1304,7 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms ConstitutiveLaw.check_source
 #print axioms ConstitutiveLaw.checked_flux_type
 #print axioms ConstitutiveLaw.flux_unit_from_contraction
+#print axioms SteadyConservation.check
 #print axioms SteadyConservation.source_matches_divergence
 #print axioms PhysicalModel.process_is_declared
 #print axioms TypedQoi.target_unit

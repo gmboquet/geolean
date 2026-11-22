@@ -477,11 +477,14 @@ formal consumers and preserve original theorem statements and provenance.
   and Darcy fixtures accept both original laws, recover the Fourier flux
   signature, and refuse independent tensor-frame and dimension changes.
   [Constitutive law fixture](../tests/lean/accept/ConstitutiveLawSource.lean)
-- `GL-W38-A01-CHANGE-56` depends on CHANGE-52 and CHANGE-55. In
-  `General/ScientificTypes.lean`, check steady conservation from
-  the exact state and flux spaces and original constitutive law.
-  Match H1 and H(div) regularity, source domain and dimensions, and
-  the whole original residual type before constructing the result.
+- `GL-W38-A01-CHANGE-56` depends on CHANGE-52 and CHANGE-55. The
+  total steady conservation checker verifies exact state and flux
+  space types, H1 and H(div) regularity, and both original quantity
+  signatures before building the declaration.
+- `GL-W38-A01-CHANGE-57` depends on CHANGE-56. In
+  `General/ScientificTypes.lean`, prove that checking preserves each of
+  the six original fields. Expose the accepted source and residual
+  dimensions and the original regularity in the result.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
