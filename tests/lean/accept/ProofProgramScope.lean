@@ -122,6 +122,16 @@ theorem rebind_preserves_original_graph_request_and_proof :
   | none => simp [accepted] at present
   | some checked => exact ⟨checked, rfl, rfl, rfl, rfl, rfl⟩
 
+private def changedPacketProvider (preimage : List UInt8) : String :=
+  if preimage = Canonical.candidate valid then
+    "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  else hash preimage
+
+theorem changed_digest_for_original_packet_is_refused :
+    (replay changedPacketProvider (Canonical.candidate valid)
+      (Canonical.candidate (closedRequest validPin)) {} 4096 32 256 [] []).isNone = true := by
+  decide +kernel
+
 #print axioms separate_root_preserves_closed_effect
 #print axioms selected_context_is_required
 #print axioms dropped_assumption_refused
@@ -129,5 +139,6 @@ theorem rebind_preserves_original_graph_request_and_proof :
 #print axioms unused_wrong_context_refused
 #print axioms stale_digest_preimage_refused
 #print axioms rebind_preserves_original_graph_request_and_proof
+#print axioms changed_digest_for_original_packet_is_refused
 
 end GeoLean.ProofProgramScopeFixture
