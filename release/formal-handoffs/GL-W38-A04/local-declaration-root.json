@@ -13,13 +13,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-04",
-      "GL-W38-A01-CHANGE-30"
+      "GL-W38-A04-CHANGE-05"
     ],
-    "exit_evidence": "A named original-data adapter for the affine measure calculation consumer.",
-    "procedure": "Prove the actual affine datum decoder retains its exact original typed unit and rational reading. Bind its result to the canonical reference conversion and update the affine-unit matrix row.",
+    "exit_evidence": "A named original operand and result adapter for the canonical affine calculation.",
+    "procedure": "Invert the calculation decoder and bind the original left, optional right and result fields to ExactDatum. Preserve explicit null on a missing right operand, then record the exact inputs needed by the checked calculation root.",
     "source": "lean/GeoLean/Scientific/MeasureSource.lean",
-    "task": "GL-W38-A04-CHANGE-05"
+    "task": "GL-W38-A04-CHANGE-06"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",
@@ -66,6 +65,40 @@
     "source_sha256": "sha256:9ed14a9863f35d7890ea656a176274c4193f71fbcce7c6bafed8d3facd3d4766",
     "statement": "The legacy measure decoder reaches exactly the canonical rational embedding of the original bounded integer axes. Two original arrays with the same admitted canonical exponents have identical values.",
     "task": "GL-W38-A04-CHANGE-01"
+  },
+  "original_affine_datum": {
+    "audit": {
+      "GeoLean.Scientific.MeasureSource.datum_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.MeasureSource.datum_reference_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "dec83118fda1c3f8ec58e91d2e524068a6b9431d",
+    "build_command": "lake build +GeoLean.Scientific.MeasureSource",
+    "compiled_object_sha256": "sha256:05f88cd4d417f64293cfcbb9669d3edef14ee76a31ed57ee1389e85a6a48ef48",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-04",
+      "GL-W38-A01-CHANGE-30"
+    ],
+    "source": "lean/GeoLean/Scientific/MeasureSource.lean",
+    "source_sha256": "sha256:c369bff312b5e81a01b655bf17310f240fe81c2cad9592860b5858210864ede5",
+    "statement": "A decoded affine datum retains its original typed unit and rational reading exactly. Its canonical reference value uses those same original scale, offset and reading.",
+    "task": "GL-W38-A04-CHANGE-05",
+    "updated_matrix_sha256": "sha256:a38fa4f9b6bb60cd0690e4b6274c076c445015ddd8a56e972f2b356587aee77a"
   },
   "scope": {
     "check": "W38-A04",

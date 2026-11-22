@@ -81,13 +81,17 @@
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "MeasureSource.unit?",
-        "Measures.toReference"
+        "Measures.toReference",
+        "MeasureSource.datum?",
+        "MeasureCalculation.Claim.denotation"
       ],
       "existing_adapters": [
         "MeasureSource.affineUnitBytes_exact",
-        "MeasureSource.decodedUnit_reference_roundtrip"
+        "MeasureSource.decodedUnit_reference_roundtrip",
+        "MeasureSource.datum_exact",
+        "MeasureSource.datum_reference_source"
       ],
-      "open": "Bind the exact original datum to the point or difference unit and the calculation root."
+      "open": "Bind all original operands and the result to the canonical calculation root and installed candidate."
     },
     {
       "constructor": "frame",
