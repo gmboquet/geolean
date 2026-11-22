@@ -3,7 +3,7 @@ import GeoLeanExamples.Bernoulli
 import GeoLean.Semantics
 import GeoLean.General.ScientificTypes
 import GeoLean.General.SourceCorrespondence
-import GeoLean.Wire.CanonicalCompleteness
+import GeoLean.Wire.CanonicalSource
 import GeoLean.Statistics.E2ETrajectoryReadout
 import GeoLean.Statistics.E2ERegisteredPosterior
 import GeoLean.Statistics.RegisteredJointConfirmation
@@ -27,6 +27,9 @@ import GeoLean.Historical.SharedStudyIdentification
 #print axioms GeoLean.Wire.Grammar.decoder_sound
 #print axioms GeoLean.Wire.Grammar.decoder_complete
 #print axioms GeoLean.Wire.Canonical.canonicalizeBytesFast_complete
+#print axioms GeoLean.Wire.Canonical.CheckedSource.sound
+#print axioms GeoLean.Wire.Canonical.CheckedSource.ingress_agrees
+#print axioms GeoLean.Wire.Canonical.CheckedSource.preimage_meaning_iff
 #print axioms GeoLean.Wire.Canonical.hashPreimage_meaning_iff
 #print axioms GeoLean.Wire.Canonical.geoleanHashPreimage_meaning_iff
 

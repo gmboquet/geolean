@@ -93,6 +93,12 @@ theorem renderFast_eq (value : Value) : renderFast value = render value := by
       simp [renderFields,ih,List.append_assoc]
   · intro key v ih; exact ih
 
+def candidateFast (value : Value) : List UInt8 :=
+  (renderFast (normalizeFast value)).map (fun c => UInt8.ofNat c.toNat)
+
+theorem candidateFast_eq (value : Value) : candidateFast value = candidate value := by
+  simp only [candidateFast, candidate, normalizeFast_eq, renderFast_eq]
+
 def canonicalEncodeFast (value : Value) (limits : Limits := {}) : Except EncodingError (List UInt8) :=
   let normal := normalizeFast value
   let bytes := (renderFast normal).map (fun c => UInt8.ofNat c.toNat)

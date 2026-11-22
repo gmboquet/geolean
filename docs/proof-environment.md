@@ -431,6 +431,28 @@ graph fails the eight-branch binding. The proof fixture and archive replay
 leave the current candidate's branch proofs and scientific composition open.
 [Graph binding and archive record](../release/formal-handoffs/GL-W48-E2E01/local-controlled-study-graph.json)
 
+## Original canonical JSON bytes
+
+`GeoLean.Wire.Canonical.checkSource` parses the original bytes once and
+returns the decoded value with its canonical bytes. `CheckedSource.sound`
+proves that both byte sequences satisfy the same grammar and limits and
+that the canonical bytes decode to the normalized value.
+`CheckedSource.ingress_agrees` connects this result to the in-memory value
+encoder. `CheckedSource.preimage` applies the selected GeoLean or legacy
+SciCert domain prefix. The verifier supplies SHA-256 for those exact bytes.
+
+```sh
+"$LAKE" build +GeoLean.Wire.CanonicalSource +GeoLean.Wire.Graph.ConfirmedRoot
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/CanonicalSourceReplay.lean
+python3 -m pytest -q tests/test_codec.py
+```
+
+The fixture uses the three pinned W02 canonical values, nine malformed wire
+inputs, the wrong bundle shape, and the valid bundle with its selected root.
+GeoLean's Python codec checks the corresponding file and in-memory inputs.
+The installed SciCert CLI and API and the cross-platform release replay use
+the candidate and environment inputs from the SciCert plan.
+
 ## Original typed object graphs
 
 `GeoLean.Wire.Graph.confirmPacketRoot` reads a `scicert-bundle/0.2` packet
