@@ -54,6 +54,31 @@ theorem TimedFrameTransform.norm_at_time (motion : TimedFrameTransform) {time : 
     ‖motion.atTime time supported point‖ = ‖point‖ :=
   (motion.atTime time supported).norm_map point
 
+def TimedFrameTransform.checkAt (motion : TimedFrameTransform) (clock : SourceIndex)
+    (origin destination : CoordinateFrame) {time : ℝ} (supported : time ∈ motion.timeSupport) :
+    Option (EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) :=
+  if clock = motion.clock ∧ origin = motion.origin ∧ destination = motion.destination then
+    some (motion.atTime time supported)
+  else none
+
+theorem TimedFrameTransform.checkAt_exact {motion : TimedFrameTransform} {clock origin destination time}
+    {supported : time ∈ motion.timeSupport}
+    {result : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)} :
+    motion.checkAt clock origin destination supported = some result ↔
+      clock = motion.clock ∧ origin = motion.origin ∧ destination = motion.destination ∧
+        result = motion.atTime time supported := by
+  unfold checkAt
+  split <;> simp_all [eq_comm]
+
+theorem TimedFrameTransform.checked_distance {motion : TimedFrameTransform} {clock origin destination time}
+    {supported : time ∈ motion.timeSupport}
+    {result : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)}
+    (checked : motion.checkAt clock origin destination supported = some result)
+    (first second : EuclideanSpace ℝ (Fin 3)) :
+    dist (result first) (result second) = dist first second := by
+  obtain ⟨_, _, _, rfl⟩ := checkAt_exact.mp checked
+  exact motion.dist_at_time supported first second
+
 /-- Finite vector types are indexed by their unit, frame and domain. Component
 values remain separate numerical data. -/
 structure VectorType where
@@ -1691,6 +1716,8 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms DifferenceTransform.apply_zero
 #print axioms TimedFrameTransform.dist_at_time
 #print axioms TimedFrameTransform.norm_at_time
+#print axioms TimedFrameTransform.checkAt_exact
+#print axioms TimedFrameTransform.checked_distance
 #print axioms DifferenceTransform.reverse_apply_apply
 #print axioms DifferenceTransform.apply_reverse_apply
 #print axioms TensorType.contract_unit

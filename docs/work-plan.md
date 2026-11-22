@@ -944,9 +944,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-SCI01-CHANGE-25` depends on CHANGE-12 and CHANGE-24.
   The declared supported clock and original three-dimensional frames
   select an actual real same-time isometry. Norm and distance are preserved.
-- `GL-W38-SCI01-CHANGE-26` depends on CHANGE-25. Check exact
-  clock, source and destination frames before using the registered
-  isometry at a time with an explicit support proof.
+- `GL-W38-SCI01-CHANGE-26` depends on CHANGE-25. The supported
+  time selects its exact real isometry only with the original clock
+  and both original frame references. It preserves Euclidean distance.
+- `GL-W38-SCI01-CHANGE-27` depends on CHANGE-25 and CHANGE-26.
+  Check different real maps at two supported clock values, and refuse
+  independent changes to a clock or frame reference.
 - `GL-W38-E2E01-SCOPE` selects the original per-date chronology
   target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
   CE, BP-kiloyear, and round-trip representations that the controlled

@@ -358,12 +358,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-SCI01-CHANGE-25"
+      "GL-W38-SCI01-CHANGE-25",
+      "GL-W38-SCI01-CHANGE-26"
     ],
-    "exit_evidence": "The formal reference guard recovers the exact at-time isometry and refuses independently mismatched references; time support remains explicit.",
-    "procedure": "Guard an admitted time's map against exact original clock, source frame and destination frame identities, using an explicit support proof.",
-    "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-SCI01-CHANGE-26"
+    "exit_evidence": "The fixture distinguishes the two actual maps and each mismatched original reference fails.",
+    "procedure": "Use a bounded original clock and frames, with distinct isometries at two supported times. Check exact selected maps and independent foreign clock and frame controls.",
+    "source": "tests/lean/accept/TimedFrameTransform.lean",
+    "task": "GL-W38-SCI01-CHANGE-27"
   },
   "exact_continuous_and_hiatus_contacts": {
     "audit": {
@@ -1102,6 +1103,38 @@
     "source_sha256": "sha256:4a823a875b4943485d426f3366a328bb65c40cf0531a1a305fdad410971020d9",
     "statement": "Two strict original affine endpoint inequalities imply an actual strict chronological gap at every real parameter of the exact interval.",
     "task": "GL-W38-SCI01-CHANGE-15"
+  },
+  "timed_frame_exact_reference_guard": {
+    "audit": {
+      "GeoLean.General.TimedFrameTransform.checkAt_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TimedFrameTransform.checked_distance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "9c35912e51f16de4a616109caef8db4f470b968c",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38TimedFrameReferenceGuard.olean PROJECT/lean/GeoLean/General/ScientificTypes.lean",
+    "compiled_object_sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-25"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9",
+    "statement": "The supported time's map is selected iff the supplied clock, source frame and destination frame match their original record. The exact accepted map preserves actual Euclidean distances.",
+    "task": "GL-W38-SCI01-CHANGE-26"
   },
   "timed_rigid_frame_real_geometry": {
     "audit": {
