@@ -50,12 +50,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W44-A01-DEPENDENCE-CHANGE-04"
+      "GL-W44-A01-DEPENDENCE-CHANGE-05"
     ],
-    "exit_evidence": "Typed refusals distinguish shape, original identity, budget validity and incorrect result.",
-    "procedure": "Mutate the originals to reuse an event as a second charged row, remove a required event, change the law or marginal proof, understate risk through unit-independent multiplication, and assert unsupported report authority.",
+    "exit_evidence": "Completed local dependent study proof record and next independent rare-event slice.",
+    "procedure": "Pin the exact original declarations and witnesses and retain the continuous proof of lower success than multiplication, together with the eleven typed independent controls.",
     "source": "tests/lean/accept/DependentRiskSource.lean",
-    "task": "GL-W44-A01-DEPENDENCE-CHANGE-05"
+    "task": "GL-W44-A01-DEPENDENCE-AUDIT"
   },
   "continuous_dependent_repeated_event_reference": {
     "audit": {
@@ -130,6 +130,39 @@
     "source_sha256": "sha256:a72e480cefbf3bde9841b977899dc86dcd01ceafebb815df9b349f276b714f30",
     "statement": "An accepted typed report preserves the independently selected common-law use plan, preserves exact marginal allocations and returns their sum as the conservative failure bound and its complement as the success lower bound. Both are proved on the actual selected measurable event union.",
     "task": "GL-W44-A01-DEPENDENCE-CHANGE-02"
+  },
+  "dependent_risk_original_adverse_controls": {
+    "audit": {
+      "GeoLean.DependentRiskFixture.actual_success_is_below_the_product_of_marginals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DependentRiskFixture.original_bound_applies_to_the_continuous_law": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "2a3dd50380724e209ea035f8ab2012ac306a6c7c",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44DependentRiskControls.olean tests/lean/accept/DependentRiskSource.lean",
+    "depends_on": [
+      "GL-W44-A01-DEPENDENCE-CHANGE-04"
+    ],
+    "diagnostic_sha256": "sha256:f0c6a86bc72498c9ed7735503f4b82d5b0a2dcfdff494cb47f5d5d6cd56402b1",
+    "object_sha256": "sha256:c1b4fe5ef74eecf1cd121e938a2585f256f893c1b16cfd701e8f9d904d470df0",
+    "scope": "Eleven original-byte controls reject duplicate or omitted marginals, unregistered use mismatch, reduced cap, negative risk, changed law or marginal warrant, product coverage, duplicate risk arithmetic and invented realized membership.",
+    "source": "tests/lean/accept/DependentRiskSource.lean",
+    "source_sha256": "sha256:cdb21ce5b9997ea1fb4b9a125a798ab58b1bf868ad61d8263c52b32bd45f797c",
+    "task": "GL-W44-A01-DEPENDENCE-CHANGE-05"
   },
   "format": "geolean-local-general-statistical-families/1",
   "original_dependent_risk_replay": {

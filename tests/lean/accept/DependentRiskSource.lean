@@ -122,6 +122,45 @@ theorem actual_success_is_below_the_product_of_marginals :
   rw [exactEvents]
   constructor <;> linarith
 
+private def refusal (request reported : String) : Option Failure :=
+  match replay (raw request) (raw reported) limits with
+  | .error failure => some failure
+  | .ok _ => none
+
+private def changeBoth (before after : String) : Option Failure :=
+  refusal (requestText.replace before after) (reportText.replace before after)
+
+private def leftRef : String :=
+  r#"{"bytes":37,"sha256":"sha256:c5a56709ea5f78d2f28c6f918a18ae537e06f0ae0b1b425c200556de8621608f"}"#
+private def rightRef : String :=
+  r#"{"bytes":37,"sha256":"sha256:dd5bf19ac6413d994e9683cfe11e4f323439de9cb93c98c113e4ca1816300e7b"}"#
+private def rightMarginal : String :=
+  r#",{"event":"# ++ rightRef ++
+  r#","risk":"1/10","warrant":{"bytes":72,"sha256":"sha256:528e313c9a0730c67f23685d3c7297d90bea4dbd32559b8deaef5ed063c8bb7f"}}"#
+private def orderedUses : String := r#""uses":["# ++ leftRef ++ "," ++ rightRef ++ "," ++ leftRef ++ "]"
+
+#guard changeBoth (r#""event":"# ++ rightRef) (r#""event":"# ++ leftRef) == some .invalidRiskPlan
+#guard changeBoth rightMarginal "" == some .invalidRiskPlan
+#guard changeBoth orderedUses (r#""uses":["# ++ leftRef ++ "," ++ leftRef ++ "]") == some .invalidRiskPlan
+#guard changeBoth r#""maximum_risk":"3/20""# r#""maximum_risk":"1/10""# == some .invalidRiskPlan
+#guard changeBoth r#""risk":"1/20""# r#""risk":"-1/20""# == some .invalidRiskPlan
+#guard refusal requestText (reportText.replace
+    "5edfb3b543eafb684fc55d71be982e99ee5b3f728f04442dbc46a5483912f89a"
+    "0edfb3b543eafb684fc55d71be982e99ee5b3f728f04442dbc46a5483912f89a") == some .scopeMismatch
+#guard refusal requestText (reportText.replace
+    "328379500b82c0d46a0a3225db3566667c1d4a63789c06618c9ee62ba9216566"
+    "028379500b82c0d46a0a3225db3566667c1d4a63789c06618c9ee62ba9216566") == some .scopeMismatch
+#guard refusal requestText (reportText.replace orderedUses
+    (r#""uses":["# ++ leftRef ++ "," ++ rightRef ++ "]")) == some .scopeMismatch
+#guard refusal requestText (reportText.replace
+    r#""failure_upper":"3/20","success_lower":"17/20""# r#""failure_upper":"29/200","success_lower":"171/200""#) ==
+  some .reportMismatch
+#guard refusal requestText (reportText.replace
+    r#""failure_upper":"3/20","success_lower":"17/20""# r#""failure_upper":"1/5","success_lower":"4/5""#) ==
+  some .reportMismatch
+#guard refusal requestText (reportText.replace r#""success_lower":"# r#""realized_membership":"#) ==
+  some .packetRejected
+
 #print axioms original_bound_applies_to_the_continuous_law
 #print axioms actual_success_is_below_the_product_of_marginals
 
