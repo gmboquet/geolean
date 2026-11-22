@@ -64,6 +64,39 @@
     "statement": "The continuous linear part of the actual affine chart is its Fr\u00e9chet derivative at every point. An actual differentiable real field composed with the chart has composite derivative at the original mapped point.",
     "task": "GL-W38-A05-CHANGE-08"
   },
+  "bounded_diffusion_integral_both_arities": {
+    "audit": {
+      "GeoLean.General.PhysicalChart.Chart.integral_diffusion_density_on": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart3.integral_diffusion_density_on": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "5628410a214787738fa03807ddaa48f0a2f59431",
+    "build_command": "lake build +GeoLean.General.SourceCorrespondence +GeoLean.General.TemporalTargetSource",
+    "compiled_object_sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-18",
+      "GL-W38-A05-CHANGE-22"
+    ],
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_sha256": "sha256:cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5",
+    "statement": "Actual weak-form integrals are invariant over the exact original measurable region and its chart image when the supplied operator and covectors agree on that region and the physical density is integrable there.",
+    "task": "GL-W38-A05-CHANGE-23"
+  },
   "chart_integral_pullback": {
     "audit": {
       "GeoLean.General.PhysicalChart.Chart.integrable_pullback": {
@@ -98,13 +131,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A05-CHANGE-18",
-      "GL-W38-A05-CHANGE-22"
+      "GL-W38-A05-CHANGE-23",
+      "GL-W38-A01-CHANGE-64"
     ],
-    "exit_evidence": "Lean audits the actual weak-form integral identity on the exact source region and physical chart image in both arities.",
-    "procedure": "Apply the exact normalized pointwise diffusion and restricted integral laws to matched fields on both original chart regions. Require only their exact pointwise correspondences on the source region and actual physical integrability there.",
-    "source": "lean/GeoLean/General/PhysicalChart.lean",
-    "task": "GL-W38-A05-CHANGE-23"
+    "exit_evidence": "Both audited adapters retain the original declared domain and bound real source region. Actual calibration, measured fields and release approval stay separate.",
+    "procedure": "Bind each fixed arity chart to the original checked rectangular frame and exact chart declaration. Transport the restricted real measure using the actual original typed rectangle rather than an anonymous supplied region.",
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "task": "GL-W38-A05-CHANGE-24"
   },
   "finite_chart_matrix": {
     "audit": {
