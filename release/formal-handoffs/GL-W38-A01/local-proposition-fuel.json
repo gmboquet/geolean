@@ -413,13 +413,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-69",
-      "GL-W38-A01-CHANGE-70"
+      "GL-W38-A01-CHANGE-61",
+      "GL-W38-A01-CHANGE-71"
     ],
-    "exit_evidence": "Lean audits the exact original admission and each independent refusal.",
-    "procedure": "Check an exact original variable with its selected original law and output carrier. Independently change the unit, output geometry, and original law family.",
-    "source": "tests/lean/accept/ScientificSpaceSource.lean",
-    "task": "GL-W38-A01-CHANGE-71"
+    "exit_evidence": "The audited theorem retains the exact original QoI flags and types. Actual observation mapping or numerical output remains a separate proof.",
+    "procedure": "Add a total check for the original typed QoI. Preserve the original declared source, domain, input/output quantities, result unit and exact domain contract with the parent space.",
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "task": "GL-W38-A01-CHANGE-72"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -1813,6 +1813,113 @@
     "source_sha256": "sha256:c23b0a4838f91164a05d5216a4643847ad2740bbad754376399211e6eb7d22cb",
     "statement": "Decoding yields a valid proposition with its exact original encoding if and only if its syntax height is strictly below the supplied fuel. The proof handles all proposition constructors.",
     "task": "GL-W38-A01-CHANGE-02"
+  },
+  "random_variable_declaration_fixture": {
+    "audit": {
+      "GeoLean.ScientificSpaceSourceFixture.accepted_carrier_is_exact": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_boundary_domain_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_frame_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_law_parameter_boundary_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_law_sample_frame_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_variable_geometry_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_variable_law_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.changed_variable_unit_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.exact_random_variable_admitted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.exact_space_accepted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.missing_original_law_family_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.original_probability_carriers_admitted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSpaceSourceFixture.zero_extent_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d14275c3a5a50077008418ddb0be5e09aafe7620",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38RandomVariableFixture.olean tests/lean/accept/ScientificSpaceSource.lean",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-69",
+      "GL-W38-A01-CHANGE-70"
+    ],
+    "diagnostic_sha256": "sha256:50e31578a4f1cc8f62200ef791320647e2999b2857f4bec35c472062b29eae79",
+    "object_sha256": "sha256:51018cf001d0724826dc5df0a063d6398e2fd9a8d68e505b0881f8bffb1413cc",
+    "scope": "The original random variable retains its original checked law, output geometry and original unit. A changed unit, frame and law family are refused independently.",
+    "source": "tests/lean/accept/ScientificSpaceSource.lean",
+    "source_sha256": "sha256:4c29ea94bf749482df9cfcfbeecc65d4168bb0bd64622b741b02297042943809",
+    "task": "GL-W38-A01-CHANGE-71"
   },
   "readiness": {
     "build_command": "lake build +GeoLean.Wire.Scientific.Claims.PropositionElaboration",
