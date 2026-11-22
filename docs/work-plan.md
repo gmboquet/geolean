@@ -2007,9 +2007,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-BOUNDED-CHANGE-01` uses BOUNDED-SCOPE. Direct replay
   verifies the original independent claim and original witness. Its
   certificate reuses the existing general coverage proof.
-- `GL-W44-A01-BOUNDED-CHANGE-02` uses BOUNDED-CHANGE-01. Prove the
-  continuous unit-interval law's mean, product-coordinate independence and
-  exact positive numerical offset for its observed coordinate values.
+- `GL-W44-A01-BOUNDED-CHANGE-02` uses BOUNDED-CHANGE-01. The continuous
+  product coordinates have support [0,1], mean 1/2 and no atoms. The
+  recorded positive offset is exactly the numerical error.
+- `GL-W44-A01-BOUNDED-CHANGE-03` uses BOUNDED-CHANGE-02. Replay the
+  existing exact original claim and producer witness and apply the proved
+  bound to the continuous numerical example.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
