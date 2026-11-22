@@ -1,13 +1,13 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W38-SCI01-CHANGE-04",
-      "GL-W38-SCI01-CHANGE-06"
+      "GL-W38-SCI01-CHANGE-03",
+      "GL-W38-SCI01-CHANGE-07"
     ],
-    "exit_evidence": "The exact raw accepted packet carries both atoms to the expected canonical years and preserves their canonical law.",
-    "procedure": "Extend the exact BP/CE packet fixture with a real two-point uncertainty measure. Compute its converted canonical support at both atom positions and use the audited original packet law theorem to show measure equality.",
-    "source": "tests/lean/accept/TemporalTargetSource.lean",
-    "task": "GL-W38-SCI01-CHANGE-07"
+    "exit_evidence": "The actual canonical mean is invariant for a positive-length, unchanged observation support and keeps the exact operator and loss identities. Empirical loss/adequacy remains explicit.",
+    "procedure": "Define the selected uniform-in-canonical-time mean of an integrable real field over an original positive-length temporal support. Prove exact source/converted equality under the same canonical real field and preserve the declared averaging and loss tags separately.",
+    "source": "lean/GeoLean/General/TemporalTargetSource.lean",
+    "task": "GL-W38-SCI01-CHANGE-08"
   },
   "exact_temporal_measure_pushforward": {
     "audit": {
@@ -208,6 +208,76 @@
     "source": "tests/lean/accept/TemporalTargetSource.lean",
     "source_sha256": "sha256:cae8e1da2d9a6ed57d8e289c968addceccdb18ba418177557019ec3cf07c27d3",
     "task": "GL-W38-SCI01-CHANGE-04"
+  },
+  "original_temporal_two_point_law_fixture": {
+    "audit": {
+      "GeoLean.TemporalTargetSourceFixture.accepted_original_temporal_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.changed_converted_endpoint_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.changed_converted_kind_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.changed_original_epoch_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.original_packet_preserves_real_two_point_law": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.original_uncertainty_atoms_are_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "cce2148a3422bc20f01a8f6c62778d3bf310b791",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38TemporalLawFixture.olean tests/lean/accept/TemporalTargetSource.lean",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-04",
+      "GL-W38-SCI01-CHANGE-06"
+    ],
+    "diagnostic_sha256": "sha256:c70eb47eda3c3e2f953e0e3156571093a20413adfa8e6f71b2f8d76a081f4c73",
+    "object_sha256": "sha256:174783a78bb1f55fe14dff052c99a96c3b6b7f9e3a2932530251b17d917704bf",
+    "scope": "Two equal actual uncertainty masses at 50 and 100 BP push forward to the exact years 1900 and 1850 CE. The exact original accepted packet preserves the entire canonical measure.",
+    "source": "tests/lean/accept/TemporalTargetSource.lean",
+    "source_sha256": "sha256:e33f14d68bc6083bc52cd4e8cc086c5c500994ffb668d1cefc07f79ba40629d7",
+    "task": "GL-W38-SCI01-CHANGE-07"
   },
   "real_axis_roundtrips": {
     "audit": {
