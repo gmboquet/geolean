@@ -920,10 +920,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-E2E01-CHANGE-11` depends on CHANGE-07, CHANGE-09 and
   CHANGE-10. The original 51-mass group preserves the exact canonical
   uncertainty measure through both accepted coordinates.
-- `GL-W38-E2E01-CHANGE-12` depends on CHANGE-09 and CHANGE-11. In
-  `Statistics/E2EChronologyObservations.lean`, give an admitted
-  same-group pair its actual shared draw, diagonal support and
-  two exact original marginals.
+- `GL-W38-E2E01-CHANGE-12` depends on CHANGE-09 and CHANGE-11.
+  Two accepted original same-group rows have an actual shared draw
+  with diagonal support and exact original marginals.
+- `GL-W38-E2E01-CHANGE-13` depends on CHANGE-11 and CHANGE-12.
+  Extend the original two-row fixture to check the exact shared group
+  and both actual marginals. Refuse an off-diagonal draw.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.

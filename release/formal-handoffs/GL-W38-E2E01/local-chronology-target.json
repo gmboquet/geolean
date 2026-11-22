@@ -90,13 +90,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-E2E01-CHANGE-09",
-      "GL-W38-E2E01-CHANGE-11"
+      "GL-W38-E2E01-CHANGE-11",
+      "GL-W38-E2E01-CHANGE-12"
     ],
-    "exit_evidence": "The checked original same-group law is an actual dependent pair with both exact marginals and no off-diagonal mass.",
-    "procedure": "Use one actual original finite age draw for an admitted pair sharing the exact same group. Prove the joint law's support lies on the diagonal and that both projections have the original marginal.",
-    "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
-    "task": "GL-W38-E2E01-CHANGE-12"
+    "exit_evidence": "The pinned grouped fixture links its original rows and refuses independent off-diagonal probability mass.",
+    "procedure": "Preserve the exact original two-row replay and prove both rows have the original shared group. Evaluate the actual joint on an off-diagonal pair and retain both exact marginal measures.",
+    "source": "tests/lean/accept/SharedChronologyContext.lean",
+    "task": "GL-W38-E2E01-CHANGE-13"
   },
   "exact_original_shared_chronology_fixture": {
     "audit": {
@@ -140,6 +140,30 @@
     "source": "tests/lean/accept/SharedChronologyContext.lean",
     "source_sha256": "sha256:3a659d40f49fa6f17849647438e0ab0d1b3903b038140e8a72817502d9a35e7a",
     "task": "GL-W38-E2E01-CHANGE-07"
+  },
+  "exact_shared_group_joint_age_measure": {
+    "audit": {
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.AcceptedDate.shared_age_law": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "03a7ad5f24744dcf2c74f2b4503bd0f40aba012d",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38StudySharedDrawPinned.olean PROJECT/lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "compiled_object_sha256": "sha256:e8f3b9bfd0e7e396e5412c7e48881305ff8cd7b6d8f8b376bf7be10df869956a",
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-09",
+      "GL-W38-E2E01-CHANGE-11"
+    ],
+    "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "source_sha256": "sha256:00a66b3a07c5fcc759d7b4f112aad9b1c180e158d54126d49c431fc12683bb68",
+    "statement": "The checked same-group pair forms one actual joint shared draw with diagonal support. Both marginal distributions equal the actual original group laws.",
+    "task": "GL-W38-E2E01-CHANGE-12"
   },
   "exact_shared_original_group_law_fixture": {
     "audit": {
