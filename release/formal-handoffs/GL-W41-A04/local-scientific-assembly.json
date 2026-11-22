@@ -1,0 +1,28 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W41-A04-SCOPE",
+      "GL-W41-A02-CHANGE-03"
+    ],
+    "procedure": "Check submitted context and source references against the independent selection, compare reconstructed exact operator, right-hand side, candidate and QoI with the requested approximation, and tie exact replay consequences to the selected complete request.",
+    "task": "GL-W41-A04-CHANGE-01"
+  },
+  "format": "geolean-local-scientific-solver-assembly/1",
+  "scope": {
+    "base_solver_revision": "e7ea11d5a21cf1ce447b71833286a0bca3f7885b",
+    "base_solver_sha256": "sha256:3cf87d0308bcd4857c81d27d865a0ba0e076ec281dc35ee7bdcc488a9b84db16",
+    "base_solver_source": "lean/GeoLean/General/SolverReplay.lean",
+    "contract": "geolean-scientific-solver-assembly/1",
+    "depends_on": [
+      "GL-W41-A02-CHANGE-03",
+      "GL-W41-A03-CHANGE-02"
+    ],
+    "obligation": "Bind the original approved model, mesh, material, load and quantity sources to an independently reconstructed approximation. Require that exact solver request and retain its original arithmetic and numerical proof. Carry any joint solver error budget under the exact scientific error decomposition.",
+    "remaining": [
+      "Domain approval of the original scientific references and selected assembly implementation.",
+      "A scientific decomposition established for each actual error channel of an installed production candidate."
+    ],
+    "source": "lean/GeoLean/General/ScientificSolverAssembly.lean",
+    "task": "GL-W41-A04-SCOPE"
+  }
+}
