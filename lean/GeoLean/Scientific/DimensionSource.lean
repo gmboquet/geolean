@@ -1,5 +1,6 @@
 import GeoLean.Scientific.Dimensions
 import GeoLean.Wire.Fields
+import GeoLean.Wire.GrammarCompleteness
 import Mathlib.Data.List.Forall2
 
 namespace GeoLean.Scientific.DimensionSource
@@ -70,5 +71,19 @@ theorem exponents_exact {bits input result} :
     rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem bound]
     exact (axes axis).symm
 
+/-- The original byte document must spell the ordered SI exponents within the input limits. -/
+theorem exponentsBytes_exact {bits bytes limits result} :
+    Fields.decodeBytes (exponents? bits) bytes limits = some result ↔
+      ∃ input, Grammar.ByteDocument bytes input ∧ Grammar.Admissible limits bytes input ∧
+        ExactExponents bits input result := by
+  constructor
+  · intro accepted
+    obtain ⟨input, document, admissible, decoded⟩ := Fields.decodeBytes_sound accepted
+    exact ⟨input, document, admissible, exponents_exact.mp decoded⟩
+  · rintro ⟨input, document, admissible, original⟩
+    have parsed := Grammar.decoder_complete _ _ _ document admissible
+    simpa [Fields.decodeBytes, parsed] using exponents_exact.mpr original
+
 #print axioms exponents_exact
+#print axioms exponentsBytes_exact
 end GeoLean.Scientific.DimensionSource

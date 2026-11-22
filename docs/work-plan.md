@@ -358,10 +358,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-18` proves `exponents_exact`. A canonical
   dimension accepts exactly seven ordered rational texts at the composed
   bit bound. All SI axes refer to their original in-bounds elements.
-- `GL-W38-A01-CHANGE-19` depends on CHANGE-18. In
-  `Scientific/DimensionSource.lean`, compose exact dimension admission
-  with the verified original byte grammar and input limits. Audit both
-  directions of the resulting equivalence.
+- `GL-W38-A01-CHANGE-19` proves `exponentsBytes_exact`. The
+  rational axes must come from a grammar-valid original byte document
+  within its resource limits.
+- `GL-W38-A01-CHANGE-20` depends on CHANGE-19. In
+  `ScientificDimensionSource.lean`, check a seven-axis original with
+  negative and fractional exponents. Verify exact SI order and refuse a
+  missing axis, a JSON number in place of a rational string, an insufficient
+  rational bit bound, and a tight byte limit.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

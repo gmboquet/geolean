@@ -1373,8 +1373,8 @@
     "lean/GeoLean/Scientific/DimensionSource.lean": {
       "source": "scicert/proofs/SciCert/Scientific/DimensionSource.lean",
       "upstream_sha256": "7922fbcbde15455d7c06cc8f8da242842cc1b7740f58d5bfcb2c432c7a4db906",
-      "standalone_sha256": "4b0cf4f42b4c02c5820d49d43e63eac0fa380c439052f6341ed61015eac54a0c",
-      "adaptation": "Prove total exact rational dimension admission and source-axis correspondence."
+      "standalone_sha256": "ef5db2a54034e0501f57018792b89295285915787a41a5e24e2ff3794edf00c6",
+      "adaptation": "Prove total exact rational dimension admission and source-axis correspondence. Bind rational dimension decoding to its exact original bytes and grammar limits."
     },
     "lean/GeoLean/Scientific/Dimensions.lean": {
       "source": "scicert/proofs/SciCert/Scientific/Dimensions.lean",
