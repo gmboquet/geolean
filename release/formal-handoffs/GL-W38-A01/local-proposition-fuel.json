@@ -13,10 +13,57 @@
   "build_command": "lake build +GeoLean.Wire.Graph.EnvelopeCodec +GeoLean.Wire.Scientific.Claims.ClaimCompleteness",
   "compiled_object_sha256": "sha256:6d0775c9f2585a7b4a9f70dcaddea4e7fba30746a1552364fbdfd6309051152b",
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "continuation": {
+    "depends_on": [
+      "GL-W38-A01-CHANGE-04"
+    ],
+    "exit_evidence": "An audited child-list elaboration equivalence.",
+    "procedure": "Prove ordered child elaboration succeeds exactly when every original child elaborates in its shared context.",
+    "source": "lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.lean",
+    "task": "GL-W38-A01-CHANGE-05"
+  },
   "depends_on": [
     "GL-W38-A01-SCOPE"
   ],
   "fixtures": {
+    "negative": {
+      "audit": {
+        "GeoLean.StatementSyntaxFuelFixture.duplicate_context_information_refused": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.StatementSyntaxFuelFixture.insufficient_fuel_refused": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.StatementSyntaxFuelFixture.tight_original_byte_limit_refused": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "depends_on": [
+        "GL-W38-A01-SCOPE"
+      ],
+      "duplicate_information_bytes_sha256": "sha256:71a82aaeddb6637a1e970d566802620c3354bd4f99a847259482cf7a96b5269f",
+      "object_sha256": "sha256:4b1a89d00fb16cb114ad21ae6b2ba3e3016544379fb0c01ebc10af5ada50cabb",
+      "original_bytes_sha256": "sha256:339a33ffd8f8cefb107cc7a873867dde48775a304fd64cc0a03c99e679fdd115",
+      "scope": "Reject one insufficient unit of syntax fuel, duplicate information in a binder, and a byte limit below the original input length.",
+      "source": "tests/lean/accept/StatementSyntaxFuel.lean",
+      "source_sha256": "sha256:d4dfc4f5a377488a076b2a1f7c4dcabfdf336e7d65d68620404089d24f01408b",
+      "task": "GL-W38-A01-FIXTURE-NEGATIVE"
+    },
     "positive": {
       "accepted_fuel": 4,
       "audit": {

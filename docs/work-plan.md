@@ -300,8 +300,14 @@ formal consumers and preserve original theorem statements and provenance.
   nonempty context and nested quantifier, conjunction, and implication.
   Its height is three and fuel four accepts the exact original bytes.
   [Statement fuel fixture](../tests/lean/accept/StatementSyntaxFuel.lean)
-- `GL-W38-A01-FIXTURE-NEGATIVE` checks one less unit of fuel, a malformed
-  context, and a tighter byte limit against the same source.
+- `GL-W38-A01-FIXTURE-NEGATIVE` refuses fuel three for the original
+  statement, duplicate context information, and a 128-byte input limit.
+- `GL-W38-A01-CHANGE-05` extends the syntax proof to ordered logical
+  elaboration. In
+  `lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.lean`, prove
+  that `elaborateChildren` succeeds exactly when every original child
+  elaborates in the same context. Use induction on the child list and
+  audit the equivalence before deriving the logical fuel theorem.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
