@@ -1,0 +1,30 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W40-LANG01-SCOPE",
+      "GL-W40-A01-CHANGE-02"
+    ],
+    "exit_evidence": "Acceptance requires exact bindings, and the retained kernel proof proves precisely the independently selected request target.",
+    "procedure": "Check structural equality of the independently selected and supplied typed statements, original request, logical foundation and answer slot inside an admitted profile. Carry the actual checked proof.",
+    "source": "lean/GeoLean/General/AuthorityEffects.lean",
+    "task": "GL-W40-LANG01-CHANGE-01"
+  },
+  "format": "geolean-local-proof-consumer-binding/1",
+  "scope": {
+    "contracts": [
+      "SCL-107",
+      "scicert-profile-admission-policy/0.1"
+    ],
+    "depends_on": [
+      "GL-W40-A01-CHANGE-02"
+    ],
+    "obligation": "An admitted proof consumer retains the independently selected original request, exact typed target, exact answer slot, and selected logical foundation.",
+    "remaining": [
+      "Installed versioned compiler, proof consumer and named axiom verification belong to the selected independent host scope."
+    ],
+    "source": "lean/GeoLean/General/AuthorityEffects.lean",
+    "source_revision": "10aee90abc397439fb96b280d80eb2f6dbeff6a1",
+    "source_sha256": "sha256:67d13892715aa28fa90a18bf8ba0c99f6099530de20602a39155023c34b38e66",
+    "task": "GL-W40-LANG01-SCOPE"
+  }
+}
