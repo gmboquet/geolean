@@ -1444,7 +1444,8 @@
     "lean/GeoLean/Scientific/UnitFEMMeanSource.lean": {
       "source": "scicert/proofs/SciCert/Scientific/UnitFEMMeanSource.lean",
       "upstream_sha256": "624bba896d819501d710a37a17b700af85f35a2bf42f9e046abcded4de49af65",
-      "standalone_sha256": "3b6a709cc38d2246b2f69e05ad9d6d45cb886bfb606a00fec34d4df870c48da8"
+      "standalone_sha256": "b23151a13bc3dfb0f19c29c24093664c99a8288ed5884f17a4b2f2b1fb52607d",
+      "adaptation": "Prove original unit axes and base-claim correspondence for both scale branches of unit-aware FEM means."
     },
     "lean/GeoLean/Scientific/UnitScale.lean": {
       "source": "scicert/proofs/SciCert/Scientific/UnitScale.lean",
