@@ -728,10 +728,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-SCI01-CHANGE-01` depends on SCOPE. The original forward
   and inverse temporal coordinate algorithms agree over the reals
   and rationals, and are actual inverses in either orientation.
-- `GL-W38-SCI01-CHANGE-02` depends on CHANGE-01. In
-  `General/TemporalTargetSource.lean`, define actual closed real
-  support and prove the exact image under each original axis.
-  Retain the orientation through endpoint reordering.
+- `GL-W38-SCI01-CHANGE-02` depends on CHANGE-01. The real affine
+  image of the original closed interval is exactly the interval
+  between its mapped endpoints in either orientation.
+- `GL-W38-SCI01-CHANGE-03` depends on CHANGE-02. In
+  `General/TemporalTargetSource.lean`, link the exact set image to
+  the original canonical support key. Derive source and destination
+  equality of the real sets from the admitted original packet.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
