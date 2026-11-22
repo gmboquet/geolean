@@ -154,12 +154,12 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-44"
+      "GL-W38-A01-CHANGE-45"
     ],
-    "exit_evidence": "An audited exact typing equivalence for the selected original kind, weight and regularity.",
-    "procedure": "Define a total check for the existing function norm weight and regularity requirements. Admit a weight-free Euclidean norm and positive weighted norms according to their declared kind. Require the original Sobolev H1 tag for an energy norm.",
+    "exit_evidence": "Named original-source and H1 typing guarantees for the executable norm checker.",
+    "procedure": "Invert a successful norm check to recover the exact source identity, kind and weight, and connect a checked energy norm to its original H1 regularity premise.",
     "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-A01-CHANGE-45"
+    "task": "GL-W38-A01-CHANGE-46"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -923,6 +923,34 @@
     }
   },
   "format": "geolean-local-proposition-fuel/1",
+  "function_norm_admission": {
+    "audit": {
+      "GeoLean.General.FunctionNorm.check_accepts": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.FunctionNorm.energy_weight_positive": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f4d316ca422ba081e9c6c03e83cf504fd2ef01ea",
+    "build_command": "lake build +GeoLean.General.ScientificTypes +GeoLean.Scientific.MeasureSource",
+    "compiled_object_sha256": "sha256:4596e546f83e77e87c520bfd17333f6a52de510e4ea3690f59aaccbce294e3c8",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-44"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:999b6e1b1dcff534ccf5eb2c61aa823007c2fed310b4da1b838aeb49507bcdb9",
+    "statement": "The total function norm checker admits exactly the original kind-specific weight and regularity requirements. A checked energy norm retains a positive weight.",
+    "task": "GL-W38-A01-CHANGE-45"
+  },
   "logical_complete": {
     "audit": {
       "GeoLean.Scientific.Claims.elaborateLogical_complete": {
