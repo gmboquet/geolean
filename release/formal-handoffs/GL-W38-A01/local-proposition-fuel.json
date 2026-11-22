@@ -38,13 +38,12 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-09",
-      "GL-W38-A01-CHANGE-15"
+      "GL-W38-A01-CHANGE-16"
     ],
-    "exit_evidence": "A named original graph statement and fuel guarantee valid for the entire elaborator.",
-    "procedure": "Invert elaborateStatement to obtain its successful original read. Use readStatement_exact to recover exact resolver selection, payload validity and syntax fuel for any successfully typed constructor.",
-    "source": "lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.lean",
-    "task": "GL-W38-A01-CHANGE-16"
+    "exit_evidence": "An audited equivalence between the original source-indexed statement meaning and the admitted typed statement's meaning.",
+    "procedure": "Define statement meaning from the exact original typing index and use existing all-constructor coherence to prove the executable typed representative has the same denotation.",
+    "source": "lean/GeoLean/Wire/Scientific/Claims/PropositionCoherence.lean",
+    "task": "GL-W38-A01-CHANGE-17"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -786,6 +785,30 @@
     "source_sha256": "sha256:bc6c132467275d1cdb7f659e034b8e952c4c780848079744199207a5c31b8fee",
     "statement": "Original statement bytes are admitted exactly when they spell the selected statement under the verified grammar, satisfy input resources, and admit its exact context and syntax fuel.",
     "task": "GL-W38-A01-CHANGE-04"
+  },
+  "statement_selected_source": {
+    "audit": {
+      "GeoLean.Scientific.Claims.elaborateStatement_selected_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e3d5c93a48d5033bb7090f3951d68ebc89d541cc",
+    "build_command": "lake build +GeoLean.Wire.Scientific.Claims.PropositionElaboration",
+    "compiled_object_sha256": "sha256:b7f42ba89ee4f18b399202b81a5020c30c34686166a3791943855ca759a23531",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-09",
+      "GL-W38-A01-CHANGE-15"
+    ],
+    "source": "lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.lean",
+    "source_sha256": "sha256:acfa16c3540a16cbf8cbb1e524a278812fa41b44b95b6eb2ad30bfa3659f50ee",
+    "statement": "Every successful elaboration, including scientific propositions, retains the exact resolved graph entry, original payload, valid context and sufficient syntax fuel.",
+    "task": "GL-W38-A01-CHANGE-16"
   },
   "task": "GL-W38-A01-CHANGE-01",
   "term_fuel": {

@@ -326,6 +326,23 @@ theorem elaborateStatement_logical_exact {fuel entries reference entry data}
       obtain ⟨_, checked⟩ := Option.isSome_iff_exists.mp typed
       simpa [elaborateStatement, read, checked] using selected
 
+/-- Every elaborated statement retains the exact graph lookup and syntax admission. -/
+theorem elaborateStatement_selected_source {fuel entries reference} {result : TypedStatement entries reference}
+    (accepted : elaborateStatement fuel entries reference = some result) :
+    Graph.resolve entries reference.raw = some result.source.entry ∧
+      result.source.entry.object.payload = statementValue result.source.data ∧
+      StatementValid result.source.data ∧ result.source.data.proposition.height < fuel := by
+  apply readStatement_exact.mp
+  cases read : readStatement fuel entries reference with
+  | none => simp [elaborateStatement, read] at accepted
+  | some view =>
+    cases typed : elaborateProposition fuel entries view.data.context view.data.proposition with
+    | none => simp [elaborateStatement, read, typed] at accepted
+    | some proposition =>
+      simp [elaborateStatement, read, typed] at accepted
+      cases accepted
+      rfl
+
 theorem typedStatement_exact_source {entries reference} (s : TypedStatement entries reference) :
     s.source.entry.object.payload = statementValue s.source.data ∧
     Nonempty (TypedProposition entries s.source.data.context (propositionValue s.source.data.proposition)) :=
@@ -337,5 +354,6 @@ theorem typedStatement_exact_source {entries reference} (s : TypedStatement entr
 #print axioms elaborateLogical_complete
 #print axioms elaborateLogical_exact
 #print axioms elaborateStatement_logical_exact
+#print axioms elaborateStatement_selected_source
 #print axioms typedStatement_exact_source
 end GeoLean.Scientific.Claims

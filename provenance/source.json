@@ -3208,8 +3208,8 @@
     "lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.lean": {
       "source": "research/semantic-bridge/scientific-claims/PropositionElaboration.lean",
       "upstream_sha256": "87c0d61d7740b0b4c44c1c46305aba46fcfe023ba78494ce5de05bc5819f7eb2",
-      "standalone_sha256": "fd2013dd424383399aaff691c92facbd04827b1bc83d49b3e6936e4ecb40e39f",
-      "adaptation": "Prove exact proposition indices for every elaboration branch. Prove ordered child elaboration acceptance exactly from each source child. Prove validity and sufficient syntax fuel imply elaboration for the logical fragment. Prove the converse and exact fuel equivalence for logical elaboration. Bind exact graph statement selection to logical context and fuel."
+      "standalone_sha256": "acfa16c3540a16cbf8cbb1e524a278812fa41b44b95b6eb2ad30bfa3659f50ee",
+      "adaptation": "Prove exact proposition indices for every elaboration branch. Prove ordered child elaboration acceptance exactly from each source child. Prove validity and sufficient syntax fuel imply elaboration for the logical fragment. Prove the converse and exact fuel equivalence for logical elaboration. Bind exact graph statement selection to logical context and fuel. Recover the selected source and syntax admission for all accepted statement constructors."
     },
     "lean/GeoLean/Wire/Scientific/Claims/PropositionForms.lean": {
       "source": "research/semantic-bridge/scientific-claims/PropositionForms.lean",
