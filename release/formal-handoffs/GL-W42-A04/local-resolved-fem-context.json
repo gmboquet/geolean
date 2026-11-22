@@ -1,12 +1,47 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W42-A04-FIXTURE-POSITIVE"
+      "GL-W42-A04-REPLAY-POSITIVE",
+      "GL-W42-A04-REPLAY-NEGATIVE"
     ],
-    "procedure": "Use the retained runner's independent single-field request edits to test foreign constant tensors, boundary assignments and gradient quantity weights under the same labels and original report.",
-    "task": "GL-W42-A04-FIXTURE-NEGATIVE"
+    "procedure": "Compare the retained original source and actual measure with the compiled proof, generator evidence, and three original-byte hostile controls.",
+    "task": "GL-W42-A04-AUDIT"
   },
   "format": "geolean-local-resolved-fem-context/1",
+  "negative_fixture": {
+    "base_revision": "ba5131fdb46f8cc497fc697d72c195a080cf22d1",
+    "controls": {
+      "changed_request_boundary": {
+        "diagnostic_sha256": "sha256:3d58ad898f458ce0cfcd73c3e72897039816e507ebd3ac9c62bd82bbcf354a92",
+        "request_sha256": "sha256:acc3a01d402ffd0f5253f1c23347410b0b9247446d2c67184187d9b50d15540a",
+        "result": "kernel refused original request substitution",
+        "source": "W42ChangedBoundary.lean",
+        "source_sha256": "sha256:8918359e042e7be0678cf3e9f20e0a0698783217f2ee2d844262d0bb504742f1"
+      },
+      "changed_request_material": {
+        "diagnostic_sha256": "sha256:d5808c798bd0d5fa2af38ec69e5ef841f1cb47261a209adfb4991fad2fe02bb9",
+        "request_sha256": "sha256:208c52696105002b36a37036f2ada041c2228678c648f8b75871dd29c7b94938",
+        "result": "kernel refused original request substitution",
+        "source": "W42ChangedMaterial.lean",
+        "source_sha256": "sha256:e57be893c7b7f760e00f7e47e520e28549f05125f7544ae7a9dad8093e656997"
+      },
+      "changed_request_qoi_weights": {
+        "diagnostic_sha256": "sha256:67e431511a3b1faba7b604658ad022116a8c66199f5d0ad5578cdc11932d3d9f",
+        "request_sha256": "sha256:dd1ca9bfd761c1464d2f4374615ffc53a7c6a2c15285596103cb2cf8d9411892",
+        "result": "kernel refused original request substitution",
+        "source": "W42ChangedQoI.lean",
+        "source_sha256": "sha256:9218f9b85ade57003e16fed4ff56da1be89e5bc1ee1ddc34cde72036d3f70e72"
+      }
+    },
+    "depends_on": [
+      "GL-W42-A04-FIXTURE-POSITIVE"
+    ],
+    "fixture_runner": "tools/replay_mixed_square.py",
+    "fixture_runner_sha256": "sha256:617438e89a9df7e0ae7a7d83946846239aeae36c8d48a0f60d2a4a1bd30e9bea",
+    "report_sha256": "sha256:0eb53500ca6e98ad4a68f24c2e90434dde5bc22b05e2bc05d1a131a59a76530b",
+    "scope": "The same original report and unchanged declared method labels do not permit independently substituted original material, boundary classifications or quantity weights.",
+    "task": "GL-W42-A04-FIXTURE-NEGATIVE"
+  },
   "owned_original_context_proof_ingress": {
     "base_revision": "5596bb8fe4aa78d3930dad106c23eab68283db5a",
     "depends_on": [
