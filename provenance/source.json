@@ -1011,8 +1011,8 @@
     "lean/GeoLean/General/PhysicalChart.lean": {
       "source": "scicert/proofs/SciCert/General/PhysicalChart.lean",
       "upstream_sha256": "f64c40c6cf75f91a2607c35f0b423f3cc4675284a636f00d3d72be0343fc584a",
-      "standalone_sha256": "c23d82aa71619719e8037b5fa9afa94ad0b9ba94e9f12ef960b7f848b7a2eadf",
-      "adaptation": "Define exact real affine coordinates and prove rational source agreement and continuity. Define physical-chart measure pushforward and prove the source preimage and null-set equations."
+      "standalone_sha256": "f2a836d442ccbc42402839b240a896651c8d52b4639b448d3db1e2ad409c37f5",
+      "adaptation": "Define exact real affine coordinates and prove rational source agreement and continuity. Define physical-chart measure pushforward and prove the source preimage and null-set equations. Prove actual chart integration and integrability preservation through the selected measure pushforward."
     },
     "lean/GeoLean/General/PhysicalChartSource.lean": {
       "source": "scicert/proofs/SciCert/General/PhysicalChartSource.lean",
