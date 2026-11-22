@@ -26,6 +26,28 @@ theorem one_reversed_axis_is_refused :
     (RectangularDomain.fromBounds? frame (![-1, 4] : Fin 2 → ℚ) upper).isNone = true := by
   decide +kernel
 
+theorem admitted_rectangle_real_support :
+    IsCompact rectangle.realMembership ∧
+      (![2, Real.sqrt 2] : Fin 2 → ℝ) ∈ rectangle.realMembership := by
+  refine ⟨rectangle.realMembership_compact, ?_⟩
+  rw [RectangularDomain.mem_real_fromBounds original_bounds_admit_selected_rectangle]
+  intro axis
+  fin_cases axis
+  · norm_num [lower, upper]
+  · norm_num [lower, upper]
+    exact Real.sqrt_le_iff.mpr (by norm_num)
+
+theorem changed_real_coordinate_refused :
+    (![2, (7 / 2 : ℝ)] : Fin 2 → ℝ) ∉ rectangle.realMembership := by
+  intro admitted
+  let vertical : Fin frame.spatialDimension := ⟨1, by decide +kernel⟩
+  have bound := (RectangularDomain.mem_real_fromBounds original_bounds_admit_selected_rectangle _
+    ).mp admitted vertical
+  have upperBound : (7 / 2 : ℝ) ≤ 3 := bound.2
+  norm_num at upperBound
+
+#print axioms admitted_rectangle_real_support
+#print axioms changed_real_coordinate_refused
 #print axioms original_bounds_admit_selected_rectangle
 #print axioms original_boundary_point_is_admitted
 #print axioms exterior_point_is_refused
