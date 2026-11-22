@@ -510,10 +510,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A04-CHANGE-03` proves that the original unit-aware FEM
   mean request retains its exact units and typed base claim. Both scale
   branches consume the same original exponents.
-- `GL-W38-A04-CHANGE-04` uses CHANGE-02 and CHANGE-03. Expand the
-  declaration-to-root matrix to all 21 registered constructors. For each
-  row, retain the owning declaration, actual adapter and root scopes,
-  and the missing proof or candidate binding.
+- `GL-W38-A04-CHANGE-04` expands the matrix to all 21 registered
+  constructors. Each row records its source declaration, existing
+  adapters, candidate consumer roots, and open original binding.
+- `GL-W38-A04-CHANGE-05` uses CHANGE-04 and W38-A01-CHANGE-30. In
+  `Scientific/MeasureSource.lean`, retain the original affine datum's
+  typed unit and rational reading. Bind its canonical reference reading
+  and link the proof to the affine-unit matrix row.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

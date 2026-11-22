@@ -1,13 +1,25 @@
 {
-  "continuation": {
+  "constructor_inventory": {
+    "base_revision": "4c270ac29f88bca7235afa66b495006a6ee1b6b2",
+    "coverage": "One row per registered constructor in original registry order, with actual declarations, existing proof adapters, consumer roots, and the missing obligations.",
     "depends_on": [
       "GL-W38-A04-CHANGE-03",
       "GL-W38-A04-CHANGE-02"
     ],
-    "exit_evidence": "A declaration-to-root row for each registered constructor with its actual source and unresolved consumer binding.",
-    "procedure": "Expand the matrix to the complete 21-constructor registry. For every remaining constructor, pin the actual owning declaration, identify its current adapter and root scopes, and name any proof families still required.",
-    "source": "release/formal-handoffs/GL-W38-A04/declaration-root-matrix.json",
+    "path": "release/formal-handoffs/GL-W38-A04/declaration-root-matrix.json",
+    "registered_constructor_count": 21,
+    "sha256": "sha256:fd9f6b69e4fae361fc4de822eb7902817b322c0b3c639dbd60aab8ffedbbe23b",
     "task": "GL-W38-A04-CHANGE-04"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W38-A04-CHANGE-04",
+      "GL-W38-A01-CHANGE-30"
+    ],
+    "exit_evidence": "A named original-data adapter for the affine measure calculation consumer.",
+    "procedure": "Prove the actual affine datum decoder retains its exact original typed unit and rational reading. Bind its result to the canonical reference conversion and update the affine-unit matrix row.",
+    "source": "lean/GeoLean/Scientific/MeasureSource.lean",
+    "task": "GL-W38-A04-CHANGE-05"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",
