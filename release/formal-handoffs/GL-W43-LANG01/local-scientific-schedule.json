@@ -1,10 +1,12 @@
 {
   "continuation": {
-    "depends_on": ["GL-W43-LANG01-DF04-SCOPE"],
-    "exit_evidence": "A typed temporal and static dispatch contract with exact initial binding and a proof of every admitted positive contiguous horizon.",
-    "procedure": "Reuse the coupled exchange clock path and the independently verified static solver. Introduce typed clock and initial/method binding for temporal calls and a separate static equation call. Match original submitted horizon fields against the selection.",
+    "depends_on": [
+      "GL-W43-LANG01-DF04-CHANGE-01"
+    ],
+    "exit_evidence": "Proof-bearing exact port routing and nested matrix correspondence to coupled affine execution.",
+    "procedure": "Decode the independently selected matrix shape, then bind each component's exact input/output socket and source identity, the exchange route, signal, unit and frame. Prove matrix-vector semantics of the two-component update.",
     "source": "lean/GeoLean/Dynamics/ScientificSchedule.lean",
-    "task": "GL-W43-LANG01-DF04-CHANGE-01"
+    "task": "GL-W43-LANG01-DF04-CHANGE-02"
   },
   "format": "geolean-local-scientific-schedule/1",
   "scope": {
@@ -36,5 +38,46 @@
     ],
     "source": "lean/GeoLean/Dynamics/ScientificSchedule.lean",
     "task": "GL-W43-LANG01-DF04-SCOPE"
+  },
+  "separate_temporal_and_static_admission": {
+    "audit": {
+      "GeoLean.Dynamics.ScientificSchedule.CheckedCall.static_scope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ScientificSchedule.CheckedCall.temporal_scope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ScientificSchedule.Horizon.positive_duration": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "88b53619ac319aca4320189b86e71fbb4fc7a6c1",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43ScientificCall.olean PROJECT/lean/GeoLean/Dynamics/ScientificSchedule.lean",
+    "compiled_object_sha256": "sha256:5a0ac32be205083c5718dd3444bbbe8d118ab6e9fee82a1ac039d6f632df61ff",
+    "depends_on": [
+      "GL-W43-LANG01-DF04-SCOPE"
+    ],
+    "source": "lean/GeoLean/Dynamics/ScientificSchedule.lean",
+    "source_sha256": "sha256:86f433903c7b27aac0afc2927a469f001ecb86e008858f1a547a7c4954371a02",
+    "statement": "Exact admitted call identity pins the method and typed mode. The temporal selection retains the exact original clock, initial source and nonempty, strictly contiguous stages with positive overall duration. Static equations have an independent typed feasibility result with no clock input.",
+    "task": "GL-W43-LANG01-DF04-CHANGE-01"
   }
 }

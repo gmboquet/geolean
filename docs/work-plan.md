@@ -1892,11 +1892,12 @@ formal consumers and preserve original theorem statements and provenance.
   GL-W43-A03-AUDIT. The [schedule ledger](../release/formal-handoffs/GL-W43-LANG01/local-scientific-schedule.json)
   identifies the independent model, method and attempt inputs, planned
   sequence and release dependencies.
-- `GL-W43-LANG01-DF04-CHANGE-01` uses DF04-SCOPE. Define the temporal
-  call with a selected clock, initial source and positive contiguous
-  stage windows. Define the static equivalent with algebraic rows and
-  no clock field. Prove that every admitted temporal plan spans its
-  selected bounds and has positive duration.
+- `GL-W43-LANG01-DF04-CHANGE-01` uses DF04-SCOPE. Exact temporal and
+  static inputs are distinct. A temporal schedule pins its original clock
+  and initial source and spans the selected positive contiguous horizon.
+- `GL-W43-LANG01-DF04-CHANGE-02` uses DF04-CHANGE-01. Bind both component
+  input/output ports and matching quantity, unit and chart. Prove the
+  nested rational matrix implements the exact selected two-component update.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
