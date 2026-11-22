@@ -65,13 +65,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A05-CHANGE-05",
-      "GL-W38-A05-CHANGE-03"
+      "GL-W38-A05-CHANGE-04",
+      "GL-W38-A05-CHANGE-06"
     ],
-    "exit_evidence": "An audited determinant-scaled change-of-variables identity for the actual real field integral.",
-    "procedure": "Use the exact mapped volume and finite-chart measurability to prove the real Lebesgue integral of an integrable field composed with the chart has the original determinant factor.",
+    "exit_evidence": "Lean proves the exact cancellation with the matrix from the original two-axis chart.",
+    "procedure": "Use the nonzero cast determinant to derive the inverse-transpose action on real finite-coordinate covectors. Prove that the adjoint of the original linear chart cancels that action for every real covector.",
     "source": "lean/GeoLean/General/PhysicalChart.lean",
-    "task": "GL-W38-A05-CHANGE-06"
+    "task": "GL-W38-A05-CHANGE-07"
   },
   "finite_chart_matrix": {
     "audit": {
@@ -180,6 +180,30 @@
     "source_sha256": "sha256:8d544bd8e1777d6e2b34e0aa7574b67a7bde735ee717bddc6780ff8af04cba43",
     "statement": "The actual affine chart acts continuously on real coordinate pairs and agrees exactly with its original rational coordinate map under the real embedding.",
     "task": "GL-W38-A05-CHANGE-01"
+  },
+  "real_chart_integral": {
+    "audit": {
+      "GeoLean.General.PhysicalChart.Chart.integral_realMapFin_volume": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "339be30991839c65731fe61d76635c70c84833e5",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ChartIntegralPinned.olean PROJECT/lean/GeoLean/General/PhysicalChart.lean",
+    "compiled_object_sha256": "sha256:a2433c8601aef08c9ee4ebc996bbef6c29453f77fd5732c112344febfea4a00c",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-03",
+      "GL-W38-A05-CHANGE-05"
+    ],
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_sha256": "sha256:573b96d1c68044c59f0ad0d041394e44eaef762b522266f5b1282f7b3bc2ef0f",
+    "statement": "Composition of every Lebesgue-integrable real field with the exact affine chart on Fin 2 \u2192 \u211d is integrable, and its Bochner integral scales by the absolute inverse original determinant.",
+    "task": "GL-W38-A05-CHANGE-06"
   },
   "scope": {
     "check": "W38-A05",

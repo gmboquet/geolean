@@ -1011,8 +1011,8 @@
     "lean/GeoLean/General/PhysicalChart.lean": {
       "source": "scicert/proofs/SciCert/General/PhysicalChart.lean",
       "upstream_sha256": "f64c40c6cf75f91a2607c35f0b423f3cc4675284a636f00d3d72be0343fc584a",
-      "standalone_sha256": "ca081b39d9bef73b75ae5c01a9c45e0757f596f46b6b5833e4f89f7123278187",
-      "adaptation": "Define exact real affine coordinates and prove rational source agreement and continuity. Define physical-chart measure pushforward and prove the source preimage and null-set equations. Prove actual chart integration and integrability preservation through the selected measure pushforward. Expose the canonical finite coordinate matrix and exact determinant for actual Lebesgue measure transport. Prove actual two-axis Lebesgue transport by the chart's original nonzero determinant and translation invariance."
+      "standalone_sha256": "573b96d1c68044c59f0ad0d041394e44eaef762b522266f5b1282f7b3bc2ef0f",
+      "adaptation": "Define exact real affine coordinates and prove rational source agreement and continuity. Define physical-chart measure pushforward and prove the source preimage and null-set equations. Prove actual chart integration and integrability preservation through the selected measure pushforward. Expose the canonical finite coordinate matrix and exact determinant for actual Lebesgue measure transport. Prove actual two-axis Lebesgue transport by the chart's original nonzero determinant and translation invariance. Prove the exact original determinant scaling for integrals of real Lebesgue-integrable fields."
     },
     "lean/GeoLean/General/PhysicalChartSource.lean": {
       "source": "scicert/proofs/SciCert/General/PhysicalChartSource.lean",
