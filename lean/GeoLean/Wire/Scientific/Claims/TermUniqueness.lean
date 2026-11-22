@@ -20,6 +20,31 @@ theorem typedTerm_source_unique {Γ firstType secondType input}
   rw [source] at da
   exact Option.some.inj (da.symm.trans db)
 
+/-- Admission of a typed original term requires its full syntax and a checked guard. -/
+theorem readTerm_fuel_exact {fuel Γ τ input}
+    (term : Term Γ τ) (wire : WireTerm input (erase term)) :
+    (readTerm fuel Γ τ (.term input)).isSome = true ↔
+      (erase term).height < fuel ∧ (Guards.discharge term).isSome = true := by
+  rw [readTerm_accepts_iff]
+  constructor
+  · rintro ⟨decoded, found, _, guarded⟩
+    have accepted : (decodeTerm fuel Γ input).isSome = true := by simp [found]
+    obtain ⟨raw, _, rawWire, _, enough⟩ := decodeTerm_accepts_iff.mp accepted
+    have original := wireTerm_unique rawWire wire
+    have same := typedTerm_source_unique decoded.term term decoded.source wire
+    have sameGuard : (Guards.discharge decoded.term).isSome = (Guards.discharge term).isSome :=
+      congrArg (fun pair : (type : Ty) × Term Γ type => (Guards.discharge pair.2).isSome) same
+    exact ⟨original ▸ enough, sameGuard ▸ guarded⟩
+  · rintro ⟨enough, guarded⟩
+    have projected := decodeTerm_complete term wire fuel enough
+    cases found : decodeTerm fuel Γ input with
+    | none => simp [found] at projected
+    | some decoded =>
+      have same := typedTerm_source_unique decoded.term term decoded.source wire
+      have sameGuard : (Guards.discharge decoded.term).isSome = (Guards.discharge term).isSome :=
+        congrArg (fun pair : (type : Ty) × Term Γ type => (Guards.discharge pair.2).isSome) same
+      exact ⟨decoded, rfl, congrArg Sigma.fst same, sameGuard.symm ▸ guarded⟩
+
 theorem checkedTerm_unique {Γ τ} (first second : CheckedTerm Γ τ) (same : first.input = second.input) : first = second := by
   rcases first with ⟨fi,ft,fs,fg⟩
   rcases second with ⟨si,st,ss,sg⟩
@@ -69,6 +94,7 @@ theorem boundObject_unique {entries kind α} {codec : Codec α} {reference}
 
 #print axioms wireTerm_unique
 #print axioms typedTerm_source_unique
+#print axioms readTerm_fuel_exact
 #print axioms checkedTerm_unique
 #print axioms quantity_source_meaning
 #print axioms typedRef_raw_injective

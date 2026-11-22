@@ -3233,7 +3233,8 @@
     "lean/GeoLean/Wire/Scientific/Claims/TermUniqueness.lean": {
       "source": "research/semantic-bridge/scientific-claims/TermUniqueness.lean",
       "upstream_sha256": "0f8706752e2a48330c07cf574fd9692675f179ae68e2df8ec90940a1027fd284",
-      "standalone_sha256": "4afebed737eaf1704ac2fc1ab7804f60ac3b408490360d8c169e4841e3a2eb76"
+      "standalone_sha256": "310cae0388ae72a8c186d7c8a47e32ceae64a8a917bae80ff3d6ceadc7d4a1c6",
+      "adaptation": "Tie admission of a known original typed term to its syntax height and guard discharge."
     },
     "lean/GeoLean/Wire/Scientific/Elaboration.lean": {
       "source": "research/semantic-bridge/scientific-ir/ScientificElaboration.lean",

@@ -38,13 +38,12 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-AUDIT",
-      "GL-W04-A01-AUDIT"
+      "GL-W38-A01-CHANGE-12"
     ],
-    "exit_evidence": "A named exact term admission equivalence that can be applied to finite scientific core predicates.",
-    "procedure": "Prove that a selected original well-typed term is admitted precisely at sufficient syntax fuel and successful verifier-owned guard discharge. Reuse the existing decoder and typed-term source uniqueness.",
-    "source": "lean/GeoLean/Wire/Scientific/Claims/TermUniqueness.lean",
-    "task": "GL-W38-A01-CHANGE-12"
+    "exit_evidence": "An audited necessary and sufficient original fuel and guard rule for the registered exp_lower atom.",
+    "procedure": "Apply readTerm_fuel_exact to each ordered dimensionless exp_lower argument via the existing atom acceptance equivalence.",
+    "source": "lean/GeoLean/Wire/Scientific/Claims/CoreAtoms.lean",
+    "task": "GL-W38-A01-CHANGE-13"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -695,5 +694,29 @@
     "statement": "Original statement bytes are admitted exactly when they spell the selected statement under the verified grammar, satisfy input resources, and admit its exact context and syntax fuel.",
     "task": "GL-W38-A01-CHANGE-04"
   },
-  "task": "GL-W38-A01-CHANGE-01"
+  "task": "GL-W38-A01-CHANGE-01",
+  "term_fuel": {
+    "audit": {
+      "GeoLean.Scientific.Claims.readTerm_fuel_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "7858512706c3ed9e0815e8253f28a8ee5c7a734e",
+    "build_command": "lake build +GeoLean.Wire.Scientific.Claims.TermUniqueness",
+    "compiled_object_sha256": "sha256:b3520a7fbed2d7e93f013ac8bda19dc9cf11f90e2403323e64a4c745dc340cc2",
+    "depends_on": [
+      "GL-W38-A01-AUDIT",
+      "GL-W04-A01-AUDIT"
+    ],
+    "source": "lean/GeoLean/Wire/Scientific/Claims/TermUniqueness.lean",
+    "source_sha256": "sha256:310cae0388ae72a8c186d7c8a47e32ceae64a8a917bae80ff3d6ceadc7d4a1c6",
+    "statement": "The selected original typed term is admitted by readTerm precisely at sufficient syntax fuel with successful guard discharge.",
+    "task": "GL-W38-A01-CHANGE-12"
+  }
 }
