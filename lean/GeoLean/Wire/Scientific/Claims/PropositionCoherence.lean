@@ -246,6 +246,23 @@ theorem statementMeaning_coherent {entries reference} (unique : Graph.UniqueEntr
   subst sv
   exact forall_congr' (fun ρ => propositionMeaning_coherent unique world fp sp rfl ρ)
 
+/-- Meaning of the original statement in any witness of its exact typing index. -/
+noncomputable def statementSourceMeaning {entries : List Graph.Entry}
+    (unique : Graph.UniqueEntries entries) (world : World) (source : StatementData) : Prop :=
+  ∃ typed : TypedProposition entries source.context (propositionValue source.proposition),
+    ∀ environment : Env realModel source.context, propositionMeaning unique world typed environment
+
+/-- The selected statement denotes the proposition indexed by its original source. -/
+theorem statementMeaning_source_iff {entries reference} (unique : Graph.UniqueEntries entries)
+    (world : World) (statement : TypedStatement entries reference) :
+    statementMeaning unique statement world ↔ statementSourceMeaning unique world statement.source.data := by
+  constructor
+  · intro meaning
+    exact ⟨statement.proposition, meaning⟩
+  · rintro ⟨typed, meaning⟩ environment
+    exact (propositionMeaning_coherent unique world typed statement.proposition rfl environment).mp
+      (meaning environment)
+
 #print axioms proposition_step
 #print axioms propositions_step
 #print axioms events_step
@@ -253,4 +270,5 @@ theorem statementMeaning_coherent {entries reference} (unique : Graph.UniqueEntr
 #print axioms propositionsMeaning_coherent
 #print axioms eventFailures_coherent
 #print axioms statementMeaning_coherent
+#print axioms statementMeaning_source_iff
 end GeoLean.Scientific.Claims

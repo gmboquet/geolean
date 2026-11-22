@@ -3203,7 +3203,8 @@
     "lean/GeoLean/Wire/Scientific/Claims/PropositionCoherence.lean": {
       "source": "research/semantic-bridge/scientific-claims/PropositionCoherence.lean",
       "upstream_sha256": "5d57f0b59063651cfeac953d29fbb4275672a273e8a761986a409f8854e411a5",
-      "standalone_sha256": "6ff35d0eef098f815842b295e7e57a606820cb353a63eaeb7359754c22f33d6c"
+      "standalone_sha256": "ef658d045f00b1e0096210c58167e838edc9d08e7e884465107c0279e5b50518",
+      "adaptation": "Connect the selected typed statement to its original source-indexed denotation using all-branch coherence."
     },
     "lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.lean": {
       "source": "research/semantic-bridge/scientific-claims/PropositionElaboration.lean",

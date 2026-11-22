@@ -352,10 +352,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-16` proves `elaborateStatement_selected_source`.
   Every accepted statement retains the exact resolver-selected graph
   entry, valid original context and payload, and sufficient syntax fuel.
-- `GL-W38-A01-CHANGE-17` depends on CHANGE-16. In
-  `PropositionCoherence.lean`, define meaning from the original statement
-  typing index. Use all-constructor coherence to prove that the selected
-  typed representative gives the same meaning in every real environment.
+- `GL-W38-A01-CHANGE-17` proves `statementMeaning_source_iff`. The
+  original typing index determines the statement denotation on all real
+  contexts. This uses coherence across every admitted wire proposition.
+- `GL-W38-A01-CHANGE-18` depends on CHANGE-17. In
+  `Scientific/DimensionSource.lean`, characterize the canonical rational
+  dimension decoder by the seven original rational texts, their order
+  and the effective bit bound. Prove that each returned axis reads an
+  in-bounds element and audit the resulting equivalence.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
