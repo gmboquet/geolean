@@ -258,6 +258,30 @@ structure FunctionSpace where
   domain_exact : value.domain = domain.identifier
   deriving DecidableEq
 
+/-- The original function declaration must share the vector's domain and frame. -/
+def FunctionSpace.check (source : SourceIndex) (domain : Domain)
+    (value : VectorType) (regularity : Regularity) : Option FunctionSpace :=
+  if valid : value.domain = domain.identifier ∧ value.frame = domain.frame.source.digest then
+    some ⟨source, domain, value, regularity, valid.1⟩
+  else none
+
+theorem FunctionSpace.check_accepts {source domain value regularity} :
+    (check source domain value regularity).isSome = true ↔
+      value.domain = domain.identifier ∧ value.frame = domain.frame.source.digest := by
+  unfold check
+  split <;> simp_all
+
+theorem FunctionSpace.check_source {source domain value regularity result}
+    (accepted : check source domain value regularity = some result) :
+    result.source = source ∧ result.domain = domain ∧ result.value = value ∧
+      result.regularity = regularity ∧ value.frame = domain.frame.source.digest := by
+  unfold check at accepted
+  split at accepted
+  · rename_i valid
+    cases accepted
+    exact ⟨rfl, rfl, rfl, rfl, valid.2⟩
+  · contradiction
+
 structure Boundary where
   source : SourceIndex
   domain : Domain
@@ -1163,6 +1187,8 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms TypedBoundary.dirichlet_unit
 #print axioms ScientificSpace.check_accepts
 #print axioms ScientificSpace.check_source
+#print axioms FunctionSpace.check_accepts
+#print axioms FunctionSpace.check_source
 #print axioms FunctionNorm.check_accepts
 #print axioms FunctionNorm.energy_weight_positive
 #print axioms FunctionNorm.energy_requires_h1
