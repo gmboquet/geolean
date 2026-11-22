@@ -543,9 +543,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-77` depends on CHANGE-38 and CHANGE-76.
   The original vector checker keeps its exact declared fields and
   rational carrier with positive extent.
-- `GL-W38-A01-CHANGE-78` depends on CHANGE-77. Use the exact vector
-  in the tensor fixture and refuse zero extent and invalid contraction
-  indices.
+- `GL-W38-A01-CHANGE-78` depends on CHANGE-77. The exact original
+  vector has its indexed two-coordinate carrier. A zero vector extent
+  and invalid contraction frame, domain, and extent are refused.
+- `GL-W38-A01-CHANGE-79` depends on CHANGE-77 and CHANGE-78. Check
+  both tensor extents and retain the original unit, source, frame and
+  domain indices and actual finite matrix carrier.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
