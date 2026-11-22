@@ -15,17 +15,49 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-01"
+      "GL-W38-A01-CHANGE-02"
     ],
-    "exit_evidence": "A named exact proposition decoder equivalence, audited in the ClaimCompleteness build.",
-    "procedure": "Invert successful extraction of a valid encoded proposition, prove that its syntax height is below the fuel, and combine with decoder completeness.",
+    "exit_evidence": "An audited exact original statement, context, and syntax budget theorem.",
+    "procedure": "Compose exact proposition decoding with complete context decoding and the checked statement encoding.",
     "source": "lean/GeoLean/Wire/Scientific/Claims/ClaimCompleteness.lean",
-    "task": "GL-W38-A01-CHANGE-02"
+    "task": "GL-W38-A01-CHANGE-03"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
   ],
   "format": "geolean-local-proposition-fuel/1",
+  "proposition": {
+    "audit": {
+      "GeoLean.Scientific.Claims.decodeProposition_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Claims.extractProposition_height": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "5d802558bea8f0ce5164db9a98fed81f14659a33",
+    "build_command": "lake build +GeoLean.Wire.Scientific.Claims.ClaimCompleteness",
+    "compiled_object_sha256": "sha256:4bf66e376af7793b090ef3cf08a49fb615e6e2f526c3256b2333c7593248c3ed",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Wire/Scientific/Claims/ClaimCompleteness.lean",
+    "source_sha256": "sha256:c23b0a4838f91164a05d5216a4643847ad2740bbad754376399211e6eb7d22cb",
+    "statement": "Decoding yields a valid proposition with its exact original encoding if and only if its syntax height is strictly below the supplied fuel. The proof handles all proposition constructors.",
+    "task": "GL-W38-A01-CHANGE-02"
+  },
   "source": "lean/GeoLean/Wire/Graph/EnvelopeCodec.lean",
   "source_sha256": "sha256:81e31542e23bfbc21a47df0db5b48e005e2b8248023b7652320508aae9596542",
   "statement": "A checked decode succeeds with exactly the extracted value if and only if the original value is its encoding and its validation predicate holds.",
