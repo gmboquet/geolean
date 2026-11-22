@@ -90,6 +90,30 @@ theorem shear_round_trips_on_original_values :
       shear.apply (shear.reverse.apply ![5, 3]) = ![5, 3] :=
   ⟨shear.reverse_apply_apply _, shear.apply_reverse_apply _⟩
 
+private def nonsquareTensor : TensorType := {tensor with columns := 3, columns_positive := by decide}
+
+theorem original_nonsquare_tensor_check_and_carrier :
+    TensorType.check source 2 3 tensor.unit tensor.rowFrame tensor.columnFrame tensor.rowDomain tensor.columnDomain =
+      some nonsquareTensor ∧ nonsquareTensor.Carrier = (Fin 2 → Fin 3 → ℚ) := by
+  constructor
+  · decide +kernel
+  · rfl
+
+theorem original_nonsquare_tensor_exact_coordinates :
+    nonsquareTensor.apply ![![1, 0, 2], ![0, 3, 1]] ![2, 3, 4] = ![10, 13] := by
+  ext i
+  fin_cases i <;> decide +kernel
+
+theorem zero_tensor_rows_refused :
+    (TensorType.check source 0 3 tensor.unit tensor.rowFrame tensor.columnFrame
+      tensor.rowDomain tensor.columnDomain).isNone = true := by
+  decide +kernel
+
+theorem zero_tensor_columns_refused :
+    (TensorType.check source 2 0 tensor.unit tensor.rowFrame tensor.columnFrame
+      tensor.rowDomain tensor.columnDomain).isNone = true := by
+  decide +kernel
+
 #print axioms original_vector_check_retains_indices_and_carrier
 #print axioms zero_original_vector_extent_refused
 #print axioms contraction_selects_exact_type
@@ -99,5 +123,9 @@ theorem shear_round_trips_on_original_values :
 #print axioms changed_extent_refused
 #print axioms shear_preserves_exact_rational_coordinates
 #print axioms shear_round_trips_on_original_values
+#print axioms original_nonsquare_tensor_check_and_carrier
+#print axioms original_nonsquare_tensor_exact_coordinates
+#print axioms zero_tensor_rows_refused
+#print axioms zero_tensor_columns_refused
 
 end GeoLean.TypedTensorContractionFixture
