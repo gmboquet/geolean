@@ -1,0 +1,99 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W44-A03-SCOPE"
+    ],
+    "exit_evidence": "Audit the role-separation and exactly-once ticket lookup lemmas.",
+    "procedure": "Define original roles, attempts, method identities and unique risk assignments. Check distinct original fit and protected inputs and exact joined event/warrant/method identities for every attempt.",
+    "source": "lean/GeoLean/Statistics/AdaptiveRiskUse.lean",
+    "task": "GL-W44-A03-CHANGE-01"
+  },
+  "format": "geolean-local-adaptive-risk-use-work/1",
+  "scope": {
+    "contract": "geolean-adaptive-risk-use-request/1",
+    "depends_on": [],
+    "handoff_boundary": "Original role hashes establish declared identity. Signed acquisition, actual shared-law correspondence, execution chronology and independent held-out science evidence remain external premises.",
+    "local_preceding": "GL-W44-A02-LOCAL-AUDIT",
+    "module": "lean/GeoLean/Statistics/AdaptiveRiskUse.lean",
+    "ownership": "GeoLean",
+    "qualified_handoff_prerequisites": [
+      "GL-W11-A01-HANDOFF",
+      "GL-W13-HANDOFF",
+      "GL-W38-A01-HANDOFF"
+    ],
+    "reference": "A shared continuous law supports an optional selector over overlapping or mutually exclusive events, with at least one exact event referenced by two distinct enrolled candidates. Confirm that unique event budgets are enough while multiplying marginal coverages or reusing only one branch's budget is invalid.",
+    "requirement": "Account for repeated original events, optional selection, stopping authority and importance premises on one declared law. Keep actual-study acquisition and sampling independently evidenced.",
+    "reuse": [
+      "GeoLean.Statistics.DependentRiskSource.Declaration.dependent_union",
+      "GeoLean.Statistics.PredictableSequenceSource.RegisteredStopping",
+      "GeoLean.Statistics.JointCalibration",
+      "GeoLean.Statistics.ImportanceMomentSource"
+    ],
+    "task": "GL-W44-A03-SCOPE"
+  },
+  "slices": [
+    {
+      "depends_on": [
+        "SCOPE"
+      ],
+      "execute": "Define original development and reserved input roles, ordered attempt enrollment, fixed, predictable-stop and importance method identities, and exact unique risk tickets. Check that every declared use preserves its ticket's method and warrant.",
+      "exit": "Audited role-disjointness and unique ticket lemmas with exact source authorities.",
+      "id": "CHANGE-01",
+      "minutes": 24
+    },
+    {
+      "depends_on": [
+        "CHANGE-01"
+      ],
+      "execute": "Project the roster into the existing dependent-risk calculus. Relate a data-dependent enrolled selector and all attempted original events to the same certified union. Show repeated uses of the same original do not change that union.",
+      "exit": "Conditional selection and simultaneous failure bounds use only exact preregistered tickets.",
+      "id": "CHANGE-02",
+      "minutes": 24
+    },
+    {
+      "depends_on": [
+        "CHANGE-02"
+      ],
+      "execute": "Prove method-specific premise transport using the registered stopping and importance-source proofs. Bind the exact law, failure event, support and second-moment roles to the ticket. Admit conditional law facts separately from independently acquired original sampling evidence.",
+      "exit": "Conditional bounds consume the required typed scientific hypotheses without allowing fixed-time substitution, support changes or reuse of signed data roles.",
+      "id": "CHANGE-03",
+      "minutes": 26
+    },
+    {
+      "depends_on": [
+        "CHANGE-03"
+      ],
+      "execute": "Add bounded original-byte requests and exact risk/ordered attempt reports with typed status. Check every original attempt identity and the declared family budget. Reject extra actual-study and outcome claims.",
+      "exit": "Public replay exposes exact original documents, ordered results and typed refusals.",
+      "id": "CHANGE-04",
+      "minutes": 27
+    },
+    {
+      "depends_on": [
+        "CHANGE-04"
+      ],
+      "execute": "Build an atomless continuous shared-law example with a data-dependent chooser and repeated event ticket. Check exact risk and retained failed or unselected attempt states, and demonstrate why one candidate's fixed risk does not bound the selected failure.",
+      "exit": "Original positive replays and a kernel-checked adverse probability preserve all declared assumptions.",
+      "id": "CHANGE-05",
+      "minutes": 27
+    },
+    {
+      "depends_on": [
+        "CHANGE-05"
+      ],
+      "execute": "Check independent adverse substitutions of held-out role, order, risk ticket, method, stopping, weight support, budget and actual-study conclusion.",
+      "exit": "Each control has its expected typed refusal and every original positive remains admitted.",
+      "id": "CHANGE-06",
+      "minutes": 24
+    },
+    {
+      "depends_on": [
+        "CHANGE-06"
+      ],
+      "execute": "Rehash original inputs and proof objects, recompute event and budget counts, audit proof axioms and record exact outstanding field/sampling evidence.",
+      "exit": "Exact standalone candidate binds the closed mathematical proof scope and its remaining integration prerequisites.",
+      "id": "LOCAL-AUDIT",
+      "minutes": 19
+    }
+  ]
+}
