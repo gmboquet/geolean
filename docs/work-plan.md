@@ -1604,6 +1604,15 @@ formal consumers and preserve original theorem statements and provenance.
   Installed source and unit authentication, continuous correspondence,
   long-horizon behavior and W41-A01 and W42-A03 handoffs remain open.
 
+- `GL-W43-A03-SCOPE` selects one verifier entry for the bounded
+  RK2 trajectory, original affine forced multirate ODE and finite
+  affine exchange history. Apply independent resource selection and
+  preserve each native model’s checked constants and proof scope.
+  [Registered dynamics replay scope](../release/formal-handoffs/GL-W43-A03/local-registered-dynamics-replay.json)
+- `GL-W43-A03-CHANGE-01` uses SCOPE. Check original bytes, macro
+  stages, updates, observation points and finite series terms against
+  the selected limits. Prove the exact admission conditions.
+
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
