@@ -43,6 +43,85 @@
     "task": "GL-W43-LANG01-HORIZON-CHANGE-04"
   },
   "format": "geolean-local-long-horizon-targets/1",
+  "foundation_import_compatibility": {
+    "audit": {
+      "GeoLean.DoublingHorizonFixture.original_crossing_is_lost_after_selected_trim": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DoublingHorizonFixture.quarter_history_uses_exact_original_orbit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DoublingHorizonFixture.zero_orbit_differs_from_uniform_law_mean": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DoublingHorizon.OriginalCertificate.mathematical_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DoublingHorizon.uniform_angular_mean": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DoublingHorizon.uniform_invariant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DoublingHorizon.uniform_mean_after_iterate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "26f2a0bea63725aa12b3ff2f9b36642c41892255",
+    "composite_build_log_sha256": "sha256:515b4f75940834b407b4f9df07b8d4bcda0db2f436cda6d931961083c94a5190",
+    "depends_on": [
+      "GL-W43-LANG01-HORIZON-AUDIT"
+    ],
+    "fixture_object_sha256": "sha256:260084b19c6c135075b35f99b88ba721d581cfa74077d3f5232184b79d4bf37d",
+    "observed_failure": "The exact 692c97e full snapshot failed at import GeoLean. Upstream ergodicity loaded an upstream Vitali family already defined by GeoLean's selected Foundation. Switching only to upstream Haar uniqueness also loaded upstream affine add-torsor declarations.",
+    "resolution": "Use the existing GeoLean Foundation Haar uniqueness instance and the measure-preserving theorem for doubling by a nonzero integer. Rechecked the uniform mean, invariant law, umbrella import, five original successes and eighteen adverse controls. Uniform-law stationarity retains its original scope.",
+    "source": "lean/GeoLean/Dynamics/DoublingHorizon.lean",
+    "source_object_sha256": "sha256:0836b767514eb37e6bfc89adbcce323426229f7287a835c21f2d873c6b5f3f78",
+    "source_sha256": "sha256:b95b198fc3c546c042ffccf15a05b1c6931485f402badec2937d9e68170594f1",
+    "task": "GL-W43-LANG01-HORIZON-FIX-01"
+  },
   "horizon_claim_substitution_controls": {
     "audit": {
       "GeoLean.DoublingHorizonFixture.original_crossing_is_lost_after_selected_trim": {

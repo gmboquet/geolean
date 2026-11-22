@@ -1888,6 +1888,11 @@ formal consumers and preserve original theorem statements and provenance.
   pins the five accepted originals, context references, eighteen
   typed refusals and the real orbit, volume and finite-window proofs.
   Installed correspondence and general mixing or model evidence remain open.
+- `GL-W43-LANG01-HORIZON-FIX-01` uses HORIZON-AUDIT. Resolve the public
+  import collision by using GeoLean's existing Foundation Haar uniqueness
+  theorem for the invariant law. The umbrella build and all five original
+  successes and eighteen refusals pass at the corrected source.
+
 - `GL-W43-LANG01-DF04-SCOPE` uses HORIZON-AUDIT, LIMITS-AUDIT and
   GL-W43-A03-AUDIT. The [schedule ledger](../release/formal-handoffs/GL-W43-LANG01/local-scientific-schedule.json)
   identifies the independent model, method and attempt inputs, planned

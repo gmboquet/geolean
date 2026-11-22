@@ -1,9 +1,9 @@
 import Mathlib.Data.Rat.Floor
 import Mathlib.Data.List.Iterate
-import Mathlib.Dynamics.Ergodic.AddCircle
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.Tactic
+import GeoLean.Foundation.Mathlib.MeasureTheory.Measure.Haar.Unique
 import GeoLean.General.ScientificTypes
 import GeoLean.Scientific.Measures
 import GeoLean.Wire.Fields
@@ -80,11 +80,9 @@ noncomputable def uniform : Measure UnitAddCircle := volume
 
 theorem uniform_total : uniform univ = 1 := UnitAddCircle.measure_univ
 
-theorem uniform_ergodic : Ergodic advance uniform := by
-  exact AddCircle.ergodic_nsmul (T := (1 : ℝ)) (n := 2) (by decide)
-
-theorem uniform_invariant : MeasurePreserving advance uniform uniform :=
-  uniform_ergodic.toMeasurePreserving
+theorem uniform_invariant : MeasurePreserving advance uniform uniform := by
+  simpa only [uniform, advance, natCast_zsmul] using
+    (Measure.measurePreserving_zsmul (volume : Measure UnitAddCircle) (n := (2 : ℤ)) (by decide))
 
 theorem uniform_angular_mean : (∫ point, angle point ∂uniform) = (1 / 2 : ℝ) := by
   have awayFromEndpoint : ∀ᵐ point : ℝ, point ≠ 1 := by simp [ae_iff, measure_singleton]
