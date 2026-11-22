@@ -1,17 +1,35 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W40-A01-AUDIT",
+      "GL-W39-A01-HANDOFF"
+    ],
+    "procedure": "Match the exact independently selected installed approval and profile plus the W39-A01 prerequisite handoff.",
+    "source": "release/formal-handoffs/GL-W40-A01/local-origin-independent-admission.json",
+    "status": "pending_candidate_correspondence",
+    "task": "GL-W40-A01-HANDOFF"
+  },
+  "format": "geolean-local-origin-independent-admission/1",
+  "local_exact_profile_origin_audit": {
+    "depends_on": [
       "GL-W40-A01-CHANGE-01",
       "GL-W40-A01-CHANGE-02",
       "GL-W40-A01-FIXTURE-POSITIVE",
       "GL-W40-A01-FIXTURE-NEGATIVE"
     ],
-    "exit_evidence": "The local checked scope and complete named proof and fixture evidence remain separate from an installed versioned profile approval.",
-    "procedure": "Audit exact origin-independent review and the four independently changed controls. Record the separate installed host review and profile-admission handoff gate.",
-    "source": "release/formal-handoffs/GL-W40-A01/local-origin-independent-admission.json",
+    "linked_evidence": {
+      "one_exact_profile_gate_executable": "10aee90",
+      "origin_independent_exact_profile_review": "a255c13",
+      "original_profile_independent_refusals": "3245cde",
+      "same_review_both_origins_fixture": "4984ab0"
+    },
+    "remaining": [
+      "The actual independent host authentication decision and current signed original review, test and resource records.",
+      "Installed external producer admission and candidate correspondence after GL-W39-A01-HANDOFF."
+    ],
+    "scope": "One executable kernel-checked formal interface uses the fixed verifier and independently authenticated exact profile review for both origins. Four independent changes fail.",
     "task": "GL-W40-A01-CHANGE-03"
   },
-  "format": "geolean-local-origin-independent-admission/1",
   "one_exact_profile_gate_executable": {
     "audit": {
       "GeoLean.General.ProfileAdmission.check_accepts": {

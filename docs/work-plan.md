@@ -1221,8 +1221,9 @@ formal consumers and preserve original theorem statements and provenance.
   fixture. A changed semantic record, verifier, producer independence
   or authentication is independently refused.
 - `GL-W40-A01-CHANGE-03` depends on CHANGE-01, CHANGE-02 and
-  both fixtures. Audit exact profile requirements and the selected
-  origin-independent review and retain the installed prerequisites.
+  both fixtures. The local audit records origin independence, the exact
+  review conditions and four independent refusals. Installed third-party
+  approval and `GL-W39-A01-HANDOFF` remain separate prerequisites.
 - `GL-W40-LANG01-SCOPE` uses `GL-W40-A01-CHANGE-02` and
   selects SCL-107's independently bound proof consumer, typed target,
   logical foundation and answer slot.
