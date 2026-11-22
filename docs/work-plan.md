@@ -411,8 +411,12 @@ formal consumers and preserve original theorem statements and provenance.
   interpretation and same-candidate installation remain open.
 - `GL-W38-A02-REPLAY-POSITIVE` compiles the pinned candidate and retains
   its proof object for two distinct outputs and an inhabited realization.
-- `GL-W38-A02-REPLAY-NEGATIVE` uses that same candidate and the negative
-  fixture. Check both refusals when the identity replaces the zero load.
+- `GL-W38-A02-REPLAY-NEGATIVE` records two same-candidate refusals.
+  The identity load makes both the resolved target and every inhabited
+  world realization impossible.
+- `GL-W38-A02-AUDIT` uses both replay records. Check the exact proof
+  signatures, compare the named axioms, and record the remaining
+  physical interpretation and installed evidence obligations.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
