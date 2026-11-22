@@ -1969,9 +1969,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-RARE-CHANGE-03` uses RARE-CHANGE-02. The finite sample
   mean is square integrable with the exact target expectation and the
   single-draw variance divided by the positive count.
-- `GL-W44-A01-RARE-CHANGE-04` uses RARE-CHANGE-03. Prove the second-moment
-  probability bound and its transfer to per-draw numerical intervals.
-  Clip the final bounds using the target probability range.
+- `GL-W44-A01-RARE-CHANGE-04` uses RARE-CHANGE-03. Chebyshev and exact
+  per-draw enclosures prove the same bound for the clipped interval under
+  the selected probability law and the moment premise.
+- `GL-W44-A01-RARE-CHANGE-05` uses RARE-CHANGE-04. Type the original target,
+  proposal, event, density and moment evidence with numerical enclosure and
+  risk policy. Check the exact rational bound and expose conditional coverage.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
