@@ -1,0 +1,1 @@
+Read the unique scalar representative in the half-open interval [0,1).
