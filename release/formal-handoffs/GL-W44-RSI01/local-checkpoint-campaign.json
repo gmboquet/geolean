@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-RSI01-SCOPE"
+      "GL-W44-RSI01-CHANGE-01"
     ],
-    "exit_evidence": "The roster counts each physically registered dependence unit exactly once and rejects original observation reuse.",
-    "procedure": "Define and prove the exact disjoint protected physical block partition with nonempty complete observation originals and unique dependence blocks.",
+    "exit_evidence": "Every recorded state keeps the same ordinal and exact risk, and selected whole blocks resolve to exactly one registered observation set.",
+    "procedure": "Define frozen statement identity per prompt, checkpoint pair, task/source family and generation. Bind whole protected blocks and exact prior-history witness to each irreversible risk reservation. Verify one contiguous ordinal history and reserve-before-exposure chronology.",
     "source": "lean/GeoLean/Statistics/CheckpointCampaign.lean",
-    "task": "GL-W44-RSI01-CHANGE-01"
+    "task": "GL-W44-RSI01-CHANGE-02"
   },
   "format": "geolean-local-checkpoint-campaign-work/1",
   "scope": {
@@ -98,5 +98,61 @@
       "id": "LOCAL-AUDIT",
       "minutes": 20
     }
-  ]
+  ],
+  "whole_protected_inference_blocks": {
+    "audit": {
+      "GeoLean.Statistics.CheckpointCampaign.Roster.exact_block_observations": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CheckpointCampaign.Roster.exact_whole_block": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CheckpointCampaign.Roster.no_development_overlap": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CheckpointCampaign.Roster.unique_physical_unit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CheckpointCampaign.Roster.unique_protected_observation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "2c04fcbaa4575595e287e2bedc2e269c4899f954",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44CheckpointRoster.olean PROJECT/lean/GeoLean/Statistics/CheckpointCampaign.lean",
+    "compiled_object_sha256": "sha256:07a6257574777ffe0e77cdd8b1d8d9f70c0971aa4d9c780e446495cf1db01f40",
+    "depends_on": [
+      "GL-W44-RSI01-SCOPE"
+    ],
+    "source": "lean/GeoLean/Statistics/CheckpointCampaign.lean",
+    "source_sha256": "sha256:9873a14426516d73585821cbe8586f6486c1cda779983505b72837e8de1c1993",
+    "statement": "A protected block is selected by its exact original and physical footprint, time window, event, instrument and dependence references. Block, physical and observation references are unique, every protected block holds a nonempty exact observation list, and development observations are disjoint.",
+    "task": "GL-W44-RSI01-CHANGE-01"
+  }
 }

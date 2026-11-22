@@ -2164,9 +2164,12 @@ formal consumers and preserve original theorem statements and provenance.
   shared risk across prompt, checkpoint, source-family and generation
   adaptation. The [checkpoint campaign ledger](../release/formal-handoffs/GL-W44-RSI01/local-checkpoint-campaign.json)
   specifies the staged proof, original replay and audit.
-- `GL-W44-RSI01-CHANGE-01` uses RSI01-SCOPE. Validate each original whole
-  physical inference block and its observations once, with protected roles
-  disjoint from development.
+- `GL-W44-RSI01-CHANGE-01` uses RSI01-SCOPE. Each original protected
+  dependence block has exact physical support and distinct observations
+  disjoint from development. Exact whole-block lookup is unique.
+- `GL-W44-RSI01-CHANGE-02` uses RSI01-CHANGE-01. Bind original prompt,
+  checkpoints, task/source family and generation to complete protected
+  blocks, exact prior-history evidence and an irreversible risk ordinal.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
