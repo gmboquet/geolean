@@ -117,25 +117,29 @@ theorem Transport.solutionSet {p : Problem V} {q : Problem W} (t : Transport p q
   · rintro ⟨u, sourceSolution, rfl⟩
     exact (t.solution_iff u).mpr sourceSolution
 
+/-- A checked output map transports the image of the actual model solution set. -/
+theorem Transport.outputTarget_image {p : Problem V} {q : Problem W} (transport : Transport p q)
+    (sourceOutput : V →L[ℝ] ℝ) (targetOutput : W →L[ℝ] ℝ) (convert : ℝ → ℝ)
+    (outputMap : ∀ state ∈ VariationalTransport.solutionSet p,
+      targetOutput (transport.map state) = convert (sourceOutput state)) :
+    VariationalTransport.outputTarget q targetOutput =
+      convert '' VariationalTransport.outputTarget p sourceOutput := by
+  unfold VariationalTransport.outputTarget
+  rw [transport.solutionSet, Set.image_image, Set.image_image]
+  exact Set.image_congr (fun state member => outputMap state member)
+
 /-- Compatible scalar outputs preserve the actual model-defined target set.
 This is the set-level counterpart of `Transport.output_error`. -/
 theorem Transport.outputTarget {p : Problem V} {q : Problem W} (t : Transport p q)
     (sourceOutput : V →L[ℝ] ℝ) (targetOutput : W →L[ℝ] ℝ)
     (outputMap : ∀ v, targetOutput (t.map v) = sourceOutput v) :
     outputTarget q targetOutput = outputTarget p sourceOutput := by
-  ext value
-  constructor
-  · rintro ⟨w, targetSolution, rfl⟩
-    refine ⟨t.map.symm w, ?_, ?_⟩
-    · apply (t.solution_iff (t.map.symm w)).mp
-      simpa using targetSolution
-    · rw [← outputMap, t.map.apply_symm_apply]
-  · rintro ⟨v, sourceSolution, rfl⟩
-    refine ⟨t.map v, (t.solution_iff v).mpr sourceSolution, outputMap v⟩
+  simpa using t.outputTarget_image sourceOutput targetOutput id (fun state _ => outputMap state)
 
 #print axioms outputTarget_nonempty
 #print axioms outputTarget_unique
 #print axioms Transport.solutionSet
+#print axioms Transport.outputTarget_image
 #print axioms Transport.outputTarget
 #print axioms Transport.solution_iff
 #print axioms Transport.defined

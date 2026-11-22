@@ -1462,7 +1462,8 @@
     "lean/GeoLean/Scientific/VariationalTransport.lean": {
       "source": "scicert/proofs/SciCert/Scientific/VariationalTransport.lean",
       "upstream_sha256": "140be1eaf06cc8ddc4bb0e3055dc1eba614f0f0270f6f2fcd2a4f564c6ec30e2",
-      "standalone_sha256": "2445abe3aac27817b53824463aefd17e8ba9468bcbef37fd798e9b46febc34ef"
+      "standalone_sha256": "a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9",
+      "adaptation": "Lift actual variational solution transport to exact output images under a checked scalar map."
     },
     "lean/GeoLean/Semantics.lean": {
       "source": "scicert/proofs/SciCert/Semantics.lean",
