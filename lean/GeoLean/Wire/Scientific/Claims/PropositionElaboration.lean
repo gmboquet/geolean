@@ -12,6 +12,19 @@ def elaborateChildren {entries Γ}
     let tail ← elaborateChildren child ps
     some (.cons head tail)
 
+theorem elaborateChildren_accepts_iff {entries Γ}
+    (child : ∀ p : RawProposition, Option (TypedProposition entries Γ (propositionValue p)))
+    (items : List RawProposition) :
+    (elaborateChildren child items).isSome = true ↔ ∀ p ∈ items, (child p).isSome = true := by
+  induction items with
+  | nil => simp [elaborateChildren]
+  | cons head tail ih =>
+    rw [List.forall_mem_cons, ← ih]
+    cases headRead : child head with
+    | none => simp [elaborateChildren, headRead]
+    | some typing =>
+      cases tailRead : elaborateChildren child tail <;> simp [elaborateChildren, headRead, tailRead]
+
 def elaborateEvents {entries} (fuel : Nat)
     (child : ∀ Γ p,Option (TypedProposition entries Γ (propositionValue p)))
     (experiment : TypedRef "experiment") (parameterScope : TypedRef "statement") (count : Nat) :
@@ -178,6 +191,7 @@ theorem typedStatement_exact_source {entries reference} (s : TypedStatement entr
   ⟨s.source.source,⟨s.proposition⟩⟩
 
 #print axioms buildProposition_source
+#print axioms elaborateChildren_accepts_iff
 #print axioms elaborateProposition_accepts
 #print axioms typedStatement_exact_source
 end GeoLean.Scientific.Claims
