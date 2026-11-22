@@ -1146,8 +1146,11 @@ formal consumers and preserve original theorem statements and provenance.
   The staged request preserves the exact normal byte result, and an
   admitted original certificate exposes the same typed staged fields.
 - `GL-W39-A01-CHANGE-08` depends on CHANGE-05 and CHANGE-07.
-  Check the exact original report request root and premise and its
-  retained typed report claim in separate bounded evaluations.
+  The exact original separate request selects the pinned graph, report
+  root and procedure premise and retains the original raw report claim.
+- `GL-W39-A01-CHANGE-09` depends on CHANGE-07 and CHANGE-08.
+  Compose those original byte fields with the checked original report
+  to reconstruct the exact normal typed request.
 - `GL-W39-A03-SCOPE` selects object and original-byte ingress under
   one exact limits record. Legacy authority and assumption migration
   retain their separate original proof obligation.
