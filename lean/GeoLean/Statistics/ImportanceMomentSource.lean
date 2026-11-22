@@ -172,9 +172,147 @@ theorem OriginalCertificate.conditional_coverage {Ω : Type*} [MeasurableSpace �
       (certificate.reported.failureUpper : ℝ) :=
   certificate.checked.conditional_coverage interpretation
 
+structure DrawBracket where
+  ordinal : ℕ
+  original : SourceIndex
+  lower : ℚ
+  upper : ℚ
+  deriving DecidableEq
+
+inductive Interval where
+  | empty
+  | closed (lower upper : ℚ)
+  deriving DecidableEq
+
+def Interval.Contains : Interval → ℚ → Prop
+  | .empty, _ => False
+  | .closed lower upper, x => lower ≤ x ∧ x ≤ upper
+
+def Interval.clip (lower upper : ℚ) : Interval :=
+  if max 0 lower ≤ min 1 upper then .closed (max 0 lower) (min 1 upper) else .empty
+
+theorem Interval.clip_contains (lower upper x : ℚ) :
+    (Interval.clip lower upper).Contains x ↔ (max 0 lower ≤ x ∧ x ≤ min 1 upper) := by
+  unfold Interval.clip
+  split
+  · rfl
+  · rename_i disordered
+    simp only [Interval.Contains, false_iff]
+    exact fun ⟨first, last⟩ => disordered (first.trans last)
+
+structure ObservedReport where
+  declared : Declaration
+  draws : List DrawBracket
+  interval : Interval
+
+def ObservedReport.Ordered (record : ObservedReport) (count : ℕ) : Prop :=
+  record.draws.map DrawBracket.ordinal = List.range count ∧
+  (record.draws.map DrawBracket.original).Nodup ∧
+  ∀ draw ∈ record.draws, draw.lower ≤ draw.upper
+
+instance (record : ObservedReport) (count : ℕ) : Decidable (record.Ordered count) := by
+  unfold ObservedReport.Ordered
+  infer_instance
+
+def ObservedReport.lowerMean (record : ObservedReport) (count : ℕ) : ℚ :=
+  (record.draws.map DrawBracket.lower).sum / (count : ℚ)
+
+def ObservedReport.upperMean (record : ObservedReport) (count : ℕ) : ℚ :=
+  (record.draws.map DrawBracket.upper).sum / (count : ℚ)
+
+def ObservedReport.recompute (record : ObservedReport) (selected : Declaration) : Interval :=
+  Interval.clip (record.lowerMean selected.count - selected.radius) (record.upperMean selected.count + selected.radius)
+
+structure ObservedCertificate (selected : Declaration) (record : ObservedReport) : Type where
+  exact_scope : record.declared = selected
+  admitted : selected.Valid
+  exact_draws : record.Ordered selected.count
+  exact_interval : record.interval = record.recompute selected
+
+theorem ObservedCertificate.realized_interval {selected : Declaration} {record : ObservedReport}
+    (certificate : ObservedCertificate selected record) (value : ℚ) :
+    record.interval.Contains value ↔
+      max 0 (record.lowerMean selected.count - selected.radius) ≤ value ∧
+        value ≤ min 1 (record.upperMean selected.count + selected.radius) := by
+  rw [certificate.exact_interval, ObservedReport.recompute, Interval.clip_contains]
+
+theorem ObservedCertificate.draw_count {selected : Declaration} {record : ObservedReport}
+    (certificate : ObservedCertificate selected record) : record.draws.length = selected.count := by
+  simpa only [List.length_map, List.length_range] using congrArg List.length certificate.exact_draws.1
+
+inductive ObservedFailure where
+  | requestRejected
+  | reportRejected
+  | scopeMismatch
+  | invalidPolicy
+  | drawMismatch
+  | intervalMismatch
+  deriving DecidableEq, Repr
+
+def checkObserved (selected : Declaration) (record : ObservedReport) :
+    Except ObservedFailure (ObservedCertificate selected record) :=
+  if scope : record.declared = selected then
+    if admitted : selected.Valid then
+      if draws : record.Ordered selected.count then
+        if interval : record.interval = record.recompute selected then
+          .ok ⟨scope, admitted, draws, interval⟩
+        else .error .intervalMismatch
+      else .error .drawMismatch
+    else .error .invalidPolicy
+  else .error .scopeMismatch
+
+private def draw? (value : Value) : Option DrawBracket := do
+  let fields ← Fields.object? ["ordinal", "original", "lower", "upper"] value
+  return ⟨← Fields.natural? 65535 (← Fields.field? fields "ordinal"),
+    ← source? (← Fields.field? fields "original"),
+    ← rational (← Fields.field? fields "lower"), ← rational (← Fields.field? fields "upper")⟩
+
+private def interval? : Value → Option Interval
+  | .string "empty" => some .empty
+  | value => do
+    let fields ← Fields.object? ["lower", "upper"] value
+    return .closed (← rational (← Fields.field? fields "lower"))
+      (← rational (← Fields.field? fields "upper"))
+
+def decodeObservedReport (value : Value) : Option ObservedReport := do
+  let fields ← Fields.object? ["format", "declaration", "draws", "interval"] value
+  Fields.literal? "geolean-importance-moment-observed/1" (← Fields.field? fields "format")
+  return ⟨← decodeDeclaration (← Fields.field? fields "declaration"),
+    ← Fields.array? draw? (← Fields.field? fields "draws"),
+    ← interval? (← Fields.field? fields "interval")⟩
+
+structure OriginalObservedCertificate (requestBytes reportBytes : List UInt8) (limits : Limits) where
+  selected : Declaration
+  report : ObservedReport
+  original_request : Fields.decodeBytes decodeRequest requestBytes limits = some selected
+  original_report : Fields.decodeBytes decodeObservedReport reportBytes limits = some report
+  checked : ObservedCertificate selected report
+
+def replayObserved (requestBytes reportBytes : List UInt8) (limits : Limits) :
+    Except ObservedFailure (OriginalObservedCertificate requestBytes reportBytes limits) :=
+  match requestExact : Fields.decodeBytes decodeRequest requestBytes limits with
+  | none => .error .requestRejected
+  | some selected =>
+    match reportExact : Fields.decodeBytes decodeObservedReport reportBytes limits with
+    | none => .error .reportRejected
+    | some report =>
+      (checkObserved selected report).map (fun checked => ⟨selected, report, requestExact, reportExact, checked⟩)
+
+theorem OriginalObservedCertificate.original_documents {requestBytes reportBytes : List UInt8} {limits : Limits}
+    (certificate : OriginalObservedCertificate requestBytes reportBytes limits) :
+    (∃ value, Grammar.ByteDocument requestBytes value ∧ Grammar.Admissible limits requestBytes value ∧
+      decodeRequest value = some certificate.selected) ∧
+    (∃ value, Grammar.ByteDocument reportBytes value ∧ Grammar.Admissible limits reportBytes value ∧
+      decodeObservedReport value = some certificate.report) :=
+  ⟨Fields.decodeBytes_sound certificate.original_request, Fields.decodeBytes_sound certificate.original_report⟩
+
 #print axioms Certificate.conditional_coverage
 #print axioms Certificate.within_risk_budget
 #print axioms OriginalCertificate.original_documents
 #print axioms OriginalCertificate.conditional_coverage
+#print axioms Interval.clip_contains
+#print axioms ObservedCertificate.realized_interval
+#print axioms ObservedCertificate.draw_count
+#print axioms OriginalObservedCertificate.original_documents
 
 end GeoLean.Statistics.ImportanceMomentSource
