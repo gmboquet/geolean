@@ -955,8 +955,9 @@ formal consumers and preserve original theorem statements and provenance.
   changes to the original clock and frame are refused.
   [Timed frame fixture](../tests/lean/accept/TimedFrameTransform.lean)
 - `GL-W38-SCI01-CHANGE-28` depends on CHANGE-12, CHANGE-24,
-  CHANGE-26 and CHANGE-27. Audit the exact original temporal entry,
-  age-depth selection and moving-frame scope with their remaining premises.
+  CHANGE-26 and CHANGE-27. The scoped audit records exact temporal
+  and age-depth originals and the checked real timed frame maps.
+  Geological calibration and `GL-W04-A01-HANDOFF` still gate publication.
 - `GL-W38-E2E01-SCOPE` selects the original per-date chronology
   target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
   CE, BP-kiloyear, and round-trip representations that the controlled
