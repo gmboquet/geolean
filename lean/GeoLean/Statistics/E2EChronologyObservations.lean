@@ -192,6 +192,17 @@ theorem DateCoordinates.canonical_support {original : DateRow} (checked : DateCo
     congrArg TargetKey.canonicalSupport checked.kiloyear_key,
     congrArg Target.canonicalSupport checked.roundtrip_exact⟩
 
+theorem DateCoordinates.real_support {original : DateRow} (checked : DateCoordinates original) :
+    checked.bp = originalTarget original ∧ checked.ce.realSupport = checked.bp.realSupport ∧
+      checked.kiloyear.realSupport = checked.bp.realSupport ∧
+      checked.roundtrip.realSupport = checked.bp.realSupport := by
+  obtain ⟨source, ce, kiloyear, _⟩ := checked.canonical_support
+  refine ⟨source, ?_, ?_, congrArg Target.realSupport checked.roundtrip_exact⟩
+  · rw [checked.ce.realSupport_canonical checked.ce_valid.2.2.1,
+      checked.bp.realSupport_canonical checked.bp_valid.2.2.1, ce]
+  · rw [checked.kiloyear.realSupport_canonical checked.kiloyear_valid.2.2.1,
+      checked.bp.realSupport_canonical checked.bp_valid.2.2.1, kiloyear]
+
 def replay (context : Value) (roster : Roster) : Option (List (String × String)) := do
   let .object fields := context | none
   literal? "scicert-e2e-scientific-context/0.1" (← field? fields "format")
@@ -203,6 +214,7 @@ def replay (context : Value) (roster : Roster) : Option (List (String × String)
 
 #print axioms checkDate_projection
 #print axioms DateCoordinates.canonical_support
+#print axioms DateCoordinates.real_support
 
 end EpochFrame
 

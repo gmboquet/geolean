@@ -1608,8 +1608,8 @@
     "lean/GeoLean/Statistics/E2EChronologyObservations.lean": {
       "source": "scicert/proofs/SciCert/Statistics/E2EChronologyObservations.lean",
       "upstream_sha256": "4aef5d7081a274f7139873798b1301e1880112c258355edd96da3e9628db72a5",
-      "standalone_sha256": "c984eb4bbcd7f1c87cd8cdcef862222f3d649d79d38d9f2016829b7548e0a444",
-      "adaptation": "Put the entire affine date in the finite sum to remove the implicit free index and prove the intended mean and calendar conversion. Use kernel-reducible CSV decimals and prove positive semidefiniteness of the shared-date covariance on the whole roster. Retain accepted shared-study chronology target representations and preserve the prior replay projection. Bind controlled-study chronology admission to original row and common validated canonical support."
+      "standalone_sha256": "aacb4717a0b08dfee8707dd20e25342213a517e9a543700516634fba40df8c61",
+      "adaptation": "Put the entire affine date in the finite sum to remove the implicit free index and prove the intended mean and calendar conversion. Use kernel-reducible CSV decimals and prove positive semidefiniteness of the shared-date covariance on the whole roster. Retain accepted shared-study chronology target representations and preserve the prior replay projection. Bind controlled-study chronology admission to original row and common validated canonical support. Prove actual real support equality across all four original study chronology representations."
     },
     "lean/GeoLean/Statistics/E2EContinuousIdentification.lean": {
       "source": "scicert/proofs/SciCert/Statistics/E2EContinuousIdentification.lean",
