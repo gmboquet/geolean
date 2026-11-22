@@ -1,12 +1,44 @@
 {
-  "continuation": {
+  "actual_measure_pushforward": {
+    "audit": {
+      "GeoLean.General.PhysicalChart.Chart.pushforward_apply": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChart.Chart.pushforward_null_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "de6e6d5e00de23b85873a8a04fb6ec2cc63ddfb5",
+    "build_command": "lake build +GeoLean.General.ScientificTypes +GeoLean.Scientific.MeasureSource",
+    "compiled_object_sha256": "sha256:c667360b370f1b74ff62ef984107437a82916b3d66b6d75ee24ae6abd6f76855",
     "depends_on": [
       "GL-W38-A05-CHANGE-01"
     ],
-    "exit_evidence": "A named mathematical measure pushforward with exact source preimage correspondence.",
-    "procedure": "Push an arbitrary original real-coordinate measure through the exact chart with Measure.map. Prove measurable target-set masses equal original preimage masses and source-null preimages give target-null sets.",
     "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_sha256": "sha256:c23d82aa71619719e8037b5fa9afa94ad0b9ba94e9f12ef960b7f848b7a2eadf",
+    "statement": "The actual real coordinate map transports a selected source measure. Measurable destination-set masses and null events equal their original preimage masses and null events.",
     "task": "GL-W38-A05-CHANGE-02"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W38-A05-CHANGE-02"
+    ],
+    "exit_evidence": "An audited actual measure-integral change of variables on a selected source measure with explicit integrability.",
+    "procedure": "Use the actual Measure.map identity to pull back an integrable real field and show its physical pushforward integral equals the integral of its composition with the real chart.",
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "task": "GL-W38-A05-CHANGE-03"
   },
   "format": "geolean-local-physical-chart/1",
   "real_chart_coordinates": {
