@@ -42,11 +42,35 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W41-A03-SCOPE",
+      "GL-W41-A03-CHANGE-03"
+    ],
+    "exit_evidence": "Original algebraic radius, exact total radius and checked final enclosure from the seven verified allowances.",
+    "procedure": "Supply the exact one-coordinate stable solve and an explicit decomposition with nonzero data, algebraic and boundary differences. Give exact-zero proofs only where supported.",
+    "source": "tests/lean/accept/SolverErrorBudget.lean",
+    "task": "GL-W41-A03-FIXTURE-POSITIVE"
+  },
+  "exact_original_algebraic_channel": {
+    "audit": {
+      "GeoLean.General.SolverCertificate.algebraicErrorEvidence_radius": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "399f027f9d8494dedfa51504fe087b6ad058cc6c",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W41OriginalAlgebraicAllowance.olean PROJECT/lean/GeoLean/General/SolverCertificates.lean",
+    "compiled_object_sha256": "sha256:f2f9dfd8d79990a7de88b552913b430540e86f77355bb9e096747b4e71c4483f",
+    "depends_on": [
       "GL-W41-A03-CHANGE-02"
     ],
-    "exit_evidence": "The original stability and residual proof supplies only the verified algebraic radius in the complete budget.",
-    "procedure": "Connect the exact original discrete system solution and candidate coordinate to the algebraic channel, keeping all remaining physical and numerical channel witnesses explicit.",
     "source": "lean/GeoLean/General/SolverCertificates.lean",
+    "source_sha256": "sha256:1fc89a4a1ead3cddddec2466c40fe50675aaaf208908c02aacac0ffc34376a04",
+    "statement": "The original operator and right-hand side, exact discrete solution and candidate coordinate certify the algebraic channel with radius residualUpper divided by stabilityLower. Remaining channels are independent inputs to the total budget.",
     "task": "GL-W41-A03-CHANGE-03"
   },
   "format": "geolean-local-solver-error-budget/1",
