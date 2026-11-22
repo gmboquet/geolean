@@ -1,6 +1,7 @@
 import GeoLean.General.ScientificTypes
 import GeoLean.General.PhysicalChart
 import GeoLean.FEM.HDiv
+import GeoLean.FEM.P1WeakGradient
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-! Exact source/request correspondence and authority-preserving migration. -/
@@ -173,6 +174,27 @@ theorem PhysicalModel.checked_mesh_residual {model domain process boundary physi
     checked_mesh_hdiv accepted rectangle dimension meshBoundary domainExact smooth traces
   rw [domainExact] at finiteSource
   exact ⟨exactDomain, exactRegularity, actual, SteadyConservation.spatial_residual_iff actual finiteSource⟩
+
+/-- A checked H1 declaration retains the matched actual P1 state and weak gradient. -/
+theorem FunctionSpace.checked_p1_h1 {source domain value result}
+    (accepted : check source domain value .sobolevH1 = some result)
+    (rectangle : RectangularDomain domain.frame)
+    {dimension cellCount : Nat} (axes : domain.frame.spatialDimension = dimension + 1)
+    {mesh : GeoLean.FEM.SimplexIntegration.SeparatedMesh (dimension + 1) cellCount}
+    {pairing : GeoLean.FEM.SimplexIntegration.FacetPairing mesh}
+    (data : GeoLean.FEM.SimplexIntegration.RationalP1Data mesh pairing)
+    (exactRegion : mesh.domain = rectangle.realRegion axes) :
+    result.source = source ∧ result.domain = domain ∧ result.regularity = .sobolevH1 ∧
+      (∃ actual : GeoLean.FEM.DirichletGraph.H1 dimension,
+        GeoLean.FEM.DirichletGraph.H1.values dimension actual = data.value ∧
+        GeoLean.FEM.DirichletGraph.H1.gradients dimension actual = data.gradientValue) ∧
+      (∀ point ∉ rectangle.realRegion axes, data.field point = 0 ∧ data.gradientField point = 0) := by
+  obtain ⟨exactSource, exactDomain, _, exactRegularity, _⟩ := check_source accepted
+  refine ⟨exactSource, exactDomain, exactRegularity,
+    ⟨data.h1, data.h1_value, data.h1_gradient⟩, ?_⟩
+  intro point outside
+  rw [← exactRegion] at outside
+  exact ⟨mesh.field_zero_of_notMem _ outside, mesh.field_zero_of_notMem _ outside⟩
 
 /-- The finite scientific space and its vector representation share the original indices. -/
 def ScientificSpace.vectorType (space : ScientificSpace) : VectorType where
@@ -347,6 +369,7 @@ theorem ingress_limits_exact (first second : IngressRoute)
 #print axioms PhysicalModel.checked_mesh_hdiv
 #print axioms SteadyConservation.spatial_residual_iff
 #print axioms PhysicalModel.checked_mesh_residual
+#print axioms FunctionSpace.checked_p1_h1
 #print axioms ScientificSpace.checked_vector_type
 #print axioms FunctionNorm.checked_euclidean_squared
 #print axioms FunctionNorm.checked_weighted_euclidean_squared
