@@ -132,11 +132,53 @@
   "continuation": {
     "depends_on": [
       "GL-W38-A05-CHANGE-23",
+      "GL-W38-A05-CHANGE-24"
+    ],
+    "exit_evidence": "Both fixed-arity typed declarations carry their exact original source region and prove the actual weak-form identity on that region's image under the supplied field premises.",
+    "procedure": "Use the actual measurable original typed rectangle to specialize each bounded weak-form identity. Keep operator, left/right gradient and physical integrability correspondence explicit on the exact original region.",
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "task": "GL-W38-A05-CHANGE-25"
+  },
+  "declared_real_rectangle_pushforward": {
+    "audit": {
+      "GeoLean.General.BoundedAffinePhysicalChart.original_rectangle_pushforward": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.BoundedAffinePhysicalChart3.original_rectangle_pushforward": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.RectangularDomain.realRegion_measurable": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "398bd6631b86044f22cb7969e3bab5d78cb3ff6f",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38DeclaredRegionPinned.olean PROJECT/lean/GeoLean/General/ScientificTypes.lean",
+    "compiled_object_sha256": "sha256:96c37fd4b6d49911eaa52e1202e145138420df8ac0f83ff071fabb0a60ce8dd5",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-23",
       "GL-W38-A01-CHANGE-64"
     ],
-    "exit_evidence": "Both audited adapters retain the original declared domain and bound real source region. Actual calibration, measured fields and release approval stay separate.",
-    "procedure": "Bind each fixed arity chart to the original checked rectangular frame and exact chart declaration. Transport the restricted real measure using the actual original typed rectangle rather than an anonymous supplied region.",
     "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:3bb1252bef1b22b11da51fab0c2c7a78e3bc9955c2335c9441209020ce17592d",
+    "statement": "The fixed chart and original frame-indexed rectangle share the exact recorded arity. The actual real measure of that original region maps to its exact declared chart image, retaining the original domain and determinant.",
     "task": "GL-W38-A05-CHANGE-24"
   },
   "finite_chart_matrix": {

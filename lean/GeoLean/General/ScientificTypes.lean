@@ -1092,6 +1092,38 @@ theorem RectangularDomain.volume_realMembership {frame : CoordinateFrame}
       ∏ axis : Fin frame.spatialDimension, ENNReal.ofReal ((domain.upper axis : ℝ) - (domain.lower axis : ℝ)) := by
   rw [domain.realMembership_eq_Icc, Real.volume_Icc_pi]
 
+def RectangularDomain.realRegion {frame : CoordinateFrame} (rectangle : RectangularDomain frame)
+    {dimension : Nat} (axes : frame.spatialDimension = dimension) : Set (Fin dimension → ℝ) :=
+  (fun point axis => point (Fin.cast axes axis)) ⁻¹' rectangle.realMembership
+
+theorem RectangularDomain.realRegion_measurable {frame : CoordinateFrame} (rectangle : RectangularDomain frame)
+    {dimension : Nat} (axes : frame.spatialDimension = dimension) :
+    MeasurableSet (rectangle.realRegion axes) := by
+  apply rectangle.realMembership_measurable.preimage
+  exact (continuous_pi fun axis => continuous_apply (Fin.cast axes axis)).measurable
+
+theorem BoundedAffinePhysicalChart.original_rectangle_pushforward {domain : Domain}
+    (chart : BoundedAffinePhysicalChart domain) (rectangle : RectangularDomain domain.frame)
+    (axes : domain.frame.spatialDimension = 2) :
+    let region := rectangle.realRegion axes
+    let actual := chart.declaration.chart
+    chart.declaration.domain = domain.identifier ∧
+      MeasureTheory.Measure.map actual.realMapFin (MeasureTheory.volume.restrict region) =
+        ENNReal.ofReal |(actual.matrix.det : ℝ)⁻¹| •
+          MeasureTheory.volume.restrict (actual.realMapFin '' region) :=
+  ⟨chart.domain_exact, chart.declaration.chart.map_restrict_volume_fin (rectangle.realRegion axes)⟩
+
+theorem BoundedAffinePhysicalChart3.original_rectangle_pushforward {domain : Domain}
+    (chart : BoundedAffinePhysicalChart3 domain) (rectangle : RectangularDomain domain.frame)
+    (axes : domain.frame.spatialDimension = 3) :
+    let region := rectangle.realRegion axes
+    let actual := chart.declaration.chart
+    chart.declaration.domain = domain.identifier ∧
+      MeasureTheory.Measure.map actual.realMapFin (MeasureTheory.volume.restrict region) =
+        ENNReal.ofReal |(actual.matrix.det : ℝ)⁻¹| •
+          MeasureTheory.volume.restrict (actual.realMapFin '' region) :=
+  ⟨chart.domain_exact, chart.declaration.chart.map_restrict_volume_fin (rectangle.realRegion axes)⟩
+
 /-- Chart coordinates act componentwise; this is separate from the fixed-unit
 reading conversions in `Scientific.Measures` and `Scientific.UnitScales`. -/
 def PhysicalChart.coordinateVector {domain : Domain} (chart : PhysicalChart domain)
@@ -1389,6 +1421,9 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms RectangularDomain.realMembership_lower
 #print axioms RectangularDomain.realMembership_eq_Icc
 #print axioms RectangularDomain.volume_realMembership
+#print axioms RectangularDomain.realRegion_measurable
+#print axioms BoundedAffinePhysicalChart.original_rectangle_pushforward
+#print axioms BoundedAffinePhysicalChart3.original_rectangle_pushforward
 #print axioms PhysicalChart.coordinateVector_zero
 #print axioms ResolvedAffineUnit.point_valid
 #print axioms ResolvedAffineUnit.difference_valid
