@@ -467,10 +467,14 @@ formal consumers and preserve original theorem statements and provenance.
   controls refuse a changed frame and a changed domain.
   [Function space fixture](../tests/lean/accept/FunctionSpaceSource.lean)
 - `GL-W38-A01-CHANGE-53` depends on CHANGE-23, CHANGE-39 and CHANGE-52.
-  In `General/ScientificTypes.lean`, check the input and output
-  indices of the original scalar Fourier or Darcy law and its
-  original process-specific dimensions. Build the existing law
-  only when the tensor and all typed values satisfy those guards.
+  The total scalar Fourier/Darcy checker verifies original typed
+  state, driving, material and flux declarations. It checks the same
+  source dimensions as the existing law and the material contraction indices.
+- `GL-W38-A01-CHANGE-54` depends on CHANGE-53. In
+  `General/ScientificTypes.lean`, invert successful law admission and
+  retain all six original fields. Prove that material contraction on the
+  original driving type produces the expected flux extent, unit, frame
+  and domain.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
