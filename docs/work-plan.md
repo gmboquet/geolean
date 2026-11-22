@@ -1014,8 +1014,11 @@ formal consumers and preserve original theorem statements and provenance.
   CHANGE-08. The sourced interval theorem retains the exact original
   valid span, endpoint indices, normalized type, and pure denotation.
 - `GL-W38-LANG01-CHANGE-10` depends on CHANGE-08 and CHANGE-09.
-  Check the sourced interval and independently refuse a reversed span
-  and a changed endpoint context.
+  The sourced interval returns its exact type and values. Independent
+  changes to its source span and endpoint clock fail.
+- `GL-W38-LANG01-CHANGE-11` depends on CHANGE-06, CHANGE-09 and
+  CHANGE-10. Audit the complete scoped context and span proof paths.
+  Record the versioned compiler and installed premises.
 - `GL-W38-PIL01-SCOPE` selects exact formal forecast-issue,
   input-availability, and target-availability chronology. The
   host's custody and authenticated clock evidence remain separate inputs.
