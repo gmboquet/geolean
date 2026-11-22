@@ -248,6 +248,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W04-A01-CHANGE-11` proves `evaluate_noninterference` and its
   decoded-source instance. Related environments produce the same guard
   failure or value whenever the term's effects satisfy the stated bound.
+- `GL-W04-A01-READY` records the exact source, fixtures, and compiler for
+  standalone replay of the legacy registry. The three fixtures cover
+  registered signatures, decoded terms, and the recorded refusal cases.
+  Global elaboration fuel for richer scientific contexts and installed
+  SciCert correspondence remain open.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect
