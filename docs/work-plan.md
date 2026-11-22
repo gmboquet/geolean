@@ -1544,9 +1544,12 @@ formal consumers and preserve original theorem statements and provenance.
   directly from the two actual decoded RK2 midpoints and endpoints.
   Check the box at each state and use all eight componentwise
   residual bounds to justify the declared defect.
-- `GL-W43-A01-CHANGE-04` uses CHANGE-03. Connect the continuous
-  estimate to the checked degree-64 rational recurrence. Prove its
-  use for every interior time and the exact final endpoint.
+- `GL-W43-A01-CHANGE-04` uses CHANGE-03. Prove that the degree-64
+  rational accumulated radius dominates the analytical Grönwall
+  envelope up to the final time. Apply it to the actual trajectory.
+- `GL-W43-A01-CHANGE-05` uses CHANGE-04. Compare the independently
+  decoded original trajectory request with the exact original stage
+  packet. Check model, method, clock, endpoint and requested tolerance.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
