@@ -1,13 +1,64 @@
 {
-  "continuation": {
+  "adaptive_original_and_method_controls": {
+    "audit": {
+      "GeoLean.AdaptiveRiskUseFixture.declined_retains_every_attempt": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AdaptiveRiskUseFixture.exact_failure_exceeds_both_fixed_candidate_risks": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AdaptiveRiskUseFixture.original_issued_failure_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AdaptiveRiskUseFixture.repeated_original_has_one_ticket": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "31b164bd13f1a69086aed082d43f3eb8f4025d73",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44AdaptiveRiskControls.olean tests/lean/accept/AdaptiveRiskUse.lean",
     "depends_on": [
       "GL-W44-A03-CHANGE-05",
       "GL-W44-A03-CHANGE-05-WARRANTS"
     ],
-    "exit_evidence": "Typed controls refuse every changed plan and unsupported actual-study conclusion while the original method and selector proofs still pass.",
-    "procedure": "Independently mutate declared role, attempts, proof identity, method, support and maximum risk, or reported receipt, budget and issuance. Check typed refusal and preserve the issued and declined fixtures.",
+    "diagnostic_sha256": "sha256:1f828bd48fea9ac5a81ed7d9735b66d5da756c1296afd7453e8c54f8756f863c",
+    "object_sha256": "sha256:0eea3d106258a459d2fbb54b352f2aab7d7800f0c76c20e71229c0e0f2226d45",
+    "scope": "Twenty-four exact adverse controls cover train/holdout reuse, duplicated or missing event tickets, altered method scope or support, omitted or reordered attempts, incorrect risk, and issuance through failed or withheld originals. Both exact original reports and the two coherent alternate method-format controls still pass.",
     "source": "tests/lean/accept/AdaptiveRiskUse.lean",
+    "source_sha256": "sha256:651b434d056f993a52210d5b086d80812c58a86ef0dbfd0c8102770236d2f13e",
     "task": "GL-W44-A03-CHANGE-06"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W44-A03-CHANGE-06"
+    ],
+    "exit_evidence": "A candidate-bound local audit ties exact original replay and scientific theorem inputs to the appropriate conditional law.",
+    "procedure": "Rehash issued, declined and method reference originals. Independently verify the declaration and receipts, recompute unique charges and realized selector risk, audit all fixtures, and retain the exact outstanding physical scope.",
+    "source": "release/formal-handoffs/GL-W44-A03/local-adaptive-risk-use.json",
+    "task": "GL-W44-A03-LOCAL-AUDIT"
   },
   "format": "geolean-local-adaptive-risk-use-work/1",
   "optional_selection_and_idempotence": {

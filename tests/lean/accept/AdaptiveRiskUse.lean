@@ -197,6 +197,104 @@ theorem declined_retains_every_attempt :
     declinedCertificate.report.receipts.map Receipt.status = [.completed, .failed, .withheld] ∧
       declinedCertificate.report.issued = none := ⟨rfl, rfl⟩
 
+private def refusal (request report : String) : Option Failure :=
+  match replay (raw request) (raw report) limits with
+  | .ok _ => none
+  | .error error => some error
+
+private def changeBoth (original replacement : String) : Option Failure :=
+  refusal (requestText.replace original replacement) (issuedText.replace original replacement)
+
+private def originalJson (source : SourceIndex) : String :=
+  "{\"bytes\":" ++ toString source.bytes ++ ",\"sha256\":\"" ++ source.digest ++ "\"}"
+
+private def fixedJson : String :=
+  r#"{"count":2,"kind":"fixed","protocol":"# ++ originalJson fixedOriginal ++ "}"
+
+private def useJson (attempt event warrant : SourceIndex) (authority : String) : String :=
+  r#"{"attempt":"# ++ originalJson attempt ++ r#","event":"# ++ originalJson event ++
+  r#","inputs":["# ++ originalJson protected1 ++ "," ++ originalJson protected2 ++
+  r#"],"method":"# ++ authority ++ r#","warrant":"# ++ originalJson warrant ++ "}"
+
+private def ticketJson (event warrant : SourceIndex) (risk : String) : String :=
+  r#"{"event":"# ++ originalJson event ++ r#","method":"# ++ fixedJson ++
+  r#","risk":""# ++ risk ++ r#"","warrant":"# ++ originalJson warrant ++ "}"
+
+private def receiptJson (attempt outcome : SourceIndex) (status : String) : String :=
+  r#"{"attempt":"# ++ originalJson attempt ++ r#","outcome_original":"# ++ originalJson outcome ++
+  r#","status":""# ++ status ++ r#""}"#
+
+private def stoppedJson (rule : SourceIndex) : String :=
+  r#"{"kind":"registered_stop","filtration":"# ++ originalJson trainingOriginal ++
+  r#","stop_rule":"# ++ originalJson rule ++ "}"
+
+private def importanceJson (support : SourceIndex) : String :=
+  r#"{"kind":"importance","count":2,"target_law":"# ++ originalJson lawOriginal ++
+  r#","proposal_law":"# ++ originalJson procedureOriginal ++ r#","target_event":"# ++ originalJson leftEvent ++
+  r#","density_support":"# ++ originalJson support ++ r#","second_moment":"# ++ originalJson rightProof ++
+  r#","enclosure":"# ++ originalJson fixedOriginal ++ "}"
+
+private def leftReceipt := receiptJson leftAttempt completedOriginal "completed"
+private def rightReceipt := receiptJson rightAttempt failedOriginal "failed"
+private def repeatedReceipt := receiptJson repeatedAttempt withheldOriginal "withheld"
+private def leftUseJson := useJson leftAttempt leftEvent leftProof fixedJson
+private def leftTicketJson := ticketJson leftEvent leftProof "1/20"
+private def rightTicketJson := ticketJson rightEvent rightProof "1/10"
+private def issuedOriginal := r#""issued":"# ++ originalJson leftAttempt
+
+#guard changeBoth (r#""inputs":["# ++ originalJson protected1) (r#""inputs":["# ++ originalJson trainingOriginal) ==
+  some .invalidPlan
+#guard changeBoth (r#""inputs":["# ++ originalJson protected1 ++ "," ++ originalJson protected2)
+  (r#""inputs":["# ++ originalJson protected1 ++ "," ++ originalJson protected1) == some .invalidPlan
+#guard changeBoth r#""count":2"# r#""count":1"# == some .invalidPlan
+#guard changeBoth (originalJson repeatedAttempt) (originalJson rightAttempt) == some .invalidPlan
+#guard changeBoth rightTicketJson (ticketJson leftEvent rightProof "1/10") == some .invalidPlan
+#guard changeBoth ("," ++ rightTicketJson) "" == some .invalidPlan
+#guard changeBoth leftUseJson (useJson leftAttempt leftEvent rightProof fixedJson) == some .invalidPlan
+#guard changeBoth leftUseJson (useJson leftAttempt leftEvent leftProof (stoppedJson fixedOriginal)) == some .invalidPlan
+#guard changeBoth leftUseJson (useJson leftAttempt leftEvent leftProof (importanceJson leftProof)) == some .invalidPlan
+#guard changeBoth r#""maximum_risk":"3/20""# r#""maximum_risk":"1/10""# == some .invalidPlan
+#guard changeBoth leftTicketJson (ticketJson leftEvent leftProof "-1/20") == some .invalidPlan
+#guard refusal requestText (issuedText.replace (originalJson lawOriginal) (originalJson procedureOriginal)) ==
+  some .scopeMismatch
+#guard refusal requestText (issuedText.replace r#""failure_upper":"3/20""# r#""failure_upper":"1/5""#) ==
+  some .riskMismatch
+#guard refusal requestText (issuedText.replace (leftReceipt ++ "," ++ rightReceipt) (rightReceipt ++ "," ++ leftReceipt)) ==
+  some .attemptsMismatch
+#guard refusal requestText (issuedText.replace ("," ++ repeatedReceipt) "") == some .attemptsMismatch
+#guard refusal requestText (issuedText.replace ("," ++ rightReceipt) "") == some .attemptsMismatch
+#guard refusal requestText (issuedText.replace issuedOriginal (r#""issued":"# ++ originalJson rightAttempt)) ==
+  some .issuanceMismatch
+#guard refusal requestText (issuedText.replace issuedOriginal (r#""issued":"# ++ originalJson repeatedAttempt)) ==
+  some .issuanceMismatch
+#guard refusal requestText (issuedText.replace r#""status":"failed""# r#""status":"ignored""#) ==
+  some .reportRejected
+#guard refusal requestText (issuedText.replace r#""outcome_original":"# r#""opaque_output":"#) ==
+  some .reportRejected
+#guard refusal requestText (issuedText.replace r#""failure_upper":"# r#""actual_sampling_proven":true,"failure_upper":"#) ==
+  some .reportRejected
+#guard refusal issuedText issuedText == some .requestRejected
+
+private def importancePlanRequest := requestText.replace fixedJson (importanceJson leftProof)
+private def importancePlanReport := issuedText.replace fixedJson (importanceJson leftProof)
+private def importanceLeftUse := useJson leftAttempt leftEvent leftProof (importanceJson leftProof)
+
+#guard (refusal importancePlanRequest importancePlanReport).isNone
+#guard refusal (importancePlanRequest.replace importanceLeftUse
+    (useJson leftAttempt leftEvent leftProof (importanceJson rightProof)))
+  (importancePlanReport.replace importanceLeftUse
+    (useJson leftAttempt leftEvent leftProof (importanceJson rightProof))) == some .invalidPlan
+
+private def stoppedPlanRequest := requestText.replace fixedJson (stoppedJson fixedOriginal)
+private def stoppedPlanReport := issuedText.replace fixedJson (stoppedJson fixedOriginal)
+private def stoppedLeftUse := useJson leftAttempt leftEvent leftProof (stoppedJson fixedOriginal)
+
+#guard (refusal stoppedPlanRequest stoppedPlanReport).isNone
+#guard refusal (stoppedPlanRequest.replace stoppedLeftUse
+    (useJson leftAttempt leftEvent leftProof (stoppedJson procedureOriginal)))
+  (stoppedPlanReport.replace stoppedLeftUse
+    (useJson leftAttempt leftEvent leftProof (stoppedJson procedureOriginal))) == some .invalidPlan
+
 #print axioms original_issued_failure_bound
 #print axioms exact_failure_exceeds_both_fixed_candidate_risks
 #print axioms repeated_original_has_one_ticket
