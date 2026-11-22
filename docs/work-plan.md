@@ -513,10 +513,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-67` depends on CHANGE-66. The actual original
   rectangle has volume nine. Collapsing one width gives actual volume
   zero while the original lower corner remains included.
-- `GL-W38-A01-CHANGE-68` depends on CHANGE-50 and CHANGE-67. In
-  `General/ScientificTypes.lean`, check the original probability-law
-  declaration and both admitted spaces. Prove exact source, family,
-  parameter, and sample field retention.
+- `GL-W38-A01-CHANGE-68` depends on CHANGE-50 and CHANGE-67.
+  The total checker retains the exact named law and both original typed
+  carriers, including their frame and boundary alignments.
+- `GL-W38-A01-CHANGE-69` depends on CHANGE-68. In the finite
+  scientific-space fixture, check both original parameter and sample
+  carriers and refuse missing family and independently changed geometry.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
