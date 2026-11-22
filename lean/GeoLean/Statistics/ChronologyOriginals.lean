@@ -376,9 +376,16 @@ theorem sampleSegment_source {sections : Sections} {loc : Location} {chosen : Se
 
 private def ageCoefficients (loc : Location) (chosen : Segment) : ℚ × ℚ :=
   let t := (loc.depth - chosen.depth.1) / (chosen.depth.2 - chosen.depth.1)
-  let (a,c) := chosen.startAge
-  let (b,d) := chosen.endAge
-  (a + t * (b - a), c + t * (d - c))
+  let start := chosen.startAge
+  let finish := chosen.endAge
+  (start.1 + t * (finish.1 - start.1), start.2 + t * (finish.2 - start.2))
+
+theorem ageCoefficients_real (loc : Location) (chosen : Segment) (parameter : ℝ) :
+    atParameterReal (ageCoefficients loc chosen) parameter =
+      interpolateAgeReal chosen (loc.depth : ℝ) parameter := by
+  simp only [ageCoefficients, interpolateAgeReal, atParameterReal,
+    Rat.cast_add, Rat.cast_mul, Rat.cast_sub, Rat.cast_div]
+  ring
 
 private def sampleAge (sections : Sections) (loc : Location) : Option (ℚ × ℚ) :=
   (sampleSegment sections loc).map (ageCoefficients loc)
@@ -392,6 +399,24 @@ theorem sampleAge_source {sections : Sections} {loc : Location} {coefficients : 
   obtain ⟨chosen, selection, generated⟩ := Option.map_eq_some_iff.mp sampled
   obtain ⟨profile, named, member, lower, upper, _, _⟩ := sampleSegment_source selection
   exact ⟨chosen, profile, selection, named, member, lower, upper, generated.symm⟩
+
+theorem sampleAge_original_bounds {original : Value} {archive : Archive} {historyName : String}
+    {sections : Sections} {loc : Location} {coefficients : ℚ × ℚ}
+    (accepted : archive? original = some archive)
+    (selectedHistory : archive.histories.lookup historyName = some sections)
+    (sampled : sampleAge sections loc = some coefficients) {parameter : ℝ}
+    (support : (archive.domain.1 : ℝ) ≤ parameter ∧ parameter ≤ (archive.domain.2 : ℝ)) :
+    ∃ chosen profile, sampleSegment sections loc = some chosen ∧
+      sections.lookup loc.section = some profile ∧ chosen ∈ profile ∧
+      atParameterReal chosen.startAge parameter ≤ atParameterReal coefficients parameter ∧
+      atParameterReal coefficients parameter ≤ atParameterReal chosen.endAge parameter := by
+  obtain ⟨chosen, profile, selected, named, member, lower, upper, rfl⟩ := sampleAge_source sampled
+  have ordered := (selected_archive_profile_chronology accepted selectedHistory named support).1 chosen member
+  have within : (chosen.depth.1 : ℝ) ≤ (loc.depth : ℝ) ∧ (loc.depth : ℝ) ≤ (chosen.depth.2 : ℝ) :=
+    ⟨by exact_mod_cast lower, by exact_mod_cast upper⟩
+  refine ⟨chosen, profile, selected, named, member, ?_⟩
+  rw [ageCoefficients_real]
+  exact segment_interpolated_age_bounds chosen.depth_positive within ordered
 
 private structure Calibration where
   parameter : String
@@ -575,4 +600,6 @@ theorem reconstruct_sound {request files selected released result}
 #print axioms original_segment_interpolated_age_bounds
 #print axioms sampleSegment_source
 #print axioms sampleAge_source
+#print axioms ageCoefficients_real
+#print axioms sampleAge_original_bounds
 end GeoLean.Statistics.ChronologyOriginals

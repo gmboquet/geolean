@@ -359,13 +359,12 @@
   "continuation": {
     "depends_on": [
       "GL-W38-SCI01-CHANGE-18",
-      "GL-W38-SCI01-CHANGE-19",
-      "GL-W38-SCI01-CHANGE-20"
+      "GL-W38-SCI01-CHANGE-21"
     ],
-    "exit_evidence": "Successful original archive selection and sample decoding imply exact physical age bounds throughout the stated parameter support.",
-    "procedure": "Prove that evaluating the returned rational affine coefficients over the reals is the actual endpoint interpolation. Compose with the selected archive profile and its preserved age order.",
+    "exit_evidence": "The selected original raw profile is shown to be a member of the decoded named history, and the bounded-byte archive entry proves its grammar and limits.",
+    "procedure": "Expose the exact named raw section entry and original archive byte document in the selection theorem.",
     "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
-    "task": "GL-W38-SCI01-CHANGE-21"
+    "task": "GL-W38-SCI01-CHANGE-22"
   },
   "exact_continuous_and_hiatus_contacts": {
     "audit": {
@@ -465,6 +464,40 @@
     "source_sha256": "sha256:cb7f21d1e1b328a6855ca58a08a20d28e0ffaab5925c2ea7faa44859a3ec1d61",
     "statement": "Each admitted original affine age-depth segment is ordered across its entire exact registered real parameter support. The existing reconstruction theorem also compiles after preserving section identity and the intended held-out roster branch.",
     "task": "GL-W38-SCI01-CHANGE-14"
+  },
+  "original_archive_depth_sample_real_bounds": {
+    "audit": {
+      "GeoLean.Statistics.ChronologyOriginals.ageCoefficients_real": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ChronologyOriginals.sampleAge_original_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c70addacc7818600dab163034ffdba494d4820c8",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ExactInterpolationReplay.olean PROJECT/lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "compiled_object_sha256": "sha256:726efac1106f733439ce783b9b90d345b24c09ea815dfd6f2649662e67336b86",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-18",
+      "GL-W38-SCI01-CHANGE-19",
+      "GL-W38-SCI01-CHANGE-20"
+    ],
+    "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "source_sha256": "sha256:3e54f34390d35c55115301bcf5a946c4fd324d06fec7bbdab55aa8b8312b6523",
+    "statement": "The exact sampled rational coefficient pair has the same real denotation as endpoint interpolation. The selected original archive and sampled named location bound the result between the selected real endpoint ages across the registered parameter support.",
+    "task": "GL-W38-SCI01-CHANGE-21"
   },
   "original_axis_real_interval_image": {
     "audit": {

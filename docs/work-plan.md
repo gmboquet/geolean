@@ -905,8 +905,12 @@ formal consumers and preserve original theorem statements and provenance.
   The sampled affine coefficients retain the chosen segment of the
   exact named profile, bounded depth, and checked hiatus and side.
 - `GL-W38-SCI01-CHANGE-21` depends on CHANGE-18 through CHANGE-20.
-  Match the returned coefficients to actual real endpoint interpolation
-  and prove the age bounds for the selected original archive.
+  The exact returned rational coefficients denote the actual selected
+  real interpolation. The accepted archive and location give both
+  endpoint age bounds across the stated parameter interval.
+- `GL-W38-SCI01-CHANGE-22` depends on CHANGE-18 and CHANGE-21.
+  Retain the exact named raw profile entry and owned byte document
+  in the archive-selection proof.
 - `GL-W38-E2E01-SCOPE` selects the original per-date chronology
   target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
   CE, BP-kiloyear, and round-trip representations that the controlled
