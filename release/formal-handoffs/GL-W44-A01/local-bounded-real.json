@@ -25,12 +25,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W44-A01-BOUNDED-CHANGE-04"
+      "GL-W44-A01-BOUNDED-AUDIT"
     ],
-    "exit_evidence": "Exact bounded-real local audit and planned predictable-variance original proof.",
-    "procedure": "Pin the same existing claim/witness originals and compare them with the graph leaf references. Retain the current exact application proof and all adverse controls. Record remaining actual-law and installed scope.",
-    "source": "tests/lean/accept/ContinuousBoundedIID.lean",
-    "task": "GL-W44-A01-BOUNDED-AUDIT"
+    "exit_evidence": "A staged source and mathematical plan for the geometric predictable variance and stopped proof.",
+    "procedure": "Review the original predictable-variance claim/profile, then bind exact original filtration, variance and recorded stopping rule to the existing all-times theorem. Use a nonconstant continuous reference whose first centered draw is nonzero and whose later conditional moments are proven.",
+    "source": "lean/GeoLean/Statistics/SequentialPredictable.lean",
+    "task": "GL-W44-A01-SEQUENCE-SCOPE"
   },
   "continuous_nonatomic_bounded_real_reference": {
     "audit": {
@@ -110,6 +110,63 @@
     "task": "GL-W44-A01-BOUNDED-CHANGE-02"
   },
   "format": "geolean-local-bounded-real/1",
+  "local_bounded_real_audit": {
+    "candidate_revision": "9befa11a4f99f8e64fc69fa5febbbc33b281f6a6",
+    "depends_on": [
+      "GL-W44-A01-BOUNDED-CHANGE-04"
+    ],
+    "exact_reference": {
+      "count": 1000,
+      "mean": "1/2",
+      "numerical_error": "1/1000",
+      "proposal": "Independent coordinates with the confirmed continuous unit-interval uniform law.",
+      "risk": "1/20",
+      "sampling_radius": "1/20",
+      "total_radius": "51/1000",
+      "witness_degree": 4
+    },
+    "executable_adverse_count": 12,
+    "executable_positive_count": 1,
+    "fixture": {
+      "bytes": 4254,
+      "path": "tests/lean/accept/ContinuousBoundedIID.lean",
+      "sha256": "sha256:826074060cf1a8573f1526abefa528b129560f0e0c8ce9e65e1e967902f321f0"
+    },
+    "fixture_diagnostic_sha256": "sha256:6ac35ccf3fa508bda931c0aff0173c546967a982a55db15d25e456e018839ef4",
+    "fixture_object_sha256": "sha256:d87bf07d6e5fb4e3b440f0ba0cfbf78b48ef6d487a951f6f9931d79781ba2bb8",
+    "producer_witness": {
+      "bytes": 382,
+      "path": "tests/fixtures/proof_program_replay/mean-source.json",
+      "sha256": "sha256:f3bfb2263083d0546c1da707259edaf48ef8c1fe70f18203cbc54ba3d857d8d0"
+    },
+    "remaining": [
+      "Actual independent production sampling and numerical source correspondence.",
+      "Installed and formal prerequisite qualification, including the remaining sequential and conformal local scope."
+    ],
+    "request": {
+      "bytes": 219,
+      "path": "tests/fixtures/proof_program_replay/mean-request.json",
+      "sha256": "sha256:bf6c7ffef6ab0c6f3ed3a3aaba3f8a9196f5d5a8428878f539fde65f5e65dd45"
+    },
+    "same_graph_leaf": {
+      "bytes": 673,
+      "path": "tests/fixtures/proof_program_replay/mean-object.json",
+      "sha256": "sha256:c0a945f780da922f3542e81e003da9cf6f213db3403ab5fc4ff12b45ec36547f"
+    },
+    "sources": [
+      {
+        "bytes": 6656,
+        "path": "lean/GeoLean/Statistics/BoundedIIDSource.lean",
+        "sha256": "sha256:551313c847956c47c820a6867609433e6235e550a30b73b3d5f31fffc78ebc66"
+      },
+      {
+        "bytes": 3067,
+        "path": "lean/GeoLean/Statistics/ContinuousBoundedIID.lean",
+        "sha256": "sha256:1ce1913473820772471466b95d3330cf75c741ea67fb2da7a76a1a1a7c727042"
+      }
+    ],
+    "task": "GL-W44-A01-BOUNDED-AUDIT"
+  },
   "original_bounded_real_continuous_application": {
     "audit": {
       "GeoLean.ContinuousBoundedIIDFixture.original_bounds_apply_to_a_continuous_sample": {
