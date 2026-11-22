@@ -358,13 +358,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-SCI01-CHANGE-12",
-      "GL-W38-SCI01-CHANGE-24"
+      "GL-W38-SCI01-CHANGE-25"
     ],
-    "exit_evidence": "An admitted same-time frame map is an actual isometry on the declared carrier. The original rigid motion and physical calibration remain separately justified.",
-    "procedure": "Represent an explicit time-indexed rigid spatial frame map in the existing real three-dimensional geometry. State the clock and supported time and prove same-time Euclidean distance invariance.",
+    "exit_evidence": "The formal reference guard recovers the exact at-time isometry and refuses independently mismatched references; time support remains explicit.",
+    "procedure": "Guard an admitted time's map against exact original clock, source frame and destination frame identities, using an explicit support proof.",
     "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-SCI01-CHANGE-25"
+    "task": "GL-W38-SCI01-CHANGE-26"
   },
   "exact_continuous_and_hiatus_contacts": {
     "audit": {
@@ -1103,5 +1102,38 @@
     "source_sha256": "sha256:4a823a875b4943485d426f3366a328bb65c40cf0531a1a305fdad410971020d9",
     "statement": "Two strict original affine endpoint inequalities imply an actual strict chronological gap at every real parameter of the exact interval.",
     "task": "GL-W38-SCI01-CHANGE-15"
+  },
+  "timed_rigid_frame_real_geometry": {
+    "audit": {
+      "GeoLean.General.TimedFrameTransform.dist_at_time": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TimedFrameTransform.norm_at_time": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "85ced07e614a145b19fb46e719598aaf0ddde938",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38TimedSpatialRigidFrame.olean PROJECT/lean/GeoLean/General/ScientificTypes.lean",
+    "compiled_object_sha256": "sha256:446b6e6b7282e940ef73baf12bbec7045b42ccf9c27bd8c080eb5723c4de8288",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-12",
+      "GL-W38-SCI01-CHANGE-24"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:0016df02d150442654a28a3c84c6e605a8441375409a0d8bcd2756891160ddd9",
+    "statement": "For the declared clock and supported time, the explicit real three-dimensional linear isometry preserves Euclidean norm and pairwise distances. Each original frame has the stipulated spatial dimension. Motion and calibration provenance remain separate.",
+    "task": "GL-W38-SCI01-CHANGE-25"
   }
 }
