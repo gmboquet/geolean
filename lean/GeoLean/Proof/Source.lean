@@ -401,6 +401,28 @@ def selectRoot (bits formulaFuel graphFuel : Nat) (request : Request) (raw : Raw
 def project (bits formulaFuel graphFuel : Nat) (request : Request) (value : Value) : Option Selected := do
   selectRoot bits formulaFuel graphFuel request (← raw? value)
 
+theorem selectRoot_source {bits formulaFuel graphFuel request raw selected}
+    (accepted : selectRoot bits formulaFuel graphFuel request raw = some selected) :
+    raw.roots[request.index]? = some request.reference ∧ selected.root = request.reference ∧
+      ∃ state, visit bits formulaFuel graphFuel raw request.reference ⟨[], []⟩ = some state ∧
+        selected.declarations = state.declarations ∧ selected.nodes = state.nodes := by
+  unfold selectRoot at accepted
+  split at accepted
+  · rename_i originalRoot
+    simp [Option.bind_eq_some_iff] at accepted
+    obtain ⟨state, visited, rfl⟩ := accepted
+    exact ⟨originalRoot, rfl, state, visited, rfl, rfl⟩
+  · contradiction
+
+theorem project_original_raw_iff {bits formulaFuel graphFuel request bytes limits selected} :
+    decodeBytes (project bits formulaFuel graphFuel request) bytes limits = some selected ↔
+      ∃ raw, decodeBytes raw? bytes limits = some raw ∧
+        selectRoot bits formulaFuel graphFuel request raw = some selected := by
+  unfold decodeBytes
+  cases parsed : parseBytes bytes limits with
+  | error cause => simp
+  | ok original => simp [project, Option.bind_eq_some_iff]
+
 structure OriginalCertificate (packet requestBytes : List UInt8) (limits : Limits)
     (bits formulaFuel graphFuel : Nat) (sourceHash : String) (inputs : List Blob) where
   request : Request
@@ -473,4 +495,6 @@ theorem OriginalCertificate.original_request_input
 #print axioms request_from_original_input
 #print axioms request_source_fields
 #print axioms OriginalCertificate.original_request_input
+#print axioms selectRoot_source
+#print axioms project_original_raw_iff
 end GeoLean.Proof.Source
