@@ -1,0 +1,26 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W38-LANG01-SCOPE"
+    ],
+    "exit_evidence": "The named total typing equivalence holds in Lean and preserves the existing interpreter.",
+    "procedure": "Invert the existing comparison type inference on two original quantity types. Prove the original measure type, frame, coordinate and temporal metadata match exactly, including independent optional absences.",
+    "source": "lean/GeoLean/Language/Types.lean",
+    "task": "GL-W38-LANG01-CHANGE-01"
+  },
+  "format": "geolean-local-formal-scope/0.1",
+  "remaining_obligations": [
+    "Exact typed comparison in the versioned source compiler and installed adapter",
+    "Explicit causal edges and transport beyond one shared reference context",
+    "The remaining scientific language and frontier contracts"
+  ],
+  "scope": {
+    "base_revision": "34324f43a6af8740a75db42240e610222ca04b9c",
+    "input_contract": "GeoLean.Language.TypedIR.Ty.quantity and Expr.comparison",
+    "obligation": "Prove comparisons use the exact common original quantity and reference metadata. A comparison across different optional temporal contexts requires an explicit checked transport.",
+    "selection": "The existing typed quantity comparison, including optional original temporal axis, coordinate and frame identity.",
+    "source": "lean/GeoLean/Language/Types.lean",
+    "source_sha256": "sha256:771e2afed6f9fe14ad33c330c977e3391b2a89d4fe362fde4e0e5db990e9bf8d",
+    "task": "GL-W38-LANG01-SCOPE"
+  }
+}
