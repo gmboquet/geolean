@@ -1776,9 +1776,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-PIL01-CHANGE-05` uses CHANGE-04. Check independent
   original clock, opening, routes and complete roster. At the exact
   inclusive close, retain all future cargo and verify the full report.
-- `GL-W43-PIL01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-05. Replay
-  unequal lags, a later send that arrives first, an enabled return
-  and one retained future delivery. Calculate full mass independently.
+- `GL-W43-PIL01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-05. The
+  shorter return settles first; the later outward arrival raises
+  the stock from 2 to 7 and funds a return of 6. Total 16 includes
+  3 still in flight after the exact closing time.
+- `GL-W43-PIL01-FIXTURE-NEGATIVE` uses the positive fixture. Refuse
+  changed route or lag, duplicate or premature dispatch, foreign
+  receipt, skipped due cargo, exceeded horizon and incomplete reports.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
