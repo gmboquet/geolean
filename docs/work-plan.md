@@ -1232,8 +1232,12 @@ formal consumers and preserve original theorem statements and provenance.
   `GL-W40-A01-CHANGE-02`. The actual typed proof is carried only
   through the exact admitted profile, request, foundation and slot.
 - `GL-W40-LANG01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-01.
-  Check one exact independently selected statement and proof under
-  the original admitted profile.
+  The original exact admitted consumer returns a checked proof of its
+  requested bound.
+- `GL-W40-LANG01-FIXTURE-NEGATIVE` uses the positive fixture.
+  Independently modify the original logical foundation, answer slot,
+  and typed target despite a valid submitted proof.
+
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
