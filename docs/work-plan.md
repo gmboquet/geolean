@@ -1119,8 +1119,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W39-A01-CHANGE-04` depends on CHANGE-01. Preserve the
   separate request's exact original claim field and parsed formula,
   selected root, source and unique declared assumptions.
-- `GL-W39-A01-FIXTURE-POSITIVE` uses the scope and CHANGE-03.
-  Replay the two ordered readings and their exact original mean.
+- `GL-W39-A01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-03. The
+  exact original inputs and values are 1/4 and 3/4, and the actual
+  observed rule retains center 1/2 and radius two.
+  [Original report fixture](../tests/lean/accept/OriginalMeanReport.lean)
+- `GL-W39-A01-FIXTURE-NEGATIVE` uses that fixture and CHANGE-03.
+  Change only the reported center and then only the radius. Require
+  native arithmetic to reject each otherwise admitted shape.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

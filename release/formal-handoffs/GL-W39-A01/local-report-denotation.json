@@ -1,12 +1,14 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W39-A01-CHANGE-03"
+      "GL-W39-A01-SCOPE",
+      "GL-W39-A01-CHANGE-03",
+      "GL-W39-A01-FIXTURE-POSITIVE"
     ],
-    "exit_evidence": "The report selects both ordered observations, exact center and checked observed arithmetic rule.",
-    "procedure": "Replay the exact original byte report and its two ordered observations.",
+    "exit_evidence": "Both original-shaped changes independently fail the native observed arithmetic check.",
+    "procedure": "Change only the center and then only the radius of the original report. Check structural admission on both and arithmetic rejection.",
     "source": "tests/lean/accept/OriginalMeanReport.lean",
-    "task": "GL-W39-A01-FIXTURE-POSITIVE"
+    "task": "GL-W39-A01-FIXTURE-NEGATIVE"
   },
   "format": "geolean-local-original-report-denotation/1",
   "original_mean_report_field_selection": {
@@ -31,6 +33,40 @@
     "source_sha256": "sha256:2585ec7ed01b03851bd9815bf077b0a3b5c5ee6f805674f9c0f40d95a9bb2b00",
     "statement": "The existing mean report decoder retains the exact original format, procedure, ordered inputs and outputs, numeric execution error, center and radius. The original bounds on roster and per-row size remain explicit.",
     "task": "GL-W39-A01-CHANGE-02"
+  },
+  "original_mean_report_positive_fixture": {
+    "audit": {
+      "GeoLean.OriginalMeanReportFixture.original_bytes_supply_observed_mean_rule": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalMeanReportFixture.original_ordered_observations_and_center": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "2b76dee652837ea38183197ba350c3a8df4ada25",
+    "command": "lake env lean -j 1 --tstack=65536 -o W39OriginalReportPositive.olean tests/lean/accept/OriginalMeanReport.lean",
+    "depends_on": [
+      "GL-W39-A01-SCOPE",
+      "GL-W39-A01-CHANGE-03"
+    ],
+    "diagnostic_sha256": "sha256:e394b20ff7eafd8a3258dfe8f2c79ab5cb9ef5a15b7014eea24480ee0cb5fe96",
+    "object_sha256": "sha256:1e925184977fed6cc8e3930be4e6268f0b9e1b912bdd4368adf399fc94fc90a5",
+    "scope": "Original exact one-coordinate report retains ordered data (1/4, 3/4), center 1/2, radius 2 and the actual observed rule.",
+    "source": "tests/lean/accept/OriginalMeanReport.lean",
+    "source_sha256": "sha256:11ce7f39d1e127011ad3e562e7793b8db93d0911189a179d1d90ffaa2ab2abf4",
+    "task": "GL-W39-A01-FIXTURE-POSITIVE"
   },
   "original_observed_report_arithmetic": {
     "audit": {
