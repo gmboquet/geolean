@@ -1164,8 +1164,9 @@ formal consumers and preserve original theorem statements and provenance.
   The same exact original graph refuses a changed typed report and a
   dropped procedure assumption independently.
 - `GL-W39-A01-CHANGE-14` depends on both original fixtures,
-  CHANGE-12 and CHANGE-13. Audit the exact original proof and
-  requested report and record the separate candidate prerequisites.
+  CHANGE-12 and CHANGE-13. The local audit binds the exact report
+  and separate request, its original explicit procedure premise, and
+  the separate adverse controls. Candidate and upstream handoffs remain open.
 - `GL-W39-A02-SCOPE` selects the exact checked graph replay and
   the host digest function's retained input preimages.
   [Original graph trust scope](../release/formal-handoffs/GL-W39-A02/local-replay-trust.json)
