@@ -1,0 +1,133 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W44-LANG01-SCOPE"
+    ],
+    "exit_evidence": "Audited disjointness and original stream policy for both declared joint and IID outputs.",
+    "procedure": "Define original typed stochastic program, input partitions and every weighted lane and stream. Check exact root reuse and keep proof-bearing independence separate from distinct seeds.",
+    "source": "lean/GeoLean/Statistics/StatisticalProgram.lean",
+    "task": "GL-W44-LANG01-CHANGE-01"
+  },
+  "format": "geolean-local-statistical-program-work/1",
+  "remaining_language_routes": [
+    {
+      "depends_on": [
+        "TRACE-LOCAL-AUDIT"
+      ],
+      "execute": "Inventory structured named observational, causal, learned-model, meta-analysis, equivalence/null, optimization and streaming inference profiles. Bind original generative and conditioning law, requested functional, approximation, diagnostics, support, finite-run errors and compatible target model. Retain exact separate nonstationary, finite and dependent modes.",
+      "exit": "Decompose each owned profile into formal request, evidence and validated original controls.",
+      "id": "INFERENCE-TARGETS"
+    },
+    {
+      "depends_on": [
+        "TRACE-LOCAL-AUDIT"
+      ],
+      "execute": "Implement original local/global, expected/observed and entity-identification authority. Bind exact search scope, shared nuisance law, tail bound and measured evidence without increasing epistemic scope.",
+      "exit": "Original analytic reference refuses every illicit scope promotion.",
+      "id": "DISCOVERY-SIGNIFICANCE"
+    },
+    {
+      "depends_on": [
+        "TRACE-LOCAL-AUDIT"
+      ],
+      "execute": "Reuse verified measured checkpoint campaign and decision-frame proofs to require equal budgets, copied evaluator authority, independent verification, safe regression and exact update evidence separately.",
+      "exit": "Checked original measured gain and bounded promotion remain separate from a valid isolated result.",
+      "id": "MEASURED-RSI-GAIN"
+    },
+    {
+      "depends_on": [
+        "INFERENCE-TARGETS"
+      ],
+      "execute": "Bind the W43 derivative, model-relation and long-horizon references and existing W38/W39 qubit scope to the W44 typed law and claim semantics. Address SCL-114 through SCL-118 positive, adverse and independent reference obligations per exact original context.",
+      "exit": "Original formal candidates retain the exact target and independent method for each frontier control.",
+      "id": "FRONTIER-BINDINGS"
+    }
+  ],
+  "scope": {
+    "contract": "geolean-statistical-program-request/1",
+    "depends_on": [],
+    "local_preceding": "GL-W44-PIL01-LOCAL-AUDIT",
+    "required_handoffs": [
+      "GL-W11-A01-HANDOFF",
+      "GL-W13-HANDOFF",
+      "GL-W38-A01-HANDOFF"
+    ],
+    "requirement": "Bind the complete language-level stochastic procedure to original law, scope, typed estimand, ordered random-state identities and attempts, numerical fallback, stopped or selected evaluation, dependence and risk.",
+    "reuse": [
+      "GeoLean.Statistics.StatisticalProcedureSource",
+      "GeoLean.Statistics.CompleteExecutionSource",
+      "GeoLean.Statistics.PredictableSequenceSource",
+      "GeoLean.Statistics.AdaptiveRiskUseSource",
+      "GeoLean.Scientific.Predicates.certifiedTrace",
+      "GeoLean.Dynamics.ScientificSchedule"
+    ],
+    "scope_boundary": "This slice owns the typed formal program, complete trace arithmetic and joint conditional theorem. SciCert owns language frontend, installed orchestration, actual-source execution and measured study qualification.",
+    "source": "lean/GeoLean/Statistics/StatisticalProgram.lean",
+    "task": "GL-W44-LANG01-SCOPE"
+  },
+  "trace_slices": [
+    {
+      "depends_on": [
+        "SCOPE"
+      ],
+      "execute": "Define exact frozen law, named stochastic roles, output type and complete ordered weighted ensemble slots. Bind raw stream keys and physical roots. For an IID claim require distinct registered origins and an independent warrant role; for a joint claim admit exact declared reuse.",
+      "exit": "Kernel proves frozen partition disjointness and forbids repeated physical streams under IID scope.",
+      "id": "CHANGE-01",
+      "minutes": 23
+    },
+    {
+      "depends_on": [
+        "CHANGE-01"
+      ],
+      "execute": "Bind one trace row to each frozen slot and stream. Require exact retained order, monotone exposure and disposition, type and stopping scope. Apply planned conservative full-range fallbacks to failed or unattempted slots.",
+      "exit": "No failed or unattempted slot can be deleted or silently assigned a successful output, and all such slots retain their frozen weights.",
+      "id": "TRACE-CHANGE-02",
+      "minutes": 24
+    },
+    {
+      "depends_on": [
+        "TRACE-CHANGE-02"
+      ],
+      "execute": "Prove exact weighted sum propagation over all retained slots and a same-law conditional bound. Connect IID mode to a real law-independence premise. Keep randomized observed summaries and conditional coverage distinct.",
+      "exit": "Kernel proves source-bound interval enclosure and no silent inference of actual sampling/independence.",
+      "id": "TRACE-CHANGE-03",
+      "minutes": 25
+    },
+    {
+      "depends_on": [
+        "TRACE-CHANGE-03"
+      ],
+      "execute": "Decode bounded original statistical program and complete trace files. Bind request, typed original law, ordering, random state, disposition and risk. Replay both source formats with observable exact interval and asymmetric failures.",
+      "exit": "Public original-byte certificates preserve the intended native proposition and exact trace.",
+      "id": "TRACE-CHANGE-04",
+      "minutes": 27
+    },
+    {
+      "depends_on": [
+        "TRACE-CHANGE-04"
+      ],
+      "execute": "Generate exact weighted finite or continuous shared-stream reference with completed and failed draws, distinct fixed and stopped routes, and an analytical report. Independently prove the enclosed target under exact source semantics.",
+      "exit": "Original traced arithmetic and conditional law proofs reproduce the intended estimates.",
+      "id": "TRACE-CHANGE-05",
+      "minutes": 25
+    },
+    {
+      "depends_on": [
+        "TRACE-CHANGE-05"
+      ],
+      "execute": "Reject missing failed draws, duplicate identity or IID stream root, future-data selection, changed stopping, weights, risks, sources, and promoted observed membership.",
+      "exit": "Typed adverse scenarios preserve exact positive and exploratory reports.",
+      "id": "TRACE-CHANGE-06",
+      "minutes": 22
+    },
+    {
+      "depends_on": [
+        "TRACE-CHANGE-06"
+      ],
+      "execute": "Pin and audit original program, trace, comparison controls and launched proof candidate. Record unresolved actual dependence, runtime and remaining language routes.",
+      "exit": "Local evidence completes the trace slice and records outstanding external premises.",
+      "id": "TRACE-LOCAL-AUDIT",
+      "minutes": 19
+    }
+  ]
+}

@@ -2242,8 +2242,13 @@ formal consumers and preserve original theorem statements and provenance.
   candidate binds 115 original artifacts, five original reports and
   27 typed refusals. Adverse spread, unresolved interim toxin and each
   independent formation endpoint remain explicit.
-- `GL-W44-LANG01-SCOPE` selects original statistical program and
-  complete observed trace correspondence for the next proof work.
+- `GL-W44-LANG01-SCOPE` selects original typed statistical programs,
+  frozen random-stream roles and complete realized traces. The
+  [statistical program ledger](../release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json)
+  gives task dependencies and the remaining inference, discovery, measured
+  gain and frontier bindings.
+- `GL-W44-LANG01-CHANGE-01` uses LANG01-SCOPE. Check disjoint original
+  roles, exact scheduled ensemble slots and shared or distinct stream roots.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
