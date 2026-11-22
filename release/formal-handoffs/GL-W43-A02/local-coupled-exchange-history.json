@@ -65,12 +65,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-A02-FIXTURE-POSITIVE"
+      "GL-W43-A02-FIXTURE-POSITIVE",
+      "GL-W43-A02-FIXTURE-NEGATIVE"
     ],
-    "exit_evidence": "Exact failure reasons for reordered inputs, chronological gap, horizon resource failure, false trace and insufficient directional bound.",
-    "procedure": "Reject reordered or missing stages, misidentified clock, validly paired gaps, unselected horizon and a total omitting the stale-interface contribution.",
-    "source": "tests/lean/accept/CoupledExchangeHistory.lean",
-    "task": "GL-W43-A02-FIXTURE-NEGATIVE"
+    "exit_evidence": "Commit-linked formal evidence and typed refusal results for the finite dynamic interface profile.",
+    "procedure": "Pin every verified source and fixture commit and inspect exact observed proof axioms and ordered scope. Preserve source authentication, units, continuous and long-horizon limits and the installed handoff dependencies.",
+    "source": "lean/GeoLean/Dynamics/CoupledExchangeHistory.lean",
+    "task": "GL-W43-A02-AUDIT"
   },
   "finite_reference_and_error_trace": {
     "audit": {
@@ -163,6 +164,129 @@
     "source_sha256": "sha256:48271b1a00382fe1483d9bf8abf2e600841a334126bcf89b7eb903af40c86071",
     "statement": "Exact initial discrepancy, solver residual and interface mismatch are independent nonnegative channels. The actual gain structure propagates each through both peer directions. The total is a valid bound on each component of the next exact-reference error.",
     "task": "GL-W43-A02-CHANGE-02"
+  },
+  "negative_original_exchange_controls": {
+    "audit": {
+      "GeoLean.CoupledExchangeHistoryFixture.amplified_interface_is_needed_for_actual_final_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CoupledExchangeHistoryFixture.checked_terminal_error_respects_selected_cap": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CoupledExchangeHistoryFixture.checked_trace_has_independent_reference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CoupledExchangeHistoryFixture.foreign_clock_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CoupledExchangeHistoryFixture.independently_matching_but_gapped_stage_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CoupledExchangeHistoryFixture.missing_stage_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CoupledExchangeHistoryFixture.original_two_stage_report_accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CoupledExchangeHistoryFixture.producer_omitted_interface_channel_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CoupledExchangeHistoryFixture.reversed_stage_order_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CoupledExchangeHistoryFixture.stale_delivery_and_solver_defect_are_distinct": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CoupledExchangeHistoryFixture.tighter_cap_that_drops_interface_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CoupledExchangeHistoryFixture.unselected_stage_horizon_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "7c59685f456c6f39a4766ae44b4773ac652ad93b",
+    "command": "lake env lean -j 1 --tstack=65536 --root=EVIDENCE -o W43ExchangeNegative.olean EVIDENCE/tests/lean/accept/CoupledExchangeHistory.lean",
+    "depends_on": [
+      "GL-W43-A02-FIXTURE-POSITIVE"
+    ],
+    "diagnostic_sha256": "sha256:e157f669f7941f5a0fc9ca99f47fca10554de28e93184d89cc6317ddbccd10a5",
+    "object_sha256": "sha256:8a3098929069df9afeee428c84d8c53d55fce3d06ca61f83dd2b46dd8f9718a9",
+    "scope": "Seven scoped controls refuse a foreign clock, reversed or incomplete source records, a jointly supplied chronology gap, an exceeded stage limit, a report dropping the stale-interface contribution, and the artificially tighter cap which that omitted channel would appear to permit.",
+    "source": "tests/lean/accept/CoupledExchangeHistory.lean",
+    "source_sha256": "sha256:851d99b1e554cb96ac1721baa595aebc9fdc3568a03c3e23fca7f2fb3961e504",
+    "task": "GL-W43-A02-FIXTURE-NEGATIVE"
   },
   "positive_two_stage_exchange": {
     "audit": {
