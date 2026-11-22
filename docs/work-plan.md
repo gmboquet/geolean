@@ -1334,8 +1334,11 @@ formal consumers and preserve original theorem statements and provenance.
   scientific error channels under their stated exact decomposition.
   Any unresolved contribution prevents a total result.
 - `GL-W41-A04-FIXTURE-POSITIVE` uses SCOPE and CHANGE-04.
-  Reconstruct the retained two-coordinate solver fixture from the
-  independently selected assembly and check its affine error budget.
+  The original two-coordinate assembly and exact affine output 21/11
+  bind the independently checked algebraic and total budgets.
+- `GL-W41-A04-FIXTURE-NEGATIVE` uses the positive fixture.
+  Keep the valid solver while changing the scientific source or
+  assembled problem, or by withholding an error witness.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

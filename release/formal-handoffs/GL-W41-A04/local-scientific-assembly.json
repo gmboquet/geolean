@@ -57,13 +57,11 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W41-A04-SCOPE",
+      "GL-W41-A04-FIXTURE-POSITIVE",
       "GL-W41-A04-CHANGE-04"
     ],
-    "exit_evidence": "Actual original solver replay and exact selected assembly, affine algebraic bound and full proof-backed budget.",
-    "procedure": "Independently assemble the retained original stable CSR problem, verify its raw solver and request, and attach a real scientific target for the tiny fixture with an exact affine output and explicit error witnesses.",
-    "source": "tests/lean/accept/ScientificSolverAssembly.lean",
-    "task": "GL-W41-A04-FIXTURE-POSITIVE"
+    "procedure": "Use the same original solver replay with independently changed source identity, reconstructed operator, load, or QoI. Refuse a separately valid different request and an unresolved scientific error channel.",
+    "task": "GL-W41-A04-FIXTURE-NEGATIVE"
   },
   "exact_assembled_affine_algebraic_allowance": {
     "audit": {
@@ -121,6 +119,67 @@
     "source_sha256": "sha256:767934a46add81ce20df8c11ebbf60f1b94e3397102241ae5c208174b0fc7275",
     "statement": "A replayed solver proves the selected scientific request only with exact original selected model, mesh, material, load and quantity identities, exact approximation reconstructed from the selected model, and exact replayed request. The full original solver consequences remain attached.",
     "task": "GL-W41-A04-CHANGE-01"
+  },
+  "positive_fixture": {
+    "audit": {
+      "GeoLean.ScientificSolverAssemblyFixture.exact_affine_target_value": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSolverAssemblyFixture.original_scientific_algebraic_radius": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSolverAssemblyFixture.original_scientific_assembly_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSolverAssemblyFixture.original_scientific_target_proved": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificSolverAssemblyFixture.original_scientific_total_error_checked": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "92021f606b844e7dc3ce09f4a7d2279ba9ed656f",
+    "command": "Under the pinned Lake environment and corresponding isolated GeoLean import tree, lean -j 1 -M 8192 --tstack=65536 --root=w41-evidence -o W41ScientificAssemblyPositive.olean w41-evidence/tests/lean/accept/ScientificSolverAssembly.lean",
+    "depends_on": [
+      "GL-W41-A04-SCOPE",
+      "GL-W41-A04-CHANGE-04"
+    ],
+    "diagnostic_sha256": "sha256:5a46d699f9a6a7e8f5d4aa80ed490d53131a6d0a463d898bde4b51208a7362d8",
+    "object_sha256": "sha256:5a2c0311da2f20d4797d8d5e22c07089b1130cde17f46e8f5af66830293e96c9",
+    "scope": "The independently reconstructed two-coordinate exact approximation matches the retained original solver and request. The affine target evaluates to 21/11 at the exact discrete solution, has a checked algebraic radius of 7, and joins the exact data difference and five zero proofs into a total error enclosure.",
+    "source": "tests/lean/accept/ScientificSolverAssembly.lean",
+    "source_sha256": "sha256:c08956d3bad19cb68e3dc491cb84f1f24f5b02c314536a3e17a9c528e71213b4",
+    "task": "GL-W41-A04-FIXTURE-POSITIVE"
   },
   "scope": {
     "base_solver_revision": "e7ea11d5a21cf1ce447b71833286a0bca3f7885b",
