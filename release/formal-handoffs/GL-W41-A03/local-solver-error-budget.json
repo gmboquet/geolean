@@ -1,0 +1,24 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W41-A03-SCOPE"
+    ],
+    "procedure": "Index each channel's bounded, exact-zero or unresolved evidence by its actual signed difference. Derive a numerical allowance only when the associated proposition is checked.",
+    "task": "GL-W41-A03-CHANGE-01"
+  },
+  "format": "geolean-local-solver-error-budget/1",
+  "scope": {
+    "contract": "scicert-solver-certificate/0.1",
+    "depends_on": [],
+    "obligation": "For the exact decomposition into data, algebraic, roundoff, quadrature, geometry, boundary and reconstruction differences, a total radius requires checked evidence for all seven. A zero entry must prove that its corresponding difference is zero. An unresolved contribution forbids total certification.",
+    "remaining": [
+      "A selected source-bound decomposition for the scientific target, with channel-specific physical premises.",
+      "Recorded performance on a selected representative large sparse input under independent runtime limits.",
+      "The upstream GL-W09-A01, GL-W10-A01, and GL-W12-A01 installed handoffs."
+    ],
+    "source": "lean/GeoLean/General/SolverCertificates.lean",
+    "source_revision": "c301094f8334c548e2c468421221a9bb8aba3f6c",
+    "source_sha256": "sha256:f3c0f707746048f3c4159f87c7b2783c996094cc7803ccecf12aa4806767ff8c",
+    "task": "GL-W41-A03-SCOPE"
+  }
+}

@@ -1265,6 +1265,12 @@ formal consumers and preserve original theorem statements and provenance.
   `GL-W39-A01-HANDOFF`, independent current approval and actual
   scoped applicability and method proofs for the selected regimes.
 
+- `GL-W41-A03-SCOPE` selects the seven fixed solver error channels and
+  their signed difference decomposition. Require actual evidence of each
+  contribution, including a proof for any zero.
+  [Solver error budget scope](../release/formal-handoffs/GL-W41-A03/local-solver-error-budget.json)
+- `GL-W41-A03-CHANGE-01` uses SCOPE. Index checked bounds, exact-zero
+  proofs and unresolved states by the actual signed difference.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
