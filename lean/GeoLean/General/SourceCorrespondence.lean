@@ -1,5 +1,6 @@
 import GeoLean.General.ScientificTypes
 import GeoLean.General.PhysicalChart
+import GeoLean.General.ScientificTypeSource
 import GeoLean.FEM.HDiv
 import GeoLean.FEM.P1WeakGradient
 import GeoLean.Scientific.MeasureSource
@@ -83,6 +84,34 @@ theorem VectorType.decodeOriginalBytes_sound {source bytes limits result}
     obtain ⟨_, _, _, _, exactType⟩ := decodeOriginal_exact selected
     exact ⟨exactCount, exactType.2.2.1, original, document, admitted, selected⟩
   · contradiction
+
+/-- Interpret the versioned scientific vector declaration using its exact named references. -/
+def VectorType.decodeDeclaration (source : SourceIndex) (original : GeoLean.Wire.Value) :
+    Option VectorType := do
+  let declaration ← ScientificTypeSource.vectorDeclaration? original
+  let unit ← GeoLean.Scientific.MeasureSource.dimension?
+    (.array (declaration.unit.map GeoLean.Wire.Value.integer))
+  check source declaration.length unit declaration.frame declaration.domain
+
+theorem VectorType.decodeDeclaration_exact {source original result}
+    (accepted : decodeDeclaration source original = some result) :
+    ∃ declaration,
+      ScientificTypeSource.vectorDeclaration? original = some declaration ∧
+      result.source = source ∧ result.length = declaration.length ∧
+      GeoLean.Scientific.Dimensions.integerWire result.unit = declaration.unit ∧
+      GeoLean.Scientific.Dimensions.integerWireBounded result.unit ∧
+      result.frame = declaration.frame ∧ result.domain = declaration.domain ∧
+      result.Carrier = (Fin declaration.length → ℚ) := by
+  simp [decodeDeclaration, Option.bind_eq_some_iff] at accepted
+  obtain ⟨declaration, originalRead, unit, parsed, checked⟩ := accepted
+  obtain ⟨sourceExact, length, unitExact, frame, domain, carrier⟩ := check_source checked
+  obtain ⟨encoded, bounded⟩ := GeoLean.Scientific.MeasureSource.integerDimension_exact.mp parsed
+  have injective : Function.Injective GeoLean.Wire.Value.integer := fun _ _ same =>
+    GeoLean.Wire.Value.integer.inj same
+  have exactAxes : declaration.unit = GeoLean.Scientific.Dimensions.integerWire unit :=
+    List.map_injective_iff.mpr injective (GeoLean.Wire.Value.array.inj encoded)
+  exact ⟨declaration, originalRead, sourceExact, length, unitExact ▸ exactAxes.symm,
+    unitExact ▸ bounded, frame, domain, carrier⟩
 
 /-- Every accepted contraction type has the exact tensor-vector output in its own carrier. -/
 theorem checked_tensor_contraction_values {tensor : TensorType} {vector result : VectorType}
@@ -484,6 +513,7 @@ theorem ingress_limits_exact (first second : IngressRoute)
 #print axioms checked_tensor_contraction_values
 #print axioms VectorType.decodeOriginal_exact
 #print axioms VectorType.decodeOriginalBytes_sound
+#print axioms VectorType.decodeDeclaration_exact
 #print axioms ConstitutiveLaw.fluxValue_coordinate
 #print axioms ConstitutiveLaw.checked_flux_values
 #print axioms SteadyConservation.residualValue_coordinate

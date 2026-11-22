@@ -413,13 +413,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-81",
-      "GL-W38-A01-CHANGE-84"
+      "GL-W38-A01-CHANGE-85"
     ],
-    "exit_evidence": "The versioned declaration preserves the exact parsed axes, nominal frame and domain and finite carrier under the original source index.",
-    "procedure": "Use the existing versioned scientific vector declaration adapter to connect its original named axes and references to the same finite vector semantics.",
-    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
-    "task": "GL-W38-A01-CHANGE-85"
+    "exit_evidence": "The exact versioned named declaration maps to the correct carrier and independently rejects a zero extent and bad reference.",
+    "procedure": "Replay the existing named scientific vector declaration. Pay attention to its same-basis exact references and positive finite allowed extent.",
+    "source": "tests/lean/accept/TypedTensorContraction.lean",
+    "task": "GL-W38-A01-CHANGE-86"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -4023,5 +4022,29 @@
     "source_sha256": "sha256:a816fbfc9b05c67cd8a599ef193922125fb1e074ec73b3f2b53f72d85bf13ba9",
     "statement": "The unit-scale root witness admits exactly the original bounded natural degree and seven bounded integer powers. Its returned coordinates are exactly the original in-bounds axes.",
     "task": "GL-W38-A01-CHANGE-32"
+  },
+  "versioned_scientific_vector_declaration": {
+    "audit": {
+      "GeoLean.General.VectorType.decodeDeclaration_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "3be666530d9aabaa885fec5c404db46616cc4b38",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38VersionedVectorDeclaration.olean PROJECT/lean/GeoLean/General/SourceCorrespondence.lean",
+    "compiled_object_sha256": "sha256:d0c5f119e33bb677fa6ecf826bb36991bcdb3f44b17a3894d7552f5b73c64503",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-81",
+      "GL-W38-A01-CHANGE-84"
+    ],
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "source_sha256": "sha256:743eab8a047197df05ce2860684bb14a511e3c002c3af2902199932d5fb432ec",
+    "statement": "The existing versioned named vector declaration selects the exact original source, extent, frame and domain, exact bounded SI axes and real declaration's finite rational vector carrier.",
+    "task": "GL-W38-A01-CHANGE-85"
   }
 }
