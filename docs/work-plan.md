@@ -1327,8 +1327,11 @@ formal consumers and preserve original theorem statements and provenance.
   the full original solver result. The composed replay distinguishes
   its refusals from mismatched scientific assembly.
 - `GL-W41-A04-CHANGE-03` uses CHANGE-02. Carry the original affine
-  quantity's proof-backed algebraic allowance through the same checked
-  assembly.
+  quantity's algebraic error proof and radius computed from the same
+  original weights and derived coordinate bound.
+- `GL-W41-A04-CHANGE-04` uses CHANGE-03 and `GL-W41-A03-CHANGE-02`.
+  Check the scientific quantity's exact decomposition and require
+  checked evidence for every nonalgebraic contribution.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

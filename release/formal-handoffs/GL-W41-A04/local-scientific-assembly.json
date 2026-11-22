@@ -24,11 +24,34 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W41-A04-CHANGE-03"
+    ],
+    "exit_evidence": "One exact selected scientific error decomposition and an aggregate enclosure only after every channel is checked.",
+    "procedure": "Use the exact affine algebraic allowance in the checked seven-channel decomposition for the selected reference and reported quantity. Keep an unresolved nonalgebraic contribution from producing any total budget.",
+    "source": "lean/GeoLean/General/ScientificSolverAssembly.lean",
+    "task": "GL-W41-A04-CHANGE-04"
+  },
+  "exact_assembled_affine_algebraic_allowance": {
+    "audit": {
+      "GeoLean.General.ScientificSolverAssembly.Checked.affineAlgebraicError_radius": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "8531d32bf6d7fc30a8ae24f8b3a507a04867ecc0",
+    "build_command": "In the pinned Lake environment and isolated GeoLean import tree, lean -j 1 --tstack=65536 --root=PROJECT/lean -o W41ScientificAffineError.olean PROJECT/lean/GeoLean/General/ScientificSolverAssembly.lean",
+    "compiled_object_sha256": "sha256:496d8cba08947b82154534736622737ef74400c3c7678501ed75d67e67d6a375",
+    "depends_on": [
       "GL-W41-A04-CHANGE-02"
     ],
-    "exit_evidence": "A proof-backed algebraic allowance for the exact selected affine quantity and same solution and candidate coordinates.",
-    "procedure": "Recover the original replay's affine QoI bound for the exact reconstructed scientific request and use that proof to supply its algebraic error channel.",
     "source": "lean/GeoLean/General/ScientificSolverAssembly.lean",
+    "source_sha256": "sha256:83b069d95d76f452002281b81bd98bd13cda4ac23a2fe4a7ec52fd755da20988",
+    "statement": "The preserved replay proves the signed algebraic error in the exact original affine quantity for the same solution and candidate. Its radius is the original weight L1 norm times the independently derived coordinate radius.",
     "task": "GL-W41-A04-CHANGE-03"
   },
   "format": "geolean-local-scientific-solver-assembly/1",
