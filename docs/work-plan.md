@@ -2032,9 +2032,12 @@ formal consumers and preserve original theorem statements and provenance.
   law, filtration and process are shared with the geometric variance
   declaration. Separate all-times and stopping proofs require the selected
   original scope and exact mathematical premises.
-- `GL-W44-A01-SEQUENCE-CHANGE-02` uses SEQUENCE-CHANGE-01. Decode the
-  two independent original byte documents and reuse the existing typed
-  predictable variance decoder and proof. Export strict source replay.
+- `GL-W44-A01-SEQUENCE-CHANGE-02` uses SEQUENCE-CHANGE-01. The public
+  source replay retains both strict original byte documents through the
+  typed variance claim and exact selected goal.
+- `GL-W44-A01-SEQUENCE-CHANGE-03` uses SEQUENCE-CHANGE-02. Prove the
+  nonconstant first continuous observation and future conditional zero
+  moments under the actual filtration and selected proxy schedule.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
