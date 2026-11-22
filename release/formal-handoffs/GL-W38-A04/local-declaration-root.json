@@ -1,4 +1,66 @@
 {
+  "affine_calculation_fixture": {
+    "audit": {
+      "GeoLean.AffineUnitSourceFixture.changed_calculation_origin_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AffineUnitSourceFixture.original_point_addition_has_real_meaning": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AffineUnitSourceFixture.unknown_calculation_operation_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AffineUnitSourceFixture.wrong_calculated_result_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "ce578d1c0c5a69caeda9f9816ea9b265b7007c7d",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38AffineCalculationFixture.olean tests/lean/accept/AffineUnitSource.lean",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-08"
+    ],
+    "diagnostic_sha256": "sha256:f9924dd7f78c8171946f23c595fabc48576956ca390de78f4bb64b51ea5631f4",
+    "matrix_sha256": "sha256:4b6b447833544deb30780ffc65085ade861cdd9847dbd4458f6fbc9a8fd699b5",
+    "object_sha256": "sha256:ff3dc48737a6d9ae6f5155923ab8537c411c98dde0b9cc3168bd36d1e45a8b36",
+    "original_sha256": {
+      "addition": "sha256:415f39182e546e997b7099b3d91f1ecf1ad6ed52b89f4bdff05e83db04784c81",
+      "changed_origin": "sha256:6e5f4763dd56e72eaa9a9b1c4382a3626fbebd8b4e866098235bd2e25c10051f",
+      "unknown_operation": "sha256:b434ab1840b00bd99309838093b9dd0ea3740ff6ae27049a2004996024cd2735",
+      "wrong_result": "sha256:6a55e15cc9ebbe7d44f5020bd2de9b650fa8bb069864483f2a9059c0da84d27f"
+    },
+    "reference_values": {
+      "difference": 6,
+      "point": 11,
+      "result": 17
+    },
+    "source": "tests/lean/accept/AffineUnitSource.lean",
+    "source_sha256": "sha256:d4c077a9259466a058b5057068068f86f63757f6aa89b7dbc335597970c003b0",
+    "task": "GL-W38-A04-CHANGE-09"
+  },
   "affine_calculation_root": {
     "audit": {
       "GeoLean.Scientific.MeasureSource.calculation_original_bytes_sound": {
@@ -97,12 +159,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-08"
+      "GL-W38-A04-CHANGE-09",
+      "GL-W38-A04-CHANGE-04",
+      "GL-W38-A01-CHANGE-44"
     ],
-    "exit_evidence": "Named real calculation and original arithmetic and typing controls.",
-    "procedure": "Check an original affine point plus a difference producing a point in the same origin. Run the actual calculation check and refuse a changed result, a changed origin and an unknown operation.",
-    "source": "tests/lean/accept/AffineUnitSource.lean",
-    "task": "GL-W38-A04-CHANGE-09"
+    "exit_evidence": "A machine-checked original-to-root vocabulary with explicit remaining substantive evidence.",
+    "procedure": "Resolve and compile Lean checks for every current declaration, adapter, and consumer root in the matrix. Replace relative labels with exact qualified names and retain the scope of each remaining binding.",
+    "source": "release/formal-handoffs/GL-W38-A04/declaration-root-matrix.json",
+    "task": "GL-W38-A04-CHANGE-10"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",

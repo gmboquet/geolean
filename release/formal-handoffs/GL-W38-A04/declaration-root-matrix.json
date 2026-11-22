@@ -89,9 +89,11 @@
         "MeasureSource.affineUnitBytes_exact",
         "MeasureSource.decodedUnit_reference_roundtrip",
         "MeasureSource.datum_exact",
-        "MeasureSource.datum_reference_source"
+        "MeasureSource.datum_reference_source",
+        "MeasureSource.calculation_original_source",
+        "MeasureSource.calculation_original_bytes_sound"
       ],
-      "open": "Bind all original operands and the result to the canonical calculation root and installed candidate."
+      "open": "Bind the exact installed original calculation request and physical interpretation to the same candidate."
     },
     {
       "constructor": "frame",
