@@ -126,7 +126,16 @@ private def publishedTarget (value : Value) : Option (Target × String) := do
   guard (support = target.canonicalSupport)
   return (target, ← digest? (← field? fields "identity"))
 
-private def checkDate (original : DateRow) (value : Value) : Option (String × String) := do
+structure DateCoordinates where
+  original : DateRow
+  identity : String
+  bp : Target
+  ce : Target
+  kiloyear : Target
+  roundtrip : Target
+
+/-- Retain the same four representations used by controlled-study replay. -/
+def checkDateCoordinates (original : DateRow) (value : Value) : Option DateCoordinates := do
   let row ← object? ["chronology_id", "partition", "shared_error_group", "bp_year", "ce_year",
     "bp_kiloyear", "roundtrip_bp_year", "target_identity", "observation_support_preserved"] value
   literal? original.name (← field? row "chronology_id")
@@ -145,7 +154,14 @@ private def checkDate (original : DateRow) (value : Value) : Option (String × S
   let kyrCE ← convert kyr ceYear
   guard (convert kyrCE bpYear = some roundtrip ∧ roundtrip = bp)
   guard (ce.key = bp.key ∧ kyr.key = bp.key)
-  return (original.name, bpId)
+  return ⟨original, bpId, bp, ce, kyr, roundtrip⟩
+
+private def checkDate (original : DateRow) (value : Value) : Option (String × String) :=
+  (checkDateCoordinates original value).map fun row => (row.original.name, row.identity)
+
+theorem checkDate_projection {original value row} (accepted : checkDateCoordinates original value = some row) :
+    checkDate original value = some (row.original.name, row.identity) := by
+  simp [checkDate, accepted]
 
 def replay (context : Value) (roster : Roster) : Option (List (String × String)) := do
   let .object fields := context | none
@@ -155,6 +171,8 @@ def replay (context : Value) (roster : Roster) : Option (List (String × String)
   let .array dates ← field? fields "chronology" | none
   guard (dates.length = roster.rows.length)
   (roster.rows.zip dates).mapM (fun (row, value) => checkDate row value)
+
+#print axioms checkDate_projection
 
 end EpochFrame
 
