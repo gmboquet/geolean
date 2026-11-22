@@ -1356,8 +1356,10 @@ formal consumers and preserve original theorem statements and provenance.
   nonnegative phases and conservation, and both phase errors are
   bounded by the declared residual tolerance over the denominator.
 - `GL-W41-PIL01-CHANGE-03` uses CHANGE-02. Check the independently
-  selected clock, regime, exact step and ordered events. Refuse an
-  interior switch in the single fixed-rate update.
+  selected original step, versioned regime, common clock and ordered
+  switch roster. Refuse a fixed-rate step with an interior switch.
+- `GL-W41-PIL01-CHANGE-04` uses CHANGE-03. Carry previous-state error
+  and the new residual through the same implicit denominator.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

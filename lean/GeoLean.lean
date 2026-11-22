@@ -36,6 +36,7 @@ import GeoLean.General.SolverCertificates
 import GeoLean.General.SolverSource
 import GeoLean.General.SolverReplay
 import GeoLean.General.ScientificSolverAssembly
+import GeoLean.General.ImplicitPhaseTransfer
 import GeoLean.General.AuthorityEffects
 import GeoLean.Historical.IdentificationWarrant
 import GeoLean.Historical.SharedStudyIdentification
