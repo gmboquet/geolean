@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A01-CONFORMAL-CHANGE-01"
+      "GL-W44-A01-CONFORMAL-CHANGE-02"
     ],
-    "exit_evidence": "A separate realized region certificate proving its membership exactly matches the observed conformal rule for every candidate response.",
-    "procedure": "Attach one ordered original residual per selected calibration source. Reuse the checked tied cutoff and rank semantics to verify both the finite region and full-set branch, adding the two distinct numerical margins only in the finite branch.",
+    "exit_evidence": "Both public replay entry points prove exact byte-document admission for the selected scope and their own conclusion format.",
+    "procedure": "Decode the original request and strictly separated conditional risk and observed-region reports. Return typed mismatches and retain both original byte decodes in the dependent certificates.",
     "source": "lean/GeoLean/Statistics/SplitConformalSource.lean",
-    "task": "GL-W44-A01-CONFORMAL-CHANGE-02"
+    "task": "GL-W44-A01-CONFORMAL-CHANGE-03"
   },
   "exact_split_roles_and_conditional_score_law": {
     "audit": {
@@ -40,6 +40,29 @@
     "task": "GL-W44-A01-CONFORMAL-CHANGE-01"
   },
   "format": "geolean-local-split-conformal/1",
+  "observed_cutoff": {
+    "audit": {
+      "GeoLean.Statistics.SplitConformalSource.ObservedCertificate.observed_region": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "75d3f14d2da858c2c90578867c81424a63be5578",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44ConformalObserved.olean PROJECT/lean/GeoLean/Statistics/SplitConformalSource.lean",
+    "compiled_object_sha256": "sha256:1512306ea75266b1568e60b60d206a3e5b5694d9dfe62c197078c74c50c10b74",
+    "depends_on": [
+      "GL-W44-A01-CONFORMAL-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Statistics/SplitConformalSource.lean",
+    "source_sha256": "sha256:22a7ac8de22638c6063fd9aa25bc8e3aba27ae4f031bbfd787ffdf393e43cfd7",
+    "statement": "The observed certificate preserves the selected ordered original calibration identities. The checked cutoff admits tied scores and the full-set rank, and the exact observed region is equivalent to the numerical split-rank decision using both registered numerical margins.",
+    "task": "GL-W44-A01-CONFORMAL-CHANGE-02"
+  },
   "scope": {
     "depends_on": [
       "GL-W44-A01-SEQUENCE-AUDIT"
