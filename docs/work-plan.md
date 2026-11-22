@@ -332,10 +332,15 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-REPLAY-NEGATIVE` records six refusals on the same
   candidate. It pins the changed graph digest and duplicate-context
   original, and confirms refusals at fuel three and the 128-byte limit.
-- `GL-W38-A01-AUDIT` uses both replay records. Compile explicit
-  signature checks for the exact syntax, original bytes, logical builder,
-  graph lookup and elaboration. Compare named axioms and record the
-  open scientific and installed obligations.
+- `GL-W38-A01-AUDIT` checks eight explicit signatures and eleven
+  fixture declarations for exact syntax, byte admission, logical
+  elaboration, and graph selection.
+  [Signature checks](../tests/lean/accept/StatementFuelSignatures.lean)
+- `GL-W38-A01-CHANGE-12` uses the scoped W38 and W04 audits.
+  In `TermUniqueness.lean`, characterize admission of a selected original
+  typed term by sufficient syntax fuel and successful guard discharge.
+  Use the exact wire decoder and existing typed-term uniqueness. Audit
+  the resulting equivalence before specializing it to a scientific atom.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
