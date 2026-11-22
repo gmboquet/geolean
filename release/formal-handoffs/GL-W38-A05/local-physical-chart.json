@@ -66,12 +66,12 @@
   "continuation": {
     "depends_on": [
       "GL-W38-A05-CHANGE-04",
-      "GL-W38-A05-CHANGE-06"
+      "GL-W38-A05-CHANGE-07"
     ],
-    "exit_evidence": "Lean proves the exact cancellation with the matrix from the original two-axis chart.",
-    "procedure": "Use the nonzero cast determinant to derive the inverse-transpose action on real finite-coordinate covectors. Prove that the adjoint of the original linear chart cancels that action for every real covector.",
+    "exit_evidence": "Audited Lean declarations return the original chart derivative and the exact composite derivative.",
+    "procedure": "Build the continuous linear part of the real affine chart. Show that its Fr\u00e9chet derivative is exactly this map at every point and apply the chain rule to a differentiable scalar field composed with the original chart.",
     "source": "lean/GeoLean/General/PhysicalChart.lean",
-    "task": "GL-W38-A05-CHANGE-07"
+    "task": "GL-W38-A05-CHANGE-08"
   },
   "finite_chart_matrix": {
     "audit": {
@@ -204,6 +204,30 @@
     "source_sha256": "sha256:573b96d1c68044c59f0ad0d041394e44eaef762b522266f5b1282f7b3bc2ef0f",
     "statement": "Composition of every Lebesgue-integrable real field with the exact affine chart on Fin 2 \u2192 \u211d is integrable, and its Bochner integral scales by the absolute inverse original determinant.",
     "task": "GL-W38-A05-CHANGE-06"
+  },
+  "real_covector_transport": {
+    "audit": {
+      "GeoLean.General.PhysicalChart.Chart.real_covector_pullback": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "644db11c2b5d16985bc6f3e8d8ee809ccab9f453",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ChartCovectorPinned.olean PROJECT/lean/GeoLean/General/PhysicalChart.lean",
+    "compiled_object_sha256": "sha256:97d05aea896388b724f7f8c4492982a6f6d02cd885ba4863e43af941035bef9c",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-04",
+      "GL-W38-A05-CHANGE-06"
+    ],
+    "source": "lean/GeoLean/General/PhysicalChart.lean",
+    "source_sha256": "sha256:eb05d7fe756c83015efbd54a31bc0a1589d6643838545fb8b6f4a2d8459b3a59",
+    "statement": "The transpose of the exact real chart matrix cancels its inverse transpose on every real reference covector. Invertibility follows from the determinant of the original rational chart.",
+    "task": "GL-W38-A05-CHANGE-07"
   },
   "scope": {
     "check": "W38-A05",

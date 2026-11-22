@@ -589,11 +589,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A05-CHANGE-06` proves integrability and the exact determinant
   factor for the real Lebesgue integral of an original chart pullback.
   The pinned local audit records its declaration and original source.
-- `GL-W38-A05-CHANGE-07` depends on CHANGE-04 and CHANGE-06. In
-  `lean/GeoLean/General/PhysicalChart.lean`, use the original nonzero
-  determinant to prove that the transpose of the real chart matrix
-  cancels its inverse transpose on any real covector. Audit the exact
-  declaration before using it in real gradient or operator transport.
+- `GL-W38-A05-CHANGE-07` proves that the transpose of the original
+  real chart matrix cancels its inverse transpose on every real covector.
+- `GL-W38-A05-CHANGE-08` depends on CHANGE-04 and CHANGE-07. In
+  `lean/GeoLean/General/PhysicalChart.lean`, use the continuous linear
+  map of the original real matrix as the Fréchet derivative of the
+  affine chart. Apply the chain rule to an actual differentiable scalar
+  field pulled back by the chart and audit both derivative declarations.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
