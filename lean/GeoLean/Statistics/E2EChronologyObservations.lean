@@ -1,5 +1,6 @@
 import GeoLean.Statistics.E2EFossilCounts
 import GeoLean.General.TemporalTargetSource
+import Mathlib.Probability.Distributions.Uniform
 import Mathlib.Tactic
 
 namespace GeoLean.Statistics.E2EChronologyObservations
@@ -40,6 +41,35 @@ def DateGroup.ageMass (group : DateGroup) : ℚ := 1 / (group.size : ℚ)
 def DateGroup.mean (group : DateGroup) : ℚ := (group.lower : ℚ) + ((group.size : ℚ)-1)/2
 
 def DateGroup.variance (group : DateGroup) : ℚ := ((group.size : ℚ)^2 - 1)/12
+
+def DateGroup.ageAt (group : DateGroup) (index : Fin group.size) : ℝ :=
+  (group.lower : ℝ) + (index.val : ℝ)
+
+/-- The controlled original group uses a uniform draw over its inclusive integer band. -/
+noncomputable def DateGroup.ageIndexPMF (group : DateGroup) : PMF (Fin group.size) :=
+  letI : Nonempty (Fin group.size) := ⟨⟨0, by simp [DateGroup.size]⟩⟩
+  PMF.uniformOfFintype _
+
+noncomputable def DateGroup.agePMF (group : DateGroup) : PMF ℝ :=
+  group.ageIndexPMF.map group.ageAt
+
+theorem DateGroup.ageIndexPMF_mass (group : DateGroup) (index : Fin group.size) :
+    group.ageIndexPMF index = (group.size : ENNReal)⁻¹ := by
+  letI : Nonempty (Fin group.size) := ⟨⟨0, by simp [DateGroup.size]⟩⟩
+  simp [DateGroup.ageIndexPMF]
+
+theorem DateGroup.agePMF_support {group : DateGroup} (ordered : group.lower ≤ group.upper) :
+    group.agePMF.support ⊆ Set.Icc (group.lower : ℝ) (group.upper : ℝ) := by
+  intro age supported
+  rw [DateGroup.agePMF, PMF.support_map] at supported
+  obtain ⟨index, _, rfl⟩ := supported
+  have inside : index.val < group.upper - group.lower + 1 := index.isLt
+  constructor
+  · unfold DateGroup.ageAt
+    exact le_add_of_nonneg_right (Nat.cast_nonneg _)
+  · have exactUpper : group.lower + index.val ≤ group.upper := by omega
+    unfold DateGroup.ageAt
+    exact_mod_cast exactUpper
 
 def Roster.fittedScale (roster : Roster) : ℚ :=
   ((roster.groups.filter fun group => group.partition != "confirmation").map DateGroup.ageMass).prod
@@ -82,10 +112,13 @@ def comesFrom (roster : Roster) (fossils : List OriginalCountRow) : Bool :=
   fossils.all fun fossil => roster.rows.any fun date =>
     date.name == fossil.observation.ageGroup && date.group.partition == fossil.observation.partition
 
+#print axioms DateGroup.ageIndexPMF_mass
+#print axioms DateGroup.agePMF_support
+
 namespace EpochFrame
 
 open GeoLean.General.TemporalTargetSource
-  (Axis Target TargetKey decodeTarget decodeTarget_valid decodeInterval digest? timeDimension convert)
+  (Axis Interval Target TargetKey decodeTarget decodeTarget_valid decodeInterval digest? timeDimension convert)
 
 private def bpPin := "sha256:55032b0cc6f533ede920ba2dda5ef7a93a68f170047f20f62c8b3c7cf08b445b"
 private def bpYear : Axis := ⟨"BP1950-year/v1", .year, .reverse, 1950, bpPin⟩
@@ -203,6 +236,16 @@ theorem DateCoordinates.real_support {original : DateRow} (checked : DateCoordin
   · rw [checked.kiloyear.realSupport_canonical checked.kiloyear_valid.2.2.1,
       checked.bp.realSupport_canonical checked.bp_valid.2.2.1, kiloyear]
 
+theorem DateCoordinates.original_age_law {original : DateRow} (checked : DateCoordinates original) :
+    checked.bp.axis = some bpYear ∧ original.group.agePMF.support ⊆ checked.bp.support.realSupport := by
+  have ordered := checked.bp_valid.2.2.1
+  rw [checked.bp_exact] at ordered ⊢
+  change (original.group.lower : ℚ) ≤ (original.group.upper : ℚ) at ordered
+  have naturalOrder : original.group.lower ≤ original.group.upper := by exact_mod_cast ordered
+  refine ⟨rfl, ?_⟩
+  simpa only [originalTarget, Interval.realSupport, Rat.cast_natCast] using
+    DateGroup.agePMF_support naturalOrder
+
 private structure DateInputs (roster : Roster) where
   rows : List (DateRow × Value)
   original : rows.map Prod.fst = roster.rows
@@ -315,6 +358,7 @@ theorem replayOriginalCoordinates_support {roster bytes limits results}
 #print axioms checkDate_projection
 #print axioms DateCoordinates.canonical_support
 #print axioms DateCoordinates.real_support
+#print axioms DateCoordinates.original_age_law
 #print axioms replayCoordinates_projection
 #print axioms replayCoordinates_original_order
 #print axioms replayCoordinates_actual_support

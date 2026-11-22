@@ -889,8 +889,11 @@ formal consumers and preserve original theorem statements and provenance.
   The local audit records seven exact original context, roster, and
   date-support declarations and the independent hostile controls.
 - `GL-W38-E2E01-CHANGE-09` depends on CHANGE-06 and CHANGE-08.
-  In `Statistics/E2EChronologyObservations.lean`, bind an actual
-  selected finite age law to the exact original group and calendar axes.
+  The original group has an actual finite uniform age law with exact
+  mass and support in the accepted original BP band.
+- `GL-W38-E2E01-CHANGE-10` depends on CHANGE-04 and CHANGE-09.
+  Retain the accepted CE and kiloyear coordinate conversions and prove
+  both preserve the canonical measure of the actual original group law.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.
