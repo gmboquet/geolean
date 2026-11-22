@@ -117,6 +117,39 @@ def TensorType.contract (tensor : TensorType) (vector : VectorType)
   domain := tensor.rowDomain
   length_positive := tensor.rows_positive
 
+/-- Check the complete original column signature before returning a result type. -/
+def TensorType.contract? (tensor : TensorType) (vector : VectorType) : Option VectorType :=
+  if alignment : tensor.columnFrame = vector.frame ∧ tensor.columnDomain = vector.domain ∧
+      tensor.columns = vector.length then
+    some (tensor.contract vector alignment.1 alignment.2.1 alignment.2.2)
+  else none
+
+theorem TensorType.contract_exact {tensor : TensorType} {vector result : VectorType} :
+    tensor.contract? vector = some result ↔
+      ∃ (frame : tensor.columnFrame = vector.frame) (domain : tensor.columnDomain = vector.domain)
+        (extent : tensor.columns = vector.length),
+        tensor.contract vector frame domain extent = result := by
+  unfold TensorType.contract?
+  split
+  · rename_i alignment
+    simp only [Option.some.injEq]
+    constructor
+    · intro selected
+      exact ⟨alignment.1, alignment.2.1, alignment.2.2, selected⟩
+    · rintro ⟨_, _, _, selected⟩
+      exact selected
+  · rename_i mismatch
+    simp only [reduceCtorEq, false_iff]
+    rintro ⟨frame, domain, extent, _⟩
+    exact mismatch ⟨frame, domain, extent⟩
+
+theorem TensorType.contract_accepts {tensor : TensorType} {vector : VectorType} :
+    (tensor.contract? vector).isSome = true ↔
+      tensor.columnFrame = vector.frame ∧ tensor.columnDomain = vector.domain ∧
+        tensor.columns = vector.length := by
+  unfold TensorType.contract?
+  split <;> simp_all
+
 theorem TensorType.contract_unit (tensor : TensorType) (vector : VectorType)
     (frame_equal : tensor.columnFrame = vector.frame)
     (domain_equal : tensor.columnDomain = vector.domain)
@@ -946,6 +979,8 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms TensorType.apply_add
 #print axioms TensorType.contractValue_coordinate
 #print axioms TensorType.contract_indices
+#print axioms TensorType.contract_exact
+#print axioms TensorType.contract_accepts
 #print axioms RectangularDomain.mem_membership
 #print axioms PhysicalChart.coordinateVector_zero
 #print axioms ResolvedAffineUnit.point_valid

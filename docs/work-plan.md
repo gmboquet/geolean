@@ -414,10 +414,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-36` proves that typed contraction retains the
   original tensor source and row indices, with the canonical product
   dimension.
-- `GL-W38-A01-CHANGE-37` uses CHANGE-35 and CHANGE-36. In
-  `General/ScientificTypes.lean`, add a total type checker for original
-  input frame, domain, and extent. Prove exact output admission and
-  refusal of mismatches.
+- `GL-W38-A01-CHANGE-37` adds `TensorType.contract?`. Its proofs
+  require exactly the checked frame, domain, and extent and select the
+  existing typed result.
+- `GL-W38-A01-CHANGE-38` uses CHANGE-35 through CHANGE-37. In
+  `TypedTensorContraction.lean`, check a 2-by-2 contraction and exact
+  result dimension. Independently change the input frame, domain, and
+  extent and audit each refusal.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
