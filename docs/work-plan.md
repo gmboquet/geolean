@@ -1033,8 +1033,10 @@ formal consumers and preserve original theorem statements and provenance.
   The matching original date and selected registration instantiate the
   measure round trip for the original finite calendar age law.
 - `GL-W38-E2E01-CHANGE-23` depends on CHANGE-14, CHANGE-18 and
-  CHANGE-22. Audit original chronology and calibrated model evidence
-  and record remaining physical fields and composed-study premises.
+  CHANGE-22. The scoped audit records the original joint age law,
+  registered model-time inverses, exact support and measure recovery.
+  The selected spatial fields, installed study and `GL-W04-A01-HANDOFF`
+  still gate candidate publication.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.
