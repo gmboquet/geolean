@@ -1239,8 +1239,9 @@ formal consumers and preserve original theorem statements and provenance.
   or profile version is refused independently. The changed target still
   carries a valid proof.
 - `GL-W40-LANG01-AUDIT` requires positive and negative replay.
-  Match the source and fixture declarations and record the selected
-  environment and remaining installed premises.
+  The local audit records the exact proof binding, independent changed
+  fields, and selected GeoLean environment. The independent installed
+  consumer and `GL-W39-A01-HANDOFF` are open for the candidate handoff.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
