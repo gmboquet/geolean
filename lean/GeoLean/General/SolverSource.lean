@@ -39,6 +39,11 @@ theorem decodeCSR_exact {bits : Nat} {value : Value} {data : CSR} :
       rows, rowsFound, _, rowsRead, columns, columnsFound, _, columnsRead, values, valuesFound,
       valuesRead, valid, rfl, rfl, rfl⟩
 
+theorem decodeCSR_row_unique {bits value data} (decoded : decodeCSR bits value = some data) (row : Fin data.n) :
+    ((data.row row.val).map Prod.fst).Nodup := by
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, ordered⟩ := (decodeCSR_exact.mp decoded).1
+  exact (ordered row).imp Nat.ne_of_lt
+
 def decodeQoi (bits : Nat) : Value → Option (Option Affine)
   | .null => some none
   | value => do
@@ -146,6 +151,26 @@ def decodeClaim (bits : Nat) (value : Value) : Option Claim := do
   let radius ← rational? bits (← field? fields "coordinate_radius")
   some ⟨approximation, radius⟩
 
+theorem decodeClaim_operator_source {bits value request} (decoded : decodeClaim bits value = some request) :
+    ∃ fields operator,
+      object? ["format", "operator", "rhs", "candidate", "qoi", "coordinate_radius"] value = some fields ∧
+      field? fields "operator" = some operator ∧ decodeCSR bits operator = some request.approximation.operator := by
+  simp [decodeClaim, decodeApproximation, Option.bind_eq_some_iff] at decoded
+  obtain ⟨fields, opened, _, _, _, _, approximation, _, _, _, _, rfl⟩ := decoded
+  obtain ⟨operator, present, data, parsed, _, _, _, _, _, _, _, _, _, _, _, _, _, rfl⟩ := approximation
+  exact ⟨fields, operator, opened, present, parsed⟩
+
+/-- The original request bytes supply the exact sparse operator used by the claim. -/
+theorem decodeClaim_operator_bytes {bits bytes limits request}
+    (decoded : decodeBytes (decodeClaim bits) bytes limits = some request) :
+    ∃ value fields operator,
+      Grammar.ByteDocument bytes value ∧ Grammar.Admissible limits bytes value ∧
+      object? ["format", "operator", "rhs", "candidate", "qoi", "coordinate_radius"] value = some fields ∧
+      field? fields "operator" = some operator ∧ decodeCSR bits operator = some request.approximation.operator := by
+  obtain ⟨value, document, admissible, claim⟩ := decodeBytes_sound decoded
+  obtain ⟨fields, operator, opened, present, parsed⟩ := decodeClaim_operator_source claim
+  exact ⟨value, fields, operator, document, admissible, opened, present, parsed⟩
+
 def Meaning (packet request : List UInt8) (limits : Limits) (bits : Nat) (requested : Claim) : Prop :=
   ∃ source goal data eta,
     Grammar.ByteDocument packet source ∧ Grammar.Admissible limits packet source ∧
@@ -189,5 +214,8 @@ theorem OriginalCertificate.sound {packet request limits bits requested}
 #print axioms meaning_sound
 #print axioms OriginalCertificate.sound
 #print axioms decodeCSR_exact
+#print axioms decodeCSR_row_unique
+#print axioms decodeClaim_operator_source
+#print axioms decodeClaim_operator_bytes
 
 end GeoLean.General.SolverSource
