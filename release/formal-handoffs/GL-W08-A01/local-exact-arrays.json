@@ -16,12 +16,12 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W08-A01-CHANGE-01"
+      "GL-W08-A01-CHANGE-02"
     ],
-    "exit_evidence": "A named enclosure admission theorem audited with lake build +GeoLean.Wire.IEEE.",
-    "procedure": "Prove enclosure admission in both directions using finite endpoints, exact directed bit words, and rational containment.",
-    "source": "lean/GeoLean/Wire/IEEE.lean",
-    "task": "GL-W08-A01-CHANGE-02"
+    "exit_evidence": "An audited exact sparse wire admission theorem from lake build +GeoLean.General.SolverSource.",
+    "procedure": "Prove both directions of decodeCSR admission for the exact original fields, dimension, row offsets, column indices, rational values, and CSR.Valid.",
+    "source": "lean/GeoLean/General/SolverSource.lean",
+    "task": "GL-W08-A01-CHANGE-03"
   },
   "contract": [
     "binary32",
@@ -31,9 +31,46 @@
   "depends_on": [
     "GL-W08-A01-SCOPE"
   ],
+  "enclosure": {
+    "audit": {
+      "GeoLean.Wire.IEEE.checkEnclosure_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Wire.IEEE.decode_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "fb4df683bd27df94cebf17668511d4807be19876",
+    "build_command": "lake build +GeoLean.Wire.IEEE",
+    "compiled_object_sha256": "sha256:67aee5b9ecf0d5ecdef4ac2d72ccc474a88a3a08762efd4518ec425e7346e8a0",
+    "depends_on": [
+      "GL-W08-A01-CHANGE-01"
+    ],
+    "fixture": {
+      "command": "lake env lean -j 1 --tstack=65536 tests/lean/accept/SignedIEEE.lean",
+      "object_sha256": "sha256:c580ad03da79c85d5f26d21a7f00bb51807f8239e4ade8315c30b0d788431d17",
+      "source": "tests/lean/accept/SignedIEEE.lean",
+      "source_sha256": "sha256:418d7b71621f92072f31038ea6e6abbc3a7acb23e5da499c0fa0b657ee07543e"
+    },
+    "source": "lean/GeoLean/Wire/IEEE.lean",
+    "source_sha256": "sha256:14fd32f1d113ba71ee056ed1140798f9cf275b2daff12194bbb40953ca1bccdd",
+    "statement": "Acceptance is equivalent to exact directed words with finite signed rational endpoints containing the requested rational value.",
+    "task": "GL-W08-A01-CHANGE-02"
+  },
   "format": "geolean-local-exact-arrays/1",
   "remaining_obligations": [
-    "Exact finite enclosure admission",
     "Exact sparse field decoding and operator binding",
     "Installed SciCert cross-platform correspondence"
   ],
