@@ -1,4 +1,4 @@
-import GeoLean.Wire.Scientific.Claims.ClaimCompleteness
+import GeoLean.Wire.Scientific.Claims.PropositionElaboration
 
 namespace GeoLean.StatementSyntaxFuelFixture
 
@@ -43,10 +43,37 @@ theorem tight_original_byte_limit_refused :
     (Fields.decodeBytes (decodeStatement 4) (bytes original) {limits with bytes := 128}).isNone = true :=
   by decide +kernel
 
+private theorem nested_statement_logical : LogicalProposition statement.proposition := by
+  apply LogicalProposition.universal
+  apply LogicalProposition.conjunction
+  intro p member
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at member
+  rcases member with rfl | rfl
+  · exact .truth
+  · exact .implication .falsity .truth
+
+theorem exact_fuel_elaborates_original :
+    (elaborateProposition 4 [] statement.context statement.proposition).isSome = true := by
+  apply (elaborateLogical_exact nested_statement_logical).mpr
+  refine ⟨by decide +kernel, ?_⟩
+  rw [nested_statement_height]
+  decide
+
+theorem insufficient_elaboration_fuel_refused :
+    (elaborateProposition 3 [] statement.context statement.proposition).isSome = false := by
+  cases accepted : (elaborateProposition 3 [] statement.context statement.proposition).isSome with
+  | false => rfl
+  | true =>
+    have enough := ((elaborateLogical_exact nested_statement_logical).mp accepted).2
+    rw [nested_statement_height] at enough
+    omega
+
 #print axioms nested_statement_height
 #print axioms exact_fuel_accepts_original
 #print axioms insufficient_fuel_refused
 #print axioms duplicate_context_information_refused
 #print axioms tight_original_byte_limit_refused
+#print axioms exact_fuel_elaborates_original
+#print axioms insufficient_elaboration_fuel_refused
 
 end GeoLean.StatementSyntaxFuelFixture
