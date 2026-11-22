@@ -1,0 +1,129 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W44-PIL01-SCOPE"
+    ],
+    "exit_evidence": "Kernel proof binds eligible original roles and protected physical identities with distinct regime, lead and event/no-event labels.",
+    "procedure": "Define mandatory per-domain endpoint roles and the exact prospective whole-block support registry. Prove role completeness and no duplicate protected block counting.",
+    "source": "lean/GeoLean/Statistics/PilotEndpointRisk.lean",
+    "task": "GL-W44-PIL01-CHANGE-01"
+  },
+  "format": "geolean-local-pilot-endpoint-risk-work/1",
+  "scope": {
+    "contract": "geolean-pilot-endpoint-risk-request/1",
+    "depends_on": [],
+    "external_scope": "Actual adopted endpoint and support originals, independent field and producer observations, proof of physical dependence structure and calibration, named power justification and qualified installed replay remain separate.",
+    "local_preceding": "GL-W44-SCI01-LOCAL-AUDIT",
+    "qualified_handoff_prerequisites": [
+      "GL-W11-A01-HANDOFF",
+      "GL-W13-HANDOFF",
+      "GL-W38-A01-HANDOFF"
+    ],
+    "requirement": "Keep each pilot endpoint and regime separate, charged on the exact jointly selected law and held-out whole-site or whole-event support. Require independent minimum support, frozen timing and calibrated evidence. Preserve adverse, ambiguous and insufficient cases without allowing compensation by another endpoint.",
+    "reuse": [
+      "GeoLean.Statistics.JointRiskProfileSource",
+      "GeoLean.Statistics.DependentRiskSource",
+      "GeoLean.Statistics.CheckpointCampaign.Roster",
+      "GeoLean.Statistics.CompleteExecution"
+    ],
+    "scope_by_domain": {
+      "carbon": [
+        "closing stock",
+        "directed flux"
+      ],
+      "flooding": [
+        "hydrologic extreme"
+      ],
+      "harmful_algal_blooms": [
+        "species by original lead",
+        "toxin by original lead",
+        "paired no-event control"
+      ],
+      "history": [
+        "historical prediction"
+      ],
+      "operations": [
+        "resource/operating risk"
+      ],
+      "petroleum_formation": [
+        "reservoir charge",
+        "distinct dry-hole endpoint"
+      ],
+      "river_formation": [
+        "pathway",
+        "timing"
+      ],
+      "wildfire": [
+        "occurrence with no-event controls",
+        "conditional spread"
+      ]
+    },
+    "source": "lean/GeoLean/Statistics/PilotEndpointRisk.lean",
+    "task": "GL-W44-PIL01-SCOPE"
+  },
+  "slices": [
+    {
+      "depends_on": [
+        "SCOPE"
+      ],
+      "execute": "Define typed scientific domains, mandatory separate endpoint roles, physical whole-block originals, regime, lead time and event-control labels. Check original held-out identity, uniqueness and required endpoint family coverage.",
+      "exit": "Exact proof distinguishes each required role and proves no protected physical block is counted twice.",
+      "id": "CHANGE-01",
+      "minutes": 24
+    },
+    {
+      "depends_on": [
+        "CHANGE-01"
+      ],
+      "execute": "Bind frozen procedure, independently selected power/threshold and proof-evidence profile. Compute separate exact lower/upper threshold verdicts with positive eligibility only for sufficient whole blocks, registered event/no-event strata and accepted frequentist evidence.",
+      "exit": "Pass, adverse and open outcomes remain exact. A posterior-only, interim or insufficient result cannot qualify.",
+      "id": "CHANGE-02",
+      "minutes": 24
+    },
+    {
+      "depends_on": [
+        "CHANGE-02"
+      ],
+      "execute": "Reuse the original same-law risk union for calibration, numerical, rare-event, execution and selection threats. Apply it to all endpoint interval decisions and prove that any passing portfolio meets every endpoint target outside the declared failure union.",
+      "exit": "One conditional proof retains per-endpoint scientific units and never compensates a failed endpoint with a different one.",
+      "id": "CHANGE-03",
+      "minutes": 25
+    },
+    {
+      "depends_on": [
+        "CHANGE-03"
+      ],
+      "execute": "Implement strict original-byte selection and observed report replay binding all endpoints, protected physical supports, adopted procedure, numeric results and conditional risk.",
+      "exit": "Public replay binds exact bytes and distinguishes synthetic mathematical success from field authorization.",
+      "id": "CHANGE-04",
+      "minutes": 27
+    },
+    {
+      "depends_on": [
+        "CHANGE-04"
+      ],
+      "execute": "Replay representative original wildfire occurrence/spread and HAB species/toxin cases with separate lead, support and no-event controls. Add original narrow river and reservoir comparisons and an adverse portfolio despite strong peers.",
+      "exit": "Original arithmetic and conditional whole-event coverage retain every independent domain result.",
+      "id": "CHANGE-05",
+      "minutes": 26
+    },
+    {
+      "depends_on": [
+        "CHANGE-05"
+      ],
+      "execute": "Reject repeated physical units, scored interim stopping, omitted adverse or no-event endpoints, overclaimed posterior coverage, insufficient power and changed original targets or risk.",
+      "exit": "Typed controls and positives preserve every frozen scientific criterion.",
+      "id": "CHANGE-06",
+      "minutes": 24
+    },
+    {
+      "depends_on": [
+        "CHANGE-06"
+      ],
+      "execute": "Audit candidate, original input digests, resource/candidate scopes and independent interval and risk arithmetic, with actual field adoption dependencies.",
+      "exit": "Exact standalone proof-and-reference evidence with named external pilot requirements.",
+      "id": "LOCAL-AUDIT",
+      "minutes": 20
+    }
+  ]
+}

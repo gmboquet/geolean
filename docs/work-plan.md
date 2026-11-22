@@ -2216,8 +2216,13 @@ formal consumers and preserve original theorem statements and provenance.
   files and independent arithmetic confirm both reports, shared
   original ages, the late selected miss and 27 rejection controls.
   Actual-study law and source correspondence remain separate premises.
-- `GL-W44-PIL01-SCOPE` selects per-endpoint dependent-risk and eligibility
-  proofs for prospective whole-event and whole-site pilots.
+- `GL-W44-PIL01-SCOPE` selects the per-endpoint dependent risk and
+  prospective whole-event or whole-site evidence route. The
+  [pilot endpoint ledger](../release/formal-handoffs/GL-W44-PIL01/local-pilot-endpoint-risk.json)
+  specifies frozen criteria, separate decisions, conditional risk and audit.
+- `GL-W44-PIL01-CHANGE-01` uses PIL01-SCOPE. Define the required endpoint
+  roles and prove distinct original whole-block support, with exact regime,
+  lead and event/no-event labels.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
