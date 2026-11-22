@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-TRACE-CHANGE-03"
+      "GL-W44-LANG01-TRACE-CHANGE-04"
     ],
-    "exit_evidence": "Source replay produces independently indexed exact originals and only the committed conditional scope, with typed refusals for changed source or arithmetic.",
-    "procedure": "Decode the original selected typed request, original complete trace and separate reported interval/risk bytes. Check the exact original trace binding, all source roles, weighted interval and every retained slot.",
-    "source": "lean/GeoLean/Statistics/StatisticalProgramReplay.lean",
-    "task": "GL-W44-LANG01-TRACE-CHANGE-04"
+    "exit_evidence": "Both original reports replay with the full frozen weighted denominator and independently justified law-specific risk.",
+    "procedure": "Generate fixed and registered stopped originals with one source shared by named streams, a numerical failure, an unattempted slot, and exact weighted reports. Prove the reports under a continuous shared-draw interpretation and a measurable stopping rule.",
+    "source": "tests/lean/accept/StatisticalProgram.lean",
+    "task": "GL-W44-LANG01-TRACE-CHANGE-05"
   },
   "format": "geolean-local-statistical-program-work/1",
   "frozen_stochastic_roles_and_streams": {
@@ -57,6 +57,38 @@
     "source_sha256": "sha256:9d4b3db2fe5018dd04c386ea0a92fc94d3eb8299df31894fa535337a361f049d",
     "statement": "The original program binds one law, typed estimand, scope and frozen partition, plus an ordered ensemble of nonnegative normalized weights. Each slot resolves to one exact named stream and a held-out original, with its complete fallback band. Independent shape requires distinct physical stream roots and draw coordinates; the later probability interpretation supplies separate actual independence evidence.",
     "task": "GL-W44-LANG01-CHANGE-01"
+  },
+  "original_request_trace_report": {
+    "audit": {
+      "GeoLean.Statistics.StatisticalProgramReplay.OriginalCertificate.conditional_failure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.StatisticalProgramReplay.OriginalCertificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d1dbd2c96e1c9a89bc9469a384e42945471b50a7",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44StatisticalProgramReplay.olean PROJECT/lean/GeoLean/Statistics/StatisticalProgramReplay.lean",
+    "compiled_object_sha256": "sha256:007694ea401cb019239709036acd6dfe7f11d9d2f6a11d6a6b52be36c845eb2d",
+    "depends_on": [
+      "GL-W44-LANG01-TRACE-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Statistics/StatisticalProgramReplay.lean",
+    "source_sha256": "sha256:a6ac3218a3083ad82d60c6d042b0cf3c4d0387aa3ca32eb50b68fe5baeba8a1b",
+    "statement": "A strict bounded decoder retains the original typed declaration, all original attempted and pending rows, the selected trace identity and length, and the exact reported weighted band, retained count and allocated conditional risk. The conditional theorem uses the selected stochastic interpretation under the same law. Original SHA-256 authentication remains a host premise.",
+    "task": "GL-W44-LANG01-TRACE-CHANGE-04"
   },
   "original_total_trace_and_state": {
     "audit": {
