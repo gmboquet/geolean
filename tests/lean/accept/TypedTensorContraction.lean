@@ -67,6 +67,29 @@ theorem changed_extent_refused :
     (tensor.contract? {vector with length := 3, length_positive := by decide}).isNone = true := by
   decide +kernel
 
+private def shear : DifferenceTransform 2 where
+  matrix := ![![1, 1], ![0, 1]]
+  inverse := ![![1, -1], ![0, 1]]
+  left_inverse := by
+    intro i j
+    fin_cases i <;> fin_cases j <;> decide +kernel
+  right_inverse := by
+    intro i j
+    fin_cases i <;> fin_cases j <;> decide +kernel
+
+theorem shear_preserves_exact_rational_coordinates :
+    shear.apply ![2, 3] = ![5, 3] ∧ shear.reverse.apply ![5, 3] = ![2, 3] := by
+  constructor
+  · ext i
+    fin_cases i <;> decide +kernel
+  · ext i
+    fin_cases i <;> decide +kernel
+
+theorem shear_round_trips_on_original_values :
+    shear.reverse.apply (shear.apply ![2, 3]) = ![2, 3] ∧
+      shear.apply (shear.reverse.apply ![5, 3]) = ![5, 3] :=
+  ⟨shear.reverse_apply_apply _, shear.apply_reverse_apply _⟩
+
 #print axioms original_vector_check_retains_indices_and_carrier
 #print axioms zero_original_vector_extent_refused
 #print axioms contraction_selects_exact_type
@@ -74,5 +97,7 @@ theorem changed_extent_refused :
 #print axioms changed_frame_refused
 #print axioms changed_domain_refused
 #print axioms changed_extent_refused
+#print axioms shear_preserves_exact_rational_coordinates
+#print axioms shear_round_trips_on_original_values
 
 end GeoLean.TypedTensorContractionFixture
