@@ -157,7 +157,7 @@ instance (target : Target) : Decidable target.Valid := by
   unfold Target.Valid
   cases target.kind <;> infer_instance
 
-def decodeTarget (value : Value) : Option Target := do
+private def decodeTargetFields (value : Value) : Option Target := do
   let fields ← object? ["id", "kind", "dimension", "scale", "axis", "support", "operator"] value
   let identifier ← identifier? (← field? fields "id")
   let kind ← decodeKind (← field? fields "kind")
@@ -171,8 +171,10 @@ def decodeTarget (value : Value) : Option Target := do
     | .averagedState, operator => do some (some (← decodeOperator operator))
     | _, .null => some none
     | _, _ => none
-  let target : Target := ⟨identifier, kind, dimension, scale, axis, support, operator⟩
-  if target.Valid then some target else none
+  return ⟨identifier, kind, dimension, scale, axis, support, operator⟩
+
+def decodeTarget (value : Value) : Option Target :=
+  (decodeTargetFields value).filter (fun target => decide target.Valid)
 
 def Axis.scale (axis : Axis) : ℚ :=
   match axis.unit with | .year => 1 | .kiloyear => 1000
@@ -222,8 +224,7 @@ theorem Axis.toCanonicalReal_le_forward {axis : Axis} (direction : axis.directio
   obtain ⟨_, unit, orientation, _, _⟩ := axis
   change orientation = .forward at direction
   subst orientation
-  cases unit <;> norm_num [Axis.toCanonicalReal, Axis.scale, Axis.sign] <;>
-    constructor <;> intro compared <;> linarith
+  cases unit <;> norm_num [Axis.toCanonicalReal, Axis.scale, Axis.sign]
 
 theorem Axis.toCanonicalReal_le_reverse {axis : Axis} (direction : axis.direction = .reverse)
     {left right : ℝ} :
@@ -277,6 +278,20 @@ def Target.canonicalSupport (target : Target) : Interval :=
   match target.axis with
   | none => target.support
   | some axis => ordered (axis.toCanonical target.support.lower) (axis.toCanonical target.support.upper)
+
+def Target.realSupport (target : Target) : Set ℝ :=
+  match target.axis with
+  | none => target.support.realSupport
+  | some axis => axis.toCanonicalReal '' target.support.realSupport
+
+theorem Target.realSupport_canonical (target : Target) (orderedBounds : target.support.lower ≤ target.support.upper) :
+    target.realSupport = target.canonicalSupport.realSupport := by
+  cases axisSource : target.axis with
+  | none => simp [Target.realSupport, Target.canonicalSupport, axisSource]
+  | some axis =>
+    simp only [Target.realSupport, Target.canonicalSupport, axisSource]
+    rw [axis.image_realSupport target.support orderedBounds]
+    simp only [Interval.realSupport, ordered, Rat.cast_min, Rat.cast_max, Axis.toCanonicalReal_rational]
 
 def Target.key (target : Target) : TargetKey :=
   ⟨target.identifier, target.kind, target.dimension, target.scale, target.canonicalSupport, target.operator⟩
@@ -350,6 +365,46 @@ theorem decodeBytes_valid {bytes limits packet}
   obtain ⟨source, _, _, decoded⟩ := decodeBytes_sound accepted
   exact decodeValidPacket_identity decoded
 
+theorem decodeTarget_valid {value target} (accepted : decodeTarget value = some target) :
+    target.Valid := by
+  unfold decodeTarget at accepted
+  exact of_decide_eq_true (Option.filter_eq_some_iff.mp accepted).2
+
+theorem decodePacket_targets_valid {value packet} (accepted : decodePacket value = some packet) :
+    packet.target.Valid ∧ packet.converted.Valid := by
+  simp [decodePacket, Option.bind_eq_some_iff] at accepted
+  rcases accepted with ⟨_, _, _, _, _, _, _, _, targetDecoded,
+    _, _, _, _, _, _, _, convertedDecoded, original⟩
+  cases original
+  exact ⟨decodeTarget_valid targetDecoded, decodeTarget_valid convertedDecoded⟩
+
+theorem decodeValidPacket_targets_valid {value packet}
+    (accepted : decodeValidPacket value = some packet) :
+    packet.target.Valid ∧ packet.converted.Valid := by
+  unfold decodeValidPacket at accepted
+  split at accepted
+  · contradiction
+  · rename_i decoded source
+    split at accepted
+    · cases accepted
+      exact decodePacket_targets_valid source
+    · contradiction
+
+theorem decodeBytes_realSupport_exact {bytes limits packet}
+    (accepted : decodeBytes decodeValidPacket bytes limits = some packet) :
+    packet.target.realSupport = packet.converted.realSupport ∧
+      packet.target.kind = packet.converted.kind ∧ packet.target.operator = packet.converted.operator := by
+  obtain ⟨value, _, _, decoded⟩ := decodeBytes_sound accepted
+  have validated := decodeValidPacket_identity decoded
+  obtain ⟨sourceValid, convertedValid⟩ := decodeValidPacket_targets_valid decoded
+  unfold Packet.ValidConversion at validated
+  split at validated
+  · contradiction
+  · obtain ⟨rfl, support, key⟩ := validated
+    refine ⟨?_, congrArg TargetKey.kind key.symm, congrArg TargetKey.operator key.symm⟩
+    rw [Target.realSupport_canonical _ sourceValid.2.2.1,
+      Target.realSupport_canonical _ convertedValid.2.2.1, support]
+
 /-- Byte-indexed meaning retains strict grammar/resource acceptance and the full
 native conversion, not merely a source digest or host-computed target. -/
 def Meaning (packet : List UInt8) (limits : Limits) (requested : Target) : Prop :=
@@ -392,5 +447,7 @@ theorem OriginalCertificate.sound {packet limits requested}
 #print axioms Axis.toCanonicalReal_le_forward
 #print axioms Axis.toCanonicalReal_le_reverse
 #print axioms Axis.image_realSupport
+#print axioms Target.realSupport_canonical
+#print axioms decodeBytes_realSupport_exact
 
 end GeoLean.General.TemporalTargetSource

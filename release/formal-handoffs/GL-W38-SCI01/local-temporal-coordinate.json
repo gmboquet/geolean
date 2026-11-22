@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W38-SCI01-CHANGE-02"
+      "GL-W38-SCI01-CHANGE-03"
     ],
-    "exit_evidence": "The audited source-bound conversion theorem proves exact real support equality while retaining target kind and operator identity.",
-    "procedure": "Associate each accepted original target with the actual real interpretation of its canonical support. Tie the exact image of the real raw support to the key's rational canonical interval, and prove accepted source/destination equality from the existing original packet theorem.",
-    "source": "lean/GeoLean/General/TemporalTargetSource.lean",
-    "task": "GL-W38-SCI01-CHANGE-03"
+    "exit_evidence": "The pinned Lean fixture proves actual source/destination support equality on the retained original bytes and independently refuses each change.",
+    "procedure": "Use an exact raw BP-to-CE original conversion with a nonzero epoch and reversed endpoints. Check exact real support equality. Refuse a changed epoch, an altered endpoint and a changed target kind independently.",
+    "source": "tests/lean/accept/TemporalTargetSource.lean",
+    "task": "GL-W38-SCI01-CHANGE-04"
   },
   "format": "geolean-local-formal-scope/0.1",
   "original_axis_real_interval_image": {
@@ -49,6 +49,38 @@
     "source_sha256": "sha256:be7b40e888eba6205c409df534ca626898e93a9b57533e7dfaeac8f3a24bd9a8",
     "statement": "The actual affine image of a valid original real closed time support is the interval between its exact image endpoints. Forward and reverse orientation have the corresponding order relations and both image inclusions are exact.",
     "task": "GL-W38-SCI01-CHANGE-02"
+  },
+  "original_bytes_real_temporal_support": {
+    "audit": {
+      "GeoLean.General.TemporalTargetSource.Target.realSupport_canonical": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.decodeBytes_realSupport_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c9b35605f265b71f3f24a86883df5a267b2d3cbf",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38TemporalSupportKeyPinned.olean PROJECT/lean/GeoLean/General/TemporalTargetSource.lean",
+    "compiled_object_sha256": "sha256:757e02abc6edb70398c6ae49dd5df8dd4ea87fa24810931d5f9e9c6cd6ff06da",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/General/TemporalTargetSource.lean",
+    "source_sha256": "sha256:8f17dbb977ffc18181dcc4bd208d4fc72ae371b810db84aae4e8dd4efcae1238",
+    "statement": "The accepted original conversion bytes preserve actual real support, target kind, and declared observation operator. The exact raw affine image agrees with the audited rational canonical support whenever the original bounds are valid.",
+    "task": "GL-W38-SCI01-CHANGE-03"
   },
   "real_axis_roundtrips": {
     "audit": {
