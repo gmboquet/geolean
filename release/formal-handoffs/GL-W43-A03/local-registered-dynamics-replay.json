@@ -1,0 +1,24 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W43-A03-SCOPE"
+    ],
+    "exit_evidence": "Executable resource gate with exact mathematical conditions and independently selected finite parser envelope.",
+    "procedure": "Define a proof-bearing resource admission based on actual original byte counts, model-stage count, update count, output points and finite series terms. Prove the successful check is equivalent to satisfying every cap.",
+    "source": "lean/GeoLean/Dynamics/RegisteredReplay.lean",
+    "task": "GL-W43-A03-CHANGE-01"
+  },
+  "format": "geolean-local-registered-dynamics-replay/1",
+  "scope": {
+    "depends_on": [],
+    "input_contract": "geolean-registered-dynamics-replay/1",
+    "remaining": [
+      "Broader nonlinear dimensions and schemes, physical unit and source authentication, and separately approved model and solution premises.",
+      "Independent installed runtime and memory measurements and binding the selected inputs to the receiving candidate.",
+      "Formal GL-W41-A01 and GL-W42-A03 upstream candidate handoffs."
+    ],
+    "source": "lean/GeoLean/Dynamics/RegisteredReplay.lean",
+    "statement": "Use one verification entry for the bounded coupled RK2 trajectory, original affine forced multirate ODE history and finite two-component affine exchanges. The host selects the profile. The verifier owns the eligible original decoders and reuses each native proof. Before proof computation, enforce counted original bytes, macro stages, verified updates, observation points, and series terms. Retain each model\u2019s computed constants and its exact scientific scope.",
+    "task": "GL-W43-A03-SCOPE"
+  }
+}
