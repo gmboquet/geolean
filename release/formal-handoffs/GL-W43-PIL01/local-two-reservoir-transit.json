@@ -64,13 +64,18 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-PIL01-FIXTURE-POSITIVE",
-      "GL-W43-PIL01-FIXTURE-NEGATIVE"
+      "GL-W43-PIL01-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W42-A03-HANDOFF"
     ],
-    "exit_evidence": "Candidate-linked checked bidirectional custody proof, scoped true physics and exact refusals.",
-    "procedure": "Audit exact source, events, independent complete report and observed controls. State the adopted model and installed evidence conditions, broader coupled process, lag uncertainty and handoffs.",
-    "source": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
-    "task": "GL-W43-PIL01-AUDIT"
+    "missing": [
+      "Independent selected original route, period, custody and stock and actual reservoir unit/geometry agreement.",
+      "Broader multi-link, multiscale, lag uncertainty and continuous physical coupling, settling and geological transport evidence.",
+      "Independent installed GeoLean proof, GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+    ],
+    "procedure": "Publish exact adopted physical stock, original routes, independent clock and actual installed pulse-history replay with scoped limits.",
+    "status": "open",
+    "task": "GL-W43-PIL01-HANDOFF"
   },
   "exact_dispatch_and_delivery_conservation": {
     "audit": {
@@ -173,6 +178,62 @@
     "task": "GL-W43-PIL01-CHANGE-03"
   },
   "format": "geolean-local-two-reservoir-transit/1",
+  "local_audit": {
+    "checked": {
+      "GL-W43-PIL01-CHANGE-01": {
+        "diagnostic_sha256": "sha256:fad174bfb8da44e414d005b3090191291d5b380e3232acfada282944c8a6a165",
+        "named_declarations_passed": 4,
+        "source_revision": "3ad9c2feccbec976eecc4a22d18f4115b670574e"
+      },
+      "GL-W43-PIL01-CHANGE-02": {
+        "diagnostic_sha256": "sha256:ed974d2b8a94800faf2a107d79c47a65f749f002f96319ee0a6a49b5e2b20fd0",
+        "named_declarations_passed": 3,
+        "source_revision": "e108578509d56753e3d720a33aeb2ecc00576a6b"
+      },
+      "GL-W43-PIL01-CHANGE-03": {
+        "diagnostic_sha256": "sha256:ab03e9266a41bda8c5b4f87b054b44e10d389d8dece2020f48a8e4cff94bfa0a",
+        "named_declarations_passed": 4,
+        "source_revision": "f2f77fc15969589a5f54b4b688173d908756778b"
+      },
+      "GL-W43-PIL01-CHANGE-04": {
+        "diagnostic_sha256": "sha256:c3708d2da465a02bd852607f1574922a2bf907989654b42c11f482f460af8bc7",
+        "named_declarations_passed": 3,
+        "source_revision": "e85c374791c68e90d2984aaa388f18c4606a6ccb"
+      },
+      "GL-W43-PIL01-CHANGE-05": {
+        "diagnostic_sha256": "sha256:3260d4475ca3174a9b1471d5fb7ef45c7c8dc4b15a15924bc0017094b1fefdd7",
+        "named_declarations_passed": 1,
+        "source_revision": "105a217efd34b7d82144991934b00ec8cfa44309"
+      },
+      "GL-W43-PIL01-FIXTURE-NEGATIVE": {
+        "diagnostic_sha256": "sha256:ea5babba1df472e41db9b523a4a53a5ecf73fada2905ca21700e8aed6ebe7055",
+        "named_declarations_passed": 4,
+        "source_revision": "a17263d481d1cb560d48c30853e022b80e72574f"
+      },
+      "GL-W43-PIL01-FIXTURE-POSITIVE": {
+        "diagnostic_sha256": "sha256:1b834e833e8c93bf3226f7818169f6ca684e16cae52b33f77e207505b89973a3",
+        "named_declarations_passed": 4,
+        "source_revision": "4f204ebc86b66568a25df056dd7678f1e429ce0e"
+      }
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "depends_on": [
+      "GL-W43-PIL01-FIXTURE-POSITIVE",
+      "GL-W43-PIL01-FIXTURE-NEGATIVE"
+    ],
+    "environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "executable_guards": {
+      "expected_refusals": 12
+    },
+    "remaining": [
+      "Independent selected original route, period, custody and stock and actual reservoir unit/geometry agreement.",
+      "Broader multi-link, multiscale, lag uncertainty and continuous physical coupling, settling and geological transport evidence.",
+      "Independent installed GeoLean proof, GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+    ],
+    "scope": "Finite two-way exact pulse exchanges with distinct positive route lags, actual original custody and inclusive deadline. Every accepted pulse is accounted for once in settled or in-flight mass, the true ordered delivery enables a later stock-limited return and the reported future cargo remains in custody.",
+    "status": "locally_replayed",
+    "task": "GL-W43-PIL01-AUDIT"
+  },
   "negative_bidirectional_stock_custody_controls": {
     "audit": {
       "GeoLean.TwoReservoirTransitFixture.complete_bidirectional_original_report_accepted": {

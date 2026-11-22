@@ -1784,8 +1784,10 @@ formal consumers and preserve original theorem statements and provenance.
   foreign originals, route or lag, backwards or skipped delivery,
   premature or duplicated dispatch, changed amount, false close,
   exceeded budget and omission with a preserved claimed total.
-- `GL-W43-PIL01-AUDIT` uses both original replays. Pin the actual
-  settled and in-flight inventory and twelve exact local controls.
+- `GL-W43-PIL01-AUDIT` uses both original replays. Pin exact source,
+  conserved total 16 with in-flight stock 3, custody and twelve
+  refusal controls. Adopted operator evidence, broader coupled
+  processes and the W41-A01 and W42-A03 handoffs remain open.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
