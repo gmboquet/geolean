@@ -130,4 +130,149 @@ theorem circularSound (world : World) (holds : AssumptionsHold unique circularPr
 #print axioms circularConclusionExact
 #print axioms circularSound
 
+set_option maxRecDepth 3000
+set_option maxHeartbeats 300000
+
+private theorem decodeViewWitness {entries approval reference} (view : CertificateView entries approval reference) :
+    decodeWitness view.header.payload.value.rule view.header.payload.value.witness = some view.witness := by
+  rw [view.witnessSource, ← view.rule]
+  exact decodeWitness_complete view.witness view.witnessValid
+
+private def resolvedConditionalHeader := resolveObject graph.objects "certificate" certificateHeaderCodec conditionalRef
+private theorem conditionalHeaderChecked : resolvedConditionalHeader.isSome = true := by decide +kernel
+private def conditionalHeader := resolvedConditionalHeader.get conditionalHeaderChecked
+private theorem conditionalHeaderBound : checkedView.header = conditionalHeader := boundObject_unique unique _ _
+
+private theorem conditionalWitnessChecked :
+    decodeWitness conditionalHeader.payload.value.rule conditionalHeader.payload.value.witness =
+      some (.assume hypothesisRef) := rfl
+private theorem witnessOfHeader {entries approval reference} (view : CertificateView entries approval reference)
+    (header : BoundObject entries "certificate" certificateHeaderCodec reference) (same : view.header = header)
+    (witness : RuleWitness) (decoded : decodeWitness header.payload.value.rule header.payload.value.witness = some witness) :
+    view.witness = witness := by
+  rw [← same] at decoded
+  exact Option.some.inj ((decodeViewWitness view).symm.trans decoded)
+
+private theorem conditionalWitness : checkedView.witness = .assume hypothesisRef :=
+  @witnessOfHeader graph.objects approval conditionalRef checkedView conditionalHeader conditionalHeaderBound
+    (.assume hypothesisRef) conditionalWitnessChecked
+
+private theorem conditionalHeaderEmpty : conditionalHeader.payload.value.premises = [] := rfl
+private theorem conditionalDeclared : checkedView.header.payload.value.premises = [] :=
+  (congrArg (fun header => header.payload.value.premises) conditionalHeaderBound).trans conditionalHeaderEmpty
+private theorem conditionalActive : checkedView.active = [] :=
+  Option.some.inj (checkedView.activeSource.symm.trans
+    (congrArg (witnessActivePremises graph.objects) conditionalWitness))
+
+private theorem assumeContext (witness : RuleWitness) (reference : TypedRef "assumption")
+    (same : witness = .assume reference) : canonicalRefs (witnessAssumptions witness ++ []) = [reference] := by
+  subst witness
+  simp [witnessAssumptions, canonicalRefs]
+
+private theorem conditionalContext : canonicalRefs (witnessAssumptions checkedView.witness ++ []) = [hypothesisRef] :=
+  assumeContext checkedView.witness hypothesisRef conditionalWitness
+
+private def circularSelector : Graph.RootSelector := ⟨2, circularRef.raw⟩
+private def circularSource := (SelectedSource.fromDecoded graph exactGraph circularSelector inventory 32).toOption
+private theorem circularSourceChecked : circularSource.isSome = true := by decide +kernel
+private def source := circularSource.get circularSourceChecked
+private theorem sourceGraphExact : source.view.packet = graph :=
+  Except.ok.inj ((selectedSource_facts source).1.symm.trans exactGraph)
+private theorem checkedDependencyOrder : rootCertificateRefs source.view.order = [conditionalRef, circularRef] :=
+  by decide +kernel
+private theorem conditionalIsInference : isCut checkedView.witness = false := congrArg isCut conditionalWitness
+
+private def leafProof {entries environment reference} (view : CertificateView entries environment reference)
+    (unique : Graph.UniqueEntries entries) (rule : RuleBuilder) (fuel : Nat)
+    (checked : (rule fuel unique view).isSome = true)
+    (declaredEmpty : view.header.payload.value.premises = []) (activeEmpty : view.active = [])
+    (inference : isCut view.witness = false) {assumptions}
+    (context : canonicalRefs (witnessAssumptions view.witness ++ []) = assumptions) :
+    ProofDAG entries unique environment reference assumptions := by
+  have declared : PremiseDAG entries unique environment view.header.payload.value.premises [] :=
+    declaredEmpty.symm ▸ PremiseDAG.nil
+  have active : PremiseDAG entries unique environment view.active [] := activeEmpty.symm ▸ PremiseDAG.nil
+  have valid : RuleLemma unique environment view := ((rule fuel unique view).get checked).down
+  exact Eq.mp (congrArg (ProofDAG entries unique environment reference) context)
+    (ProofDAG.inference view declared active inference valid)
+
+private def retainedPremise : ProofDAG graph.objects unique approval conditionalRef [hypothesisRef] :=
+  @leafProof graph.objects approval conditionalRef checkedView unique certifyMethod 8 checkedConditionalMethod
+    conditionalDeclared conditionalActive conditionalIsInference [hypothesisRef] conditionalContext
+
+private theorem singletonCut (reference : TypedRef "assumption") : cutClosure [reference] [reference] reference = [reference] := by
+  simp [cutClosure, canonicalRefs]
+
+theorem circularContextRetained : cutClosure [hypothesisRef] [hypothesisRef] hypothesisRef = [hypothesisRef] :=
+  singletonCut hypothesisRef
+
+private def retainedCut : ProofDAG graph.objects unique approval circularRef [hypothesisRef] :=
+  Eq.mp (congrArg (ProofDAG graph.objects unique approval circularRef) circularContextRetained)
+    (ProofDAG.cut cutView hypothesisRef hypothesis checkedView checkedView rfl
+      sourceConclusionExact replacementConclusionExact retainedPremise retainedPremise)
+
+private def rootFromView {bytes limits selector inventory depth entries environment reference}
+    (src : SelectedSource bytes limits selector inventory depth)
+    (same : src.view.packet.objects = entries) (selected : reference.raw = selector.expected)
+    (view : CertificateView entries environment reference) {unique : Graph.UniqueEntries entries}
+    {assumptions validations references}
+    (proof : ProofDAG entries unique environment reference assumptions)
+    (validated : PremiseDAG entries unique environment references validations)
+    (order : rootCertificateRefs src.view.order = references) :
+    ScientificRoot bytes limits selector inventory depth environment := by
+  subst entries
+  let certificate : SelectedCertificateSyntax bytes limits selector inventory depth :=
+    ⟨src, reference, selected, view.header, view.witness, view.witnessSource, view.witnessValid,
+      view.rule, view.conclusion⟩
+  exact ⟨certificate, assumptions, proof, validations, order.symm ▸ validated⟩
+
+private theorem rootFromView_receipt {bytes limits selector inventory depth entries environment reference}
+    (src : SelectedSource bytes limits selector inventory depth)
+    (same : src.view.packet.objects = entries) (selected : reference.raw = selector.expected)
+    (view : CertificateView entries environment reference) {unique : Graph.UniqueEntries entries}
+    {assumptions validations references}
+    (proof : ProofDAG entries unique environment reference assumptions)
+    (validated : PremiseDAG entries unique environment references validations)
+    (order : rootCertificateRefs src.view.order = references) :
+    assumptionReceipt (rootFromView src same selected view proof validated order) = .object [
+      ("assumptions", .array (assumptions.map fun ref => .string ref.raw.digest)),
+      ("conclusion", .string view.header.payload.value.conclusion.raw.digest),
+      ("root", Graph.refValue reference.raw)] := by
+  subst entries
+  rfl
+
+private def dependencyProof := PremiseDAG.cons retainedPremise (PremiseDAG.cons retainedCut PremiseDAG.nil)
+
+private def retainedRoot := rootFromView source (congrArg Graph.Packet.objects sourceGraphExact) rfl
+  cutView retainedCut dependencyProof checkedDependencyOrder
+
+-- CIRCULAR_RECEIPT
+
+private def circularReceiptLimits : Limits := {bytes := 4096, depth := 16, nodes := 128}
+private theorem circularReceiptParsed : parseBytes circularReceiptBytes circularReceiptLimits = .ok circularReceiptValue := rfl
+
+private theorem circularReceiptExact : Canonical.normalizeFast circularReceiptValue = assumptionReceipt retainedRoot := by
+  unfold retainedRoot
+  rw [rootFromView_receipt]
+  change Canonical.normalizeFast circularReceiptValue = Value.object [("assumptions", .array [.string hypothesisRef.raw.digest]),
+    ("conclusion", .string cutHeader.payload.value.conclusion.raw.digest), ("root", Graph.refValue circularRef.raw)]
+  rw [circularConclusionExact]
+  rfl
+
+/-- The exact public receipt, original selected source and its cut proof. -/
+def checkedCircularReceipt : CheckedAssumptionReceipt originalBytes circularReceiptBytes packetLimits circularReceiptLimits
+    circularSelector inventory 32 approval :=
+  ⟨retainedRoot, circularReceiptValue, circularReceiptParsed, circularReceiptExact⟩
+
+theorem checkedCircularSource :
+    Graph.decodePacketBytes originalBytes packetLimits = .ok checkedCircularReceipt.root.selected.source.view.packet ∧
+      checkedCircularReceipt.root.selected.reference.raw = circularSelector.expected ∧
+      Grammar.ByteDocument circularReceiptBytes checkedCircularReceipt.value ∧
+      Grammar.Admissible circularReceiptLimits circularReceiptBytes checkedCircularReceipt.value ∧
+      Canonical.normalize checkedCircularReceipt.value = assumptionReceipt checkedCircularReceipt.root :=
+  checkedCircularReceipt.original
+
+#print axioms circularContextRetained
+#print axioms checkedCircularReceipt
+#print axioms checkedCircularSource
 end GeoLean.AssumptionKernel

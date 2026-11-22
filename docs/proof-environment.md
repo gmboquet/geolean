@@ -94,10 +94,10 @@ python3 tools/replay_assumption_receipt_sources.py --lake "$LAKE" \
   --destination /path/to/new/w07-source-replay
 ```
 
-The generated source and objects record the kernel-checked source binding
-and cut soundness under its computed assumptions. The receipt outcomes are
-executable checks. A kernel proof identifying the computed assumptions with
-the public receipt's exact singleton list remains open.
+The generated source and objects bind the archived circular-cut receipt to
+its selected root, decoded conclusion, and exact singleton assumption
+list in the Lean kernel. The 13 receipt outcomes also replay through the
+executable verifier.
 
 `tools/bootstrap_dependencies.py` can populate a new dependency project from the checksum-pinned source archives in [the dependency lock](../provenance/lean-archive-sources.json). Its `--help` lists offline archive seeds and optional precompiled caches.
 
