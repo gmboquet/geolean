@@ -413,13 +413,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-82",
-      "GL-W38-A01-CHANGE-83"
+      "GL-W38-A01-CHANGE-81",
+      "GL-W38-A01-CHANGE-84"
     ],
-    "exit_evidence": "The exact vector indices are admitted, and the mismatched original byte count and configured byte limit are independently refused.",
-    "procedure": "Replay the exact original vector JSON through the byte entry. Change only the declared length and independently tighten the byte limit.",
-    "source": "tests/lean/accept/TypedTensorContraction.lean",
-    "task": "GL-W38-A01-CHANGE-84"
+    "exit_evidence": "The versioned declaration preserves the exact parsed axes, nominal frame and domain and finite carrier under the original source index.",
+    "procedure": "Use the existing versioned scientific vector declaration adapter to connect its original named axes and references to the same finite vector semantics.",
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "task": "GL-W38-A01-CHANGE-85"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -1949,6 +1949,155 @@
     "source_sha256": "sha256:cd8b41c5179f9605441cb10cae0f551fdf3f2c428baa99110d65babe42d12d6b",
     "statement": "Both original extents are independently positive. The accepted type retains exact source, unit, row and column frames and domains, and the actual finite rational matrix carrier.",
     "task": "GL-W38-A01-CHANGE-79"
+  },
+  "original_vector_bytes_fixture": {
+    "audit": {
+      "GeoLean.TypedTensorContractionFixture.changed_domain_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.changed_extent_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.changed_frame_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.contraction_selects_exact_type": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.contraction_values_are_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.malformed_original_wire_dimension_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.malformed_original_wire_frame_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.original_nonsquare_tensor_check_and_carrier": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.original_nonsquare_tensor_exact_coordinates": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.original_vector_bytes_retain_exact_source_and_indices": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.original_vector_check_retains_indices_and_carrier": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.original_wire_vector_indices_retained": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.shear_preserves_exact_rational_coordinates": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.shear_round_trips_on_original_values": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.too_small_original_vector_byte_limit_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.wrong_original_vector_byte_count_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.zero_original_vector_extent_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.zero_tensor_columns_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedTensorContractionFixture.zero_tensor_rows_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "69fced0b44790698326ca5fbf73fee512724e41f",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38VectorOriginalBytesFixture.olean tests/lean/accept/TypedTensorContraction.lean",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-82",
+      "GL-W38-A01-CHANGE-83"
+    ],
+    "diagnostic_sha256": "sha256:189d9309c5d4a3238ef68b107f3d2bff7fc9ca08dcba3d750cdd602e129b2284",
+    "object_sha256": "sha256:58837e75aca1cf5afdcae781cddc1ad13498ebacdb8d3ce2f0bdfe637d204ae6",
+    "scope": "The bounded original vector JSON selects every exact source, unit and type index. A changed recorded byte count and an independently too-small byte limit both fail.",
+    "source": "tests/lean/accept/TypedTensorContraction.lean",
+    "source_sha256": "sha256:ef0b60c8af97f363fd71f814f7829e123d0c9e8b196b0c7954e9514d062b7312",
+    "task": "GL-W38-A01-CHANGE-84"
   },
   "original_vector_indices_fixture": {
     "audit": {

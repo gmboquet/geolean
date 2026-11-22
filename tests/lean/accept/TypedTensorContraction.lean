@@ -137,6 +137,28 @@ theorem malformed_original_wire_dimension_refused :
     (VectorType.decodeOriginal originalWireSource (vectorWire originalFrame [0, 0, 1, 0, 0, 0])).isNone = true := by
   decide +kernel
 
+private def originalVectorBytes : List UInt8 :=
+  (r#"{"domain":""# ++ originalDomain ++ r#"","frame":""# ++ originalFrame ++
+    r#"","length":2,"tag":"vector","unit":[0,0,1,0,0,0,0]}"#).toUTF8.data.toList
+
+private def measuredWireSource : SourceIndex := {originalWireSource with bytes := originalVectorBytes.length}
+private def vectorLimits : GeoLean.Wire.Limits := {bytes := 512, depth := 8, nodes := 32}
+
+theorem original_vector_bytes_retain_exact_source_and_indices :
+    VectorType.decodeOriginalBytes measuredWireSource originalVectorBytes vectorLimits =
+      some {vector with source := measuredWireSource, frame := originalFrame, domain := originalDomain} := by
+  decide +kernel
+
+theorem wrong_original_vector_byte_count_refused :
+    (VectorType.decodeOriginalBytes {measuredWireSource with bytes := measuredWireSource.bytes + 1}
+      originalVectorBytes vectorLimits).isNone = true := by
+  decide +kernel
+
+theorem too_small_original_vector_byte_limit_refused :
+    (VectorType.decodeOriginalBytes measuredWireSource originalVectorBytes
+      {vectorLimits with bytes := originalVectorBytes.length - 1}).isNone = true := by
+  decide +kernel
+
 #print axioms original_vector_check_retains_indices_and_carrier
 #print axioms zero_original_vector_extent_refused
 #print axioms contraction_selects_exact_type
@@ -153,5 +175,8 @@ theorem malformed_original_wire_dimension_refused :
 #print axioms original_wire_vector_indices_retained
 #print axioms malformed_original_wire_frame_refused
 #print axioms malformed_original_wire_dimension_refused
+#print axioms original_vector_bytes_retain_exact_source_and_indices
+#print axioms wrong_original_vector_byte_count_refused
+#print axioms too_small_original_vector_byte_limit_refused
 
 end GeoLean.TypedTensorContractionFixture
