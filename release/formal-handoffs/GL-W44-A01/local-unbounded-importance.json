@@ -1,0 +1,38 @@
+{
+  "continuation": {
+    "depends_on": ["GL-W44-A01-RARE-SCOPE"],
+    "exit_evidence": "Audited event-local support and exact expectation theorem on arbitrary measurable probability spaces.",
+    "procedure": "Require the target restricted to the declared measurable event to equal the proposal with the independently witnessed density. Require the density to be finite almost everywhere and translate its lower integral to the real expectation.",
+    "source": "lean/GeoLean/Statistics/ImportanceMoment.lean",
+    "task": "GL-W44-A01-RARE-CHANGE-01"
+  },
+  "format": "geolean-local-unbounded-importance/1",
+  "scope": {
+    "depends_on": ["GL-W44-A01-DEPENDENCE-AUDIT"],
+    "implementation_sequence": [
+      "Prove event-local density correspondence, absolute continuity and exact first moment.",
+      "Transport square integrability and variance across finite proposal coordinate maps.",
+      "Prove the finite sample mean has the exact target expectation and variance equal to single-draw variance divided by count.",
+      "Use the second moment and Chebyshev to bound an independently specified radius. Compose the same event bound with actual pointwise numerical enclosures and probability clipping.",
+      "Type and decode exact original target, proposal, event and density warrant, moment bound, count, numerical rule, radius and risk. Separate conditional coverage from an observed reported interval.",
+      "Construct the real continuous uniform proposal and exact nonconstant target. Prove their normalization and event-local density.",
+      "Prove the independent power-law first and second moments, almost-everywhere finiteness and true unboundedness of the admitted ratio.",
+      "Replay exact originals and adverse support, altered-law, missing-moment, overconfident risk and numerical-enclosure controls. Record installed and actual-study dependencies."
+    ],
+    "reference": {
+      "event": "The interval (0,1/16] within the unit proposal domain.",
+      "event_probability": "1/8",
+      "proposal": "Lebesgue probability restricted to the real unit interval.",
+      "second_moment": "9/32",
+      "target_density": "(3/4) * x^(-1/4) on (0,1]; endpoint values may be assigned on a null set.",
+      "witness_example": "For count 512 and radius 1/8, the Chebyshev upper risk bound from the second moment is 9/256, within 1/20."
+    },
+    "remaining": [
+      "Actual study target and proposal admission, original independent application witness and producer measurement evidence.",
+      "Installed and prerequisite handoff qualification.",
+      "Adaptive and dependent proposal extensions with separately proved moments, stopping and joint-event semantics."
+    ],
+    "source": "lean/GeoLean/Statistics/ImportanceMoment.lean",
+    "task": "GL-W44-A01-RARE-SCOPE"
+  }
+}
