@@ -1587,9 +1587,13 @@ formal consumers and preserve original theorem statements and provenance.
   source-indexed clock, initial field, model and exchange identities
   and complete ordered path. Enforce positive contiguous intervals
   and the selected stage budget before claiming the actual trace.
-- `GL-W43-A02-CHANGE-05` uses CHANGE-04. Match the full claimed
-  trace, including all three error channels, to the computed trace.
-  Check the per-direction bound against the independent maximum.
+- `GL-W43-A02-CHANGE-05` uses CHANGE-04. Verify that the full
+  reported trace, both fields and all accumulated channels equal the
+  computed trace. Enforce the independently selected directional
+  cap at every checkpoint.
+- `GL-W43-A02-FIXTURE-POSITIVE` uses SCOPE and CHANGE-05. Calculate
+  an independent two-stage trace with stale consumption, signed
+  feedback, initial discrepancy and a nonzero solver residual.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
