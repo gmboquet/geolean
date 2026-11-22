@@ -1122,8 +1122,8 @@
     "lean/GeoLean/Language/Types.lean": {
       "source": "scicert/proofs/SciCert/Language/Types.lean",
       "upstream_sha256": "de3f3a2ec2f89bc819a7abdbee3f57f1544c74d4f1c4912d94044ee54f7850a3",
-      "standalone_sha256": "25c63ca54d3ce40d24d19df79da80378d7c69a3eb4c972d6d7a76af976f459dc",
-      "adaptation": "Prove exact measure, coordinate, frame and time context identity in the existing typed quantity comparison. Connect pure checked quantity execution to exact reference indices and refuse an independently changed time. Bind original sourced quantity comparisons to their exact span and checked temporal context."
+      "standalone_sha256": "0dd7356725416244896c735fd2c92428239fe66910de22bb3616c346f299f25e",
+      "adaptation": "Prove exact measure, coordinate, frame and time context identity in the existing typed quantity comparison. Connect pure checked quantity execution to exact reference indices and refuse an independently changed time. Bind original sourced quantity comparisons to their exact span and checked temporal context. Prove exact original quantity endpoint context and checked interval result."
     },
     "lean/GeoLean/Language/V1/ArrayMeaning.lean": {
       "source": "scicert/proofs/SciCert/Language/V1/ArrayMeaning.lean",

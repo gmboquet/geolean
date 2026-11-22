@@ -487,6 +487,34 @@ theorem checkPure_comparison_foreign_time_refused {left right : Expr} {operator 
     simp [typeOf, leftTyped, rightTyped, inferComparison, compatibleNumeric, different]
   simp [checkPure, untyped]
 
+theorem inferInterval_quantity_indices (left right : Unit)
+    (leftFrame rightFrame : Option FrameId) (leftCoordinate rightCoordinate : Option CoordinateId)
+    (leftTime rightTime : Option TimeId) {result : Ty}
+    (accepted : inferInterval (.quantity left leftFrame leftCoordinate leftTime)
+      (.quantity right rightFrame rightCoordinate rightTime) = some result) :
+    left.type = right.type ∧ leftFrame = rightFrame ∧
+      leftCoordinate = rightCoordinate ∧ leftTime = rightTime ∧
+      result = .interval (.quantity ⟨left.type, 1, 0⟩ leftFrame leftCoordinate leftTime) := by
+  simp [inferInterval, and_assoc] at accepted
+  obtain ⟨unit, frame, coordinate, time, inferred⟩ := accepted
+  exact ⟨unit, frame, coordinate, time, inferred.symm⟩
+
+theorem checkPure_interval_indices {lower upper : Expr} {resultType : Ty} {result : Value}
+    {leftUnit rightUnit : Unit} {leftFrame rightFrame : Option FrameId}
+    {leftCoordinate rightCoordinate : Option CoordinateId} {leftTime rightTime : Option TimeId}
+    (lowerTyped : typeOf lower = some (.quantity leftUnit leftFrame leftCoordinate leftTime))
+    (upperTyped : typeOf upper = some (.quantity rightUnit rightFrame rightCoordinate rightTime))
+    (accepted : checkPure (.interval lower upper) = some (resultType, result)) :
+    leftUnit.type = rightUnit.type ∧ leftFrame = rightFrame ∧
+      leftCoordinate = rightCoordinate ∧ leftTime = rightTime ∧
+      resultType = .interval (.quantity ⟨leftUnit.type, 1, 0⟩ leftFrame leftCoordinate leftTime) ∧
+      denote (.interval lower upper) = some result := by
+  obtain ⟨typed, evaluated⟩ := checkPure_retains_typing accepted
+  simp only [typeOf, lowerTyped, upperTyped] at typed
+  obtain ⟨unit, frame, coordinate, time, exactType⟩ :=
+    inferInterval_quantity_indices _ _ _ _ _ _ _ _ typed
+  exact ⟨unit, frame, coordinate, time, exactType, evaluated⟩
+
 structure SourcedExpr where
   span : SourceSpan
   expression : Expr
@@ -663,6 +691,8 @@ def nativeContract : Bool :=
 #print axioms checkPure_comparison_indices
 #print axioms checkPure_comparison_foreign_time_refused
 #print axioms SourcedExpr.checked_comparison_context
+#print axioms inferInterval_quantity_indices
+#print axioms checkPure_interval_indices
 #print axioms positive_array_type
 #print axioms positive_affine_denotation
 #print axioms positive_interval
