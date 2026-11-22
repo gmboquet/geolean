@@ -1,0 +1,40 @@
+{
+  "continuation": {
+    "depends_on": ["GL-W44-A01-BOUNDED-SCOPE"],
+    "exit_evidence": "Standalone executable typed original replay preserving the already verified mathematical authority and all legacy shape and validity rules.",
+    "procedure": "Reuse the existing exact request and packet decoders and BoundedIID.Valid. Construct the current proof-bearing OriginalCertificate directly, with a typed refusal for each failed stage.",
+    "source": "lean/GeoLean/Statistics/BoundedIIDSource.lean",
+    "task": "GL-W44-A01-BOUNDED-CHANGE-01"
+  },
+  "format": "geolean-local-bounded-real/1",
+  "scope": {
+    "depends_on": ["GL-W44-A01-RARE-AUDIT"],
+    "existing_ingress": [
+      "lean/GeoLean/Statistics/BoundedIID.lean",
+      "lean/GeoLean/Statistics/BoundedIIDSource.lean",
+      "lean/GeoLean/Proof/Source.lean",
+      "tests/lean/accept/ProofProgramReplay.lean"
+    ],
+    "formal_prerequisites": ["GL-W11-A01-HANDOFF", "GL-W13-HANDOFF", "GL-W38-A01-HANDOFF"],
+    "reference": {
+      "count": 1000,
+      "mean": "1/2",
+      "numerical_error": "1/1000",
+      "proposal": "Independent coordinates with the confirmed continuous unit-interval uniform law.",
+      "risk": "1/20",
+      "sampling_radius": "1/20",
+      "total_radius": "51/1000",
+      "witness_degree": 4
+    },
+    "remaining": [
+      "Actual independent production sampling and numerical source correspondence.",
+      "Installed and formal prerequisite qualification, including the remaining sequential and conformal local scope."
+    ],
+    "sequence": [
+      "Expose direct original bounded-IID replay through the existing typed byte and mathematical certificates.",
+      "Prove the selected exact measure has mean one-half and independent non-atomic finite coordinate sample laws. Enclose a numerical realization with its explicit retained positive error.",
+      "Using the existing original bounded-IID claim and witness, apply the checked theorem to the exact continuous reference. Verify typed independent adverse mutations and audit the originals."
+    ],
+    "task": "GL-W44-A01-BOUNDED-SCOPE"
+  }
+}
