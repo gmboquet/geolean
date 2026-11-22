@@ -281,6 +281,9 @@ formal consumers and preserve original theorem statements and provenance.
   upward overflow, the altered zero sign, duplicate and out-of-range CSR
   columns, an incomplete operator, and a numerically valid foreign
   operator in the same fixtures.
+- `GL-W08-A01-READY` pins the exact decoder and fixture sources, compiler,
+  and build commands to the scoped standalone replay and the W02 audit.
+  Cross-platform candidate correspondence remains open.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect
