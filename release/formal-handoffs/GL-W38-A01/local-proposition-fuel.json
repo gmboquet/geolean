@@ -414,12 +414,12 @@
   "continuation": {
     "depends_on": [
       "GL-W38-A01-CHANGE-61",
-      "GL-W38-A01-CHANGE-71"
+      "GL-W38-A01-CHANGE-72"
     ],
-    "exit_evidence": "The audited theorem retains the exact original QoI flags and types. Actual observation mapping or numerical output remains a separate proof.",
-    "procedure": "Add a total check for the original typed QoI. Preserve the original declared source, domain, input/output quantities, result unit and exact domain contract with the parent space.",
-    "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-A01-CHANGE-72"
+    "exit_evidence": "The audited fixture binds both original exact functional dimensions and rejects a changed functional or target unit.",
+    "procedure": "Use the exact admitted Fourier model fixture and its state unit. Admit both declared original integral and squared-L2 QoIs and reject using either original target with the other functional's unit.",
+    "source": "tests/lean/accept/ConstitutiveLawSource.lean",
+    "task": "GL-W38-A01-CHANGE-73"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -2884,6 +2884,28 @@
     "source_sha256": "sha256:ee2197892696e2da30ff7e22385461472a34fd618967ff76efdb700c6f500121",
     "statement": "A successful boundary check retains the selected source identity, original boundary declaration and complete ordered conditions. Its unit theorem applies to those exact conditions.",
     "task": "GL-W38-A01-CHANGE-43"
+  },
+  "typed_qoi_original_admission": {
+    "audit": {
+      "GeoLean.General.TypedQoi.check_source": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "1b74760d2b8d4e3ec50e3facae3dfd9a9332ea49",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38QoiCheckPinned.olean PROJECT/lean/GeoLean/General/ScientificTypes.lean",
+    "compiled_object_sha256": "sha256:a8c22107c2369b4d3b9a3b8865286aa10715c71ece80650093abd03937ce4dc3",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-61",
+      "GL-W38-A01-CHANGE-71"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:df9459a31b498a7e881dc5cbab926ae9c58f063ed2f757860c6321235619b7f9",
+    "statement": "The original QoI checker retains the declared source and functional, and accepts the already model-indexed target only when its output dimension matches the original state unit and dimension of its physical domain.",
+    "task": "GL-W38-A01-CHANGE-72"
   },
   "typed_tensor_contraction": {
     "audit": {
