@@ -841,9 +841,12 @@ formal consumers and preserve original theorem statements and provenance.
   The original averaged-state fixture derives its actual duration.
   It independently refuses a collapsed window.
 - `GL-W38-SCI01-CHANGE-12` depends on CHANGE-07, CHANGE-10 and
-  CHANGE-11. Audit the original byte decoder, actual support, selected
-  uncertainty law and mean. Record remaining chronology, calibration
-  and installed correspondence obligations.
+  CHANGE-11. The local audit records ten original temporal-axis, set,
+  actual uncertainty-law, and selected mean declarations. It identifies
+  the remaining geological and installed correspondence.
+- `GL-W38-SCI01-CHANGE-13` depends on CHANGE-12. In
+  `Statistics/ChronologyAffineCells.lean`, prove that exact original
+  endpoint ordering covers the full real affine chronology interval.
 - `GL-W38-E2E01-SCOPE` selects the original per-date chronology
   target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
   CE, BP-kiloyear, and round-trip representations that the controlled
