@@ -60,12 +60,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W44-RSI01-CHANGE-04"
+      "GL-W44-RSI01-CHANGE-05"
     ],
-    "exit_evidence": "Original journal and report replay retains all outcome dispositions and an audited probability proof with exact original history.",
-    "procedure": "Retain two exact mathematical campaigns sharing one continuous law, with a failed and withheld original reservation plus completed selections. Compute their exact total risk and prove the selected false-promotion probability exceeds a single comparison's charge.",
+    "exit_evidence": "Typed controls check every distinct journal and source authority boundary without permitting blocked or failed issuance.",
+    "procedure": "Mutate the exact physical and observation originals, reservation ordering and chronology, retained status, comparison scope, risk amounts and selected disposition. Check typed refusals and retain both original reports.",
     "source": "tests/lean/accept/CheckpointCampaign.lean",
-    "task": "GL-W44-RSI01-CHANGE-05"
+    "task": "GL-W44-RSI01-CHANGE-06"
   },
   "format": "geolean-local-checkpoint-campaign-work/1",
   "immutable_checkpoint_reservations": {
@@ -149,6 +149,48 @@
     "source_sha256": "sha256:e2c703662d557df5bcc3fb1aa7f7fa5a59deb167dda16af7731c9617aa4a45a1",
     "statement": "Original-byte replay retains the verifier-selected complete journal snapshot and every ordered receipt with its exact disposition and original result. It recomputes all irreversible charges, preserves the distinct conditional family limit, and checks any issued original names a completed slot. The probability theorem requires the shared original history witnesses.",
     "task": "GL-W44-RSI01-CHANGE-04"
+  },
+  "original_two_campaign_reference": {
+    "audit": {
+      "GeoLean.CheckpointCampaignFixture.checkpoint_selection_exceeds_one_completed_charge": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CheckpointCampaignFixture.declined_still_charges_failed_and_withheld": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CheckpointCampaignFixture.original_familywise_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "1f59b7a4ef3f8223320107e994b28ad5acdef9b8",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44CheckpointFixture.olean tests/lean/accept/CheckpointCampaign.lean",
+    "depends_on": [
+      "GL-W44-RSI01-CHANGE-04"
+    ],
+    "diagnostic_sha256": "sha256:876f15e895a4178cae6c5ff026ae2d432cf1bbe4665ca95cecf3b0ca03d6bcbf",
+    "object_sha256": "sha256:5fb3ea8a6efa4c0c1c32e929f6cb66abed9b4355c4afdf4c088668536fd0d675",
+    "scope": "Both original reports keep the four comparison reservations, including failed and withheld attempts, with charged prefix risk 1/15. Exact prepared prior history under the shared continuous law yields the conditional family bound 1/10. The adaptive selector's false-promotion event has mass 1/60, above either completed comparison's individual charge 1/120.",
+    "source": "tests/lean/accept/CheckpointCampaign.lean",
+    "source_sha256": "sha256:c19fc03f4558bcf7b75c838f2d91a468638bf7ae800516531453824f8da59d07",
+    "task": "GL-W44-RSI01-CHANGE-05"
   },
   "prior_history_validity": {
     "audit": {

@@ -2179,9 +2179,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-RSI01-CHANGE-04` uses RSI01-CHANGE-03. Replay the exact
   original journal and receipts, distinguish charged risk from the
   conditional family limit, and allow issuance only from a completed slot.
-- `GL-W44-RSI01-CHANGE-05` uses RSI01-CHANGE-04. Replay two mathematical
-  dependent campaigns with failed, withheld and completed slots, and prove
-  the exact combined selector risk on their common continuous law.
+- `GL-W44-RSI01-CHANGE-05` uses RSI01-CHANGE-04. The two original
+  reports retain four reservations and charged risk 1/15. The false
+  promotion mass 1/60 exceeds either completed opportunity's 1/120.
+- `GL-W44-RSI01-CHANGE-06` uses RSI01-CHANGE-05. Refuse changed physical
+  blocks, observation identities, chronology, comparison scope, ordinal,
+  disposition, family risk and unsupported actual-study claims.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
