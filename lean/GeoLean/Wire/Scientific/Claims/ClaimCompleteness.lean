@@ -44,7 +44,7 @@ private theorem member_le_maximum {xs : List Nat} {n : Nat} (member : n ∈ xs) 
     · exact Nat.le_max_left _ _
     · exact (ih rest).trans (Nat.le_max_right _ _)
 
-private theorem child_height {items : List RawProposition} {p : RawProposition} (member : p ∈ items) :
+theorem child_height {items : List RawProposition} {p : RawProposition} (member : p ∈ items) :
     p.height ≤ (items.attach.map (fun p => p.val.height)).foldr max 0 :=
   member_le_maximum (List.mem_map.mpr ⟨⟨p,member⟩,List.mem_attach _ _,rfl⟩)
 
