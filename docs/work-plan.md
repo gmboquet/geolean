@@ -1987,9 +1987,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-RARE-CHANGE-09` uses RARE-CHANGE-08. Integrate the exact
   indicator and its square. The selected continuous event probability is
   1/8 and the proposal second moment is 9/32.
-- `GL-W44-A01-RARE-CHANGE-10` uses RARE-CHANGE-09. Prove a positive
-  proposal interval exceeds every proposed finite uniform bound for this
-  same square-integrable weight.
+- `GL-W44-A01-RARE-CHANGE-10` uses RARE-CHANGE-09. For every finite
+  bound, a positive proposal interval has strictly larger weights.
+- `GL-W44-A01-RARE-CHANGE-11` uses RARE-CHANGE-10. Verify original
+  conditional risk 9/256 and independently check separate closed and
+  empty realized intervals. Bind the continuous reference to the exact
+  mathematical scope and observed report distinction.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

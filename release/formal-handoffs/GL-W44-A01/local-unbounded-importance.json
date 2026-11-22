@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-A01-RARE-CHANGE-09"
+      "GL-W44-A01-RARE-CHANGE-10"
     ],
-    "exit_evidence": "A kernel-audited proof of essential unboundedness for the same exact positive reference model.",
-    "procedure": "For every proposed bound, choose a positive subinterval near zero on which the exact event weight exceeds the bound. Its positive proposal mass rules out an almost-everywhere uniform bound while retaining the verified finite second moment.",
-    "source": "lean/GeoLean/Statistics/PowerLawRareEvent.lean",
-    "task": "GL-W44-A01-RARE-CHANGE-10"
+    "exit_evidence": "Audited original risk and observed cases, exact interpretation and an explicit mathematical distinction between probability coverage and a realized interval.",
+    "procedure": "Pin original independent proposal, target, event, moment and numerical contexts and replay the exact conditional risk at n=512. Separately replay two-draw observed closed and empty intervals, and use the continuous model to prove the declared risk applies while the realized closed report may exclude the true target.",
+    "source": "tests/lean/accept/ImportanceMoment.lean",
+    "task": "GL-W44-A01-RARE-CHANGE-11"
   },
   "event_local_support_and_likelihood_expectation": {
     "audit": {
@@ -461,5 +461,28 @@
     "source_sha256": "sha256:6b58bd55f94328aa627655a1137212722103e215551fb5ffbee578d4aba6131a",
     "statement": "The typed selection binds original target, proposal, event, density, second-moment and numerical evidence. It recomputes the exact rational tail bound within the original probability budget. The corresponding theorem quantifies over executions only under the explicitly proven measure, moment and per-draw enclosure premises.",
     "task": "GL-W44-A01-RARE-CHANGE-05"
+  },
+  "weight_essentially_unbounded_on_exact_proposal": {
+    "audit": {
+      "GeoLean.Statistics.PowerLawRareEvent.rare_event_essentially_unbounded": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a02ac098424baa2aca999590e340e26af469d2cd",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44PowerLawUnbounded.olean PROJECT/lean/GeoLean/Statistics/PowerLawRareEvent.lean",
+    "compiled_object_sha256": "sha256:05fb3458ec2f443841b8d3c2d3cf514670f98397ff2e70afbc55e964dac6a177",
+    "depends_on": [
+      "GL-W44-A01-RARE-CHANGE-09"
+    ],
+    "source": "lean/GeoLean/Statistics/PowerLawRareEvent.lean",
+    "source_sha256": "sha256:abde970f02616e806dbddf40c292d82b46da8c0c17c97016cc412925bfa40afc",
+    "statement": "For every proposed finite uniform bound there is a positive-measure subinterval on which the exact event weight is strictly bigger. The exact reference therefore needs the finite-moment route while retaining its verified second moment 9/32.",
+    "task": "GL-W44-A01-RARE-CHANGE-10"
   }
 }
