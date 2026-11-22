@@ -2,6 +2,8 @@ import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Tactic
 import GeoLean.General.ScientificTypes
+import GeoLean.Scientific.Measures
+import GeoLean.Wire.Fields
 
 /-! Exact finite observation and limiting relations for one regulated model. -/
 namespace GeoLean.Dynamics.ModelRelationLimits
@@ -270,6 +272,8 @@ theorem Certificate.mathematical_result {selected : Declaration} {packet : Packe
   exact selected.mode.report_sound
 
 inductive Failure where
+  | requestRejected
+  | packetRejected
   | scopeMismatch
   | outsideRegime
   | authorityMismatch
@@ -293,6 +297,135 @@ def check (selected : Declaration) (packet : Packet) : Except Failure (Certifica
     else .error .outsideRegime
   else .error .scopeMismatch
 
+open GeoLean.Wire
+
+private def source? (value : Value) : Option SourceIndex := do
+  let fields ← Fields.object? ["sha256", "bytes"] value
+  let .string digest ← Fields.field? fields "sha256" | none
+  let bytes ← Fields.natural? 9223372036854775807 (← Fields.field? fields "bytes")
+  guard (GeoLean.Scientific.Measures.digestSyntax digest ∧ 0 < bytes)
+  return ⟨digest, bytes⟩
+
+private def rational := Fields.rational? 256
+
+private def tagged? : Value → Option Value
+  | .object fields => Fields.field? fields "kind"
+  | _ => none
+
+private def mode? (value : Value) : Option Mode := do
+  match ← tagged? value with
+  | .string "finite" =>
+    let fields ← Fields.object? ["kind", "regulator", "cutoff"] value
+    return .finite (← rational (← Fields.field? fields "regulator"))
+      (← rational (← Fields.field? fields "cutoff"))
+  | .string "iterated_limit" =>
+    let fields ← Fields.object? ["kind", "order"] value
+    let order ← match ← Fields.field? fields "order" with
+      | .string "regulator_then_cutoff" => some LimitOrder.regulatorThenCutoff
+      | .string "cutoff_then_regulator" => some LimitOrder.cutoffThenRegulator
+      | _ => none
+    return .iterated order
+  | .string "static_constraint" =>
+    let fields ← Fields.object? ["kind", "total", "difference", "fixed_left"] value
+    let fixedLeft ← match ← Fields.field? fields "fixed_left" with
+      | .null => some none
+      | pinned => some <$> rational pinned
+    return .static ⟨← rational (← Fields.field? fields "total"),
+      ← rational (← Fields.field? fields "difference"), fixedLeft⟩
+  | _ => none
+
+private def authority? : Value → Option Authority
+  | .string "exact_evaluation" => some .exactEvaluation
+  | .string "analytic_limit" => some .analyticLimit
+  | .string "static_algebra" => some .staticAlgebra
+  | .string "empirical_trend" => some .empiricalTrend
+  | _ => none
+
+private def truncation? : Value → Option Truncation
+  | .string "not_applicable" => some .notApplicable
+  | .string "unknown" => some .unknown
+  | value => do
+    let fields ← Fields.object? ["declared_order"] value
+    return .declaredOrder (← Fields.natural? 65535 (← Fields.field? fields "declared_order"))
+
+private def remainder? : Value → Option Remainder
+  | .string "not_applicable" => some .notApplicable
+  | .string "unassessed" => some .unassessed
+  | value => do
+    let fields ← Fields.object? ["declared_joint_bound"] value
+    return .declaredJointBound (← source? (← Fields.field? fields "declared_joint_bound"))
+
+def decodeDeclaration (value : Value) : Option Declaration := do
+  let fields ← Fields.object? ["source_model", "target_model", "observable_map", "regime",
+    "assumptions", "relation", "authority", "truncation", "correlated_remainder"] value
+  return ⟨← source? (← Fields.field? fields "source_model"),
+    ← source? (← Fields.field? fields "target_model"),
+    ← source? (← Fields.field? fields "observable_map"),
+    ← source? (← Fields.field? fields "regime"),
+    ← source? (← Fields.field? fields "assumptions"),
+    ← mode? (← Fields.field? fields "relation"),
+    ← authority? (← Fields.field? fields "authority"),
+    ← truncation? (← Fields.field? fields "truncation"),
+    ← remainder? (← Fields.field? fields "correlated_remainder")⟩
+
+def decodeReport (value : Value) : Option Report := do
+  match ← tagged? value with
+  | .string "finite" =>
+    let fields ← Fields.object? ["kind", "value"] value
+    return .evaluation (← rational (← Fields.field? fields "value"))
+  | .string "iterated_limit" =>
+    let fields ← Fields.object? ["kind", "value"] value
+    return .limit (← rational (← Fields.field? fields "value"))
+  | .string "static_solution" =>
+    let fields ← Fields.object? ["kind", "left", "right"] value
+    return .constraint (.solution (← rational (← Fields.field? fields "left"))
+      (← rational (← Fields.field? fields "right")))
+  | .string "static_infeasible" =>
+    let _ ← Fields.object? ["kind"] value
+    return .constraint .infeasible
+  | _ => none
+
+def decodeRequest (value : Value) : Option Declaration := do
+  let fields ← Fields.object? ["format", "declaration"] value
+  Fields.literal? "geolean-model-relation-request/1" (← Fields.field? fields "format")
+  decodeDeclaration (← Fields.field? fields "declaration")
+
+def decodePacket (value : Value) : Option Packet := do
+  let fields ← Fields.object? ["format", "declaration", "report"] value
+  Fields.literal? "geolean-model-relation-report/1" (← Fields.field? fields "format")
+  return ⟨← decodeDeclaration (← Fields.field? fields "declaration"),
+    ← decodeReport (← Fields.field? fields "report")⟩
+
+structure OriginalCertificate (requestBytes packetBytes : List UInt8) (limits : Limits) where
+  requested : Declaration
+  packet : Packet
+  original_request : Fields.decodeBytes decodeRequest requestBytes limits = some requested
+  original_packet : Fields.decodeBytes decodePacket packetBytes limits = some packet
+  checked : Certificate requested packet
+
+def replay (requestBytes packetBytes : List UInt8) (limits : Limits) :
+    Except Failure (OriginalCertificate requestBytes packetBytes limits) :=
+  match originalRequest : Fields.decodeBytes decodeRequest requestBytes limits with
+  | none => .error .requestRejected
+  | some requested =>
+    match originalPacket : Fields.decodeBytes decodePacket packetBytes limits with
+    | none => .error .packetRejected
+    | some packet =>
+      (check requested packet).map (fun checked => ⟨requested, packet, originalRequest, originalPacket, checked⟩)
+
+theorem OriginalCertificate.original_documents {requestBytes packetBytes : List UInt8} {limits : Limits}
+    (certificate : OriginalCertificate requestBytes packetBytes limits) :
+    (∃ value, Grammar.ByteDocument requestBytes value ∧ Grammar.Admissible limits requestBytes value ∧
+      decodeRequest value = some certificate.requested) ∧
+    (∃ value, Grammar.ByteDocument packetBytes value ∧ Grammar.Admissible limits packetBytes value ∧
+      decodePacket value = some certificate.packet) :=
+  ⟨Fields.decodeBytes_sound certificate.original_request, Fields.decodeBytes_sound certificate.original_packet⟩
+
+theorem OriginalCertificate.mathematical_result {requestBytes packetBytes : List UInt8} {limits : Limits}
+    (certificate : OriginalCertificate requestBytes packetBytes limits) :
+    certificate.packet.report.Sound certificate.requested.mode :=
+  certificate.checked.mathematical_result
+
 #print axioms regulated_cast
 #print axioms remove_regulator_at_fixed_cutoff
 #print axioms raise_cutoff_at_fixed_regulator
@@ -302,5 +435,7 @@ def check (selected : Declaration) (packet : Packet) : Except Failure (Certifica
 #print axioms StaticSystem.answer_sound
 #print axioms Mode.report_sound
 #print axioms Certificate.mathematical_result
+#print axioms OriginalCertificate.original_documents
+#print axioms OriginalCertificate.mathematical_result
 
 end GeoLean.Dynamics.ModelRelationLimits

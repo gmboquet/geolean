@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-LIMITS-CHANGE-04"
+      "GL-W43-LANG01-LIMITS-CHANGE-05"
     ],
-    "exit_evidence": "Audited original decoding and replay from the public GeoLean import.",
-    "procedure": "Decode independently selected original declaration and original reported packet using the owned strict byte ingress. Preserve exact operator, order, source identities, typed appearance of missing assessment, and absence of time for static studies.",
-    "source": "lean/GeoLean/Dynamics/ModelRelationLimits.lean",
-    "task": "GL-W43-LANG01-LIMITS-CHANGE-05"
+    "exit_evidence": "Five accepted real conclusions over independently authored original-byte pairs and an independently checked noncommutation proposition.",
+    "procedure": "Store separately declared original requests and packets for the finite half, both ordered limits, a feasible half-and-half static system and an incompatible pin. Replay the original bytes and prove the independent numerical and semantic distinctions.",
+    "source": "tests/lean/accept/ModelRelationLimits.lean",
+    "task": "GL-W43-LANG01-LIMITS-CHANGE-06"
   },
   "format": "geolean-local-model-relation-limits/1",
   "inner_limits_of_actual_normalized_response": {
@@ -49,6 +49,38 @@
     "source_sha256": "sha256:bab499add3eee20c218cba08352217f3728289d506154ef71d431b11cbf25087",
     "statement": "The same exact scalar model yields the computable rational finite response. Removing the positive regulator at fixed finite cutoff gives zero; increasing cutoff at fixed positive regulator gives one. The respective limit filters are part of the proof.",
     "task": "GL-W43-LANG01-LIMITS-CHANGE-01"
+  },
+  "original_declaration_and_report_decoder": {
+    "audit": {
+      "GeoLean.Dynamics.ModelRelationLimits.OriginalCertificate.mathematical_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ModelRelationLimits.OriginalCertificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a99652e53278bc7f56b22cb665c0fd6d2c4794c3",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43OriginalModelRelation.olean PROJECT/lean/GeoLean/Dynamics/ModelRelationLimits.lean",
+    "compiled_object_sha256": "sha256:57df6cbbd783f7395bb3e60f8e83ba2097cdda3d3218841e728a5cb062728406",
+    "depends_on": [
+      "GL-W43-LANG01-LIMITS-CHANGE-04"
+    ],
+    "source": "lean/GeoLean/Dynamics/ModelRelationLimits.lean",
+    "source_sha256": "sha256:e568f1b956479e0969d7245515b30fc077c944806de4d7ae17c266ff7d0749a2",
+    "statement": "Parse both exact original byte documents under caller-supplied limits and strict tagged field shapes. The proof-bearing result retains their original decodes, authority, selected relation and its mathematical semantics. Public library import exposes all three modes.",
+    "task": "GL-W43-LANG01-LIMITS-CHANGE-05"
   },
   "scope": {
     "depends_on": [
