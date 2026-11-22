@@ -199,13 +199,17 @@ formal consumers and preserve original theorem statements and provenance.
   with the supplied context and a fuel budget greater than its syntax
   height. The module build audits the acceptance and height theorems.
   [Term decoder evidence](../release/formal-handoffs/GL-W04-A01/local-term-decoder.json)
-- `GL-W04-A01-CHANGE-02` consumes the acceptance theorem. In
-  `lean/GeoLean/Wire/Scientific/TermWire.lean`, prove that a decoded call
-  uses a registered binary symbol or `if/v1`. Use this result to derive
-  refusal of any other name. Build `+GeoLean.Wire.Scientific.TermWire`
-  and audit the named refusal theorem before preparing the context,
-  dimension, and information-flow controls. Predicate coverage and
-  candidate correspondence remain separate W04 obligations.
+- `GL-W04-A01-CHANGE-02` consumes the acceptance theorem. It proves
+  `WireTerm.call_registered` and `decodeTerm_unknown_call`. A decoded call
+  uses a registered binary symbol or `if/v1`. The latter theorem rules out
+  any other name for every input arity, context, and fuel budget.
+- `GL-W04-A01-FIXTURE-POSITIVE` uses the scoped term registry to prepare
+  exact wire calls for the five binary operators and `if/v1`. Check the
+  resulting type, dimension, and effects in a Lean fixture.
+  `GL-W04-A01-FIXTURE-NEGATIVE` uses the same scope to prepare independent
+  controls for an unknown or version-mismatched symbol, a missing binder,
+  unequal dimensions, insufficient fuel, and a forbidden effect in either
+  branch. Predicate coverage and candidate correspondence remain open.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect
