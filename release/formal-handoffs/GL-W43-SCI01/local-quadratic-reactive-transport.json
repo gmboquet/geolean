@@ -74,12 +74,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-SCI01-CHANGE-04"
+      "GL-W43-SCI01-CHANGE-05"
     ],
-    "exit_evidence": "A proof-bearing source-indexed substep verifier with distinct source, reset and nonlinear failure diagnostics.",
-    "procedure": "Bind the original observed substep to its selected model, event and input identity. Join boundary and local nonlinear check to retain the exact next clock and state and prove combined conservation and error propagation.",
+    "exit_evidence": "Executable finished subcycle check with exact history membership, conservative mass and real reference enclosure.",
+    "procedure": "Verify the entire exact scheduled subcycling with no dropped stages, strict adjacent clocks, exact finish and independent maximum count. Compose local real constrained updates, accumulated error and total conservation.",
     "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
-    "task": "GL-W43-SCI01-CHANGE-05"
+    "task": "GL-W43-SCI01-CHANGE-06"
   },
   "exact_boundary_reset_projection": {
     "audit": {
@@ -125,6 +125,47 @@
     "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
     "statement": "Build a finite periodic upwind transport and stiff quadratic reaction split profile. The mobile mass obeys the selected implicit quadratic reaction at every substep. Product mass closes the local balance. Concentration is an algebraic variable tied to the active volume, which can reset at an exact declared boundary while conserving mass. The original partial discretization and selected clock are kept separate from the computed candidate and exact split reference.",
     "task": "GL-W43-SCI01-SCOPE"
+  },
+  "source_selected_local_substep": {
+    "audit": {
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedSubstep.clock_advances": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedSubstep.conserves": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedSubstep.encloses": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "1537d4922b16685c96debcaa3d93be929704373a",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43ReactiveSubstep.olean PROJECT/lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+    "compiled_object_sha256": "sha256:5d1f80a91b10c63c4b070c3dca990e18b1eeee7dd782d5f09bb794c869e35488",
+    "depends_on": [
+      "GL-W43-SCI01-CHANGE-04"
+    ],
+    "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+    "source_sha256": "sha256:653284dcf884cfa9b1d7ad40630a239d5243e422e8e242a98377279a6d772eda",
+    "statement": "One original substep must present the exact selected reaction, reset and source. Check the boundary and nonlinear residual before retaining its actual output as the next clocked state. The combined checked substep preserves masses in total and carries all real error channels into the next state.",
+    "task": "GL-W43-SCI01-CHANGE-05"
   },
   "unique_constrained_real_reaction": {
     "audit": {

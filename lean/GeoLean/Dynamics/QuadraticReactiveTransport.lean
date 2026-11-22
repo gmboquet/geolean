@@ -283,6 +283,98 @@ theorem CheckedBoundary.realizes {time previousVolume next reset previous prepar
   rw [exactState]
   exact ⟨rfl, rfl, rfl, previous.atVolume_valid old positive⟩
 
+structure ClockedState where
+  time : ℚ
+  volume : ℚ
+  value : State ℚ
+  deriving DecidableEq
+
+structure SubstepSelection where
+  original : SourceIndex
+  reaction : Reaction
+  reset : Option VolumeReset
+  tolerance : ℚ
+
+structure SubstepObservation where
+  original : SourceIndex
+  reaction : Reaction
+  reset : Option VolumeReset
+  prepared : State ℚ
+  after : State ℚ
+
+def SubstepSelection.Matches (selected : SubstepSelection) (observed : SubstepObservation) : Prop :=
+  observed.original = selected.original ∧ observed.reaction = selected.reaction ∧ observed.reset = selected.reset
+
+instance (selected : SubstepSelection) (observed : SubstepObservation) :
+    Decidable (selected.Matches observed) := by
+  unfold SubstepSelection.Matches
+  infer_instance
+
+def SubstepSelection.next (selected : SubstepSelection) (observed : SubstepObservation) : ClockedState :=
+  ⟨selected.reaction.finish, selected.reaction.volume, observed.after⟩
+
+inductive Failure where
+  | foreignSubstep
+  | boundaryRejected
+  | reactionRejected
+  deriving DecidableEq, Repr
+
+structure CheckedSubstep (previous : ClockedState) (selected : SubstepSelection)
+    (observed : SubstepObservation) where
+  originals : selected.Matches observed
+  boundary : CheckedBoundary previous.time previous.volume selected.reaction selected.reset
+    previous.value observed.prepared
+  reaction : CheckedReaction selected.reaction observed.prepared observed.after selected.tolerance
+
+def CheckedSubstep.check (previous : ClockedState) (selected : SubstepSelection)
+    (observed : SubstepObservation) : Except Failure (CheckedSubstep previous selected observed) :=
+  if originals : selected.Matches observed then
+    match CheckedBoundary.check previous.time previous.volume selected.reaction selected.reset
+        previous.value observed.prepared with
+    | none => .error .boundaryRejected
+    | some boundary =>
+      match CheckedReaction.check selected.reaction observed.prepared observed.after selected.tolerance with
+      | none => .error .reactionRejected
+      | some reaction => .ok ⟨originals, boundary, reaction⟩
+  else .error .foreignSubstep
+
+theorem CheckedSubstep.conserves {previous selected observed}
+    (substep : CheckedSubstep previous selected observed) :
+    (selected.next observed).value.total = previous.value.total :=
+  substep.reaction.admitted.2.2.2.1.trans substep.boundary.realizes.2.2.1
+
+theorem CheckedSubstep.clock_advances {previous selected observed}
+    (substep : CheckedSubstep previous selected observed) :
+    previous.time < (selected.next observed).time :=
+  substep.boundary.admitted.1.trans_lt substep.reaction.admitted.1.1
+
+structure Radius where
+  mobile : ℚ
+  product : ℚ
+  concentration : ℚ
+  deriving DecidableEq
+
+def Radius.Encloses (radius : Radius) (candidate : State ℚ) (reference : State ℝ) : Prop :=
+  |(candidate.mobile : ℝ) - reference.mobile| ≤ (radius.mobile : ℝ) ∧
+  |(candidate.product : ℝ) - reference.product| ≤ (radius.product : ℝ) ∧
+  |(candidate.concentration : ℝ) - reference.concentration| ≤ (radius.concentration : ℝ)
+
+def Radius.advance (radius : Radius) (selected : SubstepSelection) : Radius :=
+  ⟨radius.mobile + selected.tolerance, 2 * radius.mobile + radius.product + selected.tolerance,
+    (radius.mobile + selected.tolerance) / selected.reaction.volume⟩
+
+theorem CheckedSubstep.encloses {previous selected observed}
+    (substep : CheckedSubstep previous selected observed) {prior reference : State ℝ}
+    {incoming : Radius} (error : incoming.Encloses previous.value prior)
+    (equations : selected.reaction.Equations prior.mobile prior.product reference) :
+    (incoming.advance selected).Encloses (selected.next observed).value reference := by
+  obtain ⟨mobile, product, _, _⟩ := substep.boundary.realizes
+  have result := substep.reaction.errors equations (incomingMobile := incoming.mobile)
+    (incomingProduct := incoming.product)
+    (by simpa only [mobile] using error.1) (by simpa only [product] using error.2.1)
+  simpa only [Radius.Encloses, Radius.advance, SubstepSelection.next, Rat.cast_add, Rat.cast_mul,
+    Rat.cast_ofNat, Rat.cast_div] using result
+
 #print axioms Reaction.balance_is_physical
 #print axioms Reaction.mass_error_le_balance_error
 #print axioms Reaction.residual_bounds_mobile
@@ -292,5 +384,8 @@ theorem CheckedBoundary.realizes {time previousVolume next reset previous prepar
 #print axioms CheckedReaction.errors
 #print axioms CheckedBoundary.accepts_exact
 #print axioms CheckedBoundary.realizes
+#print axioms CheckedSubstep.conserves
+#print axioms CheckedSubstep.clock_advances
+#print axioms CheckedSubstep.encloses
 
 end GeoLean.Dynamics.QuadraticReactiveTransport

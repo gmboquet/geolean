@@ -1657,9 +1657,13 @@ formal consumers and preserve original theorem statements and provenance.
   clock and reset identity, from and to volumes, and the prepared
   algebraic concentration. Both original masses and their total are
   preserved across the reset.
-- `GL-W43-SCI01-CHANGE-05` uses CHANGE-04. Bind the original observed
-  substep to its independent model and event and join the boundary
-  and nonlinear checks with the exact next state.
+- `GL-W43-SCI01-CHANGE-05` uses CHANGE-04. Require the exact
+  selected source and model and event for each observed substep.
+  Its verified actual state advances the clock, preserves total
+  mass and propagates the real model error.
+- `GL-W43-SCI01-CHANGE-06` uses CHANGE-05. Verify the complete
+  bounded subcycle schedule and exact terminal clock. Compose the
+  unique local equations, finite error propagation and conservation.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
