@@ -1,6 +1,8 @@
 import GeoLean.Wire.Fields
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import Mathlib.MeasureTheory.Measure.Map
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Tactic
 
 /-! Original-byte replay for one bounded temporal-target axis conversion.
@@ -459,6 +461,27 @@ theorem decodeBytes_temporal_law_exact {bytes limits packet}
   exact ⟨axis, source, destination, (decodeBytes_realSupport_exact accepted).1,
     axis.map_canonical_converted_law packet.destination law⟩
 
+/-- The selected uniform observation averages the supplied canonical-time field. -/
+noncomputable def Target.uniformCanonicalMean (target : Target) (field : ℝ → ℝ) : ℝ :=
+  (MeasureTheory.volume target.realSupport).toReal⁻¹ *
+    ∫ time in target.realSupport, field time
+
+theorem decodeBytes_uniformCanonicalMean_exact {bytes limits packet}
+    (accepted : decodeBytes decodeValidPacket bytes limits = some packet)
+    (mode : packet.target.kind = .averagedState)
+    (operator : AverageOperator) (selected : packet.target.operator = some operator)
+    (field : ℝ → ℝ) (integrable : MeasureTheory.IntegrableOn field packet.target.realSupport)
+    (positive : 0 < (MeasureTheory.volume packet.target.realSupport).toReal) :
+    packet.converted.kind = .averagedState ∧ packet.converted.operator = some operator ∧
+      MeasureTheory.IntegrableOn field packet.converted.realSupport ∧
+      0 < (MeasureTheory.volume packet.converted.realSupport).toReal ∧
+      packet.target.uniformCanonicalMean field = packet.converted.uniformCanonicalMean field := by
+  obtain ⟨sameRegion, sameKind, sameOperator⟩ := decodeBytes_realSupport_exact accepted
+  refine ⟨sameKind.symm.trans mode, sameOperator.symm.trans selected, ?_, ?_, ?_⟩
+  · rwa [← sameRegion]
+  · rwa [← sameRegion]
+  · simp only [Target.uniformCanonicalMean, sameRegion]
+
 /-- Byte-indexed meaning retains strict grammar/resource acceptance and the full
 native conversion, not merely a source digest or host-computed target. -/
 def Meaning (packet : List UInt8) (limits : Limits) (requested : Target) : Prop :=
@@ -508,5 +531,6 @@ theorem OriginalCertificate.sound {packet limits requested}
 #print axioms decodeBytes_realSupport_exact
 #print axioms Packet.ValidConversion.exact_axes
 #print axioms decodeBytes_temporal_law_exact
+#print axioms decodeBytes_uniformCanonicalMean_exact
 
 end GeoLean.General.TemporalTargetSource
