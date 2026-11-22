@@ -465,10 +465,13 @@ formal consumers and preserve original theorem statements and provenance.
   distinct energy and output radii. With the original model, density,
   frame, and parameter fixed, the typed declaration, compatibility, and
   target all agree.
-- `GL-W38-A03-READY` uses the seven changes and both fixtures. Pin the
-  sources, compiler, import archive, and matching W04 scoped audit.
-  Record the replay commands and remaining physical and installed
-  prerequisites.
+- `GL-W38-A03-READY` pins the seven changes, both fixture files, the
+  exact compiler and archive, and the W04 scoped audit. Original physical
+  calibration and installed evidence remain open.
+- `GL-W38-A03-REPLAY-POSITIVE` uses READY, the positive fixture, and
+  W04's scoped audit. Compile both fixtures under the pinned environment.
+  Record the exact proof objects for checked doubling and for the FEM
+  target after numerical updates.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
