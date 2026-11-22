@@ -43,6 +43,7 @@ import GeoLean.Historical.SharedStudyIdentification
 import GeoLean.FEM.WeakSolution
 import GeoLean.FEM.Reliability
 import GeoLean.FEM.MixedSquareReplay
+import GeoLean.FEM.RefinedQoICoverage
 import GeoLean.Dynamics.ValidatedEvolution
 import GeoLean.Dynamics.RegisteredFEMReplay
 import GeoLean.Dynamics.E2EForwardPublication
