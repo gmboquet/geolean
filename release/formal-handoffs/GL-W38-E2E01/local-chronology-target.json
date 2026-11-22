@@ -24,12 +24,55 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W38-E2E01-CHANGE-06",
+      "GL-W38-E2E01-CHANGE-07"
+    ],
+    "exit_evidence": "The local audit records grammar, original row order and real support and identifies the physical-context and candidate premises.",
+    "procedure": "Collect the exact original dated support proof and both hostile replays. Keep original source roster identity, physical/nondimensional calibration and separate installed whole-study requests explicit in the scoped audit.",
+    "source": "release/formal-handoffs/GL-W38-E2E01/local-chronology-target.json",
+    "task": "GL-W38-E2E01-CHANGE-08"
+  },
+  "exact_original_shared_chronology_fixture": {
+    "audit": {
+      "GeoLean.SharedChronologyContextFixture.exact_ordered_original_date_supports": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SharedChronologyContextFixture.foreign_original_epoch_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SharedChronologyContextFixture.swapped_original_rows_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "42e4408fd6b2bea388bc273c53b40b7bc3b4069f",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38SharedChronologyFixture.olean tests/lean/accept/SharedChronologyContext.lean",
+    "depends_on": [
       "GL-W38-E2E01-CHANGE-05",
       "GL-W38-E2E01-CHANGE-06"
     ],
-    "exit_evidence": "The pinned fixtures prove ordered original-byte admission, actual canonical support, and the two hostile controls.",
-    "procedure": "Serialize the exact stored context format for two ordered original dates. Check the detailed original-byte replay and exact actual support. Refuse independently swapped order and a changed epoch declaration.",
+    "diagnostic_sha256": "sha256:c57eeb772ac0b9be2b4de98946f31bb9629cc16d3c1e14a2b036177d75397c6a",
+    "object_sha256": "sha256:82c21decdd7ae2c79ae1db8dfd7b0520f426c4d5b3ade1897c0f18b7b3b11cf3",
+    "scope": "Two exact raw scientific-context rows preserve the original shared-group ordering and actual support under all four representations. Swapped rows and changed registered epoch are independently refused.",
     "source": "tests/lean/accept/SharedChronologyContext.lean",
+    "source_sha256": "sha256:3a659d40f49fa6f17849647438e0ab0d1b3903b038140e8a72817502d9a35e7a",
     "task": "GL-W38-E2E01-CHANGE-07"
   },
   "format": "geolean-local-formal-scope/0.1",
