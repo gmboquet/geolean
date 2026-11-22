@@ -1532,7 +1532,8 @@
     "lean/GeoLean/Statistics/BoundedIIDSource.lean": {
       "source": "scicert/proofs/SciCert/Statistics/BoundedIIDSource.lean",
       "upstream_sha256": "4c83717046541dc5775d69d9516e171d2d8e6a8f125c1df377c795940f82269c",
-      "standalone_sha256": "041af41d3fb1d4a8944447a3c375cc01d6e5368884b33d3b56c1566ecc4e757b"
+      "standalone_sha256": "551313c847956c47c820a6867609433e6235e550a30b73b3d5f31fffc78ebc66",
+      "adaptation": "Add standalone typed original request and packet replay using the existing exact source decoder and numerical coverage certificate."
     },
     "lean/GeoLean/Statistics/ChronologyAffineCells.lean": {
       "source": "scicert/proofs/SciCert/Statistics/ChronologyAffineCells.lean",

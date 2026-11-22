@@ -1,21 +1,29 @@
 {
   "continuation": {
-    "depends_on": ["GL-W44-A01-BOUNDED-SCOPE"],
-    "exit_evidence": "Standalone executable typed original replay preserving the already verified mathematical authority and all legacy shape and validity rules.",
-    "procedure": "Reuse the existing exact request and packet decoders and BoundedIID.Valid. Construct the current proof-bearing OriginalCertificate directly, with a typed refusal for each failed stage.",
-    "source": "lean/GeoLean/Statistics/BoundedIIDSource.lean",
-    "task": "GL-W44-A01-BOUNDED-CHANGE-01"
+    "depends_on": [
+      "GL-W44-A01-BOUNDED-CHANGE-01"
+    ],
+    "exit_evidence": "Audited non-atomic unit-interval reference and exact numerical enclosure, ready to apply the original theorem.",
+    "procedure": "Reuse the exact continuous uniform unit law. Prove its half mean, product coordinate independence and absence of atoms. Use a retained positive constant numerical offset with a pointwise exact error theorem.",
+    "source": "lean/GeoLean/Statistics/ContinuousBoundedIID.lean",
+    "task": "GL-W44-A01-BOUNDED-CHANGE-02"
   },
   "format": "geolean-local-bounded-real/1",
   "scope": {
-    "depends_on": ["GL-W44-A01-RARE-AUDIT"],
+    "depends_on": [
+      "GL-W44-A01-RARE-AUDIT"
+    ],
     "existing_ingress": [
       "lean/GeoLean/Statistics/BoundedIID.lean",
       "lean/GeoLean/Statistics/BoundedIIDSource.lean",
       "lean/GeoLean/Proof/Source.lean",
       "tests/lean/accept/ProofProgramReplay.lean"
     ],
-    "formal_prerequisites": ["GL-W11-A01-HANDOFF", "GL-W13-HANDOFF", "GL-W38-A01-HANDOFF"],
+    "formal_prerequisites": [
+      "GL-W11-A01-HANDOFF",
+      "GL-W13-HANDOFF",
+      "GL-W38-A01-HANDOFF"
+    ],
     "reference": {
       "count": 1000,
       "mean": "1/2",
@@ -36,5 +44,37 @@
       "Using the existing original bounded-IID claim and witness, apply the checked theorem to the exact continuous reference. Verify typed independent adverse mutations and audit the originals."
     ],
     "task": "GL-W44-A01-BOUNDED-SCOPE"
+  },
+  "standalone_original_bounded_iid_witness": {
+    "audit": {
+      "GeoLean.Statistics.BoundedIIDSource.OriginalCertificate.sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.BoundedIIDSource.replay_result_meaning": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "6b8884bce6e14f84239d8c78fc125784232c19d2",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44BoundedOriginal.olean PROJECT/lean/GeoLean/Statistics/BoundedIIDSource.lean",
+    "compiled_object_sha256": "sha256:3a786f80dd7b093f2573330540823617bb96c965317a7ec3d506d824abe754f7",
+    "depends_on": [
+      "GL-W44-A01-BOUNDED-SCOPE"
+    ],
+    "source": "lean/GeoLean/Statistics/BoundedIIDSource.lean",
+    "source_sha256": "sha256:551313c847956c47c820a6867609433e6235e550a30b73b3d5f31fffc78ebc66",
+    "statement": "Direct normal replay independently decodes the exact original request and producer witness, compares the scientific claim and checks rational numerical and exponential witness conditions. Every success carries the established general law-conditional theorem.",
+    "task": "GL-W44-A01-BOUNDED-CHANGE-01"
   }
 }
