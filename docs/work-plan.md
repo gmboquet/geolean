@@ -2016,8 +2016,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-A01-BOUNDED-CHANGE-04` uses BOUNDED-CHANGE-03. Twelve original
   controls refuse changed scope, malformed source and missing numerical or
   statistical evidence while preserving the continuous result.
-- `GL-W44-A01-BOUNDED-AUDIT` uses BOUNDED-CHANGE-04. Pin the exact original
-  retained producer and request bytes and cross-check their graph refs.
+- `GL-W44-A01-BOUNDED-AUDIT` uses BOUNDED-CHANGE-04. The two exact
+  originals match the retained proof-program leaf. The new standalone
+  proof applies to the continuous sample with numerical error 1/1000,
+  total radius 51/1000 and risk 1/20 under its verified law.
+- `GL-W44-A01-SEQUENCE-SCOPE` uses BOUNDED-AUDIT. Audit the existing
+  predictable-variance proof route and define the exact original
+  sequence, stopping, law and numerical witness scope.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
