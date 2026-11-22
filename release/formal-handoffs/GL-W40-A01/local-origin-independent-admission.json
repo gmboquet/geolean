@@ -1,12 +1,14 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W40-A01-CHANGE-02"
+      "GL-W40-A01-SCOPE",
+      "GL-W40-A01-CHANGE-02",
+      "GL-W40-A01-FIXTURE-POSITIVE"
     ],
-    "exit_evidence": "Both forms are admitted by the same formal checker with identical original contract and verifier references.",
-    "procedure": "Use one independently authenticated original profile and fixed verifier. Call the same ordinary gate for its built-in and independent origin forms.",
+    "exit_evidence": "Each exact negative request is refused by the same admission function.",
+    "procedure": "Independently change a semantic identity, the verifier identity, the original producer/reviewer independence, and the host authentication result.",
     "source": "tests/lean/accept/OriginIndependentProfile.lean",
-    "task": "GL-W40-A01-FIXTURE-POSITIVE"
+    "task": "GL-W40-A01-FIXTURE-NEGATIVE"
   },
   "format": "geolean-local-origin-independent-admission/1",
   "one_exact_profile_gate_executable": {
@@ -55,6 +57,27 @@
     "source_sha256": "sha256:d6764925c3ba43951ba4024179f8a68d73c52a3e89665e3830bf6de81fe5d1e6",
     "statement": "With one verifier and an authenticated independent approval of the exact versioned profile contract, changing only the built-in or independent origin classification leaves the formal admission requirements identical.",
     "task": "GL-W40-A01-CHANGE-01"
+  },
+  "same_review_both_origins_fixture": {
+    "audit": {
+      "GeoLean.OriginIndependentProfileFixture.same_review_admits_both_profile_origins": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "6cab2a7811ab6f547a9485946ccf010fca9476de",
+    "command": "lake env lean -j 1 --tstack=65536 -o W40IndependentProfilePositive.olean tests/lean/accept/OriginIndependentProfile.lean",
+    "depends_on": [
+      "GL-W40-A01-SCOPE",
+      "GL-W40-A01-CHANGE-02"
+    ],
+    "diagnostic_sha256": "sha256:ad6ba36e0b42db1bb541e63d0ce98000a0b5574fc999cb4012358e74651d5143",
+    "object_sha256": "sha256:6620eb236804dd574c9c8d401cd56db523e9cd997612be4c0f949a3e320555c1",
+    "scope": "Exactly the same original contract, independent reviewer, verifier and host-authenticated review admit both origin classifications through one ordinary checker.",
+    "source": "tests/lean/accept/OriginIndependentProfile.lean",
+    "source_sha256": "sha256:0addf086d2d458b0ef4e6d5bac1629aa868fbdcbe1635779fb07affb8d9b5a2c",
+    "task": "GL-W40-A01-FIXTURE-POSITIVE"
   },
   "scope": {
     "contracts": [
