@@ -258,13 +258,15 @@ formal consumers and preserve original theorem statements and provenance.
   the checked imports and the scope of the guard, context, and effect
   premises. The candidate handoff remains open.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
-  and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` owns
-  `lean/GeoLean/Wire/IEEE.lean`. Prove both directions of signed decoding
-  with the exact original width, sign bit, and unsigned magnitude
-  decoder. Keep signed zero in the decoded value. Build
-  `+GeoLean.Wire.IEEE` and audit the equivalence before extending the
-  enclosure and CSR results. The candidate and cross-platform installed
-  correspondence remain separate obligations.
+  and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
+  decoding retains the original width, sign bit, and unsigned magnitude.
+  Both directions hold, and signed zero retains its sign field.
+  [Signed IEEE proof evidence](../release/formal-handoffs/GL-W08-A01/local-exact-arrays.json)
+- `GL-W08-A01-CHANGE-02` consumes that decoder theorem. In
+  `lean/GeoLean/Wire/IEEE.lean`, prove both directions of enclosure
+  acceptance using the two finite decodes, the exact directed words,
+  and rational containment. Build `+GeoLean.Wire.IEEE` and audit the
+  resulting equivalence before addressing the CSR fields.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect
