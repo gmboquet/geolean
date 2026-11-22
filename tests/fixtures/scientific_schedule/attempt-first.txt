@@ -1,0 +1,1 @@
+Original successful true draw, exact candidate 1/4, radius 1/16, work 1 draw and 2 solves.

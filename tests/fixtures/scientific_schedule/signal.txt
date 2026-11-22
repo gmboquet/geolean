@@ -1,0 +1,1 @@
+Normalized scalar state communicated between the coupled components.

@@ -29,12 +29,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-DF04-CHANGE-08"
+      "GL-W43-LANG01-DF04-CHANGE-09"
     ],
-    "exit_evidence": "Original-byte positive fixtures proving reference outputs, interface contribution, resource and attempt accounting, fixed-count interval, and static conclusions.",
-    "procedure": "Replay independently authored temporal original pairs over a nontrivial two-stage matrix and a deliberately stale exchange. Check the full retained failed-solve statistic and a missing-bit incomplete result. Run standalone static success and infeasibility without time.",
+    "exit_evidence": "Original-field adverse controls with distinct typed refusals, retaining all four expected positives.",
+    "procedure": "Mutate original bytes to lose horizons, add a clock to static data, substitute wrong ports or initial source, hide actual exchanges or attempts, claim unsupported stochastic effects, exceed work, and fabricate the statistical output. Exercise every rejection stage.",
     "source": "tests/lean/accept/ScientificSchedule.lean",
-    "task": "GL-W43-LANG01-DF04-CHANGE-09"
+    "task": "GL-W43-LANG01-DF04-CHANGE-10"
   },
   "fixed_count_statistic_with_complete_attempts": {
     "audit": {
@@ -132,6 +132,48 @@
     "source_sha256": "sha256:b80caf4dfc232a666aa05b51baf3145d62309ecb02db89339c87c47ab52b13d5",
     "statement": "The independent original selection has strict separate static and temporal field shapes. Its source indices, clock path, matrices, ports, initial reference, independent numerical budget, and fixed statistical policy are preserved in the typed decoder.",
     "task": "GL-W43-LANG01-DF04-CHANGE-07"
+  },
+  "original_scheduled_and_static_reference_pairs": {
+    "audit": {
+      "GeoLean.ScientificScheduleFixture.independent_matrix_recurrence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificScheduleFixture.independent_positive_risk_witness": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificScheduleFixture.independent_retained_fallback_changes_interval": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "ceb2032667421117a933da359eb87de3775975d0",
+    "command": "lake env lean -j 1 --tstack=65536 -o W43ScientificScheduleFixture.olean tests/lean/accept/ScientificSchedule.lean",
+    "depends_on": [
+      "GL-W43-LANG01-DF04-CHANGE-08"
+    ],
+    "diagnostic_sha256": "sha256:5cc3fafe5eb05b6e2ba51d3318d089d2fba6e41da1df72506407bb41d9d59d97",
+    "object_sha256": "sha256:aa523121777b89140b921b2d1097d7b9424f815c13c1a3481c5633af4a7ba6c2",
+    "scope": "Four original cases cover the timed two-stage nested matrix recurrence with genuine stale exchange gap of 1/16, retained solver timeout and count-two fallback interval, a retained interrupted draw with an incomplete summary, and the two static outcomes. Independent exact arithmetic and a positive risk premise are audited.",
+    "source": "tests/lean/accept/ScientificSchedule.lean",
+    "source_sha256": "sha256:798430b991392c920c632704a6608a5b1ab6a8a722987d6dc65f14c8189c4bba",
+    "task": "GL-W43-LANG01-DF04-CHANGE-09"
   },
   "public_original_schedule_replay": {
     "audit": {

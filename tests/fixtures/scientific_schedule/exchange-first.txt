@@ -1,0 +1,1 @@
+The first selected exchange spans 0 through 1 and uses both directed routes.

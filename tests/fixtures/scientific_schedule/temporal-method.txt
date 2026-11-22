@@ -1,0 +1,1 @@
+Two coupled stages with fixed draws and explicit solver fallback.
