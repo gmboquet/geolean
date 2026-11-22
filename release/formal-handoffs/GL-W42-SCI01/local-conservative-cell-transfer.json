@@ -1,0 +1,24 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W42-SCI01-SCOPE"
+    ],
+    "procedure": "Define the finite exact overlap transfer. Use nonnegative overlaps and independently checked source- and destination-volume sums to prove mass conservation and positivity.",
+    "task": "GL-W42-SCI01-CHANGE-01"
+  },
+  "format": "geolean-local-conservative-cell-transfer/1",
+  "scope": {
+    "contract": "geolean-conservative-cell-transfer/1",
+    "depends_on": [],
+    "obligation": "Verify exact conservative piecewise-constant remapping between selected one-dimensional component cell grids. Preserve nonnegative field values and measure-weighted budget from independently checked overlaps. State any local error bound using separate donor-to-target or reconstruction premises.",
+    "prior_transfer_sha256": "sha256:a478f1738bdd48f57eb9fb97d1ccd7fc115fe978e42c3b8d93e13cb596c154f2",
+    "prior_transfer_source": "lean/GeoLean/FEM/MultiscaleTransfer.lean",
+    "remaining": [
+      "Exact installed source and receiver outputs, approved moving geometry and domain assumptions.",
+      "Boundary fluxes and local scientific reconstruction error for the actual candidate remain separate from the bounded cell-overlap proof."
+    ],
+    "source": "lean/GeoLean/FEM/ConservativeCellTransfer.lean",
+    "source_revision": "27ffe1a690e464881b2820d0e89c5d4d0423396f",
+    "task": "GL-W42-SCI01-SCOPE"
+  }
+}
