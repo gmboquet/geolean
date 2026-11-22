@@ -629,11 +629,15 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A05-CHANGE-10` depends on CHANGE-06, CHANGE-07 and
   CHANGE-09. It proves exact real diffusion density equality after
   normalizing the operator and transporting both covectors.
-- `GL-W38-A05-CHANGE-11` depends on CHANGE-06 and CHANGE-10. In
-  `General/PhysicalChart.lean`, over the actual two-axis real chart,
-  require exact correspondence of the physical and reference operator
-  and covector fields. Use physical density integrability and the
-  change of variables to prove equality of the actual weak-form integrals.
+- `GL-W38-A05-CHANGE-11` depends on CHANGE-06 and CHANGE-10. It
+  proves actual weak-form integral equality and integrability under
+  the explicit field correspondence and physical integrability premises.
+- `GL-W38-A05-CHANGE-12` depends on CHANGE-09 and CHANGE-11. In
+  `tests/lean/accept/PhysicalChartTransport.lean`, choose a reflected
+  shear with a nonzero translation and determinant minus two. Check
+  the exact real coordinate output, absolute reciprocal measure factor,
+  and the derivative of a linear physical field. Check that a different
+  determinant factor is refused.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

@@ -265,6 +265,40 @@ theorem Chart.real_diffusion_density (chart : Chart)
     mul_assoc, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, chart.real_covector_pullback,
     Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, chart.real_covector_pullback]
 
+structure DiffusionFields where
+  operator : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ
+  left : (Fin 2 → ℝ) → Fin 2 → ℝ
+  right : (Fin 2 → ℝ) → Fin 2 → ℝ
+
+def DiffusionFields.density (fields : DiffusionFields) (point : Fin 2 → ℝ) : ℝ :=
+  dotProduct (fields.left point) ((fields.operator point).mulVec (fields.right point))
+
+/-- Exact transport of the actual weak-form integral for matched real fields. -/
+theorem Chart.integral_diffusion_density (chart : Chart) (reference physical : DiffusionFields)
+    (operator : ∀ point, physical.operator (chart.realMapFin point) =
+      chart.realPhysicalDiffusion (reference.operator point))
+    (left : ∀ point, physical.left (chart.realMapFin point) =
+      chart.realPhysicalCovector (reference.left point))
+    (right : ∀ point, physical.right (chart.realMapFin point) =
+      chart.realPhysicalCovector (reference.right point))
+    (integrable : Integrable physical.density volume) :
+    Integrable reference.density volume ∧
+      (∫ point, reference.density point) = ∫ point, physical.density point := by
+  obtain ⟨pullback, integral⟩ := chart.integral_realMapFin_volume physical.density integrable
+  have determinant : (chart.matrix.det : ℝ) ≠ 0 := by
+    rw [← chart.realMatrix_det]
+    exact chart.realMatrix_det_ne_zero
+  have exactDensity : reference.density =
+      fun point => |(chart.matrix.det : ℝ)| * physical.density (chart.realMapFin point) := by
+    funext point
+    simp only [DiffusionFields.density, operator point, left point, right point]
+    exact (chart.real_diffusion_density (reference.operator point)
+      (reference.left point) (reference.right point)).symm
+  rw [exactDensity]
+  refine ⟨pullback.const_mul _, ?_⟩
+  rw [integral_const_mul, integral, abs_inv, ← mul_assoc,
+    mul_inv_cancel₀ (abs_ne_zero.mpr determinant), one_mul]
+
 def Chart.inverseMap (chart : Chart) (physical : Vector2) : Vector2 :=
   chart.matrix.inverse.apply (physical.sub chart.translation)
 
@@ -644,6 +678,7 @@ theorem Declaration3.orientation_sign (declaration : Declaration3) :
 #print axioms Chart.covectorForm_comp
 #print axioms Chart.hasFDerivAt_covector_pullback
 #print axioms Chart.real_diffusion_density
+#print axioms Chart.integral_diffusion_density
 #print axioms Chart.inverseMap_map
 #print axioms Chart.signed_volume_orientation
 #print axioms Chart.gradient_pullback
