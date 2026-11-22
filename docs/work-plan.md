@@ -1158,8 +1158,11 @@ formal consumers and preserve original theorem statements and provenance.
   The original graph projects to exactly the typed report node and
   explicit procedure declaration consumed by the separate request.
 - `GL-W39-A01-CHANGE-12` depends on CHANGE-09 through CHANGE-11.
-  Construct one normal certificate from the exact original graph and
-  separate request bytes and retain the original procedure premise.
+  The exact original packet and separate request build one normal
+  certificate and derive the report under its original procedure premise.
+- `GL-W39-A01-CHANGE-13` depends on CHANGE-11 and CHANGE-12.
+  Hold the original selected graph fixed and independently change
+  the report claim or drop its required procedure premise.
 - `GL-W39-A02-SCOPE` selects the exact checked graph replay and
   the host digest function's retained input preimages.
   [Original graph trust scope](../release/formal-handoffs/GL-W39-A02/local-replay-trust.json)

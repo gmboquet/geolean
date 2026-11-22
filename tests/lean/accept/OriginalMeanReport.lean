@@ -215,18 +215,18 @@ theorem staged_original_byte_request_keeps_the_original_report_claim :
     exactRetainedClaim = some true := by
   decide +kernel
 
-private theorem formula_from_report {original : Value} {report : MeanReport.Claim}
+private theorem formula_from_report {fuel : Nat} {original : Value} {report : MeanReport.Claim}
     (decoded : claim? 96 original = some report) :
-    GeoLean.Proof.Source.formula? 96 16 (typedAtom "mean-report/v1" original) =
+    GeoLean.Proof.Source.formula? 96 (fuel + 1) (typedAtom "mean-report/v1" original) =
       some (.atom (.meanReport report)) := by
   change (claim? 96 original).bind
       (fun checked => some (.atom (.meanReport checked) : GeoLean.Proof.Program.Formula)) =
     some (.atom (.meanReport report) : GeoLean.Proof.Program.Formula)
   simp [decoded]
 
-theorem separate_original_bytes_reconstruct_exact_typed_request :
+theorem separate_original_bytes_reconstruct_exact_typed_request (fuel : Nat) :
     ∃ observed, replay "1/2" = some observed ∧
-      Fields.decodeBytes (GeoLean.Proof.Source.request? 96 16) rawSeparateRequest graphLimits =
+      Fields.decodeBytes (GeoLean.Proof.Source.request? 96 (fuel + 1)) rawSeparateRequest graphLimits =
         some (typedRequest observed.val) := by
   have originalHeader := staged_original_byte_request_retains_exact_references
   cases opened : separateRequestInput with
@@ -244,7 +244,7 @@ theorem separate_original_bytes_reconstruct_exact_typed_request :
       have sameClaim : input.claim = typedAtom "mean-report/v1" original :=
         (Canonical.valueEq_iff _ _).mp (by
           simpa [exactRetainedClaim, opened, decoded] using staged_original_byte_request_keeps_the_original_report_claim)
-      have claimRead : GeoLean.Proof.Source.formula? 96 16 input.claim =
+      have claimRead : GeoLean.Proof.Source.formula? 96 (fuel + 1) input.claim =
           some (.atom (.meanReport observed.val)) := by
         rw [sameClaim]
         exact formula_from_report reportRead
@@ -284,6 +284,54 @@ theorem original_packet_bytes_select_the_exact_ordered_graph :
       rw [canonical_redecode _ encoded]
       simpa [packetRoster, values] using original_packet_retains_exact_root_and_ordered_graph
 
+theorem original_packet_bytes_reconstruct_exact_typed_graph :
+    ∃ packet observed, packetBytes = some packet ∧ replay "1/2" = some observed ∧
+      Fields.decodeBytes (GeoLean.Proof.Source.project 96 1 2 (typedRequest observed.val)) packet graphLimits =
+        some (typedPacket observed.val) := by
+  have expected := original_graph_selects_exact_typed_report_and_procedure
+  cases originals : originalValues with
+  | none => simp [selectedOriginalReportMatches, originals] at expected
+  | some pair =>
+    rcases pair with ⟨report, procedure⟩
+    cases checked : replay "1/2" with
+    | none => simp [selectedOriginalReportMatches, originals, checked] at expected
+    | some observed =>
+      cases projected : GeoLean.Proof.Source.project 96 1 2 (typedRequest observed.val)
+          (Canonical.normalizeFast (packetValue report procedure)) with
+      | none => simp [selectedOriginalReportMatches, originals, checked, projected] at expected
+      | some selected =>
+        have selectedExact : selected = typedPacket observed.val := of_decide_eq_true (by
+          simpa [selectedOriginalReportMatches, originals, checked, projected] using expected)
+        have present := original_packet_has_expected_canonical_size
+        cases encoded : Canonical.canonicalEncodeFast (packetValue report procedure) graphLimits with
+        | error cause => simp [packetBytes, originals, encoded, Except.toOption] at present
+        | ok packet =>
+          refine ⟨packet, observed, by simp [packetBytes, originals, encoded, Except.toOption], rfl, ?_⟩
+          rw [canonical_redecode _ encoded, projected, selectedExact]
+
+theorem original_byte_certificate_denotes_exact_observed_report :
+    ∃ (packet : List UInt8) (observed : {report : MeanReport.Claim // MeanReport.Valid report})
+      (certificate : GeoLean.Proof.Source.OriginalCertificate packet rawSeparateRequest graphLimits
+        96 1 2 packetDigest []),
+      packetBytes = some packet ∧ replay "1/2" = some observed ∧
+      certificate.request.claim = .atom (.meanReport observed.val) ∧
+      certificate.request.assumptions = [assumptionDigest] ∧
+      (GeoLean.Scientific.Shared.Logic.holds GeoLean.Proof.Program.atomMeaning
+        (GeoLean.Proof.Program.assumption certificate.selected.declarations)
+        certificate.request.assumptions () → observed.val.denotation) := by
+  obtain ⟨packet, observed, originalPacket, exactObserved, projected⟩ := original_packet_bytes_reconstruct_exact_typed_graph
+  obtain ⟨requestReport, exactRequestReport, requestRead⟩ := separate_original_bytes_reconstruct_exact_typed_request 0
+  have same : observed = requestReport := Option.some.inj (exactObserved.symm.trans exactRequestReport)
+  rw [← same] at requestRead
+  have accepted : (certify (typedPacket observed.val) (typedRequest observed.val) [] []).isSome = true := by
+    obtain ⟨checked, found, _⟩ := Option.bind_eq_some_iff.mp (checked_typed_report observed.val observed.property)
+    simp [found]
+  let certificate : GeoLean.Proof.Source.OriginalCertificate packet rawSeparateRequest graphLimits
+      96 1 2 packetDigest [] :=
+    ⟨typedRequest observed.val, typedPacket observed.val, requestRead, rfl, projected, [], accepted⟩
+  exact ⟨packet, observed, certificate, originalPacket, exactObserved, rfl, rfl,
+    (certificate.meanReport_denotation rfl).2.2.2.2⟩
+
 #print axioms original_ordered_observations_and_center
 #print axioms original_bytes_supply_observed_mean_rule
 #print axioms original_shape_with_changed_center_fails_arithmetic
@@ -297,5 +345,7 @@ theorem original_packet_bytes_select_the_exact_ordered_graph :
 #print axioms separate_original_bytes_reconstruct_exact_typed_request
 #print axioms original_graph_selects_exact_typed_report_and_procedure
 #print axioms original_packet_bytes_select_the_exact_ordered_graph
+#print axioms original_packet_bytes_reconstruct_exact_typed_graph
+#print axioms original_byte_certificate_denotes_exact_observed_report
 
 end GeoLean.OriginalMeanReportFixture
