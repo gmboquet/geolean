@@ -22,6 +22,43 @@
     "statement": "The actual calculation decoder retains the original left, optional right and result datum values. Absence of a right operand retains its original null.",
     "task": "GL-W38-A04-CHANGE-06"
   },
+  "calculation_operation": {
+    "audit": {
+      "GeoLean.Scientific.MeasureSource.calculation_original_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.MeasureSource.operation_exact": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.MeasureSource.operation_unknown": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "7b99fc5b762b3f1cf55047229fe0f597e145c04e",
+    "build_command": "lake build +GeoLean.General.PhysicalChart +GeoLean.Scientific.MeasureSource",
+    "compiled_object_sha256": "sha256:9d02a644a51533a1b10d84fcfa0ce2d3eba487db3078a4682a768a04ba10dc6e",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-06"
+    ],
+    "source": "lean/GeoLean/Scientific/MeasureSource.lean",
+    "source_sha256": "sha256:217cfa18889d650a1962928d12e52a08f1ccf2120f4c009af51e0526ed7f4378",
+    "statement": "The five registered operation tags select exactly their declared operation, and unknown tags are refused. The actual original calculation relation retains both the tag and its operand fields.",
+    "task": "GL-W38-A04-CHANGE-07"
+  },
   "constructor_inventory": {
     "base_revision": "4c270ac29f88bca7235afa66b495006a6ee1b6b2",
     "coverage": "One row per registered constructor in original registry order, with actual declarations, existing proof adapters, consumer roots, and the missing obligations.",
@@ -36,12 +73,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-06"
+      "GL-W38-A04-CHANGE-07",
+      "GL-W38-A04-CHANGE-05"
     ],
-    "exit_evidence": "A named original operation source theorem completing the checked calculation's input relation.",
-    "procedure": "Bind the selected calculation operation to its original registered wire tag. Audit all five admitted tags and refusal of an unknown operation.",
+    "exit_evidence": "An audited original-source path to the canonical affine calculation root.",
+    "procedure": "Compose original byte admission, exact operation and operand evidence, and the actual MeasureCalculation certificate check. Prove the real calculation denotation and retain the exact matched input fields.",
     "source": "lean/GeoLean/Scientific/MeasureSource.lean",
-    "task": "GL-W38-A04-CHANGE-07"
+    "task": "GL-W38-A04-CHANGE-08"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",
