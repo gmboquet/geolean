@@ -986,8 +986,8 @@
     "lean/GeoLean/General/AuthorityEffects.lean": {
       "source": "scicert/proofs/SciCert/General/AuthorityEffects.lean",
       "upstream_sha256": "cbf987c6cd545f4a816f411f10934adc5bbb94411e87a797fdbf1ef262fbe0cc",
-      "standalone_sha256": "67d13892715aa28fa90a18bf8ba0c99f6099530de20602a39155023c34b38e66",
-      "adaptation": "Check exact pilot forecast availability roles, common original clock, and chronological order. Retain all original pilot forecast chronology fields and derive exact input-before-target order. Retains the original ordered forecast roster and proves every original input was available before the target. Models one exact origin-independent profile review under a fixed verifier and independent host approval. Adds one executable exact-profile and independent-review check for both producer origins."
+      "standalone_sha256": "bfa1abde56fdd45868bf6c7f6a9ba0c1b692ca85cec6b12395e3f40380b8d3f7",
+      "adaptation": "Check exact pilot forecast availability roles, common original clock, and chronological order. Retain all original pilot forecast chronology fields and derive exact input-before-target order. Retains the original ordered forecast roster and proves every original input was available before the target. Models one exact origin-independent profile review under a fixed verifier and independent host approval. Adds one executable exact-profile and independent-review check for both producer origins. Binds the admitted proof consumer to the exact original request, logical foundation and answer slot for its typed theorem."
     },
     "lean/GeoLean/General/E2EDiffusionMean.lean": {
       "source": "scicert/proofs/SciCert/General/E2EDiffusionMean.lean",

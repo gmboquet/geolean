@@ -122,6 +122,39 @@ theorem ProfileAdmission.check_preserves_origin (authenticate : ProfileApproval 
   exact check_accepts.trans ((profileOrigin_preserves_admission
     (fun review => authenticate review = true) verifier application approval origin).trans check_accepts.symm)
 
+structure ProofConsumerBinding (Statement : Type) where
+  consumer : ProfileContract
+  request : SourceIndex
+  logicalFoundation : SourceIndex
+  answerSlot : SourceIndex
+  target : Statement
+  deriving DecidableEq
+
+structure CheckedProofConsumer {Statement : Type} (denote : Statement → Prop)
+    (contract : ProfileContract) (expected : ProofConsumerBinding Statement) : Type where
+  consumer_exact : expected.consumer = contract
+  checked : denote expected.target
+
+/-- Use a checked proof only for the exact independently selected binding of an admitted consumer. -/
+def ProfileAdmission.bindProofConsumer {Statement : Type} [DecidableEq Statement]
+    {authenticated : ProfileApproval → Prop} {verifier application approval}
+    (_admitted : ProfileAdmission authenticated verifier application approval)
+    (denote : Statement → Prop) (expected supplied : ProofConsumerBinding Statement)
+    (proof : denote supplied.target) : Option (CheckedProofConsumer denote application.contract expected) :=
+  if exactBinding : expected.consumer = application.contract ∧ supplied = expected then
+    some ⟨exactBinding.1, by simpa only [exactBinding.2] using proof⟩
+  else none
+
+theorem ProfileAdmission.bindProofConsumer_accepts {Statement : Type} [DecidableEq Statement]
+    {authenticated : ProfileApproval → Prop} {verifier application approval}
+    (admitted : ProfileAdmission authenticated verifier application approval)
+    (denote : Statement → Prop) (expected supplied : ProofConsumerBinding Statement)
+    (proof : denote supplied.target) :
+    (admitted.bindProofConsumer denote expected supplied proof).isSome = true ↔
+      expected.consumer = application.contract ∧ supplied = expected := by
+  unfold bindProofConsumer
+  split <;> simp_all
+
 inductive MilestoneRole where
   | forecastIssue | inputAvailability | targetAvailability | ignition | assayAvailability
   deriving DecidableEq
@@ -258,6 +291,7 @@ theorem causal_point_is_identified {Value : Type*} (causal : ObservationalCausal
 #print axioms profileOrigin_preserves_admission
 #print axioms ProfileAdmission.check_accepts
 #print axioms ProfileAdmission.check_preserves_origin
+#print axioms ProfileAdmission.bindProofConsumer_accepts
 #print axioms causal_point_is_identified
 #print axioms ForecastChronology.check_accepts
 #print axioms ForecastChronology.check_source

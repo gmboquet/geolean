@@ -1225,8 +1225,11 @@ formal consumers and preserve original theorem statements and provenance.
   logical foundation and answer slot.
   [Proof consumer scope](../release/formal-handoffs/GL-W40-LANG01/local-proof-consumer-binding.json)
 - `GL-W40-LANG01-CHANGE-01` depends on SCOPE and
-  `GL-W40-A01-CHANGE-02`. Carry the checked typed proof through an
-  exact original request, logical foundation and answer-slot match.
+  `GL-W40-A01-CHANGE-02`. The actual typed proof is carried only
+  through the exact admitted profile, request, foundation and slot.
+- `GL-W40-LANG01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-01.
+  Check one exact independently selected statement and proof under
+  the original admitted profile.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
