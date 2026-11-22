@@ -1900,9 +1900,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-LANG01-DF04-CHANGE-01` uses DF04-SCOPE. Exact temporal and
   static inputs are distinct. A temporal schedule pins its original clock
   and initial source and spans the selected positive contiguous horizon.
-- `GL-W43-LANG01-DF04-CHANGE-02` uses DF04-CHANGE-01. Bind both component
-  input/output ports and matching quantity, unit and chart. Prove the
-  nested rational matrix implements the exact selected two-component update.
+- `GL-W43-LANG01-DF04-CHANGE-02` uses DF04-CHANGE-01. Check the exact
+  two directed links and compatible observable, unit and chart. The
+  original nested rational matrix denotes the same affine vector update.
+- `GL-W43-LANG01-DF04-CHANGE-03` uses DF04-CHANGE-02. Bind exact stage keys,
+  both original route traces and the independent initial state. Reuse the
+  coupled trace proof for reference recurrence and all reported error channels.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
