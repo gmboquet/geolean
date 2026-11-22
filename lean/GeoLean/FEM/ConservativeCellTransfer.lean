@@ -1,7 +1,9 @@
 import GeoLean.Analysis
+import GeoLean.General.ScientificTypes
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 namespace GeoLean.FEM.ConservativeCellTransfer
+open GeoLean.General
 open MeasureTheory
 open scoped BigOperators
 
@@ -18,6 +20,17 @@ structure Balanced (weights : Weights Source Destination) : Prop where
   overlap_nonnegative : ∀ receiver donor, 0 ≤ weights.overlap receiver donor
   source_partition : ∀ donor, (∑ receiver, weights.overlap receiver donor) = weights.sourceVolume donor
   destination_partition : ∀ receiver, (∑ donor, weights.overlap receiver donor) = weights.destinationVolume receiver
+
+instance (weights : Weights Source Destination) : Decidable (Balanced weights) :=
+  decidable_of_iff
+    ((∀ donor, 0 < weights.sourceVolume donor) ∧
+      (∀ receiver, 0 < weights.destinationVolume receiver) ∧
+      (∀ receiver donor, 0 ≤ weights.overlap receiver donor) ∧
+      (∀ donor, (∑ receiver, weights.overlap receiver donor) = weights.sourceVolume donor) ∧
+      (∀ receiver, (∑ donor, weights.overlap receiver donor) = weights.destinationVolume receiver))
+    ⟨fun ⟨source, destination, overlap, columns, rows⟩ => ⟨source, destination, overlap, columns, rows⟩,
+      fun facts => ⟨facts.source_positive, facts.destination_positive, facts.overlap_nonnegative,
+        facts.source_partition, facts.destination_partition⟩⟩
 
 /-- Transfer a piecewise constant donor field to an average on each receiver cell. -/
 def Weights.remap (weights : Weights Source Destination) (field : Source → ℚ) (receiver : Destination) : ℚ :=
@@ -101,10 +114,75 @@ def intervalWeights (source : Source → Interval) (destination : Destination �
   destinationVolume receiver := (destination receiver).width
   overlap receiver donor := (destination receiver).overlapWidth (source donor)
 
+structure Grid where
+  original : SourceIndex
+  cells : List Interval
+  deriving DecidableEq
+
+def Grid.cell (grid : Grid) (index : Fin grid.cells.length) : Interval := grid.cells[index.val]
+
+def Grid.Ordered (grid : Grid) : Prop :=
+  0 < grid.cells.length ∧ grid.cells.Pairwise (fun left right => left.upper ≤ right.lower)
+
+instance (grid : Grid) : Decidable grid.Ordered := by
+  unfold Grid.Ordered
+  infer_instance
+
+structure Selection where
+  context : SourceIndex
+  donor : Grid
+  receiver : Grid
+  originalField : SourceIndex
+  values : List ℚ
+  deriving DecidableEq
+
+def Selection.weights (selected : Selection) :
+    Weights (Fin selected.donor.cells.length) (Fin selected.receiver.cells.length) :=
+  intervalWeights selected.donor.cell selected.receiver.cell
+
+def Selection.Valid (selected : Selection) : Prop :=
+  selected.donor.Ordered ∧ selected.receiver.Ordered ∧
+    selected.values.length = selected.donor.cells.length ∧ Balanced selected.weights
+
+instance (selected : Selection) : Decidable selected.Valid := by
+  unfold Selection.Valid
+  infer_instance
+
+structure CheckedTransfer (selected submitted : Selection) : Type where
+  original : submitted = selected
+  valid : selected.Valid
+
+def CheckedTransfer.check (selected submitted : Selection) : Option (CheckedTransfer selected submitted) :=
+  if exact : submitted = selected ∧ selected.Valid then some ⟨exact.1, exact.2⟩ else none
+
+theorem CheckedTransfer.check_accepts {selected submitted} :
+    (check selected submitted).isSome = true ↔ submitted = selected ∧ selected.Valid := by
+  unfold check
+  split <;> simp_all
+
+def CheckedTransfer.donorValue {selected submitted : Selection} (checked : CheckedTransfer selected submitted)
+    (index : Fin selected.donor.cells.length) : ℚ :=
+  selected.values[index.val]'(by rw [checked.valid.2.2.1]; exact index.isLt)
+
+def CheckedTransfer.remap {selected submitted : Selection} (checked : CheckedTransfer selected submitted)
+    (receiver : Fin selected.receiver.cells.length) : ℚ :=
+  selected.weights.remap checked.donorValue receiver
+
+def CheckedTransfer.matchesReceiver {selected submitted : Selection} (checked : CheckedTransfer selected submitted)
+    (reported : List ℚ) : Bool :=
+  decide (reported = List.ofFn checked.remap)
+
+theorem CheckedTransfer.matchesReceiver_exact {selected submitted : Selection}
+    (checked : CheckedTransfer selected submitted) (reported : List ℚ) :
+    checked.matchesReceiver reported = true ↔ reported = List.ofFn checked.remap := by
+  simp [matchesReceiver]
+
 #print axioms Weights.remap_conserves_integral
 #print axioms Weights.remap_nonnegative
 #print axioms Weights.remap_local_error
 #print axioms Interval.width_is_measure
 #print axioms Interval.overlap_is_measure
+#print axioms CheckedTransfer.check_accepts
+#print axioms CheckedTransfer.matchesReceiver_exact
 
 end GeoLean.FEM.ConservativeCellTransfer
