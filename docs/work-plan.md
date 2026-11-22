@@ -1477,8 +1477,12 @@ formal consumers and preserve original theorem statements and provenance.
   independent one-dimensional component cell grids. Prove weighted
   conservation and positivity, and require separate local error evidence.
   [Conservative cell transfer](../release/formal-handoffs/GL-W42-SCI01/local-conservative-cell-transfer.json)
-- `GL-W42-SCI01-CHANGE-01` uses SCOPE. Prove the finite rational
-  conservation and positivity theorems under the exact overlap checks.
+- `GL-W42-SCI01-CHANGE-01` uses SCOPE. Positive support and exact
+  overlap row and column sums establish rational conservation and
+  nonnegative receiver means.
+- `GL-W42-SCI01-CHANGE-02` uses CHANGE-01. Establish local receiver
+  accuracy from independent bounds for each actual overlapping donor.
+
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
