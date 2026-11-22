@@ -64,12 +64,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-PIL01-FIXTURE-POSITIVE"
+      "GL-W43-PIL01-FIXTURE-POSITIVE",
+      "GL-W43-PIL01-FIXTURE-NEGATIVE"
     ],
-    "exit_evidence": "Typed adversarial replay for route, clock, stock, receipt, closure, resource and original identity.",
-    "procedure": "Refuse changed source, direction or lag, premature and duplicated dispatch, mislabeled receipt, skipped due delivery and same-total incomplete report. Check inclusive deadline and total event limits.",
-    "source": "tests/lean/accept/TwoReservoirTransit.lean",
-    "task": "GL-W43-PIL01-FIXTURE-NEGATIVE"
+    "exit_evidence": "Candidate-linked checked bidirectional custody proof, scoped true physics and exact refusals.",
+    "procedure": "Audit exact source, events, independent complete report and observed controls. State the adopted model and installed evidence conditions, broader coupled process, lag uncertainty and handoffs.",
+    "source": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+    "task": "GL-W43-PIL01-AUDIT"
   },
   "exact_dispatch_and_delivery_conservation": {
     "audit": {
@@ -172,6 +173,57 @@
     "task": "GL-W43-PIL01-CHANGE-03"
   },
   "format": "geolean-local-two-reservoir-transit/1",
+  "negative_bidirectional_stock_custody_controls": {
+    "audit": {
+      "GeoLean.TwoReservoirTransitFixture.complete_bidirectional_original_report_accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TwoReservoirTransitFixture.forward_arrival_funds_the_later_larger_return": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TwoReservoirTransitFixture.report_future_pulse_retains_exact_dispatch_and_due_date": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TwoReservoirTransitFixture.report_mass_conserved_with_future_cargo": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "4f204ebc86b66568a25df056dd7678f1e429ce0e",
+    "command": "lake env lean -j 1 --tstack=65536 --root=EVIDENCE -o W43TransitNegative.olean EVIDENCE/tests/lean/accept/TwoReservoirTransit.lean",
+    "depends_on": [
+      "GL-W43-PIL01-FIXTURE-POSITIVE"
+    ],
+    "diagnostic_sha256": "sha256:ea5babba1df472e41db9b523a4a53a5ecf73fada2905ca21700e8aed6ebe7055",
+    "object_sha256": "sha256:f18a7609cb8ad3b1c9a8d1efe6033395a97eb40b2cf61c6844ab0a9ca3bd0ed5",
+    "scope": "Twelve exact controls refuse an original mismatch, wrong route, wrong lag, backwards clock, unmatched amount, skipped due receipt, forward-stock-dependent return before delivery, reused dispatch identity after settlement, events beyond close, missing receipt exactly at close, exceeded event count and omitted still-in-flight cargo with a preserved claimed total.",
+    "source": "tests/lean/accept/TwoReservoirTransit.lean",
+    "source_sha256": "sha256:cf3e98f11ec7008d4e4d21bc34229ae64d2e873584c5d2b563f38920370a5402",
+    "task": "GL-W43-PIL01-FIXTURE-NEGATIVE"
+  },
   "positive_bidirectional_settlement_history": {
     "audit": {
       "GeoLean.TwoReservoirTransitFixture.complete_bidirectional_original_report_accepted": {

@@ -1781,8 +1781,11 @@ formal consumers and preserve original theorem statements and provenance.
   the stock from 2 to 7 and funds a return of 6. Total 16 includes
   3 still in flight after the exact closing time.
 - `GL-W43-PIL01-FIXTURE-NEGATIVE` uses the positive fixture. Refuse
-  changed route or lag, duplicate or premature dispatch, foreign
-  receipt, skipped due cargo, exceeded horizon and incomplete reports.
+  foreign originals, route or lag, backwards or skipped delivery,
+  premature or duplicated dispatch, changed amount, false close,
+  exceeded budget and omission with a preserved claimed total.
+- `GL-W43-PIL01-AUDIT` uses both original replays. Pin the actual
+  settled and in-flight inventory and twelve exact local controls.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
