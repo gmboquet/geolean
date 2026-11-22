@@ -1499,8 +1499,10 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W42-SCI01-FIXTURE-NEGATIVE` uses the positive fixture.
   The proof refuses foreign fields, changed values, invalid geometry,
   uncovered donor volume and a false field with the same total mass.
-- `GL-W42-SCI01-AUDIT` uses both fixture replays. Check all exact
-  interval, integral and local scope evidence.
+- `GL-W42-SCI01-AUDIT` uses both replays. The local audit records the
+  actual interval measures, global and local integrals and five
+  refusal controls. Exact installed inputs, physical reconstruction
+  and W41-A01 and W38-A01 handoffs remain open.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
