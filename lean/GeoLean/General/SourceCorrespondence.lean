@@ -196,6 +196,24 @@ theorem FunctionSpace.checked_p1_h1 {source domain value result}
   rw [← exactRegion] at outside
   exact ⟨mesh.field_zero_of_notMem _ outside, mesh.field_zero_of_notMem _ outside⟩
 
+theorem FunctionSpace.checked_p1_h1_norm {source domain value result}
+    (accepted : check source domain value .sobolevH1 = some result)
+    (rectangle : RectangularDomain domain.frame)
+    {dimension cellCount : Nat} (axes : domain.frame.spatialDimension = dimension + 1)
+    {mesh : GeoLean.FEM.SimplexIntegration.SeparatedMesh (dimension + 1) cellCount}
+    {pairing : GeoLean.FEM.SimplexIntegration.FacetPairing mesh}
+    (data : GeoLean.FEM.SimplexIntegration.RationalP1Data mesh pairing)
+    (exactRegion : mesh.domain = rectangle.realRegion axes) :
+    result.source = source ∧ result.domain = domain ∧
+      ∃ actual : GeoLean.FEM.DirichletGraph.H1 dimension,
+        GeoLean.FEM.DirichletGraph.H1.values dimension actual = data.value ∧
+        GeoLean.FEM.DirichletGraph.H1.gradients dimension actual = data.gradientValue ∧
+        ‖GeoLean.FEM.DirichletGraph.H1.values dimension actual‖ ^ 2 = (data.normSquared : ℝ) := by
+  obtain ⟨exactSource, exactDomain, _, ⟨actual, exactValue, exactGradient⟩, _⟩ :=
+    checked_p1_h1 accepted rectangle axes data exactRegion
+  exact ⟨exactSource, exactDomain, actual, exactValue, exactGradient,
+    by rw [exactValue, data.value_norm]⟩
+
 /-- The finite scientific space and its vector representation share the original indices. -/
 def ScientificSpace.vectorType (space : ScientificSpace) : VectorType where
   source := space.source
@@ -370,6 +388,7 @@ theorem ingress_limits_exact (first second : IngressRoute)
 #print axioms SteadyConservation.spatial_residual_iff
 #print axioms PhysicalModel.checked_mesh_residual
 #print axioms FunctionSpace.checked_p1_h1
+#print axioms FunctionSpace.checked_p1_h1_norm
 #print axioms ScientificSpace.checked_vector_type
 #print axioms FunctionNorm.checked_euclidean_squared
 #print axioms FunctionNorm.checked_weighted_euclidean_squared
