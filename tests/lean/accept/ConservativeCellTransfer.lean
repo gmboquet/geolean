@@ -47,10 +47,39 @@ theorem middle_receiver_uses_independent_local_donor_bounds :
   intro donor _
   fin_cases donor <;> decide +kernel
 
+theorem foreign_donor_identity_refused :
+    (CheckedTransfer.check selected {selected with originalField := ⟨"foreign-donor-field", 31⟩}).isNone = true := by
+  decide +kernel
+
+theorem reordered_donor_values_refused_at_original_identity :
+    (CheckedTransfer.check selected {selected with values := [6, 2]}).isNone = true := by
+  decide +kernel
+
+theorem overlapping_source_cells_refused :
+    let amended := {selected with donor := {sourceGrid with cells := [⟨0, 5 / 4⟩, ⟨1, 2⟩]}}
+    (CheckedTransfer.check amended amended).isNone = true := by
+  decide +kernel
+
+theorem uncovered_original_donor_volume_refused :
+    let shortened := {receivingGrid with cells := [⟨0, 1 / 2⟩, ⟨1 / 2, 3 / 2⟩, ⟨3 / 2, 7 / 4⟩]}
+    let amended := {selected with receiver := shortened}
+    (CheckedTransfer.check amended amended).isNone = true := by
+  decide +kernel
+
+theorem same_total_forged_means_refused :
+    (∑ receiver, selected.weights.destinationVolume receiver * (4 : ℚ)) = 8 ∧
+      checked.matchesReceiver [4, 4, 4] = false := by
+  decide +kernel
+
 #print axioms original_geometry_and_donor_admitted
 #print axioms derived_receiver_field_has_exact_cell_means
 #print axioms receiver_real_integral_preserved
 #print axioms original_field_integrates_on_middle_receiver
 #print axioms middle_receiver_uses_independent_local_donor_bounds
+#print axioms foreign_donor_identity_refused
+#print axioms reordered_donor_values_refused_at_original_identity
+#print axioms overlapping_source_cells_refused
+#print axioms uncovered_original_donor_volume_refused
+#print axioms same_total_forged_means_refused
 
 end GeoLean.ConservativeCellTransferFixture
