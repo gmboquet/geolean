@@ -535,6 +535,13 @@ formal consumers and preserve original theorem statements and provenance.
   `Scientific/MeasureSource.lean`, tie the selected calculation
   operation to its exact registered wire tag. Audit the admitted tags
   and the unknown-operation refusal.
+- `GL-W38-A05-SCOPE` selects the exact real coordinate map and
+  measure pushforward of the checked two-axis physical chart.
+  [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)
+- `GL-W38-A05-CHANGE-01` depends on SCOPE. In
+  `General/PhysicalChart.lean`, use the original matrix and translation
+  to define the real chart. Prove rational coordinate agreement and
+  continuity before forming the measure pushforward.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
