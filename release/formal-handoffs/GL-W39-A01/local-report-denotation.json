@@ -270,15 +270,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W39-A01-FIXTURE-POSITIVE",
-      "GL-W39-A01-FIXTURE-NEGATIVE",
-      "GL-W39-A01-CHANGE-12",
-      "GL-W39-A01-CHANGE-13"
+      "GL-W39-A01-AUDIT",
+      "GL-W06-HANDOFF",
+      "GL-W07-A01-HANDOFF"
     ],
-    "exit_evidence": "The scoped original certificate and named proof and fixture checks are recorded. The candidate still supplies its exact approved request and original leaf evidence.",
-    "procedure": "Audit the original proof and request construction, exact report statement, and independent changed report and premise controls. Preserve the exact selected source digest and external provenance gate.",
+    "procedure": "Bind the locally checked proof inputs to the approved installed original bytes and exact prerequisite handoffs.",
     "source": "release/formal-handoffs/GL-W39-A01/local-report-denotation.json",
-    "task": "GL-W39-A01-CHANGE-14"
+    "status": "pending_candidate_correspondence",
+    "task": "GL-W39-A01-HANDOFF"
   },
   "exact_original_byte_typed_report_request": {
     "audit": {
@@ -397,6 +396,33 @@
     "task": "GL-W39-A01-CHANGE-09"
   },
   "format": "geolean-local-original-report-denotation/1",
+  "local_exact_original_mean_report_certificate_audit": {
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "depends_on": [
+      "GL-W39-A01-FIXTURE-POSITIVE",
+      "GL-W39-A01-FIXTURE-NEGATIVE",
+      "GL-W39-A01-CHANGE-12",
+      "GL-W39-A01-CHANGE-13"
+    ],
+    "latest_fixture_object_sha256": "sha256:6abb288b6227cae4654e766d6606a3ae5f076ca30bd10297cf69adb325a69748",
+    "latest_fixture_source_sha256": "sha256:1acc414317151c950aa11df8a0e6519d4a561cbfb300b1a731e2daee4746a39f",
+    "linked_evidence": [
+      "original_selected_mean_report_denotation",
+      "original_mean_report_field_selection",
+      "staged_input_replays_same_original_request_bytes",
+      "original_packet_and_selected_root_stages",
+      "certified_original_bytes_and_report_observation",
+      "original_graph_refuses_shifted_request_and_missing_premise"
+    ],
+    "remaining": [
+      "Candidate-bound original proof, exact request and independent verification of the actual hash provider and leaf records.",
+      "Completion of GL-W06-HANDOFF and GL-W07-A01-HANDOFF and evidence for other scopes."
+    ],
+    "scope": "A selected mean report and separate original request derive precisely the recorded report denotation with its original procedure assumption. Exact original graph checks and changed formula, changed bound, and dropped premise controls are scoped to the one admitted profile.",
+    "source_revision": "3979835100632fc2139d6d6dd2a0681610fa476c",
+    "task": "GL-W39-A01-CHANGE-14"
+  },
   "original_graph_refuses_shifted_request_and_missing_premise": {
     "audit": {
       "GeoLean.OriginalMeanReportFixture.exact_original_graph_refuses_changed_claim_and_dropped_premise": {
