@@ -1,13 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-A03-SCOPE",
-      "GL-W43-A03-CHANGE-04"
+      "GL-W43-A03-FIXTURE-POSITIVE"
     ],
-    "exit_evidence": "Three accepted executable original-byte replays with independently expected results and workload measurements.",
-    "procedure": "Retain small original affine ODE and two-way exchange documents beside the existing actual RK2 originals. Compile the common entry against all three and assert exact terminal values, resource counts and underlying proof scopes.",
+    "exit_evidence": "Exact workload and profile diagnostics for each independently modified request and the malformed original control.",
+    "procedure": "Keep the original bytes fixed while independently tightening total bytes, stage, update, observation and series budgets. Change the selected model and route and recheck a report omitting the interface.",
     "source": "tests/lean/accept/RegisteredDynamicsReplay.lean",
-    "task": "GL-W43-A03-FIXTURE-POSITIVE"
+    "task": "GL-W43-A03-FIXTURE-NEGATIVE"
   },
   "format": "geolean-local-registered-dynamics-replay/1",
   "host_selected_three_profile_dispatch": {
@@ -129,5 +128,57 @@
     "source": "lean/GeoLean/Dynamics/RegisteredReplay.lean",
     "statement": "Use one verification entry for the bounded coupled RK2 trajectory, original affine forced multirate ODE history and finite two-component affine exchanges. The host selects the profile. The verifier owns the eligible original decoders and reuses each native proof. Before proof computation, enforce counted original bytes, macro stages, verified updates, observation points, and series terms. Retain each model\u2019s computed constants and its exact scientific scope.",
     "task": "GL-W43-A03-SCOPE"
+  },
+  "three_original_profiles_and_expected_work": {
+    "audit": {
+      "GeoLean.RegisteredDynamicsReplayFixture.compiled_ode_result_retains_its_continuous_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RegisteredDynamicsReplayFixture.executed_profiles_have_exact_budget_evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "46b7a33ab1893d7b7ac710ff01827253f0b942b0",
+    "command": "lake env lean -j 1 --tstack=65536 --root=EVIDENCE -o W43RegisteredPositive.olean EVIDENCE/tests/lean/accept/RegisteredDynamicsReplay.lean",
+    "depends_on": [
+      "GL-W43-A03-SCOPE",
+      "GL-W43-A03-CHANGE-04"
+    ],
+    "diagnostic_sha256": "sha256:f87dd4bf588c078041ffc666f929874bd910714854a0761eef8762b6e901d90a",
+    "object_sha256": "sha256:4e951a25f3b178643a60383b46912089374ed9acd5cfe631c4386f4ac96e9739",
+    "originals": {
+      "tests/fixtures/registered_dynamics/affine-ode.json": {
+        "bytes": 2369,
+        "sha256": "sha256:a1011b981bfa12329c472edfb2e46165088f18ebb6d239febab0a84b951a989e"
+      },
+      "tests/fixtures/registered_dynamics/exchange.json": {
+        "bytes": 1005,
+        "sha256": "sha256:b26f57a21304b0362cab92c250008f7c7b415906f675c2c5c76e99279caca85a"
+      },
+      "tests/fixtures/vector_quadratic_trajectory/request.json": {
+        "bytes": 557,
+        "sha256": "sha256:06ae8df1cddc64e7b9900770f80865a6c3fb7c7f6f437816861fffd340409b38"
+      },
+      "tests/fixtures/vector_quadratic_trajectory/solver.json": {
+        "bytes": 1321,
+        "sha256": "sha256:9ce2daf76bf64f06ff5abc2388d59f061d17571f77a055cfc16094cd01f5400f"
+      }
+    },
+    "scope": "Six executable Lean assertions admit the three original inputs and verify independently derived counts and outputs. RK2 reads 1878 bytes and 130 finite series terms and retains the 1/3 error cap. The ODE retains 2369 bytes, two microsteps plus its macro update and three series terms, and exactly reaches (1,2) with radius zero. The exchange reads 1005 bytes, two stages and three checkpoints and retains its 1/4 amplified interface charge.",
+    "source": "tests/lean/accept/RegisteredDynamicsReplay.lean",
+    "source_sha256": "sha256:b27555ffb86aade8717edd0199beda0824580c1902cdd224a16bf33abbe36ddd",
+    "task": "GL-W43-A03-FIXTURE-POSITIVE"
   }
 }
