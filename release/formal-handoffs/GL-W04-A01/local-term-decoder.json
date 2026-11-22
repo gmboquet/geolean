@@ -48,6 +48,57 @@
   "depends_on": [
     "GL-W04-A01-CHANGE-01"
   ],
+  "fixtures": {
+    "positive": {
+      "audit": {
+        "GeoLean.TermWireRegistryFixture.arithmetic_types": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRegistryFixture.comparison_type": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRegistryFixture.conditional_type_and_effects": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.TermWireRegistryFixture.dimension_arithmetic_types": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "command": "lake env lean -j 1 --tstack=65536 tests/lean/accept/TermWireRegistry.lean",
+      "depends_on": [
+        "GL-W04-A01-SCOPE"
+      ],
+      "object_sha256": "sha256:05847914fe6fe61c6daa7afe64273a67bcbdf06784b10f812af953f381b18ce3",
+      "scope": "Five binary operators and the conditional are admitted with the exact expected output type, dimensional result, and source effects.",
+      "source": "tests/lean/accept/TermWireRegistry.lean",
+      "source_sha256": "sha256:80b9cd2164881060b6108caf4c1b88dfa96766d678511687068ccc2466c3c00f",
+      "task": "GL-W04-A01-FIXTURE-POSITIVE"
+    }
+  },
   "format": "geolean-local-term-decoder/1",
   "remaining_obligations": [
     "Original term/control corpus replay",

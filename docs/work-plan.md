@@ -203,9 +203,10 @@ formal consumers and preserve original theorem statements and provenance.
   `WireTerm.call_registered` and `decodeTerm_unknown_call`. A decoded call
   uses a registered binary symbol or `if/v1`. The latter theorem rules out
   any other name for every input arity, context, and fuel budget.
-- `GL-W04-A01-FIXTURE-POSITIVE` uses the scoped term registry to prepare
-  exact wire calls for the five binary operators and `if/v1`. Check the
-  resulting type, dimension, and effects in a Lean fixture.
+- `GL-W04-A01-FIXTURE-POSITIVE` checks exact wire calls for all five
+  binary operators and `if/v1`, including resulting dimensions and the
+  conditional's observed, calibration, and latent effects.
+  [Accepted term fixture](../tests/lean/accept/TermWireRegistry.lean)
   `GL-W04-A01-FIXTURE-NEGATIVE` uses the same scope to prepare independent
   controls for an unknown or version-mismatched symbol, a missing binder,
   unequal dimensions, insufficient fuel, and a forbidden effect in either
