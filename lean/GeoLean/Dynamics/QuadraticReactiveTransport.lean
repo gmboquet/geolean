@@ -320,6 +320,7 @@ inductive Failure where
   | sequenceMismatch
   | unapprovedHorizon
   | terminalClockMismatch
+  | initialAfterTransportMismatch
   deriving DecidableEq, Repr
 
 structure CheckedSubstep (previous : ClockedState) (selected : SubstepSelection)
@@ -456,6 +457,76 @@ def CheckedHistory.check (initial : ClockedState) (finish : ℚ) (maximumSubstep
       else .error .terminalClockMismatch
   else .error .unapprovedHorizon
 
+open GeoLean.FEM
+
+structure CellSelection where
+  original : SourceIndex
+  initialVolume : ℚ
+  storedProduct : ℚ
+  maximumSubsteps : Nat
+  schedule : List SubstepSelection
+
+structure CellObservations where
+  original : SourceIndex
+  postTransport : State ℚ
+  stages : List SubstepObservation
+
+/-- The reaction consumes the transported cell mass, obtained from the exact
+cell average and width. The previous product stock is carried unchanged. -/
+def CellSelection.initial (selected : CellSelection) (transport : FiniteVolumeTransport.Selection)
+    (cell : Fin transport.initial.length) : ClockedState :=
+  let mobile := transport.parameters.width * transport.next cell
+  ⟨transport.parameters.start, selected.initialVolume,
+    ⟨mobile, selected.storedProduct, mobile / selected.initialVolume⟩⟩
+
+structure CheckedCell (transport : FiniteVolumeTransport.Selection) (cell : Fin transport.initial.length)
+    (selected : CellSelection) (original : CellObservations) where
+  linked : original.original = selected.original ∧
+    original.postTransport = (selected.initial transport cell).value ∧ 0 ≤ selected.storedProduct
+  history : CheckedHistory (selected.initial transport cell) transport.parameters.finish
+    selected.maximumSubsteps selected.schedule original.stages
+
+def CheckedCell.check (transport : FiniteVolumeTransport.Selection) (cell : Fin transport.initial.length)
+    (selected : CellSelection) (original : CellObservations) :
+    Except Failure (CheckedCell transport cell selected original) :=
+  if linked : original.original = selected.original ∧
+      original.postTransport = (selected.initial transport cell).value ∧ 0 ≤ selected.storedProduct then
+    (CheckedHistory.check (selected.initial transport cell) transport.parameters.finish
+      selected.maximumSubsteps selected.schedule original.stages).map (CheckedCell.mk linked)
+  else .error .initialAfterTransportMismatch
+
+theorem CheckedCell.mass_balance {transport cell selected original}
+    (checked : CheckedCell transport cell selected original) :
+    checked.history.terminal.value.total =
+      transport.parameters.width * transport.next cell + selected.storedProduct :=
+  checked.history.steps.conserves
+
+def State.real (state : State ℚ) : State ℝ :=
+  ⟨(state.mobile : ℝ), (state.product : ℝ), (state.concentration : ℝ)⟩
+
+def Radius.zero : Radius := ⟨0, 0, 0⟩
+
+/-- The exact real local reference starts from the checked transport result
+with zero input error for this split-discretization scope. -/
+theorem CheckedCell.real_reference {transport submitted cell selected original}
+    (checked : CheckedCell transport cell selected original)
+    (grid : FiniteVolumeTransport.CheckedStep transport submitted) :
+    ∃ reference, RealReactionPath (selected.initial transport cell).value.real selected.schedule reference ∧
+      reference.total = (selected.initial transport cell).value.real.total ∧
+      (selected.schedule.foldl Radius.advance Radius.zero).Encloses
+        checked.history.terminal.value reference := by
+  have mobile : 0 ≤ (selected.initial transport cell).value.mobile :=
+    mul_nonneg grid.valid.1.1.le (grid.nonnegative_output cell)
+  have product : 0 ≤ (selected.initial transport cell).value.product := checked.linked.2.2
+  have realMobile : 0 ≤ (selected.initial transport cell).value.real.mobile := by
+    change 0 ≤ ((selected.initial transport cell).value.mobile : ℝ)
+    exact_mod_cast mobile
+  have realProduct : 0 ≤ (selected.initial transport cell).value.real.product := by
+    change 0 ≤ ((selected.initial transport cell).value.product : ℝ)
+    exact_mod_cast product
+  exact checked.history.steps.real_reference realMobile realProduct
+    (by simp [Radius.Encloses, Radius.zero, State.real])
+
 #print axioms Reaction.balance_is_physical
 #print axioms Reaction.mass_error_le_balance_error
 #print axioms Reaction.residual_bounds_mobile
@@ -471,5 +542,7 @@ def CheckedHistory.check (initial : ClockedState) (finish : ℚ) (maximumSubstep
 #print axioms CheckedChain.conserves
 #print axioms CheckedChain.clock_ordered
 #print axioms CheckedChain.real_reference
+#print axioms CheckedCell.mass_balance
+#print axioms CheckedCell.real_reference
 
 end GeoLean.Dynamics.QuadraticReactiveTransport

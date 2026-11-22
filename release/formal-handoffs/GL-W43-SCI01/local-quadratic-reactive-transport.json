@@ -115,12 +115,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-SCI01-CHANGE-06"
+      "GL-W43-SCI01-CHANGE-07"
     ],
-    "exit_evidence": "Proof-bearing per-cell coupling with exact initial source correspondence and scoped discrete split error.",
-    "procedure": "Tie each cell's initial stiff subcycle to the admitted periodic transport result multiplied by its exact width and to the independent product and volume selection. Derive the cell's real reference and mass balance from that exact post-transport state.",
+    "exit_evidence": "One checked complete spatial and stiff split step with exact original clock, fields, residuals, reset and grid mass.",
+    "procedure": "Run the coupled split verifier on every selected cell, enforce exact original transport and output reports and maximum cell count, preserve typed failure context, and prove total conservation across the complete grid.",
     "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
-    "task": "GL-W43-SCI01-CHANGE-07"
+    "task": "GL-W43-SCI01-CHANGE-08"
   },
   "exact_boundary_reset_projection": {
     "audit": {
@@ -153,6 +153,39 @@
     "source_sha256": "sha256:7235edf7dfc640e54f25894bb1029706d9ed8c593242459568e43defcfd88f14",
     "statement": "The previous finish and next start coincide. A changed positive volume requires a selected reset at that exact boundary and matching old and new volumes. The actual prepared state retains both masses and total and satisfies concentration at the new volume.",
     "task": "GL-W43-SCI01-CHANGE-04"
+  },
+  "exact_post_transport_cell_binding": {
+    "audit": {
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedCell.mass_balance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.CheckedCell.real_reference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "39012559c59db0f9d0cdb6dc22bbe5ddfc45ad08",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43ReactiveCouplingCell.olean PROJECT/lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+    "compiled_object_sha256": "sha256:58fdea8c91121dcde268d99349882c959063a80f4fbca7e071921d57e0d7ff07",
+    "depends_on": [
+      "GL-W43-SCI01-CHANGE-06",
+      "GL-W42-PIL01-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+    "source_sha256": "sha256:12eff31688f379ea82ed472ac02890e96141da46cffce52b3be89e9cd0c21853",
+    "statement": "The local reaction begins from the actual verified periodic transport cell average times its exact width, old product stock and original active volume, with exact initial concentration. The real split-reference path starts at that same state, conserves mass and carries the actual accumulated reaction error bound.",
+    "task": "GL-W43-SCI01-CHANGE-07"
   },
   "format": "geolean-local-quadratic-reactive-transport/1",
   "scope": {
