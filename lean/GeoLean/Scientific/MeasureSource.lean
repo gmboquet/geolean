@@ -65,6 +65,24 @@ theorem integerDimension_exact {input dimension} :
     cases dimension
     rfl
 
+/-- Interpret the admitted legacy axes in the shared rational dimension space. -/
+def canonicalDimension? (input : GeoLean.Wire.Value) : Option Dimensions.Exponents :=
+  Dimensions.embed <$> dimension? input
+
+theorem canonicalDimension_exact {input result} :
+    canonicalDimension? input = some result ↔
+      ∃ dimension, input = .array ((Dimensions.integerWire dimension).map GeoLean.Wire.Value.integer) ∧
+        Dimensions.integerWireBounded dimension ∧ Dimensions.embed dimension = result := by
+  simp [canonicalDimension?, Option.map_eq_some_iff, integerDimension_exact, and_assoc]
+
+theorem canonicalDimension_source_unique {first second result}
+    (left : canonicalDimension? first = some result) (right : canonicalDimension? second = some result) :
+    first = second := by
+  obtain ⟨firstDimension, firstAxes, _, firstCanonical⟩ := canonicalDimension_exact.mp left
+  obtain ⟨secondDimension, secondAxes, _, secondCanonical⟩ := canonicalDimension_exact.mp right
+  have same := Dimensions.embed_injective (firstCanonical.trans secondCanonical.symm)
+  exact firstAxes.trans (same ▸ secondAxes).symm
+
 def type? (value : GeoLean.Wire.Value) : Option Ty := do
   match value with
   | .object fields =>
@@ -279,6 +297,8 @@ def calculation? (bits : Nat) (value : GeoLean.Wire.Value) : Option MeasureCalcu
   let result ← datum? bits (← field? f "result")
   some ⟨op,left,right,result⟩
 #print axioms integerDimension_exact
+#print axioms canonicalDimension_exact
+#print axioms canonicalDimension_source_unique
 #print axioms differenceType_exact
 #print axioms pointType_exact
 #print axioms measureType_exact
