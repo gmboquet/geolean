@@ -1,12 +1,35 @@
 {
-  "continuation": {
+  "all_four_dates_real_temporal_support": {
+    "audit": {
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.DateCoordinates.real_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "06cdc2a96e238242c811d814bbc331549cf6473a",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38E2ERealSupportPinned.olean PROJECT/lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "compiled_object_sha256": "sha256:108e10c3bc64be3b3d2c491781588809ed181df15ed49fe326ae936ce8e62c82",
     "depends_on": [
       "GL-W38-E2E01-CHANGE-02"
     ],
-    "exit_evidence": "Lean audits one theorem linking all four actual real supports of the same checked original chronology target.",
-    "procedure": "Use the validated original target bounds and same canonical support to prove equality of each actual real support in CE coordinates, preserving the exact original date record.",
     "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "source_sha256": "sha256:aacb4717a0b08dfee8707dd20e25342213a517e9a543700516634fba40df8c61",
+    "statement": "The exact four representations of the same checked original chronology row have equal actual real canonical support. The source target remains the exact original BP row.",
     "task": "GL-W38-E2E01-CHANGE-03"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-03"
+    ],
+    "exit_evidence": "The detailed replay retains all original rows in order with their actual temporal support proof available, while the existing public output remains identical.",
+    "procedure": "Retain the complete checked ordered roster through the existing scientific-context replay. Keep the historical name/identity output as its projection and prove exact original line order and per-row support linkage.",
+    "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "task": "GL-W38-E2E01-CHANGE-04"
   },
   "format": "geolean-local-formal-scope/0.1",
   "original_canonical_chronology_target": {
