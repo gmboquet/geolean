@@ -90,14 +90,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-E2E01-CHANGE-14",
-      "GL-W38-E2E01-CHANGE-18",
-      "GL-W38-E2E01-CHANGE-22"
+      "GL-W38-E2E01-AUDIT",
+      "GL-W04-A01-HANDOFF"
     ],
-    "exit_evidence": "The local record identifies the original group law, calibrated real support and measure transport and their exact remaining premises.",
-    "procedure": "Audit the exact original context and registered alignment proof and fixture. Record the remaining selected physical fields, independent candidate attachments and composed-study evidence.",
+    "procedure": "Use the exact candidate inputs and W04-A01 source replay prerequisite before publication.",
     "source": "release/formal-handoffs/GL-W38-E2E01/local-chronology-target.json",
-    "task": "GL-W38-E2E01-CHANGE-23"
+    "status": "pending_candidate_correspondence",
+    "task": "GL-W38-E2E01-HANDOFF"
   },
   "exact_original_group_shared_draw_fixture": {
     "audit": {
@@ -584,6 +583,29 @@
     "source_revision": "155111bf99390060db0cf247b86e9cb795fca6e7",
     "source_sha256": "sha256:00a66b3a07c5fcc759d7b4f112aad9b1c180e158d54126d49c431fc12683bb68",
     "task": "GL-W38-E2E01-CHANGE-14"
+  },
+  "local_original_model_clock_and_uncertainty_audit": {
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-14",
+      "GL-W38-E2E01-CHANGE-18",
+      "GL-W38-E2E01-CHANGE-22"
+    ],
+    "linked_evidence": [
+      "local_original_joint_chronology_audit",
+      "exact_registered_calendar_clock_fixture",
+      "registered_real_model_and_calendar_clocks",
+      "registered_real_model_time_window_image",
+      "registered_calendar_and_model_measure_roundtrip",
+      "original_registered_calendar_age_law"
+    ],
+    "remaining": [
+      "Match the actual installed study and candidate to the two original context and calibration inputs.",
+      "Supply the selected original field and spatial mesh interpretation and the whole-study correspondence.",
+      "GL-W04-A01-HANDOFF remains the independent source replay prerequisite."
+    ],
+    "scope": "The original context age group law, joint draw and canonical coordinate transports are retained. The independently registered calibration supplies actual inverse model-time and calendar maps, exact window support and original finite law recovery.",
+    "source_revision": "3bba374cd04473c64e6c6b475cd85f3fd9ff2e94",
+    "task": "GL-W38-E2E01-CHANGE-23"
   },
   "original_canonical_chronology_target": {
     "audit": {
