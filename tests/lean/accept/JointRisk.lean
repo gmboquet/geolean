@@ -307,6 +307,65 @@ theorem original_selects_registered_left_branch :
   rw [choose, if_neg (show ¬ (1 / 2 : ℝ) ≤ 1 / 32 by norm_num), if_pos le_rfl]
   rfl
 
+private def profileRefusal (request report : String) : Option JointRiskProfileSource.Failure :=
+  match JointRiskProfileSource.replay (raw request) (raw report) limits with
+  | .ok _ => none
+  | .error error => some error
+
+private def jointChangeBoth (original replacement : String) : Option JointRiskProfileSource.Failure :=
+  profileRefusal (profileRequest.replace original replacement) (profileReport.replace original replacement)
+
+private def profileRefJson (source : SourceIndex) : String :=
+  "{\"bytes\":" ++ toString source.bytes ++ ",\"sha256\":\"" ++ source.digest ++ "\"}"
+
+private def calibrationJson (branch family warrant : SourceIndex) : String :=
+  r#"{"branch":"# ++ profileRefJson branch ++ r#","event_family":"# ++ profileRefJson family ++
+  r#","filtration":"# ++ profileRefJson filtrationOriginal ++ r#","risk":"1/8","stop_rule":"# ++
+  profileRefJson stopOriginal ++ r#","warrant":"# ++ profileRefJson warrant ++ "}"
+
+private def orderedCalibration := calibrationJson leftBranch leftFamily leftWarrant ++ "," ++
+  calibrationJson rightBranch rightFamily rightWarrant
+
+#guard profileRefusal profileRequest
+  (profileReport.replace (profileRefJson candidateOriginal) (profileRefJson lawOriginal)) == some .scopeMismatch
+#guard profileRefusal profileRequest
+  (profileReport.replace (profileRefJson lawOriginal) (profileRefJson procedureOriginal)) == some .scopeMismatch
+#guard profileRefusal profileRequest
+  (profileReport.replace (profileRefJson procedureOriginal) (profileRefJson selectorOriginal)) == some .scopeMismatch
+#guard profileRefusal profileRequest
+  (profileReport.replace (profileRefJson selectorOriginal) (profileRefJson stopOriginal)) == some .scopeMismatch
+#guard profileRefusal profileRequest
+  (profileReport.replace (profileRefJson numericalEvent) (profileRefJson executionEvent)) == some .scopeMismatch
+#guard profileRefusal profileRequest
+  (profileReport.replace (profileRefJson samplingWarrant) (profileRefJson executionWarrant)) == some .scopeMismatch
+#guard profileRefusal profileRequest
+  (profileReport.replace (profileRefJson leftFamily) (profileRefJson rightFamily)) == some .scopeMismatch
+#guard profileRefusal profileRequest
+  (profileReport.replace (profileRefJson filtrationOriginal) (profileRefJson stopOriginal)) == some .scopeMismatch
+#guard profileRefusal profileRequest
+  (profileReport.replace (profileRefJson stopOriginal) (profileRefJson filtrationOriginal)) == some .scopeMismatch
+#guard profileRefusal profileRequest (profileReport.replace orderedCalibration
+  (calibrationJson rightBranch rightFamily rightWarrant ++ "," ++ calibrationJson leftBranch leftFamily leftWarrant)) ==
+  some .scopeMismatch
+#guard jointChangeBoth (profileRefJson rightBranch) (profileRefJson leftBranch) == some .invalidPlan
+#guard jointChangeBoth orderedCalibration "" == some .invalidPlan
+#guard jointChangeBoth r#""maximum_risk":"21/32""# r#""maximum_risk":"1/2""# == some .invalidPlan
+#guard jointChangeBoth r#""maximum_risk":"21/32""# r#""maximum_risk":"2/1""# == some .invalidPlan
+#guard jointChangeBoth r#""risk":"1/8""# r#""risk":"-1/8""# == some .invalidPlan
+#guard profileRefusal profileRequest
+  (profileReport.replace r#""failure_upper":"21/32""# r#""failure_upper":"1/2""#) == some .failureMismatch
+#guard profileRefusal profileRequest
+  (profileReport.replace r#""success_lower":"11/32""# r#""success_lower":"1/2""#) == some .coverageMismatch
+#guard profileRefusal profileRequest
+  (profileReport.replace r#""selection":"# r#""unaccounted_selection":"#) == some .reportRejected
+#guard profileRefusal profileRequest
+  (profileReport.replace r#""stop_rule":"# r#""fixed_time_warrant":"#) == some .reportRejected
+#guard profileRefusal profileRequest
+  (profileReport.replace r#""failure_upper":"# r#""observed_success":true,"failure_upper":"#) == some .reportRejected
+#guard profileRefusal profileRequest
+  (profileReport.replace r#""success_lower":"# r#""actual_study_sampling":"proved","success_lower":"#) == some .reportRejected
+#guard profileRefusal profileReport profileReport == some .requestRejected
+
 #print axioms original_five_channel_probability_bounds
 #print axioms original_selector_refusal_is_retained
 #print axioms original_selects_registered_left_branch
