@@ -2203,9 +2203,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-SCI01-CHANGE-03` uses SCI01-CHANGE-02. Source-keyed chronology
   and errors share one world. The joint-law theorem applies simultaneously
   to all registered projections and any permitted adaptive selection.
-- `GL-W44-SCI01-CHANGE-04` uses SCI01-CHANGE-03. Decode exact original
-  lineage and observations, check projected bands and used original
-  attempts, and distinguish enrolled units from informative units.
+- `GL-W44-SCI01-CHANGE-04` uses SCI01-CHANGE-03. Original replay checks
+  scope, ordered bands, physically enrolled and informative unit counts,
+  conditional risk and the original selected attempt.
+- `GL-W44-SCI01-CHANGE-05` uses SCI01-CHANGE-04. Bind three mathematically
+  original products, distinct reading forms and an explicit conflict to
+  the shared continuous chronology reference.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
