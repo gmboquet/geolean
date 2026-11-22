@@ -1732,9 +1732,12 @@ formal consumers and preserve original theorem statements and provenance.
   signal solves the selected linear decay equation. Local spin-up
   uses its own exact origin and positive margin, and the verified
   rational transient decreases with elapsed start and window length.
-- `GL-W43-SCI03-CHANGE-03` uses CHANGE-02. Translate the proof
-  to the actual physical clock and independently account for the
-  mean bias between the real response and the selected decay law.
+- `GL-W43-SCI03-CHANGE-03` uses CHANGE-02. Translate each local
+  mean to physical time. The separately established bias of the
+  actual physical signal adds to its own checked transient.
+- `GL-W43-SCI03-CHANGE-04` uses CHANGE-03. Require exact adjacent
+  regimes, independent local origin at the change and matched original
+  targets. Prove the exact weighted report and requested error.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

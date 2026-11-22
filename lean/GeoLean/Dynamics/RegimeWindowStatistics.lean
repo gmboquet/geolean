@@ -116,7 +116,8 @@ theorem Regime.elapsedSignal_solves (regime : Regime) (initial time : ℝ) :
     convert solution using 1
     · funext x
       simp [Regime.elapsedSignal]
-    · simp [Regime.elapsedSignal] <;> ring
+    · simp [Regime.elapsedSignal]
+      ring
 
 theorem Regime.dissipative_mean {regime : Regime} (valid : regime.Valid) (initial : ℝ)
     (initial_error : |initial - (regime.center : ℝ)| ≤ (regime.scale : ℝ) * (regime.initialRadius : ℝ)) :
@@ -170,10 +171,54 @@ theorem Regime.dissipative_mean {regime : Regime} (valid : regime.Valid) (initia
       simp only [Regime.transient, Regime.spinUp, Regime.averaging, Rat.cast_mul, Rat.cast_div,
         Rat.cast_add, Rat.cast_one, Rat.cast_min, mul_assoc]
 
+theorem integralMean_shift (signal : ℝ → ℝ) (start finish origin : ℝ) :
+    integralMean (fun t => signal (t - origin)) start finish =
+      integralMean signal (start - origin) (finish - origin) := by
+  unfold integralMean
+  rw [intervalIntegral.integral_comp_sub_right, show finish - origin - (start - origin) = finish - start by ring]
+
+noncomputable def Regime.physicalSignal (regime : Regime) (initial : ℝ) (time : ℝ) : ℝ :=
+  regime.elapsedSignal initial (time - (regime.origin : ℝ))
+
+theorem Regime.physical_mean {regime : Regime} (valid : regime.Valid) (initial : ℝ)
+    (initial_error : |initial - (regime.center : ℝ)| ≤ (regime.scale : ℝ) * (regime.initialRadius : ℝ)) :
+    |integralMean (regime.physicalSignal initial) (regime.start : ℝ) (regime.finish : ℝ) -
+      (regime.center : ℝ)| ≤ (regime.transient : ℝ) := by
+  unfold Regime.physicalSignal
+  rw [integralMean_shift]
+  simpa only [Regime.elapsedStart, Regime.elapsedFinish, Rat.cast_sub] using regime.dissipative_mean valid
+    initial initial_error
+
+def Regime.radius (regime : Regime) : ℚ := regime.transient + regime.discretizationBias
+
+structure Regime.MeanEvidence (regime : Regime) (response : ℝ → ℝ) : Prop where
+  integrable : IntervalIntegrable response volume (regime.start : ℝ) (regime.finish : ℝ)
+  mean_enclosure : |integralMean response (regime.start : ℝ) (regime.finish : ℝ) -
+    (regime.center : ℝ)| ≤ (regime.radius : ℝ)
+
+/-- The comparison with the physical response uses an independently justified
+bias over this same absolute interval. It is retained in addition to spin-up. -/
+theorem Regime.with_bias {regime : Regime} (valid : regime.Valid) (initial : ℝ) (response : ℝ → ℝ)
+    (initial_error : |initial - (regime.center : ℝ)| ≤ (regime.scale : ℝ) * (regime.initialRadius : ℝ))
+    (integrable : IntervalIntegrable response volume (regime.start : ℝ) (regime.finish : ℝ))
+    (bias : |integralMean response (regime.start : ℝ) (regime.finish : ℝ) -
+      integralMean (regime.physicalSignal initial) (regime.start : ℝ) (regime.finish : ℝ)| ≤
+      (regime.discretizationBias : ℝ)) :
+    regime.MeanEvidence response := by
+  refine ⟨integrable, ?_⟩
+  have combined := (abs_sub_le
+    (integralMean response (regime.start : ℝ) (regime.finish : ℝ))
+    (integralMean (regime.physicalSignal initial) (regime.start : ℝ) (regime.finish : ℝ))
+    (regime.center : ℝ)).trans (add_le_add bias (regime.physical_mean valid initial initial_error))
+  simpa only [Regime.radius, Rat.cast_add, add_comm] using combined
+
 #print axioms integralMean_adjacent
 #print axioms weightedMean_error
 #print axioms adjacent_window_enclosure
 #print axioms Regime.elapsedSignal_solves
 #print axioms Regime.dissipative_mean
+#print axioms integralMean_shift
+#print axioms Regime.physical_mean
+#print axioms Regime.with_bias
 
 end GeoLean.Dynamics.RegimeWindowStatistics
