@@ -726,6 +726,14 @@ theorem RectangularDomain.mem_membership {frame : CoordinateFrame}
     (domain : RectangularDomain frame) (x : Fin frame.spatialDimension → ℚ) :
     x ∈ domain.membership ↔ ∀ i, domain.lower i ≤ x i ∧ x i ≤ domain.upper i := Iff.rfl
 
+/-- Membership in the admitted rectangle uses the original coordinate bounds. -/
+theorem RectangularDomain.mem_fromBounds {frame : CoordinateFrame}
+    {lower upper : Fin frame.spatialDimension → ℚ} {result : RectangularDomain frame}
+    (accepted : fromBounds? frame lower upper = some result) (point : Fin frame.spatialDimension → ℚ) :
+    point ∈ result.membership ↔ ∀ axis, lower axis ≤ point axis ∧ point axis ≤ upper axis := by
+  obtain ⟨originalLower, originalUpper⟩ := fromBounds_exact.mp accepted
+  rw [result.mem_membership, originalLower, originalUpper]
+
 /-- Chart coordinates act componentwise; this is separate from the fixed-unit
 reading conversions in `Scientific.Measures` and `Scientific.UnitScales`. -/
 def PhysicalChart.coordinateVector {domain : Domain} (chart : PhysicalChart domain)
@@ -1014,6 +1022,7 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms RectangularDomain.fromBounds_exact
 #print axioms RectangularDomain.fromBounds_accepts
 #print axioms RectangularDomain.mem_membership
+#print axioms RectangularDomain.mem_fromBounds
 #print axioms PhysicalChart.coordinateVector_zero
 #print axioms ResolvedAffineUnit.point_valid
 #print axioms ResolvedAffineUnit.difference_valid

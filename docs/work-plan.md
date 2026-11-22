@@ -424,9 +424,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-39` implements the total
   `RectangularDomain.fromBounds?` checker. It admits exactly ordered
   coordinates and retains both original bounds in the selected frame.
-- `GL-W38-A01-CHANGE-40` depends on CHANGE-39. In
-  `General/ScientificTypes.lean`, prove that a point belongs to the
-  admitted rectangle exactly when it satisfies the original bounds.
+- `GL-W38-A01-CHANGE-40` proves `RectangularDomain.mem_fromBounds`.
+  Membership in the selected rectangle is exactly the original inclusive
+  coordinate inequalities.
+- `GL-W38-A01-CHANGE-41` uses CHANGE-39 and CHANGE-40. In
+  `RectangularDomainSource.lean`, check a boundary point in a two-axis
+  rational rectangle. Refuse an exterior point and a reversed bound.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
