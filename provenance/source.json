@@ -1049,8 +1049,8 @@
     "lean/GeoLean/General/SourceCorrespondence.lean": {
       "source": "scicert/proofs/SciCert/General/SourceCorrespondence.lean",
       "upstream_sha256": "eb2c21360098a841db1f95d67189a17f0934624b7ef720be9fedd335b797b109",
-      "standalone_sha256": "cb93041b0ae8d4339dd927267cf64b09124149e5bf2bedb450930e24b8cbb888",
-      "adaptation": "Connect checked tensor declaration typing to actual values and the exact original coordinate sum. Connect accepted finite scientific spaces to their exact typed vector carriers. Connect finite Euclidean function norms to exact squared magnitudes and accepted weights. Interpret accepted weighted L²-squared norms by the actual Bochner integral over a selected measure. Bind checked H1 energy weights to actual integrable quadratic diffusion densities on selected two-axis measures. Construct actual signed Fourier and Darcy values in the exact declared flux carrier."
+      "standalone_sha256": "2d1aeda1bd52e08cee3ed146c6f94893be46e21c2240efbb72790436d49ae9b7",
+      "adaptation": "Connect checked tensor declaration typing to actual values and the exact original coordinate sum. Connect accepted finite scientific spaces to their exact typed vector carriers. Connect finite Euclidean function norms to exact squared magnitudes and accepted weights. Interpret accepted weighted L²-squared norms by the actual Bochner integral over a selected measure. Bind checked H1 energy weights to actual integrable quadratic diffusion densities on selected two-axis measures. Construct actual signed Fourier and Darcy values in the exact declared flux carrier. Compute actual steady conservation residual values in their accepted typed carrier."
     },
     "lean/GeoLean/General/TemporalTargetSource.lean": {
       "source": "scicert/proofs/SciCert/General/TemporalTargetSource.lean",

@@ -67,6 +67,34 @@ theorem ConstitutiveLaw.checked_flux_values {source process state driving materi
   exact ⟨law.input_extent, law.output_extent, law.fluxValue operator value, law.flux_product,
     law.output_frame.symm, law.output_domain.symm, law.fluxValue_coordinate operator value⟩
 
+/-- The divergence and source use the source signature of the admitted process. -/
+def SteadyConservation.residualValue (process : SteadyConservation)
+    (divergence source : process.source.Carrier) : process.residual.Carrier :=
+  fun row => divergence (Fin.cast process.residual_type.1 row) -
+    source (Fin.cast process.residual_type.1 row)
+
+theorem SteadyConservation.residualValue_coordinate (process : SteadyConservation)
+    (divergence source : process.source.Carrier) (row : Fin process.residual.length) :
+    process.residualValue divergence source row =
+      divergence (Fin.cast process.residual_type.1 row) - source (Fin.cast process.residual_type.1 row) :=
+  rfl
+
+theorem SteadyConservation.checked_residual_values
+    {sourceIndex stateSpace fluxSpace law source residual process}
+    (accepted : check sourceIndex stateSpace fluxSpace law source residual = some process)
+    (divergence value : source.Carrier) :
+    ∃ (extent : residual.length = source.length) (output : residual.Carrier),
+      residual.unit = law.process.sourceUnit ∧ residual.frame = source.frame ∧
+      residual.domain = source.domain ∧
+      ∀ row : Fin residual.length,
+        output row = divergence (Fin.cast extent row) - value (Fin.cast extent row) := by
+  obtain ⟨_, _, _, lawExact, sourceExact, residualExact⟩ := check_source accepted
+  subst law source residual
+  exact ⟨process.residual_type.1, process.residualValue divergence value,
+    process.residual_type.2.1.trans process.source_unit,
+    process.residual_type.2.2.1, process.residual_type.2.2.2,
+    process.residualValue_coordinate divergence value⟩
+
 /-- The finite scientific space and its vector representation share the original indices. -/
 def ScientificSpace.vectorType (space : ScientificSpace) : VectorType where
   source := space.source
@@ -235,6 +263,8 @@ theorem ingress_limits_exact (first second : IngressRoute)
 #print axioms checked_tensor_contraction_values
 #print axioms ConstitutiveLaw.fluxValue_coordinate
 #print axioms ConstitutiveLaw.checked_flux_values
+#print axioms SteadyConservation.residualValue_coordinate
+#print axioms SteadyConservation.checked_residual_values
 #print axioms ScientificSpace.checked_vector_type
 #print axioms FunctionNorm.checked_euclidean_squared
 #print axioms FunctionNorm.checked_weighted_euclidean_squared

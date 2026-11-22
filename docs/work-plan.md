@@ -644,10 +644,13 @@ formal consumers and preserve original theorem statements and provenance.
   Fourier and Darcy fluxes evaluate to minus twelve and minus fourteen.
   The matrix resolves the signed operation and exact correspondence.
 - `GL-W38-A04-CHANGE-21` depends on CHANGE-20 and
-  `GL-W38-A01-CHANGE-57`. In `General/SourceCorrespondence.lean`,
-  construct the actual residual from a supplied typed divergence and
-  the original source. Preserve the residual carrier and exact indices.
-  Keep construction of the spatial weak divergence a separate premise.
+  `GL-W38-A01-CHANGE-57`. The declared residual evaluates the
+  supplied typed divergence minus the original source, with exact
+  indices. The actual spatial divergence remains a premise.
+- `GL-W38-A04-CHANGE-22` depends on CHANGE-21. Extend the
+  constitutive fixture with matched and different scalar divergence
+  values. Check their zero and signed nonzero residuals and add
+  the audited residual roots to the declaration matrix.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)
