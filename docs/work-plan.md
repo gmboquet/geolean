@@ -430,10 +430,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-41` checks the exact rectangle and an included
   boundary point. It refuses an exterior point and a reversed axis.
   [Rectangular-domain fixture](../tests/lean/accept/RectangularDomainSource.lean)
-- `GL-W38-A01-CHANGE-42` depends on CHANGE-41. In
-  `General/ScientificTypes.lean`, implement the total typed-boundary
-  check for the selected domain and Dirichlet units. Prove exact
-  admission against the existing type requirements.
+- `GL-W38-A01-CHANGE-42` implements the total `TypedBoundary.check`
+  and proves exact admission for both domain indices and every declared
+  Dirichlet unit.
+- `GL-W38-A01-CHANGE-43` depends on CHANGE-42. In
+  `General/ScientificTypes.lean`, prove successful checks preserve the
+  source, boundary, and ordered conditions and their checked units.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)

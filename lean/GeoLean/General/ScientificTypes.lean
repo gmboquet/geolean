@@ -283,6 +283,22 @@ structure TypedBoundary (domain : Domain) (space : FunctionSpace) where
   dirichlet_units : ∀ condition, condition ∈ conditions →
     condition.kind = .dirichlet → condition.valueUnit = space.value.unit
 
+/-- Check both original domain declarations and the Dirichlet units of every condition. -/
+def TypedBoundary.check (source : SourceIndex) (domain : Domain) (space : FunctionSpace)
+    (boundary : Boundary) (conditions : List BoundaryCondition) : Option (TypedBoundary domain space) :=
+  if valid : boundary.domain = domain ∧ space.domain = domain ∧
+      ∀ condition ∈ conditions, condition.kind = .dirichlet → condition.valueUnit = space.value.unit then
+    some ⟨source, boundary, valid.1, valid.2.1, conditions, valid.2.2⟩
+  else none
+
+theorem TypedBoundary.check_accepts {source : SourceIndex} {domain : Domain} {space : FunctionSpace}
+    {boundary : Boundary} {conditions : List BoundaryCondition} :
+    (check source domain space boundary conditions).isSome = true ↔
+      boundary.domain = domain ∧ space.domain = domain ∧
+      ∀ condition ∈ conditions, condition.kind = .dirichlet → condition.valueUnit = space.value.unit := by
+  unfold check
+  split <;> simp_all
+
 theorem TypedBoundary.dirichlet_unit {domain : Domain} {space : FunctionSpace}
     (boundary : TypedBoundary domain space) (condition : BoundaryCondition)
     (membership : condition ∈ boundary.conditions) (dirichlet : condition.kind = .dirichlet) :
@@ -1048,6 +1064,7 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms numerical_fields_cannot_change_target
 #print axioms DifferenceTransform.apply_zero
 #print axioms TensorType.contract_unit
+#print axioms TypedBoundary.check_accepts
 #print axioms TypedBoundary.dirichlet_unit
 #print axioms FunctionNorm.energy_weight_positive
 #print axioms FunctionNorm.energy_requires_h1
