@@ -1560,9 +1560,11 @@ formal consumers and preserve original theorem statements and provenance.
   original readers reject a changed quadratic coefficient. The exact
   tags distinguish altered clock, convergence-only input, readable
   wrong midpoint, foreign target and tighter 1/4 radius.
-- `GL-W43-A01-AUDIT` uses both original replays. Pin the source,
-  fixtures, original bytes and observed axioms. Record the exact
-  solution premise and the remaining candidate handoff dependencies.
+- `GL-W43-A01-AUDIT` uses both original replays. The local record
+  pins all source and fixture commits, both original byte artifacts,
+  the compiled observations and the verified proof premises. The
+  independent model and installed evidence, in-box solution premise,
+  and W41-A01 and W42-A03 handoffs remain open.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
