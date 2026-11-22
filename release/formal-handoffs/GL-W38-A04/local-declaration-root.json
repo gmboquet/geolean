@@ -1,4 +1,29 @@
 {
+  "actual_checked_mesh_hdiv": {
+    "audit": {
+      "GeoLean.General.PhysicalModel.checked_mesh_hdiv": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "01d89fc4fa96c2d3308603fa1a4850a5286e2e06",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38ActualSpatialHdivPinned.olean PROJECT/lean/GeoLean/General/SourceCorrespondence.lean",
+    "compiled_object_sha256": "sha256:0d181fa828bd58f18b8dd78ae7b78b0ea4871593f3d0e883a17fcc17c9252873",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-22",
+      "GL-W38-A01-CHANGE-60",
+      "GL-W38-A01-CHANGE-63"
+    ],
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "source_sha256": "sha256:246b5eb9b5dc1cf3998fc87e3717f3d8f9fd5e04d477af24036aba0954a58225",
+    "statement": "The admitted physical model retains its exact domain and flux regularity. A matched original mesh with smooth cell fields and matching facet traces proves actual L\u00b2 and weak-divergence membership for the constructed flux on the exact original real interior.",
+    "task": "GL-W38-A04-CHANGE-23"
+  },
   "actual_constitutive_flux_fixture": {
     "audit": {
       "GeoLean.ConstitutiveLawSourceFixture.actual_darcy_flux": {
@@ -268,14 +293,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-22",
-      "GL-W38-A01-CHANGE-60",
-      "GL-W38-A01-CHANGE-63"
+      "GL-W38-A04-CHANGE-23"
     ],
-    "exit_evidence": "The audited theorem binds the admitted physical model and original rectangle to actual spatial flux and divergence rather than a nominal H(div) label.",
-    "procedure": "Use FEM.SimplexIntegration.MeshBoundary.hdiv for an actual selected mesh, flux and matching facet traces. Match the exact mesh domain to the original typed model's real rectangle and transport actual H(div) and weak-divergence membership to its interior.",
+    "exit_evidence": "The audited theorem retains real H(div) and proves residual L\u00b2 and zero equivalence after subtracting the actual source.",
+    "procedure": "Construct the real scalar residual on the selected spatial domain from the actual divergence field and original source field. Derive its L\u00b2 property and exact zero-almost-everywhere criterion under explicit source admissibility.",
     "source": "lean/GeoLean/General/SourceCorrespondence.lean",
-    "task": "GL-W38-A04-CHANGE-23"
+    "task": "GL-W38-A04-CHANGE-24"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",

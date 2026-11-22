@@ -656,11 +656,13 @@ formal consumers and preserve original theorem statements and provenance.
   process evaluates zero and minus three in its actual residual carrier.
   The matrix resolves its operation and exact correspondence.
 - `GL-W38-A04-CHANGE-23` depends on CHANGE-22,
-  `GL-W38-A01-CHANGE-60` and `GL-W38-A01-CHANGE-63`. In
-  `General/SourceCorrespondence.lean`, apply the existing mesh
-  boundary H(div) theorem to the selected flux and matching facet
-  traces. Require exact mesh and original real rectangle agreement
-  and prove actual weak divergence on the original model's interior.
+  `GL-W38-A01-CHANGE-60` and `GL-W38-A01-CHANGE-63`. The exact
+  model region and matched mesh traces yield actual weak-divergence
+  and H(div) membership on its real interior.
+- `GL-W38-A04-CHANGE-24` depends on CHANGE-23. In
+  `General/SourceCorrespondence.lean`, subtract the original real
+  source field from the derived divergence. Prove the actual residual
+  is L² and vanishes almost everywhere exactly when both fields agree.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)

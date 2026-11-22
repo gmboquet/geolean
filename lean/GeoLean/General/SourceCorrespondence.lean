@@ -1,5 +1,6 @@
 import GeoLean.General.ScientificTypes
 import GeoLean.General.PhysicalChart
+import GeoLean.FEM.HDiv
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-! Exact source/request correspondence and authority-preserving migration. -/
@@ -94,6 +95,32 @@ theorem SteadyConservation.checked_residual_values
     process.residual_type.2.1.trans process.source_unit,
     process.residual_type.2.2.1, process.residual_type.2.2.2,
     process.residualValue_coordinate divergence value⟩
+
+/-- The mesh traces give actual weak divergence on the exact region of the admitted model. -/
+theorem PhysicalModel.checked_mesh_hdiv {model domain process boundary physical}
+    (accepted : check model domain process boundary = some physical)
+    (rectangle : RectangularDomain domain.frame)
+    {n cellCount : Nat} (dimension : domain.frame.spatialDimension = n + 1)
+    {mesh : GeoLean.FEM.SimplexIntegration.SeparatedMesh (n + 1) cellCount}
+    {pairing : GeoLean.FEM.SimplexIntegration.FacetPairing mesh}
+    (meshBoundary : GeoLean.FEM.SimplexIntegration.MeshBoundary pairing)
+    (domainExact : mesh.domain = {point |
+      (fun axis => point (Fin.cast dimension axis)) ∈ rectangle.realMembership})
+    {flux : Fin cellCount → (Fin (n + 1) → ℝ) → Fin (n + 1) → ℝ}
+    (smooth : ∀ i, ContDiff ℝ 1 (flux i))
+    (traces : ∀ slot (internal : pairing.mate slot ≠ slot) point,
+      (mesh.cell slot.1).facetFlux (flux slot.1) slot.2 point +
+        (mesh.cell (pairing.mate slot).1).facetFlux (flux (pairing.mate slot).1) (pairing.mate slot).2
+          (GeoLean.FEM.SimplexIntegration.permuteSimplex
+            (pairing.matching slot internal).permutation point) = 0) :
+    physical.domain = domain ∧ physical.process.fluxSpace.regularity = .hDiv ∧
+      GeoLean.FEM.SimplexIntegration.InHdivOn
+        (interior {point | (fun axis => point (Fin.cast dimension axis)) ∈ rectangle.realMembership})
+        (mesh.flux flux) (mesh.fluxDivergence flux) := by
+  obtain ⟨_, exactDomain, exactProcess, _⟩ := check_source accepted
+  have actual := meshBoundary.hdiv smooth traces
+  rw [domainExact] at actual
+  exact ⟨exactDomain, by rw [exactProcess, process.flux_regular], actual⟩
 
 /-- The finite scientific space and its vector representation share the original indices. -/
 def ScientificSpace.vectorType (space : ScientificSpace) : VectorType where
@@ -265,6 +292,7 @@ theorem ingress_limits_exact (first second : IngressRoute)
 #print axioms ConstitutiveLaw.checked_flux_values
 #print axioms SteadyConservation.residualValue_coordinate
 #print axioms SteadyConservation.checked_residual_values
+#print axioms PhysicalModel.checked_mesh_hdiv
 #print axioms ScientificSpace.checked_vector_type
 #print axioms FunctionNorm.checked_euclidean_squared
 #print axioms FunctionNorm.checked_weighted_euclidean_squared
