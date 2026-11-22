@@ -965,9 +965,12 @@ formal consumers and preserve original theorem statements and provenance.
   `GL-W38-SCI01-CHANGE-05`. Use the existing registered shared-age
   group, its exact scale and the reading's nominal time. Both rational
   conversions are inverse, and calendar order is preserved.
-- `GL-W38-E2E01-CHANGE-16` depends on CHANGE-15. For each
-  selected group, prove alignment-scale positivity and correspondence
-  to the exact original model-clock scale field.
+- `GL-W38-E2E01-CHANGE-16` depends on CHANGE-15. The normal
+  alignment reader uses an exact bounded rational model-clock field
+  and rejects every nonpositive scale.
+- `GL-W38-E2E01-CHANGE-17` depends on CHANGE-15 and CHANGE-16.
+  Carry the admitted scale and original alignment field through to every
+  successfully selected registered group.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.

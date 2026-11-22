@@ -89,6 +89,28 @@ private def binding? (value : Value) : Option (String × String × ℕ) := do
   return (← string? (← field? fields "date_group"), ← string? (← field? fields "readout_group"),
     ← natural? 10000000 (← field? fields "reference_age_bp"))
 
+private def alignmentClock? (bits : Nat) (fields : List (String × Value)) :
+    Option {scale : ℚ // 0 < scale} := do
+  let scale ← rational? bits (← field? fields "model_time_per_bp_year")
+  if positive : 0 < scale then some ⟨scale, positive⟩ else none
+
+theorem alignmentClock_source {bits fields clock}
+    (accepted : alignmentClock? bits fields = some clock) :
+    (∃ raw, field? fields "model_time_per_bp_year" = some raw ∧ rational? bits raw = some clock.val) ∧
+      0 < clock.val := by
+  refine ⟨?_, clock.property⟩
+  cases field : field? fields "model_time_per_bp_year" with
+  | none => simp [alignmentClock?, field] at accepted
+  | some raw =>
+    cases parsed : rational? bits raw with
+    | none => simp [alignmentClock?, field, parsed] at accepted
+    | some scale =>
+      by_cases positive : 0 < scale
+      · have checked : (⟨scale, positive⟩ : {scale : ℚ // 0 < scale}) = clock := by
+          simpa [alignmentClock?, field, parsed, positive] using accepted
+        exact ⟨raw, rfl, parsed.trans (congrArg (fun value => some value.val) checked)⟩
+      · simp [alignmentClock?, field, parsed, positive] at accepted
+
 private def decodeGroupRows {α : Type} (finish : DateGroup → String → Group → List AffineReading → α)
     (bits : Nat) (identities : OriginalIdentities) (dates : Roster)
     (readouts : List AffineReading) (original : Value) : Option (List α) := do
@@ -115,9 +137,9 @@ private def decodeGroupRows {α : Type} (finish : DateGroup → String → Group
   literal? identities.chronology (← field? sources "chronology")
   literal? identities.readouts (← field? sources "affine_observations")
   literal? identities.forcing (← field? sources "forcing_registration")
-  let scale ← rational? bits (← field? fields "model_time_per_bp_year")
+  let scale ← alignmentClock? bits fields
   let [firstError,secondError] ← array? (rational? bits) (← field? fields "absolute_error_by_channel") | none
-  guard (0 < scale ∧ 0 ≤ firstError ∧ 0 ≤ secondError)
+  guard (0 ≤ firstError ∧ 0 ≤ secondError)
   let bindings ← array? binding? (← field? fields "groups")
   guard (List.Perm (bindings.map Prod.fst) (dates.groups.map DateGroup.name) ∧
     List.Perm (bindings.map fun row => row.2.1) (readouts.map AffineReading.group).eraseDups)
@@ -131,7 +153,7 @@ private def decodeGroupRows {α : Type} (finish : DateGroup → String → Group
     let readings := measurements.map fun row =>
       let second := row.channel == 1
       Reading.mk row.time second row.readout (if second then secondError else firstError)
-    return finish date readoutName ⟨date.lower,date.upper,reference,scale,readings,date.partition⟩ measurements
+    return finish date readoutName ⟨date.lower,date.upper,reference,scale.val,readings,date.partition⟩ measurements
 
 def decodeGroups (bits : Nat) (identities : OriginalIdentities) (dates : Roster)
     (readouts : List AffineReading) (original : Value) : Option (List Group) :=
@@ -184,6 +206,7 @@ theorem Group.modelTimeAtCalendar_strictMono (g : Group) (reading : Reading)
   exact add_lt_add_left (mul_lt_mul_of_pos_left (sub_lt_sub_right ordered _) scale) _
 
 #print axioms Group.timeAt_calendar
+#print axioms alignmentClock_source
 #print axioms Group.timeAt_eq_modelTimeAtCalendar
 #print axioms Group.calendarAtModelTime_roundTrip
 #print axioms Group.modelTimeAtCalendar_roundTrip
