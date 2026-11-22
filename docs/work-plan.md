@@ -2052,7 +2052,12 @@ formal consumers and preserve original theorem statements and provenance.
   The valid threshold rule stops at zero or two with probability 1/2 each.
 - `GL-W44-A01-CONFORMAL-SCOPE` uses SEQUENCE-AUDIT. Bind exact original
   training, calibration, test and exchangeable score law to the existing
-  rank and cutoff theorems. Plan tied and full-set references and controls.
+  rank and cutoff theorems. The [split-conformal ledger](../release/formal-handoffs/GL-W44-A01/local-split-conformal.json)
+  specifies the tied and full-set original references and controls.
+- `GL-W44-A01-CONFORMAL-CHANGE-01` uses CONFORMAL-SCOPE. Admit only
+  the original ordered calibration and distinct training/test split.
+  Bind the selected output type, predictor, exchangeable law and exact
+  conditional risk to the existing coverage theorem.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
