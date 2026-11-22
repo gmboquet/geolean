@@ -1429,8 +1429,8 @@
     "lean/GeoLean/Scientific/TypedFEMSource.lean": {
       "source": "scicert/proofs/SciCert/Scientific/TypedFEMSource.lean",
       "upstream_sha256": "a842b7f4490fa7eaa8f80caa22afde98bc39ea4efeeb0ff6ecfc50ede759fc24",
-      "standalone_sha256": "d221e8bad6fd4317a53234ce8180eabade640790efaab8cea38c65221afe65e8",
-      "adaptation": "Tie each FEM quantity type to its exact original tag and rational SI dimension."
+      "standalone_sha256": "16e553e0d595302fcae3cab052931fcbc0f3de5df6130ac31271ef1996a4f5e3",
+      "adaptation": "Tie each FEM quantity type to its exact original tag and rational SI dimension. Bind accepted FEM reference frames and all four signature dimensions to their original fields."
     },
     "lean/GeoLean/Scientific/UnitFEMMean.lean": {
       "source": "scicert/proofs/SciCert/Scientific/UnitFEMMean.lean",

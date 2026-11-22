@@ -368,10 +368,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-21` proves `quantityType_exact`. The FEM quantity
   selector requires the exact field set, requested original kind and
   original rational dimension.
-- `GL-W38-A01-CHANGE-22` uses CHANGE-21 and CHANGE-18. In
-  `Scientific/TypedFEMSource.lean`, invert successful reference-context
-  decoding. Retain the frame field and prove that length, state, diffusion
-  and density each denote their exact original rational axes.
+- `GL-W38-A01-CHANGE-22` proves `declaration_axes_sound`. Every
+  admitted reference FEM context retains the original frame and exact
+  dimensions for length, state, diffusion, and density.
+- `GL-W38-A01-CHANGE-23` uses CHANGE-22, CHANGE-21, and CHANGE-20.
+  Add a literal two-dimensional reference context and quantity type in
+  `ScientificDimensionSource.lean`. Verify the exact frame and named
+  dimension order. Refuse a malformed frame, swapped kind, and missing
+  signature field.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

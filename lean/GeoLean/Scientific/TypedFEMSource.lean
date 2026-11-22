@@ -22,6 +22,61 @@ def declaration? (bits : Nat) (value : Value) : Option Declaration := do
     else none
   else none
 
+def signatureDimensions (signature : Dimensions.Elliptic) : List (String × Dimensions.Exponents) :=
+  [("length", signature.length), ("state", signature.state),
+    ("diffusion", signature.diffusion), ("density", signature.density)]
+
+set_option maxHeartbeats 1500000 in
+/-- Every decoded FEM reference context retains its original frame and dimensional fields. -/
+theorem declaration_axes_sound {bits input result}
+    (accepted : declaration? bits input = some result) :
+    ∃ fields signatureValue signatureFields,
+      object? ["format", "coordinate_system", "frame", "signature"] input = some fields ∧
+      field? fields "frame" = some (.string result.frame) ∧
+      field? fields "signature" = some signatureValue ∧
+      object? ["spatial_dimension", "length", "state", "diffusion", "density"] signatureValue =
+        some signatureFields ∧
+      ∀ name exponents, (name, exponents) ∈ signatureDimensions result.signature →
+        ∃ original, field? signatureFields name = some original ∧
+          DimensionSource.ExactExponents bits original exponents := by
+  unfold declaration? at accepted
+  obtain ⟨fields, fieldsRead, checked⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨_, _, checked⟩ := Option.bind_eq_some_iff.mp checked
+  obtain ⟨_, _, checked⟩ := Option.bind_eq_some_iff.mp checked
+  obtain ⟨_, _, checked⟩ := Option.bind_eq_some_iff.mp checked
+  obtain ⟨_, _, checked⟩ := Option.bind_eq_some_iff.mp checked
+  obtain ⟨frameValue, frameRead, checked⟩ := Option.bind_eq_some_iff.mp checked
+  cases frameValue <;> try contradiction
+  case string frame =>
+    change (if _ then _ else none) = some result at checked
+    split at checked
+    · obtain ⟨signatureValue, signatureRead, checked⟩ := Option.bind_eq_some_iff.mp checked
+      obtain ⟨signatureFields, listed, checked⟩ := Option.bind_eq_some_iff.mp checked
+      obtain ⟨_, _, checked⟩ := Option.bind_eq_some_iff.mp checked
+      obtain ⟨_, _, checked⟩ := Option.bind_eq_some_iff.mp checked
+      split at checked
+      · obtain ⟨length, lengthRead, checked⟩ := Option.bind_eq_some_iff.mp checked
+        obtain ⟨_, lengthDecoded, checked⟩ := Option.bind_eq_some_iff.mp checked
+        obtain ⟨state, stateRead, checked⟩ := Option.bind_eq_some_iff.mp checked
+        obtain ⟨_, stateDecoded, checked⟩ := Option.bind_eq_some_iff.mp checked
+        obtain ⟨diffusion, diffusionRead, checked⟩ := Option.bind_eq_some_iff.mp checked
+        obtain ⟨_, diffusionDecoded, checked⟩ := Option.bind_eq_some_iff.mp checked
+        obtain ⟨density, densityRead, checked⟩ := Option.bind_eq_some_iff.mp checked
+        obtain ⟨_, densityDecoded, checked⟩ := Option.bind_eq_some_iff.mp checked
+        cases checked
+        refine ⟨fields, signatureValue, signatureFields, fieldsRead, frameRead,
+          signatureRead, listed, ?_⟩
+        intro name exponents member
+        simp only [signatureDimensions, List.mem_cons, List.not_mem_nil, or_false] at member
+        rcases member with same | same | same | same
+        all_goals cases same
+        · exact ⟨length, lengthRead, DimensionSource.exponents_exact.mp lengthDecoded⟩
+        · exact ⟨state, stateRead, DimensionSource.exponents_exact.mp stateDecoded⟩
+        · exact ⟨diffusion, diffusionRead, DimensionSource.exponents_exact.mp diffusionDecoded⟩
+        · exact ⟨density, densityRead, DimensionSource.exponents_exact.mp densityDecoded⟩
+      · contradiction
+    · contradiction
+
 def type? (bits : Nat) (kind : String) (value : Value) : Option Dimensions.Exponents := do
   let f ← object? ["kind","dimension"] value
   literal? kind (← field? f "kind")
@@ -75,6 +130,7 @@ def meanDimension? (value : Value) : Option Nat := do
   let f ← object? ["format","procedure","context","energy_type","output_type"] value
   GeoLean.Statistics.FEMMeanSource.boxDimension? (← field? f "procedure")
 
+#print axioms declaration_axes_sound
 #print axioms quantityType_exact
 
 end GeoLean.Scientific.TypedFEMSource
