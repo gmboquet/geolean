@@ -82,15 +82,17 @@ private structure Segment where
   startAge : ℚ × ℚ
   endAge : ℚ × ℚ
   contact : String
+  depth_positive : depth.1 < depth.2
 
 private def segmentFields? (axis : ℚ × ℚ) (v : Value) : Option Segment := do
   let f ← object? ["depth","start_age","end_age","contact"] v
   let depth ← interval? (← field? f "depth")
-  guard (depth.1 < depth.2)
-  let startAge := affineInAxis axis (← pair? (← field? f "start_age"))
-  let endAge := affineInAxis axis (← pair? (← field? f "end_age"))
-  let .string contact ← field? f "contact" | none
-  return ⟨depth, startAge, endAge, contact⟩
+  if positive : depth.1 < depth.2 then
+    let startAge := affineInAxis axis (← pair? (← field? f "start_age"))
+    let endAge := affineInAxis axis (← pair? (← field? f "end_age"))
+    let .string contact ← field? f "contact" | none
+    return ⟨depth, startAge, endAge, contact, positive⟩
+  else none
 
 private def segment? (axis domain : ℚ × ℚ) (v : Value) : Option Segment :=
   (segmentFields? axis v).filter fun segment => decide
@@ -302,6 +304,41 @@ theorem selected_archive_profile_chronology {original : Value} {archive : Archiv
   rw [exactDomain] at support
   exact original_profile_chronology admitted support
 
+private noncomputable def interpolateAgeReal (segment : Segment) (depth parameter : ℝ) : ℝ :=
+  let start := atParameterReal segment.startAge parameter
+  let finish := atParameterReal segment.endAge parameter
+  let fraction := (depth - (segment.depth.1 : ℝ)) / ((segment.depth.2 : ℝ) - (segment.depth.1 : ℝ))
+  start + fraction * (finish - start)
+
+theorem segment_interpolated_age_bounds {segment : Segment} {depth parameter : ℝ}
+    (extent : segment.depth.1 < segment.depth.2)
+    (within : (segment.depth.1 : ℝ) ≤ depth ∧ depth ≤ (segment.depth.2 : ℝ))
+    (ordered : atParameterReal segment.startAge parameter ≤ atParameterReal segment.endAge parameter) :
+    atParameterReal segment.startAge parameter ≤ interpolateAgeReal segment depth parameter ∧
+      interpolateAgeReal segment depth parameter ≤ atParameterReal segment.endAge parameter := by
+  let denominator : ℝ := (segment.depth.2 : ℝ) - (segment.depth.1 : ℝ)
+  let numerator : ℝ := depth - (segment.depth.1 : ℝ)
+  have positive : 0 < denominator := sub_pos.mpr (by exact_mod_cast extent)
+  have nonnegative : 0 ≤ numerator / denominator := div_nonneg (sub_nonneg.mpr within.1) positive.le
+  have atMostOne : numerator / denominator ≤ 1 := by
+    rw [div_le_iff₀ positive, one_mul]
+    exact sub_le_sub_right within.2 _
+  have gap := sub_nonneg.mpr ordered
+  have lower := mul_nonneg nonnegative gap
+  have upper := mul_le_mul_of_nonneg_right atMostOne gap
+  unfold interpolateAgeReal
+  change _ ≤ _ + numerator / denominator * _ ∧ _ + numerator / denominator * _ ≤ _
+  constructor <;> linarith
+
+theorem original_segment_interpolated_age_bounds {axis domain : ℚ × ℚ} {original : Value}
+    {segment : Segment} (accepted : segment? axis domain original = some segment)
+    {depth parameter : ℝ}
+    (within : (segment.depth.1 : ℝ) ≤ depth ∧ depth ≤ (segment.depth.2 : ℝ))
+    (support : (domain.1 : ℝ) ≤ parameter ∧ parameter ≤ (domain.2 : ℝ)) :
+    atParameterReal segment.startAge parameter ≤ interpolateAgeReal segment depth parameter ∧
+      interpolateAgeReal segment depth parameter ≤ atParameterReal segment.endAge parameter :=
+  segment_interpolated_age_bounds segment.depth_positive within (segment_order_on_support accepted support)
+
 private def sampleAge (segments : Sections) (loc : Location) : Option (ℚ × ℚ) := do
   let profile ← segments.lookup loc.section
   let covering := profile.filter (fun p => decide (p.depth.1 ≤ loc.depth ∧ loc.depth ≤ p.depth.2))
@@ -493,4 +530,6 @@ theorem reconstruct_sound {request files selected released result}
 #print axioms original_profile_chronology
 #print axioms selected_archive_profile_source
 #print axioms selected_archive_profile_chronology
+#print axioms segment_interpolated_age_bounds
+#print axioms original_segment_interpolated_age_bounds
 end GeoLean.Statistics.ChronologyOriginals

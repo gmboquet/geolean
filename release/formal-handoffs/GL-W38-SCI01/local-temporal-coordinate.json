@@ -358,12 +358,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-SCI01-CHANGE-18"
+      "GL-W38-SCI01-CHANGE-18",
+      "GL-W38-SCI01-CHANGE-19"
     ],
-    "exit_evidence": "Audit the two age bounds and retain explicit depth and parameter support premises.",
-    "procedure": "Use positive original segment extent and in-range depth to prove the interpolated physical age lies between the realized start and end ages.",
+    "exit_evidence": "The selection proof includes exact profile lookup and bounded depth membership, and the existing hiatus-side guard is preserved.",
+    "procedure": "Separate original segment selection from coefficient interpolation. Prove the selected row belongs to the original named profile and covers the requested depth.",
     "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
-    "task": "GL-W38-SCI01-CHANGE-19"
+    "task": "GL-W38-SCI01-CHANGE-20"
   },
   "exact_continuous_and_hiatus_contacts": {
     "audit": {
@@ -569,6 +570,38 @@
     "source_sha256": "sha256:8f17dbb977ffc18181dcc4bd208d4fc72ae371b810db84aae4e8dd4efcae1238",
     "statement": "The accepted original conversion bytes preserve actual real support, target kind, and declared observation operator. The exact raw affine image agrees with the audited rational canonical support whenever the original bounds are valid.",
     "task": "GL-W38-SCI01-CHANGE-03"
+  },
+  "original_interpolated_age_bounds": {
+    "audit": {
+      "GeoLean.Statistics.ChronologyOriginals.original_segment_interpolated_age_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ChronologyOriginals.segment_interpolated_age_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e34841a304bf791888a7f066ce74f2eefcc339c2",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38PhysicalSegmentAgeBounds.olean PROJECT/lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "compiled_object_sha256": "sha256:3305ec07f580cc32a6bdc7a731d3c672a0676cc434532c67c31a2445a13f4407",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-18"
+    ],
+    "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "source_sha256": "sha256:68a093f16ab80d13d23822cae9e44a0b5a519bbb47fa32a1eab8d54e2512c627",
+    "statement": "An in-range depth produces a real interpolated age bounded by the endpoint ages for every admitted parameter. The original segment decoder retains the already required positive depth extent as evidence.",
+    "task": "GL-W38-SCI01-CHANGE-19"
   },
   "original_profile_real_chronology": {
     "audit": {
