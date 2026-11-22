@@ -152,7 +152,42 @@ theorem Group.timeAt_calendar (g : Group) (reading : Reading) (age : ℕ) :
   simp only [timeAt, GeoLean.Statistics.E2EChronologyObservations.EpochFrame.calendarYear_eq]
   ring
 
+/-- The specified reading anchors its affine model clock at the registered BP reference age. -/
+def Group.modelTimeAtCalendar (g : Group) (reading : Reading) (physicalYear : ℚ) : ℚ :=
+  reading.nominalTime + g.modelTimePerYear * (physicalYear - calendarYear g.referenceAge)
+
+def Group.calendarAtModelTime (g : Group) (reading : Reading) (modelTime : ℚ) : ℚ :=
+  calendarYear g.referenceAge + (modelTime - reading.nominalTime) / g.modelTimePerYear
+
+theorem Group.timeAt_eq_modelTimeAtCalendar (g : Group) (reading : Reading) (age : ℕ) :
+    g.timeAt reading age = g.modelTimeAtCalendar reading (calendarYear age) :=
+  g.timeAt_calendar reading age
+
+theorem Group.calendarAtModelTime_roundTrip (g : Group) (reading : Reading)
+    (scale : 0 < g.modelTimePerYear) (physicalYear : ℚ) :
+    g.calendarAtModelTime reading (g.modelTimeAtCalendar reading physicalYear) = physicalYear := by
+  unfold calendarAtModelTime modelTimeAtCalendar
+  field_simp [ne_of_gt scale]
+  ring
+
+theorem Group.modelTimeAtCalendar_roundTrip (g : Group) (reading : Reading)
+    (scale : 0 < g.modelTimePerYear) (modelTime : ℚ) :
+    g.modelTimeAtCalendar reading (g.calendarAtModelTime reading modelTime) = modelTime := by
+  unfold modelTimeAtCalendar calendarAtModelTime
+  field_simp [ne_of_gt scale]
+  ring
+
+theorem Group.modelTimeAtCalendar_strictMono (g : Group) (reading : Reading)
+    (scale : 0 < g.modelTimePerYear) : StrictMono (g.modelTimeAtCalendar reading) := by
+  intro earlier later ordered
+  unfold modelTimeAtCalendar
+  exact add_lt_add_left (mul_lt_mul_of_pos_left (sub_lt_sub_right ordered _) scale) _
+
 #print axioms Group.timeAt_calendar
+#print axioms Group.timeAt_eq_modelTimeAtCalendar
+#print axioms Group.calendarAtModelTime_roundTrip
+#print axioms Group.modelTimeAtCalendar_roundTrip
+#print axioms Group.modelTimeAtCalendar_strictMono
 
 abbrev ObservedRow := ℚ × Point × OutputValue × OutputValue
 

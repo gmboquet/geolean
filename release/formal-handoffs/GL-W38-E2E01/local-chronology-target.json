@@ -90,13 +90,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-E2E01-CHANGE-14",
-      "GL-W38-SCI01-CHANGE-05"
+      "GL-W38-E2E01-CHANGE-15"
     ],
-    "exit_evidence": "An explicit calibration carries its own source, model identity, physical origin and positive scale. A nominal age conversion provides no such declaration.",
-    "procedure": "Define the separate exact assumptions for a positive affine model-time calibration from admitted calibration source and model identities, and prove both rational conversions are inverse.",
-    "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
-    "task": "GL-W38-E2E01-CHANGE-15"
+    "exit_evidence": "The original alignment decoder retains the source rational scale and its positivity. The exact source pins remain prerequisites.",
+    "procedure": "Trace the admitted registered group scale to the exact original alignment field and prove it is positive for every selected group.",
+    "source": "lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean",
+    "task": "GL-W38-E2E01-CHANGE-16"
   },
   "exact_original_group_shared_draw_fixture": {
     "audit": {
@@ -432,6 +431,57 @@
     "source_sha256": "sha256:b02c93aab8308750ec55ff981eef2534ddc19a3feb4d17d615a67a4d391360b2",
     "statement": "Admitted detailed context replay preserves the entire original chronology list in order. Every retained date's exact source target and all four actual canonical supports remain linked.",
     "task": "GL-W38-E2E01-CHANGE-05"
+  },
+  "registered_model_calendar_inverses": {
+    "audit": {
+      "GeoLean.Dynamics.ForcedSharedAgeSupport.Group.calendarAtModelTime_roundTrip": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ForcedSharedAgeSupport.Group.modelTimeAtCalendar_roundTrip": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ForcedSharedAgeSupport.Group.modelTimeAtCalendar_strictMono": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ForcedSharedAgeSupport.Group.timeAt_eq_modelTimeAtCalendar": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a4ede535f7209e8b9aabbdd4c9009bd6b04970ff",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38RegisteredModelCalendar.olean PROJECT/lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean",
+    "compiled_object_sha256": "sha256:567c3d780206dbf6c54f2979249d5998c6126f88dd527ebb17b68028c4ce194c",
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-14",
+      "GL-W38-SCI01-CHANGE-05"
+    ],
+    "source": "lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean",
+    "source_sha256": "sha256:e31643c0ff60a4b4314d96426ca3adf10f19ed343234609bc79e968e96472c2c",
+    "statement": "The existing registered shared-age group scale and reference age, together with its original reading's nominal time, determine the rational calendar and dimensionless model clock conversions. Positive scale gives both inverse directions and forward order. The nominal BP conversion still grants no calibration.",
+    "task": "GL-W38-E2E01-CHANGE-15"
   },
   "remaining_obligations": [
     "Actual observation support and group law on the complete accepted original roster",
