@@ -380,10 +380,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-25` proves invertible reference conversion for
   each accepted original unit. A decoded difference reading uses the
   scale with zero offset.
-- `GL-W38-A01-CHANGE-26` uses CHANGE-24 and CHANGE-25. In
-  `AffineUnitSource.lean`, replay original point and difference units with
-  the same scale. Verify their reference readings and refuse a shifted
-  difference, zero scale, and a missing point origin.
+- `GL-W38-A01-CHANGE-26` checks that the original point and difference
+  convert reading four to eleven and eight, respectively. It refuses an
+  offset on a difference, zero scale, and a missing point origin.
+  [Affine-unit fixture](../tests/lean/accept/AffineUnitSource.lean)
+- `GL-W38-A01-CHANGE-27` uses CHANGE-26 and CHANGE-18. In
+  `Scientific/MeasureSource.lean`, characterize the original integer
+  measure dimensions by the seven fields of `Dimensions.integerWire`
+  and their declared bounds. Audit the exact source correspondence.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)

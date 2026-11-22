@@ -97,13 +97,13 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-24",
-      "GL-W38-A01-CHANGE-25"
+      "GL-W38-A01-CHANGE-26",
+      "GL-W38-A01-CHANGE-18"
     ],
-    "exit_evidence": "Named standalone evidence for correct point and difference conversions and their three adverse controls.",
-    "procedure": "Replay original point and difference units using the same scale and distinct allowed offsets. Compute reference readings and refuse a shifted difference, a zero scale and a missing point origin.",
-    "source": "tests/lean/accept/AffineUnitSource.lean",
-    "task": "GL-W38-A01-CHANGE-26"
+    "exit_evidence": "A named exact original integer-axes equivalence reusable by both measure type alternatives.",
+    "procedure": "Prove the bounded integer measure dimension decoder returns exactly its original seven SI exponents. Match the original array to Dimensions.integerWire and the exponent bounds.",
+    "source": "lean/GeoLean/Scientific/MeasureSource.lean",
+    "task": "GL-W38-A01-CHANGE-27"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
@@ -203,6 +203,69 @@
     "task": "GL-W38-A01-CHANGE-21"
   },
   "fixtures": {
+    "affine_units": {
+      "audit": {
+        "GeoLean.AffineUnitSourceFixture.missing_point_origin_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.AffineUnitSourceFixture.point_and_difference_use_exact_reference_readings": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.AffineUnitSourceFixture.shifted_difference_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.AffineUnitSourceFixture.zero_scale_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "base_revision": "2afbd7a37a900697b13c5766cc7af0b08b1c5647",
+      "command": "lake env lean -j 1 --tstack=65536 -o W38AffineUnitFixture.olean tests/lean/accept/AffineUnitSource.lean",
+      "depends_on": [
+        "GL-W38-A01-CHANGE-24",
+        "GL-W38-A01-CHANGE-25"
+      ],
+      "diagnostic_sha256": "sha256:a59bc824a530e09c54fda467a91ae75c4fe0993830e3a37b217d3d598b3e2cbd",
+      "object_sha256": "sha256:3eb85998ab683dde4d295c8400f11e6b6d0d5890853452af81a413087e68b30b",
+      "original_sha256": {
+        "difference": "sha256:eafc389d5fb3e6e66be8010e7e385311355d1a29f41c88a23feb90a9596e1b28",
+        "point": "sha256:d23f5d21d4d127948dbebbff210714ef1f60105d5d4770183e4bcb7994e0fd30",
+        "pointWithoutOrigin": "sha256:0c8103fb3c08438615cd54f914778b85afd082dd63924ed200d3ea595a01d2f6",
+        "shiftedDifference": "sha256:9799b08acef17c69adef70a72e6518eb8a0fe2656d9c299036f6d6bd755c5e5b",
+        "zeroScale": "sha256:d121b4e78fcae83022336894baa8b1cf706189815646e54a477f78abb53ac3a2"
+      },
+      "reference_readings": {
+        "difference": 8,
+        "input": 4,
+        "point": 11
+      },
+      "source": "tests/lean/accept/AffineUnitSource.lean",
+      "source_sha256": "sha256:3c7565a2194d48c902146fa614875d421f61156f814f2f2719730e34cceb1f1e",
+      "task": "GL-W38-A01-CHANGE-26"
+    },
     "exponential": {
       "accepted_core_fuel": 2,
       "audit": {
