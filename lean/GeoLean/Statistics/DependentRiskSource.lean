@@ -93,9 +93,73 @@ theorem Declaration.charged_once {declared : Declaration} (valid : declared.Vali
     declared.events.Nodup ∧ ∀ event ∈ declared.uses, event ∈ declared.events :=
   ⟨valid.2.1, valid.2.2.1⟩
 
+theorem measurable_eventUnion {Ω : Type*} [MeasurableSpace Ω] (resolve : SourceIndex → Set Ω)
+    (originals : List SourceIndex) (measurable : ∀ event ∈ originals, MeasurableSet (resolve event)) :
+    MeasurableSet (eventUnion resolve originals) := by
+  induction originals with
+  | nil => simp [eventUnion]
+  | cons original rest next =>
+    rw [eventUnion_cons]
+    exact (measurable original List.mem_cons_self).union
+      (next (fun event present => measurable event (List.mem_cons_of_mem _ present)))
+
+theorem Declaration.dependent_success {Ω : Type*} [MeasurableSpace Ω] {declared : Declaration}
+    (valid : declared.Valid) (interpretation : Interpretation (Ω := Ω) declared) :
+    1 - (declared.total : ℝ) ≤ interpretation.law.real (eventUnion interpretation.event declared.uses)ᶜ := by
+  letI := interpretation.probability
+  have measurable := measurable_eventUnion interpretation.event declared.uses interpretation.measurable_events
+  have probabilities := measureReal_add_measureReal_compl (μ := interpretation.law) measurable
+  rw [measureReal_univ_eq_one] at probabilities
+  linarith [(declared.dependent_union valid interpretation).bound]
+
+structure Report where
+  failureUpper : ℚ
+  successLower : ℚ
+  deriving DecidableEq
+
+def Declaration.report (declared : Declaration) : Report := ⟨declared.total, 1 - declared.total⟩
+
+structure Packet where
+  declared : Declaration
+  report : Report
+
+structure Certificate (selected : Declaration) (packet : Packet) : Type where
+  exact_scope : packet.declared = selected
+  valid : selected.Valid
+  exact_report : packet.report = selected.report
+
+inductive Failure where
+  | scopeMismatch
+  | invalidRiskPlan
+  | reportMismatch
+  deriving DecidableEq, Repr
+
+def check (selected : Declaration) (packet : Packet) : Except Failure (Certificate selected packet) :=
+  if scope : packet.declared = selected then
+    if valid : selected.Valid then
+      if report : packet.report = selected.report then
+        .ok ⟨scope, valid, report⟩
+      else .error .reportMismatch
+    else .error .invalidRiskPlan
+  else .error .scopeMismatch
+
+theorem Certificate.coverage {Ω : Type*} [MeasurableSpace Ω] {selected : Declaration} {packet : Packet}
+    (certificate : Certificate selected packet) (interpretation : Interpretation (Ω := Ω) selected) :
+    let bad := eventUnion interpretation.event selected.uses
+    interpretation.law.real bad ≤ (packet.report.failureUpper : ℝ) ∧
+      (packet.report.failureUpper : ℝ) ≤ (selected.maximumRisk : ℝ) ∧
+      (packet.report.successLower : ℝ) ≤ interpretation.law.real badᶜ := by
+  simp only [certificate.exact_report, Declaration.report, Rat.cast_sub, Rat.cast_one]
+  refine ⟨(selected.dependent_union certificate.valid interpretation).bound, ?_,
+    selected.dependent_success certificate.valid interpretation⟩
+  exact_mod_cast certificate.valid.2.2.2.2.2.1
+
 #print axioms eventUnion_cons
 #print axioms Declaration.same_events
 #print axioms Declaration.dependent_union
 #print axioms Declaration.charged_once
+#print axioms measurable_eventUnion
+#print axioms Declaration.dependent_success
+#print axioms Certificate.coverage
 
 end GeoLean.Statistics.DependentRiskSource
