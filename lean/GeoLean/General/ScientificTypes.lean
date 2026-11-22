@@ -768,6 +768,26 @@ theorem ResolvedVariationalTarget.defined_values {V : Type*} [NormedAddCommGroup
     ∃! value, value ∈ model.outputTarget output :=
   GeoLean.Scientific.VariationalTransport.outputTarget_unique model.problem output defined
 
+/-- A semantic world realizes the original model through actual solving states. -/
+structure VariationalRealization {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (model : VariationalModel V) (world : World) where
+  state : world.Carrier → V
+  solves : ∀ member, state member ∈ model.solutionSet
+
+theorem VariationalRealization.actual_solution_exists {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] {model : VariationalModel V} {world : World}
+    (realization : VariationalRealization model world) : model.solutionSet.Nonempty := by
+  obtain ⟨member⟩ := world.nonempty
+  exact ⟨realization.state member, realization.solves member⟩
+
+/-- An inhabited realizing world reaches an actual value of the selected target. -/
+theorem ResolvedVariationalTarget.world_realizes_value {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] {model : VariationalModel V} {world : World}
+    (target : ResolvedVariationalTarget model) (realization : VariationalRealization model world) :
+    ∃ member : world.Carrier, target.output (realization.state member) ∈ target.values := by
+  obtain ⟨member⟩ := world.nonempty
+  exact ⟨member, realization.state member, realization.solves member, rfl⟩
+
 /-- Actual solution/QoI set transport between two source-indexed variational
 models.  Candidate data plays no role in either side of the equality. -/
 theorem variational_target_transport {V W : Type*}
@@ -859,6 +879,8 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms ResolvedVariationalTarget.actual_solution_exists
 #print axioms ResolvedVariationalTarget.isEmpty_of_no_solution
 #print axioms ResolvedVariationalTarget.defined_values
+#print axioms VariationalRealization.actual_solution_exists
+#print axioms ResolvedVariationalTarget.world_realizes_value
 #print axioms variational_target_transport
 #print axioms substituteReference_nil
 #print axioms substituteReference_of_absent
