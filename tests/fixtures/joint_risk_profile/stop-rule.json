@@ -1,0 +1,1 @@
+{"filtration":{"bytes":84,"sha256":"sha256:d6428ea97abc4463d2bb298e215a6fb7d4bb9367240913ad9a15a90d5e425b0f"},"kind":"reference_stopping_rule","time":"0 if U<=1/2, otherwise 1"}
