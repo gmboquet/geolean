@@ -1,11 +1,11 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W40-PIL01-FIXTURE-POSITIVE",
-      "GL-W40-PIL01-CHANGE-01"
+      "GL-W40-PIL01-REPLAY-POSITIVE",
+      "GL-W40-PIL01-REPLAY-NEGATIVE"
     ],
-    "procedure": "Refuse independently withdrawn authorization, altered regime and closure, and changed assumption roster, while preserving the true discrete transfer claim.",
-    "task": "GL-W40-PIL01-FIXTURE-NEGATIVE"
+    "procedure": "Match the declared admitted proposition, source and fixture evidence. Record the installed and field limitations and the open upstream handoff.",
+    "task": "GL-W40-PIL01-AUDIT"
   },
   "exact_current_pilot_method_admission": {
     "audit": {
@@ -30,6 +30,94 @@
     "task": "GL-W40-PIL01-CHANGE-01"
   },
   "format": "geolean-local-pilot-method-admission/1",
+  "negative_fixture": {
+    "audit": {
+      "GeoLean.PilotMethodAdmissionFixture.admitted_transfer_keeps_applicability_and_conservation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.changed_closure_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.changed_domain_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.changed_regime_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.excessive_flux_has_no_checked_applicability": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.original_transfer_exact_projected_masses": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.reordered_assumption_roster_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotMethodAdmissionFixture.withdrawn_scope_refused_with_same_checked_transfer": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "4cc56a74944f410a9da6b81dba7d3e4b9360a066",
+    "command": "Under the pinned Lake environment with the exact AuthorityEffects.olean in the isolated GeoLean import tree, lean -j 1 --tstack=65536 --root=w40-evidence -o W40PilotMethodNegative.olean w40-evidence/tests/lean/accept/PilotMethodAdmission.lean",
+    "depends_on": [
+      "GL-W40-PIL01-FIXTURE-POSITIVE",
+      "GL-W40-PIL01-CHANGE-01"
+    ],
+    "diagnostic_sha256": "sha256:ce2d9d6e7c4d232534a65c10768d853f14e8168a2fd1fb9de6cf0b857759bc5b",
+    "object_sha256": "sha256:4a266818c30e3281ed7078d653f4b3c6945884f4744f5c13465217966195454e",
+    "scope": "The original proof cannot authorize a withdrawn scope, substituted regime, domain or closure, or reordered assumptions. An excessive flux has no proof meeting the exact applicability predicate.",
+    "source": "tests/lean/accept/PilotMethodAdmission.lean",
+    "source_sha256": "sha256:0c4af6a833bbc85189202317fcbe04d00a5b6e1404622c369191244905075252",
+    "task": "GL-W40-PIL01-FIXTURE-NEGATIVE"
+  },
   "positive_fixture": {
     "audit": {
       "GeoLean.PilotMethodAdmissionFixture.admitted_transfer_keeps_applicability_and_conservation": {

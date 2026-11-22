@@ -1256,8 +1256,12 @@ formal consumers and preserve original theorem statements and provenance.
   Check the computed masses of 7/4 and 5/4 and the admitted proof of
   the exact flux-cap applicability, nonnegativity and conservation.
 - `GL-W40-PIL01-FIXTURE-NEGATIVE` uses the positive fixture.
-  Independently withdraw current authority or alter the selected regime,
-  closure and assumption roster while retaining a true transfer claim.
+  The original proof cannot authorize a withdrawn scope or changed
+  regime, domain, closure or ordered assumption roster. An excessive
+  flux lacks the required applicability proof.
+- `GL-W40-PIL01-AUDIT` requires the positive and negative replays.
+  Match the actual proof to the versioned scope and record the
+  independently authorized installed and field premises.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

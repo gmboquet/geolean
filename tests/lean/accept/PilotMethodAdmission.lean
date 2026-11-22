@@ -93,7 +93,50 @@ theorem admitted_transfer_keeps_applicability_and_conservation :
   | none => simp [result] at present
   | some checked => exact ⟨checked, rfl, checked.proof.checked⟩
 
+theorem withdrawn_scope_refused_with_same_checked_transfer :
+    (checkMethod (fun _ _ => false) original originalProof).isNone = true := by
+  decide +kernel
+
+theorem changed_regime_refused :
+    (checkMethod hostAuthorizes {original with target :=
+      {original.target with scope := {scope with regime := ⟨"one-step-free-surface-regime-v2", 83⟩}}}
+      originalProof).isNone = true := by
+  decide +kernel
+
+theorem changed_domain_refused :
+    (checkMethod hostAuthorizes {original with target :=
+      {original.target with scope := {scope with domain := ⟨"different-interior-interface", 89⟩}}}
+      originalProof).isNone = true := by
+  decide +kernel
+
+theorem changed_closure_refused :
+    (checkMethod hostAuthorizes {original with target :=
+      {original.target with scope := {scope with closures := [⟨"other-transfer-closure", 97⟩]}}}
+      originalProof).isNone = true := by
+  decide +kernel
+
+theorem reordered_assumption_roster_refused :
+    (checkMethod hostAuthorizes {original with target :=
+      {original.target with scope := {scope with assumptions := scope.assumptions.reverse}}}
+      originalProof).isNone = true := by
+  decide +kernel
+
+private def invalidTransfer : PilotMethodTarget CellTransfer :=
+  {original.target with claim := {original.target.claim with transferred := 3}}
+
+theorem excessive_flux_has_no_checked_applicability :
+    ¬ invalidTransfer.satisfies applicable conserved := by
+  intro certified
+  have cap : (3 : ℚ) ≤ 5 / 2 := certified.1.2.2.2
+  norm_num at cap
+
 #print axioms original_transfer_exact_projected_masses
 #print axioms admitted_transfer_keeps_applicability_and_conservation
+#print axioms withdrawn_scope_refused_with_same_checked_transfer
+#print axioms changed_regime_refused
+#print axioms changed_domain_refused
+#print axioms changed_closure_refused
+#print axioms reordered_assumption_roster_refused
+#print axioms excessive_flux_has_no_checked_applicability
 
 end GeoLean.PilotMethodAdmissionFixture
