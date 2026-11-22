@@ -1532,7 +1532,8 @@
     "lean/GeoLean/Statistics/ChronologyAffineCells.lean": {
       "source": "scicert/proofs/SciCert/Statistics/ChronologyAffineCells.lean",
       "upstream_sha256": "5eb95d11187a610387cb1695e71c3ad991cbe98c799dfd8bf8372cff4f74658a",
-      "standalone_sha256": "6794cf39bac01d1075a76ba29f0d3a548a08d4a3e53593b707d8474b60f58b22"
+      "standalone_sha256": "0ee72d95657aa93036e76fcf54eff106d1e2b8f2be4ad63e85ac31da3270aa35",
+      "adaptation": "Prove actual bounded affine chronology ordering and repair the original finite date and rectangle proof simplification."
     },
     "lean/GeoLean/Statistics/ChronologyOriginals.lean": {
       "source": "scicert/proofs/SciCert/Statistics/ChronologyOriginals.lean",

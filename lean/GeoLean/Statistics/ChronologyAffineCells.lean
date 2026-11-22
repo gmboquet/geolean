@@ -10,6 +10,18 @@ open AffineFeasibility (Row entry)
 open ContinuousForwardOriginals (CheckedStudy Satisfies Projection referencePossible projectedPossible)
 open scoped BigOperators
 
+/-- Original endpoint ordering controls every point of the bounded affine chronology. -/
+theorem affine_order_on_interval {lower upper point firstBase firstSlope secondBase secondSlope : ℝ}
+    (atLower : firstBase + firstSlope * lower ≤ secondBase + secondSlope * lower)
+    (atUpper : firstBase + firstSlope * upper ≤ secondBase + secondSlope * upper)
+    (inside : lower ≤ point ∧ point ≤ upper) :
+    firstBase + firstSlope * point ≤ secondBase + secondSlope * point := by
+  by_cases slope : firstSlope ≤ secondSlope
+  · have movement := mul_le_mul_of_nonneg_left inside.1 (sub_nonneg.mpr slope)
+    nlinarith
+  · have movement := mul_le_mul_of_nonpos_left inside.2 (sub_nonpos.mpr (le_of_not_ge slope))
+    nlinarith
+
 structure Plane where
   calibration : ℚ
   deposition : ℚ
@@ -38,8 +50,7 @@ def DateBand.rows (b : DateBand) : List Plane :=
 physical reading band evaluated at the same calibration and deposition. -/
 theorem date_rows_iff (b : DateBand) (x y : ℝ) :
     (∀ p ∈ b.rows, p.Holds x y) ↔ (b.lower : ℝ) ≤ b.reading x y ∧ b.reading x y ≤ (b.upper : ℝ) := by
-  simp only [DateBand.rows, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, and_true,
-    Plane.Holds, DateBand.reading, Rat.cast_neg, Rat.cast_sub, Rat.cast_add]
+  simp [DateBand.rows, List.forall_mem_cons, Plane.Holds, DateBand.reading]
   constructor <;> rintro ⟨left,right⟩ <;> constructor <;> nlinarith
 
 def rectangle (x0 x1 y0 y1 : ℚ) : List Plane :=
@@ -48,8 +59,7 @@ def rectangle (x0 x1 y0 y1 : ℚ) : List Plane :=
 theorem rectangle_rows_iff (x0 x1 y0 y1 : ℚ) (x y : ℝ) :
     (∀ p ∈ rectangle x0 x1 y0 y1, p.Holds x y) ↔
       (x0 : ℝ) ≤ x ∧ x ≤ (x1 : ℝ) ∧ (y0 : ℝ) ≤ y ∧ y ≤ (y1 : ℝ) := by
-  simp only [rectangle, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, and_true,
-    Plane.Holds, Rat.cast_neg, Rat.cast_one, Rat.cast_zero, one_mul, neg_mul, zero_mul, add_zero, zero_add]
+  simp [rectangle, List.forall_mem_cons, Plane.Holds]
   constructor
   · rintro ⟨xu,xl,yu,yl⟩
     exact ⟨by linarith, xu, by linarith, yu⟩
@@ -119,4 +129,6 @@ theorem exact_cell_iff {n : Nat} (study : CheckedStudy n) (calibration depositio
 #print axioms common_restrictions_iff
 #print axioms cell_enclosure
 #print axioms exact_cell_iff
+#print axioms affine_order_on_interval
+
 end GeoLean.Statistics.ChronologyAffineCells

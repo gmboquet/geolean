@@ -358,12 +358,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-SCI01-CHANGE-12"
+      "GL-W38-SCI01-CHANGE-13"
     ],
-    "exit_evidence": "The audited theorem covers every real point of the exact affine support and keeps the original endpoint hypotheses.",
-    "procedure": "Use the exact existing affine age and depth model to prove that ordering checked at both original parameter endpoints holds over the entire real parameter interval.",
-    "source": "lean/GeoLean/Statistics/ChronologyAffineCells.lean",
-    "task": "GL-W38-SCI01-CHANGE-13"
+    "exit_evidence": "The audited proof binds actual age order to the accepted original segment throughout its exact registered parameter domain.",
+    "procedure": "Invert the existing original affine segment admission. Retain both source age endpoints and their original ordered checks, and apply the real support-wide theorem to the accepted segment.",
+    "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "task": "GL-W38-SCI01-CHANGE-14"
   },
   "exact_temporal_measure_pushforward": {
     "audit": {
@@ -634,6 +634,47 @@
     "source": "tests/lean/accept/TemporalTargetSource.lean",
     "source_sha256": "sha256:e33f14d68bc6083bc52cd4e8cc086c5c500994ffb668d1cefc07f79ba40629d7",
     "task": "GL-W38-SCI01-CHANGE-07"
+  },
+  "real_affine_chronology_endpoint_order": {
+    "audit": {
+      "GeoLean.Statistics.ChronologyAffineCells.affine_order_on_interval": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ChronologyAffineCells.cell_rows_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ChronologyAffineCells.date_rows_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "ac80e87a4215734629d2de0b6e197110707e7214",
+    "build_command": "lake build +GeoLean.Statistics.ChronologyAffineCells +GeoLean.Statistics.E2EChronologyObservations",
+    "compiled_object_sha256": "sha256:dd006fe98dcb5e64e67ed23ceb6129c52111712f54a126cd91ffd5bf7ecb63c2",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-12"
+    ],
+    "source": "lean/GeoLean/Statistics/ChronologyAffineCells.lean",
+    "source_sha256": "sha256:0ee72d95657aa93036e76fcf54eff106d1e2b8f2be4ad63e85ac31da3270aa35",
+    "statement": "The original affine endpoint inequalities imply exact ordering over every real point in the original parameter interval. The inherited date and rectangle proof statements retain their original meaning and now compile under the pinned list eliminations.",
+    "task": "GL-W38-SCI01-CHANGE-13"
   },
   "real_axis_roundtrips": {
     "audit": {
