@@ -83,13 +83,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-SCI03-SCOPE",
-      "GL-W43-SCI03-CHANGE-06"
+      "GL-W43-SCI03-FIXTURE-POSITIVE"
     ],
-    "exit_evidence": "Three compiled scoped acceptances, actual physical real mean, point and one-sided transition proofs.",
-    "procedure": "Verify a mean of a true piecewise response over two differently weighted stable regimes across a jump. Compute mean, endpoint and signed limits independently and check the exact reports and separate transient and bias.",
+    "exit_evidence": "Compiled adversarial checks for actual target substitution and unsupported changes to exact physical inputs.",
+    "procedure": "Mutate target kind, quantity, adjacency, second startup, duration weighting, bias, radius and exact transition endpoint while retaining all other inputs. Confirm the precise refusal.",
     "source": "tests/lean/accept/RegimeWindowStatistics.lean",
-    "task": "GL-W43-SCI03-FIXTURE-POSITIVE"
+    "task": "GL-W43-SCI03-FIXTURE-NEGATIVE"
   },
   "distinct_point_and_one_sided_jump_semantics": {
     "audit": {
@@ -174,6 +173,58 @@
     "task": "GL-W43-SCI03-CHANGE-01"
   },
   "format": "geolean-local-regime-window-statistics/1",
+  "positive_physical_mean_point_and_jump": {
+    "audit": {
+      "GeoLean.RegimeWindowStatisticsFixture.all_three_original_targets_accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RegimeWindowStatisticsFixture.selected_endpoint_has_own_physical_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RegimeWindowStatisticsFixture.signed_jump_covers_the_two_actual_limits": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RegimeWindowStatisticsFixture.true_whole_mean_and_report_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d7d5aab7de364ac8b38e780efedb83667a092690",
+    "command": "lake env lean -j 1 --tstack=65536 --root=EVIDENCE -o W43RegimePositive.olean EVIDENCE/tests/lean/accept/RegimeWindowStatistics.lean",
+    "depends_on": [
+      "GL-W43-SCI03-SCOPE",
+      "GL-W43-SCI03-CHANGE-06"
+    ],
+    "diagnostic_sha256": "sha256:715503792089659818b837797adca81f4ca582a66e3891cf45b06eb2163c90df",
+    "object_sha256": "sha256:b7833f409c197e85e15ed2934473a1acf46a2c64eac68f073e44bd3f055e7651",
+    "scope": "An actual piecewise response is 2 on the first one-unit interval and 6 on the later three-unit interval. The whole integral mean is 5 and its stated transient 5/16 and bias 7/16 are retained. The exact endpoint 6 and true signed one-sided jump 4 pass their own physical evidence and limits.",
+    "source": "tests/lean/accept/RegimeWindowStatistics.lean",
+    "source_sha256": "sha256:d1813ba71f0c09875a71d8ef97d60623f4d86563fed608555fc2929c081706fb",
+    "task": "GL-W43-SCI03-FIXTURE-POSITIVE"
+  },
   "scalar_dissipative_solution_and_transient": {
     "audit": {
       "GeoLean.Dynamics.RegimeWindowStatistics.Regime.dissipative_mean": {
