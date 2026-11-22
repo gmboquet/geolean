@@ -1834,9 +1834,15 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-LANG01-LIMITS-CHANGE-02` uses LIMITS-CHANGE-01. Each
   order has actual inner and outer filter meaning. Their unique
   values are zero and one, respectively.
-- `GL-W43-LANG01-LIMITS-AUDIT` uses LIMITS-CHANGE-07. Bind the source,
-  all original byte pairs, the referenced context files and the reviewed
-  proof and control output. Record the exact boundary of the local scope.
+- `GL-W43-LANG01-LIMITS-AUDIT` uses LIMITS-CHANGE-07. The
+  [model relation evidence ledger](../release/formal-handoffs/GL-W43-LANG01/local-model-relation-limits.json)
+  pins all five accepted byte pairs, their exact context documents, fifteen
+  typed refusals and the independent finite, ordered-limit and static proofs.
+  Formal installed correspondence and assessed remainder models remain open.
+- `GL-W43-LANG01-HORIZON-SCOPE` uses LIMITS-AUDIT. Scope SCL-117 to the
+  same-initial zero trajectory, uniform invariant-law average and distinct
+  exact transition and history evidence under the normalized doubling map.
+  Identify the prerequisites and results for each target class.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
