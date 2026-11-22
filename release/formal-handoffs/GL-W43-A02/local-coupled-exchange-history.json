@@ -42,12 +42,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W43-A02-CHANGE-03"
+      "GL-W43-A02-CHANGE-04"
     ],
-    "exit_evidence": "Executable finite input alignment and clock admissibility with typed refusals and the complete reference trace proof.",
-    "procedure": "Match the independent clock, initial state and complete ordered stage keys against the consumed exchange originals. Check every interval and the overall finite horizon, and certify that the reference uses every declared model exactly once.",
+    "exit_evidence": "Compiled verifier with strict trace correspondence and the checked budget for every actual candidate state.",
+    "procedure": "Verify the complete producer report against the computed exact trace and enforce the independently permitted per-direction error cap at every checkpoint, with distinct refusal labels.",
     "source": "lean/GeoLean/Dynamics/CoupledExchangeHistory.lean",
-    "task": "GL-W43-A02-CHANGE-04"
+    "task": "GL-W43-A02-CHANGE-05"
   },
   "finite_reference_and_error_trace": {
     "audit": {
@@ -152,5 +152,46 @@
     "source": "lean/GeoLean/Dynamics/CoupledExchangeHistory.lean",
     "statement": "Verify a finite sequence of synchronous two-component discrete affine updates with normalized scalar interfaces. The independently selected model provides each signed row and forcing. The source observation supplies the actual values consumed at each exchange and the actual next state. Prove unique discrete reference semantics and propagate initial, solver residual and interface mismatch channels separately through each absolute gain row.",
     "task": "GL-W43-A02-SCOPE"
+  },
+  "selected_clock_and_original_stage_alignment": {
+    "audit": {
+      "GeoLean.Dynamics.CoupledExchangeHistory.AlignedHistory.all_checkpoints": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.CoupledExchangeHistory.AlignedHistory.reference_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.CoupledExchangeHistory.ClockPath.ordered": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "7e093d43a54ca816905952b9c2fbda491f1c43af",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43ExchangeAlignment.olean PROJECT/lean/GeoLean/Dynamics/CoupledExchangeHistory.lean",
+    "compiled_object_sha256": "sha256:9fceea9959332a3187c2f67265f2174072fb64c50e59a28273d17d6a930a9a58",
+    "depends_on": [
+      "GL-W43-A02-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Dynamics/CoupledExchangeHistory.lean",
+    "source_sha256": "sha256:386616c3a55dfd3de96d8fd21c98243736c74c9710b8539276bdf441e38805cc",
+    "statement": "Check the exact ordered stages, source-indexed clock and initial candidate, and declared positive contiguous stage times. The proof retains one actual consumed record per declared model, within the separately selected finite horizon. The reference uses all and only the declared model rows.",
+    "task": "GL-W43-A02-CHANGE-04"
   }
 }
