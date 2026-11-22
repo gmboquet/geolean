@@ -1,6 +1,7 @@
 import GeoLean.Scientific.Measures
 import GeoLean.Scientific.MeasureCalculation
 import GeoLean.Wire.Fields
+import GeoLean.Scientific.DimensionSource
 
 namespace GeoLean.Scientific.MeasureSource
 open GeoLean.Wire GeoLean.Wire.Fields Measures
@@ -38,6 +39,51 @@ def unit? (bits : Nat) (value : GeoLean.Wire.Value) : Option Measures.Unit := do
   let unit : Measures.Unit := ⟨type,scale,offset⟩
   if unit.Valid then some unit else none
 
+/-- Exact original field evidence for a point or difference unit. -/
+def ExactUnit (bits : Nat) (input : GeoLean.Wire.Value) (unit : Measures.Unit) : Prop :=
+  ∃ fields originalType originalScale originalOffset,
+    input = .object fields ∧ List.Perm (fields.map Prod.fst) ["type", "scale", "offset"] ∧
+    field? fields "type" = some originalType ∧ type? originalType = some unit.type ∧
+    field? fields "scale" = some originalScale ∧
+    DimensionSource.RationalField bits originalScale unit.scale ∧
+    field? fields "offset" = some originalOffset ∧
+    DimensionSource.RationalField bits originalOffset unit.offset ∧
+    unit.Valid
+
+theorem affineUnit_exact {bits input result} :
+    unit? bits input = some result ↔ ExactUnit bits input result := by
+  cases input with
+  | object fields =>
+    by_cases keys : List.Perm (fields.map Prod.fst) ["type", "scale", "offset"]
+    · constructor
+      · intro checked
+        unfold unit? at checked
+        obtain ⟨actualFields, selectedFields, accepted⟩ := Option.bind_eq_some_iff.mp checked
+        have sameFields : fields = actualFields := by simpa [object?, keys] using selectedFields
+        subst actualFields
+        obtain ⟨originalType, typeField, accepted⟩ := Option.bind_eq_some_iff.mp accepted
+        obtain ⟨ty, checkedType, accepted⟩ := Option.bind_eq_some_iff.mp accepted
+        obtain ⟨originalScale, scaleField, accepted⟩ := Option.bind_eq_some_iff.mp accepted
+        obtain ⟨scale, checkedScale, accepted⟩ := Option.bind_eq_some_iff.mp accepted
+        obtain ⟨originalOffset, offsetField, accepted⟩ := Option.bind_eq_some_iff.mp accepted
+        obtain ⟨offset, checkedOffset, accepted⟩ := Option.bind_eq_some_iff.mp accepted
+        dsimp only at accepted
+        split at accepted
+        · rename_i valid
+          cases accepted
+          exact ⟨fields, originalType, originalScale, originalOffset, rfl, keys, typeField, checkedType,
+            scaleField, DimensionSource.rationalField_exact.mp checkedScale, offsetField, DimensionSource.rationalField_exact.mp checkedOffset, valid⟩
+        · contradiction
+      · rintro ⟨_, originalType, originalScale, originalOffset, same, _, typeField, checkedType,
+              scaleField, scaleText, offsetField, offsetText, valid⟩
+        cases same
+        cases result
+        simp [unit?, object?, keys, typeField, checkedType, scaleField, DimensionSource.rationalField_exact.mpr scaleText,
+          offsetField, DimensionSource.rationalField_exact.mpr offsetText, valid]
+    · simp [unit?, object?, keys, ExactUnit]
+  | _ => simp [unit?, object?, ExactUnit]
+
+
 def datum? (bits : Nat) (value : GeoLean.Wire.Value) : Option MeasureCalculation.Datum := do
   let f ← object? ["unit","value"] value
   some ⟨← unit? bits (← field? f "unit"),← rational? bits (← field? f "value")⟩
@@ -58,4 +104,6 @@ def calculation? (bits : Nat) (value : GeoLean.Wire.Value) : Option MeasureCalcu
     | value => some (some (← datum? bits value))
   let result ← datum? bits (← field? f "result")
   some ⟨op,left,right,result⟩
+#print axioms affineUnit_exact
+
 end GeoLean.Scientific.MeasureSource
