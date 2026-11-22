@@ -982,9 +982,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-LANG01-CHANGE-07` depends on CHANGE-01 and CHANGE-06.
   The existing checked pure interval retains exact quantity contexts
   and numeric denotation.
-- `GL-W38-LANG01-CHANGE-08` depends on CHANGE-07. In the typed
-  context fixture, check actual ordered endpoints and refuse a changed
-  time and reversed endpoints separately.
+- `GL-W38-LANG01-CHANGE-08` depends on CHANGE-07. The exact
+  original frame, coordinate and clock yield the ordered scaled readings
+  4 and 5. A changed clock and reversed readings are refused independently.
+- `GL-W38-LANG01-CHANGE-09` depends on CHANGE-04, CHANGE-07 and
+  CHANGE-08. Apply the interval theorem at the sourced expression entry
+  and retain the original valid span and pure denotation.
 - `GL-W38-PIL01-SCOPE` selects exact formal forecast-issue,
   input-availability, and target-availability chronology. The
   host's custody and authenticated clock evidence remain separate inputs.

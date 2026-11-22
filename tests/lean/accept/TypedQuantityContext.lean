@@ -48,11 +48,35 @@ theorem reversed_original_span_refused :
     ({originalSource with span := ⟨"original-source", 19, 5⟩}.checkPure).isNone = true := by
   decide +kernel
 
+private def quantityInterval (time : Option TimeId) : Expr :=
+  .interval (reading sharedTime 2 2) (reading time 1 5)
+
+private def checkedEndpoints (expected : Ty) (expression : Expr) : Option (Bool × ℚ × ℚ) :=
+  match checkPure expression with
+  | some (type, .interval (.quantity _ lower) (.quantity _ upper)) => some (type == expected, lower, upper)
+  | _ => none
+
+theorem original_interval_has_exact_type_and_ordered_readings :
+    checkedEndpoints (.interval (.quantity (timeUnit 1) frame coordinate sharedTime))
+      (quantityInterval sharedTime) = some (true, 4, 5) := by
+  decide +kernel
+
+theorem original_interval_foreign_clock_refused :
+    (checkPure (quantityInterval foreignTime)).isNone = true := by
+  decide +kernel
+
+theorem original_interval_reversed_readings_refused :
+    (checkPure (.interval (reading sharedTime 1 5) (reading sharedTime 2 2))).isNone = true := by
+  decide +kernel
+
 #print axioms exact_sourced_comparison_admitted
 #print axioms reversed_original_span_refused
 #print axioms same_original_time_compares_exact_readings
 #print axioms distinct_original_clocks_refused
 #print axioms missing_original_clock_refused
 #print axioms nontemporal_quantities_admitted
+#print axioms original_interval_has_exact_type_and_ordered_readings
+#print axioms original_interval_foreign_clock_refused
+#print axioms original_interval_reversed_readings_refused
 
 end GeoLean.TypedQuantityContextFixture

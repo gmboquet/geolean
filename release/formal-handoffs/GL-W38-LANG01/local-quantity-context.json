@@ -33,12 +33,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-LANG01-CHANGE-07"
+      "GL-W38-LANG01-CHANGE-04",
+      "GL-W38-LANG01-CHANGE-07",
+      "GL-W38-LANG01-CHANGE-08"
     ],
-    "exit_evidence": "The original ordered quantity interval yields exact scaled endpoints. A foreign time and reversed pair both fail.",
-    "procedure": "Use exact common-context bounds in the existing checkPure entry. Verify independently changed time and reversed numeric endpoints are refused.",
-    "source": "tests/lean/accept/TypedQuantityContext.lean",
-    "task": "GL-W38-LANG01-CHANGE-08"
+    "exit_evidence": "For any accepted sourced interval, the span is valid, exact endpoint indices and normal type are retained, and the pure denotation is unchanged.",
+    "procedure": "Apply the existing pure interval index theorem through the sourced expression entry and retain the original span and evaluated endpoints.",
+    "source": "lean/GeoLean/Language/Types.lean",
+    "task": "GL-W38-LANG01-CHANGE-09"
   },
   "exact_original_quantity_comparison_typing": {
     "audit": {
@@ -223,6 +225,102 @@
     "task": "GL-W38-LANG01-CHANGE-03"
   },
   "format": "geolean-local-formal-scope/0.1",
+  "original_quantity_interval_fixture": {
+    "audit": {
+      "GeoLean.TypedQuantityContextFixture.distinct_original_clocks_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.exact_sourced_comparison_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.missing_original_clock_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.nontemporal_quantities_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.original_interval_foreign_clock_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.original_interval_has_exact_type_and_ordered_readings": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.original_interval_reversed_readings_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.reversed_original_span_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TypedQuantityContextFixture.same_original_time_compares_exact_readings": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "cd9bffdd0327c88233f6f0b101846a9117ff4411",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38QuantityIntervalFixture.olean tests/lean/accept/TypedQuantityContext.lean",
+    "depends_on": [
+      "GL-W38-LANG01-CHANGE-07"
+    ],
+    "diagnostic_sha256": "sha256:487b22833f3f02530b3f8107e545155cbd180e8eb09fa2a62cd11a66addaf656",
+    "object_sha256": "sha256:271e97350b5afa47af52cea7ec1c819efbfffe33b7a65bb3036656a4cd856ccd",
+    "scope": "The checked pure interval has the exact structural result type, original frame, coordinate and clock, and converted endpoints 4 and 5. A foreign clock and independently reversed endpoints are refused.",
+    "source": "tests/lean/accept/TypedQuantityContext.lean",
+    "source_sha256": "sha256:da85366de0eac2a2b34d72ffab408597a6292549a903a30150a0007fbabf2d22",
+    "task": "GL-W38-LANG01-CHANGE-08"
+  },
   "original_sourced_quantity_comparison": {
     "audit": {
       "GeoLean.Language.TypedIR.SourcedExpr.checked_comparison_context": {
