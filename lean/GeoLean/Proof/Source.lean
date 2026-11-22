@@ -364,6 +364,18 @@ theorem request_from_input {bits fuel value input claim}
     request? bits fuel value = some ⟨input.source, input.index, input.reference, claim, input.assumptions⟩ := by
   simp [request?, opened, typed]
 
+theorem request_from_original_input {bits fuel bytes limits input claim}
+    (opened : decodeBytes requestInput? bytes limits = some input)
+    (typed : formula? bits fuel input.claim = some claim) :
+    decodeBytes (request? bits fuel) bytes limits =
+      some ⟨input.source, input.index, input.reference, claim, input.assumptions⟩ := by
+  unfold decodeBytes at opened ⊢
+  cases parsed : parseBytes bytes limits with
+  | error cause => simp [parsed] at opened
+  | ok original =>
+    simp only [parsed] at opened ⊢
+    exact request_from_input opened typed
+
 theorem request_source_fields {bits fuel original request}
     (accepted : request? bits fuel original = some request) :
     ∃ fields rawClaim,
@@ -435,10 +447,30 @@ theorem OriginalCertificate.meanReport_denotation
   rw [requested] at certified
   exact certified
 
+theorem OriginalCertificate.original_request_input
+    {packet requestBytes limits bits formulaFuel graphFuel sourceHash inputs}
+    (c : OriginalCertificate packet requestBytes limits bits formulaFuel graphFuel sourceHash inputs) :
+    ∃ input, decodeBytes requestInput? requestBytes limits = some input ∧
+      input.source = c.request.source ∧ input.index = c.request.index ∧
+      input.reference = c.request.reference ∧ input.assumptions = c.request.assumptions ∧
+      formula? bits formulaFuel input.claim = some c.request.claim := by
+  have originalRead := c.request_decoded
+  unfold decodeBytes at originalRead ⊢
+  cases parsed : parseBytes requestBytes limits with
+  | error cause => simp [parsed] at originalRead
+  | ok original =>
+    simp [parsed, request?, Option.bind_eq_some_iff] at originalRead
+    obtain ⟨input, opened, typed, claim, exactRequest⟩ := originalRead
+    exact ⟨input, opened, congrArg Request.source exactRequest, congrArg Request.index exactRequest,
+      congrArg Request.reference exactRequest, congrArg Request.assumptions exactRequest,
+      claim.trans (congrArg (fun request => some request.claim) exactRequest)⟩
+
 #print axioms OriginalCertificate.source_meaning
 #print axioms OriginalCertificate.sound
 #print axioms OriginalCertificate.meanReport_denotation
 #print axioms requestInput_source_fields
 #print axioms request_from_input
+#print axioms request_from_original_input
 #print axioms request_source_fields
+#print axioms OriginalCertificate.original_request_input
 end GeoLean.Proof.Source

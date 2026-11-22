@@ -1343,8 +1343,8 @@
     "lean/GeoLean/Proof/Source.lean": {
       "source": "scicert/proofs/SciCert/Proof/Source.lean",
       "upstream_sha256": "f93b1654eb5e04804fd955dd84d8d1a96edd6505878f77bdbcd22af528bc0692",
-      "standalone_sha256": "33cd731d1c8b01207e2e12c0afe8b8fd6528a1e3cf1fb96310ec8957982c33d8",
-      "adaptation": "Retain each source envelope for its canonical hash and share the exact root selection with packet-wide replay. Exposes exact selected original mean report semantics with both original byte documents and original assumptions. Retains exact original separate proof request fields and their typed formula in the owned parser. Stages original proof request field admission and typed formula decoding without changing the accepted request format."
+      "standalone_sha256": "cb4372ded54b1a8ba5b97567ad58327d8531795017cb579490a4ce020c4d978f",
+      "adaptation": "Retain each source envelope for its canonical hash and share the exact root selection with packet-wide replay. Exposes exact selected original mean report semantics with both original byte documents and original assumptions. Retains exact original separate proof request fields and their typed formula in the owned parser. Stages original proof request field admission and typed formula decoding without changing the accepted request format. Connects staged original request fields and typed formulas to normal original byte replay in both directions."
     },
     "lean/GeoLean/RecordedRun.lean": {
       "source": "scicert/proofs/SciCert/RecordedRun.lean",
