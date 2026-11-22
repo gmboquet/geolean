@@ -42,14 +42,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A02-READY",
-      "GL-W38-A02-FIXTURE-POSITIVE",
-      "GL-W04-A01-AUDIT"
+      "GL-W38-A02-REPLAY-POSITIVE",
+      "GL-W38-A02-FIXTURE-NEGATIVE"
     ],
-    "exit_evidence": "Two positive original-mode and realization proof outcomes in the pinned environment.",
-    "procedure": "Compile the pinned fixture and capture the named set-valued and inhabited-world results. Record the exact proof object and compiler identities.",
+    "exit_evidence": "Two named refusals with the positive compiler and proof object identities.",
+    "procedure": "Check the negative declarations from the same compiled fixture. Record that replacing the zero load with the identity makes both the resolved target and any world realization impossible.",
     "source": "tests/lean/accept/VariationalTargetModes.lean",
-    "task": "GL-W38-A02-REPLAY-POSITIVE"
+    "task": "GL-W38-A02-REPLAY-NEGATIVE"
   },
   "distinct_output_mode": {
     "audit": {
@@ -109,6 +108,42 @@
       "sha256": "sha256:dd328c8bf7055c6e98ab8f7813a9417879191deb01ae4b9be2a2a29ab8597b95",
       "task": "GL-W04-A01-AUDIT"
     }
+  },
+  "replay_positive": {
+    "audit": {
+      "GeoLean.VariationalTargetFixture.inhabited_world_realizes_target": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetFixture.zero_model_target_is_set_valued": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "command": "lake env lean -j 1 --tstack=65536 -o W38VariationalScopedReplay.olean tests/lean/accept/VariationalTargetModes.lean",
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_archive_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "depends_on": [
+      "GL-W38-A02-READY",
+      "GL-W38-A02-FIXTURE-POSITIVE",
+      "GL-W04-A01-AUDIT"
+    ],
+    "diagnostic_sha256": "sha256:dea4fb421db4f73e00792aed2295ab5dbebf3ebeaa91efcfc66e19949625584f",
+    "fixture_sha256": "sha256:a07e5d835e900cf53195e941eddbc461b8f9b1eb12efff4d6593bc7957118187",
+    "object_sha256": "sha256:53a4aba4519b4ec33d0b3373acec42252b873b0ee72c21c24c6f02a247b8ed38",
+    "observed": "The zero form and zero load admit distinct identity outputs 0 and 1. The inhabited real world reaches an actual output.",
+    "source_revision": "4d857080108ebdaa0022b30b16ab3d65027d4bbc",
+    "task": "GL-W38-A02-REPLAY-POSITIVE"
   },
   "scope": {
     "candidate_dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",

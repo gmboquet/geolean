@@ -409,9 +409,10 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A02-READY` pins the five changes, both fixture cases, the W04
   scoped audit, source, compiler, and dependency archive. Physical
   interpretation and same-candidate installation remain open.
-- `GL-W38-A02-REPLAY-POSITIVE` uses READY, the positive fixture, and W04's
-  scoped audit. Run the pinned fixture and record its exact proof object
-  for the realized output values and inhabited model world.
+- `GL-W38-A02-REPLAY-POSITIVE` compiles the pinned candidate and retains
+  its proof object for two distinct outputs and an inhabited realization.
+- `GL-W38-A02-REPLAY-NEGATIVE` uses that same candidate and the negative
+  fixture. Check both refusals when the identity replaces the zero load.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
