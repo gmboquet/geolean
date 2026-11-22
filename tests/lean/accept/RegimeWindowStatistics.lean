@@ -115,6 +115,38 @@ theorem signed_jump_covers_the_two_actual_limits :
   ((check (.jump transition) (.jump transition) (.jump transitionReport) (3 / 4)).toOption.get
     all_three_original_targets_accepted.2.2 |>.jump_enclosure observed_limits).1
 
+private def reason (selected submitted : Target) (report : Output) (maximum : ℚ) : Option Failure :=
+  match check selected submitted report maximum with
+  | .error rejected => some rejected
+  | .ok _ => none
+
+#guard reason (.mean window) (.point endpoint) (.mean whole) (3 / 4) ==
+  some .targetKindMismatch
+#guard reason (.point endpoint) (.point endpoint) (.jump ⟨6, 1 / 4⟩) (1 / 4) ==
+  some .targetKindMismatch
+#guard reason (.mean window) (.mean window) (.mean {whole with center := 4}) (3 / 4) ==
+  some .reportMismatch
+#guard reason (.mean window) (.mean window) (.mean {whole with discretization := 1 / 16}) (3 / 4) ==
+  some .reportMismatch
+#guard reason (.mean window) (.mean {window with response := ⟨"foreign-response", 16⟩})
+  (.mean whole) (3 / 4) == some .originalMismatch
+#guard (let gapped := {window with after := {after with start := 2, origin := 2}}
+  reason (.mean gapped) (.mean gapped) (.mean whole) (3 / 4)) ==
+  some .unsupportedRegime
+#guard (let stale := {window with after := {after with origin := before.origin}}
+  reason (.mean stale) (.mean stale) (.mean whole) (3 / 4)) ==
+  some .unsupportedRegime
+#guard (let alien := {transition with after := {transition.after with response := ⟨"different-quantity", 18⟩}}
+  reason (.jump alien) (.jump alien) (.jump transitionReport) (3 / 4)) ==
+  some .unsupportedRegime
+#guard (let shifted := {transition with after := {transition.after with time := 2}}
+  reason (.jump shifted) (.jump shifted) (.jump transitionReport) (3 / 4)) ==
+  some .unsupportedRegime
+#guard reason (.mean window) (.mean window) (.mean whole) (1 / 2) ==
+  some .accuracyExceeded
+#guard reason (.jump transition) (.jump transition) (.jump {transitionReport with center := -4}) (3 / 4) ==
+  some .reportMismatch
+
 #print axioms all_three_original_targets_accepted
 #print axioms true_whole_mean_and_report_enclosure
 #print axioms selected_endpoint_has_own_physical_bound

@@ -1749,9 +1749,11 @@ formal consumers and preserve original theorem statements and provenance.
   actual response is 2 on one unit and 6 on three units. The true
   mean 5, endpoint 6 and one-sided jump 4 each pass their own
   proof. The mean retains transient 5/16 and bias 7/16.
-- `GL-W43-SCI03-FIXTURE-NEGATIVE` uses the positive fixture. Refuse
-  target substitution, wrong physical datum or clock, stale second
-  startup, dropped bias, false weighting or signed jump and tight cap.
+- `GL-W43-SCI03-FIXTURE-NEGATIVE` uses the positive fixture. Exact
+  failures distinguish wrong report kind, foreign quantity, gap,
+  stale origin, false weighting or bias or jump and tight radius.
+- `GL-W43-SCI03-AUDIT` uses both replays. Retain full source proofs,
+  actual real target evidence and eleven independent refusals.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
