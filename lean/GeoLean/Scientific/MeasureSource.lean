@@ -320,22 +320,63 @@ theorem datum_reference_source {bits input result} (accepted : datum? bits input
       result.reference.value = (result.unit.scale : ℝ) * (result.value : ℝ) + (result.unit.offset : ℝ) :=
   ⟨datum_exact.mp accepted, rfl⟩
 
+private def optionalDatum? (bits : Nat) : GeoLean.Wire.Value → Option (Option MeasureCalculation.Datum)
+  | .null => some none
+  | input => some <$> datum? bits input
+
+/-- The null branch retains the original absent-operand value. -/
+def ExactOptionalDatum (bits : Nat) (input : GeoLean.Wire.Value) :
+    Option MeasureCalculation.Datum → Prop
+  | none => input = .null
+  | some value => ExactDatum bits input value
+
+private theorem optionalDatum_exact {bits input result} :
+    optionalDatum? bits input = some result ↔ ExactOptionalDatum bits input result := by
+  cases result <;> cases input <;>
+    simp [optionalDatum?, ExactOptionalDatum, Option.map_eq_some_iff, datum_exact, ExactDatum]
+
+private def operation? : GeoLean.Wire.Value → Option Measures.Operator
+  | .string "add" => some Measures.Operator.add
+  | .string "sub" => some Measures.Operator.sub
+  | .string "mul" => some Measures.Operator.mul
+  | .string "div" => some Measures.Operator.div
+  | .string "convert" => some Measures.Operator.convert
+  | _ => none
+
 def calculation? (bits : Nat) (value : GeoLean.Wire.Value) : Option MeasureCalculation.Claim := do
-  let f ← object? ["format","operation","left","right","result"] value
-  literal? "scicert-measure-calculation/0.1" (← field? f "format")
-  let op ← match ← field? f "operation" with
-    | .string "add" => some Operator.add
-    | .string "sub" => some Operator.sub
-    | .string "mul" => some Operator.mul
-    | .string "div" => some Operator.div
-    | .string "convert" => some Operator.convert
-    | _ => none
-  let left ← datum? bits (← field? f "left")
-  let right ← match ← field? f "right" with
-    | .null => some none
-    | value => some (some (← datum? bits value))
-  let result ← datum? bits (← field? f "result")
-  some ⟨op,left,right,result⟩
+  let fields ← object? ["format","operation","left","right","result"] value
+  literal? "scicert-measure-calculation/0.1" (← field? fields "format")
+  let operation ← operation? (← field? fields "operation")
+  let left ← datum? bits (← field? fields "left")
+  let right ← optionalDatum? bits (← field? fields "right")
+  let result ← datum? bits (← field? fields "result")
+  some ⟨operation, left, right, result⟩
+
+set_option maxHeartbeats 1500000 in
+/-- Each selected affine calculation operand comes from its exact original field. -/
+theorem calculation_operands_source {bits input result}
+    (accepted : calculation? bits input = some result) :
+    ∃ fields leftInput rightInput resultInput,
+      object? ["format", "operation", "left", "right", "result"] input = some fields ∧
+      field? fields "left" = some leftInput ∧ ExactDatum bits leftInput result.left ∧
+      field? fields "right" = some rightInput ∧ ExactOptionalDatum bits rightInput result.right ∧
+      field? fields "result" = some resultInput ∧ ExactDatum bits resultInput result.result := by
+  unfold calculation? at accepted
+  obtain ⟨fields, readFields, read⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨_, _, read⟩ := Option.bind_eq_some_iff.mp read
+  obtain ⟨_, _, read⟩ := Option.bind_eq_some_iff.mp read
+  obtain ⟨_, _, read⟩ := Option.bind_eq_some_iff.mp read
+  obtain ⟨_, _, read⟩ := Option.bind_eq_some_iff.mp read
+  obtain ⟨leftInput, leftField, read⟩ := Option.bind_eq_some_iff.mp read
+  obtain ⟨_, readLeft, read⟩ := Option.bind_eq_some_iff.mp read
+  obtain ⟨rightInput, rightField, read⟩ := Option.bind_eq_some_iff.mp read
+  obtain ⟨_, readRight, read⟩ := Option.bind_eq_some_iff.mp read
+  obtain ⟨resultInput, resultField, read⟩ := Option.bind_eq_some_iff.mp read
+  obtain ⟨_, readResult, built⟩ := Option.bind_eq_some_iff.mp read
+  cases built
+  exact ⟨fields, leftInput, rightInput, resultInput, readFields, leftField, datum_exact.mp readLeft,
+    rightField, optionalDatum_exact.mp readRight, resultField, datum_exact.mp readResult⟩
+
 #print axioms integerDimension_exact
 #print axioms canonicalDimension_exact
 #print axioms canonicalDimension_source_unique
@@ -349,4 +390,5 @@ def calculation? (bits : Nat) (value : GeoLean.Wire.Value) : Option MeasureCalcu
 
 #print axioms datum_exact
 #print axioms datum_reference_source
+#print axioms calculation_operands_source
 end GeoLean.Scientific.MeasureSource
