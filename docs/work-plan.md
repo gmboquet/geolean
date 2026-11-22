@@ -2097,9 +2097,12 @@ formal consumers and preserve original theorem statements and provenance.
   parameter induces a shifted continuous observation law. The ideal
   interval misses with mass 1/4, and the fixed data-dependent interruption
   rule contributes at most 1/4. All three execution kinds satisfy the contract.
-- `GL-W44-A02-CHANGE-05` uses A02-CHANGE-04. Replay the original conditional
-  budget and three observed attempt outcomes. Prove the exact ordinary
-  interval excludes the selected reference target and retain the failure.
+- `GL-W44-A02-CHANGE-05` uses A02-CHANGE-04. Four original replays retain
+  the conditional total risk 1/2, the ordinary interval excluding its fixed
+  target 1/2, the conservative fallback and the interrupted execution.
+- `GL-W44-A02-CHANGE-06` uses A02-CHANGE-05. Reject original-law and attempt
+  substitutions, incorrect risk or intervals, omitted failure information
+  and promotion to observed fixed-target membership.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
