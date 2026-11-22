@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-HORIZON-CHANGE-05"
+      "GL-W43-LANG01-HORIZON-CHANGE-06"
     ],
-    "exit_evidence": "Five byte-level successes and audited independent reference outcomes for trajectory, law, history, crossing and absence of crossing.",
-    "procedure": "Create original request and report pairs for zero orbit, uniform mean one-half, exact quarter-state history, crossing at offset one and an explicitly trimmed window with no further crossing. Check reference claims and original replay.",
+    "exit_evidence": "Compiled rejections in the expected categories and the same five accepted original references.",
+    "procedure": "Use original modifications that swap targets, initial states, observable, law status, authority, windows or first crossings. Check exact typed refusals and independent work-limit enforcement.",
     "source": "tests/lean/accept/DoublingHorizon.lean",
-    "task": "GL-W43-LANG01-HORIZON-CHANGE-06"
+    "task": "GL-W43-LANG01-HORIZON-CHANGE-07"
   },
   "exact_selected_target_certificate": {
     "audit": {
@@ -122,6 +122,48 @@
     "source_sha256": "sha256:4464fa7f9a6830f0ca1903f51bc9d482f5673621939eec4f5bfecec0cea05368",
     "statement": "Calculate the admitted initial orbit through a declared opening and collect its exact sequence in one pass. Every retained offset corresponds to the original discrete step. The finite threshold result is either the first true crossing in the selected window or a proof every retained observation is below threshold.",
     "task": "GL-W43-LANG01-HORIZON-CHANGE-03"
+  },
+  "original_distinct_horizon_references": {
+    "audit": {
+      "GeoLean.DoublingHorizonFixture.original_crossing_is_lost_after_selected_trim": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DoublingHorizonFixture.quarter_history_uses_exact_original_orbit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DoublingHorizonFixture.zero_orbit_differs_from_uniform_law_mean": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "4defee4e6c5599b1b73f890720eaf17978a910ab",
+    "command": "lake env lean -j 1 --tstack=65536 -o W43DoublingFixture.olean tests/lean/accept/DoublingHorizon.lean",
+    "depends_on": [
+      "GL-W43-LANG01-HORIZON-CHANGE-05"
+    ],
+    "diagnostic_sha256": "sha256:7de05ce4b2583378dc7509c8a17a8c3134a6e8ce137471c5809c72d87f9b2b0d",
+    "object_sha256": "sha256:dc2f4130b8c30111013a5765791b771606f35e120891ebbffc42182ce07f9565",
+    "scope": "Five original replay pairs preserve the all-zero orbit, uniform angle mean one-half, first three observations one-quarter, one-half and zero, first hit at offset one, and absence of a hit in the selected trimmed window.",
+    "source": "tests/lean/accept/DoublingHorizon.lean",
+    "source_sha256": "sha256:65f805dc4d1df1e067332f5021536f910b2951b74ec8532eb8fab1c8a210bc41",
+    "task": "GL-W43-LANG01-HORIZON-CHANGE-06"
   },
   "original_horizon_target_replay": {
     "audit": {

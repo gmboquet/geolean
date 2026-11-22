@@ -1,0 +1,1 @@
+Double the angle modulo a unit turn at each discrete step.
