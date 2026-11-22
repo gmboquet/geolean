@@ -66,6 +66,42 @@ private def exchangeOutput : Option (ℚ × ℚ × ℚ) :=
 
 #guard exchangeOutput == some (21 / 4, 29 / 4, 1 / 4)
 
+private def failureCode (limits : Budget) (request : Request) : Option Failure :=
+  match check limits request with
+  | .error reason => some reason
+  | .ok _ => none
+
+#guard failureCode {budget with maximum := {budget.maximum with bytes := 1877}} quadraticRequest ==
+  some .inputByteLimit
+#guard failureCode {budget with maximum := {budget.maximum with stages := 1}} quadraticRequest ==
+  some .workloadLimit
+#guard failureCode {budget with maximum := {budget.maximum with updates := 2}} odeRequest ==
+  some .workloadLimit
+#guard failureCode {budget with maximum := {budget.maximum with observations := 2}} exchangeRequest ==
+  some .workloadLimit
+#guard failureCode {budget with maximum := {budget.maximum with seriesTerms := 129}} quadraticRequest ==
+  some .workloadLimit
+
+private def wrongModel : ForcedODE.Selection :=
+  let model := odeDemand.declaration.model
+  let changed := {model with fast := {model.fast with offset := 1}}
+  {odeDemand with declaration := {odeDemand.declaration with model := changed}}
+
+#guard failureCode budget (.forcedODE wrongModel (raw odeSource)) == some .selectionMismatch
+#guard failureCode budget (.forcedODE {odeDemand with maximumRadius := -1} (raw odeSource)) ==
+  some .outputRadiusExceeded
+#guard failureCode budget (.quadratic (raw nonlinearDemand) (raw exchangeSource)) ==
+  some (.nonlinear .packetRejected)
+
+private def alteredExchange : String :=
+  exchangeSource.replace r#""interface":["1/4","1/4"]"# r#""interface":["0/1","0/1"]"#
+
+#guard failureCode budget (.affineExchange 256 exchangeDemand ![2, 5 / 4] (raw alteredExchange)) ==
+  some (.exchange .reportMismatch)
+#guard failureCode budget (.affineExchange 256 exchangeDemand ![2, 5 / 4]
+    (raw (exchangeSource.replace r#""initial_source":"# r#""unexpected":0,"initial_source":"#))) ==
+  some .originalRejected
+
 theorem executed_profiles_have_exact_budget_evidence {request : Request}
     (certificate : Certificate budget request) : certificate.work.Fits budget :=
   certificate.work_fits

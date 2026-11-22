@@ -1,12 +1,13 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-A03-FIXTURE-POSITIVE"
+      "GL-W43-A03-FIXTURE-POSITIVE",
+      "GL-W43-A03-FIXTURE-NEGATIVE"
     ],
-    "exit_evidence": "Exact workload and profile diagnostics for each independently modified request and the malformed original control.",
-    "procedure": "Keep the original bytes fixed while independently tightening total bytes, stage, update, observation and series budgets. Change the selected model and route and recheck a report omitting the interface.",
-    "source": "tests/lean/accept/RegisteredDynamicsReplay.lean",
-    "task": "GL-W43-A03-FIXTURE-NEGATIVE"
+    "exit_evidence": "Commit-pinned positive and refusal evidence for verification through the common entry.",
+    "procedure": "Pin the exact three-profile native sources, input bytes and replay observations. Audit the accepted proof scope by profile, independent budgets and installed dependencies.",
+    "source": "lean/GeoLean/Dynamics/RegisteredReplay.lean",
+    "task": "GL-W43-A03-AUDIT"
   },
   "format": "geolean-local-registered-dynamics-replay/1",
   "host_selected_three_profile_dispatch": {
@@ -116,6 +117,39 @@
     "source_sha256": "sha256:0d9a7da50edaff0d7ccc9c75591a85405840fee117e568d4c72618191f4ae9d8",
     "statement": "Common resource admission first compares the actual byte lengths. It admits a measured workload exactly when all independent selected caps hold for bytes, macro stages, updates, observation rows and finite series terms.",
     "task": "GL-W43-A03-CHANGE-01"
+  },
+  "resource_selection_and_tamper_controls": {
+    "audit": {
+      "GeoLean.RegisteredDynamicsReplayFixture.compiled_ode_result_retains_its_continuous_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RegisteredDynamicsReplayFixture.executed_profiles_have_exact_budget_evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "5d09ea3b45f4b98d567200799c8ee8594a100498",
+    "command": "lake env lean -j 1 --tstack=65536 --root=EVIDENCE -o W43RegisteredNegative.olean EVIDENCE/tests/lean/accept/RegisteredDynamicsReplay.lean",
+    "depends_on": [
+      "GL-W43-A03-FIXTURE-POSITIVE"
+    ],
+    "diagnostic_sha256": "sha256:1dcc76fd644bdd08d35fb1ad18330ad4b7f4c15832e6888475caff56b447811d",
+    "object_sha256": "sha256:4deab66529d5dfd3389c3bceed9acc32f38615c99a18a47b3f5143b4f35b59c1",
+    "scope": "Ten executable controls isolate all five resource dimensions, a replaced selected affine model, independent output radius, attempted branch substitution, the dropped amplified interface channel and an unexpected original field. Each expected typed refusal was observed.",
+    "source": "tests/lean/accept/RegisteredDynamicsReplay.lean",
+    "source_sha256": "sha256:cf4a4e882f8b45b0d6114c0dcfdf230aaa9f9cc3702674b55be21d4f0b148b7e",
+    "task": "GL-W43-A03-FIXTURE-NEGATIVE"
   },
   "scope": {
     "depends_on": [],

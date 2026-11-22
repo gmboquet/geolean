@@ -1627,9 +1627,13 @@ formal consumers and preserve original theorem statements and provenance.
   all three original inputs through the common entry. The observed
   byte and workload counts agree with independent expectations, as
   do the endpoint, continuous and exchange results.
-- `GL-W43-A03-FIXTURE-NEGATIVE` uses the positive fixture. Tighten
-  each resource dimension independently and refuse a replaced model,
-  substituted profile or report with the amplified channel omitted.
+- `GL-W43-A03-FIXTURE-NEGATIVE` uses the positive fixture. Refuse
+  each independently lowered resource dimension, a replaced model,
+  an insufficient output radius, a substituted profile, an omitted
+  interface channel, and unexpected original data.
+- `GL-W43-A03-AUDIT` uses both original replays. Pin the proof
+  changes, original bytes and executable controls, and document
+  remaining domain and installed proof obligations.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
