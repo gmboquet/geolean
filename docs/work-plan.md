@@ -814,8 +814,11 @@ formal consumers and preserve original theorem statements and provenance.
   preserved over the positive-measure original region. Its operator
   and loss declaration remain exact.
 - `GL-W38-SCI01-CHANGE-09` depends on CHANGE-04 and CHANGE-08.
-  Extend the original-byte fixture with an averaged-state conversion,
-  a selected constant canonical field, and an independent changed loss.
+  The exact original averaged-state packet gives the actual mean
+  seven on a 50-year region. A changed loss declaration is refused.
+- `GL-W38-SCI01-CHANGE-10` depends on CHANGE-03 and CHANGE-09.
+  Derive positive finite canonical Lebesgue support for the admitted
+  averaged-state packet from its exact original bounds and axis.
 - `GL-W38-E2E01-SCOPE` selects the original per-date chronology
   target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
   CE, BP-kiloyear, and round-trip representations that the controlled

@@ -83,6 +83,60 @@ theorem original_packet_preserves_real_two_point_law :
   cases Option.some.inj axisExact
   exact sameLaw.trans original_uncertainty_atoms_are_exact
 
+private def averageTargetText (axis loss lower upper : String) : String :=
+  r#"{"axis":"# ++ axis ++ r#","dimension":[0,0,1,0,0,0,0],"id":"window","kind":"averaged-state","operator":{"domain":""# ++
+    pin ++ r#"","id":"uniform-time-mean","loss_contract":""# ++ loss ++
+    r#""},"scale":"1/1","support":{"lower":""# ++ lower ++ r#"","upper":""# ++ upper ++ r#""}}"#
+
+private def averageValueText (destinationLoss : String) : String :=
+  let ce := axisText "ce" "forward" "0/1"
+  r#"{"converted":"# ++ averageTargetText ce destinationLoss "1850/1" "1900/1" ++
+    r#","destination":"# ++ ce ++ r#","format":"scicert-temporal-target-conversion/0.1","target":"# ++
+    averageTargetText (axisText "bp-1950" "reverse" "1950/1") "retained-loss" "50/1" "100/1" ++ "}"
+
+private def averageOperator : AverageOperator := ⟨"uniform-time-mean", pin, "retained-loss"⟩
+private def averagedSource : Target :=
+  ⟨"window", .averagedState, timeDimension, 1, some bp, ⟨50, 100⟩, some averageOperator⟩
+private def averagedDestination : Target :=
+  ⟨"window", .averagedState, timeDimension, 1, some ce, ⟨1850, 1900⟩, some averageOperator⟩
+private def averagedOriginal := averageValueText "retained-loss"
+
+theorem actual_uniform_window_mean_preserved :
+    averagedSource.uniformCanonicalMean (fun _ => 7) = 7 ∧
+      averagedDestination.uniformCanonicalMean (fun _ => 7) = 7 := by
+  have accepted : fromText averagedOriginal = some ⟨averagedSource, ce, averagedDestination⟩ := by
+    decide +kernel
+  have region : averagedSource.realSupport = Set.Icc (1850 : ℝ) 1900 := by
+    rw [averagedSource.realSupport_canonical (by decide +kernel)]
+    norm_num [averagedSource, Target.canonicalSupport, Interval.realSupport, ordered,
+      Axis.toCanonical, Axis.sign, Axis.scale, bp]
+  have mass : volume averagedSource.realSupport = ENNReal.ofReal 50 := by
+    rw [region, Real.volume_Icc]
+    norm_num
+  have massReal : (volume averagedSource.realSupport).toReal = 50 := by
+    rw [mass]
+    norm_num
+  letI : IsFiniteMeasure (volume.restrict averagedSource.realSupport) := ⟨by
+    rw [Measure.restrict_apply_univ, mass]
+    exact ENNReal.ofReal_lt_top⟩
+  have integrable : IntegrableOn (fun _ : ℝ => (7 : ℝ)) averagedSource.realSupport :=
+    integrable_const _
+  have same := (decodeBytes_uniformCanonicalMean_exact
+    (bytes := averagedOriginal.toUTF8.data.toList) (limits := limits)
+    (packet := ⟨averagedSource, ce, averagedDestination⟩) accepted rfl
+    averageOperator rfl (fun _ => 7) integrable (by rw [massReal]; norm_num)).2.2.2.2
+  have actual : averagedSource.uniformCanonicalMean (fun _ => 7) = 7 := by
+    rw [Target.uniformCanonicalMean, massReal, integral_const, Measure.real,
+      Measure.restrict_apply_univ, massReal, smul_eq_mul]
+    norm_num
+  exact ⟨actual, same.symm.trans actual⟩
+
+theorem changed_averaging_loss_refused :
+    (fromText (averageValueText "foreign-loss")).isNone = true := by
+  decide +kernel
+
+#print axioms actual_uniform_window_mean_preserved
+#print axioms changed_averaging_loss_refused
 #print axioms original_uncertainty_atoms_are_exact
 #print axioms original_packet_preserves_real_two_point_law
 #print axioms accepted_original_temporal_support
