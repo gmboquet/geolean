@@ -64,8 +64,34 @@ theorem unresolved_channel_prevents_total_resolution {ι : Type*} [Fintype ι] [
   rw [open_channel] at bound
   contradiction
 
+/-- A channel contributes a radius only when its actual signed difference is covered. -/
+inductive SolverErrorEvidence (difference : ℝ) where
+  | bounded (radius : ℝ) (covers : |difference| ≤ radius)
+  | exactZero (zero : difference = 0)
+  | unresolved
+
+def SolverErrorEvidence.allowance {difference : ℝ} :
+    SolverErrorEvidence difference → Option {radius : ℝ // |difference| ≤ radius}
+  | .bounded radius covers => some ⟨radius, covers⟩
+  | .exactZero zero => some ⟨0, by simp [zero]⟩
+  | .unresolved => none
+
+theorem SolverErrorEvidence.allowance_missing_iff {difference : ℝ}
+    (evidence : SolverErrorEvidence difference) :
+    evidence.allowance = none ↔ evidence = .unresolved := by
+  cases evidence <;> simp [allowance]
+
+theorem SolverErrorEvidence.zeroAllowance_sound {difference : ℝ}
+    (allowance : {radius : ℝ // |difference| ≤ radius}) (isZero : allowance.val = 0) :
+    difference = 0 := by
+  have covered := allowance.property
+  rw [isZero] at covered
+  exact abs_eq_zero.mp (le_antisymm covered (abs_nonneg difference))
+
 #print axioms coordinate_enclosure
 #print axioms unique_original_solution
 #print axioms unresolved_channel_prevents_total_resolution
+#print axioms SolverErrorEvidence.allowance_missing_iff
+#print axioms SolverErrorEvidence.zeroAllowance_sound
 
 end GeoLean.General

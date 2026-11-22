@@ -1,12 +1,46 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W41-A03-SCOPE"
+      "GL-W41-A03-CHANGE-01"
     ],
-    "procedure": "Index each channel's bounded, exact-zero or unresolved evidence by its actual signed difference. Derive a numerical allowance only when the associated proposition is checked.",
-    "task": "GL-W41-A03-CHANGE-01"
+    "exit_evidence": "A total radius only when all channels have evidence, and a theorem using the exact difference decomposition.",
+    "procedure": "Check the seven-channel roster for complete proof-backed allowances. Prove that the sum bounds the exact reported error given the stated decomposition.",
+    "source": "lean/GeoLean/General/SolverCertificates.lean",
+    "task": "GL-W41-A03-CHANGE-02"
   },
   "format": "geolean-local-solver-error-budget/1",
+  "proof_backed_channel_allowance": {
+    "audit": {
+      "GeoLean.General.SolverErrorEvidence.allowance_missing_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.SolverErrorEvidence.zeroAllowance_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "4ab2dacb505e2f6e337031dca638f0d28f4de29b",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W41SolverErrorEvidence.olean PROJECT/lean/GeoLean/General/SolverCertificates.lean",
+    "compiled_object_sha256": "sha256:7c46bf6958700b2deabb4204a0a8ce038859575568f9e091014fc3a8da4da829",
+    "depends_on": [
+      "GL-W41-A03-SCOPE"
+    ],
+    "source": "lean/GeoLean/General/SolverCertificates.lean",
+    "source_sha256": "sha256:aee68dacef030ba019eaa3e3175978de251ed0422872b5ae2a511edc9a417824",
+    "statement": "An unresolved signed error contribution has no proof-backed allowance. Any accepted allowance of exactly zero proves that corresponding signed error is zero.",
+    "task": "GL-W41-A03-CHANGE-01"
+  },
   "scope": {
     "contract": "scicert-solver-certificate/0.1",
     "depends_on": [],
