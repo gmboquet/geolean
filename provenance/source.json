@@ -1374,8 +1374,8 @@
     "lean/GeoLean/Scientific/DimensionSource.lean": {
       "source": "scicert/proofs/SciCert/Scientific/DimensionSource.lean",
       "upstream_sha256": "7922fbcbde15455d7c06cc8f8da242842cc1b7740f58d5bfcb2c432c7a4db906",
-      "standalone_sha256": "ef5db2a54034e0501f57018792b89295285915787a41a5e24e2ff3794edf00c6",
-      "adaptation": "Prove total exact rational dimension admission and source-axis correspondence. Bind rational dimension decoding to its exact original bytes and grammar limits."
+      "standalone_sha256": "786b160b0be51f813477494280cd4ea5a89c6eb20a83a483233e644551a9c350",
+      "adaptation": "Prove total exact rational dimension admission and source-axis correspondence. Bind rational dimension decoding to its exact original bytes and grammar limits. Share the checked rational-text field equivalence with original affine-unit decoding."
     },
     "lean/GeoLean/Scientific/Dimensions.lean": {
       "source": "scicert/proofs/SciCert/Scientific/Dimensions.lean",
@@ -1395,7 +1395,8 @@
     "lean/GeoLean/Scientific/MeasureSource.lean": {
       "source": "scicert/proofs/SciCert/Scientific/MeasureSource.lean",
       "upstream_sha256": "818093a10cd1a3bbb5f2c758a59c035f435cc6a25a570f665335e8bac744bf5c",
-      "standalone_sha256": "d1bcee34d9df17ba45d748f2f16485ea476d32c069628e1fb241cebe248e72b8"
+      "standalone_sha256": "311bcd60de1774435666f33b53341dcf9eea0d457e784540c6c531dbcbb046c4",
+      "adaptation": "Prove exact original affine-unit field admission, including rational scale and offset and checked unit validity."
     },
     "lean/GeoLean/Scientific/Measures.lean": {
       "source": "scicert/proofs/SciCert/Scientific/Measures.lean",

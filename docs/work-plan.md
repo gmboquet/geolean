@@ -374,10 +374,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-23` checks the original FEM frame and all four
   named dimensions. It refuses a malformed frame, a missing density
   field, and substitution of a difference for a magnitude.
-- `GL-W38-A01-CHANGE-24` uses CHANGE-23 and CHANGE-18. In
-  `Scientific/MeasureSource.lean`, characterize an accepted affine unit
-  by the exact original fields, type, rational scale and offset texts,
-  and unit validity. Audit both point and difference admission.
+- `GL-W38-A01-CHANGE-24` proves `affineUnit_exact`. It admits the
+  original type, scale, and offset fields exactly when the selected unit
+  is valid.
+- `GL-W38-A01-CHANGE-25` depends on CHANGE-24. In
+  `Scientific/MeasureSource.lean`, apply the canonical round-trip theorem
+  to the accepted unit. Prove that a decoded difference reading scales
+  without an offset. Audit both original-source claims.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)

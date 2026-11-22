@@ -15,7 +15,7 @@ def exponents? (bits : Nat) (value : Value) : Option Dimensions.Exponents := do
 def RationalField (bits : Nat) (input : Value) (value : ℚ) : Prop :=
   ∃ text, input = .string text ∧ GeoLean.Wire.NumericText.RationalText bits text value
 
-private theorem rational_exact {bits input value} :
+theorem rationalField_exact {bits input value} :
     Fields.rational? bits input = some value ↔ RationalField bits input value := by
   constructor
   · exact Fields.rational_has_text_meaning
@@ -30,7 +30,7 @@ private theorem rational_list_exact (bits : Nat) (inputs : List Value) (values :
     cases values with
     | nil => simp [List.mapM_cons, Option.bind_eq_some_iff]
     | cons value tail =>
-      simp [List.mapM_cons, Option.bind_eq_some_iff, ← ih, ← rational_exact]
+      simp [List.mapM_cons, Option.bind_eq_some_iff, ← ih, ← rationalField_exact]
 
 private theorem rational_array_exact {bits input values} :
     Fields.array? (Fields.rational? bits) input = some values ↔
