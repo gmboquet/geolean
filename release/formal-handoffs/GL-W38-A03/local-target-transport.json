@@ -1,14 +1,13 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W38-A03-READY",
-      "GL-W38-A03-FIXTURE-POSITIVE",
-      "GL-W04-A01-AUDIT"
+      "GL-W38-A03-REPLAY-POSITIVE",
+      "GL-W38-A03-FIXTURE-NEGATIVE"
     ],
-    "exit_evidence": "Two named scoped positive results with exact proof object and compiler identities.",
-    "procedure": "Compile both pinned fixture files and record the exact output image under the checked doubling transport and the fixed-input FEM target across changed numerical claim records.",
+    "exit_evidence": "A named injectivity refusal with exactly the positive transport proof object and runtime identity.",
+    "procedure": "Use the same compiled transport fixture. Compare the positive injective map with the constant map that collapses the two realized source values.",
     "source": "tests/lean/accept/VariationalTargetModes.lean",
-    "task": "GL-W38-A03-REPLAY-POSITIVE"
+    "task": "GL-W38-A03-REPLAY-NEGATIVE"
   },
   "exact_output_image": {
     "audit": {
@@ -128,6 +127,56 @@
       "sha256": "sha256:dd328c8bf7055c6e98ab8f7813a9417879191deb01ae4b9be2a2a29ab8597b95",
       "task": "GL-W04-A01-AUDIT"
     }
+  },
+  "replay_positive": {
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_archive_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "depends_on": [
+      "GL-W38-A03-READY",
+      "GL-W38-A03-FIXTURE-POSITIVE",
+      "GL-W04-A01-AUDIT"
+    ],
+    "fixtures": {
+      "numerical": {
+        "audit": {
+          "GeoLean.VariationalTargetSignature.fixed_fem_input_retains_target": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "command": "lake env lean -j 1 --tstack=65536 -o W38NumericalScoped.olean tests/lean/accept/VariationalTargetSignatures.lean",
+        "diagnostic_sha256": "sha256:a581807816a1d36fc6484e386a2125450167753cda1162924dce574da913b266",
+        "fixture_sha256": "sha256:07478da06bb28c8f79e64059db921ef99e00a168f73ce5044be006b4379025a4",
+        "object_sha256": "sha256:7b59b43ae57e51b58d97e1b9467ac64e523588011782c1838e886f7aa3706274",
+        "source": "tests/lean/accept/VariationalTargetSignatures.lean"
+      },
+      "transport": {
+        "audit": {
+          "GeoLean.VariationalTargetFixture.checked_transport_preserves_mode_and_output_image": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "command": "lake env lean -j 1 --tstack=65536 -o W38TransportScoped.olean tests/lean/accept/VariationalTargetModes.lean",
+        "diagnostic_sha256": "sha256:4eaa863a5a7bdbbc05069ef8415981f870940402066836eff77b242113329a96",
+        "fixture_sha256": "sha256:4429583e0386e250b1a529778bf20d789beff1513d7b0774fd8044dd7b86eaec",
+        "object_sha256": "sha256:b80fa972134e9a735e41595baf55b61f08b5a9c8ce4891770589f8fe7732dd22",
+        "source": "tests/lean/accept/VariationalTargetModes.lean"
+      }
+    },
+    "observed": "The checked doubling map retains the declared output image and mode. Distinct numerical records preserve the same typed FEM input and target.",
+    "source_revision": "15d7e2148312b71a32dd0c975e1bfee9b694814b",
+    "task": "GL-W38-A03-REPLAY-POSITIVE"
   },
   "resolved_output_transport": {
     "audit": {
