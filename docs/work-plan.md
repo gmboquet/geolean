@@ -1305,8 +1305,12 @@ formal consumers and preserve original theorem statements and provenance.
   packet and independent request replay preserve the exact outward
   upper bits and certify the original squared residual.
 - `GL-W41-A02-FIXTURE-POSITIVE` uses SCOPE and CHANGE-03.
-  Check the actual adjacent binary32 enclosure for an original solver
-  radius of 5/3 against the retained separately selected CSR request.
+  The original CSR replay validates both adjacent binary32 words for
+  5/3 and proves the squared residual is below the exact outward
+  upper endpoint squared. The derived coordinate radius is 5/6.
+- `GL-W41-A02-FIXTURE-NEGATIVE` uses the positive fixture.
+  Independently widen either endpoint or supply infinity while
+  preserving the original operator, residual declaration and request.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
