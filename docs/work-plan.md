@@ -269,11 +269,15 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W08-A01-CHANGE-03` proves `decodeCSR_exact`. It ties acceptance to
   the exact `csr/v1` fields, decoded dimension, row offsets, columns,
   rational values, and `CSR.Valid`.
-- `GL-W08-A01-CHANGE-04` uses the sparse source theorem. In
-  `lean/GeoLean/General/SolverSource.lean`, prove uniqueness of each
-  decoded row's columns. Prove that a decoded claim requires an operator
-  field and that the original request bytes supply that exact CSR value.
-  Build `+GeoLean.General.SolverSource` and audit both source layers.
+- `GL-W08-A01-CHANGE-04` proves uniqueness of accepted row columns and
+  binds the original request's required operator field to the exact
+  decoded CSR value.
+- `GL-W08-A01-FIXTURE-POSITIVE` names the signed IEEE and original CSR
+  request results in `tests/lean/accept/SignedIEEE.lean` and
+  `tests/lean/accept/ExactCSRSource.lean`. Check both zero signs for both
+  formats. `GL-W08-A01-FIXTURE-NEGATIVE` names the nonfinite, overflow,
+  altered bound, duplicate column, incomplete operator, and foreign
+  operator controls in those fixtures.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect
