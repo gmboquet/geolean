@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-CHANGE-01"
+      "GL-W44-LANG01-TRACE-CHANGE-02"
     ],
-    "exit_evidence": "The kernel verifies all original trace identities and every failed or unattempted slot contributes its original fallback.",
-    "procedure": "Record one exact trace outcome for each frozen slot, with scope and named random-state transitions, timing, stopping prefix and retained full-range fallback. Validate adaptive completion time and declared physical draw alias consistency.",
-    "source": "lean/GeoLean/Statistics/StatisticalProgram.lean",
-    "task": "GL-W44-LANG01-TRACE-CHANGE-02"
+    "exit_evidence": "The kernel proves exact weighted real enclosure and conditional success without treating declared seeds or an observed interval as empirical evidence.",
+    "procedure": "Prove positive weighted enclosures over the whole retained trace and apply the same-law conditional risk proof. Require actual law independence for IID scope and lawful registered stop on the interpreted trace.",
+    "source": "lean/GeoLean/Statistics/StatisticalProgramMeaning.lean",
+    "task": "GL-W44-LANG01-TRACE-CHANGE-03"
   },
   "format": "geolean-local-statistical-program-work/1",
   "frozen_stochastic_roles_and_streams": {
@@ -57,6 +57,48 @@
     "source_sha256": "sha256:9d4b3db2fe5018dd04c386ea0a92fc94d3eb8299df31894fa535337a361f049d",
     "statement": "The original program binds one law, typed estimand, scope and frozen partition, plus an ordered ensemble of nonnegative normalized weights. Each slot resolves to one exact named stream and a held-out original, with its complete fallback band. Independent shape requires distinct physical stream roots and draw coordinates; the later probability interpretation supplies separate actual independence evidence.",
     "task": "GL-W44-LANG01-CHANGE-01"
+  },
+  "original_total_trace_and_state": {
+    "audit": {
+      "GeoLean.Statistics.StatisticalProgram.Row.fallback_if_incomplete": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.StatisticalProgram.Trace.all_slots_retained": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.StatisticalProgram.Trace.exposure_precedes_decision": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.StatisticalProgram.Trace.pending_suffix_fallback": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "353995f69a8436c2c629a45aee052c25db379a62",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44StatisticalTrace.olean PROJECT/lean/GeoLean/Statistics/StatisticalProgram.lean",
+    "compiled_object_sha256": "sha256:4f63dabdad80226905a28aabf4de42af69212d6650e7ad5e7beec09ff010bc66",
+    "depends_on": [
+      "GL-W44-LANG01-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Statistics/StatisticalProgram.lean",
+    "source_sha256": "sha256:afe360a070b31ebe5387ef400b22b79753a0efd732c6f7ff054300441980b739",
+    "statement": "Every trace preserves the entire exact ordered slot list and original weights. The fixed or registered stopping scope retains a completed/failed prefix and pending suffix. Matching physical random draw aliases agree on before state and every available draw or after state. Adjacent captures retain state linkage and chronology, there is no future input to a selected decision, and every incomplete slot uses its frozen fallback.",
+    "task": "GL-W44-LANG01-TRACE-CHANGE-02"
   },
   "remaining_language_routes": [
     {

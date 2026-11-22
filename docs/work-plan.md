@@ -2250,9 +2250,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-LANG01-CHANGE-01` uses LANG01-SCOPE. The typed original
   stochastic program binds disjoint fit/calibration and held-out roles,
   exact random-state stream roots and normalized ordered weights.
-- `GL-W44-LANG01-TRACE-CHANGE-02` uses LANG01-CHANGE-01. Bind every slot's
-  original trace, state and observed scope. Retain attempts, fixed or
-  registered stopping, and the full original fallback.
+- `GL-W44-LANG01-TRACE-CHANGE-02` uses LANG01-CHANGE-01. Exact total
+  traces preserve original random state, timing, stop authority, weights,
+  failed slots and pending fallback under the selected program.
+- `GL-W44-LANG01-TRACE-CHANGE-03` uses TRACE-CHANGE-02. Prove weighted
+  real enclosure and same-law conditional risk. Bind actual independence
+  evidence and the separately witnessed lawful stop.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
