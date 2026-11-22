@@ -1,11 +1,11 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W41-A02-FIXTURE-POSITIVE",
-      "GL-W41-A02-CHANGE-03"
+      "GL-W41-A02-REPLAY-POSITIVE",
+      "GL-W41-A02-REPLAY-NEGATIVE"
     ],
-    "procedure": "Independently widen either endpoint without altering the exact mathematical system, residual declaration or request, and supply an infinite upper word. Require the original replay to return arithmetic refusal.",
-    "task": "GL-W41-A02-FIXTURE-NEGATIVE"
+    "procedure": "Match the complete original replay and separately checked arithmetic proofs. Confirm retained rational and IEEE solver compatibility and record both endpoint paths and scope.",
+    "task": "GL-W41-A02-AUDIT"
   },
   "exact_squared_residual_widening": {
     "audit": {
@@ -31,6 +31,85 @@
     "task": "GL-W41-A02-CHANGE-02"
   },
   "format": "geolean-local-directed-solver-enclosure/1",
+  "negative_fixture": {
+    "audit": {
+      "GeoLean.DirectedSolverEnclosureFixture.exact_adjacent_rationals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DirectedSolverEnclosureFixture.infinite_upper_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DirectedSolverEnclosureFixture.nonadjacent_lower_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DirectedSolverEnclosureFixture.nonadjacent_upper_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DirectedSolverEnclosureFixture.original_adjacent_enclosure_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DirectedSolverEnclosureFixture.original_coordinate_radius": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DirectedSolverEnclosureFixture.original_residual_bounded_by_exact_outward_word": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "98545bced9eb5fdacf783e97f16a24c899bee7d3",
+    "command": "Under the pinned Lake environment and corresponding isolated GeoLean import tree, lean -j 1 -M 8192 --tstack=65536 --root=w41-evidence -o W41DirectedSolverNegative.olean w41-evidence/tests/lean/accept/DirectedSolverEnclosure.lean",
+    "depends_on": [
+      "GL-W41-A02-FIXTURE-POSITIVE",
+      "GL-W41-A02-CHANGE-03"
+    ],
+    "diagnostic_sha256": "sha256:608612f4b9863e74a1660b86bb22e2cea535b6d8a0b4fd9c5d80bddb6c37fa74",
+    "object_sha256": "sha256:793a9cf1559afa0e0c878fe2532d4abd6298e9d5cc59a8a0bba2e39d80adac97",
+    "scope": "Changing either directed endpoint to a wider nonadjacent finite word, or using positive infinity, is refused by the arithmetic gate for the same exact original system, radius declaration and independent request.",
+    "source": "tests/lean/accept/DirectedSolverEnclosure.lean",
+    "source_sha256": "sha256:1c10c463487e267fc897173a331d9f395e8f9940419d295d48f3c5c92071cc12",
+    "task": "GL-W41-A02-FIXTURE-NEGATIVE"
+  },
   "original_replay_exact_ieee_residual_upper": {
     "audit": {
       "GeoLean.General.SolverReplay.Consequences.ieee_outward_residual_upper": {
