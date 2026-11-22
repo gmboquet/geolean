@@ -1,12 +1,36 @@
 {
-  "continuation": {
+  "actual_original_mesh_and_weak_reliability": {
+    "audit": {
+      "GeoLean.FEM.Source.Wire.OriginalCertificate.realized_mesh_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c846c84eb5514873473480dc1b6fedaafd677ceb",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W42ActualSimplexMesh.olean PROJECT/lean/GeoLean/FEM/SourceWire.lean",
+    "compiled_object_sha256": "sha256:041b70ad838e7a6712a80843a66e1faf83cd91a06be96d008f79862bb922621c",
     "depends_on": [
       "GL-W42-A02-CHANGE-01"
     ],
-    "exit_evidence": "Every admitted original cell and index appears in the real realization used by the exact selected weak reliability proof.",
-    "procedure": "Recover all actual real simplex vertices and exact nonempty cell roster from the same source model; pair that realization with the generic original continuum error claim.",
     "source": "lean/GeoLean/FEM/SourceWire.lean",
+    "source_sha256": "sha256:ae9e84a9bee4c3139ff819a6676ca490dc63e3414c79a56b48fd7a5d0902e350",
+    "statement": "Each original admitted finite simplex mesh has a nonempty cell roster, one selected load per cell, exactly its original coordinates in each realized real cell, and the original actual unique weak solution and error claim.",
     "task": "GL-W42-A02-CHANGE-02"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W42-A02-SCOPE",
+      "GL-W42-A02-CHANGE-02"
+    ],
+    "exit_evidence": "An admitted original three-dimensional multi-cell case with cell-specific loads, nonzero flux and exact real vertices through the same generic route.",
+    "procedure": "Prepare two disjoint translated unit tetrahedra with independent loads 3 and 6, diffusion 2, exact separation planes, per-cell flux and original weak request. Check true real coordinates, exact residual and generic existence and reliability.",
+    "source": "tests/lean/accept/GeneralSimplexReplay.lean",
+    "task": "GL-W42-A02-FIXTURE-POSITIVE"
   },
   "format": "geolean-local-general-simplex-replay/1",
   "original_claim_checked_simplex_dimension": {
