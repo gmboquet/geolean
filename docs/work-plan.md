@@ -1137,18 +1137,11 @@ formal consumers and preserve original theorem statements and provenance.
   and CHANGE-03. A changed center or smaller radius is structurally
   admitted and independently refused by the observed arithmetic rule.
 - `GL-W39-A01-CHANGE-05` depends on CHANGE-01, CHANGE-04 and
-  both fixtures. Assemble the original report's typed proof graph and
-  separate request. Check its exact root and explicit procedure premise.
-- `GL-W39-A03-SCOPE` selects object and original-byte ingress under
-  one exact limits record. Legacy authority and assumption migration
-  retain their separate original proof obligation.
-  [Ingress correspondence scope](../release/formal-handoffs/GL-W39-A03/local-ingress-correspondence.json)
-- `GL-W39-A03-CHANGE-01` depends on SCOPE. The accepted canonical
-  object bytes reopen through the original byte entry with the same
-  limits, unchanged canonical bytes and exact normalized value.
-- `GL-W39-A03-FIXTURE-POSITIVE` uses SCOPE and CHANGE-01.
-  Check the same well-keyed object and original canonical bytes under
-  explicit limits and retain both existing versioned preimages.
+  both fixtures. The serialized graph retains its exact root and roster.
+  The typed report checks with its explicit procedure assumption.
+- `GL-W39-A01-CHANGE-06` depends on CHANGE-04 and CHANGE-05.
+  Separate the original request metadata and typed claim parsing so
+  the original request can be checked in bounded stages.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
