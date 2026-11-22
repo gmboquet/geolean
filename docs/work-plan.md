@@ -536,10 +536,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A04-CHANGE-06` proves that all three calculation datum
   fields retain their exact original meanings, including explicit null
   for an absent right operand.
-- `GL-W38-A04-CHANGE-07` depends on CHANGE-06. In
-  `Scientific/MeasureSource.lean`, tie the selected calculation
-  operation to its exact registered wire tag. Audit the admitted tags
-  and the unknown-operation refusal.
+- `GL-W38-A04-CHANGE-07` proves exact original operation admission
+  and unknown-tag refusal. The calculation source proof retains the
+  selected operation and each original operand field.
+- `GL-W38-A04-CHANGE-08` uses CHANGE-05 and CHANGE-07. In
+  `Scientific/MeasureSource.lean`, connect the admitted original bytes
+  and the actual calculation certificate check to the exact operation,
+  operand meanings, and real calculation denotation.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)
