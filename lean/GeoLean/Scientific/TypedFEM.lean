@@ -38,6 +38,21 @@ theorem IntegralClaim.compose (c : IntegralClaim) {d : Nat} (valid : c.Compatibl
     (family : c.base.family.Holds d) (output : c.base.Holds d) : c.denotation d :=
   ⟨valid,FEMContext.energy_certificate _ _ family,FEMContext.integral_certificate _ _ output⟩
 
+/-- Numerical changes preserve the original model target and its typed declaration. -/
+theorem IntegralClaim.target_after_numerical_update (claim : IntegralClaim)
+    (candidate : Source.Family.Candidate) (energyRadius outputRadius : ℚ)
+    {d : Nat} (good : claim.base.family.model.Good d)
+    (first second : MeshVariationalBridge.Slab (claim.base.family.model.mesh good))
+    (parameter : Fin claim.base.family.model.parameterCount → ℝ) :
+    let updated : IntegralClaim := {claim with base := {claim.base with
+      family := {claim.base.family with candidate := candidate, radius := energyRadius}
+      radius := outputRadius}}
+    updated.declaration = claim.declaration ∧
+      (updated.Compatible d ↔ claim.Compatible d) ∧
+      updated.base.target good second parameter = claim.base.target good first parameter :=
+  ⟨rfl, Iff.rfl, claim.base.target_after_numerical_update candidate energyRadius outputRadius
+    good first second parameter⟩
+
 /-- The context remains an index of values even if dimensions happen to agree.
 Combining values from different models/frames requires an explicit transport. -/
 structure Output {d model} (context : FEMContext.Context d model) where
@@ -98,6 +113,7 @@ theorem MeanClaim.compose (c : MeanClaim) {d : Nat} (output : c.output.denotatio
   rcases output with ⟨valid,evidence⟩
   exact ⟨⟨valid,evidence⟩,procedure,valid,c.coverage valid procedure⟩
 
+#print axioms IntegralClaim.target_after_numerical_update
 #print axioms IntegralClaim.compose
 #print axioms MeanClaim.mean_value
 #print axioms MeanClaim.coverage
