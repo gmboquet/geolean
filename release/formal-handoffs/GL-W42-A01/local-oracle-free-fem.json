@@ -1,0 +1,26 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W42-A01-SCOPE"
+    ],
+    "procedure": "Expose a proof-producing original-byte replay function using the existing strict model, candidate, and witness decoders and the exact finite validity check.",
+    "task": "GL-W42-A01-CHANGE-01"
+  },
+  "format": "geolean-local-oracle-free-fem/1",
+  "scope": {
+    "contracts": [
+      "scicert-fem-energy-certificate/0.1",
+      "scicert-fem-energy-claim/0.1"
+    ],
+    "depends_on": [],
+    "obligation": "Replay an independently declared nonmanufactured simplex-mesh weak problem and zero-boundary candidate from their exact original bytes. Compute the actual rational equilibrated flux residual and derive the real weak-solution error enclosure without any supplied exact solution.",
+    "remaining": [
+      "Select the approved installed scientific source and exact separate request.",
+      "Different boundary/process regimes and candidate-specific scientific/resource evidence remain separate."
+    ],
+    "source": "lean/GeoLean/FEM/SourceWire.lean",
+    "source_revision": "72fc47c3c73d92c86f4754c4acb53d80e6087237",
+    "source_sha256": "sha256:bed3c05719938427f057bc14e3c3381e9c378916d8c0736f3f44a6031a2251a8",
+    "task": "GL-W42-A01-SCOPE"
+  }
+}
