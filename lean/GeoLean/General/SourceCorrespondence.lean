@@ -265,6 +265,24 @@ theorem ProbabilityLaw.checked_mass_values {source family parameterSpace sampleS
   obtain ⟨exactSource, exactFamily, exactParameters, exactSamples, _⟩ := check_source accepted
   exact ⟨exactSource, exactFamily, exactParameters, exactSamples, fun _ => rfl⟩
 
+noncomputable def RandomVariable.imagePMF (selected : RandomVariable) (data : FiniteLawData selected.law)
+    (read : selected.law.sampleSpace.vectorType.Carrier → selected.outputSpace.vectorType.Carrier)
+    (parameter : selected.law.parameterSpace.vectorType.Carrier) : PMF selected.outputSpace.vectorType.Carrier :=
+  (data.pmf parameter).map read
+
+open scoped Classical in
+theorem RandomVariable.checked_image_mass {source law outputSpace outputUnit result}
+    (accepted : check source law outputSpace outputUnit = some result)
+    (data : FiniteLawData result.law)
+    (read : result.law.sampleSpace.vectorType.Carrier → result.outputSpace.vectorType.Carrier)
+    (parameter : result.law.parameterSpace.vectorType.Carrier)
+    (output : result.outputSpace.vectorType.Carrier) :
+    result.law = law ∧ result.outputSpace = outputSpace ∧ result.outputUnit = outputUnit ∧
+      result.imagePMF data read parameter output =
+        ∑' sample, if output = read sample then ENNReal.ofReal (data.weight parameter sample : ℝ) else 0 := by
+  obtain ⟨_, originalLaw, originalOutput, originalUnit, _⟩ := check_source accepted
+  exact ⟨originalLaw, originalOutput, originalUnit, PMF.map_apply read (data.pmf parameter) output⟩
+
 /-- Squared magnitude on the exact finite carrier of a function norm. -/
 def FunctionNorm.finiteSquaredValue {space : FunctionSpace} (norm : FunctionNorm space)
     (value : space.value.Carrier) : Option ℚ :=
@@ -422,6 +440,7 @@ theorem ingress_limits_exact (first second : IngressRoute)
 #print axioms FunctionSpace.checked_p1_h1_norm
 #print axioms ScientificSpace.checked_vector_type
 #print axioms ProbabilityLaw.checked_mass_values
+#print axioms RandomVariable.checked_image_mass
 #print axioms FunctionNorm.checked_euclidean_squared
 #print axioms FunctionNorm.checked_weighted_euclidean_squared
 #print axioms FunctionNorm.checked_l2_squared
