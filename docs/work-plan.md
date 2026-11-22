@@ -507,10 +507,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-65` depends on CHANGE-64. The exact compact
   real rectangle contains the boundary point (2, √2). Changing only
   its second coordinate to 7/2 is refused.
-- `GL-W38-A01-CHANGE-66` depends on CHANGE-64 and CHANGE-65. In
-  `General/ScientificTypes.lean`, relate the actual original
-  rectangle to the pointwise finite-coordinate interval. Prove its
-  original product-of-widths Lebesgue volume, including degeneracy.
+- `GL-W38-A01-CHANGE-66` depends on CHANGE-64 and CHANGE-65. The
+  exact real rectangle is a coordinatewise interval and its actual
+  Lebesgue volume is the product of the original widths.
+- `GL-W38-A01-CHANGE-67` depends on CHANGE-66. In the rectangle
+  fixture, evaluate the actual positive volume and then collapse one
+  coordinate interval. Check zero Lebesgue volume and retained membership.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)

@@ -1075,6 +1075,23 @@ theorem RectangularDomain.realMembership_lower {frame : CoordinateFrame}
     (domain.lower axis : ℝ) ≤ (domain.upper axis : ℝ)
   exact ⟨le_rfl, Rat.cast_le.mpr (domain.ordered axis)⟩
 
+theorem RectangularDomain.realMembership_eq_Icc {frame : CoordinateFrame}
+    (domain : RectangularDomain frame) :
+    domain.realMembership =
+      Set.Icc (fun axis => (domain.lower axis : ℝ)) (fun axis => (domain.upper axis : ℝ)) := by
+  ext point
+  constructor
+  · intro inside
+    exact ⟨fun axis => (inside axis).1, fun axis => (inside axis).2⟩
+  · intro inside axis
+    exact ⟨inside.1 axis, inside.2 axis⟩
+
+theorem RectangularDomain.volume_realMembership {frame : CoordinateFrame}
+    (domain : RectangularDomain frame) :
+    MeasureTheory.volume domain.realMembership =
+      ∏ axis : Fin frame.spatialDimension, ENNReal.ofReal ((domain.upper axis : ℝ) - (domain.lower axis : ℝ)) := by
+  rw [domain.realMembership_eq_Icc, Real.volume_Icc_pi]
+
 /-- Chart coordinates act componentwise; this is separate from the fixed-unit
 reading conversions in `Scientific.Measures` and `Scientific.UnitScales`. -/
 def PhysicalChart.coordinateVector {domain : Domain} (chart : PhysicalChart domain)
@@ -1370,6 +1387,8 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms RectangularDomain.realMembership_measurable
 #print axioms RectangularDomain.realMembership_compact
 #print axioms RectangularDomain.realMembership_lower
+#print axioms RectangularDomain.realMembership_eq_Icc
+#print axioms RectangularDomain.volume_realMembership
 #print axioms PhysicalChart.coordinateVector_zero
 #print axioms ResolvedAffineUnit.point_valid
 #print axioms ResolvedAffineUnit.difference_valid

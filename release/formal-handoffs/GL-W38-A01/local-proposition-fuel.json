@@ -31,6 +31,39 @@
     "statement": "The exact real rectangular carrier is compact as the product of its original closed coordinate intervals, and it contains the original lower corner even for degenerate coordinates.",
     "task": "GL-W38-A01-CHANGE-64"
   },
+  "actual_rectangle_original_volume": {
+    "audit": {
+      "GeoLean.General.RectangularDomain.realMembership_eq_Icc": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.RectangularDomain.volume_realMembership": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "81313dcd8c0d6aa3bd5aa6cfe5104590737a4262",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38RectangleVolumePinned.olean PROJECT/lean/GeoLean/General/ScientificTypes.lean",
+    "compiled_object_sha256": "sha256:444ec8f5049c310e1542e321bb59db353ec113177f0ee46715b0e660572d3f9e",
+    "depends_on": [
+      "GL-W38-A01-CHANGE-64",
+      "GL-W38-A01-CHANGE-65"
+    ],
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:430c49f242c1d6f80fd5a94f1069e30d30d164e817bd37abcbdadb4d9f6e2a7b",
+    "statement": "The original checked real coordinate region is exactly a closed interval for the coordinatewise order, so its actual Lebesgue mass is the product of original widths.",
+    "task": "GL-W38-A01-CHANGE-66"
+  },
   "actual_rectangular_support_fixture": {
     "audit": {
       "GeoLean.RectangularDomainSourceFixture.admitted_rectangle_real_support": {
@@ -336,13 +369,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A01-CHANGE-64",
-      "GL-W38-A01-CHANGE-65"
+      "GL-W38-A01-CHANGE-66"
     ],
-    "exit_evidence": "The audited original rectangle volume theorem keeps the same coordinates and handles degenerate widths exactly.",
-    "procedure": "Relate the exact original real rectangle to the interval in the pointwise order on the finite coordinate space. Apply the pinned Lebesgue volume formula and prove its exact product of original widths.",
-    "source": "lean/GeoLean/General/ScientificTypes.lean",
-    "task": "GL-W38-A01-CHANGE-66"
+    "exit_evidence": "Lean audits the exact positive and degenerate original-volume computations in the source fixture.",
+    "procedure": "Evaluate the checked rectangle's original volume using the exact two coordinate widths. Collapse one width in a separate valid rectangle and check zero Lebesgue mass while retaining its original lower corner.",
+    "source": "tests/lean/accept/RectangularDomainSource.lean",
+    "task": "GL-W38-A01-CHANGE-67"
   },
   "depends_on": [
     "GL-W38-A01-SCOPE"
