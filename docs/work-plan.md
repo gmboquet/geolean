@@ -262,11 +262,15 @@ formal consumers and preserve original theorem statements and provenance.
   decoding retains the original width, sign bit, and unsigned magnitude.
   Both directions hold, and signed zero retains its sign field.
   [Signed IEEE proof evidence](../release/formal-handoffs/GL-W08-A01/local-exact-arrays.json)
-- `GL-W08-A01-CHANGE-02` consumes that decoder theorem. In
-  `lean/GeoLean/Wire/IEEE.lean`, prove both directions of enclosure
-  acceptance using the two finite decodes, the exact directed words,
-  and rational containment. Build `+GeoLean.Wire.IEEE` and audit the
-  resulting equivalence before addressing the CSR fields.
+- `GL-W08-A01-CHANGE-02` proves `checkEnclosure_exact`. Acceptance is
+  equivalent to finite decodes of both endpoints, the exact directed
+  words, and rational containment. The signed IEEE fixture replays both
+  signed zeros, subnormals, finite limits, and directed rounding controls.
+- `GL-W08-A01-CHANGE-03` moves from finite words to sparse input. In
+  `lean/GeoLean/General/SolverSource.lean`, prove both directions of
+  `decodeCSR` acceptance with the exact `csr/v1` fields, original decoded
+  dimension, row offsets, columns, rational values, and `CSR.Valid`.
+  Build `+GeoLean.General.SolverSource` and audit the resulting theorem.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect

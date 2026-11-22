@@ -87,6 +87,42 @@ def checkEnclosure (value : ℚ) (bounds : Enclosure) : Option (CheckedEnclosure
         some ⟨lower, upper, lowerDecoded, upperDecoded, valid.1, valid.2.1, valid.2.2⟩
       else none
 
+/-- Enclosure admission requires the exact directed words, finite decoding,
+    and containment by their signed rational values. -/
+theorem checkEnclosure_exact {value : ℚ} {bounds : Enclosure} :
+    (checkEnclosure value bounds).isSome = true ↔
+      ∃ lower upper,
+        decode bounds.format bounds.lower = some lower ∧
+        decode bounds.format bounds.upper = some upper ∧
+        directedBits bounds.format false value = some bounds.lower ∧
+        directedBits bounds.format true value = some bounds.upper ∧
+        lower.rational ≤ value ∧ value ≤ upper.rational := by
+  constructor
+  · intro accepted
+    let checked := (checkEnclosure value bounds).get accepted
+    exact ⟨checked.lower, checked.upper, checked.lowerDecoded, checked.upperDecoded,
+      checked.lowerRounded, checked.upperRounded, checked.containment⟩
+  · rintro ⟨lower, upper, lowerDecoded, upperDecoded, lowerRounded, upperRounded, containment⟩
+    have valid : directedBits bounds.format false value = some bounds.lower ∧
+        directedBits bounds.format true value = some bounds.upper ∧
+        lower.rational ≤ value ∧ value ≤ upper.rational := ⟨lowerRounded, upperRounded, containment⟩
+    unfold checkEnclosure
+    split
+    · rename_i absent
+      simp [lowerDecoded] at absent
+    · rename_i actualLower foundLower
+      have sameLower := Option.some.inj (foundLower.symm.trans lowerDecoded)
+      subst actualLower
+      split
+      · rename_i absent
+        simp [upperDecoded] at absent
+      · rename_i actualUpper foundUpper
+        have sameUpper := Option.some.inj (foundUpper.symm.trans upperDecoded)
+        subst actualUpper
+        split
+        · rfl
+        · contradiction
+
 theorem checkEnclosure_sound {value : ℚ} {bounds : Enclosure}
     (accepted : (checkEnclosure value bounds).isSome) :
     ∃ lower upper,
@@ -97,5 +133,6 @@ theorem checkEnclosure_sound {value : ℚ} {bounds : Enclosure}
   exact ⟨checked.lower, checked.upper, checked.lowerDecoded, checked.upperDecoded, checked.containment⟩
 
 #print axioms decode_exact
+#print axioms checkEnclosure_exact
 
 end GeoLean.Wire.IEEE
