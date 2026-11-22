@@ -208,6 +208,121 @@
     "statement": "Typed terms and checked original wire terms give identical Option results in related environments when the terms satisfy the permitted effect bound. The equality covers guard failure and returned values.",
     "task": "GL-W04-A01-CHANGE-11"
   },
+  "negative_replay": {
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "depends_on": [
+      "GL-W04-A01-REPLAY-POSITIVE",
+      "GL-W04-A01-FIXTURE-NEGATIVE"
+    ],
+    "outcomes": {
+      "PredicateWireRegistry": {
+        "audit": {
+          "GeoLean.PredicateWireRegistryFixture.guarded_exp_invalid_terms_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.PredicateWireRegistryFixture.joint_failure_needs_event_and_risk": {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.PredicateWireRegistryFixture.unknown_predicate_refused": {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.PredicateWireRegistryFixture.wrong_reference_kind_refused": {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "command": "lake env lean -j 1 --tstack=65536 -o PredicateWireRegistry.olean tests/lean/accept/PredicateWireRegistry.lean",
+        "fixture": "tests/lean/accept/PredicateWireRegistry.lean",
+        "fixture_sha256": "sha256:b1b67bab902184205cada72075fb58663e7596a880233a106775f2731c856ba4",
+        "object_sha256": "sha256:8bc8e8c89cb7c6159b9b042fd4d55a801a6f8650254bc18903627d657753fdb3"
+      },
+      "TermWireRefusals": {
+        "audit": {
+          "GeoLean.TermWireRefusalsFixture.dead_branch_effect_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.TermWireRefusalsFixture.incompatible_dimensions_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.TermWireRefusalsFixture.insufficient_fuel_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.TermWireRefusalsFixture.missing_binder_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.TermWireRefusalsFixture.unknown_operator_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.TermWireRefusalsFixture.wrong_operator_version_refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "command": "lake env lean -j 1 --tstack=65536 -o TermWireRefusals.olean tests/lean/accept/TermWireRefusals.lean",
+        "fixture": "tests/lean/accept/TermWireRefusals.lean",
+        "fixture_sha256": "sha256:96fbccbcba5d2944ec2d8b99decd63e535666e725e3c0161499f8e821718c2d0",
+        "object_sha256": "sha256:fcc2b0065e739a696caaa274422a1ab0b4b8ddbfbd10baa0aa1bb75c0c1c83e8"
+      }
+    },
+    "scope": "Exact rejections for unknown or versioned symbols, binder, context, dimensions, fuel, effect, reference kind, joint arity, and guarded exponential arguments.",
+    "source_revision": "d8ed1020e5727cf4d040797ae2486b5b16df5f21",
+    "task": "GL-W04-A01-REPLAY-NEGATIVE"
+  },
   "positive_replay": {
     "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
     "depends_on": [
