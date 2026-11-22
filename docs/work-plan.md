@@ -914,8 +914,12 @@ formal consumers and preserve original theorem statements and provenance.
   The actual original group measure agrees in canonical time under
   both accepted CE and BP-kiloyear conversions.
 - `GL-W38-E2E01-CHANGE-11` depends on CHANGE-07, CHANGE-09 and
-  CHANGE-10. In the shared original context fixture, check the exact
-  age-index mass and both canonical uncertainty measures.
+  CHANGE-10. The original 51-mass group preserves the exact canonical
+  uncertainty measure through both accepted coordinates.
+- `GL-W38-E2E01-CHANGE-12` depends on CHANGE-09 and CHANGE-11. In
+  `Statistics/E2EChronologyObservations.lean`, give an admitted
+  same-group pair its actual shared draw, diagonal support and
+  two exact original marginals.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.

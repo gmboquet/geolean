@@ -3,7 +3,7 @@ import GeoLean.Statistics.E2EChronologyObservations
 namespace GeoLean.SharedChronologyContextFixture
 open GeoLean.Statistics.E2EChronologyObservations
 open GeoLean.Statistics.E2EChronologyObservations.EpochFrame
-open GeoLean.Wire
+open GeoLean.Wire MeasureTheory
 
 private def bpPin := "sha256:55032b0cc6f533ede920ba2dda5ef7a93a68f170047f20f62c8b3c7cf08b445b"
 private def cePin := "sha256:cc13c65df120c1e5e898f37952dd06f1837afd77ed1b55fe1fa43d2dd924794d"
@@ -72,6 +72,28 @@ theorem foreign_original_epoch_refused :
     (replayOriginal (contextText "date-a" "date-b" "1951/1")).isNone = true := by
   decide +kernel
 
+theorem actual_original_group_atom_mass :
+    group.ageIndexPMF ⟨0, by decide +kernel⟩ = (51 : ENNReal)⁻¹ := by
+  rw [group.ageIndexPMF_mass]
+  rfl
+
+theorem checked_context_retains_two_actual_canonical_laws :
+    ∃ retained, replayOriginal original = some retained ∧
+      ∀ row ∈ retained, ∃ bp ce kyr,
+        let law : Measure ℝ := row.original.group.agePMF.toMeasure
+        row.coordinates.bp.axis = some bp ∧ row.coordinates.ce.axis = some ce ∧
+        row.coordinates.kiloyear.axis = some kyr ∧
+        Measure.map ce.toCanonicalReal (Measure.map (bp.convertReal ce) law) =
+          Measure.map bp.toCanonicalReal law ∧
+        Measure.map kyr.toCanonicalReal (Measure.map (bp.convertReal kyr) law) =
+          Measure.map bp.toCanonicalReal law := by
+  obtain ⟨retained, accepted, _, _⟩ := exact_ordered_original_date_supports
+  refine ⟨retained, accepted, ?_⟩
+  intro row _
+  exact ⟨_, _, _, row.coordinates.canonical_group_law⟩
+
+#print axioms actual_original_group_atom_mass
+#print axioms checked_context_retains_two_actual_canonical_laws
 #print axioms exact_ordered_original_date_supports
 #print axioms swapped_original_rows_refused
 #print axioms foreign_original_epoch_refused

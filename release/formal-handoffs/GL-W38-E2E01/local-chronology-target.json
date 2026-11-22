@@ -90,14 +90,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-E2E01-CHANGE-07",
       "GL-W38-E2E01-CHANGE-09",
-      "GL-W38-E2E01-CHANGE-10"
+      "GL-W38-E2E01-CHANGE-11"
     ],
-    "exit_evidence": "The original ordered context fixture verifies both actual canonical uncertainty-law identities.",
-    "procedure": "Extend exact original context replay to retain the actual shared group PMF from each row. Check an exact original unit mass and the canonical law equality from both accepted coordinates.",
-    "source": "tests/lean/accept/SharedChronologyContext.lean",
-    "task": "GL-W38-E2E01-CHANGE-11"
+    "exit_evidence": "The checked original same-group law is an actual dependent pair with both exact marginals and no off-diagonal mass.",
+    "procedure": "Use one actual original finite age draw for an admitted pair sharing the exact same group. Prove the joint law's support lies on the diagonal and that both projections have the original marginal.",
+    "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "task": "GL-W38-E2E01-CHANGE-12"
   },
   "exact_original_shared_chronology_fixture": {
     "audit": {
@@ -141,6 +140,68 @@
     "source": "tests/lean/accept/SharedChronologyContext.lean",
     "source_sha256": "sha256:3a659d40f49fa6f17849647438e0ab0d1b3903b038140e8a72817502d9a35e7a",
     "task": "GL-W38-E2E01-CHANGE-07"
+  },
+  "exact_shared_original_group_law_fixture": {
+    "audit": {
+      "GeoLean.SharedChronologyContextFixture.actual_original_group_atom_mass": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SharedChronologyContextFixture.checked_context_retains_two_actual_canonical_laws": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SharedChronologyContextFixture.exact_ordered_original_date_supports": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SharedChronologyContextFixture.foreign_original_epoch_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.SharedChronologyContextFixture.swapped_original_rows_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "ac46853cd12640f76d70e4916ec6e0183b9c9378",
+    "command": "lake env lean -j 1 --tstack=65536 -o W38SharedAgeLawFixture.olean tests/lean/accept/SharedChronologyContext.lean",
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-07",
+      "GL-W38-E2E01-CHANGE-09",
+      "GL-W38-E2E01-CHANGE-10"
+    ],
+    "diagnostic_sha256": "sha256:0368a9fbe1f831b00f72fbaef533569054672656e104fe7dd666ab525ab80215",
+    "object_sha256": "sha256:ee306aae0a238f3971cd7a231f50db5594e87ad29e567034643cc4ffafad4d54",
+    "scope": "The exact original group has 51 equal real age masses. Both accepted calendar representations preserve each admitted row's complete actual canonical uncertainty measure.",
+    "source": "tests/lean/accept/SharedChronologyContext.lean",
+    "source_sha256": "sha256:4d252d1bd74dbc764fa06e615f2ed2903343bb1a40ceb77191831bd8fc3e00c9",
+    "task": "GL-W38-E2E01-CHANGE-11"
   },
   "format": "geolean-local-formal-scope/0.1",
   "original_canonical_chronology_target": {
