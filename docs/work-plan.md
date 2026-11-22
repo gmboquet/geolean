@@ -2232,9 +2232,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-PIL01-CHANGE-04` uses PIL01-CHANGE-03. Original replay binds
   frozen physical supports, regime, lead, evidence authority and every
   separate observed endpoint decision to the exact declared joint risk.
-- `GL-W44-PIL01-CHANGE-05` uses PIL01-CHANGE-04. Replay original wildfire,
-  bloom, river and reservoir reference endpoints, including a separate
-  adverse result, and prove the mathematical same-law joint risk.
+- `GL-W44-PIL01-CHANGE-05` uses PIL01-CHANGE-04. Five mathematical
+  original portfolios preserve the separate wildfire, bloom, river and
+  reservoir outcomes, including adverse spread and interim toxin.
+- `GL-W44-PIL01-CHANGE-06` uses PIL01-CHANGE-05. Refuse changed original
+  blocks, evidence authority, required endpoints, timing and risk.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

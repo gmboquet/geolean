@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-PIL01-CHANGE-04"
+      "GL-W44-PIL01-CHANGE-05"
     ],
-    "exit_evidence": "Original replay proves independent endpoint status and a complete positive bound while a separate adverse endpoint survives the portfolio decision.",
-    "procedure": "Retain exact synthetic wildfire whole-event/no-event and spread trials with both favorable and adverse originals. Retain separate bloom species/toxin/no-event, river pathway/timing and reservoir charge/dry-hole cases and their exact endpoints. Bind a continuous same-law risk proof to the positive original.",
+    "exit_evidence": "Independent typed refusals preserve exact positive, adverse and open originals.",
+    "procedure": "Exercise typed substitutions of physical dependence identity, missing distinct endpoints and no-event controls, early or interchanged evidence, limited fixed support or posterior authority, altered scientific scope and claimed risk. Verify exact reporting of adverse and unresolved outcomes.",
     "source": "tests/lean/accept/PilotEndpointRisk.lean",
-    "task": "GL-W44-PIL01-CHANGE-05"
+    "task": "GL-W44-PIL01-CHANGE-06"
   },
   "dependent_portfolio_without_compensation": {
     "audit": {
@@ -104,6 +104,44 @@
     "source_sha256": "sha256:da5a2990c3e8bc6412861d8fecf7d4d5951f612b4e91d533b39291a120227737",
     "statement": "A passing endpoint uses the exact typed metric, registered threshold and original power evidence, sufficient frozen whole-block support, lawful fixed or registered stopping and a matching frequentist warrant. Every enclosed ideal target meets its own registered direction. Adverse arithmetic stays explicit and uncertain or insufficient proposals remain unresolved.",
     "task": "GL-W44-PIL01-CHANGE-02"
+  },
+  "original_pilot_endpoint_portfolios": {
+    "audit": {
+      "GeoLean.PilotEndpointRiskFixture.original_pilot_joint_failure_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotEndpointRiskFixture.original_spread_failure_is_retained": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotEndpointRiskFixture.spread_and_no_event_use_different_controls": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "aa29ea00b16b90133f1b6cd25873e6c5eb869202",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44PilotEndpointFixture.olean tests/lean/accept/PilotEndpointRisk.lean",
+    "depends_on": [
+      "GL-W44-PIL01-CHANGE-04"
+    ],
+    "diagnostic_sha256": "sha256:0fc4e77f6e0369b40c0953cfffb531f070727ede7d322a050b8420a19995ade2",
+    "object_sha256": "sha256:35678f1b6045ea57e79822b465fdaf1340ac3e817a1142cc150c3d898b8a5ca2",
+    "scope": "Five original mathematical portfolios replay wildfire occurrence, no event and conditional spread, bloom species, toxin and no event at one original lead, and river pathway/timing and reservoir charge/dry-hole endpoints. A separate wildfire spread candidate remains adverse despite passing peers and interim toxin remains open. A positive continuous held-out reference has exact same-law conditional bound 3/20.",
+    "source": "tests/lean/accept/PilotEndpointRisk.lean",
+    "source_sha256": "sha256:a76546164e11ad460b3a859c5d4978fbaa7e3589622be73aae3d093898d89c35",
+    "task": "GL-W44-PIL01-CHANGE-05"
   },
   "original_pilot_scope_and_report": {
     "audit": {
