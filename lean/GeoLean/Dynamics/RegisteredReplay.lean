@@ -1,6 +1,7 @@
 import GeoLean.Wire.Fields
 import GeoLean.Dynamics.CoupledExchangeHistory
 import GeoLean.Dynamics.ForcedMultirateContinuous
+import GeoLean.Dynamics.VectorQuadraticTrajectory
 
 /-! Common admission for the registered finite dynamics replays. -/
 namespace GeoLean.Dynamics.RegisteredReplay
@@ -117,6 +118,8 @@ inductive Failure where
   | selectionMismatch
   | enclosureRejected
   | outputRadiusExceeded
+  | nonlinear (reason : VectorQuadraticTrajectory.Failure)
+  | exchange (reason : CoupledExchangeHistory.Failure)
   deriving DecidableEq, Repr
 
 namespace ForcedODE
@@ -202,9 +205,90 @@ theorem Certificate.sound {budget selected packet} (certificate : Certificate bu
 
 end ForcedODE
 
+def quadraticWork (request packet : Bytes) : Workload :=
+  ⟨inputBytes [request, packet], 2, 4, 1, 2 * 65⟩
+
+structure QuadraticCertificate (budget : Budget) (request packet : Bytes) where
+  resources : AdmittedWork budget (quadraticWork request packet)
+  checked : VectorQuadraticTrajectory.OriginalReplay request packet budget.wire
+
+private def checkQuadratic (budget : Budget) (request packet : Bytes) :
+    Except Failure (QuadraticCertificate budget request packet) :=
+  if budget.acceptsBytes [request, packet] then
+    match budget.admit (quadraticWork request packet) with
+    | none => .error .workloadLimit
+    | some resources =>
+      (VectorQuadraticTrajectory.replay request packet budget.wire).mapError .nonlinear
+        |>.map (QuadraticCertificate.mk resources)
+  else .error .inputByteLimit
+
+def exchangeWork (packet : Bytes) (inputs : ExchangeInputs) : Workload :=
+  let stages := inputs.observations.stages.length
+  ⟨inputBytes [packet], stages, stages, inputs.reported.length, 0⟩
+
+structure ExchangeCertificate (budget : Budget) (bits : Nat) (selected : CoupledExchangeHistory.Selection)
+    (maximum : CoupledExchangeHistory.State) (packet : Bytes) where
+  inputs : ExchangeInputs
+  original_decoded : Fields.decodeBytes (decodeExchange bits) packet budget.wire = some inputs
+  resources : AdmittedWork budget (exchangeWork packet inputs)
+  checked : CoupledExchangeHistory.CheckedHistory selected inputs.observations maximum inputs.reported
+
+theorem ExchangeCertificate.originals {budget bits selected maximum packet}
+    (certificate : ExchangeCertificate budget bits selected maximum packet) :
+    ∃ value, Grammar.ByteDocument packet value ∧ Grammar.Admissible budget.wire packet value ∧
+      decodeExchange bits value = some certificate.inputs :=
+  decoded_exchange_original certificate.original_decoded
+
+private def checkExchange (budget : Budget) (bits : Nat) (selected : CoupledExchangeHistory.Selection)
+    (maximum : CoupledExchangeHistory.State) (packet : Bytes) :
+    Except Failure (ExchangeCertificate budget bits selected maximum packet) :=
+  if budget.acceptsBytes [packet] then
+    match read : Fields.decodeBytes (decodeExchange bits) packet budget.wire with
+    | none => .error .originalRejected
+    | some inputs =>
+      match budget.admit (exchangeWork packet inputs) with
+      | none => .error .workloadLimit
+      | some resources =>
+        (CoupledExchangeHistory.check selected inputs.observations maximum inputs.reported).mapError .exchange
+          |>.map (ExchangeCertificate.mk inputs read resources)
+  else .error .inputByteLimit
+
+/-- The caller selects the verifier profile. A submitted format field can never
+switch to a different mathematical method. -/
+inductive Request where
+  | quadratic (demand packet : Bytes)
+  | forcedODE (selected : ForcedODE.Selection) (packet : Bytes)
+  | affineExchange (bits : Nat) (selected : CoupledExchangeHistory.Selection)
+      (maximum : CoupledExchangeHistory.State) (packet : Bytes)
+
+def Certificate (budget : Budget) : Request → Type
+  | .quadratic demand packet => QuadraticCertificate budget demand packet
+  | .forcedODE selected packet => ForcedODE.Certificate budget selected packet
+  | .affineExchange bits selected maximum packet => ExchangeCertificate budget bits selected maximum packet
+
+def check (budget : Budget) (request : Request) : Except Failure (Certificate budget request) :=
+  match request with
+  | .quadratic demand packet => checkQuadratic budget demand packet
+  | .forcedODE selected packet => ForcedODE.replay budget selected packet
+  | .affineExchange bits selected maximum packet => checkExchange budget bits selected maximum packet
+
+def Certificate.work {budget : Budget} : {request : Request} → Certificate budget request → Workload
+  | .quadratic demand packet, _ => quadraticWork demand packet
+  | .forcedODE _ packet, result => ForcedODE.workload packet (ForcedODE.Certificate.original result).history
+  | .affineExchange _ _ _ packet, result => exchangeWork packet (ExchangeCertificate.inputs result)
+
+theorem Certificate.work_fits {budget : Budget} {request : Request}
+    (certificate : Certificate budget request) : certificate.work.Fits budget := by
+  cases request with
+  | quadratic => exact (QuadraticCertificate.resources certificate).within_bounds
+  | forcedODE => exact (ForcedODE.Certificate.resources certificate).within_bounds
+  | affineExchange => exact (ExchangeCertificate.resources certificate).within_bounds
+
 #print axioms Budget.acceptsBytes_exact
 #print axioms Budget.admit_exact
 #print axioms decoded_exchange_original
 #print axioms ForcedODE.Certificate.sound
+#print axioms ExchangeCertificate.originals
+#print axioms Certificate.work_fits
 
 end GeoLean.Dynamics.RegisteredReplay
