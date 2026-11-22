@@ -1,12 +1,53 @@
 {
-  "continuation": {
+  "absolute_time_and_independent_bias": {
+    "audit": {
+      "GeoLean.Dynamics.RegimeWindowStatistics.Regime.physical_mean": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.Regime.with_bias": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.integralMean_shift": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "11ba14526ea9fdf850f87e9078da69591275c68e",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43RegimeAbsolute.olean PROJECT/lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+    "compiled_object_sha256": "sha256:90da830401362e40fb04813fab4913ee7b33695dead64668bcd058456b3c956f",
     "depends_on": [
       "GL-W43-SCI03-CHANGE-02"
     ],
-    "exit_evidence": "Actual regime mean enclosure on absolute time with separate transient and observed-discretization obligations.",
-    "procedure": "Translate the local solution and mean to physical time. Require independently justified bias for the same actual response over the selected support and retain the bias as a separate contribution.",
     "source": "lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+    "source_sha256": "sha256:197da0c3d7fffb833037481dc86ab9a36d78628e0247d937ae91ad278bb197ee",
+    "statement": "Translate the real signal and mean to the exact physical interval. An independent mean discrepancy between the actual response and this selected local decay model is a separate premise and adds to the computed spin-up enclosure.",
     "task": "GL-W43-SCI03-CHANGE-03"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W43-SCI03-CHANGE-03"
+    ],
+    "exit_evidence": "Checked two-regime physical mean with exact typed provenance, clock, computed report and requested radius.",
+    "procedure": "Validate the exact selected two-regime clock and local origin at the transition. Compile the duration-weighted center, transient and bias into independently limited reported bounds, and prove the physical whole-window enclosure.",
+    "source": "lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+    "task": "GL-W43-SCI03-CHANGE-04"
   },
   "exact_partitioned_real_window_mean": {
     "audit": {
