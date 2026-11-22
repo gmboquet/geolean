@@ -1,0 +1,97 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W44-A02-SCOPE"
+    ],
+    "exit_evidence": "Each admitted complete execution preserves pointwise ideal containment outside the declared envelope.",
+    "procedure": "Define a complete parameter-indexed law and typed run outcomes. Preserve conservative fallback and typed failures, and prove failures are within the common execution envelope.",
+    "source": "lean/GeoLean/Statistics/CompleteExecution.lean",
+    "task": "GL-W44-A02-CHANGE-01"
+  },
+  "format": "geolean-local-complete-execution-work/1",
+  "scope": {
+    "depends_on": [],
+    "handoff_boundary": "Original-byte arithmetic and conditional proofs are local. An installed procedure and external sampling premises require separately selected original evidence.",
+    "local_preceding": "GL-W44-A01-CONFORMAL-AUDIT",
+    "ownership": "GeoLean",
+    "qualified_handoff_prerequisites": [
+      "GL-W11-A01-HANDOFF",
+      "GL-W13-HANDOFF",
+      "GL-W38-A01-HANDOFF"
+    ],
+    "reference": "Use a nonempty continuous parameter family with exact distinct targets and an atomless shifted unit-interval observation law. Retain exact, conservative fallback and interrupted outcomes. Include a mathematical observed interval that excludes the fixed target.",
+    "requirement": "Quantify coverage over the declared parameter-indexed law and all admissible complete executions. Require distinct evidence for observed fixed-target membership.",
+    "reuse": [
+      "GeoLean.Statistics.RealizedReport",
+      "GeoLean.Statistics.FixedTargetEvidence",
+      "GeoLean.Statistics.JointCalibration.Event",
+      "GeoLean.TotalProcedure"
+    ],
+    "task": "GL-W44-A02-SCOPE"
+  },
+  "slices": [
+    {
+      "depends_on": [
+        "SCOPE"
+      ],
+      "execute": "Define the typed selected parameter, law family, targets, procedure and failure authority. Represent ordinary, fallback and failed outcomes, and prove each failed outcome is within the declared execution envelope.",
+      "exit": "Compiled pointwise containment and envelope theorems retain all outcomes.",
+      "id": "CHANGE-01",
+      "minutes": 24
+    },
+    {
+      "depends_on": [
+        "CHANGE-01"
+      ],
+      "execute": "Prove an outer failure bound on all incomplete or non-covering outcomes for every admitted parameter and every admissible, data-dependent execution. Derive the complementary simultaneous success bound on measurable support and expose separate membership evidence.",
+      "exit": "Audited kernel proof from per-parameter common sampling and execution envelopes.",
+      "id": "CHANGE-02",
+      "minutes": 24
+    },
+    {
+      "depends_on": [
+        "CHANGE-02"
+      ],
+      "execute": "Implement strict original-byte request, conditional risk and realized endpoints/typed failure admission. Bind role and procedure identities, exact output type and risk to original bytes. Reject any realized coverage assertion.",
+      "exit": "Public replay retains checked decodes and exact selection with separate conclusion types.",
+      "id": "CHANGE-03",
+      "minutes": 25
+    },
+    {
+      "depends_on": [
+        "CHANGE-03"
+      ],
+      "execute": "Build the shifted continuous parameter reference. Prove actual risk for one common sample/attempt completion and exhibit exact, fallback and interrupted executions with verified enclosures.",
+      "exit": "Kernel applies the all-parameter and all-execution bound to distinct targets.",
+      "id": "CHANGE-04",
+      "minutes": 27
+    },
+    {
+      "depends_on": [
+        "CHANGE-04"
+      ],
+      "execute": "Retain exact mathematical original request and reports, including a realized interval known to exclude the selected parameter target. Replay and cross-check all four outcome formats and parameter law scope.",
+      "exit": "Positive reports retain observed bounds or typed reasons; a kernel proof supplies the counterexample to unconditional fixed-target membership.",
+      "id": "CHANGE-05",
+      "minutes": 25
+    },
+    {
+      "depends_on": [
+        "CHANGE-05"
+      ],
+      "execute": "Add typed controls for altered laws, parameters, failure envelope, output type, omitted failures, interval reversal and promoted membership claims.",
+      "exit": "Each control rejects for its expected reason while exact originals continue to pass.",
+      "id": "CHANGE-06",
+      "minutes": 22
+    },
+    {
+      "depends_on": [
+        "CHANGE-06"
+      ],
+      "execute": "Verify every retained original byte hash and audit source, toolchain and proof constants. Record the exact surviving claim and unresolved actual-study premises.",
+      "exit": "Candidate ledger binds exact local proofs, original inputs and residual handoff obligations.",
+      "id": "LOCAL-AUDIT",
+      "minutes": 19
+    }
+  ]
+}

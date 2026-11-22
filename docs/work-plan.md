@@ -2078,10 +2078,13 @@ formal consumers and preserve original theorem statements and provenance.
   original documents match the retained candidate. Independent rational
   arithmetic gives the tied range [11/50, 39/50]. Four original positives
   and 25 typed refusals passed. Actual-study sampling stays open.
-- `GL-W44-A02-SCOPE` uses GL-W44-A01-CONFORMAL-AUDIT. Define the declared
-  parameter-indexed law and common risk envelope for every complete
-  execution. Plan original observed-report admission separately from
-  fixed-target membership evidence.
+- `GL-W44-A02-SCOPE` selects the parameter-indexed procedure. The
+  [complete-execution ledger](../release/formal-handoffs/GL-W44-A02/local-complete-execution.json)
+  assigns the parameter-indexed law, all-execution risk theorem, observed
+  and conditional wire reports, continuous counterexample and audit.
+- `GL-W44-A02-CHANGE-01` uses A02-SCOPE. Define typed complete outcomes
+  and a common measurable execution-failure envelope. Prove that every
+  failed admissible outcome occurs in the declared envelope.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
