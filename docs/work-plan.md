@@ -838,10 +838,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-E2E01-CHANGE-03` depends on CHANGE-02. All four checked
   representations have the same actual real canonical support of the
   exact original BP row.
-- `GL-W38-E2E01-CHANGE-04` depends on CHANGE-03. In
-  `Statistics/E2EChronologyObservations.lean`, retain the precise
-  ordered roster and per-row support linkage through context replay.
-  Keep the existing name and target identity output as its projection.
+- `GL-W38-E2E01-CHANGE-04` depends on CHANGE-03. Detailed replay
+  retains the original typed dates and projects exactly to the existing
+  name and identity output.
+- `GL-W38-E2E01-CHANGE-05` depends on CHANGE-03 and CHANGE-04. In
+  `Statistics/E2EChronologyObservations.lean`, prove that successful
+  detailed replay preserves the entire original roster order and each
+  row's actual real support.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
