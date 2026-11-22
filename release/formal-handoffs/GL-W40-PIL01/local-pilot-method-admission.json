@@ -1,0 +1,29 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W40-PIL01-SCOPE",
+      "GL-W40-LANG01-CHANGE-01"
+    ],
+    "procedure": "Add a typed method scope and authorized proof path that validates the exact independent target, consumes applicability and scientific proofs, and refuses a currently unavailable profile and regime.",
+    "task": "GL-W40-PIL01-CHANGE-01"
+  },
+  "format": "geolean-local-pilot-method-admission/1",
+  "scope": {
+    "contract": "geolean-pilot-method-binding/1",
+    "depends_on": [
+      "GL-W40-A01-CHANGE-02",
+      "GL-W40-LANG01-CHANGE-01"
+    ],
+    "obligation": "Accept a formally checked pilot method only for the independently selected family, source regime, domain, version, ordered closure and assumption rosters, exact typed obligation, and current host authority.",
+    "positive_fixture": "A discrete, exact-rational two-cell conservative transfer for a selected free-surface regime, with nonnegativity and conservation established under an explicit flux-cap applicability predicate.",
+    "remaining": [
+      "Independent domain authority selects the actual regime, closures, domain inputs and interpretations for a real pilot.",
+      "Independent current host trust authenticates approval and revocation coverage.",
+      "Each distinct scientific regime needs its own applicability, mathematical obligation and fixture."
+    ],
+    "source": "lean/GeoLean/General/AuthorityEffects.lean",
+    "source_revision": "322a62e1662028aba81c7fa77c94e3f0223a26cb",
+    "source_sha256": "sha256:bfa1abde56fdd45868bf6c7f6a9ba0c1b692ca85cec6b12395e3f40380b8d3f7",
+    "task": "GL-W40-PIL01-SCOPE"
+  }
+}

@@ -1243,6 +1243,14 @@ formal consumers and preserve original theorem statements and provenance.
   fields, and selected GeoLean environment. The independent installed
   consumer and `GL-W39-A01-HANDOFF` are open for the candidate handoff.
 
+- `GL-W40-PIL01-SCOPE` uses the exact admission and proof binding
+  from W40-A01 and W40-LANG01. Select an exact rational two-cell transfer
+  in one explicitly approved free-surface regime. Require a named domain,
+  ordered closure and assumption rosters, and separate current authority.
+  [Pilot method scope](../release/formal-handoffs/GL-W40-PIL01/local-pilot-method-admission.json)
+- `GL-W40-PIL01-CHANGE-01` uses SCOPE and
+  `GL-W40-LANG01-CHANGE-01`. Define and check the typed method target,
+  applicability and exact obligation under current host authority.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
