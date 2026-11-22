@@ -1,4 +1,5 @@
 import GeoLean.Dynamics.VectorQuadraticTrajectory
+import Mathlib.Tactic.Eval
 
 namespace GeoLean.VectorQuadraticTrajectoryReplayFixture
 
@@ -86,8 +87,134 @@ theorem original_outputs_bound_actual_in_box_solution {solution : ℝ → State}
   rw [demandRadius] at result
   exact result
 
+private theorem rejects_request {request packet : List UInt8}
+    (unreadable : Fields.decodeBytes decodeDemand request limits = none) :
+    replay request packet limits = .error .requestRejected := by
+  unfold replay
+  split
+  · rfl
+  · rename_i _ decoded
+    rw [unreadable] at decoded
+    contradiction
+
+private theorem rejects_packet {request packet : List UInt8} {d : Demand}
+    (requestRead : Fields.decodeBytes decodeDemand request limits = some d)
+    (unreadable : Fields.decodeBytes decodePacket packet limits = none) :
+    replay request packet limits = .error .packetRejected := by
+  unfold replay
+  split
+  · rename_i missing
+    rw [requestRead] at missing
+    contradiction
+  · split
+    · rfl
+    · rename_i _ decoded
+      rw [unreadable] at decoded
+      contradiction
+
+private def failureCode {request packet : List UInt8} :
+    Except Failure (OriginalReplay request packet limits) → Option Failure
+  | .error failure => some failure
+  | .ok _ => none
+
+private theorem failure_after_decode {request packet : List UInt8} {d : Demand} {c : Claim}
+    (requestRead : Fields.decodeBytes decodeDemand request limits = some d)
+    (packetRead : Fields.decodeBytes decodePacket packet limits = some c) :
+    failureCode (replay request packet limits) =
+      if ¬ Valid c then some .stageArithmeticRejected
+      else if ¬ d.Matches c then some .endpointMismatch
+      else if d.maximumError < c.second.trajectoryError then some .maximumErrorExceeded
+      else none := by
+  unfold replay
+  split
+  · rename_i noRequest
+    rw [requestRead] at noRequest
+    contradiction
+  · rename_i actual actualRead
+    have same := Option.some.inj (actualRead.symm.trans requestRead)
+    subst actual
+    split
+    · rename_i noPacket
+      rw [packetRead] at noPacket
+      contradiction
+    · rename_i actual actualRead
+      have same := Option.some.inj (actualRead.symm.trans packetRead)
+      subst actual
+      by_cases valid : Valid c
+      · by_cases endpoint : d.Matches c
+        · by_cases radius : c.second.trajectoryError ≤ d.maximumError
+          · simp [valid, endpoint, radius, not_lt_of_ge radius, failureCode]
+          · simp [valid, endpoint, radius, lt_of_not_ge radius, failureCode]
+        · simp [valid, endpoint, failureCode]
+      · simp [valid, failureCode]
+
+private def foreignModel (source : String) :=
+  source.replace r#"["0/1","-1/2"]"# r#"["0/1","-1/3"]"#
+
+private def foreignRequest : String := eval% (foreignModel requestSource)
+private def foreignPacket : String := eval% (foreignModel packetSource)
+
+theorem changed_quadratic_model_refused_by_both_original_readers :
+    replay (bytes foreignRequest) (bytes foreignPacket) limits = .error .requestRejected ∧
+    replay (bytes requestSource) (bytes foreignPacket) limits = .error .packetRejected :=
+  ⟨rejects_request (by decide +kernel), rejects_packet request_loaded (by decide +kernel)⟩
+
+private def wrongClock : String := eval% (packetSource.replace r#""end":"1/5""# r#""end":"1/4""#)
+
+theorem changed_second_clock_refused :
+    replay (bytes requestSource) (bytes wrongClock) limits = .error .packetRejected :=
+  rejects_packet request_loaded (by decide +kernel)
+
+theorem convergence_header_alone_refused :
+    replay (bytes requestSource) (bytes r#"{"status":"converged","trajectory_error":"0/1"}"#)
+      limits = .error .packetRejected :=
+  rejects_packet request_loaded (by decide +kernel)
+
+private def wrongMidpoint : String :=
+  eval% (packetSource.replace "44240700801/81920000000" "3/5")
+
+theorem readable_false_second_midpoint_refused :
+    failureCode (replay (bytes requestSource) (bytes wrongMidpoint) limits) =
+      some .stageArithmeticRejected := by
+  let wrong := {claim with second := {claim.second with midpoint0 := 3 / 5}}
+  have decoded : Fields.decodeBytes decodePacket (bytes wrongMidpoint) limits = some wrong := by
+    decide +kernel
+  rw [failure_after_decode request_loaded decoded]
+  exact if_pos (by decide +kernel)
+
+private def foreignEndpoint : String :=
+  eval% (requestSource.replace "37256201209505809913601/67108864000000000000000" "3/5")
+
+theorem independently_selected_foreign_endpoint_refused :
+    failureCode (replay (bytes foreignEndpoint) (bytes packetSource) limits) =
+      some .endpointMismatch := by
+  let wrong := {demand with endpoint0 := 3 / 5}
+  have decoded : Fields.decodeBytes decodeDemand (bytes foreignEndpoint) limits = some wrong := by
+    decide +kernel
+  rw [failure_after_decode decoded packet_loaded, if_neg (not_not.mpr valid_claim)]
+  exact if_pos (by decide +kernel)
+
+private def tighterRadius : String :=
+  eval% (requestSource.replace r#""maximum_error":"1/3""# r#""maximum_error":"1/4""#)
+
+theorem independently_selected_tighter_radius_refused :
+    failureCode (replay (bytes tighterRadius) (bytes packetSource) limits) =
+      some .maximumErrorExceeded := by
+  let tighter := {demand with maximumError := 1 / 4}
+  have decoded : Fields.decodeBytes decodeDemand (bytes tighterRadius) limits = some tighter := by
+    decide +kernel
+  rw [failure_after_decode decoded packet_loaded, if_neg (not_not.mpr valid_claim),
+    if_neg (not_not.mpr (show tighter.Matches claim from ⟨rfl, rfl⟩))]
+  exact if_pos selected_radius_is_between_quarter_and_third.1
+
 #print axioms selected_radius_is_between_quarter_and_third
 #print axioms original_model_request_and_solver_replayed
 #print axioms original_outputs_bound_actual_in_box_solution
+#print axioms changed_quadratic_model_refused_by_both_original_readers
+#print axioms changed_second_clock_refused
+#print axioms convergence_header_alone_refused
+#print axioms readable_false_second_midpoint_refused
+#print axioms independently_selected_foreign_endpoint_refused
+#print axioms independently_selected_tighter_radius_refused
 
 end GeoLean.VectorQuadraticTrajectoryReplayFixture

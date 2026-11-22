@@ -1556,9 +1556,13 @@ formal consumers and preserve original theorem statements and provenance.
   Both midpoint and state vectors were derived independently. The
   true accumulated radius exceeds 1/4 and fits the original 1/3
   demand at the final state and along the path under the stated premises.
-- `GL-W43-A01-FIXTURE-NEGATIVE` uses the positive fixture. Refuse
-  changed model, clock or midpoint, foreign target and insufficient
-  allowed error. Use exact refusal tags.
+- `GL-W43-A01-FIXTURE-NEGATIVE` uses the positive fixture. Both
+  original readers reject a changed quadratic coefficient. The exact
+  tags distinguish altered clock, convergence-only input, readable
+  wrong midpoint, foreign target and tighter 1/4 radius.
+- `GL-W43-A01-AUDIT` uses both original replays. Pin the source,
+  fixtures, original bytes and observed axioms. Record the exact
+  solution premise and the remaining candidate handoff dependencies.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
