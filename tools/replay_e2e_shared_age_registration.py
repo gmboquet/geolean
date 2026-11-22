@@ -22,6 +22,7 @@ PROOF = "RegisteredAgeDeclaration"
 ROOTS = tuple(f"{PROOF}.{name}" for name in (
     "alignmentValid", "preservedSharedAgeAxes", "registeredPrior", "registeredPartition",
     "fullContinuum", "substitutedReadoutsRefused", "absentAttachmentRefused",
+    "firstOriginalClockRoundTrip", "zeroOriginalClockScaleRefused",
 ))
 
 
