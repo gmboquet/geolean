@@ -1,0 +1,39 @@
+{
+  "continuation": {
+    "depends_on": ["GL-W43-LANG01-HORIZON-SCOPE"],
+    "exit_evidence": "Kernel-checked observation, modular rational step and exact iterate correspondence over the selected unit turn.",
+    "procedure": "Define the normalized doubling map on the real unit additive circle and its canonical [0,1) angle. Prove that the exact rational modulo implementation transports to the real map. Connect the selected same-initial trajectory to exact function iteration.",
+    "source": "lean/GeoLean/Dynamics/DoublingHorizon.lean",
+    "task": "GL-W43-LANG01-HORIZON-CHANGE-01"
+  },
+  "format": "geolean-local-long-horizon-targets/1",
+  "scope": {
+    "depends_on": ["GL-W43-LANG01-LIMITS-AUDIT"],
+    "positive_references": [
+      "All observations at initial zero equal zero under exact iteration.",
+      "The uniform invariant distribution for the same map has angular mean one-half.",
+      "From exact initial one-quarter, discrete times zero, one and two observe one-quarter, one-half and zero. The first time at or above one-half is one."
+    ],
+    "required_refusals": [
+      "Nearby initial state substituted for the originally selected state.",
+      "Trajectory or ensemble-mean report used as a transition or history result.",
+      "Uniform stationarity assumed on an explicitly nonstationary same-initial finite history.",
+      "Ergodicity or invariant-law mean presented as a finite-window mixing rate or original-orbit agreement.",
+      "A changed observable, clock window, threshold, or transient policy."
+    ],
+    "remaining": [
+      "Independent scientific model correspondence beyond the exact normalized map and its canonical angle.",
+      "Installed acceptance and exact formal W41-A01 and W42-A03 handoff admissions.",
+      "General mixing rates, nearby-trajectory shadowing, error propagation for approximate orbits and observational inference outside the specified exact profile."
+    ],
+    "required_original_bindings": [
+      "model, canonical scalar observable, target class and target-specific authority",
+      "initial state or selected uniform law",
+      "same-initial complete orbit, law mean, exact finite history, or first threshold crossing",
+      "exact discrete window and transient treatment for finite histories",
+      "explicit distinction between uniform invariant-law assumptions and nonstationary selected trajectory"
+    ],
+    "source": "lean/GeoLean/Dynamics/DoublingHorizon.lean",
+    "task": "GL-W43-LANG01-HORIZON-SCOPE"
+  }
+}
