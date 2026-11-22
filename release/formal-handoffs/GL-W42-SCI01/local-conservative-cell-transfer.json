@@ -1,12 +1,44 @@
 {
-  "continuation": {
+  "actual_interval_and_overlap_measure": {
+    "audit": {
+      "GeoLean.FEM.ConservativeCellTransfer.Interval.overlap_is_measure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.ConservativeCellTransfer.Interval.width_is_measure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "34a226a56aeb7fd088900362ac3606b9da15d964",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W42IntervalOverlapMeasure.olean PROJECT/lean/GeoLean/FEM/ConservativeCellTransfer.lean",
+    "compiled_object_sha256": "sha256:70342ba34d574606aba183c70d005ccb1b900a646dad92e1c5e8eff680706a36",
     "depends_on": [
       "GL-W42-SCI01-CHANGE-02"
     ],
-    "exit_evidence": "The conservative rational calculation uses the actual real geometry rather than a submitted mixing table.",
-    "procedure": "Construct exact interval-cell and overlap measures from original rational endpoints, and prove the actual real half-open overlap and width agree.",
     "source": "lean/GeoLean/FEM/ConservativeCellTransfer.lean",
+    "source_sha256": "sha256:f714a1d92a2d3fdd0932ac266758470397f1399744a3740f146ccb61f8ab379a",
+    "statement": "The computed rational width and exact overlap length are the Lebesgue measures of the actual half-open cells and their intersection. The finite weights are derived from those exact original endpoint coordinates.",
     "task": "GL-W42-SCI01-CHANGE-03"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W42-SCI01-CHANGE-03"
+    ],
+    "exit_evidence": "An executable verifier that binds the original two grids and field before returning the exact receiver field.",
+    "procedure": "Check original field and grid identities, shape and disjoint ordered cells, derive and check all exact balancing overlaps, and expose one remap on fixed original source and receiver indices.",
+    "source": "lean/GeoLean/FEM/ConservativeCellTransfer.lean",
+    "task": "GL-W42-SCI01-CHANGE-04"
   },
   "exact_remap_conservation_and_nonnegative_field": {
     "audit": {
