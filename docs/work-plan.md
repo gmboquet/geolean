@@ -1088,9 +1088,11 @@ formal consumers and preserve original theorem statements and provenance.
   and separate `scicert-proof-request/0.5` request. Reuse the
   original typed graph and the actual mean report denotation.
   [Original report scope](../release/formal-handoffs/GL-W39-A01/local-report-denotation.json)
-- `GL-W39-A01-CHANGE-01` depends on SCOPE. Specialize the original
-  certificate for the exact requested mean report and retain both
-  original byte documents and the selected proof's report semantics.
+- `GL-W39-A01-CHANGE-01` depends on SCOPE. An exact requested mean
+  report retains both original byte documents, the selected claim,
+  and the actual report denotation under its selected assumptions.
+- `GL-W39-A01-CHANGE-02` depends on CHANGE-01. Prove exact original
+  procedure, ordered observations, error, center and radius decoding.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
