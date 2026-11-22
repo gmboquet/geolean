@@ -1,14 +1,64 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-RSI01-CHANGE-01"
+      "GL-W44-RSI01-CHANGE-02"
     ],
-    "exit_evidence": "Every recorded state keeps the same ordinal and exact risk, and selected whole blocks resolve to exactly one registered observation set.",
-    "procedure": "Define frozen statement identity per prompt, checkpoint pair, task/source family and generation. Bind whole protected blocks and exact prior-history witness to each irreversible risk reservation. Verify one contiguous ordinal history and reserve-before-exposure chronology.",
-    "source": "lean/GeoLean/Statistics/CheckpointCampaign.lean",
-    "task": "GL-W44-RSI01-CHANGE-02"
+    "exit_evidence": "Kernel-audited bound applies the law of total probability and requires actual conditional history evidence.",
+    "procedure": "Bind each issued true-null rejection event to its original prior-history warrant. Prove that the conditional probability bound with respect to the selected history sigma-algebra implies the same marginal on the declared law.",
+    "source": "lean/GeoLean/Statistics/CheckpointCampaignRisk.lean",
+    "task": "GL-W44-RSI01-CHANGE-03-HISTORY"
   },
   "format": "geolean-local-checkpoint-campaign-work/1",
+  "immutable_checkpoint_reservations": {
+    "audit": {
+      "GeoLean.Statistics.CheckpointCampaign.Campaign.ordinal_charged_once": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CheckpointCampaign.Campaign.reservation_risk_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CheckpointCampaign.Declaration.exposure_is_after_reservation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.CheckpointCampaign.Declaration.reservation_whole_block": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "20b56f08f04d54d30785d5956a52002de5270bd9",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44CheckpointReservations.olean PROJECT/lean/GeoLean/Statistics/CheckpointCampaign.lean",
+    "compiled_object_sha256": "sha256:40fac30fc027d20a7ae072fc8280448a3a8aa6ef6fdac03d036cd92b5081ca19",
+    "depends_on": [
+      "GL-W44-RSI01-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Statistics/CheckpointCampaign.lean",
+    "source_sha256": "sha256:98716162427039107be1337893e47def08fed77a4d37e277f89de155e9b67a4a",
+    "statement": "Each ordered checkpoint comparison binds its exact prompt, checkpoint pair, task/source roles, generation, evaluation rule, prior-history warrant and whole protected blocks. An irreversible ordinal is charged exactly once at the registered amount in every disposition. The row froze before reservation and any observed exposure occurred after it.",
+    "task": "GL-W44-RSI01-CHANGE-02"
+  },
   "scope": {
     "contract": "geolean-checkpoint-campaign-request/1",
     "depends_on": [],
@@ -56,6 +106,15 @@
     {
       "depends_on": [
         "CHANGE-02"
+      ],
+      "execute": "Prove marginal risk from the original prior-history conditional true-null bound via conditional expectation on the same law.",
+      "exit": "The exact event and bound retain the original history authority.",
+      "id": "CHANGE-03-HISTORY",
+      "minutes": 20
+    },
+    {
+      "depends_on": [
+        "CHANGE-03-HISTORY"
       ],
       "execute": "Apply the existing summable ordinal allocation to a common-law bounded true-null rejection event at each preregistered ordinal. Compose finite family campaign weights, retain optional retained selection, and derive one family risk bound without assuming independent repetitions.",
       "exit": "Mathematical proof covers optional issuance and every eligible checkpoint opportunity under the separate prior-history validity premises.",

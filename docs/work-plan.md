@@ -2167,9 +2167,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-RSI01-CHANGE-01` uses RSI01-SCOPE. Each original protected
   dependence block has exact physical support and distinct observations
   disjoint from development. Exact whole-block lookup is unique.
-- `GL-W44-RSI01-CHANGE-02` uses RSI01-CHANGE-01. Bind original prompt,
-  checkpoints, task/source family and generation to complete protected
-  blocks, exact prior-history evidence and an irreversible risk ordinal.
+- `GL-W44-RSI01-CHANGE-02` uses RSI01-CHANGE-01. The full recorded
+  comparison identity and whole protected blocks bound every ordinal and
+  charge. Freeze precedes reservation, and exposure follows it.
+- `GL-W44-RSI01-CHANGE-03-HISTORY` uses RSI01-CHANGE-02. Prove that the
+  original prior-history conditional null bound gives a marginal on
+  the same declared law before combining campaign probabilities.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
