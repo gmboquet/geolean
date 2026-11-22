@@ -1,12 +1,53 @@
 {
-  "continuation": {
+  "coercive_nonlinear_implicit_residual": {
+    "audit": {
+      "GeoLean.Dynamics.QuadraticReactiveTransport.Reaction.balance_is_physical": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.Reaction.mass_error_le_balance_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.QuadraticReactiveTransport.Reaction.residual_bounds_mobile": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "6de9b2156d373de38ab6ca7296ac3b795983f48a",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43ReactiveResidual.olean PROJECT/lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+    "compiled_object_sha256": "sha256:5b65527625c7b2072e71ab179f34098a0d0ea6e3c5ec35761be4b4edeabdbed8",
     "depends_on": [
       "GL-W43-SCI01-SCOPE"
     ],
-    "exit_evidence": "Proof of coercivity and residual enclosure for the nonlinear implicit equation with exact coupling to the concentration constraint.",
-    "procedure": "Formalize the exact backward Euler quadratic reaction using the actual duration, phase volume and reaction coefficient. Prove a computable residual controls the real dissolved mass error on the nonnegative domain without a small-step restriction.",
     "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+    "source_sha256": "sha256:485ae183b3bec7669022f6abc25817b3d06c7de88722dcd56a75b12277485d3b",
+    "statement": "The exact scalar balance is the original backward Euler quadratic reaction with the declared concentration volume, rate and clock. Its exact rational residual encloses real nonnegative mobile mass error without a smallness condition on the implicit step.",
     "task": "GL-W43-SCI01-CHANGE-01"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W43-SCI01-CHANGE-01"
+    ],
+    "exit_evidence": "Unique real constrained local reference update with nonnegative phases and the exact selected conservation and concentration law.",
+    "procedure": "Prove the actual nonnegative scalar implicit root exists in the admitted mass interval. Construct the stored product and algebraic concentration and prove uniqueness and exact conservation.",
+    "source": "lean/GeoLean/Dynamics/QuadraticReactiveTransport.lean",
+    "task": "GL-W43-SCI01-CHANGE-02"
   },
   "format": "geolean-local-quadratic-reactive-transport/1",
   "scope": {
