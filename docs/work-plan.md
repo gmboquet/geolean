@@ -510,9 +510,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A01-CHANGE-66` depends on CHANGE-64 and CHANGE-65. The
   exact real rectangle is a coordinatewise interval and its actual
   Lebesgue volume is the product of the original widths.
-- `GL-W38-A01-CHANGE-67` depends on CHANGE-66. In the rectangle
-  fixture, evaluate the actual positive volume and then collapse one
-  coordinate interval. Check zero Lebesgue volume and retained membership.
+- `GL-W38-A01-CHANGE-67` depends on CHANGE-66. The actual original
+  rectangle has volume nine. Collapsing one width gives actual volume
+  zero while the original lower corner remains included.
+- `GL-W38-A01-CHANGE-68` depends on CHANGE-50 and CHANGE-67. In
+  `General/ScientificTypes.lean`, check the original probability-law
+  declaration and both admitted spaces. Prove exact source, family,
+  parameter, and sample field retention.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
