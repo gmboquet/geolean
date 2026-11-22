@@ -1926,9 +1926,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W43-LANG01-DF04-CHANGE-09` uses DF04-CHANGE-08. Four exact original
   cases retain the temporal stale exchange and both failure patterns,
   plus separate real static feasibility. Audit independent numeric outcomes.
-- `GL-W43-LANG01-DF04-CHANGE-10` uses DF04-CHANGE-09. Refuse changed scope,
-  ports, initial state, time, attempts, effects and resources, and false
-  statistical or static results. Preserve all original positive outcomes.
+- `GL-W43-LANG01-DF04-CHANGE-10` uses DF04-CHANGE-09. Replay twenty-one
+  refused horizon, port, initial, exchange, attempt, effects, resource,
+  law and output changes, keeping all four original successes.
+- `GL-W43-LANG01-DF04-AUDIT` uses DF04-CHANGE-10. Pin the original input
+  and result inventory, compiled evidence and outstanding acceptance proof
+  dependencies for the separate static and timed methods.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
