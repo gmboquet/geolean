@@ -232,13 +232,16 @@ formal consumers and preserve original theorem statements and provenance.
   constructors and ties elaboration acceptance to successful construction.
   The proof uses the exact decoded arguments and selected experiment where
   the rule checks that identity.
-- `GL-W04-A01-CHANGE-08` extends the source argument proofs to the remaining
-  branches. In `lean/GeoLean/Wire/Scientific/Claims/ClaimContexts.lean`,
-  prove that `readCoverageOrigin` retains its original certificate argument.
-  In `ClaimTerms.lean`, prove that mapping `readObject` over ordered arguments
-  retains their exact order and references. Build and audit
-  `+GeoLean.Wire.Scientific.Claims.ClaimContexts` before applying both
-  results to `buildProposition`.
+- `GL-W04-A01-CHANGE-08` proves that `readCoverageOrigin` retains the
+  original certificate argument and that `readObject` traversal retains
+  the order and identity of every decoded reference.
+- `GL-W04-A01-CHANGE-09` uses those source theorems. In
+  `lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.lean`, prove
+  `buildProposition_source` for the logical and remaining predicate
+  branches. For joint failure, decompose the original arguments into
+  their ordered event prefix and last risk term. Build
+  `+GeoLean.Wire.Scientific.Claims.PropositionElaboration` and audit the
+  source theorem and its elaboration acceptance consequence.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect

@@ -24,12 +24,12 @@
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "continuation": {
     "depends_on": [
-      "GL-W04-A01-CHANGE-07"
+      "GL-W04-A01-CHANGE-08"
     ],
-    "exit_evidence": "Two named source theorems audited with lake build +GeoLean.Wire.Scientific.Claims.ClaimContexts.",
-    "procedure": "Prove source preservation for the coverage origin and the ordered readObject traversal before the non-core proposition branches.",
-    "source": "lean/GeoLean/Wire/Scientific/Claims/ClaimContexts.lean",
-    "task": "GL-W04-A01-CHANGE-08"
+    "exit_evidence": "Named builder source and elaboration acceptance theorems audited with lake build +GeoLean.Wire.Scientific.Claims.PropositionElaboration.",
+    "procedure": "Combine exact coverage and event arguments with logical constructors. Split joint failure into the ordered event references and final risk before applying the original-source equality.",
+    "source": "lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.lean",
+    "task": "GL-W04-A01-CHANGE-09"
   },
   "core_leaf": {
     "audit": {
@@ -112,6 +112,42 @@
   "depends_on": [
     "GL-W04-A01-CHANGE-02"
   ],
+  "event_arguments": {
+    "audit": {
+      "GeoLean.Scientific.Claims.readCoverageOrigin_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Claims.readObject_list_source": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "db2569b686ad623dd741c219a46373846ef036b1",
+    "build_command": "lake build +GeoLean.Wire.Scientific.Claims.ClaimContexts +GeoLean.Wire.Scientific.Claims.PropositionElaboration",
+    "compiled_object_sha256": {
+      "lean/GeoLean/Wire/Scientific/Claims/ClaimContexts.olean": "sha256:1991826b8541ac9dc57f6cb9884c5312f6ec7c95c94175b9a7cb9cb5fd2337fc",
+      "lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.olean": "sha256:5dd86f7d044ebc50e65fe4fbf697376a980cad681e730b266b88e50b5a587e14"
+    },
+    "depends_on": [
+      "GL-W04-A01-CHANGE-07"
+    ],
+    "source_sha256": {
+      "lean/GeoLean/Wire/Scientific/Claims/ClaimContexts.lean": "sha256:177eecf363ba1cd3a220b028227387e5c8d1f973c21b3d3a167ccf14d52f384d",
+      "lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.lean": "sha256:7179644c31443d148fbfb00b3096a25b11cffb9e502a4b44a097b031c80e5daf"
+    },
+    "statement": "An admitted coverage origin preserves the original certificate argument. Ordered argument traversal preserves all reference values in order.",
+    "task": "GL-W04-A01-CHANGE-08"
+  },
   "format": "geolean-local-predicate-decoder/1",
   "guarded_arguments": {
     "audit": {
@@ -183,7 +219,7 @@
     "task": "GL-W04-A01-CHANGE-05"
   },
   "remaining_obligations": [
-    "Exact argument source for coverage origins and ordered event references",
+    "Uniform original source for all non-core and logical proposition branches",
     "Typed predicate elaboration",
     "Candidate correspondence and installed SciCert qualification"
   ],

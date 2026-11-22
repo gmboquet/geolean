@@ -3156,7 +3156,8 @@
     "lean/GeoLean/Wire/Scientific/Claims/ClaimContexts.lean": {
       "source": "research/semantic-bridge/scientific-claims/ClaimContexts.lean",
       "upstream_sha256": "e0eae0572a16fa6a5e384ec0ba321b6a0558d3fa1ae4f54358c8879698c7ece1",
-      "standalone_sha256": "324cf23fc1b1e1a7b92f82e634d7e90fb490b58f7c5dd925351fb999fc95c363"
+      "standalone_sha256": "177eecf363ba1cd3a220b028227387e5c8d1f973c21b3d3a167ccf14d52f384d",
+      "adaptation": "Prove original coverage origin reference identity."
     },
     "lean/GeoLean/Wire/Scientific/Claims/ClaimObjects.lean": {
       "source": "research/semantic-bridge/scientific-claims/ClaimObjects.lean",
@@ -3172,8 +3173,8 @@
     "lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.lean": {
       "source": "research/semantic-bridge/scientific-claims/ClaimTerms.lean",
       "upstream_sha256": "9e64916812040eb82c5684c78608bfed27d99552171f2766702178f2a75193d6",
-      "standalone_sha256": "dfb53d435a329c7d659bab41bfda053110bf311f3350ff9d74b5b095747ee885",
-      "adaptation": "Prove guarded term source and exact type admission. Audit original object and coordinate arguments. Bind aligned candidates to the original vector argument."
+      "standalone_sha256": "7179644c31443d148fbfb00b3096a25b11cffb9e502a4b44a097b031c80e5daf",
+      "adaptation": "Prove guarded term source and exact type admission. Audit original object and coordinate arguments. Bind aligned candidates to the original vector argument. Prove ordered object traversal source identity."
     },
     "lean/GeoLean/Wire/Scientific/Claims/ContextCoherence.lean": {
       "source": "research/semantic-bridge/scientific-claims/ContextCoherence.lean",

@@ -82,6 +82,18 @@ theorem readObject_complete {kind} (reference : TypedRef kind) :
   obtain ⟨wire, valid, matched⟩ := reference
   simp [readObject, objectArgument, valid, matched]
 
+theorem readObject_list_source {kind args} {references : List (TypedRef kind)}
+    (checked : args.mapM (readObject kind) = some references) : args = references.map objectArgument := by
+  induction args generalizing references with
+  | nil =>
+    simp at checked
+    cases checked
+    rfl
+  | cons source rest ih =>
+    simp [List.mapM_cons, Option.bind_eq_some_iff] at checked
+    obtain ⟨_, head, _, tail, rfl⟩ := checked
+    simp only [List.map_cons, readObject_source head, ih tail]
+
 def readCandidate {entries reference} (m : ModelView entries reference) (arg : Argument) : Option (AlignedCandidate m) := do
   let reference ← readObject "vector" arg
   let vector ← resolveVector entries reference
@@ -178,6 +190,7 @@ theorem statementView_original_source {entries reference} (s : StatementView ent
 #print axioms readTerm_accepts_iff
 #print axioms readObject_source
 #print axioms readObject_complete
+#print axioms readObject_list_source
 #print axioms readCoordinate_source
 #print axioms readCandidate_source
 #print axioms checkedTerm_original_type_and_guard
