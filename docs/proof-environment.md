@@ -83,18 +83,21 @@ The fixture reconstructs the seven W07 inputs from the pinned SciCert
 recipe and checks them with Lean's executable evaluator. The following
 command also retains a compositional kernel proof of the whole bundle's
 original bytes, resource bounds, decoded graph, circular-cut root selection,
-and the cut's checked conditional premise. It checks all seven original
-receipts and six altered receipts through the proof builder in dependency
-order.
+and the cut's method derivation. The cut proof independently checks its
+witness, approved environment, declared premises, and conclusion before
+reusing the conditional premise for both inputs. The command checks all
+seven original receipts and six altered receipts through the proof builder
+in dependency order.
 
 ```sh
 python3 tools/replay_assumption_receipt_sources.py --lake "$LAKE" \
   --destination /path/to/new/w07-source-replay
 ```
 
-The generated source and objects record the kernel-checked source binding.
-The receipt outcomes are executable checks. Kernel reduction of the
-complete method derivation for the retained cut remains open.
+The generated source and objects record the kernel-checked source binding
+and cut soundness under its computed assumptions. The receipt outcomes are
+executable checks. A kernel proof identifying the computed assumptions with
+the public receipt's exact singleton list remains open.
 
 `tools/bootstrap_dependencies.py` can populate a new dependency project from the checksum-pinned source archives in [the dependency lock](../provenance/lean-archive-sources.json). Its `--help` lists offline archive seeds and optional precompiled caches.
 
