@@ -725,6 +725,19 @@ theorem ResolvedVariationalTarget.mode_holds {V : Type*} [NormedAddCommGroup V]
     (target : ResolvedVariationalTarget model) : target.mode.Valid target.values :=
   target.mode_valid
 
+/-- Two distinct realized outputs require the explicit set-valued target mode. -/
+theorem ResolvedVariationalTarget.nonunique_requires_setValued {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] {model : VariationalModel V} (target : ResolvedVariationalTarget model)
+    {first second : ℝ} (firstMember : first ∈ target.values) (secondMember : second ∈ target.values)
+    (distinct : first ≠ second) : target.mode = .setValued := by
+  cases mode : target.mode with
+  | unique =>
+    have valid := target.mode_valid
+    rw [mode, TargetMode.Valid] at valid
+    obtain ⟨_, _, unique⟩ := valid
+    exact False.elim (distinct ((unique first firstMember).trans (unique second secondMember).symm))
+  | setValued => rfl
+
 theorem ResolvedVariationalTarget.defined_values {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] (model : VariationalModel V) (output : V →L[ℝ] ℝ)
     (defined : model.problem.Defined) :
@@ -817,6 +830,7 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms ResolvedAffineUnit.point_reading_roundtrip
 #print axioms ResolvedAffineUnit.difference_reading_roundtrip
 #print axioms ResolvedVariationalTarget.mode_holds
+#print axioms ResolvedVariationalTarget.nonunique_requires_setValued
 #print axioms ResolvedVariationalTarget.defined_values
 #print axioms variational_target_transport
 #print axioms substituteReference_nil

@@ -1,11 +1,34 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W38-A02-CHANGE-01"
+    ],
+    "exit_evidence": "An audited nonvacuity theorem for the model solution and output image, with refusal of a model without solutions.",
+    "procedure": "Recover a nonempty output image in both modes. Invert image membership to obtain an actual variational solution, and prove an empty solution set cannot carry a resolved target.",
+    "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "task": "GL-W38-A02-CHANGE-02"
+  },
+  "distinct_output_mode": {
+    "audit": {
+      "GeoLean.General.ResolvedVariationalTarget.nonunique_requires_setValued": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "bfc7f95677e3d6a3d7628ce6dc26e01cb6c20078",
+    "build_command": "lake build +GeoLean.General.ScientificTypes",
+    "compiled_object_sha256": "sha256:53ceab1962bbaedca5970be3e156be36691ea9d6cf01e85c1eb85418f247e7b0",
+    "depends_on": [
       "GL-W38-A02-SCOPE"
     ],
-    "exit_evidence": "An audited theorem tying nonunique realized output to the set-valued declaration, with no candidate-dependent selector.",
-    "procedure": "Invert the admitted target mode. Use the actual image membership and unique-mode witness to force the explicit set-valued branch for distinct outputs.",
     "source": "lean/GeoLean/General/ScientificTypes.lean",
+    "source_sha256": "sha256:b1f3a4520949fad82d4d99c1d4eecfbeb7931740a58e611a575ddf82f834e9ae",
+    "statement": "Two distinct members of the model-defined output image rule out unique target mode and force the explicit set-valued mode.",
     "task": "GL-W38-A02-CHANGE-01"
   },
   "format": "geolean-local-variational-target/1",
