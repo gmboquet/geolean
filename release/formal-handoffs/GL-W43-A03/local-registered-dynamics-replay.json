@@ -1,14 +1,38 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-A03-CHANGE-01"
+      "GL-W43-A03-CHANGE-02"
     ],
-    "exit_evidence": "An owned exact original-byte semantic interface for the W43-A02 typed exchange history.",
-    "procedure": "Implement the finite exchange original wire decoder for the complete ordered keys, actual consumed states and full checkpoint output. Keep the selected model and tolerance outside the submitted document.",
+    "exit_evidence": "Original ODE replay and certificate preserving the complete independently selected model and conditional continuous scope.",
+    "procedure": "Connect the native affine forced multirate original-history decoder and final enclosure proof to independent model, schedule, initial states, forcing and observations. Compare counted series, stages and microsteps against the common budget.",
     "source": "lean/GeoLean/Dynamics/RegisteredReplay.lean",
-    "task": "GL-W43-A03-CHANGE-02"
+    "task": "GL-W43-A03-CHANGE-03"
   },
   "format": "geolean-local-registered-dynamics-replay/1",
+  "original_coupled_exchange_wire": {
+    "audit": {
+      "GeoLean.Dynamics.RegisteredReplay.decoded_exchange_original": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "8f6e93142aab9158832aec8a64483b5691252dcb",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43RegisteredExchangeWire.olean PROJECT/lean/GeoLean/Dynamics/RegisteredReplay.lean",
+    "compiled_object_sha256": "sha256:4bb93e9ac4370a6a75e717ed357783984f85c7d7b730905fa187236922c372f6",
+    "depends_on": [
+      "GL-W43-A03-CHANGE-01",
+      "GL-W43-A02-CHANGE-05"
+    ],
+    "source": "lean/GeoLean/Dynamics/RegisteredReplay.lean",
+    "source_sha256": "sha256:78d4698603eca58152d696414bd20deb9ffbd50c2c7111851f30f3ccf4d8ac51",
+    "statement": "The owned original-byte parser reconstructs the exact exchange key sequence, consumed and produced fields, and every reported checkpoint and discrepancy channel. The approved model and maximum error remain independent verifier inputs.",
+    "task": "GL-W43-A03-CHANGE-02"
+  },
   "owned_original_and_workload_caps": {
     "audit": {
       "GeoLean.Dynamics.RegisteredReplay.Budget.acceptsBytes_exact": {
