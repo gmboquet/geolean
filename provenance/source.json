@@ -3040,7 +3040,8 @@
     "lean/GeoLean/Wire/Graph/EnvelopeCodec.lean": {
       "source": "research/semantic-bridge/reference-graph/EnvelopeCodec.lean",
       "upstream_sha256": "53ecf43cd015263c33795c961e5876b36cedfe026261c03302ae38dd72ba15f6",
-      "standalone_sha256": "132bd789266ac0044f53ad64d93196c1dc0770431ef0c983bafa58cefb5b9f63"
+      "standalone_sha256": "81e31542e23bfbc21a47df0db5b48e005e2b8248023b7652320508aae9596542",
+      "adaptation": "Prove exact extracted source and validity for checked decoding."
     },
     "lean/GeoLean/Wire/Graph/EnvelopeTypes.lean": {
       "source": "research/semantic-bridge/reference-graph/EnvelopeTypes.lean",

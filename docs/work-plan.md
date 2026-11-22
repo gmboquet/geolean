@@ -282,11 +282,15 @@ formal consumers and preserve original theorem statements and provenance.
   the checked imports and the scope of the guard, context, and effect
   premises. The candidate handoff remains open.
 - `GL-W38-A01-SCOPE` selects proposition syntax fuel and its original
-  checked-decoder result. `GL-W38-A01-CHANGE-01` proves the exact accepted
-  result in `lean/GeoLean/Wire/Graph/EnvelopeCodec.lean`: successful
-  extraction, equal source encoding, and a valid constructed value.
-  Preserve the existing soundness and completeness interfaces and audit
-  the stronger theorem before proving the proposition fuel bound.
+  checked-decoder result. `GL-W38-A01-CHANGE-01` proves that checked
+  acceptance gives exactly the extracted value, its source encoding, and
+  its validity proof. Existing soundness and completeness use this result.
+- `GL-W38-A01-CHANGE-02` uses `checkedDecode_exact` in
+  `lean/GeoLean/Wire/Scientific/Claims/ClaimCompleteness.lean`. Invert the
+  successful extraction of a valid encoded proposition to prove that its
+  syntax height is below the supplied fuel. Handle child lists, implications,
+  and quantified bodies. Build `+GeoLean.Wire.Scientific.Claims.ClaimCompleteness`
+  and audit the resulting decoder equivalence.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
