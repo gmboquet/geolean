@@ -22,15 +22,6 @@
   "build_command": "lake build +GeoLean.Wire.Scientific.Claims.ClaimCompleteness",
   "compiled_object_sha256": "sha256:758e0264b7682b27e00fbdbe98c7951d49dcedbb136f2814159562f748bb68db",
   "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
-  "continuation": {
-    "depends_on": [
-      "GL-W04-A01-CHANGE-10"
-    ],
-    "exit_evidence": "Audited executable noninterference theorems for typed terms and decoded source terms.",
-    "procedure": "Combine denote_noninterference and safe_noninterference, and apply the result to decoded original wire terms.",
-    "source": "lean/GeoLean/Wire/Scientific/Terms.lean",
-    "task": "GL-W04-A01-CHANGE-11"
-  },
   "core_leaf": {
     "audit": {
       "GeoLean.Scientific.Claims.buildExpLower_source": {
@@ -181,6 +172,42 @@
     "statement": "An accepted guarded argument preserves its exact source. It is admitted precisely when the wire decoder returns the requested type and the guard discharger succeeds.",
     "task": "GL-W04-A01-CHANGE-04"
   },
+  "information_flow": {
+    "audit": {
+      "GeoLean.Scientific.decoded_evaluation_noninterference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.evaluate_noninterference": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "20d7fd4b33dce13cc2358927f09d43e9b91fc0b7",
+    "build_command": "lake build +GeoLean.Wire.Scientific.TermWire",
+    "compiled_object_sha256": {
+      "lean/GeoLean/Wire/Scientific/TermWire.olean": "sha256:49c96d3dac369d33bc894d9662c5f9a1e13dfcf8d807442aa889ea5deaaaf4b1",
+      "lean/GeoLean/Wire/Scientific/Terms.olean": "sha256:a735beb40477067d017783c9b63964df93c8b5b3d3c57bc18af1952a0951ca69"
+    },
+    "depends_on": [
+      "GL-W04-A01-CHANGE-10"
+    ],
+    "source_sha256": {
+      "lean/GeoLean/Wire/Scientific/TermWire.lean": "sha256:dd7f5c9a520e3df637a85bc2c216c4de2cbcb9dd02774a0ee314ba3206fca331",
+      "lean/GeoLean/Wire/Scientific/Terms.lean": "sha256:f550d3478f07f3820cf94376ad752c677bfe84f128595f4244a60adab3dccf04"
+    },
+    "statement": "Typed terms and checked original wire terms give identical Option results in related environments when the terms satisfy the permitted effect bound. The equality covers guard failure and returned values.",
+    "task": "GL-W04-A01-CHANGE-11"
+  },
   "predicate_fixture": {
     "audit": {
       "GeoLean.PredicateWireRegistryFixture.guarded_exp_invalid_terms_refused": {
@@ -314,7 +341,6 @@
     "task": "GL-W04-A01-CHANGE-05"
   },
   "remaining_obligations": [
-    "Source-bound executable information-flow theorem",
     "Global fuel adequacy for richer scientific contexts",
     "Candidate correspondence and installed SciCert qualification"
   ],

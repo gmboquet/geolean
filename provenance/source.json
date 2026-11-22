@@ -3464,13 +3464,14 @@
     "lean/GeoLean/Wire/Scientific/TermWire.lean": {
       "source": "research/semantic-bridge/scientific-ir/ScientificTermWire.lean",
       "upstream_sha256": "9302ca5e16788f5c001358ae924f198810b4b150d2208779020b40be04cfabd3",
-      "standalone_sha256": "e01c2bcf9667410c8d9c3f154480e7c2ac3b72a4aa9a8ac2b671eb32bb805fce",
-      "adaptation": "Prove exact wire typing acceptance and decoding fuel adequacy. Prove that unregistered call symbols fail closed."
+      "standalone_sha256": "dd7f5c9a520e3df637a85bc2c216c4de2cbcb9dd02774a0ee314ba3206fca331",
+      "adaptation": "Prove exact wire typing acceptance and decoding fuel adequacy. Prove that unregistered call symbols fail closed. Prove executable information-flow preservation."
     },
     "lean/GeoLean/Wire/Scientific/Terms.lean": {
       "source": "research/semantic-bridge/scientific-ir/ScientificTerms.lean",
       "upstream_sha256": "8991ddb275d99c6e286a58e9ee082e45a966b408b1178cc0b519f1e1370190e2",
-      "standalone_sha256": "7a0c99adad11d946a3ce47405c0a58496b04a11605e4a71fac31860a6d68d370"
+      "standalone_sha256": "f550d3478f07f3820cf94376ad752c677bfe84f128595f4244a60adab3dccf04",
+      "adaptation": "Prove executable information-flow preservation."
     },
     "lean/GeoLean/Wire/Scientific/TypeWire.lean": {
       "source": "research/semantic-bridge/scientific-ir/ScientificTypeWire.lean",

@@ -119,7 +119,18 @@ theorem safe_noninterference {K Γ τ} {ρ η : Env K Γ} {P : Source → Prop}
     obtain ⟨hc,ha⟩ := bound_pair hca
     simp only [Safe,ic hc,ia ha,ib hb]
 
+/-- An admitted effect bound preserves both guard failure and the returned value
+    when the environments agree on all permitted sources. -/
+theorem evaluate_noninterference {K Γ τ} {ρ η : Env K Γ} {permitted : Source → Prop}
+    (related : Related permitted ρ η) (term : Term Γ τ) (bound : EffectBound term permitted) :
+    evaluate ρ term = evaluate η term := by
+  have guards := safe_noninterference related term bound
+  by_cases safe : Safe ρ term
+  · simp [evaluate, safe, guards.mp safe, denote_noninterference related term bound]
+  · simp [evaluate, safe, mt guards.mpr safe]
+
 #print axioms evaluate_exact
 #print axioms denote_noninterference
 #print axioms safe_noninterference
+#print axioms evaluate_noninterference
 end GeoLean.Scientific

@@ -245,12 +245,9 @@ formal consumers and preserve original theorem statements and provenance.
   `exp_lower/v1` examples reject a dimensional argument and an unsafe
   divisor, and admit guarded dimensionless arguments.
   [Predicate wire fixture](../tests/lean/accept/PredicateWireRegistry.lean)
-- `GL-W04-A01-CHANGE-11` closes the term evaluation side of information
-  flow. In `lean/GeoLean/Wire/Scientific/Terms.lean`, use
-  `denote_noninterference` and `safe_noninterference` to prove equal
-  executable outcomes under related environments and an explicit effect
-  bound. Specialize the proof to decoded source terms in `TermWire.lean`.
-  Build `+GeoLean.Wire.Scientific.TermWire` and audit both theorems.
+- `GL-W04-A01-CHANGE-11` proves `evaluate_noninterference` and its
+  decoded-source instance. Related environments produce the same guard
+  failure or value whenever the term's effects satisfy the stated bound.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect
