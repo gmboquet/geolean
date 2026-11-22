@@ -72,6 +72,38 @@
     "statement": "The computed rational width and exact overlap length are the Lebesgue measures of the actual half-open cells and their intersection. The finite weights are derived from those exact original endpoint coordinates.",
     "task": "GL-W42-SCI01-CHANGE-03"
   },
+  "actual_restricted_source_integral_per_receiver": {
+    "audit": {
+      "GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.conserves_real_integral": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.receiver_integrates_donor": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a46d1492e7d63d221000013849bbd99f95a5dc9a",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W42LocalReceiverIntegral.olean PROJECT/lean/GeoLean/FEM/ConservativeCellTransfer.lean",
+    "compiled_object_sha256": "sha256:f8b1cac30632bdea242f4fdd56654d7b59fe93b411281b778d33781b77512a65",
+    "depends_on": [
+      "GL-W42-SCI01-CHANGE-05"
+    ],
+    "source": "lean/GeoLean/FEM/ConservativeCellTransfer.lean",
+    "source_sha256": "sha256:62a21d6cd2b70ef294348d3dab24a086b7b648562b0436ce966b3006555abb2d",
+    "statement": "For every actual selected receiver cell, the integral of the donor's piecewise field restricted to that cell equals its real measure times the checked exact remap average. The actual local projection is stronger than global conservation.",
+    "task": "GL-W42-SCI01-CHANGE-06"
+  },
   "checked_exact_original_cell_and_receiver_fields": {
     "audit": {
       "GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.check_accepts": {
@@ -106,12 +138,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W42-SCI01-CHANGE-05"
+      "GL-W42-SCI01-SCOPE",
+      "GL-W42-SCI01-CHANGE-06"
     ],
-    "exit_evidence": "The actual local overlap integral is exactly represented by the checked receiver mean, independently of the separate modeling-error premises.",
-    "procedure": "Restrict the donor field's measure to each actual receiver cell and relate its integral to the computed receiver average and width.",
-    "source": "lean/GeoLean/FEM/ConservativeCellTransfer.lean",
-    "task": "GL-W42-SCI01-CHANGE-06"
+    "exit_evidence": "An exact real geometry fixture with receiver means 2, 4 and 6, mass 8 and separate local evidence.",
+    "procedure": "Check independently selected two donor cells and three receiver cells with an interior cut crossing the donor boundary. Prove exact receiver values, global real mass, actual middle restricted integral, and one independently justified local error allowance.",
+    "source": "tests/lean/accept/ConservativeCellTransfer.lean",
+    "task": "GL-W42-SCI01-FIXTURE-POSITIVE"
   },
   "exact_remap_conservation_and_nonnegative_field": {
     "audit": {
