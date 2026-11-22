@@ -1485,9 +1485,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W42-SCI01-CHANGE-03` uses CHANGE-02. The actual half-open
   cell widths and intersections realize the computed rational overlap
   measures.
-- `GL-W42-SCI01-CHANGE-04` uses CHANGE-03. Bind the independent grids,
-  exact source field, disjoint cell rosters and balanced geometry before
-  checking the receiver field.
+- `GL-W42-SCI01-CHANGE-04` uses CHANGE-03. Check both independently
+  selected original grids, exact field and complete overlap partitions.
+  The full reported receiver field must match the derived values.
+- `GL-W42-SCI01-CHANGE-05` uses CHANGE-04. Recover actual disjoint
+  half-open cells and conserve the integral of the piecewise field.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
