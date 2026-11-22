@@ -1017,8 +1017,11 @@ formal consumers and preserve original theorem statements and provenance.
   CHANGE-18. Both inverse relations hold for the existing registered
   real clocks. The values agree with the exact rational acquisitions.
 - `GL-W38-E2E01-CHANGE-20` depends on CHANGE-17 and CHANGE-19.
-  Prove exact closed-window transport between the two real clocks
-  from the original positive scale and endpoint conversions.
+  The positive real calendar map sends the entire closed source window
+  to precisely the interval between its exact model-clock endpoints.
+- `GL-W38-E2E01-CHANGE-21` depends on CHANGE-14, CHANGE-19 and
+  CHANGE-20. Prove actual uncertainty-measure pushforward round trips
+  through the two registered real time conversions.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.

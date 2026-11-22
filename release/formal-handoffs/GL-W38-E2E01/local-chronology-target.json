@@ -90,13 +90,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-E2E01-CHANGE-17",
-      "GL-W38-E2E01-CHANGE-19"
+      "GL-W38-E2E01-CHANGE-14",
+      "GL-W38-E2E01-CHANGE-19",
+      "GL-W38-E2E01-CHANGE-20"
     ],
-    "exit_evidence": "The actual mapped support is exactly the closed interval of the two calibrated endpoint transforms.",
-    "procedure": "Use the admitted positive scale and inverse map to prove exact real closed-window translation from the selected calendar endpoints onto model time.",
+    "exit_evidence": "A supplied real chronological measure and its calibrated model-time pushforward recover each other exactly under the registered inverse map.",
+    "procedure": "Use measurability and both exact real inverses to prove both uncertainty-law pushforward round trips.",
     "source": "lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean",
-    "task": "GL-W38-E2E01-CHANGE-20"
+    "task": "GL-W38-E2E01-CHANGE-21"
   },
   "exact_original_group_shared_draw_fixture": {
     "audit": {
@@ -775,6 +776,39 @@
     "source_sha256": "sha256:cc9a793853d9c31f828a6f60a5ea845c1e2e56ce773a31ebbb42f56943118881",
     "statement": "The exact registered origin and scale define an actual real model/calendar map with inverse in both directions. Exact rational acquisitions cast to that same map.",
     "task": "GL-W38-E2E01-CHANGE-19"
+  },
+  "registered_real_model_time_window_image": {
+    "audit": {
+      "GeoLean.Dynamics.ForcedSharedAgeSupport.Group.modelTimeAtCalendarReal_image_closed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ForcedSharedAgeSupport.Group.modelTimeAtCalendarReal_strictMono": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c4c78d78f389a2cfdedcf41fab3f0f17e01842a6",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38RealModelClockWindow.olean PROJECT/lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean",
+    "compiled_object_sha256": "sha256:daf38c569c926e6c137ecb02a016cab16d2894dd9d0f291c9ef6dc572ee2fdcc",
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-17",
+      "GL-W38-E2E01-CHANGE-19"
+    ],
+    "source": "lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean",
+    "source_sha256": "sha256:ee199251528a226bbe1ea3111edc9983459a6b3b0bed70dcdccf5a4185a7d8c3",
+    "statement": "For the registered strictly positive clock scale, the real calendar closed-window image is precisely the closed model-time window between the two exact mapped endpoints.",
+    "task": "GL-W38-E2E01-CHANGE-20"
   },
   "remaining_obligations": [
     "Actual observation support and group law on the complete accepted original roster",
