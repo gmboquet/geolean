@@ -624,6 +624,21 @@ theorem TensorType.apply_add (tensor : TensorType) (matrix : tensor.Carrier)
   funext i
   simp only [TensorType.apply, Pi.add_apply, mul_add, Finset.sum_add_distrib]
 
+/-- Apply the tensor to an actual value of the checked vector input type. -/
+def TensorType.contractValue (tensor : TensorType) (vector : VectorType)
+    (frame : tensor.columnFrame = vector.frame) (domain : tensor.columnDomain = vector.domain)
+    (extent : tensor.columns = vector.length) (matrix : tensor.Carrier) (value : vector.Carrier) :
+    (tensor.contract vector frame domain extent).Carrier :=
+  tensor.apply matrix (fun index => value (Fin.cast extent index))
+
+theorem TensorType.contractValue_coordinate (tensor : TensorType) (vector : VectorType)
+    (frame : tensor.columnFrame = vector.frame) (domain : tensor.columnDomain = vector.domain)
+    (extent : tensor.columns = vector.length) (matrix : tensor.Carrier) (value : vector.Carrier)
+    (row : Fin tensor.rows) :
+    tensor.contractValue vector frame domain extent matrix value row =
+      ∑ column : Fin tensor.columns, matrix row column * value (Fin.cast extent column) :=
+  rfl
+
 /-- A rectangular domain denotes a subset of its frame's rational coordinates. -/
 structure RectangularDomain (frame : CoordinateFrame) where
   lower : Fin frame.spatialDimension → ℚ
@@ -919,6 +934,7 @@ theorem ClosedContextIngress.obligation_source_exact (ingress : ClosedContextIng
 #print axioms rationalDimension_product
 #print axioms TensorType.apply_zero
 #print axioms TensorType.apply_add
+#print axioms TensorType.contractValue_coordinate
 #print axioms RectangularDomain.mem_membership
 #print axioms PhysicalChart.coordinateVector_zero
 #print axioms ResolvedAffineUnit.point_valid
