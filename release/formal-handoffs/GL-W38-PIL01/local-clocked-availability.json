@@ -1,0 +1,26 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W38-PIL01-SCOPE"
+    ],
+    "exit_evidence": "The checker preserves original issue, input and target chronology and refuses a distinct clock or wrong availability order.",
+    "procedure": "Define source-indexed role-typed milestones with an explicit original forward clock. Implement the exact bounded same-clock comparison for original forecast chronology and prove the full admission equivalence.",
+    "source": "lean/GeoLean/General/AuthorityEffects.lean",
+    "task": "GL-W38-PIL01-CHANGE-01"
+  },
+  "format": "geolean-local-formal-scope/0.1",
+  "remaining_obligations": [
+    "Scientifically selected clock map, timestamp originals and chronological custody proofs",
+    "Host enforcement, original held-out data and installed independent candidate",
+    "Other typed pilot model, time, unit and coupling contracts"
+  ],
+  "scope": {
+    "base_revision": "139aaefbbca77f250e81afe62117a7b4cadbb1e5",
+    "input_contract": "W38-PIL01 exact declared milestone, original identity, clock identity and rational forward coordinate",
+    "obligation": "Retain the distinct milestone roles and exact common clock. Check the input is available by issue and the selected target first becomes available after issue.",
+    "selection": "The original forecast issue, input availability and target availability chronology.",
+    "source": "lean/GeoLean/General/AuthorityEffects.lean",
+    "source_sha256": "sha256:3fa83dcd370035423d9c96ec9674b964d96b525873ded75979740266a510782c",
+    "task": "GL-W38-PIL01-SCOPE"
+  }
+}

@@ -925,6 +925,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-LANG01-CHANGE-05` depends on CHANGE-03 and CHANGE-04.
   Extend the typed context fixture with the original source span and
   independently reverse that span without modifying the expression.
+- `GL-W38-PIL01-SCOPE` selects exact formal forecast-issue,
+  input-availability, and target-availability chronology. The
+  host's custody and authenticated clock evidence remain separate inputs.
+  [Clocked availability scope](../release/formal-handoffs/GL-W38-PIL01/local-clocked-availability.json)
+- `GL-W38-PIL01-CHANGE-01` depends on SCOPE. In
+  `General/AuthorityEffects.lean`, define the distinct source-indexed
+  milestone roles on an explicit clock and prove exact same-clock
+  availability ordering for the selected forecast chronology.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
