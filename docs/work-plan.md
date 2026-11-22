@@ -1761,9 +1761,11 @@ formal consumers and preserve original theorem statements and provenance.
   source-to-reservoir link. Keep exact clock, lag, original pulse and
   in-flight stock separate from the two settled reservoirs.
   [Bidirectional transport scope](../release/formal-handoffs/GL-W43-PIL01/local-two-reservoir-transit.json)
-- `GL-W43-PIL01-CHANGE-01` uses SCOPE. Prove conservation during
-  both actual dispatch and exact matching delivery, counting all
-  in-flight mass.
+- `GL-W43-PIL01-CHANGE-01` uses SCOPE. Dispatch and exact receipt
+  conserve settled and original in-flight mass in each direction.
+- `GL-W43-PIL01-CHANGE-02` uses CHANGE-01. Bind the two selected
+  routes and positive exact lags. Require enough stock, fresh
+  dispatch and matched outstanding receipt on the actual clock.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

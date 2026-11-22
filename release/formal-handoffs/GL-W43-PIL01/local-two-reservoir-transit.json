@@ -1,11 +1,61 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W43-PIL01-CHANGE-01"
+    ],
+    "exit_evidence": "Exact event model with matching original pulses and runnable local admission predicates.",
+    "procedure": "Admit a source-bound pulse only under the exact selected route, positive lag and actual ordered clock. Enforce available sending stock, fresh dispatch identity, an outstanding exact receipt and no skipped due delivery. Prove step conservation and nonnegativity.",
+    "source": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+    "task": "GL-W43-PIL01-CHANGE-02"
+  },
+  "exact_dispatch_and_delivery_conservation": {
+    "audit": {
+      "GeoLean.Dynamics.TwoReservoirTransit.Inventory.deliver_conserves": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Inventory.launch_conserves": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Stocks.credit_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Stocks.debit_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "aae7ad1deb6fa19c63d0ffecfc3bd5ba2bf2ea6a",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43TransitMass.olean PROJECT/lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+    "compiled_object_sha256": "sha256:97825065d51d43409015b68275bf56423db493c4f4449ca2316e8912f7a5d8c2",
+    "depends_on": [
       "GL-W43-PIL01-SCOPE"
     ],
-    "exit_evidence": "Exact whole-ledger mass conserved at each transport event, including in-flight stock.",
-    "procedure": "Implement exact debit, in-flight cargo, and delivery of distinct source-bound pulses in both directions. Prove conservation at launch and matching receipt.",
     "source": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+    "source_sha256": "sha256:99ac3376e3dddae21c06cc35fc67a1f3c2767aa55b596dc836df24c831370ffb",
+    "statement": "Both directions preserve the exact mass of settled stocks plus outstanding original cargo. A dispatch moves its actual amount out of its source stock into transit. A receipt moves that exact outstanding pulse into its designated destination.",
     "task": "GL-W43-PIL01-CHANGE-01"
   },
   "format": "geolean-local-two-reservoir-transit/1",
