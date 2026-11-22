@@ -138,6 +138,24 @@
     "source_sha256": "sha256:8e8725e09db87ffcf273a0347278b294f98eef7f22f936af8159a56cee56be4f",
     "task": "GL-W38-A04-CHANGE-20"
   },
+  "actual_p1_h1_matrix_resolution": {
+    "base_revision": "3cf6c998a9416d606c83892bb8b6bc7effe94fd5",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-27",
+      "GL-W38-A04-CHANGE-28"
+    ],
+    "matrix_resolution": {
+      "command": "lake env lean -j 1 --tstack=65536 -o W38DeclarationMatrixH1.olean tests/lean/accept/DeclarationRootMatrix.lean",
+      "constructors": 21,
+      "declarations_adapters_and_roots_resolved": 134,
+      "diagnostic_sha256": "sha256:6bff0f9814b7c1fa2f66cd4799e06fe022c936b672909056d3fe04c82b3c9427",
+      "fixture_sha256": "sha256:eca1ca582854f26b0d4120eb4413c4013a98405c614b92770ad32f1a63ab5cda",
+      "matrix_sha256": "sha256:67b944a36e9dcfde669956abb84525d637c93834dda3698efa5efde00b891174",
+      "object_sha256": "sha256:47bb0013b041e90a9dd3a4e54112700f3046a22bddec9753f72d26fe4ee45711"
+    },
+    "scope": "The function-space and norm rows resolve the actual P1 H1 state, its weak gradient and exact measure-backed L\u00b2 value norm.",
+    "task": "GL-W38-A04-CHANGE-29"
+  },
   "actual_spatial_residual": {
     "audit": {
       "GeoLean.General.SteadyConservation.spatial_residual_iff": {
@@ -387,13 +405,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-27",
-      "GL-W38-A04-CHANGE-28"
+      "GL-W38-A04-CHANGE-12",
+      "GL-W38-A04-CHANGE-29",
+      "GL-W38-A01-CHANGE-68"
     ],
-    "exit_evidence": "The expanded matrix resolves each new qualified P1 H1 consumer and records its original case and remaining assumptions.",
-    "procedure": "Add the actual checked P1 H1 state and measure-backed norm to the function-space and norm declaration rows. Resolve every Lean name and keep the separate Dirichlet completion and installed selection premises visible.",
-    "source": "tests/lean/accept/DeclarationRootMatrix.lean",
-    "task": "GL-W38-A04-CHANGE-29"
+    "exit_evidence": "The audited law produces a genuine PMF for each original typed parameter and returns exactly the selected mass at every original typed sample.",
+    "procedure": "Use Mathlib's finite-support PMF construction on the original checked rational sample carrier. Require original selected nonnegative weights with sum one and zero outside the selected support. Preserve the actual parameter index and original mass values.",
+    "source": "lean/GeoLean/General/SourceCorrespondence.lean",
+    "task": "GL-W38-A04-CHANGE-30"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",
