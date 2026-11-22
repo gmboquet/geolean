@@ -4,11 +4,13 @@ import Mathlib.Dynamics.Ergodic.AddCircle
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.Tactic
+import GeoLean.General.ScientificTypes
 
 /-! Distinct exact trajectory, law and finite-window targets on the unit circle. -/
 namespace GeoLean.Dynamics.DoublingHorizon
 
 open Function Set MeasureTheory
+open GeoLean.General (SourceIndex)
 
 attribute [local instance] Real.fact_zero_lt_one
 
@@ -159,6 +161,169 @@ theorem Window.firstCrossing_sound (window : Window) {initial : ℚ} (admitted :
     have missing := List.findIdx?_eq_none_iff.mp found _ (List.getElem_mem present)
     exact_mod_cast (lt_of_not_ge (fun ge => Bool.false_ne_true (missing.symm.trans (decide_eq_true ge))))
 
+inductive Target where
+  | sameInitial (initial : ℚ)
+  | uniformMean
+  | finiteHistory (initial : ℚ) (window : Window)
+  | firstCrossing (initial threshold : ℚ) (window : Window)
+  deriving DecidableEq
+
+inductive Authority where
+  | exactOrbit
+  | invariantProbability
+  | exactHistory
+  | exactCrossing
+  | nearbyShadowing
+  | stabilityTrend
+  deriving DecidableEq
+
+def Target.authority : Target → Authority
+  | .sameInitial _ => .exactOrbit
+  | .uniformMean => .invariantProbability
+  | .finiteHistory .. => .exactHistory
+  | .firstCrossing .. => .exactCrossing
+
+inductive Transient where
+  | retainFromInitial
+  | dropBefore (step : ℕ)
+  | notApplicable
+  deriving DecidableEq
+
+def Window.transient (window : Window) : Transient :=
+  if window.first = 0 then .retainFromInitial else .dropBefore window.first
+
+def Target.transient : Target → Transient
+  | .sameInitial _ => .retainFromInitial
+  | .uniformMean => .notApplicable
+  | .finiteHistory _ window | .firstCrossing _ _ window => window.transient
+
+inductive LawStatus where
+  | noStationarityAssumed
+  | uniformInvariant
+  | mixingRateClaimed
+  deriving DecidableEq
+
+def Target.lawStatus : Target → LawStatus
+  | .uniformMean => .uniformInvariant
+  | _ => .noStationarityAssumed
+
+inductive Metric where
+  | exactAngle
+  | absoluteError
+  deriving DecidableEq
+
+def Target.Admissible (target : Target) (maximumSteps : ℕ) : Prop :=
+  match target with
+  | .sameInitial initial => initial = 0
+  | .uniformMean => True
+  | .finiteHistory initial window =>
+    initial ∈ Ico 0 1 ∧ 0 < window.count ∧ window.first + window.count ≤ maximumSteps
+  | .firstCrossing initial threshold window =>
+    initial ∈ Ico 0 1 ∧ threshold ∈ Icc 0 1 ∧ 0 < window.count ∧ window.first + window.count ≤ maximumSteps
+
+instance (target : Target) (maximumSteps : ℕ) : Decidable (target.Admissible maximumSteps) := by
+  cases target <;> simp only [Target.Admissible, mem_Ico, mem_Icc] <;> infer_instance
+
+structure Declaration where
+  model : SourceIndex
+  observable : SourceIndex
+  initialOrLaw : SourceIndex
+  assumptions : SourceIndex
+  target : Target
+  metric : Metric
+  transient : Transient
+  lawStatus : LawStatus
+  authority : Authority
+  deriving DecidableEq
+
+inductive Report where
+  | constantOrbit (value : ℚ)
+  | angularMean (value : ℚ)
+  | history (values : List ℚ)
+  | firstHit (offset : Option ℕ)
+  deriving DecidableEq
+
+def Target.report : Target → Report
+  | .sameInitial _ => .constantOrbit 0
+  | .uniformMean => .angularMean (1 / 2)
+  | .finiteHistory initial window => .history (window.history initial)
+  | .firstCrossing initial threshold window => .firstHit (window.firstCrossing initial threshold)
+
+def Report.Sound : Report → Target → Prop
+  | .constantOrbit value, .sameInitial initial =>
+    ∀ step : ℕ, angle (advance^[step] ((initial : ℝ) : UnitAddCircle)) = (value : ℝ)
+  | .angularMean value, .uniformMean =>
+    uniform univ = 1 ∧ MeasurePreserving advance uniform uniform ∧
+      (∫ point, angle point ∂uniform) = (value : ℝ)
+  | .history values, .finiteHistory initial window =>
+    values.length = window.count ∧ ∀ offset (inside : offset < values.length),
+      (values[offset] : ℝ) = angle (advance^[window.first + offset] ((initial : ℝ) : UnitAddCircle))
+  | .firstHit offset, .firstCrossing initial threshold window => window.CrossingSound initial threshold offset
+  | _, _ => False
+
+theorem Target.report_sound {target : Target} {maximumSteps : ℕ} (admitted : target.Admissible maximumSteps) :
+    target.report.Sound target := by
+  cases target with
+  | sameInitial initial =>
+    have zero : initial = 0 := admitted
+    subst initial
+    intro step
+    simpa only [Rat.cast_zero, AddCircle.coe_zero] using zero_trajectory step
+  | uniformMean =>
+    exact ⟨uniform_total, uniform_invariant, by simpa only [Rat.cast_div, Rat.cast_one, Rat.cast_ofNat]
+      using uniform_angular_mean⟩
+  | finiteHistory initial window =>
+    exact ⟨window.history_length initial, fun _ inside => window.history_angle admitted.1 inside⟩
+  | firstCrossing initial threshold window =>
+    exact window.firstCrossing_sound admitted.1 threshold
+
+structure Packet where
+  declaration : Declaration
+  report : Report
+  deriving DecidableEq
+
+structure Certificate (selected : Declaration) (packet : Packet) (maximumSteps : ℕ) : Type where
+  exact_scope : packet.declaration = selected
+  admitted : selected.target.Admissible maximumSteps
+  exact_metric : selected.metric = .exactAngle
+  exact_transient : selected.transient = selected.target.transient
+  exact_law : selected.lawStatus = selected.target.lawStatus
+  exact_authority : selected.authority = selected.target.authority
+  exact_report : packet.report = selected.target.report
+
+theorem Certificate.mathematical_result {selected : Declaration} {packet : Packet} {maximumSteps : ℕ}
+    (certificate : Certificate selected packet maximumSteps) : packet.report.Sound selected.target := by
+  rw [certificate.exact_report]
+  exact Target.report_sound certificate.admitted
+
+inductive Failure where
+  | scopeMismatch
+  | inadmissibleTarget
+  | metricMismatch
+  | transientMismatch
+  | lawMismatch
+  | authorityMismatch
+  | reportMismatch
+  deriving DecidableEq, Repr
+
+def check (selected : Declaration) (packet : Packet) (maximumSteps : ℕ) :
+    Except Failure (Certificate selected packet maximumSteps) :=
+  if scope : packet.declaration = selected then
+    if admitted : selected.target.Admissible maximumSteps then
+      if metric : selected.metric = .exactAngle then
+        if transient : selected.transient = selected.target.transient then
+          if law : selected.lawStatus = selected.target.lawStatus then
+            if authority : selected.authority = selected.target.authority then
+              if report : packet.report = selected.target.report then
+                .ok ⟨scope, admitted, metric, transient, law, authority, report⟩
+              else .error .reportMismatch
+            else .error .authorityMismatch
+          else .error .lawMismatch
+        else .error .transientMismatch
+      else .error .metricMismatch
+    else .error .inadmissibleTarget
+  else .error .scopeMismatch
+
 #print axioms angle_real
 #print axioms angle_measurable
 #print axioms rational_advance_exact
@@ -170,5 +335,7 @@ theorem Window.firstCrossing_sound (window : Window) {initial : ℚ} (admitted :
 #print axioms uniform_mean_after_iterate
 #print axioms Window.history_angle
 #print axioms Window.firstCrossing_sound
+#print axioms Target.report_sound
+#print axioms Certificate.mathematical_result
 
 end GeoLean.Dynamics.DoublingHorizon
