@@ -1538,7 +1538,8 @@
     "lean/GeoLean/Statistics/ChronologyOriginals.lean": {
       "source": "scicert/proofs/SciCert/Statistics/ChronologyOriginals.lean",
       "upstream_sha256": "4fcb71a4cb6d7dd01c2a9291819fbc990bebd3641f60b0d13deefa23966969ce",
-      "standalone_sha256": "5acc41c6837e2b49738d2c45c10f62b740a3d8f9107c0bce99b215fa9cc3db1d"
+      "standalone_sha256": "cb7f21d1e1b328a6855ca58a08a20d28e0ffaab5925c2ea7faa44859a3ec1d61",
+      "adaptation": "Bind real age-depth order to exact original segment acceptance and repair inherited reserved identifiers and roster branch syntax."
     },
     "lean/GeoLean/Statistics/CombinationRank.lean": {
       "source": "scicert/proofs/SciCert/Statistics/CombinationRank.lean",

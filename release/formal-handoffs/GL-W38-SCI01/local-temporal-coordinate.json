@@ -358,12 +358,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-SCI01-CHANGE-13"
+      "GL-W38-SCI01-CHANGE-13",
+      "GL-W38-SCI01-CHANGE-14"
     ],
-    "exit_evidence": "The audited proof binds actual age order to the accepted original segment throughout its exact registered parameter domain.",
-    "procedure": "Invert the existing original affine segment admission. Retain both source age endpoints and their original ordered checks, and apply the real support-wide theorem to the accepted segment.",
-    "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
-    "task": "GL-W38-SCI01-CHANGE-14"
+    "exit_evidence": "A named theorem proves actual strict chronological order between distinct affine endpoints on the entire original support.",
+    "procedure": "Prove the strict analogue of the endpoint ordering lemma for an actual positive gap throughout the exact real interval. Use both original strict inequalities and no uniform date assumption.",
+    "source": "lean/GeoLean/Statistics/ChronologyAffineCells.lean",
+    "task": "GL-W38-SCI01-CHANGE-15"
   },
   "exact_temporal_measure_pushforward": {
     "audit": {
@@ -408,6 +409,38 @@
     "task": "GL-W38-SCI01-CHANGE-05"
   },
   "format": "geolean-local-formal-scope/0.1",
+  "original_accepted_segment_real_age_order": {
+    "audit": {
+      "GeoLean.Statistics.ChronologyOriginals.reconstruct_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ChronologyOriginals.segment_order_on_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "dc950ed7779ea36cb078174af19f44779ff2470c",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38OriginalSegmentOrderPinned.olean PROJECT/lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "compiled_object_sha256": "sha256:460214e4e68c7d3b53fac57fa7bcbefff985ddb2218b732c1da95992d444d4a2",
+    "depends_on": [
+      "GL-W38-SCI01-CHANGE-13"
+    ],
+    "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "source_sha256": "sha256:cb7f21d1e1b328a6855ca58a08a20d28e0ffaab5925c2ea7faa44859a3ec1d61",
+    "statement": "Each admitted original affine age-depth segment is ordered across its entire exact registered real parameter support. The existing reconstruction theorem also compiles after preserving section identity and the intended held-out roster branch.",
+    "task": "GL-W38-SCI01-CHANGE-14"
+  },
   "original_axis_real_interval_image": {
     "audit": {
       "GeoLean.General.TemporalTargetSource.Axis.image_realSupport": {
