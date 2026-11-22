@@ -24,13 +24,11 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W42-A01-SCOPE",
+      "GL-W42-A01-FIXTURE-POSITIVE",
       "GL-W42-A01-CHANGE-03"
     ],
-    "exit_evidence": "One admitted source-bound weak problem with explicit positive residual, checked exact error bound and independent unique solution derivation.",
-    "procedure": "Provide exact original packet and claim for a unit triangle, load 3, diffusion 2, zero nodal values and equilibrated RT0 drift -3/2. Check the actual rational residual and derive the actual oracle-free weak claim.",
-    "source": "tests/lean/accept/OriginalFEMWeakSolution.lean",
-    "task": "GL-W42-A01-FIXTURE-POSITIVE"
+    "procedure": "Expose staged replay over separately kernel-checked byte decoder equalities so the adverse controls can classify original problem, numeric witness and radius refusal without repeatedly reducing the full source.",
+    "task": "GL-W42-A01-CHANGE-04"
   },
   "format": "geolean-local-oracle-free-fem/1",
   "original_oracle_free_weak_solution": {
@@ -78,6 +76,49 @@
     "source_sha256": "sha256:7d38aaa9c14fabe7efa2765c262f0f27cb1f20013e24648e13b8dfad8862d4e5",
     "statement": "The ordinary replay checks original strict FEM certificate and independent claim bytes, exact model and candidate correspondence, finite witness validity, and a compatible requested radius. The resulting typed certificate proves the actual geometric weak error.",
     "task": "GL-W42-A01-CHANGE-01"
+  },
+  "positive_fixture": {
+    "audit": {
+      "GeoLean.OriginalFEMWeakSolutionFixture.computed_original_residual_and_requested_radius": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalFEMWeakSolutionFixture.exact_original_packet_and_claim_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalFEMWeakSolutionFixture.independently_declared_load_has_unique_weak_solution": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "db9401a47307e2ac40c31df36b7518ae1d54494e",
+    "command": "Under the pinned Lake environment and corresponding isolated GeoLean import tree, lean -j 1 -M 8192 --tstack=65536 --root=w41-evidence -o W42OriginalFEMPositive.olean w41-evidence/tests/lean/accept/OriginalFEMWeakSolution.lean",
+    "depends_on": [
+      "GL-W42-A01-SCOPE",
+      "GL-W42-A01-CHANGE-03"
+    ],
+    "diagnostic_sha256": "sha256:7e3d7ebb5c6679e4178d4d463e8526450fbb15c5cc1c56cf4b1087e06e2f402f",
+    "object_sha256": "sha256:d7cbfa25abb5e2d489831d23418ea05bbadf7ec1da7c7da8aca1e0ce2d8d15df",
+    "scope": "Original unit triangle packet and separate claim prescribe load 3 and diffusion 2 with zero nodal candidate. Checked flux drift -3/2 yields residual square 3/8 and scaled residual square 3/16. The declared radius 1/2 and unique weak solution follow without a solution witness.",
+    "source": "tests/lean/accept/OriginalFEMWeakSolution.lean",
+    "source_sha256": "sha256:68f919f58c8403a7dbe5a1b373410a6684b073b52d8439ed94222784a5efe56a",
+    "task": "GL-W42-A01-FIXTURE-POSITIVE"
   },
   "scope": {
     "contracts": [
