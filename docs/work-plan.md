@@ -638,12 +638,15 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A05-CHANGE-11` depends on CHANGE-06 and CHANGE-10. It
   proves actual weak-form integral equality and integrability under
   the explicit field correspondence and physical integrability premises.
-- `GL-W38-A05-CHANGE-12` depends on CHANGE-09 and CHANGE-11. In
-  `tests/lean/accept/PhysicalChartTransport.lean`, choose a reflected
-  shear with a nonzero translation and determinant minus two. Check
-  the exact real coordinate output, absolute reciprocal measure factor,
-  and the derivative of a linear physical field. Check that a different
-  determinant factor is refused.
+- `GL-W38-A05-CHANGE-12` depends on CHANGE-09 and CHANGE-11. The
+  reflected shear sends (1,2) to (7,3), has determinant minus two, and
+  scales the actual pushforward by one half. The fixture refuses factor
+  two and checks the derivative of an actual linear scalar field.
+  [Reflected shear fixture](../tests/lean/accept/PhysicalChartTransport.lean)
+- `GL-W38-A05-CHANGE-13` depends on CHANGE-04 and CHANGE-12. In
+  `General/PhysicalChart.lean`, construct the three-axis real affine
+  map from its original entries, prove agreement on rational points,
+  and prove the determinant cast, nonzero determinant, and continuity.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
