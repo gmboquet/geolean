@@ -1,14 +1,46 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W43-LANG01-SCOPE"
+      "GL-W43-LANG01-CHANGE-01"
     ],
-    "exit_evidence": "Kernel theorem for the actual primal and analytic sensitivity, including constant and affine cases.",
-    "procedure": "Define an owned exact rational scalar quadratic primal normal form and the real denotation of its analytical ordinary derivative. Prove that the source denotation has that derivative at every point.",
+    "exit_evidence": "Separate exact executable radii and uniform real bounds for both primal and derivative difference.",
+    "procedure": "Prove distinct forward and derivative comparison radii from the exact coefficient discrepancies and admitted closed domain. Keep independent constants and witness obligations.",
     "source": "lean/GeoLean/Dynamics/DerivativeMeaning.lean",
-    "task": "GL-W43-LANG01-CHANGE-01"
+    "task": "GL-W43-LANG01-CHANGE-02"
   },
   "format": "geolean-local-derivative-meaning/1",
+  "owned_real_quadratic_analytic_derivative": {
+    "audit": {
+      "GeoLean.Dynamics.DerivativeMeaning.Quadratic.derivative_unique": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DerivativeMeaning.Quadratic.hasDerivAt": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f98f242c5472c49ffd0680e2d79ed61ac9a152c6",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43AnalyticDerivative.olean PROJECT/lean/GeoLean/Dynamics/DerivativeMeaning.lean",
+    "compiled_object_sha256": "sha256:4eef174bfe9a38cf9b03db306771fcdfe73f7f97b1e01d2dd71756433f254539",
+    "depends_on": [
+      "GL-W43-LANG01-SCOPE"
+    ],
+    "source": "lean/GeoLean/Dynamics/DerivativeMeaning.lean",
+    "source_sha256": "sha256:126e62248e73c1800496c19457f3577743dfb7bffcc5256ddb9a95b6835c2717",
+    "statement": "The analytic derivative is the exact affine form derived from the selected original scalar quadratic's coefficients. Its actual real denotation admits an ordinary derivative at each point, and any valid derivative there equals the declared affine form.",
+    "task": "GL-W43-LANG01-CHANGE-01"
+  },
   "scope": {
     "depends_on": [],
     "input_contract": "geolean-scalar-analytic-derivative/1",

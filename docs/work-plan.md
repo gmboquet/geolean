@@ -1794,8 +1794,12 @@ formal consumers and preserve original theorem statements and provenance.
   domain and normalized unit, and separate the forward and derivative
   approximation obligations.
   [Analytic derivative scope](../release/formal-handoffs/GL-W43-LANG01/local-derivative-meaning.json)
-- `GL-W43-LANG01-CHANGE-01` uses SCOPE. Define the owned primal
-  and prove the ordinary derivative of its actual real denotation.
+- `GL-W43-LANG01-CHANGE-01` uses SCOPE. The original quadratic
+  has the computed affine ordinary derivative by the kernel proof.
+  Its actual derivative is unique at every selected coordinate.
+- `GL-W43-LANG01-CHANGE-02` uses CHANGE-01. Compute and prove
+  independent uniform forward and derivative losses from the exact
+  coefficient differences over the admitted closed domain.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
