@@ -24,8 +24,11 @@ def validate_value(value,limits=None):
         elif type(v) is str:
             require(len(v)<=limits.string_chars,'STRING_LIMIT')
             require(all(32<=ord(ch)<=126 for ch in v),'NONASCII_SEMANTIC_STRING')
-        elif type(v) is list:stack.extend((x,depth+1) for x in v)
+        elif type(v) is list:
+            require(depth<limits.depth,'DEPTH_LIMIT')
+            stack.extend((x,depth+1) for x in v)
         elif type(v) is dict:
+            require(depth<limits.depth,'DEPTH_LIMIT')
             require(all(type(k) is str for k in v),'KEY_TYPE')
             stack.extend((x,depth+1) for x in v.values());stack.extend((k,depth+1) for k in v)
         else:raise VerificationError('VALUE_TYPE',f'Unsupported Python value type: {type(v).__name__}')

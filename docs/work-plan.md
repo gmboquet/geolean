@@ -158,6 +158,13 @@ formal consumers and preserve original theorem statements and provenance.
   conflicting or forbidden named axiom reports. A whole-bundle kernel
   artifact and installed replay remain open.
   [Assumption receipt replay](../release/formal-handoffs/GL-W07-A01/local-assumption-receipt.json)
+- `GL-W02-A01` binds the original strict JSON bytes, canonical output, and
+  exact digest preimages. Lean replays the pinned canonical values and
+  malformed packets. GeoLean's file reader and in-memory codec agree on
+  the shared invalid inputs and on the nesting boundary. The installed
+  SciCert CLI and API replay is deferred.
+  [Canonical source replay](../release/formal-handoffs/GL-W02-A01/local-canonical-source.json)
+  · [Replay procedure](proof-environment.md#original-canonical-json-bytes)
 - `GL-W03-A01` checks the exact retained graph packets. The confirmed
   root theorem binds whole-inventory object digests and the selected typed
   closure to the original bytes. The order theorem preserves the checked

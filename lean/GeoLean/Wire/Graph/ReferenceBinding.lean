@@ -93,10 +93,10 @@ structure HashRequest where
   deriving Repr, DecidableEq
 
 def objectCandidateFast (entry : Entry) : List UInt8 :=
-  (renderFast (normalizeFast (objectValue entry.object))).map (fun c => UInt8.ofNat c.toNat)
+  candidateFast (objectValue entry.object)
 
-theorem objectCandidateFast_eq (entry : Entry) : objectCandidateFast entry=candidate (objectValue entry.object) := by
-  simp only [objectCandidateFast,candidate,normalizeFast_eq,renderFast_eq]
+theorem objectCandidateFast_eq (entry : Entry) : objectCandidateFast entry=candidate (objectValue entry.object) :=
+  candidateFast_eq (objectValue entry.object)
 
 def hashRequest (entry : Entry) : HashRequest := ⟨entry.digest,hashPreimage (objectCandidateFast entry)⟩
 def hashRequests (entries : List Entry) : List HashRequest := entries.map hashRequest
