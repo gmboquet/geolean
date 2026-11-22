@@ -844,10 +844,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-E2E01-CHANGE-04` depends on CHANGE-03. Detailed replay
   retains the original typed dates and projects exactly to the existing
   name and identity output.
-- `GL-W38-E2E01-CHANGE-05` depends on CHANGE-03 and CHANGE-04. In
-  `Statistics/E2EChronologyObservations.lean`, prove that successful
-  detailed replay preserves the entire original roster order and each
-  row's actual real support.
+- `GL-W38-E2E01-CHANGE-05` depends on CHANGE-03 and CHANGE-04.
+  Detailed replay preserves the complete original roster order and
+  the actual support of every retained date representation.
+- `GL-W38-E2E01-CHANGE-06` depends on CHANGE-05. In
+  `Statistics/E2EChronologyObservations.lean`, apply the owned original
+  byte decoder and prove the original grammar, retained row order, and
+  actual per-date real support.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

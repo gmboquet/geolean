@@ -24,13 +24,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-E2E01-CHANGE-03",
-      "GL-W38-E2E01-CHANGE-04"
+      "GL-W38-E2E01-CHANGE-05"
     ],
-    "exit_evidence": "The audited context replay preserves complete original row order, identities and actual real support of each admitted representation.",
-    "procedure": "Prove that the successful detailed replay's projected original rows equal the original roster list, using exact zip length and row admission. Extract the per-row real support equality theorem under the complete original roster check.",
+    "exit_evidence": "The named original-byte theorem anchors ordered exact roster evidence in the supplied actual context bytes and retains all real supports.",
+    "procedure": "Use the owned byte decoder to persist the exact retained scientific-context original. Prove original-byte grammar and resource admission, original row order and the real support outcome of each original row.",
     "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
-    "task": "GL-W38-E2E01-CHANGE-05"
+    "task": "GL-W38-E2E01-CHANGE-06"
   },
   "format": "geolean-local-formal-scope/0.1",
   "original_canonical_chronology_target": {
@@ -64,6 +63,39 @@
     "source_sha256": "sha256:c984eb4bbcd7f1c87cd8cdcef862222f3d649d79d38d9f2016829b7548e0a444",
     "statement": "The accepted row is indexed by its exact original chronology and retains validity of all four target records, exact original BP target, common canonical support and exact returned round-trip target.",
     "task": "GL-W38-E2E01-CHANGE-02"
+  },
+  "original_roster_order_and_actual_support": {
+    "audit": {
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.replayCoordinates_actual_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.replayCoordinates_original_order": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "34d45bf204895c9a414c0ed5305d55dbb89c5a9d",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W38E2ERosterOrderPinned.olean PROJECT/lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "compiled_object_sha256": "sha256:03e3dfb44f7c5037f1540635f120c8892a2fd0612500d0fc23764e39b91daec8",
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-03",
+      "GL-W38-E2E01-CHANGE-04"
+    ],
+    "source": "lean/GeoLean/Statistics/E2EChronologyObservations.lean",
+    "source_sha256": "sha256:b02c93aab8308750ec55ff981eef2534ddc19a3feb4d17d615a67a4d391360b2",
+    "statement": "Admitted detailed context replay preserves the entire original chronology list in order. Every retained date's exact source target and all four actual canonical supports remain linked.",
+    "task": "GL-W38-E2E01-CHANGE-05"
   },
   "remaining_obligations": [
     "Actual observation support and group law on the complete accepted original roster",
