@@ -525,10 +525,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A04-CHANGE-05` proves exact original affine datum admission
   and reference reading. The matrix links the proof to the affine-unit
   and measure calculation consumer.
-- `GL-W38-A04-CHANGE-06` depends on CHANGE-05. In
-  `Scientific/MeasureSource.lean`, bind the left, optional right, and
-  result to their exact original datum values. Retain explicit null
-  for the absent right operand.
+- `GL-W38-A04-CHANGE-06` proves that all three calculation datum
+  fields retain their exact original meanings, including explicit null
+  for an absent right operand.
+- `GL-W38-A04-CHANGE-07` depends on CHANGE-06. In
+  `Scientific/MeasureSource.lean`, tie the selected calculation
+  operation to its exact registered wire tag. Audit the admitted tags
+  and the unknown-operation refusal.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

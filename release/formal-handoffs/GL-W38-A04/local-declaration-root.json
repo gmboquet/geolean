@@ -1,4 +1,27 @@
 {
+  "calculation_operands": {
+    "audit": {
+      "GeoLean.Scientific.MeasureSource.calculation_operands_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "1e7b00e8113586ee2a17079ac7633db11e01f927",
+    "build_command": "lake build +GeoLean.Scientific.MeasureSource",
+    "compiled_object_sha256": "sha256:06278afb46a58b89bcce54a624e408f1921af71c87a10f3dda5ace407370f4bc",
+    "depends_on": [
+      "GL-W38-A04-CHANGE-05"
+    ],
+    "source": "lean/GeoLean/Scientific/MeasureSource.lean",
+    "source_sha256": "sha256:5aa592b2299bfc05681860c0f10fd1788fdfe25a0ff39392f2e5b841cef2d1a9",
+    "statement": "The actual calculation decoder retains the original left, optional right and result datum values. Absence of a right operand retains its original null.",
+    "task": "GL-W38-A04-CHANGE-06"
+  },
   "constructor_inventory": {
     "base_revision": "4c270ac29f88bca7235afa66b495006a6ee1b6b2",
     "coverage": "One row per registered constructor in original registry order, with actual declarations, existing proof adapters, consumer roots, and the missing obligations.",
@@ -13,12 +36,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W38-A04-CHANGE-05"
+      "GL-W38-A04-CHANGE-06"
     ],
-    "exit_evidence": "A named original operand and result adapter for the canonical affine calculation.",
-    "procedure": "Invert the calculation decoder and bind the original left, optional right and result fields to ExactDatum. Preserve explicit null on a missing right operand, then record the exact inputs needed by the checked calculation root.",
+    "exit_evidence": "A named original operation source theorem completing the checked calculation's input relation.",
+    "procedure": "Bind the selected calculation operation to its original registered wire tag. Audit all five admitted tags and refusal of an unknown operation.",
     "source": "lean/GeoLean/Scientific/MeasureSource.lean",
-    "task": "GL-W38-A04-CHANGE-06"
+    "task": "GL-W38-A04-CHANGE-07"
   },
   "dimension_matrix": {
     "base_revision": "bacc514fe04438bcde96f4ba7d22a4fa0437004b",
