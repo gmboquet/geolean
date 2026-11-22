@@ -1388,8 +1388,11 @@ formal consumers and preserve original theorem statements and provenance.
   requested continuum energy error through the checked geometry
   and coercivity witnesses.
 - `GL-W42-A01-FIXTURE-POSITIVE` uses SCOPE and CHANGE-03.
-  Check the exact unit-triangle source, nonzero load and finite
-  flux witness with a distinct original claim.
+  The exact unit-triangle originals prescribe load 3, diffusion 2,
+  residual square 3/8, and a proved weak energy radius of 1/2.
+- `GL-W42-A01-CHANGE-04` uses CHANGE-03 and the positive fixture.
+  Expose staged replay over exact separately checked source decodes
+  so original demand, numerical and radius refusal can be audited.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
