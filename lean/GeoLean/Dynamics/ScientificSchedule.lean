@@ -1,5 +1,6 @@
 import GeoLean.Dynamics.CoupledExchangeHistory
 import GeoLean.Dynamics.ModelRelationLimits
+import GeoLean.Statistics.BernoulliReport
 import GeoLean.Wire.Fields
 import Mathlib.Data.Matrix.Mul
 
@@ -9,6 +10,7 @@ namespace GeoLean.Dynamics.ScientificSchedule
 open GeoLean.General (SourceIndex)
 open CoupledExchangeHistory (Checkpoint ClockPath Observation StageKey State peer)
 open ModelRelationLimits (StaticSystem StaticAnswer)
+open GeoLean.Statistics
 
 structure Horizon where
   clock : SourceIndex
@@ -408,6 +410,139 @@ theorem CheckedAttempts.recorded_draw_charged {plan : AttemptPlan} {trace : Atte
     simp_all only [AttemptOutcome.WorkConsistent, AttemptOutcome.drawBit, Option.isSome_some,
       Option.isSome_none, Bool.false_eq_true]
 
+structure Procedure where
+  plan : AttemptPlan
+  component : Fin 2
+  parameters : BernoulliReport.Parameters
+
+def Procedure.coefficient (procedure : Procedure) (point : Checkpoint) : ℚ :=
+  point.reference procedure.component
+
+def Procedure.MatchesOutcome (procedure : Procedure) (point : Checkpoint) : AttemptOutcome → Prop
+  | .completed bit value radius =>
+    value = cond bit (point.candidate procedure.component) 0 ∧
+      radius = cond bit (point.channels.total procedure.component) 0
+  | .solverFailed .. | .drawFailed _ => True
+
+instance (procedure : Procedure) (point : Checkpoint) (outcome : AttemptOutcome) :
+    Decidable (procedure.MatchesOutcome point outcome) := by
+  cases outcome <;> unfold Procedure.MatchesOutcome <;> infer_instance
+
+def Procedure.WellFormed (procedure : Procedure) (point : Checkpoint) (trace : AttemptTrace) : Prop :=
+  procedure.parameters.count = procedure.plan.slots.length ∧
+    procedure.parameters.lower < procedure.parameters.upper ∧
+    procedure.parameters.lower ≤ 0 ∧ 0 ≤ procedure.parameters.upper ∧
+    procedure.parameters.lower ≤ procedure.coefficient point ∧
+    procedure.coefficient point ≤ procedure.parameters.upper ∧
+    0 ≤ procedure.parameters.numerical ∧ 0 ≤ procedure.parameters.radius ∧
+    ∀ attempt ∈ trace.attempts, procedure.MatchesOutcome point attempt.outcome
+
+instance (procedure : Procedure) (point : Checkpoint) (trace : AttemptTrace) :
+    Decidable (procedure.WellFormed point trace) := by
+  unfold Procedure.WellFormed
+  infer_instance
+
+/-- Failed solves retain their actual draw and receive the whole proved support.
+An unavailable original bit cannot enter the fixed-count report. -/
+def AttemptOutcome.entry (parameters : BernoulliReport.Parameters) :
+    AttemptOutcome → Option GeoLean.RecordedRun.Entry
+  | .completed bit value radius =>
+    some ⟨cond bit 1 0, bit, value, radius, false, max parameters.lower (value - radius),
+      min parameters.upper (value + radius)⟩
+  | .solverFailed bit _ =>
+    some ⟨cond bit 1 0, bit, 0, 0, true, parameters.lower, parameters.upper⟩
+  | .drawFailed _ => none
+
+def AttemptTrace.drawReport (trace : AttemptTrace) (parameters : BernoulliReport.Parameters) :
+    Option (List BernoulliReport.Draw) :=
+  trace.attempts.zipIdx.mapM (fun (attempt, index) => do
+    return ⟨index, ← attempt.outcome.entry parameters⟩)
+
+inductive Summary where
+  | incomplete
+  | bounded (lower upper : ℚ)
+  deriving DecidableEq
+
+inductive StatisticalEvidence (procedure : Procedure) (point : Checkpoint) (observed : AttemptTrace) :
+    Summary → Type
+  | incomplete (missing : observed.drawReport procedure.parameters = none) :
+    StatisticalEvidence procedure point observed .incomplete
+  | bounded (draws : List BernoulliReport.Draw)
+      (draws_exact : observed.drawReport procedure.parameters = some draws) {lower upper : ℚ}
+      (conditions : BernoulliReport.Conditions (procedure.coefficient point) procedure.parameters
+        ⟨true, draws, lower, upper⟩) : StatisticalEvidence procedure point observed (.bounded lower upper)
+
+structure Submission where
+  coupled : RecordedRun
+  attempts : AttemptTrace
+  summary : Summary
+
+inductive ProcedureFailure where
+  | run (reason : RunFailure)
+  | attempts (reason : AttemptRefusal)
+  | missingTerminalCheckpoint
+  | procedureMismatch
+  | incompleteSummaryMismatch
+  | intervalMismatch
+  deriving DecidableEq, Repr
+
+structure CheckedProcedure (schedule : ScheduledModel) (procedure : Procedure) (original : Submission) where
+  coupled : CheckedRun schedule original.coupled
+  attempts : CheckedAttempts procedure.plan original.attempts
+  terminal : Checkpoint
+  terminal_exact : original.coupled.reported.getLast? = some terminal
+  well_formed : procedure.WellFormed terminal original.attempts
+  statistics : StatisticalEvidence procedure terminal original.attempts original.summary
+
+def checkStatistics (procedure : Procedure) (point : Checkpoint) (trace : AttemptTrace) (reported : Summary) :
+    Except ProcedureFailure (StatisticalEvidence procedure point trace reported) :=
+  match exactDraws : trace.drawReport procedure.parameters with
+  | none =>
+    match reported with
+    | .incomplete => .ok (.incomplete exactDraws)
+    | .bounded .. => .error .incompleteSummaryMismatch
+  | some draws =>
+    match reported with
+    | .incomplete => .error .incompleteSummaryMismatch
+    | .bounded lower upper =>
+      if valid : BernoulliReport.Conditions (procedure.coefficient point) procedure.parameters
+          ⟨true, draws, lower, upper⟩ then
+        .ok (.bounded draws exactDraws valid)
+      else .error .intervalMismatch
+
+def checkProcedure (schedule : ScheduledModel) (procedure : Procedure) (original : Submission) :
+    Except ProcedureFailure (CheckedProcedure schedule procedure original) := do
+  let coupled ← (checkRun schedule original.coupled).mapError .run
+  let attempts ← (checkAttempts procedure.plan original.attempts).mapError .attempts
+  match terminalExact : original.coupled.reported.getLast? with
+  | none => .error .missingTerminalCheckpoint
+  | some terminal =>
+    if wellFormed : procedure.WellFormed terminal original.attempts then
+      (checkStatistics procedure terminal original.attempts original.summary).map
+        (fun statistics => ⟨coupled, attempts, terminal, terminalExact, wellFormed, statistics⟩)
+    else .error .procedureMismatch
+
+theorem StatisticalEvidence.bounded_report {procedure : Procedure} {point : Checkpoint}
+    {observed : AttemptTrace} {lower upper : ℚ}
+    (evidence : StatisticalEvidence procedure point observed (.bounded lower upper)) :
+    ∃ draws : List BernoulliReport.Draw, observed.drawReport procedure.parameters = some draws ∧
+      BernoulliReport.Conditions (procedure.coefficient point) procedure.parameters ⟨true, draws, lower, upper⟩ := by
+  cases evidence with
+  | bounded draws same conditions => exact ⟨draws, same, conditions⟩
+
+theorem StatisticalEvidence.incomplete_draw_report {procedure : Procedure} {point : Checkpoint}
+    {observed : AttemptTrace} (evidence : StatisticalEvidence procedure point observed .incomplete) :
+    observed.drawReport procedure.parameters = none := by
+  cases evidence with
+  | incomplete missing => exact missing
+
+theorem CheckedProcedure.selected_terminal_error {schedule : ScheduledModel} {procedure : Procedure}
+    {original : Submission} (checked : CheckedProcedure schedule procedure original) :
+    |checked.terminal.candidate procedure.component - procedure.coefficient checked.terminal| ≤
+      checked.terminal.channels.total procedure.component := by
+  have included := List.mem_of_getLast? checked.terminal_exact
+  exact ((checked.coupled.errors_enclosed _ included).2 procedure.component).1
+
 #print axioms Horizon.positive_duration
 #print axioms CheckedCall.temporal_scope
 #print axioms CheckedCall.static_scope
@@ -417,5 +552,8 @@ theorem CheckedAttempts.recorded_draw_charged {plan : AttemptPlan} {trace : Atte
 #print axioms CheckedRun.errors_enclosed
 #print axioms CheckedAttempts.all_attempts_retained
 #print axioms CheckedAttempts.recorded_draw_charged
+#print axioms StatisticalEvidence.bounded_report
+#print axioms StatisticalEvidence.incomplete_draw_report
+#print axioms CheckedProcedure.selected_terminal_error
 
 end GeoLean.Dynamics.ScientificSchedule

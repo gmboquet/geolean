@@ -29,11 +29,52 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W43-LANG01-DF04-CHANGE-05"
+    ],
+    "exit_evidence": "Kernel-checked count and realized interval correspondence separately from the law-conditional coverage proposition.",
+    "procedure": "Consume only a complete fixed-count result. Prove all original attempt slots contribute and the reported interval is the realized total procedure interval. Provide conditional probability coverage only for the explicit selected Bernoulli model and exponential radius/risk premise.",
+    "source": "lean/GeoLean/Dynamics/ScientificSchedule.lean",
+    "task": "GL-W43-LANG01-DF04-CHANGE-06"
+  },
+  "fixed_count_statistic_with_complete_attempts": {
+    "audit": {
+      "GeoLean.Dynamics.ScientificSchedule.CheckedProcedure.selected_terminal_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ScientificSchedule.StatisticalEvidence.bounded_report": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.ScientificSchedule.StatisticalEvidence.incomplete_draw_report": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "37c2be83b4c0c093a3e7538ffa1a55dc176b7b7d",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W43ScientificProcedure.olean PROJECT/lean/GeoLean/Dynamics/ScientificSchedule.lean",
+    "compiled_object_sha256": "sha256:4af1be07f2c1492ac1c8f6fb566fc96c74cf3bb93065011ca5e84e27b15d461f",
+    "depends_on": [
       "GL-W43-LANG01-DF04-CHANGE-04"
     ],
-    "exit_evidence": "Audited complete descriptive interval using all draw slots, typed missing-draw result, and trace-preserving statistical semantics.",
-    "procedure": "Bind each successful draw/solve outcome to the checked terminal component and numerical error. Project observed bits into the existing fixed-count Bernoulli report with support-wide fallback for solver failures; mark missing original draws incomplete without closing the attempt ledger.",
     "source": "lean/GeoLean/Dynamics/ScientificSchedule.lean",
+    "source_sha256": "sha256:0fe5b32717931426388fa111a8b941ad87963313f6ef5bdafb4d8c437b460b85",
+    "statement": "A joint verifier binds each successful recorded bit/solve to the same checked terminal candidate and error. Mandatory failed solves still supply their original recorded bit and full-support fallback. A missing original bit yields the typed incomplete result, while the ledger retains each scheduled attempt. The clipped fixed-count rational interval is checked by the existing Bernoulli report.",
     "task": "GL-W43-LANG01-DF04-CHANGE-05"
   },
   "format": "geolean-local-scientific-schedule/1",
