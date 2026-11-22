@@ -471,9 +471,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A03-REPLAY-POSITIVE` compiles both pinned fixtures. It retains
   the exact output image under doubling and the fixed FEM target across
   two numerical claim records.
-- `GL-W38-A03-REPLAY-NEGATIVE` uses that same transport proof object
-  and the negative fixture. Compare the constant map with the checked
-  injective transport and verify its refusal.
+- `GL-W38-A03-REPLAY-NEGATIVE` records the refusal of a constant map
+  on two actual source outputs using the same candidate proof object.
+- `GL-W38-A03-AUDIT` uses both replay results. Compile exact signatures
+  for checked output transport and typed target invariance. Audit the
+  declarations and retain the physical and installed premises.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

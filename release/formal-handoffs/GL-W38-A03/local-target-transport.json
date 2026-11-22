@@ -2,12 +2,12 @@
   "continuation": {
     "depends_on": [
       "GL-W38-A03-REPLAY-POSITIVE",
-      "GL-W38-A03-FIXTURE-NEGATIVE"
+      "GL-W38-A03-REPLAY-NEGATIVE"
     ],
-    "exit_evidence": "A named injectivity refusal with exactly the positive transport proof object and runtime identity.",
-    "procedure": "Use the same compiled transport fixture. Compare the positive injective map with the constant map that collapses the two realized source values.",
-    "source": "tests/lean/accept/VariationalTargetModes.lean",
-    "task": "GL-W38-A03-REPLAY-NEGATIVE"
+    "exit_evidence": "A scoped transport and numerical-target audit tied to the pinned standalone candidate.",
+    "procedure": "Compile explicit state-transport and scalar-image signatures. Audit the exact typed target equality and fixture outcomes. Record the separate physical calibration and installed handoff obligations.",
+    "source": "lean/GeoLean/Scientific/VariationalTransport.lean",
+    "task": "GL-W38-A03-AUDIT"
   },
   "exact_output_image": {
     "audit": {
@@ -127,6 +127,37 @@
       "sha256": "sha256:dd328c8bf7055c6e98ab8f7813a9417879191deb01ae4b9be2a2a29ab8597b95",
       "task": "GL-W04-A01-AUDIT"
     }
+  },
+  "replay_negative": {
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_archive_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "depends_on": [
+      "GL-W38-A03-REPLAY-POSITIVE",
+      "GL-W38-A03-FIXTURE-NEGATIVE"
+    ],
+    "fixtures": {
+      "transport": {
+        "audit": {
+          "GeoLean.VariationalTargetFixture.constant_output_map_collapses_distinct_values": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "command": "lake env lean -j 1 --tstack=65536 -o W38TransportScoped.olean tests/lean/accept/VariationalTargetModes.lean",
+        "diagnostic_sha256": "sha256:4eaa863a5a7bdbbc05069ef8415981f870940402066836eff77b242113329a96",
+        "fixture_sha256": "sha256:4429583e0386e250b1a529778bf20d789beff1513d7b0774fd8044dd7b86eaec",
+        "object_sha256": "sha256:b80fa972134e9a735e41595baf55b61f08b5a9c8ce4891770589f8fe7732dd22",
+        "source": "tests/lean/accept/VariationalTargetModes.lean"
+      }
+    },
+    "observed": "A constant map identifies two realized source outputs and cannot supply the required injectivity proof.",
+    "source_revision": "15d7e2148312b71a32dd0c975e1bfee9b694814b",
+    "task": "GL-W38-A03-REPLAY-NEGATIVE"
   },
   "replay_positive": {
     "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
