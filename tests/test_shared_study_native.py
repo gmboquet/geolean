@@ -1,3 +1,4 @@
+from contextlib import nullcontext
 from types import SimpleNamespace
 
 import pytest
@@ -150,8 +151,9 @@ def witnessed_study(coverage_selection, tmp_path):
     approvals = make_inputs(folder, statistics=True, study_execution=originals[3]["execution"])
     statistics_pin = raw_digest((folder / STATISTICS_FILE).read_bytes())
 
-    def prepare(execution):
-        return prepare_originals(folder, *approvals, execution=execution, statistics_pin=statistics_pin)
+    def prepare(execution, before_outcomes=None):
+        return prepare_originals(folder, *approvals, execution=execution, statistics_pin=statistics_pin,
+                                 before_outcomes=before_outcomes)
 
     return prepare, statistics_pin
 
@@ -194,9 +196,9 @@ def test_coverage_rejects_reserialized_execution(coverage_selection, witnessed_s
     assert failure.value.code == "SHARED_COVERAGE_EXECUTION_ORIGINAL"
 
 
-def test_coupled_preflight_source_uses_only_frozen_study_inputs(coverage_selection, witnessed_study):
+@pytest.fixture
+def coupled_selection(coverage_selection):
     originals, options = coverage_selection
-    authenticated, _ = witnessed_study
     inventory, inventory_pin, request_pin, forward, custody, _ = originals
     declarations = decode(inventory.read_bytes())
     coupled_custody = {**custody, "reservoirModel": declarations["files"]["affine_source"]["sha256"]}
@@ -206,6 +208,13 @@ def test_coupled_preflight_source_uses_only_frozen_study_inputs(coverage_selecti
     coupled_inventory.write_bytes(canonical(forward_manifest))
     options = {**options, "forward_inventory": coupled_inventory,
                "expected_forward_inventory": raw_digest(coupled_inventory.read_bytes())}
+    return (inventory, inventory_pin, request_pin, forward, coupled_custody), options
+
+
+def test_coupled_preflight_source_uses_only_frozen_study_inputs(coupled_selection, witnessed_study):
+    originals, options = coupled_selection
+    authenticated, _ = witnessed_study
+    inventory, inventory_pin, request_pin, forward, coupled_custody = originals
     documents, _, _ = authenticated(forward["execution"])
     procedure = documents["procedure"]
     source, measured = shared_study_coverage_native.render_coupled_preflight(
@@ -228,3 +237,90 @@ def test_coupled_preflight_source_uses_only_frozen_study_inputs(coverage_selecti
             coupled_custody, forward["execution"], procedure, **options,
         )
     assert failure.value.code == "INVERSE_FORWARD_ORIGINAL"
+
+
+@pytest.mark.parametrize("control,code", [
+    ("accepted", None),
+    ("no_preflight", "COUPLED_PREFLIGHT_REQUIRED"),
+    ("new_procedure_bytes", "COUPLED_PREFLIGHT_PROCEDURE_CHANGED"),
+    ("preflight_refused", "INPUT_KERNEL_REJECTED"),
+    ("completion_refused", "INPUT_KERNEL_REJECTED"),
+    ("replaced_preflight", "COUPLED_PREFLIGHT_ARTIFACT_CHANGED"),
+    ("checker_changed", "COUPLED_PREFLIGHT_CHECKER_CHANGED"),
+])
+def test_coupled_driver_keeps_the_preflight_and_completion_in_one_transaction(
+        coupled_selection, witnessed_study, tmp_path, monkeypatch, control, code):
+    originals, options = coupled_selection
+    authenticated, statistics_pin = witnessed_study
+    compiler_phases = []
+    reads_finished = False
+    destination = tmp_path / "coupled-proof"
+
+    class LocalInstallation:
+        def session(self, budget):
+            assert budget is options["budget"]
+            return nullcontext()
+
+    installation = LocalInstallation()
+    monkeypatch.setattr(shared_study_coverage_native, "LeanInstallation", LocalInstallation)
+
+    def compile_fixture(selected, names, source, path, budget):
+        assert selected is installation and budget is options["budget"]
+        preflight = not compiler_phases
+        compiler_phases.append(path)
+        assert reads_finished is not preflight
+        if preflight:
+            assert "CoupledPublicationPreflightInput.checked" in names
+            assert "def outcomesBytes" not in source
+        else:
+            assert shared_study_coverage_native.COUPLED_THEOREM in names
+            assert source.startswith(compiler_phases[0].read_text())
+            assert source.count("def procedureBytes : List UInt8") == 1
+            assert "replayReadyPublished" in source and "published.coverage" in source
+        if control == ("preflight_refused" if preflight else "completion_refused"):
+            raise VerificationError("INPUT_KERNEL_REJECTED")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(source)
+        object_bytes = b"local test object " + path.name.encode()
+        path.with_suffix(".olean").write_bytes(object_bytes)
+        if not preflight and control == "replaced_preflight":
+            compiler_phases[0].with_suffix(".olean").write_bytes(b"substituted object")
+        return {
+            "checker_build": "alternate" if not preflight and control == "checker_changed" else "fixture",
+            "registry": "fixture", "method_sources": {}, "helper_sources": {}, "proof_environment": {},
+            "input_command": {"compiler_sha256": "fixture"},
+            "owned_library": {"manifest_sha256": "fixture"},
+            "proof_source_sha256": raw_digest(source.encode()), "proof_object_sha256": raw_digest(object_bytes),
+        }
+
+    monkeypatch.setattr(shared_study_coverage_native, "_check_coupled", compile_fixture)
+
+    def prepare(execution, gate):
+        nonlocal reads_finished
+        documents, pins, campaign = authenticated(execution, None if control == "no_preflight" else gate)
+        reads_finished = True
+        if control == "new_procedure_bytes":
+            documents = {**documents, "procedure": documents["procedure"] + b"\n"}
+        return documents, pins, campaign
+
+    def replay():
+        return shared_study_coverage_native.replay_coupled(
+            *originals, prepare, installation, destination, **options,
+        )
+
+    if code:
+        with pytest.raises(VerificationError) as failure:
+            replay()
+        assert failure.value.code == code
+        assert not destination.exists()
+        assert not list(tmp_path.glob(".geolean-coupled-coverage-*"))
+        if control == "preflight_refused":
+            assert not reads_finished
+        return
+    receipt = replay()
+    assert receipt == decode((destination / "report.json").read_bytes())
+    assert receipt["statistical_documents_sha256"]["statistics"] == statistics_pin
+    assert receipt["statistical_documents_sha256"]["procedure"] == receipt["preflight"]["originals"]["procedure_sha256"]
+    assert {path.name for path in destination.iterdir()} == {
+        "Preflight.lean", "Preflight.olean", "Proof.lean", "Proof.olean", "report.json",
+    }

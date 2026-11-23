@@ -3621,6 +3621,19 @@ formal consumers and preserve original theorem statements and provenance.
   coupled candidate request and its original publications remain required
   for the installed candidate route.
   [Preflight verification record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-coupled-publication-preflight.json)
+- `GL-E2E-STATISTICAL-COVERAGE-CHANGE-10` uses
+  `GL-E2E-STATISTICAL-COVERAGE-CHANGE-09` and `GL-W48-E2E01-CHANGE-07`.
+  In the owned replay, use the signed campaign reader to run preflight
+  before opening its result files. Resume with the byte-identical execution
+  and procedure, and build the final proof from the same verifier-generated
+  preflight declarations and the authenticated statistical originals.
+  Require both phases to use the measured compiler, environment and import
+  cohort. Audit the published coverage theorem, then retain the two sources,
+  objects and their joint receipt together. Exercise host controls for an
+  absent preflight, changed procedure, refused replay, substituted artifact,
+  and changed checker. The authorized request and released coupled
+  originals are needed for the candidate run.
+  [Owned coupled verification record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-owned-coupled-coverage.json)
 - `GL-W49-E2E01` replays the original fixed-count study database and its
   3,844-event hash chain. The proof checks all 768 declared slots across
   the three partitions, registration and exposure order, and uniqueness of

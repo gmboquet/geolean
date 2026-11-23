@@ -1060,6 +1060,21 @@ and outcome reads. A failed proof stops the read. The local controls use
 a signed development study and leave the authorized candidate route open.
 [Preflight verification record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-coupled-publication-preflight.json)
 
+The owned entry point is
+`geolean.core.shared_study_coverage_native.replay_coupled`. Pass the
+independently selected forward and inverse originals and a campaign
+reader that calls
+`prepare_originals(..., execution=execution, before_outcomes=authorize)`
+with its selected custody pins. The entry point compiles the preflight
+before `authorize` returns, then compiles
+`CoupledWitnessedCoverageInput.certified` on the same execution and procedure.
+The final proof includes the verifier-generated preflight declarations
+and can be checked on its own. On acceptance the destination contains
+`Preflight.lean`, `Preflight.olean`, `Proof.lean`, `Proof.olean` and a
+joint `report.json`. Candidate use requires the authorized coupled study
+selection and its original publications.
+[Owned coupled verification record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-owned-coupled-coverage.json)
+
 ### Request-bound coupled coverage root
 
 `GeoLean.Proof.ControlledStudyCoupledRoot.bindRequest` accepts the verifier's
