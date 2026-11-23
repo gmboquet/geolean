@@ -1,0 +1,32 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W46-A02-SCOPE"
+    ],
+    "exit_evidence": "Named necessary and sufficient compatibility proof, including signed and degenerate intervals.",
+    "procedure": "For one exact modeled reading, calibrated observation interval and separately bounded residual, compute the permitted bias interval. Prove it equivalent to existence of a real residual meeting both original measurement and residual constraints.",
+    "task": "GL-W46-A02-CHANGE-01"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "scope": {
+    "contract": "geolean-shared-systematic-consistency/1",
+    "method": "Project each observation onto the permissible bias interval under an explicit model and residual assumption. Intersect all intervals with the adopted calibration bounds. Derive a witnessed contradiction when the intersection is empty. Keep empirically unconfirmed compatibility or missing worlds open.",
+    "owner_source": "lean/GeoLean/Validation/SharedSystematicConsistency.lean",
+    "predecessors": {
+      "lean/GeoLean/Validation/QuantitativeValidationSource.lean": {
+        "declarations": [
+          "Packet.Valid",
+          "Measurement.disjointBias",
+          "decision"
+        ],
+        "sha256": "sha256:91d5ad9e2b151ecbdf0685abd7a94bd4866a59b41897a8985fe06d7e560ef374"
+      }
+    },
+    "remaining_domain_inputs": [
+      "Prospectively approved required worlds and physical measurement scope and calibration/validation partition.",
+      "Original signed same-unit readings, predictive correspondence, exact shared instrument group and independent bounded-residual and calibration evidence."
+    ],
+    "target": "Compatibility of one shared additive systematic error with all adopted readings and their separate bounded residuals in each admitted required world."
+  },
+  "task": "GL-W46-A02-SCOPE"
+}
