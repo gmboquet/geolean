@@ -608,8 +608,15 @@
     },
     "task": "GL-W46-A02-LOCAL-AUDIT",
     "whole_suite": {
+      "accepted_proofs": 109,
+      "axiom_audits": 331,
+      "baseline_sha256": "sha256:ff8209f3d9590fa95cfdbaf271e6b909fb2edc7b89eb91154cf4137d6fee1682",
       "candidate": "1d8a6b251bc26ad9989ccd2fa6da93541c3fbb6a",
-      "status": "queued"
+      "command": "python3 -B tools/check_lean.py --lake PINNED_LAKE",
+      "expected_rejections": 17,
+      "log_sha256": "sha256:b1aa42d14f7c446eb8d0932618ac5d2171efeb8414d2d0fbea7dbedbf7d77784",
+      "staged_git_blobs": 2699,
+      "status": "passed"
     }
   },
   "nonvacuous_required_world_roster": {
