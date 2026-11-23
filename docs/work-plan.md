@@ -2590,8 +2590,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-A02-PARTITIONED-CHANGE-04` uses PARTITIONED-CHANGE-03 and
   PARTITIONED-CHANGE-03A. Decode the five original documents, bind the
   approved identities and reject incorrect scope, arithmetic or ceilings.
-- `GL-W45-A02-PARTITIONED-CHANGE-05` uses PARTITIONED-CHANGE-04. Replay
-  exact original attaining and nonzero-gap continuous-domain fixtures.
+- `GL-W45-A02-PARTITIONED-CHANGE-05` uses PARTITIONED-CHANGE-04. The
+  two original fixtures distinguish the attained optimum of 1/2 from a
+  feasible value of zero with gap 1/2. Both retain the expanded bound 11/20.
+- `GL-W45-A02-PARTITIONED-CHANGE-06` uses PARTITIONED-CHANGE-05. Replay
+  typed failures of the original bindings, full-cell proof, and witness.
 
 - `GL-W45-A03` selects the exact UQ theorem profile from the original
   request and carries the checked law and evidence premises through the
