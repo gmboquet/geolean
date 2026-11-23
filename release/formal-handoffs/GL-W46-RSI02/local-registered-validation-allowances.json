@@ -33,12 +33,11 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI02-CHANGE-09"
+      "GL-W46-RSI02-CHANGE-10"
     ],
-    "exit_evidence": "Distinct typed refusal reasons and retention of the initial reject beside the revised pass.",
-    "procedure": "Replay post-outcome allowance, opaque support, wrong clock, mixed-law, evaluation-reuse and stale-release controls.",
-    "source": "tests/lean/accept/RegisteredAllowanceReplay.lean",
-    "task": "GL-W46-RSI02-CHANGE-10"
+    "exit_evidence": "Original fixture inventory, hand-comparable retained decisions and a pending or observed whole-suite record.",
+    "procedure": "Independently hash every original and internal reference, recompute rational bands and marginal risk, and pin the exact standalone candidate for a full suite.",
+    "task": "GL-W46-RSI02-LOCAL-AUDIT"
   },
   "criterion_evidence": {
     "audit": {
@@ -300,6 +299,28 @@
     "source_sha256": "sha256:85b2e3ac6ba045d50dcc3ff13a6dbf8bbc000e81e1a725aeb1300a7282d41945",
     "statement": "The evaluation plan selected by the frozen original matches the same candidate and protocol scope and was registered before adoption. An admitted plan has a nonempty and nonduplicated held-out roster with no original group digest used for fitting. Physical correctness of declared group identities remains a review premise.",
     "task": "GL-W46-RSI02-CHANGE-05"
+  },
+  "refusal_controls": {
+    "base_revision": "e98109e1ab8263446e868bf87ad197fab36c765e",
+    "command": "lake env lean -j 1 --tstack=65536 tests/lean/accept/RegisteredAllowanceReplay.lean",
+    "coverage": [
+      "Immutable original adoption, unsupported standard-deviation interpretation and nonnegative criteria.",
+      "Original scope, chronology, late or altered basis and physically swapped backing roles.",
+      "Unselected law and duplicate marginal charging of the same event.",
+      "Late preflight, fitting data reuse, empty and duplicate held-out group roster.",
+      "A reported revision without history, the wrong preceding original or a previously exposed group.",
+      "Wrong current selection, an early release or an alias between forecast and measurement.",
+      "Wrong forecast units, reversed measurement, wrong scope group, stale clock or old release under the revised forecast."
+    ],
+    "depends_on": [
+      "GL-W46-RSI02-CHANGE-09"
+    ],
+    "diagnostic_sha256": "sha256:df3c1197753095198dc24824bdef9cde8c74e9793fce62c8fbc9557eb1627851",
+    "object_sha256": "sha256:e7c3f3ddb7f9bd35a116d4aed76ff45256f79ec83f1eaa95a00c56430a2c1ced",
+    "passed_refusals": 25,
+    "source": "tests/lean/accept/RegisteredAllowanceReplay.lean",
+    "source_sha256": "sha256:50b648d2321faaf7c36d4bbabbb0cb96e76e0b11e9474b2f3feddb68c1544dca",
+    "task": "GL-W46-RSI02-CHANGE-10"
   },
   "scalar_criteria": {
     "audit": {

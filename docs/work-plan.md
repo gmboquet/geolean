@@ -2955,9 +2955,13 @@ formal consumers and preserve original theorem statements and provenance.
   fixtures retain rejection at `[2, 3]`, an unresolved crossing, a
   closed threshold equality and missing evidence. The new evaluation
   passes on separate groups with conditional failure upper `1/10`.
-- `GL-W46-RSI02-CHANGE-10` uses GL-W46-RSI02-CHANGE-09. Refuse revised
-  allowance bytes under the old selection and exercise the distinct
-  clock, custody, support, risk and held-out group guards.
+- `GL-W46-RSI02-CHANGE-10` uses GL-W46-RSI02-CHANGE-09. Twenty-five
+  controls refuse substituted allowances, unsupported radius meanings,
+  faulty chronology, mismatched evidence, event double-counting and
+  reuse of a prior held-out group or release.
+- `GL-W46-RSI02-LOCAL-AUDIT` uses GL-W46-RSI02-CHANGE-10. Check every
+  original and internal reference by hash and length, independently
+  recompute the exact bands and risk, and pin the standalone suite.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
