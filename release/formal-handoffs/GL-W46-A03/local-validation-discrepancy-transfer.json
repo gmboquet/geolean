@@ -1,0 +1,32 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W46-A03-SCOPE"
+    ],
+    "exit_evidence": "Named theorem transports the anchor through each distinct changed scope and adds each radius once.",
+    "procedure": "Prove an additive target discrepancy bound for the signed anchor and three separately warranted discrepancy increments under explicit comparable physical and candidate histories.",
+    "task": "GL-W46-A03-CHANGE-01"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "scope": {
+    "contract": "geolean-validation-discrepancy-transfer/1",
+    "method": "Keep the candidate and physical target in one adopted quantity and unit across four explicit comparable states. Bound the change in their signed discrepancy independently for the three transitions. Require separate selected scope and evidence for each change. Keep the conditional mathematical bound and an independent empirical decision in distinct types.",
+    "owner_source": "lean/GeoLean/Validation/DiscrepancyTransfer.lean",
+    "predecessors": {
+      "lean/GeoLean/Validation/QuantitativeValidationSource.lean": {
+        "declarations": [
+          "Scope.extrapolates",
+          "decodeScope",
+          "decision"
+        ],
+        "sha256": "sha256:91d5ad9e2b151ecbdf0685abd7a94bd4866a59b41897a8985fe06d7e560ef374"
+      }
+    },
+    "remaining_domain_inputs": [
+      "Actual validation anchor, signed original coordinates, scale and support, regime, target quantity and accounting units.",
+      "Physically justified extrapolation, aggregation and regime-transfer error witnesses for the selected candidate, plus separate independently adopted target evidence."
+    ],
+    "target": "A scoped conditional discrepancy bound from an adopted validation anchor through location extrapolation, a scale change and an unobserved regime."
+  },
+  "task": "GL-W46-A03-SCOPE"
+}
