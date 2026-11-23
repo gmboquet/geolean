@@ -1,0 +1,553 @@
+{
+  "claim_scope": "The selected original rational system has a unique discrete solution. Its recomputed stability margin is 2, squared original residual is 5/32 and checked Euclidean upper bound is 1/2, so each coordinate differs from the input approximation by at most 1/4.",
+  "declaration_axioms": {
+    "GeoLean.FixedSPDResidualFixture.original_request_operator_bytes": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FixedSPDResidualFixture.original_solution_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FixedSPDResidualFixture.original_source_consequences": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.General.SolverReplay.replay_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.General.SolverSource.decodeClaim_operator_bytes": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.MatrixBounds.coordinate_error": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.MatrixBounds.gershgorinLower_spec": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.MatrixBounds.residual_error_squared": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.MatrixBounds.squared_stability": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.MatrixBounds.unique_solution": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "declaration_signatures": {
+    "GeoLean.FixedSPDResidualFixture.original_request_operator_bytes": "GeoLean.FixedSPDResidualFixture.original_request_operator_bytes :\n  \u2203 value fields operator,\n    GeoLean.Wire.Grammar.ByteDocument\n        (GeoLean.FixedSPDResidualFixture.bytes GeoLean.FixedSPDResidualFixture.originalRequest) value \u2227\n      GeoLean.Wire.Grammar.Admissible GeoLean.FixedSPDResidualFixture.limits\n          (GeoLean.FixedSPDResidualFixture.bytes GeoLean.FixedSPDResidualFixture.originalRequest) value \u2227\n        GeoLean.Wire.Fields.object? [\"format\", \"operator\", \"rhs\", \"candidate\", \"qoi\", \"coordinate_radius\"] value =\n            Option.some fields \u2227\n          GeoLean.Wire.Fields.field? fields \"operator\" = Option.some operator \u2227\n            GeoLean.General.SolverSource.decodeCSR 4096 operator =\n              Option.some GeoLean.FixedSPDResidualFixture.sourceMatrix",
+    "GeoLean.FixedSPDResidualFixture.original_solution_bound": "GeoLean.FixedSPDResidualFixture.original_solution_bound :\n  { approximation := GeoLean.FixedSPDResidualFixture.approximation GeoLean.FixedSPDResidualFixture.sourceMatrix,\n      radius := 1 / 4 }.denotation",
+    "GeoLean.FixedSPDResidualFixture.original_source_consequences": "GeoLean.FixedSPDResidualFixture.original_source_consequences :\n  GeoLean.General.SolverReplay.Consequences\n    (GeoLean.FixedSPDResidualFixture.bytes GeoLean.FixedSPDResidualFixture.originalPacket)\n    (GeoLean.FixedSPDResidualFixture.bytes GeoLean.FixedSPDResidualFixture.originalRequest)\n    GeoLean.FixedSPDResidualFixture.limits 4096 GeoLean.FixedSPDResidualFixture.selected",
+    "GeoLean.General.SolverReplay.replay_sound": "GeoLean.General.SolverReplay.replay_sound {originalPacket originalRequest : List UInt8} {limits : GeoLean.Wire.Limits}\n  {bits : \u2115} {result : GeoLean.General.SolverReplay.Result}\n  (accepted : GeoLean.General.SolverReplay.replay originalPacket originalRequest limits bits = Except.ok result) :\n  GeoLean.General.SolverReplay.Consequences originalPacket originalRequest limits bits result",
+    "GeoLean.General.SolverSource.decodeClaim_operator_bytes": "GeoLean.General.SolverSource.decodeClaim_operator_bytes {bits : \u2115} {bytes : List UInt8} {limits : GeoLean.Wire.Limits}\n  {request : GeoLean.General.LinearSystem.Claim}\n  (decoded :\n    GeoLean.Wire.Fields.decodeBytes (GeoLean.General.SolverSource.decodeClaim bits) bytes limits =\n      Option.some request) :\n  \u2203 value fields operator,\n    GeoLean.Wire.Grammar.ByteDocument bytes value \u2227\n      GeoLean.Wire.Grammar.Admissible limits bytes value \u2227\n        GeoLean.Wire.Fields.object? [\"format\", \"operator\", \"rhs\", \"candidate\", \"qoi\", \"coordinate_radius\"] value =\n            Option.some fields \u2227\n          GeoLean.Wire.Fields.field? fields \"operator\" = Option.some operator \u2227\n            GeoLean.General.SolverSource.decodeCSR bits operator = Option.some request.approximation.operator",
+    "GeoLean.MatrixBounds.coordinate_error": "GeoLean.MatrixBounds.coordinate_error.{u_1} {\u03b9 : Type u_1} [Fintype \u03b9] [DecidableEq \u03b9] (A : \u03b9 \u2192 \u03b9 \u2192 \u211d) (s r : \u211d)\n  (hs : 0 < s) (hr : 0 \u2264 r) (symmetric : \u2200 (i j : \u03b9), A i j = A j i)\n  (dominant : \u2200 (i : \u03b9), s + \u2211 j, |GeoLean.MatrixBounds.off A i j| \u2264 A i i) (u v b : \u03b9 \u2192 \u211d)\n  (solution : GeoLean.MatrixBounds.applyMatrix A u = b)\n  (residual : (GeoLean.MatrixBounds.squareNorm fun i => b i - GeoLean.MatrixBounds.applyMatrix A v i) \u2264 r ^ 2) (j : \u03b9) :\n  |u j - v j| \u2264 r / s",
+    "GeoLean.MatrixBounds.gershgorinLower_spec": "GeoLean.MatrixBounds.gershgorinLower_spec {n : \u2115} {A : Fin n \u2192 Fin n \u2192 \u211a} {lower : \u211a}\n  (computed : GeoLean.MatrixBounds.gershgorinLower A = Option.some lower) :\n  (\u2200 (i : Fin n), lower + \u2211 j, |GeoLean.MatrixBounds.rationalOff A i j| \u2264 A i i) \u2227\n    \u2203 i, lower = GeoLean.MatrixBounds.rationalRowMargin A i",
+    "GeoLean.MatrixBounds.residual_error_squared": "GeoLean.MatrixBounds.residual_error_squared.{u_1} {\u03b9 : Type u_1} [Fintype \u03b9] [DecidableEq \u03b9] (A : \u03b9 \u2192 \u03b9 \u2192 \u211d) (s r : \u211d)\n  (hs : 0 < s) (symmetric : \u2200 (i j : \u03b9), A i j = A j i)\n  (dominant : \u2200 (i : \u03b9), s + \u2211 j, |GeoLean.MatrixBounds.off A i j| \u2264 A i i) (u v b : \u03b9 \u2192 \u211d)\n  (solution : GeoLean.MatrixBounds.applyMatrix A u = b)\n  (residual : (GeoLean.MatrixBounds.squareNorm fun i => b i - GeoLean.MatrixBounds.applyMatrix A v i) \u2264 r ^ 2) :\n  (GeoLean.MatrixBounds.squareNorm fun i => u i - v i) \u2264 (r / s) ^ 2",
+    "GeoLean.MatrixBounds.squared_stability": "GeoLean.MatrixBounds.squared_stability.{u_1} {\u03b9 : Type u_1} [Fintype \u03b9] [DecidableEq \u03b9] (A : \u03b9 \u2192 \u03b9 \u2192 \u211d) (s : \u211d)\n  (hs : 0 < s) (symmetric : \u2200 (i j : \u03b9), A i j = A j i)\n  (dominant : \u2200 (i : \u03b9), s + \u2211 j, |GeoLean.MatrixBounds.off A i j| \u2264 A i i) (x : \u03b9 \u2192 \u211d) :\n  s ^ 2 * GeoLean.MatrixBounds.squareNorm x \u2264 GeoLean.MatrixBounds.squareNorm (GeoLean.MatrixBounds.applyMatrix A x)",
+    "GeoLean.MatrixBounds.unique_solution": "GeoLean.MatrixBounds.unique_solution.{u_1} {\u03b9 : Type u_1} [Fintype \u03b9] [DecidableEq \u03b9] (A : \u03b9 \u2192 \u03b9 \u2192 \u211d) (s : \u211d)\n  (hs : 0 < s) (symmetric : \u2200 (i j : \u03b9), A i j = A j i)\n  (dominant : \u2200 (i : \u03b9), s + \u2211 j, |GeoLean.MatrixBounds.off A i j| \u2264 A i i) (b : \u03b9 \u2192 \u211d) :\n  \u2203! u, GeoLean.MatrixBounds.applyMatrix A u = b"
+  },
+  "depends_on": [
+    "GL-W09-A01-REPLAY-POSITIVE",
+    "GL-W09-A01-REPLAY-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+    "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "project_lock": {
+      "path": "lake-manifest.json",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "selected_imports_sha256": {
+      "GeoLean/General/LinearSystem": "sha256:b4f14231eda533366f693f9cc24e49a04f3fa39526af0d5176063320e091e80f",
+      "GeoLean/General/SolverReplay": "sha256:cd5a6a5a9966727dcf072a1ee3049e477797e590c6908bbdfe3244e2376d4a1c",
+      "GeoLean/General/SolverSource": "sha256:4d4805089cb1340f5abbd28099816a1625f9eba473c296df45922e67c7628047",
+      "GeoLean/MatrixBounds": "sha256:29e8e77c7f04a65e4eba815212fa03cc737199713692bfdd04ca1d5c1856209c",
+      "GeoLean/Wire/Fields": "sha256:806729866dab32a3e276e888e16188fb3e287745fa03002f440c0d4ab48a1ee9",
+      "GeoLean/Wire/Scientific/Predicates/MatrixMeaning": "sha256:e0ba58bc5425e456b68569d597a2cd9f9c749d6c68084173b280c766ee8f5a4b",
+      "GeoLean/Wire/Scientific/Roots/PrimitiveRules": "sha256:9f05519d7b6846b34a3310c0b47c8b7d7a2106b6f6a8be524e40e623b7af9f9a",
+      "Mathlib/Tactic/Eval": "sha256:a778f53c184807e6aa2283d8220fd2b41a8575fcf40b0e2bb0e2e4f82e3ac49d"
+    }
+  },
+  "fixture_axioms": {
+    "GeoLean.FixedSPDResidualFixture.asymmetric_margin_and_residual": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FixedSPDResidualFixture.asymmetric_original_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FixedSPDResidualFixture.asymmetric_symmetry_premise_fails": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FixedSPDResidualFixture.different_operator_has_its_own_margin": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FixedSPDResidualFixture.exact_margin": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FixedSPDResidualFixture.exact_original_replay": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FixedSPDResidualFixture.foreign_operator_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FixedSPDResidualFixture.non_dominant_original_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FixedSPDResidualFixture.non_dominant_row_premise_fails": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FixedSPDResidualFixture.non_dominant_symmetry_and_residual": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FixedSPDResidualFixture.original_coordinate_radius": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FixedSPDResidualFixture.original_request_operator_bytes": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FixedSPDResidualFixture.original_solution_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FixedSPDResidualFixture.original_source_consequences": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FixedSPDResidualFixture.residual_squared": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FixedSPDResidualFixture.understated_original_residual_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FixedSPDResidualFixture.understated_residual_premise_fails": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "format": "geolean-local-fixed-spd-audit/1",
+  "negative_fixture": {
+    "controls": {
+      "asymmetric": "Replace the second matrix row with [-3/2, 7/2] in the matched packet and request. Expect numerical because symmetry fails.",
+      "foreign": "Replace the first diagonal with 13/4 in the packet. Expect differentProblem against the original request and acceptance against its own request.",
+      "non_dominant": "Replace the matrix with rows [1, 2] and [2, 1] in the matched packet and request. Expect numerical because the declared lower bound exceeds the minimum row margin.",
+      "understated": "Replace the packet's Euclidean upper bound with 3/8. Expect numerical because it understates the original residual."
+    },
+    "definition": "tests/lean/accept/FixedSPDResidual.lean",
+    "depends_on": [
+      "GL-W09-A01-SCOPE"
+    ],
+    "task": "GL-W09-A01-FIXTURE-NEGATIVE"
+  },
+  "negative_replay": {
+    "depends_on": [
+      "GL-W09-A01-REPLAY-POSITIVE",
+      "GL-W09-A01-FIXTURE-NEGATIVE"
+    ],
+    "inputs_reopened": "A GeoLean probe evaluated the fixture's exact private packet and request strings, then replayed each pair. An independent rational calculation checked each failed premise.",
+    "observed": {
+      "asymmetric": {
+        "failed_premises": [
+          "symmetric"
+        ],
+        "observed": "numerical",
+        "packet_changes": [
+          "operator"
+        ],
+        "packet_sha256": "sha256:8e4f0f033edfca5ec5f218e408c7270d5eb855839b2bb9d4c619230e05f77ff8",
+        "recomputed_minimum_row_margin": "2/1",
+        "recomputed_squared_residual": "53/256",
+        "request_changes": [
+          "operator"
+        ],
+        "request_sha256": "sha256:ae311b53fda0b647205dc86d551091f565c84b31855b5988873253913796947d",
+        "residual_upper_over_declared_bound": "1/4"
+      },
+      "foreign": {
+        "failed_premises": [
+          "same_discrete_problem"
+        ],
+        "observed": "differentProblem",
+        "packet_changes": [
+          "operator"
+        ],
+        "packet_sha256": "sha256:257020a01af18b9f66d6ef39f2468e3411b5ba6c38bdb658b11df388d7adad07",
+        "recomputed_minimum_row_margin": "2/1",
+        "recomputed_squared_residual": "13/64",
+        "request_changes": [],
+        "request_sha256": "sha256:39f5b2424ee937a681a0b26e39eaa363235f1d885f74431ed611a3366cb38e89",
+        "residual_upper_over_declared_bound": "1/4"
+      },
+      "foreign_own_request": {
+        "failed_premises": [],
+        "observed": "accepted",
+        "packet_changes": [
+          "operator"
+        ],
+        "packet_sha256": "sha256:257020a01af18b9f66d6ef39f2468e3411b5ba6c38bdb658b11df388d7adad07",
+        "recomputed_minimum_row_margin": "2/1",
+        "recomputed_squared_residual": "13/64",
+        "request_changes": [
+          "operator"
+        ],
+        "request_sha256": "sha256:f100b8c0f9bec7c2ecf99ab65be672df1d63556cbda4fbb9cd9094291633b3b8",
+        "residual_upper_over_declared_bound": "1/4"
+      },
+      "non_dominant": {
+        "failed_premises": [
+          "positive_declared_bound_within_row_margin"
+        ],
+        "observed": "numerical",
+        "packet_changes": [
+          "operator"
+        ],
+        "packet_sha256": "sha256:1a120125a8f06ddc9b3eadf9b628717e8009797e464cc3aba60ede9740171702",
+        "recomputed_minimum_row_margin": "-1/1",
+        "recomputed_squared_residual": "13/64",
+        "request_changes": [
+          "operator"
+        ],
+        "request_sha256": "sha256:66d1326ccdb7fea6331209fe74851c3d5fc0589d67468addf448107c09b89799",
+        "residual_upper_over_declared_bound": "1/4"
+      },
+      "understated": {
+        "failed_premises": [
+          "residual_enclosed"
+        ],
+        "observed": "numerical",
+        "packet_changes": [
+          "residual"
+        ],
+        "packet_sha256": "sha256:a62b105f8c2c9facf2ef24c47a052b35b2d94d990993098064c63534f6dead42",
+        "recomputed_minimum_row_margin": "2/1",
+        "recomputed_squared_residual": "5/32",
+        "request_changes": [],
+        "request_sha256": "sha256:39f5b2424ee937a681a0b26e39eaa363235f1d885f74431ed611a3366cb38e89",
+        "residual_upper_over_declared_bound": "3/16"
+      }
+    },
+    "same_compiled_fixture_as_positive_replay": true,
+    "task": "GL-W09-A01-REPLAY-NEGATIVE"
+  },
+  "positive_fixture": {
+    "definition": "tests/lean/accept/FixedSPDResidual.lean",
+    "depends_on": [
+      "GL-W09-A01-SCOPE"
+    ],
+    "expected": {
+      "approximation": [
+        "1/2",
+        "3/8"
+      ],
+      "derived_coordinate_radius": "1/4",
+      "euclidean_residual_upper": "1/2",
+      "minimum_row_margin": "2/1",
+      "operator": [
+        [
+          "3/1",
+          "-1/1"
+        ],
+        [
+          "-1/1",
+          "3/1"
+        ]
+      ],
+      "right_hand_side": [
+        "1/1",
+        "1/1"
+      ],
+      "squared_original_residual": "5/32"
+    },
+    "packet": {
+      "path": "tests/fixtures/solver_replay/fixed-spd-packet.json",
+      "sha256": "sha256:d2b725c4ca9ff81fd97ac200717e520039cc91a29abcb50c37d830db82800182"
+    },
+    "request": {
+      "path": "tests/fixtures/solver_replay/fixed-spd-request.json",
+      "sha256": "sha256:39f5b2424ee937a681a0b26e39eaa363235f1d885f74431ed611a3366cb38e89"
+    },
+    "task": "GL-W09-A01-FIXTURE-POSITIVE"
+  },
+  "positive_replay": {
+    "command": "lake env lean -j 1 --tstack=65536 -o FixedSPDResidual.olean tests/lean/accept/FixedSPDResidual.lean",
+    "depends_on": [
+      "GL-W09-A01-READY",
+      "GL-W09-A01-FIXTURE-POSITIVE",
+      "GL-W08-A01-AUDIT"
+    ],
+    "object_sha256": "sha256:d3e692dab17453556fefe11729a488bc66fa3126b1ac7485809d3a96560f4c45",
+    "original": {
+      "derived_coordinate_radius": "1/4",
+      "failed_premises": [],
+      "observed": "accepted",
+      "packet_changes": [],
+      "packet_sha256": "sha256:d2b725c4ca9ff81fd97ac200717e520039cc91a29abcb50c37d830db82800182",
+      "recomputed_minimum_row_margin": "2/1",
+      "recomputed_squared_residual": "5/32",
+      "request_changes": [],
+      "request_sha256": "sha256:39f5b2424ee937a681a0b26e39eaa363235f1d885f74431ed611a3366cb38e89"
+    },
+    "task": "GL-W09-A01-REPLAY-POSITIVE"
+  },
+  "readiness": {
+    "candidate_revision": "f537278992c1ef2d430eca4b974a4009bf853187",
+    "depends_on": [
+      "GL-W09-A01-CHANGE-01"
+    ],
+    "registered_commands": [
+      "lake build +GeoLean.MatrixBounds",
+      "lake env lean -j 1 --tstack=65536 -o FixedSPDResidual.olean tests/lean/accept/FixedSPDResidual.lean"
+    ],
+    "source_sha256": {
+      "lean/GeoLean/General/LinearSystem.lean": "sha256:1d718695ab21c727937918b09c1d580c4f74aa84afd40feeeb4cb8b8b1b465b8",
+      "lean/GeoLean/General/SolverReplay.lean": "sha256:3cf87d0308bcd4857c81d27d865a0ba0e076ec281dc35ee7bdcc488a9b84db16",
+      "lean/GeoLean/General/SolverSource.lean": "sha256:f264670d725349cd138997d48bcd198a2800852393ec5d881625eea68c3b6db2",
+      "lean/GeoLean/MatrixBounds.lean": "sha256:a37e2fb1473b0bfe2eae372b8feb7b3bdf65b5a7d85b9062b1cd6b6df6f71304",
+      "lean/GeoLean/Wire/Scientific/Predicates/MatrixMeaning.lean": "sha256:3c330600b2fe94519840c75c9df1937991398632e4171cc9135e4a0fad736423",
+      "lean/GeoLean/Wire/Scientific/Roots/PrimitiveRules.lean": "sha256:fa4f65e2ffa2d462d6e62944593cea4f3f40eedbfdcff4a6f95eff223b264865",
+      "tests/fixtures/solver_replay/fixed-spd-packet.json": "sha256:d2b725c4ca9ff81fd97ac200717e520039cc91a29abcb50c37d830db82800182",
+      "tests/fixtures/solver_replay/fixed-spd-request.json": "sha256:39f5b2424ee937a681a0b26e39eaa363235f1d885f74431ed611a3366cb38e89",
+      "tests/lean/AxiomAudit.lean": "sha256:519641219ff8ef652001a3b579512390c5af3a8afa7b87b504efb6aebde0ab7e",
+      "tests/lean/accept/FixedSPDResidual.lean": "sha256:08daa62d2e507f9106c3b4b46830391a5521e7fca738b7bb269f910f130d271e"
+    },
+    "task": "GL-W09-A01-READY"
+  },
+  "remaining_obligations": [
+    "GL-W09-A01-HANDOFF requires GL-W08-A01-HANDOFF and compatible candidate evidence.",
+    "GEOLEAN-IN-W09-A01 and the installed SciCert validation gate remain open.",
+    "Physical, data and model error channels require separate scientific evidence."
+  ],
+  "source_change": {
+    "path": "release/formal-handoffs/GL-W09-A01/local-fixed-spd-residual.json",
+    "sha256": "sha256:b526c0ada22c4b0da378e7a64126884142db1d9a94b7590c7866249fea33575d"
+  },
+  "task": "GL-W09-A01-AUDIT",
+  "upstream_audit": {
+    "fixture": {
+      "path": "tests/lean/accept/ExactCSRSource.lean",
+      "sha256": "sha256:d78db4ff3d888c6a7d1c431fcb030d24ca1b6f657981a8c8f4881fe31d3adfff"
+    },
+    "matching_declaration": "GeoLean.General.SolverSource.decodeClaim_operator_bytes",
+    "recompiled_fixture_audit": {
+      "GeoLean.ExactCSRSourceFixture.column_outside_dimension_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactCSRSourceFixture.duplicate_column_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactCSRSourceFixture.foreign_operator_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactCSRSourceFixture.incomplete_operator_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactCSRSourceFixture.original_request_denotation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactCSRSourceFixture.original_request_operator_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "recompiled_object_sha256": "sha256:f4d935c4db3506a1fc543965fb9de1e82ded1e523d3876904d943d1839902332",
+    "record": {
+      "path": "release/formal-handoffs/GL-W08-A01/local-exact-arrays.json",
+      "sha256": "sha256:3fba2777fa23bbc0bcbbf0f0f156331a1c6811076da4c698a7a57178add7d68b"
+    },
+    "task": "GL-W08-A01-AUDIT"
+  }
+}

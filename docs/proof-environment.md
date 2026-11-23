@@ -1230,7 +1230,11 @@ squared original residual `5/32`, and an error radius of `1/4` for each
 coordinate of the unique discrete solution. It replays the original
 packet and separate request, then checks the asymmetric, non-dominant,
 foreign-operator and understated-residual variants.
-[Fixed SPD record](../release/formal-handoffs/GL-W09-A01/local-fixed-spd-residual.json)
+The audited asymmetric and non-dominant variants have squared residuals of
+`53/256` and `13/64` respectively. Both satisfy the unchanged Euclidean
+upper bound of `1/2`. The audit records the original and changed packet
+and request digests, the upstream CSR proof and the compiled declarations.
+[Scoped W09 audit](../release/formal-handoffs/GL-W09-A01/local-scoped-audit.json)
 
 The development command resolves the archived inverse inputs and checks
 the forward publication on the exact same execution protocol. It refuses
