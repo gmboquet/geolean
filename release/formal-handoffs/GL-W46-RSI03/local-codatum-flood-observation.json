@@ -56,12 +56,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI03-CHANGE-05"
+      "GL-W46-RSI03-CHANGE-06"
     ],
-    "exit_evidence": "Verified original covariance and the conditional signed contrast variance with the original cross term retained.",
-    "procedure": "Reuse quantitative covariance factorization for the exact two-role ordered covariance and reuse the same-law calibrated contrast theorem for the joint residual model. Keep variance separate from the residual interval premise.",
-    "source": "lean/GeoLean/Validation/CoDatumFloodCovariance.lean",
-    "task": "GL-W46-RSI03-CHANGE-06"
+    "exit_evidence": "Prospective source scope with ordered exact geometry and original provenance roots before opening observations.",
+    "procedure": "Decode the exact prospective chart, datum, clock, measured time coordinate, SI units, mesh and target scope. Validate the full named patch roster, positive resolutions and areas and exact cell area accounting.",
+    "source": "lean/GeoLean/Validation/CoDatumFloodPlan.lean",
+    "task": "GL-W46-RSI03-CHANGE-07"
   },
   "domain_extent": {
     "audit": {
@@ -118,6 +118,38 @@
     "source_sha256": "sha256:f3f3f639c41746a6c3ce6bda7fbeb1a078424c912aa1619bd6e0662f98a2500c",
     "statement": "Every point on the support meeting the frozen threshold gives full inundation area. Strictly subthreshold upper endpoints prove zero wet area. A missing depth with positive threshold retains the whole possible area. The conditional measure theorem permits nonconstant physical depth on the patch.",
     "task": "GL-W46-RSI03-CHANGE-03"
+  },
+  "same_law_codatum_covariance": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.CheckedResidualCovariance.variance_nonnegative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.ResidualMeaning.contrast_variance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "61a937dfd99ede3bf428c5dd54b03555dd34e81e",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CoDatumFloodCovariance.olean PROJECT/lean/GeoLean/Validation/CoDatumFloodCovariance.lean",
+    "compiled_object_sha256": "sha256:f4070ae5578b3ff0bd3eb2c7e3a23c50402dc9583923004dbe7699a72d91f078",
+    "depends_on": [
+      "GL-W46-RSI03-CHANGE-05"
+    ],
+    "source": "lean/GeoLean/Validation/CoDatumFloodCovariance.lean",
+    "source_sha256": "sha256:a2f19644a60eec87e90f23846eb4f4889b1e361683848349610e98403b4bdb2d",
+    "statement": "The native two-role covariance decoder carries the checked factorization over the exact ordered original entries. The nonnegative signed contrast variance preserves the water/bed cross covariance as minus twice its value. The law interpretation and physical contrast bound remain separate premises.",
+    "task": "GL-W46-RSI03-CHANGE-06"
   },
   "scope": {
     "contract": "geolean-codatum-flood-observation/1",
