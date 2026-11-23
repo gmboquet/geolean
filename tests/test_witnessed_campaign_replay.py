@@ -117,7 +117,7 @@ def publish_statistics(execution, procedure, outcomes, *, tamper):
     return report
 
 
-def make_inputs(folder, *, tamper=None, statistics=False):
+def make_inputs(folder, *, tamper=None, statistics=False, study_execution=None):
     """Make a GeoLean signed fixture in the SciCert ledger wire format."""
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
     from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
@@ -167,6 +167,13 @@ def make_inputs(folder, *, tamper=None, statistics=False):
     proposal = identity("fixture-proposal")
     if statistics:
         execution, procedure = frozen_statistics(samples, n, tamper=tamper)
+        if study_execution is not None:
+            execution = decode(study_execution)
+            source = execution["identity"]["digest"]
+            procedure["protocol_sha256"] = source
+            procedure["law"]["protocol_sha256"] = source
+            proposal_pin = identity(procedure["law"]["posterior_projection"])
+            procedure["law"]["shared_age_target_projection"] = {"proposal_sha256": proposal_pin}
         proposal = execution["identity"]["digest"]
     generation = {"format": "scicert-training-generation/0.1", "evaluator": evaluator, "proposal": proposal,
                   "task_policy": identity("policy"), "reward_policy": identity({
@@ -309,7 +316,7 @@ def make_inputs(folder, *, tamper=None, statistics=False):
     for role, document in (("report", report), ("procedure", procedure), ("outcomes", outcomes)):
         (folder / FILES[role]).write_bytes(canonical(document))
     if statistics:
-        (folder / "execution-protocol.json").write_bytes(canonical(execution))
+        (folder / "execution-protocol.json").write_bytes(study_execution if study_execution is not None else canonical(execution))
         (folder / STATISTICS_FILE).write_bytes(canonical(publish_statistics(execution, procedure, outcomes, tamper=tamper)))
     chosen = folder / "word-approval.json"
     chosen.write_bytes(canonical(approval))

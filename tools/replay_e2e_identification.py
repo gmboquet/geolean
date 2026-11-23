@@ -50,8 +50,7 @@ def replay_candidate(args):
     return receipt
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def add_selection_arguments(parser):
     files = (
         ("--forward-inventory", "Original forward-original-inputs.json"),
         ("--forward-request", "Original forward proof request"),
@@ -74,6 +73,11 @@ def main():
     for flag, help_text in digests:
         parser.add_argument(flag, required=True, help=help_text)
     parser.add_argument("--seconds", type=int, default=1200, help="Replay wall budget in seconds")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_selection_arguments(parser)
     args = parser.parse_args()
     if args.seconds <= 0:
         parser.error("--seconds must be positive")
