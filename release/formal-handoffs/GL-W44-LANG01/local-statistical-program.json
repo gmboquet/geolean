@@ -1,13 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-TRACE-LOCAL-AUDIT"
+      "GL-W44-LANG01-MEASURED-RSI-GAIN"
     ],
-    "exit_evidence": "An explicitly dependency-ordered method and control plan preserves valid, measured gain, field and promotion claims.",
-    "local_preceding": "GL-W44-LANG01-DISCOVERY-LOCAL-AUDIT",
-    "procedure": "Map current fixed-frame and checkpoint evidence onto a complete matched-resource, evaluator-fixed baseline and candidate comparison. Scope measured gain, separate eligibility, independent confirmation and exact promotion.",
-    "source": "release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json",
-    "task": "GL-W44-LANG01-MEASURED-RSI-GAIN"
+    "exit_evidence": "An accepted resource match preserves the evaluator, eligible original data, cases and all resource coordinates for both arms.",
+    "procedure": "Freeze selected baseline and candidate checkpoints, neutral evaluator, objective, metric, source roles, task roster, prospective resource ceilings and equal access. Verify exact per-arm comparison identities and observed consumption against the shared budget.",
+    "source": "lean/GeoLean/Statistics/MeasuredGain.lean",
+    "task": "GL-W44-LANG01-GAIN-CHANGE-01"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -4058,6 +4057,124 @@
     "source_sha256": "sha256:8e7a55e9404ccf4af4701c59261080afadaa5fdd80b5ddd2276351ad51454ab6",
     "task": "GL-W44-LANG01-TRACE-LOCAL-AUDIT",
     "typed_refusals": 31
+  },
+  "measured_gain_scope": {
+    "base_revision": "1f5f51c67241e2e58dfedd47d2dd86fa7988e68f",
+    "boundary": "GeoLean proves the matched scope and conditional comparisons. SciCert owns real task enrollment, original independent operator and resource observations, frozen evaluator approval, actual training and rollback, and release authority.",
+    "depends_on": [
+      "GL-W44-LANG01-TRACE-LOCAL-AUDIT"
+    ],
+    "reference": "provenance/scicert-plan/examples/language_dogfood/acceptance.json",
+    "requirements": [
+      "SCL-110",
+      "DF07",
+      "W44-LANG01",
+      "W49-LANG01",
+      "W52-LANG01",
+      "W55-LANG01"
+    ],
+    "reuse": [
+      "lean/GeoLean/Statistics/CheckpointCampaignSource.lean",
+      "lean/GeoLean/Statistics/CheckpointCampaignRisk.lean",
+      "lean/GeoLean/Statistics/DecisionFrameEvidence.lean",
+      "lean/GeoLean/Statistics/DecisionFrameConfidence.lean",
+      "lean/GeoLean/Statistics/StatisticalProgramMeaning.lean",
+      "lean/GeoLean/RecordedRun/FixedCampaign.lean"
+    ],
+    "slices": [
+      {
+        "depends_on": [
+          "GL-W44-LANG01-MEASURED-RSI-GAIN"
+        ],
+        "execute": "Freeze selected baseline and candidate checkpoints, neutral evaluator, objective, metric, source roles, task roster, prospective resource ceilings and equal access. Verify exact per-arm comparison identities and observed consumption against the shared budget.",
+        "exit": "An accepted resource match preserves the evaluator, eligible original data, cases and all resource coordinates for both arms.",
+        "id": "GAIN-CHANGE-01",
+        "minutes": 24,
+        "source": "lean/GeoLean/Statistics/MeasuredGain.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-GAIN-CHANGE-01",
+          "GL-W44-RSI01-LOCAL-AUDIT"
+        ],
+        "execute": "Connect each comparison to one original completed checkpoint reservation and retain the exact whole-block attempts. Protect the confirmation roster and exposure chronology and preserve typed failed, unlaunched and completed results.",
+        "exit": "Every enrolled arm retains the same case and source roles. New raw observations cannot enter development or confirmation twice.",
+        "id": "GAIN-CHANGE-02",
+        "minutes": 24,
+        "source": "lean/GeoLean/Statistics/MeasuredGainTrace.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-GAIN-CHANGE-02"
+        ],
+        "execute": "Compute signed candidate-minus-baseline bounds from exact verified score intervals. Retain frozen weights and conservative fallback for incomplete arms. Derive each required quality and regression threshold separately under the scoped mathematical comparison.",
+        "exit": "A valid or faster computation cannot substitute for positive lower gain or hide an adverse independent criterion.",
+        "id": "GAIN-CHANGE-03",
+        "minutes": 25,
+        "source": "lean/GeoLean/Statistics/MeasuredGainBounds.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-GAIN-CHANGE-03"
+        ],
+        "execute": "Bind an independent confirmation roster, operator approval, preregistered sampling and risk scope to the same protected comparison and evaluator. Preserve fixed and registered stopping semantics and explicit conditional probability premises.",
+        "exit": "The gain inference keeps the selected law, confirmation and all regressions. Reused discovery or fit evidence has a different role and cannot qualify confirmation.",
+        "id": "GAIN-CHANGE-04",
+        "minutes": 25,
+        "source": "lean/GeoLean/Statistics/MeasuredGainConfirmation.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-GAIN-CHANGE-04"
+        ],
+        "execute": "Keep formal validity, exact reward eligibility, measured gain and promotion as distinct types. Compose the exact accepted nonregression comparison, reward accounting and signed checkpoint update with reversible predecessor and approval identity.",
+        "exit": "A favorable comparison alone leaves update authority open. An eligible exact promotion carries the originally matched current and successor checkpoints.",
+        "id": "GAIN-CHANGE-05",
+        "minutes": 27,
+        "source": "lean/GeoLean/Statistics/MeasuredGainPromotion.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-GAIN-CHANGE-05"
+        ],
+        "execute": "Decode original matched run, complete score and promotion projections with bounded exact fields. Reconcile the host-selected original receipts, scope, measured arithmetic, confirmation and update through their named native witnesses.",
+        "exit": "Original replay retains the exact four decisions and typed refusals for replaced roles or forced credit.",
+        "id": "GAIN-CHANGE-06",
+        "minutes": 27,
+        "source": "lean/GeoLean/Statistics/MeasuredGainSource.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-GAIN-CHANGE-06"
+        ],
+        "execute": "Commit original mathematical fixtures with the same caps, data and evaluator and individually verified resource observations. Include genuine positive gain in the fixture, valid adverse gain, incomplete confirmation and accepted and declined update cases.",
+        "exit": "Exact paired statistics and conditional scope reconstruct every decision with appropriately distinct authority.",
+        "id": "GAIN-CHANGE-07",
+        "minutes": 25,
+        "source": "tests/lean/accept/MeasuredGain.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-GAIN-CHANGE-07"
+        ],
+        "execute": "Mutate resource ceilings, access, evaluator, baseline, previous checkpoint, signed release time, independent confirmation, eligibility, complete score, regression and update. Reject all substitutions while retaining valid adverse runs.",
+        "exit": "Typed controls distinguish wrong original scope from legitimate poor performance or absent authorization.",
+        "id": "GAIN-CHANGE-08",
+        "minutes": 23,
+        "source": "tests/lean/accept/MeasuredGain.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-GAIN-CHANGE-08"
+        ],
+        "execute": "Pin exact committed original score, authority, environment and candidate inputs. Independently recompute every arithmetic decision and audit named formal theorems. Record external adopted evidence and run standalone checks.",
+        "exit": "The local candidate is auditable under the exact matched-resource scope and leaves actual independent field and installed evidence open.",
+        "id": "GAIN-LOCAL-AUDIT",
+        "minutes": 19,
+        "source": "release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json"
+      }
+    ],
+    "task": "GL-W44-LANG01-MEASURED-RSI-GAIN"
   },
   "original_request_trace_report": {
     "audit": {
