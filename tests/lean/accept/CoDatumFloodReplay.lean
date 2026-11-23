@@ -228,6 +228,181 @@ private def exactOriginalOutcome : Bool :=
 
 #guard exactOriginalOutcome
 
+
+private def badUnitPlan : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/wrong-unit-plan.json"),
+    ⟨"sha256:8a0ec6bc02cbabc792124201b7f7810d1fe355415c6f5d952a11c8f6bc874edc", 2037⟩⟩
+
+private def wrongAreaPlan : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/nonclosing-area-plan.json"),
+    ⟨"sha256:9ddf2dd4cf407e92a3d3fb144cbb3f0367b940579fd7c1e58f074c9bc1284747", 2036⟩⟩
+
+private def zeroResolutionPlan : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/zero-resolution-plan.json"),
+    ⟨"sha256:0aadc5cb2fe03f4e37c758ea5cdff714f976fd1030155b45bc344b41bb6b0139", 2036⟩⟩
+
+private def duplicatePatchPlan : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/repeated-support-plan.json"),
+    ⟨"sha256:bc1306fbc394c9518812a5271735e8cad9ad5031ae758e2058db94de18bc7195", 2036⟩⟩
+
+private def fitPartition : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/fitting-key-partition.json"),
+    ⟨"sha256:2661ff80125173ceb5a98ca63b1c42637ce99c27a6c620ba2d6789c2784a022c", 2564⟩⟩
+
+private def fitPlan : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/fitting-key-plan.json"),
+    ⟨"sha256:a2ace2a479d1152cb91565be53fa70ef5a9d5105b6e0c8a6d4533e6a842d2023", 2036⟩⟩
+
+private def missingEventMethod : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/missing-event-method.json"),
+    ⟨"sha256:c60b925395ca19aa5055569a16a4c8ec68afa3130b0623fa873bbdcd52a22342", 1496⟩⟩
+
+private def missingEventPlan : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/missing-event-plan.json"),
+    ⟨"sha256:4e8e66a5821151e5e514937c9844319c07613a5be56a27d856a7bb27d83d179e", 2036⟩⟩
+
+private def negativeToleranceMethod : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/negative-tolerance-method.json"),
+    ⟨"sha256:6f35c26b33e52ec47e2f3af4186bebe618c29cba96d000e1d39a3d94643a4c13", 1594⟩⟩
+
+private def negativeTolerancePlan : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/negative-tolerance-plan.json"),
+    ⟨"sha256:61ea846479608780fb3732d46f8692ebee8b3e71051f92444c0f8a0866efcd81", 2036⟩⟩
+
+private def nonPsdCalibration : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/indefinite-calibration.json"),
+    ⟨"sha256:c281ea7876d555d05d5b4e37762c1695d50293676a2a79c8053d4aba9965585c", 1999⟩⟩
+
+private def unequalCalibration : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/unequal-loading-calibration.json"),
+    ⟨"sha256:becaa74317d7012ab667f9046722381008efaaecc0510f1c7489eac0e39255b3", 1999⟩⟩
+
+private def foreignLawCalibration : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/foreign-law-calibration.json"),
+    ⟨"sha256:13f73ec05492becf652ce3f110f0b33efedd8a7785a43238f6a2e1b7f69101a0", 1998⟩⟩
+
+private def reversedCalibration : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/reversed-signed-calibration.json"),
+    ⟨"sha256:3b6c55e35d2ad8b4adda8a45a8a57e67c0ce769e0a0df0097bd26d5e3c5117e6", 1999⟩⟩
+
+private def lateCalibration : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/late-calibration.json"),
+    ⟨"sha256:f455aca24b52ed233b62675ba156dd1493303698fbc26f6f6f2451786a85a09e", 1999⟩⟩
+
+private def earlyRun : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/early-run.json"),
+    ⟨"sha256:e56ddc4e002c66628fd1ed6f85276ce0399e2792deaf7b1e085112c4ab077cd4", 1701⟩⟩
+
+private def shortRelease : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/missing-slot-release.json"),
+    ⟨"sha256:050d8c7e2537c789abc0b542db02cc8d3f9121ba4f44b92b5683e03149c5ac51", 2108⟩⟩
+
+private def aliasedRelease : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/aliased-reading-release.json"),
+    ⟨"sha256:ac0ea4e8b99ab1b72a1e189bb4aaa5d130b5585ef6c5404481f379452fe88d86", 2229⟩⟩
+
+private def priorRelease : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/previous-reading-release.json"),
+    ⟨"sha256:6c5c0fe599d23ee7d156f259aaa88474e1b519054cdc1711f4d21638b7837c85", 2228⟩⟩
+
+private def calibrationAliasRelease : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/calibration-alias-release.json"),
+    ⟨"sha256:c860883317f30fc6642c3d6e80abb5062c79be3f264eebef151199ca06393e1e", 2228⟩⟩
+
+private def earlyRelease : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/early-reading-release.json"),
+    ⟨"sha256:ee03bed19c24d48dac28a697c30f3bf9ee0f96e4f47c1e7cb0a102a5c416b8fb", 2228⟩⟩
+
+private def wrongInstrumentReading : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/foreign-instrument-reading.json"),
+    ⟨"sha256:2e06e22eedc780c89f185686e0887135fa6376be172603e292c67e47ec21fe0e", 1300⟩⟩
+
+private def wrongSupportReading : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/foreign-support-reading.json"),
+    ⟨"sha256:d9e9da9b2b05aa291958145a96e235c27bf6b74ad15420d8d309c1eef0b73100", 1300⟩⟩
+
+private def lateReading : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/late-reading.json"),
+    ⟨"sha256:8a9cb7f64d32a52989835f9865b10d63b64043c42a091f809e57248a7af5aab4", 1301⟩⟩
+
+private def reversedReading : Document :=
+  ⟨raw (include_str "../../fixtures/codatum_flood/controls/reversed-reading.json"),
+    ⟨"sha256:d938912f1fc5d8a9627df9a571be48089cc22186151f6864e2e71d9ff7505acc", 1300⟩⟩
+
+private def refusal {α ε : Type} : Except ε α → Option ε
+  | .error reason => some reason
+  | .ok _ => none
+
+private def planRefusal (body : Document) : Option PlanFailure :=
+  refusal (preflightPlan { originalPlan with original := body.measured } body limits)
+
+#guard refusal (preflightPlan originalPlan wrongAreaPlan limits) == some .originalMismatch
+#guard planRefusal badUnitPlan == some .planRejected
+#guard planRefusal wrongAreaPlan == some .geometryRejected
+#guard planRefusal zeroResolutionPlan == some .geometryRejected
+#guard planRefusal duplicatePatchPlan == some .geometryRejected
+
+private def priorPartitionRefusal : Option PartitionFailure := do
+  let selected := { originalPlan with original := fitPlan.measured, partition := fitPartition.measured }
+  let original ← (preflightPlan selected fitPlan limits).toOption
+  refusal (checkPartition original fitPartition)
+
+#guard priorPartitionRefusal == some .previousExposure
+
+private def methodRefusal (plan method : Document) : Option MethodFailure := do
+  let selected := { originalPlan with original := plan.measured, method := method.measured }
+  let original ← (preflightPlan selected plan limits).toOption
+  refusal (checkMethod original method calibrations)
+
+#guard methodRefusal missingEventPlan missingEventMethod == some .riskMismatch
+#guard methodRefusal negativeTolerancePlan negativeToleranceMethod == some .criteriaMismatch
+
+private def calibrationRefusal (body : Document) (evidence : List Document := pairedEvidence) :
+    Option CalibrationFailure :=
+  let patch : Patch := ⟨alphaWet.measured, 2, 1/2, body.measured⟩
+  refusal (checkCalibration scope 6 patch body evidence limits)
+
+#guard calibrationRefusal nonPsdCalibration == some .calibrationRejected
+#guard calibrationRefusal unequalCalibration == some .unequalDatumLoading
+#guard calibrationRefusal foreignLawCalibration == some .lawMismatch
+#guard calibrationRefusal reversedCalibration == some .intervalRejected
+#guard calibrationRefusal lateCalibration == some .lateCalibration
+#guard calibrationRefusal alphaWetCalibration (pairedEvidence.reverse) == some .originalEvidenceMismatch
+
+private def earlierRunInput : PublicInputs :=
+  let selected := { originalRun with original := earlyRun.measured, startedAt := 6 }
+  { inputs with run := earlyRun, runSelection := selected }
+
+#guard refusal (prepareSurvey earlierRunInput limits) == some (.run .custodyRejected)
+
+private def releaseRefusal (body : Document) (acquired : Nat := 10) : Option PreparationFailure :=
+  let selected := { originalRelease with original := body.measured, acquiredAt := acquired }
+  refusal (prepareSurvey { inputs with publication := body, releaseSelection := selected } limits)
+
+#guard releaseRefusal shortRelease == some (.release .wrongRoster)
+#guard releaseRefusal aliasedRelease == some (.release .readingAlias)
+#guard releaseRefusal priorRelease == some (.release .previousExposure)
+#guard releaseRefusal calibrationAliasRelease == some (.release .previousExposure)
+#guard releaseRefusal earlyRelease 8 == some (.release .custodyRejected)
+#guard refusal (prepareSurvey { inputs with produced := wetWater } limits) == some (.prediction .originalMismatch)
+
+private def replayRefusal (bodies : List Document) : Option ReplayFailure := do
+  let prepared ← (prepareSurvey inputs limits).toOption
+  refusal (replaySurvey prepared bodies)
+
+#guard replayRefusal [dryWater, sharedBed, betaBed] == some (.projection .originalRoster)
+#guard replayRefusal (readings ++ [fittingReading]) == some (.projection .originalRoster)
+
+private def readingRefusal (body : Document) : Option ReadingFailure :=
+  let expected : ReadingContext := ⟨scope, alphaWetWaterKey.measured, waterInstrument.measured,
+    alphaWet.measured, 8, 10⟩
+  refusal (checkReading expected limits (some body.measured) (some body))
+
+#guard readingRefusal wrongInstrumentReading == some .roleMismatch
+#guard readingRefusal wrongSupportReading == some .roleMismatch
+#guard readingRefusal lateReading == some .chronologyRejected
+#guard readingRefusal reversedReading == some .readingRejected
+
 #print axioms CoDatum.contrast_eq
 #print axioms PartialEnclosure.depth_sound
 #print axioms CheckedResidualCovariance.variance_nonnegative

@@ -3041,9 +3041,11 @@ formal consumers and preserve original theorem statements and provenance.
   originals retain the repeated bed reading, bounded wet patch, censored
   dry patch, missing patch, and conditional failure upper `1/10`.
   Alpha depth passes, beta depth stays unresolved and extent is adverse.
-- `GL-W46-RSI03-CHANGE-21` uses GL-W46-RSI03-CHANGE-20. Exercise
-  original custody, scope, calibration, geometry, forecast and role
-  refusals under the installed proof model.
+- `GL-W46-RSI03-CHANGE-21` uses GL-W46-RSI03-CHANGE-20. Twenty-seven
+  controls exercise geometry, scope, covariance, time, custody, risk and
+  original reading roles, including four typed original reading refusals.
+- `GL-W46-RSI03-CHANGE-22` uses GL-W46-RSI03-CHANGE-21. Register the
+  co-datum proof and original custody declarations in the standalone audit.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

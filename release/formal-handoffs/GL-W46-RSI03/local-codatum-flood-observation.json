@@ -56,12 +56,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI03-CHANGE-20"
+      "GL-W46-RSI03-CHANGE-21"
     ],
-    "exit_evidence": "Typed controls refuse altered originals without weakening the measured run or admitted comparison.",
-    "procedure": "Exercise original adverse and altered variants at geometry, calibration, role, measured output, custody, alias, chronology, risk and completeness guards.",
-    "source": "tests/lean/accept/CoDatumFloodReplay.lean",
-    "task": "GL-W46-RSI03-CHANGE-21"
+    "exit_evidence": "Every new public proof conclusion and original ingress theorem appears under its exact compiled name.",
+    "procedure": "Register the native source-bound covariance, risk, physical geometry, original custody and projected comparison propositions in the whole standalone audit.",
+    "source": "tests/lean/AxiomAudit.lean",
+    "task": "GL-W46-RSI03-CHANGE-22"
   },
   "directed_field_comparison": {
     "audit": {
@@ -687,6 +687,120 @@
     "source_sha256": "sha256:f98f98ff7b2343b407e5ee2dbbe27e8a88e4f1390bd64d4cbf66f46e57250ba1",
     "statement": "The original prospective method gives one criterion per named depth target and the exact extent tolerance. A checked calibration batch retains every ordered patch calibration. Conditional signed error warrants must match the declared family law, exact event roster and matching marginal sources.",
     "task": "GL-W46-RSI03-CHANGE-13"
+  },
+  "survey_refusal_controls": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.CheckedRelease.disjoint_public_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.CheckedResidualCovariance.variance_nonnegative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.CoDatum.contrast_eq": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.Comparison.rejection_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure.depth_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.PreparedSurvey.measured_lineage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.ResidualMeaning.contrast_variance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.joint_residual_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.projected_extent_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.projected_mean_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f33eb3d292fa560fd96f20a61378a43fb272b863",
+    "command": "lake env lean -j 1 --tstack=65536 -o W46CoDatumFloodControlsFixture.olean tests/lean/accept/CoDatumFloodReplay.lean",
+    "depends_on": [
+      "GL-W46-RSI03-CHANGE-20"
+    ],
+    "diagnostic_sha256": "sha256:2f4c0f5be6d0e21691b3de99dd0c0c859d00a56673aabed63318021e59f5ea9a",
+    "object_sha256": "sha256:7340b75165b0ca5fa038f159c0064354e193073187cff92d636f48d676c50ffb",
+    "scope": {
+      "classes": [
+        "Original scope substitution, non-SI elevation, bad area closure, zero resolution and repeated support.",
+        "Prior observation key, wrong family event roster or negative tolerance.",
+        "Indefinite covariance, unequal datum loading, foreign law, reversed residual range, late calibration or swapped basis evidence.",
+        "Early producer or release, omitted missing slot, aliased reading or prior/public exposure.",
+        "Foreign observed output, missing or extra reading body, wrong instrument/support/time or reversed observation interval."
+      ],
+      "passed_refusals": 27
+    },
+    "source": "tests/lean/accept/CoDatumFloodReplay.lean",
+    "source_sha256": "sha256:32d74c63ea4247042a6ed7b2e1f21c5d42649dffd5dc508b0225cc2915d4f46b",
+    "task": "GL-W46-RSI03-CHANGE-21"
   },
   "survey_replay": {
     "audit": {
