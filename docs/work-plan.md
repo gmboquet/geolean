@@ -3141,10 +3141,14 @@ formal consumers and preserve original theorem statements and provenance.
   Preserve exact curve pins, order, roles, and a single choice for an
   explicitly absent date. Verify the complete nonempty choice roster.
 - `GL-W46-SCI01-CHANGE-20` uses GL-W46-SCI01-CHANGE-19. Verify the
-  registered group order and enumerate its finite product of choice
-  rosters under an explicit cap checked before expansion. Prove that
-  the traversal covers the exact branches and retain cap refusals and
-  incomplete or adverse branches.
+  registered group and its branch count before enumeration. The exact
+  ordered product preserves all admitted choices. Two original controls
+  verify four branches, the exact cap boundary, roster refusals and the
+  difference between incomplete and adverse branches.
+- `GL-W46-SCI01-CHANGE-21` uses GL-W46-SCI01-CHANGE-20. Assess all
+  admitted branches at the fixed archive coordinate. Prove a possible
+  result has a common-correction witness and an adverse result excludes
+  each branch. Preserve incomplete branches and cap refusals.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
