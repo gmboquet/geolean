@@ -1,11 +1,52 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W45-PIL01-CHANGE-02"
+    ],
+    "exit_evidence": "A checked joint output theorem for one structural history and prior, with shared event witnesses charged once.",
+    "procedure": "Compose all registered forward paths under the same selected interpretation, retaining every input marginal and using one union of original failure events. Prove a joint simultaneous coverage lower bound without multiplying marginal success probabilities.",
+    "source": "lean/GeoLean/UQ/PilotJointForward.lean",
+    "task": "GL-W45-PIL01-CHANGE-03"
+  },
+  "exact_pilot_roster": {
+    "audit": {
+      "GeoLean.UQ.PilotUncertaintyRoster.Certificate.every_selected": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PilotUncertaintyRoster.family_adverse_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PilotUncertaintyRoster.family_useful_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "14716d46650ee21cfc09bec45e31143486cdbf84",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W45PilotUncertaintyRoster.olean PROJECT/lean/GeoLean/UQ/PilotUncertaintyRoster.lean",
+    "compiled_object_sha256": "sha256:3200804a5f6d39a4cc35e862f1ec1187ee3a74907389f8c32ef409de91fca2f3",
+    "depends_on": [
       "GL-W45-PIL01-CHANGE-01"
     ],
-    "exit_evidence": "Typed refusal for omitted, reordered or foreign scopes and a theorem that family usefulness implies precision and coverage for each exact retained row.",
-    "procedure": "Check the independently registered nonempty, duplicate-free ordered roster of graph output and alternative scopes against the scoped observation rows. Calculate all separate decisions and prove that the family passes exactly when every registered row passes.",
     "source": "lean/GeoLean/UQ/PilotUncertaintyRoster.lean",
+    "source_sha256": "sha256:c5088334e2b93f0ff26e674b0126f80ad57f1c78a7d4c05a65e7c0ab29fd873b",
+    "statement": "The approved list is nonempty and duplicate-free by scientific scope. The observed roster preserves its ordered list of exact criteria and scope for every row. A single adverse check makes the family adverse; a usefulness pass entails every approved row passes.",
     "task": "GL-W45-PIL01-CHANGE-02"
   },
   "format": "geolean-local-development-handoff/1",
