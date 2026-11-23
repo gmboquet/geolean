@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-A04-CHANGE-06"
+      "GL-W46-A04-CHANGE-07"
     ],
-    "exit_evidence": "An audited same-law empirical risk certificate, with selected original marginal witnesses and conditional coverage.",
-    "procedure": "Reopen the independently selected empirical risk request and report. Match the original joint law, exact ordered calibration, contrast and eligibility uses, selected risk ceiling and all original event and witness bytes.",
-    "source": "lean/GeoLean/Validation/CalibrationPredictionEmpirical.lean",
-    "task": "GL-W46-A04-CHANGE-07"
+    "exit_evidence": "A positive semidefinite covariance proof including the singular case and an exact conditional variance projection.",
+    "procedure": "Derive a checked rational covariance from exact nonnegative Gram factors. Reconstruct the signed paired contrast variance, including both bias cross terms and the calibration-prediction covariance, and connect it to the interpreted joint law.",
+    "source": "lean/GeoLean/Validation/CalibrationPredictionMoments.lean",
+    "task": "GL-W46-A04-CHANGE-08"
   },
   "exact_reopened_study_and_payload_partition": {
     "audit": {
@@ -120,6 +120,38 @@
     "source_sha256": "sha256:1bfe71ce4955d820661632481f8c2160717577bdf2c47b67693cbdc2df7b2f5b",
     "statement": "One selected joint law governs the original calibration, paired contrast and held-out eligibility failure events. The exact mathematical event includes eligible execution and a bound on its target error. Independently warranted physical discrepancy contributes separately to the numerical radius and the probability follows from the same union of original failures.",
     "task": "GL-W46-A04-CHANGE-02"
+  },
+  "original_empirical_events_and_warrants": {
+    "audit": {
+      "GeoLean.Validation.CalibrationPredictionEmpirical.Certificate.original_event_warrant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionEmpirical.Certificate.scoped_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "cc3dc60dc2f361e39c2aa9c5078d0afc4800d98b",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CalibrationPredictionEmpirical.olean PROJECT/lean/GeoLean/Validation/CalibrationPredictionEmpirical.lean",
+    "compiled_object_sha256": "sha256:d75d45bfd2725ffa99da7457c6f7ff1974043e431b6dbd2462657713378b62c5",
+    "depends_on": [
+      "GL-W46-A04-CHANGE-06"
+    ],
+    "source": "lean/GeoLean/Validation/CalibrationPredictionEmpirical.lean",
+    "source_sha256": "sha256:eb765d65ff431b19356671af6282f91ad442722ef89afe0a64ffa4b61748996d",
+    "statement": "The independently selected empirical request and report match the exact study law and ordered calibration, contrast and eligibility roles. Their original event and marginal witness bytes and their registered risk ceiling remain selectable. The named coverage proof uses the conditional interpretation of the same law.",
+    "task": "GL-W46-A04-CHANGE-07"
   },
   "original_trial_scope_and_chronology": {
     "audit": {
