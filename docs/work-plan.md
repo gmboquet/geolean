@@ -2975,9 +2975,12 @@ formal consumers and preserve original theorem statements and provenance.
   co-datum survey. It uses the registered water and bed elevation vector,
   covariance, exact patch support and nonlinear depth and extent.
   [Development handoff](../release/formal-handoffs/GL-W46-RSI03/local-codatum-flood-observation.json)
-- `GL-W46-RSI03-CHANGE-01` uses GL-W46-RSI03-SCOPE. Prove the shared
-  datum cancellation and nonlinear depth enclosure from the signed
-  physical residuals in the same coordinate frame.
+- `GL-W46-RSI03-CHANGE-01` uses GL-W46-RSI03-SCOPE. The same shared
+  datum offset cancels from the signed elevation vector. The proof
+  bounds physical nonnegative depth using the original residual interval.
+- `GL-W46-RSI03-CHANGE-02` uses GL-W46-RSI03-CHANGE-01. Retain missing
+  and one-sided observations and derive only the supported depth
+  endpoints.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI03-SCOPE"
+      "GL-W46-RSI03-CHANGE-01"
     ],
-    "exit_evidence": "An original-coordinate shared-offset implication and pointwise nonlinear depth enclosure under separately warranted residual errors.",
-    "procedure": "Represent the water and bed elevation vector, signed error and exact common datum offset. Recover the oriented physical contrast, prove shared offset cancellation and lift the checked interval through nonnegative depth.",
-    "source": "lean/GeoLean/Validation/CoDatumFloodObservation.lean",
-    "task": "GL-W46-RSI03-CHANGE-01"
+    "exit_evidence": "A sound partial depth result that keeps the original evidence form.",
+    "procedure": "Represent missing and bounded or one-sided water and bed elevations. Propagate available endpoints through the signed contrast and nonnegative depth without manufacturing a finite upper bound.",
+    "source": "lean/GeoLean/Validation/CoDatumFloodCensoring.lean",
+    "task": "GL-W46-RSI03-CHANGE-02"
   },
   "format": "geolean-local-development-handoff/1",
   "scope": {
@@ -40,6 +40,47 @@
       "The separate R03 whole-slab temporal and signed hydrograph inputs and acceptance. This instantaneous co-datum proof supplies no timing comparison."
     ],
     "target": "The instantaneous Flooding R03 wet/dry survey uses a water/bed elevation pair on each exact registered patch. Prove the equal-loading datum cancellation, retain the signed same-law covariance in the contrast, enclose nonlinear nonnegative depth and wet extent, and keep missing or one-sided evidence explicit. Verify the exact source and measured run links in the original replay."
+  },
+  "signed_elevation_contrast": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.CoDatum.contrast_eq": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.Enclosure.contrast_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.Enclosure.depth_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "7862f8df0ec5197d7c65c844a94067070ae139bf",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CoDatumFloodObservation.olean PROJECT/lean/GeoLean/Validation/CoDatumFloodObservation.lean",
+    "compiled_object_sha256": "sha256:8973607aa4a2ad9c4773db8cb0deebaaae53bd5930d6213f7b5b2566e255c058",
+    "depends_on": [
+      "GL-W46-RSI03-SCOPE"
+    ],
+    "source": "lean/GeoLean/Validation/CoDatumFloodObservation.lean",
+    "source_sha256": "sha256:7ea137c7d2bc249f2d49de5524f03292c81918e99e2500a3a3e99fc5306ff0dc",
+    "statement": "If both original elevations share the exact additive datum offset, the water-minus-bed contrast cancels it and retains the signed residual contrast. Separately warranted observed and contrast-error endpoints yield the physical depth enclosure through a monotone positive-part operator.",
+    "task": "GL-W46-RSI03-CHANGE-01"
   },
   "task": "GL-W46-RSI03-SCOPE"
 }
