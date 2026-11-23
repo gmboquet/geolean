@@ -7,12 +7,12 @@
   ],
   "continuation": {
     "depends_on": [
-      "GL-W45-A01-JOINT-CHANGE-03"
+      "GL-W45-A01-JOINT-CHANGE-04"
     ],
-    "exit_evidence": "Typed negatives reach their intended mismatch stage with the registered positive reference preserved.",
-    "procedure": "Reject changed role, law and current candidate, repeated or aliased charge, mismatched original risk warrant, wrong or excessive risk ceiling, and invented product coverage.",
-    "source": "tests/lean/accept/ForwardJointControls.lean",
-    "task": "GL-W45-A01-JOINT-CHANGE-04"
+    "exit_evidence": "Observed proof checks record exact scientific scope and separate authenticated application evidence.",
+    "procedure": "Pin all raw proof and fixture originals, independently compute the two tails and whole coverage, and run full validation from the exact standalone candidate.",
+    "source": "release/formal-handoffs/GL-W45-A01/local-forward-execution.json",
+    "task": "GL-W45-A01-JOINT-LOCAL-AUDIT"
   },
   "dependent_forward_execution_coverage": {
     "audit": {
@@ -353,6 +353,39 @@
     "source_sha256": "sha256:a114611537fdfcc73f7bbf7b3ec570cc1f4bfef3267ae4307e72c03f2356de5b",
     "statement": "Original companion admission checks exact forward certificate and input law and pushforward digests, independent request and risk originals, joint law, all seven ordered uses, unique charged series, and exact requested budget and intervals. The bound output measure uses the exact same joint execution and original marginal. Host quantities still require authenticated originals and actual mathematical execution evidence.",
     "task": "GL-W45-A01-JOINT-CHANGE-02"
+  },
+  "original_joint_forward_typed_controls": {
+    "audit": {
+      "GeoLean.ForwardJointControlFixture.original_ceiling_is_binding": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForwardJointControlFixture.original_output_interval_is_binding": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "98a6c83517c9ec0355ded29757c683ff69671d63",
+    "command": "lake env lean -j 1 --tstack=65536 -o W45ForwardJointControlsFixture.olean tests/lean/accept/ForwardJointControls.lean",
+    "depends_on": [
+      "GL-W45-A01-JOINT-CHANGE-03"
+    ],
+    "diagnostic_sha256": "sha256:aa723e2b1fb5300730b6c2889e9fd159bcb35657e84e83a8c3bf3f49f4d4614d",
+    "object_sha256": "sha256:852328741ac81ec8a28621af8a21090e3fdbf01998e084cbfc1162a0d5659f54",
+    "scope": "Nineteen original controls reject swapped forward and risk inputs, changed law, missing or permuted roles, malformed selection, changed risk warrant, repeated event charge or digest alias, wrong or excessive maximum risk, narrowed requested interval and invented probability product.",
+    "source": "tests/lean/accept/ForwardJointControls.lean",
+    "source_sha256": "sha256:a3c2caabe89489cf9d1514c7323126ebb9d7c7ec68e1ef25d897c18aaca6322d",
+    "task": "GL-W45-A01-JOINT-CHANGE-04"
   },
   "product_of_marginal_successes": "18/25",
   "scicert_candidate_binding_established": false,
