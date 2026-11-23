@@ -3581,6 +3581,20 @@ formal consumers and preserve original theorem statements and provenance.
   `GL-E2E-STATISTICAL-COVERAGE-BIND-REQUEST`.
   [Owned coverage replay](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-owned-shared-study-coverage.json)
   · [Replay procedure](proof-environment.md#shared-study-coverage-binding)
+- `GL-E2E-STATISTICAL-COVERAGE-CHANGE-08` uses
+  `GL-E2E-STATISTICAL-COVERAGE-CHANGE-07` and `GL-E2E-FORWARD-UQ-CHANGE-04`.
+  Decode the selected procedure and identification bytes before replaying
+  confirmation outcomes. Match the fitted posterior, both ordered terminal
+  rows, the registered horizon and forcing transfer, the direct sampler
+  cutoff, and the frozen transport and confirmation roster. Compose the
+  preflight with the witnessed replay on the same execution bytes. Audit
+  joint coverage conditional on the posterior and terminal enclosures.
+  Check a decoded positive and refuse the legacy forcing tag, attenuated
+  forcing, changed terminal time and a stale terminal row. Recheck the
+  historical witnessed replay. The coupled candidate publication and
+  composed root proof remain prerequisites for
+  `GL-E2E-STATISTICAL-COVERAGE-BIND-REQUEST`.
+  [Coupled coverage development record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-coupled-forward-coverage.json)
 - `GL-W49-E2E01` replays the original fixed-count study database and its
   3,844-event hash chain. The proof checks all 768 declared slots across
   the three partitions, registration and exposure order, and uniqueness of

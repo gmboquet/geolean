@@ -77,7 +77,7 @@ private def checkHistories (fitted : FittedDesign) (value : Value) : Option Unit
   let .array [.string first, .string second] := value | none
   guard (first = fitted.first ∧ second = fitted.second)
 
-private def expectedFit (anchors : Anchors) (fitted : FittedDesign) (posterior : PosteriorProjection)
+def expectedFit (anchors : Anchors) (fitted : FittedDesign) (posterior : PosteriorProjection)
     (identification : Value) : Option Unit := do
   let fit ← member? identification "fitted_shared_age_posterior"
   literal? "scicert-e2e-shared-age-fitted-posterior/1" (← member? fit "format")
@@ -94,8 +94,7 @@ private def expectedFit (anchors : Anchors) (fitted : FittedDesign) (posterior :
   let second ← field? probabilities fitted.second >>= band?
   guard ([(fitted.first, first), (fitted.second, second)] = fittedWeights fitted)
 
-private def expectedSampler (anchors : Anchors) (fitted : FittedDesign) (forward : E2EForwardPublication.Projection)
-    (procedure : Value) : Option Unit := do
+def samplerSource (anchors : Anchors) (fitted : FittedDesign) (procedure : Value) : Option (Value × Value) := do
   literal? "scicert-e2e-controlled-statistical-procedure/0.5" (← member? procedure "format")
   literal? anchors.protocol (← member? procedure "protocol_sha256")
   let law ← member? procedure "law"
@@ -104,19 +103,9 @@ private def expectedSampler (anchors : Anchors) (fitted : FittedDesign) (forward
   literal? anchors.posterior (← member? sampler "fit_sha256")
   literal? anchors.reservoirModel (← member? sampler "reservoir_model_sha256")
   checkHistories fitted (← member? sampler "history_order")
-  let time ← member? sampler "terminal_time" >>= rational? 8192
-  let forcing ← member? sampler "registered_reservoir_forcing"
-  literal? "scaled-centered-fem-forcing-to-reservoir/v1" (← member? forcing "kind")
-  literal? anchors.packet (← member? forcing "fem_packet_sha256")
-  literal? anchors.registration (← member? forcing "registration_sha256")
-  literal? anchors.samplingModel (← member? forcing "sampling_model_sha256")
-  literal? (if anchors.slowForcing then "slow" else "fast") (← member? forcing "component")
-  let scale ← member? forcing "scale" >>= rational? 8192
-  let gain ← member? forcing "effective_gain" >>= rational? 8192
-  let continuum ← member? forcing "continuum_qoi_enclosure" >>= band?
-  let shift ← member? forcing "shared_derivative_shift_enclosure" >>= band?
-  guard (time = forward.terminalTime ∧ scale = anchors.scale ∧ gain = anchors.effectiveGain ∧
-    continuum = forward.continuum ∧ shift = forward.derivativeShift)
+  return (law, sampler)
+
+def expectedTransport (anchors : Anchors) (fitted : FittedDesign) (law : Value) : Option Unit := do
   let target ← member? law "shared_age_target_projection"
   literal? "scicert-e2e-shared-age-target-projection/1" (← member? target "format")
   literal? "WITHIN_FROZEN_TRANSPORT" (← member? target "status")
@@ -132,6 +121,28 @@ private def expectedSampler (anchors : Anchors) (fitted : FittedDesign) (forward
   let weight := fitted.design.gridProbability
   guard (depth = anchors.partitionDepth ∧ limit = fitted.design.transport ∧ error = best ∧
     error = max (weight - p.lower) (p.upper - weight) ∧ error ≤ limit)
+
+def expectedForcing (anchors : Anchors) (forward : E2EForwardPublication.Projection)
+    (sampler : Value) (kind : String) : Option Unit := do
+  let time ← member? sampler "terminal_time" >>= rational? 8192
+  let forcing ← member? sampler "registered_reservoir_forcing"
+  literal? kind (← member? forcing "kind")
+  literal? anchors.packet (← member? forcing "fem_packet_sha256")
+  literal? anchors.registration (← member? forcing "registration_sha256")
+  literal? anchors.samplingModel (← member? forcing "sampling_model_sha256")
+  literal? (if anchors.slowForcing then "slow" else "fast") (← member? forcing "component")
+  let scale ← member? forcing "scale" >>= rational? 8192
+  let gain ← member? forcing "effective_gain" >>= rational? 8192
+  let continuum ← member? forcing "continuum_qoi_enclosure" >>= band?
+  let shift ← member? forcing "shared_derivative_shift_enclosure" >>= band?
+  guard (time = forward.terminalTime ∧ scale = anchors.scale ∧ gain = anchors.effectiveGain ∧
+    continuum = forward.continuum ∧ shift = forward.derivativeShift)
+
+private def expectedSampler (anchors : Anchors) (fitted : FittedDesign) (forward : E2EForwardPublication.Projection)
+    (procedure : Value) : Option Unit := do
+  let (law, sampler) ← samplerSource anchors fitted procedure
+  expectedForcing anchors forward sampler "scaled-centered-fem-forcing-to-reservoir/v1"
+  expectedTransport anchors fitted law
 
 def bindDesign (anchors : Anchors) (fitted : FittedDesign) (forward : E2EForwardPublication.Projection)
     (posterior : PosteriorProjection) (procedure identification : Value) : Option Unit := do
@@ -229,6 +240,41 @@ private theorem pointContained {band : Band} {x : ℚ} (same : Band.endpoints ba
 
 /-- Interpret the conditional bound at the same posterior weight and
 physical targets warranted by the selected study's checked reference rows. -/
+theorem coverage_of_matches {pins raw limits result forward posterior}
+    (checked : StatisticalEvidence pins raw limits result)
+    (matched : Matches result.fitted forward posterior)
+    (weight slowFirst fastFirst slowSecond fastSecond : ℝ)
+    (weightRef : ∀ table, posterior.historyProbabilities = some table →
+      ∀ band, table.lookup result.fitted.first = some band →
+        (band.1 : ℝ) ≤ weight ∧ weight ≤ (band.2 : ℝ))
+    (firstRef : ∀ slow fast, (result.fitted.first, slow, fast) ∈ forward.terminals →
+      (⟨slow.1, slow.2⟩ : Band).Contains slowFirst ∧ (⟨fast.1, fast.2⟩ : Band).Contains fastFirst)
+    (secondRef : ∀ slow fast, (result.fitted.second, slow, fast) ∈ forward.terminals →
+      (⟨slow.1, slow.2⟩ : Band).Contains slowSecond ∧ (⟨fast.1, fast.2⟩ : Band).Contains fastSecond)
+    (retain : Words result.fitted.design → Fin result.fitted.design.params.count → Bool) :
+    let d := result.fitted.design
+    let mean := (forward.mean : ℝ)
+    (result.published.coverage : ℝ) ≤ (law d.params.count).real {words | ∀ j,
+      (report d (tally d words (retain words)) j).interval.Contains (mix weight
+        (physicalValues mean slowFirst fastFirst 1 j) (physicalValues mean slowSecond fastSecond 0 j))} := by
+  let fitted := result.fitted
+  let d := fitted.design
+  obtain ⟨_, _, _, probabilities, terminals, diffusionFirst, diffusionSecond, indicatorFirst, indicatorSecond, _⟩ := matched
+  have posteriorRef : d.posterior.Contains weight :=
+    weightRef (fittedWeights fitted) probabilities (Band.endpoints d.posterior) (by simp [fittedWeights, Band.endpoints, fitted, d])
+  obtain ⟨firstSlow, firstFast⟩ := firstRef (Band.endpoints (d.first 1)) (Band.endpoints (d.first 2))
+    (by rw [terminals]; simp [fittedTerminals, fitted, d])
+  obtain ⟨secondSlow, secondFast⟩ := secondRef (Band.endpoints (d.second 1)) (Band.endpoints (d.second 2))
+    (by rw [terminals]; simp [fittedTerminals, fitted, d])
+  apply checked.conditional_coverage weight _ _ posteriorRef ?_ retain
+  intro j
+  fin_cases j
+  · exact ⟨pointContained diffusionFirst, pointContained diffusionSecond⟩
+  · exact ⟨firstSlow, secondSlow⟩
+  · exact ⟨firstFast, secondFast⟩
+  · exact ⟨by simpa [physicalValues] using pointContained indicatorFirst,
+      by simpa [physicalValues] using pointContained indicatorSecond⟩
+
 theorem Evidence.coverage_at_references {limits bits resultBits pins raw witnesses result}
     (checked : Evidence limits bits resultBits pins raw witnesses result)
     (weight slowFirst fastFirst slowSecond fastSecond : ℝ)
@@ -244,24 +290,9 @@ theorem Evidence.coverage_at_references {limits bits resultBits pins raw witness
     let mean := (result.study.forward.forward.projection.mean : ℝ)
     (result.statistics.published.coverage : ℝ) ≤ (law d.params.count).real {words | ∀ j,
       (report d (tally d words (retain words)) j).interval.Contains (mix weight
-        (physicalValues mean slowFirst fastFirst 1 j) (physicalValues mean slowSecond fastSecond 0 j))} := by
-  let fitted := result.statistics.fitted
-  let d := fitted.design
-  obtain ⟨_, _, _, posterior, terminals, diffusionFirst, diffusionSecond, indicatorFirst, indicatorSecond, _⟩ := checked.agrees
-  have posteriorRef : d.posterior.Contains weight :=
-    weightRef (fittedWeights fitted) posterior (Band.endpoints d.posterior) (by simp [fittedWeights, Band.endpoints, fitted, d])
-  obtain ⟨firstSlow, firstFast⟩ := firstRef (Band.endpoints (d.first 1)) (Band.endpoints (d.first 2))
-    (by rw [terminals]; simp [fittedTerminals, fitted, d])
-  obtain ⟨secondSlow, secondFast⟩ := secondRef (Band.endpoints (d.second 1)) (Band.endpoints (d.second 2))
-    (by rw [terminals]; simp [fittedTerminals, fitted, d])
-  apply checked.statistics.conditional_coverage weight _ _ posteriorRef ?_ retain
-  intro j
-  fin_cases j
-  · exact ⟨pointContained diffusionFirst, pointContained diffusionSecond⟩
-  · exact ⟨firstSlow, secondSlow⟩
-  · exact ⟨firstFast, secondFast⟩
-  · exact ⟨by simpa [physicalValues] using pointContained indicatorFirst,
-      by simpa [physicalValues] using pointContained indicatorSecond⟩
+        (physicalValues mean slowFirst fastFirst 1 j) (physicalValues mean slowSecond fastSecond 0 j))} :=
+  coverage_of_matches checked.statistics checked.agrees weight slowFirst fastFirst slowSecond fastSecond
+    weightRef firstRef secondRef retain
 
 #print axioms bindDesign_sound
 #print axioms replay_sound

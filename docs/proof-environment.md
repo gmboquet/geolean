@@ -973,6 +973,29 @@ forward selection and `alignment.json` from the shared-age fixture. Verify
 the exact digest roster in the replay record before running the command.
 [Coupled projection and original pins](../release/formal-handoffs/GL-E2E-FORWARD-UQ/local-coupled-forward-projection.json)
 
+### Witnessed coverage for the coupled projection
+
+`GeoLean.Statistics.CoupledForwardCoverage.preflight` takes the coupled
+projection of the original execution bytes and the selected fitted
+posterior. It checks the original procedure and identification against
+the exact terminal rows, continuum forcing bounds, conserved diffusion
+mean, direct sampler cutoff and frozen confirmation roster before the
+witnessed outcome replay. `Checked.coverage` derives simultaneous
+model-conditional coverage when the fitted weight and physical endpoints
+lie in the checked enclosures. The existing scaled-forcing replay remains
+available for historical inputs.
+
+```sh
+"$LAKE" build +GeoLean.Statistics.CoupledForwardCoverage
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/SharedStudyCoverage.lean
+```
+
+The fixture decodes a local procedure and changes one forcing or terminal
+field at a time. Candidate replay still requires the selected forward
+publication, coupled statistical producer, and original fitted posterior
+and composed root handoffs.
+[Coupled coverage development record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-coupled-forward-coverage.json)
+
 ## Original canonical JSON bytes
 
 `GeoLean.Wire.Canonical.checkSource` parses the original bytes once and

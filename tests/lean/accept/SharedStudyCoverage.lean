@@ -1,4 +1,5 @@
 import GeoLean.Proof.ControlledStudyCoverage
+import GeoLean.Statistics.CoupledForwardCoverage
 import GeoLean.Wire.CanonicalEncoding
 
 namespace GeoLean.SharedStudyCoverageFixture
@@ -40,25 +41,54 @@ private def identification (confirmationUsed : Bool) (pulsedUpper : String) : Va
       ("gradual", .object [("lower", .string "1/2"), ("upper", .string "1/2")]),
       ("pulsed", .object [("lower", .string "1/2"), ("upper", .string pulsedUpper)])])])]
 
+private def pointWire (value : String) : Value :=
+  .object [("lower", .string value), ("upper", .string value)]
+
+private def historyTerminals (slow fast : String) : Value :=
+  .object [("reservoir_slow", pointWire slow), ("reservoir_fast", pointWire fast)]
+
+private def coveragePacket : Value := .object [
+  ("format", .string "scicert-bounded-iid/0.1"), ("witness", .object [("degree", .integer 10)]),
+  ("claim", .object [("format", .string "scicert-bounded-iid-claim/0.1"), ("count", .integer 256),
+    ("support", .object [("lower", .string "0/1"), ("upper", .string "1/1")]),
+    ("numerical_error", .string "0/1"), ("sampling_radius", .string "1/10"), ("total_radius", .string "1/10"),
+    ("risk", .string "1/80"), ("target", .string "common-expectation/v1")])]
+
 private def procedure (fit := "fit") (packet := "fem") (state := "WITHIN_FROZEN_TRANSPORT")
-    (component := "slow") : Value := .object [
+    (component := "slow") (kind := "scaled-centered-fem-forcing-to-reservoir/v1") (scale := "1/4")
+    (gain := "1/8") (time := "3/4") (fittedSlow : Option String := none) : Value :=
+  let projected : List (String × Value) := match fittedSlow with
+    | none => []
+    | some gradualSlow => [
+        ("posterior_probability_enclosures", .object [("gradual", pointWire "1/2"), ("pulsed", pointWire "1/2")]),
+        ("sampler", .object [("first_history_bucket_count", .string "9223372036854775808")]),
+        ("absolute_expectation_transport_limit", .string "0/1"), ("absolute_expectation_transport_upper", .string "0/1"),
+        ("per_draw_reservoir_error_limit", .string "0/1"),
+        ("terminal_enclosures", .object [
+          ("gradual", historyTerminals gradualSlow "2/3"), ("pulsed", historyTerminals "1/4" "1/3")])]
+  let diffusion := [("diffusion_projection", Value.object [("exact_mean_at_all_times", .string "1/2")])]
+  let bounded := [("bounded_iid", Value.object [("diffusion_qoi", coveragePacket)])]
+  .object ([
   ("format", .string "scicert-e2e-controlled-statistical-procedure/0.5"), ("protocol_sha256", .string "execution"),
-  ("law", .object [
-    ("posterior_projection", .object [
+  ("law", .object ([
+    ("posterior_projection", .object ([
       ("source_fit", .string "fitted-posterior-sampler/v1"), ("fit_sha256", .string fit),
-      ("reservoir_model_sha256", .string "reservoirs"), ("history_order", histories), ("terminal_time", .string "3/4"),
+      ("reservoir_model_sha256", .string "reservoirs"), ("history_order", histories), ("terminal_time", .string time),
       ("registered_reservoir_forcing", .object [
-        ("kind", .string "scaled-centered-fem-forcing-to-reservoir/v1"), ("fem_packet_sha256", .string packet),
+        ("kind", .string kind), ("fem_packet_sha256", .string packet),
         ("registration_sha256", .string "forcing"), ("sampling_model_sha256", .string "sampling-model"),
-        ("component", .string component), ("scale", .string "1/4"), ("effective_gain", .string "1/8"),
+        ("component", .string component), ("scale", .string scale), ("effective_gain", .string gain),
         ("continuum_qoi_enclosure", .object [("lower", .string "0/1"), ("upper", .string "1/2")]),
-        ("shared_derivative_shift_enclosure", .object [("lower", .string "0/1"), ("upper", .string "1/16")])])]),
+        ("shared_derivative_shift_enclosure", .object [("lower", .string "0/1"), ("upper", .string "1/16")])])]
+      ++ projected)),
     ("shared_age_target_projection", .object [
       ("format", .string "scicert-e2e-shared-age-target-projection/1"), ("status", .string state),
       ("posterior_sha256", .string "fit"), ("proposal_sha256", .string "proposal"),
       ("continuum_fem_packet_sha256", .string "fem"), ("history_order", histories), ("continuum_dyadic_depth", .integer 2),
       ("frozen_transport_limit", .string "0/1"), ("posterior_to_proposal_transport_upper", .string "0/1"),
-      ("best_grid_transport_upper", .string "0/1")])])]
+      ("best_grid_transport_upper", .string "0/1")])]
+    ++ (if fittedSlow.isSome then diffusion else [])))]
+    ++ (if fittedSlow.isSome then bounded else []))
 
 private def fromJSON (doc : Value) : Option Value := do
   let raw ← (Canonical.canonicalEncode doc).toOption
@@ -98,6 +128,36 @@ theorem reversed_terminal_order_refused : (checked {forward with terminals := fo
 
 theorem excessive_transport_refused : (checked forward posterior (procedure (state := "TRANSPORT_EXCEEDS_FROZEN_LIMIT"))
     (identification false "1/2")).isNone := by decide +kernel
+
+private def coupledForward : Projection :=
+  { forward with terminals := [("gradual", (5/8, 5/8), (2/3, 2/3)), ("pulsed", (1/4, 1/4), (1/3, 1/3))] }
+
+private def coupledKind := "shift-registered-forcing-by-candidate-offset/v1"
+
+private def coupledProcedure (kind := coupledKind) (scale := "1/1") (gain := "1/2")
+    (time := "3/4") (gradualSlow := "5/8") : Value :=
+  procedure (kind := kind) (scale := scale) (gain := gain) (time := time) (fittedSlow := some gradualSlow)
+
+private def checkedCoupled (p : Value) : Option Unit := do
+  let original ← fromJSON p
+  let fitted ← decodeFittedDesign original
+  GeoLean.Statistics.CoupledForwardCoverage.checkDesign { anchors with scale := 1, effectiveGain := 1/2 }
+    fitted coupledForward posterior original (← fromJSON (identification false "1/2"))
+
+#eval do
+  unless (checkedCoupled coupledProcedure).isSome do
+    throw (IO.userError "Refused the exact coupled terminal rows")
+  let controls := [
+    ("legacy forcing tag", coupledProcedure (kind := "scaled-centered-fem-forcing-to-reservoir/v1")),
+    ("attenuated scale", coupledProcedure (scale := "1/4")),
+    ("attenuated gain", coupledProcedure (gain := "1/8")),
+    ("changed horizon", coupledProcedure (time := "1/2")),
+    ("stale slow terminal", coupledProcedure (gradualSlow := "3/4"))]
+  for (name, changed) in controls do
+    unless (checkedCoupled changed).isNone do
+      throw (IO.userError s!"Accepted {name}")
+    IO.println s!"Coupled coverage refused {name}"
+  IO.println "Coupled coverage accepted the matching decoded procedure"
 
 private def inverseHistories : SharedAgePosteriorPublication.Histories :=
   ⟨⟨"gradual", .object [], [], []⟩, ⟨"pulsed", .object [], [], []⟩⟩

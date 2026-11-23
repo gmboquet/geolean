@@ -407,7 +407,7 @@ def replaceConfirmationRecordText (block : Value) (row : Nat)
   let changed ← replaceConfirmationPolicyText original path replacement
   return .array (records.set row changed)
 
-private def frozenConfirmationRoster (d : Design) (first second : String)
+def frozenConfirmationRoster (d : Design) (first second : String)
     (execution procedure : Value) : Option (List (List String)) := do
   let fields ← Fields.object? ["format", "protocol_sha256", "fixed_N", "targets", "law",
     "sample_identities", "exposure_identities", "bounded_iid", "exposure", "premises"] procedure
