@@ -3331,6 +3331,9 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI02-CHANGE-40` uses GL-W46-SCI02-CHANGE-39. Run the owned
   proof against the selected installation and bind its emitted exact
   report and independent refusal receipts to the measured proof.
+- `GL-W46-SCI02-CHANGE-41` uses GL-W46-SCI02-CHANGE-40. Expose the
+  installed original-file replay command over selected manifest and
+  environment pins. Retain the exact sources, proof and report or refusal.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
