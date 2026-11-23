@@ -363,6 +363,32 @@ total risk of `3/10`. The early whole-day width `6/5` exceeds its frozen
 limit of `1`, despite reaching the coverage floor. The opposite chronology
 probabilities and the adverse row remain in the replayed report.
 
+## Required worlds and shared systematic error
+
+`GeoLean.Validation.SharedBiasSource.replay` uses the independently
+selected original family request and report. Supply measured SHA-256 and
+byte lengths for world, instrument group, unit, calibration, separately
+selected model predictions and measured readings. Keep an explicit absent
+slot when a selected reading or complete world is unavailable.
+
+The kernel derives the allowable systematic bias from each original
+observation and its bounded residual. It intersects those intervals with
+the calibrated range and retains the original lower and upper witnesses.
+Explicit contradictions persist even in a partial world. Compatibility
+requires every enrolled world and the supplied calibrated measurement
+premises.
+
+```sh
+"$LAKE" build +GeoLean.Validation.SharedBiasSource
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/SharedBiasSource.lean
+```
+
+The original synthetic readings verify a contradicted world with
+allowable intervals `[1, 3]` and `[-2, 0]`, a world that admits exactly
+bias `1`, and an unavailable required world. A separate complete
+registration exercises the compatible outcome. The independent audit
+records each decisive original and retained absence.
+
 ## Registered forward publication
 
 The forward checker reconstructs the separate FEM request and numerical report,

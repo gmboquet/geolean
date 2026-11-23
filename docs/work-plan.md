@@ -2786,8 +2786,12 @@ formal consumers and preserve original theorem statements and provenance.
   refusals cover missing worlds and readings, incorrect source roots,
   invalid registration and stale original predictions and measurements.
 - `GL-W46-A02-LOCAL-AUDIT` uses GL-W46-A02-CHANGE-10. Recompute
-  each signed interval, decisive source and explicit open scope from
-  the original fixture and record the complete standalone verification.
+  each signed interval, decisive source and explicit open scope. The
+  audit matches 46 synthetic fixture paths and sixteen typed refusals.
+  The exact standalone suite is queued.
+- `GL-W46-A02-HANDOFF` uses GL-W46-A02-LOCAL-AUDIT and
+  GL-W38-A01-HANDOFF. Select the independently adopted candidate and
+  authentic calibration and measurement originals before issuing scope.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
