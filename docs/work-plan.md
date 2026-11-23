@@ -2307,8 +2307,11 @@ formal consumers and preserve original theorem statements and provenance.
   TRACE-CHANGE-03. The full aligned study roster retains its denominator
   and missing fallback. Shared threats retain one exact law and charge.
 - `GL-W44-LANG01-INFERENCE-CHANGE-09` uses INFERENCE-CHANGE-01.
-  Derive distinct registered null and equivalence decisions from the
-  matching bounded interval and conditional risk premise.
+  Exact null exclusion, both equivalence margins and unresolved
+  decisions retain the same registered experiment and interval risk.
+- `GL-W44-LANG01-INFERENCE-CHANGE-10` uses INFERENCE-CHANGE-01.
+  Bind the original feasible class and objective to the proved numeric
+  and whole-domain search bounds and feasible adverse controls.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
