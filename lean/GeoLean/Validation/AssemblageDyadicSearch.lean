@@ -31,14 +31,20 @@ structure AdjacentDyadicBracket (trials cutoff bits : ℕ) (risk : ℚ)
     extends DyadicBracket trials cutoff bits risk where
   adjacent : high = low + 1
 
+private def finishWithin {trials cutoff bits : ℕ} {risk : ℚ} :
+    (fuel : ℕ) → (bracket : DyadicBracket trials cutoff bits risk) →
+      bracket.high - bracket.low ≤ fuel → AdjacentDyadicBracket trials cutoff bits risk
+  | 0, bracket, bounded => False.elim (by have ordered := bracket.ordered; omega)
+  | fuel + 1, bracket, bounded =>
+    if wide : 1 < bracket.high - bracket.low then
+      let next := bracket.halve wide
+      finishWithin fuel next.val (by have decrease := next.property; omega)
+    else
+      ⟨bracket, by have ordered := bracket.ordered; omega⟩
+
 def DyadicBracket.finish {trials cutoff bits : ℕ} {risk : ℚ}
     (bracket : DyadicBracket trials cutoff bits risk) : AdjacentDyadicBracket trials cutoff bits risk :=
-  if wide : 1 < bracket.high - bracket.low then
-    (bracket.halve wide).val.finish
-  else
-    ⟨bracket, by have ordered := bracket.ordered; omega⟩
-termination_by bracket.high - bracket.low
-decreasing_by exact (bracket.halve wide).property
+  finishWithin (bracket.high - bracket.low) bracket le_rfl
 
 theorem AdjacentDyadicBracket.greatest {trials cutoff bits : ℕ} {risk : ℚ}
     (bracket : AdjacentDyadicBracket trials cutoff bits risk) {point : ℕ} (within : point ≤ 2 ^ bits) :

@@ -1155,6 +1155,11 @@ private def reportField (inputs : OriginalStudyInputs) (keys : List String) : Op
 private def initialBracket : DyadicBracket 5 3 3 (1 / 10) :=
   initialDyadicBracket (by decide) (by decide) (by norm_num) (by norm_num)
 
+private def registeredRiskBracket : DyadicBracket 1 1 16 (1 / 160) :=
+  initialDyadicBracket (by decide) (by decide) (by norm_num) (by norm_num)
+
+private theorem calibrationGridKernelIndex : registeredRiskBracket.finish.low = 409 := by decide +kernel
+
 #guard decide (initialBracket.low = 0 ∧ initialBracket.high = 8)
 #guard dyadicTailAtMost 5 3 3 (1 / 10) initialBracket.low
 #guard !(dyadicTailAtMost 5 3 3 (1 / 10) initialBracket.high)
@@ -1291,6 +1296,7 @@ private def calibrationRiskSnapshot (assay : Assay) : List ℕ × ℚ :=
 #print axioms dyadicTailAtMost_downward
 #print axioms DyadicBracket.finish
 #print axioms AdjacentDyadicBracket.greatest
+#print axioms calibrationGridKernelIndex
 #print axioms DyadicLowerMass.unit
 #print axioms invertLowerMass_zero
 #print axioms DyadicLowerMass.greatest

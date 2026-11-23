@@ -3325,8 +3325,12 @@ formal consumers and preserve original theorem statements and provenance.
   selected study and source roles as a versioned report with reduced
   rational values and explicit conditioning and preference.
 - `GL-W46-SCI02-CHANGE-39` uses GL-W46-SCI02-CHANGE-38. Resolve and measure
-  the separately approved manifest and exact role attachments. Render
-  those originals through the fixed bounded GeoLean proof input path.
+  the separately approved manifest and exact role attachments. Use
+  structural dyadic recursion for bounded kernel reduction and verify
+  the fixed positive and typed refusal proof sources.
+- `GL-W46-SCI02-CHANGE-40` uses GL-W46-SCI02-CHANGE-39. Run the owned
+  proof against the selected installation and bind its emitted exact
+  report and independent refusal receipts to the measured proof.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
