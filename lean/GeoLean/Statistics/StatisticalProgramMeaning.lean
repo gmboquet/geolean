@@ -18,27 +18,28 @@ def Trace.weightedBand (trace : Trace) : Band :=
 def Trace.weightedValue (trace : Trace) (values : Row → ℝ) : ℝ :=
   (trace.rows.map (fun row => (row.slot.weight : ℝ) * values row)).sum
 
-private theorem sum_enclosure (rows : List Row) (values : Row → ℝ)
-    (admitted : ∀ row ∈ rows, 0 ≤ row.slot.weight ∧ row.band.Contains (values row)) :
-    (((rows.map (fun row => row.slot.weight * row.band.lower)).sum : ℚ) : ℝ) ≤
-      (rows.map (fun row => (row.slot.weight : ℝ) * values row)).sum ∧
-    (rows.map (fun row => (row.slot.weight : ℝ) * values row)).sum ≤
-      (((rows.map (fun row => row.slot.weight * row.band.upper)).sum : ℚ) : ℝ) := by
-  induction rows with
+theorem weighted_sum_enclosure {Entry : Type*} (entries : List Entry) (weight : Entry → ℚ)
+    (band : Entry → Band) (values : Entry → ℝ)
+    (admitted : ∀ entry ∈ entries, 0 ≤ weight entry ∧ (band entry).Contains (values entry)) :
+    (((entries.map (fun entry => weight entry * (band entry).lower)).sum : ℚ) : ℝ) ≤
+      (entries.map (fun entry => (weight entry : ℝ) * values entry)).sum ∧
+    (entries.map (fun entry => (weight entry : ℝ) * values entry)).sum ≤
+      (((entries.map (fun entry => weight entry * (band entry).upper)).sum : ℚ) : ℝ) := by
+  induction entries with
   | nil => simp
-  | cons row rest remaining =>
-    have left := admitted row List.mem_cons_self
-    have nonnegative : 0 ≤ (row.slot.weight : ℝ) := by exact_mod_cast left.1
-    have right := remaining (fun entry present => admitted entry (List.mem_cons_of_mem _ present))
+  | cons entry rest remaining =>
+    have current := admitted entry List.mem_cons_self
+    have nonnegative : 0 ≤ (weight entry : ℝ) := by exact_mod_cast current.1
+    have tail := remaining (fun other present => admitted other (List.mem_cons_of_mem _ present))
     simp only [List.map_cons, List.sum_cons, Rat.cast_add, Rat.cast_mul]
-    exact ⟨add_le_add (mul_le_mul_of_nonneg_left left.2.1 nonnegative) right.1,
-      add_le_add (mul_le_mul_of_nonneg_left left.2.2 nonnegative) right.2⟩
+    exact ⟨add_le_add (mul_le_mul_of_nonneg_left current.2.1 nonnegative) tail.1,
+      add_le_add (mul_le_mul_of_nonneg_left current.2.2 nonnegative) tail.2⟩
 
 theorem Trace.weighted_enclosure {selected : Declaration} {trace : Trace}
     (plan : selected.Valid) (complete : trace.Valid selected) (values : Row → ℝ)
     (each : ∀ row ∈ trace.rows, row.band.Contains (values row)) :
     trace.weightedBand.Contains (trace.weightedValue values) := by
-  apply sum_enclosure trace.rows values
+  apply weighted_sum_enclosure trace.rows (fun row => row.slot.weight) Row.band values
   intro row retained
   have enrolled : row.slot ∈ selected.slots := by
     rw [← complete.2.2.1]
@@ -94,6 +95,7 @@ theorem Interpretation.conditional_failure_bound {Ω : Type*} [MeasurableSpace �
     exact trace.weighted_enclosure plan complete _ (fun row enrolled => meaning.enclosure row enrolled ω outside)
   exact ⟨(measureReal_mono within).trans (risk.dependent_union validRisk meaning.jointRisk).bound⟩
 
+#print axioms weighted_sum_enclosure
 #print axioms Trace.weighted_enclosure
 #print axioms Interpretation.shared_draw_value
 #print axioms Interpretation.conditional_failure_bound

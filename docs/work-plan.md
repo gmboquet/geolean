@@ -2303,9 +2303,12 @@ formal consumers and preserve original theorem statements and provenance.
   Observational and learned measures bind the original population,
   support, predictor, loss and protected evaluation roles. Transport
   has a separate same-functional law correspondence.
-- `GL-W44-LANG01-INFERENCE-CHANGE-08` uses INFERENCE-CHANGE-01.
-  Prove complete weighted pooling with original study support, signed
-  alignment, missing evidence and shared genealogy.
+- `GL-W44-LANG01-INFERENCE-CHANGE-08` uses INFERENCE-CHANGE-01 and
+  TRACE-CHANGE-03. The full aligned study roster retains its denominator
+  and missing fallback. Shared threats retain one exact law and charge.
+- `GL-W44-LANG01-INFERENCE-CHANGE-09` uses INFERENCE-CHANGE-01.
+  Derive distinct registered null and equivalence decisions from the
+  matching bounded interval and conditional risk premise.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
