@@ -1,5 +1,6 @@
 import GeoLean.UQ.ForwardSource
 import GeoLean.General.ScientificTypes
+import GeoLean.UQ.CalibratedPosteriorBounds
 
 /-! Exact precision criteria for one graph output, physical scale and
 scientific alternative. The caller supplies the scoped coverage and
@@ -8,6 +9,7 @@ namespace GeoLean.UQ.PilotUncertaintyUtility
 
 open GeoLean.General (SourceIndex)
 open GeoLean.UQ.ForwardSource (Interval)
+open GeoLean.UQ.CalibratedPosteriorBounds (Direction)
 
 structure Scope where
   graph : SourceIndex
@@ -17,6 +19,8 @@ structure Scope where
   history : String
   prior : String
   mode : String
+  inverseTarget : String
+  inverseOrder : Direction
   deriving DecidableEq
 
 structure Criterion where
@@ -103,6 +107,11 @@ theorem evaluate_useful_iff (criterion : Criterion) (observed : Observation) :
       width observed.forward ≤ criterion.maximumForwardWidth ∧
       ∃ posterior, observed.inverse = some posterior ∧ width posterior ≤ criterion.maximumInverseWidth := by
   cases hi : observed.inverse <;> simp [Decisions.Useful, evaluate, hi, compareBound_met]
+
+theorem evaluate_inverse_met_iff (criterion : Criterion) (observed : Observation) :
+    (evaluate criterion observed).inversePrecision = .met ↔
+      ∃ posterior, observed.inverse = some posterior ∧ width posterior ≤ criterion.maximumInverseWidth := by
+  cases hi : observed.inverse <;> simp [evaluate, hi, compareBound_met]
 
 theorem evaluate_inverse_unresolved_iff (criterion : Criterion) (observed : Observation) :
     (evaluate criterion observed).inversePrecision = .unresolved ↔ observed.inverse = none := by

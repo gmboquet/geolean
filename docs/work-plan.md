@@ -2718,9 +2718,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-PIL01-CHANGE-03` uses GL-W45-PIL01-CHANGE-02. The joint
   branch theorem retains every input marginal and simultaneous output
   enclosure on one law. It charges each original event digest once.
-- `GL-W45-PIL01-CHANGE-04` uses GL-W45-PIL01-CHANGE-03. Bind the
-  inverse precision decision to the selected original mode-order proof.
-  Keep certain zero and unresolved normalizers separately inspectable.
+- `GL-W45-PIL01-CHANGE-04` uses GL-W45-PIL01-CHANGE-03. The
+  inverse route selects an exact original mode-order estimate and checks
+  the retained conditional interval. Zero and unresolved modes stay
+  distinct in that original proof.
+- `GL-W45-PIL01-CHANGE-05` uses GL-W45-PIL01-CHANGE-04. Reopen
+  the original forward calculation at each selected scope. Bind the
+  certified width and its risk projection to the frozen criterion.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
