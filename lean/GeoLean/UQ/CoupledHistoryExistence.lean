@@ -104,7 +104,8 @@ theorem Law.trajectory_equation {n d : Nat} (l : Law n d) (T : â„) (z : Fin n â
   have integral := intervalIntegral.integral_eq_sub_of_hasDerivAt
     (f := fun u => Y u i) (f' := l.physicalRhs z Y i)
     (fun u _ => derivative i u) (rhs.intervalIntegrable 0 t)
-  rw [integral,start i]
+  dsimp only at integral
+  rw [integral, start i]
   ring
 
 /-- Joint continuity permits the elapsed sampling time to depend on the same

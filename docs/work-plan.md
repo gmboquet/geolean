@@ -2636,7 +2636,9 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-SCI01-CHANGE-02B` uses GL-W45-SCI01-CHANGE-02A. Restore
   the signed flow, exact mesh integral, calibrated probe and shared
   likelihood proofs under the pinned compiler.
-- `GL-W45-SCI01-CHANGE-02` uses GL-W45-SCI01-CHANGE-02B. Tie the
+- `GL-W45-SCI01-CHANGE-02C` uses GL-W45-SCI01-CHANGE-02B. Restore
+  original coupled trajectory existence and the pinned conjunction API.
+- `GL-W45-SCI01-CHANGE-02` uses GL-W45-SCI01-CHANGE-02C. Tie the
   projection to the original labelled mixture, prior and clock pair.
 
 - `GL-W45-SCI01-APPROXIMATION-ARITHMETIC` uses GL-W45-SCI01-CHANGE-01.

@@ -1952,7 +1952,8 @@
     "lean/GeoLean/UQ/CalibratedOrderMeasure.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedOrderMeasure.lean",
       "upstream_sha256": "a4d4c8a07d8d1e4996ca15f8ff5e10ff867bd0116b5f48c16292aa8e83d2c56b",
-      "standalone_sha256": "539071af410d925d8c8d0a84e1a3dd174a8d65d960e70a288074a501d882bac9"
+      "standalone_sha256": "7ce171e8ddd117bbe6d26fc280aa06432db081e9aaf03a662e914251f0c16b63",
+      "adaptation": "Use the pinned Lean Boolean conjunction equivalence."
     },
     "lean/GeoLean/UQ/CalibratedPolygonPosterior.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPolygonPosterior.lean",
@@ -2173,7 +2174,8 @@
     "lean/GeoLean/UQ/CoupledChronologyComponentMeasure.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledChronologyComponentMeasure.lean",
       "upstream_sha256": "559120c3e51ec89cdd33642be0cae88a0f50414e124e9e9d05785fc762d38e82",
-      "standalone_sha256": "6442d5ad85b894155886bf90317b48b8e71b3329d0b7471164669651cad7f889"
+      "standalone_sha256": "445098a0150d83b87e1aa7c136d5c3ccfeb7b6f21ac017fac4bce492b3f7facd",
+      "adaptation": "Use the pinned Lean Boolean conjunction equivalence."
     },
     "lean/GeoLean/UQ/CoupledChronologyComponentOriginals.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledChronologyComponentOriginals.lean",
@@ -2188,7 +2190,8 @@
     "lean/GeoLean/UQ/CoupledChronologyMixture.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledChronologyMixture.lean",
       "upstream_sha256": "eeb30c837a1d7acd18326bd94555071502dea15da253f9bbddb84c9b05de4121",
-      "standalone_sha256": "1193ae63374c6d6ed8dc564757cb88eb184762e3fb59069a5a6145716eaacbc3"
+      "standalone_sha256": "7071e251c3d410c0f7ae39b29a5ccdeb753bfb2763f404b3d03dd65fb52d6b1f",
+      "adaptation": "Use the pinned Lean Boolean conjunction equivalence."
     },
     "lean/GeoLean/UQ/CoupledChronologyOriginals.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledChronologyOriginals.lean",
@@ -2198,7 +2201,8 @@
     "lean/GeoLean/UQ/CoupledChronologyPosteriorLaw.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledChronologyPosteriorLaw.lean",
       "upstream_sha256": "6338555687921efa8acb7caf77d23d9df6ab8c1a343a9baa4c3bef64fb41269a",
-      "standalone_sha256": "a2830decd6c5b8af9039e3808c49c92102ecb62718de9a2b6b71b92a4c85e779"
+      "standalone_sha256": "932b6ebf20500c93f74541c84dd538f27c909819ef01a9c842d3b60fc386289c",
+      "adaptation": "Use the pinned Lean Boolean conjunction equivalence."
     },
     "lean/GeoLean/UQ/CoupledChronologyPredictiveMeasure.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledChronologyPredictiveMeasure.lean",
@@ -2326,7 +2330,8 @@
     "lean/GeoLean/UQ/CoupledHistoryExistence.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryExistence.lean",
       "upstream_sha256": "5a878ef32bb3bf12cf098dd12b91cfa910efcd263adcfe7cbfc6fc00d00147c5",
-      "standalone_sha256": "321d7c70347adcb3872c480fb957b4ef560a8fc6afcc1689636566ab1c015c8d"
+      "standalone_sha256": "28e670ed9acd354f6266a56805ad779563ae49c444cd9876a6ffba44e35629d6",
+      "adaptation": "Normalize the exact trajectory integral before applying its initial condition."
     },
     "lean/GeoLean/UQ/CoupledHistoryFlow.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryFlow.lean",
@@ -2428,7 +2433,8 @@
     "lean/GeoLean/UQ/CoupledLagWindowMeasure.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledLagWindowMeasure.lean",
       "upstream_sha256": "60a02a44e4b8a878fb0ae23f5a80d57ba9add2898c1a50acc52316e2fffaf6a8",
-      "standalone_sha256": "b276578653f463b54555bf1186ad4259d42fa3ff3655dcec586d307ec8a2c005"
+      "standalone_sha256": "b5be1f2b004e1d12d391f7582c4aa5abf38e40d2b8dfc93e9d7a99f2f1f83818",
+      "adaptation": "Use the pinned Lean Boolean conjunction equivalence."
     },
     "lean/GeoLean/UQ/CoupledLagWindowPosterior.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledLagWindowPosterior.lean",
@@ -2503,7 +2509,8 @@
     "lean/GeoLean/UQ/CoupledPosteriorCanonical.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorCanonical.lean",
       "upstream_sha256": "572a89cc235ef4ba09bfaec6d1ff12077e91dad3e5748d518fdd96237d6fa5a7",
-      "standalone_sha256": "68a261c67f428132a5d392c44d9c6dfd5d4a7089de52bfee0397d8b928a56b82"
+      "standalone_sha256": "415ee1f3e038acb95786ab4d472c079c8f346cc6ca93b9896945c1211e94a286",
+      "adaptation": "Use the pinned Lean Boolean conjunction equivalence."
     },
     "lean/GeoLean/UQ/CoupledPosteriorDomain.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorDomain.lean",
@@ -2518,12 +2525,14 @@
     "lean/GeoLean/UQ/CoupledPosteriorOriginals.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorOriginals.lean",
       "upstream_sha256": "c1042a59026957954afe84ec97e579237aa4e826965cd745f27e4a3a748a929a",
-      "standalone_sha256": "3a826a6cfbec46d6d3c41db6245d81849788933e294f580e9ad0f509e9b693c1"
+      "standalone_sha256": "2c6ce45a803924afee1c21779d4bae3d801a8edaf196adfea723c7d603bd04ad",
+      "adaptation": "Use the pinned Lean Boolean conjunction equivalence."
     },
     "lean/GeoLean/UQ/CoupledPosteriorPhysicalMixture.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorPhysicalMixture.lean",
       "upstream_sha256": "f9095a1b3a27bb290b4111cf05e57d4c9f5f2799ec018f5e4ea07aff71b61c07",
-      "standalone_sha256": "6d56b125b3ad8d1e480f2398355b528b2f68db17b0c9f058fca22a80edc3158b"
+      "standalone_sha256": "fe8f7f0ba6ed81b4b7bab90eda15a277982f53cc73e03b6811d3b9e52c53c05d",
+      "adaptation": "Use the pinned Lean Boolean conjunction equivalence."
     },
     "lean/GeoLean/UQ/CoupledPosteriorPhysicalMoments.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorPhysicalMoments.lean",
@@ -2533,7 +2542,8 @@
     "lean/GeoLean/UQ/CoupledPosteriorPhysicalOrder.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorPhysicalOrder.lean",
       "upstream_sha256": "01ecf7960dd71e114907dbadf5c75cc9f48ca817fdb88f87cbd5ee3ece8babb2",
-      "standalone_sha256": "b0c59c421a8b5f41d55b217a5083cf4c3ffe308b875e9a4c9b811464324074a1"
+      "standalone_sha256": "325f9bcf8c6d26c92d08abcaf89f957bd67d8c1d99d5fe59b88ac9f8a168b5be",
+      "adaptation": "Use the pinned Lean Boolean conjunction equivalence."
     },
     "lean/GeoLean/UQ/CoupledPosteriorPredictive.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorPredictive.lean",

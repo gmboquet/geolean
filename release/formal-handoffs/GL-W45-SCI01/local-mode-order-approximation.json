@@ -76,7 +76,7 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W45-SCI01-CHANGE-02B"
+      "GL-W45-SCI01-CHANGE-02C"
     ],
     "exit_evidence": "Accepted original mode law bridge with no additional free chronology, assay or solver target.",
     "procedure": "Finish bringing up the exact chronology dependencies and bind the verified numerical branch to the original labelled measure and exact mode/prior clock ordering.",
@@ -167,6 +167,33 @@
         "propext"
       ]
     }
+  },
+  "pinned_existence_and_boolean_api": {
+    "depends_on": [
+      "GL-W45-SCI01-CHANGE-02B"
+    ],
+    "remaining": [
+      "Validate all restored conjunction uses while resolving the direct chronology dependency build."
+    ],
+    "scope": "The affine ODE existence theorem builds under the pinned Lean. The original chronology import closure uses the Lean 4.24 Boolean conjunction iff for existing checked equations.",
+    "sources": {
+      "lean/GeoLean/UQ/CalibratedOrderMeasure.lean": "sha256:7ce171e8ddd117bbe6d26fc280aa06432db081e9aaf03a662e914251f0c16b63",
+      "lean/GeoLean/UQ/CoupledChronologyComponentMeasure.lean": "sha256:445098a0150d83b87e1aa7c136d5c3ccfeb7b6f21ac017fac4bce492b3f7facd",
+      "lean/GeoLean/UQ/CoupledChronologyMixture.lean": "sha256:7071e251c3d410c0f7ae39b29a5ccdeb753bfb2763f404b3d03dd65fb52d6b1f",
+      "lean/GeoLean/UQ/CoupledChronologyPosteriorLaw.lean": "sha256:932b6ebf20500c93f74541c84dd538f27c909819ef01a9c842d3b60fc386289c",
+      "lean/GeoLean/UQ/CoupledHistoryExistence.lean": "sha256:28e670ed9acd354f6266a56805ad779563ae49c444cd9876a6ffba44e35629d6",
+      "lean/GeoLean/UQ/CoupledLagWindowMeasure.lean": "sha256:b5be1f2b004e1d12d391f7582c4aa5abf38e40d2b8dfc93e9d7a99f2f1f83818",
+      "lean/GeoLean/UQ/CoupledPosteriorCanonical.lean": "sha256:415ee1f3e038acb95786ab4d472c079c8f346cc6ca93b9896945c1211e94a286",
+      "lean/GeoLean/UQ/CoupledPosteriorOriginals.lean": "sha256:2c6ce45a803924afee1c21779d4bae3d801a8edaf196adfea723c7d603bd04ad",
+      "lean/GeoLean/UQ/CoupledPosteriorPhysicalMixture.lean": "sha256:fe8f7f0ba6ed81b4b7bab90eda15a277982f53cc73e03b6811d3b9e52c53c05d",
+      "lean/GeoLean/UQ/CoupledPosteriorPhysicalOrder.lean": "sha256:325f9bcf8c6d26c92d08abcaf89f957bd67d8c1d99d5fe59b88ac9f8a168b5be"
+    },
+    "task": "GL-W45-SCI01-CHANGE-02C",
+    "validated_existence_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
   },
   "scope": {
     "contract": "geolean-coupled-posterior-mode-order-approximation/1",

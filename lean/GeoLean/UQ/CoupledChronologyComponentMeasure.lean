@@ -82,9 +82,9 @@ private theorem slotSource {r : Entry} (hr : r ∈ rows) (ok : rowsOK q lookup r
     (x : Realization q lookup r) (v : Item) (hv : v ∈ r.2.components) :
     CoupledChronologyPrior.component x.world q.withheld q.event q.first q.second v.2.band = some v.2 ∧
     0 ≤ componentWeight q r v ∧ 0 ≤ v.2.probability ∧ (componentWeight q r v = 0 ∨ 0 < v.2.probability) := by
-  have check := List.all_eq_true.mp (Bool.and_eq_true.mp ok).2 r hr
+  have check := List.all_eq_true.mp (Bool.and_eq_true_iff.mp ok).2 r hr
   simp only [x.registered,x.recovered] at check
-  have both := Bool.and_eq_true.mp check
+  have both := Bool.and_eq_true_iff.mp check
   obtain ⟨_,_,_,_,_,_,weighted⟩ := of_decide_eq_true both.1
   have mem : (componentWeight q r v,v.2) ∈ CoupledChronologyMixture.components q r :=
     List.mem_map.mpr ⟨v,hv,by cases v; rfl⟩
@@ -97,8 +97,8 @@ private theorem slotSource {r : Entry} (hr : r ∈ rows) (ok : rowsOK q lookup r
 
 private theorem sourceWeight (p : Prior) (name : String) (hp : (name,p) ∈ q.priors)
     (ok : rowsOK q lookup rows = true) (r : Entry) (hr : r ∈ rows) : 0 ≤ weight p r := by
-  have prior := List.all_eq_true.mp (Bool.and_eq_true.mp (Bool.and_eq_true.mp ok).1).2 (name,p) hp
-  exact of_decide_eq_true (Bool.and_eq_true.mp (List.all_eq_true.mp (Bool.and_eq_true.mp prior).2 r hr)).2
+  have prior := List.all_eq_true.mp (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp ok).1).2 (name,p) hp
+  exact of_decide_eq_true (Bool.and_eq_true_iff.mp (List.all_eq_true.mp (Bool.and_eq_true_iff.mp prior).2 r hr)).2
 
 private theorem sum_get {ι α : Type*} [AddCommMonoid α] (xs : List ι) (f : ι → α) :
     (xs.map f).sum = ∑ i : Fin xs.length, f (xs.get i) :=

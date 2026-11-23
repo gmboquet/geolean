@@ -452,7 +452,7 @@ theorem Reconstruction.relation_sound (s : Reconstruction) (label : String)
         have present : (name,v) ∈ views := by
           obtain ⟨a,b,rfl,_⟩ := List.lookup_eq_some_iff.mp hv
           simp
-        have check := List.all_eq_true.mp (Bool.and_eq_true.mp all).2 (name,v) present
+        have check := List.all_eq_true.mp (Bool.and_eq_true_iff.mp all).2 (name,v) present
         have comp : component? j v = some (1,1) := beq_iff_eq.mp check
         obtain ⟨ht,c,hc,ho⟩ := original_component comp
         exact ⟨v,c,hv,ht,hc,ho⟩
@@ -542,7 +542,7 @@ theorem recorded_integral (s : Reconstruction) (ok : s.geometry = true)
     (r.integral factors : ℝ) =
       ∫ x in AffineRegionBounds.domain r.rows, AffineTriangleFan.factorValue factors x := by
   have checked := List.all_eq_true.mp ok w hw
-  exact w.integral.recorded_integral (Bool.and_eq_true.mp checked).2 r hr factors
+  exact w.integral.recorded_integral (Bool.and_eq_true_iff.mp checked).2 r hr factors
 
 #print axioms original_sensor_error
 #print axioms original_lag_value

@@ -127,7 +127,7 @@ theorem Reconstruction.physical_row_bounds {n} (s : Reconstruction) (lookup : St
   obtain ⟨w,hw,model,ha,hb⟩ := physical row member
   have same : source = w := Option.some.inj (hSource.symm.trans hw)
   subst source
-  have g := (Bool.and_eq_true.mp (List.all_eq_true.mp geometry row member)).2
+  have g := (Bool.and_eq_true_iff.mp (List.all_eq_true.mp geometry row member)).2
   have nonnegative : 0 ≤ row.integral.masses.evidence.1 ∧
       0 ≤ row.integral.masses.event.1 ∧ 0 ≤ row.integral.masses.complement.1 :=
     of_decide_eq_true (List.all_eq_true.mp lowers row member)
@@ -168,7 +168,7 @@ theorem Reconstruction.physical_posterior_sound {n} (s : Reconstruction) (lookup
   · intro row member
     obtain ⟨w,recovered,run⟩ := roster row member
     exact ⟨CoupledPosteriorMeasure.original_prior_probability w row.name row.lawPin s.eventBand s.withheld s.order run
-      (Bool.and_eq_true.mp (List.all_eq_true.mp geometry row member)).2,w,recovered,
+      (Bool.and_eq_true_iff.mp (List.all_eq_true.mp geometry row member)).2,w,recovered,
       CoupledPosteriorMeasure.original_prior_map w dimension row.name row.lawPin s.eventBand s.withheld s.order run⟩
   intro a b physical
   have rows := s.physical_row_bounds lookup dimension roster geometry lowers a b physical
