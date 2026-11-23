@@ -1,5 +1,6 @@
 import GeoLean.TotalProcedure
 import GeoLean.RecordedRun.FixedCampaign
+import GeoLean.RecordedRun.ConfirmationWords
 import Mathlib.Data.Rat.BigOperators
 
 open scoped BigOperators

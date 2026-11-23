@@ -3558,6 +3558,16 @@ formal consumers and preserve original theorem statements and provenance.
   refused. The next continuation binds the witness words to the original
   confirmation outcomes.
   [Witnessed chronology](../release/formal-handoffs/GL-W49-E2E01/local-witnessed-chronology.json)
+- `GL-W49-E2E01-CHANGE-05` uses `GL-W49-E2E01-CHANGE-04`. Decode the
+  witnessed projection, original request, word transcript and outcomes.
+  Match the pinned request to the generation, confirmation roster and
+  unopened registration head. Prove that the ordered rows match the words
+  by run, specimen, status and reward digest, including exactly one failed
+  row for each unavailable word. Replay the fixture with a changed word,
+  reordered word and outcome pairs, dropped failure, stale head and changed
+  reward. Local proof verification passed. The selected candidate still
+  requires authenticated witness and original outcome measurements.
+  [Confirmation word correspondence](../release/formal-handoffs/GL-W49-E2E01/local-confirmation-words.json)
 - `GL-W44-A04` has a joint coverage theorem on one declared law for
   numerical, sampling, execution, calibration and selection failures.
   The proof requires each marginal bound and charges calibration across
