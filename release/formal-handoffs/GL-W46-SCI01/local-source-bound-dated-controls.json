@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI01-CHANGE-05"
+      "GL-W46-SCI01-CHANGE-06"
     ],
-    "exit_evidence": "A sound retained shared calibration constraint with the material and nonshared corrections explicit.",
-    "procedure": "Reuse shared-error projection to derive which one signed common error can support original controls under a selected modeled material age and separate laboratory and reservoir intervals.",
-    "source": "lean/GeoLean/Validation/DatedControlSystematic.lean",
-    "task": "GL-W46-SCI01-CHANGE-06"
+    "exit_evidence": "An original study and independently enrolled controls with an explicit partition separation theorem.",
+    "procedure": "Decode the original prospective source controls, locations, calibration/support and provenance roles. Check the exact independent specimen roster against fitting, calibration, hypothesis-tuned and prior exposures.",
+    "source": "lean/GeoLean/Validation/DatedControlStudy.lean",
+    "task": "GL-W46-SCI01-CHANGE-07"
   },
   "deposition_mechanism": {
     "audit": {
@@ -80,6 +80,47 @@
     "source_sha256": "sha256:1120af7715610f51a25334150b1161270016ca31e16093666db1ce0addc8ca6b",
     "statement": "Affine section ages stay in the exact endpoint enclosure across the full admitted calibration support. At a named contact, the signed deeper-minus-shallower gap is computed at the same original calibration parameter. A strictly positive lower gap conditionally orders the model ages across the hiatus.",
     "task": "GL-W46-SCI01-CHANGE-05"
+  },
+  "exact_shared_systematic_constraint": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.Calibration.biasRange_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.Calibration.biasReading_valid": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.ageBand_complete": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c96a4a04f6e12498649502ecb93ce7bdecddcfa1",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlSystematic.olean PROJECT/lean/GeoLean/Validation/DatedControlSystematic.lean",
+    "compiled_object_sha256": "sha256:c9b1a9c1dec1296a36a6c2f3d6deab5cf2503a9fdfa47d52d923feef49f31ffd",
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-05"
+    ],
+    "source": "lean/GeoLean/Validation/DatedControlSystematic.lean",
+    "source_sha256": "sha256:b432f5173bc4deccff42b9aa53969844eab63836c02a7a34168aff0e63d959de",
+    "statement": "At an exact material-age witness, the checked intersection is equivalent to a supported original coordinate, independent values in the admitted laboratory and reservoir intervals, and one signed systematic correction in its adopted band. The normalized age interval keeps its full exact preimage.",
+    "task": "GL-W46-SCI01-CHANGE-06"
   },
   "format": "geolean-local-development-handoff/1",
   "material_age_calibration": {

@@ -3078,8 +3078,11 @@ formal consumers and preserve original theorem statements and provenance.
   calibrated profile and signed hiatus gap retain one common parameter
   across the exact two sides of the contact.
 - `GL-W46-SCI01-CHANGE-06` uses GL-W46-SCI01-CHANGE-05. Project the
-  original per-date laboratory and reservoir uncertainties onto the
-  declared signed shared-error constraint.
+  separate laboratory and reservoir corrections onto the adopted signed
+  systematic interval for an exact checked material-age witness.
+- `GL-W46-SCI01-CHANGE-07` uses GL-W46-SCI01-CHANGE-06. Admit the exact
+  registered control sources and prove separate original roles for
+  independent dates and previously used or hypothesis-tuned specimens.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
