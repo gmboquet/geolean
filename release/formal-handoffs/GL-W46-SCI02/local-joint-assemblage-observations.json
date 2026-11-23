@@ -46,13 +46,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-13",
-      "GL-W46-SCI02-CHANGE-15"
+      "GL-W46-SCI02-CHANGE-16"
     ],
-    "exit_evidence": "Exact finite event-specific possible, hit and exclusion counts with adverse and ambiguous trials preserved and no certain contribution from missing truth.",
-    "procedure": "Count one possible opportunity for a trial with unresolved truth and no certain classification. For a known truth, admit the trial only to the exact class; require nonempty compatible path support for a certain hit or exclusion, then compare the complete compatible roster to the selected event. Retain adverse incompatible trials and prove hit and exclusion counts are mutually exclusive and bounded by the exact denominator.",
-    "source": "lean/GeoLean/Validation/AssemblageCalibrationCounts.lean",
-    "task": "GL-W46-SCI02-CHANGE-16"
+    "exit_evidence": "Exact finite binomial upper-tail arithmetic with a named proof connecting the accepted risk comparison to the rational tail and controls for the inclusive cutoff.",
+    "procedure": "Compute the exact finite upper-tail numerator for integer success and failure weights with positive total weight. Prove the normalization and exact rational comparison against the risk allocation, and check zero and full success probability, degenerate counts and the inclusive cutoff.",
+    "source": "lean/GeoLean/Validation/AssemblageBinomialTail.lean",
+    "task": "GL-W46-SCI02-CHANGE-17"
   },
   "exact_joint_reference_trials": {
     "audit": {
@@ -455,6 +454,66 @@
     "source_sha256": "sha256:4fd650e5b4100fd38935af5a0465657efe5ee78df862ebdbbb4bcf39a1fd8d90",
     "statement": "The admitted historical fossil acquisition is found in the exact measured evidence roster. The separately selected assay must match the full canonical embedded original. The original reading binds the selected classifier, opportunity, in-situ deposition association, unit effort, specimen, family, event, calls and genealogy.",
     "task": "GL-W46-SCI02-CHANGE-05"
+  },
+  "original_calibration_event_counts": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.JointReferenceTrial.certain_exclusion": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.JointReferenceTrial.certain_hit": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.JointReferenceTrial.unresolved_truth_status": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.countStatuses_sound": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "017150696b776234c7ee05a97340fceb526575f6",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageCalibrationCounts.olean PROJECT/lean/GeoLean/Validation/AssemblageCalibrationCounts.lean",
+    "compiled_object_sha256": "sha256:6e0dd3865405ef2c192f82d8ef54e136de77bae759e201517e47acdeb2711c45",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-13",
+      "GL-W46-SCI02-CHANGE-15"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:bf4af15f27395ca44c3e9560102cdfb583d34c2151677027b098b86aff168e79",
+      "diagnostic_sha256": "sha256:a9ccc6f8c86435ddc3a572dd2fd0336a5f45ee92819708fa3d83a4bc931e484c",
+      "new_cases": [
+        "exact hit and exclusion for different events in one truth class",
+        "ambiguous calls contribute only an opportunity",
+        "unresolved truth adds an opportunity without a certain outcome",
+        "incompatible path keeps its adverse trial identity"
+      ],
+      "passed_controls": 122,
+      "printed_audits": 53,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:1e310bf5e98c23766794bbadb77035b266aac3c2c8955a24a2916817809c87bf"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageCalibrationCounts.lean",
+    "source_sha256": "sha256:99f1616ff17462a06930d58ddd82114e4e15d9dc41e2aa8592c4a974a7684e16",
+    "statement": "Exact joined trial originals determine event opportunities, certain hits and certain exclusions. Unknown truth contributes a possible opportunity without a definite outcome. Every certain outcome has nonempty compatible support and the exact matching truth. The two certain counts sum to at most the opportunity count. Incompatible trial identities remain separately visible.",
+    "task": "GL-W46-SCI02-CHANGE-16"
   },
   "original_calibration_event_roster": {
     "audit": {

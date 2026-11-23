@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageCalibrationEvents
+import GeoLean.Validation.AssemblageCalibrationCounts
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -341,7 +341,12 @@ private inductive LineageResult
   | trialsJoined (rows : List (String × Option ℕ × Option ℕ × Option ℕ × List Call))
   | trialsRejected (reason : ReferenceTrialFailure)
   | trialSupport (rows : List (String × Option ℕ × List (ℕ × ℕ))) (adverse : List String)
+  | eventCounts (unreported detected : CalibrationCounts) (statuses : List EventTrialStatus) (adverse : List String)
   deriving DecidableEq
+
+private inductive ReferenceAnalysis
+  | paths
+  | counts
 
 private inductive AncestryControl
   | exact
@@ -537,7 +542,7 @@ private def referenceBundle (check : BundleControl) : ReferenceOriginals :=
 
 private def lineageReplay (check : LineageControl) (ancestry : Option AncestryControl := none)
     (reference : Option ReferenceControl := none) (stream : Option (ReferenceStage × StreamControl) := none)
-    (bundle : Option BundleControl := none) (join : Bool := false) (support : Bool := false) :
+    (bundle : Option BundleControl := none) (join : Bool := false) (analysis : Option ReferenceAnalysis := none) :
     Option LineageResult := do
   let heldText := acquisitionOriginal "positive"
   let held : AcquisitionOriginals := ⟨measured "6" heldText, measured "7" "held specimen genealogy"⟩
@@ -560,7 +565,7 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
     | .exposedFamily => ⟨[], ["held-deposit"]⟩
     | _ => ⟨[], []⟩
   let result ← withAcquisition "positive" heldText assayOriginal (reference := reference.map referenceInput)
-    fun {_ _ _ limits} _ {assayPin _} acquisition => do
+    fun {_ _ _ limits} replay {assayPin _} acquisition => do
       let register ← (fixtureRegister (registerOriginal "withheld") assayPin limits).toOption
       let selected ← (registerAcquisition register acquisition).toOption
       match checkObservationLineage selected originals exposure with
@@ -593,13 +598,21 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
                         match checkReferenceTrials closure with
                         | .error reason => return .trialsRejected reason
                         | .ok joined =>
-                          if support then
+                          match analysis with
+                          | some .paths =>
                             let snapshot := joined.rows.map fun row =>
                               (row.declared.trial, row.truth.row.reading.truthMask,
                                 row.compatibleResponses.map fun response =>
                                   (response.truth, (row.compatiblePaths response).length))
                             return .trialSupport snapshot (joined.incompatible.map fun row => row.declared.trial)
-                          else
+                          | some .counts =>
+                            let response ← replay.decoded.val.assay.assemblages.find? (fun row => row.truth == 3)
+                            let unreported := (CalibrationSelector.taxonCall 0 .unreported).paths response
+                            let detected := (CalibrationSelector.taxonCall 0 .positive).paths response
+                            return .eventCounts (joined.eventCounts response unreported)
+                              (joined.eventCounts response detected) (joined.eventStatuses response unreported)
+                              (joined.incompatible.map fun row => row.declared.trial)
+                          | none =>
                             let snapshot := joined.rows.map fun row =>
                               (row.declared.trial, row.truth.row.reading.truthMask, row.physical.row.reading.preservedMask,
                                 row.physical.row.reading.recoveredMask, row.classified.row.reading.calls)
@@ -694,7 +707,8 @@ private def trialsReplay (check : BundleControl) : Option LineageResult :=
 
 private def supportReplay (bundle : BundleControl) : Option LineageResult :=
   let reference := if bundle = .unresolvedTruth then ReferenceControl.unresolvedTrial else .exact
-  lineageReplay .exact (some .exact) (some reference) (bundle := some bundle) (join := true) (support := true)
+  lineageReplay .exact (some .exact) (some reference) (bundle := some bundle) (join := true)
+    (analysis := some .paths)
 
 #guard decide (supportReplay .exact = some (.trialSupport
   [("blank", some 0, [(0, 1)]), ("reference", some 3, [(3, 1)])] []))
@@ -704,6 +718,20 @@ private def supportReplay (bundle : BundleControl) : Option LineageResult :=
   [("blank", some 0, [(0, 1)]), ("reference", some 3, [(3, 1)]), ("uncertain", none, [(0, 1), (3, 3)])] []))
 #guard decide (supportReplay .impossiblePath = some (.trialSupport
   [("blank", some 0, [(0, 1)]), ("reference", some 3, [])] ["reference"]))
+
+private def countsReplay (bundle : BundleControl) : Option LineageResult :=
+  let reference := if bundle = .unresolvedTruth then ReferenceControl.unresolvedTrial else .exact
+  lineageReplay .exact (some .exact) (some reference) (bundle := some bundle) (join := true)
+    (analysis := some .counts)
+
+#guard decide (countsReplay .exact = some (.eventCounts
+  ⟨1, 1, 0⟩ ⟨1, 0, 1⟩ [.outsideTruth, .certainHit] []))
+#guard decide (countsReplay .coarsenedCalls = some (.eventCounts
+  ⟨1, 0, 0⟩ ⟨1, 0, 0⟩ [.outsideTruth, .ambiguous] []))
+#guard decide (countsReplay .unresolvedTruth = some (.eventCounts
+  ⟨2, 1, 0⟩ ⟨2, 0, 1⟩ [.outsideTruth, .certainHit, .unresolvedTruth] []))
+#guard decide (countsReplay .impossiblePath = some (.eventCounts
+  ⟨1, 0, 0⟩ ⟨1, 0, 0⟩ [.outsideTruth, .incompatible] ["reference"]))
 
 #print axioms callsMatch_exact
 #print axioms observed_unreported
@@ -754,5 +782,9 @@ private def supportReplay (bundle : BundleControl) : Option LineageResult :=
 #print axioms calibrationEvents_exact
 #print axioms calibrationEvents_unique
 #print axioms calibrationEvent_weight_bounds
+#print axioms JointReferenceTrial.unresolved_truth_status
+#print axioms JointReferenceTrial.certain_hit
+#print axioms JointReferenceTrial.certain_exclusion
+#print axioms countStatuses_sound
 
 end GeoLean.AssemblageObservationCoarseningFixture
