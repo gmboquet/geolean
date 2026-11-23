@@ -74,14 +74,55 @@
     "source_sha256": "sha256:63443fac16037fc9b0cdb52816679510e1ce3f161474fb2c839f3ac883cdf213",
     "task": "GL-W45-SCI01-APPROXIMATION-ARITHMETIC"
   },
-  "continuation": {
+  "complete_prior_mode_direction_roster": {
+    "audit": {
+      "GeoLean.UQ.CoupledModeApproximationBatch.Certificate.original_order_rows": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.CoupledModeApproximationBatch.Certificate.retains_each_key": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.CoupledModeApproximationBatch.checked_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "6366e74a420ce11246570cf5e6f61c46079f529c",
+    "build_command": "lake build +GeoLean.UQ.CoupledModeApproximationBatch",
+    "compiled_object_sha256": "sha256:897d4d3193d42636470da3db27838cbbf8a0321a461efd639d78f34555abdf68",
     "depends_on": [
       "GL-W45-SCI01-CHANGE-02"
     ],
-    "exit_evidence": "An exact roster and row-level proof support for every mode before original-byte replay.",
-    "procedure": "Reconstruct the complete ordered product of named original priors, registered modes and before/after/tie directions. Check each result from the exact original mass table and signed estimate selection. Preserve unresolved modes across the batch.",
     "source": "lean/GeoLean/UQ/CoupledModeApproximationBatch.lean",
+    "source_sha256": "sha256:0f71ae48c0f6aea473663154dadcadec7530deffffa5e4320881565c4a8458bd",
+    "statement": "Require the exact ordered product of every original prior, registered chronology mode and strict before, strict after and tie. Verify each row projection against the same original posterior mass table and approximation. All actual conditional results remain attached to their selected prior, mode and current clock order and require a warranted error for that exact row.",
     "task": "GL-W45-SCI01-CHANGE-03"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W45-SCI01-CHANGE-03"
+    ],
+    "exit_evidence": "Typed original-byte rejection or a complete report with source-indexed conditional order basis for each exact row.",
+    "procedure": "Reopen the original chronology request and model plus independent approximation selection, estimates and report from bounded original bytes. Bind candidate and row-wise warrant selections and reconstructed table to the exact registered roster.",
+    "source": "lean/GeoLean/UQ/CoupledModeApproximationSource.lean",
+    "task": "GL-W45-SCI01-CHANGE-04"
   },
   "exact_approximation_intersection": {
     "audit": {
