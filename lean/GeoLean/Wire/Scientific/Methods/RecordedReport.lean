@@ -42,4 +42,25 @@ theorem RecordedReportCertificate.support {entries reference} (unique : Graph.Un
   rw [certificate.solution.coefficient unique procedure.experiment.model stable]
   exact checked_support certificate.checked bit
 
+/-- A report checked against the resolved model retains the total procedure's
+interval on all recorded draws, including the full-support failures. -/
+theorem RecordedReportCertificate.observed_interval {entries reference} (unique : Graph.UniqueEntries entries)
+    (procedure : ProcedureView entries reference) (report : Report)
+    (certificate : RecordedReportCertificate unique procedure report)
+    (stable : MatrixStability procedure.experiment.model.matrix) :
+    let parameters := reportParameters procedure
+    ∃ coefficient : ℚ,
+      modelCoefficient unique procedure.experiment.model stable = (coefficient : ℝ) ∧
+      ∃ checked : Conditions coefficient parameters report,
+        let count := checked_count checked
+        let trace := GeoLean.RecordedRun.trace (blocks report.draws) count (coefficient : ℝ)
+          parameters.lower parameters.upper parameters.numerical (checked_entries checked)
+        let input := GeoLean.RecordedRun.observed (blocks report.draws) count
+        GeoLean.Procedure.intervalLower trace parameters.lower parameters.radius input = (report.lower : ℝ) ∧
+          GeoLean.Procedure.intervalUpper trace parameters.upper parameters.radius input = (report.upper : ℝ) := by
+  exact ⟨_, certificate.solution.coefficient unique procedure.experiment.model stable,
+    certificate.checked, checked_interval certificate.checked⟩
+
+#print axioms RecordedReportCertificate.observed_interval
+
 end GeoLean.Scientific.Methods

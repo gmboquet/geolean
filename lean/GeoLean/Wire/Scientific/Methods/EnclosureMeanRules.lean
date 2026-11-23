@@ -31,6 +31,21 @@ def certifyEnclosureRange {entries} (unique : Graph.UniqueEntries entries) (goal
     else do return .exactSolution (← certifyExactRange unique goal.model.model)
   else do return .exactSolution (← certifyExactRange unique goal.model.model)
 
+structure EnclosureSupport {entries} (unique : Graph.UniqueEntries entries) (goal : PointwiseData entries) where
+  zeroLower : goal.model.model.object.payload.value.outputRange.lower.value ≤ 0
+  zeroUpper : 0 ≤ goal.model.model.object.payload.value.outputRange.upper.value
+  coefficientRange : EnclosureRange unique goal
+
+/-- Check both Bernoulli outputs against the declared support. The nonzero
+output needs the proved coordinate band or an exact original-model solve. -/
+def certifyEnclosureSupport {entries} (unique : Graph.UniqueEntries entries) (goal : PointwiseData entries) :
+    Option (EnclosureSupport unique goal) := do
+  let range := goal.model.model.object.payload.value.outputRange
+  let .isTrue zeroLower := inferInstanceAs (Decidable (range.lower.value ≤ 0)) | none
+  let .isTrue zeroUpper := inferInstanceAs (Decidable (0 ≤ range.upper.value)) | none
+  let coefficientRange ← certifyEnclosureRange unique goal
+  return ⟨zeroLower, zeroUpper, coefficientRange⟩
+
 theorem EnclosureRange.sound {entries} (unique : Graph.UniqueEntries entries) (goal : PointwiseData entries)
     (certificate : EnclosureRange unique goal)
     (distance : |modelCoefficient unique goal.model.model goal.model.stable-
@@ -85,6 +100,27 @@ theorem pointwise_from_coordinate {entries} (unique : Graph.UniqueEntries entrie
     have coordinate := scaled_solution_coordinate unique gm gs (if bit then 1 else 0) u solution
     cases bit <;> simpa [modelOutput,GeoLean.Bernoulli.output] using coordinate
   · exact GeoLean.Procedure.bit_enclosure _ _ _ _ _ range.1 range.2 bounded
+
+/-- Exact rational endpoints for the two inputs of a proved pointwise claim. -/
+def pointwiseBounds {entries} (unique : Graph.UniqueEntries entries)
+    (data : PointwiseData entries) (bit : Bool) : ℚ × ℚ :=
+  let model := data.model.model
+  let range := model.object.payload.value.outputRange
+  let candidate := rationalCandidate unique data.candidate (modelCoordinate model)
+  cond bit (max range.lower.value (candidate - data.error),
+    min range.upper.value (candidate + data.error)) (0, 0)
+
+theorem pointwiseBounds_sound {entries} (unique : Graph.UniqueEntries entries)
+    (data : PointwiseData entries) (world : World) (checked : data.meaning unique world)
+    (bit : Bool) :
+    let bounds := pointwiseBounds unique data bit
+    let output := GeoLean.Bernoulli.output
+      (modelCoefficient unique data.model.model data.model.stable) bit
+    (bounds.1 : ℝ) ≤ output ∧ output ≤ (bounds.2 : ℝ) := by
+  cases bit
+  · simp [pointwiseBounds, GeoLean.Bernoulli.output]
+  · simpa [pointwiseBounds, GeoLean.Procedure.bitLower, GeoLean.Procedure.bitUpper, realCandidate]
+      using checked.2.2.2 true
 
 theorem mean_from_pointwise {entries} (unique : Graph.UniqueEntries entries)
     (source : PointwiseData entries) (goal : MeanData entries)
@@ -144,17 +180,14 @@ def certifyEnclosure {entries approval reference} (fuel : Nat) (unique : Graph.U
        if candidateSame : qoi.data.candidate.reference = described.data.candidate.reference then
         if rhsSame : qoi.data.rhs.reference = described.data.model.model.object.payload.value.rhs then
          if coordinateSame : qoi.data.coordinate.val = described.data.model.model.object.payload.value.coordinate then
-          if budget : qoi.data.error ≤ described.data.error then
-           if zeroLower : described.data.model.model.object.payload.value.outputRange.lower.value ≤ 0 then
-            if zeroUpper : 0 ≤ described.data.model.model.object.payload.value.outputRange.upper.value then
-             let rangeCertificate ← certifyEnclosureRange unique described.data
-             some ⟨liftCoreRule unique view goal (by
-               intro world _ premises
-               have sourceProof := qoi.coherent world |>.mp (coreCertificate_premise unique world source view.active member premises)
-               exact (described.coherent world).mpr (pointwise_from_coordinate unique qoi.data described.data
-                 modelSame candidateSame rhsSame coordinateSame budget zeroLower zeroUpper rangeCertificate world sourceProof))⟩
-            else none
-           else none
+          if budget : qoi.data.error ≤ described.data.error then do
+           let support ← certifyEnclosureSupport unique described.data
+           some ⟨liftCoreRule unique view goal (by
+             intro world _ premises
+             have sourceProof := qoi.coherent world |>.mp (coreCertificate_premise unique world source view.active member premises)
+             exact (described.coherent world).mpr (pointwise_from_coordinate unique qoi.data described.data
+               modelSame candidateSame rhsSame coordinateSame budget support.zeroLower support.zeroUpper
+               support.coefficientRange world sourceProof))⟩
           else none
          else none
         else none
@@ -203,6 +236,7 @@ def certifyMean {entries approval reference} (fuel : Nat) (unique : Graph.Unique
 #print axioms EnclosureRange.sound
 #print axioms rhs_candidate_value
 #print axioms pointwise_from_coordinate
+#print axioms pointwiseBounds_sound
 #print axioms mean_from_pointwise
 #print axioms certifyEnclosure
 #print axioms certifyMean
