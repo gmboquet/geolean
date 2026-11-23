@@ -97,6 +97,35 @@ def graph_input(packet):
     return "\n".join([*entries, f"private def graph : Graph.Packet := {fields}"])
 
 
+def graph_confirmation(packet, cases):
+    measured = []
+    for entry in packet["objects"]:
+        raw = canonical(entry["object"])
+        digest = raw_digest(b"scicert-core/0.2\0" + raw)
+        if entry["digest"] != digest:
+            raise ValueError(f"Original W07 graph object does not match its digest: {entry['digest']}")
+        measured.append(f'({json.dumps(raw.decode("ascii"))}, {json.dumps(digest)})')
+
+    checks = []
+    for case in cases:
+        reference = case["receipt"]["root"]
+        fields = ", ".join(json.dumps(reference[key]) for key in ("digest", "kind", "schema_version"))
+        checks.append(f"#guard confirmSource ⟨{case['index']}, ⟨{fields}⟩⟩")
+    return (
+        "private def measuredObjects : List (String × String) := "
+        + lean_list(measured)
+        + "\n\nprivate def measuredHash (input : List UInt8) : String :=\n"
+        "  ((measuredObjects.find? fun (raw, _) =>\n"
+        "    Canonical.hashPreimage raw.toUTF8.data.toList == input).map Prod.snd).getD \"\"\n\n"
+        "private def confirmSource (selector : Graph.RootSelector) : Bool :=\n"
+        "  (Graph.confirmPacketRoot measuredHash originalBytes packetLimits selector inventory 32).toOption.isSome\n\n"
+        + "\n".join(checks)
+        + "\n\n#guard (match Graph.confirmPacketRoot (fun _ => \"\") originalBytes packetLimits circularSelector inventory 32 with\n"
+        "  | .error .hashMismatch => true\n"
+        "  | _ => false)\n"
+    )
+
+
 def receipt_checks(packet, controls):
     approval = controls["approval"]
     lock = approval["dependency_lock"]
@@ -148,7 +177,8 @@ def receipt_checks(packet, controls):
     )
     return (TEMPLATE.read_text().replace("-- GRAPH_INPUT", graph_input(packet))
             .replace("-- RECEIPT_INPUTS", declarations).replace("-- RECEIPT_CHECKS", "\n\n".join(statements))
-            .replace("-- CIRCULAR_RECEIPT", receipt_source))
+            .replace("-- CIRCULAR_RECEIPT", receipt_source)
+            .replace("-- GRAPH_CONFIRMATION", graph_confirmation(packet, cases)))
 
 
 def replay(lake, destination, seconds):
@@ -158,7 +188,8 @@ def replay(lake, destination, seconds):
     controls = json.loads(originals["cases.json"])
     lake = str(Path(lake).resolve()) if Path(lake).is_file() else lake
     subprocess.run([lake, "build", "+GeoLean.Wire.DocumentAssembly", "+GeoLean.Wire.DocumentLimits",
-                    "+GeoLean.Wire.Scientific.Methods.AssumptionReceipt"], cwd=ROOT, check=True)
+                    "+GeoLean.Wire.Graph.ConfirmedRoot", "+GeoLean.Wire.Scientific.Methods.AssumptionReceipt"],
+                   cwd=ROOT, check=True)
     lean = subprocess.check_output([lake, "env", "which", "lean"], cwd=ROOT, text=True).strip()
     imports = subprocess.check_output([lake, "env", "printenv", "LEAN_PATH"], cwd=ROOT, text=True).strip()
     revision = subprocess.check_output([lean, "--githash"], text=True).strip()
@@ -188,8 +219,11 @@ def replay(lake, destination, seconds):
             raise RuntimeError(f"W07 kernel replay failed. See {log}")
         artifacts[name] = {"source_sha256": raw_digest(proof.read_bytes()),
                            "object_sha256": raw_digest(compiled.read_bytes()), "audit": audits}
-    report = {"format": "geolean-assumption-receipt-source-replay/1", "compiler_commit": revision,
-              "inputs": INPUT_PINS, "artifacts": artifacts, "executable_receipt_cases": len(controls["cases"]) + 6}
+    report = {
+        "format": "geolean-assumption-receipt-source-replay/1", "compiler_commit": revision,
+        "inputs": INPUT_PINS, "artifacts": artifacts, "executable_receipt_cases": len(controls["cases"]) + 6,
+        "confirmed_graph_selections": len(controls["cases"]), "wrong_graph_hash_refused": True,
+    }
     (destination / "replay.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
 
 
