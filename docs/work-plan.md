@@ -2909,7 +2909,11 @@ formal consumers and preserve original theorem statements and provenance.
   native guards cover unsupported original matrices, altered factors,
   invalid null directions and the retained adverse assessment.
 - `GL-W46-RSI01-LOCAL-AUDIT` uses GL-W46-RSI01-CHANGE-06. Independently
-  recompute exact factors and null directions and pin all original controls.
+  recompute exact factors and null directions across 21 original fixture
+  paths. Full replay is queued.
+- `GL-W46-RSI01-HANDOFF` uses GL-W46-RSI01-LOCAL-AUDIT and
+  GL-W38-A01-HANDOFF. Bind the exact adopted measurement covariance and
+  operator to the selected field application.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
