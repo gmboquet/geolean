@@ -3543,6 +3543,18 @@ formal consumers and preserve original theorem statements and provenance.
   Candidate publication and the identification and joint-risk handoffs
   remain prerequisites for `GL-E2E-STATISTICAL-COVERAGE-BIND-REQUEST`.
   [Witnessed statistical replay](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-witnessed-statistics.json)
+- `GL-E2E-STATISTICAL-COVERAGE-CHANGE-06` uses
+  `GL-E2E-STATISTICAL-COVERAGE-CHANGE-05` and `GL-E2E-IDENTIFICATION-CHANGE-04`.
+  Reuse both original-input proofs on a byte-identical execution protocol.
+  Match the direct sampler to the positive fitted normalizer, ordered
+  posterior weights, half-even grid cutoff, both histories' forward
+  terminal bands and the exact FEM and forcing anchors. Require the
+  registered transport limit and fit-only posterior. Run the direct-sampler
+  fixture and adverse original controls, then audit the theorem that
+  transfers coverage to the matched posterior and physical reference rows.
+  Candidate custody and the final upstream handoffs remain prerequisites
+  for `GL-E2E-STATISTICAL-COVERAGE-BIND-REQUEST`.
+  [Shared-study coverage binding](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-shared-study-coverage.json)
 - `GL-W49-E2E01` replays the original fixed-count study database and its
   3,844-event hash chain. The proof checks all 768 declared slots across
   the three partitions, registration and exposure order, and uniqueness of
