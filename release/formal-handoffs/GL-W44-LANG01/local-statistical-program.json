@@ -1,12 +1,14 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-INFERENCE-CHANGE-15"
+      "GL-W44-LANG01-INFERENCE-CHANGE-16",
+      "GL-W44-LANG01-INFERENCE-CHANGE-17",
+      "GL-W44-LANG01-INFERENCE-CHANGE-18"
     ],
-    "exit_evidence": "Original, numerical and adverse controls retain exact finite window, cutoff, whole-domain evidence and authority.",
-    "procedure": "Verify exact original optimization and window cases. Give met, adverse and unresolved search exact reference proofs and replay fixed, registered and declined stream scope against its original total trace.",
-    "source": "tests/lean/accept/InferenceSearchSource.lean",
-    "task": "GL-W44-LANG01-INFERENCE-CHANGE-18"
+    "exit_evidence": "The standalone ledger identifies every accepted original target and every typed control. Actual installed and independently acquired evidence remains governed by SciCert.",
+    "procedure": "Audit the exact local inference artifact closure and scoped mathematics from the committed candidate. Recalculate the reference results and verify allowed axiom sets and the planned dependency graph.",
+    "source": "release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json",
+    "task": "GL-W44-LANG01-INFERENCE-LOCAL-AUDIT"
   },
   "fixed_and_stopped_continuous_originals": {
     "audit": {
@@ -1224,6 +1226,113 @@
       }
     ],
     "task": "GL-W44-LANG01-INFERENCE-TARGETS"
+  },
+  "inference_search_original_controls": {
+    "audit": {
+      "GeoLean.InferenceSearchSourceFixture.nonstationary_stream_and_declined_issuance_keep_distinct_authority": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.InferenceSearchSourceFixture.signed_search_originals_keep_met_adverse_and_unresolved_meaning": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.InferenceSearchSourceFixture.streaming_originals_keep_fixed_and_stopped_window_evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.InferenceSearchSourceFixture.unsupported_search_cannot_supply_a_favorable_gap": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "15536646252e951390ca87a5151410064e0bdc55",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44InferenceSearchFixture.olean tests/lean/accept/InferenceSearchSource.lean",
+    "depends_on": [
+      "GL-W44-LANG01-INFERENCE-CHANGE-15"
+    ],
+    "diagnostic_sha256": "sha256:8ab6f486805e7c815c2031046d805c5bfea679adda47d93cbc4e0e7c8f9fa520",
+    "object_sha256": "sha256:7c046b1642383547434a0f8ea9e4a14a587481e54d123d6246abad261530e510",
+    "scope": "Seven original results and one explicit native projection check preserve exact minimization and maximization gaps, a feasible adverse peer, unresolved search, fixed streaming, registered nonstationary early stopping and an exact declined issuance. Twelve typed controls reject unsupported global success, a changed numerical bound or direction, cutoffs, clock, counts, horizon assumptions and promoted issuance. Streaming reuses the same typed original complete trace projections as the weighted trace controls.",
+    "shared_original_trace_reference": {
+      "axiom_audit": {
+        "GeoLean.StatisticalProgramFixture.admitted_reports_allow_real_misses": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.StatisticalProgramFixture.fixed_original_weighted_risk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.StatisticalProgramFixture.lawful_stop_can_also_take_the_later_branch": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.StatisticalProgramFixture.named_aliases_share_draw_and_failed_or_pending_slots_keep_weight": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.StatisticalProgramFixture.stopped_original_weighted_risk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object_sha256": "sha256:62dcfba22dab2c1254d7ce49f552b9efe0e3ec08420a01e09ace188c7ee939db",
+      "positive_replays": 2,
+      "regression_fixture": "tests/lean/accept/StatisticalProgram.lean",
+      "regression_fixture_sha256": "sha256:c3591c0109f9059f523d3e727138e79e64740ea5c16468eb4cb3c0600357955c",
+      "source": "lean/GeoLeanExamples/StatisticalProgramTraces.lean",
+      "source_sha256": "sha256:236f12f83170e6deb5abee152bd78247f23395bf1d9bbeb3df04493d3f55cb00",
+      "typed_refusals": 31
+    },
+    "source": "tests/lean/accept/InferenceSearchSource.lean",
+    "source_sha256": "sha256:6c29e416bf4a1a5f1e89e9d85581a768b285ad192f86cf8a269cf31b5b8905ef",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-18"
   },
   "inference_typed_targets": {
     "audit": {

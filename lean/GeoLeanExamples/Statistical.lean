@@ -2,6 +2,7 @@ import GeoLean
 import GeoLean.Statistics.ContinuousBoundedIID
 import GeoLean.Statistics.ContinuousCompleteExecution
 import GeoLean.Statistics.ContinuousPredictableSequence
+import GeoLeanExamples.StatisticalProgramTraces
 import GeoLean.Statistics.ContinuousSplitConformal
 import GeoLean.Statistics.PowerLawRareEvent
 
