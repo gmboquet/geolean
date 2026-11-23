@@ -1,11 +1,52 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W46-A04-CHANGE-05"
+    ],
+    "exit_evidence": "Typed original physical-warrant identity and scope checks and a named correction-bound theorem.",
+    "procedure": "Bind the calibration-to-prediction composition to the independently selected original discrepancy-transfer request and report for the same candidate, adopted quantity and exact target. Derive a separate physical correction radius, under its original declared mathematical premises, for the same joint run.",
+    "source": "lean/GeoLean/Validation/CalibrationPredictionPhysical.lean",
+    "task": "GL-W46-A04-CHANGE-06"
+  },
+  "exact_reopened_study_and_payload_partition": {
+    "audit": {
+      "GeoLean.Validation.CalibrationPredictionStudy.Certificate.no_calibration_payload_reuse": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionStudy.Certificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionStudy.Certificate.retains_trial": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "745d6a90f98014c7af2a95de3565a961788121c6",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CalibrationPredictionStudy.olean PROJECT/lean/GeoLean/Validation/CalibrationPredictionStudy.lean",
+    "compiled_object_sha256": "sha256:9b02ca8c111f36cc397b229db86b38af2043d2ee9f27dbad9ba800e960d56669",
+    "depends_on": [
       "GL-W46-A04-CHANGE-04"
     ],
-    "exit_evidence": "A source-bound study certificate with retained prospective chronology and disjoint calibration and held-out evidence.",
-    "procedure": "Reopen independently selected original study and release documents. Match their exact ordered calibration and held-out rosters, read each exact typed trial, and prove that no held-out payload is shared with calibration or claimed for two trials.",
     "source": "lean/GeoLean/Validation/CalibrationPredictionStudy.lean",
+    "source_sha256": "sha256:698a1a6c10ce54a1c16776ae4c89137a0cf7afa2254c6508a8507f9549e1b1a6",
+    "statement": "The selected original study and release retain every calibration measurement, study context and exact held-out forecast and observation. Both the plan freeze and forecast precede the observation. Exact payload identities prevent calibration reuse, observation duplication and a metadata alias that would conceal leakage.",
     "task": "GL-W46-A04-CHANGE-05"
   },
   "format": "geolean-local-development-handoff/1",

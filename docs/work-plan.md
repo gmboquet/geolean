@@ -2852,9 +2852,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-A04-CHANGE-04` uses GL-W46-A04-CHANGE-03. Reopen the
   exact original block, forecast and observed records. Require both
   the study freeze and forecast to precede held-out availability.
-- `GL-W46-A04-CHANGE-05` uses GL-W46-A04-CHANGE-04. Verify the
-  original study and release rosters, binding each typed trial and
-  separating original calibration from held-out payloads.
+- `GL-W46-A04-CHANGE-05` uses GL-W46-A04-CHANGE-04. The exact
+  original study and release retain every prospective trial, and reject
+  calibration or forecast reuse of observed payloads.
+- `GL-W46-A04-CHANGE-06` uses GL-W46-A04-CHANGE-05. Bind the
+  separately selected original physical transfer to the same candidate,
+  exact target, and correction radius.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
