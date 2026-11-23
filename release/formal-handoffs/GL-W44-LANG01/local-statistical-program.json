@@ -3,10 +3,10 @@
     "depends_on": [
       "GL-W44-LANG01-INFERENCE-CHANGE-01"
     ],
-    "exit_evidence": "Every enrolled study retains its weight and target relationship, and reused evidence is counted under an explicit same-law risk allocation.",
-    "procedure": "Bind the ordered study roster, affine directions, nonnegative normalized weights, missing fallback, signed transport and source genealogy. Prove weighted enclosure under the one allocated dependent risk law.",
-    "source": "lean/GeoLean/Statistics/MetaAnalysisTarget.lean",
-    "task": "GL-W44-LANG01-INFERENCE-CHANGE-08"
+    "exit_evidence": "Kernel proof gives correctly scoped conditional decision validity without interpreting a failure to reject as equivalence.",
+    "procedure": "Separate prospectively registered point-null and equivalence hypotheses. Derive null rejection, equivalence, adverse and unresolved decisions from the exact matching interval and bind risk under its declared law.",
+    "source": "lean/GeoLean/Statistics/EquivalenceTarget.lean",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-09"
   },
   "fixed_and_stopped_continuous_originals": {
     "audit": {
@@ -247,6 +247,98 @@
     "source": "tests/lean/accept/IdentifiedSetTarget.lean",
     "source_sha256": "sha256:bf71d58deb7460da8f4f2910247ab424c5ab704e10ab68de3407da882ce3f719",
     "task": "GL-W44-LANG01-INFERENCE-CHANGE-06"
+  },
+  "inference_dependent_meta_analysis_pooling": {
+    "audit": {
+      "GeoLean.Statistics.MetaAnalysisTarget.Affine.image_contains": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MetaAnalysisTarget.Interpretation.conditional_pooled_failure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MetaAnalysisTarget.Report.encloses_aligned_target": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MetaAnalysisTarget.Report.keeps_total_weight": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MetaAnalysisTarget.Row.missing_retains_fallback": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d945fab1c39e33dbcaca9318ba7972cd232bb846",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44MetaAnalysisTarget.olean PROJECT/lean/GeoLean/Statistics/MetaAnalysisTarget.lean",
+    "compiled_object_sha256": "sha256:15e8248038d02886c9df93212ef0d67daef0122741e313e7686f442bfe5e08bb",
+    "depends_on": [
+      "GL-W44-LANG01-INFERENCE-CHANGE-01",
+      "GL-W44-LANG01-TRACE-CHANGE-03"
+    ],
+    "shared_weighted_enclosure": {
+      "audit": {
+        "GeoLean.Statistics.StatisticalProgram.Interpretation.conditional_failure_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Statistics.StatisticalProgram.Trace.weighted_enclosure": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Statistics.StatisticalProgram.weighted_sum_enclosure": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object_sha256": "sha256:cd732789da17d34f5e89622cf20ecaadf2902cb87f68faffa4311b7057032b7c",
+      "source": "lean/GeoLean/Statistics/StatisticalProgramMeaning.lean",
+      "source_sha256": "sha256:4811f882c09a6fc8b44ec2d55e7464b763ba12e1e84dc7e8e0b11ae2125a5b35"
+    },
+    "source": "lean/GeoLean/Statistics/MetaAnalysisTarget.lean",
+    "source_sha256": "sha256:5f533a19f5b28cd419225f69855d9846d737189ae1134c940bd74373674d4a48",
+    "statement": "A complete ordered study roster retains unique enrollment, original scientific genealogy, normalized weights and exact common-target or signed transported alignment. Missing studies use the original fallback. Signed affine images and the shared finite weighted enclosure prove the pooled interval. The probability theorem requires one exact dependence law and the exact registered threats. Shared threats are charged once under their authorized marginal bounds.",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-08"
   },
   "inference_exact_finite_conditioning": {
     "audit": {
@@ -606,7 +698,8 @@
       },
       {
         "depends_on": [
-          "GL-W44-LANG01-INFERENCE-CHANGE-01"
+          "GL-W44-LANG01-INFERENCE-CHANGE-01",
+          "GL-W44-LANG01-TRACE-CHANGE-03"
         ],
         "execute": "Check all frozen per-study targets, directions, weights and shared genealogy. Require a declared common or explicitly distinct study target and transport map. Propagate signed study intervals with their dependence and missing-study bounds on one allocation.",
         "exit": "The pooled target and denominator remain exact. Reused study evidence and unmodeled drift do not justify an independent pooled result.",
