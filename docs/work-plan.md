@@ -690,8 +690,23 @@ formal consumers and preserve original theorem statements and provenance.
   positive and adverse fixture declarations. The scope includes checked
   variational transport and numerical invariance of the typed FEM target.
   [Transport signature checks](../tests/lean/accept/VariationalTransportSignatures.lean)
-- `GL-W38-A03-HANDOFF` remains open for the W04 upstream handoff,
-  original physical calibration, and matching installed evidence.
+- `GL-W38-A03-CHANGE-08` depends on CHANGE-07. The original model
+  transport and its request must select both typed model identities and
+  the exact dimension, frame, domain, law, and boundary witnesses.
+- `GL-W38-A03-CHANGE-09` depends on CHANGE-08 and
+  `GL-W38-A02-CHANGE-08`. The target transport proves the approved
+  interpretation of each witness on the same state map. The destination
+  target keeps the source mode and is exactly the image of the source
+  target under the checked scalar conversion.
+- `GL-W38-A03-CHANGE-10` depends on CHANGE-09 and
+  `GL-W04-A01-AUDIT`. The fixture resolves the original destination QoI,
+  preserves set-valued mode and reaches `2` from the original `1`.
+  A changed law witness, foreign destination, unapproved boundary,
+  and substituted state map each fail independently.
+  [Original transport replay](../release/formal-handoffs/GL-W38-A03/local-original-model-transport.json)
+- `GL-W38-A03-HANDOFF` has matching W04 imports. The matching
+  installed pair, physical calibration, and independently approved
+  reference and state-map evidence remain open.
 - `GL-W38-A04-SCOPE` starts the declaration-to-root matrix with the
   actual legacy measure dimension and its canonical rational embedding.
   [Declaration adapter scope](../release/formal-handoffs/GL-W38-A04/local-declaration-root.json)
@@ -833,6 +848,10 @@ formal consumers and preserve original theorem statements and provenance.
   `GL-W38-A02-CHANGE-08`. The target and world rows now include the
   original selection proofs and the exact output reached by a checked
   realization. The compiled matrix resolves 163 names across 21 rows.
+- `GL-W38-A04-CHANGE-42` depends on CHANGE-41 and
+  `GL-W38-A03-CHANGE-10`. The transport row includes the original
+  model and witness checks and the resulting target image. The
+  compiled matrix resolves 167 names across the same 21 rows.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)

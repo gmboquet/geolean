@@ -1218,6 +1218,25 @@ local approval predicate. Physical interpretation of a selected model
 and world requires independently approved originals.
 [Original target and world replay](../release/formal-handoffs/GL-W38-A02/local-original-target-and-world.json)
 
+### Original model transport
+
+```sh
+"$LAKE" build +GeoLean.Scientific.VariationalTransportSource
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/VariationalTargetModes.lean
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/VariationalTransportSignatures.lean
+```
+
+The checker binds original transport bytes to the selected request and
+both original models. Each named frame, domain, law and boundary witness
+is checked for its exact pair of references. The proof then requires the
+approved interpretation of each witness on the same variational state
+map. The mode and exact output image follow from form and load transport
+and an injective scalar conversion on the original target set. The local
+fixture uses an identity state map and doubles the output. Its approvals
+are fixture inputs. Physical calibration and applicability still require
+independently approved originals for the selected installed pair.
+[Original transport replay](../release/formal-handoffs/GL-W38-A03/local-original-model-transport.json)
+
 ## Original composed proof programs
 
 `GeoLean.Proof.Replay.replay` reads the original `scicert-proof-program/0.5`
