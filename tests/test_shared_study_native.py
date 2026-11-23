@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from geolean.core import shared_study_coverage_native, shared_study_native
+from geolean.core import coupled_coverage_handoff, shared_study_coverage_native, shared_study_native
 from geolean.core.budget import Budget
 from geolean.core.codec import canonical, decode, raw_digest
 from geolean.core.errors import VerificationError
@@ -11,6 +11,9 @@ from test_e2e_forward_native import candidate, read
 from test_shared_age_inverse_native import candidate_files, request_files
 from test_witnessed_campaign_replay import make_inputs
 from tools.replay_witnessed_campaign import STATISTICS_FILE, prepare_originals
+
+
+_FIXTURE_PIN = raw_digest(b"local checker fixture")
 
 
 @pytest.fixture
@@ -151,9 +154,9 @@ def witnessed_study(coverage_selection, tmp_path):
     approvals = make_inputs(folder, statistics=True, study_execution=originals[3]["execution"])
     statistics_pin = raw_digest((folder / STATISTICS_FILE).read_bytes())
 
-    def prepare(execution, before_outcomes=None):
+    def prepare(execution, before_outcomes=None, before_release=None):
         return prepare_originals(folder, *approvals, execution=execution, statistics_pin=statistics_pin,
-                                 before_outcomes=before_outcomes)
+                                 before_outcomes=before_outcomes, before_release=before_release)
 
     return prepare, statistics_pin
 
@@ -286,10 +289,11 @@ def test_coupled_driver_keeps_the_preflight_and_completion_in_one_transaction(
         if not preflight and control == "replaced_preflight":
             compiler_phases[0].with_suffix(".olean").write_bytes(b"substituted object")
         return {
-            "checker_build": "alternate" if not preflight and control == "checker_changed" else "fixture",
-            "registry": "fixture", "method_sources": {}, "helper_sources": {}, "proof_environment": {},
-            "input_command": {"compiler_sha256": "fixture"},
-            "owned_library": {"manifest_sha256": "fixture"},
+            "checker_build": raw_digest(b"alternate") if not preflight and control == "checker_changed" else _FIXTURE_PIN,
+            "registry": _FIXTURE_PIN, "method_sources": {}, "helper_sources": {},
+            "proof_environment": {"manifest_sha256": _FIXTURE_PIN},
+            "input_command": {"compiler_sha256": _FIXTURE_PIN},
+            "owned_library": {"manifest_sha256": _FIXTURE_PIN, "requested_binding_sha256": _FIXTURE_PIN},
             "proof_source_sha256": raw_digest(source.encode()), "proof_object_sha256": raw_digest(object_bytes),
         }
 
@@ -322,5 +326,119 @@ def test_coupled_driver_keeps_the_preflight_and_completion_in_one_transaction(
     assert receipt["statistical_documents_sha256"]["statistics"] == statistics_pin
     assert receipt["statistical_documents_sha256"]["procedure"] == receipt["preflight"]["originals"]["procedure_sha256"]
     assert {path.name for path in destination.iterdir()} == {
-        "Preflight.lean", "Preflight.olean", "Proof.lean", "Proof.olean", "report.json",
+        "Preflight.lean", "Preflight.olean", "Proof.lean", "Proof.olean", "report.json", "handoff.json",
     }
+
+
+@pytest.mark.parametrize("control,code,phases", [
+    ("matching", None, ["Preflight.lean", "Proof.lean"]),
+    ("changed_manifest", "COUPLED_HANDOFF_DIGEST", []),
+    ("changed_selection", "COUPLED_HANDOFF_SELECTION", []),
+    ("changed_campaign", "COUPLED_HANDOFF_CAMPAIGN", []),
+    ("changed_preflight", "COUPLED_HANDOFF_PREFLIGHT", []),
+    ("changed_checker", "COUPLED_HANDOFF_CHECKER", ["Preflight.lean"]),
+    ("changed_completion", "COUPLED_HANDOFF_COMPLETION", ["Preflight.lean"]),
+    ("replaced_object", "COUPLED_HANDOFF_ARTIFACT", ["Preflight.lean", "Proof.lean"]),
+])
+def test_coupled_handoff_remeasures_originals_and_replays_fresh(
+        coupled_selection, witnessed_study, tmp_path, monkeypatch, control, code, phases):
+    from tools import replay_witnessed_campaign
+
+    originals, options = coupled_selection
+    authenticated, _ = witnessed_study
+    producer, independent = tmp_path / "producer", tmp_path / "independent"
+    observed = []
+    receiver = False
+
+    class LocalInstallation:
+        def session(self, budget):
+            return nullcontext()
+
+    monkeypatch.setattr(shared_study_coverage_native, "LeanInstallation", LocalInstallation)
+
+    def compile_fixture(installation, names, source, path, budget):
+        if receiver:
+            observed.append(path.name)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(source)
+        object_bytes = f"{receiver} {path.name} local test object".encode()
+        path.with_suffix(".olean").write_bytes(object_bytes)
+        return {
+            "checker_build": _FIXTURE_PIN, "registry": _FIXTURE_PIN, "method_sources": {}, "helper_sources": {},
+            "proof_environment": {"manifest_sha256": _FIXTURE_PIN}, "input_command": {"compiler_sha256": _FIXTURE_PIN},
+            "owned_library": {"manifest_sha256": _FIXTURE_PIN, "requested_binding_sha256": _FIXTURE_PIN},
+            "proof_source_sha256": raw_digest(source.encode()), "proof_object_sha256": raw_digest(object_bytes),
+        }
+
+    monkeypatch.setattr(shared_study_coverage_native, "_check_coupled", compile_fixture)
+
+    def prepare(execution, gate):
+        return authenticated(execution, before_release=gate)
+
+    exported = shared_study_coverage_native.replay_coupled(
+        *originals, prepare, LocalInstallation(), producer, **options,
+    )
+    manifest_path = producer / coupled_coverage_handoff.MANIFEST
+    raw = manifest_path.read_bytes()
+    manifest = decode(raw)
+    assert manifest["files"]["report.json"] == raw_digest((producer / "report.json").read_bytes())
+    manifest_pin = raw_digest(raw)
+    if control == "changed_manifest":
+        manifest_path.write_bytes(raw + b"\n")
+    elif control in ("changed_selection", "changed_campaign", "changed_preflight", "changed_checker", "changed_completion"):
+        if control == "changed_selection":
+            manifest["selection"]["inverse_request_sha256"] = raw_digest(b"another inverse request")
+        elif control == "changed_campaign":
+            manifest["statistics_sha256"] = raw_digest(b"another approved statistics file")
+            manifest["statistical_documents_sha256"]["statistics"] = manifest["statistics_sha256"]
+        elif control == "changed_checker":
+            manifest["checker"]["compiler_sha256"] = raw_digest(b"another approved compiler")
+        else:
+            role = "Preflight.lean" if control == "changed_preflight" else "Proof.lean"
+            manifest["files"][role] = raw_digest(b"foreign source")
+        changed = canonical(manifest)
+        manifest_path.write_bytes(changed)
+        manifest_pin = raw_digest(changed)
+    elif control == "replaced_object":
+        (producer / "Proof.olean").write_bytes(b"foreign proof object")
+
+    original_read = replay_witnessed_campaign.measured
+    protected_reads = []
+
+    def observed_read(path, pin, maximum):
+        if path.name in (STATISTICS_FILE, replay_witnessed_campaign.FILES["outcomes"]):
+            protected_reads.append(path.name)
+            assert observed == ["Preflight.lean"]
+        return original_read(path, pin, maximum)
+
+    monkeypatch.setattr(replay_witnessed_campaign, "measured", observed_read)
+    original_artifacts = coupled_coverage_handoff.verify_files
+
+    def observed_artifacts(directory, document, budget):
+        assert observed == ["Preflight.lean", "Proof.lean"]
+        return original_artifacts(directory, document, budget)
+
+    monkeypatch.setattr(coupled_coverage_handoff, "verify_files", observed_artifacts)
+    receiver = True
+
+    def replay():
+        return shared_study_coverage_native.replay_coupled(
+            *originals, prepare, LocalInstallation(), independent,
+            handoff_directory=producer, expected_handoff=manifest_pin, **options,
+        )
+
+    if code:
+        with pytest.raises(VerificationError) as failure:
+            replay()
+        assert failure.value.code == code
+        assert not independent.exists()
+    else:
+        accepted = replay()
+        assert accepted["verified_handoff_sha256"] == manifest_pin
+        assert accepted["kernel_evidence"]["proof_source_sha256"] == exported["kernel_evidence"]["proof_source_sha256"]
+        assert accepted["kernel_evidence"]["proof_object_sha256"] != exported["kernel_evidence"]["proof_object_sha256"]
+    assert observed == phases
+    expects_result_reads = control in ("matching", "changed_completion", "replaced_object")
+    assert protected_reads == (
+        [STATISTICS_FILE, replay_witnessed_campaign.FILES["outcomes"]] if expects_result_reads else []
+    )

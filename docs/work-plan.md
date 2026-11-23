@@ -3634,6 +3634,20 @@ formal consumers and preserve original theorem statements and provenance.
   and changed checker. The authorized request and released coupled
   originals are needed for the candidate run.
   [Owned coupled verification record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-owned-coupled-coverage.json)
+- `GL-E2E-STATISTICAL-COVERAGE-CHANGE-11` uses
+  `GL-E2E-STATISTICAL-COVERAGE-CHANGE-10`. Emit a canonical handoff manifest
+  that records the selected study, authenticated campaign, measured
+  checker and retained artifacts. On independent replay, use the external
+  manifest digest and compare the authenticated campaign and selected
+  statistics pin before either result read. Generate both proof sources
+  from the selected originals and check their identities at the two
+  stages. Compile in the approved compiler and library environment and
+  verify the producer's retained files before publishing the independent
+  receipt. Exercise a replaced manifest, changed request or compiler,
+  switched campaign, changed preflight or completion source and replaced
+  proof object. The installed
+  handoff still needs the authorized candidate publications and deployment.
+  [Independent handoff verification record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-coupled-coverage-handoff.json)
 - `GL-W49-E2E01` replays the original fixed-count study database and its
   3,844-event hash chain. The proof checks all 768 declared slots across
   the three partitions, registration and exposure order, and uniqueness of
