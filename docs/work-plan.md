@@ -2959,7 +2959,10 @@ formal consumers and preserve original theorem statements and provenance.
   controls refuse substituted allowances, unsupported radius meanings,
   faulty chronology, mismatched evidence, event double-counting and
   reuse of a prior held-out group or release.
-- `GL-W46-RSI02-LOCAL-AUDIT` uses GL-W46-RSI02-CHANGE-10. Check every
+- `GL-W46-RSI02-CHANGE-11` uses GL-W46-RSI02-CHANGE-10. Add eleven
+  audited declarations for allowance soundness, joint coverage, original
+  custody, independent groups and retained rejection to the standalone suite.
+- `GL-W46-RSI02-LOCAL-AUDIT` uses GL-W46-RSI02-CHANGE-11. Check every
   original and internal reference by hash and length, independently
   recompute the exact bands and risk, and pin the standalone suite.
 

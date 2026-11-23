@@ -473,6 +473,11 @@ result. Probabilistic radii carry the exact law, failure event and marginal
 warrant. Their joint coverage requires the matching physical and
 probability interpretations.
 
+```sh
+"$LAKE" build +GeoLean.Validation.RegisteredAllowanceReplay
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/RegisteredAllowanceReplay.lean
+```
+
 ## Registered forward publication
 
 The forward checker reconstructs the separate FEM request and numerical report,

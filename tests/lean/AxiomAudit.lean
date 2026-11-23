@@ -418,3 +418,15 @@ import GeoLean.Historical.SharedStudyIdentification
 #print axioms GeoLean.Validation.QuantitativeValidationSource.decodeCovariance_sound
 #print axioms GeoLean.Validation.QuantitativeValidationSource.originalCovariance_checked
 #print axioms GeoLean.Validation.QuantitativeValidationSource.originalPacket_checkedCovariances
+
+#print axioms GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.rejected_sound
+#print axioms GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.within_sound
+#print axioms GeoLean.Validation.RegisteredAllowanceCriteria.Radius.bound_outside_failure
+#print axioms GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.joint_radius_coverage
+#print axioms GeoLean.Validation.RegisteredAllowanceOriginals.Frozen.criteria_unique
+#print axioms GeoLean.Validation.RegisteredAllowanceOriginals.originalsBind_pairwise
+#print axioms GeoLean.Validation.RegisteredAllowanceOriginals.Planned.excluded_fitting_groups
+#print axioms GeoLean.Validation.RegisteredAllowanceOriginals.Lineage.separate_evaluation
+#print axioms GeoLean.Validation.RegisteredAllowanceOriginals.Scored.decision_from_originals
+#print axioms GeoLean.Validation.RegisteredAllowanceOriginals.Scored.rejection_retained
+#print axioms GeoLean.Validation.RegisteredAllowanceOriginals.Prepared.same_adopted_scope
