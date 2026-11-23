@@ -287,7 +287,7 @@ private structure Ready {n} (q : Registration) (r : Entry) (w : World n) : Prop 
 
 private theorem ready {n} {q : Registration} {r : Entry} {w : World n} (checked : rowOK q w r = true) :
     Ready q r w := by
-  have checks := Bool.and_eq_true.mp checked
+  have checks := Bool.and_eq_true_iff.mp checked
   obtain ⟨step,windows,_,e0,a0,b0,bands⟩ := of_decide_eq_true checks.1
   exact ⟨step,windows,e0,a0,b0,bands,fun kv h => of_decide_eq_true (List.all_eq_true.mp checks.2 kv h)⟩
 
@@ -302,7 +302,7 @@ theorem checked_components {n} {q : Registration} {lookup : String → String �
     (registered : q.roster.lookup r.1 = some pin) (recovered : lookup r.1 pin = some w) :
     worldBands (components q r) = some r.2.bands ∧
       ∀ item ∈ components q r, component w q.withheld q.event q.first q.second item.2.band = some item.2 := by
-  have each := List.all_eq_true.mp (Bool.and_eq_true.mp checked).2 r present
+  have each := List.all_eq_true.mp (Bool.and_eq_true_iff.mp checked).2 r present
   have accepted : rowOK q w r = true := by simpa [registered,recovered] using each
   have source := ready accepted
   exact ⟨source.bands,source.recovered⟩
@@ -350,12 +350,12 @@ theorem reports_reconstructed (q : Registration) (rows : Rows) (ok : reportInput
     (physicalRow : ∀ r ∈ rows, MassBound (evidence r) (e r.1) ∧ MassBound (part r) (a r.1) ∧
       MassBound (other r) (b r.1) ∧ e r.1 = a r.1 + b r.1) : ReportsSound q rows e a b := by
   intro name p selected
-  have checked := Bool.and_eq_true.mp ok
+  have checked := Bool.and_eq_true_iff.mp ok
   obtain ⟨names,unique⟩ := of_decide_eq_true checked.1
-  have weights := Bool.and_eq_true.mp (List.all_eq_true.mp checked.2 (name,p) selected)
+  have weights := Bool.and_eq_true_iff.mp (List.all_eq_true.mp checked.2 (name,p) selected)
   obtain ⟨_,_,normalized⟩ := of_decide_eq_true weights.1
   have nonnegative (r : Entry) (hr : r ∈ rows) : 0 ≤ weight p r :=
-    of_decide_eq_true (Bool.and_eq_true.mp (List.all_eq_true.mp weights.2 r hr)).2
+    of_decide_eq_true (Bool.and_eq_true_iff.mp (List.all_eq_true.mp weights.2 r hr)).2
   let total := weightedBand rows (weight p) evidence
   let z := trueMass rows p e
   let x := trueMass rows p a
@@ -431,8 +431,8 @@ chronology mixture and then condition the joint distribution over world and
 nuisance coordinates. Zero/uncertain evidence never requires a ratio. -/
 theorem reconstructed_mixture {n : Nat} (q : Registration) (lookup : String → String → Option (World n))
     (dimension : n = 1 ∨ n = 2) (rows : Rows) (ok : rowsOK q lookup rows = true) : Sound q lookup rows := by
-  have checks := Bool.and_eq_true.mp ok
-  have first := Bool.and_eq_true.mp checks.1
+  have checks := Bool.and_eq_true_iff.mp ok
+  have first := Bool.and_eq_true_iff.mp checks.1
   obtain ⟨nonempty,_,_,_,names,unique,_⟩ := of_decide_eq_true first.1
   have source (r : Entry) (hr : r ∈ rows) :
       ∃ pin w, q.roster.lookup r.1 = some pin ∧ lookup r.1 pin = some w ∧ Ready q r w := by
@@ -464,7 +464,7 @@ theorem reconstructed_mixture {n : Nat} (q : Registration) (lookup : String → 
       item.2.band m u v named run⟩
   · intro e a b physical
     have inputs : reportInputsOK q rows = true :=
-      Bool.and_eq_true.mpr ⟨decide_eq_true ⟨names,unique⟩,first.2⟩
+      Bool.and_eq_true_iff.mpr ⟨decide_eq_true ⟨names,unique⟩,first.2⟩
     apply reports_reconstructed q rows inputs e a b
     intro r hr
     obtain ⟨pin,w,hp,hw,good⟩ := source r hr

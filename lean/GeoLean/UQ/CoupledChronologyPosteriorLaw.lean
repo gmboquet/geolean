@@ -384,7 +384,7 @@ theorem reconstructed_posterior (q : Registration) (lookup : String → String �
     (canonical : canonicalChecks q lookup rows = true) : Sound q lookup rows := by
   classical
   have bounds := CoupledChronologyMixture.reconstructed_mixture q lookup dimension rows checked
-  have layout := Bool.and_eq_true.mp (Bool.and_eq_true.mp checked).1
+  have layout := Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp checked).1
   obtain ⟨_,_,_,_,_,distinct,_⟩ := of_decide_eq_true layout.1
   have unique : Function.Injective (label rows) := by
     intro j k same
@@ -406,9 +406,9 @@ theorem reconstructed_posterior (q : Registration) (lookup : String → String �
   · intro f name p hp
     have namedPrior := List.all_eq_true.mp layout.2 (name,p) hp
     have hw (i : Fin rows.length) : 0 ≤ (component f p i).weight := by
-      have row := List.all_eq_true.mp (Bool.and_eq_true.mp namedPrior).2 (rows.get i) (List.get_mem rows i)
+      have row := List.all_eq_true.mp (Bool.and_eq_true_iff.mp namedPrior).2 (rows.get i) (List.get_mem rows i)
       change 0 ≤ (weight p (rows.get i) : ℝ)
-      exact_mod_cast (show 0 ≤ weight p (rows.get i) from of_decide_eq_true (Bool.and_eq_true.mp row).2)
+      exact_mod_cast (show 0 ≤ weight p (rows.get i) from of_decide_eq_true (Bool.and_eq_true_iff.mp row).2)
     have hi (i : Fin rows.length) : Integrable (component f p i).likelihood (component f p i).prior := by
       letI := prior_probability (f i) (bounds.1 (rows.get i) (List.get_mem rows i))
       exact CoupledChronologyPrior.likelihood_integrable (f i).model (f i).prior
@@ -472,10 +472,10 @@ theorem reconstructed_order (q : Registration) (lookup : String → String → O
   have mixture := CoupledChronologyMixture.reconstructed_mixture q lookup dimension rows checked
   obtain ⟨unique,_,lawful⟩ := reconstructed_posterior q lookup dimension rows checked canonical
   intro f name p hp d
-  have layout := Bool.and_eq_true.mp (Bool.and_eq_true.mp checked).1
+  have layout := Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp checked).1
   have namedPrior := List.all_eq_true.mp layout.2 (name,p) hp
   have nonnegative (r : Entry) (used : r ∈ rows) : 0 ≤ weight p r :=
-    of_decide_eq_true (Bool.and_eq_true.mp (List.all_eq_true.mp (Bool.and_eq_true.mp namedPrior).2 r used)).2
+    of_decide_eq_true (Bool.and_eq_true_iff.mp (List.all_eq_true.mp (Bool.and_eq_true_iff.mp namedPrior).2 r used)).2
   have hw (i : Fin rows.length) : 0 ≤ (component f p i).weight := by
     change 0 ≤ (weight p (rows.get i) : ℝ)
     exact_mod_cast nonnegative (rows.get i) (List.get_mem rows i)

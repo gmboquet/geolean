@@ -249,7 +249,7 @@ private theorem replaySplit_sound (base : Region) (verified : base.verified = tr
     change (if geometry then some (splitBands cells) else none) = some s at accepted
     by_cases valid : geometry = true
     · rw [if_pos valid] at accepted
-      have trace := Bool.and_eq_true.mp valid
+      have trace := Bool.and_eq_true_iff.mp valid
       rw [← Option.some.inj accepted]
       exact split_sound base verified registered lag sensors prepared widths reading adopted measured trace.1 trace.2 p
     · simp [valid] at accepted
@@ -314,7 +314,7 @@ theorem integrate_uniform_order_regions (prior : Region) (priorChecked : prior.v
   cases built : regionalSplits registered lag domains with
   | none => simp [checkRegions, built] at checked
   | some s =>
-    have fields := Bool.and_eq_true.mp (show agrees out.masses (s.normalize (prior.integral [])) lag = true from
+    have fields := Bool.and_eq_true_iff.mp (show agrees out.masses (s.normalize (prior.integral [])) lag = true from
       by simpa only [checkRegions, built] using checked)
     have evidence := of_decide_eq_true fields.1
     have present : d ∈ [Direction.before,.after,.tie] := by cases d <;> simp

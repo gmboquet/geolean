@@ -306,14 +306,14 @@ theorem checked_window_order {n} (w : World n) (hn : n = 1 ∨ n = 2)
     let bounds := orderPair table band d
     MassBound bounds.1 (physicalMass m (lagSet a b band ∩ s)) ∧
       MassBound bounds.2 (physicalMass m (lagSet a b band ∩ sᶜ)) := by
-  have coverage := List.all_eq_true.mp (Bool.and_eq_true.mp (Bool.and_eq_true.mp checked).1).1 band used
+  have coverage := List.all_eq_true.mp (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp checked).1).1 band used
   cases known : table.lookup band with
   | none => simp [known] at coverage
   | some view =>
     have member : (band,view) ∈ table := by
       obtain ⟨left,right,rfl,_⟩ := List.lookup_eq_some_iff.mp known
       simp
-    have confirmed := Bool.and_eq_true.mp (List.all_eq_true.mp (Bool.and_eq_true.mp checked).2 (band,view) member)
+    have confirmed := Bool.and_eq_true_iff.mp (List.all_eq_true.mp (Bool.and_eq_true_iff.mp checked).2 (band,view) member)
     have replayed : (orderMasses w withheld event first second band).map OrderBands.ofMasses = some view :=
       of_decide_eq_true confirmed.1
     obtain ⟨out,run,same⟩ := Option.map_eq_some_iff.mp replayed

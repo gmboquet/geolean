@@ -221,7 +221,7 @@ theorem Reconstruction.physical_order_rows {n : Nat} (s : Reconstruction) (looku
   subst source
   obtain ⟨lag,hlag,ok,he,hd⟩ := checked_row registered checked member hw
   rw [registered] at run
-  have g := (Bool.and_eq_true.mp (List.all_eq_true.mp geometry row member)).2
+  have g := (Bool.and_eq_true_iff.mp (List.all_eq_true.mp geometry row member)).2
   obtain ⟨_,e,p,q⟩ := original_order_integrals w hn row.name row.lawPin s.eventBand s.withheld first second
     m u v named run hlag g ok d
   rw [ha,hb]

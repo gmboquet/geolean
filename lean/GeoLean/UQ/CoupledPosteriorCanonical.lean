@@ -57,7 +57,7 @@ private theorem names {n} {w : World n} (ok : ready w = true) : (w.channels.map 
   unfold ready at ok
   split at ok
   · contradiction
-  · exact of_decide_eq_true (Bool.and_eq_true.mp ok).1
+  · exact of_decide_eq_true (Bool.and_eq_true_iff.mp ok).1
 
 private theorem lookup_original {n} {w : World n} (c : Instrument w) (cs : List (Instrument w))
     (unique : (cs.map (·.name)).Nodup) (member : c ∈ cs) :
@@ -89,8 +89,8 @@ private theorem prepared {n} {w : World n} (ok : ready w = true) (c : Instrument
   | some base =>
     have allGood : (w.channels.all fun c =>
         decide (2 ≤ c.calibration.knots.length) && (prepareCurve base (sensorOf c true)).isSome) = true :=
-      (Bool.and_eq_true.mp (by simpa only [ready,built] using ok)).2
-    obtain ⟨enough,success⟩ := Bool.and_eq_true.mp (List.all_eq_true.mp allGood c mem)
+      (Bool.and_eq_true_iff.mp (by simpa only [ready,built] using ok)).2
+    obtain ⟨enough,success⟩ := Bool.and_eq_true_iff.mp (List.all_eq_true.mp allGood c mem)
     cases hp : prepareCurve base (sensorOf c true) with
     | none => simp [hp] at success
     | some p => exact ⟨base,by first | exact built | rfl,of_decide_eq_true enough,⟨p.val⟩⟩
