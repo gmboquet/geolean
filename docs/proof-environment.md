@@ -803,6 +803,38 @@ declared product law. A released candidate requires the current original
 publications and upstream handoffs.
 [Shared-study binding audit](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-shared-study-coverage.json)
 
+To replay the original shared study and witnessed coverage together, run
+the following command from the GeoLean root. Select the inventory, request,
+identification, campaign, approval, trust and environment digests through
+the independent review. The forward request also pins the source map.
+
+```sh
+PYTHONPATH=. python3 -B tools/replay_e2e_study_coverage.py \
+  --forward-inventory "$FORWARD" --forward-inventory-sha256 "$FORWARD_PIN" \
+  --forward-request "$FORWARD_REQUEST" --forward-request-sha256 "$FORWARD_REQUEST_PIN" \
+  --forward-source-map "$FORWARD_MAP" \
+  --inverse-inventory "$INVERSE" --inverse-inventory-sha256 "$INVERSE_PIN" \
+  --inverse-request "$INVERSE_REQUEST" --inverse-request-sha256 "$INVERSE_REQUEST_PIN" \
+  --identification-sha256 "$IDENTIFICATION_PIN" \
+  --campaign-directory "$PUBLICATION" --word-approval "$WORD_APPROVAL" \
+  --word-approval-sha256 "$APPROVAL_PIN" --local-trust-sha256 "$LOCAL_TRUST_PIN" \
+  --ledger-sha256 "$LEDGER_PIN" --report-sha256 "$REPORT_PIN" \
+  --procedure-sha256 "$PROCEDURE_PIN" --outcomes-sha256 "$OUTCOMES_PIN" \
+  --statistics-sha256 "$STATISTICS_PIN" \
+  --bundle "$BUNDLE" --expected "$ENVIRONMENT_PIN" --destination "$FRESH_OUTPUT" --seconds 900
+```
+
+The verifier selects the original execution through the forward inventory
+and checks it against the inverse originals and signed campaign proposal.
+It authenticates the registered word transcript before opening outcomes and
+derives the sampler proposal digest from the frozen procedure. On success the
+command retains `Proof.lean`, `Proof.olean` and `report.json` with the exact
+input identities, measured environment and named axiom audits. The retained
+development inputs exercise stale identification and kernel refusal of an
+incomplete study. Candidate acceptance requires the selected SciCert coverage
+publication and its upstream handoffs.
+[Owned coverage replay](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-owned-shared-study-coverage.json)
+
 ## Joint risk under adaptation
 
 Run these checks from the GeoLean root with the pinned Lake environment.

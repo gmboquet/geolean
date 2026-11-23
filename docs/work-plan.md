@@ -3555,6 +3555,20 @@ formal consumers and preserve original theorem statements and provenance.
   Candidate custody and the final upstream handoffs remain prerequisites
   for `GL-E2E-STATISTICAL-COVERAGE-BIND-REQUEST`.
   [Shared-study coverage binding](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-shared-study-coverage.json)
+- `GL-E2E-STATISTICAL-COVERAGE-CHANGE-07` uses
+  `GL-E2E-STATISTICAL-COVERAGE-CHANGE-06`, `GL-E2E-IDENTIFICATION-CHANGE-04`
+  and `GL-W49-E2E01-CHANGE-06`. Add a verifier-owned command that measures
+  the selected forward and inverse inventories, identification, witnessed
+  campaign and original statistics. Authenticate the signed proposal before
+  opening outcomes, reuse the exact execution bytes, and measure the frozen
+  sampler proposal. Compile the combined theorem in the independently pinned
+  environment. Retain the proof, object, original identities and named axiom
+  audits on acceptance. Exercise stale selection, reserialized execution and
+  kernel refusal of an incomplete study using local controls. The candidate
+  request, publication and upstream handoffs remain prerequisites for
+  `GL-E2E-STATISTICAL-COVERAGE-BIND-REQUEST`.
+  [Owned coverage replay](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-owned-shared-study-coverage.json)
+  · [Replay procedure](proof-environment.md#shared-study-coverage-binding)
 - `GL-W49-E2E01` replays the original fixed-count study database and its
   3,844-event hash chain. The proof checks all 768 declared slots across
   the three partitions, registration and exposure order, and uniqueness of

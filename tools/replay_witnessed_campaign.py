@@ -171,6 +171,44 @@ def bind_outcomes(outcomes, procedure, campaign):
                     f"Original outcome does not match the registered reward for {sample['record_id']}")
 
 
+def prepare_originals(directory, pins, approval_path, approval_pin, local_trust_pin,
+                      *, execution=None, statistics_pin=None):
+    """Authenticate one campaign before opening outcomes and return its exact Lean inputs."""
+    selected = execution is not None
+    require(selected == (statistics_pin is not None), "Select the execution and statistical originals together")
+    approval = decode(measured(approval_path, approval_pin, 65_536))
+    originals = {role: measured(directory / FILES[role], pins[role], 64 * 1024 * 1024)
+                 for role in ("report", "procedure", "ledger")}
+    report, procedure = (decode(originals[role]) for role in ("report", "procedure"))
+    require(report["ledger_path"] == FILES["ledger"] and report["ledger_sha256"] == pins["ledger"],
+            "Report does not select the original ledger")
+    trust = ArchivedTrust(report, local_trust_pin)
+    with TemporaryDirectory(prefix="geolean-witnessed-campaign-") as scratch:
+        folder = Path(scratch)
+        ledger = folder / FILES["ledger"]
+        ledger.write_bytes(originals["ledger"])
+        campaign, stats, event = campaign_projection(ledger, report, trust, witnessed=True)
+        request, transcript, receipt = authenticate_witness(approval, trust.issuers, report, procedure, campaign, event)
+    documents = {}
+    if selected:
+        execution_doc = decode(execution)
+        require(execution_identity(execution_doc) == execution_doc["identity"]["digest"] == report["campaign_protocol"]["protocol"],
+                "Execution protocol differs from the signed campaign proposal")
+        documents = {"execution": execution, "procedure": originals["procedure"],
+                     "statistics": measured(directory / STATISTICS_FILE, statistics_pin, 4 * 1024 * 1024)}
+    outcomes = measured(directory / FILES["outcomes"], pins["outcomes"], 4 * 1024 * 1024)
+    bind_outcomes(decode(outcomes), procedure, campaign)
+    packet = canonical(["geolean-witnessed-fixed-campaign-projection/1", event.position, campaign])
+    documents.update(projection=packet, request=canonical(request), transcript=canonical(transcript), outcomes=outcomes)
+    plan = request["word_origin_plan"]
+    witness_pins = (receipt["request_sha256"], request["procedure_sha256"], request["registration_head"],
+                    plan["issuer"], plan["source_sha256"], plan["key_sha256"])
+    measured_campaign = {"original_sha256": pins, "approval_sha256": approval_pin, "local_trust_sha256": local_trust_pin,
+                         "witness": receipt, "witness_position": event.position, "projection_sha256": raw_digest(packet),
+                         "fixed_count": stats}
+    return documents, witness_pins, measured_campaign
+
+
 def replay(directory, pins, approval_path, approval_pin, local_trust_pin, lake, seconds,
            *, execution_path=None, execution_pin=None, statistics_pin=None):
     selected = execution_path is not None
@@ -185,49 +223,25 @@ def replay(directory, pins, approval_path, approval_pin, local_trust_pin, lake, 
             raise RuntimeError(proc.stdout + proc.stderr)
         return proc.stdout.strip()
 
-    approval = decode(measured(approval_path, approval_pin, 65_536))
-    originals = {role: measured(directory / FILES[role], pins[role], 64 * 1024 * 1024)
-                 for role in ("report", "procedure", "ledger")}
-    report, procedure = (decode(originals[role]) for role in ("report", "procedure"))
-    require(report["ledger_path"] == FILES["ledger"] and report["ledger_sha256"] == pins["ledger"],
-            "Report does not select the original ledger")
-    trust = ArchivedTrust(report, local_trust_pin)
+    execution = measured(execution_path, execution_pin, 4 * 1024 * 1024) if selected else None
+    documents, witness_pins, result = prepare_originals(directory, pins, approval_path, approval_pin, local_trust_pin,
+                                                        execution=execution, statistics_pin=statistics_pin)
+    receipt = result["witness"]
     with TemporaryDirectory(prefix="geolean-witnessed-campaign-") as scratch:
         folder = Path(scratch)
-        ledger = folder / FILES["ledger"]
-        ledger.write_bytes(originals["ledger"])
-        campaign, stats, event = campaign_projection(ledger, report, trust, witnessed=True)
-        request, transcript, receipt = authenticate_witness(approval, trust.issuers, report, procedure, campaign, event)
-        if selected:
-            execution_raw = measured(execution_path, execution_pin, 4 * 1024 * 1024)
-            execution = decode(execution_raw)
-            require(execution_identity(execution) == execution["identity"]["digest"] == report["campaign_protocol"]["protocol"],
-                    "Execution protocol differs from the signed campaign proposal")
-            statistics_raw = measured(directory / STATISTICS_FILE, statistics_pin, 4 * 1024 * 1024)
-            (folder / "execution.json").write_bytes(execution_raw)
-            (folder / "procedure.json").write_bytes(originals["procedure"])
-            (folder / "statistics.json").write_bytes(statistics_raw)
-        outcome_bytes = measured(directory / FILES["outcomes"], pins["outcomes"], 4 * 1024 * 1024)
-        bind_outcomes(decode(outcome_bytes), procedure, campaign)
-        packet = canonical(["geolean-witnessed-fixed-campaign-projection/1", event.position, campaign])
-        for name, raw in (("projection.json", packet), ("request.json", canonical(request)),
-                          ("transcript.json", canonical(transcript)), ("outcomes.json", outcome_bytes)):
-            (folder / name).write_bytes(raw)
+        for name, raw in documents.items():
+            (folder / f"{name}.json").write_bytes(raw)
         module, harness = (STATISTICS_MODULE, STATISTICS_HARNESS) if selected else (MODULE, HARNESS)
         run("build", "+" + module)
         compiler = run("env", "lean", "--githash")
-        plan = request["word_origin_plan"]
         counts = run("env", "lean", "-j", "1", "--tstack=65536", "--run", harness, str(folder),
-                     receipt["request_sha256"], request["procedure_sha256"], request["registration_head"],
-                     plan["issuer"], plan["source_sha256"], plan["key_sha256"])
-        expected = list(map(str, (receipt["confirmation_slots"], receipt["unavailable_slots"], event.position)))
+                     *witness_pins)
+        expected = list(map(str, (receipt["confirmation_slots"], receipt["unavailable_slots"], result["witness_position"])))
         outputs = counts.split(",")
         require(len(outputs) == (6 if selected else 3) and outputs[:3] == expected,
                 "Kernel word replay differs from the verified witness")
-    result = {"format": "geolean-witnessed-campaign-replay/1", "original_sha256": pins, "approval_sha256": approval_pin,
-            "local_trust_sha256": local_trust_pin, "witness": receipt, "witness_position": event.position,
-            "projection_sha256": raw_digest(packet), "fixed_count": stats, "lean_commit": compiler,
-            "lake_manifest_sha256": raw_digest((ROOT / "lake-manifest.json").read_bytes())}
+    result.update(format="geolean-witnessed-campaign-replay/1", lean_commit=compiler,
+                  lake_manifest_sha256=raw_digest((ROOT / "lake-manifest.json").read_bytes()))
     if selected:
         result["statistics"] = {"execution_sha256": execution_pin, "publication_sha256": statistics_pin,
                                 "hits": int(outputs[3]), "misses": int(outputs[4]),

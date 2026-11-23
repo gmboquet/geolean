@@ -2,12 +2,14 @@ from types import SimpleNamespace
 
 import pytest
 
-from geolean.core import shared_study_native
+from geolean.core import shared_study_coverage_native, shared_study_native
 from geolean.core.budget import Budget
 from geolean.core.codec import canonical, decode, raw_digest
 from geolean.core.errors import VerificationError
 from test_e2e_forward_native import candidate, read
 from test_shared_age_inverse_native import candidate_files, request_files
+from test_witnessed_campaign_replay import make_inputs
+from tools.replay_witnessed_campaign import STATISTICS_FILE, prepare_originals
 
 
 @pytest.fixture
@@ -126,3 +128,67 @@ def test_combined_command_retains_the_exact_selection(shared_study, candidate, t
     assert receipt["selection"]["forward_source_map_sha256"] == raw_digest(source_map.read_bytes())
     assert (args.destination / "Proof.lean").is_file()
     assert decode((args.destination / "report.json").read_bytes()) == receipt
+
+
+@pytest.fixture
+def coverage_selection(shared_study, candidate):
+    originals, request = shared_study
+    _, forward_inventory, _, _, _ = candidate
+    return originals, {
+        "budget": Budget(), "proof_request": request, "forward_inventory": forward_inventory,
+        "expected_forward_inventory": raw_digest(forward_inventory.read_bytes()),
+        "expected_identification": decode(originals[0].read_bytes())["files"]["identification"]["sha256"],
+    }
+
+
+@pytest.fixture
+def witnessed_study(coverage_selection, tmp_path):
+    pytest.importorskip("cryptography")
+    originals, _ = coverage_selection
+    folder = tmp_path / "campaign"
+    folder.mkdir()
+    approvals = make_inputs(folder, statistics=True, study_execution=originals[3]["execution"])
+    statistics_pin = raw_digest((folder / STATISTICS_FILE).read_bytes())
+
+    def prepare(execution):
+        return prepare_originals(folder, *approvals, execution=execution, statistics_pin=statistics_pin)
+
+    return prepare, statistics_pin
+
+
+def test_coverage_reuses_checked_study_bytes_and_signed_campaign(coverage_selection, witnessed_study):
+    originals, options = coverage_selection
+    prepare, statistics_pin = witnessed_study
+    source, measured = shared_study_coverage_native.render_source(*originals, prepare, **options)
+    assert source.startswith("import GeoLean.Statistics.SharedStudyCoverage\n")
+    assert "RegisteredForwardInput.executionBytes, procedureBytes, statisticsBytes" in source
+    assert source.count("def executionBytes : List UInt8") == 1
+    assert "exact ⟨checked, found, replay_sound found⟩" in source
+    assert measured["study"]["forward"]["execution"] == measured["statistical_documents_sha256"]["execution"]
+    assert measured["statistical_documents_sha256"]["statistics"] == statistics_pin
+    assert measured["campaign"]["witness"]["confirmation_slots"] == 256
+
+
+def test_coverage_rejects_stale_study_before_opening_campaign(coverage_selection):
+    originals, options = coverage_selection
+    options = {**options, "expected_identification": raw_digest(b"another study")}
+
+    def prepare(_execution):
+        pytest.fail("A stale study must be rejected before opening campaign inputs")
+
+    with pytest.raises(VerificationError) as failure:
+        shared_study_coverage_native.render_source(*originals, prepare, **options)
+    assert failure.value.code == "IDENTIFICATION_ORIGINAL_DIGEST"
+
+
+def test_coverage_rejects_reserialized_execution(coverage_selection, witnessed_study):
+    originals, options = coverage_selection
+    authenticated, _ = witnessed_study
+
+    def prepare(execution):
+        documents, pins, receipt = authenticated(execution)
+        return {**documents, "execution": execution + b"\n"}, pins, receipt
+
+    with pytest.raises(VerificationError) as failure:
+        shared_study_coverage_native.render_source(*originals, prepare, **options)
+    assert failure.value.code == "SHARED_COVERAGE_EXECUTION_ORIGINAL"
