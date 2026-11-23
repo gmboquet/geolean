@@ -40,12 +40,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-A03-CHANGE-05"
+      "GL-W46-A03-CHANGE-06"
     ],
-    "exit_evidence": "Versioned request and report with a proved distinction between being within the formal tolerance and having an unresolved bound.",
-    "procedure": "Select exact original candidate, observed coverage, anchor and target profiles, error budget and tolerance. Decode the exact report as a conditional-proof status and derive every expected role and bound from the independent request. Keep empirical qualification outside this result type.",
-    "source": "lean/GeoLean/Validation/DiscrepancyTransferRequest.lean",
-    "task": "GL-W46-A03-CHANGE-06"
+    "exit_evidence": "An original conditional replay and exact selected target theorem with rejected source, role, scope or report substitutions.",
+    "procedure": "Reopen the exact candidate, quantity, frames, operators, observations, and required independent warrant originals. Bind the typed conditional report to the approved request and derive the exact scoped bound under the selected warrant interpretations.",
+    "source": "lean/GeoLean/Validation/DiscrepancyTransferSource.lean",
+    "task": "GL-W46-A03-CHANGE-07"
   },
   "exact_observed_scope_classification": {
     "audit": {
@@ -83,6 +83,29 @@
     "task": "GL-W46-A03-CHANGE-02"
   },
   "format": "geolean-local-development-handoff/1",
+  "frozen_tolerance_and_conditional_result": {
+    "audit": {
+      "GeoLean.Validation.DiscrepancyTransferRequest.Request.within_limit_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "08b0aec1ac241c848689eb464660d6a8d26a3217",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DiscrepancyTransferRequest.olean PROJECT/lean/GeoLean/Validation/DiscrepancyTransferRequest.lean",
+    "compiled_object_sha256": "sha256:0e69644889fa728808362ad5dd6fba2f6093f63855a8185ca2bb5759b677daa5",
+    "depends_on": [
+      "GL-W46-A03-CHANGE-05"
+    ],
+    "source": "lean/GeoLean/Validation/DiscrepancyTransferRequest.lean",
+    "source_sha256": "sha256:6984aad10cea90eaa71af1136f1873ae0e2a769c932ec378aa43a107ed0c8495",
+    "statement": "The frozen request names the exact candidate, location, averaging scale, regime, original observed cover, role evidence, error budget and tolerance. The original conditional result has only within-limit and unresolved statuses. A mathematical pass is equivalent to satisfying the independently selected numerical tolerance.",
+    "task": "GL-W46-A03-CHANGE-06"
+  },
   "independent_channel_warrants": {
     "audit": {
       "GeoLean.Validation.DiscrepancyWarrants.Certificate.required_warrant": {
