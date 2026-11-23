@@ -2317,8 +2317,12 @@ formal consumers and preserve original theorem statements and provenance.
   distinguish fixed and lawful time-uniform inference. The predictable
   predecessor must preserve the exact law, filtration and target.
 - `GL-W44-LANG01-INFERENCE-CHANGE-12` uses INFERENCE-CHANGE-01 and
-  TRACE-CHANGE-04. Decode bounded original requests and describe exact
-  selected diagnostics with their narrower evidence authority.
+  TRACE-CHANGE-04. The strict original target and diagnostic decoders
+  retain each role and require exact request correspondence. Diagnostics
+  expose descriptive evidence.
+- `GL-W44-LANG01-INFERENCE-CHANGE-13` uses INFERENCE-CHANGE-03,
+  INFERENCE-CHANGE-05 and INFERENCE-CHANGE-12. Bind posterior and inverse
+  results to the matching original method theorem and endpoint evidence.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
