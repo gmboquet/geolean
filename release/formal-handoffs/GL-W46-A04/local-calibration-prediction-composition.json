@@ -1,11 +1,44 @@
 {
-  "continuation": {
+  "composed_original_refusal_controls": {
+    "audit": {
+      "GeoLean.DiscrepancyTransferFixture.Composition.original_cross_terms_change_the_variance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscrepancyTransferFixture.synthetic_path_attains_transferred_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f3c8505d72034fff523755b5d07947969380e6bb",
+    "command": "lake env lean -j 1 --tstack=65536 -o W46CalibrationPredictionControlsFixture.olean tests/lean/accept/DiscrepancyTransferSource.lean",
     "depends_on": [
       "GL-W46-A04-CHANGE-12"
     ],
-    "exit_evidence": "Observed original controls proving the composed route refuses changed scientific scope and unsupported output.",
-    "procedure": "Exercise typed failures for calibration and hold-out aliases, late or omitted records, wrong risk law, invalid covariance, stale physical radii, fabricated correlation and empirical promotion.",
+    "diagnostic_sha256": "sha256:8f85a6526473327a3d3eca2c4ffb1d6dae44745117ddb0dfb19f52c4f9035265",
+    "object_sha256": "sha256:4cffcce0c50f8813808c243255f0f1a42580f0ed545e427670e0be3c4e32fa63",
+    "scope": "Eighteen exact controls refuse changed original study, out-of-order or late held-out records, calibration and covariance reuse, wrong empirical law and role roster, omitted witnesses, invalid covariance, unsafe physical radius, unsupported numerical outcomes and attempts at empirical promotion.",
+    "source": "tests/lean/accept/DiscrepancyTransferSource.lean",
+    "source_sha256": "sha256:3874ce963adf0da003b6878c2b545390115caa60327d7899da94cbadfa7d740f",
     "task": "GL-W46-A04-CHANGE-13"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W46-A04-CHANGE-13"
+    ],
+    "exit_evidence": "Independent scoped original closure, observed positive and negative fixture and full standalone suite when available.",
+    "procedure": "Independently hash all originals, reconstruct exact chronology, joint risk, signed covariance, physical radius and both requests. Record the exact suite when observed. Keep the actual retained real negative-control replay separately scoped pending approved inputs.",
+    "task": "GL-W46-A04-LOCAL-AUDIT"
   },
   "end_to_end_original_composition": {
     "audit": {

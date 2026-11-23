@@ -431,6 +431,176 @@ theorem original_cross_terms_change_the_variance :
       correlatedMoments.covariance.calibrationVariance + correlatedMoments.covariance.predictionVariance := by
   decide +kernel
 
+private def refuses (input : CalibrationPredictionSource.Originals) (request : CalibrationPredictionRequest.Request)
+    (expected : CalibrationPredictionSource.Failure) : Bool :=
+  match CalibrationPredictionSource.replay input (compositionPins input) request approvedStudy limits 256 with
+  | .ok _ => false
+  | .error actual => decide (actual = expected)
+
+-- omitted-cross-covariance
+#guard refuses
+  { composedInput with report := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/omitted-cross-covariance/report.json"), ⟨"sha256:eaf40da8cc3d27855d96da0e1c12e814bb08613f8e0783cbb61ce60cd75639a0", 258⟩⟩ }
+  approved
+  .reportProjectionMismatch
+
+-- fabricated-coverage
+#guard refuses
+  { composedInput with report := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/fabricated-coverage/report.json"), ⟨"sha256:aef454e8ecbb7301b0fbf3e09a9546705bc40faee5e85c9a4b5c10862b5f2e3f", 257⟩⟩ }
+  approved
+  .reportProjectionMismatch
+
+-- empirical-promotion
+#guard refuses
+  { composedInput with report := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/empirical-promotion/report.json"), ⟨"sha256:616744121714ae3122ca8c022d2e88549117a2dd1ba9f6960d91f13d8491006c", 281⟩⟩ }
+  approved
+  .reportRejected
+
+-- forged-unresolved-pass
+#guard refuses
+  { unresolvedComposition with report := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/forged-unresolved-pass/report.json"), ⟨"sha256:56bb35f43b0698cb0f6b922d250a3827e6cb008169a73bb48e3074b5c61e16a4", 258⟩⟩ }
+  { approved with minimumCoverage := 4/5 }
+  .reportProjectionMismatch
+
+-- foreign-request
+#guard refuses
+  { composedInput with report := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/foreign-request/report.json"), ⟨"sha256:56bb35f43b0698cb0f6b922d250a3827e6cb008169a73bb48e3074b5c61e16a4", 258⟩⟩ }
+  approved
+  .reportReferenceMismatch
+
+-- reduced-physical-radius
+#guard refuses
+  { composedInput with
+    request := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/reduced-physical-radius/request.json"), ⟨"sha256:b4d9082cf52514cf1bd5b971f63b1e91fcad82d06b6b0f7282b5f325899e6a6a", 2178⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/reduced-physical-radius/report.json"), ⟨"sha256:76d8e322c35743723401745a164d435a52c2842504c587835337e33fec28a007", 258⟩⟩ }
+  { approved with budget := { approved.budget with physical := 1/5 } }
+  (.physicalRejected .radiusMismatch)
+
+-- foreign-physical-report
+#guard refuses
+  { composedInput with physical := { physicalInput with
+      pins := { physicalInput.pins with report := empiricalOriginals.report.measured } } }
+  approved
+  (.physicalRejected .selectionMismatch)
+
+private def foreignLaw : CalibrationPredictionEmpirical.Originals :=
+  { empiricalOriginals with
+    request := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/foreign-empirical-law/risk-request.json"), ⟨"sha256:08f08ae3cb1fd861b989dcedb0803ad1d5abacac8d8d9190e56d7aab735818b9", 955⟩⟩
+    report := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/foreign-empirical-law/risk-report.json"), ⟨"sha256:c76c79195b819ffccfe03af84c44355b38f09e9b820b3c034af5041f795874b2", 1011⟩⟩ }
+
+-- foreign-empirical-law
+#guard refuses
+  { composedInput with
+    request := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/foreign-empirical-law/request.json"), ⟨"sha256:67f94ae78e9079c5259a5653346192807d3c09b98d799db6cee93bc4d11779a3", 2178⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/foreign-empirical-law/report.json"), ⟨"sha256:16bf3d398b4dcbd6d4ca95fde6285bcc33d71dce3dc71b003e5946f3e23cc3c8", 258⟩⟩,
+    empirical := foreignLaw }
+  { approved with empirical := { approved.empirical with
+      request := foreignLaw.request.measured
+      report := foreignLaw.report.measured } }
+  (.empiricalRejected .lawMismatch)
+
+private def foreignEvents : CalibrationPredictionEmpirical.Originals :=
+  { empiricalOriginals with
+    request := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/foreign-failure-roster/risk-request.json"), ⟨"sha256:4ce3e65e4850b93e548604b1208036745ea19413629461ba7bf9705991d38300", 955⟩⟩
+    report := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/foreign-failure-roster/risk-report.json"), ⟨"sha256:553e60786cfb9e40c9a85179e0c90ad544feff7f9d394d6dfff76c6e729280dc", 1011⟩⟩ }
+
+-- foreign-failure-roster
+#guard refuses
+  { composedInput with
+    request := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/foreign-failure-roster/request.json"), ⟨"sha256:252dd1edad69b080cb5d284521539c894ad5899ea41521a547bb4bacb36584d0", 2178⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/foreign-failure-roster/report.json"), ⟨"sha256:997d113b6cf9258aaf8dabdab610dc7fd1961d690f60ce0933757dee947164dd", 258⟩⟩,
+    empirical := foreignEvents }
+  { approved with empirical := { approved.empirical with
+      request := foreignEvents.request.measured
+      report := foreignEvents.report.measured } }
+  (.empiricalRejected .eventRosterMismatch)
+
+-- omitted-risk-warrant
+#guard refuses
+  { composedInput with empirical := { empiricalOriginals with marginals := [] } }
+  approved
+  (.empiricalRejected .marginalOriginalMismatch)
+
+private def negativeGram : CalibrationPredictionMomentSource.Originals :=
+  ⟨⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/negative-exact-gram-factor/basis.json"), ⟨"sha256:665c8cc8bb2ca16309af9b434dae4013472f063bf98e436dd448fb3f0b4893f1", 646⟩⟩,
+    ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/negative-exact-gram-factor/variance-report.json"), ⟨"sha256:24ff4a17c64fce1f8f2ff1de0083507b447ea4837ef8c75ad6419c312ceca779", 503⟩⟩⟩
+
+-- negative-exact-gram-factor
+#guard refuses
+  { composedInput with
+    request := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/negative-exact-gram-factor/request.json"), ⟨"sha256:9ebf2a78f9895de50b95707578e86fe20bca0ba6744d6dcfa5f40132221e2d2b", 2178⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/negative-exact-gram-factor/report.json"), ⟨"sha256:957abba1b2da33e12fed744e9d5cf8302e0667c1c5603046851a7a91bf2b8066", 258⟩⟩,
+    covariance := negativeGram }
+  { approved with covariance := ⟨negativeGram.basis.measured, negativeGram.report.measured⟩ }
+  (.covarianceRejected .invalidCovariance)
+
+private def lateBasis : CalibrationPredictionMomentSource.Originals :=
+  ⟨⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/late-covariance-basis/basis.json"), ⟨"sha256:434fd80039615fba2f6324a114a08efecbab37f129d7f9e7b9f32c30d3e07943", 645⟩⟩,
+    ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/late-covariance-basis/variance-report.json"), ⟨"sha256:ce7d21b140d9c83cc90319ff881d9f01be87b414d9a8af09c257a3dea15f18ab", 503⟩⟩⟩
+
+-- late-covariance-basis
+#guard refuses
+  { composedInput with
+    request := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/late-covariance-basis/request.json"), ⟨"sha256:dbfa99a9f7555cae6492a9151e942a81ec3ca44690a38721caf71c5233bbcad2", 2178⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/late-covariance-basis/report.json"), ⟨"sha256:f9a61caeb9f03d1aa7b6253417e75dfda7b8a6b23b175fc262bacccf60075d1d", 258⟩⟩,
+    covariance := lateBasis }
+  { approved with covariance := ⟨lateBasis.basis.measured, lateBasis.report.measured⟩ }
+  (.covarianceRejected .scopeMismatch)
+
+-- held-out-basis-alias
+#guard refuses
+  { composedInput with
+    request := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/held-out-basis-alias/request.json"), ⟨"sha256:408d64aa79a15def09703a69f9ae4dcb0155b698435461f86e83d16a90c89210", 2177⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/held-out-basis-alias/report.json"), ⟨"sha256:0560453e8d3452a7279eae463ebadcd6d0e14a1807eb5b0040de09be1dcea9f0", 258⟩⟩,
+    covariance := { covarianceOriginals with basis := firstTrial.observationPayload } }
+  { approved with covariance := { approved.covariance with basis := firstTrial.observationPayload.measured } }
+  .heldOutLeakage
+
+private def earlyObservation : CalibrationPredictionStudy.Originals :=
+  { studyOriginals with
+    release := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/not-prospective-observation/release.json"), ⟨"sha256:07abd80c1201b3f3168bb51469006b554395fb7de20f8a063056219024571bc8", 1978⟩⟩
+    trials := [{ firstTrial with observation := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/not-prospective-observation/observation.json"), ⟨"sha256:710b817f2a20f69286450dfa0ce9ec6b824a91256fa43c6e8ee5601d8746edfa", 1075⟩⟩, observationPayload := firstTrial.observationPayload }, secondTrial] }
+
+-- not-prospective-observation
+#guard refuses
+  { composedInput with
+    request := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/not-prospective-observation/request.json"), ⟨"sha256:f5349aa852e0e71162744d8361c719f28807b3f950640890f4110985b92b8a02", 2178⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/not-prospective-observation/report.json"), ⟨"sha256:23fc1d387016bc9b9a957a88b328c16a4139fee905d92a4dfef3ed0469972b46", 258⟩⟩,
+    study := earlyObservation }
+  { approved with study := { approved.study with release := earlyObservation.release.measured } }
+  (.studyRejected (.trialRejected .chronologyRejected))
+
+private def fittedObservation : CalibrationPredictionStudy.Originals :=
+  { studyOriginals with
+    release := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/calibration-as-holdout-payload/release.json"), ⟨"sha256:1f87203c5e673d8640547e62c687517e9277a1ed593ac834544463350ef0ac3a", 1978⟩⟩
+    trials := [{ firstTrial with observation := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/calibration-as-holdout-payload/observation.json"), ⟨"sha256:3e68f331264df5070f3d7734f4e14f7733bcc1cda4d6fda234a24373e50a801f", 1075⟩⟩, observationPayload := calibrationReading }, secondTrial] }
+
+-- calibration-as-holdout-payload
+#guard refuses
+  { composedInput with
+    request := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/calibration-as-holdout-payload/request.json"), ⟨"sha256:8bd3cfc35e51924dc742ac1f01e62142d19ce6063e20618da1fdc7df47ea3157", 2178⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/controls/calibration-as-holdout-payload/report.json"), ⟨"sha256:55250454c30d609884b4105f739107459240e97df253c81eb7e61f1d2b39638e", 258⟩⟩,
+    study := fittedObservation }
+  { approved with study := { approved.study with release := fittedObservation.release.measured } }
+  (.studyRejected .payloadLeakage)
+
+-- omitted-held-out-trial
+#guard refuses
+  { composedInput with study := { studyOriginals with trials := [firstTrial] } }
+  approved
+  (.studyRejected .trialCountMismatch)
+
+-- swapped-held-out-trials
+#guard refuses
+  { composedInput with study := { studyOriginals with trials := [secondTrial, firstTrial] } }
+  approved
+  (.studyRejected (.trialRejected .originalMismatch))
+
+-- substituted-calibration-original
+#guard refuses
+  { composedInput with study := { studyOriginals with calibration := [protocol] } }
+  approved
+  (.studyRejected .calibrationMismatch)
+
 end Composition
 
 #print axioms Composition.original_cross_terms_change_the_variance
