@@ -1,15 +1,14 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-INFERENCE-CHANGE-10",
-      "GL-W44-LANG01-INFERENCE-CHANGE-11",
-      "GL-W44-LANG01-INFERENCE-CHANGE-12",
+      "GL-W44-LANG01-INFERENCE-CHANGE-04",
+      "GL-W44-LANG01-INFERENCE-CHANGE-06",
       "GL-W44-LANG01-INFERENCE-CHANGE-13"
     ],
-    "exit_evidence": "Original reports bind to the correct native optimization or streaming scope and retain admitted conditional or adverse meaning.",
-    "procedure": "Connect exact optimization and streaming originals to whole feasible search and same-window trace. Preserve adverse and unresolved verdicts, exact cutoff and complete stopping/prefix evidence.",
-    "source": "lean/GeoLean/Statistics/InferenceSearchSource.lean",
-    "task": "GL-W44-LANG01-INFERENCE-CHANGE-15"
+    "exit_evidence": "Original positives replay with actual matching mathematical witnesses. Wrong conditioning, missing support, incompatible scopes and fictitious endpoint witnesses remain refused.",
+    "procedure": "Commit exact original complete-data, summary, approximate, proposal, deterministic and identified result examples. Compare exact native values and mutate one scope, credential or endpoint at a time.",
+    "source": "tests/lean/accept/InferenceConditionedSource.lean",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-16"
   },
   "fixed_and_stopped_continuous_originals": {
     "audit": {
@@ -701,6 +700,68 @@
     "source_sha256": "sha256:01ad2a2cebd31554c9b9c3cbe613b01989f4f451547973eab4a568f6e6313cc4",
     "statement": "Strict original results preserve the selected observational support, predictor and protected evaluation rows, pooled original genealogy and dispositions, and exact registered hypothesis verdict. Method-specific statements require the matching population bound, same-law pooled calculation or frequentist interval warranty. The result decoder rejects a different scope and an inadmissible equivalence promotion.",
     "task": "GL-W44-LANG01-INFERENCE-CHANGE-14"
+  },
+  "inference_optimization_and_streaming_replay": {
+    "audit": {
+      "GeoLean.Statistics.InferenceSearchSource.SearchVerdict.from_assessment_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.InferenceSearchSource.replayed_optimization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.InferenceSearchSource.replayed_stream_without_issuance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.InferenceSearchSource.replayed_streaming_fixed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.InferenceSearchSource.replayed_streaming_stopped": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a79769ba0abb04c92cbc3068493a346cad3c9699",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44InferenceSearchSource.olean PROJECT/lean/GeoLean/Statistics/InferenceSearchSource.lean",
+    "compiled_object_sha256": "sha256:04e32a5cc8faa90a6aaca5931a1652e6788dac7045d7ecad580f0cdba0769cbe",
+    "depends_on": [
+      "GL-W44-LANG01-INFERENCE-CHANGE-10",
+      "GL-W44-LANG01-INFERENCE-CHANGE-11",
+      "GL-W44-LANG01-INFERENCE-CHANGE-12",
+      "GL-W44-LANG01-INFERENCE-CHANGE-13"
+    ],
+    "source": "lean/GeoLean/Statistics/InferenceSearchSource.lean",
+    "source_sha256": "sha256:899a1f638b2098c893b17669eb3116a8dd6c04d1372af552eeba1f0c10318da3",
+    "statement": "The original optimization report retains its checked signed arithmetic, termination, global and peer witness and native decision. The original stream report retains the exact finite window, clock, actual attempted and retained counts, trace, stopping and issuance state. Semantic replays require the exact prior proof, with separate fixed and registered time-uniform conclusions. Declined issuance retains the original absence.",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-15"
   },
   "inference_original_target_and_diagnostic_admission": {
     "audit": {
