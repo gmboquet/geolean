@@ -2816,9 +2816,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-A03-CHANGE-06` uses GL-W46-A03-CHANGE-05. The original
   request fixes exact physical and numerical criteria. The mathematical
   result distinguishes a sufficient bound from an unresolved one.
-- `GL-W46-A03-CHANGE-07` uses GL-W46-A03-CHANGE-06. Reopen the exact
-  candidate, frames, observations and applicable warrants. Derive the
-  original scoped conditional report and verify the target theorem.
+- `GL-W46-A03-CHANGE-07` uses GL-W46-A03-CHANGE-06. Reopen the
+  independently selected context, observed evidence and role originals.
+  Derive the exact conditional bound and verify the original report.
+- `GL-W46-A03-CHANGE-08` uses GL-W46-A03-CHANGE-07. Replay changed,
+  unchanged, interior and unresolved synthetic scopes. Verify a concrete
+  path attains the registered boundary.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

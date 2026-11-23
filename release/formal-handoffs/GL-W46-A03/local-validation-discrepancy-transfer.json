@@ -40,12 +40,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-A03-CHANGE-06"
+      "GL-W46-A03-CHANGE-07"
     ],
-    "exit_evidence": "An original conditional replay and exact selected target theorem with rejected source, role, scope or report substitutions.",
-    "procedure": "Reopen the exact candidate, quantity, frames, operators, observations, and required independent warrant originals. Bind the typed conditional report to the approved request and derive the exact scoped bound under the selected warrant interpretations.",
-    "source": "lean/GeoLean/Validation/DiscrepancyTransferSource.lean",
-    "task": "GL-W46-A03-CHANGE-07"
+    "exit_evidence": "Original canonical fixtures and independent upper-bound and exact stage provenance checks.",
+    "procedure": "Replay original synthetic extrapolation, changed scale and unobserved regime, an unresolved tolerance, an unchanged original plan and a distinct location inside observed scope. Verify a concrete signed path attains the bound.",
+    "source": "tests/lean/accept/DiscrepancyTransferSource.lean",
+    "task": "GL-W46-A03-CHANGE-08"
   },
   "exact_observed_scope_classification": {
     "audit": {
@@ -165,6 +165,47 @@
     "source_sha256": "sha256:ee54cf7b653ae783f18dc50a1f95bca93c89fc4e2676e71d4274c7f2521f5401",
     "statement": "The real signed candidate-to-physical discrepancy uses distinct anchor, location, scale and regime stages. From independently warranted anchor and increment radii, the named proof bounds each prefix and the exact target by their additive budget.",
     "task": "GL-W46-A03-CHANGE-01"
+  },
+  "original_conditional_discrepancy_replay": {
+    "audit": {
+      "GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_target_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_within_limit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DiscrepancyTransferSource.Certificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "8a69d125fecb86ff93acdbf282b4bb10e8e37dd8",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DiscrepancyTransferSource.olean PROJECT/lean/GeoLean/Validation/DiscrepancyTransferSource.lean",
+    "compiled_object_sha256": "sha256:e1ff979a18e3d7561d9c7328f7b63a235807ffed398ef51fdacd47476506ad7a",
+    "depends_on": [
+      "GL-W46-A03-CHANGE-06"
+    ],
+    "source": "lean/GeoLean/Validation/DiscrepancyTransferSource.lean",
+    "source_sha256": "sha256:f445d0d50daf08302141f8205af84679f4547a278bc910a2e8f41e847a356345",
+    "statement": "The original conditional request and report bind independent context, frames, operators, observed evidence, and the exact typed original warrant closure. The kernel reconstructs scope, outputs and status. Given the selected mathematical premises, the same target discrepancy lies inside the published bound and within the separately selected tolerance when issued.",
+    "task": "GL-W46-A03-CHANGE-07"
   },
   "original_observation_and_warrant_documents": {
     "audit": {
