@@ -2760,8 +2760,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-A02-CHANGE-02` uses GL-W46-A02-CHANGE-01. The closed
   intersection is the exact shared bias for the adopted calibration and
   all its valid readings. An inverted bound proves incompatibility.
-- `GL-W46-A02-CHANGE-03` uses GL-W46-A02-CHANGE-02. Retain the
-  original sources imposing the decisive lower and upper bounds.
+- `GL-W46-A02-CHANGE-03` uses GL-W46-A02-CHANGE-02. The exact
+  intersection keeps its two decisive original source identities and
+  can prove contradiction using only that sourced pair.
+- `GL-W46-A02-CHANGE-04` uses GL-W46-A02-CHANGE-03. Check an
+  immutable required roster, retain missing originals as open and
+  preserve an established contradiction even in a partial world.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
