@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI01-CHANGE-02"
+      "GL-W46-SCI01-CHANGE-03"
     ],
-    "exit_evidence": "Source-horizon attribution with the distinct supported intervals and no invented single deposition date.",
-    "procedure": "Represent the original enrolled mixing alternatives and positive component weights. Prove that the observed material retains every compatible original component and that an empty compatible set is exactly adverse under the registered mixture semantics.",
-    "source": "lean/GeoLean/Validation/DatedControlMixing.lean",
-    "task": "GL-W46-SCI01-CHANGE-03"
+    "exit_evidence": "A reusable augmented source projection consistent with the existing profile, preserving the original epoch and hiatus-side checks.",
+    "procedure": "Expose the checked original source location, side, calibrated parameter domain and affine age returned by the existing age-depth archive and location decoders.",
+    "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "task": "GL-W46-SCI01-CHANGE-04"
   },
   "deposition_mechanism": {
     "audit": {
@@ -72,6 +72,47 @@
     "source_sha256": "sha256:021f91c9ad1dedf3de39b9cbc7db6504df15b190f4ee19197628207f96d2a2e0",
     "statement": "The general axis checker transports the exact original unit, epoch and orientation into older-positive years before 1950. A material-age interval follows from a calibrated apparent age and distinct independently warranted signed laboratory, nonnegative reservoir and shared systematic correction roles.",
     "task": "GL-W46-SCI01-CHANGE-01"
+  },
+  "original_mixture_support": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.compatibleComponents_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.empty_components_adverse": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.overlaps_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "84e0f741780f24a65cb590dc4781f8419d7484fa",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlMixing.olean PROJECT/lean/GeoLean/Validation/DatedControlMixing.lean",
+    "compiled_object_sha256": "sha256:6b81e235cab199124e50bb5e7d471d645890c09222341aaf14656f5ac55d92b3",
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Validation/DatedControlMixing.lean",
+    "source_sha256": "sha256:a031c3d3f6e1163682ec1e3cecacc1f1a7b766335b339e5bec5fae6551d3832f",
+    "statement": "The declared nonempty labelled mixture retains every individually supported source age interval and weight. Compatibility keeps exactly the components whose material support intersects the calibrated material band, including touching endpoints. Removing all components yields a conditional contradiction to the original mixture source premise.",
+    "task": "GL-W46-SCI01-CHANGE-03"
   },
   "scope": {
     "contract": "geolean-source-bound-dated-controls/1",
