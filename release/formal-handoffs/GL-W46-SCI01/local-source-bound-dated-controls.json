@@ -1,0 +1,46 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W46-SCI01-SCOPE"
+    ],
+    "exit_evidence": "An exact canonical material-age interval and conditional proof using the original axis and separately warranted signed corrections.",
+    "procedure": "Normalize calendrically calibrated coordinate intervals to older-positive years before 1950. Keep signed laboratory residual, nonnegative reservoir correction and common systemic error explicit in the material-age equation.",
+    "source": "lean/GeoLean/Validation/DatedControlCalibration.lean",
+    "task": "GL-W46-SCI01-CHANGE-01"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "scope": {
+    "contract": "geolean-source-bound-dated-controls/1",
+    "owner_source": "lean/GeoLean/Validation/DatedControlCalibration.lean",
+    "predecessors": {
+      "lean/GeoLean/General/TemporalTargetSource.lean": {
+        "declarations": [
+          "Axis.toCanonicalReal_rational",
+          "Axis.canonical_convertReal"
+        ],
+        "sha256": "sha256:77bd57b03c7ea257663fbd476a406e48ecb596eb8fc3905db2108910b1d7b5cc"
+      },
+      "lean/GeoLean/Statistics/ChronologyOriginals.lean": {
+        "declarations": [
+          "connected_on_support",
+          "sampleOriginalArchive",
+          "sampleOriginalArchive_real_bounds"
+        ],
+        "sha256": "sha256:a5cd2101307511f9017cba4edc2f1b5a7e9709fa07f87dc8161c0daea0fd40e4"
+      },
+      "lean/GeoLean/Validation/SharedSystematicConsistency.lean": {
+        "declarations": [
+          "Reading.permitted_iff"
+        ],
+        "sha256": "sha256:1e245006a724b0f2aebf5e832c633f3c8fbd9dd4e877fc9db7668fad2f93ef56"
+      }
+    },
+    "remaining_domain_inputs": [
+      "Exact independent dated laboratory originals, adopted calendar calibration correspondence including each published alternative, and the signed reservoir and systematic warrants in physical years.",
+      "The registered deposition and discontinuity profile with location side, vertical convention and exact section, plus independently supported reworking and mixing mechanisms.",
+      "Prespecified fitting and independent observation partitions, their shared-error groups and any data or mode identified as tuned to the evaluated hypothesis."
+    ],
+    "target": "For an original calibrated dated control, derive its conditional material age and the relation warranted by its registered deposition mechanism. Preserve explicit epoch direction, calibration alternatives, reservoirs, shared systematic groups, hiatus sides, reworked material and mixed components, together with the distinct authority of independent and tuned dates."
+  },
+  "task": "GL-W46-SCI01-SCOPE"
+}
