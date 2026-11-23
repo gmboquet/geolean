@@ -2754,9 +2754,12 @@ formal consumers and preserve original theorem statements and provenance.
   each required world. Intersect the compatible signed bias intervals
   from the adopted readings under explicit model and residual premises.
   [Development handoff](../release/formal-handoffs/GL-W46-A02/local-shared-systematic-consistency.json)
-- `GL-W46-A02-CHANGE-01` uses GL-W46-A02-SCOPE. Compute the permitted
-  bias interval for one reading and prove equivalence to an admissible
-  residual against that original observation.
+- `GL-W46-A02-CHANGE-01` uses GL-W46-A02-SCOPE. The exact signed
+  interval for each original reading is equivalent to an admissible
+  separately bounded residual under the same shared bias.
+- `GL-W46-A02-CHANGE-02` uses GL-W46-A02-CHANGE-01. Intersect every
+  retained reading with the prospective calibration limits. Prove exact
+  shared-bias feasibility and the strict contradiction criterion.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

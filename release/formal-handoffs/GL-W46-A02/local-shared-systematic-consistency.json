@@ -1,11 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-A02-SCOPE"
+      "GL-W46-A02-CHANGE-01"
     ],
-    "exit_evidence": "Named necessary and sufficient compatibility proof, including signed and degenerate intervals.",
-    "procedure": "For one exact modeled reading, calibrated observation interval and separately bounded residual, compute the permitted bias interval. Prove it equivalent to existence of a real residual meeting both original measurement and residual constraints.",
-    "task": "GL-W46-A02-CHANGE-01"
+    "exit_evidence": "Audited compatibility equivalence, closed endpoint handling and explicit strict contradiction on the same bias for all retained measurements.",
+    "procedure": "Intersect every required reading's projected interval with the adopted calibration interval. Prove exact common-bias feasibility and incompatibility on a nonempty admissible roster.",
+    "source": "lean/GeoLean/Validation/SharedBiasIntersection.lean",
+    "task": "GL-W46-A02-CHANGE-02"
   },
   "format": "geolean-local-development-handoff/1",
   "scope": {
@@ -27,6 +28,38 @@
       "Original signed same-unit readings, predictive correspondence, exact shared instrument group and independent bounded-residual and calibration evidence."
     ],
     "target": "Compatibility of one shared additive systematic error with all adopted readings and their separate bounded residuals in each admitted required world."
+  },
+  "single_reading_bias_projection": {
+    "audit": {
+      "GeoLean.Validation.SharedSystematicConsistency.Reading.permitted_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.SharedSystematicConsistency.Reading.permitted_ordered": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "187da2ab8c28af10a22a743925c7236f34aad29a",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46SharedSystematicConsistency.olean PROJECT/lean/GeoLean/Validation/SharedSystematicConsistency.lean",
+    "compiled_object_sha256": "sha256:32ad14481cc921fdd1aa5df60e12b5c0bb9f740c9ca38e7c939c385259c78048",
+    "depends_on": [
+      "GL-W46-A02-SCOPE"
+    ],
+    "source": "lean/GeoLean/Validation/SharedSystematicConsistency.lean",
+    "source_sha256": "sha256:1e245006a724b0f2aebf5e832c633f3c8fbd9dd4e877fc9db7668fad2f93ef56",
+    "statement": "The signed rational interval obtained by subtracting the modeled value and independent residual endpoints is equivalent over the reals to the existence of an admissible residual for that original reading. The exact construction chooses the largest of the residual lower bound and the amount needed to reach the observed lower bound.",
+    "task": "GL-W46-A02-CHANGE-01"
   },
   "task": "GL-W46-A02-SCOPE"
 }
