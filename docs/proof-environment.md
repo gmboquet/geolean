@@ -912,6 +912,23 @@ requires a verifier-owned digest provider, fresh proof files for every
 branch and the candidate's scientific rule and premises.
 [Original-file replay evidence](../release/formal-handoffs/GL-W48-E2E01/local-original-proof-files.json)
 
+The first scientific composition rule is
+`GeoLean.Proof.ControlledStudyCoverage.registered_pair_coverage`. It recovers
+the prior and dated trajectory pair from the inverse proof, applies the
+original fitted fossil count product to that pair's readout likelihoods, and
+uses the resulting positive-normalizer posterior in the four-target bound.
+The exact published report and its `19/20` minimum remain in the conclusion.
+The physical premise is that both fitted trajectories satisfy their matching
+forward terminal enclosures at the registered terminal time. The complete
+root still needs that physical proof and the selected candidate binding.
+
+```sh
+"$LAKE" build +GeoLean.Proof.ControlledStudyCoverage
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/SharedStudyCoverage.lean
+```
+
+[Paired fitted coverage evidence](../release/formal-handoffs/GL-W48-E2E01/local-paired-fitted-coverage.json)
+
 ## Original canonical JSON bytes
 
 `GeoLean.Wire.Canonical.checkSource` parses the original bytes once and

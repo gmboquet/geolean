@@ -3656,6 +3656,18 @@ formal consumers and preserve original theorem statements and provenance.
   source, object or receipt files. The completed handoff still requires
   fresh candidate branch proofs and the selected scientific root rule.
   [Original graph and proof files](../release/formal-handoffs/GL-W48-E2E01/local-original-proof-files.json)
+- `GL-W48-E2E01-CHANGE-03` uses `GL-W48-E2E01-CHANGE-02` and
+  `GL-E2E-STATISTICAL-COVERAGE-CHANGE-06`. Start with the checked shared
+  study and its exact ordered inverse history roster. Derive the first
+  history's normalized weight from the registered prior, original paired
+  fit readouts and fitted fossil count product. Apply the published joint
+  bound to the terminal coordinates of those same trajectories, under their
+  forward terminal enclosures. Retain the exact published report and its
+  minimum coverage. Check a weight that differs from the prior, an excluded
+  confirmation count and a swapped history order. Next prove that the
+  original registered trajectory laws and horizon discharge the terminal
+  enclosure premise, then attach the rule to the selected root request.
+  [Paired fitted coverage evidence](../release/formal-handoffs/GL-W48-E2E01/local-paired-fitted-coverage.json)
 - `GL-W41-A01` replays original solver packets and separate requests for the
   retained dominance and approximate-inverse profiles. The checker binds
   the CSR operator, RHS, candidate and affine quantity of interest. It

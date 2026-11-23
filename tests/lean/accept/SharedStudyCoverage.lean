@@ -1,4 +1,4 @@
-import GeoLean.Statistics.SharedStudyCoverage
+import GeoLean.Proof.ControlledStudyCoverage
 import GeoLean.Wire.CanonicalEncoding
 
 namespace GeoLean.SharedStudyCoverageFixture
@@ -7,6 +7,7 @@ open GeoLean.Wire GeoLean.Wire.Fields
 open GeoLean.Statistics.SharedHistoryCoverage GeoLean.Statistics.SharedStudyCoverage
 open GeoLean.Dynamics E2EForwardPublication
 open ForcedSharedAgeSupport.InversePublication (PosteriorProjection)
+open GeoLean.Proof.ControlledStudyCoverage
 
 set_option maxRecDepth 20000
 set_option maxHeartbeats 4000000
@@ -98,6 +99,55 @@ theorem reversed_terminal_order_refused : (checked {forward with terminals := fo
 theorem excessive_transport_refused : (checked forward posterior (procedure (state := "TRANSPORT_EXCEEDS_FROZEN_LIMIT"))
     (identification false "1/2")).isNone := by decide +kernel
 
+private def inverseHistories : SharedAgePosteriorPublication.Histories :=
+  ⟨⟨"gradual", .object [], [], []⟩, ⟨"pulsed", .object [], [], []⟩⟩
+
+private def countTerm (observation partition history : String) (weight : ℚ) :
+    GeoLean.Statistics.E2EFossilCounts.Term :=
+  ⟨⟨observation, partition, "group", "taxon", 0, .uncensored⟩, history, "taxon", 0, weight⟩
+
+private def fitCounts : SharedAgePosteriorPublication.Counts :=
+  ⟨⟨[], [], []⟩, [countTerm "fitted" "fit" "gradual" (1/2), countTerm "fitted" "fit" "pulsed" 1]⟩
+
+private def heldOutCounts : SharedAgePosteriorPublication.Counts :=
+  { fitCounts with terms := fitCounts.terms ++ [countTerm "held-out" "confirmation" "gradual" 0] }
+
+private def prior : List (String × ℚ) := [("gradual", 1/4), ("pulsed", 3/4)]
+
+private noncomputable def readouts (name : String) : ℝ := if name = "gradual" then 3/4 else 1/4
+
+private theorem firstCount : GeoLean.Statistics.E2EFossilPosterior.originalCountProduct fitCounts.terms "gradual" = 1/2 := by
+  change ((((1/2 : ℚ) : ℝ) * GeoLean.Statistics.PoissonCountBounds.probability 0 0 .uncensored + 0) * 1) = _
+  norm_num [GeoLean.Statistics.PoissonCountBounds.probability, GeoLean.Statistics.PoissonCountBounds.countScale]
+
+private theorem secondCount : GeoLean.Statistics.E2EFossilPosterior.originalCountProduct fitCounts.terms "pulsed" = 1 := by
+  change ((((1 : ℚ) : ℝ) * GeoLean.Statistics.PoissonCountBounds.probability 0 0 .uncensored + 0) * 1) = _
+  norm_num [GeoLean.Statistics.PoissonCountBounds.probability, GeoLean.Statistics.PoissonCountBounds.countScale]
+
+theorem paired_weight_uses_readouts_and_counts : posteriorWeight inverseHistories fitCounts prior readouts "gradual" = 1/3 := by
+  have firstPrior : SharedAgePosteriorPublication.weight prior "gradual" = 1/4 := by decide +kernel
+  have secondPrior : SharedAgePosteriorPublication.weight prior "pulsed" = 3/4 := by decide +kernel
+  have distinct : ("pulsed" : String) ≠ "gradual" := by decide +kernel
+  norm_num [posteriorWeight, SharedAgePosteriorPublication.normalizer, firstPrior, secondPrior, distinct,
+    SharedAgePosteriorPublication.Histories.names, SharedAgePosteriorPublication.fittedMass,
+    GeoLean.UQ.CalibratedPosteriorBounds.weightedMass, inverseHistories, readouts, firstCount, secondCount]
+
+theorem held_out_count_cannot_change_fitted_weight :
+    posteriorWeight inverseHistories heldOutCounts prior readouts "gradual" = 1/3 := by
+  have same : GeoLean.Statistics.E2EFossilPosterior.fittedRows heldOutCounts.terms =
+      GeoLean.Statistics.E2EFossilPosterior.fittedRows fitCounts.terms := by decide +kernel
+  have masses : SharedAgePosteriorPublication.fittedMass heldOutCounts readouts =
+      SharedAgePosteriorPublication.fittedMass fitCounts readouts := by
+    funext history
+    simp only [SharedAgePosteriorPublication.fittedMass,
+      GeoLean.Statistics.E2EFossilPosterior.originalCountProduct_congr same history]
+  rw [← paired_weight_uses_readouts_and_counts]
+  simp only [posteriorWeight, SharedAgePosteriorPublication.normalizer, masses]
+
+theorem selected_history_order : HistoryOrder design inverseHistories.names := by decide +kernel
+
+theorem swapped_history_order_refused : ¬ HistoryOrder design inverseHistories.names.reverse := by decide +kernel
+
 #print axioms direct_sampler_agrees
 #print axioms midpoint_ties_to_even
 #print axioms different_cut_refused
@@ -109,5 +159,9 @@ theorem excessive_transport_refused : (checked forward posterior (procedure (sta
 #print axioms zero_normalizer_refused
 #print axioms reversed_terminal_order_refused
 #print axioms excessive_transport_refused
+#print axioms paired_weight_uses_readouts_and_counts
+#print axioms held_out_count_cannot_change_fitted_weight
+#print axioms selected_history_order
+#print axioms swapped_history_order_refused
 
 end GeoLean.SharedStudyCoverageFixture
