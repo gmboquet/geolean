@@ -3083,9 +3083,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI01-CHANGE-07` uses GL-W46-SCI01-CHANGE-06. The original
   study reserves precise contacts and controls. It separates independent
   specimens from fitting, calibration, tuned and prior specimens.
-- `GL-W46-SCI01-CHANGE-08` uses GL-W46-SCI01-CHANGE-07. Reopen the
-  adopted original epoch and complete calibration alternatives with
-  separate laboratory, reservoir and shared systematic evidence.
+- `GL-W46-SCI01-CHANGE-08` uses GL-W46-SCI01-CHANGE-07. The
+  original calibration binds the exact authorized calendar axis, curve
+  alternatives and separate signed correction evidence.
+- `GL-W46-SCI01-CHANGE-09` uses GL-W46-SCI01-CHANGE-08. Reopen the
+  exact physical mechanism, including a bounded reworking lead or the
+  complete source mixture roster when adopted.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

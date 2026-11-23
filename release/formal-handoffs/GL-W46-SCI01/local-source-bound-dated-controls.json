@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI01-CHANGE-07"
+      "GL-W46-SCI01-CHANGE-08"
     ],
-    "exit_evidence": "Source and clock checked laboratory calibration with complete mode and error roots before opening the dated outcomes.",
-    "procedure": "Open the original preregistered calibration basis and exact time-axis authorization for each control. Retain the complete ordered calibration alternative roster and the separately identified signed laboratory, reservoir and shared systematic evidence in physical years.",
-    "source": "lean/GeoLean/Validation/DatedControlCalibrationSource.lean",
-    "task": "GL-W46-SCI01-CHANGE-08"
+    "exit_evidence": "An authenticated explicit physical relationship contract and original mixture provenance with no implicit material-to-deposition coercion.",
+    "procedure": "Bind the adopted in-situ, reworked or mixed original to the exact specimen and local horizon. Check nonnegative reworking leads and the complete source-component original roster before releasing observations.",
+    "source": "lean/GeoLean/Validation/DatedControlMechanismSource.lean",
+    "task": "GL-W46-SCI01-CHANGE-09"
   },
   "deposition_mechanism": {
     "audit": {
@@ -177,6 +177,29 @@
     "source_sha256": "sha256:87d5ceea5c16b0327eddc8e322c8f8f52815956990c91c4f4cd5cfb380daefa5",
     "statement": "The exact signed prospective study fixes the archived history, epoch authorization, named contacts and each control's location, specimen, calibration, mechanism, shared group and authority. Independent specimen identities are disjoint from fitting, calibration, hypothesis-tuned and prior specimens.",
     "task": "GL-W46-SCI01-CHANGE-07"
+  },
+  "original_epoch_and_calibration_modes": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.CheckedBasis.evidence_matches": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "702209edf293c9cc292767ceb65d74165d201f83",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlCalibrationSource.olean PROJECT/lean/GeoLean/Validation/DatedControlCalibrationSource.lean",
+    "compiled_object_sha256": "sha256:f7a0767593b22748a127e7b8b13be3de8b1f4863559f2504f4bd97c4645804a5",
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-07"
+    ],
+    "source": "lean/GeoLean/Validation/DatedControlCalibrationSource.lean",
+    "source_sha256": "sha256:3b3825b94d21e416d4a2c9088a757e1a813351ce83f64f0d61acfaa63a3746c9",
+    "statement": "The opening uses the exact selected before-release epoch original, admitted axis convention, specimen/control/location and shared group. Each calibration alternative has exact source curve and separate proof roots for laboratory, reservoir and systematic bands, retained in original mode order.",
+    "task": "GL-W46-SCI01-CHANGE-08"
   },
   "original_mixture_support": {
     "audit": {
