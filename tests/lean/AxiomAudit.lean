@@ -358,6 +358,9 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.Proof.ControlledStudyTerminal.checked_terminal_coverage
 #print axioms GeoLean.Dynamics.AffineTerminalEnclosure.endpoint_enclosed
 #print axioms GeoLean.Dynamics.AffineTerminalEnclosure.history_endpoint
+#print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.checkCandidateInput_dynamics
+#print axioms GeoLean.Dynamics.E2ECoupledForwardTerminals.OriginalProjection.source_meaning
+#print axioms GeoLean.Dynamics.E2ECoupledForwardTerminals.ProjectedHistory.encloses
 #print axioms GeoLean.General.SolverReplay.transformedPeak_is_least
 #print axioms GeoLean.General.SolverReplay.computed_eta_preserves_validity
 #print axioms GeoLean.General.SolverReplay.radius_within_request

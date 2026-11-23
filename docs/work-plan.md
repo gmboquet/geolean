@@ -3428,6 +3428,18 @@ formal consumers and preserve original theorem statements and provenance.
   selected inventory, remeasure the declared files, and replay the
   exact original publication through the candidate command.
   [Owned replay record](../release/formal-handoffs/GL-E2E-FORWARD-UQ/local-owned-forward-ingress.json)
+- `GL-E2E-FORWARD-UQ-CHANGE-04` uses `GL-E2E-FORWARD-UQ-CHANGE-03` and
+  `GL-W48-E2E01-CHANGE-05`. Reopen the selected execution protocol and
+  alignment, match their declared affine and FEM registration to the
+  checked base replay, and require the exact registered horizon. Derive
+  the two prospective coupled models from the original offsets. Project
+  both terminal coordinates using the same Taylor and forcing error
+  calculation used for fitted trajectory replay. Prove that a later
+  original candidate with the same law, initial state and time lies in
+  its projected box. Run both histories and refuse foreign alignment,
+  changed terminal time and decoupled model controls. The candidate
+  publication and its statistical consumer need the same coupled law.
+  [Coupled forward projection](../release/formal-handoffs/GL-E2E-FORWARD-UQ/local-coupled-forward-projection.json)
 - `GL-E2E-INVERSE-UQ` has a proof binding the fitted count products to
   the original observation replay. The development kernel replay verifies
   eight fit and calibration count factors across the two registered histories,
@@ -3692,6 +3704,7 @@ formal consumers and preserve original theorem statements and provenance.
   Its certified terminal bands are disjoint in both coordinates. The
   candidate needs coherent physical laws and publications before root binding.
   [Affine terminal refinement](../release/formal-handoffs/GL-W48-E2E01/local-affine-terminal-refinement.json)
+  · [Prospective coupled projection](../release/formal-handoffs/GL-E2E-FORWARD-UQ/local-coupled-forward-projection.json)
 - `GL-W41-A01` replays original solver packets and separate requests for the
   retained dominance and approximate-inverse profiles. The checker binds
   the CSR operator, RHS, candidate and affine quantity of interest. It

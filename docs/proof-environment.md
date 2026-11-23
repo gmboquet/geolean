@@ -949,6 +949,30 @@ coherent physical bounds and the original root request.
 [Terminal coverage evidence](../release/formal-handoffs/GL-W48-E2E01/local-original-terminal-coverage.json)
 · [Affine terminal refinement](../release/formal-handoffs/GL-W48-E2E01/local-affine-terminal-refinement.json)
 
+The coupled forward alternative uses
+`GeoLean.Dynamics.E2ECoupledForwardTerminals.projectOriginal`. It reads the
+selected protocol and alignment bytes and takes the original registered
+FEM and base trajectory replay. It derives both histories using the same
+affine rates and candidate offsets used by the inverse checker. Its two
+boxes use the registered forcing transfer and contain the later trajectory
+endpoints when their checked laws, initial states and times match. The
+projection takes no fitted likelihoods or recorded outcomes. A released
+candidate still needs a forward publication and a statistical procedure
+that select this same law.
+
+```sh
+"$LAKE" build +GeoLean.Dynamics.E2ECoupledForwardTerminals
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/E2ECoupledForwardTerminals.lean
+"$LAKE" env lean -j 1 --tstack=65536 --run tests/lean/support/E2ECoupledForwardTerminalsReplay.lean \
+  "$ORIGINALS" "$ALIGNMENT_PIN" "$REGISTRATION_PIN" "$AFFINE_PIN"
+```
+
+For the retained development command, stage the six files from the
+registered FEM archive plus `execution-protocol.json` from the retained
+forward selection and `alignment.json` from the shared-age fixture. Verify
+the exact digest roster in the replay record before running the command.
+[Coupled projection and original pins](../release/formal-handoffs/GL-E2E-FORWARD-UQ/local-coupled-forward-projection.json)
+
 ## Original canonical JSON bytes
 
 `GeoLean.Wire.Canonical.checkSource` parses the original bytes once and
