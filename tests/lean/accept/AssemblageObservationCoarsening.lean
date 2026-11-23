@@ -1,9 +1,10 @@
-import GeoLean.Validation.AssemblageHistoryLikelihood
+import GeoLean.Validation.AssemblageObservationOriginals
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
 
 open GeoLean.General.AssemblageLikelihoodSource
 open GeoLean.Validation.AssemblageObservation
+open GeoLean.Validation.SharedBiasOriginals (Document)
 
 private def paths : List TaphonomicPath := [
   ⟨1, 1, [.positive, .negative], 1 / 2, 1 / 4⟩,
@@ -116,6 +117,45 @@ private def projected (firstCall : String) : Option (ℚ × List (String × ℚ 
 #guard (replayOriginal ((packetOriginal "positive" "negative").replace
   "\"shared_fraction\": \"3/4\"" "\"shared_fraction\": \"1/1\"")).isNone
 
+-- Synthetic measured pins with real byte counts exercise the kernel bindings.
+private def measured (tag text : String) : Document :=
+  let bytes := text.toUTF8.data.toList
+  ⟨bytes, ⟨"sha256:000000000000000000000000000000000000000000000000000000000000000" ++ tag, bytes.length⟩⟩
+
+private def replayDocument := measured "a" (packetOriginal "positive" "negative")
+
+private def sourceDocuments : List Document :=
+  [measured "1" "reference opportunity", measured "2" "reference label", measured "3" "taphonomy method",
+   measured "4" "classifier method", measured "5" "original ordered histories", measured "6" "observed calls",
+   measured "7" "specimen genealogy", measured "8" "adopted calibration plan", measured "9" "calibration register"]
+
+private def selectOriginal (packet : Document) (roles : List Document) : OriginalSelection :=
+  ⟨packet.measured, roles.map Document.measured⟩
+
+private def approved := selectOriginal replayDocument sourceDocuments
+
+private def checkPinned (selection : OriginalSelection) (packet : Document) (roles : List Document) :
+    Except OriginalReplayFailure ReplayResult :=
+  (checkOriginalReplay selection packet roles {bytes := 65536}).map CheckedOriginalReplay.result
+
+private def refusal : Except OriginalReplayFailure ReplayResult → Option OriginalReplayFailure
+  | .error reason => some reason
+  | .ok _ => none
+
+#guard decide ((checkPinned approved replayDocument sourceDocuments).toOption =
+  replayOriginal (packetOriginal "positive" "negative"))
+#guard refusal (checkPinned approved replayDocument sourceDocuments.reverse) == some .evidenceMismatch
+#guard refusal (checkPinned (selectOriginal replayDocument sourceDocuments.reverse) replayDocument sourceDocuments.reverse) ==
+  some .roleMismatch
+#guard refusal (checkPinned approved replayDocument (sourceDocuments.drop 1)) == some .evidenceMismatch
+#guard refusal (checkPinned approved replayDocument (sourceDocuments.modify 0 (fun doc => {doc with contents := []}))) ==
+  some .evidenceMismatch
+#guard refusal (checkPinned approved {replayDocument with contents := []} sourceDocuments) == some .packetMismatch
+#guard refusal (checkPinned (selectOriginal replayDocument [replayDocument]) replayDocument [replayDocument]) ==
+  some .packetAlias
+#guard (let incompatible := measured "b" (packetOriginal "unknown" "positive")
+  refusal (checkPinned (selectOriginal incompatible sourceDocuments) incompatible sourceDocuments)) == some .packetRejected
+
 #print axioms callsMatch_exact
 #print axioms observed_unreported
 #print axioms observed_negative
@@ -136,5 +176,9 @@ private def projected (firstCall : String) : Option (ℚ × List (String × ℚ 
 #print axioms AdmittedHistory.likelihood_bounds
 #print axioms AdmittedPacket.normalized_replay
 #print axioms decodeReplay_normalized
+#print axioms CheckedOriginalReplay.evidence_binds
+#print axioms CheckedOriginalReplay.distinct_roles
+#print axioms CheckedOriginalReplay.replay_exact
+#print axioms CheckedOriginalReplay.normalized
 
 end GeoLean.AssemblageObservationCoarseningFixture

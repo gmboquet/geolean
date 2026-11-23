@@ -3198,10 +3198,14 @@ formal consumers and preserve original theorem statements and provenance.
   ordered likelihoods use the same shared fraction and the posterior
   normalizes under a positive conditioning event. Original packets
   verify four observed calls and reject invalid conditioning and mass.
-- `GL-W46-SCI02-CHANGE-04` uses GL-W46-SCI02-CHANGE-03. Require the
-  selected original joint-likelihood packet and the complete measured
-  evidence roster. Match every original byte pin and decoded evidence
-  role before returning the normalized replay.
+- `GL-W46-SCI02-CHANGE-04` uses GL-W46-SCI02-CHANGE-03. Bind the
+  selected packet and complete measured evidence roster. The admitted
+  result preserves original bytes and decoded role order. Refuse
+  reordered, missing, stale, aliased and rejected originals.
+- `GL-W46-SCI02-CHANGE-05` uses GL-W46-SCI02-CHANGE-04. Decode the
+  bound original acquisition. Check the exact assay, classifier,
+  opportunity, genealogy, specimen, event, association, sampling effort
+  and calls against the admitted original replay.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
