@@ -2561,10 +2561,20 @@ formal consumers and preserve original theorem statements and provenance.
   `GEOLEAN-IN-W12-A01`. Whole-packet export and installed consumption
   remain open.
   [W12 formal handoff](../release/formal-handoffs/GL-W12-A01/taylor-bound-handoff.json)
-- `GL-W13` proves that selected risk atoms come from the supplied list and
-  contain at most one bound per event. The retained product-law example
-  checks an interval that misses the mean on a sample of probability 1/4.
-  [Event risk and realized interval record](../release/formal-handoffs/GL-W13/event-risk-and-realized-coverage.json)
+- `GL-W13` proves that the selected risk atoms preserve exactly the source
+  event roster and retain one bound per event. The original two-event packet
+  replays with failure budget `1/50`. The duplicate-event control retains
+  the `1/3` bound and the exact remaining assumption of its active premise.
+  `GL-W13-AUDIT` includes the checked one-draw interval that misses the mean
+  with probability `1/4` and the expected refusals for changed risk and
+  invalid proof uses. `GL-W13-HANDOFF` pins the reproduced W07 and W11
+  records for `GEOLEAN-IN-W13`. Installed SciCert validation remains open.
+  [W13 formal handoff](../release/formal-handoffs/GL-W13/event-risk-handoff.json)
+- `GL-W06` now proves that changes to the canonical decoded statement,
+  including its context, force the original request check to refuse.
+  The public axiom audit passed for this theorem. The handoff still needs
+  a bounded kernel replay of the complete selected Taylor packet.
+  [Exact request checker](../lean/GeoLean/Wire/Scientific/Methods/RequestedRoot.lean)
 - `GL-E2E-SOLVER-FEM` replays the archived affine-remapped report and its
   separate original request. It checks the assembled reduced solve, mixed
   weak problem, conforming trial, and continuum output interval

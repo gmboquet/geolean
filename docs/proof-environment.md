@@ -1314,6 +1314,22 @@ partial sum `79/48` at `1/2` and refuses negative arguments, inflated
 lower bounds, insufficient degree and degree outside the profile.
 [W12 formal handoff](../release/formal-handoffs/GL-W12-A01/taylor-bound-handoff.json)
 
+### Event risk and realized intervals
+
+```sh
+"$LAKE" build +GeoLean.EventBounds GeoLean GeoLeanExamples
+python3 tools/replay_scientific_methods.py --lake "$LAKE" --output /path/to/new/method-report.json
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/CoverageAndRealizedReport.lean
+```
+
+The retained method corpus checks the archived two-event union and the
+single-event duplicate-bound control. It confirms the active assumptions
+and refuses inconsistent risk metadata. The kernel fixture proves that the
+checked interval `[3/4, 5/4]` misses the mean `1/4` on a draw of probability
+`1/4`. The handoff pins the exact original packet, compiled objects,
+reproduced upstream records and five expected Lean type errors.
+[W13 formal handoff](../release/formal-handoffs/GL-W13/event-risk-handoff.json)
+
 ## Registered affine posterior
 
 From a GeoLean checkout with the pinned Lake dependencies, replay the
