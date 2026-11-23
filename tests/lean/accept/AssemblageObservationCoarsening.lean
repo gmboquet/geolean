@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageObservationMass
+import GeoLean.Validation.AssemblageHistoryLikelihood
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
 
@@ -70,6 +70,52 @@ private def originalLikelihood (observed : List Call) (fraction : ℚ) : Option 
 #guard (originalResponse (assayOriginal.replace "\"recovered\": [\"tax-a\"]" "\"recovered\": [\"tax-b\"]")).isNone
 #guard (originalResponse (assayOriginal.replace "\"1/2\", \"1/4\"" "\"-1/2\", \"1/4\"")).isNone
 
+private def packetOriginal (firstCall secondCall : String) : String :=
+  (r#"{"format": "scicert-joint-assemblage-likelihood/0.1", "assay": "# ++ assayOriginal ++ r#",
+    "history_source": "sha256:0000000000000000000000000000000000000000000000000000000000000005",
+    "observation": {
+      "source": "sha256:0000000000000000000000000000000000000000000000000000000000000006",
+      "genealogy": "sha256:0000000000000000000000000000000000000000000000000000000000000007",
+      "sample": "held-specimen", "family": "held-deposit", "event": "sampled-contact",
+      "calls": {"tax-a": "observed-a", "tax-b": "observed-b"}
+    },
+    "histories": [
+      {"id": "target", "prior": "1/2", "distribution": [
+        {"true_taxa": ["tax-a", "tax-b"], "probability": "3/4"},
+        {"true_taxa": [], "probability": "1/4"}
+      ]},
+      {"id": "alternative", "prior": "1/2", "distribution": [
+        {"true_taxa": ["tax-a", "tax-b"], "probability": "1/4"},
+        {"true_taxa": [], "probability": "3/4"}
+      ]}
+    ],
+    "shared_fraction": "3/4",
+    "calibration": {
+      "plan": "sha256:0000000000000000000000000000000000000000000000000000000000000008",
+      "register": "sha256:0000000000000000000000000000000000000000000000000000000000000009",
+      "mixture_interval": ["1/2", "7/8"],
+      "reference_families": ["training-deposit"]
+    }
+  }"#).replace "observed-a" firstCall |>.replace "observed-b" secondCall
+
+private def replayOriginal (packet : String) : Option ReplayResult :=
+  decodeBytes decodeReplay packet.toUTF8.data.toList {bytes := 65536}
+
+private def projected (firstCall : String) : Option (ℚ × List (String × ℚ × ℚ)) :=
+  (replayOriginal (packetOriginal firstCall "negative")).map fun result =>
+    (result.conditioningMass, result.histories.map fun history => (history.id, history.likelihood, history.posterior))
+
+#guard projected "positive" == some (5 / 32, [("target", 15 / 64, 3 / 4), ("alternative", 5 / 64, 1 / 4)])
+#guard projected "unknown" == some (1, [("target", 1, 1 / 2), ("alternative", 1, 1 / 2)])
+#guard projected "unreported" == some (1 / 8, [("target", 3 / 16, 3 / 4), ("alternative", 1 / 16, 1 / 4)])
+#guard projected "negative" == some (23 / 32, [("target", 37 / 64, 37 / 92), ("alternative", 55 / 64, 55 / 92)])
+#guard (replayOriginal (packetOriginal "unknown" "positive")).isNone
+#guard (replayOriginal ((packetOriginal "positive" "negative").replace "\"prior\": \"1/2\"" "\"prior\": \"1/3\"")).isNone
+#guard (replayOriginal ((packetOriginal "positive" "negative").replace
+  "\"probability\": \"3/4\"" "\"probability\": \"1/2\"")).isNone
+#guard (replayOriginal ((packetOriginal "positive" "negative").replace
+  "\"shared_fraction\": \"3/4\"" "\"shared_fraction\": \"1/1\"")).isNone
+
 #print axioms callsMatch_exact
 #print axioms observed_unreported
 #print axioms observed_negative
@@ -83,5 +129,12 @@ private def originalLikelihood (observed : List Call) (fraction : ℚ) : Option 
 #print axioms AdmittedPath.probability_bounds
 #print axioms AdmittedAssemblage.probability_total
 #print axioms AdmittedAssemblage.likelihood_bounds
+#print axioms decodeAtom_admitted
+#print axioms decodeHistory_admitted
+#print axioms decodeValidPacket_admitted
+#print axioms AdmittedAtom.exact_response
+#print axioms AdmittedHistory.likelihood_bounds
+#print axioms AdmittedPacket.normalized_replay
+#print axioms decodeReplay_normalized
 
 end GeoLean.AssemblageObservationCoarseningFixture

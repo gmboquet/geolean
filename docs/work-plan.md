@@ -3194,9 +3194,14 @@ formal consumers and preserve original theorem statements and provenance.
   observed-event likelihood bounds. Refuse adverse original masks and
   terminal weights.
 - `GL-W46-SCI02-CHANGE-03` uses GL-W46-SCI02-CHANGE-02. Bind the exact
-  normalized latent history weights and shared fraction to their truth
-  responses. Prove the two ordered likelihoods and posterior masses
-  are normalized under the registered conditioning event.
+  normalized latent-history weights to their truth responses. The two
+  ordered likelihoods use the same shared fraction and the posterior
+  normalizes under a positive conditioning event. Original packets
+  verify four observed calls and reject invalid conditioning and mass.
+- `GL-W46-SCI02-CHANGE-04` uses GL-W46-SCI02-CHANGE-03. Require the
+  selected original joint-likelihood packet and the complete measured
+  evidence roster. Match every original byte pin and decoded evidence
+  role before returning the normalized replay.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
