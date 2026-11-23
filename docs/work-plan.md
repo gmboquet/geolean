@@ -2406,9 +2406,10 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-LANG01-GAIN-CHANGE-08` uses GAIN-CHANGE-07. Forty mutated
   originals exercise typed scope, access, budget, case, score,
   confirmation, eligibility, gain, and checkpoint guards.
-- `GL-W44-LANG01-GAIN-LOCAL-AUDIT` uses GAIN-CHANGE-08. Pin all exact
-  original files and the candidate, reconstruct the arithmetic and
-  review the separate confirmation, credit, and authorization evidence.
+- `GL-W44-LANG01-GAIN-LOCAL-AUDIT` uses GAIN-CHANGE-08. The recorded
+  candidate pins 217 original files, five recomputed outcome cases, and
+  forty guards. The standalone proof and control modules compiled. The
+  full exact-candidate suite is running.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
