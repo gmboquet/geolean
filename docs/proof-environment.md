@@ -1041,6 +1041,37 @@ law and the authorized graph originals.
 
 [Coupled forward report evidence](../release/formal-handoffs/GL-E2E-FORWARD-UQ/local-coupled-forward-publication.json)
 
+### Request-bound coupled coverage root
+
+`GeoLean.Proof.ControlledStudyCoupledRoot.bindRequest` accepts the verifier's
+interpreter for the original root request. The interpreter projects the
+selected scope, graph and root, eight branch selections, role-ordered
+scientific inputs, and requested minimum coverage. The checker compares
+that projection with the measured original graph and branch proof files,
+then measures the original study inputs in the order defined by
+`Inputs.files`. The input measurements retain the original byte lengths
+and hashes for all histories, cells, and witnessed statistical documents.
+
+`replay` applies the published coupled study to those exact inputs and checks
+the requested minimum against its report. `Checked.certified` combines this
+result with the eight branch proofs for the selected original proof files.
+The conclusion describes the fitted trajectories and their coverage at
+the published quantities, conditional on the registered law. The verifier
+supplies the independently approved interpreter, measured hash function,
+branch proofs, and original candidate files under the applicable custody
+rules.
+
+```sh
+"$LAKE" build +GeoLean.Proof.ControlledStudyCoupledRoot
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/ControlledStudyGraph.lean
+```
+
+The local fixture uses a small request interpreter and a preimage table
+to exercise the request and original-role checks. The selected candidate
+handoff requires the authorized `E2E-COMPOSE` originals and candidate
+proofs.
+[Coupled root evidence](../release/formal-handoffs/GL-W48-E2E01/local-coupled-root.json)
+
 ## Original canonical JSON bytes
 
 `GeoLean.Wire.Canonical.checkSource` parses the original bytes once and
