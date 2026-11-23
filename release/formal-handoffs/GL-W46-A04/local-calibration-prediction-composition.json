@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-A04-CHANGE-05"
+      "GL-W46-A04-CHANGE-06"
     ],
-    "exit_evidence": "Typed original physical-warrant identity and scope checks and a named correction-bound theorem.",
-    "procedure": "Bind the calibration-to-prediction composition to the independently selected original discrepancy-transfer request and report for the same candidate, adopted quantity and exact target. Derive a separate physical correction radius, under its original declared mathematical premises, for the same joint run.",
-    "source": "lean/GeoLean/Validation/CalibrationPredictionPhysical.lean",
-    "task": "GL-W46-A04-CHANGE-06"
+    "exit_evidence": "An audited same-law empirical risk certificate, with selected original marginal witnesses and conditional coverage.",
+    "procedure": "Reopen the independently selected empirical risk request and report. Match the original joint law, exact ordered calibration, contrast and eligibility uses, selected risk ceiling and all original event and witness bytes.",
+    "source": "lean/GeoLean/Validation/CalibrationPredictionEmpirical.lean",
+    "task": "GL-W46-A04-CHANGE-07"
   },
   "exact_reopened_study_and_payload_partition": {
     "audit": {
@@ -168,6 +168,38 @@
       "Separate measured risk, accepted covariance interpretation on the same law, physical transfer warrant and an independently authorized real negative-control original."
     ],
     "target": "The paired prediction-minus-calibration discrepancy under one selected joint law, with the exact shared systematic and residual correlation contributions."
+  },
+  "selected_independent_physical_correction": {
+    "audit": {
+      "GeoLean.Validation.CalibrationPredictionPhysical.Certificate.correction_bounded": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionPhysical.Certificate.physical_premise": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "af6fcc19ba0522dda061d32da7628984e185c658",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CalibrationPredictionPhysical.olean PROJECT/lean/GeoLean/Validation/CalibrationPredictionPhysical.lean",
+    "compiled_object_sha256": "sha256:707a18929dd530a9e0a9cdb4514177681dfe7aa6968b7d8d6196d828927c3243",
+    "depends_on": [
+      "GL-W46-A04-CHANGE-05"
+    ],
+    "source": "lean/GeoLean/Validation/CalibrationPredictionPhysical.lean",
+    "source_sha256": "sha256:9222dcd7282c9a06c63ad5301ff1f71709208f6e6b2e4ba25aad8da8c18c1867",
+    "statement": "The independent physical transfer ties the selected original request and report to the study candidate, adopted quantity and target. Its exact conditional upper is the composed physical correction radius. Given the independently warranted original interpretation for each sample, the named theorem supplies the pointwise physical premise under the joint empirical run.",
+    "task": "GL-W46-A04-CHANGE-06"
   },
   "shared_bias_joint_variance": {
     "audit": {
