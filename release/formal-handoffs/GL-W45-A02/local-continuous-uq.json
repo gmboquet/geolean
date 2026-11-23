@@ -13,6 +13,15 @@
     "1",
     "--tstack=65536"
   ],
+  "continuation": {
+    "depends_on": [
+      "GL-W45-A02-PARTITIONED-SCOPE"
+    ],
+    "exit_evidence": "A missing cell, gap or contradictory shared endpoint blocks the real-domain scope.",
+    "procedure": "Associate each bounded quadratic piece with its exact selected source. Check a strict ordered interval chain from the original endpoints, shared seam agreement and unique piece identities. Prove every real point in the requested compact interval lies in a retained cell.",
+    "source": "lean/GeoLean/UQ/PartitionedDualDomain.lean",
+    "task": "GL-W45-A02-PARTITIONED-CHANGE-01"
+  },
   "controls": {
     "endpoint_only_dual_with_updated_source_request_and_witness": "refused",
     "endpoint_only_residual_at_interior_vertex": "-1/16",
@@ -194,6 +203,96 @@
       "object_sha256": "sha256:7ccd306fce08904327c41208eec5e48f8ac1c466f1e263970e628e9cd1ab35ab",
       "source_sha256": "sha256:dd2059eeef4ea56e077b691fe7b96c57116e192eee240d87c2e791facd0edee5"
     }
+  },
+  "partitioned_continuous_global_scope": {
+    "base_revision": "f35b5e99aadc62b8542cc5730650bfb21424e36f",
+    "depends_on": [],
+    "external": [
+      "GL-W41-A01-HANDOFF",
+      "GL-W44-A01-HANDOFF",
+      "Signed actual domain/objective and fixed-moment applicability.",
+      "Candidate-specific captured numerical error and independent installed replay."
+    ],
+    "mathematical_scope": "One compact rational interval, finitely many ordered continuous quadratic pieces and one affine moment equality. The global law ranges over every probability measure on that interval with the fixed moment. The finite supported measure supplies a feasible witness.",
+    "method_predecessors": {
+      "lean/GeoLean/UQ/PosteriorSource.lean": "sha256:f2c95a3107501741113497697a25889242e9435233167de2508d338d58fab8ff",
+      "lean/GeoLean/UQ/RobustSource.lean": "sha256:8e903159879dee3d79eecb04a0d5952cbef2ee0bc51533c861cb5f553bda9750",
+      "lean/GeoLean/UQ/Transport.lean": "sha256:dd2059eeef4ea56e077b691fe7b96c57116e192eee240d87c2e791facd0edee5"
+    },
+    "requirement": "W45-A02 full continuous-domain global bound under an admitted exact moment class, while retaining the existing continuous posterior profile.",
+    "slices": [
+      {
+        "depends_on": [
+          "GL-W45-A02-PARTITIONED-SCOPE"
+        ],
+        "execute": "Associate each bounded quadratic piece with its exact selected source. Check a strict ordered interval chain from the original endpoints, shared seam agreement and unique piece identities. Prove every real point in the requested compact interval lies in a retained cell.",
+        "exit": "A missing cell, gap or contradictory shared endpoint blocks the real-domain scope.",
+        "id": "GL-W45-A02-PARTITIONED-CHANGE-01",
+        "minutes": 23,
+        "source": "lean/GeoLean/UQ/PartitionedDualDomain.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W45-A02-PARTITIONED-CHANGE-01"
+        ],
+        "execute": "Reuse the exact quadratic minimum/vertex checker on each local residual of one affine moment majorant. Apply the collected pointwise result to every probability law on the continuous support with the exact moment.",
+        "exit": "Global expectation upper bound holds over the full region and named moment class, with declared numerical error added separately.",
+        "id": "GL-W45-A02-PARTITIONED-CHANGE-02",
+        "minutes": 24,
+        "source": "lean/GeoLean/UQ/PartitionedDualBound.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W45-A02-PARTITIONED-CHANGE-02"
+        ],
+        "execute": "Validate a nonnegative normalized weighted support list, exact named cell per point, requested moment and evaluated candidate loss. Turn the retained finite witness into a feasible probability measure on the declared continuous region. Keep the checked duality gap explicit.",
+        "exit": "Only a feasible exact primal witness is admitted. A zero-gap result is an attained optimum for the declared measure class.",
+        "id": "GL-W45-A02-PARTITIONED-CHANGE-03",
+        "minutes": 26,
+        "source": "lean/GeoLean/UQ/PartitionedDualWitness.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W45-A02-PARTITIONED-CHANGE-03"
+        ],
+        "execute": "Decode the exact original request, model partition, affine moment class, dual and primal report. Check approved original identities and exact requested numerical and duality gap scope before issuing the named theorem.",
+        "exit": "The original packet states exactly the global result and attained witness permitted by the approved identities and bounds.",
+        "id": "GL-W45-A02-PARTITIONED-CHANGE-04",
+        "minutes": 26,
+        "source": "lean/GeoLean/UQ/PartitionedDualSource.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W45-A02-PARTITIONED-CHANGE-04"
+        ],
+        "execute": "Use the exact closed interval [0,1], objective abs(x-1/2), fixed first moment 1/2, and the independent equal weight endpoint witness. Check the original piecewise output, global bound 1/2 and exact zero gap.",
+        "exit": "The original retained profile and arithmetic prove the full continuous-domain result and attaining feasible law.",
+        "id": "GL-W45-A02-PARTITIONED-CHANGE-05",
+        "minutes": 24,
+        "source": "tests/lean/accept/PartitionedDual.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W45-A02-PARTITIONED-CHANGE-05"
+        ],
+        "execute": "Mutate the partition cover and seam, insert an interior negative residual whose endpoints pass, replace the moment/witness, alter original pins and claim an unattained value or omit numerical expansion.",
+        "exit": "Different mathematical and scope failures reach their intended guards on independently retained controls.",
+        "id": "GL-W45-A02-PARTITIONED-CHANGE-06",
+        "minutes": 24,
+        "source": "tests/lean/accept/PartitionedDualControls.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W45-A02-PARTITIONED-CHANGE-06"
+        ],
+        "execute": "Pin the exact source candidate, complete original inputs, compiled proofs and controls. Independently recompute all cell, moment and gap arithmetic and run the standalone candidate suite.",
+        "exit": "Observed proof and exact numeric audit separates local coverage from missing adopted candidate or external approval.",
+        "id": "GL-W45-A02-PARTITIONED-LOCAL-AUDIT",
+        "minutes": 19,
+        "source": "release/formal-handoffs/GL-W45-A02/local-continuous-uq.json"
+      }
+    ],
+    "task": "GL-W45-A02-PARTITIONED-SCOPE"
   },
   "posterior": {
     "approximate_normalizer": "1",
