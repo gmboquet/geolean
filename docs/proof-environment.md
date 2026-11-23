@@ -218,6 +218,29 @@ normalizer lower bound, a stale likelihood digest, and an endpoint-only
 dual with a negative residual at the interior vertex.
 Candidate applications supply their own likelihood and moment evidence.
 
+
+`GeoLean.UQ.PartitionedDualSource.replay` checks a bounded request, an
+ordered piecewise quadratic model, the fixed affine moment class, a
+feasible support witness and the reported dual. The caller supplies
+independently measured source identities and the approved candidate.
+Adjacent pieces agree on every shared endpoint, including points where a
+probability law can place mass. The theorem applies to every probability
+law on the interval with the registered moment. The exact mathematical
+upper bound and the requested numerical expansion are recorded separately.
+A zero checked gap proves attainment of the optimal value.
+
+```sh
+"$LAKE" build +GeoLean.UQ.PartitionedDualSource
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/PartitionedDual.lean
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/PartitionedDualControls.lean
+```
+
+Both fixtures use absolute deviation from `1/2` on `[0,1]` with mean
+`1/2`. Half-weighted endpoints attain the optimum `1/2`. A second
+certificate attains zero and retains a gap of `1/2`. Both report the
+expanded boundary `11/20`. The controls include a dual whose residual is
+zero at both endpoints and negative at the interior vertex.
+
 ## Guarded UQ requests
 
 `geolean.core.uq_guarded_native.replay` takes the verifier-selected profile,

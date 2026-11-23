@@ -2597,7 +2597,8 @@ formal consumers and preserve original theorem statements and provenance.
   original controls exercise all typed failures, including a dual that
   passes both endpoints and fails at its interior vertex.
 - `GL-W45-A02-PARTITIONED-LOCAL-AUDIT` uses PARTITIONED-CHANGE-06. Pin
-  every original and recheck the bound, exact witness and typed controls.
+  113 original paths, covering 110 distinct byte contents. Recompute both
+  feasible laws and the interior residual. Full standalone replay is running.
 
 - `GL-W45-A03` selects the exact UQ theorem profile from the original
   request and carries the checked law and evidence premises through the
