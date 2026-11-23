@@ -94,13 +94,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-35",
-      "GL-W46-SCI02-CHANGE-36"
+      "GL-W46-SCI02-CHANGE-37"
     ],
-    "exit_evidence": "An owned selected-original study replay used by the native input driver, with selection-first refusal and the original scientific result bound to exact host-selected roles.",
-    "procedure": "Join the exact original role manifest certificate to the full original study checker. Evaluate selection before study checks and preserve both refusal stages. Produce one retained result with the manifest pin, decoded ordered role selection, conditioning scope, exact posterior bands and original mixture. Prove exact selected manifest and calibrated result bindings.",
-    "source": "lean/GeoLean/Validation/AssemblageSelectedOriginalStudy.lean",
-    "task": "GL-W46-SCI02-CHANGE-37"
+    "exit_evidence": "Owned exact result egress for an original study, with JSON controls for source round-trip, reduced rationals, role and history order and zero conditioning.",
+    "procedure": "Render the verified original study as a versioned deterministic JSON report with the exact selected manifest and all roles, ordered taxa and original observation calls, registered histories, both calibrated likelihood endpoints, complementary posterior bands and explicit conditioning and preference. Write probabilities as reduced rational strings and keep zero conditioning visible. Pin the interpretation to the checked result.",
+    "source": "lean/GeoLean/Validation/AssemblageSelectedOriginalStudyReport.lean",
+    "task": "GL-W46-SCI02-CHANGE-38"
   },
   "exact_calibration_binomial_monotonicity": {
     "audit": {
@@ -1971,6 +1970,72 @@
       "Prespecified transfer scope, independent shift controls and actual held-out acquisition and calibration originals."
     ],
     "target": "Prove a finite original joint fossil observation likelihood under an adopted latent distribution and registered shared response. Exact classified and unreported calls constrain terminal outcomes; unknown classifications preserve every compatible class. Keep calibration, specimen and holdout authority and transfer premises explicit."
+  },
+  "selected_original_study_replay": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.CheckedSelectedOriginalStudy.result_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.CheckedSelectedOriginalStudy.result_sources": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.checkSelectedOriginalStudy": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.replaySelectedOriginalStudy_selection_refusal": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "27365ff396f1aa68d59830ffa3640203c6c0d2b0",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageSelectedOriginalStudy.olean PROJECT/lean/GeoLean/Validation/AssemblageSelectedOriginalStudy.lean",
+    "compiled_object_sha256": "sha256:12cd97ea5890fe72c4e9313e1c93c8e01995e4c820a80badc459771828a762d4",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-35",
+      "GL-W46-SCI02-CHANGE-36"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:21c09c3c4fe18f62daddebf01e0e0238511dc9fa812159973a7537bdfe76012f",
+      "diagnostic_sha256": "sha256:5b4f367f259ae9cc1dd7825a295eb665aefbbf56e93bbcfc828cb9344cb108d8",
+      "new_cases": [
+        "exact manifest and original scientific result returned together",
+        "manifest refusal takes precedence over an invalid packet",
+        "valid manifest still rejects a stale underlying packet",
+        "role roster substitution rejected before study",
+        "valid selection does not override stale calibration"
+      ],
+      "passed_controls": 229,
+      "printed_audits": 124,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:9372fec07ed06372989b5a186749b1782bcc2cbab8fea56db240431785e4d5c2"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageSelectedOriginalStudy.lean",
+    "source_sha256": "sha256:01b1bd657a1edf7d3389d00f1aa98a19f210eb3a983c0f08ff8339071ac9e25b",
+    "statement": "Manifest custody and exact role agreement precede original study replay. The retained result carries the selected manifest and decoded ordered roles alongside the original scoped study. The owned check preserves whether refusal was in manifest selection or later study validation.",
+    "task": "GL-W46-SCI02-CHANGE-37"
   },
   "sharp_calibrated_posterior_envelope": {
     "audit": {

@@ -3321,6 +3321,9 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI02-CHANGE-37` uses GL-W46-SCI02-CHANGE-35 and
   GL-W46-SCI02-CHANGE-36. Require manifest agreement before the original
   study, and retain the exact manifest and selected roles with its result.
+- `GL-W46-SCI02-CHANGE-38` uses GL-W46-SCI02-CHANGE-37. Render the exact
+  selected study and source roles as a versioned report with reduced
+  rational values and explicit conditioning and preference.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

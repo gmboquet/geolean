@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageOriginalStudySelection
+import GeoLean.Validation.AssemblageSelectedOriginalStudy
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -1080,6 +1080,30 @@ private def selectedStudyManifest := studyManifest originalStudyFixture.sourceSe
   {originalStudyFixture.references with genealogies := originalStudyFixture.references.genealogies.reverse}}
   selectedStudyManifest.measured selectedStudyManifest = some .selectionMismatch)
 
+private def selectedStudyRefusal (inputs : OriginalStudyInputs) (manifest : Document) :
+    Option SelectedOriginalStudyFailure :=
+  match replaySelectedOriginalStudy inputs selectedStudyManifest.measured manifest {bytes := 65536} with
+  | .ok _ => none
+  | .error reason => some reason
+
+#guard (match replaySelectedOriginalStudy originalStudyFixture selectedStudyManifest.measured
+    selectedStudyManifest {bytes := 65536} with
+  | .error _ => false
+  | .ok reported => decide (reported.manifest = selectedStudyManifest.measured ∧
+    reported.sources = originalStudyFixture.sourceSelection ∧ reported.study.mixture = (0, 1) ∧
+    reported.study.target = (3 / 4, 3 / 4) ∧ reported.study.preference = .targetAbove))
+#guard decide (selectedStudyRefusal {originalStudyFixture with packet := {originalStudyFixture.packet with contents := []}}
+  {selectedStudyManifest with contents := []} = some (.selection .originalMismatch))
+#guard decide (selectedStudyRefusal {originalStudyFixture with packet := {originalStudyFixture.packet with contents := []}}
+  selectedStudyManifest = some (.study (.packet .packetMismatch)))
+#guard decide (selectedStudyRefusal {originalStudyFixture with acquisitions := originalStudyFixture.acquisitions.reverse}
+  selectedStudyManifest = some (.selection .selectionMismatch))
+#guard (let inputs := originalStudyFixture (claim := none)
+  let manifest := studyManifest inputs.sourceSelection
+  match replaySelectedOriginalStudy inputs manifest.measured manifest {bytes := 65536} with
+  | .error (.study (.calibration (.staleSupport (lower, upper) _))) => decide (lower = 1 / 2 ∧ upper = 7 / 8)
+  | _ => false)
+
 #guard decide (upperTailNumerator 3 2 2 3 = 44)
 #guard decide (upperTail 3 0 2 3 = 1)
 #guard decide (upperTail 0 0 2 3 = 1 ∧ upperTail 0 1 2 3 = 0)
@@ -1288,5 +1312,9 @@ private def calibrationRiskSnapshot (assay : Assay) : List ℕ × ℚ :=
 #print axioms CheckedOriginalStudy.result_sound
 #print axioms checkOriginalStudySelection
 #print axioms CheckedOriginalStudySelection.decoded_exact
+#print axioms checkSelectedOriginalStudy
+#print axioms CheckedSelectedOriginalStudy.result_sources
+#print axioms CheckedSelectedOriginalStudy.result_sound
+#print axioms replaySelectedOriginalStudy_selection_refusal
 
 end GeoLean.AssemblageObservationCoarseningFixture
