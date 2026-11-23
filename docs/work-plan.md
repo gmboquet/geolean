@@ -2349,8 +2349,12 @@ formal consumers and preserve original theorem statements and provenance.
   registered scopes with 26 positive checks and 41 typed refusals.
   The artifact closure pins 202 original files.
 - `GL-W44-LANG01-DISCOVERY-SIGNIFICANCE` uses TRACE-LOCAL-AUDIT.
-  Scope separate observed and expected analyses, local and global tail
-  risk, and an independent entity-identification warrant.
+  Eight bounded slices in the statistical program ledger cover exact
+  original hypotheses, search scope, calibration, local and global
+  tails, expected and observed evidence, and entity identification.
+- `GL-W44-LANG01-DISCOVERY-CHANGE-01` uses DISCOVERY-SIGNIFICANCE.
+  Define the frozen original roles, hypothesis, unique complete
+  search roster and expected or observed exposure rules.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
