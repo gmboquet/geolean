@@ -277,6 +277,13 @@ profile. Optimistic sampler diagnostics preserve the original conditional
 scope. Kernel acceptance of a refusal proof records the adverse verdict
 `refused`.
 
+For the partitioned profile, add `--partitioned` and select a fresh output
+directory. The command retains the independently measured fixture candidate,
+the five originals, and the input proof objects. The two accepted proofs
+expose the fixed moment and numerical padding. Each adverse proof names its
+typed refusal. Use `replay_partitioned` and `prove_partitioned_refusal` on
+independently selected application bytes.
+
 ## Registered forward publication
 
 The forward checker reconstructs the separate FEM request and numerical report,
