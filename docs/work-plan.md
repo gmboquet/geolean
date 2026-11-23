@@ -2743,7 +2743,12 @@ formal consumers and preserve original theorem statements and provenance.
   precision or coverage claims and mismatched exact inverse evidence.
 - `GL-W45-PIL01-LOCAL-AUDIT` uses GL-W45-PIL01-CHANGE-10. Recompute
   the exact branch risks and each original width and conditional result.
-  Verify the pinned original closure and the complete GeoLean suite.
+  The independent audit binds 30 fixture paths and 25 predecessor paths.
+  The complete GeoLean suite is in progress.
+- `GL-W45-PIL01-HANDOFF` uses GL-W45-PIL01-LOCAL-AUDIT,
+  GL-W41-A01-HANDOFF and GL-W44-A01-HANDOFF. Select authentic criteria,
+  trajectories, original inverse inputs and applicable joint error
+  warrants for each branch before publishing an issued proof.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
