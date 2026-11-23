@@ -1,12 +1,11 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-A02-CHANGE-08"
+      "GL-W46-A02-CHANGE-09"
     ],
-    "exit_evidence": "Original measured synthetic inputs demonstrate all three outcomes, including the exact source pair and the zero-width common bias.",
-    "procedure": "Build and replay synthetic independently pinned original studies for a two-reading contradiction with a missing third reading, exact closed-endpoint compatibility, and an unavailable required world.",
-    "source": "tests/lean/accept/SharedBiasSource.lean",
-    "task": "GL-W46-A02-CHANGE-09"
+    "exit_evidence": "Observed refusals at both original-document and scientific decision boundaries.",
+    "procedure": "Alter original request and results to test omitted worlds and observations, false decisions and invalid source attributions. Reopen scope, prediction, calibration and interval controls through exact typed guards.",
+    "task": "GL-W46-A02-CHANGE-10"
   },
   "decisive_original_sources": {
     "audit": {
@@ -204,6 +203,30 @@
     "source_sha256": "sha256:c550f8603cba588b020319b3cff09ba3d7d8fafa1470c0c80fd158cff1094f72",
     "statement": "The original request freezes every world, its common bias calibration, and all required original prediction and measurement identities. The approved original report preserves each world, its missing roster, exact signed extremes and the two decisive original roots. The family assessment is computed from those exact checked worlds.",
     "task": "GL-W46-A02-CHANGE-08"
+  },
+  "original_shared_bias_families": {
+    "audit": {
+      "GeoLean.SharedBiasSourceFixture.touching_readings_force_exact_bias": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "7a7fc029a76bed18fdef2d4cc760240642ea2920",
+    "command": "lake env lean -j 1 --tstack=65536 -o W46SharedBiasSourceFixture.olean tests/lean/accept/SharedBiasSource.lean",
+    "depends_on": [
+      "GL-W46-A02-CHANGE-08"
+    ],
+    "diagnostic_sha256": "sha256:010be16744df2b7b0ec4f4d22fcba41a5f7ab7dd6de94f39aeb0580bf78cce46",
+    "object_sha256": "sha256:60b13fe039cc9b4d77ab10d485de4f02ff2f9eb429e7970bf32222ffbc3b0151",
+    "scope": "An exact synthetic original pair admits individual intervals [1,3] and [-2,0] against the same calibrated [-3,3]. Their required world is contradictory even with a missing third observation. A separate original pair touches at exactly bias 1 and yields conditional compatibility. One unavailable world remains open and cannot turn the family pass into a vacuous result.",
+    "source": "tests/lean/accept/SharedBiasSource.lean",
+    "source_sha256": "sha256:11e26f942c8fbefa12621ca95c95d8a6d8ff1eba160296c5eae6f122d5e80151",
+    "task": "GL-W46-A02-CHANGE-09"
   },
   "original_world_context_and_slots": {
     "audit": {
