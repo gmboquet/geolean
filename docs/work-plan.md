@@ -3276,6 +3276,10 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI02-CHANGE-24` uses GL-W46-SCI02-CHANGE-23 and
   GL-W46-SCI01-CHANGE-15. Restrict the shared mixture by one exact affine
   event interval and prove membership for every real mixture fraction.
+- `GL-W46-SCI02-CHANGE-25` uses GL-W46-SCI02-CHANGE-16,
+  GL-W46-SCI02-CHANGE-22 and GL-W46-SCI02-CHANGE-24. Bind each enrolled
+  event restriction to the original joined trials, the two certified
+  dyadic limits and the original exact endmember masses.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

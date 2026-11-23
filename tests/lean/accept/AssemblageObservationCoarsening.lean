@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageCalibrationRisk
+import GeoLean.Validation.AssemblageCalibrationPreimage
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -809,6 +809,18 @@ private def calibrationRiskSnapshot (assay : Assay) : List ℕ × ℚ :=
     == some ([1, 1, 1, 1, 3, 3, 3, 3], 1 / 320)
 #guard decide ((8 : ℚ) * calibrationPerBoundRisk (1 / 20) 4 = 1 / 20)
 
+#guard decide (eventParameterSupport (0, 1) (1 / 4, 3 / 4) (3 / 8, 1 / 2) = (1 / 4, 1 / 2))
+#guard decide (eventParameterSupport (0, 1) (3 / 4, 1 / 4) (3 / 8, 1 / 2) = (1 / 2, 3 / 4))
+#guard decide (eventParameterSupport (1 / 4, 5 / 8) (1 / 2, 1 / 2) (3 / 8, 1 / 2) = (1 / 4, 5 / 8))
+#guard decide (
+  let conflict := eventParameterSupport (0, 1) (1 / 2, 1 / 2) (0, 1 / 4)
+  conflict.2 < conflict.1)
+#guard decide (eventParameterSupport (3 / 8, 7 / 8) (1 / 4, 3 / 4) (3 / 8, 1 / 2) = (3 / 8, 1 / 2))
+#guard decide (eventParameterSupport (0, 1) (1 / 4, 3 / 4) (1 / 2, 1 / 2) = (1 / 2, 1 / 2))
+#guard ((selectedResponse assayOriginal).map (fun response =>
+  let event := (CalibrationSelector.taxonCall 0 .positive).paths response
+  eventParameterSupport (0, 1) (eventEndmembers event) (5 / 16, 7 / 16))) == some (1 / 4, 3 / 4)
+
 #print axioms callsMatch_exact
 #print axioms observed_unreported
 #print axioms observed_negative
@@ -886,5 +898,7 @@ private def calibrationRiskSnapshot (assay : Assay) : List ℕ × ℚ :=
 #print axioms calibrationPerBoundRisk_valid
 #print axioms calibrationPerBoundRisk_budget
 #print axioms calibrationPerBoundRisk_exact
+#print axioms eventParameterSupport_exact
+#print axioms eventParameterSupport_feasible
 
 end GeoLean.AssemblageObservationCoarseningFixture

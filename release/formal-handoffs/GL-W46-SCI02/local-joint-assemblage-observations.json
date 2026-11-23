@@ -46,13 +46,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-23",
-      "GL-W46-SCI01-CHANGE-15"
+      "GL-W46-SCI02-CHANGE-16",
+      "GL-W46-SCI02-CHANGE-22",
+      "GL-W46-SCI02-CHANGE-24"
     ],
-    "exit_evidence": "One owned event-fit restriction with an exact real membership theorem, executable rational endpoints and visible incompatibility.",
-    "procedure": "Compose the existing exact affine closed-band restriction with the two event endmember masses and the exact event probability interval. Use the existing support as the admitted domain. Prove the exact set of real shared fractions and test positive, negative and flat slopes, clipped supports, singleton equality and empty conflict.",
-    "source": "lean/GeoLean/Validation/AssemblageCalibrationPreimage.lean",
-    "task": "GL-W46-SCI02-CHANGE-24"
+    "exit_evidence": "A source-linked event replay with the adopted original event identity and measured trial roster in its type, exact computed calibration interval, and a named property for its shared-fraction restriction.",
+    "procedure": "For every selected event in the exact adopted roster, build an owned record from the original joined reference trials. Derive and retain the event identity, exact opportunity and certain counts, both original endmember masses, the two directed dyadic inversions at the shared per-bound risk, and the resulting exact support restriction. Run controls against the same enrolled event with precise, ambiguous and missing-truth readings.",
+    "source": "lean/GeoLean/Validation/AssemblageCalibrationEventReplay.lean",
+    "task": "GL-W46-SCI02-CHANGE-25"
   },
   "exact_calibration_binomial_monotonicity": {
     "audit": {
@@ -328,6 +329,54 @@
     "source_sha256": "sha256:c3c330cab99945f22531f553418b1b9651614406835d2d469bd33ef625ed8932",
     "statement": "The exact event interval uses the dyadic inversion for the feasible certain-hit count and the complement of the dyadic inversion for the feasible certain-exclusion count. The zero-count convention is explicit and positive counts retain their adjacent brackets. Both exact rational endpoints are in the unit interval.",
     "task": "GL-W46-SCI02-CHANGE-22"
+  },
+  "exact_calibration_event_parameter_preimage": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.eventParameterSupport_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.eventParameterSupport_feasible": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "50ba5cae7aaf7a2e09250fb3dc938fbd20e881e5",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageCalibrationPreimage.olean PROJECT/lean/GeoLean/Validation/AssemblageCalibrationPreimage.lean",
+    "compiled_object_sha256": "sha256:d923ba6a02f14930bbfc7151d8a33bbed794e6440d7d818562ec78b55acf26b0",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-23",
+      "GL-W46-SCI01-CHANGE-15"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:bdf6e08ee4547247eb82bce1be94c8fc15864b2f7d6bd717ec41561d80e44b54",
+      "diagnostic_sha256": "sha256:c939bfc79a85d41c8d4cdc4261dfdcee632cad5d46af30abbb629a7501f7d125",
+      "new_cases": [
+        "positive and negative affine slopes",
+        "flat compatible and flat conflicting event",
+        "previous support clipping",
+        "singleton equality",
+        "original decoded event endmember masses"
+      ],
+      "passed_controls": 160,
+      "printed_audits": 79,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:e47e296d9d6b6217dfbefbc32aeff8e7b17568f9fc06325840b658fc3aae0db3"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageCalibrationPreimage.lean",
+    "source_sha256": "sha256:3a5aba77e6958c01a1995a9fc0626fc1ef37d21c8c519658f40133c184e9c862",
+    "statement": "A shared real mixture fraction is in the exact rational restricted interval precisely when it was in the previous support and its convex mixture of the two original event masses is in the observed probability interval. Ordered rational endpoints are equivalent to feasibility over real fractions, including a singleton.",
+    "task": "GL-W46-SCI02-CHANGE-24"
   },
   "exact_calibration_initial_dyadic_bracket": {
     "audit": {
