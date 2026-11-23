@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W45-PIL01-CHANGE-03"
+      "GL-W45-PIL01-CHANGE-04"
     ],
-    "exit_evidence": "An audited inverse precision theorem and typed failure for foreign receipt, target or conditional order selection.",
-    "procedure": "Select the exact original mode-order receipt and its prior, mode, direction and target from each approved row. Project the original conditional probability interval and preserve zero normalizers separately from unresolved ones. Compose the fixed width with the selected posterior conditional probability theorem.",
-    "source": "lean/GeoLean/UQ/PilotInversePrecision.lean",
-    "task": "GL-W45-PIL01-CHANGE-04"
+    "exit_evidence": "An audited checked projection for each registered forward scope and typed refusal for substituted original documents or an invented precision interval.",
+    "procedure": "Reopen each original forward source, request, law and pushforward. Match the independently selected candidate, scope, exact original identities and risk role roster. Bind the observed enclosure to the decoded certified interval, with coverage taken from the selected branch risk report.",
+    "source": "lean/GeoLean/UQ/PilotForwardEvidence.lean",
+    "task": "GL-W45-PIL01-CHANGE-05"
   },
   "exact_pilot_roster": {
     "audit": {
@@ -50,6 +50,47 @@
     "task": "GL-W45-PIL01-CHANGE-02"
   },
   "format": "geolean-local-development-handoff/1",
+  "original_conditional_inverse_precision": {
+    "audit": {
+      "GeoLean.UQ.PilotInversePrecision.Certificate.conditional_precision": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PilotInversePrecision.Certificate.original_order_claim": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "7d399b03001a8bc5fed388d3fb6d1bdc53008390",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W45PilotInversePrecision.olean PROJECT/lean/GeoLean/UQ/PilotInversePrecision.lean",
+    "compiled_object_sha256": "sha256:59a9dc5db264acd5096e802f1c434b9fef8c327c7863fdbf5103cd956a73f46a",
+    "depends_on": [
+      "GL-W45-PIL01-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/UQ/PilotInversePrecision.lean",
+    "source_sha256": "sha256:59fb304f12bdb49ea67d646b5e9bcd02a9c2de7aece73025d17a41d7031c666d",
+    "statement": "The selected candidate, request, report, warrant and normalized order target must match a retained original prior, labelled mode and signed direction. The exact conditional posterior band is projected to the utility width check. The theorem obtains a positive selected mode and an enclosure of its true order probability under the original law when the error warrants apply. Certain zero and unresolved normalizers remain on the original retained entry.",
+    "task": "GL-W45-PIL01-CHANGE-04",
+    "updated_scope": {
+      "binds": [
+        "inverse target",
+        "order direction"
+      ],
+      "compiled_object_sha256": "sha256:a6251179575da98c4723c27b60d59ddb3af7b26fe0b5c6c4f71be7cc6c6c627a",
+      "sha256": "sha256:c6d7fdc301e9d93c32a7f8d42a9661ceb59e95dc7999ce3b2b0f9f7dc8c484a5",
+      "source": "lean/GeoLean/UQ/PilotUncertaintyUtility.lean"
+    }
+  },
   "scale_specific_precision": {
     "audit": {
       "GeoLean.UQ.PilotUncertaintyUtility.evaluate_forward_adverse_iff": {
