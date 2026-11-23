@@ -2546,10 +2546,14 @@ formal consumers and preserve original theorem statements and provenance.
   `GL-W10-A01-HANDOFF` pins the shared W09 proof and supplies the fixed
   replay to `GEOLEAN-IN-W10-A01`.
   [W10 formal handoff](../release/formal-handoffs/GL-W10-A01/bernoulli-enclosure-handoff.json)
-- `GL-W11-A01` has a fresh kernel proof for the fixed 16-draw product
-  Bernoulli coverage and controls for stale parameters and tail witnesses.
-  Its handoff must check compatibility with W04.
-  [Fixed Bernoulli proof](../release/formal-handoffs/GL-W11-A01/fixed-bernoulli-tail.json)
+- `GL-W11-A01` proves the fixed 16-draw and retained 10,000-draw
+  product Bernoulli guarantees in Lean. The original packet and the
+  small-count case replay with empty assumption lists. Six changed
+  cases elaborate and pass their pointwise and exponential subproofs
+  independently, then fail the exact coverage binding. The handoff
+  checks the published W04 typing signatures and imports and pins the
+  retained W12 Taylor witness.
+  [W11 formal handoff](../release/formal-handoffs/GL-W11-A01/bounded-mean-handoff.json)
 - `GL-W12-A01` proves the retained Taylor lower bound and binds its exact
   argument and lower bound to the fixed count, support, radius and risk.
   The named fixtures check degree zero, the exact partial sum and all four
