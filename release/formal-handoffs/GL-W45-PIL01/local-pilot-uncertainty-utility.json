@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W45-PIL01-CHANGE-02"
+      "GL-W45-PIL01-CHANGE-03"
     ],
-    "exit_evidence": "A checked joint output theorem for one structural history and prior, with shared event witnesses charged once.",
-    "procedure": "Compose all registered forward paths under the same selected interpretation, retaining every input marginal and using one union of original failure events. Prove a joint simultaneous coverage lower bound without multiplying marginal success probabilities.",
-    "source": "lean/GeoLean/UQ/PilotJointForward.lean",
-    "task": "GL-W45-PIL01-CHANGE-03"
+    "exit_evidence": "An audited inverse precision theorem and typed failure for foreign receipt, target or conditional order selection.",
+    "procedure": "Select the exact original mode-order receipt and its prior, mode, direction and target from each approved row. Project the original conditional probability interval and preserve zero normalizers separately from unresolved ones. Compose the fixed width with the selected posterior conditional probability theorem.",
+    "source": "lean/GeoLean/UQ/PilotInversePrecision.lean",
+    "task": "GL-W45-PIL01-CHANGE-04"
   },
   "exact_pilot_roster": {
     "audit": {
@@ -115,6 +115,61 @@
       "Adopted scientific outputs and traces on each joint law, matched original conditional posterior data and independently established numerical, coupling, observation and surrogate error warrants."
     ],
     "target": "Forward enclosure and conditional inverse precision at every selected output support and scale, separately for each active structural history, prior and chronology mode."
+  },
+  "simultaneous_forward_coverage": {
+    "audit": {
+      "GeoLean.UQ.PilotJointForward.all_outputs_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PilotJointForward.dependent_pilot_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PilotJointForward.jointlyEnclosed_measurable": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PilotJointForward.shared_failure_charged_once": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "175fd552bf922f26cd6e643710998eac9b690493",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W45PilotJointForward.olean PROJECT/lean/GeoLean/UQ/PilotJointForward.lean",
+    "compiled_object_sha256": "sha256:289f5825dc3bb877910de1619e7cd027d7729b59f0918e50082e7631d768c5c3",
+    "depends_on": [
+      "GL-W45-PIL01-CHANGE-02"
+    ],
+    "forward_path_predecessor": {
+      "declaration": "good_execution_enclosed_of_uses",
+      "sha256": "sha256:c3dcea7de9886041af7fb5fefb19cc0d775dc8aa751cd0abe6750c6e25c7467f",
+      "source": "lean/GeoLean/UQ/ForwardJointExecution.lean"
+    },
+    "source": "lean/GeoLean/UQ/PilotJointForward.lean",
+    "source_sha256": "sha256:5628ef2c2d0d5879dd4ffb7fee3cc617760c24e2ffd5e7f87ffce98d79adf401",
+    "statement": "A registered branch on one joint law retains every actual input marginal and all output enclosures. The exact roster controls the shared union of events and unique original event digests. The simultaneous guarantee charges each digest once and uses no independent-product premise.",
+    "task": "GL-W45-PIL01-CHANGE-03"
   },
   "task": "GL-W45-PIL01-SCOPE"
 }

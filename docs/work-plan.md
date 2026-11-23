@@ -2715,9 +2715,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-PIL01-CHANGE-02` uses GL-W45-PIL01-CHANGE-01. The checked
   roster keeps each frozen criterion and scope in order. One adverse row
   makes the family adverse. Every row must pass for family usefulness.
-- `GL-W45-PIL01-CHANGE-03` uses GL-W45-PIL01-CHANGE-02. Compose the
-  forward paths on one joint law per alternative. Use one union of
-  original failure events and retain the simultaneous coverage bound.
+- `GL-W45-PIL01-CHANGE-03` uses GL-W45-PIL01-CHANGE-02. The joint
+  branch theorem retains every input marginal and simultaneous output
+  enclosure on one law. It charges each original event digest once.
+- `GL-W45-PIL01-CHANGE-04` uses GL-W45-PIL01-CHANGE-03. Bind the
+  inverse precision decision to the selected original mode-order proof.
+  Keep certain zero and unresolved normalizers separately inspectable.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

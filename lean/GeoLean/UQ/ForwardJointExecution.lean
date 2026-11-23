@@ -57,7 +57,8 @@ variable {inputLaw : Measure (Input packet)} {input : Ω → Input packet} {trac
 
 /-- A single event may support several local increments. Success of every
 retained role suffices for the final enclosure under that same execution. -/
-theorem good_execution_enclosed (valid : packet.Valid) (rolesExact : roles.Matches declared)
+theorem good_execution_enclosed_of_uses (valid : packet.Valid)
+    (rolesUsed : ∀ event ∈ roles.events, event ∈ declared.uses)
     (selected : Interpretation (Ω := Ω) declared)
     (application : Application packet roles selected inputLaw input trace) :
     (eventUnion selected.event declared.uses)ᶜ ⊆ (trace 6) ⁻¹' (certified packet) := by
@@ -65,7 +66,7 @@ theorem good_execution_enclosed (valid : packet.Valid) (rolesExact : roles.Match
   have noFailure {original : SourceIndex} (enrolled : original ∈ roles.events) :
       world ∉ selected.event original := by
     intro failed
-    exact successful ⟨original, rolesExact.1.symm ▸ enrolled, failed⟩
+    exact successful ⟨original, rolesUsed original enrolled, failed⟩
   have exactInput : reference packet (input world) ∈ computed packet := by
     by_contra outside
     exact noFailure List.mem_cons_self (application.reference_failure outside)
@@ -74,6 +75,12 @@ theorem good_execution_enclosed (valid : packet.Valid) (rolesExact : roles.Match
   · intro i
     apply application.channel_error i world
     exact noFailure (List.mem_cons_of_mem _ (List.mem_ofFn.mpr ⟨i, rfl⟩))
+
+theorem good_execution_enclosed (valid : packet.Valid) (rolesExact : roles.Matches declared)
+    (selected : Interpretation (Ω := Ω) declared)
+    (application : Application packet roles selected inputLaw input trace) :
+    (eventUnion selected.event declared.uses)ᶜ ⊆ (trace 6) ⁻¹' (certified packet) :=
+  good_execution_enclosed_of_uses valid (fun _ event => rolesExact.1.symm ▸ event) selected application
 
 theorem dependent_output_coverage (valid : packet.Valid) (rolesExact : roles.Matches declared)
     (riskValid : declared.Valid) (selected : Interpretation (Ω := Ω) declared)
