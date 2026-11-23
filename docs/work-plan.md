@@ -2631,7 +2631,9 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-SCI01-CHANGE-01` uses GL-W45-SCI01-SCOPE. Intersect the
   original and numerical mass enclosures and check the shared normalizer
   before issuing an order probability.
-- `GL-W45-SCI01-CHANGE-02` uses GL-W45-SCI01-CHANGE-01. Tie the
+- `GL-W45-SCI01-CHANGE-02A` uses GL-W45-SCI01-CHANGE-01. Rebuild
+  the original affine coverage, prior lookup and finite box constraints.
+- `GL-W45-SCI01-CHANGE-02` uses GL-W45-SCI01-CHANGE-02A. Tie the
   projection to the original labelled mixture, prior and clock pair.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves

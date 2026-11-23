@@ -97,8 +97,8 @@ private theorem axis_satisfies {n : Nat} (x : Fin n → ℝ) (j : Fin n) (a b : 
     Satisfies x (axisRow j a b) ↔ (a : ℝ)*x j ≤ (b : ℝ) := by
   have term (k : Fin n) : (entry (axisRow j a b).coeffs k : ℝ)*x k =
       if k = j then (a : ℝ)*x k else 0 := by
-    by_cases same : k = j <;> simp [axisRow,entry,List.getElem?_ofFn,same]
-  change ((∑ k, (entry (axisRow j a b).coeffs k : ℝ)*x k) ≤ (b : ℝ)) ↔ _
+    by_cases same : k = j <;> simp [axisRow, entry, same]
+  change ((∑ k : Fin n, (entry (axisRow j a b).coeffs k : ℝ)*x k) ≤ (b : ℝ)) ↔ _
   simp only [term,Finset.sum_ite_eq',Finset.mem_univ,if_true]
 
 theorem box_prior_iff {n} (box : Fin n → Band) (extra : List Row) (x : Fin n → ℝ) :

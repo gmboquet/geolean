@@ -1926,7 +1926,8 @@
     "lean/GeoLean/UQ/CalibratedHistoryOriginals.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedHistoryOriginals.lean",
       "upstream_sha256": "3981534ed9b1a36c4da980128bf80dc7593f182c3b9ff5c1716b04564c931248",
-      "standalone_sha256": "81f933b14e64fab31a77580fb1434f1e18b0ae498f96d61c974c9986c8e8800b"
+      "standalone_sha256": "058383c5aed2129e1f3a8a9b65a2b4680f934a99878879cb3a2be9b576aa479f",
+      "adaptation": "Pin finite axis indices in the original box-prior proof."
     },
     "lean/GeoLean/UQ/CalibratedJointPredictionMeasure.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedJointPredictionMeasure.lean",
@@ -1989,7 +1990,8 @@
     "lean/GeoLean/UQ/CalibratedPosteriorStudyBounds.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPosteriorStudyBounds.lean",
       "upstream_sha256": "c04c1a0486c533daab332ec1486c9e85cc8f966dae18a3a26952bde9395291d9",
-      "standalone_sha256": "5aa70c866655f1e2b77b238fbe4d55da3031f42d4f42c5dd64657dd396d22661"
+      "standalone_sha256": "d513c7fc7c9f797cba614dec902870470dfd8092725fb3c661acc1eea638c37c",
+      "adaptation": "Use the exact named prior lookup and conditional target equality under the pinned Lean syntax."
     },
     "lean/GeoLean/UQ/CalibratedPredictiveMeasure.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPredictiveMeasure.lean",
@@ -1999,7 +2001,8 @@
     "lean/GeoLean/UQ/CalibratedProjection.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedProjection.lean",
       "upstream_sha256": "848ed69bc35d28e9d02753b33d7c6ce6e56fe645e9f1106164777c1221a94f23",
-      "standalone_sha256": "77a52d9d66f9e5aebb4b98c28979e4403febcece4a427072dcb90657f6529ced"
+      "standalone_sha256": "ba91ce4b33601f93967bdc9516bc4f6f5e7b0eb91f7726867a46b01222990220",
+      "adaptation": "Preserve the exact affine halfspaces and checked branch disjunction under the pinned Lean syntax."
     },
     "lean/GeoLean/UQ/CalibratedReadingEnvelope.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedReadingEnvelope.lean",

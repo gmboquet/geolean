@@ -58,7 +58,9 @@ theorem fits_band {n : Nat} (rs : List Row) (s : Sensor) (b : Interval) (x : Fin
   simp only [fits_mem, List.forall_mem_append]
   apply and_congr_right
   intro _
-  simp [bandRows, dot_neg, inside, value] <;> constructor <;> rintro ⟨h, k⟩ <;> constructor <;> linarith
+  simp only [bandRows, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]
+  simp only [dot_neg, inside, value, Rat.cast_sub]
+  constructor <;> rintro ⟨lower, upper⟩ <;> constructor <;> linarith
 
 private theorem exists_cons {α : Type} (p : α → Prop) (a : α) (as : List α) :
     (∃ b ∈ a :: as, p b) ↔ p a ∨ ∃ b ∈ as, p b := by
@@ -164,7 +166,8 @@ private def checkBands (n : Nat) (rs : List Row) (o : ℚ) (c : List ℚ) (r : �
     let tail ← checkBands n rs o c r ss s child bs ts
     return ⟨head.val ++ tail.val, by
       intro y
-      rw [covers_append, head.property y, tail.property y, exists_cons]⟩
+      rw [covers_append, head.property y, tail.property y]
+      exact (exists_cons (fun band => possible n (rs ++ bandRows s band) o c r ss y) b bs).symm⟩
   | _, _ => none
   termination_by structural bands _ => bands
 
