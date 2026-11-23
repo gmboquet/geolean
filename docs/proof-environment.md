@@ -1198,6 +1198,26 @@ are carried in the graph. Attachment-byte custody and installed SciCert
 validation require their own evidence.
 [W06 formal handoff](../release/formal-handoffs/GL-W06/exact-method-handoff.json)
 
+### Original variational targets and worlds
+
+```sh
+"$LAKE" build +GeoLean.Scientific.VariationalTargetSource
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/VariationalTargetModes.lean
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/VariationalTargetSignatures.lean
+```
+
+The resolver checks the original target and request against the selected
+model, output dimension, mode and witness names. The typed witness supplies
+existence and, in unique mode, uniqueness over the actual model output
+image. The original world carries its ordered, resolved assumptions.
+A separate approval binds its named nonemptiness witness to an actual
+realization of the same model. The verifier supplies the measured source
+and denotation digests, model lookup, typed output map and independent
+world approval. The fixture uses a mathematical zero-form model and a
+local approval predicate. Physical interpretation of a selected model
+and world requires independently approved originals.
+[Original target and world replay](../release/formal-handoffs/GL-W38-A02/local-original-target-and-world.json)
+
 ## Original composed proof programs
 
 `GeoLean.Proof.Replay.replay` reads the original `scicert-proof-program/0.5`

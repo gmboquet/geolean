@@ -635,9 +635,24 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A02-AUDIT` checks five explicit mathematical signatures and
   four scoped fixtures for target mode, nonvacuity, and world realization.
   [Variational signature checks](../tests/lean/accept/VariationalTargetSignatures.lean)
-- `GL-W38-A02-HANDOFF` remains open for the W04 upstream handoff,
-  independently established physical interpretation, and matching
-  original-candidate evidence.
+- `GL-W38-A02-CHANGE-06` depends on CHANGE-05. The original target
+  and request select the exact model, output unit and named mode
+  witnesses. Witnesses must prove the claim over the actual model
+  output image.
+- `GL-W38-A02-CHANGE-07` depends on CHANGE-06. The original world
+  keeps the ordered assumption meanings and declared authority. An
+  independently checked realization of the same model reaches a
+  member of the exact requested output image.
+- `GL-W38-A02-CHANGE-08` depends on CHANGE-07 and
+  `GL-W04-A01-AUDIT`. The original identity output admits distinct
+  values in set-valued mode, and the constant output admits a unique
+  zero. The fixture refuses a unique claim for the identity output,
+  foreign model and witness bindings, a changed unit or request,
+  and default or independently unchecked worlds.
+  [Original target and world replay](../release/formal-handoffs/GL-W38-A02/local-original-target-and-world.json)
+- `GL-W38-A02-HANDOFF` has matching W04 imports. It still requires
+  the installed candidate's original model, typed output map and
+  independently approved physical world and witness.
 - `GL-W38-A03-SCOPE` selects model-defined output-set transport in
   `Scientific/VariationalTransport.lean`. The input is the checked
   variational form, load, inverse map, and scalar output compatibility.
@@ -814,6 +829,10 @@ formal consumers and preserve original theorem statements and provenance.
   `GL-W38-A01-CHANGE-91`. The vector and tensor rows include both
   original-byte decoders and their exact typing proofs. The compiled
   matrix matches all 156 names across the 21 rows.
+- `GL-W38-A04-CHANGE-41` depends on CHANGE-40 and
+  `GL-W38-A02-CHANGE-08`. The target and world rows now include the
+  original selection proofs and the exact output reached by a checked
+  realization. The compiled matrix resolves 163 names across 21 rows.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)
