@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageCalibratedLikelihood
+import GeoLean.Validation.AssemblageCalibratedConditioning
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -355,6 +355,7 @@ private inductive LineageResult
   | calibrationIncompatible (adverse : List String)
   | calibrated (support : ℚ × ℚ) (conditioning : ℚ)
   | likelihoodEndpoints (lower upper : LikelihoodPoint)
+  | conditioning (scope : ConditioningScope)
   | calibrationRejected (reason : CalibratedOriginalFailure)
   deriving DecidableEq
 
@@ -367,6 +368,7 @@ private inductive ReferenceAnalysis
   | assessment
   | calibrated
   | likelihood
+  | conditioning
 
 private inductive AncestryControl
   | exact
@@ -690,7 +692,7 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
                                     constraint.counts, constraint.probabilityBand)
                                 return .eventBatch (calibrationPerBoundRisk result.plan.val.risk batch.events.length)
                                   events batch.incompatibleIds
-                          | some .calibrated | some .likelihood =>
+                          | some .calibrated | some .likelihood | some .conditioning =>
                             match checkCalibratedOriginal closure with
                             | .error reason => return .calibrationRejected reason
                             | .ok calibrated =>
@@ -698,6 +700,9 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
                               | some .likelihood =>
                                 let points := calibrated.likelihoodEndpoints
                                 return .likelihoodEndpoints points.1 points.2
+                              | some .conditioning =>
+                                let points := calibrated.likelihoodEndpoints
+                                return .conditioning (conditioningScope points.1 points.2)
                               | _ => return .calibrated calibrated.batch.mixtureSupport replay.result.conditioningMass
                           | none =>
                             let snapshot := joined.rows.map fun row =>
@@ -891,6 +896,10 @@ private def zeroLowerAssay : String :=
   (assayOriginal.replace r#""1/2", "1/4""# r#""0/1", "1/4""#).replace
     r#""1/4", "1/2""# r#""3/4", "1/2""#
 
+private def zeroUpperAssay : String :=
+  (assayOriginal.replace r#""1/2", "1/4""# r#""1/2", "0/1""#).replace
+    r#""1/4", "1/2""# r#""1/4", "3/4""#
+
 #guard decide (calibrationStudyReplay .exact .likelihood (some ("0/1", "1/1")) =
   some (.likelihoodEndpoints ⟨0, 3 / 8, 1 / 8, 3 / 16, 1 / 16⟩ ⟨1, 3 / 16, 1 / 16, 3 / 32, 1 / 32⟩))
 #guard decide (calibrationStudyReplay .replicatedPositive .likelihood (some ("0/1", "7171/8192")) =
@@ -903,6 +912,18 @@ private def zeroLowerAssay : String :=
     decide (lower.conditioning = 0 ∧ upper.conditioning = 1 / 8) &&
       !lower.positiveConditioning && upper.positiveConditioning
   | _ => false)
+
+#guard decide (calibrationStudyReplay .exact .conditioning (some ("0/1", "1/1")) =
+  some (.conditioning .throughout))
+#guard decide (calibrationStudyReplay .replicatedPositive .conditioning (some ("0/1", "7171/8192")) =
+  some (.conditioning .throughout))
+#guard decide (calibrationStudyReplay .exact .conditioning (some ("0/1", "1/1")) "positive" zeroLowerAssay =
+  some (.conditioning .zeroLower))
+#guard decide (calibrationStudyReplay .exact .conditioning (some ("0/1", "1/1")) "positive" zeroUpperAssay =
+  some (.conditioning .zeroUpper))
+#guard decide (
+  let point : LikelihoodPoint := ⟨1 / 2, 1, 1, 1 / 2, 1 / 2⟩
+  conditioningScope point point = .throughout ∧ blend point.fraction point.fraction (1 / 3) = point.fraction)
 
 #guard decide (upperTailNumerator 3 2 2 3 = 44)
 #guard decide (upperTail 3 0 2 3 = 1)
@@ -1091,5 +1112,10 @@ private def calibrationRiskSnapshot (assay : Assay) : List ℕ × ℚ :=
 #print axioms likelihoodAt_affine
 #print axioms conditioningAt_affine
 #print axioms likelihoodAt_registered
+#print axioms fraction_as_blend
+#print axioms likelihoodAt_masses_nonnegative
+#print axioms conditioningScope_exact
+#print axioms CheckedCalibratedOriginal.endpoint_mass_nonnegative
+#print axioms CheckedCalibratedOriginal.conditioning_scope_nonempty
 
 end GeoLean.AssemblageObservationCoarseningFixture

@@ -3301,6 +3301,9 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI02-CHANGE-31` uses GL-W46-SCI02-CHANGE-30. Certify exactly
   where conditioning is positive on the calibrated band, including
   singleton support and a zero-conditioning endpoint.
+- `GL-W46-SCI02-CHANGE-32` uses GL-W46-SCI02-CHANGE-31. Prove sharp
+  posterior bounds from the positive-conditioning endpoints and retain
+  exact endpoint witnesses, including the one-endpoint case.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
