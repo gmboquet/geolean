@@ -1,13 +1,64 @@
 {
-  "continuation": {
+  "archive_horizon_alternatives": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.AgeConstraint.compareHorizon_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.AgeConstraint.parameterSupport_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "b8f6ee7928c02ddc1200ccd6fc124c963de0b169",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlHorizonComparison.olean PROJECT/lean/GeoLean/Validation/DatedControlHorizonComparison.lean",
+    "compiled_object_sha256": "sha256:097fa167de5142bde6ed6b5712ed3d0229ff51cfd9339406aa6ed386d426c8b7",
     "depends_on": [
       "GL-W46-SCI01-CHANGE-10",
       "GL-W46-SCI01-CHANGE-14"
     ],
-    "exit_evidence": "Mode-specific possible archived parameter support, adverse empty support, or unresolved status with source and mode order retained.",
-    "procedure": "Join each verified deposition alternative to the checked archive horizon at its registered location and history. Intersect the original affine parameter support with each applicable age constraint and derive exact compatibility and an adverse result for an empty intersection. Keep missing dates and mixed provenance unresolved in the age comparison.",
+    "fixture": {
+      "compiled_object_sha256": "sha256:c26e60ad9d793fad7b5be2359c09dfac07a2ff66b4da0a18cc9cc91f55c42eaf",
+      "diagnostic_sha256": "sha256:6245072921bda93be247b9d8950a73a3cd708e8598dfca90f126059ba537a956",
+      "new_cases": [
+        "original archived in-situ window and adverse alternative",
+        "bounded reworking",
+        "mixed unresolved",
+        "explicit absence",
+        "negative slope",
+        "singleton boundary",
+        "flat possible",
+        "flat adverse"
+      ],
+      "passed_controls": 34,
+      "printed_audits": 10,
+      "source": "tests/lean/accept/DatedControlReading.lean",
+      "source_sha256": "sha256:548d4dcb07c6eb20a4586a8151fd5318d5931311d232b9007f5c18726d2b1b51"
+    },
     "source": "lean/GeoLean/Validation/DatedControlHorizonComparison.lean",
+    "source_sha256": "sha256:881894813bed538ccf9a94b9ac753d06f11fc5a62ace4d6623c99c72b39257b4",
+    "statement": "For each original dated deposition alternative, the selected archive, history and enrolled horizon supply the affine calendar age and original parameter interval. The rational closed intersection is exact for every real parameter. Empty, unresolved, and absent alternatives remain distinct.",
     "task": "GL-W46-SCI01-CHANGE-15"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-06",
+      "GL-W46-SCI01-CHANGE-15"
+    ],
+    "exit_evidence": "An exact signed common-bias interval per eligible archived alternative, with a theorem reconstructing material, apparent-age, laboratory and reservoir witnesses.",
+    "procedure": "At a proposed common archive parameter, derive the exact allowed systematic correction for each in-situ or bounded reworked date alternative. Derive the material interval from the exact sampled affine age and signed lead. Finish the interval elimination against the original apparent age, laboratory and reservoir intervals. Preserve any unsupported mechanism separately.",
+    "source": "lean/GeoLean/Validation/DatedControlHorizonSystematic.lean",
+    "task": "GL-W46-SCI01-CHANGE-16"
   },
   "deposition_mechanism": {
     "audit": {
