@@ -1279,6 +1279,26 @@ recomputed. The sealed flag is checked as part of the recorded arithmetic.
 Run provenance and installed SciCert qualification have separate gates.
 [W10 formal handoff](../release/formal-handoffs/GL-W10-A01/bernoulli-enclosure-handoff.json)
 
+### Fixed-count product Bernoulli coverage
+
+```sh
+"$LAKE" build +GeoLean.BoundedMean +GeoLean.Wire.Scientific.Methods.MethodConstruction
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/FixedBernoulliTail.lean
+python3 tools/replay_bounded_mean.py --lake "$LAKE" --destination /path/to/new/w11-replay
+```
+
+The replay measures the original 10,000-draw packet and reconstructs its
+selected coverage proof from the original bytes. It also replays a
+16-draw variant. Both proofs have empty assumption lists in the typed
+graph. The six controls change the count, support width, radius, risk,
+Taylor argument or Taylor lower bound. Every altered packet reaches
+typed selection, and both premises replay separately before the
+coverage rule refuses the changed obligation. The kernel fixture proves
+the corresponding guarantees for every conforming trace under the
+specified product law. Field sampling and installed SciCert validation
+require separate evidence.
+[W11 formal handoff](../release/formal-handoffs/GL-W11-A01/bounded-mean-handoff.json)
+
 ### Exact Taylor witnesses
 
 ```sh
