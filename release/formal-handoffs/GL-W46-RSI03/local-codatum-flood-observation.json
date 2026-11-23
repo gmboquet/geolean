@@ -56,12 +56,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI03-CHANGE-06"
+      "GL-W46-RSI03-CHANGE-07"
     ],
-    "exit_evidence": "Prospective source scope with ordered exact geometry and original provenance roots before opening observations.",
-    "procedure": "Decode the exact prospective chart, datum, clock, measured time coordinate, SI units, mesh and target scope. Validate the full named patch roster, positive resolutions and areas and exact cell area accounting.",
-    "source": "lean/GeoLean/Validation/CoDatumFloodPlan.lean",
-    "task": "GL-W46-RSI03-CHANGE-07"
+    "exit_evidence": "Verified original run and output selection available before held-out observations are opened.",
+    "procedure": "Reopen the independently measured original hydraulic run receipt and compare its plan, model, scope, workload and implementation output to the selected original identities and prospective chronology.",
+    "source": "lean/GeoLean/Validation/CoDatumFloodRun.lean",
+    "task": "GL-W46-RSI03-CHANGE-08"
   },
   "domain_extent": {
     "audit": {
@@ -118,6 +118,29 @@
     "source_sha256": "sha256:f3f3f639c41746a6c3ce6bda7fbeb1a078424c912aa1619bd6e0662f98a2500c",
     "statement": "Every point on the support meeting the frozen threshold gives full inundation area. Strictly subthreshold upper endpoints prove zero wet area. A missing depth with positive threshold retains the whole possible area. The conditional measure theorem permits nonconstant physical depth on the patch.",
     "task": "GL-W46-RSI03-CHANGE-03"
+  },
+  "prospective_survey_scope": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.CheckedPlan.cell_area": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "0feee59151359db931b0f10631053d523beeff76",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CoDatumFloodPlan.olean PROJECT/lean/GeoLean/Validation/CoDatumFloodPlan.lean",
+    "compiled_object_sha256": "sha256:43c846ab70b0ba56567cba01b9c04103e0531ff3c4ad0c1b3b4621ed89c79589",
+    "depends_on": [
+      "GL-W46-RSI03-CHANGE-06"
+    ],
+    "source": "lean/GeoLean/Validation/CoDatumFloodPlan.lean",
+    "source_sha256": "sha256:2c93844e0a5a92cd6b3a45e8bf30465130565a614ce65f1c131ad571361e6696",
+    "statement": "Preflight matches the independent original selection for a fixed candidate, model, mesh, target map, frame, datum, clock and instantaneous threshold in SI units. Admitted named patches are unique with positive areas and resolutions and exactly cover the nominal area declared by their cell.",
+    "task": "GL-W46-RSI03-CHANGE-07"
   },
   "same_law_codatum_covariance": {
     "audit": {
