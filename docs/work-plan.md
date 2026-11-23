@@ -3086,9 +3086,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI01-CHANGE-08` uses GL-W46-SCI01-CHANGE-07. The
   original calibration binds the exact authorized calendar axis, curve
   alternatives and separate signed correction evidence.
-- `GL-W46-SCI01-CHANGE-09` uses GL-W46-SCI01-CHANGE-08. Reopen the
-  exact physical mechanism, including a bounded reworking lead or the
-  complete source mixture roster when adopted.
+- `GL-W46-SCI01-CHANGE-09` uses GL-W46-SCI01-CHANGE-08. The original
+  mechanism binds the same specimen and horizon with separately checked
+  reworking or mixture support.
+- `GL-W46-SCI01-CHANGE-10` uses GL-W46-SCI01-CHANGE-09. Check the exact
+  original profile and both named contact sides under the archived
+  calibration domain.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
