@@ -130,6 +130,11 @@ theorem checked : Checks pins protocolValue contextValue chronology fossils rost
 
 theorem certified : FromOriginal pins protocolBytes contextBytes chronology fossils requested :=
   original_observations protocolValid contextValid checked
+
+theorem fossilSourceCertified : FossilCountCorrespondence protocolBytes chronology fossils requested :=
+  certified.fossil_count_correspondence
+
+#print axioms fossilSourceCertified
 """)
     theorem = "certified" if refusal is None else "refused"
     if fitted:
@@ -165,11 +170,15 @@ def _replay(protocol, context, chronology, fossils, publication, installation, p
     final = "certified" if refusal is None else "refused"
     modules = [MODULE, wire_document_native.MODULE]
     method_audits = [MODULE + ".original_observations", wire_document_native.MODULE + ".Doc.bytes_sound"]
+    input_audits = ["protocolValid", "contextValid"]
+    if refusal is None:
+        method_audits.append(MODULE + ".FromOriginal.fossil_count_correspondence")
+        input_audits.append("fossilSourceCertified")
     if fitted:
         final = "fittedCertified"
         modules.append(FITTED_MODULE)
         method_audits.append(FITTED_MODULE + ".original_fitted_counts")
-    audits = [f"{_NAMESPACE}.{name}" for name in ("protocolValid", "contextValid", final)]
+    audits = [f"{_NAMESPACE}.{name}" for name in (*input_audits, final)]
     return check_owned_source(
         installation, modules, method_audits, audits, source, proof_source, budget,
         helpers=(Path(__file__), Path(wire_document_native.__file__)),
