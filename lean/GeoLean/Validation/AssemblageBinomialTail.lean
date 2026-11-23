@@ -104,10 +104,80 @@ theorem upperTail_succ (trials cutoff successWeight failureWeight : ℕ)
   rw [pow_succ]
   field_simp [ne_of_gt positiveRational]
 
+theorem upperTail_antitone_cutoff (trials successWeight failureWeight : ℕ) :
+    Antitone (fun cutoff => upperTail trials cutoff successWeight failureWeight) := by
+  intro low high ordered
+  have numeratorOrdered :
+      upperTailNumerator trials high successWeight failureWeight ≤
+        upperTailNumerator trials low successWeight failureWeight := by
+    apply Finset.sum_le_sum_of_subset
+    intro successes included
+    simp only [Finset.mem_filter] at included ⊢
+    exact ⟨included.1, ordered.trans included.2⟩
+  simp only [upperTail, Rat.divInt_eq_div, Int.cast_natCast]
+  exact div_le_div_of_nonneg_right (by exact_mod_cast numeratorOrdered) (by positivity)
+
+theorem upperTail_zeroCutoff (trials successWeight failureWeight : ℕ)
+    (positiveTotal : 0 < successWeight + failureWeight) :
+    upperTail trials 0 successWeight failureWeight = 1 := by
+  simp only [upperTail, upperTailNumerator_zeroCutoff, Rat.divInt_eq_div]
+  apply div_self
+  exact_mod_cast pow_ne_zero trials positiveTotal.ne'
+
+theorem upperTail_monotone_success (trials cutoff total : ℕ) (positiveTotal : 0 < total)
+    {low high : ℕ} (ordered : low ≤ high) (withinTotal : high ≤ total) :
+    upperTail trials cutoff low (total - low) ≤ upperTail trials cutoff high (total - high) := by
+  have lowTotal : low + (total - low) = total := Nat.add_sub_of_le (ordered.trans withinTotal)
+  have highTotal : high + (total - high) = total := Nat.add_sub_of_le withinTotal
+  have lowPositive : 0 < low + (total - low) := by rwa [lowTotal]
+  have highPositive : 0 < high + (total - high) := by rwa [highTotal]
+  let lowSuccess : ℚ := (low : ℚ) / total
+  let highSuccess : ℚ := (high : ℚ) / total
+  have complementary {weight : ℕ} (within : weight ≤ total) :
+      ((total - weight : ℕ) : ℚ) / total = 1 - (weight : ℚ) / total := by
+    apply eq_sub_of_add_eq
+    rw [← add_div, ← Nat.cast_add, Nat.sub_add_cancel within]
+    exact div_self (by exact_mod_cast positiveTotal.ne')
+  have lowFailure : ((total - low : ℕ) : ℚ) / total = 1 - lowSuccess :=
+    complementary (ordered.trans withinTotal)
+  have highFailure : ((total - high : ℕ) : ℚ) / total = 1 - highSuccess :=
+    complementary withinTotal
+  have successOrdered : lowSuccess ≤ highSuccess := by
+    exact div_le_div_of_nonneg_right (by exact_mod_cast ordered) (by positivity)
+  have lowSuccessNonnegative : 0 ≤ lowSuccess := by dsimp [lowSuccess]; positivity
+  have lowFailureNonnegative : 0 ≤ 1 - lowSuccess := by rw [← lowFailure]; positivity
+  induction trials generalizing cutoff with
+  | zero =>
+    cases cutoff with
+    | zero => rw [upperTail_zeroCutoff _ _ _ lowPositive, upperTail_zeroCutoff _ _ _ highPositive]
+    | succ cutoff => simp [upperTail, upperTailNumerator, Rat.divInt_eq_div]
+  | succ trials ih =>
+    cases cutoff with
+    | zero => rw [upperTail_zeroCutoff _ _ _ lowPositive, upperTail_zeroCutoff _ _ _ highPositive]
+    | succ cutoff =>
+      rw [upperTail_succ _ _ _ _ lowPositive, upperTail_succ _ _ _ _ highPositive]
+      simp only [lowTotal, highTotal, lowFailure, highFailure]
+      let highBefore := upperTail trials cutoff high (total - high)
+      let highAfter := upperTail trials cutoff.succ high (total - high)
+      change lowSuccess * upperTail trials cutoff low (total - low) +
+        (1 - lowSuccess) * upperTail trials cutoff.succ low (total - low) ≤
+        highSuccess * highBefore + (1 - highSuccess) * highAfter
+      calc
+        _ ≤ lowSuccess * highBefore + (1 - lowSuccess) * highAfter :=
+          add_le_add (mul_le_mul_of_nonneg_left (ih cutoff) lowSuccessNonnegative)
+            (mul_le_mul_of_nonneg_left (ih cutoff.succ) lowFailureNonnegative)
+        _ ≤ _ := by
+          have adjacent : highAfter ≤ highBefore :=
+            upperTail_antitone_cutoff trials high (total - high) (Nat.le_succ cutoff)
+          nlinarith [mul_nonneg (sub_nonneg.mpr successOrdered) (sub_nonneg.mpr adjacent)]
+
 #print axioms upperTailNumerator_zeroCutoff
 #print axioms upperTailNumerator_le_total
 #print axioms upperTailAtMost_exact
 #print axioms upperTailNumerator_succ
 #print axioms upperTail_succ
+#print axioms upperTail_antitone_cutoff
+#print axioms upperTail_zeroCutoff
+#print axioms upperTail_monotone_success
 
 end GeoLean.Validation.AssemblageObservation

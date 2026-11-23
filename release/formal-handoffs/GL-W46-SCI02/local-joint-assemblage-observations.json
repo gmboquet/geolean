@@ -46,11 +46,65 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W46-SCI02-CHANGE-19"
+    ],
+    "exit_evidence": "Checked initial dyadic bracket with an accepted left endpoint and rejected right endpoint, under exact bounds on trial and hit counts and allocated risk.",
+    "procedure": "Prove that zero success weight yields a zero tail for any positive cutoff and that full success weight yields a unit tail for every positive attainable cutoff. For the positive registered dyadic total and risk strictly between zero and one, use the exact predicate to certify the two initial bracket endpoints. Keep zero hits as a distinct lower-endpoint case.",
+    "source": "lean/GeoLean/Validation/AssemblageDyadicBracket.lean",
+    "task": "GL-W46-SCI02-CHANGE-20"
+  },
+  "exact_calibration_binomial_monotonicity": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.upperTail_antitone_cutoff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.upperTail_monotone_success": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.upperTail_zeroCutoff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c8cfa9a67963ebd70a8a9736bddb8c4a15404de5",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageBinomialTail.olean PROJECT/lean/GeoLean/Validation/AssemblageBinomialTail.lean",
+    "compiled_object_sha256": "sha256:72046b4e99cad7d967553a853c486002e1893ea2cfc00a973aca51f48a0a8e00",
+    "depends_on": [
       "GL-W46-SCI02-CHANGE-18"
     ],
-    "exit_evidence": "Named cutoff and success-weight monotonicity theorems for the same exact normalized executable sum, suitable for certifying dyadic search.",
-    "procedure": "Prove the normalized tail decreases as the event cutoff increases by inclusion of the exact summation sets. Induct over trials using the two adjacent cutoffs and the registered positive fixed total weight to prove the tail increases with integer success weight. Check the degenerate cutoff and the dyadic endmembers.",
+    "fixture": {
+      "compiled_object_sha256": "sha256:d1b5aae26ec1b3bc6bfc607cfd19c4dd022c7fccaacca9b0061b06af73ceafed",
+      "diagnostic_sha256": "sha256:0d2e01a1efebf7c07caaa07c65824581c7e5056e57c3c06279865847d0174190",
+      "new_cases": [
+        "all adjacent success weights on a dyadic grid",
+        "zero and full success dyadic endmembers",
+        "all adjacent cutoffs across the finite support"
+      ],
+      "passed_controls": 136,
+      "printed_audits": 61,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:1ca30886d8ef03681f2ee033019f0beec0ac860a8627f77b5cf4d7156bae7dd3"
+    },
     "source": "lean/GeoLean/Validation/AssemblageBinomialTail.lean",
+    "source_sha256": "sha256:b3b696c7774fce5f55618e7ab054df1c7dd99d05ac637cb8464c401f966732f9",
+    "statement": "The normalized upper tail is nonincreasing in the cutoff. At fixed positive total weight it is nondecreasing in the integer success weight. The cutoff-zero tail is exactly one, and the monotonicity proof uses both adjacent cutoffs of the verified one-step recurrence.",
     "task": "GL-W46-SCI02-CHANGE-19"
   },
   "exact_calibration_binomial_recurrence": {
