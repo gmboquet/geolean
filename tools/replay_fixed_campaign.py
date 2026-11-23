@@ -25,6 +25,8 @@ PINNED_INPUTS = {
     "sample_and_exposure_ledger.json": "sha256:6c1a69fc9f19522e9456f015f492278a87b6142b8f5da4e9f0a62be7bb84ae95",
 }
 AUDIT_DOMAIN = b"scicert-core/0.2\0"
+ATTESTATION_DOMAIN = b"scicert-attestation/0.2\0"
+LOCAL_TRUST_PIN = "sha256:a7fd00438f163a89f5dd72b494d00cc8156642ec65d8bc1343e681c760b0ac4d"
 MODULE = "GeoLean.RecordedRun.FixedCampaign"
 CHECKER = "lean/GeoLean/RecordedRun/FixedCampaign.lean"
 FIXTURE = "tests/lean/accept/FixedCampaignLineage.lean"
@@ -95,6 +97,54 @@ def declaration(raw, identity):
     return value
 
 
+class ArchivedTrust:
+    """Verify the retained statements under their pinned historical trust only."""
+
+    def __init__(self, report):
+        try:
+            from cryptography.exceptions import InvalidSignature
+            from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+        except ImportError as exc:
+            raise RuntimeError("The signed archive replay requires the cryptography package") from exc
+
+        trust = report["declared_local_trust"]
+        snapshot = {key: trust[key] for key in ("as_of", "expires_at", "issuers")}
+        snapshot.update(withdrawn=[], advisories=[])
+        require(raw_digest(AUDIT_DOMAIN + canonical(snapshot)) == trust["snapshot_identity"] == LOCAL_TRUST_PIN,
+                "Different archived local trust snapshot")
+        self.as_of = trust["as_of"]
+        self.issuers = trust["issuers"]
+        self.keys = {name: Ed25519PublicKey.from_public_bytes(bytes.fromhex(issuer["public_key"]))
+                     for name, issuer in self.issuers.items()}
+        self.invalid_signature = InvalidSignature
+
+    def verify(self, stored, subject, purpose, signer, statement, statement_format, decision):
+        raw, payload, signature = stored
+        attestation = decode(raw)
+        require(canonical(attestation) == raw and set(attestation) == {
+            "subject", "purpose", "signer_id", "issued_at", "payload", "signature",
+        } and (attestation["subject"], attestation["purpose"], attestation["signer_id"]) == (subject, purpose, signer),
+            f"Different archived attestation role for {subject}")
+        issuer = self.issuers.get(signer)
+        time = attestation["issued_at"]
+        require(issuer is not None and purpose in issuer["purposes"] and type(time) is int
+                and issuer["valid_from"] <= time <= min(issuer["valid_until"], self.as_of),
+                f"Archived signer or time is outside local trust for {subject}")
+        for field, original, media_type in (("payload", payload, "application/json"),
+                                            ("signature", signature, "application/octet-stream")):
+            require(canonical(attestation[field]) == canonical({
+                "sha256": raw_digest(original), "bytes": len(original), "media_type": media_type,
+            }), f"Different archived attestation {field} bytes for {subject}")
+        expected = statement | {"format": statement_format, "declaration": subject, "decision": decision}
+        require(canonical(expected) == payload, f"Different archived signing statement for {subject}")
+        message = {key: attestation[key] for key in ("subject", "purpose", "signer_id", "issued_at")}
+        message["payload_sha256"] = attestation["payload"]["sha256"]
+        try:
+            self.keys[signer].verify(signature, ATTESTATION_DOMAIN + canonical(message))
+        except self.invalid_signature as exc:
+            raise ValueError(f"Invalid archived signature for {subject}") from exc
+
+
 def event_position(events, kind, payload):
     key = kind, payload[AUDIT_ROLES[kind]]
     require(key in events, f"Missing original {kind} event")
@@ -103,10 +153,11 @@ def event_position(events, kind, payload):
     return position
 
 
-def campaign_header(database, report, events):
-    stored = database.execute("SELECT protocol, declaration, sealed FROM fixed_n_protocol").fetchall()
+def campaign_header(database, report, events, trust):
+    stored = database.execute("SELECT protocol, declaration, sealed, attestation, review_payload, review_signature "
+                              "FROM fixed_n_protocol").fetchall()
     require(len(stored) == 1 and stored[0][2] == 1, "Missing sealed fixed-count declaration")
-    protocol, raw, _ = stored[0]
+    protocol, raw, _, *protocol_proof = stored[0]
     frozen = declaration(raw, protocol)
     require(report["campaign_protocol"] == frozen and report["campaign_protocol_digest"] == protocol
             and frozen["format"] == "scicert-controlled-fixed-n-protocol/0.1",
@@ -130,6 +181,22 @@ def campaign_header(database, report, events):
     require(activation_id == report["lifecycle_activation"]["activation"]
             and activation["fixed_n_campaign"] == protocol and activation["generation"] == generation,
             "Different activation or campaign")
+    if trust is not None:
+        generation_rows = database.execute("SELECT generation, declaration, attestation, review_payload, review_signature "
+                                           "FROM lineage_generations").fetchall()
+        activation_rows = database.execute("SELECT activation, declaration, attestation, review_payload, review_signature "
+                                           "FROM e2e_lifecycle_activations").fetchall()
+        require(len(generation_rows) == len(activation_rows) == 1, "Incomplete or extra archived campaign authorities")
+        gen_id, gen_raw, *generation_proof = generation_rows[0]
+        act_id, act_raw, *activation_proof = activation_rows[0]
+        require(gen_id == generation and gen_raw == canonical(declared_generation)
+                and act_id == activation_id and act_raw == canonical(activation), "Different signed campaign authorities")
+        trust.verify(generation_proof, generation, "review", "local:generation-review", declared_generation,
+                     "scicert-training-generation-review/0.1", "ADMIT")
+        trust.verify(protocol_proof, protocol, "protocol-commitment", "local:protocol-review", frozen,
+                     "scicert-controlled-fixed-n-protocol-commitment/0.1", "FREEZE")
+        trust.verify(activation_proof, activation_id, "review", "local:lifecycle-review", activation,
+                     "scicert-e2e-lifecycle-review/0.1", "ACTIVATE")
     activated_position = event_position(events, "e2e-lifecycle-activated", {
         "activation": activation_id, "fixed_n_campaign": protocol,
         "method_profile": activation["method_profile"], "generation": generation, "recorder": activation["recorder"],
@@ -146,11 +213,16 @@ def campaign_header(database, report, events):
 CAMPAIGN_ROWS = """
 SELECT r.run_id, r.run, r.protocol, r.generation, r.sample_index, r.specimen,
        r.status AS run_status, r.declaration AS run_declaration,
+       r.attestation AS run_attestation, r.origin_payload AS run_payload, r.origin_signature AS run_signature,
        e.exposure, e.specimen AS exposed_specimen, e.protocol AS exposure_protocol,
        e.sample_index AS exposure_index, le.event_id AS exposure_event, le.generation AS exposure_generation,
        le.source, le.declaration AS exposure_declaration, s.parents,
+       le.attestation AS exposure_attestation, le.origin_payload AS exposure_payload,
+       le.origin_signature AS exposure_signature,
        o.feedback, o.reward_id, o.status, o.outcome_digest,
-       lf.event_id AS feedback_event, lf.exposure AS feedback_exposure, lf.declaration AS feedback_declaration
+       lf.event_id AS feedback_event, lf.exposure AS feedback_exposure, lf.declaration AS feedback_declaration,
+       lf.attestation AS feedback_attestation, lf.review_payload AS feedback_payload,
+       lf.review_signature AS feedback_signature
 FROM fixed_n_runs r
 JOIN fixed_n_exposures e ON e.run = r.run
 JOIN fixed_n_outcomes o ON o.run = r.run
@@ -161,7 +233,7 @@ ORDER BY r.sample_index
 """
 
 
-def campaign_row(row, sample, events):
+def campaign_row(row, sample, events, trust, evaluator):
     run, run_id, index, specimen = (row[name] for name in ("run", "run_id", "sample_index", "specimen"))
     protocol, generation, exposure, feedback = (row[name] for name in ("protocol", "generation", "exposure", "feedback"))
     run_fields = {"run_id": run_id, "protocol": protocol, "generation": generation,
@@ -184,6 +256,17 @@ def campaign_row(row, sample, events):
             and observed["exposure"] == row["feedback_exposure"]
             and outcome["status"] == row["status"] == row["run_status"] and outcome["reward_id"] == row["reward_id"]
             and raw_digest(canonical(outcome)) == row["outcome_digest"], f"Outcome tables and declaration differ at slot {index}")
+    if trust is not None:
+        for role, identity, purpose, signer, signed, statement_format, decision in (
+            ("run", run, "origin", registered["agent"], registered,
+             "scicert-controlled-fixed-n-run-registration/0.1", "REGISTER"),
+            ("exposure", exposure, "origin", acquired["agent"], acquired,
+             "scicert-training-exposure-record/0.1", "RECORD"),
+            ("feedback", feedback, "review", evaluator, observed,
+             "scicert-training-feedback-record/0.1", "RECORD"),
+        ):
+            stored = tuple(row[f"{role}_{field}"] for field in ("attestation", "payload", "signature"))
+            trust.verify(stored, identity, purpose, signer, signed, statement_format, decision)
     r = event_position(events, "fixed-n-run-registered", {"run": run, **run_fields})
     le = event_position(events, "training-exposure-recorded", {
         "exposure": exposure, "event_id": acquired["event_id"], "generation": acquired["generation"],
@@ -203,19 +286,20 @@ def campaign_row(row, sample, events):
             [feedback, run, observed["exposure"], row["reward_id"], row["status"], lf, f, observed["feedback_at"]]]
 
 
-def projection(path, report):
+def projection(path, report, *, trust=None):
     require(report["format"] == "scicert-e2e-controlled-fixed-n-ledger-report/0.1", "Unsupported archived report profile")
     summary = report["summary"]
     with closing(sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True)) as database:
         database.row_factory = sqlite3.Row
         events = audit_events(database, summary["audit"])
-        frozen, header = campaign_header(database, report, events)
+        frozen, header = campaign_header(database, report, events, trust)
         size = header[5]
         tables = ("fixed_n_runs", "fixed_n_exposures", "fixed_n_outcomes", "lineage_exposures", "lineage_feedback", "lineage_sources")
         for name in tables:
             require(database.execute(f"SELECT count(*) FROM {name}").fetchone()[0] == size,
                     f"Incomplete or extra records in {name}")
-        rows = [campaign_row(row, sample, events)
+        evaluator = report["generation_declaration"]["evaluator"]
+        rows = [campaign_row(row, sample, events, trust, evaluator)
                 for row, sample in zip(database.execute(CAMPAIGN_ROWS), frozen["samples"], strict=True)]
     require(not events, "Some original audit events were unaccounted for")
     stats = {
@@ -233,16 +317,17 @@ def replay(lake, seconds):
     deadline = monotonic() + seconds
 
     def run(*args):
-        proc = subprocess.run([lake, *args], cwd=ROOT, text=True, stdout=subprocess.PIPE,
-                              stderr=subprocess.STDOUT, timeout=max(0, deadline - monotonic()))
+        proc = subprocess.run([lake, *args], cwd=ROOT, text=True, capture_output=True,
+                              timeout=max(0, deadline - monotonic()))
         if proc.returncode:
-            raise RuntimeError(proc.stdout)
+            raise RuntimeError(proc.stdout + proc.stderr)
         return proc.stdout
 
     source = originals()
     database = "sample_and_exposure_ledger.sqlite"
     report = decode(source["sample_and_exposure_ledger.json"])
     require(report["ledger_sha256"] == PINNED_INPUTS[database], "Archived report selects another database")
+    trust = ArchivedTrust(report)
     lean = ("env", "lean", "-j", "1", "--tstack=65536")
     run("build", "+" + MODULE)
     compiler = run("env", "lean", "--githash").strip()
@@ -254,7 +339,7 @@ def replay(lake, seconds):
         proof_digest = raw_digest(proof.read_bytes())
         ledger = Path(scratch) / database
         ledger.write_bytes(source[database])
-        projected, stats = projection(ledger, report)
+        projected, stats = projection(ledger, report, trust=trust)
         packet = canonical(projected)
         entry = Path(scratch) / "projection.json"
         entry.write_bytes(packet)
@@ -270,7 +355,11 @@ def replay(lake, seconds):
         "proof_object_sha256": proof_digest,
         "projection_sha256": raw_digest(packet), "audit": declarations, "audit_head": report["summary"]["audit"],
         "fixed_count": stats, "completed_reward_identities": expected[4],
-        "remaining_obligations": ["independent recorder/signature and chronology approval", "external completeness and RNG provenance",
+        "archived_attestations": {"trust_snapshot": LOCAL_TRUST_PIN, "scope": "historical local trust",
+                                  "generation": 1, "protocol": 1, "activation": 1,
+                                  "registrations": stats["registered_runs"], "exposures": stats["exposed_specimens"],
+                                  "feedback": sum(stats["outcomes"].values())},
+        "remaining_obligations": ["independent recorder, signer trust and chronology approval", "external completeness and RNG provenance",
                                   "current shared-FEM candidate record"],
     }
 

@@ -3528,6 +3528,17 @@ formal consumers and preserve original theorem statements and provenance.
   binding remain open.
   [Fixed-count lineage replay](../release/formal-handoffs/GL-W49-E2E01/local-fixed-campaign-lineage.json)
   · [Replay procedure](proof-environment.md#retained-fixed-count-campaign-lineage)
+- `GL-W49-E2E01-CHANGE-02` uses `GL-W49-E2E01-CHANGE-01` and the
+  retained ledger and report from `GL-W49-E2E01-REPLAY-POSITIVE`. Resolve
+  the original generation, protocol, activation and per-slot signing
+  statements from SQLite. Check the pinned local trust snapshot, signer
+  and statement roles, exact attachments and Ed25519 signatures before
+  constructing the existing Lean projection. Reuse the same projection
+  digest and require rejection of altered or transplanted signatures even
+  with matching attachment digests. The replay verified 2,307 historical
+  signatures and all 768 original slots. Independent trust and current
+  candidate lineage remain open.
+  [Archived attestation evidence](../release/formal-handoffs/GL-W49-E2E01/local-archived-attestations.json)
 - `GL-W44-A04` has a joint coverage theorem on one declared law for
   numerical, sampling, execution, calibration and selection failures.
   The proof requires each marginal bound and charges calibration across
