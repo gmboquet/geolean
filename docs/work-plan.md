@@ -2428,8 +2428,11 @@ formal consumers and preserve original theorem statements and provenance.
   GL-W43-LANG01-LIMITS-AUDIT. Finite, ordered-limit and static
   results now bind one exact original model correspondence.
 - `GL-W44-LANG01-FRONTIER-CHANGE-05` uses FRONTIER-CHANGE-01 and
-  GL-W43-LANG01-HORIZON-AUDIT. Bind both long-horizon originals
-  to the same target, window, law, and reference semantics.
+  GL-W43-LANG01-HORIZON-AUDIT. Exact original pair preserves horizon,
+  initial or invariant law, metric, transient and event authority.
+- `GL-W44-LANG01-FRONTIER-CHANGE-06` uses FRONTIER-CHANGE-01 and
+  GL-W43-LANG01-DF04-AUDIT. Bind temporal exchange and static
+  constraints, retaining complete attempts and error channels.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
