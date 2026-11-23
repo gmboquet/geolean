@@ -2562,7 +2562,8 @@ formal consumers and preserve original theorem statements and provenance.
   reject changed original law, role, risk, and output scope.
 - `GL-W45-A01-JOINT-LOCAL-AUDIT` uses JOINT-CHANGE-04. Pin the candidate,
   native proof and 51 original files. Exact recomputation verifies 7/10
-  coverage across seven uses and three event charges. Full replay is running.
+  coverage across seven uses and three event charges. The standalone replay
+  passed 103 accepted proofs, 17 expected rejections and 301 axiom audits.
 
 - `GL-W45-A02` replays the continuous posterior and global dual certificates
   from their original requests and artifacts. The continuous fixture proves

@@ -13,7 +13,7 @@
     ],
     "exit_evidence": "The GeoLean bundle is independently auditable for the exact actual requested region and supported joint coverage.",
     "procedure": "Match the approved current candidate, mathematical input and execution law originals, named channel correspondence and both upstream formal roots before publishing the handoff.",
-    "status": "pending approved application and full local regression",
+    "status": "awaiting authenticated current application and both upstream formal returns",
     "task": "GL-W45-A01-HANDOFF"
   },
   "dependent_forward_execution_coverage": {
@@ -469,8 +469,13 @@
       "3/5"
     ],
     "full_standalone": {
+      "accepted_proofs": 103,
+      "axiom_audits": 301,
       "candidate_commit": "047cedc4374f7f8fa88cb404c9dfea83afed19e3",
-      "status": "running",
+      "diagnostic_sha256": "sha256:d42ffc33c1440b8fc980b78e8e2938e979888206923f355f4b07c74c6f1f6b53",
+      "expected_rejections": 17,
+      "snapshot_log_sha256": "sha256:b91c68c469225455286c5d11452d53de1be3ec4ac975bb1d729af10799ba6217",
+      "status": "passed",
       "verified_git_blobs": 2353
     },
     "incorrect_product_coverage": "18/25",
