@@ -1,13 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-INFERENCE-CHANGE-02",
-      "GL-W44-LANG01-INFERENCE-CHANGE-03"
+      "GL-W44-LANG01-INFERENCE-CHANGE-01"
     ],
-    "exit_evidence": "Independent rational arithmetic distinguishes the full posterior, a summary that discards the observation, uniform marginal ranks from the wrong sampler, and the complete-support corrected estimate.",
-    "procedure": "Compute exact full, summary and tolerance probabilities for an informative binary table. Enumerate marginal rank outcomes when a wrong sampler returns the prior. Prove a truncated mode is impossible under the selected proposal and reproduce the finite numerical bound.",
-    "source": "tests/lean/accept/FiniteConditioning.lean",
-    "task": "GL-W44-LANG01-INFERENCE-CHANGE-04"
+    "exit_evidence": "A sharp bound supplies approximation by compatible effects. Claiming attainment additionally supplies an actual compatible model, and deterministic inversion uses the exact forward relation.",
+    "procedure": "Define the exact causal compatible-model image and deterministic inverse image. Preserve outer, sharp and attained lower and upper endpoints as distinct native propositions.",
+    "source": "lean/GeoLean/Statistics/IdentifiedSetTarget.lean",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-05"
   },
   "fixed_and_stopped_continuous_originals": {
     "audit": {
@@ -109,6 +108,76 @@
     "source_sha256": "sha256:9d4b3db2fe5018dd04c386ea0a92fc94d3eb8299df31894fa535337a361f049d",
     "statement": "The original program binds one law, typed estimand, scope and frozen partition, plus an ordered ensemble of nonnegative normalized weights. Each slot resolves to one exact named stream and a held-out original, with its complete fallback band. Independent shape requires distinct physical stream roots and draw coordinates; the later probability interpretation supplies separate actual independence evidence.",
     "task": "GL-W44-LANG01-CHANGE-01"
+  },
+  "inference_binary_target_and_rank_reference": {
+    "audit": {
+      "GeoLean.FiniteConditioningFixture.conditioning_events_preserve_the_selected_information": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteConditioningFixture.finite_run_error_bounds_the_selected_full_query": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteConditioningFixture.full_summary_and_tolerance_probabilities": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteConditioningFixture.importance_weighting_recovers_full_posterior": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteConditioningFixture.no_proposal_can_drop_a_positive_conditioned_mode": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteConditioningFixture.uniform_marginal_ranks_coexist_with_wrong_conditioning": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "2a457cec98cba485ade0af9541a0fca106a2e668",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44FiniteConditioningFixture.olean tests/lean/accept/FiniteConditioning.lean",
+    "depends_on": [
+      "GL-W44-LANG01-INFERENCE-CHANGE-02",
+      "GL-W44-LANG01-INFERENCE-CHANGE-03"
+    ],
+    "diagnostic_sha256": "sha256:d27c30eab7b32712c4a3b56aefca55a94c0fd2e14af0e8ba4fd4fe138c6aaf3c",
+    "object_sha256": "sha256:8f4bc3d2248f17c5ea34aec1b3ffdcf7edc6e859853b6ed9f4f2c76c6f2f555e",
+    "scope": "Exact finite joint arithmetic gives posterior 3/4 under the selected observation and 1/2 under the constant summary. Registered discrepancy tolerances zero and one give the corresponding singleton and exhaustive conditioning domains. A sampler that ignores the observation and returns the prior passes both marginal randomized rank proportions at 1/2 but returns the wrong conditional probability. Conditional high rank is 5/8 in the selected stratum. Missing the positive mode is impossible for an admissible proposal. The full-support correction and separately warranted finite and numerical error are independently checked.",
+    "source": "tests/lean/accept/FiniteConditioning.lean",
+    "source_sha256": "sha256:04248a30b819f6ebd4d958374d4c43c783f8d0deffd8935420f7df32aa3419f7",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-04"
   },
   "inference_exact_finite_conditioning": {
     "audit": {

@@ -2289,8 +2289,12 @@ formal consumers and preserve original theorem statements and provenance.
   the finite numerator, denominator and numeric errors bound the
   reported query under the original warrants.
 - `GL-W44-LANG01-INFERENCE-CHANGE-04` uses INFERENCE-CHANGE-02 and
-  INFERENCE-CHANGE-03. Enumerate the exact binary posterior, the
-  lossy summary and the prior-return rank counterexample.
+  INFERENCE-CHANGE-03. The exact binary control distinguishes full
+  and summary conditioning and proves why uniform marginal ranks can
+  coexist with an incorrect conditional sampler.
+- `GL-W44-LANG01-INFERENCE-CHANGE-05` uses INFERENCE-CHANGE-01.
+  Define deterministic inversion and the compatible causal image with
+  separate outer, sharp and attained endpoint evidence.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
