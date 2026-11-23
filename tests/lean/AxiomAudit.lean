@@ -354,3 +354,8 @@ import GeoLean.Historical.SharedStudyIdentification
 #print axioms GeoLean.Dynamics.SharedAgeInverseInputs.readCells_sound
 #print axioms GeoLean.Dynamics.SharedAgeInverseInputs.resolve_sound
 #print axioms GeoLean.Dynamics.SharedAgeInverseInputs.replay_sound
+
+#print axioms GeoLean.UQ.CoupledModeApproximation.replay_sound
+#print axioms GeoLean.UQ.CoupledChronologyComponentMeasure.labelled_posterior
+#print axioms GeoLean.UQ.CoupledModeApproximationBridge.original_posterior_order
+#print axioms GeoLean.UQ.PartitionedDualGuard.selected_claim
