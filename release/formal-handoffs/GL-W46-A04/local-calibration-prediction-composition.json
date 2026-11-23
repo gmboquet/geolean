@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-A04-CHANGE-09"
+      "GL-W46-A04-CHANGE-10"
     ],
-    "exit_evidence": "Strict source decoders and a named exact combined mathematical criterion.",
-    "procedure": "Define the bounded original composition request, exact chosen study, empirical, physical and covariance roots and explicit error and coverage criteria. Recompute a strictly conditional combined report and expose independent empirical and physical interpretations.",
-    "source": "lean/GeoLean/Validation/CalibrationPredictionRequest.lean",
-    "task": "GL-W46-A04-CHANGE-10"
+    "exit_evidence": "An original end-to-end composed certificate and named scoped coverage and covariance theorems.",
+    "procedure": "Reopen and join the four selected evidence certificates. Preserve scope and basis isolation, reconstruct the original report, and prove that the matching physical interpretation and provisioned empirical execution give the reported joint coverage and variance.",
+    "source": "lean/GeoLean/Validation/CalibrationPredictionSource.lean",
+    "task": "GL-W46-A04-CHANGE-11"
   },
   "exact_reopened_study_and_payload_partition": {
     "audit": {
@@ -120,6 +120,29 @@
     "source_sha256": "sha256:1bfe71ce4955d820661632481f8c2160717577bdf2c47b67693cbdc2df7b2f5b",
     "statement": "One selected joint law governs the original calibration, paired contrast and held-out eligibility failure events. The exact mathematical event includes eligible execution and a bound on its target error. Independently warranted physical discrepancy contributes separately to the numerical radius and the probability follows from the same union of original failures.",
     "task": "GL-W46-A04-CHANGE-02"
+  },
+  "original_composition_request_and_conditional_criteria": {
+    "audit": {
+      "GeoLean.Validation.CalibrationPredictionRequest.Request.requirements_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "b207b5f6631d8f38535db2a3d7234e664c222d2a",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CalibrationPredictionRequest.olean PROJECT/lean/GeoLean/Validation/CalibrationPredictionRequest.lean",
+    "compiled_object_sha256": "sha256:44f8d49e5c0b96d42e9a4464e0c7101f63ddcea79c1a0720ebdea8a08dd2d194",
+    "depends_on": [
+      "GL-W46-A04-CHANGE-09"
+    ],
+    "source": "lean/GeoLean/Validation/CalibrationPredictionRequest.lean",
+    "source_sha256": "sha256:69a1073a20899f4bac48650beae5d4edc5576ef1961202a43a85ea449ccc03d2",
+    "statement": "Strict original request and report decoding retains the exact selected study, covariance, empirical and physical roots. A mathematical report records the exact error radius, joint coverage floor and contrast variance. Its within-requirements decision is equivalent to the independently selected numerical error and coverage requirements.",
+    "task": "GL-W46-A04-CHANGE-10"
   },
   "original_empirical_events_and_warrants": {
     "audit": {
