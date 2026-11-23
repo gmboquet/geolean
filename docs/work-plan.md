@@ -3008,9 +3008,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI03-CHANGE-11` uses GL-W46-RSI03-CHANGE-10. The later
   original release binds each reserved reading or its explicit absence
   and excludes public and previously exposed original digests.
-- `GL-W46-RSI03-CHANGE-12` uses GL-W46-RSI03-CHANGE-11. Verify the
-  actual selected water and bed originals and their exact physical
-  support, instrument and release clock.
+- `GL-W46-RSI03-CHANGE-12` uses GL-W46-RSI03-CHANGE-11. Original
+  elevations match the reserved instrument, scope, support and release
+  clock. Missing source bodies require explicit release absence.
+- `GL-W46-RSI03-CHANGE-13` uses GL-W46-RSI03-CHANGE-12. Bind the exact
+  adopted survey method, calibrated patch warrants, one selected law and
+  complete family risk before projecting the comparison.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

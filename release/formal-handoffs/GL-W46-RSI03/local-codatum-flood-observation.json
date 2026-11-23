@@ -56,12 +56,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI03-CHANGE-11"
+      "GL-W46-RSI03-CHANGE-12"
     ],
-    "exit_evidence": "An original selected patch pair whose scoped arithmetic keeps uncertainty and explicit absence.",
-    "procedure": "Open exact selected reading originals by reserved identity only after manifest admission. Bind them to the calibrated instrument, same chart, physical patch support and later clock, while retaining bounded, censored and absent forms.",
-    "source": "lean/GeoLean/Validation/CoDatumFloodReading.lean",
-    "task": "GL-W46-RSI03-CHANGE-12"
+    "exit_evidence": "Complete calibrated patch roster and one exact original conditional family risk, with deterministic bounds remaining explicit.",
+    "procedure": "Reopen the selected prospective survey method and verify all calibrated conditional patch warrants use its exact original law, complete event set and allocated risk. Retain the registered depth and extent comparisons.",
+    "source": "lean/GeoLean/Validation/CoDatumFloodMethod.lean",
+    "task": "GL-W46-RSI03-CHANGE-13"
   },
   "domain_extent": {
     "audit": {
@@ -233,6 +233,29 @@
     "source_sha256": "sha256:2c93844e0a5a92cd6b3a45e8bf30465130565a614ce65f1c131ad571361e6696",
     "statement": "Preflight matches the independent original selection for a fixed candidate, model, mesh, target map, frame, datum, clock and instantaneous threshold in SI units. Admitted named patches are unique with positive areas and resolutions and exactly cover the nominal area declared by their cell.",
     "task": "GL-W46-RSI03-CHANGE-07"
+  },
+  "released_reading_originals": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.VerifiedReading.bound_original_scope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "4b621116c0326c3bca49abebb387f7c89b519d2e",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CoDatumFloodReading.olean PROJECT/lean/GeoLean/Validation/CoDatumFloodReading.lean",
+    "compiled_object_sha256": "sha256:671be52376b08be8ae559ab9a0301925e8372ea403adb8fa93f41d3f02709808",
+    "depends_on": [
+      "GL-W46-RSI03-CHANGE-11"
+    ],
+    "source": "lean/GeoLean/Validation/CoDatumFloodReading.lean",
+    "source_sha256": "sha256:3403206f93453d7302efd36bb2ebf515ea723b9383318019630678208425036e",
+    "statement": "Native original replay retains closed or one-sided elevation only when the exact selected key, instrument, scope, support and acquisition chronology match. An explicit release absence alone gives the missing constructor; a missing selected body is a refusal.",
+    "task": "GL-W46-RSI03-CHANGE-12"
   },
   "same_law_codatum_covariance": {
     "audit": {
