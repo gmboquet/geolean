@@ -2293,8 +2293,12 @@ formal consumers and preserve original theorem statements and provenance.
   and summary conditioning and proves why uniform marginal ranks can
   coexist with an incorrect conditional sampler.
 - `GL-W44-LANG01-INFERENCE-CHANGE-05` uses INFERENCE-CHANGE-01.
-  Define deterministic inversion and the compatible causal image with
-  separate outer, sharp and attained endpoint evidence.
+  The deterministic inverse image and the causal compatible-effect
+  image have separate propositions. Each endpoint distinguishes outer,
+  sharp and attained bounds.
+- `GL-W44-LANG01-INFERENCE-CHANGE-06` uses INFERENCE-CHANGE-05.
+  Verify binary observational equivalence with distinct interventions,
+  sharp unattained continuous endpoints and deterministic inversion.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
