@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-GAIN-CHANGE-08"
+      "GL-W44-LANG01-INFERENCE-LOCAL-AUDIT",
+      "GL-W43-LANG01-DF04-AUDIT"
     ],
-    "exit_evidence": "Matched original inventory and audit retain local proof, arithmetic and conditional family scope with actual observed resources and host authentication separately open.",
-    "procedure": "Independently reconstruct all exact arithmetic, input pins, original journal bindings, retained feedback and approved transition. Record the precise source candidate and run the full standalone suite from its exact Git blobs.",
-    "source": "release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json",
-    "task": "GL-W44-LANG01-GAIN-LOCAL-AUDIT"
+    "exit_evidence": "Every frontier check is assigned to one bounded original-byte task and its adopted source or handoff dependency.",
+    "procedure": "Inventory original frontier request and proof roles. Select the exact mode, law, readout and held-out comparison needed by each existing native derivative, relation, continuation, qubit and schedule proof.",
+    "task": "GL-W44-LANG01-FRONTIER-BINDINGS"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -4158,6 +4158,1097 @@
     "source_sha256": "sha256:ebf2eae77ee59f05dbc0d3b324b4c5a08a7e28144a2d1971e965976a27184b72",
     "statement": "Independent confirmation preserves exact checkpoint, protocol, evaluator, metric, platform, budget and registered criteria, while requiring new physical blocks and protected observations after the recorded discovery release. Fixed and registered selection retain their exact original rule. Under the selected shared history law and honest evidence model, a favorable statement with any failed metric is bounded by the native journal's conditional family limit.",
     "task": "GL-W44-LANG01-GAIN-CHANGE-04"
+  },
+  "measured_gain_local_audit": {
+    "artifact_closure": {
+      "tests/fixtures/measured_gain/adverse-journal-report.json": {
+        "bytes": 3602,
+        "sha256": "sha256:b0f95453db88b4ee88d236a17c341ae4f347f17c18038c5021316370d93f1ec1"
+      },
+      "tests/fixtures/measured_gain/adverse-journal-request.json": {
+        "bytes": 3171,
+        "sha256": "sha256:e56047e3948ea636dd185e5ad79688ce18ff41f3002a6c4f3f5d7bbc7dddf906"
+      },
+      "tests/fixtures/measured_gain/adverse-request.json": {
+        "bytes": 2638,
+        "sha256": "sha256:7c857410b937212f16e5eae9a2b04d49becacc4bbd9fc352b2f763fe06aefdd5"
+      },
+      "tests/fixtures/measured_gain/adverse-result.json": {
+        "bytes": 17051,
+        "sha256": "sha256:a3c9148f96b2a2b38965947fcbfd781703d27c585bff4aa315577176e3ca6739"
+      },
+      "tests/fixtures/measured_gain/authorized-request.json": {
+        "bytes": 4851,
+        "sha256": "sha256:26495da917594de63b0f3f1fbd61727ae4609a1de71ebf9cfbb8317aeeea71ea"
+      },
+      "tests/fixtures/measured_gain/authorized-result.json": {
+        "bytes": 34630,
+        "sha256": "sha256:b2182dcf02465e920c9b5cd32a4d10feb8b677aebdc08cc663e7a3e08bdd0a9a"
+      },
+      "tests/fixtures/measured_gain/confirmation-journal-report.json": {
+        "bytes": 3605,
+        "sha256": "sha256:91d2aa4289e3134cc22d2b594ad91a8faa858a78a732f9dffa4e00fdfed8c4d7"
+      },
+      "tests/fixtures/measured_gain/confirmation-journal-request.json": {
+        "bytes": 3174,
+        "sha256": "sha256:02b6881f85355907ff47a53c0dc448b4da7ca4c057386bce6545b851e6f588d3"
+      },
+      "tests/fixtures/measured_gain/controls/actual-cpu-overrun.json": {
+        "bytes": 34630,
+        "sha256": "sha256:f1abf6752e585072ed4701e94d9ed351eff20fbf1f04e6746bd9738ee346763f"
+      },
+      "tests/fixtures/measured_gain/controls/adverse-promoted-to-gain.json": {
+        "bytes": 17047,
+        "sha256": "sha256:97bb2fb2beef0b01e7b887b24a7199d567885b1de12cac4a8f323763052c51ff"
+      },
+      "tests/fixtures/measured_gain/controls/aliased-physical-support.json": {
+        "bytes": 34630,
+        "sha256": "sha256:aee733ea3ec539fbff8f3cd050ea7dc88450b985b795c4bd08f15a7eadc4447b"
+      },
+      "tests/fixtures/measured_gain/controls/backdated-discovery-release.json": {
+        "bytes": 34630,
+        "sha256": "sha256:d567acd42a42e94b2eebf1666b85d83e36bff3518d7b4fc3e65e0f3e956d5e40"
+      },
+      "tests/fixtures/measured_gain/controls/borrowed-validity-receipt.json": {
+        "bytes": 34630,
+        "sha256": "sha256:8c1e193b5182c84dcef8930785c36f7d2c2d7150115f06c0971acbcd09ed1de3"
+      },
+      "tests/fixtures/measured_gain/controls/candidate-score-foreign-output.json": {
+        "bytes": 34630,
+        "sha256": "sha256:3da8f85f997c7703ccb9ff1d03ac4623da907100eeb129ca3b8f2a5fd425a3b0"
+      },
+      "tests/fixtures/measured_gain/controls/changed-approved-policy.json": {
+        "bytes": 4851,
+        "sha256": "sha256:a4e7c72f1d4e40f6e21c8d3b3e39071d4239b38dcd96151150e8764e4d4a2729"
+      },
+      "tests/fixtures/measured_gain/controls/changed-baseline-checkpoint.json": {
+        "bytes": 34630,
+        "sha256": "sha256:5be6c5acc154698cc34dc7661bacc489ad53075d690f6769f0526dc7bc25c592"
+      },
+      "tests/fixtures/measured_gain/controls/changed-candidate-checkpoint.json": {
+        "bytes": 34630,
+        "sha256": "sha256:e8255e1166c8588ea131993cd1be4b9fa160633c14ffd0a77f239761e19febd3"
+      },
+      "tests/fixtures/measured_gain/controls/changed-evaluator.json": {
+        "bytes": 34630,
+        "sha256": "sha256:bce9f9a254ef9d28a6c14ca3450445eba9aa5838ca63208fc3831ac0e8f55310"
+      },
+      "tests/fixtures/measured_gain/controls/changed-fixed-size.json": {
+        "bytes": 34630,
+        "sha256": "sha256:da95147f36ed3c73fada73b0c437cff6f881da015b17a2e9d846e6556d097055"
+      },
+      "tests/fixtures/measured_gain/controls/changed-in-range-family-limit.json": {
+        "bytes": 34630,
+        "sha256": "sha256:6ff45c4c0f74f42c426b383964f74cb0d5d33baa28de2b17f2aa8fe970a3de29"
+      },
+      "tests/fixtures/measured_gain/controls/changed-platform.json": {
+        "bytes": 34630,
+        "sha256": "sha256:a390bb41f9f331a0ba3af975847b8c3841f11f55336b4b7efe9e3261aceaeea8"
+      },
+      "tests/fixtures/measured_gain/controls/changed-resource-ceiling.json": {
+        "bytes": 34630,
+        "sha256": "sha256:bcff01d009a954a92cc5e376eb0b5edbbda277048ff1017da68086621a2f53d7"
+      },
+      "tests/fixtures/measured_gain/controls/credit-with-refused-validity.json": {
+        "bytes": 34306,
+        "sha256": "sha256:1b1b8900da800937cd6acdbfa3deee37f7e78bae20137f7c2dfde0facd4d721e"
+      },
+      "tests/fixtures/measured_gain/controls/dropped-whole-capture-member.json": {
+        "bytes": 34533,
+        "sha256": "sha256:ecbc8e08b4791e612dba387344f506c9474ff05e026ad5bce74e8277b9403fe5"
+      },
+      "tests/fixtures/measured_gain/controls/duplicate-wire-member.json": {
+        "bytes": 34643,
+        "sha256": "sha256:59b3b0cfe368db8a2d1264e14f7ad154100ad48773d31c0d7d20ea69a71a3f43"
+      },
+      "tests/fixtures/measured_gain/controls/early-exposure.json": {
+        "bytes": 34630,
+        "sha256": "sha256:851fdc4b82b4a861e132498c8a4280b775ecbbae76f4bb1abc64a109221d9dd1"
+      },
+      "tests/fixtures/measured_gain/controls/failed-arm-fabricated-score.json": {
+        "bytes": 18207,
+        "sha256": "sha256:85d9df3a99f60b3d09cf05bbc08f83d18b46fe6c86cb05f3867a443981ae8595"
+      },
+      "tests/fixtures/measured_gain/controls/foreign-active-receipt.json": {
+        "bytes": 34631,
+        "sha256": "sha256:565395d7f9aae88d4e8041350beccb3ebc858497b90272e67757c64e1c7cc35d"
+      },
+      "tests/fixtures/measured_gain/controls/foreign-journal-identity.json": {
+        "bytes": 34630,
+        "sha256": "sha256:6202bf19ee38191665c2843168dc9a5147d52f202c839b33d05d5dfcd43e1c90"
+      },
+      "tests/fixtures/measured_gain/controls/forged-primary-lower-end.json": {
+        "bytes": 34630,
+        "sha256": "sha256:b23a54461eec619e7020146d9badae7fceb27dbca6340384fd46ef4482712de3"
+      },
+      "tests/fixtures/measured_gain/controls/late-release-after-exposure.json": {
+        "bytes": 34631,
+        "sha256": "sha256:5d01e10f27d8e5ea8fa35fca383ec718fc85019731ebbb4092b852ab81c1a65f"
+      },
+      "tests/fixtures/measured_gain/controls/missing-required-wire-member.json": {
+        "bytes": 33609,
+        "sha256": "sha256:9ada7bb592a955f5b295c9a0ecbfcd3beb67183c354f7aa97494fd574c14a371"
+      },
+      "tests/fixtures/measured_gain/controls/omitted-confirmation-still-claimed.json": {
+        "bytes": 19722,
+        "sha256": "sha256:ce1fd3e3ac8377f5b24b726c87534d01e14471e145a820ac6c8296664f650e55"
+      },
+      "tests/fixtures/measured_gain/controls/promoted-before-approval.json": {
+        "bytes": 34630,
+        "sha256": "sha256:5d85b23269c91cc7bf4f72c0f400b5e8dd9cde7ca0a44f3f4352b8ea031316d1"
+      },
+      "tests/fixtures/measured_gain/controls/promotion-without-credit.json": {
+        "bytes": 34158,
+        "sha256": "sha256:f6af3c1050622cd1b251e680e9682b22d6a3e6f30dcf115fb150f0b551dfe8aa"
+      },
+      "tests/fixtures/measured_gain/controls/protected-read-replaced.json": {
+        "bytes": 34630,
+        "sha256": "sha256:b83376c720999cd1d0a49150636b1c12a7e84a856d238c02dfe2bdc4344e8c07"
+      },
+      "tests/fixtures/measured_gain/controls/removed-registered-regression.json": {
+        "bytes": 31421,
+        "sha256": "sha256:7256b816cbbb8a69927ba7a299b8f3fa50dd7cf48d299e52ef41842e404ce0a6"
+      },
+      "tests/fixtures/measured_gain/controls/removed-whole-block.json": {
+        "bytes": 32411,
+        "sha256": "sha256:dcc6d101a3579d61f5800e36ab0c66c24b98473a6d0df2b2c6d294a02025843d"
+      },
+      "tests/fixtures/measured_gain/controls/renormalized-roster.json": {
+        "bytes": 4851,
+        "sha256": "sha256:18e70cf64779fb6bada17b33a7b5fdd18f73a4267f87677f6756328b78d4a5ca"
+      },
+      "tests/fixtures/measured_gain/controls/reused-discovery-reviewer.json": {
+        "bytes": 34630,
+        "sha256": "sha256:c409dbf422144792676f4e27222b2f83d1e7c9191be7c11babb549346a4b7661"
+      },
+      "tests/fixtures/measured_gain/controls/reused-physical-unit.json": {
+        "bytes": 34627,
+        "sha256": "sha256:381b9b2440f7f68abdca174fd3d007380289c13fb53f109dfc248d6e4f0b5c61"
+      },
+      "tests/fixtures/measured_gain/controls/unbounded-family-risk.json": {
+        "bytes": 34633,
+        "sha256": "sha256:c675e72eaef408c2e628df1c394e29571b28ec41794fab96b0a5fbd702124eb2"
+      },
+      "tests/fixtures/measured_gain/controls/unlaunched-with-capture.json": {
+        "bytes": 17859,
+        "sha256": "sha256:7c3c3971bdc90e76f7a9b7e75b6fb8f04ef0a93ccd2840e7dfbfe1ef3e0d2d1d"
+      },
+      "tests/fixtures/measured_gain/controls/wrong-active-predecessor.json": {
+        "bytes": 34630,
+        "sha256": "sha256:c7750f442ed63d7289fd86656ac4de29f23e2b407bf52702193f5c5e74e76921"
+      },
+      "tests/fixtures/measured_gain/controls/wrong-approved-rollback.json": {
+        "bytes": 34630,
+        "sha256": "sha256:c3b118fc0f554640d332bb83d0bac5263725f982e14bdb10500fbac0bf45aa4a"
+      },
+      "tests/fixtures/measured_gain/controls/wrong-reward-policy.json": {
+        "bytes": 34630,
+        "sha256": "sha256:4dfd8e0e58c9488400539c6ea48010a9958b41600034aa63d8cd6c497b5c8f7e"
+      },
+      "tests/fixtures/measured_gain/controls/wrong-transition-policy.json": {
+        "bytes": 34630,
+        "sha256": "sha256:0d3e6a7f45a60e06e3b653ab07947f3ffdce80b2497303d35447d80191ac0447"
+      },
+      "tests/fixtures/measured_gain/controls/wrong-validity-scope.json": {
+        "bytes": 34630,
+        "sha256": "sha256:5fa3100fa1f3bde22ffe49376f26689bce17c55c8a275fe1008f869386d67167"
+      },
+      "tests/fixtures/measured_gain/declined-request.json": {
+        "bytes": 4851,
+        "sha256": "sha256:26495da917594de63b0f3f1fbd61727ae4609a1de71ebf9cfbb8317aeeea71ea"
+      },
+      "tests/fixtures/measured_gain/declined-result.json": {
+        "bytes": 33732,
+        "sha256": "sha256:e4bc29eb974ffd4e4e64fa13bd411405bc893e7d1140473cacfe24d29ed88bf9"
+      },
+      "tests/fixtures/measured_gain/discovery-journal-report.json": {
+        "bytes": 3602,
+        "sha256": "sha256:00be4f54f5711ba619aa69638969c4f4c7d1e630aea95b093592a7311e06dd53"
+      },
+      "tests/fixtures/measured_gain/discovery-journal-request.json": {
+        "bytes": 3171,
+        "sha256": "sha256:bd58a64e40577a7290c0fffcd1abc89a3e5b5b4af3a83540cfe18ea457be9cb5"
+      },
+      "tests/fixtures/measured_gain/fixed-reward.json": {
+        "bytes": 1948,
+        "sha256": "sha256:70de3b1227fd05fd32bc2912f0e3b3fff637db0fd958699af35245cafa22c848"
+      },
+      "tests/fixtures/measured_gain/incomplete-journal-report.json": {
+        "bytes": 3603,
+        "sha256": "sha256:62b234306413408d4a0100b319582edce0145e7e97d2c523b2b3848bc8e0aef8"
+      },
+      "tests/fixtures/measured_gain/incomplete-journal-request.json": {
+        "bytes": 3172,
+        "sha256": "sha256:bb36e678b75e0ccd01569824a21e7ce0d8185709d6b9ec2418d928b8ebcc2416"
+      },
+      "tests/fixtures/measured_gain/incomplete-request.json": {
+        "bytes": 4851,
+        "sha256": "sha256:207265cb02ef6c5cf6d3db5baad6e964a7fc17c700f432076c15f5c4687aaab3"
+      },
+      "tests/fixtures/measured_gain/incomplete-result.json": {
+        "bytes": 17855,
+        "sha256": "sha256:6851181d4b148a91f69135838f346d94579d092ca030e51e23606f7371ed79ae"
+      },
+      "tests/fixtures/measured_gain/no-confirmation-request.json": {
+        "bytes": 4851,
+        "sha256": "sha256:26495da917594de63b0f3f1fbd61727ae4609a1de71ebf9cfbb8317aeeea71ea"
+      },
+      "tests/fixtures/measured_gain/no-confirmation-result.json": {
+        "bytes": 19729,
+        "sha256": "sha256:431c138d77d3779525912a671d2ea8c5426da243349fd1edac41cfd202eecc09"
+      },
+      "tests/fixtures/measured_gain/original/active-receipt.json": {
+        "bytes": 177,
+        "sha256": "sha256:92ddfa3a741e1620444bab7160b9b2aeea0d1b912d33724512b3d3a9140f5472"
+      },
+      "tests/fixtures/measured_gain/original/adverse-access-policy.json": {
+        "bytes": 284,
+        "sha256": "sha256:c860c8efd6a85cda83d56f3344436ef75036660ce490b323ca03bcbd5d1f427c"
+      },
+      "tests/fixtures/measured_gain/original/adverse-attempt.json": {
+        "bytes": 2181,
+        "sha256": "sha256:2e0c9ab8150cd6f0b0ed43f202d159a608fdfde6300492873061b808a70c00fc"
+      },
+      "tests/fixtures/measured_gain/original/adverse-baseline-capture.json": {
+        "bytes": 433,
+        "sha256": "sha256:b801cb7876950bc98fcb291171520033f506572ea24c651a0c2087b9191c6fdc"
+      },
+      "tests/fixtures/measured_gain/original/adverse-baseline-loss-score.json": {
+        "bytes": 331,
+        "sha256": "sha256:070c56640a765fd23e7925bb4af6a4382b63256b2896d3f7e01a555f41ce00ae"
+      },
+      "tests/fixtures/measured_gain/original/adverse-baseline-observation.json": {
+        "bytes": 2168,
+        "sha256": "sha256:6743a1d7a927d0fc53e90a0e69b5311084956cc2391b86c943b482b9276d4fbb"
+      },
+      "tests/fixtures/measured_gain/original/adverse-baseline-observer.json": {
+        "bytes": 111,
+        "sha256": "sha256:219e1e4716f2be3be2d15ea9c59324fdf9d7c0bb4bc1d5a00363a4f0eaae209a"
+      },
+      "tests/fixtures/measured_gain/original/adverse-baseline-resources.json": {
+        "bytes": 136,
+        "sha256": "sha256:c5c0b77e3a0de096028f93a580c9bb414a94125f55274e37207f73d74bf3912e"
+      },
+      "tests/fixtures/measured_gain/original/adverse-baseline-result.json": {
+        "bytes": 414,
+        "sha256": "sha256:f5292ea46ab95a8f5e6c0f2e08c96ba71993889c8a84d8c479a1272349145bc1"
+      },
+      "tests/fixtures/measured_gain/original/adverse-baseline-utility-score.json": {
+        "bytes": 334,
+        "sha256": "sha256:0bab685b9579030867536e6e5a371c13b441f66e26450c98e63d90805444ee95"
+      },
+      "tests/fixtures/measured_gain/original/adverse-block.json": {
+        "bytes": 836,
+        "sha256": "sha256:0bf7d130382bb5298ffd7aa06be162528fa97187aae5897c99caa4b15522a392"
+      },
+      "tests/fixtures/measured_gain/original/adverse-campaign.json": {
+        "bytes": 1581,
+        "sha256": "sha256:703b3caccc17af9f3284e2091e3375a441137ce71b734085e98f869506bfec0c"
+      },
+      "tests/fixtures/measured_gain/original/adverse-candidate-capture.json": {
+        "bytes": 434,
+        "sha256": "sha256:0b9ecdd18440623e56b9cb5f75f861b056d062778be1f035721e1f6145241532"
+      },
+      "tests/fixtures/measured_gain/original/adverse-candidate-loss-score.json": {
+        "bytes": 332,
+        "sha256": "sha256:224a0eac0192b01e7325ce3a392c2b3bd0212a04f2a84f234edcec6e5d4a5c68"
+      },
+      "tests/fixtures/measured_gain/original/adverse-candidate-observation.json": {
+        "bytes": 2170,
+        "sha256": "sha256:c43f75221d6868d1b4261508b4d94d95fea4966be713a5c53589402ea0d815bb"
+      },
+      "tests/fixtures/measured_gain/original/adverse-candidate-observer.json": {
+        "bytes": 113,
+        "sha256": "sha256:417ba3aa92603f5988bfbb8d610b0b0949e627890b3988b8b00277a4aa48c718"
+      },
+      "tests/fixtures/measured_gain/original/adverse-candidate-resources.json": {
+        "bytes": 137,
+        "sha256": "sha256:74e1503b4870baeafdc0ac6d0f79048892234f0ae12126d8db8582c1f0df1faa"
+      },
+      "tests/fixtures/measured_gain/original/adverse-candidate-result.json": {
+        "bytes": 415,
+        "sha256": "sha256:c954f745828f206bd18d2e885043941999c7f43044a6ddedf84538556a733dea"
+      },
+      "tests/fixtures/measured_gain/original/adverse-candidate-utility-score.json": {
+        "bytes": 335,
+        "sha256": "sha256:1641d03b00872fabb4a77dfc60013d1ddfb1420b2f9d3c9a61bec407e9072b73"
+      },
+      "tests/fixtures/measured_gain/original/adverse-comparison.json": {
+        "bytes": 991,
+        "sha256": "sha256:bfb95dca63807ce43f9df59ddaebd0a809345a3f7e7bc800ccbaadb497b755da"
+      },
+      "tests/fixtures/measured_gain/original/adverse-dependence.json": {
+        "bytes": 95,
+        "sha256": "sha256:2c1566fa5b29e25c22f801ac71ab396e5969e3c0a4b7a93782a06f29768a210a"
+      },
+      "tests/fixtures/measured_gain/original/adverse-event.json": {
+        "bytes": 103,
+        "sha256": "sha256:63b42ba32288def7c751618aee62547510eb2538bd9c70ef112037f06ed052ad"
+      },
+      "tests/fixtures/measured_gain/original/adverse-family.json": {
+        "bytes": 110,
+        "sha256": "sha256:5b544a815128865b934f1ed509d7171ea0285ce19f50a05150eadee6d472dd10"
+      },
+      "tests/fixtures/measured_gain/original/adverse-footprint.json": {
+        "bytes": 111,
+        "sha256": "sha256:3a85a35b410c1a36b935ee557bb926536141f22ca55f49cf17be4e9ed601c5c1"
+      },
+      "tests/fixtures/measured_gain/original/adverse-instrument.json": {
+        "bytes": 104,
+        "sha256": "sha256:25250088fa1cfb0e4dda28c43d2a0d7635e0fa2b2c15978532086bb56b0ce48c"
+      },
+      "tests/fixtures/measured_gain/original/adverse-observation-1.json": {
+        "bytes": 106,
+        "sha256": "sha256:b6216f6b12a5a0bffb8e1b2e4d10413ef49fb19d4bc341f5c20df72f7d98ac37"
+      },
+      "tests/fixtures/measured_gain/original/adverse-observation-2.json": {
+        "bytes": 106,
+        "sha256": "sha256:81c08fe59a07991f3289cd53ab2e012794bb2ea22d69f081984df8e73703768c"
+      },
+      "tests/fixtures/measured_gain/original/adverse-registration.json": {
+        "bytes": 1699,
+        "sha256": "sha256:72fd4e0ee37f55a90c7d1bcea0bb2e9ffbf71a67a9454f77e9cc7ae02c7e469a"
+      },
+      "tests/fixtures/measured_gain/original/adverse-reservation.json": {
+        "bytes": 1333,
+        "sha256": "sha256:1809dbe0a81c984ec6300adeafd5477bd6646709da409367cf802ca77b689933"
+      },
+      "tests/fixtures/measured_gain/original/adverse-roster.json": {
+        "bytes": 1081,
+        "sha256": "sha256:7f2265c2b1636008a3bd7f2973b5ddcbfbce77686657d9def43850c400d774e1"
+      },
+      "tests/fixtures/measured_gain/original/adverse-trace.json": {
+        "bytes": 181,
+        "sha256": "sha256:e04a850fb188b041043af4affaa4cbaedbfaded44c7df68e4749a97952f52e4d"
+      },
+      "tests/fixtures/measured_gain/original/adverse-window.json": {
+        "bytes": 84,
+        "sha256": "sha256:48358b4d4d8fa33ecd24951dda111f21b5655c37bd76e163f5c2a8980e904c28"
+      },
+      "tests/fixtures/measured_gain/original/baseline-checkpoint.json": {
+        "bytes": 106,
+        "sha256": "sha256:0492a6ed84939f8abbe5a29cf290d828d40878caf89c8e0018fc8f1448b13afe"
+      },
+      "tests/fixtures/measured_gain/original/candidate-checkpoint.json": {
+        "bytes": 107,
+        "sha256": "sha256:99a5961f8e727591a95e1156c9c0b780cfb1b85c709ee5ad7c13c822c65accd4"
+      },
+      "tests/fixtures/measured_gain/original/checkpoint-transition.json": {
+        "bytes": 748,
+        "sha256": "sha256:51694577afb46b92afd8e1d65bac3e712f542d9d7908d5d978137b8813a49fdf"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-access-policy.json": {
+        "bytes": 289,
+        "sha256": "sha256:7b11dd0d1d42822dfcd1123991569f228393c7efa2e7ccc47522d8788f490758"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-approval.json": {
+        "bytes": 2438,
+        "sha256": "sha256:dd08e4ebc34d76de29f455d9ffaaf78a34b71cfb386b7ccad66461952120f14a"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-attempt.json": {
+        "bytes": 2191,
+        "sha256": "sha256:5a128ce8648b32342981ebb44e4a3b432ffa793f7a326617aaaef815a355d69c"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-baseline-capture.json": {
+        "bytes": 440,
+        "sha256": "sha256:339ac743dc0a8deb7e909bff76d17f651aa414e94b15a66cd48b0b8ec12e3723"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-baseline-loss-score.json": {
+        "bytes": 336,
+        "sha256": "sha256:1e31d319018425b79dbc9515b896bed3a68d6f251728117437f0a3f5500bcaca"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-baseline-observation.json": {
+        "bytes": 2176,
+        "sha256": "sha256:ce30c181e007aa3a53b90d2713886135b44063d368ce7d412d6538989cffb600"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-baseline-observer.json": {
+        "bytes": 121,
+        "sha256": "sha256:0ec2824de113d354288b71d40adb9308527ea9b6f93e40498a9154e782beb76a"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-baseline-resources.json": {
+        "bytes": 141,
+        "sha256": "sha256:540509bd5a22d4aa9557f6e09a28c3c122dfd5acb02c6e30c35d1ac06393eea4"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-baseline-result.json": {
+        "bytes": 419,
+        "sha256": "sha256:5e2be4e08b36e977f82168a3c5a6a60228f6c31b064ac8374357af45b816eaa8"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-baseline-utility-score.json": {
+        "bytes": 339,
+        "sha256": "sha256:0667b602eccc885f3f0bf6f2cb3e8d09d91db4fc3ed5cec769aa3b3d6e1881b5"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-block.json": {
+        "bytes": 842,
+        "sha256": "sha256:59d5aaef6a1c8a5f4687aece7284eb9fba47f2ecaf4090b2341fc8d4ac3a4c52"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-campaign.json": {
+        "bytes": 1588,
+        "sha256": "sha256:82e62470f20e568799cfb9731f9a9f2f30047f29770a0cb80614782c6302bfe8"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-candidate-capture.json": {
+        "bytes": 441,
+        "sha256": "sha256:a521d10fbce61d21716ca240039ca49753736fde2820ac389f63873bdb8b342d"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-candidate-loss-score.json": {
+        "bytes": 337,
+        "sha256": "sha256:edf53f9bcfd82c3fbc98247c2b10a7a459cbf61e0add39f1426c15c5a29bd16b"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-candidate-observation.json": {
+        "bytes": 2178,
+        "sha256": "sha256:2f4011b8dd0d0f33ff7ccd8d2662da12b94eca83d59f3bb912389d92b8f7f9dd"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-candidate-observer.json": {
+        "bytes": 123,
+        "sha256": "sha256:7b448287eea77bf6bfbbc56592db783bf73fe90aeaec25565d278746fcbcda45"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-candidate-resources.json": {
+        "bytes": 142,
+        "sha256": "sha256:103e0767ac738380b583c890f65fa86f476f6bb6b394a0652de968ac2131b187"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-candidate-result.json": {
+        "bytes": 420,
+        "sha256": "sha256:d0a8048c81c1e6f66cf78370d8bb7587f5a35c688119d258bfc7a8b1181e97e6"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-candidate-utility-score.json": {
+        "bytes": 340,
+        "sha256": "sha256:a40aa010df6729ce4b0edf22e48479b683bd16850418199369e7549e1ba009ba"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-comparison.json": {
+        "bytes": 996,
+        "sha256": "sha256:de61f49accca29d85b88a8e8c232e078cf7dc282e7e7e758f21a5fce79b42de1"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-dependence.json": {
+        "bytes": 105,
+        "sha256": "sha256:0010abc851010e88c734bfa9022a3d5acc7ce0fba8c205e0cf516655a34d7b9a"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-event.json": {
+        "bytes": 113,
+        "sha256": "sha256:ee29cf45300af32fa28809b6a8a1e5e516754067068dd8792abe34190f24a1d7"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-family.json": {
+        "bytes": 120,
+        "sha256": "sha256:110f16e2d830d6692a967be52663191c0be50303a721eae3b5266372e1052654"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-footprint.json": {
+        "bytes": 121,
+        "sha256": "sha256:bc76d7138dd642e88a0800ce2af011e2b3563ec5daf6e2fe7137f5d1b379b5a7"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-instrument.json": {
+        "bytes": 114,
+        "sha256": "sha256:89800b100181f832b10f0698ad8df07fa396eaadfd41dc293883e74452fd8b58"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-law.json": {
+        "bytes": 143,
+        "sha256": "sha256:ca6be84c75f4d92909e9819ebc199f83050d8eb7b40209e99d7fce53d3d20feb"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-observation-1.json": {
+        "bytes": 116,
+        "sha256": "sha256:c1f55fbec7d2d7ed9ea64f4939c21b83c28dc2d66b1b96cf2ce0aac210240703"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-observation-2.json": {
+        "bytes": 116,
+        "sha256": "sha256:a9b4935cc950e97014603b0754eb63902da0ad939820b44d0784f75cd7ea4054"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-registration.json": {
+        "bytes": 1704,
+        "sha256": "sha256:b4fa4fe66e34c761ab01e0411aadedecbab1aba8084a9a86b0883fbcc3226b6b"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-reservation.json": {
+        "bytes": 1340,
+        "sha256": "sha256:97665f03111235e0031aaba84d2187c9051300db712a81af50f58c22bf6e2d9c"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-roster.json": {
+        "bytes": 1087,
+        "sha256": "sha256:600335444b8670d727caad385b00c727875e797b5926200bf7c45464f43a2bdf"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-trace.json": {
+        "bytes": 186,
+        "sha256": "sha256:345c30554e5b9715cc3c6686fbae98a6820e437406581367ab936708e19ca339"
+      },
+      "tests/fixtures/measured_gain/original/confirmation-window.json": {
+        "bytes": 90,
+        "sha256": "sha256:2d4f7cb528523c4536c663e721cb08588c5bf2c2b2962f06eef9b1d8b3f3d38d"
+      },
+      "tests/fixtures/measured_gain/original/credit-approval.json": {
+        "bytes": 556,
+        "sha256": "sha256:1d923868ede8326e28fda699463f2a2f85ab79df0f713e6569b656ee781a1a44"
+      },
+      "tests/fixtures/measured_gain/original/credit-held.json": {
+        "bytes": 109,
+        "sha256": "sha256:eecec3f1d58d01dd946294ebf8b1582ca47f9effb00d52f25ef42c14bcacc77e"
+      },
+      "tests/fixtures/measured_gain/original/development.json": {
+        "bytes": 100,
+        "sha256": "sha256:87a243ab58dc850f42a1c74783948d78fd43020b6c474021989e7f5412cec7a4"
+      },
+      "tests/fixtures/measured_gain/original/discovery-access-policy.json": {
+        "bytes": 286,
+        "sha256": "sha256:24d22e01b8b60d5b9119b626993fd5714cb56edfdb8d0c83aeb5fec7bebe9b34"
+      },
+      "tests/fixtures/measured_gain/original/discovery-attempt.json": {
+        "bytes": 2183,
+        "sha256": "sha256:8e9bd9c7d9e7bd811ac4a0573dc5ad687093c33936ae4423771c03df2ecac6f6"
+      },
+      "tests/fixtures/measured_gain/original/discovery-baseline-capture.json": {
+        "bytes": 435,
+        "sha256": "sha256:005d6a6d713a51dac24a2b859eb1050cafee6cc121658a83c82ca147ae77695b"
+      },
+      "tests/fixtures/measured_gain/original/discovery-baseline-loss-score.json": {
+        "bytes": 333,
+        "sha256": "sha256:8751a3a4b0c5c2176d565b088d7d7abe30429ea497c45274d35601952728d47d"
+      },
+      "tests/fixtures/measured_gain/original/discovery-baseline-observation.json": {
+        "bytes": 2170,
+        "sha256": "sha256:d45f885be38cf7483690742d2c8e75fdb305bfb4ad528c7627a86f0ab5d93f71"
+      },
+      "tests/fixtures/measured_gain/original/discovery-baseline-observer.json": {
+        "bytes": 115,
+        "sha256": "sha256:d7eac4fd137295d1eb72da093271cd5e77c95d00d14c6c5431becaea7d037342"
+      },
+      "tests/fixtures/measured_gain/original/discovery-baseline-resources.json": {
+        "bytes": 138,
+        "sha256": "sha256:123216713df6a45df78dfb8c4f06e430f303ce230e2540d717734112d5553cb0"
+      },
+      "tests/fixtures/measured_gain/original/discovery-baseline-result.json": {
+        "bytes": 416,
+        "sha256": "sha256:8120749a3492d3ea373cf9877d68c8084270cb8d7cb276006b22990a14d3eaeb"
+      },
+      "tests/fixtures/measured_gain/original/discovery-baseline-utility-score.json": {
+        "bytes": 336,
+        "sha256": "sha256:457dac760be63590e3c64aca2ebbe6f87a1f4614736316c7d3b5a89fc8536bf8"
+      },
+      "tests/fixtures/measured_gain/original/discovery-block.json": {
+        "bytes": 838,
+        "sha256": "sha256:edcfedfed1ee366b524114c170e6589aa922d61d20a4bd71c0a8224007b6e067"
+      },
+      "tests/fixtures/measured_gain/original/discovery-campaign.json": {
+        "bytes": 1583,
+        "sha256": "sha256:4d47b9d56dd2745e7b61eb15d444bb4b7037146c809b02d123bab619582f7ab3"
+      },
+      "tests/fixtures/measured_gain/original/discovery-candidate-capture.json": {
+        "bytes": 436,
+        "sha256": "sha256:479d04c3af9c0a54d9de32aef62cb3ce28dda61fc35743e8cd835436922a16b1"
+      },
+      "tests/fixtures/measured_gain/original/discovery-candidate-loss-score.json": {
+        "bytes": 334,
+        "sha256": "sha256:b36941231a1fc6451e428461186fb93803c13a3b6c06c48bf85cc503d6a85822"
+      },
+      "tests/fixtures/measured_gain/original/discovery-candidate-observation.json": {
+        "bytes": 2172,
+        "sha256": "sha256:fb6351e190eec534d85a41ffd78fb92b9fd62259d835245d27d99194c8d948e4"
+      },
+      "tests/fixtures/measured_gain/original/discovery-candidate-observer.json": {
+        "bytes": 117,
+        "sha256": "sha256:ca143353c01d498f9101be3643dc721ae2199c26f9bf1a3a65b95cbe9aa987a3"
+      },
+      "tests/fixtures/measured_gain/original/discovery-candidate-resources.json": {
+        "bytes": 139,
+        "sha256": "sha256:0ed9d15fcde3eecce73caead83a377fde388fea21e59b8df797456806af5ce9b"
+      },
+      "tests/fixtures/measured_gain/original/discovery-candidate-result.json": {
+        "bytes": 417,
+        "sha256": "sha256:f5c15faa368b834a09e878c2ccc3d00a9ca229af71162ae8c16587b394ac0801"
+      },
+      "tests/fixtures/measured_gain/original/discovery-candidate-utility-score.json": {
+        "bytes": 337,
+        "sha256": "sha256:d1e52f6bc3614b6ae4e790196391892d3df017af223108080d993e16c0baa855"
+      },
+      "tests/fixtures/measured_gain/original/discovery-comparison.json": {
+        "bytes": 993,
+        "sha256": "sha256:5ed648f8fa99ab4b557623d67bef24ff0b074352130944887cbf99172e429f10"
+      },
+      "tests/fixtures/measured_gain/original/discovery-dependence.json": {
+        "bytes": 99,
+        "sha256": "sha256:0abf365057f0d9cb96209d107420decf8627e846ad4879fe5f327dfd4ce5a8c9"
+      },
+      "tests/fixtures/measured_gain/original/discovery-event.json": {
+        "bytes": 107,
+        "sha256": "sha256:1ef3d7519883b56c965e687738aeaceb7e82c05730ef97085eb44440ecdcfb34"
+      },
+      "tests/fixtures/measured_gain/original/discovery-family.json": {
+        "bytes": 114,
+        "sha256": "sha256:91c63f92c025c5c626039eba690e4fefcfdf4cc0d1dc9852ac7aa2cde1ca3a76"
+      },
+      "tests/fixtures/measured_gain/original/discovery-footprint.json": {
+        "bytes": 115,
+        "sha256": "sha256:da7c4fc581532a0f0a57edae5f58c749f8d73fd6c6ca4906c859b00ee61bddc5"
+      },
+      "tests/fixtures/measured_gain/original/discovery-instrument.json": {
+        "bytes": 108,
+        "sha256": "sha256:3303ccc4dfc9f9c7a7bf9f190e3a938df8bdf204154aa11cb27f5a7ba1888b05"
+      },
+      "tests/fixtures/measured_gain/original/discovery-observation-1.json": {
+        "bytes": 110,
+        "sha256": "sha256:042794153549e04ab319a298e15d102733c72a33c95c11e25d4d5e86fdbe5eab"
+      },
+      "tests/fixtures/measured_gain/original/discovery-observation-2.json": {
+        "bytes": 110,
+        "sha256": "sha256:8e92a8213c102a55a74228e830cc1669e177f3f06e3b892495ee6bd696f98dd0"
+      },
+      "tests/fixtures/measured_gain/original/discovery-registration.json": {
+        "bytes": 1701,
+        "sha256": "sha256:2e8e02ee0a47554cd837b1834d5cb9cb5d3d440c0270d87f83df7155a68e5ef0"
+      },
+      "tests/fixtures/measured_gain/original/discovery-reservation.json": {
+        "bytes": 1335,
+        "sha256": "sha256:d20ea4c531e56bbb74500f3f0900e90c2c58f2c6234d75bd458943e3d2c69fe4"
+      },
+      "tests/fixtures/measured_gain/original/discovery-roster.json": {
+        "bytes": 1083,
+        "sha256": "sha256:b00503ee903b506895620b6bd8ff6eeaaf7610c5f9b0e5d3791ae63665188e2f"
+      },
+      "tests/fixtures/measured_gain/original/discovery-trace.json": {
+        "bytes": 183,
+        "sha256": "sha256:f68222147be2eba03400b0d645b4abc26fcc5d4eec694d3ee38f58189c72b18a"
+      },
+      "tests/fixtures/measured_gain/original/discovery-window.json": {
+        "bytes": 86,
+        "sha256": "sha256:192df7dd6b6524b342e222dcfc61658534d6d96a3cf556c6675a48cd465e6812"
+      },
+      "tests/fixtures/measured_gain/original/evaluator.json": {
+        "bytes": 126,
+        "sha256": "sha256:12b68a0f760e1cfec9ad2ed6fe1cd8ef335f556725ad2acaba65d3351778a3e2"
+      },
+      "tests/fixtures/measured_gain/original/fixed-selection.json": {
+        "bytes": 134,
+        "sha256": "sha256:dc68cb7d789b6dc566606076d755288997c0d5d1e58375caf37aa6bac4c00abf"
+      },
+      "tests/fixtures/measured_gain/original/formal-approval.json": {
+        "bytes": 411,
+        "sha256": "sha256:679b6f78689c7b68da59b3747d2ff506f39005edf47458012bcac52fc3e155b8"
+      },
+      "tests/fixtures/measured_gain/original/formal-checker.json": {
+        "bytes": 105,
+        "sha256": "sha256:8a0842b76cdfdb2067a80e83f5301aae991b556a929ce26669700700f029157e"
+      },
+      "tests/fixtures/measured_gain/original/formal-policy.json": {
+        "bytes": 140,
+        "sha256": "sha256:12b1d9f99dbcd8aff6924dc196f5917dfc73384838a5b2a8c34eda671d9605f0"
+      },
+      "tests/fixtures/measured_gain/original/generation.json": {
+        "bytes": 187,
+        "sha256": "sha256:ca32f9f78992d113298dab5568a0563aa0eff4f860c377432128794423776cdf"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-access-policy.json": {
+        "bytes": 287,
+        "sha256": "sha256:74924429325337e6316637453e6543df928aedfd65b787087d286d1f9d8ea3c1"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-attempt.json": {
+        "bytes": 2085,
+        "sha256": "sha256:a69f59ffb564808d9b21f29dd46ea479fbb2ba890f7ae995e3e4043c6e808c6b"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-baseline-capture.json": {
+        "bytes": 436,
+        "sha256": "sha256:20c7e8f7180e88e4265255fc80f53c686932d9b9a9b7099b34025ac2ab53da15"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-baseline-loss-score.json": {
+        "bytes": 334,
+        "sha256": "sha256:ace47643521eb91e5c313f5e27e5f0820be8de353ddd484ce1ad86f542d35852"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-baseline-observation.json": {
+        "bytes": 2171,
+        "sha256": "sha256:606f358ac0b75ed06b6f0326f2fba8dcb55af05f7631cbb5a8c9ec81fecd821d"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-baseline-observer.json": {
+        "bytes": 117,
+        "sha256": "sha256:26a3f980023714908a4a8359338a23e19ea96102efe928d28e4dde61ae82f89e"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-baseline-resources.json": {
+        "bytes": 139,
+        "sha256": "sha256:2e411cfcf10e97491ce82647f2e6061186ea284c9f9ed59d34e7dd17b705a7c6"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-baseline-result.json": {
+        "bytes": 417,
+        "sha256": "sha256:624a9de0d67ab7dabe6f310e87a7478d2d008025e3c38658a09a03f6b2032ddd"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-baseline-utility-score.json": {
+        "bytes": 337,
+        "sha256": "sha256:d2abbbfd493f2c3391406769c55d8f8d764e12b0cdbc53fb56b39d7cb139400a"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-block.json": {
+        "bytes": 840,
+        "sha256": "sha256:10009092055109814a1b7962d6658600e2545ac4d477561b14dfa82f9a921156"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-campaign.json": {
+        "bytes": 1584,
+        "sha256": "sha256:41da5b150cfdc1e71dbc5c50579c663f11e91315383120d6fd024d87078e60ba"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-candidate-capture.json": {
+        "bytes": 340,
+        "sha256": "sha256:fad4a961b465617b9d5716d81c41e515082788260f5ffeb0c0aa3fe343efd561"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-candidate-observation.json": {
+        "bytes": 2073,
+        "sha256": "sha256:986e85fe9efe1fcbcc84da536e5b369ee56b9d4be7037b46da97cd58b33a3fe2"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-candidate-observer.json": {
+        "bytes": 119,
+        "sha256": "sha256:5152953b296e12f2a15c9e1cae517647809a69b3cdff317751ade916846afcf6"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-candidate-resources.json": {
+        "bytes": 140,
+        "sha256": "sha256:008f494009b32d56d2a0adf872b14b1bd4a53ab75fc2e83fdcd8f5fb9109dfea"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-candidate-result.json": {
+        "bytes": 318,
+        "sha256": "sha256:fb30efa7938a6149b18d3b26be40af10af0ec12b51952c7bf65d9076b6de647c"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-comparison.json": {
+        "bytes": 994,
+        "sha256": "sha256:e12536cdb031bbd654f4d0b5970f6474c4f9e1951b19d8f504aa41756aafebf1"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-dependence.json": {
+        "bytes": 101,
+        "sha256": "sha256:fd3685b0df031f98d8d8b7d96edd8072df302bc850eeaf943b29580dab462998"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-event.json": {
+        "bytes": 109,
+        "sha256": "sha256:1db79bc2b76a8c268e6bae79d8131e89e873ae03de15918951a2d11e2acbc457"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-family.json": {
+        "bytes": 116,
+        "sha256": "sha256:d1285d4191eb424236158f96b171796b3a82600d6419b1062883a99c5adea689"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-footprint.json": {
+        "bytes": 117,
+        "sha256": "sha256:7650a37bfad94a1d46457720f087a8bde20be946580c34d9d1ee2146b95ff14b"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-instrument.json": {
+        "bytes": 110,
+        "sha256": "sha256:4d847f9cf25957f7af9cd801490418535674b2311b7c5cfc301b091aa86c124f"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-observation-1.json": {
+        "bytes": 112,
+        "sha256": "sha256:cdd5ae0c88eccd2af2706de93282b8a4db330be705562a3d630efa6a7a266573"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-observation-2.json": {
+        "bytes": 112,
+        "sha256": "sha256:67de3ae12e77d5bd6c76753b91bb8b2829373999aaede4f41f324acd70acb612"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-registration.json": {
+        "bytes": 1702,
+        "sha256": "sha256:214116d36011606481e5fb67ce242620ca1c3a8b622f16684880b22c7fb9b41c"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-reservation.json": {
+        "bytes": 1336,
+        "sha256": "sha256:71cbe510180f9153ffee47467792d59c1518541beb27be5e9bdaa6a8a6b7f7a8"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-roster.json": {
+        "bytes": 1085,
+        "sha256": "sha256:a72b493da6d59e69f8e275c2eb35c023ecc7567cee9c6cdcf13264327b37335e"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-trace.json": {
+        "bytes": 184,
+        "sha256": "sha256:5e054b25553b2fcb1471bd673d965d769ec38b8203a1f03d424edf5ffb085f90"
+      },
+      "tests/fixtures/measured_gain/original/incomplete-window.json": {
+        "bytes": 87,
+        "sha256": "sha256:da1a22446def3f55852f171886ce6a7c9d7d0af32341b7e51796d194579de4bd"
+      },
+      "tests/fixtures/measured_gain/original/independent-reviewer.json": {
+        "bytes": 139,
+        "sha256": "sha256:ad5bde027de71c975f6de89f6a4102c643264a3ecbdd6606ecd34bd280c7c66f"
+      },
+      "tests/fixtures/measured_gain/original/metric.json": {
+        "bytes": 423,
+        "sha256": "sha256:432ecc0b1996973d7ec6b7607d5906c6ef11e93875378523cb18ff7c9191e6a4"
+      },
+      "tests/fixtures/measured_gain/original/platform.json": {
+        "bytes": 137,
+        "sha256": "sha256:b057d3b5c104e8a5700c6eb215d751e9fb3e6b26c746a6cb164a68895168f108"
+      },
+      "tests/fixtures/measured_gain/original/primary-axis.json": {
+        "bytes": 130,
+        "sha256": "sha256:e18e5eec178c86d73ddb269ec50e018a3ab668953db18c2d5c9074f78cb37111"
+      },
+      "tests/fixtures/measured_gain/original/prior-warrant.json": {
+        "bytes": 140,
+        "sha256": "sha256:0c96785d2499f82f01793b219595f6045fe5379447b4876d2887a1f80f17b772"
+      },
+      "tests/fixtures/measured_gain/original/prompt.json": {
+        "bytes": 138,
+        "sha256": "sha256:192b31536776abb06fcce1dc5f9aed2d189599a6149929e1377eb5487b36baf3"
+      },
+      "tests/fixtures/measured_gain/original/proof-refused.json": {
+        "bytes": 121,
+        "sha256": "sha256:6483f6e64da2d9a74bc5b45debee1e32d58922627fb0732de7ac66e19f1d9427"
+      },
+      "tests/fixtures/measured_gain/original/protocol.json": {
+        "bytes": 141,
+        "sha256": "sha256:c549c0bcd3c8c8fdad297705b3934c1db3d6fe08198690c881ef5462c1002a8e"
+      },
+      "tests/fixtures/measured_gain/original/regression-axis.json": {
+        "bytes": 130,
+        "sha256": "sha256:994660aa6ee6bb61e80d630ffaebc0cf88f6f1d6175c1c8e9860a3fe1cdcbecd"
+      },
+      "tests/fixtures/measured_gain/original/resource-method.json": {
+        "bytes": 189,
+        "sha256": "sha256:2bb0d47eee9dc83040370193e5a7315435c81998d476742e6759e4209a202399"
+      },
+      "tests/fixtures/measured_gain/original/reward-calibration-observation.json": {
+        "bytes": 113,
+        "sha256": "sha256:0affec42ff28d95102246cd937acf6e8492f0d43148fadd1a96d6b54e77fe182"
+      },
+      "tests/fixtures/measured_gain/original/reward-confirmation-observation.json": {
+        "bytes": 115,
+        "sha256": "sha256:254fa19d87c8769e579e84493b77ab7c949389c8a145ffae31a9244e8615f6e0"
+      },
+      "tests/fixtures/measured_gain/original/reward-fit-observation.json": {
+        "bytes": 112,
+        "sha256": "sha256:3c44e8a4ae028bb8f6902cf0ba3a71604f5cc223b836b4512eefa3c3d0c74cb8"
+      },
+      "tests/fixtures/measured_gain/original/reward-policy.json": {
+        "bytes": 141,
+        "sha256": "sha256:defd0baf440acfa2ee14ede4991f12659abe924ca6be57a4501a12e7e7fd5243"
+      },
+      "tests/fixtures/measured_gain/original/source-family.json": {
+        "bytes": 127,
+        "sha256": "sha256:b3a26c860a9ed5f465809981b180978a09d9d0b19379a2669b841d3a4fb5a493"
+      },
+      "tests/fixtures/measured_gain/original/task-family.json": {
+        "bytes": 129,
+        "sha256": "sha256:f56e663281104d608c9dd667b5eed3f08ddf23e1eb694beb670e45fa9a1aa44d"
+      },
+      "tests/fixtures/measured_gain/original/transition-approval.json": {
+        "bytes": 990,
+        "sha256": "sha256:034656d2d6a470aff03b82e1bf35e3e5e65685e1b19e0c9772179e9aff0f822e"
+      },
+      "tests/fixtures/measured_gain/original/transition-approver.json": {
+        "bytes": 120,
+        "sha256": "sha256:bb1f49db4e4a6ca2202153fb0e4b10a350408cef34d1029918440b021c85eb36"
+      },
+      "tests/fixtures/measured_gain/original/transition-policy.json": {
+        "bytes": 148,
+        "sha256": "sha256:937858b9185cc7701134e08fe118f06f5b6060fe50601abe895b0374ecfc124e"
+      },
+      "tests/fixtures/measured_gain/original/transition-scope.json": {
+        "bytes": 292,
+        "sha256": "sha256:8f883f36077c86b2ba16f966dcad19e0b42a605f3daaa4df35deb0b4202b4f86"
+      },
+      "tests/fixtures/measured_gain/original/update-declined.json": {
+        "bytes": 117,
+        "sha256": "sha256:fde02b25357f1cc4dc6d574848e5e0853cb237ac33a4f7c4061190bc515dd9df"
+      }
+    },
+    "candidate_commit": "8d61b973b0feef8957c414533175a96524bfc2d4",
+    "candidate_tree": "ed37b074e136ca3a08fb674aed65f476fa3cb55b",
+    "compiled_positive_guards": 6,
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "controls_by_failure": {
+      "confirmationMismatch": 7,
+      "discoveryMismatch": 14,
+      "gainMismatch": 2,
+      "invalidSelection": 1,
+      "nativeMismatch": 3,
+      "packetRejected": 3,
+      "rewardMismatch": 3,
+      "selectionMismatch": 1,
+      "updateMismatch": 5,
+      "validityMismatch": 1
+    },
+    "depends_on": [
+      "GL-W44-LANG01-GAIN-CHANGE-08"
+    ],
+    "distinct_byte_identities": 215,
+    "environment_export_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "exact_original_to_native_bindings": 1,
+    "fixture_sources": {
+      "tests/lean/accept/MeasuredGain.lean": "sha256:3070c7a9a5c6646efb5132b19d648c737f509598d5027b59c8b5aa14a6a195c3",
+      "tests/lean/accept/MeasuredGainControls.lean": "sha256:bd0d50d8ff0f19f954ad17746693270775ffce87a71880b044d9244e21dc5e70"
+    },
+    "full_standalone": {
+      "candidate_commit": "8d61b973b0feef8957c414533175a96524bfc2d4",
+      "status": "running"
+    },
+    "logs_sha256": {
+      "w44-measured-gain-control-fixture.log": "sha256:be0a7cc423723133e1d11cd04b12f29269a83bccccd91e821f95f0bdfff23d9c",
+      "w44-measured-gain-fixture.log": "sha256:0152b6e041a50e370b453831d85f35a77a74f4d82ebfa74c27a0a2324b70be4f"
+    },
+    "open_premises": [
+      "Host authentication of real candidate, resource observations and original approvals.",
+      "Independent actual discovery and confirmation with adopted protected cohorts.",
+      "Actual conditional law and field meaning under the selected evaluator.",
+      "Installed partner invocation and actual checkpoint application."
+    ],
+    "outcomes": {
+      "adverse": {
+        "confirmation": null,
+        "credit": "held",
+        "discovery": {
+          "axes": [
+            {
+              "interval": {
+                "lower": "1/2",
+                "upper": "1/2"
+              },
+              "verdict": "met"
+            },
+            {
+              "interval": {
+                "lower": "-1/4",
+                "upper": "-1/4"
+              },
+              "verdict": "adverse"
+            }
+          ],
+          "family_risk": "1/10",
+          "verdict": "adverse"
+        },
+        "gain": "adverse",
+        "proof": "verified",
+        "update": "declined"
+      },
+      "authorized": {
+        "confirmation": {
+          "axes": [
+            {
+              "interval": {
+                "lower": "1/2",
+                "upper": "1/2"
+              },
+              "verdict": "met"
+            },
+            {
+              "interval": {
+                "lower": "1/4",
+                "upper": "1/4"
+              },
+              "verdict": "met"
+            }
+          ],
+          "family_risk": "1/10",
+          "verdict": "met"
+        },
+        "credit": "eligible",
+        "discovery": {
+          "axes": [
+            {
+              "interval": {
+                "lower": "1/2",
+                "upper": "1/2"
+              },
+              "verdict": "met"
+            },
+            {
+              "interval": {
+                "lower": "1/4",
+                "upper": "1/4"
+              },
+              "verdict": "met"
+            }
+          ],
+          "family_risk": "1/10",
+          "verdict": "met"
+        },
+        "gain": "met",
+        "proof": "verified",
+        "update": "authorized"
+      },
+      "declined": {
+        "confirmation": {
+          "axes": [
+            {
+              "interval": {
+                "lower": "1/2",
+                "upper": "1/2"
+              },
+              "verdict": "met"
+            },
+            {
+              "interval": {
+                "lower": "1/4",
+                "upper": "1/4"
+              },
+              "verdict": "met"
+            }
+          ],
+          "family_risk": "1/10",
+          "verdict": "met"
+        },
+        "credit": "eligible",
+        "discovery": {
+          "axes": [
+            {
+              "interval": {
+                "lower": "1/2",
+                "upper": "1/2"
+              },
+              "verdict": "met"
+            },
+            {
+              "interval": {
+                "lower": "1/4",
+                "upper": "1/4"
+              },
+              "verdict": "met"
+            }
+          ],
+          "family_risk": "1/10",
+          "verdict": "met"
+        },
+        "gain": "met",
+        "proof": "verified",
+        "update": "declined"
+      },
+      "incomplete": {
+        "confirmation": null,
+        "credit": "held",
+        "discovery": {
+          "axes": [
+            {
+              "interval": {
+                "lower": "-1/4",
+                "upper": "3/4"
+              },
+              "verdict": "unresolved"
+            },
+            {
+              "interval": {
+                "lower": "-1/2",
+                "upper": "1/2"
+              },
+              "verdict": "unresolved"
+            }
+          ],
+          "family_risk": "1/10",
+          "verdict": "unresolved"
+        },
+        "gain": "unresolved",
+        "proof": "refused",
+        "update": "declined"
+      },
+      "no-confirmation": {
+        "confirmation": null,
+        "credit": "eligible",
+        "discovery": {
+          "axes": [
+            {
+              "interval": {
+                "lower": "1/2",
+                "upper": "1/2"
+              },
+              "verdict": "met"
+            },
+            {
+              "interval": {
+                "lower": "1/4",
+                "upper": "1/4"
+              },
+              "verdict": "met"
+            }
+          ],
+          "family_risk": "1/10",
+          "verdict": "met"
+        },
+        "gain": "unresolved",
+        "proof": "verified",
+        "update": "declined"
+      }
+    },
+    "pinned_files": 217,
+    "scoped_validation": "Both standalone proof and control objects compiled. The exact source inventory and all five result cases were separately reconstructed with integer ratios.",
+    "source_control_count": 40,
+    "task": "GL-W44-LANG01-GAIN-LOCAL-AUDIT"
   },
   "measured_gain_matched_original_scope": {
     "audit": {
