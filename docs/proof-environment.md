@@ -454,6 +454,25 @@ The synthetic fixtures include positive-definite, singular, scalar zero,
 and maximum-dimension cases. Both original measurement roles reject
 invalid covariance. The contradictory assessment remains rejected.
 
+## Registered validation allowances
+
+`GeoLean.Validation.RegisteredAllowanceOriginals.prepare` checks the
+original adoption, evidence basis and prospective held-out evaluation on
+the selected candidate, protocol, clock, unit, support and partition.
+Supply the approved metadata and measured SHA-256 identities and lengths.
+The host authenticates the approvals and the relation between declared
+groups and the independently collected observations.
+
+Use `beginLineage` for the first adoption or `extendLineage` with its
+checked history. A revised adoption requires fresh original adoption and
+evaluation identities and held-out groups outside the earlier exposure
+rosters. Use `admitOutcome` on authenticated forecast and release metadata
+before reading either body, then pass the exact originals to `score`.
+The score retains rejection, an unresolved result or a within-threshold
+result. Probabilistic radii carry the exact law, failure event and marginal
+warrant. Their joint coverage requires the matching physical and
+probability interpretations.
+
 ## Registered forward publication
 
 The forward checker reconstructs the separate FEM request and numerical report,
