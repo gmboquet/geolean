@@ -3051,7 +3051,8 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI03-LOCAL-AUDIT` uses GL-W46-RSI03-CHANGE-22. The
   independent audit verifies 67 fixture originals and 548 original
   references and recomputes the exact patch, cell and extent bounds,
-  decisions and covariance. The full standalone replay is queued.
+  decisions and covariance. The exact standalone candidate passed 113
+  accepted proofs, 17 expected rejections and 399 axiom audits.
 - `GL-W46-RSI03-HANDOFF` uses GL-W46-RSI03-AUDIT and
   GL-W38-A01-HANDOFF. The accepted formal return needs the genuine
   independently measured hydraulic run, adopted survey scope, joint
