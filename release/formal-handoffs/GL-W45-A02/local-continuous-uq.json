@@ -74,10 +74,11 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W45-A02-PARTITIONED-CHANGE-03"
+      "GL-W45-A02-PARTITIONED-CHANGE-03",
+      "GL-W45-A02-PARTITIONED-CHANGE-03A"
     ],
-    "exit_evidence": "Typed rejection or a sound original-byte certificate for one fixed interval, model, moment class and scoped result.",
-    "procedure": "Decode the selected request, model, moment-class declaration, feasible witness, and result from original bytes. Bind host-measured identities, exact arithmetic and separate dual and numerical projection ceilings before issuing the conditional certificate.",
+    "exit_evidence": "Typed rejection or a sound original-byte certificate for one fixed interval, model, moment class, and scoped result.",
+    "procedure": "Decode the selected request, model, moment-class declaration, feasible witness, and result from original bytes. Bind host-measured identities, exact arithmetic and separate dual and numerical projection ceilings.",
     "source": "lean/GeoLean/UQ/PartitionedDualSource.lean",
     "task": "GL-W45-A02-PARTITIONED-CHANGE-04"
   },
@@ -262,6 +263,56 @@
       "object_sha256": "sha256:7ccd306fce08904327c41208eec5e48f8ac1c466f1e263970e628e9cd1ab35ab",
       "source_sha256": "sha256:dd2059eeef4ea56e077b691fe7b96c57116e192eee240d87c2e791facd0edee5"
     }
+  },
+  "partitioned_all_probability_laws": {
+    "audit": {
+      "GeoLean.UQ.PartitionedDualIntegrable.all_moment_laws": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PartitionedDualIntegrable.moment_integrable": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PartitionedDualIntegrable.objective_integrable": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PartitionedDualIntegrable.objective_measurable": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "fa106435ba230f663dc33f5b8f1cbf291d18be6c",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W45PartitionedDualIntegrable.olean PROJECT/lean/GeoLean/UQ/PartitionedDualIntegrable.lean",
+    "compiled_object_sha256": "sha256:9350713b1c2bce3ca5e4023c6aa4a3901b69669a445e6c88d4c0b2a9d947cc3f",
+    "depends_on": [
+      "GL-W45-A02-PARTITIONED-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/UQ/PartitionedDualIntegrable.lean",
+    "source_sha256": "sha256:2898b19312ef9b67da5607643696a4587f8164224dc393f2e59dc4d4cf3eed69",
+    "statement": "Every finite Borel measure on the compact interval integrates the bounded measurable piecewise quadratic objective and affine moment. All probability laws with the fixed moment therefore satisfy the global dual bound without additional integrability premises.",
+    "task": "GL-W45-A02-PARTITIONED-CHANGE-03A"
   },
   "partitioned_attaining_probability_witness": {
     "audit": {
