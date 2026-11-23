@@ -32,13 +32,54 @@
       ]
     }
   },
-  "continuation": {
+  "approximation_arithmetic_fixture": {
+    "audit": {
+      "GeoLean.CoupledModeApproximationFixture.incompatible_approximation_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CoupledModeApproximationFixture.no_probability_from_possible_zero": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CoupledModeApproximationFixture.projected_order_encloses_actual": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e239283d721206b5effd01dcafc5e5f0942aa6a3",
+    "command": "lake env lean -j 1 --tstack=65536 -o W45CoupledModeApproximationFixture.olean tests/lean/accept/CoupledModeApproximation.lean",
     "depends_on": [
       "GL-W45-SCI01-CHANGE-01"
     ],
-    "exit_evidence": "Named theorem for the unchanged original chronology, physical likelihood, mode, prior and direction with separate conditional estimate premises.",
-    "procedure": "Obtain the event and complementary mass from the same existing original posterior mode and named clock order, derive the common denominator on the labelled joint law and attach the reconstructed interval to that law only.",
-    "source": "lean/GeoLean/UQ/CoupledModeApproximationBridge.lean",
+    "diagnostic_sha256": "sha256:393be92e02c20c7a5e987bd255173f874b9b82e2269c445105a646066498ae53",
+    "object_sha256": "sha256:b50ad900e145b3f075131fbe6569629ccb775cfa226cd86a136676c940b26317",
+    "scope": "Exact event and complement brackets narrow to 3/4\u20135/4 and 5/4\u20137/4 and contain actual masses 1 and 3/2. The ratio is bounded by 3/10 and 1/2 only when the shared denominator is certified positive. Zero and unresolved evidence issue no conditional band. Disjoint estimates and negative radii refuse.",
+    "source": "tests/lean/accept/CoupledModeApproximation.lean",
+    "source_sha256": "sha256:63443fac16037fc9b0cdb52816679510e1ce3f161474fb2c839f3ac883cdf213",
+    "task": "GL-W45-SCI01-APPROXIMATION-ARITHMETIC"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W45-SCI01-CHANGE-02B"
+    ],
+    "exit_evidence": "Accepted original mode law bridge with no additional free chronology, assay or solver target.",
+    "procedure": "Finish bringing up the exact chronology dependencies and bind the verified numerical branch to the original labelled measure and exact mode/prior clock ordering.",
     "task": "GL-W45-SCI01-CHANGE-02"
   },
   "exact_approximation_intersection": {
