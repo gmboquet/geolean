@@ -3256,6 +3256,9 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI02-CHANGE-18` uses GL-W46-SCI02-CHANGE-17. Split the
   exact upper tail by success or failure on the last trial. Prove the
   normalized recurrence for both adjacent cutoffs and check edge cases.
+- `GL-W46-SCI02-CHANGE-19` uses GL-W46-SCI02-CHANGE-18. Prove that the
+  normalized tail decreases with the cutoff and increases with success
+  weight at fixed positive total weight. Check the dyadic endmembers.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
