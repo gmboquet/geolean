@@ -2773,9 +2773,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-A02-CHANGE-06` uses GL-W46-A02-CHANGE-05. Decode the
   original calibration limits, separately selected prediction and
   measured interval and residual. Enforce common scope and exact pins.
-- `GL-W46-A02-CHANGE-07` uses GL-W46-A02-CHANGE-06. Reopen the
-  complete original world and assign a distinct explicit slot to each
-  required observed or missing reading.
+- `GL-W46-A02-CHANGE-07` uses GL-W46-A02-CHANGE-06. The original
+  world, group and unit are pinned. Each required reading has a reopened
+  pair or an explicit missing slot in its registered position.
+- `GL-W46-A02-CHANGE-08` uses GL-W46-A02-CHANGE-07. Recompute the
+  original family report and its missing worlds, qualified scope and
+  exact contradictory source pair.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
