@@ -2829,7 +2829,12 @@ formal consumers and preserve original theorem statements and provenance.
   forged bounds and empirical status in the conditional report.
 - `GL-W46-A03-LOCAL-AUDIT` uses GL-W46-A03-CHANGE-09. Recompute exact
   support and scope, original warrant identities and each conditional
-  boundary. Record the exact standalone regression.
+  boundary. The independent audit covers 57 exact fixture paths and
+  twenty refusals. The whole suite is running.
+- `GL-W46-A03-HANDOFF` uses GL-W46-A03-LOCAL-AUDIT and
+  GL-W38-A01-HANDOFF. Bind real adopted location, scale, regime and
+  independent physical warrants to the candidate. Select separate
+  original target evidence for empirical qualification.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

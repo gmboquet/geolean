@@ -389,6 +389,27 @@ bias `1`, and an unavailable required world. A separate complete
 registration exercises the compatible outcome. The independent audit
 records each decisive original and retained absence.
 
+## Conditional validation transfer
+
+`GeoLean.Validation.DiscrepancyTransferSource.replay` accepts the
+original frozen candidate, quantity, spatial and time frames, source
+and target profiles, and ordered observed coverage. Supply independently
+selected SHA-256 identities for the declarations and their evidence.
+Each changed location, scale and regime has its own scoped original
+warrant. Unchanged stages have zero radius.
+
+```sh
+"$LAKE" build +GeoLean.Validation.DiscrepancyTransferSource
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/DiscrepancyTransferSource.lean
+```
+
+The transferred bound is conditional on the mathematical interpretations
+of the selected warrant originals. Empirical qualification has its own
+selected actual evidence and decision. The synthetic fixture has a
+location beyond observed support, a changed averaging scale and an
+unobserved target regime at that scale. Its exact upper of `6/5` meets
+the original tolerance of `6/5` and remains unresolved against `11/10`.
+
 ## Registered forward publication
 
 The forward checker reconstructs the separate FEM request and numerical report,
