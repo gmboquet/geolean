@@ -3044,8 +3044,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI03-CHANGE-21` uses GL-W46-RSI03-CHANGE-20. Twenty-seven
   controls exercise geometry, scope, covariance, time, custody, risk and
   original reading roles, including four typed original reading refusals.
-- `GL-W46-RSI03-CHANGE-22` uses GL-W46-RSI03-CHANGE-21. Register the
-  co-datum proof and original custody declarations in the standalone audit.
+- `GL-W46-RSI03-CHANGE-22` uses GL-W46-RSI03-CHANGE-21. Register 30
+  verified declarations from the nonlinear proof, covariance, risk and
+  original custody path in the standalone audit.
+- `GL-W46-RSI03-LOCAL-AUDIT` uses GL-W46-RSI03-CHANGE-22. Check the exact
+  originals and recalculate the patch, cell and extent comparison and
+  signed covariance independently.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
