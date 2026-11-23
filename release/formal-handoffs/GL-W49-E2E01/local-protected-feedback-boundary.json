@@ -1,0 +1,89 @@
+{
+  "archived_attestations": {
+    "activation": 1,
+    "exposures": 768,
+    "feedback": 768,
+    "generation": 1,
+    "protocol": 1,
+    "registrations": 768,
+    "scope": "historical local trust",
+    "trust_snapshot": "sha256:a7fd00438f163a89f5dd72b494d00cc8156642ec65d8bc1343e681c760b0ac4d"
+  },
+  "axiom_audits": {
+    "GeoLean.FixedCampaignFixture.interleaved_feedback_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FixedCampaignFixture.retained_boundary_accepted": {
+      "axioms": [],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.RecordedRun.FixedCampaign.protected_feedback_follows_every_exposure": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.RecordedRun.FixedCampaign.replayProtected_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "base_revision": "18bd0efdd31f375e5f7b1fda2e919492e2003d41",
+  "command": "PYTHONPATH=. python3 -B tools/replay_fixed_campaign.py --lake PINNED_LAKE --seconds 300",
+  "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "control_scope": "The exact projection's final confirmation exposure pair and first fit feedback pair are exchanged. Their per-row ordering and full audit positions remain valid. The protected replay returns the typed feedback boundary refusal.",
+  "depends_on": [
+    "GL-W49-E2E01-CHANGE-02"
+  ],
+  "fixture_proof_sha256": "sha256:b95f539cf061f85e3fdc8e68d7b89c94c4ea755795a0bad0de14dc2ea65e1c2c",
+  "format": "geolean-local-development-handoff/1",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "local_dependency_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+  "method_object_sha256": "sha256:5cd4b12e07efadbe77212ce3c17844c4a7c031db3f5053bea3d9e44142b00dc5",
+  "named_axiom_audits_passed": 21,
+  "original_bytes": {
+    "sample_and_exposure_ledger.json": "sha256:6c1a69fc9f19522e9456f015f492278a87b6142b8f5da4e9f0a62be7bb84ae95",
+    "sample_and_exposure_ledger.sqlite": "sha256:a8823be15636a0c9f18da24586c99f86bad60cb7cc4be00721cd1e708aeb0c53"
+  },
+  "projection_sha256": "sha256:1b950f970f376c22b9e10a999c824edf693306f6f838286053d3f94eec4ff0c2",
+  "protected_feedback_boundary": {
+    "first_feedback": 2307,
+    "interleaved_projection_refused": true,
+    "last_exposure": 2306
+  },
+  "python_tests_passed": 156,
+  "remaining_obligations": [
+    "independent recorder, signer trust and chronology approval",
+    "external completeness and RNG provenance",
+    "current shared-FEM candidate record"
+  ],
+  "replay_result_sha256": "sha256:c091dd4fd41d91de99e0c0e43fe7f11ccfb0fe083eabb432b65144f7484d1edd",
+  "scope": "All completed exposure records precede all recorded feedback under the protected fixed-count profile. Independent chronology and sampling are external premises.",
+  "sources": {
+    "lean/GeoLean/RecordedRun/FixedCampaign.lean": "sha256:b5f737e039283971d6f9d2b714b63a29ca3b3ef30854dfed946749bdecb0feae",
+    "tests/lean/accept/FixedCampaignLineage.lean": "sha256:04d4b1c42cb366cbfe653f45bc59e9cefc5ceef3f34f70dd109b8f9f91208296",
+    "tests/lean/support/FixedCampaignReplay.lean": "sha256:94bdc87d601214991fb409036811c2ce7d9bd1fd2db1b1ff30d2f1a8f6f4f066",
+    "tools/replay_fixed_campaign.py": "sha256:bd5ca5f9c7f880e41a58506a82fe7d335f6cb1d83c0c6de616ff9adbc7fc0a8c"
+  },
+  "task": "GL-W49-E2E01-CHANGE-03",
+  "verified_audit_head": {
+    "events": 3844,
+    "head": "sha256:65f213730cb91902eb0f3343acc1edbce56aec5302e03a85823089d17493b7f2"
+  },
+  "verified_slots": 768
+}

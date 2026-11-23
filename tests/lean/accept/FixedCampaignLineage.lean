@@ -50,6 +50,15 @@ theorem derived_source_refused : ¬ (packet [fit, calibration, derivedSource]).V
 theorem reused_observation_refused : ¬ (packet [fit, calibration, reusedObservation]).Valid := by decide +kernel
 theorem premature_feedback_refused : ¬ (packet [fit, calibration, prematureFeedback]).Valid := by decide +kernel
 
+private def interleaved : Campaign :=
+  ⟨{header with firstFeedback := 10},
+    [{fit with outcome.lineageSequence := 10, outcome.sequence := 11}, calibration,
+      {confirmation with exposure.lineageSequence := 12, exposure.sequence := 13}]⟩
+
+theorem retained_boundary_accepted : original.FeedbackBoundary := by decide +kernel
+
+theorem interleaved_feedback_refused : interleaved.Valid ∧ ¬ interleaved.FeedbackBoundary := by decide +kernel
+
 #print axioms complete_with_failed_and_aborted
 #print axioms one_credit
 #print axioms source_withdrawal
@@ -58,5 +67,7 @@ theorem premature_feedback_refused : ¬ (packet [fit, calibration, prematureFeed
 #print axioms derived_source_refused
 #print axioms reused_observation_refused
 #print axioms premature_feedback_refused
+#print axioms retained_boundary_accepted
+#print axioms interleaved_feedback_refused
 
 end GeoLean.FixedCampaignFixture

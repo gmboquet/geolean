@@ -676,8 +676,11 @@ local trust snapshot. It checks each payload against its exact declaration,
 subject and signer, then passes the typed projection to Lean. The checker
 requires one registered slot and one terminal outcome per declared index,
 distinct source, specimen and reward identities, and exposure before
-feedback. Each of the fit, calibration and confirmation partitions contains
-256 slots in this ledger.
+feedback. The archive uses the protected feedback profile. Lean locates the
+first feedback event in the submitted rows and proves that every exposure
+precedes it. The replay refuses a control which exchanges the last
+confirmation exposure with the first fit feedback while preserving the order
+within each run. The three partitions each contain 256 slots in this ledger.
 
 Lean proves that replaying the same projection adds zero sample or reward
 identities. The fixture retains failed and aborted slots, excludes those
@@ -689,6 +692,7 @@ approval, acquisition and RNG provenance, and the current shared-FEM
 candidate's ledger remain open.
 [Replay record](../release/formal-handoffs/GL-W49-E2E01/local-fixed-campaign-lineage.json)
 · [Archived attestation replay](../release/formal-handoffs/GL-W49-E2E01/local-archived-attestations.json)
+· [Protected feedback boundary](../release/formal-handoffs/GL-W49-E2E01/local-protected-feedback-boundary.json)
 
 ## Joint risk under adaptation
 
