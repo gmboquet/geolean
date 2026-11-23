@@ -2697,7 +2697,13 @@ formal consumers and preserve original theorem statements and provenance.
   original controls exercise rejected model and prior substitutions,
   numerical budgets, family maxima and the selected execution warrants.
 - `GL-W45-SCI02-LOCAL-AUDIT` uses GL-W45-SCI02-CHANGE-06. Recompute
-  all exact bounds and verify the original closure and standalone suite.
+  all member bounds from the original duals and full witness closure. The
+  independent inventory pins 45 baseline and 31 altered paths, with 72
+  distinct byte identities. The exact standalone suite is in progress.
+- `GL-W45-SCI02-HANDOFF` uses GL-W45-SCI02-LOCAL-AUDIT,
+  GL-W41-A01-HANDOFF and GL-W44-A01-HANDOFF. Select the actual common
+  target, approved histories and priors, original physical trajectories
+  and independent error evidence on the same law before signing.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
