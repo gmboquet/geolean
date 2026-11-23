@@ -1,12 +1,44 @@
 {
-  "continuation": {
+  "bound_pilot_original_evidence": {
+    "audit": {
+      "GeoLean.UQ.PilotUtilityEvidence.Certificate.every_published_inverse": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PilotUtilityEvidence.Certificate.every_registered_selection": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "effa988003ca3b8978c5c47cc494c60e37b56bb7",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W45PilotUtilityEvidence.olean PROJECT/lean/GeoLean/UQ/PilotUtilityEvidence.lean",
+    "compiled_object_sha256": "sha256:9ffb551270ca8f05b05aa15d2d97655c61dbc552ee0cb32ed3b50dbf3e024229",
     "depends_on": [
       "GL-W45-PIL01-CHANGE-07"
     ],
-    "exit_evidence": "A named assertion retaining the complete selected source roster and every original published inverse status, with typed cross-source failures.",
-    "procedure": "Reopen each original forward bundle and selected mode receipt and compare its signed interpretation and reported status to the matching frozen row. Group and verify original risk and forward roles by branch. Bind rows and branches in exact request order to preserve the whole family.",
     "source": "lean/GeoLean/UQ/PilotUtilityEvidence.lean",
+    "source_sha256": "sha256:acc51af011e268a01b1c0a3c311b1d8c55fefc9e718058c92150f291830bb091",
+    "statement": "Every selected row reopens the exact forward source and the registered mode-order original. It checks the published inverse status exactly, including distinguishing certain zero and unresolved normalization. Branch checks use one selected original risk law each, and the whole evidence join preserves the independently registered branch, row, and reported-result order.",
     "task": "GL-W45-PIL01-CHANGE-08"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W45-PIL01-CHANGE-08"
+    ],
+    "exit_evidence": "Original finite case demonstrating simultaneous risk accounting, opposite recorded modes and exact per-row adverse outcome.",
+    "procedure": "Replay a synthetic ordered family with at least two physical output scopes on the same shared-risk law and at least two retained chronology alternatives. Reuse the controlled original chronology and independently measure every request and observation root. Include a correctly retained adverse width.",
+    "source": "tests/lean/accept/CoupledModeApproximationSource.lean",
+    "task": "GL-W45-PIL01-CHANGE-09"
   },
   "exact_pilot_roster": {
     "audit": {

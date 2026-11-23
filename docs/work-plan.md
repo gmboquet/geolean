@@ -2732,9 +2732,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-PIL01-CHANGE-07` uses GL-W45-PIL01-CHANGE-06. The
   original request and report select the exact ordered criteria, forward
   and inverse receipts and branch risk. Replay recomputes every decision.
-- `GL-W45-PIL01-CHANGE-08` uses GL-W45-PIL01-CHANGE-07. Tie the
-  checked report to the reopened forward and inverse evidence on each
-  selected branch, including the original zero and unresolved statuses.
+- `GL-W45-PIL01-CHANGE-08` uses GL-W45-PIL01-CHANGE-07. Reopen
+  the exact forward, inverse and risk evidence. Preserve ordered branch,
+  selection and published rosters and exact original inverse status.
+- `GL-W45-PIL01-CHANGE-09` uses GL-W45-PIL01-CHANGE-08. Replay an
+  original synthetic family with multiple scales, shared failure events,
+  retained chronology alternatives and one adverse width.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

@@ -367,3 +367,14 @@ import GeoLean.Historical.SharedStudyIdentification
 #print axioms GeoLean.UQ.FamilyHistorySource.Certificate.original_documents
 #print axioms GeoLean.UQ.FamilyHistoryEvidence.CheckedWarrant.original_document
 #print axioms GeoLean.UQ.FamilyHistoryEvidence.Certificate.requested_upper
+
+#print axioms GeoLean.UQ.PilotUncertaintyUtility.evaluate_useful_iff
+#print axioms GeoLean.UQ.PilotUncertaintyRoster.Certificate.every_selected
+#print axioms GeoLean.UQ.PilotJointForward.shared_failure_charged_once
+#print axioms GeoLean.UQ.PilotJointForward.dependent_pilot_coverage
+#print axioms GeoLean.UQ.PilotInversePrecision.Certificate.conditional_precision
+#print axioms GeoLean.UQ.PilotForwardEvidence.Certificate.original_forward
+#print axioms GeoLean.UQ.PilotBranchEvidence.Certificate.simultaneous_minimum_coverage
+#print axioms GeoLean.UQ.PilotUtilitySource.Certificate.original_documents
+#print axioms GeoLean.UQ.PilotUtilityEvidence.Certificate.every_published_inverse
+#print axioms GeoLean.UQ.PilotUtilityEvidence.Certificate.every_registered_selection
