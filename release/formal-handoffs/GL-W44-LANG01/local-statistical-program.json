@@ -2,12 +2,12 @@
   "continuation": {
     "depends_on": [
       "GL-W44-LANG01-FRONTIER-CHANGE-01",
-      "GL-W43-LANG01-HORIZON-AUDIT"
+      "GL-W43-LANG01-DF04-AUDIT"
     ],
-    "exit_evidence": "Native trajectory, invariant average, history and event meanings remain distinct.",
-    "procedure": "Check exact initial or ensemble, time window, metric and authority in both original horizon reports.",
-    "source": "lean/GeoLean/Statistics/FrontierHorizon.lean",
-    "task": "GL-W44-LANG01-FRONTIER-CHANGE-05"
+    "exit_evidence": "The approved route retains exact timeline, static constraints, or law-scoped statistical report as applicable.",
+    "procedure": "Bind independently selected temporal and static native schedule results and retain separate resource, complete-attempt and numerical obligations.",
+    "source": "lean/GeoLean/Statistics/FrontierSchedule.lean",
+    "task": "GL-W44-LANG01-FRONTIER-CHANGE-06"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -1421,6 +1421,39 @@
     "source_sha256": "sha256:d68a64aeffb02bbd5acb997e1504f6bb7fb6862c6950a0f188a840f9cd41f578",
     "statement": "Two independent original inferential profiles must have one exact candidate, estimand, native target including full conditioning and law, and output type. Diagnostic pairings must retain the same purpose and evaluated scope. Original positive inferential authority requires its typed native proposition on the exact parsed profile.",
     "task": "GL-W44-LANG01-FRONTIER-CHANGE-02"
+  },
+  "frontier_original_long_horizon": {
+    "audit": {
+      "GeoLean.Statistics.FrontierHorizon.Pair.invariant_authority_requires_ensemble": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.FrontierHorizon.Pair.same_horizon_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e256f3c9b85edcb71f18d41963aaf08d169bea02",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44FrontierHorizon.olean PROJECT/lean/GeoLean/Statistics/FrontierHorizon.lean",
+    "compiled_object_sha256": "sha256:25f51610654af840aad9ea5b2cee370126c7146aadcf583960d6c09485f04ebe",
+    "depends_on": [
+      "GL-W44-LANG01-FRONTIER-CHANGE-01",
+      "GL-W43-LANG01-HORIZON-AUDIT"
+    ],
+    "source": "lean/GeoLean/Statistics/FrontierHorizon.lean",
+    "source_sha256": "sha256:9d305db3d525ba0e6a73996a749c07d3f1c69825d2014faa20af852e30b006d8",
+    "statement": "Independent original reports retain exact model, initial or invariant-law root, observation, transient, law, metric and finite window/transition target. A uniform-invariant authority implies the invariant ensemble mean and cannot be recovered from a trajectory or crossing.",
+    "task": "GL-W44-LANG01-FRONTIER-CHANGE-05"
   },
   "frontier_original_model_relation": {
     "audit": {
