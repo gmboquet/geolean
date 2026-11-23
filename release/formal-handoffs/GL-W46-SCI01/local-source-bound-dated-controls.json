@@ -182,14 +182,86 @@
     "statement": "One exact checked release supplies each control's entire ordered roster. A verified nonempty group roster and product count are checked before expansion; accepted results contain exactly one admitted choice per registered control and fit the verifier's branch cap. Every branch carries its common-parameter decision, retaining incomplete and adverse cases.",
     "task": "GL-W46-SCI01-CHANGE-20"
   },
-  "continuation": {
+  "complete_group_branch_assessment": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.CheckedGroupCombinations.assessment_adverse": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.CheckedGroupCombinations.assessment_incomplete": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.CheckedGroupCombinations.assessment_possible": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.CheckedGroupCombinations.branches_nonempty": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "86cc89a53bdb376190044fa75432fefe6d531e9a",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlGroupAssessment.olean PROJECT/lean/GeoLean/Validation/DatedControlGroupAssessment.lean",
+    "compiled_object_sha256": "sha256:8b824495f4d50ac90dbec824d20f295382d33147a36173359b82199bd11203f1",
     "depends_on": [
       "GL-W46-SCI01-CHANGE-20"
     ],
-    "exit_evidence": "A complete finite group assessment at one archive coordinate, with witnessed possibility, proof of no compatible branch, or explicit incomplete evidence.",
-    "procedure": "Summarize the complete checked branch set at the fixed archive parameter. Retain one possible branch with its single-bias witness if available. Report adverse only if each admitted branch is adverse. Preserve every incomplete branch and propagate roster or branch-limit refusals outside the verdict.",
+    "fixture": {
+      "compiled_object_sha256": "sha256:46af9ff99c4a5170f7996083d4221fdaf1f58679b1fa3c2815280e1b320dba40",
+      "diagnostic_sha256": "sha256:a3947389a0c9ed89d77deb43bd28ce003d00e50f45eb29d47477894e8148b67d",
+      "new_cases": [
+        "original compatible pair and rational witness",
+        "all admitted branches adverse",
+        "missing original remains incomplete",
+        "cap refusal has no assessment"
+      ],
+      "passed_controls": 67,
+      "printed_audits": 31,
+      "source": "tests/lean/accept/DatedControlReading.lean",
+      "source_sha256": "sha256:f51cba924edf26507e1ea62bd1254a3e833ee963974a5a1f0c4775d908547fc2"
+    },
     "source": "lean/GeoLean/Validation/DatedControlGroupAssessment.lean",
-    "task": "GL-W46-SCI01-CHANGE-21"
+    "source_sha256": "sha256:007cc30b093291032342915462c516763c2dd3cdb800478e2db39d0dde0edb9a",
+    "statement": "An accepted nonempty finite group traversal is assessed at its single exact archive coordinate. The first complete compatible branch keeps a rational common bias that supports each original row; an adverse assessment excludes a common bias for every branch. Incomplete assessments retain an incomplete branch and exclude a complete positive witness. A refused traversal yields no assessment.",
+    "task": "GL-W46-SCI01-CHANGE-21",
+    "witness_predecessor": {
+      "compiled_object_sha256": "sha256:a2292cbce9f0ac415032ddc01f6f517f28d7acdd4373e9603336b245bbe3b559",
+      "declaration": "CheckedGroup.possible_at_lower",
+      "diagnostic_sha256": "sha256:753398d29cf3b477a24ffdb12df8a08775a387e2e725eae20b33544873ebc5fa",
+      "source": "lean/GeoLean/Validation/DatedControlGroupSystematic.lean",
+      "source_sha256": "sha256:78a0e06e552f07026f34a4eb79a9fe0257033d816079e3144a3726938b02c417"
+    }
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-11",
+      "GL-W46-SCI01-CHANGE-21"
+    ],
+    "exit_evidence": "A separately scoped independent control result at the same archive coordinate, with visible exposed roles and no independent credit for absent controls or fitting, calibration and tuned data.",
+    "procedure": "From each exact evaluated group branch, project the preregistered independent controls and their original mode identities. Keep prior, fitting, calibration and tuned roles visible in the full branch and give them no independent credit. Compute the independent-only conditional result from those exact rows, explicitly handling a group with no independent controls. Prove the projection is precisely the registered independent subsequence and the positive common-bias witness applies to every projected row.",
+    "source": "lean/GeoLean/Validation/DatedControlIndependentAssessment.lean",
+    "task": "GL-W46-SCI01-CHANGE-22"
   },
   "deposition_mechanism": {
     "audit": {

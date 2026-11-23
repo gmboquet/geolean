@@ -3146,9 +3146,15 @@ formal consumers and preserve original theorem statements and provenance.
   verify four branches, the exact cap boundary, roster refusals and the
   difference between incomplete and adverse branches.
 - `GL-W46-SCI01-CHANGE-21` uses GL-W46-SCI01-CHANGE-20. Assess all
-  admitted branches at the fixed archive coordinate. Prove a possible
-  result has a common-correction witness and an adverse result excludes
-  each branch. Preserve incomplete branches and cap refusals.
+  admitted branches at the fixed archive coordinate. A possible result
+  retains one exact branch and a common-correction witness. An adverse
+  result excludes every branch. Incomplete remains explicit. A cap
+  refusal carries no assessment.
+- `GL-W46-SCI01-CHANGE-22` uses GL-W46-SCI01-CHANGE-11 and
+  GL-W46-SCI01-CHANGE-21. Evaluate the exact registered independent
+  subsequence separately at the same archive coordinate. Retain all
+  original roles and distinguish independent evidence, absent evidence
+  and a group with no independent controls.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
