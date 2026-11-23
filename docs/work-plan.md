@@ -2897,9 +2897,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI01-CHANGE-02` uses GL-W46-RSI01-CHANGE-01. The independent
   checker verifies each matrix entry, nonnegative pivots and a nonzero
   singular null direction over the original matrix.
-- `GL-W46-RSI01-CHANGE-03` uses GL-W46-RSI01-CHANGE-02. Wire the normal
-  quantitative decoder to the verified covariance and retain its legacy
-  projection and positive-definite or singular result.
+- `GL-W46-RSI01-CHANGE-03` uses GL-W46-RSI01-CHANGE-02. The default
+  source decoder accepts only checked factors and classifies an exact
+  original matrix with a proved real meaning.
+- `GL-W46-RSI01-CHANGE-04` uses GL-W46-RSI01-CHANGE-03. Replay exact
+  correlated, singular and zero-pivot matrices through the original
+  quantitative assessment.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

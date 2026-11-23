@@ -171,42 +171,8 @@ def decodeReviewDecision : Value → Option ReviewDecision
 
 def covarianceDimensionLimit : Nat := 16
 
-private def pivotSequence : Nat → List (List ℚ) → Option (List ℚ)
-  | _, [] => some []
-  | 0, _ :: _ => none
-  | fuel + 1, row :: rows => do
-    let pivot ← row.head?
-    guard (0 ≤ pivot)
-    if pivot = 0 then
-      guard (row.tail.all (fun entry => decide (entry = 0)))
-      let diagonal ← pivotSequence fuel (rows.map List.tail)
-      return pivot :: diagonal
-    else
-      let rest ← rows.mapM fun next => do
-        let below ← next.head?
-        return List.zipWith (fun entry across => entry - below * across / pivot) next.tail row.tail
-      let diagonal ← pivotSequence fuel rest
-      return pivot :: diagonal
-
 def matrixEntry (matrix : List (List ℚ)) (i j : Nat) : ℚ :=
-  (((matrix[i]?).getD [])[j]?).getD 0
-
-/-- Exact symmetric elimination rejects negative pivots and a coupled zero pivot.
-A zero pivot with a zero residual row preserves singular positive semidefiniteness. -/
-def decodeCovariance (value : Value) : Option Covariance := do
-  let matrix ← array? (array? rational?) value
-  let size := matrix.length
-  guard (0 < size ∧ size ≤ covarianceDimensionLimit)
-  guard (matrix.all (fun row => row.length == size))
-  guard (matrix.zipIdx.all fun (row, i) =>
-    row.zipIdx.all fun (entry, j) => decide (entry = matrixEntry matrix j i))
-  let pivots ← pivotSequence size matrix
-  let definiteness := if pivots.contains 0 then Definiteness.positiveSemidefiniteSingular
-    else Definiteness.positiveDefinite
-  return ⟨matrix, definiteness⟩
-
-def covariance? (value : Value) : Option Definiteness :=
-  (decodeCovariance value).map Covariance.definiteness
+  CovarianceFactorReplay.entry matrix i j
 
 /-- A rational matrix acts on real coefficient vectors. -/
 noncomputable def quadraticForm {n : Nat} (matrix : Fin n → Fin n → ℚ) (x : Fin n → ℝ) : ℝ :=
@@ -393,6 +359,42 @@ theorem CheckedCovariance.math_meaning {matrix : List (List ℚ)} (certificate :
       covariance_null_direction valid.2.1 valid.2.2⟩
 
 #print axioms CheckedCovariance.math_meaning
+
+/-- Decode the bounded original matrix and keep its verified real
+positive-semidefinite witness. Singular matrices carry an exact null
+direction for the unchanged original entries. -/
+def decodeCheckedCovariance (value : Value) : Option (Σ matrix, CheckedCovariance matrix) := do
+  let matrix ← array? (array? rational?) value
+  let size := matrix.length
+  guard (0 < size ∧ size ≤ covarianceDimensionLimit)
+  guard (matrix.all (fun row => row.length == size))
+  guard (matrix.zipIdx.all fun (row, i) =>
+    row.zipIdx.all (fun (entry, j) => decide (entry = matrixEntry matrix j i)))
+  let proposed ← CovarianceFactorReplay.eliminate size matrix
+  let checked ← checkCovarianceFactors matrix proposed
+  return ⟨matrix, checked⟩
+
+def decodeCovariance (value : Value) : Option Covariance :=
+  (decodeCheckedCovariance value).map (fun checked => checked.2.report)
+
+def covariance? (value : Value) : Option Definiteness :=
+  (decodeCovariance value).map Covariance.definiteness
+
+theorem decodeCovariance_sound {value : Value} {original : Covariance}
+    (accepted : decodeCovariance value = some original) : original.MathMeaning := by
+  obtain ⟨checked, _, exact⟩ := Option.map_eq_some_iff.mp accepted
+  rw [← exact]
+  exact checked.2.math_meaning
+
+theorem originalCovariance_checked {bytes limits original}
+    (accepted : Fields.decodeBytes decodeCovariance bytes limits = some original) :
+    ∃ value, Grammar.ByteDocument bytes value ∧ Grammar.Admissible limits bytes value ∧
+      decodeCovariance value = some original ∧ original.MathMeaning := by
+  obtain ⟨value, byteDocument, admissible, exact⟩ := Fields.decodeBytes_sound accepted
+  exact ⟨value, byteDocument, admissible, exact, decodeCovariance_sound exact⟩
+
+#print axioms decodeCovariance_sound
+#print axioms originalCovariance_checked
 
 def unit? : Value → Option Unit
   | .array entries => if entries.length = 7 then some () else none

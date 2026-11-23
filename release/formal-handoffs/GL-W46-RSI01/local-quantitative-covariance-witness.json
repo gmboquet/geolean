@@ -51,12 +51,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI01-CHANGE-02"
+      "GL-W46-RSI01-CHANGE-03"
     ],
-    "exit_evidence": "Published original decoder derives PSD or positive-definite classification under a usable soundness guarantee.",
-    "procedure": "Wire the normal bounded covariance decoder to return a checked covariance witness for both fitted and validation measurements. Preserve the legacy matrix and definiteness projection and prove that default acceptance implies the checked mathematical meaning.",
-    "source": "lean/GeoLean/Validation/QuantitativeValidationSource.lean",
-    "task": "GL-W46-RSI01-CHANGE-03"
+    "exit_evidence": "Observed native positive cases at both decoder and full quantitative validation entry points.",
+    "procedure": "Replay independently measured original correlated positive-definite, coupled singular, explicit zero-pivot and full quantitative assessment inputs. Check exact factors and null direction bytes and unchanged outcomes.",
+    "source": "tests/lean/accept/QuantitativeCovariance.lean",
+    "task": "GL-W46-RSI01-CHANGE-04"
   },
   "exact_elimination_candidates": {
     "audit": {
@@ -103,5 +103,46 @@
     ],
     "target": "Every covariance accepted by the bounded native quantitative validation decoder retains an exact checked factorization and a real semidefinite interpretation."
   },
-  "task": "GL-W46-RSI01-SCOPE"
+  "task": "GL-W46-RSI01-SCOPE",
+  "verified_original_default_decoder": {
+    "audit": {
+      "GeoLean.Validation.QuantitativeValidationSource.CheckedCovariance.math_meaning": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.QuantitativeValidationSource.decodeCovariance_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.QuantitativeValidationSource.originalCovariance_checked": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e2a934e070d59f5f925a7b59079706702176991b",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46QuantitativeValidationSource.olean PROJECT/lean/GeoLean/Validation/QuantitativeValidationSource.lean",
+    "compiled_object_sha256": "sha256:8492293a986ef528d1481c64956e7835798d5627e1c13e1f20d05b144ae262e2",
+    "depends_on": [
+      "GL-W46-RSI01-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Validation/QuantitativeValidationSource.lean",
+    "source_sha256": "sha256:e01c9f0b3620b7a6b620c7a349fce0a261cf440b2087b01b77ed5913ce085b07",
+    "statement": "The default quantitative measurement parser now checks the factors and singular direction for every admitted original covariance. It retains the legacy exact matrix and definiteness projection. Both the direct and original-byte decoder theorems prove mathematical meaning for all accepted inputs.",
+    "task": "GL-W46-RSI01-CHANGE-03"
+  }
 }

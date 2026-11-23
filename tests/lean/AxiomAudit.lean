@@ -412,3 +412,8 @@ import GeoLean.Historical.SharedStudyIdentification
 #print axioms GeoLean.Validation.CalibrationPredictionSource.Certificate.original_documents
 #print axioms GeoLean.Validation.CalibrationPredictionSource.Certificate.conditional_coverage
 #print axioms GeoLean.Validation.CalibrationPredictionSource.Certificate.conditional_variance
+
+#print axioms GeoLean.Validation.CovarianceFactorReplay.zero_pivot_with_nonzero_coupling_is_refused
+#print axioms GeoLean.Validation.QuantitativeValidationSource.CheckedCovariance.math_meaning
+#print axioms GeoLean.Validation.QuantitativeValidationSource.decodeCovariance_sound
+#print axioms GeoLean.Validation.QuantitativeValidationSource.originalCovariance_checked
