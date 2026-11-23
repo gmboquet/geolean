@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageDyadicBracket
+import GeoLean.Validation.AssemblageDyadicSearch
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -763,6 +763,18 @@ private def initialBracket : DyadicBracket 5 3 3 (1 / 10) :=
     initialDyadicBracket (by decide) (by decide) (by norm_num) (by norm_num)
   fine.low = 0 ∧ fine.high = 4294967296)
 
+#guard decide (initialBracket.finish.low = 1 ∧ initialBracket.finish.high = 2)
+#guard (List.range 9).all (fun point =>
+  dyadicTailAtMost 5 3 3 (1 / 10) point == decide (point ≤ initialBracket.finish.low))
+#guard decide (
+  let equalRisk : DyadicBracket 3 2 2 (5 / 32) :=
+    initialDyadicBracket (by decide) (by decide) (by norm_num) (by norm_num)
+  equalRisk.finish.low = 1 ∧ equalRisk.finish.high = 2)
+#guard decide (
+  let fine : DyadicBracket 1 1 32 (99 / 100) :=
+    initialDyadicBracket (by decide) (by decide) (by norm_num) (by norm_num)
+  fine.finish.low = 4252017623 ∧ fine.finish.high = 4252017624)
+
 #print axioms callsMatch_exact
 #print axioms observed_unreported
 #print axioms observed_negative
@@ -829,5 +841,8 @@ private def initialBracket : DyadicBracket 5 3 3 (1 / 10) :=
 #print axioms dyadicTailAtMost_exact
 #print axioms dyadicTailAtMost_zeroCutoff
 #print axioms initialDyadicBracket
+#print axioms dyadicTailAtMost_downward
+#print axioms DyadicBracket.finish
+#print axioms AdjacentDyadicBracket.greatest
 
 end GeoLean.AssemblageObservationCoarseningFixture

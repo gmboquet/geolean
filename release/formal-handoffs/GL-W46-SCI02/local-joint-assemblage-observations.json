@@ -46,12 +46,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-20"
+      "GL-W46-SCI02-CHANGE-16",
+      "GL-W46-SCI02-CHANGE-21"
     ],
-    "exit_evidence": "Terminating exact dyadic search with accepted and rejected adjacent indices, a named greatest-admissible-point theorem, and exact boundary and equality controls.",
-    "procedure": "Bisect only a bracket with at least one interior grid point. Use the inclusive exact integer risk predicate to select the surviving half and prove that its width strictly decreases. Stop at an adjacent accepted and rejected pair and use the fixed-total monotonicity theorem to prove the accepted point is greatest on the entire registered grid.",
-    "source": "lean/GeoLean/Validation/AssemblageDyadicSearch.lean",
-    "task": "GL-W46-SCI02-CHANGE-21"
+    "exit_evidence": "Two-sided rational event limits with preserved one-sided evidence for both counts, explicit zero-count handling and representative aggregate controls.",
+    "procedure": "For each exact feasible opportunity, hit and exclusion count, run both checked lower-tail inversions. Use the separate zero-hit endpoint convention and retain each positive-count adjacent search result. Return the exact lower hit mass and the complement of the exact lower exclusion mass and prove both endpoints lie in the unit interval.",
+    "source": "lean/GeoLean/Validation/AssemblageCalibrationInterval.lean",
+    "task": "GL-W46-SCI02-CHANGE-22"
   },
   "exact_calibration_binomial_monotonicity": {
     "audit": {
@@ -208,6 +209,60 @@
     "source_sha256": "sha256:2d82f424922447ee14e1575514a08a0db11c0925b0596a7066583665d5a8f254",
     "statement": "The exact finite upper-tail numerator includes every success count at or above the cutoff. It is bounded by the normalization and equals it at cutoff zero. For positive total weight, the integer threshold check is equivalent to the normalized rational tail being at most the given risk.",
     "task": "GL-W46-SCI02-CHANGE-17"
+  },
+  "exact_calibration_dyadic_search": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.AdjacentDyadicBracket.greatest": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.DyadicBracket.finish": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.dyadicTailAtMost_downward": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "6da7edf1f7faab84c969fc6d9ff8f87a36be5c57",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageDyadicSearch.olean PROJECT/lean/GeoLean/Validation/AssemblageDyadicSearch.lean",
+    "compiled_object_sha256": "sha256:c364a09eedc7aa7c163b42e35855e7c708943bc4a3c1a3b56041eb12a980f7ee",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-20"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:514e8d7f373f3b81d9b057a6c1296d8f8c0535c59833177e4d4442fad2fbfb0c",
+      "diagnostic_sha256": "sha256:4d6fa866682c3da01d6ccf59f9b65190960c704cc6a21939c692f2442a5c4b1f",
+      "new_cases": [
+        "known interior boundary on every index of a small grid",
+        "exact equality to allocated risk is admitted",
+        "complete 32-bit search with exact rational risk"
+      ],
+      "passed_controls": 145,
+      "printed_audits": 69,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:8345f82646106aa3df3b4b1dcd2e1b879a6cf1f7e0d0c0dbebb81bea81727578"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageDyadicSearch.lean",
+    "source_sha256": "sha256:772e61e72ad1accdb8ceec64bd9c27e70725fe12f9bcd44d6a9a1373c725d606",
+    "statement": "Exact integer comparisons preserve accepted and rejected endpoints during bisection. The bracket width strictly decreases until the endpoints are adjacent. For every index on the registered grid, acceptance is equivalent to being at or below the returned left endpoint, including equality to the allocated risk.",
+    "task": "GL-W46-SCI02-CHANGE-21"
   },
   "exact_calibration_initial_dyadic_bracket": {
     "audit": {

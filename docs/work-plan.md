@@ -3265,6 +3265,10 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI02-CHANGE-21` uses GL-W46-SCI02-CHANGE-20. Bisect using the
   inclusive integer risk comparison, prove strict width decrease, and
   certify the greatest admitted index from the adjacent final pair.
+- `GL-W46-SCI02-CHANGE-22` uses GL-W46-SCI02-CHANGE-16 and
+  GL-W46-SCI02-CHANGE-21. Derive both exact rational event limits from the
+  original feasible counts. Keep the separate zero-count convention and
+  the proof of each positive-count search.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
