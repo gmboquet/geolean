@@ -81,7 +81,7 @@ private def stream? (value : Value) : Option Stream := do
   return ⟨← decodeSourceReference (← Fields.field? fields "original"), ← decodeSourceReference (← Fields.field? fields "origin"),
     ← decodeSourceReference (← Fields.field? fields "generator"), ← decodeSourceReference (← Fields.field? fields "initial_state")⟩
 
-private def band? (value : Value) : Option Band := do
+def decodeBand (value : Value) : Option Band := do
   let fields ← Fields.object? ["lower", "upper"] value
   return ⟨← rational? (← Fields.field? fields "lower"), ← rational? (← Fields.field? fields "upper")⟩
 
@@ -89,7 +89,7 @@ private def slot? (value : Value) : Option Slot := do
   let fields ← Fields.object? ["original", "stream", "draw_ordinal", "input", "weight", "fallback"] value
   return ⟨← decodeSourceReference (← Fields.field? fields "original"), ← decodeSourceReference (← Fields.field? fields "stream"),
     ← count? (← Fields.field? fields "draw_ordinal"), ← decodeSourceReference (← Fields.field? fields "input"),
-    ← rational? (← Fields.field? fields "weight"), ← band? (← Fields.field? fields "fallback")⟩
+    ← rational? (← Fields.field? fields "weight"), ← decodeBand (← Fields.field? fields "fallback")⟩
 
 private def declaration? (value : Value) : Option Declaration := do
   let fields ← Fields.object? ["originals", "partitions", "dependence", "stopping", "frozen_at", "streams", "slots"] value
@@ -121,7 +121,7 @@ private def outcome? (value : Value) : Option Outcome := do
   match ← Fields.field? fields "kind" with
   | .string "completed" =>
     let exact ← Fields.object? ["kind", "capture", "band"] value
-    return .completed (← capture? (← Fields.field? exact "capture")) (← band? (← Fields.field? exact "band"))
+    return .completed (← capture? (← Fields.field? exact "capture")) (← decodeBand (← Fields.field? exact "band"))
   | .string "failed" =>
     let exact ← Fields.object? ["kind", "capture", "reason"] value
     return .failed (← capture? (← Fields.field? exact "capture")) (← reason? (← Fields.field? exact "reason"))
@@ -145,7 +145,7 @@ def decodeTrace (value : Value) : Option Trace := do
 def decodeReport (value : Value) : Option Report := do
   let fields ← Fields.object? ["format", "trace", "band", "retained", "conditional_risk_upper"] value
   Fields.literal? "geolean-statistical-program-report/1" (← Fields.field? fields "format")
-  return ⟨← decodeSourceReference (← Fields.field? fields "trace"), ← band? (← Fields.field? fields "band"),
+  return ⟨← decodeSourceReference (← Fields.field? fields "trace"), ← decodeBand (← Fields.field? fields "band"),
     ← count? (← Fields.field? fields "retained"), ← rational? (← Fields.field? fields "conditional_risk_upper")⟩
 
 structure OriginalCertificate (requestBytes traceBytes reportBytes : List UInt8) (limits : Limits) where

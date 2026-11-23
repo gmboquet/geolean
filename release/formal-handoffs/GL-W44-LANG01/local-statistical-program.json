@@ -1,16 +1,15 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-INFERENCE-CHANGE-07",
-      "GL-W44-LANG01-INFERENCE-CHANGE-08",
-      "GL-W44-LANG01-INFERENCE-CHANGE-09",
+      "GL-W44-LANG01-INFERENCE-CHANGE-10",
+      "GL-W44-LANG01-INFERENCE-CHANGE-11",
       "GL-W44-LANG01-INFERENCE-CHANGE-12",
       "GL-W44-LANG01-INFERENCE-CHANGE-13"
     ],
-    "exit_evidence": "Protected predictive rows, exact pooled provenance, shared risk and exact registered intervals remain tied to their original evidence and target.",
-    "procedure": "Connect original observational, learned, dependent meta-analysis and hypothesis results to the same request and mathematically justified estimate or decision scope.",
-    "source": "lean/GeoLean/Statistics/InferenceEvidenceSource.lean",
-    "task": "GL-W44-LANG01-INFERENCE-CHANGE-14"
+    "exit_evidence": "Original reports bind to the correct native optimization or streaming scope and retain admitted conditional or adverse meaning.",
+    "procedure": "Connect exact optimization and streaming originals to whole feasible search and same-window trace. Preserve adverse and unresolved verdicts, exact cutoff and complete stopping/prefix evidence.",
+    "source": "lean/GeoLean/Statistics/InferenceSearchSource.lean",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-15"
   },
   "fixed_and_stopped_continuous_originals": {
     "audit": {
@@ -648,6 +647,60 @@
     "source_sha256": "sha256:579ded92a47861032f2706665bcd7c33496e8a1b3d4b5cfae0296ce1fb50d0c4",
     "statement": "The observed functional is an expectation on the exact declared measured population. Learned risk is the registered loss for the exact predictor and evaluation law, with every selected row held out from both fitting and calibration. Support-level bounds imply bounds on that population expectation. Transport to a new population requires a separately sourced measure-preserving map with the same score almost everywhere. Actual law, corpus sampling and transport correspondence remain premises.",
     "task": "GL-W44-LANG01-INFERENCE-CHANGE-07"
+  },
+  "inference_observed_pooled_and_tested_replay": {
+    "audit": {
+      "GeoLean.Statistics.InferenceEvidenceSource.replayed_hypothesis_assertion": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.InferenceEvidenceSource.replayed_observational_estimate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.InferenceEvidenceSource.replayed_pooled_risk": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.InferenceEvidenceSource.replayed_predictive_risk": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "eed67e7368f427fd218b0eb9e8ddf84da2473a3f",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44InferenceEvidenceSource.olean PROJECT/lean/GeoLean/Statistics/InferenceEvidenceSource.lean",
+    "compiled_object_sha256": "sha256:3b42dc4f604a83ae853ee37d593320c7f09e5a8c414b2cbcfda110bd3a4ca014",
+    "depends_on": [
+      "GL-W44-LANG01-INFERENCE-CHANGE-07",
+      "GL-W44-LANG01-INFERENCE-CHANGE-08",
+      "GL-W44-LANG01-INFERENCE-CHANGE-09",
+      "GL-W44-LANG01-INFERENCE-CHANGE-12",
+      "GL-W44-LANG01-INFERENCE-CHANGE-13"
+    ],
+    "source": "lean/GeoLean/Statistics/InferenceEvidenceSource.lean",
+    "source_sha256": "sha256:01ad2a2cebd31554c9b9c3cbe613b01989f4f451547973eab4a568f6e6313cc4",
+    "statement": "Strict original results preserve the selected observational support, predictor and protected evaluation rows, pooled original genealogy and dispositions, and exact registered hypothesis verdict. Method-specific statements require the matching population bound, same-law pooled calculation or frequentist interval warranty. The result decoder rejects a different scope and an inadmissible equivalence promotion.",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-14"
   },
   "inference_original_target_and_diagnostic_admission": {
     "audit": {
