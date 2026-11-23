@@ -2310,8 +2310,11 @@ formal consumers and preserve original theorem statements and provenance.
   Exact null exclusion, both equivalence margins and unresolved
   decisions retain the same registered experiment and interval risk.
 - `GL-W44-LANG01-INFERENCE-CHANGE-10` uses INFERENCE-CHANGE-01.
-  Bind the original feasible class and objective to the proved numeric
-  and whole-domain search bounds and feasible adverse controls.
+  Optimization preserves the signed objective, feasible candidate,
+  numerical and search errors, and whole-domain or feasible adverse proof.
+- `GL-W44-LANG01-INFERENCE-CHANGE-11` uses INFERENCE-CHANGE-01 and
+  TRACE-CHANGE-04. Bind exact window, clock, law and actual prefix to
+  fixed or lawful time-uniform inference with complete fallback.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
