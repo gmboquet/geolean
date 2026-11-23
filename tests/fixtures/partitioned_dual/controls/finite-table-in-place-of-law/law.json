@@ -1,0 +1,1 @@
+{"domain":{"kind":"compact-real-interval/v1","lower":"0/1","upper":"1/1"},"family":"finite_support_only","format":"geolean-continuous-moment-class/1","model":{"bytes":602,"sha256":"sha256:102058e8421153af6f85a0f866032bf62366a1f3e429b95720699f75adb0b79d"},"moment":["0/1","1/1"],"target":"1/2"}

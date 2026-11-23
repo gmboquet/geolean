@@ -1,0 +1,1 @@
+{"domain":{"kind":"compact-real-interval/v1","lower":"0/1","upper":"1/1"},"family":"all_probability_laws_fixed_affine_moment","format":"geolean-continuous-moment-class/1","model":{"bytes":622,"sha256":"sha256:0f922c43f2681425af297a0e74eba28add68014c3ee9be31e80f06c5f09a4294"},"moment":["0/1","1/1"],"target":"1/2"}
