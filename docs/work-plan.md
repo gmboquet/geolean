@@ -2561,7 +2561,8 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-A01-JOINT-CHANGE-04` uses JOINT-CHANGE-03. Nineteen controls
   reject changed original law, role, risk, and output scope.
 - `GL-W45-A01-JOINT-LOCAL-AUDIT` uses JOINT-CHANGE-04. Pin the candidate,
-  native proof, original inputs and independently calculated outcome.
+  native proof and 51 original files. Exact recomputation verifies 7/10
+  coverage across seven uses and three event charges. Full replay is running.
 
 - `GL-W45-A02` replays the continuous posterior and global dual certificates
   from their original requests and artifacts. The continuous fixture proves
