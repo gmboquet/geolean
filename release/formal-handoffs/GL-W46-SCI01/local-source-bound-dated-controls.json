@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI01-CHANGE-03"
+      "GL-W46-SCI01-CHANGE-04"
     ],
-    "exit_evidence": "A reusable augmented source projection consistent with the existing profile, preserving the original epoch and hiatus-side checks.",
-    "procedure": "Expose the checked original source location, side, calibrated parameter domain and affine age returned by the existing age-depth archive and location decoders.",
-    "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
-    "task": "GL-W46-SCI01-CHANGE-04"
+    "exit_evidence": "Scope conditional order and original side-aware exact age ranges reusing the registered original chronology.",
+    "procedure": "Derive the section age range under the exact common calibration support and use the selected shallower/deeper original contact sides to prove signed hiatus gaps.",
+    "source": "lean/GeoLean/Validation/DatedControlProfile.lean",
+    "task": "GL-W46-SCI01-CHANGE-05"
   },
   "deposition_mechanism": {
     "audit": {
@@ -113,6 +113,38 @@
     "source_sha256": "sha256:a031c3d3f6e1163682ec1e3cecacc1f1a7b766335b339e5bec5fae6551d3832f",
     "statement": "The declared nonempty labelled mixture retains every individually supported source age interval and weight. Compatibility keeps exactly the components whose material support intersects the calibrated material band, including touching endpoints. Removing all components yields a conditional contradiction to the original mixture source premise.",
     "task": "GL-W46-SCI01-CHANGE-03"
+  },
+  "registered_profile_source": {
+    "audit": {
+      "GeoLean.Statistics.ChronologyOriginals.sampleOriginalArchive_real_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ChronologyOriginals.sampleRegisteredArchive_projects": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d4dd764fdfaa1958776b9a9c5b534204afd86ea4",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46ChronologyOriginals.olean PROJECT/lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "compiled_object_sha256": "sha256:0bfde832daf7d58ac194d5984fe353fe9c53a6dfe4298dd277a18af4383a279e",
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Statistics/ChronologyOriginals.lean",
+    "source_sha256": "sha256:792f48a8249d303ca6670b4e41ef06d2cccfa7dad35243d7f631178f59b2b654",
+    "statement": "The augmented original profile sampler returns the registered location and contact side with the exact common calibration parameter name and support. Its coefficients agree with the existing original-byte age interpolation entry point.",
+    "task": "GL-W46-SCI01-CHANGE-04"
   },
   "scope": {
     "contract": "geolean-source-bound-dated-controls/1",

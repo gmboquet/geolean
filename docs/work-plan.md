@@ -3071,9 +3071,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI01-CHANGE-03` uses GL-W46-SCI01-CHANGE-02. Retain every
   labelled mixture component whose original source age support intersects
   the material date. An empty retained set is conditionally adverse.
-- `GL-W46-SCI01-CHANGE-04` uses GL-W46-SCI01-CHANGE-03. Expose the
-  existing original age-depth projection with its exact section, side
-  and calibration support for the new dated-control route.
+- `GL-W46-SCI01-CHANGE-04` uses GL-W46-SCI01-CHANGE-03. The shared
+  original sampler exposes the exact location, contact side and full
+  calibration support with the existing sampled age coefficients.
+- `GL-W46-SCI01-CHANGE-05` uses GL-W46-SCI01-CHANGE-04. Enclose each
+  original age profile and prove the signed common-calibration gap
+  between the selected shallower and deeper contact sides.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
