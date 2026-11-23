@@ -3170,10 +3170,10 @@ formal consumers and preserve original theorem statements and provenance.
   authorized canonical endpoints under unit and direction changes.
   Original BP and CE replays agree on held-out decisions and the
   registered contact gap. An unregistered calendar epoch is refused.
-- `GL-W46-SCI01-LOCAL-AUDIT` uses GL-W46-SCI01-CHANGE-25. Register the
-  exact chronology declarations, replay the original positive and
-  adverse fixtures in the standalone suite, and record the named audit
-  and open premises at the pinned candidate.
+- `GL-W46-SCI01-LOCAL-AUDIT` uses GL-W46-SCI01-CHANGE-25. The pinned
+  standalone candidate passed 115 accepted proofs, 17 expected
+  rejections and 465 named axiom audits, including 66 declarations
+  from the source-bound chronology path.
 - `GL-W46-SCI01-HANDOFF` uses GL-W46-SCI01-AUDIT and
   GL-W38-A01-HANDOFF. It requires the selected adopted calibration and
   chronology sources, independent released date originals and the

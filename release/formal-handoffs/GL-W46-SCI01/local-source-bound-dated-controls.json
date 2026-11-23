@@ -471,7 +471,6 @@
     "task": "GL-W46-SCI01-CHANGE-22"
   },
   "local_integrated_audit": {
-    "candidate_record": "Use the exact Git commit containing this audit registration.",
     "command": "python3 -B tools/check_lean.py --lake PINNED_LAKE",
     "depends_on": [
       "GL-W46-SCI01-CHANGE-25"
@@ -583,7 +582,17 @@
     "scope": "Standalone conditional original replay at a selected archive coordinate. Genuine adopted materials and independent trial records remain external.",
     "task": "GL-W46-SCI01-LOCAL-AUDIT",
     "whole_suite": {
-      "status": "queued"
+      "accepted_proofs": 115,
+      "axiom_audits": 465,
+      "baseline_sha256": "sha256:48c904b8ee00093005a6937746fda0d6c45a4721d47657c701ac8ce86e59856b",
+      "candidate": "81adc212d5b0a5777f1cbb5b03f11b52e2658741",
+      "expected_rejections": 17,
+      "local_dependency_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+      "log_sha256": "sha256:a665cb3a4e050e810aa4a2945d36d0631bea0a957ccec48d1691e46eaf8c8f45",
+      "proof_environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "source_lake_manifest_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "staged_git_blobs": 3067,
+      "status": "passed"
     }
   },
   "material_age_alternatives": {
