@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-FRONTIER-CHANGE-09"
+      "GL-W44-LANG01-FRONTIER-CHANGE-10"
     ],
-    "exit_evidence": "Each separately reconstructed original control reaches its named refusal stage.",
-    "procedure": "Exercise original source, method, conditioning, error-limit, limit-order, horizon law, work and schedule changes plus quantum state, ordering, postselection and preparation regressions.",
-    "source": "tests/lean/accept/FrontierClaimControls.lean",
-    "task": "GL-W44-LANG01-FRONTIER-CHANGE-10"
+    "exit_evidence": "The candidate records actual standalone results and external installed or physical premises remain visible.",
+    "procedure": "Reconstruct the exact primary and independent reference roles and original file closure, verify all expected numerical controls, audit the scoped proof statements and full exact candidate.",
+    "source": "release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json",
+    "task": "GL-W44-LANG01-FRONTIER-LOCAL-AUDIT"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -1807,6 +1807,39 @@
     "source_sha256": "sha256:f8fe9068d8becaf3e190e3a6497c5b857891ac4c645dbe803612a161e0a98baf",
     "statement": "Original review selection assigns the exact native subject, output meaning, paired methods and document sizes, and distinct methods, observers, report identities and reviewer. Diagnostic and device observations only have descriptive authority. Ideal instrument scopes remain distinct from statistical or other mathematical claims. Native method and authentic original source evidence remain separate inputs.",
     "task": "GL-W44-LANG01-FRONTIER-CHANGE-01"
+  },
+  "frontier_typed_original_controls": {
+    "audit": {
+      "GeoLean.FrontierClaimControlFixture.diagnostics_have_no_ideal_device_authority": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FrontierClaimControlFixture.unsupported_postselection_has_no_transition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "b94dfcb24d1791124f1ff0a47050a7f791f6bb6a",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44FrontierClaimControlsFixture.olean tests/lean/accept/FrontierClaimControls.lean",
+    "depends_on": [
+      "GL-W44-LANG01-FRONTIER-CHANGE-09"
+    ],
+    "diagnostic_sha256": "sha256:a86411c96e25bfc09c2ea9fb4d2a948028ecc1e57b4a7f18d05deee190592e74",
+    "object_sha256": "sha256:6fe1f2530f379c0dd3a7d24d0a5d04faa05e2bf3df338e5c70a8881b47e94dc1",
+    "scope": "Thirty-three original controls distinguish unsupported authority and same-role reuse, changed conditioning or law, exact derivative/forward tolerance misuse, swapped limits and unassessed remainder, changed window or unqualified stationarity, work and failed draw misuse, improper density/rotation and operation order, zero-probability selection, dropped shots, repeated fresh preparations, conditional/joint denominator swaps and stale canonical source.",
+    "source": "tests/lean/accept/FrontierClaimControls.lean",
+    "source_sha256": "sha256:aac1969c07fa563d3a5f7513377c4e4738ccca109671697da6554543d78df361",
+    "task": "GL-W44-LANG01-FRONTIER-CHANGE-10"
   },
   "frozen_stochastic_roles_and_streams": {
     "audit": {

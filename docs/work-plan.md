@@ -2446,9 +2446,12 @@ formal consumers and preserve original theorem statements and provenance.
   FRONTIER-CHANGE-06 and FRONTIER-CHANGE-08. Twenty-three exact original
   pairs replay inference, derivative, relation, horizon, schedule and
   ideal instrument reference calculations.
-- `GL-W44-LANG01-FRONTIER-CHANGE-10` uses FRONTIER-CHANGE-09. Run typed
-  original controls for wrong target, stale reference, scope, authority,
-  physical preparation reuse and lost shot outcomes.
+- `GL-W44-LANG01-FRONTIER-CHANGE-10` uses FRONTIER-CHANGE-09.
+  Thirty-three typed original controls reject changed scopes, mistaken
+  authority, incorrect scientific results, and shot lineage substitutions.
+- `GL-W44-LANG01-FRONTIER-LOCAL-AUDIT` uses FRONTIER-CHANGE-10.
+  Pin the audited proof candidate, original reference closure and full
+  standalone verification with external obligations recorded separately.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
