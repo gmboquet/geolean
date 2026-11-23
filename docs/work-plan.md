@@ -2621,6 +2621,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-A03-PARTITIONED-CHANGE-03` uses PARTITIONED-CHANGE-02. Run
   the guarded command on both original claims and typed substitutions.
 
+- `GL-W45-SCI01-SCOPE` uses the original chronology, physical likelihood
+  and labelled posterior proofs. Select next the independent numerical
+  approximation to order within each retained mode and prior.
+  [Development handoff](../release/formal-handoffs/GL-W45-SCI01/local-mode-order-approximation.json)
+- `GL-W45-SCI01-CHANGE-01` uses GL-W45-SCI01-SCOPE. Intersect certified
+  mass bands on the same law and require a positive shared denominator
+  before admitting a conditional probability.
+
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
   readings under its declared model. The fixtures warrant the point `4`

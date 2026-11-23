@@ -1,0 +1,57 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W45-SCI01-SCOPE"
+    ],
+    "exit_evidence": "A reusable conditional real-valued theorem, exact band arithmetic and explicit treatment of unresolved normalizers.",
+    "procedure": "Prove that a checked symmetric error on each approximate event and complement mass intersects its independent original enclosure without excluding the common latent-law masses. Use the total of the two intersections for a positive denominator before computing the probability enclosure.",
+    "source": "lean/GeoLean/UQ/CoupledModeApproximation.lean",
+    "task": "GL-W45-SCI01-CHANGE-01"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "scope": {
+    "contract": "geolean-coupled-posterior-mode-order-approximation/1",
+    "formal_exit": "Intersect independently warranted numerical mass bands with the existing original physical posterior enclosures, preserve every mode and prior and derive conditional order only when the original shared mode normalizer is certified positive.",
+    "owner_source": "lean/GeoLean/UQ/CoupledModeApproximation.lean",
+    "predecessor_sources": {
+      "lean/GeoLean/UQ/CoupledChronologyComponentMeasure.lean": {
+        "declarations": [
+          "labelled_posterior",
+          "selected_partition_by"
+        ],
+        "sha256": "sha256:6442d5ad85b894155886bf90317b48b8e71b3329d0b7471164669651cad7f889"
+      },
+      "lean/GeoLean/UQ/CoupledChronologyComponentPosterior.lean": {
+        "declarations": [
+          "reconstructed_component",
+          "reconstructed_mode_order"
+        ],
+        "sha256": "sha256:81fcf57899fb779cf7caea88028a9ce3900999a40750323e2bab22d41e6ab0ec"
+      },
+      "lean/GeoLean/UQ/CoupledChronologyOriginals.lean": {
+        "declarations": [
+          "registration"
+        ],
+        "sha256": "sha256:b662d9ff59b58e265ca28012aac2a48632b970ba7f4a5774b8b0d7042949167c"
+      },
+      "lean/GeoLean/UQ/CoupledChronologyPredictivePosterior.lean": {
+        "declarations": [
+          "modeReport"
+        ],
+        "sha256": "sha256:2ef94ec28ba58aaa3ca9dec6bd5a667aeb60f42548e9d790fb7b6ab78710e9a3"
+      },
+      "lean/GeoLean/UQ/CoupledPosteriorRefinement.lean": {
+        "declarations": [
+          "reconstructed_refinement"
+        ],
+        "sha256": "sha256:22c555481c5fa3f0e33b9f079564b7664f300bb1edbf6e5a7b704d3494ec2b01"
+      }
+    },
+    "registered_calculation": "A separate numerical approximation to strict before, strict after and exact tie masses within each registered world-and-chronology mixture mode under each named prior.",
+    "remaining_domain_inputs": [
+      "Approved original chronology and cross-world priors, physics, fitted proxy and fossil observation sources, plus the actual numerical approximation and its signed error warrant.",
+      "Independent target and custody approval for any application to the live study."
+    ]
+  },
+  "task": "GL-W45-SCI01-SCOPE"
+}
