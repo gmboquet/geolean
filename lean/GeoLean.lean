@@ -98,6 +98,7 @@ import GeoLean.UQ.CoupledModeApproximationSource
 import GeoLean.UQ.FamilyHistoryEvidence
 import GeoLean.UQ.PilotUtilityEvidence
 import GeoLean.Validation.SharedBiasSource
+import GeoLean.Validation.DiscrepancyTransferSource
 import GeoLean.UQ.GuardedSource
 import GeoLean.UQ.CoupledFlowCalculus
 import GeoLean.Language.V1.CompilerIteration

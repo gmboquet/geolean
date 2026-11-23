@@ -388,3 +388,14 @@ import GeoLean.Historical.SharedStudyIdentification
 #print axioms GeoLean.Validation.SharedBiasOriginals.ReadingCertificate.original_documents
 #print axioms GeoLean.Validation.SharedBiasSource.Certificate.original_documents
 #print axioms GeoLean.Validation.SharedBiasSource.Certificate.contradictory_original
+
+#print axioms GeoLean.Validation.DiscrepancyTransfer.Warranted.target_bound
+#print axioms GeoLean.Validation.DiscrepancyScope.Plan.extrapolated_iff
+#print axioms GeoLean.Validation.DiscrepancyScope.Plan.unobserved_regime_iff
+#print axioms GeoLean.Validation.DiscrepancyWarrants.Certificate.required_warrant
+#print axioms GeoLean.Validation.DiscrepancyApplication.same_scope_without_warrant
+#print axioms GeoLean.Validation.DiscrepancyTransferDocument.ObservationCertificate.original_document
+#print axioms GeoLean.Validation.DiscrepancyTransferDocument.WarrantCertificate.original_document
+#print axioms GeoLean.Validation.DiscrepancyTransferSource.Certificate.original_documents
+#print axioms GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_target_bound
+#print axioms GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_within_limit
