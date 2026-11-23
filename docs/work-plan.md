@@ -3315,6 +3315,9 @@ formal consumers and preserve original theorem statements and provenance.
   GL-W46-SCI02-CHANGE-11, GL-W46-SCI02-CHANGE-29 and
   GL-W46-SCI02-CHANGE-34. Compose one owned original-study entry point
   with staged scope and custody failures and the exact posterior result.
+- `GL-W46-SCI02-CHANGE-36` uses GL-W46-SCI02-CHANGE-35. Decode and bind
+  one separately selected original manifest for every input role,
+  including the exact exposure scope and ordered reference originals.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
