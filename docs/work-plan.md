@@ -2321,8 +2321,13 @@ formal consumers and preserve original theorem statements and provenance.
   retain each role and require exact request correspondence. Diagnostics
   expose descriptive evidence.
 - `GL-W44-LANG01-INFERENCE-CHANGE-13` uses INFERENCE-CHANGE-03,
-  INFERENCE-CHANGE-05 and INFERENCE-CHANGE-12. Bind posterior and inverse
-  results to the matching original method theorem and endpoint evidence.
+  INFERENCE-CHANGE-05 and INFERENCE-CHANGE-12. Original Bayesian, inverse
+  and causal reports retain the matched method and exact output scope.
+  The mathematical certificate preserves posterior error bounds and
+  separate endpoint and feasibility evidence.
+- `GL-W44-LANG01-INFERENCE-CHANGE-14` uses INFERENCE-CHANGE-07 through
+  INFERENCE-CHANGE-09, INFERENCE-CHANGE-12 and INFERENCE-CHANGE-13. Bind
+  observed, learned, pooled and hypothesis reports to native proof.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
