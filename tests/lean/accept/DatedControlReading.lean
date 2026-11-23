@@ -1,4 +1,4 @@
-import GeoLean.Validation.DatedControlGroupAssessment
+import GeoLean.Validation.DatedControlIndependentAssessment
 import Lean.Data.Json
 
 namespace GeoLean.DatedControlReadingFixture
@@ -78,8 +78,14 @@ private def basisDocument := basisFor "11" "anchor" (pin "21")
 private def control : Control :=
   ⟨"anchor", pin "21", locationDocument.measured, basisDocument.measured, pin "12", pin "13", .independent⟩
 
+private def roleText : DateRole → String
+  | .fitting => "fitting"
+  | .calibration => "calibration"
+  | .independent => "independent"
+  | .tuned => "hypothesis-tuned"
+
 private def controlFields (control : Control) : List (String × Json) :=
-  [("specimen", reference control.specimen), ("role", .str "independent"),
+  [("specimen", reference control.specimen), ("role", .str (roleText control.role)),
     ("location", reference control.location), ("calibration", reference control.calibration),
     ("mechanism", reference control.mechanism)]
 
@@ -107,7 +113,7 @@ private def releaseFor (study : Document) (readings : List (Control × Option So
   ("format", .str "geolean-dated-control-release/1"), ("scope", scopeJson),
   ("study", reference study.measured),
   ("published_at", toJson (20 : ℕ)), ("dates", .arr (readings.map (fun (control, expected) => Json.mkObj [("control", .str control.name),
-    ("specimen", reference control.specimen), ("role", .str "independent"),
+    ("specimen", reference control.specimen), ("role", .str (roleText control.role)),
     ("reading", (expected.map (fun pin => Json.mkObj [("original", reference pin),
       ("available_at", toJson (15 : ℕ))])).getD .null)])).toArray)])
 
@@ -388,11 +394,14 @@ private inductive CombinationResult
   | possible (choices : List (Option (String × SourceIndex))) (bias : ℚ)
   | adverse
   | incomplete
+  | independentBranches (branches : List (List DateRole × Option GroupDecision × GroupDecision))
   deriving DecidableEq
 
 private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (reverse : Bool := false)
-    (omitSecond : Bool := false) (summarize : Bool := false) (parameter : ℚ := 0) : Option CombinationResult := do
-  let first := {control with mechanism := inSituOriginal.measured}
+    (omitSecond : Bool := false) (summarize : Bool := false) (parameter : ℚ := 0)
+    (firstRole : DateRole := .independent) (secondRole : DateRole := .independent) (independentOnly : Bool := false) :
+    Option CombinationResult := do
+  let first := {control with mechanism := inSituOriginal.measured, role := firstRole}
   let secondSpecimen := pin "22"
   let secondBasis := basisFor "15" "second-anchor" secondSpecimen
   let secondMechanism := mechanismOriginal "in-situ" [] secondSpecimen "second-anchor" "76"
@@ -400,7 +409,8 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
     name := "second-anchor"
     specimen := secondSpecimen
     calibration := secondBasis.measured
-    mechanism := secondMechanism.measured }
+    mechanism := secondMechanism.measured
+    role := secondRole }
   let originalStudy := studyFor [first, second]
   let selected : StudySelection := ⟨originalStudy.measured, scope, 10⟩
   let study ← (preflightStudy selected originalStudy {bytes := 65536}).toOption
@@ -416,7 +426,10 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
   match checkGroupCombinations control.systematicGroup cap rosters with
   | .error reason => return .rejected reason
   | .ok checked =>
-    if summarize then
+    if independentOnly then
+      return .independentBranches (checked.independentDecisions.map fun (branch, independent) =>
+        (branch.rows.map (fun row => row.control.role), independent, branch.decision))
+    else if summarize then
       match checked.assessment with
       | .possible branch bias => return .possible (branch.rows.map GroupRow.modeIdentity) bias
       | .adverse => return .adverse
@@ -439,6 +452,21 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
 #guard decide (combinationReplay 4 (summarize := true) (parameter := 2) = some .adverse)
 #guard decide (combinationReplay 2 false (summarize := true) = some .incomplete)
 #guard decide (combinationReplay 3 (summarize := true) = some (.rejected (.branchLimit 4 3)))
+#guard decide (combinationReplay 4 (secondRole := .tuned) (independentOnly := true) = some (.independentBranches [
+  ([.independent, .tuned], some (.possible (-6, -6)), .adverse (-3, -948)),
+  ([.independent, .tuned], some (.possible (-6, -6)), .possible (-6, -6)),
+  ([.independent, .tuned], some (.adverse (-3, -948)), .adverse (-3, -948)),
+  ([.independent, .tuned], some (.adverse (-3, -948)), .adverse (-3, -948))]))
+#guard decide (combinationReplay 4 (firstRole := .fitting) (secondRole := .calibration) (independentOnly := true) =
+  some (.independentBranches [
+    ([.fitting, .calibration], none, .adverse (-3, -948)),
+    ([.fitting, .calibration], none, .possible (-6, -6)),
+    ([.fitting, .calibration], none, .adverse (-3, -948)),
+    ([.fitting, .calibration], none, .adverse (-3, -948))]))
+#guard decide (combinationReplay 2 false (firstRole := .fitting) (independentOnly := true) =
+  some (.independentBranches [
+    ([.fitting, .independent], some (.incomplete none), .incomplete (some (-6, -6))),
+    ([.fitting, .independent], some (.incomplete none), .adverse (-3, -948))]))
 
 #print axioms DatePermit.independent_time
 #print axioms VerifiedDate.registered_mode
@@ -471,5 +499,11 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
 #print axioms CheckedGroupCombinations.assessment_possible
 #print axioms CheckedGroupCombinations.assessment_adverse
 #print axioms CheckedGroupCombinations.assessment_incomplete
+#print axioms GroupRow.independent_reference_time
+#print axioms CheckedGroup.independentRows_exact
+#print axioms CheckedGroup.mem_independentRows
+#print axioms CheckedGroup.independentDecision_absent
+#print axioms CheckedGroup.independentDecision_possible
+#print axioms CheckedGroup.independentDecision_adverse
 
 end GeoLean.DatedControlReadingFixture

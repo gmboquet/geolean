@@ -3152,9 +3152,14 @@ formal consumers and preserve original theorem statements and provenance.
   refusal carries no assessment.
 - `GL-W46-SCI01-CHANGE-22` uses GL-W46-SCI01-CHANGE-11 and
   GL-W46-SCI01-CHANGE-21. Evaluate the exact registered independent
-  subsequence separately at the same archive coordinate. Retain all
-  original roles and distinguish independent evidence, absent evidence
-  and a group with no independent controls.
+  subsequence of each branch separately. Preserve original roles and
+  distinguish a missing independent reading from a group with no
+  independent controls. Prove each original reading's release clock.
+- `GL-W46-SCI01-CHANGE-23` uses GL-W46-SCI01-CHANGE-12,
+  GL-W46-SCI01-CHANGE-15 and GL-W46-SCI01-CHANGE-22. Add the compiled
+  original-byte group entry point. Reopen study, release, epoch and
+  exact registered control packets before preparing capped branches
+  and their full and independent decisions.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

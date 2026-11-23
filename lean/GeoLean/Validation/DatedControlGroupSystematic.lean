@@ -141,20 +141,20 @@ theorem intersectRanges_exact (ranges : List Band) (bias : ℝ) :
       rw [intersectRanges, exact, ← ih, exact]
       exact mem_intersect first remaining bias
 
-def CheckedGroup.overlap {selected studyBytes limits} {study : CheckedStudy selected studyBytes limits}
-    {publication manifest} {release : CheckedRelease study publication manifest} {parameter : ℚ} {group : SourceIndex}
-    (checked : CheckedGroup release parameter group) : Option Band :=
-  intersectRanges (checked.rows.filterMap GroupRow.range)
+def groupOverlap {selected studyBytes limits} {study : CheckedStudy selected studyBytes limits}
+    {publication manifest} {release : CheckedRelease study publication manifest} {parameter : ℚ}
+    (rows : List (GroupRow release parameter)) : Option Band :=
+  intersectRanges (rows.filterMap GroupRow.range)
 
-theorem CheckedGroup.overlap_exact
+theorem groupOverlap_exact
     {selected studyBytes limits} {study : CheckedStudy selected studyBytes limits}
-    {publication manifest} {release : CheckedRelease study publication manifest} {parameter : ℚ} {group : SourceIndex}
-    (checked : CheckedGroup release parameter group) (bias : ℝ) :
-    (match checked.overlap with
+    {publication manifest} {release : CheckedRelease study publication manifest} {parameter : ℚ}
+    (rows : List (GroupRow release parameter)) (bias : ℝ) :
+    (match groupOverlap rows with
      | none => True
      | some compatible => bias ∈ realBand compatible) ↔
-      ∀ row ∈ checked.rows, (∃ range, row.range = some range) → row.Supports bias := by
-  rw [CheckedGroup.overlap, intersectRanges_exact]
+      ∀ row ∈ rows, (∃ range, row.range = some range) → row.Supports bias := by
+  rw [groupOverlap, intersectRanges_exact]
   constructor
   · rintro admitted row enrolled ⟨range, exact⟩
     exact (row.range_exact exact bias).mp
@@ -163,31 +163,46 @@ theorem CheckedGroup.overlap_exact
     obtain ⟨row, original, exact⟩ := List.mem_filterMap.mp enrolled
     exact (row.range_exact exact bias).mpr (admitted row original ⟨range, exact⟩)
 
+def CheckedGroup.overlap {selected studyBytes limits} {study : CheckedStudy selected studyBytes limits}
+    {publication manifest} {release : CheckedRelease study publication manifest} {parameter : ℚ} {group : SourceIndex}
+    (checked : CheckedGroup release parameter group) : Option Band :=
+  groupOverlap checked.rows
+
+theorem CheckedGroup.overlap_exact
+    {selected studyBytes limits} {study : CheckedStudy selected studyBytes limits}
+    {publication manifest} {release : CheckedRelease study publication manifest} {parameter : ℚ} {group : SourceIndex}
+    (checked : CheckedGroup release parameter group) (bias : ℝ) :
+    (match checked.overlap with
+     | none => True
+     | some compatible => bias ∈ realBand compatible) ↔
+      ∀ row ∈ checked.rows, (∃ range, row.range = some range) → row.Supports bias :=
+  groupOverlap_exact checked.rows bias
+
 inductive GroupDecision where
   | possible (range : Band)
   | adverse (range : Band)
   | incomplete (knownOverlap : Option Band)
   deriving DecidableEq, Repr
 
-def CheckedGroup.decision
+def decideGroupRows
     {selected studyBytes limits} {study : CheckedStudy selected studyBytes limits}
-    {publication manifest} {release : CheckedRelease study publication manifest} {parameter : ℚ} {group : SourceIndex}
-    (checked : CheckedGroup release parameter group) : GroupDecision :=
-  match checked.overlap with
+    {publication manifest} {release : CheckedRelease study publication manifest} {parameter : ℚ}
+    (rows : List (GroupRow release parameter)) : GroupDecision :=
+  match groupOverlap rows with
   | none => .incomplete none
   | some range =>
     if range.2 < range.1 then .adverse range
-    else if checked.rows.all (fun row => row.range.isSome) then .possible range
+    else if rows.all (fun row => row.range.isSome) then .possible range
     else .incomplete (some range)
 
-theorem CheckedGroup.possible_at_lower
+theorem decideGroupRows_possible_at_lower
     {selected studyBytes limits} {study : CheckedStudy selected studyBytes limits}
-    {publication manifest} {release : CheckedRelease study publication manifest} {parameter : ℚ} {group : SourceIndex}
-    (checked : CheckedGroup release parameter group) {range : Band}
-    (result : checked.decision = .possible range) :
-    (range.1 : ℝ) ∈ realBand range ∧ ∀ row ∈ checked.rows, row.Supports (range.1 : ℝ) := by
-  unfold CheckedGroup.decision at result
-  cases overlap : checked.overlap with
+    {publication manifest} {release : CheckedRelease study publication manifest} {parameter : ℚ}
+    (rows : List (GroupRow release parameter)) {range : Band}
+    (result : decideGroupRows rows = .possible range) :
+    (range.1 : ℝ) ∈ realBand range ∧ ∀ row ∈ rows, row.Supports (range.1 : ℝ) := by
+  unfold decideGroupRows at result
+  cases overlap : groupOverlap rows with
   | none => simp [overlap] at result
   | some common =>
     rw [overlap] at result
@@ -202,10 +217,24 @@ theorem CheckedGroup.possible_at_lower
         have band : (common.1 : ℝ) ∈ realBand common :=
           ⟨le_rfl, by exact_mod_cast le_of_not_gt ordered⟩
         refine ⟨band, fun row enrolled => ?_⟩
-        have supports := checked.overlap_exact (common.1 : ℝ)
+        have supports := groupOverlap_exact rows (common.1 : ℝ)
         rw [overlap] at supports
         exact supports.mp band row enrolled (Option.isSome_iff_exists.mp (List.all_eq_true.mp complete row enrolled))
       · contradiction
+
+def CheckedGroup.decision
+    {selected studyBytes limits} {study : CheckedStudy selected studyBytes limits}
+    {publication manifest} {release : CheckedRelease study publication manifest} {parameter : ℚ} {group : SourceIndex}
+    (checked : CheckedGroup release parameter group) : GroupDecision :=
+  decideGroupRows checked.rows
+
+theorem CheckedGroup.possible_at_lower
+    {selected studyBytes limits} {study : CheckedStudy selected studyBytes limits}
+    {publication manifest} {release : CheckedRelease study publication manifest} {parameter : ℚ} {group : SourceIndex}
+    (checked : CheckedGroup release parameter group) {range : Band}
+    (result : checked.decision = .possible range) :
+    (range.1 : ℝ) ∈ realBand range ∧ ∀ row ∈ checked.rows, row.Supports (range.1 : ℝ) :=
+  decideGroupRows_possible_at_lower checked.rows result
 
 theorem CheckedGroup.possible_sound
     {selected studyBytes limits} {study : CheckedStudy selected studyBytes limits}
@@ -215,14 +244,14 @@ theorem CheckedGroup.possible_sound
     ∃ bias ∈ realBand range, ∀ row ∈ checked.rows, row.Supports bias :=
   ⟨range.1, checked.possible_at_lower result⟩
 
-theorem CheckedGroup.adverse_sound
+theorem decideGroupRows_adverse
     {selected studyBytes limits} {study : CheckedStudy selected studyBytes limits}
-    {publication manifest} {release : CheckedRelease study publication manifest} {parameter : ℚ} {group : SourceIndex}
-    (checked : CheckedGroup release parameter group) {range : Band}
-    (result : checked.decision = .adverse range) :
-    ¬ ∃ bias, ∀ row ∈ checked.rows, row.Supports bias := by
-  unfold CheckedGroup.decision at result
-  cases overlap : checked.overlap with
+    {publication manifest} {release : CheckedRelease study publication manifest} {parameter : ℚ}
+    (rows : List (GroupRow release parameter)) {range : Band}
+    (result : decideGroupRows rows = .adverse range) :
+    ¬ ∃ bias, ∀ row ∈ rows, row.Supports bias := by
+  unfold decideGroupRows at result
+  cases overlap : groupOverlap rows with
   | none => simp [overlap] at result
   | some common =>
     rw [overlap] at result
@@ -230,11 +259,19 @@ theorem CheckedGroup.adverse_sound
     split at result
     · rename_i empty
       rintro ⟨bias, all⟩
-      have supports := checked.overlap_exact bias
+      have supports := groupOverlap_exact rows bias
       rw [overlap] at supports
       have inside := supports.mpr fun row enrolled _ => all row enrolled
       exact (not_le.mpr empty) (by exact_mod_cast inside.1.trans inside.2)
     · split at result <;> contradiction
+
+theorem CheckedGroup.adverse_sound
+    {selected studyBytes limits} {study : CheckedStudy selected studyBytes limits}
+    {publication manifest} {release : CheckedRelease study publication manifest} {parameter : ℚ} {group : SourceIndex}
+    (checked : CheckedGroup release parameter group) {range : Band}
+    (result : checked.decision = .adverse range) :
+    ¬ ∃ bias, ∀ row ∈ checked.rows, row.Supports bias :=
+  decideGroupRows_adverse checked.rows result
 
 #print axioms GroupRow.range_exact
 #print axioms intersectRanges_exact
