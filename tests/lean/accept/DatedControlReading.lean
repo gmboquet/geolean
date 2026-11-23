@@ -1,4 +1,4 @@
-import GeoLean.Validation.DatedControlHorizonSystematic
+import GeoLean.Validation.DatedControlGroupSystematic
 import Lean.Data.Json
 
 namespace GeoLean.DatedControlReadingFixture
@@ -290,6 +290,62 @@ private def biasReplay (mechanism : Document) (evidence : List Document) (parame
 #guard biasReplay (mechanismOriginal "reworked" [("lead_years", .null)]) [warrant] 2 ==
   some (some (some [("alternate", some (1, 0)), ("primary", some (1, 0))]))
 
+private inductive GroupResult
+  | checked (role : DateRole) (decision : GroupDecision)
+  | rowRejected (reason : GroupRowFailure)
+  | groupRejected (reason : GroupFailure)
+  deriving DecidableEq
+
+private def groupReplay (mechanism : Document) (evidence : List Document)
+    (selection : Option (String × SourceIndex)) (present : Bool := true) (parameter : ℚ := 0)
+    (count : ℕ := 1) (group : SourceIndex := control.systematicGroup) : Option GroupResult := do
+  let selectedControl := {control with mechanism := mechanism.measured}
+  let originalStudy := studyDocument selectedControl
+  let selected : StudySelection := ⟨originalStudy.measured, scope, 10⟩
+  let study ← (preflightStudy selected originalStudy {bytes := 65536}).toOption
+  let raw := if present then some (body [] selectedControl) else none
+  let manifest := releaseDocument selectedControl (raw.map Document.measured)
+  let release ← (admitRelease study ⟨manifest.measured, 20, 21, []⟩ manifest).toOption
+  let permit ← (selectDate release selectedControl).toOption
+  let epoch ← (checkEpoch scope epochDocument {bytes := 65536}).toOption
+  let basis ← (checkBasis scope selectedControl 10 epoch basisDocument
+    [primaryCurve, lab, reservoir, systematic, alternateCurve, lab, reservoir, systematic]).toOption
+  let reading ← (checkDate permit basis raw).toOption
+  let adopted ← (checkMechanism scope selectedControl 10 mechanism evidence {bytes := 65536}).toOption
+  let horizon ← (checkHorizon scope selectedControl.location archiveDocument locationDocument).toOption
+  match selectGroupRow permit basis reading rfl adopted horizon parameter selection with
+  | .error reason => return .rowRejected reason
+  | .ok row =>
+    match checkGroup group (List.replicate count row) with
+    | .error reason => return .groupRejected reason
+    | .ok checked => return .checked row.control.role checked.decision
+
+private def alternateIdentity := some ("alternate", alternateCurve.measured)
+private def primaryIdentity := some ("primary", primaryCurve.measured)
+private def inSituOriginal := mechanismOriginal "in-situ" []
+
+#guard decide (groupReplay inSituOriginal [warrant] alternateIdentity =
+  some (.checked .independent (.possible (-6, -6))))
+#guard decide (groupReplay inSituOriginal [warrant] primaryIdentity =
+  some (.checked .independent (.adverse (-3, -948))))
+#guard decide (groupReplay inSituOriginal [warrant] none false = some (.checked .independent (.incomplete none)))
+#guard decide (groupReplay (mechanismOriginal "mixed" [("components", .arr mixedComponents)])
+  [warrant, younger, older, excluded] alternateIdentity = some (.checked .independent (.incomplete none)))
+#guard decide (groupReplay inSituOriginal [warrant] (some ("alternate", primaryCurve.measured)) =
+  some (.rowRejected .unregisteredMode))
+#guard decide (groupReplay inSituOriginal [warrant] alternateIdentity false =
+  some (.rowRejected .unexpectedMode))
+#guard decide (groupReplay inSituOriginal [warrant] none = some (.rowRejected .missingMode))
+#guard decide (groupReplay inSituOriginal [warrant] alternateIdentity true 3 =
+  some (.rowRejected .outsideArchive))
+#guard decide (groupReplay inSituOriginal [warrant] alternateIdentity true 0 2 =
+  some (.groupRejected .rosterMismatch))
+#guard decide (groupReplay inSituOriginal [warrant] alternateIdentity true 0 1 (pin "90") =
+  some (.groupRejected .rosterMismatch))
+#guard decide (groupReplay inSituOriginal [warrant] alternateIdentity true 0 0 = some (.groupRejected .absentGroup))
+#guard decide (intersectRanges [(-7, -6), (-6, -4), (-8, -3)] = some (-6, -6))
+#guard decide (intersectRanges [(-7, -6), (-5, -4)] = some (-5, -6))
+
 #print axioms DatePermit.independent_time
 #print axioms VerifiedDate.registered_mode
 #print axioms MaterialMode.material_ordered
@@ -304,5 +360,10 @@ private def biasReplay (mechanism : Document) (evidence : List Document) (parame
 #print axioms Calibration.biasRangeWithLead_exact
 #print axioms DepositionMode.horizonBiasRange_exact
 #print axioms MaterialMode.impliedLead_exact
+#print axioms GroupRow.range_exact
+#print axioms intersectRanges_exact
+#print axioms CheckedGroup.overlap_exact
+#print axioms CheckedGroup.possible_sound
+#print axioms CheckedGroup.adverse_sound
 
 end GeoLean.DatedControlReadingFixture

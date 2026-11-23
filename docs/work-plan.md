@@ -3132,11 +3132,14 @@ formal consumers and preserve original theorem statements and provenance.
   fixture checks a feasible lead, the zero-lead boundary, and an empty
   intersection at an infeasible deposition age.
 - `GL-W46-SCI01-CHANGE-18` uses GL-W46-SCI01-CHANGE-07 and
-  GL-W46-SCI01-CHANGE-17. At one archive parameter, verify the exact
-  admitted controls and selected modes of one registered systematic
-  group. Intersect the separate ranges and prove that a single signed
-  correction satisfies all supported rows. Preserve each original role
-  and keep incomplete or mixed evidence visible.
+  GL-W46-SCI01-CHANGE-17. For one selected alternative per released
+  control, check the exact group roster at a common archive parameter.
+  Prove that intersected systematic ranges use the same signed bias.
+  Retain each role and distinguish adverse and incomplete results.
+- `GL-W46-SCI01-CHANGE-19` uses GL-W46-SCI01-CHANGE-18. Construct each
+  control's entire checked alternative roster from the original reading,
+  retaining order, exact curve pins, roles and explicit absence. Prove
+  that the roster preserves every originally admitted choice.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

@@ -113,13 +113,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI01-CHANGE-07",
-      "GL-W46-SCI01-CHANGE-17"
+      "GL-W46-SCI01-CHANGE-18"
     ],
-    "exit_evidence": "Exact checked intersection for a selected registered group, retaining individual control and mode identities with a conditional common-correction theorem and no independent credit from fitting, calibration or tuned roles.",
-    "procedure": "At one selected archive coordinate, take a nonempty exact roster of admitted control modes in a single registered systematic group. Match every control and mode to its original and keep date roles visible. Intersect the separate ranges and prove that the same real correction fits each exact supported date. Keep incomplete, mixed and adverse inputs distinguishable.",
-    "source": "lean/GeoLean/Validation/DatedControlGroupSystematic.lean",
-    "task": "GL-W46-SCI01-CHANGE-18"
+    "exit_evidence": "A nonempty canonical alternative list for each exact original control, with a proof that the verified choice roster is neither broadened nor narrowed.",
+    "procedure": "From each original checked date readout and mechanism, construct every eligible GroupRow from its full verified material-mode roster. Retain one explicit missing choice for an absent release and preserve mixed alternatives. Prove that all chosen identities are exactly the original roster in its order. Keep common-parameter, role and publication pins for each row.",
+    "source": "lean/GeoLean/Validation/DatedControlGroupAlternatives.lean",
+    "task": "GL-W46-SCI01-CHANGE-19"
   },
   "deposition_mechanism": {
     "audit": {
@@ -682,6 +681,82 @@
       "Prespecified fitting and independent observation partitions, their shared-error groups and any data or mode identified as tuned to the evaluated hypothesis."
     ],
     "target": "For an original calibrated dated control, derive its conditional material age and the relation warranted by its registered deposition mechanism. Preserve explicit epoch direction, calibration alternatives, reservoirs, shared systematic groups, hiatus sides, reworked material and mixed components, together with the distinct authority of independent and tuned dates."
+  },
+  "selected_group_systematic_overlap": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.CheckedGroup.adverse_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.CheckedGroup.overlap_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.CheckedGroup.possible_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.GroupRow.range_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.intersectRanges_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "22ab7c7fa739c9c036d22676aab6d0bef7ef6547",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlGroupSystematic.olean PROJECT/lean/GeoLean/Validation/DatedControlGroupSystematic.lean",
+    "compiled_object_sha256": "sha256:185e9bd54a11128be6472d3f1e04bfb6ec8a52e5e9c85314e356fec4a11d1232",
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-07",
+      "GL-W46-SCI01-CHANGE-17"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:f3776854cbd1db1d4bcc916cf1207c24729eb137ca1c2269a135907f9e4f7222",
+      "diagnostic_sha256": "sha256:5ed9040a21d6d4e9201d4c2e2c5d107a00e8beec9740d1c9be486fb1af0c503a",
+      "new_cases": [
+        "possible and adverse exact modes",
+        "absent and mixed remain incomplete",
+        "wrong curve, unexpected and missing modes rejected",
+        "outside archive rejected",
+        "duplicate, unrelated and absent group rejected",
+        "joined singleton and disjoint range intersections"
+      ],
+      "passed_controls": 55,
+      "printed_audits": 19,
+      "source": "tests/lean/accept/DatedControlReading.lean",
+      "source_sha256": "sha256:b9ef43ae23caa7a26527299b6b92779b666c4d03bba037b99c723ee18e1e9d01"
+    },
+    "source": "lean/GeoLean/Validation/DatedControlGroupSystematic.lean",
+    "source_sha256": "sha256:4a68b09a8871fce7b731dde4209de46601cdfdc7701790fbcde1f45f5c83b22c",
+    "statement": "One selected alternative per released control is bound to the same checked release, enrolled study and common archive parameter. The checked group matches the complete original control roster in order, retains every role, and intersects the exact signed bias ranges. A possible result has one real bias for each row; an adverse intersection excludes one common bias. Missing and mixed originals remain visible and incomplete when the known ranges have a nonempty intersection.",
+    "task": "GL-W46-SCI01-CHANGE-18"
   },
   "source_bound_horizons_and_contacts": {
     "audit": {
