@@ -1,0 +1,28 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W46-A04-SCOPE"
+    ],
+    "exit_evidence": "Named paired contrast and full correlated variance theorem under finite second moments.",
+    "procedure": "Use one common random bias and the two measured residuals on the same probability space. Prove the signed contrast identity and exact variance including covariance between both residuals and their cross terms with the shared bias.",
+    "task": "GL-W46-A04-CHANGE-01"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "scope": {
+    "contract": "geolean-calibration-prediction-composition/1",
+    "method": "Use common bias with separate signed loadings in the two readings. Derive the exact variance with all cross terms and preserve the prospective selection, calibration, and held-out physical-block identities. Combine the declared empirical risk and covered physical discrepancy only under separate independently bound premises.",
+    "owner_source": "lean/GeoLean/Validation/CalibratedPredictionComposition.lean",
+    "predecessors": {
+      "lean/GeoLean/Validation/DiscrepancyTransferSource.lean": {
+        "declaration": "Certificate.conditional_target_bound",
+        "sha256": "sha256:f445d0d50daf08302141f8205af84679f4547a278bc910a2e8f41e847a356345"
+      }
+    },
+    "remaining_domain_inputs": [
+      "Genuine prospectively selected study, paired calibrated readings, shared instrument group and exact approval for the held-out release.",
+      "Separate measured risk, accepted covariance interpretation on the same law, physical transfer warrant and an independently authorized real negative-control original."
+    ],
+    "target": "The paired prediction-minus-calibration discrepancy under one selected joint law, with the exact shared systematic and residual correlation contributions."
+  },
+  "task": "GL-W46-A04-SCOPE"
+}
