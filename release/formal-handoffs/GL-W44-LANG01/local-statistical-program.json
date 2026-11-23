@@ -1,12 +1,13 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-MEASURED-RSI-GAIN"
+      "GL-W44-LANG01-GAIN-CHANGE-01",
+      "GL-W44-RSI01-LOCAL-AUDIT"
     ],
-    "exit_evidence": "An accepted resource match preserves the evaluator, eligible original data, cases and all resource coordinates for both arms.",
-    "procedure": "Freeze selected baseline and candidate checkpoints, neutral evaluator, objective, metric, source roles, task roster, prospective resource ceilings and equal access. Verify exact per-arm comparison identities and observed consumption against the shared budget.",
-    "source": "lean/GeoLean/Statistics/MeasuredGain.lean",
-    "task": "GL-W44-LANG01-GAIN-CHANGE-01"
+    "exit_evidence": "Every attempted or incomplete arm keeps its frozen block identity and observed source roles, and development originals do not leak into the protected outcome.",
+    "procedure": "Link both resource observations to one original checkpoint reservation and its terminal outcome. Retain each whole-block arm attempt and prove appropriate protected exposure and fallback prerequisites.",
+    "source": "lean/GeoLean/Statistics/MeasuredGainTrace.lean",
+    "task": "GL-W44-LANG01-GAIN-CHANGE-02"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -4057,6 +4058,45 @@
     "source_sha256": "sha256:8e7a55e9404ccf4af4701c59261080afadaa5fdd80b5ddd2276351ad51454ab6",
     "task": "GL-W44-LANG01-TRACE-LOCAL-AUDIT",
     "typed_refusals": 31
+  },
+  "measured_gain_matched_original_scope": {
+    "audit": {
+      "GeoLean.Statistics.MeasuredGain.Pair.both_runs_within_one_budget": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.Pair.exact_checkpoint_arms": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.Pair.exact_same_evaluation": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.Pair.only_selected_inputs_were_read": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.Pair.same_evaluator_and_access": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "4ae194f3f59eec30c2ab55f5e04384d273aeb35f",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44MeasuredGain.olean PROJECT/lean/GeoLean/Statistics/MeasuredGain.lean",
+    "compiled_object_sha256": "sha256:633481dca2ea3af1f6a6990ce47cd3bfaed040dfa10eeef03ba85bdb2cb6e7b8",
+    "depends_on": [
+      "GL-W44-LANG01-MEASURED-RSI-GAIN"
+    ],
+    "source": "lean/GeoLean/Statistics/MeasuredGain.lean",
+    "source_sha256": "sha256:cd5601225d8ffe58a80647b2eead352eae24157b21527208ed358f30e2982122",
+    "statement": "Separate original observations for the selected baseline and candidate bind one frozen evaluator, metric, ordered cases, platform, allowed source roles, resource observation method and five-dimensional budget. Actual usage may differ within the matched ceilings. Only registered inputs may be read after enrollment, and every failure or interruption retains its original disposition.",
+    "task": "GL-W44-LANG01-GAIN-CHANGE-01"
   },
   "measured_gain_scope": {
     "base_revision": "1f5f51c67241e2e58dfedd47d2dd86fa7988e68f",
