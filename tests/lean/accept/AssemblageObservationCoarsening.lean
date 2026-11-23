@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageCalibrationCounts
+import GeoLean.Validation.AssemblageBinomialTail
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -733,6 +733,14 @@ private def countsReplay (bundle : BundleControl) : Option LineageResult :=
 #guard decide (countsReplay .impossiblePath = some (.eventCounts
   ⟨1, 0, 0⟩ ⟨1, 0, 0⟩ [.outsideTruth, .incompatible] ["reference"]))
 
+#guard decide (upperTailNumerator 3 2 2 3 = 44)
+#guard decide (upperTail 3 0 2 3 = 1)
+#guard decide (upperTail 0 0 2 3 = 1 ∧ upperTail 0 1 2 3 = 0)
+#guard decide (upperTail 3 1 0 7 = 0 ∧ upperTail 3 3 7 0 = 1)
+#guard decide (upperTail 3 4 7 0 = 0)
+#guard upperTailAtMost 3 2 2 3 (44 / 125)
+#guard !(upperTailAtMost 3 2 2 3 (43 / 125))
+
 #print axioms callsMatch_exact
 #print axioms observed_unreported
 #print axioms observed_negative
@@ -786,5 +794,8 @@ private def countsReplay (bundle : BundleControl) : Option LineageResult :=
 #print axioms JointReferenceTrial.certain_hit
 #print axioms JointReferenceTrial.certain_exclusion
 #print axioms countStatuses_sound
+#print axioms upperTailNumerator_zeroCutoff
+#print axioms upperTailNumerator_le_total
+#print axioms upperTailAtMost_exact
 
 end GeoLean.AssemblageObservationCoarseningFixture

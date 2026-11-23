@@ -3253,6 +3253,9 @@ formal consumers and preserve original theorem statements and provenance.
   exact finite binomial upper-tail numerator and compare it to rational
   risk. Prove the normalization and check the inclusive cutoff and
   boundary probabilities.
+- `GL-W46-SCI02-CHANGE-18` uses GL-W46-SCI02-CHANGE-17. Split the
+  exact upper tail by success or failure on the last trial. Prove the
+  normalized recurrence for both adjacent cutoffs and check edge cases.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
