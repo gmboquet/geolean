@@ -40,11 +40,11 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-A03-CHANGE-08"
+      "GL-W46-A03-CHANGE-09"
     ],
-    "exit_evidence": "Observed typed refusals at original context and conditional acceptance paths.",
-    "procedure": "Add exact byte mutation controls for missing and swapped witnesses, changed plan, wrong coordinate support or scale, forged report and empirical promotion. Run them through the original replay.",
-    "task": "GL-W46-A03-CHANGE-09"
+    "exit_evidence": "An independently measured exact original inventory and observed standalone fixture and suite evidence.",
+    "procedure": "Independently recompute exact support, scale and regime matches and the four arithmetic bounds. Match every original and typed refusal identity and run the standalone regression from the candidate.",
+    "task": "GL-W46-A03-LOCAL-AUDIT"
   },
   "exact_observed_scope_classification": {
     "audit": {
@@ -229,6 +229,30 @@
     "source": "tests/lean/accept/DiscrepancyTransferSource.lean",
     "source_sha256": "sha256:d3ad00007b69c227237128d4e42eaccf44378386cd0bf6b39c70ebf67a952e7b",
     "task": "GL-W46-A03-CHANGE-08"
+  },
+  "original_control_refusals": {
+    "audit": {
+      "GeoLean.DiscrepancyTransferFixture.synthetic_path_attains_transferred_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "7abf23923326e2e4e36566709485d78e34a70f7d",
+    "command": "lake env lean -j 1 --tstack=65536 -o W46DiscrepancyTransferControlsFixture.olean tests/lean/accept/DiscrepancyTransferSource.lean",
+    "depends_on": [
+      "GL-W46-A03-CHANGE-08"
+    ],
+    "diagnostic_sha256": "sha256:c6d27bcf1b60eabdc343052b37c7c75b4d2c380cc043225debe914d1f2e00440",
+    "object_sha256": "sha256:8be62930ac2682bd1425c0f0ce3b623e11d0819ab2c5e96a578da306323868d5",
+    "scope": "Twenty typed controls preserve exact original coordinates, operator roster, measured observed scope, separately charged transition roles and signed error budget. They refuse missing and reused warrants, stale stage endpoints, substituted evidence, extra error on unchanged scope, changed tolerance, fabricated conditional outcomes and attempted empirical promotion.",
+    "source": "tests/lean/accept/DiscrepancyTransferSource.lean",
+    "source_sha256": "sha256:2112cb2d7c5100574872c8ecc42c9b40336f6c210c7df05f9a73fe93de5ea483",
+    "task": "GL-W46-A03-CHANGE-09"
   },
   "original_observation_and_warrant_documents": {
     "audit": {

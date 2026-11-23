@@ -2824,8 +2824,12 @@ formal consumers and preserve original theorem statements and provenance.
   fixtures cover extrapolation, changed scale, unresolved tolerance,
   unchanged scope and an observed interior location. The exact path
   reaches the conditional upper of 6/5.
-- `GL-W46-A03-CHANGE-09` uses GL-W46-A03-CHANGE-08. Exercise tampered
-  profiles, original warrants, reported bounds and attempted promotion.
+- `GL-W46-A03-CHANGE-09` uses GL-W46-A03-CHANGE-08. Twenty typed
+  controls refuse missing or swapped warrants, unsupported coverage,
+  forged bounds and empirical status in the conditional report.
+- `GL-W46-A03-LOCAL-AUDIT` uses GL-W46-A03-CHANGE-09. Recompute exact
+  support and scope, original warrant identities and each conditional
+  boundary. Record the exact standalone regression.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
