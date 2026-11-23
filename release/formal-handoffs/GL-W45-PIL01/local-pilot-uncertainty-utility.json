@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W45-PIL01-CHANGE-06"
+      "GL-W45-PIL01-CHANGE-07"
     ],
-    "exit_evidence": "An audited original-document certificate and retained arithmetic scope for source-selected reports.",
-    "procedure": "Decode the independently pinned original request and report. Bind the exact ordered branch and output criteria and native evidence selections. Recompute every decision from the original observations, preserving the original inverse status. Refuse changes to the request, row count, assessment or roster.",
-    "source": "lean/GeoLean/UQ/PilotUtilitySource.lean",
-    "task": "GL-W45-PIL01-CHANGE-07"
+    "exit_evidence": "A named assertion retaining the complete selected source roster and every original published inverse status, with typed cross-source failures.",
+    "procedure": "Reopen each original forward bundle and selected mode receipt and compare its signed interpretation and reported status to the matching frozen row. Group and verify original risk and forward roles by branch. Bind rows and branches in exact request order to preserve the whole family.",
+    "source": "lean/GeoLean/UQ/PilotUtilityEvidence.lean",
+    "task": "GL-W45-PIL01-CHANGE-08"
   },
   "exact_pilot_roster": {
     "audit": {
@@ -90,6 +90,29 @@
       "sha256": "sha256:c6d7fdc301e9d93c32a7f8d42a9661ceb59e95dc7999ce3b2b0f9f7dc8c484a5",
       "source": "lean/GeoLean/UQ/PilotUncertaintyUtility.lean"
     }
+  },
+  "original_pilot_registration_and_report": {
+    "audit": {
+      "GeoLean.UQ.PilotUtilitySource.Certificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "5c8eb0657a5e09fb87f0168f8b7559faf88b5b85",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W45PilotUtilitySource.olean PROJECT/lean/GeoLean/UQ/PilotUtilitySource.lean",
+    "compiled_object_sha256": "sha256:17ca0538c161d00281e5d5f0fe34084c16f8046fd157a5632cf3f9e9edf9a49a",
+    "depends_on": [
+      "GL-W45-PIL01-CHANGE-06"
+    ],
+    "source": "lean/GeoLean/UQ/PilotUtilitySource.lean",
+    "source_sha256": "sha256:7ede06700f4ed7f1b1729bcf81504f55bab36c90d51a3f87d5372b02b835fab9",
+    "statement": "The replay owns original request and report decoding, measures exact byte length and checks independent source identities. It retains frozen branch, output and chronology selections and checks row count, scope, interval validity, every separate decision and exact family verdict. The wire retains zero evidence and unresolved normalization as distinct original statuses.",
+    "task": "GL-W45-PIL01-CHANGE-07"
   },
   "original_scoped_forward_projection": {
     "audit": {
