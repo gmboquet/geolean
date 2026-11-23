@@ -2863,7 +2863,11 @@ formal consumers and preserve original theorem statements and provenance.
   Gram witness proves the covariance positive semidefinite, including
   singular cases, and gives the exact correlated contrast variance.
 - `GL-W46-A04-CHANGE-09` uses GL-W46-A04-CHANGE-08. Bind the moment
-  data and Gram factors to the selected original study, release and law.
+  basis before the freeze and the variance report to the exact study,
+  release and law.
+- `GL-W46-A04-CHANGE-10` uses GL-W46-A04-CHANGE-09. Decode the combined
+  mathematical request and report with exact independent evidence and
+  selected error and coverage criteria.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
