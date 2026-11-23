@@ -34,6 +34,7 @@ structure Originals where
 structure Pins where
   study : SourceIndex
   release : SourceIndex
+  deriving DecidableEq
 
 structure OpenedTrial (study : Study) (limits : Limits) where
   selected : HeldOut

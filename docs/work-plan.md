@@ -2865,9 +2865,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-A04-CHANGE-09` uses GL-W46-A04-CHANGE-08. Bind the moment
   basis before the freeze and the variance report to the exact study,
   release and law.
-- `GL-W46-A04-CHANGE-10` uses GL-W46-A04-CHANGE-09. Decode the combined
-  mathematical request and report with exact independent evidence and
-  selected error and coverage criteria.
+- `GL-W46-A04-CHANGE-10` uses GL-W46-A04-CHANGE-09. The original
+  combined request selects exact study, empirical, physical and covariance
+  roots and freezes the numerical error and coverage criteria.
+- `GL-W46-A04-CHANGE-11` uses GL-W46-A04-CHANGE-10. Join the four exact
+  original certificates and derive the reported coverage and variance
+  on the same interpreted study law.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
