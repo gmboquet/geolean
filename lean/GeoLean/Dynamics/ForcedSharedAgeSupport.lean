@@ -633,18 +633,38 @@ def registeredPrimaryCandidate (protocol : Value) (base : History) : Option Stri
     decide (row.slow = base.model.slow.offset ∧ row.fast = base.model.fast.offset)) | none
   return row.name
 
-def checkCandidateInput (protocol alignment : Value) (name : String) (base h : History) : Option Unit := do
+def checkRegisteredCandidateLaw (alignment : Value) : Option Unit := do
   let .object clock := alignment | none
   checkCandidateLaw clock
+
+/-- Derive the prospective candidate from the registered offsets while
+preserving the original coupled rates and state domain. -/
+def registeredCandidateModel (protocol : Value) (name : String) (base : History) : Option Model := do
   let candidates ← readCandidates protocol
   let [candidate] := candidates.filter (fun row => row.name == name) | none
-  let model : Model :=
-    { base.model with
+  return { base.model with
       slow := { base.model.slow with offset := candidate.slow }
       fast := { base.model.fast with offset := candidate.fast } }
+
+def checkCandidateInput (protocol alignment : Value) (name : String) (base h : History) : Option Unit := do
+  checkRegisteredCandidateLaw alignment
+  let model ← registeredCandidateModel protocol name base
   guard (h.model = model ∧ h.initial = base.initial ∧ h.maps = base.maps ∧ h.times = base.times ∧
     h.degree = base.degree ∧ h.growthLimit = base.growthLimit ∧ h.accuracy = base.accuracy ∧
     h.tolerance = base.tolerance ∧ schedule h = schedule base)
+
+theorem checkCandidateInput_dynamics {protocol alignment name base history}
+    (checked : checkCandidateInput protocol alignment name base history = some ()) :
+    registeredCandidateModel protocol name base = some history.model ∧
+      history.initial = base.initial ∧ history.degree = base.degree := by
+  unfold checkCandidateInput at checked
+  obtain ⟨_, _, next⟩ := Option.bind_eq_some_iff.mp checked
+  obtain ⟨model, selected, accepted⟩ := Option.bind_eq_some_iff.mp next
+  have exactLaw : history.model = model ∧ history.initial = base.initial ∧ history.maps = base.maps ∧
+      history.times = base.times ∧ history.degree = base.degree ∧ history.growthLimit = base.growthLimit ∧
+      history.accuracy = base.accuracy ∧ history.tolerance = base.tolerance ∧ schedule history = schedule base := by
+    simpa [guard] using accepted
+  exact ⟨exactLaw.1.symm ▸ selected, exactLaw.2.1, exactLaw.2.2.2.2.1⟩
 
 def replayCandidateAges (bits resultBits : Nat) (protocol alignment baseDoc candidateDoc : Value)
     (name : String) (reg : Registration) (p : Packet) (lo hi : ℚ) (groups : Option (List Group))
