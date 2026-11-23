@@ -12,11 +12,18 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-E2E-INVERSE-UQ-CHANGE-02"
+      "GL-E2E-INVERSE-UQ-CHANGE-03",
+      "GL-E2E-INVERSE-UQ-AUDIT",
+      "GL-E2E-COUPLED-DYNAMICS-HANDOFF",
+      "GL-E2E-FOSSIL-LIKELIHOOD-HANDOFF",
+      "GL-W45-A02-HANDOFF",
+      "E2E-FORWARD-UQ-PUBLISH-INPUTS",
+      "E2E-INVERSE-UQ-PUBLISH-INPUTS"
     ],
-    "exit_evidence": "A host-checked paired-file projection with a refused cross-study substitution.",
-    "procedure": "Read an independently pinned forward inventory and link the request to its original execution protocol, numerical report, FEM request and forcing registration. Compare these exact source digests with the inverse originals before a shared-study replay.",
-    "task": "GL-E2E-INVERSE-UQ-CHANGE-03"
+    "exit_evidence": "A successful candidate proof of all four reported sections with an exact request, both original inventories, kernel and dependency identities, named axiom results and scoped premises.",
+    "procedure": "Select the two actual candidate inventories and independently approved pins, confirm the upstream proof handoffs cover the selected originals, and run the published GeoLean inverse replay command.",
+    "status": "open",
+    "task": "GL-E2E-INVERSE-UQ-BIND-REQUEST-02"
   },
   "depends_on": [
     "GL-E2E-INVERSE-UQ-CHANGE-01"
@@ -43,6 +50,53 @@
       "forcing_registration": "scicert-e2e-upstream-fem-forcing/2",
       "geoLean_original_input_inventory": "scicert-e2e-shared-age-original-inputs/1",
       "inverse_report": "scicert-e2e-shared-age-inverse-uq/1"
+    }
+  },
+  "shared_study_originals": {
+    "base_revision": "2056591304fb8be1802c415238be26f9b67051c7",
+    "depends_on": [
+      "GL-E2E-INVERSE-UQ-CHANGE-02"
+    ],
+    "paired_roles": {
+      "execution": "protocol",
+      "numerical": "numerical",
+      "registration": "registration",
+      "request": "fem_request"
+    },
+    "source_contract": {
+      "forward_publication": "scicert-e2e-forward-original-publication/1",
+      "linked_forward_request_sha256": "sha256:1331228f029a2abaa8328e42f95d11f9385fcaa044a089ab7d441b028c05a1eb",
+      "producer_module": "scicert/evidence/e2e_model_targets.py",
+      "request_sha256": "sha256:139734651fb8b9f543b7384a7f4f54b2881e48845ecc91605ca08f03f1575c2e",
+      "revision": "51274a03983f88b11254809a3ab0818d6a668778"
+    },
+    "sources": {
+      "geolean/core/shared_age_inverse_native.py": "sha256:47603a0d47ad820d8b710cd3f55f01103b9fb2cf6dd2bc04dd4a7ed9d27e3686",
+      "tests/test_shared_age_inverse_native.py": "sha256:2288323c3d8e59e1e34330720f4e979faacdcee25c46012706ce1e3f18f208c0",
+      "tools/replay_e2e_inverse_inputs.py": "sha256:dd40e961aae13133c001d14b0df02bb2e7eeca8dc2203806e7bb59bb0fd79b94"
+    },
+    "task": "GL-E2E-INVERSE-UQ-CHANGE-03",
+    "verification": {
+      "commands": [
+        "python -B -m pytest -q tests/test_shared_age_inverse_native.py",
+        "python -B -m pytest -q",
+        "python3 -B tools/work_plan.py check"
+      ],
+      "negative": [
+        "Missing forward selector or request",
+        "Stale forward inventory digest",
+        "Different linked forward request",
+        "Foreign execution protocol",
+        "Changed original numerical report bytes",
+        "Changed declared byte count",
+        "Escaping forward request path",
+        "Different exact FEM functional"
+      ],
+      "positive": "Both inventories selected the same four source bytes and the same exact FEM functional. The emitted inverse proof template is unchanged and the replay report retains the separately selected forward inventory digest and paired original digests.",
+      "scope": "Host selection and raw byte correspondence for the four paired roles using retained controlled originals.",
+      "scoped_fixture_passed": 28,
+      "status": "passed",
+      "suite_passed": 138
     }
   },
   "sources": {

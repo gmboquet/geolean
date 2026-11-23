@@ -167,6 +167,7 @@ def candidate_replay(args):
         report = replay_candidate(
             args.inventory, args.inventory_sha256, args.request_sha256, installation, output / "Proof.lean",
             budget=Budget(Limits(seconds=args.seconds)), proof_request=args.proof_request,
+            forward_inventory=args.forward_inventory, expected_forward_inventory=args.forward_inventory_sha256,
         )
         (output / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
         if destination.exists() or destination.is_symlink():
@@ -182,6 +183,8 @@ def main():
     parser.add_argument("--inventory-sha256", help="Independently selected original inventory digest")
     parser.add_argument("--request-sha256", help="Independently selected proof request digest")
     parser.add_argument("--proof-request", type=Path, help="Original request file for checking the declared roles")
+    parser.add_argument("--forward-inventory", type=Path, help="Original forward-original-inputs.json for the shared study")
+    parser.add_argument("--forward-inventory-sha256", help="Independently selected forward inventory digest")
     parser.add_argument("--bundle", type=Path, help="Approved proof environment bundle")
     parser.add_argument("--expected", help="Independently selected environment manifest digest")
     parser.add_argument("--destination", required=True, type=Path)
@@ -195,12 +198,15 @@ def main():
     if args.destination.exists() or args.destination.is_symlink():
         parser.error("Replay destination already exists")
     context = (args.inventory_sha256, args.request_sha256, args.bundle, args.expected)
+    forward = (args.forward_inventory, args.forward_inventory_sha256)
     if args.inventory:
         if args.lake or args.check_forward_binding or not all(context):
             parser.error("Candidate replay requires --inventory-sha256, --request-sha256, --bundle and --expected")
+        if any(forward) and (not all(forward) or not args.proof_request):
+            parser.error("Shared-study matching requires --forward-inventory, --forward-inventory-sha256 and --proof-request")
         candidate_replay(args)
         return
-    if any(context) or args.proof_request:
+    if any(context) or args.proof_request or any(forward):
         parser.error("Candidate replay options require --inventory")
     lake = args.lake or "lake"
     lake = str(Path(lake).resolve()) if "/" in lake else lake
