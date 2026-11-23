@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-INFERENCE-CHANGE-01"
+      "GL-W44-LANG01-INFERENCE-CHANGE-02"
     ],
-    "exit_evidence": "Kernel verifies the exact conditional distribution and keeps the declared conditioning event distinct even when numerical results coincide.",
-    "procedure": "Define the original finite joint law, observation event, exact-summary preimage and tolerance neighborhood. Prove their own positive normalizations and exact normalized model and query masses.",
-    "source": "lean/GeoLean/Statistics/FiniteConditioning.lean",
-    "task": "GL-W44-LANG01-INFERENCE-CHANGE-02"
+    "exit_evidence": "A finite-run certificate bounds the requested conditional query under exact proposal support and separately checked approximation witnesses.",
+    "procedure": "Require a normalized positive proposal wherever the exact conditioned target has positive weight, prove exact correction, and attach finite-run numerator, denominator and numeric error to the exact query.",
+    "source": "lean/GeoLean/Statistics/FiniteConditioningProposal.lean",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-03"
   },
   "fixed_and_stopped_continuous_originals": {
     "audit": {
@@ -108,6 +108,72 @@
     "source_sha256": "sha256:9d4b3db2fe5018dd04c386ea0a92fc94d3eb8299df31894fa535337a361f049d",
     "statement": "The original program binds one law, typed estimand, scope and frozen partition, plus an ordered ensemble of nonnegative normalized weights. Each slot resolves to one exact named stream and a held-out original, with its complete fallback band. Independent shape requires distinct physical stream roots and draw coordinates; the later probability interpretation supplies separate actual independence evidence.",
     "task": "GL-W44-LANG01-CHANGE-01"
+  },
+  "inference_exact_finite_conditioning": {
+    "audit": {
+      "GeoLean.Statistics.FiniteConditioning.Joint.evidence_at_most_one": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.FiniteConditioning.Posterior.exact_joint_probability_ratio": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.FiniteConditioning.Posterior.full_mass": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.FiniteConditioning.Posterior.mass_normalized": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.FiniteConditioning.Selection.full_has_single_original": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.FiniteConditioning.Selection.mem_event": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "2dcdce14c716b937d3ef6d9874d3dbfcedc35b83",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44FiniteConditioning.olean PROJECT/lean/GeoLean/Statistics/FiniteConditioning.lean",
+    "compiled_object_sha256": "sha256:f7f47daf059215c514ca4c31247c38f8dd8dc27d8579b7fdc20a7956b619c04c",
+    "depends_on": [
+      "GL-W44-LANG01-INFERENCE-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Statistics/FiniteConditioning.lean",
+    "source_sha256": "sha256:f696442bac1f482ff08e41c07711c2bac847fabbafc4b44f801f9d8d2312fc96",
+    "statement": "Finite normalized nonnegative joint masses condition on an exact observation, exact summary preimage or declared discrepancy neighborhood. Positive selected evidence is required for construction. Every conditional query is the exact joint-event mass divided by the event evidence, and the exact posterior masses sum to one. Zero tolerance is admitted as a distinct legal request whose event can coincide with an exact summary.",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-02"
   },
   "inference_scope": {
     "base_revision": "290e8ad1bb149f0db2ca4705f19a5c2a11cd5b45",

@@ -14,7 +14,7 @@ inductive Conditioning where
 
 def Conditioning.Valid : Conditioning → Prop
   | .full _ | .summary .. => True
-  | .approximate _ _ _ tolerance => 0 < tolerance
+  | .approximate _ _ _ tolerance => 0 ≤ tolerance
 
 instance (condition : Conditioning) : Decidable condition.Valid := by
   cases condition <;> unfold Conditioning.Valid <;> infer_instance
