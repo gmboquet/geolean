@@ -2584,8 +2584,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-A02-PARTITIONED-CHANGE-03` uses PARTITIONED-CHANGE-02. Exact
   weighted support provides a probability law with the fixed affine moment
   and feasible objective. Zero gap gives an attained optimum.
-- `GL-W45-A02-PARTITIONED-CHANGE-04` uses PARTITIONED-CHANGE-03. Bind
-  the five exact original documents to the conditional certificate.
+- `GL-W45-A02-PARTITIONED-CHANGE-03A` uses PARTITIONED-CHANGE-02.
+  Measurability and compact-domain bounds give integrability under every
+  probability law on the interval.
+- `GL-W45-A02-PARTITIONED-CHANGE-04` uses PARTITIONED-CHANGE-03 and
+  PARTITIONED-CHANGE-03A. Decode the five original documents, bind the
+  approved identities and reject incorrect scope, arithmetic or ceilings.
+- `GL-W45-A02-PARTITIONED-CHANGE-05` uses PARTITIONED-CHANGE-04. Replay
+  exact original attaining and nonzero-gap continuous-domain fixtures.
 
 - `GL-W45-A03` selects the exact UQ theorem profile from the original
   request and carries the checked law and evidence premises through the
