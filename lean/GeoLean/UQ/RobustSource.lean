@@ -279,6 +279,28 @@ theorem quadratic_nonnegative_on_interval {constant linear quadratic lower upper
       rw [identity]
       nlinarith
 
+theorem Quadratic.nonnegative_on_real {q : Quadratic} {lower upper : ℚ}
+    (domain : lower ≤ upper) (checked : q.NonnegativeOn lower upper) {point : ℝ}
+    (inside : point ∈ Set.Icc (lower : ℝ) (upper : ℝ)) : 0 ≤ quadraticReal q point := by
+  obtain ⟨atLower, atUpper, atVertex⟩ := checked
+  have realOrder : (lower : ℝ) ≤ (upper : ℝ) := by exact_mod_cast domain
+  have realLower : 0 ≤ quadraticReal q (lower : ℝ) := by
+    unfold quadraticReal
+    exact_mod_cast atLower
+  have realUpper : 0 ≤ quadraticReal q (upper : ℝ) := by
+    unfold quadraticReal
+    exact_mod_cast atUpper
+  have realVertex (convex : 0 < (q.quadratic : ℝ))
+      (left : (lower : ℝ) ≤ -(q.linear : ℝ) / (2 * (q.quadratic : ℝ)))
+      (right : -(q.linear : ℝ) / (2 * (q.quadratic : ℝ)) ≤ (upper : ℝ)) :
+      0 ≤ quadraticReal q (-(q.linear : ℝ) / (2 * (q.quadratic : ℝ))) := by
+    have convexQ : 0 < q.quadratic := by exact_mod_cast convex
+    have leftQ : lower ≤ -q.linear / (2 * q.quadratic) := by exact_mod_cast left
+    have rightQ : -q.linear / (2 * q.quadratic) ≤ upper := by exact_mod_cast right
+    unfold quadraticReal
+    exact_mod_cast atVertex convexQ leftQ rightQ
+  exact quadratic_nonnegative_on_interval realOrder realLower realUpper realVertex inside
+
 def PrimalDualConclusion (packet : Packet) : Prop :=
   (packet.profile.domain.lower : ℝ) ≤ (packet.profile.primalPoint : ℝ) ∧
     (packet.profile.primalPoint : ℝ) ≤ (packet.profile.domain.upper : ℝ) ∧
@@ -325,60 +347,15 @@ theorem packet_dual_sound (packet : Packet) (valid : packet.Valid) :
     · exact_mod_cast gapExact
   refine ⟨primal, ?_⟩
   intro law probability objectiveIntegrable momentIntegrable momentFixed
-  have domainReal : (packet.profile.domain.lower : ℝ) ≤ (packet.profile.domain.upper : ℝ) := by
-    exact_mod_cast domain
   have majorant : ∀ point : Set.Icc (packet.profile.domain.lower : ℝ)
       (packet.profile.domain.upper : ℝ),
       quadraticReal packet.profile.objective point.1 ≤
         (packet.profile.dual.intercept : ℝ) +
           (packet.profile.dual.slope : ℝ) * affineReal packet.profile.moment point.1 := by
     intro point
-    rcases residual with ⟨residualLower, residualUpper, residualVertex⟩
-    have lowerReal : 0 ≤
-        ((packet.profile.dual.intercept + packet.profile.dual.slope * packet.profile.moment.intercept -
-          packet.profile.objective.constant : ℚ) : ℝ) +
-        ((packet.profile.dual.slope * packet.profile.moment.slope - packet.profile.objective.linear : ℚ) : ℝ) *
-          (packet.profile.domain.lower : ℝ) +
-        ((-packet.profile.objective.quadratic : ℚ) : ℝ) *
-          (packet.profile.domain.lower : ℝ) * (packet.profile.domain.lower : ℝ) := by
-      exact_mod_cast residualLower
-    have upperReal : 0 ≤
-        ((packet.profile.dual.intercept + packet.profile.dual.slope * packet.profile.moment.intercept -
-          packet.profile.objective.constant : ℚ) : ℝ) +
-        ((packet.profile.dual.slope * packet.profile.moment.slope - packet.profile.objective.linear : ℚ) : ℝ) *
-          (packet.profile.domain.upper : ℝ) +
-        ((-packet.profile.objective.quadratic : ℚ) : ℝ) *
-          (packet.profile.domain.upper : ℝ) * (packet.profile.domain.upper : ℝ) := by
-      exact_mod_cast residualUpper
-    have vertexReal : 0 < ((-packet.profile.objective.quadratic : ℚ) : ℝ) →
-        (packet.profile.domain.lower : ℝ) ≤
-          -((packet.profile.dual.slope * packet.profile.moment.slope - packet.profile.objective.linear : ℚ) : ℝ) /
-            (2 * ((-packet.profile.objective.quadratic : ℚ) : ℝ)) →
-        -((packet.profile.dual.slope * packet.profile.moment.slope - packet.profile.objective.linear : ℚ) : ℝ) /
-            (2 * ((-packet.profile.objective.quadratic : ℚ) : ℝ)) ≤
-          (packet.profile.domain.upper : ℝ) →
-        0 ≤ ((packet.profile.dual.intercept + packet.profile.dual.slope * packet.profile.moment.intercept -
-          packet.profile.objective.constant : ℚ) : ℝ) +
-          ((packet.profile.dual.slope * packet.profile.moment.slope - packet.profile.objective.linear : ℚ) : ℝ) *
-            (-((packet.profile.dual.slope * packet.profile.moment.slope - packet.profile.objective.linear : ℚ) : ℝ) /
-              (2 * ((-packet.profile.objective.quadratic : ℚ) : ℝ))) +
-          ((-packet.profile.objective.quadratic : ℚ) : ℝ) *
-            (-((packet.profile.dual.slope * packet.profile.moment.slope - packet.profile.objective.linear : ℚ) : ℝ) /
-              (2 * ((-packet.profile.objective.quadratic : ℚ) : ℝ))) *
-            (-((packet.profile.dual.slope * packet.profile.moment.slope - packet.profile.objective.linear : ℚ) : ℝ) /
-              (2 * ((-packet.profile.objective.quadratic : ℚ) : ℝ))) := by
-      intro positive left right
-      have positiveQ : 0 < -packet.profile.objective.quadratic := by exact_mod_cast positive
-      have leftQ : packet.profile.domain.lower ≤
-          -(packet.profile.dual.slope * packet.profile.moment.slope - packet.profile.objective.linear) /
-            (2 * -packet.profile.objective.quadratic) := by exact_mod_cast left
-      have rightQ : -(packet.profile.dual.slope * packet.profile.moment.slope - packet.profile.objective.linear) /
-            (2 * -packet.profile.objective.quadratic) ≤ packet.profile.domain.upper := by
-        exact_mod_cast right
-      exact_mod_cast residualVertex positiveQ leftQ rightQ
-    have nonnegative := quadratic_nonnegative_on_interval domainReal lowerReal upperReal
-      vertexReal point.property
+    have nonnegative := Quadratic.nonnegative_on_real domain residual point.property
     dsimp [quadraticReal, affineReal]
+    simp only [quadraticReal] at nonnegative
     push_cast at nonnegative
     nlinarith
   have dualUpper := global_affine_dual_upper law
@@ -522,6 +499,7 @@ theorem OriginalCertificate.global_bounds {source request lawBytes dualBytes lim
     fun law _ objective moment fixed => (endToEnd law objective moment fixed).trans requested⟩
 
 #print axioms quadratic_nonnegative_on_interval
+#print axioms Quadratic.nonnegative_on_real
 #print axioms packet_dual_sound
 #print axioms packet_sound
 #print axioms OriginalCertificate.source_meaning

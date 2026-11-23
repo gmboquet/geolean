@@ -2579,7 +2579,9 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-A02-PARTITIONED-CHANGE-01` uses PARTITIONED-SCOPE. Strict
   closed cells cover the real domain and agree at every checked seam.
 - `GL-W45-A02-PARTITIONED-CHANGE-02` uses PARTITIONED-CHANGE-01. Check
-  the global affine dual through every local residual and the fixed moment.
+  every whole-cell residual and integrate one exact global dual bound.
+- `GL-W45-A02-PARTITIONED-CHANGE-03` uses PARTITIONED-CHANGE-02. Bind
+  a probability law that attains the reported feasible value and gap.
 
 - `GL-W45-A03` selects the exact UQ theorem profile from the original
   request and carries the checked law and evidence premises through the
