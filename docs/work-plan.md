@@ -3280,6 +3280,10 @@ formal consumers and preserve original theorem statements and provenance.
   GL-W46-SCI02-CHANGE-22 and GL-W46-SCI02-CHANGE-24. Bind each enrolled
   event restriction to the original joined trials, the two certified
   dyadic limits and the original exact endmember masses.
+- `GL-W46-SCI02-CHANGE-26` uses GL-W46-SCI02-CHANGE-23 and
+  GL-W46-SCI02-CHANGE-25. Replay the whole assay roster with the exact
+  original reference precision and family risk. Retain all incompatible
+  trial identities and prove the exact event order.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
