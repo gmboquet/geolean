@@ -146,6 +146,52 @@ theorem TensorType.decodeDeclaration_exact {source original result}
   exact ⟨declaration, originalRead, sourceExact, rows, columns, unitExact ▸ exactAxes,
     unitExact ▸ bounded, rowFrame, columnFrame, rowDomain, columnDomain, carrier⟩
 
+private def decodeNamedDeclarationBytes {α : Type}
+    (decode : SourceIndex → GeoLean.Wire.Value → Option α)
+    (source : SourceIndex) (bytes : List UInt8) (limits : GeoLean.Wire.Limits) : Option α :=
+  if source.bytes = bytes.length then GeoLean.Wire.Fields.decodeBytes (decode source) bytes limits else none
+
+private theorem decodeNamedDeclarationBytes_exact {α : Type}
+    {decode : SourceIndex → GeoLean.Wire.Value → Option α} {source bytes limits result} :
+    decodeNamedDeclarationBytes decode source bytes limits = some result ↔
+      source.bytes = bytes.length ∧
+        ∃ original, GeoLean.Wire.Grammar.ByteDocument bytes original ∧
+          GeoLean.Wire.Grammar.Admissible limits bytes original ∧ decode source original = some result := by
+  constructor
+  · intro accepted
+    unfold decodeNamedDeclarationBytes at accepted
+    split at accepted
+    · rename_i exactCount
+      exact ⟨exactCount, GeoLean.Wire.Fields.decodeBytes_sound accepted⟩
+    · contradiction
+  · rintro ⟨exactCount, original, document, admitted, typed⟩
+    have parsed := GeoLean.Wire.Grammar.decoder_complete _ _ _ document admitted
+    simp [decodeNamedDeclarationBytes, exactCount, GeoLean.Wire.Fields.decodeBytes, parsed, typed]
+
+/-- Type the versioned vector declaration directly from its original bounded bytes. -/
+def VectorType.decodeDeclarationBytes (source : SourceIndex) (bytes : List UInt8)
+    (limits : GeoLean.Wire.Limits) : Option VectorType :=
+  decodeNamedDeclarationBytes decodeDeclaration source bytes limits
+
+theorem VectorType.decodeDeclarationBytes_exact {source bytes limits result} :
+    decodeDeclarationBytes source bytes limits = some result ↔
+      source.bytes = bytes.length ∧
+        ∃ original, GeoLean.Wire.Grammar.ByteDocument bytes original ∧
+          GeoLean.Wire.Grammar.Admissible limits bytes original ∧ decodeDeclaration source original = some result :=
+  decodeNamedDeclarationBytes_exact
+
+/-- Type the versioned tensor declaration directly from its original bounded bytes. -/
+def TensorType.decodeDeclarationBytes (source : SourceIndex) (bytes : List UInt8)
+    (limits : GeoLean.Wire.Limits) : Option TensorType :=
+  decodeNamedDeclarationBytes decodeDeclaration source bytes limits
+
+theorem TensorType.decodeDeclarationBytes_exact {source bytes limits result} :
+    decodeDeclarationBytes source bytes limits = some result ↔
+      source.bytes = bytes.length ∧
+        ∃ original, GeoLean.Wire.Grammar.ByteDocument bytes original ∧
+          GeoLean.Wire.Grammar.Admissible limits bytes original ∧ decodeDeclaration source original = some result :=
+  decodeNamedDeclarationBytes_exact
+
 /-- Every accepted contraction type has the exact tensor-vector output in its own carrier. -/
 theorem checked_tensor_contraction_values {tensor : TensorType} {vector result : VectorType}
     (accepted : tensor.contract? vector = some result)
@@ -559,6 +605,8 @@ theorem ingress_limits_exact (first second : IngressRoute)
 #print axioms VectorType.decodeOriginalBytes_sound
 #print axioms VectorType.decodeDeclaration_exact
 #print axioms TensorType.decodeDeclaration_exact
+#print axioms VectorType.decodeDeclarationBytes_exact
+#print axioms TensorType.decodeDeclarationBytes_exact
 #print axioms ConstitutiveLaw.fluxValue_coordinate
 #print axioms ConstitutiveLaw.checked_flux_values
 #print axioms SteadyConservation.residualValue_coordinate

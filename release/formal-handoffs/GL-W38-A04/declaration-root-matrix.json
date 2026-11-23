@@ -120,12 +120,15 @@
       "consumer_roots": [
         "GeoLean.General.VectorType.Carrier",
         "GeoLean.General.TensorType.contractValue",
-        "GeoLean.General.VectorType.decodeOriginal"
+        "GeoLean.General.VectorType.decodeOriginal",
+        "GeoLean.General.VectorType.decodeDeclarationBytes"
       ],
       "existing_adapters": [
         "GeoLean.General.VectorType.check_accepts",
         "GeoLean.General.VectorType.check_source",
         "GeoLean.General.VectorType.decodeOriginal_exact",
+        "GeoLean.General.VectorType.decodeDeclaration_exact",
+        "GeoLean.General.VectorType.decodeDeclarationBytes_exact",
         "GeoLean.General.VectorType.substitute_preserves_shape",
         "GeoLean.General.TensorType.contractValue_coordinate"
       ],
@@ -138,6 +141,7 @@
       "consumer_roots": [
         "GeoLean.General.TensorType.contract?",
         "GeoLean.General.TensorType.contractValue",
+        "GeoLean.General.TensorType.decodeDeclarationBytes",
         "GeoLean.General.checked_tensor_contraction_values"
       ],
       "existing_adapters": [
@@ -146,6 +150,8 @@
         "GeoLean.General.TensorType.contract_exact",
         "GeoLean.General.TensorType.contract_indices",
         "GeoLean.General.TensorType.contractValue_coordinate",
+        "GeoLean.General.TensorType.decodeDeclaration_exact",
+        "GeoLean.General.TensorType.decodeDeclarationBytes_exact",
         "GeoLean.General.checked_tensor_contraction_values"
       ],
       "open": "Bind the original tensor coefficients and declared row and column indices to the installed contraction."
