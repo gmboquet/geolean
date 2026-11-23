@@ -3056,6 +3056,15 @@ formal consumers and preserve original theorem statements and provenance.
   independently measured hydraulic run, adopted survey scope, joint
   calibration and sealed field releases on the exact patch supports.
 
+- `GL-W46-SCI01-SCOPE` selects original calibrated dated controls and
+  the named age-depth model. Preserve applicable reservoir and shared
+  error warrants, epoch and orientation, hiatus sides, reworking and
+  mixing, and the custody distinction for independent and tuned dates.
+  [Development handoff](../release/formal-handoffs/GL-W46-SCI01/local-source-bound-dated-controls.json)
+- `GL-W46-SCI01-CHANGE-01` uses GL-W46-SCI01-SCOPE. Normalize
+  calibrated age ranges to older-positive years before 1950 and prove
+  the signed material-age enclosure.
+
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
   readings under its declared model. The fixtures warrant the point `4`
