@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-TRACE-LOCAL-AUDIT"
+      "GL-W44-LANG01-INFERENCE-TARGETS"
     ],
-    "exit_evidence": "All seven procedure families, full and summary conditioning, proposal correction, deterministic inversion and sharp nonclosed identification have explicit dependencies and scoped evidence.",
-    "procedure": "Map existing inference methods onto the requested target and diagnostic roles. Divide the missing original request, mathematical conclusions, method-specific controls and installed handoffs into concrete proof slices.",
-    "source": "release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json",
-    "task": "GL-W44-LANG01-INFERENCE-TARGETS"
+    "exit_evidence": "Distinct requested parameters and evidence scopes have distinct native declarations. A diagnostic or exploratory report cannot discharge a target certificate.",
+    "procedure": "Define the typed target and diagnostic purpose. Key the declaration by exact request scope, candidate, estimand, selected method and output type. Encode full, summary and tolerance-based Bayesian conditions separately, and give deterministic inversion and causal identification their own constructors. Bind observational, learned, meta-analysis, equivalence, optimization and streaming roles to explicit originals.",
+    "source": "lean/GeoLean/Statistics/InferenceTarget.lean",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-01"
   },
   "fixed_and_stopped_continuous_originals": {
     "audit": {
@@ -108,6 +108,247 @@
     "source_sha256": "sha256:9d4b3db2fe5018dd04c386ea0a92fc94d3eb8299df31894fa535337a361f049d",
     "statement": "The original program binds one law, typed estimand, scope and frozen partition, plus an ordered ensemble of nonnegative normalized weights. Each slot resolves to one exact named stream and a held-out original, with its complete fallback band. Independent shape requires distinct physical stream roots and draw coordinates; the later probability interpretation supplies separate actual independence evidence.",
     "task": "GL-W44-LANG01-CHANGE-01"
+  },
+  "inference_scope": {
+    "base_revision": "290e8ad1bb149f0db2ca4705f19a5c2a11cd5b45",
+    "depends_on": [
+      "GL-W44-LANG01-TRACE-LOCAL-AUDIT"
+    ],
+    "host_boundary": "Original signed scope adoption, physical or corpus sampling and model applicability, installed procedure conformance and independent replication belong to SciCert inputs. GeoLean proves the mathematical propositions under named source correspondence and proof premises.",
+    "reference": "provenance/scicert-plan/specification/scientific-solution-coverage.json",
+    "requirements": [
+      "W44-LANG01",
+      "SCL-114",
+      "DF04",
+      "DF07"
+    ],
+    "reuse": {
+      "conditioning_and_uncertainty": [
+        "lean/GeoLean/Statistics/FiniteFittedLikelihood.lean",
+        "lean/GeoLean/UQ/PosteriorSource.lean"
+      ],
+      "identification": [
+        "lean/GeoLean/Historical/IdentificationWarrant.lean",
+        "lean/GeoLean/Historical/IdentificationTransportSource.lean"
+      ],
+      "proposal_and_finite_run": [
+        "lean/GeoLean/Statistics/Importance.lean",
+        "lean/GeoLean/Statistics/ImportanceMomentSource.lean"
+      ],
+      "streaming": [
+        "lean/GeoLean/Statistics/PredictableSequenceSource.lean",
+        "lean/GeoLean/Statistics/StatisticalProgramReplay.lean"
+      ],
+      "validation_and_protected_scope": [
+        "lean/GeoLean/Statistics/SplitConformalSource.lean",
+        "lean/GeoLean/Statistics/PilotEndpointSource.lean",
+        "lean/GeoLean/Statistics/DecisionFrameEvidence.lean"
+      ]
+    },
+    "slices": [
+      {
+        "depends_on": [
+          "GL-W44-LANG01-INFERENCE-TARGETS"
+        ],
+        "execute": "Define the typed target and diagnostic purpose. Key the declaration by exact request scope, candidate, estimand, selected method and output type. Encode full, summary and tolerance-based Bayesian conditions separately, and give deterministic inversion and causal identification their own constructors. Bind observational, learned, meta-analysis, equivalence, optimization and streaming roles to explicit originals.",
+        "exit": "Distinct requested parameters and evidence scopes have distinct native declarations. A diagnostic or exploratory report cannot discharge a target certificate.",
+        "id": "INFERENCE-CHANGE-01",
+        "minutes": 24,
+        "source": "lean/GeoLean/Statistics/InferenceTarget.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-INFERENCE-CHANGE-01"
+        ],
+        "execute": "Use finite joint likelihood weights to compute the exact normalized posterior for a selected observation. For the summary and tolerance-based targets use the exact preimage or accepted discrepancy neighborhood. Retain positive normalization, bounded nonnegative masses and the interpretation of computed condition sets.",
+        "exit": "Exact conditional probabilities are proved for the selected event and recovering a summary changes the target unless equivalence is shown.",
+        "id": "INFERENCE-CHANGE-02",
+        "minutes": 24,
+        "source": "lean/GeoLean/Statistics/FiniteConditioning.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-INFERENCE-CHANGE-02"
+        ],
+        "execute": "Verify proposal support over every positive conditioned atom, exact weighted importance correction and the source-bound finite-run and numerical error. Reuse the continuous importance theorem for any claimed corresponding measure-level law. Preserve the approximation tolerance as part of the conditioning target.",
+        "exit": "Missing target mass or a diagnosis without error warrants cannot produce a certified posterior result.",
+        "id": "INFERENCE-CHANGE-03",
+        "minutes": 25,
+        "source": "lean/GeoLean/Statistics/FiniteConditioningProposal.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-INFERENCE-CHANGE-02"
+        ],
+        "execute": "Compute a two-state observation model, its different constant-summary target and a rank-calibrated prior-return baseline. Enumerate the randomized tie and rank law independently, then prove the wrong conditional result even when the rank counts pass.",
+        "exit": "The analytical test has explicit full and summary posteriors and a uniform-rank counterexample to diagnostic authority.",
+        "id": "INFERENCE-CHANGE-04",
+        "minutes": 24,
+        "source": "tests/lean/accept/FiniteConditioning.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-INFERENCE-CHANGE-01"
+        ],
+        "execute": "Define the exact causal compatible-model class and derived image, with separately typed outer, sharp and attained endpoint statements. Give deterministic inversion the inverse image of the selected observation relation and model class. Use sharp witness sequences or the exact infimum/supremum property without assuming closure.",
+        "exit": "A feasible witness implies compatible membership. Sharp unattained endpoints retain both limit and nonmembership evidence, and deterministic inversion has no probability premise.",
+        "id": "INFERENCE-CHANGE-05",
+        "minutes": 23,
+        "source": "lean/GeoLean/Statistics/IdentifiedSetTarget.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-INFERENCE-CHANGE-05"
+        ],
+        "execute": "Construct observationally equivalent binary causal models with different interventional effects, an open interval compatible image, and a deterministic fit-only inversion. Compute actual attained and unattained bounds separately.",
+        "exit": "The causal class retains both worlds, the open interval has sharp unattained limits, and deterministic inversion admits exact fit without a prior.",
+        "id": "INFERENCE-CHANGE-06",
+        "minutes": 23,
+        "source": "tests/lean/accept/IdentifiedSetTarget.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-INFERENCE-CHANGE-01"
+        ],
+        "execute": "Bind the original population and observation support to a named observational functional. Bind a learned predictor, proper registered loss and disjoint evaluation population to predictive risk. Keep error statements on the same law and covered population, and use a separately checked warrant for transport.",
+        "exit": "Predictive evaluation does not become causal or universal. A held-out score and its law, support, candidate and uncertainty remain aligned.",
+        "id": "INFERENCE-CHANGE-07",
+        "minutes": 23,
+        "source": "lean/GeoLean/Statistics/ObservationalLearnedTarget.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-INFERENCE-CHANGE-01"
+        ],
+        "execute": "Check all frozen per-study targets, directions, weights and shared genealogy. Require a declared common or explicitly distinct study target and transport map. Propagate signed study intervals with their dependence and missing-study bounds on one allocation.",
+        "exit": "The pooled target and denominator remain exact. Reused study evidence and unmodeled drift do not justify an independent pooled result.",
+        "id": "INFERENCE-CHANGE-08",
+        "minutes": 22,
+        "source": "lean/GeoLean/Statistics/MetaAnalysisTarget.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-INFERENCE-CHANGE-01"
+        ],
+        "execute": "Select two prospectively fixed equivalence margins and test direction. From the matching risk statement and simultaneous interval, derive equivalence, adverse or unresolved outcomes. Preserve null rejection, failure to reject and equivalence as distinct verdicts.",
+        "exit": "A wide interval that contains zero cannot establish equivalence, and a changed margin or hypothesis loses authority.",
+        "id": "INFERENCE-CHANGE-09",
+        "minutes": 21,
+        "source": "lean/GeoLean/Statistics/EquivalenceTarget.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-INFERENCE-CHANGE-01"
+        ],
+        "execute": "Tie the claim to a frozen feasible relation, objective, sign and requested gap. Combine attained candidate feasibility with a valid whole-domain lower or upper bound and separately account for numerical and search termination errors.",
+        "exit": "Stationarity, a sampled sweep and a rival domain cannot replace a global gap, and adverse or unresolved gaps remain visible.",
+        "id": "INFERENCE-CHANGE-10",
+        "minutes": 23,
+        "source": "lean/GeoLean/Statistics/OptimizationTarget.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-INFERENCE-CHANGE-01"
+        ],
+        "execute": "Link original window semantics, event filtration and actual prefix to the complete statistical trace and existing predictable bound. Require same-law and time-uniform scope for an adaptive issuance, with named treatment for finite limits and nonstationary windows.",
+        "exit": "The issued result retains the exact stopping-time warrant, cutoff and all incomplete observations. One-time and stationary authority cannot substitute.",
+        "id": "INFERENCE-CHANGE-11",
+        "minutes": 24,
+        "source": "lean/GeoLean/Statistics/StreamingTarget.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-INFERENCE-CHANGE-01"
+        ],
+        "execute": "Decode bounded original request, target and diagnostic scope fields with typed family tags and role-specific shapes. Retain exact owners, policy and correspondence fields, and reject ambiguous or unknown operands.",
+        "exit": "Kernel certificates retain original intake and distinguish a descriptive diagnostic record from named target evidence.",
+        "id": "INFERENCE-CHANGE-12",
+        "minutes": 26,
+        "source": "lean/GeoLean/Statistics/InferenceTargetSource.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-INFERENCE-CHANGE-03",
+          "GL-W44-LANG01-INFERENCE-CHANGE-05",
+          "GL-W44-LANG01-INFERENCE-CHANGE-12"
+        ],
+        "execute": "Bind exact finite Bayesian, proposal, deterministic and identification method evidence to the selected typed source. Decode or consume pinned native predecessor proof packets and require the exact calculation, original support, risk, sharpness and attainment scope.",
+        "exit": "Full, summary, tolerance, deterministic and identification certificates name different propositions and their required originals.",
+        "id": "INFERENCE-CHANGE-13",
+        "minutes": 27,
+        "source": "lean/GeoLean/Statistics/InferenceConditionedSource.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-INFERENCE-CHANGE-07",
+          "GL-W44-LANG01-INFERENCE-CHANGE-08",
+          "GL-W44-LANG01-INFERENCE-CHANGE-09",
+          "GL-W44-LANG01-INFERENCE-CHANGE-12"
+        ],
+        "execute": "Connect observational, learned, meta-analysis and equivalence typed requests to their exact native method results, approved protected roles and reported outcomes.",
+        "exit": "Target, confidence scope and candidate identity agree throughout each approved route, with harmful substitutions refused.",
+        "id": "INFERENCE-CHANGE-14",
+        "minutes": 26,
+        "source": "lean/GeoLean/Statistics/InferenceEvidenceSource.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-INFERENCE-CHANGE-10",
+          "GL-W44-LANG01-INFERENCE-CHANGE-11",
+          "GL-W44-LANG01-INFERENCE-CHANGE-12"
+        ],
+        "execute": "Bind optimization and streaming original receipts to their exact domain or time window, candidate method, target, uncertainty and authority. Preserve inconclusive bounded reports.",
+        "exit": "A changed stationary window, stopping law or optimization domain cannot replay as the same requested result.",
+        "id": "INFERENCE-CHANGE-15",
+        "minutes": 23,
+        "source": "lean/GeoLean/Statistics/InferenceSearchSource.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-INFERENCE-CHANGE-04",
+          "GL-W44-LANG01-INFERENCE-CHANGE-06",
+          "GL-W44-LANG01-INFERENCE-CHANGE-13"
+        ],
+        "execute": "Commit original request, observation, method and result fixtures for analytical full, summary, tolerance, inversion and nonclosed identified-set cases. Mutate report type, observed original, claimed target, missing mode and endpoint attainment.",
+        "exit": "Positive and adverse originals retain explicit support and diagnostic distinctions.",
+        "id": "INFERENCE-CHANGE-16",
+        "minutes": 26,
+        "source": "tests/lean/accept/InferenceConditionedSource.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-INFERENCE-CHANGE-14"
+        ],
+        "execute": "Commit paired synthetic original positives and negative controls for aligned observational, predictive loss, dependent meta-analysis and equivalence requests. Include an uninformative, unresolved and out-of-support case.",
+        "exit": "Each method yields the exact requested result and refuses authority upgrades from incorrect roles or uncertainty.",
+        "id": "INFERENCE-CHANGE-17",
+        "minutes": 27,
+        "source": "tests/lean/accept/InferenceEvidenceSource.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-INFERENCE-CHANGE-15"
+        ],
+        "execute": "Commit original finite optimization and legitimate adaptive window fixtures, then test wrong cutoff, IID misuse, uncertified global gap and denied issuance with an exact mathematical reference.",
+        "exit": "Adverse and unresolved cases are retained under the exact mathematical scope.",
+        "id": "INFERENCE-CHANGE-18",
+        "minutes": 23,
+        "source": "tests/lean/accept/InferenceSearchSource.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-INFERENCE-CHANGE-16",
+          "GL-W44-LANG01-INFERENCE-CHANGE-17",
+          "GL-W44-LANG01-INFERENCE-CHANGE-18"
+        ],
+        "execute": "Pin the selected code, compiled modules, mathematical originals and all refusal diagnostics. Verify the formal propositions, retained named targets and absence of diagnostic or field authority promotion.",
+        "exit": "Ledger records the exact local audit, evidence needed from SciCert's installed acceptance, and the next discovery significance route.",
+        "id": "INFERENCE-LOCAL-AUDIT",
+        "minutes": 23,
+        "source": "release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json"
+      }
+    ],
+    "task": "GL-W44-LANG01-INFERENCE-TARGETS"
   },
   "local_trace_candidate_audit": {
     "axiom_audit": {
