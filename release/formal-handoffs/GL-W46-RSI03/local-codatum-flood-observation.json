@@ -56,12 +56,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI03-CHANGE-13"
+      "GL-W46-RSI03-CHANGE-14"
     ],
-    "exit_evidence": "Named conditional joint coverage for the exact nominated residual band family.",
-    "procedure": "Prove the signed residual bands for all calibrated patches hold on the joint success event under the matching original law and per-warrant interpretation. Use the existing dependence-aware union risk with each original event charged once.",
-    "source": "lean/GeoLean/Validation/CoDatumFloodRisk.lean",
-    "task": "GL-W46-RSI03-CHANGE-14"
+    "exit_evidence": "Exact source- and run-bound candidate endpoint vector available for the held-out physical comparison.",
+    "procedure": "Decode the exact measured hydraulic producer output. Bind the original workload input, adopted scope and named target map. Verify the finite depth and extent bands preserve units, threshold and the patch area limit.",
+    "source": "lean/GeoLean/Validation/CoDatumFloodPrediction.lean",
+    "task": "GL-W46-RSI03-CHANGE-15"
   },
   "domain_extent": {
     "audit": {
@@ -132,6 +132,38 @@
     "source_sha256": "sha256:7a67d400f118524fdef51f2f13d3ca85babfe97369820a7b96686c14a30fd700",
     "statement": "The exact authenticated original release freezes a later acquisition and publication on the original run, plan, partition and chart. Its complete roster has one entry per reserved identity, uses an explicit null for missing data, and excludes prior and publicly exposed reading digests.",
     "task": "GL-W46-RSI03-CHANGE-11"
+  },
+  "joint_signed_residual_coverage": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.deterministic_residual_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.joint_residual_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "0b80129a74e31ac6d3d84d7879e246d66e6cbad8",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CoDatumFloodRisk.olean PROJECT/lean/GeoLean/Validation/CoDatumFloodRisk.lean",
+    "compiled_object_sha256": "sha256:d22102b124a49d7f645aee1bda9acbbb5530e7250e861c79c154116e2cfe7dbf",
+    "depends_on": [
+      "GL-W46-RSI03-CHANGE-13"
+    ],
+    "source": "lean/GeoLean/Validation/CoDatumFloodRisk.lean",
+    "source_sha256": "sha256:76fd55209f6db90d31cacd8b29f3071e4c3314a250285611027c21084ed8f7d2",
+    "statement": "The original one-law family risk bounds failure for all admitted signed residual intervals together under their explicit event premises. Shared original events are charged once. For a method with no probabilistic roles, each residual premise applies without a probability-law assertion.",
+    "task": "GL-W46-RSI03-CHANGE-14"
   },
   "measured_patch_extent": {
     "audit": {
