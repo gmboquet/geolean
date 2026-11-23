@@ -564,6 +564,87 @@ theorem replayReport_evidence {science tape registrationDigest tapeDigest origin
   obtain ⟨_, _, _, checked⟩ := report_sound accepted
   exact checkReport_evidence checked
 
+structure Originals where
+  registration : List UInt8
+  protocol : List UInt8
+  fitRequest : List UInt8
+  report : List UInt8
+  tape : Array UInt8
+
+structure Custody where
+  registration : String
+  tape : String
+  fitting : FittingPins
+
+structure Replayed where
+  registration : Registration
+  report : Report
+
+inductive ReplayError where
+  | registration
+  | fitting
+  | report
+
+/-- Select one original registration, fitting record and reported tape outcome. -/
+def replayOriginals (pins : Custody) (raw : Originals) (limits : Limits := {}) :
+    Except ReplayError Replayed := do
+  let some registration := replayRegistration raw.registration limits | throw .registration
+  let some () := replayFitting registration pins.fitting raw.registration raw.protocol raw.fitRequest limits
+    | throw .fitting
+  let some report := replayReport registration.science raw.tape pins.registration pins.tape raw.report limits
+    | throw .report
+  return ⟨registration, report⟩
+
+structure OriginalEvidence (pins : Custody) (raw : Originals) (limits : Limits) (result : Replayed) : Prop where
+  registration : ∃ document, Grammar.ByteDocument raw.registration document ∧
+    Grammar.Admissible limits raw.registration document ∧ decodeRegistration document = some result.registration
+  valid : result.registration.Valid
+  fitting : ∃ registered protocol request, Grammar.ByteDocument raw.registration registered ∧
+    Grammar.ByteDocument raw.protocol protocol ∧ Grammar.ByteDocument raw.fitRequest request ∧
+    checkFitting result.registration pins.fitting registered protocol request = some ()
+  report : ∃ document, Grammar.ByteDocument raw.report document ∧ Grammar.Admissible limits raw.report document ∧
+    checkReport result.registration.science raw.tape pins.registration pins.tape document = some result.report
+  campaigns : ReportEvidence result.registration.science raw.tape result.report
+
+theorem replayOriginals_sound {pins raw limits result}
+    (accepted : replayOriginals pins raw limits = .ok result) : OriginalEvidence pins raw limits result := by
+  unfold replayOriginals at accepted
+  cases registrationRead : replayRegistration raw.registration limits with
+  | none => simp [registrationRead] at accepted
+  | some registration =>
+    cases fittingRead : replayFitting registration pins.fitting raw.registration raw.protocol raw.fitRequest limits with
+    | none => simp [registrationRead, fittingRead] at accepted
+    | some fitted =>
+      cases fitted
+      cases reportRead : replayReport registration.science raw.tape pins.registration pins.tape raw.report limits with
+      | none => simp [registrationRead, fittingRead, reportRead] at accepted
+      | some report =>
+        have returned : Except.ok (Replayed.mk registration report) =
+            (Except.ok result : Except ReplayError Replayed) := by
+          simpa only [registrationRead, fittingRead, reportRead] using accepted
+        have same := Except.ok.inj returned
+        subst result
+        obtain ⟨registrationSource, valid⟩ := registration_sound registrationRead
+        exact ⟨registrationSource, valid, fitting_sound fittingRead, report_sound reportRead,
+          replayReport_evidence reportRead⟩
+
+/-- Both the prospective bound and the realized success implications use
+the science decoded from the same original registration and report. -/
+theorem OriginalEvidence.coverage {pins raw limits result}
+    (checked : OriginalEvidence pins raw limits result)
+    (θ : ℝ) (u v : Target → ℝ)
+    (post : (result.registration.science.posterior.1 : ℝ) ≤ θ ∧ θ ≤ (result.registration.science.posterior.2 : ℝ))
+    (refA : ∀ i, ((result.registration.science.gradual.reference i).1 : ℝ) ≤ u i ∧
+      u i ≤ ((result.registration.science.gradual.reference i).2 : ℝ))
+    (refB : ∀ i, ((result.registration.science.pulsed.reference i).1 : ℝ) ≤ v i ∧
+      v i ≤ ((result.registration.science.pulsed.reference i).2 : ℝ)) :
+    (19/20 ≤ 1 - tapeExpect (miss (CoversAll result.registration.science θ u v)) 256 0 0) ∧
+    List.Forall₂ (fun (entry : String × ℕ) campaign => campaign.gradual = gradualCount raw.tape entry.2 ∧
+      (campaign.success = true → CoversAll result.registration.science θ u v (gradualCount raw.tape entry.2)))
+      campaignNames.zipIdx result.report.campaigns :=
+  ⟨RegisteredJointConfirmation.coverage result.registration.science checked.valid.1 θ u v post refA refB,
+    checked.campaigns.covers checked.valid.1 θ u v post refA refB⟩
+
 #print axioms registration_sound
 #print axioms Registration.Valid.disjoint
 #print axioms fitting_sound
@@ -576,5 +657,7 @@ theorem replayReport_evidence {science tape registrationDigest tapeDigest origin
 #print axioms replayReport_evidence
 #print axioms CampaignEvidence.covers
 #print axioms ReportEvidence.covers
+#print axioms replayOriginals_sound
+#print axioms OriginalEvidence.coverage
 
 end GeoLean.Statistics.RegisteredJointConfirmation

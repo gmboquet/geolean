@@ -13,12 +13,14 @@ def main (args : List String) : IO Unit := do
   let request ← IO.FS.readBinFile (input / "fit-request.json")
   let originalReport ← IO.FS.readBinFile (input / "report.json")
   let tape ← IO.FS.readBinFile (input / "tape.bin")
-  let some registration := replayRegistration frozen.data.toList
-    | throw (IO.userError "Registration rejected")
-  let some () := replayFitting registration ⟨protocolDigest, requestDigest⟩
-      frozen.data.toList protocol.data.toList request.data.toList
-    | throw (IO.userError "Fitting or partition binding rejected")
-  let some report := replayReport registration.science tape.data registrationDigest tapeDigest originalReport.data.toList
-    | throw (IO.userError "Campaign report rejected")
+  let originals : Originals := ⟨frozen.data.toList, protocol.data.toList, request.data.toList,
+    originalReport.data.toList, tape.data⟩
+  let selected : Custody := ⟨registrationDigest, tapeDigest, ⟨protocolDigest, requestDigest⟩⟩
+  let result ← match replayOriginals selected originals with
+    | .ok value => pure value
+    | .error .registration => throw (IO.userError "Registration rejected")
+    | .error .fitting => throw (IO.userError "Fitting or partition binding rejected")
+    | .error .report => throw (IO.userError "Campaign report rejected")
+  let report := result.report
   IO.println (String.intercalate "," ((report.campaigns.map Campaign.gradual).map toString))
   IO.println report.successful

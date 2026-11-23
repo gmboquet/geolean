@@ -40,6 +40,21 @@ theorem reported_four_target_containment {tape : Array UInt8} {registrationDiges
   have registration := (read original).eq_some_of_isSome original_accepted
   exact (replayReport_evidence accepted).covers (registration_sound registration).2.1 θ u v post gradual pulsed
 
+theorem original_study_joint_warrant {pins : Custody} {raw : Originals}
+    {limits : GeoLean.Wire.Limits} {result : Replayed}
+    (accepted : replayOriginals pins raw limits = .ok result)
+    (θ : ℝ) (u v : Target → ℝ)
+    (post : (result.registration.science.posterior.1 : ℝ) ≤ θ ∧ θ ≤ (result.registration.science.posterior.2 : ℝ))
+    (gradual : ∀ i, ((result.registration.science.gradual.reference i).1 : ℝ) ≤ u i ∧
+      u i ≤ ((result.registration.science.gradual.reference i).2 : ℝ))
+    (pulsed : ∀ i, ((result.registration.science.pulsed.reference i).1 : ℝ) ≤ v i ∧
+      v i ≤ ((result.registration.science.pulsed.reference i).2 : ℝ)) :
+    (19/20 ≤ 1 - tapeExpect (miss (CoversAll result.registration.science θ u v)) 256 0 0) ∧
+    List.Forall₂ (fun (entry : String × ℕ) campaign => campaign.gradual = gradualCount raw.tape entry.2 ∧
+      (campaign.success = true → CoversAll result.registration.science θ u v (gradualCount raw.tape entry.2)))
+      campaignNames.zipIdx result.report.campaigns :=
+  (replayOriginals_sound accepted).coverage θ u v post gradual pulsed
+
 private def changedCount : String := eval% (original.replace r#""sample_size": 256,"# r#""sample_size": 255,"#)
 private def changedStop : String := eval% (original.replace "one fixed tape" "retry until successful")
 
@@ -49,6 +64,7 @@ theorem changed_stopping_refused : (read changedStop).isNone = true := by decide
 #print axioms original_accepted
 #print axioms four_target_coverage
 #print axioms reported_four_target_containment
+#print axioms original_study_joint_warrant
 #print axioms changed_count_refused
 #print axioms changed_stopping_refused
 
