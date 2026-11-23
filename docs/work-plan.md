@@ -3646,6 +3646,16 @@ formal consumers and preserve original theorem statements and provenance.
   candidate still requires the same-candidate branch proofs and root rule.
   [Graph binding and archive replay](../release/formal-handoffs/GL-W48-E2E01/local-controlled-study-graph.json)
   · [Replay procedure](proof-environment.md#controlled-study-proof-graph)
+- `GL-W48-E2E01-CHANGE-02` uses `GL-W48-E2E01-CHANGE-01`. Check the complete
+  selected graph and root request against independently supplied digests.
+  Verify every object preimage in the packet and compare each branch's
+  original request, source, compiled proof and receipt bytes with the
+  selected branch identities. Index the composition rule by those branch
+  originals and the root request. Replay the matching packet and controls
+  for a stale graph, an altered unselected object and different request,
+  source, object or receipt files. The completed handoff still requires
+  fresh candidate branch proofs and the selected scientific root rule.
+  [Original graph and proof files](../release/formal-handoffs/GL-W48-E2E01/local-original-proof-files.json)
 - `GL-W41-A01` replays original solver packets and separate requests for the
   retained dominance and approximate-inverse profiles. The checker binds
   the CSR operator, RHS, candidate and affine quantity of interest. It

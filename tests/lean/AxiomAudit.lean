@@ -348,6 +348,8 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.Proof.ControlledStudy.replay_sound
 #print axioms GeoLean.Proof.ControlledStudy.Rules.all
 #print axioms GeoLean.Proof.ControlledStudy.compose
+#print axioms GeoLean.Proof.ControlledStudyOriginals.Checked.source_meaning
+#print axioms GeoLean.Proof.ControlledStudyOriginals.Checked.compose
 #print axioms GeoLean.General.SolverReplay.transformedPeak_is_least
 #print axioms GeoLean.General.SolverReplay.computed_eta_preserves_validity
 #print axioms GeoLean.General.SolverReplay.radius_within_request

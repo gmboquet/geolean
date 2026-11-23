@@ -891,6 +891,27 @@ graph fails the eight-branch binding. The proof fixture and archive replay
 leave the current candidate's branch proofs and scientific composition open.
 [Graph binding and archive record](../release/formal-handoffs/GL-W48-E2E01/local-controlled-study-graph.json)
 
+For exact file binding, replay through `GeoLean.Proof.ControlledStudyOriginals`
+with the verifier's independently selected graph and root request digests,
+per-branch source and compiled object digests, and the original files. Use
+independently authenticated handoffs. Each branch request must match its
+selected goal and each receipt must match the identity used by the branch
+links. The checker hashes those exact file bytes and verifies every canonical
+object preimage in the packet, including entries outside the selected root's
+closure. `Checked.compose` takes rules over those branch files and a rule
+interpreting the selected root request.
+
+```sh
+"$LAKE" build +GeoLean.Proof.ControlledStudyOriginals
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/ControlledStudyGraph.lean
+```
+
+The fixture exercises a fixed preimage table, including an unselected object
+change that keeps the selected graph traversable. The candidate handoff
+requires a verifier-owned digest provider, fresh proof files for every
+branch and the candidate's scientific rule and premises.
+[Original-file replay evidence](../release/formal-handoffs/GL-W48-E2E01/local-original-proof-files.json)
+
 ## Original canonical JSON bytes
 
 `GeoLean.Wire.Canonical.checkSource` parses the original bytes once and
