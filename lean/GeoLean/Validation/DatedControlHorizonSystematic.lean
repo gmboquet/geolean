@@ -1,5 +1,6 @@
 import GeoLean.Validation.DatedControlHorizonComparison
 import GeoLean.Validation.DatedControlSystematic
+import GeoLean.Validation.DatedControlUnboundedLead
 
 /-! At one proposed archive coordinate, bound the signed systematic
 correction while preserving the calibrated reading, material age and
@@ -94,30 +95,96 @@ theorem MechanismBasis.relates_of_boundedLead {mechanism : MechanismBasis} {lead
     rfl
   | mixed _ _ => cases enrolled
 
-def DepositionMode.horizonBiasRange {basis mechanism} (mode : DepositionMode basis mechanism)
+def DepositionMode.SupportsBias {basis mechanism} (mode : DepositionMode basis mechanism)
+    (coefficients : Band) (parameter : ℚ) (bias : ℝ) : Prop :=
+  bias ∈ realBand mode.material.registered.systematic.band ∧
+    ∃ material : ℝ, mechanism.mechanism.Relates material (atCalibrationReal coefficients parameter) ∧
+      ∃ coordinate ∈ mode.material.reading.calibrated.realSupport,
+        ∃ laboratory ∈ realBand mode.material.registered.laboratory.band,
+          ∃ reservoir ∈ realBand mode.material.registered.reservoir.band,
+            apparentAge basis.timeAxis coordinate = material + laboratory + reservoir + bias
+
+private def DepositionMode.boundedBiasRange {basis mechanism} (mode : DepositionMode basis mechanism)
     (coefficients : Band) (parameter : ℚ) : Option Band :=
   mechanism.boundedLead.map (fun lead =>
     mode.material.calibration.biasRangeWithLead (atCalibration coefficients parameter) lead)
 
-theorem DepositionMode.horizonBiasRange_exact {basis mechanism} (mode : DepositionMode basis mechanism)
+private theorem atCalibration_cast (coefficients : Band) (parameter : ℚ) :
+    (atCalibration coefficients parameter : ℝ) = atCalibrationReal coefficients parameter := by
+  simp [atCalibration, atCalibrationReal]
+
+private theorem DepositionMode.boundedBiasRange_exact {basis mechanism} (mode : DepositionMode basis mechanism)
     (valid : mechanism.Valid) (coefficients : Band) (parameter : ℚ) (bias : ℝ) {range : Band}
-    (selected : mode.horizonBiasRange coefficients parameter = some range) :
-    bias ∈ realBand range ↔
-      bias ∈ realBand mode.material.registered.systematic.band ∧
-        ∃ material : ℝ, mechanism.mechanism.Relates material (atCalibrationReal coefficients parameter) ∧
-          ∃ coordinate ∈ mode.material.reading.calibrated.realSupport,
-            ∃ laboratory ∈ realBand mode.material.registered.laboratory.band,
-              ∃ reservoir ∈ realBand mode.material.registered.reservoir.band,
-                apparentAge basis.timeAxis coordinate = material + laboratory + reservoir + bias := by
+    (selected : mode.boundedBiasRange coefficients parameter = some range) :
+    bias ∈ realBand range ↔ mode.SupportsBias coefficients parameter bias := by
   obtain ⟨lead, enrolled, exactRange⟩ := Option.map_eq_some_iff.mp selected
   subst range
-  have units : (atCalibration coefficients parameter : ℝ) = atCalibrationReal coefficients parameter := by
-    simp [atCalibration, atCalibrationReal]
   have exactBias := mode.material.calibration.biasRangeWithLead_exact (atCalibration coefficients parameter)
     lead bias (mechanism.boundedLead_ordered valid enrolled) mode.material.ordered_interval
     mode.material.valid_corrections
-  rw [units] at exactBias
-  simpa only [← mechanism.relates_of_boundedLead enrolled] using exactBias
+  rw [atCalibration_cast] at exactBias
+  simpa only [DepositionMode.SupportsBias, ← mechanism.relates_of_boundedLead enrolled] using exactBias
+
+private def MaterialMode.oneSidedBiasRange {basis} (mode : MaterialMode basis) (deposition : ℚ) : Band :=
+  let lead := mode.impliedLead deposition
+  if lead.1 ≤ lead.2 then mode.calibration.biasRangeWithLead deposition lead else (1, 0)
+
+private theorem DepositionMode.oneSidedBiasRange_exact {basis warrant}
+    (mode : DepositionMode basis (.reworked warrant none))
+    (coefficients : Band) (parameter : ℚ) (bias : ℝ) :
+    bias ∈ realBand (mode.material.oneSidedBiasRange (atCalibration coefficients parameter)) ↔
+      mode.SupportsBias coefficients parameter bias := by
+  let deposition := atCalibration coefficients parameter
+  let lead := mode.material.impliedLead deposition
+  have units : (deposition : ℝ) = atCalibrationReal coefficients parameter := atCalibration_cast _ _
+  change bias ∈ realBand (if lead.1 ≤ lead.2 then mode.material.calibration.biasRangeWithLead deposition lead
+    else (1, 0)) ↔ _
+  by_cases feasible : lead.1 ≤ lead.2
+  · rw [if_pos feasible, mode.material.calibration.biasRangeWithLead_exact deposition lead bias feasible
+      mode.material.ordered_interval mode.material.valid_corrections]
+    simp only [DepositionMode.SupportsBias, MechanismBasis.mechanism, Mechanism.Relates, ← units]
+    constructor
+    · rintro ⟨biasBounds, material, age, coordinate, within, lab, labBounds, res, resBounds, reading⟩
+      have reworked :=
+        (mode.material.impliedLead_exact deposition within labBounds resBounds biasBounds reading).mpr age
+      exact ⟨biasBounds, material, reworked, coordinate, within, lab, labBounds, res, resBounds, reading⟩
+    · rintro ⟨biasBounds, material, age, coordinate, within, lab, labBounds, res, resBounds, reading⟩
+      have bounded :=
+        (mode.material.impliedLead_exact deposition within labBounds resBounds biasBounds reading).mp age
+      exact ⟨biasBounds, material, bounded, coordinate, within, lab, labBounds, res, resBounds, reading⟩
+  · rw [if_neg feasible]
+    constructor
+    · intro empty
+      have low : (1 : ℝ) ≤ bias := by simpa [realBand] using empty.1
+      have high : bias ≤ (0 : ℝ) := by simpa [realBand] using empty.2
+      exfalso
+      linarith
+    · rintro ⟨biasBounds, material, age, coordinate, within, lab, labBounds, res, resBounds, reading⟩
+      have before : (deposition : ℝ) ≤ material := by
+        rw [units]
+        exact age
+      have inLead := (mode.material.impliedLead_exact deposition within labBounds resBounds biasBounds reading).mp before
+      exact False.elim (feasible (by exact_mod_cast inLead.1.trans inLead.2))
+
+def DepositionMode.horizonBiasRange {basis mechanism} (mode : DepositionMode basis mechanism)
+    (coefficients : Band) (parameter : ℚ) : Option Band :=
+  match mechanism with
+  | .reworked _ none => some (mode.material.oneSidedBiasRange (atCalibration coefficients parameter))
+  | _ => mode.boundedBiasRange coefficients parameter
+
+theorem DepositionMode.horizonBiasRange_exact {basis mechanism} (mode : DepositionMode basis mechanism)
+    (valid : mechanism.Valid) (coefficients : Band) (parameter : ℚ) (bias : ℝ) {range : Band}
+    (selected : mode.horizonBiasRange coefficients parameter = some range) :
+    bias ∈ realBand range ↔ mode.SupportsBias coefficients parameter bias := by
+  cases mechanism with
+  | inSitu _ => exact mode.boundedBiasRange_exact valid coefficients parameter bias selected
+  | mixed _ _ => cases selected
+  | reworked _ lead =>
+    cases lead with
+    | some _ => exact mode.boundedBiasRange_exact valid coefficients parameter bias selected
+    | none =>
+      cases selected
+      exact mode.oneSidedBiasRange_exact coefficients parameter bias
 
 /-- An out-of-support parameter returns `none`. A supported parameter
 retains explicit date absence and a separate range for each eligible mode. -/

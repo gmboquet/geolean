@@ -283,6 +283,12 @@ private def biasReplay (mechanism : Document) (evidence : List Document) (parame
   [warrant, younger, older, excluded] 0 == some (some (some [("alternate", none), ("primary", none)]))
 #guard biasReplay (mechanismOriginal "in-situ" []) [warrant] 3 == some none
 #guard biasReplay (mechanismOriginal "in-situ" []) [warrant] 0 false == some (some none)
+#guard biasReplay (mechanismOriginal "reworked" [("lead_years", .null)]) [warrant] 0 ==
+  some (some (some [("alternate", some (-7, -6)), ("primary", some (1, 0))]))
+#guard biasReplay (mechanismOriginal "reworked" [("lead_years", .null)]) [warrant] (6 / 5) ==
+  some (some (some [("alternate", some (-7, -7)), ("primary", some (1, 0))]))
+#guard biasReplay (mechanismOriginal "reworked" [("lead_years", .null)]) [warrant] 2 ==
+  some (some (some [("alternate", some (1, 0)), ("primary", some (1, 0))]))
 
 #print axioms DatePermit.independent_time
 #print axioms VerifiedDate.registered_mode
@@ -297,5 +303,6 @@ private def biasReplay (mechanism : Document) (evidence : List Document) (parame
 #print axioms mem_sumBand
 #print axioms Calibration.biasRangeWithLead_exact
 #print axioms DepositionMode.horizonBiasRange_exact
+#print axioms MaterialMode.impliedLead_exact
 
 end GeoLean.DatedControlReadingFixture
