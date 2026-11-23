@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageOriginalPosteriorBand
+import GeoLean.Validation.AssemblageCalibratedPreference
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -105,7 +105,8 @@ private def crossEvents := calibrationEvents ["tax-a", "tax-b"] crossTaxonRespon
 #guard decide (((.taxonCall 1 .positive : CalibrationSelector).paths crossTaxonResponse) ∈ crossEvents)
 #guard crossEvents.length == 7
 
-private def packetOriginal (firstCall secondCall : String) (assayText : String := assayOriginal) : String :=
+private def packetOriginal (firstCall secondCall : String) (assayText : String := assayOriginal)
+    (historyPriors : String × String := ("1/2", "1/2")) : String :=
   (r#"{"format": "scicert-joint-assemblage-likelihood/0.1", "assay": "# ++ assayText ++ r#",
     "history_source": "sha256:0000000000000000000000000000000000000000000000000000000000000005",
     "observation": {
@@ -115,11 +116,11 @@ private def packetOriginal (firstCall secondCall : String) (assayText : String :
       "calls": {"tax-a": "observed-a", "tax-b": "observed-b"}
     },
     "histories": [
-      {"id": "target", "prior": "1/2", "distribution": [
+      {"id": "target", "prior": "target-prior", "distribution": [
         {"true_taxa": ["tax-a", "tax-b"], "probability": "3/4"},
         {"true_taxa": [], "probability": "1/4"}
       ]},
-      {"id": "alternative", "prior": "1/2", "distribution": [
+      {"id": "alternative", "prior": "alternative-prior", "distribution": [
         {"true_taxa": ["tax-a", "tax-b"], "probability": "1/4"},
         {"true_taxa": [], "probability": "3/4"}
       ]}
@@ -132,6 +133,7 @@ private def packetOriginal (firstCall secondCall : String) (assayText : String :
       "reference_families": ["training-deposit"]
     }
   }"#).replace "observed-a" firstCall |>.replace "observed-b" secondCall
+      |>.replace "target-prior" historyPriors.1 |>.replace "alternative-prior" historyPriors.2
 
 private def replayOriginal (packet : String) : Option ReplayResult :=
   decodeBytes decodeReplay packet.toUTF8.data.toList {bytes := 65536}
@@ -216,9 +218,10 @@ private def withAcquisition {α : Type} (call originalReading originalAssay : St
     (project : ∀ {selection packet evidence limits}
       (replay : CheckedOriginalReplay selection packet evidence limits) {assayPin assayOriginal},
       CheckedAcquisition replay assayPin assayOriginal → α) (reference : Option ReferenceFixtureInput := none)
-    (calibrationClaim : Option (String × String) := none) (packetAssay : String := assayOriginal) :
+    (calibrationClaim : Option (String × String) := none) (packetAssay : String := assayOriginal)
+    (historyPriors : String × String := ("1/2", "1/2")) :
     Option (Except AcquisitionFailure α) := do
-  let packetText := packetOriginal call "negative" packetAssay
+  let packetText := packetOriginal call "negative" packetAssay historyPriors
   let packetText := match calibrationClaim with
     | none => packetText
     | some (lower, upper) => packetText.replace "[\"1/2\", \"7/8\"]" (toJson [lower, upper]).compress
@@ -357,6 +360,7 @@ private inductive LineageResult
   | likelihoodEndpoints (lower upper : LikelihoodPoint)
   | conditioning (scope : ConditioningScope)
   | posteriorBand (target alternative : ℚ × ℚ) (registered : List ℚ)
+  | preference (status : PreferenceStatus) (conditioning : ConditioningScope)
   | calibrationRejected (reason : CalibratedOriginalFailure)
   deriving DecidableEq
 
@@ -371,6 +375,7 @@ private inductive ReferenceAnalysis
   | likelihood
   | conditioning
   | posteriorBand
+  | preference
 
 private inductive AncestryControl
   | exact
@@ -593,7 +598,7 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
     (reference : Option ReferenceControl := none) (stream : Option (ReferenceStage × StreamControl) := none)
     (bundle : Option BundleControl := none) (join : Bool := false) (analysis : Option ReferenceAnalysis := none)
     (calibrationClaim : Option (String × String) := none) (observationCall : String := "positive")
-    (assayText : String := assayOriginal) :
+    (assayText : String := assayOriginal) (historyPriors : String × String := ("1/2", "1/2")) :
     Option LineageResult := do
   let heldText := acquisitionOriginal observationCall
   let held : AcquisitionOriginals := ⟨measured "6" heldText, measured "7" "held specimen genealogy"⟩
@@ -616,7 +621,7 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
     | .exposedFamily => ⟨[], ["held-deposit"]⟩
     | _ => ⟨[], []⟩
   let result ← withAcquisition observationCall heldText assayText (reference := reference.map referenceInput)
-    (calibrationClaim := calibrationClaim) (packetAssay := assayText)
+    (calibrationClaim := calibrationClaim) (packetAssay := assayText) (historyPriors := historyPriors)
     fun {_ _ _ limits} replay {assayPin _} acquisition => do
       let register ← (fixtureRegister (registerOriginal "withheld") assayPin limits).toOption
       let selected ← (registerAcquisition register acquisition).toOption
@@ -694,7 +699,8 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
                                     constraint.counts, constraint.probabilityBand)
                                 return .eventBatch (calibrationPerBoundRisk result.plan.val.risk batch.events.length)
                                   events batch.incompatibleIds
-                          | some .calibrated | some .likelihood | some .conditioning | some .posteriorBand =>
+                          | some .calibrated | some .likelihood | some .conditioning | some .posteriorBand
+                          | some .preference =>
                             match checkCalibratedOriginal closure with
                             | .error reason => return .calibrationRejected reason
                             | .ok calibrated =>
@@ -709,6 +715,10 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
                                 let band := calibrated.posteriorBand
                                 return .posteriorBand band.target band.alternative
                                   (replay.result.histories.map HistoryResult.posterior)
+                              | some .preference =>
+                                let points := calibrated.likelihoodEndpoints
+                                return .preference (targetPreference calibrated.posteriorBand.target)
+                                  (conditioningScope points.1 points.2)
                               | _ => return .calibrated calibrated.batch.mixtureSupport replay.result.conditioningMass
                           | none =>
                             let snapshot := joined.rows.map fun row =>
@@ -871,11 +881,12 @@ private def calibrationBatchReplay (bundle : BundleControl) : Option LineageResu
 
 private def calibrationStudyReplay (bundle : BundleControl) (analysis : ReferenceAnalysis)
     (claim : Option (String × String) := none) (observationCall : String := "positive")
-    (assayText : String := assayOriginal) : Option LineageResult :=
+    (assayText : String := assayOriginal) (historyPriors : String × String := ("1/2", "1/2")) : Option LineageResult :=
   let reference := if bundle = .replicatedPositive ∨ bundle = .replicatedUnreported then ReferenceControl.replicated
     else .exact
   lineageReplay .exact (some .exact) (some reference) (bundle := some bundle) (join := true)
     (analysis := some analysis) (calibrationClaim := claim) (observationCall := observationCall) (assayText := assayText)
+    (historyPriors := historyPriors)
 
 #guard decide (calibrationStudyReplay .exact .support = some (.mixtureSupport (0, 1) []))
 #guard decide (calibrationStudyReplay .replicatedPositive .support = some (.mixtureSupport (0, 7171 / 8192) []))
@@ -956,6 +967,17 @@ private def posteriorStudyReplay (observed : String) (assayText : String := assa
   some (.posteriorBand (1 / 2, 1 / 2) (1 / 2, 1 / 2) [1 / 2, 1 / 2]))
 #guard decide (calibrationStudyReplay .exact .posteriorBand =
   some (.calibrationRejected (.staleSupport (1 / 2, 7 / 8) (0, 1))))
+
+private def preferenceStudyReplay (observed : String) (historyPriors : String × String := ("1/2", "1/2"))
+    (assayText : String := assayOriginal) : Option LineageResult :=
+  calibrationStudyReplay .exact .preference (some ("0/1", "1/1")) observed assayText historyPriors
+
+#guard decide (preferenceStudyReplay "positive" = some (.preference .targetAbove .throughout))
+#guard decide (preferenceStudyReplay "negative" = some (.preference .targetBelow .throughout))
+#guard decide (preferenceStudyReplay "unknown" = some (.preference .equal .throughout))
+#guard decide (preferenceStudyReplay "negative" ("3/5", "2/5") = some (.preference .opposite .throughout))
+#guard decide (preferenceStudyReplay "negative" ("7/12", "5/12") = some (.preference .boundaryTie .throughout))
+#guard decide (preferenceStudyReplay "positive" (assayText := zeroLowerAssay) = some (.preference .targetAbove .zeroLower))
 
 #guard decide (upperTailNumerator 3 2 2 3 = 44)
 #guard decide (upperTail 3 0 2 3 = 1)
@@ -1156,5 +1178,9 @@ private def calibrationRiskSnapshot (assay : Assay) : List ℕ × ℚ :=
 #print axioms CheckedCalibratedOriginal.posteriorBand
 #print axioms CheckedCalibratedOriginal.posterior_enclosed
 #print axioms CheckedCalibratedOriginal.registered_posterior_enclosed
+#print axioms targetPreference_matches
+#print axioms PreferenceStatus.uniform_sound
+#print axioms OriginalPosteriorBand.uniform_preference
+#print axioms OriginalPosteriorBand.opposite_witnesses
 
 end GeoLean.AssemblageObservationCoarseningFixture
