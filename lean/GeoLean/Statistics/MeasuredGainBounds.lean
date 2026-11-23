@@ -116,9 +116,12 @@ structure AxisReport (plan : ScorePlan registered) (trace : CompleteTrace pair l
 
 variable {plan : ScorePlan registered} {trace : CompleteTrace pair link}
 
+def weightedPairedBand (axis : Axis) (rows : List ScoreRow) : Band :=
+  ⟨(rows.map fun row => row.weight * (row.pairedBand axis).lower).sum,
+    (rows.map fun row => row.weight * (row.pairedBand axis).upper).sum⟩
+
 def AxisReport.band (report : AxisReport plan trace) : Band :=
-  ⟨(report.rows.map fun row => row.weight * (row.pairedBand report.axis).lower).sum,
-    (report.rows.map fun row => row.weight * (row.pairedBand report.axis).upper).sum⟩
+  weightedPairedBand report.axis report.rows
 
 def AxisReport.measuredGain (report : AxisReport plan trace) (baseline candidate : BlockAttempt → ℝ) : ℝ :=
   (report.rows.map fun row => (row.weight : ℝ) *
@@ -148,14 +151,17 @@ inductive Verdict where
   | unresolved
   deriving DecidableEq, Repr
 
-def AxisReport.verdict (report : AxisReport plan trace) : Verdict :=
-  if report.band.upper < report.axis.minimumGain then .adverse
-  else if report.axis.minimumGain ≤ report.band.lower then .met
+def compareBand (axis : Axis) (band : Band) : Verdict :=
+  if band.upper < axis.minimumGain then .adverse
+  else if axis.minimumGain ≤ band.lower then .met
   else .unresolved
+
+def AxisReport.verdict (report : AxisReport plan trace) : Verdict :=
+  compareBand report.axis report.band
 
 theorem AxisReport.met_implies_lower_threshold (report : AxisReport plan trace) (passed : report.verdict = .met) :
     report.axis.minimumGain ≤ report.band.lower := by
-  unfold AxisReport.verdict at passed
+  unfold AxisReport.verdict compareBand at passed
   split at passed
   · cases passed
   · split at passed
@@ -164,7 +170,7 @@ theorem AxisReport.met_implies_lower_threshold (report : AxisReport plan trace) 
 
 theorem AxisReport.adverse_implies_upper_failure (report : AxisReport plan trace) (failed : report.verdict = .adverse) :
     report.band.upper < report.axis.minimumGain := by
-  unfold AxisReport.verdict at failed
+  unfold AxisReport.verdict compareBand at failed
   split at failed
   · assumption
   · split at failed <;> cases failed
@@ -178,20 +184,23 @@ structure Results (plan : ScorePlan registered) (trace : CompleteTrace pair link
 def Results.axes (results : Results plan trace) : List (AxisReport plan trace) :=
   results.primary :: results.regressions
 
-def Results.verdict (results : Results plan trace) : Verdict :=
-  if results.axes.any (fun axis => decide (axis.verdict = .adverse)) then .adverse
-  else if results.axes.all (fun axis => decide (axis.verdict = .met)) then .met
+def compareAxes (verdicts : List Verdict) : Verdict :=
+  if verdicts.any (fun axis => decide (axis = .adverse)) then .adverse
+  else if verdicts.all (fun axis => decide (axis = .met)) then .met
   else .unresolved
+
+def Results.verdict (results : Results plan trace) : Verdict :=
+  compareAxes (results.axes.map AxisReport.verdict)
 
 theorem Results.all_required_axes_meet (results : Results plan trace) (passed : results.verdict = .met) :
     ∀ report ∈ results.axes, report.axis.minimumGain ≤ report.band.lower := by
-  unfold Results.verdict at passed
+  unfold Results.verdict compareAxes at passed
   split at passed
   · cases passed
   · split at passed
     next all =>
       intro report retained
-      exact report.met_implies_lower_threshold (of_decide_eq_true (List.all_eq_true.mp all report retained))
+      exact report.met_implies_lower_threshold (of_decide_eq_true (List.all_eq_true.mp all report.verdict (List.mem_map.mpr ⟨report, retained, rfl⟩)))
     next => cases passed
 
 theorem Results.met_has_positive_primary (results : Results plan trace) (passed : results.verdict = .met) :
