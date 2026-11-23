@@ -38,7 +38,7 @@ instance (budget : Budget) : Decidable budget.Valid := by
 
 variable {Ω : Type*} [MeasurableSpace Ω] {declared : Declaration}
 
-structure Application (selected : Interpretation (Ω := Ω) declared) (roles : Roles) (budget : Budget) where
+structure EmpiricalApplication (selected : Interpretation (Ω := Ω) declared) (roles : Roles) (budget : Budget) where
   errors : Errors Ω
   physicalCorrection : Ω → ℝ
   targetError : Ω → ℝ
@@ -49,9 +49,12 @@ structure Application (selected : Interpretation (Ω := Ω) declared) (roles : R
   contrast_error : ∀ sample ∉ selected.event roles.contrast,
     |errors.contrast sample| ≤ (budget.contrast : ℝ)
   selected_block : ∀ sample ∉ selected.event roles.eligibility, sample ∈ eligible
-  physical_discrepancy : ∀ sample, |physicalCorrection sample| ≤ (budget.physical : ℝ)
   measurable_target : Measurable targetError
   measurable_eligible : MeasurableSet eligible
+
+structure Application (selected : Interpretation (Ω := Ω) declared) (roles : Roles) (budget : Budget)
+    extends EmpiricalApplication selected roles budget where
+  physical_discrepancy : ∀ sample, |physicalCorrection sample| ≤ (budget.physical : ℝ)
 
 variable {selected : Interpretation (Ω := Ω) declared} {roles : Roles} {budget : Budget}
 
