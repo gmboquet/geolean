@@ -702,6 +702,25 @@ candidate's ledger remain open.
 · [Protected feedback boundary](../release/formal-handoffs/GL-W49-E2E01/local-protected-feedback-boundary.json)
 · [Witnessed campaign chronology](../release/formal-handoffs/GL-W49-E2E01/local-witnessed-chronology.json)
 
+## Witnessed confirmation words
+
+```sh
+"$LAKE" build +GeoLean.RecordedRun.ConfirmationWords +GeoLean.RecordedRun
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/ConfirmationWords.lean
+```
+
+The exact-byte replay matches the request to the checked campaign, selected
+procedure, generation, word source, registered confirmation roster and
+unopened ledger head. It matches every word against the record ID, specimen,
+terminal status and encoding digest in the corresponding confirmation slot.
+An unavailable word must retain the failed slot with the original
+unavailable diagnostic and no draw or values. The fixture checks changes
+to the word, order, unavailable slot, unopened head and reward identity.
+The host verifies the signed transcript, ledger chain and SHA-256
+identities. Statistical independence and calibration of the word source
+remain scientific premises.
+[Confirmation word replay evidence](../release/formal-handoffs/GL-W49-E2E01/local-confirmation-words.json)
+
 ## Joint risk under adaptation
 
 Run these checks from the GeoLean root with the pinned Lake environment.
