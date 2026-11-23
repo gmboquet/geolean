@@ -94,7 +94,7 @@ import GeoLean.UQ.ForwardJointSource
 import GeoLean.UQ.PosteriorSource
 import GeoLean.UQ.RobustSource
 import GeoLean.UQ.PartitionedDualGuard
-import GeoLean.UQ.CoupledModeApproximationBridge
+import GeoLean.UQ.CoupledModeApproximationSource
 import GeoLean.UQ.GuardedSource
 import GeoLean.UQ.CoupledFlowCalculus
 import GeoLean.Language.V1.CompilerIteration
