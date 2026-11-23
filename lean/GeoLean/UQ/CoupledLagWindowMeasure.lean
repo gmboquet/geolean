@@ -57,6 +57,7 @@ theorem inputs {n} {w : World n} {withheld event first second lagBand result}
   obtain ⟨s,found,same⟩ := Option.bind_eq_some_iff.mp selected
   have hs : s = some lag := same
   rw [hs] at found
+  dsimp only at run
   split at run
   · rename_i valid
     obtain ⟨out,integrated,finish⟩ := Option.bind_eq_some_iff.mp run
@@ -146,7 +147,7 @@ abbrev PhysicalMasses {n} {w : World n} {withheld} (m : WorldModel w withheld) (
 private theorem transport {n} {w : World n} {withheld base} (m : WorldModel w withheld) (hn : n = 1 ∨ n = 2)
     (built : CalibratedPosteriorStudy.physicalDomain w.box w.restrictions = some base)
     (s : Set (Fin n → ℝ)) (hs : MeasurableSet s) :
-    (∫ x in domain base.rows ∩ clocks ⁻¹' s, m.likelihood x ∂uniformPrior base) = physicalMass m s := by
+    (∫ x in domain base.rows ∩ ((clocks (n := n)) ⁻¹' s), m.likelihood x ∂uniformPrior base) = physicalMass m s := by
   have pulled : (clocks ⁻¹' s).indicator m.likelihood = fun x => s.indicator (physicalLikelihood m) (clocks x) := by
     funext x
     by_cases h : clocks x ∈ s
@@ -186,7 +187,7 @@ theorem regional_masses {n} {w : World n} {withheld base cuts out}
     (geometry : out.geometry = true)
     (sub : ∀ d ∈ cuts, domain d.rows ⊆ domain base.rows)
     (disjoint : cuts.Pairwise (fun a b => AEDisjoint volume (domain a.rows) (domain b.rows)))
-    (source : datedSupport cuts =ᵐ[volume] domain base.rows ∩ clocks ⁻¹' s) :
+    (source : datedSupport cuts =ᵐ[volume] (domain base.rows ∩ (clocks (n := n) ⁻¹' s) : Set (Fin 2 → ℝ))) :
     MassesOn m event s ⟨out.masses.evidence,out.masses.event,out.masses.complement⟩ := by
   let t := targetSet m event
   have ht : MeasurableSet t := targetSet_measurable m event
@@ -202,7 +203,8 @@ theorem regional_masses {n} {w : World n} {withheld base cuts out}
     (fun _ _ sensor used flag => (m.reading_measurable sensor used flag).aemeasurable)
     (fun d used x inside => m.target_enclosed hn built x (sub d used inside))
   have restrict_eq (u : Set (Fin 2 → ℝ)) :
-      datedSupport cuts ∩ u =ᵐ[volume] (domain base.rows ∩ clocks ⁻¹' s) ∩ u := by
+      (datedSupport cuts ∩ u : Set (Fin 2 → ℝ)) =ᵐ[volume]
+        (domain base.rows ∩ (clocks (n := n) ⁻¹' s) ∩ u : Set (Fin 2 → ℝ)) := by
     rw [Filter.eventuallyEq_set] at source ⊢
     filter_upwards [source] with x same
     exact and_congr same Iff.rfl
@@ -216,10 +218,10 @@ theorem regional_masses {n} {w : World n} {withheld base cuts out}
     (inter_subset_left.trans inter_subset_left) (restrict_eq (targetEvent m.target event))
   have no := transport_eq _ _ (inter_subset_left.trans (datedSupport_subset cuts sub))
     (inter_subset_left.trans inter_subset_left) (restrict_eq (targetEvent m.target event)ᶜ)
-  have event_source : (domain base.rows ∩ clocks ⁻¹' s) ∩ targetEvent m.target event =
+  have event_source : (domain base.rows ∩ ((clocks (n := n)) ⁻¹' s)) ∩ targetEvent m.target event =
       domain base.rows ∩ clocks ⁻¹' (s ∩ t) := by
     simp only [selected,preimage_inter,inter_assoc]
-  have other_source : (domain base.rows ∩ clocks ⁻¹' s) ∩ (targetEvent m.target event)ᶜ =
+  have other_source : (domain base.rows ∩ ((clocks (n := n)) ⁻¹' s)) ∩ (targetEvent m.target event)ᶜ =
       domain base.rows ∩ clocks ⁻¹' (s ∩ tᶜ) := by
     simp only [selected,preimage_inter,preimage_compl,inter_assoc]
   change EvidenceEnclosed out.masses
@@ -255,12 +257,12 @@ theorem window_order_masses {n} (w : World n) (hn : n = 1 ∨ n = 2)
   next ok =>
     cases Option.some.inj run
     let cut := clipBand base (ageLag n a b) lagBand
-    have source : domain cut.rows = domain base.rows ∩ clocks ⁻¹' lagSet a b lagBand := by
+    have source : domain cut.rows = domain base.rows ∩ ((clocks (n := n)) ⁻¹' lagSet a b lagBand) := by
       rw [show cut = clipBand base (ageLag n a b) lagBand from rfl,clipBand_domain]
       ext x
       change (x ∈ domain base.rows ∧ ProxyCalibration.inside lagBand ((ageLag n a b).realValue x)) ↔
         (x ∈ domain base.rows ∧ ProxyCalibration.inside lagBand
-          (b.value (clocks x : Fin n → ℝ) - a.value (clocks x)))
+          (b.value (clocks x : Fin n → ℝ) - a.value (clocks (n := n) x)))
       rw [CoupledPosteriorOriginals.original_lag_value hn]
     have sub : ∀ r ∈ [cut], domain r.rows ⊆ domain base.rows := by
       intro r mem
@@ -335,12 +337,12 @@ private theorem clipped_masses {n} (w : World n) (hn : n = 1 ∨ n = 2)
     (geometry : out.geometry = true) : PhysicalMasses m event a b lagBand (bandsOf out) := by
   let cut := clipBand base (ageLag n a b) lagBand
   let s := lagSet (n := n) a b lagBand
-  have source : domain cut.rows = domain base.rows ∩ clocks ⁻¹' s := by
+  have source : domain cut.rows = domain base.rows ∩ ((clocks (n := n)) ⁻¹' s) := by
     rw [show cut = clipBand base (ageLag n a b) lagBand from rfl,clipBand_domain]
     ext x
     change (x ∈ domain base.rows ∧ ProxyCalibration.inside lagBand ((ageLag n a b).realValue x)) ↔
       (x ∈ domain base.rows ∧ ProxyCalibration.inside lagBand
-        (b.value (clocks x : Fin n → ℝ) - a.value (clocks x)))
+        (b.value (clocks x : Fin n → ℝ) - a.value (clocks (n := n) x)))
     rw [CoupledPosteriorOriginals.original_lag_value hn]
   have sub : domain cut.rows ⊆ domain base.rows := source.symm ▸ inter_subset_left
   exact regional_masses m hn event s (lagSet_measurable n a b lagBand) built verified
