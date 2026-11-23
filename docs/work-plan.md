@@ -2593,8 +2593,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-A02-PARTITIONED-CHANGE-05` uses PARTITIONED-CHANGE-04. The
   two original fixtures distinguish the attained optimum of 1/2 from a
   feasible value of zero with gap 1/2. Both retain the expanded bound 11/20.
-- `GL-W45-A02-PARTITIONED-CHANGE-06` uses PARTITIONED-CHANGE-05. Replay
-  typed failures of the original bindings, full-cell proof, and witness.
+- `GL-W45-A02-PARTITIONED-CHANGE-06` uses PARTITIONED-CHANGE-05. Thirty-two
+  original controls exercise all typed failures, including a dual that
+  passes both endpoints and fails at its interior vertex.
+- `GL-W45-A02-PARTITIONED-LOCAL-AUDIT` uses PARTITIONED-CHANGE-06. Pin
+  every original and recheck the bound, exact witness and typed controls.
 
 - `GL-W45-A03` selects the exact UQ theorem profile from the original
   request and carries the checked law and evidence premises through the

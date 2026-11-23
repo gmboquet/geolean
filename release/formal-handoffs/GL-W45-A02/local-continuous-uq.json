@@ -74,12 +74,11 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W45-A02-PARTITIONED-CHANGE-05"
+      "GL-W45-A02-PARTITIONED-CHANGE-06"
     ],
-    "exit_evidence": "Typed semantic and original-wire rejections, including an interior defect missed by an endpoint-only check.",
-    "procedure": "Exercise foreign originals, narrowed ceilings, complete interval and seam checks, an interior quadratic dual violation, and incorrect supports, weights, moments and feasible gaps with exact typed guards.",
-    "source": "tests/lean/accept/PartitionedDualControls.lean",
-    "task": "GL-W45-A02-PARTITIONED-CHANGE-06"
+    "exit_evidence": "Audited original inventory, exact arithmetic and full standalone regression with explicit missing adoption and handoff premises.",
+    "procedure": "Independently measure every retained original and verify all requests, roles and controls. Recompute exact dual, feasible law, gap, expansion and interior extremum. Run standalone validation at the exact committed proof candidate and record missing application bindings.",
+    "task": "GL-W45-A02-PARTITIONED-LOCAL-AUDIT"
   },
   "controls": {
     "endpoint_only_dual_with_updated_source_request_and_witness": "refused",
@@ -567,6 +566,30 @@
     "source_sha256": "sha256:84f801902926440cd4a9da7be27f186d3154518cde1710526ec3f60e231866d5",
     "statement": "Replay the request, continuous piecewise model, declared moment class, finite witness and report from bounded original bytes. Check host-measured role identities, interval and model scope, exact whole-cell inequalities, attained value, gap and a separate expanded output ceiling. Kernel results quantify over every probability law with the registered moment and imply optimality only at zero gap.",
     "task": "GL-W45-A02-PARTITIONED-CHANGE-04"
+  },
+  "partitioned_original_controls": {
+    "audit": {
+      "GeoLean.PartitionedDualControlFixture.interior_dual_failure_has_nonnegative_endpoints": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e8183f9c997ef753e76dd96ecb0f74869ed2cfb1",
+    "command": "lake env lean -j 1 --tstack=65536 -o W45PartitionedDualControlsFixture.olean tests/lean/accept/PartitionedDualControls.lean",
+    "depends_on": [
+      "GL-W45-A02-PARTITIONED-CHANGE-05"
+    ],
+    "diagnostic_sha256": "sha256:47f96ba50d5eb316b1097b19841ae1f7912d05f4f29e2b22c1131e84e8a66500",
+    "object_sha256": "sha256:6e5f02eea6a573cb8dadbd0aca82e0245e5c5ec7d12cf17785f03c70606b2832",
+    "scope": "Thirty-two original controls exercise every typed rejection. The interior quadratic control passes both endpoint residuals and fails at 1/2. Other controls preserve exact adversarial originals for wrong scope and pins, coverage or seam defects, invalid primal weights or moments and stricter reported ceilings.",
+    "source": "tests/lean/accept/PartitionedDualControls.lean",
+    "source_sha256": "sha256:ff730a0da0a42ad3a8c3bc73693737b8bdc15106e31800597a9ec021f303b1e9",
+    "task": "GL-W45-A02-PARTITIONED-CHANGE-06"
   },
   "partitioned_positive_original_fixtures": {
     "audit": {
