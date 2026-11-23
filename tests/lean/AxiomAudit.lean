@@ -3,6 +3,7 @@ import GeoLeanExamples.Bernoulli
 import GeoLean.Semantics
 import GeoLean.General.ScientificTypes
 import GeoLean.General.SourceCorrespondence
+import GeoLean.Scientific.PhysicalChartReplay
 import GeoLean.Scientific.VariationalTargetSource
 import GeoLean.Scientific.VariationalTransportSource
 import GeoLean.Wire.CanonicalSource
@@ -138,6 +139,14 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.General.requested_claim_is_denoted
 #print axioms GeoLean.General.VectorType.decodeDeclarationBytes_exact
 #print axioms GeoLean.General.TensorType.decodeDeclarationBytes_exact
+#print axioms GeoLean.General.PhysicalChartSource.volume_realRegion
+#print axioms GeoLean.General.PhysicalChartSource.RectangleMatches.references_exact
+#print axioms GeoLean.General.PhysicalChartSource.OriginalPhysicalChartCertificate.checkRectangle_exact
+#print axioms GeoLean.General.PhysicalChartSource.OriginalPhysicalChart3Certificate.checkRectangle_exact
+#print axioms GeoLean.General.PhysicalChartSource.OriginalPhysicalChartCertificate.rectangle_geometry
+#print axioms GeoLean.General.PhysicalChartSource.OriginalPhysicalChart3Certificate.rectangle_geometry
+#print axioms GeoLean.General.PhysicalChartSource.OriginalPhysicalChartCertificate.rectangle_weakForm
+#print axioms GeoLean.General.PhysicalChartSource.OriginalPhysicalChart3Certificate.rectangle_weakForm
 #print axioms GeoLean.General.ScientificTypeSource.OriginalTargetCertificate.resolveVariational_exact
 #print axioms GeoLean.General.ScientificTypeSource.OriginalTargetCertificate.resolveVariational_accepts
 #print axioms GeoLean.General.ScientificTypeSource.OriginalWorldCertificate.RealizesVariational.assumptions_nonempty

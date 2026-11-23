@@ -188,11 +188,19 @@
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.BoundedAffinePhysicalChart.change_of_variables",
-        "GeoLean.General.BoundedAffinePhysicalChart3.change_of_variables"
+        "GeoLean.General.BoundedAffinePhysicalChart3.change_of_variables",
+        "GeoLean.General.PhysicalChartSource.OriginalPhysicalChartCertificate.rectangle_geometry",
+        "GeoLean.General.PhysicalChartSource.OriginalPhysicalChart3Certificate.rectangle_geometry",
+        "GeoLean.General.PhysicalChartSource.OriginalPhysicalChartCertificate.rectangle_weakForm",
+        "GeoLean.General.PhysicalChartSource.OriginalPhysicalChart3Certificate.rectangle_weakForm"
       ],
       "existing_adapters": [
         "GeoLean.General.PhysicalChart.jacobian_positive",
-        "GeoLean.General.PhysicalChart.physicalVolume_eq"
+        "GeoLean.General.PhysicalChart.physicalVolume_eq",
+        "GeoLean.General.PhysicalChartSource.OriginalPhysicalChartCertificate.checkRectangle_exact",
+        "GeoLean.General.PhysicalChartSource.OriginalPhysicalChart3Certificate.checkRectangle_exact",
+        "GeoLean.General.PhysicalChartSource.RectangleMatches.references_exact",
+        "GeoLean.General.PhysicalChartSource.volume_realRegion"
       ],
       "open": "Bind the physical chart variant and calibration to the original frame, bounds and installed measure consumer."
     },
