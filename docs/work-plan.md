@@ -2776,9 +2776,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-A02-CHANGE-07` uses GL-W46-A02-CHANGE-06. The original
   world, group and unit are pinned. Each required reading has a reopened
   pair or an explicit missing slot in its registered position.
-- `GL-W46-A02-CHANGE-08` uses GL-W46-A02-CHANGE-07. Recompute the
-  original family report and its missing worlds, qualified scope and
-  exact contradictory source pair.
+- `GL-W46-A02-CHANGE-08` uses GL-W46-A02-CHANGE-07. The original
+  family report binds all worlds, absent records, signed limits and the
+  exact original sources for both endpoints.
+- `GL-W46-A02-CHANGE-09` uses GL-W46-A02-CHANGE-08. Replay original
+  contradictory, exact compatible and unresolved families with independently
+  measured source identities.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
