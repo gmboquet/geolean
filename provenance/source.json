@@ -2688,8 +2688,8 @@
     },
     "lean/GeoLean/UQ/ForwardExecution.lean": {
       "source": "GeoLean original",
-      "standalone_sha256": "5ef0091925b8c24cfe2b5ebd18568992ec07bce2e7a0b995a815813d782b8b93",
-      "adaptation": "Transport the observed forward trace through all six error channels and bound the joint failure event using the original certificate and request. Share the certified interval and registered output bound with the dependent forward execution proof."
+      "standalone_sha256": "65a25b98d6405d29cc983b388cd583477b389c06c30dfc072ca75885dc37c6dc",
+      "adaptation": "Transport the observed forward trace through all six error channels and bound the joint failure event using the original certificate and request. Share the certified interval and registered output bound with the dependent forward execution proof. Reuse the six successive absolute increment bound for the competing-history expectation."
     },
     "lean/GeoLean/UQ/ForwardSource.lean": {
       "source": "scicert/proofs/SciCert/UQ/ForwardSource.lean",

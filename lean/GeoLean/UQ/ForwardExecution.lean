@@ -46,9 +46,9 @@ structure Application {Ω : Type*} [MeasurableSpace Ω] (packet : Packet)
   output_measurable : Measurable (trace 6)
 
 /-- Every channel contributes exactly one increment on a successful run. -/
-theorem trace_error (channels : Channels) (trace : Fin 7 → ℝ)
-    (checked : ∀ i : Fin 6, |trace i.succ - trace i.castSucc| ≤ (radius channels i : ℝ)) :
-    |trace 6 - trace 0| ≤ (channels.total : ℝ) := by
+theorem six_increment_error (bound : Fin 6 → ℚ) (trace : Fin 7 → ℝ)
+    (checked : ∀ i : Fin 6, |trace i.succ - trace i.castSucc| ≤ (bound i : ℝ)) :
+    |trace 6 - trace 0| ≤ ∑ i : Fin 6, (bound i : ℝ) := by
   let increment := fun i : Fin 6 => trace i.succ - trace i.castSucc
   have telescope : (∑ i, increment i) = trace 6 - trace 0 := by
     rw [Fin.sum_univ_six]
@@ -58,9 +58,12 @@ theorem trace_error (channels : Channels) (trace : Fin 7 → ℝ)
   rw [← telescope]
   calc
     |∑ i, increment i| ≤ ∑ i, |increment i| := Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ i : Fin 6, (radius channels i : ℝ) := Finset.sum_le_sum fun i _ => checked i
-    _ = (channels.total : ℝ) := by
-      simp [Fin.sum_univ_six, radius, Channels.total]
+    _ ≤ ∑ i : Fin 6, (bound i : ℝ) := Finset.sum_le_sum fun i _ => checked i
+
+theorem trace_error (channels : Channels) (trace : Fin 7 → ℝ)
+    (checked : ∀ i : Fin 6, |trace i.succ - trace i.castSucc| ≤ (radius channels i : ℝ)) :
+    |trace 6 - trace 0| ≤ (channels.total : ℝ) := by
+  simpa [Fin.sum_univ_six, radius, Channels.total] using six_increment_error (radius channels) trace checked
 
 theorem trace_mem_certified {packet : Packet} (valid : packet.Valid) (trace : Fin 7 → ℝ)
     (starts : trace 0 ∈ computed packet)
@@ -154,6 +157,7 @@ theorem original_execution_coverage {source request lawBytes pushBytes limits bi
   exact ⟨certificate.source_meaning,
     (sub_le_sub_left budget 1).trans (coverage.trans (measureReal_mono (preimage_mono bounds)))⟩
 
+#print axioms six_increment_error
 #print axioms trace_error
 #print axioms trace_mem_certified
 #print axioms execution_risk

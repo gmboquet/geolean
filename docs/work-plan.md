@@ -2678,8 +2678,11 @@ formal consumers and preserve original theorem statements and provenance.
   forward path. Select competing physical histories with a common target
   and independently warranted forcing, boundary and numerical increments.
   [Development handoff](../release/formal-handoffs/GL-W45-SCI02/local-competing-history-transport.json)
-- `GL-W45-SCI02-CHANGE-01` uses GL-W45-SCI02-SCOPE. Transport a
-  mathematical bound to each physical expectation using the common draw.
+- `GL-W45-SCI02-CHANGE-01` uses GL-W45-SCI02-SCOPE. Transport the
+  exact continuous dual through six independently warranted increments on
+  the same draw. Reuse the forward path theorem and charge each radius once.
+- `GL-W45-SCI02-CHANGE-02` uses GL-W45-SCI02-CHANGE-01. Check every
+  named model and prior in the family and compute its global envelope.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
