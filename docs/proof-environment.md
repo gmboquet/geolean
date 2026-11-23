@@ -433,6 +433,27 @@ physical discrepancy and covariance on the selected application.
 The real negative-control decision is preserved by its separate original
 replay.
 
+## Quantitative covariance witnesses
+
+The normal original quantitative decoder reconstructs a rational unit
+lower triangular factor and diagonal. It independently checks every
+original matrix entry. Positive pivots prove positive definiteness.
+A singular positive semidefinite result keeps an exactly checked
+nonzero null direction. The full packet retains both fitted and
+held-out covariance proofs.
+
+The separate adopted CSV route accepts a one-dimensional covariance
+with strictly positive exact variance.
+
+```sh
+"$LAKE" build +GeoLean.Validation.QuantitativeValidationSource
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/QuantitativeCovariance.lean
+```
+
+The synthetic fixtures include positive-definite, singular, scalar zero,
+and maximum-dimension cases. Both original measurement roles reject
+invalid covariance. The contradictory assessment remains rejected.
+
 ## Registered forward publication
 
 The forward checker reconstructs the separate FEM request and numerical report,

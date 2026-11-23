@@ -51,11 +51,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI01-CHANGE-06"
+      "GL-W46-RSI01-LOCAL-AUDIT",
+      "GL-W38-A01-HANDOFF"
     ],
-    "exit_evidence": "Exact native covariance arithmetic and original control inventory.",
-    "procedure": "Independently recompute LDL and kernel directions from exact measured fixture bytes. Check both full source paths and document the separate scalar positive-definite requirement. Record the whole-suite status when available.",
-    "task": "GL-W46-RSI01-LOCAL-AUDIT"
+    "remaining_domain_inputs": [
+      "An independently selected original measurement covariance and its intended operator and physical population.",
+      "Adopted empirical evidence that the declared covariance describes those measurements under the selected joint law."
+    ],
+    "task": "GL-W46-RSI01-HANDOFF"
   },
   "default_quantitative_packet_covariance_proofs": {
     "audit": {
@@ -113,6 +116,625 @@
     "task": "GL-W46-RSI01-CHANGE-01"
   },
   "format": "geolean-local-development-handoff/1",
+  "local_original_audit": {
+    "candidate": "66c7ad72dbaa948ef37842e56432234cfc3ecf0b",
+    "compiled_fixture_sha256": "sha256:3fb0335c2cb0473469ce38ab5ec58d385fa4bc3b551a5c481610a53e8e5bf945",
+    "depends_on": [
+      "GL-W46-RSI01-CHANGE-06"
+    ],
+    "fixture_inventory": {
+      "assessment.json": {
+        "bytes": 2057,
+        "sha256": "sha256:73fe90773374d10a1a401b8ff199d2afed51104fdec579f625a5d30fcb9d6b94"
+      },
+      "controls/above-dimension-limit.json": {
+        "bytes": 1770,
+        "sha256": "sha256:040dcffa82dbb7060122da018f89039e41bdb5040cde4e5365fbbcfbf60ddbeb"
+      },
+      "controls/asymmetric.json": {
+        "bytes": 30,
+        "sha256": "sha256:db0375bff1361982e0dc2458462bbdf98db4ad38ecd8d46b9f72054cbf444a0b"
+      },
+      "controls/contradictory-assessment.json": {
+        "bytes": 2060,
+        "sha256": "sha256:cb5882e37333d95a52769d0f6a5fbfdbe35a74a5de2618d3bbfe4e0a28794c38"
+      },
+      "controls/coupled-later-zero.json": {
+        "bytes": 62,
+        "sha256": "sha256:0d69bf32a2efe35cc2bf9532a97bb2e268055e20770f70dbb3ca2fb08ecd3c74"
+      },
+      "controls/coupled-leading-zero.json": {
+        "bytes": 30,
+        "sha256": "sha256:6afeee30011f78f9467e55897946de97f9ec771bca70d9cc021b35309aff4497"
+      },
+      "controls/division-by-zero-text.json": {
+        "bytes": 10,
+        "sha256": "sha256:ffd0dc03e7caca20ac2ccacfee3b4d6fce1ba16fe734403af81f3f44c86dc1a3"
+      },
+      "controls/empty.json": {
+        "bytes": 3,
+        "sha256": "sha256:37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "controls/invalid-calibration.json": {
+        "bytes": 2057,
+        "sha256": "sha256:5933707cd2d6b8313e422f2b3f03318ca0b51c652ff4d6cb9d67398106b95815"
+      },
+      "controls/invalid-held-out.json": {
+        "bytes": 2022,
+        "sha256": "sha256:45e2ae6b3b4d4fe52786eec08f7b3fad05737329774c511cbd14a56221495274"
+      },
+      "controls/negative-held-out-variance.json": {
+        "bytes": 2023,
+        "sha256": "sha256:26e77261f569b6d79992a3f90029f50df628ff9221d3473c33a63589c07c8a68"
+      },
+      "controls/negative-variance.json": {
+        "bytes": 31,
+        "sha256": "sha256:372f4170a2fda2393e05681c6ab23b7d658ae1572416424dd4baac14fa74bac3"
+      },
+      "controls/ragged.json": {
+        "bytes": 24,
+        "sha256": "sha256:cf84ab4e17821fdeb05c2ddfab9f5c19555098f5008d074fa6769ba302c3ba06"
+      },
+      "controls/symmetric-indefinite.json": {
+        "bytes": 30,
+        "sha256": "sha256:3fa75b86f859d5062869087e0eee9749c0ca751314e4bd1d33cbc00ba3bd68a7"
+      },
+      "correlated-positive.json": {
+        "bytes": 30,
+        "sha256": "sha256:9bce662d440602575f359a818cd2cbeae83cf2b4ad2ed434306eddfb996b76cf"
+      },
+      "correlated-rank-one.json": {
+        "bytes": 30,
+        "sha256": "sha256:28e31474bd6e249ba71e515cad9becb7709ae56185cce5bde369088ec6d7ce50"
+      },
+      "dense-singular.json": {
+        "bytes": 65,
+        "sha256": "sha256:61075f952a81ffda59b5357ba915dca636ab507d466420f6db3163524f34f0be"
+      },
+      "dimension-limit.json": {
+        "bytes": 1570,
+        "sha256": "sha256:fc3a707b45fb789633f8f683ca02e187b43cf15c922844424711e23e8fb3c7b4"
+      },
+      "interior-zero.json": {
+        "bytes": 62,
+        "sha256": "sha256:89e559f22db2e3224f848f8a51d982cf97e52da4bd121d07cdb1566ca07fff5d"
+      },
+      "leading-zero.json": {
+        "bytes": 30,
+        "sha256": "sha256:39e15b6b9571ebb5bdd1ebeaa92359a0ea7b4e819b54123932e0060e21b108d8"
+      },
+      "scalar-zero.json": {
+        "bytes": 10,
+        "sha256": "sha256:063bdcbb165b7df31f850321b8088525a1bd89ce590c21f49ed9fedb89142db0"
+      }
+    },
+    "fixture_log_sha256": "sha256:474e7e2748a45ee1f81bcbfebda337c21a418c15f5722c7812db1aed29427f93",
+    "guard_labels": [
+      "symmetric-indefinite",
+      "asymmetric",
+      "negative-variance",
+      "coupled-leading-zero",
+      "coupled-later-zero",
+      "ragged",
+      "empty",
+      "above-dimension-limit",
+      "division-by-zero-text",
+      "invalid-calibration",
+      "invalid-held-out",
+      "negative-held-out-variance",
+      "preserved-contradictory-assessment",
+      "exact-negative-pivot",
+      "wrong-factor-reconstruction",
+      "nonunit-factor",
+      "nonlower-factor",
+      "incomplete-factor",
+      "foreign-null-direction",
+      "zero-null-direction"
+    ],
+    "independent_inventory_sha256": "sha256:36a513bd0da13b644276c393ce3659d9bb14b694ef0f5b5c4311b6700e7b1c0d",
+    "independently_recomputed_assessment": {
+      "calibration": "positive-definite",
+      "contradictory_control": "rejected",
+      "synthetic": "open",
+      "validation": "singular"
+    },
+    "native_original_controls": {
+      "above-dimension-limit": [
+        "matrix dimensions"
+      ],
+      "asymmetric": [
+        "asymmetric"
+      ],
+      "coupled-later-zero": [
+        "coupled zero pivot"
+      ],
+      "coupled-leading-zero": [
+        "coupled zero pivot"
+      ],
+      "division-by-zero-text": [
+        "rational text"
+      ],
+      "empty": [
+        "matrix dimensions"
+      ],
+      "invalid-calibration": [
+        "negative pivot"
+      ],
+      "invalid-held-out": [
+        "asymmetric"
+      ],
+      "negative-held-out-variance": [
+        "negative pivot"
+      ],
+      "negative-variance": [
+        "negative pivot"
+      ],
+      "ragged": [
+        "matrix dimensions"
+      ],
+      "symmetric-indefinite": [
+        "negative pivot"
+      ]
+    },
+    "positive_matrices": {
+      "correlated-positive": {
+        "classification": "positive-definite",
+        "diagonal": [
+          "2",
+          "3/2"
+        ],
+        "direction": null,
+        "lower": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "1/2",
+            "1"
+          ]
+        ]
+      },
+      "correlated-rank-one": {
+        "classification": "singular",
+        "diagonal": [
+          "4",
+          "0"
+        ],
+        "direction": [
+          "-1/2",
+          "1"
+        ],
+        "lower": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "1/2",
+            "1"
+          ]
+        ]
+      },
+      "dense-singular": {
+        "classification": "singular",
+        "diagonal": [
+          "2",
+          "1/2",
+          "0"
+        ],
+        "direction": [
+          "-3",
+          "4",
+          "1"
+        ],
+        "lower": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1/2",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "-4",
+            "1"
+          ]
+        ]
+      },
+      "dimension-limit": {
+        "classification": "positive-definite",
+        "diagonal": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "direction": null,
+        "lower": [
+          [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ]
+      },
+      "interior-zero": {
+        "classification": "singular",
+        "diagonal": [
+          "1",
+          "0",
+          "3"
+        ],
+        "direction": [
+          "0",
+          "1",
+          "0"
+        ],
+        "lower": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1"
+          ]
+        ]
+      },
+      "leading-zero": {
+        "classification": "singular",
+        "diagonal": [
+          "0",
+          "1"
+        ],
+        "direction": [
+          "1",
+          "0"
+        ],
+        "lower": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      },
+      "scalar-zero": {
+        "classification": "singular",
+        "diagonal": [
+          "0"
+        ],
+        "direction": [
+          "1"
+        ],
+        "lower": [
+          [
+            "1"
+          ]
+        ]
+      }
+    },
+    "scalar_adopted_route": {
+      "criterion": "Exact positive scalar variance is required for the one-dimensional adopted CSV entry point.",
+      "source": "lean/GeoLean/Validation/AdoptedValidationSource.lean",
+      "source_sha256": "sha256:5298d98099d7d8b0b516fd6e58a8858ad35e990ffa4e391d6f795d16d72cfca5"
+    },
+    "task": "GL-W46-RSI01-LOCAL-AUDIT",
+    "whole_suite": {
+      "candidate": "66c7ad72dbaa948ef37842e56432234cfc3ecf0b",
+      "status": "queued"
+    }
+  },
   "native_covariance_refusals": {
     "audit": {
       "GeoLean.QuantitativeCovarianceFixture.dense_singular_fixture_retains_exact_direction": {
