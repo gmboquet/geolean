@@ -740,6 +740,11 @@ private def countsReplay (bundle : BundleControl) : Option LineageResult :=
 #guard decide (upperTail 3 4 7 0 = 0)
 #guard upperTailAtMost 3 2 2 3 (44 / 125)
 #guard !(upperTailAtMost 3 2 2 3 (43 / 125))
+#guard decide (upperTailNumerator 4 2 2 3 = 328 ∧
+  upperTailNumerator 4 2 2 3 = 2 * upperTailNumerator 3 1 2 3 + 3 * upperTailNumerator 3 2 2 3)
+#guard decide (upperTail 4 2 2 3 = (2 / 5) * upperTail 3 1 2 3 + (3 / 5) * upperTail 3 2 2 3)
+#guard decide (upperTail 1 1 2 3 = 2 / 5 ∧ upperTail 1 2 2 3 = 0)
+#guard decide (upperTail 4 4 7 0 = 1 ∧ upperTail 4 5 7 0 = 0 ∧ upperTail 4 1 0 7 = 0)
 
 #print axioms callsMatch_exact
 #print axioms observed_unreported
@@ -797,5 +802,7 @@ private def countsReplay (bundle : BundleControl) : Option LineageResult :=
 #print axioms upperTailNumerator_zeroCutoff
 #print axioms upperTailNumerator_le_total
 #print axioms upperTailAtMost_exact
+#print axioms upperTailNumerator_succ
+#print axioms upperTail_succ
 
 end GeoLean.AssemblageObservationCoarseningFixture

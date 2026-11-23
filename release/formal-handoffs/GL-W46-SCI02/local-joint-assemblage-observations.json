@@ -46,11 +46,57 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W46-SCI02-CHANGE-18"
+    ],
+    "exit_evidence": "Named cutoff and success-weight monotonicity theorems for the same exact normalized executable sum, suitable for certifying dyadic search.",
+    "procedure": "Prove the normalized tail decreases as the event cutoff increases by inclusion of the exact summation sets. Induct over trials using the two adjacent cutoffs and the registered positive fixed total weight to prove the tail increases with integer success weight. Check the degenerate cutoff and the dyadic endmembers.",
+    "source": "lean/GeoLean/Validation/AssemblageBinomialTail.lean",
+    "task": "GL-W46-SCI02-CHANGE-19"
+  },
+  "exact_calibration_binomial_recurrence": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.upperTailNumerator_succ": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.upperTail_succ": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d9cbdcda66df04ac8535bd0592bbb36bdb118df8",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageBinomialTail.olean PROJECT/lean/GeoLean/Validation/AssemblageBinomialTail.lean",
+    "compiled_object_sha256": "sha256:a0b5215c8d5c8e5e25072a1a1a731e95ae3be6b7712b5183d3891d168c44faf7",
+    "depends_on": [
       "GL-W46-SCI02-CHANGE-17"
     ],
-    "exit_evidence": "Named one-step recurrence at every trial count and positive cutoff with exact boundary checks. The proof links the executable integer upper-tail sum to the recurrence used in the dyadic endpoint proof.",
-    "procedure": "Split the exact finite upper-tail sum according to success or failure in one added trial. Use Pascal's identity, separating boundary terms, and prove the normalized one-step recurrence for nonnegative rational success probabilities. Retain both adjacent cutoffs so a later dyadic search can prove monotonicity.",
+    "fixture": {
+      "compiled_object_sha256": "sha256:d1b5aae26ec1b3bc6bfc607cfd19c4dd022c7fccaacca9b0061b06af73ceafed",
+      "diagnostic_sha256": "sha256:cf820ef8d393df82a31492c3ea043e9f9ba055697fc7f3887ad232162caa8e94",
+      "new_cases": [
+        "exact one-step integer split against a known total",
+        "normalized success and failure branch weights",
+        "first trial and empty support",
+        "zero or full success probability and past-terminal cutoff"
+      ],
+      "passed_controls": 133,
+      "printed_audits": 58,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:0736b888a0d8ea772396af5f4be2a6e1abc6d7b4d4f7ceb6167533be8445f431"
+    },
     "source": "lean/GeoLean/Validation/AssemblageBinomialTail.lean",
+    "source_sha256": "sha256:b50c1b51d1e8236f3dcd87629945472eed7217876955f801017d18f628ffee83",
+    "statement": "For any trial count and positive cutoff, Pascal's identity splits the exact integer upper tail into the success branch at the preceding cutoff and the failure branch at the same cutoff. The normalized rational recurrence uses the two registered probabilities, with empty, terminal and out-of-range sums accounted for.",
     "task": "GL-W46-SCI02-CHANGE-18"
   },
   "exact_calibration_binomial_tail": {
