@@ -3014,8 +3014,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI03-CHANGE-13` uses GL-W46-RSI03-CHANGE-12. The adopted
   method retains every patch calibration, signed role and tolerance. All
   conditional warrants match the exact selected joint law and events.
-- `GL-W46-RSI03-CHANGE-14` uses GL-W46-RSI03-CHANGE-13. Derive joint
-  coverage of the signed contrast-error bands under the adopted law.
+- `GL-W46-RSI03-CHANGE-14` uses GL-W46-RSI03-CHANGE-13. Joint coverage
+  applies to the signed residual bands on their same-law success event.
+  Deterministic premises apply throughout their admitted support.
+- `GL-W46-RSI03-CHANGE-15` uses GL-W46-RSI03-CHANGE-14. Decode the
+  measured hydraulic output as the exact source-bound prediction vector.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
