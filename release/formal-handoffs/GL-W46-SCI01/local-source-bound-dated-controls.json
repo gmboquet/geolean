@@ -111,14 +111,85 @@
     "statement": "At a selected coordinate of the exact original archive, an in-situ or bounded-reworked mode gives the exact signed systematic correction range. Each value in that range reconstructs the original calibrated measurement, a physical material age and separate laboratory and reservoir values. Empty ranges, unavailable mechanisms, absent dates and out-of-support parameters retain separate representations.",
     "task": "GL-W46-SCI01-CHANGE-16"
   },
-  "continuation": {
+  "bounded_group_mode_combinations": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.CheckedGroupCombinations.branches_bounded": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.CheckedGroupCombinations.branches_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.ControlChoices.rows_nonempty": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.choiceProduct_count": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.choiceProduct_mem": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "2f60f8d0549e661e1b7a2ad28d1276e1fd39bf17",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlGroupCombinations.olean PROJECT/lean/GeoLean/Validation/DatedControlGroupCombinations.lean",
+    "compiled_object_sha256": "sha256:d0607684ebfa4bf45fc9d86c9d764ce3a9a7dd30a7ae789a2b993a1877d947dc",
     "depends_on": [
       "GL-W46-SCI01-CHANGE-19"
     ],
-    "exit_evidence": "Each original branch appears in order within the admitted bounded traversal, with one common-coordinate correction decision or explicit nonqualification for an incomplete traversal.",
-    "procedure": "Enumerate the canonical finite product of the exact checked per-control mode rosters in one group. Validate the full registered group order and apply an explicit verifier-selected cap before expanding the product. Prove membership equivalence and preserve incomplete or adverse branches. A cap refusal or incomplete branch cannot imply rejection of the group.",
+    "fixture": {
+      "compiled_object_sha256": "sha256:b8cfc8d1f9bed506ee5c9bba114f060b64c884232f2cd4a82c03edff03881dee",
+      "diagnostic_sha256": "sha256:490722cec015497db169bb1c45a17b5644f6cc02bebbb76eb02f04d77c13927d",
+      "new_cases": [
+        "four ordered original branches at the exact cap",
+        "branch-limit refusal",
+        "reordered and missing control refusals",
+        "explicit absence with incomplete and adverse branches"
+      ],
+      "passed_controls": 63,
+      "printed_audits": 27,
+      "source": "tests/lean/accept/DatedControlReading.lean",
+      "source_sha256": "sha256:6a8e90e7252e32b86beba653df7dd6f7aabfe4c2d954f03653700a0770135e29"
+    },
     "source": "lean/GeoLean/Validation/DatedControlGroupCombinations.lean",
+    "source_sha256": "sha256:603b456aa53db8c835c8108ea7db5ab958ba9be2f572e649ce7e142f14e96d52",
+    "statement": "One exact checked release supplies each control's entire ordered roster. A verified nonempty group roster and product count are checked before expansion; accepted results contain exactly one admitted choice per registered control and fit the verifier's branch cap. Every branch carries its common-parameter decision, retaining incomplete and adverse cases.",
     "task": "GL-W46-SCI01-CHANGE-20"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-20"
+    ],
+    "exit_evidence": "A complete finite group assessment at one archive coordinate, with witnessed possibility, proof of no compatible branch, or explicit incomplete evidence.",
+    "procedure": "Summarize the complete checked branch set at the fixed archive parameter. Retain one possible branch with its single-bias witness if available. Report adverse only if each admitted branch is adverse. Preserve every incomplete branch and propagate roster or branch-limit refusals outside the verdict.",
+    "source": "lean/GeoLean/Validation/DatedControlGroupAssessment.lean",
+    "task": "GL-W46-SCI01-CHANGE-21"
   },
   "deposition_mechanism": {
     "audit": {
