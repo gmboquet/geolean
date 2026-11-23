@@ -1,14 +1,16 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-INFERENCE-CHANGE-03",
-      "GL-W44-LANG01-INFERENCE-CHANGE-05",
-      "GL-W44-LANG01-INFERENCE-CHANGE-12"
+      "GL-W44-LANG01-INFERENCE-CHANGE-07",
+      "GL-W44-LANG01-INFERENCE-CHANGE-08",
+      "GL-W44-LANG01-INFERENCE-CHANGE-09",
+      "GL-W44-LANG01-INFERENCE-CHANGE-12",
+      "GL-W44-LANG01-INFERENCE-CHANGE-13"
     ],
-    "exit_evidence": "Each original result can use only the exact matched typed method proposition and cannot conflate full, summary, tolerance, inversion, sharpness or attainment.",
-    "procedure": "Bind original posterior, deterministic inverse and causal identified-set result projections to the exact request. Require the native method witness for the correct conditioning or compatible class, proposal support, finite error and endpoint semantics.",
-    "source": "lean/GeoLean/Statistics/InferenceConditionedSource.lean",
-    "task": "GL-W44-LANG01-INFERENCE-CHANGE-13"
+    "exit_evidence": "Protected predictive rows, exact pooled provenance, shared risk and exact registered intervals remain tied to their original evidence and target.",
+    "procedure": "Connect original observational, learned, dependent meta-analysis and hypothesis results to the same request and mathematically justified estimate or decision scope.",
+    "source": "lean/GeoLean/Statistics/InferenceEvidenceSource.lean",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-14"
   },
   "fixed_and_stopped_continuous_originals": {
     "audit": {
@@ -249,6 +251,63 @@
     "source": "tests/lean/accept/IdentifiedSetTarget.lean",
     "source_sha256": "sha256:bf71d58deb7460da8f4f2910247ab424c5ab704e10ab68de3407da882ce3f719",
     "task": "GL-W44-LANG01-INFERENCE-CHANGE-06"
+  },
+  "inference_conditioned_result_replay": {
+    "audit": {
+      "GeoLean.Statistics.InferenceConditionedSource.Calculation.encloses": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.InferenceConditionedSource.replayed_bayesian_encloses": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.InferenceConditionedSource.replayed_deterministic_inverse": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.InferenceConditionedSource.replayed_identified_scope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "ea1275e9ced58ec751482a37ed25688cec2c48de",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44InferenceConditionedSource.olean PROJECT/lean/GeoLean/Statistics/InferenceConditionedSource.lean",
+    "common_original_result_check": {
+      "object_sha256": "sha256:09c2b898fc3dc7be14281d9b84566e77ba98f27559f9aeec069e365cd4d55fa6",
+      "source": "lean/GeoLean/Statistics/InferenceTargetSource.lean",
+      "source_sha256": "sha256:3fd9da4db176b313268b0f460d43b1f321d9464aa290fab0a1cd270b7a8ef674"
+    },
+    "compiled_object_sha256": "sha256:454e6978c5e986a2ea895972582056b2aadcc8d7bfe48e7f5ce7729d07a5e7fb",
+    "depends_on": [
+      "GL-W44-LANG01-INFERENCE-CHANGE-03",
+      "GL-W44-LANG01-INFERENCE-CHANGE-05",
+      "GL-W44-LANG01-INFERENCE-CHANGE-12"
+    ],
+    "source": "lean/GeoLean/Statistics/InferenceConditionedSource.lean",
+    "source_sha256": "sha256:74bfcb97fedbaebb1a8e9d0a5b6970004d4e5ba029132778ad9b6c778d35acbe",
+    "statement": "Strict result replay retains the whole original request and rejects the wrong result profile, query or claimed endpoint kind. Posterior evidence selects the exact full, summary or discrepancy rule and requires exact arithmetic or the supported weighted proposal and independent error bounds. Deterministic evidence proves the exact measured preimage and feasible or infeasible result. The causal proof retains the exact observational class and independently scoped endpoint propositions.",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-13"
   },
   "inference_dependent_meta_analysis_pooling": {
     "audit": {
@@ -863,7 +922,8 @@
           "GL-W44-LANG01-INFERENCE-CHANGE-07",
           "GL-W44-LANG01-INFERENCE-CHANGE-08",
           "GL-W44-LANG01-INFERENCE-CHANGE-09",
-          "GL-W44-LANG01-INFERENCE-CHANGE-12"
+          "GL-W44-LANG01-INFERENCE-CHANGE-12",
+          "GL-W44-LANG01-INFERENCE-CHANGE-13"
         ],
         "execute": "Connect observational, learned, meta-analysis and equivalence typed requests to their exact native method results, approved protected roles and reported outcomes.",
         "exit": "Target, confidence scope and candidate identity agree throughout each approved route, with harmful substitutions refused.",
@@ -875,7 +935,8 @@
         "depends_on": [
           "GL-W44-LANG01-INFERENCE-CHANGE-10",
           "GL-W44-LANG01-INFERENCE-CHANGE-11",
-          "GL-W44-LANG01-INFERENCE-CHANGE-12"
+          "GL-W44-LANG01-INFERENCE-CHANGE-12",
+          "GL-W44-LANG01-INFERENCE-CHANGE-13"
         ],
         "execute": "Bind optimization and streaming original receipts to their exact domain or time window, candidate method, target, uncertainty and authority. Preserve inconclusive bounded reports.",
         "exit": "A changed stationary window, stopping law or optimization domain cannot replay as the same requested result.",

@@ -147,6 +147,9 @@ inductive Failure where
   | invalidTarget
   | diagnosticRejected
   | diagnosticRequestMismatch
+  | resultRejected
+  | resultRequestMismatch
+  | resultProfileMismatch
   deriving DecidableEq, Repr
 
 def replayRequest (requestBytes : List UInt8) (limits : Limits) : Except Failure (RequestCertificate requestBytes limits) :=
@@ -186,8 +189,46 @@ theorem DiagnosticCertificate.descriptive_authority {requestBytes bytes : List U
     (conclusion : Request → Prop) : (certificate.describe conclusion).authority = .descriptive :=
   rfl
 
+structure ResultPacket (Profile : Type) where
+  selected : Request
+  profile : Profile
+
+def decodeResultPacket {Profile : Type} (format : String) (decode : Value → Option Profile)
+    (value : Value) : Option (ResultPacket Profile) := do
+  let fields ← Fields.object? ["format", "selected", "profile"] value
+  Fields.literal? format (← Fields.field? fields "format")
+  return ⟨← decodeRequest (← Fields.field? fields "selected"), ← decode (← Fields.field? fields "profile")⟩
+
+structure ResultCertificate {Profile : Type} (decode : Value → Option (ResultPacket Profile))
+    (corresponds : Profile → Request → Prop) {requestBytes : List UInt8} {limits : Limits}
+    (request : RequestCertificate requestBytes limits) (resultBytes : List UInt8) where
+  packet : ResultPacket Profile
+  decoded : Fields.decodeBytes decode resultBytes limits = some packet
+  same_request : packet.selected = request.selected
+  same_profile : corresponds packet.profile request.selected
+
+def replayResult {Profile : Type} (decode : Value → Option (ResultPacket Profile)) (corresponds : Profile → Request → Prop)
+    [∀ profile selected, Decidable (corresponds profile selected)]
+    {requestBytes : List UInt8} {limits : Limits} (request : RequestCertificate requestBytes limits)
+    (resultBytes : List UInt8) : Except Failure (ResultCertificate decode corresponds request resultBytes) :=
+  match decoded : Fields.decodeBytes decode resultBytes limits with
+  | none => .error .resultRejected
+  | some packet =>
+    if exact : packet.selected = request.selected then
+      if profile : corresponds packet.profile request.selected then .ok ⟨packet, decoded, exact, profile⟩
+      else .error .resultProfileMismatch
+    else .error .resultRequestMismatch
+
+theorem ResultCertificate.original_document {Profile : Type} {decode : Value → Option (ResultPacket Profile)}
+    {corresponds : Profile → Request → Prop} {requestBytes bytes : List UInt8} {limits : Limits}
+    {request : RequestCertificate requestBytes limits} (certificate : ResultCertificate decode corresponds request bytes) :
+    ∃ value, Grammar.ByteDocument bytes value ∧ Grammar.Admissible limits bytes value ∧
+      decode value = some certificate.packet :=
+  Fields.decodeBytes_sound certificate.decoded
+
 #print axioms RequestCertificate.original_document
 #print axioms DiagnosticCertificate.original_document
 #print axioms DiagnosticCertificate.descriptive_authority
+#print axioms ResultCertificate.original_document
 
 end GeoLean.Statistics.InferenceTargetSource
