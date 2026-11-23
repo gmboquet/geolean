@@ -2378,9 +2378,13 @@ formal consumers and preserve original theorem statements and provenance.
   Six exact discovery reports and 26 typed refusals pin 91 original
   files. Local and full-search null tails, expected detection and
   compatible-entity outcomes retain their selected scope.
-- `GL-W44-LANG01-MEASURED-RSI-GAIN` uses TRACE-LOCAL-AUDIT. Scope
-  matched-resource measured gains, independent confirmation and
-  the exact promotion decision on the frozen evaluation.
+- `GL-W44-LANG01-MEASURED-RSI-GAIN` uses TRACE-LOCAL-AUDIT.
+  Nine slices in the statistical program ledger cover matched resource
+  and data roles, original comparison and uncertainty, independent
+  confirmation, eligible reward and exact promotion.
+- `GL-W44-LANG01-GAIN-CHANGE-01` uses MEASURED-RSI-GAIN.
+  Bind the chosen baseline and candidate to one evaluator, protected
+  data roles, comparable resources and exact arm observations.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
