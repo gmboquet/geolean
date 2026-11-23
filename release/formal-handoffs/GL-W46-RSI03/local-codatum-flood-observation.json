@@ -56,11 +56,52 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W46-RSI03-CHANGE-16"
+    ],
+    "exit_evidence": "A prepared original candidate and release with source scope tracked across every predecessor.",
+    "procedure": "Compose the original plan, partition, measured run and public release admission with the exact method, calibration evidence and measured prediction, without opening the held-out readings.",
+    "source": "lean/GeoLean/Validation/CoDatumFloodIngress.lean",
+    "task": "GL-W46-RSI03-CHANGE-17"
+  },
+  "directed_field_comparison": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.DepthRange.rejection_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.DepthRange.within_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.discrepancy_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "fb6c29ae0ea7175a5bfbb1e08f3735057e1f0222",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CoDatumFloodComparison.olean PROJECT/lean/GeoLean/Validation/CoDatumFloodComparison.lean",
+    "compiled_object_sha256": "sha256:2c707171c4687b2f91d0e3ab8f8fc30e46bf8ac8f4ccca60b5bce30701bdfe44",
+    "depends_on": [
       "GL-W46-RSI03-CHANGE-15"
     ],
-    "exit_evidence": "Sound directed comparison for both depth and extent using the exact pre-outcome tolerance.",
-    "procedure": "Bound the absolute model-to-measurement discrepancy for finite producer bands and partial observed bands. Preserve certified adverse results and withhold within-threshold conclusions when the relevant upper endpoint is unknown.",
     "source": "lean/GeoLean/Validation/CoDatumFloodComparison.lean",
+    "source_sha256": "sha256:ec390d764ea64729708738a39e82727aa0a8af23542cab0068b4f24679e7f97e",
+    "statement": "Exact absolute discrepancy uses the finite prediction and only the supported observation endpoints. A strict lower exceedance still warrants adverse scope. A within-threshold conclusion requires a finite upper residual bound. All results are conditional on the source and physical endpoint enclosures.",
     "task": "GL-W46-RSI03-CHANGE-16"
   },
   "domain_extent": {
