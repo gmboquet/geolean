@@ -2779,9 +2779,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-A02-CHANGE-08` uses GL-W46-A02-CHANGE-07. The original
   family report binds all worlds, absent records, signed limits and the
   exact original sources for both endpoints.
-- `GL-W46-A02-CHANGE-09` uses GL-W46-A02-CHANGE-08. Replay original
-  contradictory, exact compatible and unresolved families with independently
-  measured source identities.
+- `GL-W46-A02-CHANGE-09` uses GL-W46-A02-CHANGE-08. The original
+  fixtures retain a contradicted world, an exact-bias boundary case and
+  an unavailable world. The contradiction survives missing evidence.
+- `GL-W46-A02-CHANGE-10` uses GL-W46-A02-CHANGE-09. Exercise exact
+  changed-output, input-scope, roster and source-attribution refusals.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
