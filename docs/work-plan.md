@@ -2726,9 +2726,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-PIL01-CHANGE-05` uses GL-W45-PIL01-CHANGE-04. Reopen
   the measured original forward source, request, law and pushforward.
   Use only its certified interval and the original risk report.
-- `GL-W45-PIL01-CHANGE-06` uses GL-W45-PIL01-CHANGE-05. Bind the
-  ordered original output roles to one selected branch risk law. Apply
-  the joint proof and each frozen coverage floor to the same execution.
+- `GL-W45-PIL01-CHANGE-06` uses GL-W45-PIL01-CHANGE-05. Verify the
+  original risk declaration and ordered forward roles for each branch.
+  Prove simultaneous coverage reaches every passing row's frozen floor.
+- `GL-W45-PIL01-CHANGE-07` uses GL-W45-PIL01-CHANGE-06. Decode
+  the independently measured request and report. Check every selected
+  scope and source identity. Recompute every separate decision.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
