@@ -3509,6 +3509,16 @@ formal consumers and preserve original theorem statements and provenance.
   enclosures. The retained replay refuses a false success and keeps an
   honest failure in the campaign roster.
   [Campaign evidence](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-campaign-evidence.json)
+- `GL-E2E-STATISTICAL-COVERAGE-CHANGE-03` uses
+  `GL-E2E-STATISTICAL-COVERAGE-CHANGE-02`. Replay the same registered design,
+  fitting protocol, fitted prior request, tape and report through one Lean
+  entry point. Audit the theorem that derives both the conditional `19/20`
+  bound and the containment implications for the reported campaigns from
+  that replay. Require a fitting-specific refusal for a changed branch prior.
+  The local replay reproduced all 20 archived campaign results and passed
+  the changed-prior control. Candidate publication and upstream handoffs
+  remain prerequisites for `GL-E2E-STATISTICAL-COVERAGE-BIND-REQUEST`.
+  [Original study evidence](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-campaign-evidence.json)
 - `GL-W49-E2E01` replays the original fixed-count study database and its
   3,844-event hash chain. The proof checks all 768 declared slots across
   the three partitions, registration and exposure order, and uniqueness of

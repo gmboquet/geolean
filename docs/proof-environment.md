@@ -638,20 +638,24 @@ The runner measures the archived inputs, verifies their recorded ordering,
 and decodes the original 87,040-byte tape. It recomputes each campaign's
 tape and row-output digests from the frozen branch outputs, the finite
 count-tail bounds, and the outward-rounded binomial diagnostic interval.
-Lean decodes the original registration and verifies the fit and calibration
-roles, posterior arithmetic and rounding threshold. It reads the tape and
-recomputes the sample means, clipped intervals, reference containment,
-and success across all 20 campaigns. The controls reject a changed sample
-count, stopping rule and reported interval.
+One Lean entry point decodes the original registration, verifies the fit and
+calibration roles, posterior arithmetic and rounding threshold, and uses
+the same registration to check the tape and report. It recomputes the
+sample means, clipped intervals, reference containment and success across
+all 20 campaigns. The controls reject a changed sample count, stopping rule,
+fitted branch prior, reported interval, and false success for a failed
+campaign. A correctly recorded failure keeps its campaign slot and count.
 
-The kernel fixture proves simultaneous coverage of at least `19/20` for
+The kernel fixture derives simultaneous coverage of at least `19/20` for
 one campaign under the uniform product law and the registered scientific
-enclosures. The nominal risk threshold first holds at 254 rows and the
-frozen experiment has 256 rows per campaign. The retained report records
+enclosures. The same theorem derives containment for each reported success
+under those enclosures. The nominal risk threshold first holds at 254 rows
+and the frozen experiment has 256 rows per campaign. The retained report records
 20 successes and the diagnostic interval `[1785775523/2147483648, 1]`.
 Independent tape custody, the acquisition law and the source-bound
 enclosures of the shared-FEM candidate remain separate obligations.
 [Retained replay record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-joint-confirmation.json)
+· [Original study evidence](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-campaign-evidence.json)
 
 ## Retained fixed-count campaign lineage
 

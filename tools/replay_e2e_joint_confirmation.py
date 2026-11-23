@@ -33,7 +33,7 @@ ORIGINAL_DIGESTS = {
     "fit-request.json": "sha256:e299c9bdca865a8a24e047582e85b538138e51124cac009d28fcc8b3ce7954c5",
 }
 AUDITS = tuple(f"GeoLean.RegisteredJointFixture.{name}" for name in (
-    "original_accepted", "four_target_coverage", "reported_four_target_containment",
+    "original_accepted", "four_target_coverage", "reported_four_target_containment", "original_study_joint_warrant",
     "changed_count_refused", "changed_stopping_refused",
 ))
 LIMITS = Limits(bytes=131072, string_chars=131072)
@@ -168,6 +168,13 @@ def replay(lake, seconds):
         result = run(*command)
         require(result.splitlines() == [",".join(map(str, counts)), str(report["successful_campaigns"])],
                 "Lean and host campaign counts disagree")
+        fit_path = output / "fit-request.json"
+        wrong_prior = decode(documents[fit_path.name], LIMITS)
+        wrong_prior["history_prior"]["history_gradual"] = "1/1"
+        fit_path.write_text(json.dumps(wrong_prior), encoding="ascii")
+        run(*command, reject="Fitting or partition binding rejected")
+        fit_path.write_bytes(documents[fit_path.name])
+
         altered = report["all_campaigns"]["campaign-01"]["intervals"]["diffusion_qoi"]
         altered[1] = "1/11"
         (output / "report.json").write_text(json.dumps(report), encoding="ascii")
@@ -207,6 +214,7 @@ def replay(lake, seconds):
         "changed_campaign_interval_refused": True,
         "false_success_for_failed_campaign_refused": True,
         "failed_campaign_retained_without_success": True,
+        "changed_fit_prior_refused": True,
         "nominal_minimum_rows": 254,
         "rows_per_campaign": ROWS,
         "tape_sha256": capture["tape_sha256"],
