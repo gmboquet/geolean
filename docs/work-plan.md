@@ -3020,9 +3020,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI03-CHANGE-15` uses GL-W46-RSI03-CHANGE-14. The exact
   measured output supplies the original prediction vector on the same
   scope and input, with the complete named targets and area limit.
-- `GL-W46-RSI03-CHANGE-16` uses GL-W46-RSI03-CHANGE-15. Compare the
-  original predicted and observed bands with the adopted tolerances
-  while retaining unresolved or adverse outcomes.
+- `GL-W46-RSI03-CHANGE-16` uses GL-W46-RSI03-CHANGE-15. Exact
+  discrepancy bounds support a strict adverse result or a closed
+  within-threshold result and retain an unknown upper endpoint.
+- `GL-W46-RSI03-CHANGE-17` uses GL-W46-RSI03-CHANGE-16. Prepare the
+  original candidate, fixed method and release lineage before opening
+  the independent readings.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
