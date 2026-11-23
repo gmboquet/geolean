@@ -105,7 +105,7 @@ import GeoLean.Validation.RegisteredAllowanceReplay
 import GeoLean.Validation.CoDatumFloodReplay
 import GeoLean.Validation.DatedControlHorizonSource
 import GeoLean.Validation.DatedControlAxisInvariance
-import GeoLean.Validation.AssemblageBinomialTail
+import GeoLean.Validation.AssemblageDyadicBracket
 import GeoLean.UQ.GuardedSource
 import GeoLean.UQ.CoupledFlowCalculus
 import GeoLean.Language.V1.CompilerIteration

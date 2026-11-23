@@ -3262,6 +3262,9 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI02-CHANGE-20` uses GL-W46-SCI02-CHANGE-19. Prove the exact
   zero and full success endmembers and assemble the initial registered
   dyadic bracket for a positive attainable cutoff and risk in (0, 1).
+- `GL-W46-SCI02-CHANGE-21` uses GL-W46-SCI02-CHANGE-20. Bisect using the
+  inclusive integer risk comparison, prove strict width decrease, and
+  certify the greatest admitted index from the adjacent final pair.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
