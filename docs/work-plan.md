@@ -3024,8 +3024,11 @@ formal consumers and preserve original theorem statements and provenance.
   discrepancy bounds support a strict adverse result or a closed
   within-threshold result and retain an unknown upper endpoint.
 - `GL-W46-RSI03-CHANGE-17` uses GL-W46-RSI03-CHANGE-16. Prepare the
-  original candidate, fixed method and release lineage before opening
-  the independent readings.
+  exact candidate, run, output, calibration, and published survey lineage
+  from public originals and host-authenticated metadata.
+- `GL-W46-RSI03-CHANGE-18` uses GL-W46-RSI03-CHANGE-17. Open the
+  authorized reading originals, preserving the exact patch geometry and
+  separate covariance and physical evidence.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
