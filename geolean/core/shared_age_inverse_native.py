@@ -173,6 +173,7 @@ def _match_forward_originals(path, expected, request, documents, measured, exact
         require(found == original, "INVERSE_FORWARD_ORIGINAL", forward_role)
         remaining -= len(found)
         budget.tick()
+    return forward
 
 
 def _inventory(path, expected, expected_request, budget, request):
@@ -290,15 +291,27 @@ def _source_bytes(name, raw):
 
 def candidate_declarations(inventory, expected, expected_request, *, budget, proof_request=None,
                            forward_inventory=None, expected_forward_inventory=None,
-                           include_identification=False):
+                           include_identification=False, forward_originals=None, forward_custody=None):
     """Measure the selected inputs and emit their declarations in a shared namespace."""
     limits = budget.limits
     require((forward_inventory is None) == (expected_forward_inventory is None), "INVERSE_FORWARD_SELECTION")
     require(forward_inventory is None or proof_request is not None, "INVERSE_FORWARD_REQUEST")
+    require((forward_originals is None) == (forward_custody is None)
+            and (forward_originals is None or forward_inventory is not None), "INVERSE_FORWARD_SELECTION")
     request = _request_original(proof_request, expected_request, limits) if proof_request is not None else None
     doc, originals, output, measured = _inventory(Path(inventory), expected, expected_request, budget, request)
     if forward_inventory is not None:
-        _match_forward_originals(forward_inventory, expected_forward_inventory, request, doc, measured, output, budget)
+        selected = _match_forward_originals(forward_inventory, expected_forward_inventory, request, doc, measured,
+                                            output, budget)
+        if forward_originals is not None:
+            require(type(forward_originals) is dict and forward_originals.keys() == selected["files"].keys()
+                    and forward_custody == selected.get("custody"), "INVERSE_FORWARD_SELECTION")
+            for role, raw in forward_originals.items():
+                entry = _object(selected["files"][role], ("path", "sha256", "bytes"))
+                require(type(raw) is bytes and 0 < len(raw) <= limits.bytes
+                        and type(entry["bytes"]) is int and len(raw) == entry["bytes"]
+                        and raw_digest(raw) == _sha256(entry["sha256"]), "INVERSE_FORWARD_ORIGINAL", role)
+                budget.tick()
     _verify_custody(*(doc[key] for key in (
         "numerical", "fem_request", "registration", "affine_source", "base_trajectory",
     )), limits)

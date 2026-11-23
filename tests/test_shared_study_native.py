@@ -192,3 +192,39 @@ def test_coverage_rejects_reserialized_execution(coverage_selection, witnessed_s
     with pytest.raises(VerificationError) as failure:
         shared_study_coverage_native.render_source(*originals, prepare, **options)
     assert failure.value.code == "SHARED_COVERAGE_EXECUTION_ORIGINAL"
+
+
+def test_coupled_preflight_source_uses_only_frozen_study_inputs(coverage_selection, witnessed_study):
+    originals, options = coverage_selection
+    authenticated, _ = witnessed_study
+    inventory, inventory_pin, request_pin, forward, custody, _ = originals
+    declarations = decode(inventory.read_bytes())
+    coupled_custody = {**custody, "reservoirModel": declarations["files"]["affine_source"]["sha256"]}
+    forward_manifest = decode(options["forward_inventory"].read_bytes())
+    forward_manifest["custody"] = coupled_custody
+    coupled_inventory = options["forward_inventory"].with_name("local-coupled-forward-inputs.json")
+    coupled_inventory.write_bytes(canonical(forward_manifest))
+    options = {**options, "forward_inventory": coupled_inventory,
+               "expected_forward_inventory": raw_digest(coupled_inventory.read_bytes())}
+    documents, _, _ = authenticated(forward["execution"])
+    procedure = documents["procedure"]
+    source, measured = shared_study_coverage_native.render_coupled_preflight(
+        inventory, inventory_pin, request_pin, forward, coupled_custody, forward["execution"], procedure, **options,
+    )
+    assert "def checkpoint :=" in source and "preparePublished" in source
+    assert all(f"def {role}Bytes" not in source for role in ("statistics", "outcomes", "transcript", "projection"))
+    assert measured["forward"]["execution"] == measured["inverse"]["protocol"]
+    assert measured["procedure_sha256"] == raw_digest(procedure)
+    assert "theorem checked : ∃ preflight, checkpoint = some preflight" in source
+    with pytest.raises(VerificationError) as failure:
+        shared_study_coverage_native.render_coupled_preflight(
+            inventory, inventory_pin, request_pin, forward, coupled_custody, forward["execution"] + b"\n",
+            procedure, **options,
+        )
+    assert failure.value.code == "SHARED_COVERAGE_EXECUTION_ORIGINAL"
+    with pytest.raises(VerificationError) as failure:
+        shared_study_coverage_native.render_coupled_preflight(
+            inventory, inventory_pin, request_pin, {**forward, "publication": forward["publication"] + b"\n"},
+            coupled_custody, forward["execution"], procedure, **options,
+        )
+    assert failure.value.code == "INVERSE_FORWARD_ORIGINAL"

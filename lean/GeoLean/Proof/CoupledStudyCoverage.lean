@@ -104,6 +104,7 @@ inductive Refusal where
   | first (reason : EndpointRefusal)
   | second (reason : EndpointRefusal)
   | forwardPublication
+  | statisticalDesign
   | statistics (reason : CoupledForwardCoverage.Refusal)
 
 def prepare (limits : Limits) (bits resultBits : ℕ) (pins : Custody) (raw : OriginalRequest)
@@ -157,8 +158,55 @@ structure PublishedStudy (limits : Limits) (bits resultBits : ℕ) (pins : Custo
   sameForcing : forwardPins.packet = anchors.packet ∧ forwardPins.samplingModel = anchors.samplingModel
   publication : Published checked.study.forward forwardPins forwardRaw
 
-/-- Require the independently selected forward publication before the
-witnessed statistical replay interprets any confirmation outcomes. -/
+structure ReadyPublished (limits : Limits) (bits resultBits : ℕ) (pins : Custody) (raw : OriginalRequest)
+    (witnesses : Witnesses) (execution procedure : List UInt8) (anchors : Anchors) (identification : List UInt8)
+    (forwardPins : E2EForwardPublication.Custody) (forwardRaw : PublicationOriginals) where
+  study : Prepared limits bits resultBits pins raw witnesses execution anchors
+  sameForcing : forwardPins.packet = anchors.packet ∧ forwardPins.samplingModel = anchors.samplingModel
+  publication : Published study.forward forwardPins forwardRaw
+  design : CoupledForwardCoverage.Ready study.forward anchors study.inverse.result.projection.posterior
+    procedure identification
+
+def declaresCoupledLaw (limits : Limits) (publication : List UInt8) : Option Unit :=
+  GeoLean.Wire.Fields.decodeBytes (fun report => do
+    let .object fields := report | none
+    let .object reservoirs ← GeoLean.Wire.Fields.field? fields "reservoirs" | none
+    let .object forcing ← GeoLean.Wire.Fields.field? reservoirs "registered_reservoir_forcing" | none
+    GeoLean.Wire.Fields.literal? E2EForwardPublication.ForcingLaw.coupled.tag
+      (← GeoLean.Wire.Fields.field? forcing "kind")) publication limits
+
+/-- Check the selected published physical and fitted design before any
+statistical result, transcript, or confirmation outcome is supplied. -/
+def preparePublished (limits : Limits) (bits resultBits : ℕ) (pins : Custody) (raw : OriginalRequest)
+    (witnesses : Witnesses) (execution procedure : List UInt8) (anchors : Anchors) (identification : List UInt8)
+    (forwardPins : E2EForwardPublication.Custody) (forwardRaw : PublicationOriginals) :
+    Except Refusal (ReadyPublished limits bits resultBits pins raw witnesses execution procedure
+      anchors identification forwardPins forwardRaw) :=
+  if declaresCoupledLaw limits forwardRaw.publication ≠ some () then .error .forwardPublication
+  else do
+    let .isTrue sameForcing := inferInstanceAs (Decidable
+      (forwardPins.packet = anchors.packet ∧ forwardPins.samplingModel = anchors.samplingModel)) |
+      throw .forwardPublication
+    let study ← prepare limits bits resultBits pins raw witnesses execution anchors
+    let some publication := checkPublication study.forward forwardPins forwardRaw | throw .forwardPublication
+    let some design := CoupledForwardCoverage.preflight study.forward anchors study.inverse.result.projection.posterior
+      procedure identification | throw .statisticalDesign
+    return ⟨study, sameForcing, publication, design⟩
+
+theorem preparePublished_wrong_law_refused {execution procedure forwardPins forwardRaw}
+    (denied : declaresCoupledLaw limits forwardRaw.publication ≠ some ()) :
+    preparePublished limits bits resultBits pins raw witnesses execution procedure
+      anchors identification forwardPins forwardRaw = .error .forwardPublication := by
+  simp [preparePublished, denied]
+
+def replayReadyPublished {forwardPins forwardRaw}
+    (prepared : ReadyPublished limits bits resultBits pins raw witnesses statistical.execution statistical.procedure
+      anchors identification forwardPins forwardRaw) :
+    Except Refusal (PublishedStudy limits bits resultBits pins raw witnesses statistical witness anchors identification
+      forwardPins forwardRaw) := do
+  let statistics ← (CoupledForwardCoverage.replayReady prepared.design).mapError .statistics
+  return ⟨⟨prepared.study, statistics⟩, prepared.sameForcing, prepared.publication⟩
+
 def replayPublished (limits : Limits) (bits resultBits : ℕ) (pins : Custody) (raw : OriginalRequest)
     (witnesses : Witnesses) (statistical : StatisticalOriginals)
     (witness : GeoLean.RecordedRun.ConfirmationWords.Pins) (anchors : Anchors) (identification : List UInt8)
@@ -166,13 +214,22 @@ def replayPublished (limits : Limits) (bits resultBits : ℕ) (pins : Custody) (
     Except Refusal
       (PublishedStudy limits bits resultBits pins raw witnesses statistical witness anchors identification
         forwardPins forwardRaw) := do
-  let .isTrue sameForcing := inferInstanceAs (Decidable
-    (forwardPins.packet = anchors.packet ∧ forwardPins.samplingModel = anchors.samplingModel)) |
-    throw .forwardPublication
-  let study ← prepare limits bits resultBits pins raw witnesses statistical.execution anchors
-  let some publication := checkPublication study.forward forwardPins forwardRaw | throw .forwardPublication
-  let statistics ← replayStatistics study
-  return ⟨⟨study, statistics⟩, sameForcing, publication⟩
+  let prepared ← preparePublished limits bits resultBits pins raw witnesses statistical.execution statistical.procedure
+    anchors identification forwardPins forwardRaw
+  replayReadyPublished prepared
+
+theorem replayReadyPublished_same_study {forwardPins forwardRaw}
+    {prepared : ReadyPublished limits bits resultBits pins raw witnesses statistical.execution statistical.procedure
+      anchors identification forwardPins forwardRaw}
+    {published : PublishedStudy limits bits resultBits pins raw witnesses statistical witness anchors identification
+      forwardPins forwardRaw}
+    (accepted : replayReadyPublished prepared = .ok published) : published.checked.study = prepared.study := by
+  cases opened : CoupledForwardCoverage.replayReady (raw := statistical) (witness := witness) prepared.design with
+  | error reason =>
+    simp [replayReadyPublished, opened, Except.mapError] at accepted
+  | ok statistics =>
+    simp [replayReadyPublished, opened, Except.mapError] at accepted
+    rw [← accepted]
 
 theorem PublishedStudy.published_reference {forwardPins forwardRaw}
     (published : PublishedStudy limits bits resultBits pins raw witnesses statistical witness anchors identification
@@ -293,5 +350,7 @@ theorem PublishedStudy.coverage {forwardPins forwardRaw}
 #print axioms Checked.coverage
 #print axioms PublishedStudy.published_reference
 #print axioms PublishedStudy.coverage
+#print axioms replayReadyPublished_same_study
+#print axioms preparePublished_wrong_law_refused
 
 end GeoLean.Proof.CoupledStudyCoverage

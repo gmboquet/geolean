@@ -8,7 +8,9 @@ import pytest
 
 from geolean.core.codec import canonical, decode, raw_digest
 from tools.replay_fixed_campaign import ATTESTATION_DOMAIN, AUDIT_DOMAIN, PARTITIONS, WITNESS_EVENT
-from tools.replay_witnessed_campaign import FILES, STATISTICS_FILE, execution_identity, identity, replay, word_plan
+from tools.replay_witnessed_campaign import (
+    FILES, STATISTICS_FILE, execution_identity, identity, prepare_originals, replay, word_plan,
+)
 
 
 SCHEMA = {
@@ -349,3 +351,44 @@ def test_witnessed_statistics_rejects_foreign_execution_before_opening_outcomes(
     with pytest.raises(ValueError, match="Execution protocol differs from the signed campaign proposal"):
         replay(tmp_path, *inputs, "/missing/lean", 30, execution_path=selected,
                execution_pin=raw_digest(selected.read_bytes()), statistics_pin=identity("absent"))
+
+
+def test_signed_campaign_preflight_precedes_both_result_reads(tmp_path):
+    pytest.importorskip("cryptography")
+    inputs = make_inputs(tmp_path, statistics=True)
+    execution = (tmp_path / "execution-protocol.json").read_bytes()
+    procedure = (tmp_path / FILES["procedure"]).read_bytes()
+    statistics = tmp_path / STATISTICS_FILE
+    statistics_pin = raw_digest(statistics.read_bytes())
+    statistics.unlink()
+    (tmp_path / FILES["outcomes"]).unlink()
+    calls = []
+
+    def refuse(checked_execution, checked_procedure):
+        calls.append((checked_execution, checked_procedure))
+        return False
+
+    with pytest.raises(ValueError, match="preflight refused the authenticated procedure"):
+        prepare_originals(tmp_path, *inputs, execution=execution, statistics_pin=statistics_pin,
+                          before_outcomes=refuse)
+    assert calls == [(execution, procedure)]
+
+
+def test_accepted_preflight_preserves_exact_witnessed_originals(tmp_path):
+    pytest.importorskip("cryptography")
+    inputs = make_inputs(tmp_path, statistics=True)
+    execution = (tmp_path / "execution-protocol.json").read_bytes()
+    procedure = (tmp_path / FILES["procedure"]).read_bytes()
+    statistics = (tmp_path / STATISTICS_FILE).read_bytes()
+    outcomes = (tmp_path / FILES["outcomes"]).read_bytes()
+
+    def accept(checked_execution, checked_procedure):
+        assert (checked_execution, checked_procedure) == (execution, procedure)
+        return True
+
+    documents, _, receipt = prepare_originals(
+        tmp_path, *inputs, execution=execution, statistics_pin=raw_digest(statistics), before_outcomes=accept,
+    )
+    assert (documents["execution"], documents["procedure"]) == (execution, procedure)
+    assert (documents["statistics"], documents["outcomes"]) == (statistics, outcomes)
+    assert receipt["witness"]["confirmation_slots"] == 256

@@ -3608,6 +3608,19 @@ formal consumers and preserve original theorem statements and provenance.
   composed root proof remain prerequisites for
   `GL-E2E-STATISTICAL-COVERAGE-BIND-REQUEST`.
   [Coupled coverage development record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-coupled-forward-coverage.json)
+- `GL-E2E-STATISTICAL-COVERAGE-CHANGE-09` uses
+  `GL-E2E-STATISTICAL-COVERAGE-CHANGE-08` and `GL-E2E-FORWARD-UQ-CHANGE-05`.
+  Build a preflight that checks the selected inverse fit, both original
+  endpoints, the published forward rows and the frozen statistical design
+  without the result, transcript or outcome bytes. After authenticating
+  the campaign, give the verifier the unchanged execution and procedure
+  to compile that check before the host opens either statistics file or
+  outcome file. Bind the resumed Lean replay to the original preflight
+  indices. Check a signed local gate with both result files absent and
+  verify the owned kernel refusal of an unsuitable study. The authorized
+  coupled candidate request and its original publications remain required
+  for the installed candidate route.
+  [Preflight verification record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-coupled-publication-preflight.json)
 - `GL-W49-E2E01` replays the original fixed-count study database and its
   3,844-event hash chain. The proof checks all 768 declared slots across
   the three partitions, registration and exposure order, and uniqueness of
