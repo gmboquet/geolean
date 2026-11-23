@@ -13,14 +13,73 @@
     "1",
     "--tstack=65536"
   ],
-  "continuation": {
+  "complete_continuous_piecewise_partition": {
+    "audit": {
+      "GeoLean.UQ.PartitionedDualDomain.Chain.cover": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PartitionedDualDomain.Chain.ordered_endpoints": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PartitionedDualDomain.Partition.no_empty_cover": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PartitionedDualDomain.Partition.retains_each_real_point": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PartitionedDualDomain.Seams.agree_over_reals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "04984713daa216d66a5ebaa41e9453db81950dcf",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W45PartitionedDualDomain.olean PROJECT/lean/GeoLean/UQ/PartitionedDualDomain.lean",
+    "compiled_object_sha256": "sha256:7f7f41b8426ef259cb44d75a2f248be61cab6525ab7a9819a9acfd6b6dfc0b29",
     "depends_on": [
       "GL-W45-A02-PARTITIONED-SCOPE"
     ],
-    "exit_evidence": "A missing cell, gap or contradictory shared endpoint blocks the real-domain scope.",
-    "procedure": "Associate each bounded quadratic piece with its exact selected source. Check a strict ordered interval chain from the original endpoints, shared seam agreement and unique piece identities. Prove every real point in the requested compact interval lies in a retained cell.",
     "source": "lean/GeoLean/UQ/PartitionedDualDomain.lean",
+    "source_sha256": "sha256:efa4a04675bfb67726ec8bb5fa5dcfb9889330ebc6f8deaff56a1a816223f453",
+    "statement": "Strict closed cells with an exact ordered endpoint chain cover every real point in the requested compact interval. Each selected piece has a unique original digest. Exact rational evaluations at adjacent seams agree as real values, including when a probability measure has endpoint mass.",
     "task": "GL-W45-A02-PARTITIONED-CHANGE-01"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W45-A02-PARTITIONED-CHANGE-01"
+    ],
+    "exit_evidence": "The universal probability-law bound holds for every integrable same-moment law under one registered piecewise objective.",
+    "procedure": "Check each local quadratic residual against the same affine moment majorant and integrate the exact complete real-domain pointwise inequality.",
+    "source": "lean/GeoLean/UQ/PartitionedDualBound.lean",
+    "task": "GL-W45-A02-PARTITIONED-CHANGE-02"
   },
   "controls": {
     "endpoint_only_dual_with_updated_source_request_and_witness": "refused",
