@@ -9,6 +9,7 @@ from .budget import Budget
 from .codec import decode, raw_digest
 from .errors import require
 from .owned_kernel import check_owned_source
+from .store import StoredAttachments
 
 MODULE = "GeoLean.Validation.AssemblageSelectedOriginalStudyReport"
 SOURCE_LIMIT = 262_144
@@ -35,6 +36,7 @@ _REFUSALS = {
     "calibration_empty": ".study (.calibration (.emptySupport _))",
     "calibration_stale": ".study (.calibration (.staleSupport _ _))",
 }
+REFUSAL_KINDS = tuple(_REFUSALS)
 
 
 def _fields(value, *keys):
@@ -74,7 +76,7 @@ def render_source(manifest, expected_manifest, attachments, *, budget: Budget, r
     require(0 < len(manifest) <= limits.bytes, "BYTE_LIMIT")
     require(2 * len(manifest) < source_limit, "KERNEL_SOURCE_BYTE_LIMIT")
     require(raw_digest(manifest) == expected_manifest, "ASSEMBLAGE_MANIFEST_IDENTITY")
-    require(isinstance(attachments, Mapping), "ASSEMBLAGE_ATTACHMENTS")
+    require(isinstance(attachments, (Mapping, StoredAttachments)), "ASSEMBLAGE_ATTACHMENTS")
     require(refusal is None or (type(refusal) is str and refusal in _REFUSALS), "ASSEMBLAGE_REFUSAL")
 
     selected = _fields(decode(manifest, limits), "format", "packet", "evidence", "observation_register",
@@ -110,11 +112,16 @@ def render_source(manifest, expected_manifest, attachments, *, budget: Budget, r
             name, measured_size = documents[digest]
             require(size == measured_size, "ASSEMBLAGE_ATTACHMENT_IDENTITY", path=digest)
             return name
-        require(digest in attachments, "ASSEMBLAGE_ATTACHMENT_MISSING", path=digest)
-        raw = attachments[digest]
-        require(type(raw) is bytes and len(raw) == size, "ASSEMBLAGE_ATTACHMENT_IDENTITY", path=digest)
         attachment_size += size
         require(attachment_size <= limits.bytes, "BYTE_LIMIT")
+        require(source_size + 2 * size < source_limit, "KERNEL_SOURCE_BYTE_LIMIT")
+        if isinstance(attachments, StoredAttachments):
+            raw = attachments.get_bounded(digest, size)
+            require(raw is not None, "ASSEMBLAGE_ATTACHMENT_MISSING", path=digest)
+        else:
+            require(digest in attachments, "ASSEMBLAGE_ATTACHMENT_MISSING", path=digest)
+            raw = attachments[digest]
+        require(type(raw) is bytes and len(raw) == size, "ASSEMBLAGE_ATTACHMENT_IDENTITY", path=digest)
         require(raw_digest(raw) == digest, "ASSEMBLAGE_ATTACHMENT_IDENTITY", path=digest)
         name = f"original{len(documents)}"
         emit_document(name, digest, size, raw)
@@ -197,14 +204,25 @@ def _report_lines(evidence):
             for line in evidence["input_diagnostics"].splitlines() if line.startswith(REPORT_PREFIX)]
 
 
+def _single_report(evidence):
+    reports = _report_lines(evidence)
+    require(len(reports) == 1, "ASSEMBLAGE_REPORT_COUNT")
+    return reports[0]
+
+
+def retained_report_bytes(receipt):
+    """Recover the exact emitted report from an accepted replay receipt."""
+    raw = _single_report(receipt["kernel_evidence"])
+    require(raw_digest(raw) == receipt.get("report_sha256"), "ASSEMBLAGE_REPORT_IDENTITY")
+    return raw
+
+
 def replay(manifest, expected_manifest, attachments, installation, proof_source, *, budget=None):
     """Check a selected original study and retain its exact compiler report."""
     budget = budget or Budget()
     theorem, evidence = _check(
         manifest, expected_manifest, attachments, installation, proof_source, budget=budget)
-    reports = _report_lines(evidence)
-    require(len(reports) == 1, "ASSEMBLAGE_REPORT_COUNT")
-    raw_report = reports[0]
+    raw_report = _single_report(evidence)
     report = decode(raw_report, budget.limits)
     require(type(report) is dict and report.get("format") == _REPORT_FORMAT, "ASSEMBLAGE_REPORT_FORMAT")
     approval = {"sha256": expected_manifest, "bytes": len(manifest)}

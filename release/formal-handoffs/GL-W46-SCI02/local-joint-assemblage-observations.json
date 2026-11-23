@@ -176,12 +176,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-40"
+      "GL-W46-SCI02-CHANGE-41"
     ],
-    "exit_evidence": "An original-file installed replay command and retained archive with reproducible acceptance and adverse controls over a digest-pinned synthetic source closure.",
-    "procedure": "Expose a bounded installed command using independently supplied manifest and environment pins and the existing content-addressed attachment store. Retain the exact selected manifest, typed approval or refusal receipt, measured proof sources and objects and original emitted report in one fresh output. Reject stale approval and absent attachments before publication.",
-    "source": "tools/replay_assemblage_study.py",
-    "task": "GL-W46-SCI02-CHANGE-41"
+    "exit_evidence": "Pinned complete standalone local audit, exact synthetic study and refusal replays and scoped proof source inventory. Genuine adopted field originals and independent release qualification remain separately required.",
+    "procedure": "Add the full ordered public fossil replay declaration roster to the standalone named axiom audit. Freeze the exact GeoLean candidate and run the full standalone build, accepted proofs, expected rejections and axiom audit under the pinned local proof environment. Bind the local installed source fixture and adverse receipts to that source candidate. Preserve the separate genuine adopted evidence and independent approval requirements.",
+    "source": "tests/lean/AxiomAudit.lean",
+    "task": "GL-W46-SCI02-LOCAL-AUDIT"
   },
   "exact_calibration_binomial_monotonicity": {
     "audit": {
@@ -829,6 +829,65 @@
     "task": "GL-W46-SCI02-CHANGE-13"
   },
   "format": "geolean-local-development-handoff/1",
+  "installed_original_study_file_archive": {
+    "archives": {
+      "accepted": {
+        "artifacts": {
+          "Proof.lean": "sha256:2a90ca595b6b6dd0ee33358794cca97faceb5b56eb8e04e393b44ce1141231b1",
+          "Proof.olean": "sha256:5713f002a6ad113fa4ac81372e41490ba8cc83c1283a9c61db48c62833c29985",
+          "compiler-execution.json": "sha256:8fb4a8eb5b9df77cd59191599c0975a106836ef63426391b578b1e56f3502776",
+          "report.json": "sha256:4c21f9af43c47689e94f6887c04c8305040543752dd6e2f8e26c6f6e81bfbf20",
+          "selected-manifest.json": "sha256:4cccffcd7046c405796d3c699d6d7ea8d4cb64ad248c637ba707acfa8f289a82"
+        },
+        "input_execution_sha256": "sha256:cbfa3e7019ef1c8888158bce34493f7800da7908a7d327728b4713e09354155a",
+        "input_wall_nanoseconds": 9461877875,
+        "manifest_sha256": "sha256:4cccffcd7046c405796d3c699d6d7ea8d4cb64ad248c637ba707acfa8f289a82",
+        "proof_theorem": "OriginalAssemblageStudyInput.accepted",
+        "receipt_sha256": "sha256:502d7c6333f582bae5b38fc51d04616d93bc648726d4f8c1b463629b5d37fb69",
+        "report_sha256": "sha256:4c21f9af43c47689e94f6887c04c8305040543752dd6e2f8e26c6f6e81bfbf20",
+        "retained_originals": 23
+      },
+      "stale_support": {
+        "artifacts": {
+          "Proof.lean": "sha256:a8c8203f80f84e267cbad8a5d57bc65a1bfca9a96b15bc1715d4dccaa819b76a",
+          "Proof.olean": "sha256:90b86f3cc0c86950dd6a44162b445233860011aeb986de4dc16840462d597903",
+          "compiler-execution.json": "sha256:a90d9f6fd4b7e9c90bb49d2537d2f61d4a7225f26dcffdb3df9a88cee3eed6c3",
+          "selected-manifest.json": "sha256:9890ac143b94eedaf6c9c8024887d54ec6826e723829ef47d11915e840e5b244"
+        },
+        "input_execution_sha256": "sha256:8a0e37b8fa4b06dabea7c0bc0a8cdb1c89c0886a3e10df3c8001d7f55c8327c6",
+        "input_wall_nanoseconds": 8942972166,
+        "manifest_sha256": "sha256:9890ac143b94eedaf6c9c8024887d54ec6826e723829ef47d11915e840e5b244",
+        "proof_theorem": "OriginalAssemblageStudyInput.refused",
+        "receipt_sha256": "sha256:a0990dc012bdb0f5551a1fe4f0c4ad4b117a010c745a07b960fb149630ffaeb2",
+        "refusal": "calibration_stale",
+        "retained_originals": 23
+      }
+    },
+    "base_revision": "48f5d1e0fb1a822073a43b6cfa8eab6271e6fa17",
+    "command": "python3 tools/replay_assemblage_study.py --manifest FILE --expected-manifest SHA256 --original-store STORE --bundle BUNDLE --expected-environment SHA256 --destination FRESH_DIRECTORY --seconds 480",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-40"
+    ],
+    "fixture": {
+      "scope": "Synthetic original study",
+      "source": "tests/fixtures/assemblage_original_study.json",
+      "source_sha256": "sha256:b3251b71e75320de4b5e77c32dfe681f601d0dd17c45d308f44ecc71b56bd8f2"
+    },
+    "kernel_helper_sha256": "sha256:4b19c7df1eb4b3931426971b9c091c7555546faa6a3a005da5a8c1dde14ec376",
+    "preflight": {
+      "missing_attachment": "ASSEMBLAGE_ATTACHMENT_MISSING",
+      "stale_approval": "ASSEMBLAGE_MANIFEST_IDENTITY"
+    },
+    "python_tests": {
+      "source": "tests/test_assemblage_study_native.py",
+      "source_sha256": "sha256:2dabdf5a7324ec3cc968589c5509799f0bab07be2c9379a88a60f6af550b179c",
+      "suite_passed": 118
+    },
+    "source": "tools/replay_assemblage_study.py",
+    "source_sha256": "sha256:26b27234e2a45e14e636bb8f370080244026df2c4e6605355a5e1e36e59a742c",
+    "statement": "The installed command retains one exact selected manifest and its measured originals, proof source and object, input execution and receipt. The accepted archive preserves the original emitted scientific JSON. The stale calibration archive carries the independently proved typed refusal.",
+    "task": "GL-W46-SCI02-CHANGE-41"
+  },
   "installed_selected_original_study_replay": {
     "base_revision": "fc3c5f66e484359e60ebdd670a9f7c2183bd651f",
     "compiler_measurements_sha256": "sha256:7dcf72f3c596e67ffb25f8503b9f3a2a10d1c384e48ab71e8d1b3c981908e667",
