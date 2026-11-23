@@ -46,14 +46,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-16",
-      "GL-W46-SCI02-CHANGE-22",
-      "GL-W46-SCI02-CHANGE-24"
+      "GL-W46-SCI02-CHANGE-23",
+      "GL-W46-SCI02-CHANGE-25"
     ],
-    "exit_evidence": "A source-linked event replay with the adopted original event identity and measured trial roster in its type, exact computed calibration interval, and a named property for its shared-fraction restriction.",
-    "procedure": "For every selected event in the exact adopted roster, build an owned record from the original joined reference trials. Derive and retain the event identity, exact opportunity and certain counts, both original endmember masses, the two directed dyadic inversions at the shared per-bound risk, and the resulting exact support restriction. Run controls against the same enrolled event with precise, ambiguous and missing-truth readings.",
-    "source": "lean/GeoLean/Validation/AssemblageCalibrationEventReplay.lean",
-    "task": "GL-W46-SCI02-CHANGE-25"
+    "exit_evidence": "Complete original-bound event batch with exact roster equality, registered precision and risk, and controls for ambiguous, unresolved and incompatible original trials.",
+    "procedure": "Starting at the verified original reference registration and original stream closure, join trials using the existing checker. Replay the complete attached assay event roster with the unchanged registered precision and the one allocation computed from the complete roster. Prove roster equality and retain original incompatible trial identities for the next classification step.",
+    "source": "lean/GeoLean/Validation/AssemblageCalibrationBatch.lean",
+    "task": "GL-W46-SCI02-CHANGE-26"
   },
   "exact_calibration_binomial_monotonicity": {
     "audit": {
@@ -975,6 +974,63 @@
     "source_sha256": "sha256:99f1616ff17462a06930d58ddd82114e4e15d9dc41e2aa8592c4a974a7684e16",
     "statement": "Exact joined trial originals determine event opportunities, certain hits and certain exclusions. Unknown truth contributes a possible opportunity without a definite outcome. Every certain outcome has nonempty compatible support and the exact matching truth. The two certain counts sum to at most the opportunity count. Incompatible trial identities remain separately visible.",
     "task": "GL-W46-SCI02-CHANGE-16"
+  },
+  "original_calibration_event_replay": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.CalibrationEventReplay.counts_feasible": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.CalibrationEventReplay.exact_event": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.CalibrationEventReplay.restrict_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c7e11269e339ef22dba6584a662c4ad82e2cf17c",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageCalibrationEventReplay.olean PROJECT/lean/GeoLean/Validation/AssemblageCalibrationEventReplay.lean",
+    "compiled_object_sha256": "sha256:84c35c0924197d9d9ac2d076b53e21deb39cb58664880299fcfb327173b295e1",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-16",
+      "GL-W46-SCI02-CHANGE-22",
+      "GL-W46-SCI02-CHANGE-24"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:da72d3dae84446df6e1d999a62db8bf84f1eb70c4113cfaf3d36abe574790d8c",
+      "diagnostic_sha256": "sha256:fe52dad9ea2c5658c3f4e69e7567a31a228b319d25db2e1c072ee5d8f7b110b5",
+      "new_cases": [
+        "exact enrolled event and source-derived risk and dyadic precision",
+        "coarsened calls retain an unconstrained event interval",
+        "unresolved truth changes the exact opportunity denominator",
+        "incompatible original leaves the adverse trial visible"
+      ],
+      "passed_controls": 164,
+      "printed_audits": 82,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:b9d347187a5273dfc4b45cfeb37524e6162f0dbdb3f494b5a7bb509346b7d61d"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageCalibrationEventReplay.lean",
+    "source_sha256": "sha256:03c30f3b004d64c3e5c480b34c20ddd4edba84345c06fec5f8d6632572a6d962",
+    "statement": "Each event replay has the exact adopted event and its original joined reference trials in scope. It computes the exact counts and original endmember masses, retains both dyadic inversion certificates, and gives the precise real mixture restriction.",
+    "task": "GL-W46-SCI02-CHANGE-25"
   },
   "original_calibration_event_roster": {
     "audit": {

@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageCalibrationPreimage
+import GeoLean.Validation.AssemblageCalibrationEventReplay
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -342,11 +342,14 @@ private inductive LineageResult
   | trialsRejected (reason : ReferenceTrialFailure)
   | trialSupport (rows : List (String × Option ℕ × List (ℕ × ℕ))) (adverse : List String)
   | eventCounts (unreported detected : CalibrationCounts) (statuses : List EventTrialStatus) (adverse : List String)
+  | eventReplay (counts : CalibrationCounts) (risk : ℚ)
+      (endmembers interval support : ℚ × ℚ) (adverse : List String)
   deriving DecidableEq
 
 private inductive ReferenceAnalysis
   | paths
   | counts
+  | event
 
 private inductive AncestryControl
   | exact
@@ -612,6 +615,18 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
                             return .eventCounts (joined.eventCounts response unreported)
                               (joined.eventCounts response detected) (joined.eventStatuses response unreported)
                               (joined.incompatible.map fun row => row.declared.trial)
+                          | some .event =>
+                            let roster := calibrationEventRoster replay.decoded.val.assay
+                            let selected ← roster.attach.find? fun event =>
+                              event.val.response.truth == 3 &&
+                                event.val.paths == (CalibrationSelector.taxonCall 0 .unreported).paths
+                                  event.val.response
+                            let risk := calibrationPerBoundRisk result.plan.val.risk roster.length
+                            let valid := calibrationPerBoundRisk_valid roster.length result.valid.1.1 result.valid.1.2
+                            let constraint := replayCalibrationEvent (bits := result.plan.val.dyadicBits)
+                              (risk := risk) joined selected.val selected.property valid.1 valid.2
+                            return .eventReplay constraint.counts risk constraint.endmembers constraint.probabilityBand
+                              (constraint.restrict (0, 1)) (joined.incompatible.map fun row => row.declared.trial)
                           | none =>
                             let snapshot := joined.rows.map fun row =>
                               (row.declared.trial, row.truth.row.reading.truthMask, row.physical.row.reading.preservedMask,
@@ -732,6 +747,20 @@ private def countsReplay (bundle : BundleControl) : Option LineageResult :=
   ⟨2, 1, 0⟩ ⟨2, 0, 1⟩ [.outsideTruth, .certainHit, .unresolvedTruth] []))
 #guard decide (countsReplay .impossiblePath = some (.eventCounts
   ⟨1, 0, 0⟩ ⟨1, 0, 0⟩ [.outsideTruth, .incompatible] ["reference"]))
+
+private def calibrationEventReplay (bundle : BundleControl) : Option LineageResult :=
+  let reference := if bundle = .unresolvedTruth then ReferenceControl.unresolvedTrial else .exact
+  lineageReplay .exact (some .exact) (some reference) (bundle := some bundle) (join := true)
+    (analysis := some .event)
+
+#guard decide (calibrationEventReplay .exact = some (.eventReplay
+  ⟨1, 1, 0⟩ (1 / 160) (1 / 4, 1 / 4) (409 / 65536, 1) (0, 1) []))
+#guard decide (calibrationEventReplay .coarsenedCalls = some (.eventReplay
+  ⟨1, 0, 0⟩ (1 / 160) (1 / 4, 1 / 4) (0, 1) (0, 1) []))
+#guard decide (calibrationEventReplay .unresolvedTruth = some (.eventReplay
+  ⟨2, 1, 0⟩ (1 / 160) (1 / 4, 1 / 4) (205 / 65536, 1) (0, 1) []))
+#guard decide (calibrationEventReplay .impossiblePath = some (.eventReplay
+  ⟨1, 0, 0⟩ (1 / 160) (1 / 4, 1 / 4) (0, 1) (0, 1) ["reference"]))
 
 #guard decide (upperTailNumerator 3 2 2 3 = 44)
 #guard decide (upperTail 3 0 2 3 = 1)
@@ -900,5 +929,8 @@ private def calibrationRiskSnapshot (assay : Assay) : List ℕ × ℚ :=
 #print axioms calibrationPerBoundRisk_exact
 #print axioms eventParameterSupport_exact
 #print axioms eventParameterSupport_feasible
+#print axioms CalibrationEventReplay.exact_event
+#print axioms CalibrationEventReplay.counts_feasible
+#print axioms CalibrationEventReplay.restrict_exact
 
 end GeoLean.AssemblageObservationCoarseningFixture
