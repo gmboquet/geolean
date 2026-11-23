@@ -1,0 +1,45 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W46-RSI03-SCOPE"
+    ],
+    "exit_evidence": "An original-coordinate shared-offset implication and pointwise nonlinear depth enclosure under separately warranted residual errors.",
+    "procedure": "Represent the water and bed elevation vector, signed error and exact common datum offset. Recover the oriented physical contrast, prove shared offset cancellation and lift the checked interval through nonnegative depth.",
+    "source": "lean/GeoLean/Validation/CoDatumFloodObservation.lean",
+    "task": "GL-W46-RSI03-CHANGE-01"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "scope": {
+    "contract": "geolean-codatum-flood-observation/1",
+    "existing_survey_projection": {
+      "revision": "04881aa7241bb9488cb8fc3436fd2c85d9f12a7f",
+      "sha256": "sha256:8508f6201e61243b82b08207e900e4d5caba865680d80245e15f62a4b82b5869",
+      "source": "scicert/evidence/pilot_flood_wet_dry_projection.py"
+    },
+    "owner_source": "lean/GeoLean/Validation/CoDatumFloodObservation.lean",
+    "predecessors": {
+      "lean/GeoLean/Validation/CalibratedPredictionComposition.lean": {
+        "declarations": [
+          "Errors.cancel_equal_loadings",
+          "Errors.variance_equal_loadings"
+        ],
+        "sha256": "sha256:b15cea80ef12754d11f4b07dc21b1ad05e5b2cfd9818210d1ca990e6a28de67b"
+      },
+      "lean/GeoLean/Validation/QuantitativeValidationSource.lean": {
+        "declarations": [
+          "decodeCheckedCovariance",
+          "originalCovariance_checked"
+        ],
+        "sha256": "sha256:8aa6a7c5f60c2c8f166ec0f4cc481bdf3c19ffa9647688746b841d50e4a608f1"
+      }
+    },
+    "remaining_domain_inputs": [
+      "The adopted exact hydraulic producer and model, independent original survey pair on the same registered support, datum and time, and the numerical enclosure for the measured run.",
+      "The original jointly calibrated two-role residual model or independently warranted deterministic contrast bounds, including the scientific premise of equal loading on the selected datum offset.",
+      "The original patch coverage, resolution, partition and spatial correspondence, and any signed scope permitting an exact missing or one-sided release.",
+      "The separate R03 whole-slab temporal and signed hydrograph inputs and acceptance. This instantaneous co-datum proof supplies no timing comparison."
+    ],
+    "target": "The instantaneous Flooding R03 wet/dry survey uses a water/bed elevation pair on each exact registered patch. Prove the equal-loading datum cancellation, retain the signed same-law covariance in the contrast, enclose nonlinear nonnegative depth and wet extent, and keep missing or one-sided evidence explicit. Verify the exact source and measured run links in the original replay."
+  },
+  "task": "GL-W46-RSI03-SCOPE"
+}

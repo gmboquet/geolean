@@ -2971,6 +2971,14 @@ formal consumers and preserve original theorem statements and provenance.
   warrant originals and independent releases to the agreed scope and
   verifier. Authentic inputs remain open.
 
+- `GL-W46-RSI03-SCOPE` selects the original instantaneous Flooding R03
+  co-datum survey. It uses the registered water and bed elevation vector,
+  covariance, exact patch support and nonlinear depth and extent.
+  [Development handoff](../release/formal-handoffs/GL-W46-RSI03/local-codatum-flood-observation.json)
+- `GL-W46-RSI03-CHANGE-01` uses GL-W46-RSI03-SCOPE. Prove the shared
+  datum cancellation and nonlinear depth enclosure from the signed
+  physical residuals in the same coordinate frame.
+
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
   readings under its declared model. The fixtures warrant the point `4`
