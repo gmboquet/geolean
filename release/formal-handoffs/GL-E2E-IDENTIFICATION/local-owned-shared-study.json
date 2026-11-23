@@ -1,13 +1,18 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-E2E-IDENTIFICATION-CHANGE-03",
-      "GL-E2E-FORWARD-UQ-CHANGE-03",
-      "GL-E2E-INVERSE-UQ-CHANGE-03"
+      "GL-E2E-IDENTIFICATION-CHANGE-04",
+      "GL-E2E-IDENTIFICATION-AUDIT",
+      "GL-E2E-FORWARD-UQ-HANDOFF",
+      "GL-E2E-INVERSE-UQ-HANDOFF",
+      "GL-W47-A02-HANDOFF",
+      "PROOF-REQUEST-E2E-IDENTIFICATION",
+      "E2E-IDENTIFICATION-PUBLISH-INPUTS"
     ],
-    "exit_evidence": "A combined owned replay command with exact selection identities and observed preflight and kernel refusals.",
-    "procedure": "Use the installed command to compare the two selected original inventories and raw identification file. Confirm both a stale original digest and the incomplete publication are refused.",
-    "task": "GL-E2E-IDENTIFICATION-CHANGE-04"
+    "exit_evidence": "A successful complete candidate identification proof with the selected publication and its scoped decision and upstream handoffs.",
+    "procedure": "Select the actual candidate identification request, original publication and both upstream inventories under independent approval. Replay the complete study, bind the resulting supported set or witnessed point to the published target, and record the exact compiler, proof object and retained assumptions.",
+    "status": "open",
+    "task": "GL-E2E-IDENTIFICATION-BIND-REQUEST-02"
   },
   "early_identification_decode": {
     "base_revision": "0b5d428dd0d101fc94794eb1e50340a545b5461f",
@@ -307,5 +312,45 @@
       "tests/test_shared_study_native.py": "sha256:50d512cec0b691ff71839e31dd5bfe449a302d063533244c7b1bd68b57291ff1"
     },
     "task": "GL-E2E-IDENTIFICATION-CHANGE-02"
+  },
+  "selected_original_command": {
+    "base_revision": "6944e54cc1d6ada8b0762862ab2ff2b5dfe0b95d",
+    "command": "python3 -B tools/replay_e2e_identification.py --forward-inventory FORWARD --forward-inventory-sha256 FORWARD_PIN --forward-request FORWARD_REQUEST --forward-request-sha256 FORWARD_REQUEST_PIN --forward-source-map FORWARD_MAP --inverse-inventory INVERSE --inverse-inventory-sha256 INVERSE_PIN --inverse-request INVERSE_REQUEST --inverse-request-sha256 INVERSE_REQUEST_PIN --identification-sha256 IDENTIFICATION_PIN --bundle BUNDLE --expected ENVIRONMENT_SHA256 --destination FRESH_OUTPUT --seconds 900",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "controls": {
+      "incomplete": {
+        "diagnostic": "IDENTIFICATION_REPLAY: kernel confirmed refusal",
+        "diagnostic_sha256": "sha256:1b87ee193b76f10db131add5880bf7813f1fc46119b0fd657db11384858338c0"
+      },
+      "stale": {
+        "diagnostic": "IDENTIFICATION_ORIGINAL_DIGEST",
+        "diagnostic_sha256": "sha256:99ecf4979cc3594c2dd91c827d2ce118878f3cfdb62f32e99be9d4c4371adbc3"
+      }
+    },
+    "depends_on": [
+      "GL-E2E-IDENTIFICATION-CHANGE-03",
+      "GL-E2E-FORWARD-UQ-CHANGE-03",
+      "GL-E2E-INVERSE-UQ-CHANGE-03"
+    ],
+    "environment_manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+    "python_tests": {
+      "focused_passed": 45,
+      "suite_passed": 155
+    },
+    "scope": "Original selection and installed rejection controls using local retained development inputs.",
+    "selection": {
+      "forward_inventory_sha256": "sha256:a61bcd144931d59d5e428d7b8d7644a79d4e6724ed9b3061e3bbc28495da9b20",
+      "forward_request_sha256": "sha256:1331228f029a2abaa8328e42f95d11f9385fcaa044a089ab7d441b028c05a1eb",
+      "forward_source_map_sha256": "sha256:d801e831f54861bd0f9bd10274b6994c7c43a2e47a98775d9e8adffe316b7606",
+      "identification_sha256": "sha256:8785050ad28bc58b5034a20262124434989b1ee73455e3a4d2ae34ba79789279",
+      "inverse_inventory_sha256": "sha256:d02721bac2692de266ee47ead565cc85a03841341ffb584f05573a5d1d50016e",
+      "inverse_request_sha256": "sha256:139734651fb8b9f543b7384a7f4f54b2881e48845ecc91605ca08f03f1575c2e"
+    },
+    "sources": {
+      "tests/test_e2e_forward_native.py": "sha256:9d7ce152d9876263f5fb8d3de25958d23e82b2bae24bd9159f490a526963df3e",
+      "tests/test_shared_study_native.py": "sha256:5d74845d905292f045fb8e0950214235ff0d78dd67c46cc41dff1fb161e0531a",
+      "tools/replay_e2e_identification.py": "sha256:72e865eee9d4000a83a2bec007b27cdd8b798e143488ef3c22630cc10deeef31"
+    },
+    "task": "GL-E2E-IDENTIFICATION-CHANGE-04"
   }
 }

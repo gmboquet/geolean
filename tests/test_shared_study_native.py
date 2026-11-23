@@ -1,3 +1,5 @@
+from types import SimpleNamespace
+
 import pytest
 
 from geolean.core import shared_study_native
@@ -87,3 +89,40 @@ def test_combined_goal_requires_the_independently_selected_identification(shared
             *originals, budget=Budget(), proof_request=request, expected_identification=raw_digest(b"other study"),
         )
     assert failure.value.code == "IDENTIFICATION_ORIGINAL_DIGEST"
+
+
+def test_combined_command_retains_the_exact_selection(shared_study, candidate, tmp_path, monkeypatch):
+    import replay_e2e_identification as command
+
+    originals, inverse_request = shared_study
+    inverse_path, inverse_pin, inverse_request_pin, _, _, _ = originals
+    _, forward_path, _, forward_request, source_map = candidate
+    inverse_inventory = decode(inverse_path.read_bytes())
+    args = SimpleNamespace(
+        forward_inventory=forward_path,
+        forward_inventory_sha256=raw_digest(forward_path.read_bytes()),
+        forward_request=forward_request, forward_request_sha256=raw_digest(forward_request.read_bytes()),
+        forward_source_map=source_map,
+        inverse_inventory=inverse_path, inverse_inventory_sha256=inverse_pin,
+        inverse_request=inverse_request, inverse_request_sha256=inverse_request_pin,
+        identification_sha256=inverse_inventory["files"]["identification"]["sha256"],
+        bundle=tmp_path / "environment", expected="fixture-only", seconds=60, destination=tmp_path / "result",
+    )
+    marker = object()
+    monkeypatch.setattr(command, "LeanInstallation", lambda *args, **kwargs: marker)
+
+    def stage(*values, **options):
+        installation, proof = values[-2:]
+        assert installation is marker
+        source, measured = shared_study_native.render_source(*values[:-2], **options)
+        proof.parent.mkdir()
+        proof.write_text(source)
+        return {"theorem": shared_study_native.THEOREM, "input_sha256": measured}
+
+    monkeypatch.setattr(shared_study_native, "replay", stage)
+    receipt = command.replay_candidate(args)
+    assert receipt["selection"]["identification_sha256"] == args.identification_sha256
+    assert receipt["selection"]["forward_inventory_sha256"] == args.forward_inventory_sha256
+    assert receipt["selection"]["forward_source_map_sha256"] == raw_digest(source_map.read_bytes())
+    assert (args.destination / "Proof.lean").is_file()
+    assert decode((args.destination / "report.json").read_bytes()) == receipt

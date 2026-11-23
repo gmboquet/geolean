@@ -603,6 +603,28 @@ python3 tools/replay_e2e_inverse_inputs.py --check-forward-binding --lake "$LAKE
 "$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/RegisteredSharedAge.lean
 ```
 
+For the combined replay, independently select the forward and inverse
+inventories, both upstream requests, and the raw identification file
+digest. The inverse inventory carries the original identification file.
+The command checks the four paired source buffers and exact FEM bounds.
+It decodes the fitted publication before running the numerical replays.
+
+```sh
+python3 tools/replay_e2e_identification.py \
+  --forward-inventory "$FORWARD_INVENTORY" --forward-inventory-sha256 "$FORWARD_PIN" \
+  --forward-request "$FORWARD_REQUEST" --forward-request-sha256 "$FORWARD_REQUEST_PIN" \
+  --forward-source-map "$FORWARD_SOURCE_MAP" \
+  --inverse-inventory "$INVERSE_INVENTORY" --inverse-inventory-sha256 "$INVERSE_PIN" \
+  --inverse-request "$INVERSE_REQUEST" --inverse-request-sha256 "$INVERSE_REQUEST_PIN" \
+  --identification-sha256 "$IDENTIFICATION_PIN" \
+  --bundle "$BUNDLE" --expected "$ENVIRONMENT_SHA256" --destination /path/to/new/identification-replay
+```
+
+An accepted run retains `SharedStudyCandidateInput.certified`, its
+proof object, and the exact input identities. The formal handoff also
+requires the selected SciCert identification request and publication
+and the matching upstream handoffs.
+
 ## Retained joint confirmation
 
 From the GeoLean root, replay the retained registration, prior and partition

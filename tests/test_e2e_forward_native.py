@@ -71,6 +71,10 @@ def candidate(tmp_path, monkeypatch):
         "requested_fem_bounds": {
             "coordinateRadius": "1/6", "discreteOutput": "1/12", "lower": "-47/24", "upper": "49/24",
         },
+        "inverse_original_pins": {
+            "protocol": entries["execution"]["sha256"], "numerical": entries["numerical"]["sha256"],
+            "fem_request": entries["request"]["sha256"], "registration": entries["registration"]["sha256"],
+        },
     }
     return driver, tmp_path / "forward-original-inputs.json", inventory, request, source_map
 
