@@ -432,6 +432,31 @@ def sampleOriginalArchive (archiveBytes locationBytes : List UInt8) (historyName
   let sections ← archive.histories.lookup historyName
   sampleAge sections location
 
+structure RegisteredSample where
+  location : Location
+  calibrationParameter : String
+  parameterSupport : ℚ × ℚ
+  coefficients : ℚ × ℚ
+  deriving DecidableEq
+
+/-- Recover the checked original location, side and full calibration
+support with the sampled age in older-positive calendar years. -/
+def sampleRegisteredArchive (archiveBytes locationBytes : List UInt8) (historyName : String) :
+    Option RegisteredSample := do
+  let archive ← archive? (← read archiveBytes)
+  let location ← location? (← read locationBytes)
+  let sections ← archive.histories.lookup historyName
+  let coefficients ← sampleAge sections location
+  return ⟨location, archive.parameter, archive.domain, coefficients⟩
+
+theorem sampleRegisteredArchive_projects {archiveBytes locationBytes historyName result}
+    (accepted : sampleRegisteredArchive archiveBytes locationBytes historyName = some result) :
+    sampleOriginalArchive archiveBytes locationBytes historyName = some result.coefficients := by
+  simp [sampleRegisteredArchive, Option.bind_eq_some_iff] at accepted
+  obtain ⟨archiveValue, archiveRead, archive, archiveExact, locationValue, locationRead, location,
+    locationExact, sections, selected, base, slope, returned, rfl⟩ := accepted
+  simp [sampleOriginalArchive, archiveRead, archiveExact, locationRead, locationExact, selected, returned]
+
 private structure Calibration where
   parameter : String
   knots : List ℚ
@@ -653,6 +678,7 @@ theorem reconstruct_sound {request files selected released result}
   exact ⟨r, originals, document_of_read hr, readFiles_sound hf, h⟩
 
 #print axioms reconstruct_sound
+#print axioms sampleRegisteredArchive_projects
 #print axioms segment_order_on_support
 #print axioms connected_on_support
 #print axioms original_profile_chronology
