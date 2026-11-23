@@ -3090,9 +3090,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI01-CHANGE-09` uses GL-W46-SCI01-CHANGE-08. The original
   mechanism binds the same specimen and horizon with separately checked
   reworking or mixture support.
-- `GL-W46-SCI01-CHANGE-10` uses GL-W46-SCI01-CHANGE-09. Check the exact
-  original profile and both named contact sides under the archived
-  calibration domain.
+- `GL-W46-SCI01-CHANGE-10` uses GL-W46-SCI01-CHANGE-09. Bound the exact
+  original archive and both endpoints of the declared continuous contact
+  or hiatus. The fixture retains the hiatus gap `[4, 6]` and zero
+  continuous gap, and refuses a wrong kind or interior point.
+- `GL-W46-SCI01-CHANGE-11` uses GL-W46-SCI01-CHANGE-10. Admit the exact
+  dated-control release and check custody, original role separation and
+  its observation roster before opening the dates.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

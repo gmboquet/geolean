@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI01-CHANGE-09"
+      "GL-W46-SCI01-CHANGE-10"
     ],
-    "exit_evidence": "Source-checked standalone predicted horizons and named, scope-conditional hiatus or continuity results.",
-    "procedure": "Reopen the independently selected original age-depth archive and locations. Match the distinct contact sides in the same section, depth and calibration parameter. Verify the declared continuous or hiatus gap on the full original domain.",
-    "source": "lean/GeoLean/Validation/DatedControlHorizonSource.lean",
-    "task": "GL-W46-SCI01-CHANGE-10"
+    "exit_evidence": "A candidate- and study-bound permit that grants access to exactly the released date originals while preserving diagnostic and independent roles.",
+    "procedure": "Admit the selected original dated-control release manifest after the adopted study. Match its complete role roster, custody clock and exact original observation pins. Reject any independent date linked to an exposed or tuned original before opening its body.",
+    "source": "lean/GeoLean/Validation/DatedControlRelease.lean",
+    "task": "GL-W46-SCI01-CHANGE-11"
   },
   "deposition_mechanism": {
     "audit": {
@@ -306,6 +306,70 @@
       "Prespecified fitting and independent observation partitions, their shared-error groups and any data or mode identified as tuned to the evaluated hypothesis."
     ],
     "target": "For an original calibrated dated control, derive its conditional material age and the relation warranted by its registered deposition mechanism. Preserve explicit epoch direction, calibration alternatives, reservoirs, shared systematic groups, hiatus sides, reworked material and mixed components, together with the distinct authority of independent and tuned dates."
+  },
+  "source_bound_horizons_and_contacts": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.CheckedContact.hiatus_order": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.CheckedHorizon.coefficients_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "00b4d7391716dc600fb097042dd75ad468eb2c64",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlHorizonSource.olean PROJECT/lean/GeoLean/Validation/DatedControlHorizonSource.lean",
+    "compiled_object_sha256": "sha256:7646f91ee56fd4e38a44c2dde83d02bf1dc23daf0a93be42a2eb24acfbb0768c",
+    "contact_fixture": {
+      "compiled_object_sha256": "sha256:4e5f82753766fc98e5aada323a8df94ccb9cde6943730a53c86d22a5de7136ff",
+      "diagnostic_sha256": "sha256:30ba1c2393a93e6acda668ea42b24ff7ffb5db340b48081b0c21a4ec598360f1",
+      "passed_cases": {
+        "continuous_years": [
+          "0",
+          "0"
+        ],
+        "hiatus_years": [
+          "4",
+          "6"
+        ]
+      },
+      "refusals": [
+        "wrong contact kind",
+        "interior sample presented as a contact"
+      ],
+      "source": "tests/lean/accept/ChronologyArchiveSampling.lean",
+      "source_sha256": "sha256:e81ef60d480135dbd19de559808d7e3dc32a2af95ddecfea4f40f810e7d19bb8"
+    },
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-09"
+    ],
+    "refreshed_original_dependencies": {
+      "lean/GeoLean/Statistics/ChronologyOriginals.lean": {
+        "compiled_object_sha256": "sha256:aab6ad161d172be2d6b94bc6ba7fe6b086b5893224b8a12546c8a32c99a4b60a",
+        "diagnostic_sha256": "sha256:44763ecb7f6246113e8d15a2a4fb17d59c814bde4d47e48dbc14197f20b199f3",
+        "source_sha256": "sha256:3627dd99cd602749e0428bfe207e836aa49a73a68a38f67257f0cfb1f52f0187"
+      },
+      "lean/GeoLean/Validation/DatedControlProfile.lean": {
+        "compiled_object_sha256": "sha256:ce152895bc1c420273ccb91c72281a9a36ce07dc754eff64530e7b4a7a57054f",
+        "diagnostic_sha256": "sha256:5c7158fc009507d3f6d342f2016783240eddad8c3427e079668d17aedf1db8fb",
+        "source_sha256": "sha256:dd7ab45e030271ee6ed18fc786e966b7d8e8df610425309451ebd212e6f07349"
+      }
+    },
+    "source": "lean/GeoLean/Validation/DatedControlHorizonSource.lean",
+    "source_sha256": "sha256:9fde0e162fe7e15a83d11f511835a4412ccdc0555fb0e22f209e000aa97e017c",
+    "statement": "The horizon binds exact archive and location pins and recovers the existing affine sample. A contact requires opposing endpoints on the same original section and common calibration support, plus the archived contact kind. An admitted hiatus strictly orders both ages throughout that support.",
+    "task": "GL-W46-SCI01-CHANGE-10"
   },
   "source_bound_mechanisms": {
     "audit": {
