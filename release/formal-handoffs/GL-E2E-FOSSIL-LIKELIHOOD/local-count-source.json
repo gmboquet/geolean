@@ -1,0 +1,107 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-E2E-FOSSIL-LIKELIHOOD-CHANGE-02"
+    ],
+    "exit_evidence": "A scoped Lean replay with exact original cells, registered dating and conditional count likelihood evidence.",
+    "procedure": "Bind the ordered original fossil source cells in the verified observation replay and check the fitted-count consumer.",
+    "source": "lean/GeoLean/Statistics/E2EObservationReplay.lean",
+    "task": "GL-E2E-FOSSIL-LIKELIHOOD-CHANGE-03"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "original_count_source": {
+    "audit": {
+      "GeoLean.Statistics.E2EFossilCounts.readOriginalRoster_sourceCells": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "dbe66b5927e7f7de4488531e7cdac035669be05d",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o E2EFossilCounts.olean PROJECT/lean/GeoLean/Statistics/E2EFossilCounts.lean",
+    "compiled_object_sha256": "sha256:1864d81c826e9a8f21f562cf835d0e86cd7166fc6c05c4c7fac2535e052704a1",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "depends_on": [
+      "GL-E2E-FOSSIL-LIKELIHOOD-CHANGE-01"
+    ],
+    "diagnostic_sha256": "sha256:92b6edc25df23d98809af884fd8044ad26fff9452a1bfb54b8b53e5531f47c20",
+    "fixture": {
+      "audit": {
+        "GeoLean.E2EFossilCountSourceFixture.changed_left_lower_refused": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.E2EFossilCountSourceFixture.changed_uncensored_lower_refused": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.E2EFossilCountSourceFixture.count_cell_spelling_preserved": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.E2EFossilCountSourceFixture.finite_right_upper_refused": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.E2EFossilCountSourceFixture.original_count_modes": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.E2EFossilCountSourceFixture.original_source_cells": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.E2EFossilCountSourceFixture.single_row_controls_accept_valid_modes": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "command": "LEAN_PATH=LOCAL_LIBRARY:PINNED_IMPORTS lean -j 1 --tstack=65536 --root=PROJECT -o E2EFossilCountSource.olean PROJECT/tests/lean/accept/E2EFossilCountSource.lean",
+      "compiled_object_sha256": "sha256:d533ab681c8290bf112353cb3b94aedd7096c7fb4394801d62499698d2fbfeb3",
+      "diagnostic_sha256": "sha256:e54711240f203f64224c41a2200fda6ea583bce8e119184519923fcd5e39d3e1",
+      "original": "tests/fixtures/e2e_observations/fossil_counts.csv",
+      "original_count_rows": 6,
+      "original_sha256": "sha256:83039fdef561256498cda81c9fe54a7b60d106d86ed866e774181eedaa9dbe1a",
+      "refused_controls": [
+        "Changed lower endpoint for an uncensored count",
+        "Nonzero lower endpoint for a left-censored count",
+        "Finite upper endpoint for a right-censored count"
+      ],
+      "source": "tests/lean/accept/E2EFossilCountSource.lean",
+      "source_sha256": "sha256:eff932ac87b00d5dfcd4b734b9e0a79accd02470123705c2958285d78cad11bb"
+    },
+    "local_dependency_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "proof_environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "source": "lean/GeoLean/Statistics/E2EFossilCounts.lean",
+    "source_sha256": "sha256:65084c1c5ea4e17c6195a535218ef5fca10c6291080a33ad2fee434cf4ce3723",
+    "statement": "Every row of a successful fossil CSV parse corresponds in order to the exact original cells. The count and chosen censoring mode determine the checked original endpoints, retaining leading zeroes in the original spelling.",
+    "task": "GL-E2E-FOSSIL-LIKELIHOOD-CHANGE-02"
+  }
+}
