@@ -2937,8 +2937,11 @@ formal consumers and preserve original theorem statements and provenance.
   original basis binds both radius warrants and the tolerance and
   threshold rationales to the exact criteria, scope and adoption time.
 - `GL-W46-RSI02-CHANGE-05` uses GL-W46-RSI02-CHANGE-04. Check the
-  prospective evaluation selected in the original adoption and its
-  nonempty held-out groups before opening a release.
+  exact prospective evaluation and exclude its nonempty held-out roster
+  from the registered fitting groups.
+- `GL-W46-RSI02-CHANGE-06` uses GL-W46-RSI02-CHANGE-05. Require a new
+  adoption and a separate evaluation whenever a criterion is revised.
+  Exclude reused groups from the approved history.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

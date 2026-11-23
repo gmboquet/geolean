@@ -33,12 +33,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI02-CHANGE-04"
+      "GL-W46-RSI02-CHANGE-05"
     ],
-    "exit_evidence": "Pre-outcome checked evaluation groups, with host-origin independence premises explicit.",
-    "procedure": "Decode the exact prospective evaluation plan selected by the adoption. Require a nonempty, unique held-out group roster separate from fitting groups under the original scope and chronology.",
-    "source": "lean/GeoLean/Validation/RegisteredAllowanceEvaluation.lean",
-    "task": "GL-W46-RSI02-CHANGE-05"
+    "exit_evidence": "A revised criterion can be used only in a new independently selected evaluation, preserving the historical attempt.",
+    "procedure": "Link each revised adoption to the exact previous admitted lineage on the same clock. Require a new adoption and evaluation identity and exclude previously exposed groups across that lineage.",
+    "source": "lean/GeoLean/Validation/RegisteredAllowanceRevision.lean",
+    "task": "GL-W46-RSI02-CHANGE-06"
   },
   "criterion_evidence": {
     "audit": {
@@ -84,6 +84,37 @@
     "source_sha256": "sha256:12cb794ee16bf132d3502ae8c314782c1c8a20161b18d3deb0cebaf817da82f3",
     "statement": "The original bounded adoption bytes must match the authenticated host selection for protocol, exact candidate/quantity/unit/support/clock/partition, independent evaluation and its opening clock. Successful preflight over the same original bytes can only recover the same four criteria and warrant types. Standard deviation is outside the admitted warrant grammar.",
     "task": "GL-W46-RSI02-CHANGE-03"
+  },
+  "prospective_evaluation": {
+    "audit": {
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Planned.excluded_fitting_groups": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.groupsDisjoint_sound": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "6c2e5e92fda923484d7e886c4fcb000dac331855",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46RegisteredAllowanceEvaluation.olean PROJECT/lean/GeoLean/Validation/RegisteredAllowanceEvaluation.lean",
+    "compiled_object_sha256": "sha256:e1c7516bbbd1448670188a00d2642b640633f2614c31549cfe321f056ab0da74",
+    "depends_on": [
+      "GL-W46-RSI02-CHANGE-04"
+    ],
+    "source": "lean/GeoLean/Validation/RegisteredAllowanceEvaluation.lean",
+    "source_sha256": "sha256:85b2e3ac6ba045d50dcc3ff13a6dbf8bbc000e81e1a725aeb1300a7282d41945",
+    "statement": "The evaluation plan selected by the frozen original matches the same candidate and protocol scope and was registered before adoption. An admitted plan has a nonempty and nonduplicated held-out roster with no original group digest used for fitting. Physical correctness of declared group identities remains a review premise.",
+    "task": "GL-W46-RSI02-CHANGE-05"
   },
   "scalar_criteria": {
     "audit": {
