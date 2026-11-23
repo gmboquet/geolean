@@ -1,12 +1,44 @@
 {
-  "continuation": {
+  "allowance_risk": {
+    "audit": {
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.joint_radius_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Radius.bound_outside_failure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "fb531baed77e3acd9732a748edbee15c1e5eafb2",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46RegisteredAllowanceRisk.olean PROJECT/lean/GeoLean/Validation/RegisteredAllowanceRisk.lean",
+    "compiled_object_sha256": "sha256:e6f58537d014d85ebaaf666152237fc66f0cf085276f60b5de894dfeb1e56632",
     "depends_on": [
       "GL-W46-RSI02-CHANGE-01"
     ],
-    "exit_evidence": "Two roles under one exact joint law, with reused events charged once and separate deterministic premises.",
-    "procedure": "Bind every probabilistic radius to the registered law, exact event and marginal original. Prove joint coverage using DependentRiskSource and the role-specific meanings of the two radius bounds.",
     "source": "lean/GeoLean/Validation/RegisteredAllowanceRisk.lean",
+    "source_sha256": "sha256:57b7e1e73402fceedd54f0c77313fe0ee8d5da64e242ea1e14ab65a435244b19",
+    "statement": "Each probabilistic role matches its exact event and marginal warrant under the one declared law. On the complement of the joint failure event, both conditional radius bounds apply with coverage at least one minus the frozen family budget. A deterministic warrant applies to every supported world. Reused event identities are charged once by the named risk calculus.",
     "task": "GL-W46-RSI02-CHANGE-02"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W46-RSI02-CHANGE-02"
+    ],
+    "exit_evidence": "The checked criterion is determined by the exact frozen original, with no supplied result or allowance override.",
+    "procedure": "Decode strict source-indexed criteria, selected scope, independent evaluation and the original adoption clock. Preflight the exact adopted bytes under the selected original references before a prediction or outcome is needed.",
+    "source": "lean/GeoLean/Validation/RegisteredAllowanceOriginals.lean",
+    "task": "GL-W46-RSI02-CHANGE-03"
   },
   "format": "geolean-local-development-handoff/1",
   "scalar_criteria": {

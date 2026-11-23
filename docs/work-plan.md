@@ -2925,9 +2925,13 @@ formal consumers and preserve original theorem statements and provenance.
   tolerance to the exact observation interval. Its theorems retain strict
   rejection and a closed within-threshold result, with missing and
   threshold-straddling intervals unresolved.
-- `GL-W46-RSI02-CHANGE-02` uses GL-W46-RSI02-CHANGE-01. Bind each
-  probabilistic radius to a named original event and marginal on the
-  same selected law. Use the existing risk calculus for joint coverage.
+- `GL-W46-RSI02-CHANGE-02` uses GL-W46-RSI02-CHANGE-01. Each
+  probabilistic radius matches its original event and marginal on one
+  selected joint law. The family coverage theorem applies to both roles on
+  the joint success event and charges any shared event once.
+- `GL-W46-RSI02-CHANGE-03` uses GL-W46-RSI02-CHANGE-02. Decode and
+  preflight the exact selected original criteria, scope and adoption
+  chronology before using the released outcome.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
