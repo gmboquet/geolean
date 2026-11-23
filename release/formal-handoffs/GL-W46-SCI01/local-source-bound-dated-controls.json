@@ -255,13 +255,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI01-CHANGE-10",
-      "GL-W46-SCI01-CHANGE-23"
+      "GL-W46-SCI01-CHANGE-08",
+      "GL-W46-SCI01-CHANGE-24"
     ],
-    "exit_evidence": "The compiled dated-group replay preserves every registered contact and proves its gap on the common coordinate. An original-byte fixture includes a known hiatus plus withheld dated controls.",
-    "procedure": "Require all registered contacts in the same exact-original replay. Reopen the original shallower and deeper endpoint documents against the selected archive and registered contact kind. Preserve the conditional signed age gap at the same archive coordinate, including strictly positive hiatus and exact continuity. Refuse missing, reordered, wrong-side and silently altered contact originals.",
-    "source": "lean/GeoLean/Validation/DatedControlContactReplay.lean",
-    "task": "GL-W46-SCI01-CHANGE-24"
+    "exit_evidence": "Audited exact normalization invariance with original forward-year and reverse-kiloyear fixtures and adverse unauthorized substitution.",
+    "procedure": "Prove that each original authorized BP and CE representation of the same canonical endpoint pair, including reversed display order, gives the same apparent and corrected calendar-age bands when signed terms are unchanged. Replay two semantically equal original control packets with distinct authorized axes, retaining the same held-out group decisions and contact gaps. Reject an unregistered axis substitution.",
+    "source": "lean/GeoLean/Validation/DatedControlAxisInvariance.lean",
+    "task": "GL-W46-SCI01-CHANGE-25"
   },
   "deposition_mechanism": {
     "audit": {
@@ -894,6 +894,68 @@
     "source_sha256": "sha256:a031c3d3f6e1163682ec1e3cecacc1f1a7b766335b339e5bec5fae6551d3832f",
     "statement": "The declared nonempty labelled mixture retains every individually supported source age interval and weight. Compatibility keeps exactly the components whose material support intersects the calibrated material band, including touching endpoints. Removing all components yields a conditional contradiction to the original mixture source premise.",
     "task": "GL-W46-SCI01-CHANGE-03"
+  },
+  "original_registered_contact_replay": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.CheckedContactAt.continuous_at": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.CheckedContactAt.gap_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.CheckedContactAt.hiatus_at": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "9437c26a0d8d19a3e4704ab8337a8a74f9127cc5",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlContactReplay.olean PROJECT/lean/GeoLean/Validation/DatedControlContactReplay.lean",
+    "compiled_object_sha256": "sha256:6ef38ab33996fce7fa815b5995250446d83190e93edde44228c636ad1210101c",
+    "compiled_original_ingress": {
+      "compiled_object_sha256": "sha256:58e58a430eb80ce0c8b4786ad042bb5dda2eb9b36ed3dbc4d1dea4512b3674c6",
+      "diagnostic_sha256": "sha256:14bdf32ab124e79369190094d3e8b7d737ba091bfb172f5004ad41dd328e0ad6",
+      "source": "lean/GeoLean/Validation/DatedControlReplay.lean",
+      "source_sha256": "sha256:055f75de96f627432326d3c569c5e794fea1f8faadfcbe7285eb53322007ee71"
+    },
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-10",
+      "GL-W46-SCI01-CHANGE-23"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:29a64f9af0a3d66ee30b3fa68558a1cc8ffe2823ba1b43bd985853a162acc186",
+      "diagnostic_sha256": "sha256:cbed97cdf0713e7f031ac65bd1c6b17cb57e3d17b07ed286eb7c75e30d83536a",
+      "new_cases": [
+        "15-year hiatus and zero continuity at the selected archive coordinate",
+        "missing and reordered original contacts",
+        "swapped exact sides",
+        "hidden hiatus rejected"
+      ],
+      "passed_controls": 80,
+      "printed_audits": 42,
+      "source": "tests/lean/accept/DatedControlReading.lean",
+      "source_sha256": "sha256:aaac3dd57abedd99acdbb504f5f9cb4162b87e1338fcc9e036120dca367ca288"
+    },
+    "source": "lean/GeoLean/Validation/DatedControlContactReplay.lean",
+    "source_sha256": "sha256:a434f5e4d1c91a6c7579aa47e5385576c1f57f68987a17d40fa67cf2114ad637",
+    "statement": "The original dated-group replay now requires every registered contact in the signed study. It authenticates both exact surveyed-side originals on the same selected archive, preserves roster and input order, and gives the exact age gap at the same fixed coordinate. A hiatus strictly orders the sides while a continuous contact has a zero gap.",
+    "task": "GL-W46-SCI01-CHANGE-24"
   },
   "registered_deposition_alternatives": {
     "audit": {

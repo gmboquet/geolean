@@ -3161,9 +3161,15 @@ formal consumers and preserve original theorem statements and provenance.
   group replay. Verify the input roster and independent-source aliases
   before preparing capped branches and their role-scoped decisions.
 - `GL-W46-SCI01-CHANGE-24` uses GL-W46-SCI01-CHANGE-10 and
-  GL-W46-SCI01-CHANGE-23. Reopen the complete registered contact roster
-  in the same archive replay. Attach the conditional gap at the exact
-  archive coordinate and verify strict hiatus or exact continuity.
+  GL-W46-SCI01-CHANGE-23. Reopen every registered contact at the same
+  archive coordinate. The original replay retains a signed hiatus and
+  zero continuous gap and refuses missing, reordered, swapped or
+  hidden contact evidence.
+- `GL-W46-SCI01-CHANGE-25` uses GL-W46-SCI01-CHANGE-08 and
+  GL-W46-SCI01-CHANGE-24. Prove exact age-band invariance for the same
+  authorized canonical endpoints under unit and direction changes.
+  Replay equivalent BP and CE originals through both the held-out
+  group decision and the registered contact gap.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

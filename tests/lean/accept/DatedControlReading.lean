@@ -37,7 +37,13 @@ private def archiveDocument := original "03" (Json.mkObj [
     ("sections", Json.mkObj [("section", .arr #[Json.mkObj [
       ("depth", .arr #[.str "0/1", .str "2/1"]), ("contact", .str "top"),
       ("start_age", .arr #[.str "2930/1", .str "10/1"]),
-      ("end_age", .arr #[.str "2950/1", .str "10/1"])]])])]])])
+      ("end_age", .arr #[.str "2950/1", .str "10/1"])],
+      Json.mkObj [("depth", .arr #[.str "2/1", .str "4/1"]), ("contact", .str "hiatus"),
+        ("start_age", .arr #[.str "2960/1", .str "15/1"]),
+        ("end_age", .arr #[.str "2980/1", .str "15/1"])],
+      Json.mkObj [("depth", .arr #[.str "4/1", .str "6/1"]), ("contact", .str "continuous"),
+        ("start_age", .arr #[.str "2980/1", .str "15/1"]),
+        ("end_age", .arr #[.str "3000/1", .str "15/1"])]])])]])])
 
 private def locationDocument := original "10" (Json.mkObj [
   ("id", .str "anchor"), ("section", .str "section"), ("depth", .str "1/1"),
@@ -89,11 +95,18 @@ private def controlFields (control : Control) : List (String × Json) :=
     ("location", reference control.location), ("calibration", reference control.calibration),
     ("mechanism", reference control.mechanism)]
 
-private def studyFor (controls : List Control) := original "20" (Json.mkObj [
+private def contactKindText : ContactKind → String
+  | .continuous => "continuous"
+  | .hiatus => "hiatus"
+
+private def studyFor (controls : List Control) (contacts : List RegisteredContact := []) := original "20" (Json.mkObj [
   ("format", .str "geolean-source-bound-dated-controls/1"), ("scope", scopeJson), ("adopted_at", toJson (10 : ℕ)),
   ("controls", .arr (controls.map (fun control => Json.mkObj ([("id", .str control.name),
     ("systematic_group", reference control.systematicGroup)] ++ controlFields control))).toArray),
-  ("contacts", .arr #[]), ("prior_specimens", .arr #[]), ("prior_readings", .arr #[])])
+  ("contacts", .arr (contacts.map (fun contact => Json.mkObj [("id", .str contact.name),
+    ("shallower", reference contact.shallower), ("deeper", reference contact.deeper),
+    ("kind", .str (contactKindText contact.kind))])).toArray),
+  ("prior_specimens", .arr #[]), ("prior_readings", .arr #[])])
 
 private def studyDocument (control : Control) := studyFor [control]
 
@@ -386,6 +399,7 @@ private inductive CombinationResult
   | adverse
   | incomplete
   | independentBranches (branches : List (List DateRole × Option GroupDecision × GroupDecision))
+  | contactGaps (gaps : List (String × ℚ))
   deriving DecidableEq
 
 private inductive ChangedInput
@@ -394,11 +408,28 @@ private inductive ChangedInput
   | foreignEpoch
   | wrongBasis
   | missingReleasedBody
+  | missingContact
+  | reorderedContacts
+  | swappedContactSides
+  | hiddenHiatus
+
+private def contactLocation (tag name depth side : String) : Document := original tag (Json.mkObj [
+  ("id", .str name), ("section", .str "section"), ("depth", .str depth), ("side", .str side), ("family", .str "event")])
+
+private def hiatusInput : ContactOriginals :=
+  ⟨"hiatus", contactLocation "80" "hiatus-upper" "2/1" "shallower", contactLocation "81" "hiatus-lower" "2/1" "deeper"⟩
+
+private def continuousInput : ContactOriginals :=
+  ⟨"continuity", contactLocation "82" "continuity-upper" "4/1" "shallower",
+    contactLocation "83" "continuity-lower" "4/1" "deeper"⟩
+
+private def registerContact (originals : ContactOriginals) (kind : ContactKind) : RegisteredContact :=
+  ⟨originals.name, originals.shallower.measured, originals.deeper.measured, kind⟩
 
 private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (reverse : Bool := false)
     (omitSecond : Bool := false) (summarize : Bool := false) (parameter : ℚ := 0)
     (firstRole : DateRole := .independent) (secondRole : DateRole := .independent) (independentOnly : Bool := false)
-    (changed : ChangedInput := .none) :
+    (changed : ChangedInput := .none) (showContacts : Bool := false) :
     Option CombinationResult := do
   let first := {control with mechanism := inSituOriginal.measured, role := firstRole}
   let secondSpecimen := pin "22"
@@ -410,7 +441,9 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
     calibration := secondBasis.measured
     mechanism := secondMechanism.measured
     role := secondRole }
+  let hiatusKind := match changed with | .hiddenHiatus => ContactKind.continuous | _ => .hiatus
   let originalStudy := studyFor [first, second]
+    [registerContact hiatusInput hiatusKind, registerContact continuousInput .continuous]
   let selected : StudySelection := ⟨originalStudy.measured, scope, 10⟩
   let firstRaw := body [("study", reference originalStudy.measured)] first
   let secondRaw := if secondPresent then some (body
@@ -428,14 +461,22 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
   let epoch := match changed with
     | .foreignEpoch => original "42" (.str "foreign epoch")
     | _ => epochDocument
-  let originals : DatedGroupOriginals := ⟨originalStudy, manifest, epoch, archiveDocument, inputs⟩
+  let contacts := match changed with
+    | .missingContact => [hiatusInput]
+    | .reorderedContacts => [continuousInput, hiatusInput]
+    | .swappedContactSides =>
+      [{hiatusInput with shallower := hiatusInput.deeper, deeper := hiatusInput.shallower}, continuousInput]
+    | _ => [hiatusInput, continuousInput]
+  let originals : DatedGroupOriginals := ⟨originalStudy, manifest, epoch, archiveDocument, inputs, contacts⟩
   match replayDatedGroup selected ⟨manifest.measured, 20, 21, []⟩ originals {bytes := 65536}
       control.systematicGroup parameter cap with
   | .error (.combinations reason) => return .rejected reason
   | .error reason => return .replayRejected reason
   | .ok replayed =>
     let checked := replayed.combinations
-    if independentOnly then
+    if showContacts then
+      return .contactGaps (replayed.contacts.results.map fun contact => (contact.registered.name, contact.gapYears))
+    else if independentOnly then
       return .independentBranches (checked.independentDecisions.map fun (branch, independent) =>
         (branch.rows.map (fun row => row.control.role), independent, branch.decision))
     else if summarize then
@@ -483,7 +524,17 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
 #guard decide (combinationReplay 4 (changed := .missingReleasedBody) =
   some (.replayRejected (.control "anchor" (.reading .releasedBodyAbsent))))
 #guard decide (combinationReplay 4 (parameter := 3) =
-  some (.replayRejected (.control "anchor" .outsideArchive)))
+  some (.replayRejected (.contacts (.outsideArchive "hiatus"))))
+#guard decide (combinationReplay 4 (parameter := 1) (showContacts := true) =
+  some (.contactGaps [("hiatus", 15), ("continuity", 0)]))
+#guard decide (combinationReplay 4 (changed := .missingContact) =
+  some (.replayRejected (.contacts .rosterMismatch)))
+#guard decide (combinationReplay 4 (changed := .reorderedContacts) =
+  some (.replayRejected (.contacts (.wrongName "hiatus" "continuity"))))
+#guard decide (combinationReplay 4 (changed := .swappedContactSides) =
+  some (.replayRejected (.contacts (.horizon "hiatus" .originalMismatch))))
+#guard decide (combinationReplay 4 (changed := .hiddenHiatus) =
+  some (.replayRejected (.contacts (.horizon "hiatus" .gapMismatch))))
 
 #print axioms DatePermit.independent_time
 #print axioms VerifiedDate.registered_mode
@@ -524,5 +575,8 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
 #print axioms CheckedGroup.independentDecision_adverse
 #print axioms ReplayedDatedGroup.independent_sources_disjoint
 #print axioms ReplayedDatedGroup.original_branch_roster
+#print axioms CheckedContactAt.gap_exact
+#print axioms CheckedContactAt.hiatus_at
+#print axioms CheckedContactAt.continuous_at
 
 end GeoLean.DatedControlReadingFixture
