@@ -3115,10 +3115,15 @@ formal consumers and preserve original theorem statements and provenance.
   original-byte fixture checks in-situ, bounded and one-sided reworking,
   mixed source compatibility, absence, and original-role refusals.
 - `GL-W46-SCI01-CHANGE-15` uses GL-W46-SCI01-CHANGE-10 and
-  GL-W46-SCI01-CHANGE-14. At the enrolled archive horizon, intersect the
-  original affine parameter interval with each applicable deposition
-  constraint. Preserve each mode and distinguish possible parameters,
-  empty support, and unresolved deposition.
+  GL-W46-SCI01-CHANGE-14. Intersect the original affine parameter
+  interval at each enrolled horizon with each applicable deposition
+  constraint. Preserve possible, adverse and unresolved modes and
+  absent dates. Verify both slope directions, flat ages and a boundary.
+- `GL-W46-SCI01-CHANGE-16` uses GL-W46-SCI01-CHANGE-06 and
+  GL-W46-SCI01-CHANGE-15. Evaluate the exact archived age at a proposed
+  common parameter. For in-situ and bounded reworked alternatives,
+  derive the exact allowed signed systematic correction interval and
+  prove reconstruction of the original calibrated reading and residuals.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

@@ -1,4 +1,4 @@
-import GeoLean.Validation.DatedControlMechanismProjection
+import GeoLean.Validation.DatedControlHorizonComparison
 import Lean.Data.Json
 
 namespace GeoLean.DatedControlReadingFixture
@@ -29,7 +29,21 @@ private def epochDocument := original "04" (Json.mkObj [
 private def axis (direction : String) : Json :=
   Json.mkObj (("source_digest", .str epochDocument.measured.digest) :: axisFields direction)
 
-private def scope : StudyScope := ⟨pin "01", pin "02", pin "03", "history", epochDocument.measured⟩
+private def archiveDocument := original "03" (Json.mkObj [
+  ("format", .str "scicert-joint-age-depth-histories/1"),
+  ("time_axis", .str "calendar-year-BP1950"), ("depth_axis", .str "metre-positive-down"),
+  ("deposition_parameter", .str "shared-age"), ("parameter_range", .arr #[.str "0/1", .str "2/1"]),
+  ("histories", .arr #[Json.mkObj [("id", .str "history"),
+    ("sections", Json.mkObj [("section", .arr #[Json.mkObj [
+      ("depth", .arr #[.str "0/1", .str "2/1"]), ("contact", .str "top"),
+      ("start_age", .arr #[.str "2930/1", .str "10/1"]),
+      ("end_age", .arr #[.str "2950/1", .str "10/1"])]])])]])])
+
+private def locationDocument := original "10" (Json.mkObj [
+  ("id", .str "anchor"), ("section", .str "section"), ("depth", .str "1/1"),
+  ("side", .str "unique"), ("family", .str "event")])
+
+private def scope : StudyScope := ⟨pin "01", pin "02", archiveDocument.measured, "history", epochDocument.measured⟩
 
 private def scopeJson : Json :=
   Json.mkObj [("hypothesis", reference scope.hypothesis), ("protocol", reference scope.protocol),
@@ -54,13 +68,13 @@ private def modeBasis (name : String) (curve : Document)
 
 private def basisDocument := original "11" (Json.mkObj [
   ("format", .str "geolean-dated-control-calibration-basis/1"), ("scope", scopeJson),
-  ("control", .str "anchor"), ("specimen", reference (pin "21")), ("location", reference (pin "10")),
+  ("control", .str "anchor"), ("specimen", reference (pin "21")), ("location", reference locationDocument.measured),
   ("systematic_group", reference (pin "13")), ("axis", axis "reverse"), ("issued_at", toJson (7 : ℕ)),
   ("modes", .arr #[modeBasis "primary" primaryCurve ("-2/1", "1/1") ("10/1", "20/1") ("-3/1", "4/1"),
     modeBasis "alternate" alternateCurve ("5/1", "6/1") ("50/1", "60/1") ("-7/1", "-6/1")])])
 
 private def control : Control :=
-  ⟨"anchor", pin "21", pin "10", basisDocument.measured, pin "12", pin "13", .independent⟩
+  ⟨"anchor", pin "21", locationDocument.measured, basisDocument.measured, pin "12", pin "13", .independent⟩
 
 private def controlFields (control : Control) : List (String × Json) :=
   [("specimen", reference control.specimen), ("role", .str "independent"),
@@ -218,6 +232,34 @@ private def mechanismMatches (actual : Option (Except MechanismFailure (Option (
   (mechanismReplay (mechanismOriginal "in-situ" [] (pin "76")) [warrant])
   (.error .roleMismatch)
 
+private abbrev HorizonResult := Option (List (String × HorizonDecision))
+
+private def horizonReplay (mechanism : Document) (evidence : List Document) (present : Bool := true) :
+    Option HorizonResult := do
+  let selectedControl := {control with mechanism := mechanism.measured}
+  let raw := if present then some (body [] selectedControl) else none
+  let result ← replayWith selectedControl selectedControl (raw.map Document.measured) raw
+    fun {selected _ _ _ _} readout => do
+      let adopted ← (checkMechanism selected.scope selectedControl selected.adoptedAt
+        mechanism evidence {bytes := 65536}).toOption
+      let horizon ← (checkHorizon selected.scope selectedControl.location archiveDocument locationDocument).toOption
+      return (readout.compareHorizon adopted horizon).map
+        (List.map fun (mode, decision) => (mode.material.reading.name, decision))
+  result.toOption.join
+
+#guard decide (horizonReplay (mechanismOriginal "in-situ" []) [warrant] =
+  some (some [("alternate", .possible (0, 6 / 5)), ("primary", .adverse)]))
+#guard decide (horizonReplay (mechanismOriginal "reworked" [("lead_years", interval "10/1" "25/1")]) [warrant] =
+  some (some [("alternate", .possible (0, 1 / 5)), ("primary", .adverse)]))
+#guard decide (horizonReplay (mechanismOriginal "mixed" [("components", .arr mixedComponents)])
+  [warrant, younger, older, excluded] =
+  some (some [("alternate", .unresolved), ("primary", .unresolved)]))
+#guard decide (horizonReplay (mechanismOriginal "in-situ" []) [warrant] false = some none)
+#guard decide ((AgeConstraint.bounded (3, 5)).compareHorizon (7, -2) (0, 3) = .possible (1, 2))
+#guard decide ((AgeConstraint.bounded (3, 3)).compareHorizon (1, 2) (0, 1) = .possible (1, 1))
+#guard decide ((AgeConstraint.atMost 3).compareHorizon (3, 0) (0, 1) = .possible (0, 1))
+#guard decide ((AgeConstraint.atMost 3).compareHorizon (4, 0) (0, 1) = .adverse)
+
 #print axioms DatePermit.independent_time
 #print axioms VerifiedDate.registered_mode
 #print axioms MaterialMode.material_ordered
@@ -226,5 +268,7 @@ private def mechanismMatches (actual : Option (Except MechanismFailure (Option (
 #print axioms DateReadout.depositionModes_material
 #print axioms DepositionMode.deposition_sound
 #print axioms DepositionMode.mixed_sources_exact
+#print axioms AgeConstraint.parameterSupport_exact
+#print axioms AgeConstraint.compareHorizon_exact
 
 end GeoLean.DatedControlReadingFixture
