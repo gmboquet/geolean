@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-09"
+      "GL-W46-SCI02-CHANGE-10"
     ],
-    "exit_evidence": "Typed, complete role-specific original streams with scope, trial and effort checks. The three-stream and upstream closure is evaluated in the following task.",
-    "procedure": "Implement exact original scicert-joint-fossil-assay-acquisition/1 decoding for the reference, taphonomy and classification streams. Match the selected stream digest, registered assay and role-specific method. Require one opportunity for every registered trial/family and retain opaque upstream pins. Preserve null truth/preservation/recovery and unknown or unreported calls as distinct observations.",
-    "source": "lean/GeoLean/Validation/AssemblageReferenceStreams.lean",
-    "task": "GL-W46-SCI02-CHANGE-10"
+    "exit_evidence": "A complete original reference roster with role-separated source and upstream custody. The three-role streams can be joined by exact registered trial and family in the following task.",
+    "procedure": "Reopen all three typed streams and every original upstream and trial genealogy document. Require exact ordered source pins, distinct stream and acquisition identities, and no shared parent or protected evidence across occupied roles. Keep the original stream trials and typed uncertainty intact.",
+    "source": "lean/GeoLean/Validation/AssemblageReferenceOriginals.lean",
+    "task": "GL-W46-SCI02-CHANGE-11"
   },
   "format": "geolean-local-development-handoff/1",
   "normalized_original_assay_response": {
@@ -598,5 +598,45 @@
     "source_sha256": "sha256:11bab8079e20962001daa0bb58b2ac27b4b4f033c0df478a43d0287b61d5fb0c",
     "statement": "The existing conditional native assemblage likelihood is the sum of every original compatible path. An explicit unreported call matches the unreported terminal event; a negative call matches the negative event. An unknown call coarsens every terminal outcome at its taxon position and preserves the complete observation arity.",
     "task": "GL-W46-SCI02-CHANGE-01"
+  },
+  "typed_original_reference_stream": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.CheckedReferenceStream.trial_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "758412be4969a7bd326953557b8d400495f2b115",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageReferenceStreams.olean PROJECT/lean/GeoLean/Validation/AssemblageReferenceStreams.lean",
+    "compiled_object_sha256": "sha256:8c1687cf8b806dd1b9945ea816010d58ee37f6b6cd637a8b30e29e6cd702db69",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-09"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:b6ff0592e62e369de68ed710823e9ba3edae2ee05553a6691638850bd3d3b837",
+      "diagnostic_sha256": "sha256:d2f3c500ecde39f5e451676f2b824bb50e5463de6756bded981b5bc21cb13eee",
+      "new_cases": [
+        "all three original streams with opposite trial order",
+        "zero and absent truth or recovery",
+        "unknown and unreported classification",
+        "stale or foreign source, role or method",
+        "missing, duplicate or foreign trial",
+        "zero effort",
+        "upstream self-alias"
+      ],
+      "passed_controls": 92,
+      "printed_audits": 35,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:8b9d8ef975b1ca8f9f09f6bfed39b26af0c0b6660a997a417e466e9636f89232"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageReferenceStreams.lean",
+    "source_sha256": "sha256:ca2666ff30f4884a612f607b41e4cd07db8114c5c5d99b6108020193ba96ae55",
+    "statement": "Each original reference, taphonomy or classification stream is pinned to its registered digest, assay, role and method. Every measured row owns one registered opportunity at the exact trial and family. The stream retains its original order and upstream pins. Nullable masks distinguish missing from observed zero and calls distinguish unknown from unreported.",
+    "task": "GL-W46-SCI02-CHANGE-10"
   }
 }

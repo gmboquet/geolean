@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageReferenceRegistration
+import GeoLean.Validation.AssemblageReferenceStreams
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -285,6 +285,17 @@ private inductive LineageControl
   | exposedSource
   | exposedFamily
 
+private inductive ReadingSnapshot
+  | truth (mask : Option ℕ)
+  | physical (preserved recovered : Option ℕ)
+  | calls (outcomes : List Call)
+  deriving DecidableEq
+
+private def snapshotReading {stage : ReferenceStage} : ReferenceReading stage → ReadingSnapshot
+  | .truth mask => .truth mask
+  | .physical preserved recovered => .physical preserved recovered
+  | .classified calls => .calls calls
+
 private inductive LineageResult
   | admitted (roles : List ObservationRole) (withheldFamilies : List String)
   | rejected (reason : LineageFailure)
@@ -292,6 +303,8 @@ private inductive LineageResult
   | ancestryRejected (reason : AncestryFailure)
   | referenceAdmitted (risk : ℚ) (bits : ℕ) (trials : List ReferenceKind)
   | referenceRejected (reason : ReferenceRegistrationFailure)
+  | streamAdmitted (trials : List (String × ReadingSnapshot)) (upstream : List String)
+  | streamRejected (reason : ReferenceStreamFailure)
   deriving DecidableEq
 
 private inductive AncestryControl
@@ -365,8 +378,49 @@ private def referenceInput (check : ReferenceControl) : ReferenceFixtureInput :=
       ("taphonomy", .str (ancestryRoot "a").digest), ("classification", .str (ancestryRoot "b").digest)])]
   ⟨[referenceFamily, "blank-deposit"], measured "8" plan.compress, measured "9" register.compress⟩
 
+private inductive StreamControl
+  | exact
+  | nullTruth
+  | staleOriginal
+  | foreignStream
+  | wrongRole
+  | wrongMethod
+  | missingTrial
+  | duplicateTrial
+  | foreignFamily
+  | zeroEffort
+  | reusedUpstream
+  deriving DecidableEq
+
+private def streamFixture (stage : ReferenceStage) (control : StreamControl) : Document :=
+  let tag := match stage with | .reference => "9" | .taphonomy => "a" | .classification => "b"
+  let method := match stage with | .reference => "sha256:0000000000000000000000000000000000000000000000000000000000000002" | .taphonomy => "sha256:0000000000000000000000000000000000000000000000000000000000000003" | .classification => "sha256:0000000000000000000000000000000000000000000000000000000000000004"
+  let fields (blank : Bool) : List (String × Json) := match stage with
+    | .reference =>
+      [("true_taxa", if blank then .arr #[] else if control = .nullTruth then .null else .arr #[.str "tax-a", .str "tax-b"])]
+    | .taphonomy =>
+      [("preserved", if blank then .arr #[] else .arr #[.str "tax-a"]),
+       ("recovered", if blank then .arr #[] else .null)]
+    | .classification => [("calls", Json.mkObj
+      [("tax-a", .str (if blank then "unknown" else "unreported")), ("tax-b", .str "negative")])]
+  let row (trial family : String) (blank : Bool) :=
+    Json.mkObj ([("trial", .str trial), ("family", .str family),
+      ("opportunities", toJson (if control = .zeroEffort then (0 : ℕ) else 1))] ++ fields blank)
+  let blank := row "blank" "blank-deposit" true
+  let reference := row "reference" (if control = .foreignFamily then "foreign-family" else "training-deposit") false
+  let trials := if control = .missingTrial then #[blank] else
+    if control = .duplicateTrial then #[blank, blank] else #[reference, blank]
+  let upstream := if control = .reusedUpstream then (ancestryRoot tag).digest else (ancestryRoot "c").digest
+  let text := (Json.mkObj [("format", .str "scicert-joint-fossil-assay-acquisition/1"),
+    ("role", .str (if control = .wrongRole then "foreign" else stage.key)), ("assay", .str "sha256:000000000000000000000000000000000000000000000000000000000000000c"),
+    ("acquisition", .str (stage.key ++ "-device")), ("method", .str (if control = .wrongMethod then "sha256:0000000000000000000000000000000000000000000000000000000000000001" else method)),
+    ("trials", .arr trials), ("upstream", .arr #[.str upstream])]).compress
+  let bytes := text.toUTF8.data.toList
+  let pin := ancestryRoot (if control = .foreignStream then "d" else tag)
+  ⟨bytes, {pin with bytes := bytes.length}⟩
+
 private def lineageReplay (check : LineageControl) (ancestry : Option AncestryControl := none)
-    (reference : Option ReferenceControl := none) :
+    (reference : Option ReferenceControl := none) (stream : Option (ReferenceStage × StreamControl) := none) :
     Option LineageResult := do
   let heldText := acquisitionOriginal "positive"
   let held : AcquisitionOriginals := ⟨measured "6" heldText, measured "7" "held specimen genealogy"⟩
@@ -407,8 +461,18 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
               match checkReferenceRegistration warrant with
               | .error reason => return .referenceRejected reason
               | .ok result =>
-                let kinds := result.plan.val.trials.map ReferenceTrial.kind
-                return .referenceAdmitted result.plan.val.risk result.plan.val.dyadicBits kinds
+                match stream with
+                | none =>
+                  let kinds := result.plan.val.trials.map ReferenceTrial.kind
+                  return .referenceAdmitted result.plan.val.risk result.plan.val.dyadicBits kinds
+                | some (stage, scenario) =>
+                  let original := streamFixture stage scenario
+                  let input := if scenario = .staleOriginal then {original with contents := []} else original
+                  match checkReferenceStream result stage original.measured input with
+                  | .error reason => return .streamRejected reason
+                  | .ok checked =>
+                    let trials := checked.decoded.val.trials.map (fun trial => (trial.trial, snapshotReading trial.reading))
+                    return .streamAdmitted trials checked.decoded.val.upstream
             else return .ancestryAdmitted warrant.decoded.val.entries.length
   result.toOption.join
 
@@ -444,6 +508,27 @@ private def referenceReplay (check : ReferenceControl) : Option LineageResult :=
 #guard decide (referenceReplay .exposedGenealogy = some (.referenceRejected .sourceExposure))
 #guard decide (referenceReplay .exposedFamily = some (.referenceRejected .familyExposure))
 
+private def streamReplay (stage : ReferenceStage) (control : StreamControl) : Option LineageResult :=
+  lineageReplay .exact (some .exact) (some .exact) (some (stage, control))
+
+#guard decide (streamReplay .reference .exact = some (.streamAdmitted
+  [("reference", .truth (some 3)), ("blank", .truth (some 0))] [(ancestryRoot "c").digest]))
+#guard decide (streamReplay .reference .nullTruth = some (.streamAdmitted
+  [("reference", .truth none), ("blank", .truth (some 0))] [(ancestryRoot "c").digest]))
+#guard decide (streamReplay .taphonomy .exact = some (.streamAdmitted
+  [("reference", .physical (some 1) none), ("blank", .physical (some 0) (some 0))] [(ancestryRoot "c").digest]))
+#guard decide (streamReplay .classification .exact = some (.streamAdmitted
+  [("reference", .calls [.unreported, .negative]), ("blank", .calls [.unknown, .negative])] [(ancestryRoot "c").digest]))
+#guard decide (streamReplay .reference .staleOriginal = some (.streamRejected .originalMismatch))
+#guard decide (streamReplay .reference .foreignStream = some (.streamRejected .wrongStream))
+#guard decide (streamReplay .reference .wrongRole = some (.streamRejected .rejectedStream))
+#guard decide (streamReplay .reference .wrongMethod = some (.streamRejected .wrongMethod))
+#guard decide (streamReplay .reference .missingTrial = some (.streamRejected .trialMismatch))
+#guard decide (streamReplay .reference .duplicateTrial = some (.streamRejected .trialMismatch))
+#guard decide (streamReplay .reference .foreignFamily = some (.streamRejected .trialMismatch))
+#guard decide (streamReplay .reference .zeroEffort = some (.streamRejected .effortMismatch))
+#guard decide (streamReplay .reference .reusedUpstream = some (.streamRejected .invalidUpstream))
+
 #print axioms callsMatch_exact
 #print axioms observed_unreported
 #print axioms observed_negative
@@ -478,5 +563,6 @@ private def referenceReplay (check : ReferenceControl) : Option LineageResult :=
 #print axioms CheckedSpecimenAncestry.original_roster
 #print axioms CheckedReferenceRegistration.reference_disjoint
 #print axioms CheckedReferenceRegistration.reference_scope
+#print axioms CheckedReferenceStream.trial_support
 
 end GeoLean.AssemblageObservationCoarseningFixture
