@@ -3074,9 +3074,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI01-CHANGE-04` uses GL-W46-SCI01-CHANGE-03. The shared
   original sampler exposes the exact location, contact side and full
   calibration support with the existing sampled age coefficients.
-- `GL-W46-SCI01-CHANGE-05` uses GL-W46-SCI01-CHANGE-04. Enclose each
-  original age profile and prove the signed common-calibration gap
-  between the selected shallower and deeper contact sides.
+- `GL-W46-SCI01-CHANGE-05` uses GL-W46-SCI01-CHANGE-04. The
+  calibrated profile and signed hiatus gap retain one common parameter
+  across the exact two sides of the contact.
+- `GL-W46-SCI01-CHANGE-06` uses GL-W46-SCI01-CHANGE-05. Project the
+  original per-date laboratory and reservoir uncertainties onto the
+  declared signed shared-error constraint.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
