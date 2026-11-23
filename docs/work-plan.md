@@ -2581,8 +2581,11 @@ formal consumers and preserve original theorem statements and provenance.
   closed cells cover the real domain and agree at every checked seam.
 - `GL-W45-A02-PARTITIONED-CHANGE-02` uses PARTITIONED-CHANGE-01. Check
   every whole-cell residual and integrate one exact global dual bound.
-- `GL-W45-A02-PARTITIONED-CHANGE-03` uses PARTITIONED-CHANGE-02. Bind
-  a probability law that attains the reported feasible value and gap.
+- `GL-W45-A02-PARTITIONED-CHANGE-03` uses PARTITIONED-CHANGE-02. Exact
+  weighted support provides a probability law with the fixed affine moment
+  and feasible objective. Zero gap gives an attained optimum.
+- `GL-W45-A02-PARTITIONED-CHANGE-04` uses PARTITIONED-CHANGE-03. Bind
+  the five exact original documents to the conditional certificate.
 
 - `GL-W45-A03` selects the exact UQ theorem profile from the original
   request and carries the checked law and evidence premises through the
