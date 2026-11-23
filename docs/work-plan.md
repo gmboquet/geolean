@@ -2549,10 +2549,16 @@ formal consumers and preserve original theorem statements and provenance.
   a nonzero left lower endpoint, and a finite right upper endpoint.
   [Development record](../release/formal-handoffs/GL-E2E-FOSSIL-LIKELIHOOD/local-count-source.json)
 - `GL-E2E-FOSSIL-LIKELIHOOD-CHANGE-03` uses
-  GL-E2E-FOSSIL-LIKELIHOOD-CHANGE-02. Expose those ordered source cells
-  in the verified observation likelihood alongside the existing dating
-  and likelihood consequences. Compile the observation and fitted-count
-  proof modules and replay the retained original and adverse controls.
+  GL-E2E-FOSSIL-LIKELIHOOD-CHANGE-02. The verified likelihood exposes
+  those ordered source cells alongside the dating and likelihood
+  consequences. The fitted-count replay certified the original 12
+  count bands and passed the four typed refusals. The standalone
+  roster passed 592 named axiom audits.
+- `GL-E2E-FOSSIL-LIKELIHOOD-BIND-REQUEST` uses
+  GL-E2E-FOSSIL-LIKELIHOOD-AUDIT, GL-E2E-CHRONOLOGY-HANDOFF and
+  GL-W46-SCI02-HANDOFF. Match the exact SciCert proof request and
+  original-input publication to these scoped proofs before
+  replaying the independently selected candidate.
 - `GL-W45-A01` replays the original `forward/v2` certificate, request and
   law artifacts. The execution theorem combines all six checked increments
   and both failure events under the same joint law. The continuous fixture

@@ -202,8 +202,30 @@ theorem original_observations {pins protocolBytes contextBytes protocol context 
   obtain ⟨j, rfl⟩ := List.mem_iff_get.mp termPresent
   exact checked.validTerms j
 
+/-- The same dating and likelihood conclusions use the count and censoring
+cells of the originally decoded specimens, in their original row order. -/
+def FossilCountCorrespondence (protocolBytes chronology fossils : List UInt8)
+    (publication : Publication) : Prop :=
+  ∃ protocol roster observations terms cells,
+    Grammar.ByteDocument protocolBytes protocol ∧
+    reconstruct protocol chronology = some roster ∧
+    readOriginalRoster fossils = some observations ∧
+    reconstructValues protocol fossils = some terms ∧
+    originalCountCells fossils = some cells ∧
+    List.Forall₂ (fun input (row : OriginalCountRow) => row.SourceCells input) cells observations ∧
+    Consequences roster observations terms publication
+
+theorem FromOriginal.fossil_count_correspondence {pins protocolBytes contextBytes chronology fossils publication}
+    (verified : FromOriginal pins protocolBytes contextBytes chronology fossils publication) :
+    FossilCountCorrespondence protocolBytes chronology fossils publication := by
+  obtain ⟨protocol, _, roster, observations, terms, protocolSource, _, checked, conclusions⟩ := verified
+  obtain ⟨cells, decoded, sources⟩ := readOriginalRoster_sourceCells checked.fossilRoster
+  exact ⟨protocol, roster, observations, terms, cells, protocolSource, checked.dateRoster,
+    checked.fossilRoster, checked.countTerms, decoded, sources, conclusions⟩
+
 #print axioms CountBand.sound
 #print axioms replay_sound
 #print axioms original_observations
+#print axioms FromOriginal.fossil_count_correspondence
 
 end GeoLean.Statistics.E2EObservationReplay
