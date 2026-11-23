@@ -74,13 +74,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W45-A02-PARTITIONED-CHANGE-03",
-      "GL-W45-A02-PARTITIONED-CHANGE-03A"
+      "GL-W45-A02-PARTITIONED-CHANGE-04"
     ],
-    "exit_evidence": "Typed rejection or a sound original-byte certificate for one fixed interval, model, moment class, and scoped result.",
-    "procedure": "Decode the selected request, model, moment-class declaration, feasible witness, and result from original bytes. Bind host-measured identities, exact arithmetic and separate dual and numerical projection ceilings.",
-    "source": "lean/GeoLean/UQ/PartitionedDualSource.lean",
-    "task": "GL-W45-A02-PARTITIONED-CHANGE-04"
+    "exit_evidence": "Native accepted original certificates and audited original soundness, global bound and attaining optimum.",
+    "procedure": "Replay distinct original certificates for an attaining piecewise objective and a feasible measure with a nonzero gap. Confirm exact native upper, feasible value, gap and expanded bound against the requested ceilings.",
+    "source": "tests/lean/accept/PartitionedDual.lean",
+    "task": "GL-W45-A02-PARTITIONED-CHANGE-05"
   },
   "controls": {
     "endpoint_only_dual_with_updated_source_request_and_witness": "refused",
@@ -526,6 +525,48 @@
     "source_sha256": "sha256:584693b880e599e43ce7b8d45a24b032b2e94048b679e2a5e55a29caad8b4138",
     "statement": "The real piece selector agrees with the exact rational first retained cell. The common affine dual majorant checks the whole local residual including every applicable interior extremum, then integrates over every probability law on the complete region that has the registered moment and integrability. The numeric expansion is separate from the exact dual.",
     "task": "GL-W45-A02-PARTITIONED-CHANGE-02"
+  },
+  "partitioned_original_continuous_dual_replay": {
+    "audit": {
+      "GeoLean.UQ.PartitionedDualSource.Certificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PartitionedDualSource.Certificate.requested_global_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PartitionedDualSource.Certificate.requested_optimum": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c97e6204f996b98195593791b7c55b7e71feb979",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W45PartitionedDualSource.olean PROJECT/lean/GeoLean/UQ/PartitionedDualSource.lean",
+    "compiled_object_sha256": "sha256:8c462c12a09e5f841e8593d06a6a34575793fa463da54d2995676a8621bd327e",
+    "depends_on": [
+      "GL-W45-A02-PARTITIONED-CHANGE-03",
+      "GL-W45-A02-PARTITIONED-CHANGE-03A"
+    ],
+    "source": "lean/GeoLean/UQ/PartitionedDualSource.lean",
+    "source_sha256": "sha256:84f801902926440cd4a9da7be27f186d3154518cde1710526ec3f60e231866d5",
+    "statement": "Replay the request, continuous piecewise model, declared moment class, finite witness and report from bounded original bytes. Check host-measured role identities, interval and model scope, exact whole-cell inequalities, attained value, gap and a separate expanded output ceiling. Kernel results quantify over every probability law with the registered moment and imply optimality only at zero gap.",
+    "task": "GL-W45-A02-PARTITIONED-CHANGE-04"
   },
   "posterior": {
     "approximate_normalizer": "1",
