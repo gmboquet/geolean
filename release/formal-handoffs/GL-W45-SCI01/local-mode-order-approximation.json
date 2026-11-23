@@ -76,7 +76,7 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W45-SCI01-CHANGE-02E"
+      "GL-W45-SCI01-CHANGE-02F"
     ],
     "exit_evidence": "Accepted original mode law bridge with no additional free chronology, assay or solver target.",
     "procedure": "Finish bringing up the exact chronology dependencies and bind the verified numerical branch to the original labelled measure and exact mode/prior clock ordering.",
@@ -190,6 +190,29 @@
       "GeoLean.UQ.CoupledPosteriorOriginals.original_tie_integral",
       "GeoLean.UQ.CoupledPosteriorOriginals.Reconstruction.relation_sound",
       "GeoLean.UQ.CoupledHistoryOriginals.canonical_signal_continuous"
+    ]
+  },
+  "physical_posterior_dependency_validation": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "depends_on": [
+      "GL-W45-SCI01-CHANGE-02E"
+    ],
+    "scope": "Original accepted reconstruction entails the one- or two-dimensional chart before opening its numerical calculation. Physical posterior and order transport retain the same chart, named instruments and event signatures.",
+    "sources": {
+      "lean/GeoLean/UQ/CoupledPosteriorCanonical.lean": "sha256:1e370b9b92ae52057ada3c0d85a08c727ee05301534b46b5ca65dc1abd58486f",
+      "lean/GeoLean/UQ/CoupledPosteriorOriginals.lean": "sha256:0be47545470ff1cbdbf207771bdf48fcb64a80c0b2e3c9a6193a5e5adf06fc52",
+      "lean/GeoLean/UQ/CoupledPosteriorPhysicalMixture.lean": "sha256:992d01df8515df1cfaca269d5b7c035f6cb4d1198748292c2fa056a535a8909a",
+      "lean/GeoLean/UQ/CoupledPosteriorPhysicalOrder.lean": "sha256:12209e07adc88121c975bd531e0aac935967be5c223e108957d6941b15a1b94a"
+    },
+    "task": "GL-W45-SCI01-CHANGE-02F",
+    "validated_declarations": [
+      "GeoLean.UQ.CoupledPosteriorCanonical.exists_canonical",
+      "GeoLean.UQ.CoupledPosteriorPhysicalMixture.reconstructed_physical_posterior",
+      "GeoLean.UQ.CoupledPosteriorPhysicalOrder.reconstructed_physical_order"
     ]
   },
   "pinned_existence_and_boolean_api": {

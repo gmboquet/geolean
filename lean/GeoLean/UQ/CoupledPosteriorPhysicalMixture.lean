@@ -204,8 +204,7 @@ theorem reconstructed_physical_posterior {n request physicalModel wrapperPin tar
     (geometry : s.geometry = true) (weights : s.registeredWeightsOK = true) (lowers : s.worldMassLowersOK = true) :
     s.physicalPosteriorSound (requestWorld request recover) := by
   have dimension : n = 1 ∨ n = 2 := by
-    by_contra bad
-    simp [reconstruct,bad] at accepted
+    exact CoupledPosteriorOriginals.reconstruct_dimension accepted
   exact s.physical_posterior_sound _ dimension (original_roster_of_reconstruct accepted) geometry weights lowers
 
 #print axioms original_roster_of_reconstruct

@@ -68,8 +68,12 @@ private theorem lookup_original {n} {w : World n} (c : Instrument w) (cs : List 
     have distinct := List.nodup_cons.mp unique
     rcases List.mem_cons.mp member with rfl | later
     · simp
-    · have ne : d.name ≠ c.name := fun eq =>
-        distinct.1 (eq.symm ▸ List.mem_map_of_mem (f := fun v : Instrument w => v.name) later)
+    · have ne : d.name ≠ c.name := by
+        intro same
+        apply distinct.1
+        change d.name ∈ rest.map (fun v : Instrument w => v.name)
+        rw [same]
+        exact List.mem_map_of_mem (f := fun v : Instrument w => v.name) later
       simpa [ne] using ih distinct.2 later
 
 def byName {n} (w : World n) (name : String) : (Fin n → ℝ) → ℝ :=
