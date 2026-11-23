@@ -3037,9 +3037,13 @@ formal consumers and preserve original theorem statements and provenance.
   phased original survey route and derive the fixed cell-depth and
   extent comparisons from exact candidate, release and method lineage.
   [Replay procedure](proof-environment.md#flooding-r03-co-datum-observation)
-- `GL-W46-RSI03-CHANGE-20` uses GL-W46-RSI03-CHANGE-19. Replay bounded,
-  censored and missing original readings against the measured candidate,
-  with exact conditional covariance, depth and extent results.
+- `GL-W46-RSI03-CHANGE-20` uses GL-W46-RSI03-CHANGE-19. The exact
+  originals retain the repeated bed reading, bounded wet patch, censored
+  dry patch, missing patch, and conditional failure upper `1/10`.
+  Alpha depth passes, beta depth stays unresolved and extent is adverse.
+- `GL-W46-RSI03-CHANGE-21` uses GL-W46-RSI03-CHANGE-20. Exercise
+  original custody, scope, calibration, geometry, forecast and role
+  refusals under the installed proof model.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

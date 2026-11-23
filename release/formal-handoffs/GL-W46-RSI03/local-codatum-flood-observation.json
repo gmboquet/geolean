@@ -56,12 +56,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI03-CHANGE-19"
+      "GL-W46-RSI03-CHANGE-20"
     ],
-    "exit_evidence": "An original positive path with exact hand-computable bands and independent conditional risk accounting.",
-    "procedure": "Replay exact synthetic held-out originals with shared readings, a bounded wet patch, censored dry patch, missing patch, positive and singular covariance, and a scoped adverse result. Check the complete field lineage.",
+    "exit_evidence": "Typed controls refuse altered originals without weakening the measured run or admitted comparison.",
+    "procedure": "Exercise original adverse and altered variants at geometry, calibration, role, measured output, custody, alias, chronology, risk and completeness guards.",
     "source": "tests/lean/accept/CoDatumFloodReplay.lean",
-    "task": "GL-W46-RSI03-CHANGE-20"
+    "task": "GL-W46-RSI03-CHANGE-21"
   },
   "directed_field_comparison": {
     "audit": {
@@ -306,6 +306,167 @@
     "source_sha256": "sha256:0cb5ed9702f28abe4d8fdfea0cb49ed4ec5380d28b60ab09bbb3fc99e49f6a69",
     "statement": "The original observed run records exactly the preregistered plan and physical scope, and the selected original implementation, environment, input, workload, observer receipt and output. The checked original adoption precedes measured execution, and the output source is separate.",
     "task": "GL-W46-RSI03-CHANGE-08"
+  },
+  "original_survey_case": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.CheckedRelease.disjoint_public_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.CheckedResidualCovariance.variance_nonnegative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.CoDatum.contrast_eq": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.Comparison.rejection_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure.depth_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.PreparedSurvey.measured_lineage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.ResidualMeaning.contrast_variance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.joint_residual_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.projected_extent_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.projected_mean_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "9e7b16ccadb6b92455160f350c42f3dc3b13754c",
+    "command": "lake env lean -j 1 --tstack=65536 -o W46CoDatumFloodReplayFixture.olean tests/lean/accept/CoDatumFloodReplay.lean",
+    "depends_on": [
+      "GL-W46-RSI03-CHANGE-19"
+    ],
+    "diagnostic_sha256": "sha256:f12f40ec5e5d7ce00178c815dacb36b958edca9ab8fa3a3c1c5b7465f1d607e7",
+    "object_sha256": "sha256:91567367ee29bb8c5412b9de2fa6e692adb81570ab4fd67796d8f74cd3f6607e",
+    "scope": {
+      "adopted_pair": "The approved shared original bed reading covers both alpha supports once. The wet patch is bounded, the second has an upper-censored water height, and the beta water slot is explicitly missing.",
+      "alpha_depth": {
+        "decision": "within",
+        "error": [
+          "0",
+          "8/5"
+        ],
+        "observed": [
+          "1",
+          "31/10"
+        ]
+      },
+      "beta_depth": {
+        "decision": "unresolved",
+        "observed": [
+          "0",
+          null
+        ]
+      },
+      "extent": {
+        "decision": "rejected",
+        "error": [
+          "1",
+          "6"
+        ],
+        "observed": [
+          "2",
+          "6"
+        ]
+      },
+      "joint_risk": {
+        "conditional_success_lower": "9/10",
+        "distinct_events": 1,
+        "failure_upper": "1/10",
+        "role_uses": 2
+      },
+      "projected_depths": [
+        [
+          "5/2",
+          "11/2"
+        ],
+        [
+          "0",
+          "3/2"
+        ],
+        [
+          "0",
+          null
+        ]
+      ],
+      "signed_contrast_variances": [
+        "4",
+        "1",
+        "0"
+      ]
+    },
+    "source": "tests/lean/accept/CoDatumFloodReplay.lean",
+    "source_sha256": "sha256:011a061dcc65529adc0cf8b032eb890fbf8ede0c84df50fe49a17fb42c5220fd",
+    "task": "GL-W46-RSI03-CHANGE-20"
   },
   "paired_calibration_originals": {
     "audit": {
