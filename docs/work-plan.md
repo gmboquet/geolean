@@ -2355,9 +2355,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-LANG01-DISCOVERY-CHANGE-01` uses DISCOVERY-SIGNIFICANCE.
   The frozen hypotheses, nuisance and calibration roles determine the
   exact local or global roster and the authorized input chronology.
-- `GL-W44-LANG01-DISCOVERY-CHANGE-02` uses DISCOVERY-CHANGE-01. Bind
-  the exact tail event meanings, numerical enclosures and joint search
-  risk under every admitted nuisance value.
+- `GL-W44-LANG01-DISCOVERY-CHANGE-02` uses DISCOVERY-CHANGE-01. Each
+  admissible nuisance law preserves exact local tail arithmetic and the
+  complete registered union with once-charged event risk.
+- `GL-W44-LANG01-DISCOVERY-CHANGE-03` uses DISCOVERY-CHANGE-01 and
+  DISCOVERY-CHANGE-02. Separate anticipated detection, observed
+  calibrated significance, and original acquisition authority.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
