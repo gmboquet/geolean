@@ -3290,6 +3290,10 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI02-CHANGE-28` uses GL-W46-SCI02-CHANGE-26 and
   GL-W46-SCI02-CHANGE-27. Report incompatible original trials separately
   from empty shared support. Prove exactly when a supported band exists.
+- `GL-W46-SCI02-CHANGE-29` uses GL-W46-SCI02-CHANGE-28 and
+  GL-W46-SCI02-CHANGE-04. Require the packet's declared mixture interval
+  to match the recomputed calibration, and bind the normalized
+  original observation likelihood to that same shared fraction.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

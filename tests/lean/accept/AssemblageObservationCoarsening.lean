@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageCalibrationSupport
+import GeoLean.Validation.AssemblageCalibrationAssessment
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -346,6 +346,9 @@ private inductive LineageResult
       (endmembers interval support : ℚ × ℚ) (adverse : List String)
   | eventBatch (risk : ℚ) (events : List (List Call × CalibrationCounts × (ℚ × ℚ))) (adverse : List String)
   | mixtureSupport (support : ℚ × ℚ) (adverse : List String)
+  | calibrationSupported (support : ℚ × ℚ)
+  | calibrationEmpty (support : ℚ × ℚ)
+  | calibrationIncompatible (adverse : List String)
   deriving DecidableEq
 
 private inductive ReferenceAnalysis
@@ -354,7 +357,7 @@ private inductive ReferenceAnalysis
   | event
   | batch
   | support
-  deriving DecidableEq
+  | assessment
 
 private inductive AncestryControl
   | exact
@@ -657,13 +660,19 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
                               (risk := risk) joined selected.val selected.property valid.1 valid.2
                             return .eventReplay constraint.counts risk constraint.endmembers constraint.probabilityBand
                               (constraint.restrict (0, 1)) (joined.incompatible.map fun row => row.declared.trial)
-                          | some .batch | some .support =>
+                          | some .batch | some .support | some .assessment =>
                             match replayOriginalCalibrationBatch closure with
                             | .error reason => return .trialsRejected reason
                             | .ok batch =>
-                              if analysis = some .support then
+                              match analysis with
+                              | some .support =>
                                 return .mixtureSupport batch.mixtureSupport batch.incompatibleIds
-                              else
+                              | some .assessment =>
+                                match batch.assess with
+                                | .supported _ _ => return .calibrationSupported batch.mixtureSupport
+                                | .emptyBand _ _ => return .calibrationEmpty batch.mixtureSupport
+                                | .incompatible _ => return .calibrationIncompatible batch.incompatibleIds
+                              | _ =>
                                 let events := batch.events.map fun constraint =>
                                   (constraint.event.paths.map (fun path => path.calls[0]?.getD .unknown),
                                     constraint.counts, constraint.probabilityBand)
@@ -828,16 +837,21 @@ private def calibrationBatchReplay (bundle : BundleControl) : Option LineageResu
   | some (.eventBatch _ events ["reference"]) => events.length == 4
   | _ => false)
 
-private def calibrationSupportReplay (bundle : BundleControl) : Option LineageResult :=
+private def calibrationStudyReplay (bundle : BundleControl) (analysis : ReferenceAnalysis) : Option LineageResult :=
   let reference := if bundle = .replicatedPositive ∨ bundle = .replicatedUnreported then ReferenceControl.replicated
     else .exact
   lineageReplay .exact (some .exact) (some reference) (bundle := some bundle) (join := true)
-    (analysis := some .support)
+    (analysis := some analysis)
 
-#guard decide (calibrationSupportReplay .exact = some (.mixtureSupport (0, 1) []))
-#guard decide (calibrationSupportReplay .replicatedPositive = some (.mixtureSupport (0, 7171 / 8192) []))
-#guard decide (calibrationSupportReplay .replicatedUnreported = some (.mixtureSupport (1, 0) []))
-#guard decide (calibrationSupportReplay .impossiblePath = some (.mixtureSupport (0, 1) ["reference"]))
+#guard decide (calibrationStudyReplay .exact .support = some (.mixtureSupport (0, 1) []))
+#guard decide (calibrationStudyReplay .replicatedPositive .support = some (.mixtureSupport (0, 7171 / 8192) []))
+#guard decide (calibrationStudyReplay .replicatedUnreported .support = some (.mixtureSupport (1, 0) []))
+#guard decide (calibrationStudyReplay .impossiblePath .support = some (.mixtureSupport (0, 1) ["reference"]))
+
+#guard decide (calibrationStudyReplay .exact .assessment = some (.calibrationSupported (0, 1)))
+#guard decide (calibrationStudyReplay .replicatedPositive .assessment = some (.calibrationSupported (0, 7171 / 8192)))
+#guard decide (calibrationStudyReplay .replicatedUnreported .assessment = some (.calibrationEmpty (1, 0)))
+#guard decide (calibrationStudyReplay .impossiblePath .assessment = some (.calibrationIncompatible ["reference"]))
 
 #guard decide (upperTailNumerator 3 2 2 3 = 44)
 #guard decide (upperTail 3 0 2 3 = 1)
@@ -1016,5 +1030,8 @@ private def calibrationRiskSnapshot (assay : Assay) : List ℕ × ℚ :=
 #print axioms intersectCalibrationEvents_exact
 #print axioms CalibrationBatch.mixtureSupport_exact
 #print axioms CalibrationBatch.mixtureSupport_feasible
+#print axioms CalibrationAssessment.band_exact
+#print axioms CalibrationBatch.assess_supported_iff
+#print axioms CalibrationBatch.assess_fraction_iff
 
 end GeoLean.AssemblageObservationCoarseningFixture
