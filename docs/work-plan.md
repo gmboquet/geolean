@@ -3137,9 +3137,14 @@ formal consumers and preserve original theorem statements and provenance.
   Prove that intersected systematic ranges use the same signed bias.
   Retain each role and distinguish adverse and incomplete results.
 - `GL-W46-SCI01-CHANGE-19` uses GL-W46-SCI01-CHANGE-18. Construct each
-  control's entire checked alternative roster from the original reading,
-  retaining order, exact curve pins, roles and explicit absence. Prove
-  that the roster preserves every originally admitted choice.
+  control's entire checked alternative roster from the original release.
+  Preserve exact curve pins, order, roles, and a single choice for an
+  explicitly absent date. Verify the complete nonempty choice roster.
+- `GL-W46-SCI01-CHANGE-20` uses GL-W46-SCI01-CHANGE-19. Verify the
+  registered group order and enumerate its finite product of choice
+  rosters under an explicit cap checked before expansion. Prove that
+  the traversal covers the exact branches and retain cap refusals and
+  incomplete or adverse branches.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

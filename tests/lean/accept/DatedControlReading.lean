@@ -1,4 +1,4 @@
-import GeoLean.Validation.DatedControlGroupSystematic
+import GeoLean.Validation.DatedControlGroupAlternatives
 import Lean.Data.Json
 
 namespace GeoLean.DatedControlReadingFixture
@@ -294,11 +294,13 @@ private inductive GroupResult
   | checked (role : DateRole) (decision : GroupDecision)
   | rowRejected (reason : GroupRowFailure)
   | groupRejected (reason : GroupFailure)
+  | alternatives (choices : List (DateRole × Option (String × SourceIndex)))
   deriving DecidableEq
 
 private def groupReplay (mechanism : Document) (evidence : List Document)
     (selection : Option (String × SourceIndex)) (present : Bool := true) (parameter : ℚ := 0)
-    (count : ℕ := 1) (group : SourceIndex := control.systematicGroup) : Option GroupResult := do
+    (count : ℕ := 1) (group : SourceIndex := control.systematicGroup) (allModes : Bool := false) :
+    Option GroupResult := do
   let selectedControl := {control with mechanism := mechanism.measured}
   let originalStudy := studyDocument selectedControl
   let selected : StudySelection := ⟨originalStudy.measured, scope, 10⟩
@@ -313,6 +315,12 @@ private def groupReplay (mechanism : Document) (evidence : List Document)
   let reading ← (checkDate permit basis raw).toOption
   let adopted ← (checkMechanism scope selectedControl 10 mechanism evidence {bytes := 65536}).toOption
   let horizon ← (checkHorizon scope selectedControl.location archiveDocument locationDocument).toOption
+  if allModes then
+    let domain := horizon.projected.parameterSupport
+    if supported : domain.1 ≤ parameter ∧ parameter ≤ domain.2 then
+      let choices := reading.groupAlternatives permit basis rfl adopted horizon parameter supported
+      return .alternatives (choices.map fun row => (row.control.role, row.modeIdentity))
+    else return .rowRejected .outsideArchive
   match selectGroupRow permit basis reading rfl adopted horizon parameter selection with
   | .error reason => return .rowRejected reason
   | .ok row =>
@@ -345,6 +353,12 @@ private def inSituOriginal := mechanismOriginal "in-situ" []
 #guard decide (groupReplay inSituOriginal [warrant] alternateIdentity true 0 0 = some (.groupRejected .absentGroup))
 #guard decide (intersectRanges [(-7, -6), (-6, -4), (-8, -3)] = some (-6, -6))
 #guard decide (intersectRanges [(-7, -6), (-5, -4)] = some (-5, -6))
+#guard decide (groupReplay inSituOriginal [warrant] none (allModes := true) =
+  some (.alternatives [(.independent, alternateIdentity), (.independent, primaryIdentity)]))
+#guard decide (groupReplay inSituOriginal [warrant] none false (allModes := true) =
+  some (.alternatives [(.independent, none)]))
+#guard decide (groupReplay inSituOriginal [warrant] none true 3 (allModes := true) =
+  some (.rowRejected .outsideArchive))
 
 #print axioms DatePermit.independent_time
 #print axioms VerifiedDate.registered_mode
@@ -365,5 +379,8 @@ private def inSituOriginal := mechanismOriginal "in-situ" []
 #print axioms CheckedGroup.overlap_exact
 #print axioms CheckedGroup.possible_sound
 #print axioms CheckedGroup.adverse_sound
+#print axioms DateReadout.groupAlternatives_identities
+#print axioms DateReadout.groupAlternatives_control
+#print axioms DateReadout.modeIdentities_nonempty
 
 end GeoLean.DatedControlReadingFixture

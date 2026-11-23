@@ -113,12 +113,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI01-CHANGE-18"
+      "GL-W46-SCI01-CHANGE-19"
     ],
-    "exit_evidence": "A nonempty canonical alternative list for each exact original control, with a proof that the verified choice roster is neither broadened nor narrowed.",
-    "procedure": "From each original checked date readout and mechanism, construct every eligible GroupRow from its full verified material-mode roster. Retain one explicit missing choice for an absent release and preserve mixed alternatives. Prove that all chosen identities are exactly the original roster in its order. Keep common-parameter, role and publication pins for each row.",
-    "source": "lean/GeoLean/Validation/DatedControlGroupAlternatives.lean",
-    "task": "GL-W46-SCI01-CHANGE-19"
+    "exit_evidence": "Each original branch appears in order within the admitted bounded traversal, with one common-coordinate correction decision or explicit nonqualification for an incomplete traversal.",
+    "procedure": "Enumerate the canonical finite product of the exact checked per-control mode rosters in one group. Validate the full registered group order and apply an explicit verifier-selected cap before expanding the product. Prove membership equivalence and preserve incomplete or adverse branches. A cap refusal or incomplete branch cannot imply rejection of the group.",
+    "source": "lean/GeoLean/Validation/DatedControlGroupCombinations.lean",
+    "task": "GL-W46-SCI01-CHANGE-20"
   },
   "deposition_mechanism": {
     "audit": {
@@ -514,6 +514,60 @@
     "source_sha256": "sha256:3b3825b94d21e416d4a2c9088a757e1a813351ce83f64f0d61acfaa63a3746c9",
     "statement": "The opening uses the exact selected before-release epoch original, admitted axis convention, specimen/control/location and shared group. Each calibration alternative has exact source curve and separate proof roots for laboratory, reservoir and systematic bands, retained in original mode order.",
     "task": "GL-W46-SCI01-CHANGE-08"
+  },
+  "original_group_mode_rosters": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.DateReadout.groupAlternatives_control": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.DateReadout.groupAlternatives_identities": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.DateReadout.modeIdentities_nonempty": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d54b6b8e668e17ddcd929aa3b200ca142e9336b1",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlGroupAlternatives.olean PROJECT/lean/GeoLean/Validation/DatedControlGroupAlternatives.lean",
+    "compiled_object_sha256": "sha256:434ed12300f130b2150bb0a73503a62dd35bffdf91a89a96913e2e289bdfa5cd",
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-18"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:26b39286cde1d531501452ea7c4a84584cc43c4d1e56de7e6519666da87c00d3",
+      "diagnostic_sha256": "sha256:0397b2b04bb2bb264edf3e56b6be2fc0a3f1edf03d3b6d283f2ed248be18bbfa",
+      "new_cases": [
+        "original order, exact curve pins and independent role",
+        "one explicit absent choice",
+        "choice roster refused outside the registered archive support"
+      ],
+      "passed_controls": 58,
+      "printed_audits": 22,
+      "source": "tests/lean/accept/DatedControlReading.lean",
+      "source_sha256": "sha256:8aa5a85f23a7db96d5f4e51f385cf10cd1ef23900b55595b6d84d4844965a630"
+    },
+    "source": "lean/GeoLean/Validation/DatedControlGroupAlternatives.lean",
+    "source_sha256": "sha256:caf875d43cccf87163c470afb477741f3891923ec6835d38e4141786b147cad6",
+    "statement": "From one exact checked release entry and its registered control, the canonical alternatives include all admitted original mode identities in the exact reading order. Every row stays bound to its original control and role. A date explicitly absent in the release retains one absent choice. The original mode roster is nonempty.",
+    "task": "GL-W46-SCI01-CHANGE-19"
   },
   "original_mixture_support": {
     "audit": {
