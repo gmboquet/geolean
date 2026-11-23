@@ -2808,9 +2808,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-A03-CHANGE-03` uses GL-W46-A03-CHANGE-02. The exact
   independently scoped warrants supply each changed stage's type and
   radius. Original source digests are used once.
-- `GL-W46-A03-CHANGE-04` uses GL-W46-A03-CHANGE-03. Interpret each
-  warrant on the same candidate and physical quantity. An unchanged
-  original profile contributes no discrepancy change.
+- `GL-W46-A03-CHANGE-04` uses GL-W46-A03-CHANGE-03. Interpret the
+  exact scoped warrants and derive the conditional target bound on the
+  original candidate and corresponding physical quantity.
+- `GL-W46-A03-CHANGE-05` uses GL-W46-A03-CHANGE-04. Decode original
+  quantity, scope, evidence and warrant identities under bounded inputs.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
