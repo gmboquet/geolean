@@ -1952,8 +1952,8 @@
     "lean/GeoLean/UQ/CalibratedOrderMeasure.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedOrderMeasure.lean",
       "upstream_sha256": "a4d4c8a07d8d1e4996ca15f8ff5e10ff867bd0116b5f48c16292aa8e83d2c56b",
-      "standalone_sha256": "7ce171e8ddd117bbe6d26fc280aa06432db081e9aaf03a662e914251f0c16b63",
-      "adaptation": "Use the pinned Lean Boolean conjunction equivalence."
+      "standalone_sha256": "54b6920bd3631950fbfc061f08da5d1be43a5a2fd7b7c06524157828d70d912a",
+      "adaptation": "Use the pinned Lean Boolean conjunction equivalence. Check the four analytic order parts over the original likelihood integral."
     },
     "lean/GeoLean/UQ/CalibratedPolygonPosterior.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPolygonPosterior.lean",
@@ -1982,7 +1982,8 @@
     "lean/GeoLean/UQ/CalibratedPosteriorSensors.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPosteriorSensors.lean",
       "upstream_sha256": "edf027dc06d69c0ba8030519be214b80879a041f029f1902658e1c5c1eb9c8ad",
-      "standalone_sha256": "be2bf4e2f04d36bf36ee63c1c694da1541d3abddd4a36335cfa6b9f9d0c1a816"
+      "standalone_sha256": "64390d4c7e00bc6af13a410eb15298bacecd18e6687ca4838aa8954acf7f655f",
+      "adaptation": "Normalize Fin 2 indices in the original affine sensor equality."
     },
     "lean/GeoLean/UQ/CalibratedPosteriorStudy.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPosteriorStudy.lean",
@@ -2309,7 +2310,8 @@
     "lean/GeoLean/UQ/CoupledHistoryBilinear.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryBilinear.lean",
       "upstream_sha256": "25a40aad8a0eb018ec55a02e6c4e13911f4f0cbedf389eca95da2ff9d857efd2",
-      "standalone_sha256": "7b622ca5e497283e6cd1aebab23c634bd34acea8fa9213e342f31eedc3de74f6"
+      "standalone_sha256": "4e1b4f4be52e0b607f0f380fc138e5fd17337dd5d23e9b3b9973b84001c147af",
+      "adaptation": "Resolve the exact case-dependent real casts in the coupled product forcing."
     },
     "lean/GeoLean/UQ/CoupledHistoryConflict.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryConflict.lean",

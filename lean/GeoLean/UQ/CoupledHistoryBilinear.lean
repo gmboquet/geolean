@@ -110,7 +110,8 @@ private theorem Lift.aux_rhs (q : Lift l s) (z : Fin n → ℝ) (Y : ℝ → Fin
       (if j = s.left then ((s.forcing s.right).base : ℝ) * q.project Y t j else 0) +
       (if j = s.right then ((s.forcing s.left).base : ℝ) * q.project Y t j else 0) := by
     rw [q.matrixAP]
-    by_cases hl : j = s.left <;> by_cases hr : j = s.right <;> simp [hl,hr,Lift.project,add_mul]
+    by_cases hl : j = s.left <;> by_cases hr : j = s.right <;>
+      simp [hl, hr, Lift.project, add_mul, apply_ite (fun q : ℚ => (q : ℝ)), ite_mul]
   unfold Law.physicalRhs
   rw [q.split_sum]
   simp [row,Finset.sum_add_distrib,q.matrixAA,q.forcingAux,Form.value,AffineFeasibility.entry]

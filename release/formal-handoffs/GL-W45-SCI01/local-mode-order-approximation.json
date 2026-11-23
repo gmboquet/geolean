@@ -76,7 +76,7 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W45-SCI01-CHANGE-02C"
+      "GL-W45-SCI01-CHANGE-02D"
     ],
     "exit_evidence": "Accepted original mode law bridge with no additional free chronology, assay or solver target.",
     "procedure": "Finish bringing up the exact chronology dependencies and bind the verified numerical branch to the original labelled measure and exact mode/prior clock ordering.",
@@ -237,6 +237,28 @@
     "remaining_domain_inputs": [
       "Approved original chronology and cross-world priors, physics, fitted proxy and fossil observation sources, plus the actual numerical approximation and its signed error warrant.",
       "Independent target and custody approval for any application to the live study."
+    ]
+  },
+  "sensor_order_and_product_dependencies": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "depends_on": [
+      "GL-W45-SCI01-CHANGE-02C"
+    ],
+    "scope": "Use the previously authored scientific statements with exact checked finite indices, order partitions, calibrated likelihood and product lifts.",
+    "sources": {
+      "lean/GeoLean/UQ/CalibratedOrderMeasure.lean": "sha256:54b6920bd3631950fbfc061f08da5d1be43a5a2fd7b7c06524157828d70d912a",
+      "lean/GeoLean/UQ/CalibratedPosteriorSensors.lean": "sha256:64390d4c7e00bc6af13a410eb15298bacecd18e6687ca4838aa8954acf7f655f",
+      "lean/GeoLean/UQ/CoupledHistoryBilinear.lean": "sha256:4e1b4f4be52e0b607f0f380fc138e5fd17337dd5d23e9b3b9973b84001c147af"
+    },
+    "task": "GL-W45-SCI01-CHANGE-02D",
+    "validated_declarations": [
+      "GeoLean.UQ.CalibratedPosteriorSensors.original_fitted_readings",
+      "GeoLean.UQ.CalibratedOrderMeasure.integrate_uniform_order_regions",
+      "GeoLean.UQ.CoupledHistoryBilinear.Lift.canonical"
     ]
   },
   "task": "GL-W45-SCI01-SCOPE"

@@ -27,7 +27,10 @@ def sensorOf {n : Nat} {box : Fin n → Band} {centered : Bool}
 
 theorem real_form (r : ContinuousForwardOriginals.Response) (x : Fin 2 → ℝ) :
     (form r).realValue x = CalibratedHistoryOriginals.signal r x := by
-  simp only [form, Form.realValue, CalibratedHistoryOriginals.signal, AffineProjection.value, Fin.sum_univ_two]
+  have zeroIndex : ((0 : Fin 2) : ℕ) = 0 := rfl
+  have oneIndex : ((1 : Fin 2) : ℕ) = 1 := rfl
+  simp only [form, Form.realValue, CalibratedHistoryOriginals.signal, AffineProjection.value, Fin.sum_univ_two,
+    zeroIndex, oneIndex]
   ring
 
 /-- An original physical channel supplies a realized reading for the

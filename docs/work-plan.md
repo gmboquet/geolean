@@ -2638,7 +2638,9 @@ formal consumers and preserve original theorem statements and provenance.
   likelihood proofs under the pinned compiler.
 - `GL-W45-SCI01-CHANGE-02C` uses GL-W45-SCI01-CHANGE-02B. Restore
   original coupled trajectory existence and the pinned conjunction API.
-- `GL-W45-SCI01-CHANGE-02` uses GL-W45-SCI01-CHANGE-02C. Tie the
+- `GL-W45-SCI01-CHANGE-02D` uses GL-W45-SCI01-CHANGE-02C. Restore
+  the calibrated sensor, order integration and coupled product proofs.
+- `GL-W45-SCI01-CHANGE-02` uses GL-W45-SCI01-CHANGE-02D. Tie the
   projection to the original labelled mixture, prior and clock pair.
 
 - `GL-W45-SCI01-APPROXIMATION-ARITHMETIC` uses GL-W45-SCI01-CHANGE-01.

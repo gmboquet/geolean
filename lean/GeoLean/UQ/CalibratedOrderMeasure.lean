@@ -157,7 +157,8 @@ private theorem indicator_integral_congr {μ : Measure (Coordinates 2)} {a b : S
   filter_upwards [agree] with x same
   by_cases hx : x ∈ a
   · simp [hx,same.mp hx]
-  · simp [hx,fun h => hx (same.mpr h)]
+  · have outside : x ∉ b := fun h => hx (same.mpr h)
+    simp [hx, outside]
 
 private theorem normalized_inside {b : Band} {q : ℝ} {area : ℚ} (positive : 0 < area)
     (bound : ProxyCalibration.inside b q) :
@@ -221,7 +222,8 @@ private theorem split_sound (base : Region) (verified : base.verified = true)
       (∫ x in domain base.rows, eventSet.indicator likelihood x) ∧
     ProxyCalibration.inside (replayTotals cells BandReplay.complement)
       (∫ x in domain base.rows, eventSetᶜ.indicator likelihood x) at truth
-  rw [left,right] at truth
+  rw [left, right] at truth
+  dsimp only
   intro p
   cases p with
   | all =>
@@ -343,10 +345,11 @@ theorem integrate_uniform_order_regions (prior : Region) (priorChecked : prior.v
       exact actual.mono fun _ h => h.not
     dsimp only
     rw [evidence,sides.1,sides.2]
-    exact ⟨by simpa only [Set.indicator_univ] using enclose .all univ MeasurableSet.univ
-      (Filter.Eventually.of_forall (fun _ => Iff.rfl)),
-      enclose _ _ (selection_measurable d lag) actual,
+    refine ⟨?_, enclose _ _ (selection_measurable d lag) actual,
       enclose _ _ (selection_measurable d lag).compl omitted⟩
+    have all := enclose .all univ MeasurableSet.univ
+      (Filter.Eventually.of_forall (fun _ => Iff.rfl))
+    simpa only [Set.indicator_univ] using all
 
 theorem integrate_uniform_order (base : Region) (target : Response) (event : Band) (registered : List Sensor)
     (lag : Form) {out : Integrated}
