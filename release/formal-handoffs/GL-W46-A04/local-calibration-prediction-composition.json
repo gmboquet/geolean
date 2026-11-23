@@ -1,14 +1,44 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-A04-CHANGE-02"
+      "GL-W46-A04-CHANGE-03"
     ],
-    "exit_evidence": "Typed scoped registration and an exact disjointness theorem on original support and systematic dependence identities.",
-    "procedure": "Freeze the exact enrollment, selection rule, calibration and held-out block rosters and disjoint dependence groups. Match one forecast and one adopted observation per enrolled held-out block without borrowing calibration originals or coarsening outside scope.",
-    "source": "lean/GeoLean/Validation/CalibrationPredictionPartition.lean",
-    "task": "GL-W46-A04-CHANGE-03"
+    "exit_evidence": "Bounded original-source selection and release replay with named chronology and source-retention theorems.",
+    "procedure": "Reopen the selected original study, held-out release and per-block forecast and observation metadata. Check exact scope and role identities and that prospectively selected forecasts were frozen before independent observations became available. Bind metadata to raw original role sources.",
+    "source": "lean/GeoLean/Validation/CalibrationPredictionOriginals.lean",
+    "task": "GL-W46-A04-CHANGE-04"
   },
   "format": "geolean-local-development-handoff/1",
+  "frozen_calibration_and_held_out_partitions": {
+    "audit": {
+      "GeoLean.Validation.CalibrationPredictionPartition.Certificate.every_trial": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionPartition.Certificate.separated_originals": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "8336994bd8e35359791f4156a6abb108b6f72514",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CalibrationPredictionPartition.olean PROJECT/lean/GeoLean/Validation/CalibrationPredictionPartition.lean",
+    "compiled_object_sha256": "sha256:a6e618ea0cab0f021b49b651a5087be1f66f7742d49a59c204fe4827e5b1689b",
+    "depends_on": [
+      "GL-W46-A04-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Validation/CalibrationPredictionPartition.lean",
+    "source_sha256": "sha256:a8726ce15488184e55ed0106b024506b05d8e987cd60d6b0d51016843dc81032",
+    "statement": "The ordered held-out release retains every enrolled forecast and physical block from the selected study. Distinct calibration and held-out sources, physical supports, bias groups and dependence sources prevent evidential reuse across roles. Each released observation identity appears once.",
+    "task": "GL-W46-A04-CHANGE-03"
+  },
   "joint_empirical_risk_with_physical_bound": {
     "audit": {
       "GeoLean.Validation.CalibratedPredictionRisk.Application.success_measurable": {
