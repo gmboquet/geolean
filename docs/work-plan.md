@@ -2572,6 +2572,12 @@ formal consumers and preserve original theorem statements and provenance.
   remains open.
   [Replay procedure](proof-environment.md#continuous-posterior-and-global-dual)
   · [Development handoff](../release/formal-handoffs/GL-W45-A02/local-continuous-uq.json)
+- `GL-W45-A02-PARTITIONED-SCOPE` selects an exact continuous interval
+  with an ordered piecewise quadratic objective and a fixed moment law.
+  The existing continuous posterior remains a separate scoped proof.
+  [Partitioned global bound task register](../release/formal-handoffs/GL-W45-A02/local-continuous-uq.json)
+- `GL-W45-A02-PARTITIONED-CHANGE-01` uses PARTITIONED-SCOPE. Prove closed
+  real-domain coverage and require exact seam and piece originals.
 - `GL-W45-A03` selects the exact UQ theorem profile from the original
   request and carries the checked law and evidence premises through the
   receipt. Owned replays distinguish conditional posterior transport,
