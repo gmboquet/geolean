@@ -33,11 +33,11 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W45-PIL01-CHANGE-09"
+      "GL-W45-PIL01-CHANGE-10"
     ],
-    "exit_evidence": "Observed typed rejection of the original negative and stale inputs.",
-    "procedure": "Add original omissions and substituted scopes, late changes to width limits, invented evidence and false status controls. Exercise both arithmetic and cross-source rejection boundaries.",
-    "task": "GL-W45-PIL01-CHANGE-10"
+    "exit_evidence": "Pinned standalone report inventory, observed proof audits and explicit prerequisites for authentic handoff.",
+    "procedure": "Independently recompute the branch risks, exact per-scope width and chronology probabilities from original bytes. Check every request and refusal identity, record proof and full suite evidence, and carry the domain adoption premises forward.",
+    "task": "GL-W45-PIL01-LOCAL-AUDIT"
   },
   "exact_pilot_roster": {
     "audit": {
@@ -209,6 +209,39 @@
     "source": "tests/lean/accept/CoupledModeApproximationSource.lean",
     "source_sha256": "sha256:2751c18e9ee8da5e858a683922257ad7d78992e881359b84d162cff7aede6d39",
     "task": "GL-W45-PIL01-CHANGE-09"
+  },
+  "pilot_original_refusal_controls": {
+    "audit": {
+      "GeoLean.W45ModeFixture.PilotUtility.frozen_width_is_adverse_even_with_sufficient_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.W45ModeFixture.checked_certain_order_is_on_the_retained_mode": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "873da601eb543c39bfc4b5a8983bdad89e73ef04",
+    "command": "lake env lean -j 1 --tstack=65536 -o W45PilotUtilityControlsFixture.olean tests/lean/accept/CoupledModeApproximationSource.lean",
+    "depends_on": [
+      "GL-W45-PIL01-CHANGE-09"
+    ],
+    "diagnostic_sha256": "sha256:233d3bb1cc4255531fd173b7f9a00d878039955a462608c3f2bee48103f64247",
+    "object_sha256": "sha256:4c98857e2ac758aa255fa884160a48f9c45cf34211f6b6c47962d86975deac37",
+    "scope": "Fifteen typed refusal guards cover removed and reordered rows, a relaxed original criterion, repeated or omitted branch, forged per-row and family decisions, changed original linkage, invented width and coverage, an unrelated posterior interval, an unresolved substitute, a foreign original direction and one omitted shared forward member.",
+    "source": "tests/lean/accept/CoupledModeApproximationSource.lean",
+    "source_sha256": "sha256:2c91723a00dac468ceb2525a4f648e23d40dfb060c949932d2aec7074f9a6b5c",
+    "task": "GL-W45-PIL01-CHANGE-10"
   },
   "registered_branch_execution": {
     "audit": {
