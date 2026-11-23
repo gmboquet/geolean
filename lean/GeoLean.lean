@@ -74,6 +74,9 @@ import GeoLean.Statistics.PredictableSequenceSource
 import GeoLean.Statistics.SplitConformalSource
 import GeoLean.Statistics.StatisticalProcedureSource
 import GeoLean.Statistics.StatisticalProgramReplay
+import GeoLean.Statistics.InferenceConditionedSource
+import GeoLean.Statistics.InferenceEvidenceSource
+import GeoLean.Statistics.InferenceSearchSource
 import GeoLean.Statistics.RegisteredJointConfirmation
 import GeoLean.Statistics.E2EObservationReplay
 import GeoLean.Statistics.UniformUnit

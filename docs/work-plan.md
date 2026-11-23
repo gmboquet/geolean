@@ -2330,8 +2330,13 @@ formal consumers and preserve original theorem statements and provenance.
   original evidence retains the exact population, protected rows, pooled
   study lineage and registered comparison.
 - `GL-W44-LANG01-INFERENCE-CHANGE-15` uses INFERENCE-CHANGE-10 through
-  INFERENCE-CHANGE-13. Bind original optimization and streaming results
-  to the exact native candidate, cutoff and scientific proposition.
+  INFERENCE-CHANGE-13. The original optimization verdict retains its
+  exact global or feasible peer evidence. The stream result binds
+  the exact finite cutoff, trace, stopping and issuance.
+- `GL-W44-LANG01-INFERENCE-CHANGE-16` uses INFERENCE-CHANGE-04,
+  INFERENCE-CHANGE-06 and INFERENCE-CHANGE-13. Replay exact reference
+  posterior, proposal, inversion and identified-set original documents
+  with exact mathematical positives and scoped negative controls.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
