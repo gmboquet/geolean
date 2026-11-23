@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageCalibratedOriginalReplay
+import GeoLean.Validation.AssemblageCalibratedLikelihood
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -105,8 +105,8 @@ private def crossEvents := calibrationEvents ["tax-a", "tax-b"] crossTaxonRespon
 #guard decide (((.taxonCall 1 .positive : CalibrationSelector).paths crossTaxonResponse) ∈ crossEvents)
 #guard crossEvents.length == 7
 
-private def packetOriginal (firstCall secondCall : String) : String :=
-  (r#"{"format": "scicert-joint-assemblage-likelihood/0.1", "assay": "# ++ assayOriginal ++ r#",
+private def packetOriginal (firstCall secondCall : String) (assayText : String := assayOriginal) : String :=
+  (r#"{"format": "scicert-joint-assemblage-likelihood/0.1", "assay": "# ++ assayText ++ r#",
     "history_source": "sha256:0000000000000000000000000000000000000000000000000000000000000005",
     "observation": {
       "source": "sha256:0000000000000000000000000000000000000000000000000000000000000006",
@@ -216,9 +216,9 @@ private def withAcquisition {α : Type} (call originalReading originalAssay : St
     (project : ∀ {selection packet evidence limits}
       (replay : CheckedOriginalReplay selection packet evidence limits) {assayPin assayOriginal},
       CheckedAcquisition replay assayPin assayOriginal → α) (reference : Option ReferenceFixtureInput := none)
-    (calibrationClaim : Option (String × String) := none) :
+    (calibrationClaim : Option (String × String) := none) (packetAssay : String := assayOriginal) :
     Option (Except AcquisitionFailure α) := do
-  let packetText := packetOriginal call "negative"
+  let packetText := packetOriginal call "negative" packetAssay
   let packetText := match calibrationClaim with
     | none => packetText
     | some (lower, upper) => packetText.replace "[\"1/2\", \"7/8\"]" (toJson [lower, upper]).compress
@@ -354,6 +354,7 @@ private inductive LineageResult
   | calibrationEmpty (support : ℚ × ℚ)
   | calibrationIncompatible (adverse : List String)
   | calibrated (support : ℚ × ℚ) (conditioning : ℚ)
+  | likelihoodEndpoints (lower upper : LikelihoodPoint)
   | calibrationRejected (reason : CalibratedOriginalFailure)
   deriving DecidableEq
 
@@ -365,6 +366,7 @@ private inductive ReferenceAnalysis
   | support
   | assessment
   | calibrated
+  | likelihood
 
 private inductive AncestryControl
   | exact
@@ -586,9 +588,10 @@ private def referenceBundle (check : BundleControl) : ReferenceOriginals :=
 private def lineageReplay (check : LineageControl) (ancestry : Option AncestryControl := none)
     (reference : Option ReferenceControl := none) (stream : Option (ReferenceStage × StreamControl) := none)
     (bundle : Option BundleControl := none) (join : Bool := false) (analysis : Option ReferenceAnalysis := none)
-    (calibrationClaim : Option (String × String) := none) :
+    (calibrationClaim : Option (String × String) := none) (observationCall : String := "positive")
+    (assayText : String := assayOriginal) :
     Option LineageResult := do
-  let heldText := acquisitionOriginal "positive"
+  let heldText := acquisitionOriginal observationCall
   let held : AcquisitionOriginals := ⟨measured "6" heldText, measured "7" "held specimen genealogy"⟩
   let fittingGenealogy := match check with
     | .reusedGenealogy => held.genealogy
@@ -608,8 +611,8 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
     | .exposedSource => ⟨[held.genealogy.measured], []⟩
     | .exposedFamily => ⟨[], ["held-deposit"]⟩
     | _ => ⟨[], []⟩
-  let result ← withAcquisition "positive" heldText assayOriginal (reference := reference.map referenceInput)
-    (calibrationClaim := calibrationClaim)
+  let result ← withAcquisition observationCall heldText assayText (reference := reference.map referenceInput)
+    (calibrationClaim := calibrationClaim) (packetAssay := assayText)
     fun {_ _ _ limits} replay {assayPin _} acquisition => do
       let register ← (fixtureRegister (registerOriginal "withheld") assayPin limits).toOption
       let selected ← (registerAcquisition register acquisition).toOption
@@ -687,11 +690,15 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
                                     constraint.counts, constraint.probabilityBand)
                                 return .eventBatch (calibrationPerBoundRisk result.plan.val.risk batch.events.length)
                                   events batch.incompatibleIds
-                          | some .calibrated =>
+                          | some .calibrated | some .likelihood =>
                             match checkCalibratedOriginal closure with
                             | .error reason => return .calibrationRejected reason
                             | .ok calibrated =>
-                              return .calibrated calibrated.batch.mixtureSupport replay.result.conditioningMass
+                              match analysis with
+                              | some .likelihood =>
+                                let points := calibrated.likelihoodEndpoints
+                                return .likelihoodEndpoints points.1 points.2
+                              | _ => return .calibrated calibrated.batch.mixtureSupport replay.result.conditioningMass
                           | none =>
                             let snapshot := joined.rows.map fun row =>
                               (row.declared.trial, row.truth.row.reading.truthMask, row.physical.row.reading.preservedMask,
@@ -852,11 +859,12 @@ private def calibrationBatchReplay (bundle : BundleControl) : Option LineageResu
   | _ => false)
 
 private def calibrationStudyReplay (bundle : BundleControl) (analysis : ReferenceAnalysis)
-    (claim : Option (String × String) := none) : Option LineageResult :=
+    (claim : Option (String × String) := none) (observationCall : String := "positive")
+    (assayText : String := assayOriginal) : Option LineageResult :=
   let reference := if bundle = .replicatedPositive ∨ bundle = .replicatedUnreported then ReferenceControl.replicated
     else .exact
   lineageReplay .exact (some .exact) (some reference) (bundle := some bundle) (join := true)
-    (analysis := some analysis) (calibrationClaim := claim)
+    (analysis := some analysis) (calibrationClaim := claim) (observationCall := observationCall) (assayText := assayText)
 
 #guard decide (calibrationStudyReplay .exact .support = some (.mixtureSupport (0, 1) []))
 #guard decide (calibrationStudyReplay .replicatedPositive .support = some (.mixtureSupport (0, 7171 / 8192) []))
@@ -878,6 +886,23 @@ private def calibrationStudyReplay (bundle : BundleControl) (analysis : Referenc
   some (.calibrationRejected (.emptySupport (1, 0))))
 #guard decide (calibrationStudyReplay .impossiblePath .calibrated =
   some (.calibrationRejected (.incompatibleTrials ["reference"])))
+
+private def zeroLowerAssay : String :=
+  (assayOriginal.replace r#""1/2", "1/4""# r#""0/1", "1/4""#).replace
+    r#""1/4", "1/2""# r#""3/4", "1/2""#
+
+#guard decide (calibrationStudyReplay .exact .likelihood (some ("0/1", "1/1")) =
+  some (.likelihoodEndpoints ⟨0, 3 / 8, 1 / 8, 3 / 16, 1 / 16⟩ ⟨1, 3 / 16, 1 / 16, 3 / 32, 1 / 32⟩))
+#guard decide (calibrationStudyReplay .replicatedPositive .likelihood (some ("0/1", "7171/8192")) =
+  some (.likelihoodEndpoints ⟨0, 3 / 8, 1 / 8, 3 / 16, 1 / 16⟩
+    ⟨7171 / 8192, 27639 / 131072, 9213 / 131072, 27639 / 262144, 9213 / 262144⟩))
+#guard decide (calibrationStudyReplay .exact .likelihood (some ("0/1", "1/1")) "unknown" =
+  some (.likelihoodEndpoints ⟨0, 1, 1, 1 / 2, 1 / 2⟩ ⟨1, 1, 1, 1 / 2, 1 / 2⟩))
+#guard (match calibrationStudyReplay .exact .likelihood (some ("0/1", "1/1")) "positive" zeroLowerAssay with
+  | some (.likelihoodEndpoints lower upper) =>
+    decide (lower.conditioning = 0 ∧ upper.conditioning = 1 / 8) &&
+      !lower.positiveConditioning && upper.positiveConditioning
+  | _ => false)
 
 #guard decide (upperTailNumerator 3 2 2 3 = 44)
 #guard decide (upperTail 3 0 2 3 = 1)
@@ -1061,5 +1086,10 @@ private def calibrationRiskSnapshot (assay : Assay) : List ℕ × ℚ :=
 #print axioms CalibrationBatch.assess_fraction_iff
 #print axioms checkCalibratedOriginal
 #print axioms CheckedCalibratedOriginal.normalized_at_registered_fraction
+#print axioms assemblageLikelihood_affine
+#print axioms historyLikelihood_affine
+#print axioms likelihoodAt_affine
+#print axioms conditioningAt_affine
+#print axioms likelihoodAt_registered
 
 end GeoLean.AssemblageObservationCoarseningFixture
