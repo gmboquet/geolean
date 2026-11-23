@@ -118,6 +118,19 @@ theorem execution_coverage {Ω : Type*} [MeasurableSpace Ω] {packet : Packet}
   rw [map_measureReal_apply application.output_measurable measurable]
   linarith only [gap]
 
+theorem certified_subset_request {source request lawBytes pushBytes limits bits sourceDigest lawDigest pushDigest}
+    (certificate : OriginalCertificate source request lawBytes pushBytes limits bits sourceDigest lawDigest pushDigest) :
+    certified certificate.packet ⊆
+      Icc (-(certificate.claim.endToEndUpper : ℝ)) (certificate.claim.endToEndUpper : ℝ) := by
+  have requested : max |(certificate.packet.profile.certified.lower : ℝ)|
+      |(certificate.packet.profile.certified.upper : ℝ)| ≤ certificate.claim.endToEndUpper := by
+    exact_mod_cast certificate.request_accepts.2.1
+  intro output inside
+  obtain ⟨lower, upper⟩ := inside
+  change -(certificate.claim.endToEndUpper : ℝ) ≤ output ∧ output ≤ (certificate.claim.endToEndUpper : ℝ)
+  exact ⟨(abs_le.mp (le_max_left _ _ |>.trans requested)).1.trans lower,
+    upper.trans (abs_le.mp (le_max_right _ _ |>.trans requested)).2⟩
+
 /-- The application theorem is tied to the selected original certificate,
 including the separately submitted request's output and risk ceilings. -/
 theorem original_execution_coverage {source request lawBytes pushBytes limits bits
@@ -133,16 +146,7 @@ theorem original_execution_coverage {source request lawBytes pushBytes limits bi
         (Icc (-(certificate.claim.endToEndUpper : ℝ)) (certificate.claim.endToEndUpper : ℝ)) := by
   have budget : (certificate.packet.confidence.total : ℝ) ≤ (certificate.claim.totalRiskUpper : ℝ) := by
     exact_mod_cast certificate.request_accepts.2.2
-  have requested : max |(certificate.packet.profile.certified.lower : ℝ)|
-      |(certificate.packet.profile.certified.upper : ℝ)| ≤ certificate.claim.endToEndUpper := by
-    exact_mod_cast certificate.request_accepts.2.1
-  have bounds : certified certificate.packet ⊆
-      Icc (-(certificate.claim.endToEndUpper : ℝ)) (certificate.claim.endToEndUpper : ℝ) := by
-    intro output inside
-    obtain ⟨lower, upper⟩ := inside
-    change -(certificate.claim.endToEndUpper : ℝ) ≤ output ∧ output ≤ (certificate.claim.endToEndUpper : ℝ)
-    exact ⟨(abs_le.mp (le_max_left _ _ |>.trans requested)).1.trans lower,
-      upper.trans (abs_le.mp (le_max_right _ _ |>.trans requested)).2⟩
+  have bounds := certified_subset_request certificate
   rw [map_measureReal_apply application.output_measurable measurableSet_Icc]
   have coverage := execution_coverage joint certificate.numeric_valid application
   have measurable : MeasurableSet (certified certificate.packet) := measurableSet_Icc
@@ -154,6 +158,7 @@ theorem original_execution_coverage {source request lawBytes pushBytes limits bi
 #print axioms trace_mem_certified
 #print axioms execution_risk
 #print axioms execution_coverage
+#print axioms certified_subset_request
 #print axioms original_execution_coverage
 
 end GeoLean.UQ.ForwardExecution

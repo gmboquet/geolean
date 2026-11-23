@@ -2548,8 +2548,10 @@ formal consumers and preserve original theorem statements and provenance.
   [Joint execution task register](../release/formal-handoffs/GL-W45-A01/local-forward-execution.json)
 - `GL-W45-A01-JOINT-CHANGE-01` uses JOINT-SCOPE. Prove the final
   output enclosure and retain one original charge for each failure event.
-- `GL-W45-A01-JOINT-CHANGE-02` uses JOINT-CHANGE-01. Bind the exact
-  companion originals to both native certificates, roles, and risk.
+- `GL-W45-A01-JOINT-CHANGE-02` uses JOINT-CHANGE-01. Match original
+  forward and risk inputs, approved law, exact roles, and requested bound.
+- `GL-W45-A01-JOINT-CHANGE-03` uses JOINT-CHANGE-02. Reopen exact
+  forward and shared-event originals and prove the continuous coverage.
 
 - `GL-W45-A02` replays the continuous posterior and global dual certificates
   from their original requests and artifacts. The continuous fixture proves

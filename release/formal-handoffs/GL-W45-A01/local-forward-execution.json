@@ -7,12 +7,12 @@
   ],
   "continuation": {
     "depends_on": [
-      "GL-W45-A01-JOINT-CHANGE-01"
+      "GL-W45-A01-JOINT-CHANGE-02"
     ],
-    "exit_evidence": "Original-byte certificate preserves the declared risk ceiling and requested real output interval under the typed native mathematical premises.",
-    "procedure": "Bind the exact forward and dependent-risk original documents, input and jointly interpreted law pins, event roster and requested budget to a companion result.",
-    "source": "lean/GeoLean/UQ/ForwardJointSource.lean",
-    "task": "GL-W45-A01-JOINT-CHANGE-02"
+    "exit_evidence": "Original source, retained channel roster and exact same-law coverage are all verified for the scoped synthetic fixture.",
+    "procedure": "Replay the continuous forward request and original risk companion with one event shared by two or more incremental channel failures; independently prove exact coverage under the registered unit-interval execution.",
+    "source": "tests/lean/accept/ForwardJointExecution.lean",
+    "task": "GL-W45-A01-JOINT-CHANGE-03"
   },
   "dependent_forward_execution_coverage": {
     "audit": {
@@ -270,6 +270,38 @@
       "object_sha256": "sha256:d804420896ff57b67bb6cd498593d6a7f7d1c8d11b69f960f51b17e92c5377d8",
       "source_sha256": "sha256:7f0de91b7a9d7ff794ad3590e8c732b9ff6569e7613368d1567d737ae89f4387"
     }
+  },
+  "original_forward_and_joint_risk_binding": {
+    "audit": {
+      "GeoLean.UQ.ForwardJointSource.Certificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.ForwardJointSource.Certificate.requested_output_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c69c5444a96363faae77a9f972581ada3481578e",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W45ForwardJointSource.olean PROJECT/lean/GeoLean/UQ/ForwardJointSource.lean",
+    "compiled_object_sha256": "sha256:2bb7e98c472f82296eb116d978c57de734243a6546020eef16c24523d932eb7f",
+    "depends_on": [
+      "GL-W45-A01-JOINT-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/UQ/ForwardJointSource.lean",
+    "source_sha256": "sha256:a114611537fdfcc73f7bbf7b3ec570cc1f4bfef3267ae4307e72c03f2356de5b",
+    "statement": "Original companion admission checks exact forward certificate and input law and pushforward digests, independent request and risk originals, joint law, all seven ordered uses, unique charged series, and exact requested budget and intervals. The bound output measure uses the exact same joint execution and original marginal. Host quantities still require authenticated originals and actual mathematical execution evidence.",
+    "task": "GL-W45-A01-JOINT-CHANGE-02"
   },
   "product_of_marginal_successes": "18/25",
   "scicert_candidate_binding_established": false,
