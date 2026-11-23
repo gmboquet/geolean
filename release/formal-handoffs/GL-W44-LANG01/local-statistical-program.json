@@ -3,10 +3,10 @@
     "depends_on": [
       "GL-W44-LANG01-INFERENCE-CHANGE-01"
     ],
-    "exit_evidence": "Kernel proof gives correctly scoped conditional decision validity without interpreting a failure to reject as equivalence.",
-    "procedure": "Separate prospectively registered point-null and equivalence hypotheses. Derive null rejection, equivalence, adverse and unresolved decisions from the exact matching interval and bind risk under its declared law.",
-    "source": "lean/GeoLean/Statistics/EquivalenceTarget.lean",
-    "task": "GL-W44-LANG01-INFERENCE-CHANGE-09"
+    "exit_evidence": "Both favorable and adverse optimization claims have explicit mathematical witnesses, and an unsupported whole-domain gap stays unresolved.",
+    "procedure": "Bind the selected feasible set, signed objective, candidate numeric enclosure and global search remainder. Admit an adverse gap only with a feasible improving peer.",
+    "source": "lean/GeoLean/Statistics/OptimizationTarget.lean",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-10"
   },
   "fixed_and_stopped_continuous_originals": {
     "audit": {
@@ -587,6 +587,54 @@
     "source_sha256": "sha256:579ded92a47861032f2706665bcd7c33496e8a1b3d4b5cfae0296ce1fb50d0c4",
     "statement": "The observed functional is an expectation on the exact declared measured population. Learned risk is the registered loss for the exact predictor and evaluation law, with every selected row held out from both fitting and calibration. Support-level bounds imply bounds on that population expectation. Transport to a new population requires a separately sourced measure-preserving map with the same score almost everywhere. Actual law, corpus sampling and transport correspondence remain premises.",
     "task": "GL-W44-LANG01-INFERENCE-CHANGE-07"
+  },
+  "inference_registered_null_and_equivalence": {
+    "audit": {
+      "GeoLean.Statistics.EquivalenceTarget.Experiment.conditional_assertion_failure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.EquivalenceTarget.decideInterval_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.EquivalenceTarget.equivalent_requires_both_registered_margins": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.EquivalenceTarget.pointNull_unresolved_of_containment": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "4d4b94b52ba412cf6e2d5dc8031d38e489a21cdf",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44EquivalenceTarget.olean PROJECT/lean/GeoLean/Statistics/EquivalenceTarget.lean",
+    "compiled_object_sha256": "sha256:d40ff47ef5fd88762a8876e2ad3a06188958e7ab4709a2f972f8354cf4d6086e",
+    "depends_on": [
+      "GL-W44-LANG01-INFERENCE-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Statistics/EquivalenceTarget.lean",
+    "source_sha256": "sha256:454616cb82b9a249d3fe01446e5ff8613e48c780deafcd5042e710ff9fee9925",
+    "statement": "A registered point null is rejected only when the interval excludes its exact point. Equivalence requires both strict registered margins. A wholly disjoint interval can decide against equivalence, and a margin-crossing interval stays unresolved. Under the exact selected population and experiment law, invalid asserted decisions are bounded by that same interval noncoverage theorem.",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-09"
   },
   "inference_scope": {
     "base_revision": "290e8ad1bb149f0db2ca4705f19a5c2a11cd5b45",
