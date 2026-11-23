@@ -2394,9 +2394,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-LANG01-GAIN-CHANGE-04` uses GAIN-CHANGE-03. A separate
   confirmation protects new whole-block inputs and binds the exact
   conditional family risk under the registered sampling or stopping rule.
-- `GL-W44-LANG01-GAIN-CHANGE-05` uses GAIN-CHANGE-04. Bind exact formal
-  validity, eligible credit, measured gain and approved checkpoint update
-  with distinct witnesses and rollback.
+- `GL-W44-LANG01-GAIN-CHANGE-05` uses GAIN-CHANGE-04. Formal validity,
+  unwithdrawn eligible reward, confirmed measured gain and an authorized
+  reversible checkpoint update each have their own witness.
+- `GL-W44-LANG01-GAIN-CHANGE-06` uses GAIN-CHANGE-05. Decode the exact
+  original resource, paired score, confirmation and approval evidence
+  in a strict replay of the four separate decisions.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

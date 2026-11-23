@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-GAIN-CHANGE-04"
+      "GL-W44-LANG01-GAIN-CHANGE-05"
     ],
-    "exit_evidence": "Only independent approved original evidence with all qualified steps can select the exact new checkpoint. Reward reuse and a trial result alone cannot authorize the update.",
-    "procedure": "Preserve the formal validity, reward, measured improvement and checkpoint update as separately evidenced results. Link a permitted reward to the original completed, unwithdrawn journal row and enforce active predecessor and exact rollback.",
-    "source": "lean/GeoLean/Statistics/MeasuredGainPromotion.lean",
-    "task": "GL-W44-LANG01-GAIN-CHANGE-05"
+    "exit_evidence": "Each result projection retains exact source bindings, complete arithmetic and separate authorization. Independently chosen native validity, reward, measured and update proofs remain the only source of mathematical qualification.",
+    "procedure": "Decode strict request and assessment bytes for the exact matched pair, complete score axes, independent confirmation and four scientific or authorization outcomes.",
+    "source": "lean/GeoLean/Statistics/MeasuredGainSource.lean",
+    "task": "GL-W44-LANG01-GAIN-CHANGE-06"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -4325,6 +4325,74 @@
       }
     ],
     "task": "GL-W44-LANG01-MEASURED-RSI-GAIN"
+  },
+  "measured_gain_validity_credit_and_exact_promotion": {
+    "audit": {
+      "GeoLean.Statistics.MeasuredGain.Promotion.conditional_false_favorable_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.Promotion.exact_checkpoint_transition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.Promotion.preserves_independent_gain_and_validity": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.QualifiedGain.positive_in_both_trials": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.RewardEligibility.replay_preserves_credit_set": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.RewardEligibility.retained_reward_is_unwithdrawn": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "7840e61b6a70541a41b720a6425be306bb58b864",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44MeasuredGainPromotion.olean PROJECT/lean/GeoLean/Statistics/MeasuredGainPromotion.lean",
+    "compiled_object_sha256": "sha256:ece70265afdf7baad180e6a2026a54856132477c9e7ec9993a4890e073e30e0f",
+    "depends_on": [
+      "GL-W44-LANG01-GAIN-CHANGE-04"
+    ],
+    "source": "lean/GeoLean/Statistics/MeasuredGainPromotion.lean",
+    "source_sha256": "sha256:df4131c560779e95065efbeead7e0c783d5bff10f85e892573acac1bf48abcb4",
+    "statement": "Formal validation, policy-approved eligible credit, matched primary and nonregression evidence, and authorized checkpoint transition are separately typed. Credit binds the original completed unwithdrawn campaign record and replay cannot add another reward. Promotion additionally has its own adopted authorization, exact active predecessor, confirmed successor and rollback, and approval after reward and both confirmation observations. Applying an update is external.",
+    "task": "GL-W44-LANG01-GAIN-CHANGE-05"
   },
   "measured_gain_weighted_quality_and_regressions": {
     "audit": {
