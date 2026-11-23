@@ -2942,9 +2942,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI02-CHANGE-06` uses GL-W46-RSI02-CHANGE-05. A revision
   names its exact predecessor, advances the common clock, separates both
   original identities and excludes groups exposed by any earlier attempt.
-- `GL-W46-RSI02-CHANGE-07` uses GL-W46-RSI02-CHANGE-06. Decode the
-  selected forecast and released observation under that lineage and
-  derive the original fixed decision.
+- `GL-W46-RSI02-CHANGE-07` uses GL-W46-RSI02-CHANGE-06. The
+  original forecast and released observation match the permitted scope,
+  release time and exact groups. Reopening the same three originals
+  preserves the fixed decision and explicitly retains rejection.
+- `GL-W46-RSI02-CHANGE-08` uses GL-W46-RSI02-CHANGE-07. Compose the
+  original preflight and outcome interfaces and export the complete
+  phased route from GeoLean.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
