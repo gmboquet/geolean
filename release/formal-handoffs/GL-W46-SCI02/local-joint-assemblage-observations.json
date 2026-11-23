@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-05"
+      "GL-W46-SCI02-CHANGE-06"
     ],
-    "exit_evidence": "An original observation register with an exact acquisition-role join and distinct fit, withheld and tuned dispositions. Reject duplicate sources or specimen and deposit-family reuse; original genealogy and cross-input exposure still receive a separate check.",
-    "procedure": "Reopen a verifier-selected original scicert-fossil-assemblage-opportunities/1 register at its immutable assay and chronology. Check the ordered source roster, unique sample and deposit families and presence of a fitting row. Bind the exact source and identities of the checked acquisition to its fit, withheld or tuned designation. Expose withheld scope as a registered role conditional on authentic prior enrollment.",
-    "source": "lean/GeoLean/Validation/AssemblageObservationRegister.lean",
-    "task": "GL-W46-SCI02-CHANGE-06"
+    "exit_evidence": "A checked whole-roster original lineage and explicit separation of withheld custody. Shared genealogy and crossed role originals reject. The opaque original genealogy still requires authenticated specimen and crop ancestry where the producer supplies that evidence.",
+    "procedure": "Reopen every registered acquisition and its measured original genealogy. Check the complete ordered roster against the same assay and acquisition support, and compare genealogy, acquisition source and deposit-family identities across fit, tuned and withheld roles and selected exposed originals. Prove the exact roster and the withheld disjointness implication.",
+    "source": "lean/GeoLean/Validation/AssemblageObservationLineage.lean",
+    "task": "GL-W46-SCI02-CHANGE-07"
   },
   "format": "geolean-local-development-handoff/1",
   "normalized_original_assay_response": {
@@ -194,6 +194,53 @@
     "source_sha256": "sha256:658ab3a865b7aff051ca129221ae1d9604efa426ebab1b930591c0044cd8377e",
     "statement": "Every admitted original latent atom uses an exact truth response. The original history distributions and priors normalize; the decoded shared fraction bounds both history likelihoods. The two ordered posterior masses sum to one under the strictly positive original conditioning event, with the original observed call retained.",
     "task": "GL-W46-SCI02-CHANGE-03"
+  },
+  "original_acquisition_role_register": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.CheckedObservationRegister.fit_enrolled": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.RegisteredAcquisition.exact_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "43afeea3a692a5fe90f449f2f45e69e3980d22b9",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageObservationRegister.olean PROJECT/lean/GeoLean/Validation/AssemblageObservationRegister.lean",
+    "compiled_object_sha256": "sha256:2b74c00a7b44cc7f623d28467ea99338dbd9abac5f6423b32ba2011284480a45",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-05"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:14d2e35ec0dbfc11e48a4d5508b063f75bc4af0d51f449c6dc44012150374644",
+      "diagnostic_sha256": "sha256:4d9ee9afe6b26917767348c8adb0f362253122285d1d7eea4d821fd4edcc6e8d",
+      "new_cases": [
+        "registered fit, withheld and tuned roles",
+        "duplicate specimen, deposit family and source",
+        "missing fitting support",
+        "foreign specimen and event",
+        "foreign chronology"
+      ],
+      "passed_controls": 52,
+      "printed_audits": 28,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:5dacdd37baeccc1e2ae1512c7b5d5bc2a6e2852684325300207806c7d943ed28"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageObservationRegister.lean",
+    "source_sha256": "sha256:8b6e606c529493352965f4e82b257f0ec9fd548c735502e0e4048b213de342f9",
+    "statement": "A selected original observation register binds its assay and chronology and admits a bounded unique roster of acquisition sources, specimen names and deposit families with fitting support. Its exact source, specimen, family and event join preserves the preregistered fit, withheld or tuned role for the checked acquisition.",
+    "task": "GL-W46-SCI02-CHANGE-06"
   },
   "original_acquisition_support": {
     "audit": {

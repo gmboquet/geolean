@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageAcquisition
+import GeoLean.Validation.AssemblageObservationRegister
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
 
@@ -173,16 +173,25 @@ private inductive AcquisitionResult
   | rejected (reason : AcquisitionFailure)
   deriving DecidableEq
 
-private def acquisitionReplay (call originalReading : String) (originalAssay : String := assayOriginal) :
-    Option AcquisitionResult := do
+private def withAcquisition {α : Type} (call originalReading originalAssay : String)
+    (project : ∀ {selection packet evidence limits}
+      (replay : CheckedOriginalReplay selection packet evidence limits) {assayPin assayOriginal},
+      CheckedAcquisition replay assayPin assayOriginal → α) :
+    Option (Except AcquisitionFailure α) := do
   let packet := measured "a" (packetOriginal call "negative")
   let assay := measured "c" originalAssay
   let evidence := sourceDocuments.modify 5 (fun _ => measured "6" originalReading)
   let replay ← (checkOriginalReplay (selectOriginal packet evidence) packet evidence {bytes := 65536}).toOption
-  match checkAcquisition replay assay.measured assay with
+  return (checkAcquisition replay assay.measured assay).map (project replay)
+
+private def acquisitionReplay (call originalReading : String) (originalAssay : String := assayOriginal) :
+    Option AcquisitionResult := do
+  let result ← withAcquisition call originalReading originalAssay
+    fun {_ _ _ _} replay {_ _} acquisition =>
+      AcquisitionResult.acquired acquisition.reading.val.calls acquisition.reading.val.effort replay.result.conditioningMass
+  match result with
   | .error reason => return .rejected reason
-  | .ok acquisition =>
-    return .acquired acquisition.reading.val.calls acquisition.reading.val.effort replay.result.conditioningMass
+  | .ok acquired => return acquired
 
 #guard decide (acquisitionReplay "unknown" (acquisitionOriginal "unknown") =
   some (.acquired [.unknown, .negative] 1 1))
@@ -200,6 +209,54 @@ private def acquisitionReplay (call originalReading : String) (originalAssay : S
 #guard decide (acquisitionReplay "unknown" (acquisitionOriginal "unknown") (assayOriginal.replace "original-deposit" "new-deposit") =
   some (.rejected .embeddedAssayMismatch))
 #guard decide (acquisitionReplay "unknown" "[]" = some (.rejected .acquisitionRejected))
+
+private def registerOriginal (role : String) : String := r#"{
+  "format": "scicert-fossil-assemblage-opportunities/1",
+  "chronology": "sha256:000000000000000000000000000000000000000000000000000000000000000e",
+  "assay": "sha256:000000000000000000000000000000000000000000000000000000000000000c",
+  "records": [
+    {"source": "sha256:000000000000000000000000000000000000000000000000000000000000000d", "sample": "fit-specimen", "family": "fit-deposit",
+     "event": "fit-contact", "role": "fit"},
+    {"source": "sha256:0000000000000000000000000000000000000000000000000000000000000006", "sample": "held-specimen", "family": "held-deposit",
+     "event": "sampled-contact", "role": "chosen-role"}
+  ]
+}"#.replace "chosen-role" role
+
+private inductive RegistrationResult
+  | registered (role : ObservationRole)
+  | rejected (reason : ObservationRegisterFailure)
+  deriving DecidableEq
+
+private def registeredReplay (originalRegister : String) : Option RegistrationResult := do
+  let result ← withAcquisition "positive" (acquisitionOriginal "positive") assayOriginal
+    fun {_ _ _ limits} _ {assayPin _} acquisition => do
+      let original := measured "f" originalRegister
+      let chronology := (measured "e" "selected chronology").measured
+      let register ← checkObservationRegister ⟨original.measured, chronology, assayPin⟩ original limits
+      let joined ← registerAcquisition register acquisition
+      return joined.record.role
+  let registration ← result.toOption
+  match registration with
+  | .ok role => return .registered role
+  | .error reason => return .rejected reason
+
+#guard decide (registeredReplay (registerOriginal "withheld") = some (.registered .withheld))
+#guard decide (registeredReplay (registerOriginal "fit") = some (.registered .fit))
+#guard decide (registeredReplay (registerOriginal "tuned") = some (.registered .tuned))
+#guard decide (registeredReplay ((registerOriginal "withheld").replace "fit-specimen" "held-specimen") =
+  some (.rejected .invalidRoster))
+#guard decide (registeredReplay ((registerOriginal "withheld").replace "fit-deposit" "held-deposit") =
+  some (.rejected .invalidRoster))
+#guard decide (registeredReplay ((registerOriginal "withheld").replace "sha256:000000000000000000000000000000000000000000000000000000000000000d" "sha256:0000000000000000000000000000000000000000000000000000000000000006") =
+  some (.rejected .invalidRoster))
+#guard decide (registeredReplay ((registerOriginal "withheld").replace "\"fit\"" "\"tuned\"") =
+  some (.rejected .invalidRoster))
+#guard decide (registeredReplay ((registerOriginal "withheld").replace "held-specimen" "foreign-specimen") =
+  some (.rejected .unregisteredAcquisition))
+#guard decide (registeredReplay ((registerOriginal "withheld").replace "sampled-contact" "foreign-contact") =
+  some (.rejected .registeredIdentityMismatch))
+#guard decide (registeredReplay ((registerOriginal "withheld").replace "sha256:000000000000000000000000000000000000000000000000000000000000000e" "sha256:000000000000000000000000000000000000000000000000000000000000000b") =
+  some (.rejected .registerScopeMismatch))
 
 #print axioms callsMatch_exact
 #print axioms observed_unreported
@@ -227,5 +284,7 @@ private def acquisitionReplay (call originalReading : String) (originalAssay : S
 #print axioms CheckedOriginalReplay.normalized
 #print axioms CheckedAcquisition.original_support
 #print axioms CheckedAcquisition.original_assay
+#print axioms CheckedObservationRegister.fit_enrolled
+#print axioms RegisteredAcquisition.exact_source
 
 end GeoLean.AssemblageObservationCoarseningFixture
