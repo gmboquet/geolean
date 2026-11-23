@@ -3294,6 +3294,10 @@ formal consumers and preserve original theorem statements and provenance.
   GL-W46-SCI02-CHANGE-04. Require the packet's declared mixture interval
   to match the recomputed calibration, and bind the normalized
   original observation likelihood to that same shared fraction.
+- `GL-W46-SCI02-CHANGE-30` uses GL-W46-SCI02-CHANGE-03 and
+  GL-W46-SCI02-CHANGE-29. Derive both histories' endpoint likelihoods
+  and conditioning masses and prove affinity on the same calibrated
+  mixture, keeping zero endpoint conditioning visible.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
