@@ -46,11 +46,71 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W46-SCI02-CHANGE-12"
+    ],
+    "exit_evidence": "Original-trial support under the exact adopted law, including visible empty support with no inferred certain observations from missing truth.",
+    "procedure": "Derive every compatible assay truth and taphonomic terminal path from each exact joined trial. Keep known truth, missing truth, incompatible support, nullable physical masks and coarsened classifier calls distinct. Prove exact path membership and retain an adverse report for original trials outside the admitted response family.",
+    "source": "lean/GeoLean/Validation/AssemblageReferencePathSupport.lean",
+    "task": "GL-W46-SCI02-CHANGE-13"
+  },
+  "exact_joint_reference_trials": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.CheckedReferenceTrials.blank_present": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.JointReferenceTrial.blank_truth": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.JointReferenceTrial.known_truth_supported": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.JointReferenceTrial.recovery_within_preservation": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "50804ec7673bf4746aa821be53ce5bae86165f96",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageReferenceTrials.olean PROJECT/lean/GeoLean/Validation/AssemblageReferenceTrials.lean",
+    "compiled_object_sha256": "sha256:f383e46b3ccf66aaa26bcf6d70457b83bdb32dd15324eb97267d5b2130cd4b34",
+    "depends_on": [
       "GL-W46-SCI02-CHANGE-11"
     ],
-    "exit_evidence": "An exact original three-stream trace per registered opportunity, with validated physical prerequisites and unresolved measurements kept separate from observed zeros.",
-    "procedure": "Join the complete role streams by each exact registered trial and family in original plan order. Check known truth against the adopted assay, enforce observed recovery/preservation/truth containment and process blank consistency, and require known blank and nonzero reference support. Retain explicitly unresolved truth, physical masks and classifier calls.",
+    "fixture": {
+      "compiled_object_sha256": "sha256:34d47c305f54539e4f4ae922194b896895d307afcfa6a868ec921ef1050ee44b",
+      "diagnostic_sha256": "sha256:40d43c647133a34682b3c52464e34be849ea4ea5ef00898f32cc5212a1d2d337",
+      "new_cases": [
+        "ordered joint reference with permuted source streams and absent recovery",
+        "unknown or nonzero blank",
+        "missing nonzero reference",
+        "foreign truth mask",
+        "inconsistent nested masks"
+      ],
+      "passed_controls": 105,
+      "printed_audits": 41,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:b2bdbc706396c6ca28be37ca36eb85453ad5c304c4c83f3b62dc9683530ea576"
+    },
     "source": "lean/GeoLean/Validation/AssemblageReferenceTrials.lean",
+    "source_sha256": "sha256:99503f690b7e218b769b62869a77679e18d9a409aea8be08090bba77c37d6e47",
+    "statement": "The exact original reference, taphonomy and classifier streams supply one aligned trace per complete registered trial and family in original plan order. Known truth must occur in the admitted assay, known recovery must be nested within preservation and truth, and a measured process blank must have zero truth. The roster requires a known blank and a nonzero reference and retains explicit unresolved measurements.",
     "task": "GL-W46-SCI02-CHANGE-12"
   },
   "format": "geolean-local-development-handoff/1",
