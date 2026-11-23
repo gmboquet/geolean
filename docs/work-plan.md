@@ -2951,9 +2951,13 @@ formal consumers and preserve original theorem statements and provenance.
   phased original route through GeoLean. The adopted criterion, basis and
   prospective evaluation share an exact scope before release admission.
   [Replay procedure](proof-environment.md#registered-validation-allowances)
-- `GL-W46-RSI02-CHANGE-09` uses GL-W46-RSI02-CHANGE-08. Exercise the
-  frozen rejection, unresolved cases and a separately eligible revised
-  evaluation on original fixture bytes.
+- `GL-W46-RSI02-CHANGE-09` uses GL-W46-RSI02-CHANGE-08. Original
+  fixtures retain rejection at `[2, 3]`, an unresolved crossing, a
+  closed threshold equality and missing evidence. The new evaluation
+  passes on separate groups with conditional failure upper `1/10`.
+- `GL-W46-RSI02-CHANGE-10` uses GL-W46-RSI02-CHANGE-09. Refuse revised
+  allowance bytes under the old selection and exercise the distinct
+  clock, custody, support, risk and held-out group guards.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

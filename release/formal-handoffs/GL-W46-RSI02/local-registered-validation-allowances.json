@@ -33,12 +33,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI02-CHANGE-08"
+      "GL-W46-RSI02-CHANGE-09"
     ],
-    "exit_evidence": "Full original-byte positive checks with exact bands, stable criteria and known conditional joint risk.",
-    "procedure": "Exercise retained rejection, an unresolved interval or missing observation, a fresh revised evaluation and a repeated-event conditional allowance with original fixtures.",
+    "exit_evidence": "Distinct typed refusal reasons and retention of the initial reject beside the revised pass.",
+    "procedure": "Replay post-outcome allowance, opaque support, wrong clock, mixed-law, evaluation-reuse and stale-release controls.",
     "source": "tests/lean/accept/RegisteredAllowanceReplay.lean",
-    "task": "GL-W46-RSI02-CHANGE-09"
+    "task": "GL-W46-RSI02-CHANGE-10"
   },
   "criterion_evidence": {
     "audit": {
@@ -107,6 +107,113 @@
     "source_sha256": "sha256:4764b5ab1e32578becc2eb10f846b6be283dc72cf0432a45711db3ed8d2c97a3",
     "statement": "A root plan must omit a previous adoption. A revision names the exact preceding original, advances its clock, uses fresh adoption and evaluation digests, and reserves groups excluded from all fitting and held-out exposure in the checked lineage.",
     "task": "GL-W46-RSI02-CHANGE-06"
+  },
+  "original_cases": {
+    "audit": {
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.joint_radius_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.rejected_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.within_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Lineage.separate_evaluation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Prepared.same_adopted_scope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Scored.decision_from_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Scored.rejection_retained": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "2c11eb9b492ded14b3975aa094ef6feca34e65f1",
+    "command": "lake env lean -j 1 --tstack=65536 tests/lean/accept/RegisteredAllowanceReplay.lean",
+    "depends_on": [
+      "GL-W46-RSI02-CHANGE-08"
+    ],
+    "diagnostic_sha256": "sha256:8838d455e29922e1c4bacb15aeeb2c4476de4941333cfabbf0d1c73bbb57cd23",
+    "object_sha256": "sha256:e09c1344a4a5a8f504e3be345bc6260db82dce1253eb8692141451a30c34d62a",
+    "retained_results": {
+      "original": {
+        "missing": "unresolved",
+        "rejection_interval": [
+          "2",
+          "3"
+        ],
+        "straddling_interval": [
+          "0",
+          "2"
+        ],
+        "threshold": "1",
+        "threshold_equality_interval": [
+          "0",
+          "1"
+        ],
+        "total_allowance": "2"
+      },
+      "revision": {
+        "conditional_risk_upper": "1/10",
+        "conditional_success_lower": "9/10",
+        "events": 1,
+        "total_allowance": "5",
+        "uses": 2,
+        "within_interval": [
+          "0",
+          "0"
+        ]
+      }
+    },
+    "source": "tests/lean/accept/RegisteredAllowanceReplay.lean",
+    "source_sha256": "sha256:1145dae9c238b2d67af1b4b08832486d78149beefb8286ec504a27faa2a9cd40",
+    "task": "GL-W46-RSI02-CHANGE-09"
   },
   "original_outcome": {
     "audit": {
