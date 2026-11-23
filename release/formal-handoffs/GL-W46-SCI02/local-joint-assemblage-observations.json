@@ -46,12 +46,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-12"
+      "GL-W46-SCI02-CHANGE-02",
+      "GL-W46-SCI02-CHANGE-13"
     ],
-    "exit_evidence": "Original-trial support under the exact adopted law, including visible empty support with no inferred certain observations from missing truth.",
-    "procedure": "Derive every compatible assay truth and taphonomic terminal path from each exact joined trial. Keep known truth, missing truth, incompatible support, nullable physical masks and coarsened classifier calls distinct. Prove exact path membership and retain an adverse report for original trials outside the admitted response family.",
-    "source": "lean/GeoLean/Validation/AssemblageReferencePathSupport.lean",
-    "task": "GL-W46-SCI02-CHANGE-13"
+    "exit_evidence": "A complete unique original physical path roster, with positive support in at least one endmember and an adverse original-byte test for duplicate identities and zero-only paths.",
+    "procedure": "Enforce the adopted response law's original physical path identity across the preservation mask, recovery mask and ordered terminal calls. Refuse duplicate identities even when their endpoint weights differ, and refuse entries whose two endpoint weights are both zero. Prove admitted identities are unique before enumerating calibration events.",
+    "source": "lean/GeoLean/General/AssemblageLikelihoodSource.lean",
+    "task": "GL-W46-SCI02-CHANGE-14"
   },
   "exact_joint_reference_trials": {
     "audit": {
@@ -112,6 +113,66 @@
     "source_sha256": "sha256:99503f690b7e218b769b62869a77679e18d9a409aea8be08090bba77c37d6e47",
     "statement": "The exact original reference, taphonomy and classifier streams supply one aligned trace per complete registered trial and family in original plan order. Known truth must occur in the admitted assay, known recovery must be nested within preservation and truth, and a measured process blank must have zero truth. The roster requires a known blank and a nonzero reference and retains explicit unresolved measurements.",
     "task": "GL-W46-SCI02-CHANGE-12"
+  },
+  "exact_reference_trial_path_support": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.CheckedReferenceTrials.incompatible_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.JointReferenceTrial.compatiblePaths_exact": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.JointReferenceTrial.compatibleResponses_exact": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.maskAdmits_exact": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "58f1b83bf26fda3a8da6121d03dce0bcac721286",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageReferencePathSupport.olean PROJECT/lean/GeoLean/Validation/AssemblageReferencePathSupport.lean",
+    "compiled_object_sha256": "sha256:042f517b090202947ed576c4b643d207b7067b57ba324b999603797c67649d6e",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-12"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:a507e51afaedb0a5f7a58bacbd90584eebde1e038e3405d67c6782021bfe2f07",
+      "diagnostic_sha256": "sha256:bf54ede10f75d9d89835c0102b4c7ef69e8fbbe03f62bdeebb9f4c243b7576f3",
+      "new_cases": [
+        "exact blank and reference support",
+        "coarsened classifier retains three paths",
+        "unknown truth retains both compatible truth states",
+        "empty path support remains adverse"
+      ],
+      "passed_controls": 109,
+      "printed_audits": 45,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:ae1749ef9db9f62c5e916c54ddd9f7385a7433905401846f59625c50a64a3fd9"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageReferencePathSupport.lean",
+    "source_sha256": "sha256:de17b6ad686126a0cd86294a9562b82e3b946bfa7b172504f50454e84520c664",
+    "statement": "The verified original trial restricts admitted assay truth and terminal paths by measured masks and classifier calls. Unknown masks or calls preserve every compatible alternative. The adverse roster retains exactly the original trials with no compatible truth and path while keeping unknown truth explicit.",
+    "task": "GL-W46-SCI02-CHANGE-13"
   },
   "format": "geolean-local-development-handoff/1",
   "normalized_original_assay_response": {

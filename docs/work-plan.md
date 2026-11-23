@@ -3235,10 +3235,13 @@ formal consumers and preserve original theorem statements and provenance.
   original role streams by registered trial and family in plan order.
   Check known truth, physical containment, process blanks and positive
   reference support while retaining explicit missing measurements.
-- `GL-W46-SCI02-CHANGE-13` uses GL-W46-SCI02-CHANGE-12. Derive each
-  original trial's exact compatible truth and terminal paths. Retain
-  missing truth and adverse empty support before counting calibration
-  evidence.
+- `GL-W46-SCI02-CHANGE-13` uses GL-W46-SCI02-CHANGE-12. Derive the exact
+  compatible truth and terminal paths for every original reference trial.
+  Preserve missing truth, coarsened calls and adverse empty support.
+- `GL-W46-SCI02-CHANGE-14` uses GL-W46-SCI02-CHANGE-02 and
+  GL-W46-SCI02-CHANGE-13. Enforce unique physical path identities in the
+  original response law, including terminal calls, and require positive
+  support in at least one endmember before enumerating calibration events.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
