@@ -34,10 +34,12 @@ HARNESS = "tests/lean/support/FixedCampaignReplay.lean"
 DECLARATIONS = tuple(f"{MODULE}.{name}" for name in (
     "declared_slot", "audit_slots_complete", "bound_and_ordered", "exact_reward_identity",
     "replay_no_new_samples", "replay_no_new_credit", "withdrawn_excludes_credit", "noncompleted_excludes_credit", "replay_sound",
+    "replayProtected_sound", "protected_feedback_follows_every_exposure",
 ))
 FIXTURE_DECLARATIONS = tuple(f"GeoLean.FixedCampaignFixture.{name}" for name in (
     "complete_with_failed_and_aborted", "one_credit", "source_withdrawal", "missing_failure_refused",
     "repeated_reward_refused", "derived_source_refused", "reused_observation_refused", "premature_feedback_refused",
+    "retained_boundary_accepted", "interleaved_feedback_refused",
 ))
 PARTITIONS = ("fit", "calibration", "confirmation")
 AUDIT_ROLES = {
@@ -316,11 +318,14 @@ def projection(path, report, *, trust=None):
 def replay(lake, seconds):
     deadline = monotonic() + seconds
 
-    def run(*args):
+    def run(*args, reject=None):
         proc = subprocess.run([lake, *args], cwd=ROOT, text=True, capture_output=True,
                               timeout=max(0, deadline - monotonic()))
-        if proc.returncode:
-            raise RuntimeError(proc.stdout + proc.stderr)
+        diagnostic = proc.stdout + proc.stderr
+        if reject is not None:
+            require(proc.returncode == 1 and reject in diagnostic, diagnostic)
+        elif proc.returncode:
+            raise RuntimeError(diagnostic)
         return proc.stdout
 
     source = originals()
@@ -347,6 +352,19 @@ def replay(lake, seconds):
                     stats["outcomes"].get("COMPLETED", 0), report["summary"]["audit"]["events"]]
         require(run(*lean, "--run", HARNESS, str(entry)).strip() == ",".join(map(str, expected)),
                 "Lean replay disagrees with the archived campaign projection")
+        header, rows = projected[1:]
+        first = min(rows, key=lambda row: row[3][5])
+        last = max(rows, key=lambda row: row[2][7])
+        exposure, feedback = last[2], first[3]
+        boundary = {"last_exposure": exposure[7], "first_feedback": feedback[5]}
+        require(first[0]["partition"] == "fit" and last[0]["partition"] == "confirmation"
+                and exposure[7] + 1 == feedback[5] == header[9], "Unexpected archived feedback boundary")
+        # Exchange complete audit pairs while preserving the order within both rows.
+        exposure[6:8], feedback[5:7] = feedback[5:7], exposure[6:8]
+        header[9] = feedback[5]
+        control = Path(scratch) / "interleaved.json"
+        control.write_bytes(canonical(projected))
+        run(*lean, "--run", HARNESS, str(control), reject="Protected feedback boundary rejected")
     return {
         "format": "geolean-local-fixed-campaign-lineage/1", "original_commit": ORIGINAL_COMMIT,
         "original_bytes": PINNED_INPUTS, "lean_commit": compiler,
@@ -355,6 +373,7 @@ def replay(lake, seconds):
         "proof_object_sha256": proof_digest,
         "projection_sha256": raw_digest(packet), "audit": declarations, "audit_head": report["summary"]["audit"],
         "fixed_count": stats, "completed_reward_identities": expected[4],
+        "protected_feedback_boundary": boundary | {"interleaved_projection_refused": True},
         "archived_attestations": {"trust_snapshot": LOCAL_TRUST_PIN, "scope": "historical local trust",
                                   "generation": 1, "protocol": 1, "activation": 1,
                                   "registrations": stats["registered_runs"], "exposures": stats["exposed_specimens"],

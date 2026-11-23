@@ -272,6 +272,53 @@ theorem replay_sound {original limits campaign} (accepted : replay original limi
     exact ⟨decodeBytes_sound parsed, valid.2⟩
   · simp [guard, valid] at rest
 
+def Campaign.FeedbackBoundary (campaign : Campaign) : Prop :=
+  campaign.rows.any (fun row => row.outcome.lineageSequence == campaign.header.firstFeedback) = true ∧
+  campaign.rows.all (fun row => decide (row.exposure.sequence < campaign.header.firstFeedback)) = true
+
+instance (campaign : Campaign) : Decidable campaign.FeedbackBoundary := by
+  unfold Campaign.FeedbackBoundary
+  infer_instance
+
+inductive ProtectedReplayError where
+  | projection | feedbackBoundary
+  deriving DecidableEq
+
+/-- Replay the profile that records every declared exposure before releasing feedback. -/
+def replayProtected (original : List UInt8) (limits : Limits := {}) : Except ProtectedReplayError Campaign := do
+  let some campaign := replay original limits | throw .projection
+  if campaign.FeedbackBoundary then return campaign
+  throw .feedbackBoundary
+
+theorem replayProtected_sound {original limits campaign}
+    (accepted : replayProtected original limits = .ok campaign) :
+    replay original limits = some campaign ∧ campaign.FeedbackBoundary := by
+  unfold replayProtected at accepted
+  cases base : replay original limits with
+  | none => simp [base] at accepted
+  | some candidate =>
+    by_cases boundary : candidate.FeedbackBoundary
+    · have result : Except.ok candidate = (Except.ok campaign : Except ProtectedReplayError Campaign) := by
+        simpa only [base, if_pos boundary] using accepted
+      cases Except.ok.inj result
+      exact ⟨rfl, boundary⟩
+    · simp [base, boundary] at accepted
+
+theorem protected_feedback_follows_every_exposure {original limits campaign}
+    (accepted : replayProtected original limits = .ok campaign) :
+    (∃ first ∈ campaign.rows, first.outcome.lineageSequence = campaign.header.firstFeedback) ∧
+    ∀ exposed ∈ campaign.rows, ∀ feedback ∈ campaign.rows,
+      exposed.exposure.sequence < feedback.outcome.lineageSequence := by
+  obtain ⟨base, first, exposedBefore⟩ := replayProtected_sound accepted
+  have valid := (replay_sound base).2
+  constructor
+  · obtain ⟨row, present, atBoundary⟩ := List.any_eq_true.mp first
+    exact ⟨row, present, beq_iff_eq.mp atBoundary⟩
+  · intro exposed exposedPresent feedback feedbackPresent
+    have earlier := of_decide_eq_true (List.all_eq_true.mp exposedBefore exposed exposedPresent)
+    have later := (bound_and_ordered valid feedbackPresent).2.2.2.1
+    exact lt_of_lt_of_le earlier later
+
 #print axioms declared_slot
 #print axioms audit_slots_complete
 #print axioms bound_and_ordered
@@ -281,5 +328,7 @@ theorem replay_sound {original limits campaign} (accepted : replay original limi
 #print axioms withdrawn_excludes_credit
 #print axioms noncompleted_excludes_credit
 #print axioms replay_sound
+#print axioms replayProtected_sound
+#print axioms protected_feedback_follows_every_exposure
 
 end GeoLean.RecordedRun.FixedCampaign

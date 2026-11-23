@@ -3539,6 +3539,15 @@ formal consumers and preserve original theorem statements and provenance.
   signatures and all 768 original slots. Independent trust and current
   candidate lineage remain open.
   [Archived attestation evidence](../release/formal-handoffs/GL-W49-E2E01/local-archived-attestations.json)
+- `GL-W49-E2E01-CHANGE-03` uses `GL-W49-E2E01-CHANGE-02`. Require
+  the recorded first feedback event to occur in the exact projected rows
+  and prove all declared exposures precede all feedback events. Run the
+  protected replay on the authenticated archive and on a control that
+  exchanges the last confirmation exposure and the first fit feedback
+  without changing the chronological order within each run. The first
+  accepted replay reproduced the original projection and the interleaved
+  input was refused by the feedback boundary check.
+  [Protected feedback evidence](../release/formal-handoffs/GL-W49-E2E01/local-protected-feedback-boundary.json)
 - `GL-W44-A04` has a joint coverage theorem on one declared law for
   numerical, sampling, execution, calibration and selection failures.
   The proof requires each marginal bound and charges calibration across
