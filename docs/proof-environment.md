@@ -410,6 +410,29 @@ location beyond observed support, a changed averaging scale and an
 unobserved target regime at that scale. Its exact upper of `6/5` meets
 the original tolerance of `6/5` and remains unresolved against `11/10`.
 
+## Calibration and prediction composition
+
+`GeoLean.Validation.CalibrationPredictionSource.replay` consumes the
+independently selected study and held-out release, original empirical
+risk and its marginal witnesses, a separate physical transfer, and
+the original covariance basis and variance report. Supply measured
+SHA-256 identities and byte lengths. The study freeze and selected
+forecast must each precede the held-out observation.
+
+```sh
+"$LAKE" build +GeoLean.Validation.CalibrationPredictionSource
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/DiscrepancyTransferSource.lean
+```
+
+The synthetic example has two held-out blocks and a shared empirical
+event. The conditional coverage is `7/10`, the cumulative error radius
+is `17/10` and the signed paired contrast variance is `17`. The original
+covariance is singular and uses a checked rational Gram witness.
+The conditional theorems require interpretations of the empirical risk,
+physical discrepancy and covariance on the selected application.
+The real negative-control decision is preserved by its separate original
+replay.
+
 ## Registered forward publication
 
 The forward checker reconstructs the separate FEM request and numerical report,

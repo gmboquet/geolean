@@ -2880,7 +2880,12 @@ formal consumers and preserve original theorem statements and provenance.
   risk, physical scope and covariance.
 - `GL-W46-A04-LOCAL-AUDIT` uses GL-W46-A04-CHANGE-13. Independently
   verify original chronology, shared risk, all signed covariance terms,
-  physical error and separate conditional outcomes.
+  physical error and separate conditional outcomes. The audit covers
+  70 original fixture paths and 18 typed refusals. Full replay is queued.
+- `GL-W46-A04-HANDOFF` uses GL-W46-A04-LOCAL-AUDIT and
+  GL-W38-A01-HANDOFF. Select genuine approved study and independently
+  justified risk, physical and covariance premises. Retain the separate
+  original real negative-control replay and its adverse decision.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
