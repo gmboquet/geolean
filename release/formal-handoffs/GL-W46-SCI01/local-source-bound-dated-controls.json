@@ -1,11 +1,43 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W46-SCI01-CHANGE-02"
+    ],
+    "exit_evidence": "Source-horizon attribution with the distinct supported intervals and no invented single deposition date.",
+    "procedure": "Represent the original enrolled mixing alternatives and positive component weights. Prove that the observed material retains every compatible original component and that an empty compatible set is exactly adverse under the registered mixture semantics.",
+    "source": "lean/GeoLean/Validation/DatedControlMixing.lean",
+    "task": "GL-W46-SCI01-CHANGE-03"
+  },
+  "deposition_mechanism": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.Mechanism.project_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.Mechanism.registered_reworked_age": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "804734ce250837c818fd5d0b3f066b7f432eeee1",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlDeposition.olean PROJECT/lean/GeoLean/Validation/DatedControlDeposition.lean",
+    "compiled_object_sha256": "sha256:59fa87fc9dbd4fd8d9d7dd730491fb39cf50a3c561da87f815468be692ba2f1c",
+    "depends_on": [
       "GL-W46-SCI01-CHANGE-01"
     ],
-    "exit_evidence": "Sound original mechanism-specific deposition constraints with retained unresolved mixture roles.",
-    "procedure": "Represent in-situ, reworked and mixed evidence explicitly. Derive a bounded or one-sided deposition comparison only through the selected material-to-deposition warrant.",
     "source": "lean/GeoLean/Validation/DatedControlDeposition.lean",
+    "source_sha256": "sha256:3795953e211dd6f67fccd5d9d989c5100b1bc965e9e316588c7cdfdd98b46673",
+    "statement": "The adopted in-situ equality transports both signed endpoints. A bounded reworking lead translates the supported interval, and an unbounded older-material relation supplies only an upper deposition age. A mixed sample keeps material attribution open for the separate component proof.",
     "task": "GL-W46-SCI01-CHANGE-02"
   },
   "format": "geolean-local-development-handoff/1",
