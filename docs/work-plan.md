@@ -2767,9 +2767,12 @@ formal consumers and preserve original theorem statements and provenance.
   world roster keeps missing observations open and retains a proved
   contradiction even with a missing reading. A complete compatible
   result supplies a real bias under the selected premises.
-- `GL-W46-A02-CHANGE-05` uses GL-W46-A02-CHANGE-04. Aggregate every
-  required world. Block on known contradictions and keep omitted proof
-  scope open.
+- `GL-W46-A02-CHANGE-05` uses GL-W46-A02-CHANGE-04. The family
+  retains every required world. Known contradictions block it and absent
+  inspections keep coverage open.
+- `GL-W46-A02-CHANGE-06` uses GL-W46-A02-CHANGE-05. Decode each
+  original calibration, prediction and observation. Match original
+  world, group, unit, calibration and separately selected prediction.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
