@@ -256,7 +256,22 @@ theorem replay_sound {limits bits resultBits pins raw witnesses result}
   exact SharedAgeInversePublication.original_registered_inverse (checked.sources _ inverseSource)
     checked.contextSource checked.observed checked.fitted replayed
 
+theorem replay_sources {limits bits resultBits pins raw witnesses result}
+    (accepted : replay limits bits resultBits pins raw witnesses = some result) :
+    let input := result.inputs
+    SourceBinding input.context raw.inverse pins.ageSources [input.histories.first, input.histories.second]
+      input.numerical input.request input.registration input.affine input.basePublication result.result.document
+      input.claim input.trajectory := by
+  have document := (replay_sound accepted).1
+  unfold replay at accepted
+  obtain ⟨inputs, resolved, remaining⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨projection, _, returned⟩ := Option.bind_eq_some_iff.mp remaining
+  have same : Replayed.mk inputs projection = result := Option.some.inj returned
+  subst result
+  exact (resolve_sound resolved).sources _ document
+
 #print axioms resolve_sound
 #print axioms replay_sound
+#print axioms replay_sources
 
 end GeoLean.Dynamics.SharedAgeInverseInputs
