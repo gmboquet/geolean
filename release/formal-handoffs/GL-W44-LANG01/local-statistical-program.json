@@ -1,14 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-INFERENCE-CHANGE-04",
-      "GL-W44-LANG01-INFERENCE-CHANGE-06",
-      "GL-W44-LANG01-INFERENCE-CHANGE-13"
+      "GL-W44-LANG01-INFERENCE-CHANGE-14"
     ],
-    "exit_evidence": "Original positives replay with actual matching mathematical witnesses. Wrong conditioning, missing support, incompatible scopes and fictitious endpoint witnesses remain refused.",
-    "procedure": "Commit exact original complete-data, summary, approximate, proposal, deterministic and identified result examples. Compare exact native values and mutate one scope, credential or endpoint at a time.",
-    "source": "tests/lean/accept/InferenceConditionedSource.lean",
-    "task": "GL-W44-LANG01-INFERENCE-CHANGE-16"
+    "exit_evidence": "Native originals retain the declared outcomes and refuse changed populations, rosters, use of fit sources and invented equivalence.",
+    "procedure": "Create original observational, predictive, pooled and equivalence results. Reconstruct exact supported scores, protected evaluation roles, signed complete pooling under one law, and registered null or equivalence decisions.",
+    "source": "tests/lean/accept/InferenceEvidenceSource.lean",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-17"
   },
   "fixed_and_stopped_continuous_originals": {
     "audit": {
@@ -249,6 +247,77 @@
     "source": "tests/lean/accept/IdentifiedSetTarget.lean",
     "source_sha256": "sha256:bf71d58deb7460da8f4f2910247ab424c5ab704e10ab68de3407da882ce3f719",
     "task": "GL-W44-LANG01-INFERENCE-CHANGE-06"
+  },
+  "inference_conditioned_original_controls": {
+    "audit": {
+      "GeoLean.InferenceConditionedSourceFixture.accepted_rank_diagnostic_has_descriptive_authority": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.InferenceConditionedSourceFixture.inverse_originals_preserve_feasible_and_infeasible_status": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.InferenceConditionedSourceFixture.originals_select_different_conditioned_queries": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.InferenceConditionedSourceFixture.originals_separate_sharp_limits_and_feasible_endpoints": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.InferenceConditionedSourceFixture.positive_original_mode_cannot_be_removed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.InferenceConditionedSourceFixture.proposal_original_binds_the_finite_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "04f6c457f6cfcbc569602c47d67aff57f2f5dc08",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44InferenceConditionedFixture.olean tests/lean/accept/InferenceConditionedSource.lean",
+    "depends_on": [
+      "GL-W44-LANG01-INFERENCE-CHANGE-04",
+      "GL-W44-LANG01-INFERENCE-CHANGE-06",
+      "GL-W44-LANG01-INFERENCE-CHANGE-13"
+    ],
+    "diagnostic_sha256": "sha256:fb7745821750ee2968e38cd3b7b469be948f50669308c1385eea0d3a9229f944",
+    "object_sha256": "sha256:988cddf1233dac9df41b7f4c67625491999ff0ddfb3f2e1e2562386b19499b0e",
+    "scope": "The 61 exact originals include nine full, summary, tolerance, proposal, inverse and identified-set requests and reports and one descriptive rank original. Six proof witnesses admit the distinct posterior probabilities, full-support finite estimate, exact feasible and infeasible inverse images, and sharp/unattained or attained endpoints. Sixteen typed controls reject altered scope, observed bytes, query, estimate, proposal shape, conditioning, endpoint and diagnostic authority.",
+    "source": "tests/lean/accept/InferenceConditionedSource.lean",
+    "source_sha256": "sha256:3f53df6c6a878a833d81e0ad64a92dde7e8cbb5b6cd532d158a4aa76ce1b47ed",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-16"
   },
   "inference_conditioned_result_replay": {
     "audit": {
