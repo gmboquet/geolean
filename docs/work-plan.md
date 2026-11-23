@@ -2411,6 +2411,14 @@ formal consumers and preserve original theorem statements and provenance.
   forty guards. The standalone proof and control modules compiled. The
   full exact-candidate suite is running.
 
+- `GL-W44-LANG01-FRONTIER-SCOPE` uses W44 inference and the W43 schedule
+  audit. The [frontier task register](../release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json)
+  pins the original coverage requirements and assigns eleven slices through
+  independent reference and adverse replay.
+- `GL-W44-LANG01-FRONTIER-CHANGE-01` uses FRONTIER-SCOPE. Define the exact
+  candidate, method, scope, original request and report selection, and
+  independently reviewed reference roles for the six supported families.
+
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
