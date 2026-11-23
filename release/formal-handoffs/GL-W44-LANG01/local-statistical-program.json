@@ -3,10 +3,10 @@
     "depends_on": [
       "GL-W44-LANG01-INFERENCE-CHANGE-01"
     ],
-    "exit_evidence": "A supported expectation and learned risk retain the exact observational or evaluation law. Fit and calibration records cannot upgrade to held-out predictive rows.",
-    "procedure": "Bind exact observed and learned target roles to the interpreted population, supported records, held-out predictive loss and separately justified transport.",
-    "source": "lean/GeoLean/Statistics/ObservationalLearnedTarget.lean",
-    "task": "GL-W44-LANG01-INFERENCE-CHANGE-07"
+    "exit_evidence": "Every enrolled study retains its weight and target relationship, and reused evidence is counted under an explicit same-law risk allocation.",
+    "procedure": "Bind the ordered study roster, affine directions, nonnegative normalized weights, missing fallback, signed transport and source genealogy. Prove weighted enclosure under the one allocated dependent risk law.",
+    "source": "lean/GeoLean/Statistics/MetaAnalysisTarget.lean",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-08"
   },
   "fixed_and_stopped_continuous_originals": {
     "audit": {
@@ -445,6 +445,56 @@
     "source_sha256": "sha256:c94b56b6446964619010805268a8f3a8c4fbf0686a754adf7e802d652b864283",
     "statement": "The inverse image uses an admissible class, forward model and measured set. The causal image retains all admissible models sharing the selected observational law and applies the registered interventional effect. Lower and upper endpoint claim kinds are independent. Outer bounds enclose, sharp bounds have approaching compatible effects, and attainment requires a compatible model at the exact endpoint. The inverse theorem has no probability premise.",
     "task": "GL-W44-LANG01-INFERENCE-CHANGE-05"
+  },
+  "inference_observational_and_learned_targets": {
+    "audit": {
+      "GeoLean.Statistics.ObservationalLearnedTarget.Learned.observed_is_protected": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ObservationalLearnedTarget.Learned.risk_enclosed_on_evaluation_population": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ObservationalLearnedTarget.Observational.enclosed_at_selected_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ObservationalLearnedTarget.Transport.preserves_expected_target": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "1719ad0d81d28530af625596bba4491c7e280146",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44ObservationalLearnedTarget.olean PROJECT/lean/GeoLean/Statistics/ObservationalLearnedTarget.lean",
+    "compiled_object_sha256": "sha256:32dadd1a5ad1c436002cd6b214c8dbdff92a28aa854dce9e54df79cd02863d9b",
+    "depends_on": [
+      "GL-W44-LANG01-INFERENCE-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Statistics/ObservationalLearnedTarget.lean",
+    "source_sha256": "sha256:579ded92a47861032f2706665bcd7c33496e8a1b3d4b5cfae0296ce1fb50d0c4",
+    "statement": "The observed functional is an expectation on the exact declared measured population. Learned risk is the registered loss for the exact predictor and evaluation law, with every selected row held out from both fitting and calibration. Support-level bounds imply bounds on that population expectation. Transport to a new population requires a separately sourced measure-preserving map with the same score almost everywhere. Actual law, corpus sampling and transport correspondence remain premises.",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-07"
   },
   "inference_scope": {
     "base_revision": "290e8ad1bb149f0db2ca4705f19a5c2a11cd5b45",
