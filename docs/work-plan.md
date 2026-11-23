@@ -3061,9 +3061,13 @@ formal consumers and preserve original theorem statements and provenance.
   error warrants, epoch and orientation, hiatus sides, reworking and
   mixing, and the custody distinction for independent and tuned dates.
   [Development handoff](../release/formal-handoffs/GL-W46-SCI01/local-source-bound-dated-controls.json)
-- `GL-W46-SCI01-CHANGE-01` uses GL-W46-SCI01-SCOPE. Normalize
-  calibrated age ranges to older-positive years before 1950 and prove
-  the signed material-age enclosure.
+- `GL-W46-SCI01-CHANGE-01` uses GL-W46-SCI01-SCOPE. The original
+  calibrated date range uses its exact epoch, unit and orientation. The
+  material enclosure retains signed laboratory, reservoir and shared
+  systematic corrections in the same years.
+- `GL-W46-SCI01-CHANGE-02` uses GL-W46-SCI01-CHANGE-01. Derive
+  deposition constraints only through the registered in-situ,
+  reworking or mixing mechanism and its exact premises.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
