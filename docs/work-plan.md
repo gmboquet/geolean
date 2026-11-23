@@ -3099,9 +3099,14 @@ formal consumers and preserve original theorem statements and provenance.
   custody clock, and complete control, specimen and role roster before
   opening any date. It preserves explicit absences and guards independent
   dates against reuse of diagnostic, prior and public originals.
-- `GL-W46-SCI01-CHANGE-12` uses GL-W46-SCI01-CHANGE-11. Open the admitted
-  original date bodies. Verify the exact specimen, location, mode roster,
-  calibration and availability under the registered control.
+- `GL-W46-SCI01-CHANGE-12` uses GL-W46-SCI01-CHANGE-11. Select the
+  exact registered control and open only its admitted date body. Check
+  the original pin, study, specimen, location, mechanism, calibration,
+  availability and the authorized calendar axis. Preserve every named
+  curve alternative with its ordered interval and retain explicit absence.
+- `GL-W46-SCI01-CHANGE-13` uses GL-W46-SCI01-CHANGE-12. Join each
+  admitted mode to its checked curve and compute the material-age
+  bounds with the registered laboratory, reservoir and systematic terms.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
