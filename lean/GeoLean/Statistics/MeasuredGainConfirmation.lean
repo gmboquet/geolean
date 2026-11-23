@@ -21,6 +21,9 @@ def Trial.protectedInputs (trial : Trial) : List SourceIndex :=
 def Trial.dependenceUnits (trial : Trial) : List SourceIndex :=
   trial.trace.attempts.map (fun attempt => attempt.block.dependence)
 
+def Trial.physicalSupports (trial : Trial) : List CheckpointCampaign.PhysicalSupport :=
+  trial.trace.attempts.map (fun attempt => attempt.block.support)
+
 def Trial.records (trial : Trial) : List SourceIndex :=
   trial.pair.baseline.readInputs ++ trial.pair.candidate.readInputs
 
@@ -60,12 +63,14 @@ structure Confirmation (discovery confirmation : Trial) where
   same_resource_method : discovery.registered.conditions.resourceMethod = confirmation.registered.conditions.resourceMethod
   same_budget : discovery.registered.conditions.ceiling = confirmation.registered.conditions.ceiling
   independent_physical_roles : discovery.dependenceUnits.Disjoint confirmation.dependenceUnits
+  distinct_physical_support : discovery.physicalSupports.Disjoint confirmation.physicalSupports
   held_out_again : discovery.protectedInputs.Disjoint confirmation.protectedInputs
   earlier_reads_excluded : discovery.records.Disjoint confirmation.protectedInputs
   excluded_from_earlier_development :
     discovery.link.journal.selected.roster.development.Disjoint confirmation.protectedInputs
   policy : SamplingPolicy
   sampling_matches : policy.Matches confirmation
+  issued_exact : confirmation.link.journal.report.issued = some confirmation.link.reservation.original
 
 theorem Confirmation.fresh_inputs {discovery confirmation : Trial} (receipt : Confirmation discovery confirmation)
     {original : SourceIndex} (protectedInput : original ∈ confirmation.protectedInputs) :

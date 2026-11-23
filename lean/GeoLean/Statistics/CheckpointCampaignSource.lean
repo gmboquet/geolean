@@ -52,7 +52,7 @@ private def support? (value : Value) : Option PhysicalSupport := do
   return ⟨← source? (← Fields.field? fields "footprint"), ← source? (← Fields.field? fields "time_window"),
     ← source? (← Fields.field? fields "event"), ← source? (← Fields.field? fields "instrument")⟩
 
-private def block? (value : Value) : Option Block := do
+def decodeBlock (value : Value) : Option Block := do
   let fields ← Fields.object? ["original", "dependence", "support", "observations"] value
   return ⟨← source? (← Fields.field? fields "original"), ← source? (← Fields.field? fields "dependence"),
     ← support? (← Fields.field? fields "support"), ← Fields.array? source? (← Fields.field? fields "observations")⟩
@@ -60,7 +60,7 @@ private def block? (value : Value) : Option Block := do
 def decodeRoster (value : Value) : Option Roster := do
   let fields ← Fields.object? ["original", "development", "protected_blocks"] value
   return ⟨← source? (← Fields.field? fields "original"), ← Fields.array? source? (← Fields.field? fields "development"),
-    ← Fields.array? block? (← Fields.field? fields "protected_blocks")⟩
+    ← Fields.array? decodeBlock (← Fields.field? fields "protected_blocks")⟩
 
 private def comparison? (value : Value) : Option Comparison := do
   let fields ← Fields.object? ["original", "prompt", "baseline_checkpoint", "candidate_checkpoint",

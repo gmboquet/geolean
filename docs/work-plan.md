@@ -2397,10 +2397,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-LANG01-GAIN-CHANGE-05` uses GAIN-CHANGE-04. Formal validity,
   unwithdrawn eligible reward, confirmed measured gain and an authorized
   reversible checkpoint update each have their own witness.
-- `GL-W44-LANG01-GAIN-CHANGE-06` uses GAIN-CHANGE-05. Decode the exact
-  original resource, paired score, confirmation and approval evidence
-  in a strict replay of the four separate decisions.
-
+- `GL-W44-LANG01-GAIN-CHANGE-06` uses GAIN-CHANGE-05. Strict original
+  replay retains exact arms, whole blocks, weighted score projections and
+  independent validity, eligible credit, gain and checkpoint decisions.
+- `GL-W44-LANG01-GAIN-CHANGE-07` uses GAIN-CHANGE-06. Bind exact synthetic
+  matched and fresh trials, the eligible fixed-count reward, and one
+  reversible authorization, with adverse and incomplete cases.
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.

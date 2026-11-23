@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-GAIN-CHANGE-05"
+      "GL-W44-LANG01-GAIN-CHANGE-06"
     ],
-    "exit_evidence": "Each result projection retains exact source bindings, complete arithmetic and separate authorization. Independently chosen native validity, reward, measured and update proofs remain the only source of mathematical qualification.",
-    "procedure": "Decode strict request and assessment bytes for the exact matched pair, complete score axes, independent confirmation and four scientific or authorization outcomes.",
-    "source": "lean/GeoLean/Statistics/MeasuredGainSource.lean",
-    "task": "GL-W44-LANG01-GAIN-CHANGE-06"
+    "exit_evidence": "Original-byte replay and separate typed native witnesses reproduce each stated decision.",
+    "procedure": "Publish exact synthetic original requests, journal receipts, full baseline and candidate observations, a fresh confirmation, an eligible reward ledger and a reversible authorization. Exercise positive, adverse, incomplete and declined cases.",
+    "source": "tests/lean/accept/MeasuredGain.lean",
+    "task": "GL-W44-LANG01-GAIN-CHANGE-07"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -4476,6 +4476,71 @@
     "source_sha256": "sha256:0fed72176c29ff3c7ac2bb2b89131e41ba127d8309c6faa6afd4846cad1ab2c2",
     "statement": "Every complete paired block preserves its forecast orientation and original evaluator output. Failed, interrupted and unlaunched arms use the registered normalized full-range fallback with the same frozen denominator. The signed weighted enclosure bounds each score difference. A met result implies strictly positive primary lower gain and every required nonregression bound, with adverse and unresolved decisions retained.",
     "task": "GL-W44-LANG01-GAIN-CHANGE-03"
+  },
+  "original_measured_gain_packet": {
+    "audit": {
+      "GeoLean.Statistics.MeasuredGainSource.Certificate.conditional_confirmation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGainSource.Certificate.exact_authorized_checkpoint": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGainSource.Certificate.exact_eligible_credit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGainSource.Certificate.exact_native_discovery": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGainSource.Certificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "db29f116782ab2b03b2b9c15faf53d22472f74ab",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44MeasuredGainSource.olean PROJECT/lean/GeoLean/Statistics/MeasuredGainSource.lean",
+    "compiled_object_sha256": "sha256:8d75e6440a95403452d67d1f0a89c1538a5f30f25ddac094eddc18cbe2868308",
+    "depends_on": [
+      "GL-W44-LANG01-GAIN-CHANGE-05"
+    ],
+    "recompiled_dependency_sha256": {
+      "lean/GeoLean/Statistics/CheckpointCampaignSource.lean": "sha256:9b3f48d14141c16af37c4115fc88ba2703382ae8a819784976d0c991c206a1c8",
+      "lean/GeoLean/Statistics/MeasuredGainBounds.lean": "sha256:cfaa1d2e7aedc3f9da111381acceb976a592f17cfae0e1c481080838198f8b16",
+      "lean/GeoLean/Statistics/MeasuredGainConfirmation.lean": "sha256:bdaa0b382479ede5faf233cfe6d5721153c454b4bfbed7ffd79f1edb549bdde5",
+      "lean/GeoLean/Statistics/MeasuredGainPromotion.lean": "sha256:df4131c560779e95065efbeead7e0c783d5bff10f85e892573acac1bf48abcb4"
+    },
+    "source": "lean/GeoLean/Statistics/MeasuredGainSource.lean",
+    "source_sha256": "sha256:74fcbcff803817b6c42e9542d40272bf4b580f16151fd32c6ddac95c96990797",
+    "statement": "Strict original request and result decoding reconstruct full resource, whole-block, score and decision projections. Arithmetic and chronology checks preserve distinct physical support and retained unsuccessful attempts. Formal validity, reward, conditional confirmation and transition credit consume independently matched native witnesses. Exact source digest authentication remains a host premise.",
+    "task": "GL-W44-LANG01-GAIN-CHANGE-06"
   },
   "original_request_trace_report": {
     "audit": {
