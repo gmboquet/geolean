@@ -782,6 +782,27 @@ contains 256 confirmation slots. Candidate-specific identification,
 acquisition and joint-risk evidence remain prerequisites for the handoff.
 [Combined replay evidence](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-witnessed-statistics.json)
 
+## Shared-study coverage binding
+
+```sh
+"$LAKE" build +GeoLean.Statistics.SharedStudyCoverage
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/SharedStudyCoverage.lean
+```
+
+The combined entry point takes the same GeoLean original identification and
+witnessed statistics inputs. It first compares the execution protocol
+bytes, then replays both proofs. It checks the direct sampler's cutoff
+against the fitted posterior using half-even rounding, matches the ordered
+history and terminal bands to the upstream replays, and checks the selected
+FEM, forcing and posterior identities. The verifier supplies independently
+measured identities for the original fitted posterior and sampler proposal.
+
+The local fixture verifies the original-source matching rules. The coverage
+theorem uses those matched posterior and physical reference rows under the
+declared product law. A released candidate requires the current original
+publications and upstream handoffs.
+[Shared-study binding audit](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-shared-study-coverage.json)
+
 ## Joint risk under adaptation
 
 Run these checks from the GeoLean root with the pinned Lake environment.
