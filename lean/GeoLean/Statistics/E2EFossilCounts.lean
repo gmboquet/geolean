@@ -189,6 +189,36 @@ def decimalCell? (text : String) : Option Nat :=
   let digits := text.toList
   if !digits.isEmpty && digits.all Char.isDigit then some (Grammar.DecimalValue digits) else none
 
+/-- The original mode and endpoint cells of a decoded Poisson count event. -/
+def CensorFields (count : Nat) (censor : Censoring) (mode lower upper : String) : Prop :=
+  match censor with
+  | .uncensored => mode = "none" ∧ decimalCell? lower = some count ∧ decimalCell? upper = some count
+  | .left => mode = "left" ∧ decimalCell? lower = some 0 ∧ decimalCell? upper = some count
+  | .right => mode = "right" ∧ decimalCell? lower = some count ∧ upper = "inf"
+
+private def readCensor (count : Nat) (mode lower upper : String) : Option Censoring := do
+  match mode with
+  | "none" => do
+    guard (decimalCell? lower = some count ∧ decimalCell? upper = some count)
+    pure .uncensored
+  | "left" => do
+    guard (decimalCell? lower = some 0 ∧ decimalCell? upper = some count)
+    pure .left
+  | "right" => do
+    guard (decimalCell? lower = some count ∧ upper = "inf")
+    pure .right
+  | _ => none
+
+private theorem readCensor_sound {count mode lower upper censor}
+    (accepted : readCensor count mode lower upper = some censor) :
+    CensorFields count censor mode lower upper := by
+  unfold readCensor at accepted
+  split at accepted <;> simp [guard] at accepted
+  all_goals
+    split at accepted <;> simp_all [CensorFields]
+    subst censor
+    simp_all
+
 private def readRow (cells : List String) : Option OriginalCountRow := do
   let [name, partition, group, specimen, classified, countText, censorText, lower, upper,
        preservation, detection, classification, unit, origin] := cells | none
@@ -196,18 +226,38 @@ private def readRow (cells : List String) : Option OriginalCountRow := do
   guard ([specimen,preservation,detection,classification].all (fun name => !name.isEmpty))
   let count ← decimalCell? countText
   guard (count ≤ 1024)
-  let censor ← match censorText with
-    | "none" => do
-      guard (decimalCell? lower = some count ∧ decimalCell? upper = some count)
-      pure Censoring.uncensored
-    | "left" => do
-      guard (decimalCell? lower = some 0 ∧ decimalCell? upper = some count)
-      pure Censoring.left
-    | "right" => do
-      guard (decimalCell? lower = some count ∧ upper = "inf")
-      pure Censoring.right
-    | _ => none
+  let censor ← readCensor count censorText lower upper
   return ⟨⟨name, partition, group, classified, count, censor⟩, specimen, preservation, detection, classification⟩
+
+/-- Recover the exact CSV fields of a decoded specimen. Decimal spellings and
+the distinction between a finite upper endpoint and `inf` are preserved. -/
+def OriginalCountRow.SourceCells (row : OriginalCountRow) (cells : List String) : Prop :=
+  ∃ countText mode lower upper,
+    cells = [row.observation.name, row.observation.partition, row.observation.ageGroup,
+      row.specimen, row.observation.classified, countText, mode, lower, upper,
+      row.preservationGroup, row.detectionGroup, row.classificationGroup, "count", "controlled"] ∧
+    decimalCell? countText = some row.observation.count ∧
+    CensorFields row.observation.count row.observation.censor mode lower upper
+
+private theorem readRow_sound {cells row} (accepted : readRow cells = some row) :
+    row.SourceCells cells := by
+  unfold readRow at accepted
+  split at accepted
+  · rename_i name partition group specimen classified countText censorText lower upper
+      preservation detection classification unit origin
+    obtain ⟨_, unitGuard, accepted⟩ := Option.bind_eq_some_iff.mp accepted
+    obtain ⟨_, _, accepted⟩ := Option.bind_eq_some_iff.mp accepted
+    obtain ⟨count, decodedCount, accepted⟩ := Option.bind_eq_some_iff.mp accepted
+    obtain ⟨_, _, accepted⟩ := Option.bind_eq_some_iff.mp accepted
+    obtain ⟨censor, decodedCensor, returned⟩ := Option.bind_eq_some_iff.mp accepted
+    have fields : unit = "count" ∧ origin = "controlled" ∧
+        name.isEmpty = false ∧ group.isEmpty = false := by
+      simpa [guard] using unitGuard
+    simp only [pure, Option.some.injEq] at returned
+    subst row
+    exact ⟨countText, censorText, lower, upper, by rw [fields.1, fields.2.1],
+      decodedCount, readCensor_sound decodedCensor⟩
+  · contradiction
 
 def plainCsv (bytes : List UInt8) (columns : List String) : Option (List (List String)) := do
   guard (bytes.length ≤ 16384 ∧ bytes.all (fun b => b == 10 || (32 ≤ b && b ≤ 126)))
@@ -218,8 +268,11 @@ def plainCsv (bytes : List UInt8) (columns : List String) : Option (List (List S
   guard (1 ≤ body.length ∧ body.length ≤ 64)
   return body.map cells
 
+def originalCountCells (bytes : List UInt8) : Option (List (List String)) :=
+  plainCsv bytes columnNames
+
 def readOriginalRoster (bytes : List UInt8) : Option (List OriginalCountRow) := do
-  let cells ← plainCsv bytes columnNames
+  let cells ← originalCountCells bytes
   let rows ← cells.mapM readRow
   guard ((rows.map fun row => row.observation.name).Nodup ∧ (rows.map OriginalCountRow.specimen).Nodup)
   for group in [OriginalCountRow.preservationGroup, OriginalCountRow.detectionGroup,
@@ -227,6 +280,34 @@ def readOriginalRoster (bytes : List UInt8) : Option (List OriginalCountRow) := 
     let partitions := (rows.map fun row => (group row,row.observation.partition)).eraseDups
     guard (partitions.map Prod.fst).Nodup
   return rows
+
+private theorem readRows_sound {cells parsed} (decodedRows : cells.mapM readRow = some parsed) :
+    List.Forall₂ (fun input (row : OriginalCountRow) => row.SourceCells input) cells parsed := by
+  induction cells generalizing parsed with
+  | nil =>
+    simp at decodedRows
+    subst parsed
+    exact .nil
+  | cons input rest ih =>
+    simp only [List.mapM_cons] at decodedRows
+    obtain ⟨row, head, decodedRest⟩ := Option.bind_eq_some_iff.mp decodedRows
+    obtain ⟨tail, decodedTail, returned⟩ := Option.bind_eq_some_iff.mp decodedRest
+    have same : row :: tail = parsed := Option.some.inj returned
+    subst parsed
+    exact .cons (readRow_sound head) (ih decodedTail)
+
+theorem readOriginalRoster_sourceCells {bytes rows}
+    (accepted : readOriginalRoster bytes = some rows) :
+    ∃ cells, originalCountCells bytes = some cells ∧
+      List.Forall₂ (fun input (row : OriginalCountRow) => row.SourceCells input) cells rows := by
+  unfold readOriginalRoster at accepted
+  obtain ⟨cells, decoded, accepted⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨parsed, decodedRows, accepted⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨_, _, accepted⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨_, _, returned⟩ := Option.bind_eq_some_iff.mp accepted
+  have unchanged : parsed = rows := Option.some.inj returned
+  subst rows
+  exact ⟨cells, decoded, readRows_sound decodedRows⟩
 
 def readCsv (bytes : List UInt8) : Option (List CountRow) :=
   (readOriginalRoster bytes).map (List.map OriginalCountRow.observation)
@@ -325,5 +406,6 @@ def reconstruct (protocol fossil : List UInt8) (limits : Limits) : Option (List 
   decodeBytes (fun source => reconstructValues source fossil) protocol limits
 
 #print axioms observationBand_sound
+#print axioms readOriginalRoster_sourceCells
 
 end GeoLean.Statistics.E2EFossilCounts

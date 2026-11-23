@@ -2539,6 +2539,20 @@ formal consumers and preserve original theorem statements and provenance.
   registered numerical and trajectory results remains open.
   [macOS replay](../release/formal-handoffs/GL-E2E-CHRONOLOGY/macos-retained-observations.json)
   · [Offline Linux replay](../release/formal-handoffs/GL-E2E-CHRONOLOGY/linux-retained-observations.json)
+- `GL-E2E-FOSSIL-LIKELIHOOD-CHANGE-02` uses
+  GL-E2E-FOSSIL-LIKELIHOOD-CHANGE-01. Build
+  `GeoLean.Statistics.E2EFossilCounts` and compile
+  `tests/lean/accept/E2EFossilCountSource.lean` with the pinned compiler.
+  The source theorem pairs every decoded specimen with its exact CSV
+  fields in row order. The fixture checks six original counts, preserves
+  leading zeroes in the raw cells, and refuses a changed uncensored bound,
+  a nonzero left lower endpoint, and a finite right upper endpoint.
+  [Development record](../release/formal-handoffs/GL-E2E-FOSSIL-LIKELIHOOD/local-count-source.json)
+- `GL-E2E-FOSSIL-LIKELIHOOD-CHANGE-03` uses
+  GL-E2E-FOSSIL-LIKELIHOOD-CHANGE-02. Expose those ordered source cells
+  in the verified observation likelihood alongside the existing dating
+  and likelihood consequences. Compile the observation and fitted-count
+  proof modules and replay the retained original and adverse controls.
 - `GL-W45-A01` replays the original `forward/v2` certificate, request and
   law artifacts. The execution theorem combines all six checked increments
   and both failure events under the same joint law. The continuous fixture
