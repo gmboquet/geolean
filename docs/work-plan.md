@@ -2843,9 +2843,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-A04-CHANGE-01` uses GL-W46-A04-SCOPE. The paired variance
   keeps the residual covariance and both bias cross terms. Equal loadings
   cancel the bias on the same draw.
-- `GL-W46-A04-CHANGE-02` uses GL-W46-A04-CHANGE-01. Compose empirical
-  calibration, contrast and eligibility on the same selected joint law
-  with an explicit independently justified physical discrepancy bound.
+- `GL-W46-A04-CHANGE-02` uses GL-W46-A04-CHANGE-01. The same
+  joint law combines the original empirical failures and held-out
+  eligibility. The independent physical discrepancy enters separately.
+- `GL-W46-A04-CHANGE-03` uses GL-W46-A04-CHANGE-02. Freeze the exact
+  original selection and whole-block partitions. Check their scope and
+  disjoint physical dependence and calibration evidence.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
