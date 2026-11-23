@@ -33,7 +33,7 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI02-CHANGE-10"
+      "GL-W46-RSI02-CHANGE-11"
     ],
     "exit_evidence": "Original fixture inventory, hand-comparable retained decisions and a pending or observed whole-suite record.",
     "procedure": "Independently hash every original and internal reference, recompute rational bands and marginal risk, and pin the exact standalone candidate for a full suite.",
@@ -380,6 +380,114 @@
       "Fresh independently adopted evaluation if a validation criterion is revised."
     ],
     "target": "The selected original validation criterion binds each measurement and discrepancy radius, tolerance, decision threshold and physical support before held-out availability."
+  },
+  "suite_audits": {
+    "depends_on": [
+      "GL-W46-RSI02-CHANGE-10"
+    ],
+    "scoped_compiler_audits": {
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.joint_radius_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.rejected_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.within_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Radius.bound_outside_failure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Frozen.criteria_unique": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Lineage.separate_evaluation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Planned.excluded_fitting_groups": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Prepared.same_adopted_scope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Scored.decision_from_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Scored.rejection_retained": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.originalsBind_pairwise": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "source": "tests/lean/AxiomAudit.lean",
+    "source_sha256": "sha256:c2ee103d2ef2cee5bf3f0702af897b9441a08871c82b1b06ceee13f80f296500",
+    "task": "GL-W46-RSI02-CHANGE-11",
+    "whole_suite": "queued after the independent original audit"
   },
   "task": "GL-W46-RSI02-SCOPE"
 }
