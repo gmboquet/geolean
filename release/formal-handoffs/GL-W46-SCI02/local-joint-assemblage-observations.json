@@ -1,14 +1,104 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-01"
+      "GL-W46-SCI02-CHANGE-02"
     ],
-    "exit_evidence": "A kernel-checked finite normalized response reconstructed from an original decoded assay and signed fraction support, with path-level conditions and explicit calibration premises.",
-    "procedure": "Recover preservation/recovery subset order, nonnegative endmember path weights and normalized endmember totals from the exact original assay decoder. Prove the registered shared fraction gives a normalized nonnegative terminal law. Then bound and account for exact, coarsened, and unreported event likelihoods.",
-    "source": "lean/GeoLean/Validation/AssemblageObservationMass.lean",
-    "task": "GL-W46-SCI02-CHANGE-02"
+    "exit_evidence": "Source-bound conditional likelihood and posterior normalization for both admitted histories, with zero conditioning mass refused and physical calibration/transfer authority still explicit.",
+    "procedure": "Extract normalized latent distribution weights and prior/denominator conditions from the existing exact joint-assemblage packet decoder. Bind each atom to its admitted truth response and prove normalized bounded history likelihoods and posterior mass under the shared fraction. Retain both ordered histories and every original classifier outcome.",
+    "source": "lean/GeoLean/Validation/AssemblageHistoryLikelihood.lean",
+    "task": "GL-W46-SCI02-CHANGE-03"
   },
   "format": "geolean-local-development-handoff/1",
+  "normalized_original_assay_response": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.AdmittedAssemblage.likelihood_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.AdmittedAssemblage.probability_total": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.AdmittedPath.probability_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.decodeAssay_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.decodeAssemblage_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.decodePath_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.probability_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d5b893b74cbeb6aaa8f686790f3a20f9c49c7526",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageObservationMass.olean PROJECT/lean/GeoLean/Validation/AssemblageObservationMass.lean",
+    "compiled_object_sha256": "sha256:691070b50d7fc3f5c9446f74b884a6156fb38748e5b8f2dccdddb16f4f1a2103",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-01"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:493a807e1bc9e78f5d25a5395d7b73f3e612cbe881271351ff69ddf71d8fdcb6",
+      "diagnostic_sha256": "sha256:10f476f350eb0cc405a06e8bc219264a708efd926747406260a4fb8e83ff4dae",
+      "new_cases": [
+        "unit mass at both endmembers and at an interior weight",
+        "exact classified and unreported likelihoods",
+        "unnormalized endmember, impossible recovery and negative weight refused"
+      ],
+      "passed_controls": 17,
+      "printed_audits": 13,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:dcb37ad10ea7230743d9d61c546b334c1bf618c67cd2e6d4eadc61ec170d9930"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageObservationMass.lean",
+    "source_sha256": "sha256:7c0f6e5aa1b2d87cb5550d61314041efaa646dae8c653390178d3840ce16d654",
+    "statement": "An admitted original assay yields exact nested truth, preserved and recovered masks and two normalized nonnegative terminal laws. Any fraction between zero and one mixes those laws to unit mass with path and observed-event likelihoods in the unit interval. Explicit unreported events and coarsened calls are evaluated under that same law.",
+    "task": "GL-W46-SCI02-CHANGE-02"
+  },
   "scope": {
     "contract": "scicert-joint-assemblage-likelihood/0.1",
     "owner_source": "lean/GeoLean/Validation/AssemblageObservationCoarsening.lean",

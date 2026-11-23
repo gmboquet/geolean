@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageObservationCoarsening
+import GeoLean.Validation.AssemblageObservationMass
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
 
@@ -23,11 +23,65 @@ private def response : Assemblage := ⟨1, paths⟩
 #guard decide (compatiblePaths paths [.unknown, .negative] = paths)
 #guard !callsMatch [.unreported, .negative] [.negative, .negative]
 
+private def assayOriginal : String := r#"{
+  "format": "scicert-joint-fossil-assemblage-assay/1",
+  "taxa": ["tax-a", "tax-b"],
+  "regime": "original-deposit",
+  "reference_stage": "before-transport-and-preservation",
+  "opportunity": "sha256:0000000000000000000000000000000000000000000000000000000000000001",
+  "methods": {
+    "reference": "sha256:0000000000000000000000000000000000000000000000000000000000000002",
+    "taphonomy": "sha256:0000000000000000000000000000000000000000000000000000000000000003",
+    "classification": "sha256:0000000000000000000000000000000000000000000000000000000000000004"
+  },
+  "endmembers": ["low", "high"],
+  "assemblages": [
+    {"true_taxa": [], "paths": [
+      {"preserved": [], "recovered": [],
+        "calls": {"tax-a": "negative", "tax-b": "negative"}, "weights": ["1/1", "1/1"]}
+    ]},
+    {"true_taxa": ["tax-a", "tax-b"], "paths": [
+      {"preserved": ["tax-a"], "recovered": ["tax-a"],
+        "calls": {"tax-a": "positive", "tax-b": "negative"}, "weights": ["1/2", "1/4"]},
+      {"preserved": ["tax-a"], "recovered": ["tax-a"],
+        "calls": {"tax-a": "negative", "tax-b": "negative"}, "weights": ["1/4", "1/2"]},
+      {"preserved": ["tax-a"], "recovered": [],
+        "calls": {"tax-a": "unreported", "tax-b": "negative"}, "weights": ["1/4", "1/4"]}
+    ]}
+  ]
+}"#
+
+private def originalResponse (text : String) : Option Assay :=
+  decodeBytes decodeAssay text.toUTF8.data.toList {bytes := 65536}
+
+private def selectedResponse (text : String) : Option Assemblage := do
+  let decoded ← originalResponse text
+  decoded.assemblages.find? (fun response => response.truth == 3)
+
+private def originalLikelihood (observed : List Call) (fraction : ℚ) : Option ℚ :=
+  (selectedResponse assayOriginal).map (fun response => assemblageLikelihood response observed fraction)
+
+#guard originalLikelihood [.unknown, .unknown] 0 == some 1
+#guard originalLikelihood [.unknown, .unknown] (3 / 4) == some 1
+#guard originalLikelihood [.unknown, .unknown] 1 == some 1
+#guard originalLikelihood [.positive, .negative] (3 / 4) == some (5 / 16)
+#guard originalLikelihood [.unreported, .negative] (3 / 4) == some (1 / 4)
+#guard (originalResponse (assayOriginal.replace "\"1/2\", \"1/4\"" "\"3/4\", \"1/4\"")).isNone
+#guard (originalResponse (assayOriginal.replace "\"recovered\": [\"tax-a\"]" "\"recovered\": [\"tax-b\"]")).isNone
+#guard (originalResponse (assayOriginal.replace "\"1/2\", \"1/4\"" "\"-1/2\", \"1/4\"")).isNone
+
 #print axioms callsMatch_exact
 #print axioms observed_unreported
 #print axioms observed_negative
 #print axioms observed_unknown
 #print axioms compatiblePaths_exact
 #print axioms assemblageLikelihood_compatible_sum
+#print axioms probability_bounds
+#print axioms decodePath_admitted
+#print axioms decodeAssemblage_admitted
+#print axioms decodeAssay_admitted
+#print axioms AdmittedPath.probability_bounds
+#print axioms AdmittedAssemblage.probability_total
+#print axioms AdmittedAssemblage.likelihood_bounds
 
 end GeoLean.AssemblageObservationCoarseningFixture
