@@ -2359,7 +2359,8 @@
     "lean/GeoLean/UQ/CoupledHistoryOriginals.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryOriginals.lean",
       "upstream_sha256": "c85afb97904632dd5c18904bdd7b7f90444e7d48d3d7b063e29864b96aeb5ee5",
-      "standalone_sha256": "397b80d53858a53e198c7549e6e4ceb39e032eabc282b4502f3b431c561fef84"
+      "standalone_sha256": "d52ed7b2c9006ecba71fc67a5c3ca9dd96fd2471f4456c8f5efb35ec2a77e838",
+      "adaptation": "Reopen the exact physical state and interaction originals with typed finite indices and format-specific decoding."
     },
     "lean/GeoLean/UQ/CoupledHistoryPriorAttainment.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryPriorAttainment.lean",
@@ -2385,7 +2386,8 @@
     "lean/GeoLean/UQ/CoupledHistorySignals.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistorySignals.lean",
       "upstream_sha256": "453ee428c4bd530955c299bc4a9ab31c9ec74683b48ecf4d5e1ed2d2c56107d7",
-      "standalone_sha256": "b2472724d4910fc0380ffead5155f36d1de721eecab9f1b171112c56f9b79219"
+      "standalone_sha256": "080e89ed7ce9cf701d0f28630501cfa7de47a49e00933b3619065e32a6b0673c",
+      "adaptation": "Compose the same measured trajectory, elapsed age and physical output continuously."
     },
     "lean/GeoLean/UQ/CoupledHistorySolutions.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistorySolutions.lean",
@@ -2527,8 +2529,8 @@
     "lean/GeoLean/UQ/CoupledPosteriorOriginals.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorOriginals.lean",
       "upstream_sha256": "c1042a59026957954afe84ec97e579237aa4e826965cd745f27e4a3a748a929a",
-      "standalone_sha256": "2c6ce45a803924afee1c21779d4bae3d801a8edaf196adfea723c7d603bd04ad",
-      "adaptation": "Use the pinned Lean Boolean conjunction equivalence."
+      "standalone_sha256": "dc0080441742e2d24ddb1b11297bf8c03f338ee6aca5af40603d0d89479be5e7",
+      "adaptation": "Use the pinned Lean Boolean conjunction equivalence. Keep exact clock-domain indices and calibrated source witnesses in the registered order predicates."
     },
     "lean/GeoLean/UQ/CoupledPosteriorPhysicalMixture.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorPhysicalMixture.lean",

@@ -76,7 +76,7 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W45-SCI01-CHANGE-02D"
+      "GL-W45-SCI01-CHANGE-02E"
     ],
     "exit_evidence": "Accepted original mode law bridge with no additional free chronology, assay or solver target.",
     "procedure": "Finish bringing up the exact chronology dependencies and bind the verified numerical branch to the original labelled measure and exact mode/prior clock ordering.",
@@ -167,6 +167,30 @@
         "propext"
       ]
     }
+  },
+  "physical_originals_and_order_dependencies": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "depends_on": [
+      "GL-W45-SCI01-CHANGE-02D"
+    ],
+    "scope": "Decode the original world forms and preserve the exact nominal probe, physical signal and strict or tied chronology events. The existing machine proof statements retain their mathematical and physical premises.",
+    "sources": {
+      "lean/GeoLean/UQ/CoupledHistoryOriginals.lean": "sha256:d52ed7b2c9006ecba71fc67a5c3ca9dd96fd2471f4456c8f5efb35ec2a77e838",
+      "lean/GeoLean/UQ/CoupledHistorySignals.lean": "sha256:080e89ed7ce9cf701d0f28630501cfa7de47a49e00933b3619065e32a6b0673c",
+      "lean/GeoLean/UQ/CoupledPosteriorOriginals.lean": "sha256:dc0080441742e2d24ddb1b11297bf8c03f338ee6aca5af40603d0d89479be5e7"
+    },
+    "task": "GL-W45-SCI01-CHANGE-02E",
+    "validated_declarations": [
+      "GeoLean.UQ.CoupledHistoryOriginals.World.realizable_iff_original",
+      "GeoLean.UQ.CoupledPosteriorOriginals.original_strict_integral",
+      "GeoLean.UQ.CoupledPosteriorOriginals.original_tie_integral",
+      "GeoLean.UQ.CoupledPosteriorOriginals.Reconstruction.relation_sound",
+      "GeoLean.UQ.CoupledHistoryOriginals.canonical_signal_continuous"
+    ]
   },
   "pinned_existence_and_boolean_api": {
     "depends_on": [

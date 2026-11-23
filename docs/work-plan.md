@@ -2640,7 +2640,9 @@ formal consumers and preserve original theorem statements and provenance.
   original coupled trajectory existence and the pinned conjunction API.
 - `GL-W45-SCI01-CHANGE-02D` uses GL-W45-SCI01-CHANGE-02C. Restore
   the calibrated sensor, order integration and coupled product proofs.
-- `GL-W45-SCI01-CHANGE-02` uses GL-W45-SCI01-CHANGE-02D. Tie the
+- `GL-W45-SCI01-CHANGE-02E` uses GL-W45-SCI01-CHANGE-02D. Restore
+  the original world decoder, dated physical signal and exact clock events.
+- `GL-W45-SCI01-CHANGE-02` uses GL-W45-SCI01-CHANGE-02E. Tie the
   projection to the original labelled mixture, prior and clock pair.
 
 - `GL-W45-SCI01-APPROXIMATION-ARITHMETIC` uses GL-W45-SCI01-CHANGE-01.

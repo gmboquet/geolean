@@ -14,9 +14,12 @@ theorem canonical_signal_continuous (p : Probe law box start h steps) :
     Continuous (fun z => signal p z (law.trajectory z) 0) := by
   have elapsed : Continuous (fun z : Fin n → ℝ => p.age.value z - (start : ℝ)) :=
     (form_value_continuous n p.age).sub continuous_const
-  have state : Continuous (fun z : Fin n → ℝ => law.trajectory z (p.age.value z - (start : ℝ)) p.state) :=
-    (continuous_apply p.state).comp (law.trajectory_continuous.comp (continuous_id.prodMk elapsed))
-  simpa only [signal, add_zero] using state.add (form_value_continuous n p.calibration)
+  have assignment : Continuous (fun z : Fin n → ℝ => (z, p.age.value z - (start : ℝ))) :=
+    continuous_id.prodMk elapsed
+  have trajectory := law.trajectory_continuous.comp assignment
+  have component : Continuous (fun value : Fin m → ℝ => value p.state) := continuous_apply p.state
+  have state := component.comp trajectory
+  simpa only [signal, Function.comp_apply, add_zero] using state.add (form_value_continuous n p.calibration)
 
 /-- A measurable structural offset is sufficient for measurability. Its
 distribution plays no part in the statement. -/
