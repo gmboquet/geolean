@@ -2946,9 +2946,13 @@ formal consumers and preserve original theorem statements and provenance.
   original forecast and released observation match the permitted scope,
   release time and exact groups. Reopening the same three originals
   preserves the fixed decision and explicitly retains rejection.
-- `GL-W46-RSI02-CHANGE-08` uses GL-W46-RSI02-CHANGE-07. Compose the
-  original preflight and outcome interfaces and export the complete
-  phased route from GeoLean.
+- `GL-W46-RSI02-CHANGE-08` uses GL-W46-RSI02-CHANGE-07. Export the
+  phased original route through GeoLean. The adopted criterion, basis and
+  prospective evaluation share an exact scope before release admission.
+  [Replay procedure](proof-environment.md#registered-validation-allowances)
+- `GL-W46-RSI02-CHANGE-09` uses GL-W46-RSI02-CHANGE-08. Exercise the
+  frozen rejection, unresolved cases and a separately eligible revised
+  evaluation on original fixture bytes.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
