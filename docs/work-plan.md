@@ -2267,9 +2267,13 @@ formal consumers and preserve original theorem statements and provenance.
   original-document controls reject substituted streams, timing, missing
   attempts, weights, laws, risks and unsupported observed membership.
   Physical stream aliases share initial state, generator and successor state.
-- `GL-W44-LANG01-TRACE-LOCAL-AUDIT` uses TRACE-CHANGE-06. Pin the
-  exact originals and compiled methods, reconstruct both decisions and
-  audit the positive and adverse candidates in the standalone build.
+- `GL-W44-LANG01-TRACE-LOCAL-AUDIT` uses TRACE-CHANGE-06. The exact
+  local candidate binds 37 originals, two original reports and 31 typed
+  refusals. Both mathematical traces retain the declared joint law,
+  all three weights and each observed or fallback disposition.
+- `GL-W44-LANG01-INFERENCE-TARGETS` uses TRACE-LOCAL-AUDIT. Inventory
+  existing formal methods and decompose the original-bound inference
+  targets, limitations and adverse controls into dependency-ordered slices.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
