@@ -76,7 +76,7 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W45-SCI01-CHANGE-02F"
+      "GL-W45-SCI01-CHANGE-02G"
     ],
     "exit_evidence": "Accepted original mode law bridge with no additional free chronology, assay or solver target.",
     "procedure": "Finish bringing up the exact chronology dependencies and bind the verified numerical branch to the original labelled measure and exact mode/prior clock ordering.",
@@ -167,6 +167,28 @@
         "propext"
       ]
     }
+  },
+  "original_lag_window_dependency_validation": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "depends_on": [
+      "GL-W45-SCI01-CHANGE-02F"
+    ],
+    "scope": "The exact registered window, its event and its complement use the same original physical law with one conditioned normalizer.",
+    "sources": {
+      "lean/GeoLean/UQ/CoupledChronologyPrior.lean": "sha256:8c2f7d91167c300f0daca807183e9a38d1dc530792d642f20812fe8b7e7c2392",
+      "lean/GeoLean/UQ/CoupledLagWindowMeasure.lean": "sha256:e1154c457ced3e33ab923f464f0d7f09cc4ced81e6faba37937924ea17154575"
+    },
+    "task": "GL-W45-SCI01-CHANGE-02G",
+    "validated_declarations": [
+      "GeoLean.UQ.CoupledLagWindowMeasure.regional_masses",
+      "GeoLean.UQ.CoupledLagWindowMeasure.checked_window_order",
+      "GeoLean.UQ.CoupledChronologyPrior.conditional_order_bounds",
+      "GeoLean.UQ.CoupledChronologyPrior.world_order_bands"
+    ]
   },
   "physical_originals_and_order_dependencies": {
     "allowed_axioms": [

@@ -2223,7 +2223,8 @@
     "lean/GeoLean/UQ/CoupledChronologyPrior.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledChronologyPrior.lean",
       "upstream_sha256": "879f94ce747f52449c2e4a02095ab149a9e8d04d2efd0257fc49e63da7de8c35",
-      "standalone_sha256": "ddcb3cc336d578ec27f8f6ec10268490f755209a554d041a19311b091f9a2eab"
+      "standalone_sha256": "8c2f7d91167c300f0daca807183e9a38d1dc530792d642f20812fe8b7e7c2392",
+      "adaptation": "Connect exact window mass integrals with their conditional prior and two order branches."
     },
     "lean/GeoLean/UQ/CoupledDissipation.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledDissipation.lean",
@@ -2437,8 +2438,8 @@
     "lean/GeoLean/UQ/CoupledLagWindowMeasure.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledLagWindowMeasure.lean",
       "upstream_sha256": "60a02a44e4b8a878fb0ae23f5a80d57ba9add2898c1a50acc52316e2fffaf6a8",
-      "standalone_sha256": "b5be1f2b004e1d12d391f7582c4aa5abf38e40d2b8dfc93e9d7a99f2f1f83818",
-      "adaptation": "Use the pinned Lean Boolean conjunction equivalence."
+      "standalone_sha256": "e1154c457ced3e33ab923f464f0d7f09cc4ced81e6faba37937924ea17154575",
+      "adaptation": "Use the pinned Lean Boolean conjunction equivalence. Use typed original clock preimages, window guards and measured set intersections."
     },
     "lean/GeoLean/UQ/CoupledLagWindowPosterior.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledLagWindowPosterior.lean",

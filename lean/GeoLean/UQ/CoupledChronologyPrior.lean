@@ -184,7 +184,7 @@ theorem conditional_bounds {n} (w : World n) (hn : n = 1 ∨ n = 2) (held : List
   have evidenceMass := conditional_integral a b c probability positive (physicalLikelihood m) MeasurableSet.univ
   simp only [Measure.restrict_univ,inter_univ] at evidenceMass
   dsimp only
-  rw [evidenceMass,eventMass,otherMass]
+  rw [evidenceMass, eventMass, otherMass]
   simp only [same]
   have window' := CoupledLagWindowMeasure.lagSet_measurable n a b band
   simp only [physicalMass,CoupledPosteriorPhysicalOrder.physicalMass,integral_indicator window',
@@ -224,13 +224,22 @@ theorem conditional_order_bounds {n} (w : World n) (hn : n = 1 ∨ n = 2) (held 
   have evidenceMass := conditional_integral a b c probability positive (physicalLikelihood m) MeasurableSet.univ
   simp only [Measure.restrict_univ,inter_univ] at evidenceMass
   dsimp only
-  rw [evidenceMass,eventMass,otherMass]
-  simp only [same]
+  rw [same] at evidenceMass eventMass otherMass
+  rw [evidenceMass, eventMass, otherMass]
   have window := CoupledLagWindowMeasure.lagSet_measurable n a b band
   simp only [physicalMass,CoupledPosteriorPhysicalOrder.physicalMass,integral_indicator window,
     integral_indicator (window.inter measured),integral_indicator (window.inter measured.compl)] at yBound oBound partition
   refine ⟨yBound,oBound,?_⟩
-  rw [partition,mul_add]
+  rw [partition, mul_add]
+  have eventIntegral :
+      (∫ z, (lagSet a b band ∩ s).indicator (physicalLikelihood m) z ∂originalPrior w) =
+        ∫ z in lagSet a b band ∩ s, physicalLikelihood m z ∂originalPrior w :=
+    integral_indicator (window.inter measured)
+  have otherIntegral :
+      (∫ z, (lagSet a b band ∩ sᶜ).indicator (physicalLikelihood m) z ∂originalPrior w) =
+        ∫ z in lagSet a b band ∩ sᶜ, physicalLikelihood m z ∂originalPrior w :=
+    integral_indicator (window.inter measured.compl)
+  rw [eventIntegral, otherIntegral]
 
 def partMeasure {n} (w : World n) (a b : Clock) (r : Row) : Measure (Fin n → ℝ) :=
   ENNReal.ofReal (factor r : ℝ) • (originalPrior w).restrict (lagSet a b r.2.band)
@@ -407,8 +416,14 @@ theorem world_order_bands {n} (w : World n) (hn : n = 1 ∨ n = 2) (withheld : L
         ProxyCalibration.inside (field r) (∫ z in lagSet a b r.2.band, t.indicator f z ∂originalPrior w) := by
       rw [setIntegral_indicator mt]
       have bound := enclosed r present
-      exact (integral_indicator ((CoupledLagWindowMeasure.lagSet_measurable n a b r.2.band).inter mt)) ▸ ⟨bound.lower,bound.upper⟩
-    rw [← integral_indicator mt]
+      have interpret : (∫ z, (lagSet a b r.2.band ∩ t).indicator f z ∂originalPrior w) =
+          ∫ z in lagSet a b r.2.band ∩ t, f z ∂originalPrior w :=
+        integral_indicator ((CoupledLagWindowMeasure.lagSet_measurable n a b r.2.band).inter mt)
+      rw [← interpret]
+      exact ⟨bound.lower, bound.upper⟩
+    have indicator : (∫ z, t.indicator f z ∂priorMeasure w a b rs) = ∫ z in t, f z ∂priorMeasure w a b rs :=
+      integral_indicator mt
+    rw [← indicator]
     have h := (integral_bounds w a b rs field _ (fi.indicator mt) admissible each).2
     exact ⟨lo,h.1,h.2⟩
   exact ⟨side s ms (fun r => (get r).1) (fun r hr => (localData r hr).1),
