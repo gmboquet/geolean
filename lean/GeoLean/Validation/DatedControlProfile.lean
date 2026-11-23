@@ -59,6 +59,8 @@ def Contact.Matches (contact : Contact) : Prop :=
   contact.shallower.location.section = contact.deeper.location.section ∧
     contact.shallower.location.depth = contact.deeper.location.depth ∧
     contact.shallower.location.side = "shallower" ∧ contact.deeper.location.side = "deeper" ∧
+    contact.shallower.segmentDepth.2 = contact.shallower.location.depth ∧
+    contact.deeper.segmentDepth.1 = contact.deeper.location.depth ∧
     contact.shallower.calibrationParameter = contact.deeper.calibrationParameter ∧
     contact.shallower.parameterSupport = contact.deeper.parameterSupport
 
