@@ -3005,9 +3005,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI03-CHANGE-10` uses GL-W46-RSI03-CHANGE-09. The original
   prospective partition reserves each water and bed role over the exact
   patch calibration and excludes prior observation keys.
-- `GL-W46-RSI03-CHANGE-11` uses GL-W46-RSI03-CHANGE-10. Bind the later
-  independent release and exact reading roots before opening held-out
-  bodies.
+- `GL-W46-RSI03-CHANGE-11` uses GL-W46-RSI03-CHANGE-10. The later
+  original release binds each reserved reading or its explicit absence
+  and excludes public and previously exposed original digests.
+- `GL-W46-RSI03-CHANGE-12` uses GL-W46-RSI03-CHANGE-11. Verify the
+  actual selected water and bed originals and their exact physical
+  support, instrument and release clock.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

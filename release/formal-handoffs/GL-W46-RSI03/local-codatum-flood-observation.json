@@ -56,12 +56,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI03-CHANGE-10"
+      "GL-W46-RSI03-CHANGE-11"
     ],
-    "exit_evidence": "A typed release permit for precisely the approved reading roots.",
-    "procedure": "Admit the independently selected original publication manifest after the measured run. Verify its exact declared observation keys, missing declarations, later clock and disjoint measured originals, without opening the reading bodies.",
-    "source": "lean/GeoLean/Validation/CoDatumFloodRelease.lean",
-    "task": "GL-W46-RSI03-CHANGE-11"
+    "exit_evidence": "An original selected patch pair whose scoped arithmetic keeps uncertainty and explicit absence.",
+    "procedure": "Open exact selected reading originals by reserved identity only after manifest admission. Bind them to the calibrated instrument, same chart, physical patch support and later clock, while retaining bounded, censored and absent forms.",
+    "source": "lean/GeoLean/Validation/CoDatumFloodReading.lean",
+    "task": "GL-W46-RSI03-CHANGE-12"
   },
   "domain_extent": {
     "audit": {
@@ -109,6 +109,29 @@
     "source_sha256": "sha256:d58fbb28793aefb34a2c6028be3cf271284ec50c0a53fa34ae434792cf08dab2",
     "statement": "The original held-out reservation matches each planned patch and its calibration before adoption. The exact water and bed observation roles do not use any original prior fitting or nonconfirmation observation key. The physical relation between identities and source groups remains an authenticated scope premise.",
     "task": "GL-W46-RSI03-CHANGE-10"
+  },
+  "heldout_survey_release": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.CheckedRelease.disjoint_public_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "0b2a138fa2027b7a9e0d34ab5181df185b37455b",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CoDatumFloodRelease.olean PROJECT/lean/GeoLean/Validation/CoDatumFloodRelease.lean",
+    "compiled_object_sha256": "sha256:96a7f95f1c116996e43b7a93706f4cc951791a2bfa6782f8bd2407a37ffd8e20",
+    "depends_on": [
+      "GL-W46-RSI03-CHANGE-10"
+    ],
+    "source": "lean/GeoLean/Validation/CoDatumFloodRelease.lean",
+    "source_sha256": "sha256:7a67d400f118524fdef51f2f13d3ca85babfe97369820a7b96686c14a30fd700",
+    "statement": "The exact authenticated original release freezes a later acquisition and publication on the original run, plan, partition and chart. Its complete roster has one entry per reserved identity, uses an explicit null for missing data, and excludes prior and publicly exposed reading digests.",
+    "task": "GL-W46-RSI03-CHANGE-11"
   },
   "measured_patch_extent": {
     "audit": {
