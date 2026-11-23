@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-A04-CHANGE-08"
+      "GL-W46-A04-CHANGE-09"
     ],
-    "exit_evidence": "An original-byte moment certificate with exact study, release and law scope and typed refused factor controls.",
-    "procedure": "Reopen the exact original selected covariance and Gram factors on the original study identity and joint law. Verify original provenance and the signed variance arithmetic before admitting the numerical projection.",
-    "source": "lean/GeoLean/Validation/CalibrationPredictionMomentSource.lean",
-    "task": "GL-W46-A04-CHANGE-09"
+    "exit_evidence": "Strict source decoders and a named exact combined mathematical criterion.",
+    "procedure": "Define the bounded original composition request, exact chosen study, empirical, physical and covariance roots and explicit error and coverage criteria. Recompute a strictly conditional combined report and expose independent empirical and physical interpretations.",
+    "source": "lean/GeoLean/Validation/CalibrationPredictionRequest.lean",
+    "task": "GL-W46-A04-CHANGE-10"
   },
   "exact_reopened_study_and_payload_partition": {
     "audit": {
@@ -152,6 +152,38 @@
     "source_sha256": "sha256:eb765d65ff431b19356671af6282f91ad442722ef89afe0a64ffa4b61748996d",
     "statement": "The independently selected empirical request and report match the exact study law and ordered calibration, contrast and eligibility roles. Their original event and marginal witness bytes and their registered risk ceiling remain selectable. The named coverage proof uses the conditional interpretation of the same law.",
     "task": "GL-W46-A04-CHANGE-07"
+  },
+  "original_prefrozen_moments": {
+    "audit": {
+      "GeoLean.Validation.CalibrationPredictionMomentSource.Certificate.contrast_variance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionMomentSource.Certificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "4cce3ecbbe6da75465c2b62bc1f5059276d78f39",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CalibrationPredictionMomentSource.olean PROJECT/lean/GeoLean/Validation/CalibrationPredictionMomentSource.lean",
+    "compiled_object_sha256": "sha256:2518c65cf8e1ab49502404d5328e59b42d3b21f4c8ba26f5101fb716727ad930",
+    "depends_on": [
+      "GL-W46-A04-CHANGE-08"
+    ],
+    "source": "lean/GeoLean/Validation/CalibrationPredictionMomentSource.lean",
+    "source_sha256": "sha256:069198a5af60761408e505231b72d847371e4cb0fd62aa7d2b63ca10afc56218",
+    "statement": "The original covariance basis and report retain the exact registered law, selection rule and study/release roots. The basis must be available by the study freeze. Exact Gram validity and the derived paired variance determine the original report, and the named theorem connects that result to referred real moments.",
+    "task": "GL-W46-A04-CHANGE-09"
   },
   "original_trial_scope_and_chronology": {
     "audit": {
