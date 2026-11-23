@@ -347,11 +347,14 @@
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.ResolvedVariationalTarget.values",
-        "GeoLean.General.VariationalModel.outputTarget"
+        "GeoLean.General.VariationalModel.outputTarget",
+        "GeoLean.General.ScientificTypeSource.OriginalTargetCertificate.resolveVariational"
       ],
       "existing_adapters": [
         "GeoLean.General.ResolvedVariationalTarget.nonunique_requires_setValued",
-        "GeoLean.General.ResolvedVariationalTarget.actual_solution_exists"
+        "GeoLean.General.ResolvedVariationalTarget.actual_solution_exists",
+        "GeoLean.General.ScientificTypeSource.OriginalTargetCertificate.resolveVariational_accepts",
+        "GeoLean.General.ScientificTypeSource.OriginalTargetCertificate.resolveVariational_exact"
       ],
       "open": "Bind the installed original output map and target mode to the source model and actual physical world."
     },
@@ -389,11 +392,15 @@
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
         "GeoLean.General.VariationalRealization",
-        "GeoLean.General.ResolvedVariationalTarget.world_realizes_value"
+        "GeoLean.General.ResolvedVariationalTarget.world_realizes_value",
+        "GeoLean.General.ScientificTypeSource.OriginalWorldCertificate.RealizesVariational"
       ],
       "existing_adapters": [
         "GeoLean.General.admitted_world_is_nonempty",
-        "GeoLean.General.ResolvedVariationalTarget.world_realizes_value"
+        "GeoLean.General.ResolvedVariationalTarget.world_realizes_value",
+        "GeoLean.General.ScientificTypeSource.OriginalWorldCertificate.RealizesVariational.assumptions_nonempty",
+        "GeoLean.General.ScientificTypeSource.OriginalWorldCertificate.RealizesVariational.reachesOriginalTarget",
+        "GeoLean.General.ScientificTypeSource.OriginalWorldCertificate.RealizesVariational.reachesTarget"
       ],
       "open": "Bind the physical realization and original assumptions to independent evidence authority."
     }
