@@ -2659,8 +2659,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-SCI01-CHANGE-04` uses GL-W45-SCI01-CHANGE-03. Reopen
   the five original documents and bind the current selection, model and
   exact row warrants to the reconstructed order tables.
-- `GL-W45-SCI01-CHANGE-05` uses GL-W45-SCI01-CHANGE-04. Replay a
-  controlled two-world case with both priors and chronology modes.
+- `GL-W45-SCI01-CHANGE-05` uses GL-W45-SCI01-CHANGE-04. The
+  original synthetic two-world case retains 12 rows, two distinct sets of
+  prior weights, both chronology modes and opposed orders under the shared
+  fitted proxy and fossil likelihood.
+- `GL-W45-SCI01-CHANGE-06` uses GL-W45-SCI01-CHANGE-05. Exercise typed
+  controls for the approved roster, warrants, chronology and arithmetic.
 
 - `GL-W45-SCI01-APPROXIMATION-ARITHMETIC` uses GL-W45-SCI01-CHANGE-01.
   Exact examples cover positive, certain zero and unresolved normalizers,
