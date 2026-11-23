@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-DISCOVERY-CHANGE-06"
+      "GL-W44-LANG01-DISCOVERY-CHANGE-07"
     ],
-    "exit_evidence": "All true positive profiles remain sound and distinguish failures from unresolved or compatible-rival findings.",
-    "procedure": "Mutate original search roster and chronology, null or nuisance scope, stated calibrated tail, expected and observed provenance, and paired entity choice. Bind valid-looking projections to independent native results and reject substituted originals.",
-    "source": "tests/lean/accept/DiscoverySignificance.lean",
-    "task": "GL-W44-LANG01-DISCOVERY-CHANGE-07"
+    "exit_evidence": "The ledger records mathematical validation and all remaining external discovery and acquisition premises.",
+    "procedure": "Pin the exact committed original closure and all proof outputs, independently reconstruct shared-law probabilities and entity scopes, and run the standalone candidate.",
+    "source": "release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json",
+    "task": "GL-W44-LANG01-DISCOVERY-LOCAL-AUDIT"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -246,6 +246,93 @@
     "source_sha256": "sha256:ba0934feef49704f77ac8e264d8767d9d91136b8b26e36985991a3a2ad948d50",
     "statement": "The request freezes originally selected null and alternative, test statistic, nuisance class, dependence law, calibration and exact roster. A local scope resolves exactly one enrolled cell and a global report retains every registered cell, including typed unavailable rows. Observed inputs require the exact released original and valid pre-exposure chronology. Expected inputs carry their own simulator and alternative law.",
     "task": "GL-W44-LANG01-DISCOVERY-CHANGE-01"
+  },
+  "discovery_original_refusals": {
+    "audit": {
+      "GeoLean.DiscoverySignificanceFixture.both_nuisance_modes_keep_local_and_global_tail_distinct": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.exact_global_observed_original_uses_full_family": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.exact_local_observed_original_has_registered_size": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.expected_original_carries_alternative_detection_probability": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.global_significance_preserves_compatible_rival_entities": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.identified_original_needs_its_separate_exact_class": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.reviewed_observation_keeps_its_own_acquisition_roles": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.unresolved_original_still_retains_both_registered_rows": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "7237b085a7574be6464d17f1caf4d65ddea134ea",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44DiscoverySignificanceControls.olean tests/lean/accept/DiscoverySignificance.lean",
+    "depends_on": [
+      "GL-W44-LANG01-DISCOVERY-CHANGE-06"
+    ],
+    "diagnostic_sha256": "sha256:ddcf59dc28a49381c828292e443079dc60a2362b86154b2c6c4ab2e85b757a42",
+    "object_sha256": "sha256:51e15f7e5de2d03db6c69c89560da944b5c9e70fdb53a72632139e039d00c86c",
+    "scope": "Six originals and one independent native projection binding pass. Twenty-six typed controls reject missing global rows, wrong roster, roles, null, calibration, nuisance, exposure, incorrect tail arithmetic, expected-to-observed substitution, invalid acquisition role and unsupported entity promotion. A structurally valid substituted computation or competing class fails the exact native projection match.",
+    "source": "tests/lean/accept/DiscoverySignificance.lean",
+    "source_sha256": "sha256:89ce0d8d9527044f02bd49ecfdb0acda282d42137d5f8ee01c542e2e6eb22286",
+    "task": "GL-W44-LANG01-DISCOVERY-CHANGE-07"
   },
   "discovery_original_replay": {
     "audit": {

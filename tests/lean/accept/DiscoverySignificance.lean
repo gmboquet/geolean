@@ -602,6 +602,105 @@ theorem unresolved_original_still_retains_both_registered_rows :
       rowUnresolvedGlobalSecond.disposition = .unavailable refFailedMeasurement :=
   ⟨Run.global_retains_the_entire_registered_search certUnresolvedGlobal.valid_run rfl, rfl, rfl⟩
 
+private def refusal (value : Except Failure α) : Option Failure :=
+  match value with
+  | .ok _ => none
+  | .error reason => some reason
+
+private def native (requestText packetText : String) (expected : Packet) : Except Failure Unit := do
+  let certificate ← replay (raw requestText) (raw packetText) limits
+  let _ ← certificate.bindNative expected.result expected.entity
+  return ()
+
+private def pin (source : SourceIndex) : String :=
+  r#"{"bytes":"# ++ toString source.bytes ++ r#","sha256":""# ++ source.digest ++ "\"}"
+
+private def bodyBetween (text start finish : String) : String :=
+  match text.splitOn start with
+  | [_, tail] =>
+    match tail.splitOn finish with
+    | [body, _] => body
+    | _ => ""
+  | _ => ""
+
+private def swapResult (packet alternate : String) : String :=
+  let own := bodyBetween packet "\"result\":" ",\"run\":"
+  let foreign := bodyBetween alternate "\"result\":" ",\"run\":"
+  packet.replace ("\"result\":" ++ own ++ ",\"run\":") ("\"result\":" ++ foreign ++ ",\"run\":")
+
+private def entityBody (text : String) : String :=
+  match text.splitOn ",\"format\":\"geolean-discovery-result/1\"" with
+  | [entity, _] => entity.drop "{\"entity\":".length
+  | _ => ""
+
+private def dropSecondSearchRow : String :=
+  let body := bodyBetween packetTextObservedGlobal "\"rows\":[" "],\"selected\":"
+  let separator := "},{\"available_at\":"
+  match body.splitOn separator with
+  | [firstRow, _] =>
+    packetTextObservedGlobal.replace ("\"rows\":[" ++ body ++ "],\"selected\":")
+      ("\"rows\":[" ++ firstRow ++ "}],\"selected\":")
+  | _ => ""
+
+#guard (native requestTextObservedReviewed packetTextObservedReviewed packetObservedReviewed).toOption == some ()
+#guard refusal (replayPacket (requestTextObservedLocal.replace "geolean-discovery-request/1"
+  "geolean-discovery-request/9") packetTextObservedLocal) == some .requestRejected
+#guard refusal (replayPacket requestTextObservedLocal (packetTextObservedLocal.replace
+  "\"entity\":null" "\"entity\":null,\"entity\":null")) == some .packetRejected
+#guard refusal (replayPacket (requestTextObservedLocal.replace
+  ("\"cell\":" ++ pin refFirstCell) ("\"cell\":" ++ pin refAlternative)) packetTextObservedLocal) == some .invalidRequest
+#guard refusal (replayPacket (requestTextObservedGlobal.replace "\"alpha\":\"1/5\"" "\"alpha\":\"2/1\"")
+  packetTextObservedGlobal) == some .invalidRequest
+#guard refusal (replayPacket (requestTextObservedGlobal.replace
+  ("\"original\":" ++ pin refSecondCell) ("\"original\":" ++ pin refFirstCell))
+  packetTextObservedGlobal) == some .invalidRequest
+
+#guard refusal (replayPacket requestTextObservedGlobal packetTextObservedLocal) == some .invalidRun
+#guard refusal (replayPacket requestTextObservedGlobal
+  (packetTextObservedGlobal.replace (pin refNull) (pin refAlternative))) == some .invalidRun
+#guard refusal (replayPacket requestTextObservedGlobal
+  (packetTextObservedGlobal.replace (pin refCalibration) (pin refFirstWarrant))) == some .invalidRun
+#guard refusal (replayPacket requestTextObservedGlobal
+  (packetTextObservedGlobal.replace (pin refNuisanceClass) (pin refSimulator))) == some .invalidRun
+#guard refusal (replayPacket requestTextObservedGlobal
+  (packetTextObservedGlobal.replace "\"available_at\":7" "\"available_at\":11")) == some .invalidRun
+#guard refusal (replayPacket requestTextObservedGlobal
+  (packetTextObservedGlobal.replace "\"first_open\":4" "\"first_open\":2")) == some .invalidRun
+#guard refusal (replayPacket requestTextObservedGlobal dropSecondSearchRow) == some .invalidRun
+#guard refusal (replayPacket requestTextObservedGlobal
+  (packetTextObservedGlobal.replace (pin refObservedGlobalCapture1) (pin refObservedGlobalCapture0))) == some .invalidRun
+
+#guard refusal (replayPacket requestTextObservedGlobal
+  (swapResult packetTextObservedGlobal packetTextExpectedGlobal)) == some .invalidResult
+#guard refusal (replayPacket requestTextExpectedGlobal
+  (swapResult packetTextExpectedGlobal packetTextObservedGlobal)) == some .invalidResult
+#guard refusal (replayPacket requestTextObservedGlobal
+  (packetTextObservedGlobal.replace "\"tail_upper\":\"1/5\"" "\"tail_upper\":\"1/10\"")) == some .invalidResult
+#guard refusal (replayPacket requestTextGlobalStrict
+  (packetTextGlobalStrict.replace "\"significant\":false" "\"significant\":true")) == some .invalidResult
+#guard refusal (replayPacket requestTextObservedLocal
+  (packetTextObservedLocal.replace "\"numeric_error\":\"1/100\"" "\"numeric_error\":\"-1/100\"")) == some .invalidResult
+#guard refusal (replayPacket requestTextExpectedGlobal
+  (packetTextExpectedGlobal.replace "\"upper\":\"3/4\"" "\"upper\":\"7/8\"")) == some .invalidResult
+#guard refusal (replayPacket requestTextObservedReviewed
+  (packetTextObservedReviewed.replace (pin refReviewer) (pin refCollector))) == some .invalidResult
+#guard refusal (replayPacket requestTextObservedReviewed (packetTextObservedReviewed.replace
+  ("\"review\":" ++ pin refReview ++ ",\"reviewer\":" ++ pin refReviewer)
+  ("\"review\":" ++ pin refReview ++ ",\"reviewer\":" ++ pin refOperator))) == some .invalidResult
+
+#guard refusal (replayPacket requestTextExpectedGlobal
+  (packetTextExpectedGlobal.replace "\"entity\":null" ("\"entity\":" ++ entityBody packetTextObservedReviewed)))
+  == some .invalidEntity
+#guard refusal (replayPacket requestTextObservedReviewed (packetTextObservedReviewed.replace
+  (pin refObservedReviewedDiscrimination) (pin refObservedReviewedAnalysis))) == some .invalidEntity
+#guard refusal (replayPacket requestTextObservedGlobal
+  (packetTextObservedGlobal.replace (pin refEntityB) (pin refEntityA))) == some .invalidEntity
+#guard refusal (native requestTextObservedGlobal (packetTextObservedGlobal.replace
+  (pin refObservedGlobalCompetingClass) (pin refObservedReviewedCompetingClass)) packetObservedGlobal)
+  == some .nativeEntityMismatch
+#guard refusal (native requestTextObservedLocal (packetTextObservedLocal.replace
+  (pin refObservedLocalTail0) (pin refObservedReviewedTail0)) packetObservedLocal) == some .nativeResultMismatch
+
 #print axioms both_nuisance_modes_keep_local_and_global_tail_distinct
 #print axioms exact_local_observed_original_has_registered_size
 #print axioms exact_global_observed_original_uses_full_family
