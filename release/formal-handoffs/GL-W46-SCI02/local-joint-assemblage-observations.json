@@ -94,12 +94,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-30"
+      "GL-W46-SCI02-CHANGE-31"
     ],
-    "exit_evidence": "Exact support-wide positivity classification and preservation of one-sided zero-conditioning endpoints, with named positivity theorems and original controls.",
-    "procedure": "Prove the same calibrated endpoint decomposition for every admissible shared fraction, including a singleton band. Derive endpoint mass nonnegativity from the decoded original distributions, and classify whether conditioning is positive throughout or fails at exactly one endpoint. Show that a checked original with positive registered conditioning cannot have both endpoint masses zero.",
-    "source": "lean/GeoLean/Validation/AssemblageCalibratedConditioning.lean",
-    "task": "GL-W46-SCI02-CHANGE-31"
+    "exit_evidence": "Sharp exact rational target posterior interval under positive conditioning, with bound and attainment proofs and controls for varying ratios and a zero endpoint.",
+    "procedure": "Evaluate the target posterior only at positive conditioning endpoints. Prove the minimum and maximum of available endpoint ratios bound the posterior at every positive-conditioning affine mixture and that both bounds have an exact endpoint witness. Preserve the unique ratio when exactly one endpoint conditions.",
+    "source": "lean/GeoLean/Validation/AssemblageCalibratedPosterior.lean",
+    "task": "GL-W46-SCI02-CHANGE-32"
   },
   "exact_calibration_binomial_monotonicity": {
     "audit": {
@@ -961,6 +961,79 @@
     "source_sha256": "sha256:4fd650e5b4100fd38935af5a0465657efe5ee78df862ebdbbb4bcf39a1fd8d90",
     "statement": "The admitted historical fossil acquisition is found in the exact measured evidence roster. The separately selected assay must match the full canonical embedded original. The original reading binds the selected classifier, opportunity, in-situ deposition association, unit effort, specimen, family, event, calls and genealogy.",
     "task": "GL-W46-SCI02-CHANGE-05"
+  },
+  "original_calibrated_conditioning_scope": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.CheckedCalibratedOriginal.conditioning_scope_nonempty": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.CheckedCalibratedOriginal.endpoint_mass_nonnegative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.conditioningScope_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.fraction_as_blend": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.likelihoodAt_masses_nonnegative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "00c6c17380a19ae39cfa94822fa8a2f001e235f7",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageCalibratedConditioning.olean PROJECT/lean/GeoLean/Validation/AssemblageCalibratedConditioning.lean",
+    "compiled_object_sha256": "sha256:4d33ab90c41b365ea4fe7b4df81c3f3d18a08315caa02d34a09e436a031c8208",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-30"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:404dc08d42160b103dfaebd4ba937bb877a73f2cee15a665da6c2c9d62f8dabc",
+      "diagnostic_sha256": "sha256:9f9272a867039ba138d3aa7960772eaf63455e6a23944b4b6054b72e44e73036",
+      "new_cases": [
+        "uniform conditioning on original full and narrowed support",
+        "original zero lower endpoint",
+        "original zero upper endpoint",
+        "coincident endpoint fraction and positive conditioning"
+      ],
+      "passed_controls": 190,
+      "printed_audits": 104,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:25d40fc4cf84f711be632a4192ef4a764d8131e6ab2a93b81af9ce0c1ca832da"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageCalibratedConditioning.lean",
+    "source_sha256": "sha256:e0c3b3766eecd57fcd45e0bda3a684303976434a3d9df290137defcd31f70a24",
+    "statement": "Every rational shared fraction in the supported calibration band is a unit mixture of its endpoints, including singleton support. The source histories give nonnegative endpoint masses, and exact conditioning scope distinguishes full positivity, either zero endpoint and total absence. A checked original with positive conditioning at its registered fraction rules out total absence.",
+    "task": "GL-W46-SCI02-CHANGE-31"
   },
   "original_calibrated_likelihood_endpoints": {
     "audit": {
