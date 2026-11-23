@@ -2724,8 +2724,11 @@ formal consumers and preserve original theorem statements and provenance.
   the retained conditional interval. Zero and unresolved modes stay
   distinct in that original proof.
 - `GL-W45-PIL01-CHANGE-05` uses GL-W45-PIL01-CHANGE-04. Reopen
-  the original forward calculation at each selected scope. Bind the
-  certified width and its risk projection to the frozen criterion.
+  the measured original forward source, request, law and pushforward.
+  Use only its certified interval and the original risk report.
+- `GL-W45-PIL01-CHANGE-06` uses GL-W45-PIL01-CHANGE-05. Bind the
+  ordered original output roles to one selected branch risk law. Apply
+  the joint proof and each frozen coverage floor to the same execution.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

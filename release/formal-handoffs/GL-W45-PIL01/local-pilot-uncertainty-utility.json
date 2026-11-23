@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W45-PIL01-CHANGE-04"
+      "GL-W45-PIL01-CHANGE-05"
     ],
-    "exit_evidence": "An audited checked projection for each registered forward scope and typed refusal for substituted original documents or an invented precision interval.",
-    "procedure": "Reopen each original forward source, request, law and pushforward. Match the independently selected candidate, scope, exact original identities and risk role roster. Bind the observed enclosure to the decoded certified interval, with coverage taken from the selected branch risk report.",
-    "source": "lean/GeoLean/UQ/PilotForwardEvidence.lean",
-    "task": "GL-W45-PIL01-CHANGE-05"
+    "exit_evidence": "A branch proof for the exact retained forward roster, independent risk originals, and useful width and simultaneous coverage on one law.",
+    "procedure": "Bind original risk request, report and law to one graph/history/prior/mode group. Match the exact ordered event roles of each reopened forward original. Instantiate one shared interpretation and prove all passing rows reach their coverage floors simultaneously.",
+    "source": "lean/GeoLean/UQ/PilotBranchEvidence.lean",
+    "task": "GL-W45-PIL01-CHANGE-06"
   },
   "exact_pilot_roster": {
     "audit": {
@@ -90,6 +90,38 @@
       "sha256": "sha256:c6d7fdc301e9d93c32a7f8d42a9661ceb59e95dc7999ce3b2b0f9f7dc8c484a5",
       "source": "lean/GeoLean/UQ/PilotUncertaintyUtility.lean"
     }
+  },
+  "original_scoped_forward_projection": {
+    "audit": {
+      "GeoLean.UQ.PilotForwardEvidence.Certificate.original_forward": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PilotForwardEvidence.Certificate.precision": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "52d71a1558b5858ac5a70b1b81b846d1947c2f18",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W45PilotForwardEvidence.olean PROJECT/lean/GeoLean/UQ/PilotForwardEvidence.lean",
+    "compiled_object_sha256": "sha256:0dd96cf6bf79172daf22afb38a612302c9cace76e4fbafbdbf3c4cfc4e031c14",
+    "depends_on": [
+      "GL-W45-PIL01-CHANGE-04"
+    ],
+    "source": "lean/GeoLean/UQ/PilotForwardEvidence.lean",
+    "source_sha256": "sha256:72ccd7c97deb4680517cce54594932f89592a9dcacba900b6a3ee15bd8fad990",
+    "statement": "The independently selected candidate, exact output scope and original forward source, request, law and pushforward identities bind the reopened originals. Forward intervals come from the certified endpoints, coverage comes from the exact selected risk report, and the shared actual budget must satisfy the original forward ceiling.",
+    "task": "GL-W45-PIL01-CHANGE-05"
   },
   "scale_specific_precision": {
     "audit": {
