@@ -2297,8 +2297,11 @@ formal consumers and preserve original theorem statements and provenance.
   image have separate propositions. Each endpoint distinguishes outer,
   sharp and attained bounds.
 - `GL-W44-LANG01-INFERENCE-CHANGE-06` uses INFERENCE-CHANGE-05.
-  Verify binary observational equivalence with distinct interventions,
-  sharp unattained continuous endpoints and deterministic inversion.
+  Exact controls retain distinct compatible binary intervention effects,
+  sharp unattained continuous endpoints and exact deterministic preimages.
+- `GL-W44-LANG01-INFERENCE-CHANGE-07` uses INFERENCE-CHANGE-01.
+  Bind observational and predictive targets to the declared support,
+  evaluation law, candidate and protected partitions.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
