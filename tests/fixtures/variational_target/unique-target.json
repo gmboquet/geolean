@@ -1,0 +1,1 @@
+{"format":"scicert-scientific-types/0.1","id":"zero-output","kind":"target","payload":{"mode":"unique","model":"zero-model","output_unit":[0,0,0,0,0,0,0],"witness":{"existence":"zero-state","uniqueness":"constant-output"}}}

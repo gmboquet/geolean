@@ -1,4 +1,5 @@
 import GeoLean.General.SourceCorrespondence
+import GeoLean.Scientific.VariationalTargetSource
 import GeoLean.Scientific.MeasureSource
 import GeoLean.Scientific.UnitFEMMeanSource
 import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
@@ -69,6 +70,13 @@ import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
 #check GeoLean.General.ResolvedVariationalTarget.transportOutput_exact
 #check GeoLean.General.ResolvedVariationalTarget.values
 #check GeoLean.General.ResolvedVariationalTarget.world_realizes_value
+#check GeoLean.General.ScientificTypeSource.OriginalTargetCertificate.resolveVariational
+#check GeoLean.General.ScientificTypeSource.OriginalTargetCertificate.resolveVariational_accepts
+#check GeoLean.General.ScientificTypeSource.OriginalTargetCertificate.resolveVariational_exact
+#check GeoLean.General.ScientificTypeSource.OriginalWorldCertificate.RealizesVariational
+#check GeoLean.General.ScientificTypeSource.OriginalWorldCertificate.RealizesVariational.assumptions_nonempty
+#check GeoLean.General.ScientificTypeSource.OriginalWorldCertificate.RealizesVariational.reachesOriginalTarget
+#check GeoLean.General.ScientificTypeSource.OriginalWorldCertificate.RealizesVariational.reachesTarget
 #check GeoLean.General.ScientificSpace
 #check GeoLean.General.ScientificSpace.checked_vector_type
 #check GeoLean.General.ScientificSpace.vectorType
