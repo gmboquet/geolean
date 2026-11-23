@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-FRONTIER-CHANGE-10"
+      "GL-W44-LANG01-REPLAY-POSITIVE",
+      "GL-W44-LANG01-REPLAY-NEGATIVE"
     ],
-    "exit_evidence": "The candidate records actual standalone results and external installed or physical premises remain visible.",
-    "procedure": "Reconstruct the exact primary and independent reference roles and original file closure, verify all expected numerical controls, audit the scoped proof statements and full exact candidate.",
-    "source": "release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json",
-    "task": "GL-W44-LANG01-FRONTIER-LOCAL-AUDIT"
+    "exit_evidence": "An observed, scoped standalone candidate audit with exact source and fixture digests and named outstanding external scientific premises.",
+    "procedure": "Complete the exact candidate standalone suite and consolidate all local formal statistical program, inference, discovery, measured gain and frontier scopes against the planned statement. Keep any absent external formal handoffs open.",
+    "task": "GL-W44-LANG01-AUDIT"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -1667,6 +1667,2651 @@
     "source_sha256": "sha256:d68a64aeffb02bbd5acb997e1504f6bb7fb6862c6950a0f188a840f9cd41f578",
     "statement": "Two independent original inferential profiles must have one exact candidate, estimand, native target including full conditioning and law, and output type. Diagnostic pairings must retain the same purpose and evaluated scope. Original positive inferential authority requires its typed native proposition on the exact parsed profile.",
     "task": "GL-W44-LANG01-FRONTIER-CHANGE-02"
+  },
+  "frontier_original_local_audit": {
+    "accepted_pairs": 23,
+    "artifact_closure": {
+      "tests/fixtures/doubling_horizon/canonical-angle.txt": {
+        "bytes": 71,
+        "sha256": "sha256:4badcf390317823081d4569ce6db01c85870329b5877cb5ef25e1c5049015926"
+      },
+      "tests/fixtures/doubling_horizon/doubling-map.txt": {
+        "bytes": 59,
+        "sha256": "sha256:f1cf9ea2d0e56a738e64be51a22f9f44faf98bdfd5130fa03a2771cf0387bde4"
+      },
+      "tests/fixtures/doubling_horizon/exact-orbit-assumptions.txt": {
+        "bytes": 93,
+        "sha256": "sha256:1e0d05ba48cd926d0eb9e3f46a8f4a2b6885dcaa4a77008b7c32a7959eb0177e"
+      },
+      "tests/fixtures/doubling_horizon/first-crossing-packet.json": {
+        "bytes": 761,
+        "sha256": "sha256:fbea76f10a99c361d5f2114de49cd18802393344f67991a06beaaa63198c86c1"
+      },
+      "tests/fixtures/doubling_horizon/first-crossing-request.json": {
+        "bytes": 721,
+        "sha256": "sha256:1ab642dea845ae2d0be4da87054cc936c5e5591094d838f606fc217713441135"
+      },
+      "tests/fixtures/doubling_horizon/initial-quarter.txt": {
+        "bytes": 52,
+        "sha256": "sha256:acc271cc4abcad19412f8d9bb94f2af5d30d1b99bd513293ff275d03ba5b4765"
+      },
+      "tests/fixtures/doubling_horizon/initial-zero.txt": {
+        "bytes": 50,
+        "sha256": "sha256:4305caf2b750cb81cc21cbe863c0594f4e0a8e837c167b7eda591adc49711ed2"
+      },
+      "tests/fixtures/doubling_horizon/quarter-history-packet.json": {
+        "bytes": 758,
+        "sha256": "sha256:a670c5a6c0d27396a9f41f0b0bc0e57bf493057f8ae2eb524e124e3a1ad38587"
+      },
+      "tests/fixtures/doubling_horizon/quarter-history-request.json": {
+        "bytes": 702,
+        "sha256": "sha256:81f8af12363a04cf52bcac131ba867e4cc59c8cfdd7cd098187156e476b83684"
+      },
+      "tests/fixtures/doubling_horizon/trimmed-no-hit-packet.json": {
+        "bytes": 760,
+        "sha256": "sha256:d4330af209a50753d58574768afbb2b3a30c07a8a4d0d05c3a54d0c90c5fb03c"
+      },
+      "tests/fixtures/doubling_horizon/trimmed-no-hit-request.json": {
+        "bytes": 717,
+        "sha256": "sha256:bcac0ed1713242374889acc6c14b2ca295c1262c66e1b43b0ee59a3a215e5fa8"
+      },
+      "tests/fixtures/doubling_horizon/uniform-initial-law.txt": {
+        "bytes": 65,
+        "sha256": "sha256:a11deaf46eb6c464d649d784d34de5c14fa192c68d89d9d9494a1e2af827a2fc"
+      },
+      "tests/fixtures/doubling_horizon/uniform-law-assumptions.txt": {
+        "bytes": 86,
+        "sha256": "sha256:a5a01ec7ba7d49e5ae944981c1dedc700faba424262e636867a20fe92dfd8fd2"
+      },
+      "tests/fixtures/doubling_horizon/uniform-mean-packet.json": {
+        "bytes": 696,
+        "sha256": "sha256:d49e6c6fed94a685a62c6be2548cd30b09259de9e622d4c1a0e5c1d56a9558e6"
+      },
+      "tests/fixtures/doubling_horizon/uniform-mean-request.json": {
+        "bytes": 650,
+        "sha256": "sha256:9f4b9f5f96d9159790dd825234407e8eab26440a574c7fd561de75c3ea1329fd"
+      },
+      "tests/fixtures/doubling_horizon/zero-orbit-packet.json": {
+        "bytes": 715,
+        "sha256": "sha256:9178b6b71e6e2d64f9649c9357f46ba77be93a7417f975198a1b23c8ccdfae86"
+      },
+      "tests/fixtures/doubling_horizon/zero-orbit-request.json": {
+        "bytes": 667,
+        "sha256": "sha256:bd4a29eda85ad883b86d0d10fbfb5727d915bb0a88007c3f001649f21d68f00a"
+      },
+      "tests/fixtures/frontier_claims/controls/changed-diagnostic-purpose-review.json": {
+        "bytes": 1535,
+        "sha256": "sha256:d7400c8bf7825e3adc245c3382ba845775dc3012692bf216e761ce3e3dec9fda"
+      },
+      "tests/fixtures/frontier_claims/controls/changed-diagnostic-purpose.json": {
+        "bytes": 1336,
+        "sha256": "sha256:18179e340bf1c9bf223d8a2ec6ec96a02bcddf3db338fede3486a2313ba73227"
+      },
+      "tests/fixtures/frontier_claims/controls/changed-horizon-report.json": {
+        "bytes": 748,
+        "sha256": "sha256:042213a6312e11edf89ec0466fb9c22aeffac2e03e614131698f93148930585f"
+      },
+      "tests/fixtures/frontier_claims/controls/changed-horizon-request.json": {
+        "bytes": 698,
+        "sha256": "sha256:4ad265d4d4718eccf25a06cdb29840059a4f61d70a9be600665bd19f7dfeff26"
+      },
+      "tests/fixtures/frontier_claims/controls/changed-horizon-window-review.json": {
+        "bytes": 1548,
+        "sha256": "sha256:ba9df7a4fa32bb8a203d55455e73972dc683d6034b8aa364e99c44145e6a3ace"
+      },
+      "tests/fixtures/frontier_claims/controls/changed-instrument-with-same-probability-report.json": {
+        "bytes": 4063,
+        "sha256": "sha256:d1e4f99da6d207516c770dedab7e0971b1d854cf4f4e16c0382a1b3bc62ccf88"
+      },
+      "tests/fixtures/frontier_claims/controls/changed-instrument-with-same-probability-request.json": {
+        "bytes": 1810,
+        "sha256": "sha256:71a3ba9e3745bf1cbd35f9d24e67a79b29d34f26c71012846b4009bb12d63312"
+      },
+      "tests/fixtures/frontier_claims/controls/changed-instrument-with-same-probability-review.json": {
+        "bytes": 1561,
+        "sha256": "sha256:75ef002f8a76b812de6cb3eee83a4b49163e1e215b46ee16eecffee347f833eb"
+      },
+      "tests/fixtures/frontier_claims/controls/changed-instrument-with-same-probability.scl": {
+        "bytes": 279,
+        "sha256": "sha256:9987de58db2b99aa635b878eb43db768cd00bf47ca7ca9068b6631e9da659a9d"
+      },
+      "tests/fixtures/frontier_claims/controls/changed-output-dimension-report.json": {
+        "bytes": 1335,
+        "sha256": "sha256:fc9a6aff4dad7d0a9b289f5bc8dcbdd5354bebcc5f8a74f9ad3ebb4edf4cfbaa"
+      },
+      "tests/fixtures/frontier_claims/controls/changed-output-dimension-request.json": {
+        "bytes": 1029,
+        "sha256": "sha256:ce86d59bc301e275c90183aecf9540802f0fb90a809298f9bd4ba531063afc6b"
+      },
+      "tests/fixtures/frontier_claims/controls/changed-output-dimension-review.json": {
+        "bytes": 1535,
+        "sha256": "sha256:d91af252b2332bc4cd9bf2294e2ae6192bef6db9c4f1888126b0821f457d6fd0"
+      },
+      "tests/fixtures/frontier_claims/controls/changed-schedule-limit.json": {
+        "bytes": 10324,
+        "sha256": "sha256:16aeb8521ba1ea8629ac0bcb11747448f574f4a040581da019c2661dd2b1703d"
+      },
+      "tests/fixtures/frontier_claims/controls/changed-schedule-work-ceiling-review.json": {
+        "bytes": 1557,
+        "sha256": "sha256:905a0d983e70d75fa90d2696cf48226e61c8169d529b6a00f4b78e84e7288ebf"
+      },
+      "tests/fixtures/frontier_claims/controls/condition-on-impossible-event-report.json": {
+        "bytes": 4056,
+        "sha256": "sha256:8567670b4f1361dcd94b460bf15c91e3845eb813c6a87b489cc74ad9923590d5"
+      },
+      "tests/fixtures/frontier_claims/controls/condition-on-impossible-event-request.json": {
+        "bytes": 1803,
+        "sha256": "sha256:01b39a3971227e041429d05e3b9f472f914ef177e0b0575a6a33e349d128fe4c"
+      },
+      "tests/fixtures/frontier_claims/controls/condition-on-impossible-event.scl": {
+        "bytes": 271,
+        "sha256": "sha256:d63940e338cf223b5d4ea09ae07707b060b427ba07ca089573930d1b1f042e08"
+      },
+      "tests/fixtures/frontier_claims/controls/conditional-rate-claimed-as-joint-report.json": {
+        "bytes": 4041,
+        "sha256": "sha256:a68e5bdf55c3203430059b340b03c9d366a004dde433fe014d2c8a6a7812cec4"
+      },
+      "tests/fixtures/frontier_claims/controls/conditional-rate-claimed-as-joint-request.json": {
+        "bytes": 1790,
+        "sha256": "sha256:2e51cc332d6da6d8e5797f84a358c2e28c8fd794377274788c4f92c5801536f3"
+      },
+      "tests/fixtures/frontier_claims/controls/device-promoted.json": {
+        "bytes": 1548,
+        "sha256": "sha256:cfb6f6ab8090318f62e512f0ab9376fdbdc5f2de1d4d6c3009c10e34101a2ba4"
+      },
+      "tests/fixtures/frontier_claims/controls/diagnostic-promoted.json": {
+        "bytes": 1547,
+        "sha256": "sha256:b8ba075b3e8803dcd86a096eb4b95f40f4872760fb890734ac9a3e080a2a6be2"
+      },
+      "tests/fixtures/frontier_claims/controls/different-derivative-domain-review.json": {
+        "bytes": 1558,
+        "sha256": "sha256:fce94d617198a67edcd5af5b2da10011b0df55cba9f6586d2978e27a2d6d6223"
+      },
+      "tests/fixtures/frontier_claims/controls/drop-rejected-shot-report.json": {
+        "bytes": 3582,
+        "sha256": "sha256:ef0e15a52ed401e642533f83ae24d48b50fb9a9868a218473382722dfb8cbcfb"
+      },
+      "tests/fixtures/frontier_claims/controls/drop-rejected-shot-request.json": {
+        "bytes": 1802,
+        "sha256": "sha256:5eaa7b1d63f7b619281647989d794455ea4e13c4a2a33aedca6d1caff809c55f"
+      },
+      "tests/fixtures/frontier_claims/controls/duplicate-fresh-preparation-report.json": {
+        "bytes": 4088,
+        "sha256": "sha256:5bbeff3323abd38306d44afb5574fca8ba125c15b36ee1abb974fccb518e8ce8"
+      },
+      "tests/fixtures/frontier_claims/controls/duplicate-fresh-preparation-request.json": {
+        "bytes": 1846,
+        "sha256": "sha256:bb60b70ec41289d90d426fdec5b08bdd60981cd6e659119e41a77f6cbee0e423"
+      },
+      "tests/fixtures/frontier_claims/controls/empty-conditional-claimed-as-zero-report.json": {
+        "bytes": 3330,
+        "sha256": "sha256:a5b569ad8e738a4447394baa4d6474ba221d875597bef0452e5f869af8cd53c1"
+      },
+      "tests/fixtures/frontier_claims/controls/empty-conditional-claimed-as-zero-request.json": {
+        "bytes": 1587,
+        "sha256": "sha256:ef8b665933abd241baacb190ece6affdbda484775818f0a1ccaa4ae489cfdcd7"
+      },
+      "tests/fixtures/frontier_claims/controls/foreign-canonical-claim.scl": {
+        "bytes": 270,
+        "sha256": "sha256:b40863584203a2ba9d4ae2140559bf16adc05b0a86fcb05991b781889773dd9f"
+      },
+      "tests/fixtures/frontier_claims/controls/forward-bound-as-derivative.json": {
+        "bytes": 1034,
+        "sha256": "sha256:2bc606b5fffec35c943837bae43db20dcdd9f12a85ac3dfbee4a426c3c876605"
+      },
+      "tests/fixtures/frontier_claims/controls/hide-rejected-shot-count-report.json": {
+        "bytes": 4055,
+        "sha256": "sha256:a8b9ffbd0819ba749175083a59bcce8c0340227e8e3c060ec8c2ba3206bb2ae6"
+      },
+      "tests/fixtures/frontier_claims/controls/hide-rejected-shot-count-request.json": {
+        "bytes": 1802,
+        "sha256": "sha256:5eaa7b1d63f7b619281647989d794455ea4e13c4a2a33aedca6d1caff809c55f"
+      },
+      "tests/fixtures/frontier_claims/controls/improper-reflection-report.json": {
+        "bytes": 2667,
+        "sha256": "sha256:496e027be903796bd7df1534091b92aa06edad0542739b59af1fdfb584073849"
+      },
+      "tests/fixtures/frontier_claims/controls/improper-reflection-request.json": {
+        "bytes": 1396,
+        "sha256": "sha256:7d0936e1a44a05ed2d87ff9ec21a41665ba5ecbc977b9cd4e3ccffb2148acb71"
+      },
+      "tests/fixtures/frontier_claims/controls/improper-reflection.scl": {
+        "bytes": 312,
+        "sha256": "sha256:04f511b92eed9bf37da2a2f4d3ca28727f836423210fed149c312626acdec9d6"
+      },
+      "tests/fixtures/frontier_claims/controls/incomplete-draw-claimed-as-bounded.json": {
+        "bytes": 3377,
+        "sha256": "sha256:c1aa71e9b75be6a95da583c2b3f714a130159e37c8c5653e11be4c7a986c29ed"
+      },
+      "tests/fixtures/frontier_claims/controls/invariant-mean-for-zero-orbit-review.json": {
+        "bytes": 1552,
+        "sha256": "sha256:dbe918c8ddb055e6d5ecec470362a6b992a4d2305e390c2753100d9831079af5"
+      },
+      "tests/fixtures/frontier_claims/controls/negative-density-state-report.json": {
+        "bytes": 4097,
+        "sha256": "sha256:611cb87d3df8dd14a86ae63e2ae0de8133eec436c08ee03da7850f95220766a8"
+      },
+      "tests/fixtures/frontier_claims/controls/negative-density-state-request.json": {
+        "bytes": 1855,
+        "sha256": "sha256:ee4b5549128340aad7b1fc8fa7cf906f061866fae6156a65075d1f69c1f338cc"
+      },
+      "tests/fixtures/frontier_claims/controls/negative-density-state.scl": {
+        "bytes": 309,
+        "sha256": "sha256:e02196cebc6874ee2105912e91e8000c92cd70305d285493465ed8137f1c3de5"
+      },
+      "tests/fixtures/frontier_claims/controls/omit-noncommuting-operation-report.json": {
+        "bytes": 4048,
+        "sha256": "sha256:d218ac552acc89c49b2518f10a3d7e4912f80b0afc799e51e90a7018167536d7"
+      },
+      "tests/fixtures/frontier_claims/controls/omit-noncommuting-operation-request.json": {
+        "bytes": 1795,
+        "sha256": "sha256:3920f4c7eb20b57aa940798b658c6b7c4ce69040b4e534fc147978f564d4cf33"
+      },
+      "tests/fixtures/frontier_claims/controls/omit-noncommuting-operation.scl": {
+        "bytes": 262,
+        "sha256": "sha256:c9b214f59f68a88dfd666024574c4e5b3c20cf26f5d685e2ed5b3cf3ecaa900c"
+      },
+      "tests/fixtures/frontier_claims/controls/reviewer-is-observer.json": {
+        "bytes": 1534,
+        "sha256": "sha256:d3ef1660ee3c7bbd3dc190edb7e59fe713e630752b134bec5d7cba8bfcee4a1b"
+      },
+      "tests/fixtures/frontier_claims/controls/same-observer.json": {
+        "bytes": 1534,
+        "sha256": "sha256:badbe1f5df025f19149bfc16626a69eb3229382611329557c2abc69c5efca209"
+      },
+      "tests/fixtures/frontier_claims/controls/same-report-digest-with-changed-size.json": {
+        "bytes": 1535,
+        "sha256": "sha256:6f7dc982c8c29e646afb4ec8e7642f6ab7f568e4b0443035ad54065753deec8f"
+      },
+      "tests/fixtures/frontier_claims/controls/shared-fresh-preparation-across-pair-report.json": {
+        "bytes": 4109,
+        "sha256": "sha256:5f2afd1808d00c5f30eafe33b727d549d88fae69a02ee5fd37a76fb9c915c55e"
+      },
+      "tests/fixtures/frontier_claims/controls/shared-fresh-preparation-across-pair-request.json": {
+        "bytes": 1854,
+        "sha256": "sha256:ad18b4043fa06b18fcaf1921be5f19e88e7017aec4e4f8ea0181662b2ee9cb64"
+      },
+      "tests/fixtures/frontier_claims/controls/shared-fresh-preparation-across-pair-review.json": {
+        "bytes": 1563,
+        "sha256": "sha256:2775ed4c61be0ceab9ba9427d90f2e2895771f1a81bf1a6e844eab48778a3862"
+      },
+      "tests/fixtures/frontier_claims/controls/shared-method.json": {
+        "bytes": 1558,
+        "sha256": "sha256:b78fba3c184e39f428cbcd9c84d54c1d1648d899d579bc539d4e4cbfe729c63f"
+      },
+      "tests/fixtures/frontier_claims/controls/small-derivative-report.json": {
+        "bytes": 1129,
+        "sha256": "sha256:7d698836c51bfb33914a3a6659d61b1a01e387462c32eb793e60c7621a4f05d3"
+      },
+      "tests/fixtures/frontier_claims/controls/small-derivative-request.json": {
+        "bytes": 1033,
+        "sha256": "sha256:0c6e99ff795ecf1fde04ff44f49191beb7179893f2038715fba01f3186391b5e"
+      },
+      "tests/fixtures/frontier_claims/controls/stationarity-for-finite-history-report.json": {
+        "bytes": 752,
+        "sha256": "sha256:d7e917f3be6890b2cdfa61a35476dcfdf5c91877cd19f1bdd7b35f00604d01b8"
+      },
+      "tests/fixtures/frontier_claims/controls/stationarity-for-finite-history-request.json": {
+        "bytes": 696,
+        "sha256": "sha256:fcfc56be591cc9eb4750d577984b8bf6251ec43809910f888b1d9c447b954be5"
+      },
+      "tests/fixtures/frontier_claims/controls/summary-for-full-report.json": {
+        "bytes": 1453,
+        "sha256": "sha256:2d733e5e876e55d43af86e36af6328a3791f2fbc77692c86a54d79e3e4009981"
+      },
+      "tests/fixtures/frontier_claims/controls/summary-for-full-request.json": {
+        "bytes": 1147,
+        "sha256": "sha256:557e996b7b72f07e8c68127eb3eb0107e658004cf42283b5e3607e2f1141acd0"
+      },
+      "tests/fixtures/frontier_claims/controls/summary-for-full-review.json": {
+        "bytes": 1535,
+        "sha256": "sha256:1b4ebb53f9cfebcb8cdfb07a067c82147fdc978f1889bcb02a1150173256606a"
+      },
+      "tests/fixtures/frontier_claims/controls/swapped-inferential-law-report.json": {
+        "bytes": 1334,
+        "sha256": "sha256:bc23a38c7d20273d5c5b192e1b1852a6af1700dfbd030e75d3fe6c7b7f8c82de"
+      },
+      "tests/fixtures/frontier_claims/controls/swapped-inferential-law-request.json": {
+        "bytes": 1028,
+        "sha256": "sha256:2f3aa17da4e7bf46c992b0221a0c82a5adfd1dc9c8559991ada9b8f419d22f8e"
+      },
+      "tests/fixtures/frontier_claims/controls/swapped-inferential-law-review.json": {
+        "bytes": 1535,
+        "sha256": "sha256:5e20fd019fdbfc42e2b86282452034666156c4fb2595517dde354091fd8d15c0"
+      },
+      "tests/fixtures/frontier_claims/controls/swapped-limit-order-review.json": {
+        "bytes": 1553,
+        "sha256": "sha256:57a064339bbff85cc2e7fc959607a0fd1b20d3652a189fde988d841602d66d23"
+      },
+      "tests/fixtures/frontier_claims/controls/swapped-limit-report.json": {
+        "bytes": 829,
+        "sha256": "sha256:fbcbe24d73f1ee1bf9d6003ef4fcc7a17484aea889ddf179ac282330ab1c5d50"
+      },
+      "tests/fixtures/frontier_claims/controls/swapped-limit-request.json": {
+        "bytes": 781,
+        "sha256": "sha256:50991a7b9ba2bd57e9607cc69ecb30af9fb0998617985a305ebbe2ef33b78d83"
+      },
+      "tests/fixtures/frontier_claims/controls/unassessed-remainder-report.json": {
+        "bytes": 816,
+        "sha256": "sha256:33cdb6f2c437d27445fe52bf2a66eefe20239b2e18905fd59b410d8faf04db32"
+      },
+      "tests/fixtures/frontier_claims/controls/unassessed-remainder-request.json": {
+        "bytes": 776,
+        "sha256": "sha256:f5e655d432f205fa7635c6bd4b7c31434e4ecd92cd7d35779bc84ae6875b3210"
+      },
+      "tests/fixtures/frontier_claims/controls/unknown-review-route.json": {
+        "bytes": 1550,
+        "sha256": "sha256:0ffb1cb5c749444d5ee27d044a0f9b3b575dae3a73d1d211801514bbc6a10dab"
+      },
+      "tests/fixtures/frontier_claims/controls/wrong-canonical-size.scl": {
+        "bytes": 276,
+        "sha256": "sha256:41ca8c0eaef593c1841a5ec9baa2b96bb5d5adf567f5c7c081db55ec83d564f3"
+      },
+      "tests/fixtures/frontier_claims/derivative/reference.json": {
+        "bytes": 1726,
+        "sha256": "sha256:8ccfc72e3881229674a89806a0824c233bc42f5ff2753f606a51a41ae565f511"
+      },
+      "tests/fixtures/frontier_claims/derivative/report.json": {
+        "bytes": 1128,
+        "sha256": "sha256:eee4f7c91cdcf0331f68bf87feb5b95fd29a41505ec918d66e59ef664fa6b0fa"
+      },
+      "tests/fixtures/frontier_claims/derivative/request.json": {
+        "bytes": 1032,
+        "sha256": "sha256:066ef3e34cd5ac45416f31c22e04a4b3fb42a77be8243f0daca44f44ac485313"
+      },
+      "tests/fixtures/frontier_claims/derivative/review.json": {
+        "bytes": 1558,
+        "sha256": "sha256:fc8aaf0182fbe7459ac86ac498e5d02f42b2c9a4a00c42e164fac268f5cdef44"
+      },
+      "tests/fixtures/frontier_claims/diagnostic/reference.json": {
+        "bytes": 1335,
+        "sha256": "sha256:ec795bc99e7533442c1dfc68437b7136bc361ff76a256635e68333c61e52ac67"
+      },
+      "tests/fixtures/frontier_claims/diagnostic/review.json": {
+        "bytes": 1535,
+        "sha256": "sha256:20f22fbe45f1b0a94d732e61738e6a981ca35bdc050fb6b855685b24b7b5a277"
+      },
+      "tests/fixtures/frontier_claims/horizon-first-crossing/reference.json": {
+        "bytes": 994,
+        "sha256": "sha256:e42ce9f15a1f11e049dbdfbb02bf1e625dd66ec687f82d9fd8d35a805ed8ed64"
+      },
+      "tests/fixtures/frontier_claims/horizon-first-crossing/review.json": {
+        "bytes": 1550,
+        "sha256": "sha256:52290977f22154f58c39cc9a61f0b50f803f9ecc621780e1bab6120c467aa8c8"
+      },
+      "tests/fixtures/frontier_claims/horizon-quarter-history/reference.json": {
+        "bytes": 1009,
+        "sha256": "sha256:bea235de8cead99f4b4f4866fb264daf2faa2a559dc6b6fde20ce5bde7000907"
+      },
+      "tests/fixtures/frontier_claims/horizon-quarter-history/review.json": {
+        "bytes": 1549,
+        "sha256": "sha256:731eed1473b2b73b6e7957cbf19a740c5b86a39cee41fb8b19de41f24ce3061d"
+      },
+      "tests/fixtures/frontier_claims/horizon-trimmed-no-hit/reference.json": {
+        "bytes": 1006,
+        "sha256": "sha256:b3bd6faf3c3c67e3104e92f938444ce3d975a3e134284204278dbc4d75d23fb7"
+      },
+      "tests/fixtures/frontier_claims/horizon-trimmed-no-hit/review.json": {
+        "bytes": 1551,
+        "sha256": "sha256:855d133c61255f399126d82bcb381adb53b48b35ff64492d39599398d6618d62"
+      },
+      "tests/fixtures/frontier_claims/horizon-uniform-mean/reference.json": {
+        "bytes": 878,
+        "sha256": "sha256:88cd002d6fbe1c0acf4815bbf3b2618c211650a32becb01e7888908e2fd7e770"
+      },
+      "tests/fixtures/frontier_claims/horizon-uniform-mean/review.json": {
+        "bytes": 1551,
+        "sha256": "sha256:e5717ced8c51f30090ee26dad902baddd19e3b7b16154f390294fc5c485580f8"
+      },
+      "tests/fixtures/frontier_claims/horizon-zero-orbit/reference.json": {
+        "bytes": 905,
+        "sha256": "sha256:03a6e1cb07a5ea94c84ff08abc321245283ea9acbb1aa0e67db6cf9f34145f7a"
+      },
+      "tests/fixtures/frontier_claims/horizon-zero-orbit/review.json": {
+        "bytes": 1552,
+        "sha256": "sha256:c0aeae86be490423736a71100b688e9ea13c9ad85fcf2a2252e329b821958ca4"
+      },
+      "tests/fixtures/frontier_claims/inference/reference-request.json": {
+        "bytes": 1029,
+        "sha256": "sha256:4bee15311f176e37a231732e6312df018c752f829b75458e110462b68e14f228"
+      },
+      "tests/fixtures/frontier_claims/inference/reference.json": {
+        "bytes": 1297,
+        "sha256": "sha256:c72e346d5cf4f5795e7326d0337e4a56cb221bf158a6159288827919edf16a87"
+      },
+      "tests/fixtures/frontier_claims/inference/review.json": {
+        "bytes": 1546,
+        "sha256": "sha256:c3c8ccbd0ec0cff3e73ff12b5f9419a0f11dc23d1a85e1d92f5ab226afc3ebc4"
+      },
+      "tests/fixtures/frontier_claims/original/candidate.json": {
+        "bytes": 117,
+        "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+      },
+      "tests/fixtures/frontier_claims/original/derivative-approximation.json": {
+        "bytes": 133,
+        "sha256": "sha256:a6504742b53542494007d9ffb133a93a7d58521e59b4b2b2f668b06d6458e170"
+      },
+      "tests/fixtures/frontier_claims/original/derivative-primal.json": {
+        "bytes": 126,
+        "sha256": "sha256:222b612ef2d7344dbfc5e766f371caab00ed5115878b8a78f0b462fd985f4676"
+      },
+      "tests/fixtures/frontier_claims/original/derivative-primary-method.json": {
+        "bytes": 115,
+        "sha256": "sha256:436763e43dbcb9726894d85554bdf4be1445e499ec96439836eb140983b3f5fc"
+      },
+      "tests/fixtures/frontier_claims/original/derivative-reference-method.json": {
+        "bytes": 213,
+        "sha256": "sha256:9eac85e4d3ee55183f6f287a32770ba30c7322796d88b7b9450a5fdc200ea0e4"
+      },
+      "tests/fixtures/frontier_claims/original/derivative-review.json": {
+        "bytes": 1463,
+        "sha256": "sha256:d7fbc896c5a75d7309983d0bf50470e67206d77c9d1a4e286ea54d3d93069861"
+      },
+      "tests/fixtures/frontier_claims/original/derivative-units.json": {
+        "bytes": 190,
+        "sha256": "sha256:9f0cc0cacb5c7fc13b7d78a5d529f197737fd93f0f10b73f6d28a16658cccdd3"
+      },
+      "tests/fixtures/frontier_claims/original/derivative-variable.json": {
+        "bytes": 96,
+        "sha256": "sha256:c08547de858fcafb888e1e4e3e9f8885cd377357b5765c330b746748237501cf"
+      },
+      "tests/fixtures/frontier_claims/original/diagnostic-review.json": {
+        "bytes": 1440,
+        "sha256": "sha256:cfdb48d65af01da8198ae7b3567f0a6bcc14e9627a8eb9f6cd7f117a962b27b4"
+      },
+      "tests/fixtures/frontier_claims/original/horizon-first-crossing-reference-method.json": {
+        "bytes": 204,
+        "sha256": "sha256:e227d11011ad721573d1473aa12a0ac4063d603df2b3d881c654c98574d71830"
+      },
+      "tests/fixtures/frontier_claims/original/horizon-first-crossing-review.json": {
+        "bytes": 1467,
+        "sha256": "sha256:2950f4da258511ea1d28981abb3cde6ad5d64d8bc1349423b7fb4123dab45107"
+      },
+      "tests/fixtures/frontier_claims/original/horizon-primary-method.json": {
+        "bytes": 112,
+        "sha256": "sha256:8e31141cfd97a108987278573b2fd2fef92eee08d81d2c04ff33102f661f1234"
+      },
+      "tests/fixtures/frontier_claims/original/horizon-quarter-history-reference-method.json": {
+        "bytes": 166,
+        "sha256": "sha256:b68fdf744431374a3f21d4e7b27c808010cedd2491dfc367e828837f660ad904"
+      },
+      "tests/fixtures/frontier_claims/original/horizon-quarter-history-review.json": {
+        "bytes": 1467,
+        "sha256": "sha256:0f6c8e4915afefc618314d0025f197970cb81e933ec87e76cab35292b8fbe22d"
+      },
+      "tests/fixtures/frontier_claims/original/horizon-trimmed-no-hit-reference-method.json": {
+        "bytes": 204,
+        "sha256": "sha256:2a167204992027326bf3bbda692fa3c321a52764a010d062fa9ee6fc47781b94"
+      },
+      "tests/fixtures/frontier_claims/original/horizon-trimmed-no-hit-review.json": {
+        "bytes": 1468,
+        "sha256": "sha256:852c776f2dbf7bc1ff3aa81467e0f3b53dfe3f5c2242c6f2b3ba97c212f7b683"
+      },
+      "tests/fixtures/frontier_claims/original/horizon-uniform-mean-reference-method.json": {
+        "bytes": 214,
+        "sha256": "sha256:2db45da32fbc976b56313ad81200bfd4215e132a7b6f2cf8135c275cbb7e7b37"
+      },
+      "tests/fixtures/frontier_claims/original/horizon-uniform-mean-review.json": {
+        "bytes": 1466,
+        "sha256": "sha256:7157eac49c17bdf2cd670a5d6c9264f490d0172fa76e8386c4cf576c601ce3d7"
+      },
+      "tests/fixtures/frontier_claims/original/horizon-zero-orbit-reference-method.json": {
+        "bytes": 154,
+        "sha256": "sha256:91a5c75bab90853d41629718b42f37758577090f022f2bc7f03ded65bd4075c4"
+      },
+      "tests/fixtures/frontier_claims/original/horizon-zero-orbit-review.json": {
+        "bytes": 1465,
+        "sha256": "sha256:bc47a4019498598b180cdf15e803142a0d4fc85b9f2b6ce52d73fd646415c9c7"
+      },
+      "tests/fixtures/frontier_claims/original/inference-normalized-column.json": {
+        "bytes": 137,
+        "sha256": "sha256:543bcc470e5a1556e5ac67ca0780424f299c30bb08081f910568d24a0560db42"
+      },
+      "tests/fixtures/frontier_claims/original/inference-output.json": {
+        "bytes": 158,
+        "sha256": "sha256:f02a1d72739391e30d489d8a260822ed49c1bdada3d28dc8a21554cbefb05e54"
+      },
+      "tests/fixtures/frontier_claims/original/inference-reference-registration.json": {
+        "bytes": 1120,
+        "sha256": "sha256:6396e0d31380e3604abec00bcd8c452107d87fb2e8cfd8aef511bca15953cd5e"
+      },
+      "tests/fixtures/frontier_claims/original/inference-review.json": {
+        "bytes": 1450,
+        "sha256": "sha256:84345d0b06570b5fa9d5ff1e31993f90cdaffd62644d7d6f6915d8a5baba5e13"
+      },
+      "tests/fixtures/frontier_claims/original/primary-observer.json": {
+        "bytes": 98,
+        "sha256": "sha256:98b205557a64a8391a577b6c3cf57be1b0cee59596a96fc99736c0fb84376670"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-instrument.json": {
+        "bytes": 143,
+        "sha256": "sha256:0880af5ce3013f085066e9e0ce4c5b1ee98e310c6f69243cb4c864df96d4f760"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-preparation-policy.json": {
+        "bytes": 157,
+        "sha256": "sha256:a01b0a34e2edffebf6b922c70f492b51f60aed48849d604b9abe4a98f9eebf9f"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-primary-measurement-1.json": {
+        "bytes": 100,
+        "sha256": "sha256:fda40917d12b24d3587c29677e150b4e48cd6b674c9b45fe5ea5517f1d050124"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-primary-measurement-2.json": {
+        "bytes": 101,
+        "sha256": "sha256:00705acb3189f9211394c5415bdb8ecf474db8294f6f94762cafc2c7a4b7e789"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-primary-missing-4.json": {
+        "bytes": 122,
+        "sha256": "sha256:a6f38ca1b1ac1ec412af8383d331d316eaab7cfb88fc5a3d82f304c8533ed0d4"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-primary-prep-1.json": {
+        "bytes": 119,
+        "sha256": "sha256:e1b9b0687dab37381d42e7f86a922fe1ab374d5ea5bf992a526a391c42d5f7bb"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-primary-prep-2.json": {
+        "bytes": 119,
+        "sha256": "sha256:b7d35fb34de30c4574e9ffca8fee046d956ecec8c301ef0c8dd5e4d83356ac5e"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-primary-prep-3.json": {
+        "bytes": 119,
+        "sha256": "sha256:55fe7a7618d36b79098b5accedba7eff4b731be1d24d1c5655d51ea0017157a7"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-primary-prep-4.json": {
+        "bytes": 119,
+        "sha256": "sha256:5aa04de53b0388f747c87c5b2ad5d98b973795234dd095916f517d5352efb11b"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-primary-record-1.json": {
+        "bytes": 464,
+        "sha256": "sha256:bc3a0d55664de1a89a561078719990a5327ae26fe1ce0746d1134ed4e3d762f2"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-primary-record-2.json": {
+        "bytes": 465,
+        "sha256": "sha256:858e713e88b480a21c936d82e8fb0e5a2290a2344dfd151ad8177d1cfb0efdb8"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-primary-record-3.json": {
+        "bytes": 446,
+        "sha256": "sha256:cc4cc32b212553c3b98d8a68ca81f8ff2335991abf9c889fe409003f125e4c95"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-primary-record-4.json": {
+        "bytes": 454,
+        "sha256": "sha256:601418b3d3452cae41db69641328e4c60a0e3193ca2ba6c6a2faae860f40ac4f"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-primary-rejected-3.json": {
+        "bytes": 111,
+        "sha256": "sha256:9bd564064e5b4488432d80514deeeb22c46082faacf1576467035add3d4b5398"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-primary-slot-1.json": {
+        "bytes": 192,
+        "sha256": "sha256:1fc27dd62f8c29b30e5c7df07e7ddaf188aeda33a97a626aa569aed27782e617"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-primary-slot-2.json": {
+        "bytes": 192,
+        "sha256": "sha256:352ef6e0596f6b8f6224af93395df08a44768adc0e8daca2b1a64938e98f1a87"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-primary-slot-3.json": {
+        "bytes": 192,
+        "sha256": "sha256:6c49e3c8df99a557e7385c42cf8cf64dd791905bf4dc24181b049b9ffc41c92d"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-primary-slot-4.json": {
+        "bytes": 192,
+        "sha256": "sha256:3c6809ab9dbacf1ec581c2198ad8a77878f4c495c60ae913d9af8643e17c2c2e"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-readout.json": {
+        "bytes": 141,
+        "sha256": "sha256:bb83e54ded629e2d4392e595c8cac5ff5ee02c9d9cf9a760e2109e6de5b5292b"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-reference-measurement-1.json": {
+        "bytes": 102,
+        "sha256": "sha256:7632903837482f6f1bde4ea9f89046be991e79cfec0d2ee2ded2f611c4f01046"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-reference-measurement-2.json": {
+        "bytes": 103,
+        "sha256": "sha256:ff10765435c42f2aef80e59ba5da45666938df64ffac41fe34a3263bd2bb5126"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-reference-method.json": {
+        "bytes": 211,
+        "sha256": "sha256:b1197d7e073f1f882f4cf75398fc9d5e37b38366a4f213191c92f118c69a4593"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-reference-missing-4.json": {
+        "bytes": 124,
+        "sha256": "sha256:5b2a216149bc1d9c140643db44bcdd38354dd7135595e3dd368408f080be85d0"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-reference-prep-1.json": {
+        "bytes": 121,
+        "sha256": "sha256:0dec868e3fe571f2c03feda7ee97bf22edcdcd52580ff41d3e451af4136bbc87"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-reference-prep-2.json": {
+        "bytes": 121,
+        "sha256": "sha256:ddc1bcd3ff79f110e43057133204820e0787303cf1ef2ef39d28925c570684ec"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-reference-prep-3.json": {
+        "bytes": 121,
+        "sha256": "sha256:1369b74070ac0d65263c78c19bbc788016c5af5ef7f0c83cdd1848443cea6352"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-reference-prep-4.json": {
+        "bytes": 121,
+        "sha256": "sha256:567ee0e4d1545fe1f231de86538dadf29b8cff8d152c38dd150f0fdac314ce22"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-reference-record-1.json": {
+        "bytes": 466,
+        "sha256": "sha256:854bd21d263594b6ac53527aee28c456b01d1dd337b5fc75d91e56005772ec0e"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-reference-record-2.json": {
+        "bytes": 467,
+        "sha256": "sha256:64cc0eb6cccf5b9976e1169fb6c51ad0fe58ddb442b35de10a863c5ade0b95b6"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-reference-record-3.json": {
+        "bytes": 448,
+        "sha256": "sha256:a88b44c8f0c664bd9d2585fe4e58fc543f8bdb4ccec798879d13a58def2c7eb4"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-reference-record-4.json": {
+        "bytes": 456,
+        "sha256": "sha256:e94564797b5cb1898eddd76f6be7fa5a05a5e2185ca6a00a12dc9eb4a776ae38"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-reference-rejected-3.json": {
+        "bytes": 113,
+        "sha256": "sha256:64ef21ebcb45ba9917aeac5b83066ec02a63f94b7f4b6c4b0988e06e5614a5bd"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-reference-slot-1.json": {
+        "bytes": 194,
+        "sha256": "sha256:dfade7bd7fd9d7713750011d9af84ee6c20430bcb607e85834cf4561dc8864fe"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-reference-slot-2.json": {
+        "bytes": 194,
+        "sha256": "sha256:a61f7aaab59c784d45a8d616c1a54d134592b5ac167c2c3e507bf99623221377"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-reference-slot-3.json": {
+        "bytes": 194,
+        "sha256": "sha256:32dacab3e4f1edb286d723c5d99d2a3226e875d460f891d7af5c03e9120d8bf3"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-reference-slot-4.json": {
+        "bytes": 194,
+        "sha256": "sha256:e3fc0dc720c06c574dcf19fc917525569c06bba2f1245acdf7aa8182780467c5"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-conditional-review.json": {
+        "bytes": 1473,
+        "sha256": "sha256:c0d7e429ca20d6501f67faa31821d62d358797abc5a2b0438cc018cd86c96eed"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-instrument.json": {
+        "bytes": 137,
+        "sha256": "sha256:8b99ca671dbc1f290fae827e96160c23d5964410e0267e02dc0181b4374e9490"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-preparation-policy.json": {
+        "bytes": 151,
+        "sha256": "sha256:17da1d6f7fe33cd1e774e1d30761cbd75ec8ca8dc4327ee9f0fa6afd7823b644"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-primary-measurement-1.json": {
+        "bytes": 94,
+        "sha256": "sha256:5f622c27a48ca74a7d317b9b2b9c21d7d7a7eabe4e965a40719165092687c722"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-primary-measurement-2.json": {
+        "bytes": 95,
+        "sha256": "sha256:78692d188d8172eeed35b8ef3f1601212cd78a1bdb0b9022e4e7941791de7ec4"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-primary-missing-4.json": {
+        "bytes": 116,
+        "sha256": "sha256:22556618bf2ce25ffb0aad83d4708a8fb2cb14b68e16aea6cc4e4799e31ccaed"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-primary-prep-1.json": {
+        "bytes": 113,
+        "sha256": "sha256:3f9e4afcfe4fb9f62210ba6868b4df7e8b9b0220f8fd8dde60b8137f2e091c84"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-primary-prep-2.json": {
+        "bytes": 113,
+        "sha256": "sha256:44d8ba42270410cf5c9cb7f833a60946e2ac5f99d588390ce8c44589c828eb34"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-primary-prep-3.json": {
+        "bytes": 113,
+        "sha256": "sha256:3cff04d35cbfa5ce39a5ad2a2367f1c972ff4b9c5960c512e95c4542c507e9c6"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-primary-prep-4.json": {
+        "bytes": 113,
+        "sha256": "sha256:52b6fa82e2874a3f16ee0f20d3a8777166d91aaec039170e9f0e02e3fc37861d"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-primary-record-1.json": {
+        "bytes": 457,
+        "sha256": "sha256:fa683c5c9e6bb82c47e91bb1d8ce3472bbb8331a99998542d4e12d94af975cda"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-primary-record-2.json": {
+        "bytes": 458,
+        "sha256": "sha256:995d291de667aa77c73a5fc8e5266734f75cb229ea828273548dc06b8926df1f"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-primary-record-3.json": {
+        "bytes": 440,
+        "sha256": "sha256:c37bb0e37cf62375b5939ee6e35a2866361675e5fbd5937e9afb1ec9af8b446a"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-primary-record-4.json": {
+        "bytes": 448,
+        "sha256": "sha256:f831edcd13cb836086e7c3a372d9fa38c5b1f84979009e48470c73c3448d2977"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-primary-rejected-3.json": {
+        "bytes": 105,
+        "sha256": "sha256:3a9fd4ff09fc91f2424e09e2aedc30eab6a48603805b569015e5d59b7aef8afe"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-primary-slot-1.json": {
+        "bytes": 186,
+        "sha256": "sha256:a640c7f4c85774ab00b5bc87df7188ce0d692f0b8ba04dc309780459917e1152"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-primary-slot-2.json": {
+        "bytes": 186,
+        "sha256": "sha256:57631e601fe6926af8bc36c969e962319081aef22f26c49df98dcc6e8a8afa52"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-primary-slot-3.json": {
+        "bytes": 186,
+        "sha256": "sha256:23f86978117abbf0c0bcf5fa35a92636649da81331532429fda81ee8fea8f04d"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-primary-slot-4.json": {
+        "bytes": 186,
+        "sha256": "sha256:8b2503a928e6731be566296f370c17ff3948c3f04b3a645a7eba83492b4fecf2"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-readout.json": {
+        "bytes": 129,
+        "sha256": "sha256:aba6ee64f38d6e649b995b50d66562da59431ffd29e750900ac0e579baf4cf0d"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-reference-measurement-1.json": {
+        "bytes": 96,
+        "sha256": "sha256:e08acc0fc2ba9f7fea6e01a239a3a23287713a2aa9d5071f735e433e2f23f726"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-reference-measurement-2.json": {
+        "bytes": 97,
+        "sha256": "sha256:40435112e99734adbf8a040e88fd9bdee7872a765dd39118f0d39a7f4ed64fc9"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-reference-method.json": {
+        "bytes": 205,
+        "sha256": "sha256:65e0d8471c9b7d9169fb35f0a3668c395cc962b2729c5fa797345cd3cc4ca749"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-reference-missing-4.json": {
+        "bytes": 118,
+        "sha256": "sha256:c4020967f3f77d1e6f22d1a444b38eb4cbdd8567ce87f8bea40fda4795e3a84b"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-reference-prep-1.json": {
+        "bytes": 115,
+        "sha256": "sha256:60c48a3b211bf7f4c1da2600e7d93579defb0e9a7f0ae6524b4b382139a3a432"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-reference-prep-2.json": {
+        "bytes": 115,
+        "sha256": "sha256:d038fdeb37ea7558b6a43f7431de6b9a8a082d90979bf3a5cfa583fc8caf00a4"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-reference-prep-3.json": {
+        "bytes": 115,
+        "sha256": "sha256:ed6d7c64772a70fef9736b995f8ed621f878bfd664aa28129538fc8ec8ce5078"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-reference-prep-4.json": {
+        "bytes": 115,
+        "sha256": "sha256:2a0626d65c4190284f258cc87444d491554595aae03aaf4bf8ed86f018ee4cfa"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-reference-record-1.json": {
+        "bytes": 459,
+        "sha256": "sha256:4109b7dc6f0a4a41b45747b57e3b3e913bb7593e92f2c55e7f7b0a0178d5f99d"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-reference-record-2.json": {
+        "bytes": 460,
+        "sha256": "sha256:7d73c46b3c84f671021b03c427f8bca2598094d9e8b1f704c2ef64161c8745c9"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-reference-record-3.json": {
+        "bytes": 442,
+        "sha256": "sha256:9467852b30e180138fc37fd5cb7bcd66c50cf2629f5d97e55c473b6e5d9434ea"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-reference-record-4.json": {
+        "bytes": 450,
+        "sha256": "sha256:c6d0d673cea3a85d57d9fcd5d6ee57421796b23532836ecfc6250860153a3db9"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-reference-rejected-3.json": {
+        "bytes": 107,
+        "sha256": "sha256:e54583f29bcd66b6b08573462c8a33f86fe0ad6590626dc78e60eaa140239653"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-reference-slot-1.json": {
+        "bytes": 188,
+        "sha256": "sha256:b1461bc6d4724358b319ab746a3eb32ae2fe7a4730e691c3fa44922609c1ce56"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-reference-slot-2.json": {
+        "bytes": 188,
+        "sha256": "sha256:df39bbac8aa6d298f02b8e704c621c9d02afc6d394e151fc67e104c153d030e1"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-reference-slot-3.json": {
+        "bytes": 188,
+        "sha256": "sha256:bd8eadd5a72c5c105ba8cfcc6c7637f41d4f9aa6c0b3e185300ae768639950af"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-reference-slot-4.json": {
+        "bytes": 188,
+        "sha256": "sha256:ea962f119a451777e1083f74d025fbb57c268486b73bbd21bf5da29c0bb9b21d"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-joint-review.json": {
+        "bytes": 1461,
+        "sha256": "sha256:55405bee02ef278b69ad03e35524c47cae31ef12d3bbd32868516fdfac50deb3"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-instrument.json": {
+        "bytes": 149,
+        "sha256": "sha256:f3d5c032bb862785c5f9ced54c493952bc1c2042a42c6105e588d1198da8d101"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-preparation-policy.json": {
+        "bytes": 163,
+        "sha256": "sha256:1721175fab39b4f0809196e88754c0b387b6e8547614f831dad991139e6ab8de"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-primary-missing-3.json": {
+        "bytes": 128,
+        "sha256": "sha256:3dc858b44991efe60d25e1cb5223a592de6236b8fdbf06e39a7bea151fd61941"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-primary-prep-1.json": {
+        "bytes": 125,
+        "sha256": "sha256:257d9960ab42f9a99740dda7a60bb6bd4a43c3f9766c340f435d08cc8236db99"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-primary-prep-2.json": {
+        "bytes": 125,
+        "sha256": "sha256:b016a1f6d49aab638a0362e6dbd83735d938cf289ed6ec4d77ade92975c96071"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-primary-prep-3.json": {
+        "bytes": 125,
+        "sha256": "sha256:4c6b986aea63761ba7d5a5f5a3a16c06b2f45a28b3fc76f20a12e08a40a55f3b"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-primary-record-1.json": {
+        "bytes": 452,
+        "sha256": "sha256:d14e13603841f899fe20ceeba64ff2dee461fc273a181f0cda6e31ba387e11e9"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-primary-record-2.json": {
+        "bytes": 452,
+        "sha256": "sha256:ba8f17c77031aa37a9f2a015b247d86f8fcd536314ba9753975f239eb7d5ba67"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-primary-record-3.json": {
+        "bytes": 460,
+        "sha256": "sha256:e87c9cfb314c1f01daffa52641e8d58e5d629d1ea7c15d4f45ff7a90e45f425b"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-primary-rejected-1.json": {
+        "bytes": 117,
+        "sha256": "sha256:67039c6448149b1820282a6a2480cf7563d4b4fd6932d75fd8837d11e94987b2"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-primary-rejected-2.json": {
+        "bytes": 117,
+        "sha256": "sha256:d843317d2578a029c2d43d4d5da529566ba7920909871d72df5d23a78742ce8b"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-primary-slot-1.json": {
+        "bytes": 198,
+        "sha256": "sha256:57d5e8119909bd464aa93191d3ceb05bc8717f49613527dc1f64e3c5ca6dd178"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-primary-slot-2.json": {
+        "bytes": 198,
+        "sha256": "sha256:ff85e6deeaca3d284ce148ce7b5fd8322ec90c379cdc99db91dd46059867a9fa"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-primary-slot-3.json": {
+        "bytes": 198,
+        "sha256": "sha256:8574a2a61839b2650b80d5db12219ed499b20f990a2534af2f13edd1e9f0a986"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-readout.json": {
+        "bytes": 147,
+        "sha256": "sha256:e494edbd28456805d229368e0a18e7b0a77d0edf9340b94fef73b4b06da5563b"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-reference-method.json": {
+        "bytes": 217,
+        "sha256": "sha256:95ee8dd632aa22628696f98ea5e7743d041a393fec778f2f2d580a78f92c8eee"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-reference-missing-3.json": {
+        "bytes": 130,
+        "sha256": "sha256:b58199aa5892aad583ec6107604189cc8fbf1ff1baa2e6d1c625811b21c236ef"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-reference-prep-1.json": {
+        "bytes": 127,
+        "sha256": "sha256:afac63e6791d68365634346e3a455afba2fa7a21dc18c31c67ad2ad918a1fafb"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-reference-prep-2.json": {
+        "bytes": 127,
+        "sha256": "sha256:9c1c01bcd6e9726e629b8d86d5296835a354f27971397006e5be64e33091b313"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-reference-prep-3.json": {
+        "bytes": 127,
+        "sha256": "sha256:a2f0ea6a412cb4014d0c27959a4a2fa3b18139d872c4366c079e2a9592babc1f"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-reference-record-1.json": {
+        "bytes": 454,
+        "sha256": "sha256:db4c78c14f10cf0ec8f6d74ef9a9cd7219aece3417e8c8d1dc80c8a79a9ffb96"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-reference-record-2.json": {
+        "bytes": 454,
+        "sha256": "sha256:ef6c36da86221b95db100ef545ce24bee7b4567d4f99c0bb36cafc7ab61fdd5a"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-reference-record-3.json": {
+        "bytes": 462,
+        "sha256": "sha256:cbbf74383f648f3b916ce75607777e661cae0ad333e20e4edad9cbf4c7577d0b"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-reference-rejected-1.json": {
+        "bytes": 119,
+        "sha256": "sha256:924fd5d8bde0a5015488e293c1ce60b6b2e320434141244ca23d0e23ba22ee5c"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-reference-rejected-2.json": {
+        "bytes": 119,
+        "sha256": "sha256:ba881fb80444b9f56110e578971144a67b9e02a69eff0368d79b8555329ec729"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-reference-slot-1.json": {
+        "bytes": 200,
+        "sha256": "sha256:cf8bd3947a277e488021c236b601974491d907615f36f4989737d0ac89141795"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-reference-slot-2.json": {
+        "bytes": 200,
+        "sha256": "sha256:52acda683a308b37168e019e8249cde0be336012177c64f652eef2a0ed0e1302"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-reference-slot-3.json": {
+        "bytes": 200,
+        "sha256": "sha256:8d2bbe4bf7f28b4bb43dc6f9869b4692c8fc01dac9dd2089137251d5876f88d5"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-no-selected-shots-review.json": {
+        "bytes": 1479,
+        "sha256": "sha256:dfb4c9e7766299dfa534f05cdb56ac299eeb7286a5962cc45cf3bcab5b5c16f0"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-primary-method.json": {
+        "bytes": 110,
+        "sha256": "sha256:9832640d2bd278b2370b4d5b1e9c1f05adcfc1a23c07bc935ce07eab6352c652"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-instrument.json": {
+        "bytes": 185,
+        "sha256": "sha256:d505af91cc0e94e7210d1abc7c9c1415f4641d2fc05615bf4f0115b477b145da"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-preparation-policy.json": {
+        "bytes": 156,
+        "sha256": "sha256:60af1a05349aeb58dd0b7e1ce25c07ef547f7d564e4791e43597126369ba28df"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-primary-measurement-1.json": {
+        "bytes": 99,
+        "sha256": "sha256:01801fa3acab9e145a42354730d7c19710f7112a7f6b7ca225b569be12b99b5b"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-primary-measurement-2.json": {
+        "bytes": 99,
+        "sha256": "sha256:f22897a2bb9917f4a454e89ff885d6912e18ac8c2915c9dd8bc3939818ec4a62"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-primary-measurement-3.json": {
+        "bytes": 99,
+        "sha256": "sha256:6269a77c7b45a462da70737bccf2b079d43dd13a316f6ac2761befd6f21a8fac"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-primary-missing-4.json": {
+        "bytes": 121,
+        "sha256": "sha256:519fe91bb7e45ac187e3ee8616915a112ad577f10d7489b6fb5926bdd92036c6"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-primary-prep-1.json": {
+        "bytes": 118,
+        "sha256": "sha256:4b88afb8d80fe490a2f2e5a2fb3c80528587b3f2bbb2ef092ca8512cfb2a97ea"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-primary-prep-2.json": {
+        "bytes": 118,
+        "sha256": "sha256:5af874a4ba83d29d4487fd2544fd08b52c548f79df026294fa16b861983ce0b4"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-primary-prep-3.json": {
+        "bytes": 118,
+        "sha256": "sha256:2e8eb08ded204684bd4053f790851a4cb6abe4e65df65c84a536a81e97a907d1"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-primary-prep-4.json": {
+        "bytes": 118,
+        "sha256": "sha256:9ad23f6dce7a7b5dfe37502520de3b64ca272739c9336482be159edd90fe722e"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-primary-record-1.json": {
+        "bytes": 462,
+        "sha256": "sha256:1ed80b4caf359795aab26926656ff8b8bb1a630ef709552521b9ea7b462cc7e7"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-primary-record-2.json": {
+        "bytes": 462,
+        "sha256": "sha256:48842c4d924f0cce03600d4fe673e32b7a2ed91bdba7ccc8f95312eeb62e9ca7"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-primary-record-3.json": {
+        "bytes": 462,
+        "sha256": "sha256:93cab12c5c15081e580b6a21ccd273ebc18940c5cd95936b5910a0e3c680622c"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-primary-record-4.json": {
+        "bytes": 453,
+        "sha256": "sha256:fc5be8ad7f0d3ab666b8ea8e90de470232b767b359978b568433cc5ef5698fd5"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-primary-slot-1.json": {
+        "bytes": 191,
+        "sha256": "sha256:80a72e16be0dc1c6f9376b7c247d0d4de2e4d35d81f65e5693908892714d7132"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-primary-slot-2.json": {
+        "bytes": 191,
+        "sha256": "sha256:bacc1bdcebfec7dfabb2175d245b9b20bd2a54121e3ae5a19e9b677fc4b01116"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-primary-slot-3.json": {
+        "bytes": 191,
+        "sha256": "sha256:ee0d7ac61c184b04240826a9f1cc6264ab7a550f3109ebdfd954d490f238c291"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-primary-slot-4.json": {
+        "bytes": 191,
+        "sha256": "sha256:9ad36dcc596ca83a94156ac3014d5de3758006d8ab5ea8e99581661d1117f2df"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-readout.json": {
+        "bytes": 142,
+        "sha256": "sha256:1718aa9b70baee6b714fd6fce50e5a77da65efcf76c92eab01dfa31db55650f3"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-reference-measurement-1.json": {
+        "bytes": 101,
+        "sha256": "sha256:95fa97a78a6cdf0e056002293654201fcf031596eb0f806cd6aeaf34c4012158"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-reference-measurement-2.json": {
+        "bytes": 101,
+        "sha256": "sha256:3a710aad4cb7313c0e41fbdf2e927fc3a7768ab12ae4a418cad5343906734686"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-reference-measurement-3.json": {
+        "bytes": 101,
+        "sha256": "sha256:d510bd84d1b8f5352ca7022a0f75eefec7f9fe86427860db417791b306468973"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-reference-measurement-4.json": {
+        "bytes": 101,
+        "sha256": "sha256:7ee7bb049fa3a771b1c742cd35b8731ced89acb9d76cca63448dcc7d4b5cbf98"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-reference-method.json": {
+        "bytes": 210,
+        "sha256": "sha256:8be7f84f3c4c7508520b0d4011f0544830c2713ee4db0f91e5eadc3775312806"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-reference-prep-1.json": {
+        "bytes": 120,
+        "sha256": "sha256:737eb0e45a100d34335aa4a1914450cde88b589292951e0453b6b05b0755ef0f"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-reference-prep-2.json": {
+        "bytes": 120,
+        "sha256": "sha256:86ee88ad0d8e32d22e5959c9f973a91c35b15124a2fa405a7512477294039007"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-reference-prep-3.json": {
+        "bytes": 120,
+        "sha256": "sha256:1d646cda79de081ca4abce97f72198224e2864f1fd0937906fd475c9f7de9107"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-reference-prep-4.json": {
+        "bytes": 120,
+        "sha256": "sha256:28a5ec0d2fabd2d2233ba41cb209064e23ab1e05e73c8517a37ac327713e5ab8"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-reference-record-1.json": {
+        "bytes": 465,
+        "sha256": "sha256:fd9d724cf552c5e215cfb218fe6a8faa2b96d52a961175d7fd945c69d8cde0a0"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-reference-record-2.json": {
+        "bytes": 465,
+        "sha256": "sha256:12e5ffa9daaf037ca31e52aa660f76def36310c103a7b3f0db1d7440f70680bf"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-reference-record-3.json": {
+        "bytes": 465,
+        "sha256": "sha256:f7a3ef9b7e8859285551731f177e6b8a54777e1dc49b3fe0b9923839e6ac144f"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-reference-record-4.json": {
+        "bytes": 465,
+        "sha256": "sha256:6ac7c4aa8e3ddf1fae1a661aa8267b59bfaa75b832dee70706c0d30be697cef6"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-reference-slot-1.json": {
+        "bytes": 193,
+        "sha256": "sha256:3789b8b667f2c612541d1dee7f94de9ad623541ec135a00c4bb7549ccb671f43"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-reference-slot-2.json": {
+        "bytes": 193,
+        "sha256": "sha256:308524953168222c8ae7e80ec11e816dcd7929dbeda6eb24d29b7ba7a1a353da"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-reference-slot-3.json": {
+        "bytes": 193,
+        "sha256": "sha256:3213a98a75533eab5a7a67117b1011b11afa702a93b180011698e45594b3412c"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-reference-slot-4.json": {
+        "bytes": 193,
+        "sha256": "sha256:a1d1c8228d915b1a65650d05867f037150f116f48bca03d334286d588840d4d9"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-repeated-z-review.json": {
+        "bytes": 1474,
+        "sha256": "sha256:8ef3e0c2005ac6ab670e622fde284490d592624beb5709567f5ab0acc108b053"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-instrument.json": {
+        "bytes": 178,
+        "sha256": "sha256:64835282e5801f16a9ab69d3cb5ba9c847af5419cf753880804194f7f1fff6e4"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-preparation-policy.json": {
+        "bytes": 154,
+        "sha256": "sha256:88b46ed49d3bd479e0cd8fc87e4ad0e6a2f6fa7f7beb42dc64f38439db410301"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-primary-measurement-1.json": {
+        "bytes": 97,
+        "sha256": "sha256:3b52d0c81a8c45aff2d8649c53672e6beea462765aa81ec78d63204c0e5f17d9"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-primary-measurement-2.json": {
+        "bytes": 97,
+        "sha256": "sha256:aa6137e041caabf8d4ae09905dd6f661beb4b7333771339f5a18be15f8f0fea9"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-primary-prep-1.json": {
+        "bytes": 116,
+        "sha256": "sha256:f835da9984e5fa4fbc70b14692b9dfb2d512577ad20c3e5c8bb7ef7a25b9daa7"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-primary-prep-2.json": {
+        "bytes": 116,
+        "sha256": "sha256:ee479ab4a3765ddfd77be139a9b8732da1153b672788c972068e65d5edb0196d"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-primary-record-1.json": {
+        "bytes": 460,
+        "sha256": "sha256:32a19671159994141a1318a2247626e2edb7c7043776a4e131e66143fe097136"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-primary-record-2.json": {
+        "bytes": 460,
+        "sha256": "sha256:6458a40553ec1f737f17c75024953803b99c16bea3aa3f444f27a1ff8f652faa"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-primary-slot-1.json": {
+        "bytes": 189,
+        "sha256": "sha256:970f619de2d188de0071bb589e76b7f1c52470d67484a0592f4cef9beaeb1859"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-primary-slot-2.json": {
+        "bytes": 189,
+        "sha256": "sha256:c37fcb9dae1d06771f62f734267071bf79479e3574e6a5055b7f43e642d11da9"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-readout.json": {
+        "bytes": 140,
+        "sha256": "sha256:b3c7372cbc458541515d4fdc7d48cd40a830e6456ad93b23df842ec578ce1b03"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-reference-measurement-1.json": {
+        "bytes": 99,
+        "sha256": "sha256:517ae4b05d588858a75b26dbba2cf28fa9126fd81b8da11c414e9318e0566623"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-reference-measurement-2.json": {
+        "bytes": 99,
+        "sha256": "sha256:6be2ddfc4f6c23036a0772fb8d23197bf42e5c07f508df41e05789377642b85b"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-reference-method.json": {
+        "bytes": 208,
+        "sha256": "sha256:284126583c4e668b615dbd1faffc6853b3e500ab4a5ecd32d21be029f1e4a09a"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-reference-prep-1.json": {
+        "bytes": 118,
+        "sha256": "sha256:3e4fcf897e8f31e33933056c83722d6cba8e9e898c44c2612f608b7b6984318a"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-reference-prep-2.json": {
+        "bytes": 118,
+        "sha256": "sha256:12807ca87b70d1995ada90cbd174ddfa107ec32aa271cf2253003f87fd054846"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-reference-record-1.json": {
+        "bytes": 462,
+        "sha256": "sha256:25583a8f7ec009d143e634924c9bcd2d2193fd077bbd34358245774b10ae5b55"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-reference-record-2.json": {
+        "bytes": 462,
+        "sha256": "sha256:dea2d46fdb4a38f82613f497636ca5a60d1b164c9b7a3887011401b00fe89ac0"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-reference-slot-1.json": {
+        "bytes": 191,
+        "sha256": "sha256:adcd1d749120204650c407e0d7a691e51c6f19b978f230d1e45c93d3ea9b80ae"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-reference-slot-2.json": {
+        "bytes": 191,
+        "sha256": "sha256:91068709ca274cf224e3374285b8f98ef3e496f9b54306253fc1a3ee28419b06"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-rotation-review.json": {
+        "bytes": 1472,
+        "sha256": "sha256:8a1973f250dba377886b2791dbb1d2bced26ea4415e28ed451050417a7ce8ca6"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-instrument.json": {
+        "bytes": 180,
+        "sha256": "sha256:f1e50f8a2a4a86b889dcae593e337fd987522419f9effba77a374dcbf1640f94"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-preparation-policy.json": {
+        "bytes": 152,
+        "sha256": "sha256:a3ea785c0cffdd83ef3fbb173aa957780bb1c52f9919a8836db47a357aa3abb5"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-primary-measurement-1.json": {
+        "bytes": 94,
+        "sha256": "sha256:d508f882e798c077dd9d44e90b99f2351d85a6d4a2c2ce114c3f5309ed79029e"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-primary-measurement-2.json": {
+        "bytes": 95,
+        "sha256": "sha256:da82c4b25917b1da0db2900d0562b84878111bac2766a222d02389d344f73db4"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-primary-measurement-3.json": {
+        "bytes": 94,
+        "sha256": "sha256:eabe4ca9083ff344053d15159b81bb71e757a1ddaec33da5f4bff76ec975cd54"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-primary-measurement-4.json": {
+        "bytes": 95,
+        "sha256": "sha256:a92f0c7ac7f1f3c257d37087afb28cd8c6e8cbe8637c337a2b019fa644e52540"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-primary-prep-1.json": {
+        "bytes": 113,
+        "sha256": "sha256:d7d38b257be3233f3c095bd59ebb92a8be455775efb50664abad472a976e084b"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-primary-record-1.json": {
+        "bytes": 457,
+        "sha256": "sha256:0709fa07c2029781ef2a9dcc814ff6035b3368df3a45ad2e50131d8efb2f701e"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-primary-record-2.json": {
+        "bytes": 458,
+        "sha256": "sha256:c02f12cb6552eac7a2b5790bc81070c03de44fe04323cdc20ed8b90eda27effc"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-primary-record-3.json": {
+        "bytes": 457,
+        "sha256": "sha256:be7fa8e71971435157db1d084cc9b89e03d4cbe53b25b4d6a8599198b8395bf9"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-primary-record-4.json": {
+        "bytes": 458,
+        "sha256": "sha256:bdbcf8ff2210a0d93b0c4b42c028175dcbdfe19a8934dd274019b9f1766402d5"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-primary-slot-1.json": {
+        "bytes": 186,
+        "sha256": "sha256:f811b1e08c33eb26395bc5131d9c726f19e0dfe8f8e3d3cb8975da464ca2298e"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-primary-slot-2.json": {
+        "bytes": 186,
+        "sha256": "sha256:a0c292319fae2d0b4924a522c0082b423ef5d6af09539bbb0555b4ba52ea7ad8"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-primary-slot-3.json": {
+        "bytes": 186,
+        "sha256": "sha256:f399749f3a30a54c6d25a5a8305c4098dfde4cc14f25f79f74f221fcdbeacafb"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-primary-slot-4.json": {
+        "bytes": 186,
+        "sha256": "sha256:f60bd6b9311229b9a228de60e07a273b7192c8225084e8d3fa23cb05cbaae761"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-readout.json": {
+        "bytes": 137,
+        "sha256": "sha256:e6701594a6cb9366ea8890ecdd2fbe6ab3e75ae0eb74d8331fb3d661aca0a15e"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-reference-measurement-1.json": {
+        "bytes": 96,
+        "sha256": "sha256:289f6d78e5fce958a39b5cc9b355c2cd4887103b7a4c31cefc48052a56757143"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-reference-measurement-2.json": {
+        "bytes": 97,
+        "sha256": "sha256:0761153a8ec60fd43d36a1e01af49a555022f5439e61affd0d7599b19dcf3c9e"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-reference-measurement-3.json": {
+        "bytes": 96,
+        "sha256": "sha256:922a20c6d76d098928c408b82084e6b7b4dd8ecc48b6b6a5d0dffd51c030c320"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-reference-measurement-4.json": {
+        "bytes": 97,
+        "sha256": "sha256:e5711ce72c0bbd2a8193030830f8ba4a0907ad4d892f9583a5a7c62c882943d8"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-reference-method.json": {
+        "bytes": 205,
+        "sha256": "sha256:98f9a256d006dc0b02d0e42ebef06a47f5ea7cbb5e3d474a5921edae53a63bee"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-reference-prep-1.json": {
+        "bytes": 115,
+        "sha256": "sha256:d1dbd2fd5aaf1e64831e993d5c2f7a2a231887916ad61dcf2208acca8779cabf"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-reference-record-1.json": {
+        "bytes": 459,
+        "sha256": "sha256:d472df5ce278df90f9e943ef950b4331cb190bd78c6bba731bac096d9b329cd9"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-reference-record-2.json": {
+        "bytes": 460,
+        "sha256": "sha256:372783b15824c932790e0f8f1aa4cd64e98ef145c4a7f92a7f47a9ac47285b0e"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-reference-record-3.json": {
+        "bytes": 459,
+        "sha256": "sha256:ef60151ec7cf56f86d8ac5d2f9c4afd8e28f019d2a6eab71dbfc675f5044b279"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-reference-record-4.json": {
+        "bytes": 460,
+        "sha256": "sha256:436c3b09355c0145019a12b47838703adcddb52ef27a0175ec9c677341294b15"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-reference-slot-1.json": {
+        "bytes": 188,
+        "sha256": "sha256:b4dc5f977c998591a2f9460fcd78e5f10049b3b983f84a69a93551cde2d939df"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-reference-slot-2.json": {
+        "bytes": 188,
+        "sha256": "sha256:c84f099ee5cc4bfc1f2de6a73c12c247439bb3459921d46e71cc7515645aecf3"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-reference-slot-3.json": {
+        "bytes": 188,
+        "sha256": "sha256:c38497f06660b556432b796d0f74b1420f579f68f8b44ea98fa6eb67460e7357"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-reference-slot-4.json": {
+        "bytes": 188,
+        "sha256": "sha256:6f0df20d463440d45b2c77824ba78cf0f6bf09e04eecb485ef709b9fc2ca1a24"
+      },
+      "tests/fixtures/frontier_claims/original/qubit-z-x-z-review.json": {
+        "bytes": 1469,
+        "sha256": "sha256:f8b8f05fbdd075ad0863e852cd36188a52a389066eb73637fe92053b7f1e91c9"
+      },
+      "tests/fixtures/frontier_claims/original/reference-observer.json": {
+        "bytes": 116,
+        "sha256": "sha256:99cba3c1a6bfec3f5efb088bdb1d74bd555772c2f8f4c5f7c1a166b3a6d463f0"
+      },
+      "tests/fixtures/frontier_claims/original/reference-rank-diagnostic.json": {
+        "bytes": 300,
+        "sha256": "sha256:d8b534bc662a166309e9f1adfe0fc3956cda77e5eb0249a382c03f785ffeb060"
+      },
+      "tests/fixtures/frontier_claims/original/relation-cutoff-first-reference-method.json": {
+        "bytes": 184,
+        "sha256": "sha256:948a23fbcdfc202bb71279663652778de18a9a2d67beae2edc0711b029629fdc"
+      },
+      "tests/fixtures/frontier_claims/original/relation-cutoff-first-review.json": {
+        "bytes": 1470,
+        "sha256": "sha256:80378d673311593e3453dc7dbdc19906bdac12411860da8f6a833d82367eced4"
+      },
+      "tests/fixtures/frontier_claims/original/relation-finite-reference-method.json": {
+        "bytes": 186,
+        "sha256": "sha256:ffcb48f20a095e8340926bd4a59a46b02e7e4bbcc0516f3c452dcba54b7228b4"
+      },
+      "tests/fixtures/frontier_claims/original/relation-finite-review.json": {
+        "bytes": 1466,
+        "sha256": "sha256:038739b3a4a1977a9bbd6bffd0d06840161903c388072b58a8a8c260b65d6a06"
+      },
+      "tests/fixtures/frontier_claims/original/relation-primary-method.json": {
+        "bytes": 113,
+        "sha256": "sha256:c64e0691dd4054509fe632a8f658836683c50564673de16dbd59c9bc839baf30"
+      },
+      "tests/fixtures/frontier_claims/original/relation-regulator-first-reference-method.json": {
+        "bytes": 187,
+        "sha256": "sha256:bea562503880770a7d1f43d5ba6c2094a9b0db8d02e67da912e76d437028c61f"
+      },
+      "tests/fixtures/frontier_claims/original/relation-regulator-first-review.json": {
+        "bytes": 1473,
+        "sha256": "sha256:cf4a73ba7cde08387b450dab3ed780bbcc4198f8e629512fc221bb7550994299"
+      },
+      "tests/fixtures/frontier_claims/original/relation-static-feasible-reference-method.json": {
+        "bytes": 182,
+        "sha256": "sha256:166c3f77d38a8936fad6cf754a1c85b1e25502d5606dff040e318600154768d9"
+      },
+      "tests/fixtures/frontier_claims/original/relation-static-feasible-review.json": {
+        "bytes": 1471,
+        "sha256": "sha256:37eccf3ae47ac7b2b81156a31050a52defcd7d9c996652688a444e3d729ea8ca"
+      },
+      "tests/fixtures/frontier_claims/original/relation-static-infeasible-reference-method.json": {
+        "bytes": 184,
+        "sha256": "sha256:8abd0e888f0196544babcfc1a1d47498e4f50d7ff8059671e29023bc44616bb4"
+      },
+      "tests/fixtures/frontier_claims/original/relation-static-infeasible-review.json": {
+        "bytes": 1473,
+        "sha256": "sha256:048535805d02ee7bacef4c80c2681acf3869c11e8cdfe77fdb0d0722c73c45ee"
+      },
+      "tests/fixtures/frontier_claims/original/reviewer.json": {
+        "bytes": 106,
+        "sha256": "sha256:35afa83abd1f603541af82fe1cd1a372b3869c20219b2f5222b1cdc67a48f069"
+      },
+      "tests/fixtures/frontier_claims/original/schedule-primary-method.json": {
+        "bytes": 113,
+        "sha256": "sha256:8ec6803a3311f39bf3ea1811fdeafd13bd190e637ba2f2b1b64cc8f65d29188f"
+      },
+      "tests/fixtures/frontier_claims/original/schedule-static-feasible-reference-method.json": {
+        "bytes": 205,
+        "sha256": "sha256:36097e4e40bea3c2031012c03af942149f732adc9da3bc3e5fd204eb8b1ab382"
+      },
+      "tests/fixtures/frontier_claims/original/schedule-static-feasible-review.json": {
+        "bytes": 1468,
+        "sha256": "sha256:49c9df08287bc7bb0cbd47407f82524ad5f124d5ed39e14c4fc2b1967ca316dc"
+      },
+      "tests/fixtures/frontier_claims/original/schedule-static-infeasible-reference-method.json": {
+        "bytes": 207,
+        "sha256": "sha256:5062fa07abe24618bc6c1a7853280d1fd3d95e77a609d0ad3a63e60f1845101d"
+      },
+      "tests/fixtures/frontier_claims/original/schedule-static-infeasible-review.json": {
+        "bytes": 1470,
+        "sha256": "sha256:565bf4fd2133a9b293f72e03397fe7e7786012eb650aa4d2b2803d381e5b7c59"
+      },
+      "tests/fixtures/frontier_claims/original/schedule-temporal-fallback-reference-method.json": {
+        "bytes": 254,
+        "sha256": "sha256:cec719549e6dd1d1f0d3ef16e480fcf4c59e8da1d8b4d6921814a34954a814d2"
+      },
+      "tests/fixtures/frontier_claims/original/schedule-temporal-fallback-review.json": {
+        "bytes": 1478,
+        "sha256": "sha256:5fc2678b36be72c7544e2ef5bae7256375e48f26e2a235d37098ca5039461349"
+      },
+      "tests/fixtures/frontier_claims/original/schedule-temporal-incomplete-reference-method.json": {
+        "bytes": 256,
+        "sha256": "sha256:13e63b5265546ab575382fb4e653af654e6ba9f180af8ce009b2a7c9b24a7873"
+      },
+      "tests/fixtures/frontier_claims/original/schedule-temporal-incomplete-review.json": {
+        "bytes": 1480,
+        "sha256": "sha256:74b6455c00ff6284ef2bfce2d45810abbc8ccfdd51fc3f82c8c9868177f0cd3d"
+      },
+      "tests/fixtures/frontier_claims/qubit-conditional/primary-report.json": {
+        "bytes": 4055,
+        "sha256": "sha256:ce0122be37205e5a3f9e3f08d75049046f1aeab120ea2a33c335f0680cd5bc32"
+      },
+      "tests/fixtures/frontier_claims/qubit-conditional/primary-request.json": {
+        "bytes": 1802,
+        "sha256": "sha256:5eaa7b1d63f7b619281647989d794455ea4e13c4a2a33aedca6d1caff809c55f"
+      },
+      "tests/fixtures/frontier_claims/qubit-conditional/primary.scl": {
+        "bytes": 270,
+        "sha256": "sha256:47357787a9d67b9081ac7df11506a6b614b4c0a2a26adf133577c6d3879fd3f5"
+      },
+      "tests/fixtures/frontier_claims/qubit-conditional/reference-report.json": {
+        "bytes": 6026,
+        "sha256": "sha256:2d4194551410e7846cbebab2a5a772c0109c43d3c19f5fba78c02787b0f46aa3"
+      },
+      "tests/fixtures/frontier_claims/qubit-conditional/reference-request.json": {
+        "bytes": 2568,
+        "sha256": "sha256:39b69246cb5d6e19fedffad4130e325b9691040bb140e6a51cd4a6176595b5c9"
+      },
+      "tests/fixtures/frontier_claims/qubit-conditional/reference.scl": {
+        "bytes": 279,
+        "sha256": "sha256:b3f141784dce71e9a30f256ffefb8016601d08a3f02eea552a85a1af77ca7c3e"
+      },
+      "tests/fixtures/frontier_claims/qubit-conditional/review.json": {
+        "bytes": 1561,
+        "sha256": "sha256:2ae0309f590e2ccc4734a9d0e7440e70e5584ca70ceaee3cc65cbd0413f3b5f9"
+      },
+      "tests/fixtures/frontier_claims/qubit-joint/primary-report.json": {
+        "bytes": 4041,
+        "sha256": "sha256:fa3108852fc8d80f0b36af707995b72f4a14612f48a0be41adac49b15bc3d067"
+      },
+      "tests/fixtures/frontier_claims/qubit-joint/primary-request.json": {
+        "bytes": 1790,
+        "sha256": "sha256:2e51cc332d6da6d8e5797f84a358c2e28c8fd794377274788c4f92c5801536f3"
+      },
+      "tests/fixtures/frontier_claims/qubit-joint/primary.scl": {
+        "bytes": 258,
+        "sha256": "sha256:9faf38815f8aa9f716e2b228f47adfd92a69ea259394eca3da815e0ea0b6d054"
+      },
+      "tests/fixtures/frontier_claims/qubit-joint/reference-report.json": {
+        "bytes": 6012,
+        "sha256": "sha256:61238cfb6b6757b469febf71e2a6e26e9655d6c0e97978ce33ae7cbc0d0182d5"
+      },
+      "tests/fixtures/frontier_claims/qubit-joint/reference-request.json": {
+        "bytes": 2556,
+        "sha256": "sha256:e2778d777840a7b8c78dfdd9eced31ae9d83fedccb8ab6ba23e2d226c2b6e4d1"
+      },
+      "tests/fixtures/frontier_claims/qubit-joint/reference.scl": {
+        "bytes": 267,
+        "sha256": "sha256:7a6667692020e2bf26c19847eec9c99f73384e169a1e6fa99dc3c019ca43154b"
+      },
+      "tests/fixtures/frontier_claims/qubit-joint/review.json": {
+        "bytes": 1555,
+        "sha256": "sha256:dc79b9a3c96d82351d6e7afa8796ec8388568136db178d27050785b784c97808"
+      },
+      "tests/fixtures/frontier_claims/qubit-no-selected-shots/primary-report.json": {
+        "bytes": 3305,
+        "sha256": "sha256:879f4bd030592ae1a474cee5a85a781dac02a0d93d6634d96fa102cb5588402e"
+      },
+      "tests/fixtures/frontier_claims/qubit-no-selected-shots/primary-request.json": {
+        "bytes": 1587,
+        "sha256": "sha256:ef8b665933abd241baacb190ece6affdbda484775818f0a1ccaa4ae489cfdcd7"
+      },
+      "tests/fixtures/frontier_claims/qubit-no-selected-shots/primary.scl": {
+        "bytes": 276,
+        "sha256": "sha256:b61f51d73091723986d9481b64e7bd9399a04570b59a45623e9d33d5d1cffc6b"
+      },
+      "tests/fixtures/frontier_claims/qubit-no-selected-shots/reference-report.json": {
+        "bytes": 4901,
+        "sha256": "sha256:97c0b60c08c85778437381a919a834315d38b351a151897e15001a8e46fa07c8"
+      },
+      "tests/fixtures/frontier_claims/qubit-no-selected-shots/reference-request.json": {
+        "bytes": 2253,
+        "sha256": "sha256:ae614acc90fe95fd6a832d0670a05d9c5a5684bf9c913bd4496421245ec1cbe7"
+      },
+      "tests/fixtures/frontier_claims/qubit-no-selected-shots/reference.scl": {
+        "bytes": 285,
+        "sha256": "sha256:ce16140864c1de2215613ef21a990aa25705c72a1a2ef5fb8768a1947fb3fec8"
+      },
+      "tests/fixtures/frontier_claims/qubit-no-selected-shots/review.json": {
+        "bytes": 1561,
+        "sha256": "sha256:921b32fbc2688b4b71db56efeefd2c2c174590b72f205f3f8c570296aaa27926"
+      },
+      "tests/fixtures/frontier_claims/qubit-repeated-z/primary-report.json": {
+        "bytes": 4088,
+        "sha256": "sha256:c25f3bb05d01322d092e259fd3b0d5b8465e198f5ec092cf27e72cf83f50e9d2"
+      },
+      "tests/fixtures/frontier_claims/qubit-repeated-z/primary-request.json": {
+        "bytes": 1846,
+        "sha256": "sha256:055d769e248ad831ec071eb4577487eed8ee287b7fef44182083498dc99f5c1b"
+      },
+      "tests/fixtures/frontier_claims/qubit-repeated-z/primary.scl": {
+        "bytes": 299,
+        "sha256": "sha256:b23b835d1580d738f0bfbe7d75fb279ace9d1aeedc154df63b3d7e21252fc1ed"
+      },
+      "tests/fixtures/frontier_claims/qubit-repeated-z/reference-report.json": {
+        "bytes": 6163,
+        "sha256": "sha256:7aea033d42aa56236ad33e624910baaf25ca846288cd1202358284b483766d11"
+      },
+      "tests/fixtures/frontier_claims/qubit-repeated-z/reference-request.json": {
+        "bytes": 2688,
+        "sha256": "sha256:fb510b8782ff0d9a17dd9390c3ffcc5d2cbee770ddc51a72ba53d4c52342e198"
+      },
+      "tests/fixtures/frontier_claims/qubit-repeated-z/reference.scl": {
+        "bytes": 308,
+        "sha256": "sha256:38cfb20841fb63b3e19aec71861674a51922fc6f9af4359c0e332c934d5cb0b7"
+      },
+      "tests/fixtures/frontier_claims/qubit-repeated-z/review.json": {
+        "bytes": 1563,
+        "sha256": "sha256:42560f039b65db49c8bd07006ca39beb284217af8a42c03521226f65c04d8138"
+      },
+      "tests/fixtures/frontier_claims/qubit-rotation/primary-report.json": {
+        "bytes": 2668,
+        "sha256": "sha256:15548fb3b22a59fd1afaaed6bf3dc7c53b801f4dd56a17ed2513afc2c1bca5b5"
+      },
+      "tests/fixtures/frontier_claims/qubit-rotation/primary-request.json": {
+        "bytes": 1397,
+        "sha256": "sha256:422773c9e247561a3c85ddbbf516d8b431cbca9c75775305ae098a7a62247e78"
+      },
+      "tests/fixtures/frontier_claims/qubit-rotation/primary.scl": {
+        "bytes": 313,
+        "sha256": "sha256:2ec9d030d6dd59cf34fbae1adb1b253c361b5d62f65ec8dc147537f24b92cc25"
+      },
+      "tests/fixtures/frontier_claims/qubit-rotation/reference-report.json": {
+        "bytes": 4124,
+        "sha256": "sha256:7e7c052039aa0e543f9cda222c9c1773909243443fe8d21221ae78d81c2c282c"
+      },
+      "tests/fixtures/frontier_claims/qubit-rotation/reference-request.json": {
+        "bytes": 2113,
+        "sha256": "sha256:bd86a08fd049b92c145fb22fa029256efe281d1f5233d1d4a9ed7aeae08a9872"
+      },
+      "tests/fixtures/frontier_claims/qubit-rotation/reference.scl": {
+        "bytes": 322,
+        "sha256": "sha256:939396bd3a0093c5b50378ca3f1813c645e67011e4c2ac575577394838e52d48"
+      },
+      "tests/fixtures/frontier_claims/qubit-rotation/review.json": {
+        "bytes": 1563,
+        "sha256": "sha256:a138439681509d90bd11bfc8ca0610ea4999652ee63525a4b7f1a210e4599b8f"
+      },
+      "tests/fixtures/frontier_claims/qubit-z-x-z/primary-report.json": {
+        "bytes": 4095,
+        "sha256": "sha256:ce54930dae8d5725ee15ef90bae35597a573a1ccfe473d9bf33ae272bda7d21f"
+      },
+      "tests/fixtures/frontier_claims/qubit-z-x-z/primary-request.json": {
+        "bytes": 1842,
+        "sha256": "sha256:b9cd6def5e47130859d5986488127ab5e449bc419b57ed200cbb75150823b6f5"
+      },
+      "tests/fixtures/frontier_claims/qubit-z-x-z/primary.scl": {
+        "bytes": 294,
+        "sha256": "sha256:6adc886e71b79e83903a170d93c50b177caef581ce3437e20b3f1d58907bb0e3"
+      },
+      "tests/fixtures/frontier_claims/qubit-z-x-z/reference-report.json": {
+        "bytes": 6157,
+        "sha256": "sha256:b878063bcdea6f0b3dbf1e16a8ca9b60885388a7d7648663bd3e32294165814c"
+      },
+      "tests/fixtures/frontier_claims/qubit-z-x-z/reference-request.json": {
+        "bytes": 2684,
+        "sha256": "sha256:d615b5db58c65aff41a4d931f03fa9677daa56d9a73d9944b49af47dc2e69ba9"
+      },
+      "tests/fixtures/frontier_claims/qubit-z-x-z/reference.scl": {
+        "bytes": 303,
+        "sha256": "sha256:2ceaff3254513057c30551e4e90b4477cbcb2eefefb6137226591bf59f970f85"
+      },
+      "tests/fixtures/frontier_claims/qubit-z-x-z/review.json": {
+        "bytes": 1563,
+        "sha256": "sha256:fb101a2e1028cbfd0a4e88c0a9395a8980fe78fd9011d04545d431894e121216"
+      },
+      "tests/fixtures/frontier_claims/relation-cutoff-first/reference.json": {
+        "bytes": 1040,
+        "sha256": "sha256:c04e573e3da49c5410dc077a992843a62c6c9f7cf5e30974b39818dda8df4e88"
+      },
+      "tests/fixtures/frontier_claims/relation-cutoff-first/review.json": {
+        "bytes": 1554,
+        "sha256": "sha256:86d40aa4a2f65a899eef78476c70122538492f2f4a257e446117ea54e2de51c3"
+      },
+      "tests/fixtures/frontier_claims/relation-finite/reference.json": {
+        "bytes": 1039,
+        "sha256": "sha256:81193a7c4951cc3263bfca20c2536b65cca3a508bcde9d1f779034f031ac1524"
+      },
+      "tests/fixtures/frontier_claims/relation-finite/review.json": {
+        "bytes": 1556,
+        "sha256": "sha256:a3ca971fb4a6904f96c4583ccab19cfaba9be4c13b2d8d1b830b3a597ef7f63e"
+      },
+      "tests/fixtures/frontier_claims/relation-regulator-first/reference.json": {
+        "bytes": 1040,
+        "sha256": "sha256:a590939063f20509cd852a7416703f5c1e6ac80c56089a7ec67e4c553f34da7d"
+      },
+      "tests/fixtures/frontier_claims/relation-regulator-first/review.json": {
+        "bytes": 1554,
+        "sha256": "sha256:15360d76975b2556873e1773c43699fc950bc28ed6b68c47c0e2587407c54125"
+      },
+      "tests/fixtures/frontier_claims/relation-static-feasible/reference.json": {
+        "bytes": 1098,
+        "sha256": "sha256:b279194ff2ba9e1dd69d305288672d4df350c7fbf3a9fcbe342aaf97417af043"
+      },
+      "tests/fixtures/frontier_claims/relation-static-feasible/review.json": {
+        "bytes": 1552,
+        "sha256": "sha256:07c692ce1e8f8658c103fcedeb48fcc4cdf729386f214a04b5dfb79540fcd537"
+      },
+      "tests/fixtures/frontier_claims/relation-static-infeasible/reference.json": {
+        "bytes": 1062,
+        "sha256": "sha256:139e234e344a6ac8e27895cacc5141e243d2ab45739dd9db0046519009b19f9f"
+      },
+      "tests/fixtures/frontier_claims/relation-static-infeasible/review.json": {
+        "bytes": 1552,
+        "sha256": "sha256:c7006a25803e098693b3884eb731b5401ea3f2403dc6d103fbdcf9da4a2d8a09"
+      },
+      "tests/fixtures/frontier_claims/schedule-static-feasible/reference.json": {
+        "bytes": 367,
+        "sha256": "sha256:c5308484cdbed762c5684b12f9199ba0cbfb38371aee5ede9920fc35d6b6dccf"
+      },
+      "tests/fixtures/frontier_claims/schedule-static-feasible/review.json": {
+        "bytes": 1549,
+        "sha256": "sha256:76525182a5104e6454ae138eead1cd6d2857319ec9fd23499f13b2d1c64cc122"
+      },
+      "tests/fixtures/frontier_claims/schedule-static-infeasible/reference.json": {
+        "bytes": 331,
+        "sha256": "sha256:3e3e838c5ab4fa49af805d283743a72c40d9e28adebb466f094141d6cb5e9be2"
+      },
+      "tests/fixtures/frontier_claims/schedule-static-infeasible/review.json": {
+        "bytes": 1549,
+        "sha256": "sha256:557f46ebd7d6c0f16420fcbb2149b0232d52db2469fb8c0dcb42dfbb39f900a3"
+      },
+      "tests/fixtures/frontier_claims/schedule-temporal-fallback/reference.json": {
+        "bytes": 5507,
+        "sha256": "sha256:73dac88ac51e2468fb77964c5dc0cfc2105f1708422f6122e4f5e62a45e37595"
+      },
+      "tests/fixtures/frontier_claims/schedule-temporal-fallback/review.json": {
+        "bytes": 1557,
+        "sha256": "sha256:ad47a27c8615408681f606f2a8561faf4f6b8de968cb89346e8c06d291cc2156"
+      },
+      "tests/fixtures/frontier_claims/schedule-temporal-incomplete/reference.json": {
+        "bytes": 5451,
+        "sha256": "sha256:f8a58ff324c81ff2c0dbe7fc047422daee78addf617f730868b08d69818249c0"
+      },
+      "tests/fixtures/frontier_claims/schedule-temporal-incomplete/review.json": {
+        "bytes": 1557,
+        "sha256": "sha256:dfd485db6699dc39bed3a12a7812b11d1fbabcb60d124f772c2cd743aa2155ff"
+      },
+      "tests/fixtures/inference_conditioned/candidate.json": {
+        "bytes": 99,
+        "sha256": "sha256:71df1fc2f4911f81509843417bfae1efb8508b43869b1b7f9fda1f5edf06d7a9"
+      },
+      "tests/fixtures/inference_conditioned/exact-method.json": {
+        "bytes": 84,
+        "sha256": "sha256:6ec949706aa05a1b2fccabb478f2472fe0abeb62ad9680f098f6bdbfb305bc1d"
+      },
+      "tests/fixtures/inference_conditioned/full-diagnostic.json": {
+        "bytes": 1333,
+        "sha256": "sha256:dc8392309831d775f742f6e95ab5134c24bf2685dea19878e0eb3f4811faa1f2"
+      },
+      "tests/fixtures/inference_conditioned/full-registration.json": {
+        "bytes": 845,
+        "sha256": "sha256:7441e28f601dfd15c606b00d9b67bb4c80672724c5d13a73e70e384c207b985e"
+      },
+      "tests/fixtures/inference_conditioned/full-request.json": {
+        "bytes": 1027,
+        "sha256": "sha256:bb9db986e8bf29bf6b8db3a19862e55638df7f05c0fe31cc80e01efaff7e731d"
+      },
+      "tests/fixtures/inference_conditioned/full-result.json": {
+        "bytes": 1295,
+        "sha256": "sha256:58afcf094c7f63017319390b52495bb6d91e56273df5fcaa9d3d2f2a12c3cf40"
+      },
+      "tests/fixtures/inference_conditioned/law.json": {
+        "bytes": 331,
+        "sha256": "sha256:02ffa7029c235852dadfa1138ec64d2e44f86460f0324dae3910b0dd8bafce71"
+      },
+      "tests/fixtures/inference_conditioned/observation.json": {
+        "bytes": 150,
+        "sha256": "sha256:60c837e7bc71712b5aa97019ba8d627535c522fc73ab150f383a02ac6f7ce17c"
+      },
+      "tests/fixtures/inference_conditioned/prior.json": {
+        "bytes": 71,
+        "sha256": "sha256:bb83ceab93b73fe47e78c4d2f14d9a2e7089fa1ea06be6ba7a0d316161632d4f"
+      },
+      "tests/fixtures/inference_conditioned/query.json": {
+        "bytes": 80,
+        "sha256": "sha256:2cc7ea60d0887fca8af2fc44d706045013c40143db38c901de857e377875bb74"
+      },
+      "tests/fixtures/inference_conditioned/rank-outcome.json": {
+        "bytes": 191,
+        "sha256": "sha256:28c0b986bfccf803b4bfe8db284d4cea79c0732616cac87e3c28b500ffcdcefe"
+      },
+      "tests/fixtures/inference_conditioned/rank-scope.json": {
+        "bytes": 202,
+        "sha256": "sha256:ec348b8d61d3faff7fe3ec1fe339d262da16acb7553fc7db51b5eaa6c243a4bb"
+      },
+      "tests/fixtures/inference_conditioned/simulator.json": {
+        "bytes": 86,
+        "sha256": "sha256:5933bb2748e57efc387e7d76b45f347bdf1c8964a40da07b47328a734e60815f"
+      },
+      "tests/fixtures/inference_conditioned/summary-map.json": {
+        "bytes": 52,
+        "sha256": "sha256:3ee3d0a0883353a79f8c057e2f9dc847397bad686d6c08bfc76ea8ee9a8f0cd3"
+      },
+      "tests/fixtures/inference_conditioned/summary-observed.json": {
+        "bytes": 263,
+        "sha256": "sha256:25eb3ecfff385561c6c46554af080d05e3c26f5a84246d0b85a391cddf3b1bec"
+      },
+      "tests/fixtures/model_relation_limits/cutoff-first-packet.json": {
+        "bytes": 829,
+        "sha256": "sha256:536355f13d78e14ffa64105856814fbe2228262783ef87f0e3d67b56ab8af828"
+      },
+      "tests/fixtures/model_relation_limits/cutoff-first-request.json": {
+        "bytes": 781,
+        "sha256": "sha256:edd00463df795c9c4287d194e529f937a3934e8851e4f680fcb4f3ecb1d6ede3"
+      },
+      "tests/fixtures/model_relation_limits/cutoff-first-target.txt": {
+        "bytes": 72,
+        "sha256": "sha256:00a96b9ed98ad6591049a9750fd24ee719be86027638c96db01513f8f7694840"
+      },
+      "tests/fixtures/model_relation_limits/finite-packet.json": {
+        "bytes": 820,
+        "sha256": "sha256:6f3930fec425fb2ff71c1bd2b064a3b3546611281f1b14025752eab581fea3ae"
+      },
+      "tests/fixtures/model_relation_limits/finite-request.json": {
+        "bytes": 780,
+        "sha256": "sha256:880e74c08a00f8a8f17839c40c7ac719bbdf89b2bee3f0cca2641e5d1d0bfe5f"
+      },
+      "tests/fixtures/model_relation_limits/finite-target.txt": {
+        "bytes": 57,
+        "sha256": "sha256:a200092b2a6720a089b6160fd80ac0bb7c612edacae07b00585f7dfe87bd49b7"
+      },
+      "tests/fixtures/model_relation_limits/regulated-assumptions.txt": {
+        "bytes": 70,
+        "sha256": "sha256:7ffb52883676e7e3fe27429be16c1e82c2169352e5b8647b8a2efc94c3b58278"
+      },
+      "tests/fixtures/model_relation_limits/regulated-observable.txt": {
+        "bytes": 47,
+        "sha256": "sha256:1cfea4661170840cd6caac3e7947d1a2e223eb3a1559849b0cf52fbf14167e38"
+      },
+      "tests/fixtures/model_relation_limits/regulated-regime.txt": {
+        "bytes": 115,
+        "sha256": "sha256:f3f84f3a5c0a12f678180e7cb99eee008b9ef3296e9457183913a8f43d70c363"
+      },
+      "tests/fixtures/model_relation_limits/regulated-source.txt": {
+        "bytes": 65,
+        "sha256": "sha256:5ab911208398415877fa48628cfbc91062d9790618788e2bf24862063919e69d"
+      },
+      "tests/fixtures/model_relation_limits/regulator-first-packet.json": {
+        "bytes": 829,
+        "sha256": "sha256:b21239a6fc8af63c67605adf4ad004d4e07b292e9531ba488978f1a51660957d"
+      },
+      "tests/fixtures/model_relation_limits/regulator-first-request.json": {
+        "bytes": 781,
+        "sha256": "sha256:a64f1f31ce70355fcef4fcc102cd1231134b7f7767f04fd55cb2f0c69961201b"
+      },
+      "tests/fixtures/model_relation_limits/regulator-first-target.txt": {
+        "bytes": 72,
+        "sha256": "sha256:b6e9ace6504aef4695191f5912a8b64658f9cfdeeb42857502fbd41cf6c5b4ca"
+      },
+      "tests/fixtures/model_relation_limits/static-assumptions.txt": {
+        "bytes": 67,
+        "sha256": "sha256:971252fc1b9d6d73d4acf8e1fe8783139d11cf3ceb6fcc83bcf7c75cce6ad7e7"
+      },
+      "tests/fixtures/model_relation_limits/static-feasible-packet.json": {
+        "bytes": 865,
+        "sha256": "sha256:0e349cbbcc54bdb9ad7d7ed55626ac74118a579d938fa8b3d659d4d86733d427"
+      },
+      "tests/fixtures/model_relation_limits/static-feasible-request.json": {
+        "bytes": 803,
+        "sha256": "sha256:3ead3cc16f38dd0c7648442804178297fdb0dade40c0584e85ac1a98770071ae"
+      },
+      "tests/fixtures/model_relation_limits/static-feasible-target.txt": {
+        "bytes": 58,
+        "sha256": "sha256:7046b361f51200f5a3392778c9ecbb161e330343d34b8476006e2f36480eed72"
+      },
+      "tests/fixtures/model_relation_limits/static-infeasible-packet.json": {
+        "bytes": 841,
+        "sha256": "sha256:7568cd128e98593c3bbaf8fa4afd588d7e49a1e9ba5bbe788206be7e0c9fd8a1"
+      },
+      "tests/fixtures/model_relation_limits/static-infeasible-request.json": {
+        "bytes": 804,
+        "sha256": "sha256:a30f1a839200c899abda8943fbcdf6e43f86ec12dfe9c12afc361bd13241b2e6"
+      },
+      "tests/fixtures/model_relation_limits/static-infeasible-target.txt": {
+        "bytes": 70,
+        "sha256": "sha256:da7139dbb8c6fc1aaa3143eb2f35bf816ff0be3798fe7331e0d2ab30e0566cd1"
+      },
+      "tests/fixtures/model_relation_limits/static-observable.txt": {
+        "bytes": 66,
+        "sha256": "sha256:ee5bf76010db2e093eeb6de383236b0588054cf6d14725087038937ddcffbd53"
+      },
+      "tests/fixtures/model_relation_limits/static-regime.txt": {
+        "bytes": 54,
+        "sha256": "sha256:07d8293cc25acfdc4db4e891d8f8c250ad6f309620c9cf41fd83a641151e22c7"
+      },
+      "tests/fixtures/model_relation_limits/static-source.txt": {
+        "bytes": 102,
+        "sha256": "sha256:04eddf209359a1cece7570c29a28ad491eb4e86f5cc7c5e88498732bec5e20be"
+      },
+      "tests/fixtures/scientific_schedule/a-input.txt": {
+        "bytes": 46,
+        "sha256": "sha256:36fbc4284e584bad0a80cb287b5e7223738a5bd7e334ce712277f4c785b42312"
+      },
+      "tests/fixtures/scientific_schedule/a-output.txt": {
+        "bytes": 47,
+        "sha256": "sha256:bcb1c7feb10c98d40a1007246b285331d1d302d02dd7f973779e457a889dd1b6"
+      },
+      "tests/fixtures/scientific_schedule/attempt-first.txt": {
+        "bytes": 91,
+        "sha256": "sha256:4ed3711fe86c0cd5b5b7287a641829610b42401c7a5c7637fc03a222e5ead19d"
+      },
+      "tests/fixtures/scientific_schedule/attempt-second-cancelled.txt": {
+        "bytes": 60,
+        "sha256": "sha256:0eb18f79de993f214c02918801808ac2a1db022b456e2292afa42270b0630769"
+      },
+      "tests/fixtures/scientific_schedule/attempt-second-fallback.txt": {
+        "bytes": 67,
+        "sha256": "sha256:4fdf9755388072dece1c68b511f26cadde2623d67edcfda7bc57fe472d1cea2e"
+      },
+      "tests/fixtures/scientific_schedule/b-input.txt": {
+        "bytes": 47,
+        "sha256": "sha256:cadcea9a5d64767f517296dc6a3122bae30876ab04c31907fbdb688851bd2058"
+      },
+      "tests/fixtures/scientific_schedule/b-output.txt": {
+        "bytes": 48,
+        "sha256": "sha256:4df50c96001c842a37a2b48b8626edea986b6ad54c81be6b153c8c704e38a2b4"
+      },
+      "tests/fixtures/scientific_schedule/chart.txt": {
+        "bytes": 32,
+        "sha256": "sha256:7f063b4d9916608b2504fea3b051400829febda2a5dd26a46d98a7581a0778a9"
+      },
+      "tests/fixtures/scientific_schedule/clock.txt": {
+        "bytes": 62,
+        "sha256": "sha256:142f5c444276b526fde8ccf57b115fa77bc2c9213889b9f8239782c5088cebf4"
+      },
+      "tests/fixtures/scientific_schedule/component-a.txt": {
+        "bytes": 60,
+        "sha256": "sha256:3f9c5fe33b188f0ca99ab35a15db8438514d50f3dc9f57cc8b4610c9185f5ef6"
+      },
+      "tests/fixtures/scientific_schedule/component-b.txt": {
+        "bytes": 61,
+        "sha256": "sha256:a8d46d19ae2d3d618c116699f4fcd793e502b75de5a56a36c280037ace35c1bc"
+      },
+      "tests/fixtures/scientific_schedule/exchange-first.txt": {
+        "bytes": 77,
+        "sha256": "sha256:c7dc961bbc53073af15763188725341e4a74828589192d669c2faf13b6ae0498"
+      },
+      "tests/fixtures/scientific_schedule/exchange-second.txt": {
+        "bytes": 78,
+        "sha256": "sha256:990102c980568ee5f92dcf1aa30b68d7cb480b30f93d52c735282438f7b95dcf"
+      },
+      "tests/fixtures/scientific_schedule/initial-condition.txt": {
+        "bytes": 42,
+        "sha256": "sha256:5a708f6fbda359d35a6d8a84b9fe692c8aa885194da624b037110f50512b8177"
+      },
+      "tests/fixtures/scientific_schedule/law.txt": {
+        "bytes": 75,
+        "sha256": "sha256:c3089714c4ca6bfa0f3a3e7266ba5f4682219ff6201d41604bf1d802f78b5fdd"
+      },
+      "tests/fixtures/scientific_schedule/matrix-model.txt": {
+        "bytes": 69,
+        "sha256": "sha256:22e9682b991b0c050f5d181b62f87e2d6b67f745b1f446d44467c52d97c78ca8"
+      },
+      "tests/fixtures/scientific_schedule/procedure.txt": {
+        "bytes": 89,
+        "sha256": "sha256:e579a1db6e9a26dfd67f77560db3449334328f5bde929238b648585bd4db9a45"
+      },
+      "tests/fixtures/scientific_schedule/route-a-b.txt": {
+        "bytes": 67,
+        "sha256": "sha256:e2efa9c6a4f72aea416e27efafe52cbc10c4096dfa5625e1343b668f9d1fc785"
+      },
+      "tests/fixtures/scientific_schedule/route-b-a.txt": {
+        "bytes": 67,
+        "sha256": "sha256:aa2d2d33620942f82ce205b2621e4fa1dc4d404ab3328dad8b0ce697dfb5b947"
+      },
+      "tests/fixtures/scientific_schedule/signal.txt": {
+        "bytes": 69,
+        "sha256": "sha256:0fa63b0dc7e91c16d5a4a28569e7fdb3c438008bd567ebf1d6d90124cf4b6aaa"
+      },
+      "tests/fixtures/scientific_schedule/slot-first.txt": {
+        "bytes": 68,
+        "sha256": "sha256:0d6a4aff28b96e32bcdbd97708d7f225a7e9a580044c0c62a22fc07f66ade2b7"
+      },
+      "tests/fixtures/scientific_schedule/slot-second.txt": {
+        "bytes": 69,
+        "sha256": "sha256:4c1bef12beee543deb34302acd6350b7b2bf2012902dae197a27fcdd757bd729"
+      },
+      "tests/fixtures/scientific_schedule/static-feasible-report.json": {
+        "bytes": 289,
+        "sha256": "sha256:8b2e4dd8c2d8b6719ee95e0d1cba6e00389673ead4523981915c9500b03a57f4"
+      },
+      "tests/fixtures/scientific_schedule/static-feasible-selection.json": {
+        "bytes": 236,
+        "sha256": "sha256:d0669c0efcc1e720b0902d1ed91c94d0b93aed5bf5505f90583371ca4ba63606"
+      },
+      "tests/fixtures/scientific_schedule/static-infeasible-report.json": {
+        "bytes": 265,
+        "sha256": "sha256:819edaa07669e3da9faf2e0aff49576818f22016823024088d39f907849ab631"
+      },
+      "tests/fixtures/scientific_schedule/static-infeasible-selection.json": {
+        "bytes": 237,
+        "sha256": "sha256:003dfd049f40aa5c9043f33231cb8754354a88ec72c2bf3721a1f1212e897a13"
+      },
+      "tests/fixtures/scientific_schedule/static-method.txt": {
+        "bytes": 71,
+        "sha256": "sha256:a2842d4986436ae9c8f259848c60e6b26155cb1ae858cc12ed96dff55447fa9d"
+      },
+      "tests/fixtures/scientific_schedule/temporal-fallback-report.json": {
+        "bytes": 3379,
+        "sha256": "sha256:a36ff6c7b6fe610dfe68c0972567706e672664ee636edac7cd523a06e3973a5b"
+      },
+      "tests/fixtures/scientific_schedule/temporal-incomplete-report.json": {
+        "bytes": 3347,
+        "sha256": "sha256:bdf9c8aed26f8466082d10c0c20af6a951a034bca199c4b2087f24842236c413"
+      },
+      "tests/fixtures/scientific_schedule/temporal-method.txt": {
+        "bytes": 66,
+        "sha256": "sha256:4f2480ca325f8cab2e39d4dd4d5acc0028a2e5a54774d6e9403191f30966942e"
+      },
+      "tests/fixtures/scientific_schedule/temporal-selection.json": {
+        "bytes": 10324,
+        "sha256": "sha256:f77ac6f040140aa63fe3b4b083545e859857d2ea054cbd11472838cf4fd5221a"
+      },
+      "tests/fixtures/scientific_schedule/unit.txt": {
+        "bytes": 32,
+        "sha256": "sha256:0369f42b0b3deca4a0fc2bf70812bec8e2006df956c16f231fae3983e7271cdd"
+      }
+    },
+    "artifact_path_count": 474,
+    "candidate_commit": "6d23ec0291d9c8c7aab2475b5e1618b4c43b42ed",
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "control_path_count": 314,
+    "controls": 33,
+    "depends_on": [
+      "GL-W44-LANG01-FRONTIER-CHANGE-10"
+    ],
+    "distinct_artifact_bytes": 470,
+    "environment_export_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "families": {
+      "derivative": 1,
+      "horizon": 5,
+      "inference": 2,
+      "qubit": 6,
+      "relation": 5,
+      "schedule": 4
+    },
+    "full_standalone": {
+      "candidate_commit": "6d23ec0291d9c8c7aab2475b5e1618b4c43b42ed",
+      "status": "running",
+      "verified_git_blobs": 2297
+    },
+    "intentional_wrong_byte_lengths": [
+      "tests/fixtures/frontier_claims/controls/duplicate-fresh-preparation-report.json",
+      "tests/fixtures/frontier_claims/controls/duplicate-fresh-preparation-request.json",
+      "tests/fixtures/frontier_claims/controls/same-report-digest-with-changed-size.json"
+    ],
+    "open_premises": [
+      "Actual independent enrolled review, provenance and installed current-candidate originals.",
+      "Physical applicability, field sampling law and device performance.",
+      "Required formal upstream handoffs GL-W11-A01-HANDOFF, GL-W13-HANDOFF and GL-W38-A01-HANDOFF."
+    ],
+    "original_cases": {
+      "derivative": {
+        "authority": "conditional_mathematics",
+        "native_reference": {
+          "approximation_derivative": {
+            "offset": "0/1",
+            "slope": "2/1"
+          },
+          "derivative_error": "1/5",
+          "forward_error": "1/100",
+          "primal_derivative": {
+            "offset": "0/1",
+            "slope": "0/1"
+          }
+        },
+        "original_review": "tests/fixtures/frontier_claims/derivative/review.json",
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 190,
+            "sha256": "sha256:9f0cc0cacb5c7fc13b7d78a5d529f197737fd93f0f10b73f6d28a16658cccdd3"
+          },
+          "route": "ordinary_derivative",
+          "target": {
+            "bytes": 96,
+            "sha256": "sha256:c08547de858fcafb888e1e4e3e9f8885cd377357b5765c330b746748237501cf"
+          }
+        }
+      },
+      "diagnostic": {
+        "authority": "descriptive",
+        "native_reference": {
+          "evaluation_scope": {
+            "bytes": 202,
+            "sha256": "sha256:ec348b8d61d3faff7fe3ec1fe339d262da16acb7553fc7db51b5eaa6c243a4bb"
+          },
+          "high_given_true_reading": "5/8",
+          "kind": "synthetic-frontier-original",
+          "marginal_high": "1/2",
+          "marginal_low": "1/2",
+          "prior_returned_probability": "1/2",
+          "role": "reference-rank-diagnostic"
+        },
+        "original_review": "tests/fixtures/frontier_claims/diagnostic/review.json",
+        "scope": {
+          "candidate": {
+            "bytes": 99,
+            "sha256": "sha256:71df1fc2f4911f81509843417bfae1efb8508b43869b1b7f9fda1f5edf06d7a9"
+          },
+          "output_meaning": {
+            "bytes": 158,
+            "sha256": "sha256:f02a1d72739391e30d489d8a260822ed49c1bdada3d28dc8a21554cbefb05e54"
+          },
+          "route": "diagnostic",
+          "target": {
+            "bytes": 80,
+            "sha256": "sha256:2cc7ea60d0887fca8af2fc44d706045013c40143db38c901de857e377875bb74"
+          }
+        }
+      },
+      "horizon-first-crossing": {
+        "authority": "conditional_mathematics",
+        "native_reference": {
+          "kind": "first_hit",
+          "offset": 1
+        },
+        "original_review": "tests/fixtures/frontier_claims/horizon-first-crossing/review.json",
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 71,
+            "sha256": "sha256:4badcf390317823081d4569ce6db01c85870329b5877cb5ef25e1c5049015926"
+          },
+          "route": "first_transition",
+          "target": {
+            "bytes": 52,
+            "sha256": "sha256:acc271cc4abcad19412f8d9bb94f2af5d30d1b99bd513293ff275d03ba5b4765"
+          }
+        }
+      },
+      "horizon-quarter-history": {
+        "authority": "conditional_mathematics",
+        "native_reference": {
+          "kind": "history",
+          "values": [
+            "1/4",
+            "1/2",
+            "0/1"
+          ]
+        },
+        "original_review": "tests/fixtures/frontier_claims/horizon-quarter-history/review.json",
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 71,
+            "sha256": "sha256:4badcf390317823081d4569ce6db01c85870329b5877cb5ef25e1c5049015926"
+          },
+          "route": "finite_history",
+          "target": {
+            "bytes": 52,
+            "sha256": "sha256:acc271cc4abcad19412f8d9bb94f2af5d30d1b99bd513293ff275d03ba5b4765"
+          }
+        }
+      },
+      "horizon-trimmed-no-hit": {
+        "authority": "conditional_mathematics",
+        "native_reference": {
+          "kind": "first_hit",
+          "offset": null
+        },
+        "original_review": "tests/fixtures/frontier_claims/horizon-trimmed-no-hit/review.json",
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 71,
+            "sha256": "sha256:4badcf390317823081d4569ce6db01c85870329b5877cb5ef25e1c5049015926"
+          },
+          "route": "first_transition",
+          "target": {
+            "bytes": 52,
+            "sha256": "sha256:acc271cc4abcad19412f8d9bb94f2af5d30d1b99bd513293ff275d03ba5b4765"
+          }
+        }
+      },
+      "horizon-uniform-mean": {
+        "authority": "conditional_mathematics",
+        "native_reference": {
+          "kind": "angular_mean",
+          "value": "1/2"
+        },
+        "original_review": "tests/fixtures/frontier_claims/horizon-uniform-mean/review.json",
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 71,
+            "sha256": "sha256:4badcf390317823081d4569ce6db01c85870329b5877cb5ef25e1c5049015926"
+          },
+          "route": "invariant_average",
+          "target": {
+            "bytes": 65,
+            "sha256": "sha256:a11deaf46eb6c464d649d784d34de5c14fa192c68d89d9d9494a1e2af827a2fc"
+          }
+        }
+      },
+      "horizon-zero-orbit": {
+        "authority": "conditional_mathematics",
+        "native_reference": {
+          "kind": "constant_orbit",
+          "value": "0/1"
+        },
+        "original_review": "tests/fixtures/frontier_claims/horizon-zero-orbit/review.json",
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 71,
+            "sha256": "sha256:4badcf390317823081d4569ce6db01c85870329b5877cb5ef25e1c5049015926"
+          },
+          "route": "same_initial_orbit",
+          "target": {
+            "bytes": 50,
+            "sha256": "sha256:4305caf2b750cb81cc21cbe863c0594f4e0a8e837c167b7eda591adc49711ed2"
+          }
+        }
+      },
+      "inference": {
+        "authority": "conditional_mathematics",
+        "native_reference": {
+          "computation": {
+            "kind": "exact"
+          },
+          "estimate": "3/4",
+          "kind": "bayesian",
+          "numeric_radius": "0/1",
+          "query": {
+            "bytes": 80,
+            "sha256": "sha256:2cc7ea60d0887fca8af2fc44d706045013c40143db38c901de857e377875bb74"
+          }
+        },
+        "original_review": "tests/fixtures/frontier_claims/inference/review.json",
+        "scope": {
+          "candidate": {
+            "bytes": 99,
+            "sha256": "sha256:71df1fc2f4911f81509843417bfae1efb8508b43869b1b7f9fda1f5edf06d7a9"
+          },
+          "output_meaning": {
+            "bytes": 158,
+            "sha256": "sha256:f02a1d72739391e30d489d8a260822ed49c1bdada3d28dc8a21554cbefb05e54"
+          },
+          "route": "inference",
+          "target": {
+            "bytes": 80,
+            "sha256": "sha256:2cc7ea60d0887fca8af2fc44d706045013c40143db38c901de857e377875bb74"
+          }
+        }
+      },
+      "qubit-conditional": {
+        "authority": "ideal_instrument",
+        "native_reference": {
+          "claim_probability": "1/2",
+          "outcome_probability": "1/2",
+          "selection_probability": "1/2"
+        },
+        "original_review": "tests/fixtures/frontier_claims/qubit-conditional/review.json",
+        "primary_counts": {
+          "accepted": 2,
+          "positive": 1,
+          "rejected": 1,
+          "unavailable": 1
+        },
+        "primary_rates": {
+          "acceptance": {
+            "lower": "1/2",
+            "upper": "3/4"
+          },
+          "outcome": {
+            "lower": "1/3",
+            "upper": "2/3"
+          }
+        },
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 141,
+            "sha256": "sha256:bb83e54ded629e2d4392e595c8cac5ff5ee02c9d9cf9a760e2109e6de5b5292b"
+          },
+          "route": "ideal_instrument_conditional",
+          "target": {
+            "bytes": 143,
+            "sha256": "sha256:0880af5ce3013f085066e9e0ce4c5b1ee98e310c6f69243cb4c864df96d4f760"
+          }
+        }
+      },
+      "qubit-joint": {
+        "authority": "ideal_instrument",
+        "native_reference": {
+          "claim_probability": "1/4",
+          "outcome_probability": "1/2",
+          "selection_probability": "1/2"
+        },
+        "original_review": "tests/fixtures/frontier_claims/qubit-joint/review.json",
+        "primary_counts": {
+          "accepted": 2,
+          "positive": 1,
+          "rejected": 1,
+          "unavailable": 1
+        },
+        "primary_rates": {
+          "acceptance": {
+            "lower": "1/2",
+            "upper": "3/4"
+          },
+          "outcome": {
+            "lower": "1/4",
+            "upper": "1/2"
+          }
+        },
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 129,
+            "sha256": "sha256:aba6ee64f38d6e649b995b50d66562da59431ffd29e750900ac0e579baf4cf0d"
+          },
+          "route": "ideal_instrument_joint",
+          "target": {
+            "bytes": 137,
+            "sha256": "sha256:8b99ca671dbc1f290fae827e96160c23d5964410e0267e02dc0181b4374e9490"
+          }
+        }
+      },
+      "qubit-no-selected-shots": {
+        "authority": "ideal_instrument",
+        "native_reference": {
+          "claim_probability": "1/2",
+          "outcome_probability": "1/2",
+          "selection_probability": "1/2"
+        },
+        "original_review": "tests/fixtures/frontier_claims/qubit-no-selected-shots/review.json",
+        "primary_counts": {
+          "accepted": 0,
+          "positive": 0,
+          "rejected": 2,
+          "unavailable": 1
+        },
+        "primary_rates": {
+          "acceptance": {
+            "lower": "0/1",
+            "upper": "1/3"
+          },
+          "outcome": null
+        },
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 147,
+            "sha256": "sha256:e494edbd28456805d229368e0a18e7b0a77d0edf9340b94fef73b4b06da5563b"
+          },
+          "route": "ideal_instrument_conditional",
+          "target": {
+            "bytes": 149,
+            "sha256": "sha256:f3d5c032bb862785c5f9ced54c493952bc1c2042a42c6105e588d1198da8d101"
+          }
+        }
+      },
+      "qubit-repeated-z": {
+        "authority": "ideal_instrument",
+        "native_reference": {
+          "claim_probability": "1/1",
+          "outcome_probability": "1/1",
+          "selection_probability": "1/1"
+        },
+        "original_review": "tests/fixtures/frontier_claims/qubit-repeated-z/review.json",
+        "primary_counts": {
+          "accepted": 3,
+          "positive": 3,
+          "rejected": 0,
+          "unavailable": 1
+        },
+        "primary_rates": {
+          "acceptance": null,
+          "outcome": {
+            "lower": "3/4",
+            "upper": "1/1"
+          }
+        },
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 142,
+            "sha256": "sha256:1718aa9b70baee6b714fd6fce50e5a77da65efcf76c92eab01dfa31db55650f3"
+          },
+          "route": "ideal_instrument_unconditional",
+          "target": {
+            "bytes": 185,
+            "sha256": "sha256:d505af91cc0e94e7210d1abc7c9c1415f4641d2fc05615bf4f0115b477b145da"
+          }
+        }
+      },
+      "qubit-rotation": {
+        "authority": "ideal_instrument",
+        "native_reference": {
+          "claim_probability": "1/1",
+          "outcome_probability": "1/1",
+          "selection_probability": "1/1"
+        },
+        "original_review": "tests/fixtures/frontier_claims/qubit-rotation/review.json",
+        "primary_counts": {
+          "accepted": 2,
+          "positive": 2,
+          "rejected": 0,
+          "unavailable": 0
+        },
+        "primary_rates": {
+          "acceptance": null,
+          "outcome": {
+            "lower": "1/1",
+            "upper": "1/1"
+          }
+        },
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 140,
+            "sha256": "sha256:b3c7372cbc458541515d4fdc7d48cd40a830e6456ad93b23df842ec578ce1b03"
+          },
+          "route": "ideal_instrument_unconditional",
+          "target": {
+            "bytes": 178,
+            "sha256": "sha256:64835282e5801f16a9ab69d3cb5ba9c847af5419cf753880804194f7f1fff6e4"
+          }
+        }
+      },
+      "qubit-z-x-z": {
+        "authority": "ideal_instrument",
+        "native_reference": {
+          "claim_probability": "1/2",
+          "outcome_probability": "1/2",
+          "selection_probability": "1/1"
+        },
+        "original_review": "tests/fixtures/frontier_claims/qubit-z-x-z/review.json",
+        "primary_counts": {
+          "accepted": 4,
+          "positive": 2,
+          "rejected": 0,
+          "unavailable": 0
+        },
+        "primary_rates": {
+          "acceptance": null,
+          "outcome": {
+            "lower": "1/2",
+            "upper": "1/2"
+          }
+        },
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 137,
+            "sha256": "sha256:e6701594a6cb9366ea8890ecdd2fbe6ab3e75ae0eb74d8331fb3d661aca0a15e"
+          },
+          "route": "ideal_instrument_unconditional",
+          "target": {
+            "bytes": 180,
+            "sha256": "sha256:f1e50f8a2a4a86b889dcae593e337fd987522419f9effba77a374dcbf1640f94"
+          }
+        }
+      },
+      "relation-cutoff-first": {
+        "authority": "conditional_mathematics",
+        "native_reference": {
+          "kind": "iterated_limit",
+          "value": "1/1"
+        },
+        "original_review": "tests/fixtures/frontier_claims/relation-cutoff-first/review.json",
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 47,
+            "sha256": "sha256:1cfea4661170840cd6caac3e7947d1a2e223eb3a1559849b0cf52fbf14167e38"
+          },
+          "route": "ordered_model_limit",
+          "target": {
+            "bytes": 72,
+            "sha256": "sha256:00a96b9ed98ad6591049a9750fd24ee719be86027638c96db01513f8f7694840"
+          }
+        }
+      },
+      "relation-finite": {
+        "authority": "conditional_mathematics",
+        "native_reference": {
+          "kind": "finite",
+          "value": "1/2"
+        },
+        "original_review": "tests/fixtures/frontier_claims/relation-finite/review.json",
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 47,
+            "sha256": "sha256:1cfea4661170840cd6caac3e7947d1a2e223eb3a1559849b0cf52fbf14167e38"
+          },
+          "route": "finite_model_relation",
+          "target": {
+            "bytes": 57,
+            "sha256": "sha256:a200092b2a6720a089b6160fd80ac0bb7c612edacae07b00585f7dfe87bd49b7"
+          }
+        }
+      },
+      "relation-regulator-first": {
+        "authority": "conditional_mathematics",
+        "native_reference": {
+          "kind": "iterated_limit",
+          "value": "0/1"
+        },
+        "original_review": "tests/fixtures/frontier_claims/relation-regulator-first/review.json",
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 47,
+            "sha256": "sha256:1cfea4661170840cd6caac3e7947d1a2e223eb3a1559849b0cf52fbf14167e38"
+          },
+          "route": "ordered_model_limit",
+          "target": {
+            "bytes": 72,
+            "sha256": "sha256:b6e9ace6504aef4695191f5912a8b64658f9cfdeeb42857502fbd41cf6c5b4ca"
+          }
+        }
+      },
+      "relation-static-feasible": {
+        "authority": "conditional_mathematics",
+        "native_reference": {
+          "kind": "static_solution",
+          "left": "1/2",
+          "right": "1/2"
+        },
+        "original_review": "tests/fixtures/frontier_claims/relation-static-feasible/review.json",
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 66,
+            "sha256": "sha256:ee5bf76010db2e093eeb6de383236b0588054cf6d14725087038937ddcffbd53"
+          },
+          "route": "static_constraint",
+          "target": {
+            "bytes": 58,
+            "sha256": "sha256:7046b361f51200f5a3392778c9ecbb161e330343d34b8476006e2f36480eed72"
+          }
+        }
+      },
+      "relation-static-infeasible": {
+        "authority": "conditional_mathematics",
+        "native_reference": {
+          "kind": "static_infeasible"
+        },
+        "original_review": "tests/fixtures/frontier_claims/relation-static-infeasible/review.json",
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 66,
+            "sha256": "sha256:ee5bf76010db2e093eeb6de383236b0588054cf6d14725087038937ddcffbd53"
+          },
+          "route": "static_constraint",
+          "target": {
+            "bytes": 70,
+            "sha256": "sha256:da7139dbb8c6fc1aaa3143eb2f35bf816ff0be3798fe7331e0d2ab30e0566cd1"
+          }
+        }
+      },
+      "schedule-static-feasible": {
+        "authority": "conditional_mathematics",
+        "native_reference": {
+          "kind": "solution",
+          "left": "1/2",
+          "right": "1/2"
+        },
+        "original_review": "tests/fixtures/frontier_claims/schedule-static-feasible/review.json",
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 71,
+            "sha256": "sha256:a2842d4986436ae9c8f259848c60e6b26155cb1ae858cc12ed96dff55447fa9d"
+          },
+          "route": "static_schedule",
+          "target": {
+            "bytes": 71,
+            "sha256": "sha256:a2842d4986436ae9c8f259848c60e6b26155cb1ae858cc12ed96dff55447fa9d"
+          }
+        }
+      },
+      "schedule-static-infeasible": {
+        "authority": "conditional_mathematics",
+        "native_reference": {
+          "kind": "infeasible"
+        },
+        "original_review": "tests/fixtures/frontier_claims/schedule-static-infeasible/review.json",
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 71,
+            "sha256": "sha256:a2842d4986436ae9c8f259848c60e6b26155cb1ae858cc12ed96dff55447fa9d"
+          },
+          "route": "static_schedule",
+          "target": {
+            "bytes": 71,
+            "sha256": "sha256:a2842d4986436ae9c8f259848c60e6b26155cb1ae858cc12ed96dff55447fa9d"
+          }
+        }
+      },
+      "schedule-temporal-fallback": {
+        "authority": "conditional_mathematics",
+        "native_reference": {
+          "kind": "bounded",
+          "lower": "-21/32",
+          "upper": "45/32"
+        },
+        "original_review": "tests/fixtures/frontier_claims/schedule-temporal-fallback/review.json",
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 89,
+            "sha256": "sha256:e579a1db6e9a26dfd67f77560db3449334328f5bde929238b648585bd4db9a45"
+          },
+          "route": "temporal_schedule",
+          "target": {
+            "bytes": 62,
+            "sha256": "sha256:142f5c444276b526fde8ccf57b115fa77bc2c9213889b9f8239782c5088cebf4"
+          }
+        }
+      },
+      "schedule-temporal-incomplete": {
+        "authority": "conditional_mathematics",
+        "native_reference": {
+          "kind": "incomplete"
+        },
+        "original_review": "tests/fixtures/frontier_claims/schedule-temporal-incomplete/review.json",
+        "scope": {
+          "candidate": {
+            "bytes": 117,
+            "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb"
+          },
+          "output_meaning": {
+            "bytes": 89,
+            "sha256": "sha256:e579a1db6e9a26dfd67f77560db3449334328f5bde929238b648585bd4db9a45"
+          },
+          "route": "temporal_schedule",
+          "target": {
+            "bytes": 62,
+            "sha256": "sha256:142f5c444276b526fde8ccf57b115fa77bc2c9213889b9f8239782c5088cebf4"
+          }
+        }
+      }
+    },
+    "positive_path_count": 405,
+    "scoped_diagnostic_sha256": {
+      "w44-frontier-claim-controls.log": "sha256:a86411c96e25bfc09c2ea9fb4d2a948028ecc1e57b4a7f18d05deee190592e74",
+      "w44-frontier-claims-fixture.log": "sha256:c9df6d3a2f7529a57c4834b214562bcb90ace6db0fe0c9510e100cdce85d399a",
+      "w44-frontier-qubit-fixture.log": "sha256:95cb8faf3ec4f5172c245737d1b7f4c0b76f03d6e880f9fdd2a6ed479fa110d0"
+    },
+    "source_pins": {
+      "lean/GeoLean/Language/V1/QubitClaims.lean": {
+        "bytes": 18233,
+        "sha256": "sha256:0fd684ce67a12ea975021601cb735221feb771afbae8f2a1b7585b737b2be69e"
+      },
+      "lean/GeoLean/Scientific/QubitInstrument.lean": {
+        "bytes": 8277,
+        "sha256": "sha256:ad74aed6042585b81a12b19d7b12062b4980143a79ef652c30fd408afa7c7582"
+      },
+      "lean/GeoLean/Statistics/FrontierClaim.lean": {
+        "bytes": 8966,
+        "sha256": "sha256:f8fe9068d8becaf3e190e3a6497c5b857891ac4c645dbe803612a161e0a98baf"
+      },
+      "lean/GeoLean/Statistics/FrontierDerivative.lean": {
+        "bytes": 4222,
+        "sha256": "sha256:10701f878e9d9bb045779d6edb86db776216068da8bfd28c8bc0a88fb8edfcab"
+      },
+      "lean/GeoLean/Statistics/FrontierHorizon.lean": {
+        "bytes": 4450,
+        "sha256": "sha256:9d305db3d525ba0e6a73996a749c07d3f1c69825d2014faa20af852e30b006d8"
+      },
+      "lean/GeoLean/Statistics/FrontierInference.lean": {
+        "bytes": 6522,
+        "sha256": "sha256:d68a64aeffb02bbd5acb997e1504f6bb7fb6862c6950a0f188a840f9cd41f578"
+      },
+      "lean/GeoLean/Statistics/FrontierModelRelation.lean": {
+        "bytes": 3998,
+        "sha256": "sha256:f11b45c36fa7c5dfc7a891c660c5ac200e143857b4f8d66e190d40c8f04eff4d"
+      },
+      "lean/GeoLean/Statistics/FrontierQubitShots.lean": {
+        "bytes": 9658,
+        "sha256": "sha256:105e3d459bad1d576d539aa77266ff8f4d604b9f94be7f72cf05c6af104693fe"
+      },
+      "lean/GeoLean/Statistics/FrontierQubitSource.lean": {
+        "bytes": 15624,
+        "sha256": "sha256:43fe6f7250786b295eed82821a8a2ebb881554467551162f0ff95a21bdfe8dc9"
+      },
+      "lean/GeoLean/Statistics/FrontierSchedule.lean": {
+        "bytes": 5297,
+        "sha256": "sha256:c906aa5f1a4fd0047487ea4e3d35c1964ff2bf4390d4ad4eac63fb436712eefd"
+      },
+      "tests/lean/accept/FrontierClaimControls.lean": {
+        "bytes": 20774,
+        "sha256": "sha256:aac1969c07fa563d3a5f7513377c4e4738ccca109671697da6554543d78df361"
+      },
+      "tests/lean/accept/FrontierClaims.lean": {
+        "bytes": 16589,
+        "sha256": "sha256:47efe6938c388f38da5c2c6a22016f95085d48f3634adaeb2d8515d9cebc73b8"
+      },
+      "tests/lean/accept/FrontierQubit.lean": {
+        "bytes": 6383,
+        "sha256": "sha256:e639ca54fd6933cb85a026c63d9a0e8c27b33a9d6ebefcd84f11a7067ed74650"
+      }
+    },
+    "standalone_scope": "Exact original pure reference evidence with both compiled producer/reference profiles and conditional scientific premises.",
+    "task": "GL-W44-LANG01-FRONTIER-LOCAL-AUDIT"
   },
   "frontier_original_long_horizon": {
     "audit": {
