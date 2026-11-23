@@ -2763,9 +2763,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-A02-CHANGE-03` uses GL-W46-A02-CHANGE-02. The exact
   intersection keeps its two decisive original source identities and
   can prove contradiction using only that sourced pair.
-- `GL-W46-A02-CHANGE-04` uses GL-W46-A02-CHANGE-03. Check an
-  immutable required roster, retain missing originals as open and
-  preserve an established contradiction even in a partial world.
+- `GL-W46-A02-CHANGE-04` uses GL-W46-A02-CHANGE-03. The exact
+  world roster keeps missing observations open and retains a proved
+  contradiction even with a missing reading. A complete compatible
+  result supplies a real bias under the selected premises.
+- `GL-W46-A02-CHANGE-05` uses GL-W46-A02-CHANGE-04. Aggregate every
+  required world. Block on known contradictions and keep omitted proof
+  scope open.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

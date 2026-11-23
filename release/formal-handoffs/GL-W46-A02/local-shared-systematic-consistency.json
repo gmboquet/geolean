@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-A02-CHANGE-03"
+      "GL-W46-A02-CHANGE-04"
     ],
-    "exit_evidence": "A scoped exact world result with constructive compatible case, typed witnessed contradiction and explicit missing inputs.",
-    "procedure": "Check a nonempty immutable reading roster with each adopted original present or explicitly missing. Keep incomplete compatibility open. Let an established conflicting pair reject even when another required reading is missing, and prove both decision implications.",
-    "source": "lean/GeoLean/Validation/SharedBiasWorld.lean",
-    "task": "GL-W46-A02-CHANGE-04"
+    "exit_evidence": "A nonvacuous world-family report, theorem blocking every known contradictory branch, and explicit absent-world scope.",
+    "procedure": "Check the exact required-world roster and keep missing world proofs open. Retain any established contradiction and prohibit a complete conditional pass unless every enrolled world has all of its observations and a common bias.",
+    "source": "lean/GeoLean/Validation/SharedBiasPortfolio.lean",
+    "task": "GL-W46-A02-CHANGE-05"
   },
   "decisive_original_sources": {
     "audit": {
@@ -100,6 +100,47 @@
     "task": "GL-W46-A02-CHANGE-02"
   },
   "format": "geolean-local-development-handoff/1",
+  "required_world_decisions": {
+    "audit": {
+      "GeoLean.Validation.SharedBiasWorld.Certificate.compatible": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.SharedBiasWorld.Certificate.contradiction": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.SharedBiasWorld.outcome_open_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "eb34faf179719ea05fd88db05d791259389dace2",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46SharedBiasWorld.olean PROJECT/lean/GeoLean/Validation/SharedBiasWorld.lean",
+    "compiled_object_sha256": "sha256:df7998819f612056ad2d6d7846cfbcb963cf474ef1bccca87a30b02f01688b33",
+    "depends_on": [
+      "GL-W46-A02-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Validation/SharedBiasWorld.lean",
+    "source_sha256": "sha256:09569bf3e7dbf76e0362c6bb96e132bf60b3eaf8a94393280e67f820f4c115b4",
+    "statement": "The required observation roster is exact, nonempty and digest-unique. Missing rows remain explicit. Incomplete consistent scope remains open, while a sourced contradiction rejects even when other evidence is missing. Complete conditional compatibility yields a real shared bias satisfying every retained reading and calibrated limit.",
+    "task": "GL-W46-A02-CHANGE-04"
+  },
   "scope": {
     "contract": "geolean-shared-systematic-consistency/1",
     "method": "Project each observation onto the permissible bias interval under an explicit model and residual assumption. Intersect all intervals with the adopted calibration bounds. Derive a witnessed contradiction when the intersection is empty. Keep empirically unconfirmed compatibility or missing worlds open.",
