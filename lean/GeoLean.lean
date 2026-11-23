@@ -104,7 +104,7 @@ import GeoLean.Validation.QuantitativeValidationSource
 import GeoLean.Validation.RegisteredAllowanceReplay
 import GeoLean.Validation.CoDatumFloodReplay
 import GeoLean.Validation.DatedControlHorizonSource
-import GeoLean.Validation.DatedControlProjection
+import GeoLean.Validation.DatedControlMechanismProjection
 import GeoLean.UQ.GuardedSource
 import GeoLean.UQ.CoupledFlowCalculus
 import GeoLean.Language.V1.CompilerIteration
