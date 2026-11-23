@@ -2859,9 +2859,11 @@ formal consumers and preserve original theorem statements and provenance.
   independent physical transfer supplies the scoped correction radius.
 - `GL-W46-A04-CHANGE-07` uses GL-W46-A04-CHANGE-06. Reopen the
   same-law original empirical risk, event and witness records.
-- `GL-W46-A04-CHANGE-08` uses GL-W46-A04-CHANGE-07. Check the selected
-  covariance against exact nonnegative Gram factors and preserve all
-  signed terms in the correlated contrast variance.
+- `GL-W46-A04-CHANGE-08` uses GL-W46-A04-CHANGE-07. The rational
+  Gram witness proves the covariance positive semidefinite, including
+  singular cases, and gives the exact correlated contrast variance.
+- `GL-W46-A04-CHANGE-09` uses GL-W46-A04-CHANGE-08. Bind the moment
+  data and Gram factors to the selected original study, release and law.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

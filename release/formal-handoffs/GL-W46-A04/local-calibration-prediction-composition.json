@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-A04-CHANGE-07"
+      "GL-W46-A04-CHANGE-08"
     ],
-    "exit_evidence": "A positive semidefinite covariance proof including the singular case and an exact conditional variance projection.",
-    "procedure": "Derive a checked rational covariance from exact nonnegative Gram factors. Reconstruct the signed paired contrast variance, including both bias cross terms and the calibration-prediction covariance, and connect it to the interpreted joint law.",
-    "source": "lean/GeoLean/Validation/CalibrationPredictionMoments.lean",
-    "task": "GL-W46-A04-CHANGE-08"
+    "exit_evidence": "An original-byte moment certificate with exact study, release and law scope and typed refused factor controls.",
+    "procedure": "Reopen the exact original selected covariance and Gram factors on the original study identity and joint law. Verify original provenance and the signed variance arithmetic before admitting the numerical projection.",
+    "source": "lean/GeoLean/Validation/CalibrationPredictionMomentSource.lean",
+    "task": "GL-W46-A04-CHANGE-09"
   },
   "exact_reopened_study_and_payload_partition": {
     "audit": {
@@ -283,5 +283,46 @@
     "statement": "The calibrated and predicted residuals retain the same draw of shared bias with two signed loadings. The paired contrast variance keeps their covariance and both cross terms involving bias. Equal loadings cancel the common bias exactly while retaining residual correlation.",
     "task": "GL-W46-A04-CHANGE-01"
   },
-  "task": "GL-W46-A04-SCOPE"
+  "task": "GL-W46-A04-SCOPE",
+  "verified_rational_covariance_and_exact_variance": {
+    "audit": {
+      "GeoLean.Validation.CalibrationPredictionMoments.Meaning.contrast_variance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionMoments.Moments.variance_nonnegative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionMoments.gram_nonnegative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a7dabae6b80ab74ff38a68b9350b757054fe6708",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CalibrationPredictionMoments.olean PROJECT/lean/GeoLean/Validation/CalibrationPredictionMoments.lean",
+    "compiled_object_sha256": "sha256:e89f652e13e803b28398c99115c55758d1c75c44a0b585d423777df458796ea0",
+    "depends_on": [
+      "GL-W46-A04-CHANGE-07"
+    ],
+    "source": "lean/GeoLean/Validation/CalibrationPredictionMoments.lean",
+    "source_sha256": "sha256:510b82f585094cdf59936b6c7b2b88cad89c798dcf3edf2848fb080cf277a4b0",
+    "statement": "Nonnegative rational Gram factors reproduce all six independent covariance entries. The real quadratic form is nonnegative even for singular covariance. An interpretation of the exact loadings, bias, sampling residuals and joint moments gives the same computed contrast variance.",
+    "task": "GL-W46-A04-CHANGE-08"
+  }
 }
