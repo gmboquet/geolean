@@ -3307,6 +3307,10 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI02-CHANGE-33` uses GL-W46-SCI02-CHANGE-29 and
   GL-W46-SCI02-CHANGE-32. Bind both sharp posterior bands to the
   calibrated original packet and enclose its registered posterior.
+- `GL-W46-SCI02-CHANGE-34` uses GL-W46-SCI02-CHANGE-31 and
+  GL-W46-SCI02-CHANGE-33. Decide the target comparison with one half
+  on the positive-conditioning band and prove its uniform or witnessed
+  status with exact original endpoint evidence.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

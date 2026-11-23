@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageCalibratedPosterior
+import GeoLean.Validation.AssemblageOriginalPosteriorBand
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -356,6 +356,7 @@ private inductive LineageResult
   | calibrated (support : ℚ × ℚ) (conditioning : ℚ)
   | likelihoodEndpoints (lower upper : LikelihoodPoint)
   | conditioning (scope : ConditioningScope)
+  | posteriorBand (target alternative : ℚ × ℚ) (registered : List ℚ)
   | calibrationRejected (reason : CalibratedOriginalFailure)
   deriving DecidableEq
 
@@ -369,6 +370,7 @@ private inductive ReferenceAnalysis
   | calibrated
   | likelihood
   | conditioning
+  | posteriorBand
 
 private inductive AncestryControl
   | exact
@@ -692,7 +694,7 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
                                     constraint.counts, constraint.probabilityBand)
                                 return .eventBatch (calibrationPerBoundRisk result.plan.val.risk batch.events.length)
                                   events batch.incompatibleIds
-                          | some .calibrated | some .likelihood | some .conditioning =>
+                          | some .calibrated | some .likelihood | some .conditioning | some .posteriorBand =>
                             match checkCalibratedOriginal closure with
                             | .error reason => return .calibrationRejected reason
                             | .ok calibrated =>
@@ -703,6 +705,10 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
                               | some .conditioning =>
                                 let points := calibrated.likelihoodEndpoints
                                 return .conditioning (conditioningScope points.1 points.2)
+                              | some .posteriorBand =>
+                                let band := calibrated.posteriorBand
+                                return .posteriorBand band.target band.alternative
+                                  (replay.result.histories.map HistoryResult.posterior)
                               | _ => return .calibrated calibrated.batch.mixtureSupport replay.result.conditioningMass
                           | none =>
                             let snapshot := joined.rows.map fun row =>
@@ -940,6 +946,17 @@ private def posteriorStudyReplay (observed : String) (assayText : String := assa
   | _ => false)
 #guard decide (targetPosteriorBounds ⟨0, 0, 0, 0, 0⟩ ⟨1, 0, 0, 0, 0⟩ = none)
 
+#guard decide (calibrationStudyReplay .exact .posteriorBand (some ("0/1", "1/1")) "negative" =
+  some (.posteriorBand (7 / 20, 5 / 12) (7 / 12, 13 / 20) [37 / 92, 55 / 92]))
+#guard decide (calibrationStudyReplay .replicatedPositive .posteriorBand (some ("0/1", "7171/8192")) "negative" =
+  some (.posteriorBand (7 / 20, 78857 / 192524) (113667 / 192524, 13 / 20) [37 / 92, 55 / 92]))
+#guard decide (calibrationStudyReplay .exact .posteriorBand (some ("0/1", "1/1")) "positive" zeroLowerAssay =
+  some (.posteriorBand (3 / 4, 3 / 4) (1 / 4, 1 / 4) [3 / 4, 1 / 4]))
+#guard decide (calibrationStudyReplay .exact .posteriorBand (some ("0/1", "1/1")) "unknown" =
+  some (.posteriorBand (1 / 2, 1 / 2) (1 / 2, 1 / 2) [1 / 2, 1 / 2]))
+#guard decide (calibrationStudyReplay .exact .posteriorBand =
+  some (.calibrationRejected (.staleSupport (1 / 2, 7 / 8) (0, 1))))
+
 #guard decide (upperTailNumerator 3 2 2 3 = 44)
 #guard decide (upperTail 3 0 2 3 = 1)
 #guard decide (upperTail 0 0 2 3 = 1 ∧ upperTail 0 1 2 3 = 0)
@@ -1135,5 +1152,9 @@ private def calibrationRiskSnapshot (assay : Assay) : List ℕ × ℚ :=
 #print axioms targetPosteriorBounds_attained
 #print axioms LikelihoodPoint.interpolate_conditioning
 #print axioms targetPosteriorBounds_sound
+#print axioms OriginalPosteriorBand.encloses
+#print axioms CheckedCalibratedOriginal.posteriorBand
+#print axioms CheckedCalibratedOriginal.posterior_enclosed
+#print axioms CheckedCalibratedOriginal.registered_posterior_enclosed
 
 end GeoLean.AssemblageObservationCoarseningFixture
