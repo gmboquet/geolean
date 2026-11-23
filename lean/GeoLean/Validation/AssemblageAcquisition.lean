@@ -33,10 +33,18 @@ def decodeAcquisition (taxa : List String) (value : Value) : Option Acquisition 
     ← Fields.field? fields "event" >>= identifier?, ← Fields.field? fields "effort" >>= Fields.natural? (2 ^ 63 - 1),
     ← Fields.field? fields "calls" >>= decodeCalls taxa true, ← Fields.field? fields "genealogy" >>= digest?⟩
 
-def Acquisition.Supports (reading : Acquisition) (packet : Packet) (assay : SourceIndex) : Prop :=
+def Acquisition.AtAssay (reading : Acquisition) (response : Assay) (assay : SourceIndex) : Prop :=
   reading.assay = assay.digest ∧
-    packet.assay.sources[0]? = some reading.opportunity ∧ packet.assay.sources[3]? = some reading.method ∧
-    reading.association = "in-situ-at-deposition" ∧ reading.effort = 1 ∧
+    response.sources[0]? = some reading.opportunity ∧ response.sources[3]? = some reading.method ∧
+    reading.association = "in-situ-at-deposition" ∧ reading.effort = 1
+
+instance (reading : Acquisition) (response : Assay) (assay : SourceIndex) :
+    Decidable (reading.AtAssay response assay) := by
+  unfold Acquisition.AtAssay
+  infer_instance
+
+def Acquisition.Supports (reading : Acquisition) (packet : Packet) (assay : SourceIndex) : Prop :=
+  reading.AtAssay packet.assay assay ∧
     reading.sample = packet.observation.sample ∧ reading.family = packet.observation.family ∧
     reading.event = packet.observation.event ∧ reading.calls = packet.observation.calls ∧
     reading.genealogy = packet.observation.genealogy
@@ -115,14 +123,14 @@ theorem CheckedAcquisition.original_support {selection packetOriginal evidence l
     checked.reading.val.association = "in-situ-at-deposition" ∧ checked.reading.val.effort = 1 ∧
       checked.reading.val.calls = replay.decoded.val.observation.calls ∧
       checked.reading.val.genealogy = replay.decoded.val.observation.genealogy :=
-  ⟨checked.supports.2.2.2.1, checked.supports.2.2.2.2.1, checked.supports.2.2.2.2.2.2.2.2⟩
+  ⟨checked.supports.1.2.2.2.1, checked.supports.1.2.2.2.2, checked.supports.2.2.2.2⟩
 
 theorem CheckedAcquisition.original_assay {selection packetOriginal evidence limits}
     {replay : CheckedOriginalReplay selection packetOriginal evidence limits} {assayPin assayOriginal}
     (checked : CheckedAcquisition replay assayPin assayOriginal) :
     assayOriginal.Binds assayPin ∧ checked.reading.val.assay = assayPin.digest ∧
       Canonical.normalize checked.assay.val = Canonical.normalize checked.inline_assay.val :=
-  ⟨checked.exact_assay, checked.supports.1, checked.same_assay⟩
+  ⟨checked.exact_assay, checked.supports.1.1, checked.same_assay⟩
 
 #print axioms CheckedAcquisition.original_support
 #print axioms CheckedAcquisition.original_assay

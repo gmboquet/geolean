@@ -1,10 +1,11 @@
-import GeoLean.Validation.AssemblageObservationRegister
+import GeoLean.Validation.AssemblageObservationLineage
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
 
 open GeoLean.General.AssemblageLikelihoodSource
 open GeoLean.Validation.AssemblageObservation
 open GeoLean.Validation.SharedBiasOriginals (Document)
+open GeoLean.General (SourceIndex)
 
 private def paths : List TaphonomicPath := [
   ⟨1, 1, [.positive, .negative], 1 / 2, 1 / 4⟩,
@@ -227,12 +228,15 @@ private inductive RegistrationResult
   | rejected (reason : ObservationRegisterFailure)
   deriving DecidableEq
 
+private def fixtureRegister (text : String) (assayPin : SourceIndex) (limits : GeoLean.Wire.Limits) :=
+  let original := measured "f" text
+  let chronology := (measured "e" "selected chronology").measured
+  checkObservationRegister ⟨original.measured, chronology, assayPin⟩ original limits
+
 private def registeredReplay (originalRegister : String) : Option RegistrationResult := do
   let result ← withAcquisition "positive" (acquisitionOriginal "positive") assayOriginal
     fun {_ _ _ limits} _ {assayPin _} acquisition => do
-      let original := measured "f" originalRegister
-      let chronology := (measured "e" "selected chronology").measured
-      let register ← checkObservationRegister ⟨original.measured, chronology, assayPin⟩ original limits
+      let register ← fixtureRegister originalRegister assayPin limits
       let joined ← registerAcquisition register acquisition
       return joined.record.role
   let registration ← result.toOption
@@ -257,6 +261,61 @@ private def registeredReplay (originalRegister : String) : Option RegistrationRe
   some (.rejected .registeredIdentityMismatch))
 #guard decide (registeredReplay ((registerOriginal "withheld").replace "sha256:000000000000000000000000000000000000000000000000000000000000000e" "sha256:000000000000000000000000000000000000000000000000000000000000000b") =
   some (.rejected .registerScopeMismatch))
+
+private inductive LineageControl
+  | exact
+  | missing
+  | reordered
+  | reusedGenealogy
+  | foreignGenealogy
+  | changedActiveReading
+  | exposedSource
+  | exposedFamily
+
+private inductive LineageResult
+  | admitted (roles : List ObservationRole) (withheldFamilies : List String)
+  | rejected (reason : LineageFailure)
+  deriving DecidableEq
+
+private def lineageReplay (check : LineageControl) : Option LineageResult := do
+  let heldText := acquisitionOriginal "positive"
+  let held : AcquisitionOriginals := ⟨measured "6" heldText, measured "7" "held specimen genealogy"⟩
+  let fittingGenealogy := match check with
+    | .reusedGenealogy => held.genealogy
+    | _ => measured "b" "fitting specimen genealogy"
+  let fittingText := (((acquisitionOriginal "negative").replace "held-specimen" "fit-specimen").replace
+    "held-deposit" "fit-deposit").replace "sampled-contact" "fit-contact"
+  let fitting : AcquisitionOriginals :=
+    ⟨measured "d" (fittingText.replace "sha256:0000000000000000000000000000000000000000000000000000000000000007" fittingGenealogy.measured.digest), fittingGenealogy⟩
+  let originals := match check with
+    | .missing => [fitting]
+    | .reordered => [held, fitting]
+    | .foreignGenealogy => [fitting, {held with genealogy := fitting.genealogy}]
+    | .changedActiveReading =>
+      [fitting, {held with acquisition := measured "6" (acquisitionOriginal "unknown")}]
+    | _ => [fitting, held]
+  let exposure : ObservationExposure := match check with
+    | .exposedSource => ⟨[held.genealogy.measured], []⟩
+    | .exposedFamily => ⟨[], ["held-deposit"]⟩
+    | _ => ⟨[], []⟩
+  let result ← withAcquisition "positive" heldText assayOriginal
+    fun {_ _ _ limits} _ {assayPin _} acquisition => do
+      let register ← (fixtureRegister (registerOriginal "withheld") assayPin limits).toOption
+      let selected ← (registerAcquisition register acquisition).toOption
+      match checkObservationLineage selected originals exposure with
+      | .error reason => return LineageResult.rejected reason
+      | .ok checked =>
+        return .admitted (checked.checked.rows.map fun row => row.record.role) (withheldFamilies checked.checked.rows)
+  result.toOption.join
+
+#guard decide (lineageReplay .exact = some (.admitted [.fit, .withheld] ["held-deposit"]))
+#guard decide (lineageReplay .missing = some (.rejected .rosterMismatch))
+#guard decide (lineageReplay .reordered = some (.rejected (.acquisitionMismatch "fit-specimen")))
+#guard decide (lineageReplay .reusedGenealogy = some (.rejected .reusedOriginal))
+#guard decide (lineageReplay .foreignGenealogy = some (.rejected (.genealogyMismatch "held-specimen")))
+#guard decide (lineageReplay .changedActiveReading = some (.rejected .activeAcquisitionMismatch))
+#guard decide (lineageReplay .exposedSource = some (.rejected .withheldSourceExposure))
+#guard decide (lineageReplay .exposedFamily = some (.rejected .withheldFamilyExposure))
 
 #print axioms callsMatch_exact
 #print axioms observed_unreported
@@ -286,5 +345,7 @@ private def registeredReplay (originalRegister : String) : Option RegistrationRe
 #print axioms CheckedAcquisition.original_assay
 #print axioms CheckedObservationRegister.fit_enrolled
 #print axioms RegisteredAcquisition.exact_source
+#print axioms CheckedObservationLineage.withheld_disjoint
+#print axioms CheckedObservationLineage.active_enrolled
 
 end GeoLean.AssemblageObservationCoarseningFixture

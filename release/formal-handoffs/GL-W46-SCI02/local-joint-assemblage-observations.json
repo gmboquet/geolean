@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-06"
+      "GL-W46-SCI02-CHANGE-07"
     ],
-    "exit_evidence": "A checked whole-roster original lineage and explicit separation of withheld custody. Shared genealogy and crossed role originals reject. The opaque original genealogy still requires authenticated specimen and crop ancestry where the producer supplies that evidence.",
-    "procedure": "Reopen every registered acquisition and its measured original genealogy. Check the complete ordered roster against the same assay and acquisition support, and compare genealogy, acquisition source and deposit-family identities across fit, tuned and withheld roles and selected exposed originals. Prove the exact roster and the withheld disjointness implication.",
-    "source": "lean/GeoLean/Validation/AssemblageObservationLineage.lean",
-    "task": "GL-W46-SCI02-CHANGE-07"
+    "exit_evidence": "Conditional disjointness under exact approved specimen, crop and site ancestry, with same-parent crop leakage detected even when individual acquisition and genealogy digests differ.",
+    "procedure": "Add a separately selected typed specimen-ancestry warrant for the original genealogy roster. Bind every entry to its measured acquisition and genealogy roots and retain the registered sample and deposit. Verify that withheld rows have no shared authenticated specimen, image crop parent or site root with fitting, tuned or known exposed sources. Keep opaque genealogy and actual host authentication as explicit premises.",
+    "source": "lean/GeoLean/Validation/AssemblageSpecimenAncestry.lean",
+    "task": "GL-W46-SCI02-CHANGE-08"
   },
   "format": "geolean-local-development-handoff/1",
   "normalized_original_assay_response": {
@@ -289,6 +289,63 @@
     "source_sha256": "sha256:4fd650e5b4100fd38935af5a0465657efe5ee78df862ebdbbb4bcf39a1fd8d90",
     "statement": "The admitted historical fossil acquisition is found in the exact measured evidence roster. The separately selected assay must match the full canonical embedded original. The original reading binds the selected classifier, opportunity, in-situ deposition association, unit effort, specimen, family, event, calls and genealogy.",
     "task": "GL-W46-SCI02-CHANGE-05"
+  },
+  "original_observation_lineage": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.CheckedObservationLineage.active_enrolled": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.CheckedObservationLineage.withheld_disjoint": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "4c9e715b96c65999e2de1d91c88d021ebb476a0f",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageObservationLineage.olean PROJECT/lean/GeoLean/Validation/AssemblageObservationLineage.lean",
+    "compiled_object_sha256": "sha256:90021f5fb77eebfa91b81ca63c23a8d5222853dfa0a692aca3a42a8d1d75ad2f",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-06"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:d946eb51c142632717b287e18667bdcd7ddc5732511b69ff53d447f864042022",
+      "diagnostic_sha256": "sha256:7101d34c2ed6983a655d7f764108a561282b8e799810ff3e9b2991c8f3be202d",
+      "new_cases": [
+        "original whole roster",
+        "missing and reordered originals",
+        "shared and substituted genealogy",
+        "changed active acquisition bytes",
+        "exposed source and deposit family"
+      ],
+      "passed_controls": 60,
+      "printed_audits": 30,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:2af355dc997fce9c91e73e83b9895993e7ab4eba73ae38dfc348096abe24a887"
+    },
+    "shared_support_sources": {
+      "lean/GeoLean/Validation/AssemblageAcquisition.lean": {
+        "compiled_object_sha256": "sha256:20ab0c0144d662d5b7c65e88e187caa7f72e7ec3121195ed5e0938b9c024c4c9",
+        "sha256": "sha256:c1739acaa0eb3af66d53e44ec87bc6847230fa515c8e53f1351ca0f12256b260"
+      },
+      "lean/GeoLean/Validation/AssemblageObservationRegister.lean": {
+        "compiled_object_sha256": "sha256:6bb338326d7e38e36c28ff8ccd7d76fa159ae5098bee638ffeb330a5becd0304",
+        "sha256": "sha256:b10d9754fc4723c0af3c03f6067003ede37fc1e05d41d9ee5b5055dd6fcdff7b"
+      }
+    },
+    "source": "lean/GeoLean/Validation/AssemblageObservationLineage.lean",
+    "source_sha256": "sha256:f47918b044b17466f6163b3dd45467c9420535ca1f1a9664cee2193fcf90e275",
+    "statement": "The entire registered observation roster reopens exact acquisitions and opaque measured genealogy originals on the same assay support. The active acquisition retains the exact measured identity and bytes. Withheld acquisition and genealogy digests are disjoint from fitting, tuned, known packet and selected exposed sources, and withheld deposit families are disjoint from calibration and exposed families.",
+    "task": "GL-W46-SCI02-CHANGE-07"
   },
   "original_packet_evidence_binding": {
     "audit": {

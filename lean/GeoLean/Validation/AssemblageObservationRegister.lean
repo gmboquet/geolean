@@ -138,7 +138,7 @@ theorem RegisteredAcquisition.exact_source {registerSelection registerOriginal l
       registered.record.family = replay.decoded.val.observation.family ∧
       registered.record.event = replay.decoded.val.observation.event := by
   obtain ⟨source, sample, family, event⟩ := registered.exact_identity
-  obtain ⟨_, _, _, _, _, exactSample, exactFamily, exactEvent, _, _⟩ := acquisition.supports
+  obtain ⟨_, exactSample, exactFamily, exactEvent, _, _⟩ := acquisition.supports
   exact ⟨source.trans acquisition.exact_source, sample.trans exactSample, family.trans exactFamily, event.trans exactEvent⟩
 
 #print axioms CheckedObservationRegister.fit_enrolled
