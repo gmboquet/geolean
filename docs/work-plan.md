@@ -3220,9 +3220,14 @@ formal consumers and preserve original theorem statements and provenance.
   genealogy roster. Refuse shared specimen, image crop and site roots,
   including a shared crop parent with distinct acquisition files.
 - `GL-W46-SCI02-CHANGE-09` uses GL-W46-SCI02-CHANGE-08. Reopen the
-  selected calibration plan and register. Bind the exact assay, regime,
-  risk, precision, trial and three-stream roster and check reference
-  families and originals against the observation custody scope.
+  exact calibration plan and register, including the selected assay,
+  regime, risk, precision and original trial and stream rosters. Check
+  reference-family and source separation from observation custody.
+- `GL-W46-SCI02-CHANGE-10` uses GL-W46-SCI02-CHANGE-09. Decode each
+  original reference, taphonomy and classification stream at its exact
+  pinned method and admitted trial support. Preserve unit opportunity,
+  nullable physical masks, unknown and unreported calls and upstream
+  originals.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

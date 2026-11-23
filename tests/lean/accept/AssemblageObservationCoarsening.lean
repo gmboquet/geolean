@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageSpecimenAncestry
+import GeoLean.Validation.AssemblageReferenceRegistration
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -176,14 +176,25 @@ private inductive AcquisitionResult
   | rejected (reason : AcquisitionFailure)
   deriving DecidableEq
 
+private structure ReferenceFixtureInput where
+  families : List String
+  plan : Document
+  register : Document
+
 private def withAcquisition {α : Type} (call originalReading originalAssay : String)
     (project : ∀ {selection packet evidence limits}
       (replay : CheckedOriginalReplay selection packet evidence limits) {assayPin assayOriginal},
-      CheckedAcquisition replay assayPin assayOriginal → α) :
+      CheckedAcquisition replay assayPin assayOriginal → α) (reference : Option ReferenceFixtureInput := none) :
     Option (Except AcquisitionFailure α) := do
-  let packet := measured "a" (packetOriginal call "negative")
+  let packetText := packetOriginal call "negative"
+  let packet := measured "a" (match reference with
+    | none => packetText
+    | some input => packetText.replace "[\"training-deposit\"]" (toJson input.families).compress)
   let assay := measured "c" originalAssay
   let evidence := sourceDocuments.modify 5 (fun _ => measured "6" originalReading)
+  let evidence := match reference with
+    | none => evidence
+    | some input => (evidence.modify 7 (fun _ => input.plan)).modify 8 (fun _ => input.register)
   let replay ← (checkOriginalReplay (selectOriginal packet evidence) packet evidence {bytes := 65536}).toOption
   return (checkAcquisition replay assay.measured assay).map (project replay)
 
@@ -279,6 +290,8 @@ private inductive LineageResult
   | rejected (reason : LineageFailure)
   | ancestryAdmitted (n : ℕ)
   | ancestryRejected (reason : AncestryFailure)
+  | referenceAdmitted (risk : ℚ) (bits : ℕ) (trials : List ReferenceKind)
+  | referenceRejected (reason : ReferenceRegistrationFailure)
   deriving DecidableEq
 
 private inductive AncestryControl
@@ -318,7 +331,42 @@ private def ancestryOriginal (fitting held : AcquisitionOriginals) (check : Ance
   measured "0" (Json.mkObj [("format", .str "geolean-assemblage-specimen-ancestry/1"),
     ("register", pinValue register), ("entries", .arr entries), ("exposed_roots", .arr exposed)]).compress
 
-private def lineageReplay (check : LineageControl) (ancestry : Option AncestryControl := none) :
+private inductive ReferenceControl
+  | exact
+  | wrongAssay
+  | foreignRegime
+  | foreignPlan
+  | wrongPrecision
+  | missingFamily
+  | duplicateTrial
+  | reusedGenealogy
+  | exposedGenealogy
+  | exposedFamily
+  deriving DecidableEq
+
+private def referenceInput (check : ReferenceControl) : ReferenceFixtureInput :=
+  let referenceFamily := if check = .exposedFamily then "fit-deposit" else "training-deposit"
+  let family := if check = .missingFamily then "omitted-deposit" else referenceFamily
+  let referenceGenealogy := if check = .exposedGenealogy then (measured "7" "held specimen genealogy").measured
+    else ancestryRoot "7"
+  let blankGenealogy := if check = .reusedGenealogy then referenceGenealogy else ancestryRoot "8"
+  let trial (name family kind : String) (genealogy : SourceIndex) :=
+    Json.mkObj [("trial", .str name), ("family", .str family), ("kind", .str kind), ("genealogy", .str genealogy.digest)]
+  let plan := Json.mkObj [("format", .str "scicert-joint-fossil-reference-plan/1"),
+    ("assay", .str (if check = .wrongAssay then "sha256:000000000000000000000000000000000000000000000000000000000000000a" else "sha256:000000000000000000000000000000000000000000000000000000000000000c")),
+    ("regime", .str (if check = .foreignRegime then "foreign-deposit" else "original-deposit")),
+    ("risk", .str "1/20"), ("dyadic_bits", toJson (if check = .wrongPrecision then (33 : ℕ) else 16)),
+    ("refinement_depth", toJson (6 : ℕ)), ("trials", .arr #[
+      trial "blank" "blank-deposit" "process-blank" blankGenealogy,
+      trial (if check = .duplicateTrial then "blank" else "reference") family "reference" referenceGenealogy])]
+  let register := Json.mkObj [("format", .str "scicert-joint-fossil-reference-register/1"),
+    ("calibration_plan", .str (if check = .foreignPlan then "sha256:000000000000000000000000000000000000000000000000000000000000000b" else "sha256:0000000000000000000000000000000000000000000000000000000000000008")),
+    ("streams", Json.mkObj [("reference", .str (ancestryRoot "9").digest),
+      ("taphonomy", .str (ancestryRoot "a").digest), ("classification", .str (ancestryRoot "b").digest)])]
+  ⟨[referenceFamily, "blank-deposit"], measured "8" plan.compress, measured "9" register.compress⟩
+
+private def lineageReplay (check : LineageControl) (ancestry : Option AncestryControl := none)
+    (reference : Option ReferenceControl := none) :
     Option LineageResult := do
   let heldText := acquisitionOriginal "positive"
   let held : AcquisitionOriginals := ⟨measured "6" heldText, measured "7" "held specimen genealogy"⟩
@@ -340,7 +388,7 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
     | .exposedSource => ⟨[held.genealogy.measured], []⟩
     | .exposedFamily => ⟨[], ["held-deposit"]⟩
     | _ => ⟨[], []⟩
-  let result ← withAcquisition "positive" heldText assayOriginal
+  let result ← withAcquisition "positive" heldText assayOriginal (reference := reference.map referenceInput)
     fun {_ _ _ limits} _ {assayPin _} acquisition => do
       let register ← (fixtureRegister (registerOriginal "withheld") assayPin limits).toOption
       let selected ← (registerAcquisition register acquisition).toOption
@@ -354,7 +402,14 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
           let original := if scenario = .staleWarrant then {source with contents := []} else source
           match checkSpecimenAncestry checked source.measured original with
           | .error reason => return .ancestryRejected reason
-          | .ok warrant => return .ancestryAdmitted warrant.decoded.val.entries.length
+          | .ok warrant =>
+            if reference.isSome then
+              match checkReferenceRegistration warrant with
+              | .error reason => return .referenceRejected reason
+              | .ok result =>
+                let kinds := result.plan.val.trials.map ReferenceTrial.kind
+                return .referenceAdmitted result.plan.val.risk result.plan.val.dyadicBits kinds
+            else return .ancestryAdmitted warrant.decoded.val.entries.length
   result.toOption.join
 
 #guard decide (lineageReplay .exact = some (.admitted [.fit, .withheld] ["held-deposit"]))
@@ -374,6 +429,20 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
 #guard decide (lineageReplay .exact (some .reordered) = some (.ancestryRejected (.lineageMismatch "fit-specimen")))
 #guard decide (lineageReplay .exact (some .foreignRegister) = some (.ancestryRejected .registerMismatch))
 #guard decide (lineageReplay .exact (some .staleWarrant) = some (.ancestryRejected .originalMismatch))
+
+private def referenceReplay (check : ReferenceControl) : Option LineageResult :=
+  lineageReplay .exact (some .exact) (some check)
+
+#guard decide (referenceReplay .exact = some (.referenceAdmitted (1 / 20) 16 [.processBlank, .reference]))
+#guard decide (referenceReplay .wrongAssay = some (.referenceRejected .assayMismatch))
+#guard decide (referenceReplay .foreignRegime = some (.referenceRejected .assayMismatch))
+#guard decide (referenceReplay .foreignPlan = some (.referenceRejected .planMismatch))
+#guard decide (referenceReplay .wrongPrecision = some (.referenceRejected .rejectedPlan))
+#guard decide (referenceReplay .missingFamily = some (.referenceRejected .referenceFamilyMismatch))
+#guard decide (referenceReplay .duplicateTrial = some (.referenceRejected .invalidPlan))
+#guard decide (referenceReplay .reusedGenealogy = some (.referenceRejected .reusedSource))
+#guard decide (referenceReplay .exposedGenealogy = some (.referenceRejected .sourceExposure))
+#guard decide (referenceReplay .exposedFamily = some (.referenceRejected .familyExposure))
 
 #print axioms callsMatch_exact
 #print axioms observed_unreported
@@ -407,5 +476,7 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
 #print axioms CheckedObservationLineage.active_enrolled
 #print axioms CheckedSpecimenAncestry.withheld_roots_disjoint
 #print axioms CheckedSpecimenAncestry.original_roster
+#print axioms CheckedReferenceRegistration.reference_disjoint
+#print axioms CheckedReferenceRegistration.reference_scope
 
 end GeoLean.AssemblageObservationCoarseningFixture
