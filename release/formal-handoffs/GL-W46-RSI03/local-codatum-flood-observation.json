@@ -56,12 +56,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI03-CHANGE-16"
+      "GL-W46-RSI03-CHANGE-17"
     ],
-    "exit_evidence": "A prepared original candidate and release with source scope tracked across every predecessor.",
-    "procedure": "Compose the original plan, partition, measured run and public release admission with the exact method, calibration evidence and measured prediction, without opening the held-out readings.",
-    "source": "lean/GeoLean/Validation/CoDatumFloodIngress.lean",
-    "task": "GL-W46-RSI03-CHANGE-17"
+    "exit_evidence": "No omitted, duplicated or relabelled patch and a precisely selected original projection for each pair.",
+    "procedure": "Reopen the complete original released reading roster and assemble the matching water/bed pairs for each exact patch and calibration. Carry source roots, censoring and model-dependent variance into the signed nonlinear projection.",
+    "source": "lean/GeoLean/Validation/CoDatumFloodProjection.lean",
+    "task": "GL-W46-RSI03-CHANGE-18"
   },
   "directed_field_comparison": {
     "audit": {
@@ -329,6 +329,29 @@
     "source_sha256": "sha256:2c93844e0a5a92cd6b3a45e8bf30465130565a614ce65f1c131ad571361e6696",
     "statement": "Preflight matches the independent original selection for a fixed candidate, model, mesh, target map, frame, datum, clock and instantaneous threshold in SI units. Admitted named patches are unique with positive areas and resolutions and exactly cover the nominal area declared by their cell.",
     "task": "GL-W46-RSI03-CHANGE-07"
+  },
+  "public_original_preparation": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.PreparedSurvey.measured_lineage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "7d51cfc2529aba6dd79bd0678f2303b463b1bade",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CoDatumFloodIngress.olean PROJECT/lean/GeoLean/Validation/CoDatumFloodIngress.lean",
+    "compiled_object_sha256": "sha256:ccede24703b8487677fb2254c666d611ed5d9366fc9799c2957c9ed068a7fd14",
+    "depends_on": [
+      "GL-W46-RSI03-CHANGE-16"
+    ],
+    "source": "lean/GeoLean/Validation/CoDatumFloodIngress.lean",
+    "source_sha256": "sha256:94d5f8843f0fd1a244064e26f06cbb45491f14fc05efff634c92d33b13c4a1e5",
+    "statement": "The prospective plan, partition, measured run, public release manifest, calibration and exact produced output are checked without a held-out body. The release inventory excludes the used calibration inputs and preserves the original run, output identity and physical scope.",
+    "task": "GL-W46-RSI03-CHANGE-17"
   },
   "released_reading_originals": {
     "audit": {
