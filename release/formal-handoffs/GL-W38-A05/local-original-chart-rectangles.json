@@ -1,0 +1,479 @@
+{
+  "calibrated_fields": {
+    "audit": {
+      "GeoLean.General.PhysicalChartSource.OriginalPhysicalChart3Certificate.rectangle_weakForm": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChartSource.OriginalPhysicalChartCertificate.rectangle_weakForm": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "depends_on": [
+      "GL-W38-A05-CHANGE-29"
+    ],
+    "meaning": "The exact original chart and reference roles remain in the proof. Separately approved chart and field calibration, actual operator and covector matching, and physical image integrability give equal weak-form integrals.",
+    "task": "GL-W38-A05-CHANGE-30"
+  },
+  "compiler": {
+    "binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "bundle_manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+    "commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiled_modules_sha256": {
+      "GeoLean/General/PhysicalChart": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+      "GeoLean/General/PhysicalChartSource": "sha256:7357ebaa553960f1136eff1c7cd426b6c2410727f3bcc37f6b9dffada2d17060",
+      "GeoLean/General/ScientificTypeSource": "sha256:f91d2f8b44b707a0ba27eb8ebc3f1f2a6c46e207ff777bce9aeb3d0510122416",
+      "GeoLean/General/ScientificTypes": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+      "GeoLean/Scientific/PhysicalChartReplay": "sha256:6d7395850e38e051c12f61848af9c69145c2d7f6f4f480cf31db323f590b8df9"
+    },
+    "locked_manifest": {
+      "path": "lake-manifest.json",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "declaration_matrix": {
+    "constructors": 21,
+    "depends_on": [
+      "GL-W38-A04-CHANGE-42",
+      "GL-W38-A05-CHANGE-31"
+    ],
+    "fixture": {
+      "path": "tests/lean/accept/DeclarationRootMatrix.lean",
+      "sha256": "sha256:a51e05abb3c3576ebb9beb8c568228fc859b35ee8171d9c63dcda397448e9c20"
+    },
+    "matrix": {
+      "path": "release/formal-handoffs/GL-W38-A04/declaration-root-matrix.json",
+      "sha256": "sha256:b8e832c2416b84a68035cf9a5af24e9df8f287d5b855cff386a7d5b5ba9b4fcf"
+    },
+    "object_sha256": "sha256:beacac3b2e993909545a158e1b565427bb704a933d337613820d284a23a6a0f8",
+    "resolved_names": 175,
+    "task": "GL-W38-A04-CHANGE-43"
+  },
+  "format": "geolean-w38-original-chart-rectangles/1",
+  "geometry": {
+    "audit": {
+      "GeoLean.General.PhysicalChartSource.OriginalPhysicalChart3Certificate.rectangle_geometry": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChartSource.OriginalPhysicalChartCertificate.rectangle_geometry": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChartSource.volume_realRegion": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "depends_on": [
+      "GL-W38-A05-CHANGE-28"
+    ],
+    "meaning": "The actual restricted Lebesgue pushforward has reciprocal absolute determinant density on the true image. Image volume is the original rectangle volume multiplied by the absolute determinant.",
+    "task": "GL-W38-A05-CHANGE-29"
+  },
+  "originals": {
+    "chart2": {
+      "original": {
+        "path": "tests/fixtures/physical_chart_rectangles/chart2.json",
+        "sha256": "sha256:d3390a92810cea4112f2f54f282c98ef1d536ca7c1be80cfc86899aa0b64af93"
+      },
+      "original_size": 436,
+      "request": {
+        "path": "tests/fixtures/physical_chart_rectangles/chart2-request.json",
+        "sha256": "sha256:224e0bcf030ed2877ebf63d9f35c226ec507da2238cceac87b84f01e2a073e5b"
+      },
+      "requested_denotation": "sha256:b27dd8f99fa90f1635b9d6800733fc6db55b836e150992dfaaa48be792eaa5d3"
+    },
+    "chart3": {
+      "original": {
+        "path": "tests/fixtures/physical_chart_rectangles/chart3.json",
+        "sha256": "sha256:801f436d081b4fd1fb769fbfcdb7c81b9ab808b199ea66cea9071f8ec5aa46d6"
+      },
+      "original_size": 529,
+      "request": {
+        "path": "tests/fixtures/physical_chart_rectangles/chart3-request.json",
+        "sha256": "sha256:366a9deecec0ea099e73b2326222b94f79dca4a4fa89b6cb6c00d286fc0938a7"
+      },
+      "requested_denotation": "sha256:3d1f7bd6b34961b4b790e7a1acd0dc40b05cd8ebbff4fb2658c0c6dfbb18cedd"
+    },
+    "wrong-volume": {
+      "original": {
+        "path": "tests/fixtures/physical_chart_rectangles/wrong-volume.json",
+        "sha256": "sha256:da0585b334e6efa3cfc96212b08a35b473d50d5c7c63a996782bf80d91886aee"
+      },
+      "original_size": 436,
+      "request": {
+        "path": "tests/fixtures/physical_chart_rectangles/wrong-volume-request.json",
+        "sha256": "sha256:5c7f49881d2b1c81e8447dadf9f526ffaa146dd07c08f92da1801be17e58b0dc"
+      },
+      "requested_denotation": "sha256:593f5952076899d6ce5c3e3da6f7cca3ebf36491cce03d0fb60d2f6165495d71"
+    }
+  },
+  "public_axiom_audit": {
+    "command": "lake env lean -j 1 --tstack=65536 tests/lean/AxiomAudit.lean",
+    "declarations_passed": 670,
+    "diagnostic_sha256": "sha256:087703a328e49b4ad9a4efb774986c08d452669cf9a80c40eb3900064b83f832",
+    "fixture": {
+      "path": "tests/lean/AxiomAudit.lean",
+      "sha256": "sha256:7ba5dfaa4850bad02bdffbe0321f27fa41d591badcf597f3bea99e5f01dea7b7"
+    }
+  },
+  "rectangle_admission": {
+    "audit": {
+      "GeoLean.General.PhysicalChartSource.OriginalPhysicalChart3Certificate.checkRectangle_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChartSource.OriginalPhysicalChartCertificate.checkRectangle_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.PhysicalChartSource.RectangleMatches.references_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "build": "lake build +GeoLean.Scientific.PhysicalChartReplay",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-27"
+    ],
+    "meaning": "Bind each original to the selected request, original physical references and exact rectangle. The reported volume equals the product of the original widths.",
+    "source": {
+      "path": "lean/GeoLean/Scientific/PhysicalChartReplay.lean",
+      "sha256": "sha256:25c5f48d94e564e56010c98d12af377e418abdf9120546a3dd86b8ea75af3ace"
+    },
+    "task": "GL-W38-A05-CHANGE-28"
+  },
+  "remaining": {
+    "consumer_task": "GEOLEAN-IN-W38-A05",
+    "depends_on": [
+      "GL-W38-A05-AUDIT",
+      "GL-W04-A01-HANDOFF"
+    ],
+    "inputs": [
+      "Installed candidate's original chart and request, measured domain, frame, measure, gradient and diffusion references.",
+      "Independent physical calibration of the selected chart and actual source and transformed fields.",
+      "Installed candidate replay with those originals. The standalone fixture's approval predicate applies only to its exact local field pair."
+    ],
+    "task": "GL-W38-A05-HANDOFF"
+  },
+  "replay": {
+    "audit": {
+      "GeoLean.PhysicalChartTransportFixture.actual_field_derivative_on_original_chart": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.actual_three_axis_field_derivative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.calibrated_original_weak_form": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.changed_measure_factor_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.changed_three_axis_measure_factor_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.foreign_domain_cannot_reuse_original_chart": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.foreign_operator_and_request_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.nonzero_original_three_axis_density": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.original_geometry_cannot_replace_missing_calibration": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.original_measure_factor": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.original_three_axis_measure_factor": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.original_three_axis_rectangle_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.original_three_axis_region_volumes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.original_two_axis_rectangle_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.original_two_axis_region_volumes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.original_typed_restricted_image": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.reflected_shear_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.reflected_three_axis_chart_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.three_axis_original_weak_form_has_value_eighty_four": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.two_axis_original_weak_form_has_value_two": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PhysicalChartTransportFixture.wrong_reported_source_volume_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "command": "lake env lean -j 1 --tstack=65536 -o PhysicalChartTransport.olean tests/lean/accept/PhysicalChartTransport.lean",
+    "depends_on": [
+      "GL-W38-A05-CHANGE-30",
+      "GL-W04-A01-AUDIT"
+    ],
+    "fixture": {
+      "path": "tests/lean/accept/PhysicalChartTransport.lean",
+      "sha256": "sha256:906ea8b2f1d4447e3822e969e7c653860ba853a560b8ef422335f45915d0ebce"
+    },
+    "object_sha256": "sha256:3f804a1038ed3cb3d2c47ed396c545a6b3c7b10f6dfc916b0aa9d4207bb4bc71",
+    "results": {
+      "refusals": [
+        "Reported source volume 3 on the original two-axis region of volume 2",
+        "Foreign operator reference and foreign request in independent checks",
+        "Identical geometric chart without the separate field calibration premise"
+      ],
+      "three_axis": {
+        "determinant": -6,
+        "image_volume": 36,
+        "source_volume": 6,
+        "weak_form_integral": 84,
+        "widths": [
+          2,
+          1,
+          3
+        ]
+      },
+      "two_axis": {
+        "determinant": -2,
+        "image_volume": 4,
+        "source_volume": 2,
+        "weak_form_integral": 2,
+        "widths": [
+          1,
+          2
+        ]
+      }
+    },
+    "task": "GL-W38-A05-CHANGE-31"
+  },
+  "requirement": {
+    "check": "W38-A05",
+    "description": "Actual coordinate/measure/operator transport is proved separately from fixed-reference unit-reading conversion; physical calibration remains an explicit independently justified obligation.",
+    "ledger": {
+      "path": "provenance/scicert-plan/release/work-items.json",
+      "sha256": "sha256:62c59ac1bb1393c4a88ec29a2ef56cb65605a54496230e4b11f1a0b0f9a31850"
+    }
+  },
+  "scope": "Original two- and three-axis chart declarations, restricted Lebesgue geometry and separately calibrated weak forms.",
+  "source_and_input_sha256": {
+    "lean/GeoLean.lean": "sha256:9f79c563f15a088404f3f2d2bcb3cbe62258967c6d7302ad8cd600ef0987962a",
+    "lean/GeoLean/General/PhysicalChart.lean": "sha256:cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5",
+    "lean/GeoLean/General/PhysicalChartSource.lean": "sha256:39cb482d03a838af09eb500873955c91149d1ac875fc06a4dff65880ef7492f7",
+    "lean/GeoLean/General/ScientificTypes.lean": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9",
+    "lean/GeoLean/Scientific/PhysicalChartReplay.lean": "sha256:25c5f48d94e564e56010c98d12af377e418abdf9120546a3dd86b8ea75af3ace",
+    "release/formal-handoffs/GL-W38-A04/declaration-root-matrix.json": "sha256:b8e832c2416b84a68035cf9a5af24e9df8f287d5b855cff386a7d5b5ba9b4fcf",
+    "tests/fixtures/physical_chart_rectangles/chart2-request.json": "sha256:224e0bcf030ed2877ebf63d9f35c226ec507da2238cceac87b84f01e2a073e5b",
+    "tests/fixtures/physical_chart_rectangles/chart2.json": "sha256:d3390a92810cea4112f2f54f282c98ef1d536ca7c1be80cfc86899aa0b64af93",
+    "tests/fixtures/physical_chart_rectangles/chart3-request.json": "sha256:366a9deecec0ea099e73b2326222b94f79dca4a4fa89b6cb6c00d286fc0938a7",
+    "tests/fixtures/physical_chart_rectangles/chart3.json": "sha256:801f436d081b4fd1fb769fbfcdb7c81b9ab808b199ea66cea9071f8ec5aa46d6",
+    "tests/fixtures/physical_chart_rectangles/wrong-volume-request.json": "sha256:5c7f49881d2b1c81e8447dadf9f526ffaa146dd07c08f92da1801be17e58b0dc",
+    "tests/fixtures/physical_chart_rectangles/wrong-volume.json": "sha256:da0585b334e6efa3cfc96212b08a35b473d50d5c7c63a996782bf80d91886aee",
+    "tests/lean/AxiomAudit.lean": "sha256:7ba5dfaa4850bad02bdffbe0321f27fa41d591badcf597f3bea99e5f01dea7b7",
+    "tests/lean/accept/DeclarationRootMatrix.lean": "sha256:a51e05abb3c3576ebb9beb8c568228fc859b35ee8171d9c63dcda397448e9c20",
+    "tests/lean/accept/PhysicalChartTransport.lean": "sha256:906ea8b2f1d4447e3822e969e7c653860ba853a560b8ef422335f45915d0ebce"
+  },
+  "source_revision": "02f810d7f1a93b7c644e6f0d7a0f215c86cb4d84",
+  "upstream_handoff": {
+    "matching_import_objects_sha256": {
+      "GeoLean/General/ScientificTypes": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+      "GeoLean/Wire/Scientific/Claims/ClaimCompleteness": "sha256:e4458dc4d6a0634ed3fabc7c120ebd00718f82217e54c55e20e0404cabf5b9de",
+      "GeoLean/Wire/Scientific/Claims/ClaimContexts": "sha256:6ca89115d3655252f78ef2d96169e6cea858dfcd22049805c8ceed759cfd14f3",
+      "GeoLean/Wire/Scientific/Claims/ClaimSyntax": "sha256:588c43606ae9235ea510674fc2d3829821d795d8eba47bcc756e7986004dd251",
+      "GeoLean/Wire/Scientific/Claims/ClaimTerms": "sha256:eb9d2f3ad352422130f420430a15cfbb85498153387ab5ce5e25a5d629bd3163",
+      "GeoLean/Wire/Scientific/Claims/CoreAtoms": "sha256:740c73d71eaecd7dc6f1babc7833116f92071399cead7a2c0d05dfbc10d8b90d",
+      "GeoLean/Wire/Scientific/Claims/PropositionElaboration": "sha256:4de99ad3e20bb9d4133d4ec56ead3e249e2e9334f1bb931fe7a051335cbf65fb",
+      "GeoLean/Wire/Scientific/TermWire": "sha256:49c96d3dac369d33bc894d9662c5f9a1e13dfcf8d807442aa889ea5deaaaf4b1",
+      "GeoLean/Wire/Scientific/Terms": "sha256:a735beb40477067d017783c9b63964df93c8b5b3d3c57bc18af1952a0951ca69"
+    },
+    "record": {
+      "path": "release/formal-handoffs/GL-W04-A01/typed-symbol-handoff.json",
+      "sha256": "sha256:e9514be68e477eeb487fa6fc9ecbf984314d157e8aaae9946252aea78ea8e85f"
+    },
+    "task": "GL-W04-A01-HANDOFF"
+  }
+}
