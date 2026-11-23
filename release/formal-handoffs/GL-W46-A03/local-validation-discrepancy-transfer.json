@@ -1,12 +1,51 @@
 {
-  "continuation": {
+  "conditional_actual_scope_application": {
+    "audit": {
+      "GeoLean.Validation.DiscrepancyApplication.exact_target_discrepancy": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DiscrepancyApplication.same_scope_without_warrant": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DiscrepancyApplication.warranted_path": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "fb07e21c5bfc5cd27bd4d37ae15a0eb9763f4baf",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DiscrepancyApplication.olean PROJECT/lean/GeoLean/Validation/DiscrepancyApplication.lean",
+    "compiled_object_sha256": "sha256:882c95900870e25d2da988642fd7baa58bb5086064e4342d887af09c18317e6c",
     "depends_on": [
       "GL-W46-A03-CHANGE-03"
     ],
-    "exit_evidence": "Named original-scope end-to-end conditional theorem without treating an unchanged scope as a numerical uncertainty.",
-    "procedure": "Interpret selected error warrants on one physical output and candidate. Prove unchanged original scopes use the same discrepancy and that these scoped premises produce the exact conditional target bound.",
     "source": "lean/GeoLean/Validation/DiscrepancyApplication.lean",
+    "source_sha256": "sha256:e7762cf45b1bf47ffc67eb23cd511cf7417252837dcafb9665e4b9f6e3e09150",
+    "statement": "The mathematical target bound uses one model and physical interpretation of the exact selected profiles. A channel with no separate warrant has definitionally the same inputs and contributes zero. Each actual change consumes the error premise for the exact original scoped warrant.",
     "task": "GL-W46-A03-CHANGE-04"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W46-A03-CHANGE-04"
+    ],
+    "exit_evidence": "Strict bounded wire decoders for the original validation artifacts and named exact-scope retention proofs.",
+    "procedure": "Decode exact original quantity, space/time frame, averaging operator, full anchored scope and each observed and warranted file. Bind observed evidence selection and the error witness source without trusting an emitted classification.",
+    "source": "lean/GeoLean/Validation/DiscrepancyTransferDocument.lean",
+    "task": "GL-W46-A03-CHANGE-05"
   },
   "exact_observed_scope_classification": {
     "audit": {
