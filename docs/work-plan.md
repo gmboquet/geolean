@@ -3206,10 +3206,15 @@ formal consumers and preserve original theorem statements and provenance.
   bound original acquisition. Check the same assay, classifier,
   opportunity, genealogy, specimen, event, association, unit effort
   and calls. Distinguish unreported and unknown original observations.
-- `GL-W46-SCI02-CHANGE-06` uses GL-W46-SCI02-CHANGE-05. Decode the
-  selected original observation register, bind its chronology and assay,
-  and join each exact acquisition to its prospective fit, withheld or
-  tuned role. Refuse duplicate sources, specimens or deposit families.
+- `GL-W46-SCI02-CHANGE-06` uses GL-W46-SCI02-CHANGE-05. Bind the
+  original observation register to its chronology and assay and each
+  exact acquisition to its registered fit, withheld or tuned role.
+  Refuse duplicate source, specimen or deposit-family identities and
+  preserve the registered fitting roster.
+- `GL-W46-SCI02-CHANGE-07` uses GL-W46-SCI02-CHANGE-06. Reopen the
+  whole ordered acquisition and genealogy roster on the selected assay.
+  Verify exact acquisition support and separate withheld originals and
+  deposit families from fitting, tuned and selected exposed evidence.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
