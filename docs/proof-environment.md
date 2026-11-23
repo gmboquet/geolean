@@ -497,6 +497,11 @@ coverage, actual co-datum error semantics and the adopted forecast
 enclosure. It treats nonnegative depth and thresholded extent as nonlinear
 functions and preserves one-sided or missing readings.
 
+```sh
+"$LAKE" build +GeoLean.Validation.CoDatumFloodReplay
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/CoDatumFloodReplay.lean
+```
+
 ## Registered forward publication
 
 The forward checker reconstructs the separate FEM request and numerical report,
