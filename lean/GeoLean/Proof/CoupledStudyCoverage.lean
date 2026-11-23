@@ -332,16 +332,23 @@ theorem Checked.coverage
     · exact (distinct (wrong.trans order.1).symm).elim
     · exact rightBound
 
-theorem PublishedStudy.coverage {forwardPins forwardRaw}
+def PublishedStudy.Coverage {forwardPins forwardRaw}
     (published : PublishedStudy limits bits resultBits pins raw witnesses statistical witness anchors identification
       forwardPins forwardRaw)
     (retain : Words published.checked.statistics.result.fitted.design →
-      Fin published.checked.statistics.result.fitted.design.params.count → Bool) :
+      Fin published.checked.statistics.result.fitted.design.params.count → Bool) : Prop :=
     (let result := published.checked.statistics.result
      result.published = expectedStatistics result.fitted.design result.counts ∧ (19/20 : ℚ) ≤ result.published.coverage) ∧
     ∃ prior, let ctx := published.checked.study.inverse.inputs.context
       likelihoodPrior ctx.bits ctx.protocol ctx.alignment = some prior ∧
-      FittedCoverageAt published.checked published.publication.projection prior retain := by
+      FittedCoverageAt published.checked published.publication.projection prior retain
+
+theorem PublishedStudy.coverage {forwardPins forwardRaw}
+    (published : PublishedStudy limits bits resultBits pins raw witnesses statistical witness anchors identification
+      forwardPins forwardRaw)
+    (retain : Words published.checked.statistics.result.fitted.design →
+      Fin published.checked.statistics.result.fitted.design.params.count → Bool) : published.Coverage retain := by
+  unfold PublishedStudy.Coverage
   rw [published.published_reference]
   obtain ⟨report, minimum, fit⟩ := published.checked.coverage retain
   exact ⟨⟨report, minimum⟩, fit⟩
