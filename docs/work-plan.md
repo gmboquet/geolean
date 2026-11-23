@@ -2598,7 +2598,8 @@ formal consumers and preserve original theorem statements and provenance.
   passes both endpoints and fails at its interior vertex.
 - `GL-W45-A02-PARTITIONED-LOCAL-AUDIT` uses PARTITIONED-CHANGE-06. Pin
   113 original paths, covering 110 distinct byte contents. Recompute both
-  feasible laws and the interior residual. Full standalone replay is running.
+  feasible laws and the interior residual. The standalone suite passed 105
+  accepted proofs, 17 expected rejections and 301 axiom audits.
 
 - `GL-W45-A03` selects the exact UQ theorem profile from the original
   request and carries the checked law and evidence premises through the
