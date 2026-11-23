@@ -46,12 +46,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-14"
+      "GL-W46-SCI02-CHANGE-13",
+      "GL-W46-SCI02-CHANGE-15"
     ],
-    "exit_evidence": "A finite deterministic event roster from the adopted assay alone, with exact membership and endpoint masses for later trial counting and risk allocation.",
-    "procedure": "Enumerate the finite original-assay calibration events exactly: singleton paths, full preservation/recovery/call outcomes and each taxon-specific preservation, recovery or terminal call event. Preserve original path order inside each event, deduplicate equivalent memberships, exclude empty and full events, prove exact event membership and retain each normalized endmember mass.",
-    "source": "lean/GeoLean/Validation/AssemblageCalibrationEvents.lean",
-    "task": "GL-W46-SCI02-CHANGE-15"
+    "exit_evidence": "Exact finite event-specific possible, hit and exclusion counts with adverse and ambiguous trials preserved and no certain contribution from missing truth.",
+    "procedure": "Count one possible opportunity for a trial with unresolved truth and no certain classification. For a known truth, admit the trial only to the exact class; require nonempty compatible path support for a certain hit or exclusion, then compare the complete compatible roster to the selected event. Retain adverse incompatible trials and prove hit and exclusion counts are mutually exclusive and bounded by the exact denominator.",
+    "source": "lean/GeoLean/Validation/AssemblageCalibrationCounts.lean",
+    "task": "GL-W46-SCI02-CHANGE-16"
   },
   "exact_joint_reference_trials": {
     "audit": {
@@ -454,6 +455,58 @@
     "source_sha256": "sha256:4fd650e5b4100fd38935af5a0465657efe5ee78df862ebdbbb4bcf39a1fd8d90",
     "statement": "The admitted historical fossil acquisition is found in the exact measured evidence roster. The separately selected assay must match the full canonical embedded original. The original reading binds the selected classifier, opportunity, in-situ deposition association, unit effort, specimen, family, event, calls and genealogy.",
     "task": "GL-W46-SCI02-CHANGE-05"
+  },
+  "original_calibration_event_roster": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.calibrationEvent_weight_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.calibrationEvents_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.calibrationEvents_unique": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "5502ad9bad3bb36ef3306d98827037e54b92effa",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageCalibrationEvents.olean PROJECT/lean/GeoLean/Validation/AssemblageCalibrationEvents.lean",
+    "compiled_object_sha256": "sha256:a6234f24b313f7d8e62690fff542e8a50714f27c25aa2949f892ef0d07df28f7",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-14"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:1c6e84d7841e5b4af694848e8fb92920b6918d570c4cd623c4fc55cc6304090d",
+      "diagnostic_sha256": "sha256:a34c957c013f820a74c2d59bb5ca17497e2fda0ad3323941f4abc9d9a3548235",
+      "new_cases": [
+        "one-path truth has no nontrivial events",
+        "four exact endmember mass pairs",
+        "distinct two-taxon classifier marginals and deduplicated event roster"
+      ],
+      "passed_controls": 118,
+      "printed_audits": 49,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:228f7b523cbf070bce400c8f126ca0ecfbe6df96fd5b7f0e7a9bced0450967f9"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageCalibrationEvents.lean",
+    "source_sha256": "sha256:860e728ee5908135b930e216f6fc4e0f85ab4707b1ceb7b14e61b82bdca42eba",
+    "statement": "The adopted assay alone determines the distinct nonempty proper calibration events. Exact singleton, joint preservation, recovery and classification outcomes and taxon-specific events preserve original path order. Their two exact endmember masses are each in the unit interval.",
+    "task": "GL-W46-SCI02-CHANGE-15"
   },
   "original_calibration_registration": {
     "audit": {

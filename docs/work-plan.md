@@ -3242,9 +3242,13 @@ formal consumers and preserve original theorem statements and provenance.
   GL-W46-SCI02-CHANGE-13. Enforce unique physical path identities and
   positive support in at least one endmember. Refuse duplicate physical
   paths with different weights and paths with two zero weights.
-- `GL-W46-SCI02-CHANGE-15` uses GL-W46-SCI02-CHANGE-14. Enumerate the
-  original nontrivial calibration event roster from the adopted assay.
-  Verify exact event memberships and normalized endmember masses.
+- `GL-W46-SCI02-CHANGE-15` uses GL-W46-SCI02-CHANGE-14. Enumerate
+  the distinct nontrivial calibration events from the adopted assay.
+  Prove exact membership and both endmember mass bounds.
+- `GL-W46-SCI02-CHANGE-16` uses GL-W46-SCI02-CHANGE-13 and
+  GL-W46-SCI02-CHANGE-15. Count original possible opportunities and
+  certain hits or exclusions for each fixed event. Preserve missing
+  truth, ambiguity and adverse path support.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

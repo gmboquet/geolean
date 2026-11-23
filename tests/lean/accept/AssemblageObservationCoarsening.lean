@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageReferencePathSupport
+import GeoLean.Validation.AssemblageCalibrationEvents
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -81,6 +81,29 @@ private def originalLikelihood (observed : List Call) (fraction : ℚ) : Option 
   r#""1/4", "1/2""# r#""3/4", "3/4""#)).isNone
 #guard (originalResponse ((assayOriginal.replace r#""1/2", "1/4""# r#""0/1", "1/4""#).replace
   r#""1/4", "1/2""# r#""3/4", "1/2""#)).isSome
+
+private def originalEventWeights (truth : ℕ) : Option (List (ℚ × ℚ)) := do
+  let assay ← originalResponse assayOriginal
+  let row ← assay.assemblages.find? (fun item => item.truth == truth)
+  return (calibrationEvents assay.taxa row).map eventEndmembers
+
+#guard (originalEventWeights 0).isSome
+#guard (originalEventWeights 0).getD [(1, 1)] == []
+#guard ((originalEventWeights 3).getD []).isPerm
+  [(1 / 2, 1 / 4), (1 / 4, 1 / 2), (1 / 4, 1 / 4), (3 / 4, 3 / 4)]
+
+private def crossTaxonResponse : Assemblage := ⟨3, [
+  ⟨3, 3, [.positive, .positive], 1 / 4, 1 / 4⟩,
+  ⟨3, 3, [.positive, .negative], 1 / 4, 1 / 4⟩,
+  ⟨3, 3, [.negative, .positive], 1 / 4, 1 / 4⟩,
+  ⟨3, 3, [.unreported, .negative], 1 / 4, 1 / 4⟩,
+]⟩
+
+private def crossEvents := calibrationEvents ["tax-a", "tax-b"] crossTaxonResponse
+
+#guard decide (((.taxonCall 0 .positive : CalibrationSelector).paths crossTaxonResponse) ∈ crossEvents)
+#guard decide (((.taxonCall 1 .positive : CalibrationSelector).paths crossTaxonResponse) ∈ crossEvents)
+#guard crossEvents.length == 7
 
 private def packetOriginal (firstCall secondCall : String) : String :=
   (r#"{"format": "scicert-joint-assemblage-likelihood/0.1", "assay": "# ++ assayOriginal ++ r#",
@@ -728,5 +751,8 @@ private def supportReplay (bundle : BundleControl) : Option LineageResult :=
 #print axioms JointReferenceTrial.compatibleResponses_exact
 #print axioms CheckedReferenceTrials.incompatible_exact
 #print axioms decodeAssemblage_path_roster
+#print axioms calibrationEvents_exact
+#print axioms calibrationEvents_unique
+#print axioms calibrationEvent_weight_bounds
 
 end GeoLean.AssemblageObservationCoarseningFixture
