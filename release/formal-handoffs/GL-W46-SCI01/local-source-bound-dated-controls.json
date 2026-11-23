@@ -255,13 +255,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI01-CHANGE-11",
-      "GL-W46-SCI01-CHANGE-21"
+      "GL-W46-SCI01-CHANGE-12",
+      "GL-W46-SCI01-CHANGE-15",
+      "GL-W46-SCI01-CHANGE-22"
     ],
-    "exit_evidence": "A separately scoped independent control result at the same archive coordinate, with visible exposed roles and no independent credit for absent controls or fitting, calibration and tuned data.",
-    "procedure": "From each exact evaluated group branch, project the preregistered independent controls and their original mode identities. Keep prior, fitting, calibration and tuned roles visible in the full branch and give them no independent credit. Compute the independent-only conditional result from those exact rows, explicitly handling a group with no independent controls. Prove the projection is precisely the registered independent subsequence and the positive common-bias witness applies to every projected row.",
-    "source": "lean/GeoLean/Validation/DatedControlIndependentAssessment.lean",
-    "task": "GL-W46-SCI01-CHANGE-22"
+    "exit_evidence": "One normal exact-original Lean entry point that reaches the conditional full and independent group assessments with original sources, roles and branch cap preserved.",
+    "procedure": "Add a verifier-owned exact-original group replay. Reopen the selected study and release in sequence, check the original epoch, then bind each registered control to its named original calibration, mechanism, archive location and exact released optional reading. Keep source refusals typed and run the existing capped branch evaluation only after complete group preparation.",
+    "source": "lean/GeoLean/Validation/DatedControlReplay.lean",
+    "task": "GL-W46-SCI01-CHANGE-23"
   },
   "deposition_mechanism": {
     "audit": {
@@ -378,6 +379,99 @@
     "task": "GL-W46-SCI01-CHANGE-06"
   },
   "format": "geolean-local-development-handoff/1",
+  "independent_control_assessment": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.CheckedGroup.independentDecision_absent": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.CheckedGroup.independentDecision_adverse": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.CheckedGroup.independentDecision_possible": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.CheckedGroup.independentRows_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.CheckedGroup.mem_independentRows": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.GroupRow.independent_reference_time": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "9719947ce2217f03a0f8e54a2f4b48c84a772020",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlIndependentAssessment.olean PROJECT/lean/GeoLean/Validation/DatedControlIndependentAssessment.lean",
+    "compiled_object_sha256": "sha256:6bfad9f3d429ea8995e3b608731c53a1a8691218a5af6c0ae14e1fedc2fb15a1",
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-11",
+      "GL-W46-SCI01-CHANGE-21"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:cb6ef6b3f3f9352fe1a18cce12acfcc33f1e7b58c235177d66b59cae97daa0ac",
+      "diagnostic_sha256": "sha256:fc4e05b3f93648cc86cd7220abe5b789842cbeb2fcf9279a95e980e93ff60615",
+      "new_cases": [
+        "tuned adverse branch does not govern the independent decision",
+        "fitting and calibration have no independent decision",
+        "registered but absent independent date remains incomplete"
+      ],
+      "passed_controls": 70,
+      "printed_audits": 37,
+      "source": "tests/lean/accept/DatedControlReading.lean",
+      "source_sha256": "sha256:089a585b2e2243c7a66c1887126bd1646c96e3c3c070b3200f160808a718184d"
+    },
+    "reused_intersection": {
+      "compiled_object_sha256": "sha256:f5c5a929431949a90eec1d3b6595a9b14e7ffd0f47cd10f99c156d1cf40d5996",
+      "declarations": [
+        "groupOverlap_exact",
+        "decideGroupRows_possible_at_lower",
+        "decideGroupRows_adverse"
+      ],
+      "diagnostic_sha256": "sha256:753398d29cf3b477a24ffdb12df8a08775a387e2e725eae20b33544873ebc5fa",
+      "source": "lean/GeoLean/Validation/DatedControlGroupSystematic.lean",
+      "source_sha256": "sha256:493ac2df7a31352ca26467031a8a96437bacca087d6beea6cc0ed1700d87f8cc"
+    },
+    "source": "lean/GeoLean/Validation/DatedControlIndependentAssessment.lean",
+    "source_sha256": "sha256:bdbf9afc5719eb7d1442f6b02a8dffa0207a3c25d4c5897caef9c1108679d465",
+    "statement": "Each exact branch retains all original roles and independently evaluates the exact registered independent subsequence. A positive independent result witnesses one signed correction for all projected originals. An adverse independent result excludes a common correction for that subsequence. An absent independent reading is incomplete and a group with no independent control has no independent decision. Every admitted independent reading reference is released after adoption and by the publication cutoff.",
+    "task": "GL-W46-SCI01-CHANGE-22"
+  },
   "material_age_alternatives": {
     "audit": {
       "GeoLean.Validation.DatedControls.MaterialMode.material_ordered": {
