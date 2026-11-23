@@ -3068,8 +3068,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI01-CHANGE-02` uses GL-W46-SCI01-CHANGE-01. The adopted
   in-situ or reworking mechanism projects the warranted two-sided or
   one-sided deposition constraint. Mixed attribution remains open.
-- `GL-W46-SCI01-CHANGE-03` uses GL-W46-SCI01-CHANGE-02. Retain the
-  registered mixture components and test their material-age compatibility.
+- `GL-W46-SCI01-CHANGE-03` uses GL-W46-SCI01-CHANGE-02. Retain every
+  labelled mixture component whose original source age support intersects
+  the material date. An empty retained set is conditionally adverse.
+- `GL-W46-SCI01-CHANGE-04` uses GL-W46-SCI01-CHANGE-03. Expose the
+  existing original age-depth projection with its exact section, side
+  and calibration support for the new dated-control route.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
