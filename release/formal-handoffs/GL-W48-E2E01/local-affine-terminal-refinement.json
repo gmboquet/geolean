@@ -1,0 +1,173 @@
+{
+  "base_revision": "7f03b6277c221febcaf9972e8fb687967a5294da",
+  "commands": [
+    "PINNED_LAKE build +GeoLean.Proof.ControlledStudyTerminal",
+    "PINNED_LAKE env lean -j 1 --tstack=65536 -o FIXTURE.olean tests/lean/accept/ControlledStudyTerminal.lean",
+    "PINNED_LAKE env lean -j 1 --tstack=65536 --run GENERATED_LEAN ORIGINAL_RETAINED_HISTORY",
+    "PINNED_LAKE build +GeoLean +GeoLeanExamples",
+    "PINNED_LAKE env lean -j 1 --tstack=65536 tests/lean/AxiomAudit.lean",
+    "python3 -B -m pytest -q",
+    "python3 -B tools/work_plan.py check"
+  ],
+  "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "depends_on": [
+    "GL-W48-E2E01-CHANGE-04"
+  ],
+  "fixture_audits": {
+    "GeoLean.ControlledStudyTerminalFixture.coupled_taylor_center": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.ControlledStudyTerminalFixture.initial_and_forcing_uncertainty_retained": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.ControlledStudyTerminalFixture.refines_overlapping_producer_box": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.ControlledStudyTerminalFixture.separates_disjoint_refined_box": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "fixture_object_sha256": "sha256:29c0f517e2ee7e508adaacd9e22359f2ae71a4dc291c7d77dfeb1d6291a0229d",
+  "format": "geolean-local-development-handoff/1",
+  "global_named_audits_passed": 626,
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "method_audits": {
+    "GeoLean.Dynamics.AffineTerminalEnclosure.endpoint_enclosed": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Dynamics.AffineTerminalEnclosure.history_endpoint": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Proof.ControlledStudyTerminal.CheckedHistory.encloses": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Proof.ControlledStudyTerminal.DisjointCoordinate.excludes": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Proof.ControlledStudyTerminal.checked_terminal_coverage": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "pinned_environment_manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+  "python_tests_passed": 163,
+  "remaining_obligations": [
+    "Resolve the physical-law and forward-publication inconsistency for the selected candidate; the retained forward bands cannot support the recorded fitted trajectory.",
+    "Bind coherent exact candidate originals and fresh branch proofs to the selected composed root request."
+  ],
+  "repository_lake_manifest_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+  "retained_original_replay": {
+    "candidate_root_established": false,
+    "exact_comparison": {
+      "fast": "disjoint",
+      "slow": "disjoint"
+    },
+    "generator": "Use the measured forward source recipe from CHANGE-04 and the same archive history. Confirm the original producer-box containment refusal, evaluate refinedState at the original horizon and check both coordinates for exact disjointness. Replay checkHistory through the refined branch.",
+    "history": "history_gradual",
+    "history_archive_sha256": "sha256:fd0d3501f4de82c3bd7a8011b753352b95a4fb75e92c53482787fc732cdefd11",
+    "originals_sha256": {
+      "forward_documents_sha256": {
+        "execution": "sha256:e57859d7c85eda9826d49d788f8c01f1ac19ff6faf0c0b6865306b7d92b01538",
+        "numerical": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80",
+        "publication": "sha256:6b1525fa5789b62bffcf0402892a3c20604ec18f7525936787334a8b85e0714e",
+        "registration": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1",
+        "request": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2",
+        "source": "sha256:096e84d5dc6de2d9abed4093e4feb4eeb306a0bf9f5c309330e816034e797953"
+      },
+      "forward_inventory_sha256": "sha256:a61bcd144931d59d5e428d7b8d7644a79d4e6724ed9b3061e3bbc28495da9b20",
+      "forward_request_sha256": "sha256:1331228f029a2abaa8328e42f95d11f9385fcaa044a089ab7d441b028c05a1eb",
+      "history_sha256": "sha256:6b4667ab33f1d34825fc0850569f69185fff6d4605f3100cb7b7431284f52b74",
+      "source_sha256": "sha256:e7f47321d1f2ec9f6f6d2dd0e72b4c9e0e59298d08f90332127016f7c2fd19eb"
+    },
+    "outward_rounded_coordinate_enclosures_per_thousand": {
+      "forward": {
+        "fast": [
+          194,
+          195
+        ],
+        "slow": [
+          527,
+          528
+        ]
+      },
+      "refined": {
+        "fast": [
+          156,
+          160
+        ],
+        "slow": [
+          556,
+          560
+        ]
+      }
+    },
+    "result": "disjoint",
+    "scope": "Registered primary history from the retained local forcing archive and the original pinned forward candidate. Only terminal compatibility was evaluated.",
+    "stdout_stderr_sha256": "sha256:5c5c0515d0a49f28834f8dec6ccd89e48555b522fe85cf6043ccb6b8c65f8abc",
+    "terminal_time": "3/4"
+  },
+  "scope": "Certified Taylor terminal enclosure for the original affine state and stage laws, preserving initial and registered FEM forcing error. Reused by the checked terminal coverage route when the original endpoint box leaves containment unresolved.",
+  "sources": {
+    "lean/GeoLean/Dynamics/AffineTerminalEnclosure.lean": "sha256:c13679277d162040ac9ec0702f067475cdb955f519f7f28e1ba1b9f8d0841165",
+    "lean/GeoLean/Dynamics/FEMForcingTransfer.lean": "sha256:8990184f862deef85a1e3d7eb7be302f46ae0ff3406d02367754714bd449f286",
+    "lean/GeoLean/Dynamics/ForcedMultirateHistory.lean": "sha256:095f0ac4fc333059dca2ceb4ab1d59e8c135f3cf23e9e7e1b671c1590ac938dc",
+    "lean/GeoLean/Proof/ControlledStudyTerminal.lean": "sha256:702597d943d40f21d47d5ec70eab7dc35fb7017db54f46451b1fa862d656529e",
+    "tests/lean/AxiomAudit.lean": "sha256:416f9e17db37a345627b3f0ce29f48c9b463b9f7ec5f08c183cc4c2ab2ef1b63",
+    "tests/lean/accept/ControlledStudyTerminal.lean": "sha256:ad40996adeb4960256d48475a24a266448167196b806b1ab848657def8950914"
+  },
+  "task": "GL-W48-E2E01-CHANGE-05",
+  "test_lake_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+}

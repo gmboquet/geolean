@@ -933,10 +933,13 @@ trajectories under the registered FEM forcing and compares their terminal
 enclosures with the original forward rows. It checks the exact time, a
 unique row per history, and the full numerical and forcing radii for both
 coordinates. Use `checked_terminal_coverage` with both checked enclosures
-to discharge the terminal premise on the same paired fit. The retained
-gradual history's replay enclosure does not fit its forward bands. It
-returns a containment refusal. Candidate coverage still needs matching
-physical bounds and the original root request.
+to discharge the terminal premise on the same paired fit. If the producer
+box overlaps a published band without fitting inside it, the verifier
+computes a Taylor approximation from the same affine equations. It bounds
+the residual and charges the original initial and FEM forcing errors over
+the checked stage horizon. The retained gradual history's refined terminal
+box is disjoint from both published bands. Candidate coverage still requires
+coherent physical bounds and the original root request.
 
 ```sh
 "$LAKE" build +GeoLean.Proof.ControlledStudyTerminal
@@ -944,6 +947,7 @@ physical bounds and the original root request.
 ```
 
 [Terminal coverage evidence](../release/formal-handoffs/GL-W48-E2E01/local-original-terminal-coverage.json)
+· [Affine terminal refinement](../release/formal-handoffs/GL-W48-E2E01/local-affine-terminal-refinement.json)
 
 ## Original canonical JSON bytes
 

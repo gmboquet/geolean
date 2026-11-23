@@ -1,4 +1,5 @@
 import GeoLean.Proof.ControlledStudyCoverage
+import GeoLean.Dynamics.AffineTerminalEnclosure
 
 /-! Compare published forward bands with the certified endpoint of each
 original fitted trajectory. Shared names and FEM input alone do not identify
@@ -9,7 +10,7 @@ open GeoLean.Dynamics GeoLean.Statistics
 open GeoLean.Dynamics.ForcedMultirateHistory
 open GeoLean.Dynamics.ForcedSharedAgeSupport (candidateRegistration)
 open GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts (TrajectoryAt likelihoodPrior pairedLikelihood)
-open GeoLean.Dynamics.FEMForcingTransfer (QoI TransferConditions couple)
+open GeoLean.Dynamics.FEMForcingTransfer (Registration QoI TransferConditions couple)
 open GeoLean.Dynamics.SharedAgeFitPublication (Context HistoryInput)
 open GeoLean.Statistics.SharedHistoryCoverage GeoLean.Proof.ControlledStudyCoverage
 
@@ -64,6 +65,17 @@ private theorem coordinate_in_band {band : ℚ × ℚ} {center radius : ℚ} {va
   obtain ⟨left, right⟩ := abs_le.mp distance
   exact ⟨by linarith, by linarith⟩
 
+theorem DisjointCoordinate.excludes {band : ℚ × ℚ} {center radius : ℚ} {value : ℝ}
+    (disjoint : DisjointCoordinate band center radius) (distance : |(center : ℝ) - value| ≤ (radius : ℝ)) :
+    ¬ (⟨band.1, band.2⟩ : Band).Contains value := by
+  obtain ⟨left, right⟩ := abs_le.mp distance
+  intro member
+  rcases disjoint with below | above
+  · have gap : (center : ℝ) + (radius : ℝ) < (band.1 : ℝ) := by exact_mod_cast below
+    linarith [member.1]
+  · have gap : (band.2 : ℝ) < (center : ℝ) - (radius : ℝ) := by exact_mod_cast above
+    linarith [member.2]
+
 theorem BoundRow.encloses {state time name rows} (checked : BoundRow state time name rows)
     {solution : ℝ → RealPoint}
     (endpoint : dist state.value.real (solution (state.time : ℝ)) ≤ (state.totalError : ℝ))
@@ -82,6 +94,37 @@ theorem BoundRow.encloses {state time name rows} (checked : BoundRow state time 
   exact ⟨coordinate_in_band (slowRow.symm ▸ checked.slow) distances.1,
     coordinate_in_band (fastRow.symm ▸ checked.fast) distances.2⟩
 
+/-- The same decoded horizon with a polynomial center and separately propagated
+initial, truncation and forcing errors. The registered degree bounds the work. -/
+def refinedState (h : History) (result : Result) (reg : Registration) (lower upper : ℚ) : State :=
+  let duration := result.final.time - h.initial.time
+  let growth := GeoLean.Nonlinear.rationalExpUpper h.degree (h.model.lipschitz * duration)
+  let factor := integratedGrowth h.model.lipschitz duration growth
+  ⟨result.final.time, AffineTerminalEnclosure.center h.model h.initial.value h.degree duration, growth,
+    AffineTerminalEnclosure.radius h.model h.initial.value h.degree h.degree duration h.initial.numerical 0,
+    AffineTerminalEnclosure.forcingRadius reg h.model lower upper * factor⟩
+
+def RefinementTail (h : History) (result : Result) : Prop :=
+  h.model.lipschitz * (result.final.time - h.initial.time) / ((h.degree : ℚ) + 2) < 1
+
+instance (h : History) (result : Result) : Decidable (RefinementTail h result) := by
+  unfold RefinementTail
+  infer_instance
+
+inductive Endpoint (h : History) (result : Result) (reg : Registration) (lower upper time : ℚ)
+    (name : String) (rows : Rows) where
+  | published (row : BoundRow result.final time name rows)
+  | refined (tail : RefinementTail h result) (row : BoundRow (refinedState h result reg lower upper) time name rows)
+
+def checkEndpoint (h : History) (result : Result) (reg : Registration) (lower upper time : ℚ)
+    (name : String) (rows : Rows) : Except Refusal (Endpoint h result reg lower upper time name rows) := do
+  match checkRow result.final time name rows with
+  | .ok row => return .published row
+  | .error .containment =>
+    let .isTrue tail := inferInstanceAs (Decidable (RefinementTail h result)) | .error .containment
+    return .refined tail (← checkRow (refinedState h result reg lower upper) time name rows)
+  | .error reason => throw reason
+
 structure CheckedHistory (ctx : Context) (base : OriginalHistory) (input : HistoryInput)
     (forward : E2EForwardPublication.Projection) where
   original : OriginalHistory
@@ -90,7 +133,8 @@ structure CheckedHistory (ctx : Context) (base : OriginalHistory) (input : Histo
   replayed : original.replayEnclosure = some result
   forcing : TransferConditions (candidateRegistration ctx.registration base.history original.history)
     ctx.packet original.history ctx.lower ctx.upper
-  row : BoundRow result.final forward.terminalTime input.name forward.terminals
+  endpoint : Endpoint original.history result (candidateRegistration ctx.registration base.history original.history)
+    ctx.lower ctx.upper forward.terminalTime input.name forward.terminals
 
 def checkHistory (ctx : Context) (base : OriginalHistory) (input : HistoryInput)
     (forward : E2EForwardPublication.Projection) : Except Refusal (CheckedHistory ctx base input forward) := do
@@ -103,8 +147,10 @@ def checkHistory (ctx : Context) (base : OriginalHistory) (input : HistoryInput)
       let .isTrue forcing := inferInstanceAs (Decidable (TransferConditions
         (candidateRegistration ctx.registration base.history original.history) ctx.packet original.history
         ctx.lower ctx.upper)) | .error .forcing
-      let row ← checkRow result.final forward.terminalTime input.name forward.terminals
-      return ⟨original, decoded, result, replayed, forcing, row⟩
+      let endpoint ← checkEndpoint original.history result
+        (candidateRegistration ctx.registration base.history original.history) ctx.lower ctx.upper
+        forward.terminalTime input.name forward.terminals
+      return ⟨original, decoded, result, replayed, forcing, endpoint⟩
 
 theorem CheckedHistory.encloses {ctx base input forward} (checked : CheckedHistory ctx base input forward)
     (fem : QoI ctx.packet ctx.lower ctx.upper) {candidate : OriginalHistory} {solution : ℝ → RealPoint}
@@ -115,9 +161,19 @@ theorem CheckedHistory.encloses {ctx base input forward} (checked : CheckedHisto
     (⟨fast.1, fast.2⟩ : Band).Contains (solution (forward.terminalTime : ℝ)).2 := by
   have same : candidate = checked.original := Option.some.inj (decoded.symm.trans checked.decoded)
   subst candidate
-  have enclosed := History.checked_enclosure_sound (OriginalHistory.replayEnclosure_checked checked.replayed)
-  have coupled := couple fem enclosed checked.forcing
-  exact checked.row.encloses (FEMReservoirSampling.publishedTrajectory_at coupled trace.1 trace.2).1 member
+  have original := OriginalHistory.replayEnclosure_checked checked.replayed
+  cases checked.endpoint with
+  | published row =>
+    have coupled := couple fem (History.checked_enclosure_sound original) checked.forcing
+    exact row.encloses (FEMReservoirSampling.publishedTrajectory_at coupled trace.1 trace.2).1 member
+  | refined tail row =>
+    have endpoint := AffineTerminalEnclosure.history_endpoint checked.original.history.degree original tail
+      (FEMReservoirSampling.physicalOutput_mem fem) checked.forcing trace.1 trace.2
+    apply row.encloses _ member
+    convert endpoint using 1
+    simp only [State.totalError, refinedState, AffineTerminalEnclosure.radius, add_zero]
+    push_cast
+    ring
 
 structure CheckedPair (result : SharedStudyCoverage.Replayed) where
   base : OriginalHistory
@@ -193,6 +249,7 @@ theorem checked_terminal_coverage {limits bits resultBits pins raw witnesses res
   exact ⟨posterior, normalizer, terminal, coverage terminal⟩
 
 #print axioms BoundRow.encloses
+#print axioms DisjointCoordinate.excludes
 #print axioms CheckedHistory.encloses
 #print axioms checked_terminal_coverage
 
