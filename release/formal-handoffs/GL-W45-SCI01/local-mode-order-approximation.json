@@ -1,4 +1,37 @@
 {
+  "affine_prior_and_study_prerequisites": {
+    "depends_on": [
+      "GL-W45-SCI01-CHANGE-01"
+    ],
+    "remaining": [
+      "Remaining original posterior proof dependencies and the selected labelled mode-order bridge."
+    ],
+    "scope": "The default umbrella did not load these imported modules. A direct predecessor build found proof elaboration errors. Repair exact branch coverage, string-key lookup and box-prior finite indexing while keeping their theorem statements and mathematical scope.",
+    "sources": {
+      "lean/GeoLean/UQ/CalibratedHistoryOriginals.lean": "sha256:058383c5aed2129e1f3a8a9b65a2b4680f934a99878879cb3a2be9b576aa479f",
+      "lean/GeoLean/UQ/CalibratedPosteriorStudyBounds.lean": "sha256:d513c7fc7c9f797cba614dec902870470dfd8092725fb3c661acc1eea638c37c",
+      "lean/GeoLean/UQ/CalibratedProjection.lean": "sha256:ba91ce4b33601f93967bdc9516bc4f6f5e7b0eb91f7726867a46b01222990220"
+    },
+    "status": "three source modules built in the standalone candidate",
+    "task": "GL-W45-SCI01-CHANGE-02A",
+    "validated_declarations": {
+      "GeoLean.UQ.CalibratedHistoryOriginals.World.channel_covered": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.UQ.CalibratedPosteriorStudy.Study.order_sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.UQ.CalibratedProjection.check_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
   "continuation": {
     "depends_on": [
       "GL-W45-SCI01-CHANGE-01"

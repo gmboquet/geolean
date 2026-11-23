@@ -71,9 +71,10 @@ private theorem named_lookup {α β : Type*} (f : α → Option β) (xs : List (
           have ex : value=x := Option.some.inj (by simpa using selected)
           subst x
           exact ⟨v,hv,by simp⟩
-        · have sel : rest.lookup name = some x := by simpa [List.lookup_cons,same] using selected
+        · have distinct : (name == k) = false := by simp [same]
+          have sel : rest.lookup name = some x := by simpa [List.lookup_cons, distinct] using selected
           obtain ⟨out,hf,hm⟩ := ih hr sel
-          exact ⟨out,hf,by simpa [List.lookup_cons,same] using hm⟩
+          exact ⟨out,hf,by simpa [List.lookup_cons, distinct] using hm⟩
 
 theorem map_some_member {α β : Type*} (f : α → Option β) (xs : List α) {ys : List β}
     (run : xs.mapM f = some ys) {x : α} (member : x ∈ xs) : ∃ y ∈ ys, f x = some y := by
@@ -376,9 +377,7 @@ theorem Study.robust_sound (s : Study W) (hw : s.registeredWeightsOK = true) :
       rw [← eq]
       apply inside_hull
       rcases List.mem_cons.mp inBands with eqb | hm
-      · subst chosen
-        left
-        simpa only [equal] using htarget
+      · exact Or.inl (eqb ▸ (equal ▸ htarget))
       · exact Or.inr ⟨chosen,hm,equal ▸ htarget⟩
 
 #print axioms Study.conditional_sound
