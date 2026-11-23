@@ -2929,9 +2929,13 @@ formal consumers and preserve original theorem statements and provenance.
   probabilistic radius matches its original event and marginal on one
   selected joint law. The family coverage theorem applies to both roles on
   the joint success event and charges any shared event once.
-- `GL-W46-RSI02-CHANGE-03` uses GL-W46-RSI02-CHANGE-02. Decode and
-  preflight the exact selected original criteria, scope and adoption
-  chronology before using the released outcome.
+- `GL-W46-RSI02-CHANGE-03` uses GL-W46-RSI02-CHANGE-02. Preflight
+  the exact original selected criteria, protocol, physical scope and
+  clock against the host approval. Replaying the same adoption bytes
+  always gives the same criterion.
+- `GL-W46-RSI02-CHANGE-04` uses GL-W46-RSI02-CHANGE-03. Reopen the
+  basis selected in the adoption and match the exact criteria and their
+  supporting originals before using the evaluation record.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
