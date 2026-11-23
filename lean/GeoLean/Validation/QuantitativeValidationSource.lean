@@ -1,4 +1,5 @@
 import GeoLean.Wire.Fields
+import GeoLean.Validation.CovarianceFactorReplay
 import Mathlib.Tactic
 
 /-! Original-byte replay for one calibration and one held-out validation
@@ -289,15 +290,18 @@ theorem covariance_positive {n : Nat} {matrix lower : Fin n → Fin n → ℚ}
     exact (activeAt k).1 hk
   have pos : 0 < (diagonal k : ℝ) * (loading lower x k)^2 :=
     mul_pos (by exact_mod_cast positive k) (sq_pos_of_ne_zero nonzeroLoading)
-  exact pos.trans_le (Finset.single_le_sum
-    (fun j _ => mul_nonneg (by exact_mod_cast (positive j).le) (sq_nonneg _)) (Finset.mem_univ k))
+  have contribution (j : Fin n) : 0 ≤ (diagonal j : ℝ) * (loading lower x j)^2 :=
+    mul_nonneg (by exact_mod_cast (positive j).le) (sq_nonneg _)
+  exact pos.trans_le (Finset.single_le_sum (fun j _ => contribution j) (Finset.mem_univ k))
 
 theorem covariance_null_direction {n : Nat} {matrix : Fin n → Fin n → ℚ} {direction : Fin n → ℚ}
     (nonzero : ∃ i, direction i ≠ 0) (annihilated : ∀ i, (∑ j, matrix i j * direction j) = 0) :
     ∃ x : Fin n → ℝ, (∃ i, x i ≠ 0) ∧ ∀ i, (∑ j, (matrix i j : ℝ) * x j) = 0 := by
   refine ⟨fun i => (direction i : ℝ), ?_, ?_⟩
   · obtain ⟨i, hi⟩ := nonzero
-    exact ⟨i, by exact_mod_cast hi⟩
+    refine ⟨i, ?_⟩
+    change (direction i : ℝ) ≠ 0
+    exact_mod_cast hi
   · intro i
     have lifted := congrArg (fun q : ℚ => (q : ℝ)) (annihilated i)
     simpa only [Rat.cast_sum, Rat.cast_mul, Rat.cast_zero] using lifted
@@ -311,6 +315,84 @@ def Covariance.MathMeaning (data : Covariance) : Prop :=
     | .positiveSemidefiniteSingular =>
       ∃ x : Fin data.matrix.length → ℝ,
         (∃ i, x i ≠ 0) ∧ ∀ i, (∑ j, (matrix i j : ℝ) * x j) = 0
+
+private def lowerAt (factors : CovarianceFactorReplay.Factors) {n : ℕ} (i j : Fin n) : ℚ :=
+  matrixEntry factors.lower i.val j.val
+
+private def pivotAt (factors : CovarianceFactorReplay.Factors) {n : ℕ} (i : Fin n) : ℚ :=
+  (factors.diagonal[i.val]?).getD 0
+
+private def originalAt (matrix : List (List ℚ)) (i j : Fin matrix.length) : ℚ :=
+  matrixEntry matrix i.val j.val
+
+structure ValidFactorization (matrix : List (List ℚ)) (factors : CovarianceFactorReplay.Factors) : Prop where
+  original_square : 0 < matrix.length ∧ ∀ row ∈ matrix, row.length = matrix.length
+  factor_square : factors.lower.length = matrix.length ∧ factors.diagonal.length = matrix.length ∧
+    ∀ row ∈ factors.lower, row.length = matrix.length
+  entries : ∀ i j : Fin matrix.length, originalAt matrix i j = factorEntry (lowerAt factors) (pivotAt factors) i j
+  nonnegative : ∀ i : Fin matrix.length, 0 ≤ pivotAt factors i
+  unit_diagonal : ∀ i : Fin matrix.length, lowerAt factors i i = 1
+  triangular : ∀ i j : Fin matrix.length, i < j → lowerAt factors i j = 0
+
+private def directionAt (direction : List ℚ) {n : ℕ} (i : Fin n) : ℚ :=
+  (direction[i.val]?).getD 0
+
+def NullDirectionValid (matrix : List (List ℚ)) (direction : List ℚ) : Prop :=
+  direction.length = matrix.length ∧ (∃ i : Fin matrix.length, directionAt direction i ≠ 0) ∧
+    ∀ i : Fin matrix.length, (∑ j : Fin matrix.length, originalAt matrix i j * directionAt direction j) = 0
+
+instance (matrix : List (List ℚ)) (direction : List ℚ) : Decidable (NullDirectionValid matrix direction) := by
+  unfold NullDirectionValid
+  infer_instance
+
+inductive DefinitenessWitness (matrix : List (List ℚ)) (factors : CovarianceFactorReplay.Factors)
+  | positive (pivots : ∀ i : Fin matrix.length, 0 < pivotAt factors i)
+  | singular (direction : List ℚ) (valid : NullDirectionValid matrix direction)
+
+structure CheckedCovariance (matrix : List (List ℚ)) where
+  factors : CovarianceFactorReplay.Factors
+  checked : ValidFactorization matrix factors
+  witness : DefinitenessWitness matrix factors
+
+def CheckedCovariance.report {matrix : List (List ℚ)} (certificate : CheckedCovariance matrix) : Covariance :=
+  ⟨matrix, match certificate.witness with
+    | .positive _ => .positiveDefinite
+    | .singular _ _ => .positiveSemidefiniteSingular⟩
+
+private def require (condition : Prop) [Decidable condition] : Option (PLift condition) :=
+  if verified : condition then some ⟨verified⟩ else none
+
+def checkCovarianceFactors (matrix : List (List ℚ)) (factors : CovarianceFactorReplay.Factors) :
+    Option (CheckedCovariance matrix) := do
+  let original ← require (0 < matrix.length ∧ ∀ row ∈ matrix, row.length = matrix.length)
+  let dimensions ← require (factors.lower.length = matrix.length ∧ factors.diagonal.length = matrix.length ∧
+    ∀ row ∈ factors.lower, row.length = matrix.length)
+  let exact ← require (∀ i j : Fin matrix.length,
+    originalAt matrix i j = factorEntry (lowerAt factors) (pivotAt factors) i j)
+  let nonnegative ← require (∀ i : Fin matrix.length, 0 ≤ pivotAt factors i)
+  let unitDiagonal ← require (∀ i : Fin matrix.length, lowerAt factors i i = 1)
+  let triangular ← require (∀ i j : Fin matrix.length, i < j → lowerAt factors i j = 0)
+  let checked : ValidFactorization matrix factors :=
+    ⟨original.down, dimensions.down, exact.down, nonnegative.down, unitDiagonal.down, triangular.down⟩
+  if positive : ∀ i : Fin matrix.length, 0 < pivotAt factors i then
+    return ⟨factors, checked, .positive positive⟩
+  else
+    let direction ← factors.nullDirection
+    let nullDirection ← require (NullDirectionValid matrix direction)
+    return ⟨factors, checked, .singular direction nullDirection.down⟩
+
+theorem CheckedCovariance.math_meaning {matrix : List (List ℚ)} (certificate : CheckedCovariance matrix) :
+    certificate.report.MathMeaning := by
+  obtain ⟨factors, verified, witness⟩ := certificate
+  cases witness with
+  | positive pivots =>
+    exact ⟨covariance_nonnegative verified.entries verified.nonnegative,
+      covariance_positive verified.entries pivots verified.unit_diagonal verified.triangular⟩
+  | singular direction valid =>
+    exact ⟨covariance_nonnegative verified.entries verified.nonnegative,
+      covariance_null_direction valid.2.1 valid.2.2⟩
+
+#print axioms CheckedCovariance.math_meaning
 
 def unit? : Value → Option Unit
   | .array entries => if entries.length = 7 then some () else none
