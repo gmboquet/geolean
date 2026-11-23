@@ -3401,6 +3401,15 @@ formal consumers and preserve original theorem statements and provenance.
   [Forward checker and proofs](../lean/GeoLean/Dynamics/E2EForwardPublication.lean)
   · [Development replay](../release/formal-handoffs/GL-E2E-FORWARD-UQ/local-registered-forward-publication.json)
   · [Replay command](proof-environment.md#registered-forward-publication)
+- `GL-E2E-FORWARD-UQ-CHANGE-02` uses GL-E2E-FORWARD-UQ-CHANGE-01.
+  Measure the six original forward documents and all five custody
+  digests. Compile `RegisteredForwardInput.certified` in the selected
+  installation and verify the original replay and three adverse controls.
+- `GL-E2E-FORWARD-UQ-CHANGE-03` uses GL-E2E-FORWARD-UQ-CHANGE-02 and
+  the prepared forward request and role map. Check the independently
+  selected inventory, remeasure the declared files, and replay the
+  exact original publication through the candidate command.
+  [Owned replay record](../release/formal-handoffs/GL-E2E-FORWARD-UQ/local-owned-forward-ingress.json)
 - `GL-E2E-INVERSE-UQ` has a proof binding the fitted count products to
   the original observation replay. The development kernel replay verifies
   eight fit and calibration count factors across the two registered histories,
