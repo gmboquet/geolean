@@ -721,6 +721,30 @@ identities. Statistical independence and calibration of the word source
 remain scientific premises.
 [Confirmation word replay evidence](../release/formal-handoffs/GL-W49-E2E01/local-confirmation-words.json)
 
+To replay a selected witnessed publication, supply its four original file
+digests, the authorized word-source approval file and digest, and the
+independently selected historical local trust snapshot identity. The input
+directory contains `sample_and_exposure_ledger.sqlite`,
+`sample_and_exposure_ledger.json`, `controlled_procedure.json` and
+`controlled_outcomes.json`.
+
+```sh
+PYTHONPATH=. python3 tools/replay_witnessed_campaign.py \
+  --input-directory "$PUBLICATION" --lake "$LAKE" \
+  --ledger-sha256 "$LEDGER_PIN" --report-sha256 "$REPORT_PIN" \
+  --procedure-sha256 "$PROCEDURE_PIN" --outcomes-sha256 "$OUTCOMES_PIN" \
+  --approval "$WORD_APPROVAL" --approval-sha256 "$APPROVAL_PIN" \
+  --local-trust-sha256 "$LOCAL_TRUST_PIN"
+```
+
+The runtime uses `cryptography` to verify the stored campaign and word
+attestations. It completes witness verification before opening the outcome
+file. It recomputes each exact outcome digest from the original fields and
+matches it to the signed terminal reward before calling Lean. The receipt
+records original and projection digests, the witness position and the
+replayed confirmation and unavailable counts.
+[Signed fixture intake evidence](../release/formal-handoffs/GL-W49-E2E01/local-witnessed-original-intake.json)
+
 ## Joint risk under adaptation
 
 Run these checks from the GeoLean root with the pinned Lake environment.
