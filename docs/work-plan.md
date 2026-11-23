@@ -2386,8 +2386,11 @@ formal consumers and preserve original theorem statements and provenance.
   arm receipts bind one exact evaluator, allowed inputs, platform and
   matched resource ceilings.
 - `GL-W44-LANG01-GAIN-CHANGE-02` uses GAIN-CHANGE-01 and
-  GL-W44-RSI01-LOCAL-AUDIT. Bind both arms to the original checkpoint
-  reservation, terminal receipt and complete whole-block trace.
+  GL-W44-RSI01-LOCAL-AUDIT. The original reservation and each protected
+  whole-block attempt bind the matched arm captures.
+- `GL-W44-LANG01-GAIN-CHANGE-03` uses GAIN-CHANGE-02. Recompute exact
+  paired scoring with complete weights, conservative missing arms and
+  independent primary and regression decisions.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

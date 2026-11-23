@@ -1,13 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-GAIN-CHANGE-01",
-      "GL-W44-RSI01-LOCAL-AUDIT"
+      "GL-W44-LANG01-GAIN-CHANGE-02"
     ],
-    "exit_evidence": "Every attempted or incomplete arm keeps its frozen block identity and observed source roles, and development originals do not leak into the protected outcome.",
-    "procedure": "Link both resource observations to one original checkpoint reservation and its terminal outcome. Retain each whole-block arm attempt and prove appropriate protected exposure and fallback prerequisites.",
-    "source": "lean/GeoLean/Statistics/MeasuredGainTrace.lean",
-    "task": "GL-W44-LANG01-GAIN-CHANGE-02"
+    "exit_evidence": "Every enrolled block preserves its weight. The measured verdict requires primary gain and every nonregression result, and adverse or unresolved outcomes stay visible.",
+    "procedure": "Bind one original primary gain and each frozen nonregression criterion. Recompute exact weighted paired score bounds using conservative incomplete-arm fallbacks.",
+    "source": "lean/GeoLean/Statistics/MeasuredGainBounds.lean",
+    "task": "GL-W44-LANG01-GAIN-CHANGE-03"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -4097,6 +4096,66 @@
     "source_sha256": "sha256:cd5601225d8ffe58a80647b2eead352eae24157b21527208ed358f30e2982122",
     "statement": "Separate original observations for the selected baseline and candidate bind one frozen evaluator, metric, ordered cases, platform, allowed source roles, resource observation method and five-dimensional budget. Actual usage may differ within the matched ceilings. Only registered inputs may be read after enrollment, and every failure or interruption retains its original disposition.",
     "task": "GL-W44-LANG01-GAIN-CHANGE-01"
+  },
+  "measured_gain_reserved_whole_block_trace": {
+    "audit": {
+      "GeoLean.Statistics.MeasuredGain.CompleteTrace.captured_open_follows_reservation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.CompleteTrace.captured_original_is_protected": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.CompleteTrace.completed_preserves_whole_block": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.CompleteTrace.exact_cases": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.ReservationLink.exposure_after_frozen_reservation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "fbc3252cd441de371f58db572f5232aeefddcdaa",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44MeasuredGainTrace.olean PROJECT/lean/GeoLean/Statistics/MeasuredGainTrace.lean",
+    "compiled_object_sha256": "sha256:a1b73088aa3f7b923512489f8b0081de7a813096d03000389dd7a5d04e504f3c",
+    "depends_on": [
+      "GL-W44-LANG01-GAIN-CHANGE-01",
+      "GL-W44-RSI01-LOCAL-AUDIT"
+    ],
+    "source": "lean/GeoLean/Statistics/MeasuredGainTrace.lean",
+    "source_sha256": "sha256:bb79292b479767b08acd47c0edab87c4e9e21ff4895e71b8e5c7d4ed9f86456d",
+    "statement": "The paired comparison retains the selected original checkpoint journal, reservation and terminal receipt, exact mechanism and both checkpoints. It preserves all enrolled physical blocks, exact completed whole-block inputs, and original failed, interrupted or unlaunched outcomes. Captured protected inputs occur after reservation, match the measured arm scope and stay disjoint from development sources.",
+    "task": "GL-W44-LANG01-GAIN-CHANGE-02"
   },
   "measured_gain_scope": {
     "base_revision": "1f5f51c67241e2e58dfedd47d2dd86fa7988e68f",
