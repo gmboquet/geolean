@@ -50,15 +50,75 @@
     "statement": "For each original dated deposition alternative, the selected archive, history and enrolled horizon supply the affine calendar age and original parameter interval. The rational closed intersection is exact for every real parameter. Empty, unresolved, and absent alternatives remain distinct.",
     "task": "GL-W46-SCI01-CHANGE-15"
   },
-  "continuation": {
+  "archive_mode_systematic_ranges": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.Calibration.biasRangeWithLead_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.DepositionMode.horizonBiasRange_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c84657fca52c8ec31d382731c18d8afd7a987416",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlHorizonSystematic.olean PROJECT/lean/GeoLean/Validation/DatedControlHorizonSystematic.lean",
+    "compiled_object_sha256": "sha256:297113b0676e2b016286890219d6ea53599d7d5def7b4f3ae13fc8c7a0f1108b",
     "depends_on": [
       "GL-W46-SCI01-CHANGE-06",
       "GL-W46-SCI01-CHANGE-15"
     ],
-    "exit_evidence": "An exact signed common-bias interval per eligible archived alternative, with a theorem reconstructing material, apparent-age, laboratory and reservoir witnesses.",
-    "procedure": "At a proposed common archive parameter, derive the exact allowed systematic correction for each in-situ or bounded reworked date alternative. Derive the material interval from the exact sampled affine age and signed lead. Finish the interval elimination against the original apparent age, laboratory and reservoir intervals. Preserve any unsupported mechanism separately.",
+    "fixture": {
+      "compiled_object_sha256": "sha256:6064cf9ad9290decd7c87c52ca4a3383254aa90833452ed6bd6d6d553682f6cf",
+      "diagnostic_sha256": "sha256:c4dbe29c1f41d6fe575001fbc55fc139b77b2ab86defb49de5ca1a0164dc0fed",
+      "new_cases": [
+        "singleton in-situ at closed boundary",
+        "bounded reworking broadens signed range",
+        "disjoint original mode remains empty",
+        "mixed unavailable",
+        "outside original support",
+        "explicitly absent date"
+      ],
+      "passed_controls": 39,
+      "printed_audits": 13,
+      "source": "tests/lean/accept/DatedControlReading.lean",
+      "source_sha256": "sha256:a013bae5b95001146dbc0de9aa5947d9e81392e841371f13d82ae5e3fb9804cf"
+    },
+    "shared_interval_reuse": {
+      "compiled_object_sha256": "sha256:0c5aeba6e4917946e7e3ad35081a3c884aca205dd99828ccbd83ab1be7124d2a",
+      "diagnostic_sha256": "sha256:a8e50f29efc5b6d3e45c4f192da1bee0de2a70c483a6fd76308a4274939eb313",
+      "names": [
+        "mem_sumBand",
+        "ageBand_complete",
+        "Calibration.biasReading_valid",
+        "Calibration.biasRange_iff"
+      ],
+      "source": "lean/GeoLean/Validation/DatedControlSystematic.lean",
+      "source_sha256": "sha256:20b7e24b1d15123de40f612b256c4aded6be00e47e7bad7f572e4e0e3466d164"
+    },
     "source": "lean/GeoLean/Validation/DatedControlHorizonSystematic.lean",
+    "source_sha256": "sha256:d66ba1bac7366d1df3c9649ec0e240552102e84635bd401cd32a13f474c5c71e",
+    "statement": "At a selected coordinate of the exact original archive, an in-situ or bounded-reworked mode gives the exact signed systematic correction range. Each value in that range reconstructs the original calibrated measurement, a physical material age and separate laboratory and reservoir values. Empty ranges, unavailable mechanisms, absent dates and out-of-support parameters retain separate representations.",
     "task": "GL-W46-SCI01-CHANGE-16"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-16"
+    ],
+    "exit_evidence": "The original one-sided reworking mechanism yields the exact signed bias interval or an adverse empty result for an impossible deposition age. Mixed provenance remains explicitly unresolved.",
+    "procedure": "For reworked dates without an adopted upper lead, derive an implied finite material upper bound from the original calibration and signed corrections. Intersect that bound with the physically ordered deposition age. Reuse the exact bounded-lead theorem, preserve empty and mixed cases, and verify both rational bound directions.",
+    "source": "lean/GeoLean/Validation/DatedControlUnboundedLead.lean",
+    "task": "GL-W46-SCI01-CHANGE-17"
   },
   "deposition_mechanism": {
     "audit": {
