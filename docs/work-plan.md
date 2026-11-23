@@ -2668,7 +2668,8 @@ formal consumers and preserve original theorem statements and provenance.
   witnesses, normalized order results and missing original predecessors.
 - `GL-W45-SCI01-LOCAL-AUDIT` uses GL-W45-SCI01-CHANGE-06. Pin 45
   original paths, covering 43 distinct byte contents. Recompute all 12
-  conditional rows. The standalone suite is running.
+  conditional rows. The standalone suites passed 107 accepted proofs,
+  17 expected rejections, 307 axiom audits and 98 Python tests.
 
 - `GL-W45-SCI01-APPROXIMATION-ARITHMETIC` uses GL-W45-SCI01-CHANGE-01.
   Exact examples cover positive, certain zero and unresolved normalizers,
