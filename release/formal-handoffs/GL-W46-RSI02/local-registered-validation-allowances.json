@@ -33,12 +33,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI02-CHANGE-05"
+      "GL-W46-RSI02-CHANGE-06"
     ],
-    "exit_evidence": "A revised criterion can be used only in a new independently selected evaluation, preserving the historical attempt.",
-    "procedure": "Link each revised adoption to the exact previous admitted lineage on the same clock. Require a new adoption and evaluation identity and exclude previously exposed groups across that lineage.",
-    "source": "lean/GeoLean/Validation/RegisteredAllowanceRevision.lean",
-    "task": "GL-W46-RSI02-CHANGE-06"
+    "exit_evidence": "An original-evidence scoring entry point whose result cannot be altered by supplying a new allowance under the old selected identity.",
+    "procedure": "Decode the exact selected forecast and later release against the checked lineage. Require original forecast, release and holdout commitments to agree with the frozen scope and authenticated clock before deriving the fixed decision.",
+    "source": "lean/GeoLean/Validation/RegisteredAllowanceOutcome.lean",
+    "task": "GL-W46-RSI02-CHANGE-07"
   },
   "criterion_evidence": {
     "audit": {
@@ -84,6 +84,29 @@
     "source_sha256": "sha256:12cb794ee16bf132d3502ae8c314782c1c8a20161b18d3deb0cebaf817da82f3",
     "statement": "The original bounded adoption bytes must match the authenticated host selection for protocol, exact candidate/quantity/unit/support/clock/partition, independent evaluation and its opening clock. Successful preflight over the same original bytes can only recover the same four criteria and warrant types. Standard deviation is outside the admitted warrant grammar.",
     "task": "GL-W46-RSI02-CHANGE-03"
+  },
+  "independent_revision": {
+    "audit": {
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Lineage.separate_evaluation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "41d5f604717a4e10eefe1fd0ebecdc8cc1994f53",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46RegisteredAllowanceRevision.olean PROJECT/lean/GeoLean/Validation/RegisteredAllowanceRevision.lean",
+    "compiled_object_sha256": "sha256:a786385a7fc1acee1bf013a410d62db1f8c3de993a2b5abb6414c5bc92b63ccb",
+    "depends_on": [
+      "GL-W46-RSI02-CHANGE-05"
+    ],
+    "source": "lean/GeoLean/Validation/RegisteredAllowanceRevision.lean",
+    "source_sha256": "sha256:4764b5ab1e32578becc2eb10f846b6be283dc72cf0432a45711db3ed8d2c97a3",
+    "statement": "A root plan must omit a previous adoption. A revision names the exact preceding original, advances its clock, uses fresh adoption and evaluation digests, and reserves groups excluded from all fitting and held-out exposure in the checked lineage.",
+    "task": "GL-W46-RSI02-CHANGE-06"
   },
   "prospective_evaluation": {
     "audit": {
