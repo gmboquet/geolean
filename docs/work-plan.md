@@ -2609,6 +2609,12 @@ formal consumers and preserve original theorem statements and provenance.
   remains open.
   [Replay procedure](proof-environment.md#guarded-uq-requests)
   · [Development handoff](../release/formal-handoffs/GL-W45-A03/local-uq-guards.json)
+
+- `GL-W45-A03-PARTITIONED-SCOPE` builds on the partitioned W45-A02
+  proof and existing guarded replay. Select the profile, exact request and
+  candidate independently. Retain the registered moment and model inputs.
+- `GL-W45-A03-PARTITIONED-CHANGE-01` uses PARTITIONED-SCOPE. Derive one
+  named original-byte claim for the verified scope and preserve typed refusal.
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
   readings under its declared model. The fixtures warrant the point `4`
