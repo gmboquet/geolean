@@ -1,5 +1,6 @@
 import Mathlib.Probability.Distributions.Uniform
 import GeoLean.Statistics.BoundedIIDSource
+import GeoLean.RecordedRun.ConfirmationWords
 
 /-! The four outputs use the same word in each trial. The probability space is
 the product over trial indices only. Failure masks may depend on the entire
@@ -306,6 +307,48 @@ private def member? (key : String) : Value → Option Value
   | .object fields => Fields.field? fields key
   | _ => none
 
+private def fieldRational? (value : Value) (name : String) : Option ℚ :=
+  member? name value >>= Fields.rational? 4096
+
+private def band? (value : Value) : Option Band := do
+  return ⟨← fieldRational? value "lower", ← fieldRational? value "upper"⟩
+
+structure FittedDesign where
+  first : String
+  second : String
+  design : Design
+
+/-- Read the actual branch midpoints and their enclosures even if no
+successful confirmation slot selected one of the two branches. -/
+def decodeFittedDesign (procedure : Value) : Option FittedDesign := do
+  let params ← member? "diffusion_qoi" (← member? "bounded_iid" procedure) >>= BoundedIIDSource.decodePacket
+  let law ← member? "law" procedure
+  let projection ← member? "posterior_projection" law
+  let some [first, second] := Fields.array? text? (← member? "history_order" projection) | none
+  guard (!first.isEmpty ∧ !second.isEmpty ∧ first ≠ second)
+  let probabilities ← Fields.object? [first, second] (← member? "posterior_probability_enclosures" projection)
+  let posterior ← Fields.field? probabilities first >>= band?
+  let complement ← Fields.field? probabilities second >>= band?
+  guard (0 ≤ posterior.lower ∧ posterior.lower ≤ posterior.upper ∧ posterior.upper ≤ 1 ∧
+    complement.lower = 1 - posterior.upper ∧ complement.upper = 1 - posterior.lower)
+  let sampler ← member? "sampler" projection
+  let cut ← member? "first_history_bucket_count" sampler >>= text? >>= String.toNat?
+  let transport ← fieldRational? projection "absolute_expectation_transport_limit"
+  let measuredTransport ← fieldRational? projection "absolute_expectation_transport_upper"
+  let perDraw ← fieldRational? projection "per_draw_reservoir_error_limit"
+  let gridWeight := (cut : ℚ) / (grid : ℚ)
+  guard (measuredTransport = max (gridWeight - posterior.lower) (posterior.upper - gridWeight) ∧
+    measuredTransport ≤ transport ∧ perDraw = params.numericalError)
+  let diffusion ← fieldRational? (← member? "diffusion_projection" law) "exact_mean_at_all_times"
+  let enclosure ← member? "terminal_enclosures" projection
+  let branch := fun history indicator => do
+    let terminal ← member? history enclosure
+    let slow ← member? "reservoir_slow" terminal >>= band?
+    let fast ← member? "reservoir_fast" terminal >>= band?
+    return ![(⟨diffusion, diffusion⟩ : Band), slow, fast, ⟨indicator, indicator⟩]
+  return ⟨first, second, ⟨params, cut, posterior, transport, params.totalRadius + transport,
+    ← branch first 1, ← branch second 0⟩⟩
+
 private def sampleIdentity (fields : List (String × Value)) : Option (List String) :=
   sampleKeys.mapM fun key => do
     let text ← Fields.field? fields key >>= text?
@@ -552,16 +595,17 @@ structure PublishedStatistics where
   coverage : ℚ
   deriving DecidableEq
 
-private def fieldRational? (value : Value) (name : String) : Option ℚ :=
-  member? name value >>= Fields.rational? 4096
-
 private def fieldCount? (value : Value) (name : String) (maximum : ℕ) : Option ℕ :=
   member? name value >>= Fields.natural? maximum
 
+def expectedStatistics (d : Design) (counts : Counts) : PublishedStatistics :=
+  let risk := 4 * d.params.risk
+  ⟨List.ofFn (report d counts), risk, 1 - risk⟩
+
 /-- Read the published fixed-N confirmation quantities and their distinct
 risk channels from the original statistical report. -/
-def checkPublishedStatistics (d : Design) (counts : Counts) (execution : Value)
-    (procedureDigest : String) (publication : Value) : Option PublishedStatistics := do
+private def validatePublishedStatistics (d : Design) (counts : Counts) (execution : Value)
+    (procedureDigest : String) (witness : RecordedRun.ConfirmationWords.Replayed) (publication : Value) : Option Unit := do
   let protocol ← member? "digest" (← member? "identity" execution) >>= text?
   Fields.literal? "scicert-e2e-controlled-statistical-result/0.1" (← member? "format" publication)
   Fields.literal? protocol (← member? "protocol_sha256" publication)
@@ -589,17 +633,21 @@ def checkPublishedStatistics (d : Design) (counts : Counts) (execution : Value)
   let risk ← fieldRational? channels "total"
   let budget ← fieldRational? (← member? "statistics" execution) "statistical_failure_budget"
   let coverage ← fieldRational? publication "simultaneous_model_conditional_coverage_lower_bound"
-  guard (sampling = (confirmationTargets.length : ℚ) * d.params.risk ∧ risk = sampling ∧
+  guard (sampling = (expectedStatistics d counts).risk ∧ risk = sampling ∧
     deterministic = d.params.numericalError + d.transport ∧ risk ≤ budget ∧
     0 ≤ coverage ∧ coverage = 1 - risk)
   let rows ← Fields.object? confirmationTargets (← member? "confirmation" (← member? "statistics" publication))
-  let confirmed ← (List.ofFn fun j : Target => j).mapM fun j => do
+  let first ← witness.outcomes.head?
+  let last ← witness.outcomes.getLast?
+  for j in (List.ofFn fun j : Target => j) do
     let name ← confirmationTargets[j.val]?
     let row ← Fields.field? rows name
     let rowCount ← fieldCount? row "count" n
     let completed ← fieldCount? row "completed" n
     let failed ← fieldCount? row "failed_or_aborted" n
     guard (rowCount = n ∧ completed = counts.hits + counts.misses ∧ failed = counts.failed)
+    Fields.literal? first.record (← member? "record_id_first" row)
+    Fields.literal? last.record (← member? "record_id_last" row)
     let lo ← fieldRational? row "mean_lower"
     let hi ← fieldRational? row "mean_upper"
     let lower ← fieldRational? row "lower"
@@ -608,8 +656,25 @@ def checkPublishedStatistics (d : Design) (counts : Counts) (execution : Value)
     let width ← fieldRational? row "width"
     let actual : Report := ⟨⟨lo,hi⟩,⟨lower,upper⟩⟩
     guard (actual = report d counts j ∧ radius = d.radius ∧ width = upper - lower)
-    return actual
-  return ⟨confirmed,risk,coverage⟩
+    let center ← member? "center" row
+    if lo = hi then
+      guard ((← Fields.rational? 4096 center) = lo)
+    else
+      match center with
+      | .null => pure ()
+      | _ => none
+
+def checkPublishedStatistics (d : Design) (counts : Counts) (execution : Value)
+    (procedureDigest : String) (witness : RecordedRun.ConfirmationWords.Replayed)
+    (publication : Value) : Option PublishedStatistics := do
+  validatePublishedStatistics d counts execution procedureDigest witness publication
+  return expectedStatistics d counts
+
+theorem checkPublishedStatistics_exact {d counts execution procedureDigest witness publication result}
+    (checked : checkPublishedStatistics d counts execution procedureDigest witness publication = some result) :
+    result = expectedStatistics d counts := by
+  obtain ⟨_, _, returned⟩ := Option.bind_eq_some_iff.mp checked
+  exact (Option.some.inj returned).symm
 
 def tally (d : Design) (words : Words d) (retain : Fin d.params.count → Bool) : Counts :=
   ⟨(Finset.univ.filter (fun i => retain i = true ∧ (words i).val < d.cut)).card,
@@ -717,6 +782,153 @@ theorem simultaneous_report (d : Design) (valid : d.Valid)
       (report d (tally d words (retain words)) j).interval.Contains (mix weight (a j) (b j))} := by
   simpa only [report_covers d retain] using simultaneous d valid weight a b posterior contained retain
 
+structure StatisticalOriginals where
+  witness : RecordedRun.ConfirmationWords.Originals
+  execution : List UInt8
+  procedure : List UInt8
+  publication : List UInt8
+
+def checkWitnessedTrace (fitted : FittedDesign) (witness : RecordedRun.ConfirmationWords.Replayed)
+    (block : Value) : Option {slots : List (Option Word) // slots.length = fitted.design.params.count} := do
+  let trace ← confirmationTrace fitted.design fitted.first fitted.second [block]
+  guard (trace = witness.words)
+  let slots ← decodeConfirmationWords trace
+  if size : slots.length = fitted.design.params.count then some ⟨slots, size⟩ else none
+
+theorem checkWitnessedTrace_sound {fitted witness block result}
+    (checked : checkWitnessedTrace fitted witness block = some result) :
+    confirmationTrace fitted.design fitted.first fitted.second [block] = some witness.words ∧
+    decodeConfirmationWords witness.words = some result.val := by
+  obtain ⟨trace, traceRead, rest⟩ := Option.bind_eq_some_iff.mp checked
+  obtain ⟨_, agreed, rest⟩ := Option.bind_eq_some_iff.mp rest
+  have same : trace = witness.words := by
+    by_contra different
+    simp [guard, different] at agreed
+  subst trace
+  obtain ⟨slots, decoded, rest⟩ := Option.bind_eq_some_iff.mp rest
+  by_cases size : slots.length = fitted.design.params.count
+  · have returned : (⟨slots, size⟩ : {s : List (Option Word) // s.length = fitted.design.params.count}) = result := by
+      simpa [size] using rest
+    exact ⟨traceRead, decoded.trans (congrArg (fun s => some s.val) returned)⟩
+  · simp [size] at rest
+
+structure StatisticalReplay where
+  fitted : FittedDesign
+  witness : RecordedRun.ConfirmationWords.Replayed
+  slots : {slots : List (Option Word) // slots.length = fitted.design.params.count}
+  published : PublishedStatistics
+
+def StatisticalReplay.counts (checked : StatisticalReplay) : Counts :=
+  countSlots checked.fitted.design.cut checked.slots.val
+
+private def confirmationOriginal? (value : Value) : Option Value := do
+  let fields ← Fields.object? ["fit", "calibration", "confirmation"] value
+  Fields.field? fields "confirmation"
+
+inductive StatisticsRefusal where
+  | witness | originals | design | roster | outcomes | publication | coverage
+
+private def requireRead (reason : StatisticsRefusal) : Option α → Except StatisticsRefusal α
+  | some value => .ok value
+  | none => .error reason
+
+private theorem requireRead_bind_ok {selected : Option α} {reason : StatisticsRefusal}
+    {next : α → Except StatisticsRefusal β} {result : β}
+    (accepted : (requireRead reason selected >>= next) = .ok result) :
+    ∃ value, selected = some value ∧ next value = .ok result := by
+  cases selected with
+  | none => contradiction
+  | some value => exact ⟨value, rfl, accepted⟩
+
+/-- Replay the witnessed campaign, the frozen model and all four reported
+intervals in one invocation. SHA-256 selection and signer trust are host inputs. -/
+def replayWitnessedStatistics (pins : RecordedRun.ConfirmationWords.Pins) (raw : StatisticalOriginals)
+    (limits : Limits := {}) : Except StatisticsRefusal StatisticalReplay := do
+  let witness ← requireRead .witness (RecordedRun.ConfirmationWords.replay pins raw.witness limits)
+  let execution ← requireRead .originals (Fields.decodeBytes some raw.execution limits)
+  let procedure ← requireRead .originals (Fields.decodeBytes some raw.procedure limits)
+  let fitted ← requireRead .design (decodeFittedDesign procedure)
+  let block ← requireRead .outcomes (Fields.decodeBytes confirmationOriginal? raw.witness.outcomes limits)
+  let () ← requireRead .roster (registeredConfirmationSlots fitted.design fitted.first fitted.second execution procedure [block])
+  let slots ← requireRead .outcomes (checkWitnessedTrace fitted witness block)
+  let counts := countSlots fitted.design.cut slots.val
+  let published ← requireRead .publication (Fields.decodeBytes
+    (checkPublishedStatistics fitted.design counts execution pins.procedure witness) raw.publication limits)
+  if fitted.design.Valid ∧ (19/20 : ℚ) ≤ published.coverage then
+    return ⟨fitted, witness, slots, published⟩
+  throw .coverage
+
+structure StatisticalEvidence (pins : RecordedRun.ConfirmationWords.Pins) (raw : StatisticalOriginals)
+    (limits : Limits) (result : StatisticalReplay) : Prop where
+  witness : RecordedRun.ConfirmationWords.Evidence pins raw.witness limits result.witness
+  valid : result.fitted.design.Valid
+  minimum : (19/20 : ℚ) ≤ result.published.coverage
+  sources : ∃ execution procedure block,
+    Fields.decodeBytes some raw.execution limits = some execution ∧
+    Fields.decodeBytes some raw.procedure limits = some procedure ∧
+    decodeFittedDesign procedure = some result.fitted ∧
+    Fields.decodeBytes confirmationOriginal? raw.witness.outcomes limits = some block ∧
+    registeredConfirmationSlots result.fitted.design result.fitted.first result.fitted.second
+      execution procedure [block] = some () ∧
+    checkWitnessedTrace result.fitted result.witness block = some result.slots ∧
+    Fields.decodeBytes (checkPublishedStatistics result.fitted.design result.counts execution pins.procedure result.witness)
+      raw.publication limits = some result.published
+
+theorem replayWitnessedStatistics_sound {pins raw limits result}
+    (accepted : replayWitnessedStatistics pins raw limits = .ok result) :
+    StatisticalEvidence pins raw limits result := by
+  obtain ⟨witness, witnessRead, rest⟩ := requireRead_bind_ok accepted
+  obtain ⟨execution, executionRead, rest⟩ := requireRead_bind_ok rest
+  obtain ⟨procedure, procedureRead, rest⟩ := requireRead_bind_ok rest
+  obtain ⟨fitted, fittedRead, rest⟩ := requireRead_bind_ok rest
+  obtain ⟨block, blockRead, rest⟩ := requireRead_bind_ok rest
+  obtain ⟨ready, rosterRead, rest⟩ := requireRead_bind_ok rest
+  cases ready
+  obtain ⟨slots, slotsRead, rest⟩ := requireRead_bind_ok rest
+  obtain ⟨published, publishedRead, rest⟩ := requireRead_bind_ok rest
+  by_cases valid : fitted.design.Valid ∧ (19/20 : ℚ) ≤ published.coverage
+  · have returned : Except.ok (StatisticalReplay.mk fitted witness slots published) =
+        (Except.ok result : Except StatisticsRefusal StatisticalReplay) := by
+      simpa only [if_pos valid] using rest
+    have same := Except.ok.inj returned
+    subst result
+    exact ⟨RecordedRun.ConfirmationWords.replay_sound witnessRead, valid.1, valid.2,
+      execution, procedure, block, executionRead, procedureRead, fittedRead, blockRead, rosterRead,
+      slotsRead, publishedRead⟩
+  · simp [valid] at rest
+
+theorem StatisticalEvidence.published_exact {pins raw limits result}
+    (checked : StatisticalEvidence pins raw limits result) :
+    result.published = expectedStatistics result.fitted.design result.counts := by
+  obtain ⟨_, _, _, _, _, _, _, _, _, published⟩ := checked.sources
+  obtain ⟨_, _, _, values⟩ := Fields.decodeBytes_sound published
+  exact checkPublishedStatistics_exact values
+
+theorem StatisticalEvidence.observed_tally {pins raw limits result}
+    (checked : StatisticalEvidence pins raw limits result) :
+    decodeConfirmationWords result.witness.words = some result.slots.val ∧
+    result.counts = tally result.fitted.design (recordedWord result.slots.val result.slots.property)
+      (recordedRetention result.slots.val result.slots.property) := by
+  obtain ⟨_, _, _, _, _, _, _, _, trace, _⟩ := checked.sources
+  exact ⟨(checkWitnessedTrace_sound trace).2, countSlots_tally _ _ result.slots.property⟩
+
+theorem StatisticalEvidence.conditional_coverage {pins raw limits result}
+    (checked : StatisticalEvidence pins raw limits result) (weight : ℝ) (a b : Target → ℝ)
+    (posterior : result.fitted.design.posterior.Contains weight)
+    (refs : ∀ j, (result.fitted.design.first j).Contains (a j) ∧ (result.fitted.design.second j).Contains (b j))
+    (retain : Words result.fitted.design → Fin result.fitted.design.params.count → Bool) :
+    (result.published.coverage : ℝ) ≤ (law result.fitted.design.params.count).real {words | ∀ j,
+      (report result.fitted.design (tally result.fitted.design words (retain words)) j).interval.Contains
+        (mix weight (a j) (b j))} := by
+  have nonnegative : 0 ≤ (result.fitted.design.params.risk : ℝ) := by
+    have positive := checked.valid.1.2.2.2.2.1
+    exact_mod_cast positive.le
+  have conservative : (result.published.coverage : ℝ) ≤ 1 - (result.fitted.design.params.risk : ℝ) := by
+    rw [checked.published_exact]
+    simp only [expectedStatistics, Rat.cast_sub, Rat.cast_one, Rat.cast_mul, Rat.cast_ofNat]
+    linarith
+  exact conservative.trans (simultaneous_report result.fitted.design checked.valid weight a b posterior refs retain)
+
 #print axioms hit_probability
 #print axioms coverage
 #print axioms simultaneous
@@ -724,5 +936,11 @@ theorem simultaneous_report (d : Design) (valid : d.Valid)
 #print axioms tally_congr_retained
 #print axioms tally_interval
 #print axioms simultaneous_report
+#print axioms checkPublishedStatistics_exact
+#print axioms checkWitnessedTrace_sound
+#print axioms replayWitnessedStatistics_sound
+#print axioms StatisticalEvidence.published_exact
+#print axioms StatisticalEvidence.observed_tally
+#print axioms StatisticalEvidence.conditional_coverage
 
 end GeoLean.Statistics.SharedHistoryCoverage

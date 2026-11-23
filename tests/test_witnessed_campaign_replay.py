@@ -1,5 +1,6 @@
 from collections import Counter
 from contextlib import closing
+from fractions import Fraction
 from hashlib import sha256
 import sqlite3
 
@@ -7,7 +8,7 @@ import pytest
 
 from geolean.core.codec import canonical, decode, raw_digest
 from tools.replay_fixed_campaign import ATTESTATION_DOMAIN, AUDIT_DOMAIN, PARTITIONS, WITNESS_EVENT
-from tools.replay_witnessed_campaign import FILES, identity, replay, word_plan
+from tools.replay_witnessed_campaign import FILES, STATISTICS_FILE, execution_identity, identity, replay, word_plan
 
 
 SCHEMA = {
@@ -24,9 +25,100 @@ SCHEMA = {
     "fixed_n_outcomes": "feedback, run, reward_id, status, outcome_digest",
 }
 
+TARGETS = ("diffusion_qoi", "reservoir_slow", "reservoir_fast", "history_posterior_probability")
+HISTORIES = ("gradual", "pulsed")
+MIDPOINTS = {h: dict(zip(TARGETS, values, strict=True)) for h, values in zip(
+    HISTORIES, (("1/2", "3/4", "2/3", "1/1"), ("1/2", "1/4", "1/3", "0/1")), strict=True)}
 
-def make_inputs(folder, *, tamper=None):
-    """Make GeoLean's four-slot signed fixture in the SciCert ledger wire format."""
+
+def frozen_statistics(samples, n, *, tamper):
+    execution = {
+        "candidates": [{"history_id": history} for history in HISTORIES],
+        "partitions": {"confirmation": {"campaign_ids": ["fixture"], "observation_ids": [
+            sample["source_observation_id"] for sample in samples["confirmation"]]}},
+        "statistics": {
+            "sample_size": {"N": n, "policy": "FIXED_N", "derived_before_outcomes": True},
+            "stopping": {
+                "optional_stopping": "UNSUPPORTED_WITHOUT_SEPARATE_PROTOCOL_AND_RISK_ALLOCATION",
+                "changes_after_confirmation": "INVALIDATE_CONFIRMATION",
+                "rule": f"Execute all predeclared candidates, all N={n} draws per target and all 20 diagnostic campaigns; "
+                        "no early success, early failure, retries for new credit or outcome-based selection.",
+            },
+            "statistical_failure_budget": "1/16" if tamper == "coverage" else "1/20",
+        },
+    }
+    if tamper == "roster":
+        execution["partitions"]["confirmation"]["observation_ids"].pop(0)
+    proposal = execution_identity(execution)
+    execution["identity"] = {"digest": proposal}
+    packet = {"format": "scicert-bounded-iid/0.1", "witness": {"degree": 10}, "claim": {
+        "format": "scicert-bounded-iid-claim/0.1", "count": n, "support": {"lower": "0/1", "upper": "1/1"},
+        "numerical_error": "0/1", "sampling_radius": "1/10", "total_radius": "1/10",
+        "risk": "1/64" if tamper == "coverage" else "1/80",
+        "target": "common-expectation/v1",
+    }}
+    projection = {
+        "history_order": list(HISTORIES), "posterior_probability_enclosures": {
+            h: {"lower": "1/2", "upper": "1/2"} for h in HISTORIES},
+        "sampler": {"law": "independent-uniform-u64-per-registered-record/v1", "encoding": "eight-byte-big-endian-lowercase-hex",
+                    "first_history_bucket_count": str(2**63), "first_history_probability": "1/2"},
+        "absolute_expectation_transport_limit": "0/1", "absolute_expectation_transport_upper": "0/1",
+        "per_draw_reservoir_error_limit": "0/1",
+        "terminal_enclosures": {h: {t: {"lower": values[t], "upper": values[t]}
+                                   for t in TARGETS[1:3]} for h, values in MIDPOINTS.items()},
+    }
+    if tamper == "posterior":
+        projection["posterior_probability_enclosures"]["pulsed"]["upper"] = "3/4"
+    procedure = {
+        "format": "scicert-e2e-controlled-statistical-procedure/0.5", "protocol_sha256": proposal,
+        "fixed_N": n, "targets": list(TARGETS), "sample_identities": samples, "exposure_identities": [], "exposure": {},
+        "bounded_iid": {target: packet for target in TARGETS},
+        "law": {"format": "scicert-e2e-controlled-statistical-law/0.5", "protocol_sha256": proposal,
+                "kind": "fitted-two-history-uniform-grid-pushforward/v1",
+                "diffusion_projection": {"exact_mean_at_all_times": "1/2"}, "posterior_projection": projection},
+        "premises": {"selection": {"scope": "all-predeclared-candidates-and-targets-no-outcome-selection/v1", "allocated_risk": "0/1"}},
+    }
+    return execution, procedure
+
+
+def publish_statistics(execution, procedure, outcomes, *, tamper):
+    confirmation = outcomes["confirmation"]
+    n = len(confirmation)
+    completed = [row for row in confirmation if row["status"] == "COMPLETED"]
+    unavailable = n - len(completed)
+    rows = {}
+    radius = Fraction(1, 10)
+    target_risk = procedure["bounded_iid"][TARGETS[0]]["claim"]["risk"]
+    risk = 4 * Fraction(target_risk)
+    for target in TARGETS:
+        lo = sum(Fraction(row["values"][target]) for row in completed) / n
+        hi = lo + Fraction(unavailable, n)
+        rows[target] = {"count": n, "completed": len(completed), "failed_or_aborted": unavailable,
+                        "record_id_first": confirmation[0]["record_id"], "record_id_last": confirmation[-1]["record_id"],
+                        "mean_lower": str(lo), "mean_upper": str(hi), "lower": str(lo - radius), "upper": str(hi + radius),
+                        "radius": str(radius), "width": str(hi - lo + 2 * radius), "center": None if unavailable else str(lo)}
+    report = {
+        "format": "scicert-e2e-controlled-statistical-result/0.1", "status": "OPEN",
+        "coverage_scope": "all-four-frozen-confirmation-targets-on-one-controlled-law/v1",
+        "protocol_sha256": execution["identity"]["digest"], "procedure_sha256": identity(procedure),
+        "fixed_N": n, "targets": list(TARGETS), "success_conditioning": False, "independence_assumed": False,
+        "failure_outcomes_retained": True, "risk_accounting": {"rule": "four-target-union-bound/v1"},
+        "target_risks": {target: target_risk for target in TARGETS},
+        "risk_channels": {"calibration": "0/1", "selection": "0/1", "numerical_failure": "0/1", "execution_failure": "0/1",
+                          "sampling": str(risk), "numerical_deterministic_error": "0/1", "total": str(risk)},
+        "simultaneous_model_conditional_coverage_lower_bound": str(1 - risk), "statistics": {"confirmation": rows},
+    }
+    if tamper == "interval":
+        rows["reservoir_slow"]["upper"] = "2/1"
+    if tamper == "risk":
+        report["risk_channels"]["execution_failure"] = "1/80"
+    if tamper == "endpoint":
+        rows["reservoir_fast"]["record_id_last"] = confirmation[-2]["record_id"]
+    return report
+
+
+def make_inputs(folder, *, tamper=None, statistics=False):
+    """Make a GeoLean signed fixture in the SciCert ledger wire format."""
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
     from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
@@ -63,13 +155,19 @@ def make_inputs(folder, *, tamper=None):
         signed = document | {"format": profile, "declaration": subject, "decision": decision}
         return attestation(signer, subject, signed)
 
-    indices = {"fit": [0], "calibration": [1], "confirmation": [2, 3]}
+    n = 256
+    indices = ({part: range(i*n, (i+1)*n) for i, part in enumerate(PARTITIONS)} if statistics
+               else {"fit": [0], "calibration": [1], "confirmation": [2, 3]})
     samples = {part: [{"record_id": f"run:{i}", "specimen_identity": f"specimen:{i}", "archive_identity": f"archive:{i}",
                        "exposure_id": f"exposure:{i}", "source_observation_id": f"source:{i}",
-                       "campaign_id": "fixture", "origin": "controlled-fixed-n-draw"} for i in numbers]
+                       "campaign_id": "fixture" if part == "confirmation" or not statistics else None,
+                       "origin": "controlled-fixed-n-draw"} for i in numbers]
                for part, numbers in indices.items()}
     procedure = {"format": "scicert-e2e-controlled-statistical-procedure/0.5", "sample_identities": samples}
     proposal = identity("fixture-proposal")
+    if statistics:
+        execution, procedure = frozen_statistics(samples, n, tamper=tamper)
+        proposal = execution["identity"]["digest"]
     generation = {"format": "scicert-training-generation/0.1", "evaluator": evaluator, "proposal": proposal,
                   "task_policy": identity("policy"), "reward_policy": identity({
                       "format": "scicert-e2e-local-controlled-reward-policy/0.2", "procedure": identity(procedure),
@@ -87,15 +185,24 @@ def make_inputs(folder, *, tamper=None):
     activation_id = identity(activation)
 
     observed_word = "0123456789abcdef"
-    words = ["1123456789abcdef" if tamper == "word" else observed_word, None]
+    original_words = (["0000000000000000"] * 128 + ["ffffffffffffffff"] * 127 + [None]
+                      if statistics else [observed_word, None])
+    words = list(original_words)
+    if tamper == "word":
+        words[0] = "1123456789abcdef"
     outcomes = {p: [] for p in PARTITIONS}
     for part in PARTITIONS:
-        for sample in samples[part]:
-            available = sample["record_id"] != "run:3"
+        for index, sample in enumerate(samples[part]):
+            word = original_words[index] if part == "confirmation" else observed_word
+            available = word is not None
+            history = "gradual" if available and int(word, 16) < 2**63 else "pulsed"
+            values = MIDPOINTS[history].copy() if statistics else {"diffusion_qoi": "1/2"}
+            if tamper == "branch" and part == "confirmation" and index == 0:
+                values["reservoir_slow"] = "2/3"
             outcome = sample | {"partition": part, "status": "COMPLETED" if available else "FAILED",
                                 "diagnostic": None if available else "CONTROLLED_RANDOM_WORD_UNAVAILABLE",
-                                "values": {"diffusion_qoi": "1/2"} if available else None,
-                                "history_draw": {"uniform_u64_be": observed_word, "history_id": "gradual"} if available else None}
+                                "values": values if available else None,
+                                "history_draw": {"uniform_u64_be": word, "history_id": history} if available else None}
             outcomes[part].append(outcome | {"encoding_digest": identity(outcome)})
     flat = [row for part in PARTITIONS for row in outcomes[part]]
 
@@ -195,12 +302,15 @@ def make_inputs(folder, *, tamper=None):
                           "exposures": len(roster), "feedback": len(roster)},
               "confirmation_word_origin": {"format": "scicert-confirmation-word-origin-receipt/1", "event": witness_event,
                   "request_sha256": subject, "transcript_sha256": identity(body), "attestation_sha256": identity(envelope),
-                  "issuer": witness, "source_sha256": plan["source_sha256"], "issued_at": 100, "confirmation_slots": 2,
-                  "unavailable_slots": 1, "independent_issuer_verified": True, "uniform_word_independence_established": False}}
+                  "issuer": witness, "source_sha256": plan["source_sha256"], "issued_at": 100, "confirmation_slots": len(words),
+                  "unavailable_slots": words.count(None), "independent_issuer_verified": True, "uniform_word_independence_established": False}}
     if tamper == "outcome":
         outcomes["confirmation"][0]["values"] = {"diffusion_qoi": "1/3"}
     for role, document in (("report", report), ("procedure", procedure), ("outcomes", outcomes)):
         (folder / FILES[role]).write_bytes(canonical(document))
+    if statistics:
+        (folder / "execution-protocol.json").write_bytes(canonical(execution))
+        (folder / STATISTICS_FILE).write_bytes(canonical(publish_statistics(execution, procedure, outcomes, tamper=tamper)))
     chosen = folder / "word-approval.json"
     chosen.write_bytes(canonical(approval))
     pins = {role: raw_digest((folder / name).read_bytes()) for role, name in FILES.items()}
@@ -219,3 +329,16 @@ def test_witnessed_replay_rejects_changed_originals_before_lean(tmp_path, case, 
         (tmp_path / FILES["outcomes"]).unlink()
     with pytest.raises(ValueError, match=reason):
         replay(tmp_path, *inputs, "/missing/lean", 30)
+
+
+def test_witnessed_statistics_rejects_foreign_execution_before_opening_outcomes(tmp_path):
+    pytest.importorskip("cryptography")
+    inputs = make_inputs(tmp_path)
+    (tmp_path / FILES["outcomes"]).unlink()
+    execution = {"statistics": {"statistical_failure_budget": "1/20"}}
+    execution["identity"] = {"digest": execution_identity(execution)}
+    selected = tmp_path / "execution-protocol.json"
+    selected.write_bytes(canonical(execution))
+    with pytest.raises(ValueError, match="Execution protocol differs from the signed campaign proposal"):
+        replay(tmp_path, *inputs, "/missing/lean", 30, execution_path=selected,
+               execution_pin=raw_digest(selected.read_bytes()), statistics_pin=identity("absent"))

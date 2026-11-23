@@ -762,6 +762,26 @@ records original and projection digests, the witness position and the
 replayed confirmation and unavailable counts.
 [Signed fixture intake evidence](../release/formal-handoffs/GL-W49-E2E01/local-witnessed-original-intake.json)
 
+For combined coverage replay, add the independently selected execution
+protocol and the digest of `risk_allocation_and_native_coverage.json` in
+the publication directory to the same command.
+
+```sh
+  --execution-protocol "$EXECUTION" --execution-protocol-sha256 "$EXECUTION_PIN" \
+  --statistics-sha256 "$STATISTICS_PIN"
+```
+
+The host remeasures the execution protocol's domain-separated identity
+against the signed campaign proposal. Lean reads the fitted cutoff,
+complementary probability bounds and branch enclosures from the same frozen
+procedure, matches the outcome trace to the witnessed words, and derives the
+four published intervals with full support for failed slots. The combined theorem
+checks the total reported bound of at least `19/20` under the declared
+product law and scientific enclosure premises. The signed local fixture
+contains 256 confirmation slots. Candidate-specific identification,
+acquisition and joint-risk evidence remain prerequisites for the handoff.
+[Combined replay evidence](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-witnessed-statistics.json)
+
 ## Joint risk under adaptation
 
 Run these checks from the GeoLean root with the pinned Lake environment.

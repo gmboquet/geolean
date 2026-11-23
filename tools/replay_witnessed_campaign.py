@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from time import monotonic
 
 from geolean.core.codec import canonical, decode, raw_digest
-from tools.replay_fixed_campaign import ArchivedTrust, PARTITIONS, ROOT, campaign_projection, require, verify_signature
+from tools.replay_fixed_campaign import AUDIT_DOMAIN, ArchivedTrust, PARTITIONS, ROOT, campaign_projection, require, verify_signature
 
 
 FILES = {
@@ -30,10 +30,19 @@ WORD = re.compile(r"[0-9a-f]{16}")
 SIGNATURE = re.compile(r"[0-9a-f]{128}")
 MODULE = "GeoLean.RecordedRun.ConfirmationWords"
 HARNESS = "tests/lean/support/ConfirmationWordsReplay.lean"
+STATISTICS_FILE = "risk_allocation_and_native_coverage.json"
+STATISTICS_MODULE = "GeoLean.Statistics.SharedHistoryCoverage"
+STATISTICS_HARNESS = "tests/lean/support/WitnessedStatisticsReplay.lean"
 
 
 def identity(value):
     return raw_digest(canonical(value))
+
+
+def execution_identity(execution):
+    body = {key: value for key, value in execution.items() if key != "identity"}
+    preimage = {"format": "scicert-e2e-geoscience-protocol-identity/0.1", "protocol": body}
+    return raw_digest(AUDIT_DOMAIN + canonical(preimage))
 
 
 def fields(value, expected, detail):
@@ -162,7 +171,11 @@ def bind_outcomes(outcomes, procedure, campaign):
                     f"Original outcome does not match the registered reward for {sample['record_id']}")
 
 
-def replay(directory, pins, approval_path, approval_pin, local_trust_pin, lake, seconds):
+def replay(directory, pins, approval_path, approval_pin, local_trust_pin, lake, seconds,
+           *, execution_path=None, execution_pin=None, statistics_pin=None):
+    selected = execution_path is not None
+    require(selected == (execution_pin is not None) == (statistics_pin is not None),
+            "Select the execution protocol and both statistical original digests together")
     deadline = monotonic() + seconds
 
     def run(*args):
@@ -185,24 +198,42 @@ def replay(directory, pins, approval_path, approval_pin, local_trust_pin, lake, 
         ledger.write_bytes(originals["ledger"])
         campaign, stats, event = campaign_projection(ledger, report, trust, witnessed=True)
         request, transcript, receipt = authenticate_witness(approval, trust.issuers, report, procedure, campaign, event)
+        if selected:
+            execution_raw = measured(execution_path, execution_pin, 4 * 1024 * 1024)
+            execution = decode(execution_raw)
+            require(execution_identity(execution) == execution["identity"]["digest"] == report["campaign_protocol"]["protocol"],
+                    "Execution protocol differs from the signed campaign proposal")
+            statistics_raw = measured(directory / STATISTICS_FILE, statistics_pin, 4 * 1024 * 1024)
+            (folder / "execution.json").write_bytes(execution_raw)
+            (folder / "procedure.json").write_bytes(originals["procedure"])
+            (folder / "statistics.json").write_bytes(statistics_raw)
         outcome_bytes = measured(directory / FILES["outcomes"], pins["outcomes"], 4 * 1024 * 1024)
         bind_outcomes(decode(outcome_bytes), procedure, campaign)
         packet = canonical(["geolean-witnessed-fixed-campaign-projection/1", event.position, campaign])
         for name, raw in (("projection.json", packet), ("request.json", canonical(request)),
                           ("transcript.json", canonical(transcript)), ("outcomes.json", outcome_bytes)):
             (folder / name).write_bytes(raw)
-        run("build", "+" + MODULE)
+        module, harness = (STATISTICS_MODULE, STATISTICS_HARNESS) if selected else (MODULE, HARNESS)
+        run("build", "+" + module)
         compiler = run("env", "lean", "--githash")
         plan = request["word_origin_plan"]
-        counts = run("env", "lean", "-j", "1", "--tstack=65536", "--run", HARNESS, str(folder),
+        counts = run("env", "lean", "-j", "1", "--tstack=65536", "--run", harness, str(folder),
                      receipt["request_sha256"], request["procedure_sha256"], request["registration_head"],
                      plan["issuer"], plan["source_sha256"], plan["key_sha256"])
-        expected = [receipt["confirmation_slots"], receipt["unavailable_slots"], event.position]
-        require(counts == ",".join(map(str, expected)), "Kernel word replay differs from the verified witness")
-    return {"format": "geolean-witnessed-campaign-replay/1", "original_sha256": pins, "approval_sha256": approval_pin,
+        expected = list(map(str, (receipt["confirmation_slots"], receipt["unavailable_slots"], event.position)))
+        outputs = counts.split(",")
+        require(len(outputs) == (6 if selected else 3) and outputs[:3] == expected,
+                "Kernel word replay differs from the verified witness")
+    result = {"format": "geolean-witnessed-campaign-replay/1", "original_sha256": pins, "approval_sha256": approval_pin,
             "local_trust_sha256": local_trust_pin, "witness": receipt, "witness_position": event.position,
             "projection_sha256": raw_digest(packet), "fixed_count": stats, "lean_commit": compiler,
             "lake_manifest_sha256": raw_digest((ROOT / "lake-manifest.json").read_bytes())}
+    if selected:
+        result["statistics"] = {"execution_sha256": execution_pin, "publication_sha256": statistics_pin,
+                                "hits": int(outputs[3]), "misses": int(outputs[4]),
+                                "unavailable": receipt["unavailable_slots"],
+                                "model_conditional_coverage_lower_bound": outputs[5]}
+    return result
 
 
 if __name__ == "__main__":
@@ -213,9 +244,14 @@ if __name__ == "__main__":
     parser.add_argument("--approval", type=Path, required=True)
     parser.add_argument("--approval-sha256", required=True)
     parser.add_argument("--local-trust-sha256", required=True)
+    parser.add_argument("--execution-protocol", type=Path)
+    parser.add_argument("--execution-protocol-sha256")
+    parser.add_argument("--statistics-sha256")
     parser.add_argument("--lake", default="lake")
     parser.add_argument("--seconds", type=int, default=180)
     args = parser.parse_args()
     pins = {role: getattr(args, f"{role}_sha256") for role in FILES}
     print(json.dumps(replay(args.input_directory, pins, args.approval, args.approval_sha256,
-                            args.local_trust_sha256, args.lake, args.seconds), indent=2, sort_keys=True))
+                            args.local_trust_sha256, args.lake, args.seconds, execution_path=args.execution_protocol,
+                            execution_pin=args.execution_protocol_sha256, statistics_pin=args.statistics_sha256),
+                     indent=2, sort_keys=True))
