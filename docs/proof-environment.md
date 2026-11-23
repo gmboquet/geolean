@@ -333,6 +333,36 @@ of `-27/40`, and separately constructs a synthetic baseline trace that
 attains its member upper of `-7/5`. The recorded inventory identifies the
 originals for the accepted fixture and all twenty-two typed controls.
 
+## Coupled pilot uncertainty and precision
+
+`GeoLean.UQ.PilotUtilitySource.replay` takes the original registration
+and report with independently selected SHA-256 and byte counts. The
+registration names each graph, target, space, time, history, prior and
+mode, as well as its inverse target and order. Each row freezes the
+coverage floor and separate forward and inverse width limits.
+
+For each branch call `GeoLean.UQ.PilotBranchEvidence.replayRisk` on its
+selected law, risk request and risk report. Use
+`GeoLean.UQ.PilotUtilityEvidence.replayRow` for the original forward
+source, request, input law, pushforward and the selected inverse order
+entry. Pass branch proofs to `GeoLean.UQ.PilotUtilityEvidence.check` in
+registration order, with rows grouped in that same order. Its forward
+theorem requires an interpretation of the selected joint law and the
+actual traces. Its inverse theorem requires the original approximation
+warrants under the selected posterior.
+
+```sh
+"$LAKE" build +GeoLean.UQ.PilotUtilityEvidence
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/CoupledModeApproximationSource.lean
+```
+
+The synthetic pilot retains a local-hour and whole-day result on the
+early branch and a separate late alternative. The early branch has
+fourteen event-role occurrences, three original failure events, and one
+total risk of `3/10`. The early whole-day width `6/5` exceeds its frozen
+limit of `1`, despite reaching the coverage floor. The opposite chronology
+probabilities and the adverse row remain in the replayed report.
+
 ## Registered forward publication
 
 The forward checker reconstructs the separate FEM request and numerical report,

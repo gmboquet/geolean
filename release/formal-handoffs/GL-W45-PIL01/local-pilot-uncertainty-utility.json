@@ -33,11 +33,16 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W45-PIL01-CHANGE-10"
+      "GL-W45-PIL01-LOCAL-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W44-A01-HANDOFF"
     ],
-    "exit_evidence": "Pinned standalone report inventory, observed proof audits and explicit prerequisites for authentic handoff.",
-    "procedure": "Independently recompute the branch risks, exact per-scope width and chronology probabilities from original bytes. Check every request and refusal identity, record proof and full suite evidence, and carry the domain adoption premises forward.",
-    "task": "GL-W45-PIL01-LOCAL-AUDIT"
+    "remaining_domain_inputs": [
+      "Independent prospective spatial/time scales, measurement and forecast usefulness criteria, named structural alternatives and conditional priors for each applicable pilot.",
+      "Adopted scientific outputs and traces on each joint law, matched original conditional posterior data and independently established numerical, coupling, observation and surrogate error warrants."
+    ],
+    "remaining_evidence": "Select genuine issue-time scope, native forward and inverse originals, source-indexed failure warrants and interpretations on the enrolled candidate. Publish only the checked scoped statements and observed fresh replay.",
+    "task": "GL-W45-PIL01-HANDOFF"
   },
   "exact_pilot_roster": {
     "audit": {
@@ -81,6 +86,447 @@
     "task": "GL-W45-PIL01-CHANGE-02"
   },
   "format": "geolean-local-development-handoff/1",
+  "local_original_audit": {
+    "candidate": "0ef05efee14aa4959e1430d0af46d9206e646e64",
+    "control_count": 15,
+    "control_variant_files": 15,
+    "depends_on": [
+      "GL-W45-PIL01-CHANGE-10"
+    ],
+    "directory_paths": 30,
+    "independent_report_sha256": "sha256:ffc987eb50631a6b2efc6f2b85119dec9275f9c966e8921b799e83ce79a09f33",
+    "kernel_fixture_log_sha256": "sha256:233d3bb1cc4255531fd173b7f9a00d878039955a462608c3f2bee48103f64247",
+    "kernel_fixture_sha256": "sha256:4c98857e2ac758aa255fa884160a48f9c45cf34211f6b6c47962d86975deac37",
+    "original_inventory": {
+      "pilot_uncertainty_utility/alternative-execution-risk-request.json": {
+        "bytes": 1571,
+        "sha256": "sha256:6b00d8f32205005f2cb3fbc31e0510f0342332eb020a7a80de670852b7283f06"
+      },
+      "pilot_uncertainty_utility/alternative-execution-risk-result.json": {
+        "bytes": 1627,
+        "sha256": "sha256:177dcf87cac95eae392a04273281b6ff594b82fe783a37501eb89c2607446f79"
+      },
+      "pilot_uncertainty_utility/baseline-execution-risk-request.json": {
+        "bytes": 2250,
+        "sha256": "sha256:edbdac03c4257b821ca00d110a0103726b2534b4fd44b8b0ac13f3c334ab4983"
+      },
+      "pilot_uncertainty_utility/baseline-execution-risk-result.json": {
+        "bytes": 2306,
+        "sha256": "sha256:0a546f6b359cb4b6cd2130f03737f957d08be984fb5546f3bbfd234102076d02"
+      },
+      "pilot_uncertainty_utility/controls/duplicated-branch/report.json": {
+        "bytes": 2389,
+        "sha256": "sha256:33f7a2ddfd17d878a5366fdbb87f81fa2075f2c263ef54e4533ae0f0136bfc86"
+      },
+      "pilot_uncertainty_utility/controls/duplicated-branch/request.json": {
+        "bytes": 8826,
+        "sha256": "sha256:3ba510a3856bfa0740d2c33f92fa9d157f7d28efc042c97da644d7a7157b60a6"
+      },
+      "pilot_uncertainty_utility/controls/foreign-request/report.json": {
+        "bytes": 2389,
+        "sha256": "sha256:d068465c70fb4fd48f510ad017fcfc1dcb2a182b193f96393ec9ab63c431153f"
+      },
+      "pilot_uncertainty_utility/controls/forged-family-pass/report.json": {
+        "bytes": 2385,
+        "sha256": "sha256:194478d22c33c7c226b2929d473a16089a58282eac20a3179f5f762255d73f3a"
+      },
+      "pilot_uncertainty_utility/controls/forged-width-pass/report.json": {
+        "bytes": 2385,
+        "sha256": "sha256:4c88c61181a795967e15fd7170daee33c41a26d0a4a301ffec3c86cb1ba53eda"
+      },
+      "pilot_uncertainty_utility/controls/hidden-inverse-alternative/report.json": {
+        "bytes": 2390,
+        "sha256": "sha256:97b8b1f54f07ecea48592ed47eeeabf55ed97739b75a040c4c06ba81ede8bffc"
+      },
+      "pilot_uncertainty_utility/controls/invented-forward-interval/report.json": {
+        "bytes": 2393,
+        "sha256": "sha256:91a8b83cd82b12a681fdeac53428c8e479fcfa9b4e32f20571977e17b11d3585"
+      },
+      "pilot_uncertainty_utility/controls/invented-mode-probability/report.json": {
+        "bytes": 2389,
+        "sha256": "sha256:08384914d85273085ac9cafc8f34a3d1b866265c6db8b000d3edfe5b64b3067a"
+      },
+      "pilot_uncertainty_utility/controls/invented-shared-coverage/report.json": {
+        "bytes": 2388,
+        "sha256": "sha256:8cd169dcea0eb5e118fb9a8faee11ed99c811d055585354264379fe5a8d7bca9"
+      },
+      "pilot_uncertainty_utility/controls/malformed-request/report.json": {
+        "bytes": 2386,
+        "sha256": "sha256:5f22cb01ceb2e136423edec2b58079c64a4be0f9508abe7ea8083532013cbfca"
+      },
+      "pilot_uncertainty_utility/controls/malformed-request/request.json": {
+        "bytes": 2,
+        "sha256": "sha256:a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c"
+      },
+      "pilot_uncertainty_utility/controls/missing-alternative/report.json": {
+        "bytes": 1656,
+        "sha256": "sha256:68d86be7a4170bef3941e7bd2a2ee9b1c3e921bad9f57c1a12ebd54091594909"
+      },
+      "pilot_uncertainty_utility/controls/relaxed-after-publication/report.json": {
+        "bytes": 2389,
+        "sha256": "sha256:a6f029ce680cd3ea22dc2f8aaa2530db0d557b834126851d774107ab692c475e"
+      },
+      "pilot_uncertainty_utility/controls/relaxed-after-publication/request.json": {
+        "bytes": 8327,
+        "sha256": "sha256:2b1db5d09fe289efe2bbafd2743e73abdc6095f9b41d753ecb2f92fa13c01ead"
+      },
+      "pilot_uncertainty_utility/controls/swapped-scale-rows/report.json": {
+        "bytes": 2389,
+        "sha256": "sha256:13ebe019509e76fd9451fc644f44bc171cff09eac88fe50754a45f1cb1353dc7"
+      },
+      "pilot_uncertainty_utility/original/alternative-execution-law.json": {
+        "bytes": 280,
+        "sha256": "sha256:0fdc79dd36cb88dc304f189aae5c2f448f3a9b109adaaa1f0957fb9609b6a8d2"
+      },
+      "pilot_uncertainty_utility/original/baseline-execution-law.json": {
+        "bytes": 277,
+        "sha256": "sha256:e8aa48fc6278db9f02cafe13fa27f692bea5e83a4887f5bc5f70d5c3d11423b3"
+      },
+      "pilot_uncertainty_utility/original/day-window.json": {
+        "bytes": 103,
+        "sha256": "sha256:5822ad0382e0467cb17a7c2bca65b27f45e6d9e2001a376120bf5c9746a4fe1a"
+      },
+      "pilot_uncertainty_utility/original/graph.json": {
+        "bytes": 100,
+        "sha256": "sha256:781b3531fc77a6f975bf52689f560d9c10d087b7e801718f39652cbfdfa74949"
+      },
+      "pilot_uncertainty_utility/original/hour-window.json": {
+        "bytes": 94,
+        "sha256": "sha256:06ce0874def67d5a70248c7b361a38156c8f92efd2f9e3d66f053a8572f2f3b5"
+      },
+      "pilot_uncertainty_utility/original/local-output.json": {
+        "bytes": 299,
+        "sha256": "sha256:00f1c8b4559f26d58d87d6bf09f8c01560f3d4ca9860dbc71ca6bdf95987a4c0"
+      },
+      "pilot_uncertainty_utility/original/local-support.json": {
+        "bytes": 98,
+        "sha256": "sha256:cf0692f8d06d3e4af081e9419ade9dabbb3d2b0018fd0ae4e65ba91446b463a2"
+      },
+      "pilot_uncertainty_utility/original/whole-output.json": {
+        "bytes": 300,
+        "sha256": "sha256:adb123fda10067f4751abfeab7035353f9ef2021a8555bb5461bf20b60fa2563"
+      },
+      "pilot_uncertainty_utility/original/whole-support.json": {
+        "bytes": 98,
+        "sha256": "sha256:221e58ccf2c7d152225e619fac25ac2e77a2ec3a12bb94b3bfa6050ca656c2a6"
+      },
+      "pilot_uncertainty_utility/report.json": {
+        "bytes": 2389,
+        "sha256": "sha256:74ef465082ea79b57796d135564ccbaaa9c71ebf477ee0535e73df92e844267d"
+      },
+      "pilot_uncertainty_utility/request.json": {
+        "bytes": 8327,
+        "sha256": "sha256:acf1a3b9e579a4e8c3a0ce0317a6b514c4af5f66d58257834dbd8606fc5c9858"
+      }
+    },
+    "predecessor_input_paths": 25,
+    "retained_branches": [
+      {
+        "events": 3,
+        "key": [
+          "baseline-execution",
+          "equal-prior",
+          "early"
+        ],
+        "law": {
+          "bytes": 277,
+          "sha256": "sha256:e8aa48fc6278db9f02cafe13fa27f692bea5e83a4887f5bc5f70d5c3d11423b3"
+        },
+        "risk": "3/10",
+        "role_occurrences": 14,
+        "simultaneous_lower": "7/10"
+      },
+      {
+        "events": 3,
+        "key": [
+          "alternative-execution",
+          "raised-prior",
+          "late"
+        ],
+        "law": {
+          "bytes": 280,
+          "sha256": "sha256:0fdc79dd36cb88dc304f189aae5c2f448f3a9b109adaaa1f0957fb9609b6a8d2"
+        },
+        "risk": "3/10",
+        "role_occurrences": 7,
+        "simultaneous_lower": "7/10"
+      }
+    ],
+    "retained_rows": [
+      {
+        "branch": "baseline-execution",
+        "forward_width": "6/5",
+        "judgments": [
+          "met",
+          "met",
+          "met"
+        ],
+        "mode": "early",
+        "order_probability": [
+          "1",
+          "1"
+        ],
+        "prior": "equal-prior",
+        "target": "sha256:cf0692f8d06d3e4af081e9419ade9dabbb3d2b0018fd0ae4e65ba91446b463a2",
+        "window_pin": {
+          "bytes": 94,
+          "sha256": "sha256:06ce0874def67d5a70248c7b361a38156c8f92efd2f9e3d66f053a8572f2f3b5"
+        }
+      },
+      {
+        "branch": "baseline-execution",
+        "forward_width": "6/5",
+        "judgments": [
+          "met",
+          "adverse",
+          "met"
+        ],
+        "mode": "early",
+        "order_probability": [
+          "1",
+          "1"
+        ],
+        "prior": "equal-prior",
+        "target": "sha256:221e58ccf2c7d152225e619fac25ac2e77a2ec3a12bb94b3bfa6050ca656c2a6",
+        "window_pin": {
+          "bytes": 103,
+          "sha256": "sha256:5822ad0382e0467cb17a7c2bca65b27f45e6d9e2001a376120bf5c9746a4fe1a"
+        }
+      },
+      {
+        "branch": "alternative-execution",
+        "forward_width": "6/5",
+        "judgments": [
+          "met",
+          "met",
+          "met"
+        ],
+        "mode": "late",
+        "order_probability": [
+          "0",
+          "0"
+        ],
+        "prior": "raised-prior",
+        "target": "sha256:221e58ccf2c7d152225e619fac25ac2e77a2ec3a12bb94b3bfa6050ca656c2a6",
+        "window_pin": {
+          "bytes": 103,
+          "sha256": "sha256:5822ad0382e0467cb17a7c2bca65b27f45e6d9e2001a376120bf5c9746a4fe1a"
+        }
+      }
+    ],
+    "selected_dependency_inventory": {
+      "coupled_mode_approximation/chronology.json": {
+        "bytes": 681,
+        "sha256": "sha256:5e0e3c40a31cd9174259809a10740850fc6459b55c5d7337ba412f995056c84a"
+      },
+      "coupled_mode_approximation/estimates.json": {
+        "bytes": 3025,
+        "sha256": "sha256:911c6e2400da4dfa2c8e65cbfd2a25a9bb45fa9a1e93ae19ca18aeec4eace20c"
+      },
+      "coupled_mode_approximation/model.json": {
+        "bytes": 387,
+        "sha256": "sha256:77949efe5017d2f9f7d410ac56d52c5d8aa4d05d74d24fe0a80f4429890342a8"
+      },
+      "coupled_mode_approximation/original/candidate.json": {
+        "bytes": 198,
+        "sha256": "sha256:27ae64e4d1037ed666e5da65bf265c8ebb3bf5c08a8a8dc28b50280b459bf03b"
+      },
+      "coupled_mode_approximation/original/equal-prior-early-warrant.json": {
+        "bytes": 275,
+        "sha256": "sha256:a74f5a98d92311e45265c681da59f812b33e13c076a942e63750758de6112b30"
+      },
+      "coupled_mode_approximation/original/equal-prior-late-warrant.json": {
+        "bytes": 274,
+        "sha256": "sha256:0dd4d499afc3f8bb38653670fe047f0cac38d39838fd7e66182022ee573c0ca6"
+      },
+      "coupled_mode_approximation/original/raised-prior-early-warrant.json": {
+        "bytes": 276,
+        "sha256": "sha256:e1930dd62149ad0a6b51856f779f2487f2d604afaf1121557ea0981b597d0abf"
+      },
+      "coupled_mode_approximation/original/raised-prior-late-warrant.json": {
+        "bytes": 275,
+        "sha256": "sha256:59226091e6dbaeb79b6b2bc78215fec0fdc9cc158fea7c03038cf2ba929fc5d0"
+      },
+      "coupled_mode_approximation/original/time-datum.json": {
+        "bytes": 66,
+        "sha256": "sha256:092cb2e8e554809b958d616b91e72719ec5ea360042528cd2b83e9b38c39e144"
+      },
+      "coupled_mode_approximation/original/world-flat.json": {
+        "bytes": 79,
+        "sha256": "sha256:704bab2b1d8cc3f297a2bdac9e29e1809d36fc2c9a7b581f68bbdd20d42ed59d"
+      },
+      "coupled_mode_approximation/original/world-raised.json": {
+        "bytes": 79,
+        "sha256": "sha256:539bb1e4f03bd32b3fa3198f5c100d1348897cfbcdd5833b392c24a483c1eb9f"
+      },
+      "coupled_mode_approximation/report.json": {
+        "bytes": 3043,
+        "sha256": "sha256:2ad766f896589f19034085d99c7cc6a1063a2f6571297ba986f4f092ee267fa5"
+      },
+      "coupled_mode_approximation/request.json": {
+        "bytes": 517,
+        "sha256": "sha256:2565f2face8252169a2e77f0db64efb93527f992a241ffdff86176b3e12b4920"
+      },
+      "forward_joint_execution/forward-request.json": {
+        "bytes": 287,
+        "sha256": "sha256:9e6b1ed7ac6449019cfe75df9962cd7f335340de9e91fb00c768869e54ea08e7"
+      },
+      "forward_joint_execution/forward-source.json": {
+        "bytes": 1261,
+        "sha256": "sha256:bde123a2bf5edfd33d8c9c90540c2a18dad7c36463612f6cfda98b130d5f7bb4"
+      },
+      "forward_joint_execution/input-law.json": {
+        "bytes": 252,
+        "sha256": "sha256:9d8048f70b2083873bffbb445bd1ddf6473c4942adff17c371e12425a855c53f"
+      },
+      "forward_joint_execution/original/candidate.json": {
+        "bytes": 125,
+        "sha256": "sha256:dc2f9c48dbdbd8a949ef2a6b9cee027df0cd15f79146363a8146ceecfcb5cbfb"
+      },
+      "forward_joint_execution/original/empty-warrant.json": {
+        "bytes": 310,
+        "sha256": "sha256:a6e0b3b23c1909cdac8df0a1f5964434e7a73de8cf04e04fd674bb8bfb480f0e"
+      },
+      "forward_joint_execution/original/empty.json": {
+        "bytes": 204,
+        "sha256": "sha256:2dc52e124a4dd1c8aee853411d8d56c33240c36bbb8afdaa0813e90848b48ead"
+      },
+      "forward_joint_execution/original/joint-law.json": {
+        "bytes": 253,
+        "sha256": "sha256:8b3547ba2bcf9efbce0b0589bae5dffa5fba92a45472d5cb570bd54fc7ffb46a"
+      },
+      "forward_joint_execution/original/left-tail.json": {
+        "bytes": 205,
+        "sha256": "sha256:c128357e201bbc3f37e770e2543a9eb2f23c5af0f047b503b599a4afe96ecb96"
+      },
+      "forward_joint_execution/original/left-warrant.json": {
+        "bytes": 319,
+        "sha256": "sha256:3b072634f85e4491b523b25df9870cff2d3c24ddf73884c861237cf5b39e69e7"
+      },
+      "forward_joint_execution/original/right-tail.json": {
+        "bytes": 207,
+        "sha256": "sha256:fd8ea52ba70f6abac7fe8489d192f51e10faa0957bc8f16909810408dfde5600"
+      },
+      "forward_joint_execution/original/right-warrant.json": {
+        "bytes": 335,
+        "sha256": "sha256:ffc6a7bf6e368f41084111a7c46c33efcc030bfd82e4a62c6c843421754fd22b"
+      },
+      "forward_joint_execution/pushforward.json": {
+        "bytes": 438,
+        "sha256": "sha256:3fab3ae475d0bf1d7803a58734d4c99cde71e1d85aa3f3966532058208e79d35"
+      }
+    },
+    "summary": "adverse",
+    "task": "GL-W45-PIL01-LOCAL-AUDIT",
+    "typed_guards": {
+      "duplicated-branch": {
+        "expected": ".branchRosterMismatch",
+        "guard": "#guard refusesPacket",
+        "variant_paths": [
+          "controls/duplicated-branch/request.json",
+          "controls/duplicated-branch/report.json"
+        ]
+      },
+      "foreign-request": {
+        "expected": ".reportRequestMismatch",
+        "guard": "#guard refusesPacket",
+        "variant_paths": [
+          "controls/foreign-request/report.json"
+        ]
+      },
+      "foreign-signed-clock-direction": {
+        "expected": "\u27e8\"equal-prior\", \"early\", .after\u27e9 (.inverseRejected .orderScopeMismatch)",
+        "guard": "#guard refusesBoundRow pilotOriginals.report pilotPins.report",
+        "variant_paths": []
+      },
+      "forged-family-pass": {
+        "expected": ".summaryMismatch",
+        "guard": "#guard refusesPacket",
+        "variant_paths": [
+          "controls/forged-family-pass/report.json"
+        ]
+      },
+      "forged-width-pass": {
+        "expected": ".decisionMismatch",
+        "guard": "#guard refusesPacket",
+        "variant_paths": [
+          "controls/forged-width-pass/report.json"
+        ]
+      },
+      "hidden-inverse-alternative": {
+        "expected": "(.inverseRejected .precisionBandMismatch)",
+        "guard": "#guard refusesBoundRow",
+        "variant_paths": [
+          "controls/hidden-inverse-alternative/report.json"
+        ]
+      },
+      "invented-forward-interval": {
+        "expected": "(.forwardRejected .intervalMismatch)",
+        "guard": "#guard refusesBoundRow",
+        "variant_paths": [
+          "controls/invented-forward-interval/report.json"
+        ]
+      },
+      "invented-mode-probability": {
+        "expected": "(.inverseRejected .precisionBandMismatch)",
+        "guard": "#guard refusesBoundRow",
+        "variant_paths": [
+          "controls/invented-mode-probability/report.json"
+        ]
+      },
+      "invented-shared-coverage": {
+        "expected": "(.forwardRejected .coverageMismatch)",
+        "guard": "#guard refusesBoundRow",
+        "variant_paths": [
+          "controls/invented-shared-coverage/report.json"
+        ]
+      },
+      "malformed-request": {
+        "expected": ".requestRejected",
+        "guard": "#guard refusesPacket",
+        "variant_paths": [
+          "controls/malformed-request/request.json",
+          "controls/malformed-request/report.json"
+        ]
+      },
+      "missing-alternative": {
+        "expected": ".countMismatch",
+        "guard": "#guard refusesPacket",
+        "variant_paths": [
+          "controls/missing-alternative/report.json"
+        ]
+      },
+      "omitted-selected-branch-proof": {
+        "expected": "#guard rejectsOmission false",
+        "guard": "#guard rejectsOmission false",
+        "variant_paths": []
+      },
+      "omitted-shared-forward-member": {
+        "expected": "#guard rejectsOmission true",
+        "guard": "#guard rejectsOmission true",
+        "variant_paths": []
+      },
+      "relaxed-after-publication": {
+        "expected": ".selectionMismatch",
+        "guard": "#guard refusesPacket",
+        "variant_paths": [
+          "controls/relaxed-after-publication/request.json",
+          "controls/relaxed-after-publication/report.json"
+        ]
+      },
+      "swapped-scale-rows": {
+        "expected": "(.rowRejected .invalidRow)",
+        "guard": "#guard refusesPacket",
+        "variant_paths": [
+          "controls/swapped-scale-rows/report.json"
+        ]
+      }
+    },
+    "whole_suite": {
+      "candidate": "0ef05efee14aa4959e1430d0af46d9206e646e64",
+      "status": "running"
+    }
+  },
   "original_conditional_inverse_precision": {
     "audit": {
       "GeoLean.UQ.PilotInversePrecision.Certificate.conditional_precision": {
