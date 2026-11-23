@@ -548,12 +548,11 @@
   "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
   "continuation": {
     "depends_on": [
-      "GL-W45-A03-PARTITIONED-CHANGE-01"
+      "GL-W45-A03-PARTITIONED-CHANGE-02"
     ],
-    "exit_evidence": "Public guarded replay with per-input checked source and object identities, original model cohort, and exact refusal codes.",
-    "procedure": "Add an exact partitioned profile through the guarded Python proof interface. Require independently selected request and candidate pins, measure all original files, use only owned generated Lean templates and retain exact typed adverse outcomes.",
-    "source": "geolean/core/uq_guarded_native.py",
-    "task": "GL-W45-A03-PARTITIONED-CHANGE-02"
+    "exit_evidence": "A profile-specific replay record showing accepted source-scoped claims and refused substitutions.",
+    "procedure": "Exercise the standalone guarded command with both original positive proofs and independent typed failures. Retain each exact request, candidate, original role, generated source, proof, audit and environment.",
+    "task": "GL-W45-A03-PARTITIONED-CHANGE-03"
   },
   "environment_scope": "The recorded historical Darwin arm64 dependency bundle supplies this development replay.",
   "environment_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
@@ -626,6 +625,43 @@
     "GeoLean/Wire/StrictJson.lean": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43"
   },
   "optimistic_diagnostics_scope_unchanged": true,
+  "partitioned_guard_owned_runtime": {
+    "audits": {
+      "PartitionedDualInput.accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "PartitionedDualInput.certified": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "depends_on": [
+      "GL-W45-A03-PARTITIONED-CHANGE-01"
+    ],
+    "diagnostic_sha256": "sha256:7787cbadc58d574adc77bb2a6495cda7ee863e0ca3524df3245c8f1046b3d487",
+    "generated_input_object_sha256": "sha256:b40f9667c41c445ff29ec9358f9adaba80fbee805950d92d59eb89d926319251",
+    "generated_input_source_sha256": "sha256:935be096da9b7ae1e0a03f5f60287928dea5909f825f411326ef17b0992379bd",
+    "local_host_tests": {
+      "accepted": 4,
+      "diagnostic_sha256": "sha256:99cef98de12a8b8a90abbcb2033d076bfc563ea7951d4da90263da27288d16f6"
+    },
+    "method": "GeoLean.UQ.PartitionedDualGuard",
+    "scope": "Independent request and candidate selection, five exact byte roles, typed refusal constants and owned proof and receipt paths. The positive receipt retains exact scope and both mathematical and padded outputs after kernel acceptance.",
+    "source": "geolean/core/uq_guarded_native.py",
+    "source_sha256": "sha256:b24f95ad16050ae01f7295cb857590fb4041c6aac6b7261b364a94da7ba0315b",
+    "task": "GL-W45-A03-PARTITIONED-CHANGE-02"
+  },
   "partitioned_guard_scope": {
     "contract": "geolean-partitioned-dual-request/1",
     "depends_on": [

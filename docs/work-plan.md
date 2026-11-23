@@ -2618,6 +2618,8 @@ formal consumers and preserve original theorem statements and provenance.
   attainment conditional on the checked gap.
 - `GL-W45-A03-PARTITIONED-CHANGE-02` uses PARTITIONED-CHANGE-01. Expose
   the selected request and candidate through the owned guarded replay.
+- `GL-W45-A03-PARTITIONED-CHANGE-03` uses PARTITIONED-CHANGE-02. Run
+  the guarded command on both original claims and typed substitutions.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
