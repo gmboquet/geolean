@@ -74,12 +74,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W45-A02-PARTITIONED-CHANGE-04"
+      "GL-W45-A02-PARTITIONED-CHANGE-05"
     ],
-    "exit_evidence": "Native accepted original certificates and audited original soundness, global bound and attaining optimum.",
-    "procedure": "Replay distinct original certificates for an attaining piecewise objective and a feasible measure with a nonzero gap. Confirm exact native upper, feasible value, gap and expanded bound against the requested ceilings.",
-    "source": "tests/lean/accept/PartitionedDual.lean",
-    "task": "GL-W45-A02-PARTITIONED-CHANGE-05"
+    "exit_evidence": "Typed semantic and original-wire rejections, including an interior defect missed by an endpoint-only check.",
+    "procedure": "Exercise foreign originals, narrowed ceilings, complete interval and seam checks, an interior quadratic dual violation, and incorrect supports, weights, moments and feasible gaps with exact typed guards.",
+    "source": "tests/lean/accept/PartitionedDualControls.lean",
+    "task": "GL-W45-A02-PARTITIONED-CHANGE-06"
   },
   "controls": {
     "endpoint_only_dual_with_updated_source_request_and_witness": "refused",
@@ -567,6 +567,39 @@
     "source_sha256": "sha256:84f801902926440cd4a9da7be27f186d3154518cde1710526ec3f60e231866d5",
     "statement": "Replay the request, continuous piecewise model, declared moment class, finite witness and report from bounded original bytes. Check host-measured role identities, interval and model scope, exact whole-cell inequalities, attained value, gap and a separate expanded output ceiling. Kernel results quantify over every probability law with the registered moment and imply optimality only at zero gap.",
     "task": "GL-W45-A02-PARTITIONED-CHANGE-04"
+  },
+  "partitioned_positive_original_fixtures": {
+    "audit": {
+      "GeoLean.PartitionedDualFixture.attained_global_optimum": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PartitionedDualFixture.bounded_feasible_gap": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a814037d3079b6b3901599a1e08af2fabdf849b5",
+    "command": "lake env lean -j 1 --tstack=65536 -o W45PartitionedDualFixture.olean tests/lean/accept/PartitionedDual.lean",
+    "depends_on": [
+      "GL-W45-A02-PARTITIONED-CHANGE-04"
+    ],
+    "diagnostic_sha256": "sha256:5841e9726ade908c7b991923fcaf506c8a33e8b75a3fe0806b673ca9e3de0778",
+    "object_sha256": "sha256:3d6a54aa0a1ae4aa1ca107298fd59a90dedf02f634b67302ea19b887ea09dc6f",
+    "scope": "Both original certificates use the two exact pieces of absolute deviation from 1/2 and the whole class of laws with mean 1/2. The half-weighted endpoints attain the verified dual 1/2 at zero gap. The seam atom attains zero with a gap of 1/2. The mathematical dual remains separate from the expanded 11/20 boundary.",
+    "source": "tests/lean/accept/PartitionedDual.lean",
+    "source_sha256": "sha256:d96f2004d611cbf714f459012e49c8895937d5c02c5a4eb9fdde603744e60976",
+    "task": "GL-W45-A02-PARTITIONED-CHANGE-05"
   },
   "posterior": {
     "approximate_normalizer": "1",
