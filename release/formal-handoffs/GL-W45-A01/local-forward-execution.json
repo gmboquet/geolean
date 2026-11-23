@@ -5,6 +5,15 @@
     "1",
     "--tstack=65536"
   ],
+  "continuation": {
+    "depends_on": [
+      "GL-W45-A01-JOINT-SCOPE"
+    ],
+    "exit_evidence": "Named theorems keep all six numerical increments and charge every exact registered failure event once without a product assumption.",
+    "procedure": "Assign the protected forward reference and six incremental channels distinct ordered roles. Permit multiple roles to cite one named event. Transport all selected laws to one joint measure, prove that the complement of the charged event union encloses the final registered output and retains the input marginal.",
+    "source": "lean/GeoLean/UQ/ForwardJointExecution.lean",
+    "task": "GL-W45-A01-JOINT-CHANGE-01"
+  },
   "exact_execution_coverage": "7/10",
   "fixture": {
     "audit": {
@@ -86,6 +95,77 @@
     "request": "sha256:9e6b1ed7ac6449019cfe75df9962cd7f335340de9e91fb00c768869e54ea08e7",
     "source": "sha256:bde123a2bf5edfd33d8c9c90540c2a18dad7c36463612f6cfda98b130d5f7bb4",
     "tighter_risk_request": "sha256:fd278118bad256adbea2136748ad2e529ee1e98af8ac9ccb6a2ef976590617af"
+  },
+  "joint_execution_scope": {
+    "base_revision": "b7dab1b4f115ffbe7e286b3b2bc022fd870abc9d",
+    "depends_on": [],
+    "formal_completion_requires": [
+      "GL-W41-A01-HANDOFF",
+      "GL-W44-A01-HANDOFF",
+      "Signed current source and actual law, execution and acquisition correspondence.",
+      "Independently reviewed original per-event warrants, including candidate-specific numeric channel bounds."
+    ],
+    "input_contract": "geolean-forward-execution-risk/1 paired with the existing forward/v2 and dependent-risk originals",
+    "objective": "Separate the approximate law, statistical reference selection, and all six successive field error increments on one selected joint execution measure. Charge shared named failures once and bind the approved requested output without assuming independence.",
+    "prior_local_evidence": {
+      "lean/GeoLean/Statistics/DependentRiskSource.lean": "sha256:81d2786a8a3ba7a890cec767126707e14c9d423da908aa78c090d06fb69b7716",
+      "lean/GeoLean/UQ/ForwardExecution.lean": "sha256:ce8d71cf0c2b7b5aac3e0c1911d18f0f433419434b743e2ccc0f681c2e436cc7",
+      "lean/GeoLean/UQ/ForwardSource.lean": "sha256:7f0de91b7a9d7ff794ad3590e8c732b9ff6569e7613368d1567d737ae89f4387",
+      "release/formal-handoffs/GL-W44-A04/local-joint-risk.json": "sha256:a4b6ba246325a729b84c8a904b6ef78dd97d0ac4e169834e51edbae361f43740"
+    },
+    "slices": [
+      {
+        "depends_on": [
+          "GL-W45-A01-JOINT-SCOPE"
+        ],
+        "execute": "Assign the protected forward reference and six incremental channels distinct ordered roles. Permit multiple roles to cite one named event. Transport all selected laws to one joint measure, prove that the complement of the charged event union encloses the final registered output and retains the input marginal.",
+        "exit": "Named theorems keep all six numerical increments and charge every exact registered failure event once without a product assumption.",
+        "id": "GL-W45-A01-JOINT-CHANGE-01",
+        "minutes": 23,
+        "source": "lean/GeoLean/UQ/ForwardJointExecution.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W45-A01-JOINT-CHANGE-01"
+        ],
+        "execute": "Decode the original companion request and report. Bind the exact forward request, forward packet, marginal law, pushforward, joint law, event roster, risk ceiling, and ordered role list before composing the native proof.",
+        "exit": "Changes in candidate, role ordering, mathematical law or declared risk are rejected. The exact requested output consequence follows from the returned certificate and the selected semantic inputs.",
+        "id": "GL-W45-A01-JOINT-CHANGE-02",
+        "minutes": 26,
+        "source": "lean/GeoLean/UQ/ForwardJointSource.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W45-A01-JOINT-CHANGE-02"
+        ],
+        "execute": "Use the retained continuous forward/v2 request. Register exact named events on one atomless unit-interval law, sharing a failure region across two or more increments. Independently compute the actual coverage and show the charged roster preserves the retained bound.",
+        "exit": "A positive original proof binds the loss, input and execution laws, named channels, exact event allocation and observed result.",
+        "id": "GL-W45-A01-JOINT-CHANGE-03",
+        "minutes": 26,
+        "source": "tests/lean/accept/ForwardJointExecution.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W45-A01-JOINT-CHANGE-03"
+        ],
+        "execute": "Remove an error role, change its event identity, alter a shared event warrant, charge a shared event twice, use a probability product, retarget a law or source, and tighten the independent requested budget or output.",
+        "exit": "Typed negative cases reach distinct original admission premises and retain valid adverse or incomplete evidence.",
+        "id": "GL-W45-A01-JOINT-CHANGE-04",
+        "minutes": 22,
+        "source": "tests/lean/accept/ForwardJointControls.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W45-A01-JOINT-CHANGE-04"
+        ],
+        "execute": "Pin request, result, law, proof and adversarial artifacts. Recompute risk and output bounds independently, audit accepted axioms, and run exact-candidate standalone verification.",
+        "exit": "Observed verification and exact original closure are recorded with the missing authenticated application premises.",
+        "id": "GL-W45-A01-JOINT-LOCAL-AUDIT",
+        "minutes": 19,
+        "source": "release/formal-handoffs/GL-W45-A01/local-forward-execution.json"
+      }
+    ],
+    "task": "GL-W45-A01-JOINT-SCOPE"
   },
   "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "marginal_failure_risks": [
