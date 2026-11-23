@@ -3259,6 +3259,9 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI02-CHANGE-19` uses GL-W46-SCI02-CHANGE-18. Prove that the
   normalized tail decreases with the cutoff and increases with success
   weight at fixed positive total weight. Check the dyadic endmembers.
+- `GL-W46-SCI02-CHANGE-20` uses GL-W46-SCI02-CHANGE-19. Prove the exact
+  zero and full success endmembers and assemble the initial registered
+  dyadic bracket for a positive attainable cutoff and risk in (0, 1).
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
