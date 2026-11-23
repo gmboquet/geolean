@@ -80,7 +80,7 @@
     ],
     "exit_evidence": "Candidate-specific original proofs and an independently audited handoff with explicit scientific scope.",
     "procedure": "Bind authenticated original inputs and the actual mathematical application, then independently reproduce the named proof and report within the approved environment and current consumer selection.",
-    "status": "full standalone replay running; candidate and formal upstream deliveries outstanding",
+    "status": "awaiting authenticated current application and both upstream formal returns",
     "task": "GL-W45-A02-HANDOFF"
   },
   "controls": {
@@ -658,8 +658,14 @@
       }
     },
     "full_standalone": {
+      "accepted_proofs": 105,
+      "axiom_audits": 301,
       "candidate_commit": "6277e779e782576e043cf68bcabf6ab3768cf17c",
-      "status": "running"
+      "diagnostic_sha256": "sha256:49f01341c6e658116c1b3860d877d671f356f3938472b0299b3052659d27b12d",
+      "expected_rejections": 17,
+      "snapshot_log_sha256": "sha256:1aa2cf27d7f3c4cb564a12b0469792e4ff713588e0bccd7e28c68d71c14b4943",
+      "status": "passed",
+      "verified_git_blobs": 2473
     },
     "intentional_pin_discrepancies": {
       "aliased-request-report-digest": "report",
