@@ -3156,10 +3156,14 @@ formal consumers and preserve original theorem statements and provenance.
   distinguish a missing independent reading from a group with no
   independent controls. Prove each original reading's release clock.
 - `GL-W46-SCI01-CHANGE-23` uses GL-W46-SCI01-CHANGE-12,
-  GL-W46-SCI01-CHANGE-15 and GL-W46-SCI01-CHANGE-22. Add the compiled
-  original-byte group entry point. Reopen study, release, epoch and
-  exact registered control packets before preparing capped branches
-  and their full and independent decisions.
+  GL-W46-SCI01-CHANGE-15 and GL-W46-SCI01-CHANGE-22. Reopen the original
+  study, release, epoch and registered control packets in the compiled
+  group replay. Verify the input roster and independent-source aliases
+  before preparing capped branches and their role-scoped decisions.
+- `GL-W46-SCI01-CHANGE-24` uses GL-W46-SCI01-CHANGE-10 and
+  GL-W46-SCI01-CHANGE-23. Reopen the complete registered contact roster
+  in the same archive replay. Attach the conditional gap at the exact
+  archive coordinate and verify strict hiatus or exact continuity.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

@@ -1,4 +1,4 @@
-import GeoLean.Validation.DatedControlIndependentAssessment
+import GeoLean.Validation.DatedControlReplay
 import Lean.Data.Json
 
 namespace GeoLean.DatedControlReadingFixture
@@ -373,33 +373,32 @@ private def inSituOriginal := mechanismOriginal "in-situ" []
 #guard decide (groupReplay inSituOriginal [warrant] none true 3 (allModes := true) =
   some (.rowRejected .outsideArchive))
 
-private def prepareChoices {selected originalStudy limits} {study : CheckedStudy selected originalStudy limits}
-    {publication manifest} (release : CheckedRelease study publication manifest) (control : Control)
-    (basisDocument mechanism : Document) (raw : Option Document) (parameter : ℚ) :
-    Option (ControlChoices release parameter) := do
-  let permit ← (selectDate release control).toOption
-  let epoch ← (checkEpoch selected.scope epochDocument limits).toOption
-  let basis ← (checkBasis selected.scope control selected.adoptedAt epoch basisDocument
-    [primaryCurve, lab, reservoir, systematic, alternateCurve, lab, reservoir, systematic]).toOption
-  let reading ← (checkDate permit basis raw).toOption
-  let adopted ← (checkMechanism selected.scope control selected.adoptedAt mechanism [warrant] limits).toOption
-  let horizon ← (checkHorizon selected.scope control.location archiveDocument locationDocument).toOption
-  if supported : horizon.projected.parameterSupport.1 ≤ parameter ∧ parameter ≤ horizon.projected.parameterSupport.2 then
-    some ⟨control, permit, basis, reading, rfl, adopted, horizon, supported⟩
-  else none
+private def controlOriginals (control : Control) (basis mechanism : Document) (reading : Option Document) :
+    DatedControlOriginals :=
+  ⟨control.name, basis, [primaryCurve, lab, reservoir, systematic, alternateCurve, lab, reservoir, systematic],
+    mechanism, [warrant], locationDocument, reading⟩
 
 private inductive CombinationResult
   | checked (branches : List (List (Option (String × SourceIndex)) × GroupDecision))
   | rejected (reason : GroupCombinationFailure)
+  | replayRejected (reason : DatedGroupReplayFailure)
   | possible (choices : List (Option (String × SourceIndex))) (bias : ℚ)
   | adverse
   | incomplete
   | independentBranches (branches : List (List DateRole × Option GroupDecision × GroupDecision))
   deriving DecidableEq
 
+private inductive ChangedInput
+  | none
+  | calibrationAlias
+  | foreignEpoch
+  | wrongBasis
+  | missingReleasedBody
+
 private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (reverse : Bool := false)
     (omitSecond : Bool := false) (summarize : Bool := false) (parameter : ℚ := 0)
-    (firstRole : DateRole := .independent) (secondRole : DateRole := .independent) (independentOnly : Bool := false) :
+    (firstRole : DateRole := .independent) (secondRole : DateRole := .independent) (independentOnly : Bool := false)
+    (changed : ChangedInput := .none) :
     Option CombinationResult := do
   let first := {control with mechanism := inSituOriginal.measured, role := firstRole}
   let secondSpecimen := pin "22"
@@ -413,19 +412,29 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
     role := secondRole }
   let originalStudy := studyFor [first, second]
   let selected : StudySelection := ⟨originalStudy.measured, scope, 10⟩
-  let study ← (preflightStudy selected originalStudy {bytes := 65536}).toOption
   let firstRaw := body [("study", reference originalStudy.measured)] first
   let secondRaw := if secondPresent then some (body
     [("study", reference originalStudy.measured), ("modes", .arr #[primary, alternate])] second "61") else none
   let manifest := releaseFor originalStudy [(first, some firstRaw.measured), (second, secondRaw.map Document.measured)]
-  let release ← (admitRelease study ⟨manifest.measured, 20, 21, []⟩ manifest).toOption
-  let firstChoices ← prepareChoices release first basisDocument inSituOriginal (some firstRaw) parameter
-  let secondChoices ← prepareChoices release second secondBasis secondMechanism secondRaw parameter
-  let rosters := if omitSecond then [firstChoices] else if reverse then [secondChoices, firstChoices]
-    else [firstChoices, secondChoices]
-  match checkGroupCombinations control.systematicGroup cap rosters with
-  | .error reason => return .rejected reason
-  | .ok checked =>
+  let firstInputs := controlOriginals first basisDocument inSituOriginal (some firstRaw)
+  let firstInputs := match changed with
+    | .calibrationAlias => {firstInputs with calibrationEvidence := firstRaw :: firstInputs.calibrationEvidence}
+    | .wrongBasis => {firstInputs with basis := secondBasis}
+    | .missingReleasedBody => {firstInputs with reading := none}
+    | _ => firstInputs
+  let secondInputs := controlOriginals second secondBasis secondMechanism secondRaw
+  let inputs := if omitSecond then [firstInputs] else if reverse then [secondInputs, firstInputs]
+    else [firstInputs, secondInputs]
+  let epoch := match changed with
+    | .foreignEpoch => original "42" (.str "foreign epoch")
+    | _ => epochDocument
+  let originals : DatedGroupOriginals := ⟨originalStudy, manifest, epoch, archiveDocument, inputs⟩
+  match replayDatedGroup selected ⟨manifest.measured, 20, 21, []⟩ originals {bytes := 65536}
+      control.systematicGroup parameter cap with
+  | .error (.combinations reason) => return .rejected reason
+  | .error reason => return .replayRejected reason
+  | .ok replayed =>
+    let checked := replayed.combinations
     if independentOnly then
       return .independentBranches (checked.independentDecisions.map fun (branch, independent) =>
         (branch.rows.map (fun row => row.control.role), independent, branch.decision))
@@ -443,8 +452,8 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
   ([primaryIdentity, primaryIdentity], .adverse (-3, -948)),
   ([primaryIdentity, alternateIdentity], .adverse (-3, -948))]))
 #guard decide (combinationReplay 3 = some (.rejected (.branchLimit 4 3)))
-#guard decide (combinationReplay 4 (reverse := true) = some (.rejected .rosterMismatch))
-#guard decide (combinationReplay 4 (omitSecond := true) = some (.rejected .rosterMismatch))
+#guard decide (combinationReplay 4 (reverse := true) = some (.replayRejected .inputRosterMismatch))
+#guard decide (combinationReplay 4 (omitSecond := true) = some (.replayRejected .inputRosterMismatch))
 #guard decide (combinationReplay 2 false = some (.checked [
   ([alternateIdentity, none], .incomplete (some (-6, -6))),
   ([primaryIdentity, none], .adverse (-3, -948))]))
@@ -467,6 +476,14 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
   some (.independentBranches [
     ([.fitting, .independent], some (.incomplete none), .incomplete (some (-6, -6))),
     ([.fitting, .independent], some (.incomplete none), .adverse (-3, -948))]))
+#guard decide (combinationReplay 4 (changed := .calibrationAlias) = some (.replayRejected .independentEvidenceAlias))
+#guard decide (combinationReplay 4 (changed := .foreignEpoch) = some (.replayRejected (.epoch .epochMismatch)))
+#guard decide (combinationReplay 4 (changed := .wrongBasis) =
+  some (.replayRejected (.control "anchor" (.calibration .originalMismatch))))
+#guard decide (combinationReplay 4 (changed := .missingReleasedBody) =
+  some (.replayRejected (.control "anchor" (.reading .releasedBodyAbsent))))
+#guard decide (combinationReplay 4 (parameter := 3) =
+  some (.replayRejected (.control "anchor" .outsideArchive)))
 
 #print axioms DatePermit.independent_time
 #print axioms VerifiedDate.registered_mode
@@ -505,5 +522,7 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
 #print axioms CheckedGroup.independentDecision_absent
 #print axioms CheckedGroup.independentDecision_possible
 #print axioms CheckedGroup.independentDecision_adverse
+#print axioms ReplayedDatedGroup.independent_sources_disjoint
+#print axioms ReplayedDatedGroup.original_branch_roster
 
 end GeoLean.DatedControlReadingFixture
