@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageDyadicSearch
+import GeoLean.Validation.AssemblageCalibrationInterval
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -775,6 +775,26 @@ private def initialBracket : DyadicBracket 5 3 3 (1 / 10) :=
     initialDyadicBracket (by decide) (by decide) (by norm_num) (by norm_num)
   fine.finish.low = 4252017623 ∧ fine.finish.high = 4252017624)
 
+private def quarterRiskInterval (counts : CalibrationCounts)
+    (feasible : counts.hits + counts.exclusions ≤ counts.opportunities) :
+    CalibrationEventInterval counts 3 (1 / 4) :=
+  calibrationEventInterval counts feasible (by norm_num) (by norm_num)
+
+#guard decide (
+  let interval := quarterRiskInterval ⟨4, 2, 2⟩ (by decide)
+  interval.lower = 1 / 8 ∧ interval.upper = 7 / 8)
+#guard decide (
+  let interval := quarterRiskInterval ⟨4, 3, 1⟩ (by decide)
+  interval.lower = 3 / 8 ∧ interval.upper = 1)
+#guard decide (
+  let interval := quarterRiskInterval ⟨4, 0, 4⟩ (by decide)
+  interval.lower = 0 ∧ interval.upper = 3 / 8)
+#guard (
+  let interval := quarterRiskInterval ⟨0, 0, 0⟩ (by decide)
+  match interval.hits, interval.exclusions with
+  | .noHits _, .noHits _ => decide (interval.lower = 0 ∧ interval.upper = 1)
+  | _, _ => false)
+
 #print axioms callsMatch_exact
 #print axioms observed_unreported
 #print axioms observed_negative
@@ -844,5 +864,9 @@ private def initialBracket : DyadicBracket 5 3 3 (1 / 10) :=
 #print axioms dyadicTailAtMost_downward
 #print axioms DyadicBracket.finish
 #print axioms AdjacentDyadicBracket.greatest
+#print axioms DyadicLowerMass.unit
+#print axioms invertLowerMass_zero
+#print axioms DyadicLowerMass.greatest
+#print axioms CalibrationEventInterval.unit
 
 end GeoLean.AssemblageObservationCoarseningFixture

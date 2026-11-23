@@ -3269,6 +3269,10 @@ formal consumers and preserve original theorem statements and provenance.
   GL-W46-SCI02-CHANGE-21. Derive both exact rational event limits from the
   original feasible counts. Keep the separate zero-count convention and
   the proof of each positive-count search.
+- `GL-W46-SCI02-CHANGE-23` uses GL-W46-SCI02-CHANGE-15 and
+  GL-W46-SCI02-CHANGE-22. Allocate the original family risk across both
+  bounds of every adopted event. Prove exact roster membership and the
+  total risk budget, including the empty roster case.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

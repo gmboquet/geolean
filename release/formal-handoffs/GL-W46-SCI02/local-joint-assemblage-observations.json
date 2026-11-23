@@ -46,13 +46,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-16",
-      "GL-W46-SCI02-CHANGE-21"
+      "GL-W46-SCI02-CHANGE-15",
+      "GL-W46-SCI02-CHANGE-22"
     ],
-    "exit_evidence": "Two-sided rational event limits with preserved one-sided evidence for both counts, explicit zero-count handling and representative aggregate controls.",
-    "procedure": "For each exact feasible opportunity, hit and exclusion count, run both checked lower-tail inversions. Use the separate zero-hit endpoint convention and retain each positive-count adjacent search result. Return the exact lower hit mass and the complement of the exact lower exclusion mass and prove both endpoints lie in the unit interval.",
-    "source": "lean/GeoLean/Validation/AssemblageCalibrationInterval.lean",
-    "task": "GL-W46-SCI02-CHANGE-22"
+    "exit_evidence": "Exact source-derived event roster and rational risk allocation with named completeness and risk-budget theorems and populated and empty roster fixtures.",
+    "procedure": "Flatten the complete adopted event roster across every distinct truth response, preserving exact response and event identities. Allocate the original positive family risk equally over twice that roster length, using denominator one when the roster is empty. Prove the exact roster membership, positive per-bound risk below one, and that its sum over all bounds does not exceed the family risk.",
+    "source": "lean/GeoLean/Validation/AssemblageCalibrationRisk.lean",
+    "task": "GL-W46-SCI02-CHANGE-23"
   },
   "exact_calibration_binomial_monotonicity": {
     "audit": {
@@ -263,6 +263,71 @@
     "source_sha256": "sha256:772e61e72ad1accdb8ceec64bd9c27e70725fe12f9bcd44d6a9a1373c725d606",
     "statement": "Exact integer comparisons preserve accepted and rejected endpoints during bisection. The bracket width strictly decreases until the endpoints are adjacent. For every index on the registered grid, acceptance is equivalent to being at or below the returned left endpoint, including equality to the allocated risk.",
     "task": "GL-W46-SCI02-CHANGE-21"
+  },
+  "exact_calibration_event_intervals": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.CalibrationEventInterval.unit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.DyadicLowerMass.greatest": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.DyadicLowerMass.unit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.invertLowerMass_zero": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a94b5dd84be1d68d57f2487c5ae7ff7fbb353d72",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageCalibrationInterval.olean PROJECT/lean/GeoLean/Validation/AssemblageCalibrationInterval.lean",
+    "compiled_object_sha256": "sha256:b5660509f83392020ec67d01ef17ff063a268bfb16c1a8cfca73ef9b675ddf8f",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-16",
+      "GL-W46-SCI02-CHANGE-21"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:853582e01084059976e31ce3ea85061db8d41b34214bac5ba9b571aaf154df85",
+      "diagnostic_sha256": "sha256:d7dc837cc47d25213220c27dc38b51d0f0e6d308df4f5d36c11e056dcc2a239b",
+      "new_cases": [
+        "two nonzero count inversions with exact complement",
+        "asymmetric hit and exclusion counts",
+        "zero hits with positive certain exclusions",
+        "empty opportunity count preserves both zero-count certificates"
+      ],
+      "passed_controls": 149,
+      "printed_audits": 73,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:8a3837f9d94d39eba5f6f03cb87eccbcf5003c6383db52a3a2178603070e8171"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageCalibrationInterval.lean",
+    "source_sha256": "sha256:c3c330cab99945f22531f553418b1b9651614406835d2d469bd33ef625ed8932",
+    "statement": "The exact event interval uses the dyadic inversion for the feasible certain-hit count and the complement of the dyadic inversion for the feasible certain-exclusion count. The zero-count convention is explicit and positive counts retain their adjacent brackets. Both exact rational endpoints are in the unit interval.",
+    "task": "GL-W46-SCI02-CHANGE-22"
   },
   "exact_calibration_initial_dyadic_bracket": {
     "audit": {
