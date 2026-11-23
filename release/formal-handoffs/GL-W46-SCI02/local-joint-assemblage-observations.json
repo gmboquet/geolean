@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-04"
+      "GL-W46-SCI02-CHANGE-05"
     ],
-    "exit_evidence": "A checked original acquisition on the registered observation support with typed refusals for stale calls, association, effort, assay or provenance. Independent field authority remains separate.",
-    "procedure": "Reopen the exact original scicert-historical-fossil-assemblage-acquisition/1 found at the observation role. Bind its separate adopted assay original to the embedded response, its method/opportunity/genealogy and exact specimen, family, event and calls. Enforce the admitted unit sampling effort and in-situ association. Preserve an unknown report and an unreported outcome distinctly.",
-    "source": "lean/GeoLean/Validation/AssemblageAcquisition.lean",
-    "task": "GL-W46-SCI02-CHANGE-05"
+    "exit_evidence": "An original observation register with an exact acquisition-role join and distinct fit, withheld and tuned dispositions. Reject duplicate sources or specimen and deposit-family reuse; original genealogy and cross-input exposure still receive a separate check.",
+    "procedure": "Reopen a verifier-selected original scicert-fossil-assemblage-opportunities/1 register at its immutable assay and chronology. Check the ordered source roster, unique sample and deposit families and presence of a fitting row. Bind the exact source and identities of the checked acquisition to its fit, withheld or tuned designation. Expose withheld scope as a registered role conditional on authentic prior enrollment.",
+    "source": "lean/GeoLean/Validation/AssemblageObservationRegister.lean",
+    "task": "GL-W46-SCI02-CHANGE-06"
   },
   "format": "geolean-local-development-handoff/1",
   "normalized_original_assay_response": {
@@ -194,6 +194,54 @@
     "source_sha256": "sha256:658ab3a865b7aff051ca129221ae1d9604efa426ebab1b930591c0044cd8377e",
     "statement": "Every admitted original latent atom uses an exact truth response. The original history distributions and priors normalize; the decoded shared fraction bounds both history likelihoods. The two ordered posterior masses sum to one under the strictly positive original conditioning event, with the original observed call retained.",
     "task": "GL-W46-SCI02-CHANGE-03"
+  },
+  "original_acquisition_support": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.CheckedAcquisition.original_assay": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.CheckedAcquisition.original_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e349030d701430772ea1f6d453bfae57f2abd448",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageAcquisition.olean PROJECT/lean/GeoLean/Validation/AssemblageAcquisition.lean",
+    "compiled_object_sha256": "sha256:cc423f6ad3d030a57855d18759408076d62feb57a376ea974106efe2889e2635",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-04"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:a71d9cb8e96f6ccc01d90003febe0e394f33c477bb324bb98a891f2cb50b59fd",
+      "diagnostic_sha256": "sha256:c83b255dd2d9f004f9b6f0ca8deb34bf22ce2cfd2daff7d799ffa7e4feadfc04",
+      "new_cases": [
+        "exact original unknown and unreported outcomes",
+        "stale original calls",
+        "unregistered effort or association",
+        "foreign specimen and classifier",
+        "altered original assay metadata",
+        "malformed acquisition"
+      ],
+      "passed_controls": 42,
+      "printed_audits": 26,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:2b1f8796e301c7a6eb53e446683df258ca4c0a4b207ee635e4e2b7bd21ca2cbd"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageAcquisition.lean",
+    "source_sha256": "sha256:4fd650e5b4100fd38935af5a0465657efe5ee78df862ebdbbb4bcf39a1fd8d90",
+    "statement": "The admitted historical fossil acquisition is found in the exact measured evidence roster. The separately selected assay must match the full canonical embedded original. The original reading binds the selected classifier, opportunity, in-situ deposition association, unit effort, specimen, family, event, calls and genealogy.",
+    "task": "GL-W46-SCI02-CHANGE-05"
   },
   "original_packet_evidence_binding": {
     "audit": {
