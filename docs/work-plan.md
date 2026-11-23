@@ -2415,9 +2415,12 @@ formal consumers and preserve original theorem statements and provenance.
   audit. The [frontier task register](../release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json)
   pins the original coverage requirements and assigns eleven slices through
   independent reference and adverse replay.
-- `GL-W44-LANG01-FRONTIER-CHANGE-01` uses FRONTIER-SCOPE. Define the exact
-  candidate, method, scope, original request and report selection, and
-  independently reviewed reference roles for the six supported families.
+- `GL-W44-LANG01-FRONTIER-CHANGE-01` uses FRONTIER-SCOPE. The exact
+  original review binds separate, same-subject method and source roles.
+  Device and diagnostic evidence has descriptive authority.
+- `GL-W44-LANG01-FRONTIER-CHANGE-02` uses FRONTIER-CHANGE-01 and
+  INFERENCE-LOCAL-AUDIT. Bind the exact inference and diagnostic
+  profiles to common candidate, target, conditioning and output type.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
