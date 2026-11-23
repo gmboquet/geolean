@@ -3203,9 +3203,13 @@ formal consumers and preserve original theorem statements and provenance.
   result preserves original bytes and decoded role order. Refuse
   reordered, missing, stale, aliased and rejected originals.
 - `GL-W46-SCI02-CHANGE-05` uses GL-W46-SCI02-CHANGE-04. Decode the
-  bound original acquisition. Check the exact assay, classifier,
-  opportunity, genealogy, specimen, event, association, sampling effort
-  and calls against the admitted original replay.
+  bound original acquisition. Check the same assay, classifier,
+  opportunity, genealogy, specimen, event, association, unit effort
+  and calls. Distinguish unreported and unknown original observations.
+- `GL-W46-SCI02-CHANGE-06` uses GL-W46-SCI02-CHANGE-05. Decode the
+  selected original observation register, bind its chronology and assay,
+  and join each exact acquisition to its prospective fit, withheld or
+  tuned role. Refuse duplicate sources, specimens or deposit families.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

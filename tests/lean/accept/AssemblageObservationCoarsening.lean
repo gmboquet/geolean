@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageObservationOriginals
+import GeoLean.Validation.AssemblageAcquisition
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
 
@@ -156,6 +156,51 @@ private def refusal : Except OriginalReplayFailure ReplayResult → Option Origi
 #guard (let incompatible := measured "b" (packetOriginal "unknown" "positive")
   refusal (checkPinned (selectOriginal incompatible sourceDocuments) incompatible sourceDocuments)) == some .packetRejected
 
+private def acquisitionOriginal (firstCall : String) : String := r#"{
+  "format": "scicert-historical-fossil-assemblage-acquisition/1",
+  "assay": "sha256:000000000000000000000000000000000000000000000000000000000000000c",
+  "method": "sha256:0000000000000000000000000000000000000000000000000000000000000004",
+  "opportunity": "sha256:0000000000000000000000000000000000000000000000000000000000000001",
+  "association": "in-situ-at-deposition",
+  "sample": "held-specimen", "family": "held-deposit", "event": "sampled-contact",
+  "effort": 1,
+  "calls": {"tax-a": "observed-a", "tax-b": "negative"},
+  "genealogy": "sha256:0000000000000000000000000000000000000000000000000000000000000007"
+}"#.replace "observed-a" firstCall
+
+private inductive AcquisitionResult
+  | acquired (calls : List Call) (effort : ℕ) (conditioning : ℚ)
+  | rejected (reason : AcquisitionFailure)
+  deriving DecidableEq
+
+private def acquisitionReplay (call originalReading : String) (originalAssay : String := assayOriginal) :
+    Option AcquisitionResult := do
+  let packet := measured "a" (packetOriginal call "negative")
+  let assay := measured "c" originalAssay
+  let evidence := sourceDocuments.modify 5 (fun _ => measured "6" originalReading)
+  let replay ← (checkOriginalReplay (selectOriginal packet evidence) packet evidence {bytes := 65536}).toOption
+  match checkAcquisition replay assay.measured assay with
+  | .error reason => return .rejected reason
+  | .ok acquisition =>
+    return .acquired acquisition.reading.val.calls acquisition.reading.val.effort replay.result.conditioningMass
+
+#guard decide (acquisitionReplay "unknown" (acquisitionOriginal "unknown") =
+  some (.acquired [.unknown, .negative] 1 1))
+#guard decide (acquisitionReplay "unreported" (acquisitionOriginal "unreported") =
+  some (.acquired [.unreported, .negative] 1 (1 / 8)))
+#guard decide (acquisitionReplay "unknown" (acquisitionOriginal "negative") = some (.rejected .supportMismatch))
+#guard decide (acquisitionReplay "unknown" ((acquisitionOriginal "unknown").replace "\"effort\": 1" "\"effort\": 2") =
+  some (.rejected .supportMismatch))
+#guard decide (acquisitionReplay "unknown" ((acquisitionOriginal "unknown").replace "in-situ-at-deposition" "reworked") =
+  some (.rejected .supportMismatch))
+#guard decide (acquisitionReplay "unknown" ((acquisitionOriginal "unknown").replace "held-specimen" "foreign-specimen") =
+  some (.rejected .supportMismatch))
+#guard decide (acquisitionReplay "unknown" ((acquisitionOriginal "unknown").replace "sha256:0000000000000000000000000000000000000000000000000000000000000004" "sha256:0000000000000000000000000000000000000000000000000000000000000002") =
+  some (.rejected .supportMismatch))
+#guard decide (acquisitionReplay "unknown" (acquisitionOriginal "unknown") (assayOriginal.replace "original-deposit" "new-deposit") =
+  some (.rejected .embeddedAssayMismatch))
+#guard decide (acquisitionReplay "unknown" "[]" = some (.rejected .acquisitionRejected))
+
 #print axioms callsMatch_exact
 #print axioms observed_unreported
 #print axioms observed_negative
@@ -180,5 +225,7 @@ private def refusal : Except OriginalReplayFailure ReplayResult → Option Origi
 #print axioms CheckedOriginalReplay.distinct_roles
 #print axioms CheckedOriginalReplay.replay_exact
 #print axioms CheckedOriginalReplay.normalized
+#print axioms CheckedAcquisition.original_support
+#print axioms CheckedAcquisition.original_assay
 
 end GeoLean.AssemblageObservationCoarseningFixture
