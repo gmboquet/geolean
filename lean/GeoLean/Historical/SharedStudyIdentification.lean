@@ -220,11 +220,22 @@ def expectedFitted (inverse : SharedAgeInverseInputs.Replayed) : Option Identifi
   guard (expected.retained = fit.retained ∧ expected.masks = fit.masks)
   return expected
 
+private def confirmFitted (inverse : SharedAgeInverseInputs.Replayed)
+    (published : IdentificationPublication.Projection) : Option Unit := do
+  let expected ← expectedFitted inverse
+  guard (published = expected)
+
+private theorem confirmFitted_sound {inverse published}
+    (accepted : confirmFitted inverse published = some ()) : expectedFitted inverse = some published := by
+  unfold confirmFitted at accepted
+  obtain ⟨expected, derived, compared⟩ := Option.bind_eq_some_iff.mp accepted
+  have same : published = expected := by simpa [guard] using compared
+  simpa only [same] using derived
+
 def checkFitted (pins : Custody) (inverse : SharedAgeInverseInputs.Replayed) (document : Value) :
     Option IdentificationPublication.Projection := do
   let published ← IdentificationPublication.decode document pins.inverse.inverse
-  let expected ← expectedFitted inverse
-  guard (published = expected)
+  confirmFitted inverse published
   return published
 
 theorem checkFitted_sound {pins inverse document result}
@@ -233,11 +244,29 @@ theorem checkFitted_sound {pins inverse document result}
       expectedFitted inverse = some result := by
   unfold checkFitted at selected
   obtain ⟨published, decoded, remaining⟩ := Option.bind_eq_some_iff.mp selected
-  obtain ⟨expected, derived, remaining⟩ := Option.bind_eq_some_iff.mp remaining
-  by_cases agrees : published = expected
-  · have returned : published = result := by simpa [guard, agrees] using remaining
-    exact ⟨returned ▸ decoded, (agrees.symm.trans returned) ▸ derived⟩
-  · simp [guard, agrees] at remaining
+  obtain ⟨_, checked, returned⟩ := Option.bind_eq_some_iff.mp remaining
+  have same : published = result := Option.some.inj returned
+  subst result
+  exact ⟨decoded, confirmFitted_sound (by simpa using checked)⟩
+
+/-- Decode the exact original fitted publication before running the two upstream replays. -/
+def readFittedOriginal (limits : Limits) (pins : Custody) (bytes : List UInt8) :
+    Option (Value × IdentificationPublication.Projection) := do
+  let document ← decodeBytes some bytes limits
+  let fitted ← IdentificationPublication.decode document pins.inverse.inverse
+  return (document, fitted)
+
+private theorem readFittedOriginal_sound {limits pins bytes result}
+    (read : readFittedOriginal limits pins bytes = some result) :
+    Grammar.ByteDocument bytes result.1 ∧
+      IdentificationPublication.decode result.1 pins.inverse.inverse = some result.2 := by
+  unfold readFittedOriginal at read
+  obtain ⟨document, decoded, remaining⟩ := Option.bind_eq_some_iff.mp read
+  obtain ⟨fitted, admitted, returned⟩ := Option.bind_eq_some_iff.mp remaining
+  cases Option.some.inj returned
+  obtain ⟨parsed, original, _, same⟩ := Fields.decodeBytes_sound decoded
+  cases Option.some.inj same
+  exact ⟨original, admitted⟩
 
 structure Replayed where
   forward : E2EForwardPublication.OriginalReplay
@@ -249,11 +278,11 @@ structure Replayed where
 def replay (limits : Limits) (bits resultBits : ℕ) (pins : Custody) (raw : Originals)
     (witnesses : SharedAgeInverseInputs.Witnesses) : Option Replayed := do
   guard (SameOriginals pins raw)
+  let (document, fitted) ← readFittedOriginal limits pins raw.identification
   let forward ← E2EForwardPublication.replayBytes limits bits pins.forward raw.forward witnesses.bounds
   let inverse ← SharedAgeInverseInputs.replay limits bits resultBits pins.inverse raw.inverse witnesses
   guard (SameModel forward inverse.inputs)
-  let document ← decodeBytes some raw.identification limits
-  let fitted ← checkFitted pins inverse document
+  confirmFitted inverse fitted
   let decision := decideSupport inverse.inputs.context inverse.inputs.histories
     inverse.result.projection.fit inverse.result.projection.posterior
   return ⟨forward, inverse, document, fitted, decision⟩
@@ -261,6 +290,11 @@ def replay (limits : Limits) (bits resultBits : ℕ) (pins : Custody) (raw : Ori
 theorem mismatched_originals_refused {limits bits resultBits pins raw witnesses}
     (different : ¬ SameOriginals pins raw) : replay limits bits resultBits pins raw witnesses = none := by
   simp [replay, guard, different]
+
+theorem invalid_identification_refused {limits bits resultBits pins raw witnesses}
+    (invalid : readFittedOriginal limits pins raw.identification = none) :
+    replay limits bits resultBits pins raw witnesses = none := by
+  by_cases same : SameOriginals pins raw <;> simp [replay, guard, same, invalid]
 
 structure Consequences (limits : Limits) (bits resultBits : ℕ) (pins : Custody) (raw : Originals)
     (witnesses : SharedAgeInverseInputs.Witnesses) (result : Replayed) : Prop where
@@ -289,18 +323,17 @@ theorem replay_sound {limits bits resultBits pins raw witnesses result}
     Consequences limits bits resultBits pins raw witnesses result := by
   unfold replay at accepted
   obtain ⟨_, rawPins, remaining⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨⟨document, fitted⟩, identificationRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨forward, originalForward, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨inverse, originalInverse, remaining⟩ := Option.bind_eq_some_iff.mp remaining
   obtain ⟨_, matched, remaining⟩ := Option.bind_eq_some_iff.mp remaining
-  obtain ⟨document, decoded, remaining⟩ := Option.bind_eq_some_iff.mp remaining
-  obtain ⟨fitted, compared, returned⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨_, compared, returned⟩ := Option.bind_eq_some_iff.mp remaining
   cases Option.some.inj returned
   have sameRaw : SameOriginals pins raw := by simpa [guard] using rawPins
   have same : SameModel forward inverse.inputs := by simpa [guard] using matched
   have forwardProof := E2EForwardPublication.replayBytes_sound originalForward
-  obtain ⟨observed, original, _, documentRead⟩ := Fields.decodeBytes_sound decoded
-  cases Option.some.inj documentRead
-  have ⟨published, agrees⟩ := checkFitted_sound compared
+  obtain ⟨original, published⟩ := readFittedOriginal_sound identificationRead
+  have agrees := confirmFitted_sound (by simpa using compared)
   have ⟨_, _, _, verifiedInverse⟩ := SharedAgeInverseInputs.replay_sound originalInverse
   have ⟨partition, grid, cells⟩ := verifiedInverse.fit.cellsChecked
   obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, fem, _, _, _⟩ := forwardProof
@@ -320,6 +353,7 @@ theorem replay_sound {limits bits resultBits pins raw witnesses result}
 #print axioms decision_point_sound
 #print axioms checkFitted_sound
 #print axioms mismatched_originals_refused
+#print axioms invalid_identification_refused
 #print axioms replay_sound
 
 end GeoLean.Historical.SharedStudyIdentification
