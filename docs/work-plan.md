@@ -2987,9 +2987,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI03-CHANGE-04` uses GL-W46-RSI03-CHANGE-03. Physical
   extent over the exact measurable disjoint support is bounded by the
   registered sum of patch areas.
-- `GL-W46-RSI03-CHANGE-05` uses GL-W46-RSI03-CHANGE-04. Derive the
-  area-weighted mean depth. A missing patch upper endpoint leaves
-  the upper mean open.
+- `GL-W46-RSI03-CHANGE-05` uses GL-W46-RSI03-CHANGE-04. Exact patch
+  areas and endpoints bound the normalized physical depth integral.
+  Missing patch upper endpoints leave the upper mean open.
+- `GL-W46-RSI03-CHANGE-06` uses GL-W46-RSI03-CHANGE-05. Verify the
+  ordered residual covariance and derive the same-law signed contrast
+  variance with its cross term.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
