@@ -207,16 +207,20 @@ formal consumers and preserve original theorem statements and provenance.
   malformed packets. GeoLean's file reader and in-memory codec agree on
   the shared invalid inputs and on the nesting boundary. `GL-W02-A01-AUDIT`
   records the current fixture object, compiler, imports, and exact Lean
-  signatures. The installed SciCert CLI and API replay is deferred.
+  signatures. `GL-W02-A01-HANDOFF` supplies the refreshed, revision-pinned
+  formal result to `GEOLEAN-IN-W02-A01`. SciCert intake and installed CLI
+  and API replay remain deferred.
   [Canonical source replay](../release/formal-handoffs/GL-W02-A01/local-canonical-source.json)
+  · [W02 formal handoff](../release/formal-handoffs/GL-W02-A01/canonical-source-handoff.json)
   · [Replay procedure](proof-environment.md#original-canonical-json-bytes)
 - `GL-W03-A01` checks the exact retained graph packets. The confirmed
   root theorem binds whole-inventory object digests and the selected typed
   closure to the original bytes. The order theorem preserves the checked
   dependency schedule, resolved entries, and verdict when object storage
   order changes. `GL-W03-A01-AUDIT` records the exact signatures, fixture
-  object, and measured preimages against the pinned W02 audit. Host
-  qualification and the W02 handoff remain open.
+  object, and measured preimages against the pinned W02 audit. The W03
+  handoff must check compatibility with the published W02 handoff.
+  Host qualification remains open.
   [Typed graph replay](../release/formal-handoffs/GL-W03-A01/local-confirmed-graph.json)
   · [Replay procedure](proof-environment.md#original-typed-object-graphs)
 - `GL-W04-A01-SCOPE` selects the legacy 0.2 term wire and its `v1` operator
@@ -2490,7 +2494,8 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W08-A01-AUDIT` records six exact Lean signatures, five positive
   fixture declarations, and ten adverse declarations. It binds the
   proof objects, selected imports, and compiler to the replay sources.
-  Formal handoff still depends on `GL-W02-A01-HANDOFF`.
+  The W08 handoff must check compatibility with the published
+  `GL-W02-A01-HANDOFF`.
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect
