@@ -2639,6 +2639,10 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-SCI01-CHANGE-02` uses GL-W45-SCI01-CHANGE-02B. Tie the
   projection to the original labelled mixture, prior and clock pair.
 
+- `GL-W45-SCI01-APPROXIMATION-ARITHMETIC` uses GL-W45-SCI01-CHANGE-01.
+  Exact examples cover positive, certain zero and unresolved normalizers,
+  and reject a disjoint estimate and a negative error radius.
+
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
   readings under its declared model. The fixtures warrant the point `4`
