@@ -3223,11 +3223,13 @@ formal consumers and preserve original theorem statements and provenance.
   exact calibration plan and register, including the selected assay,
   regime, risk, precision and original trial and stream rosters. Check
   reference-family and source separation from observation custody.
-- `GL-W46-SCI02-CHANGE-10` uses GL-W46-SCI02-CHANGE-09. Decode each
-  original reference, taphonomy and classification stream at its exact
-  pinned method and admitted trial support. Preserve unit opportunity,
-  nullable physical masks, unknown and unreported calls and upstream
-  originals.
+- `GL-W46-SCI02-CHANGE-10` uses GL-W46-SCI02-CHANGE-09. Bind each
+  original reference, taphonomy and classification stream to its method
+  and complete registered trial roster. Preserve nullable masks, unit
+  opportunity, unknown and unreported calls, and original upstream pins.
+- `GL-W46-SCI02-CHANGE-11` uses GL-W46-SCI02-CHANGE-10. Reopen the
+  three streams and exact upstream and genealogy originals. Prove their
+  source closure and independence from occupied observation roles.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
