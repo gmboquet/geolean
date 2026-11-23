@@ -56,12 +56,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI03-CHANGE-07"
+      "GL-W46-RSI03-CHANGE-08"
     ],
-    "exit_evidence": "Verified original run and output selection available before held-out observations are opened.",
-    "procedure": "Reopen the independently measured original hydraulic run receipt and compare its plan, model, scope, workload and implementation output to the selected original identities and prospective chronology.",
-    "source": "lean/GeoLean/Validation/CoDatumFloodRun.lean",
-    "task": "GL-W46-RSI03-CHANGE-08"
+    "exit_evidence": "Candidate-specific typed original calibration, including explicit model-conditional or deterministic residual interpretation.",
+    "procedure": "Open each original calibrated pair basis selected on the registered patch. Match datum, scope, resolution and equal loadings, exact same-law covariance and separate signed residual warrant before releasing measurements.",
+    "source": "lean/GeoLean/Validation/CoDatumFloodCalibration.lean",
+    "task": "GL-W46-RSI03-CHANGE-09"
   },
   "domain_extent": {
     "audit": {
@@ -118,6 +118,29 @@
     "source_sha256": "sha256:f3f3f639c41746a6c3ce6bda7fbeb1a078424c912aa1619bd6e0662f98a2500c",
     "statement": "Every point on the support meeting the frozen threshold gives full inundation area. Strictly subthreshold upper endpoints prove zero wet area. A missing depth with positive threshold retains the whole possible area. The conditional measure theorem permits nonconstant physical depth on the patch.",
     "task": "GL-W46-RSI03-CHANGE-03"
+  },
+  "measured_run": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.CheckedRun.original_clock": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "4a1087f971d326328105e8f9ba9cc9aeae64619c",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CoDatumFloodRun.olean PROJECT/lean/GeoLean/Validation/CoDatumFloodRun.lean",
+    "compiled_object_sha256": "sha256:c11fd8d03063802c2c8a129bfc58724ebd2e94f86fb27ba8f798c4f85d3d4e70",
+    "depends_on": [
+      "GL-W46-RSI03-CHANGE-07"
+    ],
+    "source": "lean/GeoLean/Validation/CoDatumFloodRun.lean",
+    "source_sha256": "sha256:0cb5ed9702f28abe4d8fdfea0cb49ed4ec5380d28b60ab09bbb3fc99e49f6a69",
+    "statement": "The original observed run records exactly the preregistered plan and physical scope, and the selected original implementation, environment, input, workload, observer receipt and output. The checked original adoption precedes measured execution, and the output source is separate.",
+    "task": "GL-W46-RSI03-CHANGE-08"
   },
   "prospective_survey_scope": {
     "audit": {

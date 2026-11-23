@@ -2996,9 +2996,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI03-CHANGE-07` uses GL-W46-RSI03-CHANGE-06. The exact
   original freezes the model, chart, datum, time, units and target map.
   Patch supports and named cells are unique and their areas close.
-- `GL-W46-RSI03-CHANGE-08` uses GL-W46-RSI03-CHANGE-07. Reopen the
-  selected original run and verify scope, chronology, measured code and
-  the exact producer output before survey release.
+- `GL-W46-RSI03-CHANGE-08` uses GL-W46-RSI03-CHANGE-07. The original
+  measured hydraulic run matches the published prospective scope and
+  recorded implementation, input, workload, receipt and output roots.
+- `GL-W46-RSI03-CHANGE-09` uses GL-W46-RSI03-CHANGE-08. Verify each
+  registered original pair calibration, datum loading, covariance and
+  signed contrast-error warrant before opening its readings.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
