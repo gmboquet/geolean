@@ -33,14 +33,46 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI03-CHANGE-02"
+      "GL-W46-RSI03-CHANGE-03"
     ],
-    "exit_evidence": "An original measure-level wet area enclosure retaining partial and missing observation states.",
-    "procedure": "Apply the registered positive threshold to the partial nonlinear depth pointwise across its physical support. Bound wet area by exact patch area and refine to completely wet or dry only when the corresponding original depth endpoint proves it.",
-    "source": "lean/GeoLean/Validation/CoDatumFloodExtent.lean",
-    "task": "GL-W46-RSI03-CHANGE-03"
+    "exit_evidence": "The exact sum of the registered patch enclosure endpoints bounds the physical extent over the covered domain.",
+    "procedure": "Combine the individually admitted patch extents on the exact measurable disjoint support partition without double-counting wet area.",
+    "source": "lean/GeoLean/Validation/CoDatumFloodSupport.lean",
+    "task": "GL-W46-RSI03-CHANGE-04"
   },
   "format": "geolean-local-development-handoff/1",
+  "measured_patch_extent": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.DepthRange.missing_extent": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.DepthRange.wet_area_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f3ed3559be19652363b46dc11eaa9bf3b40be745",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CoDatumFloodExtent.olean PROJECT/lean/GeoLean/Validation/CoDatumFloodExtent.lean",
+    "compiled_object_sha256": "sha256:26d09a680a840fdb23fa2fd870547499017f5484f1c8faf62171c78fa7051cc7",
+    "depends_on": [
+      "GL-W46-RSI03-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Validation/CoDatumFloodExtent.lean",
+    "source_sha256": "sha256:f3f3f639c41746a6c3ce6bda7fbeb1a078424c912aa1619bd6e0662f98a2500c",
+    "statement": "Every point on the support meeting the frozen threshold gives full inundation area. Strictly subthreshold upper endpoints prove zero wet area. A missing depth with positive threshold retains the whole possible area. The conditional measure theorem permits nonconstant physical depth on the patch.",
+    "task": "GL-W46-RSI03-CHANGE-03"
+  },
   "scope": {
     "contract": "geolean-codatum-flood-observation/1",
     "existing_survey_projection": {

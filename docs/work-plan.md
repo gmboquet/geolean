@@ -2981,8 +2981,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI03-CHANGE-02` uses GL-W46-RSI03-CHANGE-01. Missing and
   one-sided elevations retain their exact evidence forms. The proof
   yields only justified depth endpoints.
-- `GL-W46-RSI03-CHANGE-03` uses GL-W46-RSI03-CHANGE-02. Prove the
-  threshold-based inundated area enclosure on the measured patch.
+- `GL-W46-RSI03-CHANGE-03` uses GL-W46-RSI03-CHANGE-02. Pointwise
+  coverage on the registered patch bounds physical wet area. Missing
+  depth leaves the full possible patch area at a positive threshold.
+- `GL-W46-RSI03-CHANGE-04` uses GL-W46-RSI03-CHANGE-03. Add measured
+  extents on an exact disjoint support partition.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
