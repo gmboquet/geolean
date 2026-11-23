@@ -2993,9 +2993,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI03-CHANGE-06` uses GL-W46-RSI03-CHANGE-05. The original
   two-role covariance retains its factor witness and the signed
   same-law contrast variance retains the cross term.
-- `GL-W46-RSI03-CHANGE-07` uses GL-W46-RSI03-CHANGE-06. Parse the
-  prospective geometry, scale, unit, frame, datum and clock. Require
-  exact original scopes and area closure for every registered patch.
+- `GL-W46-RSI03-CHANGE-07` uses GL-W46-RSI03-CHANGE-06. The exact
+  original freezes the model, chart, datum, time, units and target map.
+  Patch supports and named cells are unique and their areas close.
+- `GL-W46-RSI03-CHANGE-08` uses GL-W46-RSI03-CHANGE-07. Reopen the
+  selected original run and verify scope, chronology, measured code and
+  the exact producer output before survey release.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
