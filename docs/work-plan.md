@@ -2793,6 +2793,15 @@ formal consumers and preserve original theorem statements and provenance.
   GL-W38-A01-HANDOFF. Select the independently adopted candidate and
   authentic calibration and measurement originals before issuing scope.
 
+- `GL-W46-A03-SCOPE` selects conditional discrepancy transfer from an
+  adopted validation anchor through location extrapolation, a scale
+  change and an unobserved regime. The mathematical bound and separate
+  empirical decision have distinct types.
+  [Development handoff](../release/formal-handoffs/GL-W46-A03/local-validation-discrepancy-transfer.json)
+- `GL-W46-A03-CHANGE-01` uses GL-W46-A03-SCOPE. Bound the change in
+  signed candidate-to-physical discrepancy under three explicit error
+  premises and prove the final target bound.
+
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
   readings under its declared model. The fixtures warrant the point `4`
