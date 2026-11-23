@@ -2830,7 +2830,8 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-A03-LOCAL-AUDIT` uses GL-W46-A03-CHANGE-09. Recompute exact
   support and scope, original warrant identities and each conditional
   boundary. The independent audit covers 57 exact fixture paths and
-  twenty refusals. The whole suite is running.
+  twenty refusals. The exact full replay passed with 110 accepted proofs,
+  17 expected rejections and 341 axiom audits.
 - `GL-W46-A03-HANDOFF` uses GL-W46-A03-LOCAL-AUDIT and
   GL-W38-A01-HANDOFF. Bind real adopted location, scale, regime and
   independent physical warrants to the candidate. Select separate
