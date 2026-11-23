@@ -61,4 +61,70 @@ theorem dense_singular_fixture_retains_exact_direction :
 
 #print axioms dense_singular_fixture_retains_exact_direction
 
+private def refusesMatrix (bytes : List UInt8) : Bool := (native bytes).isNone
+
+private def refusesAssessment (bytes : List UInt8) : Bool := (Fields.decodeBytes decodeValidPacket bytes limits).isNone
+
+-- symmetric-indefinite
+#guard refusesMatrix (raw (include_str "../../fixtures/quantitative_covariance/controls/symmetric-indefinite.json"))
+
+-- asymmetric
+#guard refusesMatrix (raw (include_str "../../fixtures/quantitative_covariance/controls/asymmetric.json"))
+
+-- negative-variance
+#guard refusesMatrix (raw (include_str "../../fixtures/quantitative_covariance/controls/negative-variance.json"))
+
+-- coupled-leading-zero
+#guard refusesMatrix (raw (include_str "../../fixtures/quantitative_covariance/controls/coupled-leading-zero.json"))
+
+-- coupled-later-zero
+#guard refusesMatrix (raw (include_str "../../fixtures/quantitative_covariance/controls/coupled-later-zero.json"))
+
+-- ragged
+#guard refusesMatrix (raw (include_str "../../fixtures/quantitative_covariance/controls/ragged.json"))
+
+-- empty
+#guard refusesMatrix (raw (include_str "../../fixtures/quantitative_covariance/controls/empty.json"))
+
+-- above-dimension-limit
+#guard refusesMatrix (raw (include_str "../../fixtures/quantitative_covariance/controls/above-dimension-limit.json"))
+
+-- division-by-zero-text
+#guard refusesMatrix (raw (include_str "../../fixtures/quantitative_covariance/controls/division-by-zero-text.json"))
+
+-- invalid-calibration
+#guard refusesAssessment (raw (include_str "../../fixtures/quantitative_covariance/controls/invalid-calibration.json"))
+
+-- invalid-held-out
+#guard refusesAssessment (raw (include_str "../../fixtures/quantitative_covariance/controls/invalid-held-out.json"))
+
+-- negative-held-out-variance
+#guard refusesAssessment (raw (include_str "../../fixtures/quantitative_covariance/controls/negative-held-out-variance.json"))
+
+private def adverseAssessment := raw (include_str "../../fixtures/quantitative_covariance/controls/contradictory-assessment.json")
+
+-- preserved-contradictory-assessment
+#guard (Fields.decodeBytes decodeValidPacket adverseAssessment limits).map decision == some .rejected
+
+-- exact-negative-pivot
+#guard (checkCovarianceFactors [[1, 2], [2, 1]] ⟨[[1, 0], [2, 1]], [1, -3]⟩).isNone
+
+-- wrong-factor-reconstruction
+#guard (checkCovarianceFactors [[2, 1], [1, 2]] ⟨[[1, 0], [1/2, 1]], [2, 1]⟩).isNone
+
+-- nonunit-factor
+#guard (checkCovarianceFactors [[4, 0], [0, 1]] ⟨[[2, 0], [0, 1]], [1, 1]⟩).isNone
+
+-- nonlower-factor
+#guard (checkCovarianceFactors [[2, 1], [1, 1]] ⟨[[1, 1], [0, 1]], [1, 1]⟩).isNone
+
+-- incomplete-factor
+#guard (checkCovarianceFactors [[2, 1], [1, 2]] ⟨[[1, 0], [1/2, 1]], [2]⟩).isNone
+
+-- foreign-null-direction
+#guard !decide (NullDirectionValid [[4, 2], [2, 1]] [1, 0])
+
+-- zero-null-direction
+#guard !decide (NullDirectionValid [[4, 2], [2, 1]] [0, 0])
+
 end GeoLean.QuantitativeCovarianceFixture

@@ -2905,8 +2905,11 @@ formal consumers and preserve original theorem statements and provenance.
   correlated and singular matrices, including the nonzero null direction.
 - `GL-W46-RSI01-CHANGE-05` uses GL-W46-RSI01-CHANGE-04. The native
   complete validation report carries proofs for both original roles.
-- `GL-W46-RSI01-CHANGE-06` uses GL-W46-RSI01-CHANGE-05. Refuse invalid
-  originals and false factors in the default source and full packet.
+- `GL-W46-RSI01-CHANGE-06` uses GL-W46-RSI01-CHANGE-05. Twenty
+  native guards cover unsupported original matrices, altered factors,
+  invalid null directions and the retained adverse assessment.
+- `GL-W46-RSI01-LOCAL-AUDIT` uses GL-W46-RSI01-CHANGE-06. Independently
+  recompute exact factors and null directions and pin all original controls.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
