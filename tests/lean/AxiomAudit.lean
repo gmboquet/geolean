@@ -378,3 +378,13 @@ import GeoLean.Historical.SharedStudyIdentification
 #print axioms GeoLean.UQ.PilotUtilitySource.Certificate.original_documents
 #print axioms GeoLean.UQ.PilotUtilityEvidence.Certificate.every_published_inverse
 #print axioms GeoLean.UQ.PilotUtilityEvidence.Certificate.every_registered_selection
+
+#print axioms GeoLean.Validation.SharedSystematicConsistency.Reading.permitted_iff
+#print axioms GeoLean.Validation.SharedBiasIntersection.contradiction_iff
+#print axioms GeoLean.Validation.SharedBiasWitness.selected_originals
+#print axioms GeoLean.Validation.SharedBiasWitness.conflicting_pair
+#print axioms GeoLean.Validation.SharedBiasWorld.Certificate.contradiction
+#print axioms GeoLean.Validation.SharedBiasPortfolio.Certificate.selected_world
+#print axioms GeoLean.Validation.SharedBiasOriginals.ReadingCertificate.original_documents
+#print axioms GeoLean.Validation.SharedBiasSource.Certificate.original_documents
+#print axioms GeoLean.Validation.SharedBiasSource.Certificate.contradictory_original

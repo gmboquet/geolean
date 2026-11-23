@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-A02-CHANGE-07"
+      "GL-W46-A02-CHANGE-08"
     ],
-    "exit_evidence": "A typed original-family replay that cannot drop required worlds or substitute the attribution of a contradictory interval.",
-    "procedure": "Decode independently measured family request and result. Reopen each available world and preserve missing worlds explicitly. Bind original registered calibration limits, exact roster, computed decisive source roots, signed bounds and conditional result.",
-    "source": "lean/GeoLean/Validation/SharedBiasSource.lean",
-    "task": "GL-W46-A02-CHANGE-08"
+    "exit_evidence": "Original measured synthetic inputs demonstrate all three outcomes, including the exact source pair and the zero-width common bias.",
+    "procedure": "Build and replay synthetic independently pinned original studies for a two-reading contradiction with a missing third reading, exact closed-endpoint compatibility, and an unavailable required world.",
+    "source": "tests/lean/accept/SharedBiasSource.lean",
+    "task": "GL-W46-A02-CHANGE-09"
   },
   "decisive_original_sources": {
     "audit": {
@@ -172,6 +172,38 @@
     "source_sha256": "sha256:6e0b32b2995879c44dea514b48a4f043fa375a437beafff22716471395e08dae",
     "statement": "The exact selected originals provide the bias calibration limits, separately selected modeled value, measured interval and bounded residual. Decoder and source identities bind each to the same independently selected world, instrument group, unit, calibration and prediction. Inverted bands are refused before downstream feasibility.",
     "task": "GL-W46-A02-CHANGE-06"
+  },
+  "original_family_decisions_and_attribution": {
+    "audit": {
+      "GeoLean.Validation.SharedBiasSource.Certificate.contradictory_original": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.SharedBiasSource.Certificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "0fdb533d6021892071fdea64731992001d49bc43",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46SharedBiasSource.olean PROJECT/lean/GeoLean/Validation/SharedBiasSource.lean",
+    "compiled_object_sha256": "sha256:1105058970881b283a14112d4c896637a85c2cd540ca67ee71440226e47119ca",
+    "depends_on": [
+      "GL-W46-A02-CHANGE-07"
+    ],
+    "source": "lean/GeoLean/Validation/SharedBiasSource.lean",
+    "source_sha256": "sha256:c550f8603cba588b020319b3cff09ba3d7d8fafa1470c0c80fd158cff1094f72",
+    "statement": "The original request freezes every world, its common bias calibration, and all required original prediction and measurement identities. The approved original report preserves each world, its missing roster, exact signed extremes and the two decisive original roots. The family assessment is computed from those exact checked worlds.",
+    "task": "GL-W46-A02-CHANGE-08"
   },
   "original_world_context_and_slots": {
     "audit": {
