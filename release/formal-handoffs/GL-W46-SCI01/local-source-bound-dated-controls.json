@@ -1,14 +1,46 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI01-SCOPE"
+      "GL-W46-SCI01-CHANGE-01"
     ],
-    "exit_evidence": "An exact canonical material-age interval and conditional proof using the original axis and separately warranted signed corrections.",
-    "procedure": "Normalize calendrically calibrated coordinate intervals to older-positive years before 1950. Keep signed laboratory residual, nonnegative reservoir correction and common systemic error explicit in the material-age equation.",
-    "source": "lean/GeoLean/Validation/DatedControlCalibration.lean",
-    "task": "GL-W46-SCI01-CHANGE-01"
+    "exit_evidence": "Sound original mechanism-specific deposition constraints with retained unresolved mixture roles.",
+    "procedure": "Represent in-situ, reworked and mixed evidence explicitly. Derive a bounded or one-sided deposition comparison only through the selected material-to-deposition warrant.",
+    "source": "lean/GeoLean/Validation/DatedControlDeposition.lean",
+    "task": "GL-W46-SCI01-CHANGE-02"
   },
   "format": "geolean-local-development-handoff/1",
+  "material_age_calibration": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.Calibration.material_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.ageBand_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "70f876a1a60390e7864ef10ab1627dbcb1f67fb9",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlCalibration.olean PROJECT/lean/GeoLean/Validation/DatedControlCalibration.lean",
+    "compiled_object_sha256": "sha256:9b4011f6035a47ff49ba71f54b335c056c024f4ed959956837ebc8c801af5880",
+    "depends_on": [
+      "GL-W46-SCI01-SCOPE"
+    ],
+    "source": "lean/GeoLean/Validation/DatedControlCalibration.lean",
+    "source_sha256": "sha256:021f91c9ad1dedf3de39b9cbc7db6504df15b190f4ee19197628207f96d2a2e0",
+    "statement": "The general axis checker transports the exact original unit, epoch and orientation into older-positive years before 1950. A material-age interval follows from a calibrated apparent age and distinct independently warranted signed laboratory, nonnegative reservoir and shared systematic correction roles.",
+    "task": "GL-W46-SCI01-CHANGE-01"
+  },
   "scope": {
     "contract": "geolean-source-bound-dated-controls/1",
     "owner_source": "lean/GeoLean/Validation/DatedControlCalibration.lean",
