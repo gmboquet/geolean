@@ -51,12 +51,11 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI01-CHANGE-05"
+      "GL-W46-RSI01-CHANGE-06"
     ],
-    "exit_evidence": "Observed native original rejection controls in both full quantitative measurement roles.",
-    "procedure": "Refuse asymmetric, indefinite, negative-variance, ragged and oversized originals, invalid coupled zero pivots, and altered factor evidence. Exercise both full measurement partitions and confirm the distinct adverse result stays rejected.",
-    "source": "tests/lean/accept/QuantitativeCovariance.lean",
-    "task": "GL-W46-RSI01-CHANGE-06"
+    "exit_evidence": "Exact native covariance arithmetic and original control inventory.",
+    "procedure": "Independently recompute LDL and kernel directions from exact measured fixture bytes. Check both full source paths and document the separate scalar positive-definite requirement. Record the whole-suite status when available.",
+    "task": "GL-W46-RSI01-LOCAL-AUDIT"
   },
   "default_quantitative_packet_covariance_proofs": {
     "audit": {
@@ -114,6 +113,30 @@
     "task": "GL-W46-RSI01-CHANGE-01"
   },
   "format": "geolean-local-development-handoff/1",
+  "native_covariance_refusals": {
+    "audit": {
+      "GeoLean.QuantitativeCovarianceFixture.dense_singular_fixture_retains_exact_direction": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "8298823db3aa37d3c8b21dcc3cdc0c9918c8c3a2",
+    "command": "lake env lean -j 1 --tstack=65536 -o W46QuantitativeCovarianceControlsFixture.olean tests/lean/accept/QuantitativeCovariance.lean",
+    "depends_on": [
+      "GL-W46-RSI01-CHANGE-05"
+    ],
+    "diagnostic_sha256": "sha256:474e7e2748a45ee1f81bcbfebda337c21a418c15f5722c7812db1aed29427f93",
+    "object_sha256": "sha256:3fb0335c2cb0473469ce38ab5ec58d385fa4bc3b551a5c481610a53e8e5bf945",
+    "scope": "Twenty guards cover nine invalid original matrices, three invalid assessment variants, a separately retained contradictory assessment, malformed exact factors and invalid null directions. The two normal original measurement roles both refuse invalid covariance.",
+    "source": "tests/lean/accept/QuantitativeCovariance.lean",
+    "source_sha256": "sha256:6ab0e49f99f0e59219f59b9492cffab4f67cab0364c8d910e54d791f9f7f9c4b",
+    "task": "GL-W46-RSI01-CHANGE-06"
+  },
   "original_quantitative_covariance_fixtures": {
     "audit": {
       "GeoLean.QuantitativeCovarianceFixture.dense_singular_fixture_retains_exact_direction": {
