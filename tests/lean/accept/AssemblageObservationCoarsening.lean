@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageOriginalStudyReplay
+import GeoLean.Validation.AssemblageOriginalStudySelection
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -1034,6 +1034,52 @@ private def studyRefusal (inputs : OriginalStudyInputs) : Option OriginalStudyFa
 #guard decide (studyRefusal (originalStudyFixture .impossiblePath)
   = some (.calibration (.incompatibleTrials ["reference"])))
 
+private def studyManifest (selected : OriginalStudySelection)
+    (format : String := "geolean-original-assemblage-study/1") : Document :=
+  let pins (sources : List SourceIndex) := Json.arr (sources.map pinValue).toArray
+  let stream (row : StudyReferenceStreamPins) :=
+    Json.mkObj [("stream", pinValue row.stream), ("upstream", pins row.upstream)]
+  let acquisitions := selected.acquisitions.map fun row =>
+    Json.mkObj [("acquisition", pinValue row.acquisition), ("genealogy", pinValue row.genealogy)]
+  let original := Json.mkObj [
+    ("format", .str format), ("packet", pinValue selected.packet), ("evidence", pins selected.evidence),
+    ("observation_register", pinValue selected.register), ("chronology", pinValue selected.chronology),
+    ("assay", pinValue selected.assay), ("acquisitions", .arr acquisitions.toArray),
+    ("ancestry", pinValue selected.ancestry), ("exposure", Json.mkObj
+      [("sources", pins selected.exposedSources), ("families", toJson selected.exposedFamilies)]),
+    ("references", Json.mkObj [("reference", stream selected.reference), ("taphonomy", stream selected.taphonomy),
+      ("classification", stream selected.classification), ("genealogies", pins selected.referenceGenealogies)])]
+  opaqueFixture (ancestryRoot "1") original.compress
+
+private def selectionRefusal (inputs : OriginalStudyInputs) (pin : SourceIndex) (manifest : Document) :
+    Option OriginalStudySelectionFailure :=
+  match checkOriginalStudySelection inputs pin manifest {bytes := 65536} with
+  | .ok _ => none
+  | .error reason => some reason
+
+private def selectedStudyManifest := studyManifest originalStudyFixture.sourceSelection
+
+#guard (match checkOriginalStudySelection originalStudyFixture selectedStudyManifest.measured
+    selectedStudyManifest {bytes := 65536} with
+  | .ok checked => decide (checked.decoded.val = originalStudyFixture.sourceSelection)
+  | .error _ => false)
+#guard decide (selectionRefusal originalStudyFixture selectedStudyManifest.measured
+  {selectedStudyManifest with contents := []} = some .originalMismatch)
+#guard decide (
+  let original := studyManifest originalStudyFixture.sourceSelection "geolean-original-assemblage-study/2"
+  selectionRefusal originalStudyFixture original.measured original = some .manifestRejected)
+#guard decide (selectionRefusal {originalStudyFixture with acquisitions := originalStudyFixture.acquisitions.reverse}
+  selectedStudyManifest.measured selectedStudyManifest = some .selectionMismatch)
+#guard decide (selectionRefusal {originalStudyFixture with exposure := ⟨[], ["exposed-original-family"]⟩}
+  selectedStudyManifest.measured selectedStudyManifest = some .selectionMismatch)
+#guard decide (
+  let references := originalStudyFixture.references
+  let swapped := {originalStudyFixture with references := {references with reference := references.taphonomy}}
+  selectionRefusal swapped selectedStudyManifest.measured selectedStudyManifest = some .selectionMismatch)
+#guard decide (selectionRefusal {originalStudyFixture with references :=
+  {originalStudyFixture.references with genealogies := originalStudyFixture.references.genealogies.reverse}}
+  selectedStudyManifest.measured selectedStudyManifest = some .selectionMismatch)
+
 #guard decide (upperTailNumerator 3 2 2 3 = 44)
 #guard decide (upperTail 3 0 2 3 = 1)
 #guard decide (upperTail 0 0 2 3 = 1 ∧ upperTail 0 1 2 3 = 0)
@@ -1240,5 +1286,7 @@ private def calibrationRiskSnapshot (assay : Assay) : List ℕ × ℚ :=
 #print axioms checkOriginalStudy
 #print axioms CheckedOriginalStudy.selected_originals
 #print axioms CheckedOriginalStudy.result_sound
+#print axioms checkOriginalStudySelection
+#print axioms CheckedOriginalStudySelection.decoded_exact
 
 end GeoLean.AssemblageObservationCoarseningFixture

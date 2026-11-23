@@ -94,12 +94,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-35"
+      "GL-W46-SCI02-CHANGE-35",
+      "GL-W46-SCI02-CHANGE-36"
     ],
-    "exit_evidence": "Strict original role manifest decoder and source selection certificate with controls for substituted role, reordered originals, stale manifest and foreign exposure.",
-    "procedure": "Decode one separately selected original manifest naming the exact packet and evidence, assay and observation register scope, ordered acquisition and genealogy pairs, adopted ancestry, exposure, and each reference stream, upstream and genealogy original. Require equality to the host-provided role structure before study replay. Keep metadata binding and structural mismatch distinct.",
-    "source": "lean/GeoLean/Validation/AssemblageOriginalStudySelection.lean",
-    "task": "GL-W46-SCI02-CHANGE-36"
+    "exit_evidence": "An owned selected-original study replay used by the native input driver, with selection-first refusal and the original scientific result bound to exact host-selected roles.",
+    "procedure": "Join the exact original role manifest certificate to the full original study checker. Evaluate selection before study checks and preserve both refusal stages. Produce one retained result with the manifest pin, decoded ordered role selection, conditioning scope, exact posterior bands and original mixture. Prove exact selected manifest and calibrated result bindings.",
+    "source": "lean/GeoLean/Validation/AssemblageSelectedOriginalStudy.lean",
+    "task": "GL-W46-SCI02-CHANGE-37"
   },
   "exact_calibration_binomial_monotonicity": {
     "audit": {
@@ -1780,6 +1781,52 @@
     "source_sha256": "sha256:adec04aef85a87e2543c3f99e4a977ff6595608420e4072e7f38c439b6a4708f",
     "statement": "An original normalized assay admits each physical preservation/recovery/terminal-call identity exactly once, with positive weight in at least one endmember. Different endpoint weights do not create a new state for the same physical path. Parsed invariant evidence reaches the admitted assay rows.",
     "task": "GL-W46-SCI02-CHANGE-14"
+  },
+  "original_study_role_selection": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.CheckedOriginalStudySelection.decoded_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.checkOriginalStudySelection": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "9fd7862297e9b10b3d1d2118d86833de959edb46",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageOriginalStudySelection.olean PROJECT/lean/GeoLean/Validation/AssemblageOriginalStudySelection.lean",
+    "compiled_object_sha256": "sha256:f18f755bfc33eb62f0f5fd77f633b46036e262f00bf558815614fa90433a50d9",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-35"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:54b7158609b10c653b5b48f680d8fa6ab15da16ee0e514678c01d677c4a7b68c",
+      "diagnostic_sha256": "sha256:4b7114a30ccefacde547f68ab04f0eeb9d72e022dd15d507e75df1d8dbc6e460",
+      "new_cases": [
+        "exact signed-role-shaped original metadata round trip",
+        "stale selected manifest and unrecognized manifest format",
+        "reordered observation and genealogy roles",
+        "foreign exposure scope and substituted reference stream"
+      ],
+      "passed_controls": 224,
+      "printed_audits": 120,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:26b0039a117104fc17f285b38cbcc34b57186a99b0bf0b50d1c411322b1ad658"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageOriginalStudySelection.lean",
+    "source_sha256": "sha256:9180cb0c721453277b884e57fbe7c0bd0302275e5dd900ba336a607b8033218a",
+    "statement": "The separately selected original manifest strictly decodes each role, digest, length and ordered source roster for the original study. A source selection certificate requires exact equality with the supplied role structure, including exposure and each distinct reference stream and genealogy roster.",
+    "task": "GL-W46-SCI02-CHANGE-36"
   },
   "original_two_history_posterior_bands": {
     "audit": {

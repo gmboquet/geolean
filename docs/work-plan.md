@@ -3318,6 +3318,9 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI02-CHANGE-36` uses GL-W46-SCI02-CHANGE-35. Decode and bind
   one separately selected original manifest for every input role,
   including the exact exposure scope and ordered reference originals.
+- `GL-W46-SCI02-CHANGE-37` uses GL-W46-SCI02-CHANGE-35 and
+  GL-W46-SCI02-CHANGE-36. Require manifest agreement before the original
+  study, and retain the exact manifest and selected roles with its result.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
