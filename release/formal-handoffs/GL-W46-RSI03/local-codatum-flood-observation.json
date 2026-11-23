@@ -33,11 +33,34 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W46-RSI03-CHANGE-04"
+    ],
+    "exit_evidence": "Physical weighted mean depth on the registered support, with no invented finite upper mean for missing evidence.",
+    "procedure": "Derive the exact area-weighted physical mean depth band on each disjoint cell partition. Use a finite upper endpoint only when every registered patch has one.",
+    "source": "lean/GeoLean/Validation/CoDatumFloodMean.lean",
+    "task": "GL-W46-RSI03-CHANGE-05"
+  },
+  "domain_extent": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.PatchCover.extent_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d5c5f5701e62ec1dd59fd5f3efbf4faa9749fc50",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CoDatumFloodSupport.olean PROJECT/lean/GeoLean/Validation/CoDatumFloodSupport.lean",
+    "compiled_object_sha256": "sha256:acd9f7b6152a5d4a6ade44c09d9c462b37682b632d3128faca335adb4234f92b",
+    "depends_on": [
       "GL-W46-RSI03-CHANGE-03"
     ],
-    "exit_evidence": "The exact sum of the registered patch enclosure endpoints bounds the physical extent over the covered domain.",
-    "procedure": "Combine the individually admitted patch extents on the exact measurable disjoint support partition without double-counting wet area.",
     "source": "lean/GeoLean/Validation/CoDatumFloodSupport.lean",
+    "source_sha256": "sha256:54cf773ece0c70c8b7fb8b052c5966a59babf2485e86ee484e0ba4a35f89ec8d",
+    "statement": "For measurable, finite and disjoint patches whose union is the declared domain, the true wetted sets are also disjoint. Their total physical wet measure lies between the sum of the registered lower and upper patch areas.",
     "task": "GL-W46-RSI03-CHANGE-04"
   },
   "format": "geolean-local-development-handoff/1",
