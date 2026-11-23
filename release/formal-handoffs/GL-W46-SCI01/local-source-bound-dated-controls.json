@@ -1,13 +1,13 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI01-CHANGE-13",
-      "GL-W46-SCI01-CHANGE-09"
+      "GL-W46-SCI01-CHANGE-10",
+      "GL-W46-SCI01-CHANGE-14"
     ],
-    "exit_evidence": "Exact per-mode conditional deposition constraints or explicitly unresolved mixed deposition with supported source originals.",
-    "procedure": "Join the checked registered mechanism for the same enrolled control, study and adoption to each verified material-age mode. Apply the registered in-situ or reworked relation, or keep compatible original mixture components with deposition unresolved.",
-    "source": "lean/GeoLean/Validation/DatedControlMechanismProjection.lean",
-    "task": "GL-W46-SCI01-CHANGE-14"
+    "exit_evidence": "Mode-specific possible archived parameter support, adverse empty support, or unresolved status with source and mode order retained.",
+    "procedure": "Join each verified deposition alternative to the checked archive horizon at its registered location and history. Intersect the original affine parameter support with each applicable age constraint and derive exact compatibility and an adverse result for an empty intersection. Keep missing dates and mixed provenance unresolved in the age comparison.",
+    "source": "lean/GeoLean/Validation/DatedControlHorizonComparison.lean",
+    "task": "GL-W46-SCI01-CHANGE-15"
   },
   "deposition_mechanism": {
     "audit": {
@@ -398,6 +398,67 @@
     "source_sha256": "sha256:a031c3d3f6e1163682ec1e3cecacc1f1a7b766335b339e5bec5fae6551d3832f",
     "statement": "The declared nonempty labelled mixture retains every individually supported source age interval and weight. Compatibility keeps exactly the components whose material support intersects the calibrated material band, including touching endpoints. Removing all components yields a conditional contradiction to the original mixture source premise.",
     "task": "GL-W46-SCI01-CHANGE-03"
+  },
+  "registered_deposition_alternatives": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.DateReadout.depositionModes_material": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.DepositionMode.deposition_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.DepositionMode.mixed_sources_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "47c49b2dd8217fb34283ffe1c60ff84a0187668a",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlMechanismProjection.olean PROJECT/lean/GeoLean/Validation/DatedControlMechanismProjection.lean",
+    "compiled_object_sha256": "sha256:de60dc0314e6df48646358fc644c5568b8f12ccdc9c2c9b2c935681db3748019",
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-09",
+      "GL-W46-SCI01-CHANGE-13"
+    ],
+    "fixture": {
+      "accepted": 7,
+      "compiled_object_sha256": "sha256:6c71d312c501bccb050bc0530a44860262bed479e23ed907c882b964d2239ccb",
+      "diagnostic_sha256": "sha256:47064d6253f6d50d0b5873881c631540f0fc3838290ed7ee150ff1df91699b6f",
+      "new_cases": [
+        "in-situ",
+        "bounded lead",
+        "one-sided reworking",
+        "mixed original compatibility and exclusion",
+        "explicit absence",
+        "reordered mixture evidence rejected",
+        "foreign specimen rejected"
+      ],
+      "passed_controls": 26,
+      "printed_audits": 8,
+      "refused_as_expected": 19,
+      "source": "tests/lean/accept/DatedControlReading.lean",
+      "source_sha256": "sha256:827adf0c9b58ec89d6391e9442e1c64a6622eb2fb0a7d31e8e73db89336e3f8c"
+    },
+    "source": "lean/GeoLean/Validation/DatedControlMechanismProjection.lean",
+    "source_sha256": "sha256:2ac3d00b92a177f77ee585f7f77ac50d9b43f1e7221c76ad1cb9718d12470f20",
+    "statement": "The checked mechanism shares the exact selected date's study, control and adoption cutoff. Every mode preserves its material age and derives a conditional in-situ or reworked constraint. Mixed provenance retains exactly the compatible original horizon roster and leaves deposition unresolved. Absent dates have no modes.",
+    "task": "GL-W46-SCI01-CHANGE-14"
   },
   "registered_profile_source": {
     "audit": {

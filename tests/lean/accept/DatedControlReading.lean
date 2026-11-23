@@ -1,4 +1,4 @@
-import GeoLean.Validation.DatedControlProjection
+import GeoLean.Validation.DatedControlMechanismProjection
 import Lean.Data.Json
 
 namespace GeoLean.DatedControlReadingFixture
@@ -62,15 +62,15 @@ private def basisDocument := original "11" (Json.mkObj [
 private def control : Control :=
   ⟨"anchor", pin "21", pin "10", basisDocument.measured, pin "12", pin "13", .independent⟩
 
-private def controlFields : List (String × Json) :=
+private def controlFields (control : Control) : List (String × Json) :=
   [("specimen", reference control.specimen), ("role", .str "independent"),
     ("location", reference control.location), ("calibration", reference control.calibration),
     ("mechanism", reference control.mechanism)]
 
-private def studyDocument := original "20" (Json.mkObj [
+private def studyDocument (control : Control) := original "20" (Json.mkObj [
   ("format", .str "geolean-source-bound-dated-controls/1"), ("scope", scopeJson), ("adopted_at", toJson (10 : ℕ)),
   ("controls", .arr #[Json.mkObj ([("id", .str control.name),
-    ("systematic_group", reference control.systematicGroup)] ++ controlFields)]),
+    ("systematic_group", reference control.systematicGroup)] ++ controlFields control)]),
   ("contacts", .arr #[]), ("prior_specimens", .arr #[]), ("prior_readings", .arr #[])])
 
 private def modeReading (name : String) (curve : SourceIndex) (lo hi : String) : Json :=
@@ -79,14 +79,15 @@ private def modeReading (name : String) (curve : SourceIndex) (lo hi : String) :
 private def primary := modeReading "primary" primaryCurve.measured "1/1" "2/1"
 private def alternate := modeReading "alternate" alternateCurve.measured "3/1" "3/1"
 
-private def body (changes : List (String × Json) := []) : Document :=
+private def body (changes : List (String × Json) := []) (control : Control := control) : Document :=
   let fields := [("format", Json.str "geolean-dated-control-reading/1"), ("scope", scopeJson),
-    ("study", reference studyDocument.measured), ("control", .str control.name), ("axis", axis "reverse"),
-    ("available_at", toJson (15 : ℕ)), ("modes", .arr #[alternate, primary])] ++ controlFields
+    ("study", reference (studyDocument control).measured), ("control", .str control.name), ("axis", axis "reverse"),
+    ("available_at", toJson (15 : ℕ)), ("modes", .arr #[alternate, primary])] ++ controlFields control
   original "60" (Json.mkObj (fields.map (fun (name, value) => (name, (changes.lookup name).getD value))))
 
-private def releaseDocument (expected : Option SourceIndex) := original "40" (Json.mkObj [
-  ("format", .str "geolean-dated-control-release/1"), ("scope", scopeJson), ("study", reference studyDocument.measured),
+private def releaseDocument (control : Control) (expected : Option SourceIndex) := original "40" (Json.mkObj [
+  ("format", .str "geolean-dated-control-release/1"), ("scope", scopeJson),
+  ("study", reference (studyDocument control).measured),
   ("published_at", toJson (20 : ℕ)), ("dates", .arr #[Json.mkObj [("control", .str control.name),
     ("specimen", reference control.specimen), ("role", .str "independent"),
     ("reading", (expected.map (fun pin => Json.mkObj [("original", reference pin),
@@ -94,11 +95,14 @@ private def releaseDocument (expected : Option SourceIndex) := original "40" (Js
 
 private abbrev ReplayResult := Option (Except DateReadingFailure (Option (List (ModeReading × (ℚ × ℚ)))))
 
-private def replay (expected : Option SourceIndex) (raw : Option Document) (chosen : Control := control) :
-    ReplayResult := do
-  let selected : StudySelection := ⟨studyDocument.measured, scope, 10⟩
-  let study ← (preflightStudy selected studyDocument {bytes := 65536}).toOption
-  let manifest := releaseDocument expected
+private def replayWith {α : Type} (registered chosen : Control) (expected : Option SourceIndex) (raw : Option Document)
+    (project : ∀ {selected basis limits selectedReference originalBytes},
+      DateReadout selected chosen basis limits selectedReference originalBytes → α) :
+    Option (Except DateReadingFailure α) := do
+  let originalStudy := studyDocument registered
+  let selected : StudySelection := ⟨originalStudy.measured, scope, 10⟩
+  let study ← (preflightStudy selected originalStudy {bytes := 65536}).toOption
+  let manifest := releaseDocument registered expected
   let released ← (admitRelease study ⟨manifest.measured, 20, 21, []⟩ manifest).toOption
   match selectDate released chosen with
   | .error reason => return .error reason
@@ -106,8 +110,12 @@ private def replay (expected : Option SourceIndex) (raw : Option Document) (chos
     let epoch ← (checkEpoch scope epochDocument {bytes := 65536}).toOption
     let basis ← (checkBasis scope chosen 10 epoch basisDocument
       [primaryCurve, lab, reservoir, systematic, alternateCurve, lab, reservoir, systematic]).toOption
-    return (checkDate permit basis raw).map fun readout =>
-      readout.materialModes.map (List.map fun mode => (mode.reading, mode.materialBand))
+    return (checkDate permit basis raw).map project
+
+private def replay (expected : Option SourceIndex) (raw : Option Document) (chosen : Control := control) :
+    ReplayResult :=
+  replayWith control chosen expected raw fun readout =>
+    readout.materialModes.map (List.map fun mode => (mode.reading, mode.materialBand))
 
 private def verified (raw : Document) : ReplayResult :=
   replay (some raw.measured) (some raw)
@@ -150,10 +158,73 @@ private def absent : Bool :=
 #guard refusal (verified (body [("modes", .arr #[modeReading "primary" primaryCurve.measured "2/1" "1/1", alternate])])) ==
   some .intervalRejected
 
+private def warrant := original "71" (.str "mechanism warrant")
+private def younger := original "72" (.str "younger source horizon")
+private def older := original "73" (.str "older source horizon")
+private def excluded := original "74" (.str "incompatible source horizon")
+
+private def component (source : Document) (lo hi : String) : Json :=
+  Json.mkObj [("original", reference source.measured), ("material_age_years", interval lo hi), ("mass", .str "1/3")]
+
+private def mixedComponents : Array Json :=
+  #[component younger "980/1" "990/1", component older "2951/1" "2960/1", component excluded "2000/1" "2200/1"]
+
+private def mechanismOriginal (kind : String) (extra : List (String × Json))
+    (specimen : SourceIndex := control.specimen) : Document :=
+  original "75" (Json.mkObj [("format", .str "geolean-dated-control-mechanism/1"), ("scope", scopeJson),
+    ("control", .str control.name), ("specimen", reference specimen), ("location", reference control.location),
+    ("issued_at", toJson (8 : ℕ)), ("age_basis", .str "calendar-year-BP1950"),
+    ("mechanism", Json.mkObj ([("kind", .str kind), ("warrant", reference warrant.measured)] ++ extra))])
+
+private abbrev ModeResult := String × AgeConstraint × Option (List SourceIndex)
+
+private def mechanismReplay (mechanism : Document) (evidence : List Document) (present : Bool := true) :
+    Option (Except MechanismFailure (Option (List ModeResult))) := do
+  let selectedControl := {control with mechanism := mechanism.measured}
+  let raw := if present then some (body [] selectedControl) else none
+  let result ← replayWith selectedControl selectedControl (raw.map Document.measured) raw
+    fun {selected _ _ _ _} readout => do
+      let checked ← checkMechanism selected.scope selectedControl selected.adoptedAt mechanism evidence {bytes := 65536}
+      return (readout.depositionModes checked).map (List.map fun mode =>
+        (mode.material.reading.name, mode.constraint, mode.compatibleSources.map (List.map SourceComponent.origin)))
+  result.toOption
+
+private def mechanismMatches (actual : Option (Except MechanismFailure (Option (List ModeResult))))
+    (expected : Except MechanismFailure (Option (List ModeResult))) : Bool :=
+  match actual, expected with
+  | some (.ok actualModes), .ok expectedModes => decide (actualModes = expectedModes)
+  | some (.error actualReason), .error expectedReason => decide (actualReason = expectedReason)
+  | _, _ => false
+
+#guard mechanismMatches
+  (mechanismReplay (mechanismOriginal "in-situ" []) [warrant])
+  (.ok (some [("alternate", .bounded (2940, 2952), none), ("primary", .bounded (975, 1995), none)]))
+#guard mechanismMatches
+  (mechanismReplay (mechanismOriginal "reworked" [("lead_years", interval "10/1" "25/1")]) [warrant])
+  (.ok (some [("alternate", .bounded (2915, 2942), none), ("primary", .bounded (950, 1985), none)]))
+#guard mechanismMatches
+  (mechanismReplay (mechanismOriginal "reworked" [("lead_years", .null)]) [warrant])
+  (.ok (some [("alternate", .atMost 2952, none), ("primary", .atMost 1995, none)]))
+#guard mechanismMatches
+  (mechanismReplay (mechanismOriginal "mixed" [("components", .arr mixedComponents)]) [warrant, younger, older, excluded])
+  (.ok (some [("alternate", .unresolved, some [older.measured]), ("primary", .unresolved, some [younger.measured])]))
+#guard mechanismMatches
+  (mechanismReplay (mechanismOriginal "in-situ" []) [warrant] false)
+  (.ok none)
+#guard mechanismMatches
+  (mechanismReplay (mechanismOriginal "mixed" [("components", .arr mixedComponents)]) [warrant, older, younger, excluded])
+  (.error .evidenceMismatch)
+#guard mechanismMatches
+  (mechanismReplay (mechanismOriginal "in-situ" [] (pin "76")) [warrant])
+  (.error .roleMismatch)
+
 #print axioms DatePermit.independent_time
 #print axioms VerifiedDate.registered_mode
 #print axioms MaterialMode.material_ordered
 #print axioms MaterialMode.material_sound
 #print axioms VerifiedDate.materialModes_readings
+#print axioms DateReadout.depositionModes_material
+#print axioms DepositionMode.deposition_sound
+#print axioms DepositionMode.mixed_sources_exact
 
 end GeoLean.DatedControlReadingFixture
