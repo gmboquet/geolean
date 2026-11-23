@@ -78,7 +78,36 @@ def cases():
     )
 
 
-def replay(bundle, expected, destination, seconds):
+def partitioned_cases():
+    fixture = ROOT / "tests/fixtures/partitioned_dual"
+    candidate = (fixture / "original/candidate.json").read_bytes()
+    base = {
+        role: (fixture / "attained" / f"{role}.json").read_bytes() for role in native.PARTITIONED_ROLES
+    }
+
+    def selected(directory):
+        return {
+            role: (directory / f"{role}.json").read_bytes() if (directory / f"{role}.json").is_file() else raw
+            for role, raw in base.items()
+        }
+
+    controls = (
+        ("retargeted-report", "scopeMismatch"),
+        ("finite-table-in-place-of-law", "lawRejected"),
+        ("interior-dual-violation", "invalidDual"),
+        ("wrong-seam-cell", "invalidWitness"),
+        ("excess-expanded-bound", "ceilingExceeded"),
+    )
+    return (
+        ("partitioned-attained", native.PARTITIONED_PROFILE, base, None, candidate),
+        ("partitioned-positive-gap", native.PARTITIONED_PROFILE, selected(fixture / "feasible"), None, candidate),
+        *((name, native.PARTITIONED_PROFILE, selected(fixture / "controls" / name), failure, candidate)
+          for name, failure in controls),
+        ("foreign-candidate", native.PARTITIONED_PROFILE, base, "originalMismatch", candidate + b" "),
+    )
+
+
+def replay(bundle, expected, destination, seconds, *, partitioned=False):
     if destination.exists() or destination.is_symlink():
         raise ValueError("Replay destination already exists")
     installation = LeanInstallation(
@@ -92,26 +121,35 @@ def replay(bundle, expected, destination, seconds):
         output = Path(folder) / "replay"
         output.mkdir()
         observed = {}
+        selected_cases = partitioned_cases() if partitioned else ((*case, None) for case in cases())
         with installation.session(budget):
-            for name, profile, originals, refusal in cases():
+            for name, profile, originals, refusal, candidate in selected_cases:
                 case = output / name
                 case.mkdir()
                 for role, raw in originals.items():
                     (case / f"{role}.json").write_bytes(raw)
-                method = native.prove_refusal if refusal else native.replay
-                record = method(profile, originals, raw_digest(originals["request"]),
-                                installation, case / "Proof.lean", budget=budget)
+                requested = raw_digest(originals["request"])
+                if candidate is None:
+                    method = native.prove_refusal if refusal else native.replay
+                    record = method(profile, originals, requested, installation, case / "Proof.lean", budget=budget)
+                else:
+                    (case / "candidate.json").write_bytes(candidate)
+                    pin = {"sha256": raw_digest(candidate), "bytes": len(candidate)}
+                    if refusal is None:
+                        record = native.replay_partitioned(originals, requested, pin,
+                                                           installation, case / "Proof.lean", budget=budget)
+                    else:
+                        record = native.prove_partitioned_refusal(originals, requested, pin, refusal,
+                                                                  installation, case / "Proof.lean", budget=budget)
                 evidence = record.pop("kernel_evidence")
                 (case / "kernel.json").write_text(json.dumps(evidence, indent=2, sort_keys=True) + "\n")
                 observed[name] = {**record, **{key: evidence[key] for key in (
                     "proof_source_sha256", "proof_object_sha256", "input_audits", "owned_library",
                 )}}
                 print(f"{name}: {record['outcome']}", flush=True)
-        unchanged = observed["optimistic-diagnostics"]["scope"] == observed["conditional-posterior"]["scope"]
-        if not unchanged:
-            raise ValueError("Sampler diagnostics changed the checked premise scope")
         report = {
-            "format": "geolean-local-uq-guard-controls/1",
+            "format": ("geolean-local-partitioned-uq-guard-controls/1" if partitioned
+                       else "geolean-local-uq-guard-controls/1"),
             "task": "GL-W45-A03",
             "environment_sha256": installation.proof_environment.identity,
             "compiler": installation.version,
@@ -119,10 +157,14 @@ def replay(bundle, expected, destination, seconds):
             "method_audits": evidence["method_audits"],
             "method_sources": evidence["method_sources"],
             "cases": observed,
-            "optimistic_diagnostics_scope_unchanged": unchanged,
             "scicert_candidate_binding_established": False,
             "independent_host_approval": False,
         }
+        if not partitioned:
+            unchanged = observed["optimistic-diagnostics"]["scope"] == observed["conditional-posterior"]["scope"]
+            if not unchanged:
+                raise ValueError("Sampler diagnostics changed the checked premise scope")
+            report["optimistic_diagnostics_scope_unchanged"] = unchanged
         (output / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
         if destination.exists() or destination.is_symlink():
             raise RuntimeError("Replay destination appeared concurrently")
@@ -136,10 +178,11 @@ def main():
     parser.add_argument("--expected", required=True, help="Independently selected bundle manifest digest")
     parser.add_argument("--destination", type=Path, required=True, help="New directory for original bytes and proof evidence")
     parser.add_argument("--seconds", type=int, default=600)
+    parser.add_argument("--partitioned", action="store_true", help="Replay the partitioned continuous dual profile")
     args = parser.parse_args()
     if args.seconds <= 0:
         parser.error("--seconds must be positive")
-    replay(args.bundle, args.expected, args.destination.absolute(), args.seconds)
+    replay(args.bundle, args.expected, args.destination.absolute(), args.seconds, partitioned=args.partitioned)
 
 
 if __name__ == "__main__":

@@ -2618,8 +2618,10 @@ formal consumers and preserve original theorem statements and provenance.
   attainment conditional on the checked gap.
 - `GL-W45-A03-PARTITIONED-CHANGE-02` uses PARTITIONED-CHANGE-01. Expose
   the selected request and candidate through the owned guarded replay.
-- `GL-W45-A03-PARTITIONED-CHANGE-03` uses PARTITIONED-CHANGE-02. Run
-  the guarded command on both original claims and typed substitutions.
+- `GL-W45-A03-PARTITIONED-CHANGE-03` uses PARTITIONED-CHANGE-02. The
+  guarded command proved both original claims and six typed refusals in
+  the pinned development environment. The formal return needs independently
+  selected candidate evidence and the two upstream handoffs.
 
 - `GL-W45-SCI01-SCOPE` uses the original chronology, physical likelihood
   and labelled posterior proofs. Select next the independent numerical
