@@ -3399,6 +3399,17 @@ formal consumers and preserve original theorem statements and provenance.
   prove refusal of a byte-different request. The combined soundness
   declaration type-checks given successful replay.
   [Owned replay record](../release/formal-handoffs/GL-E2E-IDENTIFICATION/local-owned-shared-study.json)
+- `GL-E2E-IDENTIFICATION-CHANGE-03` uses GL-E2E-IDENTIFICATION-CHANGE-02.
+  Decode the original fitted identification publication before the
+  forward and inverse replays. Prove refusal of the incomplete original,
+  then check that successful replay still compares the published fitted
+  result against the checked inverse result.
+- `GL-E2E-IDENTIFICATION-CHANGE-04` uses GL-E2E-IDENTIFICATION-CHANGE-03,
+  GL-E2E-FORWARD-UQ-CHANGE-03 and GL-E2E-INVERSE-UQ-CHANGE-03.
+  Select both published inventories and their proof requests, the
+  original identification digest, and a pinned proof environment.
+  Run the combined command and preserve the exact selection and object
+  for an accepted study. Check the stale pin and incomplete controls.
 - `GL-E2E-FORWARD-UQ` binds the forward publication to the source and
   execution protocols, the separate numerical request, and the registered
   FEM loads. Its proof covers the exact diffusion mean and both reservoirs
