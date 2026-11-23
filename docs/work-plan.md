@@ -3568,6 +3568,16 @@ formal consumers and preserve original theorem statements and provenance.
   reward. Local proof verification passed. The selected candidate still
   requires authenticated witness and original outcome measurements.
   [Confirmation word correspondence](../release/formal-handoffs/GL-W49-E2E01/local-confirmation-words.json)
+- `GL-W49-E2E01-CHANGE-06` uses `GL-W49-E2E01-CHANGE-04` and
+  `GL-W49-E2E01-CHANGE-05`. Supply independently selected original ledger,
+  report and procedure digests and the approved word source. Reconstruct
+  the signed unopened request from the SQLite audit prefix. After verifying
+  the witness and its original position, measure the outcome file and match
+  every signed reward to its original outcome before invoking Lean. Replay
+  a signed fixture and require refusal of a forged signature, stale prefix,
+  changed outcome and signed transcript with a mismatching word. The local
+  controls passed. The current candidate and upstream handoffs remain open.
+  [Witnessed original intake](../release/formal-handoffs/GL-W49-E2E01/local-witnessed-original-intake.json)
 - `GL-W44-A04` has a joint coverage theorem on one declared law for
   numerical, sampling, execution, calibration and selection failures.
   The proof requires each marginal bound and charges calibration across

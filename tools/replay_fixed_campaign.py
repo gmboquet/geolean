@@ -5,6 +5,7 @@ import argparse
 from collections import Counter
 from contextlib import closing
 from copy import deepcopy
+from dataclasses import dataclass
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -45,6 +46,7 @@ FIXTURE_DECLARATIONS = tuple(f"GeoLean.FixedCampaignFixture.{name}" for name in 
     "witnessed_profile_accepted", "witness_alias_refused", "late_witness_refused",
 ))
 PARTITIONS = ("fit", "calibration", "confirmation")
+WITNESS_EVENT = "fixed-n-confirmation-words-witnessed"
 AUDIT_ROLES = {
     "training-generation-activated": "generation",
     "fixed-n-protocol-frozen": "protocol_record",
@@ -76,7 +78,15 @@ def originals():
     return inputs
 
 
-def audit_events(database, expected_head):
+@dataclass(frozen=True)
+class WitnessEvent:
+    position: int
+    previous: str
+    identity: str
+    payload: dict
+
+
+def audit_events(database, expected_head, *, witnessed=False):
     previous = None
     events = {}
     for expected, (sequence, parent, kind, raw, digest) in enumerate(database.execute(
@@ -87,10 +97,16 @@ def audit_events(database, expected_head):
         event = {"seq": sequence, "previous": parent, "kind": kind, "payload": payload}
         require(digest == "sha256:" + sha256(AUDIT_DOMAIN + canonical(event)).hexdigest(),
                 f"Audit chain payload at {expected}")
-        require(kind in AUDIT_ROLES, f"Out-of-scope audit event at {expected}")
-        key = kind, payload[AUDIT_ROLES[kind]]
+        if witnessed and kind == WITNESS_EVENT:
+            require(canonical(payload) == raw, "Noncanonical witness event payload")
+            key = kind, None
+            selected = WitnessEvent(sequence, parent, digest, payload)
+        else:
+            require(kind in AUDIT_ROLES, f"Out-of-scope audit event at {expected}")
+            key = kind, payload[AUDIT_ROLES[kind]]
+            selected = sequence, payload
         require(key not in events, f"Repeated audit event at {expected}")
-        events[key] = sequence, payload
+        events[key] = selected
         previous = digest
     require({"events": len(events), "head": previous} == expected_head, "Archived report has a different audit head")
     return events
@@ -102,52 +118,54 @@ def declaration(raw, identity):
     return value
 
 
+def verify_signature(stored, *, subject, purpose, signer, issuer, latest, label):
+    try:
+        from cryptography.exceptions import InvalidSignature
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    except ImportError as exc:
+        raise RuntimeError("The signed campaign replay requires the cryptography package") from exc
+
+    raw, payload, signature = stored
+    attestation = decode(raw)
+    require(type(attestation) is dict and canonical(attestation) == raw and set(attestation) == {
+        "subject", "purpose", "signer_id", "issued_at", "payload", "signature",
+    } and (attestation["subject"], attestation["purpose"], attestation["signer_id"]) == (subject, purpose, signer),
+        f"Different {label} attestation role for {subject}")
+    time = attestation["issued_at"]
+    require(issuer is not None and purpose in issuer["purposes"] and type(time) is int
+            and issuer["valid_from"] <= time <= min(issuer["valid_until"], latest),
+            f"Invalid {label} signer or time for {subject}")
+    for field, original, media_type in (("payload", payload, "application/json"),
+                                        ("signature", signature, "application/octet-stream")):
+        require(canonical(attestation[field]) == canonical({
+            "sha256": raw_digest(original), "bytes": len(original), "media_type": media_type,
+        }), f"Different {label} attestation {field} bytes for {subject}")
+    message = {key: attestation[key] for key in ("subject", "purpose", "signer_id", "issued_at")}
+    message["payload_sha256"] = attestation["payload"]["sha256"]
+    key = Ed25519PublicKey.from_public_bytes(bytes.fromhex(issuer["public_key"]))
+    try:
+        key.verify(signature, ATTESTATION_DOMAIN + canonical(message))
+    except InvalidSignature as exc:
+        raise ValueError(f"Invalid {label} signature for {subject}") from exc
+
+
 class ArchivedTrust:
     """Verify the retained statements under their pinned historical trust only."""
 
-    def __init__(self, report):
-        try:
-            from cryptography.exceptions import InvalidSignature
-            from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
-        except ImportError as exc:
-            raise RuntimeError("The signed archive replay requires the cryptography package") from exc
-
+    def __init__(self, report, expected_snapshot=LOCAL_TRUST_PIN):
         trust = report["declared_local_trust"]
         snapshot = {key: trust[key] for key in ("as_of", "expires_at", "issuers")}
         snapshot.update(withdrawn=[], advisories=[])
-        require(raw_digest(AUDIT_DOMAIN + canonical(snapshot)) == trust["snapshot_identity"] == LOCAL_TRUST_PIN,
+        require(raw_digest(AUDIT_DOMAIN + canonical(snapshot)) == trust["snapshot_identity"] == expected_snapshot,
                 "Different archived local trust snapshot")
         self.as_of = trust["as_of"]
         self.issuers = trust["issuers"]
-        self.keys = {name: Ed25519PublicKey.from_public_bytes(bytes.fromhex(issuer["public_key"]))
-                     for name, issuer in self.issuers.items()}
-        self.invalid_signature = InvalidSignature
 
     def verify(self, stored, subject, purpose, signer, statement, statement_format, decision):
-        raw, payload, signature = stored
-        attestation = decode(raw)
-        require(canonical(attestation) == raw and set(attestation) == {
-            "subject", "purpose", "signer_id", "issued_at", "payload", "signature",
-        } and (attestation["subject"], attestation["purpose"], attestation["signer_id"]) == (subject, purpose, signer),
-            f"Different archived attestation role for {subject}")
-        issuer = self.issuers.get(signer)
-        time = attestation["issued_at"]
-        require(issuer is not None and purpose in issuer["purposes"] and type(time) is int
-                and issuer["valid_from"] <= time <= min(issuer["valid_until"], self.as_of),
-                f"Archived signer or time is outside local trust for {subject}")
-        for field, original, media_type in (("payload", payload, "application/json"),
-                                            ("signature", signature, "application/octet-stream")):
-            require(canonical(attestation[field]) == canonical({
-                "sha256": raw_digest(original), "bytes": len(original), "media_type": media_type,
-            }), f"Different archived attestation {field} bytes for {subject}")
         expected = statement | {"format": statement_format, "declaration": subject, "decision": decision}
-        require(canonical(expected) == payload, f"Different archived signing statement for {subject}")
-        message = {key: attestation[key] for key in ("subject", "purpose", "signer_id", "issued_at")}
-        message["payload_sha256"] = attestation["payload"]["sha256"]
-        try:
-            self.keys[signer].verify(signature, ATTESTATION_DOMAIN + canonical(message))
-        except self.invalid_signature as exc:
-            raise ValueError(f"Invalid archived signature for {subject}") from exc
+        require(canonical(expected) == stored[1], f"Different archived signing statement for {subject}")
+        verify_signature(stored, subject=subject, purpose=purpose, signer=signer, issuer=self.issuers.get(signer),
+                         latest=self.as_of, label="archived")
 
 
 def event_position(events, kind, payload):
@@ -292,11 +310,18 @@ def campaign_row(row, sample, events, trust, evaluator):
 
 
 def projection(path, report, *, trust=None):
+    campaign, stats, _ = campaign_projection(path, report, trust)
+    return campaign, stats
+
+
+def campaign_projection(path, report, trust, *, witnessed=False):
     require(report["format"] == "scicert-e2e-controlled-fixed-n-ledger-report/0.1", "Unsupported archived report profile")
     summary = report["summary"]
     with closing(sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True)) as database:
         database.row_factory = sqlite3.Row
-        events = audit_events(database, summary["audit"])
+        events = audit_events(database, summary["audit"], witnessed=witnessed)
+        event = events.pop((WITNESS_EVENT, None), None)
+        require(not witnessed or (event is not None and trust is not None), "Missing witnessed campaign or local trust")
         frozen, header = campaign_header(database, report, events, trust)
         size = header[5]
         tables = ("fixed_n_runs", "fixed_n_exposures", "fixed_n_outcomes", "lineage_exposures", "lineage_feedback", "lineage_sources")
@@ -315,7 +340,7 @@ def projection(path, report, *, trust=None):
     }
     require(stats == summary["fixed_n"] and summary["exposures"] == summary["feedback"] == size,
             "Archived summary disagrees with measured rows")
-    return ["geolean-fixed-campaign-projection/1", header, rows], stats
+    return ["geolean-fixed-campaign-projection/1", header, rows], stats, event
 
 
 def witnessed_controls(projected, expected, entry, review):
