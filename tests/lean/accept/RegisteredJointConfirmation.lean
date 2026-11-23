@@ -25,6 +25,21 @@ theorem four_target_coverage (θ : ℝ) (u v : Target → ℝ)
   have registration := (read original).eq_some_of_isSome original_accepted
   exact coverage frozen.science (registration_sound registration).2.1 θ u v post gradual pulsed
 
+theorem reported_four_target_containment {tape : Array UInt8} {registrationDigest tapeDigest : String}
+    {document : List UInt8} {report : Report}
+    (accepted : replayReport frozen.science tape registrationDigest tapeDigest document = some report)
+    (θ : ℝ) (u v : Target → ℝ)
+    (post : (frozen.science.posterior.1 : ℝ) ≤ θ ∧ θ ≤ (frozen.science.posterior.2 : ℝ))
+    (gradual : ∀ i, ((frozen.science.gradual.reference i).1 : ℝ) ≤ u i ∧
+      u i ≤ ((frozen.science.gradual.reference i).2 : ℝ))
+    (pulsed : ∀ i, ((frozen.science.pulsed.reference i).1 : ℝ) ≤ v i ∧
+      v i ≤ ((frozen.science.pulsed.reference i).2 : ℝ)) :
+    List.Forall₂ (fun (entry : String × ℕ) campaign => campaign.gradual = gradualCount tape entry.2 ∧
+      (campaign.success = true → CoversAll frozen.science θ u v (gradualCount tape entry.2)))
+      campaignNames.zipIdx report.campaigns := by
+  have registration := (read original).eq_some_of_isSome original_accepted
+  exact (replayReport_evidence accepted).covers (registration_sound registration).2.1 θ u v post gradual pulsed
+
 private def changedCount : String := eval% (original.replace r#""sample_size": 256,"# r#""sample_size": 255,"#)
 private def changedStop : String := eval% (original.replace "one fixed tape" "retry until successful")
 
@@ -33,6 +48,7 @@ theorem changed_stopping_refused : (read changedStop).isNone = true := by decide
 
 #print axioms original_accepted
 #print axioms four_target_coverage
+#print axioms reported_four_target_containment
 #print axioms changed_count_refused
 #print axioms changed_stopping_refused
 

@@ -3502,6 +3502,13 @@ formal consumers and preserve original theorem statements and provenance.
   acquisition and custody evidence.
   [Original registration and tape replay](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-joint-confirmation.json)
   · [Replay procedure](proof-environment.md#retained-joint-confirmation)
+- `GL-E2E-STATISTICAL-COVERAGE-CHANGE-02` uses
+  GL-E2E-STATISTICAL-COVERAGE-CHANGE-01. Prove that a checked report
+  preserves the frozen campaign order and tape-derived counts, and that
+  each declared success covers all four targets under the registered
+  enclosures. The retained replay refuses a false success and keeps an
+  honest failure in the campaign roster.
+  [Campaign evidence](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-campaign-evidence.json)
 - `GL-W49-E2E01` replays the original fixed-count study database and its
   3,844-event hash chain. The proof checks all 768 declared slots across
   the three partitions, registration and exposure order, and uniqueness of
