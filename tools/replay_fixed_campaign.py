@@ -4,6 +4,7 @@
 import argparse
 from collections import Counter
 from contextlib import closing
+from copy import deepcopy
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -35,11 +36,13 @@ DECLARATIONS = tuple(f"{MODULE}.{name}" for name in (
     "declared_slot", "audit_slots_complete", "bound_and_ordered", "exact_reward_identity",
     "replay_no_new_samples", "replay_no_new_credit", "withdrawn_excludes_credit", "noncompleted_excludes_credit", "replay_sound",
     "replayProtected_sound", "protected_feedback_follows_every_exposure",
+    "replayWitnessed_sound", "witnessed_event_scope",
 ))
 FIXTURE_DECLARATIONS = tuple(f"GeoLean.FixedCampaignFixture.{name}" for name in (
     "complete_with_failed_and_aborted", "one_credit", "source_withdrawal", "missing_failure_refused",
     "repeated_reward_refused", "derived_source_refused", "reused_observation_refused", "premature_feedback_refused",
     "retained_boundary_accepted", "interleaved_feedback_refused",
+    "witnessed_profile_accepted", "witness_alias_refused", "late_witness_refused",
 ))
 PARTITIONS = ("fit", "calibration", "confirmation")
 AUDIT_ROLES = {
@@ -315,6 +318,36 @@ def projection(path, report, *, trust=None):
     return ["geolean-fixed-campaign-projection/1", header, rows], stats
 
 
+def witnessed_controls(projected, expected, entry, review):
+    campaign = deepcopy(projected)
+    header, rows = campaign[1:]
+    first = min(rows, key=lambda row: row[2][6])
+    position = first[2][6]
+    require(max(row[1][6] for row in rows) + 1 == position, "Unexpected archived registration prefix")
+    # Insert a synthetic witness at the boundary in the historical projection.
+    header[9] += 1
+    header[10] += 1
+    for _, _, exposure, feedback in rows:
+        exposure[6] += 1
+        exposure[7] += 1
+        feedback[5] += 1
+        feedback[6] += 1
+    packet = ["geolean-witnessed-fixed-campaign-projection/1", position, campaign]
+    entry.write_bytes(canonical(packet))
+    witnessed = expected[:-1] + [expected[-1] + 1, position]
+    require(review(entry).strip() == ",".join(map(str, witnessed)), "Synthetic witnessed projection changed the roster")
+    packet[1] = position - 1
+    entry.write_bytes(canonical(packet))
+    review(entry, reject="Witnessed fixed-count projection rejected")
+    # Move the witness past the first exposure while keeping every audit position.
+    packet[1] = position + 2
+    first[2][6:8] = [position, position + 1]
+    entry.write_bytes(canonical(packet))
+    review(entry, reject="Witnessed fixed-count projection rejected")
+    return {"synthetic_witness_position": position, "slots": expected[0], "audit_events": witnessed[-2],
+            "aliased_position_refused": True, "late_witness_refused": True}
+
+
 def replay(lake, seconds):
     deadline = monotonic() + seconds
 
@@ -352,6 +385,10 @@ def replay(lake, seconds):
                     stats["outcomes"].get("COMPLETED", 0), report["summary"]["audit"]["events"]]
         require(run(*lean, "--run", HARNESS, str(entry)).strip() == ",".join(map(str, expected)),
                 "Lean replay disagrees with the archived campaign projection")
+        def review_witness(path, *, reject=None):
+            return run(*lean, "--run", HARNESS, "--witnessed", str(path), reject=reject)
+
+        witness_controls = witnessed_controls(projected, expected, Path(scratch) / "witnessed.json", review_witness)
         header, rows = projected[1:]
         first = min(rows, key=lambda row: row[3][5])
         last = max(rows, key=lambda row: row[2][7])
@@ -374,6 +411,7 @@ def replay(lake, seconds):
         "projection_sha256": raw_digest(packet), "audit": declarations, "audit_head": report["summary"]["audit"],
         "fixed_count": stats, "completed_reward_identities": expected[4],
         "protected_feedback_boundary": boundary | {"interleaved_projection_refused": True},
+        "witnessed_projection_controls": witness_controls,
         "archived_attestations": {"trust_snapshot": LOCAL_TRUST_PIN, "scope": "historical local trust",
                                   "generation": 1, "protocol": 1, "activation": 1,
                                   "registrations": stats["registered_runs"], "exposures": stats["exposed_specimens"],

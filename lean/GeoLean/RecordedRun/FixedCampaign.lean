@@ -111,20 +111,26 @@ def Campaign.indices (campaign : Campaign) : List Nat := campaign.rows.map fun r
 def Campaign.count (campaign : Campaign) (partition : Partition) : Nat :=
   campaign.rows.countP fun row => row.sample.partition = partition
 
-def Campaign.Valid (campaign : Campaign) : Prop :=
+def Campaign.ValidWithAudit (campaign : Campaign) (extra : List Nat) : Prop :=
   let header := campaign.header
   let rows := campaign.rows
   (header.activatedGeneration < header.frozenProtocol ∧ header.frozenProtocol < header.activatedCampaign) ∧
   ([header.fit, header.calibration, header.confirmation] : List String).Nodup ∧
   (0 < campaign.count .fit ∧ 0 < campaign.count .calibration ∧ 0 < campaign.count .confirmation) ∧
   campaign.indices = List.range header.sampleSize ∧
-  campaign.auditSlots.Perm (List.range (5 * header.sampleSize + 4)) ∧
+  (extra ++ campaign.auditSlots).Perm (List.range (5 * header.sampleSize + 4 + extra.length)) ∧
   (rows.map (fun row => row.sample.specimen)).Nodup ∧
   (rows.map (fun row => row.sample.observation)).Nodup ∧
   (rows.map (fun row => row.run.identity)).Nodup ∧ (rows.map (fun row => row.run.id)).Nodup ∧
   (rows.map (fun row => row.exposure.identity)).Nodup ∧ (rows.map (fun row => row.outcome.identity)).Nodup ∧
   (rows.map (fun row => row.outcome.reward)).Nodup ∧
   rows.all (fun row => decide (row.Bound header ∧ row.InOrder header)) = true
+
+instance (campaign : Campaign) (extra : List Nat) : Decidable (campaign.ValidWithAudit extra) := by
+  unfold Campaign.ValidWithAudit
+  infer_instance
+
+def Campaign.Valid (campaign : Campaign) : Prop := campaign.ValidWithAudit []
 
 instance (campaign : Campaign) : Decidable campaign.Valid := by
   unfold Campaign.Valid
@@ -146,7 +152,7 @@ theorem audit_slots_complete {campaign : Campaign} (valid : campaign.Valid) :
   obtain ⟨_, _, _, _, slots, _⟩ := valid
   exact slots
 
-theorem bound_and_ordered {campaign : Campaign} (valid : campaign.Valid) {row : Row}
+theorem bound_and_ordered {campaign : Campaign} {extra} (valid : campaign.ValidWithAudit extra) {row : Row}
     (present : row ∈ campaign.rows) : row.Bound campaign.header ∧ row.InOrder campaign.header := by
   obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, rows⟩ := valid
   exact of_decide_eq_true (List.all_eq_true.mp rows row present)
@@ -304,13 +310,12 @@ theorem replayProtected_sound {original limits campaign}
       exact ⟨rfl, boundary⟩
     · simp [base, boundary] at accepted
 
-theorem protected_feedback_follows_every_exposure {original limits campaign}
-    (accepted : replayProtected original limits = .ok campaign) :
+theorem FeedbackBoundary.every_exposure_before_feedback {campaign : Campaign} {extra}
+    (boundary : campaign.FeedbackBoundary) (valid : campaign.ValidWithAudit extra) :
     (∃ first ∈ campaign.rows, first.outcome.lineageSequence = campaign.header.firstFeedback) ∧
     ∀ exposed ∈ campaign.rows, ∀ feedback ∈ campaign.rows,
       exposed.exposure.sequence < feedback.outcome.lineageSequence := by
-  obtain ⟨base, first, exposedBefore⟩ := replayProtected_sound accepted
-  have valid := (replay_sound base).2
+  obtain ⟨first, exposedBefore⟩ := boundary
   constructor
   · obtain ⟨row, present, atBoundary⟩ := List.any_eq_true.mp first
     exact ⟨row, present, beq_iff_eq.mp atBoundary⟩
@@ -318,6 +323,59 @@ theorem protected_feedback_follows_every_exposure {original limits campaign}
     have earlier := of_decide_eq_true (List.all_eq_true.mp exposedBefore exposed exposedPresent)
     have later := (bound_and_ordered valid feedbackPresent).2.2.2.1
     exact lt_of_lt_of_le earlier later
+
+theorem protected_feedback_follows_every_exposure {original limits campaign}
+    (accepted : replayProtected original limits = .ok campaign) :
+    (∃ first ∈ campaign.rows, first.outcome.lineageSequence = campaign.header.firstFeedback) ∧
+    ∀ exposed ∈ campaign.rows, ∀ feedback ∈ campaign.rows,
+      exposed.exposure.sequence < feedback.outcome.lineageSequence := by
+  obtain ⟨base, boundary⟩ := replayProtected_sound accepted
+  exact FeedbackBoundary.every_exposure_before_feedback boundary (replay_sound base).2
+
+structure WitnessedCampaign where
+  campaign : Campaign
+  witnessSequence : Nat
+
+def WitnessedCampaign.Valid (record : WitnessedCampaign) : Prop :=
+  record.campaign.ValidWithAudit [record.witnessSequence] ∧ record.campaign.FeedbackBoundary ∧
+    record.campaign.header.activatedCampaign < record.witnessSequence ∧
+    record.campaign.rows.all (fun row => decide (row.run.sequence < record.witnessSequence ∧
+      record.witnessSequence < row.exposure.lineageSequence)) = true
+
+instance (record : WitnessedCampaign) : Decidable record.Valid := by
+  unfold WitnessedCampaign.Valid
+  infer_instance
+
+def decodeWitnessedCampaign : Value → Option WitnessedCampaign
+  | .array [.string "geolean-witnessed-fixed-campaign-projection/1", witness, campaign] => do
+    return ⟨← decodeCampaign campaign, ← number? witness⟩
+  | _ => none
+
+/-- The host selects the signed event and retains its original audit position. -/
+def replayWitnessed (original : List UInt8) (limits : Limits := {}) : Option WitnessedCampaign := do
+  let campaign ← decodeBytes decodeWitnessedCampaign original limits
+  guard campaign.Valid
+  return campaign
+
+theorem replayWitnessed_sound {original limits record} (accepted : replayWitnessed original limits = some record) :
+    (∃ document, Grammar.ByteDocument original document ∧ Grammar.Admissible limits original document ∧
+      decodeWitnessedCampaign document = some record) ∧ record.Valid := by
+  obtain ⟨parsed, decoded, rest⟩ := Option.bind_eq_some_iff.mp accepted
+  by_cases valid : parsed.Valid
+  · have same : parsed = record := by simpa [guard, valid] using rest
+    subst record
+    exact ⟨decodeBytes_sound decoded, valid⟩
+  · simp [guard, valid] at rest
+
+theorem witnessed_event_scope {record : WitnessedCampaign} (valid : record.Valid) :
+    (record.witnessSequence :: record.campaign.auditSlots).Perm
+      (List.range (5 * record.campaign.header.sampleSize + 5)) ∧
+    record.witnessSequence ∉ record.campaign.auditSlots ∧
+    ∀ row ∈ record.campaign.rows, row.run.sequence < record.witnessSequence ∧
+      record.witnessSequence < row.exposure.lineageSequence := by
+  obtain ⟨_, _, _, _, slots, _⟩ := valid.1
+  exact ⟨slots, (List.nodup_cons.mp (slots.nodup_iff.mpr List.nodup_range)).1,
+    fun row present => of_decide_eq_true (List.all_eq_true.mp valid.2.2.2 row present)⟩
 
 #print axioms declared_slot
 #print axioms audit_slots_complete
@@ -330,5 +388,7 @@ theorem protected_feedback_follows_every_exposure {original limits campaign}
 #print axioms replay_sound
 #print axioms replayProtected_sound
 #print axioms protected_feedback_follows_every_exposure
+#print axioms replayWitnessed_sound
+#print axioms witnessed_event_scope
 
 end GeoLean.RecordedRun.FixedCampaign
