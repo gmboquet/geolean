@@ -2651,8 +2651,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-SCI01-CHANGE-02I` uses GL-W45-SCI01-CHANGE-02H. Restore and
   build the labelled mode posterior with its exact conditioning sections.
   The exact upstream build matched 82 GeoLean source files.
-- `GL-W45-SCI01-CHANGE-02` uses GL-W45-SCI01-CHANGE-02I. Tie the
-  projection to the original labelled mixture, prior and clock pair.
+- `GL-W45-SCI01-CHANGE-02` uses GL-W45-SCI01-CHANGE-02I. The
+  projection refers to the original labelled mixture, named prior and
+  clock pair. It issues bounds only after a positive mode normalizer.
+- `GL-W45-SCI01-CHANGE-03` uses GL-W45-SCI01-CHANGE-02. Reconstruct
+  the complete prior, mode and order roster for the approximation replay.
 
 - `GL-W45-SCI01-APPROXIMATION-ARITHMETIC` uses GL-W45-SCI01-CHANGE-01.
   Exact examples cover positive, certain zero and unresolved normalizers,

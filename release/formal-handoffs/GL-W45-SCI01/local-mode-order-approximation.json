@@ -76,11 +76,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W45-SCI01-CHANGE-02I"
+      "GL-W45-SCI01-CHANGE-02"
     ],
-    "exit_evidence": "Accepted original mode law bridge with no additional free chronology, assay or solver target.",
-    "procedure": "Finish bringing up the exact chronology dependencies and bind the verified numerical branch to the original labelled measure and exact mode/prior clock ordering.",
-    "task": "GL-W45-SCI01-CHANGE-02"
+    "exit_evidence": "An exact roster and row-level proof support for every mode before original-byte replay.",
+    "procedure": "Reconstruct the complete ordered product of named original priors, registered modes and before/after/tie directions. Check each result from the exact original mass table and signed estimate selection. Preserve unresolved modes across the batch.",
+    "source": "lean/GeoLean/UQ/CoupledModeApproximationBatch.lean",
+    "task": "GL-W45-SCI01-CHANGE-03"
   },
   "exact_approximation_intersection": {
     "audit": {
@@ -321,6 +322,29 @@
         "propext"
       ]
     }
+  },
+  "original_labelled_mode_order_approximation": {
+    "audit": {
+      "GeoLean.UQ.CoupledModeApproximationBridge.original_posterior_order": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a35415372e2d3404dbc42a8d20ce36ac16019127",
+    "build_command": "lake build +GeoLean.UQ.CoupledModeApproximationBridge",
+    "compiled_object_sha256": "sha256:5dec8f0e1b9cb6ae6fcd6c8f6ce6eabe48d14a8f5af51d2fad865b4356d62ec9",
+    "depends_on": [
+      "GL-W45-SCI01-CHANGE-02I"
+    ],
+    "source": "lean/GeoLean/UQ/CoupledModeApproximationBridge.lean",
+    "source_sha256": "sha256:28bc305ce6645ab16a304b8b324b756d63ff3d3fd96c8c38899354fc64705cba",
+    "statement": "The independently warranted numerical event and complementary mass estimates intersect the original world/clock order mass enclosures within the same labelled chronology mode and named prior. Positive denominators produce a conditional order interval on that exact posterior. Zero evidence records zero unnormalized mass for the mode. The result uses the original physics and shared latent assignment.",
+    "task": "GL-W45-SCI01-CHANGE-02"
   },
   "original_lag_window_dependency_validation": {
     "allowed_axioms": [
