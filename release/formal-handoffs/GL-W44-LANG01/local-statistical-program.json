@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-INFERENCE-CHANGE-05"
+      "GL-W44-LANG01-INFERENCE-CHANGE-01"
     ],
-    "exit_evidence": "The exact binary causal set has two attained effects, each open continuous endpoint is sharp and unattained, and deterministic inversion recovers the exact admissible preimage.",
-    "procedure": "Build observationally equivalent binary structural models with different interventions, an open continuous compatible image, and a deterministic square-root inversion. Verify separate endpoint proof and witness status.",
-    "source": "tests/lean/accept/IdentifiedSetTarget.lean",
-    "task": "GL-W44-LANG01-INFERENCE-CHANGE-06"
+    "exit_evidence": "A supported expectation and learned risk retain the exact observational or evaluation law. Fit and calibration records cannot upgrade to held-out predictive rows.",
+    "procedure": "Bind exact observed and learned target roles to the interpreted population, supported records, held-out predictive loss and separately justified transport.",
+    "source": "lean/GeoLean/Statistics/ObservationalLearnedTarget.lean",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-07"
   },
   "fixed_and_stopped_continuous_originals": {
     "audit": {
@@ -178,6 +178,75 @@
     "source": "tests/lean/accept/FiniteConditioning.lean",
     "source_sha256": "sha256:04248a30b819f6ebd4d958374d4c43c783f8d0deffd8935420f7df32aa3419f7",
     "task": "GL-W44-LANG01-INFERENCE-CHANGE-04"
+  },
+  "inference_causal_and_deterministic_references": {
+    "audit": {
+      "GeoLean.IdentifiedSetTargetFixture.binary_causal_endpoints_are_attained": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.IdentifiedSetTargetFixture.binary_identified_set_has_two_compatible_effects": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.IdentifiedSetTargetFixture.both_sharp_limits_have_approaching_admissible_effects": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.IdentifiedSetTargetFixture.deterministic_inversion_recovers_exact_feasible_preimage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.IdentifiedSetTargetFixture.nonclosed_causal_endpoints_are_sharp_and_unattained": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.IdentifiedSetTargetFixture.observationally_equal_models_have_distinct_interventions": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "86e0c4e33d785b7b7e44b04445f017a64d2fdc03",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44IdentifiedSetTargetFixture.olean tests/lean/accept/IdentifiedSetTarget.lean",
+    "depends_on": [
+      "GL-W44-LANG01-INFERENCE-CHANGE-05"
+    ],
+    "diagnostic_sha256": "sha256:d89f609f738963325ce12136112e5d77521b152273aa9bc9c8bb4ef4216cf9cb",
+    "object_sha256": "sha256:31c132f4c05b823d6e2a4e3bb697deb8ac2bd3a4fc23ce413f8003b85497e9c6",
+    "scope": "Two binary structural models have identical factual treatment and outcomes for every exogenous bit and different intervention effects, exactly zero and one. Both compatible effects are attained, while a separate open continuous effect image has sharp zero and one with neither endpoint feasible, and admissible effects arbitrarily approach both. Deterministic nonnegative square inversion recovers the unique preimage of four and the empty preimage of minus one.",
+    "source": "tests/lean/accept/IdentifiedSetTarget.lean",
+    "source_sha256": "sha256:bf71d58deb7460da8f4f2910247ab424c5ab704e10ab68de3407da882ce3f719",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-06"
   },
   "inference_exact_finite_conditioning": {
     "audit": {
