@@ -1,14 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-DISCOVERY-CHANGE-02",
-      "GL-W44-LANG01-DISCOVERY-CHANGE-03",
-      "GL-W44-LANG01-DISCOVERY-CHANGE-04"
+      "GL-W44-LANG01-DISCOVERY-CHANGE-05"
     ],
-    "exit_evidence": "A replayed source result has separate typed warrants for each scientific meaning, with mismatched scope or forced authority rejected.",
-    "procedure": "Strictly decode original declaration, complete trace and native result profile. Bind the exact local or global calibrated risk, the expected or observed provenance, and optional separately proved entity outcome.",
-    "source": "lean/GeoLean/Statistics/DiscoverySignificanceSource.lean",
-    "task": "GL-W44-LANG01-DISCOVERY-CHANGE-05"
+    "exit_evidence": "Original examples prove different exact local and whole-search probabilities, expected performance, preserved unresolved results and separately proved entity outcomes.",
+    "procedure": "Commit mathematical original shared null tails with two nuisance modes, expected alternative performance, observed local and global reports, matched acquisition roles and positive or ambiguous entity projections.",
+    "source": "tests/lean/accept/DiscoverySignificance.lean",
+    "task": "GL-W44-LANG01-DISCOVERY-CHANGE-06"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -161,6 +159,67 @@
     "source_sha256": "sha256:ba0934feef49704f77ac8e264d8767d9d91136b8b26e36985991a3a2ad948d50",
     "statement": "The request freezes originally selected null and alternative, test statistic, nuisance class, dependence law, calibration and exact roster. A local scope resolves exactly one enrolled cell and a global report retains every registered cell, including typed unavailable rows. Observed inputs require the exact released original and valid pre-exposure chronology. Expected inputs carry their own simulator and alternative law.",
     "task": "GL-W44-LANG01-DISCOVERY-CHANGE-01"
+  },
+  "discovery_original_replay": {
+    "audit": {
+      "GeoLean.Statistics.DiscoverySignificanceSource.Certificate.ambiguous_scope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DiscoverySignificanceSource.Certificate.conditional_observed_significance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DiscoverySignificanceSource.Certificate.expected_detection": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DiscoverySignificanceSource.Certificate.identified_scope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DiscoverySignificanceSource.Certificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "82b52c1bf3daf96f663e38ee5a2f07c4452e849b",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44DiscoverySignificanceSource.olean PROJECT/lean/GeoLean/Statistics/DiscoverySignificanceSource.lean",
+    "compiled_object_sha256": "sha256:b29cd9092e874dcee9f9971b6ccde6d400cd48a5b13d23b36f0233be5a594910",
+    "depends_on": [
+      "GL-W44-LANG01-DISCOVERY-CHANGE-02",
+      "GL-W44-LANG01-DISCOVERY-CHANGE-03",
+      "GL-W44-LANG01-DISCOVERY-CHANGE-04"
+    ],
+    "source": "lean/GeoLean/Statistics/DiscoverySignificanceSource.lean",
+    "source_sha256": "sha256:8a0432d37c71bc6f7d8b12853e35d6a02138d69085444d2da8ea9918b506b754",
+    "statement": "Strict original request and result decode binds the complete registered search and captured rows. It checks numerical tail and decision scope, the expected or observed input roles, custody identity and the exact entity projection. Probability and entity statements require their separately selected native witnesses on the same original packet. Actual signature trust and acquisition correspondence remain separate host premises.",
+    "task": "GL-W44-LANG01-DISCOVERY-CHANGE-05"
   },
   "discovery_registered_tail_and_nuisance": {
     "audit": {
