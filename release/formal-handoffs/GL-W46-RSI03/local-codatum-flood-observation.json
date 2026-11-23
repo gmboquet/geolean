@@ -1,12 +1,44 @@
 {
-  "continuation": {
+  "censored_elevation": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure.depth_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure.missing_water": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e840cbb8f88b9fd82097a74f95bfa837d6066256",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CoDatumFloodCensoring.olean PROJECT/lean/GeoLean/Validation/CoDatumFloodCensoring.lean",
+    "compiled_object_sha256": "sha256:caec785b7c3f46114a09af748f3cdcfa504673918d1300ba1c082dd8ee9acd9a",
     "depends_on": [
       "GL-W46-RSI03-CHANGE-01"
     ],
-    "exit_evidence": "A sound partial depth result that keeps the original evidence form.",
-    "procedure": "Represent missing and bounded or one-sided water and bed elevations. Propagate available endpoints through the signed contrast and nonnegative depth without manufacturing a finite upper bound.",
     "source": "lean/GeoLean/Validation/CoDatumFloodCensoring.lean",
+    "source_sha256": "sha256:c20bca74d4ba8645d696cd7da47e1c60e93c462f0fc77a7b9506496a35e9545b",
+    "statement": "A bounded or censored source only supplies its physically supported endpoints. The signed elevation contrast retains available endpoints before the nonnegative depth clamp. A missing water reading yields only the universal zero lower bound and no upper endpoint.",
     "task": "GL-W46-RSI03-CHANGE-02"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W46-RSI03-CHANGE-02"
+    ],
+    "exit_evidence": "An original measure-level wet area enclosure retaining partial and missing observation states.",
+    "procedure": "Apply the registered positive threshold to the partial nonlinear depth pointwise across its physical support. Bound wet area by exact patch area and refine to completely wet or dry only when the corresponding original depth endpoint proves it.",
+    "source": "lean/GeoLean/Validation/CoDatumFloodExtent.lean",
+    "task": "GL-W46-RSI03-CHANGE-03"
   },
   "format": "geolean-local-development-handoff/1",
   "scope": {
