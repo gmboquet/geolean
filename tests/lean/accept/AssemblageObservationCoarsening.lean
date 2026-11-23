@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageCalibrationAssessment
+import GeoLean.Validation.AssemblageCalibratedOriginalReplay
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -215,9 +215,13 @@ private structure ReferenceFixtureInput where
 private def withAcquisition {α : Type} (call originalReading originalAssay : String)
     (project : ∀ {selection packet evidence limits}
       (replay : CheckedOriginalReplay selection packet evidence limits) {assayPin assayOriginal},
-      CheckedAcquisition replay assayPin assayOriginal → α) (reference : Option ReferenceFixtureInput := none) :
+      CheckedAcquisition replay assayPin assayOriginal → α) (reference : Option ReferenceFixtureInput := none)
+    (calibrationClaim : Option (String × String) := none) :
     Option (Except AcquisitionFailure α) := do
   let packetText := packetOriginal call "negative"
+  let packetText := match calibrationClaim with
+    | none => packetText
+    | some (lower, upper) => packetText.replace "[\"1/2\", \"7/8\"]" (toJson [lower, upper]).compress
   let packet := measured "a" (match reference with
     | none => packetText
     | some input => packetText.replace "[\"training-deposit\"]" (toJson input.families).compress)
@@ -349,6 +353,8 @@ private inductive LineageResult
   | calibrationSupported (support : ℚ × ℚ)
   | calibrationEmpty (support : ℚ × ℚ)
   | calibrationIncompatible (adverse : List String)
+  | calibrated (support : ℚ × ℚ) (conditioning : ℚ)
+  | calibrationRejected (reason : CalibratedOriginalFailure)
   deriving DecidableEq
 
 private inductive ReferenceAnalysis
@@ -358,6 +364,7 @@ private inductive ReferenceAnalysis
   | batch
   | support
   | assessment
+  | calibrated
 
 private inductive AncestryControl
   | exact
@@ -578,7 +585,8 @@ private def referenceBundle (check : BundleControl) : ReferenceOriginals :=
 
 private def lineageReplay (check : LineageControl) (ancestry : Option AncestryControl := none)
     (reference : Option ReferenceControl := none) (stream : Option (ReferenceStage × StreamControl) := none)
-    (bundle : Option BundleControl := none) (join : Bool := false) (analysis : Option ReferenceAnalysis := none) :
+    (bundle : Option BundleControl := none) (join : Bool := false) (analysis : Option ReferenceAnalysis := none)
+    (calibrationClaim : Option (String × String) := none) :
     Option LineageResult := do
   let heldText := acquisitionOriginal "positive"
   let held : AcquisitionOriginals := ⟨measured "6" heldText, measured "7" "held specimen genealogy"⟩
@@ -601,6 +609,7 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
     | .exposedFamily => ⟨[], ["held-deposit"]⟩
     | _ => ⟨[], []⟩
   let result ← withAcquisition "positive" heldText assayOriginal (reference := reference.map referenceInput)
+    (calibrationClaim := calibrationClaim)
     fun {_ _ _ limits} replay {assayPin _} acquisition => do
       let register ← (fixtureRegister (registerOriginal "withheld") assayPin limits).toOption
       let selected ← (registerAcquisition register acquisition).toOption
@@ -678,6 +687,11 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
                                     constraint.counts, constraint.probabilityBand)
                                 return .eventBatch (calibrationPerBoundRisk result.plan.val.risk batch.events.length)
                                   events batch.incompatibleIds
+                          | some .calibrated =>
+                            match checkCalibratedOriginal closure with
+                            | .error reason => return .calibrationRejected reason
+                            | .ok calibrated =>
+                              return .calibrated calibrated.batch.mixtureSupport replay.result.conditioningMass
                           | none =>
                             let snapshot := joined.rows.map fun row =>
                               (row.declared.trial, row.truth.row.reading.truthMask, row.physical.row.reading.preservedMask,
@@ -837,11 +851,12 @@ private def calibrationBatchReplay (bundle : BundleControl) : Option LineageResu
   | some (.eventBatch _ events ["reference"]) => events.length == 4
   | _ => false)
 
-private def calibrationStudyReplay (bundle : BundleControl) (analysis : ReferenceAnalysis) : Option LineageResult :=
+private def calibrationStudyReplay (bundle : BundleControl) (analysis : ReferenceAnalysis)
+    (claim : Option (String × String) := none) : Option LineageResult :=
   let reference := if bundle = .replicatedPositive ∨ bundle = .replicatedUnreported then ReferenceControl.replicated
     else .exact
   lineageReplay .exact (some .exact) (some reference) (bundle := some bundle) (join := true)
-    (analysis := some analysis)
+    (analysis := some analysis) (calibrationClaim := claim)
 
 #guard decide (calibrationStudyReplay .exact .support = some (.mixtureSupport (0, 1) []))
 #guard decide (calibrationStudyReplay .replicatedPositive .support = some (.mixtureSupport (0, 7171 / 8192) []))
@@ -852,6 +867,17 @@ private def calibrationStudyReplay (bundle : BundleControl) (analysis : Referenc
 #guard decide (calibrationStudyReplay .replicatedPositive .assessment = some (.calibrationSupported (0, 7171 / 8192)))
 #guard decide (calibrationStudyReplay .replicatedUnreported .assessment = some (.calibrationEmpty (1, 0)))
 #guard decide (calibrationStudyReplay .impossiblePath .assessment = some (.calibrationIncompatible ["reference"]))
+
+#guard decide (calibrationStudyReplay .exact .calibrated (some ("0/1", "1/1")) =
+  some (.calibrated (0, 1) (5 / 32)))
+#guard decide (calibrationStudyReplay .replicatedPositive .calibrated (some ("0/1", "7171/8192")) =
+  some (.calibrated (0, 7171 / 8192) (5 / 32)))
+#guard decide (calibrationStudyReplay .exact .calibrated =
+  some (.calibrationRejected (.staleSupport (1 / 2, 7 / 8) (0, 1))))
+#guard decide (calibrationStudyReplay .replicatedUnreported .calibrated =
+  some (.calibrationRejected (.emptySupport (1, 0))))
+#guard decide (calibrationStudyReplay .impossiblePath .calibrated =
+  some (.calibrationRejected (.incompatibleTrials ["reference"])))
 
 #guard decide (upperTailNumerator 3 2 2 3 = 44)
 #guard decide (upperTail 3 0 2 3 = 1)
@@ -1033,5 +1059,7 @@ private def calibrationRiskSnapshot (assay : Assay) : List ℕ × ℚ :=
 #print axioms CalibrationAssessment.band_exact
 #print axioms CalibrationBatch.assess_supported_iff
 #print axioms CalibrationBatch.assess_fraction_iff
+#print axioms checkCalibratedOriginal
+#print axioms CheckedCalibratedOriginal.normalized_at_registered_fraction
 
 end GeoLean.AssemblageObservationCoarseningFixture
