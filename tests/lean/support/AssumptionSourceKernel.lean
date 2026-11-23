@@ -1,4 +1,5 @@
 import AssumptionBundleSyntax
+import GeoLean.Wire.Graph.ConfirmedRoot
 import GeoLean.Wire.Scientific.Methods.AssumptionReceipt
 
 namespace GeoLean.AssumptionKernel
@@ -272,7 +273,26 @@ theorem checkedCircularSource :
       Canonical.normalize checkedCircularReceipt.value = assumptionReceipt checkedCircularReceipt.root :=
   checkedCircularReceipt.original
 
+/-- Graph confirmation and receipt reconstruction bind the same decoded
+packet, with the public receipt retaining its exact selected root. -/
+theorem confirmedReceiptSource {hash packet receipt limits receiptLimits selector inventory depth approval}
+    (confirmed : Graph.ConfirmedRoot hash packet limits selector inventory depth)
+    (checked : CheckedAssumptionReceipt packet receipt limits receiptLimits selector inventory depth approval) :
+    Graph.ObjectsHashBound hash checked.root.selected.source.view.packet.objects ∧
+      checked.root.selected.reference.raw = selector.expected ∧
+      Canonical.normalize checked.value = assumptionReceipt checked.root := by
+  have same := Except.ok.inj (confirmed.source.1.symm.trans checked.original.1)
+  exact ⟨by simpa only [← same] using confirmed.objectHashes,
+    checked.original.2.1, checked.original.2.2.2.2⟩
+
 #print axioms circularContextRetained
 #print axioms checkedCircularReceipt
 #print axioms checkedCircularSource
+#print axioms confirmedReceiptSource
+
+set_option maxRecDepth 50000
+set_option maxHeartbeats 40000000
+
+-- GRAPH_CONFIRMATION
+
 end GeoLean.AssumptionKernel
