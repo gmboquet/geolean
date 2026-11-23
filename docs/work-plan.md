@@ -3529,6 +3529,20 @@ formal consumers and preserve original theorem statements and provenance.
   Next, combine this arithmetic with `GL-W49-E2E01-CHANGE-06` so the
   witnessed publication supplies the exact ordered slots used for coverage.
   [Shared-history word-law proof](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-shared-history-word-law.json)
+- `GL-E2E-STATISTICAL-COVERAGE-CHANGE-05` uses
+  `GL-E2E-STATISTICAL-COVERAGE-CHANGE-04` and `GL-W49-E2E01-CHANGE-06`.
+  Resolve the signed execution protocol, fitted statistical procedure, word
+  transcript, outcomes and published statistics in the same replay. Derive
+  the design from the fitted source, require the exact frozen roster and
+  ordered witnessed words, and check the four interval rows, their record
+  endpoints and the registered risk budget. Prove that the observed tally
+  and conditional coverage come from these checked originals. Run the
+  signed 256-slot fixture and controls for replaced words, outcomes,
+  roster, posterior bounds, record endpoints, interval, risk and coverage
+  below `19/20`.
+  Candidate publication and the identification and joint-risk handoffs
+  remain prerequisites for `GL-E2E-STATISTICAL-COVERAGE-BIND-REQUEST`.
+  [Witnessed statistical replay](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-witnessed-statistics.json)
 - `GL-W49-E2E01` replays the original fixed-count study database and its
   3,844-event hash chain. The proof checks all 768 declared slots across
   the three partitions, registration and exposure order, and uniqueness of
