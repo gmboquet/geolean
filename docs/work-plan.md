@@ -2282,8 +2282,11 @@ formal consumers and preserve original theorem statements and provenance.
   diagnostic retains exact request correspondence and the target
   evidence branch requires the registered proposition.
 - `GL-W44-LANG01-INFERENCE-CHANGE-02` uses INFERENCE-CHANGE-01.
-  Derive exact conditioning on an observation, its selected summary
-  preimage or a registered discrepancy neighborhood.
+  The exact finite joint law gives separately normalized posterior
+  queries for the chosen observation, summary preimage or tolerance.
+- `GL-W44-LANG01-INFERENCE-CHANGE-03` uses INFERENCE-CHANGE-02.
+  Prove importance correction on complete target support and carry
+  original finite-run, denominator and numeric error allowances.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
