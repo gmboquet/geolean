@@ -33,12 +33,11 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W45-PIL01-CHANGE-08"
+      "GL-W45-PIL01-CHANGE-09"
     ],
-    "exit_evidence": "Original finite case demonstrating simultaneous risk accounting, opposite recorded modes and exact per-row adverse outcome.",
-    "procedure": "Replay a synthetic ordered family with at least two physical output scopes on the same shared-risk law and at least two retained chronology alternatives. Reuse the controlled original chronology and independently measure every request and observation root. Include a correctly retained adverse width.",
-    "source": "tests/lean/accept/CoupledModeApproximationSource.lean",
-    "task": "GL-W45-PIL01-CHANGE-09"
+    "exit_evidence": "Observed typed rejection of the original negative and stale inputs.",
+    "procedure": "Add original omissions and substituted scopes, late changes to width limits, invented evidence and false status controls. Exercise both arithmetic and cross-source rejection boundaries.",
+    "task": "GL-W45-PIL01-CHANGE-10"
   },
   "exact_pilot_roster": {
     "audit": {
@@ -177,6 +176,39 @@
     "source_sha256": "sha256:72ccd7c97deb4680517cce54594932f89592a9dcacba900b6a3ee15bd8fad990",
     "statement": "The independently selected candidate, exact output scope and original forward source, request, law and pushforward identities bind the reopened originals. Forward intervals come from the certified endpoints, coverage comes from the exact selected risk report, and the shared actual budget must satisfy the original forward ceiling.",
     "task": "GL-W45-PIL01-CHANGE-05"
+  },
+  "original_scoped_pilot_fixture": {
+    "audit": {
+      "GeoLean.W45ModeFixture.PilotUtility.frozen_width_is_adverse_even_with_sufficient_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.W45ModeFixture.checked_certain_order_is_on_the_retained_mode": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "2e0ded8cda463bcb3dd0b445c356cafe241a9a4c",
+    "command": "lake env lean -j 1 --tstack=65536 -o W45PilotUtilityFixture.olean tests/lean/accept/CoupledModeApproximationSource.lean",
+    "depends_on": [
+      "GL-W45-PIL01-CHANGE-08"
+    ],
+    "diagnostic_sha256": "sha256:aca5c05fd8c5aa2073ce789d5f55c0e18bf13567b456e290953de917fb7cefd2",
+    "object_sha256": "sha256:40c82a31fbc200a17c67f87ef0544bc289fc6a4848082e781f13588c46acab5d",
+    "scope": "A synthetic graph retains separate local-hour and whole-day outputs. Two early outputs reuse the same fourteen role occurrences and three actual event digests on one law, leaving exactly 3/10 charged risk. The late alternative retains a separate selected law and a distinct conditional prior and chronology mode. Exact before probabilities are 1 and 0 respectively. Coverage lower is 7/10 throughout. The true width 6/5 is adverse against the whole-day maximum 1 on the early branch. All adverse detail remains in the accepted family.",
+    "source": "tests/lean/accept/CoupledModeApproximationSource.lean",
+    "source_sha256": "sha256:2751c18e9ee8da5e858a683922257ad7d78992e881359b84d162cff7aede6d39",
+    "task": "GL-W45-PIL01-CHANGE-09"
   },
   "registered_branch_execution": {
     "audit": {
