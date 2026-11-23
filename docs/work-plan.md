@@ -2962,9 +2962,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI02-CHANGE-11` uses GL-W46-RSI02-CHANGE-10. Add eleven
   audited declarations for allowance soundness, joint coverage, original
   custody, independent groups and retained rejection to the standalone suite.
-- `GL-W46-RSI02-LOCAL-AUDIT` uses GL-W46-RSI02-CHANGE-11. Check every
-  original and internal reference by hash and length, independently
-  recompute the exact bands and risk, and pin the standalone suite.
+- `GL-W46-RSI02-LOCAL-AUDIT` uses GL-W46-RSI02-CHANGE-11. The
+  independent audit verifies 56 committed fixture originals and 421
+  internal references and recomputes the five output bands and joint
+  risk. The exact standalone suite is queued.
+- `GL-W46-RSI02-HANDOFF` uses GL-W46-RSI02-AUDIT and
+  GL-W38-A01-HANDOFF. Bind the selected real adopted criteria, physical
+  warrant originals and independent releases to the agreed scope and
+  verifier. Authentic inputs remain open.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
