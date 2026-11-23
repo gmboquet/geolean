@@ -2451,7 +2451,12 @@ formal consumers and preserve original theorem statements and provenance.
   authority, incorrect scientific results, and shot lineage substitutions.
 - `GL-W44-LANG01-FRONTIER-LOCAL-AUDIT` uses FRONTIER-CHANGE-10.
   The candidate pins 474 original paths, 23 paired cases, and 33 scoped
-  refusals. The exact committed standalone suite is running.
+  refusals. Exact-candidate regression passed with 101 accepted proofs,
+  17 expected rejections, and 301 axiom audits.
+- `GL-W44-LANG01-AUDIT` uses the local trace, inference, discovery,
+  measured gain and frontier evidence. The standalone candidate is
+  verified. Formal delivery still requires the three registered upstream
+  handoffs and adopted current candidate originals.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

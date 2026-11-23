@@ -1,12 +1,15 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-REPLAY-POSITIVE",
-      "GL-W44-LANG01-REPLAY-NEGATIVE"
+      "GL-W44-LANG01-AUDIT",
+      "GL-W11-A01-HANDOFF",
+      "GL-W13-HANDOFF",
+      "GL-W38-A01-HANDOFF"
     ],
-    "exit_evidence": "An observed, scoped standalone candidate audit with exact source and fixture digests and named outstanding external scientific premises.",
-    "procedure": "Complete the exact candidate standalone suite and consolidate all local formal statistical program, inference, discovery, measured gain and frontier scopes against the planned statement. Keep any absent external formal handoffs open.",
-    "task": "GL-W44-LANG01-AUDIT"
+    "exit_evidence": "A candidate-specific formal return suitable for GEOLEAN-IN-W44-LANG01 under the declared replay environment and source correspondence.",
+    "procedure": "Bind the approved current candidate, named original scientific and execution inputs, and the three signed upstream roots; then publish the scoped formal consumption bundle.",
+    "status": "awaiting external proof roots and adopted evidence",
+    "task": "GL-W44-LANG01-HANDOFF"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -3587,8 +3590,14 @@
       "schedule": 4
     },
     "full_standalone": {
+      "accepted_proofs": 101,
+      "axiom_audits": 301,
+      "baseline_sha256": "sha256:af5268f4419b6a4d241c792aa8af02a0094e747883ef582d12d2de5f834cff73",
       "candidate_commit": "6d23ec0291d9c8c7aab2475b5e1618b4c43b42ed",
-      "status": "running",
+      "command": "python3 -B tools/check_lean.py --lake PINNED_LAKE",
+      "expected_rejected_proofs": 17,
+      "log_sha256": "sha256:eca697b61b03d21e717af82286f9f3e4d05c555f9c4ac7ccb213e4576d9d765d",
+      "status": "passed",
       "verified_git_blobs": 2297
     },
     "intentional_wrong_byte_lengths": [
@@ -7439,6 +7448,46 @@
     "source_sha256": "sha256:8e7a55e9404ccf4af4701c59261080afadaa5fdd80b5ddd2276351ad51454ab6",
     "task": "GL-W44-LANG01-TRACE-LOCAL-AUDIT",
     "typed_refusals": 31
+  },
+  "local_w44_statistical_program_audit": {
+    "candidate_commit": "6d23ec0291d9c8c7aab2475b5e1618b4c43b42ed",
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "depends_on": [
+      "GL-W44-LANG01-REPLAY-POSITIVE",
+      "GL-W44-LANG01-REPLAY-NEGATIVE"
+    ],
+    "environment_export_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "formal_handoff_status": "open",
+    "local_scope_evidence": [
+      "local_trace_candidate_audit",
+      "inference_candidate_audit",
+      "discovery_local_audit",
+      "measured_gain_local_audit",
+      "frontier_original_local_audit"
+    ],
+    "observed_regression": {
+      "accepted_proofs": 101,
+      "axiom_audits": 301,
+      "baseline_sha256": "sha256:af5268f4419b6a4d241c792aa8af02a0094e747883ef582d12d2de5f834cff73",
+      "candidate_commit": "6d23ec0291d9c8c7aab2475b5e1618b4c43b42ed",
+      "command": "python3 -B tools/check_lean.py --lake PINNED_LAKE",
+      "expected_rejected_proofs": 17,
+      "log_sha256": "sha256:eca697b61b03d21e717af82286f9f3e4d05c555f9c4ac7ccb213e4576d9d765d",
+      "status": "passed",
+      "verified_git_blobs": 2297
+    },
+    "required_external_handoffs": [
+      "GL-W11-A01-HANDOFF",
+      "GL-W13-HANDOFF",
+      "GL-W38-A01-HANDOFF"
+    ],
+    "residual_premises": [
+      "Authenticated candidate original scientific law, estimand, source applicability and depended execution.",
+      "Independent actual original cohorts, observed measured resources, reference selection, and installed verification.",
+      "Real custody, prospective registration and lawful spending when the opted-in method calls for them."
+    ],
+    "status": "verified for standalone mathematical and locally scoped original evidence",
+    "task": "GL-W44-LANG01-AUDIT"
   },
   "measured_gain_fresh_confirmation_and_conditional_risk": {
     "audit": {
