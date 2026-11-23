@@ -46,13 +46,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-23",
-      "GL-W46-SCI02-CHANGE-25"
+      "GL-W46-SCI02-CHANGE-26"
     ],
-    "exit_evidence": "Complete original-bound event batch with exact roster equality, registered precision and risk, and controls for ambiguous, unresolved and incompatible original trials.",
-    "procedure": "Starting at the verified original reference registration and original stream closure, join trials using the existing checker. Replay the complete attached assay event roster with the unchanged registered precision and the one allocation computed from the complete roster. Prove roster equality and retain original incompatible trial identities for the next classification step.",
-    "source": "lean/GeoLean/Validation/AssemblageCalibrationBatch.lean",
-    "task": "GL-W46-SCI02-CHANGE-26"
+    "exit_evidence": "Exact numerical shared mixture support from the entire original event batch, with named membership and feasibility theorems and original-backed narrowed and conflict controls.",
+    "procedure": "Start the registered shared mixture support at the unit interval and intersect each replayed event in the exact roster order. Prove that every real fraction in the final rational band is in the initial domain and all enrolled affine event bands, and conversely. Exercise complete original controls with narrowed, empty and unchanged support.",
+    "source": "lean/GeoLean/Validation/AssemblageCalibrationSupport.lean",
+    "task": "GL-W46-SCI02-CHANGE-27"
   },
   "exact_calibration_binomial_monotonicity": {
     "audit": {
@@ -914,6 +913,71 @@
     "source_sha256": "sha256:4fd650e5b4100fd38935af5a0465657efe5ee78df862ebdbbb4bcf39a1fd8d90",
     "statement": "The admitted historical fossil acquisition is found in the exact measured evidence roster. The separately selected assay must match the full canonical embedded original. The original reading binds the selected classifier, opportunity, in-situ deposition association, unit effort, specimen, family, event, calls and genealogy.",
     "task": "GL-W46-SCI02-CHANGE-05"
+  },
+  "original_calibration_event_batch": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.CalibrationBatch.event_count_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.CalibrationBatch.incompatible_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.CalibrationBatch.risk_budget": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.replayOriginalCalibrationBatch": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "b990b849cbecee20a8d905d356c5ef360018fed6",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageCalibrationBatch.olean PROJECT/lean/GeoLean/Validation/AssemblageCalibrationBatch.lean",
+    "compiled_object_sha256": "sha256:2cd21c66e3a7e5ff56f45b73654be29dfe897345d760ef7bdbecb193f6750485",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-23",
+      "GL-W46-SCI02-CHANGE-25"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:01a64ec88ad33d7144bec6fd79cc1902fbc2c78d21f6f41d760bf36206db8e4e",
+      "diagnostic_sha256": "sha256:406c72250a4fba0129483fa3e34c228947f06c2bd927273d27c7f36005a85a1d",
+      "new_cases": [
+        "complete ordered event batch from original bytes at the registered risk and precision",
+        "coarsened original calls preserve every unresolved event",
+        "unresolved truth changes every applicable denominator while preserving the event roster",
+        "incompatible trial identity survives across the complete original batch"
+      ],
+      "passed_controls": 168,
+      "printed_audits": 86,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:9d2ee5e8d0355f64b3f7c41c28443b4c6f45346478f94dd65fe986dc19b95f20"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageCalibrationBatch.lean",
+    "source_sha256": "sha256:52e89166ad2ce57211bf6a1cb440988cbe244ee8c792c36285941254afd896df",
+    "statement": "The exact original stream closure supplies the joined trial roster, registered precision and family risk. The compiled batch replays the complete adopted event roster in its deterministic order, shares the exact per-bound allocation, and retains every incompatible original trial identity.",
+    "task": "GL-W46-SCI02-CHANGE-26"
   },
   "original_calibration_event_counts": {
     "audit": {
