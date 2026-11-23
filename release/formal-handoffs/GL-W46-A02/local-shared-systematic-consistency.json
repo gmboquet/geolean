@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-A02-CHANGE-06"
+      "GL-W46-A02-CHANGE-07"
     ],
-    "exit_evidence": "An exact original-world replay that distinguishes missing source from a malformed, stale or foreign source.",
-    "procedure": "Open the exact selected world, group, unit and calibration originals. Reopen each present pair in the registered order and keep an explicit slot for each absent pair. Check the world and expose its complete witness and missing roster to the family source binder.",
-    "source": "lean/GeoLean/Validation/SharedBiasWorldSource.lean",
-    "task": "GL-W46-A02-CHANGE-07"
+    "exit_evidence": "A typed original-family replay that cannot drop required worlds or substitute the attribution of a contradictory interval.",
+    "procedure": "Decode independently measured family request and result. Reopen each available world and preserve missing worlds explicitly. Bind original registered calibration limits, exact roster, computed decisive source roots, signed bounds and conditional result.",
+    "source": "lean/GeoLean/Validation/SharedBiasSource.lean",
+    "task": "GL-W46-A02-CHANGE-08"
   },
   "decisive_original_sources": {
     "audit": {
@@ -172,6 +172,29 @@
     "source_sha256": "sha256:6e0b32b2995879c44dea514b48a4f043fa375a437beafff22716471395e08dae",
     "statement": "The exact selected originals provide the bias calibration limits, separately selected modeled value, measured interval and bounded residual. Decoder and source identities bind each to the same independently selected world, instrument group, unit, calibration and prediction. Inverted bands are refused before downstream feasibility.",
     "task": "GL-W46-A02-CHANGE-06"
+  },
+  "original_world_context_and_slots": {
+    "audit": {
+      "GeoLean.Validation.SharedBiasWorldSource.Certificate.retained_reading": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "ef45327d3db565d6afa6e23a7aaa8af6be292758",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46SharedBiasWorldSource.olean PROJECT/lean/GeoLean/Validation/SharedBiasWorldSource.lean",
+    "compiled_object_sha256": "sha256:a7cf73b053bfc03275328442d456d5a076af165861e281a13754b5ab4e38b335",
+    "depends_on": [
+      "GL-W46-A02-CHANGE-06"
+    ],
+    "source": "lean/GeoLean/Validation/SharedBiasWorldSource.lean",
+    "source_sha256": "sha256:f5f8b0622baab36431e7ecbdfaefb877726d0b6f3df0e036943a8a64b5af7935",
+    "statement": "Bind the selected physical world, calibration group, unit and calibrated range originals. Reopen every available measured/model pair as its own proof or keep the registered absent slot. Every required observation and its selected prediction remain inspectable in the exact ordered world certificate.",
+    "task": "GL-W46-A02-CHANGE-07"
   },
   "required_world_decisions": {
     "audit": {
