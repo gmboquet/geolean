@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W45-SCI02-CHANGE-02"
+      "GL-W45-SCI02-CHANGE-03"
     ],
-    "exit_evidence": "Typed original replay through which each family member and its independent evidence are source-indexed.",
-    "procedure": "Reopen the original common target, family request and report, and the separate original continuous dual requests and results. Bind every role-specific error warrant and exact projected member bound before applying the family envelope.",
-    "source": "lean/GeoLean/UQ/FamilyHistorySource.lean",
-    "task": "GL-W45-SCI02-CHANGE-03"
+    "exit_evidence": "A source-indexed evidence closure with typed refusals for stale or switched errors and preserved conditional application assumptions.",
+    "procedure": "Reopen the six selected original error warrant records for every family member. Match current target, history, prior, the selected mathematical model and the single observed execution; check each ordered trace role and exact radius.",
+    "source": "lean/GeoLean/UQ/FamilyHistoryEvidence.lean",
+    "task": "GL-W45-SCI02-CHANGE-04"
   },
   "format": "geolean-local-development-handoff/1",
   "joint_physical_path_global_expectation": {
@@ -64,6 +64,38 @@
     "source_sha256": "sha256:11223752294b391271bf139fbfe5e6fa9c1d3fdf2ef504fcb7af870d9bd6620a",
     "statement": "The exact dual objective and six successive physical and numerical increments use the same registered moment-law draw. The theorem bounds the expected actual physical output under any admitted law and requires its integrability and almost-everywhere increment witnesses. Each radius is counted once, including the profile's selected approximation radius.",
     "task": "GL-W45-SCI02-CHANGE-01"
+  },
+  "original_family_and_dual_replay": {
+    "audit": {
+      "GeoLean.UQ.FamilyHistorySource.Certificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.FamilyHistorySource.Certificate.requested_upper": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "2c5ee6d1811057251dd72470494c946397e5c1cd",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W45FamilyHistorySource.olean PROJECT/lean/GeoLean/UQ/FamilyHistorySource.lean",
+    "compiled_object_sha256": "sha256:3768365ad0b5a84dfdfba07a42bac1fdb3716ba8260ad3881fc1be76ec3194dc",
+    "depends_on": [
+      "GL-W45-SCI02-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/UQ/FamilyHistorySource.lean",
+    "source_sha256": "sha256:0153130cfc4629ba025c9c1c7d74c541cc75cfc42dff4dc6f335a7298afb996d",
+    "statement": "Reopen the original common target, request and report and the complete independently selected mathematical dual closure of each history/prior member. Check exact output scope, selected witness identities, member expansion, family maximum and requested ceiling. The checked mathematical claim keeps the selected six physical warrants as separate application premises.",
+    "task": "GL-W45-SCI02-CHANGE-03"
   },
   "scope": {
     "contract": "geolean-competing-history-robust-transport/1",

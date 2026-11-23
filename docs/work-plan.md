@@ -2685,7 +2685,10 @@ formal consumers and preserve original theorem statements and provenance.
   roster covers each model and prior. The verified maximum covers every
   admitted member and any adopted convex combination.
 - `GL-W45-SCI02-CHANGE-03` uses GL-W45-SCI02-CHANGE-02. Bind the common
-  original target, all dual originals and six role-specific warrants.
+  original target and recheck every independently selected dual and member
+  bound. Retain the selected identities of the six physical warrants.
+- `GL-W45-SCI02-CHANGE-04` uses GL-W45-SCI02-CHANGE-03. Open and check
+  each original warrant, ordered role and execution binding.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
