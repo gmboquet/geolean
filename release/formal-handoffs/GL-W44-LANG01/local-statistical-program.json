@@ -1,12 +1,13 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-DISCOVERY-CHANGE-07"
+      "GL-W44-LANG01-TRACE-LOCAL-AUDIT"
     ],
-    "exit_evidence": "The ledger records mathematical validation and all remaining external discovery and acquisition premises.",
-    "procedure": "Pin the exact committed original closure and all proof outputs, independently reconstruct shared-law probabilities and entity scopes, and run the standalone candidate.",
+    "exit_evidence": "An explicitly dependency-ordered method and control plan preserves valid, measured gain, field and promotion claims.",
+    "local_preceding": "GL-W44-LANG01-DISCOVERY-LOCAL-AUDIT",
+    "procedure": "Map current fixed-frame and checkpoint evidence onto a complete matched-resource, evaluator-fixed baseline and candidate comparison. Scope measured gain, separate eligibility, independent confirmation and exact promotion.",
     "source": "release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json",
-    "task": "GL-W44-LANG01-DISCOVERY-LOCAL-AUDIT"
+    "task": "GL-W44-LANG01-MEASURED-RSI-GAIN"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -246,6 +247,497 @@
     "source_sha256": "sha256:ba0934feef49704f77ac8e264d8767d9d91136b8b26e36985991a3a2ad948d50",
     "statement": "The request freezes originally selected null and alternative, test statistic, nuisance class, dependence law, calibration and exact roster. A local scope resolves exactly one enrolled cell and a global report retains every registered cell, including typed unavailable rows. Observed inputs require the exact released original and valid pre-exposure chronology. Expected inputs carry their own simulator and alternative law.",
     "task": "GL-W44-LANG01-DISCOVERY-CHANGE-01"
+  },
+  "discovery_local_audit": {
+    "artifact_closure": {
+      "tests/fixtures/dependent_risk/law.txt": {
+        "bytes": 64,
+        "sha256": "sha256:5edfb3b543eafb684fc55d71be982e99ee5b3f728f04442dbc46a5483912f89a"
+      },
+      "tests/fixtures/discovery_significance/acquisition.json": {
+        "bytes": 185,
+        "sha256": "sha256:1acea38f7f7ac4d46393bf0395b3910fe7616e645efc657d95d44be685c8cc7f"
+      },
+      "tests/fixtures/discovery_significance/alternative-law.json": {
+        "bytes": 362,
+        "sha256": "sha256:cf0ba729cfb5919883340baf4f1c06df545ba1996fed2abea6dcf50f06012b03"
+      },
+      "tests/fixtures/discovery_significance/alternative.json": {
+        "bytes": 98,
+        "sha256": "sha256:891a53e0347f8cfdc61d4a2e4c24b389689f2c50073bd7532586df82631923cd"
+      },
+      "tests/fixtures/discovery_significance/calibration.json": {
+        "bytes": 439,
+        "sha256": "sha256:52affa28bb3d65d6dc77e90daa75a72549bdf2d7ac93de939b6c3498e584b4c4"
+      },
+      "tests/fixtures/discovery_significance/candidate.json": {
+        "bytes": 73,
+        "sha256": "sha256:5d69216073623d2d8af97ec917d68c8f57f3b602bb0d1361f09117d6289ac7fb"
+      },
+      "tests/fixtures/discovery_significance/collector.json": {
+        "bytes": 59,
+        "sha256": "sha256:90f272be3e2472322c820cbdaf23b8055a1a7d7bc17d89be5709842410b078ab"
+      },
+      "tests/fixtures/discovery_significance/custody.json": {
+        "bytes": 354,
+        "sha256": "sha256:5e2f492ff4725176b8290c9d21d6708cc7906ba7440e4e5578df2a954762fb3e"
+      },
+      "tests/fixtures/discovery_significance/dependence.json": {
+        "bytes": 297,
+        "sha256": "sha256:dbca8c20b0931b0dc8130aec84fc398c6348ebcc3838406be43f12813e1eccce"
+      },
+      "tests/fixtures/discovery_significance/design.json": {
+        "bytes": 277,
+        "sha256": "sha256:5af1117a65b295bbc4c0cf80076d80bee4fdb0c89dec1c2409007e5798460993"
+      },
+      "tests/fixtures/discovery_significance/entity-a.json": {
+        "bytes": 44,
+        "sha256": "sha256:d680afbe2ea9914f2a07b0058cd359d2e8b03c6398ad7e7f154397a049cf7be1"
+      },
+      "tests/fixtures/discovery_significance/entity-b.json": {
+        "bytes": 44,
+        "sha256": "sha256:29cb91df2dbf29c81500d8ebe32cfaaf1148314fe7602a54ed6a8f57c8009b7f"
+      },
+      "tests/fixtures/discovery_significance/expected-global-capture-0.json": {
+        "bytes": 456,
+        "sha256": "sha256:dbb2ff594156a7db2793814a61d88cf4e98001061fe60f3aad4d078edc47b485"
+      },
+      "tests/fixtures/discovery_significance/expected-global-capture-1.json": {
+        "bytes": 456,
+        "sha256": "sha256:445370688f7f502fdbb2c40e97b051df9bf7cb33ba13d9f274e74ae275fa5ec9"
+      },
+      "tests/fixtures/discovery_significance/expected-global-computation.json": {
+        "bytes": 418,
+        "sha256": "sha256:e221a2cea155c95ecef81e3e274b8f81cdf9fcf2d133f5b6be59ead33a3b38c0"
+      },
+      "tests/fixtures/discovery_significance/expected-global-output-0.json": {
+        "bytes": 267,
+        "sha256": "sha256:cca379543d8d7789c0dfa41d04f1ba6d28946cb27a7ff28410ac37ced55c875d"
+      },
+      "tests/fixtures/discovery_significance/expected-global-output-1.json": {
+        "bytes": 267,
+        "sha256": "sha256:6fdb9d3388cb7556cc1ee19a3726012c70341e8c699f60102eaf060a71b3b14d"
+      },
+      "tests/fixtures/discovery_significance/expected-global-request.json": {
+        "bytes": 2176,
+        "sha256": "sha256:36672dfc76beb77c53d0725139208154e0558e9b5c658b406aaf676c532fc638"
+      },
+      "tests/fixtures/discovery_significance/expected-global-result.json": {
+        "bytes": 4295,
+        "sha256": "sha256:da928bacdc7417b2279a55d56407728771adfc549f340edbbc15e6097580e7bb"
+      },
+      "tests/fixtures/discovery_significance/expected-global-run.json": {
+        "bytes": 393,
+        "sha256": "sha256:7ffcc426d55803a5e8078cf4f711d42168505a70f3072357137a39faf4f6c80c"
+      },
+      "tests/fixtures/discovery_significance/experiment.json": {
+        "bytes": 86,
+        "sha256": "sha256:ff9df28311faee518e716e720d14574e5b8634d82ea2d4a5611fdfcfd327167b"
+      },
+      "tests/fixtures/discovery_significance/failed-measurement.json": {
+        "bytes": 91,
+        "sha256": "sha256:124c86e4aa5ba38b8ed9b2a31404fc4e5334c307fe05bcedcd1a308121303af6"
+      },
+      "tests/fixtures/discovery_significance/first-cell.json": {
+        "bytes": 278,
+        "sha256": "sha256:65082c65e2db5f96d820a045d7fc49af1e74d6daa956c5527fc28e49af931652"
+      },
+      "tests/fixtures/discovery_significance/first-event.json": {
+        "bytes": 223,
+        "sha256": "sha256:11c1a30ed588e67a09ab7a15be37a6780eb4aa91865f630a27bbc36ae41a90c0"
+      },
+      "tests/fixtures/discovery_significance/first-test.json": {
+        "bytes": 272,
+        "sha256": "sha256:282e1fafceaad7bae1c349ec81f0c90fbc21e4ac5658c0a5a3f9b24b5b62f9e5"
+      },
+      "tests/fixtures/discovery_significance/first-warrant.json": {
+        "bytes": 367,
+        "sha256": "sha256:f35f3d2644767981a013147b1d9c1057e47cfcdfeaf91bdfce62abca71221aec"
+      },
+      "tests/fixtures/discovery_significance/global-strict-analysis.json": {
+        "bytes": 518,
+        "sha256": "sha256:141dd9eccc817baf4595db8a1c91f7616ec28d565b661411bf36d8b19ced3648"
+      },
+      "tests/fixtures/discovery_significance/global-strict-capture-0.json": {
+        "bytes": 454,
+        "sha256": "sha256:645e22d861648cd7007ef886da10fd607c4b6d441b5bc901887be8fa8859f9ce"
+      },
+      "tests/fixtures/discovery_significance/global-strict-capture-1.json": {
+        "bytes": 454,
+        "sha256": "sha256:0b280f7e58a1e9cbdd57798c4b091551459242b8db446dd9bdb5c3304c8d7002"
+      },
+      "tests/fixtures/discovery_significance/global-strict-output-0.json": {
+        "bytes": 264,
+        "sha256": "sha256:28380c24a84ca2e9ca5da85ac817f766190029e144b0ef034ed0ed94d6f2024f"
+      },
+      "tests/fixtures/discovery_significance/global-strict-output-1.json": {
+        "bytes": 264,
+        "sha256": "sha256:c2f6e456a3e8d94540e7f760072fd103d235f6f8f33fab240f56baf7295aee3a"
+      },
+      "tests/fixtures/discovery_significance/global-strict-request.json": {
+        "bytes": 2191,
+        "sha256": "sha256:847a71451455f365ae0ea3abc34b857b270a2ce4cff3801536d1c2e7a4d15a54"
+      },
+      "tests/fixtures/discovery_significance/global-strict-result.json": {
+        "bytes": 6893,
+        "sha256": "sha256:6c4a82ba1d9718697a959a12ccaee909dd9e2e9f17b77432e27e1ab8e66dbf85"
+      },
+      "tests/fixtures/discovery_significance/global-strict-run.json": {
+        "bytes": 391,
+        "sha256": "sha256:fbb4b35b96a3722643d02876648e03d57415de036fe5bb37b81cc5aaad5321e1"
+      },
+      "tests/fixtures/discovery_significance/global-strict-tail-0.json": {
+        "bytes": 325,
+        "sha256": "sha256:9a66661cc1433e0e4a523fdf3f0467953ae0f1f479afae4beaea53d3164cfb3e"
+      },
+      "tests/fixtures/discovery_significance/global-strict-tail-1.json": {
+        "bytes": 325,
+        "sha256": "sha256:084f8cc28cc49bd4f22f1284e65088fe0ba68dd2d12965d07c4cd776e84a9dee"
+      },
+      "tests/fixtures/discovery_significance/nuisance-class.json": {
+        "bytes": 110,
+        "sha256": "sha256:03914b29560559219ab7ab042a7fac91b8c448f6be6e332bc2af12f6f2ee8a43"
+      },
+      "tests/fixtures/discovery_significance/null.json": {
+        "bytes": 81,
+        "sha256": "sha256:799cf6fa322c6280df2361f132234ce9fb83b666ef21c44369477a3d4171fb51"
+      },
+      "tests/fixtures/discovery_significance/observation.json": {
+        "bytes": 87,
+        "sha256": "sha256:9dc1e6cafbcffc812c98ed0f58349d7b6e268a3b43cd88037d2bb5aa35d7fb6d"
+      },
+      "tests/fixtures/discovery_significance/observed-global-adequacy.json": {
+        "bytes": 279,
+        "sha256": "sha256:86bfd6ab154de0a71a9f235c64d4ebfc9de5a4086bc55e854f64f9f0e3ab2de0"
+      },
+      "tests/fixtures/discovery_significance/observed-global-analysis.json": {
+        "bytes": 520,
+        "sha256": "sha256:935daa5b93c107f7ddcea0bcfbb4c7ba6aab2c4b7f5cebba014bbe816cabf62e"
+      },
+      "tests/fixtures/discovery_significance/observed-global-capture-0.json": {
+        "bytes": 456,
+        "sha256": "sha256:34958cb5986a914b665f3bedee94566ef9dfde128e75bbb49aa317eeee7b5310"
+      },
+      "tests/fixtures/discovery_significance/observed-global-capture-1.json": {
+        "bytes": 456,
+        "sha256": "sha256:2db99a908ba219f5817446f4e4c8801c22d1edd8074abc7dfc3b044ca4e21abc"
+      },
+      "tests/fixtures/discovery_significance/observed-global-competing-class.json": {
+        "bytes": 285,
+        "sha256": "sha256:f2cfb3a2cb23821cb5a34d6d0aa8470ac7174cbbcbf180f897071335f8938eb4"
+      },
+      "tests/fixtures/discovery_significance/observed-global-entity-selection.json": {
+        "bytes": 386,
+        "sha256": "sha256:c70e7c974322697d53b22410d609e889fe8df3516eac0ed54c82dcc4dff1df3d"
+      },
+      "tests/fixtures/discovery_significance/observed-global-output-0.json": {
+        "bytes": 266,
+        "sha256": "sha256:ad3132cdafd74fd3e841ca80e9666d8ea7b8f51b3b4f8248f080288230bc5659"
+      },
+      "tests/fixtures/discovery_significance/observed-global-output-1.json": {
+        "bytes": 266,
+        "sha256": "sha256:9eefcfb567d5b188940e2b645d7be7c4befb16ee680fc83333183832cf62e163"
+      },
+      "tests/fixtures/discovery_significance/observed-global-prediction-rule.json": {
+        "bytes": 312,
+        "sha256": "sha256:e188fae5c69eef20d9cfd07e3bc0b98c398de83675e3886951b3b2ecf387070e"
+      },
+      "tests/fixtures/discovery_significance/observed-global-request.json": {
+        "bytes": 2190,
+        "sha256": "sha256:4676c06b2bdbe47fd63dbd30e6858f5eb09adcc5a0ea82dd37e3ae4b3d0f876e"
+      },
+      "tests/fixtures/discovery_significance/observed-global-result.json": {
+        "bytes": 7783,
+        "sha256": "sha256:5899a999c32eaba89d4d8387317ded80b8d979568252314939ea2f605238e1ab"
+      },
+      "tests/fixtures/discovery_significance/observed-global-rival.json": {
+        "bytes": 374,
+        "sha256": "sha256:2751f2b14f9e21625b11f6d3253bc226171a8e2048b50495e5e112e8f1aa68e2"
+      },
+      "tests/fixtures/discovery_significance/observed-global-run.json": {
+        "bytes": 393,
+        "sha256": "sha256:33db17abb97ae202614e27c3b2f58fe4b87449560eea464a820c776011e6041d"
+      },
+      "tests/fixtures/discovery_significance/observed-global-tail-0.json": {
+        "bytes": 327,
+        "sha256": "sha256:72e57bbb9c4f1c0df66678d7f841c2eb6f3d7482a44829da78eee913959a54ce"
+      },
+      "tests/fixtures/discovery_significance/observed-global-tail-1.json": {
+        "bytes": 327,
+        "sha256": "sha256:59108002d97d8781e66d9c2358486cafa9fefa2497a04b14bca6e24bde75816b"
+      },
+      "tests/fixtures/discovery_significance/observed-local-analysis.json": {
+        "bytes": 525,
+        "sha256": "sha256:1a8797c5feff53bd09bc6610aecb11c1cdbafb4cd80f1c6e8767e0a977780557"
+      },
+      "tests/fixtures/discovery_significance/observed-local-capture-0.json": {
+        "bytes": 455,
+        "sha256": "sha256:c02cb0eaf02858a50bdf3214c79b9284a850403207cfb1a22a1c79295d3531e9"
+      },
+      "tests/fixtures/discovery_significance/observed-local-output-0.json": {
+        "bytes": 265,
+        "sha256": "sha256:80b41af48e312d4862eee04f82861efd1dc6aa06390ab9e413c5be88b3d2d871"
+      },
+      "tests/fixtures/discovery_significance/observed-local-request.json": {
+        "bytes": 2294,
+        "sha256": "sha256:fde8538c65aaf88076ba644bd0b855a03be4b1a9aa5798aad64740c57341443d"
+      },
+      "tests/fixtures/discovery_significance/observed-local-result.json": {
+        "bytes": 5186,
+        "sha256": "sha256:e3160807ded2c64ea68e21dfbcc883be00f0c2e2a7358f73af9dc4afe42b47ed"
+      },
+      "tests/fixtures/discovery_significance/observed-local-run.json": {
+        "bytes": 295,
+        "sha256": "sha256:d3f0c5afaff232a35e9973fb07344dc1055011101cb3dde32f8140f548f40b93"
+      },
+      "tests/fixtures/discovery_significance/observed-local-tail-0.json": {
+        "bytes": 326,
+        "sha256": "sha256:aeffdd338e3763fc3502a98a60b3623b1d22462fb7c9a3f64736200eb59db744"
+      },
+      "tests/fixtures/discovery_significance/observed-reviewed-adequacy.json": {
+        "bytes": 281,
+        "sha256": "sha256:01018553092b42f89db58a621914b679ad2beb89a8f92aaceaa522bcc0f872db"
+      },
+      "tests/fixtures/discovery_significance/observed-reviewed-analysis.json": {
+        "bytes": 1285,
+        "sha256": "sha256:77a4198bd2ea5a422f58e41b811933c155fc8af7e96bb4c85acdc1a9b5f8dcee"
+      },
+      "tests/fixtures/discovery_significance/observed-reviewed-capture-0.json": {
+        "bytes": 458,
+        "sha256": "sha256:936d58758cb48c867ae11899793296376e013d0e3cd984fda47f9132d86e5665"
+      },
+      "tests/fixtures/discovery_significance/observed-reviewed-competing-class.json": {
+        "bytes": 288,
+        "sha256": "sha256:2bb5fcbdad985472253a2ad614cc3eb4736faadcbea77e40cd1548892e086e80"
+      },
+      "tests/fixtures/discovery_significance/observed-reviewed-discrimination.json": {
+        "bytes": 404,
+        "sha256": "sha256:97df2be153929c5f8da326555e1b5b6134bbaa202e2bf40825c55bcf65a600e4"
+      },
+      "tests/fixtures/discovery_significance/observed-reviewed-entity-selection.json": {
+        "bytes": 388,
+        "sha256": "sha256:4195b936fdcc139ea75afec098774a71e1c8b2f84ca4380fe856cadcad710e3c"
+      },
+      "tests/fixtures/discovery_significance/observed-reviewed-output-0.json": {
+        "bytes": 268,
+        "sha256": "sha256:087e28344d99339c2c28d02e74fc4fbdb6fd1d8a0f06015670ec6eb4cce3024d"
+      },
+      "tests/fixtures/discovery_significance/observed-reviewed-prediction-rule.json": {
+        "bytes": 315,
+        "sha256": "sha256:495277e5c2e3fec6f073a2cfc52d9d1b8b787bf733e0dfcfd915b55ad33d6728"
+      },
+      "tests/fixtures/discovery_significance/observed-reviewed-request.json": {
+        "bytes": 2294,
+        "sha256": "sha256:fde8538c65aaf88076ba644bd0b855a03be4b1a9aa5798aad64740c57341443d"
+      },
+      "tests/fixtures/discovery_significance/observed-reviewed-result.json": {
+        "bytes": 6742,
+        "sha256": "sha256:4433a41083b5e61b7e143470dd90679817b85a0d921a2e88c405d9e69c8278aa"
+      },
+      "tests/fixtures/discovery_significance/observed-reviewed-run.json": {
+        "bytes": 298,
+        "sha256": "sha256:d2ff976b4d639165e2986ed16852115f56579bf29e66ada2c89ffb67b93dd668"
+      },
+      "tests/fixtures/discovery_significance/observed-reviewed-tail-0.json": {
+        "bytes": 329,
+        "sha256": "sha256:f542715d94e9c213d99c731d3ab18e5965558c60a1f5c6e220a5c9286c3517b2"
+      },
+      "tests/fixtures/discovery_significance/operator.json": {
+        "bytes": 68,
+        "sha256": "sha256:c23662cc2e5afa6b9ebab610ef4211d88b09a506ecb7b57d78c8d1fa8e3e932f"
+      },
+      "tests/fixtures/discovery_significance/public-model-archive.json": {
+        "bytes": 205,
+        "sha256": "sha256:7959f7428ec5277fc039285e7e9da3ecdaec4218175f60685dcf69ae5e69b56b"
+      },
+      "tests/fixtures/discovery_significance/release.json": {
+        "bytes": 263,
+        "sha256": "sha256:e58620c330ee61260a02128cfc85355ef6fd0511c864792ad136765c3fea29a1"
+      },
+      "tests/fixtures/discovery_significance/review.json": {
+        "bytes": 347,
+        "sha256": "sha256:be420cabade81addb081b444854a03c861174e1620d154985fff8c5b1de01f64"
+      },
+      "tests/fixtures/discovery_significance/reviewer.json": {
+        "bytes": 69,
+        "sha256": "sha256:d79abbcb05a476646df5126a8b7c650273e54d41799c713fb369839f0b3c1ecd"
+      },
+      "tests/fixtures/discovery_significance/roster.json": {
+        "bytes": 453,
+        "sha256": "sha256:3c170512b25779ab45b838cc2b270860f30324756d1704b150c5e72703b9691b"
+      },
+      "tests/fixtures/discovery_significance/second-cell.json": {
+        "bytes": 279,
+        "sha256": "sha256:fa80cb776094d241d01d085371f05c68434b1d9a0e4dcce2ceb3a1776729baa3"
+      },
+      "tests/fixtures/discovery_significance/second-event.json": {
+        "bytes": 224,
+        "sha256": "sha256:e294fe22c2bd98a3d9a1d292ddb7b3799f7870babc7f2de7f430a57f42e90020"
+      },
+      "tests/fixtures/discovery_significance/second-test.json": {
+        "bytes": 273,
+        "sha256": "sha256:aefd507abb168da95acc4869855046b77ce45354ccb3f16e4f299b8b980afbf5"
+      },
+      "tests/fixtures/discovery_significance/second-warrant.json": {
+        "bytes": 368,
+        "sha256": "sha256:ad25bda856792d54be3f6c0b72bfb224ca68a4b932a39f7539e7f958da498f2a"
+      },
+      "tests/fixtures/discovery_significance/simulator.json": {
+        "bytes": 194,
+        "sha256": "sha256:87c193cc03d2861a47909293aefe85bca4a2dbda1129f1fee86b1f6042febd54"
+      },
+      "tests/fixtures/discovery_significance/statistic.json": {
+        "bytes": 93,
+        "sha256": "sha256:eca12a050269efe4f929c884c5d4a145ad27c47b6f5bb74feb5e894bc8171916"
+      },
+      "tests/fixtures/discovery_significance/unresolved-global-capture-0.json": {
+        "bytes": 458,
+        "sha256": "sha256:c5a1ecc6847bf4c2586cec00660a9434543adb46d779a411674e4e6ed204f881"
+      },
+      "tests/fixtures/discovery_significance/unresolved-global-capture-1.json": {
+        "bytes": 442,
+        "sha256": "sha256:3aae06077ead75a704d55800a62566a2f2f29f5952286899bf06c4ec0b8186f2"
+      },
+      "tests/fixtures/discovery_significance/unresolved-global-output-0.json": {
+        "bytes": 268,
+        "sha256": "sha256:042f40c03c4e0331f05cb18dfbcffb0bd459c83b8fc95b0ec25615f4f36f5aed"
+      },
+      "tests/fixtures/discovery_significance/unresolved-global-request.json": {
+        "bytes": 2190,
+        "sha256": "sha256:4676c06b2bdbe47fd63dbd30e6858f5eb09adcc5a0ea82dd37e3ae4b3d0f876e"
+      },
+      "tests/fixtures/discovery_significance/unresolved-global-result.json": {
+        "bytes": 4227,
+        "sha256": "sha256:ff3afa5a193f1a20ad5763b62cfd86acebc27bb4a6e921bd693fd8f1409f6c10"
+      },
+      "tests/fixtures/discovery_significance/unresolved-global-run.json": {
+        "bytes": 395,
+        "sha256": "sha256:385b8dd62d990eecca89b016a9eda5af287153897b940d9694a1d4e7fcf5cc85"
+      }
+    },
+    "axiom_audit": {
+      "GeoLean.DiscoverySignificanceFixture.both_nuisance_modes_keep_local_and_global_tail_distinct": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.exact_global_observed_original_uses_full_family": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.exact_local_observed_original_has_registered_size": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.expected_original_carries_alternative_detection_probability": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.global_significance_preserves_compatible_rival_entities": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.identified_original_needs_its_separate_exact_class": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.reviewed_observation_keeps_its_own_acquisition_roles": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.unresolved_original_still_retains_both_registered_rows": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "candidate": "f232eab90462cc3a5b469fddb6de556f836d2475",
+    "depends_on": [
+      "GL-W44-LANG01-DISCOVERY-CHANGE-07"
+    ],
+    "diagnostic_sha256": "sha256:ddcf59dc28a49381c828292e443079dc60a2362b86154b2c6c4ab2e85b757a42",
+    "native_binding_checks": 1,
+    "object_sha256": "sha256:51e15f7e5de2d03db6c69c89560da944b5c9e70fdb53a72632139e039d00c86c",
+    "original_replays": 6,
+    "outcomes": {
+      "expected-global": {
+        "anticipated_detection": "3/4",
+        "source": "selected alternative law"
+      },
+      "global-strict": {
+        "null_tail": "1/5",
+        "provenance": "archive",
+        "scope": "global",
+        "significant": false
+      },
+      "observed-global": {
+        "identity": "ambiguous",
+        "null_tail": "1/5",
+        "provenance": "archive",
+        "scope": "global",
+        "significant": true
+      },
+      "observed-local": {
+        "null_tail": "1/10",
+        "provenance": "archive",
+        "scope": "local",
+        "significant": true
+      },
+      "observed-reviewed": {
+        "identity": "identified",
+        "null_tail": "1/10",
+        "provenance": "acquired",
+        "scope": "local",
+        "significant": true
+      },
+      "unresolved-global": {
+        "retained_rows": 2,
+        "status": "unresolved"
+      }
+    },
+    "scope": "Exact mathematical shared-law fixture, selected original scope and separate compatible-model proof. Actual scientific-model applicability, independently signed acquisition and reproduction, adopted nuisance and calibration, and installed use remain separate evidence.",
+    "source": "tests/lean/accept/DiscoverySignificance.lean",
+    "source_sha256": "sha256:89ce0d8d9527044f02bd49ecfdb0acda282d42137d5f8ee01c542e2e6eb22286",
+    "task": "GL-W44-LANG01-DISCOVERY-LOCAL-AUDIT",
+    "typed_refusals": 26
   },
   "discovery_original_refusals": {
     "audit": {
