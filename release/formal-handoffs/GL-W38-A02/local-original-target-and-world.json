@@ -1,0 +1,449 @@
+{
+  "checked_target": {
+    "audit": {
+      "GeoLean.General.ScientificTypeSource.OriginalTargetCertificate.resolveVariational_accepts": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ScientificTypeSource.OriginalTargetCertificate.resolveVariational_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "build": "lake build +GeoLean.Scientific.VariationalTargetSource",
+    "depends_on": [
+      "GL-W38-A02-CHANGE-05"
+    ],
+    "result": "Selection binds the original source and request, the model lookup, unit and named witnesses to the typed output image. The witness proves the declared mode on that image.",
+    "source": {
+      "path": "lean/GeoLean/Scientific/VariationalTargetSource.lean",
+      "sha256": "sha256:d78c5fe59f8772c77465f4018a7bf359bad149ed5d3ee5b5ba617f6c6acb6572"
+    },
+    "task": "GL-W38-A02-CHANGE-06"
+  },
+  "checked_world": {
+    "audit": {
+      "GeoLean.General.ScientificTypeSource.OriginalWorldCertificate.RealizesVariational.assumptions_nonempty": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ScientificTypeSource.OriginalWorldCertificate.RealizesVariational.reachesOriginalTarget": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ScientificTypeSource.OriginalWorldCertificate.RealizesVariational.reachesTarget": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "depends_on": [
+      "GL-W38-A02-CHANGE-06"
+    ],
+    "result": "The actual realization keeps the original nonempty assumption roster and authority. The independent check is indexed by original world source, nonemptiness witness identity and actual realization. An inhabited approved world reaches the exact selected model output.",
+    "task": "GL-W38-A02-CHANGE-07"
+  },
+  "compiler": {
+    "binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "bundle_manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+    "commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiled_modules_sha256": {
+      "GeoLean/General/ScientificTypeSource": "sha256:f91d2f8b44b707a0ba27eb8ebc3f1f2a6c46e207ff777bce9aeb3d0510122416",
+      "GeoLean/General/ScientificTypes": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+      "GeoLean/Scientific/VariationalTargetSource": "sha256:703265764b024fd5ab4575469a471af0e4cc74b585667e350842c3e4d189de75",
+      "GeoLean/Scientific/VariationalTransport": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349"
+    },
+    "locked_manifest": {
+      "path": "lake-manifest.json",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "declaration_matrix": {
+    "command": "lake env lean -j 1 --tstack=65536 -o DeclarationRootMatrix.olean tests/lean/accept/DeclarationRootMatrix.lean",
+    "constructors": 21,
+    "depends_on": [
+      "GL-W38-A04-CHANGE-40",
+      "GL-W38-A02-CHANGE-08"
+    ],
+    "fixture": {
+      "path": "tests/lean/accept/DeclarationRootMatrix.lean",
+      "sha256": "sha256:f1d25b24b044dea2e3c725c1f051f5aed553c42558c4fa28d4612154d65f4186"
+    },
+    "matrix": {
+      "path": "release/formal-handoffs/GL-W38-A04/declaration-root-matrix.json",
+      "sha256": "sha256:31c713b65124ffb2bfefafdf36935f4f9135b8a7af9362e9d4a6974d321e6625"
+    },
+    "object_sha256": "sha256:7441bd9159f1dbf310ff10c90a17a99dbe6ee9de291ff3867cdf7143b43ea8a0",
+    "resolved_names": 163,
+    "task": "GL-W38-A04-CHANGE-41"
+  },
+  "format": "geolean-w38-original-variational-target-and-world/1",
+  "originals": {
+    "set-target": {
+      "original": {
+        "path": "tests/fixtures/variational_target/set-target.json",
+        "sha256": "sha256:6e5ec1cebf4c990164e437c93160e86aa47457bf7a039e37880d2ea619d90ac9"
+      },
+      "original_size": 218,
+      "request": {
+        "path": "tests/fixtures/variational_target/set-target-request.json",
+        "sha256": "sha256:14863425f04183cf2d374e560fa46f1ab1f66b2045ae1afa01f33115db244613"
+      },
+      "requested_denotation": "sha256:00fb237b67e22217d5d3400d042d66c94c55378f04f7de3ae4cbe8f8fb22d123"
+    },
+    "unique-target": {
+      "original": {
+        "path": "tests/fixtures/variational_target/unique-target.json",
+        "sha256": "sha256:baa445bcfd8e07831f2280736819223a2e77abc54c55ab6f478823003de83f65"
+      },
+      "original_size": 223,
+      "request": {
+        "path": "tests/fixtures/variational_target/unique-target-request.json",
+        "sha256": "sha256:f2bce67e060d89d5b7cb563b14d3dd4cc3cd1af9fa04a2ad19876717da36deba"
+      },
+      "requested_denotation": "sha256:0b7046c5a58ad28ec785f3aba7f8b36efa19290d14ed5a939a993269c9ff6c92"
+    },
+    "world": {
+      "original": {
+        "path": "tests/fixtures/variational_target/world.json",
+        "sha256": "sha256:67b4ab6cf5f5c7e98d17cdb5d29aaa6214e4e22338ddd4c9b2751ee2ec267beb"
+      },
+      "original_size": 190,
+      "request": {
+        "path": "tests/fixtures/variational_target/world-request.json",
+        "sha256": "sha256:d4a20214d98f579c81c792d445011b679b319c6f83b8d1532375b1f0ed4a70e0"
+      },
+      "requested_denotation": "sha256:f296dec2a78f2842ae0a362b76be223bdcd19742b5484aa02c894aebfd47c692"
+    }
+  },
+  "public_axiom_audit": {
+    "command": "lake env lean -j 1 --tstack=65536 tests/lean/AxiomAudit.lean",
+    "declarations_passed": 659,
+    "diagnostic_sha256": "sha256:6190598eb557db892abc147f1c8d56c4b0a3c77127abcf0df9bc01c9d4fc67fd",
+    "fixture": {
+      "path": "tests/lean/AxiomAudit.lean",
+      "sha256": "sha256:dbd54c647f61201bc8742b390cac0d38dff8cea36e4f8e4d2b5fac953e739fc5"
+    }
+  },
+  "remaining": {
+    "consumer_task": "GEOLEAN-IN-W38-A02",
+    "depends_on": [
+      "GL-W38-A02-AUDIT",
+      "GL-W04-A01-HANDOFF"
+    ],
+    "inputs": [
+      "Installed candidate original target and world declarations, separately selected requests, typed model and QoI map.",
+      "Independent physically applicable nonemptiness and assumption evidence for the same world source and realization.",
+      "Verifier-owned source and denotation digest measurements, model-name resolution, and installed candidate replay."
+    ],
+    "task": "GL-W38-A02-HANDOFF"
+  },
+  "replay": {
+    "commands": [
+      "lake env lean -j 1 --tstack=65536 -o VariationalTargetModes.olean tests/lean/accept/VariationalTargetModes.lean",
+      "lake env lean -j 1 --tstack=65536 -o VariationalTargetSignatures.olean tests/lean/accept/VariationalTargetSignatures.lean"
+    ],
+    "depends_on": [
+      "GL-W38-A02-CHANGE-07",
+      "GL-W04-A01-AUDIT"
+    ],
+    "fixture": {
+      "path": "tests/lean/accept/VariationalTargetModes.lean",
+      "sha256": "sha256:bf1d7c75a02ec564c29c4739ecfa498c3d9564a64f279030da2095677a8bf7e3"
+    },
+    "fixture_audit": {
+      "GeoLean.VariationalTargetFixture.checked_transport_preserves_mode_and_output_image": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetFixture.constant_output_map_collapses_distinct_values": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetFixture.default_math_world_cannot_qualify": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetFixture.identity_output_has_no_unique_witness": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetFixture.inconsistent_model_cannot_have_target": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetFixture.inconsistent_model_cannot_realize_world": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetFixture.inhabited_world_realizes_target": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetFixture.original_set_target_retains_both_actual_values": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetFixture.original_target_refuses_changed_output_unit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetFixture.original_target_refuses_foreign_model": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetFixture.original_target_refuses_foreign_witness_and_request": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetFixture.original_unique_request_refuses_set_witness": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetFixture.original_unique_target_uses_actual_singleton": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetFixture.original_world_reaches_selected_set_target": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetFixture.world_without_independent_check_cannot_qualify": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetFixture.zero_model_target_is_set_valued": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:c705495ddde7656cc9e2312e723448e12600f839e348e9677639b49044551ee0",
+    "observed": {
+      "identity_image": "The original zero-form and zero-load model has outputs 0 and 1 in explicit set-valued mode.",
+      "refusals": [
+        "Identity output with a unique-mode witness",
+        "Set-valued witness substituted into a unique-mode request",
+        "Foreign model",
+        "Changed output unit",
+        "Foreign existence witness",
+        "Foreign request target",
+        "Default world with empty assumptions",
+        "World without the independently checked realization"
+      ],
+      "unique_image": "The constant zero output map has the singleton output image {0}.",
+      "world": "The fixture's independently checked realization reaches an actual member of the original identity output image."
+    },
+    "signature_audits": {
+      "GeoLean.VariationalTargetSignature.actualState": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetSignature.distinctOutputs": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetSignature.fixed_fem_input_retains_target": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetSignature.noSolution": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetSignature.worldOutput": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.VariationalTargetSignature.worldState": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "signature_fixture": {
+      "path": "tests/lean/accept/VariationalTargetSignatures.lean",
+      "sha256": "sha256:07478da06bb28c8f79e64059db921ef99e00a168f73ce5044be006b4379025a4"
+    },
+    "signature_object_sha256": "sha256:7b59b43ae57e51b58d97e1b9467ac64e523588011782c1838e886f7aa3706274",
+    "task": "GL-W38-A02-CHANGE-08"
+  },
+  "requirement": {
+    "check": "W38-A02",
+    "description": "Nonunique outputs use an explicit set-valued target; a default or empty semantic world cannot qualify a physical result.",
+    "ledger": {
+      "path": "provenance/scicert-plan/release/work-items.json",
+      "sha256": "sha256:62c59ac1bb1393c4a88ec29a2ef56cb65605a54496230e4b11f1a0b0f9a31850"
+    }
+  },
+  "scope": "Original target modes and independently checked world realization in the standalone GeoLean fixtures.",
+  "source_and_input_sha256": {
+    "lean/GeoLean.lean": "sha256:57b06b03eff4e0e9d8bc236e3083370a719c176195517a0c543ac3abc672573b",
+    "lean/GeoLean/General/ScientificTypeSource.lean": "sha256:565cab8daa7b4e324addc5f6cbd402c9c72dbed94cfc4ad5b75c85a8426e8c68",
+    "lean/GeoLean/General/ScientificTypes.lean": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9",
+    "lean/GeoLean/Scientific/VariationalTargetSource.lean": "sha256:d78c5fe59f8772c77465f4018a7bf359bad149ed5d3ee5b5ba617f6c6acb6572",
+    "release/formal-handoffs/GL-W38-A04/declaration-root-matrix.json": "sha256:31c713b65124ffb2bfefafdf36935f4f9135b8a7af9362e9d4a6974d321e6625",
+    "tests/fixtures/variational_target/set-target-request.json": "sha256:14863425f04183cf2d374e560fa46f1ab1f66b2045ae1afa01f33115db244613",
+    "tests/fixtures/variational_target/set-target.json": "sha256:6e5ec1cebf4c990164e437c93160e86aa47457bf7a039e37880d2ea619d90ac9",
+    "tests/fixtures/variational_target/unique-target-request.json": "sha256:f2bce67e060d89d5b7cb563b14d3dd4cc3cd1af9fa04a2ad19876717da36deba",
+    "tests/fixtures/variational_target/unique-target.json": "sha256:baa445bcfd8e07831f2280736819223a2e77abc54c55ab6f478823003de83f65",
+    "tests/fixtures/variational_target/world-request.json": "sha256:d4a20214d98f579c81c792d445011b679b319c6f83b8d1532375b1f0ed4a70e0",
+    "tests/fixtures/variational_target/world.json": "sha256:67b4ab6cf5f5c7e98d17cdb5d29aaa6214e4e22338ddd4c9b2751ee2ec267beb",
+    "tests/lean/AxiomAudit.lean": "sha256:dbd54c647f61201bc8742b390cac0d38dff8cea36e4f8e4d2b5fac953e739fc5",
+    "tests/lean/accept/DeclarationRootMatrix.lean": "sha256:f1d25b24b044dea2e3c725c1f051f5aed553c42558c4fa28d4612154d65f4186",
+    "tests/lean/accept/VariationalTargetModes.lean": "sha256:bf1d7c75a02ec564c29c4739ecfa498c3d9564a64f279030da2095677a8bf7e3",
+    "tests/lean/accept/VariationalTargetSignatures.lean": "sha256:07478da06bb28c8f79e64059db921ef99e00a168f73ce5044be006b4379025a4"
+  },
+  "source_revision": "db4f118d61c70d2f0144569a2e0a1bfcb708824e",
+  "upstream_handoff": {
+    "matching_import_objects_sha256": {
+      "GeoLean/General/ScientificTypes": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+      "GeoLean/Wire/Scientific/Claims/ClaimCompleteness": "sha256:e4458dc4d6a0634ed3fabc7c120ebd00718f82217e54c55e20e0404cabf5b9de",
+      "GeoLean/Wire/Scientific/Claims/ClaimContexts": "sha256:6ca89115d3655252f78ef2d96169e6cea858dfcd22049805c8ceed759cfd14f3",
+      "GeoLean/Wire/Scientific/Claims/ClaimSyntax": "sha256:588c43606ae9235ea510674fc2d3829821d795d8eba47bcc756e7986004dd251",
+      "GeoLean/Wire/Scientific/Claims/ClaimTerms": "sha256:eb9d2f3ad352422130f420430a15cfbb85498153387ab5ce5e25a5d629bd3163",
+      "GeoLean/Wire/Scientific/Claims/CoreAtoms": "sha256:740c73d71eaecd7dc6f1babc7833116f92071399cead7a2c0d05dfbc10d8b90d",
+      "GeoLean/Wire/Scientific/Claims/PropositionElaboration": "sha256:4de99ad3e20bb9d4133d4ec56ead3e249e2e9334f1bb931fe7a051335cbf65fb",
+      "GeoLean/Wire/Scientific/TermWire": "sha256:49c96d3dac369d33bc894d9662c5f9a1e13dfcf8d807442aa889ea5deaaaf4b1",
+      "GeoLean/Wire/Scientific/Terms": "sha256:a735beb40477067d017783c9b63964df93c8b5b3d3c57bc18af1952a0951ca69"
+    },
+    "record": {
+      "path": "release/formal-handoffs/GL-W04-A01/typed-symbol-handoff.json",
+      "sha256": "sha256:e9514be68e477eeb487fa6fc9ecbf984314d157e8aaae9946252aea78ea8e85f"
+    },
+    "task": "GL-W04-A01-HANDOFF"
+  }
+}
