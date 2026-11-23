@@ -1,11 +1,52 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W45-SCI01-CHANGE-01"
+    ],
+    "exit_evidence": "Named theorem for the unchanged original chronology, physical likelihood, mode, prior and direction with separate conditional estimate premises.",
+    "procedure": "Obtain the event and complementary mass from the same existing original posterior mode and named clock order, derive the common denominator on the labelled joint law and attach the reconstructed interval to that law only.",
+    "source": "lean/GeoLean/UQ/CoupledModeApproximationBridge.lean",
+    "task": "GL-W45-SCI01-CHANGE-02"
+  },
+  "exact_approximation_intersection": {
+    "audit": {
+      "GeoLean.UQ.CoupledModeApproximation.Approximation.tighten_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.CoupledModeApproximation.Estimate.mass_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.CoupledModeApproximation.replay_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "76eedcf40c4059ef11ca25c88af564881bcbefc0",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W45CoupledModeApproximation.olean PROJECT/lean/GeoLean/UQ/CoupledModeApproximation.lean",
+    "compiled_object_sha256": "sha256:96031b9169757c11c0541755e75065779c35aa4a1ee5c0780ce79a87eab7c9d6",
+    "depends_on": [
       "GL-W45-SCI01-SCOPE"
     ],
-    "exit_evidence": "A reusable conditional real-valued theorem, exact band arithmetic and explicit treatment of unresolved normalizers.",
-    "procedure": "Prove that a checked symmetric error on each approximate event and complement mass intersects its independent original enclosure without excluding the common latent-law masses. Use the total of the two intersections for a positive denominator before computing the probability enclosure.",
     "source": "lean/GeoLean/UQ/CoupledModeApproximation.lean",
+    "source_sha256": "sha256:8cfd738ebec60ae2500b11bfdc4f4a7c8ff600e434bef9020438afbe515a5c0d",
+    "statement": "A separately warranted numerical estimate for each event and complement mass gives a nonnegative band. Intersect both with the independent original enclosures and then sum the actual mass domains for the normalizer. The result distinguishes a conditional bound with positive normalizer, certain zero evidence, and unresolved positivity. The numeric proof uses no independence assumption.",
     "task": "GL-W45-SCI01-CHANGE-01"
   },
   "format": "geolean-local-development-handoff/1",

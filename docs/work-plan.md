@@ -2627,9 +2627,11 @@ formal consumers and preserve original theorem statements and provenance.
   and labelled posterior proofs. Select next the independent numerical
   approximation to order within each retained mode and prior.
   [Development handoff](../release/formal-handoffs/GL-W45-SCI01/local-mode-order-approximation.json)
-- `GL-W45-SCI01-CHANGE-01` uses GL-W45-SCI01-SCOPE. Intersect certified
-  mass bands on the same law and require a positive shared denominator
-  before admitting a conditional probability.
+- `GL-W45-SCI01-CHANGE-01` uses GL-W45-SCI01-SCOPE. Intersect the
+  original and numerical mass enclosures and check the shared normalizer
+  before issuing an order probability.
+- `GL-W45-SCI01-CHANGE-02` uses GL-W45-SCI01-CHANGE-01. Tie the
+  projection to the original labelled mixture, prior and clock pair.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
