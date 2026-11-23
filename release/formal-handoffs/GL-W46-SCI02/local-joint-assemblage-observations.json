@@ -1,4 +1,86 @@
 {
+  "bounded_original_study_input_renderer": {
+    "base_revision": "89d19855bb0d47e3de03eb3a826987981f111ee3",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-38"
+    ],
+    "fixture": {
+      "direct_kernel_index_at_16_bits": 409,
+      "passed_controls": 235,
+      "printed_audits": 126,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:5e862469cf2dc5ce8834ef4716f20fc6aaac9eb4c996c8b3f4a1f73c058d1c25"
+    },
+    "kernel_replays": {
+      "accepted_original": {
+        "audit": {
+          "OriginalAssemblageStudyInput.accepted": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "diagnostic_sha256": "sha256:eaf0f536902e6d9b5402dadb5b11c67d87fa30a0e6c69fec0ee7235d6f8922dd",
+        "manifest_sha256": "sha256:4cccffcd7046c405796d3c699d6d7ea8d4cb64ad248c637ba707acfa8f289a82",
+        "proof_object_sha256": "sha256:53408e7c4e6ed66d6c34a8795d877225626cb35b6b4210ae318e9fbb6546af1f",
+        "proof_source_sha256": "sha256:2a90ca595b6b6dd0ee33358794cca97faceb5b56eb8e04e393b44ce1141231b1",
+        "report_sha256": "sha256:4c21f9af43c47689e94f6887c04c8305040543752dd6e2f8e26c6f6e81bfbf20",
+        "wall_seconds": 9.77
+      },
+      "rejected_packet": {
+        "audit": {
+          "OriginalAssemblageStudyInput.refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "diagnostic_sha256": "sha256:aa2f9e8be04d2331ede5676fe978aedb12b7e2dcad3b17509e6d7fc7c93bb7db",
+        "manifest_sha256": "sha256:062aa819de2b72e204481c8b62325e7d1ed567e98b4a2c61f1f5a3eba08453e8",
+        "proof_object_sha256": "sha256:672b4eda8727d70b89f17064f65fe24b868de61ecf97fe604240f53768b97087",
+        "proof_source_sha256": "sha256:bdcd2fdd691e87078a86f82b92066197ec534697c0a381e32dc65ceeffe5eca1"
+      },
+      "stale_calibration": {
+        "audit": {
+          "OriginalAssemblageStudyInput.refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "diagnostic_sha256": "sha256:d87bf1124b726a7c2d187180de60636198878c29df8921cc431b9c7e73cefa9a",
+        "manifest_sha256": "sha256:9890ac143b94eedaf6c9c8024887d54ec6826e723829ef47d11915e840e5b244",
+        "proof_object_sha256": "sha256:c84c42b53558a34fde4ed84b0e1c307444364abcef1ac894f4ef20bf1d806c98",
+        "proof_source_sha256": "sha256:a8c8203f80f84e267cbad8a5d57bc65a1bfca9a96b15bc1715d4dccaa819b76a",
+        "wall_seconds": 9.0
+      }
+    },
+    "python_tests": {
+      "source": "tests/test_assemblage_study_native.py",
+      "source_sha256": "sha256:29684125683a487f73e1979c4fc6de672b4e909b3afd19d32adf7fc36907b85c",
+      "suite_passed": 106,
+      "targeted_preflight_controls": 8
+    },
+    "search_source": "lean/GeoLean/Validation/AssemblageDyadicSearch.lean",
+    "search_source_sha256": "sha256:cdcba9ef40f72191494e24b2909b33575c5865256a5f983e4fb38ed959db9be7",
+    "source": "geolean/core/assemblage_study_native.py",
+    "source_policy": "Exact input bytes rendered as numeral lists. Only fixed owned success and typed refusal checks are allowed.",
+    "source_sha256": "sha256:441c094514fdec706dd53e847eb84f11f307f23c11e7d72ef5b692373fac2827",
+    "statement": "The renderer measures the independently approved manifest and each role attachment before generating a fixed Lean proof. The structural dyadic search preserves the certified bracket and permits kernel reduction of the exact calibration. A freshly hashed synthetic original and a stale-calibration control both compiled.",
+    "task": "GL-W46-SCI02-CHANGE-39"
+  },
   "calibrated_original_likelihood_replay": {
     "audit": {
       "GeoLean.Validation.AssemblageObservation.CheckedCalibratedOriginal.normalized_at_registered_fraction": {
@@ -94,12 +176,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-38"
+      "GL-W46-SCI02-CHANGE-39"
     ],
-    "exit_evidence": "Bounded native input renderer with independent manifest and attachment measurement, exact role resolution and fixed replay theorem source. Reject stale, missing, same-length altered and foreign-role originals before kernel launch.",
-    "procedure": "Build the fixed owned input renderer around the manifest-first original-study entry point. Measure the independently approved original manifest and each required attachment before embedding its exact bytes. Select documents only by the manifest's role and SHA-256/length, retain input order, enforce existing proof budget limits, and render a kernel-checkable success or typed refusal without accepting source code from the input.",
+    "exit_evidence": "Installed owned-kernel replay returns an exact source and report receipt. Positive, stale calibration and malformed packet controls compile under the selected environment and preserve their distinct target and refusal semantics.",
+    "procedure": "Run the fixed input through the existing owned-kernel installer and axiom audit. Bind the exact input theorem, measured compiler environment and proof source/object. For a success require exactly one emitted scoped report with the same manifest and ordered source roles. Return a typed refusal receipt without a scientific report for adverse controls.",
     "source": "geolean/core/assemblage_study_native.py",
-    "task": "GL-W46-SCI02-CHANGE-39"
+    "task": "GL-W46-SCI02-CHANGE-40"
   },
   "exact_calibration_binomial_monotonicity": {
     "audit": {
