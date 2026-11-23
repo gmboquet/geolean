@@ -3094,9 +3094,14 @@ formal consumers and preserve original theorem statements and provenance.
   original archive and both endpoints of the declared continuous contact
   or hiatus. The fixture retains the hiatus gap `[4, 6]` and zero
   continuous gap, and refuses a wrong kind or interior point.
-- `GL-W46-SCI01-CHANGE-11` uses GL-W46-SCI01-CHANGE-10. Admit the exact
-  dated-control release and check custody, original role separation and
-  its observation roster before opening the dates.
+- `GL-W46-SCI01-CHANGE-11` uses GL-W46-SCI01-CHANGE-10. The
+  `geolean-dated-control-release/1` manifest binds the exact study,
+  custody clock, and complete control, specimen and role roster before
+  opening any date. It preserves explicit absences and guards independent
+  dates against reuse of diagnostic, prior and public originals.
+- `GL-W46-SCI01-CHANGE-12` uses GL-W46-SCI01-CHANGE-11. Open the admitted
+  original date bodies. Verify the exact specimen, location, mode roster,
+  calibration and availability under the registered control.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
