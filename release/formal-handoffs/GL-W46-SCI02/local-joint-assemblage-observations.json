@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-08"
+      "GL-W46-SCI02-CHANGE-09"
     ],
-    "exit_evidence": "Admitted exact plan and reference register retaining registered risk, trial classes, separate original stream identities and source/family exclusions. Actual stream observations and calibration arithmetic remain a separate step.",
-    "procedure": "Reopen the two selected calibration plan and register originals from the exact likelihood packet role inventory. Check the original assay and regime, risk, dyadic width and refinement depth; bind the complete unique reference trial, family and genealogy roster and the three original stream pins. Match reference families up to order and refuse observed-family and ancestry aliases.",
-    "source": "lean/GeoLean/Validation/AssemblageReferenceRegistration.lean",
-    "task": "GL-W46-SCI02-CHANGE-09"
+    "exit_evidence": "Typed, complete role-specific original streams with scope, trial and effort checks. The three-stream and upstream closure is evaluated in the following task.",
+    "procedure": "Implement exact original scicert-joint-fossil-assay-acquisition/1 decoding for the reference, taphonomy and classification streams. Match the selected stream digest, registered assay and role-specific method. Require one opportunity for every registered trial/family and retain opaque upstream pins. Preserve null truth/preservation/recovery and unknown or unreported calls as distinct observations.",
+    "source": "lean/GeoLean/Validation/AssemblageReferenceStreams.lean",
+    "task": "GL-W46-SCI02-CHANGE-10"
   },
   "format": "geolean-local-development-handoff/1",
   "normalized_original_assay_response": {
@@ -289,6 +289,54 @@
     "source_sha256": "sha256:4fd650e5b4100fd38935af5a0465657efe5ee78df862ebdbbb4bcf39a1fd8d90",
     "statement": "The admitted historical fossil acquisition is found in the exact measured evidence roster. The separately selected assay must match the full canonical embedded original. The original reading binds the selected classifier, opportunity, in-situ deposition association, unit effort, specimen, family, event, calls and genealogy.",
     "task": "GL-W46-SCI02-CHANGE-05"
+  },
+  "original_calibration_registration": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.CheckedReferenceRegistration.reference_disjoint": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.CheckedReferenceRegistration.reference_scope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "70c4e59e8aede5f8eee2fbc0e90f5de93bf77e9c",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageReferenceRegistration.olean PROJECT/lean/GeoLean/Validation/AssemblageReferenceRegistration.lean",
+    "compiled_object_sha256": "sha256:099a22805785675092a7eca685208e3ebf5cb39fb9bc265ae2b7f90524ef6509",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-08"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:02cbeb69185cdcd308398df282affb1ea07852ecec91f9f80b0d952089d004ff",
+      "diagnostic_sha256": "sha256:44666f3c60065228be09a2a52e4834f9158012a595df1a6ed1c0308e01e222db",
+      "new_cases": [
+        "exact risk, precision and original two-trial register",
+        "foreign assay, regime or calibration plan",
+        "unregistered precision",
+        "missing reference family",
+        "duplicate trial or genealogy",
+        "exposed observation genealogy or family"
+      ],
+      "passed_controls": 79,
+      "printed_audits": 34,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:0fad3600be1e9d4f2307a3c2248ca3197e558e0770147ac551d2efac198e2181"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageReferenceRegistration.lean",
+    "source_sha256": "sha256:e0725a7e29c33b1f04a77f1d6ed380d5e926f5f20c7e693a658d0c2c9c8ea8be",
+    "statement": "The exact packet roles provide the original assay calibration plan and register. The plan binds the selected assay and regime and validates its risk, dyadic precision, refinement depth and complete trial roster. The register binds the plan and preserves the three selected streams. Reference families match the packet and are disjoint from observation families, and reference digests are disjoint from the reviewed originals and ancestry roots.",
+    "task": "GL-W46-SCI02-CHANGE-09"
   },
   "original_observation_lineage": {
     "audit": {
