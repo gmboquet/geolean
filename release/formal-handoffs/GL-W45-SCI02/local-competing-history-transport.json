@@ -638,8 +638,15 @@
       "w45-history-forward-execution": "sha256:2167ce5cbfb7a1a39e25392f3483ccdcfedbbdbc40c366115e4aeff1affb084d"
     },
     "whole_suite": {
+      "accepted_proofs": 108,
+      "axiom_audits": 312,
+      "baseline_sha256": "sha256:16a87f83e2010e336fad977f237b6bc250f7f5699c38169ad5ee9577075bd594",
       "candidate": "660aeda57a2e0024d5ca865e95a9c5e53c39eeed",
-      "status": "running"
+      "command": "python3 -B tools/check_lean.py --lake PINNED_LAKE",
+      "expected_rejections": 17,
+      "log_sha256": "sha256:894d06698d4bf9ebd0ffe46b7bf7b8e227bc5eb75522f229a25aef60adf9dfd6",
+      "staged_git_blobs": 2606,
+      "status": "passed"
     }
   },
   "original_family_and_dual_replay": {
