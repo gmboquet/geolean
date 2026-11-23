@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-FRONTIER-CHANGE-07"
+      "GL-W44-LANG01-FRONTIER-SHOT-ACCOUNTING"
     ],
-    "exit_evidence": "Known dispositions retain their exact counts and any compatible completion lies within the corresponding conditional or joint accounting interval.",
-    "procedure": "Define the complete attempted roster, repeated preparation handling, kept/rejected/unavailable counts and exact denominators and fallback intervals for empirical shot outcomes.",
-    "source": "lean/GeoLean/Statistics/FrontierQubitShots.lean",
-    "task": "GL-W44-LANG01-FRONTIER-SHOT-ACCOUNTING"
+    "exit_evidence": "Original-byte replay preserves ideal propensity, actual shot accounting, and the selected preparation and comparison original.",
+    "procedure": "Bind the canonical ideal claim source and the separately decoded request, complete empirical ledger and typed independent exact reference.",
+    "source": "lean/GeoLean/Statistics/FrontierQubitSource.lean",
+    "task": "GL-W44-LANG01-FRONTIER-CHANGE-08"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -1355,6 +1355,68 @@
       }
     ],
     "task": "GL-W44-LANG01-FRONTIER-SCOPE"
+  },
+  "frontier_complete_quantum_shot_accounting": {
+    "audit": {
+      "GeoLean.Statistics.FrontierQubitShots.Aligned.retains_all_slots": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.FrontierQubitShots.Completion.acceptance_and_joint_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.FrontierQubitShots.Completion.conditional_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.FrontierQubitShots.Counts.empty_conditional_is_unresolved": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.FrontierQubitShots.Plan.fresh_has_distinct_preparation_ids": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.FrontierQubitShots.count_keeps_all_outcomes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "568f6932e9971bf331e4d89f7df8c4cae46102ba",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44FrontierQubitShots.olean PROJECT/lean/GeoLean/Statistics/FrontierQubitShots.lean",
+    "compiled_object_sha256": "sha256:71f5aa3a68c3e54bd2530e72df091189bc01f0b1b198d21ff78af5bec284982b",
+    "depends_on": [
+      "GL-W44-LANG01-FRONTIER-CHANGE-07"
+    ],
+    "source": "lean/GeoLean/Statistics/FrontierQubitShots.lean",
+    "source_sha256": "sha256:105e3d459bad1d576d539aa77266ff8f4d604b9f94be7f72cf05c6af104693fe",
+    "statement": "A frozen ordered shot roster retains accepted, rejected and unavailable dispositions and physical preparation identities. Fresh mode forbids duplicate preparation digests. Exact acceptance and joint frequencies bound every compatible missing completion, while conditional frequencies use the selected denominator and remain unresolved when no selected original exists.",
+    "task": "GL-W44-LANG01-FRONTIER-SHOT-ACCOUNTING"
   },
   "frontier_ordered_ideal_qubit_semantics": {
     "audit": {
