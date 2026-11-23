@@ -1,13 +1,70 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W45-SCI02-SCOPE"
+      "GL-W45-SCI02-CHANGE-01"
     ],
-    "exit_evidence": "A named finite-increment and robust expectation proof with explicit shared-law and error premises.",
-    "procedure": "Sum the separately witnessed absolute increments on one selected probability draw and transport a checked exact continuous upper bound to its actual physical expectation.",
-    "task": "GL-W45-SCI02-CHANGE-01"
+    "exit_evidence": "Checked global upper envelope for the entire family and all nonnegative normalized mixture weights on that exact roster.",
+    "procedure": "Validate the exact nonempty and distinct history/prior roster. Compute each transported bound and the largest bound without clipping negative outputs. Prove the family bound for each named law and any adopted mixture of the same outputs.",
+    "source": "lean/GeoLean/UQ/FamilyHistoryEnvelope.lean",
+    "task": "GL-W45-SCI02-CHANGE-02"
   },
   "format": "geolean-local-development-handoff/1",
+  "joint_physical_path_global_expectation": {
+    "audit": {
+      "GeoLean.UQ.FamilyHistoryTransport.Budget.total_uses_each_radius_once": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.FamilyHistoryTransport.Budget.upper_uses_model_radius_once": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.FamilyHistoryTransport.Path.actual_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.FamilyHistoryTransport.physical_global_upper": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "40374c930fd34bf17a28384da6819ddde77e5d2b",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W45FamilyHistoryTransport.olean PROJECT/lean/GeoLean/UQ/FamilyHistoryTransport.lean",
+    "compiled_object_sha256": "sha256:c1ae0b0851e6ccb4a6ef080e680f089af582d6e556ce0e3629d7387c5ab34928",
+    "depends_on": [
+      "GL-W45-SCI02-SCOPE"
+    ],
+    "shared_forward_trace": {
+      "diagnostic_sha256": "sha256:2167ce5cbfb7a1a39e25392f3483ccdcfedbbdbc40c366115e4aeff1affb084d",
+      "source": "lean/GeoLean/UQ/ForwardExecution.lean",
+      "source_sha256": "sha256:65a25b98d6405d29cc983b388cd583477b389c06c30dfc072ca75885dc37c6dc",
+      "theorem": "GeoLean.UQ.ForwardExecution.six_increment_error"
+    },
+    "source": "lean/GeoLean/UQ/FamilyHistoryTransport.lean",
+    "source_sha256": "sha256:11223752294b391271bf139fbfe5e6fa9c1d3fdf2ef504fcb7af870d9bd6620a",
+    "statement": "The exact dual objective and six successive physical and numerical increments use the same registered moment-law draw. The theorem bounds the expected actual physical output under any admitted law and requires its integrability and almost-everywhere increment witnesses. Each radius is counted once, including the profile's selected approximation radius.",
+    "task": "GL-W45-SCI02-CHANGE-01"
+  },
   "scope": {
     "contract": "geolean-competing-history-robust-transport/1",
     "method": "Keep each history and its admitted fixed moment law separate. Reconstruct signed forcing, boundary, discrepancy, coupling, solver and approximation increments on one actual draw. Add each warranted radius once. Derive the envelope over all retained models and registered prior alternatives.",
