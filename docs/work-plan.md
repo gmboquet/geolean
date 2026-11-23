@@ -2368,9 +2368,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-LANG01-DISCOVERY-CHANGE-05` uses DISCOVERY-CHANGE-02 through
   DISCOVERY-CHANGE-04. Strict replay binds the original request, complete
   search and each result to its scoped native mathematical warrant.
-- `GL-W44-LANG01-DISCOVERY-CHANGE-06` uses DISCOVERY-CHANGE-05. Verify
-  original synthetic local and global tails, anticipated performance and
-  independently scoped compatible-entity outcomes.
+- `GL-W44-LANG01-DISCOVERY-CHANGE-06` uses DISCOVERY-CHANGE-05. Six
+  original packets preserve local and global null mass, anticipated
+  detection, independent identification and a compatible rival.
+- `GL-W44-LANG01-DISCOVERY-CHANGE-07` uses DISCOVERY-CHANGE-06. Reject
+  changed original scope, chronology, calibration, statistical result
+  and entity authority with typed original-document controls.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
