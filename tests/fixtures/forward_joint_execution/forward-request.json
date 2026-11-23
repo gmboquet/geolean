@@ -1,0 +1,1 @@
+{"end_to_end_upper":"3/5","format":"scicert-uq-request/0.2","mode":"forward/v2","required_channels":["discretization","distribution","numerical","sampling","solver","surrogate"],"source":"sha256:bde123a2bf5edfd33d8c9c90540c2a18dad7c36463612f6cfda98b130d5f7bb4","total_risk_upper":"3/10"}

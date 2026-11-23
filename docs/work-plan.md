@@ -2555,9 +2555,11 @@ formal consumers and preserve original theorem statements and provenance.
   output enclosure and retain one original charge for each failure event.
 - `GL-W45-A01-JOINT-CHANGE-02` uses JOINT-CHANGE-01. Match original
   forward and risk inputs, approved law, exact roles, and requested bound.
-- `GL-W45-A01-JOINT-CHANGE-03` uses JOINT-CHANGE-02. Reopen exact
-  forward and shared-event originals and prove the continuous coverage.
-
+- `GL-W45-A01-JOINT-CHANGE-03` uses JOINT-CHANGE-02. The exact
+  continuous originals preserve all seven roles, charge three uses of
+  one tail once, and verify the requested coverage of 7/10.
+- `GL-W45-A01-JOINT-CHANGE-04` uses JOINT-CHANGE-03. Exercise typed
+  substitutions of risk, law, roles and output with valid originals.
 - `GL-W45-A02` replays the continuous posterior and global dual certificates
   from their original requests and artifacts. The continuous fixture proves
   a normalized atomless posterior with mean `32/63`, an exact global dual
