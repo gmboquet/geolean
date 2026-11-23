@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageCalibratedConditioning
+import GeoLean.Validation.AssemblageCalibratedPosterior
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -925,6 +925,21 @@ private def zeroUpperAssay : String :=
   let point : LikelihoodPoint := ⟨1 / 2, 1, 1, 1 / 2, 1 / 2⟩
   conditioningScope point point = .throughout ∧ blend point.fraction point.fraction (1 / 3) = point.fraction)
 
+private def posteriorStudyReplay (observed : String) (assayText : String := assayOriginal) : Option (ℚ × ℚ) := do
+  let .likelihoodEndpoints lower upper ← calibrationStudyReplay .exact .likelihood
+    (some ("0/1", "1/1")) observed assayText | none
+  targetPosteriorBounds lower upper
+
+#guard decide (posteriorStudyReplay "negative" = some (7 / 20, 5 / 12))
+#guard decide (posteriorStudyReplay "unknown" = some (1 / 2, 1 / 2))
+#guard decide (posteriorStudyReplay "positive" zeroLowerAssay = some (3 / 4, 3 / 4))
+#guard decide (posteriorStudyReplay "positive" zeroUpperAssay = some (3 / 4, 3 / 4))
+#guard (match calibrationStudyReplay .exact .likelihood (some ("0/1", "1/1")) "negative" with
+  | some (.likelihoodEndpoints lower upper) =>
+    decide (lower.targetPosterior? = some (7 / 20) ∧ upper.targetPosterior? = some (5 / 12))
+  | _ => false)
+#guard decide (targetPosteriorBounds ⟨0, 0, 0, 0, 0⟩ ⟨1, 0, 0, 0, 0⟩ = none)
+
 #guard decide (upperTailNumerator 3 2 2 3 = 44)
 #guard decide (upperTail 3 0 2 3 = 1)
 #guard decide (upperTail 0 0 2 3 = 1 ∧ upperTail 0 1 2 3 = 0)
@@ -1117,5 +1132,8 @@ private def calibrationRiskSnapshot (assay : Assay) : List ℕ × ℚ :=
 #print axioms conditioningScope_exact
 #print axioms CheckedCalibratedOriginal.endpoint_mass_nonnegative
 #print axioms CheckedCalibratedOriginal.conditioning_scope_nonempty
+#print axioms targetPosteriorBounds_attained
+#print axioms LikelihoodPoint.interpolate_conditioning
+#print axioms targetPosteriorBounds_sound
 
 end GeoLean.AssemblageObservationCoarseningFixture

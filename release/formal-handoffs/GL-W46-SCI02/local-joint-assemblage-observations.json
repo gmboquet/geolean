@@ -94,12 +94,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-31"
+      "GL-W46-SCI02-CHANGE-29",
+      "GL-W46-SCI02-CHANGE-32"
     ],
-    "exit_evidence": "Sharp exact rational target posterior interval under positive conditioning, with bound and attainment proofs and controls for varying ratios and a zero endpoint.",
-    "procedure": "Evaluate the target posterior only at positive conditioning endpoints. Prove the minimum and maximum of available endpoint ratios bound the posterior at every positive-conditioning affine mixture and that both bounds have an exact endpoint witness. Preserve the unique ratio when exactly one endpoint conditions.",
-    "source": "lean/GeoLean/Validation/AssemblageCalibratedPosterior.lean",
-    "task": "GL-W46-SCI02-CHANGE-32"
+    "exit_evidence": "Compiled two-history posterior-band projection from a checked original, with both exact complementary bands and a named proof for the original registered posterior.",
+    "procedure": "Bind the sharp target posterior band to the certified pair of endpoints from the exact original packet, ruling out an empty posterior band using its positive registered conditioning. Derive the exact complementary alternative band. Prove both enclosures at every admitted rational fraction with positive conditioning and at the packet's original registered fraction.",
+    "source": "lean/GeoLean/Validation/AssemblageOriginalPosteriorBand.lean",
+    "task": "GL-W46-SCI02-CHANGE-33"
   },
   "exact_calibration_binomial_monotonicity": {
     "audit": {
@@ -1733,6 +1734,61 @@
       "Prespecified transfer scope, independent shift controls and actual held-out acquisition and calibration originals."
     ],
     "target": "Prove a finite original joint fossil observation likelihood under an adopted latent distribution and registered shared response. Exact classified and unreported calls constrain terminal outcomes; unknown classifications preserve every compatible class. Keep calibration, specimen and holdout authority and transfer premises explicit."
+  },
+  "sharp_calibrated_posterior_envelope": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.LikelihoodPoint.interpolate_conditioning": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.targetPosteriorBounds_attained": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.targetPosteriorBounds_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f32c531ebef87c8d87322c3fa93ec8a7041d8d5a",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageCalibratedPosterior.olean PROJECT/lean/GeoLean/Validation/AssemblageCalibratedPosterior.lean",
+    "compiled_object_sha256": "sha256:ec0288fd25ec39a5523c714070ca1279ff32c2a90bffb999dfc6052c5a125e3d",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-31"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:7cd0969a8d414850b86c771f507f8ea09b13b4046556b43f274bc9f38dbcd6a9",
+      "diagnostic_sha256": "sha256:756e50bdeef8bb270eecf22c2e5aed22055af53919fe4d49e1e74d179aebed0b",
+      "new_cases": [
+        "varying original posterior with exact attained rational extrema",
+        "constant original posterior",
+        "single positive endpoint in both orientations",
+        "both zero points have no posterior"
+      ],
+      "passed_controls": 196,
+      "printed_audits": 107,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:ce048140cfdebd96ce9aa9d15f75cd07ee603191af848075e01fc943d345301c"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageCalibratedPosterior.lean",
+    "source_sha256": "sha256:3c85b36dc520b66e6e1802585235d4e0a889604e1b7102a680e44a845f32e6fb",
+    "statement": "Both extrema of the exact target posterior on the positive-conditioning affine segment are attained at available endpoints. Nonnegative endpoint terms give the universal enclosure through interpolation. A zero-conditioning endpoint contributes zero mass and no ratio, so a single positive endpoint yields a singleton posterior band.",
+    "task": "GL-W46-SCI02-CHANGE-32"
   },
   "specimen_ancestry_custody": {
     "audit": {
