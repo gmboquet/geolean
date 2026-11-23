@@ -87,7 +87,7 @@ def scope? (value : Value) : Option StudyScope := do
   return ⟨← ref? fields "hypothesis", ← ref? fields "protocol", ← ref? fields "archive",
     ← Fields.field? fields "history" >>= name?, ← ref? fields "epoch_authority"⟩
 
-private def role? : Value → Option DateRole
+def dateRole? : Value → Option DateRole
   | .string "fitting" => some .fitting
   | .string "calibration" => some .calibration
   | .string "independent" => some .independent
@@ -98,7 +98,7 @@ private def control? (value : Value) : Option Control := do
   let fields ← Fields.object? ["id", "specimen", "location", "calibration", "mechanism", "systematic_group", "role"] value
   return ⟨← Fields.field? fields "id" >>= name?, ← ref? fields "specimen", ← ref? fields "location",
     ← ref? fields "calibration", ← ref? fields "mechanism", ← ref? fields "systematic_group",
-    ← Fields.field? fields "role" >>= role?⟩
+    ← Fields.field? fields "role" >>= dateRole?⟩
 
 private def contactKind? : Value → Option ContactKind
   | .string "continuous" => some .continuous

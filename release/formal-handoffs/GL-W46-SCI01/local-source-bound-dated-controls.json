@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI01-CHANGE-10"
+      "GL-W46-SCI01-CHANGE-11"
     ],
-    "exit_evidence": "A candidate- and study-bound permit that grants access to exactly the released date originals while preserving diagnostic and independent roles.",
-    "procedure": "Admit the selected original dated-control release manifest after the adopted study. Match its complete role roster, custody clock and exact original observation pins. Reject any independent date linked to an exposed or tuned original before opening its body.",
-    "source": "lean/GeoLean/Validation/DatedControlRelease.lean",
-    "task": "GL-W46-SCI01-CHANGE-11"
+    "exit_evidence": "Exact registered dated observations or typed unresolved absences, ready for the conditional material-age projection.",
+    "procedure": "Open only the original date bodies admitted by the checked manifest. Match each specimen, location, calibration and mechanism, the authenticated availability time and the full registered calibration-mode roster.",
+    "source": "lean/GeoLean/Validation/DatedControlReading.lean",
+    "task": "GL-W46-SCI01-CHANGE-12"
   },
   "deposition_mechanism": {
     "audit": {
@@ -177,6 +177,58 @@
     "source_sha256": "sha256:87d5ceea5c16b0327eddc8e322c8f8f52815956990c91c4f4cd5cfb380daefa5",
     "statement": "The exact signed prospective study fixes the archived history, epoch authorization, named contacts and each control's location, specimen, calibration, mechanism, shared group and authority. Independent specimen identities are disjoint from fitting, calibration, hypothesis-tuned and prior specimens.",
     "task": "GL-W46-SCI01-CHANGE-07"
+  },
+  "original_dated_control_release": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.CheckedRelease.independent_after_adoption": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.CheckedRelease.independent_separation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.CheckedRelease.registered_role": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "11bc50581908d103f313eadfb2d101eb78f769bc",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlRelease.olean PROJECT/lean/GeoLean/Validation/DatedControlRelease.lean",
+    "compiled_object_sha256": "sha256:e769bbebf74143dec84412ac008803f2c4ba3ac5c80b9c0243db05b82cfd0492",
+    "contract": "geolean-dated-control-release/1",
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-10"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:9e21ab82e3dd6df12f6220c4876cd6c9becc407af185cbd46214f009b331334b",
+      "diagnostic_sha256": "sha256:2dc6661dc520b2529c167c136aa4df83632d1bfe1e803fefe16551424deac4c8",
+      "passed_acceptances": 1,
+      "passed_refusals": 13,
+      "scope": "Synthetic public manifests, including explicit absence, differing order and shared diagnostic evidence. Controls cover the original identity, matched study, clock, specimen and role substitution, omitted entries and previously exposed or duplicated independent origins.",
+      "source": "tests/lean/accept/DatedControlRelease.lean",
+      "source_sha256": "sha256:306a2033a48b93c7a79555de5681bd59cfc3fee325db7bd77a362b6f6ff9341c"
+    },
+    "reused_study_codec_sha256": "sha256:8a549f27ac087f9d2b6b4fc2b55ff493f679d07370f42fc130777be3cae931b6",
+    "source": "lean/GeoLean/Validation/DatedControlRelease.lean",
+    "source_sha256": "sha256:ba9f5f7f18a291cd731b26e62adbf8891ef7174e8da370c8c5b0495ac6955b82",
+    "statement": "The independently selected manifest binds the exact original study and scope, authenticated publication time and complete control/specimen/role roster. Every present independent date is available after adoption and within publication. Its original digest is distinct from the other independent bodies and from all diagnostic, prior and selected public sources. Missing origins remain explicit.",
+    "task": "GL-W46-SCI01-CHANGE-11"
   },
   "original_epoch_and_calibration_modes": {
     "audit": {
