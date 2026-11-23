@@ -74,6 +74,14 @@ private def originalLikelihood (observed : List Call) (fraction : ℚ) : Option 
 #guard (originalResponse (assayOriginal.replace "\"recovered\": [\"tax-a\"]" "\"recovered\": [\"tax-b\"]")).isNone
 #guard (originalResponse (assayOriginal.replace "\"1/2\", \"1/4\"" "\"-1/2\", \"1/4\"")).isNone
 
+#guard (originalResponse (assayOriginal.replace
+  r#""calls": {"tax-a": "negative", "tax-b": "negative"}, "weights": ["1/4", "1/2"]"#
+  r#""calls": {"tax-a": "positive", "tax-b": "negative"}, "weights": ["1/4", "1/2"]"#)).isNone
+#guard (originalResponse ((assayOriginal.replace r#""1/2", "1/4""# r#""0/1", "0/1""#).replace
+  r#""1/4", "1/2""# r#""3/4", "3/4""#)).isNone
+#guard (originalResponse ((assayOriginal.replace r#""1/2", "1/4""# r#""0/1", "1/4""#).replace
+  r#""1/4", "1/2""# r#""3/4", "1/2""#)).isSome
+
 private def packetOriginal (firstCall secondCall : String) : String :=
   (r#"{"format": "scicert-joint-assemblage-likelihood/0.1", "assay": "# ++ assayOriginal ++ r#",
     "history_source": "sha256:0000000000000000000000000000000000000000000000000000000000000005",
@@ -719,5 +727,6 @@ private def supportReplay (bundle : BundleControl) : Option LineageResult :=
 #print axioms JointReferenceTrial.compatiblePaths_exact
 #print axioms JointReferenceTrial.compatibleResponses_exact
 #print axioms CheckedReferenceTrials.incompatible_exact
+#print axioms decodeAssemblage_path_roster
 
 end GeoLean.AssemblageObservationCoarseningFixture

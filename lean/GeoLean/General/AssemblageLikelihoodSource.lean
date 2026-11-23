@@ -25,6 +25,17 @@ structure TaphonomicPath where
   upper : ℚ
   deriving DecidableEq
 
+def TaphonomicPath.identity (path : TaphonomicPath) : ℕ × ℕ × List Call :=
+  (path.preserved, path.recovered, path.calls)
+
+def pathRosterValid (paths : List TaphonomicPath) : Prop :=
+  (paths.map TaphonomicPath.identity).Nodup ∧
+    ∀ path ∈ paths, 0 < path.lower ∨ 0 < path.upper
+
+instance (paths : List TaphonomicPath) : Decidable (pathRosterValid paths) := by
+  unfold pathRosterValid
+  infer_instance
+
 structure Assemblage where
   truth : Nat
   paths : List TaphonomicPath
@@ -157,7 +168,7 @@ def decodeAssemblage (taxa : List String) (value : Value) : Option Assemblage :=
   let fields ← object? ["true_taxa", "paths"] value
   let truth ← mask? taxa (← field? fields "true_taxa")
   let paths ← array? (decodePath taxa truth) (← field? fields "paths")
-  if 0 < paths.length ∧ paths.length ≤ 8 ∧ paths.Nodup ∧
+  if 0 < paths.length ∧ paths.length ≤ 8 ∧ pathRosterValid paths ∧
       pathMass paths false = 1 ∧ pathMass paths true = 1 then
     some ⟨truth, paths⟩
   else none
@@ -343,6 +354,16 @@ theorem decodeBytes_valid {bytes limits packet}
   obtain ⟨source, _, _, decoded⟩ := decodeBytes_sound accepted
   exact decodeValidPacket_identity decoded
 
+theorem decodeAssemblage_path_roster {taxa original assemblage}
+    (accepted : decodeAssemblage taxa original = some assemblage) : pathRosterValid assemblage.paths := by
+  simp only [decodeAssemblage, Option.bind_eq_bind, Option.bind_eq_some_iff] at accepted
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, exact⟩ := accepted
+  split at exact
+  · rename_i checked
+    cases exact
+    exact checked.2.2.1
+  · contradiction
+
 /-- Byte-indexed meaning retains strict grammar/resource acceptance and the full
 native likelihood/posterior replay, not a source digest or host expected value. -/
 def Meaning (packet : List UInt8) (limits : Limits) (requested : ReplayResult) : Prop :=
@@ -375,6 +396,7 @@ theorem OriginalCertificate.sound {packet limits requested}
 #print axioms decodeBytes_sound
 #print axioms decodeValidPacket_identity
 #print axioms decodeBytes_valid
+#print axioms decodeAssemblage_path_roster
 #print axioms decodeReplay_sound
 #print axioms OriginalCertificate.source_meaning
 #print axioms OriginalCertificate.sound

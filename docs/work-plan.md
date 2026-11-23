@@ -3239,9 +3239,12 @@ formal consumers and preserve original theorem statements and provenance.
   compatible truth and terminal paths for every original reference trial.
   Preserve missing truth, coarsened calls and adverse empty support.
 - `GL-W46-SCI02-CHANGE-14` uses GL-W46-SCI02-CHANGE-02 and
-  GL-W46-SCI02-CHANGE-13. Enforce unique physical path identities in the
-  original response law, including terminal calls, and require positive
-  support in at least one endmember before enumerating calibration events.
+  GL-W46-SCI02-CHANGE-13. Enforce unique physical path identities and
+  positive support in at least one endmember. Refuse duplicate physical
+  paths with different weights and paths with two zero weights.
+- `GL-W46-SCI02-CHANGE-15` uses GL-W46-SCI02-CHANGE-14. Enumerate the
+  original nontrivial calibration event roster from the adopted assay.
+  Verify exact event memberships and normalized endmember masses.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

@@ -53,6 +53,7 @@ theorem decodePath_admitted {taxa truth original path} (accepted : decodePath ta
 
 structure AdmittedAssemblage (assemblage : Assemblage) : Prop where
   paths : ∀ path ∈ assemblage.paths, AdmittedPath assemblage.truth path
+  path_roster : pathRosterValid assemblage.paths
   lower_total : pathMass assemblage.paths false = 1
   upper_total : pathMass assemblage.paths true = 1
 
@@ -63,7 +64,7 @@ theorem decodeAssemblage_admitted {taxa original assemblage} (accepted : decodeA
   split at exact
   · rename_i bounded
     cases exact
-    refine ⟨fun path enrolled => ?_, bounded.2.2.2.1, bounded.2.2.2.2⟩
+    refine ⟨fun path enrolled => ?_, bounded.2.2.1, bounded.2.2.2.1, bounded.2.2.2.2⟩
     obtain ⟨_, pathRead⟩ := array_decoded_member decoded enrolled
     exact decodePath_admitted pathRead
   · contradiction
