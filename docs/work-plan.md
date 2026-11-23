@@ -2709,9 +2709,12 @@ formal consumers and preserve original theorem statements and provenance.
   the exact registered output supports, time windows and each structural
   history, conditional prior and chronology mode.
   [Development handoff](../release/formal-handoffs/GL-W45-PIL01/local-pilot-uncertainty-utility.json)
-- `GL-W45-PIL01-CHANGE-01` uses GL-W45-PIL01-SCOPE. Define the
+- `GL-W45-PIL01-CHANGE-01` uses GL-W45-PIL01-SCOPE. The
   per-row physical width, conditional coverage and inverse interval
-  precision checks. Preserve adverse and unresolved criteria separately.
+  checks keep adverse and unresolved criteria separate.
+- `GL-W45-PIL01-CHANGE-02` uses GL-W45-PIL01-CHANGE-01. Check the
+  independent nonempty, duplicate-free ordered roster of scopes. The
+  family passes exactly when each registered decision passes.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

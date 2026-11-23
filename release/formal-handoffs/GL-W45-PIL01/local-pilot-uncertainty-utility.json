@@ -1,13 +1,56 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W45-PIL01-SCOPE"
+      "GL-W45-PIL01-CHANGE-01"
     ],
-    "exit_evidence": "A named proof that passing checks warrant every registered numerical criterion applied to a well-formed scoped enclosure.",
-    "procedure": "Define the per-row scope, rational criteria, evidence projection and independent checks for physical width, coverage and inverse interval width. Preserve unresolved inverse measurability or normalization as open.",
-    "task": "GL-W45-PIL01-CHANGE-01"
+    "exit_evidence": "Typed refusal for omitted, reordered or foreign scopes and a theorem that family usefulness implies precision and coverage for each exact retained row.",
+    "procedure": "Check the independently registered nonempty, duplicate-free ordered roster of graph output and alternative scopes against the scoped observation rows. Calculate all separate decisions and prove that the family passes exactly when every registered row passes.",
+    "source": "lean/GeoLean/UQ/PilotUncertaintyRoster.lean",
+    "task": "GL-W45-PIL01-CHANGE-02"
   },
   "format": "geolean-local-development-handoff/1",
+  "scale_specific_precision": {
+    "audit": {
+      "GeoLean.UQ.PilotUncertaintyUtility.evaluate_forward_adverse_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PilotUncertaintyUtility.evaluate_inverse_unresolved_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PilotUncertaintyUtility.evaluate_useful_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "9bfb9c43bb0880b469ecfb2ac54ffdae73c382d9",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W45PilotUncertaintyUtility.olean PROJECT/lean/GeoLean/UQ/PilotUncertaintyUtility.lean",
+    "compiled_object_sha256": "sha256:23f7ffca483783304e5ba98662d9146269c27a465e40d0b43bdc59ad1dc9662f",
+    "depends_on": [
+      "GL-W45-PIL01-SCOPE"
+    ],
+    "source": "lean/GeoLean/UQ/PilotUncertaintyUtility.lean",
+    "source_sha256": "sha256:5cd1b8d6c04e5b249bf3f307affeb2e73d356728c0f335019395fe5dbdef6cd2",
+    "statement": "Each immutable graph/target/space/time/history/prior/mode scope retains its own coverage floor, maximum forward width and maximum inverse probability width. The three checks retain adverse and unresolved decisions separately. A usefulness pass is equivalent to reaching the coverage floor and both exact rational width criteria.",
+    "task": "GL-W45-PIL01-CHANGE-01",
+    "verified_candidate": "ce938e9e78dea15539affcd676b80d6eecbbfd01"
+  },
   "scope": {
     "contract": "geolean-pilot-coupled-uncertainty-utility/1",
     "method": "Use frozen physical width, coverage-floor and inverse probability width criteria. Keep the exact graph, target/support and branch identities. Within a single joint law reuse its shared failures across registered outputs, and retain each overlapping conditional inverse claim under the selected posterior. Require every registered row for the family report.",
