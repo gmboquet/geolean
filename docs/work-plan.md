@@ -2882,7 +2882,9 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-A04-LOCAL-AUDIT` uses GL-W46-A04-CHANGE-13. Independently
   verify original chronology, shared risk, all signed covariance terms,
   physical error and separate conditional outcomes. The audit covers
-  70 original fixture paths and 18 typed refusals. Full replay is queued.
+  70 original fixture paths and 18 typed refusals. The full combined
+  candidate replay passed with 111 accepted proofs, 17 expected rejections
+  and 358 axiom audits.
 - `GL-W46-A04-HANDOFF` uses GL-W46-A04-LOCAL-AUDIT and
   GL-W38-A01-HANDOFF. Select genuine approved study and independently
   justified risk, physical and covariance premises. Retain the separate
