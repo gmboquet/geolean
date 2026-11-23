@@ -1,4 +1,4 @@
-import GeoLean.Validation.DiscrepancyTransferSource
+import GeoLean.Validation.CalibrationPredictionSource
 
 namespace GeoLean.DiscrepancyTransferFixture
 
@@ -317,5 +317,122 @@ private def changedObservationSelection : List SelectedObservation :=
   { transferInput with warrants := { transferInput.warrants with scale := none } }
   transferSelection
   (.warrantRosterMismatch .scale)
+
+namespace Composition
+
+open CalibrationPredictionOriginals (Study TrialOriginals)
+open CalibrationPredictionPartition (Block Identity)
+
+private def physicalInput : CalibrationPredictionPhysical.Inputs :=
+  ⟨transferInput, pins transferInput, transferSelection, limits, 256⟩
+
+private def protocol : Document :=
+  ⟨raw (include_str "../../fixtures/calibration_prediction_composition/original/protocol.json"), ⟨"sha256:f1572aac61b4e59753eadcda26d06b4540d63706c79b8fcec2f1ecdac9f8491b", 84⟩⟩
+
+private def selectionRule : Document :=
+  ⟨raw (include_str "../../fixtures/calibration_prediction_composition/original/selection-rule.json"), ⟨"sha256:94f7ff023f550381bf5f23e2afca3118a3bdba837eee82a0257ab0256b8a214a", 96⟩⟩
+
+private def jointLaw : Document :=
+  ⟨raw (include_str "../../fixtures/calibration_prediction_composition/original/joint-law.json"), ⟨"sha256:4674c5d688ebf8c1275eb7eb6b84d3472d7f98f45925489c6cbe438f9e562d0f", 95⟩⟩
+
+private def calibrationReading : Document :=
+  ⟨raw (include_str "../../fixtures/calibration_prediction_composition/original/fit-measurement.json"), ⟨"sha256:979e43cb832862bdb1c1fc7f93a02773be11ac271046260363c331a1fe12a581", 93⟩⟩
+
+private def sharedEvent : Document :=
+  ⟨raw (include_str "../../fixtures/calibration_prediction_composition/original/shared-tail.json"), ⟨"sha256:a53fd75e518b6ca19e9721f23794f003d6018d034a787cf22e58aafe506db01b", 109⟩⟩
+
+private def eligibleEvent : Document :=
+  ⟨raw (include_str "../../fixtures/calibration_prediction_composition/original/eligibility-tail.json"), ⟨"sha256:c1469dec458be18e2365828f3ea6a3e7720e950b82b3581565721e3119db5bb8", 116⟩⟩
+
+private def sharedWarrant : Document :=
+  ⟨raw (include_str "../../fixtures/calibration_prediction_composition/original/shared-warrant.json"), ⟨"sha256:8906c4b25e2a738fb053b2c12b92b50af337c1d09fe5d2a856e9fbb6017cbe6c", 108⟩⟩
+
+private def eligibleWarrant : Document :=
+  ⟨raw (include_str "../../fixtures/calibration_prediction_composition/original/eligibility-warrant.json"), ⟨"sha256:3a98d2d65305833c5be354ce47c24a9029a2a533423767b211c8bfc59b996992", 115⟩⟩
+
+private def studyIdentity : Identity :=
+  ⟨candidate.measured, protocol.measured, selectionRule.measured, jointLaw.measured⟩
+
+private def fitBlock : Block :=
+  ⟨⟨"sha256:dcd0f3af161b52ef1a2552aa8c9e92dc8b7189b0c28a04d5aa5d3bba54da47d7", 88⟩, ⟨"sha256:ddbc0e163740fab7e604f6be20c31db9a461a2eb10ebb1bb6ee3838a64b1cce0", 95⟩, ⟨"sha256:60d78150ceffcddb839902dcc0e2eaa38122f697beebe807b13311ae8f8f0823", 86⟩, [⟨"sha256:01267d3c623c40d55dcf7bba825e905d59f990616fdb0d27e61243e208b672f2", 95⟩]⟩
+
+private def firstBlock : Block :=
+  ⟨⟨"sha256:2e5ddfab8be17e8049e375c9a38b65af3a92b5103f6834667a7e8989fffcdce0", 90⟩, ⟨"sha256:dbccd07d922e02851dc4ffdab6f5d144ffd3f83196dee31870dceffa278ef270", 97⟩, ⟨"sha256:b36dd5ac58bac1a1966a9b33cb2b5d98a983fef070580634dd5126a28ddc6c0d", 90⟩, [⟨"sha256:d92f092e16b1f757929a6f18c42840991d536818f2d11e5e0d7369fe99145829", 97⟩]⟩
+
+private def secondBlock : Block :=
+  ⟨⟨"sha256:8775a94d3854a7d843785ac001e17e333ad1b565ae8a723153d3b19ed8980965", 91⟩, ⟨"sha256:6f55f8383076cbd60637edc23345faa82d53e6bf744e2fd046b13866cfed7f18", 98⟩, ⟨"sha256:b36dd5ac58bac1a1966a9b33cb2b5d98a983fef070580634dd5126a28ddc6c0d", 90⟩, [⟨"sha256:634060bc9d5f764ec0630619e7f9d97d18c23313192ce492eab23d767bff08e5", 98⟩]⟩
+
+private def firstTrial : TrialOriginals :=
+  ⟨⟨raw (include_str "../../fixtures/calibration_prediction_composition/original/first-forecast.json"), ⟨"sha256:41d0c68ad3b0fd09ae878287ce4adc0c250460fc9f50d21556e78c935e790e5e", 1072⟩⟩,
+    ⟨raw (include_str "../../fixtures/calibration_prediction_composition/original/first-forecast-payload.json"), ⟨"sha256:d2437c088ce91a77773b66f165d13578964c8498f52c42a8962492997fbeabe9", 69⟩⟩,
+    ⟨raw (include_str "../../fixtures/calibration_prediction_composition/original/first-observation.json"), ⟨"sha256:de35c041658b3184b01b9f9506bc67438f9505fd436c789fe4c32b6259afea38", 1075⟩⟩,
+    ⟨raw (include_str "../../fixtures/calibration_prediction_composition/original/first-observation-payload.json"), ⟨"sha256:905638becda198aa074b33721384ae6cfb60fac12186a2855436298f66ffdb56", 96⟩⟩⟩
+
+private def secondTrial : TrialOriginals :=
+  ⟨⟨raw (include_str "../../fixtures/calibration_prediction_composition/original/second-forecast.json"), ⟨"sha256:aa11e1dd1737129d98ebd371bea3579072769d61d3ba943339fd31eda195e7f1", 1072⟩⟩,
+    ⟨raw (include_str "../../fixtures/calibration_prediction_composition/original/second-forecast-payload.json"), ⟨"sha256:e1bb486e4cc5bd2c9faa1e039de577af32d95054309ee26a92c6943ad26d57d2", 70⟩⟩,
+    ⟨raw (include_str "../../fixtures/calibration_prediction_composition/original/second-observation.json"), ⟨"sha256:8c864731c758d671c5d260e5946dcf93c375a1e565a6e876fa6eb548bacef0ac", 1075⟩⟩,
+    ⟨raw (include_str "../../fixtures/calibration_prediction_composition/original/second-observation-payload.json"), ⟨"sha256:3568331189426a1ab0d5384f83a54b90a93901a1183a6f0214b4ccf87e41c820", 96⟩⟩⟩
+
+private def approvedStudy : Study :=
+  ⟨⟨studyIdentity, [⟨fitBlock, calibrationReading.measured⟩],
+    [⟨firstBlock, firstTrial.forecast.measured⟩, ⟨secondBlock, secondTrial.forecast.measured⟩]⟩, 40⟩
+
+private def studyOriginals : CalibrationPredictionStudy.Originals :=
+  ⟨⟨raw (include_str "../../fixtures/calibration_prediction_composition/study.json"), ⟨"sha256:d4c9cc4f9ab8c56facdfcba9f98b593f677d3a478839451a56f4e927f1db4a59", 2212⟩⟩,
+    ⟨raw (include_str "../../fixtures/calibration_prediction_composition/release.json"), ⟨"sha256:ad37779916d5812d90d0a74cd9377007cfbcc9911cf8b1757c0a81a8159700c7", 1978⟩⟩,
+    ⟨candidate, protocol, selectionRule, jointLaw⟩, [calibrationReading], [firstTrial, secondTrial]⟩
+
+private def empiricalOriginals : CalibrationPredictionEmpirical.Originals :=
+  ⟨⟨raw (include_str "../../fixtures/calibration_prediction_composition/empirical/request.json"), ⟨"sha256:44aef89226f52a968108065aee3660ab0e6424c18683eb06fd6e6451718d7ccb", 955⟩⟩,
+    ⟨raw (include_str "../../fixtures/calibration_prediction_composition/empirical/report.json"), ⟨"sha256:1c56e2eb414c67e3911dae208d98f92eb261a6617bdb2d021a00186c487fac0a", 1011⟩⟩,
+    [⟨sharedEvent, sharedWarrant⟩, ⟨eligibleEvent, eligibleWarrant⟩]⟩
+
+private def covarianceOriginals : CalibrationPredictionMomentSource.Originals :=
+  ⟨⟨raw (include_str "../../fixtures/calibration_prediction_composition/moments/basis.json"), ⟨"sha256:e752ffe56216dd64ebd3cdc388ca1beea947ca0bbbc353a408321b9047850e71", 645⟩⟩,
+    ⟨raw (include_str "../../fixtures/calibration_prediction_composition/moments/report.json"), ⟨"sha256:0491a276ab28096e17d7f0046d027ca26ec9018e86d967b38ebbe559a1fce47e", 503⟩⟩⟩
+
+private def approved : CalibrationPredictionRequest.Request :=
+  ⟨⟨studyOriginals.study.measured, studyOriginals.release.measured⟩,
+    ⟨empiricalOriginals.request.measured, empiricalOriginals.report.measured,
+      ⟨sharedEvent.measured, sharedEvent.measured, eligibleEvent.measured⟩, 3/10⟩,
+    ⟨physicalInput.pins.request, physicalInput.pins.report, commonQuantity, targetProfile⟩,
+    ⟨covarianceOriginals.basis.measured, covarianceOriginals.report.measured⟩,
+    ⟨1/5, 3/10, 6/5⟩, 17/10, 7/10⟩
+
+private def composedInput : CalibrationPredictionSource.Originals :=
+  ⟨⟨raw (include_str "../../fixtures/calibration_prediction_composition/composed/request.json"), ⟨"sha256:c4d4760411daf017c36b290064d874b416895c14c470008bceaab7f109868c78", 2178⟩⟩,
+   ⟨raw (include_str "../../fixtures/calibration_prediction_composition/composed/report.json"), ⟨"sha256:0178cacaca2c5bed952aa2d3f6b3ed2c12473f1fc9068162d7513032c10d8b9d", 258⟩⟩,
+   studyOriginals, empiricalOriginals, physicalInput, covarianceOriginals⟩
+
+private def unresolvedComposition : CalibrationPredictionSource.Originals :=
+  { composedInput with
+    request := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/unresolved/request.json"), ⟨"sha256:15087ed3c26d90af7a41a5463a9ca1e715bc99b564a7365e6f00470e6145039b", 2177⟩⟩
+    report := ⟨raw (include_str "../../fixtures/calibration_prediction_composition/unresolved/report.json"), ⟨"sha256:75952728e39af8736f2def5c1b5743c69a6e961ad04fe53c0568f7412175d5e8", 249⟩⟩ }
+
+private def compositionPins (input : CalibrationPredictionSource.Originals) : CalibrationPredictionSource.Pins := ⟨input.request.measured, input.report.measured⟩
+
+private def accepts (input : CalibrationPredictionSource.Originals) (request : CalibrationPredictionRequest.Request) (expected : CalibrationPredictionRequest.Projection) : Bool :=
+  match CalibrationPredictionSource.replay input (compositionPins input) request approvedStudy limits 256 with
+  | .error _ => false
+  | .ok checked =>
+    decide (checked.report.val.result = expected ∧ checked.registered.trials.val.length = 2 ∧
+      checked.empirical.risk.selected.uses.length = 3 ∧ checked.empirical.risk.selected.events.length = 2)
+
+#guard accepts composedInput approved ⟨17/10, 7/10, 17, .withinRequirements⟩
+#guard accepts unresolvedComposition { approved with minimumCoverage := 4/5 } ⟨17/10, 7/10, 17, .unresolved⟩
+
+private def correlatedMoments : CalibrationPredictionMoments.Moments :=
+  ⟨1, 2, ⟨2, 1, 10, 1, 2, -1⟩, [⟨1, 1, 1, -1⟩, ⟨1, 1, 0, 3⟩]⟩
+
+theorem original_cross_terms_change_the_variance :
+    correlatedMoments.Valid ∧ correlatedMoments.variance = 17 ∧
+    correlatedMoments.variance ≠ correlatedMoments.covariance.biasVariance +
+      correlatedMoments.covariance.calibrationVariance + correlatedMoments.covariance.predictionVariance := by
+  decide +kernel
+
+end Composition
+
+#print axioms Composition.original_cross_terms_change_the_variance
 
 end GeoLean.DiscrepancyTransferFixture

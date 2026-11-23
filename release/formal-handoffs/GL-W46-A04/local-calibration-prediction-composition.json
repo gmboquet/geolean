@@ -1,12 +1,11 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-A04-CHANGE-11"
+      "GL-W46-A04-CHANGE-12"
     ],
-    "exit_evidence": "An exact original replay fixture spanning the complete composed source route and an audited variance projection.",
-    "procedure": "Replay a synthetic original study with fitted calibration, two prospective held-out pairs, shared empirical failure risk, a singular correlated covariance and an independent transferred correction. Retain a separate original request with an unresolved coverage criterion.",
-    "source": "tests/lean/accept/DiscrepancyTransferSource.lean",
-    "task": "GL-W46-A04-CHANGE-12"
+    "exit_evidence": "Observed original controls proving the composed route refuses changed scientific scope and unsupported output.",
+    "procedure": "Exercise typed failures for calibration and hold-out aliases, late or omitted records, wrong risk law, invalid covariance, stale physical radii, fabricated correlation and empirical promotion.",
+    "task": "GL-W46-A04-CHANGE-13"
   },
   "end_to_end_original_composition": {
     "audit": {
@@ -257,6 +256,39 @@
     "source_sha256": "sha256:069198a5af60761408e505231b72d847371e4cb0fd62aa7d2b63ca10afc56218",
     "statement": "The original covariance basis and report retain the exact registered law, selection rule and study/release roots. The basis must be available by the study freeze. Exact Gram validity and the derived paired variance determine the original report, and the named theorem connects that result to referred real moments.",
     "task": "GL-W46-A04-CHANGE-09"
+  },
+  "original_synthetic_composed_study": {
+    "audit": {
+      "GeoLean.DiscrepancyTransferFixture.Composition.original_cross_terms_change_the_variance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscrepancyTransferFixture.synthetic_path_attains_transferred_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "9186052de785d00122b1fa2d22ed5d9acb60d0c8",
+    "command": "lake env lean -j 1 --tstack=65536 -o W46CalibrationPredictionFixture.olean tests/lean/accept/DiscrepancyTransferSource.lean",
+    "depends_on": [
+      "GL-W46-A04-CHANGE-11"
+    ],
+    "diagnostic_sha256": "sha256:0c32bcd947246635bf10c64ef5c0578ba2821b36c72d1b0fc04cfe94b31b8221",
+    "object_sha256": "sha256:37dc4cc8f07c87742558344dd18de3b1935b4c2fdf6b9bff75a71f97a0c9cd8e",
+    "scope": "The original synthetic study freezes one calibration block and two ordered held-out blocks before the measures are available. Three empirical uses refer to only two failure sources and warrant conditional 7/10 coverage. The physical transfer contributes 6/5 of the original 17/10 error upper. The singular covariance has two exact Gram factors and a computed signed contrast variance of 17. With the same originals, a separately registered coverage floor of 4/5 remains unresolved.",
+    "source": "tests/lean/accept/DiscrepancyTransferSource.lean",
+    "source_sha256": "sha256:1aac631393a5a736be62a16832d8741bfb251a9eeef7b0e0428fc1b58b9d8a69",
+    "task": "GL-W46-A04-CHANGE-12"
   },
   "original_trial_scope_and_chronology": {
     "audit": {
