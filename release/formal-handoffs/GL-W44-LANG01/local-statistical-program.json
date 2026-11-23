@@ -1,13 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-FRONTIER-CHANGE-01",
-      "GL-W43-LANG01-DF04-AUDIT"
+      "GL-W44-LANG01-FRONTIER-CHANGE-01"
     ],
-    "exit_evidence": "The approved route retains exact timeline, static constraints, or law-scoped statistical report as applicable.",
-    "procedure": "Bind independently selected temporal and static native schedule results and retain separate resource, complete-attempt and numerical obligations.",
-    "source": "lean/GeoLean/Statistics/FrontierSchedule.lean",
-    "task": "GL-W44-LANG01-FRONTIER-CHANGE-06"
+    "exit_evidence": "Every accepted ideal claim has an ordered physically admissible mathematical trace and scoped event probability.",
+    "procedure": "Prove exact normalized state, proper rotation, Born probability, operation order and conditional state/probability of the admitted ideal single-qubit evaluator.",
+    "source": "lean/GeoLean/Language/V1/QubitClaims.lean",
+    "task": "GL-W44-LANG01-FRONTIER-CHANGE-07"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -1487,6 +1486,39 @@
     "source_sha256": "sha256:f11b45c36fa7c5dfc7a891c660c5ac200e143857b4f8d66e190d40c8f04eff4d",
     "statement": "Independent original finite, ordered-limit and static reports bind the exact source/target, observable, mode, assumptions, truncation and remainder authority. The native conclusion cannot change the selected limit order or turn a finite trend into a limiting law.",
     "task": "GL-W44-LANG01-FRONTIER-CHANGE-04"
+  },
+  "frontier_original_schedule_and_static_call": {
+    "audit": {
+      "GeoLean.Statistics.FrontierSchedule.Pair.reference_keeps_attempts_and_terminal_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.FrontierSchedule.Pair.static_reference_respects_equations": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "87a3d59f63fa8b4bdc1c154af361456de8d5d5f2",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44FrontierSchedule.olean PROJECT/lean/GeoLean/Statistics/FrontierSchedule.lean",
+    "compiled_object_sha256": "sha256:b73ec8e9bd69c638b0b7726abaf1b605c3432362cb2af342b242ab28779613d5",
+    "depends_on": [
+      "GL-W44-LANG01-FRONTIER-CHANGE-01",
+      "GL-W43-LANG01-DF04-AUDIT"
+    ],
+    "source": "lean/GeoLean/Statistics/FrontierSchedule.lean",
+    "source_sha256": "sha256:c906aa5f1a4fd0047487ea4e3d35c1964ff2bf4390d4ad4eac63fb436712eefd",
+    "statement": "Both original schedule results retain exactly one typed selection. Temporal reference evidence preserves the kernel-checked planned stages, stochastic law identity, all original attempt positions, declared work bound and independent terminal error channels. The static route yields only the original coupled equations.",
+    "task": "GL-W44-LANG01-FRONTIER-CHANGE-06"
   },
   "frontier_source_and_independent_review": {
     "audit": {
