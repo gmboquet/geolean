@@ -1,17 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-FRONTIER-CHANGE-02",
-      "GL-W44-LANG01-FRONTIER-CHANGE-03",
-      "GL-W44-LANG01-FRONTIER-CHANGE-04",
-      "GL-W44-LANG01-FRONTIER-CHANGE-05",
-      "GL-W44-LANG01-FRONTIER-CHANGE-06",
-      "GL-W44-LANG01-FRONTIER-CHANGE-08"
+      "GL-W44-LANG01-FRONTIER-CHANGE-09"
     ],
-    "exit_evidence": "The exact analytical positive and adverse original outcomes check through the standalone native paths.",
-    "procedure": "Bind exact original candidate and separately calculated reference evidence for all admitted frontier routes, retaining derived model meaning, initial and law scope, temporal or static authority, and independent qubit matrix/shot examples.",
-    "source": "tests/lean/accept/FrontierClaims.lean",
-    "task": "GL-W44-LANG01-FRONTIER-CHANGE-09"
+    "exit_evidence": "Each separately reconstructed original control reaches its named refusal stage.",
+    "procedure": "Exercise original source, method, conditioning, error-limit, limit-order, horizon law, work and schedule changes plus quantum state, ordering, postselection and preparation regressions.",
+    "source": "tests/lean/accept/FrontierClaimControls.lean",
+    "task": "GL-W44-LANG01-FRONTIER-CHANGE-10"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -1422,6 +1417,63 @@
     "source_sha256": "sha256:105e3d459bad1d576d539aa77266ff8f4d604b9f94be7f72cf05c6af104693fe",
     "statement": "A frozen ordered shot roster retains accepted, rejected and unavailable dispositions and physical preparation identities. Fresh mode forbids duplicate preparation digests. Exact acceptance and joint frequencies bound every compatible missing completion, while conditional frequencies use the selected denominator and remain unresolved when no selected original exists.",
     "task": "GL-W44-LANG01-FRONTIER-SHOT-ACCOUNTING"
+  },
+  "frontier_exact_independent_reference_fixtures": {
+    "additional_quantum_fixture": {
+      "audit": {
+        "GeoLean.FrontierQubitFixture.noncommuting_measurement_changes_the_target": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "diagnostic_sha256": "sha256:95cb8faf3ec4f5172c245737d1b7f4c0b76f03d6e880f9fdd2a6ed479fa110d0",
+      "object_sha256": "sha256:6f4b01455f0fec7c398ecd7328f0822c0c2e4c2e4025ee389ca5ffc89aa1d565",
+      "original_pairs": 6,
+      "source": "tests/lean/accept/FrontierQubit.lean",
+      "source_sha256": "sha256:e639ca54fd6933cb85a026c63d9a0e8c27b33a9d6ebefcd84f11a7067ed74650"
+    },
+    "audit": {
+      "GeoLean.FrontierClaimFixture.exact_full_data_probability": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FrontierClaimFixture.invariant_mean_does_not_equal_the_initial_zero_orbit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "4c1918eaeb52efaf1cc84c10696ac96720937a9f",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44FrontierClaimsFixture.olean tests/lean/accept/FrontierClaims.lean",
+    "depends_on": [
+      "GL-W44-LANG01-FRONTIER-CHANGE-02",
+      "GL-W44-LANG01-FRONTIER-CHANGE-03",
+      "GL-W44-LANG01-FRONTIER-CHANGE-04",
+      "GL-W44-LANG01-FRONTIER-CHANGE-05",
+      "GL-W44-LANG01-FRONTIER-CHANGE-06",
+      "GL-W44-LANG01-FRONTIER-CHANGE-08"
+    ],
+    "diagnostic_sha256": "sha256:c9df6d3a2f7529a57c4834b214562bcb90ace6db0fe0c9510e100cdce85d399a",
+    "object_sha256": "sha256:b40224568149da703a63a3bc8bbe236eabecfcbaf7a9f95dc2f3068cd3579a03",
+    "scope": "Seventeen original candidate/reference cases cover exact posterior and descriptive rank evidence, separate derivative errors, different limit orders, feasible and infeasible statics, distinct initial and invariant horizons, finite history and crossing, temporal fallback and incomplete draw, and static scheduling. Six separate quantum cases use independent density-matrix computations and paired role originals, retain rejected and missing outcomes, and distinguish reused preparation and unresolved conditional frequency.",
+    "source": "tests/lean/accept/FrontierClaims.lean",
+    "source_sha256": "sha256:47efe6938c388f38da5c2c6a22016f95085d48f3634adaeb2d8515d9cebc73b8",
+    "task": "GL-W44-LANG01-FRONTIER-CHANGE-09",
+    "total_original_pairs": 23
   },
   "frontier_ordered_ideal_qubit_semantics": {
     "audit": {

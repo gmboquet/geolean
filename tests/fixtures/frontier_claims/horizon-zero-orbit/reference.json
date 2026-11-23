@@ -1,0 +1,33 @@
+{
+  "declaration": {
+    "assumptions": {
+      "bytes": 93,
+      "sha256": "sha256:1e0d05ba48cd926d0eb9e3f46a8f4a2b6885dcaa4a77008b7c32a7959eb0177e"
+    },
+    "authority": "exact_orbit",
+    "initial_or_law": {
+      "bytes": 50,
+      "sha256": "sha256:4305caf2b750cb81cc21cbe863c0594f4e0a8e837c167b7eda591adc49711ed2"
+    },
+    "law_status": "no_stationarity_assumed",
+    "metric": "exact_angle",
+    "model": {
+      "bytes": 59,
+      "sha256": "sha256:f1cf9ea2d0e56a738e64be51a22f9f44faf98bdfd5130fa03a2771cf0387bde4"
+    },
+    "observable": {
+      "bytes": 71,
+      "sha256": "sha256:4badcf390317823081d4569ce6db01c85870329b5877cb5ef25e1c5049015926"
+    },
+    "target": {
+      "initial": "0/1",
+      "kind": "same_initial"
+    },
+    "transient": "retain_from_initial"
+  },
+  "format": "geolean-long-horizon-report/1",
+  "report": {
+    "kind": "constant_orbit",
+    "value": "0/1"
+  }
+}

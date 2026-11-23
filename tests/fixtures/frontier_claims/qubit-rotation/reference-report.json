@@ -1,0 +1,162 @@
+{
+  "format": "geolean-ideal-qubit-result/1",
+  "selected": {
+    "format": "geolean-ideal-qubit-request/1",
+    "candidate": {
+      "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb",
+      "bytes": 117
+    },
+    "instrument": {
+      "sha256": "sha256:64835282e5801f16a9ab69d3cb5ba9c847af5419cf753880804194f7f1fff6e4",
+      "bytes": 178
+    },
+    "outcome_meaning": {
+      "sha256": "sha256:b3c7372cbc458541515d4fdc7d48cd40a830e6456ad93b23df842ec578ce1b03",
+      "bytes": 140
+    },
+    "claim_original": {
+      "sha256": "sha256:939396bd3a0093c5b50378ca3f1813c645e67011e4c2ac575577394838e52d48",
+      "bytes": 322
+    },
+    "claim": {
+      "initial": {
+        "kind": "density",
+        "value": [
+          "1/1",
+          "0/1",
+          "0/1",
+          "0/1"
+        ]
+      },
+      "module": "Frontier.Qubit",
+      "name": "rotation",
+      "operations": [
+        {
+          "kind": "rotate",
+          "value": [
+            [
+              "0/1",
+              "0/1",
+              "1/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1"
+            ],
+            [
+              "-1/1",
+              "0/1",
+              "0/1"
+            ]
+          ]
+        }
+      ],
+      "observable": [
+        "1/1",
+        "0/1",
+        "0/1"
+      ],
+      "plus": true,
+      "scope": "unconditional",
+      "equals": "1/1"
+    },
+    "plan": {
+      "preparation_policy": {
+        "sha256": "sha256:88b46ed49d3bd479e0cd8fc87e4ad0e6a2f6fa7f7beb42dc64f38439db410301",
+        "bytes": 154
+      },
+      "design": "fresh_preparations",
+      "slots": [
+        {
+          "original": {
+            "sha256": "sha256:adcd1d749120204650c407e0d7a691e51c6f19b978f230d1e45c93d3ea9b80ae",
+            "bytes": 191
+          },
+          "preparation": {
+            "sha256": "sha256:3e4fcf897e8f31e33933056c83722d6cba8e9e898c44c2612f608b7b6984318a",
+            "bytes": 118
+          }
+        },
+        {
+          "original": {
+            "sha256": "sha256:91068709ca274cf224e3374285b8f98ef3e496f9b54306253fc1a3ee28419b06",
+            "bytes": 191
+          },
+          "preparation": {
+            "sha256": "sha256:12807ca87b70d1995ada90cbd174ddfa107ec32aa271cf2253003f87fd054846",
+            "bytes": 118
+          }
+        }
+      ]
+    }
+  },
+  "ideal": {
+    "selection_probability": "1/1",
+    "outcome_probability": "1/1",
+    "claim_probability": "1/1"
+  },
+  "shots": [
+    {
+      "original": {
+        "sha256": "sha256:25583a8f7ec009d143e634924c9bcd2d2193fd077bbd34358245774b10ae5b55",
+        "bytes": 462
+      },
+      "slot": {
+        "original": {
+          "sha256": "sha256:adcd1d749120204650c407e0d7a691e51c6f19b978f230d1e45c93d3ea9b80ae",
+          "bytes": 191
+        },
+        "preparation": {
+          "sha256": "sha256:3e4fcf897e8f31e33933056c83722d6cba8e9e898c44c2612f608b7b6984318a",
+          "bytes": 118
+        }
+      },
+      "outcome": {
+        "kind": "selected",
+        "plus": true,
+        "measurement": {
+          "sha256": "sha256:517ae4b05d588858a75b26dbba2cf28fa9126fd81b8da11c414e9318e0566623",
+          "bytes": 99
+        }
+      }
+    },
+    {
+      "original": {
+        "sha256": "sha256:dea2d46fdb4a38f82613f497636ca5a60d1b164c9b7a3887011401b00fe89ac0",
+        "bytes": 462
+      },
+      "slot": {
+        "original": {
+          "sha256": "sha256:91068709ca274cf224e3374285b8f98ef3e496f9b54306253fc1a3ee28419b06",
+          "bytes": 191
+        },
+        "preparation": {
+          "sha256": "sha256:12807ca87b70d1995ada90cbd174ddfa107ec32aa271cf2253003f87fd054846",
+          "bytes": 118
+        }
+      },
+      "outcome": {
+        "kind": "selected",
+        "plus": true,
+        "measurement": {
+          "sha256": "sha256:6be2ddfc4f6c23036a0772fb8d23197bf42e5c07f508df41e05789377642b85b",
+          "bytes": 99
+        }
+      }
+    }
+  ],
+  "counts": {
+    "accepted": 2,
+    "rejected": 0,
+    "positive": 2,
+    "unavailable": 0
+  },
+  "rates": {
+    "acceptance": null,
+    "outcome": {
+      "lower": "1/1",
+      "upper": "1/1"
+    }
+  }
+}

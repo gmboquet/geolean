@@ -1,0 +1,39 @@
+{
+  "declaration": {
+    "assumptions": {
+      "bytes": 67,
+      "sha256": "sha256:971252fc1b9d6d73d4acf8e1fe8783139d11cf3ceb6fcc83bcf7c75cce6ad7e7"
+    },
+    "authority": "static_algebra",
+    "correlated_remainder": "not_applicable",
+    "observable_map": {
+      "bytes": 66,
+      "sha256": "sha256:ee5bf76010db2e093eeb6de383236b0588054cf6d14725087038937ddcffbd53"
+    },
+    "regime": {
+      "bytes": 54,
+      "sha256": "sha256:07d8293cc25acfdc4db4e891d8f8c250ad6f309620c9cf41fd83a641151e22c7"
+    },
+    "relation": {
+      "difference": "0/1",
+      "fixed_left": null,
+      "kind": "static_constraint",
+      "total": "1/1"
+    },
+    "source_model": {
+      "bytes": 102,
+      "sha256": "sha256:04eddf209359a1cece7570c29a28ad491eb4e86f5cc7c5e88498732bec5e20be"
+    },
+    "target_model": {
+      "bytes": 58,
+      "sha256": "sha256:7046b361f51200f5a3392778c9ecbb161e330343d34b8476006e2f36480eed72"
+    },
+    "truncation": "not_applicable"
+  },
+  "format": "geolean-model-relation-report/1",
+  "report": {
+    "kind": "static_solution",
+    "left": "1/2",
+    "right": "1/2"
+  }
+}

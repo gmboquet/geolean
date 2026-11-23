@@ -1,0 +1,91 @@
+{
+  "format": "geolean-ideal-qubit-request/1",
+  "candidate": {
+    "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb",
+    "bytes": 117
+  },
+  "instrument": {
+    "sha256": "sha256:64835282e5801f16a9ab69d3cb5ba9c847af5419cf753880804194f7f1fff6e4",
+    "bytes": 178
+  },
+  "outcome_meaning": {
+    "sha256": "sha256:b3c7372cbc458541515d4fdc7d48cd40a830e6456ad93b23df842ec578ce1b03",
+    "bytes": 140
+  },
+  "claim_original": {
+    "sha256": "sha256:939396bd3a0093c5b50378ca3f1813c645e67011e4c2ac575577394838e52d48",
+    "bytes": 322
+  },
+  "claim": {
+    "initial": {
+      "kind": "density",
+      "value": [
+        "1/1",
+        "0/1",
+        "0/1",
+        "0/1"
+      ]
+    },
+    "module": "Frontier.Qubit",
+    "name": "rotation",
+    "operations": [
+      {
+        "kind": "rotate",
+        "value": [
+          [
+            "0/1",
+            "0/1",
+            "1/1"
+          ],
+          [
+            "0/1",
+            "1/1",
+            "0/1"
+          ],
+          [
+            "-1/1",
+            "0/1",
+            "0/1"
+          ]
+        ]
+      }
+    ],
+    "observable": [
+      "1/1",
+      "0/1",
+      "0/1"
+    ],
+    "plus": true,
+    "scope": "unconditional",
+    "equals": "1/1"
+  },
+  "plan": {
+    "preparation_policy": {
+      "sha256": "sha256:88b46ed49d3bd479e0cd8fc87e4ad0e6a2f6fa7f7beb42dc64f38439db410301",
+      "bytes": 154
+    },
+    "design": "fresh_preparations",
+    "slots": [
+      {
+        "original": {
+          "sha256": "sha256:adcd1d749120204650c407e0d7a691e51c6f19b978f230d1e45c93d3ea9b80ae",
+          "bytes": 191
+        },
+        "preparation": {
+          "sha256": "sha256:3e4fcf897e8f31e33933056c83722d6cba8e9e898c44c2612f608b7b6984318a",
+          "bytes": 118
+        }
+      },
+      {
+        "original": {
+          "sha256": "sha256:91068709ca274cf224e3374285b8f98ef3e496f9b54306253fc1a3ee28419b06",
+          "bytes": 191
+        },
+        "preparation": {
+          "sha256": "sha256:12807ca87b70d1995ada90cbd174ddfa107ec32aa271cf2253003f87fd054846",
+          "bytes": 118
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+{"kind":"synthetic-frontier-original","operations":[{"kind":"discard","value":["0/1","0/1","1/1"]},{"kind":"discard","value":["1/1","0/1","0/1"]}],"role":"qubit-z-x-z-instrument"}

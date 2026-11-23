@@ -1,0 +1,181 @@
+{
+  "format": "geolean-ideal-qubit-result/1",
+  "selected": {
+    "format": "geolean-ideal-qubit-request/1",
+    "candidate": {
+      "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb",
+      "bytes": 117
+    },
+    "instrument": {
+      "sha256": "sha256:f3d5c032bb862785c5f9ced54c493952bc1c2042a42c6105e588d1198da8d101",
+      "bytes": 149
+    },
+    "outcome_meaning": {
+      "sha256": "sha256:e494edbd28456805d229368e0a18e7b0a77d0edf9340b94fef73b4b06da5563b",
+      "bytes": 147
+    },
+    "claim_original": {
+      "sha256": "sha256:ce16140864c1de2215613ef21a990aa25705c72a1a2ef5fb8768a1947fb3fec8",
+      "bytes": 285
+    },
+    "claim": {
+      "initial": {
+        "kind": "density",
+        "value": [
+          "1/1",
+          "0/1",
+          "0/1",
+          "0/1"
+        ]
+      },
+      "module": "Frontier.Qubit",
+      "name": "no_selected_shots",
+      "operations": [
+        {
+          "kind": "select_plus",
+          "value": [
+            "1/1",
+            "0/1",
+            "0/1"
+          ]
+        }
+      ],
+      "observable": [
+        "0/1",
+        "0/1",
+        "1/1"
+      ],
+      "plus": true,
+      "scope": "conditional",
+      "equals": "1/2"
+    },
+    "plan": {
+      "preparation_policy": {
+        "sha256": "sha256:1721175fab39b4f0809196e88754c0b387b6e8547614f831dad991139e6ab8de",
+        "bytes": 163
+      },
+      "design": "fresh_preparations",
+      "slots": [
+        {
+          "original": {
+            "sha256": "sha256:cf8bd3947a277e488021c236b601974491d907615f36f4989737d0ac89141795",
+            "bytes": 200
+          },
+          "preparation": {
+            "sha256": "sha256:afac63e6791d68365634346e3a455afba2fa7a21dc18c31c67ad2ad918a1fafb",
+            "bytes": 127
+          }
+        },
+        {
+          "original": {
+            "sha256": "sha256:52acda683a308b37168e019e8249cde0be336012177c64f652eef2a0ed0e1302",
+            "bytes": 200
+          },
+          "preparation": {
+            "sha256": "sha256:9c1c01bcd6e9726e629b8d86d5296835a354f27971397006e5be64e33091b313",
+            "bytes": 127
+          }
+        },
+        {
+          "original": {
+            "sha256": "sha256:8d2bbe4bf7f28b4bb43dc6f9869b4692c8fc01dac9dd2089137251d5876f88d5",
+            "bytes": 200
+          },
+          "preparation": {
+            "sha256": "sha256:a2f0ea6a412cb4014d0c27959a4a2fa3b18139d872c4366c079e2a9592babc1f",
+            "bytes": 127
+          }
+        }
+      ]
+    }
+  },
+  "ideal": {
+    "selection_probability": "1/2",
+    "outcome_probability": "1/2",
+    "claim_probability": "1/2"
+  },
+  "shots": [
+    {
+      "original": {
+        "sha256": "sha256:db4c78c14f10cf0ec8f6d74ef9a9cd7219aece3417e8c8d1dc80c8a79a9ffb96",
+        "bytes": 454
+      },
+      "slot": {
+        "original": {
+          "sha256": "sha256:cf8bd3947a277e488021c236b601974491d907615f36f4989737d0ac89141795",
+          "bytes": 200
+        },
+        "preparation": {
+          "sha256": "sha256:afac63e6791d68365634346e3a455afba2fa7a21dc18c31c67ad2ad918a1fafb",
+          "bytes": 127
+        }
+      },
+      "outcome": {
+        "kind": "rejected",
+        "event": {
+          "sha256": "sha256:924fd5d8bde0a5015488e293c1ce60b6b2e320434141244ca23d0e23ba22ee5c",
+          "bytes": 119
+        }
+      }
+    },
+    {
+      "original": {
+        "sha256": "sha256:ef6c36da86221b95db100ef545ce24bee7b4567d4f99c0bb36cafc7ab61fdd5a",
+        "bytes": 454
+      },
+      "slot": {
+        "original": {
+          "sha256": "sha256:52acda683a308b37168e019e8249cde0be336012177c64f652eef2a0ed0e1302",
+          "bytes": 200
+        },
+        "preparation": {
+          "sha256": "sha256:9c1c01bcd6e9726e629b8d86d5296835a354f27971397006e5be64e33091b313",
+          "bytes": 127
+        }
+      },
+      "outcome": {
+        "kind": "rejected",
+        "event": {
+          "sha256": "sha256:ba881fb80444b9f56110e578971144a67b9e02a69eff0368d79b8555329ec729",
+          "bytes": 119
+        }
+      }
+    },
+    {
+      "original": {
+        "sha256": "sha256:cbbf74383f648f3b916ce75607777e661cae0ad333e20e4edad9cbf4c7577d0b",
+        "bytes": 462
+      },
+      "slot": {
+        "original": {
+          "sha256": "sha256:8d2bbe4bf7f28b4bb43dc6f9869b4692c8fc01dac9dd2089137251d5876f88d5",
+          "bytes": 200
+        },
+        "preparation": {
+          "sha256": "sha256:a2f0ea6a412cb4014d0c27959a4a2fa3b18139d872c4366c079e2a9592babc1f",
+          "bytes": 127
+        }
+      },
+      "outcome": {
+        "kind": "unavailable",
+        "diagnostic": {
+          "sha256": "sha256:b58199aa5892aad583ec6107604189cc8fbf1ff1baa2e6d1c625811b21c236ef",
+          "bytes": 130
+        }
+      }
+    }
+  ],
+  "counts": {
+    "accepted": 0,
+    "rejected": 2,
+    "positive": 0,
+    "unavailable": 1
+  },
+  "rates": {
+    "acceptance": {
+      "lower": "0/1",
+      "upper": "1/3"
+    },
+    "outcome": null
+  }
+}
