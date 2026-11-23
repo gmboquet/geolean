@@ -1,4 +1,4 @@
-import GeoLean.Validation.DatedControlGroupCombinations
+import GeoLean.Validation.DatedControlGroupAssessment
 import Lean.Data.Json
 
 namespace GeoLean.DatedControlReadingFixture
@@ -385,10 +385,13 @@ private def prepareChoices {selected originalStudy limits} {study : CheckedStudy
 private inductive CombinationResult
   | checked (branches : List (List (Option (String × SourceIndex)) × GroupDecision))
   | rejected (reason : GroupCombinationFailure)
+  | possible (choices : List (Option (String × SourceIndex))) (bias : ℚ)
+  | adverse
+  | incomplete
   deriving DecidableEq
 
 private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (reverse : Bool := false)
-    (omitSecond : Bool := false) : Option CombinationResult := do
+    (omitSecond : Bool := false) (summarize : Bool := false) (parameter : ℚ := 0) : Option CombinationResult := do
   let first := {control with mechanism := inSituOriginal.measured}
   let secondSpecimen := pin "22"
   let secondBasis := basisFor "15" "second-anchor" secondSpecimen
@@ -406,14 +409,20 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
     [("study", reference originalStudy.measured), ("modes", .arr #[primary, alternate])] second "61") else none
   let manifest := releaseFor originalStudy [(first, some firstRaw.measured), (second, secondRaw.map Document.measured)]
   let release ← (admitRelease study ⟨manifest.measured, 20, 21, []⟩ manifest).toOption
-  let firstChoices ← prepareChoices release first basisDocument inSituOriginal (some firstRaw) 0
-  let secondChoices ← prepareChoices release second secondBasis secondMechanism secondRaw 0
+  let firstChoices ← prepareChoices release first basisDocument inSituOriginal (some firstRaw) parameter
+  let secondChoices ← prepareChoices release second secondBasis secondMechanism secondRaw parameter
   let rosters := if omitSecond then [firstChoices] else if reverse then [secondChoices, firstChoices]
     else [firstChoices, secondChoices]
   match checkGroupCombinations control.systematicGroup cap rosters with
   | .error reason => return .rejected reason
-  | .ok checked => return .checked (checked.branches.map fun branch =>
-    (branch.rows.map GroupRow.modeIdentity, branch.decision))
+  | .ok checked =>
+    if summarize then
+      match checked.assessment with
+      | .possible branch bias => return .possible (branch.rows.map GroupRow.modeIdentity) bias
+      | .adverse => return .adverse
+      | .incomplete => return .incomplete
+    else
+      return .checked (checked.branches.map fun branch => (branch.rows.map GroupRow.modeIdentity, branch.decision))
 
 #guard decide (combinationReplay 4 = some (.checked [
   ([alternateIdentity, primaryIdentity], .adverse (-3, -948)),
@@ -426,6 +435,10 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
 #guard decide (combinationReplay 2 false = some (.checked [
   ([alternateIdentity, none], .incomplete (some (-6, -6))),
   ([primaryIdentity, none], .adverse (-3, -948))]))
+#guard decide (combinationReplay 4 (summarize := true) = some (.possible [alternateIdentity, alternateIdentity] (-6)))
+#guard decide (combinationReplay 4 (summarize := true) (parameter := 2) = some .adverse)
+#guard decide (combinationReplay 2 false (summarize := true) = some .incomplete)
+#guard decide (combinationReplay 3 (summarize := true) = some (.rejected (.branchLimit 4 3)))
 
 #print axioms DatePermit.independent_time
 #print axioms VerifiedDate.registered_mode
@@ -454,5 +467,9 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
 #print axioms choiceProduct_count
 #print axioms CheckedGroupCombinations.branches_exact
 #print axioms CheckedGroupCombinations.branches_bounded
+#print axioms CheckedGroupCombinations.branches_nonempty
+#print axioms CheckedGroupCombinations.assessment_possible
+#print axioms CheckedGroupCombinations.assessment_adverse
+#print axioms CheckedGroupCombinations.assessment_incomplete
 
 end GeoLean.DatedControlReadingFixture

@@ -180,12 +180,12 @@ def CheckedGroup.decision
     else if checked.rows.all (fun row => row.range.isSome) then .possible range
     else .incomplete (some range)
 
-theorem CheckedGroup.possible_sound
+theorem CheckedGroup.possible_at_lower
     {selected studyBytes limits} {study : CheckedStudy selected studyBytes limits}
     {publication manifest} {release : CheckedRelease study publication manifest} {parameter : ℚ} {group : SourceIndex}
     (checked : CheckedGroup release parameter group) {range : Band}
     (result : checked.decision = .possible range) :
-    ∃ bias ∈ realBand range, ∀ row ∈ checked.rows, row.Supports bias := by
+    (range.1 : ℝ) ∈ realBand range ∧ ∀ row ∈ checked.rows, row.Supports (range.1 : ℝ) := by
   unfold CheckedGroup.decision at result
   cases overlap : checked.overlap with
   | none => simp [overlap] at result
@@ -201,11 +201,19 @@ theorem CheckedGroup.possible_sound
         subst range
         have band : (common.1 : ℝ) ∈ realBand common :=
           ⟨le_rfl, by exact_mod_cast le_of_not_gt ordered⟩
-        refine ⟨common.1, band, fun row enrolled => ?_⟩
+        refine ⟨band, fun row enrolled => ?_⟩
         have supports := checked.overlap_exact (common.1 : ℝ)
         rw [overlap] at supports
         exact supports.mp band row enrolled (Option.isSome_iff_exists.mp (List.all_eq_true.mp complete row enrolled))
       · contradiction
+
+theorem CheckedGroup.possible_sound
+    {selected studyBytes limits} {study : CheckedStudy selected studyBytes limits}
+    {publication manifest} {release : CheckedRelease study publication manifest} {parameter : ℚ} {group : SourceIndex}
+    (checked : CheckedGroup release parameter group) {range : Band}
+    (result : checked.decision = .possible range) :
+    ∃ bias ∈ realBand range, ∀ row ∈ checked.rows, row.Supports bias :=
+  ⟨range.1, checked.possible_at_lower result⟩
 
 theorem CheckedGroup.adverse_sound
     {selected studyBytes limits} {study : CheckedStudy selected studyBytes limits}
