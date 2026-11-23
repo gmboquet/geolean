@@ -56,12 +56,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI03-CHANGE-18"
+      "GL-W46-RSI03-CHANGE-19"
     ],
-    "exit_evidence": "A reusable original-byte report for the scoped pilot with explicit evidence and decision scope.",
-    "procedure": "Aggregate the admitted patch projections into the original named cell means and total extent, apply their exact fixed numerical criteria and export the usual replay route with the retained law and source identities.",
-    "source": "lean/GeoLean/Validation/CoDatumFloodReplay.lean",
-    "task": "GL-W46-RSI03-CHANGE-19"
+    "exit_evidence": "An original positive path with exact hand-computable bands and independent conditional risk accounting.",
+    "procedure": "Replay exact synthetic held-out originals with shared readings, a bounded wet patch, censored dry patch, missing patch, positive and singular covariance, and a scoped adverse result. Check the complete field lineage.",
+    "source": "tests/lean/accept/CoDatumFloodReplay.lean",
+    "task": "GL-W46-RSI03-CHANGE-20"
   },
   "directed_field_comparison": {
     "audit": {
@@ -526,6 +526,56 @@
     "source_sha256": "sha256:f98f98ff7b2343b407e5ee2dbbe27e8a88e4f1390bd64d4cbf66f46e57250ba1",
     "statement": "The original prospective method gives one criterion per named depth target and the exact extent tolerance. A checked calibration batch retains every ordered patch calibration. Conditional signed error warrants must match the declared family law, exact event roster and matching marginal sources.",
     "task": "GL-W46-RSI03-CHANGE-13"
+  },
+  "survey_replay": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.Comparison.rejection_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.Comparison.within_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.projected_extent_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CoDatumFloodObservation.projected_mean_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "4df3d58908e09759face962fd9cc73c3f56a8957",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CoDatumFloodReplay.olean PROJECT/lean/GeoLean/Validation/CoDatumFloodReplay.lean",
+    "compiled_object_sha256": "sha256:55f75c48246ffe77ed398e48ef6c0f78828ae01b25d5c5bfca17ab6620992a1a",
+    "depends_on": [
+      "GL-W46-RSI03-CHANGE-18"
+    ],
+    "source": "lean/GeoLean/Validation/CoDatumFloodReplay.lean",
+    "source_sha256": "sha256:eb9cea4b8da184c2212b33094417e54e46cb84bd764233f75c0557b3ef6ff93d",
+    "statement": "The exported original survey replay derives the named mean-depth and inundated extent comparisons under the exact frozen criteria. It binds the measured candidate output, release and method, retains the entire original ordered patch projection and preserves the focused adverse, unresolved and within decisions under explicit physical and numerical premises.",
+    "task": "GL-W46-RSI03-CHANGE-19"
   },
   "task": "GL-W46-RSI03-SCOPE"
 }
