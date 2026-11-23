@@ -3681,6 +3681,17 @@ formal consumers and preserve original theorem statements and provenance.
   against its original forward bands. The candidate root requires matching
   physical publications or a new certified enclosure of its fitted traces.
   [Terminal coverage evidence](../release/formal-handoffs/GL-W48-E2E01/local-original-terminal-coverage.json)
+- `GL-W48-E2E01-CHANGE-05` uses `GL-W48-E2E01-CHANGE-04`. When the
+  producer's endpoint box overlaps but extends beyond the forward row,
+  build the Taylor trajectory from the original affine coefficients and
+  initial state at the registered time. Bound its first omitted residual
+  term and propagate the initial and original FEM forcing errors over the
+  verified stage horizon. Recheck both coordinates with the refined box.
+  Run containment, disjointness and uncertainty retention controls, then
+  replay the retained gradual history against the same forward publication.
+  Its certified terminal bands are disjoint in both coordinates. The
+  candidate needs coherent physical laws and publications before root binding.
+  [Affine terminal refinement](../release/formal-handoffs/GL-W48-E2E01/local-affine-terminal-refinement.json)
 - `GL-W41-A01` replays original solver packets and separate requests for the
   retained dominance and approximate-inverse profiles. The checker binds
   the CSR operator, RHS, candidate and affine quantity of interest. It
