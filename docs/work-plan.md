@@ -2570,11 +2570,14 @@ formal consumers and preserve original theorem statements and provenance.
   invalid proof uses. `GL-W13-HANDOFF` pins the reproduced W07 and W11
   records for `GEOLEAN-IN-W13`. Installed SciCert validation remains open.
   [W13 formal handoff](../release/formal-handoffs/GL-W13/event-risk-handoff.json)
-- `GL-W06` now proves that changes to the canonical decoded statement,
-  including its context, force the original request check to refuse.
-  The public axiom audit passed for this theorem. The handoff still needs
-  a bounded kernel replay of the complete selected Taylor packet.
-  [Exact request checker](../lean/GeoLean/Wire/Scientific/Methods/RequestedRoot.lean)
+- `GL-W06` proves that changed canonical statements fail the exact original
+  request. The bounded kernel replay checks the complete retained Taylor
+  packet and proves the selected statement with an empty assumption list.
+  Lean and Python agree on the original packet and all request vectors.
+  `GL-W06-AUDIT` reproduces the W02, W03 and W04 fixture objects.
+  `GL-W06-HANDOFF` supplies the checked proposition and replay to
+  `GEOLEAN-IN-W06`. Installed SciCert validation remains open.
+  [W06 formal handoff](../release/formal-handoffs/GL-W06/exact-method-handoff.json)
 - `GL-E2E-SOLVER-FEM` replays the archived affine-remapped report and its
   separate original request. It checks the assembled reduced solve, mixed
   weak problem, conforming trial, and continuum output interval

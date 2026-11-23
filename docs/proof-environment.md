@@ -1173,6 +1173,31 @@ The cyclic wire case is refused by GeoLean's root witness check. The
 retained SciCert transcript reports a hash mismatch for the same packet.
 [W03 formal handoff](../release/formal-handoffs/GL-W03-A01/confirmed-graph-handoff.json)
 
+### Exact statement requests
+
+```sh
+"$LAKE" build +GeoLean.General.SourceCorrespondence
+python3 tools/replay_exact_method_request.py --lake "$LAKE" --destination /path/to/new/w06-replay
+```
+
+The W06 fixture combines the original Taylor packet's bounded byte grammar,
+checked root and finite derivation with a separate statement request. The
+kernel binds that request to the decoded proposition
+`200 ≤ exp(165649/31250)`, with an empty context and assumption list. The
+public checker accepts reordering and whitespace changes. It refuses
+changes to the argument, lower bound, unit, symbol, context or root selector.
+Lean and Python compare canonical bytes for the whole packet and every
+request vector.
+
+The bridge trusts the selected compiler and imports, the verifier's
+SHA-256 implementation and its selection of original bytes and process
+environment. Lean checks the packet grammar and limits, references,
+exact statement and proof. The host measures each original object
+preimage and rejects a mismatched digest. The retained attachment references
+are carried in the graph. Attachment-byte custody and installed SciCert
+validation require their own evidence.
+[W06 formal handoff](../release/formal-handoffs/GL-W06/exact-method-handoff.json)
+
 ## Original composed proof programs
 
 `GeoLean.Proof.Replay.replay` reads the original `scicert-proof-program/0.5`
