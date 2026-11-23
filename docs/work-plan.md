@@ -2527,6 +2527,16 @@ formal consumers and preserve original theorem statements and provenance.
   proof and replay evidence.
   [Scoped W09 audit](../release/formal-handoffs/GL-W09-A01/local-scoped-audit.json)
   · [W09 formal handoff](../release/formal-handoffs/GL-W09-A01/spd-residual-handoff.json)
+- `GL-W10-A01-CHANGE-01` exposes exact rational pointwise bounds and proves
+  that a checked sealed report retains the original model's total-procedure
+  interval. The positive and adverse fixtures resolve a typed procedure
+  from the original packet and use the W09 matrix, RHS and candidate.
+  Both Bernoulli intervals, mixed and full fallback reports, and the
+  narrowed fallback and missing-support refusals replay in Lean.
+  `GL-W10-A01-AUDIT` records the compiled signatures, imports and axioms.
+  `GL-W10-A01-HANDOFF` pins the shared W09 proof and supplies the fixed
+  replay to `GEOLEAN-IN-W10-A01`.
+  [W10 formal handoff](../release/formal-handoffs/GL-W10-A01/bernoulli-enclosure-handoff.json)
 - `GL-W11-A01` has a fresh kernel proof for the fixed 16-draw product
   Bernoulli coverage and controls for stale parameters and tail witnesses.
   `GL-W12-A01` has a fresh kernel proof of the retained Taylor lower bound

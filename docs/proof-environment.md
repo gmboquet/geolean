@@ -1257,6 +1257,24 @@ checked continuum output. Completing the combined replay requires the
 actual candidate inverse report, its history cells and the SciCert
 identification publication and request.
 
+### Bernoulli enclosures and sealed reports
+
+```sh
+"$LAKE" build +GeoLean.General.SolverCertificates +GeoLean.Wire.Scientific.Methods.EnclosureMeanRules +GeoLean.Wire.Scientific.Methods.RecordedReport
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/SourceBernoulliEnclosure.lean
+```
+
+The fixture resolves the selected procedure from each original typed
+packet. Input zero gives `[0, 0]`. Input one gives `[1/8, 1/2]` with
+clipping and `[1/8, 5/8]` with wider support. The report checker solves for
+the coefficient `1/2` and verifies a mixed report with interval
+`[-7/16, 1]` and a full fallback report with interval `[-1/2, 1]`.
+Both the pointwise and report paths refuse support that excludes either
+output. A narrowed fallback is refused even when its aggregate is
+recomputed. The sealed flag is checked as part of the recorded arithmetic.
+Run provenance and installed SciCert qualification have separate gates.
+[W10 formal handoff](../release/formal-handoffs/GL-W10-A01/bernoulli-enclosure-handoff.json)
+
 ## Registered affine posterior
 
 From a GeoLean checkout with the pinned Lake dependencies, replay the
