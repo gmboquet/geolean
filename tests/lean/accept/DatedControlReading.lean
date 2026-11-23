@@ -1,4 +1,4 @@
-import GeoLean.Validation.DatedControlReading
+import GeoLean.Validation.DatedControlProjection
 import Lean.Data.Json
 
 namespace GeoLean.DatedControlReadingFixture
@@ -44,18 +44,20 @@ private def systematic := original "35" (.str "systematic evidence")
 
 private def interval (lo hi : String) : Json := Json.mkObj [("lower", .str lo), ("upper", .str hi)]
 
-private def correction (source : Document) : Json :=
-  Json.mkObj [("original", reference source.measured), ("band_years", interval "0/1" "0/1")]
+private def correction (source : Document) (bounds : String × String) : Json :=
+  Json.mkObj [("original", reference source.measured), ("band_years", interval bounds.1 bounds.2)]
 
-private def modeBasis (name : String) (curve : Document) : Json :=
-  Json.mkObj [("id", .str name), ("curve", reference curve.measured), ("laboratory", correction lab),
-    ("reservoir", correction reservoir), ("systematic", correction systematic)]
+private def modeBasis (name : String) (curve : Document)
+    (laboratory reservoirBias systematicBias : String × String) : Json :=
+  Json.mkObj [("id", .str name), ("curve", reference curve.measured), ("laboratory", correction lab laboratory),
+    ("reservoir", correction reservoir reservoirBias), ("systematic", correction systematic systematicBias)]
 
 private def basisDocument := original "11" (Json.mkObj [
   ("format", .str "geolean-dated-control-calibration-basis/1"), ("scope", scopeJson),
   ("control", .str "anchor"), ("specimen", reference (pin "21")), ("location", reference (pin "10")),
   ("systematic_group", reference (pin "13")), ("axis", axis "reverse"), ("issued_at", toJson (7 : ℕ)),
-  ("modes", .arr #[modeBasis "primary" primaryCurve, modeBasis "alternate" alternateCurve])])
+  ("modes", .arr #[modeBasis "primary" primaryCurve ("-2/1", "1/1") ("10/1", "20/1") ("-3/1", "4/1"),
+    modeBasis "alternate" alternateCurve ("5/1", "6/1") ("50/1", "60/1") ("-7/1", "-6/1")])])
 
 private def control : Control :=
   ⟨"anchor", pin "21", pin "10", basisDocument.measured, pin "12", pin "13", .independent⟩
@@ -90,8 +92,10 @@ private def releaseDocument (expected : Option SourceIndex) := original "40" (Js
     ("reading", (expected.map (fun pin => Json.mkObj [("original", reference pin),
       ("available_at", toJson (15 : ℕ))])).getD .null)]])])
 
+private abbrev ReplayResult := Option (Except DateReadingFailure (Option (List (ModeReading × (ℚ × ℚ)))))
+
 private def replay (expected : Option SourceIndex) (raw : Option Document) (chosen : Control := control) :
-    Option (Except DateReadingFailure (Option (List ModeReading))) := do
+    ReplayResult := do
   let selected : StudySelection := ⟨studyDocument.measured, scope, 10⟩
   let study ← (preflightStudy selected studyDocument {bytes := 65536}).toOption
   let manifest := releaseDocument expected
@@ -102,20 +106,21 @@ private def replay (expected : Option SourceIndex) (raw : Option Document) (chos
     let epoch ← (checkEpoch scope epochDocument {bytes := 65536}).toOption
     let basis ← (checkBasis scope chosen 10 epoch basisDocument
       [primaryCurve, lab, reservoir, systematic, alternateCurve, lab, reservoir, systematic]).toOption
-    return (checkDate permit basis raw).map DateReadout.modes
+    return (checkDate permit basis raw).map fun readout =>
+      readout.materialModes.map (List.map fun mode => (mode.reading, mode.materialBand))
 
-private def verified (raw : Document) : Option (Except DateReadingFailure (Option (List ModeReading))) :=
+private def verified (raw : Document) : ReplayResult :=
   replay (some raw.measured) (some raw)
 
-private def refusal : Option (Except DateReadingFailure (Option (List ModeReading))) → Option DateReadingFailure
+private def refusal : ReplayResult → Option DateReadingFailure
   | some (.error reason) => some reason
   | _ => none
 
 private def modesRetained : Bool :=
   match verified (body []) with
   | some (.ok (some modes)) =>
-    decide (modes = [⟨"alternate", alternateCurve.measured, ⟨3, 3⟩⟩,
-      ⟨"primary", primaryCurve.measured, ⟨1, 2⟩⟩])
+    decide (modes = [(⟨"alternate", alternateCurve.measured, ⟨3, 3⟩⟩, (2940, 2952)),
+      (⟨"primary", primaryCurve.measured, ⟨1, 2⟩⟩, (975, 1995))])
   | _ => false
 
 private def absent : Bool :=
@@ -147,5 +152,8 @@ private def absent : Bool :=
 
 #print axioms DatePermit.independent_time
 #print axioms VerifiedDate.registered_mode
+#print axioms MaterialMode.material_ordered
+#print axioms MaterialMode.material_sound
+#print axioms VerifiedDate.materialModes_readings
 
 end GeoLean.DatedControlReadingFixture

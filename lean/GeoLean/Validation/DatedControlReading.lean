@@ -116,6 +116,7 @@ structure VerifiedDate (selected : StudySelection) (control : Control) (basis : 
   exact_axis : decoded.val.timeAxis = basis.timeAxis
   exact_modes : List.Perm (decoded.val.modes.map ModeReading.identity) (basis.modes.map CalibrationMode.identity)
   ordered_intervals : ∀ mode ∈ decoded.val.modes, mode.calibrated.lower ≤ mode.calibrated.upper
+  valid_basis_modes : basis.ModesValid
 
 inductive DateReadout (selected : StudySelection) (control : Control)
     (basis : CalibrationBasis) (limits : Limits) : Option DateReadingReference → Option Document → Type
@@ -151,7 +152,8 @@ def checkDate {selected studyBytes limits} {study : CheckedStudy selected studyB
       (basis.decoded.val.modes.map CalibrationMode.identity)) .modeMismatch
     let intervals ← require (∀ mode ∈ observed.val.modes, mode.calibrated.lower ≤ mode.calibrated.upper)
       .intervalRejected
-    return .original ⟨observed, bound.down, controlMatch.down, time.down, axis.down, modes.down, intervals.down⟩
+    return .original ⟨observed, bound.down, controlMatch.down, time.down, axis.down, modes.down,
+      intervals.down, basis.modes⟩
 
 theorem VerifiedDate.registered_mode {selected control basis reference raw limits}
     (checked : VerifiedDate selected control basis reference raw limits) {mode : ModeReading}
