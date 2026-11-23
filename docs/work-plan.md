@@ -2933,9 +2933,12 @@ formal consumers and preserve original theorem statements and provenance.
   the exact original selected criteria, protocol, physical scope and
   clock against the host approval. Replaying the same adoption bytes
   always gives the same criterion.
-- `GL-W46-RSI02-CHANGE-04` uses GL-W46-RSI02-CHANGE-03. Reopen the
-  basis selected in the adoption and match the exact criteria and their
-  supporting originals before using the evaluation record.
+- `GL-W46-RSI02-CHANGE-04` uses GL-W46-RSI02-CHANGE-03. The adopted
+  original basis binds both radius warrants and the tolerance and
+  threshold rationales to the exact criteria, scope and adoption time.
+- `GL-W46-RSI02-CHANGE-05` uses GL-W46-RSI02-CHANGE-04. Check the
+  prospective evaluation selected in the original adoption and its
+  nonempty held-out groups before opening a release.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

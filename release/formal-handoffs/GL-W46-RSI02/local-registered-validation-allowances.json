@@ -33,11 +33,32 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W46-RSI02-CHANGE-04"
+    ],
+    "exit_evidence": "Pre-outcome checked evaluation groups, with host-origin independence premises explicit.",
+    "procedure": "Decode the exact prospective evaluation plan selected by the adoption. Require a nonempty, unique held-out group roster separate from fitting groups under the original scope and chronology.",
+    "source": "lean/GeoLean/Validation/RegisteredAllowanceEvaluation.lean",
+    "task": "GL-W46-RSI02-CHANGE-05"
+  },
+  "criterion_evidence": {
+    "audit": {
+      "GeoLean.Validation.RegisteredAllowanceOriginals.originalsBind_pairwise": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "6305811dddbee12dca872771cc7ab53f549f4a66",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46RegisteredAllowanceEvidence.olean PROJECT/lean/GeoLean/Validation/RegisteredAllowanceEvidence.lean",
+    "compiled_object_sha256": "sha256:21e73f7289927a403866a1a4ddc0d0d29fd34fa0f59ecf034f9551cb89631de0",
+    "depends_on": [
       "GL-W46-RSI02-CHANGE-03"
     ],
-    "exit_evidence": "Typed supporting original closure for the scalar criteria, without opening evaluation outcomes.",
-    "procedure": "Reopen the basis selected by the adoption. Verify exact support and same role-specific numbers, timing and original backing for the two radius warrants and for tolerance and threshold.",
     "source": "lean/GeoLean/Validation/RegisteredAllowanceEvidence.lean",
+    "source_sha256": "sha256:18e8d5487963cec0742587d83e77425d2176f7a168ef2e3ada07f2fae6146a9b",
+    "statement": "The exact adopted basis restates the same scope, protocol and criteria before adoption. Its ordered proof sources include each deterministic warrant or law/event/marginal triple and the separate tolerance and threshold rationales. Exact roster checking preserves the host-measured role identity and byte length for every occurrence.",
     "task": "GL-W46-RSI02-CHANGE-04"
   },
   "format": "geolean-local-development-handoff/1",
