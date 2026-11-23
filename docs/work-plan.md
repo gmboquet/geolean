@@ -3284,6 +3284,9 @@ formal consumers and preserve original theorem statements and provenance.
   GL-W46-SCI02-CHANGE-25. Replay the whole assay roster with the exact
   original reference precision and family risk. Retain all incompatible
   trial identities and prove the exact event order.
+- `GL-W46-SCI02-CHANGE-27` uses GL-W46-SCI02-CHANGE-26. Intersect the
+  entire exact event roster on one shared unit-interval fraction. Prove
+  exact real membership and distinguish narrowed and empty support.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
