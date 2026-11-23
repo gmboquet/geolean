@@ -919,8 +919,7 @@ original fitted fossil count product to that pair's readout likelihoods, and
 uses the resulting positive-normalizer posterior in the four-target bound.
 The exact published report and its `19/20` minimum remain in the conclusion.
 The physical premise is that both fitted trajectories satisfy their matching
-forward terminal enclosures at the registered terminal time. The complete
-root still needs that physical proof and the selected candidate binding.
+forward terminal enclosures at the registered terminal time.
 
 ```sh
 "$LAKE" build +GeoLean.Proof.ControlledStudyCoverage
@@ -928,6 +927,23 @@ root still needs that physical proof and the selected candidate binding.
 ```
 
 [Paired fitted coverage evidence](../release/formal-handoffs/GL-W48-E2E01/local-paired-fitted-coverage.json)
+
+`GeoLean.Proof.ControlledStudyTerminal.checkPair` replays both fitted
+trajectories under the registered FEM forcing and compares their terminal
+enclosures with the original forward rows. It checks the exact time, a
+unique row per history, and the full numerical and forcing radii for both
+coordinates. Use `checked_terminal_coverage` with both checked enclosures
+to discharge the terminal premise on the same paired fit. The retained
+gradual history's replay enclosure does not fit its forward bands. It
+returns a containment refusal. Candidate coverage still needs matching
+physical bounds and the original root request.
+
+```sh
+"$LAKE" build +GeoLean.Proof.ControlledStudyTerminal
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/ControlledStudyTerminal.lean
+```
+
+[Terminal coverage evidence](../release/formal-handoffs/GL-W48-E2E01/local-original-terminal-coverage.json)
 
 ## Original canonical JSON bytes
 
