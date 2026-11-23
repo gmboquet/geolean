@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-07"
+      "GL-W46-SCI02-CHANGE-08"
     ],
-    "exit_evidence": "Conditional disjointness under exact approved specimen, crop and site ancestry, with same-parent crop leakage detected even when individual acquisition and genealogy digests differ.",
-    "procedure": "Add a separately selected typed specimen-ancestry warrant for the original genealogy roster. Bind every entry to its measured acquisition and genealogy roots and retain the registered sample and deposit. Verify that withheld rows have no shared authenticated specimen, image crop parent or site root with fitting, tuned or known exposed sources. Keep opaque genealogy and actual host authentication as explicit premises.",
-    "source": "lean/GeoLean/Validation/AssemblageSpecimenAncestry.lean",
-    "task": "GL-W46-SCI02-CHANGE-08"
+    "exit_evidence": "Admitted exact plan and reference register retaining registered risk, trial classes, separate original stream identities and source/family exclusions. Actual stream observations and calibration arithmetic remain a separate step.",
+    "procedure": "Reopen the two selected calibration plan and register originals from the exact likelihood packet role inventory. Check the original assay and regime, risk, dyadic width and refinement depth; bind the complete unique reference trial, family and genealogy roster and the three original stream pins. Match reference families up to order and refuse observed-family and ancestry aliases.",
+    "source": "lean/GeoLean/Validation/AssemblageReferenceRegistration.lean",
+    "task": "GL-W46-SCI02-CHANGE-09"
   },
   "format": "geolean-local-development-handoff/1",
   "normalized_original_assay_response": {
@@ -430,6 +430,53 @@
       "Prespecified transfer scope, independent shift controls and actual held-out acquisition and calibration originals."
     ],
     "target": "Prove a finite original joint fossil observation likelihood under an adopted latent distribution and registered shared response. Exact classified and unreported calls constrain terminal outcomes; unknown classifications preserve every compatible class. Keep calibration, specimen and holdout authority and transfer premises explicit."
+  },
+  "specimen_ancestry_custody": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.CheckedSpecimenAncestry.original_roster": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.CheckedSpecimenAncestry.withheld_roots_disjoint": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "5d28387989cadb14a7f27d584f30bc490ae5da0a",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageSpecimenAncestry.olean PROJECT/lean/GeoLean/Validation/AssemblageSpecimenAncestry.lean",
+    "compiled_object_sha256": "sha256:f235841d148bf3029cc34ebfe18fb45257f3bfc63609a827b0c6b4b40ad37283",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-07"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:e80808ab705896c5e18be0749c695af569b70f10c95b9a76cc8c7817c5f001da",
+      "diagnostic_sha256": "sha256:6273b76526fb775564dd7316a255dfaa89e60b363f9dfdb1a01fb8b95defe9ef",
+      "new_cases": [
+        "exact original ancestry roster",
+        "shared specimen, crop parent and site",
+        "exposed root",
+        "missing or reordered entry",
+        "foreign register or stale warrant"
+      ],
+      "passed_controls": 69,
+      "printed_audits": 32,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:aeb365ccb0e5dc9f9992d3b1e660d824be74f420f5095c11b5400242878d044f"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageSpecimenAncestry.lean",
+    "source_sha256": "sha256:12eff38563829878df61fa5e58bb8ce9b895fd27f0b4eed9b6fe52b086ada33f",
+    "statement": "The host-selected original ancestry warrant binds the exact adopted register and every ordered acquisition/genealogy entry. The checked withheld specimen, crop-parent and site roots are disjoint from fitting, tuned and exposed roots. This conclusion depends on authentication of the supplied ancestry warrant.",
+    "task": "GL-W46-SCI02-CHANGE-08"
   },
   "task": "GL-W46-SCI02-SCOPE",
   "terminal_observation_compatibility": {
