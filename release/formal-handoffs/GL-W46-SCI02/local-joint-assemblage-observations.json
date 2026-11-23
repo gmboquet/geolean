@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-02"
+      "GL-W46-SCI02-CHANGE-03"
     ],
-    "exit_evidence": "Source-bound conditional likelihood and posterior normalization for both admitted histories, with zero conditioning mass refused and physical calibration/transfer authority still explicit.",
-    "procedure": "Extract normalized latent distribution weights and prior/denominator conditions from the existing exact joint-assemblage packet decoder. Bind each atom to its admitted truth response and prove normalized bounded history likelihoods and posterior mass under the shared fraction. Retain both ordered histories and every original classifier outcome.",
-    "source": "lean/GeoLean/Validation/AssemblageHistoryLikelihood.lean",
-    "task": "GL-W46-SCI02-CHANGE-03"
+    "exit_evidence": "A typed source-bound replay of the exact original packet and every registered evidence role, with reordered, substituted, missing and stale attachments refused.",
+    "procedure": "Require a verifier-selected original replay packet and the complete ordered measured originals for opportunity, reference, taphonomy, classification, history, observation, genealogy, calibration plan and register. Verify pinned byte lengths and digests and rebind each original role to the exact decoded packet before returning its normalized likelihood. Preserve conditional authority.",
+    "source": "lean/GeoLean/Validation/AssemblageObservationOriginals.lean",
+    "task": "GL-W46-SCI02-CHANGE-04"
   },
   "format": "geolean-local-development-handoff/1",
   "normalized_original_assay_response": {
@@ -98,6 +98,102 @@
     "source_sha256": "sha256:7c0f6e5aa1b2d87cb5550d61314041efaa646dae8c653390178d3840ce16d654",
     "statement": "An admitted original assay yields exact nested truth, preserved and recovered masks and two normalized nonnegative terminal laws. Any fraction between zero and one mixes those laws to unit mass with path and observed-event likelihoods in the unit interval. Explicit unreported events and coarsened calls are evaluated under that same law.",
     "task": "GL-W46-SCI02-CHANGE-02"
+  },
+  "normalized_original_history_replay": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.AdmittedAtom.exact_response": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.AdmittedHistory.likelihood_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.AdmittedPacket.normalized_replay": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.decodeAtom_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.decodeHistory_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.decodeReplay_normalized": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.decodeValidPacket_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "096356d244ca3df7dc25664f38f96a58c4d817d7",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageHistoryLikelihood.olean PROJECT/lean/GeoLean/Validation/AssemblageHistoryLikelihood.lean",
+    "compiled_object_sha256": "sha256:107f1abcf859edf853a96916b7f9c21ec7507e3d09bc86aef134e1eaf354f72c",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-02"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:180468dbad74f9e5782a3877176a6c6a611e176083bc8eee59c48c060a2cc9ab",
+      "diagnostic_sha256": "sha256:4add480a68686152f214e64835f4871a476ee3b8e3c4bb510452abe34bcd4b1e",
+      "new_cases": [
+        "positive, negative, unknown and unreported joint observations",
+        "zero conditioning mass",
+        "invalid latent weights or priors",
+        "shared response fraction outside registered support"
+      ],
+      "passed_controls": 25,
+      "printed_audits": 20,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:ae6f24131dc24639b265d379ed09ee99d4fd5e996c49c7184598a35127a8b8a1"
+    },
+    "shared_original_decoder": {
+      "compiled_object_sha256": "sha256:5fa84399fdb51e3509ff3387c9ed5d3a2a7d078d45cc1d770607dfb05fbffa7e",
+      "source": "lean/GeoLean/Validation/AssemblageObservationMass.lean",
+      "source_sha256": "sha256:d235d32d24eb80bae1e55b51df3463b2cb817042fb88d56ffe6825709d7ebac1"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageHistoryLikelihood.lean",
+    "source_sha256": "sha256:658ab3a865b7aff051ca129221ae1d9604efa426ebab1b930591c0044cd8377e",
+    "statement": "Every admitted original latent atom uses an exact truth response. The original history distributions and priors normalize; the decoded shared fraction bounds both history likelihoods. The two ordered posterior masses sum to one under the strictly positive original conditioning event, with the original observed call retained.",
+    "task": "GL-W46-SCI02-CHANGE-03"
   },
   "scope": {
     "contract": "scicert-joint-assemblage-likelihood/0.1",

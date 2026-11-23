@@ -12,7 +12,7 @@ open GeoLean.General.AssemblageLikelihoodSource
 open GeoLean.Wire (Value)
 open GeoLean.Wire.Graph (mapM_some_relation forall2_right)
 
-private theorem array_decoded_member {α : Type} {decode : Value → Option α} {original decoded}
+theorem array_decoded_member {α : Type} {decode : Value → Option α} {original decoded}
     (accepted : GeoLean.Wire.Fields.array? decode original = some decoded) {result : α} (present : result ∈ decoded) :
     ∃ value, decode value = some result := by
   cases original <;> try contradiction
