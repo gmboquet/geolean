@@ -332,7 +332,8 @@ private theorem lookup_world {rs : Rows} (f : Entry → Band) (unique : (rs.map 
         apply nd.1
         rw [← eq]
         exact List.mem_map.mpr ⟨r,later,rfl⟩
-      simpa [List.lookup_cons,ne,Ne.symm ne] using ih nd.2 later
+      have different : (r.1 == head.1) = false := by simp [ne]
+      simpa [List.lookup_cons, different] using ih nd.2 later
 
 theorem hull_member (get : View → Option Band) {rs : Reports} {name : String} {v : View}
     {a e : ℝ} (used : (name,v) ∈ rs) (reported : RatioSound (get v) a e) : RatioSound (allHull get rs) a e := by
@@ -368,6 +369,7 @@ theorem reports_reconstructed (q : Registration) (rows : Rows) (ok : reportInput
     apply congrArg List.sum
     apply List.map_congr_left
     intro r hr
+    dsimp only
     rw [(physicalRow r hr).2.2.2]
   have view : ViewSound (scenario rows p) x z := by
     by_cases positive : 0 < total.1
@@ -401,14 +403,16 @@ theorem reports_reconstructed (q : Registration) (rows : Rows) (ok : reportInput
   have localWorld : RatioSound (worldProbability r.1 (scenario rows p)) ((weight p r : ℝ)*e r.1) z := by
     intro band picked
     by_cases positive : 0 < total.1
-    · have hp : (rows.map (fun row => (row.1,worldBand p total row))).lookup r.1 = some (worldBand p total r) :=
+    · dsimp only [total] at positive
+      have hp : (rows.map (fun row => (row.1,worldBand p total row))).lookup r.1 = some (worldBand p total r) :=
         lookup_world _ unique hr
       have equal : worldBand p total r = band := Option.some.inj (hp.symm.trans
         (by simpa only [worldProbability,scenario,if_pos positive,Option.bind_some] using picked))
       have hz := eb.positive_of_lower positive
       exact ⟨hz,equal ▸ CalibratedPosteriorBounds.selected_probability_encloses rows (weight p) evidence
         (fun row => e row.1) nonnegative (fun row h => (physicalRow row h).1) hz r hr⟩
-    · by_cases zero : total.2 = 0
+    · dsimp only [total] at positive
+      by_cases zero : (weightedBand rows (weight p) evidence).2 = 0
       · have dead : (none : Option Band) = some band := by
           simpa only [worldProbability,scenario,if_neg positive,if_pos zero,Option.bind_none] using picked
         cases dead

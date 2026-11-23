@@ -2191,8 +2191,8 @@
     "lean/GeoLean/UQ/CoupledChronologyMixture.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledChronologyMixture.lean",
       "upstream_sha256": "eeb30c837a1d7acd18326bd94555071502dea15da253f9bbddb84c9b05de4121",
-      "standalone_sha256": "7071e251c3d410c0f7ae39b29a5ccdeb753bfb2763f404b3d03dd65fb52d6b1f",
-      "adaptation": "Use the pinned Lean Boolean conjunction equivalence."
+      "standalone_sha256": "849323ece80f4af8145ab5a3b2410adc8d3004193ed40c3f92ad8339ece90f6c",
+      "adaptation": "Use the pinned Lean Boolean conjunction equivalence. Select the exact named prior and normalize the guarded world masses."
     },
     "lean/GeoLean/UQ/CoupledChronologyOriginals.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledChronologyOriginals.lean",
@@ -2202,8 +2202,8 @@
     "lean/GeoLean/UQ/CoupledChronologyPosteriorLaw.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledChronologyPosteriorLaw.lean",
       "upstream_sha256": "6338555687921efa8acb7caf77d23d9df6ab8c1a343a9baa4c3bef64fb41269a",
-      "standalone_sha256": "932b6ebf20500c93f74541c84dd538f27c909819ef01a9c842d3b60fc386289c",
-      "adaptation": "Use the pinned Lean Boolean conjunction equivalence."
+      "standalone_sha256": "6209ef54029c89867913a8bff9a5b01af667316668e37e8a4d18526eb52d6673",
+      "adaptation": "Use the pinned Lean Boolean conjunction equivalence. Keep original world identity, exact normalizer guards and continuous posterior scope in the labelled law."
     },
     "lean/GeoLean/UQ/CoupledChronologyPredictiveMeasure.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledChronologyPredictiveMeasure.lean",

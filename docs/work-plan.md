@@ -2646,7 +2646,9 @@ formal consumers and preserve original theorem statements and provenance.
   original chart and instrument selection in the calibrated joint law.
 - `GL-W45-SCI01-CHANGE-02G` uses GL-W45-SCI01-CHANGE-02F. Restore
   the original shared-clock integrals on the registered lag windows.
-- `GL-W45-SCI01-CHANGE-02` uses GL-W45-SCI01-CHANGE-02G. Tie the
+- `GL-W45-SCI01-CHANGE-02H` uses GL-W45-SCI01-CHANGE-02G. Rebuild
+  the original jointly normalized chronology mixture and named prior law.
+- `GL-W45-SCI01-CHANGE-02` uses GL-W45-SCI01-CHANGE-02H. Tie the
   projection to the original labelled mixture, prior and clock pair.
 
 - `GL-W45-SCI01-APPROXIMATION-ARITHMETIC` uses GL-W45-SCI01-CHANGE-01.
