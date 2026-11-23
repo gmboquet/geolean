@@ -1,12 +1,17 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-FRONTIER-SHOT-ACCOUNTING"
+      "GL-W44-LANG01-FRONTIER-CHANGE-02",
+      "GL-W44-LANG01-FRONTIER-CHANGE-03",
+      "GL-W44-LANG01-FRONTIER-CHANGE-04",
+      "GL-W44-LANG01-FRONTIER-CHANGE-05",
+      "GL-W44-LANG01-FRONTIER-CHANGE-06",
+      "GL-W44-LANG01-FRONTIER-CHANGE-08"
     ],
-    "exit_evidence": "Original-byte replay preserves ideal propensity, actual shot accounting, and the selected preparation and comparison original.",
-    "procedure": "Bind the canonical ideal claim source and the separately decoded request, complete empirical ledger and typed independent exact reference.",
-    "source": "lean/GeoLean/Statistics/FrontierQubitSource.lean",
-    "task": "GL-W44-LANG01-FRONTIER-CHANGE-08"
+    "exit_evidence": "The exact analytical positive and adverse original outcomes check through the standalone native paths.",
+    "procedure": "Bind exact original candidate and separately calculated reference evidence for all admitted frontier routes, retaining derived model meaning, initial and law scope, temporal or static authority, and independent qubit matrix/shot examples.",
+    "source": "tests/lean/accept/FrontierClaims.lean",
+    "task": "GL-W44-LANG01-FRONTIER-CHANGE-09"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -1527,6 +1532,47 @@
     "source_sha256": "sha256:10701f878e9d9bb045779d6edb86db776216068da8bfd28c8bc0a88fb8edfcab",
     "statement": "The paired selected originals share exact primal and approximation identity, derivative variable, normalization, dimensions, notion, effects and domain. Both source-derived derivative values agree with the independently retained native reference. Forward and derivative inequalities consume distinct original limits on the real domain.",
     "task": "GL-W44-LANG01-FRONTIER-CHANGE-03"
+  },
+  "frontier_original_ideal_qubit_and_empirical_ledger": {
+    "audit": {
+      "GeoLean.Statistics.FrontierQubitSource.Certificate.original_claim_and_ledger": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.FrontierQubitSource.Certificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.FrontierQubitSource.Pair.reference_retains_ideal_scope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "2484d207305544c9a8285f21a02c012662c9ce2d",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44FrontierQubitSource.olean PROJECT/lean/GeoLean/Statistics/FrontierQubitSource.lean",
+    "compiled_object_sha256": "sha256:8b6be997e3a776180e7d4d190911374126d46c19bb5c4fd1cc0125af98182f22",
+    "depends_on": [
+      "GL-W44-LANG01-FRONTIER-SHOT-ACCOUNTING"
+    ],
+    "source": "lean/GeoLean/Statistics/FrontierQubitSource.lean",
+    "source_sha256": "sha256:43fe6f7250786b295eed82821a8a2ebb881554467551162f0ff95a21bdfe8dc9",
+    "statement": "Original request, canonical claim bytes, exact ideal probabilities and separate empirical roster/denominators are admitted together. Independent reference producers may use equivalent normalized density or Bloch representations. Their mathematical instruments and targets stay identical, and fresh preparation digests cannot recur across paired ledgers. The bound authority remains ideal instrument scope.",
+    "task": "GL-W44-LANG01-FRONTIER-CHANGE-08"
   },
   "frontier_original_inference_and_diagnostics": {
     "audit": {

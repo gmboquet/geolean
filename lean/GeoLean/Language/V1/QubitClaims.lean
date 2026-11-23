@@ -86,7 +86,7 @@ private def identifier (qualified : Bool) : Bool → List Char → Bool
     if qualified && c == '.' then identifier qualified true rest
     else (identifierStart c || ('0' ≤ c && c ≤ '9')) && identifier qualified false rest
 
-private def Initial.toState (i : Initial) : Option BlochVector := do
+def Initial.toState (i : Initial) : Option BlochVector := do
   let state ← match i with
     | .bloch v => some v
     | .density m => if m.trace == 1 then some (ofDensity m) else none

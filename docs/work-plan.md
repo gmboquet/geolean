@@ -2440,8 +2440,11 @@ formal consumers and preserve original theorem statements and provenance.
   Every original outcome retains its count. Exact bounded denominators
   distinguish acceptance, conditional, joint and unconditional rates.
 - `GL-W44-LANG01-FRONTIER-CHANGE-08` uses FRONTIER-SHOT-ACCOUNTING.
-  Decode the source, full ledger and independent instrument reference
-  with the same selected mathematical scope.
+  Reopen the canonical ideal claim, native probabilities and separate
+  complete shot ledger under its registered independent reference.
+- `GL-W44-LANG01-FRONTIER-CHANGE-09` uses FRONTIER-CHANGE-02 through
+  FRONTIER-CHANGE-06 and FRONTIER-CHANGE-08. Record exact primary and
+  independent original fixtures for all admitted method families.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
