@@ -2337,9 +2337,13 @@ formal consumers and preserve original theorem statements and provenance.
   INFERENCE-CHANGE-06 and INFERENCE-CHANGE-13. Nine exact original results
   and one descriptive diagnostic replay with six scoped mathematical
   witnesses and sixteen original-document refusals.
-- `GL-W44-LANG01-INFERENCE-CHANGE-17` uses INFERENCE-CHANGE-14. Replay
-  supported observational, held-out predictive, dependent pooling and
-  point-null or equivalence results from exact originals.
+- `GL-W44-LANG01-INFERENCE-CHANGE-17` uses INFERENCE-CHANGE-14.
+  Seven original results retain supported and protected predictive
+  outcomes, signed dependent pooling, and four hypothesis verdicts.
+  Thirteen controls reject changed roles, risk and authority.
+- `GL-W44-LANG01-INFERENCE-CHANGE-18` uses INFERENCE-CHANGE-15. Verify
+  the original met, adverse and unresolved optimization results and
+  exact fixed, adaptive and declined streaming evidence.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

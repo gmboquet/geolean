@@ -150,6 +150,7 @@ inductive Failure where
   | resultRejected
   | resultRequestMismatch
   | resultProfileMismatch
+  | nativeProfileMismatch
   deriving DecidableEq, Repr
 
 def replayRequest (requestBytes : List UInt8) (limits : Limits) : Except Failure (RequestCertificate requestBytes limits) :=
@@ -219,6 +220,16 @@ def replayResult {Profile : Type} (decode : Value → Option (ResultPacket Profi
       if profile : corresponds packet.profile request.selected then .ok ⟨packet, decoded, exact, profile⟩
       else .error .resultProfileMismatch
     else .error .resultRequestMismatch
+
+/-- Match the admitted report to the separately reconstructed native projection. -/
+def ResultCertificate.bindProfile {Profile : Type} [DecidableEq Profile]
+    {decode : Value → Option (ResultPacket Profile)} {corresponds : Profile → Request → Prop}
+    {requestBytes bytes : List UInt8} {limits : Limits}
+    {request : RequestCertificate requestBytes limits} (certificate : ResultCertificate decode corresponds request bytes)
+    (expected : Profile) :
+    Except Failure {checked : ResultCertificate decode corresponds request bytes // checked.packet.profile = expected} :=
+  if same : certificate.packet.profile = expected then .ok ⟨certificate, same⟩
+  else .error .nativeProfileMismatch
 
 theorem ResultCertificate.original_document {Profile : Type} {decode : Value → Option (ResultPacket Profile)}
     {corresponds : Profile → Request → Prop} {requestBytes bytes : List UInt8} {limits : Limits}

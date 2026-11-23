@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-INFERENCE-CHANGE-14"
+      "GL-W44-LANG01-INFERENCE-CHANGE-15"
     ],
-    "exit_evidence": "Native originals retain the declared outcomes and refuse changed populations, rosters, use of fit sources and invented equivalence.",
-    "procedure": "Create original observational, predictive, pooled and equivalence results. Reconstruct exact supported scores, protected evaluation roles, signed complete pooling under one law, and registered null or equivalence decisions.",
-    "source": "tests/lean/accept/InferenceEvidenceSource.lean",
-    "task": "GL-W44-LANG01-INFERENCE-CHANGE-17"
+    "exit_evidence": "Original, numerical and adverse controls retain exact finite window, cutoff, whole-domain evidence and authority.",
+    "procedure": "Verify exact original optimization and window cases. Give met, adverse and unresolved search exact reference proofs and replay fixed, registered and declined stream scope against its original total trace.",
+    "source": "tests/lean/accept/InferenceSearchSource.lean",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-18"
   },
   "fixed_and_stopped_continuous_originals": {
     "audit": {
@@ -467,6 +467,57 @@
     "source_sha256": "sha256:5f533a19f5b28cd419225f69855d9846d737189ae1134c940bd74373674d4a48",
     "statement": "A complete ordered study roster retains unique enrollment, original scientific genealogy, normalized weights and exact common-target or signed transported alignment. Missing studies use the original fallback. Signed affine images and the shared finite weighted enclosure prove the pooled interval. The probability theorem requires one exact dependence law and the exact registered threats. Shared threats are charged once under their authorized marginal bounds.",
     "task": "GL-W44-LANG01-INFERENCE-CHANGE-08"
+  },
+  "inference_evidence_original_controls": {
+    "audit": {
+      "GeoLean.InferenceEvidenceSourceFixture.bounded_observation_preserves_its_exact_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.InferenceEvidenceSourceFixture.original_comparisons_keep_four_distinct_outcomes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.InferenceEvidenceSourceFixture.original_predictive_score_retains_independent_evaluation_roles": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.InferenceEvidenceSourceFixture.pooled_original_keeps_signed_rows_fallback_and_one_risk_charge": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "47be1f1a6db4f349f20dd94a1492fdfd23cc593e",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44InferenceEvidenceFixture.olean tests/lean/accept/InferenceEvidenceSource.lean",
+    "depends_on": [
+      "GL-W44-LANG01-INFERENCE-CHANGE-14"
+    ],
+    "diagnostic_sha256": "sha256:362e22f907a65707bf0110614ddb3d8efb3dc707181f20e4bf6b1d523974729a",
+    "object_sha256": "sha256:fa64e01fbbdc745a968f203b706e17cc9965375c03cce61e36c1c5b3e6e6f4b4",
+    "scope": "Seven original request and result pairs and one exact native binding pass. Sixty new original artifacts and three reused mathematical law, event and warrant originals reproduce supported observation and predictive loss, exact held-out roles, signed pooled interval [1/80,79/80] with full missing weight and one shared 1/20 charge, and four distinct registered hypothesis outcomes. Thirteen typed controls reject substituted support, fitting and calibration as evaluation, duplicate studies, changed genealogy, risk and unsupported equivalence.",
+    "source": "tests/lean/accept/InferenceEvidenceSource.lean",
+    "source_sha256": "sha256:81509e8a933735b051a76170137483aba599c838ae94ca76c645f642c8037ed8",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-17"
   },
   "inference_exact_finite_conditioning": {
     "audit": {
