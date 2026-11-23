@@ -2855,9 +2855,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-A04-CHANGE-05` uses GL-W46-A04-CHANGE-04. The exact
   original study and release retain every prospective trial, and reject
   calibration or forecast reuse of observed payloads.
-- `GL-W46-A04-CHANGE-06` uses GL-W46-A04-CHANGE-05. Bind the
-  separately selected original physical transfer to the same candidate,
-  exact target, and correction radius.
+- `GL-W46-A04-CHANGE-06` uses GL-W46-A04-CHANGE-05. The exact
+  independent physical transfer supplies the scoped correction radius.
+- `GL-W46-A04-CHANGE-07` uses GL-W46-A04-CHANGE-06. Reopen the
+  selected original empirical risk, event and witness documents on
+  the study's same joint law.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
