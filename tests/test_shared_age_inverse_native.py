@@ -99,12 +99,14 @@ def candidate_files(tmp_path):
     return tmp_path / "original-inputs.json", inventory, request
 
 
-def render(files, *, expected=None, request=None, proof_request=None):
+def render(files, *, expected=None, request=None, proof_request=None,
+           forward_inventory=None, expected_forward_inventory=None):
     path, inventory, selected = files
     original = canonical(inventory)
     path.write_bytes(original)
     return render_candidate(path, expected or raw_digest(original), request or selected,
-                            budget=Budget(), proof_request=proof_request)
+                            budget=Budget(), proof_request=proof_request, forward_inventory=forward_inventory,
+                            expected_forward_inventory=expected_forward_inventory)
 
 
 @pytest.fixture
@@ -265,3 +267,114 @@ def test_prepared_request_matches_the_measured_length_of_an_available_original(r
     with pytest.raises(VerificationError) as failure:
         render(files, proof_request=request_path, request=raw_digest(changed))
     assert failure.value.code == "INVERSE_REQUEST_ORIGINAL"
+
+
+@pytest.fixture
+def forward_pair(request_files):
+    files, request_path = request_files
+    inverse_path, inverse, _ = files
+    inverse["exact_discrete_output"] = "1/12"
+    root = inverse_path.parent / "forward"
+    root.mkdir()
+    request = decode(request_path.read_bytes())
+    roles = request["shared_study"]["raw_byte_pairs"]
+    forward_files, pins = {}, {}
+    for role, peer in roles.items():
+        inverse_role = peer.removeprefix("inverse.")
+        original = inverse["files"][inverse_role]
+        raw = (inverse_path.parent / original["path"]).read_bytes()
+        name = f"{role}.json"
+        (root / name).write_bytes(raw)
+        pins[inverse_role] = raw_digest(raw)
+        forward_files[role] = {"path": name, "bytes": len(raw), "sha256": pins[inverse_role]}
+    for role in ("source", "publication"):
+        name = f"{role}.json"
+        (root / name).write_bytes(b"{}")
+        forward_files[role] = {"path": name, "bytes": 2, "sha256": raw_digest(b"{}")}
+    return files, request_path, root / "forward-original-inputs.json", {
+        "format": "scicert-e2e-forward-original-publication/1",
+        "proof_request_sha256": request["shared_study"]["forward_proof_request"]["sha256"],
+        "files": forward_files,
+        "inverse_original_pins": pins,
+        "requested_fem_bounds": {"discreteOutput": inverse["exact_discrete_output"]},
+    }
+
+
+def render_shared_study(pair, *, expected=None):
+    files, request_path, forward_path, forward = pair
+    raw = canonical(forward)
+    forward_path.write_bytes(raw)
+    return render(files, proof_request=request_path, forward_inventory=forward_path,
+                  expected_forward_inventory=expected or raw_digest(raw))
+
+
+def test_paired_forward_uses_the_same_four_originals(forward_pair):
+    source, measured = render_shared_study(forward_pair)
+    files, request_path, _, forward = forward_pair
+    assert (source, measured) == render(files, proof_request=request_path)
+    paired = forward["inverse_original_pins"]
+    assert {role: measured[role] for role in paired} == paired
+
+
+def test_paired_replay_records_the_exact_forward_selection(forward_pair, monkeypatch):
+    (path, inventory, request_sha256), request_path, forward_path, forward = forward_pair
+    raw, forward_raw = canonical(inventory), canonical(forward)
+    path.write_bytes(raw)
+    forward_path.write_bytes(forward_raw)
+    monkeypatch.setattr(shared_age_inverse_native, "check_owned_source", lambda *args, **kwargs: {})
+    report = shared_age_inverse_native.replay(
+        path, raw_digest(raw), request_sha256, None, path.parent / "Proof.lean",
+        proof_request=request_path, forward_inventory=forward_path, expected_forward_inventory=raw_digest(forward_raw),
+    )
+    assert report["proof_request_roles_checked"]
+    assert report["shared_study_originals"] == {
+        "forward_inventory_sha256": raw_digest(forward_raw),
+        "paired_inputs": forward["inverse_original_pins"],
+    }
+
+
+@pytest.mark.parametrize(
+    ("change", "code"),
+    [
+        ("inventory", "INVERSE_FORWARD_INVENTORY"),
+        ("forward_request", "INVERSE_FORWARD_REQUEST"),
+        ("foreign_protocol", "INVERSE_FORWARD_ORIGINAL"),
+        ("changed_report_bytes", "INVERSE_FORWARD_ORIGINAL"),
+        ("file_length", "INVERSE_FORWARD_ORIGINAL"),
+        ("path", "INVERSE_INPUT_PATH"),
+        ("functional", "INVERSE_FORWARD_FEM_OUTPUT"),
+    ],
+)
+def test_paired_forward_rejects_changed_shared_originals(forward_pair, change, code):
+    _, _, path, forward = forward_pair
+    expected = None
+    if change == "inventory":
+        expected = raw_digest(b"stale forward selection")
+    elif change == "forward_request":
+        forward["proof_request_sha256"] = raw_digest(b"foreign forward request")
+    elif change == "foreign_protocol":
+        pin = raw_digest(b"separately selected execution protocol")
+        forward["files"]["execution"]["sha256"] = forward["inverse_original_pins"]["protocol"] = pin
+    elif change == "changed_report_bytes":
+        original = path.parent / forward["files"]["numerical"]["path"]
+        raw = original.read_bytes()
+        original.write_bytes(raw[:-1] + (b" " if raw.endswith(b"\n") else b"\n"))
+    elif change == "file_length":
+        forward["files"]["registration"]["bytes"] += 1
+    elif change == "path":
+        forward["files"]["request"]["path"] = "../request.json"
+    else:
+        forward["requested_fem_bounds"]["discreteOutput"] = "1/6"
+    with pytest.raises(VerificationError) as failure:
+        render_shared_study(forward_pair, expected=expected)
+    assert failure.value.code == code
+
+
+def test_forward_inventory_requires_both_the_pin_and_original_request(forward_pair):
+    files, request_path, forward_path, _ = forward_pair
+    with pytest.raises(VerificationError) as failure:
+        render(files, proof_request=request_path, forward_inventory=forward_path)
+    assert failure.value.code == "INVERSE_FORWARD_SELECTION"
+    with pytest.raises(VerificationError) as failure:
+        render(files, forward_inventory=forward_path, expected_forward_inventory=REQUEST_SHA256)
+    assert failure.value.code == "INVERSE_FORWARD_REQUEST"

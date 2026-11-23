@@ -922,6 +922,8 @@ published under another role when the original bytes are identical.
 python3 tools/replay_e2e_inverse_inputs.py \
   --inventory /path/to/geolean-original-inputs.json --inventory-sha256 "$INVENTORY_SHA256" \
   --proof-request /path/to/PROOF-REQUEST-E2E-INVERSE-UQ.shared-study.json \
+  --forward-inventory /path/to/forward-original-inputs.json \
+  --forward-inventory-sha256 "$FORWARD_INVENTORY_SHA256" \
   --request-sha256 "$PROOF_REQUEST_SHA256" --bundle /path/to/environment \
   --expected "$ENVIRONMENT_SHA256" --destination /path/to/new/inverse-replay
 ```
@@ -930,8 +932,11 @@ The request check compares its model, target, theorem and wire versions to
 the inverse proof profile. It checks every declared publication path,
 available original digest and byte count, and the registered order of the
 histories and their cell files. The digest-only route is available for
-local development. Shared-study qualification also requires the matching
-forward originals and the upstream proof handoffs.
+local development. The forward selector verifies the linked forward
+request and matches both copies of the original execution protocol, FEM
+report, separate FEM request and forcing registration byte for byte. The
+replay receipt retains the forward inventory and four source digests.
+Shared-study qualification also uses the upstream proof handoffs.
 
 The driver measures each original file, checks the protocol, FEM packet,
 identification and posterior identities, and reads the age witnesses

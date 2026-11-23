@@ -18,6 +18,10 @@ INVENTORY_FORMAT = "scicert-e2e-shared-age-original-inputs/1"
 INVERSE_REPORT_FORMAT = "scicert-e2e-shared-age-inverse-uq/1"
 ALIGNMENT_FORMAT = "scicert-e2e-shared-bp-acquisition-alignment/8"
 FORCING_FORMAT = "scicert-e2e-upstream-fem-forcing/2"
+_FORWARD_FORMAT = "scicert-e2e-forward-original-publication/1"
+_SHARED_ROLES = {
+    "execution": "protocol", "numerical": "numerical", "request": "fem_request", "registration": "registration",
+}
 _INVERSE_DOCUMENTS = (
     "protocol", "alignment", "numerical", "fem_request", "registration",
     "affine_source", "base_trajectory", "base_publication", "chronology",
@@ -74,6 +78,16 @@ def _read(path, limit):
     return raw
 
 
+def _artifact_path(root, original, role):
+    require(type(original) is str and len(original) <= 512 and all(
+        re.fullmatch(r"[A-Za-z0-9_.-]+", part) and part not in (".", "..")
+        for part in original.split("/")
+    ), "INVERSE_INPUT_PATH", role)
+    resolved = (root / PurePosixPath(original)).resolve()
+    require(resolved.is_relative_to(root), "INVERSE_INPUT_PATH", role)
+    return resolved
+
+
 def _request_original(path, expected, limits):
     raw = _read(Path(path), min(256 * 1024, limits.bytes))
     require(raw_digest(raw) == _sha256(expected), "INVERSE_PROOF_REQUEST", "original request digest")
@@ -123,6 +137,44 @@ def _match_request_roles(request, files, histories):
     return selected_sizes
 
 
+def _match_forward_originals(path, expected, request, documents, measured, exact_output, budget):
+    limits = budget.limits
+    shared = request.get("shared_study") if request is not None else None
+    require(type(shared) is dict and shared.get("required_protocol") == "forward.execution"
+            and shared.get("theorem_scope") == "GeoLean.Historical.SharedStudyIdentification.SameOriginals"
+            and shared.get("raw_byte_pairs") == {key: f"inverse.{value}" for key, value in _SHARED_ROLES.items()}
+            and shared.get("independent_host_pins") == list(_SHARED_ROLES.values()),
+            "INVERSE_FORWARD_REQUEST")
+    linked = shared.get("forward_proof_request")
+    require(type(linked) is dict, "INVERSE_FORWARD_REQUEST")
+    request_pin = _sha256(linked.get("sha256"))
+    path = Path(path)
+    raw = _read(path, min(256 * 1024, limits.bytes))
+    require(raw_digest(raw) == _sha256(expected), "INVERSE_FORWARD_INVENTORY")
+    forward = decode(raw, limits)
+    require(type(forward) is dict and forward.get("format") == _FORWARD_FORMAT, "INVERSE_FORWARD_INVENTORY")
+    require(forward.get("proof_request_sha256") == request_pin, "INVERSE_FORWARD_REQUEST")
+    files = forward.get("files")
+    require(type(files) is dict and files.keys() == {"source", "publication", *_SHARED_ROLES},
+            "INVERSE_FORWARD_ROLES")
+    pins = {role: measured[role] for role in _SHARED_ROLES.values()}
+    require(forward.get("inverse_original_pins") == pins, "INVERSE_FORWARD_ORIGINAL")
+    bounds = forward.get("requested_fem_bounds")
+    require(type(bounds) is dict and bounds.get("discreteOutput") == exact_output, "INVERSE_FORWARD_FEM_OUTPUT")
+    root = path.parent.resolve()
+    remaining = min(_MAX_SOURCE, limits.bytes) - len(raw)
+    for forward_role, inverse_role in _SHARED_ROLES.items():
+        entry = _object(files[forward_role], ("path", "sha256", "bytes"))
+        original = documents[inverse_role]
+        require(entry["sha256"] == pins[inverse_role] and type(entry["bytes"]) is int
+                and entry["bytes"] == len(original), "INVERSE_FORWARD_ORIGINAL", forward_role)
+        selected = _artifact_path(root, entry["path"], f"forward.{forward_role}")
+        found = _read(selected, min(remaining, len(original)))
+        require(found == original, "INVERSE_FORWARD_ORIGINAL", forward_role)
+        remaining -= len(found)
+        budget.tick()
+
+
 def _inventory(path, expected, expected_request, budget, request):
     limits = budget.limits
     raw = _read(path, min(256 * 1024, limits.bytes))
@@ -149,18 +201,12 @@ def _inventory(path, expected, expected_request, budget, request):
         nonlocal available
         record = _object(entry, ("path", "sha256"))
         original = record["path"]
-        require(type(original) is str and len(original) <= 512 and all(
-            re.fullmatch(r"[A-Za-z0-9_.-]+", part) and part not in (".", "..")
-            for part in original.split("/")
-        ), "INVERSE_INPUT_PATH", role)
-        name = PurePosixPath(original)
-        if name not in read_files:
-            resolved = (root / name).resolve()
-            require(resolved.is_relative_to(root), "INVERSE_INPUT_PATH", role)
+        resolved = _artifact_path(root, original, role)
+        if original not in read_files:
             contents = _read(resolved, available)
-            read_files[name] = contents, raw_digest(contents)
+            read_files[original] = contents, raw_digest(contents)
             available -= len(contents)
-        contents, pin = read_files[name]
+        contents, pin = read_files[original]
         require(pin == _sha256(record["sha256"]), "INVERSE_ARTIFACT_DIGEST", role)
         require(role not in sizes or len(contents) == sizes[role], "INVERSE_REQUEST_ORIGINAL", role)
         measured[role] = pin
@@ -242,11 +288,16 @@ def _source_bytes(name, raw):
     return f"def {name} : List UInt8 := List.flatten [\n  {values}]\n"
 
 
-def render_candidate(inventory, expected, expected_request, *, budget, proof_request=None):
+def render_candidate(inventory, expected, expected_request, *, budget, proof_request=None,
+                     forward_inventory=None, expected_forward_inventory=None):
     """Measure the file inventory and generate an exact input proposition."""
     limits = budget.limits
+    require((forward_inventory is None) == (expected_forward_inventory is None), "INVERSE_FORWARD_SELECTION")
+    require(forward_inventory is None or proof_request is not None, "INVERSE_FORWARD_REQUEST")
     request = _request_original(proof_request, expected_request, limits) if proof_request is not None else None
     doc, originals, output, measured = _inventory(Path(inventory), expected, expected_request, budget, request)
+    if forward_inventory is not None:
+        _match_forward_originals(forward_inventory, expected_forward_inventory, request, doc, measured, output, budget)
     _verify_custody(*(doc[key] for key in (
         "numerical", "fem_request", "registration", "affine_source", "base_trajectory",
     )), limits)
@@ -368,10 +419,14 @@ end SharedAgeCandidateInput
     return source, measured
 
 
-def replay(inventory, expected, expected_request, installation, proof_source, *, budget=None, proof_request=None):
+def replay(inventory, expected, expected_request, installation, proof_source, *, budget=None, proof_request=None,
+           forward_inventory=None, expected_forward_inventory=None):
     """Prove the same candidate's original report and retain its audited object."""
     budget = budget or Budget()
-    source, measured = render_candidate(inventory, expected, expected_request, budget=budget, proof_request=proof_request)
+    source, measured = render_candidate(
+        inventory, expected, expected_request, budget=budget, proof_request=proof_request,
+        forward_inventory=forward_inventory, expected_forward_inventory=expected_forward_inventory,
+    )
     evidence = check_owned_source(
         installation, (MODULE,), (MODULE + ".replay_sound",),
         ("SharedAgeCandidateInput.accepted", THEOREM), source, proof_source, budget,
@@ -379,7 +434,7 @@ def replay(inventory, expected, expected_request, installation, proof_source, *,
                  Path(__file__).with_name("registered_fem_native.py")),
         source_limit=min(_MAX_SOURCE, budget.limits.bytes),
     )
-    return {
+    report = {
         "format": "geolean-shared-age-original-publication-replay/1",
         "inventory_sha256": expected,
         "proof_request_sha256": expected_request,
@@ -388,3 +443,9 @@ def replay(inventory, expected, expected_request, installation, proof_source, *,
         **({"proof_request_roles_checked": True} if proof_request is not None else {}),
         "kernel_evidence": evidence,
     }
+    if forward_inventory is not None:
+        report["shared_study_originals"] = {
+            "forward_inventory_sha256": expected_forward_inventory,
+            "paired_inputs": {role: measured[role] for role in _SHARED_ROLES.values()},
+        }
+    return report
