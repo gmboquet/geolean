@@ -1155,6 +1155,7 @@ envelope bytes with the historical `scicert-core/0.2` domain.
 ```sh
 "$LAKE" build +GeoLean.Wire.Graph.ConfirmedRoot
 "$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/ConfirmedGraph.lean
+"$LAKE" env lean -j 1 --tstack=65536 release/formal-handoffs/GL-W03-A01/CanonicalGraphCompatibility.lean
 ```
 
 The fixture reconstructs the eight pinned W03 packets byte for byte and
@@ -1164,6 +1165,9 @@ cover incorrect references, a stale object digest, an unreachable object,
 a missing object, a duplicate digest, and a cycle. The confirmation covers
 the graph envelope and the selected root's dependencies. The packet's
 scientific claim and any detached attachment bytes have their own checks.
+The cyclic wire case is refused by GeoLean's root witness check. The
+retained SciCert transcript reports a hash mismatch for the same packet.
+[W03 formal handoff](../release/formal-handoffs/GL-W03-A01/confirmed-graph-handoff.json)
 
 ## Original composed proof programs
 
@@ -1238,6 +1242,12 @@ The audited asymmetric and non-dominant variants have squared residuals of
 upper bound of `1/2`. The audit records the original and changed packet
 and request digests, the upstream CSR proof and the compiled declarations.
 [Scoped W09 audit](../release/formal-handoffs/GL-W09-A01/local-scoped-audit.json)
+· [W09 formal handoff](../release/formal-handoffs/GL-W09-A01/spd-residual-handoff.json)
+
+The W08 handoff replays the signed IEEE and exact CSR fixtures and checks
+that the CSR is read from the same original value admitted by W02. Its
+record includes the signed words, exact rational values and input digests.
+[W08 formal handoff](../release/formal-handoffs/GL-W08-A01/exact-arrays-handoff.json)
 
 The development command resolves the archived inverse inputs and checks
 the forward publication on the exact same execution protocol. It refuses

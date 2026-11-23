@@ -200,8 +200,8 @@ formal consumers and preserve original theorem statements and provenance.
   from the archived receipt and selected root. The original-source replay
   audits `circularContextRetained` and `checkedCircularSource`.
   `GL-W07-A01-AUDIT` records the exact signatures, selected compiler and
-  imports, receipt outcomes, and measured object preimages. Formal handoff
-  still depends on `GL-W03-A01-HANDOFF`.
+  imports, receipt outcomes, and measured object preimages. The W07 handoff
+  must check compatibility with the published `GL-W03-A01-HANDOFF`.
 - `GL-W02-A01` binds the original strict JSON bytes, canonical output, and
   exact digest preimages. Lean replays the pinned canonical values and
   malformed packets. GeoLean's file reader and in-memory codec agree on
@@ -218,10 +218,12 @@ formal consumers and preserve original theorem statements and provenance.
   closure to the original bytes. The order theorem preserves the checked
   dependency schedule, resolved entries, and verdict when object storage
   order changes. `GL-W03-A01-AUDIT` records the exact signatures, fixture
-  object, and measured preimages against the pinned W02 audit. The W03
-  handoff must check compatibility with the published W02 handoff.
+  object, and measured preimages against the pinned W02 audit.
+  `GL-W03-A01-HANDOFF` proves the confirmed packet uses the same original
+  document as W02 and supplies the replay to `GEOLEAN-IN-W03-A01`.
   Host qualification remains open.
   [Typed graph replay](../release/formal-handoffs/GL-W03-A01/local-confirmed-graph.json)
+  · [W03 formal handoff](../release/formal-handoffs/GL-W03-A01/confirmed-graph-handoff.json)
   · [Replay procedure](proof-environment.md#original-typed-object-graphs)
 - `GL-W04-A01-SCOPE` selects the legacy 0.2 term wire and its `v1` operator
   registry. `GL-W04-A01-CHANGE-01` proves `decodeTerm_accepts_iff`. The
@@ -2494,8 +2496,10 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W08-A01-AUDIT` records six exact Lean signatures, five positive
   fixture declarations, and ten adverse declarations. It binds the
   proof objects, selected imports, and compiler to the replay sources.
-  The W08 handoff must check compatibility with the published
-  `GL-W02-A01-HANDOFF`.
+  `GL-W08-A01-HANDOFF` proves the CSR comes from the same admitted original
+  document as W02 and publishes the exact IEEE and CSR fixture identities
+  for `GEOLEAN-IN-W08-A01`.
+  [W08 formal handoff](../release/formal-handoffs/GL-W08-A01/exact-arrays-handoff.json)
 - `GL-W09-A01` through `GL-W12-A01` have a typed method replay across 14
   legacy rules. The macOS and offline Linux runs matched all 84 cases and
   their hash requests, including a case with a deliberately incorrect
@@ -2518,8 +2522,11 @@ formal consumers and preserve original theorem statements and provenance.
   the failed premise for each changed-input pair. The asymmetric and
   non-dominant controls each satisfy the original residual limit.
   `GL-W09-A01-AUDIT` records the compiled signatures, imports and named
-  axioms. The formal handoff still needs `GL-W08-A01-HANDOFF`.
+  axioms. `GL-W09-A01-HANDOFF` pins the original-request CSR proof to the
+  published W08 decoder and gives `GEOLEAN-IN-W09-A01` the exact fixed-system
+  proof and replay evidence.
   [Scoped W09 audit](../release/formal-handoffs/GL-W09-A01/local-scoped-audit.json)
+  · [W09 formal handoff](../release/formal-handoffs/GL-W09-A01/spd-residual-handoff.json)
 - `GL-W11-A01` has a fresh kernel proof for the fixed 16-draw product
   Bernoulli coverage and controls for stale parameters and tail witnesses.
   `GL-W12-A01` has a fresh kernel proof of the retained Taylor lower bound

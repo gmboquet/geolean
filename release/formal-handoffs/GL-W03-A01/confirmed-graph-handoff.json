@@ -1,0 +1,390 @@
+{
+  "actual_replay_outcome": {
+    "additional_controls": {
+      "equal_rank_siblings": "same dependency schedule after reversing the stored objects",
+      "resolved_internal_cycle": "refused at the original-byte structural checker before hashing",
+      "stale_unselected_object": {
+        "outcome": "hashMismatch",
+        "wire_sha256": "sha256:33581df663e96711cf828366394d1f3720b081a7ada000719a2504b53d01a5e5"
+      }
+    },
+    "dependency_order": [
+      "sha256:ddf491f9216eaaed8bc746c667cca322a0bd2f0a79358c393060c181dc00759f",
+      "sha256:5e01cb9c4f816ef28d70289dc705f57f1facd7cf7cab1aeaf4bf7e540f5ad6ad"
+    ],
+    "fixture_declarations_compiled": 11,
+    "retained_wire_cases": {
+      "changed-object-bytes": {
+        "geolean_outcome": "hashMismatch",
+        "retained_scicert_diagnostic": "HASH_MISMATCH",
+        "wire_sha256": "sha256:304afea6581bb084a867fba9063bd09a2dea6af36ba6874ccea9378a9015085b"
+      },
+      "cyclic-wire-hash": {
+        "geolean_outcome": "rootWitness",
+        "retained_scicert_diagnostic": "HASH_MISMATCH",
+        "wire_sha256": "sha256:aa4a5eed9b9603374247a21371c1bf8475339e770b9fe4a8c318f913098ee69b"
+      },
+      "duplicate-object": {
+        "geolean_outcome": "inventory",
+        "retained_scicert_diagnostic": "DUPLICATE_OBJECT",
+        "wire_sha256": "sha256:44dcb0e82851178f1a97d2d4bc932a15d6adfb2d7606e125295a3552770e4036"
+      },
+      "missing-reference": {
+        "geolean_outcome": "rootWitness",
+        "retained_scicert_diagnostic": "MISSING_REFERENCE",
+        "wire_sha256": "sha256:27eb402e8e13af84b24ec226db6e1cd888576cf261d0395b927ffeeb47682d4d"
+      },
+      "original": {
+        "geolean_outcome": "accepted",
+        "wire_sha256": "sha256:b6c039e65f07397981f9577ce4b3b03cff8ce19fe493219fe62f65b4b0dfdc5b"
+      },
+      "reordered": {
+        "geolean_outcome": "accepted",
+        "wire_sha256": "sha256:1f51f8849cbe06a9bd2b584cf67b3398b6e746abd138017fcf1a5e500c5caf83"
+      },
+      "unreachable-object": {
+        "geolean_outcome": "inventory",
+        "retained_scicert_diagnostic": "UNREACHABLE_OBJECT",
+        "wire_sha256": "sha256:ae36009dbafce5a842a07bc0d1a9f744012a7d1dddd372f6148d8a45e5afeba8"
+      },
+      "wrong-reference-kind": {
+        "geolean_outcome": "rootWitness",
+        "retained_scicert_diagnostic": "REFERENCE_TYPE",
+        "wire_sha256": "sha256:36e95a1ec0b40b600a3e2c27d1dff45b024a34334b417287a1451eab0020b47d"
+      }
+    }
+  },
+  "compiler_import_environment_and_object_identity": {
+    "bundle_manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+    "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_lock": {
+      "path": "lake-manifest.json",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "selected_imports_sha256": {
+      "GeoLean/Wire/CanonicalCompleteness": "sha256:c5846499005ac65d8e70648455da35a77eec3932f3eff17359c38fea68316212",
+      "GeoLean/Wire/CanonicalRuntime": "sha256:462d31afcc2ac4e0ece54feccc1591dd0d64334e852f5092104a85c6e991f77e",
+      "GeoLean/Wire/CanonicalSource": "sha256:2a910ca2b36d9debe68a66bea3ccf723abbd7bf0a0240786626c50eef12d0d8a",
+      "GeoLean/Wire/Graph/ConfirmedRoot": "sha256:b2aab9cef4501c70d55c8cf01aaa70c86378dbd81012c9993cc8404216242e5e",
+      "GeoLean/Wire/Graph/EnvelopeCodec": "sha256:6d0775c9f2585a7b4a9f70dcaddea4e7fba30746a1552364fbdfd6309051152b",
+      "GeoLean/Wire/Graph/GeneratedView": "sha256:bad61a5180c41cc28fa3c08d5aff3f49f888ddfaa8ed0ee4a0d198e0f16964d7",
+      "GeoLean/Wire/Graph/GraphView": "sha256:72b086acc187b39728c0eec0f1ceca52865e7d175461641c631ca1e12f74262d",
+      "GeoLean/Wire/Graph/ReferenceBinding": "sha256:af52255f6ab66856cbdcc788e92688a8a5584c74d38968acf413518f4e2f846c"
+    },
+    "toolchain": {
+      "path": "lean-toolchain",
+      "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    }
+  },
+  "consumer_task": "GEOLEAN-IN-W03-A01",
+  "depends_on": [
+    "GL-W03-A01-AUDIT",
+    "GL-W02-A01-HANDOFF"
+  ],
+  "exact_proposition_and_remaining_premises": {
+    "declaration_signatures": {
+      "GeoLean.Wire.Graph.ConfirmedRoot.source": "GeoLean.Wire.Graph.ConfirmedRoot.source {hash : List UInt8 \u2192 String} {bytes : List UInt8} {limits : GeoLean.Wire.Limits}\n  {selector : GeoLean.Wire.Graph.RootSelector} {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : \u2115}\n  (root : GeoLean.Wire.Graph.ConfirmedRoot hash bytes limits selector inventory depth) :\n  GeoLean.Wire.Graph.decodePacketBytes bytes limits = Except.ok root.view.packet \u2227\n    GeoLean.Wire.Graph.InventoryConditions root.view.packet inventory \u2227\n      GeoLean.Wire.Graph.AdmissibleRoot root.view.packet selector depth \u2227\n        List.mapM (GeoLean.Wire.Graph.resolve root.view.packet.objects) root.view.order =\n            Option.some root.view.entries \u2227\n          GeoLean.Wire.Graph.ObjectsHashBound hash root.view.packet.objects",
+      "GeoLean.Wire.Graph.checkOrderedPacketRoot_complete": "GeoLean.Wire.Graph.checkOrderedPacketRoot_complete {bytes : List UInt8} {limits : GeoLean.Wire.Limits}\n  {selector : GeoLean.Wire.Graph.RootSelector} {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : \u2115}\n  {packet : GeoLean.Wire.Graph.Packet} (decoded : GeoLean.Wire.Graph.decodePacketBytes bytes limits = Except.ok packet)\n  (inventoryValid : GeoLean.Wire.Graph.InventoryConditions packet inventory)\n  (valid : GeoLean.Wire.Graph.AdmissibleRoot packet selector depth) :\n  \u2203 view, GeoLean.Wire.Graph.checkOrderedPacketRoot bytes limits selector inventory depth = Except.ok view",
+      "GeoLean.Wire.Graph.checkOrderedPacketRoot_permuted": "GeoLean.Wire.Graph.checkOrderedPacketRoot_permuted {bytes otherBytes : List UInt8} {limits : GeoLean.Wire.Limits}\n  {selector : GeoLean.Wire.Graph.RootSelector} {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : \u2115}\n  {packet : GeoLean.Wire.Graph.Packet} {objects : List GeoLean.Wire.Graph.Entry}\n  (original : GeoLean.Wire.Graph.decodePacketBytes bytes limits = Except.ok packet)\n  (reordered :\n    GeoLean.Wire.Graph.decodePacketBytes otherBytes limits =\n      Except.ok { objects := objects, roots := packet.roots, attachments := packet.attachments })\n  (permutation : packet.objects.Perm objects) :\n  Except.map (fun view => (view.order, view.entries, view.requests))\n      (GeoLean.Wire.Graph.checkOrderedPacketRoot bytes limits selector inventory depth) =\n    Except.map (fun view => (view.order, view.entries, view.requests))\n      (GeoLean.Wire.Graph.checkOrderedPacketRoot otherBytes limits selector inventory depth)",
+      "GeoLean.Wire.Graph.checkOrderedPacketRoot_sound": "GeoLean.Wire.Graph.checkOrderedPacketRoot_sound {bytes : List UInt8} {limits : GeoLean.Wire.Limits}\n  {selector : GeoLean.Wire.Graph.RootSelector} {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : \u2115}\n  {view : GeoLean.Wire.Graph.RootView}\n  (checked : GeoLean.Wire.Graph.checkOrderedPacketRoot bytes limits selector inventory depth = Except.ok view) :\n  \u2203 witness, GeoLean.Wire.Graph.checkPacketRoot bytes limits selector inventory witness depth = Except.ok view",
+      "GeoLean.Wire.Graph.confirmPacketRoot_complete": "GeoLean.Wire.Graph.confirmPacketRoot_complete {hash : List UInt8 \u2192 String} {bytes : List UInt8}\n  {limits : GeoLean.Wire.Limits} {selector : GeoLean.Wire.Graph.RootSelector}\n  {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : \u2115} {packet : GeoLean.Wire.Graph.Packet}\n  (decoded : GeoLean.Wire.Graph.decodePacketBytes bytes limits = Except.ok packet)\n  (inventoryValid : GeoLean.Wire.Graph.InventoryConditions packet inventory)\n  (valid : GeoLean.Wire.Graph.AdmissibleRoot packet selector depth)\n  (hashes : GeoLean.Wire.Graph.ObjectsHashBound hash packet.objects) :\n  \u2203 root, GeoLean.Wire.Graph.confirmPacketRoot hash bytes limits selector inventory depth = Except.ok root",
+      "GeoLean.Wire.Graph.confirmPacketRoot_permuted": "GeoLean.Wire.Graph.confirmPacketRoot_permuted {hash : List UInt8 \u2192 String} {bytes otherBytes : List UInt8}\n  {limits : GeoLean.Wire.Limits} {selector : GeoLean.Wire.Graph.RootSelector}\n  {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : \u2115} {packet : GeoLean.Wire.Graph.Packet}\n  {objects : List GeoLean.Wire.Graph.Entry}\n  (original : GeoLean.Wire.Graph.decodePacketBytes bytes limits = Except.ok packet)\n  (reordered :\n    GeoLean.Wire.Graph.decodePacketBytes otherBytes limits =\n      Except.ok { objects := objects, roots := packet.roots, attachments := packet.attachments })\n  (permutation : packet.objects.Perm objects) :\n  Except.map (fun root => (root.view.order, root.view.entries, root.view.requests))\n      (GeoLean.Wire.Graph.confirmPacketRoot hash bytes limits selector inventory depth) =\n    Except.map (fun root => (root.view.order, root.view.entries, root.view.requests))\n      (GeoLean.Wire.Graph.confirmPacketRoot hash otherBytes limits selector inventory depth)"
+    },
+    "remaining_premises": [
+      "Declared root selector, inventory and bounded graph depth.",
+      "Hash confirmation requires the verifier's SHA-256 on the full canonical object preimages."
+    ],
+    "scope": "The proved root binds the original bytes, inventory, typed closure and every measured object hash. Permuting the input object entries preserves the selected dependency order, resolved entries and verdict."
+  },
+  "fixture_and_command": {
+    "build_commands": [
+      "lake build +GeoLean.Wire.CanonicalSource +GeoLean.Wire.Graph.ConfirmedRoot"
+    ],
+    "replays": [
+      {
+        "command": "lake env lean -j 1 --tstack=65536 -o ConfirmedGraph.olean tests/lean/accept/ConfirmedGraph.lean",
+        "fixture": {
+          "path": "tests/lean/accept/ConfirmedGraph.lean",
+          "sha256": "sha256:45b160297e43d8aa47900e606de71da10a61a369c190b4dde44b8121a770ef71"
+        },
+        "object_sha256": "sha256:40a8ce8979cd866d111f72b48e00a178b94ad0c7f28da882f6856c4df3dcf66d"
+      },
+      {
+        "command": "lake env lean -j 1 --tstack=65536 -o CanonicalGraphCompatibility.olean release/formal-handoffs/GL-W03-A01/CanonicalGraphCompatibility.lean",
+        "fixture": {
+          "path": "release/formal-handoffs/GL-W03-A01/CanonicalGraphCompatibility.lean",
+          "sha256": "sha256:516570548ff2e98d03bd1b34a3411d7de95766e6447b2f520d16a0c8023c93c0"
+        },
+        "object_sha256": "sha256:4f6aca5bd99c24aadccd962fee9cd7975d17220495aabc3ae9360dd67355ef4b"
+      }
+    ]
+  },
+  "format": "geolean-w03-confirmed-graph-handoff/1",
+  "geolean_source_revision_and_proof_input": {
+    "revision": "b08c9fc51c75309db7ce652619cbd9cedee2f08a",
+    "scoped_audit_record": {
+      "path": "release/formal-handoffs/GL-W03-A01/local-confirmed-graph.json",
+      "sha256": "sha256:1daff343b23ee4049bd9caa7f4d26e34af3fdb06521e72dbf17e375e80b7f3bd"
+    },
+    "source_and_input_sha256": {
+      "lean/GeoLean/Wire/CanonicalCompleteness.lean": "sha256:776c173eecc145569b001d48054d20ebcc0ebeeb6451e9b86e2bbaffed7f8513",
+      "lean/GeoLean/Wire/CanonicalRuntime.lean": "sha256:c237b397807fd32ed97a5c58e7bca810c6e82cc13f945088ce85a96d7b3e0588",
+      "lean/GeoLean/Wire/CanonicalSource.lean": "sha256:e4238d765b43b051d70a2b2f4995852877cf348839e62ac825c8a9b0de64f82b",
+      "lean/GeoLean/Wire/Graph/ConfirmedRoot.lean": "sha256:00b88b144724befbd83a93289c449e4e21c158f53dfe7db4daee8d7c2f1af39e",
+      "lean/GeoLean/Wire/Graph/EnvelopeCodec.lean": "sha256:81e31542e23bfbc21a47df0db5b48e005e2b8248023b7652320508aae9596542",
+      "lean/GeoLean/Wire/Graph/GeneratedView.lean": "sha256:6666f7c8cadfc185c2b2f2037fa10f17f6e32e2c615394e25a7196e814dbfdb9",
+      "lean/GeoLean/Wire/Graph/GraphView.lean": "sha256:01b1f7c5be9c08fde7a205146c82c235e9575d72589519d8ef156139c4801316",
+      "lean/GeoLean/Wire/Graph/ReferenceBinding.lean": "sha256:c60b263857378e72ded1cfb0ef9d0ccb08a41e3a1de8e8b594278aa928382f8e",
+      "release/formal-handoffs/GL-W03-A01/CanonicalGraphCompatibility.lean": "sha256:516570548ff2e98d03bd1b34a3411d7de95766e6447b2f520d16a0c8023c93c0",
+      "tests/fixtures/graph_confirmation/changed-object-bytes.json": "sha256:304afea6581bb084a867fba9063bd09a2dea6af36ba6874ccea9378a9015085b",
+      "tests/fixtures/graph_confirmation/changed-space-object.json": "sha256:332b61e32a4e3b8429cedfb7fe1cd76150b36bbb6c27a510f5ef319d0c30c8c4",
+      "tests/fixtures/graph_confirmation/changed-vector-object.json": "sha256:92f9468970b3cdd217bc2a8a99182e42c794ab231198fd449b43fb0fbd7f1183",
+      "tests/fixtures/graph_confirmation/cyclic-wire-hash.json": "sha256:aa4a5eed9b9603374247a21371c1bf8475339e770b9fe4a8c318f913098ee69b",
+      "tests/fixtures/graph_confirmation/duplicate-object.json": "sha256:44dcb0e82851178f1a97d2d4bc932a15d6adfb2d7606e125295a3552770e4036",
+      "tests/fixtures/graph_confirmation/missing-reference.json": "sha256:27eb402e8e13af84b24ec226db6e1cd888576cf261d0395b927ffeeb47682d4d",
+      "tests/fixtures/graph_confirmation/original.json": "sha256:b6c039e65f07397981f9577ce4b3b03cff8ce19fe493219fe62f65b4b0dfdc5b",
+      "tests/fixtures/graph_confirmation/reordered.json": "sha256:1f51f8849cbe06a9bd2b584cf67b3398b6e746abd138017fcf1a5e500c5caf83",
+      "tests/fixtures/graph_confirmation/space-object.json": "sha256:798562ca6719fce169fd520dad49d94d3acbab95afb6dc4802d4726dc1af0f7e",
+      "tests/fixtures/graph_confirmation/stale-unselected-object.json": "sha256:33581df663e96711cf828366394d1f3720b081a7ada000719a2504b53d01a5e5",
+      "tests/fixtures/graph_confirmation/unreachable-object.json": "sha256:ae36009dbafce5a842a07bc0d1a9f744012a7d1dddd372f6148d8a45e5afeba8",
+      "tests/fixtures/graph_confirmation/vector-object.json": "sha256:47d82bb03ad0d6ec3ea803df2ce2f1f256a73d3e3aa5688b417d0762c8dcbf5b",
+      "tests/fixtures/graph_confirmation/wrong-reference-kind.json": "sha256:36e95a1ec0b40b600a3e2c27d1dff45b024a34334b417287a1451eab0020b47d",
+      "tests/lean/accept/ConfirmedGraph.lean": "sha256:45b160297e43d8aa47900e606de71da10a61a369c190b4dde44b8121a770ef71"
+    }
+  },
+  "input_and_request_identity": {
+    "hash_domain": "scicert-core/0.2",
+    "independently_measured_object_preimages": {
+      "tests/fixtures/graph_confirmation/changed-space-object.json": "sha256:a18962a6f3a76d2d270f4197eb937e26340f2f8cd92ecb014df9b4b5a5eb4cd4",
+      "tests/fixtures/graph_confirmation/changed-vector-object.json": "sha256:8a2bed3f1d0d430bc97045667dfc0475b40488c998872566602c6c44b9f2c1fb",
+      "tests/fixtures/graph_confirmation/space-object.json": "sha256:ddf491f9216eaaed8bc746c667cca322a0bd2f0a79358c393060c181dc00759f",
+      "tests/fixtures/graph_confirmation/vector-object.json": "sha256:5e01cb9c4f816ef28d70289dc705f57f1facd7cf7cab1aeaf4bf7e540f5ad6ad"
+    },
+    "protocol": "scicert-bundle/0.2",
+    "retained_scicert_candidate_projection": {
+      "build_digest": "sha256:e770e78a2aecbd87550412d9721bb1adfbb1bf0ba64688d7fa9143910340c8a4",
+      "registry_digest": "sha256:168af0d4ab850bdd26d0318d1e296375a7b298470259c30aea43ef93876790ef",
+      "source_digest": "sha256:e770e78a2aecbd87550412d9721bb1adfbb1bf0ba64688d7fa9143910340c8a4"
+    },
+    "retained_scicert_source_revision": "70bedd863f9854d7c922280b2efc7a35a4ca5fca",
+    "retained_scicert_transcript": {
+      "path": "release/typed-object-graph-replay.json",
+      "sha256": "sha256:1a7ffe323af02f0a39c49493baef7eebcc0a9712fa6568fce5ef3b3c71154d16"
+    },
+    "wire_sha256": {
+      "changed-object-bytes": "sha256:304afea6581bb084a867fba9063bd09a2dea6af36ba6874ccea9378a9015085b",
+      "cyclic-wire-hash": "sha256:aa4a5eed9b9603374247a21371c1bf8475339e770b9fe4a8c318f913098ee69b",
+      "duplicate-object": "sha256:44dcb0e82851178f1a97d2d4bc932a15d6adfb2d7606e125295a3552770e4036",
+      "missing-reference": "sha256:27eb402e8e13af84b24ec226db6e1cd888576cf261d0395b927ffeeb47682d4d",
+      "original": "sha256:b6c039e65f07397981f9577ce4b3b03cff8ce19fe493219fe62f65b4b0dfdc5b",
+      "reordered": "sha256:1f51f8849cbe06a9bd2b584cf67b3398b6e746abd138017fcf1a5e500c5caf83",
+      "unreachable-object": "sha256:ae36009dbafce5a842a07bc0d1a9f744012a7d1dddd372f6148d8a45e5afeba8",
+      "wrong-reference-kind": "sha256:36e95a1ec0b40b600a3e2c27d1dff45b024a34334b417287a1451eab0020b47d"
+    }
+  },
+  "known_limits": [
+    "Standalone GeoLean evidence is scoped to the retained formal profile and fixtures.",
+    "SciCert intake, host approval, installed replay and cross-platform qualification remain deferred.",
+    "Graph confirmation establishes packet, inventory, dependency and digest identity. Scientific claims and detached scientific evidence remain separate."
+  ],
+  "named_axiom_audit": {
+    "exported": {
+      "GeoLean.Wire.Graph.ConfirmedRoot.source": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Wire.Graph.checkOrderedPacketRoot_complete": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Wire.Graph.checkOrderedPacketRoot_permuted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Wire.Graph.checkOrderedPacketRoot_sound": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Wire.Graph.confirmPacketRoot_complete": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Wire.Graph.confirmPacketRoot_permuted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "fixture": {
+      "GeoLean.ConfirmedGraphFixture.changed_object_bytes_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConfirmedGraphFixture.cyclic_wire_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConfirmedGraphFixture.duplicate_object_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConfirmedGraphFixture.independent_siblings_have_one_schedule": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConfirmedGraphFixture.missing_reference_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConfirmedGraphFixture.resolved_cycle_refused_before_hashing": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConfirmedGraphFixture.retained_graph": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConfirmedGraphFixture.retained_reverse_graph": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConfirmedGraphFixture.stale_unselected_object_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConfirmedGraphFixture.unreachable_object_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConfirmedGraphFixture.wrong_reference_kind_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "upstream_compatibility": {
+      "GeoLean.ConfirmedGraphHandoff.canonical_source_packet": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "requirement_or_profile": {
+    "check": "W03-A01",
+    "formal_scope": "Prove role-checked resolved object graph and ordered derivation semantics.",
+    "manifest": {
+      "path": "provenance/scicert-formal-task-handoffs.json",
+      "sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e"
+    },
+    "requirement": "Validate kinds, hashes, reachability, missing refs and cycles; object ordering cannot alter outcomes.",
+    "requirement_record": {
+      "path": "provenance/scicert-plan/release/work-items.json",
+      "sha256": "sha256:62c59ac1bb1393c4a88ec29a2ef56cb65605a54496230e4b11f1a0b0f9a31850"
+    }
+  },
+  "task": "GL-W03-A01-HANDOFF",
+  "upstream_handoff": {
+    "compatibility_proof": {
+      "declaration": "GeoLean.ConfirmedGraphHandoff.canonical_source_packet",
+      "replay": {
+        "command": "lake env lean -j 1 --tstack=65536 -o CanonicalGraphCompatibility.olean release/formal-handoffs/GL-W03-A01/CanonicalGraphCompatibility.lean",
+        "fixture": {
+          "path": "release/formal-handoffs/GL-W03-A01/CanonicalGraphCompatibility.lean",
+          "sha256": "sha256:516570548ff2e98d03bd1b34a3411d7de95766e6447b2f520d16a0c8023c93c0"
+        },
+        "object_sha256": "sha256:4f6aca5bd99c24aadccd962fee9cd7975d17220495aabc3ae9360dd67355ef4b"
+      },
+      "scope": "The graph packet normalizes the same original value admitted by W02, with every declared graph digest bound to its measured preimage."
+    },
+    "producer_revision": "e70bd6788bac31b502dae24d6838b71052ddf11b",
+    "producer_task": "GL-W02-A01-HANDOFF",
+    "record": {
+      "path": "release/formal-handoffs/GL-W02-A01/canonical-source-handoff.json",
+      "sha256": "sha256:03bb178fccdbc86823d7fceea1816a6b4e35644690c05abb2f0b5edfbe18f3ea"
+    },
+    "same_import_objects": {
+      "GeoLean/Wire/CanonicalCompleteness": "sha256:c5846499005ac65d8e70648455da35a77eec3932f3eff17359c38fea68316212",
+      "GeoLean/Wire/CanonicalRuntime": "sha256:462d31afcc2ac4e0ece54feccc1591dd0d64334e852f5092104a85c6e991f77e",
+      "GeoLean/Wire/CanonicalSource": "sha256:2a910ca2b36d9debe68a66bea3ccf723abbd7bf0a0240786626c50eef12d0d8a",
+      "GeoLean/Wire/Graph/EnvelopeCodec": "sha256:6d0775c9f2585a7b4a9f70dcaddea4e7fba30746a1552364fbdfd6309051152b"
+    }
+  }
+}
