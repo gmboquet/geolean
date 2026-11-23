@@ -548,11 +548,12 @@
   "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
   "continuation": {
     "depends_on": [
-      "GL-W45-A03-PARTITIONED-SCOPE"
+      "GL-W45-A03-PARTITIONED-CHANGE-01"
     ],
-    "exit_evidence": "One source-indexed claim and matching typed outcome for the verifier-owned proof.",
-    "procedure": "Prove the selected replay has the decoded original documents and exact law/model/request identities, the whole-domain bounds and feasible law, and optimality conditional on a zero gap.",
-    "task": "GL-W45-A03-PARTITIONED-CHANGE-01"
+    "exit_evidence": "Public guarded replay with per-input checked source and object identities, original model cohort, and exact refusal codes.",
+    "procedure": "Add an exact partitioned profile through the guarded Python proof interface. Require independently selected request and candidate pins, measure all original files, use only owned generated Lean templates and retain exact typed adverse outcomes.",
+    "source": "geolean/core/uq_guarded_native.py",
+    "task": "GL-W45-A03-PARTITIONED-CHANGE-02"
   },
   "environment_scope": "The recorded historical Darwin arm64 dependency bundle supplies this development replay.",
   "environment_sha256": "sha256:27c46e639bbea4bc75a97b06ca8652c8309efa9a1e62b6e6cad687c22157b407",
@@ -639,6 +640,47 @@
       "Actual independently selected proof environment and named upstream formal deliveries."
     ],
     "task": "GL-W45-A03-PARTITIONED-SCOPE"
+  },
+  "partitioned_named_guarded_claim": {
+    "audit": {
+      "GeoLean.UQ.PartitionedDualGuard.certificate_claim": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PartitionedDualGuard.selected_claim": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PartitionedDualGuard.selected_refusal": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f1b8aae044f885aaaa9d661497807772089f3c35",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W45PartitionedDualGuard.olean PROJECT/lean/GeoLean/UQ/PartitionedDualGuard.lean",
+    "compiled_object_sha256": "sha256:8bfd92f730a03aa797686c1d85ed94570980cebfcc5d42923b8edfd6105cc28b",
+    "depends_on": [
+      "GL-W45-A03-PARTITIONED-SCOPE"
+    ],
+    "source": "lean/GeoLean/UQ/PartitionedDualGuard.lean",
+    "source_sha256": "sha256:1ae466e784dd4255d0f8d9c771911f868942389f24a344edc9ab0b0fa385cde3",
+    "statement": "A checked original replay establishes the individually decoded inputs, approved original pins, same model and moment scope, all-law and expanded upper bounds, gap ceiling and attained feasible value. Global optimality is conditional on the verified zero gap. The refusal theorem identifies the exact typed error of the same original replay.",
+    "task": "GL-W45-A03-PARTITIONED-CHANGE-01"
   },
   "proof_environment": {
     "external_tcb": [

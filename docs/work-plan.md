@@ -2613,8 +2613,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-A03-PARTITIONED-SCOPE` builds on the partitioned W45-A02
   proof and existing guarded replay. Select the profile, exact request and
   candidate independently. Retain the registered moment and model inputs.
-- `GL-W45-A03-PARTITIONED-CHANGE-01` uses PARTITIONED-SCOPE. Derive one
-  named original-byte claim for the verified scope and preserve typed refusal.
+- `GL-W45-A03-PARTITIONED-CHANGE-01` uses PARTITIONED-SCOPE. Named
+  accepted and refusal claims bind the original bytes and premises and keep
+  attainment conditional on the checked gap.
+- `GL-W45-A03-PARTITIONED-CHANGE-02` uses PARTITIONED-CHANGE-01. Expose
+  the selected request and candidate through the owned guarded replay.
+
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
   readings under its declared model. The fixtures warrant the point `4`
