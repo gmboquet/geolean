@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-GAIN-CHANGE-03"
+      "GL-W44-LANG01-GAIN-CHANGE-04"
     ],
-    "exit_evidence": "A complete assessed comparison keeps physically disjoint confirmation and separate external evidence, and an incorrect favorable statement is bounded under the exact admitted law.",
-    "procedure": "Bind the independent protected confirmation to the same checkpoints, evaluator and quality criteria. Connect its declared lawful sampling and stopping to the old conditional shared-history risk theorem.",
-    "source": "lean/GeoLean/Statistics/MeasuredGainConfirmation.lean",
-    "task": "GL-W44-LANG01-GAIN-CHANGE-04"
+    "exit_evidence": "Only independent approved original evidence with all qualified steps can select the exact new checkpoint. Reward reuse and a trial result alone cannot authorize the update.",
+    "procedure": "Preserve the formal validity, reward, measured improvement and checkpoint update as separately evidenced results. Link a permitted reward to the original completed, unwithdrawn journal row and enforce active predecessor and exact rollback.",
+    "source": "lean/GeoLean/Statistics/MeasuredGainPromotion.lean",
+    "task": "GL-W44-LANG01-GAIN-CHANGE-05"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -4057,6 +4057,56 @@
     "source_sha256": "sha256:8e7a55e9404ccf4af4701c59261080afadaa5fdd80b5ddd2276351ad51454ab6",
     "task": "GL-W44-LANG01-TRACE-LOCAL-AUDIT",
     "typed_refusals": 31
+  },
+  "measured_gain_fresh_confirmation_and_conditional_risk": {
+    "audit": {
+      "GeoLean.Statistics.MeasuredGain.ConditionalMeaning.false_favorable_bounded": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.ConditionalMeaning.observed_result_has_all_required_axes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.Confirmation.disjoint_physical_blocks": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.Confirmation.fresh_inputs": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "30d1b954a925b5521719145cf05c36dc2c098407",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44MeasuredGainConfirmation.olean PROJECT/lean/GeoLean/Statistics/MeasuredGainConfirmation.lean",
+    "compiled_object_sha256": "sha256:4ed8b19d868b2e5650ff69db875207d27581832ed38a3ebf0bdb8cbbfa798f96",
+    "depends_on": [
+      "GL-W44-LANG01-GAIN-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Statistics/MeasuredGainConfirmation.lean",
+    "source_sha256": "sha256:ebf2eae77ee59f05dbc0d3b324b4c5a08a7e28144a2d1971e965976a27184b72",
+    "statement": "Independent confirmation preserves exact checkpoint, protocol, evaluator, metric, platform, budget and registered criteria, while requiring new physical blocks and protected observations after the recorded discovery release. Fixed and registered selection retain their exact original rule. Under the selected shared history law and honest evidence model, a favorable statement with any failed metric is bounded by the native journal's conditional family limit.",
+    "task": "GL-W44-LANG01-GAIN-CHANGE-04"
   },
   "measured_gain_matched_original_scope": {
     "audit": {
