@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI01-CHANGE-11"
+      "GL-W46-SCI01-CHANGE-12"
     ],
-    "exit_evidence": "Exact registered dated observations or typed unresolved absences, ready for the conditional material-age projection.",
-    "procedure": "Open only the original date bodies admitted by the checked manifest. Match each specimen, location, calibration and mechanism, the authenticated availability time and the full registered calibration-mode roster.",
-    "source": "lean/GeoLean/Validation/DatedControlReading.lean",
-    "task": "GL-W46-SCI01-CHANGE-12"
+    "exit_evidence": "Verified original-by-mode material-age bounds and an unresolved result for absent dates.",
+    "procedure": "Join each admitted reading mode to the checked calibration alternative by exact name and curve. Apply the authorized calendar axis and that mode's laboratory, reservoir and systematic intervals. Preserve each material-age alternative and explicit absence for the later mechanism comparison.",
+    "source": "lean/GeoLean/Validation/DatedControlProjection.lean",
+    "task": "GL-W46-SCI01-CHANGE-13"
   },
   "deposition_mechanism": {
     "audit": {
@@ -177,6 +177,48 @@
     "source_sha256": "sha256:87d5ceea5c16b0327eddc8e322c8f8f52815956990c91c4f4cd5cfb380daefa5",
     "statement": "The exact signed prospective study fixes the archived history, epoch authorization, named contacts and each control's location, specimen, calibration, mechanism, shared group and authority. Independent specimen identities are disjoint from fitting, calibration, hypothesis-tuned and prior specimens.",
     "task": "GL-W46-SCI01-CHANGE-07"
+  },
+  "original_dated_control_reading": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.DatePermit.independent_time": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.VerifiedDate.registered_mode": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "17bbf5a3d087cacee8b0807024d1e0a934d252f2",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlReading.olean PROJECT/lean/GeoLean/Validation/DatedControlReading.lean",
+    "compiled_object_sha256": "sha256:5a1933ad47cd8a82f978db89e402496ea777ee18408dd6d25800c62d2183a1b7",
+    "contract": "geolean-dated-control-reading/1",
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-11"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:9f6a7b7c84ac1258901bc6cc22f09355c929487b7d24a6e717eba3fafeea69d9",
+      "diagnostic_sha256": "sha256:1f19623623e8f6b383a402da89cdabfd934fb947b1343e656492a152f934e23d",
+      "passed_acceptances": 2,
+      "passed_refusals": 17,
+      "scope": "Publicly admitted synthetic date documents. Acceptance retains reordered alternatives, a point interval and an explicit absence. Controls exercise source and role substitution, missing and unexpected bodies, clock and axis drift, omitted and duplicated alternatives, swapped curve identity and reversed bounds.",
+      "source": "tests/lean/accept/DatedControlReading.lean",
+      "source_sha256": "sha256:54c8b9a292ea737751651d12c0b1baea7231f609cbbad1a9b2316718777a55a3"
+    },
+    "source": "lean/GeoLean/Validation/DatedControlReading.lean",
+    "source_sha256": "sha256:9067dad499b8f7fc6639988b710cc1b72014fd9fae17f435de597ad88daf904c",
+    "statement": "The selected permit identifies one full registered control and its admitted manifest entry. Each supplied original must match the manifest digest and size, study, specimen, role, location, calibration and mechanism, and the authenticated availability time. The authorized axis and every named curve alternative are retained, with ordered closed intervals. A manifest absence yields a typed unresolved reading.",
+    "task": "GL-W46-SCI01-CHANGE-12"
   },
   "original_dated_control_release": {
     "audit": {
