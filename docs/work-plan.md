@@ -3185,8 +3185,13 @@ formal consumers and preserve original theorem statements and provenance.
   outcomes, and the independent specimen and calibration premises.
   [Development handoff](../release/formal-handoffs/GL-W46-SCI02/local-joint-assemblage-observations.json)
 - `GL-W46-SCI02-CHANGE-01` uses GL-W46-SCI02-SCOPE. Prove exact
-  terminal-call compatibility and the compatible path sum. Check that
-  unknown and unreported calls preserve their different meanings.
+  terminal-call compatibility and the admitted path sum. The positive
+  and adverse fixtures distinguish negative, unreported and unknown
+  observations and check their exact likelihoods at one shared fraction.
+- `GL-W46-SCI02-CHANGE-02` uses GL-W46-SCI02-CHANGE-01. Extract the
+  physical preservation and recovery subset order and both normalized
+  endmember laws from the original assay. Prove their registered
+  convex mixture is a normalized terminal response.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
