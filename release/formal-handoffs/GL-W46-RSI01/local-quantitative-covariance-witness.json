@@ -1,0 +1,33 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W46-RSI01-SCOPE"
+    ],
+    "exit_evidence": "A focused rational factorization producer preserving current bounded input and singular cases.",
+    "procedure": "Construct finite exact-rational unit lower and diagonal factors using the current bounded Schur elimination. Preserve zero pivots only when the coupling row and column are zero, and construct a deterministic null-vector candidate by unit triangular back substitution.",
+    "task": "GL-W46-RSI01-CHANGE-01"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "scope": {
+    "contract": "geolean-quantitative-covariance-witness/1",
+    "method": "Reconstruct rational LDL factors from the same original symmetric covariance matrix. Check the factor, its nonnegative pivots and structural identities independently. Use positive pivots for positive definiteness. For a zero pivot, produce and verify a nonzero null direction without inversion.",
+    "owner_source": "lean/GeoLean/Validation/QuantitativeValidationSource.lean",
+    "predecessors": {
+      "lean/GeoLean/Validation/QuantitativeValidationSource.lean": {
+        "declarations": [
+          "covariance_nonnegative",
+          "covariance_positive",
+          "covariance_null_direction",
+          "Covariance.MathMeaning"
+        ],
+        "sha256": "sha256:91d5ad9e2b151ecbdf0685abd7a94bd4866a59b41897a8985fe06d7e560ef374"
+      }
+    },
+    "remaining_domain_inputs": [
+      "An independently selected original measurement covariance and its intended operator and physical population.",
+      "Adopted empirical evidence that the declared covariance describes those measurements under the selected joint law."
+    ],
+    "target": "Every covariance accepted by the bounded native quantitative validation decoder retains an exact checked factorization and a real semidefinite interpretation."
+  },
+  "task": "GL-W46-RSI01-SCOPE"
+}

@@ -2887,6 +2887,14 @@ formal consumers and preserve original theorem statements and provenance.
   justified risk, physical and covariance premises. Retain the separate
   original real negative-control replay and its adverse decision.
 
+- `GL-W46-RSI01-SCOPE` selects exact rational covariance witnesses at the
+  native quantitative validation entry point. A singular covariance has
+  a separately checked nonzero null direction.
+  [Development handoff](../release/formal-handoffs/GL-W46-RSI01/local-quantitative-covariance-witness.json)
+- `GL-W46-RSI01-CHANGE-01` uses GL-W46-RSI01-SCOPE. Produce unit lower
+  and diagonal factors from bounded input. Retain zero pivots explicitly
+  and construct a proposed null direction without division at zero.
+
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
   readings under its declared model. The fixtures warrant the point `4`
