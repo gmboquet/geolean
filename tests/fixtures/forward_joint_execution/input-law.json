@@ -1,0 +1,1 @@
+{"assumptions":["same-joint-law"],"format":"scicert-uq-source-artifact/0.2","kind":"input-law/v2","origin":"synthetic-fixture","projection":{"family":"continuous-nonfinite/v1","model_premises":["uniform-unit-interval"]},"qualification":"NOT_QUALIFIED"}

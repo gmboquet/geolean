@@ -7,12 +7,12 @@
   ],
   "continuation": {
     "depends_on": [
-      "GL-W45-A01-JOINT-CHANGE-02"
+      "GL-W45-A01-JOINT-CHANGE-03"
     ],
-    "exit_evidence": "Original source, retained channel roster and exact same-law coverage are all verified for the scoped synthetic fixture.",
-    "procedure": "Replay the continuous forward request and original risk companion with one event shared by two or more incremental channel failures; independently prove exact coverage under the registered unit-interval execution.",
-    "source": "tests/lean/accept/ForwardJointExecution.lean",
-    "task": "GL-W45-A01-JOINT-CHANGE-03"
+    "exit_evidence": "Typed negatives reach their intended mismatch stage with the registered positive reference preserved.",
+    "procedure": "Reject changed role, law and current candidate, repeated or aliased charge, mismatched original risk warrant, wrong or excessive risk ceiling, and invented product coverage.",
+    "source": "tests/lean/accept/ForwardJointControls.lean",
+    "task": "GL-W45-A01-JOINT-CHANGE-04"
   },
   "dependent_forward_execution_coverage": {
     "audit": {
@@ -270,6 +270,57 @@
       "object_sha256": "sha256:d804420896ff57b67bb6cd498593d6a7f7d1c8d11b69f960f51b17e92c5377d8",
       "source_sha256": "sha256:7f0de91b7a9d7ff794ad3590e8c732b9ff6569e7613368d1567d737ae89f4387"
     }
+  },
+  "original_continuous_shared_execution_fixture": {
+    "audit": {
+      "GeoLean.ForwardJointFixture.exact_shared_execution_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForwardJointFixture.independent_product_overstates_shared_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForwardJointFixture.original_joint_lower_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForwardJointFixture.three_numeric_uses_charge_one_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e51d8652648135b940fcd27f0d303830252af623",
+    "command": "lake env lean -j 1 --tstack=65536 -o W45ForwardJointExecutionFixture.olean tests/lean/accept/ForwardJointExecution.lean",
+    "depends_on": [
+      "GL-W45-A01-JOINT-CHANGE-02"
+    ],
+    "diagnostic_sha256": "sha256:2563055d2583fbe2ce834a5681b1988aecabd614a73996b5dba70715c5f13336",
+    "object_sha256": "sha256:38a829b772bb42d70c3c35051497a5b6f6306b3c02efbe540713ebb858968f86",
+    "scope": "The scoped atomless execution binds the exact retained forward source to the selected original risk request and report. Three numerical roles cite the same right-tail event and share exactly one charge. All six increments use the same draw. Exact output coverage is 7/10, while the product of the two nontrivial marginal successes gives 18/25.",
+    "source": "tests/lean/accept/ForwardJointExecution.lean",
+    "source_sha256": "sha256:e384dddadf6d35b4667d5bdd6d1ee5cacbdd9dbffea17d22ec1db7b86a3f3130",
+    "task": "GL-W45-A01-JOINT-CHANGE-03"
   },
   "original_forward_and_joint_risk_binding": {
     "audit": {
