@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-GAIN-CHANGE-06"
+      "GL-W44-LANG01-GAIN-CHANGE-07"
     ],
-    "exit_evidence": "Original-byte replay and separate typed native witnesses reproduce each stated decision.",
-    "procedure": "Publish exact synthetic original requests, journal receipts, full baseline and candidate observations, a fresh confirmation, an eligible reward ledger and a reversible authorization. Exercise positive, adverse, incomplete and declined cases.",
-    "source": "tests/lean/accept/MeasuredGain.lean",
-    "task": "GL-W44-LANG01-GAIN-CHANGE-07"
+    "exit_evidence": "Each mutated original reaches its intended rejection guard; the independent original native packet and statuses keep their exact meanings.",
+    "procedure": "Replay typed refusals of original scope, evaluator, access, case and bound changes, confirmation reuse, fabricated policy or reward and checkpoint order, rollback and source swaps.",
+    "source": "tests/lean/accept/MeasuredGainControls.lean",
+    "task": "GL-W44-LANG01-GAIN-CHANGE-08"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -1051,6 +1051,57 @@
       }
     ],
     "task": "GL-W44-LANG01-DISCOVERY-SIGNIFICANCE"
+  },
+  "exact_measured_gain_originals": {
+    "audit": {
+      "GeoLean.MeasuredGainFixture.checkpoint_approval_is_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.MeasuredGainFixture.exact_confirmation_family_risk": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.MeasuredGainFixture.original_matched_gain": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.MeasuredGainFixture.reward_does_not_repeat_or_survive_withdrawal": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e726225a2b91674ebaf71a5e0840375b31b8a5d2",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44MeasuredGainFixture.olean tests/lean/accept/MeasuredGain.lean",
+    "depends_on": [
+      "GL-W44-LANG01-GAIN-CHANGE-06"
+    ],
+    "diagnostic_sha256": "sha256:0152b6e041a50e370b453831d85f35a77a74f4d82ebfa74c27a0a2324b70be4f",
+    "object_sha256": "sha256:2f27ad4bb22faf0d5e98e2bf207bc1c7f8f4347f69a62ca495b871abc59631e1",
+    "scope": "Five original-byte outcomes preserve the matched utility and loss, fresh fixed confirmation, independent validity and unwithdrawn eligible credit, adverse regression and fallback intervals, and the difference between approved and declined reversible checkpoint transitions. A separate complete original packet is compared with exact native witnesses reconstructed from the original journals and fixed-count reward; its conditional risk uses a synthetic uniform law.",
+    "source": "tests/lean/accept/MeasuredGain.lean",
+    "source_sha256": "sha256:3070c7a9a5c6646efb5132b19d648c737f509598d5027b59c8b5aa14a6a195c3",
+    "task": "GL-W44-LANG01-GAIN-CHANGE-07"
   },
   "fixed_and_stopped_continuous_originals": {
     "audit": {

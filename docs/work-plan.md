@@ -2400,9 +2400,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-LANG01-GAIN-CHANGE-06` uses GAIN-CHANGE-05. Strict original
   replay retains exact arms, whole blocks, weighted score projections and
   independent validity, eligible credit, gain and checkpoint decisions.
-- `GL-W44-LANG01-GAIN-CHANGE-07` uses GAIN-CHANGE-06. Bind exact synthetic
-  matched and fresh trials, the eligible fixed-count reward, and one
-  reversible authorization, with adverse and incomplete cases.
+- `GL-W44-LANG01-GAIN-CHANGE-07` uses GAIN-CHANGE-06. Replay five
+  original cases and bind the authorized packet to exact native trials,
+  conditional confirmation, retained reward and reversible transition.
+- `GL-W44-LANG01-GAIN-CHANGE-08` uses GAIN-CHANGE-07. Exercise typed
+  refusals for changed evaluator, access, budget, roster, confirmation,
+  validity, eligibility, gain, and exact checkpoint originals.
+
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
   decoding retains the original width, sign bit, and unsigned magnitude.
