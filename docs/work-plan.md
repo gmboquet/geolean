@@ -2681,8 +2681,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-SCI02-CHANGE-01` uses GL-W45-SCI02-SCOPE. Transport the
   exact continuous dual through six independently warranted increments on
   the same draw. Reuse the forward path theorem and charge each radius once.
-- `GL-W45-SCI02-CHANGE-02` uses GL-W45-SCI02-CHANGE-01. Check every
-  named model and prior in the family and compute its global envelope.
+- `GL-W45-SCI02-CHANGE-02` uses GL-W45-SCI02-CHANGE-01. The exact
+  roster covers each model and prior. The verified maximum covers every
+  admitted member and any adopted convex combination.
+- `GL-W45-SCI02-CHANGE-03` uses GL-W45-SCI02-CHANGE-02. Bind the common
+  original target, all dual originals and six role-specific warrants.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
