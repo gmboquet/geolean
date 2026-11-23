@@ -679,8 +679,15 @@
       }
     },
     "whole_suite": {
+      "accepted_proofs": 110,
+      "axiom_audits": 341,
+      "baseline_sha256": "sha256:e66f4b5b99b608bc00faeaae2962991db4dd01f2b9ea21dd29097a22005d6655",
       "candidate": "0425e82b514dc0d9ae58cc6e24e31155af6ee244",
-      "status": "running"
+      "command": "python3 -B tools/check_lean.py --lake PINNED_LAKE",
+      "expected_rejections": 17,
+      "log_sha256": "sha256:86682ff28319e92701b55fbe9570d3b84be3311a58bdd51ce0f99b2238d6d85a",
+      "staged_git_blobs": 2764,
+      "status": "passed"
     }
   },
   "ordered_scope_transfer_bound": {
