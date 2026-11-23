@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W45-PIL01-CHANGE-05"
+      "GL-W45-PIL01-CHANGE-06"
     ],
-    "exit_evidence": "A branch proof for the exact retained forward roster, independent risk originals, and useful width and simultaneous coverage on one law.",
-    "procedure": "Bind original risk request, report and law to one graph/history/prior/mode group. Match the exact ordered event roles of each reopened forward original. Instantiate one shared interpretation and prove all passing rows reach their coverage floors simultaneously.",
-    "source": "lean/GeoLean/UQ/PilotBranchEvidence.lean",
-    "task": "GL-W45-PIL01-CHANGE-06"
+    "exit_evidence": "An audited original-document certificate and retained arithmetic scope for source-selected reports.",
+    "procedure": "Decode the independently pinned original request and report. Bind the exact ordered branch and output criteria and native evidence selections. Recompute every decision from the original observations, preserving the original inverse status. Refuse changes to the request, row count, assessment or roster.",
+    "source": "lean/GeoLean/UQ/PilotUtilitySource.lean",
+    "task": "GL-W45-PIL01-CHANGE-07"
   },
   "exact_pilot_roster": {
     "audit": {
@@ -122,6 +122,29 @@
     "source_sha256": "sha256:72ccd7c97deb4680517cce54594932f89592a9dcacba900b6a3ee15bd8fad990",
     "statement": "The independently selected candidate, exact output scope and original forward source, request, law and pushforward identities bind the reopened originals. Forward intervals come from the certified endpoints, coverage comes from the exact selected risk report, and the shared actual budget must satisfy the original forward ceiling.",
     "task": "GL-W45-PIL01-CHANGE-05"
+  },
+  "registered_branch_execution": {
+    "audit": {
+      "GeoLean.UQ.PilotBranchEvidence.Certificate.simultaneous_minimum_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "07b5a6ab50add21edd5ef78ca5c1d55153d3af8b",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W45PilotBranchEvidence.olean PROJECT/lean/GeoLean/UQ/PilotBranchEvidence.lean",
+    "compiled_object_sha256": "sha256:6f734bca5636c8d973a77aad3cbcc66ea365a376117ec9530791d38cf4d1cf07",
+    "depends_on": [
+      "GL-W45-PIL01-CHANGE-05"
+    ],
+    "source": "lean/GeoLean/UQ/PilotBranchEvidence.lean",
+    "source_sha256": "sha256:2ffbaa6faef1ea51513ea8ab98373edf4c6b8460d762a5d099f5f5e660aea051",
+    "statement": "Bind the exact measured original risk law, declaration and report to one graph, physical history, prior and mode. Check all selected outputs against the original ordered event use list and unique event digests. Given an interpretation of that law and the genuine registered execution paths, one simultaneous enclosure meets the minimum coverage of every passing row.",
+    "task": "GL-W45-PIL01-CHANGE-06"
   },
   "scale_specific_precision": {
     "audit": {
