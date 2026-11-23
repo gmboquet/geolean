@@ -3017,8 +3017,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI03-CHANGE-14` uses GL-W46-RSI03-CHANGE-13. Joint coverage
   applies to the signed residual bands on their same-law success event.
   Deterministic premises apply throughout their admitted support.
-- `GL-W46-RSI03-CHANGE-15` uses GL-W46-RSI03-CHANGE-14. Decode the
-  measured hydraulic output as the exact source-bound prediction vector.
+- `GL-W46-RSI03-CHANGE-15` uses GL-W46-RSI03-CHANGE-14. The exact
+  measured output supplies the original prediction vector on the same
+  scope and input, with the complete named targets and area limit.
+- `GL-W46-RSI03-CHANGE-16` uses GL-W46-RSI03-CHANGE-15. Compare the
+  original predicted and observed bands with the adopted tolerances
+  while retaining unresolved or adverse outcomes.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
