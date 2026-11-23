@@ -3212,9 +3212,13 @@ formal consumers and preserve original theorem statements and provenance.
   Refuse duplicate source, specimen or deposit-family identities and
   preserve the registered fitting roster.
 - `GL-W46-SCI02-CHANGE-07` uses GL-W46-SCI02-CHANGE-06. Reopen the
-  whole ordered acquisition and genealogy roster on the selected assay.
-  Verify exact acquisition support and separate withheld originals and
-  deposit families from fitting, tuned and selected exposed evidence.
+  entire acquisition and genealogy roster at its exact assay. Bind the
+  active acquisition bytes and prove withheld source and deposit-family
+  separation. Refuse missing, altered and reused originals.
+- `GL-W46-SCI02-CHANGE-08` uses GL-W46-SCI02-CHANGE-07. Bind a selected
+  specimen-ancestry warrant to the exact acquisition and genealogy
+  roster. Check shared specimen, image crop and site roots across
+  withheld and exposed roles.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
