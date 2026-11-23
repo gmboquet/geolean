@@ -94,15 +94,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-08",
-      "GL-W46-SCI02-CHANGE-11",
-      "GL-W46-SCI02-CHANGE-29",
-      "GL-W46-SCI02-CHANGE-34"
+      "GL-W46-SCI02-CHANGE-35"
     ],
-    "exit_evidence": "One source-bound callable original-study replay for the bounded fossil likelihood, with exact selected input identities retained and no bypass around staged custody or calibration checks.",
-    "procedure": "Expose a single owned Lean replay entry point for the host-selected original packet, acquisition, observation register, lineage, ancestry and reference stream closure. Use existing staged checkers in custody order, return the original typed stage failure on refusal, and project conditioning scope, exact bands and preference only after all source and calibration guards pass. Run end-to-end original positive and substituted-input controls through this entry point.",
-    "source": "lean/GeoLean/Validation/AssemblageOriginalStudyReplay.lean",
-    "task": "GL-W46-SCI02-CHANGE-35"
+    "exit_evidence": "Strict original role manifest decoder and source selection certificate with controls for substituted role, reordered originals, stale manifest and foreign exposure.",
+    "procedure": "Decode one separately selected original manifest naming the exact packet and evidence, assay and observation register scope, ordered acquisition and genealogy pairs, adopted ancestry, exposure, and each reference stream, upstream and genealogy original. Require equality to the host-provided role structure before study replay. Keep metadata binding and structural mismatch distinct.",
+    "source": "lean/GeoLean/Validation/AssemblageOriginalStudySelection.lean",
+    "task": "GL-W46-SCI02-CHANGE-36"
   },
   "exact_calibration_binomial_monotonicity": {
     "audit": {
@@ -1849,6 +1846,65 @@
     "source_sha256": "sha256:aff8bcdbc195078a7204ed401b94c112fb63ba59a1122801c17389ade0c88b62",
     "statement": "A checked original with positive registered conditioning yields a nonempty sharp target posterior band and the exact complementary alternative band. Both enclose their corresponding original likelihood ratios at every admitted rational fraction with positive conditioning, including the packet's registered fraction. Stale calibration refuses access to either band.",
     "task": "GL-W46-SCI02-CHANGE-33"
+  },
+  "owned_original_study_replay": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.CheckedOriginalStudy.result_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.CheckedOriginalStudy.selected_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.checkOriginalStudy": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "4df00d967e325d73e5700e2233b62d8a14e23ab0",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageOriginalStudyReplay.olean PROJECT/lean/GeoLean/Validation/AssemblageOriginalStudyReplay.lean",
+    "compiled_object_sha256": "sha256:e3eca359cdc45aa38c5810120d985aa0f2cdb60a96b870c5b0389bffe8554584",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-08",
+      "GL-W46-SCI02-CHANGE-11",
+      "GL-W46-SCI02-CHANGE-29",
+      "GL-W46-SCI02-CHANGE-34"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:8d3b11c844174cb546411ddf1b0967519c93bdde0fd1851f7e52a2d4ae5548d1",
+      "diagnostic_sha256": "sha256:5c35d980e761a9df94d3647653a4e76eb67930aba1946c7aea83d6111787675c",
+      "new_cases": [
+        "one original selected study returns withheld role, exact mixture and posterior",
+        "stale packet, register or assay rejects at its own stage",
+        "reordered lineage and stale ancestry remain distinct",
+        "rejected reference plan and repeated stream originals",
+        "stale calibration and incompatible reference trial remain distinct"
+      ],
+      "passed_controls": 217,
+      "printed_audits": 118,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:2dcfe7b06977d0929a88a86bf1f90c77a019076f7261629e2d614b7c4fe98183"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageOriginalStudyReplay.lean",
+    "source_sha256": "sha256:2c56bebdc6ecd417aec8908f4b0133afa77c77de5262b3bdd78174df7e2dc5b4",
+    "statement": "One owned entry point composes the exact original packet, observation register, acquisition and enrollment, all lineage and ancestry originals, and the original reference closure. It reports the exact stage refusal or the supported calibration, normalized original observation and sharp conditional posterior projection.",
+    "task": "GL-W46-SCI02-CHANGE-35"
   },
   "scope": {
     "contract": "scicert-joint-assemblage-likelihood/0.1",

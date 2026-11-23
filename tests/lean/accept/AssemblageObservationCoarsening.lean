@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageCalibratedPreference
+import GeoLean.Validation.AssemblageOriginalStudyReplay
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -214,13 +214,9 @@ private structure ReferenceFixtureInput where
   plan : Document
   register : Document
 
-private def withAcquisition {α : Type} (call originalReading originalAssay : String)
-    (project : ∀ {selection packet evidence limits}
-      (replay : CheckedOriginalReplay selection packet evidence limits) {assayPin assayOriginal},
-      CheckedAcquisition replay assayPin assayOriginal → α) (reference : Option ReferenceFixtureInput := none)
-    (calibrationClaim : Option (String × String) := none) (packetAssay : String := assayOriginal)
-    (historyPriors : String × String := ("1/2", "1/2")) :
-    Option (Except AcquisitionFailure α) := do
+private def packetFixture (call originalReading packetAssay : String)
+    (reference : Option ReferenceFixtureInput) (calibrationClaim : Option (String × String))
+    (historyPriors : String × String) : Document × List Document :=
   let packetText := packetOriginal call "negative" packetAssay historyPriors
   let packetText := match calibrationClaim with
     | none => packetText
@@ -228,11 +224,21 @@ private def withAcquisition {α : Type} (call originalReading originalAssay : St
   let packet := measured "a" (match reference with
     | none => packetText
     | some input => packetText.replace "[\"training-deposit\"]" (toJson input.families).compress)
-  let assay := measured "c" originalAssay
   let evidence := sourceDocuments.modify 5 (fun _ => measured "6" originalReading)
   let evidence := match reference with
     | none => evidence
     | some input => (evidence.modify 7 (fun _ => input.plan)).modify 8 (fun _ => input.register)
+  (packet, evidence)
+
+private def withAcquisition {α : Type} (call originalReading originalAssay : String)
+    (project : ∀ {selection packet evidence limits}
+      (replay : CheckedOriginalReplay selection packet evidence limits) {assayPin assayOriginal},
+      CheckedAcquisition replay assayPin assayOriginal → α) (reference : Option ReferenceFixtureInput := none)
+    (calibrationClaim : Option (String × String) := none) (packetAssay : String := assayOriginal)
+    (historyPriors : String × String := ("1/2", "1/2")) :
+    Option (Except AcquisitionFailure α) := do
+  let (packet, evidence) := packetFixture call originalReading packetAssay reference calibrationClaim historyPriors
+  let assay := measured "c" originalAssay
   let replay ← (checkOriginalReplay (selectOriginal packet evidence) packet evidence {bytes := 65536}).toOption
   return (checkAcquisition replay assay.measured assay).map (project replay)
 
@@ -594,6 +600,13 @@ private def referenceBundle (check : BundleControl) : ReferenceOriginals :=
       [opaqueFixture classificationParent "classifier source"]⟩,
     if check = .swappedGenealogy then genealogies.reverse else genealogies⟩
 
+private def fittingOriginal (genealogy : Document := measured "b" "fitting specimen genealogy") :
+    AcquisitionOriginals :=
+  let fittingText := (((acquisitionOriginal "negative").replace "held-specimen" "fit-specimen").replace
+    "held-deposit" "fit-deposit").replace "sampled-contact" "fit-contact"
+  ⟨measured "d" (fittingText.replace "sha256:0000000000000000000000000000000000000000000000000000000000000007"
+    genealogy.measured.digest), genealogy⟩
+
 private def lineageReplay (check : LineageControl) (ancestry : Option AncestryControl := none)
     (reference : Option ReferenceControl := none) (stream : Option (ReferenceStage × StreamControl) := none)
     (bundle : Option BundleControl := none) (join : Bool := false) (analysis : Option ReferenceAnalysis := none)
@@ -605,10 +618,7 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
   let fittingGenealogy := match check with
     | .reusedGenealogy => held.genealogy
     | _ => measured "b" "fitting specimen genealogy"
-  let fittingText := (((acquisitionOriginal "negative").replace "held-specimen" "fit-specimen").replace
-    "held-deposit" "fit-deposit").replace "sampled-contact" "fit-contact"
-  let fitting : AcquisitionOriginals :=
-    ⟨measured "d" (fittingText.replace "sha256:0000000000000000000000000000000000000000000000000000000000000007" fittingGenealogy.measured.digest), fittingGenealogy⟩
+  let fitting := fittingOriginal fittingGenealogy
   let originals := match check with
     | .missing => [fitting]
     | .reordered => [held, fitting]
@@ -979,6 +989,51 @@ private def preferenceStudyReplay (observed : String) (historyPriors : String ×
 #guard decide (preferenceStudyReplay "negative" ("7/12", "5/12") = some (.preference .boundaryTie .throughout))
 #guard decide (preferenceStudyReplay "positive" (assayText := zeroLowerAssay) = some (.preference .targetAbove .zeroLower))
 
+private def originalStudyFixture (bundle : BundleControl := .exact) (reference : ReferenceControl := .exact)
+    (claim : Option (String × String) := some ("0/1", "1/1")) : OriginalStudyInputs :=
+  let heldText := acquisitionOriginal "positive"
+  let held : AcquisitionOriginals := ⟨measured "6" heldText, measured "7" "held specimen genealogy"⟩
+  let fitting := fittingOriginal
+  let (packet, evidence) := packetFixture "positive" heldText assayOriginal (some (referenceInput reference))
+    claim ("1/2", "1/2")
+  let assay := measured "c" assayOriginal
+  let register := measured "f" (registerOriginal "withheld")
+  let chronology := (measured "e" "selected chronology").measured
+  let ancestry := ancestryOriginal fitting held .exact
+  { selection := selectOriginal packet evidence, packet, evidence
+    registerSelection := ⟨register.measured, chronology, assay.measured⟩
+    registerOriginal := register, assayOriginal := assay, acquisitions := [fitting, held]
+    exposure := ⟨[], []⟩, ancestryPin := ancestry.measured, ancestryOriginal := ancestry
+    references := referenceBundle bundle }
+
+private def studyRefusal (inputs : OriginalStudyInputs) : Option OriginalStudyFailure :=
+  match replayOriginalStudy inputs {bytes := 65536} with
+  | .ok _ => none
+  | .error reason => some reason
+
+#guard (match replayOriginalStudy originalStudyFixture {bytes := 65536} with
+  | .error _ => false
+  | .ok report => decide (report.observationRole = .withheld ∧ report.mixture = (0, 1) ∧
+    report.registered.conditioningMass = 5 / 32 ∧ report.target = (3 / 4, 3 / 4) ∧
+    report.alternative = (1 / 4, 1 / 4) ∧ report.conditioning = .throughout ∧ report.preference = .targetAbove))
+#guard decide (studyRefusal {originalStudyFixture with packet := {originalStudyFixture.packet with contents := []}}
+  = some (.packet .packetMismatch))
+#guard decide (studyRefusal {originalStudyFixture with registerOriginal :=
+  {originalStudyFixture.registerOriginal with contents := []}} = some (.register .originalMismatch))
+#guard decide (studyRefusal {originalStudyFixture with assayOriginal :=
+  {originalStudyFixture.assayOriginal with contents := []}} = some (.acquisition .assayMismatch))
+#guard decide (studyRefusal {originalStudyFixture with acquisitions := originalStudyFixture.acquisitions.reverse}
+  = some (.lineage (.acquisitionMismatch "fit-specimen")))
+#guard decide (studyRefusal {originalStudyFixture with ancestryOriginal :=
+  {originalStudyFixture.ancestryOriginal with contents := []}} = some (.ancestry .originalMismatch))
+#guard decide (studyRefusal (originalStudyFixture (reference := .wrongPrecision))
+  = some (.referenceRegistration .rejectedPlan))
+#guard decide (studyRefusal (originalStudyFixture .sharedParent) = some (.referenceOriginals .repeatedSource))
+#guard decide (studyRefusal (originalStudyFixture (claim := none))
+  = some (.calibration (.staleSupport (1 / 2, 7 / 8) (0, 1))))
+#guard decide (studyRefusal (originalStudyFixture .impossiblePath)
+  = some (.calibration (.incompatibleTrials ["reference"])))
+
 #guard decide (upperTailNumerator 3 2 2 3 = 44)
 #guard decide (upperTail 3 0 2 3 = 1)
 #guard decide (upperTail 0 0 2 3 = 1 ∧ upperTail 0 1 2 3 = 0)
@@ -1182,5 +1237,8 @@ private def calibrationRiskSnapshot (assay : Assay) : List ℕ × ℚ :=
 #print axioms PreferenceStatus.uniform_sound
 #print axioms OriginalPosteriorBand.uniform_preference
 #print axioms OriginalPosteriorBand.opposite_witnesses
+#print axioms checkOriginalStudy
+#print axioms CheckedOriginalStudy.selected_originals
+#print axioms CheckedOriginalStudy.result_sound
 
 end GeoLean.AssemblageObservationCoarseningFixture
