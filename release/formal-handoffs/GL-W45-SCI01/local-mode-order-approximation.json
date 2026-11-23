@@ -123,7 +123,7 @@
     ],
     "exit_evidence": "Approved proof environment and independent original-linked report and audit for the actual application.",
     "procedure": "Authenticate exact original study and approximation inputs and issue only the supported scoped per-mode order results with named upstream provenance.",
-    "status": "full standalone validation running; authentic application and predecessor handoffs remain outstanding",
+    "status": "awaiting authenticated application inputs, two upstream formal handoffs and independent replay",
     "task": "GL-W45-SCI01-HANDOFF"
   },
   "exact_approximation_intersection": {
@@ -566,8 +566,14 @@
       "world-raised": "9/16"
     },
     "full_standalone": {
+      "accepted_proofs": 107,
+      "axiom_audits": 307,
       "candidate_commit": "05e1e49976f6ec4a4665417c58b11494d3b209f5",
-      "status": "running"
+      "diagnostic_sha256": "sha256:39e8f37d33d718b74ceb4ba2e8f60d2cfd57d761161e7e0fbc89b68bd1ffb805",
+      "expected_rejections": 17,
+      "snapshot_log_sha256": "sha256:5ceb908df2c54272fba0fddd2692b870ac71ed5b992cde98f60f9c4a8f27d026",
+      "status": "passed",
+      "verified_git_blobs": 2525
     },
     "identical_raw_paths_across_controls": [
       [
@@ -760,6 +766,11 @@
         "bytes": 517,
         "sha256": "sha256:2565f2face8252169a2e77f0db64efb93527f992a241ffdff86176b3e12b4920"
       }
+    },
+    "python_runtime": {
+      "candidate_commit": "05e1e49976f6ec4a4665417c58b11494d3b209f5",
+      "diagnostic_sha256": "sha256:78a30abbd0df311bbc805548ebb440c7b973f73469e57307aa234480595663ad",
+      "passed": 98
     },
     "remaining": [
       "The controlled fixture has explicitly constructed synthetic constant ODEs and calibration curves. Authenticate the actual original chronology, physical priors, proxy and fossil calibration and observation bytes and independent numerical warrants.",
