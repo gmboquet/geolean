@@ -4,6 +4,7 @@ import tarfile
 import pytest
 
 from geolean.core.budget import Budget
+from geolean.core import shared_age_inverse_native
 from geolean.core.codec import canonical, decode, raw_digest
 from geolean.core.errors import VerificationError
 from geolean.core.observation_native import render_source
@@ -11,6 +12,8 @@ from geolean.core.shared_age_inverse_native import DOCUMENTS, INVENTORY_FORMAT, 
 
 
 FIXTURES = Path(__file__).parent / "fixtures"
+REQUEST = FIXTURES / "e2e_shared_age/PROOF-REQUEST-E2E-INVERSE-UQ.shared-study.json"
+REQUEST_SHA256 = "sha256:139734651fb8b9f543b7384a7f4f54b2881e48845ecc91605ca08f03f1575c2e"
 
 
 @pytest.fixture
@@ -96,11 +99,38 @@ def candidate_files(tmp_path):
     return tmp_path / "original-inputs.json", inventory, request
 
 
-def render(files, *, expected=None, request=None):
+def render(files, *, expected=None, request=None, proof_request=None):
     path, inventory, selected = files
     original = canonical(inventory)
     path.write_bytes(original)
-    return render_candidate(path, expected or raw_digest(original), request or selected, budget=Budget())
+    return render_candidate(path, expected or raw_digest(original), request or selected,
+                            budget=Budget(), proof_request=proof_request)
+
+
+@pytest.fixture
+def request_files(candidate_files):
+    path, inventory, _ = candidate_files
+    original = REQUEST.read_bytes()
+    assert raw_digest(original) == REQUEST_SHA256
+    request = decode(original)
+    request_path = path.parent / REQUEST.name
+    request_path.write_bytes(original)
+
+    def stage(entry, published):
+        raw = (path.parent / entry["path"]).read_bytes()
+        output = path.parent / published
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_bytes(raw)
+        return {**entry, "path": published}
+
+    for role, entry in inventory["files"].items():
+        inventory["files"][role] = stage(entry, request["source_roles"][role]["publication_path"])
+    for i, history in enumerate(inventory["histories"]):
+        history["trajectory"] = stage(history["trajectory"], f"histories/{i}/trajectory.json")
+        history["cells"] = [stage(entry, f"histories/{i}/cells/{j}.json")
+                            for j, entry in enumerate(history["cells"])]
+    inventory["proof_request_sha256"] = REQUEST_SHA256
+    return (path, inventory, REQUEST_SHA256), request_path
 
 
 def test_rendered_candidate_uses_measured_roles_and_fit_age_witnesses(candidate_files):
@@ -157,3 +187,81 @@ def test_candidate_rejects_changed_original_inputs(candidate_files, change, code
     with pytest.raises(VerificationError) as failure:
         render(candidate_files, **options)
     assert failure.value.code == code
+
+
+def test_prepared_request_matches_measured_candidate_roles(request_files):
+    files, request_path = request_files
+    _, inventory, _ = files
+    source, measured = render(files, proof_request=request_path)
+    assert "theorem certified" in source
+    assert measured == {
+        **{role: entry["sha256"] for role, entry in inventory["files"].items()},
+        **{f"history[{i}]": history["trajectory"]["sha256"]
+           for i, history in enumerate(inventory["histories"])},
+        **{f"history[{i}].cell[{j}]": entry["sha256"]
+           for i, history in enumerate(inventory["histories"]) for j, entry in enumerate(history["cells"])},
+    }
+
+
+@pytest.mark.parametrize(
+    ("change", "code"),
+    [
+        ("request_bytes", "INVERSE_PROOF_REQUEST"),
+        ("theorem", "INVERSE_REQUEST_SCOPE"),
+        ("wire_version", "INVERSE_REQUEST_VERSION"),
+        ("missing_role", "INVERSE_REQUEST_ROLES"),
+        ("role_path", "INVERSE_REQUEST_ROLE_PATH"),
+        ("available_original", "INVERSE_REQUEST_ORIGINAL"),
+        ("history_order", "INVERSE_REQUEST_HISTORY"),
+        ("cell_path", "INVERSE_REQUEST_HISTORY_PATH"),
+    ],
+)
+def test_prepared_request_refuses_substitutions_before_reading_originals(request_files, monkeypatch, change, code):
+    files, request_path = request_files
+    path, inventory, expected = files
+    request = decode(request_path.read_bytes())
+    if change == "request_bytes":
+        request_path.write_bytes(request_path.read_bytes() + b"\n")
+    elif change in {"theorem", "wire_version", "missing_role"}:
+        if change == "theorem":
+            request["expected_theorem"] = "SharedAgeCandidateInput.accepted"
+        elif change == "wire_version":
+            request["wire_versions"]["inverse_report"] = "a-different-report"
+        else:
+            del request["source_roles"]["readouts"]
+        changed = canonical(request)
+        request_path.write_bytes(changed)
+        expected = inventory["proof_request_sha256"] = raw_digest(changed)
+    elif change == "role_path":
+        inventory["files"]["readouts"]["path"] = "same-readouts.csv"
+    elif change == "available_original":
+        inventory["files"]["fossils"]["sha256"] = raw_digest(b"a different fossil original")
+    elif change == "history_order":
+        inventory["histories"].reverse()
+    else:
+        history = inventory["histories"][0]
+        history["cells"][0], history["cells"][1] = history["cells"][1], history["cells"][0]
+
+    read = shared_age_inverse_native._read
+
+    def preflight_read(selected, limit):
+        assert selected in (path, request_path)
+        return read(selected, limit)
+
+    monkeypatch.setattr(shared_age_inverse_native, "_read", preflight_read)
+    with pytest.raises(VerificationError) as failure:
+        render(files, proof_request=request_path, request=expected)
+    assert failure.value.code == code
+
+
+def test_prepared_request_matches_the_measured_length_of_an_available_original(request_files):
+    files, request_path = request_files
+    _, inventory, _ = files
+    request = decode(request_path.read_bytes())
+    request["source_roles"]["fossils"]["available_original"]["bytes"] += 1
+    changed = canonical(request)
+    request_path.write_bytes(changed)
+    inventory["proof_request_sha256"] = raw_digest(changed)
+    with pytest.raises(VerificationError) as failure:
+        render(files, proof_request=request_path, request=raw_digest(changed))
+    assert failure.value.code == "INVERSE_REQUEST_ORIGINAL"

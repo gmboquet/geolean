@@ -166,7 +166,7 @@ def candidate_replay(args):
         output = Path(scratch) / "replay"
         report = replay_candidate(
             args.inventory, args.inventory_sha256, args.request_sha256, installation, output / "Proof.lean",
-            budget=Budget(Limits(seconds=args.seconds)),
+            budget=Budget(Limits(seconds=args.seconds)), proof_request=args.proof_request,
         )
         (output / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
         if destination.exists() or destination.is_symlink():
@@ -178,9 +178,10 @@ def candidate_replay(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lake", help="Lake executable for the archived development inputs")
-    parser.add_argument("--inventory", type=Path, help="Path to the candidate's original-inputs.json")
+    parser.add_argument("--inventory", type=Path, help="Path to the candidate's geolean-original-inputs.json")
     parser.add_argument("--inventory-sha256", help="Independently selected original inventory digest")
     parser.add_argument("--request-sha256", help="Independently selected proof request digest")
+    parser.add_argument("--proof-request", type=Path, help="Original request file for checking the declared roles")
     parser.add_argument("--bundle", type=Path, help="Approved proof environment bundle")
     parser.add_argument("--expected", help="Independently selected environment manifest digest")
     parser.add_argument("--destination", required=True, type=Path)
@@ -199,7 +200,7 @@ def main():
             parser.error("Candidate replay requires --inventory-sha256, --request-sha256, --bundle and --expected")
         candidate_replay(args)
         return
-    if any(context):
+    if any(context) or args.proof_request:
         parser.error("Candidate replay options require --inventory")
     lake = args.lake or "lake"
     lake = str(Path(lake).resolve()) if "/" in lake else lake

@@ -15,6 +15,9 @@ from .registered_fem_native import _verify_custody
 MODULE = "GeoLean.Dynamics.SharedAgeInverseInputs"
 THEOREM = "SharedAgeCandidateInput.certified"
 INVENTORY_FORMAT = "scicert-e2e-shared-age-original-inputs/1"
+INVERSE_REPORT_FORMAT = "scicert-e2e-shared-age-inverse-uq/1"
+ALIGNMENT_FORMAT = "scicert-e2e-shared-bp-acquisition-alignment/8"
+FORCING_FORMAT = "scicert-e2e-upstream-fem-forcing/2"
 _INVERSE_DOCUMENTS = (
     "protocol", "alignment", "numerical", "fem_request", "registration",
     "affine_source", "base_trajectory", "base_publication", "chronology",
@@ -22,6 +25,32 @@ _INVERSE_DOCUMENTS = (
 )
 _OBSERVATION_DOCUMENTS = ("observation_context", "fossils")
 DOCUMENTS = (*_INVERSE_DOCUMENTS, *_OBSERVATION_DOCUMENTS, "observation_publication", "identification")
+_REQUEST_HEADER = {
+    "format": "scicert-formal-proof-request/1",
+    "task_id": "PROOF-REQUEST-E2E-INVERSE-UQ",
+    "requested_handoff": "GL-E2E-INVERSE-UQ-HANDOFF",
+    "candidate_binding_task": "GL-E2E-INVERSE-UQ-BIND-REQUEST",
+    "original_publication_task": "E2E-INVERSE-UQ-PUBLISH-INPUTS",
+    "scicert_intake_task": "GEOLEAN-IN-E2E-INVERSE-UQ",
+    "target": "registered_continuum_fem_qoi",
+    "model": "Registered two-cell mixed FEM, affine forced histories and shared integer BP ages",
+    "proposition": (
+        "For the original controlled protocol, prove the reported joint fit support, posterior normalizer bounds "
+        "and history probability bounds, temporal ordering and signed BP age-difference sections under the "
+        "registered continuum quantity, input custody and model scope."
+    ),
+    "expected_theorem": THEOREM,
+    "upstream_receipts": [
+        "GL-E2E-COUPLED-DYNAMICS-HANDOFF", "GL-E2E-FOSSIL-LIKELIHOOD-HANDOFF", "GL-W45-A02-HANDOFF",
+    ],
+}
+_REQUEST_VERSIONS = {
+    "alignment": ALIGNMENT_FORMAT,
+    "inverse_report": INVERSE_REPORT_FORMAT,
+    "geoLean_original_input_inventory": INVENTORY_FORMAT,
+}
+_HISTORY_PATH = "histories/{history_index}/trajectory.json"
+_CELL_PATH = "histories/{history_index}/cells/{cell_index}.json"
 _MAX_SOURCE = 16 * 1024 * 1024
 _MAX_AGE = 10_000_000
 _DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
@@ -45,7 +74,56 @@ def _read(path, limit):
     return raw
 
 
-def _inventory(path, expected, expected_request, budget):
+def _request_original(path, expected, limits):
+    raw = _read(Path(path), min(256 * 1024, limits.bytes))
+    require(raw_digest(raw) == _sha256(expected), "INVERSE_PROOF_REQUEST", "original request digest")
+    request = decode(raw, limits)
+    require(type(request) is dict, "INVERSE_REQUEST_SCOPE")
+    for key, value in _REQUEST_HEADER.items():
+        require(request.get(key) == value, "INVERSE_REQUEST_SCOPE", key)
+    versions = request.get("wire_versions")
+    require(versions in (_REQUEST_VERSIONS, {**_REQUEST_VERSIONS, "forcing_registration": FORCING_FORMAT}),
+            "INVERSE_REQUEST_VERSION")
+    require(request.get("history_artifacts") == [
+        {"path": _HISTORY_PATH, "role": "whole history"},
+        {"path": _CELL_PATH, "role": "original cell trajectory"},
+    ], "INVERSE_REQUEST_HISTORY")
+    names = request.get("history_order")
+    require(type(names) is list and len(names) == 2 and all(type(name) is str and name for name in names)
+            and names[0] != names[1], "INVERSE_REQUEST_HISTORY")
+    return request
+
+
+def _match_request_roles(request, files, histories):
+    roles = request.get("source_roles")
+    require(type(roles) is dict and roles.keys() == files.keys(), "INVERSE_REQUEST_ROLES")
+    selected_sizes = {}
+    for role, declared in roles.items():
+        entry = _object(files[role], ("path", "sha256"))
+        require(type(declared) is dict and type(declared.get("publisher")) is str and declared["publisher"],
+                "INVERSE_REQUEST_ROLES", role)
+        require(type(declared.get("publication_path")) is str and entry["path"] == declared["publication_path"],
+                "INVERSE_REQUEST_ROLE_PATH", role)
+        if "available_original" in declared:
+            original = declared["available_original"]
+            require(type(original) is dict and type(original.get("bytes")) is int and original["bytes"] > 0
+                    and _sha256(entry["sha256"]) == _sha256(original.get("sha256")),
+                    "INVERSE_REQUEST_ORIGINAL", role)
+            selected_sizes[role] = original["bytes"]
+
+    require([row["history_id"] for row in histories] == request["history_order"], "INVERSE_REQUEST_HISTORY")
+    for history_index, row in enumerate(histories):
+        trajectory = _object(row["trajectory"], ("path", "sha256"))
+        require(trajectory["path"] == _HISTORY_PATH.format(history_index=history_index),
+                "INVERSE_REQUEST_HISTORY_PATH", f"history[{history_index}]")
+        for cell_index, cell in enumerate(row["cells"]):
+            entry = _object(cell, ("path", "sha256"))
+            require(entry["path"] == _CELL_PATH.format(history_index=history_index, cell_index=cell_index),
+                    "INVERSE_REQUEST_HISTORY_PATH", f"history[{history_index}].cell[{cell_index}]")
+    return selected_sizes
+
+
+def _inventory(path, expected, expected_request, budget, request):
     limits = budget.limits
     raw = _read(path, min(256 * 1024, limits.bytes))
     require(raw_digest(raw) == _sha256(expected), "INVERSE_INVENTORY_DIGEST")
@@ -54,6 +132,14 @@ def _inventory(path, expected, expected_request, budget):
     ))
     require(manifest["format"] == INVENTORY_FORMAT, "INVERSE_INVENTORY_VERSION")
     require(manifest["proof_request_sha256"] == _sha256(expected_request), "INVERSE_PROOF_REQUEST")
+    files = _object(manifest["files"], DOCUMENTS)
+    histories = manifest["histories"]
+    require(type(histories) is list and len(histories) == 2, "INVERSE_HISTORY_ROSTER")
+    for row in histories:
+        _object(row, ("history_id", "trajectory", "cells"))
+        cells = row["cells"]
+        require(type(cells) is list and 0 < len(cells) <= 8, "INVERSE_CELL_ROSTER")
+    sizes = _match_request_roles(request, files, histories) if request is not None else {}
     root = path.parent.resolve()
     available = min(_MAX_SOURCE, limits.bytes) - len(raw)
     read_files = {}
@@ -76,23 +162,18 @@ def _inventory(path, expected, expected_request, budget):
             available -= len(contents)
         contents, pin = read_files[name]
         require(pin == _sha256(record["sha256"]), "INVERSE_ARTIFACT_DIGEST", role)
+        require(role not in sizes or len(contents) == sizes[role], "INVERSE_REQUEST_ORIGINAL", role)
         measured[role] = pin
         budget.tick()
         return contents
 
-    files = _object(manifest["files"], DOCUMENTS)
     documents = {role: artifact(files[role], role) for role in DOCUMENTS}
-    histories = manifest["histories"]
-    require(type(histories) is list and len(histories) == 2, "INVERSE_HISTORY_ROSTER")
     originals = []
     for index, row in enumerate(histories):
-        row = _object(row, ("history_id", "trajectory", "cells"))
-        cells = row["cells"]
-        require(type(cells) is list and 0 < len(cells) <= 8, "INVERSE_CELL_ROSTER")
         prefix = f"history[{index}]"
         originals.append((
             row["history_id"], artifact(row["trajectory"], prefix),
-            [artifact(cell, f"{prefix}.cell[{ordinal}]") for ordinal, cell in enumerate(cells)],
+            [artifact(cell, f"{prefix}.cell[{ordinal}]") for ordinal, cell in enumerate(row["cells"])],
         ))
     return documents, originals, manifest["exact_discrete_output"], measured
 
@@ -161,10 +242,11 @@ def _source_bytes(name, raw):
     return f"def {name} : List UInt8 := List.flatten [\n  {values}]\n"
 
 
-def render_candidate(inventory, expected, expected_request, *, budget):
+def render_candidate(inventory, expected, expected_request, *, budget, proof_request=None):
     """Measure the file inventory and generate an exact input proposition."""
     limits = budget.limits
-    doc, originals, output, measured = _inventory(Path(inventory), expected, expected_request, budget)
+    request = _request_original(proof_request, expected_request, limits) if proof_request is not None else None
+    doc, originals, output, measured = _inventory(Path(inventory), expected, expected_request, budget, request)
     _verify_custody(*(doc[key] for key in (
         "numerical", "fem_request", "registration", "affine_source", "base_trajectory",
     )), limits)
@@ -178,8 +260,14 @@ def render_candidate(inventory, expected, expected_request, *, budget):
         }, limits))
         require(protocol["identity"] == {"digest": protocol_id, "algorithm": "scicert-canonical-json-sha256-domain"},
                 "INVERSE_PROTOCOL_DIGEST")
-        require(type(report) is dict and report.get("format") == "scicert-e2e-shared-age-inverse-uq/1",
+        require(type(report) is dict and report.get("format") == INVERSE_REPORT_FORMAT,
                 "INVERSE_REPORT_VERSION")
+        if request is not None:
+            require(alignment.get("format") == ALIGNMENT_FORMAT, "INVERSE_REQUEST_VERSION", "alignment")
+            if "forcing_registration" in request["wire_versions"]:
+                registration = decode(doc["registration"], limits)
+                require(type(registration) is dict and registration.get("format") == FORCING_FORMAT,
+                        "INVERSE_REQUEST_VERSION", "forcing registration")
         require(identification["protocol_digest"] == protocol_id, "INVERSE_PROTOCOL_DIGEST")
         names = [row["history_id"] for row in protocol["candidates"]]
         require(len(names) == 2 and len(set(names)) == 2 and names == [row[0] for row in originals],
@@ -280,10 +368,10 @@ end SharedAgeCandidateInput
     return source, measured
 
 
-def replay(inventory, expected, expected_request, installation, proof_source, *, budget=None):
+def replay(inventory, expected, expected_request, installation, proof_source, *, budget=None, proof_request=None):
     """Prove the same candidate's original report and retain its audited object."""
     budget = budget or Budget()
-    source, measured = render_candidate(inventory, expected, expected_request, budget=budget)
+    source, measured = render_candidate(inventory, expected, expected_request, budget=budget, proof_request=proof_request)
     evidence = check_owned_source(
         installation, (MODULE,), (MODULE + ".replay_sound",),
         ("SharedAgeCandidateInput.accepted", THEOREM), source, proof_source, budget,
@@ -297,5 +385,6 @@ def replay(inventory, expected, expected_request, installation, proof_source, *,
         "proof_request_sha256": expected_request,
         "input_sha256": measured,
         "theorem": THEOREM,
+        **({"proof_request_roles_checked": True} if proof_request is not None else {}),
         "kernel_evidence": evidence,
     }

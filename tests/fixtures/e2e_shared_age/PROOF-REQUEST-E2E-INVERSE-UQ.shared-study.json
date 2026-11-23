@@ -1,0 +1,203 @@
+{
+  "format": "scicert-formal-proof-request/1",
+  "task_id": "PROOF-REQUEST-E2E-INVERSE-UQ",
+  "owner": "PP06",
+  "phase": "prepare",
+  "source_map": {
+    "path": "release/parallel-runs/PP06/2026-11-22-inverse-originals/E2E-FORWARD-UQ-MAP.json",
+    "sha256": "sha256:d801e831f54861bd0f9bd10274b6994c7c43a2e47a98775d9e8adffe316b7606"
+  },
+  "requested_handoff": "GL-E2E-INVERSE-UQ-HANDOFF",
+  "candidate_binding_task": "GL-E2E-INVERSE-UQ-BIND-REQUEST",
+  "original_publication_task": "E2E-INVERSE-UQ-PUBLISH-INPUTS",
+  "scicert_intake_task": "GEOLEAN-IN-E2E-INVERSE-UQ",
+  "target": "registered_continuum_fem_qoi",
+  "model": "Registered two-cell mixed FEM, affine forced histories and shared integer BP ages",
+  "protocol": {
+    "base": {
+      "path": "examples/e2e_geoscience/protocol.json",
+      "bytes": 16532,
+      "sha256": "sha256:43a471fef5d10b04bacbb1bd4b4f92008f435af66db4b3c06f15d291d0c329fe"
+    },
+    "base_protocol_digest": "sha256:809a9e2cd2d4b5fc765f98e7d318982168dd9dcd904d176e35bebd4e7c1c2dfe",
+    "selected_protocol_requirement": "Use the raw registered execution copy from the forward branch. The controlled base pins provenance and the original registered source and execution copy have separate identities."
+  },
+  "history_order": [
+    "history_gradual",
+    "history_pulsed"
+  ],
+  "wire_versions": {
+    "alignment": "scicert-e2e-shared-bp-acquisition-alignment/8",
+    "inverse_report": "scicert-e2e-shared-age-inverse-uq/1",
+    "geoLean_original_input_inventory": "scicert-e2e-shared-age-original-inputs/1",
+    "forcing_registration": "scicert-e2e-upstream-fem-forcing/2"
+  },
+  "proposition": "For the original controlled protocol, prove the reported joint fit support, posterior normalizer bounds and history probability bounds, temporal ordering and signed BP age-difference sections under the registered continuum quantity, input custody and model scope.",
+  "expected_theorem": "SharedAgeCandidateInput.certified",
+  "premises": [
+    "The two histories and every continuum cell occur in registered order.",
+    "The affine forced trajectories, chronological alignment, count likelihood and prior are those registered in the source protocol.",
+    "The fitted chronology and fossil/count terms exclude confirmation inputs.",
+    "The supplied exact discrete FEM functional and continuum error enclosure are checked from the registered FEM originals.",
+    "Probability bounds depend on the declared age likelihood, history prior and fitted-count dependence model."
+  ],
+  "upstream_receipts": [
+    "GL-E2E-COUPLED-DYNAMICS-HANDOFF",
+    "GL-E2E-FOSSIL-LIKELIHOOD-HANDOFF",
+    "GL-W45-A02-HANDOFF"
+  ],
+  "source_roles": {
+    "protocol": {
+      "publication_path": "protocol.json",
+      "publisher": "W52-E2E01-HANDOFF",
+      "status": "PENDING_CANDIDATE_EXECUTION_COPY"
+    },
+    "alignment": {
+      "publication_path": "inputs/shared-bp-age-alignment.json",
+      "publisher": "W45-STEP-07-EXECUTE",
+      "available_original": {
+        "path": "examples/e2e_geoscience/data/shared_bp_age_alignment.json",
+        "bytes": 1617,
+        "sha256": "sha256:bcd39ec20e88e865a78dfe7d303c724a90f894405412ee54d8c13ff35aabcf99"
+      },
+      "status": "AVAILABLE_ORIGINAL"
+    },
+    "registration": {
+      "publication_path": "inputs/upstream-fem-forcing.json",
+      "publisher": "E2E-COUPLED-DYNAMICS-PUBLISH-INPUTS",
+      "format": "scicert-e2e-upstream-fem-forcing/2",
+      "available_original": {
+        "path": "examples/e2e_geoscience/data/upstream_fem_sampling.json",
+        "bytes": 473,
+        "sha256": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+      },
+      "status": "AVAILABLE_ORIGINAL"
+    },
+    "affine_source": {
+      "publication_path": "inputs/affine-source.json",
+      "publisher": "W51-E2E01-HANDOFF",
+      "available_original": {
+        "path": "examples/e2e_geoscience/data/affine_source.json",
+        "bytes": 993,
+        "sha256": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3"
+      },
+      "status": "AVAILABLE_ORIGINAL"
+    },
+    "chronology": {
+      "publication_path": "inputs/chronology.csv",
+      "publisher": "E2E-CHRONOLOGY-PUBLISH-INPUTS",
+      "available_original": {
+        "path": "examples/e2e_geoscience/data/chronology.csv",
+        "bytes": 379,
+        "sha256": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8"
+      },
+      "status": "AVAILABLE_ORIGINAL"
+    },
+    "readouts": {
+      "publication_path": "inputs/affine-observations.csv",
+      "publisher": "W51-E2E01-HANDOFF",
+      "available_original": {
+        "path": "examples/e2e_geoscience/data/affine_observations.csv",
+        "bytes": 3722,
+        "sha256": "sha256:b60a5691490f0724151e1cf3689c1788535fa12a0c2b3ba09dfc06095cba5f5d"
+      },
+      "status": "AVAILABLE_ORIGINAL"
+    },
+    "fossils": {
+      "publication_path": "inputs/fossil-counts.csv",
+      "publisher": "E2E-FOSSIL-LIKELIHOOD-PUBLISH-INPUTS",
+      "available_original": {
+        "path": "examples/e2e_geoscience/data/fossil_counts.csv",
+        "bytes": 1185,
+        "sha256": "sha256:83039fdef561256498cda81c9fe54a7b60d106d86ed866e774181eedaa9dbe1a"
+      },
+      "status": "AVAILABLE_ORIGINAL"
+    },
+    "numerical": {
+      "publication_path": "numerical_result.json",
+      "publisher": "E2E-SOLVER-FEM-PUBLISH-INPUTS",
+      "status": "PENDING_CANDIDATE_BYTES"
+    },
+    "fem_request": {
+      "publication_path": "numerical_request.json",
+      "publisher": "E2E-SOLVER-FEM-PUBLISH-INPUTS",
+      "status": "PENDING_CANDIDATE_BYTES"
+    },
+    "base_trajectory": {
+      "publication_path": "forced_multirate_history.json",
+      "publisher": "E2E-COUPLED-DYNAMICS-PUBLISH-INPUTS",
+      "status": "PENDING_CANDIDATE_BYTES"
+    },
+    "base_publication": {
+      "publication_path": "forced_multirate_result.json",
+      "publisher": "E2E-COUPLED-DYNAMICS-PUBLISH-INPUTS",
+      "status": "PENDING_CANDIDATE_BYTES"
+    },
+    "observation_context": {
+      "publication_path": "scientific_context.json",
+      "publisher": "E2E-FOSSIL-LIKELIHOOD-PUBLISH-INPUTS",
+      "status": "PENDING_CANDIDATE_BYTES"
+    },
+    "observation_publication": {
+      "publication_path": "observation_publication.json",
+      "publisher": "E2E-FOSSIL-LIKELIHOOD-PUBLISH-INPUTS",
+      "status": "PENDING_THREE_TABLE_PUBLICATION"
+    },
+    "identification": {
+      "publication_path": "identification.canonical.json",
+      "publisher": "E2E-INVERSE-UQ-PUBLISH-INPUTS",
+      "status": "PENDING_CANDIDATE_BYTES"
+    },
+    "inverse_report": {
+      "publication_path": "inverse_uq.json",
+      "publisher": "E2E-INVERSE-UQ-PUBLISH-INPUTS",
+      "status": "PENDING_CANDIDATE_BYTES"
+    }
+  },
+  "history_artifacts": [
+    {
+      "path": "histories/{history_index}/trajectory.json",
+      "role": "whole history"
+    },
+    {
+      "path": "histories/{history_index}/cells/{cell_index}.json",
+      "role": "original cell trajectory"
+    }
+  ],
+  "exact_discrete_output": {
+    "state": "DERIVED_FROM_ORIGINAL_REGISTERED_FEM_REPORT",
+    "publisher": "PP06",
+    "function": "scicert.numerics.e2e_numerics.registered_exact_discrete_qoi",
+    "format": "Reduced rational string for the exact discrete functional"
+  },
+  "validation": "DEFERRED_UNTIL_IMPLEMENTATION_READY",
+  "inverse_role_baseline": {
+    "path": "release/parallel-runs/PP06/2026-11-22-inverse-originals/E2E-INVERSE-UQ-MAP.json",
+    "sha256": "sha256:e086f22048bee665804fa2223c428529bf018f20cedbd6b1675d961bb05febda"
+  },
+  "previous_request": {
+    "path": "release/parallel-runs/PP06/2026-11-22-inverse-originals/PROOF-REQUEST-E2E-INVERSE-UQ.json",
+    "sha256": "sha256:71f2ace6a57b5d520007d8d998e1558ef814cfb3209465fe36623504ab8ce3dd"
+  },
+  "shared_study": {
+    "forward_proof_request": {
+      "path": "release/parallel-runs/PP06/2026-11-22-inverse-originals/PROOF-REQUEST-E2E-FORWARD-UQ.json",
+      "sha256": "sha256:1331228f029a2abaa8328e42f95d11f9385fcaa044a089ab7d441b028c05a1eb"
+    },
+    "theorem_scope": "GeoLean.Historical.SharedStudyIdentification.SameOriginals",
+    "raw_byte_pairs": {
+      "execution": "inverse.protocol",
+      "numerical": "inverse.numerical",
+      "request": "inverse.fem_request",
+      "registration": "inverse.registration"
+    },
+    "independent_host_pins": [
+      "protocol",
+      "numerical",
+      "fem_request",
+      "registration"
+    ],
+    "required_protocol": "forward.execution",
+    "candidate_delivery": "W52-E2E01-HANDOFF"
+  }
+}
