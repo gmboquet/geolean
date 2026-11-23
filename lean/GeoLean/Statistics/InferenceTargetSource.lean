@@ -192,6 +192,7 @@ theorem DiagnosticCertificate.descriptive_authority {requestBytes bytes : List U
 structure ResultPacket (Profile : Type) where
   selected : Request
   profile : Profile
+  deriving DecidableEq
 
 def decodeResultPacket {Profile : Type} (format : String) (decode : Value → Option Profile)
     (value : Value) : Option (ResultPacket Profile) := do

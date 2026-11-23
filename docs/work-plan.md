@@ -2334,9 +2334,12 @@ formal consumers and preserve original theorem statements and provenance.
   exact global or feasible peer evidence. The stream result binds
   the exact finite cutoff, trace, stopping and issuance.
 - `GL-W44-LANG01-INFERENCE-CHANGE-16` uses INFERENCE-CHANGE-04,
-  INFERENCE-CHANGE-06 and INFERENCE-CHANGE-13. Replay exact reference
-  posterior, proposal, inversion and identified-set original documents
-  with exact mathematical positives and scoped negative controls.
+  INFERENCE-CHANGE-06 and INFERENCE-CHANGE-13. Nine exact original results
+  and one descriptive diagnostic replay with six scoped mathematical
+  witnesses and sixteen original-document refusals.
+- `GL-W44-LANG01-INFERENCE-CHANGE-17` uses INFERENCE-CHANGE-14. Replay
+  supported observational, held-out predictive, dependent pooling and
+  point-null or equivalence results from exact originals.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
