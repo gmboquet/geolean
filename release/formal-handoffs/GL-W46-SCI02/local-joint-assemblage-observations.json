@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-SCOPE"
+      "GL-W46-SCI02-CHANGE-01"
     ],
-    "exit_evidence": "Owned proof and small finite fixtures distinguish observed negative, unreported and unknown calls under the same calibrated path law.",
-    "procedure": "Define exact terminal call compatibility for the owned original path likelihood. Prove that an explicit unreported call matches only its own outcome and an unknown classification coarsens all admitted terminal outcomes. Tie the likelihood to the exact compatible path sum, preserving structural missingness.",
-    "source": "lean/GeoLean/Validation/AssemblageObservationCoarsening.lean",
-    "task": "GL-W46-SCI02-CHANGE-01"
+    "exit_evidence": "A kernel-checked finite normalized response reconstructed from an original decoded assay and signed fraction support, with path-level conditions and explicit calibration premises.",
+    "procedure": "Recover preservation/recovery subset order, nonnegative endmember path weights and normalized endmember totals from the exact original assay decoder. Prove the registered shared fraction gives a normalized nonnegative terminal law. Then bound and account for exact, coarsened, and unreported event likelihoods.",
+    "source": "lean/GeoLean/Validation/AssemblageObservationMass.lean",
+    "task": "GL-W46-SCI02-CHANGE-02"
   },
   "format": "geolean-local-development-handoff/1",
   "scope": {
@@ -28,5 +28,77 @@
     ],
     "target": "Prove a finite original joint fossil observation likelihood under an adopted latent distribution and registered shared response. Exact classified and unreported calls constrain terminal outcomes; unknown classifications preserve every compatible class. Keep calibration, specimen and holdout authority and transfer premises explicit."
   },
-  "task": "GL-W46-SCI02-SCOPE"
+  "task": "GL-W46-SCI02-SCOPE",
+  "terminal_observation_compatibility": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.assemblageLikelihood_compatible_sum": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.callsMatch_exact": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.compatiblePaths_exact": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.observed_negative": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.observed_unknown": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.observed_unreported": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "dad35248389fe814c5a7a44a272b415a9bd924d3",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageObservationCoarsening.olean PROJECT/lean/GeoLean/Validation/AssemblageObservationCoarsening.lean",
+    "compiled_object_sha256": "sha256:3f7ac5656c96b2ad8fa8857a9bca8acd8431ab4fa8a2703a0687b680a79bafaf",
+    "depends_on": [
+      "GL-W46-SCI02-SCOPE"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:da951e9ed57a4b964a7ef281dcb1daf8cf4e5c0ba7fdf75f141db74d579161ef",
+      "diagnostic_sha256": "sha256:6d6010500e30577b68fa7dd3a5d9e650774630c5c1515c5ffe6aa2aa7d00dc91",
+      "exact_likelihoods_at_half": {
+        "negative": "3/8",
+        "positive": "3/8",
+        "unknown": "1",
+        "unreported": "1/4"
+      },
+      "passed_controls": 9,
+      "printed_audits": 6,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:bb015e16230d6caece02421766e49a2540b276073fb6b077ccf1dd2f34a1fbee"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageObservationCoarsening.lean",
+    "source_sha256": "sha256:11bab8079e20962001daa0bb58b2ac27b4b4f033c0df478a43d0287b61d5fb0c",
+    "statement": "The existing conditional native assemblage likelihood is the sum of every original compatible path. An explicit unreported call matches the unreported terminal event; a negative call matches the negative event. An unknown call coarsens every terminal outcome at its taxon position and preserves the complete observation arity.",
+    "task": "GL-W46-SCI02-CHANGE-01"
+  }
 }
