@@ -2437,8 +2437,11 @@ formal consumers and preserve original theorem statements and provenance.
   original ideal evaluator now proves proper states, ordered transitions,
   accepted event mass and supported scoped outcome probabilities.
 - `GL-W44-LANG01-FRONTIER-SHOT-ACCOUNTING` uses FRONTIER-CHANGE-07.
-  Keep original preparations, complete dispositions and separate
-  conditional, joint and unconditional empirical denominators.
+  Every original outcome retains its count. Exact bounded denominators
+  distinguish acceptance, conditional, joint and unconditional rates.
+- `GL-W44-LANG01-FRONTIER-CHANGE-08` uses FRONTIER-SHOT-ACCOUNTING.
+  Decode the source, full ledger and independent instrument reference
+  with the same selected mathematical scope.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
