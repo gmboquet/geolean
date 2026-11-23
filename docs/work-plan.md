@@ -3105,8 +3105,16 @@ formal consumers and preserve original theorem statements and provenance.
   availability and the authorized calendar axis. Preserve every named
   curve alternative with its ordered interval and retain explicit absence.
 - `GL-W46-SCI01-CHANGE-13` uses GL-W46-SCI01-CHANGE-12. Join each
-  admitted mode to its checked curve and compute the material-age
-  bounds with the registered laboratory, reservoir and systematic terms.
+  verified reading with the matching registered curve and signed offset
+  terms. Preserve mode order, exact calendar-year material age bounds
+  and explicit missingness. The standalone original-byte fixture checks
+  two distinct correction ranges, absence and 17 refusals.
+- `GL-W46-SCI01-CHANGE-14` uses GL-W46-SCI01-CHANGE-09 and
+  GL-W46-SCI01-CHANGE-13. Join each material-age alternative with the
+  prospectively registered mechanism for the same control. Derive its
+  conditional in-situ or reworked deposition constraint. For mixed
+  provenance, preserve compatible original components and unresolved
+  deposition.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

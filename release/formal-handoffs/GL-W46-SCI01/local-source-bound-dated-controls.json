@@ -1,12 +1,13 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI01-CHANGE-12"
+      "GL-W46-SCI01-CHANGE-13",
+      "GL-W46-SCI01-CHANGE-09"
     ],
-    "exit_evidence": "Verified original-by-mode material-age bounds and an unresolved result for absent dates.",
-    "procedure": "Join each admitted reading mode to the checked calibration alternative by exact name and curve. Apply the authorized calendar axis and that mode's laboratory, reservoir and systematic intervals. Preserve each material-age alternative and explicit absence for the later mechanism comparison.",
-    "source": "lean/GeoLean/Validation/DatedControlProjection.lean",
-    "task": "GL-W46-SCI01-CHANGE-13"
+    "exit_evidence": "Exact per-mode conditional deposition constraints or explicitly unresolved mixed deposition with supported source originals.",
+    "procedure": "Join the checked registered mechanism for the same enrolled control, study and adoption to each verified material-age mode. Apply the registered in-situ or reworked relation, or keep compatible original mixture components with deposition unresolved.",
+    "source": "lean/GeoLean/Validation/DatedControlMechanismProjection.lean",
+    "task": "GL-W46-SCI01-CHANGE-14"
   },
   "deposition_mechanism": {
     "audit": {
@@ -123,6 +124,68 @@
     "task": "GL-W46-SCI01-CHANGE-06"
   },
   "format": "geolean-local-development-handoff/1",
+  "material_age_alternatives": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.MaterialMode.material_ordered": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.MaterialMode.material_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.VerifiedDate.materialModes_readings": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "bbb224031a60620aaadd79c9f3d2e8cc4ba9ad86",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlProjection.olean PROJECT/lean/GeoLean/Validation/DatedControlProjection.lean",
+    "compiled_object_sha256": "sha256:f42592558546af28904c496276ea39197a630b704bb91345fc70279e7e48fc0c",
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-12"
+    ],
+    "fixture": {
+      "accepted": 2,
+      "compiled_object_sha256": "sha256:b2e5f1eafbb5228633d2d4761d04599146798796f526b4d6e26c19cc53af2959",
+      "diagnostic_sha256": "sha256:052fd5480f672c1fdd708619916ed8ddb2f8df52d7506fab46c0da442022163e",
+      "expected_material_years_bp1950": {
+        "alternate": [
+          "2940",
+          "2952"
+        ],
+        "primary": [
+          "975",
+          "1995"
+        ]
+      },
+      "passed_controls": 19,
+      "printed_audits": 5,
+      "refused_as_expected": 17,
+      "source": "tests/lean/accept/DatedControlReading.lean",
+      "source_sha256": "sha256:c183856f4de36dd8e05f3b750e35fea93ca753ef137c56ca24cd13e697a5fb85"
+    },
+    "source": "lean/GeoLean/Validation/DatedControlProjection.lean",
+    "source_sha256": "sha256:e43fda8944c48d7725aa21665a301dd45a2ab5bcb3978de2ad80e3919c2da312",
+    "statement": "Each verified original reading keeps its registered curve, original position and signed calibration terms. The material age is enclosed per alternative under its signed error and apparent-age equation. A missing control has no material modes.",
+    "task": "GL-W46-SCI01-CHANGE-13",
+    "verified_date_source_sha256": "sha256:0c0879d1474d319ed353d49c77b13331c2f31394a6c5f638ec4ff2ba675c1897"
+  },
   "material_age_calibration": {
     "audit": {
       "GeoLean.Validation.DatedControls.Calibration.material_sound": {
