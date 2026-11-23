@@ -2757,9 +2757,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-A02-CHANGE-01` uses GL-W46-A02-SCOPE. The exact signed
   interval for each original reading is equivalent to an admissible
   separately bounded residual under the same shared bias.
-- `GL-W46-A02-CHANGE-02` uses GL-W46-A02-CHANGE-01. Intersect every
-  retained reading with the prospective calibration limits. Prove exact
-  shared-bias feasibility and the strict contradiction criterion.
+- `GL-W46-A02-CHANGE-02` uses GL-W46-A02-CHANGE-01. The closed
+  intersection is the exact shared bias for the adopted calibration and
+  all its valid readings. An inverted bound proves incompatibility.
+- `GL-W46-A02-CHANGE-03` uses GL-W46-A02-CHANGE-02. Retain the
+  original sources imposing the decisive lower and upper bounds.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
