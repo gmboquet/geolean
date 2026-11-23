@@ -358,6 +358,8 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.Proof.ControlledStudyCoverage.registered_pair_coverage
 #print axioms GeoLean.Proof.CoupledStudyCoverage.Endpoint.encloses
 #print axioms GeoLean.Proof.CoupledStudyCoverage.Checked.coverage
+#print axioms GeoLean.Proof.CoupledStudyCoverage.PublishedStudy.published_reference
+#print axioms GeoLean.Proof.CoupledStudyCoverage.PublishedStudy.coverage
 #print axioms GeoLean.Proof.ControlledStudyTerminal.BoundRow.encloses
 #print axioms GeoLean.Proof.ControlledStudyTerminal.DisjointCoordinate.excludes
 #print axioms GeoLean.Proof.ControlledStudyTerminal.CheckedHistory.encloses
@@ -367,6 +369,8 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.Dynamics.ForcedSharedAgeSupport.checkCandidateInput_dynamics
 #print axioms GeoLean.Dynamics.E2ECoupledForwardTerminals.OriginalProjection.source_meaning
 #print axioms GeoLean.Dynamics.E2ECoupledForwardTerminals.ProjectedHistory.encloses
+#print axioms GeoLean.Dynamics.E2ECoupledForwardTerminals.Published.source_meaning
+#print axioms GeoLean.Dynamics.E2ECoupledForwardTerminals.Published.exact_mean
 #print axioms GeoLean.General.SolverReplay.transformedPeak_is_least
 #print axioms GeoLean.General.SolverReplay.computed_eta_preserves_validity
 #print axioms GeoLean.General.SolverReplay.radius_within_request

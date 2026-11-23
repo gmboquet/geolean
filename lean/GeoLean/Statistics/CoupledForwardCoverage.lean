@@ -22,14 +22,10 @@ private def identity? (value : Value) : Option String := do
   let .string digest ← member? identity "digest" | none
   return digest
 
-def reference {bits protocol alignment alignmentPin registrationPin base claim}
+abbrev reference {bits protocol alignment alignmentPin registrationPin base claim}
     (projection : Projection bits protocol alignment alignmentPin registrationPin base claim)
     (model : GeoLean.E2EDiffusionMean.Model) : E2EForwardPublication.Projection :=
-  let reg := base.registration
-  let baseline := base.input.history.model.nominalOffset reg.slowForcing
-  let shift := FEMReservoirSampling.driveBounds { reg with offset := reg.offset - baseline } claim.lower claim.upper
-  ⟨(model.initialLeft + model.initialRight) / 2, base.result.final.time, (claim.lower, claim.upper),
-    (shift.lower, shift.upper), projection.rows.map (fun (name, row) => (name, row.slow, row.fast))⟩
+  E2ECoupledForwardTerminals.reference projection model
 
 def RegisteredSource (anchors : Anchors) (protocol : Value) (alignmentPin registrationPin : String) (base : Replay) : Prop :=
   identity? protocol = some anchors.protocol ∧ anchors.alignment = alignmentPin ∧ anchors.registration = registrationPin ∧
@@ -47,7 +43,7 @@ def checkDesign (anchors : Anchors) (fitted : FittedDesign) (forward : E2EForwar
   expectedFit anchors fitted posterior identification
   let (law, sampler) ← samplerSource anchors fitted procedure
   guard (anchors.scale = 1)
-  expectedForcing anchors forward sampler "shift-registered-forcing-by-candidate-offset/v1"
+  expectedForcing anchors forward sampler E2EForwardPublication.ForcingLaw.coupled.tag
   expectedTransport anchors fitted law
 
 theorem checkDesign_matches {anchors fitted forward posterior procedure identification}
