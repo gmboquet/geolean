@@ -359,3 +359,5 @@ import GeoLean.Historical.SharedStudyIdentification
 #print axioms GeoLean.UQ.CoupledChronologyComponentMeasure.labelled_posterior
 #print axioms GeoLean.UQ.CoupledModeApproximationBridge.original_posterior_order
 #print axioms GeoLean.UQ.PartitionedDualGuard.selected_claim
+#print axioms GeoLean.UQ.CoupledModeApproximationSource.Certificate.original_documents
+#print axioms GeoLean.UQ.CoupledModeApproximationSource.Certificate.conditional_order

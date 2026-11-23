@@ -117,12 +117,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W45-SCI01-CHANGE-03"
+      "GL-W45-SCI01-CHANGE-04"
     ],
-    "exit_evidence": "Typed original-byte rejection or a complete report with source-indexed conditional order basis for each exact row.",
-    "procedure": "Reopen the original chronology request and model plus independent approximation selection, estimates and report from bounded original bytes. Bind candidate and row-wise warrant selections and reconstructed table to the exact registered roster.",
-    "source": "lean/GeoLean/UQ/CoupledModeApproximationSource.lean",
-    "task": "GL-W45-SCI01-CHANGE-04"
+    "exit_evidence": "Scoped positive original-byte replay retaining each prior, mode and clock relation on the same selected physics and fitted reading inputs.",
+    "procedure": "Reconstruct a synthetic two-world continuous chronology and two separately weighted modes and prior scenarios, rebuild original order tables, and replay the five exact originals. Compare published conditional order intervals with the exact independently computed row masses.",
+    "source": "tests/lean/accept/CoupledModeApproximationSource.lean",
+    "task": "GL-W45-SCI01-CHANGE-05"
   },
   "exact_approximation_intersection": {
     "audit": {
@@ -408,6 +408,38 @@
       "GeoLean.UQ.CoupledChronologyPrior.conditional_order_bounds",
       "GeoLean.UQ.CoupledChronologyPrior.world_order_bands"
     ]
+  },
+  "original_source_approval_and_replay": {
+    "audit": {
+      "GeoLean.UQ.CoupledModeApproximationSource.Certificate.conditional_order": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.CoupledModeApproximationSource.Certificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "77799e45acfa4d1bfa35f1e7b0dfb7a91bbeb65b",
+    "build_command": "lake build +GeoLean.UQ.CoupledModeApproximationSource",
+    "compiled_object_sha256": "sha256:fe659e5815d21e93c14ea3ae5c52ed8c29c9546bea26d84fc53ff926bcbf1d45",
+    "depends_on": [
+      "GL-W45-SCI01-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/UQ/CoupledModeApproximationSource.lean",
+    "source_sha256": "sha256:c4a924faa2a08c432031076f9a1147b97b2dde1ea0cbb51cdb11fe9a7dca6a62",
+    "statement": "Parse the original chronology, physical model, independently selected companion request, estimates and reported order outcomes. Match exact target, candidate, original role lengths and digests, all estimate/report keys and each independently approved warrant. Recheck the original model rows and order tables before proving any conditional mode order. The trusted host must still authenticate the provided original identities and mathematical approximation warrant.",
+    "task": "GL-W45-SCI01-CHANGE-04"
   },
   "physical_originals_and_order_dependencies": {
     "allowed_axioms": [
