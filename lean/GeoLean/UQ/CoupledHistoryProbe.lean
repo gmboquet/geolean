@@ -181,7 +181,9 @@ private theorem Probe.chronology_bound (p : Probe l box start h steps) (z : Fin 
   have endpoints : ∀ u ∈ [c.1,c.2], |(q.delta l start h k u).value z| ≤ (p.chronologyError:ℝ) := by
     intro u hm
     have each : formBound box (q.delta l start h k u) ≤ q.segmentError l box start h k := by
-      simp only [Plan.segmentError,if_pos order]
+      change _ ≤ (if c.1 ≤ c.2 then
+        max (formBound box (q.delta l start h k c.1)) (formBound box (q.delta l start h k c.2)) else 0)
+      rw [if_pos order]
       rcases List.mem_cons.mp hm with rfl | tail
       · exact le_max_left _ _
       · have eq : u=c.2 := List.mem_singleton.mp tail
@@ -242,8 +244,11 @@ theorem Probe.enclosed (p : Probe l box start h steps) (z : Fin n → ℝ) (Y : 
     exact (abs_add_le _ _).trans (add_le_add pieces hd)
   change |(Y (t-start) p.state+p.calibration.value z+dlt)-p.plan.nominal.value z| ≤ _
   have fn : p.plan.nominal.value z = anchor + p.calibration.value z := by
-    simp [Plan.nominal,addScaled_value,anchor,t,Probe.centerSlope,Probe.ageMidpoint,Probe.age,Probe.calibration,Probe.plan,
-      CoupledHistoryFlow.plan] <;> ring
+    change p.plan.nominal.value z =
+      p.plan.anchor.value z + (p.plan.slope : ℝ) * (p.plan.input.age.value z - p.plan.midpoint) +
+        p.plan.input.calibration.value z
+    simp only [Plan.nominal, addScaled_value, constant_value, Rat.cast_one, Rat.cast_neg, one_mul, neg_mul]
+    ring
   rw [fn]
   have rearrange : (Y (t-start) p.state+p.calibration.value z+dlt)-(anchor+p.calibration.value z) =
       Y (t-start) p.state-anchor+dlt := by ring

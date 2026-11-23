@@ -64,7 +64,8 @@ def fittedLikelihood {X : Type*} (readings : List (String × Band)) (actual : St
 theorem registeredLikelihood_from_readings {X : Type*} (sensors : List Sensor)
     (actual : String → X → ℝ) (x : X) :
     registeredLikelihood sensors actual x = fittedLikelihood (fittedReadings sensors) actual x := by
-  simp only [registeredLikelihood,fittedLikelihood,fittedReadings,List.map_map,Function.comp_apply]
+  simp only [registeredLikelihood, fittedLikelihood, fittedReadings, List.map_map]
+  rfl
 
 theorem registeredLikelihood_extend {X : Type*} (added old : List Sensor)
     (enabled : ∀ s ∈ added, s.fitted = true) (actual : String → X → ℝ) (x : X) :
@@ -309,6 +310,7 @@ theorem replayCalibrationCell_enclosed (cell : Region × List LocalSensor) (targ
     rw [sets]
     exact integral_congr_ae (ae_restrict_of_ae_restrict_of_subset inter_subset_left agreement)
   rw [indicator_integral _ _ measurable, indicator_integral _ _ measurable.compl]
+  dsimp only [s, selected, targetEvent, ProxyCalibration.inside] at total inside other
   dsimp only at bounds
   rw [total, inside, other] at bounds
   simpa only [ProxyCalibration.inside, replayCalibrationCell, localLikelihood, roster] using bounds
@@ -333,6 +335,7 @@ private theorem replayTotals_inside (cells : List (Region × List LocalSensor)) 
   simp only [replayTotals, List.map_map, Function.comp_def]
   exact sum_inside cells _ _ actual bounds
 
+set_option maxHeartbeats 600000 in
 /-- Sum the published per-cell plans over one checked dated region. Both
 event sides use one true likelihood and one target response across its cells. -/
 theorem replayCalibration_enclosed (base : Region) (sensors : List (PreparedSensor base))
@@ -358,14 +361,23 @@ theorem replayCalibration_enclosed (base : Region) (sensors : List (PreparedSens
       (partitionCalibration_responses sensors base member hx).1
     replayCalibrationCell_enclosed cell target event actual likelihood measurable
       (integrable.mono_set included) (model cell member) (fun x hx => targetError x (included hx)) (checked cell member)
-  have split (weight : Coordinates 2 → ℝ) (fi : IntegrableOn weight (domain base.rows)) :=
-    partitionCalibration_setIntegral sensors base Subset.rfl geometry weight fi
-  dsimp only
-  rw [split likelihood integrable, split (selected.indicator likelihood) (integrable.indicator measurable),
-    split (selectedᶜ.indicator likelihood) (integrable.indicator measurable.compl)]
-  exact ⟨replayTotals_inside cells target event _ _ (fun c h => (bounds c h).1),
-    replayTotals_inside cells target event _ _ (fun c h => (bounds c h).2.1),
-    replayTotals_inside cells target event _ _ (fun c h => (bounds c h).2.2)⟩
+  have split := @partitionCalibration_setIntegral base sensors base (fun _ member => member) geometry
+  change ProxyCalibration.inside (replayTotals (cells.map (replayCalibrationCell target event)) BandReplay.evidence)
+        (∫ x in domain base.rows, likelihood x) ∧
+    ProxyCalibration.inside (replayTotals (cells.map (replayCalibrationCell target event)) BandReplay.event)
+        (∫ x in domain base.rows, selected.indicator likelihood x) ∧
+    ProxyCalibration.inside (replayTotals (cells.map (replayCalibrationCell target event)) BandReplay.complement)
+        (∫ x in domain base.rows, selectedᶜ.indicator likelihood x)
+  refine ⟨?_, ?_, ?_⟩
+  · rw [split likelihood integrable]
+    exact replayTotals_inside cells target event BandReplay.evidence
+      (fun c => ∫ x in domain c.1.rows, likelihood x) (fun c member => (bounds c member).1)
+  · rw [split (selected.indicator likelihood) (integrable.indicator measurable)]
+    exact replayTotals_inside cells target event BandReplay.event
+      (fun c => ∫ x in domain c.1.rows, selected.indicator likelihood x) (fun c member => (bounds c member).2.1)
+  · rw [split (selectedᶜ.indicator likelihood) (integrable.indicator measurable.compl)]
+    exact replayTotals_inside cells target event BandReplay.complement
+      (fun c => ∫ x in domain c.1.rows, selectedᶜ.indicator likelihood x) (fun c member => (bounds c member).2.2)
 
 private theorem add_inside {b c : Band} {x y : ℝ}
     (first : ProxyCalibration.inside b x) (second : ProxyCalibration.inside c y) :
@@ -611,7 +623,6 @@ theorem datedSeparation_sound (domains : List Region) (coordinate : Form)
     domains.Pairwise (fun a b => AEDisjoint Lebesgue (domain a.rows) (domain b.rows)) := by
   simp only [datedSeparation, Bool.and_eq_true, decide_eq_true_eq, List.pairwise_map] at pass
   obtain ⟨vary, ordered⟩ := pass
-  clear pass
   induction domains with
   | nil => exact .nil
   | cons a rest ih =>

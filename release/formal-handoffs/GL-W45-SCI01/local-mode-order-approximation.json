@@ -83,6 +83,50 @@
     "task": "GL-W45-SCI01-CHANGE-01"
   },
   "format": "geolean-local-development-handoff/1",
+  "original_flow_and_likelihood_dependencies": {
+    "depends_on": [
+      "GL-W45-SCI01-CHANGE-02A"
+    ],
+    "remaining": [
+      "Later original chronology dependency failures isolated by the direct component target."
+    ],
+    "scope": "Recompile the signed coupled-flow bounds, mesh interpolation, horizon equation, calibrated probe and likelihood integrals with their exact preceding theorems.",
+    "sources": {
+      "lean/GeoLean/UQ/CalibratedPosteriorMeasure.lean": "sha256:62736937d449f888eb2a5e25b982df84c055d007388456343164ddd79c5baa4b",
+      "lean/GeoLean/UQ/CoupledDissipation.lean": "sha256:004e828e23138e37f92da9f19cbc3a73cfe8c2d5ef9edc998bcb189715addfd8",
+      "lean/GeoLean/UQ/CoupledHistoryEquation.lean": "sha256:3878a85e76c412c19ecf1c7d3106b3c749a0ecd558f999072e10707b7850a970",
+      "lean/GeoLean/UQ/CoupledHistoryFlow.lean": "sha256:a22b540c4567b941a8e37c51b87ca64cedb9a0354da5e64976f648320d146e6b",
+      "lean/GeoLean/UQ/CoupledHistoryProbe.lean": "sha256:14b6d5cc7199fd46f885d34206cb8e429e02554a43cedd0eb3a634bd525bee95"
+    },
+    "task": "GL-W45-SCI01-CHANGE-02B",
+    "validated_declarations": {
+      "GeoLean.UQ.CalibratedPosteriorMeasure.replayCalibration_enclosed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.UQ.CoupledFlowCalculus.nonexpansive_step_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.UQ.CoupledHistoryFlow.Law.exact_trajectory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.UQ.CoupledHistoryFlow.Law.physical_iff_equation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.UQ.CoupledHistoryFlow.Probe.enclosed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
   "scope": {
     "contract": "geolean-coupled-posterior-mode-order-approximation/1",
     "formal_exit": "Intersect independently warranted numerical mass bands with the existing original physical posterior enclosures, preserve every mode and prior and derive conditional order only when the original shared mode normalizer is certified positive.",
