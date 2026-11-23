@@ -2300,8 +2300,12 @@ formal consumers and preserve original theorem statements and provenance.
   Exact controls retain distinct compatible binary intervention effects,
   sharp unattained continuous endpoints and exact deterministic preimages.
 - `GL-W44-LANG01-INFERENCE-CHANGE-07` uses INFERENCE-CHANGE-01.
-  Bind observational and predictive targets to the declared support,
-  evaluation law, candidate and protected partitions.
+  Observational and learned measures bind the original population,
+  support, predictor, loss and protected evaluation roles. Transport
+  has a separate same-functional law correspondence.
+- `GL-W44-LANG01-INFERENCE-CHANGE-08` uses INFERENCE-CHANGE-01.
+  Prove complete weighted pooling with original study support, signed
+  alignment, missing evidence and shared genealogy.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
