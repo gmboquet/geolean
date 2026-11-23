@@ -2,6 +2,7 @@
 """Authenticate selected SciCert campaign originals and replay the witnessed words in Lean."""
 
 import argparse
+from copy import deepcopy
 import json
 from pathlib import Path
 import re
@@ -172,12 +173,14 @@ def bind_outcomes(outcomes, procedure, campaign):
 
 
 def prepare_originals(directory, pins, approval_path, approval_pin, local_trust_pin,
-                      *, execution=None, statistics_pin=None, before_outcomes=None):
+                      *, execution=None, statistics_pin=None, before_outcomes=None, before_release=None):
     """Authenticate the campaign and run any selected scientific preflight before opening results."""
     selected = execution is not None
     require(selected == (statistics_pin is not None), "Select the execution and statistical originals together")
     require(before_outcomes is None or (selected and callable(before_outcomes)),
             "A publication preflight requires selected statistical originals")
+    require(before_release is None or (selected and callable(before_release) and before_outcomes is None),
+            "Select at most one preflight for the statistical originals")
     pins = dict(pins)
     approval = decode(measured(approval_path, approval_pin, 65_536))
     originals = {role: measured(directory / FILES[role], pins[role], 64 * 1024 * 1024)
@@ -192,6 +195,10 @@ def prepare_originals(directory, pins, approval_path, approval_pin, local_trust_
         ledger.write_bytes(originals["ledger"])
         campaign, stats, event = campaign_projection(ledger, report, trust, witnessed=True)
         request, transcript, receipt = authenticate_witness(approval, trust.issuers, report, procedure, campaign, event)
+    packet = canonical(["geolean-witnessed-fixed-campaign-projection/1", event.position, campaign])
+    measured_campaign = {"original_sha256": pins, "approval_sha256": approval_pin, "local_trust_sha256": local_trust_pin,
+                         "witness": receipt, "witness_position": event.position, "projection_sha256": raw_digest(packet),
+                         "fixed_count": stats}
     documents = {}
     if selected:
         execution_doc = decode(execution)
@@ -200,18 +207,18 @@ def prepare_originals(directory, pins, approval_path, approval_pin, local_trust_
         if before_outcomes is not None:
             require(before_outcomes(execution, originals["procedure"]) is True,
                     "The selected publication preflight refused the authenticated procedure")
+        if before_release is not None:
+            selection = {"campaign": deepcopy(measured_campaign), "statistics_sha256": statistics_pin}
+            require(before_release(execution, originals["procedure"], selection) is True,
+                    "The selected publication preflight refused the authenticated campaign")
         documents = {"execution": execution, "procedure": originals["procedure"],
                      "statistics": measured(directory / STATISTICS_FILE, statistics_pin, 4 * 1024 * 1024)}
     outcomes = measured(directory / FILES["outcomes"], pins["outcomes"], 4 * 1024 * 1024)
     bind_outcomes(decode(outcomes), procedure, campaign)
-    packet = canonical(["geolean-witnessed-fixed-campaign-projection/1", event.position, campaign])
     documents.update(projection=packet, request=canonical(request), transcript=canonical(transcript), outcomes=outcomes)
     plan = request["word_origin_plan"]
     witness_pins = (receipt["request_sha256"], request["procedure_sha256"], request["registration_head"],
                     plan["issuer"], plan["source_sha256"], plan["key_sha256"])
-    measured_campaign = {"original_sha256": pins, "approval_sha256": approval_pin, "local_trust_sha256": local_trust_pin,
-                         "witness": receipt, "witness_position": event.position, "projection_sha256": raw_digest(packet),
-                         "fixed_count": stats}
     return documents, witness_pins, measured_campaign
 
 

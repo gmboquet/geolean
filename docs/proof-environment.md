@@ -1070,10 +1070,22 @@ before `authorize` returns, then compiles
 `CoupledWitnessedCoverageInput.certified` on the same execution and procedure.
 The final proof includes the verifier-generated preflight declarations
 and can be checked on its own. On acceptance the destination contains
-`Preflight.lean`, `Preflight.olean`, `Proof.lean`, `Proof.olean` and a
-joint `report.json`. Candidate use requires the authorized coupled study
+`Preflight.lean`, `Preflight.olean`, `Proof.lean`, `Proof.olean`, a
+joint `report.json`, and `handoff.json`. Candidate use requires the authorized coupled study
 selection and its original publications.
 [Owned coupled verification record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-owned-coupled-coverage.json)
+
+For independent verification, call the same entry point with
+`handoff_directory` and the externally selected SHA-256 of its
+`handoff.json` as `expected_handoff`. Use
+`prepare_originals(..., execution=execution, before_release=authorize)`
+to supply the signed campaign identity and statistics pin before the
+reader opens either result file. Select the same execution, proof
+environment and coupled recipe independently. The verifier regenerates
+the proof sources and measures the retained producer files after the new
+kernel checks. Each host retains its own objects. The independent receipt
+records the producer manifest digest as `verified_handoff_sha256`.
+[Independent handoff verification record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-coupled-coverage-handoff.json)
 
 ### Request-bound coupled coverage root
 

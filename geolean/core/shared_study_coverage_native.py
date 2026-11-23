@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 
-from . import e2e_forward_native, shared_age_inverse_native, shared_study_native
+from . import coupled_coverage_handoff, e2e_forward_native, shared_age_inverse_native, shared_study_native
 from .budget import Budget
 from .codec import canonical, decode, raw_digest
 from .errors import VerificationError, require
@@ -136,6 +136,7 @@ def _check_coupled(installation, names, generated, proof_source, budget):
     return check_owned_source(
         installation, (_PREFLIGHT_MODULE,), _PREFLIGHT_METHODS, names, generated, proof_source, budget,
         helpers=(Path(__file__), Path(shared_study_native.__file__), Path(e2e_forward_native.__file__),
+                 Path(coupled_coverage_handoff.__file__),
                  Path(shared_age_inverse_native.__file__), Path(__file__).with_name("observation_native.py"),
                  Path(__file__).with_name("registered_fem_native.py")),
         source_limit=min(_SOURCE_LIMIT, budget.limits.bytes),
@@ -205,16 +206,27 @@ end CoupledWitnessedCoverageInput
 
 def replay_coupled(inventory, expected_inventory, expected_request, forward, forward_pins,
                    prepare_campaign, installation, destination, *, budget=None, proof_request,
-                   expected_identification, forward_inventory, expected_forward_inventory):
+                   expected_identification, forward_inventory, expected_forward_inventory,
+                   handoff_directory=None, expected_handoff=None):
     """Run the signed reader with an owned preflight, then certify its exact published input.
 
     The verifier's campaign reader must invoke its second argument before opening results,
-    as tools.replay_witnessed_campaign.prepare_originals does with before_outcomes.
+    as tools.replay_witnessed_campaign.prepare_originals does with before_outcomes. For a
+    handoff replay, use before_release to supply the authenticated campaign and statistics pin.
     """
     require(isinstance(installation, LeanInstallation), "UNSUPPORTED_LEAN_BACKEND")
     budget = budget or Budget()
     destination = Path(destination).absolute()
     require(not destination.exists() and not destination.is_symlink(), "SHARED_COVERAGE_OUTPUT_EXISTS")
+    require((handoff_directory is None) == (expected_handoff is None), "COUPLED_HANDOFF_SELECTION")
+    selection = {
+        "forward_inventory_sha256": expected_forward_inventory,
+        "inverse_inventory_sha256": expected_inventory,
+        "inverse_request_sha256": expected_request,
+        "identification_sha256": expected_identification,
+    }
+    retained = (coupled_coverage_handoff.read_manifest(handoff_directory, expected_handoff, selection, budget.limits)
+                if handoff_directory is not None else None)
     destination.parent.mkdir(parents=True, exist_ok=True)
     forward, forward_pins = dict(forward), dict(forward_pins)
     with TemporaryDirectory(prefix=".geolean-coupled-coverage-", dir=destination.parent) as scratch:
@@ -223,19 +235,28 @@ def replay_coupled(inventory, expected_inventory, expected_request, forward, for
         preflight = None
         attempted = False
 
-        def authorize(execution, procedure):
+        def authorize(execution, procedure, release=None):
             nonlocal preflight, attempted
             require(not attempted, "COUPLED_PREFLIGHT_REPEATED")
             attempted = True
+            if retained is not None:
+                require(release == {key: retained[key] for key in ("campaign", "statistics_sha256")},
+                        "COUPLED_HANDOFF_CAMPAIGN")
             source, measured = render_coupled_preflight(
                 inventory, expected_inventory, expected_request, forward, forward_pins, execution, procedure,
                 budget=budget, proof_request=proof_request, expected_identification=expected_identification,
                 forward_inventory=forward_inventory, expected_forward_inventory=expected_forward_inventory,
             )
+            if retained is not None:
+                require(measured == retained["study"] and raw_digest(source.encode()) == retained["files"]["Preflight.lean"],
+                        "COUPLED_HANDOFF_PREFLIGHT")
             evidence = _check_coupled(
                 installation, ("CoupledPublicationPreflightInput.ready", _PREFLIGHT_THEOREM),
                 source, preflight_source, budget,
             )
+            if retained is not None:
+                require(coupled_coverage_handoff.checker_identity(evidence) == retained["checker"],
+                        "COUPLED_HANDOFF_CHECKER")
             preflight = source, measured, evidence, procedure
             return True
 
@@ -248,7 +269,12 @@ def replay_coupled(inventory, expected_inventory, expected_request, forward, for
             proposal = _campaign_proposal(documents, witness_pins, forward["execution"], budget.limits)
             require(documents["procedure"] == procedure and proposal == measured["sampler_proposal_sha256"],
                     "COUPLED_PREFLIGHT_PROCEDURE_CHANGED")
+            document_digests = {role: raw_digest(raw) for role, raw in documents.items()}
             generated = _render_coupled_completion(source, documents, witness_pins, budget.limits)
+            if retained is not None:
+                require(document_digests == retained["statistical_documents_sha256"] and campaign == retained["campaign"]
+                        and raw_digest(generated.encode()) == retained["files"]["Proof.lean"],
+                        "COUPLED_HANDOFF_COMPLETION")
             evidence = _check_coupled(
                 installation, ("CoupledWitnessedCoverageInput.accepted", COUPLED_THEOREM),
                 generated, output / "Proof.lean", budget,
@@ -261,14 +287,23 @@ def replay_coupled(inventory, expected_inventory, expected_request, forward, for
             require(raw_digest(preflight_source.read_bytes()) == gate["proof_source_sha256"]
                     and raw_digest(preflight_source.with_suffix(".olean").read_bytes()) == gate["proof_object_sha256"],
                     "COUPLED_PREFLIGHT_ARTIFACT_CHANGED")
+            if retained is not None:
+                coupled_coverage_handoff.verify_files(handoff_directory, retained, budget)
         receipt = {
             "format": "geolean-coupled-witnessed-coverage-replay/1", "theorem": COUPLED_THEOREM,
+            "selection": selection,
             "preflight": {"theorem": _PREFLIGHT_THEOREM, "originals": measured, "kernel_evidence": gate},
             "campaign": campaign,
-            "statistical_documents_sha256": {role: raw_digest(raw) for role, raw in documents.items()},
+            "statistical_documents_sha256": document_digests,
             "kernel_evidence": evidence,
         }
-        (output / "report.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+        if retained is not None:
+            receipt["verified_handoff_sha256"] = expected_handoff
+        report = (json.dumps(receipt, indent=2, sort_keys=True) + "\n").encode()
+        (output / "report.json").write_bytes(report)
+        manifest = canonical(coupled_coverage_handoff.build_manifest(receipt, report), budget.limits)
+        require(len(manifest) <= coupled_coverage_handoff.MAX_MANIFEST_BYTES, "COUPLED_HANDOFF_FORMAT")
+        (output / coupled_coverage_handoff.MANIFEST).write_bytes(manifest)
         require(not destination.exists() and not destination.is_symlink(), "SHARED_COVERAGE_OUTPUT_EXISTS")
         output.rename(destination)
     return receipt
