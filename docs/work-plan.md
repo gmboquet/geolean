@@ -2687,8 +2687,10 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-SCI02-CHANGE-03` uses GL-W45-SCI02-CHANGE-02. Bind the common
   original target and recheck every independently selected dual and member
   bound. Retain the selected identities of the six physical warrants.
-- `GL-W45-SCI02-CHANGE-04` uses GL-W45-SCI02-CHANGE-03. Open and check
-  each original warrant, ordered role and execution binding.
+- `GL-W45-SCI02-CHANGE-04` uses GL-W45-SCI02-CHANGE-03. Match each
+  original warrant to the same approved execution, stage and radius.
+- `GL-W45-SCI02-CHANGE-05` uses GL-W45-SCI02-CHANGE-04. Replay exact
+  competing physical histories and a separate prior with a negative envelope.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

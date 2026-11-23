@@ -1,12 +1,44 @@
 {
-  "continuation": {
+  "coherent_physical_error_warrants": {
+    "audit": {
+      "GeoLean.UQ.FamilyHistoryEvidence.Certificate.requested_upper": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.FamilyHistoryEvidence.CheckedWarrant.original_document": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "00b4299c961b2bba019c65070de507bcd4116566",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W45FamilyHistoryEvidence.olean PROJECT/lean/GeoLean/UQ/FamilyHistoryEvidence.lean",
+    "compiled_object_sha256": "sha256:a2601d83f13f56bbbf143ebe21249dbac4fab03f7c06477b358cfc99d3c77b73",
     "depends_on": [
       "GL-W45-SCI02-CHANGE-03"
     ],
-    "exit_evidence": "A source-indexed evidence closure with typed refusals for stale or switched errors and preserved conditional application assumptions.",
-    "procedure": "Reopen the six selected original error warrant records for every family member. Match current target, history, prior, the selected mathematical model and the single observed execution; check each ordered trace role and exact radius.",
     "source": "lean/GeoLean/UQ/FamilyHistoryEvidence.lean",
+    "source_sha256": "sha256:cc481f07fbb2b18e03120b55ebc610c8771d947c4ab463fb162f06021befb427",
+    "statement": "Reopen six exact error warrants for every retained member. Verify role and adjacent trace stage, current history/prior and common target, exact candidate and dual request, approved execution and matching declared radius. The named envelope theorem takes actual interpreted paths on those same observed execution identities as premises.",
     "task": "GL-W45-SCI02-CHANGE-04"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W45-SCI02-CHANGE-04"
+    ],
+    "exit_evidence": "Accepted source-bound common-target family with exact three branch caps, eighteen original warrants and a valid negative global envelope.",
+    "procedure": "Replay independently computed originals for two exact physical histories and a second prior for one history. Use negative family bounds to verify the envelope does not collapse to a preferred model or clip at zero.",
+    "source": "tests/lean/accept/FamilyHistoryEvidence.lean",
+    "task": "GL-W45-SCI02-CHANGE-05"
   },
   "format": "geolean-local-development-handoff/1",
   "joint_physical_path_global_expectation": {

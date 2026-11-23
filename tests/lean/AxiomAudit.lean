@@ -361,3 +361,9 @@ import GeoLean.Historical.SharedStudyIdentification
 #print axioms GeoLean.UQ.PartitionedDualGuard.selected_claim
 #print axioms GeoLean.UQ.CoupledModeApproximationSource.Certificate.original_documents
 #print axioms GeoLean.UQ.CoupledModeApproximationSource.Certificate.conditional_order
+
+#print axioms GeoLean.UQ.FamilyHistoryTransport.physical_global_upper
+#print axioms GeoLean.UQ.FamilyHistoryEnvelope.Certificate.adopted_mixture_bound
+#print axioms GeoLean.UQ.FamilyHistorySource.Certificate.original_documents
+#print axioms GeoLean.UQ.FamilyHistoryEvidence.CheckedWarrant.original_document
+#print axioms GeoLean.UQ.FamilyHistoryEvidence.Certificate.requested_upper
