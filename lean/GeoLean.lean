@@ -79,6 +79,12 @@ import GeoLean.Statistics.InferenceEvidenceSource
 import GeoLean.Statistics.InferenceSearchSource
 import GeoLean.Statistics.DiscoverySignificanceSource
 import GeoLean.Statistics.MeasuredGainSource
+import GeoLean.Statistics.FrontierInference
+import GeoLean.Statistics.FrontierDerivative
+import GeoLean.Statistics.FrontierModelRelation
+import GeoLean.Statistics.FrontierHorizon
+import GeoLean.Statistics.FrontierSchedule
+import GeoLean.Statistics.FrontierQubitSource
 import GeoLean.Statistics.RegisteredJointConfirmation
 import GeoLean.Statistics.E2EObservationReplay
 import GeoLean.Statistics.UniformUnit
