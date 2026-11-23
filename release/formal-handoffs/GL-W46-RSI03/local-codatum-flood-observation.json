@@ -56,12 +56,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI03-CHANGE-09"
+      "GL-W46-RSI03-CHANGE-10"
     ],
-    "exit_evidence": "An admitted, exact held-out role roster suitable for a later signed release without observation bytes.",
-    "procedure": "Open the selected prospective survey partition. Match exact patch/role assignments and fixed observation keys, exclude previously used source identities, and retain any legitimate shared preregistered roles.",
-    "source": "lean/GeoLean/Validation/CoDatumFloodPartition.lean",
-    "task": "GL-W46-RSI03-CHANGE-10"
+    "exit_evidence": "A typed release permit for precisely the approved reading roots.",
+    "procedure": "Admit the independently selected original publication manifest after the measured run. Verify its exact declared observation keys, missing declarations, later clock and disjoint measured originals, without opening the reading bodies.",
+    "source": "lean/GeoLean/Validation/CoDatumFloodRelease.lean",
+    "task": "GL-W46-RSI03-CHANGE-11"
   },
   "domain_extent": {
     "audit": {
@@ -87,6 +87,29 @@
     "task": "GL-W46-RSI03-CHANGE-04"
   },
   "format": "geolean-local-development-handoff/1",
+  "heldout_survey_partition": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.CheckedPartition.excluded_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "89562c53d6e536c41ddf955e2c443357553da2fc",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CoDatumFloodPartition.olean PROJECT/lean/GeoLean/Validation/CoDatumFloodPartition.lean",
+    "compiled_object_sha256": "sha256:b97dab44e6055c3d5f8cc19db4e9f8331e8a0a26ccfc31481374e9147fb3caa5",
+    "depends_on": [
+      "GL-W46-RSI03-CHANGE-09"
+    ],
+    "source": "lean/GeoLean/Validation/CoDatumFloodPartition.lean",
+    "source_sha256": "sha256:d58fbb28793aefb34a2c6028be3cf271284ec50c0a53fa34ae434792cf08dab2",
+    "statement": "The original held-out reservation matches each planned patch and its calibration before adoption. The exact water and bed observation roles do not use any original prior fitting or nonconfirmation observation key. The physical relation between identities and source groups remains an authenticated scope premise.",
+    "task": "GL-W46-RSI03-CHANGE-10"
+  },
   "measured_patch_extent": {
     "audit": {
       "GeoLean.Validation.CoDatumFloodObservation.DepthRange.missing_extent": {

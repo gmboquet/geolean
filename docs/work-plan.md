@@ -3002,9 +3002,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI03-CHANGE-09` uses GL-W46-RSI03-CHANGE-08. The patch
   basis binds both instruments, equal datum loading, the original matrix
   and law, and a separate signed residual warrant.
-- `GL-W46-RSI03-CHANGE-10` uses GL-W46-RSI03-CHANGE-09. Match the
-  exact held-out patch and observation roster against the prospective
-  partition and exclude previously used originals.
+- `GL-W46-RSI03-CHANGE-10` uses GL-W46-RSI03-CHANGE-09. The original
+  prospective partition reserves each water and bed role over the exact
+  patch calibration and excludes prior observation keys.
+- `GL-W46-RSI03-CHANGE-11` uses GL-W46-RSI03-CHANGE-10. Bind the later
+  independent release and exact reading roots before opening held-out
+  bodies.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
