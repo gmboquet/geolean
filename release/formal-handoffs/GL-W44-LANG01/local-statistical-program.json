@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-INFERENCE-CHANGE-01"
+      "GL-W44-LANG01-INFERENCE-CHANGE-05"
     ],
-    "exit_evidence": "A sharp bound supplies approximation by compatible effects. Claiming attainment additionally supplies an actual compatible model, and deterministic inversion uses the exact forward relation.",
-    "procedure": "Define the exact causal compatible-model image and deterministic inverse image. Preserve outer, sharp and attained lower and upper endpoints as distinct native propositions.",
-    "source": "lean/GeoLean/Statistics/IdentifiedSetTarget.lean",
-    "task": "GL-W44-LANG01-INFERENCE-CHANGE-05"
+    "exit_evidence": "The exact binary causal set has two attained effects, each open continuous endpoint is sharp and unattained, and deterministic inversion recovers the exact admissible preimage.",
+    "procedure": "Build observationally equivalent binary structural models with different interventions, an open continuous compatible image, and a deterministic square-root inversion. Verify separate endpoint proof and witness status.",
+    "source": "tests/lean/accept/IdentifiedSetTarget.lean",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-06"
   },
   "fixed_and_stopped_continuous_originals": {
     "audit": {
@@ -285,6 +285,97 @@
     "source_sha256": "sha256:3f60feaec2543587b54950a2df4d1d5f6da2b9c6eb282f053c017cbaf98fdfb1",
     "statement": "A normalized nonnegative proposal must assign positive mass to each positive conditioned atom. The exact correction preserves every atom, the conditional normalizer and query ratio. Separate finite numerator and denominator errors and an independently warranted numeric error bound the reported value. The positive denominator floor prevents a false finite certificate. Actual producer execution and its original warrants remain external premises.",
     "task": "GL-W44-LANG01-INFERENCE-CHANGE-03"
+  },
+  "inference_identified_and_inverse_images": {
+    "audit": {
+      "GeoLean.Statistics.IdentifiedSetTarget.Causal.attained_lower_has_compatible_model": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.IdentifiedSetTarget.Causal.attained_upper_has_compatible_model": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.IdentifiedSetTarget.Causal.effect_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.IdentifiedSetTarget.Causal.member_iff_compatible_effect": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.IdentifiedSetTarget.Inverse.solution_iff": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.IdentifiedSetTarget.LowerConclusion.attained_is_sharp": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.IdentifiedSetTarget.LowerConclusion.sharp_can_be_approached": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.IdentifiedSetTarget.UpperConclusion.attained_is_sharp": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.IdentifiedSetTarget.UpperConclusion.sharp_can_be_approached": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "03a1bf03a23fa8197e05abc8aa91368f183da6bf",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44IdentifiedSetTarget.olean PROJECT/lean/GeoLean/Statistics/IdentifiedSetTarget.lean",
+    "compiled_object_sha256": "sha256:ac6082ce8e42ebd27ec7c03080eb09da44387f63a02f23ee41d2772424d57517",
+    "depends_on": [
+      "GL-W44-LANG01-INFERENCE-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Statistics/IdentifiedSetTarget.lean",
+    "source_sha256": "sha256:c94b56b6446964619010805268a8f3a8c4fbf0686a754adf7e802d652b864283",
+    "statement": "The inverse image uses an admissible class, forward model and measured set. The causal image retains all admissible models sharing the selected observational law and applies the registered interventional effect. Lower and upper endpoint claim kinds are independent. Outer bounds enclose, sharp bounds have approaching compatible effects, and attainment requires a compatible model at the exact endpoint. The inverse theorem has no probability premise.",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-05"
   },
   "inference_scope": {
     "base_revision": "290e8ad1bb149f0db2ca4705f19a5c2a11cd5b45",

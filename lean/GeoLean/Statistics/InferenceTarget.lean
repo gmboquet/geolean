@@ -56,7 +56,7 @@ inductive Target where
   | posterior (generativeLaw simulator prior : SourceIndex) (conditioning : Conditioning)
   | deterministicInverse (forward compatibleClass measurements : SourceIndex)
   | observational (law population measurementSupport : SourceIndex)
-  | causal (compatibleClass observedLaw intervention : SourceIndex) (bound : BoundClaim)
+  | causal (compatibleClass observedLaw intervention : SourceIndex) (lower upper : BoundClaim)
   | learned (evaluationLaw predictor evaluationPopulation loss : SourceIndex)
   | metaAnalysis (studyRoster dependence : SourceIndex) (alignment : Alignment)
   | hypothesis (law population registration : SourceIndex) (comparison : Hypothesis)
