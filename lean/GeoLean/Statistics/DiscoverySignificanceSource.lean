@@ -284,6 +284,8 @@ inductive Failure where
   | invalidRun
   | invalidResult
   | invalidEntity
+  | nativeResultMismatch
+  | nativeEntityMismatch
   deriving DecidableEq, Repr
 
 def replay (requestBytes packetBytes : List UInt8) (limits : Limits) :
@@ -303,6 +305,17 @@ def replay (requestBytes packetBytes : List UInt8) (limits : Limits) :
           else .error .invalidResult
         else .error .invalidRun
     else .error .invalidRequest
+
+/-- Accept the reported projections of an independently selected native calculation. -/
+def Certificate.bindNative {requestBytes packetBytes : List UInt8} {limits : Limits}
+    (certificate : Certificate requestBytes packetBytes limits)
+    (result : Result) (entity : Option EntityProjection) :
+    Except Failure {verified : Certificate requestBytes packetBytes limits //
+      verified.packet.result = result ∧ verified.packet.entity = entity} :=
+  if sameResult : certificate.packet.result = result then
+    if sameEntity : certificate.packet.entity = entity then .ok ⟨certificate, sameResult, sameEntity⟩
+    else .error .nativeEntityMismatch
+  else .error .nativeResultMismatch
 
 theorem Certificate.original_documents {requestBytes packetBytes : List UInt8} {limits : Limits}
     (certificate : Certificate requestBytes packetBytes limits) :
