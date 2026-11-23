@@ -3331,9 +3331,17 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI02-CHANGE-40` uses GL-W46-SCI02-CHANGE-39. Run the owned
   proof against the selected installation and bind its emitted exact
   report and independent refusal receipts to the measured proof.
-- `GL-W46-SCI02-CHANGE-41` uses GL-W46-SCI02-CHANGE-40. Expose the
-  installed original-file replay command over selected manifest and
-  environment pins. Retain the exact sources, proof and report or refusal.
+- `GL-W46-SCI02-CHANGE-41` uses GL-W46-SCI02-CHANGE-40. Run
+  `tools/replay_assemblage_study.py` over the separately pinned manifest,
+  original content store and proof environment. Publish the exact manifest,
+  source closure, proof, execution and scientific report or typed refusal.
+  For a synthetic rerun use
+  `tests/fixtures/assemblage_original_study.json`. Write each case's
+  manifest string as ASCII, add the original attachment strings as exact
+  ASCII bytes to the content store, and use the case's selected digest.
+- `GL-W46-SCI02-LOCAL-AUDIT` uses GL-W46-SCI02-CHANGE-41. Add the public
+  named fossil declarations to the standalone audit and run the whole
+  suite against an exact candidate under the pinned local environment.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
