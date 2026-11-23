@@ -7,11 +7,58 @@
   ],
   "continuation": {
     "depends_on": [
+      "GL-W45-A01-JOINT-CHANGE-01"
+    ],
+    "exit_evidence": "Original-byte certificate preserves the declared risk ceiling and requested real output interval under the typed native mathematical premises.",
+    "procedure": "Bind the exact forward and dependent-risk original documents, input and jointly interpreted law pins, event roster and requested budget to a companion result.",
+    "source": "lean/GeoLean/UQ/ForwardJointSource.lean",
+    "task": "GL-W45-A01-JOINT-CHANGE-02"
+  },
+  "dependent_forward_execution_coverage": {
+    "audit": {
+      "GeoLean.UQ.ForwardJointExecution.Roles.charged_only_once": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.ForwardJointExecution.dependent_output_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.ForwardJointExecution.good_execution_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "434755831d4f65e9110c1ca0ab24941cc4b4f655",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W45ForwardJointExecution.olean PROJECT/lean/GeoLean/UQ/ForwardJointExecution.lean",
+    "compiled_object_sha256": "sha256:874928289c87f1708f74cb815ccfb6bc4f185ff077fd0b4ef4f0e8f5301c7710",
+    "depends_on": [
       "GL-W45-A01-JOINT-SCOPE"
     ],
-    "exit_evidence": "Named theorems keep all six numerical increments and charge every exact registered failure event once without a product assumption.",
-    "procedure": "Assign the protected forward reference and six incremental channels distinct ordered roles. Permit multiple roles to cite one named event. Transport all selected laws to one joint measure, prove that the complement of the charged event union encloses the final registered output and retains the input marginal.",
+    "shared_forward_enclosure": {
+      "object_sha256": "sha256:e8eac6463d6c11c295f2e2ea35a51efb151501f38e82e96d73e2c9bb0cbcaf03",
+      "source": "lean/GeoLean/UQ/ForwardExecution.lean",
+      "source_sha256": "sha256:c5fafc1dd21f8ffef55b8b1e86ee8de1cf52554c5aa2ee5bfe9c22746b1a0b24",
+      "theorem": "GeoLean.UQ.ForwardExecution.trace_mem_certified"
+    },
     "source": "lean/GeoLean/UQ/ForwardJointExecution.lean",
+    "source_sha256": "sha256:045765692bbaf4d29dc0df2e0b4d45788c41b41f269052334617475a0b17016e",
+    "statement": "Ordered roles retain the exact reference failure and six incremental error events on the same execution measure. Every original event digest is charged once even when several increments cite it. On the event complement, the existing executable forward interval encloses the final output. The original input marginal is retained and the risk proof uses no product assumption.",
     "task": "GL-W45-A01-JOINT-CHANGE-01"
   },
   "exact_execution_coverage": "7/10",
