@@ -1,0 +1,36 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W45-SCI02-SCOPE"
+    ],
+    "exit_evidence": "A named finite-increment and robust expectation proof with explicit shared-law and error premises.",
+    "procedure": "Sum the separately witnessed absolute increments on one selected probability draw and transport a checked exact continuous upper bound to its actual physical expectation.",
+    "task": "GL-W45-SCI02-CHANGE-01"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "scope": {
+    "contract": "geolean-competing-history-robust-transport/1",
+    "method": "Keep each history and its admitted fixed moment law separate. Reconstruct signed forcing, boundary, discrepancy, coupling, solver and approximation increments on one actual draw. Add each warranted radius once. Derive the envelope over all retained models and registered prior alternatives.",
+    "owner_source": "lean/GeoLean/UQ/FamilyHistoryTransport.lean",
+    "predecessors": {
+      "lean/GeoLean/UQ/ForwardJointExecution.lean": {
+        "declaration": "dependent_output_coverage",
+        "sha256": "sha256:045765692bbaf4d29dc0df2e0b4d45788c41b41f269052334617475a0b17016e"
+      },
+      "lean/GeoLean/UQ/PartitionedDualIntegrable.lean": {
+        "declaration": "all_moment_laws",
+        "sha256": "sha256:2898b19312ef9b67da5607643696a4587f8164224dc393f2e59dc4d4cf3eed69"
+      },
+      "lean/GeoLean/UQ/PartitionedDualSource.lean": {
+        "declaration": "Certificate.requested_global_bound",
+        "sha256": "sha256:84f801902926440cd4a9da7be27f186d3154518cde1710526ec3f60e231866d5"
+      }
+    },
+    "remaining_domain_inputs": [
+      "Independently selected current physical histories, exact target measurement scope and each adopted model and prior premise.",
+      "Original measured forcing, boundary, discrepancy, coupled numerical and approximation evidence that applies to every relevant law."
+    ],
+    "target": "A common original output, units and support with a published upper bound across all admitted continuous moment laws for each competing physical history."
+  },
+  "task": "GL-W45-SCI02-SCOPE"
+}

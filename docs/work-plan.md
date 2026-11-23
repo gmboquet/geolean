@@ -2674,6 +2674,13 @@ formal consumers and preserve original theorem statements and provenance.
   Exact examples cover positive, certain zero and unresolved normalizers,
   and reject a disjoint estimate and a negative error radius.
 
+- `GL-W45-SCI02-SCOPE` uses the exact continuous dual and original
+  forward path. Select competing physical histories with a common target
+  and independently warranted forcing, boundary and numerical increments.
+  [Development handoff](../release/formal-handoffs/GL-W45-SCI02/local-competing-history-transport.json)
+- `GL-W45-SCI02-CHANGE-01` uses GL-W45-SCI02-SCOPE. Transport a
+  mathematical bound to each physical expectation using the common draw.
+
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
   readings under its declared model. The fixtures warrant the point `4`
