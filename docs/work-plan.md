@@ -2744,7 +2744,8 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-PIL01-LOCAL-AUDIT` uses GL-W45-PIL01-CHANGE-10. Recompute
   the exact branch risks and each original width and conditional result.
   The independent audit binds 30 fixture paths and 25 predecessor paths.
-  The complete GeoLean suite is in progress.
+  The full GeoLean suite passed with 108 accepted proofs, 17 expected
+  rejections and 322 axiom audits.
 - `GL-W45-PIL01-HANDOFF` uses GL-W45-PIL01-LOCAL-AUDIT,
   GL-W41-A01-HANDOFF and GL-W44-A01-HANDOFF. Select authentic criteria,
   trajectories, original inverse inputs and applicable joint error
