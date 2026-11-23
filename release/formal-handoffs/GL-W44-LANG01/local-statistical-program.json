@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-GAIN-CHANGE-07"
+      "GL-W44-LANG01-GAIN-CHANGE-08"
     ],
-    "exit_evidence": "Each mutated original reaches its intended rejection guard; the independent original native packet and statuses keep their exact meanings.",
-    "procedure": "Replay typed refusals of original scope, evaluator, access, case and bound changes, confirmation reuse, fabricated policy or reward and checkpoint order, rollback and source swaps.",
-    "source": "tests/lean/accept/MeasuredGainControls.lean",
-    "task": "GL-W44-LANG01-GAIN-CHANGE-08"
+    "exit_evidence": "Matched original inventory and audit retain local proof, arithmetic and conditional family scope with actual observed resources and host authentication separately open.",
+    "procedure": "Independently reconstruct all exact arithmetic, input pins, original journal bindings, retained feedback and approved transition. Record the precise source candidate and run the full standalone suite from its exact Git blobs.",
+    "source": "release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json",
+    "task": "GL-W44-LANG01-GAIN-LOCAL-AUDIT"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -4197,6 +4197,35 @@
     "source_sha256": "sha256:cd5601225d8ffe58a80647b2eead352eae24157b21527208ed358f30e2982122",
     "statement": "Separate original observations for the selected baseline and candidate bind one frozen evaluator, metric, ordered cases, platform, allowed source roles, resource observation method and five-dimensional budget. Actual usage may differ within the matched ceilings. Only registered inputs may be read after enrollment, and every failure or interruption retains its original disposition.",
     "task": "GL-W44-LANG01-GAIN-CHANGE-01"
+  },
+  "measured_gain_original_negative_controls": {
+    "audit": {
+      "GeoLean.MeasuredGainControlFixture.interrupted_candidate_cannot_supply_a_score": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.MeasuredGainControlFixture.unlaunched_candidate_cannot_supply_a_score": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "ffecbcd9dd70c2e58cd8487fcc28030bc9007564",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44MeasuredGainControlFixture.olean tests/lean/accept/MeasuredGainControls.lean",
+    "depends_on": [
+      "GL-W44-LANG01-GAIN-CHANGE-07"
+    ],
+    "diagnostic_sha256": "sha256:be0a7cc423723133e1d11cd04b12f29269a83bccccd91e821f95f0bdfff23d9c",
+    "object_sha256": "sha256:56f50ed5869dde2e899fa272f0f7ef48ce4a6deeaf861812955623d8d3762c57",
+    "scope": "Forty typed refusals preserve the intended guards for changed evaluation, matched budget, source scope, whole protected cases, exact conservative score, reused physical support, independent reviewer, timing, policies, credit, incomplete or adverse promotion, exact predecessor and rollback, changed nominal family bound, fail-closed original shape and foreign native lineage. Audited lemmas enforce full fallback for unlaunched and interrupted arms.",
+    "source": "tests/lean/accept/MeasuredGainControls.lean",
+    "source_sha256": "sha256:bd0d50d8ff0f19f954ad17746693270775ffce87a71880b044d9244e21dc5e70",
+    "task": "GL-W44-LANG01-GAIN-CHANGE-08"
   },
   "measured_gain_reserved_whole_block_trace": {
     "audit": {
