@@ -3287,6 +3287,9 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI02-CHANGE-27` uses GL-W46-SCI02-CHANGE-26. Intersect the
   entire exact event roster on one shared unit-interval fraction. Prove
   exact real membership and distinguish narrowed and empty support.
+- `GL-W46-SCI02-CHANGE-28` uses GL-W46-SCI02-CHANGE-26 and
+  GL-W46-SCI02-CHANGE-27. Report incompatible original trials separately
+  from empty shared support. Prove exactly when a supported band exists.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
