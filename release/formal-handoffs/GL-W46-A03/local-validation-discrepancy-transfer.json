@@ -1,13 +1,46 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-A03-SCOPE"
+      "GL-W46-A03-CHANGE-01"
     ],
-    "exit_evidence": "Named theorem transports the anchor through each distinct changed scope and adds each radius once.",
-    "procedure": "Prove an additive target discrepancy bound for the signed anchor and three separately warranted discrepancy increments under explicit comparable physical and candidate histories.",
-    "task": "GL-W46-A03-CHANGE-01"
+    "exit_evidence": "Decidable scoped transition classification with auditable extrapolation, changed scale and unobserved-regime conditions.",
+    "procedure": "Fix a common observed quantity, physical frame, unit and clock. Represent exact spacetime boxes and spatial/temporal averaging scales. Classify changed location against individually warranted observed envelopes and changed regime against its registered roster. Derive the exact four-stage scope order.",
+    "source": "lean/GeoLean/Validation/DiscrepancyScope.lean",
+    "task": "GL-W46-A03-CHANGE-02"
   },
   "format": "geolean-local-development-handoff/1",
+  "ordered_scope_transfer_bound": {
+    "audit": {
+      "GeoLean.Validation.DiscrepancyTransfer.Warranted.prefix_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DiscrepancyTransfer.Warranted.target_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "575144a75d9a636d9a171d8ed1a96819fb19eb01",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DiscrepancyTransfer.olean PROJECT/lean/GeoLean/Validation/DiscrepancyTransfer.lean",
+    "compiled_object_sha256": "sha256:27583fd2beef9e1753e73b65771779b603f70d32363ed81a093d831a1cde81df",
+    "depends_on": [
+      "GL-W46-A03-SCOPE"
+    ],
+    "source": "lean/GeoLean/Validation/DiscrepancyTransfer.lean",
+    "source_sha256": "sha256:ee54cf7b653ae783f18dc50a1f95bca93c89fc4e2676e71d4274c7f2521f5401",
+    "statement": "The real signed candidate-to-physical discrepancy uses distinct anchor, location, scale and regime stages. From independently warranted anchor and increment radii, the named proof bounds each prefix and the exact target by their additive budget.",
+    "task": "GL-W46-A03-CHANGE-01"
+  },
   "scope": {
     "contract": "geolean-validation-discrepancy-transfer/1",
     "method": "Keep the candidate and physical target in one adopted quantity and unit across four explicit comparable states. Bound the change in their signed discrepancy independently for the three transitions. Require separate selected scope and evidence for each change. Keep the conditional mathematical bound and an independent empirical decision in distinct types.",

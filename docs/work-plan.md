@@ -2799,9 +2799,12 @@ formal consumers and preserve original theorem statements and provenance.
   change and an unobserved regime. The mathematical bound and separate
   empirical decision have distinct types.
   [Development handoff](../release/formal-handoffs/GL-W46-A03/local-validation-discrepancy-transfer.json)
-- `GL-W46-A03-CHANGE-01` uses GL-W46-A03-SCOPE. Bound the change in
-  signed candidate-to-physical discrepancy under three explicit error
-  premises and prove the final target bound.
+- `GL-W46-A03-CHANGE-01` uses GL-W46-A03-SCOPE. The mathematical
+  bound preserves signed discrepancy across location, scale and regime
+  and adds each independently warranted error once.
+- `GL-W46-A03-CHANGE-02` uses GL-W46-A03-CHANGE-01. Classify each
+  change against the exact observed spacetime and regime scope, and
+  derive the explicit ordered stages.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
