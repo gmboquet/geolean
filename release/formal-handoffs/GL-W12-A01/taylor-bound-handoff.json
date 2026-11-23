@@ -1,0 +1,319 @@
+{
+  "actual_replay_outcome": {
+    "accepted_witnesses": 4,
+    "exact_degree_three_sum_at_half": "79/48",
+    "named_fixture_declarations": 11,
+    "refused_witnesses": 4,
+    "retained_exponent": "165649/31250",
+    "retained_risk_lower_bound": "200/1"
+  },
+  "compiler_import_environment_and_object_identity": {
+    "bundle_manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+    "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_lock": {
+      "path": "lake-manifest.json",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "selected_imports_sha256": {
+      "GeoLean/Analysis": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af",
+      "GeoLean/Wire/Scientific/Predicates/Concentration": "sha256:44f69a74a03d444593b890c6cc213b990b2c656806bdafcfa4cf8c87c95e84bb",
+      "GeoLean/Wire/Scientific/Roots/RuleWitnesses": "sha256:e3ab64651a24a18be7ecd31d8b2622dd9b78efe66f1afc79a4bd8726d86373a6",
+      "GeoLean/Wire/Scientific/Roots/TaylorWitness": "sha256:1372699edeb3eca44d5397d99312a467e35f2287b81088ed8b1808dcb7c9657b"
+    },
+    "toolchain": {
+      "path": "lean-toolchain",
+      "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    }
+  },
+  "consumer_task": "GEOLEAN-IN-W12-A01",
+  "depends_on": [
+    "GL-W12-A01-AUDIT"
+  ],
+  "exact_proposition_and_remaining_premises": {
+    "declaration_signatures": {
+      "GeoLean.Analysis.taylor_exp_lower": "GeoLean.Analysis.taylor_exp_lower (z lower : \u211d) (degree : \u2115) (hz : 0 \u2264 z)\n  (witness : lower \u2264 \u2211 k \u2208 Finset.range (degree + 1), z ^ k / \u2191k.factorial) : lower \u2264 Real.exp z",
+      "GeoLean.Scientific.Predicates.TaylorBound.sound": "GeoLean.Scientific.Predicates.TaylorBound.sound {argument : \u211a} {degree : \u2115} {lower : \u211a}\n  (certificate : GeoLean.Scientific.Predicates.TaylorBound argument degree lower) : \u2191lower \u2264 Real.exp \u2191argument",
+      "GeoLean.Scientific.Roots.CheckedTaylorWitness.original": "GeoLean.Scientific.Roots.CheckedTaylorWitness.original {bytes : List UInt8} {limits : GeoLean.Wire.Limits}\n  (certificate : GeoLean.Scientific.Roots.CheckedTaylorWitness bytes limits) :\n  GeoLean.Wire.Grammar.ByteDocument bytes certificate.source \u2227\n    GeoLean.Wire.Grammar.Admissible limits bytes certificate.source \u2227\n      GeoLean.Wire.Canonical.normalizeFast certificate.source =\n        GeoLean.Scientific.Roots.witnessValue\n          (GeoLean.Scientific.Roots.RuleWitness.exponential certificate.argument certificate.degree certificate.lower)",
+      "GeoLean.Scientific.Roots.CheckedTaylorWitness.sound": "GeoLean.Scientific.Roots.CheckedTaylorWitness.sound {bytes : List UInt8} {limits : GeoLean.Wire.Limits}\n  (certificate : GeoLean.Scientific.Roots.CheckedTaylorWitness bytes limits) :\n  \u2191certificate.lower.value \u2264 Real.exp \u2191certificate.argument.value"
+    },
+    "remaining_premises": [
+      "The argument is nonnegative, the claimed lower bound fits the exact partial sum, and degree is at most 128.",
+      "The radius linkage uses the stated fixed count, support, radius and risk."
+    ],
+    "scope": "A decoded Taylor witness is tied to its original bounded bytes and proves the named rational lower bound for the real exponential. The retained witness's argument and lower bound satisfy the exact fixed-count radius and risk obligations."
+  },
+  "fixture_and_command": {
+    "build": "lake build +GeoLean.Analysis +GeoLean.Wire.Scientific.Roots.TaylorWitness",
+    "replay": {
+      "command": "lake env lean -j 1 --tstack=65536 -o ExactTaylorWitness.olean tests/lean/accept/ExactTaylorWitness.lean",
+      "fixture": {
+        "path": "tests/lean/accept/ExactTaylorWitness.lean",
+        "sha256": "sha256:f8ceddd9aabdc4ccf40e18b65ecbce50cc6177540143bcfec170ba4248f256fa"
+      },
+      "object_sha256": "sha256:a8f8cd0035d6539a47b82f8cf91527cdef0a8f284c182702aedafdca25edbe27"
+    }
+  },
+  "format": "geolean-w12-taylor-bound-handoff/1",
+  "geolean_source_revision_and_proof_input": {
+    "prior_scoped_evidence": {
+      "path": "release/formal-handoffs/GL-W12-A01/retained-taylor-witness.json",
+      "sha256": "sha256:f8846033e291ca95a7f5103ab5ae4cd5a98aa9a9698a7843369afd2ad7390866"
+    },
+    "revision": "d38dab9eef34f09542d71dd7f8966c223ae5d4d6",
+    "source_and_input_sha256": {
+      "lean/GeoLean/Analysis.lean": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82",
+      "lean/GeoLean/Wire/Scientific/Predicates/Concentration.lean": "sha256:bcf908825bc11b01ccd23e530bc7e74bde8202125d492d3ae51f156ce6546c9d",
+      "lean/GeoLean/Wire/Scientific/Roots/RuleWitnesses.lean": "sha256:1683c7026b3be6a50be70e2764950f13839cfba7f69c61dc94b2a5284051faa0",
+      "lean/GeoLean/Wire/Scientific/Roots/TaylorWitness.lean": "sha256:a6e8be1ba4779140b48e0f8fee64c83e18f4eb123d2ce6f8ffb46507fcd74710",
+      "tests/lean/accept/ExactTaylorWitness.lean": "sha256:f8ceddd9aabdc4ccf40e18b65ecbce50cc6177540143bcfec170ba4248f256fa"
+    }
+  },
+  "input_and_request_identity": {
+    "retained_radius_parameters": {
+      "count": 10000,
+      "failure": "1/100",
+      "radius": "407/50000",
+      "support": [
+        "0/1",
+        "1/2"
+      ]
+    },
+    "rule": "exp-lower/v1",
+    "wire_witnesses": {
+      "degree-outside-profile": {
+        "accepted": false,
+        "wire_sha256": "sha256:01f75b894562d753421d297abd28fb19cefa1c8242317fb9949051c271da638a",
+        "witness": {
+          "argument": "1/1",
+          "degree": 9223372036854775807,
+          "lower": "1/1"
+        }
+      },
+      "exact-partial-sum": {
+        "accepted": true,
+        "wire_sha256": "sha256:c9203a46a7f3ad3e357a11a0d9acf56dadd70328c87010fcb9414cfef197f9f0",
+        "witness": {
+          "argument": "1/2",
+          "degree": 3,
+          "lower": "79/48"
+        }
+      },
+      "inflated-lower": {
+        "accepted": false,
+        "wire_sha256": "sha256:0cca9e26c50a0e9e5be0349fefe3329323e0b1fe4b6b0c88c9d6bcf5a86a5ae8",
+        "witness": {
+          "argument": "1/2",
+          "degree": 3,
+          "lower": "5/3"
+        }
+      },
+      "insufficient-degree": {
+        "accepted": false,
+        "wire_sha256": "sha256:41bfbcf40974885d5bdfd5ef536e05266b6f3c38819ba20b6209630b9dd781f1",
+        "witness": {
+          "argument": "1/2",
+          "degree": 2,
+          "lower": "79/48"
+        }
+      },
+      "negative-argument": {
+        "accepted": false,
+        "wire_sha256": "sha256:e0f3f4d1fcc692fe19388927e7ce40bc3775ccbcda2e5d1ed981525df2d72608",
+        "witness": {
+          "argument": "-1/2",
+          "degree": 0,
+          "lower": "1/1"
+        }
+      },
+      "retained-radius": {
+        "accepted": true,
+        "wire_sha256": "sha256:e880b970d42608586c9184e54ebdf1832430cdeda329643c0c0fa19d7df793e4",
+        "witness": {
+          "argument": "165649/31250",
+          "degree": 20,
+          "lower": "200/1"
+        }
+      },
+      "zero-degree-at-positive-argument": {
+        "accepted": true,
+        "wire_sha256": "sha256:db63c6f2e1214bb2a71aed6842f8c8d2b9d2d9b2f9e1da6783575e63a7bf59de",
+        "witness": {
+          "argument": "1/2",
+          "degree": 0,
+          "lower": "1/1"
+        }
+      },
+      "zero-degree-at-zero": {
+        "accepted": true,
+        "wire_sha256": "sha256:745bcfe07898190e45cb9771e1907756a92146fdcdb0cd38bab182ab65de6a4b",
+        "witness": {
+          "argument": "0/1",
+          "degree": 0,
+          "lower": "1/1"
+        }
+      }
+    }
+  },
+  "known_limits": [
+    "The formal bound does not provide general whole-packet process or installed capacity qualification.",
+    "SciCert intake, host approval and installed validation remain deferred."
+  ],
+  "named_axiom_audit": {
+    "exported": {
+      "GeoLean.Analysis.taylor_exp_lower": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Predicates.TaylorBound.sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Roots.CheckedTaylorWitness.original": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Roots.CheckedTaylorWitness.sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "fixture": {
+      "GeoLean.ExactTaylorFixture.degree_outside_profile_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.exact_partial_sum": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.inflated_lower_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.insufficient_degree_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.negative_argument_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.retained_accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.retained_procedure_radius_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.retained_radius_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.retained_tail_parameters": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.zero_degree_at_positive_argument": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ExactTaylorFixture.zero_degree_at_zero": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "requirement_or_profile": {
+    "check": "W12-A01",
+    "formal_scope": "Prove soundness of the exact exponential bound witness.",
+    "manifest": {
+      "path": "provenance/scicert-formal-task-handoffs.json",
+      "sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e"
+    },
+    "requirement": "Replay degree-zero, exact partial-sum and retained radius certificates using rational arithmetic. Reject negative arguments, inflated lower bounds and insufficient truncation degrees.",
+    "requirement_record": {
+      "path": "provenance/scicert-plan/release/work-items.json",
+      "sha256": "sha256:62c59ac1bb1393c4a88ec29a2ef56cb65605a54496230e4b11f1a0b0f9a31850"
+    }
+  },
+  "task": "GL-W12-A01-HANDOFF"
+}

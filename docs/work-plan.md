@@ -200,8 +200,11 @@ formal consumers and preserve original theorem statements and provenance.
   from the archived receipt and selected root. The original-source replay
   audits `circularContextRetained` and `checkedCircularSource`.
   `GL-W07-A01-AUDIT` records the exact signatures, selected compiler and
-  imports, receipt outcomes, and measured object preimages. The W07 handoff
-  must check compatibility with the published `GL-W03-A01-HANDOFF`.
+  imports, receipt outcomes, and measured object preimages.
+  `GL-W07-A01-HANDOFF` reuses the W03 graph checker on the same archived
+  packet, confirms all seven selected roots, and proves that a confirmed
+  graph and its checked receipt use the same decoded packet.
+  [W07 formal handoff](../release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json)
 - `GL-W02-A01` binds the original strict JSON bytes, canonical output, and
   exact digest preimages. Lean replays the pinned canonical values and
   malformed packets. GeoLean's file reader and in-memory codec agree on
@@ -288,7 +291,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W04-A01-AUDIT` records nine exact theorem signatures and the
   16 named outcomes from the positive and adverse replays. It identifies
   the checked imports and the scope of the guard, context, and effect
-  premises. The candidate handoff remains open.
+  premises. `GL-W04-A01-HANDOFF` rechecks those signatures and all 19
+  current fixture declarations on the pinned candidate, including the
+  added exponential argument controls. The record supplies the exact
+  typing proofs to `GEOLEAN-IN-W04-A01`.
+  [W04 formal handoff](../release/formal-handoffs/GL-W04-A01/typed-symbol-handoff.json)
 - `GL-W38-A01-SCOPE` selects proposition syntax fuel and its original
   checked-decoder result. `GL-W38-A01-CHANGE-01` proves that checked
   acceptance gives exactly the extracted value, its source encoding, and
@@ -586,8 +593,8 @@ formal consumers and preserve original theorem statements and provenance.
   indices. Malformed row and column frames are refused separately.
 - `GL-W38-A01-CHANGE-89` depends on CHANGE-83 and CHANGE-86
   through CHANGE-88. The scoped audit records five source and carrier
-  theorems and 25 fixture checks. Exact installed request correspondence
-  and `GL-W04-A01-HANDOFF` still gate candidate publication.
+  theorems and 25 fixture checks. Publication requires exact installed
+  request correspondence and compatibility with the W04 handoff.
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
@@ -790,8 +797,8 @@ formal consumers and preserve original theorem statements and provenance.
   original vector wire and canonical dimension correspondences.
 - `GL-W38-A04-CHANGE-39` depends on CHANGE-35, CHANGE-37 and
   CHANGE-38. The local audit matches 21 original constructor rows and
-  150 resolved names. Exact candidate-source matching and
-  `GL-W04-A01-HANDOFF` still gate publication.
+  150 resolved names. Publication requires exact candidate-source
+  matching and compatibility with the W04 handoff.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)
@@ -978,7 +985,8 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-SCI01-CHANGE-28` depends on CHANGE-12, CHANGE-24,
   CHANGE-26 and CHANGE-27. The scoped audit records exact temporal
   and age-depth originals and the checked real timed frame maps.
-  Geological calibration and `GL-W04-A01-HANDOFF` still gate publication.
+  Publication requires geological calibration and compatibility with
+  the W04 handoff.
 - `GL-W38-E2E01-SCOPE` selects the original per-date chronology
   target in `scicert-e2e-scientific-context/0.1`. Use the same BP,
   CE, BP-kiloyear, and round-trip representations that the controlled
@@ -1057,8 +1065,8 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-E2E01-CHANGE-23` depends on CHANGE-14, CHANGE-18 and
   CHANGE-22. The scoped audit records the original joint age law,
   registered model-time inverses, exact support and measure recovery.
-  The selected spatial fields, installed study and `GL-W04-A01-HANDOFF`
-  still gate candidate publication.
+  Publication requires the selected spatial fields, installed study
+  and compatibility with the W04 handoff.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.
@@ -1097,7 +1105,8 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-LANG01-CHANGE-11` depends on CHANGE-06, CHANGE-09 and
   CHANGE-10. The scoped local audit records eight source-typing and
   evaluation statements and their twelve fixture checks. Exact versioned
-  compiler correspondence and `GL-W04-A01-HANDOFF` still gate publication.
+  compiler correspondence and compatibility with the W04 handoff remain
+  required for publication.
 - `GL-W38-PIL01-SCOPE` selects exact formal forecast-issue,
   input-availability, and target-availability chronology. The
   host's custody and authenticated clock evidence remain separate inputs.
@@ -1119,8 +1128,8 @@ formal consumers and preserve original theorem statements and provenance.
   and an invalid issue-target boundary in an empty roster are refused.
 - `GL-W38-PIL01-CHANGE-06` depends on CHANGE-03 through CHANGE-05.
   The scoped local audit records four single-event and ordered-roster
-  checks and eight exact fixture theorems. Authenticated original clock
-  and source records and `GL-W04-A01-HANDOFF` still gate publication.
+  checks and eight exact fixture theorems. Publication requires authenticated
+  original clock and source records and compatibility with the W04 handoff.
 - `GL-W39-A01-SCOPE` selects the realized `mean-report/v1` root
   and separate `scicert-proof-request/0.5` request. Reuse the
   original typed graph and the actual mean report denotation.
@@ -2539,11 +2548,15 @@ formal consumers and preserve original theorem statements and provenance.
   [W10 formal handoff](../release/formal-handoffs/GL-W10-A01/bernoulli-enclosure-handoff.json)
 - `GL-W11-A01` has a fresh kernel proof for the fixed 16-draw product
   Bernoulli coverage and controls for stale parameters and tail witnesses.
-  `GL-W12-A01` has a fresh kernel proof of the retained Taylor lower bound
-  and its exact rational controls. Both retained proofs are scoped to the
-  fixed inputs. Whole-packet export and installed consumption remain open.
+  Its handoff must check compatibility with W04.
   [Fixed Bernoulli proof](../release/formal-handoffs/GL-W11-A01/fixed-bernoulli-tail.json)
-  · [Retained Taylor proof](../release/formal-handoffs/GL-W12-A01/retained-taylor-witness.json)
+- `GL-W12-A01` proves the retained Taylor lower bound and binds its exact
+  argument and lower bound to the fixed count, support, radius and risk.
+  The named fixtures check degree zero, the exact partial sum and all four
+  refusal cases. `GL-W12-A01-HANDOFF` supplies this audit to
+  `GEOLEAN-IN-W12-A01`. Whole-packet export and installed consumption
+  remain open.
+  [W12 formal handoff](../release/formal-handoffs/GL-W12-A01/taylor-bound-handoff.json)
 - `GL-W13` proves that selected risk atoms come from the supplied list and
   contain at most one bound per event. The retained product-law example
   checks an interval that misses the mean on a sample of probability 1/4.

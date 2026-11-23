@@ -97,7 +97,11 @@ python3 tools/replay_assumption_receipt_sources.py --lake "$LAKE" \
 The generated source and objects bind the archived circular-cut receipt to
 its selected root, decoded conclusion, and exact singleton assumption
 list in the Lean kernel. The 13 receipt outcomes also replay through the
-executable verifier.
+executable verifier. The same run confirms all seven original graph
+selections with independently measured object hashes and refuses a wrong
+hash. `confirmedReceiptSource` connects that confirmation to the checked
+receipt for the same selected root.
+[W07 formal handoff](../release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json)
 
 `tools/bootstrap_dependencies.py` can populate a new dependency project from the checksum-pinned source archives in [the dependency lock](../provenance/lean-archive-sources.json). Its `--help` lists offline archive seeds and optional precompiled caches.
 
@@ -1274,6 +1278,21 @@ output. A narrowed fallback is refused even when its aggregate is
 recomputed. The sealed flag is checked as part of the recorded arithmetic.
 Run provenance and installed SciCert qualification have separate gates.
 [W10 formal handoff](../release/formal-handoffs/GL-W10-A01/bernoulli-enclosure-handoff.json)
+
+### Exact Taylor witnesses
+
+```sh
+"$LAKE" build +GeoLean.Analysis +GeoLean.Wire.Scientific.Roots.TaylorWitness
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/ExactTaylorWitness.lean
+```
+
+The retained degree-20 witness proves the lower bound `200` at
+`165649/31250`. The radius fixture derives that argument from a count
+of `10000`, support `[0, 1/2]` and radius `407/50000`, and checks the
+failure budget `1/100`. The checker also confirms the degree-three
+partial sum `79/48` at `1/2` and refuses negative arguments, inflated
+lower bounds, insufficient degree and degree outside the profile.
+[W12 formal handoff](../release/formal-handoffs/GL-W12-A01/taylor-bound-handoff.json)
 
 ## Registered affine posterior
 
