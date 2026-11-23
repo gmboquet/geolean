@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI01-CHANGE-08"
+      "GL-W46-SCI01-CHANGE-09"
     ],
-    "exit_evidence": "An authenticated explicit physical relationship contract and original mixture provenance with no implicit material-to-deposition coercion.",
-    "procedure": "Bind the adopted in-situ, reworked or mixed original to the exact specimen and local horizon. Check nonnegative reworking leads and the complete source-component original roster before releasing observations.",
-    "source": "lean/GeoLean/Validation/DatedControlMechanismSource.lean",
-    "task": "GL-W46-SCI01-CHANGE-09"
+    "exit_evidence": "Source-checked standalone predicted horizons and named, scope-conditional hiatus or continuity results.",
+    "procedure": "Reopen the independently selected original age-depth archive and locations. Match the distinct contact sides in the same section, depth and calibration parameter. Verify the declared continuous or hiatus gap on the full original domain.",
+    "source": "lean/GeoLean/Validation/DatedControlHorizonSource.lean",
+    "task": "GL-W46-SCI01-CHANGE-10"
   },
   "deposition_mechanism": {
     "audit": {
@@ -306,6 +306,29 @@
       "Prespecified fitting and independent observation partitions, their shared-error groups and any data or mode identified as tuned to the evaluated hypothesis."
     ],
     "target": "For an original calibrated dated control, derive its conditional material age and the relation warranted by its registered deposition mechanism. Preserve explicit epoch direction, calibration alternatives, reservoirs, shared systematic groups, hiatus sides, reworked material and mixed components, together with the distinct authority of independent and tuned dates."
+  },
+  "source_bound_mechanisms": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.CheckedMechanism.original_components": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "cb592da12c5b22dd4f607280d634d7817dd711bb",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlMechanismSource.olean PROJECT/lean/GeoLean/Validation/DatedControlMechanismSource.lean",
+    "compiled_object_sha256": "sha256:0f27a10e85be75f978a4d9583280c4320ce3e79099fe51ae6d7743967c0662bf",
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-08"
+    ],
+    "source": "lean/GeoLean/Validation/DatedControlMechanismSource.lean",
+    "source_sha256": "sha256:c43ed2b73330832d6fac0b386c94a455e982482621580b354864d13753ccf62a",
+    "statement": "The prospective selected mechanism binds the same source specimen and exact registered location. A reworking lead uses nonnegative calendar years. Mixed sources carry distinct enrolled horizons with positive normalized masses and exact original support references.",
+    "task": "GL-W46-SCI01-CHANGE-09"
   },
   "task": "GL-W46-SCI01-SCOPE"
 }
