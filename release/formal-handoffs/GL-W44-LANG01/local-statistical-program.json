@@ -1,12 +1,116 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W44-LANG01-DISCOVERY-SIGNIFICANCE"
+    ],
+    "exit_evidence": "The native declaration binds every tested cell, exact selected scope and chronology. Unknown cells, omitted global cells and an observed report without its selected exposure cannot be admitted.",
+    "procedure": "Define frozen original null and alternative hypotheses, test statistic, calibration, nuisance and dependence law, thresholds and unique complete search roster. Give local and full search separate scopes. Give expected simulations and observed releases distinct original input slots and compare their exposure to search enrollment.",
+    "source": "lean/GeoLean/Statistics/DiscoverySignificance.lean",
+    "task": "GL-W44-LANG01-DISCOVERY-CHANGE-01"
+  },
+  "discovery_scope": {
+    "base_revision": "dd6796e6d1bc84af26e8abdb41178e94d7fcce20",
+    "boundary": "GeoLean supplies conditional mathematical evidence for exact chosen null, calibration, global scope and identification alternatives. SciCert owns adopted designs, signed acquisition and independent replication, published statistical-model execution and field qualification.",
+    "coverage_reference": "provenance/scicert-plan/specification/scientific-solution-coverage.json",
+    "depends_on": [
       "GL-W44-LANG01-TRACE-LOCAL-AUDIT"
     ],
-    "exit_evidence": "Named slices preserve search family, dependence, calibration, tail numerical errors and the distinct scientific evidence authorities.",
-    "local_preceding": "GL-W44-LANG01-INFERENCE-LOCAL-AUDIT",
-    "procedure": "Scope the exact discovery hypothesis, statistical-model provenance, observed and expected reports, and claim-specific entity-identification warrants. Decompose the local/global proof and each original refusal.",
-    "source": "release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json",
+    "requirements": [
+      "W44-LANG01",
+      "W46-LANG01",
+      "SCL-106"
+    ],
+    "reuse": [
+      "lean/GeoLean/Statistics/DependentRiskSource.lean",
+      "lean/GeoLean/Statistics/InferenceTargetSource.lean",
+      "lean/GeoLean/Statistics/IdentifiedSetTarget.lean",
+      "lean/GeoLean/Statistics/UniformUnit.lean"
+    ],
+    "slices": [
+      {
+        "depends_on": [
+          "GL-W44-LANG01-DISCOVERY-SIGNIFICANCE"
+        ],
+        "execute": "Define frozen original null and alternative hypotheses, test statistic, calibration, nuisance and dependence law, thresholds and unique complete search roster. Give local and full search separate scopes. Give expected simulations and observed releases distinct original input slots and compare their exposure to search enrollment.",
+        "exit": "The native declaration binds every tested cell, exact selected scope and chronology. Unknown cells, omitted global cells and an observed report without its selected exposure cannot be admitted.",
+        "id": "DISCOVERY-CHANGE-01",
+        "minutes": 24,
+        "source": "lean/GeoLean/Statistics/DiscoverySignificance.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-DISCOVERY-CHANGE-01"
+        ],
+        "execute": "Interpret exact tail events on one null law per allowed nuisance value. Bound local event mass and the complete global union by registered tail intervals and numeric error. Map reused event references to one registered risk ticket and require all nuisance values.",
+        "exit": "A global tail guarantee requires every registered event under the same nuisance interpretation and no false independence. Local and global references differ even when their numeric bounds coincide.",
+        "id": "DISCOVERY-CHANGE-02",
+        "minutes": 25,
+        "source": "lean/GeoLean/Statistics/DiscoveryTail.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-DISCOVERY-CHANGE-01"
+        ],
+        "execute": "Define separately typed expected power or sensitivity under a selected alternative law, observed statistical evidence under the selected null, and provenance of a public archived model analysis. Attach each result to its original computation and limits.",
+        "exit": "Expected or simulated performance remains scoped to its declared mode and law. Statistical-model replay and independent acquisition remain distinguishable evidence.",
+        "id": "DISCOVERY-CHANGE-03",
+        "minutes": 23,
+        "source": "lean/GeoLean/Statistics/DiscoveryEvidenceAuthority.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-DISCOVERY-CHANGE-01",
+          "GL-W44-LANG01-INFERENCE-CHANGE-05"
+        ],
+        "execute": "Bind exact entity identity to a nonempty admissible competing model class, selected observations and a separate discriminating warrant. Prove unique entity identification only when every compatible alternative yields the same identity.",
+        "exit": "Observed anomalous tail evidence alone cannot produce identity. A compatible rival with the same observables is an explicit identifying counterexample.",
+        "id": "DISCOVERY-CHANGE-04",
+        "minutes": 22,
+        "source": "lean/GeoLean/Statistics/DiscoveryIdentification.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-DISCOVERY-CHANGE-02",
+          "GL-W44-LANG01-DISCOVERY-CHANGE-03",
+          "GL-W44-LANG01-DISCOVERY-CHANGE-04"
+        ],
+        "execute": "Decode strict original request and result bytes. Verify exact hypothesis, roster, tail arithmetic and mode with named original pins. Require independent checked scopes for calibration and entity claims and keep uncertainty when missing.",
+        "exit": "Every admitted result replays exact originals with distinct local, global, expected, observed and identification evidence. Type offenses return scoped failures.",
+        "id": "DISCOVERY-CHANGE-05",
+        "minutes": 27,
+        "source": "lean/GeoLean/Statistics/DiscoverySignificanceSource.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-DISCOVERY-CHANGE-05"
+        ],
+        "execute": "Commit a mathematical continuous shared-law fixture with two disjoint rare tails and unequal local/global rates. Add exact anticipated performance and observed packets plus both identifying and ambiguous compatible worlds.",
+        "exit": "Original rare-tail and expected reports rederive their rational values and preserve identification as a separate proof.",
+        "id": "DISCOVERY-CHANGE-06",
+        "minutes": 27,
+        "source": "tests/lean/accept/DiscoverySignificance.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-DISCOVERY-CHANGE-06"
+        ],
+        "execute": "Mutate selected scope, null, alternative, nuisance, calibration, tail accuracy, timing, observed and expected roles, measure authority and compatible alternatives one at a time. Preserve exact source identities in the successful case.",
+        "exit": "Each invalid scope or authority promotion fails with a typed result, and the genuine ambiguous rival remains visible.",
+        "id": "DISCOVERY-CHANGE-07",
+        "minutes": 23,
+        "source": "tests/lean/accept/DiscoverySignificance.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-DISCOVERY-CHANGE-07"
+        ],
+        "execute": "Pin committed original inputs, proof methods, positive checks and typed refusals. Independently recompute exact local and global values and residual scientific obligations. Execute standalone GeoLean suite for the pinned candidate.",
+        "exit": "Record checked mathematical scope and the external evidence needed for adopted discovery or entity qualification.",
+        "id": "DISCOVERY-LOCAL-AUDIT",
+        "minutes": 20,
+        "source": "release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json"
+      }
+    ],
     "task": "GL-W44-LANG01-DISCOVERY-SIGNIFICANCE"
   },
   "fixed_and_stopped_continuous_originals": {
