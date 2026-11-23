@@ -2836,6 +2836,14 @@ formal consumers and preserve original theorem statements and provenance.
   independent physical warrants to the candidate. Select separate
   original target evidence for empirical qualification.
 
+- `GL-W46-A04-SCOPE` selects the paired calibration-to-prediction
+  discrepancy under one joint law. Original shared bias, correlation,
+  prospective selection and held-out partitions remain explicit.
+  [Development handoff](../release/formal-handoffs/GL-W46-A04/local-calibration-prediction-composition.json)
+- `GL-W46-A04-CHANGE-01` uses GL-W46-A04-SCOPE. Derive the exact
+  paired contrast and variance with separate signed bias loadings and
+  all covariance terms under finite second moments.
+
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
   readings under its declared model. The fixtures warrant the point `4`
