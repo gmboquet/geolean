@@ -3273,6 +3273,9 @@ formal consumers and preserve original theorem statements and provenance.
   GL-W46-SCI02-CHANGE-22. Allocate the original family risk across both
   bounds of every adopted event. Prove exact roster membership and the
   total risk budget, including the empty roster case.
+- `GL-W46-SCI02-CHANGE-24` uses GL-W46-SCI02-CHANGE-23 and
+  GL-W46-SCI01-CHANGE-15. Restrict the shared mixture by one exact affine
+  event interval and prove membership for every real mixture fraction.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

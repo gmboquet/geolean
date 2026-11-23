@@ -46,13 +46,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-15",
-      "GL-W46-SCI02-CHANGE-22"
+      "GL-W46-SCI02-CHANGE-23",
+      "GL-W46-SCI01-CHANGE-15"
     ],
-    "exit_evidence": "Exact source-derived event roster and rational risk allocation with named completeness and risk-budget theorems and populated and empty roster fixtures.",
-    "procedure": "Flatten the complete adopted event roster across every distinct truth response, preserving exact response and event identities. Allocate the original positive family risk equally over twice that roster length, using denominator one when the roster is empty. Prove the exact roster membership, positive per-bound risk below one, and that its sum over all bounds does not exceed the family risk.",
-    "source": "lean/GeoLean/Validation/AssemblageCalibrationRisk.lean",
-    "task": "GL-W46-SCI02-CHANGE-23"
+    "exit_evidence": "One owned event-fit restriction with an exact real membership theorem, executable rational endpoints and visible incompatibility.",
+    "procedure": "Compose the existing exact affine closed-band restriction with the two event endmember masses and the exact event probability interval. Use the existing support as the admitted domain. Prove the exact set of real shared fractions and test positive, negative and flat slopes, clipped supports, singleton equality and empty conflict.",
+    "source": "lean/GeoLean/Validation/AssemblageCalibrationPreimage.lean",
+    "task": "GL-W46-SCI02-CHANGE-24"
   },
   "exact_calibration_binomial_monotonicity": {
     "audit": {
@@ -400,6 +400,70 @@
     "source_sha256": "sha256:60396bdc669e50a1eb3bbb98c6dcea8c09571653f0c543b37662604ff7349eda",
     "statement": "For a positive attainable cutoff, the normalized tail is zero at zero success weight and one at full success weight. Exact comparison with risk in the open unit interval therefore certifies both endpoints of the registered dyadic grid. A zero cutoff always rejects on this risk grid and remains a separate calibration case.",
     "task": "GL-W46-SCI02-CHANGE-20"
+  },
+  "exact_calibration_roster_risk": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.calibrationEventRoster_exact": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.calibrationPerBoundRisk_budget": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.calibrationPerBoundRisk_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.calibrationPerBoundRisk_valid": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "abcd1abbbb3d20109794c0f3f81d11566cfaa60c",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageCalibrationRisk.olean PROJECT/lean/GeoLean/Validation/AssemblageCalibrationRisk.lean",
+    "compiled_object_sha256": "sha256:d36a7f85dc6d0db7eee7a99d0065da36603c776371966674bffd94f620f39a23",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-15",
+      "GL-W46-SCI02-CHANGE-22"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:100d39728c7a019d5bc96dfc76b149499855de9fe44f7741bac0dde4ba970261",
+      "diagnostic_sha256": "sha256:b202145a7779e0d5e3cb065289ea37b5efba21c28b620885813b34a197668492",
+      "new_cases": [
+        "full original assay event roster and exact family allocation",
+        "empty event roster with unit allocation denominator",
+        "multiple separate truth responses in the joint roster",
+        "exact exhaustion of the nonempty family risk budget"
+      ],
+      "passed_controls": 153,
+      "printed_audits": 77,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:82990883ccd3f453878323c7a17e2f406db5138b5346c35d8405a4f0cc63caa8"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageCalibrationRisk.lean",
+    "source_sha256": "sha256:832e91003ac6251a0c5f186a88204429eef0accbd24de775e0ae060edf3511dd",
+    "statement": "The complete adopted roster retains every truth response and its exact nontrivial events. The registered family risk is divided by twice the roster size, with a denominator of one for an empty roster. Each one-sided risk is valid and their total equals the family risk for a nonempty roster.",
+    "task": "GL-W46-SCI02-CHANGE-23"
   },
   "exact_joint_reference_trials": {
     "audit": {

@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageCalibrationInterval
+import GeoLean.Validation.AssemblageCalibrationRisk
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -795,6 +795,20 @@ private def quarterRiskInterval (counts : CalibrationCounts)
   | .noHits _, .noHits _ => decide (interval.lower = 0 ∧ interval.upper = 1)
   | _, _ => false)
 
+private def calibrationRiskSnapshot (assay : Assay) : List ℕ × ℚ :=
+  let roster := calibrationEventRoster assay
+  (roster.map (fun event => event.response.truth), calibrationPerBoundRisk (1 / 20) roster.length)
+
+#guard (originalResponse assayOriginal).map calibrationRiskSnapshot == some ([3, 3, 3, 3], 1 / 160)
+#guard ((originalResponse assayOriginal).map (fun assay =>
+  calibrationRiskSnapshot {assay with assemblages := assay.assemblages.take 1})) == some ([], 1 / 20)
+#guard (do
+  let assay ← originalResponse assayOriginal
+  let second ← assay.assemblages.find? (fun response => response.truth == 3)
+  return calibrationRiskSnapshot {assay with assemblages := {second with truth := 1} :: assay.assemblages})
+    == some ([1, 1, 1, 1, 3, 3, 3, 3], 1 / 320)
+#guard decide ((8 : ℚ) * calibrationPerBoundRisk (1 / 20) 4 = 1 / 20)
+
 #print axioms callsMatch_exact
 #print axioms observed_unreported
 #print axioms observed_negative
@@ -868,5 +882,9 @@ private def quarterRiskInterval (counts : CalibrationCounts)
 #print axioms invertLowerMass_zero
 #print axioms DyadicLowerMass.greatest
 #print axioms CalibrationEventInterval.unit
+#print axioms calibrationEventRoster_exact
+#print axioms calibrationPerBoundRisk_valid
+#print axioms calibrationPerBoundRisk_budget
+#print axioms calibrationPerBoundRisk_exact
 
 end GeoLean.AssemblageObservationCoarseningFixture
