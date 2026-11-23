@@ -3120,10 +3120,15 @@ formal consumers and preserve original theorem statements and provenance.
   constraint. Preserve possible, adverse and unresolved modes and
   absent dates. Verify both slope directions, flat ages and a boundary.
 - `GL-W46-SCI01-CHANGE-16` uses GL-W46-SCI01-CHANGE-06 and
-  GL-W46-SCI01-CHANGE-15. Evaluate the exact archived age at a proposed
-  common parameter. For in-situ and bounded reworked alternatives,
-  derive the exact allowed signed systematic correction interval and
-  prove reconstruction of the original calibrated reading and residuals.
+  GL-W46-SCI01-CHANGE-15. At the common archive parameter, compute the
+  exact signed systematic range for in-situ and bounded reworked modes.
+  Reconstruct the original apparent age, material age and separate
+  laboratory and reservoir errors. Test exact, empty and unresolved
+  ranges, absent dates and parameters outside the archive domain.
+- `GL-W46-SCI01-CHANGE-17` uses GL-W46-SCI01-CHANGE-16. For reworked
+  dates with a registered one-sided lead, derive the implied material
+  upper age from the original data and signed corrections. Use that age
+  to recover the exact systematic range or an empty intersection.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

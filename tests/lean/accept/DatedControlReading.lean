@@ -1,4 +1,4 @@
-import GeoLean.Validation.DatedControlHorizonComparison
+import GeoLean.Validation.DatedControlHorizonSystematic
 import Lean.Data.Json
 
 namespace GeoLean.DatedControlReadingFixture
@@ -260,6 +260,30 @@ private def horizonReplay (mechanism : Document) (evidence : List Document) (pre
 #guard decide ((AgeConstraint.atMost 3).compareHorizon (3, 0) (0, 1) = .possible (0, 1))
 #guard decide ((AgeConstraint.atMost 3).compareHorizon (4, 0) (0, 1) = .adverse)
 
+private abbrev BiasResult := Option (Option (List (String × Option (ℚ × ℚ))))
+
+private def biasReplay (mechanism : Document) (evidence : List Document) (parameter : ℚ)
+    (present : Bool := true) : Option BiasResult := do
+  let selectedControl := {control with mechanism := mechanism.measured}
+  let raw := if present then some (body [] selectedControl) else none
+  let result ← replayWith selectedControl selectedControl (raw.map Document.measured) raw
+    fun {selected _ _ _ _} readout => do
+      let adopted ← (checkMechanism selected.scope selectedControl selected.adoptedAt
+        mechanism evidence {bytes := 65536}).toOption
+      let horizon ← (checkHorizon selected.scope selectedControl.location archiveDocument locationDocument).toOption
+      return (readout.horizonBiasRanges adopted horizon parameter).map (Option.map
+        (List.map fun (mode, range) => (mode.material.reading.name, range)))
+  result.toOption.join
+
+#guard biasReplay (mechanismOriginal "in-situ" []) [warrant] 0 ==
+  some (some (some [("alternate", some (-6, -6)), ("primary", some (-3, -948))]))
+#guard biasReplay (mechanismOriginal "reworked" [("lead_years", interval "0/1" "1/1")]) [warrant] 0 ==
+  some (some (some [("alternate", some (-7, -6)), ("primary", some (-3, -948))]))
+#guard biasReplay (mechanismOriginal "mixed" [("components", .arr mixedComponents)])
+  [warrant, younger, older, excluded] 0 == some (some (some [("alternate", none), ("primary", none)]))
+#guard biasReplay (mechanismOriginal "in-situ" []) [warrant] 3 == some none
+#guard biasReplay (mechanismOriginal "in-situ" []) [warrant] 0 false == some (some none)
+
 #print axioms DatePermit.independent_time
 #print axioms VerifiedDate.registered_mode
 #print axioms MaterialMode.material_ordered
@@ -270,5 +294,8 @@ private def horizonReplay (mechanism : Document) (evidence : List Document) (pre
 #print axioms DepositionMode.mixed_sources_exact
 #print axioms AgeConstraint.parameterSupport_exact
 #print axioms AgeConstraint.compareHorizon_exact
+#print axioms mem_sumBand
+#print axioms Calibration.biasRangeWithLead_exact
+#print axioms DepositionMode.horizonBiasRange_exact
 
 end GeoLean.DatedControlReadingFixture
