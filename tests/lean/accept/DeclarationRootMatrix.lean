@@ -1,4 +1,5 @@
 import GeoLean.General.SourceCorrespondence
+import GeoLean.Scientific.PhysicalChartReplay
 import GeoLean.Scientific.VariationalTargetSource
 import GeoLean.Scientific.VariationalTransportSource
 import GeoLean.Scientific.MeasureSource
@@ -47,6 +48,14 @@ import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
 #check GeoLean.General.PhysicalChart.Chart.map
 #check GeoLean.General.PhysicalChart.jacobian_positive
 #check GeoLean.General.PhysicalChart.physicalVolume_eq
+#check GeoLean.General.PhysicalChartSource.OriginalPhysicalChartCertificate.checkRectangle_exact
+#check GeoLean.General.PhysicalChartSource.OriginalPhysicalChartCertificate.rectangle_geometry
+#check GeoLean.General.PhysicalChartSource.OriginalPhysicalChartCertificate.rectangle_weakForm
+#check GeoLean.General.PhysicalChartSource.OriginalPhysicalChart3Certificate.checkRectangle_exact
+#check GeoLean.General.PhysicalChartSource.OriginalPhysicalChart3Certificate.rectangle_geometry
+#check GeoLean.General.PhysicalChartSource.OriginalPhysicalChart3Certificate.rectangle_weakForm
+#check GeoLean.General.PhysicalChartSource.RectangleMatches.references_exact
+#check GeoLean.General.PhysicalChartSource.volume_realRegion
 #check GeoLean.General.PhysicalModel
 #check GeoLean.General.PhysicalModel.checked_mesh_hdiv
 #check GeoLean.General.PhysicalModel.checked_mesh_residual
