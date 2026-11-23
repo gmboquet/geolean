@@ -3168,8 +3168,16 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI01-CHANGE-25` uses GL-W46-SCI01-CHANGE-08 and
   GL-W46-SCI01-CHANGE-24. Prove exact age-band invariance for the same
   authorized canonical endpoints under unit and direction changes.
-  Replay equivalent BP and CE originals through both the held-out
-  group decision and the registered contact gap.
+  Original BP and CE replays agree on held-out decisions and the
+  registered contact gap. An unregistered calendar epoch is refused.
+- `GL-W46-SCI01-LOCAL-AUDIT` uses GL-W46-SCI01-CHANGE-25. Register the
+  exact chronology declarations, replay the original positive and
+  adverse fixtures in the standalone suite, and record the named audit
+  and open premises at the pinned candidate.
+- `GL-W46-SCI01-HANDOFF` uses GL-W46-SCI01-AUDIT and
+  GL-W38-A01-HANDOFF. It requires the selected adopted calibration and
+  chronology sources, independent released date originals and the
+  corresponding exact approval and proof return.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

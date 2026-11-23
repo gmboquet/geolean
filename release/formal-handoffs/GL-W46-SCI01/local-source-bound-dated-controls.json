@@ -255,13 +255,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI01-CHANGE-08",
-      "GL-W46-SCI01-CHANGE-24"
+      "GL-W46-SCI01-CHANGE-25"
     ],
-    "exit_evidence": "Audited exact normalization invariance with original forward-year and reverse-kiloyear fixtures and adverse unauthorized substitution.",
-    "procedure": "Prove that each original authorized BP and CE representation of the same canonical endpoint pair, including reversed display order, gives the same apparent and corrected calendar-age bands when signed terms are unchanged. Replay two semantically equal original control packets with distinct authorized axes, retaining the same held-out group decisions and contact gaps. Reject an unregistered axis substitution.",
-    "source": "lean/GeoLean/Validation/DatedControlAxisInvariance.lean",
-    "task": "GL-W46-SCI01-CHANGE-25"
+    "exit_evidence": "A pinned scoped standalone chronology proof, original replay results and axiom audit ledger. The signed external handoff requires separately adopted and authenticated originals.",
+    "procedure": "Register the exact source-bound chronology declarations in the standalone audit. Run the canonical positive and adverse originals and the full GeoLean suite at a pinned candidate. Preserve the formal conditional scope and record genuine adopted source and independent acceptance prerequisites for the handoff.",
+    "source": "tests/lean/AxiomAudit.lean",
+    "task": "GL-W46-SCI01-LOCAL-AUDIT"
   },
   "deposition_mechanism": {
     "audit": {
@@ -610,6 +609,62 @@
     "source_sha256": "sha256:392338449b4505c8c426cad73848e2bd8d22964c0ef5c319ab6b46a67163e69e",
     "statement": "The calibrated material upper bound gives a finite implied lead for the exact one-sided reworking relation without an added field premise. The same verified horizon entry point derives the exact systematic interval, represents infeasible ages by an empty interval, and leaves mixed deposition unresolved.",
     "task": "GL-W46-SCI01-CHANGE-17"
+  },
+  "original_axis_invariance": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.Calibration.biasRangeWithLead_invariant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.Calibration.materialBand_invariant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.ageBand_invariant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "14c525dd707780ae0dae1c943be464e627189db2",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlAxisInvariance.olean PROJECT/lean/GeoLean/Validation/DatedControlAxisInvariance.lean",
+    "compiled_object_sha256": "sha256:41c3fd6183a22b276573d24d3df01a07b9993d1e7ba2d54e91df060c8a3efb19",
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-08",
+      "GL-W46-SCI01-CHANGE-24"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:d4430b9123e24bd2520094e3753e0ede73693004c9774f7e68ca0c1b7449bbfa",
+      "diagnostic_sha256": "sha256:9b4dd1c106e83bcb30a583e22ff6b77a96f1d48574597d3944111480e06b4819",
+      "new_cases": [
+        "equivalent forward calendar and reverse BP group branch decisions",
+        "same exact signed bias witness",
+        "same surveyed hiatus and continuity",
+        "unauthorized epoch refused"
+      ],
+      "passed_controls": 84,
+      "printed_audits": 45,
+      "source": "tests/lean/accept/DatedControlReading.lean",
+      "source_sha256": "sha256:de30f9443f9f5a513dc96a2dc2a3668b35ecaa539f694617b8f5b13d2250e495"
+    },
+    "source": "lean/GeoLean/Validation/DatedControlAxisInvariance.lean",
+    "source_sha256": "sha256:bfa330888d264448d87cd691b577be076c374262cc591b9a84da2f6eaa874d7e",
+    "statement": "Authorized displays of the same ordered or reversed canonical endpoint pair have exactly the same apparent-age, signed material-age and bounded-reworking systematic bands. Equivalent older-positive BP kiloyear and forward calendar-year original packets give the same admitted held-out branch decisions, rational bias witness and surveyed contact gap. A calendar axis with an unregistered epoch is refused.",
+    "task": "GL-W46-SCI01-CHANGE-25"
   },
   "original_byte_group_replay": {
     "audit": {
