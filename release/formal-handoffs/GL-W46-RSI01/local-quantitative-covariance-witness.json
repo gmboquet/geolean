@@ -51,12 +51,11 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI01-CHANGE-03"
+      "GL-W46-RSI01-CHANGE-04"
     ],
-    "exit_evidence": "Observed native positive cases at both decoder and full quantitative validation entry points.",
-    "procedure": "Replay independently measured original correlated positive-definite, coupled singular, explicit zero-pivot and full quantitative assessment inputs. Check exact factors and null direction bytes and unchanged outcomes.",
-    "source": "tests/lean/accept/QuantitativeCovariance.lean",
-    "task": "GL-W46-RSI01-CHANGE-04"
+    "exit_evidence": "Default full quantitative assessment acceptance entails checked covariance meaning for both measurement roles.",
+    "procedure": "Thread the existing checked real covariance proof through full original calibration and held-out measurement decoding. Preserve legacy packet result types and retain a named original-packet theorem for both accepted covariances.",
+    "task": "GL-W46-RSI01-CHANGE-05"
   },
   "exact_elimination_candidates": {
     "audit": {
@@ -82,6 +81,30 @@
     "task": "GL-W46-RSI01-CHANGE-01"
   },
   "format": "geolean-local-development-handoff/1",
+  "original_quantitative_covariance_fixtures": {
+    "audit": {
+      "GeoLean.QuantitativeCovarianceFixture.dense_singular_fixture_retains_exact_direction": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "10c12120373266fc3c465c9b509b03acfe9a887e",
+    "command": "lake env lean -j 1 --tstack=65536 -o W46QuantitativeCovarianceFixture.olean tests/lean/accept/QuantitativeCovariance.lean",
+    "depends_on": [
+      "GL-W46-RSI01-CHANGE-03"
+    ],
+    "diagnostic_sha256": "sha256:de75fa487998b417e5a303a80c92c01be862aaf4c6019e9cff1edc7a41270696",
+    "object_sha256": "sha256:c20b8b7f6f637ce1214930e1b7f4ac16cd9e1416b11524ecb83a39f6d66e25dc",
+    "scope": "Seven exact original matrices pass, including correlated positive definite, rank one, leading/interior zero pivots, dense singular covariance, zero scalar, and the supported maximum dimension. The dense original null direction is [-3,4,1]. The normal quantitative packet retains exact fitted and held-out matrices and a scoped open synthetic assessment.",
+    "source": "tests/lean/accept/QuantitativeCovariance.lean",
+    "source_sha256": "sha256:eb40cc8e32db3053e4d96329e4489c7970a62d73022a59f2e606169e8f7f214e",
+    "task": "GL-W46-RSI01-CHANGE-04"
+  },
   "scope": {
     "contract": "geolean-quantitative-covariance-witness/1",
     "method": "Reconstruct rational LDL factors from the same original symmetric covariance matrix. Check the factor, its nonnegative pivots and structural identities independently. Use positive pivots for positive definiteness. For a zero pivot, produce and verify a nonzero null direction without inversion.",

@@ -2900,9 +2900,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI01-CHANGE-03` uses GL-W46-RSI01-CHANGE-02. The default
   source decoder accepts only checked factors and classifies an exact
   original matrix with a proved real meaning.
-- `GL-W46-RSI01-CHANGE-04` uses GL-W46-RSI01-CHANGE-03. Replay exact
-  correlated, singular and zero-pivot matrices through the original
-  quantitative assessment.
+- `GL-W46-RSI01-CHANGE-04` uses GL-W46-RSI01-CHANGE-03. Seven original
+  covariance fixtures and a full original assessment retain exact
+  correlated and singular matrices, including the nonzero null direction.
+- `GL-W46-RSI01-CHANGE-05` uses GL-W46-RSI01-CHANGE-04. Carry the proofs
+  through full original calibration and held-out packet acceptance.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
