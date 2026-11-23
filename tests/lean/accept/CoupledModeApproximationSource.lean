@@ -152,6 +152,183 @@ private def acceptsOriginals : Bool :=
 
 #guard acceptsOriginals
 
+private def refuses (input : CoupledModeApproximationSource.Originals)
+    (approved : CoupledModeApproximationSource.Pins) (expected : CoupledModeApproximationSource.Failure)
+    (dropTable : Bool := false) : Bool :=
+  match buildFixture with
+  | none => false
+  | some (rows, tables) =>
+    let selected := if dropTable then tables.drop 1 else tables
+    match CoupledModeApproximationSource.replay input approved limits 256 worldLookup rows selected with
+    | .error actual => decide (actual = expected)
+    | .ok _ => false
+
+-- missing-profile
+#guard refuses
+  { originals with
+    request := raw (include_str "../../fixtures/coupled_mode_approximation/controls/missing-profile/request.json")
+    report := raw (include_str "../../fixtures/coupled_mode_approximation/controls/missing-profile/report.json") }
+  { pins with
+    request := ⟨"sha256:4c2bcfbe5aeb3b64901c15688623e3adcfda6fc462adcda14d0cb2130d8ee770", 453⟩
+    report := ⟨"sha256:7b8ca63f65820e6243195a0f0197e9ae21e80513a985c7bc927932221e626f7f", 2979⟩ } .requestRejected
+
+-- malformed-chronology
+#guard refuses
+  { originals with
+    request := raw (include_str "../../fixtures/coupled_mode_approximation/controls/malformed-chronology/request.json")
+    chronology := raw (include_str "../../fixtures/coupled_mode_approximation/controls/malformed-chronology/chronology.json")
+    report := raw (include_str "../../fixtures/coupled_mode_approximation/controls/malformed-chronology/report.json") }
+  { pins with
+    request := ⟨"sha256:a821a3161a190b829a15107e3693d9de7ff80324726e6493a2710fd633d87574", 515⟩
+    chronology := ⟨"sha256:a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c", 2⟩
+    report := ⟨"sha256:adbf48b5075e97257f48e1aeb0824cdadc2c6e6316eb8c18ed4a6ed19d9e9d92", 3041⟩ } .chronologyRejected
+
+-- malformed-physical-model
+#guard refuses
+  { originals with
+    request := raw (include_str "../../fixtures/coupled_mode_approximation/controls/malformed-physical-model/request.json")
+    model := raw (include_str "../../fixtures/coupled_mode_approximation/controls/malformed-physical-model/model.json")
+    report := raw (include_str "../../fixtures/coupled_mode_approximation/controls/malformed-physical-model/report.json") }
+  { pins with
+    request := ⟨"sha256:d7daa52a1b148d03d34c45d3d69487373c23096b6026141e3b447c01907a4568", 515⟩
+    model := ⟨"sha256:a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c", 2⟩
+    report := ⟨"sha256:3fdb3af9f3f64a6922efc08818e8ce09be34693fe899eb5d61d82e8e2c8403e4", 3041⟩ } .modelRejected
+
+-- unknown-order-label
+#guard refuses
+  { originals with
+    request := raw (include_str "../../fixtures/coupled_mode_approximation/controls/unknown-order-label/request.json")
+    estimates := raw (include_str "../../fixtures/coupled_mode_approximation/controls/unknown-order-label/estimates.json")
+    report := raw (include_str "../../fixtures/coupled_mode_approximation/controls/unknown-order-label/report.json") }
+  { pins with
+    request := ⟨"sha256:633268b3d5747a8f861528af1bb8cf542f10b808a75bf9ec71dc0a11fbda445a", 517⟩
+    estimates := ⟨"sha256:864b392a9d65a22d520a79aa3106a2b18447821b3cf410ebca4c9c4890ff7747", 3027⟩
+    report := ⟨"sha256:1eefdea8392c9991bca44d3daa2cccf41222a16ef11ab30e1f8f148cb014cf8d", 3043⟩ } .estimatesRejected
+
+-- unresolved-with-probability
+#guard refuses
+  { originals with
+    report := raw (include_str "../../fixtures/coupled_mode_approximation/controls/unresolved-with-probability/report.json") }
+  { pins with
+    report := ⟨"sha256:84ab669d942999d8f1ca212ffb08106ae61c99453afc535463762ac178e4f41c", 3053⟩ } .reportRejected
+
+-- foreign-selected-candidate
+#guard refuses
+  originals
+  { pins with
+    candidate := ⟨"sha256:8888888888888888888888888888888888888888888888888888888888888888", 198⟩ } .originalMismatch
+
+-- changed-report-selection
+#guard refuses
+  { originals with
+    report := raw (include_str "../../fixtures/coupled_mode_approximation/controls/changed-report-selection/report.json") }
+  { pins with
+    report := ⟨"sha256:1c37e2d84affc8798b63b76ab2b2a0da50e262a3502f9103ce251a1013365283", 3051⟩ } .selectionMismatch
+
+-- retargeted-physical-model
+#guard refuses
+  { originals with
+    request := raw (include_str "../../fixtures/coupled_mode_approximation/controls/retargeted-physical-model/request.json")
+    report := raw (include_str "../../fixtures/coupled_mode_approximation/controls/retargeted-physical-model/report.json") }
+  { pins with
+    request := ⟨"sha256:03946f427b1d85a7ed47773ecfa284c368c1bf6010036b7d99d8362b663ae5df", 525⟩
+    report := ⟨"sha256:1c37e2d84affc8798b63b76ab2b2a0da50e262a3502f9103ce251a1013365283", 3051⟩
+    target := "changed-stock" } .registrationMismatch
+
+-- swapped-mode-result
+#guard refuses
+  { originals with
+    report := raw (include_str "../../fixtures/coupled_mode_approximation/controls/swapped-mode-result/report.json") }
+  { pins with
+    report := ⟨"sha256:9df318a1a115fd06580a2b6ee401ba25879b4dcc25584aac5b1912b06a9b2313", 3042⟩ } .rowCorrespondenceMismatch
+
+-- foreign-numerical-warrant
+#guard refuses
+  { originals with
+    request := raw (include_str "../../fixtures/coupled_mode_approximation/controls/foreign-numerical-warrant/request.json")
+    estimates := raw (include_str "../../fixtures/coupled_mode_approximation/controls/foreign-numerical-warrant/estimates.json")
+    report := raw (include_str "../../fixtures/coupled_mode_approximation/controls/foreign-numerical-warrant/report.json") }
+  { pins with
+    request := ⟨"sha256:f34cf5d4145ddb87535230580dd3539f6c457b0c6eb1ad27188e9cfd43242ac4", 517⟩
+    estimates := ⟨"sha256:d78d4f6994f6d148040289fabe1e437beb9670eb7106ceb2a6e2be846cc47026", 3025⟩
+    report := ⟨"sha256:b0043e51f77dffc61873810e6cbc71616f81b9c6df24e8e11e2d72869a58e55f", 3043⟩ } .warrantMismatch
+
+-- incomplete-predecessor-tables
+#guard refuses
+  originals
+  pins .predecessorRejected true
+
+-- collapsed-late-mode
+#guard refuses
+  { originals with
+    request := raw (include_str "../../fixtures/coupled_mode_approximation/controls/collapsed-late-mode/request.json")
+    estimates := raw (include_str "../../fixtures/coupled_mode_approximation/controls/collapsed-late-mode/estimates.json")
+    report := raw (include_str "../../fixtures/coupled_mode_approximation/controls/collapsed-late-mode/report.json") }
+  { pins with
+    request := ⟨"sha256:bcb5dd15bdf8fbba63032bb8001a85ded92dc059a8af2af94446ab6c67eb835e", 517⟩
+    estimates := ⟨"sha256:a39b7b93f60df89cb742d09becf15d543c5d8f2547322ab3c4b446b980442c22", 1551⟩
+    report := ⟨"sha256:7df8b42a14f28cf6cf3399cbbe24dbb559cca9a4d3d8ce4a187a1147ce875fa3", 1824⟩
+    warrants := [
+      (⟨"equal-prior", "early", .before⟩, ⟨"sha256:a74f5a98d92311e45265c681da59f812b33e13c076a942e63750758de6112b30", 275⟩),
+      (⟨"equal-prior", "early", .after⟩, ⟨"sha256:a74f5a98d92311e45265c681da59f812b33e13c076a942e63750758de6112b30", 275⟩),
+      (⟨"equal-prior", "early", .tie⟩, ⟨"sha256:a74f5a98d92311e45265c681da59f812b33e13c076a942e63750758de6112b30", 275⟩),
+      (⟨"raised-prior", "early", .before⟩, ⟨"sha256:e1930dd62149ad0a6b51856f779f2487f2d604afaf1121557ea0981b597d0abf", 276⟩),
+      (⟨"raised-prior", "early", .after⟩, ⟨"sha256:e1930dd62149ad0a6b51856f779f2487f2d604afaf1121557ea0981b597d0abf", 276⟩),
+      (⟨"raised-prior", "early", .tie⟩, ⟨"sha256:e1930dd62149ad0a6b51856f779f2487f2d604afaf1121557ea0981b597d0abf", 276⟩)] } .rowProjectionMismatch
+
+-- reordered-complete-roster
+#guard refuses
+  { originals with
+    request := raw (include_str "../../fixtures/coupled_mode_approximation/controls/reordered-complete-roster/request.json")
+    estimates := raw (include_str "../../fixtures/coupled_mode_approximation/controls/reordered-complete-roster/estimates.json")
+    report := raw (include_str "../../fixtures/coupled_mode_approximation/controls/reordered-complete-roster/report.json") }
+  { pins with
+    request := ⟨"sha256:ceb8e262912bdf0ed49ab175e833abbb642a85aee74ddc09ee1c33254da933d5", 517⟩
+    estimates := ⟨"sha256:28e58c7406d86b36014a2019fb6c34577497683ef56664a57f9e84ae9a0a40ca", 3025⟩
+    report := ⟨"sha256:54b3169305c229d2af16ed570b3bffa8d75960385a99ee8acb8f1f042c975941", 3043⟩
+    warrants := [
+      (⟨"raised-prior", "late", .tie⟩, ⟨"sha256:59226091e6dbaeb79b6b2bc78215fec0fdc9cc158fea7c03038cf2ba929fc5d0", 275⟩),
+      (⟨"raised-prior", "late", .after⟩, ⟨"sha256:59226091e6dbaeb79b6b2bc78215fec0fdc9cc158fea7c03038cf2ba929fc5d0", 275⟩),
+      (⟨"raised-prior", "late", .before⟩, ⟨"sha256:59226091e6dbaeb79b6b2bc78215fec0fdc9cc158fea7c03038cf2ba929fc5d0", 275⟩),
+      (⟨"raised-prior", "early", .tie⟩, ⟨"sha256:e1930dd62149ad0a6b51856f779f2487f2d604afaf1121557ea0981b597d0abf", 276⟩),
+      (⟨"raised-prior", "early", .after⟩, ⟨"sha256:e1930dd62149ad0a6b51856f779f2487f2d604afaf1121557ea0981b597d0abf", 276⟩),
+      (⟨"raised-prior", "early", .before⟩, ⟨"sha256:e1930dd62149ad0a6b51856f779f2487f2d604afaf1121557ea0981b597d0abf", 276⟩),
+      (⟨"equal-prior", "late", .tie⟩, ⟨"sha256:0dd4d499afc3f8bb38653670fe047f0cac38d39838fd7e66182022ee573c0ca6", 274⟩),
+      (⟨"equal-prior", "late", .after⟩, ⟨"sha256:0dd4d499afc3f8bb38653670fe047f0cac38d39838fd7e66182022ee573c0ca6", 274⟩),
+      (⟨"equal-prior", "late", .before⟩, ⟨"sha256:0dd4d499afc3f8bb38653670fe047f0cac38d39838fd7e66182022ee573c0ca6", 274⟩),
+      (⟨"equal-prior", "early", .tie⟩, ⟨"sha256:a74f5a98d92311e45265c681da59f812b33e13c076a942e63750758de6112b30", 275⟩),
+      (⟨"equal-prior", "early", .after⟩, ⟨"sha256:a74f5a98d92311e45265c681da59f812b33e13c076a942e63750758de6112b30", 275⟩),
+      (⟨"equal-prior", "early", .before⟩, ⟨"sha256:a74f5a98d92311e45265c681da59f812b33e13c076a942e63750758de6112b30", 275⟩)] } .rowProjectionMismatch
+
+-- invented-certain-tie
+#guard refuses
+  { originals with
+    report := raw (include_str "../../fixtures/coupled_mode_approximation/controls/invented-certain-tie/report.json") }
+  { pins with
+    report := ⟨"sha256:9e062faefae3d053cd3186510dfd5f5aa7ac6acc1c2c0168c4d1dcf978b4de67", 3043⟩ } .rowProjectionMismatch
+
+-- negative-error-radius
+#guard refuses
+  { originals with
+    request := raw (include_str "../../fixtures/coupled_mode_approximation/controls/negative-error-radius/request.json")
+    estimates := raw (include_str "../../fixtures/coupled_mode_approximation/controls/negative-error-radius/estimates.json")
+    report := raw (include_str "../../fixtures/coupled_mode_approximation/controls/negative-error-radius/report.json") }
+  { pins with
+    request := ⟨"sha256:549eec5d8117a285c78274e835410f1f9adeb086c4b28541af7d5a983732593d", 517⟩
+    estimates := ⟨"sha256:92f0d60ac5bb199f3dcc785949dfa1a1e6daf0e48db8ea5c54c351bc4a374f12", 3026⟩
+    report := ⟨"sha256:6930079c8ebc7532ca9174623402f8f2e4497fd40d2998e5653b946c7bdee1e5", 3043⟩ } .rowProjectionMismatch
+
+-- changed-named-prior
+#guard refuses
+  { originals with
+    request := raw (include_str "../../fixtures/coupled_mode_approximation/controls/changed-named-prior/request.json")
+    chronology := raw (include_str "../../fixtures/coupled_mode_approximation/controls/changed-named-prior/chronology.json")
+    report := raw (include_str "../../fixtures/coupled_mode_approximation/controls/changed-named-prior/report.json") }
+  { pins with
+    request := ⟨"sha256:7fd32ce3328a2df12e382005173fd6e5a342363a73c06574ef95b282083cad81", 517⟩
+    chronology := ⟨"sha256:444f4eee3cf3b727773884dbf5ad77628a54af955b5acaaa2835438380028ae3", 681⟩
+    report := ⟨"sha256:9e367b4917606e622cdfd9bb1d2e40187de7dd0f8de4c2e3f961bcf7a25e24ad", 3043⟩ } .rowProjectionMismatch
+
 open MeasureTheory
 open CoupledChronologyComponentMeasure (law jointOrder selectedSet)
 
