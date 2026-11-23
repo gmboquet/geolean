@@ -93,7 +93,7 @@ import GeoLean.UQ.ForwardExecution
 import GeoLean.UQ.ForwardJointSource
 import GeoLean.UQ.PosteriorSource
 import GeoLean.UQ.RobustSource
-import GeoLean.UQ.PartitionedDualSource
+import GeoLean.UQ.PartitionedDualGuard
 import GeoLean.UQ.GuardedSource
 import GeoLean.UQ.CoupledFlowCalculus
 import GeoLean.Language.V1.CompilerIteration
