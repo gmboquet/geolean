@@ -150,8 +150,12 @@ private theorem world_target_view {r : Entry} {z a b : ℝ}
       CalibratedPosteriorBounds.probability_encloses partBound otherBound (partition ▸ denominator)⟩
   · split
     · rename_i zero
-      exact ⟨by intro band issued; cases issued, fun _ => ⟨evidenceBound.zero_of_upper zero,rfl⟩, by simp⟩
-    · exact ⟨by intro band issued; cases issued,by simp,fun _ => rfl⟩
+      refine ⟨?_, fun _ => ⟨evidenceBound.zero_of_upper zero, rfl⟩, by simp⟩
+      intro band issued
+      cases issued
+    · refine ⟨?_, by simp, fun _ => rfl⟩
+      intro band issued
+      cases issued
 
 /-- Each world is fitted under its original chronology mixture. The family bound
 also covers every nonnegative choice of world weights with positive total evidence. -/
@@ -191,15 +195,16 @@ theorem reconstructed_world_mixture_target (q : Registration) (lookup : String �
   split at issued
   · let candidate := ((worldTargetView (rows.get i)).probability).getD (0,1)
     have member : candidate ∈ worldTargetCandidates rows :=
-      List.mem_filterMap.mpr ⟨rows.get i,List.get_mem rows i,by simp [worldTargetCandidate,upper,candidate]⟩
+      List.mem_filterMap.mpr ⟨rows.get i, List.get_mem rows i, by
+        simp only [worldTargetCandidate, if_neg upper, candidate]⟩
     have inside : Contains candidate (event f i / evidence f i) := by
       cases present : (worldTargetView (rows.get i)).probability with
-      | some b => simpa [candidate,present] using ((reports i).probability b present).2
+      | some b => simpa only [candidate, present, Option.getD_some] using ((reports i).probability b present).2
       | none =>
         have withinUnit : 0 ≤ event f i / evidence f i ∧ event f i / evidence f i ≤ 1 := by
           refine ⟨div_nonneg (nonnegative i).1 (hz i),(div_le_iff₀ positiveEvidence).mpr ?_⟩
           linarith only [partition i,(nonnegative i).2]
-        simpa [candidate,present,Contains] using withinUnit
+        simpa only [candidate, present, Option.getD_none, Contains, Rat.cast_zero, Rat.cast_one] using withinUnit
     exact CalibratedPosteriorStudy.hull_contains issued member _ inside
   · cases issued
 
@@ -392,13 +397,14 @@ theorem reconstructed_posterior (q : Registration) (lookup : String → String �
     let k' : Fin (rows.map Prod.fst).length := ⟨k.val, by simpa using k.isLt⟩
     have keys : (rows.map Prod.fst).get j' = (rows.map Prod.fst).get k' := by
       simpa [j',k',label,List.get_eq_getElem] using same
-    exact Fin.ext (congrArg Fin.val (distinct.get_inj_iff.mp keys))
+    apply Fin.ext
+    exact congrArg (fun slot : Fin (rows.map Prod.fst).length => slot.val) (distinct.get_inj_iff.mp keys)
   refine ⟨unique,?_,?_⟩
   · have existsRow (i : Fin rows.length) :
         ∃ x : Realization q lookup (rows.get i), CoupledPosteriorCanonical.IsCanonical x.world q.withheld x.model := by
       obtain ⟨_,pin,w,hp,hw,_,a,b,named,_⟩ := bounds.1 (rows.get i) (List.get_mem rows i)
       have ready := List.all_eq_true.mp canonical (rows.get i) (List.get_mem rows i)
-      have original : CoupledPosteriorCanonical.ready w = true := by simpa [hp,hw] using ready
+      have original : CoupledPosteriorCanonical.ready w = true := by simpa only [hp, hw, Option.bind_some] using ready
       obtain ⟨model,coherent⟩ := CoupledPosteriorCanonical.exists_canonical w dimension q.withheld original
       exact ⟨⟨pin,w,hp,hw,a,b,named,model⟩,coherent⟩
     choose f hf using existsRow

@@ -76,7 +76,7 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W45-SCI01-CHANGE-02G"
+      "GL-W45-SCI01-CHANGE-02H"
     ],
     "exit_evidence": "Accepted original mode law bridge with no additional free chronology, assay or solver target.",
     "procedure": "Finish bringing up the exact chronology dependencies and bind the verified numerical branch to the original labelled measure and exact mode/prior clock ordering.",
@@ -124,6 +124,28 @@
     "task": "GL-W45-SCI01-CHANGE-01"
   },
   "format": "geolean-local-development-handoff/1",
+  "named_chronology_prior_and_measure_validation": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "depends_on": [
+      "GL-W45-SCI01-CHANGE-02G"
+    ],
+    "scope": "The original named prior and canonical continuous model preserve the fitted chronology windows and shared positive normalizer. A world with zero or unresolved evidence retains that state.",
+    "sources": {
+      "lean/GeoLean/UQ/CoupledChronologyMixture.lean": "sha256:849323ece80f4af8145ab5a3b2410adc8d3004193ed40c3f92ad8339ece90f6c",
+      "lean/GeoLean/UQ/CoupledChronologyPosteriorLaw.lean": "sha256:6209ef54029c89867913a8bff9a5b01af667316668e37e8a4d18526eb52d6673"
+    },
+    "task": "GL-W45-SCI01-CHANGE-02H",
+    "validated_declarations": [
+      "GeoLean.UQ.CoupledChronologyMixture.reports_reconstructed",
+      "GeoLean.UQ.CoupledChronologyMixture.reconstructed_mixture",
+      "GeoLean.UQ.CoupledChronologyPosteriorLaw.reconstructed_posterior",
+      "GeoLean.UQ.CoupledChronologyPosteriorLaw.reconstructed_order"
+    ]
+  },
   "original_flow_and_likelihood_dependencies": {
     "depends_on": [
       "GL-W45-SCI01-CHANGE-02A"
