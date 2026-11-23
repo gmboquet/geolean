@@ -2712,9 +2712,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-PIL01-CHANGE-01` uses GL-W45-PIL01-SCOPE. The
   per-row physical width, conditional coverage and inverse interval
   checks keep adverse and unresolved criteria separate.
-- `GL-W45-PIL01-CHANGE-02` uses GL-W45-PIL01-CHANGE-01. Check the
-  independent nonempty, duplicate-free ordered roster of scopes. The
-  family passes exactly when each registered decision passes.
+- `GL-W45-PIL01-CHANGE-02` uses GL-W45-PIL01-CHANGE-01. The checked
+  roster keeps each frozen criterion and scope in order. One adverse row
+  makes the family adverse. Every row must pass for family usefulness.
+- `GL-W45-PIL01-CHANGE-03` uses GL-W45-PIL01-CHANGE-02. Compose the
+  forward paths on one joint law per alternative. Use one union of
+  original failure events and retain the simultaneous coverage bound.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
