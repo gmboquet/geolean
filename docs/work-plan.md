@@ -2705,6 +2705,14 @@ formal consumers and preserve original theorem statements and provenance.
   target, approved histories and priors, original physical trajectories
   and independent error evidence on the same law before signing.
 
+- `GL-W45-PIL01-SCOPE` selects a coupled pilot usefulness gate for
+  the exact registered output supports, time windows and each structural
+  history, conditional prior and chronology mode.
+  [Development handoff](../release/formal-handoffs/GL-W45-PIL01/local-pilot-uncertainty-utility.json)
+- `GL-W45-PIL01-CHANGE-01` uses GL-W45-PIL01-SCOPE. Define the
+  per-row physical width, conditional coverage and inverse interval
+  precision checks. Preserve adverse and unresolved criteria separately.
+
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
   readings under its declared model. The fixtures warrant the point `4`
