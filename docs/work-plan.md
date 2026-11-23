@@ -3746,6 +3746,22 @@ formal consumers and preserve original theorem statements and provenance.
   The full candidate and its authorized graph root still require released
   original forward, inverse and witnessed statistical evidence.
   [Coupled fitted coverage evidence](../release/formal-handoffs/GL-W48-E2E01/local-coupled-fitted-coverage.json)
+- `GL-W48-E2E01-CHANGE-07` uses `GL-W48-E2E01-CHANGE-02`,
+  `GL-W48-E2E01-CHANGE-06` and `GL-E2E-FORWARD-UQ-CHANGE-05`.
+  In the selected root replay, use the verifier's interpretation of the
+  independently pinned original request. Compare its graph digest,
+  selected index and root, candidate scope and eight branch proof
+  selections with the checked graph. Measure every scientific input in
+  its original role and order, including the history and cell sequence
+  and witnessed confirmation documents. Run the published coupled study
+  on those originals and require the published bound to meet the
+  requested minimum. Audit the theorem on the same graph, branch files,
+  and published values. Check altered graph, root, proof object,
+  execution scope, minimum, transcript, cell order and request bytes.
+  `GL-W48-E2E01-HANDOFF` still requires the authorized `E2E-COMPOSE`
+  request interpreter, released candidate originals and actual branch
+  proofs for that candidate.
+  [Coupled root evidence](../release/formal-handoffs/GL-W48-E2E01/local-coupled-root.json)
 - `GL-W41-A01` replays original solver packets and separate requests for the
   retained dominance and approximate-inverse profiles. The checker binds
   the CSR operator, RHS, candidate and affine quantity of interest. It

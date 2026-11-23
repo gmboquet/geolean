@@ -354,6 +354,9 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.Proof.ControlledStudy.compose
 #print axioms GeoLean.Proof.ControlledStudyOriginals.Checked.source_meaning
 #print axioms GeoLean.Proof.ControlledStudyOriginals.Checked.compose
+#print axioms GeoLean.Proof.ControlledStudyCoupledRoot.Requested.source_meaning
+#print axioms GeoLean.Proof.ControlledStudyCoupledRoot.Requested.original_measurement
+#print axioms GeoLean.Proof.ControlledStudyCoupledRoot.Checked.certified
 #print axioms GeoLean.Proof.ControlledStudyCoverage.posteriorWeight_in_row
 #print axioms GeoLean.Proof.ControlledStudyCoverage.registered_pair_coverage
 #print axioms GeoLean.Proof.CoupledStudyCoverage.Endpoint.encloses

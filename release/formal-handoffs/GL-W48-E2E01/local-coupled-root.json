@@ -1,0 +1,83 @@
+{
+  "base_revision": "882bbf9d30739d42275ffb2b15081d27eda665f4",
+  "commands": [
+    "PINNED_LAKE build +GeoLean.Proof.ControlledStudyCoupledRoot",
+    "PINNED_LAKE build +GeoLean +GeoLeanExamples",
+    "PINNED_LAKE env lean -j 1 --tstack=65536 -o GRAPH.olean tests/lean/accept/ControlledStudyGraph.lean",
+    "PINNED_LAKE env lean -j 1 --tstack=65536 tests/lean/AxiomAudit.lean",
+    "python3 -B -m pytest -q",
+    "python3 -B tools/work_plan.py check"
+  ],
+  "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "depends_on": [
+    "GL-W48-E2E01-CHANGE-02",
+    "GL-W48-E2E01-CHANGE-06",
+    "GL-E2E-FORWARD-UQ-CHANGE-05"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "global_named_audits_passed": 643,
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "method_audits": {
+    "GeoLean.Proof.ControlledStudyCoupledRoot.Checked.certified": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Proof.ControlledStudyCoupledRoot.Requested.original_measurement": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Proof.ControlledStudyCoupledRoot.Requested.source_meaning": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "original_root_fixture": {
+    "controls": {
+      "foreign execution scope": "REFUSED",
+      "foreign graph": "REFUSED",
+      "foreign root index": "REFUSED",
+      "minimum outside probability range": "REFUSED",
+      "reordered fitted history cells": "REFUSED",
+      "reserialized request with the original pin": "REFUSED",
+      "substituted branch proof object": "REFUSED",
+      "substituted word transcript": "REFUSED"
+    },
+    "matching_selection": "ACCEPTED",
+    "named_fixture_audits_passed": 9,
+    "proof_object_sha256": "sha256:4f3dd3808f9f0804dd7a4c8857b77fc27a073bd523bc8290a3dcdca655240c5a",
+    "scope": "Local request interpreter and fixed measured-preimage table for graph and role binding.",
+    "stdout_stderr_sha256": "sha256:47df341b55a302e2a4cad0caec23767cac9cbffaead66068f8c9f417736f99a0"
+  },
+  "pinned_environment_manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+  "python_tests_passed": 163,
+  "remaining_obligations": [
+    "SciCert supplies the authorized E2E-COMPOSE selection and released original candidate files.",
+    "The verifier supplies the approved request interpreter, measured digest provider and eight actual branch proofs.",
+    "GeoLean performs the candidate root replay and exports the independent evidence for GL-W48-E2E01-HANDOFF."
+  ],
+  "repository_lake_manifest_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+  "scope": "Bind the verifier-interpreted original request to the measured proof graph, eight exact branch proof selections, and ordered original science files. The proved root keeps the verified published statistics, requested minimum coverage, and coverage of the fitted trajectories at the published forward values under the registered probability law.",
+  "sources": {
+    "lean/GeoLean.lean": "sha256:126d5ce9b2cff06345a2f409baf83ac27bbae05bf723913892d28c63f6ae0f96",
+    "lean/GeoLean/Proof/ControlledStudyCoupledRoot.lean": "sha256:32cd8e17c6f85fc514f5bcccc93d8973e7b09125b169f44c63d9940f1a2ed8c7",
+    "tests/lean/AxiomAudit.lean": "sha256:79f90ce196d795e763bffaea877fed9f7ab243668099da2670db357e3c145bba",
+    "tests/lean/accept/ControlledStudyGraph.lean": "sha256:9b0ab16e969402690b5777359537ec778b6130d591ea63d61520623d860c369e"
+  },
+  "task": "GL-W48-E2E01-CHANGE-07",
+  "test_lake_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+}

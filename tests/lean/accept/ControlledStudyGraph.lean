@@ -1,4 +1,5 @@
 import GeoLean.Proof.ControlledStudyOriginals
+import GeoLean.Proof.ControlledStudyCoupledRoot
 import GeoLean.Wire.Fields
 
 namespace GeoLean.ControlledStudyFixture
@@ -187,6 +188,86 @@ theorem foreign_files_refused :
 
 #print axioms branch_roster_bound
 #print axioms foreign_files_refused
+
+namespace CoupledRoot
+
+open GeoLean.Proof.ControlledStudyCoupledRoot (Inputs RequestProjection bindRequest selectedBranches)
+open GeoLean.Dynamics.SharedAgeFitPublication (OriginalDocuments HistoryDocuments)
+
+private def common : List UInt8 := [9, 0]
+private def firstCell : List UInt8 := [9, 1]
+private def secondCell : List UInt8 := [9, 2]
+
+private def first : HistoryDocuments := ⟨common, [firstCell, secondCell]⟩
+private def second : HistoryDocuments := ⟨common, [secondCell, firstCell]⟩
+
+private def inverse : OriginalDocuments := {
+  protocol := common
+  alignment := common
+  numerical := common
+  request := common
+  registration := common
+  affine := common
+  baseTrajectory := common
+  basePublication := common
+  chronology := common
+  readouts := common
+  inverse := common
+  histories := [first, second]
+}
+
+private def science : Inputs :=
+  ⟨⟨common, common⟩, ⟨inverse, common, common⟩, ⟨⟨common, common, common, common⟩, common, common, common⟩,
+    common⟩
+
+private def requestBytes (variant : String) : List UInt8 :=
+  (Canonical.canonicalEncode (.string variant)).toOption.getD []
+
+private def variants := ["selected", "foreign-graph", "foreign-root", "foreign-proof", "impossible-coverage"]
+
+private def hash : List UInt8 → String :=
+  measured (knownOriginals ++
+    [⟨digest '8' 0, common⟩, ⟨digest '8' 1, firstCell⟩, ⟨digest '8' 2, secondCell⟩] ++
+    variants.zipIdx.map (fun (variant, index) => ⟨digest '7' index, requestBytes variant⟩))
+
+private def declaration : RequestProjection :=
+  ⟨scope, chosen.graph, selected.composedRoot, selectedBranches chosen study, science.measure hash, 19/20⟩
+
+-- A local interpreter for the test request bytes. The candidate interpreter
+-- is supplied separately from the authorized consumer request.
+private def interpret : Value → Option RequestProjection
+  | .string "selected" => some declaration
+  | .string "foreign-graph" => some { declaration with graph := digest '3' 2 }
+  | .string "foreign-root" => some { declaration with root := ⟨1, root 9⟩ }
+  | .string "foreign-proof" => some { declaration with branches := declaration.branches.map fun branch =>
+      if branch.branch = .coverage then { branch with object := digest '2' (slot .inverse) } else branch }
+  | .string "impossible-coverage" => some { declaration with minimumCoverage := 21/20 }
+  | _ => none
+
+private def checkRequest (pinned : String) (request : List UInt8) (protocol : String) (data : Inputs) : Bool :=
+  (bindRequest interpret hash {chosen with rootRequest := pinned} {bundle with rootRequest := request}
+    {} fullInventory handoffs protocol data).isSome
+
+private def checkCase (variant : String) (protocol : String) (data : Inputs) : Bool :=
+  checkRequest (hash (requestBytes variant)) (requestBytes variant) protocol data
+
+private def changedTranscript : Inputs :=
+  {science with statistical.witness.transcript := secondCell}
+
+private def changedCellOrder : Inputs :=
+  {science with inverse.inverse.histories := [{first with cells := first.cells.reverse}, second]}
+
+#guard checkCase "selected" scope.protocol science
+#guard !(checkCase "foreign-graph" scope.protocol science)
+#guard !(checkCase "foreign-root" scope.protocol science)
+#guard !(checkCase "foreign-proof" scope.protocol science)
+#guard !(checkCase "impossible-coverage" scope.protocol science)
+#guard !(checkCase "selected" (digest 'b' 9) science)
+#guard !(checkCase "selected" scope.protocol changedTranscript)
+#guard !(checkCase "selected" scope.protocol changedCellOrder)
+#guard !(checkRequest (hash (requestBytes "selected")) (requestBytes "selected" ++ [32]) scope.protocol science)
+
+end CoupledRoot
 
 end OriginalProofFiles
 
