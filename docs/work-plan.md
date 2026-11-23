@@ -2576,8 +2576,11 @@ formal consumers and preserve original theorem statements and provenance.
   with an ordered piecewise quadratic objective and a fixed moment law.
   The existing continuous posterior remains a separate scoped proof.
   [Partitioned global bound task register](../release/formal-handoffs/GL-W45-A02/local-continuous-uq.json)
-- `GL-W45-A02-PARTITIONED-CHANGE-01` uses PARTITIONED-SCOPE. Prove closed
-  real-domain coverage and require exact seam and piece originals.
+- `GL-W45-A02-PARTITIONED-CHANGE-01` uses PARTITIONED-SCOPE. Strict
+  closed cells cover the real domain and agree at every checked seam.
+- `GL-W45-A02-PARTITIONED-CHANGE-02` uses PARTITIONED-CHANGE-01. Check
+  the global affine dual through every local residual and the fixed moment.
+
 - `GL-W45-A03` selects the exact UQ theorem profile from the original
   request and carries the checked law and evidence premises through the
   receipt. Owned replays distinguish conditional posterior transport,
