@@ -2504,9 +2504,17 @@ formal consumers and preserve original theorem statements and provenance.
   checks the declared positive bound against that minimum. The fixed
   source request has margin `2`, squared original residual `5/32` and
   coordinate radius `1/4`. Its controls cover asymmetry, non-dominance,
-  a foreign operator, and an understated residual. Use the pinned source
-  and fixture commands in the standalone record for `GL-W09-A01-READY`.
+  a foreign operator, and an understated residual.
   [Fixed SPD record](../release/formal-handoffs/GL-W09-A01/local-fixed-spd-residual.json)
+- `GL-W09-A01-READY` and both fixture tasks pin the GeoLean candidate,
+  exact inputs and expected outcomes. `GL-W09-A01-REPLAY-POSITIVE` uses
+  `GL-W08-A01-AUDIT` to prove the original request's CSR identity.
+  `GL-W09-A01-REPLAY-NEGATIVE` records the packet and request digests and
+  the failed premise for each changed-input pair. The asymmetric and
+  non-dominant controls each satisfy the original residual limit.
+  `GL-W09-A01-AUDIT` records the compiled signatures, imports and named
+  axioms. The formal handoff still needs `GL-W08-A01-HANDOFF`.
+  [Scoped W09 audit](../release/formal-handoffs/GL-W09-A01/local-scoped-audit.json)
 - `GL-W11-A01` has a fresh kernel proof for the fixed 16-draw product
   Bernoulli coverage and controls for stale parameters and tail witnesses.
   `GL-W12-A01` has a fresh kernel proof of the retained Taylor lower bound
