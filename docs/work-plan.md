@@ -2968,7 +2968,8 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI02-LOCAL-AUDIT` uses GL-W46-RSI02-CHANGE-11. The
   independent audit verifies 56 committed fixture originals and 421
   internal references and recomputes the five output bands and joint
-  risk. The exact standalone suite is queued.
+  risk. The exact standalone replay passed with 112 accepted proofs,
+  17 expected rejections and 369 axiom audits.
 - `GL-W46-RSI02-HANDOFF` uses GL-W46-RSI02-AUDIT and
   GL-W38-A01-HANDOFF. Bind the selected real adopted criteria, physical
   warrant originals and independent releases to the agreed scope and

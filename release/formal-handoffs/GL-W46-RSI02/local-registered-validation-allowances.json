@@ -387,8 +387,15 @@
       }
     },
     "whole_suite": {
+      "accepted_proofs": 112,
+      "axiom_audits": 369,
+      "baseline_sha256": "sha256:6e55a7b4094ad8d1bb734ac41313ba1c45c373860d5138d38bd3d5bb17fdd709",
       "candidate": "539a6d8f7e57e59a031415e31dd6a6709cb996f8",
-      "status": "queued"
+      "command": "python3 -B tools/check_lean.py --lake PINNED_LAKE",
+      "expected_rejections": 17,
+      "log_sha256": "sha256:ae956a0c259c53c9260fba69450f98972edb3805745b0bd16f1b72cd7941112a",
+      "staged_git_blobs": 2933,
+      "status": "passed"
     }
   },
   "original_cases": {
@@ -771,7 +778,10 @@
     "source": "tests/lean/AxiomAudit.lean",
     "source_sha256": "sha256:c2ee103d2ef2cee5bf3f0702af897b9441a08871c82b1b06ceee13f80f296500",
     "task": "GL-W46-RSI02-CHANGE-11",
-    "whole_suite": "queued after the independent original audit"
+    "whole_suite": {
+      "candidate": "539a6d8f7e57e59a031415e31dd6a6709cb996f8",
+      "status": "passed"
+    }
   },
   "task": "GL-W46-RSI02-SCOPE"
 }
