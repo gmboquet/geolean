@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-FRONTIER-CHANGE-01"
+      "GL-W44-LANG01-FRONTIER-CHANGE-07"
     ],
-    "exit_evidence": "Every accepted ideal claim has an ordered physically admissible mathematical trace and scoped event probability.",
-    "procedure": "Prove exact normalized state, proper rotation, Born probability, operation order and conditional state/probability of the admitted ideal single-qubit evaluator.",
-    "source": "lean/GeoLean/Language/V1/QubitClaims.lean",
-    "task": "GL-W44-LANG01-FRONTIER-CHANGE-07"
+    "exit_evidence": "Known dispositions retain their exact counts and any compatible completion lies within the corresponding conditional or joint accounting interval.",
+    "procedure": "Define the complete attempted roster, repeated preparation handling, kept/rejected/unavailable counts and exact denominators and fallback intervals for empirical shot outcomes.",
+    "source": "lean/GeoLean/Statistics/FrontierQubitShots.lean",
+    "task": "GL-W44-LANG01-FRONTIER-SHOT-ACCOUNTING"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -1302,7 +1302,17 @@
         "depends_on": [
           "GL-W44-LANG01-FRONTIER-CHANGE-07"
         ],
-        "execute": "Decode the selected original qubit case, ordered complete shot roster and reviewed reference. Keep failed and rejected shots, physical preparation identity and reuse, and the denominator of the appropriate conditional or unconditional ideal target.",
+        "execute": "Define exact ordered shot dispositions and preparation identities, compute separate acceptance and unconditional, conditional or joint observed bounds, prove the bounds for all compatible completions.",
+        "exit": "The typed ledger preserves missing and rejecting shots and forbids duplicate physical preparations in the fresh route.",
+        "id": "GL-W44-LANG01-FRONTIER-SHOT-ACCOUNTING",
+        "minutes": 24,
+        "source": "lean/GeoLean/Statistics/FrontierQubitShots.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-FRONTIER-SHOT-ACCOUNTING"
+        ],
+        "execute": "Decode the exact typed ideal qubit case, canonical original source, complete shot roster and reviewed reference. Attach exact ordered native evaluation and separately retained empirical accounting to the corresponding original route.",
         "exit": "Repeated preparations cannot count as independent shots; postselected and unconditional outputs require distinct native meanings. Physical applicability stays a separate premise.",
         "id": "GL-W44-LANG01-FRONTIER-CHANGE-08",
         "minutes": 27,
@@ -1345,6 +1355,83 @@
       }
     ],
     "task": "GL-W44-LANG01-FRONTIER-SCOPE"
+  },
+  "frontier_ordered_ideal_qubit_semantics": {
+    "audit": {
+      "GeoLean.Language.V1.QubitClaims.Claim.admitted_probabilities": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Language.V1.QubitClaims.Claim.evaluated_ideal_trace": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Language.V1.QubitClaims.Initial.toState_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Language.V1.QubitClaims.Rotation.transform_norm": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Language.V1.QubitClaims.Run.Trace.of_fold": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Language.V1.QubitClaims.Run.Trace.preserves_validity": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Language.V1.QubitClaims.born_complement": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "df3e612e593f1129b2656c8532695854032cfe99",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44QubitClaims.olean PROJECT/lean/GeoLean/Language/V1/QubitClaims.lean",
+    "compiled_object_sha256": "sha256:d813702efdcc25b731497e2c720d29aa96a4c72baabf79585631dbd755286aba",
+    "depends_on": [
+      "GL-W44-LANG01-FRONTIER-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/Language/V1/QubitClaims.lean",
+    "source_sha256": "sha256:1092ffd5fde4eb392d44e570e4670af380f1c816235cb827c4e9432edd02f4e2",
+    "statement": "The existing ideal evaluator retains its canonical source and outputs. Accepted initial matrices have unit trace and nonnegative principal minors, proper rotations preserve Bloch norm, and ordered instrument replay produces supported conditional state and exact retained mass at every step. Final outcome, acceptance and scoped conditional, joint or unconditional probabilities stay in their proved ranges.",
+    "task": "GL-W44-LANG01-FRONTIER-CHANGE-07"
   },
   "frontier_original_derivative_reference": {
     "audit": {

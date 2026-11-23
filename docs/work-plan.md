@@ -2413,7 +2413,7 @@ formal consumers and preserve original theorem statements and provenance.
 
 - `GL-W44-LANG01-FRONTIER-SCOPE` uses W44 inference and the W43 schedule
   audit. The [frontier task register](../release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json)
-  pins the original coverage requirements and assigns eleven slices through
+  pins the original coverage requirements and assigns twelve slices through
   independent reference and adverse replay.
 - `GL-W44-LANG01-FRONTIER-CHANGE-01` uses FRONTIER-SCOPE. The exact
   original review binds separate, same-subject method and source roles.
@@ -2433,9 +2433,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-LANG01-FRONTIER-CHANGE-06` uses FRONTIER-CHANGE-01 and
   GL-W43-LANG01-DF04-AUDIT. Temporal and static original schedules bind
   the exact selected method, work, attempt and error evidence.
-- `GL-W44-LANG01-FRONTIER-CHANGE-07` uses FRONTIER-CHANGE-01. Prove
-  the ideal single-qubit mathematical states, ordered instrument and
-  supported conditional probability semantics.
+- `GL-W44-LANG01-FRONTIER-CHANGE-07` uses FRONTIER-CHANGE-01. The
+  original ideal evaluator now proves proper states, ordered transitions,
+  accepted event mass and supported scoped outcome probabilities.
+- `GL-W44-LANG01-FRONTIER-SHOT-ACCOUNTING` uses FRONTIER-CHANGE-07.
+  Keep original preparations, complete dispositions and separate
+  conditional, joint and unconditional empirical denominators.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
