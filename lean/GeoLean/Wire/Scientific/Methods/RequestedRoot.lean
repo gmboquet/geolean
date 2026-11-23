@@ -27,6 +27,20 @@ theorem CheckedStatementRequest.original {bytes limits expected}
   obtain ⟨document, admissible⟩ := Grammar.decoder_sound _ _ _ checked.parsed
   exact ⟨document, admissible, (Canonical.normalizeFast_eq _).symm.trans checked.exactStatement⟩
 
+/-- Any change to the decoded statement's canonical content refuses the
+original requested proposition, including changes to its context. -/
+theorem checkStatementRequest_refuses_difference {bytes limits expected value}
+    (decoded : parseBytes bytes limits = .ok value)
+    (changed : Canonical.normalizeFast value ≠ statementValue expected) :
+    checkStatementRequest bytes limits expected = none := by
+  cases checkStatementRequest bytes limits expected with
+  | none => rfl
+  | some checked =>
+    have original := Except.ok.inj (checked.parsed.symm.trans decoded)
+    have exact := checked.exactStatement
+    rw [original] at exact
+    exact (changed exact).elim
+
 structure RequestedMethodRoot (packet request : List UInt8) (limits requestLimits : Limits)
     (selector : Graph.RootSelector) (inventory : Graph.InventoryWitness) (depth : Nat)
     (approval : EnvironmentApproval) where

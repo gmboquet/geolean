@@ -251,8 +251,10 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 
 #print axioms GeoLean.Scientific.Roots.chooseRiskAtoms_mem
 #print axioms GeoLean.Scientific.Roots.chooseRiskAtoms_unique
+#print axioms GeoLean.Scientific.Roots.chooseRiskAtoms_events
 
 #print axioms GeoLean.Scientific.Methods.CheckedStatementRequest.original
+#print axioms GeoLean.Scientific.Methods.checkStatementRequest_refuses_difference
 #print axioms GeoLean.Scientific.Methods.RequestedMethodRoot.sound
 #print axioms GeoLean.Scientific.Methods.CheckedAssumptionReceipt.original
 #print axioms GeoLean.Scientific.Methods.CheckedAssumptionReceipt.sound
