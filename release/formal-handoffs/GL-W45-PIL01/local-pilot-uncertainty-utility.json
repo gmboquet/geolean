@@ -1,0 +1,36 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W45-PIL01-SCOPE"
+    ],
+    "exit_evidence": "A named proof that passing checks warrant every registered numerical criterion applied to a well-formed scoped enclosure.",
+    "procedure": "Define the per-row scope, rational criteria, evidence projection and independent checks for physical width, coverage and inverse interval width. Preserve unresolved inverse measurability or normalization as open.",
+    "task": "GL-W45-PIL01-CHANGE-01"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "scope": {
+    "contract": "geolean-pilot-coupled-uncertainty-utility/1",
+    "method": "Use frozen physical width, coverage-floor and inverse probability width criteria. Keep the exact graph, target/support and branch identities. Within a single joint law reuse its shared failures across registered outputs, and retain each overlapping conditional inverse claim under the selected posterior. Require every registered row for the family report.",
+    "owner_source": "lean/GeoLean/UQ/PilotUncertaintyUtility.lean",
+    "predecessors": {
+      "lean/GeoLean/UQ/CoupledModeApproximationSource.lean": {
+        "declaration": "Certificate.conditional_order",
+        "sha256": "sha256:c4a924faa2a08c432031076f9a1147b97b2dde1ea0cbb51cdb11fe9a7dca6a62"
+      },
+      "lean/GeoLean/UQ/FamilyHistoryEvidence.lean": {
+        "declaration": "Certificate.requested_upper",
+        "sha256": "sha256:cc481f07fbb2b18e03120b55ebc610c8771d947c4ab463fb162f06021befb427"
+      },
+      "lean/GeoLean/UQ/ForwardJointExecution.lean": {
+        "declaration": "dependent_output_coverage",
+        "sha256": "sha256:045765692bbaf4d29dc0df2e0b4d45788c41b41f269052334617475a0b17016e"
+      }
+    },
+    "remaining_domain_inputs": [
+      "Independent prospective spatial/time scales, measurement and forecast usefulness criteria, named structural alternatives and conditional priors for each applicable pilot.",
+      "Adopted scientific outputs and traces on each joint law, matched original conditional posterior data and independently established numerical, coupling, observation and surrogate error warrants."
+    ],
+    "target": "Forward enclosure and conditional inverse precision at every selected output support and scale, separately for each active structural history, prior and chronology mode."
+  },
+  "task": "GL-W45-PIL01-SCOPE"
+}
