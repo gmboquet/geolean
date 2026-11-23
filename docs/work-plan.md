@@ -3298,6 +3298,9 @@ formal consumers and preserve original theorem statements and provenance.
   GL-W46-SCI02-CHANGE-29. Derive both histories' endpoint likelihoods
   and conditioning masses and prove affinity on the same calibrated
   mixture, keeping zero endpoint conditioning visible.
+- `GL-W46-SCI02-CHANGE-31` uses GL-W46-SCI02-CHANGE-30. Certify exactly
+  where conditioning is positive on the calibrated band, including
+  singleton support and a zero-conditioning endpoint.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

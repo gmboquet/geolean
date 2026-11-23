@@ -94,13 +94,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-03",
-      "GL-W46-SCI02-CHANGE-29"
+      "GL-W46-SCI02-CHANGE-30"
     ],
-    "exit_evidence": "Original-bound endpoint likelihood and conditioning projections with a named affine identity for the same mixture coordinate and exact controls for constant, varying and zero endpoint masses.",
-    "procedure": "Prove that each of the two original history likelihoods is affine in the single shared fraction on the recomputed support. Derive the exact weighted history and shared conditioning masses at both calibrated endpoints directly from the enrolled path laws and latent distributions. Retain zero endpoint conditioning as a distinct result.",
-    "source": "lean/GeoLean/Validation/AssemblageCalibratedLikelihood.lean",
-    "task": "GL-W46-SCI02-CHANGE-30"
+    "exit_evidence": "Exact support-wide positivity classification and preservation of one-sided zero-conditioning endpoints, with named positivity theorems and original controls.",
+    "procedure": "Prove the same calibrated endpoint decomposition for every admissible shared fraction, including a singleton band. Derive endpoint mass nonnegativity from the decoded original distributions, and classify whether conditioning is positive throughout or fails at exactly one endpoint. Show that a checked original with positive registered conditioning cannot have both endpoint masses zero.",
+    "source": "lean/GeoLean/Validation/AssemblageCalibratedConditioning.lean",
+    "task": "GL-W46-SCI02-CHANGE-31"
   },
   "exact_calibration_binomial_monotonicity": {
     "audit": {
@@ -962,6 +961,80 @@
     "source_sha256": "sha256:4fd650e5b4100fd38935af5a0465657efe5ee78df862ebdbbb4bcf39a1fd8d90",
     "statement": "The admitted historical fossil acquisition is found in the exact measured evidence roster. The separately selected assay must match the full canonical embedded original. The original reading binds the selected classifier, opportunity, in-situ deposition association, unit effort, specimen, family, event, calls and genealogy.",
     "task": "GL-W46-SCI02-CHANGE-05"
+  },
+  "original_calibrated_likelihood_endpoints": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.assemblageLikelihood_affine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.conditioningAt_affine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.historyLikelihood_affine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.likelihoodAt_affine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.likelihoodAt_registered": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "232532740679712b4f940047b6180dd91006b2fe",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageCalibratedLikelihood.olean PROJECT/lean/GeoLean/Validation/AssemblageCalibratedLikelihood.lean",
+    "compiled_object_sha256": "sha256:0119736d41dc221b1c547449cb260fd624d45f7a23ee3f3635c5c5383bcb209b",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-03",
+      "GL-W46-SCI02-CHANGE-29"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:85bc207ed014a1ca791de1b812b9c78929a5be8e997852ce07a1804fccf9b0d6",
+      "diagnostic_sha256": "sha256:e5eaa19eb313afcf26ded8f0f2d695488499bdc1d79a00497afa66a258a131ec",
+      "new_cases": [
+        "both original histories on the full calibration interval",
+        "computed original narrowed upper endpoint",
+        "unknown original observation yields constant likelihood",
+        "original assay with zero lower conditioning and positive upper conditioning"
+      ],
+      "passed_controls": 185,
+      "printed_audits": 99,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:1e265d5ba956fe286b1c9fd5d4f34586b7dc152c7a65e9ccb1ebbd18ac935395"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageCalibratedLikelihood.lean",
+    "source_sha256": "sha256:6b8e05f7b3f611bbdd0fcd312c918050b4b21ee10bfd79cd941fe2d17090be0c",
+    "statement": "Both normalized latent-history likelihoods and their prior-weighted masses are affine under the same original shared fraction. The compiled projection evaluates the exact original observation at both recomputed calibration endpoints and preserves zero conditioning mass. Its conditioning mass at the registered fraction agrees with the original packet replay.",
+    "task": "GL-W46-SCI02-CHANGE-30"
   },
   "original_calibration_assessment": {
     "audit": {
