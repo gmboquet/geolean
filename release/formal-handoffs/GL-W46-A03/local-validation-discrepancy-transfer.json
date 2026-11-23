@@ -1,11 +1,46 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W46-A03-CHANGE-02"
+    ],
+    "exit_evidence": "A decidable exact selected error budget and warrant roster with typed scope substitution failures.",
+    "procedure": "Choose a separate typed warrant for the anchor and each actual transition. Check exact quantity, candidate and source/target support. Require the proper observed/extrapolated location and observed/unobserved regime types, plus a distinct scale warrant. Require zero for unchanged stages and refuse reused original warrant roots.",
+    "source": "lean/GeoLean/Validation/DiscrepancyWarrants.lean",
+    "task": "GL-W46-A03-CHANGE-03"
+  },
+  "exact_observed_scope_classification": {
+    "audit": {
+      "GeoLean.Validation.DiscrepancyScope.Plan.extrapolated_iff": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DiscrepancyScope.Plan.stages_preserve_other_axes": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DiscrepancyScope.Plan.unobserved_regime_iff": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "22ccf70340fb2ccbea4e159a42cf5e61fddb1cd0",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DiscrepancyScope.olean PROJECT/lean/GeoLean/Validation/DiscrepancyScope.lean",
+    "compiled_object_sha256": "sha256:f715b4978aae3da9b651372aac4f313e0e2c552c486eb25da87beb53c83b5056",
+    "depends_on": [
       "GL-W46-A03-CHANGE-01"
     ],
-    "exit_evidence": "Decidable scoped transition classification with auditable extrapolation, changed scale and unobserved-regime conditions.",
-    "procedure": "Fix a common observed quantity, physical frame, unit and clock. Represent exact spacetime boxes and spatial/temporal averaging scales. Classify changed location against individually warranted observed envelopes and changed regime against its registered roster. Derive the exact four-stage scope order.",
     "source": "lean/GeoLean/Validation/DiscrepancyScope.lean",
+    "source_sha256": "sha256:3fd171d0e5a443a836cc38ba8503aba6ecf61b0a338e92241ebd6197a312b457",
+    "statement": "The exact spacetime boxes, positive averaging supports, operators and regime come from the original registry. Each observed cover is a single selected original at the requested scale and regime. The two implications characterize changed location outside observed cover and a distinct unobserved regime. Intermediate stages change one physical variable at a time.",
     "task": "GL-W46-A03-CHANGE-02"
   },
   "format": "geolean-local-development-handoff/1",
