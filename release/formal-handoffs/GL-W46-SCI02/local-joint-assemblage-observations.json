@@ -46,13 +46,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-02",
-      "GL-W46-SCI02-CHANGE-13"
+      "GL-W46-SCI02-CHANGE-14"
     ],
-    "exit_evidence": "A complete unique original physical path roster, with positive support in at least one endmember and an adverse original-byte test for duplicate identities and zero-only paths.",
-    "procedure": "Enforce the adopted response law's original physical path identity across the preservation mask, recovery mask and ordered terminal calls. Refuse duplicate identities even when their endpoint weights differ, and refuse entries whose two endpoint weights are both zero. Prove admitted identities are unique before enumerating calibration events.",
-    "source": "lean/GeoLean/General/AssemblageLikelihoodSource.lean",
-    "task": "GL-W46-SCI02-CHANGE-14"
+    "exit_evidence": "A finite deterministic event roster from the adopted assay alone, with exact membership and endpoint masses for later trial counting and risk allocation.",
+    "procedure": "Enumerate the finite original-assay calibration events exactly: singleton paths, full preservation/recovery/call outcomes and each taxon-specific preservation, recovery or terminal call event. Preserve original path order inside each event, deduplicate equivalent memberships, exclude empty and full events, prove exact event membership and retain each normalized endmember mass.",
+    "source": "lean/GeoLean/Validation/AssemblageCalibrationEvents.lean",
+    "task": "GL-W46-SCI02-CHANGE-15"
   },
   "exact_joint_reference_trials": {
     "audit": {
@@ -625,6 +624,97 @@
     "source_sha256": "sha256:cd34d677b52ddd550f8a2dbf15bbf03d192153750cb88f246d699dd4cf6077c2",
     "statement": "The verifier-selected packet and every ordered role must bind the measured original and exact byte count. The packet and evidence digests are distinct. The replay checks the complete original role order against the decoded packet and retains its exact normalized result.",
     "task": "GL-W46-SCI02-CHANGE-04"
+  },
+  "original_physical_path_identity": {
+    "audit": {
+      "GeoLean.General.AssemblageLikelihoodSource.decodeAssemblage_path_roster": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "175b062b33c5899f10424c1ad46ac2f3d07b1d54",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageLikelihoodSource.olean PROJECT/lean/GeoLean/General/AssemblageLikelihoodSource.lean",
+    "compiled_object_sha256": "sha256:ceab02801867f825f258bd6e7ba658ce01219d78846b8984ac78a5540e076d35",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-02",
+      "GL-W46-SCI02-CHANGE-13"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:d1f4e653dda5a91de167114381ba7fa2d17530aba0adf808f8cf352600a832b2",
+      "diagnostic_sha256": "sha256:9cddc0bdf8b5c207f787407fbe901936a7d467341da8f982d543938dd446cfea",
+      "new_cases": [
+        "duplicate physical path with different weights rejected",
+        "normalized law with a zero-only path rejected",
+        "support at only one endmember admitted"
+      ],
+      "passed_controls": 112,
+      "printed_audits": 46,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:40ec0246b048a71f0bb575d03dc1485bb9d1089d257bfa3ec2f8e76eb5ea50e8"
+    },
+    "rebuilt_consumers": {
+      "lean/GeoLean/Validation/AssemblageAcquisition.lean": {
+        "compiled_object_sha256": "sha256:20ab0c0144d662d5b7c65e88e187caa7f72e7ec3121195ed5e0938b9c024c4c9",
+        "source_sha256": "sha256:c1739acaa0eb3af66d53e44ec87bc6847230fa515c8e53f1351ca0f12256b260"
+      },
+      "lean/GeoLean/Validation/AssemblageHistoryLikelihood.lean": {
+        "compiled_object_sha256": "sha256:107f1abcf859edf853a96916b7f9c21ec7507e3d09bc86aef134e1eaf354f72c",
+        "source_sha256": "sha256:658ab3a865b7aff051ca129221ae1d9604efa426ebab1b930591c0044cd8377e"
+      },
+      "lean/GeoLean/Validation/AssemblageObservationCoarsening.lean": {
+        "compiled_object_sha256": "sha256:3f7ac5656c96b2ad8fa8857a9bca8acd8431ab4fa8a2703a0687b680a79bafaf",
+        "source_sha256": "sha256:11bab8079e20962001daa0bb58b2ac27b4b4f033c0df478a43d0287b61d5fb0c"
+      },
+      "lean/GeoLean/Validation/AssemblageObservationLineage.lean": {
+        "compiled_object_sha256": "sha256:90021f5fb77eebfa91b81ca63c23a8d5222853dfa0a692aca3a42a8d1d75ad2f",
+        "source_sha256": "sha256:f47918b044b17466f6163b3dd45467c9420535ca1f1a9664cee2193fcf90e275"
+      },
+      "lean/GeoLean/Validation/AssemblageObservationMass.lean": {
+        "compiled_object_sha256": "sha256:34beba4da75570d633e236f2add9f429abc5f8b9e67e0c78fd2d841a008d4279",
+        "source_sha256": "sha256:e3e1be899079dc22f8f8c31866794a377bdaec6e7d2131a4f4b6fdb4b928d2fd"
+      },
+      "lean/GeoLean/Validation/AssemblageObservationOriginals.lean": {
+        "compiled_object_sha256": "sha256:eb55469a92e1731c24d4adf24e45d0645921b7d69353ceadc0c3d8c6eb26e7a8",
+        "source_sha256": "sha256:cd34d677b52ddd550f8a2dbf15bbf03d192153750cb88f246d699dd4cf6077c2"
+      },
+      "lean/GeoLean/Validation/AssemblageObservationRegister.lean": {
+        "compiled_object_sha256": "sha256:6bb338326d7e38e36c28ff8ccd7d76fa159ae5098bee638ffeb330a5becd0304",
+        "source_sha256": "sha256:b10d9754fc4723c0af3c03f6067003ede37fc1e05d41d9ee5b5055dd6fcdff7b"
+      },
+      "lean/GeoLean/Validation/AssemblageReferenceOriginals.lean": {
+        "compiled_object_sha256": "sha256:3390de08e7a12f0b0dcf4094a8795e36e660e2b872d7b187b6108bce1224602c",
+        "source_sha256": "sha256:015d7deccc8db5bffb00b0f8647930cd90bb65d194bc514b58f431000a25370d"
+      },
+      "lean/GeoLean/Validation/AssemblageReferencePathSupport.lean": {
+        "compiled_object_sha256": "sha256:042f517b090202947ed576c4b643d207b7067b57ba324b999603797c67649d6e",
+        "source_sha256": "sha256:de17b6ad686126a0cd86294a9562b82e3b946bfa7b172504f50454e84520c664"
+      },
+      "lean/GeoLean/Validation/AssemblageReferenceRegistration.lean": {
+        "compiled_object_sha256": "sha256:099a22805785675092a7eca685208e3ebf5cb39fb9bc265ae2b7f90524ef6509",
+        "source_sha256": "sha256:e0725a7e29c33b1f04a77f1d6ed380d5e926f5f20c7e693a658d0c2c9c8ea8be"
+      },
+      "lean/GeoLean/Validation/AssemblageReferenceStreams.lean": {
+        "compiled_object_sha256": "sha256:8c1687cf8b806dd1b9945ea816010d58ee37f6b6cd637a8b30e29e6cd702db69",
+        "source_sha256": "sha256:ca2666ff30f4884a612f607b41e4cd07db8114c5c5d99b6108020193ba96ae55"
+      },
+      "lean/GeoLean/Validation/AssemblageReferenceTrials.lean": {
+        "compiled_object_sha256": "sha256:f383e46b3ccf66aaa26bcf6d70457b83bdb32dd15324eb97267d5b2130cd4b34",
+        "source_sha256": "sha256:99503f690b7e218b769b62869a77679e18d9a409aea8be08090bba77c37d6e47"
+      },
+      "lean/GeoLean/Validation/AssemblageSpecimenAncestry.lean": {
+        "compiled_object_sha256": "sha256:f235841d148bf3029cc34ebfe18fb45257f3bfc63609a827b0c6b4b40ad37283",
+        "source_sha256": "sha256:12eff38563829878df61fa5e58bb8ce9b895fd27f0b4eed9b6fe52b086ada33f"
+      }
+    },
+    "source": "lean/GeoLean/General/AssemblageLikelihoodSource.lean",
+    "source_sha256": "sha256:adec04aef85a87e2543c3f99e4a977ff6595608420e4072e7f38c439b6a4708f",
+    "statement": "An original normalized assay admits each physical preservation/recovery/terminal-call identity exactly once, with positive weight in at least one endmember. Different endpoint weights do not create a new state for the same physical path. Parsed invariant evidence reaches the admitted assay rows.",
+    "task": "GL-W46-SCI02-CHANGE-14"
   },
   "scope": {
     "contract": "scicert-joint-assemblage-likelihood/0.1",
