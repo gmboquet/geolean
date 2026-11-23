@@ -2913,7 +2913,8 @@ formal consumers and preserve original theorem statements and provenance.
   invalid null directions and the retained adverse assessment.
 - `GL-W46-RSI01-LOCAL-AUDIT` uses GL-W46-RSI01-CHANGE-06. Independently
   recompute exact factors and null directions across 21 original fixture
-  paths. Full replay is queued.
+  paths. The full combined candidate replay passed with 111 accepted
+  proofs, 17 expected rejections and 358 axiom audits.
 - `GL-W46-RSI01-HANDOFF` uses GL-W46-RSI01-LOCAL-AUDIT and
   GL-W38-A01-HANDOFF. Bind the exact adopted measurement covariance and
   operator to the selected field application.
