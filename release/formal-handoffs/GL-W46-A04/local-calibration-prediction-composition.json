@@ -688,8 +688,25 @@
     "retained_event_digests": 2,
     "task": "GL-W46-A04-LOCAL-AUDIT",
     "whole_suite": {
-      "candidate": "663dfc786059f400fccfb38e559b4c3915102a46",
-      "status": "queued"
+      "accepted_proofs": 111,
+      "axiom_audits": 358,
+      "baseline_sha256": "sha256:039fbf54a532d07bf14495f282d8d2fdbcd12d7d72eeb9484051bef8ba23d1f1",
+      "candidate": "66c7ad72dbaa948ef37842e56432234cfc3ecf0b",
+      "command": "python3 -B tools/check_lean.py --lake PINNED_LAKE",
+      "expected_rejections": 17,
+      "log_sha256": "sha256:8839274607d1af7db0e456cf9f63d2479d839d4717e06ef149b93d3f18070c2a",
+      "same_scoped_sources": [
+        "lean/GeoLean/Validation/CalibrationPrediction*",
+        "lean/GeoLean/Validation/CalibratedPrediction*",
+        "lean/GeoLean/Validation/SharedBias*",
+        "lean/GeoLean/Validation/Discrepancy*",
+        "lean/GeoLean/Statistics/DependentRiskSource.lean",
+        "tests/lean/accept/DiscrepancyTransferSource.lean",
+        "tests/fixtures/discrepancy_transfer"
+      ],
+      "scoped_fixture_candidate": "663dfc786059f400fccfb38e559b4c3915102a46",
+      "staged_git_blobs": 2868,
+      "status": "passed"
     },
     "zero_direction": [
       -3,
