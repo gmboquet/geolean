@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-INFERENCE-LOCAL-AUDIT",
-      "GL-W43-LANG01-DF04-AUDIT"
+      "GL-W44-LANG01-FRONTIER-SCOPE"
     ],
-    "exit_evidence": "Every frontier check is assigned to one bounded original-byte task and its adopted source or handoff dependency.",
-    "procedure": "Inventory original frontier request and proof roles. Select the exact mode, law, readout and held-out comparison needed by each existing native derivative, relation, continuation, qubit and schedule proof.",
-    "task": "GL-W44-LANG01-FRONTIER-BINDINGS"
+    "exit_evidence": "The typed record rejects a mismatched method, target, output or claimed authority. Native method proof obligations remain explicit.",
+    "procedure": "Define disjoint inference, derivative, model-relation, horizon, schedule and ideal-qubit claim routes. Pair each candidate with pinned original request and report bytes, method, exact selected scope and a role for a separately reviewed reference. Give diagnostic and device evidence their own authority.",
+    "source": "lean/GeoLean/Statistics/FrontierClaim.lean",
+    "task": "GL-W44-LANG01-FRONTIER-CHANGE-01"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -1155,6 +1155,197 @@
     "task": "GL-W44-LANG01-TRACE-CHANGE-05"
   },
   "format": "geolean-local-statistical-program-work/1",
+  "frontier_binding_scope": {
+    "authorized_scope": [
+      "Exact finite conditioning and identified-set semantics or a distinct diagnostic.",
+      "Ordinary normalized nontemporal scalar polynomial derivative with distinct forward and derivative errors.",
+      "Exact finite evaluation, two ordered iterated limits and a static coupled relation.",
+      "Same-initial orbit, exact invariant distribution mean, finite nonstationary history and first transition event.",
+      "Temporal exchange schedule and static coupled solve, with scoped stochastic and resource evidence.",
+      "Ideal single-qubit rational projective instrument, operation order, and explicit postselection and preparation accounting."
+    ],
+    "base_revision": "1aa79e3c2295b3873388598b1eaf7dcc3c3bdf34",
+    "dependencies": [
+      "GL-W44-LANG01-INFERENCE-LOCAL-AUDIT",
+      "GL-W43-LANG01-DF04-AUDIT"
+    ],
+    "host_premises": [
+      "Actual custody and independently enrolled reference originals.",
+      "Actual installed execution and physical applicability.",
+      "Actual qualified device preparation and noise, observational adequacy and generalized derivative or long-horizon regimes."
+    ],
+    "native_predecessors": {
+      "lean/GeoLean/Language/V1/QubitClaims.lean": {
+        "bytes": 5560,
+        "sha256": "sha256:3c4ac165c42079bc3de8bccf88243bf8b67f1eae9d9ee4c868367b5912227a2e"
+      },
+      "lean/GeoLean/Scientific/QubitInstrument.lean": {
+        "bytes": 8277,
+        "sha256": "sha256:ad74aed6042585b81a12b19d7b12062b4980143a79ef652c30fd408afa7c7582"
+      },
+      "lean/GeoLean/Statistics/InferenceTargetSource.lean": {
+        "bytes": 13658,
+        "sha256": "sha256:d4d1289d6012a65a33f77beaa6d2cc94fe3cc9773be6402bd8f241be492099b4"
+      },
+      "release/formal-handoffs/GL-W43-LANG01/local-derivative-meaning.json": {
+        "bytes": 16440,
+        "sha256": "sha256:78db6dbb8490e1ccf85b74b86f5516b85669b4f2696190d9827a763c49e597b5"
+      },
+      "release/formal-handoffs/GL-W43-LANG01/local-long-horizon-targets.json": {
+        "bytes": 25062,
+        "sha256": "sha256:823d6b4280a97f69b360ec39003f1f73b37e372a4fdb856cfef4075be7b12d37"
+      },
+      "release/formal-handoffs/GL-W43-LANG01/local-model-relation-limits.json": {
+        "bytes": 21934,
+        "sha256": "sha256:dc77fe573cfacd28f1501695e79d9fbed8986765ea9040b57909bba6b22b5dda"
+      },
+      "release/formal-handoffs/GL-W43-LANG01/local-scientific-schedule.json": {
+        "bytes": 30868,
+        "sha256": "sha256:2a5aa645ee72aefff752495793606300768f51d9ab14bf8a598788f2089f346e"
+      }
+    },
+    "original_requirements": {
+      "provenance/scicert-plan/docs/scientific-language.md": {
+        "bytes": 136758,
+        "sha256": "sha256:138e5a706be3d97865eba7f36d0df63ba944589938f3b3a0facb81711e358aa9"
+      },
+      "provenance/scicert-plan/specification/scientific-solution-coverage.json": {
+        "bytes": 97332,
+        "sha256": "sha256:f11fbfdd7b135f25dbb1082dbf7eb1e5b807621ca5293950881fd960756ded79"
+      }
+    },
+    "requirements": [
+      "SCL-114",
+      "SCL-115",
+      "SCL-116",
+      "SCL-117",
+      "SCL-118",
+      "DF04"
+    ],
+    "slices": [
+      {
+        "depends_on": [
+          "GL-W44-LANG01-FRONTIER-SCOPE"
+        ],
+        "execute": "Define disjoint inference, derivative, model-relation, horizon, schedule and ideal-qubit claim routes. Pair each candidate with pinned original request and report bytes, method, exact selected scope and a role for a separately reviewed reference. Give diagnostic and device evidence their own authority.",
+        "exit": "The typed record rejects a mismatched method, target, output or claimed authority. Native method proof obligations remain explicit.",
+        "id": "GL-W44-LANG01-FRONTIER-CHANGE-01",
+        "minutes": 24,
+        "source": "lean/GeoLean/Statistics/FrontierClaim.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-FRONTIER-CHANGE-01",
+          "GL-W44-LANG01-INFERENCE-LOCAL-AUDIT"
+        ],
+        "execute": "Bind the original inferential request and exact approved native projection. Carry conditioning and diagnostic authority from the checked profile. Confirm that summary, full-data and diagnostics cannot substitute for one another.",
+        "exit": "A native analytical result or descriptive finding consumes exactly the original relevant roles.",
+        "id": "GL-W44-LANG01-FRONTIER-CHANGE-02",
+        "minutes": 22,
+        "source": "lean/GeoLean/Statistics/FrontierInference.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-FRONTIER-CHANGE-01",
+          "GL-W43-LANG01-AUDIT"
+        ],
+        "execute": "Bind both original derivative documents to primal, approximation, variable, domain and normalization scopes. Separate the ordinary analytic derivative and the independent upper bounds for forward and derivative errors.",
+        "exit": "The joined source-bound proof has both claimed error inequalities and cannot treat forward agreement as derivative agreement.",
+        "id": "GL-W44-LANG01-FRONTIER-CHANGE-03",
+        "minutes": 22,
+        "source": "lean/GeoLean/Statistics/FrontierDerivative.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-FRONTIER-CHANGE-01",
+          "GL-W43-LANG01-LIMITS-AUDIT"
+        ],
+        "execute": "Carry the original model and observable roles for finite, iterated-limit and static constraint requests. Export only the native relation, with ordered limits, truncation and remainder authority tied to the original.",
+        "exit": "The exact finite evaluation, each limit and the static solution are separately scoped.",
+        "id": "GL-W44-LANG01-FRONTIER-CHANGE-04",
+        "minutes": 23,
+        "source": "lean/GeoLean/Statistics/FrontierModelRelation.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-FRONTIER-CHANGE-01",
+          "GL-W43-LANG01-HORIZON-AUDIT"
+        ],
+        "execute": "Bind the original initial condition or invariant law, observable, metric, transient and window to the chosen doubling-map result. Retain same-initial orbit, invariant mean, finite nonstationary history and first crossing as distinct output semantics.",
+        "exit": "No cross-route evidence can conclude trajectory, stationarity or transition behavior claimed by another target.",
+        "id": "GL-W44-LANG01-FRONTIER-CHANGE-05",
+        "minutes": 23,
+        "source": "lean/GeoLean/Statistics/FrontierHorizon.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-FRONTIER-CHANGE-01",
+          "GL-W43-LANG01-DF04-AUDIT"
+        ],
+        "execute": "Bind the original scientific schedule selection and report to the exact temporal or static source evidence. Keep scheduled state exchange, complete stochastic observations, independent resource receipts and static no-clock semantics in the selected route.",
+        "exit": "The native schedule certificate retains its exact law, timeline or static scope and separates resource, numeric and scientific conclusions.",
+        "id": "GL-W44-LANG01-FRONTIER-CHANGE-06",
+        "minutes": 24,
+        "source": "lean/GeoLean/Statistics/FrontierSchedule.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-FRONTIER-CHANGE-01"
+        ],
+        "execute": "Prove exact ideal state and operation semantics for the bounded ordered qubit program using normalized positive 2-by-2 states, unit measurement axes and checked rotation. Preserve operation order, both Born probabilities and the postselection state and probability.",
+        "exit": "An evaluated claim has its exact feasible density/rotation law and conditional or unconditional meaning. Zero support remains a typed refusal or retained rejecting branch.",
+        "id": "GL-W44-LANG01-FRONTIER-CHANGE-07",
+        "minutes": 27,
+        "source": "lean/GeoLean/Language/V1/QubitClaims.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-FRONTIER-CHANGE-07"
+        ],
+        "execute": "Decode the selected original qubit case, ordered complete shot roster and reviewed reference. Keep failed and rejected shots, physical preparation identity and reuse, and the denominator of the appropriate conditional or unconditional ideal target.",
+        "exit": "Repeated preparations cannot count as independent shots; postselected and unconditional outputs require distinct native meanings. Physical applicability stays a separate premise.",
+        "id": "GL-W44-LANG01-FRONTIER-CHANGE-08",
+        "minutes": 27,
+        "source": "lean/GeoLean/Statistics/FrontierQubitSource.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-FRONTIER-CHANGE-02",
+          "GL-W44-LANG01-FRONTIER-CHANGE-03",
+          "GL-W44-LANG01-FRONTIER-CHANGE-04",
+          "GL-W44-LANG01-FRONTIER-CHANGE-05",
+          "GL-W44-LANG01-FRONTIER-CHANGE-06",
+          "GL-W44-LANG01-FRONTIER-CHANGE-08"
+        ],
+        "execute": "Use pinned W43 and W44 proof originals for an independent arithmetic comparison in each admitted target route. Add separate exact density and rational projector originals for repeated Z, Z-X-Z, and postselection with rejected branches.",
+        "exit": "Positive original fixtures recover the advertised analytics, distinct initial/ensemble results, coupled schedule and exact qubit probabilities.",
+        "id": "GL-W44-LANG01-FRONTIER-CHANGE-09",
+        "minutes": 27,
+        "source": "tests/lean/accept/FrontierClaims.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-FRONTIER-CHANGE-09"
+        ],
+        "execute": "Mutate source, target, law, ordered operations, event support, analytical error interpretation, cutoff order, averaging authority, applicability, duplicated preparation and review independence. Check typed failures and preserve the scoped adverse findings.",
+        "exit": "Each requirement has an exact control against unintended higher evidence authority.",
+        "id": "GL-W44-LANG01-FRONTIER-CHANGE-10",
+        "minutes": 25,
+        "source": "tests/lean/accept/FrontierClaimControls.lean"
+      },
+      {
+        "depends_on": [
+          "GL-W44-LANG01-FRONTIER-CHANGE-10"
+        ],
+        "execute": "Pin every original reference and scoped proof, execute standalone controls, audit theorem axioms and record candidate and remaining installed or external premises.",
+        "exit": "Each route records exact named proof, candidate, originals and outstanding evidence.",
+        "id": "GL-W44-LANG01-FRONTIER-LOCAL-AUDIT",
+        "minutes": 20,
+        "source": "release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json"
+      }
+    ],
+    "task": "GL-W44-LANG01-FRONTIER-SCOPE"
+  },
   "frozen_stochastic_roles_and_streams": {
     "audit": {
       "GeoLean.Statistics.StatisticalProgram.Declaration.exact_stream": {
