@@ -46,11 +46,67 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W46-SCI02-CHANGE-17"
+    ],
+    "exit_evidence": "Named one-step recurrence at every trial count and positive cutoff with exact boundary checks. The proof links the executable integer upper-tail sum to the recurrence used in the dyadic endpoint proof.",
+    "procedure": "Split the exact finite upper-tail sum according to success or failure in one added trial. Use Pascal's identity, separating boundary terms, and prove the normalized one-step recurrence for nonnegative rational success probabilities. Retain both adjacent cutoffs so a later dyadic search can prove monotonicity.",
+    "source": "lean/GeoLean/Validation/AssemblageBinomialTail.lean",
+    "task": "GL-W46-SCI02-CHANGE-18"
+  },
+  "exact_calibration_binomial_tail": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.upperTailAtMost_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.upperTailNumerator_le_total": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.upperTailNumerator_zeroCutoff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f97fe91ca6d803363ebdf9d91517e0ac1bf17c39",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageBinomialTail.olean PROJECT/lean/GeoLean/Validation/AssemblageBinomialTail.lean",
+    "compiled_object_sha256": "sha256:6d0161b0a0801213b85d963669d0bea8693d65c663302ab55bd1e4d78232f352",
+    "depends_on": [
       "GL-W46-SCI02-CHANGE-16"
     ],
-    "exit_evidence": "Exact finite binomial upper-tail arithmetic with a named proof connecting the accepted risk comparison to the rational tail and controls for the inclusive cutoff.",
-    "procedure": "Compute the exact finite upper-tail numerator for integer success and failure weights with positive total weight. Prove the normalization and exact rational comparison against the risk allocation, and check zero and full success probability, degenerate counts and the inclusive cutoff.",
+    "fixture": {
+      "compiled_object_sha256": "sha256:d1b5aae26ec1b3bc6bfc607cfd19c4dd022c7fccaacca9b0061b06af73ceafed",
+      "diagnostic_sha256": "sha256:737ae90f0f43ec7b6d0da2e489c27a1df912ec87afe7c33f55a137600448671e",
+      "new_cases": [
+        "exact mixed-weight tail with inclusive cutoff",
+        "normalization and empty cohort",
+        "zero and full success probabilities",
+        "cutoff beyond the number of trials",
+        "exact equality to risk and rejection immediately below"
+      ],
+      "passed_controls": 129,
+      "printed_audits": 56,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:53564edca1b5abbb6a489bc32ae5ace547a954822881b5ed3ecf8aa71ed21da7"
+    },
     "source": "lean/GeoLean/Validation/AssemblageBinomialTail.lean",
+    "source_sha256": "sha256:2d82f424922447ee14e1575514a08a0db11c0925b0596a7066583665d5a8f254",
+    "statement": "The exact finite upper-tail numerator includes every success count at or above the cutoff. It is bounded by the normalization and equals it at cutoff zero. For positive total weight, the integer threshold check is equivalent to the normalized rational tail being at most the given risk.",
     "task": "GL-W46-SCI02-CHANGE-17"
   },
   "exact_joint_reference_trials": {
