@@ -1,5 +1,6 @@
 import pytest
 
+from geolean.core import assemblage_study_native as native
 from geolean.core.assemblage_study_native import MODULE, REPORT_PREFIX, render_source
 from geolean.core.budget import Budget, Limits
 from geolean.core.codec import canonical, raw_digest
@@ -102,3 +103,69 @@ def test_only_fixed_refusal_templates_and_bounded_output(study_inputs):
     assert theorem.endswith(".refused") and REPORT_PREFIX not in source
     with pytest.raises(VerificationError, match="KERNEL_SOURCE_BYTE_LIMIT"):
         generate(selection, originals, budget=Budget(Limits(bytes=2 * len(canonical(selection)))))
+
+
+def _study_report(selection, manifest):
+    return {
+        "format": "geolean-original-assemblage-study-result/1",
+        "manifest": {"sha256": raw_digest(manifest), "bytes": len(manifest)},
+        "sources": selection,
+    }
+
+
+def test_replay_binds_the_compiler_output_to_the_approved_manifest(study_inputs, monkeypatch, tmp_path):
+    selection, originals = study_inputs
+    manifest = canonical(selection)
+    raw = canonical(_study_report(selection, manifest))
+    proof = tmp_path / "Proof.lean"
+    installer = object()
+
+    def compiled(installation, modules, methods, inputs, source, proof_source, budget, **kwargs):
+        assert installation is installer and proof_source == proof
+        assert modules == (MODULE,)
+        assert any(method.endswith(".report_exact_sources") for method in methods)
+        assert inputs == ("OriginalAssemblageStudyInput.accepted",)
+        assert source.startswith(f"import {MODULE}\n")
+        assert kwargs["source_limit"] <= budget.limits.bytes
+        return {"input_diagnostics": REPORT_PREFIX + raw.decode() + "\n", "kernel_checked": True}
+
+    monkeypatch.setattr(native, "check_owned_source", compiled)
+    result = native.replay(manifest, raw_digest(manifest), originals, installer, proof)
+    assert result["report"] == _study_report(selection, manifest)
+    assert result["report_sha256"] == raw_digest(raw)
+    assert result["kernel_evidence"]["kernel_checked"]
+
+
+@pytest.mark.parametrize(
+    ("mutation", "diagnostic"),
+    [("no_report", "ASSEMBLAGE_REPORT_COUNT"), ("duplicate_report", "ASSEMBLAGE_REPORT_COUNT"),
+     ("foreign_manifest", "ASSEMBLAGE_REPORT_MANIFEST"), ("reordered_roles", "ASSEMBLAGE_REPORT_SOURCE_ROLES")],
+)
+def test_replay_rejects_unbound_or_ambiguous_output(study_inputs, monkeypatch, tmp_path, mutation, diagnostic):
+    selection, originals = study_inputs
+    manifest = canonical(selection)
+    report = _study_report(selection, manifest)
+    if mutation == "foreign_manifest":
+        report["manifest"]["sha256"] = raw_digest(b"foreign")
+    if mutation == "reordered_roles":
+        report["sources"] = {**selection, "evidence": list(reversed(selection["evidence"]))}
+    row = REPORT_PREFIX + canonical(report).decode() + "\n"
+    output = "" if mutation == "no_report" else row * (2 if mutation == "duplicate_report" else 1)
+    monkeypatch.setattr(native, "check_owned_source", lambda *a, **kw: {"input_diagnostics": output})
+    with pytest.raises(VerificationError, match=diagnostic):
+        native.replay(manifest, raw_digest(manifest), originals, object(), tmp_path / "Proof.lean")
+
+
+def test_refusal_receipt_carries_no_scientific_output(study_inputs, monkeypatch, tmp_path):
+    selection, originals = study_inputs
+    manifest = canonical(selection)
+    evidence = {"input_diagnostics": "named axiom audit"}
+    monkeypatch.setattr(native, "check_owned_source", lambda *a, **kw: evidence)
+    result = native.prove_refusal(manifest, raw_digest(manifest), originals, object(),
+                                  tmp_path / "Refusal.lean", refusal="calibration_stale")
+    assert result["refusal"] == "calibration_stale" and result["theorem"].endswith(".refused")
+    assert "report" not in result
+    evidence["input_diagnostics"] = REPORT_PREFIX + "{}"
+    with pytest.raises(VerificationError, match="ASSEMBLAGE_REFUSAL_REPORT"):
+        native.prove_refusal(manifest, raw_digest(manifest), originals, object(),
+                              tmp_path / "Refusal.lean", refusal="calibration_stale")
