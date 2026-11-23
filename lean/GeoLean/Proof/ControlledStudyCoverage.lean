@@ -48,15 +48,19 @@ def TerminalRows (result : Replayed) (left right : ℝ → RealPoint) : Prop :=
     (⟨slow.1, slow.2⟩ : Band).Contains (right time).1 ∧
     (⟨fast.1, fast.2⟩ : Band).Contains (right time).2)
 
-def Simultaneous (result : Replayed) (weight : ℝ) (left right : ℝ → RealPoint)
-    (retain : Words result.statistics.fitted.design → Fin result.statistics.fitted.design.params.count → Bool) : Prop :=
-  let d := result.statistics.fitted.design
-  let forward := result.study.forward.forward.projection
+def SimultaneousAt (statistics : StatisticalReplay) (forward : E2EForwardPublication.Projection)
+    (weight : ℝ) (left right : ℝ → RealPoint)
+    (retain : Words statistics.fitted.design → Fin statistics.fitted.design.params.count → Bool) : Prop :=
+  let d := statistics.fitted.design
   let time := (forward.terminalTime : ℝ)
   let first := physicalValues (forward.mean : ℝ) (left time).1 (left time).2 1
   let second := physicalValues (forward.mean : ℝ) (right time).1 (right time).2 0
-  (result.statistics.published.coverage : ℝ) ≤ (law d.params.count).real {words | ∀ j,
+  (statistics.published.coverage : ℝ) ≤ (law d.params.count).real {words | ∀ j,
     (report d (tally d words (retain words)) j).interval.Contains (mix weight (first j) (second j))}
+
+def Simultaneous (result : Replayed) (weight : ℝ) (left right : ℝ → RealPoint)
+    (retain : Words result.statistics.fitted.design → Fin result.statistics.fitted.design.params.count → Bool) : Prop :=
+  SimultaneousAt result.statistics result.study.forward.forward.projection weight left right retain
 
 /-- Retain the exact decoded trajectories, acquisition roster and shared FEM
 quantity on which the inverse theorem already supplies its fitted posterior. -/

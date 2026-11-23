@@ -3719,6 +3719,20 @@ formal consumers and preserve original theorem statements and provenance.
   candidate needs coherent physical laws and publications before root binding.
   [Affine terminal refinement](../release/formal-handoffs/GL-W48-E2E01/local-affine-terminal-refinement.json)
   · [Prospective coupled projection](../release/formal-handoffs/GL-E2E-FORWARD-UQ/local-coupled-forward-projection.json)
+- `GL-W48-E2E01-CHANGE-06` uses `GL-W48-E2E01-CHANGE-05`,
+  `GL-E2E-FORWARD-UQ-CHANGE-04` and `GL-E2E-STATISTICAL-COVERAGE-CHANGE-08`.
+  Require byte-identical execution protocols and matching inverse selection
+  and forcing pins before replay. Construct the forward rows from the inverse
+  replay's checked FEM and base trajectory. Match each ordered fitted
+  trajectory to its prospective model, initial state, horizon and forcing
+  bounds. Derive the simultaneous coverage theorem on those same fitted
+  trajectories, using the weight computed from the registered prior and
+  original fitted readouts and counts. Audit the theorem and verify the
+  retained primary endpoint plus controls for a history transplant,
+  a changed horizon, reserialized execution and a foreign posterior.
+  The full candidate and its authorized graph root still require released
+  original forward, inverse and witnessed statistical evidence.
+  [Coupled fitted coverage evidence](../release/formal-handoffs/GL-W48-E2E01/local-coupled-fitted-coverage.json)
 - `GL-W41-A01` replays original solver packets and separate requests for the
   retained dominance and approximate-inverse profiles. The checker binds
   the CSR operator, RHS, candidate and affine quantity of interest. It

@@ -356,6 +356,8 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.Proof.ControlledStudyOriginals.Checked.compose
 #print axioms GeoLean.Proof.ControlledStudyCoverage.posteriorWeight_in_row
 #print axioms GeoLean.Proof.ControlledStudyCoverage.registered_pair_coverage
+#print axioms GeoLean.Proof.CoupledStudyCoverage.Endpoint.encloses
+#print axioms GeoLean.Proof.CoupledStudyCoverage.Checked.coverage
 #print axioms GeoLean.Proof.ControlledStudyTerminal.BoundRow.encloses
 #print axioms GeoLean.Proof.ControlledStudyTerminal.DisjointCoordinate.excludes
 #print axioms GeoLean.Proof.ControlledStudyTerminal.CheckedHistory.encloses
@@ -398,6 +400,7 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.Dynamics.SharedAgeInverseInputs.readCells_sound
 #print axioms GeoLean.Dynamics.SharedAgeInverseInputs.resolve_sound
 #print axioms GeoLean.Dynamics.SharedAgeInverseInputs.replay_sound
+#print axioms GeoLean.Dynamics.SharedAgeInverseInputs.replay_sources
 
 #print axioms GeoLean.UQ.CoupledModeApproximation.replay_sound
 #print axioms GeoLean.UQ.CoupledChronologyComponentMeasure.labelled_posterior

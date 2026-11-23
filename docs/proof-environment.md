@@ -961,7 +961,7 @@ candidate still needs a forward publication and a statistical procedure
 that select this same law.
 
 ```sh
-"$LAKE" build +GeoLean.Dynamics.E2ECoupledForwardTerminals
+"$LAKE" build +GeoLean.Dynamics.E2ECoupledForwardTerminals +GeoLean.Proof.CoupledStudyCoverage
 "$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/E2ECoupledForwardTerminals.lean
 "$LAKE" env lean -j 1 --tstack=65536 --run tests/lean/support/E2ECoupledForwardTerminalsReplay.lean \
   "$ORIGINALS" "$ALIGNMENT_PIN" "$REGISTRATION_PIN" "$AFFINE_PIN"
@@ -995,6 +995,24 @@ field at a time. Candidate replay still requires the selected forward
 publication, coupled statistical producer, and original fitted posterior
 and composed root handoffs.
 [Coupled coverage development record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-coupled-forward-coverage.json)
+
+### Coverage of the original fitted trajectories
+
+`GeoLean.Proof.CoupledStudyCoverage.prepare` verifies that the statistical
+and inverse replays use exact matching execution bytes and selection pins.
+It projects forward terminal rows from the same FEM and base trajectory
+used by the inverse proof, then checks both registered fitted histories
+against those rows. The theorem `Checked.coverage` derives the four-target
+bound for the fitted posterior weight and the actual physical endpoints.
+Its fixed-count coverage remains conditional on the registered product law.
+
+The coupled projection command above also exercises the retained primary
+trajectory and checks refusal when it is transplanted into the other row
+or paired with a changed horizon. The execution and posterior selection
+comparisons use local controls. Completing the selected graph requires the
+released originals for both fitted histories, the compatible coupled
+statistical procedure and the other candidate branch proofs.
+[Coupled fitted coverage evidence](../release/formal-handoffs/GL-W48-E2E01/local-coupled-fitted-coverage.json)
 
 ## Original canonical JSON bytes
 
