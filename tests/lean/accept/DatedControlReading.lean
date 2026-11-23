@@ -1,4 +1,4 @@
-import GeoLean.Validation.DatedControlReplay
+import GeoLean.Validation.DatedControlAxisInvariance
 import Lean.Data.Json
 
 namespace GeoLean.DatedControlReadingFixture
@@ -23,11 +23,19 @@ private def axisFields (direction : String) : List (String × Json) :=
   [("convention_id", .str "BP1950-kyr/v1"), ("canonical_meaning", .str "years-CE/v1"),
     ("unit", .str "kiloyear"), ("direction", .str direction), ("epoch_offset", .str "1950/1")]
 
+private def calendarFields (epoch : String) : List (String × Json) :=
+  [("convention_id", .str "CE-year/v1"), ("canonical_meaning", .str "years-CE/v1"),
+    ("unit", .str "year"), ("direction", .str "forward"), ("epoch_offset", .str epoch)]
+
 private def epochDocument := original "04" (Json.mkObj [
-  ("format", .str "geolean-dated-control-epoch-authority/1"), ("axes", .arr #[Json.mkObj (axisFields "reverse")])])
+  ("format", .str "geolean-dated-control-epoch-authority/1"),
+  ("axes", .arr #[Json.mkObj (axisFields "reverse"), Json.mkObj (calendarFields "0/1")])])
 
 private def axis (direction : String) : Json :=
   Json.mkObj (("source_digest", .str epochDocument.measured.digest) :: axisFields direction)
+
+private def calendarAxis (epoch : String := "0/1") : Json :=
+  Json.mkObj (("source_digest", .str epochDocument.measured.digest) :: calendarFields epoch)
 
 private def archiveDocument := original "03" (Json.mkObj [
   ("format", .str "scicert-joint-age-depth-histories/1"),
@@ -72,10 +80,11 @@ private def modeBasis (name : String) (curve : Document)
   Json.mkObj [("id", .str name), ("curve", reference curve.measured), ("laboratory", correction lab laboratory),
     ("reservoir", correction reservoir reservoirBias), ("systematic", correction systematic systematicBias)]
 
-private def basisFor (tag name : String) (specimen : SourceIndex) := original tag (Json.mkObj [
+private def basisFor (tag name : String) (specimen : SourceIndex) (timeAxis : Json := axis "reverse") :=
+  original tag (Json.mkObj [
   ("format", .str "geolean-dated-control-calibration-basis/1"), ("scope", scopeJson),
   ("control", .str name), ("specimen", reference specimen), ("location", reference locationDocument.measured),
-  ("systematic_group", reference (pin "13")), ("axis", axis "reverse"), ("issued_at", toJson (7 : ℕ)),
+  ("systematic_group", reference (pin "13")), ("axis", timeAxis), ("issued_at", toJson (7 : ℕ)),
   ("modes", .arr #[modeBasis "primary" primaryCurve ("-2/1", "1/1") ("10/1", "20/1") ("-3/1", "4/1"),
     modeBasis "alternate" alternateCurve ("5/1", "6/1") ("50/1", "60/1") ("-7/1", "-6/1")])])
 
@@ -412,6 +421,7 @@ private inductive ChangedInput
   | reorderedContacts
   | swappedContactSides
   | hiddenHiatus
+  | unregisteredEpoch
 
 private def contactLocation (tag name depth side : String) : Document := original tag (Json.mkObj [
   ("id", .str name), ("section", .str "section"), ("depth", .str depth), ("side", .str side), ("family", .str "event")])
@@ -429,11 +439,18 @@ private def registerContact (originals : ContactOriginals) (kind : ContactKind) 
 private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (reverse : Bool := false)
     (omitSecond : Bool := false) (summarize : Bool := false) (parameter : ℚ := 0)
     (firstRole : DateRole := .independent) (secondRole : DateRole := .independent) (independentOnly : Bool := false)
-    (changed : ChangedInput := .none) (showContacts : Bool := false) :
+    (changed : ChangedInput := .none) (showContacts : Bool := false) (calendar : Bool := false) :
     Option CombinationResult := do
-  let first := {control with mechanism := inSituOriginal.measured, role := firstRole}
+  let timeAxis := if calendar then
+      match changed with | .unregisteredEpoch => calendarAxis "1/1" | _ => calendarAxis
+    else axis "reverse"
+  let firstBasis := if calendar then basisFor "16" control.name control.specimen timeAxis else basisDocument
+  let first := { control with
+    calibration := firstBasis.measured
+    mechanism := inSituOriginal.measured
+    role := firstRole }
   let secondSpecimen := pin "22"
-  let secondBasis := basisFor "15" "second-anchor" secondSpecimen
+  let secondBasis := basisFor (if calendar then "17" else "15") "second-anchor" secondSpecimen timeAxis
   let secondMechanism := mechanismOriginal "in-situ" [] secondSpecimen "second-anchor" "76"
   let second := { control with
     name := "second-anchor"
@@ -445,11 +462,14 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
   let originalStudy := studyFor [first, second]
     [registerContact hiatusInput hiatusKind, registerContact continuousInput .continuous]
   let selected : StudySelection := ⟨originalStudy.measured, scope, 10⟩
-  let firstRaw := body [("study", reference originalStudy.measured)] first
+  let firstMode := if calendar then modeReading "primary" primaryCurve.measured "-50/1" "950/1" else primary
+  let secondMode := if calendar then modeReading "alternate" alternateCurve.measured "-1050/1" "-1050/1" else alternate
+  let commonFields := [("study", reference originalStudy.measured), ("axis", timeAxis)]
+  let firstRaw := body (("modes", .arr #[secondMode, firstMode]) :: commonFields) first (if calendar then "62" else "60")
   let secondRaw := if secondPresent then some (body
-    [("study", reference originalStudy.measured), ("modes", .arr #[primary, alternate])] second "61") else none
+    (("modes", .arr #[firstMode, secondMode]) :: commonFields) second (if calendar then "63" else "61")) else none
   let manifest := releaseFor originalStudy [(first, some firstRaw.measured), (second, secondRaw.map Document.measured)]
-  let firstInputs := controlOriginals first basisDocument inSituOriginal (some firstRaw)
+  let firstInputs := controlOriginals first firstBasis inSituOriginal (some firstRaw)
   let firstInputs := match changed with
     | .calibrationAlias => {firstInputs with calibrationEvidence := firstRaw :: firstInputs.calibrationEvidence}
     | .wrongBasis => {firstInputs with basis := secondBasis}
@@ -535,6 +555,13 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
   some (.replayRejected (.contacts (.horizon "hiatus" .originalMismatch))))
 #guard decide (combinationReplay 4 (changed := .hiddenHiatus) =
   some (.replayRejected (.contacts (.horizon "hiatus" .gapMismatch))))
+#guard decide (combinationReplay 4 (calendar := true) = combinationReplay 4)
+#guard decide (combinationReplay 4 (calendar := true) (summarize := true) =
+  some (.possible [alternateIdentity, alternateIdentity] (-6)))
+#guard decide (combinationReplay 4 (calendar := true) (parameter := 1) (showContacts := true) =
+  some (.contactGaps [("hiatus", 15), ("continuity", 0)]))
+#guard decide (combinationReplay 4 (calendar := true) (changed := .unregisteredEpoch) =
+  some (.replayRejected (.control "anchor" (.calibration .unsupportedAxis))))
 
 #print axioms DatePermit.independent_time
 #print axioms VerifiedDate.registered_mode
@@ -578,5 +605,8 @@ private def combinationReplay (cap : ℕ) (secondPresent : Bool := true) (revers
 #print axioms CheckedContactAt.gap_exact
 #print axioms CheckedContactAt.hiatus_at
 #print axioms CheckedContactAt.continuous_at
+#print axioms ageBand_invariant
+#print axioms Calibration.materialBand_invariant
+#print axioms Calibration.biasRangeWithLead_invariant
 
 end GeoLean.DatedControlReadingFixture
