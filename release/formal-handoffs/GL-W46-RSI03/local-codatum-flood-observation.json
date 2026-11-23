@@ -1,4 +1,27 @@
 {
+  "cell_weighted_mean": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.PatchCover.cell_mean_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "0e2a1fbfb005c64919b1dcd9e126b2bfb6f2d294",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CoDatumFloodMean.olean PROJECT/lean/GeoLean/Validation/CoDatumFloodMean.lean",
+    "compiled_object_sha256": "sha256:780396419913288c66fcee8e94397722da06577b383e94cfebd52f3dd638bc47",
+    "depends_on": [
+      "GL-W46-RSI03-CHANGE-04"
+    ],
+    "source": "lean/GeoLean/Validation/CoDatumFloodMean.lean",
+    "source_sha256": "sha256:9be1130fd0dc16fd34b072d8aa0738dc99133f1549823616dd345253e53590ab",
+    "statement": "On the same registered measurable partition, exact positive patch measures weight the lower and any available upper depth endpoints. The result encloses the normalized physical depth integral over the cell. Missing upper endpoints retain an open upper cell mean.",
+    "task": "GL-W46-RSI03-CHANGE-05"
+  },
   "censored_elevation": {
     "audit": {
       "GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure.depth_sound": {
@@ -33,12 +56,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI03-CHANGE-04"
+      "GL-W46-RSI03-CHANGE-05"
     ],
-    "exit_evidence": "Physical weighted mean depth on the registered support, with no invented finite upper mean for missing evidence.",
-    "procedure": "Derive the exact area-weighted physical mean depth band on each disjoint cell partition. Use a finite upper endpoint only when every registered patch has one.",
-    "source": "lean/GeoLean/Validation/CoDatumFloodMean.lean",
-    "task": "GL-W46-RSI03-CHANGE-05"
+    "exit_evidence": "Verified original covariance and the conditional signed contrast variance with the original cross term retained.",
+    "procedure": "Reuse quantitative covariance factorization for the exact two-role ordered covariance and reuse the same-law calibrated contrast theorem for the joint residual model. Keep variance separate from the residual interval premise.",
+    "source": "lean/GeoLean/Validation/CoDatumFloodCovariance.lean",
+    "task": "GL-W46-RSI03-CHANGE-06"
   },
   "domain_extent": {
     "audit": {
