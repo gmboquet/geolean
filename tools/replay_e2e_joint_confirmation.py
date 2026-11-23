@@ -33,7 +33,8 @@ ORIGINAL_DIGESTS = {
     "fit-request.json": "sha256:e299c9bdca865a8a24e047582e85b538138e51124cac009d28fcc8b3ce7954c5",
 }
 AUDITS = tuple(f"GeoLean.RegisteredJointFixture.{name}" for name in (
-    "original_accepted", "four_target_coverage", "changed_count_refused", "changed_stopping_refused",
+    "original_accepted", "four_target_coverage", "reported_four_target_containment",
+    "changed_count_refused", "changed_stopping_refused",
 ))
 LIMITS = Limits(bytes=131072, string_chars=131072)
 CAMPAIGNS, ROWS, ROW_BYTES = 20, 256, 17
@@ -133,12 +134,13 @@ def replay(lake, seconds):
     deadline = monotonic() + seconds
 
     def run(*args, reject=None):
-        result = subprocess.run([lake, *args], cwd=ROOT, text=True, stdout=subprocess.PIPE,
-                                stderr=subprocess.STDOUT, timeout=max(0, deadline - monotonic()))
+        result = subprocess.run([lake, *args], cwd=ROOT, text=True, capture_output=True,
+                                timeout=max(0, deadline - monotonic()))
+        diagnostic = result.stdout + result.stderr
         if reject:
-            require(result.returncode == 1 and reject in result.stdout, result.stdout)
+            require(result.returncode == 1 and reject in diagnostic, diagnostic)
         elif result.returncode:
-            raise RuntimeError(result.stdout)
+            raise RuntimeError(diagnostic)
         return result.stdout
 
     documents = originals()
@@ -171,6 +173,25 @@ def replay(lake, seconds):
         (output / "report.json").write_text(json.dumps(report), encoding="ascii")
         run(*command, reject="Campaign report rejected")
 
+        failed = decode(documents["report.json"], LIMITS)
+        campaign = failed["all_campaigns"]["campaign-01"]
+        del campaign["rows_and_outputs_sha256"]
+        campaign["error"] = "retained execution error control"
+        (output / "report.json").write_text(json.dumps(failed), encoding="ascii")
+        run(*command, reject="Campaign report rejected")
+
+        campaign["joint_success"] = False
+        failed["successful_campaigns"] -= 1
+        failed["all_row_references_verified"] = False
+        failed["diagnostic_passed"] = False
+        failed["binomial_95pct_diagnostic_interval"] = [
+            f"{endpoint.numerator}/{endpoint.denominator}" for endpoint in diagnostic_interval(failed["successful_campaigns"])
+        ]
+        (output / "report.json").write_text(json.dumps(failed), encoding="ascii")
+        result = run(*command)
+        require(result.splitlines() == [",".join(map(str, counts)), str(failed["successful_campaigns"])],
+                "A failed campaign changed the tape counts or remained credited")
+
     return {
         "format": "geolean-local-joint-confirmation/1",
         "original_commit": ORIGINAL_COMMIT,
@@ -184,6 +205,8 @@ def replay(lake, seconds):
         "finite_law_source_sha256": raw_digest((ROOT / "lean/GeoLean/Statistics/CoupledJointCoverage.lean").read_bytes()),
         "audit": declarations,
         "changed_campaign_interval_refused": True,
+        "false_success_for_failed_campaign_refused": True,
+        "failed_campaign_retained_without_success": True,
         "nominal_minimum_rows": 254,
         "rows_per_campaign": ROWS,
         "tape_sha256": capture["tape_sha256"],

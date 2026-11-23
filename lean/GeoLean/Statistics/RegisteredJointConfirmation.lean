@@ -386,53 +386,167 @@ structure Campaign where
   success : Bool
   deriving DecidableEq
 
+structure CampaignEvidence (science : Science) (count : ℕ) (campaign : Campaign) : Prop where
+  gradual : campaign.gradual = count
+  success : campaign.success = true →
+    campaign.rowOutputDigest.isSome = true ∧ ∀ i, containsReference science count i = true
+
+theorem CampaignEvidence.covers {science : Science} {count : ℕ} {campaign : Campaign}
+    (checked : CampaignEvidence science count campaign) (valid : science.Valid) (success : campaign.success = true)
+    (θ : ℝ) (u v : Target → ℝ)
+    (post : (science.posterior.1 : ℝ) ≤ θ ∧ θ ≤ (science.posterior.2 : ℝ))
+    (refA : ∀ i, ((science.gradual.reference i).1 : ℝ) ≤ u i ∧ u i ≤ ((science.gradual.reference i).2 : ℝ))
+    (refB : ∀ i, ((science.pulsed.reference i).1 : ℝ) ≤ v i ∧ v i ≤ ((science.pulsed.reference i).2 : ℝ)) :
+    CoversAll science θ u v campaign.gradual := by
+  rw [checked.gradual]
+  exact reference_containment_sound science valid count θ u v post refA refB (checked.success success).2
+
+private def execution? (fields : List (String × Value)) : Option (Option String) :=
+  match field? fields "rows_and_outputs_sha256", field? fields "error" with
+  | some (.string measured), none => some (some measured)
+  | none, some (.string reason) => if reason.isEmpty then none else some none
+  | _, _ => none
+
 private def checkCampaign (science : Science) (count : ℕ) (value : Value) : Option Campaign := do
   let .object fields := value | none
-  let execution ← match field? fields "rows_and_outputs_sha256", field? fields "error" with
-    | some (.string measured), none => some (some measured)
-    | none, some (.string reason) => if reason.isEmpty then none else some none
-    | _, _ => none
+  let execution ← execution? fields
   let common := ["rows", "tape_sha256", "gradual", "means", "intervals", "contains_reference", "joint_success"]
   guard ((fields.map Prod.fst).Perm (common ++ [if execution.isSome then "rows_and_outputs_sha256" else "error"]))
-  let rows ← natural? sampleSize (← field? fields "rows")
-  let actualCount ← natural? sampleSize (← field? fields "gradual")
+  let rows ← field? fields "rows" >>= natural? sampleSize
+  let actualCount ← field? fields "gradual" >>= natural? sampleSize
   guard (rows = sampleSize ∧ actualCount = count)
-  let verifiedMeans ← table? (rational? 4096) (← field? fields "means")
-  let verifiedBands ← table? band? (← field? fields "intervals")
-  let containment ← table? bool? (← field? fields "contains_reference")
+  let verifiedMeans ← field? fields "means" >>= table? (rational? 4096)
+  let verifiedBands ← field? fields "intervals" >>= table? band?
+  let containment ← field? fields "contains_reference" >>= table? bool?
   guard (∀ i : Target, verifiedMeans i = center science count i ∧
     verifiedBands i = interval science count i ∧ containment i = containsReference science count i)
-  let success ← bool? (← field? fields "joint_success")
+  let success ← field? fields "joint_success" >>= bool?
   guard (success = (execution.isSome && decide (∀ i : Target, containment i = true)))
-  return ⟨count, ← string? (← field? fields "tape_sha256"), execution, success⟩
+  let tapeDigest ← field? fields "tape_sha256" >>= string?
+  return ⟨count, tapeDigest, execution, success⟩
+
+private theorem checkCampaign_sound {science count value result}
+    (accepted : checkCampaign science count value = some result) :
+    CampaignEvidence science count result := by
+  unfold checkCampaign at accepted
+  split at accepted
+  next fields =>
+    obtain ⟨execution, _, rem⟩ := Option.bind_eq_some_iff.mp accepted
+    obtain ⟨_, _, rem⟩ := Option.bind_eq_some_iff.mp rem
+    obtain ⟨rows, _, rem⟩ := Option.bind_eq_some_iff.mp rem
+    obtain ⟨actualCount, _, rem⟩ := Option.bind_eq_some_iff.mp rem
+    obtain ⟨_, _, rem⟩ := Option.bind_eq_some_iff.mp rem
+    obtain ⟨means, _, rem⟩ := Option.bind_eq_some_iff.mp rem
+    obtain ⟨bands, _, rem⟩ := Option.bind_eq_some_iff.mp rem
+    obtain ⟨containment, _, rem⟩ := Option.bind_eq_some_iff.mp rem
+    obtain ⟨_, checked, rem⟩ := Option.bind_eq_some_iff.mp rem
+    obtain ⟨success, _, rem⟩ := Option.bind_eq_some_iff.mp rem
+    obtain ⟨_, declared, rem⟩ := Option.bind_eq_some_iff.mp rem
+    obtain ⟨name, _, returned⟩ := Option.bind_eq_some_iff.mp rem
+    have same : Campaign.mk count name execution success = result := Option.some.inj returned
+    subst result
+    have flags : ∀ i : Target, means i = center science count i ∧
+        bands i = interval science count i ∧ containment i = containsReference science count i := by
+      simpa [guard] using checked
+    have declaredSuccess : success = (execution.isSome && decide (∀ i : Target, containment i = true)) := by
+      simpa [guard] using declared
+    refine ⟨rfl, fun passed => ?_⟩
+    change success = true at passed
+    rw [declaredSuccess] at passed
+    obtain ⟨digestPresent, contained⟩ := Bool.and_eq_true_iff.mp passed
+    exact ⟨digestPresent, fun i => (flags i).2.2.symm.trans (of_decide_eq_true contained i)⟩
+  all_goals contradiction
 
 structure Report where
   campaigns : List Campaign
   successful : ℕ
   diagnostic : Band
 
+structure ReportEvidence (science : Science) (tape : Array UInt8) (result : Report) : Prop where
+  tapeLength : tape.size = tapeSize
+  campaigns : List.Forall₂ (fun (entry : String × ℕ) campaign =>
+    CampaignEvidence science (gradualCount tape entry.2) campaign) campaignNames.zipIdx result.campaigns
+  successCount : result.successful = result.campaigns.countP Campaign.success
+
+theorem ReportEvidence.covers {science : Science} {tape : Array UInt8} {result : Report}
+    (checked : ReportEvidence science tape result) (valid : science.Valid) (θ : ℝ) (u v : Target → ℝ)
+    (post : (science.posterior.1 : ℝ) ≤ θ ∧ θ ≤ (science.posterior.2 : ℝ))
+    (refA : ∀ i, ((science.gradual.reference i).1 : ℝ) ≤ u i ∧ u i ≤ ((science.gradual.reference i).2 : ℝ))
+    (refB : ∀ i, ((science.pulsed.reference i).1 : ℝ) ≤ v i ∧ v i ≤ ((science.pulsed.reference i).2 : ℝ)) :
+    List.Forall₂ (fun (entry : String × ℕ) campaign => campaign.gradual = gradualCount tape entry.2 ∧
+      (campaign.success = true → CoversAll science θ u v (gradualCount tape entry.2)))
+      campaignNames.zipIdx result.campaigns := by
+  refine checked.campaigns.imp (fun _ _ evidence => ⟨evidence.gradual, fun success => ?_⟩)
+  rw [← evidence.gradual]
+  exact evidence.covers valid success θ u v post refA refB
+
 def checkReport (science : Science) (tape : Array UInt8) (registrationDigest tapeDigest : String)
     (document : Value) : Option Report := do
   let fields ← object? ["format", "registration", "tape_sha256", "all_campaigns", "successful_campaigns",
     "attempted_campaigns", "binomial_95pct_diagnostic_interval", "all_row_references_verified", "diagnostic_passed"]
     document
-  literal? "scicert-joint-confirmation/1" (← field? fields "format")
-  literal? registrationDigest (← field? fields "registration")
-  literal? tapeDigest (← field? fields "tape_sha256")
+  field? fields "format" >>= literal? "scicert-joint-confirmation/1"
+  field? fields "registration" >>= literal? registrationDigest
+  field? fields "tape_sha256" >>= literal? tapeDigest
   guard (tape.size = tapeSize)
-  let names ← object? campaignNames (← field? fields "all_campaigns")
-  let campaigns ← campaignNames.zipIdx.mapM fun (name, index) => do
-    checkCampaign science (gradualCount tape index) (← field? names name)
-  let attempted ← natural? campaignNames.length (← field? fields "attempted_campaigns")
-  let successful ← natural? campaignNames.length (← field? fields "successful_campaigns")
-  let verified ← bool? (← field? fields "all_row_references_verified")
-  let passed ← bool? (← field? fields "diagnostic_passed")
+  let names ← field? fields "all_campaigns" >>= object? campaignNames
+  let campaigns ← campaignNames.zipIdx.mapM fun (name, index) =>
+    field? names name >>= checkCampaign science (gradualCount tape index)
+  let attempted ← field? fields "attempted_campaigns" >>= natural? campaignNames.length
+  let successful ← field? fields "successful_campaigns" >>= natural? campaignNames.length
+  let verified ← field? fields "all_row_references_verified" >>= bool?
+  let passed ← field? fields "diagnostic_passed" >>= bool?
   guard (attempted = campaigns.length ∧ successful = campaigns.countP Campaign.success ∧
     verified = campaigns.all (fun row => row.rowOutputDigest.isSome) ∧
     passed = (verified && decide (19 ≤ successful)))
-  let diagnostic ← band? (← field? fields "binomial_95pct_diagnostic_interval")
+  let diagnostic ← field? fields "binomial_95pct_diagnostic_interval" >>= band?
   guard (0 ≤ diagnostic.1 ∧ diagnostic.2 ≤ 1)
   return ⟨campaigns, successful, diagnostic⟩
+
+private theorem checkCampaigns_sound {science tape fields entries results}
+    (accepted : entries.mapM (fun (entry : String × ℕ) =>
+      field? fields entry.1 >>= checkCampaign science (gradualCount tape entry.2)) = some results) :
+    List.Forall₂ (fun (entry : String × ℕ) campaign =>
+      CampaignEvidence science (gradualCount tape entry.2) campaign) entries results := by
+  induction entries generalizing results with
+  | nil =>
+    simp at accepted
+    subst results
+    exact .nil
+  | cons first rest ih =>
+    simp only [List.mapM_cons] at accepted
+    obtain ⟨campaign, head, rem⟩ := Option.bind_eq_some_iff.mp accepted
+    obtain ⟨tail, later, returned⟩ := Option.bind_eq_some_iff.mp rem
+    obtain ⟨_, _, checked⟩ := Option.bind_eq_some_iff.mp head
+    have same : campaign :: tail = results := Option.some.inj returned
+    subst results
+    exact .cons (checkCampaign_sound checked) (ih later)
+
+theorem checkReport_evidence {science tape registrationDigest tapeDigest document result}
+    (accepted : checkReport science tape registrationDigest tapeDigest document = some result) :
+    ReportEvidence science tape result := by
+  unfold checkReport at accepted
+  obtain ⟨fields, _, rem⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨_, _, rem⟩ := Option.bind_eq_some_iff.mp rem
+  obtain ⟨_, _, rem⟩ := Option.bind_eq_some_iff.mp rem
+  obtain ⟨_, _, rem⟩ := Option.bind_eq_some_iff.mp rem
+  obtain ⟨_, length, rem⟩ := Option.bind_eq_some_iff.mp rem
+  obtain ⟨names, _, rem⟩ := Option.bind_eq_some_iff.mp rem
+  obtain ⟨campaigns, checked, rem⟩ := Option.bind_eq_some_iff.mp rem
+  obtain ⟨attempted, _, rem⟩ := Option.bind_eq_some_iff.mp rem
+  obtain ⟨successful, _, rem⟩ := Option.bind_eq_some_iff.mp rem
+  obtain ⟨verified, _, rem⟩ := Option.bind_eq_some_iff.mp rem
+  obtain ⟨passed, _, rem⟩ := Option.bind_eq_some_iff.mp rem
+  obtain ⟨_, counts, rem⟩ := Option.bind_eq_some_iff.mp rem
+  obtain ⟨diagnostic, _, rem⟩ := Option.bind_eq_some_iff.mp rem
+  obtain ⟨_, _, returned⟩ := Option.bind_eq_some_iff.mp rem
+  have same : Report.mk campaigns successful diagnostic = result := Option.some.inj returned
+  subst result
+  have totals : attempted = campaigns.length ∧ successful = campaigns.countP Campaign.success ∧
+      verified = campaigns.all (fun row => row.rowOutputDigest.isSome) ∧
+      passed = (verified && decide (19 ≤ successful)) := by
+    simpa [guard] using counts
+  exact ⟨by simpa [guard] using length, checkCampaigns_sound checked, totals.2.1⟩
 
 def replayReport (science : Science) (tape : Array UInt8) (registrationDigest tapeDigest : String)
     (original : List UInt8) (limits : Limits := {}) : Option Report :=
@@ -444,6 +558,12 @@ theorem report_sound {science tape registrationDigest tapeDigest original limits
       checkReport science tape registrationDigest tapeDigest document = some result :=
   Fields.decodeBytes_sound accepted
 
+theorem replayReport_evidence {science tape registrationDigest tapeDigest original limits result}
+    (accepted : replayReport science tape registrationDigest tapeDigest original limits = some result) :
+    ReportEvidence science tape result := by
+  obtain ⟨_, _, _, checked⟩ := report_sound accepted
+  exact checkReport_evidence checked
+
 #print axioms registration_sound
 #print axioms Registration.Valid.disjoint
 #print axioms fitting_sound
@@ -453,5 +573,8 @@ theorem report_sound {science tape registrationDigest tapeDigest original limits
 #print axioms interval_matches_event
 #print axioms reference_containment_sound
 #print axioms report_sound
+#print axioms replayReport_evidence
+#print axioms CampaignEvidence.covers
+#print axioms ReportEvidence.covers
 
 end GeoLean.Statistics.RegisteredJointConfirmation
