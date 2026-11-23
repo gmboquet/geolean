@@ -134,6 +134,8 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.General.admitted_world_is_nonempty
 #print axioms GeoLean.General.every_constructor_is_registered
 #print axioms GeoLean.General.requested_claim_is_denoted
+#print axioms GeoLean.General.VectorType.decodeDeclarationBytes_exact
+#print axioms GeoLean.General.TensorType.decodeDeclarationBytes_exact
 #print axioms GeoLean.General.report_denotation
 #print axioms GeoLean.General.migration_preserves_authority
 #print axioms GeoLean.General.migration_preserves_assumptions

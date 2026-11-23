@@ -208,6 +208,67 @@ theorem versioned_tensor_invalid_column_reference_refused :
     (TensorType.decodeDeclaration source (versionedTensor tensor.rowFrame "foreign column")).isNone = true := by
   decide +kernel
 
+private def namedVectorBytes : List UInt8 :=
+  (r#"
+{"format":"scicert-scientific-types/0.1","id":"vector-original","kind":"vector",
+ "payload":{"length":3,"unit":[0,0,1,0,0,0,0],"frame":"input-frame","domain":"input-domain"}}
+"#).toUTF8.data.toList
+
+private def tensorBytes (columnFrame : String) : List UInt8 :=
+  (r#"
+{"format":"scicert-scientific-types/0.1","id":"tensor-original","kind":"tensor",
+ "payload":{"rows":2,"columns":3,"unit":[1,0,-1,0,0,0,0],"row_frame":"output-frame",
+ "column_frame":""# ++ columnFrame ++ r#"","row_domain":"output-domain","column_domain":"input-domain"}}
+"#).toUTF8.data.toList
+
+private def namedTensorBytes := tensorBytes "input-frame"
+private def namedVectorSource := {vector.source with bytes := namedVectorBytes.length}
+private def namedTensorSource := {source with bytes := namedTensorBytes.length}
+private def namedLimits : GeoLean.Wire.Limits := {bytes := 512, depth := 8, nodes := 128}
+
+private def originalInput : VectorType :=
+  {vector with source := namedVectorSource, length := 3, length_positive := by decide}
+
+private def originalMatrix : TensorType := {nonsquareTensor with source := namedTensorSource}
+
+theorem versioned_vector_bytes_keep_exact_carrier :
+    VectorType.decodeDeclarationBytes namedVectorSource namedVectorBytes namedLimits = some originalInput ∧
+      originalInput.Carrier = (Fin 3 → ℚ) := by
+  exact ⟨by decide +kernel, rfl⟩
+
+theorem versioned_tensor_bytes_keep_exact_carrier :
+    TensorType.decodeDeclarationBytes namedTensorSource namedTensorBytes namedLimits = some originalMatrix ∧
+      originalMatrix.Carrier = (Fin 2 → Fin 3 → ℚ) := by
+  exact ⟨by decide +kernel, rfl⟩
+
+theorem versioned_original_pair_checks_and_contracts :
+    (originalMatrix.contract? originalInput).isSome = true ∧
+      originalMatrix.contractValue originalInput rfl rfl rfl ![![1,0,2], ![0,3,1]] ![2,3,4] = ![10,13] := by
+  refine ⟨by decide +kernel, ?_⟩
+  funext i
+  fin_cases i <;> decide +kernel
+
+theorem versioned_wrong_source_size_refused :
+    (VectorType.decodeDeclarationBytes {namedVectorSource with bytes := namedVectorBytes.length + 1}
+      namedVectorBytes namedLimits).isNone = true ∧
+    (TensorType.decodeDeclarationBytes {namedTensorSource with bytes := namedTensorBytes.length + 1}
+      namedTensorBytes namedLimits).isNone = true := by
+  decide +kernel
+
+theorem versioned_tensor_bytes_refuse_small_limit :
+    (TensorType.decodeDeclarationBytes namedTensorSource namedTensorBytes
+      {namedLimits with bytes := namedTensorBytes.length - 1}).isNone = true := by
+  decide +kernel
+
+private def changedTensorBytes := tensorBytes "other-frame"
+private def changedTensorSource := {namedTensorSource with bytes := changedTensorBytes.length}
+private def foreignColumn := {originalMatrix with source := changedTensorSource, columnFrame := "other-frame"}
+
+theorem versioned_foreign_column_refused_for_contraction :
+    TensorType.decodeDeclarationBytes changedTensorSource changedTensorBytes namedLimits = some foreignColumn ∧
+      (foreignColumn.contract? originalInput).isNone = true := by
+  decide +kernel
+
 #print axioms original_vector_check_retains_indices_and_carrier
 #print axioms zero_original_vector_extent_refused
 #print axioms contraction_selects_exact_type
@@ -233,5 +294,11 @@ theorem versioned_tensor_invalid_column_reference_refused :
 #print axioms versioned_tensor_keeps_exact_independent_indices
 #print axioms versioned_tensor_invalid_row_reference_refused
 #print axioms versioned_tensor_invalid_column_reference_refused
+#print axioms versioned_vector_bytes_keep_exact_carrier
+#print axioms versioned_tensor_bytes_keep_exact_carrier
+#print axioms versioned_original_pair_checks_and_contracts
+#print axioms versioned_wrong_source_size_refused
+#print axioms versioned_tensor_bytes_refuse_small_limit
+#print axioms versioned_foreign_column_refused_for_contraction
 
 end GeoLean.TypedTensorContractionFixture

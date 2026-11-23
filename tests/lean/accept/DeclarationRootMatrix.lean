@@ -85,6 +85,9 @@ import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
 #check GeoLean.General.TensorType.contractValue_coordinate
 #check GeoLean.General.TensorType.contract_exact
 #check GeoLean.General.TensorType.contract_indices
+#check GeoLean.General.TensorType.decodeDeclarationBytes
+#check GeoLean.General.TensorType.decodeDeclarationBytes_exact
+#check GeoLean.General.TensorType.decodeDeclaration_exact
 #check GeoLean.General.Transport
 #check GeoLean.General.TypedBoundary
 #check GeoLean.General.TypedBoundary.dirichlet_unit
@@ -97,6 +100,9 @@ import GeoLean.Wire.Scientific.Predicates.SamplingMeaning
 #check GeoLean.General.VectorType.Carrier
 #check GeoLean.General.VectorType.check_accepts
 #check GeoLean.General.VectorType.check_source
+#check GeoLean.General.VectorType.decodeDeclarationBytes
+#check GeoLean.General.VectorType.decodeDeclarationBytes_exact
+#check GeoLean.General.VectorType.decodeDeclaration_exact
 #check GeoLean.General.VectorType.decodeOriginal
 #check GeoLean.General.VectorType.decodeOriginal_exact
 #check GeoLean.General.VectorType.substitute_preserves_shape
