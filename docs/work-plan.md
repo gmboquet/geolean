@@ -2875,9 +2875,12 @@ formal consumers and preserve original theorem statements and provenance.
   synthetic study freezes both held-out blocks. Its joint coverage is
   7/10, the upper is 17/10 and the correlated variance is 17. A higher
   original coverage requirement remains unresolved.
-- `GL-W46-A04-CHANGE-13` uses GL-W46-A04-CHANGE-12. Add typed original
-  controls for leakage, late releases, mismatched law and physical
-  selection, invalid covariance and false empirical promotion.
+- `GL-W46-A04-CHANGE-13` uses GL-W46-A04-CHANGE-12. Eighteen typed
+  controls preserve exact prospective chronology, separation, original
+  risk, physical scope and covariance.
+- `GL-W46-A04-LOCAL-AUDIT` uses GL-W46-A04-CHANGE-13. Independently
+  verify original chronology, shared risk, all signed covariance terms,
+  physical error and separate conditional outcomes.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
