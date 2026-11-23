@@ -2811,8 +2811,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-A03-CHANGE-04` uses GL-W46-A03-CHANGE-03. Interpret the
   exact scoped warrants and derive the conditional target bound on the
   original candidate and corresponding physical quantity.
-- `GL-W46-A03-CHANGE-05` uses GL-W46-A03-CHANGE-04. Decode original
-  quantity, scope, evidence and warrant identities under bounded inputs.
+- `GL-W46-A03-CHANGE-05` uses GL-W46-A03-CHANGE-04. The original
+  scope and warrant documents bind exact source and evidence identities.
+- `GL-W46-A03-CHANGE-06` uses GL-W46-A03-CHANGE-05. Decode and
+  reconstruct the requested conditional result, holding the formal
+  tolerance and independent empirical decision in distinct types.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
