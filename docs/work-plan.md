@@ -3125,10 +3125,17 @@ formal consumers and preserve original theorem statements and provenance.
   Reconstruct the original apparent age, material age and separate
   laboratory and reservoir errors. Test exact, empty and unresolved
   ranges, absent dates and parameters outside the archive domain.
-- `GL-W46-SCI01-CHANGE-17` uses GL-W46-SCI01-CHANGE-16. For reworked
-  dates with a registered one-sided lead, derive the implied material
-  upper age from the original data and signed corrections. Use that age
-  to recover the exact systematic range or an empty intersection.
+- `GL-W46-SCI01-CHANGE-17` uses GL-W46-SCI01-CHANGE-16. A registered
+  one-sided reworking mechanism uses the original calibrated material
+  upper age to recover the exact signed systematic interval. The
+  fixture checks a feasible lead, the zero-lead boundary, and an empty
+  intersection at an infeasible deposition age.
+- `GL-W46-SCI01-CHANGE-18` uses GL-W46-SCI01-CHANGE-07 and
+  GL-W46-SCI01-CHANGE-17. At one archive parameter, verify the exact
+  admitted controls and selected modes of one registered systematic
+  group. Intersect the separate ranges and prove that a single signed
+  correction satisfies all supported rows. Preserve each original role
+  and keep incomplete or mixed evidence visible.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

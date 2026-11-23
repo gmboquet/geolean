@@ -113,12 +113,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI01-CHANGE-16"
+      "GL-W46-SCI01-CHANGE-07",
+      "GL-W46-SCI01-CHANGE-17"
     ],
-    "exit_evidence": "The original one-sided reworking mechanism yields the exact signed bias interval or an adverse empty result for an impossible deposition age. Mixed provenance remains explicitly unresolved.",
-    "procedure": "For reworked dates without an adopted upper lead, derive an implied finite material upper bound from the original calibration and signed corrections. Intersect that bound with the physically ordered deposition age. Reuse the exact bounded-lead theorem, preserve empty and mixed cases, and verify both rational bound directions.",
-    "source": "lean/GeoLean/Validation/DatedControlUnboundedLead.lean",
-    "task": "GL-W46-SCI01-CHANGE-17"
+    "exit_evidence": "Exact checked intersection for a selected registered group, retaining individual control and mode identities with a conditional common-correction theorem and no independent credit from fitting, calibration or tuned roles.",
+    "procedure": "At one selected archive coordinate, take a nonempty exact roster of admitted control modes in a single registered systematic group. Match every control and mode to its original and keep date roles visible. Intersect the separate ranges and prove that the same real correction fits each exact supported date. Keep incomplete, mixed and adverse inputs distinguishable.",
+    "source": "lean/GeoLean/Validation/DatedControlGroupSystematic.lean",
+    "task": "GL-W46-SCI01-CHANGE-18"
   },
   "deposition_mechanism": {
     "audit": {
@@ -328,6 +329,52 @@
     "source_sha256": "sha256:021f91c9ad1dedf3de39b9cbc7db6504df15b190f4ee19197628207f96d2a2e0",
     "statement": "The general axis checker transports the exact original unit, epoch and orientation into older-positive years before 1950. A material-age interval follows from a calibrated apparent age and distinct independently warranted signed laboratory, nonnegative reservoir and shared systematic correction roles.",
     "task": "GL-W46-SCI01-CHANGE-01"
+  },
+  "one_sided_reworking_systematic_ranges": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.MaterialMode.impliedLead_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a241278172912724746248b2ea6586a2dc2f6008",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlUnboundedLead.olean PROJECT/lean/GeoLean/Validation/DatedControlUnboundedLead.lean",
+    "compiled_object_sha256": "sha256:c40811558cda85dddfe4938610564c52dbb5d93207306fba7ef33c8d98768b32",
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-16"
+    ],
+    "extended_horizon_entry": {
+      "compiled_object_sha256": "sha256:9176d660388266e091becf6d8de26183556445a90da9f7f7313fab0bcd8b205a",
+      "diagnostic_sha256": "sha256:14f4107561e0c5d24ce175b5910c50c9bca6452c5822d50c785a27a57a322651",
+      "names": [
+        "Calibration.biasRangeWithLead_exact",
+        "DepositionMode.horizonBiasRange_exact"
+      ],
+      "source": "lean/GeoLean/Validation/DatedControlHorizonSystematic.lean",
+      "source_sha256": "sha256:fb77d0ff1e656612f586b37952fe368dc4250b8a6a5394647269862ab7091ee3"
+    },
+    "fixture": {
+      "compiled_object_sha256": "sha256:6064cf9ad9290decd7c87c52ca4a3383254aa90833452ed6bd6d6d553682f6cf",
+      "diagnostic_sha256": "sha256:41bf64ed6e4065b9bc85198a0c02dab422f48fc7fe4e7ad33ffb03434a102504",
+      "new_cases": [
+        "feasible inferred lead",
+        "singleton at implied zero lead boundary",
+        "empty at unsupported deposition"
+      ],
+      "passed_controls": 42,
+      "printed_audits": 14,
+      "source": "tests/lean/accept/DatedControlReading.lean",
+      "source_sha256": "sha256:a639eb6aa61e38976e0a5cfdeb7dbd8ee583488fd5ec8fd42f07de5a7c2c7f1d"
+    },
+    "source": "lean/GeoLean/Validation/DatedControlUnboundedLead.lean",
+    "source_sha256": "sha256:392338449b4505c8c426cad73848e2bd8d22964c0ef5c319ab6b46a67163e69e",
+    "statement": "The calibrated material upper bound gives a finite implied lead for the exact one-sided reworking relation without an added field premise. The same verified horizon entry point derives the exact systematic interval, represents infeasible ages by an empty interval, and leaves mixed deposition unresolved.",
+    "task": "GL-W46-SCI01-CHANGE-17"
   },
   "original_control_role_roster": {
     "audit": {
