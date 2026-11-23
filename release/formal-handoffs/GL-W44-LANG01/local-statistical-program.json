@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-DISCOVERY-CHANGE-05"
+      "GL-W44-LANG01-DISCOVERY-CHANGE-06"
     ],
-    "exit_evidence": "Original examples prove different exact local and whole-search probabilities, expected performance, preserved unresolved results and separately proved entity outcomes.",
-    "procedure": "Commit mathematical original shared null tails with two nuisance modes, expected alternative performance, observed local and global reports, matched acquisition roles and positive or ambiguous entity projections.",
+    "exit_evidence": "All true positive profiles remain sound and distinguish failures from unresolved or compatible-rival findings.",
+    "procedure": "Mutate original search roster and chronology, null or nuisance scope, stated calibrated tail, expected and observed provenance, and paired entity choice. Bind valid-looking projections to independent native results and reject substituted originals.",
     "source": "tests/lean/accept/DiscoverySignificance.lean",
-    "task": "GL-W44-LANG01-DISCOVERY-CHANGE-06"
+    "task": "GL-W44-LANG01-DISCOVERY-CHANGE-07"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -62,6 +62,93 @@
     "source_sha256": "sha256:80397385a5ca719f7dab65cd0ec947b4953d76472151eb5483d18a471876b5e3",
     "statement": "The exact interpreted entity problem uses the independently selected competing class, adequacy review and original observed measurement. Identification requires an actual compatible model and the same selected entity across every compatible alternative. A separately witnessed rival refutes every unique entity claim while preserving genuine observed statistical significance. The completeness and adequacy of the selected class remain external scientific premises.",
     "task": "GL-W44-LANG01-DISCOVERY-CHANGE-04"
+  },
+  "discovery_exact_shared_law_originals": {
+    "audit": {
+      "GeoLean.DiscoverySignificanceFixture.both_nuisance_modes_keep_local_and_global_tail_distinct": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.exact_global_observed_original_uses_full_family": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.exact_local_observed_original_has_registered_size": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.expected_original_carries_alternative_detection_probability": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.global_significance_preserves_compatible_rival_entities": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.identified_original_needs_its_separate_exact_class": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.reviewed_observation_keeps_its_own_acquisition_roles": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DiscoverySignificanceFixture.unresolved_original_still_retains_both_registered_rows": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "b51e18a3dea4adee3db3f6ed0a5d372caf24eabb",
+    "command": "lake env lean -j 1 --tstack=65536 -o W44DiscoverySignificanceFixture.olean tests/lean/accept/DiscoverySignificance.lean",
+    "depends_on": [
+      "GL-W44-LANG01-DISCOVERY-CHANGE-05"
+    ],
+    "diagnostic_sha256": "sha256:3f70903d12b13683301f77dd182dd733c875d87a6dd75dc95ea113950befe53b",
+    "object_sha256": "sha256:68b52ba45f5a68975829a22031a5d1c1f941bfa5166c1277dcf7b2b268f8bff6",
+    "scope": "Six exact synthetic original packets preserve distinct local 1/10 and full-family 1/5 null masses on two admitted nuisance encodings, strict global non-significance, alternative detection at 3/4, scoped archived and independently reviewed fixture roles, separate compatible entity outcomes, and an unresolved unavailable test. Ninety files contain 88 distinct byte sequences because two pairs replay the same requested input under different result evidence.",
+    "source": "tests/lean/accept/DiscoverySignificance.lean",
+    "source_sha256": "sha256:80c6bad88578d40693c326095c7575b9b4456eb88cd0a7f2989d148d14cd87de",
+    "task": "GL-W44-LANG01-DISCOVERY-CHANGE-06"
   },
   "discovery_expected_observed_and_acquisition": {
     "audit": {
