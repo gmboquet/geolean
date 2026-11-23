@@ -478,6 +478,25 @@ probability interpretations.
 "$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/RegisteredAllowanceReplay.lean
 ```
 
+## Flooding R03 co-datum observation
+
+`GeoLean.Validation.CoDatumFloodObservation.prepareSurvey` checks the
+prospective plan and held-out partition, measured hydraulic run, released
+metadata, method, all patch calibrations and the exact measured model
+output. The verifier supplies the authenticated origins and ensures that
+the public review has no access to a held-out path or alias. Use
+`replaySurvey` after the release to pass the exact selected reading
+originals. A signed missing entry has no corresponding body. One original
+may appear in several patch roles when its exact reserved key and
+registered supports agree.
+
+The result retains depth bands by named cell, total inundated area,
+fixed comparison tolerances, the signed contrast covariance and the
+conditional family risk. The physical proof requires matching spatial
+coverage, actual co-datum error semantics and the adopted forecast
+enclosure. It treats nonnegative depth and thresholded extent as nonlinear
+functions and preserves one-sided or missing readings.
+
 ## Registered forward publication
 
 The forward checker reconstructs the separate FEM request and numerical report,

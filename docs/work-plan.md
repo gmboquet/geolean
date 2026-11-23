@@ -3030,9 +3030,13 @@ formal consumers and preserve original theorem statements and provenance.
   released pair supplies the corresponding ordered patch projection.
   Missing and censored evidence, covariance and residual warrants remain
   visible in the source-bound result.
-- `GL-W46-RSI03-CHANGE-19` uses GL-W46-RSI03-CHANGE-18. Aggregate the
-  original geometry and produce exact named depth and extent comparisons
-  under the adopted criteria.
+- `GL-W46-RSI03-CHANGE-19` uses GL-W46-RSI03-CHANGE-18. Export the
+  phased original survey route and derive the fixed cell-depth and
+  extent comparisons from exact candidate, release and method lineage.
+  [Replay procedure](proof-environment.md#flooding-r03-co-datum-observation)
+- `GL-W46-RSI03-CHANGE-20` uses GL-W46-RSI03-CHANGE-19. Replay bounded,
+  censored and missing original readings against the measured candidate,
+  with exact conditional covariance, depth and extent results.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
