@@ -7,13 +7,15 @@ word sequence, since all registered slots contribute to interval arithmetic. -/
 namespace GeoLean.Statistics.SharedHistoryCoverage
 open scoped BigOperators
 open Set MeasureTheory ProbabilityTheory
+open GeoLean.Wire
 
 def grid : ℕ := 2 ^ 64
 
 abbrev Word := Fin grid
 
+local instance : Nonempty Word := ⟨⟨0, by decide⟩⟩
+
 noncomputable def wordLaw : Measure Word :=
-  letI : Nonempty Word := ⟨⟨0, by decide⟩⟩
   (PMF.uniformOfFintype Word).toMeasure
 
 instance wordLaw_probability : IsProbabilityMeasure wordLaw := by
@@ -32,7 +34,6 @@ def hit (cut : ℕ) (w : Word) : ℝ :=
 
 theorem hit_probability (cut : ℕ) (limit : cut ≤ grid) :
     ∫ w, hit cut w ∂wordLaw = (cut : ℝ) / (grid : ℝ) := by
-  letI : Nonempty Word := ⟨⟨0, by decide⟩⟩
   let marked : Set Word := {w | w.val < cut}
   have measurable : MeasurableSet marked := (Set.toFinite marked).measurableSet
   have indicator : hit cut = marked.indicator (fun _ => (1 : ℝ)) := by
@@ -40,14 +41,13 @@ theorem hit_probability (cut : ℕ) (limit : cut ≤ grid) :
     simp [hit, marked, Set.indicator]
   rw [indicator, integral_indicator_const 1 measurable, smul_eq_mul, mul_one]
   have cardinal : Fintype.card marked = cut := Fintype.card_fin_lt_of_le limit
-  change ((PMF.uniformOfFintype Word).toMeasure marked).toReal = _
-  rw [PMF.toMeasure_uniformOfFintype_apply marked measurable, cardinal, Fintype.card_fin]
-  simp
+  simp only [Measure.real_def, wordLaw, PMF.toMeasure_uniformOfFintype_apply marked measurable,
+    cardinal, Fintype.card_fin, ENNReal.toReal_div, ENNReal.toReal_natCast]
 
 def hitAt (n cut : ℕ) (i : Fin n) (words : Fin n → Word) : ℝ :=
   hit cut (words i)
 
-theorem hit_tail (p : BoundedIID.Parameters) (valid : p.Valid)
+theorem hit_tail (p : BoundedIID.Parameters) (valid : BoundedIID.Valid p)
     (cut : ℕ) (limit : cut ≤ grid)
     (support : p.lower = 0 ∧ p.upper = 1) :
     (law p.count).real {words |
@@ -130,7 +130,7 @@ structure Design where
 def Design.gridProbability (d : Design) : ℚ := (d.cut : ℚ) / (grid : ℚ)
 
 def Design.Valid (d : Design) : Prop :=
-  d.params.Valid ∧ d.params.lower = 0 ∧ d.params.upper = 1 ∧ d.cut ≤ grid ∧
+  BoundedIID.Valid d.params ∧ d.params.lower = 0 ∧ d.params.upper = 1 ∧ d.cut ≤ grid ∧
   d.gridProbability - d.transport ≤ d.posterior.lower ∧
   d.posterior.upper ≤ d.gridProbability + d.transport ∧
   d.params.totalRadius + d.transport ≤ d.radius ∧
@@ -150,12 +150,12 @@ lemma component_mean (n cut : ℕ) (hn : 0 < n) (words : Fin n → Word) (a b : 
       mix ((∑ i, hitAt n cut i words) / (n : ℝ)) a b := by
   have point (i : Fin n) :
       component cut (words i) a b = b + hitAt n cut i words * (a-b) := by
-    by_cases inside : (words i).val < cut <;> simp [component, hitAt, hit, inside] <;> ring
+    by_cases inside : (words i).val < cut <;> simp [component, hitAt, hit, inside]
   simp_rw [point]
   rw [Finset.sum_add_distrib, ← Finset.sum_mul]
   simp only [mix, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   have nonzero : (n : ℝ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt hn
-  field_simp [nonzero] <;> ring
+  field_simp [nonzero]
 
 abbrev Words (d : Design) := Fin d.params.count → Word
 
@@ -185,15 +185,19 @@ theorem coverage (d : Design) (valid : d.Valid)
   have tail := hit_tail d.params parameters d.cut threshold ⟨lo, hi⟩
   unfold Design.gridProbability at left right
   have leftReal : (d.cut : ℝ)/(grid : ℝ) - (d.transport : ℝ) ≤ (d.posterior.lower : ℝ) := by
-    exact_mod_cast left
+    have cast : (((d.cut : ℚ) / (grid : ℚ) - d.transport : ℚ) : ℝ) ≤ (d.posterior.lower : ℝ) := by
+      exact_mod_cast left
+    simpa only [Rat.cast_sub, Rat.cast_div, Rat.cast_natCast] using cast
   have rightReal : (d.posterior.upper : ℝ) ≤ (d.cut : ℝ)/(grid : ℝ) + (d.transport : ℝ) := by
-    exact_mod_cast right
+    have cast : (d.posterior.upper : ℝ) ≤ (((d.cut : ℚ) / (grid : ℚ) + d.transport : ℚ) : ℝ) := by
+      exact_mod_cast right
+    simpa only [Rat.cast_add, Rat.cast_div, Rat.cast_natCast] using cast
   have radiusReal : (d.params.totalRadius : ℝ) + (d.transport : ℝ) ≤ (d.radius : ℝ) := by
     exact_mod_cast radius
+  obtain ⟨_, _, numericalBound, _, _, _, allocatedBound, _, _⟩ := parameters
   have allocated : (d.params.samplingRadius : ℝ) + (d.params.numericalError : ℝ) ≤
-      (d.params.totalRadius : ℝ) := by
-    exact_mod_cast parameters.2.2.2.2.2.2.1
-  have numerical : 0 ≤ (d.params.numericalError : ℝ) := by exact_mod_cast parameters.2.2.1
+      (d.params.totalRadius : ℝ) := by exact_mod_cast allocatedBound
+  have numerical : 0 ≤ (d.params.numericalError : ℝ) := by exact_mod_cast numericalBound
   apply (measureReal_mono ?_).trans tail
   rintro words ⟨j, failure⟩
   change (d.params.samplingRadius : ℝ) <
@@ -228,7 +232,7 @@ theorem coverage (d : Design) (valid : d.Valid)
       component d.cut (words i) (a j) (b j) ≤
         upper d j (words i) (retain words i) + (d.params.numericalError : ℝ) := by
     cases present : retain words i <;> by_cases hit : (words i).val < d.cut <;>
-      simp [lower, upper, component, present, hit]
+      simp [lower, upper, component, hit]
     all_goals first
       | exact firstBand.2
       | exact secondBand.2
@@ -283,7 +287,6 @@ def decodeWord (encoded : String) : Option ℕ := do
     return 16 * value + (← hexDigit byte)) 0
 
 section ConfirmationArchive
-open GeoLean.Wire
 
 private def confirmationTargets : List String :=
   ["diffusion_qoi", "reservoir_slow", "reservoir_fast", "history_posterior_probability"]
@@ -636,14 +639,17 @@ theorem countSlots_tally (d : Design) (slots : List (Option Word))
   have hits (i : Fin d.params.count) : slotHit d.cut (slots.get (Fin.cast size.symm i)) =
       (if recordedRetention slots size i = true ∧ (recordedWord slots size i).val < d.cut
         then 1 else 0) := by
-    cases h : slots.get (Fin.cast size.symm i) <;> simp [slotHit, recordedWord, recordedRetention, h]
+    unfold recordedWord recordedRetention
+    cases h : slots.get (Fin.cast size.symm i) <;> simp [slotHit]
   have misses (i : Fin d.params.count) : slotMiss d.cut (slots.get (Fin.cast size.symm i)) =
       (if recordedRetention slots size i = true ∧ ¬ (recordedWord slots size i).val < d.cut
         then 1 else 0) := by
-    cases h : slots.get (Fin.cast size.symm i) <;> simp [slotMiss, recordedWord, recordedRetention, h]
+    unfold recordedWord recordedRetention
+    cases h : slots.get (Fin.cast size.symm i) <;> simp [slotMiss]
   have failures (i : Fin d.params.count) : slotFailure (slots.get (Fin.cast size.symm i)) =
       (if recordedRetention slots size i = false then 1 else 0) := by
-    cases h : slots.get (Fin.cast size.symm i) <;> simp [slotFailure, recordedRetention, h]
+    unfold recordedRetention
+    cases h : slots.get (Fin.cast size.symm i) <;> simp [slotFailure]
   unfold countSlots tally
   rw [sum_slots slots size (slotHit d.cut), sum_slots slots size (slotMiss d.cut),
     sum_slots slots size slotFailure]
