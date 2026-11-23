@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-GAIN-CHANGE-02"
+      "GL-W44-LANG01-GAIN-CHANGE-03"
     ],
-    "exit_evidence": "Every enrolled block preserves its weight. The measured verdict requires primary gain and every nonregression result, and adverse or unresolved outcomes stay visible.",
-    "procedure": "Bind one original primary gain and each frozen nonregression criterion. Recompute exact weighted paired score bounds using conservative incomplete-arm fallbacks.",
-    "source": "lean/GeoLean/Statistics/MeasuredGainBounds.lean",
-    "task": "GL-W44-LANG01-GAIN-CHANGE-03"
+    "exit_evidence": "A complete assessed comparison keeps physically disjoint confirmation and separate external evidence, and an incorrect favorable statement is bounded under the exact admitted law.",
+    "procedure": "Bind the independent protected confirmation to the same checkpoints, evaluator and quality criteria. Connect its declared lawful sampling and stopping to the old conditional shared-history risk theorem.",
+    "source": "lean/GeoLean/Statistics/MeasuredGainConfirmation.lean",
+    "task": "GL-W44-LANG01-GAIN-CHANGE-04"
   },
   "discovery_entity_identification_and_rival": {
     "audit": {
@@ -4204,7 +4204,8 @@
       },
       {
         "depends_on": [
-          "GL-W44-LANG01-GAIN-CHANGE-02"
+          "GL-W44-LANG01-GAIN-CHANGE-02",
+          "GL-W44-LANG01-TRACE-CHANGE-03"
         ],
         "execute": "Compute signed candidate-minus-baseline bounds from exact verified score intervals. Retain frozen weights and conservative fallback for incomplete arms. Derive each required quality and regression threshold separately under the scoped mathematical comparison.",
         "exit": "A valid or faster computation cannot substitute for positive lower gain or hide an adverse independent criterion.",
@@ -4274,6 +4275,89 @@
       }
     ],
     "task": "GL-W44-LANG01-MEASURED-RSI-GAIN"
+  },
+  "measured_gain_weighted_quality_and_regressions": {
+    "audit": {
+      "GeoLean.Statistics.MeasuredGain.AxisReport.adverse_implies_upper_failure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.AxisReport.encloses_measured_gain": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.AxisReport.retains_normalized_weight": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.Results.all_required_axes_meet": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.Results.met_has_positive_primary": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.ScoreRow.paired_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.ScoreRow.unavailable_baseline_uses_fallback": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.MeasuredGain.ScoreRow.unavailable_candidate_uses_fallback": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "d50a6e2971343af412b22b12fbf5a5e7dc9c44ef",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44MeasuredGainBounds.olean PROJECT/lean/GeoLean/Statistics/MeasuredGainBounds.lean",
+    "compiled_object_sha256": "sha256:3e0c40a9652e2ab4deab8ea855b95d04d44a30b486ec7375c57773286809615d",
+    "depends_on": [
+      "GL-W44-LANG01-GAIN-CHANGE-02",
+      "GL-W44-LANG01-TRACE-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Statistics/MeasuredGainBounds.lean",
+    "source_sha256": "sha256:0fed72176c29ff3c7ac2bb2b89131e41ba127d8309c6faa6afd4846cad1ab2c2",
+    "statement": "Every complete paired block preserves its forecast orientation and original evaluator output. Failed, interrupted and unlaunched arms use the registered normalized full-range fallback with the same frozen denominator. The signed weighted enclosure bounds each score difference. A met result implies strictly positive primary lower gain and every required nonregression bound, with adverse and unresolved decisions retained.",
+    "task": "GL-W44-LANG01-GAIN-CHANGE-03"
   },
   "original_request_trace_report": {
     "audit": {

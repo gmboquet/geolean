@@ -2388,9 +2388,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-LANG01-GAIN-CHANGE-02` uses GAIN-CHANGE-01 and
   GL-W44-RSI01-LOCAL-AUDIT. The original reservation and each protected
   whole-block attempt bind the matched arm captures.
-- `GL-W44-LANG01-GAIN-CHANGE-03` uses GAIN-CHANGE-02. Recompute exact
-  paired scoring with complete weights, conservative missing arms and
-  independent primary and regression decisions.
+- `GL-W44-LANG01-GAIN-CHANGE-03` uses GAIN-CHANGE-02 and
+  TRACE-CHANGE-03. Exact paired arithmetic retains all frozen weights
+  and separate nonregression and positive-primary conclusions.
+- `GL-W44-LANG01-GAIN-CHANGE-04` uses GAIN-CHANGE-03. Bind the
+  independent confirmation, accepted sample or stopping scope and
+  conditional family risk to the same registered comparison.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
