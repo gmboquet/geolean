@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W45-SCI02-CHANGE-01"
+      "GL-W45-SCI02-CHANGE-02"
     ],
-    "exit_evidence": "Checked global upper envelope for the entire family and all nonnegative normalized mixture weights on that exact roster.",
-    "procedure": "Validate the exact nonempty and distinct history/prior roster. Compute each transported bound and the largest bound without clipping negative outputs. Prove the family bound for each named law and any adopted mixture of the same outputs.",
-    "source": "lean/GeoLean/UQ/FamilyHistoryEnvelope.lean",
-    "task": "GL-W45-SCI02-CHANGE-02"
+    "exit_evidence": "Typed original replay through which each family member and its independent evidence are source-indexed.",
+    "procedure": "Reopen the original common target, family request and report, and the separate original continuous dual requests and results. Bind every role-specific error warrant and exact projected member bound before applying the family envelope.",
+    "source": "lean/GeoLean/UQ/FamilyHistorySource.lean",
+    "task": "GL-W45-SCI02-CHANGE-03"
   },
   "format": "geolean-local-development-handoff/1",
   "joint_physical_path_global_expectation": {
@@ -89,5 +89,55 @@
     ],
     "target": "A common original output, units and support with a published upper bound across all admitted continuous moment laws for each competing physical history."
   },
-  "task": "GL-W45-SCI02-SCOPE"
+  "task": "GL-W45-SCI02-SCOPE",
+  "whole_family_adopted_mixture_envelope": {
+    "audit": {
+      "GeoLean.UQ.FamilyHistoryEnvelope.Certificate.adopted_mixture_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.FamilyHistoryEnvelope.Certificate.maximum_is_issued": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.FamilyHistoryEnvelope.Certificate.member_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.FamilyHistoryEnvelope.Certificate.retains_key": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "2074229dbee072a79943e4fc414d6c23e000ed6f",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W45FamilyHistoryEnvelope.olean PROJECT/lean/GeoLean/UQ/FamilyHistoryEnvelope.lean",
+    "compiled_object_sha256": "sha256:a94e342bd0ef1000ffa004a4803ad8284f9119551c508e67b514cbe1dfd97e81",
+    "depends_on": [
+      "GL-W45-SCI02-CHANGE-01"
+    ],
+    "source": "lean/GeoLean/UQ/FamilyHistoryEnvelope.lean",
+    "source_sha256": "sha256:c0041c86e812626b3e385968d7e8dd057f3be718b00945cfbb8e1f032959095b",
+    "statement": "The exact independent roster determines all history-prior members. The computed largest transported upper remains a member value even when negative. The argument covers every admitted law of every selected history and the same scalar target under any adopted convex weights, without using an optimizer selected by the producer.",
+    "task": "GL-W45-SCI02-CHANGE-02"
+  }
 }
