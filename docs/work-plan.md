@@ -2805,9 +2805,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-A03-CHANGE-02` uses GL-W46-A03-CHANGE-01. Classify location,
   scale and regime using exact registered supports. Extrapolation and a
   new regime depend on original cover at the applicable scale and regime.
-- `GL-W46-A03-CHANGE-03` uses GL-W46-A03-CHANGE-02. Require a separate
-  correctly scoped warrant for each actual transition. Retain exact zero
-  error for unchanged stages and refuse reused source roots.
+- `GL-W46-A03-CHANGE-03` uses GL-W46-A03-CHANGE-02. The exact
+  independently scoped warrants supply each changed stage's type and
+  radius. Original source digests are used once.
+- `GL-W46-A03-CHANGE-04` uses GL-W46-A03-CHANGE-03. Interpret each
+  warrant on the same candidate and physical quantity. An unchanged
+  original profile contributes no discrepancy change.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

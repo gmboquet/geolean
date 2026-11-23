@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-A03-CHANGE-02"
+      "GL-W46-A03-CHANGE-03"
     ],
-    "exit_evidence": "A decidable exact selected error budget and warrant roster with typed scope substitution failures.",
-    "procedure": "Choose a separate typed warrant for the anchor and each actual transition. Check exact quantity, candidate and source/target support. Require the proper observed/extrapolated location and observed/unobserved regime types, plus a distinct scale warrant. Require zero for unchanged stages and refuse reused original warrant roots.",
-    "source": "lean/GeoLean/Validation/DiscrepancyWarrants.lean",
-    "task": "GL-W46-A03-CHANGE-03"
+    "exit_evidence": "Named original-scope end-to-end conditional theorem without treating an unchanged scope as a numerical uncertainty.",
+    "procedure": "Interpret selected error warrants on one physical output and candidate. Prove unchanged original scopes use the same discrepancy and that these scoped premises produce the exact conditional target bound.",
+    "source": "lean/GeoLean/Validation/DiscrepancyApplication.lean",
+    "task": "GL-W46-A03-CHANGE-04"
   },
   "exact_observed_scope_classification": {
     "audit": {
@@ -44,6 +44,34 @@
     "task": "GL-W46-A03-CHANGE-02"
   },
   "format": "geolean-local-development-handoff/1",
+  "independent_channel_warrants": {
+    "audit": {
+      "GeoLean.Validation.DiscrepancyWarrants.Certificate.required_warrant": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DiscrepancyWarrants.Certificate.uncharged_without_transition": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "7cbb079e574ac586bf15e3233347a65d802a846d",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DiscrepancyWarrants.olean PROJECT/lean/GeoLean/Validation/DiscrepancyWarrants.lean",
+    "compiled_object_sha256": "sha256:e3b99065ae59f7e8f48b6344c6af6751be2257ef22f7d1ac36649fb5734f88f7",
+    "depends_on": [
+      "GL-W46-A03-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Validation/DiscrepancyWarrants.lean",
+    "source_sha256": "sha256:6ebbe0fafdc95cab672aca09fee13e963f11751585a93980d58a148395c5e2e6",
+    "statement": "Every changed location, scale and regime requires its corresponding original kind and exact source/target scope on the same candidate and physical quantity. The required observed or unobserved classification fixes the type. Exact nonnegative radii match the registered budget, and each source digest belongs to one role. An unchanged stage has no warrant and zero radius.",
+    "task": "GL-W46-A03-CHANGE-03"
+  },
   "ordered_scope_transfer_bound": {
     "audit": {
       "GeoLean.Validation.DiscrepancyTransfer.Warranted.prefix_bounds": {
