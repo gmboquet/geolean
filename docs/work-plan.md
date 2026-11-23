@@ -2891,9 +2891,11 @@ formal consumers and preserve original theorem statements and provenance.
   native quantitative validation entry point. A singular covariance has
   a separately checked nonzero null direction.
   [Development handoff](../release/formal-handoffs/GL-W46-RSI01/local-quantitative-covariance-witness.json)
-- `GL-W46-RSI01-CHANGE-01` uses GL-W46-RSI01-SCOPE. Produce unit lower
-  and diagonal factors from bounded input. Retain zero pivots explicitly
-  and construct a proposed null direction without division at zero.
+- `GL-W46-RSI01-CHANGE-01` uses GL-W46-RSI01-SCOPE. Exact rational
+  elimination yields unit lower and diagonal candidates. A zero pivot uses
+  triangular back substitution for its null direction.
+- `GL-W46-RSI01-CHANGE-02` uses GL-W46-RSI01-CHANGE-01. Check original
+  entries, dimensions, nonnegative pivots and a genuine null direction.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
