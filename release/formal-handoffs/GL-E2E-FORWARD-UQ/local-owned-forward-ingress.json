@@ -1,0 +1,194 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-E2E-FORWARD-UQ-CHANGE-02"
+    ],
+    "exit_evidence": "A local proof receipt binding the forward inventory, exact proof request, source map, object and named audit, with an adverse preflight control.",
+    "procedure": "Run the owned proof through the request and source-map selected candidate inventory command on the development originals.",
+    "task": "GL-E2E-FORWARD-UQ-CHANGE-03"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "owned_forward_replay": {
+    "base_revision": "77e9ca18bf7aeb9dc052682c2cb7e3e485f7c5b9",
+    "checker_build": "sha256:1f8e3940d01f09a63056adf17676f1ecc5ae9c79f5ab4c292fbc0c4a301bae42",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "custody": {
+      "diffusionModel": "sha256:d029e395e5e14aae1a7cc29d88401c2ae9c3ad25b6a40630e152446487420cdc",
+      "packet": "sha256:d678aaf51594827e43928633c0c5d1a1d23c9a8a5249d248759dcddaa2f59ab6",
+      "registration": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1",
+      "reservoirModel": "sha256:e50970150375df397d459d027ac74426509539083f3e9fde8e06006ea10ec0a6",
+      "samplingModel": "sha256:0d5b28e2eb8f8127eb78c8e0ebd609adab42dca10638683b46d66320d9bd251e"
+    },
+    "depends_on": [
+      "GL-E2E-FORWARD-UQ-CHANGE-01"
+    ],
+    "fixtures": {
+      "archive": "tests/fixtures/e2e_registered_fem/development-inputs.tar.gz",
+      "archive_sha256": "sha256:fd0d3501f4de82c3bd7a8011b753352b95a4fb75e92c53482787fc732cdefd11",
+      "preparation": "tools/replay_e2e_forward.py::inputs_and_proof"
+    },
+    "measurements_sha256": "sha256:7ab4979d1dd030a2155329eead97e33706b6ed385c7446dd1074e1e0270f49ba",
+    "method": {
+      "path": "lean/GeoLean/Dynamics/E2EForwardPublication.lean",
+      "sha256": "sha256:998e183904247372186979577609c5b9d35c59f63ef10f20118b948665bc04f2"
+    },
+    "method_audits": {
+      "GeoLean.Dynamics.E2EForwardPublication.Consequences.realized": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.E2EForwardPublication.forcedTerminal_eq_integral": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.E2EForwardPublication.replayBytes_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "proof_environment_manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+    "replays": {
+      "fem_request": {
+        "compiler_execution_sha256": "sha256:b22dc2b3f2311a7c4199b8d831d99069a214612bcb9409238c99533e604f4c97",
+        "input_audits": {
+          "RegisteredForwardInput.refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "input_sha256": {
+          "execution": "sha256:88483821839009fa772f45482b3bce94b36837d11fa747b000ebc66edabda530",
+          "numerical": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80",
+          "publication": "sha256:4a107376f9ee482d5f43a74ceaebd6108d2c1014dbb999e638853b67d8afd6b5",
+          "registration": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1",
+          "request": "sha256:42c21223bb0f5e0d957906d2510b3884537d96c341ced86bda07eb0dcf46f921",
+          "source": "sha256:fba2dc3816376119fe8363e5c004f20a556297205b315627671542cbc26c166a"
+        },
+        "object_sha256": "sha256:4755725eec7086e2aa1782bc5d0c0240dccdafcc59e31bb6dd45797e0ead8ad0",
+        "receipt_sha256": "sha256:0f938bbee2950fb6e006d2c30fd659335838d09002f85c1c01082b7cfef621f4",
+        "source_sha256": "sha256:81ff4f95baeb92254f6a70ac9210c987268aed565c95eccc49f52ed1b37d3e49",
+        "theorem": "RegisteredForwardInput.refused"
+      },
+      "observation_use": {
+        "compiler_execution_sha256": "sha256:1178e03256e3658cf6e676333130f8a8e270ed79b82516aed4dde992375910e6",
+        "input_audits": {
+          "RegisteredForwardInput.refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "input_sha256": {
+          "execution": "sha256:88483821839009fa772f45482b3bce94b36837d11fa747b000ebc66edabda530",
+          "numerical": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80",
+          "publication": "sha256:1e5be97a1ba8da048e20644112f684699d7681c229adc63f6c942d3e40006b3b",
+          "registration": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1",
+          "request": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2",
+          "source": "sha256:fba2dc3816376119fe8363e5c004f20a556297205b315627671542cbc26c166a"
+        },
+        "object_sha256": "sha256:f8ea028868ddca2dfdb1b776e92c07164bd7224c6f87bc09515b4cb19e45dee1",
+        "receipt_sha256": "sha256:3cf482eb59d182c3294cb8954ba982eb22da896e76f786bb97641cc557d46cf2",
+        "source_sha256": "sha256:77baa2026d3f0a15851f8b7936df5c8f2ed66d927cc318f2d03e82178343145e",
+        "theorem": "RegisteredForwardInput.refused"
+      },
+      "original": {
+        "compiler_execution_sha256": "sha256:084a589539eab2524fbba9692631147ebbc1b612660d3a8a1c8a14f0eb185127",
+        "input_audits": {
+          "RegisteredForwardInput.accepted": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "RegisteredForwardInput.certified": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "input_sha256": {
+          "execution": "sha256:88483821839009fa772f45482b3bce94b36837d11fa747b000ebc66edabda530",
+          "numerical": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80",
+          "publication": "sha256:4a107376f9ee482d5f43a74ceaebd6108d2c1014dbb999e638853b67d8afd6b5",
+          "registration": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1",
+          "request": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2",
+          "source": "sha256:fba2dc3816376119fe8363e5c004f20a556297205b315627671542cbc26c166a"
+        },
+        "object_sha256": "sha256:57103eb67b0e7dd28bad5492b45626c7a7377ea2088a587107a41e5839fe0bcd",
+        "receipt_sha256": "sha256:2724e8911009c89fd131530ed0986b66ddfebc17c2eb7e5634e5c3da7dfde0b3",
+        "source_sha256": "sha256:a519c90fba76169e3c62f9d25fa75ae962ba4e6af2b348c6576f53858b115a10",
+        "theorem": "RegisteredForwardInput.certified"
+      },
+      "terminal": {
+        "compiler_execution_sha256": "sha256:0e60de196923f87301d51490367d7efe081b7a14bd7fd6cb95f2ce7b827a1a4b",
+        "input_audits": {
+          "RegisteredForwardInput.refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "input_sha256": {
+          "execution": "sha256:88483821839009fa772f45482b3bce94b36837d11fa747b000ebc66edabda530",
+          "numerical": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80",
+          "publication": "sha256:7345c4209ba6914c97f5a29c5905e1af8792cf8e271a9b4a782d38850851f9c8",
+          "registration": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1",
+          "request": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2",
+          "source": "sha256:fba2dc3816376119fe8363e5c004f20a556297205b315627671542cbc26c166a"
+        },
+        "object_sha256": "sha256:bfaa2d9a34b8ad3ae370804ccd4e8aff2004d7754b121cd23219a1985715e9d6",
+        "receipt_sha256": "sha256:c1b0ee9586d1bca8f6c5c84c19cc09c960944417d283856bd52c8ae0bf5fb12b",
+        "source_sha256": "sha256:7f5bb7d07c6686fdf83a0c6eed7e028e246ad6e451b671c8a4b52b6aa515d8e4",
+        "theorem": "RegisteredForwardInput.refused"
+      }
+    },
+    "requested_fem_bounds": {
+      "coordinateRadius": "1/6",
+      "discreteOutput": "1/12",
+      "lower": "-47/24",
+      "upper": "49/24"
+    },
+    "result": "The owned proof bound all six original buffers and the shared physical FEM output to the forward projection. Three typed controls refused the changed terminal endpoint, observation use, and separate FEM request.",
+    "scope": "Local installed kernel replay of the retained two-cell study and three controlled changes.",
+    "source": {
+      "path": "geolean/core/e2e_forward_native.py",
+      "sha256": "sha256:415eeb1d00a4c36ba7b2de633ed4ea8f600004e6d913e62c0b954ed971809334"
+    },
+    "task": "GL-E2E-FORWARD-UQ-CHANGE-02"
+  }
+}
