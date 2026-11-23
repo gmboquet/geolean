@@ -1,13 +1,68 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W44-LANG01-DISCOVERY-CHANGE-02",
+      "GL-W44-LANG01-DISCOVERY-CHANGE-03",
+      "GL-W44-LANG01-DISCOVERY-CHANGE-04"
+    ],
+    "exit_evidence": "A replayed source result has separate typed warrants for each scientific meaning, with mismatched scope or forced authority rejected.",
+    "procedure": "Strictly decode original declaration, complete trace and native result profile. Bind the exact local or global calibrated risk, the expected or observed provenance, and optional separately proved entity outcome.",
+    "source": "lean/GeoLean/Statistics/DiscoverySignificanceSource.lean",
+    "task": "GL-W44-LANG01-DISCOVERY-CHANGE-05"
+  },
+  "discovery_entity_identification_and_rival": {
+    "audit": {
+      "GeoLean.Statistics.DiscoverySignificance.Ambiguity.coexists_with_observed_significance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DiscoverySignificance.Ambiguity.refutes_identification": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DiscoverySignificance.EntityProblem.compatible_identity_iff": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DiscoverySignificance.Identification.compatible_witness": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DiscoverySignificance.Identification.exact_singleton": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "14294fa69e61c572c60f83af2c1980a0ad694817",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44DiscoveryIdentification.olean PROJECT/lean/GeoLean/Statistics/DiscoveryIdentification.lean",
+    "compiled_object_sha256": "sha256:a04bb9d289e0a6ebf11896140e28c280e5114c9430581ab4f63b7b2794a376fd",
+    "depends_on": [
       "GL-W44-LANG01-DISCOVERY-CHANGE-01",
       "GL-W44-LANG01-DISCOVERY-CHANGE-03",
       "GL-W44-LANG01-INFERENCE-CHANGE-05"
     ],
-    "exit_evidence": "An entity conclusion supplies a compatible example and equality of entity identities across the full interpreted class. A compatible rival refutes identification even if statistical significance stands.",
-    "procedure": "Name the independently selected compatible model class and observed signal. Require a separate identification warrant preserving every compatible rival.",
     "source": "lean/GeoLean/Statistics/DiscoveryIdentification.lean",
+    "source_sha256": "sha256:80397385a5ca719f7dab65cd0ec947b4953d76472151eb5483d18a471876b5e3",
+    "statement": "The exact interpreted entity problem uses the independently selected competing class, adequacy review and original observed measurement. Identification requires an actual compatible model and the same selected entity across every compatible alternative. A separately witnessed rival refutes every unique entity claim while preserving genuine observed statistical significance. The completeness and adequacy of the selected class remain external scientific premises.",
     "task": "GL-W44-LANG01-DISCOVERY-CHANGE-04"
   },
   "discovery_expected_observed_and_acquisition": {
