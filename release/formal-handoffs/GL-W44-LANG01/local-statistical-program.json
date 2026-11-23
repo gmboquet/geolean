@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-INFERENCE-TARGETS"
+      "GL-W44-LANG01-INFERENCE-CHANGE-01"
     ],
-    "exit_evidence": "Distinct requested parameters and evidence scopes have distinct native declarations. A diagnostic or exploratory report cannot discharge a target certificate.",
-    "procedure": "Define the typed target and diagnostic purpose. Key the declaration by exact request scope, candidate, estimand, selected method and output type. Encode full, summary and tolerance-based Bayesian conditions separately, and give deterministic inversion and causal identification their own constructors. Bind observational, learned, meta-analysis, equivalence, optimization and streaming roles to explicit originals.",
-    "source": "lean/GeoLean/Statistics/InferenceTarget.lean",
-    "task": "GL-W44-LANG01-INFERENCE-CHANGE-01"
+    "exit_evidence": "Kernel verifies the exact conditional distribution and keeps the declared conditioning event distinct even when numerical results coincide.",
+    "procedure": "Define the original finite joint law, observation event, exact-summary preimage and tolerance neighborhood. Prove their own positive normalizations and exact normalized model and query masses.",
+    "source": "lean/GeoLean/Statistics/FiniteConditioning.lean",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-02"
   },
   "fixed_and_stopped_continuous_originals": {
     "audit": {
@@ -349,6 +349,55 @@
       }
     ],
     "task": "GL-W44-LANG01-INFERENCE-TARGETS"
+  },
+  "inference_typed_targets": {
+    "audit": {
+      "GeoLean.Statistics.InferenceTarget.Conditioning.full_ne_approximate": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.InferenceTarget.Conditioning.full_ne_summary": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.InferenceTarget.Report.diagnostic_keeps_exact_selected_request": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.InferenceTarget.Report.target_requires_proof": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.InferenceTarget.Target.posterior_ne_deterministic": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "36a001ff63c7b9f2e62816fdcc2f36207332ac6e",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44InferenceTarget.olean PROJECT/lean/GeoLean/Statistics/InferenceTarget.lean",
+    "compiled_object_sha256": "sha256:85d622fe89f964d92e8c869917df6bcb123ef6f959ad081540545dce6aa832e3",
+    "depends_on": [
+      "GL-W44-LANG01-INFERENCE-TARGETS"
+    ],
+    "source": "lean/GeoLean/Statistics/InferenceTarget.lean",
+    "source_sha256": "sha256:fb346ddc239b0089a0a9cd51bc80c060d20eea7685eba988e1bec4b9f2df113e",
+    "statement": "The exact original request carries candidate, estimand, method, output type and typed statistical target. Full, exact summary and tolerance-based Bayesian targets are distinct from inversion, identified-set, observational, learned, meta-analysis, hypothesis, optimization and streaming targets. A descriptive diagnostic retains exact request correspondence and cannot construct the evidence-bearing branch. That branch requires the independently supplied method proposition on the same request.",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-01"
   },
   "local_trace_candidate_audit": {
     "axiom_audit": {

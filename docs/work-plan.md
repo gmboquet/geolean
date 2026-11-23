@@ -2277,10 +2277,13 @@ formal consumers and preserve original theorem statements and provenance.
   inference, approximation, identified sets and the seven statistical
   procedure families. It reuses existing importance, posterior,
   predictable-risk and protected-cohort proofs.
-- `GL-W44-LANG01-INFERENCE-CHANGE-01` uses INFERENCE-TARGETS.
-  Define the typed selected target, original method and diagnostic
-  scope. Give deterministic inversion and causal identified sets
-  distinct evidence roles.
+- `GL-W44-LANG01-INFERENCE-CHANGE-01` uses INFERENCE-TARGETS. Native
+  requests bind the original method and typed target. A descriptive
+  diagnostic retains exact request correspondence and the target
+  evidence branch requires the registered proposition.
+- `GL-W44-LANG01-INFERENCE-CHANGE-02` uses INFERENCE-CHANGE-01.
+  Derive exact conditioning on an observation, its selected summary
+  preimage or a registered discrepancy neighborhood.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
