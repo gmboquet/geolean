@@ -5365,8 +5365,16 @@
       "tests/lean/accept/MeasuredGainControls.lean": "sha256:bd0d50d8ff0f19f954ad17746693270775ffce87a71880b044d9244e21dc5e70"
     },
     "full_standalone": {
+      "accepted_proofs": 98,
+      "axiom_audits": 301,
+      "baseline_sha256": "sha256:991bb1576ac045911f6d4274c6263e0becafd1cc62d09c0025fa745acc59d020",
       "candidate_commit": "8d61b973b0feef8957c414533175a96524bfc2d4",
-      "status": "running"
+      "command": "python3 -B tools/check_lean.py --lake PINNED_LAKE",
+      "expected_rejected_proofs": 17,
+      "log_sha256": "sha256:2650ff1d4ce0f641da4f820f97e375eb4d5cf678acdf5e3fc40681a8d24295ee",
+      "status": "passed",
+      "verified_git_blobs": 1898,
+      "working_checkout_launch": "An earlier working-checkout build was stopped. The recorded run used the isolated export of the pinned candidate."
     },
     "logs_sha256": {
       "w44-measured-gain-control-fixture.log": "sha256:be0a7cc423723133e1d11cd04b12f29269a83bccccd91e821f95f0bdfff23d9c",

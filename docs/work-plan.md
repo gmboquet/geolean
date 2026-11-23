@@ -2408,8 +2408,8 @@ formal consumers and preserve original theorem statements and provenance.
   confirmation, eligibility, gain, and checkpoint guards.
 - `GL-W44-LANG01-GAIN-LOCAL-AUDIT` uses GAIN-CHANGE-08. The recorded
   candidate pins 217 original files, five recomputed outcome cases, and
-  forty guards. The standalone proof and control modules compiled. The
-  full exact-candidate suite is running.
+  forty guards. The exact-candidate suite passed with 98 accepted proofs,
+  17 expected rejections, and 301 axiom audits.
 
 - `GL-W44-LANG01-FRONTIER-SCOPE` uses W44 inference and the W43 schedule
   audit. The [frontier task register](../release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json)
