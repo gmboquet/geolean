@@ -1,10 +1,152 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-E2E-IDENTIFICATION-CHANGE-03",
+      "GL-E2E-FORWARD-UQ-CHANGE-03",
+      "GL-E2E-INVERSE-UQ-CHANGE-03"
+    ],
+    "exit_evidence": "A combined owned replay command with exact selection identities and observed preflight and kernel refusals.",
+    "procedure": "Use the installed command to compare the two selected original inventories and raw identification file. Confirm both a stale original digest and the incomplete publication are refused.",
+    "task": "GL-E2E-IDENTIFICATION-CHANGE-04"
+  },
+  "early_identification_decode": {
+    "base_revision": "0b5d428dd0d101fc94794eb1e50340a545b5461f",
+    "depends_on": [
       "GL-E2E-IDENTIFICATION-CHANGE-02"
     ],
-    "exit_evidence": "A closed proof of refusal for the incomplete original publication before numerical replay, with successful replay soundness preserved.",
-    "procedure": "Move the existing identification decoder ahead of the numerical replays and rerun the incomplete selected-original control.",
+    "fixture_replays": {
+      "IncompletePublication": {
+        "axioms": {
+          "SharedStudyCandidateInput.incompletePublicationRefused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "SharedStudyCandidateInput.sameFEMBounds": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "SharedStudyCandidateInput.sameOriginals": {
+            "axioms": [],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "input_source_sha256": "sha256:00b048670fa8148107b767df46d72257fe6b701de77c20b4f4a9a6fc4742521e",
+        "log_sha256": "sha256:02e3be975fe75e9a75ee6c83700e8a2a4af7c31ea9c0766cad9f630dfdcd13cc",
+        "proof_object_sha256": "sha256:3a3510f8e9ab21b4ff6624106f016e030e6815b56d2ec7eb84c31357ecae9d71"
+      },
+      "MatchedInputs": {
+        "axioms": {
+          "SharedStudyCandidateInput.certified": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "SharedStudyCandidateInput.sameFEMBounds": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "SharedStudyCandidateInput.sameOriginals": {
+            "axioms": [],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "input_source_sha256": "sha256:c33f13df0100c9f0888fab77404107f40ecd8ebb109aee2a7c5f800ab8f05a67",
+        "log_sha256": "sha256:005ce8c8ba080dfeb8cf6e2f510f7a51c509f86e0a15b258be906265a2eae823",
+        "proof_object_sha256": "sha256:65c4734415ae649e8b50856023db628f3388f582e8da6045d1a0d3cc5205a591"
+      },
+      "MismatchedRequest": {
+        "axioms": {
+          "SharedStudyCandidateInput.differentOriginals": {
+            "axioms": [],
+            "passed": true,
+            "printed": true
+          },
+          "SharedStudyCandidateInput.refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "input_source_sha256": "sha256:25bd173bab6e77d9264d594b441092d0ba5dd05b722c9bb7dcbebfa3a536f8e3",
+        "log_sha256": "sha256:53da1b96de182d62798916496c9ac5b109712ee7a079816b2ab5e58de5724e89",
+        "proof_object_sha256": "sha256:37d779cc50ac8187890f6fa14f37d027d9ab0fb42fc2e3dadc2f2b127561b49e"
+      }
+    },
+    "method_audits": {
+      "GeoLean.Historical.SharedStudyIdentification.checkFitted_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Historical.SharedStudyIdentification.invalid_identification_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Historical.SharedStudyIdentification.mismatched_originals_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Historical.SharedStudyIdentification.replay_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "module_log_sha256": "sha256:bc44813dbcb27dbf5218dc51e7d5d352b01752051b969e53a6d92b1a7f925ddf",
+    "module_object_sha256": "sha256:193c267c97b9f289a729d7024f6065ecccaba923360d8236e2be28827026d070",
+    "registered_shared_age": {
+      "log_sha256": "sha256:237d18722f4fbecf515e999f7b1478543f511448937aef505cbdcba625e4d01d",
+      "named_audits": 52,
+      "proof_object_sha256": "sha256:bff41d2116f491edcddaacc112e61733f92a1cce57d2e1ce3b76ff1fa5828d10",
+      "source": "tests/lean/accept/RegisteredSharedAge.lean",
+      "source_sha256": "sha256:3ef60732d8a85ca1cc2102a98cc15977fad4b60d2ae812107cab992748659dbd"
+    },
+    "result": "The same generated incomplete input that overflowed the compiler stack now proves refusal. The matched-source conditional proof and cross-request refusal remain valid. Successful replay still checks the fitted document against the exact checked inverse result.",
+    "source": "lean/GeoLean/Historical/SharedStudyIdentification.lean",
+    "source_sha256": "sha256:15bbc2133869171246d61c05bd85e5fe5c9281d98ce4a7f25741427721e85dad",
     "task": "GL-E2E-IDENTIFICATION-CHANGE-03"
   },
   "format": "geolean-local-development-handoff/1",
