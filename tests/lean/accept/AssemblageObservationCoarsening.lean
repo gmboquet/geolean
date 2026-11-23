@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageBinomialTail
+import GeoLean.Validation.AssemblageDyadicBracket
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -751,6 +751,18 @@ private def countsReplay (bundle : BundleControl) : Option LineageResult :=
 #guard (List.range 6).all (fun cutoff =>
   decide (upperTail 5 (cutoff + 1) 3 5 ≤ upperTail 5 cutoff 3 5))
 
+private def initialBracket : DyadicBracket 5 3 3 (1 / 10) :=
+  initialDyadicBracket (by decide) (by decide) (by norm_num) (by norm_num)
+
+#guard decide (initialBracket.low = 0 ∧ initialBracket.high = 8)
+#guard dyadicTailAtMost 5 3 3 (1 / 10) initialBracket.low
+#guard !(dyadicTailAtMost 5 3 3 (1 / 10) initialBracket.high)
+#guard (List.range 9).all (fun point => !(dyadicTailAtMost 5 0 3 (1 / 10) point))
+#guard decide (
+  let fine : DyadicBracket 5 5 32 (99 / 100) :=
+    initialDyadicBracket (by decide) (by decide) (by norm_num) (by norm_num)
+  fine.low = 0 ∧ fine.high = 4294967296)
+
 #print axioms callsMatch_exact
 #print axioms observed_unreported
 #print axioms observed_negative
@@ -812,5 +824,10 @@ private def countsReplay (bundle : BundleControl) : Option LineageResult :=
 #print axioms upperTail_antitone_cutoff
 #print axioms upperTail_zeroCutoff
 #print axioms upperTail_monotone_success
+#print axioms upperTail_zeroSuccess
+#print axioms upperTail_fullSuccess
+#print axioms dyadicTailAtMost_exact
+#print axioms dyadicTailAtMost_zeroCutoff
+#print axioms initialDyadicBracket
 
 end GeoLean.AssemblageObservationCoarseningFixture

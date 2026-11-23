@@ -46,12 +46,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-19"
+      "GL-W46-SCI02-CHANGE-20"
     ],
-    "exit_evidence": "Checked initial dyadic bracket with an accepted left endpoint and rejected right endpoint, under exact bounds on trial and hit counts and allocated risk.",
-    "procedure": "Prove that zero success weight yields a zero tail for any positive cutoff and that full success weight yields a unit tail for every positive attainable cutoff. For the positive registered dyadic total and risk strictly between zero and one, use the exact predicate to certify the two initial bracket endpoints. Keep zero hits as a distinct lower-endpoint case.",
-    "source": "lean/GeoLean/Validation/AssemblageDyadicBracket.lean",
-    "task": "GL-W46-SCI02-CHANGE-20"
+    "exit_evidence": "Terminating exact dyadic search with accepted and rejected adjacent indices, a named greatest-admissible-point theorem, and exact boundary and equality controls.",
+    "procedure": "Bisect only a bracket with at least one interior grid point. Use the inclusive exact integer risk predicate to select the surviving half and prove that its width strictly decreases. Stop at an adjacent accepted and rejected pair and use the fixed-total monotonicity theorem to prove the accepted point is greatest on the entire registered grid.",
+    "source": "lean/GeoLean/Validation/AssemblageDyadicSearch.lean",
+    "task": "GL-W46-SCI02-CHANGE-21"
   },
   "exact_calibration_binomial_monotonicity": {
     "audit": {
@@ -208,6 +208,78 @@
     "source_sha256": "sha256:2d82f424922447ee14e1575514a08a0db11c0925b0596a7066583665d5a8f254",
     "statement": "The exact finite upper-tail numerator includes every success count at or above the cutoff. It is bounded by the normalization and equals it at cutoff zero. For positive total weight, the integer threshold check is equivalent to the normalized rational tail being at most the given risk.",
     "task": "GL-W46-SCI02-CHANGE-17"
+  },
+  "exact_calibration_initial_dyadic_bracket": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.dyadicTailAtMost_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.dyadicTailAtMost_zeroCutoff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.initialDyadicBracket": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.upperTail_fullSuccess": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.upperTail_zeroSuccess": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c920e5313684f8d1513b11dd6af47df4fcd8acec",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageDyadicBracket.olean PROJECT/lean/GeoLean/Validation/AssemblageDyadicBracket.lean",
+    "compiled_object_sha256": "sha256:d72c8bd7f233c84df3c293700b1fb1dcf351f1ddc865f5bfaf2924c1d9c32114",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-19"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:b3f3e90d15bc6c02577cf8e81a9562b060deb9cd684669fff2cadf77d2bdf15c",
+      "diagnostic_sha256": "sha256:60802d5ef210fdd45026094306c463546e86aa3112a57b19452e6604a3521798",
+      "new_cases": [
+        "exact left and right grid indices and risk decisions",
+        "all zero-cutoff indices retain the separate default case",
+        "finest registered dyadic initial grid"
+      ],
+      "passed_controls": 141,
+      "printed_audits": 66,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:ea59321eadd8cba3ec060b8104598c97a3057bc1a2a43dc5fd16fef38312d0e6"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageDyadicBracket.lean",
+    "source_sha256": "sha256:60396bdc669e50a1eb3bbb98c6dcea8c09571653f0c543b37662604ff7349eda",
+    "statement": "For a positive attainable cutoff, the normalized tail is zero at zero success weight and one at full success weight. Exact comparison with risk in the open unit interval therefore certifies both endpoints of the registered dyadic grid. A zero cutoff always rejects on this risk grid and remains a separate calibration case.",
+    "task": "GL-W46-SCI02-CHANGE-20"
   },
   "exact_joint_reference_trials": {
     "audit": {
