@@ -1,11 +1,61 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W44-LANG01-DISCOVERY-CHANGE-01"
+    ],
+    "exit_evidence": "The kernel bounds the specifically selected local or global tail under every admitted nuisance value, using the appropriate original calibrated search roster.",
+    "procedure": "Bind each exact event on the same null law for each admissible nuisance value. Prove local mass enclosure, occurrence in the complete global union, and once-charged joint risk with explicit numerical accuracy.",
+    "source": "lean/GeoLean/Statistics/DiscoveryTail.lean",
+    "task": "GL-W44-LANG01-DISCOVERY-CHANGE-02"
+  },
+  "discovery_frozen_hypotheses_and_roster": {
+    "audit": {
+      "GeoLean.Statistics.DiscoverySignificance.Declaration.local_scope_has_one_exact_cell": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DiscoverySignificance.Declaration.selected_local_cell_is_enrolled": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DiscoverySignificance.Run.expected_cannot_satisfy_observed_exposure": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DiscoverySignificance.Run.global_retains_the_entire_registered_search": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DiscoverySignificance.Run.observed_release_precedes_every_selected_row": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e5522e35aa534803b904bc4eab6cd869c3c0fef0",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44DiscoverySignificance.olean PROJECT/lean/GeoLean/Statistics/DiscoverySignificance.lean",
+    "compiled_object_sha256": "sha256:832b83d693bb4720bef65ed4696ec9b01b1b25e3ecbfe8de712d6644e3c6dda0",
+    "depends_on": [
       "GL-W44-LANG01-DISCOVERY-SIGNIFICANCE"
     ],
-    "exit_evidence": "The native declaration binds every tested cell, exact selected scope and chronology. Unknown cells, omitted global cells and an observed report without its selected exposure cannot be admitted.",
-    "procedure": "Define frozen original null and alternative hypotheses, test statistic, calibration, nuisance and dependence law, thresholds and unique complete search roster. Give local and full search separate scopes. Give expected simulations and observed releases distinct original input slots and compare their exposure to search enrollment.",
     "source": "lean/GeoLean/Statistics/DiscoverySignificance.lean",
+    "source_sha256": "sha256:ba0934feef49704f77ac8e264d8767d9d91136b8b26e36985991a3a2ad948d50",
+    "statement": "The request freezes originally selected null and alternative, test statistic, nuisance class, dependence law, calibration and exact roster. A local scope resolves exactly one enrolled cell and a global report retains every registered cell, including typed unavailable rows. Observed inputs require the exact released original and valid pre-exposure chronology. Expected inputs carry their own simulator and alternative law.",
     "task": "GL-W44-LANG01-DISCOVERY-CHANGE-01"
   },
   "discovery_scope": {
