@@ -74,12 +74,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W45-A02-PARTITIONED-CHANGE-02"
+      "GL-W45-A02-PARTITIONED-CHANGE-03"
     ],
-    "exit_evidence": "The reported feasible value is attained in the declared measure class; equality to the global bound requires zero exact gap.",
-    "procedure": "Validate an exact weighted support roster with retained cell and objective value, and turn its promised mean and objective into a feasible probability measure and checked duality gap.",
-    "source": "lean/GeoLean/UQ/PartitionedDualWitness.lean",
-    "task": "GL-W45-A02-PARTITIONED-CHANGE-03"
+    "exit_evidence": "Typed rejection or a sound original-byte certificate for one fixed interval, model, moment class and scoped result.",
+    "procedure": "Decode the selected request, model, moment-class declaration, feasible witness, and result from original bytes. Bind host-measured identities, exact arithmetic and separate dual and numerical projection ceilings before issuing the conditional certificate.",
+    "source": "lean/GeoLean/UQ/PartitionedDualSource.lean",
+    "task": "GL-W45-A02-PARTITIONED-CHANGE-04"
   },
   "controls": {
     "endpoint_only_dual_with_updated_source_request_and_witness": "refused",
@@ -262,6 +262,47 @@
       "object_sha256": "sha256:7ccd306fce08904327c41208eec5e48f8ac1c466f1e263970e628e9cd1ab35ab",
       "source_sha256": "sha256:dd2059eeef4ea56e077b691fe7b96c57116e192eee240d87c2e791facd0edee5"
     }
+  },
+  "partitioned_attaining_probability_witness": {
+    "audit": {
+      "GeoLean.UQ.PartitionedDualWitness.Atom.objective_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PartitionedDualWitness.Witness.attains_feasible_value": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PartitionedDualWitness.Witness.zero_gap_is_attained_optimum": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "f9764bd6a2ac89ea899e749b16281a0959548f10",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W45PartitionedDualWitness.olean PROJECT/lean/GeoLean/UQ/PartitionedDualWitness.lean",
+    "compiled_object_sha256": "sha256:e437361ee8fd7f12bdcf10ca32f1f16e73e06e70c8027e412df3607be1e709fe",
+    "depends_on": [
+      "GL-W45-A02-PARTITIONED-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/UQ/PartitionedDualWitness.lean",
+    "source_sha256": "sha256:129bffab9a2a613b3c40413d077038898c9d9d05c6808256816041c1fd3c6eb0",
+    "statement": "Exact rational support coordinates, cell evaluations and nonnegative weights construct a probability law on the same continuous domain with the required affine moment. The checked witness attains its exact feasible value. A zero primal-dual gap gives an attained optimum for the whole moment class.",
+    "task": "GL-W45-A02-PARTITIONED-CHANGE-03"
   },
   "partitioned_continuous_global_scope": {
     "base_revision": "f35b5e99aadc62b8542cc5730650bfb21424e36f",
