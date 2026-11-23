@@ -3026,9 +3026,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI03-CHANGE-17` uses GL-W46-RSI03-CHANGE-16. Prepare the
   exact candidate, run, output, calibration, and published survey lineage
   from public originals and host-authenticated metadata.
-- `GL-W46-RSI03-CHANGE-18` uses GL-W46-RSI03-CHANGE-17. Open the
-  authorized reading originals, preserving the exact patch geometry and
-  separate covariance and physical evidence.
+- `GL-W46-RSI03-CHANGE-18` uses GL-W46-RSI03-CHANGE-17. The exact
+  released pair supplies the corresponding ordered patch projection.
+  Missing and censored evidence, covariance and residual warrants remain
+  visible in the source-bound result.
+- `GL-W46-RSI03-CHANGE-19` uses GL-W46-RSI03-CHANGE-18. Aggregate the
+  original geometry and produce exact named depth and extent comparisons
+  under the adopted criteria.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
