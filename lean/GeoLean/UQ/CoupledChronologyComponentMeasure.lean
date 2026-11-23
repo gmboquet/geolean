@@ -250,7 +250,8 @@ theorem full_partition (q : Registration) (lookup : String → String → Option
   simp only [sum_get, ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro j _
-  by_cases h : ((rows.get i).2.components.get j).1 = key <;> simp [h]
+  by_cases h : ((rows.get i).2.components.get j).1 = key <;>
+    simp only [List.get_eq_getElem] at h <;> simp [h]
 
 abbrev Slot (rows : Rows) := Sigma (fun i : Fin rows.length => Fin (rows.get i).2.components.length)
 
@@ -353,8 +354,9 @@ private theorem section_sum (f : Family q lookup rows) (p : Prior) (ok : rowsOK 
   | false =>
     simp [selection,slotComponent,t,item] at accepted ⊢ <;> simp_all [selection,slotComponent,t,item]
   | true =>
-    simpa [selection,slotComponent,t,item,show keep ((rows.get i).2.components.get j).1 = true from accepted]
-      using slot_integral f ok t (s i) (hs i)
+    have selected : keep ((rows.get i).2.components.get j).1 = true := accepted
+    simp only [List.get_eq_getElem] at selected
+    simpa [selection, slotComponent, t, item, selected] using slot_integral f ok t (s i) (hs i)
 
 structure ReportLaw (f : Family q lookup rows) (p : Prior) (key : String) : Prop where
   normalizer : (joint (slotComponent f p)).real univ = fullMass f p
@@ -377,6 +379,7 @@ theorem labelled_posterior (q : Registration) (lookup : String → String → Op
     ReportLaw f p key := by
   let c := slotComponent f p
   have hw (j : Slot rows) : 0 ≤ (c j).weight := by
+    change (0 : ℝ) ≤ (weight p (rows.get j.1) : ℝ)
     exact_mod_cast sourceWeight p name hp ok _ (List.get_mem rows j.1)
   have nn (j : Slot rows) (z : Point n) : 0 ≤ (c j).likelihood z :=
     CoupledChronologyPrior.likelihood_nonnegative (f j.1).model z
