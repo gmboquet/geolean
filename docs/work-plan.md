@@ -3227,9 +3227,14 @@ formal consumers and preserve original theorem statements and provenance.
   original reference, taphonomy and classification stream to its method
   and complete registered trial roster. Preserve nullable masks, unit
   opportunity, unknown and unreported calls, and original upstream pins.
-- `GL-W46-SCI02-CHANGE-11` uses GL-W46-SCI02-CHANGE-10. Reopen the
-  three streams and exact upstream and genealogy originals. Prove their
-  source closure and independence from occupied observation roles.
+- `GL-W46-SCI02-CHANGE-11` uses GL-W46-SCI02-CHANGE-10. Reopen all
+  three streams and the exact upstream and genealogy originals. Require
+  distinct acquisition identities and separation from occupied observed
+  or ancestry sources.
+- `GL-W46-SCI02-CHANGE-12` uses GL-W46-SCI02-CHANGE-11. Join the three
+  original streams by registered trial and family. Check known truth,
+  physical containment and process blanks, and retain explicit unknown
+  or unreported measurements.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

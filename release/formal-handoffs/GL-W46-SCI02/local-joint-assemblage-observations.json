@@ -1,12 +1,57 @@
 {
-  "continuation": {
+  "complete_original_reference_closure": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.CheckedDigestRoster.bound": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.CheckedReferenceOriginals.source_separation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "1c038601b5d3a70c87e6631c7d5d2d6bf4780f45",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageReferenceOriginals.olean PROJECT/lean/GeoLean/Validation/AssemblageReferenceOriginals.lean",
+    "compiled_object_sha256": "sha256:3390de08e7a12f0b0dcf4094a8795e36e660e2b872d7b187b6108bce1224602c",
     "depends_on": [
       "GL-W46-SCI02-CHANGE-10"
     ],
-    "exit_evidence": "A complete original reference roster with role-separated source and upstream custody. The three-role streams can be joined by exact registered trial and family in the following task.",
-    "procedure": "Reopen all three typed streams and every original upstream and trial genealogy document. Require exact ordered source pins, distinct stream and acquisition identities, and no shared parent or protected evidence across occupied roles. Keep the original stream trials and typed uncertainty intact.",
+    "fixture": {
+      "compiled_object_sha256": "sha256:50c0aaefde362d5a6b00ee08f1ec74adf3ac1cade01bdef0173fce64a8802428",
+      "diagnostic_sha256": "sha256:68610aefd534d9e146a016e9b55d30711919a42be711bcc0d5ce38ae16e28573",
+      "new_cases": [
+        "eight original sources and two genealogies",
+        "missing or stale upstream originals",
+        "reordered genealogy",
+        "shared or exposed parent",
+        "repeated acquisition identity"
+      ],
+      "passed_controls": 99,
+      "printed_audits": 37,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:17b6faf655e710287cfd8596a86c815733123b90b88c7a63710b36a548ec9a8a"
+    },
     "source": "lean/GeoLean/Validation/AssemblageReferenceOriginals.lean",
+    "source_sha256": "sha256:015d7deccc8db5bffb00b0f8647930cd90bb65d194bc514b58f431000a25370d",
+    "statement": "The complete reference bundle binds the measured original reference, taphonomy and classification streams, all stream upstream originals, and every registered trial genealogy. It requires exact source digests and actual byte counts, separate acquisition identities and no reused or exposed source across occupied roles.",
     "task": "GL-W46-SCI02-CHANGE-11"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-11"
+    ],
+    "exit_evidence": "An exact original three-stream trace per registered opportunity, with validated physical prerequisites and unresolved measurements kept separate from observed zeros.",
+    "procedure": "Join the complete role streams by each exact registered trial and family in original plan order. Check known truth against the adopted assay, enforce observed recovery/preservation/truth containment and process blank consistency, and require known blank and nonzero reference support. Retain explicitly unresolved truth, physical masks and classifier calls.",
+    "source": "lean/GeoLean/Validation/AssemblageReferenceTrials.lean",
+    "task": "GL-W46-SCI02-CHANGE-12"
   },
   "format": "geolean-local-development-handoff/1",
   "normalized_original_assay_response": {

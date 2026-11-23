@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageReferenceStreams
+import GeoLean.Validation.AssemblageReferenceOriginals
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -305,6 +305,8 @@ private inductive LineageResult
   | referenceRejected (reason : ReferenceRegistrationFailure)
   | streamAdmitted (trials : List (String × ReadingSnapshot)) (upstream : List String)
   | streamRejected (reason : ReferenceStreamFailure)
+  | bundleAdmitted (sources genealogies : ℕ)
+  | bundleRejected (reason : ReferenceOriginalsFailure)
   deriving DecidableEq
 
 private inductive AncestryControl
@@ -392,7 +394,11 @@ private inductive StreamControl
   | reusedUpstream
   deriving DecidableEq
 
-private def streamFixture (stage : ReferenceStage) (control : StreamControl) : Document :=
+private def fixtureParent (stage : ReferenceStage) : SourceIndex :=
+  ancestryRoot (match stage with | .reference => "c" | .taphonomy => "d" | .classification => "e")
+
+private def streamFixture (stage : ReferenceStage) (control : StreamControl) (parent : Option SourceIndex := none)
+    (device : Option String := none) : Document :=
   let tag := match stage with | .reference => "9" | .taphonomy => "a" | .classification => "b"
   let method := match stage with | .reference => "sha256:0000000000000000000000000000000000000000000000000000000000000002" | .taphonomy => "sha256:0000000000000000000000000000000000000000000000000000000000000003" | .classification => "sha256:0000000000000000000000000000000000000000000000000000000000000004"
   let fields (blank : Bool) : List (String × Json) := match stage with
@@ -410,17 +416,49 @@ private def streamFixture (stage : ReferenceStage) (control : StreamControl) : D
   let reference := row "reference" (if control = .foreignFamily then "foreign-family" else "training-deposit") false
   let trials := if control = .missingTrial then #[blank] else
     if control = .duplicateTrial then #[blank, blank] else #[reference, blank]
-  let upstream := if control = .reusedUpstream then (ancestryRoot tag).digest else (ancestryRoot "c").digest
+  let upstream := if control = .reusedUpstream then (ancestryRoot tag).digest else (parent.getD (fixtureParent stage)).digest
   let text := (Json.mkObj [("format", .str "scicert-joint-fossil-assay-acquisition/1"),
     ("role", .str (if control = .wrongRole then "foreign" else stage.key)), ("assay", .str "sha256:000000000000000000000000000000000000000000000000000000000000000c"),
-    ("acquisition", .str (stage.key ++ "-device")), ("method", .str (if control = .wrongMethod then "sha256:0000000000000000000000000000000000000000000000000000000000000001" else method)),
+    ("acquisition", .str (device.getD (stage.key ++ "-device"))),
+    ("method", .str (if control = .wrongMethod then "sha256:0000000000000000000000000000000000000000000000000000000000000001" else method)),
     ("trials", .arr trials), ("upstream", .arr #[.str upstream])]).compress
   let bytes := text.toUTF8.data.toList
   let pin := ancestryRoot (if control = .foreignStream then "d" else tag)
   ⟨bytes, {pin with bytes := bytes.length}⟩
 
+private inductive BundleControl
+  | exact
+  | missingParent
+  | staleParent
+  | swappedGenealogy
+  | sharedParent
+  | exposedParent
+  | repeatedDevice
+  deriving DecidableEq
+
+private def opaqueFixture (pin : SourceIndex) (text : String) : Document :=
+  let bytes := text.toUTF8.data.toList
+  ⟨bytes, {pin with bytes := bytes.length}⟩
+
+private def referenceBundle (check : BundleControl) : ReferenceOriginals :=
+  let referenceParent := fixtureParent .reference
+  let taphonomyParent := if check = .sharedParent then referenceParent else
+    if check = .exposedParent then (measured "7" "held specimen genealogy").measured else fixtureParent .taphonomy
+  let classificationParent := fixtureParent .classification
+  let taphonomyDevice := if check = .repeatedDevice then some "reference-device" else none
+  let referenceOriginal := opaqueFixture referenceParent "reference source"
+  let referenceUpstream := if check = .missingParent then [] else
+    if check = .staleParent then [{referenceOriginal with contents := []}] else [referenceOriginal]
+  let genealogies := [opaqueFixture (ancestryRoot "8") "blank genealogy", opaqueFixture (ancestryRoot "7") "sample genealogy"]
+  ⟨⟨streamFixture .reference .exact, referenceUpstream⟩,
+    ⟨streamFixture .taphonomy .exact (some taphonomyParent) taphonomyDevice,
+      [opaqueFixture taphonomyParent "taphonomy source"]⟩,
+    ⟨streamFixture .classification .exact, [opaqueFixture classificationParent "classifier source"]⟩,
+    if check = .swappedGenealogy then genealogies.reverse else genealogies⟩
+
 private def lineageReplay (check : LineageControl) (ancestry : Option AncestryControl := none)
-    (reference : Option ReferenceControl := none) (stream : Option (ReferenceStage × StreamControl) := none) :
+    (reference : Option ReferenceControl := none) (stream : Option (ReferenceStage × StreamControl) := none)
+    (bundle : Option BundleControl := none) :
     Option LineageResult := do
   let heldText := acquisitionOriginal "positive"
   let held : AcquisitionOriginals := ⟨measured "6" heldText, measured "7" "held specimen genealogy"⟩
@@ -463,8 +501,15 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
               | .ok result =>
                 match stream with
                 | none =>
-                  let kinds := result.plan.val.trials.map ReferenceTrial.kind
-                  return .referenceAdmitted result.plan.val.risk result.plan.val.dyadicBits kinds
+                  match bundle with
+                  | none =>
+                    let kinds := result.plan.val.trials.map ReferenceTrial.kind
+                    return .referenceAdmitted result.plan.val.risk result.plan.val.dyadicBits kinds
+                  | some scenario =>
+                    let originals := referenceBundle scenario
+                    match checkReferenceOriginals result originals with
+                    | .error reason => return .bundleRejected reason
+                    | .ok _ => return .bundleAdmitted originals.sources.length originals.genealogies.length
                 | some (stage, scenario) =>
                   let original := streamFixture stage scenario
                   let input := if scenario = .staleOriginal then {original with contents := []} else original
@@ -516,9 +561,9 @@ private def streamReplay (stage : ReferenceStage) (control : StreamControl) : Op
 #guard decide (streamReplay .reference .nullTruth = some (.streamAdmitted
   [("reference", .truth none), ("blank", .truth (some 0))] [(ancestryRoot "c").digest]))
 #guard decide (streamReplay .taphonomy .exact = some (.streamAdmitted
-  [("reference", .physical (some 1) none), ("blank", .physical (some 0) (some 0))] [(ancestryRoot "c").digest]))
+  [("reference", .physical (some 1) none), ("blank", .physical (some 0) (some 0))] [(ancestryRoot "d").digest]))
 #guard decide (streamReplay .classification .exact = some (.streamAdmitted
-  [("reference", .calls [.unreported, .negative]), ("blank", .calls [.unknown, .negative])] [(ancestryRoot "c").digest]))
+  [("reference", .calls [.unreported, .negative]), ("blank", .calls [.unknown, .negative])] [(ancestryRoot "e").digest]))
 #guard decide (streamReplay .reference .staleOriginal = some (.streamRejected .originalMismatch))
 #guard decide (streamReplay .reference .foreignStream = some (.streamRejected .wrongStream))
 #guard decide (streamReplay .reference .wrongRole = some (.streamRejected .rejectedStream))
@@ -528,6 +573,17 @@ private def streamReplay (stage : ReferenceStage) (control : StreamControl) : Op
 #guard decide (streamReplay .reference .foreignFamily = some (.streamRejected .trialMismatch))
 #guard decide (streamReplay .reference .zeroEffort = some (.streamRejected .effortMismatch))
 #guard decide (streamReplay .reference .reusedUpstream = some (.streamRejected .invalidUpstream))
+
+private def bundleReplay (check : BundleControl) : Option LineageResult :=
+  lineageReplay .exact (some .exact) (some .exact) (bundle := some check)
+
+#guard decide (bundleReplay .exact = some (.bundleAdmitted 8 2))
+#guard decide (bundleReplay .missingParent = some (.bundleRejected (.upstream .reference)))
+#guard decide (bundleReplay .staleParent = some (.bundleRejected (.upstream .reference)))
+#guard decide (bundleReplay .swappedGenealogy = some (.bundleRejected .genealogy))
+#guard decide (bundleReplay .sharedParent = some (.bundleRejected .repeatedSource))
+#guard decide (bundleReplay .exposedParent = some (.bundleRejected .exposedSource))
+#guard decide (bundleReplay .repeatedDevice = some (.bundleRejected .repeatedAcquisition))
 
 #print axioms callsMatch_exact
 #print axioms observed_unreported
@@ -564,5 +620,7 @@ private def streamReplay (stage : ReferenceStage) (control : StreamControl) : Op
 #print axioms CheckedReferenceRegistration.reference_disjoint
 #print axioms CheckedReferenceRegistration.reference_scope
 #print axioms CheckedReferenceStream.trial_support
+#print axioms CheckedDigestRoster.bound
+#print axioms CheckedReferenceOriginals.source_separation
 
 end GeoLean.AssemblageObservationCoarseningFixture
