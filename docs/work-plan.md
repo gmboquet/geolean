@@ -3339,9 +3339,17 @@ formal consumers and preserve original theorem statements and provenance.
   `tests/fixtures/assemblage_original_study.json`. Write each case's
   manifest string as ASCII, add the original attachment strings as exact
   ASCII bytes to the content store, and use the case's selected digest.
-- `GL-W46-SCI02-LOCAL-AUDIT` uses GL-W46-SCI02-CHANGE-41. Add the public
-  named fossil declarations to the standalone audit and run the whole
-  suite against an exact candidate under the pinned local environment.
+- `GL-W46-SCI02-LOCAL-AUDIT` uses GL-W46-SCI02-CHANGE-41. The pinned
+  standalone candidate passed 116 accepted proofs, 17 expected
+  rejections and 590 named axiom audits, including 125 public fossil
+  declarations. The original fossil fixture checked 235 conditions
+  and printed 126 audits. The installed synthetic study retained its
+  exact report, and the stale-calibration replay retained its refusal.
+- `GL-W46-SCI02-HANDOFF` uses GL-W46-SCI02-AUDIT and
+  GL-W38-A01-HANDOFF. Select the adopted response and deposit evidence,
+  independent reference and held-out originals, complete specimen
+  ancestry, and the registered transfer and shift controls. Bind these
+  to the approved release environment and an independent signed return.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
