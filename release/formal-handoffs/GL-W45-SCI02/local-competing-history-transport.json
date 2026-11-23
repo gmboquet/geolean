@@ -33,11 +33,11 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W45-SCI02-CHANGE-05"
+      "GL-W45-SCI02-CHANGE-06"
     ],
-    "exit_evidence": "Exact typed refusals for the requested conditional family and the retained stage evidence.",
-    "procedure": "Replay controls for a preferred history or prior, missing families, false budget arithmetic, stale or switched warrants, wrong execution, forged trace stages and a narrower family ceiling.",
-    "task": "GL-W45-SCI02-CHANGE-06"
+    "exit_evidence": "Pinned family, target, method, numerical and proof inventory with conditional physical scope.",
+    "procedure": "Independently verify the absolute raw catalogue, three nested dual closures and eighteen original error warrants. Recompute every exact cap and matching control identity. Run the standalone suite from the exact candidate.",
+    "task": "GL-W45-SCI02-LOCAL-AUDIT"
   },
   "format": "geolean-local-development-handoff/1",
   "joint_physical_path_global_expectation": {
@@ -127,6 +127,39 @@
     "source_sha256": "sha256:0153130cfc4629ba025c9c1c7d74c541cc75cfc42dff4dc6f335a7298afb996d",
     "statement": "Reopen the original common target, request and report and the complete independently selected mathematical dual closure of each history/prior member. Check exact output scope, selected witness identities, member expansion, family maximum and requested ceiling. The checked mathematical claim keeps the selected six physical warrants as separate application premises.",
     "task": "GL-W45-SCI02-CHANGE-03"
+  },
+  "original_family_refusal_controls": {
+    "audit": {
+      "GeoLean.FamilyHistoryEvidenceFixture.admitted_mixture_has_negative_ceiling": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FamilyHistoryEvidenceFixture.exact_baseline_physical_path": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "13a41f09f3c63960799ae7b15cebbd7a3a50feaf",
+    "command": "lake env lean -j 1 --tstack=65536 -o W45FamilyHistoryEvidenceControlsFixture.olean tests/lean/accept/FamilyHistoryEvidence.lean",
+    "depends_on": [
+      "GL-W45-SCI02-CHANGE-05"
+    ],
+    "diagnostic_sha256": "sha256:92091aecb87c7f4cfd275295cfd6f7bc40f51e342645904f6633b4837184eaef",
+    "object_sha256": "sha256:a5a539a3dd068af3ddfaa27becac58ca903944fc45008d4f0fcee1a809203879",
+    "scope": "Twenty-two typed controls refuse changed family or common target, omitted or substituted member originals, duplicated priors, malformed nested proof projection, negative and doubled error budgets, preferred-history maxima, stale execution identity, swapped source roles, forged adjacent stage and wrong original radius. The identical positive case keeps every source.",
+    "source": "tests/lean/accept/FamilyHistoryEvidence.lean",
+    "source_sha256": "sha256:cb6fb31820bd2023f5d22fc9127b73a3179d50765688382aaec8521be82ad046",
+    "task": "GL-W45-SCI02-CHANGE-06"
   },
   "original_negative_family_and_actual_path_fixture": {
     "audit": {

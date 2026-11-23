@@ -162,6 +162,236 @@ theorem admitted_mixture_has_negative_ceiling
   have exactValue : ((-27 / 40 : ℚ) : ℝ) = -(27 / 40 : ℝ) := by norm_num
   rwa [exactValue] at bounded
 
+private def refusesMember (record : Originals) (current : Pins) (sources : List MemberOriginals)
+    (expected : FamilyHistorySource.Failure) : Bool :=
+  match FamilyHistorySource.replay record current limits 256 sources with
+  | .error actual => decide (actual = expected)
+  | .ok _ => false
+
+private def refusesWarrant (record : Originals) (current : Pins) (evidence : List FamilyHistoryEvidence.Evidence)
+    (expected : FamilyHistoryEvidence.Failure) : Bool :=
+  match FamilyHistorySource.replay record current limits 256 memberInputs with
+  | .error _ => false
+  | .ok certified =>
+    match FamilyHistoryEvidence.replay certified evidence with
+    | .error actual => decide (actual = expected)
+    | .ok _ => false
+
+-- malformed-family-request
+#guard refusesMember
+  { originals with
+    request := raw (include_str "../../fixtures/family_history_transport/controls/malformed-family-request/request.json") }
+  { pins with
+    request := ⟨"sha256:a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c", 2⟩ }
+  memberInputs
+  .requestRejected
+
+-- malformed-common-target
+#guard refusesMember
+  { originals with
+    request := raw (include_str "../../fixtures/family_history_transport/controls/malformed-common-target/request.json")
+    target := raw (include_str "../../fixtures/family_history_transport/controls/malformed-common-target/target.json")
+    report := raw (include_str "../../fixtures/family_history_transport/controls/malformed-common-target/report.json") }
+  { pins with
+    request := ⟨"sha256:53fd16ab870134ca95be579d463e9181b76393f66f6870470b967d0a4783803b", 4618⟩
+    report := ⟨"sha256:b5cebe1b6bac1198ff44d00d09d626e5939d5dfbf7cb394897690d76b459ed99", 5392⟩
+    approved := ⟨⟨"sha256:a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c", 2⟩, [baselineScope, earlyScope, lateScope], -27 / 40⟩ }
+  memberInputs
+  .targetRejected
+
+-- malformed-family-report
+#guard refusesMember
+  { originals with
+    report := raw (include_str "../../fixtures/family_history_transport/controls/malformed-family-report/report.json") }
+  { pins with
+    report := ⟨"sha256:a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c", 2⟩ }
+  memberInputs
+  .reportRejected
+
+-- lowered-family-unapproved-request
+#guard refusesMember
+  { originals with
+    request := raw (include_str "../../fixtures/family_history_transport/controls/lowered-family-unapproved-request/request.json")
+    report := raw (include_str "../../fixtures/family_history_transport/controls/lowered-family-unapproved-request/report.json") }
+  { pins with
+    request := ⟨"sha256:d4a0ec29e8e0175c656f8c79337b166fea37a4a505767ca98d4adda4a196f2de", 4618⟩
+    report := ⟨"sha256:0fd58a2dfd42d6923a2e91506d7fc22e37c8785081d6d672ea5d769f05865c55", 5392⟩ }
+  memberInputs
+  .originalMismatch
+
+-- retargeted-result-request
+#guard refusesMember
+  { originals with
+    report := raw (include_str "../../fixtures/family_history_transport/controls/retargeted-result-request/report.json") }
+  { pins with
+    report := ⟨"sha256:0fd58a2dfd42d6923a2e91506d7fc22e37c8785081d6d672ea5d769f05865c55", 5392⟩ }
+  memberInputs
+  .selectionMismatch
+
+-- missing-last-member-originals
+#guard refusesMember
+  originals
+  pins
+  [baselineMember, earlyMember]
+  .rosterMismatch
+
+-- wrong-history-target
+#guard refusesMember
+  { originals with
+    request := raw (include_str "../../fixtures/family_history_transport/controls/wrong-history-target/request.json")
+    report := raw (include_str "../../fixtures/family_history_transport/controls/wrong-history-target/report.json") }
+  { pins with
+    request := ⟨"sha256:08ccf8b95f2b6e05496339709ebe1275168b7e4b94ff801a96525c499af8f4f5", 4620⟩
+    report := ⟨"sha256:7f8f63ff4399c1216a36ec2bfd0ecd0f980cf88fb682818112c97753c96f9eb3", 5394⟩
+    approved := ⟨⟨"sha256:2f7152af4cba70f08748aeef8ae222500659176a498df20001bc2335396aaca8", 157⟩, [{ baselineScope with target := baselineDualPins.candidate }, earlyScope, lateScope], -27 / 40⟩ }
+  memberInputs
+  .memberIdentityMismatch
+
+-- foreign-reported-prior
+#guard refusesMember
+  { originals with
+    report := raw (include_str "../../fixtures/family_history_transport/controls/foreign-reported-prior/report.json") }
+  { pins with
+    report := ⟨"sha256:d3c7078c3aee37f9ee414d5473dda69308328919141c56dfedebe51433e3f79e", 5393⟩ }
+  memberInputs
+  .memberIdentityMismatch
+
+-- wrong-original-prior-files
+#guard refusesMember
+  originals
+  pins
+  [baselineMember, lateMember, earlyMember]
+  .memberIdentityMismatch
+
+-- negative-forcing-budget
+#guard refusesMember
+  { originals with
+    report := raw (include_str "../../fixtures/family_history_transport/controls/negative-forcing-budget/report.json") }
+  { pins with
+    report := ⟨"sha256:5c294e04587b26d2528a5653f428735c3fe3d1197f581bf3295b90d516f1da2d", 5395⟩ }
+  memberInputs
+  .memberBudgetRejected
+
+-- wrong-approximation-budget
+#guard refusesMember
+  { originals with
+    report := raw (include_str "../../fixtures/family_history_transport/controls/wrong-approximation-budget/report.json") }
+  { pins with
+    report := ⟨"sha256:80ce56f59a7c1319acbef713fc1d70d488bce91392aaded98be40b1bcf571c6c", 5394⟩ }
+  memberInputs
+  .memberBudgetRejected
+
+-- charged-approximation-twice
+#guard refusesMember
+  { originals with
+    report := raw (include_str "../../fixtures/family_history_transport/controls/charged-approximation-twice/report.json") }
+  { pins with
+    report := ⟨"sha256:6159210ef4d22a9ab3684cdf2b917e54d0622d7bdc30d967f8d1faf31fac7c80", 5396⟩ }
+  memberInputs
+  .memberProjectionMismatch
+
+-- preferred-family-instead-of-max
+#guard refusesMember
+  { originals with
+    report := raw (include_str "../../fixtures/family_history_transport/controls/preferred-family-instead-of-max/report.json") }
+  { pins with
+    report := ⟨"sha256:d1fbe0cd8696f76cbd5c3f929a23e3d47fc3fad5f247f36ab6aa993956e4af5a", 5394⟩ }
+  memberInputs
+  .familyProjectionMismatch
+
+-- reported-prior-duplicated
+#guard refusesMember
+  { originals with
+    request := raw (include_str "../../fixtures/family_history_transport/controls/reported-prior-duplicated/request.json")
+    report := raw (include_str "../../fixtures/family_history_transport/controls/reported-prior-duplicated/report.json") }
+  { pins with
+    request := ⟨"sha256:7972ec6e7c4f63ea00b9cab161c6bd342aaa5f0391c17ffd795f86a5d70f8958", 4621⟩
+    report := ⟨"sha256:262b4e66f0702a3310d1253bb28752d92e42d9f82cccf42b84352a0b2f22c37c", 5397⟩
+    approved := ⟨⟨"sha256:2f7152af4cba70f08748aeef8ae222500659176a498df20001bc2335396aaca8", 157⟩, [baselineScope, earlyScope, earlyScope], -27 / 40⟩ }
+  [baselineMember, earlyMember, earlyMember]
+  .familyProjectionMismatch
+
+-- tighter-negative-ceiling
+#guard refusesMember
+  { originals with
+    request := raw (include_str "../../fixtures/family_history_transport/controls/tighter-negative-ceiling/request.json")
+    report := raw (include_str "../../fixtures/family_history_transport/controls/tighter-negative-ceiling/report.json") }
+  { pins with
+    request := ⟨"sha256:4934a50d0700266a680d0da0f593fd02e9a30dc3694a41b1079adb3981bc3929", 4618⟩
+    report := ⟨"sha256:b00e4c16b0a41752019f03e2fc0d289fd85378821ec07d1cc0f5e5786f64a193", 5392⟩
+    approved := ⟨⟨"sha256:2f7152af4cba70f08748aeef8ae222500659176a498df20001bc2335396aaca8", 157⟩, [baselineScope, earlyScope, lateScope], -3 / 4⟩ }
+  memberInputs
+  .ceilingExceeded
+
+-- invented-dual-feasible-value
+#guard refusesMember
+  { originals with
+    request := raw (include_str "../../fixtures/family_history_transport/controls/invented-dual-feasible-value/request.json")
+    report := raw (include_str "../../fixtures/family_history_transport/controls/invented-dual-feasible-value/report.json") }
+  { pins with
+    request := ⟨"sha256:7d6dcb4b88a672e0eb19de79b0e202adda8cb4c6cbd58901fc5633f8e83bcf8c", 4620⟩
+    report := ⟨"sha256:faa313db66c89e0fbe9246e9b48246d1e4d1283ce3770a432caa99e56d456b32", 5394⟩
+    approved := ⟨⟨"sha256:2f7152af4cba70f08748aeef8ae222500659176a498df20001bc2335396aaca8", 157⟩, [{ baselineScope with dual := { baselineDualPins with report := ⟨"sha256:95b5c991dc1e7014b8b7cfbf23d163861fd6ea6a9e68cce3c46e1e35ea3bd43b", 748⟩ } }, earlyScope, lateScope], -27 / 40⟩ }
+  [{ baselineMember with bytes := { baselineMember.bytes with report := raw (include_str "../../fixtures/family_history_transport/controls/invented-dual-feasible-value/member-dual-report.json") }, pins := { baselineMember.pins with report := ⟨"sha256:95b5c991dc1e7014b8b7cfbf23d163861fd6ea6a9e68cce3c46e1e35ea3bd43b", 748⟩ } }, earlyMember, lateMember]
+  (.memberDualRejected .projectionMismatch)
+
+-- missing-independent-execution
+#guard refusesWarrant
+  originals
+  pins
+  [baselineEvidence, earlyEvidence]
+  .rosterMismatch
+
+-- stale-observed-execution
+#guard refusesWarrant
+  originals
+  pins
+  [{ baselineEvidence with execution := earlyEvidence.execution }, earlyEvidence, lateEvidence]
+  (.scopeMismatch 0)
+
+-- swapped-physical-source
+#guard refusesWarrant
+  originals
+  pins
+  [{ baselineEvidence with originals := fun i => if i = 0 then baselineEvidence.originals 1 else baselineEvidence.originals i }, earlyEvidence, lateEvidence]
+  (.identityMismatch 0)
+
+-- invalid-original-warrant
+#guard refusesWarrant
+  { originals with
+    request := raw (include_str "../../fixtures/family_history_transport/controls/invalid-original-warrant/request.json")
+    report := raw (include_str "../../fixtures/family_history_transport/controls/invalid-original-warrant/report.json") }
+  { pins with
+    request := ⟨"sha256:b771c2a5733fec1031a603b77c39a3fe80fbd399060671c91e7ec3770ffc7ca8", 4618⟩
+    report := ⟨"sha256:9d32785c757a061ae6a45ac4fb7b929dfb703b49e9e313a9f781baee8a2aec48", 5392⟩
+    approved := ⟨⟨"sha256:2f7152af4cba70f08748aeef8ae222500659176a498df20001bc2335396aaca8", 157⟩, [{ baselineScope with warrants := { baselineWarrantPins with forcing := ⟨"sha256:a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c", 2⟩ } }, earlyScope, lateScope], -27 / 40⟩ }
+  [{ baselineEvidence with originals := fun i => if i = 0 then ⟨raw (include_str "../../fixtures/family_history_transport/controls/invalid-original-warrant/forcing-warrant.json"), ⟨"sha256:a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c", 2⟩⟩ else baselineEvidence.originals i }, earlyEvidence, lateEvidence]
+  (.documentRejected 0)
+
+-- wrong-closing-trace-stage
+#guard refusesWarrant
+  { originals with
+    request := raw (include_str "../../fixtures/family_history_transport/controls/wrong-closing-trace-stage/request.json")
+    report := raw (include_str "../../fixtures/family_history_transport/controls/wrong-closing-trace-stage/report.json") }
+  { pins with
+    request := ⟨"sha256:d1a5286db1f603d69571cdd982e0dc0e90eeab62b756d04e5ec493f091909c00", 4620⟩
+    report := ⟨"sha256:e62cd72c8c787dfb0fac913e69c294f880736933dc6f8d5f0611c9e61d2474cc", 5394⟩
+    approved := ⟨⟨"sha256:2f7152af4cba70f08748aeef8ae222500659176a498df20001bc2335396aaca8", 157⟩, [{ baselineScope with warrants := { baselineWarrantPins with forcing := ⟨"sha256:fdfb79ae5fd4f2ebfea6149da4c53b532d5db44cb484a5035ff40753a0690637", 607⟩ } }, earlyScope, lateScope], -27 / 40⟩ }
+  [{ baselineEvidence with originals := fun i => if i = 0 then ⟨raw (include_str "../../fixtures/family_history_transport/controls/wrong-closing-trace-stage/forcing-warrant.json"), ⟨"sha256:fdfb79ae5fd4f2ebfea6149da4c53b532d5db44cb484a5035ff40753a0690637", 607⟩⟩ else baselineEvidence.originals i }, earlyEvidence, lateEvidence]
+  (.scopeMismatch 0)
+
+-- wrong-original-increment-radius
+#guard refusesWarrant
+  { originals with
+    request := raw (include_str "../../fixtures/family_history_transport/controls/wrong-original-increment-radius/request.json")
+    report := raw (include_str "../../fixtures/family_history_transport/controls/wrong-original-increment-radius/report.json") }
+  { pins with
+    request := ⟨"sha256:c2138e4634ff3f38e8c244bad952d1de4a13b9a74f00cef2aa9668df04cbf3db", 4620⟩
+    report := ⟨"sha256:c83341d207937c3fd63b2348d2ef1ff416aba55b17e9f6b0d5ac50223fcb2275", 5394⟩
+    approved := ⟨⟨"sha256:2f7152af4cba70f08748aeef8ae222500659176a498df20001bc2335396aaca8", 157⟩, [{ baselineScope with warrants := { baselineWarrantPins with forcing := ⟨"sha256:7130329daf6d62702b96d390c0fef631cca67262f1d3b188bfcf56e614bb81b2", 606⟩ } }, earlyScope, lateScope], -27 / 40⟩ }
+  [{ baselineEvidence with originals := fun i => if i = 0 then ⟨raw (include_str "../../fixtures/family_history_transport/controls/wrong-original-increment-radius/forcing-warrant.json"), ⟨"sha256:7130329daf6d62702b96d390c0fef631cca67262f1d3b188bfcf56e614bb81b2", 606⟩⟩ else baselineEvidence.originals i }, earlyEvidence, lateEvidence]
+  (.radiusMismatch 0)
+
 open MeasureTheory
 open PartitionedDualDomain (Parameters)
 open PartitionedDualBound (Profile objective rationalCell objective_at_rational)

@@ -2693,8 +2693,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-SCI02-CHANGE-05` uses GL-W45-SCI02-CHANGE-04. The original
   synthetic family keeps three history and prior combinations and eighteen
   stage warrants. The exact negative maximum is -27/40.
-- `GL-W45-SCI02-CHANGE-06` uses GL-W45-SCI02-CHANGE-05. Exercise typed
-  original controls for selected histories, priors, budgets and executions.
+- `GL-W45-SCI02-CHANGE-06` uses GL-W45-SCI02-CHANGE-05. Twenty-two
+  original controls exercise rejected model and prior substitutions,
+  numerical budgets, family maxima and the selected execution warrants.
+- `GL-W45-SCI02-LOCAL-AUDIT` uses GL-W45-SCI02-CHANGE-06. Recompute
+  all exact bounds and verify the original closure and standalone suite.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
