@@ -190,6 +190,195 @@ private def checkedRevision :
 
 #guard checkedRevision == some (.within, some (0, 0), 1/10, 9/10)
 
+
+private def standardDeviation : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/standard-deviation.json"),
+    ⟨"sha256:87e3460b218744db9e40242a95ea7c44fbbebfefda0a83d601555257b5e7132d", 1511⟩⟩
+
+private def negativeTolerance : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/negative-tolerance.json"),
+    ⟨"sha256:bd92488504da57877cbc684389fb341f17bbb513f6e92ca1f5fe985a6594648e", 1522⟩⟩
+
+private def lateAdoption : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/late-adoption.json"),
+    ⟨"sha256:c1d93d1339e9a4845129d6c0dbca9beb65ba1bff397af0e6d648fabb1a34cf9c", 1521⟩⟩
+
+private def lateBasis : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/late-basis.json"),
+    ⟨"sha256:2d5ec7305a9639543164e2616d4c1e202c569ca9743401e356cdf177c25349ad", 1492⟩⟩
+
+private def lateBasisAdoption : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/late-basis-adoption.json"),
+    ⟨"sha256:154f407870746bcf6a754f5ab7e7bd79a8f913b2ea6cf387e9469b406af53dab", 1521⟩⟩
+
+private def wrongBasis : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/wrong-basis.json"),
+    ⟨"sha256:ead1705116c0518874646317991faa3fd37ab3ee333171c247591bb096be5e69", 1491⟩⟩
+
+private def wrongBasisAdoption : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/wrong-basis-adoption.json"),
+    ⟨"sha256:c4a69081f5c56bdbfbdafef881bbb5db05808e586bfeb7d8817df2903a7f829e", 1521⟩⟩
+
+private def otherLaw : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/other-law.json"),
+    ⟨"sha256:9f357a0b35cd7c8726f657eedb9334765b3e5f1aaee2ea09bdffb811a302bdc8", 124⟩⟩
+
+private def foreignRisk : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/foreign-risk.json"),
+    ⟨"sha256:2867623ada4964e97f960b6c51611bae7bccf2b7f06a0edfc849867fff5c08ec", 2608⟩⟩
+
+private def duplicateMarginals : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/duplicate-marginals.json"),
+    ⟨"sha256:45836ebc116db0acaaaad24689c25e344d1ea0e4aefa58ad89148a9503ece767", 2836⟩⟩
+
+private def latePlan : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/late-plan.json"),
+    ⟨"sha256:b560c4175acc4f3581c0e9e4f0683cee6a1d940eccb8b1e41ef3a69607197019", 1067⟩⟩
+
+private def latePlanAdoption : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/late-plan-adoption.json"),
+    ⟨"sha256:6eb3268eb8dc4a344d95031a3c52c924e086a1cb0d6c049b9a37cea6a2f793fd", 1521⟩⟩
+
+private def overlapPlan : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/overlap-plan.json"),
+    ⟨"sha256:b3b8b92334e15eddc528021c753f6027528a17ae7194f670c07d11d7293c0dc1", 1066⟩⟩
+
+private def overlapPlanAdoption : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/overlap-plan-adoption.json"),
+    ⟨"sha256:7f582ae8e658b3c642962ece595fc450e58c07bd1d44f44ad49d0f50703bd59a", 1521⟩⟩
+
+private def emptyPlan : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/empty-plan.json"),
+    ⟨"sha256:8e1741a42dc521b6ac051432dde312d00f11a1a0d579928d780650f8b9b52bfc", 970⟩⟩
+
+private def emptyPlanAdoption : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/empty-plan-adoption.json"),
+    ⟨"sha256:63b342eaea62c64738f79b5dc1cb1bb9f43d70c699a868b90b77e78a7b343099", 1520⟩⟩
+
+private def duplicatePlan : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/duplicate-plan.json"),
+    ⟨"sha256:72dea79673add71ac4db1febca5bf4289689cb95ed54867b3be17eb344056e8a", 1163⟩⟩
+
+private def duplicatePlanAdoption : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/duplicate-plan-adoption.json"),
+    ⟨"sha256:c4ffa0c8b412d9b63c31ec5c2f276e59057a53699d28d829e532553cb7c41aa7", 1521⟩⟩
+
+private def reusedRevisionPlan : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/reused-revision-plan.json"),
+    ⟨"sha256:29f69a32f5e22bd7f2bd691f55ca4d3b5a41e13f76cc8ac103a0385fcde68e2a", 1067⟩⟩
+
+private def reusedRevisionAdoption : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/reused-revision-adoption.json"),
+    ⟨"sha256:58ba5b8fcde719d7bad202e88a4d09418921cd8f0d12b88d8cc89fe4be6913c2", 2608⟩⟩
+
+private def foreignPredecessor : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/foreign-predecessor.json"),
+    ⟨"sha256:782f362a7a340bb67e29fdbfd721fc87e3802dfb638826a8b0bff5d074574a9d", 2608⟩⟩
+
+private def wrongUnitForecast : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/wrong-unit-forecast.json"),
+    ⟨"sha256:1b2d30bf83193ff4f251813528c8f3a2df80f01f1a2c5ae3e6a0bbe6b4db2cb5", 851⟩⟩
+
+private def reversedRelease : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/reversed-release.json"),
+    ⟨"sha256:23469ba497b04cd9db84b64cab350684a5ef02230ab7bf1eb0a52060089efad8", 1097⟩⟩
+
+private def fitGroupRelease : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/fit-group-release.json"),
+    ⟨"sha256:6efae6e5c818473f31f84c9fa0f616fd344ac4ac914b41d84d540e43fea4622b", 1097⟩⟩
+
+private def lateMetadataRelease : Document :=
+  ⟨raw (include_str "../../fixtures/registered_allowance/controls/late-metadata-release.json"),
+    ⟨"sha256:fdcf3e1f67cdf48874b3c003bac1d50dd023374648398cb82b7dd76d369f98a2", 1097⟩⟩
+
+private def refusal {α ε : Type} : Except ε α → Option ε
+  | .error reason => some reason
+  | .ok _ => none
+
+private def selectAdoption (intake : Intake) (original : Document) : Intake :=
+  { intake with adoption := original, approved := { intake.approved with original := original.measured } }
+
+private def selectPlan (intake : Intake) (adoption plan : Document) : Intake :=
+  let selected := selectAdoption intake adoption
+  let header := { selected.approved.header with evaluation := plan.measured }
+  { selected with evaluation := plan, approved := { selected.approved with header := header } }
+
+private def intakeRefusal (input : Intake) : Option IntakeFailure := refusal (prepare input limits)
+
+-- A larger allowance under a different criterion leaves the old decision fixed.
+#guard intakeRefusal {originalRaw with adoption := revisedAdoption} == some (.adoption .originalMismatch)
+#guard intakeRefusal (selectAdoption originalRaw standardDeviation) == some (.adoption .adoptionRejected)
+#guard intakeRefusal (selectAdoption originalRaw negativeTolerance) == some (.adoption .negativeCriterion)
+
+private def invalidAdoptionClock : Intake :=
+  let selected := selectAdoption originalRaw lateAdoption
+  let header := { selected.approved.header with adoptedAt := 15 }
+  { selected with approved := { selected.approved with header := header } }
+
+#guard intakeRefusal invalidAdoptionClock == some (.adoption .chronologyRejected)
+#guard intakeRefusal {originalRaw with approved :=
+  {originalApproval with scope := {originalScope with unit := footprint.measured}}} == some (.adoption .approvalMismatch)
+#guard intakeRefusal {(selectAdoption originalRaw lateBasisAdoption) with basis := lateBasis} == some (.evidence .lateEvidence)
+#guard intakeRefusal {(selectAdoption originalRaw wrongBasisAdoption) with basis := wrongBasis} == some (.evidence .wrongCriteria)
+#guard intakeRefusal {originalRaw with evidence := [transfer, sensor, toleranceNote, thresholdNote]} ==
+  some (.evidence .backingMismatch)
+#guard intakeRefusal (selectAdoption revisedRaw foreignRisk) == some (.adoption .riskRejected)
+#guard intakeRefusal (selectAdoption revisedRaw duplicateMarginals) == some (.adoption .riskRejected)
+#guard intakeRefusal (selectPlan originalRaw latePlanAdoption latePlan) == some (.evaluation .latePlan)
+#guard intakeRefusal (selectPlan originalRaw overlapPlanAdoption overlapPlan) == some (.evaluation .groupRejected)
+#guard intakeRefusal (selectPlan originalRaw emptyPlanAdoption emptyPlan) == some (.evaluation .groupRejected)
+#guard intakeRefusal (selectPlan originalRaw duplicatePlanAdoption duplicatePlan) == some (.evaluation .groupRejected)
+
+private def initialRevisionRefusal : Option RevisionFailure := do
+  let candidate ← (prepare revisedRaw limits).toOption
+  refusal (beginLineage candidate)
+
+private def revisionRefusal (input : Intake) : Option RevisionFailure := do
+  let prior ← (prepare originalRaw limits).toOption
+  let lineage ← (beginLineage prior).toOption
+  let next ← (prepare input limits).toOption
+  refusal (extendLineage lineage next)
+
+private def incorrectPredecessor : Intake :=
+  let selected := selectAdoption revisedRaw foreignPredecessor
+  let header := { selected.approved.header with previous := some originalBasis.measured }
+  { selected with approved := { selected.approved with header := header } }
+
+#guard initialRevisionRefusal == some .unexpectedPredecessor
+#guard revisionRefusal (selectPlan revisedRaw reusedRevisionAdoption reusedRevisionPlan) == some .exposedGroup
+#guard revisionRefusal incorrectPredecessor == some .predecessorMismatch
+
+private def permitRefusal (chosen : Selection) : Option OutcomeFailure := do
+  let original ← (prepare originalRaw limits).toOption
+  let lineage ← (beginLineage original).toOption
+  refusal (admitOutcome lineage chosen)
+
+#guard permitRefusal (selection originalApproval originalForecast rejectedRelease 12 14) == some .releasedTooEarly
+#guard permitRefusal (selection originalApproval originalForecast originalForecast 12 16) == some .recordAlias
+#guard permitRefusal { (selection originalApproval originalForecast rejectedRelease 12 16) with
+  evaluation := revisedPlan.measured } == some .selectionMismatch
+
+private def scoreRefusal (forecast release : Document) : Option OutcomeFailure := do
+  let original ← (prepare originalRaw limits).toOption
+  let lineage ← (beginLineage original).toOption
+  let permit ← (admitOutcome lineage (selection originalApproval forecast release 12 16)).toOption
+  refusal (score permit forecast release)
+
+#guard scoreRefusal wrongUnitForecast rejectedRelease == some .forecastMismatch
+#guard scoreRefusal originalForecast reversedRelease == some .releaseRejected
+#guard scoreRefusal originalForecast fitGroupRelease == some .releaseMismatch
+#guard scoreRefusal originalForecast lateMetadataRelease == some .releaseMismatch
+
+private def staleReleaseRefusal : Option OutcomeFailure := do
+  let prior ← (prepare originalRaw limits).toOption
+  let before ← (beginLineage prior).toOption
+  let revision ← (prepare revisedRaw limits).toOption
+  let lineage ← (extendLineage before revision).toOption
+  let permit ← (admitOutcome lineage (selection revisedApproval revisedForecast rejectedRelease 28 31)).toOption
+  refusal (score permit revisedForecast rejectedRelease)
+
+#guard staleReleaseRefusal == some .releaseMismatch
+
 #print axioms RegisteredAllowanceCriteria.Criteria.rejected_sound
 #print axioms RegisteredAllowanceCriteria.Criteria.within_sound
 #print axioms RegisteredAllowanceCriteria.Criteria.joint_radius_coverage
