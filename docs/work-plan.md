@@ -3047,9 +3047,14 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI03-CHANGE-22` uses GL-W46-RSI03-CHANGE-21. Register 30
   verified declarations from the nonlinear proof, covariance, risk and
   original custody path in the standalone audit.
-- `GL-W46-RSI03-LOCAL-AUDIT` uses GL-W46-RSI03-CHANGE-22. Check the exact
-  originals and recalculate the patch, cell and extent comparison and
-  signed covariance independently.
+- `GL-W46-RSI03-LOCAL-AUDIT` uses GL-W46-RSI03-CHANGE-22. The
+  independent audit verifies 67 fixture originals and 548 original
+  references and recomputes the exact patch, cell and extent bounds,
+  decisions and covariance. The full standalone replay is queued.
+- `GL-W46-RSI03-HANDOFF` uses GL-W46-RSI03-AUDIT and
+  GL-W38-A01-HANDOFF. The accepted formal return needs the genuine
+  independently measured hydraulic run, adopted survey scope, joint
+  calibration and sealed field releases on the exact patch supports.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

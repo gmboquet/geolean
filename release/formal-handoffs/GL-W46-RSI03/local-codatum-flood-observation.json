@@ -56,11 +56,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI03-CHANGE-22"
+      "GL-W46-RSI03-AUDIT",
+      "GL-W38-A01-HANDOFF"
     ],
-    "exit_evidence": "Reproducible original inventory, independent numerical conclusions, scoped refusals and whole-suite status.",
-    "procedure": "Independently hash every original and referenced file, recalculate bounds, signed variance, conditional risk and adverse comparison, then select the exact standalone suite.",
-    "task": "GL-W46-RSI03-LOCAL-AUDIT"
+    "exit_evidence": "A scoped original Flooding R03 consumer artifact, or the separately recorded absence of exact adopted data or upstream release.",
+    "procedure": "Retain the exact standalone replay and separately select the genuine source-bound measured run, original plan, dated supports, joint calibration, censored releases and cited physical and numerical premises before candidate-bound publication.",
+    "task": "GL-W46-RSI03-HANDOFF"
   },
   "directed_field_comparison": {
     "audit": {
@@ -227,6 +228,337 @@
     "source_sha256": "sha256:76fd55209f6db90d31cacd8b29f3071e4c3314a250285611027c21084ed8f7d2",
     "statement": "The original one-law family risk bounds failure for all admitted signed residual intervals together under their explicit event premises. Shared original events are charged once. For a method with no probabilistic roles, each residual premise applies without a probability-law assertion.",
     "task": "GL-W46-RSI03-CHANGE-14"
+  },
+  "local_original_audit": {
+    "audit_sha256": "sha256:8fa80b2aab0f002845cfbf48f781a028aed5b35865f3b56160c57ca18e1d41e5",
+    "candidate": "443d565b1c688fbe3cb105cf4da4adcc966b2c70",
+    "depends_on": [
+      "GL-W46-RSI03-CHANGE-22"
+    ],
+    "environment": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "patches": [
+      {
+        "lower": "5/2",
+        "upper": "11/2",
+        "variance": "4"
+      },
+      {
+        "lower": "0",
+        "upper": "3/2",
+        "variance": "1"
+      },
+      {
+        "lower": "0",
+        "upper": null,
+        "variance": "0"
+      }
+    ],
+    "references": 548,
+    "retained_comparisons": {
+      "alpha": {
+        "absolute_error": [
+          "0",
+          "8/5"
+        ],
+        "decision": "within"
+      },
+      "beta": {
+        "absolute_error": [
+          "0",
+          null
+        ],
+        "decision": "unresolved"
+      },
+      "extent": {
+        "absolute_error": [
+          "1",
+          "6"
+        ],
+        "decision": "rejected"
+      }
+    },
+    "risk": {
+      "events": 1,
+      "failure": "1/10",
+      "success": "9/10",
+      "uses": 2
+    },
+    "task": "GL-W46-RSI03-LOCAL-AUDIT",
+    "typed_refusals": 27,
+    "verified_originals": {
+      "calibration/dry.json": {
+        "bytes": 1999,
+        "sha256": "sha256:78f2741aeffa8b6122673740de716192fa147d478e5a4a3a11adda719bc81d78"
+      },
+      "calibration/missing.json": {
+        "bytes": 1785,
+        "sha256": "sha256:7b32d44f3759fd6ceb2bcbfa3a99d10ab645ee103ca91b48dd51110641202a99"
+      },
+      "calibration/wet.json": {
+        "bytes": 1999,
+        "sha256": "sha256:793f249307f3856841b6143372c899681d55da05e440b0b7d8e599bf1bcfcb91"
+      },
+      "context/alpha-dry-water-key.json": {
+        "bytes": 120,
+        "sha256": "sha256:3dd7b651ff6dde45b0cda6c47313cf95109a28ecfe85f613309b67e1cb000e60"
+      },
+      "context/alpha-dry.json": {
+        "bytes": 126,
+        "sha256": "sha256:336bb6ce0904877f7d95f5d0b8bf3b08a169b579b80daae0f8c3e42074131448"
+      },
+      "context/alpha-wet-water-key.json": {
+        "bytes": 120,
+        "sha256": "sha256:9d63e72577d52b669398545a271abae5d1e05c8493ccb1239219eecf96524d17"
+      },
+      "context/alpha-wet.json": {
+        "bytes": 126,
+        "sha256": "sha256:2a865ecc6b4c70dc2ceaec06dd2d9d61542c8f315b03caf663eaf22ebe738d3b"
+      },
+      "context/bed-instrument.json": {
+        "bytes": 107,
+        "sha256": "sha256:ae8ad41337ac5ed1a100dc9cdf27bacd3e54981ea1bcfe3a3703ae05c72aeb05"
+      },
+      "context/beta-bed-key.json": {
+        "bytes": 102,
+        "sha256": "sha256:bd5551833ba8257a3961394c02f9b2ba4c66a6cce78c11736750c513e5f5ed80"
+      },
+      "context/beta-missing-water-key.json": {
+        "bytes": 124,
+        "sha256": "sha256:e7bf5a45069c5be7b624376dae53440419825d43f46291f69c70c204e32b3c55"
+      },
+      "context/beta-missing.json": {
+        "bytes": 130,
+        "sha256": "sha256:0cd334ad989ffdc9ec8dc3b6e640ebde42c4d39ed9b0e306fb28b7d086ce1854"
+      },
+      "context/candidate.json": {
+        "bytes": 112,
+        "sha256": "sha256:2c8e1e41e4b0500f61e7940edbe7c58e69a4c532474869a8b13cc3326c7b750d"
+      },
+      "context/clock.json": {
+        "bytes": 96,
+        "sha256": "sha256:532e0b442eaaf75b3cae4e8823778d6fe2b39eb8d87015e22f8cf390544b3bba"
+      },
+      "context/datum-study.json": {
+        "bytes": 140,
+        "sha256": "sha256:bc72653f1c5d95c86bc2c9f19738b98e30374cbd548001ef9d3b9ae1f1d31b3b"
+      },
+      "context/datum.json": {
+        "bytes": 116,
+        "sha256": "sha256:0366cac6d62c7b944f99834835028eaac5753d7d76827388df107872d92b405e"
+      },
+      "context/deterministic.json": {
+        "bytes": 127,
+        "sha256": "sha256:58a0ce0f6f2ce8c22d97a0b53f3c7de7b2197dd6782a5488704f08598acc849d"
+      },
+      "context/environment.json": {
+        "bytes": 121,
+        "sha256": "sha256:c2f7bee1f85cf61910ebcd755ca5ec5bea47ae63ac1e9bea3dc51e3d3a95c32e"
+      },
+      "context/fitting-key.json": {
+        "bytes": 111,
+        "sha256": "sha256:b94fad2265c6b446c2b4c7e6269846ba3339b370d089a222903f0b71d5fb9b5f"
+      },
+      "context/fitting-reading.json": {
+        "bytes": 119,
+        "sha256": "sha256:0d630d11cfb873f0317731bb50022e543a6f30685747e47d72910efdc6969c70"
+      },
+      "context/frame.json": {
+        "bytes": 127,
+        "sha256": "sha256:4541ed921c32fe1f53442b359203549209fa68f537e43d1a5b41dc8b8c84bac2"
+      },
+      "context/implementation.json": {
+        "bytes": 123,
+        "sha256": "sha256:e2ea285063946b3a59e93add1d07af7dd12e35e1fa0caf7cd6e1c14a9c79ad91"
+      },
+      "context/joint-event.json": {
+        "bytes": 113,
+        "sha256": "sha256:b0db05685cd800a7179c259409776c525324d6c7b8aa9ca2066141890feb1a7d"
+      },
+      "context/joint-law.json": {
+        "bytes": 108,
+        "sha256": "sha256:06ee674b431b9850c594e3edd8058065a8d3990f014d95f3679ba8fd3ffca112"
+      },
+      "context/marginal.json": {
+        "bytes": 112,
+        "sha256": "sha256:779ecc5f1b71194f59c67373248a76e21c72695b750a4011008f579adf6c4432"
+      },
+      "context/mesh.json": {
+        "bytes": 130,
+        "sha256": "sha256:2b9f60f685385b1e41f1c487a238767ffe7e19581fbd8ef1ea0889aa3cc41e3b"
+      },
+      "context/model.json": {
+        "bytes": 107,
+        "sha256": "sha256:83dd59d654e0896e1da16a8cd2fec606da9790ed8d3ab651428bf3f7b47a2e0c"
+      },
+      "context/observer-receipt.json": {
+        "bytes": 116,
+        "sha256": "sha256:206aee8cccae0645e5e3305e71e04da47210554602c8b572860c076385032f05"
+      },
+      "context/run-inputs.json": {
+        "bytes": 131,
+        "sha256": "sha256:30c00d3b07ddb937d62dc6ae18dc4970de21e21bb225418a38e79e27cc1ff771"
+      },
+      "context/shared-bed-key.json": {
+        "bytes": 128,
+        "sha256": "sha256:a4d448c4d010246f1b2a009f7e6e559b2b83eeb6b86b801ec13a71aad18c4bf1"
+      },
+      "context/target-map.json": {
+        "bytes": 121,
+        "sha256": "sha256:d64803bebaede364310ad6a26cccadb7bffe86a436c925c2fb106863c5af9b0c"
+      },
+      "context/water-instrument.json": {
+        "bytes": 107,
+        "sha256": "sha256:436f3e42378c1ffbfa7e6eaceb25336c7522f312a98337b60bb7f56984d5d838"
+      },
+      "context/workload.json": {
+        "bytes": 115,
+        "sha256": "sha256:00d71f1717bc964c87ebc9b1c02c6cf31e93533bc34c0b4c18d3bb3a088a27b7"
+      },
+      "controls/aliased-reading-release.json": {
+        "bytes": 2229,
+        "sha256": "sha256:ac0ea4e8b99ab1b72a1e189bb4aaa5d130b5585ef6c5404481f379452fe88d86"
+      },
+      "controls/calibration-alias-release.json": {
+        "bytes": 2228,
+        "sha256": "sha256:c860883317f30fc6642c3d6e80abb5062c79be3f264eebef151199ca06393e1e"
+      },
+      "controls/early-reading-release.json": {
+        "bytes": 2228,
+        "sha256": "sha256:ee03bed19c24d48dac28a697c30f3bf9ee0f96e4f47c1e7cb0a102a5c416b8fb"
+      },
+      "controls/early-run.json": {
+        "bytes": 1701,
+        "sha256": "sha256:e56ddc4e002c66628fd1ed6f85276ce0399e2792deaf7b1e085112c4ab077cd4"
+      },
+      "controls/fitting-key-partition.json": {
+        "bytes": 2564,
+        "sha256": "sha256:2661ff80125173ceb5a98ca63b1c42637ce99c27a6c620ba2d6789c2784a022c"
+      },
+      "controls/fitting-key-plan.json": {
+        "bytes": 2036,
+        "sha256": "sha256:a2ace2a479d1152cb91565be53fa70ef5a9d5105b6e0c8a6d4533e6a842d2023"
+      },
+      "controls/foreign-instrument-reading.json": {
+        "bytes": 1300,
+        "sha256": "sha256:2e06e22eedc780c89f185686e0887135fa6376be172603e292c67e47ec21fe0e"
+      },
+      "controls/foreign-law-calibration.json": {
+        "bytes": 1998,
+        "sha256": "sha256:13f73ec05492becf652ce3f110f0b33efedd8a7785a43238f6a2e1b7f69101a0"
+      },
+      "controls/foreign-support-reading.json": {
+        "bytes": 1300,
+        "sha256": "sha256:d9e9da9b2b05aa291958145a96e235c27bf6b74ad15420d8d309c1eef0b73100"
+      },
+      "controls/indefinite-calibration.json": {
+        "bytes": 1999,
+        "sha256": "sha256:c281ea7876d555d05d5b4e37762c1695d50293676a2a79c8053d4aba9965585c"
+      },
+      "controls/late-calibration.json": {
+        "bytes": 1999,
+        "sha256": "sha256:f455aca24b52ed233b62675ba156dd1493303698fbc26f6f6f2451786a85a09e"
+      },
+      "controls/late-reading.json": {
+        "bytes": 1301,
+        "sha256": "sha256:8a9cb7f64d32a52989835f9865b10d63b64043c42a091f809e57248a7af5aab4"
+      },
+      "controls/missing-event-method.json": {
+        "bytes": 1496,
+        "sha256": "sha256:c60b925395ca19aa5055569a16a4c8ec68afa3130b0623fa873bbdcd52a22342"
+      },
+      "controls/missing-event-plan.json": {
+        "bytes": 2036,
+        "sha256": "sha256:4e8e66a5821151e5e514937c9844319c07613a5be56a27d856a7bb27d83d179e"
+      },
+      "controls/missing-slot-release.json": {
+        "bytes": 2108,
+        "sha256": "sha256:050d8c7e2537c789abc0b542db02cc8d3f9121ba4f44b92b5683e03149c5ac51"
+      },
+      "controls/negative-tolerance-method.json": {
+        "bytes": 1594,
+        "sha256": "sha256:6f35c26b33e52ec47e2f3af4186bebe618c29cba96d000e1d39a3d94643a4c13"
+      },
+      "controls/negative-tolerance-plan.json": {
+        "bytes": 2036,
+        "sha256": "sha256:61ea846479608780fb3732d46f8692ebee8b3e71051f92444c0f8a0866efcd81"
+      },
+      "controls/nonclosing-area-plan.json": {
+        "bytes": 2036,
+        "sha256": "sha256:9ddf2dd4cf407e92a3d3fb144cbb3f0367b940579fd7c1e58f074c9bc1284747"
+      },
+      "controls/previous-reading-release.json": {
+        "bytes": 2228,
+        "sha256": "sha256:6c5c0fe599d23ee7d156f259aaa88474e1b519054cdc1711f4d21638b7837c85"
+      },
+      "controls/repeated-support-plan.json": {
+        "bytes": 2036,
+        "sha256": "sha256:bc1306fbc394c9518812a5271735e8cad9ad5031ae758e2058db94de18bc7195"
+      },
+      "controls/reversed-reading.json": {
+        "bytes": 1300,
+        "sha256": "sha256:d938912f1fc5d8a9627df9a571be48089cc22186151f6864e2e71d9ff7505acc"
+      },
+      "controls/reversed-signed-calibration.json": {
+        "bytes": 1999,
+        "sha256": "sha256:3b6c55e35d2ad8b4adda8a45a8a57e67c0ce769e0a0df0097bd26d5e3c5117e6"
+      },
+      "controls/unequal-loading-calibration.json": {
+        "bytes": 1999,
+        "sha256": "sha256:becaa74317d7012ab667f9046722381008efaaecc0510f1c7489eac0e39255b3"
+      },
+      "controls/wrong-unit-plan.json": {
+        "bytes": 2037,
+        "sha256": "sha256:8a0ec6bc02cbabc792124201b7f7810d1fe355415c6f5d952a11c8f6bc874edc"
+      },
+      "controls/zero-resolution-plan.json": {
+        "bytes": 2036,
+        "sha256": "sha256:0aadc5cb2fe03f4e37c758ea5cdff714f976fd1030155b45bc344b41bb6b0139"
+      },
+      "public/method.json": {
+        "bytes": 1593,
+        "sha256": "sha256:c4fe094a7f3982a2f931006b67ad8c1cb13ad76709b744645031fa660fdcc96f"
+      },
+      "public/partition.json": {
+        "bytes": 2564,
+        "sha256": "sha256:4fdd0e0f6680f094b37a28bf3812fd87e072a53d4e7c032eefac45fc509f0d01"
+      },
+      "public/plan.json": {
+        "bytes": 2036,
+        "sha256": "sha256:47c936ef0647813e9b3e5f4763f8ac4ee3ee5ea26bc341e60f1dd4af3bfe9e7a"
+      },
+      "public/prediction.json": {
+        "bytes": 1282,
+        "sha256": "sha256:0cfa26866409ebb5c03777bbaccac9de538fccf5000ab74fd2ba9889ce64bcf6"
+      },
+      "public/release.json": {
+        "bytes": 2229,
+        "sha256": "sha256:80881c4b38411ca89ca42d0c59353ee2bbdf9741e1b3c73e6eab2103079387da"
+      },
+      "public/run.json": {
+        "bytes": 1701,
+        "sha256": "sha256:74f23eed1faa30304c8c3c3cb7511562eaf9e4ac576abe2f605df4a4883363c0"
+      },
+      "released/beta-bed.json": {
+        "bytes": 1298,
+        "sha256": "sha256:754c7df01356a067aab9edded1f454b85ded2113ba79c7b334d4e425303be067"
+      },
+      "released/dry-water.json": {
+        "bytes": 1274,
+        "sha256": "sha256:d03f095bd3c60c8002b4da297b9d48ed75f96f344eec385b38a25832e20a23fa"
+      },
+      "released/shared-bed.json": {
+        "bytes": 1395,
+        "sha256": "sha256:2b7adf6bd3f9d4d4500ad2ba0915541b0f0b7f190b517f9c2bffa20e11722111"
+      },
+      "released/wet-water.json": {
+        "bytes": 1300,
+        "sha256": "sha256:84577b0fdd25a3558b8a6ba7c6447a03851953ab4ed5c9717b217c1cc0d6a648"
+      }
+    },
+    "whole_suite": {
+      "candidate": "443d565b1c688fbe3cb105cf4da4adcc966b2c70",
+      "status": "queued"
+    }
   },
   "measured_patch_extent": {
     "audit": {
