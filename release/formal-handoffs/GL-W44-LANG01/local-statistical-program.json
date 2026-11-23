@@ -1,12 +1,13 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-INFERENCE-CHANGE-02"
+      "GL-W44-LANG01-INFERENCE-CHANGE-02",
+      "GL-W44-LANG01-INFERENCE-CHANGE-03"
     ],
-    "exit_evidence": "A finite-run certificate bounds the requested conditional query under exact proposal support and separately checked approximation witnesses.",
-    "procedure": "Require a normalized positive proposal wherever the exact conditioned target has positive weight, prove exact correction, and attach finite-run numerator, denominator and numeric error to the exact query.",
-    "source": "lean/GeoLean/Statistics/FiniteConditioningProposal.lean",
-    "task": "GL-W44-LANG01-INFERENCE-CHANGE-03"
+    "exit_evidence": "Independent rational arithmetic distinguishes the full posterior, a summary that discards the observation, uniform marginal ranks from the wrong sampler, and the complete-support corrected estimate.",
+    "procedure": "Compute exact full, summary and tolerance probabilities for an informative binary table. Enumerate marginal rank outcomes when a wrong sampler returns the prior. Prove a truncated mode is impossible under the selected proposal and reproduce the finite numerical bound.",
+    "source": "tests/lean/accept/FiniteConditioning.lean",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-04"
   },
   "fixed_and_stopped_continuous_originals": {
     "audit": {
@@ -175,6 +176,47 @@
     "statement": "Finite normalized nonnegative joint masses condition on an exact observation, exact summary preimage or declared discrepancy neighborhood. Positive selected evidence is required for construction. Every conditional query is the exact joint-event mass divided by the event evidence, and the exact posterior masses sum to one. Zero tolerance is admitted as a distinct legal request whose event can coincide with an exact summary.",
     "task": "GL-W44-LANG01-INFERENCE-CHANGE-02"
   },
+  "inference_finite_proposal_and_error": {
+    "audit": {
+      "GeoLean.Statistics.FiniteConditioning.Proposal.corrects_atom": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.FiniteConditioning.Proposal.exact_posterior": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.FiniteConditioning.RunEstimate.covers": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "8f58f9f8584e2aef4fd2a4b18a07d4894e5b4e3e",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44FiniteConditioningProposal.olean PROJECT/lean/GeoLean/Statistics/FiniteConditioningProposal.lean",
+    "compiled_object_sha256": "sha256:290540f98d68137651945f622623cfd39698200230e4455df012f29d889fa4eb",
+    "depends_on": [
+      "GL-W44-LANG01-INFERENCE-CHANGE-02"
+    ],
+    "source": "lean/GeoLean/Statistics/FiniteConditioningProposal.lean",
+    "source_sha256": "sha256:3f60feaec2543587b54950a2df4d1d5f6da2b9c6eb282f053c017cbaf98fdfb1",
+    "statement": "A normalized nonnegative proposal must assign positive mass to each positive conditioned atom. The exact correction preserves every atom, the conditional normalizer and query ratio. Separate finite numerator and denominator errors and an independently warranted numeric error bound the reported value. The positive denominator floor prevents a false finite certificate. Actual producer execution and its original warrants remain external premises.",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-03"
+  },
   "inference_scope": {
     "base_revision": "290e8ad1bb149f0db2ca4705f19a5c2a11cd5b45",
     "depends_on": [
@@ -244,7 +286,8 @@
       },
       {
         "depends_on": [
-          "GL-W44-LANG01-INFERENCE-CHANGE-02"
+          "GL-W44-LANG01-INFERENCE-CHANGE-02",
+          "GL-W44-LANG01-INFERENCE-CHANGE-03"
         ],
         "execute": "Compute a two-state observation model, its different constant-summary target and a rank-calibrated prior-return baseline. Enumerate the randomized tie and rank law independently, then prove the wrong conditional result even when the rank counts pass.",
         "exit": "The analytical test has explicit full and summary posteriors and a uniform-rank counterexample to diagnostic authority.",

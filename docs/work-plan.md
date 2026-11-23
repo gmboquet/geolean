@@ -2285,8 +2285,12 @@ formal consumers and preserve original theorem statements and provenance.
   The exact finite joint law gives separately normalized posterior
   queries for the chosen observation, summary preimage or tolerance.
 - `GL-W44-LANG01-INFERENCE-CHANGE-03` uses INFERENCE-CHANGE-02.
-  Prove importance correction on complete target support and carry
-  original finite-run, denominator and numeric error allowances.
+  The proposal correction preserves every positive target atom, and
+  the finite numerator, denominator and numeric errors bound the
+  reported query under the original warrants.
+- `GL-W44-LANG01-INFERENCE-CHANGE-04` uses INFERENCE-CHANGE-02 and
+  INFERENCE-CHANGE-03. Enumerate the exact binary posterior, the
+  lossy summary and the prior-return rank counterexample.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
