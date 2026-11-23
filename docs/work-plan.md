@@ -2341,9 +2341,12 @@ formal consumers and preserve original theorem statements and provenance.
   Seven original results retain supported and protected predictive
   outcomes, signed dependent pooling, and four hypothesis verdicts.
   Thirteen controls reject changed roles, risk and authority.
-- `GL-W44-LANG01-INFERENCE-CHANGE-18` uses INFERENCE-CHANGE-15. Verify
-  the original met, adverse and unresolved optimization results and
-  exact fixed, adaptive and declined streaming evidence.
+- `GL-W44-LANG01-INFERENCE-CHANGE-18` uses INFERENCE-CHANGE-15. Seven
+  original optimization and streaming results retain direction, cutoff,
+  lawful stopping and declined issuance. Twelve substitutions are refused.
+- `GL-W44-LANG01-INFERENCE-LOCAL-AUDIT` uses INFERENCE-CHANGE-16 through
+  INFERENCE-CHANGE-18. Pin exact original inputs, reference outputs,
+  kernel proofs and typed refusals across every admitted family.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

@@ -3551,8 +3551,8 @@
     "lean/GeoLeanExamples/Statistical.lean": {
       "source": "scicert/proofs/Examples/Statistical.lean",
       "upstream_sha256": "5598aa5265c381830a888f8b9e622a8e2b65e901fedb6239d1fa5e1afc3ead12",
-      "standalone_sha256": "09262c8428b01db121d4741fd8b43b4859c05bca276f9ad863a5bf37f6c42a89",
-      "adaptation": "Build the standalone continuous bounded-IID and power-law rare-event reference modules with the statistical examples. Also build the continuous predictable-variance stopping reference. Build the continuous shared-score split-conformal reference with the statistical examples. Build the complete-execution shifted continuous reference."
+      "standalone_sha256": "187f8662b38f7d635cc0b2a13990118803c1d060f8a92b8639bc587b0dfb4e7e",
+      "adaptation": "Build the standalone continuous bounded-IID and power-law rare-event reference modules with the statistical examples. Also build the continuous predictable-variance stopping reference. Build the continuous shared-score split-conformal reference with the statistical examples. Build the complete-execution shifted continuous reference. Share typed statistical program reference traces with the streaming result fixtures."
     },
     "lean/GeoLeanExamples/Wire/Graph/GenerationTests.lean": {
       "source": "research/semantic-bridge/reference-graph/GenerationTests.lean",
