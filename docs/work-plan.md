@@ -2666,8 +2666,9 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-SCI01-CHANGE-06` uses GL-W45-SCI01-CHANGE-05. Sixteen
   typed controls reject changed target, priors, chronology modes, selected
   witnesses, normalized order results and missing original predecessors.
-- `GL-W45-SCI01-LOCAL-AUDIT` uses GL-W45-SCI01-CHANGE-06. Verify
-  the exact source closure, independent arithmetic and standalone suite.
+- `GL-W45-SCI01-LOCAL-AUDIT` uses GL-W45-SCI01-CHANGE-06. Pin 45
+  original paths, covering 43 distinct byte contents. Recompute all 12
+  conditional rows. The standalone suite is running.
 
 - `GL-W45-SCI01-APPROXIMATION-ARITHMETIC` uses GL-W45-SCI01-CHANGE-01.
   Exact examples cover positive, certain zero and unresolved normalizers,
