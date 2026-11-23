@@ -2513,8 +2513,8 @@
     "lean/GeoLean/UQ/CoupledPosteriorCanonical.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorCanonical.lean",
       "upstream_sha256": "572a89cc235ef4ba09bfaec6d1ff12077e91dad3e5748d518fdd96237d6fa5a7",
-      "standalone_sha256": "415ee1f3e038acb95786ab4d472c079c8f346cc6ca93b9896945c1211e94a286",
-      "adaptation": "Use the pinned Lean Boolean conjunction equivalence."
+      "standalone_sha256": "1e370b9b92ae52057ada3c0d85a08c727ee05301534b46b5ca65dc1abd58486f",
+      "adaptation": "Use the pinned Lean Boolean conjunction equivalence. Preserve uniquely selected calibrated instruments by their exact registered names."
     },
     "lean/GeoLean/UQ/CoupledPosteriorDomain.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorDomain.lean",
@@ -2529,14 +2529,14 @@
     "lean/GeoLean/UQ/CoupledPosteriorOriginals.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorOriginals.lean",
       "upstream_sha256": "c1042a59026957954afe84ec97e579237aa4e826965cd745f27e4a3a748a929a",
-      "standalone_sha256": "dc0080441742e2d24ddb1b11297bf8c03f338ee6aca5af40603d0d89479be5e7",
-      "adaptation": "Use the pinned Lean Boolean conjunction equivalence. Keep exact clock-domain indices and calibrated source witnesses in the registered order predicates."
+      "standalone_sha256": "0be47545470ff1cbdbf207771bdf48fcb64a80c0b2e3c9a6193a5e5adf06fc52",
+      "adaptation": "Use the pinned Lean Boolean conjunction equivalence. Keep exact clock-domain indices and calibrated source witnesses in the registered order predicates. Prove admissible chart dimension directly from the original guard."
     },
     "lean/GeoLean/UQ/CoupledPosteriorPhysicalMixture.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorPhysicalMixture.lean",
       "upstream_sha256": "f9095a1b3a27bb290b4111cf05e57d4c9f5f2799ec018f5e4ea07aff71b61c07",
-      "standalone_sha256": "fe8f7f0ba6ed81b4b7bab90eda15a277982f53cc73e03b6811d3b9e52c53c05d",
-      "adaptation": "Use the pinned Lean Boolean conjunction equivalence."
+      "standalone_sha256": "992d01df8515df1cfaca269d5b7c035f6cb4d1198748292c2fa056a535a8909a",
+      "adaptation": "Use the pinned Lean Boolean conjunction equivalence. Use the original chart-dimension result in the mixture proof."
     },
     "lean/GeoLean/UQ/CoupledPosteriorPhysicalMoments.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorPhysicalMoments.lean",
@@ -2546,8 +2546,8 @@
     "lean/GeoLean/UQ/CoupledPosteriorPhysicalOrder.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorPhysicalOrder.lean",
       "upstream_sha256": "01ecf7960dd71e114907dbadf5c75cc9f48ca817fdb88f87cbd5ee3ece8babb2",
-      "standalone_sha256": "325f9bcf8c6d26c92d08abcaf89f957bd67d8c1d99d5fe59b88ac9f8a168b5be",
-      "adaptation": "Use the pinned Lean Boolean conjunction equivalence."
+      "standalone_sha256": "12209e07adc88121c975bd531e0aac935967be5c223e108957d6941b15a1b94a",
+      "adaptation": "Use the pinned Lean Boolean conjunction equivalence. Use the same original chart-dimension result in the clock-order proof."
     },
     "lean/GeoLean/UQ/CoupledPosteriorPredictive.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledPosteriorPredictive.lean",

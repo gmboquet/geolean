@@ -345,8 +345,7 @@ theorem reconstructed_physical_order {n request physicalModel wrapperPin targetI
     (checked : s.worldOrderChecks (requestWorld request recover) = true) :
     s.physicalOrderSound (requestWorld request recover) := by
   have dimension : n = 1 ∨ n = 2 := by
-    by_contra bad
-    simp [reconstruct,bad] at parsed
+    exact CoupledPosteriorOriginals.reconstruct_dimension parsed
   exact s.physical_order_sound _ dimension (original_roster_of_reconstruct parsed) geometry weights checked
 
 #print axioms original_selection

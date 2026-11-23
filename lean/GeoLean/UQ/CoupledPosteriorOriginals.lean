@@ -342,6 +342,15 @@ def reconstruct {n : Nat} (request physicalModel : Value) (wrapperPin targetId :
   let priors ← CalibratedPosteriorStudy.namedPriors (roster.map Prod.fst) (← field? q "history_priors")
   return ⟨worlds,priors,withheld,(lo,hi),steps,order⟩
 
+theorem reconstruct_dimension {n : ℕ} {request physicalModel : Value} {wrapperPin targetId : String}
+    {recover : Value → String → String → Option (World n)} {checked : Reconstruction}
+    (accepted : reconstruct request physicalModel wrapperPin targetId recover = some checked) :
+    n = 1 ∨ n = 2 := by
+  unfold reconstruct at accepted
+  obtain ⟨_, admitted, _⟩ := Option.bind_eq_some_iff.mp accepted
+  by_contra unsupported
+  simp [guard, unsupported] at admitted
+
 def Reconstruction.study (s : Reconstruction) : CalibratedPosteriorStudy.Study WorldIntegrals :=
   ⟨s.worlds, WorldIntegrals.name, WorldIntegrals.integral, s.priors, s.withheld,s.order.isSome⟩
 
