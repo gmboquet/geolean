@@ -1,4 +1,5 @@
-import GeoLean.Validation.AssemblageObservationLineage
+import GeoLean.Validation.AssemblageSpecimenAncestry
+import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
 
@@ -6,6 +7,7 @@ open GeoLean.General.AssemblageLikelihoodSource
 open GeoLean.Validation.AssemblageObservation
 open GeoLean.Validation.SharedBiasOriginals (Document)
 open GeoLean.General (SourceIndex)
+open Lean (Json toJson)
 
 private def paths : List TaphonomicPath := [
   ⟨1, 1, [.positive, .negative], 1 / 2, 1 / 4⟩,
@@ -275,9 +277,49 @@ private inductive LineageControl
 private inductive LineageResult
   | admitted (roles : List ObservationRole) (withheldFamilies : List String)
   | rejected (reason : LineageFailure)
+  | ancestryAdmitted (n : ℕ)
+  | ancestryRejected (reason : AncestryFailure)
   deriving DecidableEq
 
-private def lineageReplay (check : LineageControl) : Option LineageResult := do
+private inductive AncestryControl
+  | exact
+  | specimen
+  | crop
+  | site
+  | exposed
+  | missing
+  | reordered
+  | foreignRegister
+  | staleWarrant
+  deriving DecidableEq
+
+private def pinValue (source : SourceIndex) : Json :=
+  Json.mkObj [("sha256", .str source.digest), ("bytes", toJson source.bytes)]
+
+private def ancestryRoot (tag : String) : SourceIndex :=
+  ⟨"sha256:fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff" ++ tag, 1⟩
+
+private def ancestryEntry (originals : AcquisitionOriginals) (sample family : String)
+    (specimen imageParent site : SourceIndex) : Json :=
+  Json.mkObj [("acquisition", pinValue originals.acquisition.measured), ("genealogy", pinValue originals.genealogy.measured),
+    ("sample", .str sample), ("family", .str family), ("specimen", pinValue specimen),
+    ("image_parent", pinValue imageParent), ("site", pinValue site)]
+
+private def ancestryOriginal (fitting held : AcquisitionOriginals) (check : AncestryControl) : Document :=
+  let prior := ancestryEntry fitting "fit-specimen" "fit-deposit"
+    (ancestryRoot "1") (ancestryRoot "2") (ancestryRoot "3")
+  let withheld := ancestryEntry held "held-specimen" "held-deposit"
+    (ancestryRoot (if check = .specimen then "1" else "4"))
+    (ancestryRoot (if check = .crop then "2" else "5"))
+    (ancestryRoot (if check = .site then "3" else "6"))
+  let entries := if check = .missing then #[prior] else if check = .reordered then #[withheld, prior] else #[prior, withheld]
+  let register := if check = .foreignRegister then ancestryRoot "a" else (measured "f" (registerOriginal "withheld")).measured
+  let exposed := if check = .exposed then #[pinValue (ancestryRoot "5")] else #[]
+  measured "0" (Json.mkObj [("format", .str "geolean-assemblage-specimen-ancestry/1"),
+    ("register", pinValue register), ("entries", .arr entries), ("exposed_roots", .arr exposed)]).compress
+
+private def lineageReplay (check : LineageControl) (ancestry : Option AncestryControl := none) :
+    Option LineageResult := do
   let heldText := acquisitionOriginal "positive"
   let held : AcquisitionOriginals := ⟨measured "6" heldText, measured "7" "held specimen genealogy"⟩
   let fittingGenealogy := match check with
@@ -305,7 +347,14 @@ private def lineageReplay (check : LineageControl) : Option LineageResult := do
       match checkObservationLineage selected originals exposure with
       | .error reason => return LineageResult.rejected reason
       | .ok checked =>
-        return .admitted (checked.checked.rows.map fun row => row.record.role) (withheldFamilies checked.checked.rows)
+        match ancestry with
+        | none => return .admitted (checked.checked.rows.map fun row => row.record.role) (withheldFamilies checked.checked.rows)
+        | some scenario =>
+          let source := ancestryOriginal fitting held scenario
+          let original := if scenario = .staleWarrant then {source with contents := []} else source
+          match checkSpecimenAncestry checked source.measured original with
+          | .error reason => return .ancestryRejected reason
+          | .ok warrant => return .ancestryAdmitted warrant.decoded.val.entries.length
   result.toOption.join
 
 #guard decide (lineageReplay .exact = some (.admitted [.fit, .withheld] ["held-deposit"]))
@@ -316,6 +365,15 @@ private def lineageReplay (check : LineageControl) : Option LineageResult := do
 #guard decide (lineageReplay .changedActiveReading = some (.rejected .activeAcquisitionMismatch))
 #guard decide (lineageReplay .exposedSource = some (.rejected .withheldSourceExposure))
 #guard decide (lineageReplay .exposedFamily = some (.rejected .withheldFamilyExposure))
+#guard decide (lineageReplay .exact (some .exact) = some (.ancestryAdmitted 2))
+#guard decide (lineageReplay .exact (some .specimen) = some (.ancestryRejected .sharedRoot))
+#guard decide (lineageReplay .exact (some .crop) = some (.ancestryRejected .sharedRoot))
+#guard decide (lineageReplay .exact (some .site) = some (.ancestryRejected .sharedRoot))
+#guard decide (lineageReplay .exact (some .exposed) = some (.ancestryRejected .sharedRoot))
+#guard decide (lineageReplay .exact (some .missing) = some (.ancestryRejected .rosterMismatch))
+#guard decide (lineageReplay .exact (some .reordered) = some (.ancestryRejected (.lineageMismatch "fit-specimen")))
+#guard decide (lineageReplay .exact (some .foreignRegister) = some (.ancestryRejected .registerMismatch))
+#guard decide (lineageReplay .exact (some .staleWarrant) = some (.ancestryRejected .originalMismatch))
 
 #print axioms callsMatch_exact
 #print axioms observed_unreported
@@ -347,5 +405,7 @@ private def lineageReplay (check : LineageControl) : Option LineageResult := do
 #print axioms RegisteredAcquisition.exact_source
 #print axioms CheckedObservationLineage.withheld_disjoint
 #print axioms CheckedObservationLineage.active_enrolled
+#print axioms CheckedSpecimenAncestry.withheld_roots_disjoint
+#print axioms CheckedSpecimenAncestry.original_roster
 
 end GeoLean.AssemblageObservationCoarseningFixture
