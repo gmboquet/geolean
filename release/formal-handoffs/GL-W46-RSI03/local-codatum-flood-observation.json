@@ -56,12 +56,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI03-CHANGE-12"
+      "GL-W46-RSI03-CHANGE-13"
     ],
-    "exit_evidence": "Complete calibrated patch roster and one exact original conditional family risk, with deterministic bounds remaining explicit.",
-    "procedure": "Reopen the selected prospective survey method and verify all calibrated conditional patch warrants use its exact original law, complete event set and allocated risk. Retain the registered depth and extent comparisons.",
-    "source": "lean/GeoLean/Validation/CoDatumFloodMethod.lean",
-    "task": "GL-W46-RSI03-CHANGE-13"
+    "exit_evidence": "Named conditional joint coverage for the exact nominated residual band family.",
+    "procedure": "Prove the signed residual bands for all calibrated patches hold on the joint success event under the matching original law and per-warrant interpretation. Use the existing dependence-aware union risk with each original event charged once.",
+    "source": "lean/GeoLean/Validation/CoDatumFloodRisk.lean",
+    "task": "GL-W46-RSI03-CHANGE-14"
   },
   "domain_extent": {
     "audit": {
@@ -361,6 +361,29 @@
     "source_sha256": "sha256:7ea137c7d2bc249f2d49de5524f03292c81918e99e2500a3a3e99fc5306ff0dc",
     "statement": "If both original elevations share the exact additive datum offset, the water-minus-bed contrast cancels it and retains the signed residual contrast. Separately warranted observed and contrast-error endpoints yield the physical depth enclosure through a monotone positive-part operator.",
     "task": "GL-W46-RSI03-CHANGE-01"
+  },
+  "survey_method": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.CalibrationBatch.complete": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e15d3d477bad6e0c36dfa6ccbf90d8090d8c4c71",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CoDatumFloodMethod.olean PROJECT/lean/GeoLean/Validation/CoDatumFloodMethod.lean",
+    "compiled_object_sha256": "sha256:273b807e8ef86d666d8f8de3c25ad9513aec78cc62399a8d53c13f1fb5a9ad52",
+    "depends_on": [
+      "GL-W46-RSI03-CHANGE-12"
+    ],
+    "source": "lean/GeoLean/Validation/CoDatumFloodMethod.lean",
+    "source_sha256": "sha256:f98f98ff7b2343b407e5ee2dbbe27e8a88e4f1390bd64d4cbf66f46e57250ba1",
+    "statement": "The original prospective method gives one criterion per named depth target and the exact extent tolerance. A checked calibration batch retains every ordered patch calibration. Conditional signed error warrants must match the declared family law, exact event roster and matching marginal sources.",
+    "task": "GL-W46-RSI03-CHANGE-13"
   },
   "task": "GL-W46-RSI03-SCOPE"
 }
