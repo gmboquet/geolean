@@ -595,6 +595,17 @@ formal consumers and preserve original theorem statements and provenance.
   through CHANGE-88. The scoped audit records five source and carrier
   theorems and 25 fixture checks. Publication requires exact installed
   request correspondence and compatibility with the W04 handoff.
+- `GL-W38-A01-CHANGE-90` depends on CHANGE-89. It connects both
+  versioned declarations to bounded original bytes. Admission is
+  equivalent to the exact source byte count, admissible grammar and
+  successful typing of the original vector or tensor declaration.
+- `GL-W38-A01-CHANGE-91` depends on CHANGE-90. The original
+  three-coordinate vector and two-by-three tensor contract to
+  `(10, 13)`. The same fixture rejects a wrong source byte count or
+  insufficient byte budget. Changing the tensor's column frame
+  preserves a valid declaration and prevents contraction with the
+  original vector.
+  [Named vector and tensor byte replay](../release/formal-handoffs/GL-W38-A01/local-named-vector-tensor-bytes.json)
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
@@ -799,6 +810,10 @@ formal consumers and preserve original theorem statements and provenance.
   CHANGE-38. The local audit matches 21 original constructor rows and
   150 resolved names. Publication requires exact candidate-source
   matching and compatibility with the W04 handoff.
+- `GL-W38-A04-CHANGE-40` depends on CHANGE-39 and
+  `GL-W38-A01-CHANGE-91`. The vector and tensor rows include both
+  original-byte decoders and their exact typing proofs. The compiled
+  matrix matches all 156 names across the 21 rows.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)
