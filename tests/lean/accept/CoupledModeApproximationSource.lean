@@ -494,6 +494,142 @@ theorem frozen_width_is_adverse_even_with_sufficient_coverage :
     (evaluate wholeEarly.criterion observed).coverage = .met ∧
       (evaluate wholeEarly.criterion observed).forwardPrecision = .adverse := by decide +kernel
 
+private def refusesPacket (request report : List UInt8) (measured : PilotUtilitySource.Pins)
+    (selected : PilotUtilitySource.Registration) (expected : PilotUtilitySource.Failure) : Bool :=
+  match PilotUtilitySource.replay ⟨request, report, measured⟩ measured selected limits 256 with
+  | .ok _ => false
+  | .error actual => decide (actual = expected)
+
+private def refusesBoundRow (report : List UInt8) (index : SourceIndex) (key : CoupledModeApproximationBatch.Key)
+    (expected : PilotUtilityEvidence.Failure) : Bool :=
+  (do
+    let measured := { pilotPins with report := index }
+    let parsed ← (PilotUtilitySource.replay { pilotOriginals with report, measured } measured approval limits 256).toOption
+    let published ← parsed.report.val.rows.head?
+    let chronology ← selectedInverse
+    let inverse ← (CoupledModeApproximationSource.replay chronology.source chronology.pins chronology.limits chronology.bits
+      chronology.lookup chronology.rows chronology.tables).toOption
+    let entry ← inverse.entries.find? fun (row : CoupledModeApproximationBatch.Entry) => decide (row.key = key)
+    let risk ← (PilotBranchEvidence.replayRisk earlyBranch earlyRisk limits).toOption
+    match PilotUtilityEvidence.replayRow risk.risk nearEarly published forwardDocuments 256 chronology entry with
+    | .ok _ => some false
+    | .error actual => some (decide (actual = expected))).getD false
+
+private def rejectsOmission (branchLayer : Bool) : Bool :=
+  (do
+    let parsed ← (PilotUtilitySource.replay pilotOriginals pilotPins approval limits 256).toOption
+    let early ← replayPublishedBranch earlyBranch earlyRisk (approval.rows.take 2) (parsed.report.val.rows.take 2)
+    if branchLayer then
+      match PilotUtilityEvidence.checkBranch early.risk (early.rows.drop 1) with
+      | .error (.branchRejected .roleRosterMismatch) => some true
+      | _ => some false
+    else
+      match PilotUtilityEvidence.check parsed [early] with
+      | .error .branchRosterMismatch => some true
+      | _ => some false).getD false
+
+-- malformed-request
+#guard refusesPacket
+  (raw (include_str "../../fixtures/pilot_uncertainty_utility/controls/malformed-request/request.json"))
+  (raw (include_str "../../fixtures/pilot_uncertainty_utility/controls/malformed-request/report.json"))
+  ⟨⟨"sha256:a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c", 2⟩, ⟨"sha256:5f22cb01ceb2e136423edec2b58079c64a4be0f9508abe7ea8083532013cbfca", 2386⟩⟩
+  approval
+  .requestRejected
+
+-- relaxed-after-publication
+#guard refusesPacket
+  (raw (include_str "../../fixtures/pilot_uncertainty_utility/controls/relaxed-after-publication/request.json"))
+  (raw (include_str "../../fixtures/pilot_uncertainty_utility/controls/relaxed-after-publication/report.json"))
+  ⟨⟨"sha256:2b1db5d09fe289efe2bbafd2743e73abdc6095f9b41d753ecb2f92fa13c01ead", 8327⟩, ⟨"sha256:a6f029ce680cd3ea22dc2f8aaa2530db0d557b834126851d774107ab692c475e", 2389⟩⟩
+  approval
+  .selectionMismatch
+
+-- duplicated-branch
+#guard refusesPacket
+  (raw (include_str "../../fixtures/pilot_uncertainty_utility/controls/duplicated-branch/request.json"))
+  (raw (include_str "../../fixtures/pilot_uncertainty_utility/controls/duplicated-branch/report.json"))
+  ⟨⟨"sha256:3ba510a3856bfa0740d2c33f92fa9d157f7d28efc042c97da644d7a7157b60a6", 8826⟩, ⟨"sha256:33f7a2ddfd17d878a5366fdbb87f81fa2075f2c263ef54e4533ae0f0136bfc86", 2389⟩⟩
+  { approval with branches := [earlyBranch, earlyBranch, lateBranch] }
+  .branchRosterMismatch
+
+-- missing-alternative
+#guard refusesPacket
+  pilotOriginals.request
+  (raw (include_str "../../fixtures/pilot_uncertainty_utility/controls/missing-alternative/report.json"))
+  { pilotPins with report := ⟨"sha256:68d86be7a4170bef3941e7bd2a2ee9b1c3e921bad9f57c1a12ebd54091594909", 1656⟩ }
+  approval
+  .countMismatch
+
+-- swapped-scale-rows
+#guard refusesPacket
+  pilotOriginals.request
+  (raw (include_str "../../fixtures/pilot_uncertainty_utility/controls/swapped-scale-rows/report.json"))
+  { pilotPins with report := ⟨"sha256:13ebe019509e76fd9451fc644f44bc171cff09eac88fe50754a45f1cb1353dc7", 2389⟩ }
+  approval
+  (.rowRejected .invalidRow)
+
+-- forged-width-pass
+#guard refusesPacket
+  pilotOriginals.request
+  (raw (include_str "../../fixtures/pilot_uncertainty_utility/controls/forged-width-pass/report.json"))
+  { pilotPins with report := ⟨"sha256:4c88c61181a795967e15fd7170daee33c41a26d0a4a301ffec3c86cb1ba53eda", 2385⟩ }
+  approval
+  .decisionMismatch
+
+-- forged-family-pass
+#guard refusesPacket
+  pilotOriginals.request
+  (raw (include_str "../../fixtures/pilot_uncertainty_utility/controls/forged-family-pass/report.json"))
+  { pilotPins with report := ⟨"sha256:194478d22c33c7c226b2929d473a16089a58282eac20a3179f5f762255d73f3a", 2385⟩ }
+  approval
+  .summaryMismatch
+
+-- foreign-request
+#guard refusesPacket
+  pilotOriginals.request
+  (raw (include_str "../../fixtures/pilot_uncertainty_utility/controls/foreign-request/report.json"))
+  { pilotPins with report := ⟨"sha256:d068465c70fb4fd48f510ad017fcfc1dcb2a182b193f96393ec9ab63c431153f", 2389⟩ }
+  approval
+  .reportRequestMismatch
+
+-- invented-forward-interval
+#guard refusesBoundRow
+  (raw (include_str "../../fixtures/pilot_uncertainty_utility/controls/invented-forward-interval/report.json"))
+  ⟨"sha256:91a8b83cd82b12a681fdeac53428c8e479fcfa9b4e32f20571977e17b11d3585", 2393⟩
+  (PilotInversePrecision.expectedKey nearEarly.criterion.scope)
+  (.forwardRejected .intervalMismatch)
+
+-- invented-shared-coverage
+#guard refusesBoundRow
+  (raw (include_str "../../fixtures/pilot_uncertainty_utility/controls/invented-shared-coverage/report.json"))
+  ⟨"sha256:8cd169dcea0eb5e118fb9a8faee11ed99c811d055585354264379fe5a8d7bca9", 2388⟩
+  (PilotInversePrecision.expectedKey nearEarly.criterion.scope)
+  (.forwardRejected .coverageMismatch)
+
+-- invented-mode-probability
+#guard refusesBoundRow
+  (raw (include_str "../../fixtures/pilot_uncertainty_utility/controls/invented-mode-probability/report.json"))
+  ⟨"sha256:08384914d85273085ac9cafc8f34a3d1b866265c6db8b000d3edfe5b64b3067a", 2389⟩
+  (PilotInversePrecision.expectedKey nearEarly.criterion.scope)
+  (.inverseRejected .precisionBandMismatch)
+
+-- hidden-inverse-alternative
+#guard refusesBoundRow
+  (raw (include_str "../../fixtures/pilot_uncertainty_utility/controls/hidden-inverse-alternative/report.json"))
+  ⟨"sha256:97b8b1f54f07ecea48592ed47eeeabf55ed97739b75a040c4c06ba81ede8bffc", 2390⟩
+  (PilotInversePrecision.expectedKey nearEarly.criterion.scope)
+  (.inverseRejected .precisionBandMismatch)
+
+-- foreign-signed-clock-direction
+#guard refusesBoundRow pilotOriginals.report pilotPins.report
+  ⟨"equal-prior", "early", .after⟩ (.inverseRejected .orderScopeMismatch)
+
+-- omitted-selected-branch-proof
+#guard rejectsOmission false
+
+-- omitted-shared-forward-member
+#guard rejectsOmission true
+
 end PilotUtility
 
 #print axioms PilotUtility.frozen_width_is_adverse_even_with_sufficient_coverage
