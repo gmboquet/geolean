@@ -1,0 +1,90 @@
+{
+  "format": "scicert-implementation-task-handoff/1",
+  "task_id": "E2E-FORWARD-UQ-MAP",
+  "owner": "PP06",
+  "phase": "prepare",
+  "prerequisite": "W45-E2E01-SCOPE",
+  "study_plan": "docs/completion-plan.md",
+  "branch": "forward_uq",
+  "target": "registered_continuum_fem_qoi",
+  "history_order": ["history_gradual", "history_pulsed"],
+  "report_format": "scicert-e2e-registered-fem-forward-uq/1",
+  "producer": {
+    "path": "scicert/evidence/e2e_model_targets.py",
+    "function": "registered_forward_uq",
+    "stage": "examples/e2e_geoscience/run.py::_stage_forward_uq",
+    "inputs_in_order": ["source", "execution", ["registration", "affine_source"]]
+  },
+  "source_roles": {
+    "source": {
+      "publication_path": "source-protocol.json",
+      "publisher": "W52-E2E01-HANDOFF",
+      "status": "PENDING_REGISTERED_CANDIDATE_SOURCE",
+      "base": {
+        "path": "examples/e2e_geoscience/protocol.json",
+        "sha256": "sha256:43a471fef5d10b04bacbb1bd4b4f92008f435af66db4b3c06f15d291d0c329fe"
+      }
+    },
+    "execution": {
+      "publication_path": "execution-protocol.json",
+      "publisher": "W52-E2E01-HANDOFF",
+      "status": "PENDING_CANDIDATE_EXECUTION_COPY"
+    },
+    "numerical": {
+      "publication_path": "numerical_result.json",
+      "publisher": "E2E-SOLVER-FEM-PUBLISH-INPUTS",
+      "format": "scicert-e2e-two-cell-numerics-result/0.1",
+      "status": "PENDING_CANDIDATE_BYTES"
+    },
+    "request": {
+      "publication_path": "numerical_request.json",
+      "publisher": "E2E-SOLVER-FEM-PUBLISH-INPUTS",
+      "status": "PENDING_SEPARATE_FEM_REQUEST_BYTES"
+    },
+    "registration": {
+      "publication_path": "inputs/upstream-fem-forcing.json",
+      "publisher": "E2E-COUPLED-DYNAMICS-PUBLISH-INPUTS",
+      "format": "scicert-e2e-upstream-fem-forcing/2",
+      "available_original": {
+        "path": "examples/e2e_geoscience/data/upstream_fem_sampling.json",
+        "bytes": 473,
+        "sha256": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+      }
+    },
+    "publication": {
+      "publication_path": "forward_uq.json",
+      "publisher": "E2E-FORWARD-UQ-PUBLISH-INPUTS",
+      "status": "PENDING_CANDIDATE_BYTES"
+    }
+  },
+  "producer_only_inputs": {
+    "affine_source": {
+      "path": "examples/e2e_geoscience/data/affine_source.json",
+      "bytes": 993,
+      "sha256": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3"
+    },
+    "dyadic_alignment": {
+      "path": "examples/e2e_geoscience/data/shared_bp_age_alignment.json",
+      "bytes": 1617,
+      "sha256": "sha256:bcd39ec20e88e865a78dfe7d303c724a90f894405412ee54d8c13ff35aabcf99"
+    }
+  },
+  "geoLean_theorem": "GeoLean.Dynamics.E2EForwardPublication.replayBytes_sound",
+  "sciCert_theorem": "SciCert.E2EDiffusionProjectionInput.sourcePublishedForwardTargets",
+  "formal_source": {
+    "path": "lean/GeoLean/Dynamics/E2EForwardPublication.lean",
+    "last_change": "af537b9287a33d7b4cf42fa0cde952de74151e16",
+    "sha256": "sha256:998e183904247372186979577609c5b9d35c59f63ef10f20118b948665bc04f2"
+  },
+  "shared_study": {
+    "theorem_scope": "GeoLean.Historical.SharedStudyIdentification.SameOriginals",
+    "raw_byte_pairs": {
+      "execution": "inverse.protocol",
+      "numerical": "inverse.numerical",
+      "request": "inverse.fem_request",
+      "registration": "inverse.registration"
+    }
+  },
+  "validation": "DEFERRED_UNTIL_IMPLEMENTATION_READY",
+  "next_task": "PROOF-REQUEST-E2E-FORWARD-UQ"
+}

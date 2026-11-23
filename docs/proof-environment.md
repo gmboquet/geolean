@@ -527,6 +527,25 @@ The adverse controls change a terminal endpoint, declare observation use, and
 substitute the separate FEM request. The SciCert proof request and independent
 candidate environment remain required for the formal handoff.
 
+For the selected study, supply the original file inventory, the exact
+proof request and its role map, and a host-approved compiler bundle.
+The verifier binds each original to its declared path and checks the
+registered forcing, affine source, alignment and history order before
+the owned Lean replay.
+
+```sh
+python3 tools/replay_e2e_forward.py \
+  --inventory /path/to/forward-original-inputs.json --inventory-sha256 "$INVENTORY_SHA256" \
+  --proof-request /path/to/PROOF-REQUEST-E2E-FORWARD-UQ.json --request-sha256 "$REQUEST_SHA256" \
+  --source-map /path/to/E2E-FORWARD-UQ-MAP.json \
+  --bundle "$BUNDLE" --expected "$ENVIRONMENT_SHA256" --destination /path/to/new/forward-replay
+```
+
+The output retains the selected request, role-map and inventory digests,
+the measured original inputs, and the checked
+`RegisteredForwardInput.certified` declaration with its proof source,
+object and named axiom results.
+
 ## Two-world identification warrants
 
 `GeoLean.Historical.IdentificationWarrant.replay` checks the original

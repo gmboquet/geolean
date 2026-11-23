@@ -1,0 +1,59 @@
+{
+  "format": "scicert-formal-proof-request/1",
+  "task_id": "PROOF-REQUEST-E2E-FORWARD-UQ",
+  "owner": "PP06",
+  "phase": "prepare",
+  "source_map": {
+    "path": "release/parallel-runs/PP06/2026-11-22-inverse-originals/E2E-FORWARD-UQ-MAP.json",
+    "sha256": "sha256:d801e831f54861bd0f9bd10274b6994c7c43a2e47a98775d9e8adffe316b7606"
+  },
+  "requested_handoff": "GL-E2E-FORWARD-UQ-HANDOFF",
+  "original_publication_task": "E2E-FORWARD-UQ-PUBLISH-INPUTS",
+  "scicert_intake_task": "GEOLEAN-IN-E2E-FORWARD-UQ",
+  "target": "registered_continuum_fem_qoi",
+  "model": "Registered mixed two-cell FEM, exact diffusion mean and forced two-reservoir evolution",
+  "history_order": ["history_gradual", "history_pulsed"],
+  "wire_versions": {
+    "forward_report": "scicert-e2e-registered-fem-forward-uq/1",
+    "forcing_registration": "scicert-e2e-upstream-fem-forcing/2",
+    "numerical_report": "scicert-e2e-two-cell-numerics-result/0.1"
+  },
+  "source_roles": ["source", "execution", "numerical", "request", "registration", "publication"],
+  "required_host_pins": ["diffusionModel", "reservoirModel", "registration", "packet", "samplingModel"],
+  "requested_fem_bounds": ["coordinateRadius", "discreteOutput", "lower", "upper"],
+  "proposition": "For the six original documents in the map, establish GeoLean.Dynamics.E2EForwardPublication.FromOriginal for the registered mixed FEM and diffusion models. Prove the exact diffusion mean, the terminal response given by the continuous-time forcing integral and both history-wise slow and fast terminal enclosures at a common continuum FEM output.",
+  "expected_theorem": "GeoLean.Dynamics.E2EForwardPublication.replayBytes_sound",
+  "supporting_theorems": [
+    "GeoLean.Dynamics.E2EForwardPublication.forcedTerminal_eq_integral",
+    "GeoLean.Dynamics.E2EForwardPublication.Consequences.realized"
+  ],
+  "premises": [
+    "The independently selected registered source and execution copy encode the same diffusion and reservoir models and register forcing identity sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1.",
+    "The original FEM request and report establish the common continuum interval under the frozen discretization, forcing transfer and stated solution class.",
+    "The proof uses the two registered histories in order and the declared terminal time. Chronology and fossil observations are excluded from the forward physical projection.",
+    "Original raw document digests and candidate/environment approval enter through independent host custody. Scientific model and forcing premises remain conditional."
+  ],
+  "upstream_receipts": [
+    "GL-E2E-COUPLED-DYNAMICS-HANDOFF",
+    "GL-E2E-CHRONOLOGY-HANDOFF",
+    "GL-W45-A01-HANDOFF"
+  ],
+  "pending_originals": [
+    {
+      "owner": "W52-E2E01-HANDOFF",
+      "roles": ["source", "execution"],
+      "required": "Freeze the source with the sampling-enabled forcing registration and dyadic alignment. Record the raw execution copy and its independent identity."
+    },
+    {
+      "owner": "E2E-SOLVER-FEM-PUBLISH-INPUTS",
+      "roles": ["numerical", "request"],
+      "required": "Retain the original report and separate FEM request shared with the inverse branch."
+    },
+    {
+      "owner": "E2E-FORWARD-UQ-PUBLISH-INPUTS",
+      "roles": ["publication"],
+      "required": "Retain the forward producer report and role inventory for the selected candidate after the implementation gate."
+    }
+  ],
+  "validation": "DEFERRED_UNTIL_IMPLEMENTATION_READY"
+}
