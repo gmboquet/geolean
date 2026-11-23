@@ -682,6 +682,13 @@ precedes it. The replay refuses a control which exchanges the last
 confirmation exposure with the first fit feedback while preserving the order
 within each run. The three partitions each contain 256 slots in this ledger.
 
+The witnessed profile keeps the original event indices and checks one extra
+audit position between all runs being registered and the first exposure
+record. The archive predates this event. The local run inserts a synthetic
+witness at the measured boundary and checks that the 768 existing slots are
+retained. It refuses a witness that aliases a registration or follows an
+exposure. The host supplies the authenticated witness and its position.
+
 Lean proves that replaying the same projection adds zero sample or reward
 identities. The fixture retains failed and aborted slots, excludes those
 slots from completed rewards, and rejects an omitted failure, repeated
@@ -693,6 +700,7 @@ candidate's ledger remain open.
 [Replay record](../release/formal-handoffs/GL-W49-E2E01/local-fixed-campaign-lineage.json)
 · [Archived attestation replay](../release/formal-handoffs/GL-W49-E2E01/local-archived-attestations.json)
 · [Protected feedback boundary](../release/formal-handoffs/GL-W49-E2E01/local-protected-feedback-boundary.json)
+· [Witnessed campaign chronology](../release/formal-handoffs/GL-W49-E2E01/local-witnessed-chronology.json)
 
 ## Joint risk under adaptation
 

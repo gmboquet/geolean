@@ -3548,6 +3548,16 @@ formal consumers and preserve original theorem statements and provenance.
   accepted replay reproduced the original projection and the interleaved
   input was refused by the feedback boundary check.
   [Protected feedback evidence](../release/formal-handoffs/GL-W49-E2E01/local-protected-feedback-boundary.json)
+- `GL-W49-E2E01-CHANGE-04` uses `GL-W49-E2E01-CHANGE-03`. Accept the
+  witnessed projection with its original audit indices and exactly one
+  additional event. Prove the witness is after every registration and before
+  every exposure, and keep the existing feedback boundary. Run the kernel
+  against a synthetic witness inserted at the retained ledger's registration
+  boundary, a colliding position, and a late witness with a complete event
+  roster. The witnessed input retained all 768 slots and both controls were
+  refused. The next continuation binds the witness words to the original
+  confirmation outcomes.
+  [Witnessed chronology](../release/formal-handoffs/GL-W49-E2E01/local-witnessed-chronology.json)
 - `GL-W44-A04` has a joint coverage theorem on one declared law for
   numerical, sampling, execution, calibration and selection failures.
   The proof requires each marginal bound and charges calibration across

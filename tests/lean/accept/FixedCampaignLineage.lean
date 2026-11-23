@@ -59,6 +59,26 @@ theorem retained_boundary_accepted : original.FeedbackBoundary := by decide +ker
 
 theorem interleaved_feedback_refused : interleaved.Valid ∧ ¬ interleaved.FeedbackBoundary := by decide +kernel
 
+private def afterWitness (row : Row) : Row := {row with
+  exposure.lineageSequence := row.exposure.lineageSequence + 1
+  exposure.sequence := row.exposure.sequence + 1
+  outcome.lineageSequence := row.outcome.lineageSequence + 1
+  outcome.sequence := row.outcome.sequence + 1}
+
+private def witnessed : WitnessedCampaign :=
+  ⟨⟨{header with firstFeedback := 13, sealed := 19}, [fit, calibration, confirmation].map afterWitness⟩, 6⟩
+
+private def lateWitness : WitnessedCampaign :=
+  let early := {afterWitness fit with exposure.lineageSequence := 6, exposure.sequence := 7}
+  ⟨{witnessed.campaign with rows := [early, afterWitness calibration, afterWitness confirmation]}, 8⟩
+
+theorem witnessed_profile_accepted : witnessed.Valid := by decide +kernel
+
+theorem witness_alias_refused : ¬ ({witnessed with witnessSequence := 5} : WitnessedCampaign).Valid := by decide +kernel
+
+theorem late_witness_refused : lateWitness.campaign.ValidWithAudit [lateWitness.witnessSequence] ∧
+    ¬ lateWitness.Valid := by decide +kernel
+
 #print axioms complete_with_failed_and_aborted
 #print axioms one_credit
 #print axioms source_withdrawal
@@ -69,5 +89,8 @@ theorem interleaved_feedback_refused : interleaved.Valid ∧ ¬ interleaved.Feed
 #print axioms premature_feedback_refused
 #print axioms retained_boundary_accepted
 #print axioms interleaved_feedback_refused
+#print axioms witnessed_profile_accepted
+#print axioms witness_alias_refused
+#print axioms late_witness_refused
 
 end GeoLean.FixedCampaignFixture

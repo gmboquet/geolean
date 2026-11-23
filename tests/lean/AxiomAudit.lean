@@ -313,6 +313,8 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.RecordedRun.FixedCampaign.replay_sound
 #print axioms GeoLean.RecordedRun.FixedCampaign.replayProtected_sound
 #print axioms GeoLean.RecordedRun.FixedCampaign.protected_feedback_follows_every_exposure
+#print axioms GeoLean.RecordedRun.FixedCampaign.replayWitnessed_sound
+#print axioms GeoLean.RecordedRun.FixedCampaign.witnessed_event_scope
 #print axioms GeoLean.Statistics.JointRisk.Plan.refused_outside_success
 #print axioms GeoLean.Statistics.JointRisk.selected_calibration_budget
 #print axioms GeoLean.Statistics.JointRisk.evidence_on_same_law
