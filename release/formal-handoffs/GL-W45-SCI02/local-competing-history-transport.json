@@ -33,12 +33,11 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W45-SCI02-CHANGE-04"
+      "GL-W45-SCI02-CHANGE-05"
     ],
-    "exit_evidence": "Accepted source-bound common-target family with exact three branch caps, eighteen original warrants and a valid negative global envelope.",
-    "procedure": "Replay independently computed originals for two exact physical histories and a second prior for one history. Use negative family bounds to verify the envelope does not collapse to a preferred model or clip at zero.",
-    "source": "tests/lean/accept/FamilyHistoryEvidence.lean",
-    "task": "GL-W45-SCI02-CHANGE-05"
+    "exit_evidence": "Exact typed refusals for the requested conditional family and the retained stage evidence.",
+    "procedure": "Replay controls for a preferred history or prior, missing families, false budget arithmetic, stale or switched warrants, wrong execution, forged trace stages and a narrower family ceiling.",
+    "task": "GL-W45-SCI02-CHANGE-06"
   },
   "format": "geolean-local-development-handoff/1",
   "joint_physical_path_global_expectation": {
@@ -128,6 +127,39 @@
     "source_sha256": "sha256:0153130cfc4629ba025c9c1c7d74c541cc75cfc42dff4dc6f335a7298afb996d",
     "statement": "Reopen the original common target, request and report and the complete independently selected mathematical dual closure of each history/prior member. Check exact output scope, selected witness identities, member expansion, family maximum and requested ceiling. The checked mathematical claim keeps the selected six physical warrants as separate application premises.",
     "task": "GL-W45-SCI02-CHANGE-03"
+  },
+  "original_negative_family_and_actual_path_fixture": {
+    "audit": {
+      "GeoLean.FamilyHistoryEvidenceFixture.admitted_mixture_has_negative_ceiling": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FamilyHistoryEvidenceFixture.exact_baseline_physical_path": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "37013640b9c11a2fc6f77c1f3d82671c886d391a",
+    "command": "lake env lean -j 1 --tstack=65536 -o W45FamilyHistoryEvidenceFixture.olean tests/lean/accept/FamilyHistoryEvidence.lean",
+    "depends_on": [
+      "GL-W45-SCI02-CHANGE-04"
+    ],
+    "diagnostic_sha256": "sha256:42978cb9a48d24f2c75f8959aac1f4aedf5c0dad9207b3420eef58c4a381ce7d",
+    "object_sha256": "sha256:d6c326678defae3bd6d332e6f6296786cd3a7ea8a847b510de2839addf511928",
+    "scope": "Two physical histories and three distinct history/prior alternatives preserve exact continuous law means 1/2, 1/4 and 3/4. All eighteen selected stage warrants replay across three synthetic executions. Member caps are -7/5, -37/40 and -27/40. The last is the exact family ceiling. The baseline original profile is replayed in the fixture and a six-stage physical trace on the Dirac prior attains -7/5.",
+    "source": "tests/lean/accept/FamilyHistoryEvidence.lean",
+    "source_sha256": "sha256:05893c4a29bf2ca6c8b025a7f2e34cfa0819c45e80838e5bdb6ea9f912d8e6bc",
+    "task": "GL-W45-SCI02-CHANGE-05"
   },
   "scope": {
     "contract": "geolean-competing-history-robust-transport/1",

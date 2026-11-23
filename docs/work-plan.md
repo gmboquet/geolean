@@ -2690,8 +2690,11 @@ formal consumers and preserve original theorem statements and provenance.
   bound. Retain the selected identities of the six physical warrants.
 - `GL-W45-SCI02-CHANGE-04` uses GL-W45-SCI02-CHANGE-03. Match each
   original warrant to the same approved execution, stage and radius.
-- `GL-W45-SCI02-CHANGE-05` uses GL-W45-SCI02-CHANGE-04. Replay exact
-  competing physical histories and a separate prior with a negative envelope.
+- `GL-W45-SCI02-CHANGE-05` uses GL-W45-SCI02-CHANGE-04. The original
+  synthetic family keeps three history and prior combinations and eighteen
+  stage warrants. The exact negative maximum is -27/40.
+- `GL-W45-SCI02-CHANGE-06` uses GL-W45-SCI02-CHANGE-05. Exercise typed
+  original controls for selected histories, priors, budgets and executions.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
