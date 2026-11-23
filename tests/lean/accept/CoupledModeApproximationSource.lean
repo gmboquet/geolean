@@ -1,4 +1,4 @@
-import GeoLean.UQ.CoupledModeApproximationSource
+import GeoLean.UQ.PilotUtilityEvidence
 
 namespace GeoLean.W45ModeFixture
 
@@ -352,5 +352,150 @@ theorem checked_certain_order_is_on_the_retained_mode
   exact ⟨prior, picked, by have h := (div_eq_iff (ne_of_gt positive)).mp exactRatio; simpa using h⟩
 
 #print axioms checked_certain_order_is_on_the_retained_mode
+
+namespace PilotUtility
+
+open GeoLean.General (SourceIndex)
+open PilotUncertaintyUtility (Assessment Scope evaluate)
+open CoupledModeApproximation (Status)
+open PilotUtilitySource (RowSelection PublishedRow)
+open PilotUtilityEvidence (BranchEvidence)
+
+private def approvedForward : PilotForwardEvidence.Identities :=
+  ⟨⟨"sha256:dc2f9c48dbdbd8a949ef2a6b9cee027df0cd15f79146363a8146ceecfcb5cbfb", 125⟩,
+   ⟨"sha256:bde123a2bf5edfd33d8c9c90540c2a18dad7c36463612f6cfda98b130d5f7bb4", 1261⟩,
+   ⟨"sha256:9e6b1ed7ac6449019cfe75df9962cd7f335340de9e91fb00c768869e54ea08e7", 287⟩,
+   ⟨"sha256:9d8048f70b2083873bffbb445bd1ddf6473c4942adff17c371e12425a855c53f", 252⟩,
+   ⟨"sha256:3fab3ae475d0bf1d7803a58734d4c99cde71e1d85aa3f3966532058208e79d35", 438⟩⟩
+
+private def sharedRoles : ForwardJointExecution.Roles :=
+  ⟨⟨"sha256:c128357e201bbc3f37e770e2543a9eb2f23c5af0f047b503b599a4afe96ecb96", 205⟩,
+   ⟨"sha256:2dc52e124a4dd1c8aee853411d8d56c33240c36bbb8afdaa0813e90848b48ead", 204⟩,
+   ⟨"sha256:2dc52e124a4dd1c8aee853411d8d56c33240c36bbb8afdaa0813e90848b48ead", 204⟩,
+   ⟨"sha256:fd8ea52ba70f6abac7fe8489d192f51e10faa0957bc8f16909810408dfde5600", 207⟩,
+   ⟨"sha256:fd8ea52ba70f6abac7fe8489d192f51e10faa0957bc8f16909810408dfde5600", 207⟩,
+   ⟨"sha256:2dc52e124a4dd1c8aee853411d8d56c33240c36bbb8afdaa0813e90848b48ead", 204⟩,
+   ⟨"sha256:fd8ea52ba70f6abac7fe8489d192f51e10faa0957bc8f16909810408dfde5600", 207⟩⟩
+
+private def forwardDocuments : PilotForwardEvidence.Originals :=
+  ⟨raw (include_str "../../fixtures/forward_joint_execution/forward-source.json"),
+    raw (include_str "../../fixtures/forward_joint_execution/forward-request.json"),
+    raw (include_str "../../fixtures/forward_joint_execution/input-law.json"),
+    raw (include_str "../../fixtures/forward_joint_execution/pushforward.json"), approvedForward⟩
+
+private def graph : SourceIndex := ⟨"sha256:781b3531fc77a6f975bf52689f560d9c10d087b7e801718f39652cbfdfa74949", 100⟩
+
+private def earlyBranch : PilotBranchEvidence.Selection :=
+  ⟨⟨graph, "baseline-execution", "equal-prior", "early"⟩,
+   ⟨⟨"sha256:e8aa48fc6278db9f02cafe13fa27f692bea5e83a4887f5bc5f70d5c3d11423b3", 277⟩,
+    ⟨"sha256:edbdac03c4257b821ca00d110a0103726b2534b4fd44b8b0ac13f3c334ab4983", 2250⟩,
+    ⟨"sha256:0a546f6b359cb4b6cd2130f03737f957d08be984fb5546f3bbfd234102076d02", 2306⟩⟩⟩
+
+private def earlyRisk : PilotBranchEvidence.Originals :=
+  ⟨raw (include_str "../../fixtures/pilot_uncertainty_utility/original/baseline-execution-law.json"),
+    raw (include_str "../../fixtures/pilot_uncertainty_utility/baseline-execution-risk-request.json"),
+    raw (include_str "../../fixtures/pilot_uncertainty_utility/baseline-execution-risk-result.json"), earlyBranch.originals⟩
+
+private def lateBranch : PilotBranchEvidence.Selection :=
+  ⟨⟨graph, "alternative-execution", "raised-prior", "late"⟩,
+   ⟨⟨"sha256:0fdc79dd36cb88dc304f189aae5c2f448f3a9b109adaaa1f0957fb9609b6a8d2", 280⟩,
+    ⟨"sha256:6b00d8f32205005f2cb3fbc31e0510f0342332eb020a7a80de670852b7283f06", 1571⟩,
+    ⟨"sha256:177dcf87cac95eae392a04273281b6ff594b82fe783a37501eb89c2607446f79", 1627⟩⟩⟩
+
+private def lateRisk : PilotBranchEvidence.Originals :=
+  ⟨raw (include_str "../../fixtures/pilot_uncertainty_utility/original/alternative-execution-law.json"),
+    raw (include_str "../../fixtures/pilot_uncertainty_utility/alternative-execution-risk-request.json"),
+    raw (include_str "../../fixtures/pilot_uncertainty_utility/alternative-execution-risk-result.json"), lateBranch.originals⟩
+
+private def nearEarlyScope : Scope :=
+  ⟨graph, ⟨"sha256:00f1c8b4559f26d58d87d6bf09f8c01560f3d4ca9860dbc71ca6bdf95987a4c0", 299⟩,
+    ⟨"sha256:cf0692f8d06d3e4af081e9419ade9dabbb3d2b0018fd0ae4e65ba91446b463a2", 98⟩,
+    ⟨"sha256:06ce0874def67d5a70248c7b361a38156c8f92efd2f9e3d66f053a8572f2f3b5", 94⟩,
+    "baseline-execution", "equal-prior", "early", "stock", .before⟩
+
+private def nearEarly : RowSelection :=
+  ⟨⟨nearEarlyScope, (7 / 10), (6 / 5),
+      (0 / 1)⟩,
+    approvedForward, sharedRoles,
+    ⟨pins.candidate, pins.request, pins.report, ⟨"sha256:a74f5a98d92311e45265c681da59f812b33e13c076a942e63750758de6112b30", 275⟩⟩⟩
+
+private def wholeEarlyScope : Scope :=
+  ⟨graph, ⟨"sha256:adb123fda10067f4751abfeab7035353f9ef2021a8555bb5461bf20b60fa2563", 300⟩,
+    ⟨"sha256:221e58ccf2c7d152225e619fac25ac2e77a2ec3a12bb94b3bfa6050ca656c2a6", 98⟩,
+    ⟨"sha256:5822ad0382e0467cb17a7c2bca65b27f45e6d9e2001a376120bf5c9746a4fe1a", 103⟩,
+    "baseline-execution", "equal-prior", "early", "stock", .before⟩
+
+private def wholeEarly : RowSelection :=
+  ⟨⟨wholeEarlyScope, (7 / 10), (1 / 1),
+      (0 / 1)⟩,
+    approvedForward, sharedRoles,
+    ⟨pins.candidate, pins.request, pins.report, ⟨"sha256:a74f5a98d92311e45265c681da59f812b33e13c076a942e63750758de6112b30", 275⟩⟩⟩
+
+private def wholeLateScope : Scope :=
+  ⟨graph, ⟨"sha256:adb123fda10067f4751abfeab7035353f9ef2021a8555bb5461bf20b60fa2563", 300⟩,
+    ⟨"sha256:221e58ccf2c7d152225e619fac25ac2e77a2ec3a12bb94b3bfa6050ca656c2a6", 98⟩,
+    ⟨"sha256:5822ad0382e0467cb17a7c2bca65b27f45e6d9e2001a376120bf5c9746a4fe1a", 103⟩,
+    "alternative-execution", "raised-prior", "late", "stock", .before⟩
+
+private def wholeLate : RowSelection :=
+  ⟨⟨wholeLateScope, (7 / 10), (6 / 5),
+      (0 / 1)⟩,
+    approvedForward, sharedRoles,
+    ⟨pins.candidate, pins.request, pins.report, ⟨"sha256:59226091e6dbaeb79b6b2bc78215fec0fdc9cc158fea7c03038cf2ba929fc5d0", 275⟩⟩⟩
+
+private def approval : PilotUtilitySource.Registration :=
+  ⟨[earlyBranch, lateBranch], [nearEarly, wholeEarly, wholeLate]⟩
+
+private def pilotPins : PilotUtilitySource.Pins :=
+  ⟨⟨"sha256:acf1a3b9e579a4e8c3a0ce0317a6b514c4af5f66d58257834dbd8606fc5c9858", 8327⟩,
+   ⟨"sha256:74ef465082ea79b57796d135564ccbaaa9c71ebf477ee0535e73df92e844267d", 2389⟩⟩
+
+private def pilotOriginals : PilotUtilitySource.Originals :=
+  ⟨raw (include_str "../../fixtures/pilot_uncertainty_utility/request.json"),
+    raw (include_str "../../fixtures/pilot_uncertainty_utility/report.json"), pilotPins⟩
+
+private def selectedInverse : Option PilotUtilityEvidence.InverseOriginals := do
+  let (rows, tables) ← buildFixture
+  return ⟨1, originals, pins, limits, 256, worldLookup, rows, tables⟩
+
+private def replayPublishedBranch (selected : PilotBranchEvidence.Selection) (riskDocuments : PilotBranchEvidence.Originals)
+    (asked : List RowSelection) (issued : List PublishedRow) : Option BranchEvidence := do
+  let chronology ← selectedInverse
+  let originalProof ← (CoupledModeApproximationSource.replay chronology.source chronology.pins chronology.limits chronology.bits
+    chronology.lookup chronology.rows chronology.tables).toOption
+  let risk ← (PilotBranchEvidence.replayRisk selected riskDocuments limits).toOption
+  let pairs := asked.zip issued
+  let checked ← pairs.mapM fun (registered, published) => do
+    let exact := PilotInversePrecision.expectedKey registered.criterion.scope
+    let entry ← originalProof.entries.find? fun result => decide (result.key = exact)
+    (PilotUtilityEvidence.replayRow risk.risk registered published forwardDocuments 256 chronology entry).toOption
+  (PilotUtilityEvidence.checkBranch risk checked).toOption
+
+private def replayPilot : Bool :=
+  (do
+    let parsed ← (PilotUtilitySource.replay pilotOriginals pilotPins approval limits 256).toOption
+    let early ← replayPublishedBranch earlyBranch earlyRisk (approval.rows.take 2) (parsed.report.val.rows.take 2)
+    let late ← replayPublishedBranch lateBranch lateRisk (approval.rows.drop 2) (parsed.report.val.rows.drop 2)
+    let _ ← (PilotUtilityEvidence.check parsed [early, late]).toOption
+    let earlyStatuses := early.rows.map fun (row : PilotUtilityEvidence.RowEvidence early.risk.risk) => row.inverse.entry.projection.status
+    let lateStatuses := late.rows.map fun (row : PilotUtilityEvidence.RowEvidence late.risk.risk) => row.inverse.entry.projection.status
+    let forwardDecisions := parsed.report.val.rows.map fun (row : PublishedRow) => row.decisions.forwardPrecision
+    return decide (early.risk.risk.selected.uses.length = 14 ∧ early.risk.risk.selected.events.length = 3 ∧
+      early.risk.risk.selected.total = 3 / 10 ∧ late.risk.risk.selected.uses.length = 7 ∧
+      earlyStatuses = [Status.conditional (1, 1), Status.conditional (1, 1)] ∧
+      lateStatuses = [Status.conditional (0, 0)] ∧
+      forwardDecisions = [Assessment.met, Assessment.adverse, Assessment.met] ∧
+      parsed.report.val.summary = Assessment.adverse)).getD false
+
+#guard replayPilot
+
+theorem frozen_width_is_adverse_even_with_sufficient_coverage :
+    let observed : PilotUncertaintyUtility.Observation := ⟨⟨-3/5, 3/5⟩, 7/10, some ⟨1, 1⟩⟩
+    (evaluate wholeEarly.criterion observed).coverage = .met ∧
+      (evaluate wholeEarly.criterion observed).forwardPrecision = .adverse := by decide +kernel
+
+end PilotUtility
+
+#print axioms PilotUtility.frozen_width_is_adverse_even_with_sufficient_coverage
 
 end GeoLean.W45ModeFixture

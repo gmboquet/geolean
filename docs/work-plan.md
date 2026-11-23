@@ -2735,9 +2735,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W45-PIL01-CHANGE-08` uses GL-W45-PIL01-CHANGE-07. Reopen
   the exact forward, inverse and risk evidence. Preserve ordered branch,
   selection and published rosters and exact original inverse status.
-- `GL-W45-PIL01-CHANGE-09` uses GL-W45-PIL01-CHANGE-08. Replay an
-  original synthetic family with multiple scales, shared failure events,
-  retained chronology alternatives and one adverse width.
+- `GL-W45-PIL01-CHANGE-09` uses GL-W45-PIL01-CHANGE-08. An original
+  synthetic graph keeps three ordered scale and alternative rows, three
+  shared risk sources, opposite before probabilities and one adverse width.
+- `GL-W45-PIL01-CHANGE-10` uses GL-W45-PIL01-CHANGE-09. Add original
+  substitutions, omissions, mutable criteria, invented proof projections
+  and false family decisions as typed controls.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
