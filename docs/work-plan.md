@@ -2871,9 +2871,13 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-A04-CHANGE-11` uses GL-W46-A04-CHANGE-10. The exact original
   certificates report conditional coverage and variance under the same
   selected law. Independent premises cannot alias held-out originals.
-- `GL-W46-A04-CHANGE-12` uses GL-W46-A04-CHANGE-11. Replay the original
-  synthetic study with paired forecasts, shared risk, singular covariance
-  and its independent physical correction.
+- `GL-W46-A04-CHANGE-12` uses GL-W46-A04-CHANGE-11. The original
+  synthetic study freezes both held-out blocks. Its joint coverage is
+  7/10, the upper is 17/10 and the correlated variance is 17. A higher
+  original coverage requirement remains unresolved.
+- `GL-W46-A04-CHANGE-13` uses GL-W46-A04-CHANGE-12. Add typed original
+  controls for leakage, late releases, mismatched law and physical
+  selection, invalid covariance and false empirical promotion.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
