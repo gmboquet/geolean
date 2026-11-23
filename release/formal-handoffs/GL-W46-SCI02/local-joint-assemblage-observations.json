@@ -94,13 +94,15 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-31",
-      "GL-W46-SCI02-CHANGE-33"
+      "GL-W46-SCI02-CHANGE-08",
+      "GL-W46-SCI02-CHANGE-11",
+      "GL-W46-SCI02-CHANGE-29",
+      "GL-W46-SCI02-CHANGE-34"
     ],
-    "exit_evidence": "One exact conditional original two-history preference with named uniform and opposite-witness theorems and controls for equality, a boundary tie and both strict directions.",
-    "procedure": "Classify the comparison with one half using the exact attained posterior bounds. Certify uniform target preference or uniform alternative preference, exact equality, two original conditioning-positive endpoint witnesses with opposite preferences, or a boundary tie that prevents a strict conclusion. Keep the conditioning scope separate from the preference.",
-    "source": "lean/GeoLean/Validation/AssemblageCalibratedPreference.lean",
-    "task": "GL-W46-SCI02-CHANGE-34"
+    "exit_evidence": "One source-bound callable original-study replay for the bounded fossil likelihood, with exact selected input identities retained and no bypass around staged custody or calibration checks.",
+    "procedure": "Expose a single owned Lean replay entry point for the host-selected original packet, acquisition, observation register, lineage, ancestry and reference stream closure. Use existing staged checkers in custody order, return the original typed stage failure on refusal, and project conditioning scope, exact bands and preference only after all source and calibration guards pass. Run end-to-end original positive and substituted-input controls through this entry point.",
+    "source": "lean/GeoLean/Validation/AssemblageOriginalStudyReplay.lean",
+    "task": "GL-W46-SCI02-CHANGE-35"
   },
   "exact_calibration_binomial_monotonicity": {
     "audit": {
@@ -620,6 +622,72 @@
     "source_sha256": "sha256:99503f690b7e218b769b62869a77679e18d9a409aea8be08090bba77c37d6e47",
     "statement": "The exact original reference, taphonomy and classifier streams supply one aligned trace per complete registered trial and family in original plan order. Known truth must occur in the admitted assay, known recovery must be nested within preservation and truth, and a measured process blank must have zero truth. The roster requires a known blank and a nonzero reference and retains explicit unresolved measurements.",
     "task": "GL-W46-SCI02-CHANGE-12"
+  },
+  "exact_original_conditional_preference": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.OriginalPosteriorBand.opposite_witnesses": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.OriginalPosteriorBand.uniform_preference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.PreferenceStatus.uniform_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.targetPreference_matches": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "7d6bb4ea0c64f5084875d2a2bafb2ed00930a6f1",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageCalibratedPreference.olean PROJECT/lean/GeoLean/Validation/AssemblageCalibratedPreference.lean",
+    "compiled_object_sha256": "sha256:5227d244c41c35f8134b0a78ea33ae9e148f4b0b963d5cac5fb45dd9ebf9b6da",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-31",
+      "GL-W46-SCI02-CHANGE-33"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:8a6f31b8750127c7ad2640d12ba65d2746fbcda8a2738e668c47dc7a34d0081d",
+      "diagnostic_sha256": "sha256:22190ff6689243c57978d4cf00a0b236b052b2f863e388fe2c99faf229d19d2b",
+      "new_cases": [
+        "strict target and strict alternative preference from original histories",
+        "equality from fully coarsened original calls",
+        "opposite exact preferences under one pair of original prior weights",
+        "exact tie at one calibrated boundary",
+        "strict conditional preference with a zero-conditioning endpoint"
+      ],
+      "passed_controls": 207,
+      "printed_audits": 115,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:dc6acbd41eb5dcce27d61671a93e555bb9f20c7907608e4381d41067eb110b4a"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageCalibratedPreference.lean",
+    "source_sha256": "sha256:bdd6f750d9e335f97bf9090a3b93ff14be0bd9493caa3a1453f94e10d40f4088",
+    "statement": "The attained exact target posterior interval determines strict target preference, strict alternative preference, equality, opposite endpoint witnesses, or equality at only one boundary. Uniform conclusions hold at every positive-conditioning mixture. Conditioning scope remains separate from the conditional preference.",
+    "task": "GL-W46-SCI02-CHANGE-34"
   },
   "exact_reference_trial_path_support": {
     "audit": {
