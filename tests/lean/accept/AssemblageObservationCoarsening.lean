@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageReferenceTrials
+import GeoLean.Validation.AssemblageReferencePathSupport
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -309,6 +309,7 @@ private inductive LineageResult
   | bundleRejected (reason : ReferenceOriginalsFailure)
   | trialsJoined (rows : List (String × Option ℕ × Option ℕ × Option ℕ × List Call))
   | trialsRejected (reason : ReferenceTrialFailure)
+  | trialSupport (rows : List (String × Option ℕ × List (ℕ × ℕ))) (adverse : List String)
   deriving DecidableEq
 
 private inductive AncestryControl
@@ -359,6 +360,7 @@ private inductive ReferenceControl
   | reusedGenealogy
   | exposedGenealogy
   | exposedFamily
+  | unresolvedTrial
   deriving DecidableEq
 
 private def referenceInput (check : ReferenceControl) : ReferenceFixtureInput :=
@@ -369,18 +371,23 @@ private def referenceInput (check : ReferenceControl) : ReferenceFixtureInput :=
   let blankGenealogy := if check = .reusedGenealogy then referenceGenealogy else ancestryRoot "8"
   let trial (name family kind : String) (genealogy : SourceIndex) :=
     Json.mkObj [("trial", .str name), ("family", .str family), ("kind", .str kind), ("genealogy", .str genealogy.digest)]
+  let trials := #[
+    trial "blank" "blank-deposit" "process-blank" blankGenealogy,
+    trial (if check = .duplicateTrial then "blank" else "reference") family "reference" referenceGenealogy]
+  let trials := if check = .unresolvedTrial then
+      trials.push (trial "uncertain" "uncertain-deposit" "reference" (ancestryRoot "f"))
+    else trials
   let plan := Json.mkObj [("format", .str "scicert-joint-fossil-reference-plan/1"),
     ("assay", .str (if check = .wrongAssay then "sha256:000000000000000000000000000000000000000000000000000000000000000a" else "sha256:000000000000000000000000000000000000000000000000000000000000000c")),
     ("regime", .str (if check = .foreignRegime then "foreign-deposit" else "original-deposit")),
     ("risk", .str "1/20"), ("dyadic_bits", toJson (if check = .wrongPrecision then (33 : ℕ) else 16)),
-    ("refinement_depth", toJson (6 : ℕ)), ("trials", .arr #[
-      trial "blank" "blank-deposit" "process-blank" blankGenealogy,
-      trial (if check = .duplicateTrial then "blank" else "reference") family "reference" referenceGenealogy])]
+    ("refinement_depth", toJson (6 : ℕ)), ("trials", .arr trials)]
   let register := Json.mkObj [("format", .str "scicert-joint-fossil-reference-register/1"),
     ("calibration_plan", .str (if check = .foreignPlan then "sha256:000000000000000000000000000000000000000000000000000000000000000b" else "sha256:0000000000000000000000000000000000000000000000000000000000000008")),
     ("streams", Json.mkObj [("reference", .str (ancestryRoot "9").digest),
       ("taphonomy", .str (ancestryRoot "a").digest), ("classification", .str (ancestryRoot "b").digest)])]
-  ⟨[referenceFamily, "blank-deposit"], measured "8" plan.compress, measured "9" register.compress⟩
+  let families := [referenceFamily, "blank-deposit"] ++ (if check = .unresolvedTrial then ["uncertain-deposit"] else [])
+  ⟨families, measured "8" plan.compress, measured "9" register.compress⟩
 
 private inductive StreamControl
   | exact
@@ -398,13 +405,15 @@ private inductive StreamControl
   | positiveBlank
   | foreignTruth
   | inconsistentRecovery
+  | coarsenedCalls
+  | impossibleCall
   deriving DecidableEq
 
 private def fixtureParent (stage : ReferenceStage) : SourceIndex :=
   ancestryRoot (match stage with | .reference => "c" | .taphonomy => "d" | .classification => "e")
 
 private def streamFixture (stage : ReferenceStage) (control : StreamControl) (parent : Option SourceIndex := none)
-    (device : Option String := none) (ordered : Bool := false) : Document :=
+    (device : Option String := none) (ordered : Bool := false) (extra : Bool := false) : Document :=
   let tag := match stage with | .reference => "9" | .taphonomy => "a" | .classification => "b"
   let method := match stage with | .reference => "sha256:0000000000000000000000000000000000000000000000000000000000000002" | .taphonomy => "sha256:0000000000000000000000000000000000000000000000000000000000000003" | .classification => "sha256:0000000000000000000000000000000000000000000000000000000000000004"
   let fields (blank : Bool) : List (String × Json) := match stage with
@@ -418,7 +427,8 @@ private def streamFixture (stage : ReferenceStage) (control : StreamControl) (pa
       [("preserved", if blank then .arr #[] else .arr #[.str "tax-a"]),
        ("recovered", if blank then .arr #[] else if control = .inconsistentRecovery then .arr #[.str "tax-b"] else .null)]
     | .classification => [("calls", Json.mkObj
-      [("tax-a", .str (if blank then "unknown" else "unreported")), ("tax-b", .str "negative")])]
+      [("tax-a", .str (if blank || decide (control = .coarsenedCalls) then "unknown" else "unreported")),
+       ("tax-b", .str (if !blank && decide (control = .impossibleCall) then "positive" else "negative"))])]
   let row (trial family : String) (blank : Bool) :=
     Json.mkObj ([("trial", .str trial), ("family", .str family),
       ("opportunities", toJson (if control = .zeroEffort then (0 : ℕ) else 1))] ++ fields blank)
@@ -426,6 +436,12 @@ private def streamFixture (stage : ReferenceStage) (control : StreamControl) (pa
   let reference := row "reference" (if control = .foreignFamily then "foreign-family" else "training-deposit") false
   let trials := if control = .missingTrial then #[blank] else
     if control = .duplicateTrial then #[blank, blank] else if ordered then #[blank, reference] else #[reference, blank]
+  let missing : List (String × Json) := match stage with
+    | .reference => [("true_taxa", .null)]
+    | .taphonomy => [("preserved", .null), ("recovered", .null)]
+    | .classification => [("calls", Json.mkObj [("tax-a", .str "unknown"), ("tax-b", .str "unknown")])]
+  let trials := if extra then trials.push (Json.mkObj ([("trial", .str "uncertain"),
+    ("family", .str "uncertain-deposit"), ("opportunities", toJson (1 : ℕ))] ++ missing)) else trials
   let upstream := if control = .reusedUpstream then (ancestryRoot tag).digest else (parent.getD (fixtureParent stage)).digest
   let text := (Json.mkObj [("format", .str "scicert-joint-fossil-assay-acquisition/1"),
     ("role", .str (if control = .wrongRole then "foreign" else stage.key)), ("assay", .str "sha256:000000000000000000000000000000000000000000000000000000000000000c"),
@@ -449,6 +465,9 @@ private inductive BundleControl
   | missingReference
   | outsideTruth
   | inconsistentPhysical
+  | unresolvedTruth
+  | coarsenedCalls
+  | impossiblePath
   deriving DecidableEq
 
 private def opaqueFixture (pin : SourceIndex) (text : String) : Document :=
@@ -468,19 +487,26 @@ private def referenceBundle (check : BundleControl) : ReferenceOriginals :=
     | .outsideTruth => .foreignTruth
     | _ => .exact
   let physicalControl := if check = .inconsistentPhysical then StreamControl.inconsistentRecovery else .exact
+  let classificationControl := match check with
+    | .coarsenedCalls => StreamControl.coarsenedCalls
+    | .impossiblePath => .impossibleCall
+    | _ => .exact
+  let extra := decide (check = .unresolvedTruth)
   let referenceOriginal := opaqueFixture referenceParent "reference source"
   let referenceUpstream := if check = .missingParent then [] else
     if check = .staleParent then [{referenceOriginal with contents := []}] else [referenceOriginal]
   let genealogies := [opaqueFixture (ancestryRoot "8") "blank genealogy", opaqueFixture (ancestryRoot "7") "sample genealogy"]
-  ⟨⟨streamFixture .reference referenceControl, referenceUpstream⟩,
-    ⟨streamFixture .taphonomy physicalControl (some taphonomyParent) taphonomyDevice (ordered := true),
+  let genealogies := if extra then genealogies ++ [opaqueFixture (ancestryRoot "f") "uncertain genealogy"] else genealogies
+  ⟨⟨streamFixture .reference referenceControl (extra := extra), referenceUpstream⟩,
+    ⟨streamFixture .taphonomy physicalControl (some taphonomyParent) taphonomyDevice (ordered := true) (extra := extra),
       [opaqueFixture taphonomyParent "taphonomy source"]⟩,
-    ⟨streamFixture .classification .exact, [opaqueFixture classificationParent "classifier source"]⟩,
+    ⟨streamFixture .classification classificationControl (extra := extra),
+      [opaqueFixture classificationParent "classifier source"]⟩,
     if check = .swappedGenealogy then genealogies.reverse else genealogies⟩
 
 private def lineageReplay (check : LineageControl) (ancestry : Option AncestryControl := none)
     (reference : Option ReferenceControl := none) (stream : Option (ReferenceStage × StreamControl) := none)
-    (bundle : Option BundleControl := none) (join : Bool := false) :
+    (bundle : Option BundleControl := none) (join : Bool := false) (support : Bool := false) :
     Option LineageResult := do
   let heldText := acquisitionOriginal "positive"
   let held : AcquisitionOriginals := ⟨measured "6" heldText, measured "7" "held specimen genealogy"⟩
@@ -536,10 +562,17 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
                         match checkReferenceTrials closure with
                         | .error reason => return .trialsRejected reason
                         | .ok joined =>
-                          let snapshot := joined.rows.map fun row =>
-                            (row.declared.trial, row.truth.row.reading.truthMask, row.physical.row.reading.preservedMask,
-                              row.physical.row.reading.recoveredMask, row.classified.row.reading.calls)
-                          return .trialsJoined snapshot
+                          if support then
+                            let snapshot := joined.rows.map fun row =>
+                              (row.declared.trial, row.truth.row.reading.truthMask,
+                                row.compatibleResponses.map fun response =>
+                                  (response.truth, (row.compatiblePaths response).length))
+                            return .trialSupport snapshot (joined.incompatible.map fun row => row.declared.trial)
+                          else
+                            let snapshot := joined.rows.map fun row =>
+                              (row.declared.trial, row.truth.row.reading.truthMask, row.physical.row.reading.preservedMask,
+                                row.physical.row.reading.recoveredMask, row.classified.row.reading.calls)
+                            return .trialsJoined snapshot
                       else return .bundleAdmitted originals.sources.length originals.genealogies.length
                 | some (stage, scenario) =>
                   let original := streamFixture stage scenario
@@ -628,6 +661,19 @@ private def trialsReplay (check : BundleControl) : Option LineageResult :=
 #guard decide (trialsReplay .outsideTruth = some (.trialsRejected (.unknownTruth "reference")))
 #guard decide (trialsReplay .inconsistentPhysical = some (.trialsRejected (.physicalConflict "reference")))
 
+private def supportReplay (bundle : BundleControl) : Option LineageResult :=
+  let reference := if bundle = .unresolvedTruth then ReferenceControl.unresolvedTrial else .exact
+  lineageReplay .exact (some .exact) (some reference) (bundle := some bundle) (join := true) (support := true)
+
+#guard decide (supportReplay .exact = some (.trialSupport
+  [("blank", some 0, [(0, 1)]), ("reference", some 3, [(3, 1)])] []))
+#guard decide (supportReplay .coarsenedCalls = some (.trialSupport
+  [("blank", some 0, [(0, 1)]), ("reference", some 3, [(3, 3)])] []))
+#guard decide (supportReplay .unresolvedTruth = some (.trialSupport
+  [("blank", some 0, [(0, 1)]), ("reference", some 3, [(3, 1)]), ("uncertain", none, [(0, 1), (3, 3)])] []))
+#guard decide (supportReplay .impossiblePath = some (.trialSupport
+  [("blank", some 0, [(0, 1)]), ("reference", some 3, [])] ["reference"]))
+
 #print axioms callsMatch_exact
 #print axioms observed_unreported
 #print axioms observed_negative
@@ -669,5 +715,9 @@ private def trialsReplay (check : BundleControl) : Option LineageResult :=
 #print axioms JointReferenceTrial.known_truth_supported
 #print axioms JointReferenceTrial.recovery_within_preservation
 #print axioms CheckedReferenceTrials.blank_present
+#print axioms maskAdmits_exact
+#print axioms JointReferenceTrial.compatiblePaths_exact
+#print axioms JointReferenceTrial.compatibleResponses_exact
+#print axioms CheckedReferenceTrials.incompatible_exact
 
 end GeoLean.AssemblageObservationCoarseningFixture
