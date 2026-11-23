@@ -660,7 +660,8 @@ enclosures of the shared-FEM candidate remain separate obligations.
 ## Retained fixed-count campaign lineage
 
 Use the historical SQLite ledger and its report to check the declared
-campaign scope. Run from the GeoLean root with the pinned Lake environment.
+campaign scope. Run from the GeoLean root with the pinned Lake environment
+and a Python environment with `cryptography` installed for Ed25519 verification.
 
 ```sh
 PYTHONPATH=. python3 tools/replay_fixed_campaign.py --lake "$LAKE"
@@ -669,7 +670,10 @@ PYTHONPATH=. python3 tools/replay_fixed_campaign.py --lake "$LAKE"
 The host checks both original file digests. It recomputes the 3,844 event
 digests and their links, binds declaration and audit payload identities to
 the database rows, and compares the derived counts to the report. It
-passes a typed projection with 768 slots to the Lean checker. The checker
+reopens the signed generation, protocol and activation statements and the
+three signed statements for each of the 768 slots under the pinned historical
+local trust snapshot. It checks each payload against its exact declaration,
+subject and signer, then passes the typed projection to Lean. The checker
 requires one registered slot and one terminal outcome per declared index,
 distinct source, specimen and reward identities, and exposure before
 feedback. Each of the fit, calibration and confirmation partitions contains
@@ -684,6 +688,7 @@ declared-scope record consistency. Independent recorder and chronology
 approval, acquisition and RNG provenance, and the current shared-FEM
 candidate's ledger remain open.
 [Replay record](../release/formal-handoffs/GL-W49-E2E01/local-fixed-campaign-lineage.json)
+· [Archived attestation replay](../release/formal-handoffs/GL-W49-E2E01/local-archived-attestations.json)
 
 ## Joint risk under adaptation
 
