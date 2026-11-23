@@ -399,3 +399,16 @@ import GeoLean.Historical.SharedStudyIdentification
 #print axioms GeoLean.Validation.DiscrepancyTransferSource.Certificate.original_documents
 #print axioms GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_target_bound
 #print axioms GeoLean.Validation.DiscrepancyTransferSource.Certificate.conditional_within_limit
+
+#print axioms GeoLean.Validation.CalibratedPredictionComposition.Errors.contrast_variance
+#print axioms GeoLean.Validation.CalibratedPredictionRisk.conditional_joint_coverage
+#print axioms GeoLean.Validation.CalibrationPredictionPartition.Certificate.separated_originals
+#print axioms GeoLean.Validation.CalibrationPredictionOriginals.TrialCertificate.prospective_originals
+#print axioms GeoLean.Validation.CalibrationPredictionStudy.Certificate.no_calibration_payload_reuse
+#print axioms GeoLean.Validation.CalibrationPredictionPhysical.Certificate.physical_premise
+#print axioms GeoLean.Validation.CalibrationPredictionEmpirical.Certificate.original_event_warrant
+#print axioms GeoLean.Validation.CalibrationPredictionMoments.gram_nonnegative
+#print axioms GeoLean.Validation.CalibrationPredictionMomentSource.Certificate.contrast_variance
+#print axioms GeoLean.Validation.CalibrationPredictionSource.Certificate.original_documents
+#print axioms GeoLean.Validation.CalibrationPredictionSource.Certificate.conditional_coverage
+#print axioms GeoLean.Validation.CalibrationPredictionSource.Certificate.conditional_variance

@@ -1,11 +1,61 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W46-A04-CHANGE-11"
+    ],
+    "exit_evidence": "An exact original replay fixture spanning the complete composed source route and an audited variance projection.",
+    "procedure": "Replay a synthetic original study with fitted calibration, two prospective held-out pairs, shared empirical failure risk, a singular correlated covariance and an independent transferred correction. Retain a separate original request with an unresolved coverage criterion.",
+    "source": "tests/lean/accept/DiscrepancyTransferSource.lean",
+    "task": "GL-W46-A04-CHANGE-12"
+  },
+  "end_to_end_original_composition": {
+    "audit": {
+      "GeoLean.Validation.CalibrationPredictionSource.Certificate.conditional_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionSource.Certificate.conditional_variance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionSource.Certificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionSource.Certificate.report_requirements": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "c91beed7663e4af258bf65bdc597d5904294fe64",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CalibrationPredictionSource.olean PROJECT/lean/GeoLean/Validation/CalibrationPredictionSource.lean",
+    "compiled_object_sha256": "sha256:42d336f00325ab2cb6cfe6ce54af62cbefbc1155f2571b6bbe70969931e56b65",
+    "depends_on": [
       "GL-W46-A04-CHANGE-10"
     ],
-    "exit_evidence": "An original end-to-end composed certificate and named scoped coverage and covariance theorems.",
-    "procedure": "Reopen and join the four selected evidence certificates. Preserve scope and basis isolation, reconstruct the original report, and prove that the matching physical interpretation and provisioned empirical execution give the reported joint coverage and variance.",
     "source": "lean/GeoLean/Validation/CalibrationPredictionSource.lean",
+    "source_sha256": "sha256:8fd603d0834097d5421de8f45be398d553d49f5cc46e1e93e0960b29e6cb35d6",
+    "statement": "The standalone entry point joins the exact original study, empirical risk, covariance and physical transfer. It rejects held-out aliases across independently justified roles and recomputes the conditional report. The coverage theorem constructs the separately warranted physical premise on the empirical run, and the variance theorem refers to that same selected joint law and empirical errors.",
     "task": "GL-W46-A04-CHANGE-11"
   },
   "exact_reopened_study_and_payload_partition": {

@@ -2868,9 +2868,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-A04-CHANGE-10` uses GL-W46-A04-CHANGE-09. The original
   combined request selects exact study, empirical, physical and covariance
   roots and freezes the numerical error and coverage criteria.
-- `GL-W46-A04-CHANGE-11` uses GL-W46-A04-CHANGE-10. Join the four exact
-  original certificates and derive the reported coverage and variance
-  on the same interpreted study law.
+- `GL-W46-A04-CHANGE-11` uses GL-W46-A04-CHANGE-10. The exact original
+  certificates report conditional coverage and variance under the same
+  selected law. Independent premises cannot alias held-out originals.
+- `GL-W46-A04-CHANGE-12` uses GL-W46-A04-CHANGE-11. Replay the original
+  synthetic study with paired forecasts, shared risk, singular covariance
+  and its independent physical correction.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
