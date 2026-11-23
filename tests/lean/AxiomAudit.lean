@@ -237,7 +237,10 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 
 #print axioms GeoLean.Statistics.BernoulliReport.checked_support
 #print axioms GeoLean.Statistics.BernoulliReport.checked_interval
+#print axioms GeoLean.Scientific.Methods.certifyEnclosureSupport
+#print axioms GeoLean.Scientific.Methods.pointwiseBounds_sound
 #print axioms GeoLean.Scientific.Methods.RecordedReportCertificate.support
+#print axioms GeoLean.Scientific.Methods.RecordedReportCertificate.observed_interval
 
 #print axioms GeoLean.Scientific.Predicates.TaylorBound.sound
 #print axioms GeoLean.Scientific.Roots.CheckedTaylorWitness.original
