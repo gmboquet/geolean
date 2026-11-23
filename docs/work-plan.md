@@ -3179,6 +3179,15 @@ formal consumers and preserve original theorem statements and provenance.
   chronology sources, independent released date originals and the
   corresponding exact approval and proof return.
 
+- `GL-W46-SCI02-SCOPE` selects the finite original joint fossil
+  observation likelihood and its adopted shared response. Retain
+  terminal detection and classifier uncertainty, explicit reporting
+  outcomes, and the independent specimen and calibration premises.
+  [Development handoff](../release/formal-handoffs/GL-W46-SCI02/local-joint-assemblage-observations.json)
+- `GL-W46-SCI02-CHANGE-01` uses GL-W46-SCI02-SCOPE. Prove exact
+  terminal-call compatibility and the compatible path sum. Check that
+  unknown and unreported calls preserve their different meanings.
+
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
   readings under its declared model. The fixtures warrant the point `4`

@@ -1,0 +1,32 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W46-SCI02-SCOPE"
+    ],
+    "exit_evidence": "Owned proof and small finite fixtures distinguish observed negative, unreported and unknown calls under the same calibrated path law.",
+    "procedure": "Define exact terminal call compatibility for the owned original path likelihood. Prove that an explicit unreported call matches only its own outcome and an unknown classification coarsens all admitted terminal outcomes. Tie the likelihood to the exact compatible path sum, preserving structural missingness.",
+    "source": "lean/GeoLean/Validation/AssemblageObservationCoarsening.lean",
+    "task": "GL-W46-SCI02-CHANGE-01"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "scope": {
+    "contract": "scicert-joint-assemblage-likelihood/0.1",
+    "owner_source": "lean/GeoLean/Validation/AssemblageObservationCoarsening.lean",
+    "predecessor": {
+      "declarations": [
+        "OriginalCertificate.source_meaning",
+        "decodeBytes_valid",
+        "assemblageLikelihood"
+      ],
+      "sha256": "sha256:baabe98bd7791ec4603f3a9c4096b7e522ab5a33652633f5f4f73448110b1de2",
+      "source": "lean/GeoLean/General/AssemblageLikelihoodSource.lean"
+    },
+    "remaining_domain_inputs": [
+      "Adopted environmental-to-deposition, preservation, recovery and classifier evidence for the selected deposit and original specimen support.",
+      "Independently enrolled field or laboratory reference opportunities, detection and effort warrants, and complete specimen, crop and site-family provenance.",
+      "Prespecified transfer scope, independent shift controls and actual held-out acquisition and calibration originals."
+    ],
+    "target": "Prove a finite original joint fossil observation likelihood under an adopted latent distribution and registered shared response. Exact classified and unreported calls constrain terminal outcomes; unknown classifications preserve every compatible class. Keep calibration, specimen and holdout authority and transfer premises explicit."
+  },
+  "task": "GL-W46-SCI02-SCOPE"
+}
