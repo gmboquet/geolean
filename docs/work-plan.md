@@ -3232,9 +3232,13 @@ formal consumers and preserve original theorem statements and provenance.
   distinct acquisition identities and separation from occupied observed
   or ancestry sources.
 - `GL-W46-SCI02-CHANGE-12` uses GL-W46-SCI02-CHANGE-11. Join the three
-  original streams by registered trial and family. Check known truth,
-  physical containment and process blanks, and retain explicit unknown
-  or unreported measurements.
+  original role streams by registered trial and family in plan order.
+  Check known truth, physical containment, process blanks and positive
+  reference support while retaining explicit missing measurements.
+- `GL-W46-SCI02-CHANGE-13` uses GL-W46-SCI02-CHANGE-12. Derive each
+  original trial's exact compatible truth and terminal paths. Retain
+  missing truth and adverse empty support before counting calibration
+  evidence.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

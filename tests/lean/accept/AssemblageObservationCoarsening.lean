@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageReferenceOriginals
+import GeoLean.Validation.AssemblageReferenceTrials
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -307,6 +307,8 @@ private inductive LineageResult
   | streamRejected (reason : ReferenceStreamFailure)
   | bundleAdmitted (sources genealogies : ℕ)
   | bundleRejected (reason : ReferenceOriginalsFailure)
+  | trialsJoined (rows : List (String × Option ℕ × Option ℕ × Option ℕ × List Call))
+  | trialsRejected (reason : ReferenceTrialFailure)
   deriving DecidableEq
 
 private inductive AncestryControl
@@ -392,21 +394,29 @@ private inductive StreamControl
   | foreignFamily
   | zeroEffort
   | reusedUpstream
+  | nullBlank
+  | positiveBlank
+  | foreignTruth
+  | inconsistentRecovery
   deriving DecidableEq
 
 private def fixtureParent (stage : ReferenceStage) : SourceIndex :=
   ancestryRoot (match stage with | .reference => "c" | .taphonomy => "d" | .classification => "e")
 
 private def streamFixture (stage : ReferenceStage) (control : StreamControl) (parent : Option SourceIndex := none)
-    (device : Option String := none) : Document :=
+    (device : Option String := none) (ordered : Bool := false) : Document :=
   let tag := match stage with | .reference => "9" | .taphonomy => "a" | .classification => "b"
   let method := match stage with | .reference => "sha256:0000000000000000000000000000000000000000000000000000000000000002" | .taphonomy => "sha256:0000000000000000000000000000000000000000000000000000000000000003" | .classification => "sha256:0000000000000000000000000000000000000000000000000000000000000004"
   let fields (blank : Bool) : List (String × Json) := match stage with
     | .reference =>
-      [("true_taxa", if blank then .arr #[] else if control = .nullTruth then .null else .arr #[.str "tax-a", .str "tax-b"])]
+      let positive := Json.arr #[.str "tax-a", .str "tax-b"]
+      let mask := if blank then
+          if control = .nullBlank then .null else if control = .positiveBlank then positive else .arr #[]
+        else if control = .nullTruth then .null else if control = .foreignTruth then .arr #[.str "tax-a"] else positive
+      [("true_taxa", mask)]
     | .taphonomy =>
       [("preserved", if blank then .arr #[] else .arr #[.str "tax-a"]),
-       ("recovered", if blank then .arr #[] else .null)]
+       ("recovered", if blank then .arr #[] else if control = .inconsistentRecovery then .arr #[.str "tax-b"] else .null)]
     | .classification => [("calls", Json.mkObj
       [("tax-a", .str (if blank then "unknown" else "unreported")), ("tax-b", .str "negative")])]
   let row (trial family : String) (blank : Bool) :=
@@ -415,7 +425,7 @@ private def streamFixture (stage : ReferenceStage) (control : StreamControl) (pa
   let blank := row "blank" "blank-deposit" true
   let reference := row "reference" (if control = .foreignFamily then "foreign-family" else "training-deposit") false
   let trials := if control = .missingTrial then #[blank] else
-    if control = .duplicateTrial then #[blank, blank] else #[reference, blank]
+    if control = .duplicateTrial then #[blank, blank] else if ordered then #[blank, reference] else #[reference, blank]
   let upstream := if control = .reusedUpstream then (ancestryRoot tag).digest else (parent.getD (fixtureParent stage)).digest
   let text := (Json.mkObj [("format", .str "scicert-joint-fossil-assay-acquisition/1"),
     ("role", .str (if control = .wrongRole then "foreign" else stage.key)), ("assay", .str "sha256:000000000000000000000000000000000000000000000000000000000000000c"),
@@ -434,6 +444,11 @@ private inductive BundleControl
   | sharedParent
   | exposedParent
   | repeatedDevice
+  | unknownBlank
+  | falseBlank
+  | missingReference
+  | outsideTruth
+  | inconsistentPhysical
   deriving DecidableEq
 
 private def opaqueFixture (pin : SourceIndex) (text : String) : Document :=
@@ -446,19 +461,26 @@ private def referenceBundle (check : BundleControl) : ReferenceOriginals :=
     if check = .exposedParent then (measured "7" "held specimen genealogy").measured else fixtureParent .taphonomy
   let classificationParent := fixtureParent .classification
   let taphonomyDevice := if check = .repeatedDevice then some "reference-device" else none
+  let referenceControl := match check with
+    | .unknownBlank => StreamControl.nullBlank
+    | .falseBlank => .positiveBlank
+    | .missingReference => .nullTruth
+    | .outsideTruth => .foreignTruth
+    | _ => .exact
+  let physicalControl := if check = .inconsistentPhysical then StreamControl.inconsistentRecovery else .exact
   let referenceOriginal := opaqueFixture referenceParent "reference source"
   let referenceUpstream := if check = .missingParent then [] else
     if check = .staleParent then [{referenceOriginal with contents := []}] else [referenceOriginal]
   let genealogies := [opaqueFixture (ancestryRoot "8") "blank genealogy", opaqueFixture (ancestryRoot "7") "sample genealogy"]
-  ⟨⟨streamFixture .reference .exact, referenceUpstream⟩,
-    ⟨streamFixture .taphonomy .exact (some taphonomyParent) taphonomyDevice,
+  ⟨⟨streamFixture .reference referenceControl, referenceUpstream⟩,
+    ⟨streamFixture .taphonomy physicalControl (some taphonomyParent) taphonomyDevice (ordered := true),
       [opaqueFixture taphonomyParent "taphonomy source"]⟩,
     ⟨streamFixture .classification .exact, [opaqueFixture classificationParent "classifier source"]⟩,
     if check = .swappedGenealogy then genealogies.reverse else genealogies⟩
 
 private def lineageReplay (check : LineageControl) (ancestry : Option AncestryControl := none)
     (reference : Option ReferenceControl := none) (stream : Option (ReferenceStage × StreamControl) := none)
-    (bundle : Option BundleControl := none) :
+    (bundle : Option BundleControl := none) (join : Bool := false) :
     Option LineageResult := do
   let heldText := acquisitionOriginal "positive"
   let held : AcquisitionOriginals := ⟨measured "6" heldText, measured "7" "held specimen genealogy"⟩
@@ -509,7 +531,16 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
                     let originals := referenceBundle scenario
                     match checkReferenceOriginals result originals with
                     | .error reason => return .bundleRejected reason
-                    | .ok _ => return .bundleAdmitted originals.sources.length originals.genealogies.length
+                    | .ok closure =>
+                      if join then
+                        match checkReferenceTrials closure with
+                        | .error reason => return .trialsRejected reason
+                        | .ok joined =>
+                          let snapshot := joined.rows.map fun row =>
+                            (row.declared.trial, row.truth.row.reading.truthMask, row.physical.row.reading.preservedMask,
+                              row.physical.row.reading.recoveredMask, row.classified.row.reading.calls)
+                          return .trialsJoined snapshot
+                      else return .bundleAdmitted originals.sources.length originals.genealogies.length
                 | some (stage, scenario) =>
                   let original := streamFixture stage scenario
                   let input := if scenario = .staleOriginal then {original with contents := []} else original
@@ -585,6 +616,18 @@ private def bundleReplay (check : BundleControl) : Option LineageResult :=
 #guard decide (bundleReplay .exposedParent = some (.bundleRejected .exposedSource))
 #guard decide (bundleReplay .repeatedDevice = some (.bundleRejected .repeatedAcquisition))
 
+private def trialsReplay (check : BundleControl) : Option LineageResult :=
+  lineageReplay .exact (some .exact) (some .exact) (bundle := some check) (join := true)
+
+#guard decide (trialsReplay .exact = some (.trialsJoined [
+  ("blank", some 0, some 0, some 0, [.unknown, .negative]),
+  ("reference", some 3, some 1, none, [.unreported, .negative])]))
+#guard decide (trialsReplay .unknownBlank = some (.trialsRejected .missingKnownBlank))
+#guard decide (trialsReplay .falseBlank = some (.trialsRejected (.blankConflict "blank")))
+#guard decide (trialsReplay .missingReference = some (.trialsRejected .missingNonzeroReference))
+#guard decide (trialsReplay .outsideTruth = some (.trialsRejected (.unknownTruth "reference")))
+#guard decide (trialsReplay .inconsistentPhysical = some (.trialsRejected (.physicalConflict "reference")))
+
 #print axioms callsMatch_exact
 #print axioms observed_unreported
 #print axioms observed_negative
@@ -622,5 +665,9 @@ private def bundleReplay (check : BundleControl) : Option LineageResult :=
 #print axioms CheckedReferenceStream.trial_support
 #print axioms CheckedDigestRoster.bound
 #print axioms CheckedReferenceOriginals.source_separation
+#print axioms JointReferenceTrial.blank_truth
+#print axioms JointReferenceTrial.known_truth_supported
+#print axioms JointReferenceTrial.recovery_within_preservation
+#print axioms CheckedReferenceTrials.blank_present
 
 end GeoLean.AssemblageObservationCoarseningFixture
