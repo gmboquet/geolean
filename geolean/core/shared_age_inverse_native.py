@@ -288,9 +288,10 @@ def _source_bytes(name, raw):
     return f"def {name} : List UInt8 := List.flatten [\n  {values}]\n"
 
 
-def render_candidate(inventory, expected, expected_request, *, budget, proof_request=None,
-                     forward_inventory=None, expected_forward_inventory=None):
-    """Measure the file inventory and generate an exact input proposition."""
+def candidate_declarations(inventory, expected, expected_request, *, budget, proof_request=None,
+                           forward_inventory=None, expected_forward_inventory=None,
+                           include_identification=False):
+    """Measure the selected inputs and emit their declarations in a shared namespace."""
     limits = budget.limits
     require((forward_inventory is None) == (expected_forward_inventory is None), "INVERSE_FORWARD_SELECTION")
     require(forward_inventory is None or proof_request is not None, "INVERSE_FORWARD_REQUEST")
@@ -352,9 +353,7 @@ def render_candidate(inventory, expected, expected_request, *, budget, proof_req
     def pins(values):
         return "⟨" + ", ".join(json.dumps(value) for value in values) + "⟩"
 
-    parts = [f"""import {MODULE}
-
-namespace SharedAgeCandidateInput
+    parts = ["""namespace SharedAgeCandidateInput
 open GeoLean.Wire GeoLean.Dynamics.SharedAgeInverseInputs
 set_option maxRecDepth 100000
 set_option maxHeartbeats 360000000
@@ -375,6 +374,8 @@ set_option maxHeartbeats 360000000
             original_bytes(f"candidate{index}Cell{ordinal}", cell)
     for role in (*_INVERSE_DOCUMENTS, *_OBSERVATION_DOCUMENTS):
         original_bytes(role, doc[role])
+    if include_identification:
+        original_bytes("identificationBytes", doc["identification"])
     history_roles = ", ".join(
         f"⟨candidate{index}, [{', '.join(f'candidate{index}Cell{i}' for i in range(count))}]⟩"
         for index in range(len(originals))
@@ -390,6 +391,31 @@ def original : OriginalRequest :=
 def custody : Custody := ⟨{pins(inverse_pins)}, {age_pins}, {observation_pins}⟩
 def witnesses : Witnesses := ⟨⟨{radius}, {exact}, {lower}, {upper}⟩, {publication},
   {histories}, {ages}⟩
+end SharedAgeCandidateInput
+""")
+    source = "".join(parts)
+    require(len(source.encode("utf-8")) <= min(_MAX_SOURCE, limits.bytes), "KERNEL_SOURCE_BYTE_LIMIT")
+    budget.tick()
+    return source, measured
+
+
+def render_candidate(inventory, expected, expected_request, *, budget, proof_request=None,
+                     forward_inventory=None, expected_forward_inventory=None):
+    """Measure the file inventory and generate an exact input proposition."""
+    declarations, measured = candidate_declarations(
+        inventory, expected, expected_request, budget=budget, proof_request=proof_request,
+        forward_inventory=forward_inventory, expected_forward_inventory=expected_forward_inventory,
+    )
+    limits = budget.limits
+    bits = min(4096, limits.input_integer_bits)
+    source = f"""import {MODULE}
+
+{declarations}
+namespace SharedAgeCandidateInput
+open GeoLean.Wire GeoLean.Dynamics.SharedAgeInverseInputs
+set_option maxRecDepth 100000
+set_option maxHeartbeats 360000000
+
 def result := replay wireLimits {bits} {min(16384, limits.arithmetic_bits)} custody original witnesses
 
 theorem accepted : result.isSome = true := by
@@ -412,9 +438,8 @@ theorem certified : ∃ checked, result = some checked ∧
 #print axioms accepted
 #print axioms certified
 end SharedAgeCandidateInput
-""")
-    source = "".join(parts)
-    require(len(source) <= min(_MAX_SOURCE, limits.bytes), "KERNEL_SOURCE_BYTE_LIMIT")
+"""
+    require(len(source.encode("utf-8")) <= min(_MAX_SOURCE, limits.bytes), "KERNEL_SOURCE_BYTE_LIMIT")
     budget.tick()
     return source, measured
 

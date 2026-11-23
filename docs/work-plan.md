@@ -3392,6 +3392,13 @@ formal consumers and preserve original theorem statements and provenance.
   publications in the same run remains open.
   [Replay procedure](proof-environment.md#registered-study-identification)
   · [Development handoff](../release/formal-handoffs/GL-E2E-IDENTIFICATION/local-study-binding.json)
+- `GL-E2E-IDENTIFICATION-CHANGE-02` uses GL-E2E-IDENTIFICATION-CHANGE-01,
+  GL-E2E-FORWARD-UQ-CHANGE-02 and GL-E2E-INVERSE-UQ-CHANGE-03.
+  Generate one proof over both original invocations and the exact
+  identification document. Audit the shared files and FEM bounds and
+  prove refusal of a byte-different request. The combined soundness
+  declaration type-checks given successful replay.
+  [Owned replay record](../release/formal-handoffs/GL-E2E-IDENTIFICATION/local-owned-shared-study.json)
 - `GL-E2E-FORWARD-UQ` binds the forward publication to the source and
   execution protocols, the separate numerical request, and the registered
   FEM loads. Its proof covers the exact diffusion mean and both reservoirs

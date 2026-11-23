@@ -1,0 +1,169 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-E2E-IDENTIFICATION-CHANGE-02"
+    ],
+    "exit_evidence": "A closed proof of refusal for the incomplete original publication before numerical replay, with successful replay soundness preserved.",
+    "procedure": "Move the existing identification decoder ahead of the numerical replays and rerun the incomplete selected-original control.",
+    "task": "GL-E2E-IDENTIFICATION-CHANGE-03"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "owned_shared_study_source": {
+    "base_revision": "7a1be2ce9ecbb665327ce8a9cb3f814de89d9a32",
+    "compiler_environment_manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "depends_on": [
+      "GL-E2E-IDENTIFICATION-CHANGE-01",
+      "GL-E2E-FORWARD-UQ-CHANGE-02",
+      "GL-E2E-INVERSE-UQ-CHANGE-03"
+    ],
+    "fixture_selection": {
+      "inventory": "sha256:d02721bac2692de266ee47ead565cc85a03841341ffb584f05573a5d1d50016e",
+      "matched": {
+        "forward": {
+          "execution": "sha256:e57859d7c85eda9826d49d788f8c01f1ac19ff6faf0c0b6865306b7d92b01538",
+          "numerical": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80",
+          "publication": "sha256:6b1525fa5789b62bffcf0402892a3c20604ec18f7525936787334a8b85e0714e",
+          "registration": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1",
+          "request": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2",
+          "source": "sha256:096e84d5dc6de2d9abed4093e4feb4eeb306a0bf9f5c309330e816034e797953"
+        },
+        "inverse": {
+          "affine_source": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3",
+          "alignment": "sha256:bcd39ec20e88e865a78dfe7d303c724a90f894405412ee54d8c13ff35aabcf99",
+          "base_publication": "sha256:91b430298a7e110fb51071b2339d8cd2d603a9b6c5c7fa26f417da76b3dfcdaf",
+          "base_trajectory": "sha256:6b4667ab33f1d34825fc0850569f69185fff6d4605f3100cb7b7431284f52b74",
+          "chronology": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8",
+          "fem_request": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2",
+          "fossils": "sha256:83039fdef561256498cda81c9fe54a7b60d106d86ed866e774181eedaa9dbe1a",
+          "history[0]": "sha256:6b4667ab33f1d34825fc0850569f69185fff6d4605f3100cb7b7431284f52b74",
+          "history[0].cell[0]": "sha256:e34ff784919b04c2f4e7761c785c7471c1b0ef49349779c3b9cd7c9ef79ba13b",
+          "history[0].cell[1]": "sha256:94113e808f7b231496e23c061d0b73f9a9574b005322d1d5a8dc9501156b6e61",
+          "history[0].cell[2]": "sha256:00c139c2c884753bff1baeb1e1df6ae21f6d57f557e62298c2ef6e7093c4b354",
+          "history[0].cell[3]": "sha256:9768cf31238d40efc4a71fb90deb07db364ca86e7549a691ffbed486b031a083",
+          "history[1]": "sha256:6b4667ab33f1d34825fc0850569f69185fff6d4605f3100cb7b7431284f52b74",
+          "history[1].cell[0]": "sha256:2c7bdc2a570c5ec9f2dbd946fffc72cb739ca7ad850ef03a3b30df731d87dfae",
+          "history[1].cell[1]": "sha256:676bac7127df0f4979e7d291a8fb3abdf7db8d77eb6749280d23d02fe220ed71",
+          "history[1].cell[2]": "sha256:a15500303339e8cb2f1f4f5c1c6f43ece5a2aeaf330cc8229934c1bdb4a0eea3",
+          "history[1].cell[3]": "sha256:5a16eb3699d97088426368b0b64b477f49506713c009cd599dac434eb4700dbe",
+          "identification": "sha256:8785050ad28bc58b5034a20262124434989b1ee73455e3a4d2ae34ba79789279",
+          "inverse_report": "sha256:4bccadc2d96c80622ada2be17401a67569164f19237847015a70b53a593b4686",
+          "numerical": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80",
+          "observation_context": "sha256:72c81648d83514ef24e043836537478b4af53976faa71c59eeb309a8905f9933",
+          "observation_publication": "sha256:42ac17b5e2395df271c886ee8f42ec7d95d0aec95513d19ea3f8e3f258aa0c65",
+          "protocol": "sha256:e57859d7c85eda9826d49d788f8c01f1ac19ff6faf0c0b6865306b7d92b01538",
+          "readouts": "sha256:b60a5691490f0724151e1cf3689c1788535fa12a0c2b3ba09dfc06095cba5f5d",
+          "registration": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+        }
+      },
+      "mismatch": {
+        "forward": {
+          "execution": "sha256:e57859d7c85eda9826d49d788f8c01f1ac19ff6faf0c0b6865306b7d92b01538",
+          "numerical": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80",
+          "publication": "sha256:6b1525fa5789b62bffcf0402892a3c20604ec18f7525936787334a8b85e0714e",
+          "registration": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1",
+          "request": "sha256:5b1b489c2d151c6f52e5495e46829ca41f3367de8ba800d9fbf28e55231ff89a",
+          "source": "sha256:096e84d5dc6de2d9abed4093e4feb4eeb306a0bf9f5c309330e816034e797953"
+        },
+        "inverse": {
+          "affine_source": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3",
+          "alignment": "sha256:bcd39ec20e88e865a78dfe7d303c724a90f894405412ee54d8c13ff35aabcf99",
+          "base_publication": "sha256:91b430298a7e110fb51071b2339d8cd2d603a9b6c5c7fa26f417da76b3dfcdaf",
+          "base_trajectory": "sha256:6b4667ab33f1d34825fc0850569f69185fff6d4605f3100cb7b7431284f52b74",
+          "chronology": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8",
+          "fem_request": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2",
+          "fossils": "sha256:83039fdef561256498cda81c9fe54a7b60d106d86ed866e774181eedaa9dbe1a",
+          "history[0]": "sha256:6b4667ab33f1d34825fc0850569f69185fff6d4605f3100cb7b7431284f52b74",
+          "history[0].cell[0]": "sha256:e34ff784919b04c2f4e7761c785c7471c1b0ef49349779c3b9cd7c9ef79ba13b",
+          "history[0].cell[1]": "sha256:94113e808f7b231496e23c061d0b73f9a9574b005322d1d5a8dc9501156b6e61",
+          "history[0].cell[2]": "sha256:00c139c2c884753bff1baeb1e1df6ae21f6d57f557e62298c2ef6e7093c4b354",
+          "history[0].cell[3]": "sha256:9768cf31238d40efc4a71fb90deb07db364ca86e7549a691ffbed486b031a083",
+          "history[1]": "sha256:6b4667ab33f1d34825fc0850569f69185fff6d4605f3100cb7b7431284f52b74",
+          "history[1].cell[0]": "sha256:2c7bdc2a570c5ec9f2dbd946fffc72cb739ca7ad850ef03a3b30df731d87dfae",
+          "history[1].cell[1]": "sha256:676bac7127df0f4979e7d291a8fb3abdf7db8d77eb6749280d23d02fe220ed71",
+          "history[1].cell[2]": "sha256:a15500303339e8cb2f1f4f5c1c6f43ece5a2aeaf330cc8229934c1bdb4a0eea3",
+          "history[1].cell[3]": "sha256:5a16eb3699d97088426368b0b64b477f49506713c009cd599dac434eb4700dbe",
+          "identification": "sha256:8785050ad28bc58b5034a20262124434989b1ee73455e3a4d2ae34ba79789279",
+          "inverse_report": "sha256:4bccadc2d96c80622ada2be17401a67569164f19237847015a70b53a593b4686",
+          "numerical": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80",
+          "observation_context": "sha256:72c81648d83514ef24e043836537478b4af53976faa71c59eeb309a8905f9933",
+          "observation_publication": "sha256:42ac17b5e2395df271c886ee8f42ec7d95d0aec95513d19ea3f8e3f258aa0c65",
+          "protocol": "sha256:e57859d7c85eda9826d49d788f8c01f1ac19ff6faf0c0b6865306b7d92b01538",
+          "readouts": "sha256:b60a5691490f0724151e1cf3689c1788535fa12a0c2b3ba09dfc06095cba5f5d",
+          "registration": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+        }
+      },
+      "request": "sha256:139734651fb8b9f543b7384a7f4f54b2881e48845ecc91605ca08f03f1575c2e"
+    },
+    "incomplete_development_input": {
+      "compiler_exit": 134,
+      "diagnostic": "Stack overflow detected. Aborting.",
+      "log_sha256": "sha256:1d585ca2457f796085080a27322dcd6d72331a0c7c93241d4a9ac6067ede21bd",
+      "proof_source_sha256": "sha256:00b048670fa8148107b767df46d72257fe6b701de77c20b4f4a9a6fc4742521e"
+    },
+    "local_dependency_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "proofs": {
+      "MatchedInputs": {
+        "axioms": {
+          "SharedStudyCandidateInput.certified": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "SharedStudyCandidateInput.sameFEMBounds": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "SharedStudyCandidateInput.sameOriginals": {
+            "axioms": [],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "log_sha256": "sha256:005ce8c8ba080dfeb8cf6e2f510f7a51c509f86e0a15b258be906265a2eae823",
+        "proof_object_sha256": "sha256:019b41747001f4dd522dce88f66779fb14d5b404984a6b186121382917461beb",
+        "proof_source_sha256": "sha256:c33f13df0100c9f0888fab77404107f40ecd8ebb109aee2a7c5f800ab8f05a67"
+      },
+      "MismatchedRequest": {
+        "axioms": {
+          "SharedStudyCandidateInput.differentOriginals": {
+            "axioms": [],
+            "passed": true,
+            "printed": true
+          },
+          "SharedStudyCandidateInput.refused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "log_sha256": "sha256:53da1b96de182d62798916496c9ac5b109712ee7a079816b2ab5e58de5724e89",
+        "proof_object_sha256": "sha256:8e67eaf31cbfddcc2061ec926c38f13dde6f44e7137342b8ac729663aac2d88c",
+        "proof_source_sha256": "sha256:25bd173bab6e77d9264d594b441092d0ba5dd05b722c9bb7dcbebfa3a536f8e3"
+      }
+    },
+    "python_tests_passed": 154,
+    "scope": "Direct local kernel compilation of the matched-source propositions and the cross-request refusal. The combined soundness theorem in this fixture assumes a successful replay result.",
+    "sources": {
+      "geolean/core/e2e_forward_native.py": "sha256:6f5dd24ab14e812364858566bffaa711eebb0e8b980f0d4e0057ed63ced37bbe",
+      "geolean/core/shared_age_inverse_native.py": "sha256:481b986443c210dbf7602b63778156dd97844ef4d8d826f7bae4c74a725ce3a3",
+      "geolean/core/shared_study_native.py": "sha256:ff49342b856a27c6aba9b87bf5a249a1a29088a3fa4cafd7a5ead179eca7d1b4",
+      "lean/GeoLean/Historical/SharedStudyIdentification.lean": "sha256:4e6b64e6823d9de6fcba4285c5dedcfcc9390ed6144c181bab7c84c4841775e2",
+      "tests/test_shared_study_native.py": "sha256:50d512cec0b691ff71839e31dd5bfe449a302d063533244c7b1bd68b57291ff1"
+    },
+    "task": "GL-E2E-IDENTIFICATION-CHANGE-02"
+  }
+}

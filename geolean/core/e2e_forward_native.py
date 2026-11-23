@@ -75,24 +75,21 @@ def _byte_declaration(role, raw):
     return f"def {role}Bytes : List UInt8 := List.flatten [\n  {values}]\n"
 
 
-def render_source(documents, custody, bounds, *, budget, refusal=False):
-    """Measure the selected originals and render the fixed kernel proposition."""
+def input_declarations(documents, custody, bounds, *, budget):
+    """Measure the selected originals and render the shared input declarations."""
     limits = budget.limits
     maximum = min(_SOURCE_LIMIT, limits.bytes)
     require(type(documents) is dict and documents.keys() == set(DOCUMENTS)
             and all(type(raw) is bytes and raw for raw in documents.values()), "FORWARD_DOCUMENT_ROLES")
     require(sum(map(len, documents.values())) <= maximum, "KERNEL_SOURCE_BYTE_LIMIT")
     require(type(bounds) is dict and bounds.keys() == set(BOUNDS), "FORWARD_FEM_BOUNDS")
-    require(type(refusal) is bool, "FORWARD_REPLAY_PROFILE")
     require(type(custody) is dict and custody == _measure_custody(documents, limits), "FORWARD_SOURCE_CUSTODY")
     bits = min(8192, limits.arithmetic_bits)
     fem = ", ".join(_rational(bounds[role], min(bits, limits.input_integer_bits)) for role in BOUNDS)
     pins = ", ".join(json.dumps(custody[role]) for role in CUSTODY)
     original = ", ".join(f"{role}Bytes" for role in DOCUMENTS)
     declarations = "".join(_byte_declaration(role, documents[role]) for role in DOCUMENTS)
-    source = f"""import {MODULE}
-
-namespace RegisteredForwardInput
+    source = f"""namespace RegisteredForwardInput
 open GeoLean.Wire GeoLean.Dynamics.E2EForwardPublication
 set_option maxRecDepth 100000
 set_option maxHeartbeats 360000000
@@ -102,6 +99,26 @@ def wireLimits : Limits := ⟨{limits.bytes}, {limits.depth}, {limits.nodes}, {l
 def pins : Custody := ⟨{pins}⟩
 def original : OriginalDocuments := ⟨{original}⟩
 def bounds : GeoLean.FEM.MixedSquareReplay.RequestedBounds := ⟨{fem}⟩
+end RegisteredForwardInput
+"""
+    require(len(source.encode("utf-8")) <= maximum, "KERNEL_SOURCE_BYTE_LIMIT")
+    budget.tick()
+    return source
+
+
+def render_source(documents, custody, bounds, *, budget, refusal=False):
+    """Measure the selected originals and render the fixed kernel proposition."""
+    require(type(refusal) is bool, "FORWARD_REPLAY_PROFILE")
+    declarations = input_declarations(documents, custody, bounds, budget=budget)
+    bits = min(8192, budget.limits.arithmetic_bits)
+    source = f"""import {MODULE}
+
+{declarations}
+namespace RegisteredForwardInput
+open GeoLean.Wire GeoLean.Dynamics.E2EForwardPublication
+set_option maxRecDepth 100000
+set_option maxHeartbeats 360000000
+
 def result := replayBytes wireLimits {bits} pins original bounds
 """
     if refusal:
@@ -126,7 +143,7 @@ theorem certified : ∃ replayed, result = some replayed ∧ FromOriginal wireLi
 #print axioms certified
 """
     source += "end RegisteredForwardInput\n"
-    require(len(source.encode("utf-8")) <= maximum, "KERNEL_SOURCE_BYTE_LIMIT")
+    require(len(source.encode("utf-8")) <= min(_SOURCE_LIMIT, budget.limits.bytes), "KERNEL_SOURCE_BYTE_LIMIT")
     budget.tick()
     return source
 
