@@ -2915,6 +2915,15 @@ formal consumers and preserve original theorem statements and provenance.
   GL-W38-A01-HANDOFF. Bind the exact adopted measurement covariance and
   operator to the selected field application.
 
+- `GL-W46-RSI02-SCOPE` selects a pre-outcome original validation
+  contract with separate uncertainty, discrepancy, tolerance, threshold
+  and physical support. A revision requires a new original contract and
+  an independent subsequent evaluation.
+  [Development handoff](../release/formal-handoffs/GL-W46-RSI02/local-registered-validation-allowances.json)
+- `GL-W46-RSI02-CHANGE-01` uses GL-W46-RSI02-SCOPE. Reuse the native
+  scalar excess calculation and make the exact uncertainty warrant
+  interpretation and rejection criterion explicit.
+
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
   readings under its declared model. The fixtures warrant the point `4`

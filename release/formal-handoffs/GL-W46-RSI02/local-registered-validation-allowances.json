@@ -1,0 +1,33 @@
+{
+  "continuation": {
+    "depends_on": [
+      "GL-W46-RSI02-SCOPE"
+    ],
+    "exit_evidence": "An exact scalar criterion and adopted rejection theorem with separate deterministic and probabilistic roles.",
+    "procedure": "Define the frozen original measurement and structural radii, tolerance, threshold, scope and witness kinds. Derive the bounded original scalar decision and prove the exact retained interval rejection criterion.",
+    "task": "GL-W46-RSI02-CHANGE-01"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "scope": {
+    "contract": "geolean-registered-validation-allowances/1",
+    "method": "Reuse the original adopted scalar excess arithmetic. Check deterministic and model-conditional probabilistic radii as distinct registered warrant types with same-law risk accounting. Reopening the old contract requires the exact originally adopted criteria. A revision requires a different selected original and independent subsequent evaluation.",
+    "owner_source": "lean/GeoLean/Validation/RegisteredAllowanceCriteria.lean",
+    "predecessors": {
+      "lean/GeoLean/Validation/AdoptedValidationSource.lean": {
+        "declarations": [
+          "replay",
+          "excessBand",
+          "excessBand_sound"
+        ],
+        "sha256": "sha256:5298d98099d7d8b0b516fd6e58a8858ad35e990ffa4e391d6f795d16d72cfca5"
+      }
+    },
+    "remaining_domain_inputs": [
+      "Original signed pre-outcome allowance adoption in the exact physical units, candidate and support.",
+      "Independently selected real measurement and structural witnesses, and any genuinely adopted probability law and risk.",
+      "Fresh independently adopted evaluation if a validation criterion is revised."
+    ],
+    "target": "The selected original validation criterion binds each measurement and discrepancy radius, tolerance, decision threshold and physical support before held-out availability."
+  },
+  "task": "GL-W46-RSI02-SCOPE"
+}
