@@ -3249,6 +3249,10 @@ formal consumers and preserve original theorem statements and provenance.
   GL-W46-SCI02-CHANGE-15. Count original possible opportunities and
   certain hits or exclusions for each fixed event. Preserve missing
   truth, ambiguity and adverse path support.
+- `GL-W46-SCI02-CHANGE-17` uses GL-W46-SCI02-CHANGE-16. Compute the
+  exact finite binomial upper-tail numerator and compare it to rational
+  risk. Prove the normalization and check the inclusive cutoff and
+  boundary probabilities.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
