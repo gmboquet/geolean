@@ -1137,8 +1137,11 @@ python3 -m pytest -q tests/test_codec.py
 The fixture uses the three pinned W02 canonical values, nine malformed wire
 inputs, the wrong bundle shape, and the valid bundle with its selected root.
 GeoLean's Python codec checks the corresponding file and in-memory inputs.
+The formal handoff pins the GeoLean revision, compiler, fixture object,
+named axiom audit and retained SciCert input digests.
 The installed SciCert CLI and API and the cross-platform release replay use
 the candidate and environment inputs from the SciCert plan.
+[W02 formal handoff](../release/formal-handoffs/GL-W02-A01/canonical-source-handoff.json)
 
 ## Original typed object graphs
 
