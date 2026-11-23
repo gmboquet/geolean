@@ -95,6 +95,7 @@ import GeoLean.UQ.PosteriorSource
 import GeoLean.UQ.RobustSource
 import GeoLean.UQ.PartitionedDualGuard
 import GeoLean.UQ.CoupledModeApproximationSource
+import GeoLean.UQ.FamilyHistoryEvidence
 import GeoLean.UQ.GuardedSource
 import GeoLean.UQ.CoupledFlowCalculus
 import GeoLean.Language.V1.CompilerIteration
