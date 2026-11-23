@@ -2542,6 +2542,12 @@ formal consumers and preserve original theorem statements and provenance.
   consumer needs candidate-specific marginal and execution evidence.
   [Execution theorem](../lean/GeoLean/UQ/ForwardExecution.lean)
   · [Development handoff](../release/formal-handoffs/GL-W45-A01/local-forward-execution.json)
+- `GL-W45-A01-JOINT-SCOPE` starts from the existing forward execution
+  and W44 joint-risk proofs. Select the exact reference and six successive
+  error roles, one joint law and a separate once-charged event roster.
+  [Joint execution task register](../release/formal-handoffs/GL-W45-A01/local-forward-execution.json)
+- `GL-W45-A01-JOINT-CHANGE-01` uses JOINT-SCOPE. Prove the final output
+  enclosure from each local successful increment and the shared risks.
 - `GL-W45-A02` replays the continuous posterior and global dual certificates
   from their original requests and artifacts. The continuous fixture proves
   a normalized atomless posterior with mean `32/63`, an exact global dual
