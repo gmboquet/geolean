@@ -56,12 +56,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI03-CHANGE-17"
+      "GL-W46-RSI03-CHANGE-18"
     ],
-    "exit_evidence": "No omitted, duplicated or relabelled patch and a precisely selected original projection for each pair.",
-    "procedure": "Reopen the complete original released reading roster and assemble the matching water/bed pairs for each exact patch and calibration. Carry source roots, censoring and model-dependent variance into the signed nonlinear projection.",
-    "source": "lean/GeoLean/Validation/CoDatumFloodProjection.lean",
-    "task": "GL-W46-RSI03-CHANGE-18"
+    "exit_evidence": "A reusable original-byte report for the scoped pilot with explicit evidence and decision scope.",
+    "procedure": "Aggregate the admitted patch projections into the original named cell means and total extent, apply their exact fixed numerical criteria and export the usual replay route with the retained law and source identities.",
+    "source": "lean/GeoLean/Validation/CoDatumFloodReplay.lean",
+    "task": "GL-W46-RSI03-CHANGE-19"
   },
   "directed_field_comparison": {
     "audit": {
@@ -126,6 +126,29 @@
     "source_sha256": "sha256:54cf773ece0c70c8b7fb8b052c5966a59babf2485e86ee484e0ba4a35f89ec8d",
     "statement": "For measurable, finite and disjoint patches whose union is the declared domain, the true wetted sets are also disjoint. Their total physical wet measure lies between the sum of the registered lower and upper patch areas.",
     "task": "GL-W46-RSI03-CHANGE-04"
+  },
+  "exact_original_patch_projections": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.PatchProjection.depth_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "aaf0359486c12fae113f8db182425ae421cc69d1",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CoDatumFloodProjection.olean PROJECT/lean/GeoLean/Validation/CoDatumFloodProjection.lean",
+    "compiled_object_sha256": "sha256:c3f9b20d4249c57f0afa3972e27ec5f3812f7b25e7b395cadf70547b42d4d064",
+    "depends_on": [
+      "GL-W46-RSI03-CHANGE-17"
+    ],
+    "source": "lean/GeoLean/Validation/CoDatumFloodProjection.lean",
+    "source_sha256": "sha256:b1578895b9df3bcf438dff6ede57398e383d7292df12dc71f23f1d92d254af9e",
+    "statement": "Every present reading body matches the admitted source inventory. An exact ordered patch projection assembles both reserved original readings on the same area and calibration. It retains the precise residual warrant, contrast variance and absent or censored form, with a conditional nonlinear depth implication.",
+    "task": "GL-W46-RSI03-CHANGE-18"
   },
   "format": "geolean-local-development-handoff/1",
   "heldout_survey_partition": {
