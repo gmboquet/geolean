@@ -51,10 +51,43 @@
   },
   "continuation": {
     "depends_on": [
+      "GL-W46-RSI01-CHANGE-05"
+    ],
+    "exit_evidence": "Observed native original rejection controls in both full quantitative measurement roles.",
+    "procedure": "Refuse asymmetric, indefinite, negative-variance, ragged and oversized originals, invalid coupled zero pivots, and altered factor evidence. Exercise both full measurement partitions and confirm the distinct adverse result stays rejected.",
+    "source": "tests/lean/accept/QuantitativeCovariance.lean",
+    "task": "GL-W46-RSI01-CHANGE-06"
+  },
+  "default_quantitative_packet_covariance_proofs": {
+    "audit": {
+      "GeoLean.Validation.QuantitativeValidationSource.decodePacket_covariances": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.QuantitativeValidationSource.originalPacket_checkedCovariances": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "dd1d7be71e7050c7045c128af5b50a8cc17843d9",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46QuantitativeValidationSource.olean PROJECT/lean/GeoLean/Validation/QuantitativeValidationSource.lean",
+    "compiled_object_sha256": "sha256:2dd5f3e0ec1289b69699bee03f2d54c79d6c08a05beab7be30d6f40346af1eff",
+    "depends_on": [
       "GL-W46-RSI01-CHANGE-04"
     ],
-    "exit_evidence": "Default full quantitative assessment acceptance entails checked covariance meaning for both measurement roles.",
-    "procedure": "Thread the existing checked real covariance proof through full original calibration and held-out measurement decoding. Preserve legacy packet result types and retain a named original-packet theorem for both accepted covariances.",
+    "source": "lean/GeoLean/Validation/QuantitativeValidationSource.lean",
+    "source_sha256": "sha256:8aa6a7c5f60c2c8f166ec0f4cc481bdf3c19ffa9647688746b841d50e4a608f1",
+    "statement": "The original calibration and held-out measurements are admitted with their verified real covariance proofs, and the full packet theorem keeps both. Legacy Packet and Measurement projections retain their interfaces.",
     "task": "GL-W46-RSI01-CHANGE-05"
   },
   "exact_elimination_candidates": {

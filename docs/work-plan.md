@@ -2903,8 +2903,10 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI01-CHANGE-04` uses GL-W46-RSI01-CHANGE-03. Seven original
   covariance fixtures and a full original assessment retain exact
   correlated and singular matrices, including the nonzero null direction.
-- `GL-W46-RSI01-CHANGE-05` uses GL-W46-RSI01-CHANGE-04. Carry the proofs
-  through full original calibration and held-out packet acceptance.
+- `GL-W46-RSI01-CHANGE-05` uses GL-W46-RSI01-CHANGE-04. The native
+  complete validation report carries proofs for both original roles.
+- `GL-W46-RSI01-CHANGE-06` uses GL-W46-RSI01-CHANGE-05. Refuse invalid
+  originals and false factors in the default source and full packet.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
