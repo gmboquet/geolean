@@ -3668,6 +3668,19 @@ formal consumers and preserve original theorem statements and provenance.
   original registered trajectory laws and horizon discharge the terminal
   enclosure premise, then attach the rule to the selected root request.
   [Paired fitted coverage evidence](../release/formal-handoffs/GL-W48-E2E01/local-paired-fitted-coverage.json)
+- `GL-W48-E2E01-CHANGE-04` uses `GL-W48-E2E01-CHANGE-03` and the original
+  trajectory replay from `GL-E2E-COUPLED-DYNAMICS`. Decode each fitted
+  trajectory, recheck the registered FEM forcing over its stages and
+  recover the final center and combined numerical and forcing radius.
+  Require its exact terminal time and one forward row with the same
+  history name. Compare both coordinate enclosures to that row, preserving
+  separate disjoint and unresolved containment outcomes. Use both checked
+  endpoints to prove coverage for the original fitted pair. Replay the
+  matching fixture, changed time, narrowed interval, disjoint interval and
+  missing or duplicate row controls. Replay the retained gradual history
+  against its original forward bands. The candidate root requires matching
+  physical publications or a new certified enclosure of its fitted traces.
+  [Terminal coverage evidence](../release/formal-handoffs/GL-W48-E2E01/local-original-terminal-coverage.json)
 - `GL-W41-A01` replays original solver packets and separate requests for the
   retained dominance and approximate-inverse profiles. The checker binds
   the CSR operator, RHS, candidate and affine quantity of interest. It
