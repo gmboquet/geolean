@@ -68,21 +68,13 @@ def certifyCoreLeaf {entries Γ input} (unique : Graph.UniqueEntries entries) :
   | .stability matrixRef lower,.matrixStable actual matrix bound => do
     if _reference : matrixRef = actual then
       let reflected ← reflectQuantity bound
-      if value : reflected.value = lower.value then
-        if positive : 0 < lower.value then
-          if symmetric : ∀ i j,matrixDenote matrix i j = matrixDenote matrix j i then
-            if dominant : ∀ i,lower.value + ∑ j,|rationalOff (matrixDenote matrix) i j| ≤ matrixDenote matrix i i then
-              let stable : MatrixStability matrix := ⟨lower.value,positive,symmetric,dominant⟩
-              some ⟨by
-                intro world ρ
-                change 0 < quantityDenote ρ bound ∧ _
-                have denotation := reflected.meaning ρ
-                rw [value] at denotation
-                rw [denotation]
-                exact ⟨by exact_mod_cast positive,matrix_stability_squared stable⟩⟩
-            else none
-          else none
-        else none
+      if value : reflected.value = lower.value then do
+        let ⟨stable, same⟩ ← certifyDeclaredMatrix matrix lower.value
+        some ⟨by
+          intro world ρ
+          change 0 < quantityDenote ρ bound ∧ _
+          rw [reflected.meaning ρ, value, ← same]
+          exact ⟨by exact_mod_cast stable.positive, matrix_stability_squared stable⟩⟩
       else none
     else none
   | .exponential argument degree lower,.expLower actualArgument actualLower => do

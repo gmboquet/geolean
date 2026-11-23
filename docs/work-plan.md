@@ -2498,6 +2498,15 @@ formal consumers and preserve original theorem statements and provenance.
   Source run admission and process provenance remain open.
   [macOS method replay](../release/formal-handoffs/GL-W10-A01/macos-typed-method-replay.json)
   · [Linux method and report replay](../release/formal-handoffs/GL-W10-A01/linux-typed-method-replay.json)
+- `GL-W09-A01-CHANGE-01`, after `GL-W09-A01-SCOPE`, computes the
+  minimum exact rational row margin of the selected operator and proves
+  both the row inequalities and attainment. The typed stability rule
+  checks the declared positive bound against that minimum. The fixed
+  source request has margin `2`, squared original residual `5/32` and
+  coordinate radius `1/4`. Its controls cover asymmetry, non-dominance,
+  a foreign operator, and an understated residual. Use the pinned source
+  and fixture commands in the standalone record for `GL-W09-A01-READY`.
+  [Fixed SPD record](../release/formal-handoffs/GL-W09-A01/local-fixed-spd-residual.json)
 - `GL-W11-A01` has a fresh kernel proof for the fixed 16-draw product
   Bernoulli coverage and controls for stale parameters and tail witnesses.
   `GL-W12-A01` has a fresh kernel proof of the retained Taylor lower bound

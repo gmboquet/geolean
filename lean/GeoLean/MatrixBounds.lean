@@ -1,4 +1,5 @@
 import GeoLean.Analysis
+import Mathlib.Data.List.MinMax
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
 open scoped BigOperators
@@ -14,6 +15,28 @@ def applyMatrix (A : ι → ι → ℝ) (x : ι → ℝ) (i : ι) : ℝ := ∑ j
 def squareNorm (x : ι → ℝ) : ℝ := ∑ i, x i ^ 2
 
 def quadratic (A : ι → ι → ℝ) (x : ι → ℝ) : ℝ := ∑ i, ∑ j, A i j * x i * x j
+
+def rationalOff {n : ℕ} (A : Fin n → Fin n → ℚ) (i j : Fin n) : ℚ :=
+  if i = j then 0 else A i j
+
+def rationalRowMargin {n : ℕ} (A : Fin n → Fin n → ℚ) (i : Fin n) : ℚ :=
+  A i i - ∑ j, |rationalOff A i j|
+
+/-- The greatest lower bound certified by the rational row margins.
+The empty system supplies no observed margin. -/
+def gershgorinLower {n : ℕ} (A : Fin n → Fin n → ℚ) : Option ℚ :=
+  ((List.finRange n).argmin (rationalRowMargin A)).map (rationalRowMargin A)
+
+theorem gershgorinLower_spec {n : ℕ} {A : Fin n → Fin n → ℚ} {lower : ℚ}
+    (computed : gershgorinLower A = some lower) :
+    (∀ i, lower + ∑ j, |rationalOff A i j| ≤ A i i) ∧
+    ∃ i, lower = rationalRowMargin A i := by
+  obtain ⟨row, selected, rfl⟩ := Option.map_eq_some_iff.mp computed
+  refine ⟨?_, row, rfl⟩
+  intro i
+  have least := List.le_of_mem_argmin (f := rationalRowMargin A) (a := i)
+    (List.mem_finRange i) (show row ∈ (List.finRange n).argmin (rationalRowMargin A) by simp [selected])
+  exact le_sub_iff_add_le.mp least
 
 lemma pair_lower (a x y : ℝ) : -( |a| * (x ^ 2 + y ^ 2) / 2) ≤ a * x * y := by
   by_cases h : 0 ≤ a

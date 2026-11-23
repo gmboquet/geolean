@@ -1,7 +1,21 @@
-import GeoLean.General.LinearSystem
+import GeoLean.General.SolverReplay
+import Mathlib.Tactic.Eval
 
-open GeoLean.General.LinearSystem
+namespace GeoLean.FixedSPDResidualFixture
+
+open GeoLean.General.LinearSystem GeoLean.General.SolverReplay
+open GeoLean.MatrixBounds (gershgorinLower)
+
 open scoped BigOperators
+
+set_option maxRecDepth 50000
+set_option maxHeartbeats 40000000
+
+local instance : DecidableEq (Except Refusal Result)
+  | .ok a, .ok b => decidable_of_iff (a = b) (by simp)
+  | .error a, .error b => decidable_of_iff (a = b) (by simp)
+  | .ok _, .error _ => .isFalse (by intro h; cases h)
+  | .error _, .ok _ => .isFalse (by intro h; cases h)
 
 private def operator (values : List ℚ) : CSR :=
   ⟨2, [0, 2, 4], [0, 1, 0, 1], values⟩
@@ -15,15 +29,12 @@ private def nonDominantMatrix := operator [1, -1, -1, 1]
 private def packet (matrix : CSR) (residualUpper : ℚ) : Packet :=
   ⟨approximation matrix, .dominance 2, residualUpper⟩
 
-private theorem residualSquared :
+theorem exact_margin : gershgorinLower (approximation sourceMatrix).A = some 2 := by
+  decide +kernel
+
+theorem residual_squared :
     (∑ i, residual (approximation sourceMatrix) i ^ 2) = 5/32 := by
   decide +kernel
-
-private theorem checkedResidual : Valid (packet sourceMatrix (1/2)) 0 (1/4) := by
-  decide +kernel
-
-example : (Claim.mk (approximation sourceMatrix) (1/4)).denotation :=
-  claim_sound (packet sourceMatrix (1/2)) 0 (1/4) checkedResidual
 
 example : ¬ Valid (packet asymmetricMatrix (1/2)) 0 (1/4) := by
   intro accepted
@@ -44,6 +55,67 @@ example : ¬ Valid (packet sourceMatrix (3/8)) 0 (3/16) := by
   intro accepted
   have upper := accepted.2.2.2.1
   change (∑ i, residual (approximation sourceMatrix) i ^ 2) ≤ (3/8 : ℚ)^2 at upper
-  rw [residualSquared] at upper
+  rw [residual_squared] at upper
   have understated : ¬ (5/32 : ℚ) ≤ (3/8 : ℚ)^2 := by decide +kernel
   exact understated upper
+
+private def originalPacket : String := include_str "../../fixtures/solver_replay/fixed-spd-packet.json"
+private def originalRequest : String := include_str "../../fixtures/solver_replay/fixed-spd-request.json"
+private def bytes (text : String) := text.toUTF8.data.toList
+private def limits : GeoLean.Wire.Limits := {bytes := 8192}
+private def check (source request : String) := replay (bytes source) (bytes request) limits 4096
+
+private def selected : Result :=
+  ⟨.rational (packet sourceMatrix (1/2)), ⟨approximation sourceMatrix, 1/4⟩⟩
+
+theorem exact_original_replay : check originalPacket originalRequest = .ok selected := by
+  decide +kernel
+
+theorem original_coordinate_radius : selected.radius = 1/4 := by decide +kernel
+
+theorem original_solution_bound : (Claim.mk (approximation sourceMatrix) (1/4)).denotation := by
+  exact (replay_sound exact_original_replay).solution
+
+private def matrixValues := r#""values":["3/1","-1/1","-1/1","3/1"]"#
+private def asymmetricValues := r#""values":["3/1","-1/1","-2/1","4/1"]"#
+private def nonDominantValues := r#""values":["1/1","-1/1","-1/1","1/1"]"#
+private def foreignValues := r#""values":["13/4","-1/1","-1/1","3/1"]"#
+
+private def asymmetricPacket := eval% (originalPacket.replace matrixValues asymmetricValues)
+private def asymmetricRequest := eval% (originalRequest.replace matrixValues asymmetricValues)
+private def nonDominantPacket := eval% (originalPacket.replace matrixValues nonDominantValues)
+private def nonDominantRequest := eval% (originalRequest.replace matrixValues nonDominantValues)
+private def foreignPacket := eval% (originalPacket.replace matrixValues foreignValues)
+private def foreignRequest := eval% (originalRequest.replace matrixValues foreignValues)
+private def understatedPacket :=
+  eval% (originalPacket.replace r#""upper":"1/2""# r#""upper":"3/8""#)
+
+theorem asymmetric_original_refused :
+    check asymmetricPacket asymmetricRequest = .error .numerical := by decide +kernel
+
+theorem non_dominant_original_refused :
+    check nonDominantPacket nonDominantRequest = .error .numerical := by decide +kernel
+
+theorem different_operator_has_its_own_margin :
+    ((check foreignPacket foreignRequest).toOption.bind
+      (fun result => gershgorinLower result.witness.linear.approximation.A)) = some 2 := by
+  decide +kernel
+
+theorem foreign_operator_refused :
+    check foreignPacket originalRequest = .error .differentProblem := by decide +kernel
+
+theorem understated_original_residual_refused :
+    check understatedPacket originalRequest = .error .numerical := by decide +kernel
+
+#print axioms exact_margin
+#print axioms residual_squared
+#print axioms exact_original_replay
+#print axioms original_coordinate_radius
+#print axioms original_solution_bound
+#print axioms asymmetric_original_refused
+#print axioms non_dominant_original_refused
+#print axioms different_operator_has_its_own_margin
+#print axioms foreign_operator_refused
+#print axioms understated_original_residual_refused
+
+end GeoLean.FixedSPDResidualFixture

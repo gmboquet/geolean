@@ -5,11 +5,8 @@ namespace GeoLean.Scientific.Predicates
 open GeoLean.Wire GeoLean.Scientific.Objects
 open scoped BigOperators
 
-def rationalOff {n : Nat} (A : Fin n → Fin n → Rat) (i j : Fin n) : Rat :=
-  if i = j then 0 else A i j
-
-def rationalRowMargin {n : Nat} (A : Fin n → Fin n → Rat) (i : Fin n) : Rat :=
-  A i i - ∑ j, |rationalOff A i j|
+abbrev rationalOff {n : Nat} := @GeoLean.MatrixBounds.rationalOff n
+abbrev rationalRowMargin {n : Nat} := @GeoLean.MatrixBounds.rationalRowMargin n
 
 def realMatrix {entries reference} (m : MatrixView entries reference) :
     Fin m.space.payload.value.dimension.val → Fin m.space.payload.value.dimension.val → ℝ :=
@@ -21,25 +18,29 @@ structure MatrixStability {entries reference} (m : MatrixView entries reference)
   symmetric : ∀ i j,matrixDenote m i j = matrixDenote m j i
   dominant : ∀ i,lower + ∑ j,|rationalOff (matrixDenote m) i j| ≤ matrixDenote m i i
 
-/- An owned exact rational witness search. This is intentionally a conservative
-   SDD profile, not a solver-success flag or a test of floating eigenvalues. The
-   certificate stores all proposition evidence on the actual decoded matrix. -/
-def certifyMatrix {entries reference} (m : MatrixView entries reference) : Option (MatrixStability m) :=
-  let n := m.space.payload.value.dimension.val
-  let first : Fin n := ⟨0,m.space.payload.value.dimension.property⟩
-  let lower := (List.finRange n).foldl (fun a i => min a (rationalRowMargin (matrixDenote m) i))
-    (rationalRowMargin (matrixDenote m) first)
-  if hp : 0 < lower then
-    if hs : ∀ i j,matrixDenote m i j = matrixDenote m j i then
-      if hd : ∀ i,lower + ∑ j,|rationalOff (matrixDenote m) i j| ≤ matrixDenote m i i then
-        some ⟨lower,hp,hs,hd⟩
-      else none
-    else none
-  else none
+private def certifyAtMargin {entries reference} (m : MatrixView entries reference) {floor : ℚ}
+    (computed : GeoLean.MatrixBounds.gershgorinLower (matrixDenote m) = some floor) (lower : ℚ) :
+    Option {certificate : MatrixStability m // certificate.lower = lower} := do
+  let .isTrue positive := inferInstanceAs (Decidable (0 < lower)) | none
+  let .isTrue symmetric := inferInstanceAs (Decidable (∀ i j, matrixDenote m i j = matrixDenote m j i)) | none
+  let .isTrue bounded := inferInstanceAs (Decidable (lower ≤ floor)) | none
+  let rows := (GeoLean.MatrixBounds.gershgorinLower_spec computed).1
+  return ⟨⟨lower, positive, symmetric, fun i => (add_le_add_right bounded _).trans (rows i)⟩, rfl⟩
+
+/-- Check the requested positive lower bound against the recomputed margin
+of the source-typed matrix. A conservative requested bound remains valid. -/
+def certifyDeclaredMatrix {entries reference} (m : MatrixView entries reference) (lower : ℚ) :
+    Option {certificate : MatrixStability m // certificate.lower = lower} := do
+  let ⟨_, computed⟩ ← (GeoLean.MatrixBounds.gershgorinLower (matrixDenote m)).attach
+  certifyAtMargin m computed lower
+
+def certifyMatrix {entries reference} (m : MatrixView entries reference) : Option (MatrixStability m) := do
+  let ⟨lower, computed⟩ ← (GeoLean.MatrixBounds.gershgorinLower (matrixDenote m)).attach
+  (certifyAtMargin m computed lower).map Subtype.val
 
 theorem rational_off_cast {n : Nat} (A : Fin n → Fin n → Rat) (i j : Fin n) :
     ((rationalOff A i j : Rat) : ℝ) = GeoLean.MatrixBounds.off (fun i j => ((A i j : Rat) : ℝ)) i j := by
-  by_cases h : i = j <;> simp [rationalOff,GeoLean.MatrixBounds.off,h]
+  by_cases h : i = j <;> simp [rationalOff, GeoLean.MatrixBounds.rationalOff, GeoLean.MatrixBounds.off, h]
 
 theorem stability_real_conditions {entries reference} {m : MatrixView entries reference} (cert : MatrixStability m) :
     0 < (cert.lower : ℝ) ∧

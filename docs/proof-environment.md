@@ -1216,6 +1216,22 @@ encoding. Physical error channels, large sparse capacity, and current
 candidate qualification remain separate obligations.
 [Solver replay record](../release/formal-handoffs/GL-W41-A01/local-solver-replay.json)
 
+For the fixed W09 SPD system, run the standalone original-byte fixture
+with the same pinned toolchain.
+
+```sh
+"$LAKE" build +GeoLean.General.SolverReplay +GeoLean.Wire.Scientific.Roots.PrimitiveRules
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/FixedSPDResidual.lean
+```
+
+The typed stability check recomputes the smallest rational Gershgorin
+row margin from the selected matrix. The fixture establishes margin `2`,
+squared original residual `5/32`, and an error radius of `1/4` for each
+coordinate of the unique discrete solution. It replays the original
+packet and separate request, then checks the asymmetric, non-dominant,
+foreign-operator and understated-residual variants.
+[Fixed SPD record](../release/formal-handoffs/GL-W09-A01/local-fixed-spd-residual.json)
+
 The development command resolves the archived inverse inputs and checks
 the forward publication on the exact same execution protocol. It refuses
 a separately valid forward publication tied to a different protocol. The

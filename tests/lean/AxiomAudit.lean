@@ -88,6 +88,7 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.Analysis.exponential_tail_from_lower
 #print axioms GeoLean.Analysis.certified_enclosed_mean
 
+#print axioms GeoLean.MatrixBounds.gershgorinLower_spec
 #print axioms GeoLean.MatrixBounds.diagonal_dominance_coercive
 
 #print axioms GeoLean.MatrixBounds.squared_stability
