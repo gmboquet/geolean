@@ -46,13 +46,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-26",
-      "GL-W46-SCI02-CHANGE-27"
+      "GL-W46-SCI02-CHANGE-28",
+      "GL-W46-SCI02-CHANGE-04"
     ],
-    "exit_evidence": "Typed calibration assessment that cannot turn either an incompatible measurement or an empty shared mixture set into a supported interval, with original-file controls for both distinct failures.",
-    "procedure": "Classify the complete checked batch by first considering the exact original incompatible trial roster. If that roster is empty, distinguish empty shared support from a supported closed interval, retaining the exact support and original diagnostics. Prove the supported projection is equivalent to compatibility and existence of a single unit-interval fraction satisfying all event constraints.",
-    "source": "lean/GeoLean/Validation/AssemblageCalibrationAssessment.lean",
-    "task": "GL-W46-SCI02-CHANGE-28"
+    "exit_evidence": "One checked original calibration-to-likelihood ingress with proof of exact declared interval and scoped per-fraction normalization. Exact, stale, inconsistent and incompatible original controls run through the same checker.",
+    "procedure": "Recompute and assess calibration from the exact original reference closure selected by the observation packet. Require the packet's two declared mixture bounds to equal the supported endpoints exactly. Return a typed adverse result for an incompatible trial, empty calibration or stale declared interval. Bind the admitted packet's normalized likelihood at its original shared fraction to the recomputed support.",
+    "source": "lean/GeoLean/Validation/AssemblageCalibratedOriginalReplay.lean",
+    "task": "GL-W46-SCI02-CHANGE-29"
   },
   "exact_calibration_binomial_monotonicity": {
     "audit": {
@@ -914,6 +914,62 @@
     "source_sha256": "sha256:4fd650e5b4100fd38935af5a0465657efe5ee78df862ebdbbb4bcf39a1fd8d90",
     "statement": "The admitted historical fossil acquisition is found in the exact measured evidence roster. The separately selected assay must match the full canonical embedded original. The original reading binds the selected classifier, opportunity, in-situ deposition association, unit effort, specimen, family, event, calls and genealogy.",
     "task": "GL-W46-SCI02-CHANGE-05"
+  },
+  "original_calibration_assessment": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.CalibrationAssessment.band_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.CalibrationBatch.assess_fraction_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.CalibrationBatch.assess_supported_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "34627bae56320c3aa8d914ddf746b90468a316a9",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageCalibrationAssessment.olean PROJECT/lean/GeoLean/Validation/AssemblageCalibrationAssessment.lean",
+    "compiled_object_sha256": "sha256:4a38779641d8926b810dd3b215199f07c4754690d9c86255c8d1258fbaaa29d2",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-26",
+      "GL-W46-SCI02-CHANGE-27"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:06c3d946159854466520583b8f7a17ff6bac15ca1db77063d6186f2b027baab5",
+      "diagnostic_sha256": "sha256:c017b2f7e1b4edaeb0f247a5baab0ae583a9c0979e462a81502cddebc6d3ad49",
+      "new_cases": [
+        "supported full shared unit interval",
+        "supported narrowed interval from replicated original observations",
+        "empty event intersection with individually compatible paths",
+        "incompatible original trial remains adverse despite nonempty numerical support"
+      ],
+      "passed_controls": 176,
+      "printed_audits": 92,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:983bbb24af7b2b79982114af7a93a325950421327e058b5cbaf58590dcafd9da"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageCalibrationAssessment.lean",
+    "source_sha256": "sha256:769553724ccb20680b7b89b301be7b70bedf9518fc8ee83d840d0120d5adf9c3",
+    "statement": "A supported calibration band exists exactly when the original incompatible-trial roster is empty and the complete event batch admits one shared fraction. Empty numerical support and incompatible original measurements are distinct typed adverse results, each with its original scope retained.",
+    "task": "GL-W46-SCI02-CHANGE-28"
   },
   "original_calibration_event_batch": {
     "audit": {
