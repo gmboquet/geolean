@@ -161,4 +161,161 @@ theorem synthetic_path_attains_transferred_bound :
 
 #print axioms synthetic_path_attains_transferred_bound
 
+private def refuses (input : Originals) (approved : Request) (expected : DiscrepancyTransferSource.Failure) : Bool :=
+  match DiscrepancyTransferSource.replay input (pins input) approved limits 256 with
+  | .ok _ => false
+  | .error actual => decide (actual = expected)
+
+-- unwarranted-observed-regime
+#guard refuses
+  { transferInput with report := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/unwarranted-observed-regime/report.json"), ⟨"sha256:21ee8e3f5f74e9476104e34a19998d26e120c81c2af8a6c768976c60e3dea2c5", 280⟩⟩ }
+  transferSelection
+  .reportProjectionMismatch
+
+-- dropped-scale-error
+#guard refuses
+  { transferInput with report := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/dropped-scale-error/report.json"), ⟨"sha256:e365917884468f413cfed9b7ed9a8f662380b0a4e0b57ad92010be943f070882", 283⟩⟩ }
+  transferSelection
+  .reportProjectionMismatch
+
+-- empirical-promotion
+#guard refuses
+  { transferInput with report := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/empirical-promotion/report.json"), ⟨"sha256:b063675ec1f3cb275434d90013bfc3cc5e633757d33bb88f9a5d18ff793a906d", 306⟩⟩ }
+  transferSelection
+  .reportRejected
+
+-- forged-tighter-pass
+#guard refuses
+  { unresolvedInput with report := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/forged-tighter-pass/report.json"), ⟨"sha256:d588252a95ae2bf09ddf79905593c590c64b8c318bd0879b2669e8e4d7592af2", 282⟩⟩ }
+  unresolvedSelection
+  .reportProjectionMismatch
+
+-- foreign-request-reference
+#guard refuses
+  { transferInput with report := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/foreign-request-reference/report.json"), ⟨"sha256:f168d5da8099559480ba4cbd268071a60db2ea354525b671b0ae9f9909be7871", 282⟩⟩ }
+  transferSelection
+  .requestReferenceMismatch
+
+-- missing-registered-location
+#guard refuses
+  { transferInput with
+    request := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/missing-registered-location/request.json"), ⟨"sha256:af8eca174b847dd658e84804e493e72c521bfa223881eafe0c413627756041b8", 3055⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/missing-registered-location/report.json"), ⟨"sha256:f9092415fffbc72be361a01403ae01f0e2b0b75b0810f71699cc754752181a1f", 282⟩⟩ }
+  { transferSelection with warrants := { transferSelection.warrants with location := none } }
+  .warrantsSelectionMismatch
+
+-- missing-registered-scale
+#guard refuses
+  { transferInput with
+    request := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/missing-registered-scale/request.json"), ⟨"sha256:24f320876bca9eb7af2f8b3865488d79db05c604c2f653f2bc8135c11d0b9fed", 3055⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/missing-registered-scale/report.json"), ⟨"sha256:3722d8e551512d6cd60f84c1cede6dd590fa31030a9028d97b10daa04e6c360b", 282⟩⟩ }
+  { transferSelection with warrants := { transferSelection.warrants with scale := none } }
+  .warrantsSelectionMismatch
+
+-- missing-registered-regime
+#guard refuses
+  { transferInput with
+    request := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/missing-registered-regime/request.json"), ⟨"sha256:2d54eae8848eb8a56f578cdc380652ef9ee9dcd05d1495cbdfd1dc3671f80e37", 3055⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/missing-registered-regime/report.json"), ⟨"sha256:922d6104939a945b79cc1cd6a4309da559bcdb8abe19071b73bd8d8a37eb6ba1", 282⟩⟩ }
+  { transferSelection with warrants := { transferSelection.warrants with regime := none } }
+  .warrantsSelectionMismatch
+
+-- invented-unchanged-error
+#guard refuses
+  { unchangedInput with
+    request := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/invented-unchanged-error/request.json"), ⟨"sha256:d9c6472140cc4ae150ea1908d3384ed8117a7b17139680fca3384319212ebe3d", 2630⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/invented-unchanged-error/report.json"), ⟨"sha256:25756d56f8a29174ace56ac148be6718d96b3be2e5745278b6086e31f26bffe0", 269⟩⟩ }
+  { unchangedSelection with budget := { unchangedSelection.budget with extrapolation := 1 / 10 } }
+  (.scopeRejected .unmatchedWarrants)
+
+-- unnecessary-unchanged-warrant
+#guard refuses
+  { unchangedInput with
+    request := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/unnecessary-unchanged-warrant/request.json"), ⟨"sha256:812173b3c5d8e555e9bcfad5bff8312cf7c535dbdddd9dc963e6280a7624eba7", 2843⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/unnecessary-unchanged-warrant/report.json"), ⟨"sha256:556cba1cb82a25c3e69a6403843814740812a4bb341d78aee4037b3dbe198e9f", 269⟩⟩ }
+  { unchangedSelection with warrants := { unchangedSelection.warrants with location := some (selectEvidence locationWarrant) } }
+  .warrantsSelectionMismatch
+
+-- shared-transition-warrant
+#guard refuses
+  { transferInput with
+    request := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/shared-transition-warrant/request.json"), ⟨"sha256:a369a1ee404e57e5bbad637e6492b55042936e42bcf3f34ee1b9611e70eb52c2", 3269⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/shared-transition-warrant/report.json"), ⟨"sha256:56cb24b7ee7e0a9953af2d6e1c7d8fd1f5084b3343eb80a3843b071b21409246", 282⟩⟩ }
+  { transferSelection with warrants := { transferSelection.warrants with scale := some ⟨locationWarrant.declaration.measured, scaleWarrant.evidence.measured⟩ } }
+  (.scopeRejected .repeatedOriginal)
+
+-- loosened-tolerance
+#guard refuses
+  { transferInput with
+    request := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/loosened-tolerance/request.json"), ⟨"sha256:f376a233e27ebb2a65470eb4b2fa8e1397d65d8ecfeb64a2d064024cdfdc32fe", 3269⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/loosened-tolerance/report.json"), ⟨"sha256:45f9dbe81c6196a4336273bb77999e9bb37da35784f6e1385a21c956a584cae7", 282⟩⟩ }
+  transferSelection
+  .selectionMismatch
+
+-- negative-tolerance
+#guard refuses
+  { transferInput with
+    request := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/negative-tolerance/request.json"), ⟨"sha256:5d90508c0f2f848c8fa82de011eea4a5e2957af8cb101d96f9161cb1bdf9217a", 3270⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/negative-tolerance/report.json"), ⟨"sha256:d1b46f8f8c9d56f3f6795f6306bca1576fb9403ee6a97f0a6a8bfc2d0e834b07", 282⟩⟩ }
+  { transferSelection with tolerance := -1 }
+  .invalidTolerance
+
+private def staleScale : EvidenceDocuments :=
+  { scaleWarrant with declaration := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/stale-scale-endpoint/warrant.json"), ⟨"sha256:746e8b402d9719f7047998800cfdc34f3636f7db3a6669414d10fe4779f6644a", 1344⟩⟩ }
+
+-- stale-scale-endpoint
+#guard refuses
+  { transferInput with
+    request := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/stale-scale-endpoint/request.json"), ⟨"sha256:2a6922cb655f84da7f460379966d9546d2cfd6b313cf6b44d427b703bdf9f59c", 3269⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/stale-scale-endpoint/report.json"), ⟨"sha256:1558c4a9c12873f17e08785e67e0309748510ba6145e5c5d7df331b72536efb9", 282⟩⟩,
+    warrants := { transferInput.warrants with scale := some staleScale } }
+  { transferSelection with warrants := { transferSelection.warrants with scale := some (selectEvidence staleScale) } }
+  (.warrantRejected .scale .scopeMismatch)
+
+-- substituted-regime-evidence
+#guard refuses
+  { transferInput with warrants := { transferInput.warrants with regime := some { regimeWarrant with evidence := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/substituted-regime-evidence/evidence.json"), ⟨"sha256:f6542122085d76e99c74021ff00388e529f8a1ed8b3c4f5fb86e2a18691561ff", 704⟩⟩ } } }
+  transferSelection
+  (.warrantRejected .regime .originalMismatch)
+
+private def foreignScope : EvidenceDocuments :=
+  { rareObservation with declaration := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/foreign-observed-scale/observation.json"), ⟨"sha256:a21a1727bffa4a7d9611b6591e98132ce9281331f3c3ca78a0b1a3a8b6f51d90", 900⟩⟩ }
+
+private def changedObservationSelection : List SelectedObservation :=
+  [⟨commonQuantity, ⟨observedAnchorProfile, ordinaryObservation.declaration.measured⟩, ordinaryObservation.evidence.measured⟩,
+    ⟨commonQuantity, ⟨observedRareProfile, foreignScope.declaration.measured⟩, rareObservation.evidence.measured⟩]
+
+-- foreign-observed-scale
+#guard refuses
+  { transferInput with
+    request := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/foreign-observed-scale/request.json"), ⟨"sha256:9fcf56b48880f1dbd3ff06b5d0553b9a8ea17ea5d6609c3f1b9645f552fcf19a", 3269⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/discrepancy_transfer/controls/foreign-observed-scale/report.json"), ⟨"sha256:27bff8810279604665e9711078fb3775187c699658f7533d82eaab67468db939", 282⟩⟩,
+    observations := [ordinaryObservation, foreignScope] }
+  { transferSelection with observations := changedObservationSelection }
+  (.observationRejected .scopeMismatch)
+
+-- omitted-operator
+#guard refuses
+  { transferInput with context := context false }
+  transferSelection
+  .contextMismatch
+
+-- stale-coordinate-frame
+#guard refuses
+  { transferInput with context := { (context true) with spatialFrame := clock } }
+  transferSelection
+  .contextMismatch
+
+-- missing-adopted-observation
+#guard refuses
+  { transferInput with observations := [ordinaryObservation] }
+  transferSelection
+  .observationCountMismatch
+
+-- missing-scale-original
+#guard refuses
+  { transferInput with warrants := { transferInput.warrants with scale := none } }
+  transferSelection
+  (.warrantRosterMismatch .scale)
+
 end GeoLean.DiscrepancyTransferFixture
