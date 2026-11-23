@@ -1,0 +1,1 @@
+{"format":"scicert-scientific-types/0.1","id":"doubled-output","kind":"target","payload":{"mode":"set-valued","model":"transported-model","output_unit":[0,0,0,0,0,0,0],"witness":{"existence":"transported-zero-state","uniqueness":null}}}

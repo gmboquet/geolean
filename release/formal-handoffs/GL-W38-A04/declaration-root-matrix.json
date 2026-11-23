@@ -377,12 +377,16 @@
       "declaration": "GeoLean.General.Transport",
       "declaration_source": "lean/GeoLean/General/ScientificTypes.lean",
       "consumer_roots": [
+        "GeoLean.General.ScientificTypeSource.OriginalTransportCertificate.checkModels",
         "GeoLean.Scientific.VariationalTransport.Transport.solutionSet",
         "GeoLean.General.ResolvedVariationalTarget.transportOutput"
       ],
       "existing_adapters": [
         "GeoLean.Scientific.VariationalTransport.Transport.outputTarget_image",
-        "GeoLean.General.ResolvedVariationalTarget.transportOutput_exact"
+        "GeoLean.General.ResolvedVariationalTarget.transportOutput_exact",
+        "GeoLean.General.ScientificTypeSource.OriginalTransportCertificate.checkModels_accepts",
+        "GeoLean.General.ScientificTypeSource.OriginalTransportCertificate.CheckedModels.witness_exact",
+        "GeoLean.General.ScientificTypeSource.OriginalTransportCertificate.CheckedModels.transportTarget_exact"
       ],
       "open": "Bind the selected physical frame, measure and operator transport to checked original calibration witnesses."
     },
