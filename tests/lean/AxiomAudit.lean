@@ -318,6 +318,13 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.RecordedRun.ConfirmationWords.checkSlots_sound
 #print axioms GeoLean.RecordedRun.ConfirmationWords.replay_sound
 #print axioms GeoLean.RecordedRun.ConfirmationWords.Evidence.original_documents
+#print axioms GeoLean.Statistics.SharedHistoryCoverage.hit_probability
+#print axioms GeoLean.Statistics.SharedHistoryCoverage.coverage
+#print axioms GeoLean.Statistics.SharedHistoryCoverage.simultaneous
+#print axioms GeoLean.Statistics.SharedHistoryCoverage.countSlots_tally
+#print axioms GeoLean.Statistics.SharedHistoryCoverage.tally_congr_retained
+#print axioms GeoLean.Statistics.SharedHistoryCoverage.tally_interval
+#print axioms GeoLean.Statistics.SharedHistoryCoverage.simultaneous_report
 #print axioms GeoLean.Statistics.JointRisk.Plan.refused_outside_success
 #print axioms GeoLean.Statistics.JointRisk.selected_calibration_budget
 #print axioms GeoLean.Statistics.JointRisk.evidence_on_same_law

@@ -86,6 +86,7 @@ import GeoLean.Statistics.FrontierHorizon
 import GeoLean.Statistics.FrontierSchedule
 import GeoLean.Statistics.FrontierQubitSource
 import GeoLean.Statistics.RegisteredJointConfirmation
+import GeoLean.Statistics.SharedHistoryCoverage
 import GeoLean.Statistics.E2EObservationReplay
 import GeoLean.Statistics.UniformUnit
 import GeoLean.UQ.Transport

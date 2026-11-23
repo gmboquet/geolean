@@ -3519,6 +3519,16 @@ formal consumers and preserve original theorem statements and provenance.
   the changed-prior control. Candidate publication and upstream handoffs
   remain prerequisites for `GL-E2E-STATISTICAL-COVERAGE-BIND-REQUEST`.
   [Original study evidence](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-campaign-evidence.json)
+- `GL-E2E-STATISTICAL-COVERAGE-CHANGE-04` uses
+  `GL-E2E-STATISTICAL-COVERAGE-CHANGE-03`. Build the shared-history word-law
+  module against the current bounded-IID interface and include it in the
+  public library. Verify the uniform threshold mass, conditional joint
+  coverage and equivalence of the compressed report to indexed intervals
+  with failed slots. Run the 256-slot fixture and named axiom audits.
+  The fixture preserves one unavailable slot with its full support band.
+  Next, combine this arithmetic with `GL-W49-E2E01-CHANGE-06` so the
+  witnessed publication supplies the exact ordered slots used for coverage.
+  [Shared-history word-law proof](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-shared-history-word-law.json)
 - `GL-W49-E2E01` replays the original fixed-count study database and its
   3,844-event hash chain. The proof checks all 768 declared slots across
   the three partitions, registration and exposure order, and uniqueness of

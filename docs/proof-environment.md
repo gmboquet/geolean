@@ -657,6 +657,23 @@ enclosures of the shared-FEM candidate remain separate obligations.
 [Retained replay record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-joint-confirmation.json)
 · [Original study evidence](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-campaign-evidence.json)
 
+## Shared-history word law
+
+```sh
+"$LAKE" build +GeoLean.Statistics.SharedHistoryCoverage
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/SharedHistoryCoverage.lean
+```
+
+One uniform 64-bit word selects the same history branch for all four
+targets in a slot. The proof bounds the common threshold event under the
+product law on the registered slots. It transports the threshold mass to
+the fitted posterior enclosure and allows a retention mask that depends on
+the full word sequence. A failed slot contributes its full support band.
+The fixture checks this arithmetic on 256 synthetic slots. A candidate
+claim also requires the selected witnessed outcomes, posterior and
+scientific reference bounds.
+[Shared-history method and fixture audit](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-shared-history-word-law.json)
+
 ## Retained fixed-count campaign lineage
 
 Use the historical SQLite ledger and its report to check the declared
