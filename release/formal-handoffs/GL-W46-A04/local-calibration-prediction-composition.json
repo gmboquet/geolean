@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-A04-CHANGE-03"
+      "GL-W46-A04-CHANGE-04"
     ],
-    "exit_evidence": "Bounded original-source selection and release replay with named chronology and source-retention theorems.",
-    "procedure": "Reopen the selected original study, held-out release and per-block forecast and observation metadata. Check exact scope and role identities and that prospectively selected forecasts were frozen before independent observations became available. Bind metadata to raw original role sources.",
-    "source": "lean/GeoLean/Validation/CalibrationPredictionOriginals.lean",
-    "task": "GL-W46-A04-CHANGE-04"
+    "exit_evidence": "A source-bound study certificate with retained prospective chronology and disjoint calibration and held-out evidence.",
+    "procedure": "Reopen independently selected original study and release documents. Match their exact ordered calibration and held-out rosters, read each exact typed trial, and prove that no held-out payload is shared with calibration or claimed for two trials.",
+    "source": "lean/GeoLean/Validation/CalibrationPredictionStudy.lean",
+    "task": "GL-W46-A04-CHANGE-05"
   },
   "format": "geolean-local-development-handoff/1",
   "frozen_calibration_and_held_out_partitions": {
@@ -79,6 +79,38 @@
     "source_sha256": "sha256:1bfe71ce4955d820661632481f8c2160717577bdf2c47b67693cbdc2df7b2f5b",
     "statement": "One selected joint law governs the original calibration, paired contrast and held-out eligibility failure events. The exact mathematical event includes eligible execution and a bound on its target error. Independently warranted physical discrepancy contributes separately to the numerical radius and the probability follows from the same union of original failures.",
     "task": "GL-W46-A04-CHANGE-02"
+  },
+  "original_trial_scope_and_chronology": {
+    "audit": {
+      "GeoLean.Validation.CalibrationPredictionOriginals.TrialCertificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionOriginals.TrialCertificate.prospective_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "2a8f7da65509618e572fa074ee3fc7c6c12b5591",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CalibrationPredictionOriginals.olean PROJECT/lean/GeoLean/Validation/CalibrationPredictionOriginals.lean",
+    "compiled_object_sha256": "sha256:07f58322c600e7d675b46a328b047c96ee04165e2d7eb1083d2791275f0f9c2c",
+    "depends_on": [
+      "GL-W46-A04-CHANGE-03"
+    ],
+    "source": "lean/GeoLean/Validation/CalibrationPredictionOriginals.lean",
+    "source_sha256": "sha256:653d8f9ecd54e3598b9279ca59a82c153f687ee639d46e74e408ea7ba1444e26",
+    "statement": "The bounded decoders distinguish the original study, release, forecast and held-out observation records. Per-trial replay binds the exact candidate, study, whole block, forecast and observation metadata and their separate raw payloads. The study freeze and forecast availability both strictly precede the held-out observation.",
+    "task": "GL-W46-A04-CHANGE-04"
   },
   "scope": {
     "contract": "geolean-calibration-prediction-composition/1",
