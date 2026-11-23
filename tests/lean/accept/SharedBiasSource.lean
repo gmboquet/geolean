@@ -139,4 +139,150 @@ theorem touching_readings_force_exact_bias {bias : ℝ}
 
 #print axioms touching_readings_force_exact_bias
 
+private def refuses (input : Originals) (selected : SharedBiasSource.Request)
+    (expected : SharedBiasSource.Failure) : Bool :=
+  match SharedBiasSource.replay input (pins input) selected limits 256 with
+  | .ok _ => false
+  | .error actual => decide (actual = expected)
+
+private def replaceConflictReading (observation : Document) : SharedBiasSource.Request :=
+  let selected := conflictRegistration.selection
+  match selected.readings with
+  | [] => contradictionSelection
+  | first :: rest =>
+    let updated := { conflictRegistration with
+      selection := { selected with readings := { first with observed := observation.measured } :: rest } }
+    ⟨[updated, touchingRegistration, unavailableRegistration]⟩
+
+private def changedReading (observation : Document) : SharedBiasWorldSource.Originals :=
+  { conflictOriginals with readings :=
+    [some { conflictReading1 with observation }, some conflictReading2, none] }
+
+-- forged-compatible-family
+#guard refuses
+  { contradictionInput with report := ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/forged-compatible-family/report.json"), ⟨"sha256:5692fc6b504a6bf320b80c7b3126260002750cd2942b1bd22690f2f37a2f3f18", 1400⟩⟩ }
+  contradictionSelection
+  .decisionMismatch
+
+-- wrong-decisive-reading
+#guard refuses
+  { contradictionInput with report := ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/wrong-decisive-reading/report.json"), ⟨"sha256:3fe02a8e97858725518d3e1816e60b9c85e7fe3edc3802462353424903ac4fbd", 1391⟩⟩ }
+  contradictionSelection
+  .worldReportMismatch
+
+-- dropped-absent-reading
+#guard refuses
+  { contradictionInput with report := ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/dropped-absent-reading/report.json"), ⟨"sha256:e4c045ea6cd6a72c9969c32081489d1dc34f62d453a0540663f02c3359ee5e61", 1295⟩⟩ }
+  contradictionSelection
+  .worldReportMismatch
+
+-- dropped-world-report
+#guard refuses
+  { contradictionInput with report := ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/dropped-world-report/report.json"), ⟨"sha256:10d552bfed686b0db6b5c7884aaf689b8444386d4054432bd6747349514febf5", 1145⟩⟩ }
+  contradictionSelection
+  .worldReportMismatch
+
+-- retargeted-report
+#guard refuses
+  { contradictionInput with report := ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/retargeted-report/report.json"), ⟨"sha256:867e16a42d2396964970373205985797cf5c8d594920b8d60178fa34c1400f8a", 1391⟩⟩ }
+  contradictionSelection
+  .requestReferenceMismatch
+
+-- malformed-report
+#guard refuses
+  { contradictionInput with report := ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/malformed-report/report.json"), ⟨"sha256:a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c", 2⟩⟩ }
+  contradictionSelection
+  .reportRejected
+
+-- new-bias-with-old-calibration
+#guard refuses
+  { contradictionInput with
+    request := ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/new-bias-with-old-calibration/request.json"), ⟨"sha256:945e208f562cb63d964da3ac404a38f8f5c2f50fe5817eea00ab086588402526", 2860⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/new-bias-with-old-calibration/report.json"), ⟨"sha256:b609b4f6c2c4354105e47cd431c7d744d5c4d2ed179f0fd0dc6a7ac73f5915ff", 1391⟩⟩ }
+  ⟨[{ conflictRegistration with bias := (-2, 3) }, touchingRegistration, unavailableRegistration]⟩
+  (.portfolioRejected .rosterMismatch)
+
+-- duplicate-world
+#guard refuses
+  { contradictionInput with
+    request := ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/duplicate-world/request.json"), ⟨"sha256:a715f7e2abf21080160fbef1f2c828a95c35d2aa97fae168c684c9a14000f6b1", 4015⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/duplicate-world/report.json"), ⟨"sha256:8907a150a71530de9b79252949f1dabc1a9af0f59b07704bfda0f9044a341f8f", 1391⟩⟩,
+    worlds := some conflictOriginals :: contradictionInput.worlds }
+  ⟨conflictRegistration :: contradictionSelection.worlds⟩
+  (.portfolioRejected .duplicateWorld)
+
+-- vacuous-family
+#guard refuses
+  { contradictionInput with
+    request := ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/vacuous-family/request.json"), ⟨"sha256:1c8d9d7c53cea64826db33a52823ddf81def623d52e53c338dddf81686cae8e1", 65⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/vacuous-family/report.json"), ⟨"sha256:5c6e8b16f30e35393bf9e7bd704532a9fc019b36f70abd66d7335f692d55d097", 1389⟩⟩, worlds := [] }
+  ⟨[]⟩
+  (.portfolioRejected .emptyRoster)
+
+private def foreign_unit : Document :=
+  ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/foreign-unit/observation.json"), ⟨"sha256:38b2b692bde83aadcb233a4b3967935bd7d1f2796c2fc8cc6774a5ec1a992a83", 670⟩⟩
+
+-- foreign-unit
+#guard refuses
+  { contradictionInput with
+    request := ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/foreign-unit/request.json"), ⟨"sha256:89aac5e348144d7754f5c5137dee89ebcd8d14fb6c7ba8a9b4b024d9e9388109", 2860⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/foreign-unit/report.json"), ⟨"sha256:0b4c6ba2816451da8b8d30573812f9d876c55ac420e3012e65c8aa61e9ac897c", 1391⟩⟩,
+    worlds := [some (changedReading foreign_unit), some touchingOriginals, none] }
+  (replaceConflictReading foreign_unit)
+  (.worldRejected (.readingRejected .scopeMismatch))
+
+private def foreign_calibration : Document :=
+  ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/foreign-calibration/observation.json"), ⟨"sha256:f2ffa644e4e38b278173a8f1edce67e472d0b4a1ff80ee204be1fb9aad382d15", 669⟩⟩
+
+-- foreign-calibration
+#guard refuses
+  { contradictionInput with
+    request := ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/foreign-calibration/request.json"), ⟨"sha256:be0f64475d33785732ec609dae0bac5a0fe446acaa90e7a59d719126debba1a6", 2860⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/foreign-calibration/report.json"), ⟨"sha256:110b1046dae7881f38ac90346546c4b1605c71d66035ef402ef90d5c3160dc34", 1391⟩⟩,
+    worlds := [some (changedReading foreign_calibration), some touchingOriginals, none] }
+  (replaceConflictReading foreign_calibration)
+  (.worldRejected (.readingRejected .dependenceMismatch))
+
+private def inverted_residual : Document :=
+  ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/inverted-residual/observation.json"), ⟨"sha256:6db012d7e6d5bf43602c21c6db39771dd26e116ddad6a13a8cc10007e3474ab9", 669⟩⟩
+
+-- inverted-residual
+#guard refuses
+  { contradictionInput with
+    request := ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/inverted-residual/request.json"), ⟨"sha256:278afd46df224c45e25221a14f06be8b606311b93c8aa15f268b69ad00fa59eb", 2860⟩⟩,
+    report := ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/inverted-residual/report.json"), ⟨"sha256:bb57f03c650080963ec8aa650971415ba16d2ce6c6c8811f10cdb486098f57e1", 1391⟩⟩,
+    worlds := [some (changedReading inverted_residual), some touchingOriginals, none] }
+  (replaceConflictReading inverted_residual)
+  (.worldRejected (.readingRejected .invertedInterval))
+
+-- late-prediction-substitution
+#guard refuses
+  { contradictionInput with worlds :=
+    [some { conflictOriginals with readings :=
+      [some { conflictReading1 with prediction := ⟨raw (include_str "../../fixtures/shared_systematic_consistency/controls/late-prediction-substitution/prediction.json"), ⟨"sha256:c541112b1ef0937f8f6bb791814df3a668fed951b3375e8cb06f524c00e4478d", 381⟩⟩ }, some conflictReading2, none] },
+     some touchingOriginals, none] }
+  contradictionSelection
+  (.worldRejected (.readingRejected .originalMismatch))
+
+-- omitted-world-slot
+#guard refuses
+  { contradictionInput with worlds := [some conflictOriginals, some touchingOriginals] }
+  contradictionSelection
+  .worldCountMismatch
+
+-- omitted-reading-slot
+#guard refuses
+  { contradictionInput with
+    worlds := [some { conflictOriginals with readings := [some conflictReading1, some conflictReading2] },
+      some touchingOriginals, none] }
+  contradictionSelection
+  (.worldRejected .readingCountMismatch)
+
+-- foreign-world-original
+#guard refuses
+  { contradictionInput with
+    worlds := [some { conflictOriginals with world := touchingWorld }, some touchingOriginals, none] }
+  contradictionSelection
+  (.worldRejected .contextMismatch)
+
 end GeoLean.SharedBiasSourceFixture

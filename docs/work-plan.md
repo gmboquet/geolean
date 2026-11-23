@@ -2782,8 +2782,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-A02-CHANGE-09` uses GL-W46-A02-CHANGE-08. The original
   fixtures retain a contradicted world, an exact-bias boundary case and
   an unavailable world. The contradiction survives missing evidence.
-- `GL-W46-A02-CHANGE-10` uses GL-W46-A02-CHANGE-09. Exercise exact
-  changed-output, input-scope, roster and source-attribution refusals.
+- `GL-W46-A02-CHANGE-10` uses GL-W46-A02-CHANGE-09. Sixteen typed
+  refusals cover missing worlds and readings, incorrect source roots,
+  invalid registration and stale original predictions and measurements.
+- `GL-W46-A02-LOCAL-AUDIT` uses GL-W46-A02-CHANGE-10. Recompute
+  each signed interval, decisive source and explicit open scope from
+  the original fixture and record the complete standalone verification.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
