@@ -3065,9 +3065,11 @@ formal consumers and preserve original theorem statements and provenance.
   calibrated date range uses its exact epoch, unit and orientation. The
   material enclosure retains signed laboratory, reservoir and shared
   systematic corrections in the same years.
-- `GL-W46-SCI01-CHANGE-02` uses GL-W46-SCI01-CHANGE-01. Derive
-  deposition constraints only through the registered in-situ,
-  reworking or mixing mechanism and its exact premises.
+- `GL-W46-SCI01-CHANGE-02` uses GL-W46-SCI01-CHANGE-01. The adopted
+  in-situ or reworking mechanism projects the warranted two-sided or
+  one-sided deposition constraint. Mixed attribution remains open.
+- `GL-W46-SCI01-CHANGE-03` uses GL-W46-SCI01-CHANGE-02. Retain the
+  registered mixture components and test their material-age compatibility.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
