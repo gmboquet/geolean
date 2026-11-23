@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageSelectedOriginalStudy
+import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -990,13 +990,14 @@ private def preferenceStudyReplay (observed : String) (historyPriors : String ×
 #guard decide (preferenceStudyReplay "positive" (assayText := zeroLowerAssay) = some (.preference .targetAbove .zeroLower))
 
 private def originalStudyFixture (bundle : BundleControl := .exact) (reference : ReferenceControl := .exact)
-    (claim : Option (String × String) := some ("0/1", "1/1")) : OriginalStudyInputs :=
-  let heldText := acquisitionOriginal "positive"
+    (claim : Option (String × String) := some ("0/1", "1/1")) (observed : String := "positive")
+    (assayText : String := assayOriginal) : OriginalStudyInputs :=
+  let heldText := acquisitionOriginal observed
   let held : AcquisitionOriginals := ⟨measured "6" heldText, measured "7" "held specimen genealogy"⟩
   let fitting := fittingOriginal
-  let (packet, evidence) := packetFixture "positive" heldText assayOriginal (some (referenceInput reference))
+  let (packet, evidence) := packetFixture observed heldText assayText (some (referenceInput reference))
     claim ("1/2", "1/2")
-  let assay := measured "c" assayOriginal
+  let assay := measured "c" assayText
   let register := measured "f" (registerOriginal "withheld")
   let chronology := (measured "e" "selected chronology").measured
   let ancestry := ancestryOriginal fitting held .exact
@@ -1036,20 +1037,8 @@ private def studyRefusal (inputs : OriginalStudyInputs) : Option OriginalStudyFa
 
 private def studyManifest (selected : OriginalStudySelection)
     (format : String := "geolean-original-assemblage-study/1") : Document :=
-  let pins (sources : List SourceIndex) := Json.arr (sources.map pinValue).toArray
-  let stream (row : StudyReferenceStreamPins) :=
-    Json.mkObj [("stream", pinValue row.stream), ("upstream", pins row.upstream)]
-  let acquisitions := selected.acquisitions.map fun row =>
-    Json.mkObj [("acquisition", pinValue row.acquisition), ("genealogy", pinValue row.genealogy)]
-  let original := Json.mkObj [
-    ("format", .str format), ("packet", pinValue selected.packet), ("evidence", pins selected.evidence),
-    ("observation_register", pinValue selected.register), ("chronology", pinValue selected.chronology),
-    ("assay", pinValue selected.assay), ("acquisitions", .arr acquisitions.toArray),
-    ("ancestry", pinValue selected.ancestry), ("exposure", Json.mkObj
-      [("sources", pins selected.exposedSources), ("families", toJson selected.exposedFamilies)]),
-    ("references", Json.mkObj [("reference", stream selected.reference), ("taphonomy", stream selected.taphonomy),
-      ("classification", stream selected.classification), ("genealogies", pins selected.referenceGenealogies)])]
-  opaqueFixture (ancestryRoot "1") original.compress
+  let original := selected.toJson.compress.replace "geolean-original-assemblage-study/1" format
+  opaqueFixture (ancestryRoot "1") original
 
 private def selectionRefusal (inputs : OriginalStudyInputs) (pin : SourceIndex) (manifest : Document) :
     Option OriginalStudySelectionFailure :=
@@ -1103,6 +1092,47 @@ private def selectedStudyRefusal (inputs : OriginalStudyInputs) (manifest : Docu
   match replaySelectedOriginalStudy inputs manifest.measured manifest {bytes := 65536} with
   | .error (.study (.calibration (.staleSupport (lower, upper) _))) => decide (lower = 1 / 2 ∧ upper = 7 / 8)
   | _ => false)
+
+private def studyReport (inputs : OriginalStudyInputs) : Option Json :=
+  let manifest := studyManifest inputs.sourceSelection
+  (replaySelectedOriginalStudy inputs manifest.measured manifest {bytes := 65536}).toOption.map
+    SelectedOriginalStudyResult.toJson
+
+private def jsonField (root : Json) (keys : List String) : Option Json :=
+  keys.foldlM (fun head key => (head.getObjVal? key).toOption) root
+
+private def reportField (inputs : OriginalStudyInputs) (keys : List String) : Option String :=
+  (studyReport inputs >>= fun report => jsonField report keys).map Json.compress
+
+#guard reportField originalStudyFixture ["format"] == some "\"geolean-original-assemblage-study-result/1\""
+#guard reportField originalStudyFixture ["manifest"] == some (pinValue selectedStudyManifest.measured).compress
+#guard (do
+  let report ← studyReport originalStudyFixture
+  let sources ← jsonField report ["sources"]
+  return decide (decodeBytes decodeOriginalStudySelection sources.compress.toUTF8.data.toList {bytes := 65536}
+    = some originalStudyFixture.sourceSelection)).getD false
+#guard reportField (originalStudyFixture (observed := "unknown")) ["registered", "observation", "calls"] ==
+  some (toJson (["unknown", "negative"] : List String)).compress
+#guard (do
+  let report ← studyReport originalStudyFixture
+  let entries ← (← jsonField report ["registered", "histories"]).getArr?.toOption
+  let target ← entries[0]?
+  let alternative ← entries[1]?
+  return entries.size == 2 &&
+    (jsonField target ["id"]).map Json.compress == some "\"target\"" &&
+    (jsonField alternative ["id"]).map Json.compress == some "\"alternative\"" &&
+    (jsonField target ["posterior"]).map Json.compress == some "\"3/4\"" &&
+    (jsonField alternative ["posterior"]).map Json.compress == some "\"1/4\"").getD false
+#guard (do
+  let report ← studyReport (originalStudyFixture (assayText := zeroLowerAssay))
+  let endpoints ← (← jsonField report ["likelihood_endpoints"]).getArr?.toOption
+  let lower ← endpoints[0]?
+  let upper ← endpoints[1]?
+  return (jsonField lower ["conditioning_mass"]).map Json.compress == some "\"0/1\"" &&
+    (jsonField lower ["target_posterior"]).map Json.compress == some "null" &&
+    (jsonField upper ["target_posterior"]).map Json.compress == some "\"3/4\"" &&
+    (jsonField report ["conditioning"]).map Json.compress == some "\"zero-lower-endpoint\"" &&
+    (jsonField report ["preference"]).map Json.compress == some "\"target-above-one-half\"").getD false
 
 #guard decide (upperTailNumerator 3 2 2 3 = 44)
 #guard decide (upperTail 3 0 2 3 = 1)
@@ -1316,5 +1346,6 @@ private def calibrationRiskSnapshot (assay : Assay) : List ℕ × ℚ :=
 #print axioms CheckedSelectedOriginalStudy.result_sources
 #print axioms CheckedSelectedOriginalStudy.result_sound
 #print axioms replaySelectedOriginalStudy_selection_refusal
+#print axioms CheckedSelectedOriginalStudy.report_exact_sources
 
 end GeoLean.AssemblageObservationCoarseningFixture

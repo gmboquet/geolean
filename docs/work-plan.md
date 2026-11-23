@@ -3324,6 +3324,9 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-SCI02-CHANGE-38` uses GL-W46-SCI02-CHANGE-37. Render the exact
   selected study and source roles as a versioned report with reduced
   rational values and explicit conditioning and preference.
+- `GL-W46-SCI02-CHANGE-39` uses GL-W46-SCI02-CHANGE-38. Resolve and measure
+  the separately approved manifest and exact role attachments. Render
+  those originals through the fixed bounded GeoLean proof input path.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

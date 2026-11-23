@@ -94,12 +94,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-37"
+      "GL-W46-SCI02-CHANGE-38"
     ],
-    "exit_evidence": "Owned exact result egress for an original study, with JSON controls for source round-trip, reduced rationals, role and history order and zero conditioning.",
-    "procedure": "Render the verified original study as a versioned deterministic JSON report with the exact selected manifest and all roles, ordered taxa and original observation calls, registered histories, both calibrated likelihood endpoints, complementary posterior bands and explicit conditioning and preference. Write probabilities as reduced rational strings and keep zero conditioning visible. Pin the interpretation to the checked result.",
-    "source": "lean/GeoLean/Validation/AssemblageSelectedOriginalStudyReport.lean",
-    "task": "GL-W46-SCI02-CHANGE-38"
+    "exit_evidence": "Bounded native input renderer with independent manifest and attachment measurement, exact role resolution and fixed replay theorem source. Reject stale, missing, same-length altered and foreign-role originals before kernel launch.",
+    "procedure": "Build the fixed owned input renderer around the manifest-first original-study entry point. Measure the independently approved original manifest and each required attachment before embedding its exact bytes. Select documents only by the manifest's role and SHA-256/length, retain input order, enforce existing proof budget limits, and render a kernel-checkable success or typed refusal without accepting source code from the input.",
+    "source": "geolean/core/assemblage_study_native.py",
+    "task": "GL-W46-SCI02-CHANGE-39"
   },
   "exact_calibration_binomial_monotonicity": {
     "audit": {
@@ -1970,6 +1970,44 @@
       "Prespecified transfer scope, independent shift controls and actual held-out acquisition and calibration originals."
     ],
     "target": "Prove a finite original joint fossil observation likelihood under an adopted latent distribution and registered shared response. Exact classified and unreported calls constrain terminal outcomes; unknown classifications preserve every compatible class. Keep calibration, specimen and holdout authority and transfer premises explicit."
+  },
+  "selected_original_study_exact_report": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.CheckedSelectedOriginalStudy.report_exact_sources": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "b6d50323f75f155eeedcdc3ca331de572f40f82c",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageSelectedOriginalStudyReport.olean PROJECT/lean/GeoLean/Validation/AssemblageSelectedOriginalStudyReport.lean",
+    "compiled_object_sha256": "sha256:561954a24fd53e4a6c9bb6eee88ffceda91940e43d106ab13efd635733c65279",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-37"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:68395b1f048df96249ca816a3fd531c7f406a5c72ca7e44f9a5aed67c9e0a4b2",
+      "diagnostic_sha256": "sha256:232c670d5235435733690a4918bef04f4e942afdd6f18ca19d220dabca3bf3c9",
+      "new_cases": [
+        "versioned exact report and independent source manifest identity",
+        "encoded exact role selection decodes to original roles",
+        "ordered observed calls and registered histories",
+        "reduced rational posterior strings",
+        "zero-conditioned endpoint has null posterior while scope and preference remain distinct"
+      ],
+      "passed_controls": 235,
+      "printed_audits": 125,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:82bd7cde4699659a0a1a2fc679875ae14fd564300f7515253958a08af54cc98d"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageSelectedOriginalStudyReport.lean",
+    "source_sha256": "sha256:bab5193009be0ca7033dc5ab8abf6638ab3f4838c9ba8cf200fb9a70e9423b16",
+    "statement": "The retained original study renders its exact checked source roles and scientific projections in a versioned JSON report. Registered history order and observation calls are retained, all probabilities are reduced rational strings, and a zero-conditioning endpoint emits no posterior value.",
+    "task": "GL-W46-SCI02-CHANGE-38"
   },
   "selected_original_study_replay": {
     "audit": {
