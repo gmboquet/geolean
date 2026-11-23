@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI01-CHANGE-04"
+      "GL-W46-SCI01-CHANGE-05"
     ],
-    "exit_evidence": "Scope conditional order and original side-aware exact age ranges reusing the registered original chronology.",
-    "procedure": "Derive the section age range under the exact common calibration support and use the selected shallower/deeper original contact sides to prove signed hiatus gaps.",
-    "source": "lean/GeoLean/Validation/DatedControlProfile.lean",
-    "task": "GL-W46-SCI01-CHANGE-05"
+    "exit_evidence": "A sound retained shared calibration constraint with the material and nonshared corrections explicit.",
+    "procedure": "Reuse shared-error projection to derive which one signed common error can support original controls under a selected modeled material age and separate laboratory and reservoir intervals.",
+    "source": "lean/GeoLean/Validation/DatedControlSystematic.lean",
+    "task": "GL-W46-SCI01-CHANGE-06"
   },
   "deposition_mechanism": {
     "audit": {
@@ -39,6 +39,47 @@
     "source_sha256": "sha256:3795953e211dd6f67fccd5d9d989c5100b1bc965e9e316588c7cdfdd98b46673",
     "statement": "The adopted in-situ equality transports both signed endpoints. A bounded reworking lead translates the supported interval, and an unbounded older-material relation supplies only an upper deposition age. A mixed sample keeps material attribution open for the separate component proof.",
     "task": "GL-W46-SCI01-CHANGE-02"
+  },
+  "exact_shared_contact_gap": {
+    "audit": {
+      "GeoLean.Validation.DatedControls.Contact.gap_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.Contact.positive_hiatus": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.DatedControls.affineBand_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "61135a73eaf3a8fb2fb6c6beefa60a06896d36f6",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46DatedControlProfile.olean PROJECT/lean/GeoLean/Validation/DatedControlProfile.lean",
+    "compiled_object_sha256": "sha256:51aeb9eeac6bf6e793243b50d2cb578f7c0fbf8ea753dcd7d276a9252ee65e46",
+    "depends_on": [
+      "GL-W46-SCI01-CHANGE-04"
+    ],
+    "source": "lean/GeoLean/Validation/DatedControlProfile.lean",
+    "source_sha256": "sha256:1120af7715610f51a25334150b1161270016ca31e16093666db1ce0addc8ca6b",
+    "statement": "Affine section ages stay in the exact endpoint enclosure across the full admitted calibration support. At a named contact, the signed deeper-minus-shallower gap is computed at the same original calibration parameter. A strictly positive lower gap conditionally orders the model ages across the hiatus.",
+    "task": "GL-W46-SCI01-CHANGE-05"
   },
   "format": "geolean-local-development-handoff/1",
   "material_age_calibration": {
