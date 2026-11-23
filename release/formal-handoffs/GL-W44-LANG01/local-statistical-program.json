@@ -1,14 +1,13 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W44-LANG01-INFERENCE-CHANGE-16",
-      "GL-W44-LANG01-INFERENCE-CHANGE-17",
-      "GL-W44-LANG01-INFERENCE-CHANGE-18"
+      "GL-W44-LANG01-TRACE-LOCAL-AUDIT"
     ],
-    "exit_evidence": "The standalone ledger identifies every accepted original target and every typed control. Actual installed and independently acquired evidence remains governed by SciCert.",
-    "procedure": "Audit the exact local inference artifact closure and scoped mathematics from the committed candidate. Recalculate the reference results and verify allowed axiom sets and the planned dependency graph.",
+    "exit_evidence": "Named slices preserve search family, dependence, calibration, tail numerical errors and the distinct scientific evidence authorities.",
+    "local_preceding": "GL-W44-LANG01-INFERENCE-LOCAL-AUDIT",
+    "procedure": "Scope the exact discovery hypothesis, statistical-model provenance, observed and expected reports, and claim-specific entity-identification warrants. Decompose the local/global proof and each original refusal.",
     "source": "release/formal-handoffs/GL-W44-LANG01/local-statistical-program.json",
-    "task": "GL-W44-LANG01-INFERENCE-LOCAL-AUDIT"
+    "task": "GL-W44-LANG01-DISCOVERY-SIGNIFICANCE"
   },
   "fixed_and_stopped_continuous_originals": {
     "audit": {
@@ -180,6 +179,1120 @@
     "source": "tests/lean/accept/FiniteConditioning.lean",
     "source_sha256": "sha256:04248a30b819f6ebd4d958374d4c43c783f8d0deffd8935420f7df32aa3419f7",
     "task": "GL-W44-LANG01-INFERENCE-CHANGE-04"
+  },
+  "inference_candidate_audit": {
+    "artifact_closure": {
+      "tests/fixtures/dependent_risk/law.txt": {
+        "bytes": 64,
+        "sha256": "sha256:5edfb3b543eafb684fc55d71be982e99ee5b3f728f04442dbc46a5483912f89a"
+      },
+      "tests/fixtures/dependent_risk/left-tail-warrant.txt": {
+        "bytes": 67,
+        "sha256": "sha256:328379500b82c0d46a0a3225db3566667c1d4a63789c06618c9ee62ba9216566"
+      },
+      "tests/fixtures/dependent_risk/left-tail.txt": {
+        "bytes": 37,
+        "sha256": "sha256:c5a56709ea5f78d2f28c6f918a18ae537e06f0ae0b1b425c200556de8621608f"
+      },
+      "tests/fixtures/dependent_risk/right-tail-warrant.txt": {
+        "bytes": 72,
+        "sha256": "sha256:528e313c9a0730c67f23685d3c7297d90bea4dbd32559b8deaef5ed063c8bb7f"
+      },
+      "tests/fixtures/dependent_risk/right-tail.txt": {
+        "bytes": 37,
+        "sha256": "sha256:dd5bf19ac6413d994e9683cfe11e4f323439de9cb93c98c113e4ca1816300e7b"
+      },
+      "tests/fixtures/inference_conditioned/candidate.json": {
+        "bytes": 99,
+        "sha256": "sha256:71df1fc2f4911f81509843417bfae1efb8508b43869b1b7f9fda1f5edf06d7a9"
+      },
+      "tests/fixtures/inference_conditioned/causal-closed-class.json": {
+        "bytes": 204,
+        "sha256": "sha256:6ddd8e95775346bb1f3801987b438df449bca2dc15de191b7465f5305a7cbc97"
+      },
+      "tests/fixtures/inference_conditioned/causal-closed-registration.json": {
+        "bytes": 785,
+        "sha256": "sha256:52d73df14b414276e908401295f64e3c2a33f12eebc0814d911476900f219fd8"
+      },
+      "tests/fixtures/inference_conditioned/causal-closed-request.json": {
+        "bytes": 958,
+        "sha256": "sha256:5bd8ec0de0ee0cfa120dc461bdd8538c97363da2ab93d2a31d2a25b07ec90a07"
+      },
+      "tests/fixtures/inference_conditioned/causal-closed-result.json": {
+        "bytes": 1129,
+        "sha256": "sha256:1113cd1967aac71643724368739b8a937a89981b6569b49f9ddd9f7f52fe0cd8"
+      },
+      "tests/fixtures/inference_conditioned/causal-estimand.json": {
+        "bytes": 188,
+        "sha256": "sha256:14a94ae67a76c72570e08f557da3a41faaaabf39174f3eb8bf5854ccf2f1e146"
+      },
+      "tests/fixtures/inference_conditioned/causal-method.json": {
+        "bytes": 107,
+        "sha256": "sha256:90b1d1316d6b299cbd4c444bc7e7945d6b87b1f2b5e597cb193fdec7ffb694c0"
+      },
+      "tests/fixtures/inference_conditioned/causal-open-class.json": {
+        "bytes": 210,
+        "sha256": "sha256:d760fd6fe10552de39ab574c23349af994d6a321b25cf19c2cadf6c1c84eed91"
+      },
+      "tests/fixtures/inference_conditioned/causal-open-registration.json": {
+        "bytes": 777,
+        "sha256": "sha256:fa61e3dc6825d004b1c35969946622ee93805b00b57c6abb38753c708c97d505"
+      },
+      "tests/fixtures/inference_conditioned/causal-open-request.json": {
+        "bytes": 952,
+        "sha256": "sha256:401c28c9d97be702170e8d4cf83cc23d2ad21f307008f6dedead1512ebc2b1fc"
+      },
+      "tests/fixtures/inference_conditioned/causal-open-result.json": {
+        "bytes": 1117,
+        "sha256": "sha256:05788ec03284fc715264d7f1c5b751da3301d5ecbc17c4b85672fbe861418a5a"
+      },
+      "tests/fixtures/inference_conditioned/discrepancy.json": {
+        "bytes": 64,
+        "sha256": "sha256:6aa6c4ac4a17266d20c0f44d4bee73dc832565a289b1a4909cf71e65775d1cf8"
+      },
+      "tests/fixtures/inference_conditioned/exact-method.json": {
+        "bytes": 84,
+        "sha256": "sha256:6ec949706aa05a1b2fccabb478f2472fe0abeb62ad9680f098f6bdbfb305bc1d"
+      },
+      "tests/fixtures/inference_conditioned/finite-error.json": {
+        "bytes": 184,
+        "sha256": "sha256:889ef15fdc57923972a05cdcda462a6f608165a7f56435167e29045fd756d6c4"
+      },
+      "tests/fixtures/inference_conditioned/forward.json": {
+        "bytes": 50,
+        "sha256": "sha256:dccfa451b5244b7da5f7ce202321007fe01660ce7ee2bace57f9942c6d9552de"
+      },
+      "tests/fixtures/inference_conditioned/full-diagnostic.json": {
+        "bytes": 1333,
+        "sha256": "sha256:dc8392309831d775f742f6e95ab5134c24bf2685dea19878e0eb3f4811faa1f2"
+      },
+      "tests/fixtures/inference_conditioned/full-registration.json": {
+        "bytes": 845,
+        "sha256": "sha256:7441e28f601dfd15c606b00d9b67bb4c80672724c5d13a73e70e384c207b985e"
+      },
+      "tests/fixtures/inference_conditioned/full-request.json": {
+        "bytes": 1027,
+        "sha256": "sha256:bb9db986e8bf29bf6b8db3a19862e55638df7f05c0fe31cc80e01efaff7e731d"
+      },
+      "tests/fixtures/inference_conditioned/full-result.json": {
+        "bytes": 1295,
+        "sha256": "sha256:58afcf094c7f63017319390b52495bb6d91e56273df5fcaa9d3d2f2a12c3cf40"
+      },
+      "tests/fixtures/inference_conditioned/identity-map.json": {
+        "bytes": 54,
+        "sha256": "sha256:04bba3b83a1aa163499e99bd1df2de70417b186a6fa0a5c67b6e4ae85f264a7b"
+      },
+      "tests/fixtures/inference_conditioned/informative-summary.json": {
+        "bytes": 266,
+        "sha256": "sha256:698877e0454b6800e061fa487d145699df31f8d0eecacaf993bea1ba0f008373"
+      },
+      "tests/fixtures/inference_conditioned/intervention.json": {
+        "bytes": 110,
+        "sha256": "sha256:d4c619b2ac57d3db30de80f306ce342610769d8ef07be929c7d40c1b2f8c7fe2"
+      },
+      "tests/fixtures/inference_conditioned/inverse-class.json": {
+        "bytes": 65,
+        "sha256": "sha256:509455e4c3042944e4ed1a0eb3433cab08ab9973aacce141e1f8e43408974a2a"
+      },
+      "tests/fixtures/inference_conditioned/inverse-empty-measurement.json": {
+        "bytes": 66,
+        "sha256": "sha256:ab14de5de373cd357c53fcfea2ed0babded3829394800c28e15d3f7dd6d61d7d"
+      },
+      "tests/fixtures/inference_conditioned/inverse-empty-registration.json": {
+        "bytes": 741,
+        "sha256": "sha256:5f71e7335fe9e0d49d8dcbc44e24b76cfccce424ae75f36cb8405045a78a074d"
+      },
+      "tests/fixtures/inference_conditioned/inverse-empty-request.json": {
+        "bytes": 914,
+        "sha256": "sha256:9408ca26193fe4135544302d3f288e965a61517243038e21501ce197c96fcf5e"
+      },
+      "tests/fixtures/inference_conditioned/inverse-empty-result.json": {
+        "bytes": 1137,
+        "sha256": "sha256:dbd2bd396e8728e8fe33dc060af420623008bc016a7400024d76dc94dd935b50"
+      },
+      "tests/fixtures/inference_conditioned/inverse-empty-solutions.json": {
+        "bytes": 385,
+        "sha256": "sha256:7be75b270751ec174a8530f9df91796ebc7a6ac3485c3a2225aa1b3f5cd6cffc"
+      },
+      "tests/fixtures/inference_conditioned/inverse-estimand.json": {
+        "bytes": 88,
+        "sha256": "sha256:5e4ae4c7529632a460a9052214cd55f57ccc51adf4cffbab3a9c49a500137404"
+      },
+      "tests/fixtures/inference_conditioned/inverse-method.json": {
+        "bytes": 84,
+        "sha256": "sha256:be5c0fd57042236430ffa5ea631438c1b6ba0b33df893bc922ad0b505d34c901"
+      },
+      "tests/fixtures/inference_conditioned/inverse-positive-measurement.json": {
+        "bytes": 68,
+        "sha256": "sha256:a5f5cd39fa64684411e06a62218b8fb39ac57ab672dfb7aed384e5e0c601fd00"
+      },
+      "tests/fixtures/inference_conditioned/inverse-positive-registration.json": {
+        "bytes": 744,
+        "sha256": "sha256:a72fc8e58338d1de2d6aff34e84bb0d285e2336c0a8994207fa7c1b91e4a681c"
+      },
+      "tests/fixtures/inference_conditioned/inverse-positive-request.json": {
+        "bytes": 914,
+        "sha256": "sha256:accca94058cde6a9eccf7b1f21779f31585cf694fef6688a360f3944d8e7abed"
+      },
+      "tests/fixtures/inference_conditioned/inverse-positive-result.json": {
+        "bytes": 1135,
+        "sha256": "sha256:76c25f073da0c6da9d4dfec8455f9dfca2cdc5d56da07b2a6d3b1e76443aae9a"
+      },
+      "tests/fixtures/inference_conditioned/inverse-positive-solutions.json": {
+        "bytes": 393,
+        "sha256": "sha256:fbe1aaa13f1759d00b73b3fe3f743c88dc85b109671c9e5307562fa19d31ab4a"
+      },
+      "tests/fixtures/inference_conditioned/law.json": {
+        "bytes": 331,
+        "sha256": "sha256:02ffa7029c235852dadfa1138ec64d2e44f86460f0324dae3910b0dd8bafce71"
+      },
+      "tests/fixtures/inference_conditioned/numeric-error.json": {
+        "bytes": 153,
+        "sha256": "sha256:c6573a8137528f3149730242e74840fd3e7ae769a3113010e4f65ec35bd10f64"
+      },
+      "tests/fixtures/inference_conditioned/observation.json": {
+        "bytes": 150,
+        "sha256": "sha256:60c837e7bc71712b5aa97019ba8d627535c522fc73ab150f383a02ac6f7ce17c"
+      },
+      "tests/fixtures/inference_conditioned/observed-law.json": {
+        "bytes": 74,
+        "sha256": "sha256:45842e834de0a011af8f5ef2d7a89d0ea847ca737b314f3ed5683355f4b18bb1"
+      },
+      "tests/fixtures/inference_conditioned/prior.json": {
+        "bytes": 71,
+        "sha256": "sha256:bb83ceab93b73fe47e78c4d2f14d9a2e7089fa1ea06be6ba7a0d316161632d4f"
+      },
+      "tests/fixtures/inference_conditioned/proposal-method.json": {
+        "bytes": 104,
+        "sha256": "sha256:0d1bffe7333c0ab41fc51e6da32ba990a40828fe339f365e796a6b6a74d4a694"
+      },
+      "tests/fixtures/inference_conditioned/proposal-registration.json": {
+        "bytes": 850,
+        "sha256": "sha256:65e95e5f173cd998633259e05097e4cbf07a99076460cb020b4e013df3ae4298"
+      },
+      "tests/fixtures/inference_conditioned/proposal-request.json": {
+        "bytes": 1028,
+        "sha256": "sha256:dbbd22af0da421273dffd24173ed2aa234e4124f31346ad16ba92e01ff1be686"
+      },
+      "tests/fixtures/inference_conditioned/proposal-result.json": {
+        "bytes": 1743,
+        "sha256": "sha256:a1ebd43868b798f40f4daed632db711a67ea2396d135777a1e6ec03f13279f08"
+      },
+      "tests/fixtures/inference_conditioned/proposal-run.json": {
+        "bytes": 213,
+        "sha256": "sha256:f007fbed577872ec0bfb3a101d8d148ecbd0cb8d62acfe8a9a38a4c669687c1c"
+      },
+      "tests/fixtures/inference_conditioned/proposal-weights.json": {
+        "bytes": 289,
+        "sha256": "sha256:5508ea3b0bbf59d2af55c856530d0b8cfa9f959f65bd6a8ade0ae1fb2b0e7805"
+      },
+      "tests/fixtures/inference_conditioned/query.json": {
+        "bytes": 80,
+        "sha256": "sha256:2cc7ea60d0887fca8af2fc44d706045013c40143db38c901de857e377875bb74"
+      },
+      "tests/fixtures/inference_conditioned/rank-outcome.json": {
+        "bytes": 191,
+        "sha256": "sha256:28c0b986bfccf803b4bfe8db284d4cea79c0732616cac87e3c28b500ffcdcefe"
+      },
+      "tests/fixtures/inference_conditioned/rank-scope.json": {
+        "bytes": 202,
+        "sha256": "sha256:ec348b8d61d3faff7fe3ec1fe339d262da16acb7553fc7db51b5eaa6c243a4bb"
+      },
+      "tests/fixtures/inference_conditioned/simulator.json": {
+        "bytes": 86,
+        "sha256": "sha256:5933bb2748e57efc387e7d76b45f347bdf1c8964a40da07b47328a734e60815f"
+      },
+      "tests/fixtures/inference_conditioned/summary-map.json": {
+        "bytes": 52,
+        "sha256": "sha256:3ee3d0a0883353a79f8c057e2f9dc847397bad686d6c08bfc76ea8ee9a8f0cd3"
+      },
+      "tests/fixtures/inference_conditioned/summary-observed.json": {
+        "bytes": 263,
+        "sha256": "sha256:25eb3ecfff385561c6c46554af080d05e3c26f5a84246d0b85a391cddf3b1bec"
+      },
+      "tests/fixtures/inference_conditioned/summary-registration.json": {
+        "bytes": 966,
+        "sha256": "sha256:26148fa67215c383125010b12f0d54eb9846a71a38e14dc93dc8d61ede5cb4be"
+      },
+      "tests/fixtures/inference_conditioned/summary-request.json": {
+        "bytes": 1145,
+        "sha256": "sha256:142a85b921ae2788d2ee6fe010efddce5801a024869527fcfdecdfa38cbca7dd"
+      },
+      "tests/fixtures/inference_conditioned/summary-result.json": {
+        "bytes": 1413,
+        "sha256": "sha256:18610b5a2b939bc3ac032592ca28e7a036a3dbed40a03d955a8bd76d79d2333c"
+      },
+      "tests/fixtures/inference_conditioned/tight-registration.json": {
+        "bytes": 1096,
+        "sha256": "sha256:9b05fc961e4e0eb9d431e997b26d9913f08939050aec439c75edb813783d5015"
+      },
+      "tests/fixtures/inference_conditioned/tight-request.json": {
+        "bytes": 1278,
+        "sha256": "sha256:cd72bcf243fcbd2b9fa5d4c7911f5e48dbbc2c226a19850cecea72660efe86c4"
+      },
+      "tests/fixtures/inference_conditioned/tight-result.json": {
+        "bytes": 1546,
+        "sha256": "sha256:a75f63d198e903c409c8dbcbec4eb5c9dbda7c4f0e54c2d724e233b4fd22e17b"
+      },
+      "tests/fixtures/inference_conditioned/wide-registration.json": {
+        "bytes": 1095,
+        "sha256": "sha256:6180b5af5c73595b216ff7477691faae38495609d0dac283d064a74c33579acd"
+      },
+      "tests/fixtures/inference_conditioned/wide-request.json": {
+        "bytes": 1278,
+        "sha256": "sha256:4ccb9c09c87f219a8584dd608eca44c16bd93f2f8430d53186cb85c0814c4850"
+      },
+      "tests/fixtures/inference_conditioned/wide-result.json": {
+        "bytes": 1546,
+        "sha256": "sha256:4d260e42e1ee27664b5116f642baac3e8fbcd496b2434210d0b2b6e9bad3c912"
+      },
+      "tests/fixtures/inference_evidence/adverse-charter.json": {
+        "bytes": 211,
+        "sha256": "sha256:67b6048f900837294d67a4d774331dcbe86d06d24655bc0e02a2bd974bf06f06"
+      },
+      "tests/fixtures/inference_evidence/adverse-coverage.json": {
+        "bytes": 421,
+        "sha256": "sha256:8b1300a95ac8ac74564e505359a2eca061ca6a1fa1816af909142d637fb5befd"
+      },
+      "tests/fixtures/inference_evidence/adverse-registration.json": {
+        "bytes": 782,
+        "sha256": "sha256:1e526e3a41926ebf6c50a1d58ed8519ab4069c76d0f6b434ee2b93604c8d275e"
+      },
+      "tests/fixtures/inference_evidence/adverse-request.json": {
+        "bytes": 961,
+        "sha256": "sha256:398cf9c6b2eef017d040be1ce655def84bbf266845e5dca2d616a1f1dd0b6364"
+      },
+      "tests/fixtures/inference_evidence/adverse-result.json": {
+        "bytes": 1351,
+        "sha256": "sha256:8839bdc9e84117b857a8c113eba019610d8fb7619c257ab3dd7b1f86fda70bca"
+      },
+      "tests/fixtures/inference_evidence/calibration-row.json": {
+        "bytes": 58,
+        "sha256": "sha256:0c425df3a364ffe97885f659da7bb949b49a6e9538ad6251e05f1d3ea54b740a"
+      },
+      "tests/fixtures/inference_evidence/candidate.json": {
+        "bytes": 100,
+        "sha256": "sha256:fe6b94b2bd6755ebcb1d2d6033e0a9140b35f5510b7bdb516c0c05ecc85f18ba"
+      },
+      "tests/fixtures/inference_evidence/effect-estimand.json": {
+        "bytes": 76,
+        "sha256": "sha256:777995e644ddaeab58d0ea455bcb29f13f8a171d2be45b747ed4776716ea6306"
+      },
+      "tests/fixtures/inference_evidence/equivalent-charter.json": {
+        "bytes": 214,
+        "sha256": "sha256:4f55f0d241f7c4264094c0b7d2c95e5bb2c5c488e400e76ba849184c59a934ff"
+      },
+      "tests/fixtures/inference_evidence/equivalent-coverage.json": {
+        "bytes": 425,
+        "sha256": "sha256:0e7a551f32142e7a1ef5b600b066fd94f696c98d86cf2801b053e87e691212d6"
+      },
+      "tests/fixtures/inference_evidence/equivalent-registration.json": {
+        "bytes": 785,
+        "sha256": "sha256:d7b8cc8e460e4c310da1e0c3dda4a599772cbcac9ddea440a526d3333898f8e5"
+      },
+      "tests/fixtures/inference_evidence/equivalent-request.json": {
+        "bytes": 961,
+        "sha256": "sha256:80867135ade8a6b5831af45b2c8bf26bf41fb681ba078e6d7e0c2a0426ea0f92"
+      },
+      "tests/fixtures/inference_evidence/equivalent-result.json": {
+        "bytes": 1343,
+        "sha256": "sha256:e69f1fbf425145529c416e58002ed5e0a74f6de700509413e5d26839bb44a651"
+      },
+      "tests/fixtures/inference_evidence/evaluation-method.json": {
+        "bytes": 426,
+        "sha256": "sha256:022db2e563d6351dd7a15607fc1c507149523221598f9d9a6895005c5e0243b2"
+      },
+      "tests/fixtures/inference_evidence/evaluation-population.json": {
+        "bytes": 192,
+        "sha256": "sha256:163eacdd11139c6c50fd7e5fe70cefd0fd8a49d620a3a9286968b3536e4049b1"
+      },
+      "tests/fixtures/inference_evidence/experiment-law.json": {
+        "bytes": 76,
+        "sha256": "sha256:1eba637ff3bddc0633500c1e1dc54c8288cfd94619a7c0512786503623f9d388"
+      },
+      "tests/fixtures/inference_evidence/experiment-method.json": {
+        "bytes": 73,
+        "sha256": "sha256:89f0e2ac3ce558c018433072cf7cec5b4820e58394b7453c5cef2f8e277f59d9"
+      },
+      "tests/fixtures/inference_evidence/experiment-population.json": {
+        "bytes": 175,
+        "sha256": "sha256:f1b022db985242f3b66c4a22a63cbd298cfbed8862d6f7481937d4908111145f"
+      },
+      "tests/fixtures/inference_evidence/fitting-row.json": {
+        "bytes": 46,
+        "sha256": "sha256:d25d5dd61fd7d152a282a29db04faf4e2d389694afc919ff16e2f6dda74dc5d4"
+      },
+      "tests/fixtures/inference_evidence/held-out-row.json": {
+        "bytes": 85,
+        "sha256": "sha256:cba9c9e217164f32497ee6880a3c6f4bd6c2e9d2e675b12d11ff44eefc9e4e15"
+      },
+      "tests/fixtures/inference_evidence/loss.json": {
+        "bytes": 79,
+        "sha256": "sha256:42746f26cbb1e38e07f6ff8305839306432f414823c1f4918d82f975c2551558"
+      },
+      "tests/fixtures/inference_evidence/null-charter.json": {
+        "bytes": 192,
+        "sha256": "sha256:c3783a331a61902f8cd2c9dbcbd9c2b1eb99ee263963b697a262d9d073cccba7"
+      },
+      "tests/fixtures/inference_evidence/null-coverage.json": {
+        "bytes": 419,
+        "sha256": "sha256:863ba74ea344a39f0d4593d9925afda19e89fd7ffb176918f7c638b1fec0fa51"
+      },
+      "tests/fixtures/inference_evidence/null-registration.json": {
+        "bytes": 763,
+        "sha256": "sha256:ccfd065d7d5173ff8a136bc699e01f69d0a638a04b555656ae3f7c7f101b0ea9"
+      },
+      "tests/fixtures/inference_evidence/null-request.json": {
+        "bytes": 945,
+        "sha256": "sha256:1be238a1a12921b2e734bbc4f44b4aa4177cf40ae9891e6800ba2ccfba548815"
+      },
+      "tests/fixtures/inference_evidence/null-result.json": {
+        "bytes": 1332,
+        "sha256": "sha256:aea80793e90f210264f7f59d0c1a6cc8e8e06456e0bd08a33f1964c71d83aad6"
+      },
+      "tests/fixtures/inference_evidence/observation-estimand.json": {
+        "bytes": 103,
+        "sha256": "sha256:4707d048b3906f2f14e93c94a6aab7505110143024bfad80d5959beca8d2a78f"
+      },
+      "tests/fixtures/inference_evidence/observation-method.json": {
+        "bytes": 73,
+        "sha256": "sha256:af79a1fbeb4e7bd9ae2f14ed65b9cea3a7e4e4785ffd920f9cb60ebbbdb76dfa"
+      },
+      "tests/fixtures/inference_evidence/observation-registration.json": {
+        "bytes": 731,
+        "sha256": "sha256:cc6525ed8116573b36aa69b680bdede62f708556989882f68b41537eb61ccce8"
+      },
+      "tests/fixtures/inference_evidence/observation-request.json": {
+        "bytes": 906,
+        "sha256": "sha256:6ae466842bb3fffbce02ebace42ca98c78c151458bea9c5ab4f0d94f931746d7"
+      },
+      "tests/fixtures/inference_evidence/observation-result.json": {
+        "bytes": 1249,
+        "sha256": "sha256:008946dea500c5c9c82afe35678812d0082f0875b43878ab31c5334512ca0b3b"
+      },
+      "tests/fixtures/inference_evidence/observation-support.json": {
+        "bytes": 96,
+        "sha256": "sha256:ab7bd5f535ae80220e9fe41244a225c409b95dd8c9d219d96163115bc0f1c6fc"
+      },
+      "tests/fixtures/inference_evidence/observational-population.json": {
+        "bytes": 168,
+        "sha256": "sha256:d680565c654ba3dedff611cb4500255c5df0ecfc16a138a7816c232849ad392f"
+      },
+      "tests/fixtures/inference_evidence/pool-registration.json": {
+        "bytes": 762,
+        "sha256": "sha256:7c900cadf467e19af6cfb3441e5929050ff0062b8d69c20286c936dd27102a53"
+      },
+      "tests/fixtures/inference_evidence/pool-request.json": {
+        "bytes": 944,
+        "sha256": "sha256:d0cc9455af376d05e1bc02480fac841822f6595b8b291177e2da7c8a54da3b76"
+      },
+      "tests/fixtures/inference_evidence/pool-result.json": {
+        "bytes": 2413,
+        "sha256": "sha256:440fe091101ba9a143880a373429c73916b421bace149cbb48340217bb59e923"
+      },
+      "tests/fixtures/inference_evidence/pooled-estimand.json": {
+        "bytes": 81,
+        "sha256": "sha256:1b9f040b856178f89cb7d2848cc01e3714596df218dc4c7794629a3af15fe631"
+      },
+      "tests/fixtures/inference_evidence/pooled-method.json": {
+        "bytes": 468,
+        "sha256": "sha256:672987edbd98bdae3af4d07b59a0ca91a2e86a5b1903a15fe72e2b61c7a8a2b7"
+      },
+      "tests/fixtures/inference_evidence/pooling-alignment.json": {
+        "bytes": 218,
+        "sha256": "sha256:9385868520fd73d4037ccf2a77afe9e53fc9ebc52c6b3d03c731b9502fa0e9b4"
+      },
+      "tests/fixtures/inference_evidence/prediction-registration.json": {
+        "bytes": 840,
+        "sha256": "sha256:ef4449d16506daa818ffda313836c636f5e9a08f39fc06a4699c8dd3556c7049"
+      },
+      "tests/fixtures/inference_evidence/prediction-request.json": {
+        "bytes": 1016,
+        "sha256": "sha256:11ae69a1dd3239e1a2a0b9bd3eb5c60c9ae27448d8587750c3ec669ca0da5df2"
+      },
+      "tests/fixtures/inference_evidence/prediction-result.json": {
+        "bytes": 1579,
+        "sha256": "sha256:fea838a66d8d9671e35c71dea481664469c73f393d74f8cc434f14a0f3098cca"
+      },
+      "tests/fixtures/inference_evidence/predictive-estimand.json": {
+        "bytes": 114,
+        "sha256": "sha256:bc1abcc833d4adb595f652135c56181fdc1cd8a06d46aa6d1930af9daa1e8d22"
+      },
+      "tests/fixtures/inference_evidence/predictor.json": {
+        "bytes": 79,
+        "sha256": "sha256:f5fa4e6ea2d089ae8c822dfcfd385a16942bef2d04b8bf0194e9e97658a9564a"
+      },
+      "tests/fixtures/inference_evidence/record-law.json": {
+        "bytes": 47,
+        "sha256": "sha256:6aaea4f69d10764d83407f4b62a394f971d5a731bd304e2967d9faaf691f0bf3"
+      },
+      "tests/fixtures/inference_evidence/shared-genealogy.json": {
+        "bytes": 181,
+        "sha256": "sha256:cad9ba9e0dcb954d2fef8433786667bef1243b785375360de606ed429e24dc2a"
+      },
+      "tests/fixtures/inference_evidence/study-1-estimand.json": {
+        "bytes": 85,
+        "sha256": "sha256:7fa6220852ec8fb1c26b55ee66e9f53a19f23747a7f40088f313702babe2fae3"
+      },
+      "tests/fixtures/inference_evidence/study-1-finding.json": {
+        "bytes": 283,
+        "sha256": "sha256:e3afa3ec586faf4a70cb4812932cb18c2e4d7d3d09bbe67d374e528624688f11"
+      },
+      "tests/fixtures/inference_evidence/study-1.json": {
+        "bytes": 444,
+        "sha256": "sha256:a12aa8584937fb66ec8359b20f64ece1a9a1b72d3d2443608ffd7ca739990db2"
+      },
+      "tests/fixtures/inference_evidence/study-2-estimand.json": {
+        "bytes": 85,
+        "sha256": "sha256:54f0455886e073865183613f1c77d0534d3d8aa9c01bde6e3c89d5950bdcd1c7"
+      },
+      "tests/fixtures/inference_evidence/study-2-finding.json": {
+        "bytes": 283,
+        "sha256": "sha256:79e81c344fa5eb413ae809de7838ac8731c94052602be0e214a9a447c1e0eff1"
+      },
+      "tests/fixtures/inference_evidence/study-2.json": {
+        "bytes": 445,
+        "sha256": "sha256:92b6486477c5ca997bcbccf3c6f1147dbd6670144aad3ea366419540d45b96a9"
+      },
+      "tests/fixtures/inference_evidence/study-3-estimand.json": {
+        "bytes": 85,
+        "sha256": "sha256:811ed78e1a1f762a49f561d9a400af9d3f321758813786bc6875de9957f6f191"
+      },
+      "tests/fixtures/inference_evidence/study-3.json": {
+        "bytes": 444,
+        "sha256": "sha256:a937ab404083478168f101ab3841b83b25772be11594fa22b0b854f3848dacfa"
+      },
+      "tests/fixtures/inference_evidence/study-roster.json": {
+        "bytes": 471,
+        "sha256": "sha256:db93fb399951e8468c5c15fe261f58316d3035914e5946a2445e3cd458602b77"
+      },
+      "tests/fixtures/inference_evidence/unresolved-charter.json": {
+        "bytes": 214,
+        "sha256": "sha256:205aa7226b18f770c9dac89f0f7c37efca6d439b77dd6e00b1b0c8f3e798ac1c"
+      },
+      "tests/fixtures/inference_evidence/unresolved-coverage.json": {
+        "bytes": 425,
+        "sha256": "sha256:9d946f4605e63b0b73f0f41dae089fa09c4568c33b8bcc8474221efb22dd0273"
+      },
+      "tests/fixtures/inference_evidence/unresolved-registration.json": {
+        "bytes": 785,
+        "sha256": "sha256:66fde962b8c9a18f7ecff2d8cccce6c3a6973094e2deea944ed1610c8750ed02"
+      },
+      "tests/fixtures/inference_evidence/unresolved-request.json": {
+        "bytes": 961,
+        "sha256": "sha256:dc6a156e614a8f25d7b8e7cef54e0002f9388091b46737cc89e9de4fb12db52a"
+      },
+      "tests/fixtures/inference_evidence/unresolved-result.json": {
+        "bytes": 1355,
+        "sha256": "sha256:777a6b72dd8e33ac77f0a355e70f6af188b3839f5b8f3e727d0100abc64eb234"
+      },
+      "tests/fixtures/inference_search/feasible-class.json": {
+        "bytes": 64,
+        "sha256": "sha256:b801a628a82aae6c02935fc4ceb7f9f0298b7eac0f0e8a6f0045ad679e6e2bf5"
+      },
+      "tests/fixtures/inference_search/fixed-stream-program.json": {
+        "bytes": 624,
+        "sha256": "sha256:2bbfc205ec0c09f35648d42421c5a0a1b36bcdfd976b4c18c4ac8589d9ffdf8f"
+      },
+      "tests/fixtures/inference_search/gap-estimand.json": {
+        "bytes": 83,
+        "sha256": "sha256:cbfad1a09bdc04f58153071bd4a38f092918f09941c4cd1c4b3d2a05e5c521da"
+      },
+      "tests/fixtures/inference_search/improved-numeric.json": {
+        "bytes": 82,
+        "sha256": "sha256:32ca452426e4224ee8372f1753a77c9435fa86a1916afcb9e6594b87a2c89582"
+      },
+      "tests/fixtures/inference_search/improved-peer.json": {
+        "bytes": 79,
+        "sha256": "sha256:f71ceca9284fc2a990946bb7ed4dac42d952df2d9d9f84b78940c16eb8944e46"
+      },
+      "tests/fixtures/inference_search/improved-registration.json": {
+        "bytes": 663,
+        "sha256": "sha256:bf2294595f92bbb8e85a01665e0237644c76719f825e7cd3872139d9a40a92cc"
+      },
+      "tests/fixtures/inference_search/improved-request.json": {
+        "bytes": 841,
+        "sha256": "sha256:048b6a13bf65058a79035963cbc8df5bd56223408cb712e5c4240fad808cd993"
+      },
+      "tests/fixtures/inference_search/improved-result.json": {
+        "bytes": 1371,
+        "sha256": "sha256:7153c9dac7da5271ccbf27f83d13ccb5fda5b8a36e4a04e25e4710d57d54c82d"
+      },
+      "tests/fixtures/inference_search/improved-termination.json": {
+        "bytes": 303,
+        "sha256": "sha256:07869ddd55a80eed11a350501c4bb24021ca2703f01f2334803ed5fba47ab36b"
+      },
+      "tests/fixtures/inference_search/maximum-global.json": {
+        "bytes": 295,
+        "sha256": "sha256:14f216b317b2fac6d21882b42a6104c6ad3fbab3aeb7b2cdca9debe1b0ec503f"
+      },
+      "tests/fixtures/inference_search/maximum-numeric.json": {
+        "bytes": 82,
+        "sha256": "sha256:c14d091ed7b6de3cf9bc4b24c53e67c822eb5c667714f1fbdc5e8f1736b0b7af"
+      },
+      "tests/fixtures/inference_search/maximum-registration.json": {
+        "bytes": 662,
+        "sha256": "sha256:0784d5d8ed64f0af71e24ff91cebe720933c15553c31c34864f2a8d4e9cf75cb"
+      },
+      "tests/fixtures/inference_search/maximum-request.json": {
+        "bytes": 841,
+        "sha256": "sha256:db971418e32278b58144496a819a0ac9b259e82f5ac4892baaa5b53d082f2b13"
+      },
+      "tests/fixtures/inference_search/maximum-result.json": {
+        "bytes": 1383,
+        "sha256": "sha256:24e7bd9964809a0840436dd121cd348f806bdfa8b732c70c7673129fc4ebf457"
+      },
+      "tests/fixtures/inference_search/maximum-termination.json": {
+        "bytes": 292,
+        "sha256": "sha256:34b102c018e003e5f1bc92eef025ea9a39cc6ebeb2ccdb05e59aeb19995cd2a7"
+      },
+      "tests/fixtures/inference_search/minimum-global.json": {
+        "bytes": 296,
+        "sha256": "sha256:721dde215abff4350726e10818cdb154214a84a639e2a088e8067878783b7a4a"
+      },
+      "tests/fixtures/inference_search/minimum-numeric.json": {
+        "bytes": 83,
+        "sha256": "sha256:4c718c004aa45c6c78ce1a55721ce31941c087f7e27fb3adacb9281976b9ba8b"
+      },
+      "tests/fixtures/inference_search/minimum-registration.json": {
+        "bytes": 662,
+        "sha256": "sha256:6bdc11e00bf0b61540c8b04c64dde12e643b326eeb01246cabfa05b9aa9fb3ee"
+      },
+      "tests/fixtures/inference_search/minimum-request.json": {
+        "bytes": 841,
+        "sha256": "sha256:0587de72a2bd445ee2c71df2ce6d91414c6d44fec6cc2609ba069745adc550ca"
+      },
+      "tests/fixtures/inference_search/minimum-result.json": {
+        "bytes": 1385,
+        "sha256": "sha256:ad6df83f29aa198f046759dde0cb3d7eaf02d978556c017cefcebf5e29c694c5"
+      },
+      "tests/fixtures/inference_search/minimum-termination.json": {
+        "bytes": 292,
+        "sha256": "sha256:f9f232a2c8311863fffafc8b6ed0d7b198fbb327d0024a6b4457fd92c1da095a"
+      },
+      "tests/fixtures/inference_search/objective.json": {
+        "bytes": 52,
+        "sha256": "sha256:eff48a51f183b9a81058ad28de26c9fe8a6625a51a8d8c1f35b2eb2e44905050"
+      },
+      "tests/fixtures/inference_search/optimization-candidate.json": {
+        "bytes": 101,
+        "sha256": "sha256:1f53fee1aeb5296709555da6401f0708e1269e3066c9e8a502132cb21df13a7d"
+      },
+      "tests/fixtures/inference_search/search-method.json": {
+        "bytes": 104,
+        "sha256": "sha256:fa497718dc2bafdf3825cc500160ec0dea23eb9d21bf358ee186894fdd46e0c7"
+      },
+      "tests/fixtures/inference_search/stream-declined-program-report.json": {
+        "bytes": 241,
+        "sha256": "sha256:1c1a4ed00e390e55b01a71644d9489a67eadd3e4a7485684b088f6cbe04fc63d"
+      },
+      "tests/fixtures/inference_search/stream-declined-program-request.json": {
+        "bytes": 4639,
+        "sha256": "sha256:cbc370dc8e3e14a3b5dec612dbac9670c7459388f90fcc703e8e493fcff0f390"
+      },
+      "tests/fixtures/inference_search/stream-declined-program-trace.json": {
+        "bytes": 3900,
+        "sha256": "sha256:c1af0664e5f11c22ae32de7c25d31b3ed166f99aae1e884775ecef14f64cdb11"
+      },
+      "tests/fixtures/inference_search/stream-declined-registration.json": {
+        "bytes": 1111,
+        "sha256": "sha256:a508eb756f516387437832c8fd144258b910fca7469c0ec47dfb33020d60996c"
+      },
+      "tests/fixtures/inference_search/stream-declined-request.json": {
+        "bytes": 1283,
+        "sha256": "sha256:bc9f69088bca27000017a598db3959294c8d4e09e6b8484f75c587d4531b520f"
+      },
+      "tests/fixtures/inference_search/stream-declined-result.json": {
+        "bytes": 2175,
+        "sha256": "sha256:5dd5ece8e7c5c008219dcf459ea8bd21313153cc27fc95b45cd3c75d41250eab"
+      },
+      "tests/fixtures/inference_search/stream-fixed-program-report.json": {
+        "bytes": 241,
+        "sha256": "sha256:cc5d87371fcbc331a2f296083cecf021e26d00de7e810a100fd41b6330b0873c"
+      },
+      "tests/fixtures/inference_search/stream-fixed-program-request.json": {
+        "bytes": 4408,
+        "sha256": "sha256:15aa4e0369c3d5706995c6a66cb37378d7c5eddd54fc7c92aa5e02dc361df539"
+      },
+      "tests/fixtures/inference_search/stream-fixed-program-trace.json": {
+        "bytes": 4279,
+        "sha256": "sha256:bb7ca91161b597e4039c669bee949d2183df73e46fdd5868fc3dbdc06ef2fd89"
+      },
+      "tests/fixtures/inference_search/stream-fixed-registration.json": {
+        "bytes": 880,
+        "sha256": "sha256:eb9a7931901b14bfa9022d76e78a5a619017f9c1c695310b6d9ea290ed4046f4"
+      },
+      "tests/fixtures/inference_search/stream-fixed-request.json": {
+        "bytes": 1054,
+        "sha256": "sha256:f743673e31dc9c960a2d01af5256ad2d225faaa9398cf3aa0e3262e59931c737"
+      },
+      "tests/fixtures/inference_search/stream-fixed-result.json": {
+        "bytes": 1807,
+        "sha256": "sha256:db1136e66ff71cae77cdd98ce60fe33422f719e0aa57b51ea9a2ad2a4bddb641"
+      },
+      "tests/fixtures/inference_search/stream-stopped-registration.json": {
+        "bytes": 1110,
+        "sha256": "sha256:f02d20b65b099015f27850325b4242168b6c83d6023c62a0a43a298338dd96a9"
+      },
+      "tests/fixtures/inference_search/stream-stopped-request.json": {
+        "bytes": 1283,
+        "sha256": "sha256:9842a6adbe9765a2143a8f2c256241b6680d19718cee6bef96567c79a9390d52"
+      },
+      "tests/fixtures/inference_search/stream-stopped-result.json": {
+        "bytes": 2267,
+        "sha256": "sha256:a5ce15e58ed2e4524a1820b9ff77222fe65e6e204a37302c74c7433586b176b5"
+      },
+      "tests/fixtures/inference_search/stream-window.json": {
+        "bytes": 187,
+        "sha256": "sha256:ee12dfc523433eeb1e894e7ef8e0c69bc62f81f7c0163ad3c10eb1c4279c3ab4"
+      },
+      "tests/fixtures/inference_search/unfinished-numeric.json": {
+        "bytes": 84,
+        "sha256": "sha256:70e9c1d07d410e875eae411af655893122a41307e7513fa345dcafe9eb5d0f5c"
+      },
+      "tests/fixtures/inference_search/unfinished-registration.json": {
+        "bytes": 665,
+        "sha256": "sha256:c1cbb7de801492b320db9b14f3e2f3b841179eda1928df22c29261909d035aec"
+      },
+      "tests/fixtures/inference_search/unfinished-request.json": {
+        "bytes": 841,
+        "sha256": "sha256:a9206776383344cd0d2beeb5f6e4bb633891dccf285c08a215477e17c9041544"
+      },
+      "tests/fixtures/inference_search/unfinished-result.json": {
+        "bytes": 1239,
+        "sha256": "sha256:403b26a2ed6da0f6c08854187d6710f09189fbcb496f437ec0ddfb8ecd07b2a2"
+      },
+      "tests/fixtures/inference_search/unfinished-termination.json": {
+        "bytes": 214,
+        "sha256": "sha256:21a488eda906de204d43322b7f7d862d0f7f7aa1fa275f109bea8c3bc9fd55a4"
+      },
+      "tests/fixtures/inference_search/window-clock.json": {
+        "bytes": 87,
+        "sha256": "sha256:1c8b7aa5dd003525b796a17eed68af617d44ce553777a1c2430ed84ebf83ac46"
+      },
+      "tests/fixtures/inference_search/window-stationary.json": {
+        "bytes": 75,
+        "sha256": "sha256:cee5138ad148e3c9dc50874450d45c1a2c5b473265d03c240c7a9083d940de36"
+      },
+      "tests/fixtures/inference_search/window-varying.json": {
+        "bytes": 99,
+        "sha256": "sha256:846a8a4c32026ac25126bdb73e0107aba7750d933e434961b4881cca781ba0fc"
+      },
+      "tests/fixtures/statistical_program/after-state.json": {
+        "bytes": 63,
+        "sha256": "sha256:20b38a16309a40a1de9ee1e01b00ed3bdc95bd27a17f0e84e0c3ff2c944dc595"
+      },
+      "tests/fixtures/statistical_program/calibration.json": {
+        "bytes": 62,
+        "sha256": "sha256:b4eae5dd224687774fad081d3e91e5ff892e50239769acb31c171399c01b899e"
+      },
+      "tests/fixtures/statistical_program/candidate.json": {
+        "bytes": 87,
+        "sha256": "sha256:4301ff1c4338f0b5299ab4ed53094c546fca8b6e4d14f8203dfcc019cb65c421"
+      },
+      "tests/fixtures/statistical_program/capture-1.json": {
+        "bytes": 408,
+        "sha256": "sha256:a445c5b02e29231a8c853044822dbd10c1b4904e55a66c7d8e3acda08022747f"
+      },
+      "tests/fixtures/statistical_program/capture-2.json": {
+        "bytes": 225,
+        "sha256": "sha256:2475e835c283607fbcd6df37906ca11913be091392fd3ebab849256ce003f452"
+      },
+      "tests/fixtures/statistical_program/capture-3.json": {
+        "bytes": 408,
+        "sha256": "sha256:41e3d3c8a760349e9cc4c2515975efbca0564092329eebd81dafaf3389d96e22"
+      },
+      "tests/fixtures/statistical_program/draw.json": {
+        "bytes": 190,
+        "sha256": "sha256:e9c948f287b91ba2b5c38e5ac06bff670baf8bc7f454662e4bc3f095f61d0703"
+      },
+      "tests/fixtures/statistical_program/estimand.json": {
+        "bytes": 82,
+        "sha256": "sha256:f0b1ed349efcbcbf450b5480fb5deac612dcae008d90cc42b3d91d6996a0bece"
+      },
+      "tests/fixtures/statistical_program/filtration.json": {
+        "bytes": 93,
+        "sha256": "sha256:a4ab956b6cd7d71a3f3d84734ef5fda1057c9480c43d3fdac03a360d309c1f6c"
+      },
+      "tests/fixtures/statistical_program/fitting.json": {
+        "bytes": 58,
+        "sha256": "sha256:48a27a6719e35bac36a06f2fe30505d944efd2f7c359e23f6a9ada1e588d1467"
+      },
+      "tests/fixtures/statistical_program/fixed-rule.json": {
+        "bytes": 55,
+        "sha256": "sha256:715dbe2076c4f30e184d947bc684d820b8decfce906785ad9f038aa470a77cb5"
+      },
+      "tests/fixtures/statistical_program/generator.json": {
+        "bytes": 76,
+        "sha256": "sha256:2603d42b08a2878474b626364f50f60c65ff76f8d607c8075627592b126881a6"
+      },
+      "tests/fixtures/statistical_program/held-out.json": {
+        "bytes": 59,
+        "sha256": "sha256:789a522d270615a5d889c46f24f4c0468c05279e6dd01d563c1d5e515d75acaa"
+      },
+      "tests/fixtures/statistical_program/initial-state.json": {
+        "bytes": 52,
+        "sha256": "sha256:a7c3e7f660d5066fb4bd322ee5d0ef6f39c6b0e5aef91bb3a9e6e814abb29190"
+      },
+      "tests/fixtures/statistical_program/joint-warrant.json": {
+        "bytes": 202,
+        "sha256": "sha256:1f4f4f52407a9298ea12442c5f205b186241427d886dcc88acf25c24f0fa5859"
+      },
+      "tests/fixtures/statistical_program/method.json": {
+        "bytes": 71,
+        "sha256": "sha256:8a0fd52020798d7e5084afe07dea0ec64594aec6c243bf2ccc5490ef449c43ff"
+      },
+      "tests/fixtures/statistical_program/program-stopped.json": {
+        "bytes": 855,
+        "sha256": "sha256:b728663675ff6d318498a3be8133eb79d4e627cf75b88cde8b9f20025230c57c"
+      },
+      "tests/fixtures/statistical_program/registered-rule.json": {
+        "bytes": 187,
+        "sha256": "sha256:852417e035dff1b2e8d5774be13b01b8e301bf0fa1bc03b10072fd1c8a2539a0"
+      },
+      "tests/fixtures/statistical_program/slot-1.json": {
+        "bytes": 351,
+        "sha256": "sha256:88d9fdb93c6a67c12052065f82740840d28d9273be76ba83f13c57189455d7dd"
+      },
+      "tests/fixtures/statistical_program/slot-2.json": {
+        "bytes": 351,
+        "sha256": "sha256:e6ba27a288fbeaf50e10a1ce9401ab63f0ab21730fb899b069a3e895c6e37458"
+      },
+      "tests/fixtures/statistical_program/slot-3.json": {
+        "bytes": 351,
+        "sha256": "sha256:49b21e7cbc2e2619af4c6fe07f939e6743ac8bb48e6157026b07962563cc638c"
+      },
+      "tests/fixtures/statistical_program/stopped-report.json": {
+        "bytes": 241,
+        "sha256": "sha256:2834d6f8a49782ed146fd708a941b3ff95af8b04387c1fb7b31eca1a45383f8d"
+      },
+      "tests/fixtures/statistical_program/stopped-request.json": {
+        "bytes": 4639,
+        "sha256": "sha256:cf2defd407cd2159505f09b1a43d0354a64860832e90bad5a895e22d8a09c62c"
+      },
+      "tests/fixtures/statistical_program/stopped-trace.json": {
+        "bytes": 3992,
+        "sha256": "sha256:39ab43362091d83f57eb7f9d233f445367622793576dd928afa47ff4e8b414dd"
+      },
+      "tests/fixtures/statistical_program/stream-a.json": {
+        "bytes": 378,
+        "sha256": "sha256:f5b2f6d68f15b541cf4b0826bc354f6518b13c1a5cd827ad3cb3d644418afa13"
+      },
+      "tests/fixtures/statistical_program/stream-b.json": {
+        "bytes": 378,
+        "sha256": "sha256:bb05b3e506f8c175bbd3569b8b309aad73d90a597d992a691ddeacac48fb68b3"
+      },
+      "tests/fixtures/statistical_program/stream-origin.json": {
+        "bytes": 77,
+        "sha256": "sha256:09f14b6002fa6ad5ce041d0a46fd2be27325872bc8273554ab27c46fa02ec037"
+      },
+      "tests/fixtures/statistical_program/time-uniform.json": {
+        "bytes": 273,
+        "sha256": "sha256:c8902e9bc89da89772300906387e179daa022fe37256097592bd6f6092cb12d3"
+      }
+    },
+    "candidate": "152c14afd1efd411c1a7c3bd59ec2293bddc9242",
+    "counts": {
+      "new_originals": 169,
+      "positive_checks": 26,
+      "reused_originals": 33,
+      "typed_refusals": 41
+    },
+    "depends_on": [
+      "GL-W44-LANG01-INFERENCE-CHANGE-16",
+      "GL-W44-LANG01-INFERENCE-CHANGE-17",
+      "GL-W44-LANG01-INFERENCE-CHANGE-18"
+    ],
+    "exact_reference_outputs": {
+      "adverse": {
+        "band": [
+          "3/4",
+          "1"
+        ],
+        "profile": "tested",
+        "verdict": "outside_equivalence"
+      },
+      "causal-closed": {
+        "bound_kind": "attained",
+        "bounds": [
+          "0/1",
+          "1/1"
+        ]
+      },
+      "causal-open": {
+        "bound_kind": "sharp",
+        "bounds": [
+          "0/1",
+          "1/1"
+        ]
+      },
+      "equivalent": {
+        "band": [
+          "-1/4",
+          "1/4"
+        ],
+        "profile": "tested",
+        "verdict": "equivalent"
+      },
+      "full": {
+        "conditional_probability": "3/4",
+        "reported": "3/4"
+      },
+      "improved": {
+        "direction": "minimize",
+        "verdict": "adverse"
+      },
+      "inverse-empty": {
+        "solutions": [],
+        "status": "infeasible"
+      },
+      "inverse-positive": {
+        "solutions": [
+          "2"
+        ],
+        "status": "feasible"
+      },
+      "maximum": {
+        "direction": "maximize",
+        "verdict": "met"
+      },
+      "minimum": {
+        "direction": "minimize",
+        "verdict": "met"
+      },
+      "null": {
+        "band": [
+          "-1",
+          "1"
+        ],
+        "profile": "tested",
+        "verdict": "null_unresolved"
+      },
+      "observation": {
+        "band": [
+          "1/4",
+          "1/4"
+        ],
+        "profile": "observed"
+      },
+      "pool": {
+        "band": [
+          "1/80",
+          "79/80"
+        ],
+        "profile": "pooled"
+      },
+      "prediction": {
+        "band": [
+          "1/4",
+          "1/4"
+        ],
+        "profile": "predicted"
+      },
+      "proposal": {
+        "conditional_probability": "3/4",
+        "reported": "79/100"
+      },
+      "stream-declined": {
+        "attempted": 2,
+        "cutoff": 14,
+        "issued": false,
+        "retained": 3
+      },
+      "stream-fixed": {
+        "attempted": 3,
+        "cutoff": 20,
+        "issued": true,
+        "retained": 3
+      },
+      "stream-stopped": {
+        "attempted": 2,
+        "cutoff": 14,
+        "issued": true,
+        "retained": 3
+      },
+      "summary": {
+        "conditional_probability": "1/2",
+        "reported": "1/2"
+      },
+      "tight": {
+        "conditional_probability": "3/4",
+        "reported": "3/4"
+      },
+      "unfinished": {
+        "direction": "minimize",
+        "verdict": "unresolved"
+      },
+      "unresolved": {
+        "band": [
+          "-1",
+          "1"
+        ],
+        "profile": "tested",
+        "verdict": "equivalence_unresolved"
+      },
+      "wide": {
+        "conditional_probability": "1/2",
+        "reported": "1/2"
+      }
+    },
+    "fixture_audits": {
+      "tests/lean/accept/InferenceConditionedSource.lean": {
+        "axiom_audit": {
+          "GeoLean.InferenceConditionedSourceFixture.accepted_rank_diagnostic_has_descriptive_authority": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.InferenceConditionedSourceFixture.inverse_originals_preserve_feasible_and_infeasible_status": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.InferenceConditionedSourceFixture.originals_select_different_conditioned_queries": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.InferenceConditionedSourceFixture.originals_separate_sharp_limits_and_feasible_endpoints": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.InferenceConditionedSourceFixture.positive_original_mode_cannot_be_removed": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.InferenceConditionedSourceFixture.proposal_original_binds_the_finite_error": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "diagnostic_sha256": "sha256:fb7745821750ee2968e38cd3b7b469be948f50669308c1385eea0d3a9229f944",
+        "object_sha256": "sha256:988cddf1233dac9df41b7f4c67625491999ff0ddfb3f2e1e2562386b19499b0e",
+        "positive_checks": 10,
+        "source_sha256": "sha256:3f53df6c6a878a833d81e0ad64a92dde7e8cbb5b6cd532d158a4aa76ce1b47ed",
+        "typed_refusals": 16
+      },
+      "tests/lean/accept/InferenceEvidenceSource.lean": {
+        "axiom_audit": {
+          "GeoLean.InferenceEvidenceSourceFixture.bounded_observation_preserves_its_exact_support": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.InferenceEvidenceSourceFixture.original_comparisons_keep_four_distinct_outcomes": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.InferenceEvidenceSourceFixture.original_predictive_score_retains_independent_evaluation_roles": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.InferenceEvidenceSourceFixture.pooled_original_keeps_signed_rows_fallback_and_one_risk_charge": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "diagnostic_sha256": "sha256:362e22f907a65707bf0110614ddb3d8efb3dc707181f20e4bf6b1d523974729a",
+        "object_sha256": "sha256:fa64e01fbbdc745a968f203b706e17cc9965375c03cce61e36c1c5b3e6e6f4b4",
+        "positive_checks": 8,
+        "source_sha256": "sha256:81509e8a933735b051a76170137483aba599c838ae94ca76c645f642c8037ed8",
+        "typed_refusals": 13
+      },
+      "tests/lean/accept/InferenceSearchSource.lean": {
+        "axiom_audit": {
+          "GeoLean.InferenceSearchSourceFixture.nonstationary_stream_and_declined_issuance_keep_distinct_authority": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.InferenceSearchSourceFixture.signed_search_originals_keep_met_adverse_and_unresolved_meaning": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.InferenceSearchSourceFixture.streaming_originals_keep_fixed_and_stopped_window_evidence": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.InferenceSearchSourceFixture.unsupported_search_cannot_supply_a_favorable_gap": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "diagnostic_sha256": "sha256:8ab6f486805e7c815c2031046d805c5bfea679adda47d93cbc4e0e7c8f9fa520",
+        "object_sha256": "sha256:7c046b1642383547434a0f8ea9e4a14a587481e54d123d6246abad261530e510",
+        "positive_checks": 8,
+        "source_sha256": "sha256:6c29e416bf4a1a5f1e89e9d85581a768b285ad192f86cf8a269cf31b5b8905ef",
+        "typed_refusals": 12
+      }
+    },
+    "scope": "Local exact mathematical references for every admitted inference family. Adopted laws and scientific model correspondence, independent physical sampling and field acquisition, and the installed SciCert producer and acceptance remain separate evidence.",
+    "task": "GL-W44-LANG01-INFERENCE-LOCAL-AUDIT"
   },
   "inference_causal_and_deterministic_references": {
     "audit": {

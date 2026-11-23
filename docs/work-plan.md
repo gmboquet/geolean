@@ -2345,8 +2345,12 @@ formal consumers and preserve original theorem statements and provenance.
   original optimization and streaming results retain direction, cutoff,
   lawful stopping and declined issuance. Twelve substitutions are refused.
 - `GL-W44-LANG01-INFERENCE-LOCAL-AUDIT` uses INFERENCE-CHANGE-16 through
-  INFERENCE-CHANGE-18. Pin exact original inputs, reference outputs,
-  kernel proofs and typed refusals across every admitted family.
+  INFERENCE-CHANGE-18. The original mathematical candidate preserves all
+  registered scopes with 26 positive checks and 41 typed refusals.
+  The artifact closure pins 202 original files.
+- `GL-W44-LANG01-DISCOVERY-SIGNIFICANCE` uses TRACE-LOCAL-AUDIT.
+  Scope separate observed and expected analyses, local and global tail
+  risk, and an independent entity-identification warrant.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
