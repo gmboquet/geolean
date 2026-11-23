@@ -56,12 +56,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI03-CHANGE-14"
+      "GL-W46-RSI03-CHANGE-15"
     ],
-    "exit_evidence": "Exact source- and run-bound candidate endpoint vector available for the held-out physical comparison.",
-    "procedure": "Decode the exact measured hydraulic producer output. Bind the original workload input, adopted scope and named target map. Verify the finite depth and extent bands preserve units, threshold and the patch area limit.",
-    "source": "lean/GeoLean/Validation/CoDatumFloodPrediction.lean",
-    "task": "GL-W46-RSI03-CHANGE-15"
+    "exit_evidence": "Sound directed comparison for both depth and extent using the exact pre-outcome tolerance.",
+    "procedure": "Bound the absolute model-to-measurement discrepancy for finite producer bands and partial observed bands. Preserve certified adverse results and withhold within-threshold conclusions when the relevant upper endpoint is unknown.",
+    "source": "lean/GeoLean/Validation/CoDatumFloodComparison.lean",
+    "task": "GL-W46-RSI03-CHANGE-16"
   },
   "domain_extent": {
     "audit": {
@@ -196,6 +196,29 @@
     "source_sha256": "sha256:f3f3f639c41746a6c3ce6bda7fbeb1a078424c912aa1619bd6e0662f98a2500c",
     "statement": "Every point on the support meeting the frozen threshold gives full inundation area. Strictly subthreshold upper endpoints prove zero wet area. A missing depth with positive threshold retains the whole possible area. The conditional measure theorem permits nonconstant physical depth on the patch.",
     "task": "GL-W46-RSI03-CHANGE-03"
+  },
+  "measured_prediction_vector": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.CheckedPrediction.measured_output": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "5ce8dd728a8e0629a0f24d6f9633bc33638c9408",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CoDatumFloodPrediction.olean PROJECT/lean/GeoLean/Validation/CoDatumFloodPrediction.lean",
+    "compiled_object_sha256": "sha256:29d9031a19f4226b7b3555b852da188ab729de40836160d6d1604a0addb784f7",
+    "depends_on": [
+      "GL-W46-RSI03-CHANGE-14"
+    ],
+    "source": "lean/GeoLean/Validation/CoDatumFloodPrediction.lean",
+    "source_sha256": "sha256:f5926d79b534d5f5e94f84f180c350adbcb98cad60c4a419b63bb0bc193112b9",
+    "statement": "The independently observed original run binds the exact computed output. Its adopted input, target map, physical coordinates, ordered finite nonnegative depth and extent endpoints and complete depth target roster must match the original plan. Extent also obeys the nominal area bound.",
+    "task": "GL-W46-RSI03-CHANGE-15"
   },
   "measured_run": {
     "audit": {
