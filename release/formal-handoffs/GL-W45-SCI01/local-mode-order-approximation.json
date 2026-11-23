@@ -76,7 +76,7 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W45-SCI01-CHANGE-02H"
+      "GL-W45-SCI01-CHANGE-02I"
     ],
     "exit_evidence": "Accepted original mode law bridge with no additional free chronology, assay or solver target.",
     "procedure": "Finish bringing up the exact chronology dependencies and bind the verified numerical branch to the original labelled measure and exact mode/prior clock ordering.",
@@ -124,6 +124,138 @@
     "task": "GL-W45-SCI01-CHANGE-01"
   },
   "format": "geolean-local-development-handoff/1",
+  "labelled_posterior_predecessor": {
+    "audits": {
+      "GeoLean.UQ.CoupledChronologyComponentMeasure.labelled_posterior": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.CoupledChronologyComponentMeasure.mode_order_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.CoupledChronologyComponentPosterior.reconstructed_component": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.CoupledChronologyComponentPosterior.reconstructed_mode_order": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "build_jobs": 3206,
+    "command": "lake build +GeoLean.UQ.CoupledChronologyComponentPosterior",
+    "depends_on": [
+      "GL-W45-SCI01-CHANGE-02H"
+    ],
+    "diagnostic_sha256": "sha256:a8d3fea76805460cb2df67d3a5af9cb612ce2675c8b600f9a4d13f7f31a2fc49",
+    "scope": "The standalone build closes the original labelled world and mode law. The reported masses retain exact component identities and condition on the proper mode-specific normalizer.",
+    "task": "GL-W45-SCI01-CHANGE-02I",
+    "verified_source_closure": {
+      "lean/GeoLean/FEM/AffineCell.lean": "sha256:8e2f4a93d2c32d8d295f819fb8ed310b5454487c655d23506e4eed4df3baf082",
+      "lean/GeoLean/FEM/AffinePiola.lean": "sha256:af5677623ac016c44f77ba0266d7bcf15668573f0a2647b1cb03a10e2186312c",
+      "lean/GeoLean/FEM/AffinePolynomial.lean": "sha256:9c1d14504f2d056205edad8ebcfe08d0bd1e48d41a4ff8a2038c10d51181f6b1",
+      "lean/GeoLean/FEM/MeshPartition.lean": "sha256:c69d00c4b8526f0e1b680a8c832317404fd1b7fd743af0f41c4f5df71f7f3b6f",
+      "lean/GeoLean/FEM/SimplexIntegration.lean": "sha256:877b4491ce65afddeec0b1376cb07c7527008bd2299f4aa9fb79d8d066c165d3",
+      "lean/GeoLean/FEM/SimplexMoments.lean": "sha256:5fe3a24608d051c96413e30029f7a8b7431c73748dfd9769cab4fadb20b0507c",
+      "lean/GeoLean/FEM/SimplexPolynomial.lean": "sha256:c454fdd531a2f92b25ac8333b23c04e4452f37f4349be0121d6a68e1a7088ed9",
+      "lean/GeoLean/Foundation/Mathlib/Analysis/Calculus/Deriv/Pi.lean": "sha256:50ca0920e02c2cf59a40aea2351ff63e7e5fd70c918e04f28e7bf00be1077d3f",
+      "lean/GeoLean/Scientific/DimensionSource.lean": "sha256:786b160b0be51f813477494280cd4ea5a89c6eb20a83a483233e644551a9c350",
+      "lean/GeoLean/Scientific/Dimensions.lean": "sha256:332e5f7e05a096469c4f4b3601941ca991628de23d8bbed97ab8cb391644a258",
+      "lean/GeoLean/Scientific/MeasureCalculation.lean": "sha256:1e54b5e2e1690b94050aab3beb5610aafd661f100bd78ec5db66306d41ce5f3e",
+      "lean/GeoLean/Scientific/MeasureSource.lean": "sha256:0e8b41e9611a1135d145415f05fff41cf1e6685d2416904defbb9e2c6f085d18",
+      "lean/GeoLean/Scientific/Measures.lean": "sha256:bb947109b8ff067ba45b88f397333b525278664ff6752cd7cbc5abff42b59a6e",
+      "lean/GeoLean/Statistics/AffineFeasibility.lean": "sha256:f5aa6452d7eb7588ea17a8198f86e5f38af023f8cf77c0f8a8b9c2a635e7c770",
+      "lean/GeoLean/Statistics/AffineMeasurementOriginals.lean": "sha256:6159bb9fac6b643a4f6c2b2500428e5209103781adb3f6e2cd67c00d91e3afaa",
+      "lean/GeoLean/Statistics/AffineProjection.lean": "sha256:999a91b0c157062ce570f4ed45e16d12207303d8cfe00d15cf7063140867fc44",
+      "lean/GeoLean/Statistics/ContinuousForwardOriginals.lean": "sha256:2e98f7a03704d98812959c4b1bb053e5b8564d2fb0e729fb37cccb49593936d8",
+      "lean/GeoLean/UQ/AffineEventIntegral.lean": "sha256:94fca257b41b2c0e48c84de8a85486a73e44e5a6bb794d32354507dfd72a2ed8",
+      "lean/GeoLean/UQ/AffineLikelihoodIntegral.lean": "sha256:d918e0db68ce75ee57b81d54c61e7649a013fdbd13d240e03b1f0b6f148d0f65",
+      "lean/GeoLean/UQ/AffinePolygonMoments.lean": "sha256:72dad5827072157bc1b957bf0d470edcde8b355fdfcdb92880b7d0e02cd0d429",
+      "lean/GeoLean/UQ/AffineRegionBounds.lean": "sha256:916895677e4b339036ab424ef585e8cbbb3925006ca7e419bd0fb2d1d0aeb4bb",
+      "lean/GeoLean/UQ/AffineTriangleFan.lean": "sha256:6a3d083ffbd54040ceb489730eddc7c6949c836a462233e32229a7680422b66a",
+      "lean/GeoLean/UQ/AffineTriangularDensity.lean": "sha256:04b1a3d517f70b97b6f83da52536075fbd57cd6e5b42d60b9d101c39e03ebf44",
+      "lean/GeoLean/UQ/CalibratedHistoryOriginals.lean": "sha256:058383c5aed2129e1f3a8a9b65a2b4680f934a99878879cb3a2be9b576aa479f",
+      "lean/GeoLean/UQ/CalibratedOrderMeasure.lean": "sha256:54b6920bd3631950fbfc061f08da5d1be43a5a2fd7b7c06524157828d70d912a",
+      "lean/GeoLean/UQ/CalibratedPolygonPosterior.lean": "sha256:ea02b40e811bdfc990fc95a5718d9c66595a5a5ebd1e1e2b73c638034e7a2b6b",
+      "lean/GeoLean/UQ/CalibratedPosteriorBounds.lean": "sha256:7f2a00fc38b84f7e4eb1b7db7013882443751cfda3d96f3dac57b2236ece9679",
+      "lean/GeoLean/UQ/CalibratedPosteriorMeasure.lean": "sha256:62736937d449f888eb2a5e25b982df84c055d007388456343164ddd79c5baa4b",
+      "lean/GeoLean/UQ/CalibratedPosteriorMixture.lean": "sha256:db375671310fb57192c381ea2f522517b83e614b3730005504ddb4465ea92a6f",
+      "lean/GeoLean/UQ/CalibratedPosteriorSensors.lean": "sha256:64390d4c7e00bc6af13a410eb15298bacecd18e6687ca4838aa8954acf7f655f",
+      "lean/GeoLean/UQ/CalibratedPosteriorStudy.lean": "sha256:c656512f91b223ec66571d28428ae4e19415a1fed4ede1d0511d8c2671e36dee",
+      "lean/GeoLean/UQ/CalibratedPosteriorStudyBounds.lean": "sha256:d513c7fc7c9f797cba614dec902870470dfd8092725fb3c661acc1eea638c37c",
+      "lean/GeoLean/UQ/CalibratedProjection.lean": "sha256:ba91ce4b33601f93967bdc9516bc4f6f5e7b0eb91f7726867a46b01222990220",
+      "lean/GeoLean/UQ/ConvexEvidence.lean": "sha256:3e8db25ed2be8bf53b0134ed123b638e584129f17441392b10ab4329b8922ec0",
+      "lean/GeoLean/UQ/CoupledChronologyComponentMeasure.lean": "sha256:55f5705e4a4c774be415b7d34a27db8caee0fd68c0fc30462fcde38db4c0bd4d",
+      "lean/GeoLean/UQ/CoupledChronologyComponentOriginals.lean": "sha256:7486ce15e1be865e7ebcbcf3256d1f4cdb6a9fd102bbdf9825448e2719d04aee",
+      "lean/GeoLean/UQ/CoupledChronologyComponentPosterior.lean": "sha256:81fcf57899fb779cf7caea88028a9ce3900999a40750323e2bab22d41e6ab0ec",
+      "lean/GeoLean/UQ/CoupledChronologyMixture.lean": "sha256:849323ece80f4af8145ab5a3b2410adc8d3004193ed40c3f92ad8339ece90f6c",
+      "lean/GeoLean/UQ/CoupledChronologyOriginals.lean": "sha256:b662d9ff59b58e265ca28012aac2a48632b970ba7f4a5774b8b0d7042949167c",
+      "lean/GeoLean/UQ/CoupledChronologyPosteriorLaw.lean": "sha256:6209ef54029c89867913a8bff9a5b01af667316668e37e8a4d18526eb52d6673",
+      "lean/GeoLean/UQ/CoupledChronologyPrior.lean": "sha256:8c2f7d91167c300f0daca807183e9a38d1dc530792d642f20812fe8b7e7c2392",
+      "lean/GeoLean/UQ/CoupledDissipation.lean": "sha256:004e828e23138e37f92da9f19cbc3a73cfe8c2d5ef9edc998bcb189715addfd8",
+      "lean/GeoLean/UQ/CoupledFlowCalculus.lean": "sha256:4869ca0e67ecc263874d3bfd216cc985f00c90fb160f17c255fdbde6dcc74b23",
+      "lean/GeoLean/UQ/CoupledHistoryBilinear.lean": "sha256:4e1b4f4be52e0b607f0f380fc138e5fd17337dd5d23e9b3b9973b84001c147af",
+      "lean/GeoLean/UQ/CoupledHistoryEquation.lean": "sha256:3878a85e76c412c19ecf1c7d3106b3c749a0ecd558f999072e10707b7850a970",
+      "lean/GeoLean/UQ/CoupledHistoryExistence.lean": "sha256:28e670ed9acd354f6266a56805ad779563ae49c444cd9876a6ffba44e35629d6",
+      "lean/GeoLean/UQ/CoupledHistoryFlow.lean": "sha256:a22b540c4567b941a8e37c51b87ca64cedb9a0354da5e64976f648320d146e6b",
+      "lean/GeoLean/UQ/CoupledHistoryForcingTrend.lean": "sha256:abebb494758d67b8aec3ad2e14a25fc75188c2de6f3170cb1a8c202213113777",
+      "lean/GeoLean/UQ/CoupledHistoryOriginals.lean": "sha256:d52ed7b2c9006ecba71fc67a5c3ca9dd96fd2471f4456c8f5efb35ec2a77e838",
+      "lean/GeoLean/UQ/CoupledHistoryProbe.lean": "sha256:14b6d5cc7199fd46f885d34206cb8e429e02554a43cedd0eb3a634bd525bee95",
+      "lean/GeoLean/UQ/CoupledHistorySignals.lean": "sha256:080e89ed7ce9cf701d0f28630501cfa7de47a49e00933b3619065e32a6b0673c",
+      "lean/GeoLean/UQ/CoupledHistorySolutions.lean": "sha256:56c6fa7b8e4af0e16a7682d901ccc5564ba959c15faf8f5036760403bf2f3139",
+      "lean/GeoLean/UQ/CoupledHistoryUniqueness.lean": "sha256:acce7f7d78c15dfbd12b3ab4adc6ef5c34db7b73f510ed04df89c7a342e92adc",
+      "lean/GeoLean/UQ/CoupledLagWindowMeasure.lean": "sha256:e1154c457ced3e33ab923f464f0d7f09cc4ced81e6faba37937924ea17154575",
+      "lean/GeoLean/UQ/CoupledPosteriorCanonical.lean": "sha256:1e370b9b92ae52057ada3c0d85a08c727ee05301534b46b5ca65dc1abd58486f",
+      "lean/GeoLean/UQ/CoupledPosteriorDomain.lean": "sha256:bc280c658213c85ab8d0c4c17288a4f17a639b440712cc01859d3e880aeab30c",
+      "lean/GeoLean/UQ/CoupledPosteriorMeasure.lean": "sha256:b2486f20a35ee6c1d758612d8a7b149bd3e4817d50a0165a811de193e1f1e455",
+      "lean/GeoLean/UQ/CoupledPosteriorOriginals.lean": "sha256:0be47545470ff1cbdbf207771bdf48fcb64a80c0b2e3c9a6193a5e5adf06fc52",
+      "lean/GeoLean/UQ/CoupledPosteriorPhysicalMixture.lean": "sha256:992d01df8515df1cfaca269d5b7c035f6cb4d1198748292c2fa056a535a8909a",
+      "lean/GeoLean/UQ/CoupledPosteriorPhysicalOrder.lean": "sha256:12209e07adc88121c975bd531e0aac935967be5c223e108957d6941b15a1b94a",
+      "lean/GeoLean/UQ/CoupledPosteriorPrior.lean": "sha256:612b2b8668145ff4400334a169e75167f3974f560ff16acfa8b60d5f2c65bfe3",
+      "lean/GeoLean/UQ/LikelihoodMixtureEvents.lean": "sha256:f3e1013ee0a30581eb068c9d32743adc35a58cc2dda0d6e05b92f2056b0de1d4",
+      "lean/GeoLean/UQ/LikelihoodMixtureMeasure.lean": "sha256:cb9114dd97d2938831dfe3b75d76abcb368002058808e6fad35e5815895f140d",
+      "lean/GeoLean/UQ/ProxyCalibration.lean": "sha256:4e374aa263ec024e860a370af10a9072d45eab79d5299600eff4415ef5c6b066",
+      "lean/GeoLean/UQ/ProxyCalibrationComposition.lean": "sha256:162c79211e61610e20580f62da2b8c424c7c9a3efeb831ab634dd4e1996d35ec",
+      "lean/GeoLean/UQ/ProxyCalibrationOriginals.lean": "sha256:ef7105516aabbb8d2a1ca28d0b9911e64f5ed5574af2d74052eb50fdc367c58b",
+      "lean/GeoLean/UQ/ProxyCurveTransport.lean": "sha256:763f131a1e8dba188a3e5565f7b70dd29ba9f5aeeb0356193cc03ab6ad6a6280",
+      "lean/GeoLean/UQ/Transport.lean": "sha256:dd2059eeef4ea56e077b691fe7b96c57116e192eee240d87c2e791facd0edee5",
+      "lean/GeoLean/UQ/TriangularHistoryEnvelope.lean": "sha256:b5533099754d6e5e45f0881a3a6e4aaae4438c8d36ea2b417557c982c0be4f2e",
+      "lean/GeoLean/Units.lean": "sha256:baef970cc9e1ff86a04ff040fdae2d30ad4fe28e84530bb8d7cdf587137e05d2",
+      "lean/GeoLean/Wire/CompletenessSupport.lean": "sha256:81304a16682acc61fb9a5c86af967a2bd8554ba2dabe72c01fb9f73731d5aee2",
+      "lean/GeoLean/Wire/ContainerCompleteness.lean": "sha256:b6028a423d61ba242e6a05d6c64b30a757f112faed977223cbb9b09394dc6b65",
+      "lean/GeoLean/Wire/Fields.lean": "sha256:92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3",
+      "lean/GeoLean/Wire/FormalGrammar.lean": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53",
+      "lean/GeoLean/Wire/GrammarCompleteness.lean": "sha256:e9a0e95cedd33ba38b02c961bb71c783b69672cff57ef94a463fb9064607f2d5",
+      "lean/GeoLean/Wire/GrammarLemmas.lean": "sha256:e9173e17e92183dbbc81031bc70c848267e526dcf8ced2c76baab1a815745c36",
+      "lean/GeoLean/Wire/LexicalCompleteness.lean": "sha256:27a0b9bb52a4c0735503914ec2268434031bc62cac6585a434548a3650f9c50d",
+      "lean/GeoLean/Wire/ParserSoundness.lean": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a",
+      "lean/GeoLean/Wire/RationalText.lean": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb",
+      "lean/GeoLean/Wire/RecursiveSoundness.lean": "sha256:e05ebf11efdfbfd51bdf07fac358fa311288d4619b3c00bfa28db8d737f83640",
+      "lean/GeoLean/Wire/ResourceSoundness.lean": "sha256:87cf14d25a194981720655267636287ec0f769b6e6d0aa4ce351d5d4bb445c72",
+      "lean/GeoLean/Wire/StrictJson.lean": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43"
+    }
+  },
   "named_chronology_prior_and_measure_validation": {
     "allowed_axioms": [
       "Classical.choice",

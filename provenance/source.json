@@ -2175,8 +2175,8 @@
     "lean/GeoLean/UQ/CoupledChronologyComponentMeasure.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledChronologyComponentMeasure.lean",
       "upstream_sha256": "559120c3e51ec89cdd33642be0cae88a0f50414e124e9e9d05785fc762d38e82",
-      "standalone_sha256": "445098a0150d83b87e1aa7c136d5c3ccfeb7b6f21ac017fac4bce492b3f7facd",
-      "adaptation": "Use the pinned Lean Boolean conjunction equivalence."
+      "standalone_sha256": "55f5705e4a4c774be415b7d34a27db8caee0fd68c0fc30462fcde38db4c0bd4d",
+      "adaptation": "Use the pinned Lean Boolean conjunction equivalence. Keep finite mode keys and their exact measurable sections through the joint posterior."
     },
     "lean/GeoLean/UQ/CoupledChronologyComponentOriginals.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledChronologyComponentOriginals.lean",
