@@ -2920,9 +2920,14 @@ formal consumers and preserve original theorem statements and provenance.
   and physical support. A revision requires a new original contract and
   an independent subsequent evaluation.
   [Development handoff](../release/formal-handoffs/GL-W46-RSI02/local-registered-validation-allowances.json)
-- `GL-W46-RSI02-CHANGE-01` uses GL-W46-RSI02-SCOPE. Reuse the native
-  scalar excess calculation and make the exact uncertainty warrant
-  interpretation and rejection criterion explicit.
+- `GL-W46-RSI02-CHANGE-01` uses GL-W46-RSI02-SCOPE. The scalar
+  criterion applies the adopted measurement and discrepancy radii plus
+  tolerance to the exact observation interval. Its theorems retain strict
+  rejection and a closed within-threshold result, with missing and
+  threshold-straddling intervals unresolved.
+- `GL-W46-RSI02-CHANGE-02` uses GL-W46-RSI02-CHANGE-01. Bind each
+  probabilistic radius to a named original event and marginal on the
+  same selected law. Use the existing risk calculus for joint coverage.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible

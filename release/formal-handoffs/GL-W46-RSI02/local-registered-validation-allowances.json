@@ -1,13 +1,52 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI02-SCOPE"
+      "GL-W46-RSI02-CHANGE-01"
     ],
-    "exit_evidence": "An exact scalar criterion and adopted rejection theorem with separate deterministic and probabilistic roles.",
-    "procedure": "Define the frozen original measurement and structural radii, tolerance, threshold, scope and witness kinds. Derive the bounded original scalar decision and prove the exact retained interval rejection criterion.",
-    "task": "GL-W46-RSI02-CHANGE-01"
+    "exit_evidence": "Two roles under one exact joint law, with reused events charged once and separate deterministic premises.",
+    "procedure": "Bind every probabilistic radius to the registered law, exact event and marginal original. Prove joint coverage using DependentRiskSource and the role-specific meanings of the two radius bounds.",
+    "source": "lean/GeoLean/Validation/RegisteredAllowanceRisk.lean",
+    "task": "GL-W46-RSI02-CHANGE-02"
   },
   "format": "geolean-local-development-handoff/1",
+  "scalar_criteria": {
+    "audit": {
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.rejected_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.within_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "82ea071ad51ae1857922098a74a30cdfb313fad7",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46RegisteredAllowanceCriteria.olean PROJECT/lean/GeoLean/Validation/RegisteredAllowanceCriteria.lean",
+    "compiled_object_sha256": "sha256:cfea6238752a2ca41641ee6f2b6c2de7342f565baebbac7326615d8a2ce28670",
+    "depends_on": [
+      "GL-W46-RSI02-SCOPE"
+    ],
+    "predecessor": {
+      "compiled_object_sha256": "sha256:24f089ab5e9f9ce1faf02779bc3d2930e032310a2ae2e9fe6e623baf14f47172",
+      "log_sha256": "sha256:a65c175972c8ed1a743bca11fd0f1c9ca37c69c488a0a0956bb0d7aaa48e92bb",
+      "source": "lean/GeoLean/Validation/AdoptedValidationSource.lean",
+      "source_sha256": "sha256:855f4d6489cd4c1dcddefb21e5953a1d286f56fcc1c89c4d31574a8f16aa1e1d"
+    },
+    "source": "lean/GeoLean/Validation/RegisteredAllowanceCriteria.lean",
+    "source_sha256": "sha256:c5938b6618ded4f49e21755e81b7c9af983b880ccf03a89726fd29003dc7c244",
+    "statement": "On an ordered released observation interval, strict rejection means every exact residual after the adopted total allowance exceeds the same threshold. Within means every such residual is at or below the threshold. Missing and threshold-straddling intervals stay unresolved. Measurement and discrepancy keep their separate typed original warrants.",
+    "task": "GL-W46-RSI02-CHANGE-01"
+  },
   "scope": {
     "contract": "geolean-registered-validation-allowances/1",
     "method": "Reuse the original adopted scalar excess arithmetic. Check deterministic and model-conditional probabilistic radii as distinct registered warrant types with same-law risk accounting. Reopening the old contract requires the exact originally adopted criteria. A revision requires a different selected original and independent subsequent evaluation.",

@@ -2974,7 +2974,8 @@
     "lean/GeoLean/Validation/AdoptedValidationSource.lean": {
       "source": "scicert/proofs/SciCert/Validation/AdoptedValidationSource.lean",
       "upstream_sha256": "73df124a08b74f8a21e475098a87fad18cfa358a597c1b25c746a4bc9f3452d4",
-      "standalone_sha256": "5298d98099d7d8b0b516fd6e58a8858ad35e990ffa4e391d6f795d16d72cfca5"
+      "standalone_sha256": "855f4d6489cd4c1dcddefb21e5953a1d286f56fcc1c89c4d31574a8f16aa1e1d",
+      "adaptation": "Eta-expand the existing CSV column lookup for Lean elaboration. The bounded CSV and scalar decision semantics are unchanged."
     },
     "lean/GeoLean/Validation/PromiceHeldOut.lean": {
       "source": "scicert/proofs/SciCert/Validation/PromiceHeldOut.lean",

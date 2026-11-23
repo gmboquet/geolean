@@ -135,7 +135,7 @@ private def decimal? (text : String) : Option ℚ := do
 
 private def selected? (row : List (String × String)) (locator : List (String × Value))
     (key : String) : Option String :=
-  (field? locator key >>= nonEmptyString?).bind row.lookup
+  (field? locator key >>= nonEmptyString?).bind (fun column => row.lookup column)
 
 private def column? (row : List (String × String)) (locator : List (String × Value))
     (key : String) : Option ℚ :=
