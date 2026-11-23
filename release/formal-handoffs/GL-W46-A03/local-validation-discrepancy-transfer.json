@@ -40,12 +40,11 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-A03-CHANGE-07"
+      "GL-W46-A03-CHANGE-08"
     ],
-    "exit_evidence": "Original canonical fixtures and independent upper-bound and exact stage provenance checks.",
-    "procedure": "Replay original synthetic extrapolation, changed scale and unobserved regime, an unresolved tolerance, an unchanged original plan and a distinct location inside observed scope. Verify a concrete signed path attains the bound.",
-    "source": "tests/lean/accept/DiscrepancyTransferSource.lean",
-    "task": "GL-W46-A03-CHANGE-08"
+    "exit_evidence": "Observed typed refusals at original context and conditional acceptance paths.",
+    "procedure": "Add exact byte mutation controls for missing and swapped witnesses, changed plan, wrong coordinate support or scale, forged report and empirical promotion. Run them through the original replay.",
+    "task": "GL-W46-A03-CHANGE-09"
   },
   "exact_observed_scope_classification": {
     "audit": {
@@ -206,6 +205,30 @@
     "source_sha256": "sha256:f445d0d50daf08302141f8205af84679f4547a278bc910a2e8f41e847a356345",
     "statement": "The original conditional request and report bind independent context, frames, operators, observed evidence, and the exact typed original warrant closure. The kernel reconstructs scope, outputs and status. Given the selected mathematical premises, the same target discrepancy lies inside the published bound and within the separately selected tolerance when issued.",
     "task": "GL-W46-A03-CHANGE-07"
+  },
+  "original_conditional_scope_fixture": {
+    "audit": {
+      "GeoLean.DiscrepancyTransferFixture.synthetic_path_attains_transferred_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "39090bf9032cd9bff27f9601d89945074552fa4e",
+    "command": "lake env lean -j 1 --tstack=65536 -o W46DiscrepancyTransferFixture.olean tests/lean/accept/DiscrepancyTransferSource.lean",
+    "depends_on": [
+      "GL-W46-A03-CHANGE-07"
+    ],
+    "diagnostic_sha256": "sha256:b210f02a8059afb069dd987d76a91a0cad455b783d4d4a957a11822c6c28b5e8",
+    "object_sha256": "sha256:c645815c858648ecf2de16ff96f4978ae63e45b970657f4cb31deb1a734e9b81",
+    "scope": "Four original synthetic cases exercise all actual changed scopes, insufficient tolerance, unchanged scope and a genuine interior location transfer. A rare-regime original at the wrong averaging scale cannot cover the requested rare target. The transferred upper is 6/5, its loosened bound still unresolved against 11/10, the unchanged upper is 1/5, and the interior upper is 3/10. The exact synthetic discrepancy path reaches 6/5 under all four individual premises.",
+    "source": "tests/lean/accept/DiscrepancyTransferSource.lean",
+    "source_sha256": "sha256:d3ad00007b69c227237128d4e42eaccf44378386cd0bf6b39c70ebf67a952e7b",
+    "task": "GL-W46-A03-CHANGE-08"
   },
   "original_observation_and_warrant_documents": {
     "audit": {

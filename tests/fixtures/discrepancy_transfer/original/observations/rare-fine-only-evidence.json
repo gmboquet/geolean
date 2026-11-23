@@ -1,0 +1,1 @@
+{"format":"geolean-validation-synthetic-observer/1","record":"rare-fine-only","scope":{"location":{"time":{"lower":"0/1","upper":"10/1"},"x":{"lower":"5/1","upper":"6/1"},"y":{"lower":"0/1","upper":"1/1"}},"regime":"rare","scale":{"operator":{"bytes":96,"sha256":"sha256:be9ab048dd963ef59b87eb77a4d230d6a54fcdd372407494509ce217bcfbdc15"},"time":"1/1","x":"1/1","y":"1/1"}}}
