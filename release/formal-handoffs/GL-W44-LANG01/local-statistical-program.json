@@ -4,10 +4,10 @@
       "GL-W44-LANG01-INFERENCE-CHANGE-01",
       "GL-W44-LANG01-TRACE-CHANGE-04"
     ],
-    "exit_evidence": "Fixed and adaptive results retain different probability evidence, and the reported band binds to the exact observed trace and cutoff.",
-    "procedure": "Link the finite window, original law, adaptive filtration and actual stopped prefix to the retained trace. Reuse the predictable-time coverage theorem for its selected original law and preserve separately witnessed nonstationary target families.",
-    "source": "lean/GeoLean/Statistics/StreamingTarget.lean",
-    "task": "GL-W44-LANG01-INFERENCE-CHANGE-11"
+    "exit_evidence": "Each original target tag has its own kernel-decoded structure. A diagnostic preserves the exact request and has no authority as a theorem of the selected target.",
+    "procedure": "Decode bounded original target requests and diagnostics with exact role discrimination and strict nested wire fields. Match the whole selected request before assigning descriptive status.",
+    "source": "lean/GeoLean/Statistics/InferenceTargetSource.lean",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-12"
   },
   "fixed_and_stopped_continuous_originals": {
     "audit": {
@@ -789,7 +789,8 @@
       },
       {
         "depends_on": [
-          "GL-W44-LANG01-INFERENCE-CHANGE-01"
+          "GL-W44-LANG01-INFERENCE-CHANGE-01",
+          "GL-W44-LANG01-TRACE-CHANGE-04"
         ],
         "execute": "Decode bounded original request, target and diagnostic scope fields with typed family tags and role-specific shapes. Retain exact owners, policy and correspondence fields, and reject ambiguous or unknown operands.",
         "exit": "Kernel certificates retain original intake and distinguish a descriptive diagnostic record from named target evidence.",
@@ -988,6 +989,66 @@
     "source_sha256": "sha256:c41f7f51ea5f4ff47e509c87f3998cb998e81ac7ea039d9bd78d111280fb541b",
     "statement": "The exact chosen feasible class and signed objective determine the search gap. Candidate and peer scores carry separate original numerical enclosures. Passing requires a whole-domain bound with the search error and original termination role. An adverse decision requires a feasible peer beating the requested gap. Missing or insufficient global and peer evidence remains unresolved.",
     "task": "GL-W44-LANG01-INFERENCE-CHANGE-10"
+  },
+  "inference_window_and_stopping_correspondence": {
+    "audit": {
+      "GeoLean.Statistics.StreamingTarget.Fixed.cannot_supply_registered_rule": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.StreamingTarget.Observation.time_in_window": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.StreamingTarget.PredictableLink.transfer_time_uniform": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.StreamingTarget.Registered.failure_at_selected_stop": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.StreamingTarget.Run.attempted_in_window": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "8c758100ab3fc296398547e869ee1cba7892b22a",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44StreamingTarget.olean PROJECT/lean/GeoLean/Statistics/StreamingTarget.lean",
+    "compiled_object_sha256": "sha256:41d82068c91dc95035c40cff13cbb9145c27b22ba77e86d9a27282dde52d8d07",
+    "depends_on": [
+      "GL-W44-LANG01-INFERENCE-CHANGE-01",
+      "GL-W44-LANG01-TRACE-CHANGE-04"
+    ],
+    "source": "lean/GeoLean/Statistics/StreamingTarget.lean",
+    "source_sha256": "sha256:b90c5897a9e0992a6ac05a2ad4047cb819ae78bfd1cbe26e678aa0327c1f7924",
+    "statement": "The streaming request selects the original calendar-free window and clock roles, candidate, estimand, method, output, stochastic law and stopped trace. Finite-window observation uses the exact retained prefix length and issued weighted band. Fixed and registered adaptive inference have distinct evidence. An adaptive certificate requires lawful stopping and a limit across all admissible times. A predictable-variance predecessor can supply that theorem only under the same mathematical law, filtration, target, interval, risk and original roles. Varying target families remain separately interpreted.",
+    "task": "GL-W44-LANG01-INFERENCE-CHANGE-11"
   },
   "local_trace_candidate_audit": {
     "axiom_audit": {
