@@ -2846,9 +2846,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-A04-CHANGE-02` uses GL-W46-A04-CHANGE-01. The same
   joint law combines the original empirical failures and held-out
   eligibility. The independent physical discrepancy enters separately.
-- `GL-W46-A04-CHANGE-03` uses GL-W46-A04-CHANGE-02. Freeze the exact
-  original selection and whole-block partitions. Check their scope and
-  disjoint physical dependence and calibration evidence.
+- `GL-W46-A04-CHANGE-03` uses GL-W46-A04-CHANGE-02. The exact
+  held-out release retains each enrolled forecast and block. Check
+  cross-partition original, physical, bias and dependence separation.
+- `GL-W46-A04-CHANGE-04` uses GL-W46-A04-CHANGE-03. Reopen the
+  selected original study, forecast and independent observation
+  metadata. Confirm the forecast and held-out chronology.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
