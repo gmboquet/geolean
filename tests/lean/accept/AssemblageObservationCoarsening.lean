@@ -1,4 +1,4 @@
-import GeoLean.Validation.AssemblageCalibrationBatch
+import GeoLean.Validation.AssemblageCalibrationSupport
 import Lean.Data.Json
 
 namespace GeoLean.AssemblageObservationCoarseningFixture
@@ -345,6 +345,7 @@ private inductive LineageResult
   | eventReplay (counts : CalibrationCounts) (risk : ℚ)
       (endmembers interval support : ℚ × ℚ) (adverse : List String)
   | eventBatch (risk : ℚ) (events : List (List Call × CalibrationCounts × (ℚ × ℚ))) (adverse : List String)
+  | mixtureSupport (support : ℚ × ℚ) (adverse : List String)
   deriving DecidableEq
 
 private inductive ReferenceAnalysis
@@ -352,6 +353,8 @@ private inductive ReferenceAnalysis
   | counts
   | event
   | batch
+  | support
+  deriving DecidableEq
 
 private inductive AncestryControl
   | exact
@@ -402,7 +405,14 @@ private inductive ReferenceControl
   | exposedGenealogy
   | exposedFamily
   | unresolvedTrial
+  | replicated
   deriving DecidableEq
+
+private def referenceReplicates : List (String × String × SourceIndex) :=
+  (List.range 3).map fun i =>
+    let label := toString i
+    ("replicate-" ++ label, "replicated-deposit-" ++ label,
+      ⟨"sha256:ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" ++ label, 1⟩)
 
 private def referenceInput (check : ReferenceControl) : ReferenceFixtureInput :=
   let referenceFamily := if check = .exposedFamily then "fit-deposit" else "training-deposit"
@@ -418,6 +428,9 @@ private def referenceInput (check : ReferenceControl) : ReferenceFixtureInput :=
   let trials := if check = .unresolvedTrial then
       trials.push (trial "uncertain" "uncertain-deposit" "reference" (ancestryRoot "f"))
     else trials
+  let trials := if check = .replicated then
+      trials ++ (referenceReplicates.map fun row => trial row.1 row.2.1 "reference" row.2.2).toArray
+    else trials
   let plan := Json.mkObj [("format", .str "scicert-joint-fossil-reference-plan/1"),
     ("assay", .str (if check = .wrongAssay then "sha256:000000000000000000000000000000000000000000000000000000000000000a" else "sha256:000000000000000000000000000000000000000000000000000000000000000c")),
     ("regime", .str (if check = .foreignRegime then "foreign-deposit" else "original-deposit")),
@@ -428,6 +441,7 @@ private def referenceInput (check : ReferenceControl) : ReferenceFixtureInput :=
     ("streams", Json.mkObj [("reference", .str (ancestryRoot "9").digest),
       ("taphonomy", .str (ancestryRoot "a").digest), ("classification", .str (ancestryRoot "b").digest)])]
   let families := [referenceFamily, "blank-deposit"] ++ (if check = .unresolvedTrial then ["uncertain-deposit"] else [])
+  let families := if check = .replicated then families ++ referenceReplicates.map (·.2.1) else families
   ⟨families, measured "8" plan.compress, measured "9" register.compress⟩
 
 private inductive StreamControl
@@ -448,13 +462,15 @@ private inductive StreamControl
   | inconsistentRecovery
   | coarsenedCalls
   | impossibleCall
+  | positiveCall
   deriving DecidableEq
 
 private def fixtureParent (stage : ReferenceStage) : SourceIndex :=
   ancestryRoot (match stage with | .reference => "c" | .taphonomy => "d" | .classification => "e")
 
 private def streamFixture (stage : ReferenceStage) (control : StreamControl) (parent : Option SourceIndex := none)
-    (device : Option String := none) (ordered : Bool := false) (extra : Bool := false) : Document :=
+    (device : Option String := none) (ordered : Bool := false) (extra : Bool := false)
+    (replicated : Bool := false) : Document :=
   let tag := match stage with | .reference => "9" | .taphonomy => "a" | .classification => "b"
   let method := match stage with | .reference => "sha256:0000000000000000000000000000000000000000000000000000000000000002" | .taphonomy => "sha256:0000000000000000000000000000000000000000000000000000000000000003" | .classification => "sha256:0000000000000000000000000000000000000000000000000000000000000004"
   let fields (blank : Bool) : List (String × Json) := match stage with
@@ -468,7 +484,8 @@ private def streamFixture (stage : ReferenceStage) (control : StreamControl) (pa
       [("preserved", if blank then .arr #[] else .arr #[.str "tax-a"]),
        ("recovered", if blank then .arr #[] else if control = .inconsistentRecovery then .arr #[.str "tax-b"] else .null)]
     | .classification => [("calls", Json.mkObj
-      [("tax-a", .str (if blank || decide (control = .coarsenedCalls) then "unknown" else "unreported")),
+      [("tax-a", .str (if blank || decide (control = .coarsenedCalls) then "unknown"
+        else if control = .positiveCall then "positive" else "unreported")),
        ("tax-b", .str (if !blank && decide (control = .impossibleCall) then "positive" else "negative"))])]
   let row (trial family : String) (blank : Bool) :=
     Json.mkObj ([("trial", .str trial), ("family", .str family),
@@ -483,6 +500,9 @@ private def streamFixture (stage : ReferenceStage) (control : StreamControl) (pa
     | .classification => [("calls", Json.mkObj [("tax-a", .str "unknown"), ("tax-b", .str "unknown")])]
   let trials := if extra then trials.push (Json.mkObj ([("trial", .str "uncertain"),
     ("family", .str "uncertain-deposit"), ("opportunities", toJson (1 : ℕ))] ++ missing)) else trials
+  let trials := if replicated then
+      trials ++ (referenceReplicates.map fun original => row original.1 original.2.1 false).toArray
+    else trials
   let upstream := if control = .reusedUpstream then (ancestryRoot tag).digest else (parent.getD (fixtureParent stage)).digest
   let text := (Json.mkObj [("format", .str "scicert-joint-fossil-assay-acquisition/1"),
     ("role", .str (if control = .wrongRole then "foreign" else stage.key)), ("assay", .str "sha256:000000000000000000000000000000000000000000000000000000000000000c"),
@@ -509,6 +529,8 @@ private inductive BundleControl
   | unresolvedTruth
   | coarsenedCalls
   | impossiblePath
+  | replicatedPositive
+  | replicatedUnreported
   deriving DecidableEq
 
 private def opaqueFixture (pin : SourceIndex) (text : String) : Document :=
@@ -531,17 +553,23 @@ private def referenceBundle (check : BundleControl) : ReferenceOriginals :=
   let classificationControl := match check with
     | .coarsenedCalls => StreamControl.coarsenedCalls
     | .impossiblePath => .impossibleCall
+    | .replicatedPositive => .positiveCall
     | _ => .exact
   let extra := decide (check = .unresolvedTruth)
+  let replicated := decide (check = .replicatedPositive ∨ check = .replicatedUnreported)
   let referenceOriginal := opaqueFixture referenceParent "reference source"
   let referenceUpstream := if check = .missingParent then [] else
     if check = .staleParent then [{referenceOriginal with contents := []}] else [referenceOriginal]
   let genealogies := [opaqueFixture (ancestryRoot "8") "blank genealogy", opaqueFixture (ancestryRoot "7") "sample genealogy"]
   let genealogies := if extra then genealogies ++ [opaqueFixture (ancestryRoot "f") "uncertain genealogy"] else genealogies
-  ⟨⟨streamFixture .reference referenceControl (extra := extra), referenceUpstream⟩,
-    ⟨streamFixture .taphonomy physicalControl (some taphonomyParent) taphonomyDevice (ordered := true) (extra := extra),
+  let genealogies := if replicated then
+      genealogies ++ referenceReplicates.map (fun item => opaqueFixture item.2.2 (item.1 ++ " genealogy"))
+    else genealogies
+  ⟨⟨streamFixture .reference referenceControl (extra := extra) (replicated := replicated), referenceUpstream⟩,
+    ⟨streamFixture .taphonomy physicalControl (some taphonomyParent) taphonomyDevice (ordered := true) (extra := extra)
+      (replicated := replicated),
       [opaqueFixture taphonomyParent "taphonomy source"]⟩,
-    ⟨streamFixture .classification classificationControl (extra := extra),
+    ⟨streamFixture .classification classificationControl (extra := extra) (replicated := replicated),
       [opaqueFixture classificationParent "classifier source"]⟩,
     if check = .swappedGenealogy then genealogies.reverse else genealogies⟩
 
@@ -629,15 +657,18 @@ private def lineageReplay (check : LineageControl) (ancestry : Option AncestryCo
                               (risk := risk) joined selected.val selected.property valid.1 valid.2
                             return .eventReplay constraint.counts risk constraint.endmembers constraint.probabilityBand
                               (constraint.restrict (0, 1)) (joined.incompatible.map fun row => row.declared.trial)
-                          | some .batch =>
+                          | some .batch | some .support =>
                             match replayOriginalCalibrationBatch closure with
                             | .error reason => return .trialsRejected reason
                             | .ok batch =>
-                              let events := batch.events.map fun constraint =>
-                                (constraint.event.paths.map (fun path => path.calls[0]?.getD .unknown),
-                                  constraint.counts, constraint.probabilityBand)
-                              return .eventBatch (calibrationPerBoundRisk result.plan.val.risk batch.events.length)
-                                events batch.incompatibleIds
+                              if analysis = some .support then
+                                return .mixtureSupport batch.mixtureSupport batch.incompatibleIds
+                              else
+                                let events := batch.events.map fun constraint =>
+                                  (constraint.event.paths.map (fun path => path.calls[0]?.getD .unknown),
+                                    constraint.counts, constraint.probabilityBand)
+                                return .eventBatch (calibrationPerBoundRisk result.plan.val.risk batch.events.length)
+                                  events batch.incompatibleIds
                           | none =>
                             let snapshot := joined.rows.map fun row =>
                               (row.declared.trial, row.truth.row.reading.truthMask, row.physical.row.reading.preservedMask,
@@ -796,6 +827,17 @@ private def calibrationBatchReplay (bundle : BundleControl) : Option LineageResu
 #guard (match calibrationBatchReplay .impossiblePath with
   | some (.eventBatch _ events ["reference"]) => events.length == 4
   | _ => false)
+
+private def calibrationSupportReplay (bundle : BundleControl) : Option LineageResult :=
+  let reference := if bundle = .replicatedPositive ∨ bundle = .replicatedUnreported then ReferenceControl.replicated
+    else .exact
+  lineageReplay .exact (some .exact) (some reference) (bundle := some bundle) (join := true)
+    (analysis := some .support)
+
+#guard decide (calibrationSupportReplay .exact = some (.mixtureSupport (0, 1) []))
+#guard decide (calibrationSupportReplay .replicatedPositive = some (.mixtureSupport (0, 7171 / 8192) []))
+#guard decide (calibrationSupportReplay .replicatedUnreported = some (.mixtureSupport (1, 0) []))
+#guard decide (calibrationSupportReplay .impossiblePath = some (.mixtureSupport (0, 1) ["reference"]))
 
 #guard decide (upperTailNumerator 3 2 2 3 = 44)
 #guard decide (upperTail 3 0 2 3 = 1)
@@ -971,5 +1013,8 @@ private def calibrationRiskSnapshot (assay : Assay) : List ℕ × ℚ :=
 #print axioms CalibrationBatch.incompatible_exact
 #print axioms CalibrationBatch.event_count_exact
 #print axioms CalibrationBatch.risk_budget
+#print axioms intersectCalibrationEvents_exact
+#print axioms CalibrationBatch.mixtureSupport_exact
+#print axioms CalibrationBatch.mixtureSupport_feasible
 
 end GeoLean.AssemblageObservationCoarseningFixture

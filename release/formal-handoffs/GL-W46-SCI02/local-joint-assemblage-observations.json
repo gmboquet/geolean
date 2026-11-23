@@ -46,12 +46,13 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-SCI02-CHANGE-26"
+      "GL-W46-SCI02-CHANGE-26",
+      "GL-W46-SCI02-CHANGE-27"
     ],
-    "exit_evidence": "Exact numerical shared mixture support from the entire original event batch, with named membership and feasibility theorems and original-backed narrowed and conflict controls.",
-    "procedure": "Start the registered shared mixture support at the unit interval and intersect each replayed event in the exact roster order. Prove that every real fraction in the final rational band is in the initial domain and all enrolled affine event bands, and conversely. Exercise complete original controls with narrowed, empty and unchanged support.",
-    "source": "lean/GeoLean/Validation/AssemblageCalibrationSupport.lean",
-    "task": "GL-W46-SCI02-CHANGE-27"
+    "exit_evidence": "Typed calibration assessment that cannot turn either an incompatible measurement or an empty shared mixture set into a supported interval, with original-file controls for both distinct failures.",
+    "procedure": "Classify the complete checked batch by first considering the exact original incompatible trial roster. If that roster is empty, distinguish empty shared support from a supported closed interval, retaining the exact support and original diagnostics. Prove the supported projection is equivalent to compatibility and existence of a single unit-interval fraction satisfying all event constraints.",
+    "source": "lean/GeoLean/Validation/AssemblageCalibrationAssessment.lean",
+    "task": "GL-W46-SCI02-CHANGE-28"
   },
   "exact_calibration_binomial_monotonicity": {
     "audit": {
@@ -1147,6 +1148,61 @@
     "source_sha256": "sha256:860e728ee5908135b930e216f6fc4e0f85ab4707b1ceb7b14e61b82bdca42eba",
     "statement": "The adopted assay alone determines the distinct nonempty proper calibration events. Exact singleton, joint preservation, recovery and classification outcomes and taxon-specific events preserve original path order. Their two exact endmember masses are each in the unit interval.",
     "task": "GL-W46-SCI02-CHANGE-15"
+  },
+  "original_calibration_joint_support": {
+    "audit": {
+      "GeoLean.Validation.AssemblageObservation.CalibrationBatch.mixtureSupport_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.CalibrationBatch.mixtureSupport_feasible": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.AssemblageObservation.intersectCalibrationEvents_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "ef15ff2dbcea85f8a0a90ec9100af1df7bd7134c",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46AssemblageCalibrationSupport.olean PROJECT/lean/GeoLean/Validation/AssemblageCalibrationSupport.lean",
+    "compiled_object_sha256": "sha256:559e416450cdf2b52d76633b67be727cfd21714eb6961fc4fb473dd9f98b8df9",
+    "depends_on": [
+      "GL-W46-SCI02-CHANGE-26"
+    ],
+    "fixture": {
+      "compiled_object_sha256": "sha256:b670d37ab28af730ed72de443f191bd318ee69f93440297910a1fc1352c55702",
+      "diagnostic_sha256": "sha256:ce022b8c08ebb88fb64b95c7a8f9f1b6b5411cd8fc529d6674d8de75dc7541ea",
+      "new_cases": [
+        "complete original reference roster with unchanged unit support",
+        "replicated original positive classifications narrow the common fraction",
+        "replicated original unreported classifications contradict the common fraction",
+        "original incompatible path remains visible with a nonempty numerical band"
+      ],
+      "passed_controls": 172,
+      "printed_audits": 89,
+      "source": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "source_sha256": "sha256:363fbacc7b9003993f1c6e84f38c3b49e26d996e988d6bd01250794ea19e83de"
+    },
+    "source": "lean/GeoLean/Validation/AssemblageCalibrationSupport.lean",
+    "source_sha256": "sha256:5c0a91d54bb2423c86167bd7177a436da054e1de97fff4f17276e5ff50f462d7",
+    "statement": "The exact rational mixture support contains precisely the real fractions in the unit interval that satisfy every enrolled event probability band. Ordered endpoints are equivalent to the existence of one shared real fraction, including singleton solutions. Numerical support is retained alongside original incompatible trial identities.",
+    "task": "GL-W46-SCI02-CHANGE-27"
   },
   "original_calibration_registration": {
     "audit": {
