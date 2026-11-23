@@ -2978,9 +2978,11 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI03-CHANGE-01` uses GL-W46-RSI03-SCOPE. The same shared
   datum offset cancels from the signed elevation vector. The proof
   bounds physical nonnegative depth using the original residual interval.
-- `GL-W46-RSI03-CHANGE-02` uses GL-W46-RSI03-CHANGE-01. Retain missing
-  and one-sided observations and derive only the supported depth
-  endpoints.
+- `GL-W46-RSI03-CHANGE-02` uses GL-W46-RSI03-CHANGE-01. Missing and
+  one-sided elevations retain their exact evidence forms. The proof
+  yields only justified depth endpoints.
+- `GL-W46-RSI03-CHANGE-03` uses GL-W46-RSI03-CHANGE-02. Prove the
+  threshold-based inundated area enclosure on the measured patch.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
