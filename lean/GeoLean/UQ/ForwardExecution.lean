@@ -62,6 +62,22 @@ theorem trace_error (channels : Channels) (trace : Fin 7 → ℝ)
     _ = (channels.total : ℝ) := by
       simp [Fin.sum_univ_six, radius, Channels.total]
 
+theorem trace_mem_certified {packet : Packet} (valid : packet.Valid) (trace : Fin 7 → ℝ)
+    (starts : trace 0 ∈ computed packet)
+    (increments : ∀ i : Fin 6, |trace i.succ - trace i.castSucc| ≤ (radius packet.channels i : ℝ)) :
+    trace 6 ∈ certified packet := by
+  have error := abs_le.mp (trace_error packet.channels trace increments)
+  have lower : (packet.profile.certified.lower : ℝ) =
+      (packet.profile.computed.lower : ℝ) - (packet.channels.total : ℝ) := by
+    exact_mod_cast valid.2.2.2.2.2.1
+  have upper : (packet.profile.certified.upper : ℝ) =
+      (packet.profile.computed.upper : ℝ) + (packet.channels.total : ℝ) := by
+    exact_mod_cast valid.2.2.2.2.2.2.1
+  rcases starts with ⟨insideLower, insideUpper⟩
+  change (packet.profile.certified.lower : ℝ) ≤ trace 6 ∧ trace 6 ≤ (packet.profile.certified.upper : ℝ)
+  rw [lower, upper]
+  exact ⟨by linarith only [insideLower, error.1], by linarith only [insideUpper, error.2]⟩
+
 theorem execution_risk {Ω : Type*} [MeasurableSpace Ω] {packet : Packet}
     (joint : Measure Ω) [IsProbabilityMeasure joint] {law : Measure (Input packet)}
     {input : Ω → Input packet} {trace : Fin 7 → Ω → ℝ} {numericalFailure : Set Ω}
@@ -80,21 +96,9 @@ theorem execution_risk {Ω : Type*} [MeasurableSpace Ω] {packet : Packet}
     have inReference : reference packet (input outcome) ∈ computed packet := by
       by_contra failed
       exact uncovered (Or.inl failed)
-    have error := abs_le.mp (trace_error packet.channels (fun i => trace i outcome) (application.error outcome safe))
-    dsimp only at error
-    rw [application.start outcome] at error
-    have lower : (packet.profile.certified.lower : ℝ) =
-        (packet.profile.computed.lower : ℝ) - (packet.channels.total : ℝ) := by
-      exact_mod_cast valid.2.2.2.2.2.1
-    have upper : (packet.profile.certified.upper : ℝ) =
-        (packet.profile.computed.upper : ℝ) + (packet.channels.total : ℝ) := by
-      exact_mod_cast valid.2.2.2.2.2.2.1
-    rcases inReference with ⟨insideLower, insideUpper⟩
     apply outside
-    change (packet.profile.certified.lower : ℝ) ≤ trace 6 outcome ∧
-      trace 6 outcome ≤ (packet.profile.certified.upper : ℝ)
-    rw [lower, upper]
-    exact ⟨by linarith only [insideLower, error.1], by linarith only [insideUpper, error.2]⟩
+    exact trace_mem_certified valid (fun i => trace i outcome)
+      (by simpa only [application.start] using inReference) (application.error outcome safe)
   have combined := Risk.union joint statistical application.numerical_risk
   have budget : (packet.confidence.statistical : ℝ) + (packet.confidence.numerical : ℝ) =
       (packet.confidence.total : ℝ) := by exact_mod_cast valid.2.1.2.2.2.2.1
@@ -147,6 +151,7 @@ theorem original_execution_coverage {source request lawBytes pushBytes limits bi
     (sub_le_sub_left budget 1).trans (coverage.trans (measureReal_mono (preimage_mono bounds)))⟩
 
 #print axioms trace_error
+#print axioms trace_mem_certified
 #print axioms execution_risk
 #print axioms execution_coverage
 #print axioms original_execution_coverage
