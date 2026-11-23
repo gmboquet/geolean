@@ -1,11 +1,61 @@
 {
   "continuation": {
     "depends_on": [
+      "GL-W46-A02-CHANGE-02"
+    ],
+    "exit_evidence": "A stable typed pair of original conflicting sources and an audited contradiction theorem.",
+    "procedure": "Carry the original source for the largest lower bound and the smallest upper bound through the intersection fold. Prove their membership in the retained originals and prove a strict conflict is witnessed by those two exact sources.",
+    "source": "lean/GeoLean/Validation/SharedBiasWitness.lean",
+    "task": "GL-W46-A02-CHANGE-03"
+  },
+  "exact_fixed_bias_intersection": {
+    "audit": {
+      "GeoLean.Validation.SharedBiasIntersection.commonBias_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.SharedBiasIntersection.contradiction_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.SharedBiasIntersection.feasible_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.SharedBiasIntersection.mem_intersect": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "ea8551467a344084dc5b300cc5734cc9678df7da",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46SharedBiasIntersection.olean PROJECT/lean/GeoLean/Validation/SharedBiasIntersection.lean",
+    "compiled_object_sha256": "sha256:17515ee1283e906aa9a0c2a5581eeaf0cd6caf850598e241e93310e2d7bcb37c",
+    "depends_on": [
       "GL-W46-A02-CHANGE-01"
     ],
-    "exit_evidence": "Audited compatibility equivalence, closed endpoint handling and explicit strict contradiction on the same bias for all retained measurements.",
-    "procedure": "Intersect every required reading's projected interval with the adopted calibration interval. Prove exact common-bias feasibility and incompatibility on a nonempty admissible roster.",
     "source": "lean/GeoLean/Validation/SharedBiasIntersection.lean",
+    "source_sha256": "sha256:e607433358be3e07caafb9130f08b7a00c706fd247afac9da55beccdc1a53b45",
+    "statement": "A real bias satisfies the exact adoption interval and every valid original observation precisely when it lies in their finite rational intersection. The closed lower endpoint witnesses feasibility whenever the interval is nonempty. A strict inverted bound is equivalent to there being no common bias.",
     "task": "GL-W46-A02-CHANGE-02"
   },
   "format": "geolean-local-development-handoff/1",
