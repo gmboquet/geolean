@@ -284,6 +284,33 @@ expose the fixed moment and numerical padding. Each adverse proof names its
 typed refusal. Use `replay_partitioned` and `prove_partitioned_refusal` on
 independently selected application bytes.
 
+## Coupled chronology mode and order approximation
+
+`GeoLean.UQ.CoupledModeApproximationSource.replay` takes the original
+fitted chronology, physical model, independently selected approximation
+request, estimates and report. Provide the host-measured source identities,
+the approved estimate warrant for each row, and the reopened physical
+worlds and order tables. The checker reconstructs the ordered roster of
+prior, mode and clock relation from the registered chronology. It
+intersects the independently warranted numerical bounds with the original
+mass enclosures, then uses the event and complement of the same labelled
+mode as the normalizer. It issues a probability interval when the
+normalizer's lower bound is positive.
+
+```sh
+"$LAKE" build +GeoLean.UQ.CoupledModeApproximationSource
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/CoupledModeApproximation.lean
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/CoupledModeApproximationSource.lean
+```
+
+The replay fixture has two controlled physical worlds, two named priors
+and two labelled chronology modes. The strict-before and strict-after
+results remain separate. The two fitted readings share the same latent
+physical assignment in each world. The fixture uses an independent
+numerical radius of `1/64` on each mass estimate. Actual applications
+supply authenticated calibration, proxy and fossil observations, and the
+error theorem for their own approximation.
+
 ## Registered forward publication
 
 The forward checker reconstructs the separate FEM request and numerical report,

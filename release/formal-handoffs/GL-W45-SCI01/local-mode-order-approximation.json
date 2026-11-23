@@ -117,11 +117,14 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W45-SCI01-CHANGE-06"
+      "GL-W45-SCI01-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W44-A01-HANDOFF"
     ],
-    "exit_evidence": "Deterministic readback of both worlds, all 12 rows and sixteen controls with original proof inputs pinned. Actual custody and independent application remain premises.",
-    "procedure": "Independently check the exact raw inventory, hashed roles and original numerical calculations. Retain the full standalone verification from the exact committed candidate.",
-    "task": "GL-W45-SCI01-LOCAL-AUDIT"
+    "exit_evidence": "Approved proof environment and independent original-linked report and audit for the actual application.",
+    "procedure": "Authenticate exact original study and approximation inputs and issue only the supported scoped per-mode order results with named upstream provenance.",
+    "status": "full standalone validation running; authentic application and predecessor handoffs remain outstanding",
+    "task": "GL-W45-SCI01-HANDOFF"
   },
   "exact_approximation_intersection": {
     "audit": {
@@ -407,6 +410,371 @@
       "GeoLean.UQ.CoupledChronologyPrior.conditional_order_bounds",
       "GeoLean.UQ.CoupledChronologyPrior.world_order_bands"
     ]
+  },
+  "original_mode_local_audit": {
+    "candidate_commit": "05e1e49976f6ec4a4665417c58b11494d3b209f5",
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "control_register": {
+      "changed-named-prior": "rowProjectionMismatch",
+      "changed-report-selection": "selectionMismatch",
+      "collapsed-late-mode": "rowProjectionMismatch",
+      "foreign-numerical-warrant": "warrantMismatch",
+      "foreign-selected-candidate": "originalMismatch",
+      "incomplete-predecessor-tables": "predecessorRejected",
+      "invented-certain-tie": "rowProjectionMismatch",
+      "malformed-chronology": "chronologyRejected",
+      "malformed-physical-model": "modelRejected",
+      "missing-profile": "requestRejected",
+      "negative-error-radius": "rowProjectionMismatch",
+      "reordered-complete-roster": "rowProjectionMismatch",
+      "retargeted-physical-model": "registrationMismatch",
+      "swapped-mode-result": "rowCorrespondenceMismatch",
+      "unknown-order-label": "estimatesRejected",
+      "unresolved-with-probability": "reportRejected"
+    },
+    "controls_by_stage": {
+      "chronologyRejected": 1,
+      "estimatesRejected": 1,
+      "modelRejected": 1,
+      "originalMismatch": 1,
+      "predecessorRejected": 1,
+      "registrationMismatch": 1,
+      "reportRejected": 1,
+      "requestRejected": 1,
+      "rowCorrespondenceMismatch": 1,
+      "rowProjectionMismatch": 5,
+      "selectionMismatch": 1,
+      "warrantMismatch": 1
+    },
+    "depends_on": [
+      "GL-W45-SCI01-CHANGE-06"
+    ],
+    "distinct_content_identities": 43,
+    "environment_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "exact_rows": [
+      {
+        "conditional_order": "1",
+        "direction": "before",
+        "mode": "early",
+        "normalizer": "57/128",
+        "prior": "equal-prior",
+        "unconditional_fitted_order_mass": "57/128",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "0",
+        "direction": "after",
+        "mode": "early",
+        "normalizer": "57/128",
+        "prior": "equal-prior",
+        "unconditional_fitted_order_mass": "0",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "0",
+        "direction": "tie",
+        "mode": "early",
+        "normalizer": "57/128",
+        "prior": "equal-prior",
+        "unconditional_fitted_order_mass": "0",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "0",
+        "direction": "before",
+        "mode": "late",
+        "normalizer": "43/128",
+        "prior": "equal-prior",
+        "unconditional_fitted_order_mass": "0",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "1",
+        "direction": "after",
+        "mode": "late",
+        "normalizer": "43/128",
+        "prior": "equal-prior",
+        "unconditional_fitted_order_mass": "43/128",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "0",
+        "direction": "tie",
+        "mode": "late",
+        "normalizer": "43/128",
+        "prior": "equal-prior",
+        "unconditional_fitted_order_mass": "0",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "1",
+        "direction": "before",
+        "mode": "early",
+        "normalizer": "75/256",
+        "prior": "raised-prior",
+        "unconditional_fitted_order_mass": "75/256",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "0",
+        "direction": "after",
+        "mode": "early",
+        "normalizer": "75/256",
+        "prior": "raised-prior",
+        "unconditional_fitted_order_mass": "0",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "0",
+        "direction": "tie",
+        "mode": "early",
+        "normalizer": "75/256",
+        "prior": "raised-prior",
+        "unconditional_fitted_order_mass": "0",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "0",
+        "direction": "before",
+        "mode": "late",
+        "normalizer": "97/256",
+        "prior": "raised-prior",
+        "unconditional_fitted_order_mass": "0",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "1",
+        "direction": "after",
+        "mode": "late",
+        "normalizer": "97/256",
+        "prior": "raised-prior",
+        "unconditional_fitted_order_mass": "97/256",
+        "window_prior_mass": "3/8"
+      },
+      {
+        "conditional_order": "0",
+        "direction": "tie",
+        "mode": "late",
+        "normalizer": "97/256",
+        "prior": "raised-prior",
+        "unconditional_fitted_order_mass": "0",
+        "window_prior_mass": "3/8"
+      }
+    ],
+    "fitted_world_likelihoods": {
+      "world-flat": "1",
+      "world-raised": "9/16"
+    },
+    "full_standalone": {
+      "candidate_commit": "05e1e49976f6ec4a4665417c58b11494d3b209f5",
+      "status": "running"
+    },
+    "identical_raw_paths_across_controls": [
+      [
+        "tests/fixtures/coupled_mode_approximation/controls/changed-report-selection/report.json",
+        "tests/fixtures/coupled_mode_approximation/controls/retargeted-physical-model/report.json"
+      ],
+      [
+        "tests/fixtures/coupled_mode_approximation/controls/malformed-chronology/chronology.json",
+        "tests/fixtures/coupled_mode_approximation/controls/malformed-physical-model/model.json"
+      ]
+    ],
+    "original_paths_and_sha256": {
+      "tests/fixtures/coupled_mode_approximation/chronology.json": {
+        "bytes": 681,
+        "sha256": "sha256:5e0e3c40a31cd9174259809a10740850fc6459b55c5d7337ba412f995056c84a"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/changed-named-prior/chronology.json": {
+        "bytes": 681,
+        "sha256": "sha256:444f4eee3cf3b727773884dbf5ad77628a54af955b5acaaa2835438380028ae3"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/changed-named-prior/report.json": {
+        "bytes": 3043,
+        "sha256": "sha256:9e367b4917606e622cdfd9bb1d2e40187de7dd0f8de4c2e3f961bcf7a25e24ad"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/changed-named-prior/request.json": {
+        "bytes": 517,
+        "sha256": "sha256:7fd32ce3328a2df12e382005173fd6e5a342363a73c06574ef95b282083cad81"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/changed-report-selection/report.json": {
+        "bytes": 3051,
+        "sha256": "sha256:1c37e2d84affc8798b63b76ab2b2a0da50e262a3502f9103ce251a1013365283"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/collapsed-late-mode/estimates.json": {
+        "bytes": 1551,
+        "sha256": "sha256:a39b7b93f60df89cb742d09becf15d543c5d8f2547322ab3c4b446b980442c22"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/collapsed-late-mode/report.json": {
+        "bytes": 1824,
+        "sha256": "sha256:7df8b42a14f28cf6cf3399cbbe24dbb559cca9a4d3d8ce4a187a1147ce875fa3"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/collapsed-late-mode/request.json": {
+        "bytes": 517,
+        "sha256": "sha256:bcb5dd15bdf8fbba63032bb8001a85ded92dc059a8af2af94446ab6c67eb835e"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/foreign-numerical-warrant/estimates.json": {
+        "bytes": 3025,
+        "sha256": "sha256:d78d4f6994f6d148040289fabe1e437beb9670eb7106ceb2a6e2be846cc47026"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/foreign-numerical-warrant/report.json": {
+        "bytes": 3043,
+        "sha256": "sha256:b0043e51f77dffc61873810e6cbc71616f81b9c6df24e8e11e2d72869a58e55f"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/foreign-numerical-warrant/request.json": {
+        "bytes": 517,
+        "sha256": "sha256:f34cf5d4145ddb87535230580dd3539f6c457b0c6eb1ad27188e9cfd43242ac4"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/invented-certain-tie/report.json": {
+        "bytes": 3043,
+        "sha256": "sha256:9e062faefae3d053cd3186510dfd5f5aa7ac6acc1c2c0168c4d1dcf978b4de67"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/malformed-chronology/chronology.json": {
+        "bytes": 2,
+        "sha256": "sha256:a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/malformed-chronology/report.json": {
+        "bytes": 3041,
+        "sha256": "sha256:adbf48b5075e97257f48e1aeb0824cdadc2c6e6316eb8c18ed4a6ed19d9e9d92"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/malformed-chronology/request.json": {
+        "bytes": 515,
+        "sha256": "sha256:a821a3161a190b829a15107e3693d9de7ff80324726e6493a2710fd633d87574"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/malformed-physical-model/model.json": {
+        "bytes": 2,
+        "sha256": "sha256:a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/malformed-physical-model/report.json": {
+        "bytes": 3041,
+        "sha256": "sha256:3fdb3af9f3f64a6922efc08818e8ce09be34693fe899eb5d61d82e8e2c8403e4"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/malformed-physical-model/request.json": {
+        "bytes": 515,
+        "sha256": "sha256:d7daa52a1b148d03d34c45d3d69487373c23096b6026141e3b447c01907a4568"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/missing-profile/report.json": {
+        "bytes": 2979,
+        "sha256": "sha256:7b8ca63f65820e6243195a0f0197e9ae21e80513a985c7bc927932221e626f7f"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/missing-profile/request.json": {
+        "bytes": 453,
+        "sha256": "sha256:4c2bcfbe5aeb3b64901c15688623e3adcfda6fc462adcda14d0cb2130d8ee770"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/negative-error-radius/estimates.json": {
+        "bytes": 3026,
+        "sha256": "sha256:92f0d60ac5bb199f3dcc785949dfa1a1e6daf0e48db8ea5c54c351bc4a374f12"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/negative-error-radius/report.json": {
+        "bytes": 3043,
+        "sha256": "sha256:6930079c8ebc7532ca9174623402f8f2e4497fd40d2998e5653b946c7bdee1e5"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/negative-error-radius/request.json": {
+        "bytes": 517,
+        "sha256": "sha256:549eec5d8117a285c78274e835410f1f9adeb086c4b28541af7d5a983732593d"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/reordered-complete-roster/estimates.json": {
+        "bytes": 3025,
+        "sha256": "sha256:28e58c7406d86b36014a2019fb6c34577497683ef56664a57f9e84ae9a0a40ca"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/reordered-complete-roster/report.json": {
+        "bytes": 3043,
+        "sha256": "sha256:54b3169305c229d2af16ed570b3bffa8d75960385a99ee8acb8f1f042c975941"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/reordered-complete-roster/request.json": {
+        "bytes": 517,
+        "sha256": "sha256:ceb8e262912bdf0ed49ab175e833abbb642a85aee74ddc09ee1c33254da933d5"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/retargeted-physical-model/report.json": {
+        "bytes": 3051,
+        "sha256": "sha256:1c37e2d84affc8798b63b76ab2b2a0da50e262a3502f9103ce251a1013365283"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/retargeted-physical-model/request.json": {
+        "bytes": 525,
+        "sha256": "sha256:03946f427b1d85a7ed47773ecfa284c368c1bf6010036b7d99d8362b663ae5df"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/swapped-mode-result/report.json": {
+        "bytes": 3042,
+        "sha256": "sha256:9df318a1a115fd06580a2b6ee401ba25879b4dcc25584aac5b1912b06a9b2313"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/unknown-order-label/estimates.json": {
+        "bytes": 3027,
+        "sha256": "sha256:864b392a9d65a22d520a79aa3106a2b18447821b3cf410ebca4c9c4890ff7747"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/unknown-order-label/report.json": {
+        "bytes": 3043,
+        "sha256": "sha256:1eefdea8392c9991bca44d3daa2cccf41222a16ef11ab30e1f8f148cb014cf8d"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/unknown-order-label/request.json": {
+        "bytes": 517,
+        "sha256": "sha256:633268b3d5747a8f861528af1bb8cf542f10b808a75bf9ec71dc0a11fbda445a"
+      },
+      "tests/fixtures/coupled_mode_approximation/controls/unresolved-with-probability/report.json": {
+        "bytes": 3053,
+        "sha256": "sha256:84ab669d942999d8f1ca212ffb08106ae61c99453afc535463762ac178e4f41c"
+      },
+      "tests/fixtures/coupled_mode_approximation/estimates.json": {
+        "bytes": 3025,
+        "sha256": "sha256:911c6e2400da4dfa2c8e65cbfd2a25a9bb45fa9a1e93ae19ca18aeec4eace20c"
+      },
+      "tests/fixtures/coupled_mode_approximation/model.json": {
+        "bytes": 387,
+        "sha256": "sha256:77949efe5017d2f9f7d410ac56d52c5d8aa4d05d74d24fe0a80f4429890342a8"
+      },
+      "tests/fixtures/coupled_mode_approximation/original/candidate.json": {
+        "bytes": 198,
+        "sha256": "sha256:27ae64e4d1037ed666e5da65bf265c8ebb3bf5c08a8a8dc28b50280b459bf03b"
+      },
+      "tests/fixtures/coupled_mode_approximation/original/equal-prior-early-warrant.json": {
+        "bytes": 275,
+        "sha256": "sha256:a74f5a98d92311e45265c681da59f812b33e13c076a942e63750758de6112b30"
+      },
+      "tests/fixtures/coupled_mode_approximation/original/equal-prior-late-warrant.json": {
+        "bytes": 274,
+        "sha256": "sha256:0dd4d499afc3f8bb38653670fe047f0cac38d39838fd7e66182022ee573c0ca6"
+      },
+      "tests/fixtures/coupled_mode_approximation/original/raised-prior-early-warrant.json": {
+        "bytes": 276,
+        "sha256": "sha256:e1930dd62149ad0a6b51856f779f2487f2d604afaf1121557ea0981b597d0abf"
+      },
+      "tests/fixtures/coupled_mode_approximation/original/raised-prior-late-warrant.json": {
+        "bytes": 275,
+        "sha256": "sha256:59226091e6dbaeb79b6b2bc78215fec0fdc9cc158fea7c03038cf2ba929fc5d0"
+      },
+      "tests/fixtures/coupled_mode_approximation/original/time-datum.json": {
+        "bytes": 66,
+        "sha256": "sha256:092cb2e8e554809b958d616b91e72719ec5ea360042528cd2b83e9b38c39e144"
+      },
+      "tests/fixtures/coupled_mode_approximation/original/world-flat.json": {
+        "bytes": 79,
+        "sha256": "sha256:704bab2b1d8cc3f297a2bdac9e29e1809d36fc2c9a7b581f68bbdd20d42ed59d"
+      },
+      "tests/fixtures/coupled_mode_approximation/original/world-raised.json": {
+        "bytes": 79,
+        "sha256": "sha256:539bb1e4f03bd32b3fa3198f5c100d1348897cfbcdd5833b392c24a483c1eb9f"
+      },
+      "tests/fixtures/coupled_mode_approximation/report.json": {
+        "bytes": 3043,
+        "sha256": "sha256:2ad766f896589f19034085d99c7cc6a1063a2f6571297ba986f4f092ee267fa5"
+      },
+      "tests/fixtures/coupled_mode_approximation/request.json": {
+        "bytes": 517,
+        "sha256": "sha256:2565f2face8252169a2e77f0db64efb93527f992a241ffdff86176b3e12b4920"
+      }
+    },
+    "remaining": [
+      "The controlled fixture has explicitly constructed synthetic constant ODEs and calibration curves. Authenticate the actual original chronology, physical priors, proxy and fossil calibration and observation bytes and independent numerical warrants.",
+      "Acquire the GeoLean GL-W41-A01 and GL-W44-A01 signed formal predecessor handoffs and perform candidate-specific independent replay after adoption."
+    ],
+    "scoped_diagnostic_sha256": {
+      "w45-coupled-mode-approximation-batch-build-02.log": "sha256:ac25b6247b2f4ceb417052147d4164b6ef4d1c7d339a1483d8e065eb35b9b364",
+      "w45-coupled-mode-approximation-bridge-build-02.log": "sha256:8109e44fe5e5aa69a9504fa0e83ce67db2b1fecd12a45853a761b747c5e6aed3",
+      "w45-coupled-mode-approximation-fixture.log": "sha256:393be92e02c20c7a5e987bd255173f874b9b82e2269c445105a646066498ae53",
+      "w45-coupled-mode-approximation-source-build-03.log": "sha256:2c9bda44a1f83843c2e4ebec06ca6e834311527ce3d6f388729f2da789c53aff",
+      "w45-coupled-mode-approximation-source-controls.log": "sha256:9224fe060b525429c29060a03da7720e0bc1271884637167b4c199e4efa6f422",
+      "w45-coupled-mode-approximation-source-fixture.log": "sha256:9224fe060b525429c29060a03da7720e0bc1271884637167b4c199e4efa6f422",
+      "w45-mode-predecessor-build-22.log": "sha256:a8d3fea76805460cb2df67d3a5af9cb612ce2675c8b600f9a4d13f7f31a2fc49"
+    },
+    "task": "GL-W45-SCI01-LOCAL-AUDIT"
   },
   "original_source_approval_and_replay": {
     "audit": {
