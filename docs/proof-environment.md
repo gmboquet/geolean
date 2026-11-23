@@ -1041,6 +1041,25 @@ law and the authorized graph originals.
 
 [Coupled forward report evidence](../release/formal-handoffs/GL-E2E-FORWARD-UQ/local-coupled-forward-publication.json)
 
+### Coupled publication preflight before outcome access
+
+`CoupledStudyCoverage.preparePublished` takes the execution and procedure
+bytes, the original forward and inverse selections, and the frozen
+identification. Its result retains the checked publication, both fitted
+endpoints and the approved design. `replayReadyPublished` uses the same
+execution and procedure bytes when it receives the witnessed statistics.
+
+The GeoLean verifier can supply a `before_outcomes` checkpoint to
+`tools.replay_witnessed_campaign.prepare_originals`. This callback receives
+the exact execution and procedure bytes after the signed proposal and
+word witness have been authenticated. Use
+`geolean.core.shared_study_coverage_native.preflight_coupled` with those
+bytes and the independently selected study files and Lean installation.
+Retain its proof receipt, then return `True` to permit the statistics
+and outcome reads. A failed proof stops the read. The local controls use
+a signed development study and leave the authorized candidate route open.
+[Preflight verification record](../release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-coupled-publication-preflight.json)
+
 ### Request-bound coupled coverage root
 
 `GeoLean.Proof.ControlledStudyCoupledRoot.bindRequest` accepts the verifier's

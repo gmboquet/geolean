@@ -1,0 +1,148 @@
+{
+  "base_revision": "87d21a6c6ab0e4d52051e030a90b09b591948e32",
+  "commands": [
+    "PINNED_LAKE build +GeoLean.Proof.ControlledStudyCoupledRoot",
+    "PINNED_LAKE build +GeoLean +GeoLeanExamples",
+    "Render the selected local signed preflight and run PINNED_LAKE env lean -j 1 --tstack=65536 -o PreflightFinal.olean PreflightFinal.lean",
+    "Prove refusal on the same original declarations with PINNED_LAKE env lean -j 1 --tstack=65536 -o Refused.olean Refused.lean",
+    "tools.replay_witnessed_campaign.replay using make_inputs(statistics=True) from tests/test_witnessed_campaign_replay.py",
+    "PINNED_LAKE env lean -j 1 --tstack=65536 tests/lean/AxiomAudit.lean",
+    "python3 -B -m pytest -q",
+    "python3 -B tools/work_plan.py check"
+  ],
+  "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "depends_on": [
+    "GL-E2E-STATISTICAL-COVERAGE-CHANGE-08",
+    "GL-E2E-FORWARD-UQ-CHANGE-05"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "global_named_audits_passed": 646,
+  "historical_signed_regression": {
+    "execution_sha256": "sha256:583e7d1b6e139f421b1b4974ecffd07217f0b429458f76ccb2c70625221a4a2b",
+    "hits": 128,
+    "misses": 127,
+    "model_conditional_coverage_lower_bound": "19/20",
+    "publication_sha256": "sha256:2e55da6b743b634ba7fd615cb40cdfa9910676bed10a9adbec649ef1ff7e3126",
+    "unavailable": 1
+  },
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "local_signed_refusal": {
+    "host_diagnostics_sha256": "sha256:e1e047dbaf4aa9c9de80f25e665e6e3790f5b2d9573aa301fa8ff38cb6d8082b",
+    "kernel_refusal": "COUPLED_PUBLISHED_PREFLIGHT: kernel confirmed refusal",
+    "original_selection": {
+      "forward_inventory_sha256": "sha256:48984e0dc30626d9a514dbedef75e3f25c2c6ac9d95ee2db78e9ec9f057be4dc",
+      "inverse_inventory_sha256": "sha256:d02721bac2692de266ee47ead565cc85a03841341ffb584f05573a5d1d50016e",
+      "originals": {
+        "forward": {
+          "execution": "sha256:e57859d7c85eda9826d49d788f8c01f1ac19ff6faf0c0b6865306b7d92b01538",
+          "numerical": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80",
+          "publication": "sha256:6b1525fa5789b62bffcf0402892a3c20604ec18f7525936787334a8b85e0714e",
+          "registration": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1",
+          "request": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2",
+          "source": "sha256:096e84d5dc6de2d9abed4093e4feb4eeb306a0bf9f5c309330e816034e797953"
+        },
+        "inverse": {
+          "affine_source": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3",
+          "alignment": "sha256:bcd39ec20e88e865a78dfe7d303c724a90f894405412ee54d8c13ff35aabcf99",
+          "base_publication": "sha256:91b430298a7e110fb51071b2339d8cd2d603a9b6c5c7fa26f417da76b3dfcdaf",
+          "base_trajectory": "sha256:6b4667ab33f1d34825fc0850569f69185fff6d4605f3100cb7b7431284f52b74",
+          "chronology": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8",
+          "fem_request": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2",
+          "fossils": "sha256:83039fdef561256498cda81c9fe54a7b60d106d86ed866e774181eedaa9dbe1a",
+          "history[0]": "sha256:6b4667ab33f1d34825fc0850569f69185fff6d4605f3100cb7b7431284f52b74",
+          "history[0].cell[0]": "sha256:e34ff784919b04c2f4e7761c785c7471c1b0ef49349779c3b9cd7c9ef79ba13b",
+          "history[0].cell[1]": "sha256:94113e808f7b231496e23c061d0b73f9a9574b005322d1d5a8dc9501156b6e61",
+          "history[0].cell[2]": "sha256:00c139c2c884753bff1baeb1e1df6ae21f6d57f557e62298c2ef6e7093c4b354",
+          "history[0].cell[3]": "sha256:9768cf31238d40efc4a71fb90deb07db364ca86e7549a691ffbed486b031a083",
+          "history[1]": "sha256:6b4667ab33f1d34825fc0850569f69185fff6d4605f3100cb7b7431284f52b74",
+          "history[1].cell[0]": "sha256:2c7bdc2a570c5ec9f2dbd946fffc72cb739ca7ad850ef03a3b30df731d87dfae",
+          "history[1].cell[1]": "sha256:676bac7127df0f4979e7d291a8fb3abdf7db8d77eb6749280d23d02fe220ed71",
+          "history[1].cell[2]": "sha256:a15500303339e8cb2f1f4f5c1c6f43ece5a2aeaf330cc8229934c1bdb4a0eea3",
+          "history[1].cell[3]": "sha256:5a16eb3699d97088426368b0b64b477f49506713c009cd599dac434eb4700dbe",
+          "identification": "sha256:8785050ad28bc58b5034a20262124434989b1ee73455e3a4d2ae34ba79789279",
+          "inverse_report": "sha256:4bccadc2d96c80622ada2be17401a67569164f19237847015a70b53a593b4686",
+          "numerical": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80",
+          "observation_context": "sha256:72c81648d83514ef24e043836537478b4af53976faa71c59eeb309a8905f9933",
+          "observation_publication": "sha256:42ac17b5e2395df271c886ee8f42ec7d95d0aec95513d19ea3f8e3f258aa0c65",
+          "protocol": "sha256:e57859d7c85eda9826d49d788f8c01f1ac19ff6faf0c0b6865306b7d92b01538",
+          "readouts": "sha256:b60a5691490f0724151e1cf3689c1788535fa12a0c2b3ba09dfc06095cba5f5d",
+          "registration": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+        },
+        "procedure_sha256": "sha256:703b2d07385590835db7d76e683c461c6ec726c92fc880a7043630287edc5425",
+        "sampler_proposal_sha256": "sha256:28668f6dcc5b95ae816a70f0978ab3e564f2ab97f1104544dc7c6d2d18e5c5fe"
+      },
+      "selected_statistics_sha256": "sha256:7c2ef671a4547f2480786691b30cb5a2c3cf3e3c37fbf6915014b84e633fd137",
+      "signed_campaign": {
+        "ledger": "sha256:374a3ecc6c8d3ac6b1eab3a70db95586512d0236e482c648050cd728de093d75",
+        "outcomes": "sha256:b8a7dcbc0565ef3b119becbf165af426c9079d621eca52dedd93ec170841c838",
+        "procedure": "sha256:703b2d07385590835db7d76e683c461c6ec726c92fc880a7043630287edc5425",
+        "report": "sha256:d538019fff602620fdd9f6f32c298f6a3940dac45a6dc4f403d475661e079677"
+      }
+    },
+    "proof_attempt_source_sha256": "sha256:4bcb270f39085f9321f36e5d0bc2885f53a10e87f951796f0c93d5ceffde9683",
+    "refusal_proof_audits": {
+      "CoupledPublicationPreflightInput.refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "refusal_proof_object_sha256": "sha256:175aa871e6ab99ef1af829a5557416394e957cae9b66e188ce9116bc4f1d95e9",
+    "refusal_proof_source_sha256": "sha256:873c7322fe5f41f9f1ddbd36749d4c7fd46e8302546db9e6450d6007bf831f3c",
+    "scope": "The archived scaled report is ineligible for the coupled preflight, even with locally matched custody pins.",
+    "signed_callback_result": "REFUSED_WITH_BOTH_RESULT_FILES_ABSENT"
+  },
+  "method_audits": {
+    "GeoLean.Proof.CoupledStudyCoverage.preparePublished_wrong_law_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Proof.CoupledStudyCoverage.replayReadyPublished_same_study": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Statistics.CoupledForwardCoverage.replayReady_same_preflight": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "pinned_environment_manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+  "python_tests_passed": 166,
+  "remaining_obligations": [
+    "SciCert selects the authorized coupled proof request and releases matching forward and inverse publications.",
+    "GeoLean compiles the positive preflight on that selection, runs the post-approval witnessed replay, and binds the candidate request."
+  ],
+  "repository_lake_manifest_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+  "scope": "Verifier-owned preflight for the published coupled study with no confirmation result, transcript or outcome bytes in the generated proof. The signed host callback runs before the original result reads, and the resumed Lean replay is indexed by the same execution and procedure.",
+  "sources": {
+    "geolean/core/shared_age_inverse_native.py": "sha256:131edee9530abf67399806a24bab43bc5f5ede7f9a0805c86f4f2c78936966d0",
+    "geolean/core/shared_study_coverage_native.py": "sha256:3b949463198734cc00c6e6061dfc3cc887bd733b4333c9fc06f2e87880160b28",
+    "lean/GeoLean/Proof/CoupledStudyCoverage.lean": "sha256:35e595267598dca0ed8444513ff4b6970932bc829a013bea332204ca27d7b4cb",
+    "lean/GeoLean/Statistics/CoupledForwardCoverage.lean": "sha256:15c68e1715e16f896c326a61c4518a12ae1979bd7b5203f436fb74507acd4c83",
+    "tests/lean/AxiomAudit.lean": "sha256:4660d4c96b1ac9e2b8e85d3963b0ddfdb944737e8cda7108b9d3eeed6ca386c9",
+    "tests/test_shared_study_native.py": "sha256:519a6860cab7a73e919911c331b37621574c976c1742332e127c3276d307548e",
+    "tests/test_witnessed_campaign_replay.py": "sha256:322ef2ec8f5a5bda20212c3bf1e3a5b8e681a69d292df3f06353229c01304a41",
+    "tools/replay_witnessed_campaign.py": "sha256:1b9bab6630188199e8375e6b0d88876b11708b64aefd507a504e97f576bd90b8"
+  },
+  "task": "GL-E2E-STATISTICAL-COVERAGE-CHANGE-09",
+  "test_lake_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+}

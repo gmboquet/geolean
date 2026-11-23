@@ -337,6 +337,7 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.Statistics.SharedStudyCoverage.Evidence.coverage_at_references
 #print axioms GeoLean.Statistics.CoupledForwardCoverage.checkDesign_matches
 #print axioms GeoLean.Statistics.CoupledForwardCoverage.Ready.exact_mean
+#print axioms GeoLean.Statistics.CoupledForwardCoverage.replayReady_same_preflight
 #print axioms GeoLean.Statistics.CoupledForwardCoverage.Checked.matches
 #print axioms GeoLean.Statistics.CoupledForwardCoverage.Checked.coverage
 #print axioms GeoLean.Statistics.JointRisk.Plan.refused_outside_success
@@ -363,6 +364,8 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.Proof.CoupledStudyCoverage.Checked.coverage
 #print axioms GeoLean.Proof.CoupledStudyCoverage.PublishedStudy.published_reference
 #print axioms GeoLean.Proof.CoupledStudyCoverage.PublishedStudy.coverage
+#print axioms GeoLean.Proof.CoupledStudyCoverage.replayReadyPublished_same_study
+#print axioms GeoLean.Proof.CoupledStudyCoverage.preparePublished_wrong_law_refused
 #print axioms GeoLean.Proof.ControlledStudyTerminal.BoundRow.encloses
 #print axioms GeoLean.Proof.ControlledStudyTerminal.DisjointCoordinate.excludes
 #print axioms GeoLean.Proof.ControlledStudyTerminal.CheckedHistory.encloses

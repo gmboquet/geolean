@@ -107,15 +107,36 @@ structure Checked {limits bits alignment alignmentPin registrationPin base claim
   result : StatisticalReplay
   evidence : StatisticalEvidence witness raw limits result
 
+/-- Finish the statistical check using the same execution and procedure that
+passed preflight. The original byte identities are indices of the proof. -/
+def replayReady {limits bits alignment alignmentPin registrationPin base claim raw witness}
+    {original : OriginalProjection limits bits raw.execution alignment alignmentPin registrationPin base claim}
+    {anchors posterior identificationBytes}
+    (ready : Ready original anchors posterior raw.procedure identificationBytes) :
+    Except Refusal (Checked raw witness original anchors posterior identificationBytes) := do
+  match statistical : replayWitnessedStatistics witness raw limits with
+  | .error reason => throw (.statistics reason)
+  | .ok result => return ⟨ready, result, replayWitnessedStatistics_sound statistical⟩
+
 def replay {limits bits alignment alignmentPin registrationPin base claim}
     (raw : StatisticalOriginals) (witness : GeoLean.RecordedRun.ConfirmationWords.Pins)
     (original : OriginalProjection limits bits raw.execution alignment alignmentPin registrationPin base claim)
     (anchors : Anchors) (posterior : PosteriorProjection) (identificationBytes : List UInt8) :
     Except Refusal (Checked raw witness original anchors posterior identificationBytes) := do
   let some ready := preflight original anchors posterior raw.procedure identificationBytes | throw .preflight
-  match statistical : replayWitnessedStatistics witness raw limits with
-  | .error reason => throw (.statistics reason)
-  | .ok result => return ⟨ready, result, replayWitnessedStatistics_sound statistical⟩
+  replayReady ready
+
+theorem replayReady_same_preflight {limits bits alignment alignmentPin registrationPin base claim raw witness}
+    {original : OriginalProjection limits bits raw.execution alignment alignmentPin registrationPin base claim}
+    {anchors posterior identificationBytes}
+    {ready : Ready original anchors posterior raw.procedure identificationBytes}
+    {checked : Checked raw witness original anchors posterior identificationBytes}
+    (accepted : replayReady ready = .ok checked) : checked.ready = ready := by
+  unfold replayReady at accepted
+  split at accepted
+  · contradiction
+  · cases accepted
+    rfl
 
 theorem Checked.matches {limits bits alignment alignmentPin registrationPin base claim raw witness}
     {original : OriginalProjection limits bits raw.execution alignment alignmentPin registrationPin base claim}
@@ -151,6 +172,7 @@ theorem Checked.coverage {limits bits alignment alignmentPin registrationPin bas
 
 #print axioms checkDesign_matches
 #print axioms Ready.exact_mean
+#print axioms replayReady_same_preflight
 #print axioms Checked.matches
 #print axioms Checked.coverage
 

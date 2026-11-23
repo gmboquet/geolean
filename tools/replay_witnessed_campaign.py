@@ -172,10 +172,13 @@ def bind_outcomes(outcomes, procedure, campaign):
 
 
 def prepare_originals(directory, pins, approval_path, approval_pin, local_trust_pin,
-                      *, execution=None, statistics_pin=None):
-    """Authenticate one campaign before opening outcomes and return its exact Lean inputs."""
+                      *, execution=None, statistics_pin=None, before_outcomes=None):
+    """Authenticate the campaign and run any selected scientific preflight before opening results."""
     selected = execution is not None
     require(selected == (statistics_pin is not None), "Select the execution and statistical originals together")
+    require(before_outcomes is None or (selected and callable(before_outcomes)),
+            "A publication preflight requires selected statistical originals")
+    pins = dict(pins)
     approval = decode(measured(approval_path, approval_pin, 65_536))
     originals = {role: measured(directory / FILES[role], pins[role], 64 * 1024 * 1024)
                  for role in ("report", "procedure", "ledger")}
@@ -194,6 +197,9 @@ def prepare_originals(directory, pins, approval_path, approval_pin, local_trust_
         execution_doc = decode(execution)
         require(execution_identity(execution_doc) == execution_doc["identity"]["digest"] == report["campaign_protocol"]["protocol"],
                 "Execution protocol differs from the signed campaign proposal")
+        if before_outcomes is not None:
+            require(before_outcomes(execution, originals["procedure"]) is True,
+                    "The selected publication preflight refused the authenticated procedure")
         documents = {"execution": execution, "procedure": originals["procedure"],
                      "statistics": measured(directory / STATISTICS_FILE, statistics_pin, 4 * 1024 * 1024)}
     outcomes = measured(directory / FILES["outcomes"], pins["outcomes"], 4 * 1024 * 1024)
@@ -210,7 +216,7 @@ def prepare_originals(directory, pins, approval_path, approval_pin, local_trust_
 
 
 def replay(directory, pins, approval_path, approval_pin, local_trust_pin, lake, seconds,
-           *, execution_path=None, execution_pin=None, statistics_pin=None):
+           *, execution_path=None, execution_pin=None, statistics_pin=None, before_outcomes=None):
     selected = execution_path is not None
     require(selected == (execution_pin is not None) == (statistics_pin is not None),
             "Select the execution protocol and both statistical original digests together")
@@ -225,7 +231,8 @@ def replay(directory, pins, approval_path, approval_pin, local_trust_pin, lake, 
 
     execution = measured(execution_path, execution_pin, 4 * 1024 * 1024) if selected else None
     documents, witness_pins, result = prepare_originals(directory, pins, approval_path, approval_pin, local_trust_pin,
-                                                        execution=execution, statistics_pin=statistics_pin)
+                                                        execution=execution, statistics_pin=statistics_pin,
+                                                        before_outcomes=before_outcomes)
     receipt = result["witness"]
     with TemporaryDirectory(prefix="geolean-witnessed-campaign-") as scratch:
         folder = Path(scratch)
