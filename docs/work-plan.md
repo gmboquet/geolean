@@ -3188,10 +3188,15 @@ formal consumers and preserve original theorem statements and provenance.
   terminal-call compatibility and the admitted path sum. The positive
   and adverse fixtures distinguish negative, unreported and unknown
   observations and check their exact likelihoods at one shared fraction.
-- `GL-W46-SCI02-CHANGE-02` uses GL-W46-SCI02-CHANGE-01. Extract the
-  physical preservation and recovery subset order and both normalized
-  endmember laws from the original assay. Prove their registered
-  convex mixture is a normalized terminal response.
+- `GL-W46-SCI02-CHANGE-02` uses GL-W46-SCI02-CHANGE-01. Prove the
+  original assay preserves the physical subset order and two normalized
+  endmember laws. Their convex mixture is normalized, with exact
+  observed-event likelihood bounds. Refuse adverse original masks and
+  terminal weights.
+- `GL-W46-SCI02-CHANGE-03` uses GL-W46-SCI02-CHANGE-02. Bind the exact
+  normalized latent history weights and shared fraction to their truth
+  responses. Prove the two ordered likelihoods and posterior masses
+  are normalized under the registered conditioning event.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
