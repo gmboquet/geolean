@@ -1,0 +1,1 @@
+{"role":"transition-policy","rule":"permit only the exact active predecessor, successor and rollback","schema":"geolean-measured-gain-synthetic/1"}

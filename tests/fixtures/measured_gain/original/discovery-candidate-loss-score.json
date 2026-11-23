@@ -1,0 +1,1 @@
+{"axis":{"bytes":130,"sha256":"sha256:994660aa6ee6bb61e80d630ffaebc0cf88f6f1d6175c1c8e9860a3fe1cdcbecd"},"band":{"lower":"1/4","upper":"1/4"},"output":{"bytes":417,"sha256":"sha256:f5c15faa368b834a09e878c2ccc3d00a9ca229af71162ae8c16587b394ac0801"},"role":"discovery-candidate-loss-score","schema":"geolean-measured-gain-synthetic/1"}
