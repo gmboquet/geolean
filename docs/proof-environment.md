@@ -311,6 +311,28 @@ numerical radius of `1/64` on each mass estimate. Actual applications
 supply authenticated calibration, proxy and fossil observations, and the
 error theorem for their own approximation.
 
+## Competing physical histories and priors
+
+Replay `GeoLean.UQ.FamilyHistorySource.replay` with the approved common
+target, ordered history and prior roster, and complete original dual
+documents for each member. Then call
+`GeoLean.UQ.FamilyHistoryEvidence.replay` with the selected execution and
+six original signed-increment warrant identities per member. The application
+interprets actual paths and error hypotheses under each admitted law. On
+that premise the certificate bounds each expected output and any approved
+convex mixture by the registered family ceiling.
+
+```sh
+"$LAKE" build +GeoLean.UQ.FamilyHistoryEvidence
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/FamilyHistoryEvidence.lean
+```
+
+The development fixture reopens three synthetic history and prior
+combinations and eighteen stage warrants. It retains the worst-case upper
+of `-27/40`, and separately constructs a synthetic baseline trace that
+attains its member upper of `-7/5`. The recorded inventory identifies the
+originals for the accepted fixture and all twenty-two typed controls.
+
 ## Registered forward publication
 
 The forward checker reconstructs the separate FEM request and numerical report,
