@@ -905,7 +905,7 @@ partition. It checks that the fitted count keys exclude confirmation
 terms before passing the result to the combined inverse replay.
 
 For a candidate, run the verifier with the original publication inventory,
-the host-selected inventory and proof request digests, and the approved
+the original request and both host-selected digests, and the approved
 [proof environment](#export-and-restore). The inventory is
 `scicert-e2e-shared-age-original-inputs/1`. Its fields are `format`,
 `proof_request_sha256`, `exact_discrete_output`, `files` and `histories`.
@@ -920,10 +920,18 @@ published under another role when the original bytes are identical.
 
 ```sh
 python3 tools/replay_e2e_inverse_inputs.py \
-  --inventory /path/to/original-inputs.json --inventory-sha256 "$INVENTORY_SHA256" \
+  --inventory /path/to/geolean-original-inputs.json --inventory-sha256 "$INVENTORY_SHA256" \
+  --proof-request /path/to/PROOF-REQUEST-E2E-INVERSE-UQ.shared-study.json \
   --request-sha256 "$PROOF_REQUEST_SHA256" --bundle /path/to/environment \
   --expected "$ENVIRONMENT_SHA256" --destination /path/to/new/inverse-replay
 ```
+
+The request check compares its model, target, theorem and wire versions to
+the inverse proof profile. It checks every declared publication path,
+available original digest and byte count, and the registered order of the
+histories and their cell files. The digest-only route is available for
+local development. Shared-study qualification also requires the matching
+forward originals and the upstream proof handoffs.
 
 The driver measures each original file, checks the protocol, FEM packet,
 identification and posterior identities, and reads the age witnesses

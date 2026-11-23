@@ -1,0 +1,73 @@
+{
+  "base_revision": "94201a603c98dc61ae45bce0299e638d73defccf",
+  "candidate_binding": {
+    "required_publication": "E2E-INVERSE-UQ-PUBLISH-INPUTS",
+    "required_upstream_handoffs": [
+      "GL-E2E-COUPLED-DYNAMICS-HANDOFF",
+      "GL-E2E-FOSSIL-LIKELIHOOD-HANDOFF",
+      "GL-W45-A02-HANDOFF"
+    ],
+    "status": "open",
+    "task": "GL-E2E-INVERSE-UQ-BIND-REQUEST"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-E2E-INVERSE-UQ-CHANGE-02"
+    ],
+    "exit_evidence": "A host-checked paired-file projection with a refused cross-study substitution.",
+    "procedure": "Read an independently pinned forward inventory and link the request to its original execution protocol, numerical report, FEM request and forcing registration. Compare these exact source digests with the inverse originals before a shared-study replay.",
+    "task": "GL-E2E-INVERSE-UQ-CHANGE-03"
+  },
+  "depends_on": [
+    "GL-E2E-INVERSE-UQ-CHANGE-01"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "prepared_request": {
+    "available_original_pins": [
+      "affine_source",
+      "alignment",
+      "chronology",
+      "fossils",
+      "readouts",
+      "registration"
+    ],
+    "declared_roles": 15,
+    "expected_theorem": "SharedAgeCandidateInput.certified",
+    "fixture_path": "tests/fixtures/e2e_shared_age/PROOF-REQUEST-E2E-INVERSE-UQ.shared-study.json",
+    "sha256": "sha256:139734651fb8b9f543b7384a7f4f54b2881e48845ecc91605ca08f03f1575c2e",
+    "source_path": "release/parallel-runs/PP06/2026-11-22-inverse-originals/PROOF-REQUEST-E2E-INVERSE-UQ.shared-study.json",
+    "source_revision": "51274a03983f88b11254809a3ab0818d6a668778",
+    "target": "registered_continuum_fem_qoi",
+    "wire_versions": {
+      "alignment": "scicert-e2e-shared-bp-acquisition-alignment/8",
+      "forcing_registration": "scicert-e2e-upstream-fem-forcing/2",
+      "geoLean_original_input_inventory": "scicert-e2e-shared-age-original-inputs/1",
+      "inverse_report": "scicert-e2e-shared-age-inverse-uq/1"
+    }
+  },
+  "sources": {
+    "geolean/core/shared_age_inverse_native.py": "sha256:ba2e707524eeddc15bb82f02aec6d0acf010606bd2720c32354cec712d4da258",
+    "tests/test_shared_age_inverse_native.py": "sha256:405565dfd10ca34aaa67cf756fa82f95a37c9d1105a123988996cb1686756fc9",
+    "tools/replay_e2e_inverse_inputs.py": "sha256:03c0c9559b2d7317d4d9cdfbab7043f5610c05ca2eb4feb612955c093e6de39a"
+  },
+  "task": "GL-E2E-INVERSE-UQ-CHANGE-02",
+  "verification": {
+    "command": "python -B -m pytest -q",
+    "negative": [
+      "Stale request digest",
+      "Changed theorem",
+      "Changed wire version",
+      "Missing role",
+      "Changed role path",
+      "Changed available digest",
+      "Reordered histories",
+      "Reordered cells",
+      "Changed available length"
+    ],
+    "positive": "The exact prepared request matched all 15 file roles and the ordered trajectory and cell locations.",
+    "scope": "Host request and file ingress for a development inventory built from retained originals and synthetic history cells.",
+    "scoped_fixture_passed": 18,
+    "status": "passed",
+    "suite_passed": 128
+  }
+}
