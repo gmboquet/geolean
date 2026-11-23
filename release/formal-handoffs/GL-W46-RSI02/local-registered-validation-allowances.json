@@ -33,11 +33,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI02-CHANGE-11"
+      "GL-W46-RSI02-AUDIT",
+      "GL-W38-A01-HANDOFF"
     ],
-    "exit_evidence": "Original fixture inventory, hand-comparable retained decisions and a pending or observed whole-suite record.",
-    "procedure": "Independently hash every original and internal reference, recompute rational bands and marginal risk, and pin the exact standalone candidate for a full suite.",
-    "task": "GL-W46-RSI02-LOCAL-AUDIT"
+    "exit_evidence": "Candidate-bound external receiver input, or a named absence of adopted field and release originals.",
+    "procedure": "After the exact local suite, select a real original signed adoption, its scope-specific warrants and independent evaluation and bind them to the GeoLean consumer environment.",
+    "task": "GL-W46-RSI02-HANDOFF"
   },
   "criterion_evidence": {
     "audit": {
@@ -106,6 +107,289 @@
     "source_sha256": "sha256:4764b5ab1e32578becc2eb10f846b6be283dc72cf0432a45711db3ed8d2c97a3",
     "statement": "A root plan must omit a previous adoption. A revision names the exact preceding original, advances its clock, uses fresh adoption and evaluation digests, and reserves groups excluded from all fitting and held-out exposure in the checked lineage.",
     "task": "GL-W46-RSI02-CHANGE-06"
+  },
+  "local_original_audit": {
+    "adverse_case": "The unchanged prediction and original release remain rejected under the frozen original. The larger criterion passes only on its separate original evaluation. The stale release is refused under that new evaluation.",
+    "audit_sha256": "sha256:aa478ba648648493f83056c2ba19530319bfda61c59c56a609a34010e984afdf",
+    "candidate": "539a6d8f7e57e59a031415e31dd6a6709cb996f8",
+    "depends_on": [
+      "GL-W46-RSI02-CHANGE-11"
+    ],
+    "environment": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "law_scope": {
+      "charged_distinct_events": 1,
+      "event_uses": 2,
+      "frozen_maximum_risk": "1/5",
+      "nominal_failure_upper": "1/10"
+    },
+    "positive_cases": 5,
+    "retained_decisions": {
+      "original/release-missing": {
+        "decision": "unresolved",
+        "excess": null
+      },
+      "original/release-rejected": {
+        "decision": "rejected",
+        "excess": [
+          2,
+          3
+        ]
+      },
+      "original/release-threshold-equality": {
+        "decision": "within",
+        "excess": [
+          0,
+          1
+        ]
+      },
+      "original/release-unresolved": {
+        "decision": "unresolved",
+        "excess": [
+          0,
+          2
+        ]
+      },
+      "revised/release": {
+        "decision": "within",
+        "excess": [
+          0,
+          0
+        ]
+      }
+    },
+    "retained_original_references": 421,
+    "task": "GL-W46-RSI02-LOCAL-AUDIT",
+    "typed_refusals": 25,
+    "verified_originals": {
+      "context/candidate.json": {
+        "bytes": 111,
+        "sha256": "sha256:c3c772541d807da02b306a6f3bcae1677a8aab62a88060fecb30ab8c31aea81b"
+      },
+      "context/clock.json": {
+        "bytes": 112,
+        "sha256": "sha256:0ce56fb297dbde6f62f617e828726acc7df686f7583c64b584d2d43cf56802b3"
+      },
+      "context/event.json": {
+        "bytes": 128,
+        "sha256": "sha256:659b28967e40d2719238dbb31e11454967ad3645e9ef7ee1554840979694f1e4"
+      },
+      "context/fit-group.json": {
+        "bytes": 105,
+        "sha256": "sha256:1d0af56d7407e4be1f5e7e7fa7247d8a797849117faf66a66d1ac069ace1c55f"
+      },
+      "context/kilogram.json": {
+        "bytes": 85,
+        "sha256": "sha256:668a8dd12ec3d1f7db4e7327fc7dfc5ada2438a9f66a9bdafd86f225978f4cdd"
+      },
+      "context/law.json": {
+        "bytes": 139,
+        "sha256": "sha256:dfdafad562ad42da5145509714a246871f1b6ee1108024b5f7979226d8f4446d"
+      },
+      "context/marginal.json": {
+        "bytes": 121,
+        "sha256": "sha256:dc807ced4423dd1fb15d3809775a1cd6035b99cb12a93ce3824cf2d30def7b0d"
+      },
+      "context/original-group.json": {
+        "bytes": 116,
+        "sha256": "sha256:2532529baf3773174fceb1301762b1a03913179d425755e36dc53584b3ea0ef8"
+      },
+      "context/original-partition.json": {
+        "bytes": 110,
+        "sha256": "sha256:a16140cf03c16cb7cd8f90c983ea9acdced097de44a47b32b204aee507c1d3b2"
+      },
+      "context/protocol.json": {
+        "bytes": 114,
+        "sha256": "sha256:adb1b6864beca8a009755765cb8dfe8765b401841a6799b1553d6ec7ee3c5f3a"
+      },
+      "context/quantity.json": {
+        "bytes": 103,
+        "sha256": "sha256:aa59e6b80dfe6538379806ea4507a268b800f79a9e6afc27b7ca5d5022c02b48"
+      },
+      "context/reach.json": {
+        "bytes": 130,
+        "sha256": "sha256:ebb3877837633d184aee9242c131e4a3c39dc844927b284448618fabc14bafc5"
+      },
+      "context/revised-group.json": {
+        "bytes": 116,
+        "sha256": "sha256:2810d6d9a9000eca2fb76e0d78fd659a5646a74ea9defd36e2ecfb2e5deedef8"
+      },
+      "context/revised-partition.json": {
+        "bytes": 111,
+        "sha256": "sha256:45645329f198c571f244742b92b38f4f3b095276cb6913f5d40cbe16778ad93f"
+      },
+      "context/sensor.json": {
+        "bytes": 121,
+        "sha256": "sha256:9aae24f762a716be3dc698a507e76c0ebb1d36718a91ebcf5d84739e341f725a"
+      },
+      "context/threshold.json": {
+        "bytes": 112,
+        "sha256": "sha256:297c8476658b470cf66466d8fef6bbdb30db7596f92512e5546670230750cf91"
+      },
+      "context/tolerance.json": {
+        "bytes": 109,
+        "sha256": "sha256:e8f73c9959b2dd8b5b2309a6ab5460a403e6fca098302980a7c148daceaab1a8"
+      },
+      "context/transfer.json": {
+        "bytes": 125,
+        "sha256": "sha256:4fb5a0d4fcbb59d58bdf27e11a5f063409c10de6e639c5c3bc0d9c1c90147f45"
+      },
+      "controls/duplicate-marginals.json": {
+        "bytes": 2836,
+        "sha256": "sha256:45836ebc116db0acaaaad24689c25e344d1ea0e4aefa58ad89148a9503ece767"
+      },
+      "controls/duplicate-plan-adoption.json": {
+        "bytes": 1521,
+        "sha256": "sha256:c4ffa0c8b412d9b63c31ec5c2f276e59057a53699d28d829e532553cb7c41aa7"
+      },
+      "controls/duplicate-plan.json": {
+        "bytes": 1163,
+        "sha256": "sha256:72dea79673add71ac4db1febca5bf4289689cb95ed54867b3be17eb344056e8a"
+      },
+      "controls/empty-plan-adoption.json": {
+        "bytes": 1520,
+        "sha256": "sha256:63b342eaea62c64738f79b5dc1cb1bb9f43d70c699a868b90b77e78a7b343099"
+      },
+      "controls/empty-plan.json": {
+        "bytes": 970,
+        "sha256": "sha256:8e1741a42dc521b6ac051432dde312d00f11a1a0d579928d780650f8b9b52bfc"
+      },
+      "controls/fit-group-release.json": {
+        "bytes": 1097,
+        "sha256": "sha256:6efae6e5c818473f31f84c9fa0f616fd344ac4ac914b41d84d540e43fea4622b"
+      },
+      "controls/foreign-predecessor.json": {
+        "bytes": 2608,
+        "sha256": "sha256:782f362a7a340bb67e29fdbfd721fc87e3802dfb638826a8b0bff5d074574a9d"
+      },
+      "controls/foreign-risk.json": {
+        "bytes": 2608,
+        "sha256": "sha256:2867623ada4964e97f960b6c51611bae7bccf2b7f06a0edfc849867fff5c08ec"
+      },
+      "controls/late-adoption.json": {
+        "bytes": 1521,
+        "sha256": "sha256:c1d93d1339e9a4845129d6c0dbca9beb65ba1bff397af0e6d648fabb1a34cf9c"
+      },
+      "controls/late-basis-adoption.json": {
+        "bytes": 1521,
+        "sha256": "sha256:154f407870746bcf6a754f5ab7e7bd79a8f913b2ea6cf387e9469b406af53dab"
+      },
+      "controls/late-basis.json": {
+        "bytes": 1492,
+        "sha256": "sha256:2d5ec7305a9639543164e2616d4c1e202c569ca9743401e356cdf177c25349ad"
+      },
+      "controls/late-metadata-release.json": {
+        "bytes": 1097,
+        "sha256": "sha256:fdcf3e1f67cdf48874b3c003bac1d50dd023374648398cb82b7dd76d369f98a2"
+      },
+      "controls/late-plan-adoption.json": {
+        "bytes": 1521,
+        "sha256": "sha256:6eb3268eb8dc4a344d95031a3c52c924e086a1cb0d6c049b9a37cea6a2f793fd"
+      },
+      "controls/late-plan.json": {
+        "bytes": 1067,
+        "sha256": "sha256:b560c4175acc4f3581c0e9e4f0683cee6a1d940eccb8b1e41ef3a69607197019"
+      },
+      "controls/negative-tolerance.json": {
+        "bytes": 1522,
+        "sha256": "sha256:bd92488504da57877cbc684389fb341f17bbb513f6e92ca1f5fe985a6594648e"
+      },
+      "controls/other-law.json": {
+        "bytes": 124,
+        "sha256": "sha256:9f357a0b35cd7c8726f657eedb9334765b3e5f1aaee2ea09bdffb811a302bdc8"
+      },
+      "controls/overlap-plan-adoption.json": {
+        "bytes": 1521,
+        "sha256": "sha256:7f582ae8e658b3c642962ece595fc450e58c07bd1d44f44ad49d0f50703bd59a"
+      },
+      "controls/overlap-plan.json": {
+        "bytes": 1066,
+        "sha256": "sha256:b3b8b92334e15eddc528021c753f6027528a17ae7194f670c07d11d7293c0dc1"
+      },
+      "controls/reused-revision-adoption.json": {
+        "bytes": 2608,
+        "sha256": "sha256:58ba5b8fcde719d7bad202e88a4d09418921cd8f0d12b88d8cc89fe4be6913c2"
+      },
+      "controls/reused-revision-plan.json": {
+        "bytes": 1067,
+        "sha256": "sha256:29f69a32f5e22bd7f2bd691f55ca4d3b5a41e13f76cc8ac103a0385fcde68e2a"
+      },
+      "controls/reversed-release.json": {
+        "bytes": 1097,
+        "sha256": "sha256:23469ba497b04cd9db84b64cab350684a5ef02230ab7bf1eb0a52060089efad8"
+      },
+      "controls/standard-deviation.json": {
+        "bytes": 1511,
+        "sha256": "sha256:87e3460b218744db9e40242a95ea7c44fbbebfefda0a83d601555257b5e7132d"
+      },
+      "controls/wrong-basis-adoption.json": {
+        "bytes": 1521,
+        "sha256": "sha256:c4a69081f5c56bdbfbdafef881bbb5db05808e586bfeb7d8817df2903a7f829e"
+      },
+      "controls/wrong-basis.json": {
+        "bytes": 1491,
+        "sha256": "sha256:ead1705116c0518874646317991faa3fd37ab3ee333171c247591bb096be5e69"
+      },
+      "controls/wrong-unit-forecast.json": {
+        "bytes": 851,
+        "sha256": "sha256:1b2d30bf83193ff4f251813528c8f3a2df80f01f1a2c5ae3e6a0bbe6b4db2cb5"
+      },
+      "original/adoption.json": {
+        "bytes": 1521,
+        "sha256": "sha256:6b183058ed0a83ccb14c3faa730e890eb1914e10c7af25111bdf5a91a130f91b"
+      },
+      "original/basis.json": {
+        "bytes": 1491,
+        "sha256": "sha256:bea78ec9b3eaf9d50844e2de9acd5cff95af1a9d1bdf27775395b68c718012df"
+      },
+      "original/evaluation.json": {
+        "bytes": 1066,
+        "sha256": "sha256:53b5e11927a0e1320cde8ab8f62b8f0169b2fb7e619cd89681a57946ed97b079"
+      },
+      "original/forecast.json": {
+        "bytes": 850,
+        "sha256": "sha256:606cae0476a38e7fbb73609acd2b1ae1bdb3add4a95abd225d7cf8529386079d"
+      },
+      "original/release-missing.json": {
+        "bytes": 1072,
+        "sha256": "sha256:a8bd00e14e136a1679202aadab623e59816e461a6744e0388252dc36c39fb246"
+      },
+      "original/release-rejected.json": {
+        "bytes": 1097,
+        "sha256": "sha256:ace4b18e2b68dbc99df7ae8ae8fd328f5f1235442518152e9ecedbf67137d73b"
+      },
+      "original/release-threshold-equality.json": {
+        "bytes": 1097,
+        "sha256": "sha256:805fed5ca5ea73c97afad21ab7b8ddd567fdf2675464cab27ddfc5be48fd5898"
+      },
+      "original/release-unresolved.json": {
+        "bytes": 1097,
+        "sha256": "sha256:49438e696a54c1cce7f6fd440ebcc35ce9d37f046a68a45fa29d45a75e9c6005"
+      },
+      "revised/adoption.json": {
+        "bytes": 2608,
+        "sha256": "sha256:09f885aa729d8071db05fc49c104ef6298a00dc0cea06764512f54c2ac06205d"
+      },
+      "revised/basis.json": {
+        "bytes": 1920,
+        "sha256": "sha256:b184d08ea8ec928923bf1a84148ae57a5d77b25af7e79c07c9bee16508c9e224"
+      },
+      "revised/evaluation.json": {
+        "bytes": 1067,
+        "sha256": "sha256:58f06d5fc7121d22b418f97717a3a14e76abdd5316c10c3cd5f946176ca35232"
+      },
+      "revised/forecast.json": {
+        "bytes": 850,
+        "sha256": "sha256:ad852b9b377e345b1055ac961a226970c6ac80bbf41a96ff585085dbbc78742c"
+      },
+      "revised/release.json": {
+        "bytes": 1097,
+        "sha256": "sha256:31b52a28bfa483637c7177d9a7f90aeef1b65c13db13cb5bdf10c1af9591c15e"
+      }
+    },
+    "whole_suite": {
+      "candidate": "539a6d8f7e57e59a031415e31dd6a6709cb996f8",
+      "status": "queued"
+    }
   },
   "original_cases": {
     "audit": {
