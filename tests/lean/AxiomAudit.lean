@@ -335,6 +335,10 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.Statistics.SharedStudyCoverage.replay_sound
 #print axioms GeoLean.Statistics.SharedStudyCoverage.foreign_execution_refused
 #print axioms GeoLean.Statistics.SharedStudyCoverage.Evidence.coverage_at_references
+#print axioms GeoLean.Statistics.CoupledForwardCoverage.checkDesign_matches
+#print axioms GeoLean.Statistics.CoupledForwardCoverage.Ready.exact_mean
+#print axioms GeoLean.Statistics.CoupledForwardCoverage.Checked.matches
+#print axioms GeoLean.Statistics.CoupledForwardCoverage.Checked.coverage
 #print axioms GeoLean.Statistics.JointRisk.Plan.refused_outside_success
 #print axioms GeoLean.Statistics.JointRisk.selected_calibration_budget
 #print axioms GeoLean.Statistics.JointRisk.evidence_on_same_law
