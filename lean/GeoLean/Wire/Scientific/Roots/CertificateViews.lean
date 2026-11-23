@@ -104,6 +104,48 @@ theorem chooseRiskAtoms_unique (atoms : List RiskAtomData) :
     ((chooseRiskAtoms atoms).map RiskAtomData.event).Nodup :=
   foldedRisk_unique atoms [] (by simp)
 
+private theorem insertRisk_event_mem (chosen : List RiskAtomData) (candidate : RiskAtomData)
+    (event : TypedRef "event") :
+    event ∈ (insertRisk chosen candidate).map RiskAtomData.event ↔
+      event = candidate.event ∨ event ∈ chosen.map RiskAtomData.event := by
+  cases found : chosen.find? (fun atom => atom.event == candidate.event) with
+  | none => simp [insertRisk, found]
+  | some previous =>
+    by_cases keep : preferredRisk previous candidate = true
+    · have same : previous.event = candidate.event :=
+        beq_iff_eq.mp (List.find?_some (p := fun atom : RiskAtomData => atom.event == candidate.event) found)
+      have present : candidate.event ∈ chosen.map RiskAtomData.event :=
+        List.mem_map.mpr ⟨previous, List.mem_of_find?_eq_some found, same⟩
+      simp only [insertRisk, found, if_pos keep]
+      exact ⟨Or.inr, fun h => h.elim (fun eq => by simpa only [eq] using present) id⟩
+    · simp only [insertRisk, found, if_neg keep, List.map_cons, List.mem_cons]
+      constructor
+      · rintro (same | retained)
+        · exact Or.inl same
+        · obtain ⟨atom, member, exactEvent⟩ := List.mem_map.mp retained
+          exact Or.inr (List.mem_map.mpr ⟨atom, (List.mem_filter.mp member).1, exactEvent⟩)
+      · rintro (same | present)
+        · exact Or.inl same
+        · by_cases same : event = candidate.event
+          · exact Or.inl same
+          · obtain ⟨atom, member, exactEvent⟩ := List.mem_map.mp present
+            exact Or.inr (List.mem_map.mpr ⟨atom,
+              List.mem_filter.mpr ⟨member, by simpa [exactEvent] using same⟩, exactEvent⟩)
+
+private theorem foldedRisk_event_mem (atoms chosen : List RiskAtomData) (event : TypedRef "event") :
+    event ∈ (atoms.foldl insertRisk chosen).map RiskAtomData.event ↔
+      event ∈ chosen.map RiskAtomData.event ∨ event ∈ atoms.map RiskAtomData.event := by
+  induction atoms generalizing chosen with
+  | nil => simp
+  | cons first rest ih =>
+    rw [List.foldl_cons, ih, insertRisk_event_mem, List.map_cons, List.mem_cons]
+    tauto
+
+/-- Deduplication preserves exactly the event identities in the source roster. -/
+theorem chooseRiskAtoms_events (atoms : List RiskAtomData) (event : TypedRef "event") :
+    event ∈ (chooseRiskAtoms atoms).map RiskAtomData.event ↔ event ∈ atoms.map RiskAtomData.event := by
+  simpa [chooseRiskAtoms] using foldedRisk_event_mem atoms [] event
+
 /- Every declared bound is validated. Only the deterministic minimum bound for
    each event is needed by the union proof and therefore contributes hypotheses. -/
 def witnessActivePremises (entries : List Graph.Entry) (witness : RuleWitness) : Option (List (TypedRef "certificate")) :=
