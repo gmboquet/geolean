@@ -2443,8 +2443,12 @@ formal consumers and preserve original theorem statements and provenance.
   Reopen the canonical ideal claim, native probabilities and separate
   complete shot ledger under its registered independent reference.
 - `GL-W44-LANG01-FRONTIER-CHANGE-09` uses FRONTIER-CHANGE-02 through
-  FRONTIER-CHANGE-06 and FRONTIER-CHANGE-08. Record exact primary and
-  independent original fixtures for all admitted method families.
+  FRONTIER-CHANGE-06 and FRONTIER-CHANGE-08. Twenty-three exact original
+  pairs replay inference, derivative, relation, horizon, schedule and
+  ideal instrument reference calculations.
+- `GL-W44-LANG01-FRONTIER-CHANGE-10` uses FRONTIER-CHANGE-09. Run typed
+  original controls for wrong target, stale reference, scope, authority,
+  physical preparation reuse and lost shot outcomes.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

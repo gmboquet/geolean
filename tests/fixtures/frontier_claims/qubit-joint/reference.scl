@@ -1,0 +1,11 @@
+language "1.0";
+module Frontier.Qubit version "1";
+
+claim joint {
+  initial = density(["1/1", "0/1", "0/1", "0/1"]);
+  operations = [select_plus(["1/1", "0/1", "0/1"])];
+  observable = ["0/1", "0/1", "1/1"];
+  outcome = "plus";
+  scope = "joint";
+  equals = "1/4";
+}

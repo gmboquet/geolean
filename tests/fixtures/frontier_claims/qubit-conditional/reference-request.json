@@ -1,0 +1,99 @@
+{
+  "format": "geolean-ideal-qubit-request/1",
+  "candidate": {
+    "sha256": "sha256:acdb7502b317d3d7a20647286f44585df450291139adcc3051661a3bf22065cb",
+    "bytes": 117
+  },
+  "instrument": {
+    "sha256": "sha256:0880af5ce3013f085066e9e0ce4c5b1ee98e310c6f69243cb4c864df96d4f760",
+    "bytes": 143
+  },
+  "outcome_meaning": {
+    "sha256": "sha256:bb83e54ded629e2d4392e595c8cac5ff5ee02c9d9cf9a760e2109e6de5b5292b",
+    "bytes": 141
+  },
+  "claim_original": {
+    "sha256": "sha256:b3f141784dce71e9a30f256ffefb8016601d08a3f02eea552a85a1af77ca7c3e",
+    "bytes": 279
+  },
+  "claim": {
+    "initial": {
+      "kind": "density",
+      "value": [
+        "1/1",
+        "0/1",
+        "0/1",
+        "0/1"
+      ]
+    },
+    "module": "Frontier.Qubit",
+    "name": "conditional",
+    "operations": [
+      {
+        "kind": "select_plus",
+        "value": [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      }
+    ],
+    "observable": [
+      "0/1",
+      "0/1",
+      "1/1"
+    ],
+    "plus": true,
+    "scope": "conditional",
+    "equals": "1/2"
+  },
+  "plan": {
+    "preparation_policy": {
+      "sha256": "sha256:a01b0a34e2edffebf6b922c70f492b51f60aed48849d604b9abe4a98f9eebf9f",
+      "bytes": 157
+    },
+    "design": "fresh_preparations",
+    "slots": [
+      {
+        "original": {
+          "sha256": "sha256:dfade7bd7fd9d7713750011d9af84ee6c20430bcb607e85834cf4561dc8864fe",
+          "bytes": 194
+        },
+        "preparation": {
+          "sha256": "sha256:0dec868e3fe571f2c03feda7ee97bf22edcdcd52580ff41d3e451af4136bbc87",
+          "bytes": 121
+        }
+      },
+      {
+        "original": {
+          "sha256": "sha256:a61f7aaab59c784d45a8d616c1a54d134592b5ac167c2c3e507bf99623221377",
+          "bytes": 194
+        },
+        "preparation": {
+          "sha256": "sha256:ddc1bcd3ff79f110e43057133204820e0787303cf1ef2ef39d28925c570684ec",
+          "bytes": 121
+        }
+      },
+      {
+        "original": {
+          "sha256": "sha256:32dacab3e4f1edb286d723c5d99d2a3226e875d460f891d7af5c03e9120d8bf3",
+          "bytes": 194
+        },
+        "preparation": {
+          "sha256": "sha256:1369b74070ac0d65263c78c19bbc788016c5af5ef7f0c83cdd1848443cea6352",
+          "bytes": 121
+        }
+      },
+      {
+        "original": {
+          "sha256": "sha256:e3fc0dc720c06c574dcf19fc917525569c06bba2f1245acdf7aa8182780467c5",
+          "bytes": 194
+        },
+        "preparation": {
+          "sha256": "sha256:567ee0e4d1545fe1f231de86538dadf29b8cff8d152c38dd150f0fdac314ce22",
+          "bytes": 121
+        }
+      }
+    ]
+  }
+}
