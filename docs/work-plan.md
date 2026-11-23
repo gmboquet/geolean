@@ -2359,8 +2359,11 @@ formal consumers and preserve original theorem statements and provenance.
   admissible nuisance law preserves exact local tail arithmetic and the
   complete registered union with once-charged event risk.
 - `GL-W44-LANG01-DISCOVERY-CHANGE-03` uses DISCOVERY-CHANGE-01 and
-  DISCOVERY-CHANGE-02. Separate anticipated detection, observed
-  calibrated significance, and original acquisition authority.
+  DISCOVERY-CHANGE-02. Expected detection, observed calibrated signal
+  and independent acquisition have distinct native evidence.
+- `GL-W44-LANG01-DISCOVERY-CHANGE-04` uses DISCOVERY-CHANGE-01,
+  DISCOVERY-CHANGE-03 and INFERENCE-CHANGE-05. Prove independently
+  selected entity identification or retain the compatible rival.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that

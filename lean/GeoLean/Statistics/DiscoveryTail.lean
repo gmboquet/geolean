@@ -30,18 +30,26 @@ structure TailEstimate where
   numericError : ℚ
   deriving DecidableEq
 
+def probabilityBand (estimate error : ℚ) : Band :=
+  ⟨max 0 (estimate - error), min 1 (estimate + error)⟩
+
+theorem probability_band_encloses {Ω : Type*} [MeasurableSpace Ω] (law : Measure Ω)
+    [IsProbabilityMeasure law] (event : Set Ω) (estimate error : ℚ)
+    (enclosed : |law.real event - (estimate : ℝ)| ≤ (error : ℝ)) :
+    (probabilityBand estimate error).Contains (law.real event) := by
+  obtain ⟨lower, upper⟩ := abs_le.mp enclosed
+  simp only [Band.Contains, probabilityBand, Rat.cast_max, Rat.cast_min, Rat.cast_zero, Rat.cast_one,
+    Rat.cast_sub, Rat.cast_add]
+  exact ⟨max_le measureReal_nonneg (by linarith), le_min measureReal_le_one (by linarith)⟩
+
 def TailEstimate.band (estimate : TailEstimate) : Band :=
-  ⟨max 0 (estimate.estimatedProbability - estimate.numericError),
-    min 1 (estimate.estimatedProbability + estimate.numericError)⟩
+  probabilityBand estimate.estimatedProbability estimate.numericError
 
 theorem TailEstimate.encloses {Ω : Type*} [MeasurableSpace Ω] (law : Measure Ω)
     [IsProbabilityMeasure law] (event : Set Ω) (estimate : TailEstimate)
     (error : |law.real event - (estimate.estimatedProbability : ℝ)| ≤ (estimate.numericError : ℝ)) :
-    estimate.band.Contains (law.real event) := by
-  obtain ⟨lower, upper⟩ := abs_le.mp error
-  simp only [Band.Contains, TailEstimate.band, Rat.cast_max, Rat.cast_min, Rat.cast_zero, Rat.cast_one,
-    Rat.cast_sub, Rat.cast_add]
-  exact ⟨max_le measureReal_nonneg (by linarith), le_min measureReal_le_one (by linarith)⟩
+    estimate.band.Contains (law.real event) :=
+  probability_band_encloses law event estimate.estimatedProbability estimate.numericError error
 
 structure TailReport (request : Declaration) (run : Run) where
   valid_request : request.Valid

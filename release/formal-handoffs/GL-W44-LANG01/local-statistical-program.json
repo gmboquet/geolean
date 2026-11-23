@@ -2,11 +2,59 @@
   "continuation": {
     "depends_on": [
       "GL-W44-LANG01-DISCOVERY-CHANGE-01",
+      "GL-W44-LANG01-DISCOVERY-CHANGE-03",
+      "GL-W44-LANG01-INFERENCE-CHANGE-05"
+    ],
+    "exit_evidence": "An entity conclusion supplies a compatible example and equality of entity identities across the full interpreted class. A compatible rival refutes identification even if statistical significance stands.",
+    "procedure": "Name the independently selected compatible model class and observed signal. Require a separate identification warrant preserving every compatible rival.",
+    "source": "lean/GeoLean/Statistics/DiscoveryIdentification.lean",
+    "task": "GL-W44-LANG01-DISCOVERY-CHANGE-04"
+  },
+  "discovery_expected_observed_and_acquisition": {
+    "audit": {
+      "GeoLean.Statistics.DiscoverySignificance.ExpectedPerformance.anticipated_detection": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DiscoverySignificance.ExpectedPerformance.cannot_substitute_observed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DiscoverySignificance.ObservationOrigin.acquisition_authority_has_its_own_witness": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DiscoverySignificance.ObservedSignificance.conditional_null_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "7ab7edcee55e2fe06fcd43047b6aedc0f8f3fcbb",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W44DiscoveryEvidenceAuthority.olean PROJECT/lean/GeoLean/Statistics/DiscoveryEvidenceAuthority.lean",
+    "compiled_object_sha256": "sha256:ca520945f8c2dc0825bcaab9d5f38c554d55690d8479dba13a8cb340b15c3c4d",
+    "depends_on": [
+      "GL-W44-LANG01-DISCOVERY-CHANGE-01",
       "GL-W44-LANG01-DISCOVERY-CHANGE-02"
     ],
-    "exit_evidence": "Original expected and observed conclusions use distinct mathematical laws and input authorities, and any observed significance selects an exact originally crossed calibrated event.",
-    "procedure": "Separate exact anticipated detection under the adopted alternative from original observed statistic and calibrated null tail. Bind independently acquired evidence to its separate provenance and keep archival analysis as its own authority.",
     "source": "lean/GeoLean/Statistics/DiscoveryEvidenceAuthority.lean",
+    "source_sha256": "sha256:23fd7b710aaf0264b6394c362520566c6a072defa3c1e8db5df7fe152e44558b",
+    "statement": "Expected detection is an interval under its selected alternative law, design and simulator. Observed significance requires the original successful threshold crossing and the chosen local or whole-search null bound at the registered level. An archived statistical replay and independently reviewed acquisition have distinct native types. The actual measurements, custody and independent review remain original authentication premises.",
     "task": "GL-W44-LANG01-DISCOVERY-CHANGE-03"
   },
   "discovery_frozen_hypotheses_and_roster": {
@@ -171,7 +219,8 @@
       {
         "depends_on": [
           "GL-W44-LANG01-DISCOVERY-CHANGE-01",
-          "GL-W44-LANG01-INFERENCE-CHANGE-05"
+          "GL-W44-LANG01-INFERENCE-CHANGE-05",
+          "GL-W44-LANG01-DISCOVERY-CHANGE-03"
         ],
         "execute": "Bind exact entity identity to a nonempty admissible competing model class, selected observations and a separate discriminating warrant. Prove unique entity identification only when every compatible alternative yields the same identity.",
         "exit": "Observed anomalous tail evidence alone cannot produce identity. A compatible rival with the same observables is an explicit identifying counterexample.",
