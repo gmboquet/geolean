@@ -39,6 +39,7 @@ import GeoLean.RecordedRun
 import GeoLean.General.ScientificTypes
 import GeoLean.General.SourceCorrespondence
 import GeoLean.Scientific.VariationalTargetSource
+import GeoLean.Scientific.VariationalTransportSource
 import GeoLean.General.SolverCertificates
 import GeoLean.General.SolverSource
 import GeoLean.General.SolverReplay

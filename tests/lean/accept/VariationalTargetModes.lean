@@ -1,4 +1,4 @@
-import GeoLean.Scientific.VariationalTargetSource
+import GeoLean.Scientific.VariationalTransportSource
 
 namespace GeoLean.VariationalTargetFixture
 open GeoLean.General GeoLean.General.ScientificTypeSource GeoLean.FEM.Variational
@@ -257,6 +257,156 @@ theorem world_without_independent_check_cannot_qualify :
       observedRealization (fun _ _ _ => False) :=
   fun checked => checked.witness_checked
 
+private def scopedModel (source : SourceIndex) (label : String) : Model :=
+  let frame : CoordinateFrame := ⟨⟨label ++ "-frame", 0⟩, "root-frame", 1⟩
+  let domain : Domain := ⟨⟨label ++ "-domain", 0⟩, frame, label ++ "-region", .none⟩
+  let boundary : Boundary := ⟨⟨label ++ "-boundary", 0⟩, domain, ["wall"]⟩
+  let space : ScientificSpace := ⟨⟨label ++ "-space", 0⟩, 1, {}, frame, domain, boundary, by decide⟩
+  let law : ProbabilityLaw := ⟨⟨label ++ "-law", 0⟩, "finite", space, space⟩
+  ⟨source, space, law, boundary, [], []⟩
+
+private def originScope := scopedModel modelSource "origin"
+private def destinationScope := scopedModel ⟨"transported-zero-model", 0⟩ "destination"
+
+private def resolveTransportModel (name : String) : Option SourceIndex :=
+  if name = "zero-model" then some originScope.source
+  else if name = "transported-model" then some destinationScope.source else none
+
+private def copyReference (role : ModelTransportRole) (name : String) : String :=
+  if name = (role.reference originScope).digest then (role.reference destinationScope).digest else name
+
+private def selectedReferenceMaps : Transport originScope destinationScope :=
+  (Transport.check originScope destinationScope (copyReference .frame) (copyReference .domain)
+      (copyReference .law) (copyReference .boundary)).get (by decide +kernel)
+
+private def approveTransport (role : ModelTransportRole) (name : String)
+    (first second : SourceIndex) : Bool :=
+  decide (name = role.field ++ "-witness" ∧ first = role.reference originScope ∧
+    second = role.reference destinationScope)
+
+private def transportBytes := bytes (include_str "../../fixtures/variational_transport/transport.json")
+private def transportRequestBytes := bytes (include_str "../../fixtures/variational_transport/transport-request.json")
+private def transportSource : SourceIndex :=
+  ⟨"sha256:f51f14643604baaceb3fe2f70f53efbe0cf13aaba52b2896f92cfe79d727b54e", transportBytes.length⟩
+private def transportRequest : ChartRequest :=
+  ⟨"scientific-declaration", "sha256:d1c69ca0eb72f7e8a490be36eb7c3234027db7bba07b8a9ea07105d03714848a",
+    "mathematical", [], transportSource.digest⟩
+private def transportWitnesses : List (String × String) :=
+  [("boundary", "boundary-witness"), ("dimension", "equal"), ("domain", "domain-witness"),
+    ("frame", "frame-witness"), ("law", "law-witness")]
+private def transportDeclaration : TransportDeclaration :=
+  ⟨"transport-original", "zero-model", "transported-model", transportWitnesses⟩
+private def originalTransport :
+    OriginalTransportCertificate transportBytes transportRequestBytes limits transportSource.digest
+      transportDeclaration transportRequest :=
+  ⟨by decide +kernel, by decide +kernel⟩
+
+private def checkedOriginalTransport :=
+  originalTransport.checkModels transportSource transportRequest.target resolveTransportModel
+    selectedReferenceMaps approveTransport
+
+theorem original_model_transport_selects_all_witnesses : checkedOriginalTransport.isSome = true := by decide +kernel
+
+private def approvedStateMap (source : SourceIndex) (role : ModelTransportRole) (name : String)
+    (first second : SourceIndex) (map : ℝ ≃L[ℝ] ℝ) : Prop :=
+  source = transportSource ∧ approveTransport role name first second = true ∧
+    map = ContinuousLinearEquiv.refl ℝ ℝ
+
+private theorem actual_map_matches_roles (role : ModelTransportRole) (name : String)
+    (_selected : transportDeclaration.witness.lookup role.field = some name)
+    (approved : approveTransport role name (role.reference originScope) (role.reference destinationScope) = true) :
+    approvedStateMap transportSource role name (role.reference originScope) (role.reference destinationScope)
+      checkedTransport.map :=
+  ⟨rfl, approved, rfl⟩
+
+private def destinationBytes := bytes (include_str "../../fixtures/variational_transport/destination-target.json")
+private def destinationRequestBytes :=
+  bytes (include_str "../../fixtures/variational_transport/destination-target-request.json")
+private def destinationSource : SourceIndex :=
+  ⟨"sha256:25152ecd47a071b0fe4349d5ad7c0eeeeb8f55a464c32c9de571b097890694a9", destinationBytes.length⟩
+private def destinationRequest : ChartRequest :=
+  ⟨"scientific-declaration", "sha256:e7d9d162dc5fed73d707e9e174168b6b1a2b9ca4e87d7658cfe676825cb269bf",
+    "mathematical", [], destinationSource.digest⟩
+private def destinationDeclaration : TargetDeclaration :=
+  ⟨"doubled-output", "transported-model", [0, 0, 0, 0, 0, 0, 0], "set-valued",
+    "transported-zero-state", none, by decide, by decide⟩
+private def originalDestination :
+    OriginalTargetCertificate destinationBytes destinationRequestBytes limits destinationSource.digest
+      destinationDeclaration destinationRequest :=
+  ⟨by decide +kernel, by decide +kernel⟩
+
+private noncomputable def transportedSelection :=
+  selectedSetTarget.transportOutput checkedTransport destinationSource doubledOutput doubleValue
+    doubling_matches_output doubling_injective
+
+private noncomputable def destinationWitness : VariationalTargetWitness destinationModel doubledOutput :=
+  ⟨"transported-zero-state", none, transportedSelection.mode, transportedSelection.mode_valid⟩
+
+theorem original_transport_reaches_exact_destination_target :
+    originalDestination.resolveVariational destinationSource destinationRequest.target
+        resolveTransportModel {} destinationWitness = some transportedSelection ∧
+      transportedSelection.mode = selectedSetTarget.mode ∧
+      transportedSelection.values = doubleValue '' selectedSetTarget.values ∧
+      (2 : ℝ) ∈ transportedSelection.values := by
+  have bound := checkedOriginalTransport.get original_model_transport_selects_all_witnesses
+  have image := bound.transportTarget_exact rfl rfl selectedSetTarget checkedTransport
+    actual_map_matches_roles destinationSource doubledOutput doubleValue doubling_matches_output doubling_injective
+  obtain ⟨_, _, _, _, _, mode, values⟩ := image
+  refine ⟨?_, mode, values, ?_⟩
+  · unfold OriginalTargetCertificate.resolveVariational
+    exact if_pos (by decide +kernel)
+  · change (2 : ℝ) ∈
+      (selectedSetTarget.transportOutput checkedTransport destinationSource doubledOutput doubleValue
+        doubling_matches_output doubling_injective).values
+    rw [values]
+    exact ⟨1, realized 1, by norm_num [doubleValue]⟩
+
+private def foreignLawBytes := bytes (include_str "../../fixtures/variational_transport/foreign-law.json")
+private def foreignLawRequestBytes := bytes (include_str "../../fixtures/variational_transport/foreign-law-request.json")
+private def foreignLawSource : SourceIndex :=
+  ⟨"sha256:3e905c53358387be066849825a8530cf905daea7b32630c24ee9950fc218b89d", foreignLawBytes.length⟩
+private def foreignLawRequest : ChartRequest :=
+  ⟨"scientific-declaration", "sha256:ca1770d0e681f1ce021af4ba1bf16ba691ddf21ae1fca9bf8cec7ae5c549fc0b",
+    "mathematical", [], foreignLawSource.digest⟩
+private def foreignLawDeclaration : TransportDeclaration :=
+  let changed := transportWitnesses.map (fun pair => (pair.1, if pair.1 = "law" then "foreign-law" else pair.2))
+  {transportDeclaration with witness := changed}
+private def originalForeignLaw :
+    OriginalTransportCertificate foreignLawBytes foreignLawRequestBytes limits foreignLawSource.digest
+      foreignLawDeclaration foreignLawRequest :=
+  ⟨by decide +kernel, by decide +kernel⟩
+
+theorem original_transport_refuses_foreign_law :
+    (originalForeignLaw.checkModels foreignLawSource foreignLawRequest.target resolveTransportModel
+      selectedReferenceMaps approveTransport).isNone = true := by
+  decide +kernel
+
+theorem original_transport_refuses_foreign_destination :
+    (originalTransport.checkModels transportSource transportRequest.target (fun _ => some originScope.source)
+      selectedReferenceMaps approveTransport).isNone = true := by
+  decide +kernel
+
+theorem original_transport_refuses_unapproved_boundary :
+    (originalTransport.checkModels transportSource transportRequest.target resolveTransportModel selectedReferenceMaps
+      (fun role name first second => decide (role ≠ .boundary) && approveTransport role name first second)).isNone = true := by
+  decide +kernel
+
+private noncomputable def foreignStateTransport :
+    GeoLean.Scientific.VariationalTransport.Transport zeroModel.problem destinationModel.problem where
+  map := ContinuousLinearEquiv.neg ℝ
+  formScale := 1
+  nonzero := one_ne_zero
+  form := by intro u v; simp [zeroModel, destinationModel]
+  load := by intro v; simp [zeroModel, destinationModel]
+
+theorem original_transport_refuses_foreign_state_map :
+    ¬ approvedStateMap transportSource .frame "frame-witness" (ModelTransportRole.frame.reference originScope)
+      (ModelTransportRole.frame.reference destinationScope) foreignStateTransport.map := by
+  intro approved
+  have atOne := congrArg (fun (map : ℝ ≃L[ℝ] ℝ) => map 1) approved.2.2
+  have impossible : (-1 : ℝ) = 1 := by simpa [foreignStateTransport] using atOne
+  linarith
+
 #print axioms zero_model_target_is_set_valued
 #print axioms inconsistent_model_cannot_have_target
 #print axioms inhabited_world_realizes_target
@@ -273,4 +423,10 @@ theorem world_without_independent_check_cannot_qualify :
 #print axioms original_world_reaches_selected_set_target
 #print axioms default_math_world_cannot_qualify
 #print axioms world_without_independent_check_cannot_qualify
+#print axioms original_model_transport_selects_all_witnesses
+#print axioms original_transport_reaches_exact_destination_target
+#print axioms original_transport_refuses_foreign_law
+#print axioms original_transport_refuses_foreign_destination
+#print axioms original_transport_refuses_unapproved_boundary
+#print axioms original_transport_refuses_foreign_state_map
 end GeoLean.VariationalTargetFixture

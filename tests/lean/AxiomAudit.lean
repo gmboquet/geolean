@@ -4,6 +4,7 @@ import GeoLean.Semantics
 import GeoLean.General.ScientificTypes
 import GeoLean.General.SourceCorrespondence
 import GeoLean.Scientific.VariationalTargetSource
+import GeoLean.Scientific.VariationalTransportSource
 import GeoLean.Wire.CanonicalSource
 import GeoLean.Wire.DocumentLimits
 import GeoLean.Statistics.E2ETrajectoryReadout
@@ -142,6 +143,9 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.General.ScientificTypeSource.OriginalWorldCertificate.RealizesVariational.assumptions_nonempty
 #print axioms GeoLean.General.ScientificTypeSource.OriginalWorldCertificate.RealizesVariational.reachesTarget
 #print axioms GeoLean.General.ScientificTypeSource.OriginalWorldCertificate.RealizesVariational.reachesOriginalTarget
+#print axioms GeoLean.General.ScientificTypeSource.OriginalTransportCertificate.checkModels_accepts
+#print axioms GeoLean.General.ScientificTypeSource.OriginalTransportCertificate.CheckedModels.witness_exact
+#print axioms GeoLean.General.ScientificTypeSource.OriginalTransportCertificate.CheckedModels.transportTarget_exact
 #print axioms GeoLean.General.report_denotation
 #print axioms GeoLean.General.migration_preserves_authority
 #print axioms GeoLean.General.migration_preserves_assumptions
