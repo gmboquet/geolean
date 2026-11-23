@@ -56,12 +56,12 @@
   },
   "continuation": {
     "depends_on": [
-      "GL-W46-RSI03-CHANGE-08"
+      "GL-W46-RSI03-CHANGE-09"
     ],
-    "exit_evidence": "Candidate-specific typed original calibration, including explicit model-conditional or deterministic residual interpretation.",
-    "procedure": "Open each original calibrated pair basis selected on the registered patch. Match datum, scope, resolution and equal loadings, exact same-law covariance and separate signed residual warrant before releasing measurements.",
-    "source": "lean/GeoLean/Validation/CoDatumFloodCalibration.lean",
-    "task": "GL-W46-RSI03-CHANGE-09"
+    "exit_evidence": "An admitted, exact held-out role roster suitable for a later signed release without observation bytes.",
+    "procedure": "Open the selected prospective survey partition. Match exact patch/role assignments and fixed observation keys, exclude previously used source identities, and retain any legitimate shared preregistered roles.",
+    "source": "lean/GeoLean/Validation/CoDatumFloodPartition.lean",
+    "task": "GL-W46-RSI03-CHANGE-10"
   },
   "domain_extent": {
     "audit": {
@@ -141,6 +141,29 @@
     "source_sha256": "sha256:0cb5ed9702f28abe4d8fdfea0cb49ed4ec5380d28b60ab09bbb3fc99e49f6a69",
     "statement": "The original observed run records exactly the preregistered plan and physical scope, and the selected original implementation, environment, input, workload, observer receipt and output. The checked original adoption precedes measured execution, and the output source is separate.",
     "task": "GL-W46-RSI03-CHANGE-08"
+  },
+  "paired_calibration_originals": {
+    "audit": {
+      "GeoLean.Validation.CoDatumFloodObservation.CheckedCalibration.originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "bb3ef8540e36e559c1219255c8b566f6b3cc52f0",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CoDatumFloodCalibration.olean PROJECT/lean/GeoLean/Validation/CoDatumFloodCalibration.lean",
+    "compiled_object_sha256": "sha256:cdc9544d2b5247d5cf85feef8a5cbf8820b7110b8d131e4f87c5473c6b8b5c58",
+    "depends_on": [
+      "GL-W46-RSI03-CHANGE-08"
+    ],
+    "source": "lean/GeoLean/Validation/CoDatumFloodCalibration.lean",
+    "source_sha256": "sha256:02ceb3382b75d55e6420565299ee7903c963ab7c418beed07b81bff4518b4584",
+    "statement": "The named original patch calibration binds both instrument originals, signed datum loading, original covariance and law, and a distinct signed contrast error warrant. It refuses unequal datum loading, wrong support or resolution, future bases, a foreign law and invalid error bounds.",
+    "task": "GL-W46-RSI03-CHANGE-09"
   },
   "prospective_survey_scope": {
     "audit": {

@@ -2999,9 +2999,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI03-CHANGE-08` uses GL-W46-RSI03-CHANGE-07. The original
   measured hydraulic run matches the published prospective scope and
   recorded implementation, input, workload, receipt and output roots.
-- `GL-W46-RSI03-CHANGE-09` uses GL-W46-RSI03-CHANGE-08. Verify each
-  registered original pair calibration, datum loading, covariance and
-  signed contrast-error warrant before opening its readings.
+- `GL-W46-RSI03-CHANGE-09` uses GL-W46-RSI03-CHANGE-08. The patch
+  basis binds both instruments, equal datum loading, the original matrix
+  and law, and a separate signed residual warrant.
+- `GL-W46-RSI03-CHANGE-10` uses GL-W46-RSI03-CHANGE-09. Match the
+  exact held-out patch and observation roster against the prospective
+  partition and exclude previously used originals.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
