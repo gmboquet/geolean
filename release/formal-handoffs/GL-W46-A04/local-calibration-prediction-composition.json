@@ -1,11 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-A04-SCOPE"
+      "GL-W46-A04-CHANGE-01"
     ],
-    "exit_evidence": "Named paired contrast and full correlated variance theorem under finite second moments.",
-    "procedure": "Use one common random bias and the two measured residuals on the same probability space. Prove the signed contrast identity and exact variance including covariance between both residuals and their cross terms with the shared bias.",
-    "task": "GL-W46-A04-CHANGE-01"
+    "exit_evidence": "A conditional composed coverage theorem that uses a source-indexed joint union and an explicit independent physical error premise.",
+    "procedure": "Apply the composed error on the exact same selected joint law. Distinguish original empirical calibration, contrast and held-out eligibility failure events, and independently supply a deterministic physical discrepancy radius. Derive a scoped simultaneous error and eligibility bound.",
+    "source": "lean/GeoLean/Validation/CalibratedPredictionRisk.lean",
+    "task": "GL-W46-A04-CHANGE-02"
   },
   "format": "geolean-local-development-handoff/1",
   "scope": {
@@ -23,6 +24,56 @@
       "Separate measured risk, accepted covariance interpretation on the same law, physical transfer warrant and an independently authorized real negative-control original."
     ],
     "target": "The paired prediction-minus-calibration discrepancy under one selected joint law, with the exact shared systematic and residual correlation contributions."
+  },
+  "shared_bias_joint_variance": {
+    "audit": {
+      "GeoLean.Validation.CalibratedPredictionComposition.Errors.cancel_equal_loadings": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibratedPredictionComposition.Errors.contrast_eq": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibratedPredictionComposition.Errors.contrast_variance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibratedPredictionComposition.Errors.variance_equal_loadings": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "a3c522af0d74160cc0ec3c887365c665a039c1a7",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46CalibratedPredictionComposition.olean PROJECT/lean/GeoLean/Validation/CalibratedPredictionComposition.lean",
+    "compiled_object_sha256": "sha256:15b9e1284affbd0c84a3f5f375ebac82d8eeb5eda8b70ef289768e114faf9aaa",
+    "depends_on": [
+      "GL-W46-A04-SCOPE"
+    ],
+    "source": "lean/GeoLean/Validation/CalibratedPredictionComposition.lean",
+    "source_sha256": "sha256:b15cea80ef12754d11f4b07dc21b1ad05e5b2cfd9818210d1ca990e6a28de67b",
+    "statement": "The calibrated and predicted residuals retain the same draw of shared bias with two signed loadings. The paired contrast variance keeps their covariance and both cross terms involving bias. Equal loadings cancel the common bias exactly while retaining residual correlation.",
+    "task": "GL-W46-A04-CHANGE-01"
   },
   "task": "GL-W46-A04-SCOPE"
 }

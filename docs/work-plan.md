@@ -2840,9 +2840,12 @@ formal consumers and preserve original theorem statements and provenance.
   discrepancy under one joint law. Original shared bias, correlation,
   prospective selection and held-out partitions remain explicit.
   [Development handoff](../release/formal-handoffs/GL-W46-A04/local-calibration-prediction-composition.json)
-- `GL-W46-A04-CHANGE-01` uses GL-W46-A04-SCOPE. Derive the exact
-  paired contrast and variance with separate signed bias loadings and
-  all covariance terms under finite second moments.
+- `GL-W46-A04-CHANGE-01` uses GL-W46-A04-SCOPE. The paired variance
+  keeps the residual covariance and both bias cross terms. Equal loadings
+  cancel the bias on the same draw.
+- `GL-W46-A04-CHANGE-02` uses GL-W46-A04-CHANGE-01. Compose empirical
+  calibration, contrast and eligibility on the same selected joint law
+  with an explicit independently justified physical discrepancy bound.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
