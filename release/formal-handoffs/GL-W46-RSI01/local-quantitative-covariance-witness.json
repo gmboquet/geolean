@@ -1,12 +1,62 @@
 {
-  "continuation": {
+  "checked_factorization_and_real_semantics": {
+    "audit": {
+      "GeoLean.Validation.QuantitativeValidationSource.CheckedCovariance.math_meaning": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.QuantitativeValidationSource.covariance_nonnegative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.QuantitativeValidationSource.covariance_null_direction": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.QuantitativeValidationSource.covariance_positive": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "b016ac7e7a19b73236b83633b7ba61815a80bbee",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46QuantitativeValidationSource.olean PROJECT/lean/GeoLean/Validation/QuantitativeValidationSource.lean",
+    "compiled_object_sha256": "sha256:585ce380dd1e3f50e7203541d768ebb111a3e888c6ae1b4eacf128468454a57b",
     "depends_on": [
       "GL-W46-RSI01-CHANGE-01"
     ],
-    "exit_evidence": "A checked factor and classification object with a real positive semidefinite or positive-definite theorem.",
-    "procedure": "Independently compare the reconstructed factorization to every original covariance entry. Check nonnegative pivots, exact dimensions and unit triangular structure. Require a verified nonzero null direction if a pivot vanishes.",
     "source": "lean/GeoLean/Validation/QuantitativeValidationSource.lean",
+    "source_sha256": "sha256:ed7caa62b41e657e54da66d60726aca03dabfb43180e47da5d574fe802ae5827",
+    "statement": "Check exact square dimensions, every original matrix entry, nonnegative pivots and unit triangular factors. Positive pivots prove positive definiteness. A singular result has an exactly checked nonzero rational kernel direction. The existing parent positivity and null theorems use explicit real casts.",
     "task": "GL-W46-RSI01-CHANGE-02"
+  },
+  "continuation": {
+    "depends_on": [
+      "GL-W46-RSI01-CHANGE-02"
+    ],
+    "exit_evidence": "Published original decoder derives PSD or positive-definite classification under a usable soundness guarantee.",
+    "procedure": "Wire the normal bounded covariance decoder to return a checked covariance witness for both fitted and validation measurements. Preserve the legacy matrix and definiteness projection and prove that default acceptance implies the checked mathematical meaning.",
+    "source": "lean/GeoLean/Validation/QuantitativeValidationSource.lean",
+    "task": "GL-W46-RSI01-CHANGE-03"
   },
   "exact_elimination_candidates": {
     "audit": {

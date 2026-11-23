@@ -2984,7 +2984,8 @@
     "lean/GeoLean/Validation/QuantitativeValidationSource.lean": {
       "source": "scicert/proofs/SciCert/Validation/QuantitativeValidationSource.lean",
       "upstream_sha256": "cc3ea8f9b45b2d52ca8fed6241677221c6bb4570745fe91b34cb98d19161bc03",
-      "standalone_sha256": "91d5ad9e2b151ecbdf0685abd7a94bd4866a59b41897a8985fe06d7e560ef374"
+      "standalone_sha256": "ed7caa62b41e657e54da66d60726aca03dabfb43180e47da5d574fe802ae5827",
+      "adaptation": "Verify exact covariance factors and singular null directions. Disambiguate the existing real coercions in the positivity and null-space proofs."
     },
     "lean/GeoLean/Wire/CanonicalCompleteness.lean": {
       "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalCompleteness.lean",

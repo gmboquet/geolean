@@ -2894,8 +2894,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W46-RSI01-CHANGE-01` uses GL-W46-RSI01-SCOPE. Exact rational
   elimination yields unit lower and diagonal candidates. A zero pivot uses
   triangular back substitution for its null direction.
-- `GL-W46-RSI01-CHANGE-02` uses GL-W46-RSI01-CHANGE-01. Check original
-  entries, dimensions, nonnegative pivots and a genuine null direction.
+- `GL-W46-RSI01-CHANGE-02` uses GL-W46-RSI01-CHANGE-01. The independent
+  checker verifies each matrix entry, nonnegative pivots and a nonzero
+  singular null direction over the original matrix.
+- `GL-W46-RSI01-CHANGE-03` uses GL-W46-RSI01-CHANGE-02. Wire the normal
+  quantitative decoder to the verified covariance and retain its legacy
+  projection and positive-definite or singular result.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves
   the corresponding nonempty point or set warrant from compatible
