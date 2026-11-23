@@ -2984,8 +2984,8 @@
     "lean/GeoLean/Validation/QuantitativeValidationSource.lean": {
       "source": "scicert/proofs/SciCert/Validation/QuantitativeValidationSource.lean",
       "upstream_sha256": "cc3ea8f9b45b2d52ca8fed6241677221c6bb4570745fe91b34cb98d19161bc03",
-      "standalone_sha256": "e01c9f0b3620b7a6b620c7a349fce0a261cf440b2087b01b77ed5913ce085b07",
-      "adaptation": "Verify exact covariance factors and singular null directions. Disambiguate the existing real coercions in the positivity and null-space proofs. Wire the original bounded covariance decoder through exact checked factorization and the stored null-direction witness."
+      "standalone_sha256": "8aa6a7c5f60c2c8f166ec0f4cc481bdf3c19ffa9647688746b841d50e4a608f1",
+      "adaptation": "Verify exact covariance factors and singular null directions. Disambiguate the existing real coercions in the positivity and null-space proofs. Wire the original bounded covariance decoder through exact checked factorization and the stored null-direction witness. Carry both covariance proofs through the normal measurement and complete packet decoder."
     },
     "lean/GeoLean/Wire/CanonicalCompleteness.lean": {
       "source": "scicert/proofs/semantic-bridge/canonical-json/CanonicalCompleteness.lean",

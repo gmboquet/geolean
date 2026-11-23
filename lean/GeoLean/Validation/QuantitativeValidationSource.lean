@@ -404,7 +404,8 @@ def censoring? : Value → Option Unit
   | .string "none" | .string "left" | .string "right" | .string "interval" => some ()
   | _ => none
 
-def decodeMeasurement (expected : Partition) (value : Value) : Option Measurement := do
+def decodeCheckedMeasurement (expected : Partition) (value : Value) :
+    Option {measurement : Measurement // measurement.covariance.MathMeaning} := do
   let fields ← object? ["id", "source_digest", "origin", "partition", "unit",
     "operator_digest", "covariance", "bias_groups", "censoring", "calibration_digest"] value
   let id ← nonEmptyString? (← field? fields "id")
@@ -414,11 +415,14 @@ def decodeMeasurement (expected : Partition) (value : Value) : Option Measuremen
   if partition ≠ expected then none else do
     unit? (← field? fields "unit")
     let _ ← digest? (← field? fields "operator_digest")
-    let covariance ← decodeCovariance (← field? fields "covariance")
+    let covariance ← decodeCheckedCovariance (← field? fields "covariance")
     let biasGroups ← strings? (← field? fields "bias_groups")
     censoring? (← field? fields "censoring")
     let _ ← digest? (← field? fields "calibration_digest")
-    some ⟨id, sourceDigest, origin, partition, covariance, biasGroups⟩
+    some ⟨⟨id, sourceDigest, origin, partition, covariance.2.report, biasGroups⟩, covariance.2.math_meaning⟩
+
+def decodeMeasurement (expected : Partition) (value : Value) : Option Measurement :=
+  (decodeCheckedMeasurement expected value).map Subtype.val
 
 def decodeWorld (value : Value) : Option WorldAnalysis := do
   let fields ← object? ["status", "nonvacuity_digest", "compatibility_digest"] value
@@ -453,7 +457,10 @@ def decodeReview (value : Value) : Option Review := do
   true? (← field? fields "independent")
   some ⟨← decodeReviewDecision (← field? fields "decision")⟩
 
-def decodePacket (value : Value) : Option Packet := do
+def Packet.CheckedCovariances (packet : Packet) : Prop :=
+  packet.calibration.covariance.MathMeaning ∧ packet.validation.covariance.MathMeaning
+
+def decodeCheckedPacket (value : Value) : Option {packet : Packet // packet.CheckedCovariances} := do
   let fields ← object? ["format", "protocol", "pirt", "measurements", "world_analysis",
     "discrepancy", "scope", "review"] value
   literal? "scicert-quantitative-validation/0.1" (← field? fields "format")
@@ -461,11 +468,21 @@ def decodePacket (value : Value) : Option Packet := do
   decodePirt (← field? fields "pirt")
   match ← field? fields "measurements" with
   | .array [calibration, validation] =>
-    some ⟨protocol, ← decodeMeasurement .calibration calibration,
-      ← decodeMeasurement .validation validation, ← decodeWorld (← field? fields "world_analysis"),
+    let fitted ← decodeCheckedMeasurement .calibration calibration
+    let heldOut ← decodeCheckedMeasurement .validation validation
+    let packet : Packet := ⟨protocol, fitted.val, heldOut.val, ← decodeWorld (← field? fields "world_analysis"),
       ← decodeDiscrepancy (← field? fields "discrepancy"), ← decodeScope (← field? fields "scope"),
       ← decodeReview (← field? fields "review")⟩
+    some ⟨packet, fitted.property, heldOut.property⟩
   | _ => none
+
+def decodePacket (value : Value) : Option Packet :=
+  (decodeCheckedPacket value).map Subtype.val
+
+theorem decodePacket_covariances {value : Value} {packet : Packet}
+    (accepted : decodePacket value = some packet) : packet.CheckedCovariances := by
+  obtain ⟨checked, _, exact⟩ := Option.map_eq_some_iff.mp accepted
+  exact exact ▸ checked.property
 
 def Measurement.disjointBias (calibration validation : Measurement) : Bool :=
   calibration.biasGroups.all fun group => !validation.biasGroups.contains group
@@ -485,6 +502,24 @@ unsupported extrapolation and negative discrepancy inputs. -/
 def decodeValidPacket (value : Value) : Option Packet := do
   let packet ← decodePacket value
   if packet.Valid then some packet else none
+
+theorem decodeValidPacket_covariances {value : Value} {packet : Packet}
+    (accepted : decodeValidPacket value = some packet) : packet.CheckedCovariances := by
+  obtain ⟨opened, decoded, valid⟩ := Option.bind_eq_some_iff.mp accepted
+  by_cases approved : opened.Valid
+  · simp only [approved, if_true, Option.some.injEq] at valid
+    exact valid ▸ decodePacket_covariances decoded
+  · simp [approved] at valid
+
+theorem originalPacket_checkedCovariances {bytes limits packet}
+    (accepted : Fields.decodeBytes decodeValidPacket bytes limits = some packet) :
+    ∃ source, Grammar.ByteDocument bytes source ∧ Grammar.Admissible limits bytes source ∧
+      decodeValidPacket source = some packet ∧ packet.CheckedCovariances := by
+  obtain ⟨source, original, admissible, decoded⟩ := Fields.decodeBytes_sound accepted
+  exact ⟨source, original, admissible, decoded, decodeValidPacket_covariances decoded⟩
+
+#print axioms decodePacket_covariances
+#print axioms originalPacket_checkedCovariances
 
 def decision (packet : Packet) : Decision :=
   if packet.world.status = .contradictory then .rejected
