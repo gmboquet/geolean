@@ -852,6 +852,10 @@ formal consumers and preserve original theorem statements and provenance.
   `GL-W38-A03-CHANGE-10`. The transport row includes the original
   model and witness checks and the resulting target image. The
   compiled matrix resolves 167 names across the same 21 rows.
+- `GL-W38-A04-CHANGE-43` depends on CHANGE-42 and
+  `GL-W38-A05-CHANGE-31`. The physical chart row includes the original
+  rectangle checks and the actual measure and calibrated weak-form
+  roots for both arities. The compiled matrix resolves 175 names.
 - `GL-W38-A05-SCOPE` selects the exact real coordinate map and
   measure pushforward of the checked two-axis physical chart.
   [Physical chart scope](../release/formal-handoffs/GL-W38-A05/local-physical-chart.json)
@@ -941,8 +945,26 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W38-A05-CHANGE-27` depends on CHANGE-19, CHANGE-25 and
   CHANGE-26. The scoped local audit records 26 actual chart, measure,
   derivative and weak-form declarations and the exact typed fixtures.
-  The matching installed consumer, original calibrated fields, and
-  candidate replay still gate the formal handoff.
+- `GL-W38-A05-CHANGE-28` depends on CHANGE-27. Both original chart
+  declarations and their requests check the selected domain, frame,
+  measure, gradient and diffusion references. The reported source
+  volume must equal the exact product of the original rectangle widths.
+- `GL-W38-A05-CHANGE-29` depends on CHANGE-28. The checked charts
+  transport restricted Lebesgue measure to the actual image and
+  give its volume as the source volume times the absolute determinant.
+- `GL-W38-A05-CHANGE-30` depends on CHANGE-29. An independently
+  approved calibration binds the original chart, region and actual
+  field pair. Under the checked operator and covector correspondence
+  and integrability premises, both weak-form integrals agree.
+- `GL-W38-A05-CHANGE-31` depends on CHANGE-30 and
+  `GL-W04-A01-AUDIT`. The original two- and three-axis fixtures
+  prove source and image volumes `(2, 4)` and `(6, 36)`, and
+  weak-form values `2` and `84`. The replay rejects a changed source
+  volume, foreign diffusion source or request, and absent calibration.
+  [Original physical chart replay](../release/formal-handoffs/GL-W38-A05/local-original-chart-rectangles.json)
+- `GL-W38-A05-HANDOFF` has matching W04 imports. The matching
+  installed original chart, calibrated fields and independently
+  approved physical interpretation remain open.
 - `GL-W38-SCI01-SCOPE` selects the actual real support denoted by
   an admitted axis on either side of an original temporal conversion.
   The contract is `scicert-temporal-target-conversion/0.1`.

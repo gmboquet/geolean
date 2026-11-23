@@ -1237,6 +1237,24 @@ are fixture inputs. Physical calibration and applicability still require
 independently approved originals for the selected installed pair.
 [Original transport replay](../release/formal-handoffs/GL-W38-A03/local-original-model-transport.json)
 
+### Original affine chart rectangles
+
+```sh
+"$LAKE" build +GeoLean.Scientific.PhysicalChartReplay
+"$LAKE" env lean -j 1 --tstack=65536 tests/lean/accept/PhysicalChartTransport.lean
+```
+
+The checker reopens the exact chart declaration and request, matches the
+selected domain and physical references, and compares the declared
+source volume with the original rectangle widths. The geometric proof
+gives the actual restricted Lebesgue pushforward and image volume.
+The weak-form proof takes a separate calibration for the exact chart,
+region and field pair, with actual operator and covector correspondence
+and image integrability. Both original fixtures exercise these proofs
+with locally matched fields. Installed physical applicability requires
+independently approved originals.
+[Original physical chart replay](../release/formal-handoffs/GL-W38-A05/local-original-chart-rectangles.json)
+
 ## Original composed proof programs
 
 `GeoLean.Proof.Replay.replay` reads the original `scicert-proof-program/0.5`
