@@ -3440,6 +3440,19 @@ formal consumers and preserve original theorem statements and provenance.
   changed terminal time and decoupled model controls. The candidate
   publication and its statistical consumer need the same coupled law.
   [Coupled forward projection](../release/formal-handoffs/GL-E2E-FORWARD-UQ/local-coupled-forward-projection.json)
+- `GL-E2E-FORWARD-UQ-CHANGE-05` uses `GL-E2E-FORWARD-UQ-CHANGE-04` and
+  `GL-W48-E2E01-CHANGE-06`. Decode the selected original forward report
+  and diffusion source. Require the coupled forcing transfer, match the
+  registration and original affine source, and compare the exact ordered
+  terminal rows, horizon, diffusion mean and FEM bounds with the same
+  projection used by the inverse fit. Require the published forward
+  replay before checking the original statistics and prove coverage at
+  the published values. Replay the retained scaled report through its
+  original rule, then check local coupled report bytes and reject one-field
+  changes to the law, gain, FEM packet, horizon, terminal rows and
+  observation-use flag. A released coupled publication remains required
+  for `GL-E2E-FORWARD-UQ-BIND-REQUEST` and the selected composed root.
+  [Coupled forward report evidence](../release/formal-handoffs/GL-E2E-FORWARD-UQ/local-coupled-forward-publication.json)
 - `GL-E2E-INVERSE-UQ` has a proof binding the fitted count products to
   the original observation replay. The development kernel replay verifies
   eight fit and calibration count factors across the two registered histories,

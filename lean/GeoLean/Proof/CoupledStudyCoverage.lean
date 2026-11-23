@@ -103,6 +103,7 @@ inductive Refusal where
   | historyOrder
   | first (reason : EndpointRefusal)
   | second (reason : EndpointRefusal)
+  | forwardPublication
   | statistics (reason : CoupledForwardCoverage.Refusal)
 
 def prepare (limits : Limits) (bits resultBits : ℕ) (pins : Custody) (raw : OriginalRequest)
@@ -134,17 +135,58 @@ structure Checked (limits : Limits) (bits resultBits : ℕ) (pins : Custody) (ra
   statistics : CoupledForwardCoverage.Checked statistical witness study.forward anchors
     study.inverse.result.projection.posterior identification
 
+private def replayStatistics
+    (study : Prepared limits bits resultBits pins raw witnesses statistical.execution anchors) :
+    Except Refusal (CoupledForwardCoverage.Checked statistical witness study.forward anchors
+      study.inverse.result.projection.posterior identification) :=
+  (CoupledForwardCoverage.replay statistical witness study.forward anchors
+    study.inverse.result.projection.posterior identification).mapError .statistics
+
 def replay (limits : Limits) (bits resultBits : ℕ) (pins : Custody) (raw : OriginalRequest)
     (witnesses : Witnesses) (statistical : StatisticalOriginals)
     (witness : GeoLean.RecordedRun.ConfirmationWords.Pins) (anchors : Anchors) (identification : List UInt8) :
     Except Refusal (Checked limits bits resultBits pins raw witnesses statistical witness anchors identification) := do
   let study ← prepare limits bits resultBits pins raw witnesses statistical.execution anchors
-  let statistics ← (CoupledForwardCoverage.replay statistical witness study.forward anchors
-    study.inverse.result.projection.posterior identification).mapError .statistics
-  return ⟨study, statistics⟩
+  return ⟨study, ← replayStatistics study⟩
 
-def FittedCoverage
+structure PublishedStudy (limits : Limits) (bits resultBits : ℕ) (pins : Custody) (raw : OriginalRequest)
+    (witnesses : Witnesses) (statistical : StatisticalOriginals)
+    (witness : GeoLean.RecordedRun.ConfirmationWords.Pins) (anchors : Anchors) (identification : List UInt8)
+    (forwardPins : E2EForwardPublication.Custody) (forwardRaw : PublicationOriginals) where
+  checked : Checked limits bits resultBits pins raw witnesses statistical witness anchors identification
+  sameForcing : forwardPins.packet = anchors.packet ∧ forwardPins.samplingModel = anchors.samplingModel
+  publication : Published checked.study.forward forwardPins forwardRaw
+
+/-- Require the independently selected forward publication before the
+witnessed statistical replay interprets any confirmation outcomes. -/
+def replayPublished (limits : Limits) (bits resultBits : ℕ) (pins : Custody) (raw : OriginalRequest)
+    (witnesses : Witnesses) (statistical : StatisticalOriginals)
+    (witness : GeoLean.RecordedRun.ConfirmationWords.Pins) (anchors : Anchors) (identification : List UInt8)
+    (forwardPins : E2EForwardPublication.Custody) (forwardRaw : PublicationOriginals) :
+    Except Refusal
+      (PublishedStudy limits bits resultBits pins raw witnesses statistical witness anchors identification
+        forwardPins forwardRaw) := do
+  let .isTrue sameForcing := inferInstanceAs (Decidable
+    (forwardPins.packet = anchors.packet ∧ forwardPins.samplingModel = anchors.samplingModel)) |
+    throw .forwardPublication
+  let study ← prepare limits bits resultBits pins raw witnesses statistical.execution anchors
+  let some publication := checkPublication study.forward forwardPins forwardRaw | throw .forwardPublication
+  let statistics ← replayStatistics study
+  return ⟨⟨study, statistics⟩, sameForcing, publication⟩
+
+theorem PublishedStudy.published_reference {forwardPins forwardRaw}
+    (published : PublishedStudy limits bits resultBits pins raw witnesses statistical witness anchors identification
+      forwardPins forwardRaw) :
+    published.publication.projection =
+      reference published.checked.study.forward.projection published.checked.statistics.ready.model := by
+  have model := Option.some.inj
+    (published.publication.executionModel.symm.trans published.checked.statistics.ready.modelRead)
+  exact published.publication.sameProjection.trans
+    (congrArg (reference published.checked.study.forward.projection) model)
+
+def FittedCoverageAt
     (checked : Checked limits bits resultBits pins raw witnesses statistical witness anchors identification)
+    (forward : E2EForwardPublication.Projection)
     (prior : List (String × ℚ))
     (retain : Words checked.statistics.result.fitted.design → Fin checked.statistics.result.fitted.design.params.count → Bool) :
     Prop :=
@@ -152,7 +194,6 @@ def FittedCoverage
   let ctx := inverse.inputs.context
   let histories := inverse.inputs.histories
   let counts := inverse.inputs.counts witnesses
-  let forward := CoupledForwardCoverage.reference checked.study.forward.projection checked.statistics.ready.model
   OriginalPairTrajectories ctx.bits ctx.resultBits ctx.base histories.first.trajectory histories.second.trajectory
     ctx.registration (some ctx.groups) (FEMReservoirSampling.physicalOutput ctx.packet)
     (fun roster first second left right =>
@@ -162,6 +203,13 @@ def FittedCoverage
       SharedAgePosteriorPublication.PosteriorFor histories counts prior posterior readouts ∧
       0 < SharedAgePosteriorPublication.normalizer histories counts prior readouts ∧
       SimultaneousAt checked.statistics.result forward weight left right retain)
+
+abbrev FittedCoverage
+    (checked : Checked limits bits resultBits pins raw witnesses statistical witness anchors identification)
+    (prior : List (String × ℚ))
+    (retain : Words checked.statistics.result.fitted.design → Fin checked.statistics.result.fitted.design.params.count → Bool) :
+    Prop :=
+  FittedCoverageAt checked (reference checked.study.forward.projection checked.statistics.ready.model) prior retain
 
 theorem Checked.coverage
     (checked : Checked limits bits resultBits pins raw witnesses statistical witness anchors identification)
@@ -182,7 +230,7 @@ theorem Checked.coverage
   obtain ⟨distinct, _, _, probabilities, rows, _⟩ := checked.statistics.matches
   have order : forward.firstName = fit.first ∧ forward.secondName = fit.second := by
     have sameNames := congrArg (List.map Prod.fst) rows
-    simpa [CoupledForwardCoverage.reference, Projection.rows, fittedTerminals, forward, fit] using sameNames
+    simpa [CoupledForwardCoverage.reference, reference, Projection.rows, fittedTerminals, forward, fit] using sameNames
   have firstNamed : fit.first ∈ input.histories.names := by
     have same : input.histories.first.name = fit.first := checked.study.order.1.symm.trans order.1
     rw [← same]
@@ -215,19 +263,35 @@ theorem Checked.coverage
   apply checked.statistics.coverage weight (left time).1 (left time).2 (right time).1 (right time).2
   · exact fun _ selected _ row => (posteriorWeight_in_row posteriorFor selected firstNamed row).2
   · intro slow fast member
-    simp only [CoupledForwardCoverage.reference, Projection.rows, List.map_cons, List.map_nil, List.mem_cons,
+    simp only [CoupledForwardCoverage.reference, reference, Projection.rows, List.map_cons, List.map_nil, List.mem_cons,
       List.not_mem_nil, or_false, Prod.mk.injEq] at member
     rcases member with ⟨_, rfl, rfl⟩ | ⟨wrong, _, _⟩
     · exact leftBound
     · exact (distinct (wrong.trans order.2)).elim
   · intro slow fast member
-    simp only [CoupledForwardCoverage.reference, Projection.rows, List.map_cons, List.map_nil, List.mem_cons,
+    simp only [CoupledForwardCoverage.reference, reference, Projection.rows, List.map_cons, List.map_nil, List.mem_cons,
       List.not_mem_nil, or_false, Prod.mk.injEq] at member
     rcases member with ⟨wrong, _, _⟩ | ⟨_, rfl, rfl⟩
     · exact (distinct (wrong.trans order.1).symm).elim
     · exact rightBound
 
+theorem PublishedStudy.coverage {forwardPins forwardRaw}
+    (published : PublishedStudy limits bits resultBits pins raw witnesses statistical witness anchors identification
+      forwardPins forwardRaw)
+    (retain : Words published.checked.statistics.result.fitted.design →
+      Fin published.checked.statistics.result.fitted.design.params.count → Bool) :
+    (let result := published.checked.statistics.result
+     result.published = expectedStatistics result.fitted.design result.counts ∧ (19/20 : ℚ) ≤ result.published.coverage) ∧
+    ∃ prior, let ctx := published.checked.study.inverse.inputs.context
+      likelihoodPrior ctx.bits ctx.protocol ctx.alignment = some prior ∧
+      FittedCoverageAt published.checked published.publication.projection prior retain := by
+  rw [published.published_reference]
+  obtain ⟨report, minimum, fit⟩ := published.checked.coverage retain
+  exact ⟨⟨report, minimum⟩, fit⟩
+
 #print axioms Endpoint.encloses
 #print axioms Checked.coverage
+#print axioms PublishedStudy.published_reference
+#print axioms PublishedStudy.coverage
 
 end GeoLean.Proof.CoupledStudyCoverage

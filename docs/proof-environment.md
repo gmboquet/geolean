@@ -1014,6 +1014,33 @@ released originals for both fitted histories, the compatible coupled
 statistical procedure and the other candidate branch proofs.
 [Coupled fitted coverage evidence](../release/formal-handoffs/GL-W48-E2E01/local-coupled-fitted-coverage.json)
 
+### Published coupled forward rows
+
+`GeoLean.Dynamics.E2ECoupledForwardTerminals.checkPublication` decodes the
+original diffusion source and forward report. It keeps the established
+forward report layout and checks the coupled forcing tag with scale one
+and the original registered gain. It compares the published mean, horizon,
+FEM enclosure, forcing shift and the two ordered terminal rows with the
+prospective projection. `CoupledStudyCoverage.replayPublished` requires
+this match before interpreting confirmation outcomes. Its
+`PublishedStudy.coverage` theorem applies at the values in the report.
+
+Run the retained projection command with the independently pinned
+`source-protocol.json` and `forward_uq.json` from the retained forward
+selection in a fifth-argument directory. The runner replays the historical
+report under its original scaled rule, then checks a locally encoded
+coupled report and one-field controls. The candidate replay needs a
+released forward report and statistical procedure on the same coupled
+law and the authorized graph originals.
+
+```sh
+"$LAKE" build +GeoLean.Proof.CoupledStudyCoverage
+"$LAKE" env lean -j 1 --tstack=65536 --run tests/lean/support/E2ECoupledForwardTerminalsReplay.lean \
+  "$ORIGINALS" "$ALIGNMENT_PIN" "$REGISTRATION_PIN" "$AFFINE_PIN" "$RETAINED_FORWARD"
+```
+
+[Coupled forward report evidence](../release/formal-handoffs/GL-E2E-FORWARD-UQ/local-coupled-forward-publication.json)
+
 ## Original canonical JSON bytes
 
 `GeoLean.Wire.Canonical.checkSource` parses the original bytes once and

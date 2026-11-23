@@ -41,7 +41,21 @@ private def band? (bits : Nat) (value : Value) : Option (ℚ × ℚ) := do
   guard (lower ≤ upper)
   return (lower,upper)
 
-private def readPublication (bits : Nat) (custody : Custody) (source execution : Value)
+inductive ForcingLaw where
+  | scaled
+  | coupled
+
+def ForcingLaw.tag : ForcingLaw → String
+  | .scaled => "scaled-centered-fem-forcing-to-reservoir/v1"
+  | .coupled => "shift-registered-forcing-by-candidate-offset/v1"
+
+def ForcingLaw.scale (reg : Registration) : ForcingLaw → ℚ
+  | .scaled => reg.samplingScale
+  | .coupled => 1
+
+/-- Decode the original forward report and match its forcing transfer to the
+selected law. Physical enclosures are checked by the corresponding replay. -/
+def readPublication (law : ForcingLaw) (bits : Nat) (custody : Custody) (source execution : Value)
     (reg : Registration) (names : List String) (publication : Value) : Option Projection := do
   let root ← object? ["format","protocol_digest","history_order","diffusion","reservoirs",
     "bound_semantics","observations_used_in_projection"] publication
@@ -70,7 +84,7 @@ private def readPublication (bits : Nat) (custody : Custody) (source execution :
   let forcing ← object? ["kind","registration_sha256","fem_packet_sha256","component","scale","effective_gain",
     "continuum_qoi_enclosure","shared_derivative_shift_enclosure","sampling_model_sha256"]
     (← field? terminal "registered_reservoir_forcing")
-  literal? "scaled-centered-fem-forcing-to-reservoir/v1" (← field? forcing "kind")
+  literal? law.tag (← field? forcing "kind")
   literal? custody.registration (← field? forcing "registration_sha256")
   literal? custody.packet (← field? forcing "fem_packet_sha256")
   literal? custody.samplingModel (← field? forcing "sampling_model_sha256")
@@ -79,7 +93,7 @@ private def readPublication (bits : Nat) (custody : Custody) (source execution :
   let gain ← rational? bits (← field? forcing "effective_gain")
   let continuum ← band? bits (← field? forcing "continuum_qoi_enclosure")
   let shift ← band? bits (← field? forcing "shared_derivative_shift_enclosure")
-  guard (scale = reg.samplingScale ∧ gain = scale*reg.gain)
+  guard (scale = law.scale reg ∧ gain = scale*reg.gain)
   let bounds ← object? names (← field? terminal "terminal_enclosures")
   let rows ← names.mapM fun name => do
     let row ← object? ["reservoir_slow","reservoir_fast"] (← field? bounds name)
@@ -143,7 +157,7 @@ def replay (bits : Nat) (custody : Custody) (source execution : Value)
   guard (names.length = 2 ∧ names.Nodup ∧ lo ≤ hi ∧ 0 < reg.samplingScale ∧ reg.samplingScale ≤ 1)
   guard (TimeAdmissible reservoirs.time)
   guard (reservoirs.histories.all (fun history => decide (DrivesNonnegative reg lo hi (initialMean model) history)))
-  let projection ← readPublication bits custody source execution reg names publication
+  let projection ← readPublication .scaled bits custody source execution reg names publication
   guard (projection = expected reg lo hi model reservoirs)
   return ⟨model, reservoirs, projection⟩
 
