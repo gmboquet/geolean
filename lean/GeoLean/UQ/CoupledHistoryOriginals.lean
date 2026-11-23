@@ -71,15 +71,15 @@ private def stateUnit (v : Value) : Option Measures.Unit := do
 
 private def liftStates (physical : List State) (duration : ℚ) : Option (List State) := do
   if positive : 0 < duration then
-    let main := physical.map fun s =>
+    let main : List State := physical.map fun s =>
       {s with row := s.row ++ physical.map (fun t => if s.name = t.name then 1 else 0)}
     let aux : List State := physical.map fun s =>
       {name := "@forcing/" ++ s.name, support := s.support,
        type := Measures.Ty.difference (s.type.dimension.product {time := -1}),
        initial := ⟨0,[]⟩, forcing := s.trend, row := [], scale := s.scale/duration,
        positive := div_pos s.positive positive}
-    let retained := main ++ aux
-    guard (retained.map State.name).Nodup
+    let retained : List State := main ++ aux
+    guard ((retained.map State.name).Nodup)
     return retained
   else none
 
@@ -102,7 +102,7 @@ private def interaction? (physical : List State) (v : Value) : Option (Interacti
   guard ([dim.length,dim.mass,dim.time,dim.current,dim.temperature,dim.amount,dim.luminousIntensity].all
     (fun e => decide (-127 ≤ e ∧ e ≤ 127)))
   let .object terms ← field? f "terms" | none
-  guard (terms ≠ [] ∧ (terms.map Prod.fst).Nodup ∧ terms.all (fun t => names.contains t.1))
+  guard (0 < terms.length ∧ (terms.map Prod.fst).Nodup ∧ terms.all (fun t => names.contains t.1))
   let gains ← physical.mapM fun dest => do
     match terms.lookup dest.name with
     | none => return 0
@@ -206,9 +206,10 @@ private def dynamics? (axes : List String) (v : Value) : Option Dynamics := do
         rq (← field? weight "value")
     let scale ← rq (← field? scales name)
     if h : 0 < scale then return (⟨name,support,u.type,x,force,row,scale,h,trend⟩ : State) else none
-  let interaction ←
-    if format = bilinearFormat then do return some (← interaction? states (← field? f "interaction"))
-    else pure none
+  let interaction : Option (Interaction states) ←
+    if format = bilinearFormat then
+      ((field? f "interaction").bind (interaction? states)).map some
+    else some none
   let retained ← match interaction with
     | some p => productStates axes.length p
     | none => if trending then liftStates states (finish-start) else pure states
@@ -377,7 +378,7 @@ def World.exact {n} (w : World n) : Bool :=
     w.channels.all fun c => (c.response.radius == 0) && (c.calibration.discrepancy == 0)
 
 def World.mesh {n} (w : World n) : List (ℚ × ℚ × ℚ × ℚ × ℚ) :=
-  (List.range w.steps).map fun k =>
+  (List.range w.steps).map fun (k : ℕ) =>
     (w.start + (k:ℚ)*w.h, w.start + ((k:ℚ)+1)*w.h, w.law.defect w.box w.h k,
      w.law.errors w.box w.h k, w.law.errors w.box w.h (k+1))
 

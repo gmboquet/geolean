@@ -59,10 +59,10 @@ theorem original_strict_integral {n} (hn : n = 1 ∨ n = 2) (first second : Cont
     (r : Region) (fs : List Form) (base : r.verified = true)
     (valid : (AffineEventIntegral.strictPlan r (ageLag n first second)).valid = true) :
     ((AffineEventIntegral.strictPlan r (ageLag n first second)).evaluate r fs (some (r.integral fs)) : ℝ) =
-      ∫ x in AffineRegionBounds.domain r.rows ∩ {x | first.value (clocks x : Fin n → ℝ) < second.value (clocks x)},
+      ∫ x in AffineRegionBounds.domain r.rows ∩ {x | first.value (clocks x : Fin n → ℝ) < second.value (clocks (n := n) x)},
         AffineTriangleFan.factorValue fs x := by
   have domain : AffineEventIntegral.strictDomain r (ageLag n first second) =
-      AffineRegionBounds.domain r.rows ∩ {x | first.value (clocks x : Fin n → ℝ) < second.value (clocks x)} := by
+      AffineRegionBounds.domain r.rows ∩ {x | first.value (clocks x : Fin n → ℝ) < second.value (clocks (n := n) x)} := by
     ext x
     exact and_congr_right fun _ => first_before_iff hn first second x
   rw [AffineEventIntegral.strict_integral r _ fs _ (fun _ h => (Option.some.inj h).symm) base valid,domain]
@@ -70,10 +70,10 @@ theorem original_strict_integral {n} (hn : n = 1 ∨ n = 2) (first second : Cont
 theorem original_tie_integral {n} (hn : n = 1 ∨ n = 2) (first second : ContinuousForwardOriginals.Form)
     (r : Region) (fs : List Form) (base : r.verified = true) :
     (AffineEventIntegral.tieMass (ageLag n first second) (r.integral fs) : ℝ) =
-      ∫ x in AffineRegionBounds.domain r.rows ∩ {x | first.value (clocks x : Fin n → ℝ) = second.value (clocks x)},
+      ∫ x in AffineRegionBounds.domain r.rows ∩ {x | first.value (clocks x : Fin n → ℝ) = second.value (clocks (n := n) x)},
         AffineTriangleFan.factorValue fs x := by
   have line : AffineRegionBounds.line (ageLag n first second) =
-      {x | first.value (clocks x : Fin n → ℝ) = second.value (clocks x)} := by
+      {x | first.value (clocks x : Fin n → ℝ) = second.value (clocks (n := n) x)} := by
     ext x
     exact tie_iff hn first second x
   rw [AffineEventIntegral.tie_integral r _ fs base,line]
@@ -139,8 +139,8 @@ theorem original_sensor_error {n m law box start h steps region fitted}
       (CalibratedPosteriorSensors.form c.response).realValue x| ≤ (c.response.radius : ℝ) := by
     rw [coordinates]
     exact CoupledHistoryOriginals.probe_enclosed c.probe z Y hz flow d hd
-  exact p.error_sound x hr s t ns registered nominal position (CoupledHistoryOriginals.signal c.probe z Y d)
-    y bound sensor
+  exact p.error_sound x hr s t ns registered nominal (CoupledHistoryOriginals.signal c.probe z Y d)
+    y position bound sensor
 
 structure WorldIntegrals where
   name : String
@@ -435,7 +435,8 @@ private theorem selected_unanimous {views label} (h : relationOf views = some la
 
 theorem Reconstruction.relation_sound (s : Reconstruction) (label : String)
     (reported : s.relation = some (some label)) :
-    s.order.isSome = true ∧ ∃ views j, s.scenarioViews = some views ∧ relationNames[j]? = some label ∧
+    s.order.isSome = true ∧ ∃ (views : List (String × CalibratedPosteriorMixture.ScenarioView)) (j : ℕ),
+      s.scenarioViews = some views ∧ relationNames[j]? = some label ∧
       ∀ (name : String) (p : Prior), s.priors.lookup name = some p →
         ∃ v c, views.lookup name = some v ∧ 0 < v.normalizer.1 ∧ v.conditional = some c ∧
           c.orders[j]? = some (1,1) := by
