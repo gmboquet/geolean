@@ -40,24 +40,24 @@ private theorem velocity_at_max {f g : ℝ → ℝ} {t : ℝ} (ht : 0 < t)
 the couplings to the other states require their absolute magnitudes. -/
 private theorem row_at_max {m : Nat} (a v scale : Fin m → ℝ) (i : Fin m) (σ M δ : ℝ)
     (unit : |σ| = 1) (nonnegative : 0 ≤ M)
-    (row : a i*scale i + (∑ j ∈ Finset.univ.erase i, |a j|*scale j) ≤ -δ*scale i)
+    (row : a i*scale i + (∑ j ∈ Finset.univ.erase i, |a j| * scale j) ≤ -δ*scale i)
     (active : σ*v i = scale i*M) (bound : ∀ j, |v j| ≤ scale j*M) :
     σ*(∑ j, a j*v j) ≤ (-δ*scale i)*M := by
   classical
-  have off (j : Fin m) : σ*(a j*v j) ≤ (|a j|*scale j)*M := calc
+  have off (j : Fin m) : σ*(a j*v j) ≤ (|a j| * scale j)*M := calc
     _ ≤ |σ*(a j*v j)| := le_abs_self _
-    _ = |a j|*|v j| := by rw [abs_mul,unit,one_mul,abs_mul]
-    _ ≤ |a j|*(scale j*M) := mul_le_mul_of_nonneg_left (bound j) (abs_nonneg _)
+    _ = |a j| * |v j| := by rw [abs_mul,unit,one_mul,abs_mul]
+    _ ≤ |a j| * (scale j*M) := mul_le_mul_of_nonneg_left (bound j) (abs_nonneg _)
     _ = _ := (mul_assoc _ _ _).symm
   have diag : σ*(a i*v i) = a i*(scale i*M) := by rw [← active]; ring
   calc
     σ*(∑ j, a j*v j) = ∑ j, σ*(a j*v j) := Finset.mul_sum _ _ _
     _ = σ*(a i*v i) + ∑ j ∈ Finset.univ.erase i, σ*(a j*v j) :=
       (Finset.add_sum_erase _ _ (Finset.mem_univ i)).symm
-    _ ≤ a i*(scale i*M) + ∑ j ∈ Finset.univ.erase i, (|a j|*scale j)*M := by
+    _ ≤ a i*(scale i*M) + ∑ j ∈ Finset.univ.erase i, (|a j| * scale j)*M := by
       rw [diag]
       exact add_le_add_left (Finset.sum_le_sum fun j _ => off j) _
-    _ = (a i*scale i + ∑ j ∈ Finset.univ.erase i, |a j|*scale j)*M := by
+    _ = (a i*scale i + ∑ j ∈ Finset.univ.erase i, |a j| * scale j)*M := by
       rw [← Finset.sum_mul]; ring
     _ ≤ _ := mul_le_mul_of_nonneg_right row nonnegative
 
@@ -90,9 +90,9 @@ If the scaled error exceeds both its initial bound and `r*K/δ`, the signed
 velocity at a largest scaled error is strictly negative, contradicting the
 original integral equation at that maximum. -/
 theorem dissipative_step_bound {m : Nat} (A : Fin m → Fin m → ℝ) (b U D scale : Fin m → ℝ)
-    (X : ℝ → Fin m → ℝ) (r e δ K : ℝ) (hr : 0 ≤ r) (he : 0 ≤ e) (hδ : 0 < δ) (hK : 0 ≤ K)
+    (X : ℝ → Fin m → ℝ) (r e δ K : ℝ) (hr : 0 ≤ r) (_he : 0 ≤ e) (hδ : 0 < δ) (hK : 0 ≤ K)
     (scale_pos : ∀ i, 0 < scale i)
-    (row : ∀ i, A i i*scale i + (∑ j ∈ Finset.univ.erase i, |A i j|*scale j) ≤ -δ*scale i)
+    (row : ∀ i, A i i*scale i + (∑ j ∈ Finset.univ.erase i, |A i j| * scale j) ≤ -δ*scale i)
     (slope : ∀ i, D i = (∑ j, A i j*U j) + b i)
     (defect : ∀ i, |∑ j, A i j*D j| ≤ scale i*K)
     (start : ∀ i, |X 0 i-U i| ≤ scale i*e)
@@ -173,7 +173,7 @@ and arbitrary elapsed step length. -/
 theorem nonexpansive_step_bound {m : Nat} (A : Fin m → Fin m → ℝ) (b U D scale : Fin m → ℝ)
     (X : ℝ → Fin m → ℝ) (r e K : ℝ) (hr : 0 ≤ r) (he : 0 ≤ e) (hK : 0 ≤ K)
     (scale_pos : ∀ i, 0 < scale i)
-    (row : ∀ i, A i i*scale i + (∑ j ∈ Finset.univ.erase i, |A i j|*scale j) ≤ 0)
+    (row : ∀ i, A i i*scale i + (∑ j ∈ Finset.univ.erase i, |A i j| * scale j) ≤ 0)
     (slope : ∀ i, D i = (∑ j, A i j*U j) + b i)
     (defect : ∀ i, |∑ j, A i j*D j| ≤ scale i*K)
     (start : ∀ i, |X 0 i-U i| ≤ scale i*e)
@@ -272,7 +272,9 @@ theorem nonexpansive_step_bound {m : Nat} (A : Fin m → Fin m → ℝ) (b U D s
     dsimp only [g,q] at velocity
     rw [rhs,mul_add] at velocity
     nlinarith only [velocity,diagonal,residual,mul_pos (scale_pos j) hε]
-  have zero : (0 : ℝ) ∈ tolerances := (closure_minimal positive closed) (by rw [closure_Ioi]; exact le_rfl)
+  have zeroLimit : (0 : ℝ) ∈ closure (Set.Ioi (0 : ℝ)) := by
+    simpa only [closure_Ioi (0 : ℝ), Set.mem_Ici] using (show (0 : ℝ) ≤ 0 from le_rfl)
+  have zero : (0 : ℝ) ∈ tolerances := closure_minimal positive closed zeroLimit
   change E i u ≤ e+(u^2*K/2+0*u) at zero
   have square : u^2 ≤ r^2 := by nlinarith only [mul_nonneg (sub_nonneg.mpr hu.2) (add_nonneg hu.1 hr)]
   change |V i u| ≤ scale i*(e+r^2*K/2)

@@ -2633,7 +2633,10 @@ formal consumers and preserve original theorem statements and provenance.
   before issuing an order probability.
 - `GL-W45-SCI01-CHANGE-02A` uses GL-W45-SCI01-CHANGE-01. Rebuild
   the original affine coverage, prior lookup and finite box constraints.
-- `GL-W45-SCI01-CHANGE-02` uses GL-W45-SCI01-CHANGE-02A. Tie the
+- `GL-W45-SCI01-CHANGE-02B` uses GL-W45-SCI01-CHANGE-02A. Restore
+  the signed flow, exact mesh integral, calibrated probe and shared
+  likelihood proofs under the pinned compiler.
+- `GL-W45-SCI01-CHANGE-02` uses GL-W45-SCI01-CHANGE-02B. Tie the
   projection to the original labelled mixture, prior and clock pair.
 
 - `GL-W47-A02` replays an original two-world historical packet and proves

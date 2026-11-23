@@ -1969,7 +1969,8 @@
     "lean/GeoLean/UQ/CalibratedPosteriorMeasure.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPosteriorMeasure.lean",
       "upstream_sha256": "44fb38e06220d089f0496a3af0546350b02f00c9d76e60a107e63c9ba8824996",
-      "standalone_sha256": "96c305fa096e2dd57358adbfc96e69fb2607a6f52c55aad6028c7a5dc9571e9d"
+      "standalone_sha256": "62736937d449f888eb2a5e25b982df84c055d007388456343164ddd79c5baa4b",
+      "adaptation": "Pin the calibrated finite sum, original likelihood and shared Lebesgue integral explicitly."
     },
     "lean/GeoLean/UQ/CalibratedPosteriorMixture.lean": {
       "source": "scicert/proofs/SciCert/UQ/CalibratedPosteriorMixture.lean",
@@ -2222,7 +2223,8 @@
     "lean/GeoLean/UQ/CoupledDissipation.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledDissipation.lean",
       "upstream_sha256": "72154b0271381abe8d0c5d84fedd85178424f74a49eca1b51d2d6e19c0267ec5",
-      "standalone_sha256": "9f767312c203e48030a98b2c6b76a84d7f4489d398f6f4b69692e61807f16be3"
+      "standalone_sha256": "004e828e23138e37f92da9f19cbc3a73cfe8c2d5ef9edc998bcb189715addfd8",
+      "adaptation": "Make the signed absolute values and real closure at zero explicit."
     },
     "lean/GeoLean/UQ/CoupledFirstHit.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledFirstHit.lean",
@@ -2313,7 +2315,8 @@
     "lean/GeoLean/UQ/CoupledHistoryEquation.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryEquation.lean",
       "upstream_sha256": "8b0a3b363a2c1e3dcbc08b43b87e6b8eafd771bd4e6d1fb5072e2f38dead2115",
-      "standalone_sha256": "a4c9b45202042e638e6138caeda38c915ebd3d01f120e6cbf290f8e519ec28b6"
+      "standalone_sha256": "3878a85e76c412c19ecf1c7d3106b3c749a0ecd558f999072e10707b7850a970",
+      "adaptation": "Preserve the full-horizon integral under the pinned theorem binder syntax."
     },
     "lean/GeoLean/UQ/CoupledHistoryErrors.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryErrors.lean",
@@ -2328,7 +2331,8 @@
     "lean/GeoLean/UQ/CoupledHistoryFlow.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryFlow.lean",
       "upstream_sha256": "ca493df7c56b84c8aa98adbf6b319b51280d39d73c5820e1df98449b7f2bb6fa",
-      "standalone_sha256": "99ea62e993fe15494423dcf5281b8c7fec19ffc5162160964b726715357aa812"
+      "standalone_sha256": "a22b540c4567b941a8e37c51b87ca64cedb9a0354da5e64976f648320d146e6b",
+      "adaptation": "Normalize the interpolant at each mesh boundary before rewriting exact flow."
     },
     "lean/GeoLean/UQ/CoupledHistoryForcingTrend.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryForcingTrend.lean",
@@ -2358,7 +2362,8 @@
     "lean/GeoLean/UQ/CoupledHistoryProbe.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryProbe.lean",
       "upstream_sha256": "e0288161f6ce30a3dd65d1437e01cbd63254b02e0eeade8d50200c6a694ca67c",
-      "standalone_sha256": "642263055afb7e0891b84e572b51753c5abfd6a0a5277249be57361381b542e7"
+      "standalone_sha256": "14b6d5cc7199fd46f885d34206cb8e429e02554a43cedd0eb3a634bd525bee95",
+      "adaptation": "Rewrite to the registered clip and original nominal affine response."
     },
     "lean/GeoLean/UQ/CoupledHistoryProductMean.lean": {
       "source": "scicert/proofs/SciCert/UQ/CoupledHistoryProductMean.lean",

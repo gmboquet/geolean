@@ -91,7 +91,7 @@ def Law.candidate {n d} (l : Law n d) (h : ℚ) (k : Nat) (u : ℚ) (i : Fin d) 
   addScaled n (l.nodes h k i) u (l.derivative h k i)
 
 def Law.growth {n d} (l : Law n d) : ℚ :=
-  maximum (List.ofFn fun i : Fin d => (∑ j, |l.matrix i j|*l.scale j)/l.scale i)
+  maximum (List.ofFn fun i : Fin d => (∑ j, |l.matrix i j| * l.scale j)/l.scale i)
 
 def Law.rowMargin {n d} (l : Law n d) (i : Fin d) : ℚ :=
   -l.matrix i i - (∑ j ∈ Finset.univ.erase i, |l.matrix i j| * l.scale j) / l.scale i
@@ -174,7 +174,7 @@ theorem Law.errors_nonneg {n d} (l : Law n d) (box : Box n) (h : ℚ) (ok : l.ad
     | true =>
       by_cases zero : l.margin = 0
       · have hk : 0 ≤ l.defect box h k := max_nonneg _
-        simp only [Law.errors,Law.advanceError,mode,Bool.true_eq_true,if_true,if_pos zero]
+        simp only [Law.errors,Law.advanceError,mode,if_true,if_pos zero]
         exact add_nonneg ih (div_nonneg (mul_nonneg (sq_nonneg h) hk) (by norm_num))
       · simpa [Law.errors,Law.advanceError,mode,zero] using ih.trans (le_max_left _ (h*l.defect box h k/l.margin))
     | false =>
@@ -191,9 +191,9 @@ theorem Law.partialError_mono {n d} (l : Law n d) (box : Box n) (h : ℚ) (k : N
     by_cases zero : l.margin = 0
     · have square : a^2 ≤ b^2 := by
         nlinarith [mul_nonneg (sub_nonneg.mpr hab) (add_nonneg ha (ha.trans hab))]
-      simp only [Law.partialError,Law.advanceError,mode,Bool.true_eq_true,if_true,if_pos zero]
+      simp only [Law.partialError,Law.advanceError,mode,if_true,if_pos zero]
       exact add_le_add_left (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right square hk) (by norm_num)) _
-    · simpa only [Law.partialError,Law.advanceError,mode,Bool.true_eq_true,if_true,if_neg zero] using
+    · simpa only [Law.partialError,Law.advanceError,mode,if_true,if_neg zero] using
         max_le_max (le_refl (l.errors box h k)) (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hab hk) margin)
   | false =>
     have hl : 0 ≤ l.growth := max_nonneg _
@@ -222,7 +222,7 @@ theorem Law.dissipative_prefix_bound {n d} (l : Law n d) (box : Box n) (h M : �
   induction k with
   | zero => exact div_nonneg (mul_nonneg hh hM) positive.le
   | succ k ih =>
-    simp only [Law.errors,Law.advanceError,mode,Bool.true_eq_true,if_true,if_neg positive.ne']
+    simp only [Law.errors,Law.advanceError,mode,if_true,if_neg positive.ne']
     apply max_le
     · exact ih (fun j hj => bounded j (Nat.lt_succ_of_lt hj))
     · exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (bounded k (Nat.lt_succ_self k)) hh) positive.le
@@ -249,8 +249,8 @@ structure Law.Physical {n d} (l : Law n d) (h : ℚ) (steps : Nat) (z : Fin n �
       ∫ u in (0:ℝ)..t, (∑ j, (l.matrix i j:ℝ)*Y ((k:ℝ)*h+u) j) + (l.forcing i).value z
 
 theorem Law.row_bound {n d} (l : Law n d) (i : Fin d) :
-    (∑ j, |(l.matrix i j:ℝ)|*(l.scale j:ℝ)) ≤ (l.scale i:ℝ)*(l.growth:ℝ) := by
-  have hm : (∑ j, |l.matrix i j|*l.scale j)/l.scale i ≤ l.growth :=
+    (∑ j, |(l.matrix i j:ℝ)| * (l.scale j:ℝ)) ≤ (l.scale i:ℝ)*(l.growth:ℝ) := by
+  have hm : (∑ j, |l.matrix i j| * l.scale j)/l.scale i ≤ l.growth :=
     le_maximum (List.mem_ofFn.mpr ⟨i,rfl⟩)
   have h := (div_le_iff₀ (l.scale_pos i)).mp hm
   rw [mul_comm l.growth (l.scale i)] at h
@@ -372,13 +372,17 @@ theorem Law.interpolant_step {n d} (l : Law n d) (h : ℚ) (hh : 0 ≤ h) (z : F
     have hr : (0:ℝ) ≤ h := by exact_mod_cast hh
     by_cases eq : k=N
     · subst N
-      rw [Law.interpolant,frozen l h hh z k _ (by linarith [hu.1]) i]
-      simp [min_eq_right hu.2,max_eq_right hu.1]
+      rw [Law.interpolant]
+      dsimp only
+      have left : (k : ℝ) * h ≤ (k : ℝ) * h + u := by linarith only [hu.1]
+      have distance : (k : ℝ) * h + u - (k : ℝ) * h = u := by ring
+      rw [frozen l h hh z k _ left i, distance, min_eq_right hu.2, max_eq_right hu.1]
     · have prev : k < N := by omega
       have next : (k:ℝ)+1 ≤ N := by exact_mod_cast (show k+1 ≤ N from prev)
       have difference : (k:ℝ)*h+u-(N:ℝ)*h ≤ 0 := by nlinarith [mul_le_mul_of_nonneg_right next hr,hu.2]
-      rw [Law.interpolant,ih prev]
-      simp [max_eq_left ((min_le_right _ _).trans difference)]
+      rw [Law.interpolant]
+      dsimp only
+      rw [ih prev, max_eq_left ((min_le_right _ _).trans difference), zero_mul, add_zero]
 
 private theorem zero_initial {n d} (l : Law n d) (h : ℚ) (hh : 0 ≤ h) (z : Fin n → ℝ)
     (N : Nat) (i : Fin d) : l.interpolant h z N 0 i = (l.initial i).value z := by
@@ -388,7 +392,9 @@ private theorem zero_initial {n d} (l : Law n d) (h : ℚ) (hh : 0 ≤ h) (z : F
     have neg : 0-(k:ℝ)*h ≤ 0 := by
       have : (0:ℝ) ≤ h := by exact_mod_cast hh
       exact sub_nonpos.mpr (mul_nonneg (Nat.cast_nonneg _) this)
-    simp [Law.interpolant,ih,max_eq_left ((min_le_right (h:ℝ) _).trans neg)]
+    rw [Law.interpolant]
+    dsimp only
+    rw [ih, max_eq_left ((min_le_right (h : ℝ) _).trans neg), zero_mul, add_zero]
 
 private theorem interpolant_continuous {n d} (l : Law n d) (h : ℚ) (z : Fin n → ℝ)
     (N : Nat) (i : Fin d) : Continuous (fun t => l.interpolant h z N t i) := by
@@ -429,7 +435,9 @@ theorem Law.exact_trajectory {n d} (l : Law n d) (box : Box n) (h : ℚ) (steps 
     have zer := l.interpolant_step h hh.le z steps k hk 0 ⟨le_rfl,hr⟩ i
     simp only [add_zero,zero_mul] at zer
     rw [integ]
-    exact (l.interpolant_step h hh.le z steps k hk t ht i).trans (by rw [zer])
+    exact (l.interpolant_step h hh.le z steps k hk t ht i).trans (by
+      dsimp only [Y]
+      rw [zer])
 
 #print axioms Law.partial_bound
 #print axioms Law.exact_trajectory

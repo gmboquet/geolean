@@ -43,7 +43,7 @@ theorem Law.physical_iff_equation {n d} (l : Law n d) (h : ℚ) (steps : Nat)
   constructor
   · intro sol
     refine ⟨sol.initial, sol.continuous, ?_⟩
-    have prefix : ∀ k : Nat, k ≤ steps → ∀ i (t : ℝ), t ∈ Set.Icc 0 ((k : ℝ) * h) →
+    have prefixEquation : ∀ k : Nat, k ≤ steps → ∀ i (t : ℝ), t ∈ Set.Icc 0 ((k : ℝ) * h) →
         Y t i = (l.initial i).value z + ∫ u in (0 : ℝ)..t, l.physicalRhs z Y i u := by
       intro k
       induction k with
@@ -76,7 +76,7 @@ theorem Law.physical_iff_equation {n d} (l : Law n d) (h : ℚ) (steps : Nat)
             Y t i = Y s i + ∫ u in (0 : ℝ)..(t - s), l.physicalRhs z Y i (s + u) := by
               simpa only [finish] using localEq
             _ = _ := by rw [anchor, add_assoc ((l.initial i).value z) _ _, join, finish]
-    exact prefix steps le_rfl
+    exact prefixEquation steps le_rfl
   · intro sol
     refine ⟨sol.initial, sol.continuous, ?_⟩
     intro k hk i u hu
