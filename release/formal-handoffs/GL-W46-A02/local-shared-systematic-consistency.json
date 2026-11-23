@@ -1,12 +1,12 @@
 {
   "continuation": {
     "depends_on": [
-      "GL-W46-A02-CHANGE-05"
+      "GL-W46-A02-CHANGE-06"
     ],
-    "exit_evidence": "A checked original reading projected solely from the exact measurement and separate model source, with original scope and signature authority explicit.",
-    "procedure": "Decode each original calibration, exact model prediction and measured interval with bounded residual. Require exact measured identities and the same independently nominated world, instrument group, unit, and calibration. Bind each reading to its prospective prediction original.",
-    "source": "lean/GeoLean/Validation/SharedBiasOriginals.lean",
-    "task": "GL-W46-A02-CHANGE-06"
+    "exit_evidence": "An exact original-world replay that distinguishes missing source from a malformed, stale or foreign source.",
+    "procedure": "Open the exact selected world, group, unit and calibration originals. Reopen each present pair in the registered order and keep an explicit slot for each absent pair. Check the world and expose its complete witness and missing roster to the family source binder.",
+    "source": "lean/GeoLean/Validation/SharedBiasWorldSource.lean",
+    "task": "GL-W46-A02-CHANGE-07"
   },
   "decisive_original_sources": {
     "audit": {
@@ -140,6 +140,38 @@
     "source_sha256": "sha256:b2f280cdc830841a7c9d8efbc2f8f16154ee2f2a4cffe8060a3974f84631567d",
     "statement": "The exact nonempty roster prevents omitting a required world or passing vacuously. Known contradictions determine the family, including when some other world is unavailable. A compatible outcome entails a complete checked common bias for every enrolled world under the applicable measurement premises.",
     "task": "GL-W46-A02-CHANGE-05"
+  },
+  "original_calibration_prediction_and_measurement": {
+    "audit": {
+      "GeoLean.Validation.SharedBiasOriginals.CalibrationCertificate.original_document": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.SharedBiasOriginals.ReadingCertificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "base_revision": "e271c166297b37f5d4c899a63c69dd77feab0c84",
+    "build_command": "lake env lean -j 1 --tstack=65536 --root=PROJECT/lean -o W46SharedBiasOriginals.olean PROJECT/lean/GeoLean/Validation/SharedBiasOriginals.lean",
+    "compiled_object_sha256": "sha256:75fc6d86083e484184c8eabf0affbe976e015fa07bba36bc8800cac83ce86cd6",
+    "depends_on": [
+      "GL-W46-A02-CHANGE-05"
+    ],
+    "source": "lean/GeoLean/Validation/SharedBiasOriginals.lean",
+    "source_sha256": "sha256:6e0b32b2995879c44dea514b48a4f043fa375a437beafff22716471395e08dae",
+    "statement": "The exact selected originals provide the bias calibration limits, separately selected modeled value, measured interval and bounded residual. Decoder and source identities bind each to the same independently selected world, instrument group, unit, calibration and prediction. Inverted bands are refused before downstream feasibility.",
+    "task": "GL-W46-A02-CHANGE-06"
   },
   "required_world_decisions": {
     "audit": {
