@@ -2424,9 +2424,12 @@ formal consumers and preserve original theorem statements and provenance.
 - `GL-W44-LANG01-FRONTIER-CHANGE-03` uses FRONTIER-CHANGE-01 and the
   W43 derivative audit. Exact original referents share one derivative
   declaration with distinct native forward and derivative bounds.
-- `GL-W44-LANG01-FRONTIER-CHANGE-04` uses FRONTIER-CHANGE-01 and the
-  W43 model-relation audit. Bind finite, ordered-limit and static
-  results on the exact original model and observable correspondence.
+- `GL-W44-LANG01-FRONTIER-CHANGE-04` uses FRONTIER-CHANGE-01 and
+  GL-W43-LANG01-LIMITS-AUDIT. Finite, ordered-limit and static
+  results now bind one exact original model correspondence.
+- `GL-W44-LANG01-FRONTIER-CHANGE-05` uses FRONTIER-CHANGE-01 and
+  GL-W43-LANG01-HORIZON-AUDIT. Bind both long-horizon originals
+  to the same target, window, law, and reference semantics.
 
 - `GL-W08-A01-SCOPE` selects the finite binary32 and binary64 array values
   and the `csr/v1` solver operator. `GL-W08-A01-CHANGE-01` proves that
