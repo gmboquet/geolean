@@ -1,0 +1,43 @@
+{
+  "format": "geolean-carbon-r02-ocean-ledger-source/1",
+  "next": "Freeze a stock and gross-transfer fixture with an exact positive carbon and carbon-13 air-sea net. Change a single constituent amount on internal circulation and show local refusal with the same global net.",
+  "preflight": {
+    "axioms": {
+      "GeoLean.Carbon.R02.OceanLedger.advance_net": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Carbon.R02.OceanLedger.checkedBudget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Carbon.R02.OceanLedger.checkedExternalRadius": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Carbon.R02.OceanLedger.external_radius": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "build": "lake build +GeoLean.Carbon.R02.OceanLedger",
+    "named_diagnostics_sha256": "sha256:a40e792dbce54feea5df98f0f1689d9e407a19f5751badcdfe1d0e5a1b930256",
+    "object_sha256": "sha256:cdead30ac881924dd469b9f3dd0c5e53a2cbe8fd8fdd41652adf901a410627e7"
+  },
+  "result": "Verify every typed closing dissolved and solid pool on the common whole-step mol-carbon support. Shared internal gross movement cancels in the global two-constituent balance. Add the two external directional error radii for either checked inventory constituent.",
+  "scope": {
+    "bytes": 2201,
+    "path": "release/formal-handoffs/GL-PILOT-CARBON-R02/local-r02-ocean-ledger-scope.json",
+    "sha256": "sha256:0c0b6a08fb486c8f21583db945e3db3cde91312c22c24963883734ce539d6979"
+  },
+  "source": {
+    "bytes": 7207,
+    "path": "lean/GeoLean/Carbon/R02/OceanLedger.lean",
+    "sha256": "sha256:741b75cf7ea68df55b9136a3385e0d04acc6d389e118e9136d930db22943f992"
+  },
+  "task": "GL-PILOT-CARBON-R02-CHANGE-01"
+}
