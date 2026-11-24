@@ -1,0 +1,158 @@
+{
+  "actual_replays": {
+    "negative": {
+      "path": "release/formal-handoffs/GL-W38-PIL01/local-forecast-chronology-negative-replay.json",
+      "sha256": "sha256:25053598a3256cc00c80c20e891f90b2de391efd10fc4a3bfd68b882fa3d6c9b"
+    },
+    "positive": {
+      "path": "release/formal-handoffs/GL-W38-PIL01/local-forecast-chronology-positive-replay.json",
+      "sha256": "sha256:5e2fc5f785b3e87b7487005fc9ab129559691379cc50ee50065ab2c3a5fe9ec4"
+    }
+  },
+  "candidate_files_sha256": {
+    "lake-manifest.json": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lakefile.toml": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12",
+    "lean-toolchain": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+    "lean/GeoLean/General/AuthorityEffects.lean": "sha256:e67ea33599a0811e70931436cba6349c52b950268f6cbb42e22467b3a7ab53bb",
+    "tests/lean/accept/ForecastChronologySource.lean": "sha256:dfa1bc88b10005c620538d73294642efc8b9f5c5f456676d8507fc0fb3415366"
+  },
+  "candidate_revision": "c52160c7564d16d0884ae998c62e74ac0e0be883",
+  "compiler_environment": {
+    "bundle_inventory_verification": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    },
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "depends_on": [
+    "GL-W38-PIL01-REPLAY-POSITIVE",
+    "GL-W38-PIL01-REPLAY-NEGATIVE"
+  ],
+  "fixture_audit": {
+    "GeoLean.ForecastChronologySourceFixture.changed_second_input_clock_refused": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.ForecastChronologySourceFixture.empty_original_roster_accepts_valid_issue_and_target": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.ForecastChronologySourceFixture.original_forecast_roster_order_retained": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.ForecastChronologySourceFixture.original_same_clock_milestones_retained": {
+      "axioms": [
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "formal_audit": {
+    "command": "lake env lean -j 1 --tstack=65536 --root=AUDIT_DIR -o AUDIT_DIR/ForecastChronologyAudit.olean AUDIT_DIR/ForecastChronologyAudit.lean",
+    "diagnostics_sha256": "sha256:b14a112e48d5d8d71288748577ac2825069bc02ae26dc66496631034bee9bb7f",
+    "named_axioms": {
+      "ForecastChronologyAudit.preserves_milestones_and_availability": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ForecastChronology.check_accepts": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ForecastChronology.check_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ForecastRoster.check_accepts": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ForecastRoster.check_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:d82e1c4f102c52bf03b7ccb5d4c463c8e7476d99b93d4cdfc20a4950e5b5c2d5",
+    "source": "import GeoLean.General.AuthorityEffects\n\nnamespace ForecastChronologyAudit\nopen GeoLean.General\n\ntheorem preserves_milestones_and_availability\n    {issue : ClockedMilestone .forecastIssue}\n    {inputs : List (ClockedMilestone .inputAvailability)}\n    {target : ClockedMilestone .targetAvailability} {result : ForecastRoster}\n    (checked : ForecastRoster.check issue inputs target = some result) :\n    result.issue = issue \u2227 result.inputs = inputs \u2227 result.target = target \u2227\n      issue.clock = target.clock \u2227 issue.coordinate < target.coordinate \u2227\n      \u2200 input \u2208 inputs, issue.clock = input.clock \u2227\n        input.coordinate \u2264 issue.coordinate \u2227 input.coordinate < target.coordinate := by\n  obtain \u27e8sameIssue, sameInputs, sameTarget, _\u27e9 := ForecastRoster.check_source checked\n  have present : (ForecastRoster.check issue inputs target).isSome = true := by simp [checked]\n  obtain \u27e8commonClock, earlierIssue, available\u27e9 := ForecastRoster.check_accepts.mp present\n  refine \u27e8sameIssue, sameInputs, sameTarget, commonClock, earlierIssue, fun input member => ?_\u27e9\n  obtain \u27e8inputClock, _, beforeIssue, _\u27e9 := available input member\n  exact \u27e8inputClock, beforeIssue, lt_of_le_of_lt beforeIssue earlierIssue\u27e9\n\n#print axioms preserves_milestones_and_availability\n#print axioms ForecastChronology.check_accepts\n#print axioms ForecastChronology.check_source\n#print axioms ForecastRoster.check_accepts\n#print axioms ForecastRoster.check_source\nend ForecastChronologyAudit\n",
+    "source_sha256": "sha256:12fb4b07e32c8a068d1b6bab587696e131368399bef74ada28bcc1591dd87d84"
+  },
+  "formal_statement": "An accepted ordered roster retains the exact typed issue, input list and target. The issue and target share their clock and the issue is strictly earlier, including with an empty list. Every input shares the issue clock, is available by issue, and strictly precedes the target.",
+  "format": "geolean-local-development-handoff/1",
+  "method": {
+    "build_diagnostics_sha256": "sha256:1952738840fff84a6737e2960ab1ad9563c24f4ee237782b0efda292c22dfb41",
+    "module": "GeoLean.General.AuthorityEffects",
+    "object_sha256": "sha256:23eaadecb841a081d111a47f5918031383e112d83277f1ca2b18ac0c44afad1a"
+  },
+  "next_task": "GL-W38-PIL01-HANDOFF",
+  "paired_control": "inputs[1].clock.bytes",
+  "readiness": {
+    "path": "release/formal-handoffs/GL-W38-PIL01/local-forecast-chronology-readiness.json",
+    "sha256": "sha256:41c80003aed8471ee67caf13dcf7484dc9e5903b3f26ae3fabef7bdd90229e9c"
+  },
+  "remaining": [
+    "Scientifically selected clock map, timestamp originals and chronological custody proofs",
+    "Host enforcement, original held-out data and installed independent candidate",
+    "Other typed pilot model, time, unit and coupling contracts"
+  ],
+  "scope": "Retain the distinct milestone roles and exact common clock. Check the input is available by issue and the selected target first becomes available after issue.",
+  "task": "GL-W38-PIL01-AUDIT",
+  "upstream_audit": {
+    "matched_compiled_imports_sha256": {
+      "GeoLean/General/ScientificTypes": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+      "GeoLean/Wire/Scientific/Claims/ClaimCompleteness": "sha256:e4458dc4d6a0634ed3fabc7c120ebd00718f82217e54c55e20e0404cabf5b9de",
+      "GeoLean/Wire/Scientific/Claims/ClaimContexts": "sha256:6ca89115d3655252f78ef2d96169e6cea858dfcd22049805c8ceed759cfd14f3",
+      "GeoLean/Wire/Scientific/Claims/ClaimSyntax": "sha256:588c43606ae9235ea510674fc2d3829821d795d8eba47bcc756e7986004dd251",
+      "GeoLean/Wire/Scientific/Claims/ClaimTerms": "sha256:eb9d2f3ad352422130f420430a15cfbb85498153387ab5ce5e25a5d629bd3163",
+      "GeoLean/Wire/Scientific/Claims/CoreAtoms": "sha256:740c73d71eaecd7dc6f1babc7833116f92071399cead7a2c0d05dfbc10d8b90d",
+      "GeoLean/Wire/Scientific/Claims/PropositionElaboration": "sha256:4de99ad3e20bb9d4133d4ec56ead3e249e2e9334f1bb931fe7a051335cbf65fb",
+      "GeoLean/Wire/Scientific/TermWire": "sha256:49c96d3dac369d33bc894d9662c5f9a1e13dfcf8d807442aa889ea5deaaaf4b1",
+      "GeoLean/Wire/Scientific/Terms": "sha256:a735beb40477067d017783c9b63964df93c8b5b3d3c57bc18af1952a0951ca69"
+    },
+    "path": "release/formal-handoffs/GL-W04-A01/typed-symbol-handoff.json",
+    "sha256": "sha256:e9514be68e477eeb487fa6fc9ecbf984314d157e8aaae9946252aea78ea8e85f",
+    "task": "GL-W04-A01-AUDIT",
+    "upstream_bundle_manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0"
+  }
+}
