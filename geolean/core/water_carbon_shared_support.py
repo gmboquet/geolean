@@ -52,9 +52,9 @@ def _qtext(value):
         return f"{Decimal(value.numerator):f}/{Decimal(value.denominator):f}"
 
 
-def _rational(text, budget):
+def _rational(text, budget, *, max_bits=None):
     budget.tick()
-    bits = budget.limits.input_integer_bits
+    bits = budget.limits.input_integer_bits if max_bits is None else max_bits
     digits = bits * 30103 // 100000 + 2
     code = _CODE + "_RATIONAL"
     require(type(text) is str and len(text) <= 2 * digits + 2 and _RATIONAL.fullmatch(text), code)

@@ -54,7 +54,8 @@ def _geometry_fixture(shape):
 
 
 def _publication(folder, *, substitute=False, foreign_clock=False, wrong_overlap=False,
-                 unsupported=False, gap=False, shape="split"):
+                 unsupported=False, gap=False, shape="split", candidate_values=None,
+                 linear_coefficients=None, weighted_functionals=None):
     packet = Packet(folder)
     manifest = packet.publication
     scope = manifest["scope"]
@@ -93,16 +94,22 @@ def _publication(folder, *, substitute=False, foreign_clock=False, wrong_overlap
                         "source_grid": source, "density_unit": [1, 0, -1, 0, 0, 0, 0],
                         "reconstruction": "constant-density-on-each-cell-support",
                         "rows": [{"cell": "west", "value": "-6/1", "density_deviation": "0/1"}]})
+    candidate_values = {} if candidate_values is None else candidate_values
     candidate = packet.add({"format": "scicert-spacetime-cell-candidate/1", **reading,
                             "destination_grid": destination, "source_field": field,
-                            "rows": [{"cell": cell["cell"], "value": "-1/2"} for cell in destination_doc["cells"]]})
-    functional = {"coefficients": {name: "1/1" if name == "down" else "0/1" for name in expected_receivers},
+                            "rows": [{"cell": cell["cell"], "value": candidate_values.get(cell["cell"], "-1/2")}
+                                     for cell in destination_doc["cells"]]})
+    coefficients = linear_coefficients if linear_coefficients is not None else {
+        name: "1/1" if name == "down" else "0/1" for name in expected_receivers
+    }
+    functional = {"coefficients": coefficients,
                   "maximum_absolute_error": "0/1",
                   "source_mean_errors": {}}
+    extra = {} if weighted_functionals is None else {"weighted_functionals": weighted_functionals}
     remap = packet.add({"format": "scicert-unstructured-transfer-request/2", **reading,
                         "domain": domain, "source_grid": source, "destination_grid": destination, "field": field,
                         "candidate": candidate, "target": "down", "maximum_absolute_error": "0/1",
-                        "linear_functional": functional})
+                        "linear_functional": functional, **extra})
     receiver_support = {name: {"area_time": amount, "time_interval": window}
                         for name, amount in expected_receivers.items()}
     if shape == "changing-roster":
@@ -112,8 +119,10 @@ def _publication(folder, *, substitute=False, foreign_clock=False, wrong_overlap
     receiver = packet.add({"format": "scicert-water-carbon-receiver-input/2", **reading, "target": "down",
                            "destination_grid": decoy if substitute else destination, "candidate": candidate,
                            "frame": frame, "time_datum": destination_doc["time_datum"], "target_support": cell,
-                           "linear_functional": functional, "functional_target_supports": {"down": cell},
-                           "alternative_source_fields": {}, "source_mean_error_basis": {}})
+                           "linear_functional": functional,
+                           "functional_target_supports": {name: receiver_support[name] for name in coefficients
+                                                          if coefficients[name] != "0/1"},
+                           "alternative_source_fields": {}, "source_mean_error_basis": {}, **extra})
     link = packet.add({"format": "scicert-pilot-link-transfer-request/1", "link_id": "L-WATER-CARBON",
                        "source_case": "FLOODING", "destination_case": "CARBON",
                        "transfer_request": remap, "receiver_input": receiver})
