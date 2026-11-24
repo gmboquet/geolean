@@ -1,0 +1,12 @@
+section ScopedOriginalIdentification
+
+private def submittedDecision : Decision := ⟨[@HISTORIES@], @POINT@⟩
+
+private def decisionForSubmission : Option Decision := do
+  let computed ← chooseAfterReadout false
+  guard (computed = submittedDecision)
+  return computed
+
+@ASSERTIONS@
+
+end ScopedOriginalIdentification
