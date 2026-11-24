@@ -6,6 +6,26 @@
     "sha256": "sha256:46f4b36d35d426c9a08c0f7f5c06e25fb61694845634338bae5a26ccd5ba553d"
   },
   "candidate_revision": "81d47a239b2527873b8bd512ab451f55f79a0ad5",
+  "compatible_local_w10_delivery": {
+    "binding_scope": "Exact compiled imports shared by the retained standalone W41 audit and the separately replayed W10 proof.",
+    "compared_imports": {
+      "bytes": 543286,
+      "encoding": "Sorted-key compact ASCII JSON from shared module name to primary olean SHA-256.",
+      "modules": 4995,
+      "sha256": "sha256:91a8b383a0a81c16e52f3cd314802604a177594f6bccf5e2a881ca70b0167203"
+    },
+    "handoff": {
+      "bytes": 41019,
+      "path": "release/formal-handoffs/GL-W10-A01/w41-compatible-bernoulli-handoff.json",
+      "revision": "0290b098483fdf8171aae983a0011ba0a3b1c983",
+      "sha256": "sha256:df061be0ce259c169fc47e857954067cd6e4791835eeee7c7f43e056444342d5"
+    },
+    "solver_certificate": {
+      "bytes": 495192,
+      "path": ".lake/build/lib/lean/GeoLean/General/SolverCertificates.olean",
+      "sha256": "sha256:19ff5d0127b4fc8357fae380b439f8d8193ec2cabe5542e582c616f225817cbc"
+    }
+  },
   "consumer_task": "GEOLEAN-IN-W41-A04",
   "depends_on": [
     "GL-W41-A04-AUDIT",
