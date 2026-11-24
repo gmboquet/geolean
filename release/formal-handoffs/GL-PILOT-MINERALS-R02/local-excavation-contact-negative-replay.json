@@ -1,0 +1,97 @@
+{
+  "candidate_revision": "b028ee7eeba7e16daf1844bb1fa1490a1932beca",
+  "command": "Prepend OUTPUT/original to the pinned Lake LEAN_PATH and run lean -j 1 --tstack=65536 -M 8192 -o OUTPUT/translated/ExcavationContactFixtureNegative.olean tests/lean/support/minerals_r02_excavation_contact/ExcavationContactFixtureNegative.lean",
+  "depends_on": [
+    "GL-PILOT-MINERALS-R02-REPLAY-POSITIVE",
+    "GL-PILOT-MINERALS-R02-FIXTURE-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "toolchain": "leanprover/lean4:v4.24.0"
+  },
+  "exit_code": 0,
+  "fixture": {
+    "bytes": 2482,
+    "path": "release/formal-handoffs/GL-PILOT-MINERALS-R02/local-excavation-contact-negative-fixture.json",
+    "sha256": "sha256:e49b4065355f0a97ea3934acd28471e582ddea731306ade10d82fb981107ecf1"
+  },
+  "fixture_object": {
+    "artifact": "ExcavationContactFixtureNegative.olean",
+    "bytes": 74272,
+    "sha256": "sha256:4b1f9adbf6db478dbbf47863ba8f36804ba4d7c58bac1fa3422c4442ba37f767"
+  },
+  "format": "geolean-local-minerals-r02-excavation-contact-replay/1",
+  "log": {
+    "artifact": "replay-negative.log",
+    "bytes": 405,
+    "sha256": "sha256:f316d4211d609b23fa96e8e2a8e66d74d7e07d35f71c62ed651a9627f7eb9957"
+  },
+  "named_axioms": {
+    "GeoLean.ExcavationContactFixture.substituted_verdict_refused": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.ExcavationContactFixture.substituted_verdict_refused_under_reselection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.ExcavationContactFixture.unchanged_original_stage_and_negative_band": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "observed": {
+    "accepted_under_original": false,
+    "accepted_under_reselection": false,
+    "changed_coordinate": {
+      "field": "verdict",
+      "new": "positiveMargin",
+      "old": "negativeMargin",
+      "role": "assessment",
+      "slot": 2,
+      "stageId": "final-cut"
+    },
+    "changed_fixture": {
+      "bytes": 491,
+      "path": "tests/fixtures/minerals_r02_excavation_contact/incorrect-final-verdict-v1.json",
+      "sha256": "sha256:b8daedbfac523669be27fe953c251354a2675432216e23a320e3b11a22cd0cfa"
+    },
+    "failed_obligation": "The source-bound checker refuses the substitute report and its independent arithmetic refuses the positive verdict under reselection. The late-stage band remains strictly negative and all stage inputs agree.",
+    "retains_exact_all_bands": true,
+    "retains_exact_final_negative_margin": [
+      "-7",
+      "-3"
+    ],
+    "retains_exact_stage_inputs": true,
+    "stage": "final-cut",
+    "submitted_final_verdict": "positiveMargin"
+  },
+  "positive": {
+    "bytes": 14028,
+    "path": "release/formal-handoffs/GL-PILOT-MINERALS-R02/local-excavation-contact-positive-replay.json",
+    "sha256": "sha256:98a8bf0e5f10111faaf3718dfb4118398ed28ffc0192ae9c64081f74fcd0b509"
+  },
+  "readiness": {
+    "bytes": 5084,
+    "path": "release/formal-handoffs/GL-PILOT-MINERALS-R02/local-excavation-contact-readiness.json",
+    "sha256": "sha256:a17fbf7c92548db446155394bc3db68dfebbed1c1a79cdf5011cca0c7cb08a7d"
+  },
+  "selected_originals": {
+    "bytes": 2015,
+    "path": "tests/fixtures/minerals_r02_excavation_contact/stages-v1.json",
+    "sha256": "sha256:bb9eb5d2d972dab7b5a50fb7cafe12b81a3e590b80ae3fe9b6b042e7badecbde"
+  },
+  "source_module": {
+    "artifact": "ExcavationContact.olean",
+    "bytes": 727712,
+    "sha256": "sha256:35ee1d04053ac7a70673206af81056c44a9d35d59aad22a277d1b46e9c80dfd5"
+  },
+  "task": "GL-PILOT-MINERALS-R02-REPLAY-NEGATIVE"
+}
