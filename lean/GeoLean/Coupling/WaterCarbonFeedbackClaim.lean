@@ -172,6 +172,48 @@ def ProjectedClaim.accepted {limits bits approved sources} {replayed : Replayed 
     (Verified.fromProjections replayed rfl rfl rfl rfl rfl)
   ⟨accepted, accepted.exact⟩
 
+structure ControlledFeedbackContext where
+  publication : String
+  proofRequest : String
+  linkGraph : String
+  publishedApproval : String
+  replayApproval : String
+  candidate : String × String × String
+
+private def asciiBytes (text : String) : List UInt8 := text.toUTF8.data.toList
+
+/-- Insert the already canonical claim between the sorted context fields.
+The wrapper uses the certified claim bytes directly. -/
+def controlledFeedbackBytes (context : ControlledFeedbackContext) (model : String)
+    (claimBytes : List UInt8) : List UInt8 :=
+  let candidate := Value.object [("source_digest", .string context.candidate.1),
+    ("build_digest", .string context.candidate.2.1), ("registry_digest", .string context.candidate.2.2)]
+  let header := Canonical.candidate (.object [("candidate", candidate)])
+  let suffix := Canonical.candidate (.object [("format", .string "geolean-water-carbon-controlled-feedback-statement/1"),
+    ("role", .string "controlled_feedback"),
+    ("declaration", .string "WaterCarbonFeedbackInput.checkedControlledFeedback"),
+    ("publication_sha256", .string context.publication), ("proof_request_sha256", .string context.proofRequest),
+    ("link_graph_sha256", .string context.linkGraph), ("published_approval_sha256", .string context.publishedApproval),
+    ("replay_approval_sha256", .string context.replayApproval), ("model_sha256", .string model)])
+  header.dropLast ++ asciiBytes ",\"claim\":" ++ claimBytes ++ asciiBytes "," ++ suffix.drop 1
+
+/-- The host binds the measured context and selected files. The named
+declaration proves both encodings describe the same admitted replay. -/
+def ControlledFeedbackStatement (limits : Limits) (bits : Nat) (context : ControlledFeedbackContext)
+    (approved : Approval) (sources : Originals) (claimBytes statementBytes : List UInt8) : Prop :=
+  ∃ accepted : Accepted limits bits approved sources claimBytes,
+    verifyBytes limits bits approved sources claimBytes = some accepted ∧
+    Canonical.canonicalEncode (reviewValue accepted.claim.report) limits = .ok claimBytes ∧
+    controlledFeedbackBytes context approved.model claimBytes = statementBytes
+
+theorem ControlledFeedbackStatement.ofProjection {limits bits approved sources}
+    (context : ControlledFeedbackContext)
+    (replayed : Replayed limits approved sources) (projection : ProjectedClaim limits bits replayed.report) :
+    ControlledFeedbackStatement limits bits context approved sources projection.bytes
+      (controlledFeedbackBytes context approved.model projection.bytes) :=
+  let checked := ProjectedClaim.accepted (replayed := replayed) projection
+  ⟨checked.val, checked.property, projection.canonical, rfl⟩
+
 /-- Assemble acceptance from independent equality checks tied to the same
 replay and original claim decoder. -/
 def Accepted.fromProjections {limits bits approved sources raw}

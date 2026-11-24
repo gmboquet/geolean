@@ -10,7 +10,9 @@ from unittest.mock import patch
 from geolean.core.budget import Budget
 from geolean.core.codec import canonical, decode, raw_digest
 from geolean.core.errors import VerificationError
-from geolean.core.water_carbon_feedback_native import ROLES, SelectedFiles, _render
+from geolean.core.water_carbon_feedback_native import (
+    CONTROLLED_FEEDBACK_DECLARATION, CONTROLLED_FEEDBACK_FILENAME, ROLES, SelectedFiles, _render,
+)
 from geolean.core.water_carbon_signed_feedback import select_feedback_replay_files
 from geolean.core.water_carbon_signed_inputs import open_signed_replay_inputs
 from test_water_carbon_signed_inputs import Packet, tagged
@@ -205,6 +207,26 @@ def _publication_fixture(root, variant):
     return packet, SelectedFiles(expected, tuple(originals[role] for role in ROLES), claim)
 
 
+def _stage_feedback_statement(packet, expected, **changes):
+    role = "controlled_feedback"
+    roots = packet.request["inputs"]
+    statement = canonical({
+        "format": "geolean-water-carbon-controlled-feedback-statement/1", "role": role,
+        "declaration": CONTROLLED_FEEDBACK_DECLARATION, "publication_sha256": roots["publication"],
+        "proof_request_sha256": roots["proof_request"], "link_graph_sha256": roots["link_graph"],
+        "published_approval_sha256": packet.publication["approval_sha256"],
+        "replay_approval_sha256": raw_digest(expected.approval),
+        "model_sha256": raw_digest(expected.originals[ROLES.index("model")]),
+        "candidate": packet.request["candidate"], "claim": decode(expected.claim), **changes,
+    })
+    pin = raw_digest(statement)
+    (packet.root / CONTROLLED_FEEDBACK_FILENAME).write_bytes(statement)
+    packet.request["claims"][role] = {"declaration": CONTROLLED_FEEDBACK_DECLARATION, "statement_sha256": pin}
+    packet.request["statements"][role] = {"file": CONTROLLED_FEEDBACK_FILENAME, "sha256": pin}
+    packet.write_request()
+    return statement
+
+
 class WaterCarbonSignedFeedbackTest(unittest.TestCase):
     def fixture(self, variant=None):
         return _publication_fixture(Path(self.enterContext(TemporaryDirectory())), variant)
@@ -249,6 +271,7 @@ class WaterCarbonSignedFeedbackTest(unittest.TestCase):
 
     def test_installed_projection_stages_no_claim_and_publishes_the_exact_output(self):
         packet, expected = self.fixture()
+        selected_statement = _stage_feedback_statement(packet, expected)
         args = self.projected_args(packet)
 
         def compile_projection(installation, modules, methods, declarations, source, proof_source, budget, **options):
@@ -256,7 +279,12 @@ class WaterCarbonSignedFeedbackTest(unittest.TestCase):
             self.assertNotIn('include_str "claim.json"', source)
             self.assertIn("ProjectedClaim.accepted", source)
             self.assertIn("WaterCarbonFeedbackInput.checkedProjectedClaim", declarations)
+            self.assertIn(CONTROLLED_FEEDBACK_DECLARATION, declarations)
+            self.assertIn("ControlledFeedbackStatement.ofProjection", source)
+            self.assertFalse((proof_source.parent / CONTROLLED_FEEDBACK_FILENAME).exists())
             return {"input_diagnostics": "GEOLEAN_WATER_CARBON_PROJECTED_CLAIM=" + expected.claim.decode("ascii") +
+                                         "\nGEOLEAN_WATER_CARBON_CONTROLLED_FEEDBACK_STATEMENT=" +
+                                         selected_statement.decode("ascii") +
                                          "\nGEOLEAN_WATER_CARBON_STATUS=REJECTED\n"}
 
         with patch("tools.replay_water_carbon_feedback.LeanInstallation") as installation, patch(
@@ -266,12 +294,15 @@ class WaterCarbonSignedFeedbackTest(unittest.TestCase):
             installation.return_value.compiler_measurements = []
             receipt = replay_candidate(args)
         self.assertEqual((args.destination / "claim.json").read_bytes(), expected.claim)
+        self.assertEqual((args.destination / CONTROLLED_FEEDBACK_FILENAME).read_bytes(), selected_statement)
         self.assertEqual(receipt["claim_sha256"], raw_digest(expected.claim))
         self.assertEqual(receipt["conditional_status"], "REJECTED")
+        self.assertEqual(receipt["controlled_feedback_statement"]["statement_sha256"], raw_digest(selected_statement))
         self.assertEqual(receipt["signed_feedback_input"]["request_sha256"], raw_digest(packet.request_path.read_bytes()))
 
     def test_ambiguous_or_inconsistent_projected_output_is_unpublished(self):
         packet, expected = self.fixture()
+        _stage_feedback_statement(packet, expected)
         args = self.projected_args(packet)
         claim = "GEOLEAN_WATER_CARBON_PROJECTED_CLAIM=" + expected.claim.decode("ascii") + "\n"
         controls = (claim + claim + "GEOLEAN_WATER_CARBON_STATUS=REJECTED\n",
@@ -297,7 +328,8 @@ class WaterCarbonSignedFeedbackTest(unittest.TestCase):
         self.assertFalse(args.destination.exists())
 
     def test_signed_compiler_mismatch_refuses_before_kernel_replay(self):
-        packet, _ = self.fixture()
+        packet, expected = self.fixture()
+        _stage_feedback_statement(packet, expected)
         args = self.projected_args(packet)
         with patch("tools.replay_water_carbon_feedback.LeanInstallation") as installation, patch(
             "geolean.core.water_carbon_feedback_native.check_owned_source",
@@ -306,4 +338,43 @@ class WaterCarbonSignedFeedbackTest(unittest.TestCase):
             with self.assertRaisesRegex(VerificationError, "WATER_CARBON_SIGNED_COMPILER"):
                 replay_candidate(args)
         compile_projection.assert_not_called()
+        self.assertFalse(args.destination.exists())
+
+    def test_foreign_re_pinned_statement_context_refuses_before_compiler_setup(self):
+        packet, expected = self.fixture()
+        args = self.projected_args(packet)
+        for field in ("publication_sha256", "published_approval_sha256", "replay_approval_sha256", "model_sha256"):
+            with self.subTest(field=field), patch("tools.replay_water_carbon_feedback.LeanInstallation") as installation:
+                _stage_feedback_statement(packet, expected, **{field: tagged("foreign " + field)})
+                with self.assertRaisesRegex(VerificationError, "WATER_CARBON_SIGNED_FEEDBACK_STATEMENT"):
+                    replay_candidate(args)
+                installation.assert_not_called()
+                self.assertFalse(args.destination.exists())
+
+    def test_foreign_requested_declaration_refuses_before_compiler_setup(self):
+        packet, expected = self.fixture()
+        _stage_feedback_statement(packet, expected)
+        packet.request["claims"]["controlled_feedback"]["declaration"] = "Fixture.substituted"
+        packet.write_request()
+        args = self.projected_args(packet)
+        with patch("tools.replay_water_carbon_feedback.LeanInstallation") as installation:
+            with self.assertRaisesRegex(VerificationError, "WATER_CARBON_SIGNED_FEEDBACK_STATEMENT"):
+                replay_candidate(args)
+        installation.assert_not_called()
+        self.assertFalse(args.destination.exists())
+
+    def test_different_compiled_statement_is_unpublished(self):
+        packet, expected = self.fixture()
+        staged = _stage_feedback_statement(packet, expected)
+        args = self.projected_args(packet)
+        changed = {**decode(staged), "publication_sha256": tagged("different emitted publication")}
+        diagnostics = ("GEOLEAN_WATER_CARBON_PROJECTED_CLAIM=" + expected.claim.decode("ascii") +
+                       "\nGEOLEAN_WATER_CARBON_CONTROLLED_FEEDBACK_STATEMENT=" + canonical(changed).decode("ascii") +
+                       "\nGEOLEAN_WATER_CARBON_STATUS=REJECTED\n")
+        with patch("tools.replay_water_carbon_feedback.LeanInstallation") as installation, patch(
+            "geolean.core.water_carbon_feedback_native.check_owned_source", return_value={"input_diagnostics": diagnostics},
+        ):
+            installation.return_value.compiler_digest = packet.request["compiler_sha256"]
+            with self.assertRaisesRegex(VerificationError, "WATER_CARBON_SIGNED_FEEDBACK_STATEMENT"):
+                replay_candidate(args)
         self.assertFalse(args.destination.exists())

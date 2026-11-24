@@ -2,10 +2,13 @@
 
 from dataclasses import dataclass
 
-from .codec import canonical, decode
+from .codec import canonical, decode, raw_digest
 from .errors import require
-from .water_carbon_feedback_native import MAX_ORIGINAL_BYTES, ROLES, _approved
-from .water_carbon_signed_inputs import LIMITS, _fields, _object, _pin, _pins
+from .water_carbon_feedback_native import (
+    CONTROLLED_FEEDBACK_DECLARATION, CONTROLLED_FEEDBACK_FORMAT, CONTROLLED_FEEDBACK_ROLE,
+    MAX_FEEDBACK_STATEMENT_BYTES, MAX_ORIGINAL_BYTES, ROLES, ControlledFeedbackBinding, _approved,
+)
+from .water_carbon_signed_inputs import LIMITS, _CANDIDATE, _fields, _object, _pin, _pins
 
 
 _CONTROL_NAMES = {"water": "receiving-water-volume", "carbon": "dissolved-carbon-stock"}
@@ -231,3 +234,32 @@ def select_feedback_replay_files(inputs, *, budget):
         remaining -= len(raw)
         originals.append(raw)
     return FeedbackReplayFiles(replay_approval, tuple(originals))
+
+
+def select_feedback_statement(inputs, selected, *, budget):
+    """Bind the signed statement to the measured publication and replay context."""
+    code = _ROOT + "_STATEMENT"
+    request = inputs.request
+    require(request["claims"][CONTROLLED_FEEDBACK_ROLE]["declaration"] == CONTROLLED_FEEDBACK_DECLARATION, code)
+    raw = inputs.read_statement(CONTROLLED_FEEDBACK_ROLE)
+    require(0 < len(raw) <= min(budget.limits.bytes, MAX_FEEDBACK_STATEMENT_BYTES), code)
+    budget.tick(len(raw))
+    roots = request["inputs"]
+    expected = {
+        "format": CONTROLLED_FEEDBACK_FORMAT, "role": CONTROLLED_FEEDBACK_ROLE,
+        "declaration": CONTROLLED_FEEDBACK_DECLARATION,
+        "publication_sha256": roots["publication"], "proof_request_sha256": roots["proof_request"],
+        "link_graph_sha256": roots["link_graph"], "published_approval_sha256": inputs.publication["approval_sha256"],
+        "replay_approval_sha256": raw_digest(selected.approval),
+        "model_sha256": raw_digest(selected.originals[ROLES.index("model")]), "candidate": request["candidate"],
+    }
+    statement = _fields(decode(raw, budget.limits), (*expected, "claim"), code)
+    _matches(statement, expected, code)
+    require(raw == canonical(statement, budget.limits), code)
+    claim = canonical(_object(statement["claim"], code), budget.limits)
+    require(len(claim) <= MAX_ORIGINAL_BYTES, code)
+    return ControlledFeedbackBinding(
+        publication=roots["publication"], proof_request=roots["proof_request"], link_graph=roots["link_graph"],
+        published_approval=inputs.publication["approval_sha256"],
+        candidate=tuple(request["candidate"][key] for key in _CANDIDATE), original=raw, claim=claim,
+    )

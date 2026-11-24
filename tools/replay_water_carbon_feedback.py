@@ -14,7 +14,7 @@ from geolean.core import water_carbon_feedback_native as native  # noqa: E402
 from geolean.core.budget import Budget, Limits  # noqa: E402
 from geolean.core.errors import VerificationError, require  # noqa: E402
 from geolean.core.lean_bridge import LeanInstallation  # noqa: E402
-from geolean.core.water_carbon_signed_feedback import select_feedback_replay_files  # noqa: E402
+from geolean.core.water_carbon_signed_feedback import select_feedback_replay_files, select_feedback_statement  # noqa: E402
 from geolean.core.water_carbon_signed_inputs import open_signed_replay_inputs  # noqa: E402
 from tools.replay_scientific_chain import publish, write_json  # noqa: E402
 
@@ -34,6 +34,7 @@ def replay_candidate(args):
             request = inputs.request
             require(request["proof_environment_sha256"] == args.environment_sha256, "WATER_CARBON_SIGNED_ENVIRONMENT")
             selected = select_feedback_replay_files(inputs, budget=budget)
+            statement = select_feedback_statement(inputs, selected, budget=budget)
             signed_inputs = {
                 "request_sha256": inputs.request_sha256,
                 "publication_sha256": request["inputs"]["publication"],
@@ -54,7 +55,7 @@ def replay_candidate(args):
         if signed_inputs is None:
             receipt = native.replay(selected, installation, stage, budget=budget)
         else:
-            receipt = native.replay_projected(selected, installation, stage, budget=budget)
+            receipt = native.replay_projected(selected, installation, stage, budget=budget, statement=statement)
             receipt["signed_feedback_input"] = signed_inputs
         write_json(stage / "compiler-executions.json", installation.compiler_measurements)
         write_json(stage / "receipt.json", receipt)
