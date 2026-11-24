@@ -1,0 +1,44 @@
+{
+  "argument": "The admitted lower normalizer proves positivity for the selected approximate posterior. The existing normalized-density integral theorem then substitutes the approximate moment certified by the same typed application.",
+  "build": {
+    "command": "lake --no-cache --rehash --no-ansi build +GeoLean.UQ.PosteriorSource +GeoLean.UQ.RobustSource +GeoLean.UQ.PartitionedDualSource",
+    "diagnostics_sha256": "sha256:8113791506ff0e866cc7e6f26cea770c15216e4976da70d9933a725a36635cfb",
+    "exit_code": 0,
+    "object_sha256": "sha256:0e85b8adf2b8cefef632f36cb1ce0c6f404957c093836974ea56151a299c1fc6"
+  },
+  "checked_signature": "@GeoLean.UQ.PosteriorSource.OriginalCertificate.approximate_expectation_eq : \u2200\n  {source request lawBytes likelihoodBytes : List UInt8} {limits : GeoLean.Wire.Limits} {bits : \u2115}\n  {sourceDigest lawDigest likelihoodDigest : String}\n  (certificate :\n    GeoLean.UQ.PosteriorSource.OriginalCertificate source request lawBytes likelihoodBytes limits bits sourceDigest\n      lawDigest likelihoodDigest)\n  (prior : MeasureTheory.Measure \u2191(GeoLean.UQ.PosteriorSource.Parameters certificate.packet))\n  {exact approximate test : \u2191(GeoLean.UQ.PosteriorSource.Parameters certificate.packet) \u2192 \u211d} {computed : \u211d},\n  GeoLean.UQ.PosteriorSource.Application certificate.packet prior exact approximate test computed \u2192\n    have p := certificate.packet.profile;\n    \u222b (x : \u2191(GeoLean.UQ.PosteriorSource.Parameters certificate.packet)),\n        test x \u2202GeoLean.UQ.normalizedPosterior prior approximate \u2191p.approximateNormalizer =\n      \u2191p.approximateUnnormalizedExpectation / \u2191p.approximateNormalizer",
+  "declaration": "GeoLean.UQ.PosteriorSource.OriginalCertificate.approximate_expectation_eq",
+  "depends_on": [
+    "GL-W45-A02-SCOPE"
+  ],
+  "format": "geolean-local-continuous-uq-implementation/1",
+  "module": "GeoLean.UQ.PosteriorSource",
+  "next": "Recheck the retained original fixtures and prove the approximate mean 1/2 for the constant likelihood on the same unit-interval law in tests/lean/accept/ContinuousUQ.lean.",
+  "scope": {
+    "bytes": 5882,
+    "path": "release/formal-handoffs/GL-W45-A02/local-scope.json",
+    "sha256": "sha256:cb0680bf97861774b7fcbd65be249f0a16c346a93c2911a873f98a4623b2bf7e"
+  },
+  "source": {
+    "bytes": 26187,
+    "path": "lean/GeoLean/UQ/PosteriorSource.lean",
+    "sha256": "sha256:471bb51fa27ecf7e9cd424cfc4fd1b0c2a900e14107c3a8ea39646998f5d9a12"
+  },
+  "source_audit": {
+    "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/PosteriorSourceAudit.olean PosteriorSourceAudit.lean",
+    "diagnostics_sha256": "sha256:7b968e09db5f769fad4d01f3ddc2bf38950d62f003a39ea5263c66adbb3d4041",
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.UQ.PosteriorSource.OriginalCertificate.approximate_expectation_eq": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "task": "GL-W45-A02-CHANGE-01"
+}

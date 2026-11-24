@@ -420,10 +420,30 @@ theorem OriginalCertificate.application_sound {source request lawBytes likelihoo
   rw [integral_normalizedPosterior exactMeasurable application.exact_nonnegative exactPositive,
     application.exact_moment]
 
+/-- The intermediate expectation uses the approximate moment and positive
+normalizer selected by the same original likelihood certificate. -/
+theorem OriginalCertificate.approximate_expectation_eq {source request lawBytes likelihoodBytes limits bits
+    sourceDigest lawDigest likelihoodDigest}
+    (certificate : OriginalCertificate source request lawBytes likelihoodBytes limits bits
+      sourceDigest lawDigest likelihoodDigest)
+    (prior : Measure (Parameters certificate.packet))
+    {exact approximate test : Parameters certificate.packet → ℝ} {computed : ℝ}
+    (application : Application certificate.packet prior exact approximate test computed) :
+    let p := certificate.packet.profile
+    (∫ x, test x ∂normalizedPosterior prior approximate (p.approximateNormalizer : ℝ)) =
+      (p.approximateUnnormalizedExpectation : ℝ) / (p.approximateNormalizer : ℝ) := by
+  dsimp only
+  obtain ⟨_, lowerPositive, _, approximateLower, _⟩ := certificate.numeric_valid.2.2
+  have positive : (0 : ℝ) < (certificate.packet.profile.approximateNormalizer : ℝ) := by
+    exact_mod_cast lowerPositive.trans_le approximateLower
+  rw [integral_normalizedPosterior application.approximate_integrable.1.aemeasurable
+    application.approximate_nonnegative positive, application.approximate_moment]
+
 #print axioms packet_sound
 #print axioms OriginalCertificate.source_meaning
 #print axioms meaning_sound
 #print axioms OriginalCertificate.sound
 #print axioms OriginalCertificate.application_sound
+#print axioms OriginalCertificate.approximate_expectation_eq
 
 end GeoLean.UQ.PosteriorSource
