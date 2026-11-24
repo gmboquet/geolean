@@ -1,0 +1,401 @@
+{
+  "build": {
+    "command": "\"$LAKE\" build +GeoLean.FEM.RefinementConvergence +GeoLean.FEM.RefinedQoICoverage",
+    "expected_modules": [
+      "GeoLean.FEM.RefinementConvergence",
+      "GeoLean.FEM.RefinedQoICoverage"
+    ]
+  },
+  "candidate": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "coverage_source": {
+      "path": "lean/GeoLean/FEM/RefinedQoICoverage.lean",
+      "revision": "e04db713a4b8fc7d79a98625f560369019e2f6ff",
+      "sha256": "sha256:b02da18242053d024d64d0e908ed6ea4a1b5979456b63e7026a94e2628342ff9"
+    },
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lean_toolchain": {
+      "path": "lean-toolchain",
+      "revision": "e04db713a4b8fc7d79a98625f560369019e2f6ff",
+      "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    },
+    "negative_fixture": {
+      "depends_on": [
+        "GL-W42-A03-FIXTURE-POSITIVE",
+        "GL-W42-A03-CHANGE-04"
+      ],
+      "historic_named_declarations": 11,
+      "path": "tests/lean/accept/RefinedQoICoverage.lean",
+      "revision": "5ea95eae0156534e725ba2a9e67927a2ed859d79",
+      "sha256": "sha256:626589b4c9c9ef330950d8b95b92b7e891e5b1b886e071c89d9bcc281f3735fa"
+    },
+    "package_lock": {
+      "path": "lake-manifest.json",
+      "revision": "e04db713a4b8fc7d79a98625f560369019e2f6ff",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "positive_fixture": {
+      "depends_on": [
+        "GL-W42-A03-SCOPE",
+        "GL-W42-A03-CHANGE-04"
+      ],
+      "historic_named_declarations": 4,
+      "path": "tests/lean/accept/RefinedQoICoverage.lean",
+      "revision": "829b363aca55713a3397db25be907bcc3e6d534d",
+      "sha256": "sha256:ddc8c785ec105f3456014367c1e326a169578b10aefe3ac023e79e87c8498b61"
+    },
+    "revision": "e04db713a4b8fc7d79a98625f560369019e2f6ff",
+    "source": {
+      "path": "lean/GeoLean/FEM/RefinementConvergence.lean",
+      "revision": "e04db713a4b8fc7d79a98625f560369019e2f6ff",
+      "sha256": "sha256:3fc94e5a9ae01101c0050a70e70c124b965793658e23b3cb51d3ea4d33f3a013"
+    }
+  },
+  "contract": "geolean-refinement-qoi-coverage/1",
+  "depends_on": [
+    "GL-W42-A03-CHANGE-01"
+  ],
+  "expected_positive": {
+    "certified_coverage_lower_bound": "1/2",
+    "coverage_worlds": {
+      "false": {
+        "absolute_error": "3/4",
+        "covered": true
+      },
+      "true": {
+        "absolute_error": "5/2",
+        "covered": false
+      }
+    },
+    "numeric_failure_mass": "0/1",
+    "numerical_radius": "5/8",
+    "statistical_failure_mass": "1/2",
+    "total_radius": "3/4"
+  },
+  "fixed_local_selection_and_law": {
+    "law": {
+      "atom_mass": {
+        "false": "1/2",
+        "true": "1/2"
+      },
+      "numerical_failure_budget": "0/1",
+      "numerical_good": [
+        "false",
+        "true"
+      ],
+      "statistical_failure_budget": "1/2",
+      "statistical_good": [
+        "false"
+      ]
+    },
+    "selection": {
+      "law": {
+        "ordinal": 43,
+        "role": "two-outcome-law"
+      },
+      "mesh_levels": [
+        {
+          "ordinal": 31,
+          "role": "coarse-mesh"
+        },
+        {
+          "ordinal": 37,
+          "role": "medium-mesh"
+        },
+        {
+          "ordinal": 41,
+          "role": "fine-mesh"
+        }
+      ],
+      "procedure": {
+        "ordinal": 47,
+        "role": "registered-observation-procedure"
+      },
+      "quantity": {
+        "ordinal": 29,
+        "role": "original-discharge-qoi"
+      },
+      "radii": {
+        "adjacent": [
+          "1/4",
+          "1/8"
+        ],
+        "solver": "1/8",
+        "statistical": "1/8",
+        "terminal": "1/8"
+      },
+      "scientific_context": {
+        "ordinal": 23,
+        "role": "original-scientific-model"
+      }
+    },
+    "trace": {
+      "mesh_values": [
+        "2/1",
+        "9/4",
+        "19/8"
+      ],
+      "reported": {
+        "false": "7/4",
+        "true": "0/1"
+      },
+      "solver": "15/8",
+      "target": "5/2"
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "open_handoff": {
+    "depends_on": [
+      "GL-W42-A03-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W38-A01-HANDOFF"
+    ],
+    "missing": [
+      "Approved exact installed original refinement outputs, solver and tail proofs, scientific QoI, procedure and actual law.",
+      "Independent coverage premises and candidate bindings for each error contribution.",
+      "Upstream GL-W41-A01 and GL-W38-A01 candidate handoffs."
+    ],
+    "procedure": "Select the independent complete original refinement/QoI context, all actual certified errors and same candidate law, and publish a bound against that exact installed model.",
+    "status": "open",
+    "task": "GL-W42-A03-HANDOFF"
+  },
+  "replay": {
+    "negative": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$NEGATIVE_OUTPUT/RefinedQoICoverage.olean\" tests/lean/accept/RefinedQoICoverage.lean",
+      "expected_exit": 0,
+      "expected_named_axioms": {
+        "GeoLean.RefinedQoICoverageFixture.exact_coarse_solver_difference_prevents_zero_allowance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.RefinedQoICoverageFixture.foreign_law_refused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.RefinedQoICoverageFixture.foreign_procedure_refused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.RefinedQoICoverageFixture.foreign_quantity_refused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.RefinedQoICoverageFixture.missing_second_refinement_contribution_refused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.RefinedQoICoverageFixture.reordered_original_meshes_refused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.RefinedQoICoverageFixture.same_law_refuses_zero_statistical_failure_risk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "task": "GL-W42-A03-REPLAY-NEGATIVE"
+    },
+    "positive": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 --root=\"$POSITIVE_OUTPUT\" -o \"$POSITIVE_OUTPUT/RefinedQoICoverage.olean\" \"$POSITIVE_OUTPUT/tests/lean/accept/RefinedQoICoverage.lean\"",
+      "expected_exit": 0,
+      "expected_named_axioms": {
+        "GeoLean.RefinedQoICoverageFixture.exact_refined_and_total_radii": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.RefinedQoICoverageFixture.original_scoped_refinement_report_has_half_coverage": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.RefinedQoICoverageFixture.original_three_mesh_selection_admitted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.RefinedQoICoverageFixture.reported_worlds_remain_distinguishable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "task": "GL-W42-A03-REPLAY-POSITIVE"
+    }
+  },
+  "retained_records": {
+    "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-coverage.json",
+    "revision": "929cd96978ce71d7596eb30734f349529835f6bf",
+    "sha256": "sha256:60967e511629b1a78355097a6380c2b7eeef2ba566b50857d0dbf3bb73062586"
+  },
+  "scoped_obligation": "Compose every finite checked refinement contribution, a distinct finer-mesh tail and original solver QoI error, then widen a statistical report on the same selected model, quantity, mesh roster, and probability law. The coverage calculation uses joint failure control on the same law.",
+  "source_prerequisites": {
+    "GL-W41-A04-CHANGE-04": {
+      "implementation": {
+        "depends_on": [
+          "GL-W41-A04-CHANGE-03",
+          "GL-W41-A03-CHANGE-02"
+        ],
+        "historic_named_declarations": 2,
+        "path": "lean/GeoLean/General/ScientificSolverAssembly.lean",
+        "revision": "92021f606b844e7dc3ce09f4a7d2279ba9ed656f",
+        "sha256": "sha256:6f1320dfbe6fe382f22de5b869d269cc0e9591f22cfee47651e3a56431d03437"
+      },
+      "record": {
+        "path": "release/formal-handoffs/GL-W41-A04/local-scientific-assembly-audit.json",
+        "revision": "658aebd0af385fc274234223e686e85447a712d3",
+        "sha256": "sha256:46f4b36d35d426c9a08c0f7f5c06e25fb61694845634338bae5a26ccd5ba553d"
+      }
+    },
+    "GL-W42-A02-CHANGE-02": {
+      "implementation": {
+        "path": "lean/GeoLean/FEM/SourceWire.lean",
+        "revision": "cedcef534e048d28211627139ff81b5a7aecdade",
+        "sha256": "sha256:ae9e84a9bee4c3139ff819a6676ca490dc63e3414c79a56b48fd7a5d0902e350"
+      },
+      "record": {
+        "path": "release/formal-handoffs/GL-W42-A02/local-general-simplex-replay.json",
+        "revision": "508b7c9a8a6d2724263fc201471bb68dd146b5a3",
+        "sha256": "sha256:4e7f3665da8d180baa5abf03f9a07f56af15e86801b716c6bd70b196b94ac7a7"
+      }
+    }
+  },
+  "status": "ready_for_scoped_standalone_replay",
+  "task": "GL-W42-A03-READY",
+  "upstream_replay_audits": {
+    "GL-W38-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "revision": "fc10df720f83913cf62994d4b3e88472345de16c",
+        "sha256": "sha256:46d35b61bad0e14c5fc21a50424c127537d1fb2a2514855894b0f8e49891d9b5"
+      },
+      "named_declarations": 8,
+      "section": "scoped_audit",
+      "signature_source": {
+        "path": "tests/lean/accept/StatementFuelSignatures.lean",
+        "revision": "7858512706c3ed9e0815e8253f28a8ee5c7a734e",
+        "sha256": "sha256:b213e8a190735e9f7275b3f8385b359b8e27defc6c6adffd8ab909f610bb7151"
+      },
+      "verified_replays": {
+        "negative": {
+          "fixture_sha256": "sha256:7965c4958cea64b067f14e5e4246760a042c413bd3b674ef7c9f267ea3aef4a8",
+          "object_sha256": "sha256:0d37d611e045d1debddb39c8a54818f1adc4c523abaf40d8b49a000d7bae2fc7",
+          "observed": {
+            "insufficient_byte_limit": 128,
+            "insufficient_fuel": 3,
+            "outcome": "Refused all six negative cases in the source-bound candidate."
+          },
+          "source_revision": "cf9aee4d1e7b981a30974894cec7045af6e20639"
+        },
+        "positive": {
+          "fixture_sha256": "sha256:7965c4958cea64b067f14e5e4246760a042c413bd3b674ef7c9f267ea3aef4a8",
+          "object_sha256": "sha256:0d37d611e045d1debddb39c8a54818f1adc4c523abaf40d8b49a000d7bae2fc7",
+          "observed": {
+            "accepted_fuel": 4,
+            "outcome": "Accepted original bytes, logical elaboration and exact reference.",
+            "syntax_height": 3
+          },
+          "source_revision": "cf9aee4d1e7b981a30974894cec7045af6e20639"
+        }
+      }
+    },
+    "GL-W41-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-audit.json",
+        "revision": "216744929486f546c28d4aea7f999ac2d006d16f",
+        "sha256": "sha256:12236c8d0f1de10102b991e01c1ff1ec83b5d60d49e9736a187ea861950a90df"
+      },
+      "named_declarations": 7,
+      "scoped_proposition": "GeoLean.General.SolverCertificate.encloses_requested_original_solution",
+      "verified_replays": {
+        "negative": {
+          "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-replay-negative.json",
+          "revision": "4508871bc208a7208b6e73ec2f7f08718b0ac582",
+          "sha256": "sha256:70552b73e746d32d37251edca070d8369cad1ffe43f4ce0d420fc694c7fb6bdd",
+          "task": "GL-W41-A01-REPLAY-NEGATIVE"
+        },
+        "positive": {
+          "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-replay-positive.json",
+          "revision": "98b65606ab69cf7fbbff05d351921218925ed0e2",
+          "sha256": "sha256:37fc6e08d9391668ebb80a35fabb00792ae34b25d6f12db47f827a973e63647b",
+          "task": "GL-W41-A01-REPLAY-POSITIVE"
+        }
+      }
+    }
+  },
+  "verified_stages": {
+    "GL-W42-A03-CHANGE-01": {
+      "depends_on": [
+        "GL-W42-A03-SCOPE"
+      ],
+      "historic_named_declarations": 2,
+      "path": "lean/GeoLean/FEM/RefinementConvergence.lean",
+      "revision": "c48c78dc0a2b802cc71c4386b8b267c09ce7ace2",
+      "sha256": "sha256:3fc94e5a9ae01101c0050a70e70c124b965793658e23b3cb51d3ea4d33f3a013"
+    },
+    "GL-W42-A03-CHANGE-02": {
+      "depends_on": [
+        "GL-W42-A03-CHANGE-01"
+      ],
+      "historic_named_declarations": 2,
+      "path": "lean/GeoLean/FEM/RefinedQoICoverage.lean",
+      "revision": "f5d311ee9561f2fa277b7b87bac2441da75b6735",
+      "sha256": "sha256:17698fdb708010eca62642f60b3a9999007ac9073f1b3e666e99f1c5addd892d"
+    },
+    "GL-W42-A03-CHANGE-03": {
+      "depends_on": [
+        "GL-W42-A03-CHANGE-02"
+      ],
+      "historic_named_declarations": 2,
+      "path": "lean/GeoLean/FEM/RefinedQoICoverage.lean",
+      "revision": "8a915631034f78d5ecaafe02df991496f26e2b5e",
+      "sha256": "sha256:145b95ccf4d85deae7e8070eee2ca61620c0f07dc240d6d5db35e2ec81a4f4c0"
+    },
+    "GL-W42-A03-CHANGE-04": {
+      "depends_on": [
+        "GL-W42-A03-CHANGE-03"
+      ],
+      "historic_named_declarations": 1,
+      "path": "lean/GeoLean/FEM/RefinedQoICoverage.lean",
+      "revision": "7ae822a0524917c1205b43e04d82f1776621e9f7",
+      "sha256": "sha256:b02da18242053d024d64d0e908ed6ea4a1b5979456b63e7026a94e2628342ff9"
+    },
+    "GL-W42-A03-FIXTURE-NEGATIVE": {
+      "depends_on": [
+        "GL-W42-A03-FIXTURE-POSITIVE",
+        "GL-W42-A03-CHANGE-04"
+      ],
+      "historic_named_declarations": 11,
+      "path": "tests/lean/accept/RefinedQoICoverage.lean",
+      "revision": "5ea95eae0156534e725ba2a9e67927a2ed859d79",
+      "sha256": "sha256:626589b4c9c9ef330950d8b95b92b7e891e5b1b886e071c89d9bcc281f3735fa"
+    },
+    "GL-W42-A03-FIXTURE-POSITIVE": {
+      "depends_on": [
+        "GL-W42-A03-SCOPE",
+        "GL-W42-A03-CHANGE-04"
+      ],
+      "historic_named_declarations": 4,
+      "path": "tests/lean/accept/RefinedQoICoverage.lean",
+      "revision": "829b363aca55713a3397db25be907bcc3e6d534d",
+      "sha256": "sha256:ddc8c785ec105f3456014367c1e326a169578b10aefe3ac023e79e87c8498b61"
+    },
+    "GL-W42-A03-SCOPE": {
+      "depends_on": [
+        "GL-W42-A02-CHANGE-02",
+        "GL-W41-A04-CHANGE-04"
+      ],
+      "path": "lean/GeoLean/FEM/RefinementConvergence.lean",
+      "revision": "508b7c9a8a6d2724263fc201471bb68dd146b5a3",
+      "sha256": "sha256:0e088344201b6d28a2db3eafafbfbc9cbc8ce0b6e5ad7adcc897d41f8269cc0d"
+    }
+  }
+}
