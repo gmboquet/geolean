@@ -14,10 +14,10 @@ private def bytes (text : String) : List UInt8 := text.toUTF8.data.toList
 private def posteriorSourcePin := "sha256:8fb5458f158edff8ccedc2931fda384a9b9f3a95e48e1e5bbb943ef5663f17b9"
 private def posteriorLawPin := "sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c"
 private def likelihoodPin := "sha256:b6aa3a0c4bf7e801b874003fcf336b63a5ce40aa9bbe52ca8d74542e2a722d90"
-private def posteriorSource := bytes r#"{"channels":{"discretization":{"basis":"fixture-exact-error","bound":"0/1"},"distribution":{"basis":"fixture-exact-error","bound":"0/1"},"numerical":{"basis":"fixture-exact-error","bound":"1/200"},"sampling":{"basis":"fixture-exact-error","bound":"0/1"},"solver":{"basis":"fixture-exact-error","bound":"1/200"},"surrogate":{"basis":"fixture-exact-error","bound":"0/1"}},"confidence":{"numerical_failure_risk":"0/1","statistical_risk":"0/1","total_risk":"0/1"},"format":"scicert-uq-certificate/0.1","law":{"family":"continuous-nonfinite/v1","model_premises":["uniform-unit-prior"],"source_digest":"sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c"},"mode":"continuous-posterior/v2","profile":{"approximate_normalizer":"1/1","approximate_unnormalized_expectation":"1/2","approximation_error":"1/100","domain":{"kind":"compact-real-interval/v1","lower":"0/1","upper":"1/1"},"end_to_end_bound":"3/25","exact_normalizer":"21/20","exact_unnormalized_expectation":"8/15","likelihood_digest":"sha256:b6aa3a0c4bf7e801b874003fcf336b63a5ce40aa9bbe52ca8d74542e2a722d90","likelihood_error":"1/20","normalizer_lower":"1/1","prior_digest":"sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c","proof":{"module":"GeoLean.UQ.Transport","source_digest":"sha256:0a766c4520cf1815c72350056e6b2264c108d1b9b358591dad02836141d8284a","theorem":"posterior_expectation_transport_with_errors"},"sampler_diagnostics":{"ess":999},"test_bound":"1/1"}}"#
-private def posteriorRequest := bytes r#"{"end_to_end_upper":"3/25","format":"scicert-uq-request/0.2","mode":"continuous-posterior/v2","required_channels":["discretization","distribution","numerical","sampling","solver","surrogate"],"source":"sha256:8fb5458f158edff8ccedc2931fda384a9b9f3a95e48e1e5bbb943ef5663f17b9","total_risk_upper":"0/1"}"#
-private def posteriorLaw := bytes r#"{"assumptions":["uniform-unit-prior"],"format":"scicert-uq-source-artifact/0.2","kind":"input-law/v2","origin":"synthetic-fixture","projection":{"family":"continuous-nonfinite/v1","model_premises":["uniform-unit-prior"]},"qualification":"NOT_QUALIFIED"}"#
-private def likelihood := bytes r#"{"assumptions":["uniform-affine-integral-reference"],"format":"scicert-uq-source-artifact/0.2","kind":"likelihood/v2","origin":"synthetic-fixture","projection":{"approximate_normalizer":"1/1","approximate_unnormalized_expectation":"1/2","domain":{"kind":"compact-real-interval/v1","lower":"0/1","upper":"1/1"},"exact_normalizer":"21/20","exact_unnormalized_expectation":"8/15","prior_digest":"sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c"},"qualification":"NOT_QUALIFIED"}"#
+private def posteriorSource := bytes (include_str "../../fixtures/continuous_uq/posterior-source.json")
+private def posteriorRequest := bytes (include_str "../../fixtures/continuous_uq/posterior-request.json")
+private def posteriorLaw := bytes (include_str "../../fixtures/continuous_uq/input-law.json")
+private def likelihood := bytes (include_str "../../fixtures/continuous_uq/likelihood.json")
 private def zeroSource := bytes r#"{"channels":{"discretization":{"basis":"fixture-exact-error","bound":"0/1"},"distribution":{"basis":"fixture-exact-error","bound":"0/1"},"numerical":{"basis":"fixture-exact-error","bound":"1/200"},"sampling":{"basis":"fixture-exact-error","bound":"0/1"},"solver":{"basis":"fixture-exact-error","bound":"1/200"},"surrogate":{"basis":"fixture-exact-error","bound":"0/1"}},"confidence":{"numerical_failure_risk":"0/1","statistical_risk":"0/1","total_risk":"0/1"},"format":"scicert-uq-certificate/0.1","law":{"family":"continuous-nonfinite/v1","model_premises":["uniform-unit-prior"],"source_digest":"sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c"},"mode":"continuous-posterior/v2","profile":{"approximate_normalizer":"1/1","approximate_unnormalized_expectation":"1/2","approximation_error":"1/100","domain":{"kind":"compact-real-interval/v1","lower":"0/1","upper":"1/1"},"end_to_end_bound":"3/25","exact_normalizer":"21/20","exact_unnormalized_expectation":"8/15","likelihood_digest":"sha256:b6aa3a0c4bf7e801b874003fcf336b63a5ce40aa9bbe52ca8d74542e2a722d90","likelihood_error":"1/20","normalizer_lower":"0/1","prior_digest":"sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c","proof":{"module":"GeoLean.UQ.Transport","source_digest":"sha256:0a766c4520cf1815c72350056e6b2264c108d1b9b358591dad02836141d8284a","theorem":"posterior_expectation_transport_with_errors"},"sampler_diagnostics":{"ess":999},"test_bound":"1/1"}}"#
 private def zeroRequest := bytes r#"{"end_to_end_upper":"3/25","format":"scicert-uq-request/0.2","mode":"continuous-posterior/v2","required_channels":["discretization","distribution","numerical","sampling","solver","surrogate"],"source":"sha256:66603ac9ee9685701522eef0c61d3626d53723558607fef649ea27c754148054","total_risk_upper":"0/1"}"#
 
@@ -214,6 +214,14 @@ theorem posterior_applied_from_originals :
   rw [measured, claim] at bound
   exact ⟨checked.1, by simpa [posteriorClaim] using bound⟩
 
+theorem posterior_approximate_mean_from_originals :
+    (∫ x : UnitDomain, x.val ∂normalizedPosterior unitLaw (fun _ => 1) 1) = 1 / 2 := by
+  obtain ⟨certificate, _, selected⟩ := Option.map_eq_some_iff.mp posterior_originals_replayed
+  have packet_matches : certificate.packet = posteriorPacket := congrArg Prod.fst selected
+  have checked := certificate.approximate_expectation_eq
+  rw [packet_matches] at checked
+  simpa [posteriorPacket] using checked unitLaw posterior_application
+
 private noncomputable def objective (x : UnitDomain) : ℝ := x.val / 2 - x.val ^ 2
 
 private theorem objective_integrable : Integrable objective unitLaw :=
@@ -263,6 +271,7 @@ theorem robust_global_from_originals :
 #print axioms endpoint_residual_has_interior_dip
 #print axioms posterior_reference
 #print axioms posterior_applied_from_originals
+#print axioms posterior_approximate_mean_from_originals
 #print axioms robust_uniform_reference
 #print axioms robust_global_from_originals
 
