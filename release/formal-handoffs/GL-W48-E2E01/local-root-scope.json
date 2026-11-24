@@ -1,0 +1,75 @@
+{
+  "available_local_fixture": "One known-preimage graph fixture and a transparent local request interpreter establish exact binder semantics. One transcript-byte substitution fails the same request bind.",
+  "candidate_baseline": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+  "depends_on": [],
+  "editable_source": {
+    "path": "lean/GeoLean/Proof/ControlledStudyCoupledRoot.lean",
+    "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+    "sha256": "sha256:32cd8e17c6f85fc514f5bcccc93d8973e7b09125b169f44c63d9940f1a2ed8c7"
+  },
+  "format": "geolean-local-controlled-root-scope/1",
+  "missing_domain_inputs": [
+    "SciCert supplies the authorized E2E-COMPOSE selection and released original candidate files.",
+    "The verifier supplies the approved request interpreter, measured digest provider and eight actual branch proofs.",
+    "GeoLean performs the candidate root replay and exports the independent evidence for GL-W48-E2E01-HANDOFF."
+  ],
+  "obligation": "Reconstruct one measured raw request and its selected graph. Match all eight branch proof files and exact dependencies, the shared policy and ordered scientific inputs. Conditional on native verified branch rules and accepted coupled replay, derive the requested coverage minimum, exact published statistics, and physical-terminal coverage.",
+  "prior_verified_roots": {
+    "coupled_root": {
+      "path": "release/formal-handoffs/GL-W48-E2E01/local-coupled-root.json",
+      "revision": "87d21a6c6ab0e4d52051e030a90b09b591948e32",
+      "sha256": "sha256:ef003b5183cfe31568fc7409a8aec17b05373ecbd8f95bdc90311fe269638fe5"
+    },
+    "readiness": {
+      "path": "release/formal-handoffs/GL-W48-E2E01/local-controlled-study-readiness.json",
+      "revision": "945569a149781602abff5c26764438f49f7c0990",
+      "sha256": "sha256:ea4f7e825c425ba463053b64f25a217256728751775acb13c05875a847426ff0"
+    }
+  },
+  "registered_runtime_contract": {
+    "common_original_roles": [
+      "forward source and publication",
+      "inverse original request, history witnesses and report",
+      "statistical execution, confirmation words, outcomes and publication",
+      "identification"
+    ],
+    "external_request": "E2E-COMPOSE",
+    "graph_selection": "GeoLean.Proof.ControlledStudyOriginals.Selection",
+    "minimum_coverage_fixture": "19/20",
+    "ordered_required_edges": {
+      "chronology": [
+        "coupled_dynamics"
+      ],
+      "coupled_dynamics": [
+        "solver_fem"
+      ],
+      "forward_uq": [
+        "coupled_dynamics",
+        "chronology"
+      ],
+      "fossil_likelihood": [
+        "chronology"
+      ],
+      "identification": [
+        "forward_uq",
+        "inverse_uq"
+      ],
+      "inverse_uq": [
+        "coupled_dynamics",
+        "fossil_likelihood"
+      ],
+      "solver_fem": [],
+      "statistical_coverage": [
+        "forward_uq",
+        "inverse_uq",
+        "identification"
+      ]
+    },
+    "owned_projection": "GeoLean.Proof.ControlledStudyCoupledRoot.RequestProjection",
+    "positive_binding": "GeoLean.Proof.ControlledStudyCoupledRoot.bindRequest",
+    "selected_claim": "GeoLean.Proof.ControlledStudyCoupledRoot.Checked.certified"
+  },
+  "remaining_premises": "The verified interpreter and digest-provider operation, actual candidate branch proofs and accepted coupled physical-statistical replay are independently selected. Their conjunction cannot be instantiated by composing unrelated development fixtures.",
+  "status": "scoped",
+  "task": "GL-W48-E2E01-SCOPE"
+}
