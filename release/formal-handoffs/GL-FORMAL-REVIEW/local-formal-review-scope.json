@@ -1,0 +1,84 @@
+{
+  "contract": "geolean-formal-review-selection/1",
+  "depends_on": [],
+  "format": "geolean-local-development-handoff/1",
+  "next": {
+    "execute": "Retain the four selected declarations in the normal named axiom audit and add exact review inventory generation. Reconstruct the selected declaration origins from Lean and record the checked source and object inventory. Change one named declaring module for the adverse origin-binding fixture.",
+    "task": "GL-FORMAL-REVIEW-CHANGE-01"
+  },
+  "obligation": "For the four exact formal roles, recover the named declaration and source module from the selected native compiler environment, bind the checked source and compiled object identities, and retain the named axiom audit and measured import originals.",
+  "owned_audit_entrypoint": {
+    "bytes": 54346,
+    "path": "tests/lean/AxiomAudit.lean",
+    "sha256": "sha256:5552845931d12f3594b23186637b0e3025475ad5d199d410e13bbd1695813937"
+  },
+  "remaining": [
+    "The complete shipped profile inventory still requires independent release approval and the GL-LIBRARY-RELEASE audit.",
+    "Local scoped proofs retain their physical, observation and official deployment premises."
+  ],
+  "selected_roles": [
+    {
+      "declaration": "GeoLean.Coupling.TimeGeology.support_exact",
+      "local_scope": {
+        "bytes": 11200,
+        "path": "release/formal-handoffs/GL-L-TIME-GEOLOGY/local-audit.json",
+        "sha256": "sha256:f3bf5838adaa300cc85bd4d1e87c602928a129cfc7e2cfab9d65f69c00a3acbe"
+      },
+      "module": "GeoLean.Coupling.TimeGeology",
+      "role": "mathematical",
+      "source": {
+        "bytes": 5963,
+        "path": "lean/GeoLean/Coupling/TimeGeology.lean",
+        "sha256": "sha256:a0d2a58d7138b0660ddacc9c87cdfdf44674ea86bf22c5597331a8ad8c91db1a"
+      }
+    },
+    {
+      "declaration": "GeoLean.Coupling.WaterCarbonPrefix.Checked.receiver_prefix_error",
+      "local_scope": {
+        "bytes": 22349,
+        "path": "release/formal-handoffs/GL-L-WATER-CARBON/local-prefix-audit.json",
+        "sha256": "sha256:ea1ae76377163e40807421b54facdd259337d49d4abe39b96932113cfaa78d50"
+      },
+      "module": "GeoLean.Coupling.WaterCarbonPrefix",
+      "role": "numerical",
+      "source": {
+        "bytes": 5582,
+        "path": "lean/GeoLean/Coupling/WaterCarbonPrefix.lean",
+        "sha256": "sha256:7bca3d292f00e5fde215af16a46b3b1ac6148c2f256aa66310f84b1155f2b910"
+      }
+    },
+    {
+      "declaration": "GeoLean.Foundation.FrozenE2EProducer.Checked.same_selected_likelihood",
+      "local_scope": {
+        "bytes": 33015,
+        "path": "release/formal-handoffs/GL-W51-E2E01/local-frozen-producer-audit.json",
+        "sha256": "sha256:1b69890fde79d5850e108c6bc5fe6dc7f0b672d22ae2d4c73843571be2d6a1da"
+      },
+      "module": "GeoLean.Foundation.FrozenE2EProducer",
+      "role": "statistical",
+      "source": {
+        "bytes": 14246,
+        "path": "lean/GeoLean/Foundation/FrozenE2EProducer.lean",
+        "sha256": "sha256:329988d624cd8c8bdb7d5e4c4b040d4c0fef6aaa56524e0100b9bf52e8e46cac"
+      }
+    },
+    {
+      "declaration": "GeoLean.Proof.OneStrataUseGraph.CheckedRoot.originals",
+      "local_scope": {
+        "bytes": 22804,
+        "path": "release/formal-handoffs/GL-W48-USE01/local-onestrata-use-native-audit.json",
+        "sha256": "sha256:06c486b6d21f827842050feb6a6603ce343804320dcaf117fc443609b8a63010"
+      },
+      "module": "GeoLean.Proof.OneStrataUseGraph",
+      "role": "domain",
+      "source": {
+        "bytes": 23833,
+        "path": "lean/GeoLean/Proof/OneStrataUseGraph.lean",
+        "sha256": "sha256:d84847be8a135bd532cbd6b19206a8aa0d885c8159c7180a62334158dec1c98c"
+      }
+    }
+  ],
+  "source_candidate": "ca260f4447e87820429df95edff344c6668a3091",
+  "status": "selected_owned_formal_inventory",
+  "task": "GL-FORMAL-REVIEW-SCOPE"
+}
