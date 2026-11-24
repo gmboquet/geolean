@@ -380,5 +380,98 @@
       ]
     },
     "remaining": "Perform and record the scoped replay stages in task order. The upstream audit records supply the standalone prerequisite results. Installed candidate compatibility and the original SciCert proof request, program and host evidence remain open."
+  },
+  "replay_positive": {
+    "task": "GL-W39-LANG01-REPLAY-POSITIVE",
+    "depends_on": [
+      "GL-W39-LANG01-READY",
+      "GL-W39-LANG01-FIXTURE-POSITIVE",
+      "GL-W06-AUDIT",
+      "GL-W07-A01-AUDIT"
+    ],
+    "readiness_revision": "245ce7aca65f873dc26f903adbf066c2d8591e7b",
+    "upstream_replay_audits": {
+      "GL-W06-AUDIT": {
+        "artifact": "release/formal-handoffs/GL-W06/exact-method-handoff.json",
+        "sha256": "sha256:f847d236fee0b0dcebda53d1d451132a48effa6400960d337992e49060e9b480",
+        "checked_named_audit_entries": 10
+      },
+      "GL-W07-A01-AUDIT": {
+        "artifact": "release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json",
+        "sha256": "sha256:fd9ac38f8589f1ed0e214703f98ad3af02f9d0b68d1d6d63e78189ea5fdb0418",
+        "checked_named_audit_entries": 21
+      }
+    },
+    "environment_verification": {
+      "command": "python3 -B tools/proof_environment.py verify --bundle BUNDLE --expected APPROVED_SHA256",
+      "verified_original_inventory": {
+        "passed": true,
+        "entries": 46422,
+        "file_bytes": 4866252655,
+        "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+      },
+      "lake_dependency_setup": "The archived dependency lock matched the verified bundle's project lock. Only the private Lake manifest was translated to local paths for the same copied dependencies. Lake reported the expected git/path kind warning and completed without a dependency update."
+    },
+    "actual_result": "Lake built the selected parser module and Lean replayed the fixture for the original 89-byte language 1.0 program. The exact expected native AST was returned, the checked host projection matched, and the original grammar, spans and resource relations held. The replay compiled the shared fixture, including its adverse theorem. The negative task still requires its own replay record.",
+    "named_module_axiom_audit": {
+      "GeoLean.Language.V1.Parser.hostView_sound": {
+        "printed": true,
+        "axioms": [
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.Language.V1.Parser.parseBytes_sound": {
+        "printed": true,
+        "axioms": [
+          "propext"
+        ],
+        "passed": true
+      },
+      "GeoLean.Language.V1.Parser.parseHostBytes_result_sound": {
+        "printed": true,
+        "axioms": [
+          "propext"
+        ],
+        "passed": true
+      }
+    },
+    "verification": {
+      "build_command": "\"$LAKE\" build +GeoLean.Language.V1.ParserSoundness",
+      "build_diagnostics_sha256": "sha256:6253df7456a17fa8d2fd737be45e2271a81871e0a0aaffbed420bd24f5f6d406",
+      "build_exit": 0,
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "fixture_object_sha256": "sha256:b893237ab9dde775a7fcac1b00306e701eee6cacfb82dacc9692b9b9e12e3c30",
+      "fixture_source_sha256": "sha256:fa5b39cfd82b35bc688b1682eee3231bffff63d00fdce46d69ed3cb080fdee59",
+      "lake_executable_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "lean_executable_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "local_lake_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+      "module_object_sha256": "sha256:db9218a7ce19897948e74c7d473c4032c88b6f165fa3a0176c66462bc78a1b00",
+      "module_source_sha256": "sha256:376cfe77aa38ffc0166d6695227a62e75fb07fc5852458923c4f0fc9ca7f651d",
+      "named_axiom_audit": {
+        "GeoLean.OriginalParserResultFixture.exact_module_returned": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.OriginalParserResultFixture.exact_original_admitted": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_bytes_sha256": "sha256:b7449c88829952b6f26c83e80355541ab80561435dd9f5b1ce81701609eb1f58",
+      "replay_command": "\"$LAKE\" env lean -j 1 --tstack=65536 -M 24576 -o \"$OUTPUT/OriginalParserResult.olean\" tests/lean/accept/OriginalParserResult.lean",
+      "replay_diagnostics_sha256": "sha256:345c060899d600eb9e256d206df3933a72d3b0f2added22ea0f85f591fa44254",
+      "replay_exit": 0,
+      "source_revision": "68545c7fed4377fbcc2c5eb641f741064e306ce6"
+    },
+    "remaining": "The standalone replay covers the selected development bytes and parser relation. Installed candidate compatibility and original SciCert program and host evidence remain open."
   }
 }
