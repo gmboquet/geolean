@@ -1,0 +1,216 @@
+{
+  "audit_prerequisites": {
+    "GL-W39-A01-AUDIT": {
+      "meaning": "Preserve a separate original program/request with bounded decoding. Import-policy success carries no assumption or mean-report credit.",
+      "record": {
+        "bytes": 11593,
+        "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-audit.json",
+        "sha256": "sha256:49046f885ea9f2608b259d8617d36e7f44e87703d9797bd900f1421da7d0e259"
+      },
+      "revision": "6be428d72d457dafb53f0f6a21e34e2c110530c6",
+      "task_original_revision": "926d26bef50685c6994d62022a1cfff9a71abf41"
+    },
+    "GL-W41-A01-AUDIT": {
+      "meaning": "Reuses the scoped solver rule which requires the original requested numerical witness under the separately measured checker and prefix. Import selection itself never grants a solver witness.",
+      "record": {
+        "bytes": 25604,
+        "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-audit.json",
+        "sha256": "sha256:12236c8d0f1de10102b991e01c1ff1ec83b5d60d49e9736a187ea861950a90df"
+      },
+      "revision": "216744929486f546c28d4aea7f999ac2d006d16f",
+      "task_original_revision": "216744929486f546c28d4aea7f999ac2d006d16f"
+    }
+  },
+  "build": {
+    "command": "lake --no-cache --rehash --no-ansi build +GeoLean.Foundation.OptionalImportPolicy",
+    "diagnostics": {
+      "bytes": 28400,
+      "path": "/private/tmp/geolean-w51-a03-optional-import.hff9dA/results/positive-build.log",
+      "sha256": "sha256:5486e2560ccd37a964818e6c36d993a0ddc188a7eaac9c4e0f1b9367731c2fe6"
+    },
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.Foundation.OptionalImportPolicy.CheckedOmission.original_and_absent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Foundation.OptionalImportPolicy.review_accepts_exact_module": [
+        "propext"
+      ]
+    }
+  },
+  "candidate_revision": "e41fa93db63e8f4efc81e4d412cf8fdabb7d4de4",
+  "depends_on": [
+    "GL-W51-A03-READY",
+    "GL-W51-A03-FIXTURE-POSITIVE",
+    "GL-W39-A01-AUDIT",
+    "GL-W41-A01-AUDIT"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "fixture": {
+    "checked_fixture": {
+      "approved_aux_import": "Mathlib.Tactic.Eval",
+      "description": "Materialize the exact original roster as Lean data during elaboration. The kernel tests the full roster; independent remeasurement verifies the retained text.",
+      "file": {
+        "bytes": 1783,
+        "path": "tests/lean/accept/ObservedOptionalImportOmission.lean",
+        "sha256": "sha256:ff56545b626d0cc69c357a08bb59efe3a7a7dd480f565c554b9414d75d515861"
+      },
+      "preflight": {
+        "bytes": 510,
+        "path": "/private/tmp/geolean-w51-a03-optional-import.hff9dA/results/preflight-positive.log",
+        "sha256": "sha256:cb86e42a66f75830895e8d36210e4d7edc89b8212b81379c03846a92609657b0"
+      },
+      "revision": "e41fa93db63e8f4efc81e4d412cf8fdabb7d4de4"
+    },
+    "record": {
+      "bytes": 3274,
+      "path": "release/formal-handoffs/GL-W51-A03/local-positive-fixture.json",
+      "sha256": "sha256:1e2d918b6d0e9fd9fdbcda2d324b65418b9ddbced455922d06ef2a3c3501c7ac"
+    },
+    "revision": "618319ba6e9b9f728fc79bd95615434a5c07292b",
+    "task_original_revision": "618319ba6e9b9f728fc79bd95615434a5c07292b"
+  },
+  "format": "geolean-local-optional-import-positive-replay/1",
+  "import_identities": {
+    "counts": {
+      "geolean": 25,
+      "locked-dependency": 610,
+      "toolchain": 1731
+    },
+    "external_verification": "Every measured compiler and locked dependency object matches the existing approved environment inventory. Dependency sources match the same inventory.",
+    "fixture_additions": [
+      "Mathlib.Tactic.Eval"
+    ],
+    "fixture_diagnostics": {
+      "bytes": 449050,
+      "path": "/private/tmp/geolean-w51-a03-optional-import.hff9dA/results/fixture-measured-imports.log",
+      "sha256": "sha256:fe2c8f50fa898a4cd36637aef85b60f326f728cbe05d2d0b63f6392153ce9475"
+    },
+    "fixture_imports": 2366,
+    "fixture_probe_source": {
+      "bytes": 691,
+      "path": "/private/tmp/geolean-w51-a03-optional-import.hff9dA/project/InspectOptionalFixtureClosure.lean",
+      "sha256": "sha256:700a78bdaf8cae6ad4a3d00c3a9eed11f84c9041abfdfe2ae32d3fd52f75b1b1"
+    },
+    "measured_objects": {
+      "bytes": 1008435,
+      "path": "/private/tmp/geolean-w51-a03-optional-import.hff9dA/results/measured-module-identities.json",
+      "sha256": "sha256:977a4472ffcd6f4afb4e862ba74f58a787227c0a952e843f6fbf1ad5b817620d"
+    },
+    "policy_diagnostics": {
+      "bytes": 448878,
+      "path": "/private/tmp/geolean-w51-a03-optional-import.hff9dA/results/positive-measured-imports.log",
+      "sha256": "sha256:c606f9c1e0aa87c2acbad0d522b7ecd7e936954edbb99fda8b35008aa80bca7f"
+    },
+    "policy_imports": 2365,
+    "selected_method": {
+      "class": "geolean",
+      "module": "GeoLean.Foundation.OptionalImportPolicy",
+      "object": {
+        "bytes": 609144,
+        "path": ".lake/build/lib/lean/GeoLean/Foundation/OptionalImportPolicy.olean",
+        "sha256": "sha256:605d2b5c05b409c4915a04881734ec9336996a1c46c0274ab8a0ddc7f9532562"
+      },
+      "origin": "private selected source build",
+      "scope": "policy",
+      "source": {
+        "bytes": 5613,
+        "path": "lean/GeoLean/Foundation/OptionalImportPolicy.lean",
+        "sha256": "sha256:dab34d91c3794757602e2ffea2c94de4b6a88044657a7806fca73418a26c93c5"
+      }
+    }
+  },
+  "mandatory_lock": {
+    "bytes": 3530,
+    "path": "lake-manifest.json",
+    "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+  },
+  "mandatory_package_names": {
+    "bytes": 82,
+    "path": "tests/fixtures/optional_import_policy/mandatory-package-names.txt",
+    "sha256": "sha256:1f5e85a522f934f1a5e7d608f4352ba0676389389911ec97adcf7d55bf0c9788"
+  },
+  "observed": {
+    "Physlib": "omitted",
+    "SciLean": "omitted",
+    "mandatory_packages": [
+      "Cli",
+      "LeanSearchClient",
+      "Qq",
+      "aesop",
+      "batteries",
+      "importGraph",
+      "mathlib",
+      "plausible",
+      "proofwidgets"
+    ],
+    "observed_module_count": 2365,
+    "optional_modules_in_measured_closure": [],
+    "reuse_without_review": false
+  },
+  "observed_import_names": {
+    "bytes": 65996,
+    "path": "tests/fixtures/optional_import_policy/measured-import-names.txt",
+    "sha256": "sha256:b707cf8f76188d2e6e541483e962d4c0c6c4e1b69129a79f371674d44ff86233"
+  },
+  "omission_originals": {
+    "Physlib": {
+      "bytes": 132,
+      "path": "tests/fixtures/optional_import_policy/physlib-omission.json",
+      "sha256": "sha256:2213df9fe25325e03dece96dca3b0f42d5f84a83da71fa9a5c475a63e606304f"
+    },
+    "SciLean": {
+      "bytes": 132,
+      "path": "tests/fixtures/optional_import_policy/scilean-omission.json",
+      "sha256": "sha256:96df1fd02a148cf80196fede7835daf69406aaeb852cd6ac66b455f87f50d68c"
+    }
+  },
+  "proof": {
+    "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/ObservedOptionalImportOmission.olean tests/lean/accept/ObservedOptionalImportOmission.lean",
+    "diagnostics": {
+      "bytes": 510,
+      "path": "/private/tmp/geolean-w51-a03-optional-import.hff9dA/results/positive.log",
+      "sha256": "sha256:cb86e42a66f75830895e8d36210e4d7edc89b8212b81379c03846a92609657b0"
+    },
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.ObservedOptionalImportOmissionFixture.omission_does_not_supply_reuse_review": [],
+      "GeoLean.ObservedOptionalImportOmissionFixture.original_physlib_omitted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.ObservedOptionalImportOmissionFixture.original_scilean_omitted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "bytes": 5170792,
+      "path": "/private/tmp/geolean-w51-a03-optional-import.hff9dA/project/replay/ObservedOptionalImportOmission.olean",
+      "sha256": "sha256:70bdae8bf46a74d26f2d73f98981347dae0ea35a81985f5202bd924fec6a035d"
+    },
+    "source": {
+      "bytes": 1783,
+      "path": "tests/lean/accept/ObservedOptionalImportOmission.lean",
+      "sha256": "sha256:ff56545b626d0cc69c357a08bb59efe3a7a7dd480f565c554b9414d75d515861"
+    }
+  },
+  "readiness": {
+    "bytes": 8454,
+    "path": "release/formal-handoffs/GL-W51-A03/local-readiness.json",
+    "sha256": "sha256:b0b79bfdbf1ebdb682aad310b7c7caabdce31a04d7c095aa1792bc77f0879c8a"
+  },
+  "role": "The actual scoped Lean closure contains neither optional library. Original explicit omissions succeed and provide no approval to load an optional import.",
+  "task": "GL-W51-A03-REPLAY-POSITIVE"
+}
