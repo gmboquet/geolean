@@ -30,7 +30,7 @@ structure RateReference where
   sourceSupport : List CellSupport
   slabs : List SlabDensities
 
-private def text? : Value → Option String
+def text? : Value → Option String
   | .string value => some value
   | _ => none
 
@@ -50,18 +50,23 @@ private def mean? (bits : Nat) (value : Value) : Option Mean := do
   guard (!cell.isEmpty ∧ 0 ≤ deviation)
   return ⟨cell, mean, deviation⟩
 
+def matchExtensiveContext (bits : Nat) (selected : Selection)
+    (fields : List (String × Value)) : Option Unit := do
+  literal? "lateral-water-discharge" (← field? fields "quantity")
+  literal? "time-mean-extensive-amount" (← field? fields "representation")
+  let unit ← field? fields "unit" >>= array? integer?
+  guard (unit = [3, 0, -1, 0, 0, 0, 0])
+  let (opening, closing) ← field? fields "window" >>= period? bits
+  guard (selected.knots.head? = some opening ∧ selected.knots.getLast? = some closing)
+
 def decodeField (bits : Nat) (selected : Selection) (value : Value) : Option (List Mean) := do
   let fields ← object? ["format", "source_grid", "density_unit", "reconstruction",
     "rows", "quantity", "representation", "unit", "window"] value
   literal? "scicert-spacetime-cell-field/1" (← field? fields "format")
   literal? selected.support.donorMesh.digest (← field? fields "source_grid")
-  literal? "lateral-water-discharge" (← field? fields "quantity")
-  literal? "time-mean-extensive-amount" (← field? fields "representation")
-  let unit ← field? fields "unit" >>= array? integer?
+  matchExtensiveContext bits selected fields
   let densityUnit ← field? fields "density_unit" >>= array? integer?
-  guard (unit = [3, 0, -1, 0, 0, 0, 0] ∧ densityUnit = [1, 0, -1, 0, 0, 0, 0])
-  let (opening, closing) ← field? fields "window" >>= period? bits
-  guard (selected.knots.head? = some opening ∧ selected.knots.getLast? = some closing)
+  guard (densityUnit = [1, 0, -1, 0, 0, 0, 0])
   let reconstruction ← field? fields "reconstruction" >>= text?
   let rows ← field? fields "rows" >>= array? (mean? bits)
   guard (reconstruction = "cell-mean-with-pointwise-density-deviation" ∨
@@ -69,7 +74,7 @@ def decodeField (bits : Nat) (selected : Selection) (value : Value) : Option (Li
       rows.all (fun row => row.deviation == 0) = true))
   return rows
 
-private def supportRow? (bits : Nat) (cell : String) (value : Value) : Option CellSupport := do
+def supportRow? (bits : Nat) (cell : String) (value : Value) : Option CellSupport := do
   let fields ← object? ["time_interval", "area_time"] value
   let (opening, closing) ← field? fields "time_interval" >>= period? bits
   let area ← field? fields "area_time" >>= rational? bits
@@ -92,20 +97,24 @@ def decodeReference (bits : Nat) (selected : Selection) (value : Value) : Option
   return ⟨← support.mapM fun (cell, value) => supportRow? bits cell value,
     ← field? fields "slabs" >>= array? (densities? bits)⟩
 
-private def measuredSupport? (slabs : List Slab) (cell : String) : Option CellSupport := do
+def measuredSupport? (slabs : List Slab) (roster : Slab → List (String × ℚ))
+    (cell : String) : Option CellSupport := do
   let active := slabs.filterMap fun slab =>
-    (slab.areas.donors.lookup cell).map fun area => (slab, area)
+    (roster slab).lookup cell |>.map fun area => (slab, area)
   let first ← active.head?
   let last ← active.getLast?
   let width := (active.map (fun row => row.1.width)).sum
   let areaTime := (active.map Prod.snd).sum
   let bound : CellSupport := ⟨cell, first.1.start, last.1.stop, areaTime⟩
-  -- An intermittent cell cannot silently acquire a whole-window mean.
+  -- Verify the contiguous active period of the extensive mean.
   guard (0 < width ∧ width = bound.stop - bound.start ∧ 0 < areaTime)
   return bound
 
+def CellSupport.activeDuration (support : CellSupport) : ℚ :=
+  support.stop - support.start
+
 def CellSupport.nominalDensity (support : CellSupport) (mean : ℚ) : ℚ :=
-  mean * (support.stop - support.start) / support.areaTime
+  mean * support.activeDuration / support.areaTime
 
 private def attachDensities? (densities : List (String × ℚ)) (slab : Slab) :
     Option (WaterCarbonSignedPrefix.Slab × SlabDensities) := do
@@ -125,7 +134,7 @@ def reconstruct (slabs : List Slab) (means : List Mean) : Option Reconstruction 
   let names := means.map Mean.cell
   let activeNames := (slabs.flatMap (fun slab => slab.areas.donors.map Prod.fst)).eraseDups
   guard (names.Nodup ∧ names.Perm activeNames)
-  let support ← means.mapM fun row => measuredSupport? slabs row.cell
+  let support ← means.mapM fun row => measuredSupport? slabs (fun slab => slab.areas.donors) row.cell
   let densities := (support.zip means).map fun row => (row.1.cell, row.1.nominalDensity row.2.value)
   let checked ← slabs.mapM (attachDensities? densities)
   return ⟨support, checked.map Prod.fst, checked.map Prod.snd⟩

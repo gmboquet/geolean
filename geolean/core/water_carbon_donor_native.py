@@ -32,7 +32,10 @@ class SelectedDonorRates:
 
 def select_donor_rate_inputs(inputs, *, budget):
     """Keep the admitted donor bytes and a separate original-backed rate reference."""
-    nominal = select_nominal_replay_inputs(inputs, budget=budget)
+    return donor_rate_inputs(select_nominal_replay_inputs(inputs, budget=budget), budget=budget)
+
+
+def donor_rate_inputs(nominal, *, budget):
     selected = nominal.slabs
     rates = decode(nominal.projection, budget.limits)
     geometry = decode(selected.support.geometry, budget.limits)
@@ -48,6 +51,14 @@ def select_donor_rate_inputs(inputs, *, budget):
         "slabs": [{key: row[key] for key in ("slab_sha256", "donor_density_m_s")} for row in rates["slabs"]],
     }
     return SelectedDonorRates(selected, field, canonical(reference, budget.limits))
+
+
+def replay_files(selected):
+    return {
+        STAGED_WITNESS: selected.slabs.original,
+        FIELD_FILE: selected.field,
+        REFERENCE_FILE: selected.reference,
+    }
 
 
 def render(selected, budget):
@@ -80,11 +91,7 @@ end WaterCarbonDonorRateInput
 def replay_donor_rates(selected, installation, stage, *, budget):
     """Stage the measured geometry, field and reference and audit the Lean result."""
     stage = Path(stage)
-    staged = {
-        STAGED_WITNESS: selected.slabs.original,
-        FIELD_FILE: selected.field,
-        REFERENCE_FILE: selected.reference,
-    }
+    staged = replay_files(selected)
     require(sum(map(len, staged.values())) <= budget.limits.bytes, _CODE + "_BYTES")
     for name, raw in staged.items():
         # Canonicality of the verifier-owned projections and UTF-8 validity
