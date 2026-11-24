@@ -5,8 +5,9 @@ original claim bytes. The adapter checks this projection under the approved
 original-role roster. Signatures and release authority are host premises. -/
 namespace GeoLean.Coupling.WaterCarbonFeedbackClaim
 
-open GeoLean.Coupling.WaterCarbonFeedbackBalance (StockComparison StockPair TerminalReview)
-open GeoLean.Coupling.WaterCarbonFeedbackReplay (Approval Originals Claim Verified verify)
+open GeoLean.Coupling.WaterCarbonFeedbackBalance (Review StockComparison StockPair TerminalReview)
+open GeoLean.Coupling.WaterCarbonFeedbackReplay (Approval Originals Claim Replayed Verified verify
+  reportProjectionMatches reportProjectionMatches_exact claimProjectionMatches claimProjectionMatches_exact)
 open GeoLean.Validation.RegisteredAllowanceCriteria (Decision)
 open GeoLean.Validation.SharedSystematicConsistency (Band)
 open GeoLean.Wire GeoLean.Wire.Fields
@@ -100,6 +101,35 @@ theorem Accepted.exact {limits bits approved sources raw}
   | mk claim decoded verified =>
       simp [verifyBytes, attachExact decoded, verified.exact, Except.toOption]
 
+/-- Assemble acceptance from independent equality checks tied to the same
+replay and original claim decoder. -/
+def Accepted.fromProjections {limits bits approved sources raw}
+    (replayed : Option (Replayed limits approved sources)) (claim : Option Claim)
+    (claimDecoded : decodeBytes (decodeClaim bits) raw limits = claim)
+    (terminal : {b : Bool // reportProjectionMatches replayed claim Review.horizon = b})
+    (dated : {b : Bool // reportProjectionMatches replayed claim Review.dated = b})
+    (water : {b : Bool // reportProjectionMatches replayed claim Review.waterControl = b})
+    (carbon : {b : Bool // reportProjectionMatches replayed claim Review.carbonControl = b})
+    (summary : {b : Bool // claimProjectionMatches replayed claim Review.decision Claim.decision = b}) :
+    Option {accepted : Accepted limits bits approved sources raw //
+      verifyBytes limits bits approved sources raw = some accepted} := do
+  if agreed : terminal.val = true ∧ dated.val = true ∧ water.val = true ∧ carbon.val = true ∧
+      summary.val = true then
+    let ⟨fresh, replayedExact⟩ ← replayed.attach
+    let ⟨decoded, claimExact⟩ ← claim.attach
+    let matched {α : Type} [DecidableEq α] (project : Review → α) :=
+      reportProjectionMatches_exact replayed claim project replayedExact claimExact
+    let verified := Verified.fromProjections fresh
+      (matched Review.horizon (terminal.property.trans agreed.1))
+      (matched Review.dated (dated.property.trans agreed.2.1))
+      (matched Review.waterControl (water.property.trans agreed.2.2.1))
+      (matched Review.carbonControl (carbon.property.trans agreed.2.2.2.1))
+      (claimProjectionMatches_exact replayed claim Review.decision Claim.decision replayedExact claimExact
+        (summary.property.trans agreed.2.2.2.2))
+    let accepted := Accepted.mk decoded (claimDecoded.trans claimExact) verified
+    return ⟨accepted, accepted.exact⟩
+  else none
+
 theorem Accepted.original_claim {limits bits approved sources raw}
     (accepted : Accepted limits bits approved sources raw) :
     ∃ value, Grammar.ByteDocument raw value ∧ Grammar.Admissible limits raw value ∧
@@ -113,6 +143,8 @@ theorem Accepted.rejects_adverse {limits bits approved sources raw}
 
 #print axioms Accepted.original_claim
 #print axioms Accepted.rejects_adverse
+#print axioms Accepted.exact
+#print axioms Accepted.fromProjections
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackReplay.Verified.original_roles
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackReplay.Verified.stock_sound
 
