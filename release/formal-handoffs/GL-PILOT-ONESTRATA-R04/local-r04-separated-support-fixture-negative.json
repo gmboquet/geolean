@@ -1,0 +1,33 @@
+{
+  "declarations": [
+    "GeoLean.OneStrataR04SupportControl.same_convex_witness_and_upper_mass",
+    "GeoLean.OneStrataR04SupportControl.zero_probability_lower_bound_refused"
+  ],
+  "expected": {
+    "accepted": false,
+    "evidence_state": "POSITIVE_MASS_NOT_ESTABLISHED"
+  },
+  "fixture": {
+    "bytes": 977,
+    "path": "tests/lean/support/OneStrataR04SeparatedSupportControl.lean",
+    "sha256": "sha256:92109fd627785c91b51ffdad5cd1614b8a08ce77923638fcff729151ba4d04ec"
+  },
+  "format": "geolean-onestrata-r04-separated-support-negative/1",
+  "mutation": {
+    "changed": "0",
+    "fixed": "Both original cells, weights, event affines, ages, separation and observation completeness, and the second probability upper endpoint.",
+    "original": "1/8",
+    "path": "/right/fossil_event_mass/lower"
+  },
+  "original_fixture": {
+    "bytes": 1652,
+    "path": "tests/lean/support/OneStrataR04SeparatedSupport.lean",
+    "sha256": "sha256:a4df91d165ebf542a674da48b1bd8c92858d98c88db5ae97ea358c805c2318f2"
+  },
+  "selected_positive": {
+    "bytes": 2063,
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R04/local-r04-separated-support-fixture-positive.json",
+    "sha256": "sha256:76a88395887690afbaf4ca5b35102115e9e0d65eab853b77f6c08e67d017ebc3"
+  },
+  "task": "GL-PILOT-ONESTRATA-R04-FIXTURE-NEGATIVE"
+}
