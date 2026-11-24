@@ -156,5 +156,167 @@
       "owner": "SciCert W48-A02 candidate and validation owners",
       "required": "Independent selection of the exact installed candidate, original composed proof and request, source-bound FEM and statistical leaf originals, current trust and effect receipts, and adopted conditional validation decision on the same physical target and sampling-law scope."
     }
+  },
+  "original_fem_box_mean_denotation": {
+    "task": "GL-W48-A02-CHANGE-01",
+    "depends_on": [
+      "GL-W48-A02-SCOPE"
+    ],
+    "scope_revision": "f8d45026f764bb0484464ad9ee7628efd8729e8e",
+    "source": "lean/GeoLean/Proof/Source.lean",
+    "declaration": "GeoLean.Proof.Source.OriginalCertificate.femBoxMean_denotation",
+    "result": "The checked certificate retains the exact original packet and request, proof-root reference and FEM box-mean claim. Its selected assumption membership agrees with the original request. Under those assumptions the checked root proves the conditional and canonical continuous-law mean statements.",
+    "verification": {
+      "command": "LEAN_PATH=PRIVATE_OWNED_IMPORTS:PINNED_PACKAGE_IMPORTS PINNED_LEAN -j 1 --tstack=65536 -M 24576 --root=lean -o PRIVATE_OWNED_IMPORTS/GeoLean/Proof/Source.olean lean/GeoLean/Proof/Source.lean",
+      "scope": "Rebuilt the target, changed owned modules and their dependents into private output. The remaining owned imports used read-only objects with source bytes matching the selected current closure. The tagged bundle supplied the compiler and third-party imports.",
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "compiler_flags": [
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "24576"
+      ],
+      "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "direct_owned_imports": {
+        "GeoLean.General.AffineFamilySource": {
+          "diagnostics_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "object_sha256": "sha256:cf911d20c041f29589c431930c7a619a25f72c5199bc2bb0d07f14c2fb209203",
+          "source_sha256": "sha256:427d1d4122e0771be175dbce6eb7dd22466b3454f8115ffea0389b3c117a2b53"
+        },
+        "GeoLean.Proof.Program": {
+          "diagnostics_sha256": "sha256:461a8df2378371d52b3d41d566c9f8341bf8e4b42ce87240043d060b3f308ab5",
+          "object_sha256": "sha256:93fa430a7c89c3b8b184c7fd3fd9ff43c4dc5d61d9ac7e668dd52843acd4f174",
+          "source_sha256": "sha256:31316e3e17497abf0fd085b577cc25418021bbc6f831b504305910722f4dbc61"
+        },
+        "GeoLean.Scientific.TypedFEMSource": {
+          "diagnostics_sha256": "sha256:e4d2ca3c2c702835db57697c75c9e20b4f1fe1b5bd34f4fd35023dcc390306a1",
+          "object_sha256": "sha256:085bbe1fb39b68b147edea3323fda124578b59994e2077831f72c6ef0cefa6a2",
+          "source_sha256": "sha256:16e553e0d595302fcae3cab052931fcbc0f3de5df6130ac31271ef1996a4f5e3"
+        },
+        "GeoLean.Scientific.UnitFEMMeanSource": {
+          "diagnostics_sha256": "sha256:02dd7b58cb61da79309cc83a3ed0efa821a8f95af7e6bd1d8b537447960dfee8",
+          "object_sha256": "sha256:b8b1b3e30774b8c0d58cbe0cb1bd5c59988e731a59083a09f259829b4abfa9e2",
+          "source_sha256": "sha256:b23151a13bc3dfb0f19c29c24093664c99a8288ed5884f17a4b2f2b1fb52607d"
+        },
+        "GeoLean.Scientific.UnitScaleSource": {
+          "object_sha256": "sha256:d4f78b83085ffd749ac58685124de3c6ad1a71b71bd0c67d661300b2dd8bc298",
+          "source_sha256": "sha256:c1337c217511189be4584316b9710838dccd31bdb8d52a308a49a4d9da07485d"
+        },
+        "GeoLean.Statistics.ConformalSource": {
+          "diagnostics_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "object_sha256": "sha256:c6e182bc0cc2d2f2f7aae6347f739dc4e0e0e19caaf344aeb4da806eca9c4d2e",
+          "source_sha256": "sha256:529ad75f54ba7d29996823cbbcba9291883bf2575392717c0733e2239e2ad53f"
+        },
+        "GeoLean.Statistics.FailureBudgetSource": {
+          "diagnostics_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "object_sha256": "sha256:5d19b2aa2f7e0b81122199602999f60336694b99c6fb3df631250b127e4404ad",
+          "source_sha256": "sha256:378d26efa83efa177a98b9db18e7d1514ac74f237ef358cb2b387903d85a26d9"
+        },
+        "GeoLean.Statistics.ImportanceEventSource": {
+          "diagnostics_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "object_sha256": "sha256:83fd96accacc615d4e81a87ca3bbad00d619982e07e71cde812fd23abbf7bf63",
+          "source_sha256": "sha256:731a4aa695556693df614dfc66b9641421c894905e21c0328ec4b329127d584a"
+        },
+        "GeoLean.Statistics.InputBridgeSource": {
+          "diagnostics_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "object_sha256": "sha256:eb5167aafb2144a9a708b5701e84d05402dba45d1afec3c58dbb89b36f23fdcc",
+          "source_sha256": "sha256:286916fabdb378f2aea02f70f9fb73be038850a0e0f4fa7cc4f138141a6fd718"
+        },
+        "GeoLean.Statistics.MeanReportSource": {
+          "diagnostics_sha256": "sha256:dd5803cbd7eb27e7b87f3591b417e915496dfd3fa73ba7ee8d68e3e101a00add",
+          "object_sha256": "sha256:8d0befac7e8f50f3f224d6cd1f0dd789faab3acaa4e35df538d46dbe43b38600",
+          "source_sha256": "sha256:e2904c58182333700e9adf520753403eea86e1c9ccd363e9053cf33be26ec7f1"
+        },
+        "GeoLean.Statistics.SequentialSource": {
+          "diagnostics_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "object_sha256": "sha256:4b54b99652bc9cb5e7d0e47f255ed083245fdb07fbc08c1c7ab3f653ac9c0b6f",
+          "source_sha256": "sha256:9e1111f4b97df08fb96a21b09a072a466d9306ba1a9e85776456fa37f0592c27"
+        },
+        "GeoLean.Statistics.UniformBoxSource": {
+          "diagnostics_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "object_sha256": "sha256:85ef7fdc4bc3771361b02b7ddcc4da79fcc583db9993e00bf6f4491c4f69a676",
+          "source_sha256": "sha256:3101e83a394bc17fdff9cbae3dff06f3aa0f31effacc17a4a5cd932cf53b08b1"
+        }
+      },
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "lean_executable_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "named_axiom_audit": {
+        "GeoLean.Proof.Source.OriginalCertificate.femBoxMean_denotation": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Proof.Source.OriginalCertificate.meanReport_denotation": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Proof.Source.OriginalCertificate.original_request_input": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Proof.Source.OriginalCertificate.sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Proof.Source.OriginalCertificate.source_meaning": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "owned_import_inventory_sha256": "sha256:9d1075df94388e25d922c036a3cc0e3376670a136714271948fbf8c2c458cd8c",
+      "rebuilt_modules": 84,
+      "target_module": {
+        "diagnostics_sha256": "sha256:c02126ce470b0c0bee65bced75e68670cfcbfff3f893f995f1c09a7274dcdbda",
+        "object_sha256": "sha256:6200f609fe39449872142852162b4ce7b69996023b9f7d5ea55440cc5923d673",
+        "source_sha256": "sha256:86819bcbfaa34200206db626144dd5d5b03acda2f7afee3f89ec2124800c7442"
+      },
+      "unchanged_cached_modules": 117,
+      "statement_check": {
+        "command": "LEAN_PATH=PRIVATE_OWNED_IMPORTS:PINNED_PACKAGE_IMPORTS PINNED_LEAN -j 1 --tstack=65536 -M 24576 --root=PRIVATE -o PRIVATE/CheckFEMBoxMean.olean PRIVATE/CheckFEMBoxMean.lean",
+        "source_sha256": "sha256:d72b79b0286283e7f9360b82aa4ad9fac8b20515090a95c89c1acc90968b166e",
+        "object_sha256": "sha256:3be469c07fd5b62fbf1061949d38293de37daaa4962d577cf13cb0a9d625a7d9",
+        "diagnostics_sha256": "sha256:a2f5e5a483df8897778cb333641464562943b984e01acc44adade8584934bb6f",
+        "named_axiom_audit": {
+          "GeoLean.Proof.Source.OriginalCertificate.femBoxMean_denotation": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          }
+        }
+      }
+    },
+    "next": {
+      "task": "GL-W48-A02-FIXTURE-POSITIVE",
+      "subgoal": "Recover the pinned historical 2D proof program, request and six attachments from the archived member. Reconstruct the case in GeoLean without altering the selected original bytes. Apply femBoxMean_denotation to that exact root and retain its empty assumption roster, box [-1,2], count 100 and risk 1/20."
+    }
   }
 }

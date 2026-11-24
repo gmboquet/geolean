@@ -469,6 +469,30 @@ theorem OriginalCertificate.meanReport_denotation
   rw [requested] at certified
   exact certified
 
+/-- The original box-mean request selects the same FEM mean claim at the
+checked root, with the original effects and the conditional and canonical
+mean statements retained. -/
+theorem OriginalCertificate.femBoxMean_denotation
+    {packet requestBytes limits bits formulaFuel graphFuel sourceHash inputs}
+    (c : OriginalCertificate packet requestBytes limits bits formulaFuel graphFuel sourceHash inputs)
+    {d : Nat} {claim : GeoLean.Statistics.FEMMean.BoxClaim}
+    (requested : c.request.claim = .atom (.femBoxMean d claim)) :
+    c.request.source = sourceHash ∧ c.checked.node.reference = c.request.reference ∧
+      c.checked.node.claim = .atom (.femBoxMean d claim) ∧
+      (∀ id, id ∈ c.checked.node.assumptions ↔ id ∈ c.request.assumptions) ∧
+      (∃ p, Grammar.ByteDocument packet p ∧ Grammar.Admissible limits packet p ∧
+        project bits formulaFuel graphFuel c.request p = some c.selected) ∧
+      (∃ r, Grammar.ByteDocument requestBytes r ∧ Grammar.Admissible limits requestBytes r ∧
+        request? bits formulaFuel r = some c.request) ∧
+      (Logic.holds Program.atomMeaning (Program.assumption c.selected.declarations) c.request.assumptions () →
+        claim.base.Conditional d ∧ claim.base.Canonical d) := by
+  obtain ⟨source, request⟩ := c.source_meaning
+  refine ⟨c.source_exact, c.checked.exact_reference, c.checked.exact_claim.trans requested,
+    c.checked.effects, source, request, fun assumptions => ?_⟩
+  have certified := c.sound assumptions
+  rw [requested] at certified
+  exact certified
+
 theorem OriginalCertificate.original_request_input
     {packet requestBytes limits bits formulaFuel graphFuel sourceHash inputs}
     (c : OriginalCertificate packet requestBytes limits bits formulaFuel graphFuel sourceHash inputs) :
@@ -490,6 +514,7 @@ theorem OriginalCertificate.original_request_input
 #print axioms OriginalCertificate.source_meaning
 #print axioms OriginalCertificate.sound
 #print axioms OriginalCertificate.meanReport_denotation
+#print axioms OriginalCertificate.femBoxMean_denotation
 #print axioms requestInput_source_fields
 #print axioms request_from_input
 #print axioms request_from_original_input
