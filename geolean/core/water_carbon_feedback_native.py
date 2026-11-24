@@ -1,0 +1,217 @@
+"""Measure approved Water–Carbon files and verify their conditional decision."""
+
+from dataclasses import dataclass
+import json
+import os
+from pathlib import Path
+import re
+import stat
+
+from .codec import canonical, decode, raw_digest
+from .errors import VerificationError, require
+from .owned_kernel import check_owned_source
+
+
+MODULE = "GeoLean.Coupling.WaterCarbonFeedbackClaim"
+ROLES = (
+    "protocol", "configuration", "model", "baseline_request", "baseline_trajectory",
+    "water_request", "water_trajectory", "water_selection", "water_measurement",
+    "carbon_request", "carbon_trajectory", "carbon_selection", "carbon_measurement",
+    "stock_registration", "stock_candidate", "stock_output",
+)
+CONTROLS = ("water", "carbon")
+METHODS = (
+    MODULE + ".Accepted.original_claim",
+    MODULE + ".Accepted.rejects_adverse",
+    "GeoLean.Coupling.WaterCarbonFeedbackReplay.Verified.original_roles",
+    "GeoLean.Coupling.WaterCarbonFeedbackReplay.Verified.stock_sound",
+)
+DECLARATIONS = (
+    "WaterCarbonFeedbackInput.checkedRolePins",
+    "WaterCarbonFeedbackInput.checkedClaim",
+)
+MAX_ORIGINAL_BYTES = 1_048_576
+_PIN = re.compile(r"sha256:[0-9a-f]{64}")
+_STATUS_LINE = re.compile(r"(?m)^GEOLEAN_WATER_CARBON_STATUS=(WITHIN_TOLERANCE|REJECTED|OPEN)$")
+_FIELD_KEYS = {
+    "measurement_series_sha256", "measurement_procedure_sha256", "source_original_sha256",
+    "field_observer", "shared_calibration_basis",
+}
+
+
+def _fields(value, names, code):
+    require(type(value) is dict and value.keys() == set(names), code)
+    return value
+
+
+def _pin(value):
+    require(type(value) is str and _PIN.fullmatch(value), "WATER_CARBON_EXPECTED_DIGEST")
+    return value
+
+
+def _approved(raw, limits):
+    value = _fields(decode(raw, limits), ("transfer_request_sha256", "originals", "field_approvals"),
+                    "WATER_CARBON_APPROVAL")
+    require(raw == canonical(value, limits), "WATER_CARBON_APPROVAL_CANONICAL")
+    _pin(value["transfer_request_sha256"])
+    roster = _fields(value["originals"], ROLES, "WATER_CARBON_ORIGINAL_ROSTER")
+    require(len({_pin(pin) for pin in roster.values()}) == len(ROLES), "WATER_CARBON_ORIGINAL_ROSTER")
+    fields = _fields(value["field_approvals"], CONTROLS, "WATER_CARBON_FIELD_APPROVAL")
+    for axis in CONTROLS:
+        field = _fields(fields[axis], _FIELD_KEYS, "WATER_CARBON_FIELD_APPROVAL")
+        for key in ("measurement_series_sha256", "measurement_procedure_sha256", "source_original_sha256"):
+            _pin(field[key])
+        require(type(field["field_observer"]) is str and bool(field["field_observer"]),
+                "WATER_CARBON_FIELD_APPROVAL")
+        basis = field["shared_calibration_basis"]
+        require(type(basis) is dict and all(basis), "WATER_CARBON_FIELD_APPROVAL")
+        for pin in basis.values():
+            _pin(pin)
+    return value
+
+
+def _read(path, expected, budget):
+    cap = min(MAX_ORIGINAL_BYTES, budget.limits.bytes)
+    _pin(expected)
+    budget.tick()
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, "rb") as stream:
+            info = os.fstat(stream.fileno())
+            require(stat.S_ISREG(info.st_mode), "WATER_CARBON_INPUT_FILE", path.name)
+            require(0 < info.st_size <= cap, "WATER_CARBON_INPUT_BYTES", path.name)
+            raw = stream.read(cap + 1)
+    except OSError as error:
+        raise VerificationError("WATER_CARBON_INPUT_FILE", path.name) from error
+    require(0 < len(raw) <= cap, "WATER_CARBON_INPUT_BYTES", path.name)
+    require(raw_digest(raw) == expected, "WATER_CARBON_ORIGINAL_IDENTITY", path.name)
+    try:
+        raw.decode("utf-8", errors="strict")
+    except UnicodeError as error:
+        raise VerificationError("WATER_CARBON_INPUT_UTF8", path.name) from error
+    budget.tick(len(raw))
+    return raw
+
+
+@dataclass(frozen=True)
+class SelectedFiles:
+    approval: bytes
+    originals: tuple[bytes, ...]
+    claim: bytes
+
+
+def read_selected(approval_path, approval_pin, directory, claim_path, claim_pin, *, budget):
+    """Read only the fixed role paths and the independently pinned claim."""
+    directory = Path(directory)
+    require(directory.is_dir() and not directory.is_symlink(), "WATER_CARBON_ORIGINAL_DIRECTORY")
+    approval = _read(Path(approval_path), approval_pin, budget)
+    approved = _approved(approval, budget.limits)
+    claim = _read(Path(claim_path), claim_pin, budget)
+    originals = []
+    remaining_bytes = budget.limits.bytes - len(approval) - len(claim)
+    for role in ROLES:
+        raw = _read(directory / f"{role}.json", approved["originals"][role], budget)
+        remaining_bytes -= len(raw)
+        require(remaining_bytes >= 0, "WATER_CARBON_INPUT_BYTES")
+        originals.append(raw)
+    return SelectedFiles(approval, tuple(originals), claim)
+
+
+def _render(selected, budget):
+    limits = budget.limits
+    approved = _approved(selected.approval, limits)
+    pins = approved["originals"]
+    observed = dict(zip(ROLES, map(raw_digest, selected.originals), strict=True))
+    require(observed == pins, "WATER_CARBON_ORIGINAL_IDENTITY")
+    quote = json.dumps
+
+    def run_pin(role):
+        return f'⟨{quote(pins[role + "_request"])}, {quote(pins[role + "_trajectory"])}⟩'
+
+    def field_pin(role):
+        field = approved["field_approvals"][role]
+        values = [
+            pins[role + "_selection"], pins[role + "_measurement"], pins["protocol"],
+            field["measurement_series_sha256"], field["measurement_procedure_sha256"],
+            field["source_original_sha256"], field["field_observer"],
+        ]
+        entries = field["shared_calibration_basis"].items()
+        basis = "[" + ", ".join(f"({quote(name)}, {quote(pin)})" for name, pin in entries) + "]"
+        return f"⟨{', '.join(map(quote, values))}, {basis}⟩"
+
+    declarations = [
+        f'def {role} : Original := ⟨{quote(observed[role])}, '
+        f'(include_str "originals/{role}.json").toUTF8.data.toList⟩'
+        for role in ROLES
+    ]
+    sources = "\n".join(declarations)
+    approval_sha256 = quote(raw_digest(selected.approval))
+    claim_sha256 = quote(raw_digest(selected.claim))
+    return f"""import {MODULE}
+
+namespace WaterCarbonFeedbackInput
+open GeoLean.Coupling.WaterCarbonFeedbackReplay
+open GeoLean.Coupling.WaterCarbonFeedbackOriginals (Original)
+open GeoLean.Coupling.WaterCarbonFeedbackClaim
+set_option maxRecDepth 100000
+set_option maxHeartbeats 40000000
+
+{sources}
+def approvalSha256 : String := {approval_sha256}
+def claimSha256 : String := {claim_sha256}
+def sources : Originals :=
+  ⟨protocol, configuration, model, ⟨baseline_request, baseline_trajectory⟩,
+    ⟨⟨water_request, water_trajectory⟩, water_selection, water_measurement⟩,
+    ⟨⟨carbon_request, carbon_trajectory⟩, carbon_selection, carbon_measurement⟩,
+    ⟨stock_registration, stock_candidate, stock_output⟩⟩
+def approval : Approval :=
+  ⟨{quote(approved["transfer_request_sha256"])}, {quote(pins["stock_registration"])}, {quote(pins["protocol"])},
+    {quote(pins["configuration"])}, {quote(pins["model"])}, {run_pin("baseline")},
+    ⟨{run_pin("water")}, {field_pin("water")}⟩, ⟨{run_pin("carbon")}, {field_pin("carbon")}⟩,
+    ⟨{quote(pins["stock_candidate"])}, {quote(pins["stock_output"])}⟩⟩
+def claimBytes := (include_str "claim.json").toUTF8.data.toList
+def wireLimits : GeoLean.Wire.Limits :=
+  ⟨{min(MAX_ORIGINAL_BYTES, limits.bytes)}, {limits.depth}, {limits.nodes}, {limits.string_chars}⟩
+def outcome := verifyBytes wireLimits {limits.arithmetic_bits} approval sources claimBytes
+theorem checkedRolePins : sources.pins = approval.pins := by decide +kernel
+#print axioms checkedRolePins
+theorem checkedClaim (accepted : Accepted wireLimits {limits.arithmetic_bits} approval sources claimBytes)
+    (replayed : outcome = some accepted) :
+    outcome = some accepted ∧ sources.pins = approval.pins ∧
+      (∃ value, GeoLean.Wire.Grammar.ByteDocument claimBytes value ∧
+        GeoLean.Wire.Grammar.Admissible wireLimits claimBytes value ∧
+        decodeClaim {limits.arithmetic_bits} value = some accepted.claim) ∧
+      (.rejected ∈ accepted.claim.report.decisions → accepted.claim.decision = .rejected) :=
+  ⟨replayed, checkedRolePins, accepted.original_claim, accepted.rejects_adverse⟩
+#print axioms checkedClaim
+#eval (outcome.map (fun accepted =>
+  "GEOLEAN_WATER_CARBON_STATUS=" ++ decisionName accepted.claim.decision)).getD "GEOLEAN_WATER_CARBON_REFUSED"
+end WaterCarbonFeedbackInput
+"""
+
+
+def replay(selected, installation, stage, *, budget):
+    """Stage the measured bytes and run the fixed proof recipe."""
+    generated = _render(selected, budget)
+    (stage / "approval.json").write_bytes(selected.approval)
+    (stage / "claim.json").write_bytes(selected.claim)
+    originals = stage / "originals"
+    originals.mkdir(mode=0o700)
+    for role, raw in zip(ROLES, selected.originals, strict=True):
+        (originals / f"{role}.json").write_bytes(raw)
+    receipt = check_owned_source(
+        installation, (MODULE,), METHODS, DECLARATIONS, generated, stage / "Proof.lean", budget,
+        helpers=(Path(__file__),),
+    )
+    # Lean prints the evaluated String as a string literal.
+    output = "\n".join(line[1:-1] if line.startswith('"') and line.endswith('"') else line
+                       for line in receipt["input_diagnostics"].splitlines())
+    require("GEOLEAN_WATER_CARBON_REFUSED" not in output.splitlines(), "WATER_CARBON_CLAIM_REFUSED")
+    statuses = _STATUS_LINE.findall(output)
+    require(len(statuses) == 1, "WATER_CARBON_REPLAY_REPORT")
+    return {
+        **receipt, "per_input_kernel_proof": False, "compiled_original_replay": True,
+        "approval_sha256": raw_digest(selected.approval), "claim_sha256": raw_digest(selected.claim),
+        "originals": dict(zip(ROLES, map(raw_digest, selected.originals), strict=True)),
+        "conditional_status": statuses[0],
+    }
