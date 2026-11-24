@@ -1,0 +1,145 @@
+{
+  "candidate_revision": "a1e74e74d79083fe42e499fba0c817eb58afe034",
+  "depends_on": [
+    "GL-W48-SCI01-REPLAY-POSITIVE",
+    "GL-W48-SCI01-REPLAY-NEGATIVE"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "observed": {
+    "genuine_refusal": {
+      "projection": null,
+      "refused": true,
+      "single_field_change": {
+        "changed_role": "physics",
+        "fixed_roles": [
+          "source",
+          "request"
+        ],
+        "original": "35/64",
+        "pointer": "/stages/0/slow_state",
+        "replacement": "9/16"
+      }
+    },
+    "matched_owned_import_binding_sha256": "sha256:34f83ac73f7e70dc197fb65eb31e76ed0fb916f11e9d670b899a741bcd62d829",
+    "matched_owned_source_identities": 56,
+    "negative_input_axioms": {
+      "ScientificChainInput.originalsAndReplaySoundness": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "original_environment": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "original_report_sha256": "sha256:945591def2b089e546c6aa4d90ebb9dac0d0dd4af8e73b423ba07d122b2286f8",
+    "positive_input_axioms": {
+      "ScientificChainInput.originalsAndReplaySoundness": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "source_axioms": {
+      "GeoLean.Proof.ScientificChainMeasurements.CheckedAcquisitions.source_meaning": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Proof.ScientificChainReplay.Replayed.original_identity": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Proof.ScientificChainReplay.Replayed.report_premises": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Proof.ScientificChainSource.CheckedAffinePhysics.source_meaning": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Proof.ScientificChainSource.CheckedFossilStudy.source_meaning": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "open_handoff": {
+    "requires": [
+      "GL-W39-A04-HANDOFF",
+      "GL-W41-A01-HANDOFF",
+      "GL-W44-A01-HANDOFF",
+      "independently approved scientific inputs and matching installed consumer selection"
+    ],
+    "status": "blocked awaiting installed candidate and registered prerequisite handoffs",
+    "task": "GL-W48-SCI01-HANDOFF"
+  },
+  "remaining": [
+    "Closed kernel reduction of the whole result or branchwise executable proof composition.",
+    "Independent physical and empirical premises, approved live measurement custody, exact production correspondence."
+  ],
+  "replays": {
+    "negative": {
+      "bytes": 15709,
+      "path": "release/formal-handoffs/GL-W48-SCI01/local-scientific-chain-replay-negative.json",
+      "sha256": "sha256:e2f2cda98d36de41514894855db252d3a831e84a4036f70939ffb7e333ef09f6"
+    },
+    "positive": {
+      "bytes": 25446,
+      "path": "release/formal-handoffs/GL-W48-SCI01/local-scientific-chain-replay-positive.json",
+      "sha256": "sha256:eae196119f142e1d9e726886341ca3010d26a6c185208c48900a81d3eb0c6106"
+    }
+  },
+  "scope": "Complete local original-byte replay of the registered synthetic finite science profile. The kernel certifies original document grammar, role identity and conditional report correspondence. The owned executable Lean projection supplies the actual compatible or refused result.",
+  "task": "GL-W48-SCI01-AUDIT",
+  "upstream_audits": {
+    "GL-W39-A04-AUDIT": {
+      "bytes": 14652,
+      "path": "release/formal-handoffs/GL-W39-A04/local-composed-root-audit.json",
+      "revision": "bee38eb03f9c4a82ce2c6df803206ae0ddb61263",
+      "sha256": "sha256:4fc541919e469650cdc96892d3f7200a45f3a97eeab25bbf1b32111199e0196a"
+    },
+    "GL-W41-A01-AUDIT": {
+      "bytes": 25604,
+      "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-audit.json",
+      "revision": "216744929486f546c28d4aea7f999ac2d006d16f",
+      "sha256": "sha256:12236c8d0f1de10102b991e01c1ff1ec83b5d60d49e9736a187ea861950a90df"
+    },
+    "GL-W44-A01-AUDIT": {
+      "bytes": 21122,
+      "path": "release/formal-handoffs/GL-W44-A01/local-statistical-family-audit.json",
+      "revision": "633f709db60866b3f62cba799d35c060ed854336",
+      "sha256": "sha256:bde368c858c4cdf24191e00147bc9c0026907470b11a24c9e6c291261dc451d8"
+    }
+  }
+}
