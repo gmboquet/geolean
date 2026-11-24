@@ -1,0 +1,82 @@
+{
+  "additional_load_fixture_theorem": "\nopen MeasureTheory in\ntheorem original_load_integral :\n    (∫ x, GeoLean.FEM.MixedSquareProblem.source packet x ∂GeoLean.FEM.MixedSquareProblem.measure) = (21/8 : ℝ) := by\n  have loads : expected.request.model.loads = [3, 9/4] := by decide +kernel\n  rw [checked.resolved_context.load_integral, loads]\n  norm_num [Fin.sum_univ_two]\n\n#print axioms original_load_integral\n",
+  "candidate_revision": "7499a94b5d85a06fa62796b38377fa4c9cb9e3e1",
+  "depends_on": [
+    "GL-E2E-SOLVER-FEM-SCOPE"
+  ],
+  "expected_named_theorem_axioms": {
+    "MixedSquareInput.certified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MixedSquareInput.originalReportValid": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MixedSquareInput.originalRequestValid": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MixedSquareInput.original_load_integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MixedSquareInput.resolved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "format": "geolean-local-development-handoff/1",
+  "generated_source_sha256": "sha256:a45dd473ee097c9345b94423623e443f2efad45791772174e7131bf91605dd29",
+  "independently_recomputed_expectation": {
+    "continuum_qoi": {
+      "lower": "-125/64",
+      "upper": "131/64"
+    },
+    "coordinate_radius": "3/16",
+    "exact_discrete_output": "3/32",
+    "exact_dual_norm_squared": "5/8",
+    "exact_free_coordinate": "3/8",
+    "exact_residual_squared": "669/256",
+    "original_load_integral": "21/8",
+    "reduced_diagonal": "1",
+    "reduced_rhs": "3/8",
+    "submitted_discrete_qoi": "3/64",
+    "submitted_free_coordinate": "3/16"
+  },
+  "original_report": {
+    "bytes": 19235,
+    "path": "tests/fixtures/e2e_two_cell/numerical_result.json",
+    "revision": "945569a149781602abff5c26764438f49f7c0990",
+    "sha256": "sha256:0eb53500ca6e98ad4a68f24c2e90434dde5bc22b05e2bc05d1a131a59a76530b"
+  },
+  "original_request": {
+    "bytes": 2477,
+    "path": "tests/fixtures/e2e_two_cell/request.json",
+    "revision": "945569a149781602abff5c26764438f49f7c0990",
+    "sha256": "sha256:a2ac87d7d7d36907b7bbdaae7b9ada10c587d530598be9f2094e98f2c4fce1f8"
+  },
+  "original_retained_runner": {
+    "path": "tools/replay_mixed_square.py",
+    "revision": "7499a94b5d85a06fa62796b38377fa4c9cb9e3e1",
+    "sha256": "sha256:617438e89a9df7e0ae7a7d83946846239aeae36c8d48a0f60d2a4a1bd30e9bea"
+  },
+  "renderer": {
+    "path": "geolean/core/mixed_square_native.py",
+    "revision": "7499a94b5d85a06fa62796b38377fa4c9cb9e3e1",
+    "sha256": "sha256:061d000e102a0f3f0f9c047459a546cf91fcad4bd659a4920a6dc098ced0c313"
+  },
+  "renderer_usage": "Use render_source with the unchanged original report and request, a default Budget, and exact rational bounds (3/16, 3/32, -125/64, 131/64). Insert the theorem text before the namespace end.",
+  "scope": {
+    "path": "release/formal-handoffs/GL-E2E-SOLVER-FEM/local-two-cell-scope.json",
+    "revision": "7499a94b5d85a06fa62796b38377fa4c9cb9e3e1",
+    "sha256": "sha256:eb574f3b6edf37d031df0b3b8ee339952c7dc221357a88503125a688a0662bc6",
+    "task": "GL-E2E-SOLVER-FEM-SCOPE"
+  },
+  "scope_limit": "This retained development request selects its own loads [3, 9/4] and supplies mathematical evidence on that case.",
+  "status": "exact_original_two_cell_fixture",
+  "task": "GL-E2E-SOLVER-FEM-FIXTURE-POSITIVE"
+}
