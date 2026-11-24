@@ -1,6 +1,7 @@
 import ExactPacketSyntax
 import GeoLean.Wire.Scientific.Methods.RequestedRoot
 import GeoLean.Wire.Graph.ConfirmedRoot
+import GeoLean.General.SourceCorrespondence
 
 namespace GeoLean.ExactPacket
 open Wire Scientific.Objects Scientific.Claims Scientific.Methods Scientific.Roots
@@ -197,8 +198,15 @@ theorem original_statement_proved (world : World) :
   @unconditional originalPacket (bytes retained) packetLimits limits selector inventory 32 approval
     checkedRequest rootUnconditional world
 
+-- MEASURED OBJECTS
+
+private def measuredHash (input : List UInt8) : String :=
+  ((measuredObjects.find? fun (raw, _) =>
+    Canonical.hashPreimage (bytes raw) == input).map Prod.snd).getD ""
+
 private def verifyPacket (request : String) (requested := selector) :=
-  certifyRequestedMethodRoot originalPacket (bytes request) packetLimits limits requested inventory 32 16 approval
+  General.confirmExactMethodRequest measuredHash originalPacket (bytes request) packetLimits limits
+    requested inventory 32 16 approval
 private def reordered := r#" { "proposition": "# ++ predicate "exp_lower/v1" "200/1" ++ r#", "context": [] } "#
 private def changedBound := payload (predicate "exp_lower/v1" "201/1")
 private def changedDimension := payload (predicate "exp_lower/v1" "200/1" "[1,0,0,0,0,0,0]")
@@ -216,13 +224,7 @@ private def observed (label request : String) (candidate : Graph.RootSelector :=
     ("label", .str label),
     ("original", .str request),
     ("canonical", Lean.toJson (normalized (bytes request) limits)),
-    ("accepted", .bool (verifyPacket request candidate).isSome)]
-
--- MEASURED OBJECTS
-
-private def measuredHash (input : List UInt8) : String :=
-  ((measuredObjects.find? fun (raw, _) =>
-    Canonical.hashPreimage (bytes raw) == input).map Prod.snd).getD ""
+  ("accepted", .bool (verifyPacket request candidate).toOption.isSome)]
 
 private def confirmed := Graph.confirmPacketRoot measuredHash originalPacket packetLimits selector inventory 32
 private def wrongHash := Graph.confirmPacketRoot (fun _ => "") originalPacket packetLimits selector inventory 32
@@ -231,13 +233,31 @@ private def refusedHash : Bool :=
   | .error .hashMismatch => true
   | _ => false
 
+private def combinedRefusedHash : Bool :=
+  match General.confirmExactMethodRequest (fun _ => "") originalPacket (bytes retained)
+      packetLimits limits selector inventory 32 16 approval with
+  | .error (.graph .hashMismatch) => true
+  | _ => false
+
+theorem confirmed_request_uses_one_packet
+    (checked : General.ConfirmedMethodRequest measuredHash originalPacket (bytes retained)
+      packetLimits limits selector inventory 32 approval)
+    (world : World) (holds : AssumptionsHold checked.methodRoot.root.selected.source.unique
+      checked.methodRoot.root.assumptions world) :
+    checked.methodRoot.root.selected.source.view.packet = checked.confirmedGraph.view.packet :=
+  (checked.sound world holds).2.2.1
+
 #guard confirmed.toOption.isSome
 #guard refusedHash
+#guard (verifyPacket retained).toOption.isSome
+#guard combinedRefusedHash
 
 #eval IO.println <| "W06-OBSERVATIONS " ++ (Lean.Json.mkObj [
   ("canonical_packet", Lean.toJson (normalized originalPacket packetLimits)),
   ("host_preimages_confirmed", .bool confirmed.toOption.isSome),
   ("wrong_hash_refused", .bool refusedHash),
+  ("combined_method_confirmed", .bool (verifyPacket retained).toOption.isSome),
+  ("combined_wrong_hash_refused", .bool combinedRefusedHash),
   ("requests", .arr #[
     observed "original" retained,
     observed "reordered" reordered,
@@ -253,5 +273,6 @@ private def refusedHash : Bool :=
 #print axioms checkedRequest
 #print axioms original_request_normalizes
 #print axioms original_statement_proved
+#print axioms confirmed_request_uses_one_packet
 
 end GeoLean.ExactPacket

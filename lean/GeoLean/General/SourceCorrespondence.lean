@@ -5,6 +5,8 @@ import GeoLean.FEM.HDiv
 import GeoLean.FEM.P1WeakGradient
 import GeoLean.Scientific.MeasureSource
 import GeoLean.Wire.Scientific.TypeWire
+import GeoLean.Wire.Scientific.Methods.RequestedRoot
+import GeoLean.Wire.Graph.ConfirmedRoot
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Probability.ProbabilityMassFunction.Constructions
 
@@ -33,6 +35,61 @@ theorem requested_claim_is_denoted {Declaration Claim : Type}
     (request : Request Claim)
     (proof : Correspondence denote declaration request) :
     (denote declaration).2 = request.target := proof.conclusion_exact
+
+section ConfirmedMethodSource
+
+open GeoLean.Wire GeoLean.Scientific.Claims GeoLean.Scientific.Methods GeoLean.Scientific.Roots
+
+structure ConfirmedMethodRequest (hash : List UInt8 → String) (packet request : List UInt8)
+    (packetLimits requestLimits : Limits) (selector : Graph.RootSelector)
+    (inventory : Graph.InventoryWitness) (depth : Nat) (approval : EnvironmentApproval) where
+  confirmedGraph : Graph.ConfirmedRoot hash packet packetLimits selector inventory depth
+  methodRoot : RequestedMethodRoot packet request packetLimits requestLimits selector inventory depth approval
+
+inductive ConfirmedMethodRequestError where
+  | graph (cause : Graph.ConfirmedRootError)
+  | methodRequest
+  deriving DecidableEq, Repr
+
+/-- Check the entire exact packet with the verifier's hash function before
+    checking the independent request against the resolved method statement. -/
+def confirmExactMethodRequest (hash : List UInt8 → String) (packet request : List UInt8)
+    (packetLimits requestLimits : Limits) (selector : Graph.RootSelector)
+    (inventory : Graph.InventoryWitness) (depth fuel : Nat) (approval : EnvironmentApproval) :
+    Except ConfirmedMethodRequestError
+      (ConfirmedMethodRequest hash packet request packetLimits requestLimits selector inventory depth approval) := do
+  let confirmed ← (Graph.confirmPacketRoot hash packet packetLimits selector inventory depth).mapError .graph
+  let some requested := certifyRequestedMethodRoot packet request packetLimits requestLimits
+    selector inventory depth fuel approval | throw .methodRequest
+  return ⟨confirmed, requested⟩
+
+theorem confirmExactMethodRequest_graph_error {hash packet request packetLimits requestLimits selector inventory
+    depth fuel approval cause}
+    (failed : Graph.confirmPacketRoot hash packet packetLimits selector inventory depth = .error cause) :
+    confirmExactMethodRequest hash packet request packetLimits requestLimits selector inventory depth fuel approval =
+      .error (.graph cause) := by
+  unfold confirmExactMethodRequest
+  rw [failed] <;> rfl
+
+theorem ConfirmedMethodRequest.sound {hash packet request packetLimits requestLimits selector inventory depth approval}
+    (checked : ConfirmedMethodRequest hash packet request packetLimits requestLimits selector inventory depth approval)
+    (world : GeoLean.Scientific.Claims.World) (holds : AssumptionsHold checked.methodRoot.root.selected.source.unique
+      checked.methodRoot.root.assumptions world) :
+    Graph.decodePacketBytes packet packetLimits = .ok checked.confirmedGraph.view.packet ∧
+    Graph.ObjectsHashBound hash checked.confirmedGraph.view.packet.objects ∧
+    checked.methodRoot.root.selected.source.view.packet = checked.confirmedGraph.view.packet ∧
+    checked.methodRoot.root.selected.reference.raw = selector.expected ∧
+    Grammar.ByteDocument request checked.methodRoot.requested.value ∧
+    Grammar.Admissible requestLimits request checked.methodRoot.requested.value ∧
+    Canonical.normalize checked.methodRoot.requested.value =
+      statementValue checked.methodRoot.root.selected.conclusion.source.data ∧
+    statementMeaning checked.methodRoot.root.selected.source.unique checked.methodRoot.root.selected.conclusion world := by
+  have graph := checked.confirmedGraph.source
+  have requested := checked.methodRoot.sound world holds
+  have same := Except.ok.inj (requested.1.symm.trans graph.1)
+  exact ⟨graph.1, checked.confirmedGraph.objectHashes, same, requested.2⟩
+
+end ConfirmedMethodSource
 
 /-- Reuse the admitted scientific vector wire and its bounded SI axes. -/
 def VectorType.decodeOriginal (source : SourceIndex) (original : GeoLean.Wire.Value) :
@@ -624,6 +681,8 @@ theorem ingress_limits_exact (first second : IngressRoute)
 #print axioms FunctionNorm.checked_l2_squared
 #print axioms FunctionNorm.checked_energy_squared
 #print axioms requested_claim_is_denoted
+#print axioms confirmExactMethodRequest_graph_error
+#print axioms ConfirmedMethodRequest.sound
 #print axioms report_denotation
 #print axioms migration_preserves_authority
 #print axioms migration_preserves_assumptions
