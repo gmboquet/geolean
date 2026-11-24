@@ -1,0 +1,874 @@
+{
+  "build": {
+    "command": "lake --no-cache --rehash --no-ansi build +GeoLean.General.SolverCertificates +GeoLean.General.SolverReplay +GeoLean.Statistics.DependentRiskSource +GeoLean.Statistics.UniformUnit +GeoLean.UQ.PilotUncertaintyUtility +GeoLean.UQ.PilotUncertaintyRoster +GeoLean.UQ.PilotUtilitySource +GeoLean.UQ.PilotUtilityEvidence +GeoLean.UQ.PilotJointForward +GeoLean.UQ.PilotBranchEvidence +GeoLean.UQ.PilotForwardEvidence +GeoLean.UQ.PilotInversePrecision +GeoLean.UQ.CoupledModeApproximationSource",
+    "diagnostics_sha256": "sha256:a0f06f3c62c4b6e451f5d16cab207e32f39967ec365f4d8471c4d18169fb4520",
+    "exit_code": 0,
+    "named_source_audits": {
+      "GeoLean.General.SolverCertificate.encloses_requested_original_solution": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.DependentRiskSource.Declaration.charged_once": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PilotBranchEvidence.Certificate.simultaneous_minimum_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PilotInversePrecision.Certificate.original_order_claim": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PilotJointForward.shared_failure_charged_once": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PilotUncertaintyRoster.family_adverse_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PilotUncertaintyUtility.evaluate_forward_adverse_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PilotUncertaintyUtility.evaluate_inverse_unresolved_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PilotUtilityEvidence.Certificate.every_published_inverse": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.PilotUtilitySource.Certificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "candidate_revision": "d78cc3d125e715ad6b39471466771136d60bf68c",
+  "depends_on": [
+    "GL-W45-PIL01-READY",
+    "GL-W45-PIL01-FIXTURE-POSITIVE",
+    "GL-W41-A01-AUDIT",
+    "GL-W44-A01-AUDIT"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "fixture_record": {
+    "bytes": 15542,
+    "path": "release/formal-handoffs/GL-W45-PIL01/local-positive-fixture.json",
+    "sha256": "sha256:c2f08ccb7aa9ab58487978bc90dcebefe52897d3ee0094ab42f30a8908fd7da4"
+  },
+  "format": "geolean-pilot-utility-original-replay/1",
+  "imports": {
+    "external_bundle_matches": 3236,
+    "external_count": 3237,
+    "external_inventory_sha256": "sha256:9657f89e93f6520d9beaf1c74a7ec2af88bfef19a80586955a7d6b1cac48a201",
+    "identification": "Union of the transitive Lake import-artifact lists for the selected source and fixture-support roots. GeoLean source bytes come from the selected Git candidate. All original external sources and every listed external object match the approved bundle inventory. The one supplemental object was rebuilt privately from original bundle bytes and reproduces its replay object exactly.",
+    "locally_rebuilt_external_modules": {
+      "Mathlib.Algebra.Order.BigOperators.GroupWithZero.List": {
+        "command": "lake --no-cache --rehash --no-ansi build @mathlib/+Mathlib.Algebra.Order.BigOperators.GroupWithZero.List",
+        "diagnostics_sha256": "sha256:e2727da1ab8660f08ddcf31ee26d38c34b7fcb727b5072f38e79461214f3f5d7",
+        "object": {
+          "bytes": 201808,
+          "sha256": "sha256:1c6ddc40bedf9b5a1d2694cacb92b5a81a5a778420208d7c7135e31e11fde043"
+        },
+        "origin": "private independent rebuild from bundle-pinned source",
+        "pinned_prerequisites": 369,
+        "prerequisite_inventory_sha256": "sha256:e60a63e118bea70ea3bdecfed816180af6b83d0e373c159d51ee2a74c87c691c",
+        "reproduces_original_observed_object": true,
+        "source": {
+          "bytes": 2921,
+          "path": ".lake/packages/mathlib/Mathlib/Algebra/Order/BigOperators/GroupWithZero/List.lean",
+          "sha256": "sha256:ccea2cbf9adf2bcfce716429375e56bd04332f08aa448ea1ca824e0398f89792"
+        }
+      }
+    },
+    "owned_count": 121,
+    "owned_inventory_sha256": "sha256:66ec6ebd851d03cf35a74d8f3a0cd684157bfc2cbfc9fa06f3404cbd292b05b1",
+    "owned_rebuilt_count": 0,
+    "target_identities": {
+      "GeoLean.General.SolverCertificates": {
+        "import_module_count": 3238,
+        "object": {
+          "bytes": 495192,
+          "path": ".lake/build/lib/lean/GeoLean/General/SolverCertificates.olean",
+          "sha256": "sha256:19ff5d0127b4fc8357fae380b439f8d8193ec2cabe5542e582c616f225817cbc"
+        },
+        "setup_import_roster_sha256": "sha256:304143a026f14e52096e78494d23215965729b2a54454bb2569a4135129b2eaa",
+        "source": {
+          "bytes": 9143,
+          "path": "lean/GeoLean/General/SolverCertificates.lean",
+          "sha256": "sha256:004d447f767c9351bef86836530fb26479a55d90dd9e653fea5099c6b67a24ab"
+        }
+      },
+      "GeoLean.General.SolverReplay": {
+        "import_module_count": 3252,
+        "object": {
+          "bytes": 660504,
+          "path": ".lake/build/lib/lean/GeoLean/General/SolverReplay.olean",
+          "sha256": "sha256:cd5a6a5a9966727dcf072a1ee3049e477797e590c6908bbdfe3244e2376d4a1c"
+        },
+        "setup_import_roster_sha256": "sha256:18ec376cd78145d4e127d7b146f966c1b1db7471e2f0705bc944780199c6c4f2",
+        "source": {
+          "bytes": 11720,
+          "path": "lean/GeoLean/General/SolverReplay.lean",
+          "sha256": "sha256:3cf87d0308bcd4857c81d27d865a0ba0e076ec281dc35ee7bdcc488a9b84db16"
+        }
+      },
+      "GeoLean.Statistics.DependentRiskSource": {
+        "import_module_count": 3256,
+        "object": {
+          "bytes": 802512,
+          "path": ".lake/build/lib/lean/GeoLean/Statistics/DependentRiskSource.olean",
+          "sha256": "sha256:f825eb463cac3ff0cc0b8db8daf83dfeed3b0186542783120b955266debb1931"
+        },
+        "setup_import_roster_sha256": "sha256:157a340d11f1675c66f5466a81a358ff3f33449e6116afcabec2510f775ae9fb",
+        "source": {
+          "bytes": 11859,
+          "path": "lean/GeoLean/Statistics/DependentRiskSource.lean",
+          "sha256": "sha256:81d2786a8a3ba7a890cec767126707e14c9d423da908aa78c090d06fb69b7716"
+        }
+      },
+      "GeoLean.Statistics.UniformUnit": {
+        "import_module_count": 3071,
+        "object": {
+          "bytes": 103744,
+          "path": ".lake/build/lib/lean/GeoLean/Statistics/UniformUnit.olean",
+          "sha256": "sha256:9ea2a7af17751dabefd28f9b806ac5b3070552955ae8112951063c26819b3a84"
+        },
+        "setup_import_roster_sha256": "sha256:603d71251f246f96924f54f577cb3346b0117328f290118706e577e7a5a19165",
+        "source": {
+          "bytes": 1649,
+          "path": "lean/GeoLean/Statistics/UniformUnit.lean",
+          "sha256": "sha256:31ef1250a3d73e517392838e645a45e6b592c48652b741f520212b08ffbadf5f"
+        }
+      },
+      "GeoLean.UQ.CoupledModeApproximationSource": {
+        "import_module_count": 3336,
+        "object": {
+          "bytes": 1194056,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/CoupledModeApproximationSource.olean",
+          "sha256": "sha256:fe659e5815d21e93c14ea3ae5c52ed8c29c9546bea26d84fc53ff926bcbf1d45"
+        },
+        "setup_import_roster_sha256": "sha256:c0ec27f8c2e80eaae21bd7d5994b66d04881bc379ec8a00a7e6b3b458c81ee38",
+        "source": {
+          "bytes": 13436,
+          "path": "lean/GeoLean/UQ/CoupledModeApproximationSource.lean",
+          "sha256": "sha256:c4a924faa2a08c432031076f9a1147b97b2dde1ea0cbb51cdb11fe9a7dca6a62"
+        }
+      },
+      "GeoLean.UQ.PilotBranchEvidence": {
+        "import_module_count": 3298,
+        "object": {
+          "bytes": 861808,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/PilotBranchEvidence.olean",
+          "sha256": "sha256:6f734bca5636c8d973a77aad3cbcc66ea365a376117ec9530791d38cf4d1cf07"
+        },
+        "setup_import_roster_sha256": "sha256:22530cf89a710429624b988e29f9c87507fc0c5a9576a2f91c1d5754f30168f9",
+        "source": {
+          "bytes": 6140,
+          "path": "lean/GeoLean/UQ/PilotBranchEvidence.lean",
+          "sha256": "sha256:2ffbaa6faef1ea51513ea8ab98373edf4c6b8460d762a5d099f5f5e660aea051"
+        }
+      },
+      "GeoLean.UQ.PilotForwardEvidence": {
+        "import_module_count": 3297,
+        "object": {
+          "bytes": 510960,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/PilotForwardEvidence.olean",
+          "sha256": "sha256:0dd96cf6bf79172daf22afb38a612302c9cace76e4fbafbdbf3c4cfc4e031c14"
+        },
+        "setup_import_roster_sha256": "sha256:7c6935d3c1ff6b33d6f648a8eb08b443703d0a741cd52b2351884bb758316f52",
+        "source": {
+          "bytes": 4809,
+          "path": "lean/GeoLean/UQ/PilotForwardEvidence.lean",
+          "sha256": "sha256:72ccd7c97deb4680517cce54594932f89592a9dcacba900b6a3ee15bd8fad990"
+        }
+      },
+      "GeoLean.UQ.PilotInversePrecision": {
+        "import_module_count": 3340,
+        "object": {
+          "bytes": 440288,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/PilotInversePrecision.olean",
+          "sha256": "sha256:59a9dc5db264acd5096e802f1c434b9fef8c327c7863fdbf5103cd956a73f46a"
+        },
+        "setup_import_roster_sha256": "sha256:1d375fcf9666c7606f1f375308ec5f8ab7c3c5bd569201367c96c9058b3aee96",
+        "source": {
+          "bytes": 5775,
+          "path": "lean/GeoLean/UQ/PilotInversePrecision.lean",
+          "sha256": "sha256:59fb304f12bdb49ea67d646b5e9bcd02a9c2de7aece73025d17a41d7031c666d"
+        }
+      },
+      "GeoLean.UQ.PilotJointForward": {
+        "import_module_count": 3261,
+        "object": {
+          "bytes": 195128,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/PilotJointForward.olean",
+          "sha256": "sha256:289f5825dc3bb877910de1619e7cd027d7729b59f0918e50082e7631d768c5c3"
+        },
+        "setup_import_roster_sha256": "sha256:b7eeba1cd53fa898e78d5f61120f1b7c6f7698b28c58ec40c0be042501b6d6a2",
+        "source": {
+          "bytes": 3348,
+          "path": "lean/GeoLean/UQ/PilotJointForward.lean",
+          "sha256": "sha256:5628ef2c2d0d5879dd4ffb7fee3cc617760c24e2ffd5e7f87ffce98d79adf401"
+        }
+      },
+      "GeoLean.UQ.PilotUncertaintyRoster": {
+        "import_module_count": 3135,
+        "object": {
+          "bytes": 280328,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/PilotUncertaintyRoster.olean",
+          "sha256": "sha256:3200804a5f6d39a4cc35e862f1ec1187ee3a74907389f8c32ef409de91fca2f3"
+        },
+        "setup_import_roster_sha256": "sha256:c326b8085321a95c9fb2b0674bf8c6c2598f33f6df18a00c0f707896fa8e1b51",
+        "source": {
+          "bytes": 3716,
+          "path": "lean/GeoLean/UQ/PilotUncertaintyRoster.lean",
+          "sha256": "sha256:c5088334e2b93f0ff26e674b0126f80ad57f1c78a7d4c05a65e7c0ab29fd873b"
+        }
+      },
+      "GeoLean.UQ.PilotUncertaintyUtility": {
+        "import_module_count": 3134,
+        "object": {
+          "bytes": 601464,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/PilotUncertaintyUtility.olean",
+          "sha256": "sha256:a6251179575da98c4723c27b60d59ddb3af7b26fe0b5c6c4f71be7cc6c6c627a"
+        },
+        "setup_import_roster_sha256": "sha256:9b7973f46cd14c30c2be9283915dc5f360021be95c4edb1b1acc5145760546f1",
+        "source": {
+          "bytes": 5053,
+          "path": "lean/GeoLean/UQ/PilotUncertaintyUtility.lean",
+          "sha256": "sha256:c6d7fdc301e9d93c32a7f8d42a9661ceb59e95dc7999ce3b2b0f9f7dc8c484a5"
+        }
+      },
+      "GeoLean.UQ.PilotUtilityEvidence": {
+        "import_module_count": 3347,
+        "object": {
+          "bytes": 901352,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/PilotUtilityEvidence.olean",
+          "sha256": "sha256:9ffb551270ca8f05b05aa15d2d97655c61dbc552ee0cb32ed3b50dbf3e024229"
+        },
+        "setup_import_roster_sha256": "sha256:03469006402b5411278136ac9fbbbeb89465ed068bb7c44e322990f64b05230c",
+        "source": {
+          "bytes": 7040,
+          "path": "lean/GeoLean/UQ/PilotUtilityEvidence.lean",
+          "sha256": "sha256:acc51af011e268a01b1c0a3c311b1d8c55fefc9e718058c92150f291830bb091"
+        }
+      },
+      "GeoLean.UQ.PilotUtilitySource": {
+        "import_module_count": 3346,
+        "object": {
+          "bytes": 1252456,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/PilotUtilitySource.olean",
+          "sha256": "sha256:17ca0538c161d00281e5d5f0fe34084c16f8046fd157a5632cf3f9e9edf9a49a"
+        },
+        "setup_import_roster_sha256": "sha256:aa6487cc627216f2eba94984c2801748343589f754a059f061fe9f092edae5bc",
+        "source": {
+          "bytes": 12232,
+          "path": "lean/GeoLean/UQ/PilotUtilitySource.lean",
+          "sha256": "sha256:7ede06700f4ed7f1b1729bcf81504f55bab36c90d51a3f87d5372b02b835fab9"
+        }
+      }
+    }
+  },
+  "observed_projection": {
+    "branches": [
+      {
+        "events": 3,
+        "key": [
+          "baseline-execution",
+          "equal-prior",
+          "early"
+        ],
+        "law": {
+          "bytes": 277,
+          "sha256": "sha256:e8aa48fc6278db9f02cafe13fa27f692bea5e83a4887f5bc5f70d5c3d11423b3"
+        },
+        "risk": "3/10",
+        "role_occurrences": 14,
+        "simultaneous_lower": "7/10"
+      },
+      {
+        "events": 3,
+        "key": [
+          "alternative-execution",
+          "raised-prior",
+          "late"
+        ],
+        "law": {
+          "bytes": 280,
+          "sha256": "sha256:0fdc79dd36cb88dc304f189aae5c2f448f3a9b109adaaa1f0957fb9609b6a8d2"
+        },
+        "risk": "3/10",
+        "role_occurrences": 7,
+        "simultaneous_lower": "7/10"
+      }
+    ],
+    "rows": [
+      {
+        "branch": "baseline-execution",
+        "forward_width": "6/5",
+        "judgments": [
+          "met",
+          "met",
+          "met"
+        ],
+        "mode": "early",
+        "order_probability": [
+          "1",
+          "1"
+        ],
+        "prior": "equal-prior",
+        "target": "sha256:cf0692f8d06d3e4af081e9419ade9dabbb3d2b0018fd0ae4e65ba91446b463a2",
+        "window_pin": {
+          "bytes": 94,
+          "sha256": "sha256:06ce0874def67d5a70248c7b361a38156c8f92efd2f9e3d66f053a8572f2f3b5"
+        }
+      },
+      {
+        "branch": "baseline-execution",
+        "forward_width": "6/5",
+        "judgments": [
+          "met",
+          "adverse",
+          "met"
+        ],
+        "mode": "early",
+        "order_probability": [
+          "1",
+          "1"
+        ],
+        "prior": "equal-prior",
+        "target": "sha256:221e58ccf2c7d152225e619fac25ac2e77a2ec3a12bb94b3bfa6050ca656c2a6",
+        "window_pin": {
+          "bytes": 103,
+          "sha256": "sha256:5822ad0382e0467cb17a7c2bca65b27f45e6d9e2001a376120bf5c9746a4fe1a"
+        }
+      },
+      {
+        "branch": "alternative-execution",
+        "forward_width": "6/5",
+        "judgments": [
+          "met",
+          "met",
+          "met"
+        ],
+        "mode": "late",
+        "order_probability": [
+          "0",
+          "0"
+        ],
+        "prior": "raised-prior",
+        "target": "sha256:221e58ccf2c7d152225e619fac25ac2e77a2ec3a12bb94b3bfa6050ca656c2a6",
+        "window_pin": {
+          "bytes": 103,
+          "sha256": "sha256:5822ad0382e0467cb17a7c2bca65b27f45e6d9e2001a376120bf5c9746a4fe1a"
+        }
+      }
+    ],
+    "summary": "adverse"
+  },
+  "originals": {
+    "tests/fixtures/coupled_mode_approximation/chronology.json": {
+      "bytes": 681,
+      "path": "tests/fixtures/coupled_mode_approximation/chronology.json",
+      "sha256": "sha256:5e0e3c40a31cd9174259809a10740850fc6459b55c5d7337ba412f995056c84a"
+    },
+    "tests/fixtures/coupled_mode_approximation/estimates.json": {
+      "bytes": 3025,
+      "path": "tests/fixtures/coupled_mode_approximation/estimates.json",
+      "sha256": "sha256:911c6e2400da4dfa2c8e65cbfd2a25a9bb45fa9a1e93ae19ca18aeec4eace20c"
+    },
+    "tests/fixtures/coupled_mode_approximation/model.json": {
+      "bytes": 387,
+      "path": "tests/fixtures/coupled_mode_approximation/model.json",
+      "sha256": "sha256:77949efe5017d2f9f7d410ac56d52c5d8aa4d05d74d24fe0a80f4429890342a8"
+    },
+    "tests/fixtures/coupled_mode_approximation/original/candidate.json": {
+      "bytes": 198,
+      "path": "tests/fixtures/coupled_mode_approximation/original/candidate.json",
+      "sha256": "sha256:27ae64e4d1037ed666e5da65bf265c8ebb3bf5c08a8a8dc28b50280b459bf03b"
+    },
+    "tests/fixtures/coupled_mode_approximation/original/equal-prior-early-warrant.json": {
+      "bytes": 275,
+      "path": "tests/fixtures/coupled_mode_approximation/original/equal-prior-early-warrant.json",
+      "sha256": "sha256:a74f5a98d92311e45265c681da59f812b33e13c076a942e63750758de6112b30"
+    },
+    "tests/fixtures/coupled_mode_approximation/original/equal-prior-late-warrant.json": {
+      "bytes": 274,
+      "path": "tests/fixtures/coupled_mode_approximation/original/equal-prior-late-warrant.json",
+      "sha256": "sha256:0dd4d499afc3f8bb38653670fe047f0cac38d39838fd7e66182022ee573c0ca6"
+    },
+    "tests/fixtures/coupled_mode_approximation/original/raised-prior-early-warrant.json": {
+      "bytes": 276,
+      "path": "tests/fixtures/coupled_mode_approximation/original/raised-prior-early-warrant.json",
+      "sha256": "sha256:e1930dd62149ad0a6b51856f779f2487f2d604afaf1121557ea0981b597d0abf"
+    },
+    "tests/fixtures/coupled_mode_approximation/original/raised-prior-late-warrant.json": {
+      "bytes": 275,
+      "path": "tests/fixtures/coupled_mode_approximation/original/raised-prior-late-warrant.json",
+      "sha256": "sha256:59226091e6dbaeb79b6b2bc78215fec0fdc9cc158fea7c03038cf2ba929fc5d0"
+    },
+    "tests/fixtures/coupled_mode_approximation/original/time-datum.json": {
+      "bytes": 66,
+      "path": "tests/fixtures/coupled_mode_approximation/original/time-datum.json",
+      "sha256": "sha256:092cb2e8e554809b958d616b91e72719ec5ea360042528cd2b83e9b38c39e144"
+    },
+    "tests/fixtures/coupled_mode_approximation/original/world-flat.json": {
+      "bytes": 79,
+      "path": "tests/fixtures/coupled_mode_approximation/original/world-flat.json",
+      "sha256": "sha256:704bab2b1d8cc3f297a2bdac9e29e1809d36fc2c9a7b581f68bbdd20d42ed59d"
+    },
+    "tests/fixtures/coupled_mode_approximation/original/world-raised.json": {
+      "bytes": 79,
+      "path": "tests/fixtures/coupled_mode_approximation/original/world-raised.json",
+      "sha256": "sha256:539bb1e4f03bd32b3fa3198f5c100d1348897cfbcdd5833b392c24a483c1eb9f"
+    },
+    "tests/fixtures/coupled_mode_approximation/report.json": {
+      "bytes": 3043,
+      "path": "tests/fixtures/coupled_mode_approximation/report.json",
+      "sha256": "sha256:2ad766f896589f19034085d99c7cc6a1063a2f6571297ba986f4f092ee267fa5"
+    },
+    "tests/fixtures/coupled_mode_approximation/request.json": {
+      "bytes": 517,
+      "path": "tests/fixtures/coupled_mode_approximation/request.json",
+      "sha256": "sha256:2565f2face8252169a2e77f0db64efb93527f992a241ffdff86176b3e12b4920"
+    },
+    "tests/fixtures/forward_joint_execution/forward-request.json": {
+      "bytes": 287,
+      "path": "tests/fixtures/forward_joint_execution/forward-request.json",
+      "sha256": "sha256:9e6b1ed7ac6449019cfe75df9962cd7f335340de9e91fb00c768869e54ea08e7"
+    },
+    "tests/fixtures/forward_joint_execution/forward-source.json": {
+      "bytes": 1261,
+      "path": "tests/fixtures/forward_joint_execution/forward-source.json",
+      "sha256": "sha256:bde123a2bf5edfd33d8c9c90540c2a18dad7c36463612f6cfda98b130d5f7bb4"
+    },
+    "tests/fixtures/forward_joint_execution/input-law.json": {
+      "bytes": 252,
+      "path": "tests/fixtures/forward_joint_execution/input-law.json",
+      "sha256": "sha256:9d8048f70b2083873bffbb445bd1ddf6473c4942adff17c371e12425a855c53f"
+    },
+    "tests/fixtures/forward_joint_execution/original/candidate.json": {
+      "bytes": 125,
+      "path": "tests/fixtures/forward_joint_execution/original/candidate.json",
+      "sha256": "sha256:dc2f9c48dbdbd8a949ef2a6b9cee027df0cd15f79146363a8146ceecfcb5cbfb"
+    },
+    "tests/fixtures/forward_joint_execution/original/empty-warrant.json": {
+      "bytes": 310,
+      "path": "tests/fixtures/forward_joint_execution/original/empty-warrant.json",
+      "sha256": "sha256:a6e0b3b23c1909cdac8df0a1f5964434e7a73de8cf04e04fd674bb8bfb480f0e"
+    },
+    "tests/fixtures/forward_joint_execution/original/empty.json": {
+      "bytes": 204,
+      "path": "tests/fixtures/forward_joint_execution/original/empty.json",
+      "sha256": "sha256:2dc52e124a4dd1c8aee853411d8d56c33240c36bbb8afdaa0813e90848b48ead"
+    },
+    "tests/fixtures/forward_joint_execution/original/joint-law.json": {
+      "bytes": 253,
+      "path": "tests/fixtures/forward_joint_execution/original/joint-law.json",
+      "sha256": "sha256:8b3547ba2bcf9efbce0b0589bae5dffa5fba92a45472d5cb570bd54fc7ffb46a"
+    },
+    "tests/fixtures/forward_joint_execution/original/left-tail.json": {
+      "bytes": 205,
+      "path": "tests/fixtures/forward_joint_execution/original/left-tail.json",
+      "sha256": "sha256:c128357e201bbc3f37e770e2543a9eb2f23c5af0f047b503b599a4afe96ecb96"
+    },
+    "tests/fixtures/forward_joint_execution/original/left-warrant.json": {
+      "bytes": 319,
+      "path": "tests/fixtures/forward_joint_execution/original/left-warrant.json",
+      "sha256": "sha256:3b072634f85e4491b523b25df9870cff2d3c24ddf73884c861237cf5b39e69e7"
+    },
+    "tests/fixtures/forward_joint_execution/original/right-tail.json": {
+      "bytes": 207,
+      "path": "tests/fixtures/forward_joint_execution/original/right-tail.json",
+      "sha256": "sha256:fd8ea52ba70f6abac7fe8489d192f51e10faa0957bc8f16909810408dfde5600"
+    },
+    "tests/fixtures/forward_joint_execution/original/right-warrant.json": {
+      "bytes": 335,
+      "path": "tests/fixtures/forward_joint_execution/original/right-warrant.json",
+      "sha256": "sha256:ffc6a7bf6e368f41084111a7c46c33efcc030bfd82e4a62c6c843421754fd22b"
+    },
+    "tests/fixtures/forward_joint_execution/pushforward.json": {
+      "bytes": 438,
+      "path": "tests/fixtures/forward_joint_execution/pushforward.json",
+      "sha256": "sha256:3fab3ae475d0bf1d7803a58734d4c99cde71e1d85aa3f3966532058208e79d35"
+    },
+    "tests/fixtures/pilot_uncertainty_utility/alternative-execution-risk-request.json": {
+      "bytes": 1571,
+      "path": "tests/fixtures/pilot_uncertainty_utility/alternative-execution-risk-request.json",
+      "sha256": "sha256:6b00d8f32205005f2cb3fbc31e0510f0342332eb020a7a80de670852b7283f06"
+    },
+    "tests/fixtures/pilot_uncertainty_utility/alternative-execution-risk-result.json": {
+      "bytes": 1627,
+      "path": "tests/fixtures/pilot_uncertainty_utility/alternative-execution-risk-result.json",
+      "sha256": "sha256:177dcf87cac95eae392a04273281b6ff594b82fe783a37501eb89c2607446f79"
+    },
+    "tests/fixtures/pilot_uncertainty_utility/baseline-execution-risk-request.json": {
+      "bytes": 2250,
+      "path": "tests/fixtures/pilot_uncertainty_utility/baseline-execution-risk-request.json",
+      "sha256": "sha256:edbdac03c4257b821ca00d110a0103726b2534b4fd44b8b0ac13f3c334ab4983"
+    },
+    "tests/fixtures/pilot_uncertainty_utility/baseline-execution-risk-result.json": {
+      "bytes": 2306,
+      "path": "tests/fixtures/pilot_uncertainty_utility/baseline-execution-risk-result.json",
+      "sha256": "sha256:0a546f6b359cb4b6cd2130f03737f957d08be984fb5546f3bbfd234102076d02"
+    },
+    "tests/fixtures/pilot_uncertainty_utility/original/alternative-execution-law.json": {
+      "bytes": 280,
+      "path": "tests/fixtures/pilot_uncertainty_utility/original/alternative-execution-law.json",
+      "sha256": "sha256:0fdc79dd36cb88dc304f189aae5c2f448f3a9b109adaaa1f0957fb9609b6a8d2"
+    },
+    "tests/fixtures/pilot_uncertainty_utility/original/baseline-execution-law.json": {
+      "bytes": 277,
+      "path": "tests/fixtures/pilot_uncertainty_utility/original/baseline-execution-law.json",
+      "sha256": "sha256:e8aa48fc6278db9f02cafe13fa27f692bea5e83a4887f5bc5f70d5c3d11423b3"
+    },
+    "tests/fixtures/pilot_uncertainty_utility/original/day-window.json": {
+      "bytes": 103,
+      "path": "tests/fixtures/pilot_uncertainty_utility/original/day-window.json",
+      "sha256": "sha256:5822ad0382e0467cb17a7c2bca65b27f45e6d9e2001a376120bf5c9746a4fe1a"
+    },
+    "tests/fixtures/pilot_uncertainty_utility/original/graph.json": {
+      "bytes": 100,
+      "path": "tests/fixtures/pilot_uncertainty_utility/original/graph.json",
+      "sha256": "sha256:781b3531fc77a6f975bf52689f560d9c10d087b7e801718f39652cbfdfa74949"
+    },
+    "tests/fixtures/pilot_uncertainty_utility/original/hour-window.json": {
+      "bytes": 94,
+      "path": "tests/fixtures/pilot_uncertainty_utility/original/hour-window.json",
+      "sha256": "sha256:06ce0874def67d5a70248c7b361a38156c8f92efd2f9e3d66f053a8572f2f3b5"
+    },
+    "tests/fixtures/pilot_uncertainty_utility/original/local-output.json": {
+      "bytes": 299,
+      "path": "tests/fixtures/pilot_uncertainty_utility/original/local-output.json",
+      "sha256": "sha256:00f1c8b4559f26d58d87d6bf09f8c01560f3d4ca9860dbc71ca6bdf95987a4c0"
+    },
+    "tests/fixtures/pilot_uncertainty_utility/original/local-support.json": {
+      "bytes": 98,
+      "path": "tests/fixtures/pilot_uncertainty_utility/original/local-support.json",
+      "sha256": "sha256:cf0692f8d06d3e4af081e9419ade9dabbb3d2b0018fd0ae4e65ba91446b463a2"
+    },
+    "tests/fixtures/pilot_uncertainty_utility/original/whole-output.json": {
+      "bytes": 300,
+      "path": "tests/fixtures/pilot_uncertainty_utility/original/whole-output.json",
+      "sha256": "sha256:adb123fda10067f4751abfeab7035353f9ef2021a8555bb5461bf20b60fa2563"
+    },
+    "tests/fixtures/pilot_uncertainty_utility/original/whole-support.json": {
+      "bytes": 98,
+      "path": "tests/fixtures/pilot_uncertainty_utility/original/whole-support.json",
+      "sha256": "sha256:221e58ccf2c7d152225e619fac25ac2e77a2ec3a12bb94b3bfa6050ca656c2a6"
+    },
+    "tests/fixtures/pilot_uncertainty_utility/report.json": {
+      "bytes": 2389,
+      "path": "tests/fixtures/pilot_uncertainty_utility/report.json",
+      "sha256": "sha256:74ef465082ea79b57796d135564ccbaaa9c71ebf477ee0535e73df92e844267d"
+    },
+    "tests/fixtures/pilot_uncertainty_utility/request.json": {
+      "bytes": 8327,
+      "path": "tests/fixtures/pilot_uncertainty_utility/request.json",
+      "sha256": "sha256:acf1a3b9e579a4e8c3a0ce0317a6b514c4af5f66d58257834dbd8606fc5c9858"
+    }
+  },
+  "primary": {
+    "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/CoupledModeApproximationSource.olean tests/lean/accept/CoupledModeApproximationSource.lean",
+    "diagnostics_sha256": "sha256:6048df7c39581c0334ddaad75df19cafd49854626a3bcaa1c02acd420bb050f7",
+    "exit_code": 0,
+    "guard_count": 16,
+    "named_axioms": {
+      "GeoLean.W45ModeFixture.PilotUtility.frozen_width_is_adverse_even_with_sufficient_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:4c98857e2ac758aa255fa884160a48f9c45cf34211f6b6c47962d86975deac37",
+    "source": {
+      "bytes": 38561,
+      "path": "tests/lean/accept/CoupledModeApproximationSource.lean",
+      "sha256": "sha256:2c91723a00dac468ceb2525a4f648e23d40dfb060c949932d2aec7074f9a6b5c"
+    }
+  },
+  "readiness": {
+    "bytes": 17254,
+    "path": "release/formal-handoffs/GL-W45-PIL01/local-readiness.json",
+    "sha256": "sha256:51a9943fc3b9e90de9de54a4b3889afbda2061cf2a5ea5262f117eaa510544f8"
+  },
+  "retained_controls": {
+    "duplicated-branch": {
+      "expected": ".branchRosterMismatch",
+      "guard": "#guard refusesPacket",
+      "variant_paths": [
+        "controls/duplicated-branch/request.json",
+        "controls/duplicated-branch/report.json"
+      ]
+    },
+    "foreign-request": {
+      "expected": ".reportRequestMismatch",
+      "guard": "#guard refusesPacket",
+      "variant_paths": [
+        "controls/foreign-request/report.json"
+      ]
+    },
+    "foreign-signed-clock-direction": {
+      "expected": "\u27e8\"equal-prior\", \"early\", .after\u27e9 (.inverseRejected .orderScopeMismatch)",
+      "guard": "#guard refusesBoundRow pilotOriginals.report pilotPins.report",
+      "variant_paths": []
+    },
+    "forged-family-pass": {
+      "expected": ".summaryMismatch",
+      "guard": "#guard refusesPacket",
+      "variant_paths": [
+        "controls/forged-family-pass/report.json"
+      ]
+    },
+    "forged-width-pass": {
+      "expected": ".decisionMismatch",
+      "guard": "#guard refusesPacket",
+      "variant_paths": [
+        "controls/forged-width-pass/report.json"
+      ]
+    },
+    "hidden-inverse-alternative": {
+      "expected": "(.inverseRejected .precisionBandMismatch)",
+      "guard": "#guard refusesBoundRow",
+      "variant_paths": [
+        "controls/hidden-inverse-alternative/report.json"
+      ]
+    },
+    "invented-forward-interval": {
+      "expected": "(.forwardRejected .intervalMismatch)",
+      "guard": "#guard refusesBoundRow",
+      "variant_paths": [
+        "controls/invented-forward-interval/report.json"
+      ]
+    },
+    "invented-mode-probability": {
+      "expected": "(.inverseRejected .precisionBandMismatch)",
+      "guard": "#guard refusesBoundRow",
+      "variant_paths": [
+        "controls/invented-mode-probability/report.json"
+      ]
+    },
+    "invented-shared-coverage": {
+      "expected": "(.forwardRejected .coverageMismatch)",
+      "guard": "#guard refusesBoundRow",
+      "variant_paths": [
+        "controls/invented-shared-coverage/report.json"
+      ]
+    },
+    "malformed-request": {
+      "expected": ".requestRejected",
+      "guard": "#guard refusesPacket",
+      "variant_paths": [
+        "controls/malformed-request/request.json",
+        "controls/malformed-request/report.json"
+      ]
+    },
+    "missing-alternative": {
+      "expected": ".countMismatch",
+      "guard": "#guard refusesPacket",
+      "variant_paths": [
+        "controls/missing-alternative/report.json"
+      ]
+    },
+    "omitted-selected-branch-proof": {
+      "expected": "#guard rejectsOmission false",
+      "guard": "#guard rejectsOmission false",
+      "variant_paths": []
+    },
+    "omitted-shared-forward-member": {
+      "expected": "#guard rejectsOmission true",
+      "guard": "#guard rejectsOmission true",
+      "variant_paths": []
+    },
+    "relaxed-after-publication": {
+      "expected": ".selectionMismatch",
+      "guard": "#guard refusesPacket",
+      "variant_paths": [
+        "controls/relaxed-after-publication/request.json",
+        "controls/relaxed-after-publication/report.json"
+      ]
+    },
+    "swapped-scale-rows": {
+      "expected": "(.rowRejected .invalidRow)",
+      "guard": "#guard refusesPacket",
+      "variant_paths": [
+        "controls/swapped-scale-rows/report.json"
+      ]
+    }
+  },
+  "scope": "The exact original synthetic family admits every selected row and retains the whole-day adverse width result. Authentic domain adoption and original physical and statistical applicability remain open.",
+  "scope_prerequisites": {
+    "GL-W41-A01-AUDIT": {
+      "application": "The independently scoped solver theorem binds the original discrete problem and evaluated radius. The adopted pilot\u2019s actual numerical error still requires matching experimental evidence.",
+      "record": {
+        "bytes": 25604,
+        "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-audit.json",
+        "sha256": "sha256:12236c8d0f1de10102b991e01c1ff1ec83b5d60d49e9736a187ea861950a90df"
+      },
+      "revision": "216744929486f546c28d4aea7f999ac2d006d16f",
+      "selected_theorem": "GeoLean.General.SolverCertificate.encloses_requested_original_solution",
+      "source": {
+        "bytes": 9143,
+        "path": "lean/GeoLean/General/SolverCertificates.lean",
+        "sha256": "sha256:004d447f767c9351bef86836530fb26479a55d90dd9e653fea5099c6b67a24ab"
+      }
+    },
+    "GL-W44-A01-AUDIT": {
+      "application": "Use the original common-law and once-per-digest accounting. Actual pilot event laws, marginal warrants and candidate correspondence remain independent obligations.",
+      "record": {
+        "bytes": 21122,
+        "path": "release/formal-handoffs/GL-W44-A01/local-statistical-family-audit.json",
+        "sha256": "sha256:bde368c858c4cdf24191e00147bc9c0026907470b11a24c9e6c291261dc451d8"
+      },
+      "revision": "633f709db60866b3f62cba799d35c060ed854336",
+      "selected_theorem": "GeoLean.DependentRiskFixture.actual_success_is_below_the_product_of_marginals",
+      "source": {
+        "bytes": 11859,
+        "path": "lean/GeoLean/Statistics/DependentRiskSource.lean",
+        "sha256": "sha256:81d2786a8a3ba7a890cec767126707e14c9d423da908aa78c090d06fb69b7716"
+      }
+    }
+  },
+  "task": "GL-W45-PIL01-REPLAY-POSITIVE",
+  "upstream_proofs": {
+    "risk": {
+      "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/DependentRiskSource.olean tests/lean/accept/DependentRiskSource.lean",
+      "diagnostics_sha256": "sha256:6ba55d1ebbd7031ead8141f1c4470c3ead36991f56db25f63efef0095df14b03",
+      "exit_code": 0,
+      "guard_count": 12,
+      "named_axioms": {
+        "GeoLean.DependentRiskFixture.actual_success_is_below_the_product_of_marginals": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.DependentRiskFixture.original_bound_applies_to_the_continuous_law": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object_sha256": "sha256:c1b4fe5ef74eecf1cd121e938a2585f256f893c1b16cfd701e8f9d904d470df0",
+      "source": {
+        "bytes": 8181,
+        "path": "tests/lean/accept/DependentRiskSource.lean",
+        "sha256": "sha256:cdb21ce5b9997ea1fb4b9a125a798ab58b1bf868ad61d8263c52b32bd45f797c"
+      }
+    },
+    "solver": {
+      "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/SolverRequestedOriginalSolution.olean tests/lean/accept/SolverRequestedOriginalSolution.lean",
+      "diagnostics_sha256": "sha256:019b9c87513b6dea4e2f88b5153eb8e1fba04a07f71f40eac915ca10696a0f5d",
+      "exit_code": 0,
+      "guard_count": 0,
+      "named_axioms": {
+        "GeoLean.SolverRequestedOriginalSolutionFixture.independently_derived_solution_enclosed": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.SolverRequestedOriginalSolutionFixture.original_pair_replayed": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.SolverRequestedOriginalSolutionFixture.requested_original_solution_enclosed": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object_sha256": "sha256:21aedd0d249b0e6aaeb92f9551bca8c2844d1b2d4e2413f70b37ac3017e4efec",
+      "source": {
+        "bytes": 5222,
+        "path": "tests/lean/accept/SolverRequestedOriginalSolution.lean",
+        "sha256": "sha256:87589013a3390a0e24eab2cd0612ad69720b89fc18db849f20d1f9f74418ab0b"
+      }
+    }
+  },
+  "verified_original_paths": 55,
+  "verified_unique_contents": 55
+}
