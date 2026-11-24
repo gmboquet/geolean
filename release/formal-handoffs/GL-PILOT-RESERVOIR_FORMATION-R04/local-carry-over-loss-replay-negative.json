@@ -1,0 +1,82 @@
+{
+  "actual_runtime_output": "GeoLean.ReservoirFormation.R04.CarryOverLossFixture.Outcome.rejected\n  (GeoLean.ReservoirFormation.R04.CarryOverLoss.Failure.flowMismatch)\n",
+  "candidate": "c9466abeeebe01200c63e81fe3a8d906cc43a13b",
+  "commands": {
+    "audit": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "lean/GeoLean/ReservoirFormation/R04/CarryOverLoss.lean"
+    ],
+    "build": [
+      "lake",
+      "build",
+      "+GeoLean.ReservoirFormation.R04.CarryOverLoss"
+    ],
+    "negative": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "PRIVATE_OUT/Rejected.olean",
+      "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R04/fixtures/RejectNewStockEscape.lean"
+    ],
+    "positive": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "PRIVATE_LIB/GeoLean/ReservoirFormation/R04/CarryOverLossFixture.olean",
+      "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R04/fixtures/CarryOverLossFixture.lean"
+    ]
+  },
+  "compiler_build": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "depends_on": [
+    "GL-PILOT-RESERVOIR_FORMATION-R04-REPLAY-POSITIVE",
+    "GL-PILOT-RESERVOIR_FORMATION-R04-FIXTURE-NEGATIVE"
+  ],
+  "environment": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+  "fixture": {
+    "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R04/local-carry-over-loss-fixture-negative.json",
+    "revision": "7bf50a5e22b1fcb29570ec2d49a8a65e09d12895",
+    "sha256": "sha256:8b3b549bded655c2b75725a8249ee5df1c6cb73077c6ef104a2b81a7533c67d3",
+    "task": "GL-PILOT-RESERVOIR_FORMATION-R04-FIXTURE-NEGATIVE"
+  },
+  "negative_contrast": {
+    "all_other_bytes_preserved": true,
+    "field": "scenarios.synthetic-dated.synthetic-thermal.stage_mass_kg.first-checkpoint.escaped[0][0]",
+    "original": "4/1",
+    "original_digest": "sha256:18d4c3ca1828a5c9790c82cafe285cec1b62ca9eaeda153acd0d211009c29df4",
+    "unchanged_upper": "5/1",
+    "variant": "9/2",
+    "variant_digest": "sha256:8a42c88b73774340b938a54a717e07b2f0615eb6eda99bbe3d5efceba1346d5a"
+  },
+  "negative_fixture_object_sha256": "sha256:992b677e1c347c1c12cff11efb8c0a4053f206f1a193b7d1ea6cfb0b6f1e22e7",
+  "positive": {
+    "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R04/local-carry-over-loss-replay-positive.json",
+    "revision": "b8d20e364ea740aebde2912788da4145b3f740c3",
+    "sha256": "sha256:5e01613c41941cec3fdcaa2c42e0395fa435b6bc1eee81f882b9f65af43ebee8",
+    "task": "GL-PILOT-RESERVOIR_FORMATION-R04-REPLAY-POSITIVE"
+  },
+  "positive_fixture_object_sha256": "sha256:535bb2b378842bd98d3ef6200d3d2b1710e0911bc2085b0e719f4c203245a21e",
+  "readiness": {
+    "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R04/local-carry-over-loss-ready.json",
+    "revision": "6bb3f742a513d05dd6fa0599cb15eec8238d203b",
+    "sha256": "sha256:4baa47ee485288f464a83c9898418bd70d68ae8838e5f515ff42b8fc7b6e04fa",
+    "task": "GL-PILOT-RESERVOIR_FORMATION-R04-READY"
+  },
+  "refusal": "flowMismatch",
+  "runtime_log_sha256": "sha256:9c3620067c85a3216bf2399eed1bfe0ffdc69f7b6d6d9a78f3e60ae0a8a68aec",
+  "schema": "geolean-local-formal-task/1",
+  "status": "EXACT_VARIANT_NATIVE_SEMANTIC_REFUSAL",
+  "task": "GL-PILOT-RESERVOIR_FORMATION-R04-REPLAY-NEGATIVE"
+}
