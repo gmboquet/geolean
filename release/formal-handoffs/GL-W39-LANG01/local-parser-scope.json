@@ -326,5 +326,59 @@
       "task": "GL-W39-LANG01-READY",
       "subgoal": "Verify the exact scoped theorem, source identities and fixture commands before local replay. Keep the candidate-bound request open pending the original publication."
     }
+  },
+  "readiness": {
+    "task": "GL-W39-LANG01-READY",
+    "depends_on": [
+      "GL-W39-LANG01-CHANGE-01"
+    ],
+    "status": "ready_for_scoped_standalone_replay",
+    "candidate": {
+      "scope": "Committed GeoLean development source and fixtures",
+      "revision": "68545c7fed4377fbcc2c5eb641f741064e306ce6",
+      "source": "lean/GeoLean/Language/V1/ParserSoundness.lean",
+      "source_sha256": "sha256:376cfe77aa38ffc0166d6695227a62e75fb07fc5852458923c4f0fc9ca7f651d",
+      "module": "GeoLean.Language.V1.ParserSoundness",
+      "fixture": "tests/lean/accept/OriginalParserResult.lean",
+      "fixture_sha256": "sha256:fa5b39cfd82b35bc688b1682eee3231bffff63d00fdce46d69ed3cb080fdee59",
+      "original_bytes_sha256": "sha256:b7449c88829952b6f26c83e80355541ab80561435dd9f5b1ce81701609eb1f58",
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "toolchain_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "scope_check": "The only recorded implementation change proves host projection and original-byte grammar, spans and resource admission for the exact successful native module. Both compiled fixture records use that source and the same 89 original bytes. The current fixture contains both the unchanged acceptance proofs and the one-field changed-host refusal.",
+    "upstream_replay_audits": {
+      "GL-W06-AUDIT": {
+        "artifact": "release/formal-handoffs/GL-W06/exact-method-handoff.json",
+        "sha256": "sha256:f847d236fee0b0dcebda53d1d451132a48effa6400960d337992e49060e9b480",
+        "checked_named_audit_entries": 10
+      },
+      "GL-W07-A01-AUDIT": {
+        "artifact": "release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json",
+        "sha256": "sha256:fd9ac38f8589f1ed0e214703f98ad3af02f9d0b68d1d6d63e78189ea5fdb0418",
+        "checked_named_audit_entries": 21
+      }
+    },
+    "replay_project": "Use a private Lake project at the candidate revision with the recorded Lean and dependency pins. Use the recorded bundle's Lake executable and writable private dependency caches. Run from the private project root with OUTPUT set to a fresh absolute output directory for each replay.",
+    "build": {
+      "command": "\"$LAKE\" build +GeoLean.Language.V1.ParserSoundness",
+      "expected_exit": 0,
+      "expected_object": ".lake/build/lib/lean/GeoLean/Language/V1/ParserSoundness.olean"
+    },
+    "replay": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -M 24576 -o \"$OUTPUT/OriginalParserResult.olean\" tests/lean/accept/OriginalParserResult.lean",
+      "expected_exit": 0,
+      "positive_declarations": [
+        "GeoLean.OriginalParserResultFixture.exact_module_returned",
+        "GeoLean.OriginalParserResultFixture.exact_original_admitted"
+      ],
+      "negative_declaration": "GeoLean.OriginalParserResultFixture.wrong_host_declaration_column_refused",
+      "expected_negative_result": "The exact original still parses while host admission returns none. A successful Lean replay proves this refusal.",
+      "expected_axioms": [
+        "propext"
+      ]
+    },
+    "remaining": "Perform and record the scoped replay stages in task order. The upstream audit records supply the standalone prerequisite results. Installed candidate compatibility and the original SciCert proof request, program and host evidence remain open."
   }
 }
