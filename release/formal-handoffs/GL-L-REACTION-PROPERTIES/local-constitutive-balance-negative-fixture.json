@@ -1,0 +1,71 @@
+{
+  "control": {
+    "bytes": 460,
+    "path": "tests/fixtures/reaction_constitutive_balance/interior-tube-crossing-v1.json",
+    "sha256": "sha256:89a5e7e12b7d1a7e51acdbaf9e79a7686d52c866a65856905e44ad024162a5e6"
+  },
+  "expected": {
+    "accepted": false,
+    "full_tube_inside": false,
+    "submitted_interior_extent": [
+      "1/2",
+      "5/4"
+    ],
+    "unchanged_final_extent": [
+      "2/3",
+      "3/4"
+    ],
+    "unchanged_initial_extent": [
+      "1/4",
+      "1/3"
+    ]
+  },
+  "format": "geolean-local-reaction-constitutive-balance-negative-fixture/1",
+  "originals": {
+    "bytes": 2011,
+    "path": "tests/fixtures/reaction_constitutive_balance/branch-tube-v1.json",
+    "sha256": "sha256:89a01fcac269ebfbe62603ba6db4015e68c1ab2084f317b850428bf12a9a4610"
+  },
+  "proof": {
+    "exit_code": 0,
+    "log": {
+      "artifact": "fixture-negative.log",
+      "bytes": 434,
+      "sha256": "sha256:2d38869f9fe9e0f4b8c3a1af74d0b4baf9a14ec665271d03a2c1e83b561d651a"
+    },
+    "named_axioms": {
+      "GeoLean.ReactionConstitutiveBalanceFixture.changed_tube_original_refused": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.ReactionConstitutiveBalanceFixture.endpoint_support_and_balance_inputs_fixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.ReactionConstitutiveBalanceFixture.interior_crossing_refused_under_reselection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "artifact": "ReactionConstitutiveBalanceNegative.olean",
+      "bytes": 68416,
+      "sha256": "sha256:3b38091b492dc33d3974ca7c3a2a3c9edd6e9fef2c0c2b86fdf634af14504abe"
+    }
+  },
+  "proof_fixture": {
+    "bytes": 1124,
+    "path": "tests/lean/support/reaction_constitutive_balance/ReactionConstitutiveBalanceNegative.lean",
+    "sha256": "sha256:beee3e505363783695075b662a2ff6a0a27e64ec6be373beaf7b93a215d12ad4"
+  },
+  "scope": {
+    "bytes": 2897,
+    "path": "release/formal-handoffs/GL-L-REACTION-PROPERTIES/local-constitutive-balance-scope.json",
+    "sha256": "sha256:8ca1e47da92c26903a5c0acb93b903773a4e25163a14e16e47b6a689d435d592"
+  },
+  "scope_note": "Only one interior tube bound changes. Both endpoint extent bands still lie inside the adopted branch, and both mass and energy inputs retain their original values. The tube crossing leaves the original branch enclosure unresolved and prevents certificate admission.",
+  "task": "GL-L-REACTION-PROPERTIES-FIXTURE-NEGATIVE"
+}
