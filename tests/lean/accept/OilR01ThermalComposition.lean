@@ -33,4 +33,29 @@ private def accepted : Bool :=
 #guard decide (Packet.energy baseline.internalTransfer = 16)
 #guard decide (baseline.domainComponent 0 = 0 ∧ baseline.domainComponent 1 = 0 ∧ baseline.domainEnergy = 0)
 
+private def changedComposition : Window 2 2 :=
+  { baseline with internalTransfer := fun phase =>
+      let stream := baseline.internalTransfer phase
+      if phase = 0 then { stream with moleFraction := vector (1/4) (3/4) } else stream }
+
+private def changedConduction : Window 2 2 :=
+  { baseline with conductedHeat := 5 }
+
+private def refused (window : Window 2 2) (expected : Refusal) : Bool :=
+  match check selected window with
+  | .error actual => decide (actual = expected)
+  | .ok _ => false
+
+#guard decide (Packet.Valid changedComposition.internalTransfer)
+#guard decide (Packet.moles changedComposition.internalTransfer = 6)
+#guard decide (Packet.energy changedComposition.internalTransfer = 16)
+#guard decide (changedComposition.sourceComponent 0 = 1 ∧ changedComposition.sourceComponent 1 = -1)
+#guard decide (changedComposition.receiverComponent 0 = -1 ∧ changedComposition.receiverComponent 1 = 1)
+#guard decide (changedComposition.domainComponent 0 = 0 ∧ changedComposition.domainComponent 1 = 0)
+#guard refused changedComposition .componentBalance
+
+#guard decide (changedConduction.sourceEnergy = -1 ∧ changedConduction.receiverEnergy = 1)
+#guard decide (changedConduction.domainEnergy = 0)
+#guard refused changedConduction .energyBalance
+
 end GeoLean.Oil.R01.ThermalCompositionalBalance.Fixture
