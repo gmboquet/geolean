@@ -100,6 +100,7 @@ import GeoLean.Statistics.SharedHistoryCoverage
 import GeoLean.Statistics.SharedStudyCoverage
 import GeoLean.Statistics.CoupledForwardCoverage
 import GeoLean.Statistics.E2EObservationReplay
+import GeoLean.Statistics.E2EAffineContext
 import GeoLean.Statistics.UniformUnit
 import GeoLean.UQ.Transport
 import GeoLean.UQ.ForwardExecution

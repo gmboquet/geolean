@@ -1,0 +1,49 @@
+namespace ControlledObservationInput
+
+open GeoLean.Statistics.E2EAffineContext (Pins Schedule Observation replayBytes replayBytes_sound)
+open GeoLean.Wire
+set_option maxHeartbeats 50000000
+set_option maxRecDepth 40000
+
+private def affineBytes := @AFFINE_MODEL@.toUTF8.data.toList
+private def affineContextPins : Pins := ⟨@CONTEXT_PINS@⟩
+private def runAffineContext (doc : List UInt8) :=
+  replayBytes {} 4096 affineContextPins protocolBytes doc affineBytes affineCSV
+
+theorem exactAffineObservationContext :
+    ∃ result, runAffineContext contextBytes = some result ∧
+      GeoLean.Statistics.E2EAffineContext.FromOriginal 4096 affineContextPins protocolBytes
+        contextBytes affineBytes affineCSV result ∧
+      result.unit = GeoLean.Scientific.dimensionless ∧
+      result.schedule = ⟨0, 3/4, [0, 1/8, 3/8, 3/4]⟩ ∧
+      result.observations.map Observation.partition = ["fit", "calibration", "calibration", "confirmation"] ∧
+      result.readouts.length = 8 ∧
+      ∀ row ∈ result.observations, (row.time : ℝ) ∈ Set.Icc 0 (3/4 : ℝ) := by
+  have selected : (runAffineContext contextBytes).map (fun result =>
+      (result.schedule, result.observations.map Observation.partition, result.readouts.length)) =
+      some (⟨0, 3/4, [0, 1/8, 3/8, 3/4]⟩, ["fit", "calibration", "calibration", "confirmation"], 8) :=
+    by decide +kernel
+  obtain ⟨result, accepted, metadata⟩ := Option.map_eq_some_iff.mp selected
+  obtain ⟨schedule, details⟩ := Prod.mk.inj metadata
+  obtain ⟨partitions, count⟩ := Prod.mk.inj details
+  refine ⟨result, accepted, replayBytes_sound accepted, result.unit_exact, schedule, partitions, count, ?_⟩
+  intro row member
+  have within := result.real_support member
+  rw [schedule] at within
+  simpa using within
+
+theorem changedAffineOutputUnitsRefused :
+    (runAffineContext @CHANGED_OUTPUT_UNIT@.toUTF8.data.toList).isNone = true := by decide +kernel
+
+theorem calendarClockSubstitutionRefused :
+    (runAffineContext @CHANGED_TIME_UNIT@.toUTF8.data.toList).isNone = true := by decide +kernel
+
+theorem changedAffineReadingRefused :
+    (runAffineContext @CHANGED_READOUT@.toUTF8.data.toList).isNone = true := by decide +kernel
+
+#print axioms exactAffineObservationContext
+#print axioms changedAffineOutputUnitsRefused
+#print axioms calendarClockSubstitutionRefused
+#print axioms changedAffineReadingRefused
+
+end ControlledObservationInput

@@ -1,3 +1,4 @@
+import GeoLean.Statistics.E2EAffineContext
 import GeoLeanExamples
 import GeoLeanExamples.Bernoulli
 import GeoLean.Semantics
@@ -317,6 +318,8 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.Statistics.E2EFossilCounts.readOriginalRoster_sourceCells
 #print axioms GeoLean.Statistics.E2EObservationReplay.original_observations
 #print axioms GeoLean.Statistics.E2EObservationReplay.replay_sound
+#print axioms GeoLean.Statistics.E2EAffineContext.replayBytes_sound
+#print axioms GeoLean.Statistics.E2EAffineContext.Replay.real_support
 #print axioms GeoLean.Statistics.E2EObservationReplay.FromOriginal.fossil_count_correspondence
 #print axioms GeoLean.UQ.CalibratedPolygonPosterior.partitionCalibration_setIntegral
 #print axioms GeoLean.UQ.CalibratedPosteriorBounds.scenario_normalizer
