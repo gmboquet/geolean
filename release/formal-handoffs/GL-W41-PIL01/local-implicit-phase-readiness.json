@@ -1,0 +1,446 @@
+{
+  "build": {
+    "command": "\"$LAKE\" build +GeoLean.General.SolverCertificates +GeoLean.General.ImplicitPhaseTransfer",
+    "expected_modules": [
+      "GeoLean.General.SolverCertificates",
+      "GeoLean.General.ImplicitPhaseTransfer"
+    ]
+  },
+  "candidate": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lean_toolchain": {
+      "path": "lean-toolchain",
+      "revision": "310d5b312f6f28a4e645c7d3de541c7d72615830",
+      "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    },
+    "negative_fixture": {
+      "depends_on": [
+        "GL-W41-PIL01-FIXTURE-POSITIVE",
+        "GL-W41-PIL01-CHANGE-04"
+      ],
+      "path": "tests/lean/accept/ImplicitPhaseTransfer.lean",
+      "retained_named_checks": 12,
+      "revision": "cf0937316c08faaf1ff44cc23c31fa524153f8d6",
+      "sha256": "sha256:c94358bf98be932ac76eda4a991bd143a9052f235277f55b8f5cd60e3d9e4b11"
+    },
+    "package_lock": {
+      "path": "lake-manifest.json",
+      "revision": "310d5b312f6f28a4e645c7d3de541c7d72615830",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "positive_fixture": {
+      "depends_on": [
+        "GL-W41-PIL01-SCOPE",
+        "GL-W41-PIL01-CHANGE-04"
+      ],
+      "path": "tests/lean/accept/ImplicitPhaseTransfer.lean",
+      "retained_named_checks": 4,
+      "revision": "791bb3b379a11e60f9cef5ccf3aa22b5c47b7eb3",
+      "sha256": "sha256:040520e6de01265d3f5104736b7d1c9387eadccd86c10bee9e26d2996bc16abf"
+    },
+    "revision": "310d5b312f6f28a4e645c7d3de541c7d72615830",
+    "solver_source": {
+      "path": "lean/GeoLean/General/SolverCertificates.lean",
+      "revision": "310d5b312f6f28a4e645c7d3de541c7d72615830",
+      "sha256": "sha256:004d447f767c9351bef86836530fb26479a55d90dd9e653fea5099c6b67a24ab"
+    },
+    "source": {
+      "path": "lean/GeoLean/General/ImplicitPhaseTransfer.lean",
+      "revision": "310d5b312f6f28a4e645c7d3de541c7d72615830",
+      "sha256": "sha256:1c806797246114fe0000bd7a97efb3e33a96b8a75656aa8bd21df992a6fe269f"
+    }
+  },
+  "depends_on": [
+    "GL-W41-PIL01-CHANGE-01"
+  ],
+  "eligible_copied_dependencies": {
+    "excluded_prior_leaf": "GeoLean.FEM.FiniteVolumeTransport",
+    "sources": {
+      "solver": {
+        "prior_audit": {
+          "path": "release/formal-handoffs/GL-W41-A03/local-solver-error-budget-audit.json",
+          "revision": "a4bd4ec274a2282b59b9c2f57e7067acdf92272e",
+          "sha256": "sha256:5e51f35e3ca03e939818fb53a92180f8807349755da9fb4242cbf29c2cee4386"
+        },
+        "prior_positive_replay": {
+          "path": "release/formal-handoffs/GL-W41-A03/local-solver-error-budget-replay-positive.json",
+          "revision": "cb6b86ef692191cc551887cdb8d000cf0d4e31a0",
+          "sha256": "sha256:420e6682a8fd124f27bcfc975d5bda8de54191e89dd6d9078e2540403c0d7460"
+        }
+      },
+      "transport": {
+        "prior_audit": {
+          "path": "release/formal-handoffs/GL-W42-PIL01/local-finite-volume-audit.json",
+          "revision": "191f33f17fefe26e73c216be0fc05ff8d33f045e",
+          "sha256": "sha256:46a2cd951a4435c80164a9948dddc8abc870f3f362b7217281b56e662729ac16"
+        },
+        "prior_positive_replay": {
+          "path": "release/formal-handoffs/GL-W42-PIL01/local-finite-volume-replay-positive.json",
+          "revision": "7da8308c47b7a069633d37b499daa21d12756b20",
+          "sha256": "sha256:84d566888bc2f585388e6fa9447bced0a4075e252740763506df486730d63e73"
+        }
+      }
+    },
+    "verified_unique_module_count": 12
+  },
+  "expected_positive": {
+    "actual_residuals": [
+      "101/100",
+      "1/100"
+    ],
+    "exact_first_step": {
+      "donor": "1/1",
+      "recipient": "100/1"
+    },
+    "exact_second_step_from_reference": {
+      "donor": "1/2",
+      "recipient": "201/2"
+    },
+    "initial_and_end_switches_binding": "The first interval starts in the fast regime and ends at the registered fast-to-slow switch. The second interval begins there in the slow regime with the exact first candidate as its recorded starting state.",
+    "original_denominators": [
+      "101/1",
+      "2/1"
+    ],
+    "propagated_second_step_error_radius_each_phase": "1/100",
+    "recorded_total": "101/1"
+  },
+  "fixed_local_two_phase_case": {
+    "steps": [
+      {
+        "before": {
+          "donor": "101/1",
+          "recipient": "0/1"
+        },
+        "candidate": {
+          "donor": "101/100",
+          "recipient": "9999/100"
+        },
+        "clock": {
+          "ordinal": 13,
+          "role": "registered-relative-clock"
+        },
+        "finish": "1/1",
+        "rate": "100/1",
+        "regime": {
+          "ordinal": 19,
+          "role": "fast-transfer-regime"
+        },
+        "source": {
+          "ordinal": 37,
+          "role": "first-original-step"
+        },
+        "start": "0/1",
+        "switches": [
+          {
+            "clock": {
+              "ordinal": 13,
+              "role": "registered-relative-clock"
+            },
+            "event": {
+              "ordinal": 29,
+              "role": "initial-event"
+            },
+            "next_regime": {
+              "ordinal": 19,
+              "role": "fast-transfer-regime"
+            },
+            "prior_regime": {
+              "ordinal": 17,
+              "role": "pre-transfer-regime"
+            },
+            "time": "0/1"
+          },
+          {
+            "clock": {
+              "ordinal": 13,
+              "role": "registered-relative-clock"
+            },
+            "event": {
+              "ordinal": 31,
+              "role": "rate-switch"
+            },
+            "next_regime": {
+              "ordinal": 23,
+              "role": "slow-transfer-regime"
+            },
+            "prior_regime": {
+              "ordinal": 19,
+              "role": "fast-transfer-regime"
+            },
+            "time": "1/1"
+          }
+        ],
+        "tolerance": "101/100"
+      },
+      {
+        "before": {
+          "donor": "101/100",
+          "recipient": "9999/100"
+        },
+        "candidate": {
+          "donor": "51/100",
+          "recipient": "10049/100"
+        },
+        "clock": {
+          "ordinal": 13,
+          "role": "registered-relative-clock"
+        },
+        "finish": "2/1",
+        "rate": "1/1",
+        "regime": {
+          "ordinal": 23,
+          "role": "slow-transfer-regime"
+        },
+        "source": {
+          "ordinal": 41,
+          "role": "second-original-step"
+        },
+        "start": "1/1",
+        "switches": [
+          {
+            "clock": {
+              "ordinal": 13,
+              "role": "registered-relative-clock"
+            },
+            "event": {
+              "ordinal": 29,
+              "role": "initial-event"
+            },
+            "next_regime": {
+              "ordinal": 19,
+              "role": "fast-transfer-regime"
+            },
+            "prior_regime": {
+              "ordinal": 17,
+              "role": "pre-transfer-regime"
+            },
+            "time": "0/1"
+          },
+          {
+            "clock": {
+              "ordinal": 13,
+              "role": "registered-relative-clock"
+            },
+            "event": {
+              "ordinal": 31,
+              "role": "rate-switch"
+            },
+            "next_regime": {
+              "ordinal": 23,
+              "role": "slow-transfer-regime"
+            },
+            "prior_regime": {
+              "ordinal": 19,
+              "role": "fast-transfer-regime"
+            },
+            "time": "1/1"
+          }
+        ],
+        "tolerance": "1/100"
+      }
+    ]
+  },
+  "format": "geolean-local-development-handoff/1",
+  "open_handoff": {
+    "depends_on": [
+      "GL-W41-PIL01-AUDIT",
+      "GL-W09-A01-HANDOFF",
+      "GL-W10-A01-HANDOFF",
+      "GL-W12-A01-HANDOFF"
+    ],
+    "missing": [
+      "Independently approved exact phase-law model, original schedule, clock and installed pilot candidate.",
+      "Measured resources and independently justified discretization, nonlinear iteration, model applicability and external physical regimes."
+    ],
+    "procedure": "Select independently approved installed model, original ordered clocks and candidate states for each operational regime. Bind the checked continuity and exact error evidence to the chosen inputs.",
+    "status": "open",
+    "task": "GL-W41-PIL01-HANDOFF"
+  },
+  "replay": {
+    "negative": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$NEGATIVE_OUTPUT/ImplicitPhaseTransfer.olean\" tests/lean/accept/ImplicitPhaseTransfer.lean",
+      "expected_exit": 0,
+      "expected_named_axioms": {
+        "GeoLean.ImplicitPhaseTransferFixture.foreign_event_clock_refused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.ImplicitPhaseTransferFixture.interior_switch_refused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.ImplicitPhaseTransferFixture.negative_phase_refused_despite_conservation_and_residual": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.ImplicitPhaseTransferFixture.nonconservative_candidate_refused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.ImplicitPhaseTransferFixture.reordered_switches_refused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.ImplicitPhaseTransferFixture.submitted_rate_cannot_replace_original": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.ImplicitPhaseTransferFixture.understated_residual_refused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.ImplicitPhaseTransferFixture.wrong_final_regime_refused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "task": "GL-W41-PIL01-REPLAY-NEGATIVE"
+    },
+    "positive": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 --root=\"$POSITIVE_OUTPUT\" -o \"$POSITIVE_OUTPUT/ImplicitPhaseTransfer.olean\" \"$POSITIVE_OUTPUT/tests/lean/accept/ImplicitPhaseTransfer.lean\"",
+      "expected_exit": 0,
+      "expected_named_axioms": {
+        "GeoLean.ImplicitPhaseTransferFixture.consecutive_switch_steps_are_checked": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.ImplicitPhaseTransferFixture.conservative_candidates_after_switch": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.ImplicitPhaseTransferFixture.stiff_step_has_exact_nonnegative_conservative_update": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.ImplicitPhaseTransferFixture.switched_second_step_propagates_first_error": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "task": "GL-W41-PIL01-REPLAY-POSITIVE"
+    }
+  },
+  "retained_records": {
+    "path": "release/formal-handoffs/GL-W41-PIL01/local-implicit-phase-transfer.json",
+    "revision": "72fc47c3c73d92c86f4754c4acb53d80e6087237",
+    "sha256": "sha256:316cbbe7f1f4848063d3b25acad8200dfcfbbb3c1649ed048dc15b7e57fc1577"
+  },
+  "scope": {
+    "contract": "geolean-implicit-phase-transfer/1",
+    "obligation": "Check the exact original backward Euler two-reservoir phase-transfer step with nonnegative rate, positive duration, conservative total and nonnegative phase amounts. Prove that the actual candidate residual bounds both phase amount errors and require a match to the independently selected switching sequence.",
+    "remaining": [
+      "A domain-approved operational phase model, clock/event semantics and installed original inputs.",
+      "Discretization, roundoff, field validity, nonlinear iteration and resource premises remain explicit.",
+      "Other stiff, constrained and switching pilot methods need separate applicability and error proofs."
+    ]
+  },
+  "status": "ready_for_scoped_standalone_replay",
+  "task": "GL-W41-PIL01-READY",
+  "upstream_replay_audits": {
+    "GL-W09-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W09-A01/spd-residual-handoff.json",
+        "sha256": "sha256:8c7afb74a9623cdf034fb3a6644c3650769456ca40c0205f7a71815442e56053"
+      },
+      "named_results": 27,
+      "retained_environment_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0"
+    },
+    "GL-W10-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W10-A01/bernoulli-enclosure-handoff.json",
+        "sha256": "sha256:da413f0cb1a1d116c5e8452882c30514199b3c535ad52be1f0087ca6f764e3e4"
+      },
+      "named_results": 18,
+      "retained_environment_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0"
+    },
+    "GL-W12-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W12-A01/taylor-bound-handoff.json",
+        "sha256": "sha256:96ac805355947294eefc0a51ffec235811e82783a7e24c839b96e98ab61c3708"
+      },
+      "named_results": 15,
+      "retained_environment_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0"
+    }
+  },
+  "verified_stages": {
+    "GL-W41-PIL01-CHANGE-01": {
+      "depends_on": [
+        "GL-W41-PIL01-SCOPE"
+      ],
+      "path": "lean/GeoLean/General/ImplicitPhaseTransfer.lean",
+      "retained_named_checks": 4,
+      "revision": "f6d0375c2b59179dae01db113250f33c4d5f741d",
+      "sha256": "sha256:56f121ee9c932fab445c8f11e38275eee274d93a67db28dc7dd8a59a19ee8c8c"
+    },
+    "GL-W41-PIL01-CHANGE-02": {
+      "depends_on": [
+        "GL-W41-PIL01-CHANGE-01"
+      ],
+      "path": "lean/GeoLean/General/ImplicitPhaseTransfer.lean",
+      "retained_named_checks": 2,
+      "revision": "f361dfde3d33ef86b4c90fb0c7e3eaba4eb83747",
+      "sha256": "sha256:27df268da1a7b3b87a0e517abf4bb78f884344133a1fcfdf5fa9fb7a1207d5a0"
+    },
+    "GL-W41-PIL01-CHANGE-03": {
+      "depends_on": [
+        "GL-W41-PIL01-CHANGE-02"
+      ],
+      "path": "lean/GeoLean/General/ImplicitPhaseTransfer.lean",
+      "retained_named_checks": 2,
+      "revision": "18d6e0c764a69c4873311861ae8f04cce99dba41",
+      "sha256": "sha256:c62e916ec36c70c8fdd0419bc56ca3dadb9a22711f59b35d697ebc59783ba42c"
+    },
+    "GL-W41-PIL01-CHANGE-04": {
+      "depends_on": [
+        "GL-W41-PIL01-CHANGE-03"
+      ],
+      "path": "lean/GeoLean/General/ImplicitPhaseTransfer.lean",
+      "retained_named_checks": 1,
+      "revision": "e194c509883ac6dbd1b30b38e129d184457ba9de",
+      "sha256": "sha256:1c806797246114fe0000bd7a97efb3e33a96b8a75656aa8bd21df992a6fe269f"
+    },
+    "GL-W41-PIL01-FIXTURE-NEGATIVE": {
+      "depends_on": [
+        "GL-W41-PIL01-FIXTURE-POSITIVE",
+        "GL-W41-PIL01-CHANGE-04"
+      ],
+      "path": "tests/lean/accept/ImplicitPhaseTransfer.lean",
+      "retained_named_checks": 12,
+      "revision": "cf0937316c08faaf1ff44cc23c31fa524153f8d6",
+      "sha256": "sha256:c94358bf98be932ac76eda4a991bd143a9052f235277f55b8f5cd60e3d9e4b11"
+    },
+    "GL-W41-PIL01-FIXTURE-POSITIVE": {
+      "depends_on": [
+        "GL-W41-PIL01-SCOPE",
+        "GL-W41-PIL01-CHANGE-04"
+      ],
+      "path": "tests/lean/accept/ImplicitPhaseTransfer.lean",
+      "retained_named_checks": 4,
+      "revision": "791bb3b379a11e60f9cef5ccf3aa22b5c47b7eb3",
+      "sha256": "sha256:040520e6de01265d3f5104736b7d1c9387eadccd86c10bee9e26d2996bc16abf"
+    },
+    "GL-W41-PIL01-SCOPE": {
+      "depends_on": [],
+      "historical_solver": {
+        "path": "lean/GeoLean/General/SolverCertificates.lean",
+        "revision": "c9523a4aae6d5bfb585fccf533e202505958cefc",
+        "sha256": "sha256:1fc89a4a1ead3cddddec2466c40fe50675aaaf208908c02aacac0ffc34376a04"
+      },
+      "selected_path": "lean/GeoLean/General/ImplicitPhaseTransfer.lean"
+    }
+  }
+}
