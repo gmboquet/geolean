@@ -1,0 +1,158 @@
+{
+  "depends_on": [
+    "GL-W48-SCI01-CHANGE-02"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "next": {
+    "execute": "Bind the two selected forcing coordinates and positive-scale affine transform to the exact original coupled-physics stage and corresponding inverse and held-out observations. Reuse canonical original roles and request horizon. Retain numerical state enclosures and closure defects separately.",
+    "task": "GL-W48-SCI01-CHANGE-04"
+  },
+  "observed": {
+    "changed_nonroot_fossil_dependency_refused": true,
+    "control_custody": "Both adverse documents and their new separate requests passed the pinned request check before the dependency rule refused them.",
+    "count_order": [
+      "raw_edges",
+      "unique_edges",
+      "unique_shared_groups"
+    ],
+    "exact_duplicate": [
+      5,
+      4,
+      1
+    ],
+    "missing_identification_dependency_refused": true,
+    "original_edges": [
+      4,
+      4,
+      1
+    ],
+    "uncertainty_channel_replay_retained": true
+  },
+  "originals": {
+    "files": {
+      "branch0": {
+        "bytes": 913,
+        "sha256": "sha256:9aa62f43bc7bea2cdbdddd96103f81ea079e95d206a9c61dff9cd96cfc0ae78b"
+      },
+      "branch1": {
+        "bytes": 4241,
+        "sha256": "sha256:66ef332e202365a864ea8ddff8b706e2a6e4e8c5bf8be253523247d27ce7745d"
+      },
+      "branch2": {
+        "bytes": 4419,
+        "sha256": "sha256:86be9541b3f1c3e7b02d22bd152f151e5d97044c843e87395e78fa378aefc1b1"
+      },
+      "branch3": {
+        "bytes": 7508,
+        "sha256": "sha256:f9ef0ab9dfe4a909822217a90e70bb82828dcd8d911dcd4434101dc904f2d4fc"
+      },
+      "duplicatedEdge": {
+        "bytes": 20828,
+        "sha256": "sha256:e46c5e52c16f507c2d9b919954b6dd1a88a15a5e2764c25e0fdeba6d1964d0d7"
+      },
+      "duplicatedEdgeRequest": {
+        "bytes": 572,
+        "sha256": "sha256:5e4f4e5713fb5f19361b5f6ee2422db6139beaf3a2a984b6b09ed4ebc2620cce"
+      },
+      "missingRole": {
+        "bytes": 20404,
+        "sha256": "sha256:61eaab5c0670c9b27ca3eaec1f0efd6494e1559cba3215160839e8d175305b64"
+      },
+      "missingRoleRequest": {
+        "bytes": 572,
+        "sha256": "sha256:cb1cde4d6b3ef141467f971ab9511819db33da11a8dc079bef2230b4b082fefe"
+      },
+      "originalSource": {
+        "bytes": 28210,
+        "sha256": "sha256:d5f456457a5f8ad82ab61bbd0161701b9eac9b3b4ec99c6a4961dafcb8ddb42b"
+      },
+      "originalSourceRequest": {
+        "bytes": 572,
+        "sha256": "sha256:917b16afadfc4ec3b7f5525abf1ccfa77cd779760ef2083c4395b51488ff8de2"
+      },
+      "unselectedForeignEdge": {
+        "bytes": 20625,
+        "sha256": "sha256:014e72b68eb92f6db0603d3b1190646b4257466c1ef70a747167e68444ae44a9"
+      },
+      "unselectedForeignEdgeRequest": {
+        "bytes": 572,
+        "sha256": "sha256:edd733b2f56b8f4632ac4df30ac8e660d1e024f112db41ce54b08c6279121187"
+      }
+    },
+    "original_edges": [
+      {
+        "dependency_id": "coupled-physics",
+        "document_digest": "sha256:9aa62f43bc7bea2cdbdddd96103f81ea079e95d206a9c61dff9cd96cfc0ae78b",
+        "role": "coupled-physics",
+        "shared_error_groups": [
+          "shared-calibration/v1"
+        ]
+      },
+      {
+        "dependency_id": "dated-chronology",
+        "document_digest": "sha256:66ef332e202365a864ea8ddff8b706e2a6e4e8c5bf8be253523247d27ce7745d",
+        "role": "dated-chronology",
+        "shared_error_groups": [
+          "shared-calibration/v1"
+        ]
+      },
+      {
+        "dependency_id": "fossil-observations",
+        "document_digest": "sha256:86be9541b3f1c3e7b02d22bd152f151e5d97044c843e87395e78fa378aefc1b1",
+        "role": "fossil-observations",
+        "shared_error_groups": [
+          "shared-calibration/v1"
+        ]
+      },
+      {
+        "dependency_id": "historical-identification",
+        "document_digest": "sha256:f9ef0ab9dfe4a909822217a90e70bb82828dcd8d911dcd4434101dc904f2d4fc",
+        "role": "historical-identification",
+        "shared_error_groups": [
+          "shared-calibration/v1"
+        ]
+      }
+    ]
+  },
+  "prior_binding": {
+    "bytes": 10710,
+    "path": "release/formal-handoffs/GL-W48-SCI01/local-scientific-chain-uncertainties.json",
+    "sha256": "sha256:fa7515c24051a26ca4bbbabf6aae82d71058558f67fc97dc4b838437af4ee127"
+  },
+  "remaining": [
+    "The exact file/source/edge scope checks do not establish the physical branch equations, chronology compatibility, fossil likelihood, historical inference or useful width.",
+    "Independent approved acquisition, empirical validity, actual custody and installed release evidence are separate premises."
+  ],
+  "result": "The checked original scientific chain measures all four wholly present supporting documents, binds every declared dependency to the corresponding digest, requires all four roles, and preserves exact deduplicated edges and shared-group membership.",
+  "source": {
+    "bytes": 20632,
+    "path": "lean/GeoLean/Proof/ScientificChainSource.lean",
+    "sha256": "sha256:c377e0aaf24128660e6bdcd3c548a9f01fcdd9c76e9658dbd0258e2bb96f2a95"
+  },
+  "task": "GL-W48-SCI01-CHANGE-03",
+  "verification": {
+    "build_diagnostics_sha256": "sha256:b3161ed1f81e099788d5a6bb68423003445c94218f578ffdae6f8e11dcbb8716",
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "command": "lake build +GeoLean.Proof.ScientificChainSource",
+    "compiled_object_sha256": "sha256:562cc050ef15b86074ca86ee43e855fb30f6c0e529ec22ea2d2a999945195a13",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "named_axioms": {
+      "GeoLean.Proof.ScientificChainSource.CheckedDependencies.source_meaning": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "run_command": "lake env lean -j 1 --tstack=65536 -M 24576 --root=\"$SCOPE\" -o \"$SCOPE/ScientificChainDependencyCheck.olean\" \"$SCOPE/ScientificChainDependencyCheck.lean\"",
+    "run_diagnostics_sha256": "sha256:008928e1a0cba1762c468327e5115054f6159083bf27ae3f7e3e4061c2655333",
+    "run_object_sha256": "sha256:f4b2c07ea265419d77ca76d2fcb53e88e099d33637dad137cbb017b681727bd5",
+    "run_source": "import GeoLean.Proof.ScientificChainSource\n\nopen GeoLean.Wire GeoLean.Proof.ScientificChainSource\ndef bytes (text : String) : List UInt8 := text.toUTF8.data.toList\ndef limits : Limits := \u27e8262144, 64, 500000, 8192\u27e9\n\ndef originalSource := bytes (include_str \"dependencies-originalSource.json\")\ndef originalSourcePin := \"sha256:d5f456457a5f8ad82ab61bbd0161701b9eac9b3b4ec99c6a4961dafcb8ddb42b\"\ndef duplicatedEdge := bytes (include_str \"dependencies-duplicatedEdge.json\")\ndef duplicatedEdgePin := \"sha256:e46c5e52c16f507c2d9b919954b6dd1a88a15a5e2764c25e0fdeba6d1964d0d7\"\ndef unselectedForeignEdge := bytes (include_str \"dependencies-unselectedForeignEdge.json\")\ndef unselectedForeignEdgePin := \"sha256:014e72b68eb92f6db0603d3b1190646b4257466c1ef70a747167e68444ae44a9\"\ndef missingRole := bytes (include_str \"dependencies-missingRole.json\")\ndef missingRolePin := \"sha256:61eaab5c0670c9b27ca3eaec1f0efd6494e1559cba3215160839e8d175305b64\"\ndef originalSourceRequest := bytes (include_str \"dependencies-originalSourceRequest.json\")\ndef originalSourceRequestPin := \"sha256:917b16afadfc4ec3b7f5525abf1ccfa77cd779760ef2083c4395b51488ff8de2\"\ndef duplicatedEdgeRequest := bytes (include_str \"dependencies-duplicatedEdgeRequest.json\")\ndef duplicatedEdgeRequestPin := \"sha256:5e4f4e5713fb5f19361b5f6ee2422db6139beaf3a2a984b6b09ed4ebc2620cce\"\ndef unselectedForeignEdgeRequest := bytes (include_str \"dependencies-unselectedForeignEdgeRequest.json\")\ndef unselectedForeignEdgeRequestPin := \"sha256:edd733b2f56b8f4632ac4df30ac8e660d1e024f112db41ce54b08c6279121187\"\ndef missingRoleRequest := bytes (include_str \"dependencies-missingRoleRequest.json\")\ndef missingRoleRequestPin := \"sha256:cb1cde4d6b3ef141467f971ab9511819db33da11a8dc079bef2230b4b082fefe\"\ndef branch0 := bytes (include_str \"dependencies-branch0.json\")\ndef branch0Pin := \"sha256:9aa62f43bc7bea2cdbdddd96103f81ea079e95d206a9c61dff9cd96cfc0ae78b\"\ndef branch1 := bytes (include_str \"dependencies-branch1.json\")\ndef branch1Pin := \"sha256:66ef332e202365a864ea8ddff8b706e2a6e4e8c5bf8be253523247d27ce7745d\"\ndef branch2 := bytes (include_str \"dependencies-branch2.json\")\ndef branch2Pin := \"sha256:86be9541b3f1c3e7b02d22bd152f151e5d97044c843e87395e78fa378aefc1b1\"\ndef branch3 := bytes (include_str \"dependencies-branch3.json\")\ndef branch3Pin := \"sha256:f9ef0ab9dfe4a909822217a90e70bb82828dcd8d911dcd4434101dc904f2d4fc\"\n\ndef hashBytes (input : List UInt8) : String :=\n  (([(originalSource, originalSourcePin), (duplicatedEdge, duplicatedEdgePin), (unselectedForeignEdge, unselectedForeignEdgePin), (missingRole, missingRolePin), (originalSourceRequest, originalSourceRequestPin), (duplicatedEdgeRequest, duplicatedEdgeRequestPin), (unselectedForeignEdgeRequest, unselectedForeignEdgeRequestPin), (missingRoleRequest, missingRoleRequestPin), (branch0, branch0Pin), (branch1, branch1Pin), (branch2, branch2Pin), (branch3, branch3Pin)].find? fun known => known.1 == input).map Prod.snd).getD \"\"\n\ndef selection (packet selector : List UInt8) (pin : String) := bind hashBytes pin packet selector limits 4096\ndef projection (packet selector : List UInt8) (pin : String) := do\n  let checked \u2190 selection packet selector pin\n  let edges \u2190 checked.bindDependencies\n  some (edges.originalEdges.length, edges.edges.length, edges.sharedGroups.length)\n\n#guard projection originalSource originalSourceRequest originalSourceRequestPin = some (4, 4, 1)\n#guard projection duplicatedEdge duplicatedEdgeRequest duplicatedEdgeRequestPin = some (5, 4, 1)\n#guard (selection unselectedForeignEdge unselectedForeignEdgeRequest unselectedForeignEdgeRequestPin).isSome\n#guard (selection missingRole missingRoleRequest missingRoleRequestPin).isSome\n#guard !(projection unselectedForeignEdge unselectedForeignEdgeRequest unselectedForeignEdgeRequestPin).isSome\n#guard !(projection missingRole missingRoleRequest missingRoleRequestPin).isSome\n#eval projection originalSource originalSourceRequest originalSourceRequestPin\n#eval projection duplicatedEdge duplicatedEdgeRequest duplicatedEdgeRequestPin\n#eval ((projection unselectedForeignEdge unselectedForeignEdgeRequest unselectedForeignEdgeRequestPin).isSome,\n  (projection missingRole missingRoleRequest missingRoleRequestPin).isSome)\n\n#print axioms CheckedDependencies.source_meaning\n",
+    "run_source_sha256": "sha256:d69b9896b1811a858a61eeddc4bb6d5e441f73637975c3bb707c4bb0bd471500",
+    "uncertainty_recheck_diagnostics_sha256": "sha256:8712650a3abba4b9c07e3296af765a1e4fb3dd6a5c06911c165b657ce4c64f8a"
+  }
+}
