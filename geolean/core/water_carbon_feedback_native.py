@@ -32,20 +32,25 @@ METHODS = (
     "GeoLean.Coupling.WaterCarbonFeedbackRuns.Registered.fromPaths_exact",
     "GeoLean.Coupling.WaterCarbonFeedbackReplay.reportProjectionMatches_exact",
 )
-DECLARATIONS = (
+_REPLAY_DECLARATIONS = (
     "WaterCarbonFeedbackInput.checkedRolePins",
     "WaterCarbonFeedbackInput.checkedInputAdmissions",
     "WaterCarbonFeedbackInput.checkedControlAdmissions",
     "WaterCarbonFeedbackInput.checkedRegisteredAdmission",
     "WaterCarbonFeedbackInput.checkedLedgerAndReport",
+)
+DECLARATIONS = (
+    *_REPLAY_DECLARATIONS,
     "WaterCarbonFeedbackInput.checkedReportProjections",
     "WaterCarbonFeedbackInput.checkedSummaryAdmission",
     "WaterCarbonFeedbackInput.checkedClaimAdmission",
     "WaterCarbonFeedbackInput.checkedClaim",
 )
+PROJECTED_DECLARATION = "WaterCarbonFeedbackInput.checkedProjectedClaim"
 MAX_ORIGINAL_BYTES = 1_048_576
 _PIN = re.compile(r"sha256:[0-9a-f]{64}")
 _STATUS_LINE = re.compile(r"(?m)^GEOLEAN_WATER_CARBON_STATUS=(WITHIN_TOLERANCE|REJECTED|OPEN)$")
+_PROJECTED_CLAIM_PREFIX = "GEOLEAN_WATER_CARBON_PROJECTED_CLAIM="
 _FIELD_KEYS = {
     "measurement_series_sha256", "measurement_procedure_sha256", "source_original_sha256",
     "field_observer", "shared_calibration_basis",
@@ -143,7 +148,7 @@ def {axis}ControlAdmission : {{ admitted : Bool // {axis}Trials.isSome = admitte
 """
 
 
-def _render(selected, budget):
+def _render(selected, budget, *, project=False):
     limits = budget.limits
     approved = _approved(selected.approval, limits)
     pins = approved["originals"]
@@ -172,9 +177,18 @@ def _render(selected, budget):
     ]
     sources = "\n".join(declarations)
     approval_sha256 = quote(raw_digest(selected.approval))
-    claim_sha256 = quote(raw_digest(selected.claim))
     controls = "\n".join(map(_control_admission, CONTROLS))
-    return f"""import {MODULE}
+    bits = limits.arithmetic_bits
+    claim_pin = claim_bytes = claim_outcome = claim_result = claim_admission = claim_check = claim_proof = ""
+    if not project:
+        claim_pin = f"def claimSha256 : String := {quote(raw_digest(selected.claim))}\n"
+        claim_bytes = 'def claimBytes := (include_str "claim.json").toUTF8.data.toList\n'
+        claim_outcome = f"def outcome := verifyBytes wireLimits {bits} approval sources claimBytes\n"
+        claim_result = f"def claimResult := GeoLean.Wire.Fields.decodeBytes (decodeClaim {bits}) claimBytes wireLimits\n"
+        claim_admission = "def claimAdmission : { admitted : Bool // claimResult.isSome = admitted } := by closeAdmission\n"
+        claim_check = " ∧\n    claimResult.isSome = claimAdmission.val"
+        claim_proof = ", claimAdmission.property"
+    source = f"""import {MODULE}
 
 namespace WaterCarbonFeedbackInput
 open GeoLean.Coupling
@@ -187,8 +201,7 @@ set_option maxHeartbeats 40000000
 
 {sources}
 def approvalSha256 : String := {approval_sha256}
-def claimSha256 : String := {claim_sha256}
-def sources : Originals :=
+{claim_pin}def sources : Originals :=
   ⟨protocol, configuration, model, ⟨baseline_request, baseline_trajectory⟩,
     ⟨⟨water_request, water_trajectory⟩, water_selection, water_measurement⟩,
     ⟨⟨carbon_request, carbon_trajectory⟩, carbon_selection, carbon_measurement⟩,
@@ -198,30 +211,25 @@ def approval : Approval :=
     {quote(pins["configuration"])}, {quote(pins["model"])}, {run_pin("baseline")},
     ⟨{run_pin("water")}, {field_pin("water")}⟩, ⟨{run_pin("carbon")}, {field_pin("carbon")}⟩,
     ⟨{quote(pins["stock_candidate"])}, {quote(pins["stock_output"])}⟩⟩
-def claimBytes := (include_str "claim.json").toUTF8.data.toList
-def wireLimits : GeoLean.Wire.Limits :=
+{claim_bytes}def wireLimits : GeoLean.Wire.Limits :=
   ⟨{min(MAX_ORIGINAL_BYTES, limits.bytes)}, {limits.depth}, {limits.nodes}, {limits.string_chars}⟩
-def outcome := verifyBytes wireLimits {limits.arithmetic_bits} approval sources claimBytes
-theorem checkedRolePins : sources.pins = approval.pins := by decide +kernel
+{claim_outcome}theorem checkedRolePins : sources.pins = approval.pins := by decide +kernel
 #print axioms checkedRolePins
 
 def waterFieldResult := (controlContext approval sources .water).checkField wireLimits
 def carbonFieldResult := (controlContext approval sources .carbon).checkField wireLimits
-def claimResult := GeoLean.Wire.Fields.decodeBytes (decodeClaim {limits.arithmetic_bits}) claimBytes wireLimits
-
+{claim_result}
 macro "closeAdmission" : tactic => `(tactic|
   first | exact ⟨true, by decide +kernel⟩ | exact ⟨false, by decide +kernel⟩)
 
 def waterAdmission : {{ admitted : Bool // waterFieldResult.toOption.isSome = admitted }} := by closeAdmission
 def carbonAdmission : {{ admitted : Bool // carbonFieldResult.toOption.isSome = admitted }} := by closeAdmission
-def claimAdmission : {{ admitted : Bool // claimResult.isSome = admitted }} := by closeAdmission
-
+{claim_admission}
 theorem checkedInputAdmissions :
     Selected approval sources ∧
     waterFieldResult.toOption.isSome = waterAdmission.val ∧
-    carbonFieldResult.toOption.isSome = carbonAdmission.val ∧
-    claimResult.isSome = claimAdmission.val :=
-  ⟨by decide +kernel, waterAdmission.property, carbonAdmission.property, claimAdmission.property⟩
+    carbonFieldResult.toOption.isSome = carbonAdmission.val{claim_check} :=
+  ⟨by decide +kernel, waterAdmission.property, carbonAdmission.property{claim_proof}⟩
 #print axioms checkedInputAdmissions
 
 abbrev CheckedTrial (axis : State) :=
@@ -268,7 +276,10 @@ theorem checkedLedgerAndReport :
   ⟨ledgerAdmission.property, reportAdmission.property⟩
 #print axioms checkedLedgerAndReport
 
-def reportMatch {{α : Type}} [DecidableEq α] (project : WaterCarbonFeedbackBalance.Review → α) : Bool :=
+"""
+    if project:
+        return source + _projected_tail(bits)
+    return source + f"""def reportMatch {{α : Type}} [DecidableEq α] (project : WaterCarbonFeedbackBalance.Review → α) : Bool :=
   reportProjectionMatches stagedReplay claimResult project
 
 def terminalMatch := reportMatch WaterCarbonFeedbackBalance.Review.horizon
@@ -293,14 +304,14 @@ def summaryAdmission : {{ equal : Bool // summaryMatch = equal }} := by closeAdm
 theorem checkedSummaryAdmission : summaryMatch = summaryAdmission.val := summaryAdmission.property
 #print axioms checkedSummaryAdmission
 
-def acceptedClaims := @Accepted.fromProjections wireLimits {limits.arithmetic_bits} approval sources claimBytes
+def acceptedClaims := @Accepted.fromProjections wireLimits {bits} approval sources claimBytes
   stagedReplay claimResult rfl terminalAdmission datedAdmission waterReportAdmission carbonReportAdmission summaryAdmission
 
 def acceptedAdmission : {{ admitted : Bool // acceptedClaims.isSome = admitted }} := by closeAdmission
 theorem checkedClaimAdmission : acceptedClaims.isSome = acceptedAdmission.val := acceptedAdmission.property
 #print axioms checkedClaimAdmission
 
-def checkedClaim : Option {{ accepted : Accepted wireLimits {limits.arithmetic_bits} approval sources claimBytes //
+def checkedClaim : Option {{ accepted : Accepted wireLimits {bits} approval sources claimBytes //
     outcome = some accepted }} :=
   if admitted : acceptedAdmission.val = true then
     some (acceptedClaims.get (acceptedAdmission.property.trans admitted))
@@ -317,17 +328,64 @@ end WaterCarbonFeedbackInput
 """
 
 
-def replay(selected, installation, stage, *, budget):
-    """Stage the measured bytes and run the fixed proof recipe."""
-    generated = _render(selected, budget)
+def _projected_tail(bits):
+    return f"""abbrev ReplayProjection := Σ fresh : Replayed wireLimits approval sources,
+  ProjectedClaim wireLimits {bits} fresh.report
+
+def projections : Option ReplayProjection := do
+  let fresh ← stagedReplay
+  let claim ← projectReplay {bits} fresh
+  return ⟨fresh, claim⟩
+
+theorem projectionPresent : projections.isSome = true := by decide +kernel
+
+def projection := projections.get projectionPresent
+def emittedClaim := projection.2.bytes
+
+def checkedProjectedClaim : {{ accepted : Accepted wireLimits {bits} approval sources emittedClaim //
+    verifyBytes wireLimits {bits} approval sources emittedClaim = some accepted }} :=
+  ProjectedClaim.accepted (replayed := projection.1) projection.2
+#print axioms checkedProjectedClaim
+
+#eval do
+  IO.println ("{_PROJECTED_CLAIM_PREFIX}" ++ String.fromUTF8! ⟨emittedClaim.toArray⟩)
+  IO.println ("GEOLEAN_WATER_CARBON_STATUS=" ++ decisionName checkedProjectedClaim.val.claim.decision)
+end WaterCarbonFeedbackInput
+"""
+
+
+def _projected_output(output, status, selected, budget):
+    lines = [line.removeprefix(_PROJECTED_CLAIM_PREFIX) for line in output.splitlines()
+             if line.startswith(_PROJECTED_CLAIM_PREFIX)]
+    require(len(lines) == 1, "WATER_CARBON_PROJECTED_REPORT")
+    raw = lines[0].encode("utf-8")
+    available = budget.limits.bytes - len(selected.approval) - sum(map(len, selected.originals))
+    require(0 < len(raw) <= min(available, MAX_ORIGINAL_BYTES), "WATER_CARBON_INPUT_BYTES")
+    value = decode(raw, budget.limits)
+    require(type(value) is dict and value.get("conditional_status") == status
+            and raw == canonical(value, budget.limits), "WATER_CARBON_PROJECTED_REPORT")
+    budget.tick(len(raw))
+    return raw
+
+
+def _replay(selected, installation, stage, budget, *, project):
+    generated = _render(selected, budget, project=project)
     (stage / "approval.json").write_bytes(selected.approval)
-    (stage / "claim.json").write_bytes(selected.claim)
+    claim_path = stage / "claim.json"
+    if project:
+        require(not claim_path.exists() and not claim_path.is_symlink(), "WATER_CARBON_PROJECTED_CLAIM_EXISTS")
+    else:
+        claim_path.write_bytes(selected.claim)
     originals = stage / "originals"
     originals.mkdir(mode=0o700)
     for role, raw in zip(ROLES, selected.originals, strict=True):
         (originals / f"{role}.json").write_bytes(raw)
+    methods, declarations = METHODS, DECLARATIONS
+    if project:
+        methods = (*methods, MODULE + ".ProjectedClaim.accepted")
+        declarations = (*_REPLAY_DECLARATIONS, PROJECTED_DECLARATION)
     receipt = check_owned_source(
-        installation, (MODULE,), METHODS, DECLARATIONS, generated, stage / "Proof.lean", budget,
+        installation, (MODULE,), methods, declarations, generated, stage / "Proof.lean", budget,
         helpers=(Path(__file__),),
     )
     # Lean prints the evaluated String as a string literal.
@@ -336,15 +394,33 @@ def replay(selected, installation, stage, *, budget):
     require("GEOLEAN_WATER_CARBON_REFUSED" not in output.splitlines(), "WATER_CARBON_CLAIM_REFUSED")
     statuses = _STATUS_LINE.findall(output)
     require(len(statuses) == 1, "WATER_CARBON_REPLAY_REPORT")
+    claim_metadata = {}
+    if project:
+        claim = _projected_output(output, statuses[0], selected, budget)
+        with claim_path.open("xb") as stream:
+            stream.write(claim)
+        claim_metadata = {"claim_origin": "projected_from_kernel_replay", "claim_declaration": PROJECTED_DECLARATION}
+    else:
+        claim = selected.claim
     return {
-        **receipt, "compiled_original_replay": True,
+        **receipt, **claim_metadata, "compiled_original_replay": True,
         "kernel_checked_original_admissions": [
             "role_roster", "water_field", "carbon_field", "claim_decoding", "water_control", "carbon_control",
             "registered_vector_field", "registered_paths", "stock_ledger", "balance_report",
         ],
         "kernel_checked_report_projections": ["terminal_balance", "dated_balances", "water_control", "carbon_control"],
         "kernel_checked_summary_decision": True,
-        "approval_sha256": raw_digest(selected.approval), "claim_sha256": raw_digest(selected.claim),
+        "approval_sha256": raw_digest(selected.approval), "claim_sha256": raw_digest(claim),
         "originals": dict(zip(ROLES, map(raw_digest, selected.originals), strict=True)),
         "conditional_status": statuses[0],
     }
+
+
+def replay(selected, installation, stage, *, budget):
+    """Stage the measured role files and verify the independently pinned claim."""
+    return _replay(selected, installation, stage, budget, project=False)
+
+
+def replay_projected(selected, installation, stage, *, budget):
+    """Certify and emit the kernel's canonical claim from the measured roles."""
+    return _replay(selected, installation, stage, budget, project=True)

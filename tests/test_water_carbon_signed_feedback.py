@@ -3,7 +3,9 @@
 from pathlib import Path
 from tarfile import open as open_archive
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 from geolean.core.budget import Budget
 from geolean.core.codec import canonical, decode, raw_digest
@@ -12,6 +14,7 @@ from geolean.core.water_carbon_feedback_native import ROLES, SelectedFiles, _ren
 from geolean.core.water_carbon_signed_feedback import select_feedback_replay_files
 from geolean.core.water_carbon_signed_inputs import open_signed_replay_inputs
 from test_water_carbon_signed_inputs import Packet, tagged
+from tools.replay_water_carbon_feedback import replay_candidate
 
 
 _FIXTURE = (Path(__file__).resolve().parents[1] / "release/formal-handoffs/GL-L-WATER-CARBON" /
@@ -237,3 +240,70 @@ class WaterCarbonSignedFeedbackTest(unittest.TestCase):
 
     def test_an_inventoried_measurement_still_requires_release(self):
         self.refused("unreleased", "WATER_CARBON_SIGNED_FEEDBACK_FIELD_RELEASE")
+
+    def projected_args(self, packet):
+        return SimpleNamespace(
+            signed_request=packet.request_path, destination=packet.root / "output",
+            bundle=packet.root / "bundle", environment_sha256=packet.request["proof_environment_sha256"], seconds=60,
+        )
+
+    def test_installed_projection_stages_no_claim_and_publishes_the_exact_output(self):
+        packet, expected = self.fixture()
+        args = self.projected_args(packet)
+
+        def compile_projection(installation, modules, methods, declarations, source, proof_source, budget, **options):
+            self.assertFalse((proof_source.parent / "claim.json").exists())
+            self.assertNotIn('include_str "claim.json"', source)
+            self.assertIn("ProjectedClaim.accepted", source)
+            self.assertIn("WaterCarbonFeedbackInput.checkedProjectedClaim", declarations)
+            return {"input_diagnostics": "GEOLEAN_WATER_CARBON_PROJECTED_CLAIM=" + expected.claim.decode("ascii") +
+                                         "\nGEOLEAN_WATER_CARBON_STATUS=REJECTED\n"}
+
+        with patch("tools.replay_water_carbon_feedback.LeanInstallation") as installation, patch(
+            "geolean.core.water_carbon_feedback_native.check_owned_source", side_effect=compile_projection,
+        ):
+            installation.return_value.compiler_digest = packet.request["compiler_sha256"]
+            installation.return_value.compiler_measurements = []
+            receipt = replay_candidate(args)
+        self.assertEqual((args.destination / "claim.json").read_bytes(), expected.claim)
+        self.assertEqual(receipt["claim_sha256"], raw_digest(expected.claim))
+        self.assertEqual(receipt["conditional_status"], "REJECTED")
+        self.assertEqual(receipt["signed_feedback_input"]["request_sha256"], raw_digest(packet.request_path.read_bytes()))
+
+    def test_ambiguous_or_inconsistent_projected_output_is_unpublished(self):
+        packet, expected = self.fixture()
+        args = self.projected_args(packet)
+        claim = "GEOLEAN_WATER_CARBON_PROJECTED_CLAIM=" + expected.claim.decode("ascii") + "\n"
+        controls = (claim + claim + "GEOLEAN_WATER_CARBON_STATUS=REJECTED\n",
+                    claim + "GEOLEAN_WATER_CARBON_STATUS=OPEN\n")
+        for diagnostics in controls:
+            with self.subTest(diagnostics=diagnostics), patch(
+                "tools.replay_water_carbon_feedback.LeanInstallation",
+            ) as installation, patch("geolean.core.water_carbon_feedback_native.check_owned_source",
+                                     return_value={"input_diagnostics": diagnostics}):
+                installation.return_value.compiler_digest = packet.request["compiler_sha256"]
+                with self.assertRaisesRegex(VerificationError, "WATER_CARBON_PROJECTED_REPORT"):
+                    replay_candidate(args)
+                self.assertFalse(args.destination.exists())
+
+    def test_signed_environment_mismatch_refuses_before_compiler_setup(self):
+        packet, _ = self.fixture()
+        args = self.projected_args(packet)
+        args.environment_sha256 = tagged("different local environment")
+        with patch("tools.replay_water_carbon_feedback.LeanInstallation") as installation:
+            with self.assertRaisesRegex(VerificationError, "WATER_CARBON_SIGNED_ENVIRONMENT"):
+                replay_candidate(args)
+        installation.assert_not_called()
+        self.assertFalse(args.destination.exists())
+
+    def test_signed_compiler_mismatch_refuses_before_kernel_replay(self):
+        packet, _ = self.fixture()
+        args = self.projected_args(packet)
+        with patch("tools.replay_water_carbon_feedback.LeanInstallation") as installation, patch(
+            "geolean.core.water_carbon_feedback_native.check_owned_source",
+        ) as compile_projection:
+            installation.return_value.compiler_digest = tagged("different local compiler")
+            with self.assertRaisesRegex(VerificationError, "WATER_CARBON_SIGNED_COMPILER"):
+                replay_candidate(args)
+        compile_projection.assert_not_called()
+        self.assertFalse(args.destination.exists())

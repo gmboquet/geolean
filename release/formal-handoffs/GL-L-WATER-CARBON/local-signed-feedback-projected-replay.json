@@ -1,0 +1,128 @@
+{
+  "format": "geolean-water-carbon-signed-feedback-projected-replay/1",
+  "task": "GL-L-WATER-CARBON-CHANGE-35",
+  "status": "installed_scoped_projection_observed",
+  "depends_on": [
+    "GL-L-WATER-CARBON-CHANGE-34"
+  ],
+  "base_revision": "fafc467181d6708f11891c0a9b4078dc045e2b3f",
+  "predecessor": {
+    "path": "release/formal-handoffs/GL-L-WATER-CARBON/local-feedback-claim-projection.json",
+    "bytes": 8134,
+    "sha256": "sha256:8bf4fbac14c26379c582d877639513e5c8d246d1b3ca30a92d6327994dd8ac39"
+  },
+  "scope": "Replay the sixteen approved role files from a host-staged Water-Carbon publication request. Match the independently selected local proof environment and actual compiler identity. Generate canonical claim bytes and certify their exact original-byte verification from the same admitted Lean replay. Retain the scoped feedback receipt and keep the separately pinned claim verification route available.",
+  "sources": [
+    {
+      "path": "geolean/core/water_carbon_feedback_native.py",
+      "bytes": 20557,
+      "sha256": "sha256:06141da88e3918e6e12624b4074543468a2c72c1ed3a22d93f2d13dc3109426d"
+    },
+    {
+      "path": "tools/replay_water_carbon_feedback.py",
+      "bytes": 5156,
+      "sha256": "sha256:9f3fcfa3b861485fb9e6a7e941616c91c8e4f6603625cf0a80bc3e9d2b85d324"
+    },
+    {
+      "path": "tests/test_water_carbon_signed_feedback.py",
+      "bytes": 19667,
+      "sha256": "sha256:728d4ef6015e42e4567e5bcc29ccc0863ce8cf57e42c897e4d79f105f6478db3"
+    }
+  ],
+  "verification": {
+    "signed_command": "python3 -B tools/replay_water_carbon_feedback.py --signed-request HOST/request.json --bundle BUNDLE --environment-sha256 ENVIRONMENT_PIN --destination SIGNED_OUTPUT --seconds 420",
+    "pinned_command": "python3 -B tools/replay_water_carbon_feedback.py --originals PINNED --approval PINNED/approval.json --approval-sha256 APPROVAL_PIN --claim EXPECTED --claim-sha256 CLAIM_PIN --bundle BUNDLE --environment-sha256 ENVIRONMENT_PIN --destination PINNED_OUTPUT --seconds 420",
+    "preparation": "With PYTHONPATH=tests:., create the synthetic host publication with _publication_fixture(HOST, None) from test_water_carbon_signed_feedback. Set the request proof_environment_sha256 and compiler_sha256 from the local verified bundle and call packet.write_request. Save the returned expected claim outside HOST for comparison only. Stage the returned approval and sixteen original role files separately for the pinned route.",
+    "evidence_archive": {
+      "path": "release/formal-handoffs/GL-L-WATER-CARBON/signed-feedback-projected-replay-native-evidence.tar.gz",
+      "bytes": 363313,
+      "sha256": "sha256:220c59cff1b79bda04da5c1111b9b9b22a66a531d20d54b869a716a79d75f56d",
+      "members": [
+        "host/publication/water-carbon-originals.json",
+        "host/request.json",
+        "pinned-cli.log",
+        "pinned-output/Proof.lean",
+        "pinned-output/Proof.olean",
+        "pinned-output/approval.json",
+        "pinned-output/claim.json",
+        "pinned-output/compiler-executions.json",
+        "pinned-output/receipt.json",
+        "signed-cli.log",
+        "signed-output/Proof.lean",
+        "signed-output/Proof.olean",
+        "signed-output/approval.json",
+        "signed-output/claim.json",
+        "signed-output/compiler-executions.json",
+        "signed-output/receipt.json",
+        "wrong-env.log"
+      ]
+    },
+    "request_sha256": "sha256:6db19724a5b63075cdda06edda4fedc74ace9687fb3acedeeb08a5980ef0eaaf",
+    "publication_sha256": "sha256:8b95bff7c4a3137986641f8753e727cbe301bcfb395224a6e41ee9a6d21c8383",
+    "proof_environment_sha256": "sha256:2bb01f7fc5b48bf2fedb25f6982ec685289f44aa87c607b61b62b2e8846c902b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "checks": {
+      "signed": {
+        "receipt_sha256": "sha256:671bce7ba31ee52aaa4f3d0697ba72eeb60cbbd4d424b28a83574fe2ad29c997",
+        "approval_sha256": "sha256:84bced90d532ab03f06334be273951cf18b937134ce4334093698df5d8ca36de",
+        "claim_sha256": "sha256:a0f9e9c5739368512e3749279da3d7e5fba7a3e1dc03244b1bef0b398447992d",
+        "proof_source_sha256": "sha256:701b5d43b799e75464338c5272c5bddbb0e9277d1ebb40c044b71097a77fbe80",
+        "proof_object_sha256": "sha256:4312094db8a849f21cce784dc8c0615ce2af6079c2b3b255fa59795cd959750b",
+        "conditional_status": "REJECTED",
+        "compiler_execution_sha256": "sha256:803f38f4ca3b308e9bd42c071a36619ea9720244445fec0af04ebf103bd220e3",
+        "role_count": 16,
+        "declaration": "WaterCarbonFeedbackInput.checkedProjectedClaim",
+        "audit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "pinned": {
+        "receipt_sha256": "sha256:30f2109a17684b5ac059418e1254729177a9e452381de35d35f8c8af98ad1c46",
+        "approval_sha256": "sha256:84bced90d532ab03f06334be273951cf18b937134ce4334093698df5d8ca36de",
+        "claim_sha256": "sha256:a0f9e9c5739368512e3749279da3d7e5fba7a3e1dc03244b1bef0b398447992d",
+        "proof_source_sha256": "sha256:ec4257fcdb0331c6574ae604a3cd51d5a7492712aa071bc17b53277dbc5fd05e",
+        "proof_object_sha256": "sha256:37984bf74ca8642649147632fd2227d314afe2d5cfbb5e30bc8f5d529391a841",
+        "conditional_status": "REJECTED",
+        "compiler_execution_sha256": "sha256:df072e16a48e2f708ca52b80d28a4400243e3e1beb8a405d83f98fa37d5c3811",
+        "role_count": 16,
+        "declaration": "WaterCarbonFeedbackInput.checkedClaim",
+        "audit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      }
+    },
+    "controls": [
+      "In an actual CLI invocation, the same request with a foreign environment pin was refused and published no files.",
+      "Focused tests refused a mismatched compiler, duplicate claim output, and a claim verdict inconsistent with the emitted status.",
+      "The existing pinned claim route produced the same generated Lean source bytes as the previous revision."
+    ],
+    "python_regression": {
+      "command": "python3 -B -m unittest discover -s tests -p 'test_water_carbon*' -v",
+      "passed": 30
+    },
+    "plan_check": "python3 -B tools/work_plan.py check"
+  },
+  "remaining": [
+    {
+      "task": "GL-L-WATER-CARBON-CHANGE-36",
+      "depends_on": [
+        "GL-L-WATER-CARBON-CHANGE-35"
+      ],
+      "action": "Define the candidate-bound controlled_feedback statement for the signed consumer replay. Bind the exact publication, selected approval, model and claim bytes to a verifier-owned declaration built from checkedProjectedClaim. Compare exact encoded statement bytes with the staged claim-controlled_feedback and audit the requested declaration. Refuse a foreign statement pin."
+    },
+    "The full signed consumer report still needs the other three signed propositions, the independently selected import inventory and compiler and source revision correspondence, and the adopted publication and genuine handoffs.",
+    "The two observed CLI paths use synthetic scientific inputs and a local pinned bundle. Host custody authentication and field qualification are outside this scoped feedback result."
+  ]
+}
