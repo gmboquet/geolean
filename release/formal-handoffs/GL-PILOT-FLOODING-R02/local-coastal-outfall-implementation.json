@@ -1,0 +1,72 @@
+{
+  "dependency_candidate_revision": "1052b54a4e84adcb34baadaa2e30705434ffe618",
+  "format": "geolean-local-flooding-r02-coastal-outfall-implementation/1",
+  "next": "Replay a synthetic outflow-only case and the same observations with the gate alone switched to closed.",
+  "proof_object": {
+    "artifact": "CoastalOutfall.olean",
+    "bytes": 897080,
+    "module": "GeoLean.Flooding.R02.CoastalOutfall",
+    "sha256": "sha256:0fb2bb5465345ff1293778712354a9e86223fd165ea36b60acdbf4e19073204d"
+  },
+  "scope": {
+    "bytes": 3336,
+    "path": "release/formal-handoffs/GL-PILOT-FLOODING-R02/local-coastal-outfall-scope.json",
+    "sha256": "sha256:0ccc40ab840807a4ebfcc791f8be8b778e468e213fa2672a258defcd93715b88"
+  },
+  "scope_result": "The chosen internal outfall uses signed stage head, nonnegative conductance, the adopted gate, and exact original duration. The reconstructed net and gross bands match the selected local ledger. One realization has opposite postings and cancels across the two named control volumes.",
+  "selected_origin_type_source": {
+    "bytes": 86502,
+    "path": "lean/GeoLean/General/ScientificTypes.lean",
+    "sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+  },
+  "source": {
+    "bytes": 8272,
+    "path": "lean/GeoLean/Flooding/R02/CoastalOutfall.lean",
+    "sha256": "sha256:fcdcf01bbb7aa365455e6f873caebbe18e01e1acbae9a4efc7ffc9807dc559fa"
+  },
+  "task": "GL-PILOT-FLOODING-R02-CHANGE-01",
+  "verification": {
+    "command": "lake --no-cache --rehash --no-ansi build +GeoLean.Flooding.R02.CoastalOutfall",
+    "environment": {
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+      "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+      "toolchain": "leanprover/lean4:v4.24.0"
+    },
+    "exit_code": 0,
+    "log": {
+      "artifact": "build.log",
+      "bytes": 44374,
+      "sha256": "sha256:4e136d3bc0c1eb4b4f5c22d7f35b98af3fe49dd36e7657c9916f160a4c2cc455"
+    },
+    "named_axioms": {
+      "GeoLean.Flooding.R02.CoastalOutfall.Band.conductance_product_contains": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Flooding.R02.CoastalOutfall.Checked.encloses_exchange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Flooding.R02.CoastalOutfall.Checked.shared_outfall_cancels": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Flooding.R02.CoastalOutfall.Gate.flow_monotone": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Flooding.R02.CoastalOutfall.check_accepts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}
