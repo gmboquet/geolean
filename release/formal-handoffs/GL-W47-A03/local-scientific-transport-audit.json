@@ -1,0 +1,603 @@
+{
+  "candidate_revision": "2e73067c06777cf8059921d59e9be1b98286cacf",
+  "contract": "geolean-scientific-transport/1",
+  "depends_on": [
+    "GL-W47-A03-REPLAY-POSITIVE",
+    "GL-W47-A03-REPLAY-NEGATIVE"
+  ],
+  "environment_identity": "sha256:515f05201e765707ec33495e62f14cbbd64b69e51257c91bc96af82ff2a22a9c",
+  "format": "geolean-local-development-handoff/1",
+  "kernel_signatures": "GeoLean.General.ScientificTransportReceipt.check_accepts\n  {source destination : GeoLean.General.ScientificTransportReceipt}\n  {approved : GeoLean.General.ScientificTransportBounds} :\n  source.check destination approved = true ↔ source.Admissible destination approved\nGeoLean.General.ScientificTransportReceipt.check_preserves_claim\n  {source destination : GeoLean.General.ScientificTransportReceipt}\n  {approved : GeoLean.General.ScientificTransportBounds} {failureProbability absoluteError : ℚ}\n  (accepted : source.check destination approved = true) (failure : failureProbability ≤ source.bounds.failure)\n  (error : absoluteError ≤ source.bounds.error) :\n  destination.scope = source.scope ∧\n    destination.scope.authority.Valid ∧\n      (failureProbability ≤ destination.bounds.failure ∧ destination.bounds.failure ≤ approved.failure) ∧\n        absoluteError ≤ destination.bounds.error ∧ destination.bounds.error ≤ approved.error",
+  "mapped_transport_precedent": {
+    "artifact": "release/formal-handoffs/GL-W38-A03/local-original-model-transport.json",
+    "mapped_source_revision": "2a63fb243d41e06e2ec59c91c627a53fc85004fc",
+    "replay_task": "GL-W38-A03-CHANGE-10",
+    "revision": "4b430a3ef06997fa16e2c7f6c7ba23163f5f8e14",
+    "scope": "The exact existing mapped variational result concerns a separately approved interpretation and same model state map. This new checked receipt preserves the selected physical coordinate and scope while widening bounds only within the registered caps.",
+    "sha256": "sha256:7d4e18be69c5f34cf54fe7abc4afa77de134b68892b99c98a3243256cc9d244b"
+  },
+  "named_fixture_axioms": {
+    "negative": {
+      "GeoLean.ScientificTransportFixture.checked_transport_preserves_scope_and_established_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.invalid_empirical_authority_refused_in_matching_scope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.invalid_numeric_domains_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.over_cap_bounds_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.scope_substitutions_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.scoped_transport_accepts_conservative_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.tightened_bounds_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.transport_at_exact_approved_caps_is_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "positive": {
+      "GeoLean.ScientificTransportFixture.checked_transport_preserves_scope_and_established_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.scoped_transport_accepts_conservative_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.transport_at_exact_approved_caps_is_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "unchanged_authority": {
+      "GeoLean.AuthorityTransportFixture.changed_cache_or_migration_receipt_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.each_operation_accepts_the_unchanged_receipt": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.erased_empirical_premises_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.exact_operation_sequence_accepted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.foreign_conclusion_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.mathematical_promotion_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.original_empirical_authority_retained": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.unconditional_physical_promotion_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "unchanged_identification": {
+      "IdentificationWarrantFixture.ambiguous_set_authority": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.ambiguous_set_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.ambiguous_set_warrant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.causal_overclaim_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.empty_world_has_no_warrant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.empty_world_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.original_point_authority": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.original_point_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.original_point_warrant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.point_authority_refused_when_both_worlds_realize_targets": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.reused_fit_source_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.unsupported_point_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "named_source_axioms": {
+    "GeoLean.General.ScientificTransportReceipt.check_accepts": {
+      "axioms": [
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.General.ScientificTransportReceipt.check_preserves_claim": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "open_handoff": {
+    "GL-W07-A01-HANDOFF": {
+      "archived": "release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json",
+      "current_candidate_correspondence_required": true,
+      "sha256": "sha256:fd9ac38f8589f1ed0e214703f98ad3af02f9d0b68d1d6d63e78189ea5fdb0418"
+    },
+    "GL-W38-A02-HANDOFF": "OPEN_UPSTREAM_AND_CANDIDATE",
+    "remaining": [
+      "Independently authenticate the original model, law, world, conditions, unit coordinate, empirical premises and complete authority receipt.",
+      "Validate the actual source event probability and numerical error, select adopted caps before the comparison, and prove correspondence to the installed destination claim.",
+      "Mapped coordinate changes require their own approved model and unit conversion proof. Obtain exact same-candidate GL-W07-A01 and GL-W38-A02 upstream handoffs."
+    ],
+    "task": "GL-W47-A03-HANDOFF"
+  },
+  "owner_object": {
+    "object_sha256": "sha256:df38e8d67031167aad35d7bad964ba1e19d2c306516507d44dc65270c545258b",
+    "source": "lean/GeoLean/General/AuthorityEffects.lean",
+    "source_sha256": "sha256:f8d346b825b1b1526859fe580decbcd69f99844d05697f10b2d2f0bc286e9be1"
+  },
+  "predecessor_audits": {
+    "GL-W07-A01-AUDIT": {
+      "application": "The archived checked circular cut retains its source-bound hypothesis. The transport keeps the same selected empirical premise receipt and its conditional authority.",
+      "audit_entry": "formal_audit",
+      "evidence_sha256": "sha256:082211ebec373c2ce91a798938caf89957c4a4cd74535d7bf77b170c1c493f7f",
+      "method_original_source": "sha256:f5ede9b690847b771531478f05630dc3f0e98a69962997ed43dd2f3eee37ae1b",
+      "named_axioms": {
+        "GeoLean.AssumptionKernel.checkedCircularSource": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.AssumptionKernel.circularContextRetained": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Scientific.Methods.CheckedAssumptionReceipt.original": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Scientific.Methods.CheckedAssumptionReceipt.sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "path": "release/formal-handoffs/GL-W07-A01/local-assumption-source.json",
+      "revision": "2ae2ef40b231691b5b26b947d1b578de155228e8",
+      "source_revision": "3e8f5d8ee7583e86fc15c07aa33175dadbd373d1",
+      "verified_executions": {
+        "accepted": 5,
+        "rejected": 8
+      }
+    },
+    "GL-W38-A02-AUDIT": {
+      "application": "The audited target/world discipline requires actual supports and selected premises. The same-coordinate transport preserves the selected world and its declared conditioning.",
+      "audit_entry": "scoped_audit",
+      "evidence_sha256": "sha256:7349b9c79bf476757847bf77b8d20c19d44373e121f1c70634dfc6b8dd99662c",
+      "named_axioms": {
+        "GeoLean.VariationalTargetSignature.actualState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.VariationalTargetSignature.distinctOutputs": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.VariationalTargetSignature.noSolution": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.VariationalTargetSignature.worldOutput": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.VariationalTargetSignature.worldState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "path": "release/formal-handoffs/GL-W38-A02/local-variational-target.json",
+      "revision": "0de7d18447385baf743359dc3c4c4a387d90725c",
+      "same_declarations_in_current_scientific_types": {
+        "def TargetMode.Valid": "sha256:33abf7348e1b0a3f9ff4c44751436110be6be9125f76d2622278c8538facebd7",
+        "theorem ResolvedVariationalTarget.nonunique_requires_setValued": "sha256:e00e8a6fc9418d6b43f365af1f42d63cf03c75dbf0836a77e323979ddc8a2fca"
+      },
+      "signature_sha256": "sha256:d9ae0aec900736f10f78f3c7884d6db54cd76b5bdd25d76ede2e6acc201a1404",
+      "source_revision": "4d857080108ebdaa0022b30b16ab3d65027d4bbc"
+    }
+  },
+  "readiness": {
+    "path": "release/formal-handoffs/GL-W47-A03/local-scientific-transport-ready.json",
+    "revision": "87ecb2d3f2ff4549ef08070cf3f52b058e5de701",
+    "sha256": "sha256:81348b2b2a10d06880951d64a503d387f1ecbac471769b5b3ea713d16a563626",
+    "task": "GL-W47-A03-READY"
+  },
+  "replays": [
+    {
+      "path": "release/formal-handoffs/GL-W47-A03/local-scientific-transport-replay-positive.json",
+      "revision": "a506c32e7ced2a943592c5d1ae8eaa5ce3df2acd",
+      "sha256": "sha256:2f9e1edf88b2bf3d27e50cac564d330bc1caec54ac01824a70b840dc507daa77",
+      "task": "GL-W47-A03-REPLAY-POSITIVE"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W47-A03/local-scientific-transport-replay-negative.json",
+      "revision": "138efa4c0d4aab16036a79aee1390b7d58216066",
+      "sha256": "sha256:f8fac8f6d9be6a32b71a009812b67735772c4d4c9f7b63bc4a9ba31bbf07d0ac",
+      "task": "GL-W47-A03-REPLAY-NEGATIVE"
+    }
+  ],
+  "results": {
+    "negative": [
+      {
+        "changes": [
+          {
+            "changed_to": "foreign_pin",
+            "field": "destination.scope.unit"
+          },
+          {
+            "changed_to": "foreign_pin",
+            "field": "destination.scope.model"
+          },
+          {
+            "changed_to": "foreign_pin",
+            "field": "destination.scope.law"
+          },
+          {
+            "changed_to": "foreign_pin",
+            "field": "destination.scope.world"
+          },
+          {
+            "changed_to": "foreign_pin",
+            "field": "destination.scope.conditioning"
+          },
+          {
+            "changed_to": "foreign_pin",
+            "field": "destination.scope.authority.conclusion"
+          },
+          {
+            "changed_to": "time",
+            "field": "destination.scope.dimension"
+          },
+          {
+            "changed_to": "review",
+            "field": "destination.scope.authority.authority"
+          },
+          {
+            "changed_to": [],
+            "field": "destination.scope.authority.empiricalPremises"
+          }
+        ],
+        "proved_group": "GeoLean.ScientificTransportFixture.scope_substitutions_refused"
+      },
+      {
+        "changes": [
+          {
+            "changed_to": "mathematical",
+            "field": "shared.scope.authority.authority"
+          },
+          {
+            "changed_to": true,
+            "field": "shared.scope.authority.unconditionalPhysical"
+          }
+        ],
+        "proved_group": "GeoLean.ScientificTransportFixture.invalid_empirical_authority_refused_in_matching_scope"
+      },
+      {
+        "changes": [
+          {
+            "changed_to": "1/25",
+            "field": "destination.bounds.failure"
+          },
+          {
+            "changed_to": "1/5",
+            "field": "destination.bounds.error"
+          }
+        ],
+        "proved_group": "GeoLean.ScientificTransportFixture.tightened_bounds_refused"
+      },
+      {
+        "changes": [
+          {
+            "changed_to": "1/9",
+            "field": "destination.bounds.failure"
+          },
+          {
+            "changed_to": "5/8",
+            "field": "destination.bounds.error"
+          }
+        ],
+        "proved_group": "GeoLean.ScientificTransportFixture.over_cap_bounds_refused"
+      },
+      {
+        "changes": [
+          {
+            "changed_to": "-1/20",
+            "field": "source.bounds.failure"
+          },
+          {
+            "changed_to": "-1/4",
+            "field": "source.bounds.error"
+          },
+          {
+            "changed_to": "2/1",
+            "field": "approved.failure"
+          }
+        ],
+        "proved_group": "GeoLean.ScientificTransportFixture.invalid_numeric_domains_refused"
+      }
+    ],
+    "positive": {
+      "absolute_error_in_selected_unit": [
+        "1/8",
+        "1/4",
+        "3/8",
+        "1/2"
+      ],
+      "bound_chain_fields": [
+        "established_quantity",
+        "source_bound",
+        "destination_bound",
+        "inclusive_approved_cap"
+      ],
+      "destination_equal_to_both_caps_accepted": true,
+      "failure_bounds": [
+        "1/50",
+        "1/20",
+        "1/16",
+        "1/10"
+      ],
+      "scope_preserved": true,
+      "selection": {
+        "authority": "empirical",
+        "dimension": "length",
+        "premises": [
+          "premise"
+        ],
+        "unconditional_physical": false
+      },
+      "transport_accepted": true
+    }
+  },
+  "scope": {
+    "path": "release/formal-handoffs/GL-W47-A03/local-scientific-transport-scope.json",
+    "revision": "22b4ffcfaab93226a8723fa6e2d0f3fb5d82bd31",
+    "sha256": "sha256:918f191a8a55e37303aa99c817768e7a4024ecef3bd3ec591d5423ef08c35db6",
+    "task": "GL-W47-A03-SCOPE"
+  },
+  "status": "COMPLETE_SCOPED_SCIENTIFIC_TRANSPORT_AUDIT",
+  "task": "GL-W47-A03-AUDIT"
+}
