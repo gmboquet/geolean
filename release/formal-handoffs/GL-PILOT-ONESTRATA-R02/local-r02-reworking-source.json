@@ -1,0 +1,42 @@
+{
+  "format": "geolean-onestrata-r02-fit-loss-source/1",
+  "implemented": "Validate the original ordered unique fit-point roster and bind both conditional losses to each precise history, calibration cell and coordinate. Compute margin before applying any global extrema and retain the adverse or unresolved status.",
+  "next": "Freeze the two-point paired fixture and the single reference coordinate change. Replay both under the required W38, W48 and W51 local audits.",
+  "preflight": {
+    "checked_axioms": {
+      "GeoLean.OneStrata.R02.ReworkingDecision.checkedFitOnlyLoss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R02.ReworkingDecision.favorable_relative_guard": [
+        "propext"
+      ],
+      "GeoLean.OneStrata.R02.ReworkingDecision.hull_contains": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrata.R02.ReworkingDecision.margin_sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "command": "lake build +GeoLean.OneStrata.R02.ReworkingDecision",
+    "named_output_sha256": "sha256:f69b8d3340807002fcbd5e2bd76ccda67cab308ec89face39f3ec8d245ead5a9",
+    "object_sha256": "sha256:80f5ca26b1d89cef35f8ab43d8608bec716195eaa5332a5020af17ce5dd5d3ec"
+  },
+  "scope": {
+    "bytes": 2800,
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R02/local-r02-reworking-scope.json",
+    "sha256": "sha256:a73b366636bbf4970a9468adce510bbf9aaa268cad2d4b8223e718c8880feb97"
+  },
+  "source": {
+    "bytes": 7604,
+    "path": "lean/GeoLean/OneStrata/R02/ReworkingDecision.lean",
+    "sha256": "sha256:658f0a981ac9c3ddfdaca2b2ff8c6664049025575503bd31300b7a3ec855c006"
+  },
+  "task": "GL-PILOT-ONESTRATA-R02-CHANGE-01",
+  "theorem_scope": "Exact interval arithmetic encloses the same-point relative margin and then the global hull; a favorable relative result requires strictly positive reference loss and nonpositive upper margin."
+}
