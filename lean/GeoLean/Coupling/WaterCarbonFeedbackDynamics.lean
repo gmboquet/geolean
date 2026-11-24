@@ -4,7 +4,7 @@ import GeoLean.Coupling.WaterCarbonFeedbackStock
 The authenticated model defines the ODE used for each endpoint enclosure. -/
 namespace GeoLean.Coupling.WaterCarbonFeedbackDynamics
 
-open GeoLean.Coupling.WaterCarbonFeedbackOriginals (Original)
+open GeoLean.Coupling.WaterCarbonFeedbackOriginals (Original decodeUsing)
 open GeoLean.Coupling.WaterCarbonFeedbackStock (Trial)
 open GeoLean.Validation.SharedSystematicConsistency (Band realBand)
 open GeoLean.Wire GeoLean.Wire.Fields Set
@@ -111,7 +111,7 @@ theorem Model.rhs_cast (model : Model) (w c : ℚ) :
 def Model.inDomain (model : Model) (point : ℝ × ℝ) : Prop :=
   point.1 ∈ realBand model.water.domain ∧ point.2 ∈ realBand model.carbon.domain
 
-private def selectedDatum? (value : Value) : Option String := do
+def selectedDatum? (value : Value) : Option String := do
   let .object fields := value | none
   let .string datum ← field? fields "time_datum" | none
   return datum
@@ -133,6 +133,29 @@ def check (selectedPin datum : String) (original : Original) (limits : Limits) :
     | some model => .ok ⟨model, identity.1, decoded⟩
   else .error .modelIdentity
 
+/-- Reuse the exact vector-field parse at the registered time datum. -/
+def Checked.fromValue {selectedPin datum : String} {original : Original} {limits : Limits}
+    {value : Value} {model : Model}
+    (identity : original.measuredDigest = selectedPin)
+    (decoded : decodeBytes some original.bytes limits = some value)
+    (projection : decodeModel datum value = some model) : Checked selectedPin datum original limits :=
+  ⟨model, identity, (decodeUsing decoded (decodeModel datum)).trans projection⟩
+
+theorem Checked.exact {selectedPin datum original limits}
+    (admitted : Checked selectedPin datum original limits) (syntaxOk : Graph.digestSyntax selectedPin = true) :
+    check selectedPin datum original limits = .ok admitted := by
+  cases admitted with
+  | mk model identity decoded =>
+    simp only [check, dif_pos (And.intro identity syntaxOk)]
+    split
+    · rename_i missing
+      rw [decoded] at missing
+      contradiction
+    · rename_i actual found
+      have equal : actual = model := Option.some.inj (found.symm.trans decoded)
+      subst actual
+      rfl
+
 theorem Checked.original {selectedPin datum : String} {original : Original} {limits : Limits}
     (checked : Checked selectedPin datum original limits) :
     original.measuredDigest = selectedPin ∧ ∃ value, Grammar.ByteDocument original.bytes value ∧
@@ -150,5 +173,20 @@ def checkTrial (trial : Trial) (original : Original) : Except Failure (TrialDyna
   | some datum =>
     let checked ← check trial.selected.model datum original trial.limits
     return ⟨datum, fieldDatum, checked⟩
+
+theorem TrialDynamics.exact {trial original} (admitted : TrialDynamics trial original)
+    (syntaxOk : Graph.digestSyntax trial.selected.model = true) :
+    checkTrial trial original = .ok admitted := by
+  cases admitted with
+  | mk datum fieldDatum checked =>
+    unfold checkTrial
+    split
+    · rename_i missing
+      rw [fieldDatum] at missing
+      contradiction
+    · rename_i actual found
+      have equal : actual = datum := Option.some.inj (found.symm.trans fieldDatum)
+      subst actual
+      simp only [checked.exact syntaxOk, Bind.bind, Except.bind, Pure.pure, Except.pure]
 
 end GeoLean.Coupling.WaterCarbonFeedbackDynamics

@@ -99,15 +99,8 @@ def Checked.fromValue {approved : Approved} {selection measurement : Original} {
     (projected : decodeOpening field.selectedValue selected.receiver value = some opening)
     (agrees : opening.initialCarbon = carbonOpening opening.controlled model.operands) :
     Checked model configuration :=
-  ⟨opening, pin, by
-    unfold decodeBytes at decoded ⊢
-    cases parsed : parseBytes configuration.bytes limits with
-    | error reason =>
-        simp only [parsed] at decoded
-        contradiction
-    | ok actual =>
-        simp only [parsed, Option.some.injEq] at decoded
-        simpa only [parsed, decoded] using projected,
+  ⟨opening, pin,
+    (WaterCarbonFeedbackOriginals.decodeUsing decoded (decodeOpening field.selectedValue selected.receiver)).trans projected,
     agrees⟩
 
 theorem Checked.fromValue_exact {approved : Approved} {selection measurement : Original} {limits : Limits}

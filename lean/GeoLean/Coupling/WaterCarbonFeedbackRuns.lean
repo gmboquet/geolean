@@ -100,7 +100,7 @@ inductive Role where
   | baseline | changedWater | changedCarbon
   deriving DecidableEq, Repr
 
-private def sourceRun (water carbon : Trial) : Role → Run
+def sourceRun (water carbon : Trial) : Role → Run
   | .baseline => water.model.operands.baseline
   | .changedWater => water.model.operands.changed
   | .changedCarbon => carbon.model.operands.changed
@@ -116,9 +116,41 @@ structure Registered (water carbon : Trial) (original : Original) where
   paths : Role → List Segment
   checked : ∀ role, segments? (sourceRun water carbon role) = some (paths role)
 
+/-- Assemble the same registered paths using the separately retained
+admissions for the baseline and the two changed runs. -/
+def Registered.fromPaths {water carbon : Trial} {original : Original}
+    (same : CommonBaseline water carbon)
+    (wd : TrialDynamics water original) (cd : TrialDynamics carbon original)
+    (model : wd.checked.model = cd.checked.model ∧ wd.datum = cd.datum)
+    (plan : water.model.operands.baseline = carbon.model.operands.baseline ∧
+      water.model.operands.endpointTolerance = carbon.model.operands.endpointTolerance)
+    {base wet stock : List Segment}
+    (baseline : segments? (sourceRun water carbon .baseline) = some base)
+    (changedWater : segments? (sourceRun water carbon .changedWater) = some wet)
+    (changedCarbon : segments? (sourceRun water carbon .changedCarbon) = some stock) :
+    Registered water carbon original :=
+  ⟨same, wd, cd, model.1, model.2, plan.1, plan.2,
+   (fun | .baseline => base | .changedWater => wet | .changedCarbon => stock),
+   (fun | .baseline => baseline | .changedWater => changedWater | .changedCarbon => changedCarbon)⟩
+
 inductive Failure where
   | baselineMismatch | modelRejected | segmentRejected
   deriving DecidableEq, Repr
+
+private def checkSegments (run : Run) : Except Failure {path : List Segment // segments? run = some path} :=
+  match (segments? run).attach with
+  | none => .error .segmentRejected
+  | some path => .ok path
+
+private theorem attachExact {result : Option (List Segment)} {path : List Segment}
+    (exact : result = some path) : result.attach = some ⟨path, exact⟩ := by
+  subst result
+  rfl
+
+private theorem checkSegments_exact {run : Run} {path : List Segment}
+    (exact : segments? run = some path) :
+    checkSegments run = .ok ⟨path, exact⟩ := by
+  simp only [checkSegments, attachExact exact]
 
 def check (water carbon : Trial) (original : Original) : Except Failure (Registered water carbon original) := do
   if same : CommonBaseline water carbon then
@@ -127,17 +159,30 @@ def check (water carbon : Trial) (original : Original) : Except Failure (Registe
     if checkedModel : wd.checked.model = cd.checked.model ∧ wd.datum = cd.datum then
       if exact : water.model.operands.baseline = carbon.model.operands.baseline ∧
           water.model.operands.endpointTolerance = carbon.model.operands.endpointTolerance then
-        match a : segments? (sourceRun water carbon .baseline),
-            b : segments? (sourceRun water carbon .changedWater),
-            c : segments? (sourceRun water carbon .changedCarbon) with
-        | some base, some wet, some stock =>
-          return ⟨same, wd, cd, checkedModel.1, checkedModel.2, exact.1, exact.2,
-            (fun | .baseline => base | .changedWater => wet | .changedCarbon => stock),
-            (fun | .baseline => a | .changedWater => b | .changedCarbon => c)⟩
-        | _, _, _ => .error .segmentRejected
+        let ⟨_, baseline⟩ ← checkSegments (sourceRun water carbon .baseline)
+        let ⟨_, changedWater⟩ ← checkSegments (sourceRun water carbon .changedWater)
+        let ⟨_, changedCarbon⟩ ← checkSegments (sourceRun water carbon .changedCarbon)
+        return Registered.fromPaths same wd cd checkedModel exact baseline changedWater changedCarbon
       else .error .baselineMismatch
     else .error .modelRejected
   else .error .baselineMismatch
+
+theorem Registered.fromPaths_exact {water carbon : Trial} {original : Original}
+    (same : CommonBaseline water carbon)
+    {wd : TrialDynamics water original} {cd : TrialDynamics carbon original}
+    (waterModel : checkTrial water original = .ok wd) (carbonModel : checkTrial carbon original = .ok cd)
+    (model : wd.checked.model = cd.checked.model ∧ wd.datum = cd.datum)
+    (plan : water.model.operands.baseline = carbon.model.operands.baseline ∧
+      water.model.operands.endpointTolerance = carbon.model.operands.endpointTolerance)
+    {base wet stock : List Segment}
+    (baseline : segments? (sourceRun water carbon .baseline) = some base)
+    (changedWater : segments? (sourceRun water carbon .changedWater) = some wet)
+    (changedCarbon : segments? (sourceRun water carbon .changedCarbon) = some stock) :
+    check water carbon original =
+      .ok (Registered.fromPaths same wd cd model plan baseline changedWater changedCarbon) := by
+  simp only [check, dif_pos same, waterModel, carbonModel, Except.mapError, Bind.bind, Except.bind,
+    dif_pos model, dif_pos plan, checkSegments_exact baseline, checkSegments_exact changedWater,
+    checkSegments_exact changedCarbon, Pure.pure, Except.pure]
 
 def Registered.run {water carbon original} (_ : Registered water carbon original) (role : Role) : Run :=
   sourceRun water carbon role

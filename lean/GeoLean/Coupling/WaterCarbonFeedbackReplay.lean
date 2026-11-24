@@ -152,11 +152,13 @@ structure ControlAdmission (limits : Limits) (ctx : ControlContext) (axis : Stat
   stockExact : WaterCarbonFeedbackStock.check model ctx.configuration = .ok stock
   control : stock.opening.controlled = axis
 
+def ControlAdmission.trial {limits ctx axis} (admitted : ControlAdmission limits ctx axis) : Trial :=
+  ctx.trial admitted.field admitted.model admitted.stock
+
 theorem ControlAdmission.exact {limits approved sources axis}
     (admitted : ControlAdmission limits (controlContext approved sources axis) axis) :
-    checkControl limits approved sources axis =
-      .ok ((controlContext approved sources axis).trial admitted.field admitted.model admitted.stock) := by
-  simp [checkControl, admitted.fieldExact, admitted.modelExact, admitted.stockExact, admitted.control,
+    checkControl limits approved sources axis = .ok admitted.trial := by
+  simp [checkControl, ControlAdmission.trial, admitted.fieldExact, admitted.modelExact, admitted.stockExact, admitted.control,
     Except.mapError, Bind.bind, Except.bind, Pure.pure, Except.pure]
 
 structure Replayed (limits : Limits) (approved : Approval) (sources : Originals) where

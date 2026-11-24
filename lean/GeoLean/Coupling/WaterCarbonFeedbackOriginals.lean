@@ -15,6 +15,20 @@ structure Original where
   measuredDigest : String
   bytes : List UInt8
 
+/-- Apply a new projection using a retained equation for the same original
+byte decoder, without reevaluating the parser. -/
+theorem decodeUsing {α : Type} {original : Original} {limits : Limits} {value : Value}
+    (decoded : decodeBytes some original.bytes limits = some value) (project : Value → Option α) :
+    decodeBytes project original.bytes limits = project value := by
+  unfold decodeBytes at decoded ⊢
+  cases parsed : parseBytes original.bytes limits with
+  | error reason =>
+      simp only [parsed] at decoded
+      contradiction
+  | ok actual =>
+      simp only [parsed] at decoded
+      exact congrArg project (Option.some.inj decoded)
+
 structure Approved where
   selection : String
   measurement : String
