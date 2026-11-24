@@ -1,5 +1,5 @@
 {
-  "candidate_revision": "4ce67946b557c6f919207b28939138b4880e5c11",
+  "candidate_revision": "d3d15f682d3739c96d10ca73171fd77d402ace33",
   "commands": {
     "build": "lake --no-cache --rehash --no-ansi build +GeoLean.Validation.PilotAssayCalibration",
     "negative": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/LatePilotAssayCalibration.olean tests/lean/accept/LatePilotAssayCalibration.lean",
@@ -41,6 +41,15 @@
     "revision": "1aff2edd6509e592dee22e7fa4d946417b1cb1d0"
   },
   "negative_fixture": {
+    "checked_fixture": {
+      "correction": "Open the bounded wire reader explicitly and increase the fixed proof recursion limit. The original plan, the one changed timestamp and the expected refusal are identical.",
+      "file": {
+        "bytes": 1388,
+        "path": "tests/lean/accept/LatePilotAssayCalibration.lean",
+        "sha256": "sha256:573a775d21ef950de41835f6005a4540c8a661d573f0fab43770e9387511a010"
+      },
+      "revision": "d3d15f682d3739c96d10ca73171fd77d402ace33"
+    },
     "record": {
       "bytes": 1604,
       "path": "release/formal-handoffs/GL-W46-PIL01/local-negative-fixture.json",
@@ -65,7 +74,7 @@
     },
     "revision": "0c353847264770ed699e636cb0c595d620c90ff5"
   },
-  "prior_candidate_revision": "0d188e5422cf4e47016876ab149c3e900740e68e",
+  "prior_candidate_revision": "4ce67946b557c6f919207b28939138b4880e5c11",
   "remaining": [
     "Authentically selected assay plan, independent lawful calibration and holdout result with specimen, timing, instrument and support provenance.",
     "Empirical applicability of the declared affine response and nondetect limit, signed quality flags and residual uncertainty over the actual sample.",
