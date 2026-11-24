@@ -153,5 +153,120 @@
       "file": "tests/lean/accept/PipelineSourceBindings.lean",
       "subgoal": "Build an explicit typed echo declaration and the two source-ordered calls. Check the preselected 144 ASCII bytes against PipelineFile.bytes and check the admitted stages at [98,118) and [119,144)."
     }
+  },
+  "positive_fixture": {
+    "task": "GL-W39-LANG03-FIXTURE-POSITIVE",
+    "depends_on": [
+      "GL-W39-LANG03-SCOPE"
+    ],
+    "proof_revision": "3e7857db94cdd395d298232f9d6c6daafed91931",
+    "fixture": "tests/lean/accept/PipelineSourceBindings.lean",
+    "original": {
+      "source": "tests/fixtures/language_v1_pipeline/sequential-echo.sci",
+      "source_edition": "1.0",
+      "module": "pipeline.fixture",
+      "module_version": "1",
+      "bytes": 144,
+      "sha256": "sha256:ca1a622e3f22144be15a10614bf7eecb9a486ff98dfd182ebceabcdb60f1914d",
+      "scope": "A fixed development original with no imports. SciCert's installed candidate, original file selection and typed interface evidence remain separate."
+    },
+    "expected_calls": [
+      {
+        "binding": "first",
+        "binding_span": [
+          98,
+          118
+        ],
+        "call_span": [
+          110,
+          117
+        ],
+        "callee_span": [
+          110,
+          114
+        ],
+        "argument_span": [
+          115,
+          116
+        ],
+        "argument_source": "2",
+        "callee": "echo",
+        "parameter": "x",
+        "parameter_type": "Integer",
+        "result_type": "Integer"
+      },
+      {
+        "binding": "result",
+        "binding_span": [
+          119,
+          144
+        ],
+        "call_span": [
+          132,
+          143
+        ],
+        "callee_span": [
+          132,
+          136
+        ],
+        "argument_span": [
+          137,
+          142
+        ],
+        "argument_source": "first",
+        "callee": "echo",
+        "parameter": "x",
+        "parameter_type": "Integer",
+        "result_type": "Integer"
+      }
+    ],
+    "expected": "The fixture re-encoding reproduces all 144 original ASCII bytes and the checked pipeline yields first, then result. Both exact typed calls have the Integer input and result signature and preserve the original call, binding, callee and argument byte extents. Their source binding sequence and extents agree with the exported bindings via the scoped theorem.",
+    "verification": {
+      "command": "LEAN_PATH=VERIFIED_OLEANS PINNED_LEAN -j 1 --tstack=65536 -M 24576 --root=tests/lean/accept -o PRIVATE_OUTPUT/PipelineSourceBindings.olean tests/lean/accept/PipelineSourceBindings.lean",
+      "actual_result": "The pinned kernel accepted the exact source encoding, the two typed calls and the admitted stage-to-export relation. All four owned source and object pins match CHANGE-01.",
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "compiler_flags": [
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "24576"
+      ],
+      "compiler_pipeline_object_sha256": "sha256:ff07c33a17394f56bee9f5230deb111d70ea0036673c57d7a96fea17634411e2",
+      "diagnostics_sha256": "sha256:b3ebcadad6a2b6b03e16343bf15d29c74658669f6ef007318039462f06e1412d",
+      "fixture_object_sha256": "sha256:2852244a2d9adc09fdfe8880c254ee765f3da21573e11823bdf0a35b609515ca",
+      "fixture_sha256": "sha256:42af7d92646d96858c55e2e1090d58a9fb8e60828a313bf5c697a7dccae4a3ad",
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "named_axiom_audit": {
+        "GeoLean.PipelineSourceBindingsFixture.exact_typed_calls": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PipelineSourceBindingsFixture.exported_bindings_match_admitted_stages": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PipelineSourceBindingsFixture.original_encoding_matches": {
+          "axioms": [],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_sha256": "sha256:ca1a622e3f22144be15a10614bf7eecb9a486ff98dfd182ebceabcdb60f1914d"
+    },
+    "next": {
+      "task": "GL-W39-LANG03-FIXTURE-NEGATIVE",
+      "subgoal": "Keep the original bytes, calls, types and export roster fixed. Change only the supplied first binding start from 98 to 99 in the expected projection and require inequality with the checked stage output."
+    }
   }
 }
