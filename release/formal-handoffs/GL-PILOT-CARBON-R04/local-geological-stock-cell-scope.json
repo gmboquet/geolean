@@ -1,0 +1,40 @@
+{
+  "schema": "geolean-local-formal-task/1",
+  "task": "GL-PILOT-CARBON-R04-SCOPE",
+  "depends_on": [],
+  "case": "CARBON",
+  "regime_cell": "geological_weathering_burial_and_climate_feedback",
+  "formal_role": "stocks",
+  "selected_obligation": "For one host-selected baseline geological Carbon receiver, one history and one calibration cell, reopen the L-TIME-GEOLOGY transfer request, materials, canonical FIT_ONLY chronology projection and receiver input. Require exact ordered fit vertices and recompute the original older age, younger age, duration and retained carbon at each vertex. Prove that the finite retained-carbon range encloses the result throughout the same joint convex cell.",
+  "equation": "Retained carbon is opening_carbon_kg + retained_carbon_kg_per_bp_year * (older_age_bp_years - younger_age_bp_years). Both ages use the original deposition coordinate from the same fit vertex.",
+  "source": "lean/GeoLean/Carbon/R04/GeologicalStockCell.lean",
+  "named_propositions": [
+    "GeoLean.Carbon.R04.GeologicalStockCell.StockLaw.encloses_fit_cell",
+    "GeoLean.Carbon.R04.GeologicalStockCell.Checked.retainedCarbon_enclosed"
+  ],
+  "wire_contracts": [
+    "scicert-time-geology-transfer-request/1",
+    "scicert-time-geology-materials/1",
+    "Canonical per-role FIT_ONLY projection returned by read_chronology_pair at the pinned interface revision",
+    "scicert-time-geology-receiver-input/1 (baseline CARBON with null present_transport_sha256)"
+  ],
+  "interface_revision": "51274a03983f88b11254809a3ab0818d6a668778",
+  "source_contract_sha256": {
+    "examples/pilots/carbon/data/case.json": "sha256:a7ecaae6a14e823e84539f40dee442f1812eadb3a12672c1012f004c1bd732ff",
+    "contracts/pilot-support.json": "sha256:c2c8f3280835f81d9f7bec80ac9e84b42301e6291663d53b5a36d28fcb06a902",
+    "scicert/evidence/pilot_time_geology.py": "sha256:fb45213f761ee5348a227b9941df8324b669003159e2ef56cedf562b9b82ea33",
+    "scicert/evidence/pilot_time_geology_projection.py": "sha256:23c4af14c5462f3940868298216b9e25ba36006c6d7cdd5e4f50f4bc91b62a9b",
+    "scicert/evidence/pilot_time_geology_chronology.py": "sha256:c9763b4358e23907365aa36ada9195a986852c5ea080467fc87ecd963cb678a3",
+    "scicert/evidence/joint_chronology.py": "sha256:70242e22818c81d66305fd120d184b24651d7df61e78edeb33f56d9b63cf9629"
+  },
+  "fixture_plan": {
+    "positive": "Keep three ordered fit vertices with different deposition coordinates and original retained-carbon values. Check the exact vertex band and the use of the geological receipt.",
+    "negative": "On the first vertex replace only its retained-carbon amount with the value at another vertex. Give the changed receiver bytes their own synthetic selected pin. Require native refusal even though the substituted value lies inside the legitimate band's endpoints."
+  },
+  "remaining_premises": [
+    "The pinned R04 case protocol is proposed and supplies no adopted R04 target map, solver equations or independent original reference evidence. The executable scope uses the committed cross-link geological receiver contract.",
+    "Host authority authenticates the original transferred request, registered receiver selection, parent stock/geological interpretation and fit-only projection provenance. This verifier does not recreate chronology fitting or open withheld or tuned originals.",
+    "The nonnegative selected affine retention law and common support are premises for this one history and cell. Other histories, all other material quantities and field stock agreement remain open.",
+    "Element/isotope conservation, weathering dynamics, climate/carbon feedback, adopted data and genuine R04 candidate handoff require their own work."
+  ]
+}
