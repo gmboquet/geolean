@@ -1,0 +1,47 @@
+{
+  "changed_original": {
+    "bytes": 426,
+    "path": "release/formal-handoffs/GL-LIBRARY-RELEASE/fixtures/changed-lakefile.toml",
+    "sha256": "sha256:c441e139b2794d05b53400740f648ad3faf5966b6850d8b98efba5b2f8bfd4aa"
+  },
+  "depends_on": [
+    "GL-LIBRARY-RELEASE-SCOPE"
+  ],
+  "expected_and_observed": {
+    "code": "PROOF_LIBRARY_RELEASE_TARGETS",
+    "message": "PROOF_LIBRARY_RELEASE_TARGETS",
+    "path": ""
+  },
+  "mutation": {
+    "after": [
+      "GeoLean",
+      "GeoLeanExamples"
+    ],
+    "before": [
+      "GeoLean"
+    ],
+    "candidate_checker_and_catalogue_selection_unchanged": {
+      "build": "sha256:ce9ec9b46c46c605a43bee955908c17b646aa54670138b338575bc1a4611690a",
+      "registry": "sha256:002d5544a2cc4afce267861437f718a67244003b7cddf3a44ac59c7022beb76f"
+    },
+    "field": "defaultTargets",
+    "only_field_changed": true
+  },
+  "original": {
+    "bytes": 4399,
+    "path": "release/formal-handoffs/GL-LIBRARY-RELEASE/local-proof-library-selection-fixture-positive.json",
+    "revision": "fbf8c6fefc0c7edd65645fbf064ce7432cdbb5d2",
+    "sha256": "sha256:d189cc05b07765196dc53e7e76f22d76c6a951ea7ff9e7662dfb07ebc48c24e1",
+    "task": "GL-LIBRARY-RELEASE-FIXTURE-POSITIVE"
+  },
+  "schema": "geolean-local-formal-task/1",
+  "scope": {
+    "bytes": 2456,
+    "path": "release/formal-handoffs/GL-LIBRARY-RELEASE/local-proof-library-selection-scope.json",
+    "revision": "ca260f4447e87820429df95edff344c6668a3091",
+    "sha256": "sha256:5f07a5a33c7a4b52d141e6fb865f29a33153ccc3ddb85e8ed62848a55101576d",
+    "task": "GL-LIBRARY-RELEASE-SCOPE"
+  },
+  "status": "ONE_FIELD_LAKE_TARGET_CONTROL_VERIFIED",
+  "task": "GL-LIBRARY-RELEASE-FIXTURE-NEGATIVE"
+}
