@@ -1,0 +1,88 @@
+{
+  "application_boundary": "A separately measured report selector admits the changed document. The chosen flow tube leaves the selected branch while the favorable reported material endpoints stay fixed.",
+  "audit_log_sha256": "sha256:6afb769e6cef214d25c5a0dfe7e513da172806bceb6f139babc2271b46bb33f7",
+  "audit_stdout": "GeoLean.Oil.R04.FlowStrengthResponseFixture.Outcome.rejected\n  (GeoLean.Oil.R04.FlowStrengthResponse.Failure.tubeOutsideBranch)\n",
+  "baseline_fixture": {
+    "path": "release/formal-handoffs/GL-PILOT-OIL-R04/local-flow-strength-response-fixture-positive.json",
+    "revision": "ef8e8e779b4dabd553b99c8cb0939168090ced4f",
+    "sha256": "sha256:f1e56fa9512bd23e35671a713acb808cd97978b93b1e0c2e8cb3d712374e43a9",
+    "task": "GL-PILOT-OIL-R04-FIXTURE-POSITIVE"
+  },
+  "candidate": "46895d5717f786c9c9bd9009eee055ecf43b6b1d",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-o",
+    "PRIVATE_OUT/Rejected.olean",
+    "release/formal-handoffs/GL-PILOT-OIL-R04/fixtures/RejectFlowTubeOutsideLaw.lean"
+  ],
+  "depends_on": [
+    "GL-PILOT-OIL-R04-SCOPE"
+  ],
+  "fixture": "release/formal-handoffs/GL-PILOT-OIL-R04/fixtures/RejectFlowTubeOutsideLaw.lean",
+  "negative_contrast": {
+    "all_other_bytes_preserved": true,
+    "field": "coupled_runs.runs.flow.reaction_tube[0][1]",
+    "original": "9/20",
+    "original_digest": "sha256:c5a8317f47038a3a6831be5778fd7caddfb493d0594673d9d806a4b1550e6c59",
+    "selected_branch_upper": "9/10",
+    "unchanged_favorable_strength_response_pa": [
+      "-16/1",
+      "-8/1"
+    ],
+    "variant": "19/20",
+    "variant_digest": "sha256:7db9caffae8522d6cc264509b22c61f5798b06bb2d00d4f8377d1a1a9b3ce915",
+    "variant_within_overall_extent_domain": true
+  },
+  "object_sha256": "sha256:416b092de8a9c1f99d0389aa9865dd841084c030a148a27a39881d531d422256",
+  "observed_exit": 0,
+  "originals": {
+    "release/formal-handoffs/GL-PILOT-OIL-R04/fixtures/FlowStrengthResponseFixture.lean": {
+      "bytes": 2028,
+      "sha256": "sha256:2954c6060ab9ef241c68b424ec7015051aa1bbcdaa7a87a1f4d0848b9d6c00bb"
+    },
+    "release/formal-handoffs/GL-PILOT-OIL-R04/fixtures/RejectFlowTubeOutsideLaw.lean": {
+      "bytes": 634,
+      "sha256": "sha256:0a19a2ff1271e0ea3e25831eaf4566b1b84cd4fdd3c7df73c3b36349a9777a56"
+    },
+    "release/formal-handoffs/GL-PILOT-OIL-R04/fixtures/chart.json": {
+      "bytes": 305,
+      "sha256": "sha256:0bea2225c1a6d0c3c6f5e290a54c028bd94e1107a5fa0ea0ced92f73d7a23af0"
+    },
+    "release/formal-handoffs/GL-PILOT-OIL-R04/fixtures/law.json": {
+      "bytes": 842,
+      "sha256": "sha256:f957f4bbfc064388d1953fff70d9be6a2507545721c360c7f7c69e193a7268a7"
+    },
+    "release/formal-handoffs/GL-PILOT-OIL-R04/fixtures/protocol.json": {
+      "bytes": 817,
+      "sha256": "sha256:eb1776d021d4c0c46eae7ad7ad99303db3795adbff0e051d9b47ae5453eb3317"
+    },
+    "release/formal-handoffs/GL-PILOT-OIL-R04/fixtures/report-tube-outside-domain.json": {
+      "bytes": 9335,
+      "sha256": "sha256:7db9caffae8522d6cc264509b22c61f5798b06bb2d00d4f8377d1a1a9b3ce915"
+    },
+    "release/formal-handoffs/GL-PILOT-OIL-R04/fixtures/report.json": {
+      "bytes": 9334,
+      "sha256": "sha256:c5a8317f47038a3a6831be5778fd7caddfb493d0594673d9d806a4b1550e6c59"
+    },
+    "release/formal-handoffs/GL-PILOT-OIL-R04/fixtures/request.json": {
+      "bytes": 742,
+      "sha256": "sha256:e09be725b7e434a883aba75e7107c8a74326a8518df387d2858cc31c4add1ba8"
+    }
+  },
+  "schema": "geolean-local-formal-task/1",
+  "scope": {
+    "path": "release/formal-handoffs/GL-PILOT-OIL-R04/local-flow-strength-response-scope.json",
+    "revision": "cbb1fdb314af872c5b4562d3344b2aaafd59df27",
+    "sha256": "sha256:77c467887d1ce71159046d64d11c3d311f03cd4b3279ceaf7dd29f22fd6782b1",
+    "task": "GL-PILOT-OIL-R04-SCOPE"
+  },
+  "status": "EXACT_FLOW_TUBE_ESCAPE_REFUSED",
+  "support_object_sha256": "sha256:2739208f7234ee888a441b645ebc0460c582393b69879c35d51cbfa58aa411b0",
+  "task": "GL-PILOT-OIL-R04-FIXTURE-NEGATIVE",
+  "typed_refusal": "tubeOutsideBranch"
+}
