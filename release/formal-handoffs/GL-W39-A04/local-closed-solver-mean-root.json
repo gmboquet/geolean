@@ -1,0 +1,107 @@
+{
+  "base_revision": "0b4a77939cddffd307739ac84357b1e1673ab415",
+  "checked_statement": [
+    "The admitted program and separate request retain their exact byte grammar and resource limits.",
+    "The request index selects the specified original root. The checked root has exactly the selected reference and the requested solver-and-mean conjunction, with empty assumptions.",
+    "The selected provider confirms the original packet digest and all generated preimages. The full inventory has the original entry count and successfully builds all inventoried nodes.",
+    "The selected solver denotation and mean coverage follow under the premises built into their scientific atoms."
+  ],
+  "compiled_proof": {
+    "build_command": "lake build +GeoLean.Language.ProofProgram",
+    "diagnostics_sha256": "sha256:c185394b1cf26c81b6a83baf8f47291d38bf5b36e872ee5e6032485cc71c10da",
+    "named_axioms": {
+      "GeoLean.Language.ProofProgram.closed_solver_mean_root": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Proof.Replay.Checked.rebound_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Proof.Source.selectRoot_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Wire.Graph.hashRequests_iff": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:14f58cf900be96296afa2e6a44c84d9a02780470fe5c33ae54e1b4a444b248e3"
+  },
+  "compiler_environment": {
+    "bundle_inventory_verification": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    },
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "selected_imports": {
+      "GeoLean.Proof.Program": {
+        "object_sha256": "sha256:93fa430a7c89c3b8b184c7fd3fd9ff43c4dc5d61d9ac7e668dd52843acd4f174",
+        "source_sha256": "sha256:31316e3e17497abf0fd085b577cc25418021bbc6f831b504305910722f4dbc61"
+      },
+      "GeoLean.Proof.Replay": {
+        "object_sha256": "sha256:aaf715abfe1f0c28dccc55af299a238bd3f5434a973f1d8fe20e7a0323f36637",
+        "source_sha256": "sha256:050c09d77444ea6b9f483a423e837119fa8c3ff4b30c8d1095092f7e1aca2220"
+      },
+      "GeoLean.Proof.Source": {
+        "object_sha256": "sha256:6200f609fe39449872142852162b4ce7b69996023b9f7d5ea55440cc5923d673",
+        "source_sha256": "sha256:86819bcbfaa34200206db626144dd5d5b03acda2f7afee3f89ec2124800c7442"
+      },
+      "GeoLean.Statistics.BoundedIIDSource": {
+        "object_sha256": "sha256:8f17c5b5614e584e3d4ef36f6b3ed2095352624a719c33479584e8eb5a64eb45",
+        "source_sha256": "sha256:ec42bb0fc3f6960b75a9ee7451e4fab6ea728f331128d8f5c5258dc21d4d9f41"
+      },
+      "GeoLean.Wire.Graph.ReferenceBinding": {
+        "object_sha256": "sha256:af52255f6ab66856cbdcc788e92688a8a5584c74d38968acf413518f4e2f846c",
+        "source_sha256": "sha256:c60b263857378e72ded1cfb0ef9d0ccb08a41e3a1de8e8b594278aa928382f8e"
+      }
+    }
+  },
+  "depends_on": [
+    "GL-W39-A04-SCOPE"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "next_tasks": [
+    "GL-W39-A04-FIXTURE-POSITIVE",
+    "GL-W39-A04-FIXTURE-NEGATIVE"
+  ],
+  "remaining": [
+    "The installed request, proof program, original leaves and independently verified SHA-256 provider must be selected together for the current candidate.",
+    "The numerical and statistical claims retain their model and sampling premises. Their adoption and installed acceptance belong to the consumer."
+  ],
+  "scope_evidence": {
+    "path": "release/formal-handoffs/GL-W39-A04/local-composed-root-scope.json",
+    "sha256": "sha256:ad94ab26d81e4ffefe6c44e8ddb1c973d3a23dc30303a85cfa72ec3671844fa7"
+  },
+  "source": {
+    "path": "lean/GeoLean/Language/ProofProgram.lean",
+    "sha256": "sha256:4ac34e937ff563ee909865016d969061f049f01394e139e8c4029a66257eafc9"
+  },
+  "task": "GL-W39-A04-CHANGE-01",
+  "theorem": "GeoLean.Language.ProofProgram.closed_solver_mean_root"
+}
