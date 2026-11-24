@@ -1,0 +1,97 @@
+{
+  "candidate_revision": "74ad6b1be1ca155cf891d3f6e425e0c1e1906d5e",
+  "command": "Prepend OUTPUT/original to the pinned Lake LEAN_PATH and run lean -j 1 --tstack=65536 -M 8192 -o OUTPUT/translated/RemappedStockFixtureNegative.olean tests/lean/support/river_formation_r04_remapped_stock/RemappedStockFixtureNegative.lean",
+  "depends_on": [
+    "GL-PILOT-RIVER_FORMATION-R04-REPLAY-POSITIVE",
+    "GL-PILOT-RIVER_FORMATION-R04-FIXTURE-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "toolchain": "leanprover/lean4:v4.24.0"
+  },
+  "exit_code": 0,
+  "fixture": {
+    "bytes": 2500,
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R04/local-remapped-stock-negative-fixture.json",
+    "sha256": "sha256:3203c37d0d34d486c7978bc53029c21b5d22538427d82cc6273abc1699d1ed1b"
+  },
+  "fixture_object": {
+    "artifact": "RemappedStockFixtureNegative.olean",
+    "bytes": 90520,
+    "sha256": "sha256:b83972565354fc802575fe26aa8df537949ee53f3ed7946b5eaf1a806eed9ebb"
+  },
+  "format": "geolean-local-river-formation-r04-remapped-stock-replay/1",
+  "log": {
+    "artifact": "replay-negative.log",
+    "bytes": 407,
+    "sha256": "sha256:4f4cae3a134f480b803d8f82f26164374e63c219bd256142ed35fad8cc34c2d0"
+  },
+  "named_axioms": {
+    "GeoLean.RemappedStockFixture.registered_receiver_without_eligibility_refused_on_reselection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.RemappedStockFixture.unchanged_boundaries_and_combined_balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.RemappedStockFixture.unsupported_overlap_refused": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "observed": {
+    "accepted_under_original": false,
+    "accepted_under_reselection": false,
+    "changed_coordinate": {
+      "donor": "old-west",
+      "field": "receiver",
+      "new": "new-east",
+      "old": "new-west",
+      "role": "allocationMasses",
+      "slot": 0
+    },
+    "changed_fixture": {
+      "bytes": 616,
+      "path": "tests/fixtures/river_formation_r04_remapped_stock/unsupported-overlap-v1.json",
+      "sha256": "sha256:704135526dc7b0438265903e19dbf27e0b623283c5b0f1dd41b4c986443f2134"
+    },
+    "failed_obligation": "The changed allocation receiver is registered but ineligible for this donor. The substituted report recomputes with a zero aggregate but the selected overlap roster still refuses the allocation.",
+    "receiver_eligible_for_donor": false,
+    "receiver_registered": true,
+    "recomputed_combined_residual_kg": 0,
+    "recomputed_receiver_residuals_kg": [
+      7,
+      -7
+    ],
+    "same_receivers_donor_stocks_and_routes": true
+  },
+  "positive": {
+    "bytes": 13428,
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R04/local-remapped-stock-positive-replay.json",
+    "sha256": "sha256:765fe5b795850a3bab5c55b87ba7574c5d0da36ac385ec799a8188cfa1385027"
+  },
+  "readiness": {
+    "bytes": 4963,
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R04/local-remapped-stock-readiness.json",
+    "sha256": "sha256:92822cae1ab171e31c8be75c75370680f34e1b89ebb02d48de85af5e05f359ea"
+  },
+  "selected_originals": {
+    "bytes": 2525,
+    "path": "tests/fixtures/river_formation_r04_remapped_stock/transition-v1.json",
+    "sha256": "sha256:5fe36887d7b412556b2d4b8ca4eba7bda9030fb68a08f2ca3afa6163574190fa"
+  },
+  "source_module": {
+    "artifact": "RemappedStock.olean",
+    "bytes": 1016032,
+    "sha256": "sha256:4438e1a4eff2dca1f9462093b6b5a077dbb67beb8cb2b3d77866c5637ebbe0fc"
+  },
+  "task": "GL-PILOT-RIVER_FORMATION-R04-REPLAY-NEGATIVE"
+}
