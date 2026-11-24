@@ -607,6 +607,115 @@
     "source_revision": "3bba374cd04473c64e6c6b475cd85f3fd9ff2e94",
     "task": "GL-W38-E2E01-CHANGE-23"
   },
+  "local_original_shared_model_time_law": {
+    "archive_replay": {
+      "command": "python3 -B tools/replay_e2e_shared_age_registration.py --lake LAKE --destination OUTPUT --seconds 360",
+      "confirmed": [
+        "The original 950 BP atom produces the selected calibration pair (1/8, 3/8).",
+        "All supported pairs preserve the original model-time gap of 1/4.",
+        "Moving only the second acquisition by 1/1600 has zero joint mass."
+      ],
+      "fixture": {
+        "audit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "declaration": "RegisteredAgeDeclaration.originalCalibrationReadingsSharedShift",
+        "object_sha256": "sha256:3d1a7052b27bbd387d8ba65e5d556756bc3ce0c050f7285c27ade9ca7a6e0e22",
+        "source_sha256": "sha256:55b3340cd961a766434d9e61f8350d24eb172bd556f16589cd0fcedd32c56848"
+      },
+      "inputs": {
+        "AFFINE_SHA": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3",
+        "ALIGNMENT_SHA": "sha256:bcd39ec20e88e865a78dfe7d303c724a90f894405412ee54d8c13ff35aabcf99",
+        "CHRONOLOGY_SHA": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8",
+        "FORCING_SHA": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1",
+        "READOUT_SHA": "sha256:b60a5691490f0724151e1cf3689c1788535fa12a0c2b3ba09dfc06095cba5f5d",
+        "protocol": "sha256:fa3eeb56756f179f8b530f67c7ee6ca8c7850244a6bf936bcdbd3041deaf8d04"
+      },
+      "replayed_declarations": 18,
+      "report_sha256": "sha256:361c2476a1d756c524242d734319e6401cfe73f0e615a862227d4375a2dfc939"
+    },
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-13",
+      "GL-W38-E2E01-CHANGE-17",
+      "GL-W38-E2E01-CHANGE-23"
+    ],
+    "matched_w04_handoff": {
+      "matching_imports": 9,
+      "sha256": "sha256:e9514be68e477eeb487fa6fc9ecbf984314d157e8aaae9946252aea78ea8e85f",
+      "source": "release/formal-handoffs/GL-W04-A01/typed-symbol-handoff.json"
+    },
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "public_axiom_audit": {
+      "added_declarations": {
+        "GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.ProductAgeAxis.sharedModelTimePMF_support": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.registeredProductAgeGroups_readingTimes": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Dynamics.ForcedSharedAgeSupport.FittedReadouts.registeredProductAgeGroups_sharedModelTimeLaw": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Dynamics.ForcedSharedAgeSupport.Group.modelTimeAtBPAgeReal_atAge": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "command": "lake env lean -j 1 --tstack=65536 -o OUTPUT/AxiomAudit.olean tests/lean/AxiomAudit.lean",
+      "declarations": 678,
+      "diagnostics_sha256": "sha256:7d55a35e0d92a040da05e48fb1568f5620aaa1f6cf740d8b0457a937db7565e9",
+      "object_sha256": "sha256:bd4978d8d9b46599e6dd20b6da81eb14f75487bd58c6798d3915dbe8056cd496"
+    },
+    "remaining": [
+      "Bind the exact candidate, archived alignment and scientific context through the published study.",
+      "Supply the selected physical field and mesh interpretation.",
+      "Replay the installed SciCert consumer under independently approved candidate and inputs."
+    ],
+    "scope": "The exact original finite BP age draw is transported jointly through the registered model clocks. The exact reading time roster is preserved from the original readouts and each marginal comes from the same original age law.",
+    "source_and_original_sha256": {
+      "lean/GeoLean/Dynamics/ForcedSharedAgeSupport.lean": "sha256:eb5f4be6dbe8681da8341850d1ca862372381131f3a300ff121380bde251c575",
+      "lean/GeoLean/Statistics/E2EChronologyObservations.lean": "sha256:0dd0757bedddd87bd67327438360e9f1ef13f7356b5ae26c86da355ef2aea745",
+      "tests/fixtures/e2e_observations/affine_observations.csv": "sha256:b60a5691490f0724151e1cf3689c1788535fa12a0c2b3ba09dfc06095cba5f5d",
+      "tests/fixtures/e2e_observations/chronology.csv": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8",
+      "tests/fixtures/e2e_shared_age/alignment.json": "sha256:bcd39ec20e88e865a78dfe7d303c724a90f894405412ee54d8c13ff35aabcf99",
+      "tests/lean/AxiomAudit.lean": "sha256:c190d5da9f1d38fe30aee4ae9aea52f44830734c335f200ab71644288f1ad50a",
+      "tests/lean/support/RegisteredAgeDeclaration.lean.in": "sha256:7c569935965db068005e6b09d570bdc383f4294f21e2a828a0beed4cf0a55e46",
+      "tools/replay_e2e_shared_age_registration.py": "sha256:e577fdaf2eda1c9a8673e09cc8d1c879c430f43945db0f0cf12cd2dbfdb75cce"
+    },
+    "source_revision": "0ce6699c81dd66bf2b71ced8f04fcfe4a715cd1e",
+    "task": "GL-W38-E2E01-CHANGE-24"
+  },
   "original_canonical_chronology_target": {
     "audit": {
       "GeoLean.Statistics.E2EChronologyObservations.EpochFrame.DateCoordinates.canonical_support": {
