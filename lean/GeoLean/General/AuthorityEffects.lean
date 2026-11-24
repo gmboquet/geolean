@@ -338,14 +338,41 @@ inductive Identification (Value : Type*) where
   | partiallyIdentified (set : IdentifiedSet Value)
   | point (value : Value) (theoremWarrant : String)
 
+/-- Interpret an identification conclusion against the values realized by its declared models. -/
+def Identification.Valid {Value : Type*} (conclusion : Identification Value)
+    (supported : Value → Prop) : Prop :=
+  match conclusion with
+  | .unresolved => True
+  | .partiallyIdentified set => ∀ value, set.values value ↔ supported value
+  | .point value _ => supported value ∧ ∀ other, supported other → other = value
+
+theorem Identification.point_valid_iff {Value : Type*} {supported : Value → Prop}
+    {value : Value} {theoremWarrant : String} :
+    (Identification.point value theoremWarrant).Valid supported ↔
+      supported value ∧ (∀ other, supported other → other = value) :=
+  Iff.rfl
+
+/-- Distinct supported values require an exact set conclusion or an unresolved result. -/
+theorem Identification.nonunique_requires_set_or_unresolved {Value : Type*}
+    {conclusion : Identification Value} {supported : Value → Prop} {first second : Value}
+    (valid : conclusion.Valid supported) (firstSupported : supported first)
+    (secondSupported : supported second) (distinct : first ≠ second) :
+    conclusion = .unresolved ∨ ∃ set : IdentifiedSet Value, conclusion = .partiallyIdentified set := by
+  cases conclusion with
+  | unresolved => exact Or.inl rfl
+  | partiallyIdentified set => exact Or.inr ⟨set, rfl⟩
+  | point value theoremWarrant =>
+    have unique := (Identification.point_valid_iff.mp valid).2
+    exact False.elim (distinct ((unique first firstSupported).trans (unique second secondSupported).symm))
+
 structure ObservationalCausalPoint (Value : Type*) where
   identification : Identification Value
   interventionWarrant : String
   designWarrant : String
   point : ∃ value theoremWarrant, identification = .point value theoremWarrant
 
-/-- A causal point conclusion carries an actual point-identification witness,
-not merely a successful observational fit. -/
+/-- A causal point record carries a point-shaped conclusion. `Identification.Valid` relates
+that conclusion to the supported values. -/
 theorem causal_point_is_identified {Value : Type*} (causal : ObservationalCausalPoint Value) :
     ∃ value theoremWarrant, causal.identification = .point value theoremWarrant :=
   causal.point
@@ -356,6 +383,8 @@ theorem causal_point_is_identified {Value : Type*} (causal : ObservationalCausal
 #print axioms ProfileAdmission.check_preserves_origin
 #print axioms ProfileAdmission.bindProofConsumer_accepts
 #print axioms ProfileAdmission.admitPilotMethod_accepts
+#print axioms Identification.point_valid_iff
+#print axioms Identification.nonunique_requires_set_or_unresolved
 #print axioms causal_point_is_identified
 #print axioms ForecastChronology.check_accepts
 #print axioms ForecastChronology.check_source
