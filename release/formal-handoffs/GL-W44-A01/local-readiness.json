@@ -98,6 +98,11 @@
   "replay_prerequisite_audits": {
     "GL-W11-A01-AUDIT": {
       "declaration": "GeoLean.Analysis.certified_enclosed_mean",
+      "declaration_source": {
+        "bytes": 4839,
+        "path": "lean/GeoLean/BoundedMean.lean",
+        "sha256": "sha256:ef695c07b128921de0ed67cd739b55b133b090f3d6304938c82e3ba39b6b4b3d"
+      },
       "record": {
         "bytes": 64025,
         "path": "release/formal-handoffs/GL-W11-A01/bounded-mean-handoff.json",
