@@ -1,0 +1,1 @@
+{"cell_mean_depth_m":{"channel":["1/2","1/2"]},"format":"scicert-flood-wet-dry-survey/1","frame":"synthetic-meter-grid","inundated_area_m2":["2/1","2/1"],"mesh_sha256":"sha256:7cd298f9863bf2503d7a429790f87ce80cefffd9c557b7c91d2c8610fd73fa9f","time_epoch":"synthetic-event-relative","time_s":"10/1","vertical_datum":"synthetic-vertical-datum","wet_depth_m":"1/10"}
