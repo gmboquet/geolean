@@ -1,0 +1,81 @@
+{
+  "base_revision": "3c6a1c301a6beb587ea5d9f5f0512ab6affd8ea4",
+  "continuation": {
+    "action": "Expose the exact witnessed-procedure correspondence and conditional transfer to the independently supplied acquisition law. Reuse statistical and recorder evidence and retain unavailable slots.",
+    "build_command": "lake build +GeoLean.RecordedRun",
+    "depends_on": [
+      "GL-W49-A03-SCOPE"
+    ],
+    "expected": "Compile the named theorem and preserve its separate independent acquisition-law premise. Follow with the original signed fixture and the paired foreign-procedure control.",
+    "source": "lean/GeoLean/RecordedRun.lean",
+    "task": "GL-W49-A03-CHANGE-01"
+  },
+  "depends_on": [],
+  "fixture_selection": {
+    "construction": "Prepare the fixed signed synthetic fixture with make_inputs and statistics=True, then select its measured originals using tools/replay_witnessed_campaign.py prepare_originals.",
+    "expected_counts": {
+      "first_history": 128,
+      "second_history": 127,
+      "unavailable": 1
+    },
+    "expected_model_conditional_coverage_lower_bound": "19/20",
+    "expected_slots": 256,
+    "host_original_sha256": {
+      "ledger": "sha256:b86ebe7617744a07aecbfdecaeb587787db98c02d0042c0c9204373235b11191",
+      "outcomes": "sha256:b8a7dcbc0565ef3b119becbf165af426c9079d621eca52dedd93ec170841c838",
+      "procedure": "sha256:267c4213bd2ebacc582b90660ec1bd48822d02673d77ea0a337169bc0273854f",
+      "report": "sha256:ff958c839d9f4e474c9525c545df1618c27e7c4c95f63c4f3ed22812a7c417c5"
+    },
+    "observed_unavailable_slots": 1,
+    "paired_control": "Change only procedure_sha256 in the prepared synthetic acquisition request while retaining the selected pins, procedure and publication. Expect native refusal at the witness stage. This exercises the native identity guard on the already prepared fixture.",
+    "path": "tests/test_witnessed_campaign_replay.py",
+    "prepared_lean_input_sha256": {
+      "execution": "sha256:583e7d1b6e139f421b1b4974ecffd07217f0b429458f76ccb2c70625221a4a2b",
+      "outcomes": "sha256:b8a7dcbc0565ef3b119becbf165af426c9079d621eca52dedd93ec170841c838",
+      "procedure": "sha256:267c4213bd2ebacc582b90660ec1bd48822d02673d77ea0a337169bc0273854f",
+      "projection": "sha256:7e3771b0b35d7cee5aecf76321def9b463ef60da508150ed966fbe9172c63ed9",
+      "request": "sha256:87c86d323312a59930a629ff1d521c3cf38f3c291ba616d1d601d474daa79303",
+      "statistics": "sha256:2e55da6b743b634ba7fd615cb40cdfa9910676bed10a9adbec649ef1ff7e3126",
+      "transcript": "sha256:67749d45ffe0a295147e9ea4deef8f87ce91429aaa2ba686c24ba531163f5927"
+    },
+    "prior_scoped_replay": "release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-witnessed-statistics.json",
+    "procedure_identity": "sha256:267c4213bd2ebacc582b90660ec1bd48822d02673d77ea0a337169bc0273854f",
+    "request_identity": "sha256:87c86d323312a59930a629ff1d521c3cf38f3c291ba616d1d601d474daa79303"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "input_contract": {
+    "law": "scicert-e2e-controlled-statistical-law/0.5",
+    "procedure": "scicert-e2e-controlled-statistical-procedure/0.5",
+    "procedure_identity": "The host measures the exact procedure file and derives the SHA-256 of its canonical serialization. The original acquisition request and statistical publication must both carry the derived procedure identity.",
+    "publication": "scicert-e2e-controlled-statistical-result/0.1",
+    "word_plan": "scicert-confirmation-word-origin-plan/1",
+    "word_request": "scicert-confirmation-word-origin-request/1",
+    "word_transcript": "scicert-confirmation-word-origin-transcript/1"
+  },
+  "proposition": {
+    "name": "GeoLean.RecordedRun.witnessed_coverage_matches_selected_acquisition",
+    "proof_inputs": [
+      "GeoLean.RecordedRun.ConfirmationWords.Evidence.original_documents",
+      "GeoLean.Statistics.SharedHistoryCoverage.replayWitnessedStatistics_sound",
+      "GeoLean.Statistics.SharedHistoryCoverage.StatisticalEvidence.observed_tally",
+      "GeoLean.Statistics.SharedHistoryCoverage.StatisticalEvidence.conditional_coverage"
+    ],
+    "statement": "An accepted replayWitnessedStatistics links the original acquisition request, ordered confirmation slots and witnessed word trace to the same host-measured procedure identity as the statistical publication and derives the fitted design from the original procedure bytes. Under independently supplied equality between the selected acquisition law and the certificate's product uniform word measure over those slots, the existing conditional coverage conclusion applies to that acquisition law with the retained posterior, reference and retention premises.",
+    "status": "selected for CHANGE-01"
+  },
+  "remaining_premises": [
+    "SciCert's recorder and acquisition owners must provide the authentic current sealed roster, frozen procedure and law bytes, corresponding signed request and transcript, and approved statistical certificate for the same exact candidate.",
+    "The acquisition reviewer must establish the current law's correspondence to the certificate's product uniform word measure. A matching transcript and finite roster establish the retained observations within the declared scope. External completeness and sampler independence remain separate premises."
+  ],
+  "scope": "Link the witnessed acquisition request and its registered confirmation slots to the procedure and word law used by the mathematical certificate. Preserve the declared roster boundary and the independent authority needed for the acquisition law.",
+  "source": "lean/GeoLean/RecordedRun.lean",
+  "source_sha256": {
+    "lean/GeoLean/RecordedRun.lean": "sha256:17ca5cac5141462ff655587a466b484818d62989a195aaaf6502c761af9bd038",
+    "lean/GeoLean/RecordedRun/ConfirmationWords.lean": "sha256:457b0a92cdf85cffe1447b97b90e134770af8cf4d8c2ea43f28966632b5b5bf0",
+    "lean/GeoLean/Statistics/SharedHistoryCoverage.lean": "sha256:481ef450bf026b0efea0a2291404ca7d6f4c982b835962d8427276b0102021dd",
+    "release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-witnessed-statistics.json": "sha256:3b1ac9bdb8d4c236d424ca4f564548604346a14813ff92804a4feb427d2e0c8a",
+    "tests/test_witnessed_campaign_replay.py": "sha256:322ef2ec8f5a5bda20212c3bf1e3a5b8e681a69d292df3f06353229c01304a41",
+    "tools/replay_witnessed_campaign.py": "sha256:9f92453e7e832f1acf517e08bbb508d3323b4d4c39d08cc126daddbd68036934"
+  },
+  "task": "GL-W49-A03-SCOPE"
+}
