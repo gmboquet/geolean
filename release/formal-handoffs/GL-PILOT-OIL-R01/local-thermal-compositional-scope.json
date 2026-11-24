@@ -1,0 +1,124 @@
+{
+  "canonical_targets": [
+    "phase_rates_composition",
+    "pressure_temperature",
+    "breakthrough"
+  ],
+  "depends_on": [],
+  "format": "geolean-oil-r01-thermal-compositional-scope/1",
+  "local_fixture_contract": "geolean-oil-r01-thermal-compositional-scope/1",
+  "owning_module": "lean/GeoLean/Oil/R01/ThermalCompositionalBalance.lean",
+  "planned_proof_targets": [
+    "GeoLean.Oil.R01.ThermalCompositionalBalance.Packet.components_sum_to_moles",
+    "GeoLean.Oil.R01.ThermalCompositionalBalance.Window.component_residuals_sum",
+    "GeoLean.Oil.R01.ThermalCompositionalBalance.Window.energy_residuals_sum",
+    "GeoLean.Oil.R01.ThermalCompositionalBalance.Checked.exact_balance"
+  ],
+  "proof_obligation": "Verify each phase composition sums to one, allocate total phase moles across components, and keep per-cell component and energy balance separate. Post the same internal advective and conductive transfers with opposite signs before computing the external residual.",
+  "regime": "multiphase_compositional_and_thermal",
+  "registered_scoped_upstream_audits": [
+    {
+      "bytes": 8815,
+      "path": "release/formal-handoffs/GL-W38-PIL01/local-forecast-chronology-audit.json",
+      "revision": "6a5ccd39bb218de4d66df7b63776afe8a27cc912",
+      "sha256": "sha256:a7c5f1d21710511c620b4ed42176ebbdd4b830ddf9831007627cbb67b25cb309"
+    },
+    {
+      "bytes": 47724,
+      "path": "release/formal-handoffs/GL-W48-PIL01/local-r03-survey-graph-audit.json",
+      "revision": "5278685f0806cef4317330973a7c62d58d486138",
+      "sha256": "sha256:949481561ffd2c59defd3845b24231a8cbc266dc8c7e44123116ca3f4115426b"
+    },
+    {
+      "bytes": 31873,
+      "path": "release/formal-handoffs/GL-W51-PIL01/local-hydraulic-witness-audit.json",
+      "revision": "3c4c0a5876adae142e2d3444798a08159c6524fe",
+      "sha256": "sha256:bf8ecf3d2489a9d4c2be6e79b82b2f185b5fcc77e7849586f57eb1c5d214445a"
+    }
+  ],
+  "remaining_premises": [
+    "Case owners must provide the adopted R01 compositional and thermal equations, solution strategy, chart and mesh, thermodynamic property and enthalpy reference, well controls, exact numerical witness and observation dependency.",
+    "Authentic source identities, calibrated physical transfer/pressure/temperature bounds, nonlinear closure, time-resolved breakthrough and independent field evidence remain explicit later premises.",
+    "The installed proof request and original witness must select the actual model, source data and applicable numerical endpoints under the three compatible GeoLean handoffs."
+  ],
+  "source_contracts": [
+    {
+      "bytes": 90486,
+      "path": "contracts/formal-task-handoffs.json",
+      "revision": "51274a03983f88b11254809a3ab0818d6a668778",
+      "sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e"
+    },
+    {
+      "bytes": 34150,
+      "path": "scicert/evidence/pilot_cases.py",
+      "revision": "51274a03983f88b11254809a3ab0818d6a668778",
+      "sha256": "sha256:f950d0e7f56ceb2301b52f39fc51d464a54d2790e3158d609444dad8d9cd0020"
+    },
+    {
+      "bytes": 15923,
+      "path": "examples/pilots/oil/data/case.json",
+      "revision": "51274a03983f88b11254809a3ab0818d6a668778",
+      "sha256": "sha256:e0394ed7b5437ec206574dce2bbb7984fcd1132b6b3a7a53a14a9e769e3b0832"
+    },
+    {
+      "bytes": 102690,
+      "path": "contracts/pilot-support.json",
+      "revision": "51274a03983f88b11254809a3ab0818d6a668778",
+      "sha256": "sha256:c2c8f3280835f81d9f7bec80ac9e84b42301e6291663d53b5a36d28fcb06a902"
+    }
+  ],
+  "status": "selected_exact_phase_component_and_thermal_balance",
+  "synthetic_controls": {
+    "negative": {
+      "after": [
+        "1/4",
+        "3/4"
+      ],
+      "before": [
+        "1/2",
+        "1/2"
+      ],
+      "combined_residual_mol": [
+        0,
+        0
+      ],
+      "expected": "component balance refusal",
+      "receiver_residual_mol": [
+        -1,
+        1
+      ],
+      "single_changed_field": "internal liquid composition",
+      "source_residual_mol": [
+        1,
+        -1
+      ]
+    },
+    "positive": {
+      "advected_energy_j": 16,
+      "component_names": [
+        "light",
+        "heavy"
+      ],
+      "component_transfer_mol": [
+        4,
+        2
+      ],
+      "conducted_energy_j": 4,
+      "external_component_delta_mol": [
+        0,
+        0
+      ],
+      "external_energy_delta_j": 8,
+      "internal_moles": [
+        4,
+        2
+      ],
+      "phase_names": [
+        "liquid",
+        "vapour"
+      ]
+    }
+  },
+  "task": "GL-PILOT-OIL-R01-SCOPE",
+  "witness_scope": "One accounting window, two distinct cells and a common registered thermal reference. A selected nonnegative gross phase packet stores its finite component mole fractions and signed molar enthalpy. The adopted model supplies those phase amounts, compositions, enthalpies, well inputs and heat terms."
+}
