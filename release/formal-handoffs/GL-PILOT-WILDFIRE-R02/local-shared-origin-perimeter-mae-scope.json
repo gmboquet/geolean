@@ -1,0 +1,38 @@
+{
+  "schema": "geolean-local-formal-task/1",
+  "task": "GL-PILOT-WILDFIRE-R02-SCOPE",
+  "depends_on": [],
+  "case": "WILDFIRE",
+  "regime_cell": "surface_crown_ground_and_spotting_regimes",
+  "formal_roles": ["arrival_perimeter_intensity", "predictive_uncertainty"],
+  "selected_obligation": "Reopen the host-selected retrospective perimeter request and its two-row result projection. Recover both signed acreage errors from the same persistence origin. Check the frozen tolerance, original error radii, and shared-origin conditional MAE band when the midpoint of the two errors is within the admitted origin-error radius. Prove that a verified adverse threshold decision applies to every simultaneous rational realization of the selected shared-origin and target-error assumptions.",
+  "equation": "Let d1 and d2 be fixed-origin signed area differences, b the shared origin radius, and r the sum of admitted target-side channels. When |(d1+d2)/2| <= b, the two-row MAE is enclosed by [max(0, |d1-d2|/2-r), max(|d1+d2|+2b, |d1-d2|)/2+r]. An additive release offset shared by the origin and both observations cancels from each difference.",
+  "source": "lean/GeoLean/Wildfire/R02/SharedOriginPerimeterMAE.lean",
+  "named_propositions": [
+    "GeoLean.Wildfire.R02.SharedOriginPerimeterMAE.sharedReleaseCancels",
+    "GeoLean.Wildfire.R02.SharedOriginPerimeterMAE.Checked.mae_enclosed",
+    "GeoLean.Wildfire.R02.SharedOriginPerimeterMAE.Checked.rejected_sound"
+  ],
+  "wire_contracts": [
+    "scicert-wildfire-perimeter-request/2",
+    "scicert-wildfire-perimeter-result/2 with the retrospective workflow result envelope",
+    "shared-release-offset-and-reused-baseline-error/v1"
+  ],
+  "interface_revision": "51274a03983f88b11254809a3ab0818d6a668778",
+  "source_contract_sha256": {
+    "examples/pilots/wildfire/data/case.json": "sha256:41835b292b8973ba84d9c6e29251b94072a7d3aa4c1aefcc6ce9876e425117e9",
+    "contracts/pilot-support.json": "sha256:c2c8f3280835f81d9f7bec80ac9e84b42301e6291663d53b5a36d28fcb06a902",
+    "scicert/evidence/wildfire_observations.py": "sha256:e67f90178f19c086fe034085274757900e896de794d8c10d39b4ffa97ba935d6",
+    "scicert/evidence/pilot_error_bands.py": "sha256:90d90896b0aabc086dd7570ac775ffe560983ff4b76af7c66a7872a8235d2bfd"
+  },
+  "fixture_plan": {
+    "positive": "Use two synthetic comparison rows with signed errors -6 and +2 GIS acres, a shared origin radius of 3, combined target error radius 1, and tolerance 2. Retain the nominal MAE of 4 and the conditional adverse bound [3,6].",
+    "negative": "Replace only the reported common-origin lower MAE bound with zero, the value that independent per-row origin offsets could suggest in this construction. Give the changed report its own synthetic pin. Require the verifier to refuse the changed original."
+  },
+  "remaining_premises": [
+    "The pinned case is proposed. This is a retrospective fixed-origin area comparison only, with the exact two original-shape rows and an in-range midpoint. No genuine original observation attachment is used by the local fixture.",
+    "Host authority authenticates the agency catalog/layer/source digests, exact published acquisition selection, retained timestamp/decimal projection, provenance of the fixed persistence source and the result bytes. The local checker does not open agency files.",
+    "The declared uncertainty radii, shared origin error, simultaneous additive model and measurement coverage need independent physical justification.",
+    "Whole-fire and cross-regime spread, arrival/intensity, heat/fuel, field uncertainty coverage, adopted original assets and installed candidate handoff remain separate."
+  ]
+}
