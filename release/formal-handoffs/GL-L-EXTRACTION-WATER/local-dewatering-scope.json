@@ -1,0 +1,33 @@
+{
+  "format": "geolean-local-extraction-dewatering-scope/1",
+  "task": "GL-L-EXTRACTION-WATER-SCOPE",
+  "source": "lean/GeoLean/Coupling/ExtractionDewatering.lean",
+  "module": "GeoLean.Coupling.ExtractionDewatering",
+  "contract": {
+    "formal_task_manifest_sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e",
+    "inspected_scicert_revision": "51274a03983f88b11254809a3ab0818d6a668778",
+    "request": "scicert-extraction-water-intervention-request/1",
+    "intervention_protocol": "scicert-extraction-water-intervention-protocol/1",
+    "producer_output": "scicert-extraction-water-intervention-run/1",
+    "adopted_route": "scicert-extraction-water-dewatering-route/1",
+    "receiver_input": "scicert-extraction-water-dewatering-receiver-input/1",
+    "receiver_output": "scicert-extraction-water-flooding-receiver-ledger/1",
+    "signed_field_release": "scicert-extraction-water-field-release/1",
+    "receiver_execution_review": "scicert-extraction-water-field-review/5",
+    "source_to_receiver_contract_sha256": "sha256:2fdc8ddbfda684919720d4e4b352e8bee73f99f79c87335d3685cc2506c6917e",
+    "receiver_reconciliation_contract_sha256": "sha256:ea18af00406f34bb4a1261831b89880c77a477c051a87b0388805eb87dadf8cb",
+    "signed_field_review_contract_sha256": "sha256:ae0689c5df5d4d2934be3371c121448d764ec1fda449fa0864f72fdacf3a3daa"
+  },
+  "obligation": {
+    "name": "GeoLean.Coupling.ExtractionDewatering.Window.external_residual_eq",
+    "support": "Match the exact typed baseline and changed window to one selected intervention, original route, time support, source runs, receiver intakes and measured receiver ledgers. Check the selected source-to-receiver direction and distinct boundary labels.",
+    "formal_obligation": "The combined external water residual equals the sum of local site and receiver residuals minus the directed handoff residual, using window-integrated cubic metres. Bound its absolute value from the three corresponding local radii. With exact matching, an equal additive perturbation of the source dewatering and receiver receipt has zero effect on the original handoff residual.",
+    "paired_scope": "For the same selected window, the changed-minus-baseline drainage minus extraction dewatering equals the change in external receiver input minus its storage change, plus the change in the directed handoff residual minus the change in the receiver residual. Local monitoring retains an unmatched received amount even when the combined external residual is zero."
+  },
+  "remaining": [
+    "Obtain the exact candidate request, adopted operation and route, signed physical source and receiver supports, protocol and measured workload originals for both roles. The inspected formats define the wire contract and the candidate-specific formal request and publication are pending.",
+    "Establish signature, quantity unit and byte-to-projection correspondence, direction and true amount enclosures on the adopted original common window. Shared calibration cancellation requires an independently established common offset.",
+    "Pressure, subsidence, contaminant and carbon observations, operation feedback, independent field acquisition and causal attribution require their own original evidence.",
+    "GL-W43-PIL01 and GL-W44-PIL01 provide scoped local audit prerequisites. Candidate-compatible upstream handoffs remain required for request binding."
+  ]
+}
