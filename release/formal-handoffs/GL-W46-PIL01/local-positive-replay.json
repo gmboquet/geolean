@@ -4,7 +4,7 @@
     "diagnostics": {
       "bytes": 75260,
       "path": "/private/tmp/geolean-w46-pil01-assay.gHSLNa/results/positive-build.log",
-      "sha256": "sha256:df75bebbfd921941973d81045775b5b42ac68880083b77020c5562a6b877a400"
+      "sha256": "sha256:0b04482021f84198e8387999ae031d6daa679eb5a9aad91e13ad10e80cdfa5d5"
     },
     "exit_code": 0,
     "named_axioms": {
@@ -25,7 +25,7 @@
       ]
     }
   },
-  "candidate_revision": "4ce67946b557c6f919207b28939138b4880e5c11",
+  "candidate_revision": "d3d15f682d3739c96d10ca73171fd77d402ace33",
   "depends_on": [
     "GL-W46-PIL01-READY",
     "GL-W46-PIL01-FIXTURE-POSITIVE",
@@ -152,9 +152,9 @@
     }
   },
   "readiness": {
-    "bytes": 5822,
+    "bytes": 6317,
     "path": "release/formal-handoffs/GL-W46-PIL01/local-readiness.json",
-    "sha256": "sha256:f049027a734c81ab1b77957a9be933fbcc499ded46d235f678fa54b69255638d"
+    "sha256": "sha256:6ff41f3a38a29bbfa84b0c9e1a8fb6ad963a86776a4cf7d08dbbe251f4b976a9"
   },
   "scope": "The checked local original is within the conditional concentration threshold. The physical enclosure applies under the adopted affine response and nondetect interval.",
   "scope_role_originals": {
@@ -187,6 +187,14 @@
       "bytes": 80,
       "path": "tests/fixtures/pilot_assay_calibration/support.json",
       "sha256": "sha256:5d6112965a35a4918747d0a845dcca835527639cd75868dea4e6c8f9dfa31172"
+    }
+  },
+  "superseded_positive_replay": {
+    "candidate_revision": "4ce67946b557c6f919207b28939138b4880e5c11",
+    "record": {
+      "bytes": 9296,
+      "path": "release/formal-handoffs/GL-W46-PIL01/local-positive-replay.json",
+      "sha256": "sha256:cf690ff624d8d80444d7752d390adb14756516377305dce710bee88a456f79c8"
     }
   },
   "task": "GL-W46-PIL01-REPLAY-POSITIVE",
