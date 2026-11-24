@@ -1,0 +1,61 @@
+{
+  "build": {
+    "command": "lake --no-cache --rehash --no-ansi build +GeoLean.Historical.E2EIdentificationSource",
+    "compiler": {
+      "bytes": 49968,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "environment_manifest": {
+      "bytes": 9399755,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/manifest.json",
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "exit_code": 0,
+    "log": {
+      "bytes": 195030,
+      "path": "/private/tmp/geolean-e2e-identification-replay.Bol94q/results/source.log",
+      "sha256": "sha256:6379b2df36c99b7688a4b8e94d13b77bbf9a8ec9db885ba178e399983e4b3186"
+    },
+    "named_axioms": {
+      "GeoLean.Historical.E2EIdentificationSource.compatible_histories_preserve_outer_support": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Historical.E2EIdentificationSource.possible_histories_preserve_outer_support": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "bytes": 66000,
+      "path": "/private/tmp/geolean-e2e-identification-replay.Bol94q/project/.lake/build/lib/lean/GeoLean/Historical/E2EIdentificationSource.olean",
+      "sha256": "sha256:fe9260639141f88cf81bde316d53d820a44a9c4e57ac2b3e554f85a228f0e288"
+    }
+  },
+  "depends_on": [
+    "GL-E2E-IDENTIFICATION-SCOPE"
+  ],
+  "format": "geolean-local-proof-source/1",
+  "method": "GeoLean.Historical.E2EIdentificationSource.compatible_histories_preserve_outer_support",
+  "next": "Prepare the two-history registered positive and one-field requested point refusal fixture. The combined original study needs the actual accepted fitted identification document and both approved original inventories.",
+  "observed": "The guard preserves the original first and second history identifiers and returns no point whenever both have checked possible confirmation cells. Genuine compatibility of both histories implies this result through the existing physical FEM and registered-cell soundness theorem.",
+  "scope": {
+    "bytes": 5181,
+    "path": "release/formal-handoffs/GL-E2E-IDENTIFICATION/local-scope.json",
+    "sha256": "sha256:e630c6eff6db456cc74fa4bf2320d3ae82d0b4970806b3d70ba6629a6beccee4"
+  },
+  "source": {
+    "bytes": 1839,
+    "path": "lean/GeoLean/Historical/E2EIdentificationSource.lean",
+    "sha256": "sha256:71964b57642c63201920e5d1a7ee5ae1943887d9cd97f83a56bccc0463302bbe"
+  },
+  "source_import": {
+    "bytes": 20349,
+    "path": "lean/GeoLean/Historical/SharedStudyIdentification.lean",
+    "sha256": "sha256:15bbc2133869171246d61c05bd85e5fe5c9281d98ce4a7f25741427721e85dad"
+  },
+  "task": "GL-E2E-IDENTIFICATION-CHANGE-01"
+}
