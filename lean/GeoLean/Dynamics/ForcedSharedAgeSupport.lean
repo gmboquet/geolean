@@ -2,6 +2,7 @@ import GeoLean.Dynamics.FEMReservoirSampling
 import GeoLean.Dynamics.AffineForcedFlow
 import GeoLean.Statistics.E2EAffineLikelihood
 import GeoLean.Statistics.FiniteFittedLikelihood
+import GeoLean.Wire.Graph.ReferenceNodes
 
 namespace GeoLean.Dynamics.ForcedSharedAgeSupport
 
@@ -10,7 +11,7 @@ open FEMReservoirSampling (physicalOutput physicalOutput_mem)
 open GeoLean.FEM.AnisotropicSource (Packet)
 open GeoLean.Wire GeoLean.Wire.Fields
 open GeoLean.Statistics.E2EChronologyObservations (Roster DateGroup)
-open GeoLean.Statistics.E2EChronologyObservations.EpochFrame (calendarYear)
+open GeoLean.Statistics.E2EChronologyObservations.EpochFrame (calendarYear calendarYearReal calendarYearReal_cast)
 open GeoLean.Statistics.E2EAffineLikelihood (AffineReading)
 
 structure Reading where
@@ -286,6 +287,17 @@ theorem Group.modelTimeAtCalendarReal_cast (g : Group) (reading : Reading) (phys
 theorem Group.modelTimeAtCalendarReal_atAge (g : Group) (reading : Reading) (age : ℕ) :
     g.modelTimeAtCalendarReal reading (calendarYear age : ℝ) = (g.timeAt reading age : ℝ) := by
   rw [modelTimeAtCalendarReal_cast, timeAt_eq_modelTimeAtCalendar]
+
+/-- Apply the registered model clock to the original BP coordinate. -/
+noncomputable def Group.modelTimeAtBPAgeReal (g : Group) (reading : Reading) (age : ℝ) : ℝ :=
+  g.modelTimeAtCalendarReal reading (calendarYearReal age)
+
+theorem Group.modelTimeAtBPAgeReal_atAge (g : Group) (reading : Reading) (age : ℕ) :
+    g.modelTimeAtBPAgeReal reading (age : ℝ) = (g.timeAt reading age : ℝ) := by
+  calc
+    _ = g.modelTimeAtCalendarReal reading (calendarYearReal ((age : ℚ) : ℝ)) := by
+      simp [modelTimeAtBPAgeReal]
+    _ = _ := by rw [calendarYearReal_cast, modelTimeAtCalendarReal_atAge]
 
 theorem Group.calendarAtModelTimeReal_roundTrip (g : Group) (reading : Reading)
     (scale : 0 < g.modelTimePerYear) (physicalYear : ℝ) :
@@ -1760,6 +1772,31 @@ theorem registeredProductAgeGroups_clock {bits identities dates readouts alignme
     obtain ⟨_, decoded⟩ := checked
     exact decodeGroupRows_clock (groupOf := ProductAgeAxis.group) (fun _ _ _ _ => rfl) decoded
 
+theorem registeredProductAgeGroups_readingTimes {bits identities dates readouts alignment axes}
+    (accepted : registeredProductAgeGroups bits identities dates readouts alignment = some axes)
+    {axis : ProductAgeAxis} (selected : axis ∈ axes) :
+    (axis.group.readings.map Reading.nominalTime).Perm
+      ((readouts.filter fun row => row.group == axis.readout).map AffineReading.time) := by
+  cases alignment <;> simp only [registeredProductAgeGroups, reduceCtorEq] at accepted
+  next fields =>
+    simp [Option.bind_eq_some_iff] at accepted
+    obtain ⟨model, _, checked⟩ := accepted
+    cases model <;> simp [Option.bind_eq_some_iff] at checked
+    obtain ⟨_, decoded⟩ := checked
+    simp [decodeGroupRows, Option.bind_eq_some_iff] at decoded
+    obtain ⟨_, _, _, _, _, _, _, rows⟩ := decoded
+    obtain ⟨binding, _, row⟩ := GeoLean.Wire.Graph.forall2_right
+      (GeoLean.Wire.Graph.mapM_some_relation _ rows) selected
+    rcases binding with ⟨name, readout, reference⟩
+    simp [decodeGroupRow, Option.bind_eq_some_iff] at row
+    obtain ⟨date, _, _, rfl⟩ := row
+    rw [List.map_map]
+    let originals := readouts.filter fun row => row.group == readout
+    let precedes (a b : AffineReading) :=
+      decide (a.time < b.time) || (decide (a.time = b.time) && decide (a.channel ≤ b.channel))
+    change ((originals.mergeSort precedes).map AffineReading.time).Perm (originals.map AffineReading.time)
+    exact (List.mergeSort_perm originals precedes).map AffineReading.time
+
 theorem registeredProductAgeGroups_calendarLaw {bits identities dates readouts alignment axes}
     (accepted : registeredProductAgeGroups bits identities dates readouts alignment = some axes)
     {axis : ProductAgeAxis} (selected : axis ∈ axes) (reading : Reading)
@@ -1777,6 +1814,41 @@ theorem registeredProductAgeGroups_calendarLaw {bits identities dates readouts a
   refine ⟨_, exactBP, ?_⟩
   rw [sameGroup]
   exact (axis.group.calibratedMeasure_roundTrips reading groupScale _).1
+
+/-- Transport the original joint BP age draw through each reading's own
+registered clock while keeping one draw for the entire group. -/
+noncomputable def ProductAgeAxis.sharedModelTimePMF (axis : ProductAgeAxis)
+    (first second : Reading) : PMF (ℝ × ℝ) :=
+  axis.date.sharedAgePMF.map fun ages =>
+    (axis.group.modelTimeAtBPAgeReal first ages.1, axis.group.modelTimeAtBPAgeReal second ages.2)
+
+theorem ProductAgeAxis.sharedModelTimePMF_support (axis : ProductAgeAxis) (first second : Reading)
+    (times : ℝ × ℝ) :
+    times ∈ (axis.sharedModelTimePMF first second).support ↔
+      ∃ age ∈ axis.date.agePMF.support,
+        times = (axis.group.modelTimeAtBPAgeReal first age, axis.group.modelTimeAtBPAgeReal second age) := by
+  rw [sharedModelTimePMF, DateGroup.sharedAgePMF, PMF.map_comp, PMF.support_map]
+  simp only [Set.mem_image, Function.comp_apply, eq_comm]
+
+theorem registeredProductAgeGroups_sharedModelTimeLaw {bits identities dates readouts alignment axes}
+    (accepted : registeredProductAgeGroups bits identities dates readouts alignment = some axes)
+    {axis : ProductAgeAxis} (selected : axis ∈ axes) (first second : Reading) :
+    let joint := axis.sharedModelTimePMF first second
+    0 < axis.group.modelTimePerYear ∧
+      joint.map Prod.fst = axis.date.agePMF.map (axis.group.modelTimeAtBPAgeReal first) ∧
+      joint.map Prod.snd = axis.date.agePMF.map (axis.group.modelTimeAtBPAgeReal second) ∧
+      ∀ times ∈ joint.support, times.2 - times.1 = (second.nominalTime : ℝ) - (first.nominalTime : ℝ) := by
+  obtain ⟨_, _, _, _, _, _, positive, exactScale⟩ := registeredProductAgeGroups_clock accepted
+  refine ⟨exactScale axis selected ▸ positive, ?_, ?_, ?_⟩
+  · rw [ProductAgeAxis.sharedModelTimePMF, DateGroup.sharedAgePMF, PMF.map_comp, PMF.map_comp]
+    rfl
+  · rw [ProductAgeAxis.sharedModelTimePMF, DateGroup.sharedAgePMF, PMF.map_comp, PMF.map_comp]
+    rfl
+  · intro times member
+    obtain ⟨age, _, rfl⟩ := (axis.sharedModelTimePMF_support first second times).mp member
+    unfold Group.modelTimeAtBPAgeReal Group.modelTimeAtCalendarReal
+    dsimp only
+    ring
 
 #print axioms registeredProductAgeGroups_clock
 #print axioms registeredProductAgeGroups_calendarLaw

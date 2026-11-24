@@ -13,9 +13,12 @@ open ControlledObservationInput (protocolValue decodedDates affineCSV)
 private def pins : OriginalIdentities :=
   ⟨"@AFFINE_SHA@", "@CHRONOLOGY_SHA@", "@READOUT_SHA@", "@FORCING_SHA@"⟩
 
+private def originalReadouts :=
+  GeoLean.Statistics.E2EAffineLikelihood.readAffineRoster protocolValue affineCSV
+
 private def axes (ids : OriginalIdentities) (alignment := alignmentValue) : Option (List ProductAgeAxis) := do
   let dates ← decodedDates
-  let readings ← GeoLean.Statistics.E2EAffineLikelihood.readAffineRoster protocolValue affineCSV
+  let readings ← originalReadouts
   registeredProductAgeGroups 4096 ids dates readings alignment
 
 private structure AxisSummary where
@@ -65,6 +68,76 @@ theorem firstOriginalClockRoundTrip :
       · rw [Group.timeAt_eq_modelTimeAtCalendar, Group.calendarAtModelTime_roundTrip _ _ positive]
         norm_num [GeoLean.Statistics.E2EChronologyObservations.EpochFrame.calendarYear_eq]
 
+private def calibrationAxis (groups : List ProductAgeAxis) : Option ProductAgeAxis :=
+  groups.find? fun axis => axis.date.partition == "calibration"
+
+private theorem originalCalibrationAxis :
+    ((axes pins).bind calibrationAxis).map (fun axis =>
+      (axis.date.lower, axis.date.size, axis.group.referenceAge, axis.readout)) =
+      some (900, 101, 950, "affine-calibration") := by decide +kernel
+
+private theorem originalCalibrationTimes :
+    originalReadouts.map (fun rows => (rows.filter fun row => row.group == "affine-calibration").map
+      GeoLean.Statistics.E2EAffineLikelihood.AffineReading.time) =
+      some [1/8, 1/8, 3/8, 3/8] := by decide +kernel
+
+theorem originalCalibrationReadingsSharedShift :
+    ∃ groups axis first second, axes pins = some groups ∧ calibrationAxis groups = some axis ∧
+      first ∈ axis.group.readings ∧ second ∈ axis.group.readings ∧
+      let joint := axis.sharedModelTimePMF first second
+      (1/8, 3/8) ∈ joint.support ∧
+      (∀ times ∈ joint.support, times.2 - times.1 = 1/4) ∧
+      joint (1/8, 3/8 + 1/1600) = 0 := by
+  have axisExists : ((axes pins).bind calibrationAxis).isSome = true := by decide +kernel
+  obtain ⟨axis, chosen⟩ := Option.isSome_iff_exists.mp axisExists
+  obtain ⟨groups, loaded, selected⟩ := Option.bind_eq_some_iff.mp chosen
+  have origins := originalCalibrationAxis
+  rw [chosen] at origins
+  simp only [Option.map_some, Option.some.injEq, Prod.mk.injEq] at origins
+  obtain ⟨lower, size, referenceAge, readoutGroup⟩ := origins
+  have parsed : (decodedDates.bind fun dates => originalReadouts.bind fun readouts =>
+      registeredProductAgeGroups 4096 pins dates readouts alignmentValue) = some groups := loaded
+  obtain ⟨_, _, readoutLoad⟩ := Option.bind_eq_some_iff.mp parsed
+  obtain ⟨readouts, originals, accepted⟩ := Option.bind_eq_some_iff.mp readoutLoad
+  have times := originalCalibrationTimes
+  rw [originals] at times
+  simp only [Option.map_some, Option.some.injEq] at times
+  have member : axis ∈ groups := List.mem_of_find?_eq_some selected
+  have roster := registeredProductAgeGroups_readingTimes accepted member
+  rw [readoutGroup, times] at roster
+  have firstTime : (1/8 : ℚ) ∈ axis.group.readings.map Reading.nominalTime :=
+    roster.mem_iff.mpr (by simp)
+  have secondTime : (3/8 : ℚ) ∈ axis.group.readings.map Reading.nominalTime :=
+    roster.mem_iff.mpr (by simp)
+  obtain ⟨first, firstSelected, firstTime⟩ := List.mem_map.mp firstTime
+  obtain ⟨second, secondSelected, secondTime⟩ := List.mem_map.mp secondTime
+  obtain ⟨_, _, _, shared⟩ := registeredProductAgeGroups_sharedModelTimeLaw accepted member first second
+  have fixedGap (times : ℝ × ℝ) (member : times ∈ (axis.sharedModelTimePMF first second).support) :
+      times.2 - times.1 = 1/4 := by
+    have gap := shared times member
+    rw [firstTime, secondTime] at gap
+    norm_num at gap ⊢
+    linarith
+  refine ⟨groups, axis, first, second, loaded, selected, firstSelected, secondSelected, ?_, fixedGap, ?_⟩
+  · apply (axis.sharedModelTimePMF_support first second (1/8, 3/8)).mpr
+    let index : Fin axis.date.size := ⟨50, by rw [size]; decide⟩
+    have supported : (950 : ℝ) ∈ axis.date.agePMF.support := by
+      rw [GeoLean.Statistics.E2EChronologyObservations.DateGroup.agePMF, PMF.support_map]
+      refine ⟨index, ?_, ?_⟩
+      · rw [PMF.mem_support_iff, GeoLean.Statistics.E2EChronologyObservations.DateGroup.ageIndexPMF_mass]
+        simp [size]
+      · norm_num [GeoLean.Statistics.E2EChronologyObservations.DateGroup.ageAt, lower, index]
+    refine ⟨950, supported, ?_⟩
+    change ((1/8 : ℝ), (3/8 : ℝ)) =
+      (axis.group.modelTimeAtBPAgeReal first ((950 : ℕ) : ℝ),
+        axis.group.modelTimeAtBPAgeReal second ((950 : ℕ) : ℝ))
+    rw [Group.modelTimeAtBPAgeReal_atAge, Group.modelTimeAtBPAgeReal_atAge]
+    norm_num [Group.timeAt, referenceAge, firstTime, secondTime]
+  · apply (PMF.apply_eq_zero_iff _ _).mpr
+    intro member
+    have contradicted := fixedGap _ member
+    norm_num at contradicted
+
 private def withZeroClockScale : GeoLean.Wire.Value :=
   match alignmentValue with
   | .object fields =>
@@ -98,6 +171,7 @@ theorem absentAttachmentRefused :
 #print axioms alignmentValid
 #print axioms preservedSharedAgeAxes
 #print axioms firstOriginalClockRoundTrip
+#print axioms originalCalibrationReadingsSharedShift
 #print axioms zeroOriginalClockScaleRefused
 #print axioms registeredPrior
 #print axioms registeredPartition

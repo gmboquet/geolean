@@ -1466,9 +1466,13 @@ python3 tools/replay_e2e_shared_age_registration.py --lake "$LAKE" \
 Lean reconstructs the three shared-age groups, the two equal history
 prior weights and the four closed cells covering the continuum FEM
 interval. The control checks reject a substituted readout digest and
-the historical protocol's missing alignment attachment. The attached
-candidate protocol, per-cell trajectories and published shared-age
-posterior belong to the candidate-bound replay.
+the historical protocol's missing alignment attachment.
+`RegisteredAgeDeclaration.originalCalibrationReadingsSharedShift`
+checks that the 950 BP atom reaches the registered calibration times
+`1/8` and `3/8`, that the entire joint law has a time gap of `1/4`,
+and that shifting only the second time by `1/1600` has zero mass.
+The attached candidate protocol, per-cell trajectories and published
+shared-age posterior belong to the candidate-bound replay.
 
 For the fit section of the inverse publication, use
 `SharedAgeFitPublication.readOriginalGroups` to rebuild the age roster

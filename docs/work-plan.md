@@ -1160,6 +1160,13 @@ formal consumers and preserve original theorem statements and provenance.
   registered model-time inverses, exact support and measure recovery.
   Publication requires the selected spatial fields, installed study
   and compatibility with the W04 handoff.
+- `GL-W38-E2E01-CHANGE-24` depends on CHANGE-13, CHANGE-17 and CHANGE-23.
+  Push the original single BP age draw through both registered acquisition
+  clocks. Check the exact marginal laws and the fixed gap between the two
+  readout times. Replay the archived `1/8` and `3/8` calibration readings
+  with the common 950 BP atom and a one-reading `1/1600` shift as a zero-mass
+  control. Record the named audit and source pins with the local chronology
+  evidence. Candidate-bound spatial fields and installed study replay remain open.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.
