@@ -1,0 +1,724 @@
+{
+  "blocking_installed_artifacts": [
+    "Exact independently approved installed candidate, original pilot, regime and lead, and preregistered per-endpoint metric, comparator, criterion, direction and thresholds.",
+    "Complete eligible whole-event and whole-site originals, event and no-event controls, footprint/time/forcing provenance and independent disjoint support/custody across development and held-out cohorts.",
+    "Measured producer and independent field original observations, calibrated instruments and uncertainty, adopted physical dependence and power premises, and qualified repeated-sampling study and same-law family evidence where claimed.",
+    "The exact original installed endpoint requests, separate endpoint results and final noncompensating report, plus matching independently selected W11 and W13 handoffs and the still-open W38-A01 handoff."
+  ],
+  "compiler_and_imports": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler": {
+      "bytes": 49968,
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "compiler_revision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "measured_imports": {
+      "bytes": 2642512,
+      "counts": {
+        "measured-binary-tcb": 4968,
+        "owned": 54
+      },
+      "sha256": "sha256:ab3d922c4638693723cf7c62328b553ebfd72a126b44e786fbaf36c99148dc2e"
+    },
+    "network_denied": true,
+    "project_configuration": {
+      "lake-manifest.json": {
+        "bytes": 3530,
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "lakefile.toml": {
+        "bytes": 407,
+        "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+      },
+      "lean-toolchain": {
+        "bytes": 25,
+        "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+      }
+    },
+    "selected_original_module_identities": {
+      "GeoLean.BoundedMean": {
+        "import_module_count": 3237,
+        "object": {
+          "bytes": 316056,
+          "path": ".lake/build/lib/lean/GeoLean/BoundedMean.olean",
+          "sha256": "sha256:01bd4358ad129131bde5809814cde6bbdc0b61574aa5104bc93aad49189b3b3c"
+        },
+        "setup_import_roster_sha256": "sha256:165186cb077d879bcdc761471d359f367954ab0be208c79baf3ccb5252bb5987",
+        "source": {
+          "bytes": 4839,
+          "path": "lean/GeoLean/BoundedMean.lean",
+          "sha256": "sha256:ef695c07b128921de0ed67cd739b55b133b090f3d6304938c82e3ba39b6b4b3d"
+        }
+      },
+      "GeoLean.EventBounds": {
+        "import_module_count": 3237,
+        "object": {
+          "bytes": 56920,
+          "path": ".lake/build/lib/lean/GeoLean/EventBounds.olean",
+          "sha256": "sha256:b13e3444a71822c446f57a64296d8cb97c81bdd77c59ae711540af4b4fa01410"
+        },
+        "setup_import_roster_sha256": "sha256:165186cb077d879bcdc761471d359f367954ab0be208c79baf3ccb5252bb5987",
+        "source": {
+          "bytes": 1377,
+          "path": "lean/GeoLean/EventBounds.lean",
+          "sha256": "sha256:b60dd6974a77c2dbed638ba7b95feed280dae53b45535994d0d8292dbce084b9"
+        }
+      },
+      "GeoLean.General.ScientificTypes": {
+        "import_module_count": 3082,
+        "object": {
+          "bytes": 4778904,
+          "path": ".lake/build/lib/lean/GeoLean/General/ScientificTypes.olean",
+          "sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23"
+        },
+        "setup_import_roster_sha256": "sha256:83437f0a586d7e93a41bf0b9d83a3bc3565c8936c6a8d8842adbf2c65c727275",
+        "source": {
+          "bytes": 86502,
+          "path": "lean/GeoLean/General/ScientificTypes.lean",
+          "sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+        }
+      },
+      "GeoLean.Statistics.PilotEndpointPortfolio": {
+        "import_module_count": 3260,
+        "object": {
+          "bytes": 600256,
+          "path": ".lake/build/lib/lean/GeoLean/Statistics/PilotEndpointPortfolio.olean",
+          "sha256": "sha256:5972717e92411fcc365f0f4d43e2d2a8c27cbcad55dbc522e1dba77801dbcb2e"
+        },
+        "setup_import_roster_sha256": "sha256:a61f98eeecfdc054117da15837c2b33d716b41ebd053ae624aaf41bf47d9d3e3",
+        "source": {
+          "bytes": 6093,
+          "path": "lean/GeoLean/Statistics/PilotEndpointPortfolio.lean",
+          "sha256": "sha256:3b9ad87d0a43ab75db24f35aeee299c118702eea2b2fd8646bb24d1f7374ea59"
+        }
+      },
+      "GeoLean.Statistics.PilotEndpointRisk": {
+        "import_module_count": 3085,
+        "object": {
+          "bytes": 1663688,
+          "path": ".lake/build/lib/lean/GeoLean/Statistics/PilotEndpointRisk.olean",
+          "sha256": "sha256:eb82dd6a8c9a749715cb7cb9ef7cffec0361c82fddc7274c7454e2b50a198710"
+        },
+        "setup_import_roster_sha256": "sha256:f10f77a5f3e29583291a0eb3a24c4d86bc39b291711fcdfd694b9809fc6a8c9f",
+        "source": {
+          "bytes": 11758,
+          "path": "lean/GeoLean/Statistics/PilotEndpointRisk.lean",
+          "sha256": "sha256:da5a2990c3e8bc6412861d8fecf7d4d5951f612b4e91d533b39291a120227737"
+        }
+      },
+      "GeoLean.Statistics.PilotEndpointSource": {
+        "import_module_count": 3275,
+        "object": {
+          "bytes": 1161368,
+          "path": ".lake/build/lib/lean/GeoLean/Statistics/PilotEndpointSource.olean",
+          "sha256": "sha256:dcaa520ec09b733a151a2f837a58cb88221b0e03460a61fa23d203a05a2392d5"
+        },
+        "setup_import_roster_sha256": "sha256:a114181dea510859d6b04343c8f58e42cc6acf464f1c795595be1a92038c2d13",
+        "source": {
+          "bytes": 14597,
+          "path": "lean/GeoLean/Statistics/PilotEndpointSource.lean",
+          "sha256": "sha256:c2e8170dae9e47dd68970ac737299a2dc0425e7e2bd64d070898a5916f49651e"
+        }
+      },
+      "GeoLean.Wire.Graph.EnvelopeCodec": {
+        "import_module_count": 22,
+        "object": {
+          "bytes": 828832,
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Graph/EnvelopeCodec.olean",
+          "sha256": "sha256:6d0775c9f2585a7b4a9f70dcaddea4e7fba30746a1552364fbdfd6309051152b"
+        },
+        "setup_import_roster_sha256": "sha256:058c05c6632c18c0f18330b00b4e36dcb381c5627332a57b74b45c0a19456490",
+        "source": {
+          "bytes": 8577,
+          "path": "lean/GeoLean/Wire/Graph/EnvelopeCodec.lean",
+          "sha256": "sha256:81e31542e23bfbc21a47df0db5b48e005e2b8248023b7652320508aae9596542"
+        }
+      }
+    }
+  },
+  "consumer_task": "GEOLEAN-IN-W44-PIL01",
+  "depends_on": [
+    "GL-W44-PIL01-AUDIT",
+    "GL-W11-A01-HANDOFF",
+    "GL-W13-HANDOFF",
+    "GL-W38-A01-HANDOFF"
+  ],
+  "exact_source_statement_audit": {
+    "GeoLean.PilotEndpointCompensationNegativeFixture.unresolved_endpoint_excludes_portfolio_pass": {
+      "axiom_audit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "sha256": "sha256:879408915b2d1c1794dfca2be856f3603cd61d43ebfa00bfb2d83b6d907eb414",
+      "statement": "@GeoLean.PilotEndpointCompensationNegativeFixture.unresolved_endpoint_excludes_portfolio_pass : \u2200\n  {request report : List UInt8} {caps : GeoLean.Wire.Limits}\n  (certificate : GeoLean.Statistics.PilotEndpointSource.OriginalCertificate request report caps)\n  {entry : GeoLean.Statistics.PilotEndpointRisk.Case},\n  entry \u2208 certificate.selected.cases \u2192\n    entry.decision = GeoLean.Statistics.PilotEndpointRisk.Decision.unresolved \u2192\n      certificate.report.overall \u2260 GeoLean.Statistics.PilotEndpointRisk.Decision.pass"
+    },
+    "GeoLean.PilotEndpointRiskFixture.original_pilot_joint_failure_bound": {
+      "axiom_audit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "sha256": "sha256:2a97ab6cb1e68d2bf6d4da43c8cc3642ac9dfa3c3a27d5a36086e700a43337c2",
+      "statement": "GeoLean.PilotEndpointRiskFixture.original_pilot_joint_failure_bound : GeoLean.Statistics.UniformUnit.law.real\n    GeoLean.PilotEndpointRiskFixture.meaning\u271d.missedEndpoint \u2264\n  3 / 20"
+    },
+    "GeoLean.PilotEndpointRiskFixture.original_spread_failure_is_retained": {
+      "axiom_audit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "sha256": "sha256:2869574a436e49a730c0bd256b4b9cba20384f993cdb65c9aadb4569ec8fecb3",
+      "statement": "GeoLean.PilotEndpointRiskFixture.original_spread_failure_is_retained : GeoLean.PilotEndpointRiskFixture.checkedAdverse\u271d.report.overall =\n    GeoLean.Statistics.PilotEndpointRisk.Decision.adverse \u2227\n  List.map GeoLean.Statistics.PilotEndpointSource.Result.decision\n      GeoLean.PilotEndpointRiskFixture.checkedAdverse\u271d\u00b9.report.endpoints =\n    [GeoLean.Statistics.PilotEndpointRisk.Decision.pass, GeoLean.Statistics.PilotEndpointRisk.Decision.pass,\n      GeoLean.Statistics.PilotEndpointRisk.Decision.adverse]"
+    },
+    "GeoLean.PilotEndpointRiskFixture.spread_and_no_event_use_different_controls": {
+      "axiom_audit": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "sha256": "sha256:59981013aca06360b336a1555ab082666e6996357c8f3d1a57a4762fcc3c6b7c",
+      "statement": "GeoLean.PilotEndpointRiskFixture.spread_and_no_event_use_different_controls : GeoLean.Statistics.PilotEndpointRisk.Endpoint.fireConditionalSpread.eligibleControl\n      GeoLean.Statistics.PilotEndpointRisk.Control.noEvent =\n    false \u2227\n  GeoLean.Statistics.PilotEndpointRisk.Endpoint.fireNoEvent.eligibleControl\n      GeoLean.Statistics.PilotEndpointRisk.Control.event =\n    false"
+    },
+    "GeoLean.Statistics.PilotEndpointRisk.Cohort.exact_endpoint_registration": {
+      "axiom_audit": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "sha256": "sha256:570e185a0752d89471457f02ee1ecc721e60bcfd08b3c3ae05d05166cdc1c9bb",
+      "statement": "@GeoLean.Statistics.PilotEndpointRisk.Cohort.exact_endpoint_registration : \u2200\n  {cohort : GeoLean.Statistics.PilotEndpointRisk.Cohort},\n  cohort.Valid \u2192\n    \u2200 {regime : GeoLean.Statistics.PilotEndpointRisk.Regime},\n      regime \u2208 cohort.regimes \u2192\n        \u2200 {endpoint : GeoLean.Statistics.PilotEndpointRisk.Endpoint},\n          endpoint \u2208 regime.domain.required \u2192\n            \u2203! entry, entry \u2208 cohort.registrations \u2227 entry.regime = regime \u2227 entry.endpoint = endpoint"
+    },
+    "GeoLean.Statistics.PilotEndpointRisk.Cohort.whole_block_eligible_once": {
+      "axiom_audit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "sha256": "sha256:9db4abf0f7cb4a338aa4509111339156c934160f507013e88693edce4b62c07f",
+      "statement": "@GeoLean.Statistics.PilotEndpointRisk.Cohort.whole_block_eligible_once : \u2200\n  {cohort : GeoLean.Statistics.PilotEndpointRisk.Cohort},\n  cohort.Valid \u2192\n    \u2200 {entry : GeoLean.Statistics.PilotEndpointRisk.Registration},\n      entry \u2208 cohort.registrations \u2192\n        \u2200 {original : GeoLean.General.SourceIndex},\n          original \u2208 entry.support \u2192\n            List.count original entry.support = 1 \u2227\n              \u2203 block \u2208 cohort.heldOut,\n                block.block.original = original \u2227\n                  block.regime = entry.regime \u2227 entry.endpoint.eligibleControl block.control = true"
+    },
+    "GeoLean.Statistics.PilotEndpointRisk.Declaration.adverse_endpoint_retained": {
+      "axiom_audit": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "sha256": "sha256:9f8272d9fd20839ac3870732fccf13ad0c1e34150352ffa98859b08f1f58bb5c",
+      "statement": "@GeoLean.Statistics.PilotEndpointRisk.Declaration.adverse_endpoint_retained : \u2200\n  {selected : GeoLean.Statistics.PilotEndpointRisk.Declaration} {entry : GeoLean.Statistics.PilotEndpointRisk.Case},\n  entry \u2208 selected.cases \u2192\n    entry.decision = GeoLean.Statistics.PilotEndpointRisk.Decision.adverse \u2192\n      selected.decision = GeoLean.Statistics.PilotEndpointRisk.Decision.adverse"
+    },
+    "GeoLean.Statistics.PilotEndpointRisk.Declaration.passing_means_every_endpoint": {
+      "axiom_audit": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "sha256": "sha256:1a292c2a452d60d562cfd2607494eed49ef1fc76126d05f04ffc8d591d9019b5",
+      "statement": "GeoLean.Statistics.PilotEndpointRisk.Declaration.passing_means_every_endpoint : \u2200\n  (selected : GeoLean.Statistics.PilotEndpointRisk.Declaration),\n  selected.decision = GeoLean.Statistics.PilotEndpointRisk.Decision.pass \u2194 selected.CompletePass"
+    },
+    "GeoLean.Statistics.PilotEndpointRisk.Interpretation.joint_failure_upper": {
+      "axiom_audit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "sha256": "sha256:0157b1158b8af75a1fa8ca860ec405e4ca98f08d76c2aaf0ee746f7caf582ea0",
+      "statement": "@GeoLean.Statistics.PilotEndpointRisk.Interpretation.joint_failure_upper : \u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9]\n  {selected : GeoLean.Statistics.PilotEndpointRisk.Declaration}\n  (meaning : GeoLean.Statistics.PilotEndpointRisk.Interpretation \u03a9 selected),\n  selected.Valid \u2192\n    selected.decision = GeoLean.Statistics.PilotEndpointRisk.Decision.pass \u2192\n      GeoLean.Statistics.Risk.Bound meaning.jointRisk.law meaning.missedEndpoint \u2191selected.risk.total"
+    },
+    "GeoLean.Statistics.PilotEndpointRisk.assess_nonqualifying_cannot_pass": {
+      "axiom_audit": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "sha256": "sha256:a6cade3f1bade57f3f6b750d422388292beefd7ccc380d83562f7f2ecaf4bae1",
+      "statement": "@GeoLean.Statistics.PilotEndpointRisk.assess_nonqualifying_cannot_pass : \u2200\n  {criterion : GeoLean.Statistics.PilotEndpointRisk.Criterion}\n  {observed : GeoLean.Statistics.PilotEndpointRisk.Observation},\n  \u00acobserved.Qualifies criterion \u2192\n    GeoLean.Statistics.PilotEndpointRisk.assess criterion observed \u2260 GeoLean.Statistics.PilotEndpointRisk.Decision.pass"
+    },
+    "GeoLean.Statistics.PilotEndpointRisk.assess_pass_evidence": {
+      "axiom_audit": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "sha256": "sha256:d0e4fb8db65a16a8540091f93b3d64542a239e58eec378aa0ba09c14d541a3a3",
+      "statement": "@GeoLean.Statistics.PilotEndpointRisk.assess_pass_evidence : \u2200\n  {criterion : GeoLean.Statistics.PilotEndpointRisk.Criterion}\n  {observed : GeoLean.Statistics.PilotEndpointRisk.Observation},\n  GeoLean.Statistics.PilotEndpointRisk.assess criterion observed = GeoLean.Statistics.PilotEndpointRisk.Decision.pass \u2192\n    observed.SameScope criterion \u2227\n      observed.Qualifies criterion \u2227 \u2203 band, observed.estimate = some band \u2227 band.Ordered \u2227 criterion.Favorable band"
+    },
+    "GeoLean.Statistics.PilotEndpointRisk.assess_pass_threshold": {
+      "axiom_audit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "sha256": "sha256:d2e8d8f2ae9bca7807ab8524a47e5eab526ea6f1ad0117f08913fc04a49b1143",
+      "statement": "@GeoLean.Statistics.PilotEndpointRisk.assess_pass_threshold : \u2200\n  {criterion : GeoLean.Statistics.PilotEndpointRisk.Criterion}\n  {observed : GeoLean.Statistics.PilotEndpointRisk.Observation},\n  GeoLean.Statistics.PilotEndpointRisk.assess criterion observed = GeoLean.Statistics.PilotEndpointRisk.Decision.pass \u2192\n    \u2200 {band : GeoLean.Statistics.JointProxyInference.Band},\n      observed.estimate = some band \u2192\n        \u2200 {signal : GeoLean.Scientific.Measures.Value criterion.metric \u211d},\n          band.Contains signal.value \u2192 criterion.target signal"
+    },
+    "GeoLean.Statistics.PilotEndpointSource.OriginalCertificate.conditional_joint_failure": {
+      "axiom_audit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "sha256": "sha256:17c25f7e018c3d9261310f646801bce2cef9469f96e84cd934c6560eeeee1af1",
+      "statement": "@GeoLean.Statistics.PilotEndpointSource.OriginalCertificate.conditional_joint_failure : \u2200\n  {requestBytes reportBytes : List UInt8} {limits : GeoLean.Wire.Limits}\n  (certificate : GeoLean.Statistics.PilotEndpointSource.OriginalCertificate requestBytes reportBytes limits)\n  {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9]\n  (meaning : GeoLean.Statistics.PilotEndpointRisk.Interpretation \u03a9 certificate.selected),\n  certificate.report.overall = GeoLean.Statistics.PilotEndpointRisk.Decision.pass \u2192\n    GeoLean.Statistics.Risk.Bound meaning.jointRisk.law meaning.missedEndpoint \u2191certificate.report.conditionalRiskUpper"
+    },
+    "GeoLean.Statistics.PilotEndpointSource.OriginalCertificate.original_documents": {
+      "axiom_audit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "sha256": "sha256:0e726fa8838a133f2623c026d377ff05302620685282405251cd2c05d2d62210",
+      "statement": "@GeoLean.Statistics.PilotEndpointSource.OriginalCertificate.original_documents : \u2200\n  {requestBytes reportBytes : List UInt8} {limits : GeoLean.Wire.Limits}\n  (certificate : GeoLean.Statistics.PilotEndpointSource.OriginalCertificate requestBytes reportBytes limits),\n  (\u2203 value,\n      GeoLean.Wire.Grammar.ByteDocument requestBytes value \u2227\n        GeoLean.Wire.Grammar.Admissible limits requestBytes value \u2227\n          GeoLean.Statistics.PilotEndpointSource.decodeRequest value = some certificate.selected) \u2227\n    \u2203 value,\n      GeoLean.Wire.Grammar.ByteDocument reportBytes value \u2227\n        GeoLean.Wire.Grammar.Admissible limits reportBytes value \u2227\n          GeoLean.Statistics.PilotEndpointSource.decodeReport value = some certificate.report"
+    }
+  },
+  "format": "geolean-scoped-consumer-candidate/1",
+  "fresh_signature_and_import_commands": {
+    "imports": "lake env lean -j 1 --tstack=65536 -M 24576 .lake/PilotEndpointImports.lean",
+    "signature": "LEAN_PATH=PROOF_OBJECTS:LAKE_RESOLVED_IMPORTS lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/PilotEndpointSignatures.olean .lake/PilotEndpointSignatures.lean"
+  },
+  "input_and_request_identity": {
+    "canonical_inventory": {
+      "bytes": 18627,
+      "count": 115,
+      "sha256": "sha256:a5867e5d5d4b6d934018db88fa1e2f9fe4b51020400221425b6b380012db7219"
+    },
+    "original_inventory_record": {
+      "bytes": 31976,
+      "path": "release/formal-handoffs/GL-W44-PIL01/local-positive-fixture.json",
+      "revision": "fc47ab23d17f7213ca7e88eb201fe0d71e2b1846",
+      "sha256": "sha256:c1cf9b2c7fc1b1d6583e436f4c06a2f1645800f879e3799f90116c4903cd2c79"
+    },
+    "single_altered_report": {
+      "changed_report": {
+        "bytes": 14212,
+        "path": "tests/fixtures/pilot_endpoint_risk/bloom-interim-report-promoted.json",
+        "sha256": "sha256:e71d41555ee821b5a7caa188cca12198bc73b464d2c87343d812222afc8788e3"
+      },
+      "field_change": {
+        "original": "open",
+        "path": "/overall",
+        "replacement": "pass"
+      },
+      "original_report": {
+        "bytes": 14212,
+        "path": "tests/fixtures/pilot_endpoint_risk/bloom-interim-report.json",
+        "sha256": "sha256:f6c3cd249d3d25ca1bbcc68e4a76cd3f72661f5a39f0eeecf36114b9be5d43c7"
+      },
+      "request_after": {
+        "bytes": 13079,
+        "path": "tests/fixtures/pilot_endpoint_risk/bloom-interim-request.json",
+        "sha256": "sha256:d92c9d34cbba248292c011f6eb89e390bf86e9e22894e19efa3ac46c9646a218"
+      },
+      "request_before": {
+        "bytes": 13079,
+        "path": "tests/fixtures/pilot_endpoint_risk/bloom-interim-request.json",
+        "sha256": "sha256:d92c9d34cbba248292c011f6eb89e390bf86e9e22894e19efa3ac46c9646a218"
+      }
+    }
+  },
+  "local_replay": {
+    "commands": {
+      "build": "lake --no-cache --rehash --no-ansi build +GeoLean.Statistics.PilotEndpointRisk +GeoLean.Statistics.PilotEndpointPortfolio +GeoLean.Statistics.PilotEndpointSource +GeoLean.EventBounds +GeoLean.Wire.Graph.EnvelopeCodec +GeoLean.BoundedMean +GeoLean.General.ScientificTypes",
+      "negative": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/PilotEndpointCompensationNegative.olean tests/lean/accept/PilotEndpointCompensationNegative.lean",
+      "positive": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/PilotEndpointRisk.olean tests/lean/accept/PilotEndpointRisk.lean"
+    },
+    "compiled_fixture_reproduction": {
+      "negative": {
+        "compiled_object": {
+          "bytes": 117408,
+          "sha256": "sha256:40d386913211aab524c9472b75823bf7229e1c58f040fe6c102df38fff874ab6"
+        },
+        "diagnostics": {
+          "bytes": 156,
+          "sha256": "sha256:901e1f254c8b2cbd49724af5c76d2a6e0e54a2286a41caebe794b571d22d5c3a"
+        },
+        "guard_count": 2,
+        "named_axiom_audit": {
+          "GeoLean.PilotEndpointCompensationNegativeFixture.unresolved_endpoint_excludes_portfolio_pass": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "source": {
+          "bytes": 1612,
+          "path": "tests/lean/accept/PilotEndpointCompensationNegative.lean",
+          "sha256": "sha256:5faf82a101ab78f0d9f37e216c071edcf7b7667bcf07c6299a08a290a7ef4be5"
+        }
+      },
+      "positive": {
+        "compiled_object": {
+          "bytes": 834416,
+          "sha256": "sha256:7e4ee0c4162d532cc284410694aec6fae4871c885401f455e83dc8973f2185b4"
+        },
+        "diagnostics": {
+          "bytes": 371,
+          "sha256": "sha256:51336a3d597dc00d109f0c99fb776dccb314faccf5fe42b06b48ff674b32c570"
+        },
+        "guard_count": 32,
+        "named_axiom_audit": {
+          "GeoLean.PilotEndpointRiskFixture.original_pilot_joint_failure_bound": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.PilotEndpointRiskFixture.original_spread_failure_is_retained": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.PilotEndpointRiskFixture.spread_and_no_event_use_different_controls": {
+            "axioms": [],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "source": {
+          "bytes": 21977,
+          "path": "tests/lean/accept/PilotEndpointRisk.lean",
+          "sha256": "sha256:d8e15a46f7f2218adcdbd0304dd46d18fb208c8db06fedd69304c6f75e4961dd"
+        }
+      }
+    },
+    "extra_negative_result": {
+      "changed_report_refusal": "PilotEndpointSource.Failure.decisionMismatch",
+      "executable_guards": 2,
+      "original_admitted": true,
+      "proof": "The compiled certificate theorem derives a pass for every registered endpoint from an overall pass. A retained unresolved endpoint rules out that overall claim. The exact interim toxin endpoint stays unresolved and the changed report fails the overall decision check."
+    },
+    "positive_portfolio_cases": {
+      "bloom-interim": {
+        "endpoints": {
+          "bloom_no_event": "pass",
+          "bloom_species": "pass",
+          "bloom_toxin": "open"
+        },
+        "overall": "open"
+      },
+      "bloom-pass": {
+        "endpoints": {
+          "bloom_no_event": "pass",
+          "bloom_species": "pass",
+          "bloom_toxin": "pass"
+        },
+        "overall": "pass"
+      },
+      "fire-adverse": {
+        "endpoints": {
+          "fire_conditional_spread": "adverse",
+          "fire_no_event": "pass",
+          "fire_occurrence": "pass"
+        },
+        "overall": "adverse"
+      },
+      "fire-pass": {
+        "endpoints": {
+          "fire_conditional_spread": "pass",
+          "fire_no_event": "pass",
+          "fire_occurrence": "pass"
+        },
+        "overall": "pass"
+      },
+      "formation-pass": {
+        "endpoints": {
+          "dry_hole": "pass",
+          "reservoir_charge": "pass",
+          "river_pathway": "pass",
+          "river_timing": "pass"
+        },
+        "overall": "pass"
+      }
+    },
+    "retained_refusal_guards": 27,
+    "synthetic_conditional_joint_failure_upper": "3/20"
+  },
+  "local_replay_candidate_revision": "570524f29111f2e9ac894c61bc9f2c2c2d623852",
+  "native_archive": {
+    "bytes": 1842870,
+    "members": {
+      "PilotEndpointCompensationNegative.log": {
+        "bytes": 156,
+        "sha256": "sha256:901e1f254c8b2cbd49724af5c76d2a6e0e54a2286a41caebe794b571d22d5c3a"
+      },
+      "PilotEndpointCompensationNegative.olean": {
+        "bytes": 117408,
+        "sha256": "sha256:40d386913211aab524c9472b75823bf7229e1c58f040fe6c102df38fff874ab6"
+      },
+      "PilotEndpointImports.lean": {
+        "bytes": 1678,
+        "sha256": "sha256:43397b992f302f03712d3ff9db06cbc955263e859e776c7c949894700bbf6264"
+      },
+      "PilotEndpointRisk.log": {
+        "bytes": 371,
+        "sha256": "sha256:51336a3d597dc00d109f0c99fb776dccb314faccf5fe42b06b48ff674b32c570"
+      },
+      "PilotEndpointRisk.olean": {
+        "bytes": 834416,
+        "sha256": "sha256:7e4ee0c4162d532cc284410694aec6fae4871c885401f455e83dc8973f2185b4"
+      },
+      "PilotEndpointSignatures.lean": {
+        "bytes": 2421,
+        "sha256": "sha256:75cb09c92009bae1e2da942a5acaba1c0e3a3f1ba5329e473110a7d6f8ba6cef"
+      },
+      "PilotEndpointSignatures.olean": {
+        "bytes": 37536,
+        "sha256": "sha256:ccdb3c245ec8e4426a1a52598b09fa5723ad6a44937de87b5b730f08f8e49693"
+      },
+      "build.log": {
+        "bytes": 91708,
+        "sha256": "sha256:2ccf77bc32583247d5c2173423e195e0db9bdba55cac543f7234e1d46709beee"
+      },
+      "imports.log": {
+        "bytes": 1063082,
+        "sha256": "sha256:2b5176eb4f3c7d9a49703f1a9c7a22eaa041f4e94601ae966bea4d43a09006c1"
+      },
+      "objects/GeoLean.Statistics.PilotEndpointPortfolio.olean": {
+        "bytes": 600256,
+        "sha256": "sha256:5972717e92411fcc365f0f4d43e2d2a8c27cbcad55dbc522e1dba77801dbcb2e"
+      },
+      "objects/GeoLean.Statistics.PilotEndpointRisk.olean": {
+        "bytes": 1663688,
+        "sha256": "sha256:eb82dd6a8c9a749715cb7cb9ef7cffec0361c82fddc7274c7454e2b50a198710"
+      },
+      "objects/GeoLean.Statistics.PilotEndpointSource.olean": {
+        "bytes": 1161368,
+        "sha256": "sha256:dcaa520ec09b733a151a2f837a58cb88221b0e03460a61fa23d203a05a2392d5"
+      },
+      "signatures.log": {
+        "bytes": 8367,
+        "sha256": "sha256:2d0438b8b971e15e19ab768a880583e09e739607d16ef4c8a1f55f67c6f7f427"
+      },
+      "verified-native-imports.json": {
+        "bytes": 2642512,
+        "sha256": "sha256:ab3d922c4638693723cf7c62328b553ebfd72a126b44e786fbaf36c99148dc2e"
+      }
+    },
+    "path": "release/formal-handoffs/GL-W44-PIL01/local-pilot-endpoint-native-evidence.tar.gz",
+    "sha256": "sha256:840f7681ecf2887a2f6693cb5579a97551c1d8e89b9bbc52826df6a151cb55f2"
+  },
+  "remaining_premises": [
+    "Adopt actual independent whole-site or whole-event rules, producer and field originals, physical dependence, calibrated measurement and power premises, forcing correspondence and qualified repeated-sampling study evidence.",
+    "Select the exact installed candidate and acquire compatible upstream handoffs for a candidate-bound formal return."
+  ],
+  "retained_audit": {
+    "bytes": 17746,
+    "path": "release/formal-handoffs/GL-W44-PIL01/local-pilot-endpoint-audit.json",
+    "revision": "d76789723b5a013e261dfc64ed24c57e93284d7c",
+    "sha256": "sha256:3ef33bae1ece661e495f39b1550d6624d0fbf61f9f50370c389094c999e3eda4"
+  },
+  "retained_readiness": {
+    "bytes": 8356,
+    "path": "release/formal-handoffs/GL-W44-PIL01/local-readiness.json",
+    "revision": "58d5eaeab5a72993d3e8553528619692f4d84737",
+    "sha256": "sha256:ffc733e820ba9646dcde75ae4a012fec31fd89c96cab19c5d653cd865258f8ab"
+  },
+  "retained_replays": [
+    {
+      "bytes": 13440,
+      "path": "release/formal-handoffs/GL-W44-PIL01/local-positive-replay.json",
+      "revision": "5adb9ba9382c606ea1342127d52a9291d9013907",
+      "sha256": "sha256:ddb7032cfb92308ede1f2b9f7ceac16f5c4d5c3c180f0313486c0077e98b7643"
+    },
+    {
+      "bytes": 4059,
+      "path": "release/formal-handoffs/GL-W44-PIL01/local-negative-replay.json",
+      "revision": "6a569f6b17d9800d272a7e5c458eaedfbc1ddd96",
+      "sha256": "sha256:8e5d9a36e65e5b3e24ac94d8ceac0acf41dca6ef4f26979fed9f2e8df4c0ff6c"
+    }
+  ],
+  "retained_upstream_records": {
+    "GL-W11-A01-HANDOFF": {
+      "checked_shared_actual_objects": {
+        "GeoLean.Analysis": {
+          "archived_handoff": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af",
+          "same": true,
+          "this_replay": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af"
+        },
+        "GeoLean.BoundedMean": {
+          "archived_handoff": "sha256:01bd4358ad129131bde5809814cde6bbdc0b61574aa5104bc93aad49189b3b3c",
+          "same": true,
+          "this_replay": "sha256:01bd4358ad129131bde5809814cde6bbdc0b61574aa5104bc93aad49189b3b3c"
+        }
+      },
+      "other_published_candidate": {
+        "historically_replayed_object": {
+          "bytes": 316056,
+          "path": ".lake/build/lib/lean/GeoLean/BoundedMean.olean",
+          "sha256": "sha256:01bd4358ad129131bde5809814cde6bbdc0b61574aa5104bc93aad49189b3b3c"
+        },
+        "module": "GeoLean.BoundedMean",
+        "other_published_object": {
+          "bytes": 338840,
+          "path": ".lake/build/lib/lean/GeoLean/BoundedMean.olean",
+          "sha256": "sha256:eddb68dded347e8f162141507278f90dc8193095ed300e0d2b8f68dac0f65f35"
+        },
+        "record": {
+          "bytes": 103433,
+          "path": "release/formal-handoffs/GL-W11-A01/current-coverage-handoff.json",
+          "revision": "73574a2a47ef6361ba8fdd471b7cc96186441d6d",
+          "sha256": "sha256:f2503b04d2c0fc404b0d02feeae218f5aceca609fe7affb9b5b34448c77a3102"
+        },
+        "remaining_match": "Select a compatible archived instance or replay the new installed tuple under its exact approved dependencies."
+      },
+      "published_scoped_record": {
+        "bytes": 64025,
+        "path": "release/formal-handoffs/GL-W11-A01/bounded-mean-handoff.json",
+        "revision": "f297b5a77d33482ca999c0c143a3239cc7f1d08a",
+        "sha256": "sha256:666441827a105894238c1fd66156fc30cf98ea274923ccf8d6688992744bd2a9"
+      }
+    },
+    "GL-W13-HANDOFF": {
+      "checked_shared_actual_objects": {
+        "GeoLean.BoundedMean": {
+          "archived_handoff": "sha256:01bd4358ad129131bde5809814cde6bbdc0b61574aa5104bc93aad49189b3b3c",
+          "same": true,
+          "this_replay": "sha256:01bd4358ad129131bde5809814cde6bbdc0b61574aa5104bc93aad49189b3b3c"
+        },
+        "GeoLean.EventBounds": {
+          "archived_handoff": "sha256:b13e3444a71822c446f57a64296d8cb97c81bdd77c59ae711540af4b4fa01410",
+          "same": true,
+          "this_replay": "sha256:b13e3444a71822c446f57a64296d8cb97c81bdd77c59ae711540af4b4fa01410"
+        }
+      },
+      "published_scoped_record": {
+        "bytes": 43599,
+        "path": "release/formal-handoffs/GL-W13/event-risk-handoff.json",
+        "revision": "cc241ce6899d3cd9eb5259b18c15c5b666e4e193",
+        "sha256": "sha256:378295bd14ff8ec87ce93b6d183300c525aed4341eb49a183fd70f67e7005abc"
+      }
+    },
+    "GL-W38-A01-HANDOFF": {
+      "open_candidate_preparation": {
+        "bytes": 35969,
+        "path": "release/formal-handoffs/GL-W38-A01/local-consumer-candidate.json",
+        "revision": "657f786a977e8475215aaaa29d664f3c527bc011",
+        "sha256": "sha256:f0b80be3235d53ccc9fdd30507b19cf9e9b981bc576edd01d95ce27a40581111"
+      },
+      "remaining": [
+        "Independently select and approve the installed exact constructor request and its original coefficients, frames, domains, and model denotations.",
+        "Check the full installed admitted constructor roster and unresolved declaration consumers. The named vector and tensor scopes use the preserved local carrier coefficients.",
+        "Observed replay is scoped to the fixed GeoLean inputs. Installed selection and corresponding domain evidence remain pending."
+      ],
+      "scoped_original_norm_carrier_continuation": {
+        "bytes": 18637,
+        "path": "release/formal-handoffs/GL-W38-A01/local-original-norm-carrier.json",
+        "revision": "7736f8f51f017f21e0b0f005ed0b6d8daa5ac040",
+        "sha256": "sha256:f9cb3ddd5bf984577640391aa8689f9bb3de3fc79144aa09a1b65e3232ef5ed9"
+      },
+      "shared_types_object": {
+        "bytes": 4778904,
+        "path": ".lake/build/lib/lean/GeoLean/General/ScientificTypes.olean",
+        "sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23"
+      }
+    }
+  },
+  "scope": {
+    "formal": "Every required endpoint in a selected regime has exactly one registration. Each admitted whole physical block is charged once for its retained support. Passing endpoint evidence requires its own exact original metric, prospective exposure chronology, stopping, block count, power and authorized frequentist scope. A shared-law theorem certifies missed-endpoint risk only for a valid passing portfolio with its mathematical interpretation.",
+    "limit": "The selected originals are mathematical fixtures. Actual hydrologic, carbon, operational and historical cases and scientific field uptake require their own original outcomes and cannot be transferred from these examples.",
+    "negative_pair": "The executable controls used the same original interim bloom request and unchanged endpoint observations. The original open overall decision admitted. The promoted pass failed with Failure.decisionMismatch. The fresh certificate theorem forbids a pass when the exact registered endpoint remains unresolved.",
+    "positive_portfolios": "The five mathematical originals retained exact wildfire occurrence, no-event and conditional spread outcomes, separate bloom species, toxin and no-event outcomes at the selected lead, and distinct pathway, timing, reservoir charge and dry-hole decisions. The original adverse wildfire spread result survived two passing neighboring controls. The conditional passing wildfire reference has the proved joint failure bound 3/20."
+  },
+  "scoped_upstream_signatures": {
+    "GeoLean.Analysis.certified_enclosed_mean": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.EventBounds.finite_union": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.General.ProbabilityLaw.check_source": {
+      "axioms": [
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.General.RandomVariable.check_source": {
+      "axioms": [
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Wire.Graph.checkedDecode_exact": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "status": "open_candidate_correspondence",
+  "task": "GL-W44-PIL01-HANDOFF"
+}
