@@ -2,12 +2,12 @@ import GeoLean.Dynamics.AffineMultirateSource
 import GeoLean.General.TemporalTargetSource
 import GeoLean.Historical.IdentificationSource
 import GeoLean.Proof.ControlledStudyOriginals
+import GeoLean.Proof.FossilObservationSource
 import GeoLean.UQ.HistoricalUQ
 import GeoLean.Validation.SharedBiasIntersection
 import GeoLean.Wire.CanonicalEncoding
 import GeoLean.Wire.Fields
 import Mathlib.Data.List.Dedup
-import Mathlib.Data.Nat.Choose.Basic
 
 /-! Original scientific-chain source and semantic request binding. Scientific
 branch results and intended-use approval are separate from this binding. -/
@@ -949,59 +949,6 @@ private def probability? (bits : Nat) (value : Value) : Option ℚ := do
   let p ← rational? bits value
   if 0 ≤ p ∧ p ≤ 1 then some p else none
 
-private def probabilityRow? (bits : Nat) (keys : List String) (value : Value) : Option (List (String × ℚ)) := do
-  let fields ← object? keys value
-  let row ← fields.mapM fun (key, raw) => do some (key, ← probability? bits raw)
-  if (row.map Prod.snd).sum = 1 then some row else none
-
-private def registeredPointMass (n : Nat) (p : ℚ) (limit point : Nat) : ℚ :=
-  let mass := fun k => (n.choose k : ℚ) * p ^ k * (1 - p) ^ (n - k)
-  if point = 0 then ((List.range (max 1 limit)).map mass).sum
-  else if limit ≤ point ∧ point ≤ n then mass point else 0
-
-private def selectedFossilPointMass? (bits : Nat) (document : List (String × Value))
-    (observation : List (String × Value)) (point : Nat) : Option ℚ := do
-  let processId ← text? (← field? observation "process_id")
-  let original ← uniqueRecord? (← field? document "observation_processes") "process_id" processId
-  let process ← object? ["process_id", "state_id", "stage_probabilities", "detection_limit",
-    "classification_error", "missingness_mechanism", "missingness_source_digest", "source_digest"] original
-  let stateId ← text? (← field? process "state_id")
-  let originalState ← uniqueRecord? (← field? document "latent_states") "state_id" stateId
-  let state ← object? ["state_id", "taxon_id", "individual_count", "source_digest"] originalState
-  let _ ← digest? (← field? state "source_digest")
-  let individuals ← natural? 128 (← field? state "individual_count")
-  let limit ← natural? individuals (← field? process "detection_limit")
-  unless 0 < individuals do none
-  let stageFields ← object? ["deposition", "transport", "preservation", "diagenesis", "exposure",
-    "collection", "detection"] (← field? process "stage_probabilities")
-  let stages ← stageFields.mapM fun (_, value) => probability? bits value
-  let error ← probability? bits (← field? process "classification_error")
-  let missingness ← text? (← field? process "missingness_mechanism")
-  unless missingness == "mnar-preservation-detection/v1" || missingness == "missing-completely-at-random/v1" do none
-  let _ ← digest? (← field? process "missingness_source_digest")
-  let _ ← digest? (← field? process "source_digest")
-  let mass := registeredPointMass individuals stages.prod limit point
-  let taxonomy ← object? ["classes", "unknown_class_policy", "confusion", "source_digest"]
-    (← field? document "taxonomic_model")
-  literal? "explicit-retention/v1" (← field? taxonomy "unknown_class_policy")
-  let _ ← digest? (← field? taxonomy "source_digest")
-  let classes ← array? text? (← field? taxonomy "classes")
-  unless 2 ≤ classes.length && classes.length ≤ 32 && classes.Nodup && classes.contains "unknown" do none
-  let taxon ← text? (← field? state "taxon_id")
-  let expected ← probabilityRow? bits classes (← lookup? (← field? taxonomy "confusion") taxon)
-  let unknown ← expected.lookup "unknown"
-  unless 0 < unknown do none
-  let measured ← field? observation "observed_class_distribution"
-  if point = 0 then
-    let .null := measured | none
-    some mass
-  else
-    let actual ← probabilityRow? bits classes measured
-    for (label, value) in actual do
-      let reference ← expected.lookup label
-      unless max 0 (reference - error) ≤ value && value ≤ min 1 (reference + error) do none
-    some mass
-
 structure FossilProjection where
   document : String
   identification : String
@@ -1033,9 +980,7 @@ def fossilProjection? (hash : Hasher) (limits : Limits) (bits : Nat) (value : Va
   let supports ← supportDocuments? fields
   let document ← canonicalDigest? hash limits supports.fossils
   let identification ← canonicalDigest? hash limits supports.identification
-  let fossilFields ← object? ["format", "model", "latent_states", "observation_processes", "taxonomic_model",
-    "prediction_coverage", "observations", "claim"] supports.fossils
-  literal? "scicert-fossil-observations/0.1" (← field? fossilFields "format")
+  let fossilFields ← FossilObservationSource.documentFields? supports.fossils
   let maps ← object? ["chronology", "forcing", "fossil"] (← field? fields "scale_maps")
   let map ← field? maps "fossil"
   let parts ← object? ["fossil_observation_id", "identification_observation_id", "scale", "offset",
@@ -1043,10 +988,7 @@ def fossilProjection? (hash : Hasher) (limits : Limits) (bits : Nat) (value : Va
   let id ← text? (← field? parts "fossil_observation_id")
   let target ← text? (← field? parts "identification_observation_id")
   let original ← uniqueRecord? (← field? fossilFields "observations") "observation_id" id
-  let keys := ["observation_id", "process_id", "partition", "dependence", "specimen_group", "site_group",
-    "source_family", "deposit", "laboratory", "instrument", "preservation_regime", "recovered",
-    "observed_count_interval", "observed_class_distribution", "observation_likelihood_digest", "source_digest"]
-  let observation ← (object? keys original).orElse fun _ => object? ("acquisition_attachment" :: keys) original
+  let observation ← FossilObservationSource.observationFields? original
   literal? "withheld" (← field? observation "partition")
   literal? "independent-of-candidate/v1" (← field? observation "dependence")
   let .bool true ← field? observation "recovered" | none
@@ -1054,7 +996,7 @@ def fossilProjection? (hash : Hasher) (limits : Limits) (bits : Nat) (value : Va
   let point ← natural? 128 (← field? counts "lower")
   let upper ← natural? 128 (← field? counts "upper")
   unless point == upper do none
-  let mass ← selectedFossilPointMass? bits fossilFields observation point
+  let mass ← FossilObservationSource.selectedPointMass? bits fossilFields observation point
   let .bool true ← lookup? (← lookup? (← field? fossilFields "claim") "observation_compatibility") id | none
   let measurement ← digest? (← field? observation "source_digest")
   let likelihood ← digest? (← field? observation "observation_likelihood_digest")
@@ -1114,6 +1056,53 @@ theorem CheckedFossil.source_meaning {hash selected source request limits bits}
       fossilProjection? hash limits bits document = some fossil.projection) ∧
     fossil.projection.agrees dependencies.measured uncertainties.rows :=
   ⟨checked.sourcePinned, decodeBytes_sound fossil.original, fossil.agrees⟩
+
+structure FossilStudyProjection where
+  document : String
+  report : FossilObservationSource.Report
+
+def fossilStudyProjection? (hash : Hasher) (limits : Limits) (bits : Nat) (value : Value) :
+    Option FossilStudyProjection := do
+  let documents ← supportDocuments? (← sourceFields? value)
+  some ⟨← canonicalDigest? hash limits documents.fossils, ← FossilObservationSource.replay? bits documents.fossils⟩
+
+private def matchesFossilDiscriminator (fossil : FossilProjection) (row : FossilObservationSource.Observation) : Bool :=
+  row.id == fossil.observation && row.source == fossil.measurement && row.likelihood == fossil.likelihood &&
+    row.recovery.compatible == some true &&
+    match row.recovery with
+    | .missing => false
+    | .recovered count _ mass _ => count.lower == fossil.count && count.upper == fossil.count && mass == fossil.countMass
+
+def FossilStudyProjection.agrees (study : FossilStudyProjection) (fossil : FossilProjection) : Prop :=
+  study.document = fossil.document ∧ study.report.observations.any (matchesFossilDiscriminator fossil) = true
+
+instance (study : FossilStudyProjection) (fossil : FossilProjection) : Decidable (study.agrees fossil) := by
+  unfold FossilStudyProjection.agrees
+  infer_instance
+
+structure CheckedFossilStudy {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    {uncertainties : CheckedUncertainties checked} (fossil : CheckedFossil dependencies uncertainties) where
+  projection : FossilStudyProjection
+  original : decodeBytes (fossilStudyProjection? hash limits bits) source limits = some projection
+  agrees : projection.agrees fossil.projection
+
+def CheckedFossil.bindStudy {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    {uncertainties : CheckedUncertainties checked} (fossil : CheckedFossil dependencies uncertainties) :
+    Option (CheckedFossilStudy fossil) := do
+  let ⟨projection, original⟩ ← (decodeBytes (fossilStudyProjection? hash limits bits) source limits).attach
+  if agrees : projection.agrees fossil.projection then some ⟨projection, original, agrees⟩ else none
+
+theorem CheckedFossilStudy.source_meaning {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    {uncertainties : CheckedUncertainties checked} {fossil : CheckedFossil dependencies uncertainties}
+    (study : CheckedFossilStudy fossil) :
+    Pinned hash source checked.declared.source ∧
+    (∃ document, Grammar.ByteDocument source document ∧ Grammar.Admissible limits source document ∧
+      fossilStudyProjection? hash limits bits document = some study.projection) ∧
+    study.projection.agrees fossil.projection :=
+  ⟨checked.sourcePinned, decodeBytes_sound study.original, study.agrees⟩
 
 open GeoLean.UQ
 
@@ -1681,6 +1670,7 @@ theorem CheckedAffinePhysics.source_meaning {hash selected source request limits
 #print axioms calibrationOffset_congr
 #print axioms CheckedCalibration.source_meaning
 #print axioms CheckedFossil.source_meaning
+#print axioms CheckedFossilStudy.source_meaning
 #print axioms CheckedHistorical.source_meaning
 #print axioms CheckedWorlds.source_meaning
 #print axioms CheckedUsefulness.source_meaning
