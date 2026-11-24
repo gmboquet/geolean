@@ -1,0 +1,297 @@
+{
+  "approved_environment": {
+    "approved_source_reproduction_evidence": {
+      "path": "release/formal-handoffs/GL-W48-E2E01/local-controlled-study-readiness.json",
+      "revision": "945569a149781602abff5c26764438f49f7c0990",
+      "sha256": "sha256:ea4f7e825c425ba463053b64f25a217256728751775acb13c05875a847426ff0"
+    },
+    "import_inventory_sha256": "sha256:953d52e87135c911d2156e239a7d7b642c01730a92521bd51490a85680c71b60",
+    "import_modules": 4874,
+    "import_object_parts": 10070,
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "package_lock": {
+      "path": "lake-manifest.json",
+      "revision": "f479860bc7d5bef117087b9d91b5f32596d57447",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "source_reproduced_package_objects": {
+      "Mathlib.Probability.Density": {
+        "diagnostic_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "object_sha256": "sha256:8f1bf8a7dcfbf05a3820ded8474c691f6c1296b0f7938ee4057b06652753410f",
+        "setup_sha256": "sha256:243bcb3201c9e4d07d00fd4546a667e5366b5eae2064adfb32ce20680fb68a43",
+        "source_path": "Mathlib/Probability/Density.lean",
+        "source_sha256": "sha256:0b44852fe9b3820708bbbb664bf4d854113e405de569d8b08238d3b04a0a03b3"
+      },
+      "Mathlib.Probability.Distributions.Uniform": {
+        "diagnostic_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "object_sha256": "sha256:f2bfdbe2e492212a192355c856b17a234d4671c77901887f9d71e617dfdfa060",
+        "setup_sha256": "sha256:997cf39bfdd7d5339f4df8baef520c69118e20cbca1aaa5415d3160935a4aeb6",
+        "source_path": "Mathlib/Probability/Distributions/Uniform.lean",
+        "source_sha256": "sha256:937c84fb8f411136ecf14ecab05dace001c60e982cce91c647fc365d67bd9fbc"
+      }
+    },
+    "verified_bundle": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    }
+  },
+  "candidate_handoff": {
+    "depends_on": [
+      "GL-E2E-FOSSIL-LIKELIHOOD-AUDIT",
+      "GL-E2E-CHRONOLOGY-HANDOFF",
+      "GL-W46-SCI02-HANDOFF"
+    ],
+    "exit_evidence": "An original-input proof with the candidate request, original digests, upstream identities and remaining premises bound together under approved independent custody.",
+    "procedure": "Verify the actual request and original producer publication, match the independently approved upstream handoffs to the same candidate, and replay the selected measured originals.",
+    "required_scicert_inputs": [
+      "PROOF-REQUEST-E2E-FOSSIL-LIKELIHOOD",
+      "E2E-FOSSIL-LIKELIHOOD-PUBLISH-INPUTS"
+    ],
+    "status": "open",
+    "task": "GL-E2E-FOSSIL-LIKELIHOOD-BIND-REQUEST"
+  },
+  "candidate_revision": "21b8f4853f4a0b64bd841a18cbe0a64255ac4e0e",
+  "compile_command": "\"$LAKE\" build +GeoLean.Validation.E2EFossilLikelihood +GeoLean.Statistics.E2EFossilCounts +GeoLean.Wire.DocumentAssembly",
+  "depends_on": [
+    "GL-E2E-FOSSIL-LIKELIHOOD-CHANGE-01"
+  ],
+  "exact_originals": {
+    "chronology": {
+      "bytes": 379,
+      "path": "tests/fixtures/e2e_observations/chronology.csv",
+      "revision": "c55d17975e0e8f50d7d9eb3763e8e0b94a18c121",
+      "sha256": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8"
+    },
+    "context": {
+      "bytes": 29985,
+      "path": "tests/fixtures/e2e_observations/context.json",
+      "revision": "c55d17975e0e8f50d7d9eb3763e8e0b94a18c121",
+      "sha256": "sha256:8e1e104c6baf391156feec327d802ddbc00b142a21d2a32d155ed8b5f4b292cc"
+    },
+    "fossils": {
+      "bytes": 1185,
+      "path": "tests/fixtures/e2e_observations/fossil_counts.csv",
+      "revision": "c55d17975e0e8f50d7d9eb3763e8e0b94a18c121",
+      "sha256": "sha256:83039fdef561256498cda81c9fe54a7b60d106d86ed866e774181eedaa9dbe1a"
+    },
+    "protocol": {
+      "bytes": 16533,
+      "path": "tests/fixtures/e2e_observations/protocol.json",
+      "revision": "c55d17975e0e8f50d7d9eb3763e8e0b94a18c121",
+      "sha256": "sha256:fa3eeb56756f179f8b530f67c7ee6ca8c7850244a6bf936bcdbd3041deaf8d04"
+    },
+    "publication": {
+      "bytes": 2846,
+      "path": "tests/fixtures/e2e_observations/publication.json",
+      "revision": "c55d17975e0e8f50d7d9eb3763e8e0b94a18c121",
+      "sha256": "sha256:42ac17b5e2395df271c886ee8f42ec7d95d0aec95513d19ea3f8e3f258aa0c65"
+    }
+  },
+  "fixture_check_command": "\"$LAKE\" env lean -j 1 --tstack=65536 --root=\"$OUTPUT\" -o \"$OUTPUT/Proof.olean\" \"$OUTPUT/Proof.lean\"",
+  "fixtures": {
+    "negative": {
+      "path": "release/formal-handoffs/GL-E2E-FOSSIL-LIKELIHOOD/local-fossil-likelihood-negative-fixture.json",
+      "revision": "0298d225be8634cedfb1a23f1294d0f73e05e10b",
+      "sha256": "sha256:07b488088c7d7647e2eaa6fc79761bccad20e70ab42e495730e52fb5cb147f7d",
+      "task": "GL-E2E-FOSSIL-LIKELIHOOD-FIXTURE-NEGATIVE"
+    },
+    "positive": {
+      "path": "release/formal-handoffs/GL-E2E-FOSSIL-LIKELIHOOD/local-fossil-likelihood-positive-fixture.json",
+      "revision": "67047786cdf33238d783e02138f89b03ad63e8f6",
+      "sha256": "sha256:7b43961e3bd1ce4fb52033f5757e85360b75293f584dc94e399e3a4a6c4b7a7c",
+      "task": "GL-E2E-FOSSIL-LIKELIHOOD-FIXTURE-POSITIVE"
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "registered_positive_replay": {
+    "depends_on": [
+      "GL-E2E-FOSSIL-LIKELIHOOD-READY",
+      "GL-E2E-FOSSIL-LIKELIHOOD-FIXTURE-POSITIVE",
+      "GL-E2E-CHRONOLOGY-AUDIT",
+      "GL-W46-SCI02-AUDIT"
+    ],
+    "registered_prerequisites_verified": true,
+    "status": "open",
+    "task": "GL-E2E-FOSSIL-LIKELIHOOD-REPLAY-POSITIVE"
+  },
+  "scope": {
+    "path": "release/formal-handoffs/GL-E2E-FOSSIL-LIKELIHOOD/local-fossil-likelihood-scope.json",
+    "revision": "f479860bc7d5bef117087b9d91b5f32596d57447",
+    "sha256": "sha256:c3bc1c925c15626ef62cae11fdf8cabe55abce304bba3739d4193a6251a295c4",
+    "task": "GL-E2E-FOSSIL-LIKELIHOOD-SCOPE"
+  },
+  "scope_method": {
+    "path": "lean/GeoLean/Validation/E2EFossilLikelihood.lean",
+    "revision": "21b8f4853f4a0b64bd841a18cbe0a64255ac4e0e",
+    "sha256": "sha256:63fce3e892b617c2e74fe41eb1439801f704db178cff41880e80f036778eb7cb"
+  },
+  "source_implementation": {
+    "path": "release/formal-handoffs/GL-E2E-FOSSIL-LIKELIHOOD/local-fossil-likelihood-implementation.json",
+    "revision": "21b8f4853f4a0b64bd841a18cbe0a64255ac4e0e",
+    "sha256": "sha256:481b60d4cb8c0d309895124e02373fea7a55486f7d7c3bc6db3e87651c6ad7a8",
+    "task": "GL-E2E-FOSSIL-LIKELIHOOD-CHANGE-01"
+  },
+  "status": "ready_for_registered_local_fossil_likelihood_replay",
+  "task": "GL-E2E-FOSSIL-LIKELIHOOD-READY",
+  "verified_registered_upstream_audits": {
+    "GL-E2E-CHRONOLOGY-AUDIT": {
+      "archival_fixture_theorem": "GeoLean.E2EChronologyArchive.chronologyCertified",
+      "artifact": {
+        "path": "release/formal-handoffs/GL-E2E-CHRONOLOGY/local-chronology-audit.json",
+        "revision": "a1e74e74d79083fe42e499fba0c817eb58afe034",
+        "sha256": "sha256:fffa2a40084905373e8825ccc4e1c7eb1aeeca266f98b55d2c6f310c82f8e703"
+      },
+      "bound_originals": {
+        "chronology": {
+          "bytes": 379,
+          "path": "tests/fixtures/e2e_observations/chronology.csv",
+          "sha256": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8"
+        },
+        "context": {
+          "bytes": 29985,
+          "path": "tests/fixtures/e2e_observations/context.json",
+          "sha256": "sha256:8e1e104c6baf391156feec327d802ddbc00b142a21d2a32d155ed8b5f4b292cc"
+        },
+        "fossil_counts": {
+          "bytes": 1185,
+          "path": "tests/fixtures/e2e_observations/fossil_counts.csv",
+          "sha256": "sha256:83039fdef561256498cda81c9fe54a7b60d106d86ed866e774181eedaa9dbe1a"
+        },
+        "protocol": {
+          "bytes": 16533,
+          "path": "tests/fixtures/e2e_observations/protocol.json",
+          "sha256": "sha256:fa3eeb56756f179f8b530f67c7ee6ca8c7850244a6bf936bcdbd3041deaf8d04"
+        },
+        "publication": {
+          "bytes": 2846,
+          "path": "tests/fixtures/e2e_observations/publication.json",
+          "sha256": "sha256:42ac17b5e2395df271c886ee8f42ec7d95d0aec95513d19ea3f8e3f258aa0c65"
+        }
+      },
+      "named_source_axioms": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "replays": {
+        "negative": {
+          "path": "release/formal-handoffs/GL-E2E-CHRONOLOGY/local-negative-replay.json",
+          "revision": "c3c7e92624ea8c62da9aa3acc04a9d2195116337",
+          "sha256": "sha256:f30f833485a11bc9b264faa388711e72172a1fc92f360647bc8e81ecd38f6945",
+          "task": "GL-E2E-CHRONOLOGY-REPLAY-NEGATIVE"
+        },
+        "positive": {
+          "path": "release/formal-handoffs/GL-E2E-CHRONOLOGY/local-positive-replay.json",
+          "revision": "303a7a53ce88c3e2bde768ae32a192ecf009a90d",
+          "sha256": "sha256:4a310442a37e72d97bb6101b9080913a23ab60948076a17383c9b86a5a5e9ab1",
+          "task": "GL-E2E-CHRONOLOGY-REPLAY-POSITIVE"
+        }
+      },
+      "source": {
+        "path": "lean/GeoLean/Historical/E2EChronologySource.lean",
+        "revision": "fb4bac91624811a63fee774faab142c26e64b339",
+        "sha256": "sha256:35a4557b5caa6090296b2dcd7d7fe29603890ee9f38fe3cb8139853aa742d59f"
+      },
+      "theorem": "GeoLean.Historical.E2EChronologySource.original_dated_controls"
+    },
+    "GL-W46-SCI02-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W46-SCI02/local-joint-assemblage-audit.json",
+        "revision": "7c4e105e9fc01480be36a5c8f2dd424216adb2c3",
+        "sha256": "sha256:1648fcc5ce80775a0eb8a99f5b301c123d840cad5b317d76a78f5a411f38ebe8"
+      },
+      "replays": {
+        "negative": {
+          "path": "release/formal-handoffs/GL-W46-SCI02/local-joint-assemblage-replay-negative.json",
+          "revision": "20cf30a578ae50e56231ff40fdfa600edd471cf0",
+          "sha256": "sha256:4e214732de262a544c29050d304e714ea1a0051cc4940d2d19b20f45b0bcf8c8",
+          "task": "GL-W46-SCI02-REPLAY-NEGATIVE"
+        },
+        "positive": {
+          "path": "release/formal-handoffs/GL-W46-SCI02/local-joint-assemblage-replay-positive.json",
+          "revision": "cbb616f87aecfc47077a0360a3ef0fc8fe1fc980",
+          "sha256": "sha256:81972adb456a73ec7e4705830353c51855c763751a503cabf29b6d18a10eef75",
+          "task": "GL-W46-SCI02-REPLAY-POSITIVE"
+        }
+      }
+    }
+  },
+  "verified_retained_continuations": {
+    "GL-E2E-FOSSIL-LIKELIHOOD-CHANGE-02": {
+      "depends_on": [
+        "GL-E2E-FOSSIL-LIKELIHOOD-CHANGE-01"
+      ],
+      "record": {
+        "path": "release/formal-handoffs/GL-E2E-FOSSIL-LIKELIHOOD/local-count-source.json",
+        "revision": "8d8b9653a401cae450af2562f59173d2bc777049",
+        "sha256": "sha256:3d760650d9f055f5b4e980507c0ba8d6c12d9ddd1d46a6fd188f526d6d5b2a6f"
+      },
+      "verified_sources": {
+        "lean/GeoLean/Statistics/E2EFossilCounts.lean": {
+          "path": "lean/GeoLean/Statistics/E2EFossilCounts.lean",
+          "revision": "8d8b9653a401cae450af2562f59173d2bc777049",
+          "sha256": "sha256:65084c1c5ea4e17c6195a535218ef5fca10c6291080a33ad2fee434cf4ce3723"
+        },
+        "tests/lean/accept/E2EFossilCountSource.lean": {
+          "path": "tests/lean/accept/E2EFossilCountSource.lean",
+          "revision": "8d8b9653a401cae450af2562f59173d2bc777049",
+          "sha256": "sha256:eff932ac87b00d5dfcd4b734b9e0a79accd02470123705c2958285d78cad11bb"
+        }
+      }
+    },
+    "GL-E2E-FOSSIL-LIKELIHOOD-CHANGE-03": {
+      "depends_on": [
+        "GL-E2E-FOSSIL-LIKELIHOOD-CHANGE-02"
+      ],
+      "record": {
+        "path": "release/formal-handoffs/GL-E2E-FOSSIL-LIKELIHOOD/local-count-source.json",
+        "revision": "94201a603c98dc61ae45bce0299e638d73defccf",
+        "sha256": "sha256:e147b80f6ce7f13817660a183add8839f15dfb451e16fc34673e9bdce7ed651e"
+      },
+      "verified_sources": {
+        "geolean/core/observation_native.py": {
+          "path": "geolean/core/observation_native.py",
+          "revision": "94201a603c98dc61ae45bce0299e638d73defccf",
+          "sha256": "sha256:d081c84720a1570012725e5866b16057eaeb833eec802711d542d9a520ee6c42"
+        },
+        "lean/GeoLean/Statistics/E2EFossilPosterior.lean": {
+          "path": "lean/GeoLean/Statistics/E2EFossilPosterior.lean",
+          "revision": "94201a603c98dc61ae45bce0299e638d73defccf",
+          "sha256": "sha256:26e62b214cc34595f274d89d319de3e0cb47625d72b1956abd12a90ab88e1f43"
+        },
+        "lean/GeoLean/Statistics/E2EObservationReplay.lean": {
+          "current_source": {
+            "path": "lean/GeoLean/Statistics/E2EObservationReplay.lean",
+            "revision": "21b8f4853f4a0b64bd841a18cbe0a64255ac4e0e",
+            "sha256": "sha256:5081583e64c0bbcc320b22e39bb4566abc4ced5739ca218555eb279c4afa71f1"
+          },
+          "historical_source": {
+            "path": "lean/GeoLean/Statistics/E2EObservationReplay.lean",
+            "revision": "94201a603c98dc61ae45bce0299e638d73defccf",
+            "sha256": "sha256:af1a3fe2f0cdad78f877b39f52ff08727277738b0a2e5cd3d9b02a88fe970a84"
+          },
+          "matching_selected_theorem_bodies": {
+            "FromOriginal.fossil_count_correspondence": "sha256:e9727ae413bd6566c0919c512d3418c1b1996d02886ada2e19b5ca85d0f9173c",
+            "original_observations": "sha256:b38f4569e6ca9dd38c2d870f5dee5d0d8728a38e202077160e29945b9861eec4"
+          },
+          "origin_of_refactor": {
+            "path": "lean/GeoLean/Statistics/E2EObservationReplay.lean",
+            "revision": "5e98dd6361420d4c82db020f99febd5c27af965e",
+            "sha256": "sha256:5081583e64c0bbcc320b22e39bb4566abc4ced5739ca218555eb279c4afa71f1"
+          }
+        },
+        "tools/replay_e2e_observations.py": {
+          "path": "tools/replay_e2e_observations.py",
+          "revision": "94201a603c98dc61ae45bce0299e638d73defccf",
+          "sha256": "sha256:22726a27d63c15d70406dfd69d704f8dc0b6dbf594036af10da088a8ab97c0d6"
+        }
+      }
+    }
+  }
+}
