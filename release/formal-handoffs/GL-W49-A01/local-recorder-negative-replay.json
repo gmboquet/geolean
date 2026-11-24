@@ -1,0 +1,151 @@
+{
+  "candidate_revision": "51b52590a71d4b5efb7953bfedffb430d6e171e3",
+  "compiler_and_imports": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiled_geolean_imports": {
+      "GeoLean.Analysis": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af",
+      "GeoLean.BernoulliLaw": "sha256:07f4b4da1c124d42645191e759a5fae837a212a22e900941c529c0f4c436bacc",
+      "GeoLean.BoundedMean": "sha256:01bd4358ad129131bde5809814cde6bbdc0b61574aa5104bc93aad49189b3b3c",
+      "GeoLean.MatrixBounds": "sha256:29e8e77c7f04a65e4eba815212fa03cc737199713692bfdd04ca1d5c1856209c",
+      "GeoLean.ModelMean": "sha256:8eeb0b9246fc06e553059d7fd98b83594162ba36f72d7a24d4b0ad619934fecf",
+      "GeoLean.RecordedRun": "sha256:98501b90fd2adeae33c05bcd1a6f1479213b2010906943a8998e1b14d712e435",
+      "GeoLean.RecordedRun.ConfirmationWords": "sha256:31383854ad29a184d27a656833e17fc68dca7a68fb806be13096c85199114f98",
+      "GeoLean.RecordedRun.FixedCampaign": "sha256:27fb2a0cf2d70a0b213e3ff9c15949d1148046bde0c750ae337b236e25e2fafb",
+      "GeoLean.TotalProcedure": "sha256:66e57e87e65e4141d444978296d27058d3aa2abd63c993275d3817f1923406a8",
+      "GeoLean.Wire.Fields": "sha256:806729866dab32a3e276e888e16188fb3e287745fa03002f440c0d4ab48a1ee9",
+      "GeoLean.Wire.FormalGrammar": "sha256:7619d0d8e2fa0b618c94d2bf93c47fa738d1db5063369b4391455b1bddb35629",
+      "GeoLean.Wire.GrammarLemmas": "sha256:a49471f989fdcc9c5389d9624b56bf23f5df2bd4047224436f6520d8459c97fd",
+      "GeoLean.Wire.ParserSoundness": "sha256:0042d7be62961aa2df197d27a8867ed10cb2a3627e1debb20b9f1c7b185fd30b",
+      "GeoLean.Wire.RationalText": "sha256:570601f655bf07fbba7446404e300a35e4dbbb773d735dbbf7dc689967c0308b",
+      "GeoLean.Wire.RecursiveSoundness": "sha256:43486a68e772adefeba246e325c3b40c3b304dd863e60b6e2de2382fba558ffd",
+      "GeoLean.Wire.ResourceSoundness": "sha256:4783e87b9325f31d49a5d0340feabec1dd766da144aed14e6409a52d0be09cda",
+      "GeoLean.Wire.StrictJson": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58"
+    },
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "direct_external_import_count_matching_bundle": 13,
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "package_overrides_sha256": "sha256:bdbaadea7a0d85a6dfb2c8dee6adf6f3176a0c05e4580d316bf0c1d0542c016d",
+    "setup": "Extract the candidate paths into a private Lake project. Clone the pinned bundle package directories to private storage with local path overrides. Keep the committed dependency lock and build GeoLean objects in the private project."
+  },
+  "depends_on": [
+    "GL-W49-A01-REPLAY-POSITIVE",
+    "GL-W49-A01-FIXTURE-NEGATIVE"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "kernel_replay": {
+    "actual_exit": 0,
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/ScheduledRecorderMissingOutcome.olean\" tests/lean/accept/ScheduledRecorderMissingOutcome.lean",
+    "diagnostics_sha256": "sha256:250bea77cc0cfff405911f940bf68bf450b8545ca7c3bcb537a5dea84422a3f7",
+    "fixture": {
+      "path": "tests/lean/accept/ScheduledRecorderMissingOutcome.lean",
+      "sha256": "sha256:7ab235b340de257176ccf0a4ece728d3581c86e91cb9051d1e43fb534fa3b9f9"
+    },
+    "named_axiom_audit": {
+      "GeoLean.ScheduledRecorderMissingOutcomeFixture.incomplete_projection_decodes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScheduledRecorderMissingOutcomeFixture.omitted_failed_slot_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:673b1e7b92d20aff328f3186e1a9aba58dc80fed7b2d67f0933a7a68d744c062",
+    "observed_decode": {
+      "declared_sample_size": 3,
+      "ordered_slots": [
+        {
+          "index": 0,
+          "outcome": "COMPLETED"
+        },
+        {
+          "index": 2,
+          "outcome": "ABORTED"
+        }
+      ]
+    },
+    "observed_refusal": "FixedCampaign.replay returned none for the incomplete projection."
+  },
+  "paired_originals": {
+    "baseline": {
+      "bytes": 1109,
+      "observed_ordered_outcomes": [
+        {
+          "index": 0,
+          "outcome": "COMPLETED",
+          "partition": "fit"
+        },
+        {
+          "index": 1,
+          "outcome": "FAILED",
+          "partition": "calibration"
+        },
+        {
+          "index": 2,
+          "outcome": "ABORTED",
+          "partition": "confirmation"
+        }
+      ],
+      "path": "tests/fixtures/fixed_campaign_lineage/completed_failed_aborted.json",
+      "sha256": "sha256:8636b9a4e6f2bb19dfc81bf4c5873721f1a4f35b1daaf77380659547d5bb46f9"
+    },
+    "changed": {
+      "bytes": 778,
+      "path": "tests/fixtures/fixed_campaign_lineage/omitted_failed_slot.json",
+      "sha256": "sha256:744d67dad4a51537c98c390064ba71507b3272c5450bc4cb17f1618c53d6a32c"
+    },
+    "contrast": {
+      "operation": "Remove the failed calibration slot's complete row and its following comma and line break from the baseline. Preserve the header, its declared count of three, and all bytes of both other rows.",
+      "removed_bytes_sha256": "sha256:06d0474396667ca3f7951dc766ad6126c64d9804fe1975ceacdd05b460f11684",
+      "removed_bytes_span": [
+        438,
+        769
+      ],
+      "removed_outcome": "FAILED",
+      "removed_slot_index": 1,
+      "removed_span_convention": "Zero-based byte offsets, start inclusive and end exclusive."
+    },
+    "declared_sample_size_retained": 3
+  },
+  "prerequisite_records": [
+    {
+      "path": "release/formal-handoffs/GL-W49-A01/local-recorder-positive-replay.json",
+      "revision": "752c9420b5fb1e378677a8785992dda2a65ae0be",
+      "sha256": "sha256:59a538ebb298470d823d4a8f28e04b9e82d09299c6f970bd10f7f07ca535b5f2",
+      "task": "GL-W49-A01-REPLAY-POSITIVE"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W49-A01/local-recorder-negative-fixture.json",
+      "revision": "51b52590a71d4b5efb7953bfedffb430d6e171e3",
+      "sha256": "sha256:e1a05f3743698171d39dd0d517674425d6dae29dbba914fbce5a8783e567a1d3",
+      "task": "GL-W49-A01-FIXTURE-NEGATIVE"
+    }
+  ],
+  "remaining_obligations": [
+    "Audit both replay receipts against the scoped recorder theorem and validate the candidate and upstream requirements before handoff.",
+    "Current independent recorder adoption and acquisition-law evidence remain open. This is an original-byte contrast over the selected local fixture."
+  ],
+  "same_environment_check": "Before and after the fresh invocations, checked the original source and both fixtures, the compiler and manifest, committed lock and local package overrides, all GeoLean object hashes and all direct external imports against the positive replay selection.",
+  "separate_runtime_refusal": {
+    "actual_exit": 1,
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 --run tests/lean/support/FixedCampaignReplay.lean tests/fixtures/fixed_campaign_lineage/omitted_failed_slot.json",
+    "diagnostic": "uncaught exception: Fixed-count ledger projection rejected",
+    "diagnostics_sha256": "sha256:2a513c36953fbf4b7bbe3c5a8ef1898af8e1017f755df0edfb50c178dd2b13e3",
+    "harness": {
+      "path": "tests/lean/support/FixedCampaignReplay.lean",
+      "sha256": "sha256:ec619973f161c8a03d9cad76b22243fbea9a5e57c8821f82bed43674a9a1a1d7"
+    }
+  },
+  "task": "GL-W49-A01-REPLAY-NEGATIVE"
+}
