@@ -1,0 +1,214 @@
+{
+  "admission_fixture": {
+    "expected": "The original request and witness admit through replay_admitted_iff with the exact retained parameters.",
+    "fixture": {
+      "bytes": 992,
+      "path": "tests/lean/accept/BoundedIIDAdmission.lean",
+      "sha256": "sha256:a23c895ee9ba6075e18c1cd522a7c7565e78f9f1dbf9439bd99b79e96d6c7e7e"
+    },
+    "inputs": {
+      "request": {
+        "bytes": 219,
+        "path": "tests/fixtures/proof_program_replay/mean-request.json",
+        "sha256": "sha256:bf6c7ffef6ab0c6f3ed3a3aaba3f8a9196f5d5a8428878f539fde65f5e65dd45"
+      },
+      "source": {
+        "bytes": 382,
+        "path": "tests/fixtures/proof_program_replay/mean-source.json",
+        "sha256": "sha256:f3bfb2263083d0546c1da707259edaf48ef8c1fe70f18203cbc54ba3d857d8d0"
+      }
+    },
+    "limits_bytes": 4096,
+    "named_audit": {
+      "GeoLean.BoundedIIDAdmissionFixture.original_request_and_packet_are_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "preparation_compile_diagnostic_sha256": "sha256:504864974446c5260fc8846f86745beea55e9fdafd945de29a36c518d6fe7c71",
+    "preparation_compile_exit": 0,
+    "preparation_compile_object_sha256": "sha256:a9cf018500e70542d1cb60aa30c9b4de0b5bdfb1145a26d9106d1fc468f0e667",
+    "principal_declaration": "GeoLean.BoundedIIDAdmissionFixture.original_request_and_packet_are_admitted"
+  },
+  "admission_source_record": {
+    "bytes": 6182,
+    "path": "release/formal-handoffs/GL-W44-A01/local-bounded-iid-admission.json",
+    "sha256": "sha256:3c57437c75ac1dac7b340d3420b6cd0c123c8ef83269ff9c9fc118e8acbc4afe"
+  },
+  "baseline_revision": "bee38eb03f9c4a82ce2c6df803206ae0ddb61263",
+  "depends_on": [
+    "GL-W44-A01-SCOPE"
+  ],
+  "families": {
+    "bounded_real": {
+      "expected": {
+        "conditional_noncoverage_upper": "1/20",
+        "count": 1000,
+        "degree": 4,
+        "exponent": "5",
+        "lower_bound_for_exp": "523/8",
+        "mean": "1/2",
+        "selection_support": [
+          "0",
+          "1"
+        ],
+        "total_radius": "51/1000"
+      },
+      "fixture": {
+        "bytes": 4254,
+        "path": "tests/lean/accept/ContinuousBoundedIID.lean",
+        "sha256": "sha256:826074060cf1a8573f1526abefa528b129560f0e0c8ce9e65e1e967902f321f0"
+      },
+      "independent_derivation": "Uniform support has mean 1/2. Add the numerical radius and sampling radius. The degree-four Taylor sum at exponent 5 exceeds 2 divided by the risk.",
+      "original_count": 3,
+      "original_inventory_sha256": "sha256:ca18e2fe8cef4a9ad1ff70e20262ce7c5f430c98b7494649be6480e2f4038073",
+      "prior_audit": {
+        "key": "local_bounded_real_audit",
+        "record": {
+          "bytes": 11048,
+          "path": "release/formal-handoffs/GL-W44-A01/local-bounded-real.json",
+          "sha256": "sha256:e0af394edeb0eb92733ec606b9ea1162cc0b98dc985e2e3736f55621493ff018"
+        },
+        "task": "GL-W44-A01-BOUNDED-AUDIT"
+      }
+    },
+    "conformal": {
+      "expected": {
+        "calibration_count": 3,
+        "full_rank": 4,
+        "full_region": "all real responses",
+        "full_reported_noncoverage_upper": "1/20",
+        "tied_cutoff": "1/4",
+        "tied_noncoverage_upper": "1/2",
+        "tied_rank": 2,
+        "tied_region": [
+          "11/50",
+          "39/50"
+        ]
+      },
+      "fixture": {
+        "bytes": 10433,
+        "path": "tests/lean/accept/SplitConformalSource.lean",
+        "sha256": "sha256:6811ed3f626a0d34624efe974edf3ea69c5b2882c16c98e8cd4afa6414fde7d2"
+      },
+      "independent_derivation": "Three tied calibration scores are 1/4. Add errors 1/100 and 1/50 to the cutoff, then subtract and add that radius to center 1/2. Rank 2 of 4 gives 1/2 noncoverage accounting. Rank 4 is the full-set case.",
+      "original_count": 13,
+      "original_inventory_sha256": "sha256:aa0de9f898250f91649f61eb13474aae7d878b675e61cd024cc1a101826876df",
+      "prior_audit": {
+        "key": "local_conformal_audit",
+        "record": {
+          "bytes": 17204,
+          "path": "release/formal-handoffs/GL-W44-A01/local-split-conformal.json",
+          "sha256": "sha256:ca42d9ca2f8ab78a427afee8926a8578d1b197cc9ccd1da808b26f30bc69c50d"
+        },
+        "task": "GL-W44-A01-CONFORMAL-AUDIT"
+      }
+    },
+    "dependent_event_risk": {
+      "expected": {
+        "distinct_events": 2,
+        "joint_success": "17/20",
+        "ordered_uses": 3,
+        "product_of_marginal_successes": "171/200",
+        "union_failure": "3/20"
+      },
+      "fixture": {
+        "bytes": 8181,
+        "path": "tests/lean/accept/DependentRiskSource.lean",
+        "sha256": "sha256:cdb21ce5b9997ea1fb4b9a125a798ab58b1bf868ad61d8263c52b32bd45f797c"
+      },
+      "independent_derivation": "Count left, right and repeated left as two distinct disjoint tail events on one uniform law. Add their exact masses 1/20 and 1/10 once. Check the joint success and the product separately.",
+      "original_count": 7,
+      "original_inventory_sha256": "sha256:75b6640a19a42f25cf00260d3c6a98e14705dcff713710909d89396d48b72c06",
+      "prior_audit": {
+        "key": "local_dependent_risk_audit",
+        "record": {
+          "bytes": 15700,
+          "path": "release/formal-handoffs/GL-W44-A01/local-general-statistical-families.json",
+          "sha256": "sha256:aee732820ae7d615eebdc1803e5418a794a69ea98c1b3c66819bb3696d89ce91"
+        },
+        "task": "GL-W44-A01-DEPENDENCE-AUDIT"
+      }
+    },
+    "rare_event": {
+      "expected": {
+        "closed_contains_the_target": false,
+        "conditional_noncoverage_upper": "9/256",
+        "proposal_count": 512,
+        "realized_closed": [
+          "1/4",
+          "1"
+        ],
+        "realized_empty": true,
+        "second_moment": "9/32",
+        "target_probability": "1/8",
+        "weights_exceed_each_finite_cap_on_a_positive_proposal_set": true
+      },
+      "fixture": {
+        "bytes": 10625,
+        "path": "tests/lean/accept/ImportanceMoment.lean",
+        "sha256": "sha256:ad445954c1cc5b5f98a5f58a53e189da488ea786dd9547c8829e43f71c97056b"
+      },
+      "independent_derivation": "Use the proven event probability and power-law second moment. Divide the second moment by 512 times (1/8)^2 for the conditional risk. Compare the target probability with the lower endpoint of the separately realized closed interval.",
+      "original_count": 15,
+      "original_inventory_sha256": "sha256:fd528cabc821f504d92d436d14f4d1fe79294a6b85a09bd22cdd968aec8388b0",
+      "prior_audit": {
+        "key": "local_unbounded_importance_audit",
+        "record": {
+          "bytes": 31480,
+          "path": "release/formal-handoffs/GL-W44-A01/local-unbounded-importance.json",
+          "sha256": "sha256:1b407bd406f79f937a5bc9ad0761e64e49d736f4e5b17278c38847edfe951abb"
+        },
+        "task": "GL-W44-A01-RARE-AUDIT"
+      }
+    },
+    "sequential": {
+      "expected": {
+        "cumulative_proxies": [
+          "1/4",
+          "3/8",
+          "7/16"
+        ],
+        "global_risk_for_each_goal": "1/20",
+        "radii": [
+          "3751/1000",
+          "4377/2000",
+          "9881/6000"
+        ],
+        "stop_probabilities": [
+          "1/2",
+          "1/2"
+        ],
+        "stop_times": [
+          0,
+          2
+        ]
+      },
+      "fixture": {
+        "bytes": 7550,
+        "path": "tests/lean/accept/PredictableSequence.lean",
+        "sha256": "sha256:f80145d58447b57195894b1078f785e5fa02f9fee2391f002f5f0615d9e95433"
+      },
+      "independent_derivation": "Sum the geometric proxy (1/4)(1/2)^i through each index. The two-sided risk allocation uses 2(n+1)(n+2)/risk and the binary digit count as a log bound. Divide the accumulated radius by n+1 and add 1/1000. The registered threshold partitions the uniform law into two equal masses.",
+      "original_count": 9,
+      "original_inventory_sha256": "sha256:9477f51fa1ad44db49833443dec6272f9f4e41e148fb0ca09d425f6fd8d1def8",
+      "prior_audit": {
+        "key": "local_predictable_sequence_audit",
+        "record": {
+          "bytes": 18552,
+          "path": "release/formal-handoffs/GL-W44-A01/local-predictable-sequence.json",
+          "sha256": "sha256:d22ffb365a4563329cae9e6f43f7179526369b7ef3ab14a6ce8cc1bfc5638857"
+        },
+        "task": "GL-W44-A01-SEQUENCE-AUDIT"
+      }
+    }
+  },
+  "format": "geolean-local-statistical-family-positive-fixture/1",
+  "scope": "The versioned test inputs model continuous reference probability laws and exact numerical reports. They make no claim about independently acquired scientific observations, actual study premise satisfaction, or installed candidate qualification.",
+  "task": "GL-W44-A01-FIXTURE-POSITIVE"
+}
