@@ -1,0 +1,843 @@
+{
+  "authority_regression": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/FiniteHistoricalWorldsAuthority.olean\" tests/lean/accept/AuthorityTransport.lean",
+    "exit_code": 0,
+    "log_sha256": "sha256:a29ce67a18f94c805bff22b75c1e27ed030c2fe1b8e529091e8d852dbb772680",
+    "named_axioms": {
+      "GeoLean.AuthorityTransportFixture.changed_cache_or_migration_receipt_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.each_operation_accepts_the_unchanged_receipt": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.erased_empirical_premises_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.exact_operation_sequence_accepted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.foreign_conclusion_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.mathematical_promotion_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.original_empirical_authority_retained": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.unconditional_physical_promotion_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:e7b53d792f0a60b693946846843b5a04632035b6b5febe8c65c8065fdad73ee5",
+    "path": "tests/lean/accept/AuthorityTransport.lean",
+    "source_sha256": "sha256:9036e703afa3d4368b6f41dd267305f1e60f3141649b1297a8b7f86504507e24"
+  },
+  "builds": [
+    {
+      "command": "\"$LAKE\" build +GeoLean.General.AuthorityEffects",
+      "exit_code": 0,
+      "log_sha256": "sha256:5b80f304b30ab961da9c1aa4ae446c58bff60c0de4cdf82ef3737a385ab500b2",
+      "module": "GeoLean.General.AuthorityEffects"
+    },
+    {
+      "command": "\"$LAKE\" build +GeoLean.Historical.IdentificationWarrant",
+      "exit_code": 0,
+      "log_sha256": "sha256:e67552a59436490702c5e978b29f1040ba5317bf5ab50375e20279b7477763be",
+      "module": "GeoLean.Historical.IdentificationWarrant"
+    }
+  ],
+  "candidate_revision": "de25a7a0f8b795ff6cc10681577c65d9078aab6b",
+  "contract": "geolean-finite-historical-worlds/1",
+  "depends_on": [
+    "GL-W47-SCI01-READY",
+    "GL-W47-SCI01-FIXTURE-POSITIVE",
+    "GL-W07-A01-AUDIT",
+    "GL-W38-A02-AUDIT"
+  ],
+  "environment_sha256": "sha256:005d75af7e3a1bc32fafd47e7a19b82114ac979177342ca479c8fe5a13c21060",
+  "fixture": {
+    "input_pins": {
+      "chronology": {
+        "bytes": 41,
+        "exact_synthetic_pin_preimage": "synthetic selected chronology original v1",
+        "sha256": "sha256:bc4f102e8ba4cfa990906cabe8ded0090734d8f386349e4cbdd14a44ed6d1a33"
+      },
+      "design": {
+        "bytes": 39,
+        "exact_synthetic_pin_preimage": "synthetic selected controlled design v1",
+        "sha256": "sha256:f5de3e278039c898565152a9d7df51563407f854f97350bf24322a93db0bba5b"
+      },
+      "held_out": {
+        "bytes": 37,
+        "exact_synthetic_pin_preimage": "synthetic selected held-out marker v1",
+        "sha256": "sha256:173a5eee73fc60433463adbe24b7c24391337c3ab183c979be0150340281bda3"
+      },
+      "observation": {
+        "bytes": 41,
+        "exact_synthetic_pin_preimage": "synthetic selected fitting observation v1",
+        "sha256": "sha256:026d592ab1bb17fb9eedccea4512f8fa433cbd94d5fba465d485794113b0ad14"
+      },
+      "physics": {
+        "bytes": 38,
+        "exact_synthetic_pin_preimage": "synthetic selected physics original v1",
+        "sha256": "sha256:042ab636f3a59579415d10a80c6dbd0e61546ed60e27f0d1b6237575f8b82506"
+      },
+      "sampling": {
+        "bytes": 39,
+        "exact_synthetic_pin_preimage": "synthetic selected sampling original v1",
+        "sha256": "sha256:e1206d7b4c975a52dbccaedb59a693beb56d6538b2c599cb997e2d4837db6de5"
+      },
+      "study": {
+        "bytes": 35,
+        "exact_synthetic_pin_preimage": "synthetic selected history study v1",
+        "sha256": "sha256:d33651720d8ba70cd71d0f4098f8c539b7dcb343a6cd43cf3d53a92315c8ed04"
+      },
+      "warrant": {
+        "bytes": 48,
+        "exact_synthetic_pin_preimage": "synthetic selected independent design warrant v1",
+        "sha256": "sha256:3ef5454d1d0c7c73ef7b1136101b9ddacadd96c8a3c633e0d92339382f033aa7"
+      }
+    },
+    "path": "tests/lean/accept/FiniteHistoricalWorlds.lean",
+    "receipt": {
+      "path": "release/formal-handoffs/GL-W47-SCI01/local-finite-historical-worlds-fixture-positive.json",
+      "revision": "ea0c59e1c48172b1cc912e0f37af2b4089fbc6e7",
+      "sha256": "sha256:62b42e0b12b31697a431e898b929cacaa617c6b3d3a245d7243c24d3d725c71a",
+      "task": "GL-W47-SCI01-FIXTURE-POSITIVE"
+    },
+    "required_names": [
+      "GeoLean.FiniteHistoricalWorldsFixture.original_pair_has_equal_fit_and_distinct_outputs",
+      "GeoLean.FiniteHistoricalWorldsFixture.original_identified_set_contains_exact_actual_targets",
+      "GeoLean.FiniteHistoricalWorldsFixture.held_out_marker_narrows_and_falsifies_a_rival",
+      "GeoLean.FiniteHistoricalWorldsFixture.controlled_design_proves_conditional_effect",
+      "GeoLean.FiniteHistoricalWorldsFixture.reordered_chronology_conditions_preserve_identification"
+    ],
+    "sha256": "sha256:67088043f9c01640b2981f90141d6447347d6c8c727ae6f26a4aff973078b9b3"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "identification_regression": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/FiniteHistoricalWorldsIdentification.olean\" tests/lean/accept/IdentificationWarrant.lean",
+    "exit_code": 0,
+    "log_sha256": "sha256:cd5e9d8c5bd4c701ea95327917f41dab7455a12494a5ef67ea4db0fcbbc69607",
+    "named_axioms": {
+      "IdentificationWarrantFixture.ambiguous_set_authority": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.ambiguous_set_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.ambiguous_set_warrant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.causal_overclaim_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.empty_world_has_no_warrant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.empty_world_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.original_point_authority": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.original_point_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.original_point_warrant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.point_authority_refused_when_both_worlds_realize_targets": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.reused_fit_source_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.unsupported_point_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:a7769c70430eb834e5cc0cb5e1dbc704e884214dce967b4d91e4c42c0abdd5db",
+    "path": "tests/lean/accept/IdentificationWarrant.lean",
+    "source_sha256": "sha256:d965c7e5b71379b54f38157982374a6c0ed4404e22016b0557a23fa2e5e3807f"
+  },
+  "observed": {
+    "after_held_out": {
+      "compatible": [
+        0
+      ],
+      "identified_values": [
+        4
+      ],
+      "preferred_mechanism": "climate-forcing",
+      "refuted_rival": "preservation-shift"
+    },
+    "baseline_compatible": [
+      0,
+      1
+    ],
+    "baseline_identified_values": [
+      4,
+      3
+    ],
+    "baseline_likelihoods": {
+      "0": "3/4",
+      "1": "3/4"
+    },
+    "conditional_intervention": {
+      "control": 4,
+      "effect": 2,
+      "treated": 6
+    },
+    "exact_held_out": {
+      "climate_forecast": "1/20",
+      "observed": "1/20",
+      "rival_forecast": "0"
+    },
+    "original_filters": {
+      "chronology_excludes": 2,
+      "observation_excludes": 4,
+      "physics_excludes": 3,
+      "sampling_excludes": 5
+    },
+    "original_worlds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "predictive_fit_supported": true,
+    "reordered_constraints_and_target_equivalent": true,
+    "temporal_precedence_supported": true
+  },
+  "predecessor_audits": {
+    "GL-W07-A01-AUDIT": {
+      "application": "The archived checked circular cut retains its source-bound hypothesis. Historical identification keeps its source-selected chronology, physics, observation and sampling conditions.",
+      "audit_entry": "formal_audit",
+      "evidence_sha256": "sha256:082211ebec373c2ce91a798938caf89957c4a4cd74535d7bf77b170c1c493f7f",
+      "method_original_source": "sha256:f5ede9b690847b771531478f05630dc3f0e98a69962997ed43dd2f3eee37ae1b",
+      "named_axioms": {
+        "GeoLean.AssumptionKernel.checkedCircularSource": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.AssumptionKernel.circularContextRetained": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Scientific.Methods.CheckedAssumptionReceipt.original": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Scientific.Methods.CheckedAssumptionReceipt.sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "path": "release/formal-handoffs/GL-W07-A01/local-assumption-source.json",
+      "revision": "2ae2ef40b231691b5b26b947d1b578de155228e8",
+      "source_revision": "3e8f5d8ee7583e86fc15c07aa33175dadbd373d1",
+      "verified_executions": {
+        "accepted": 5,
+        "rejected": 8
+      }
+    },
+    "GL-W38-A02-AUDIT": {
+      "application": "The audited target/world discipline requires actual supports and selected premises. The same independently selected nonempty historical class supports both exact target membership and conditional design evaluation.",
+      "audit_entry": "scoped_audit",
+      "evidence_sha256": "sha256:7349b9c79bf476757847bf77b8d20c19d44373e121f1c70634dfc6b8dd99662c",
+      "named_axioms": {
+        "GeoLean.VariationalTargetSignature.actualState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.VariationalTargetSignature.distinctOutputs": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.VariationalTargetSignature.noSolution": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.VariationalTargetSignature.worldOutput": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.VariationalTargetSignature.worldState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "path": "release/formal-handoffs/GL-W38-A02/local-variational-target.json",
+      "revision": "0de7d18447385baf743359dc3c4c4a387d90725c",
+      "same_declarations_in_current_scientific_types": {
+        "def TargetMode.Valid": "sha256:33abf7348e1b0a3f9ff4c44751436110be6be9125f76d2622278c8538facebd7",
+        "theorem ResolvedVariationalTarget.nonunique_requires_setValued": "sha256:e00e8a6fc9418d6b43f365af1f42d63cf03c75dbf0836a77e323979ddc8a2fca"
+      },
+      "signature_sha256": "sha256:d9ae0aec900736f10f78f3c7884d6db54cd76b5bdd25d76ede2e6acc201a1404",
+      "source_revision": "4d857080108ebdaa0022b30b16ab3d65027d4bbc"
+    }
+  },
+  "proof": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/FiniteHistoricalWorldsPositive.olean\" tests/lean/accept/FiniteHistoricalWorlds.lean",
+    "exit_code": 0,
+    "log_sha256": "sha256:437a664f01717c3bad01c207c9c90976e4f80b88895c93c0745a4d5b38f9838b",
+    "named_axioms": {
+      "GeoLean.FiniteHistoricalWorldsFixture.controlled_design_proves_conditional_effect": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteHistoricalWorldsFixture.held_out_marker_narrows_and_falsifies_a_rival": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteHistoricalWorldsFixture.original_identified_set_contains_exact_actual_targets": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteHistoricalWorldsFixture.original_pair_has_equal_fit_and_distinct_outputs": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteHistoricalWorldsFixture.reordered_chronology_conditions_preserve_identification": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:f8b313da756d42fc2e0c7e94f09797778a4b67862f672d641fa8828ffaa6ea9d",
+    "path": "tests/lean/accept/FiniteHistoricalWorlds.lean",
+    "source_sha256": "sha256:67088043f9c01640b2981f90141d6447347d6c8c727ae6f26a4aff973078b9b3"
+  },
+  "readiness": {
+    "path": "release/formal-handoffs/GL-W47-SCI01/local-finite-historical-worlds-ready.json",
+    "revision": "80e7c26754a83980870dae9a02c630060bc63f51",
+    "sha256": "sha256:c6dbe529a70926c6e731269ed853458502773096098b42cb593df138856f698a",
+    "task": "GL-W47-SCI01-READY"
+  },
+  "remaining": [
+    "Authenticate real exhaustive historical classes and source-bound chronology, physics, observation and sampling meanings.",
+    "Independently adopt original held-out acquisition, causal design, controlled intervention and exclusion meanings. The retained formal effect is conditional on that exact model and design.",
+    "Bind the original scientific sources and verification result to the same installed candidate and matching W07 and W38 handoffs."
+  ],
+  "reward_regression": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/FiniteHistoricalWorldsReward.olean\" tests/lean/accept/TaskResearchReward.lean",
+    "exit_code": 0,
+    "log_sha256": "sha256:deb7c1f72cc3a858b2bf000c08afbde06b6892ae44f93dc0041ba4f509187bd4",
+    "named_axioms": {
+      "GeoLean.TaskResearchRewardFixture.blanket_abstention_and_planned_only_quota_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TaskResearchRewardFixture.counterexample_rejection_set_and_abstention_score_distinctly": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TaskResearchRewardFixture.equivalent_worlds_refuse_every_point": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TaskResearchRewardFixture.excluded_and_nonrefuting_models_receive_no_counterexample": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TaskResearchRewardFixture.full_range_and_unrealized_bounds_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TaskResearchRewardFixture.inadmissible_utility_models_and_outcomes_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TaskResearchRewardFixture.informative_quota_counts_resolved_research_outcomes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TaskResearchRewardFixture.missing_and_foreign_utility_evidence_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TaskResearchRewardFixture.mixed_and_empty_rosters_refuse_rejection": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TaskResearchRewardFixture.original_worlds_have_equal_readings_and_distinct_targets": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TaskResearchRewardFixture.planned_and_observed_utility_are_exact_and_distinct": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TaskResearchRewardFixture.selected_distinguishing_reading_supports_point": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TaskResearchRewardFixture.unbound_or_permissive_reward_policy_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:157d3d7415d8578d479cea85a0817fcc15785d2d2e5c612a4294fcb7864e4fc5",
+    "path": "tests/lean/accept/TaskResearchReward.lean",
+    "source_sha256": "sha256:ab2d41b00305f717cb9314d9d2032a8928ece27ce0da9c2d40334a821da2e457"
+  },
+  "scoped_transport_regression": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/FiniteHistoricalWorldsTransport.olean\" tests/lean/accept/ScientificTransport.lean",
+    "exit_code": 0,
+    "log_sha256": "sha256:3f2aeb113a3f4e5295e5e72a41ccf1162b48157f2f47c5296f68a6c3ca7699a4",
+    "named_axioms": {
+      "GeoLean.ScientificTransportFixture.checked_transport_preserves_scope_and_established_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.invalid_empirical_authority_refused_in_matching_scope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.invalid_numeric_domains_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.over_cap_bounds_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.scope_substitutions_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.scoped_transport_accepts_conservative_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.tightened_bounds_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.transport_at_exact_approved_caps_is_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:e715da0c780d55af1d7e1cc17b7f7c15c3e487bb330b73b86cd21a2542f1d468",
+    "path": "tests/lean/accept/ScientificTransport.lean",
+    "source_sha256": "sha256:e49dfb6426f068bcefb05a328c6d0a84dabcb113510edb6706901f901bd63cf5"
+  },
+  "source_audit": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/FiniteHistoricalWorldsDeclarations.olean\" .lake/w47-sci01/FiniteHistoricalWorldsDeclarations.lean",
+    "declaration_signatures": "GeoLean.General.HistoricalWorldClass.check_accepts.{u_1} {History : Type u_1} [DecidableEq History]\n  {study : GeoLean.General.HistoricalWorldClass History} {reading : Option (GeoLean.General.HistoricalReading History)}\n  {intervention : Option (GeoLean.General.HistoricalIntervention History)} {claim : GeoLean.General.HistoricalClaim} :\n  study.check reading intervention claim = true ↔ study.Supports reading intervention claim\nGeoLean.General.HistoricalWorldClass.check_identified_set.{u_1} {History : Type u_1} [DecidableEq History]\n  {study : GeoLean.General.HistoricalWorldClass History} {reading : Option (GeoLean.General.HistoricalReading History)}\n  {intervention : Option (GeoLean.General.HistoricalIntervention History)} {selected : List ℚ}\n  (accepted : study.check reading intervention (GeoLean.General.HistoricalClaim.identifiedSet selected) = true) :\n  study.compatible reading ≠ [] ∧\n    ∀ (value : ℚ), value ∈ selected ↔ ∃ world ∈ study.compatible reading, study.target world = value\nGeoLean.General.HistoricalWorldClass.check_intervention_effect.{u_1} {History : Type u_1} [DecidableEq History]\n  {study : GeoLean.General.HistoricalWorldClass History} {reading : Option (GeoLean.General.HistoricalReading History)}\n  {intervention : Option (GeoLean.General.HistoricalIntervention History)} {mechanism : String}\n  {design : GeoLean.General.SourceIndex} {effect : ℚ}\n  (accepted :\n    study.check reading intervention (GeoLean.General.HistoricalClaim.interventionEffect mechanism design effect) =\n      true) :\n  study.compatible reading ≠ [] ∧\n    ∃ selected,\n      intervention = some selected ∧\n        selected.study = study.source ∧\n          selected.design = design ∧\n            selected.mechanism = mechanism ∧\n              ∀ world ∈ study.compatible reading,\n                selected.applies world = true ∧ selected.treated world - selected.control world = effect\nGeoLean.General.HistoricalWorldClass.check_preferred_excludes_rival.{u_1} {History : Type u_1} [DecidableEq History]\n  {study : GeoLean.General.HistoricalWorldClass History} {reading : Option (GeoLean.General.HistoricalReading History)}\n  {intervention : Option (GeoLean.General.HistoricalIntervention History)} {mechanism : String}\n  (accepted : study.check reading intervention (GeoLean.General.HistoricalClaim.preferredMechanism mechanism) = true) :\n  study.compatible reading ≠ [] ∧\n    (∀ world ∈ study.compatible reading, study.mechanism world = mechanism) ∧\n      ∃ selected,\n        reading = some selected ∧\n          ∃ rival ∈ study.baseline.admittedStates,\n            study.mechanism rival ≠ mechanism ∧ selected.predicted rival ≠ selected.observed",
+    "exit_code": 0,
+    "log_sha256": "sha256:666c9c75139f50da8e3c6748b69ddeca284b90ae952bd0957e06488db8306995",
+    "named_axioms": {
+      "GeoLean.General.HistoricalWorldClass.check_accepts": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.HistoricalWorldClass.check_identified_set": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.HistoricalWorldClass.check_intervention_effect": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.HistoricalWorldClass.check_preferred_excludes_rival": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:a87f3454467145c98e4dcc9d6220363e7e19a1db070ab04927861299eafc73c1",
+    "source": "import GeoLean.General.AuthorityEffects\n\n#check GeoLean.General.HistoricalWorldClass.check_accepts\n#check GeoLean.General.HistoricalWorldClass.check_identified_set\n#check GeoLean.General.HistoricalWorldClass.check_intervention_effect\n#check GeoLean.General.HistoricalWorldClass.check_preferred_excludes_rival\n\n#print axioms GeoLean.General.HistoricalWorldClass.check_accepts\n#print axioms GeoLean.General.HistoricalWorldClass.check_identified_set\n#print axioms GeoLean.General.HistoricalWorldClass.check_intervention_effect\n#print axioms GeoLean.General.HistoricalWorldClass.check_preferred_excludes_rival\n",
+    "source_sha256": "sha256:944c7c468282ee98d6a1bb908426064201f0006c942197ac3ade740867f6bd4a"
+  },
+  "status": "COMPLETE_SCOPED_POSITIVE_HISTORICAL_WORLD_REPLAY",
+  "target_regression": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/FiniteHistoricalWorldsTarget.olean\" tests/lean/accept/TargetMembershipTransport.lean",
+    "exit_code": 0,
+    "log_sha256": "sha256:6a7a20f75a95b9e491eb73d5e2e4d79a83701197e14cfdfbfdff5e35d15a3aa4",
+    "named_axioms": {
+      "GeoLean.TargetMembershipTransportFixture.actual_invariance_is_admitted": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TargetMembershipTransportFixture.approved_map_accepts_actual_source_value": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TargetMembershipTransportFixture.checked_target_membership_and_complete_image": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TargetMembershipTransportFixture.contradictory_assumptions_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TargetMembershipTransportFixture.foreign_selector_pins_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TargetMembershipTransportFixture.forged_invariance_on_permutation_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TargetMembershipTransportFixture.inaccurate_state_or_output_map_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TargetMembershipTransportFixture.selected_assumptions_determine_actual_outputs": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TargetMembershipTransportFixture.unmapped_destination_output_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TargetMembershipTransportFixture.unrealized_source_value_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TargetMembershipTransportFixture.unsupported_causal_and_physical_claims_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:1e0522f2492da88934714ec305a6554b55526bbeeb0c90b047af31bc3ecc25ff",
+    "path": "tests/lean/accept/TargetMembershipTransport.lean",
+    "source_sha256": "sha256:5020a7bb43344715d5387c05cb805f3f162de1d3e2f562594429ffe13da99e35"
+  },
+  "task": "GL-W47-SCI01-REPLAY-POSITIVE"
+}
