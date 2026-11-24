@@ -1,0 +1,83 @@
+{
+  "build": "lake build +GeoLean.Statistics.RegisteredJointConfirmation",
+  "depends_on": [
+    {
+      "path": "release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-retained-coverage-scope.json",
+      "revision": "a066f256e6d1b5cc8a6438ebfea8ad6be92c86a5",
+      "sha256": "sha256:ac20361f8500128a211baf8d37b60fa6873f1709e39d2fd24976270cce5c323a",
+      "task": "GL-E2E-STATISTICAL-COVERAGE-SCOPE"
+    }
+  ],
+  "diagnostic_sha256": "sha256:82332495fb2a1021240e0b5be1a3f96a54840a237bc63c84ab12ed5595764058",
+  "direct_axiom_audits": {
+    "GeoLean.CoupledJoint.tapeExpect_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Statistics.RegisteredJointConfirmation.OriginalEvidence.coverage": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Statistics.RegisteredJointConfirmation.ReportEvidence.covers": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Statistics.RegisteredJointConfirmation.nominal_count_minimum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Statistics.RegisteredJointConfirmation.replayOriginals_joint_warrant": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Statistics.RegisteredJointConfirmation.replayOriginals_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "format": "geolean-local-retained-coverage-implementation/1",
+  "implementation": "Combine original report, registration and fitting soundness with a joint coverage warrant and exact roster and credited-success conclusions for the accepted report. Preserve the distinct conditional finite-product probability and observed tape results.",
+  "method_object": {
+    "bytes": 2497952,
+    "sha256": "sha256:af95d2baf92a7cd1158679287150964139c325dc3844220904ed2e74b405dd8f"
+  },
+  "method_source": {
+    "bytes": 39248,
+    "path": "lean/GeoLean/Statistics/RegisteredJointConfirmation.lean",
+    "sha256": "sha256:6a26f62e719e6defc3cfe12739882cc08e24463884ed225ed790d8c0146da464"
+  },
+  "next": "Prepare and replay the six retained originals and extracted tape. Reconstruct all 80 intervals and the tape-derived campaign counts separately. Pin one changed prior with exact fit-stage refusal.",
+  "selected_statement": "@GeoLean.Statistics.RegisteredJointConfirmation.replayOriginals_joint_warrant : ∀\n  {pins : GeoLean.Statistics.RegisteredJointConfirmation.Custody}\n  {raw : GeoLean.Statistics.RegisteredJointConfirmation.Originals} {limits : GeoLean.Wire.Limits}\n  {result : GeoLean.Statistics.RegisteredJointConfirmation.Replayed},\n  GeoLean.Statistics.RegisteredJointConfirmation.replayOriginals pins raw limits = Except.ok result →\n    ∀ (θ : ℝ) (u v : GeoLean.Statistics.RegisteredJointConfirmation.Target → ℝ),\n      ↑result.registration.science.posterior.1 ≤ θ ∧ θ ≤ ↑result.registration.science.posterior.2 →\n        (∀ (i : GeoLean.Statistics.RegisteredJointConfirmation.Target),\n            ↑(result.registration.science.gradual.reference i).1 ≤ u i ∧\n              u i ≤ ↑(result.registration.science.gradual.reference i).2) →\n          (∀ (i : GeoLean.Statistics.RegisteredJointConfirmation.Target),\n              ↑(result.registration.science.pulsed.reference i).1 ≤ v i ∧\n                v i ≤ ↑(result.registration.science.pulsed.reference i).2) →\n            19 / 20 ≤\n                1 -\n                  GeoLean.CoupledJoint.tapeExpect\n                    (GeoLean.CoupledJoint.miss\n                      (GeoLean.Statistics.RegisteredJointConfirmation.CoversAll result.registration.science θ u v))\n                    256 0 0 ∧\n              result.report.campaigns.length = GeoLean.Statistics.RegisteredJointConfirmation.campaignNames.length ∧\n                result.report.successful =\n                    List.countP GeoLean.Statistics.RegisteredJointConfirmation.Campaign.success\n                      result.report.campaigns ∧\n                  List.Forall₂\n                    (fun entry campaign =>\n                      campaign.gradual = GeoLean.Statistics.RegisteredJointConfirmation.gradualCount raw.tape entry.2 ∧\n                        (campaign.success = true →\n                          GeoLean.Statistics.RegisteredJointConfirmation.CoversAll result.registration.science θ u v\n                            (GeoLean.Statistics.RegisteredJointConfirmation.gradualCount raw.tape entry.2)))\n                    GeoLean.Statistics.RegisteredJointConfirmation.campaignNames.zipIdx result.report.campaigns",
+  "status": "kernel-checked",
+  "task": "GL-E2E-STATISTICAL-COVERAGE-CHANGE-01"
+}
