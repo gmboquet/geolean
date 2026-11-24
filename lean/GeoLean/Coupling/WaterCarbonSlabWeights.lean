@@ -181,7 +181,7 @@ theorem Checked.original {limits bits selected raw} (result : Checked limits bit
       decodeProfile bits selected value = some result.profile :=
   decodeBytes_sound result.decoded
 
-private theorem decideOption {α : Type} {checked : Option α}
+theorem decideOption {α : Type} {checked : Option α}
     (result : {accepted : Bool // checked.isSome = accepted}) :
     if result.val then ∃ admission, checked = some admission else checked = none := by
   obtain ⟨accepted, h⟩ := result
