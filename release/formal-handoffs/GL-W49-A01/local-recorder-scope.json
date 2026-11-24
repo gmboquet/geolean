@@ -1,0 +1,59 @@
+{
+  "base_revision": "cfb98170f72f91eaa367c20af266c7c69173972b",
+  "continuation": {
+    "action": "Derive the selected original-projection theorem from replay_sound, declared_slot and bound_and_ordered. Preserve the decoder and all outcome statuses.",
+    "archive_command": "PYTHONPATH=. python3 -B tools/replay_fixed_campaign.py --lake LAKE --seconds 300",
+    "build_command": "lake build +GeoLean.RecordedRun",
+    "depends_on": [
+      "GL-W49-A01-SCOPE"
+    ],
+    "expected": "Build the named theorem against the pinned Lean imports. At replay, retain the complete archive roster and the synthetic failed and aborted outcomes, and obtain kernel-checked refusal of the missing failure control.",
+    "fixture_command": "lake env lean -j 1 --tstack=65536 tests/lean/accept/FixedCampaignLineage.lean",
+    "source": "lean/GeoLean/RecordedRun.lean",
+    "task": "GL-W49-A01-CHANGE-01"
+  },
+  "depends_on": [],
+  "fixtures": {
+    "historical_originals": {
+      "archive": "tests/fixtures/fixed_campaign_lineage/retained-ledger.tar.xz",
+      "expected": "Retain exactly 768 scheduled slots and outcomes, with 256 slots in each of fit, calibration and confirmation.",
+      "prior_replay": "release/formal-handoffs/GL-W49-E2E01/local-fixed-campaign-lineage.json"
+    },
+    "typed_control": {
+      "negative": "GeoLean.FixedCampaignFixture.missing_failure_refused removes only the failed row from the same fixture and keeps the declared sample size.",
+      "path": "tests/lean/accept/FixedCampaignLineage.lean",
+      "positive": "GeoLean.FixedCampaignFixture.complete_with_failed_and_aborted retains one completed, one failed and one aborted attempt."
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "input_contract": {
+    "admission": "FixedCampaign.replay accepts the bounded original projection only when the row count matches the frozen sample size and Campaign.Valid holds. The typed row binds the scheduled sample to its registered run, exposure and outcome.",
+    "frozen_protocol": "scicert-controlled-fixed-n-protocol/0.1",
+    "lean_projection": "geolean-fixed-campaign-projection/1",
+    "retained_report": "scicert-e2e-controlled-fixed-n-ledger-report/0.1"
+  },
+  "proposition": {
+    "name": "GeoLean.RecordedRun.replay_accounts_for_each_scheduled_slot",
+    "proof_inputs": [
+      "GeoLean.RecordedRun.FixedCampaign.replay_sound",
+      "GeoLean.RecordedRun.FixedCampaign.declared_slot",
+      "GeoLean.RecordedRun.FixedCampaign.bound_and_ordered"
+    ],
+    "statement": "For all projection bytes, wire limits and campaigns, if FixedCampaign.replay bytes limits = some campaign, then for every index less than campaign.header.sampleSize there exists exactly one row satisfying row ∈ campaign.rows ∧ row.sample.index = index. Every such row satisfies row.Bound campaign.header ∧ row.InOrder campaign.header, irrespective of the decoded outcome status.",
+    "status": "selected for CHANGE-01"
+  },
+  "remaining_obligations": [
+    "SciCert's recorder and acquisition owners must supply the selected frozen protocol, sealed recorder bytes and an independently authenticated acquisition-law receipt for the same run before crediting sampling validity.",
+    "A complete Lean projection leaves sampling validity open where origin evidence is absent. A projection with a missing scheduled outcome is inadmissible. External completeness beyond the declared recorder scope remains an independent premise."
+  ],
+  "scope": "Account for every scheduled slot, including failed and aborted attempts, inside a fixed-count recorder projection. Keep authority for the origin and sampling law with the separately selected acquisition evidence.",
+  "source": "lean/GeoLean/RecordedRun.lean",
+  "source_sha256": {
+    "lean/GeoLean/RecordedRun.lean": "sha256:3496784b909e4d8cc58df2d87db552bc692e5c1be4f53e1f917c838fbbd1d471",
+    "lean/GeoLean/RecordedRun/FixedCampaign.lean": "sha256:9fefbf40b1c9df94d9cd0fedd2f523b5cded02acf776c44b604a9509c5174f79",
+    "release/formal-handoffs/GL-W49-E2E01/local-fixed-campaign-lineage.json": "sha256:7cfbc9872cb19456c16735bcb78d1109304ef34a107ff5043d63815f8ebaa9c3",
+    "tests/fixtures/fixed_campaign_lineage/retained-ledger.tar.xz": "sha256:ad04c659dc972aa9661d66a735f01873e8948ae7d21124d39d19bcddbf0ce5f6",
+    "tests/lean/accept/FixedCampaignLineage.lean": "sha256:4416809f25626fad1cc7b64f2fc9212ee8aee5a1a7dc69aa1e05a3290c08e276"
+  },
+  "task": "GL-W49-A01-SCOPE"
+}
