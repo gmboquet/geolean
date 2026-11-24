@@ -1,3 +1,4 @@
+import GeoLean.General.TemporalTargetSource
 import GeoLean.Proof.ControlledStudyOriginals
 import GeoLean.Wire.CanonicalEncoding
 import GeoLean.Wire.Fields
@@ -258,11 +259,15 @@ private def SupportDocuments.measure (documents : SupportDocuments) (hash : Hash
   some ⟨← canonicalDigest? hash limits documents.physics, ← canonicalDigest? hash limits documents.chronology,
     ← canonicalDigest? hash limits documents.fossils, ← canonicalDigest? hash limits documents.identification⟩
 
-private def chronologySource? (hash : Hasher) (limits : Limits) (remap dated : Value) : Option String := do
+private def chronologySelection? (remap dated : Value) : Option (List (String × Value) × Value) := do
   let keys := ["dated_control_id", "inference_date_id", "scale", "offset"]
   let fields ← object? ("source_digest" :: keys) remap
   let controlId ← text? (← field? fields "dated_control_id")
   let control ← uniqueRecord? (← lookup? dated "dated_controls") "control_id" controlId
+  some (fields, control)
+
+private def chronologySource? (hash : Hasher) (limits : Limits) (remap dated : Value) : Option String := do
+  let (fields, control) ← chronologySelection? remap dated
   let source ← canonicalDigest? hash limits (.object [
     ("format", .string "scicert-chronology-remap-source/0.1"), ("dated_control", control),
     ("remap", .object (fields.filter (fun entry => entry.1 != "source_digest")))])
@@ -542,11 +547,170 @@ theorem CheckedForcing.source_meaning {hash selected source request limits bits}
     forcing.projection.agrees checked.claim.horizon dependencies.measured :=
   ⟨checked.sourcePinned, decodeBytes_sound forcing.original, forcing.agrees⟩
 
+open GeoLean.General.TemporalTargetSource (Axis Interval)
+
+private def ageInterval? (bits : Nat) (value : Value) : Option Interval := do
+  let fields ← object? ["lower", "upper"] value
+  let lower ← rational? bits (← field? fields "lower")
+  let upper ← rational? bits (← field? fields "upper")
+  if lower ≤ upper then some ⟨lower, upper⟩ else none
+
+private def chronologyAxis? (bits : Nat) (value : Value) : Option Axis := do
+  let fields ← object? ["convention_id", "canonical_meaning", "unit", "direction", "epoch_offset", "source_digest"] value
+  literal? "years-CE/v1" (← field? fields "canonical_meaning")
+  some ⟨← text? (← field? fields "convention_id"),
+    ← GeoLean.General.TemporalTargetSource.decodeUnit (← field? fields "unit"),
+    ← GeoLean.General.TemporalTargetSource.decodeDirection (← field? fields "direction"),
+    ← rational? bits (← field? fields "epoch_offset"), ← digest? (← field? fields "source_digest")⟩
+
+private def canonicalInterval (axis : Axis) (observed : Interval) : Interval :=
+  let lo := axis.toCanonical observed.lower
+  let hi := axis.toCanonical observed.upper
+  ⟨min lo hi, max lo hi⟩
+
+private def chronologyDate? (value : Value) : Option (String × String) := do
+  let fields ← object? ["date_id", "shared_group"] value
+  some (← text? (← field? fields "date_id"), ← text? (← field? fields "shared_group"))
+
+private structure ChronologyMode where
+  id : String
+  mass : ℚ
+  ages : List (String × ℚ)
+
+private def chronologyMode? (bits : Nat) (dates : List String) (value : Value) : Option ChronologyMode := do
+  let fields ← object? ["mode_id", "prior_weight", "likelihood_weight", "ages", "state"] value
+  let id ← text? (← field? fields "mode_id")
+  let prior ← rational? bits (← field? fields "prior_weight")
+  let likelihood ← rational? bits (← field? fields "likelihood_weight")
+  unless 0 < prior && 0 < likelihood do none
+  let ages ← object? dates (← field? fields "ages")
+  let measured ← ages.mapM fun (id, original) => do
+    some (id, ← rational? bits original)
+  some ⟨id, prior * likelihood, measured⟩
+
+structure InferredAge where
+  id : String
+  mean : ℚ
+  enclosure : Interval
+  deriving DecidableEq
+
+private def inferredAges? (bits : Nat) (value : Value) : Option (ℚ × ℚ × List InferredAge) := do
+  let fields ← object? ["format", "model", "dates", "modes", "withheld", "integration_error", "prior_alternatives", "claim"] value
+  literal? "scicert-chronology-inference/0.1" (← field? fields "format")
+  let .array rawDates ← field? fields "dates" | none
+  let .array rawModes ← field? fields "modes" | none
+  unless 2 ≤ rawDates.length && rawDates.length ≤ 32 && 2 ≤ rawModes.length && rawModes.length ≤ 128 do none
+  let dates ← rawDates.mapM chronologyDate?
+  let ids := dates.map Prod.fst
+  unless ids.Nodup && (dates.map Prod.snd).dedup.length == 1 do none
+  let modes ← rawModes.mapM (chronologyMode? bits ids)
+  unless (modes.map ChronologyMode.id).Nodup do none
+  let normalizer := (modes.map ChronologyMode.mass).sum
+  let error ← object? ["age", "state", "prediction", "error_witness"] (← field? fields "integration_error")
+  let radius ← nonnegative? bits (← field? error "age")
+  let claim ← object? ["normalizer", "age_means", "age_enclosures", "state_mean", "state_enclosure",
+    "retained_modes", "temporal_order", "withheld_prediction"] (← field? fields "claim")
+  let declaredNormalizer ← rational? bits (← field? claim "normalizer")
+  unless 0 < normalizer && normalizer == declaredNormalizer do none
+  let means ← object? ids (← field? claim "age_means")
+  let enclosures ← object? ids (← field? claim "age_enclosures")
+  let results ← ids.mapM fun id => do
+    let products ← modes.mapM fun mode => do some (mode.mass * (← mode.ages.lookup id))
+    let mean := products.sum / normalizer
+    let enclosure : Interval := ⟨mean - radius, mean + radius⟩
+    let declaredMean ← rational? bits (← field? means id)
+    let declaredEnclosure ← ageInterval? bits (← field? enclosures id)
+    if mean = declaredMean ∧ enclosure = declaredEnclosure then
+      some (InferredAge.mk id mean enclosure)
+    else none
+  some (normalizer, radius, results)
+
+structure ChronologyProjection where
+  datedDocument : String
+  identification : String
+  remapSource : String
+  control : String
+  scale : ℚ
+  offset : ℚ
+  observed : Interval
+  normalizer : ℚ
+  radius : ℚ
+  ages : List InferredAge
+  selectedAge : InferredAge
+
+def ChronologyProjection.mapped (projection : ChronologyProjection) : Interval :=
+  ⟨projection.scale * projection.observed.lower + projection.offset,
+    projection.scale * projection.observed.upper + projection.offset⟩
+
+/-- Recompute the baseline finite-law age enclosures. The selected withheld
+    observation is converted to CE years before applying the selected remap. -/
+def chronologyProjection? (hash : Hasher) (limits : Limits) (bits : Nat) (value : Value) :
+    Option ChronologyProjection := do
+  let fields ← sourceFields? value
+  let documents ← supportDocuments? fields
+  let dated ← canonicalDigest? hash limits documents.chronology
+  let identification ← canonicalDigest? hash limits documents.identification
+  literal? "scicert-chronology-observations/0.1" (← lookup? documents.chronology "format")
+  let maps ← object? ["chronology", "forcing", "fossil"] (← field? fields "scale_maps")
+  let map ← field? maps "chronology"
+  let (parts, rawControl) ← chronologySelection? map documents.chronology
+  let remapSource ← chronologySource? hash limits map documents.chronology
+  let control ← text? (← field? parts "dated_control_id")
+  let id ← text? (← field? parts "inference_date_id")
+  let scale ← rational? bits (← field? parts "scale")
+  let offset ← rational? bits (← field? parts "offset")
+  literal? "withheld" (← lookup? rawControl "partition")
+  literal? "independent-of-candidate/v1" (← lookup? rawControl "dependence")
+  let axis ← chronologyAxis? bits (← lookup? documents.chronology "time_axis")
+  let observed ← ageInterval? bits (← lookup? rawControl "age_interval")
+  let history ← lookup? documents.identification "historical_uq"
+  let (normalizer, radius, ages) ← inferredAges? bits (← lookup? history "chronology")
+  let age ← ages.find? (fun age => age.id == id)
+  some ⟨dated, identification, remapSource, control, scale, offset, canonicalInterval axis observed,
+    normalizer, radius, ages, age⟩
+
+def ChronologyProjection.agrees (result : ChronologyProjection) (supports : SupportDigests)
+    (channels : Uncertainties) : Prop :=
+  result.datedDocument = supports.chronology ∧ result.identification = supports.identification ∧
+  result.remapSource = channels.chronology.source ∧ 0 < result.scale ∧
+  result.mapped.lower ≤ result.selectedAge.enclosure.lower ∧
+  result.selectedAge.enclosure.upper ≤ result.mapped.upper
+
+instance (result : ChronologyProjection) (supports : SupportDigests) (channels : Uncertainties) :
+    Decidable (result.agrees supports channels) := by
+  unfold ChronologyProjection.agrees
+  infer_instance
+
+structure CheckedChronology {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} (dependencies : CheckedDependencies checked)
+    (uncertainties : CheckedUncertainties checked) where
+  projection : ChronologyProjection
+  original : decodeBytes (chronologyProjection? hash limits bits) source limits = some projection
+  agrees : projection.agrees dependencies.measured uncertainties.rows
+
+def CheckedDependencies.bindChronology {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} (dependencies : CheckedDependencies checked)
+    (uncertainties : CheckedUncertainties checked) : Option (CheckedChronology dependencies uncertainties) := do
+  let ⟨projection, original⟩ ← (decodeBytes (chronologyProjection? hash limits bits) source limits).attach
+  if agrees : projection.agrees dependencies.measured uncertainties.rows then
+    some ⟨projection, original, agrees⟩
+  else none
+
+theorem CheckedChronology.source_meaning {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    {uncertainties : CheckedUncertainties checked} (chronology : CheckedChronology dependencies uncertainties) :
+    Pinned hash source checked.declared.source ∧
+    (∃ document, Grammar.ByteDocument source document ∧ Grammar.Admissible limits source document ∧
+      chronologyProjection? hash limits bits document = some chronology.projection) ∧
+    chronology.projection.agrees dependencies.measured uncertainties.rows :=
+  ⟨checked.sourcePinned, decodeBytes_sound chronology.original, chronology.agrees⟩
+
 #print axioms Checked.source_meaning
 #print axioms Checked.measurement_requirement
 #print axioms Uncertainties.groups_preserve
 #print axioms CheckedUncertainties.source_meaning
 #print axioms CheckedDependencies.source_meaning
 #print axioms CheckedForcing.source_meaning
+#print axioms CheckedChronology.source_meaning
 
 end GeoLean.Proof.ScientificChainSource
