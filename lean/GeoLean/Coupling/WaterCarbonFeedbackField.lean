@@ -46,12 +46,12 @@ structure Review where
 def Review.measurementDecision (review : Review) : Decision :=
   responseDecision review.initial review.criteria review.observation review.model.candidate review.model.enclosure
 
-private def combine : Decision → Decision → Decision
+def combine : Decision → Decision → Decision
   | .rejected, _ | _, .rejected => .rejected
   | .within, .within => .within
   | _, _ => .unresolved
 
-private theorem combine_within {first second : Decision} :
+theorem combine_within {first second : Decision} :
     combine first second = .within ↔ first = .within ∧ second = .within := by
   cases first <;> cases second <;> decide
 
