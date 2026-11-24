@@ -1,0 +1,103 @@
+{
+  "candidate_revision": "21b8f4853f4a0b64bd841a18cbe0a64255ac4e0e",
+  "common_originals": {
+    "chronology": {
+      "bytes": 379,
+      "path": "tests/fixtures/e2e_observations/chronology.csv",
+      "revision": "c55d17975e0e8f50d7d9eb3763e8e0b94a18c121",
+      "sha256": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8"
+    },
+    "context": {
+      "bytes": 29985,
+      "path": "tests/fixtures/e2e_observations/context.json",
+      "revision": "c55d17975e0e8f50d7d9eb3763e8e0b94a18c121",
+      "sha256": "sha256:8e1e104c6baf391156feec327d802ddbc00b142a21d2a32d155ed8b5f4b292cc"
+    },
+    "fossils": {
+      "bytes": 1185,
+      "path": "tests/fixtures/e2e_observations/fossil_counts.csv",
+      "revision": "c55d17975e0e8f50d7d9eb3763e8e0b94a18c121",
+      "sha256": "sha256:83039fdef561256498cda81c9fe54a7b60d106d86ed866e774181eedaa9dbe1a"
+    },
+    "protocol": {
+      "bytes": 16533,
+      "path": "tests/fixtures/e2e_observations/protocol.json",
+      "revision": "c55d17975e0e8f50d7d9eb3763e8e0b94a18c121",
+      "sha256": "sha256:fa3eeb56756f179f8b530f67c7ee6ca8c7850244a6bf936bcdbd3041deaf8d04"
+    }
+  },
+  "control": {
+    "byte_literal": {
+      "new": "\"upper\": \"217961/1000000\"",
+      "old": "\"upper\": \"108981/500000\""
+    },
+    "changed": "217961/1000000",
+    "changed_publication": {
+      "bytes": 2847,
+      "sha256": "sha256:33e024662d1e093fe9fa58190d325e6cbfdc8c12b9208dd56dd0dd44a5969839"
+    },
+    "expected": "The publication no longer covers the exact fitted count likelihood band for fit-fossil-a and history_gradual.",
+    "field": "count_bands[0].upper",
+    "observed_count_and_dating_originals_unchanged": true,
+    "original": "108981/500000",
+    "original_publication": {
+      "bytes": 2846,
+      "sha256": "sha256:42ac17b5e2395df271c886ee8f42ec7d95d0aec95513d19ea3f8e3f258aa0c65"
+    }
+  },
+  "depends_on": [
+    "GL-E2E-FOSSIL-LIKELIHOOD-SCOPE"
+  ],
+  "expected_named_declaration": "ControlledObservationInput.refused",
+  "expected_true_refusal_proposition": "¬ (∀ i : Fin requested.countBands.length, (requested.countBands.get i).Covers terms)",
+  "format": "geolean-local-development-handoff/1",
+  "generated_source_sha256": "sha256:d55cf6423a23e1e6fd93c7c252c7d695692274c3b589a6707797d7357bddcf67",
+  "local_fixture_authoring_check": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 --root=\"$OUTPUT\" -o \"$OUTPUT/Proof.olean\" \"$OUTPUT/Proof.lean\"",
+    "diagnostic_sha256": "sha256:add7c356aacb7e4b33bba9be8dc4b58312dd09a530d63b6cee2e14a2cf19d969",
+    "exit_code": 0,
+    "named_axioms": {
+      "ControlledObservationInput.contextValid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ControlledObservationInput.protocolValid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ControlledObservationInput.refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:0f6276e97adffaee2088235e34c051f9d554052bc19a657c46d14ecacaa6fabf",
+    "scope": "Local fixture preparation on retained development originals. The registered positive replay has its own prerequisite audits."
+  },
+  "owned_generator": {
+    "path": "geolean/core/observation_native.py",
+    "revision": "21b8f4853f4a0b64bd841a18cbe0a64255ac4e0e",
+    "sha256": "sha256:d081c84720a1570012725e5866b16057eaeb833eec802711d542d9a520ee6c42"
+  },
+  "renderer_usage": "Reconstruct the changed publication by the exact byte replacement, then use render_source with default Budget and refusal=\"narrowed_count_bound\".",
+  "scope": {
+    "path": "release/formal-handoffs/GL-E2E-FOSSIL-LIKELIHOOD/local-fossil-likelihood-scope.json",
+    "revision": "f479860bc7d5bef117087b9d91b5f32596d57447",
+    "sha256": "sha256:c3bc1c925c15626ef62cae11fdf8cabe55abce304bba3739d4193a6251a295c4",
+    "task": "GL-E2E-FOSSIL-LIKELIHOOD-SCOPE"
+  },
+  "status": "one_field_scoped_count_likelihood_refusal_fixture",
+  "task": "GL-E2E-FOSSIL-LIKELIHOOD-FIXTURE-NEGATIVE"
+}
