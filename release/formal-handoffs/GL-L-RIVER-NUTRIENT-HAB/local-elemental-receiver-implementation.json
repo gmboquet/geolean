@@ -1,0 +1,72 @@
+{
+  "dependency_candidate_revision": "4c16e65d2e27eaa6a15ef3bb125c120908dd3a76",
+  "format": "geolean-local-river-elemental-receiver-implementation/1",
+  "next": "Replay one exact pair of dissolved and particulate environmental stocks and a single altered internal transfer with all external fields fixed.",
+  "proof_object": {
+    "artifact": "RiverElementalReceiver.olean",
+    "bytes": 1028144,
+    "module": "GeoLean.Coupling.RiverElementalReceiver",
+    "sha256": "sha256:9c5b4a96d14ee7069a01a16472f2f1f24abdcd551edd6d5db660a3a03b075867"
+  },
+  "scope": {
+    "bytes": 2736,
+    "path": "release/formal-handoffs/GL-L-RIVER-NUTRIENT-HAB/local-elemental-receiver-scope.json",
+    "sha256": "sha256:d471b2c421536c63f21f5c7f5b3826f6243f0eb78c527f1491f7116140925f25"
+  },
+  "scope_result": "The selected terrain-independent environmental ledger retains both original phase arrivals at the exact shifted window. Its four column and bed residuals sum to the elemental external residual. Shared deposition, recycling and phase transfers cancel before external interval arithmetic, while each individual phase and compartment retains its own check.",
+  "selected_origin_type_source": {
+    "bytes": 86502,
+    "path": "lean/GeoLean/General/ScientificTypes.lean",
+    "sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+  },
+  "source": {
+    "bytes": 7163,
+    "path": "lean/GeoLean/Coupling/RiverElementalReceiver.lean",
+    "sha256": "sha256:43f61f09d3fb9bcc262901253580b10d2acbe99b88fcb7a531c57cfea39cee7b"
+  },
+  "task": "GL-L-RIVER-NUTRIENT-HAB-CHANGE-01",
+  "verification": {
+    "command": "lake --no-cache --rehash --no-ansi build +GeoLean.Coupling.RiverElementalReceiver",
+    "environment": {
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+      "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+      "toolchain": "leanprover/lean4:v4.24.0"
+    },
+    "exit_code": 0,
+    "log": {
+      "artifact": "build.log",
+      "bytes": 44429,
+      "sha256": "sha256:765a78f0fd6c2ca5ffd4b607bc8fb760c54e9014c27da02d58d6398d78b2bb88"
+    },
+    "named_axioms": {
+      "GeoLean.Coupling.RiverElementalReceiver.Checked.retains_arrival_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Coupling.RiverElementalReceiver.Selection.local_pass_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Coupling.RiverElementalReceiver.Step.element_residual_enclosed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Coupling.RiverElementalReceiver.Step.internal_exchange_cancels": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Coupling.RiverElementalReceiver.check_accepts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}
