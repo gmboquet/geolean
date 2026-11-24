@@ -67,6 +67,13 @@ def indexedVertex (original : AnisotropicSource.Mesh) (cell : Fin 2) (vertex : F
   let point := original.vertices[indices vertex]!
   ![(point.x : ℝ), (point.y : ℝ)]
 
+/-- Affine coordinates from the exact source vertex order, in the model's
+existing spatial coordinates. -/
+def indexedMap (original : AnisotropicSource.Mesh) (cell : Fin 2) (point : Coordinates 2) :
+    Coordinates 2 :=
+  let vertices := indexedVertex original cell
+  vertices 0 + (edgeFromVertices vertices).mulVec point
+
 theorem selected_mesh_vertex {packet : Packet} (checked : E2ETwoCellReplay.selectedMesh packet)
     (cell : Fin 2) (vertex : Fin 3) :
     (mesh.cell cell).vertex vertex = indexedVertex packet.model.mesh cell vertex := by

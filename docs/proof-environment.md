@@ -547,10 +547,13 @@ observation use and independently alter the error radius, a mesh vertex
 or one component of the output weight in the separate FEM request.
 The mesh proof relates all six oriented triangle vertex slots to the
 original request vertex table. The original boundary roster carries the
-zero dimension on each of its four records. The replay also rejects
-a separate request with the first boundary dimension changed. The formal
-handoff also requires the SciCert proof request and an independently
-approved candidate environment.
+zero dimension on each of its four records. The affine maps reconstructed
+from those vertices transport the original output density to the two
+reference triangles with unit Jacobians. In the archived coordinates the
+first map is the identity and the second sends (x, y) to (1 − y, x + y).
+The replay rejects a changed boundary dimension and a reversed second
+triangle. The formal handoff also requires the SciCert proof request and
+an independently approved candidate environment.
 
 For the selected study, supply the original file inventory, the exact
 proof request and its role map, and a host-approved compiler bundle.

@@ -91,6 +91,50 @@ theorem originalMeshContext :
   rw [accepted] at selected
   exact ⟨replayed, accepted, original.registered_mesh_context, Option.some.inj selected⟩
 
+private def archivedVertexTable : List AnisotropicSource.Vec2 :=
+  [⟨0, 0⟩, ⟨1, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩]
+
+private def archivedCellOrder : List AnisotropicSource.CellIndices :=
+  [⟨0, 1, 2⟩, ⟨1, 3, 2⟩]
+
+private noncomputable def referenceMap (cell : Fin 2) (point : Point) : Point :=
+  if cell = 0 then point else ![1 - point 1, point 0 + point 1]
+
+private theorem exactReferenceMap (originalMesh : AnisotropicSource.Mesh)
+    (vertices : originalMesh.vertices = archivedVertexTable)
+    (elements : originalMesh.elements = archivedCellOrder) (cell : Fin 2) :
+    E2ETwoCellBalance.indexedMap originalMesh cell = referenceMap cell := by
+  funext point coordinate
+  unfold E2ETwoCellBalance.indexedMap E2ETwoCellBalance.indexedVertex
+  rw [vertices, elements]
+  fin_cases cell <;> fin_cases coordinate <;>
+    norm_num [archivedVertexTable, archivedCellOrder, referenceMap, SimplexIntegration.edgeFromVertices,
+      Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  ring
+
+theorem originalReferenceOutput :
+    ∃ replayed qoi, result = some replayed ∧ replayed.fem.claim.request.qoi = some qoi ∧
+      (∀ cell, (mesh.cell cell).map = referenceMap cell) ∧
+      let load := source replayed.fem.packet
+      let state := (problem load).value (weak_solution_exists load)
+      physicalOutput replayed.fem.packet = (qoi.offset : ℝ) +
+        ∑ cell : Fin 2, MixedSquareQoI.referenceContribution qoi state cell (referenceMap cell) := by
+  have selected : result.map (fun replayed => let m := replayed.fem.claim.request.model.mesh
+      (m.vertices, m.elements)) = some (archivedVertexTable, archivedCellOrder) := by decide +kernel
+  obtain ⟨replayed, accepted, original⟩ := certified
+  rw [accepted] at selected
+  obtain ⟨vertices, elements⟩ := Prod.mk.inj (Option.some.inj selected)
+  have maps := exactReferenceMap _ vertices elements
+  obtain ⟨qoi, requested, output⟩ := original.registered_reference_output
+  refine ⟨replayed, qoi, accepted, requested, ?_, ?_⟩
+  · intro cell
+    exact (original.registered_mesh_context.cell_map cell).trans (maps cell)
+  · simpa only [maps] using output
+
+theorem reversedReferenceCellRefused :
+    (replayBytes {} 8192 pins {original with request := reversedReferenceCell} bounds).isNone = true :=
+  by decide +kernel
+
 theorem changedBoundaryDimensionRefused :
     (replayBytes {} 8192 pins {original with request := changedBoundaryDimension} bounds).isNone = true :=
   by decide +kernel
@@ -117,6 +161,8 @@ theorem wrongFEMRequestRefused :
 #print axioms registeredSpatialOutput
 #print axioms changedOutputWeightRefused
 #print axioms originalMeshContext
+#print axioms originalReferenceOutput
+#print axioms reversedReferenceCellRefused
 #print axioms changedBoundaryDimensionRefused
 #print axioms changedMeshRefused
 #print axioms wrongTerminalRefused

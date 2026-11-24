@@ -443,6 +443,34 @@ theorem FromOriginal.registered_mesh_context {limits bits pins raw result}
   · simpa only [fem.resolved_context.mesh_exact] using
       E2ETwoCellBalance.selected_mesh_vertex fem.resolved_context.geometry cell vertex
 
+theorem MeshContext.cell_map {requestBytes fem} (context : MeshContext requestBytes fem)
+    (cell : Fin 2) :
+    (mesh.cell cell).map = E2ETwoCellBalance.indexedMap fem.claim.request.model.mesh cell := by
+  have vertices : (mesh.cell cell).vertex =
+      E2ETwoCellBalance.indexedVertex fem.claim.request.model.mesh cell := funext (context.2 cell)
+  funext point
+  rw [SimplexIntegration.Cell.map_from_vertices, vertices]
+  rfl
+
+/-- Express the same continuum output used by the reservoir as a sum over
+the two reference triangles, using only the original request's cell maps. -/
+theorem FromOriginal.registered_reference_output {limits bits pins raw result}
+    (original : FromOriginal limits bits pins raw result) :
+    ∃ qoi, result.fem.claim.request.qoi = some qoi ∧
+      let load := source result.fem.packet
+      let state := (problem load).value (weak_solution_exists load)
+      physicalOutput result.fem.packet = (qoi.offset : ℝ) +
+        ∑ cell : Fin 2, MixedSquareQoI.referenceContribution qoi state cell
+          (E2ETwoCellBalance.indexedMap result.fem.claim.request.model.mesh cell) := by
+  obtain ⟨qoi, requested, _, output⟩ := original.registered_spatial_output
+  refine ⟨qoi, requested, ?_⟩
+  dsimp only
+  rw [output]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro cell _
+  rw [MixedSquareQoI.cellContribution_reference, original.registered_mesh_context.cell_map cell]
+
 private theorem original_document {raw limits value}
     (decoded : decodeBytes some raw limits = some value) :
     Grammar.ByteDocument raw value ∧ Grammar.Admissible limits raw value := by
