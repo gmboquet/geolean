@@ -1,0 +1,89 @@
+{
+  "candidate_revision": "529e8bcbedc2a339778e8d6460ecbeadcb769ed3",
+  "commands": {
+    "build": "lake build +GeoLean.OneStrata.R02.ReworkingDecision",
+    "negative": "LEAN_PATH=\"$OUTPUT\" lake env lean -j 1 --tstack=65536 -o \"$OUTPUT/OneStrataR02FitLossControl.olean\" tests/lean/support/OneStrataR02FitLossControl.lean",
+    "output": "Use one fresh private OUTPUT directory and select the same candidate and package objects for the pair.",
+    "positive": "lake env lean -j 1 --tstack=65536 -o \"$OUTPUT/OneStrataR02FitLoss.olean\" tests/lean/support/OneStrataR02FitLoss.lean"
+  },
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lock": {
+      "bytes": 3530,
+      "path": "lake-manifest.json",
+      "revision": "529e8bcbedc2a339778e8d6460ecbeadcb769ed3",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    }
+  },
+  "expected": {
+    "negative": "Refuse the changed reference deposition coordinate 30 at the original selected point 25.",
+    "positive": "Exact paired margin hull [-3/20,-5/64] and all required decisions within; unpaired hull and zero reference remain unresolved."
+  },
+  "fixtures": {
+    "negative": {
+      "bytes": 1302,
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R02/local-r02-reworking-fixture-negative.json",
+      "revision": "529e8bcbedc2a339778e8d6460ecbeadcb769ed3",
+      "sha256": "sha256:ac0cfff06318f59e428fa87eae63c690203cd1ca7902c5f27d737c611d072c11"
+    },
+    "positive": {
+      "bytes": 1998,
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R02/local-r02-reworking-fixture-positive.json",
+      "revision": "cf6dff598564ba3f6fd404d879270f305e4e0465",
+      "sha256": "sha256:07a8052237390b26d064a428736576c66330ea11d4166766fd512b657eefe8d2"
+    }
+  },
+  "format": "geolean-onestrata-r02-fit-loss-ready/1",
+  "registered_upstream_local_audits": [
+    {
+      "named_scoped_support": "GeoLean.General.ForecastRoster.check_source",
+      "receipt": {
+        "bytes": 8815,
+        "path": "release/formal-handoffs/GL-W38-PIL01/local-forecast-chronology-audit.json",
+        "revision": "6a5ccd39bb218de4d66df7b63776afe8a27cc912",
+        "sha256": "sha256:a7c5f1d21710511c620b4ed42176ebbdd4b830ddf9831007627cbb67b25cb309"
+      },
+      "retained_meaning": "Original chronology source and exact milestone order",
+      "task": "GL-W38-PIL01-AUDIT"
+    },
+    {
+      "named_scoped_support": "GeoLean.FloodingR03SurveyGraphProofFixture.exact_edge_composes_depth_comparison",
+      "receipt": {
+        "bytes": 47724,
+        "path": "release/formal-handoffs/GL-W48-PIL01/local-r03-survey-graph-audit.json",
+        "revision": "5278685f0806cef4317330973a7c62d58d486138",
+        "sha256": "sha256:949481561ffd2c59defd3845b24231a8cbc266dc8c7e44123116ca3f4115426b"
+      },
+      "retained_meaning": "Exact predecessor and scoped endpoint composition",
+      "task": "GL-W48-PIL01-AUDIT"
+    },
+    {
+      "named_scoped_support": "GeoLean.Foundation.HydraulicWitnessApplicability.Checked.applies_to_endpoint",
+      "receipt": {
+        "bytes": 31873,
+        "path": "release/formal-handoffs/GL-W51-PIL01/local-hydraulic-witness-audit.json",
+        "revision": "3c4c0a5876adae142e2d3444798a08159c6524fe",
+        "sha256": "sha256:bf8ecf3d2489a9d4c2be6e79b82b2f185b5fcc77e7849586f57eb1c5d214445a"
+      },
+      "retained_meaning": "Original applicability and narrow scientific authority",
+      "task": "GL-W51-PIL01-AUDIT"
+    }
+  ],
+  "remaining": "Original publication and distinct W38/W48/W51 installed handoff artifacts must be authenticated for the actual candidate under BIND-REQUEST.",
+  "source": {
+    "bytes": 7604,
+    "path": "lean/GeoLean/OneStrata/R02/ReworkingDecision.lean",
+    "revision": "529e8bcbedc2a339778e8d6460ecbeadcb769ed3",
+    "sha256": "sha256:658f0a981ac9c3ddfdaca2b2ff8c6664049025575503bd31300b7a3ec855c006"
+  },
+  "source_phase": {
+    "bytes": 1994,
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R02/local-r02-reworking-source.json",
+    "revision": "326a7170b3dbb9a565e181ee7e72f4167d3791d4",
+    "sha256": "sha256:0508d2ee2e6776924bfb6cbe01ed939cdeed5f4e8fa2d0485cf61fdc48660e84"
+  },
+  "task": "GL-PILOT-ONESTRATA-R02-READY"
+}
