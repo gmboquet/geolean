@@ -318,5 +318,134 @@
       "task": "GL-W48-A02-FIXTURE-POSITIVE",
       "subgoal": "Recover the pinned historical 2D proof program, request and six attachments from the archived member. Reconstruct the case in GeoLean without altering the selected original bytes. Apply femBoxMean_denotation to that exact root and retain its empty assumption roster, box [-1,2], count 100 and risk 1/20."
     }
+  },
+  "positive_fixture": {
+    "task": "GL-W48-A02-FIXTURE-POSITIVE",
+    "depends_on": [
+      "GL-W48-A02-SCOPE"
+    ],
+    "proof_revision": "413a4533ff6175045a18f43a22c047983353dc8d",
+    "fixture": "tests/lean/accept/OriginalFEMBoxMean.lean",
+    "originals": {
+      "tests/fixtures/w48_fem_box_mean/program.json": {
+        "bytes": 9069,
+        "sha256": "sha256:7412fe127b4d1834ce7b946903f5cb96d35fff182227aa1ab22266a4363ca617",
+        "format": "scicert-proof-program/0.5"
+      },
+      "tests/fixtures/w48_fem_box_mean/request.json": {
+        "bytes": 1298,
+        "sha256": "sha256:678e839f49a3df82c3a3e49ac5f225c09f77e9ddc748c25efc8e8695c2fd2233",
+        "format": "scicert-proof-request/0.5"
+      },
+      "tests/fixtures/w48_fem_box_mean/base-load-packet.json": {
+        "bytes": 2307,
+        "sha256": "sha256:3c93cfa9bff74669b57dcc55a2b9306c4e78b00e4e03ed561a90e537d642db74",
+        "format": "scicert-fem-energy-certificate/0.1"
+      },
+      "tests/fixtures/w48_fem_box_mean/base-load-request.json": {
+        "bytes": 335,
+        "sha256": "sha256:8c6545cb9d7f8dcc4deb9af2a9ad4b9c7563bf94985b9035057276bb308fd5e5",
+        "format": "scicert-fem-energy-claim/0.1"
+      },
+      "tests/fixtures/w48_fem_box_mean/parameter-load-packet.json": {
+        "bytes": 2307,
+        "sha256": "sha256:d8134c07d6450623a815667cffe478b92bfeeecd10407aa9fee157a6c33e74b7",
+        "format": "scicert-fem-energy-certificate/0.1"
+      },
+      "tests/fixtures/w48_fem_box_mean/parameter-load-request.json": {
+        "bytes": 335,
+        "sha256": "sha256:f2a87841d44d2970af08b7534083281be19063c9387718ee74616bca4abf132c",
+        "format": "scicert-fem-energy-claim/0.1"
+      },
+      "tests/fixtures/w48_fem_box_mean/bounded-iid-packet.json": {
+        "bytes": 292,
+        "sha256": "sha256:34a0dd2c2c0fc79e2aa520353bec4e16090974760170c8ce47be1b620b87dcc1",
+        "format": "scicert-bounded-iid/0.1"
+      },
+      "tests/fixtures/w48_fem_box_mean/bounded-iid-request.json": {
+        "bytes": 224,
+        "sha256": "sha256:7573be92e5fe109c20ab89965d27f9d3e3400cd3f59eef55bb6468863653b432",
+        "format": "scicert-bounded-iid-claim/0.1"
+      }
+    },
+    "selector": {
+      "root_index": 0,
+      "root_certificate": "sha256:422aaf1d7fd8ac43fc2d3d6f6d682df9a7f20b9894cef260d27ffc36c7c53a92",
+      "request_assumptions": [],
+      "original_graph_objects": {
+        "sha256:24c36b9b5e1eb27429813823562f395d8f44bbc17320fede69ecb01ea828c4ab": "fem-energy-source/v1",
+        "sha256:2d36b19f1a79d29eee3ee08bc91542d86bd24f46cd82c3a6d25ce224f8f15f9f": "fem-mean/v1",
+        "sha256:422aaf1d7fd8ac43fc2d3d6f6d682df9a7f20b9894cef260d27ffc36c7c53a92": "fem-box-mean/v1",
+        "sha256:5d07ae14f11975ad9288a58b9dc207434d1ec18cf4d5994943bb4d036f1aa277": "fem-energy-source/v1",
+        "sha256:8fc5bed20d079eedcb9bfb7261dbb225d881c1b8f00fa7b45835549ccbab2d85": "fem-family/v1",
+        "sha256:95feb9e2bd742042003c70bef9182fb058f8661df2342705859223055900275f": "bounded-iid-source/v1",
+        "sha256:acdf0b720c9ba605174c063c0403daadf627ca73988d77fca8c09b7b4dda3c55": "fem-integral/v1"
+      }
+    },
+    "expected": "The exact archived 2D proof and request decode to the selected seven-node graph and FEM box-mean claim with a continuous uniform law on [-1,2]. The checked root preserves the empty assumption roster and proves the original conditional and canonical mean statements with count 100 and risk 1/20.",
+    "verification": {
+      "command": "LEAN_PATH=VERIFIED_OWNED_IMPORTS:PINNED_PACKAGE_IMPORTS PINNED_LEAN -j 1 --tstack=65536 -M 24576 --root=tests/lean/accept -o PRIVATE_OUTPUT/OriginalFEMBoxMean.olean tests/lean/accept/OriginalFEMBoxMean.lean",
+      "actual_result": "The pinned kernel independently decoded the original request and all selected program nodes. It checked both FEM witnesses and the IID witness from the exact original attachment bytes. The new theorem established the stated conditional and canonical mean propositions at the original root. All five named declarations passed the axiom audit.",
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "lean_executable_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "owned_import_inventory_sha256": "sha256:9d1075df94388e25d922c036a3cc0e3376670a136714271948fbf8c2c458cd8c",
+      "source_module_object_sha256": "sha256:6200f609fe39449872142852162b4ce7b69996023b9f7d5ea55440cc5923d673",
+      "fixture_sha256": "sha256:82581df6b16d22e67846278f4e69a8e86de29f2e9e69cc0940ea891ae231966e",
+      "fixture_object_sha256": "sha256:0cca8353a6765cc994667cd98b522da4dfcc771a885c62b0dd7087d2234e6050",
+      "diagnostics_sha256": "sha256:e8b63ace84d7f6682b941648ffc3385cb6f42b513884d4a38adf4e06bfdc1d5c",
+      "named_axiom_audit": {
+        "GeoLean.OriginalFEMBoxMeanFixture.original_request_decodes": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.OriginalFEMBoxMeanFixture.original_program_decodes": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.OriginalFEMBoxMeanFixture.original_root_replayed": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.OriginalFEMBoxMeanFixture.original_box_and_statistics": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.OriginalFEMBoxMeanFixture.original_box_mean_denotation": {
+          "printed": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true
+        }
+      }
+    },
+    "remaining": "This finite fixture evaluates the original-bounded proof certificates for a mathematical continuous-law target. Installed validation, current trust, adopted physical premises and candidate correspondence remain open.",
+    "next": {
+      "task": "GL-W48-A02-FIXTURE-NEGATIVE",
+      "subgoal": "Change only the requested statistical risk from 1/20 to 1/10. Verify that the changed bytes still decode as a valid request for the same graph and root, and that certify refuses the changed exact proposition."
+    }
   }
 }
