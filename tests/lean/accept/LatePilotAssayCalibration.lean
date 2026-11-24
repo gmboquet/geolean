@@ -4,7 +4,10 @@ namespace GeoLean.LatePilotAssayCalibrationFixture
 
 open GeoLean.Validation.PilotAssayCalibration
 open GeoLean.Validation.SharedBiasOriginals (Document)
-open GeoLean.Wire (Fields Limits)
+open GeoLean.Wire (Limits)
+open GeoLean.Wire.Fields (decodeBytes)
+
+set_option maxRecDepth 10000
 
 private def limits : Limits := {bytes := 4096}
 
@@ -17,7 +20,7 @@ private def late : Document :=
     ⟨"sha256:182ab600ab4904adf863156d71dde8ccb0f640046064ff46ce4dcd3fe44f1bf9", 901⟩⟩
 
 theorem late_original_keeps_acquisition :
-    (Fields.decodeBytes decodeReading late.contents limits).map
+    (decodeBytes decodeReading late.contents limits).map
       (fun original => (original.acquiredAt, original.availableAt)) = some (110, 121) := by
   decide +kernel
 
