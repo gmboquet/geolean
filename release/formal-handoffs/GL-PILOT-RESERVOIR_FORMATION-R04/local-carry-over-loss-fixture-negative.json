@@ -1,0 +1,79 @@
+{
+  "application_boundary": "The one changed lower escape endpoint reflects wrongly adding the new capture of 1 kg to the 8 kg opening stock before applying one-half loss. The updated selected report digest reaches native stage-flow refusal.",
+  "audit_log_sha256": "sha256:9c3620067c85a3216bf2399eed1bfe0ffdc69f7b6d6d9a78f3e60ae0a8a68aec",
+  "audit_stdout": "GeoLean.ReservoirFormation.R04.CarryOverLossFixture.Outcome.rejected\n  (GeoLean.ReservoirFormation.R04.CarryOverLoss.Failure.flowMismatch)\n",
+  "baseline_fixture": {
+    "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R04/local-carry-over-loss-fixture-positive.json",
+    "revision": "a75fecf02969ee416ba47a3289eac9d3028dde88",
+    "sha256": "sha256:30bf451f60064365c8ba8fdc2d3cc0600143ab9866636a5b1499a372ee30499c",
+    "task": "GL-PILOT-RESERVOIR_FORMATION-R04-FIXTURE-POSITIVE"
+  },
+  "candidate": "c9466abeeebe01200c63e81fe3a8d906cc43a13b",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-o",
+    "PRIVATE_OUT/Rejected.olean",
+    "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R04/fixtures/RejectNewStockEscape.lean"
+  ],
+  "depends_on": [
+    "GL-PILOT-RESERVOIR_FORMATION-R04-SCOPE"
+  ],
+  "fixture": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R04/fixtures/RejectNewStockEscape.lean",
+  "negative_contrast": {
+    "all_other_bytes_preserved": true,
+    "field": "scenarios.synthetic-dated.synthetic-thermal.stage_mass_kg.first-checkpoint.escaped[0][0]",
+    "original": "4/1",
+    "original_digest": "sha256:18d4c3ca1828a5c9790c82cafe285cec1b62ca9eaeda153acd0d211009c29df4",
+    "unchanged_upper": "5/1",
+    "variant": "9/2",
+    "variant_digest": "sha256:8a42c88b73774340b938a54a717e07b2f0615eb6eda99bbe3d5efceba1346d5a"
+  },
+  "object_sha256": "sha256:992b677e1c347c1c12cff11efb8c0a4053f206f1a193b7d1ea6cfb0b6f1e22e7",
+  "observed_exit": 0,
+  "originals": {
+    "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R04/fixtures/CarryOverLossFixture.lean": {
+      "bytes": 1736,
+      "sha256": "sha256:29b2727a23ecf5bd4336d0d1f971caaa370fff4d4347015fa2fe256b60608431"
+    },
+    "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R04/fixtures/RejectNewStockEscape.lean": {
+      "bytes": 567,
+      "sha256": "sha256:a1a30d059b47e80c0a8f61b1401d12c771a24015b75457519cb440ac81e25fb2"
+    },
+    "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R04/fixtures/law.json": {
+      "bytes": 486,
+      "sha256": "sha256:6346eb6eb2375962394b4174f5e3eed5c264fe63e8a6487e919a66c0aa6cf3b8"
+    },
+    "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R04/fixtures/request.json": {
+      "bytes": 338,
+      "sha256": "sha256:ab98318b7b605ded77ac45fabbd0fa8b4e44c2a9e53e24cce909db4d54b9e139"
+    },
+    "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R04/fixtures/result-new-stock-escape.json": {
+      "bytes": 1761,
+      "sha256": "sha256:8a42c88b73774340b938a54a717e07b2f0615eb6eda99bbe3d5efceba1346d5a"
+    },
+    "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R04/fixtures/result.json": {
+      "bytes": 1761,
+      "sha256": "sha256:18d4c3ca1828a5c9790c82cafe285cec1b62ca9eaeda153acd0d211009c29df4"
+    },
+    "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R04/fixtures/thermal-request.json": {
+      "bytes": 538,
+      "sha256": "sha256:8e69e2a44d8f82a32ddb44392e8183e963174fd32b4f17a0c1f241476b4b9c2f"
+    }
+  },
+  "schema": "geolean-local-formal-task/1",
+  "scope": {
+    "path": "release/formal-handoffs/GL-PILOT-RESERVOIR_FORMATION-R04/local-carry-over-loss-scope.json",
+    "revision": "0ad29bbadbcfea5834b21323da2f8e432c1f8494",
+    "sha256": "sha256:08db0639aee585e67e3280534667cf926711dbf9fddba64fc8beb243821197d7",
+    "task": "GL-PILOT-RESERVOIR_FORMATION-R04-SCOPE"
+  },
+  "status": "NEW_CAPTURE_AS_OPENING_STOCK_ESCAPE_REFUSED",
+  "support_object_sha256": "sha256:535bb2b378842bd98d3ef6200d3d2b1710e0911bc2085b0e719f4c203245a21e",
+  "task": "GL-PILOT-RESERVOIR_FORMATION-R04-FIXTURE-NEGATIVE",
+  "typed_refusal": "flowMismatch"
+}
