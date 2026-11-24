@@ -473,5 +473,127 @@
       "source_revision": "68545c7fed4377fbcc2c5eb641f741064e306ce6"
     },
     "remaining": "The standalone replay covers the selected development bytes and parser relation. Installed candidate compatibility and original SciCert program and host evidence remain open."
+  },
+  "replay_negative": {
+    "task": "GL-W39-LANG01-REPLAY-NEGATIVE",
+    "depends_on": [
+      "GL-W39-LANG01-REPLAY-POSITIVE",
+      "GL-W39-LANG01-FIXTURE-NEGATIVE"
+    ],
+    "positive_replay_revision": "8b68b132f77b13829ab30ed3c1198ba282d40a53",
+    "fixture_revision": "68545c7fed4377fbcc2c5eb641f741064e306ce6",
+    "fixture": "tests/lean/accept/OriginalParserResult.lean",
+    "common_input": {
+      "original_bytes_sha256": "sha256:b7449c88829952b6f26c83e80355541ab80561435dd9f5b1ce81701609eb1f58",
+      "fixture_and_limits_sha256": "sha256:fa5b39cfd82b35bc688b1682eee3231bffff63d00fdce46d69ed3cb080fdee59"
+    },
+    "host_identities": {
+      "format": "Local fixture HostModule projection as UTF-8 JSON with sorted object keys, compact separators and no trailing newline. Spans are start byte, exclusive end byte, one-based line and one-based scalar column.",
+      "baseline": {
+        "selector": "expectedHost",
+        "host_ast": {
+          "declarations": [
+            {
+              "annotation": null,
+              "kind": "let",
+              "location": [
+                67,
+                87,
+                4,
+                1
+              ],
+              "name": "value",
+              "value": {
+                "kind": "binary",
+                "left": {
+                  "kind": "number",
+                  "location": [
+                    80,
+                    81,
+                    4,
+                    14
+                  ],
+                  "text": "2"
+                },
+                "location": [
+                  79,
+                  86,
+                  4,
+                  13
+                ],
+                "operator": "+",
+                "right": {
+                  "kind": "number",
+                  "location": [
+                    84,
+                    85,
+                    4,
+                    18
+                  ],
+                  "text": "3"
+                }
+              }
+            }
+          ],
+          "language": "1.0",
+          "module": "parser.fixture",
+          "version": "1"
+        },
+        "host_ast_sha256": "sha256:40ac717dced0e58c23c3c1fc8f42c909fa330e4e52043ffa194aec93fe95b660",
+        "outcome": "some expectedNative"
+      },
+      "changed": {
+        "selector": "wrongHostColumn",
+        "host_ast_sha256": "sha256:f115fa50f30cdcf2fe92a6bf472364e895d62ab80f1b41e2ddfbe60d59616851",
+        "change": {
+          "path": "HostModule.declarations[0].location.column",
+          "original": 1,
+          "adverse": 2
+        },
+        "outcome": "none"
+      },
+      "verification": "A supplementary Lean process projected both actual fixture terms. The projections matched independently derived host fields and differed in exactly the selected declaration column."
+    },
+    "actual_result": "A fresh Lean process proved the unchanged original gives the same native module and the altered host request returns none. All three named checks passed. The fresh fixture object digest matched the independently measured positive replay object.",
+    "output_guards": "The new proof used an empty output directory. The parser, both executables, the verified bundle manifest, the private dependency lock, original source bytes, fixture source and retained positive output were checked before and after replay.",
+    "verification": {
+      "fixture_object_sha256": "sha256:b893237ab9dde775a7fcac1b00306e701eee6cacfb82dacc9692b9b9e12e3c30",
+      "fixture_source_sha256": "sha256:fa5b39cfd82b35bc688b1682eee3231bffff63d00fdce46d69ed3cb080fdee59",
+      "host_projection_diagnostics_sha256": "sha256:2fcfc2983fe056777df39b34749a95c584108d3773433971a67ef7f9a69965a4",
+      "host_projection_source_sha256": "sha256:504ec2823cd942c874da7802d3efc0439cf3695d4c9a3be939f03ecf1727cd6c",
+      "lake_executable_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+      "lean_executable_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "module_object_sha256": "sha256:db9218a7ce19897948e74c7d473c4032c88b6f165fa3a0176c66462bc78a1b00",
+      "named_axiom_audit": {
+        "GeoLean.OriginalParserResultFixture.exact_module_returned": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.OriginalParserResultFixture.exact_original_admitted": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.OriginalParserResultFixture.wrong_host_declaration_column_refused": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_bytes_sha256": "sha256:b7449c88829952b6f26c83e80355541ab80561435dd9f5b1ce81701609eb1f58",
+      "replay_command": "\"$LAKE\" env lean -j 1 --tstack=65536 -M 24576 -o \"$OUTPUT/OriginalParserResult.olean\" tests/lean/accept/OriginalParserResult.lean",
+      "replay_diagnostics_sha256": "sha256:345c060899d600eb9e256d206df3933a72d3b0f2added22ea0f85f591fa44254",
+      "replay_exit": 0,
+      "source_revision": "68545c7fed4377fbcc2c5eb641f741064e306ce6",
+      "verified_environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "remaining": "Review the signed-off scope and both standalone replay records in GL-W39-LANG01-AUDIT. The SciCert binding remains open."
   }
 }
