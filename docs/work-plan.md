@@ -606,6 +606,14 @@ formal consumers and preserve original theorem statements and provenance.
   preserves a valid declaration and prevents contraction with the
   original vector.
   [Named vector and tensor byte replay](../release/formal-handoffs/GL-W38-A01/local-named-vector-tensor-bytes.json)
+- `GL-W38-A01-CHANGE-92` depends on CHANGE-46, CHANGE-52, CHANGE-91
+  and `GL-W38-A04-CHANGE-17`. Replay the original norm and function-space
+  declarations with their separate requests and approved typed references.
+  The exact energy weight scales the selected integral. Refuse a foreign
+  carrier, changed vector contents, changed requested target or changed
+  weight. Use `lake build +GeoLean.Scientific.NormSource` and
+  `lake env lean tests/lean/accept/OriginalFunctionNorm.lean`.
+  [Original norm and carrier replay](../release/formal-handoffs/GL-W38-A01/local-original-norm-carrier.json)
 - `GL-W38-A02-SCOPE` selects the model-defined variational output set in
   `General/ScientificTypes.lean`, with its typed QoI map and mode witness.
   [Variational target scope](../release/formal-handoffs/GL-W38-A02/local-variational-target.json)
