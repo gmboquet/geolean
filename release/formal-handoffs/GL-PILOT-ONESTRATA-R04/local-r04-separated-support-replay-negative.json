@@ -1,0 +1,86 @@
+{
+  "candidate_revision": "772ba9717aab90decec3dcf349a5d26ea65625a3",
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lock": {
+      "bytes": 3530,
+      "path": "lake-manifest.json",
+      "revision": "772ba9717aab90decec3dcf349a5d26ea65625a3",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    }
+  },
+  "fixture": {
+    "bytes": 1314,
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R04/local-r04-separated-support-fixture-negative.json",
+    "revision": "772ba9717aab90decec3dcf349a5d26ea65625a3",
+    "sha256": "sha256:8dd85bbf62db89482d488b275ef144f440e11c2eeb8bd5ed3a94492a5694a794"
+  },
+  "format": "geolean-onestrata-r04-separated-support-negative-replay/1",
+  "import_inventory_sha256": "sha256:a88fa2bcf41bc27e9df727c78e35774baca5869e0f7b2a5420461de9180f2e8d",
+  "mutation": {
+    "changed": "0",
+    "fixed": "Both original cells, weights, event affines, ages, separation and observation completeness, and the second probability upper endpoint.",
+    "original": "1/8",
+    "path": "/right/fossil_event_mass/lower"
+  },
+  "observed": {
+    "accepted": false,
+    "command": "LEAN_PATH=\"$OUTPUT\" lake env lean -j 1 --tstack=65536 -o \"$OUTPUT/OneStrataR04SeparatedSupportControl.olean\" tests/lean/support/OneStrataR04SeparatedSupportControl.lean",
+    "conditional_fossil_lower_bound": "0",
+    "diagnostics": {
+      "bytes": 268,
+      "sha256": "sha256:746ce5315b531e307d3ae8c76a1252722f9ded82915119d579d6b05656914133"
+    },
+    "fixture_object": {
+      "bytes": 56192,
+      "sha256": "sha256:dd48eda16b0fb08ea71e5b0802d80cc41109dcdc2e2d25b219bfc79d78df5522"
+    },
+    "named_axioms": {
+      "GeoLean.OneStrataR04SupportControl.same_convex_witness_and_upper_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.OneStrataR04SupportControl.zero_probability_lower_bound_refused": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "selected_fixture_import": {
+      "bytes": 89,
+      "sha256": "sha256:17012c092ac7e721da8849746dbd9c104fb49a50a0c8cc8d7596f2abf8444ab7"
+    },
+    "status": 0
+  },
+  "original_fixture_input": {
+    "bytes": 977,
+    "path": "tests/lean/support/OneStrataR04SeparatedSupportControl.lean",
+    "revision": "772ba9717aab90decec3dcf349a5d26ea65625a3",
+    "sha256": "sha256:92109fd627785c91b51ffdad5cd1614b8a08ce77923638fcff729151ba4d04ec"
+  },
+  "positive_replay": {
+    "bytes": 6030,
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R04/local-r04-separated-support-replay-positive.json",
+    "sha256": "sha256:d6c54d938b6f56382a3e4bd53bbd153eef10cbb6f289adb988fa69da19ba8d64"
+  },
+  "source": {
+    "bytes": 5847,
+    "path": "lean/GeoLean/OneStrata/R04/SeparatedSupport.lean",
+    "revision": "772ba9717aab90decec3dcf349a5d26ea65625a3",
+    "sha256": "sha256:0119f31bc9100bc0f17ebdccf55a8363369f00a58f107e1603c99004b85a400c"
+  },
+  "source_object": {
+    "bytes": 997952,
+    "path": ".lake/build/lib/lean/GeoLean/OneStrata/R04/SeparatedSupport.olean",
+    "sha256": "sha256:abee85785ad010015e3b1ff306b2b9351896c520c6b8884d52f8660a18879e6d"
+  },
+  "task": "GL-PILOT-ONESTRATA-R04-REPLAY-NEGATIVE",
+  "unchanged_positive_compiled_object": {
+    "bytes": 120144,
+    "sha256": "sha256:9bc15dfccddef3ce62f66f1feed238a3984ccc6c06db61153bc643d6ce6e0d09"
+  }
+}
