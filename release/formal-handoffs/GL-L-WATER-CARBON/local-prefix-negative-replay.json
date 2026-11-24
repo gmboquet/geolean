@@ -1,0 +1,92 @@
+{
+  "candidate_revision": "d6336f76599ef2d6f8124f53a188b1ccffd70bbf",
+  "command": "Prepend OUTPUT/original to the pinned Lake LEAN_PATH and run lean -j 1 --tstack=65536 -M 8192 -o OUTPUT/translated/WaterCarbonPrefixNegative.olean tests/lean/accept/WaterCarbonPrefixNegative.lean",
+  "depends_on": [
+    "GL-L-WATER-CARBON-REPLAY-POSITIVE",
+    "GL-L-WATER-CARBON-FIXTURE-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "toolchain": "leanprover/lean4:v4.24.0"
+  },
+  "exit_code": 0,
+  "fixture": {
+    "bytes": 2203,
+    "path": "release/formal-handoffs/GL-L-WATER-CARBON/local-prefix-negative-fixture.json",
+    "sha256": "sha256:3b0c469d04f56b6b591baeb8f28a6df1e42163f8c9314221b4441a4fbe343d85"
+  },
+  "fixture_object": {
+    "artifact": "WaterCarbonPrefixNegative.olean",
+    "bytes": 54592,
+    "sha256": "sha256:39b1eb86dbdabc69e23c2378b202479496d63e42136a8321c98ca565b615348d"
+  },
+  "format": "geolean-local-water-carbon-prefix-replay/1",
+  "log": {
+    "artifact": "replay-negative.log",
+    "bytes": 224,
+    "sha256": "sha256:54fb399c4cf500ba8383c65331eb68c32143f608d02933cb7f0daf17baba44cc"
+  },
+  "named_axioms": {
+    "GeoLean.WaterCarbonPrefixFixture.same_widths_foreign_clock_refused": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.WaterCarbonPrefixFixture.translated_clock_is_distinct": []
+  },
+  "observed": {
+    "accepted": false,
+    "change": {
+      "old_boundaries_seconds": [
+        0,
+        2,
+        3
+      ],
+      "role": "common_clock",
+      "translated_boundaries_seconds": [
+        1,
+        3,
+        4
+      ],
+      "translated_clock_identity": {
+        "bytes": 38,
+        "sha256": "sha256:55f0509c7dde25013c122d31722c5aeddcc4e7002720b7065d463b4636e8d763"
+      },
+      "unchanged_widths_seconds": [
+        2,
+        1
+      ]
+    },
+    "changed_fixture": {
+      "bytes": 282,
+      "path": "tests/fixtures/water_carbon_prefix/translated-clock-v1.json",
+      "sha256": "sha256:c19cdaa3e93f53711ca7d68a4aeef756e0107e51683c253a13fdad77951071d5"
+    },
+    "failed_obligation": "Submitted common-clock identity equals the selected original clock."
+  },
+  "positive": {
+    "bytes": 8657,
+    "path": "release/formal-handoffs/GL-L-WATER-CARBON/local-prefix-positive-replay.json",
+    "sha256": "sha256:66f271b4ebb3f717d754f0fbc670f5a92085970f4b09b26e5f0e697b71932df3"
+  },
+  "readiness": {
+    "bytes": 3804,
+    "path": "release/formal-handoffs/GL-L-WATER-CARBON/local-prefix-readiness.json",
+    "sha256": "sha256:68f9e049c53a7932cfabfbfdd1a0e06c08aa8ad2eb8f766115213ac2bda0b8c5"
+  },
+  "selected_originals": {
+    "bytes": 730,
+    "path": "tests/fixtures/water_carbon_prefix/finite-v1.json",
+    "sha256": "sha256:6746703586890a4d506b8dded109538da5f385c783e70b43d0580f0f887d5df9"
+  },
+  "source_module": {
+    "artifact": "WaterCarbonPrefix.olean",
+    "bytes": 360624,
+    "sha256": "sha256:c802382c1a7a8961ec48f593c75173698a86cc904bdd538ebd019d00b31ca0f5"
+  },
+  "task": "GL-L-WATER-CARBON-REPLAY-NEGATIVE"
+}
