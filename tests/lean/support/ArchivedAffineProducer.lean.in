@@ -1,0 +1,65 @@
+namespace ControlledObservationInput
+
+open GeoLean.Statistics.E2EAffineProducer
+open GeoLean.Wire
+open GeoLean.Dynamics.ForcedMultirateHistory (OutputMap Result)
+set_option maxHeartbeats 250000000
+set_option maxRecDepth 100000
+
+@ARCHIVED_HISTORY@
+
+private def replayProducer (history : Value) :=
+  replay {} 4096 16384 affineContextPins protocolBytes contextBytes affineBytes affineCSV history
+
+private structure ProducerSummary where
+  times : List ℚ
+  maps : OutputMap × OutputMap
+  useful : Bool
+  deriving DecidableEq
+
+private def producerSummary (checked : Replay) : ProducerSummary :=
+  ⟨checked.original.fields.map Prod.fst, checked.original.history.maps,
+    checked.enclosure.useful checked.original.history.tolerance⟩
+
+private def expectedProducer : ProducerSummary :=
+  ⟨[0, 1/8, 3/8, 3/4], ⟨⟨1, 1/2, 1/10⟩, ⟨-1/4, 1, -1/5⟩⟩, false⟩
+
+theorem exactProducerReadoutLaw :
+    ∃ checked, replayProducer archivedProducerValue = some checked ∧
+      GeoLean.Statistics.E2EAffineProducer.FromOriginal {} 4096 16384 affineContextPins
+        protocolBytes contextBytes affineBytes affineCSV archivedProducerBytes checked ∧
+      producerSummary checked = expectedProducer ∧
+      checked.context.observations.map (fun row => ((row.time : ℝ), (row.first : ℝ), (row.second : ℝ))) =
+        checked.original.fields.map (fun (time, point) =>
+          ((time : ℝ), checked.original.history.maps.1.atReal point.real,
+            checked.original.history.maps.2.atReal point.real)) := by
+  have computed : (replayProducer archivedProducerValue).map producerSummary =
+      some expectedProducer := by decide +kernel
+  obtain ⟨checked, accepted, summary⟩ := Option.map_eq_some_iff.mp computed
+  exact ⟨checked, accepted, replay_original archivedProducerValid accepted, summary, checked.real_readouts_from_law⟩
+
+private def updateField (field : String) (change : Value → Value) : Value → Value
+  | .object entries => .object (entries.map fun (key, value) => (key, if key == field then change value else value))
+  | value => value
+
+private def changedProducerLaw : Value :=
+  updateField "source" (updateField "observation" (updateField "offset" fun _ =>
+    .array [.string "1/5", .string "-1/5"])) archivedProducerValue
+
+private def changedProducerReadout : Value :=
+  updateField "producer_output" (updateField "raw_observations" fun
+    | .array (first :: rest) =>
+      .array (updateField "values" (fun _ => .array [.string "1/5", .string "-1/5"]) first :: rest)
+    | value => value) archivedProducerValue
+
+theorem changedProducerLawRefused :
+    (replayProducer changedProducerLaw).isNone = true := by decide +kernel
+
+theorem changedProducerReadoutRefused :
+    (replayProducer changedProducerReadout).isNone = true := by decide +kernel
+
+#print axioms exactProducerReadoutLaw
+#print axioms changedProducerLawRefused
+#print axioms changedProducerReadoutRefused
+
+end ControlledObservationInput

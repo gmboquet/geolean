@@ -1192,6 +1192,14 @@ formal consumers and preserve original theorem statements and provenance.
   Reject substitutions for the output unit, model clock and one readout.
   Physical-time calibration, the FEM field units and installed binding
   remain open.
+- `GL-W38-E2E01-CHANGE-28` depends on CHANGE-27 and
+  `GL-E2E-COUPLED-DYNAMICS-AUDIT`. Reopen the exact archived producer
+  history and match its embedded affine source and producer model identity
+  to the context. Replay the candidate states and both affine maps.
+  Prove that evaluating those maps over the real candidate state gives
+  each checked observation at its original time. Refuse an altered map
+  offset or a changed producer observation. Retain the original open
+  tolerance decision and leave physical calibration and installed binding open.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.

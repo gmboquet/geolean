@@ -136,6 +136,13 @@ in place of the model clock, and a changed readout under the same identities.
 python3 tools/replay_e2e_affine_modes.py --destination /path/to/new/affine-replay
 ```
 
+Add `--producer-context --seconds 480` to replay the pinned archive
+through the same scientific context. The producer proof checks that the
+same original maps evaluate at the four reported candidate states and
+give both observations in each context row. The archive’s usefulness
+decision stays open, and the proof rejects a substituted map offset or
+a changed producer observation.
+
 ## Retained forced trajectory
 
 Replay the exact archived 32-stage history in the pinned development Lake

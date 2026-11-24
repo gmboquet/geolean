@@ -683,6 +683,54 @@ theorem OriginalHistory.replay_checked {original : OriginalHistory} {r : Result}
   obtain ⟨enclosure, useful⟩ := OriginalHistory.replay_iff.mp checked
   exact History.check_iff.mpr ⟨OriginalHistory.replayEnclosure_checked enclosure, useful⟩
 
+private theorem History.observed_centers {h : History} {trace time row}
+    (checked : h.observe trace time = some row) :
+    (row.1, row.2.2.1.center, row.2.2.2.center) =
+      (row.1, h.maps.1.at row.2.1, h.maps.2.at row.2.1) := by
+  unfold History.observe at checked
+  split at checked
+  · rw [← Option.some.inj checked]
+    rfl
+  · obtain ⟨_, _, remaining⟩ := Option.bind_eq_some_iff.mp checked
+    obtain ⟨_, _, returned⟩ := Option.bind_eq_some_iff.mp remaining
+    rw [← Option.some.inj returned]
+    rfl
+
+private theorem History.observed_roster_centers {h : History} {trace : List TraceStep} {times : List ℚ}
+    {rows : List (ℚ × Point × OutputValue × OutputValue)}
+    (checked : times.mapM (h.observe trace) = some rows) :
+    rows.map (fun (time, _, a, b) => (time, a.center, b.center)) =
+      rows.map (fun (time, point, _, _) => (time, h.maps.1.at point, h.maps.2.at point)) := by
+  induction times generalizing rows with
+  | nil => simp_all
+  | cons time rest ih =>
+    rw [List.mapM_cons] at checked
+    obtain ⟨head, observed, remaining⟩ := Option.bind_eq_some_iff.mp checked
+    obtain ⟨tail, replayed, returned⟩ := Option.bind_eq_some_iff.mp remaining
+    cases Option.some.inj returned
+    rcases head with ⟨_, _, _, _⟩
+    simp only [List.map_cons, ih replayed]
+    exact congrArg (fun entry => entry :: _) (History.observed_centers observed)
+
+theorem OriginalHistory.replayEnclosure_centers {original : OriginalHistory} {result : Result}
+    (checked : original.replayEnclosure = some result) :
+    original.observations = original.fields.map
+      (fun (time, point) => (time, original.history.maps.1.at point, original.history.maps.2.at point)) := by
+  unfold OriginalHistory.replayEnclosure at checked
+  obtain ⟨⟨trace, report⟩, replayed, rfl⟩ := Option.map_eq_some_iff.mp checked
+  unfold OriginalHistory.replayTrace at replayed
+  obtain ⟨⟨_, _⟩, evaluated, returned⟩ := Option.bind_eq_some_iff.mp replayed
+  dsimp only at returned
+  split at returned
+  next matchRows =>
+    cases Option.some.inj returned
+    obtain ⟨_, _, _, _, fields, observations⟩ := matchRows
+    obtain ⟨_, _, final, rows, _, observed, rfl⟩ := History.trace_view evaluated
+    rw [fields, observations]
+    simpa only [History.report, List.map_map, Function.comp_def, observationBounds] using
+      History.observed_roster_centers observed
+  next => contradiction
+
 def decodeAndCheck (bits resultBits : Nat) (original : Value) : Option Result :=
   (decodeOriginalHistory bits resultBits original).bind OriginalHistory.replay
 
