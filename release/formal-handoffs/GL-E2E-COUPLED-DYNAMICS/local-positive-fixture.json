@@ -1,0 +1,147 @@
+{
+  "boundary": "The previously recorded full development proof establishes the fixture\u2019s expected scoped outcome. All six exact documents and the current generated source can be staged. The fresh full 32-stage proof is a separate registered replay, requires both predecessor audits and is not asserted here.",
+  "depends_on": [
+    "GL-E2E-COUPLED-DYNAMICS-SCOPE"
+  ],
+  "exact_original_registration_replay": {
+    "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/prep-RegisteredFEMInputs.olean tests/lean/accept/RegisteredFEMInputs.lean",
+    "diagnostics_sha256": "sha256:a73ea4655a7ea2d5cd14eec50e50081a32ff6fa67dd721db5f1791eaa8a62c88",
+    "exit_code": 0,
+    "fixture": {
+      "bytes": 2998,
+      "path": "tests/lean/accept/RegisteredFEMInputs.lean",
+      "sha256": "sha256:52723b3ab07a29d64d9b4b85d491360331525923f7ffc746cae90f69ad4bc167"
+    },
+    "named_audits": {
+      "RegisteredFEMFixtures.original_sampling_registration": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredFEMFixtures.zero_gain_rejected": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:eedf099db5b2987290d1151696414e4a601737c0f0892468e5767de9c0918f12"
+  },
+  "expected_enclosure": {
+    "affine_fem_transfer": {
+      "gain": "1/2500",
+      "mapped_continuum_endpoints": [
+        "59953/60000",
+        "60049/60000"
+      ],
+      "offset": "1/1",
+      "selected_slow_forcing_radius": "49/60000"
+    },
+    "all_32_stage_splits_match": true,
+    "all_readout_intervals_checked": true,
+    "macrosteps": 32,
+    "maximum_published_output_radius_positive": true,
+    "maximum_published_output_radius_within_tolerance": true,
+    "microsteps_per_macrostep": 4,
+    "published_disposition": "BOUND_VERIFIED",
+    "readout_rows": 4,
+    "readout_times": [
+      "0/1",
+      "1/8",
+      "3/8",
+      "3/4"
+    ],
+    "terminal_numerical_plus_forcing_matches": true,
+    "terminal_time": "3/4",
+    "tolerance": "1/10",
+    "trajectory_points": 33
+  },
+  "expected_theorem": "RegisteredCouplingInput.certified",
+  "fixture_archive": {
+    "bytes": 280868,
+    "path": "tests/fixtures/e2e_registered_fem/development-inputs.tar.gz",
+    "sha256": "sha256:fd0d3501f4de82c3bd7a8011b753352b95a4fb75e92c53482787fc732cdefd11"
+  },
+  "format": "geolean-registered-coupled-positive-fixture/1",
+  "generator": {
+    "budget": "Budget(Limits(seconds=1200))",
+    "call_order": [
+      "numerical.json",
+      "request.json",
+      "registration.json",
+      "affine.json",
+      "history.json",
+      "publication.json"
+    ],
+    "claims": {
+      "coordinate_radius": "1/6",
+      "discrete_output": "1/12",
+      "lower": "-47/24",
+      "upper": "49/24"
+    },
+    "entry": "geolean.core.registered_fem_native.render_source",
+    "generated_bytes": 1355506,
+    "generated_source_sha256": "sha256:a327c9fbc9f30f4412b4464ccdb67973330f7796a34a534f1ab125e781922d9a",
+    "output": "RegisteredArchivePositive.lean",
+    "source": {
+      "bytes": 7096,
+      "path": "geolean/core/registered_fem_native.py",
+      "sha256": "sha256:304ff27944338388cf7cbbc94338954f3e5fa797816a7ba619d1679687f86b55"
+    }
+  },
+  "original_identities": {
+    "bytes": 571,
+    "path": "tests/fixtures/e2e_registered_fem/identities.json",
+    "sha256": "sha256:0f1b2170838f1d16c722e1e7b949c7d91f6aad441eb2d6b7574546187eb75384"
+  },
+  "originals": {
+    "affine.json": {
+      "archive_member": "affine.json",
+      "bytes": 993,
+      "sha256": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3"
+    },
+    "history.json": {
+      "archive_member": "history.json",
+      "bytes": 152521,
+      "sha256": "sha256:6b4667ab33f1d34825fc0850569f69185fff6d4605f3100cb7b7431284f52b74"
+    },
+    "numerical.json": {
+      "archive_member": "numerical.json",
+      "bytes": 4834,
+      "sha256": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80"
+    },
+    "publication.json": {
+      "archive_member": "publication.json",
+      "bytes": 506119,
+      "sha256": "sha256:91b430298a7e110fb51071b2339d8cd2d603a9b6c5c7fa26f417da76b3dfcdaf"
+    },
+    "registration.json": {
+      "archive_member": "registration.json",
+      "bytes": 473,
+      "sha256": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+    },
+    "request.json": {
+      "archive_member": "request.json",
+      "bytes": 1031,
+      "sha256": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2"
+    }
+  },
+  "retained_full_reference": {
+    "bytes": 3333,
+    "path": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/local-registered-publication.json",
+    "sha256": "sha256:fbc8d1829c338719c37984901a3733c4737e5c27107825f8c66e00e98d642db6"
+  },
+  "scope": {
+    "bytes": 4733,
+    "path": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/local-scope.json",
+    "sha256": "sha256:ab0eec51bdc65d5ecb3040d912c010b193375627a976c23d8be7c845cb3918a6"
+  },
+  "task": "GL-E2E-COUPLED-DYNAMICS-FIXTURE-POSITIVE"
+}
