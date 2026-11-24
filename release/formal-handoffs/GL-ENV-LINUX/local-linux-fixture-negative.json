@@ -1,0 +1,25 @@
+{
+  "expected": {
+    "destination_created": false,
+    "diagnostic": "Environment does not match selected project configuration: lake-manifest.json",
+    "proof_compiler_runs": 0
+  },
+  "format": "geolean-linux-environment-negative-fixture/1",
+  "mutation": {
+    "byte_offset": 3239,
+    "changed_lock_sha256": "sha256:9f3a5058ebe750f7d6acbd676387814aca6a456d1a51856c95a2ae36b7843512",
+    "file": "lake-manifest.json",
+    "json_pointer": "/packages/8/rev",
+    "original": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "original_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "package": "mathlib",
+    "substituted": "e897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "product": "The original candidate, approved environment and compiler digests, and the other two original lock files remain fixed.",
+  "selected_environment_pin": "sha256:496320963b10b3e33fb8489578781e9e586128ec0a397436db18a19acbdfd2a7",
+  "selected_positive": {
+    "path": "release/formal-handoffs/GL-ENV-LINUX/local-linux-fixture-positive.json",
+    "sha256": "sha256:abb552f143171f940c33c3982cdf5b54fa7828b16f0cf85d423ac2e592fd551d"
+  },
+  "task": "GL-ENV-LINUX-FIXTURE-NEGATIVE"
+}
