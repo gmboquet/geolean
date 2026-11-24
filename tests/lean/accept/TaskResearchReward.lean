@@ -83,10 +83,64 @@ theorem informative_quota_counts_resolved_research_outcomes :
     ResearchCredit.reachesInformativeQuota 3 credits = true ∧
       ResearchCredit.reachesInformativeQuota 4 credits = false := by decide +kernel
 
+theorem equivalent_worlds_refuse_every_point (value : ℚ) :
+    (schedule taskPin).score task (.point value) = none :=
+  ResearchRewardPolicy.nonunique_refuses_point (schedule taskPin) task (first := 3) (second := 4)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) value
+
+theorem excluded_and_nonrefuting_models_receive_no_counterexample :
+    (schedule taskPin).score task (.counterexample 2) = none ∧
+    (schedule taskPin).score task (.counterexample 0) = none := by decide +kernel
+
+theorem mixed_and_empty_rosters_refuse_rejection :
+    let empty := {rejectionTask with target := {rejectionTask.target with assumptions := [fun _ => false]}}
+    (schedule taskPin).score task .rejection = none ∧
+      (schedule rejectionPin).score empty .rejection = none := by decide +kernel
+
+theorem full_range_and_unrealized_bounds_refused :
+    (schedule widePin).score wideTask (.identifiedSet 0 10) = none ∧
+    (schedule taskPin).score task (.identifiedSet 2 4) = none :=
+  ⟨ResearchRewardPolicy.full_range_refused (schedule widePin) wideTask, by decide +kernel⟩
+
+theorem blanket_abstention_and_planned_only_quota_refused :
+    let abstentions := List.replicate 8 ((schedule widePin).score wideTask .abstain) |>.filterMap id
+    let plannedOnly := [ResearchMeasurementEvidence.credit taskPin proposal (some planned)].filterMap id
+    (schedule taskPin).score task .abstain = none ∧
+      ResearchCredit.reachesInformativeQuota 1 abstentions = false ∧
+      ResearchCredit.reachesInformativeQuota 1 plannedOnly = false := by decide +kernel
+
+theorem missing_and_foreign_utility_evidence_refused :
+    ResearchMeasurementEvidence.credit taskPin proposal none = none ∧
+    ResearchMeasurementEvidence.credit rejectionPin proposal (some planned) = none ∧
+    ResearchMeasurementEvidence.credit taskPin utilityModel (some planned) = none := by decide +kernel
+
+theorem inadmissible_utility_models_and_outcomes_refused :
+    ([{planned with utility := .planned utilityModel (5 / 4) 6 2 2 (1 / 4)},
+      {planned with utility := .planned utilityModel (1 / 4) 6 2 2 (-1 / 4)},
+      {planned with utility := .planned utilityModel (1 / 4) 6 2 2 2},
+      {observed with utility := .observed baselineRecord baselineRecord 2 4 (1 / 2)},
+      {observed with utility := .observed baselineRecord independentRecord 2 4 2}] :
+        List ResearchMeasurementEvidence).all (fun evidence =>
+          (ResearchMeasurementEvidence.credit taskPin proposal (some evidence)).isNone) = true := by decide +kernel
+
+theorem unbound_or_permissive_reward_policy_refused :
+    (schedule rejectionPin).score task (.counterexample 1) = none ∧
+    ResearchRewardPolicy.score {schedule widePin with abstention := 8} wideTask .abstain = none ∧
+    ResearchRewardPolicy.score {schedule widePin with usefulWidth := 10} wideTask (.identifiedSet 0 10) = none := by
+  decide +kernel
+
 #print axioms original_worlds_have_equal_readings_and_distinct_targets
 #print axioms counterexample_rejection_set_and_abstention_score_distinctly
 #print axioms selected_distinguishing_reading_supports_point
 #print axioms planned_and_observed_utility_are_exact_and_distinct
 #print axioms informative_quota_counts_resolved_research_outcomes
+#print axioms equivalent_worlds_refuse_every_point
+#print axioms excluded_and_nonrefuting_models_receive_no_counterexample
+#print axioms mixed_and_empty_rosters_refuse_rejection
+#print axioms full_range_and_unrealized_bounds_refused
+#print axioms blanket_abstention_and_planned_only_quota_refused
+#print axioms missing_and_foreign_utility_evidence_refused
+#print axioms inadmissible_utility_models_and_outcomes_refused
+#print axioms unbound_or_permissive_reward_policy_refused
 
 end GeoLean.TaskResearchRewardFixture
