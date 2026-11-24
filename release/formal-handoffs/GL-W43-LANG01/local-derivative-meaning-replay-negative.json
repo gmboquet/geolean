@@ -1,0 +1,187 @@
+{
+  "depends_on": [
+    "GL-W43-LANG01-REPLAY-POSITIVE",
+    "GL-W43-LANG01-FIXTURE-NEGATIVE"
+  ],
+  "development_revision": "9a0c5e313479c81bf3409fa05279abcbc94a194a",
+  "format": "geolean-local-development-handoff/1",
+  "identical_fixture_values_and_positive_proofs_sha256": "sha256:6d9a0db6a8cc52c212e6ad892948922554c5d6b9c683b6e7fc21f5d3fce59400",
+  "observed_fixture": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/DerivativeMeaningNegative.olean\" tests/lean/accept/DerivativeMeaning.lean",
+    "compiled_object_sha256": "sha256:9b1740aa8a9158e9ee52036f3609c0e611a520a9b4e7b745dc7026515333b869",
+    "diagnostics_sha256": "sha256:fa5c74682b959821e8994abafd25a69ff84965f641337dacdb7ea5415faf17a0",
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.DerivativeMeaningFixture.analytic_primal_and_model_derivatives_match_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DerivativeMeaningFixture.exact_endpoint_errors_are_independent": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DerivativeMeaningFixture.reported_derivative_cap_does_not_follow_from_the_forward_cap": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "source": {
+      "path": "tests/lean/accept/DerivativeMeaning.lean",
+      "revision": "23a18a06d05c56d1ad42be8ea29112035f069d8f",
+      "sha256": "sha256:8118cb8ecd65e984dea170f9283cae25c19c4011b92f7c2c9cbee1ba9ea27150"
+    }
+  },
+  "observed_runtime": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/DerivativeMeaningNegativeRuntime.olean\" tests/lean/accept/DerivativeMeaningNegativeRuntime.lean",
+    "compiled_object_sha256": "sha256:6c36367663f1a66e36a375e98abbdf56f4ff094e82717cb310abfcefb49f2de1",
+    "diagnostics_sha256": "sha256:2ea7730cfa013aeaebbb8bec5ef5f06ae203de00f983755cb54abe0461562a5d",
+    "exact_checks_returned_true": 14,
+    "exit_code": 0,
+    "observed": {
+      "changed_analytic_slope": {
+        "checked_expression": "reason originalRequest (originalPacket.replace r#\"\"slope\":\"2/1\"\"# r#\"\"slope\":\"0/1\"\"#) ==\n  some .reportMismatch",
+        "checked_expression_sha256": "sha256:4014a9a93d4f9399d20b45c75d8d0a66808e089c78ff5bf18a94e62eaea8491b",
+        "observed_typed_result": "reportMismatch",
+        "packet_sha256": "sha256:dca7ebd9869de848a94a9db772581e678d7a09319ce2795a3b705be30b952908",
+        "request_sha256": "sha256:5857978d7e5f2f1562305c7f307d53bfeba2b7bec43f0ae0b9a375b29bba1732"
+      },
+      "changed_domain": {
+        "checked_expression": "reason originalRequest (originalPacket.replace r#\"\"lower\":\"-1/10\"\"# r#\"\"lower\":\"-1/5\"\"#) ==\n  some .scopeMismatch",
+        "checked_expression_sha256": "sha256:d920fbe0b8f33354ba06a817bc191f011825607af954c5606cbaeaea90a35af8",
+        "observed_typed_result": "scopeMismatch",
+        "packet_sha256": "sha256:3898992b69d07e02afe9f3b2712381934a95bad3a4c368df8433f58420455340",
+        "request_sha256": "sha256:5857978d7e5f2f1562305c7f307d53bfeba2b7bec43f0ae0b9a375b29bba1732"
+      },
+      "changed_primal": {
+        "checked_expression": "reason originalRequest (originalPacket.replace r#\"\"square\":\"0/1\"\"# r#\"\"square\":\"2/1\"\"#) ==\n  some .scopeMismatch",
+        "checked_expression_sha256": "sha256:60f08bab080ae00caa982db314e808f1b5870e22e2c40ec204f70ab7c7703eee",
+        "observed_typed_result": "scopeMismatch",
+        "packet_sha256": "sha256:951612b3e6e2c67d2d20ae04c7945193bfc60728e023a943a6e18177d3a463f6",
+        "request_sha256": "sha256:5857978d7e5f2f1562305c7f307d53bfeba2b7bec43f0ae0b9a375b29bba1732"
+      },
+      "discarded_derivative_error": {
+        "checked_expression": "reason originalRequest (originalPacket.replace r#\"\"derivative_error\":\"1/5\"\"#\n    r#\"\"derivative_error\":\"1/100\"\"#) == some .reportMismatch",
+        "checked_expression_sha256": "sha256:6d1839c6cf637a3a8c62fe04c5b024f1a894f9b4c529447a6fbfe6d5b89aa46f",
+        "observed_typed_result": "reportMismatch",
+        "packet_sha256": "sha256:b1fd0dcab57913343a24ce0b3983b6c0c54b1b76383dd1ce39c95139b50c5458",
+        "request_sha256": "sha256:5857978d7e5f2f1562305c7f307d53bfeba2b7bec43f0ae0b9a375b29bba1732"
+      },
+      "event_time_derivative": {
+        "checked_expression": "changeBoth r#\"\"derivative_notion\":\"ordinary\"\"# r#\"\"derivative_notion\":\"event_time\"\"# ==\n  some .unsupportedProfile",
+        "checked_expression_sha256": "sha256:80325b705d25d9a8e6e299c4d15b3487268992ffc0d64f42dc9fd0805e3fc73a",
+        "observed_typed_result": "unsupportedProfile",
+        "packet_sha256": "sha256:246ad989630c7484a51a2e52842c0cc98a42086ea7665ae78665ece3eef877e2",
+        "request_sha256": "sha256:cc6c4a47b5994890d272e4f094ba3930bd1bc2d5adad09fe36fe8aefa345fe7f"
+      },
+      "foreign_variable": {
+        "checked_expression": "reason originalRequest (originalPacket.replace\n    \"fb56a02b8e773bde29e5afebc23873ae7efd3efc831abfcdc19517200d893817\"\n    \"0b56a02b8e773bde29e5afebc23873ae7efd3efc831abfcdc19517200d893817\") == some .scopeMismatch",
+        "checked_expression_sha256": "sha256:c2aed1778589040ddb50d45d00a21b34f8861170226ac5e453e34d99e5d1ff90",
+        "observed_typed_result": "scopeMismatch",
+        "packet_sha256": "sha256:90fa3670936f2b7608ad27e13c57d592066929c6f251b682181de855660025b7",
+        "request_sha256": "sha256:5857978d7e5f2f1562305c7f307d53bfeba2b7bec43f0ae0b9a375b29bba1732"
+      },
+      "invented_estimator_evidence": {
+        "checked_expression": "changeBoth r#\"\"estimator_statistics\":\"not_applicable\"\"# (r#\"\"estimator_statistics\":\"# ++ invented) ==\n  some .unsupportedProfile",
+        "checked_expression_sha256": "sha256:2a29ee6038ddb97f78ac0639d0fa400492df394b5111ec1cf3c6a6ce4ec75bc4",
+        "observed_typed_result": "unsupportedProfile",
+        "packet_sha256": "sha256:940a80c0df3e14eae64ea2238ca3d20c981b1d51433b85225819f60b864863b1",
+        "request_sha256": "sha256:cc6908dcce05bfb75a9d400920f34c52bedd8365781279df21a88ce0d4136a5d"
+      },
+      "invented_event_evidence": {
+        "checked_expression": "changeBoth r#\"\"event_and_reset\":\"not_applicable\"\"# (r#\"\"event_and_reset\":\"# ++ invented) ==\n  some .unsupportedProfile",
+        "checked_expression_sha256": "sha256:4531db95372e1bced764b0cc6e835a751b70f21be9d79db2736104a255c6e187",
+        "observed_typed_result": "unsupportedProfile",
+        "packet_sha256": "sha256:c058a17be75fbc9b1c79cf87f264814aeeaa590fdc65239d266326c5923ed468",
+        "request_sha256": "sha256:4ce98764b84717763e746a687451741884dde385aebc990f08da47b560d57652"
+      },
+      "invented_implicit_evidence": {
+        "checked_expression": "changeBoth r#\"\"implicit_solve\":\"not_applicable\"\"# (r#\"\"implicit_solve\":\"# ++ invented) ==\n  some .unsupportedProfile",
+        "checked_expression_sha256": "sha256:afce6ebbba8eb056a21588c0ad9d31c7f18356760124ba2989609f583d9f1ab6",
+        "observed_typed_result": "unsupportedProfile",
+        "packet_sha256": "sha256:53ee88c1d32a00c50c1509679c79da84b8acc5bc93afcc87011e463fccd436e5",
+        "request_sha256": "sha256:c55aeeacd40a16b3272a7446284757ff4ca5b706260e1dadc22310b1dfc411c9"
+      },
+      "omitted_estimator_slot": {
+        "checked_expression": "reason originalRequest (originalPacket.replace r#\"\"estimator_statistics\":\"not_applicable\",\"# \"\") ==\n  some .packetRejected",
+        "checked_expression_sha256": "sha256:77c9c99ff4feb0d25fdedba746f622d5ddb91fd40fe6bba50cb189d93194dc7b",
+        "observed_typed_result": "packetRejected",
+        "packet_sha256": "sha256:7af4c092fa7b6d11ee0a6a8c2263fb46366b353ce9ab25b46ebdf78ed31c2f71",
+        "request_sha256": "sha256:5857978d7e5f2f1562305c7f307d53bfeba2b7bec43f0ae0b9a375b29bba1732"
+      },
+      "surrogate_relation": {
+        "checked_expression": "changeBoth r#\"\"approximation_relation\":\"analytic\"\"# r#\"\"approximation_relation\":\"surrogate\"\"# ==\n  some .unsupportedProfile",
+        "checked_expression_sha256": "sha256:ea678cb64c94324f32cfd3e5e281d3c65b30d3856259e698b9c614f83d02c1b7",
+        "observed_typed_result": "unsupportedProfile",
+        "packet_sha256": "sha256:5c4874534668f5bf218a3b0e0deda476ed95082ad70f4e0682b7cf0b72fd4c14",
+        "request_sha256": "sha256:748adc17863b8e28e2743bb18104848862b4f0a38435b3e5298bedf99cf076c5"
+      },
+      "tight_derivative_tolerance": {
+        "checked_expression": "reason (originalRequest.replace r#\"\"maximum_derivative_error\":\"1/5\"\"#\n    r#\"\"maximum_derivative_error\":\"1/100\"\"#) originalPacket == some .derivativeErrorExceeded",
+        "checked_expression_sha256": "sha256:5a68b63a40aed5da73994e06ed433a6d14470295ae2916011ed250d4d2cd89b2",
+        "observed_typed_result": "derivativeErrorExceeded",
+        "packet_sha256": "sha256:ab3e7e4d719af0ef2dfab7f4fe7f80c79f0a577ebef7e2a19d901281118a29b9",
+        "request_sha256": "sha256:65d116058353f5ad2e26a3cca0575fd18cfeecaf1ff269ce29ed0dea0ae19696"
+      },
+      "tight_forward_tolerance": {
+        "checked_expression": "reason (originalRequest.replace r#\"\"maximum_forward_error\":\"1/100\"\"#\n    r#\"\"maximum_forward_error\":\"1/200\"\"#) originalPacket == some .forwardErrorExceeded",
+        "checked_expression_sha256": "sha256:c00c41c990b9c5bb6a9a17f65fa24b77e21089e805e42c759fec659941608814",
+        "observed_typed_result": "forwardErrorExceeded",
+        "packet_sha256": "sha256:ab3e7e4d719af0ef2dfab7f4fe7f80c79f0a577ebef7e2a19d901281118a29b9",
+        "request_sha256": "sha256:15cf9862072cf9ddb5087b0b8519edd2884be67ce710146d55fa332c34762bed"
+      },
+      "wrong_derivative_dimensions": {
+        "checked_expression": "changeBoth r#\"\"derivative\":[1,0,0,0,0,0,0]\"# r#\"\"derivative\":[0,0,0,0,0,0,0]\"# ==\n  some .unsupportedProfile",
+        "checked_expression_sha256": "sha256:0b3113e52dc79d7d595c8d1acfeb29c4dab03e3eff19af07aad711e8d5524878",
+        "observed_typed_result": "unsupportedProfile",
+        "packet_sha256": "sha256:d908822a2f8b534c00ba75f0d8bf042fd599dd8fb136191d2bbf02b745e0cc3f",
+        "request_sha256": "sha256:d7da4efcc4e61f469e967d0c41ed369d02e4c9e760f10f41a9f722abf152f4ba"
+      }
+    },
+    "source_generation": {
+      "append": "\n#eval reason (originalRequest.replace r#\"\"maximum_derivative_error\":\"1/5\"\"#\n    r#\"\"maximum_derivative_error\":\"1/100\"\"#) originalPacket == some .derivativeErrorExceeded\n#eval reason (originalRequest.replace r#\"\"maximum_forward_error\":\"1/100\"\"#\n    r#\"\"maximum_forward_error\":\"1/200\"\"#) originalPacket == some .forwardErrorExceeded\n#eval reason originalRequest (originalPacket.replace r#\"\"slope\":\"2/1\"\"# r#\"\"slope\":\"0/1\"\"#) ==\n  some .reportMismatch\n#eval reason originalRequest (originalPacket.replace r#\"\"derivative_error\":\"1/5\"\"#\n    r#\"\"derivative_error\":\"1/100\"\"#) == some .reportMismatch\n#eval reason originalRequest (originalPacket.replace r#\"\"square\":\"0/1\"\"# r#\"\"square\":\"2/1\"\"#) ==\n  some .scopeMismatch\n#eval reason originalRequest (originalPacket.replace r#\"\"lower\":\"-1/10\"\"# r#\"\"lower\":\"-1/5\"\"#) ==\n  some .scopeMismatch\n#eval reason originalRequest (originalPacket.replace\n    \"fb56a02b8e773bde29e5afebc23873ae7efd3efc831abfcdc19517200d893817\"\n    \"0b56a02b8e773bde29e5afebc23873ae7efd3efc831abfcdc19517200d893817\") == some .scopeMismatch\n#eval changeBoth r#\"\"derivative_notion\":\"ordinary\"\"# r#\"\"derivative_notion\":\"event_time\"\"# ==\n  some .unsupportedProfile\n#eval changeBoth r#\"\"approximation_relation\":\"analytic\"\"# r#\"\"approximation_relation\":\"surrogate\"\"# ==\n  some .unsupportedProfile\n#eval changeBoth r#\"\"derivative\":[1,0,0,0,0,0,0]\"# r#\"\"derivative\":[0,0,0,0,0,0,0]\"# ==\n  some .unsupportedProfile\n#eval changeBoth r#\"\"event_and_reset\":\"not_applicable\"\"# (r#\"\"event_and_reset\":\"# ++ invented) ==\n  some .unsupportedProfile\n#eval changeBoth r#\"\"implicit_solve\":\"not_applicable\"\"# (r#\"\"implicit_solve\":\"# ++ invented) ==\n  some .unsupportedProfile\n#eval changeBoth r#\"\"estimator_statistics\":\"not_applicable\"\"# (r#\"\"estimator_statistics\":\"# ++ invented) ==\n  some .unsupportedProfile\n#eval reason originalRequest (originalPacket.replace r#\"\"estimator_statistics\":\"not_applicable\",\"# \"\") ==\n  some .packetRejected\n",
+      "basis_sha256": "sha256:8118cb8ecd65e984dea170f9283cae25c19c4011b92f7c2c9cbee1ba9ea27150",
+      "generated_source_sha256": "sha256:53a06bd2d7bd684dd6261a8c297cbe30ceb3b168229e119e4465491eebeaa9de",
+      "insert_before": "end GeoLean.DerivativeMeaningFixture"
+    }
+  },
+  "original_fixture": {
+    "path": "tests/lean/accept/DerivativeMeaning.lean",
+    "revision": "f3c5f1645497c39366f075fa28161c9b16f05ac7",
+    "sha256": "sha256:ef4f8251e613dea0cd53e5d71fb3cd7478e6393f3c90c32d538cc576e97a9402"
+  },
+  "positive_replay": {
+    "path": "release/formal-handoffs/GL-W43-LANG01/local-derivative-meaning-replay-positive.json",
+    "revision": "26b2717723d4f3b5a69898ba203438691a559e8c",
+    "sha256": "sha256:8653d24abce2c75b1c87ea05baea205d85abb001edab2b90247d15d02d75e5c9",
+    "task": "GL-W43-LANG01-REPLAY-POSITIVE"
+  },
+  "retained_premises": [
+    "Independent enrolled scientific originals, physical normalization authority, installed proof and external reference controls.",
+    "Hybrid event/reset, implicit, stochastic, vector and general coupled PDE/ODE derivative and primary-language semantics.",
+    "Separate SCL-116, SCL-117 and DF04 scopes, GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+  ],
+  "same_environment_sha256": "sha256:2015d0e58da4eaa8a5167a223bed602053617dc103ad9376082ca501667aa957",
+  "status": "COMPLETE_SCOPED_NEGATIVE_REPLAY",
+  "task": "GL-W43-LANG01-REPLAY-NEGATIVE",
+  "verified_ready": {
+    "path": "release/formal-handoffs/GL-W43-LANG01/local-derivative-meaning-ready.json",
+    "revision": "013db20f0ecc00c107608004311093248e271bb1",
+    "sha256": "sha256:b40040e0a6ed86c19aa1b448950cff02d0ecdff026fffe3491cb7a1fc6ad1549",
+    "task": "GL-W43-LANG01-READY"
+  }
+}
