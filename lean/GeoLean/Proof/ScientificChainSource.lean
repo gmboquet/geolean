@@ -1,6 +1,7 @@
 import GeoLean.Proof.ControlledStudyOriginals
 import GeoLean.Wire.CanonicalEncoding
 import GeoLean.Wire.Fields
+import Mathlib.Data.List.Dedup
 
 /-! Original scientific-chain source and semantic request binding. Scientific
 branch results and intended-use approval are separate from this binding. -/
@@ -72,11 +73,14 @@ def claim? (bits : Nat) (value : Value) : Option Claim := do
   let width ← rational? bits (← field? fields "maximum_useful_width")
   if 0 ≤ width then some ⟨id, source, sampling, target, horizon, width, measurements⟩ else none
 
-def sourceClaim? (value : Value) : Option Value := do
+private def sourceFields? (value : Value) : Option (List (String × Value)) := do
   let fields ← object? ["format", "request", "coupled_physics", "chronology_observations",
     "fossil_observations", "historical_identification", "dependency_edges", "scale_maps", "uncertainties", "reward"] value
   literal? "scicert-scientific-chain/0.1" (← field? fields "format")
-  field? fields "request"
+  some fields
+
+def sourceClaim? (value : Value) : Option Value := do
+  field? (← sourceFields? value) "request"
 
 structure Request where
   source : String
@@ -144,7 +148,142 @@ theorem Checked.measurement_requirement {hash selected source request limits bit
       checked.declared.allMeasurements = true ∨ checked.claim.allMeasurements = true :=
   Bool.or_eq_true_iff
 
+structure Uncertainty where
+  id : String
+  source : String
+  sharedGroup : String
+  deriving DecidableEq
+
+structure Uncertainties where
+  numerical : Uncertainty
+  closure : Uncertainty
+  chronology : Uncertainty
+  measurement : Uncertainty
+  sampling : Uncertainty
+  structural : Uncertainty
+  deriving DecidableEq
+
+def Uncertainties.channels (rows : Uncertainties) : List Uncertainty :=
+  [rows.numerical, rows.closure, rows.chronology, rows.measurement, rows.sampling, rows.structural]
+
+def Uncertainties.groups (rows : Uncertainties) : List String :=
+  (rows.channels.map Uncertainty.sharedGroup).dedup
+
+theorem Uncertainties.groups_preserve (rows : Uncertainties) :
+    rows.groups.Nodup ∧ ∀ group,
+      group ∈ rows.groups ↔ ∃ row ∈ rows.channels, row.sharedGroup = group := by
+  refine ⟨List.nodup_dedup _, fun group => ?_⟩
+  simp only [groups, List.mem_dedup, List.mem_map]
+
+private def uncertainty? (value : Value) : Option Uncertainty := do
+  let fields ← object? ["uncertainty_id", "source_digest", "shared_error_group"] value
+  some ⟨← text? (← field? fields "uncertainty_id"), ← digest? (← field? fields "source_digest"),
+    ← text? (← field? fields "shared_error_group")⟩
+
+private def uncertainties? (value : Value) : Option Uncertainties := do
+  let fields ← object? ["numerical", "closure", "chronology", "measurement", "sampling", "structural"] value
+  some ⟨← uncertainty? (← field? fields "numerical"), ← uncertainty? (← field? fields "closure"),
+    ← uncertainty? (← field? fields "chronology"), ← uncertainty? (← field? fields "measurement"),
+    ← uncertainty? (← field? fields "sampling"), ← uncertainty? (← field? fields "structural")⟩
+
+structure UncertaintySources where
+  coupledPhysics : String
+  chronology : String
+  measurement : String
+  sampling : String
+  structural : String
+  deriving DecidableEq
+
+def UncertaintySources.channels (sources : UncertaintySources) : List String :=
+  [sources.coupledPhysics, sources.coupledPhysics, sources.chronology, sources.measurement,
+    sources.sampling, sources.structural]
+
+private def lookup? (value : Value) (key : String) : Option Value :=
+  match value with
+  | .object fields => field? fields key
+  | _ => none
+
+private def uniqueRecord? (value : Value) (key : String) (id : String) : Option Value := do
+  let entries ← array? some value
+  match entries.filter (fun entry => (lookup? entry key).bind text? == some id) with
+  | [matched] => some matched
+  | _ => none
+
+private def canonicalDigest? (hash : Hasher) (limits : Limits) (value : Value) : Option String := do
+  let canonical ← (Canonical.canonicalEncode value limits).toOption
+  digest? (.string (hash canonical))
+
+private def chronologySource? (hash : Hasher) (limits : Limits) (remap dated : Value) : Option String := do
+  let keys := ["dated_control_id", "inference_date_id", "scale", "offset"]
+  let fields ← object? ("source_digest" :: keys) remap
+  let controlId ← text? (← field? fields "dated_control_id")
+  let control ← uniqueRecord? (← lookup? dated "dated_controls") "control_id" controlId
+  let source ← canonicalDigest? hash limits (.object [
+    ("format", .string "scicert-chronology-remap-source/0.1"), ("dated_control", control),
+    ("remap", .object (fields.filter (fun entry => entry.1 != "source_digest")))])
+  let declared ← digest? (← field? fields "source_digest")
+  if declared = source then some source else none
+
+/-- Independently measure the canonical branch originals and the specified
+    chronology, sampling and structural preimages. A valid digest is required
+    for every role, including roles shared across uncertainty channels. -/
+def uncertaintyProjection? (hash : Hasher) (limits : Limits) (value : Value) :
+    Option (Uncertainties × UncertaintySources) := do
+  let fields ← sourceFields? value
+  let rows ← uncertainties? (← field? fields "uncertainties")
+  let physics ← field? fields "coupled_physics"
+  let dated ← field? fields "chronology_observations"
+  let fossils ← field? fields "fossil_observations"
+  let identification ← field? fields "historical_identification"
+  let maps ← object? ["forcing", "chronology", "fossil"] (← field? fields "scale_maps")
+  let chronology ← chronologySource? hash limits (← field? maps "chronology") dated
+  let fossilMap ← field? maps "fossil"
+  let fossilId ← text? (← lookup? fossilMap "fossil_observation_id")
+  let fossil ← uniqueRecord? (← lookup? fossils "observations") "observation_id" fossilId
+  let measurement ← digest? (← lookup? fossil "source_digest")
+  let physicsDigest ← canonicalDigest? hash limits physics
+  let datedDigest ← canonicalDigest? hash limits dated
+  let fossilDigest ← canonicalDigest? hash limits fossils
+  let identificationDigest ← canonicalDigest? hash limits identification
+  let request ← field? fields "request"
+  let sampling ← canonicalDigest? hash limits (.object [
+    ("format", .string "scicert-study-sampling-source/0.1"), ("request", request),
+    ("supporting_document_digests", .object [("coupled-physics", .string physicsDigest),
+      ("dated-chronology", .string datedDigest), ("fossil-observations", .string fossilDigest),
+      ("historical-identification", .string identificationDigest)])])
+  let worlds ← lookup? identification "worlds"
+  let claim ← lookup? identification "claim"
+  let structural ← canonicalDigest? hash limits (.object [
+    ("format", .string "scicert-structural-uncertainty-source/0.1"), ("worlds", worlds),
+    ("claim", claim), ("fossil_remap", fossilMap)])
+  some (rows, ⟨physicsDigest, chronology, measurement, sampling, structural⟩)
+
+structure CheckedUncertainties {hash selected source request limits bits}
+    (_checked : Checked hash selected source request limits bits) where
+  rows : Uncertainties
+  sources : UncertaintySources
+  original : decodeBytes (uncertaintyProjection? hash limits) source limits = some (rows, sources)
+  matched : rows.channels.map Uncertainty.source = sources.channels
+
+def Checked.bindUncertainties {hash selected source request limits bits}
+    (checked : Checked hash selected source request limits bits) : Option (CheckedUncertainties checked) := do
+  let ⟨(rows, sources), original⟩ ← (decodeBytes (uncertaintyProjection? hash limits) source limits).attach
+  let .isTrue matched := inferInstanceAs (Decidable (rows.channels.map Uncertainty.source = sources.channels)) | none
+  some ⟨rows, sources, original, matched⟩
+
+theorem CheckedUncertainties.source_meaning {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} (binding : CheckedUncertainties checked) :
+    Pinned hash source checked.declared.source ∧
+    (∃ document, Grammar.ByteDocument source document ∧ Grammar.Admissible limits source document ∧
+      uncertaintyProjection? hash limits document = some (binding.rows, binding.sources)) ∧
+    binding.rows.channels.map Uncertainty.source = binding.sources.channels ∧
+    binding.rows.groups.Nodup ∧ ∀ group,
+      group ∈ binding.rows.groups ↔ ∃ row ∈ binding.rows.channels, row.sharedGroup = group :=
+  ⟨checked.sourcePinned, decodeBytes_sound binding.original, binding.matched, binding.rows.groups_preserve⟩
+
 #print axioms Checked.source_meaning
 #print axioms Checked.measurement_requirement
+#print axioms Uncertainties.groups_preserve
+#print axioms CheckedUncertainties.source_meaning
 
 end GeoLean.Proof.ScientificChainSource
