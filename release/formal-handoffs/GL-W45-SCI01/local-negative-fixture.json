@@ -1,0 +1,72 @@
+{
+  "control": {
+    "changed": "late",
+    "changed_report": {
+      "bytes": 3042,
+      "path": "tests/fixtures/coupled_mode_approximation/controls/swapped-mode-result/report.json",
+      "sha256": "sha256:9df318a1a115fd06580a2b6ee401ba25879b4dcc25584aac5b1912b06a9b2313"
+    },
+    "expected": "rowCorrespondenceMismatch",
+    "field": "results[0].mode",
+    "original": "early",
+    "original_report": {
+      "bytes": 3043,
+      "path": "tests/fixtures/coupled_mode_approximation/report.json",
+      "sha256": "sha256:2ad766f896589f19034085d99c7cc6a1063a2f6571297ba986f4f092ee267fa5"
+    }
+  },
+  "depends_on": [
+    "GL-W45-SCI01-SCOPE"
+  ],
+  "expected": "The unchanged original admits all rows. Moving only the first result from the early mode to the late mode refuses with rowCorrespondenceMismatch, even when the changed report has its own measured original pin.",
+  "fixture": {
+    "bytes": 38561,
+    "path": "tests/lean/accept/CoupledModeApproximationSource.lean",
+    "sha256": "sha256:2c91723a00dac468ceb2525a4f648e23d40dfb060c949932d2aec7074f9a6b5c"
+  },
+  "format": "geolean-mode-order-negative-fixture/1",
+  "generated_input": {
+    "guard_count": 2,
+    "original_fixture": {
+      "bytes": 38561,
+      "path": "tests/lean/accept/CoupledModeApproximationSource.lean",
+      "sha256": "sha256:2c91723a00dac468ceb2525a4f648e23d40dfb060c949932d2aec7074f9a6b5c"
+    },
+    "selected_guard_sha256": "sha256:e06bd3116a3898381ed83b9f29fcc315c441de67ce5cb7e7db2f06ab9c2707db",
+    "source_sha256": "sha256:34e8ead9dba324502aa33641283546514a2eb94bd9ae9986de678fe99307a651"
+  },
+  "observation": {
+    "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/ScopedModeOrderNegative.olean tests/lean/accept/ScopedModeOrderNegative.lean",
+    "diagnostics_sha256": "sha256:d83c86452143fa38b9bf536f148bd861a4b02a7eaafbe1bc0d10baf23154fd9b",
+    "exit_code": 0,
+    "object_sha256": "sha256:7b7ec4cdaddd6854ba3dd6ad1c8dde858c247b2be377edd34a22620fd07b9315"
+  },
+  "procedure": "Use the tracked fixture through the refuses definition. Keep acceptsOriginals and the exact swapped-mode-result guard, then close GeoLean.W45ModeFixture. Replay the selected original scope and independently pinned changed report on the same world lookup, tables and warranted estimates.",
+  "same_original_chronology": {
+    "bytes": 681,
+    "path": "tests/fixtures/coupled_mode_approximation/chronology.json",
+    "sha256": "sha256:5e0e3c40a31cd9174259809a10740850fc6459b55c5d7337ba412f995056c84a"
+  },
+  "same_original_estimates": {
+    "bytes": 3025,
+    "path": "tests/fixtures/coupled_mode_approximation/estimates.json",
+    "sha256": "sha256:911c6e2400da4dfa2c8e65cbfd2a25a9bb45fa9a1e93ae19ca18aeec4eace20c"
+  },
+  "same_original_model": {
+    "bytes": 387,
+    "path": "tests/fixtures/coupled_mode_approximation/model.json",
+    "sha256": "sha256:77949efe5017d2f9f7d410ac56d52c5d8aa4d05d74d24fe0a80f4429890342a8"
+  },
+  "same_original_request": {
+    "bytes": 517,
+    "path": "tests/fixtures/coupled_mode_approximation/request.json",
+    "sha256": "sha256:2565f2face8252169a2e77f0db64efb93527f992a241ffdff86176b3e12b4920"
+  },
+  "scope_record": {
+    "bytes": 53925,
+    "path": "release/formal-handoffs/GL-W45-SCI01/local-mode-order-approximation.json",
+    "sha256": "sha256:83126966165b78478f44a53bd46c3ea4044ebcf7372d945bcae27a7a0bdb6bee"
+  },
+  "selected_retained_control": "swapped-mode-result",
+  "task": "GL-W45-SCI01-FIXTURE-NEGATIVE"
+}
