@@ -1,0 +1,260 @@
+{
+  "audit": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "command": "LEAN_PATH=OUTPUT plus the pinned Lake import path; lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/PilotAssayAudit.olean OUTPUT/PilotAssayAudit.lean",
+    "diagnostics": {
+      "bytes": 4358,
+      "path": "/private/tmp/geolean-w46-pil01-assay.gHSLNa/results/audit.log",
+      "sha256": "sha256:e68c758d14c68076597718c3dcf49a3a369dcc414905242ea9549aef4d743c77"
+    },
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.LatePilotAssayCalibrationFixture.late_original_keeps_acquisition": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.LatePilotAssayCalibrationFixture.late_result_unavailable_by_cutoff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.PilotAssayCalibrationFixture.original_nondetect_within": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.PilotAssayCalibrationFixture.original_physical_concentration_enclosed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Validation.PilotAssayCalibration.Checked.adverse_sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Validation.PilotAssayCalibration.Checked.concentration_in_band": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Validation.PilotAssayCalibration.Checked.within_sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "bytes": 37536,
+      "path": "/private/tmp/geolean-w46-pil01-assay.gHSLNa/project/replay/PilotAssayAudit.olean",
+      "sha256": "sha256:015041858703b10cd1c85cc9548d5e840a24df8461543f2f51e514e54fcd4052"
+    },
+    "source": {
+      "bytes": 1194,
+      "path": "/private/tmp/geolean-w46-pil01-assay.gHSLNa/project/replay/PilotAssayAudit.lean",
+      "sha256": "sha256:9e16b82e440dec0d3652ad412b82bcc5b7c40719a1cfb287218158870862a3b7"
+    }
+  },
+  "candidate_revision": "d3d15f682d3739c96d10ca73171fd77d402ace33",
+  "depends_on": [
+    "GL-W46-PIL01-REPLAY-POSITIVE",
+    "GL-W46-PIL01-REPLAY-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "formal_scope": {
+    "custody_limit": "The approved host supplies exact measured source indices, independent calibration and the authentic clock; the fixture demonstrates deterministic source correspondence and mathematical consequences when that scope is valid.",
+    "logical_claim": "Given the independently selected nondetect observation relation and signed residual band, the checked affine instrument response puts the nonnegative physical concentration in the exact original inverse range. A favorable verdict bounds the actual concentration and meets the original useful-width criterion. A strict adverse verdict follows from the original lower bound.",
+    "method": "GeoLean.Validation.PilotAssayCalibration.Checked.concentration_in_band",
+    "negative_original": {
+      "bytes": 901,
+      "path": "tests/fixtures/pilot_assay_calibration/late-nondetect.json",
+      "sha256": "sha256:182ab600ab4904adf863156d71dde8ccb0f640046064ff46ce4dcd3fe44f1bf9"
+    },
+    "originals": {
+      "plan": {
+        "bytes": 875,
+        "path": "tests/fixtures/pilot_assay_calibration/plan.json",
+        "sha256": "sha256:df53b12e59c59a97e3fe5bbd820c545cf320296ca72fb1a3638bf2b3693973d9"
+      },
+      "reading": {
+        "bytes": 901,
+        "path": "tests/fixtures/pilot_assay_calibration/nondetect.json",
+        "sha256": "sha256:ae759de5127c12f42060d5bb612866a651de191455dd1439f7615f2f4fc071d4"
+      }
+    },
+    "positive": {
+      "acquired_at": 110,
+      "available_at": 115,
+      "closed_concentration": [
+        "0",
+        "1/8"
+      ],
+      "cutoff": 120,
+      "limit": "3/20",
+      "result": "within",
+      "useful_width": "1/8"
+    },
+    "refusal": {
+      "single_change": {
+        "after": 121,
+        "before": 115,
+        "field": "available_at",
+        "registered_cutoff": 120,
+        "unchanged_acquisition": 110
+      },
+      "status": "unavailable",
+      "still_decodes": true
+    },
+    "source_role_originals": {
+      "analyte": {
+        "bytes": 55,
+        "path": "tests/fixtures/pilot_assay_calibration/analyte.json",
+        "sha256": "sha256:30c3b533ce2af1f580a4d31d6be20f591bdb88934b74fda8efde408c070642ce"
+      },
+      "calibration": {
+        "bytes": 112,
+        "path": "tests/fixtures/pilot_assay_calibration/calibration.json",
+        "sha256": "sha256:e51f7bbae875c2f2ac06896f1b8f7cdc61a2b562288e7186f5576eb28f4adee2"
+      },
+      "clock": {
+        "bytes": 61,
+        "path": "tests/fixtures/pilot_assay_calibration/clock.json",
+        "sha256": "sha256:ef83a45676f17a3d7f3c3c1fa596a9fb962c4a6990733d259c38915f9ee4deac"
+      },
+      "instrument": {
+        "bytes": 49,
+        "path": "tests/fixtures/pilot_endpoint_risk/instrument-bloom.json",
+        "sha256": "sha256:982d3855e6fc6ae9d40760256f002b17228b64d6afe8b17da34a197c279ca55b"
+      },
+      "specimen": {
+        "bytes": 52,
+        "path": "tests/fixtures/pilot_assay_calibration/specimen.json",
+        "sha256": "sha256:07aa976bcde54dc02930fb355e9c7e8cc302195d93841f01cf2f77afacdda154"
+      },
+      "support": {
+        "bytes": 80,
+        "path": "tests/fixtures/pilot_assay_calibration/support.json",
+        "sha256": "sha256:5d6112965a35a4918747d0a845dcca835527639cd75868dea4e6c8f9dfa31172"
+      }
+    }
+  },
+  "format": "geolean-local-pilot-assay-audit/1",
+  "import_identities": {
+    "external_bundle_matches": 3236,
+    "external_count": 3236,
+    "external_inventory_sha256": "sha256:5ea0094392b9b4cbe5560cc1023cec1490e6ab1139bbe663f4e67625d69c810a",
+    "identification": "Union of the transitive Lake import-artifact lists for the selected source and fixture-support roots. GeoLean source bytes come from the selected Git candidate. All original external sources and every listed external object match the approved bundle inventory.",
+    "owned_count": 38,
+    "owned_inventory_sha256": "sha256:e661a5654f8f978345e52d2169acc4ac7176ca96f7e3be6053a76c6ddf6b49d7",
+    "owned_rebuilt_count": 1,
+    "target_identities": {
+      "GeoLean.Validation.PilotAssayCalibration": {
+        "import_module_count": 3273,
+        "object": {
+          "bytes": 963552,
+          "path": ".lake/build/lib/lean/GeoLean/Validation/PilotAssayCalibration.olean",
+          "sha256": "sha256:b4815238ac9e0082d72d750c756610adcea3ba04f0c0e0f3dcfdacfc635a349c"
+        },
+        "setup_import_roster_sha256": "sha256:83c8aba54ac33324ca7cb78e187a095268dda0ef0468f1b815a6c46cceda966d",
+        "source": {
+          "bytes": 8975,
+          "path": "lean/GeoLean/Validation/PilotAssayCalibration.lean",
+          "sha256": "sha256:20340c563ad5e3b6f784d1461e59d7d2fd8c69fa72509a0340ac1e178614e1a2"
+        }
+      },
+      "GeoLean.Validation.SharedBiasOriginals": {
+        "import_module_count": 3272,
+        "object": {
+          "bytes": 856536,
+          "path": ".lake/build/lib/lean/GeoLean/Validation/SharedBiasOriginals.olean",
+          "sha256": "sha256:75fc6d86083e484184c8eabf0affbe976e015fa07bba36bc8800cac83ce86cd6"
+        },
+        "setup_import_roster_sha256": "sha256:fb2aedd3783adef4cdd7117631ac83a523a92594af26fd2df1467ff94c5b7b57",
+        "source": {
+          "bytes": 8849,
+          "path": "lean/GeoLean/Validation/SharedBiasOriginals.lean",
+          "sha256": "sha256:6e0b32b2995879c44dea514b48a4f043fa375a437beafff22716471395e08dae"
+        }
+      }
+    }
+  },
+  "next_handoff": {
+    "consumer": "GEOLEAN-IN-W46-PIL01",
+    "required": "Select the authentic measured assay, independent adopted calibration and exact approved sample scope and custody for the same verifier. The qualified pilot model and joint discrepancy need separate evidence.",
+    "status": "open",
+    "task": "GL-W46-PIL01-HANDOFF",
+    "unclosed_prerequisite": "GL-W38-A01-HANDOFF"
+  },
+  "readiness": {
+    "bytes": 6317,
+    "path": "release/formal-handoffs/GL-W46-PIL01/local-readiness.json",
+    "sha256": "sha256:6ff41f3a38a29bbfa84b0c9e1a8fb6ad963a86776a4cf7d08dbbe251f4b976a9"
+  },
+  "remaining": [
+    "Authentically selected assay plan, independent lawful calibration and holdout result with specimen, timing, instrument and support provenance.",
+    "Empirical applicability of the declared affine response and nondetect limit, signed quality flags and residual uncertainty over the actual sample.",
+    "Actual model-to-observation conversion, independent discrepancy and joint calibration budget, selection/missingness controls and sufficient sample size and power.",
+    "Species evidence and wider pilot claims, the approved installed candidate and compatible GL-W38-A01-HANDOFF."
+  ],
+  "replays": {
+    "negative": {
+      "record": {
+        "bytes": 7433,
+        "path": "release/formal-handoffs/GL-W46-PIL01/local-negative-replay.json",
+        "sha256": "sha256:e8b8032b7e7c5e97c5103213b65dcacb4bc46a6cc603d764634c7820d91a991e"
+      },
+      "revision": "4a7b05bde95a55bed7c39104cf133ad2373f1d98",
+      "task": "GL-W46-PIL01-REPLAY-NEGATIVE",
+      "task_completion_revision": "4a7b05bde95a55bed7c39104cf133ad2373f1d98"
+    },
+    "positive": {
+      "record": {
+        "bytes": 9619,
+        "path": "release/formal-handoffs/GL-W46-PIL01/local-positive-replay.json",
+        "sha256": "sha256:1507768e79139168ed9cb532925039e3734d41d01f363caf0b8c2bc0762a6212"
+      },
+      "revision": "ea1932e45be17ac95033c1bdcc2b6762ff5792f7",
+      "task": "GL-W46-PIL01-REPLAY-POSITIVE",
+      "task_completion_revision": "066eff419ac0f703115c908b6a0cc2ff1a2e0b9f"
+    }
+  },
+  "status": "audited_scoped_standalone",
+  "task": "GL-W46-PIL01-AUDIT",
+  "upstream_audit": {
+    "archived_task_record": {
+      "bytes": 167895,
+      "path": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+      "sha256": "sha256:46d35b61bad0e14c5fc21a50424c127537d1fb2a2514855894b0f8e49891d9b5"
+    },
+    "candidate_revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+    "checked_signature_fixture": {
+      "bytes": 3352,
+      "path": "tests/lean/accept/StatementFuelSignatures.lean",
+      "sha256": "sha256:b213e8a190735e9f7275b3f8385b359b8e27defc6c6adffd8ab909f610bb7151"
+    },
+    "fresh_candidate_evidence": {
+      "bytes": 35969,
+      "path": "release/formal-handoffs/GL-W38-A01/local-consumer-candidate.json",
+      "sha256": "sha256:f0b80be3235d53ccc9fdd30507b19cf9e9b981bc576edd01d95ce27a40581111"
+    },
+    "fresh_record_obj": {
+      "bytes": 38008,
+      "name": "W38A01PackageAudit.olean",
+      "sha256": "sha256:db25f9fb88867d62c20897fad0d833acd33e3d57919f426922728811d438caad"
+    },
+    "meaning": "The current assay adapter uses W38\u2019s audited original bytes, exact typing and bounded rational reader. Physical assay membership in the adopted error law is a separate premise.",
+    "task": "GL-W38-A01-AUDIT"
+  }
+}
