@@ -1,0 +1,442 @@
+{
+  "contract_reference": {
+    "path": "scicert/proofs/SciCert/Scientific/OneStrataAnchorComparison.lean",
+    "repo": "SciCert",
+    "revision": "51274a03983f88b11254809a3ab0818d6a668778",
+    "scope": "Use the requested exact point-error range, three-way tolerance decision, reported width, and disjoint/overlap/enclosure arithmetic."
+  },
+  "depends_on": [
+    "GL-W48-USE01-CHANGE-04"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "input_and_control_roster": {
+    "fixture_controls": [
+      [
+        "point",
+        1,
+        "independent",
+        [
+          "253.25",
+          "253.30"
+        ],
+        [
+          "0.10",
+          "0.10",
+          "0"
+        ]
+      ],
+      [
+        "band",
+        5,
+        "independent",
+        [
+          "252.06",
+          "252.14"
+        ],
+        [
+          "0.02",
+          "0.05",
+          "0.10"
+        ]
+      ],
+      [
+        "overlap",
+        10,
+        "independent",
+        [
+          "252.14",
+          "252.16"
+        ],
+        [
+          "0.20",
+          "0.20",
+          "0.21"
+        ]
+      ],
+      [
+        "absence",
+        33,
+        "independent",
+        null,
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      [
+        "exposure",
+        46,
+        "independent",
+        [
+          "251.94",
+          "251.94"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      [
+        "oneSided",
+        60,
+        "independent",
+        "253",
+        [
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      [
+        "unresolved",
+        71,
+        "independent",
+        "mixed",
+        [
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      [
+        "fitting",
+        72,
+        "fitting",
+        [
+          "251.88",
+          "251.88"
+        ],
+        [
+          "1",
+          "1",
+          "1"
+        ]
+      ]
+    ],
+    "guarded_projections": {
+      "changed": [
+        [
+          "point",
+          {
+            "adjusted_decision": "outside",
+            "adjusted_error": [
+              "9500274658203/50000000000000",
+              "12000274658203/50000000000000"
+            ],
+            "raw_decision": "within",
+            "raw_error": [
+              "0",
+              "1/20"
+            ],
+            "relationship": "disjoint",
+            "reported_width": "0",
+            "within_width": true
+          }
+        ],
+        [
+          "band",
+          {
+            "adjusted_decision": "within",
+            "adjusted_error": [
+              "0",
+              "2253/51200"
+            ],
+            "raw_decision": "unresolved",
+            "raw_error": [
+              "0",
+              "2253/51200"
+            ],
+            "relationship": "encloses",
+            "reported_width": "2500152587891/25000000000000",
+            "within_width": false
+          }
+        ],
+        [
+          "overlap",
+          {
+            "adjusted_decision": "within",
+            "adjusted_error": [
+              "1843/51200",
+              "2867/51200"
+            ],
+            "raw_decision": "within",
+            "raw_error": [
+              "1843/51200",
+              "2867/51200"
+            ],
+            "relationship": "overlaps",
+            "reported_width": "5000305175781/25000000000000",
+            "within_width": true
+          }
+        ],
+        [
+          "absence",
+          "absent"
+        ],
+        [
+          "exposure",
+          "exposed"
+        ],
+        [
+          "oneSided",
+          {
+            "one_sided_upper": "253"
+          }
+        ],
+        [
+          "unresolved",
+          "unresolved"
+        ],
+        [
+          "fitting",
+          "exposed"
+        ]
+      ],
+      "original": [
+        [
+          "point",
+          {
+            "adjusted_decision": "outside",
+            "adjusted_error": [
+              "9500274658203/50000000000000",
+              "12000274658203/50000000000000"
+            ],
+            "raw_decision": "outside",
+            "raw_error": [
+              "9500274658203/50000000000000",
+              "12000274658203/50000000000000"
+            ],
+            "relationship": "disjoint",
+            "reported_width": "0",
+            "within_width": true
+          }
+        ],
+        [
+          "band",
+          {
+            "adjusted_decision": "within",
+            "adjusted_error": [
+              "0",
+              "2253/51200"
+            ],
+            "raw_decision": "unresolved",
+            "raw_error": [
+              "0",
+              "2253/51200"
+            ],
+            "relationship": "encloses",
+            "reported_width": "2500152587891/25000000000000",
+            "within_width": false
+          }
+        ],
+        [
+          "overlap",
+          {
+            "adjusted_decision": "within",
+            "adjusted_error": [
+              "1843/51200",
+              "2867/51200"
+            ],
+            "raw_decision": "within",
+            "raw_error": [
+              "1843/51200",
+              "2867/51200"
+            ],
+            "relationship": "overlaps",
+            "reported_width": "5000305175781/25000000000000",
+            "within_width": true
+          }
+        ],
+        [
+          "absence",
+          "absent"
+        ],
+        [
+          "exposure",
+          "exposed"
+        ],
+        [
+          "oneSided",
+          {
+            "one_sided_upper": "253"
+          }
+        ],
+        [
+          "unresolved",
+          "unresolved"
+        ],
+        [
+          "fitting",
+          "exposed"
+        ]
+      ]
+    },
+    "guarded_refusals": [
+      [
+        "changed baselineStudy release",
+        "wrongSection"
+      ],
+      [
+        "current baselineStudy { release with datum := foreignDatum }",
+        "wrongDatum"
+      ],
+      [
+        "current baselineStudy { release with readings := readings.reverse }",
+        "wrongRoster"
+      ],
+      [
+        "current baselineStudy { release with readings := readings.take 7 }",
+        "wrongRoster"
+      ],
+      [
+        "current { baselineStudy with adoptedAt := 20 } release",
+        "invalidChronology"
+      ],
+      [
+        "current baselineStudy { release with publishedAt := 19 }",
+        "invalidChronology"
+      ],
+      [
+        "current { baselineStudy with targets := targets.modify 0 (fun x => { x with height := 900 }) } release",
+        "wrongHeight"
+      ],
+      [
+        "current { baselineStudy with targets := targets.modify 0 (fun x => { x with position := 900 }) } release",
+        "positionAbsent"
+      ],
+      [
+        "current { baselineStudy with targets := targets.modify 0 (fun x => { x with criteria := \u27e8-1, 0, 0\u27e9 }) } release",
+        "invalidCriteria"
+      ],
+      [
+        "current baselineStudy { release with readings := readings.modify 0 (fun x => { x with age := some (.bounded (260, 250)) }) }",
+        "invalidBand"
+      ],
+      [
+        "current { baselineStudy with targets := targets.modify 1 (fun x => { x with specimen := specimenPoint }) } { release with readings := readings.modify 1 (fun x => { x with originalSpecimen := specimenPoint }) }",
+        "wrongRoster"
+      ]
+    ],
+    "originals": {
+      "changedRequest": {
+        "bytes": 339,
+        "filename": "onestrata-descriptive-rawChangedRequest.json",
+        "sha256": "sha256:152044244e37210533ec9e66897fcc1caeb505fa5dd6ba232a8bef0538a86463"
+      },
+      "changedSection": {
+        "bytes": 39368,
+        "filename": "onestrata-descriptive-rawChangedSection.json",
+        "sha256": "sha256:6e1d672e7bb49917e07ee7a696fb04ab58c2fd6e70df2ac880530ee8ac8aef19"
+      },
+      "originalMetadata": {
+        "bytes": 4526,
+        "filename": "onestrata-use-originalService.json",
+        "sha256": "sha256:1054092830a3f7ac248b8ac4f6023044cb845174e800612809a0b211efe0dde5"
+      },
+      "originalRequest": {
+        "bytes": 365,
+        "filename": "onestrata-use-originalRequest.json",
+        "sha256": "sha256:018b956f5ff487a8d76f3bd3039bef830e79ff30b557c8f224a5eaf1e55776fe"
+      },
+      "originalSection": {
+        "bytes": 39380,
+        "filename": "onestrata-use-originalSection.json",
+        "sha256": "sha256:1c3af7cbb52ac37a6acded134ecb4216a268f94af3499bd83affcf675d533f87"
+      }
+    }
+  },
+  "next": {
+    "execute": "Bind the registered-anchor comparison to the original prospective chart and dated-control release wire under the independently selected original pins. Check physical-support location roles, authority handoff and all unit conversions before admitting the comparison. Reuse the registered SciCert wire and existing GeoLean source-replay definitions. Keep the reported posterior and empirical coverage premises separate.",
+    "task": "GL-W48-USE01-CHANGE-06"
+  },
+  "prior_disclosure": {
+    "bytes": 20899,
+    "path": "release/formal-handoffs/GL-W48-USE01/local-onestrata-use-ash-disclosure.json",
+    "sha256": "sha256:2cbcab27155aeb7e8ec3b789bf5aab0ce0084976742eaf3d02a3caddf755828e"
+  },
+  "result": {
+    "baseline_raw_point_decision": "outside",
+    "changed_adjusted_point_decision": "outside",
+    "changed_raw_age": "1013/4",
+    "changed_raw_point_decision": "within",
+    "comparison_count": 3,
+    "complete_selected_control_roster_count": 8,
+    "refused_inputs": 11,
+    "reported_interval_relationships": [
+      "disjoint",
+      "encloses",
+      "overlaps"
+    ],
+    "retained_noncomparison_statuses": [
+      "absent",
+      "exposed",
+      "oneSided",
+      "unresolved"
+    ]
+  },
+  "scope": "Typed, conditionally admitted selected study and dated release on the same chart in Ma, with archived original and a selected changed prediction. All eight dated controls and the datum were synthetic. Signing, physical chart registration, known producer exposures and acquisition of genuine independent controls remain external.",
+  "source": {
+    "bytes": 8575,
+    "path": "lean/GeoLean/Proof/OneStrataAnchorScore.lean",
+    "sha256": "sha256:d2107ccb84cac3fe80c2e0d9d333d431338ff4caeb110e5fde30ed6a56a11060"
+  },
+  "task": "GL-W48-USE01-CHANGE-05",
+  "verification": {
+    "build_diagnostics_sha256": "sha256:cd1d65bd34e53b961ee60093fd6e6348ae843f94135904c3f0c1a9ffce1acf41",
+    "command": "lake --no-ansi build +GeoLean.Proof.OneStrataAnchorScore",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "environment_manifest": {
+      "bytes": 9399755,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/manifest.json",
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "guards_passed": 13,
+    "input_object_sha256": "sha256:44531b27f2b9f8d1532983c578f2f534f339b158e1892d85006aec4212e38190",
+    "named_axioms": {
+      "GeoLean.Proof.OneStrataAnchorScore.absoluteError_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Proof.OneStrataAnchorScore.relationship_encloses": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Proof.OneStrataAnchorScore.score_error_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Proof.OneStrataAnchorScore.toleranceDecision_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "owned_object_sha256": "sha256:8bd515f3426b6d67343febfca956ae18c7d9d6510f520cf2f26963a9f7247e84",
+    "raw_run_source": "import GeoLean.Proof.OneStrataAnchorScore\nopen GeoLean.Proof.OneStrataAnchorScore\nopen GeoLean.General (SourceIndex)\ndef bytes (text : String) := text.toUTF8.data.toList\ndef limits : GeoLean.Wire.Limits := \u27e84194304, 32, 100000, 4096\u27e9\ndef originalSection := bytes (include_str \"onestrata-use-originalSection.json\")\ndef originalSectionPin := \"sha256:1c3af7cbb52ac37a6acded134ecb4216a268f94af3499bd83affcf675d533f87\"\ndef changedSection := bytes (include_str \"onestrata-descriptive-rawChangedSection.json\")\ndef changedSectionPin := \"sha256:6e1d672e7bb49917e07ee7a696fb04ab58c2fd6e70df2ac880530ee8ac8aef19\"\ndef originalRequest := bytes (include_str \"onestrata-use-originalRequest.json\")\ndef originalRequestPin := \"sha256:018b956f5ff487a8d76f3bd3039bef830e79ff30b557c8f224a5eaf1e55776fe\"\ndef changedRequest := bytes (include_str \"onestrata-descriptive-rawChangedRequest.json\")\ndef changedRequestPin := \"sha256:152044244e37210533ec9e66897fcc1caeb505fa5dd6ba232a8bef0538a86463\"\ndef originalMetadata := bytes (include_str \"onestrata-use-originalService.json\")\ndef originalMetadataPin := \"sha256:1054092830a3f7ac248b8ac4f6023044cb845174e800612809a0b211efe0dde5\"\ndef hashBytes (raw : List UInt8) : String :=\n  (([(originalSection, originalSectionPin), (changedSection, changedSectionPin), (originalRequest, originalRequestPin), (changedRequest, changedRequestPin), (originalMetadata, originalMetadataPin)].find? fun pair => pair.1 == raw).map Prod.snd).getD \"\"\ndef datum : SourceIndex := \u27e8\"sha256:06630fb1a07ddc651190386f1b4e924a3b0275b5cabdb9c3c93c90ea97fdee4a\", 44\u27e9\ndef foreignDatum : SourceIndex := \u27e8\"sha256:a7c9b3f58d0139eeae4822f1a6c2227e59956eb40a032fb536c810e0f8eee042\", 50\u27e9\ndef specimenPoint : SourceIndex := \u27e8\"sha256:22523746562b6efec64f02a734fbc45274483f77760be3c00a82a3b7618def14\", 44\u27e9\ndef specimenBand : SourceIndex := \u27e8\"sha256:194296f81bff96c670132421480ccc7e9e2d04ac8738e92fe5844c2a8ddccabe\", 43\u27e9\ndef specimenOverlap : SourceIndex := \u27e8\"sha256:399a80eb83c30f0d4f5dc44fefc10c2dc1b6cf8c47e75c03a057d51798eb00b9\", 46\u27e9\ndef specimenAbsence : SourceIndex := \u27e8\"sha256:6319edb5c4b8dd3fc27ccbf1d6d1ca29a03f34116dcdb8ba9c71687a77cc64e8\", 46\u27e9\ndef specimenExposure : SourceIndex := \u27e8\"sha256:b8b5a1fda390d457f7cb9be3e2414561abbbc68110f6f56a8c7ab55679afb701\", 47\u27e9\ndef specimenOnesided : SourceIndex := \u27e8\"sha256:b317b68b4d7e5d3c60d77ff96d8fd7a66ec1ab647074cf3513946b41fa642717\", 47\u27e9\ndef specimenUnresolved : SourceIndex := \u27e8\"sha256:5288d736f845709885a410bbafb9da4613e54333f7daff7ce2d9915add245518\", 49\u27e9\ndef specimenFitting : SourceIndex := \u27e8\"sha256:fbe02f06b3153b94f44756edfa629f89749ca2a2aa3690e7e6ffe962820dad46\", 46\u27e9\ndef targets : List Selection := [\n  \u27e8\"point\", specimenPoint, .independent, 1, (113100004196167/20000000000000), \u27e8(1/10), (1/10), (0/1)\u27e9\u27e9,\n  \u27e8\"band\", specimenBand, .independent, 5, (5273749828338623/125000000000000), \u27e8(1/50), (1/20), (1/10)\u27e9\u27e9,\n  \u27e8\"overlap\", specimenOverlap, .independent, 10, (4222999954223633/100000000000000), \u27e8(1/5), (1/5), (21/100)\u27e9\u27e9,\n  \u27e8\"absence\", specimenAbsence, .independent, 33, (1408041/32768), \u27e8(0/1), (0/1), (0/1)\u27e9\u27e9,\n  \u27e8\"exposure\", specimenExposure, .independent, 46, (4304499816894531/100000000000000), \u27e8(0/1), (0/1), (0/1)\u27e9\u27e9,\n  \u27e8\"oneSided\", specimenOnesided, .independent, 60, (1077750015258789/25000000000000), \u27e8(1/1), (1/1), (1/1)\u27e9\u27e9,\n  \u27e8\"unresolved\", specimenUnresolved, .independent, 71, (108100004196167/2500000000000), \u27e8(1/1), (1/1), (1/1)\u27e9\u27e9,\n  \u27e8\"fitting\", specimenFitting, .fitting, 72, (5413750171661377/125000000000000), \u27e8(1/1), (1/1), (1/1)\u27e9\u27e9]\ndef readings : List Reading := [\n  \u27e8\"point\", specimenPoint, some 20, some (.bounded ((1013/4), (2533/10)))\u27e9,\n  \u27e8\"band\", specimenBand, some 20, some (.bounded ((12603/50), (12607/50)))\u27e9,\n  \u27e8\"overlap\", specimenOverlap, some 20, some (.bounded ((12607/50), (6304/25)))\u27e9,\n  \u27e8\"absence\", specimenAbsence, none, none\u27e9,\n  \u27e8\"exposure\", specimenExposure, some 20, some (.bounded ((12597/50), (12597/50)))\u27e9,\n  \u27e8\"oneSided\", specimenOnesided, some 20, some (.atMost (253/1))\u27e9,\n  \u27e8\"unresolved\", specimenUnresolved, some 20, some .unresolved\u27e9,\n  \u27e8\"fitting\", specimenFitting, some 20, some (.bounded ((6297/25), (6297/25)))\u27e9]\ndef study (requestPin sectionPin : String) : Study := \u27e8requestPin, sectionPin, datum, 10, targets, [specimenExposure]\u27e9\ndef release : Release := \u27e8datum, 21, readings\u27e9\ndef project (pin : String) (request sectionRaw : List UInt8) (selectedStudy : Study) (released : Release) :=\n  match GeoLean.Proof.OneStrataUseSource.bind hashBytes pin request sectionRaw originalMetadata limits with\n  | none => Except.error Failure.wrongSection\n  | some checked => compare checked selectedStudy released\ndef baselineStudy := study originalRequestPin originalSectionPin\ndef current := project originalRequestPin originalRequest originalSection\ndef changed := project changedRequestPin changedRequest changedSection\ndef comparesAs (actual : Except Failure (List (String \u00d7 AnchorResult))) (expected : List (String \u00d7 AnchorResult)) : Bool :=\n  match actual with | .ok scores => decide (scores = expected) | .error _ => false\ndef refusesAs (actual : Except Failure (List (String \u00d7 AnchorResult))) (expected : Failure) : Bool :=\n  match actual with | .ok _ => false | .error reason => decide (reason = expected)\n#guard comparesAs (current baselineStudy release) [\n  (\"point\", .comparison \u27e8\u27e8(9500274658203/50000000000000), (12000274658203/50000000000000)\u27e9, \u27e8(9500274658203/50000000000000), (12000274658203/50000000000000)\u27e9, (0/1), .outside, .outside, .disjoint, true\u27e9),\n  (\"band\", .comparison \u27e8\u27e8(0/1), (2253/51200)\u27e9, \u27e8(0/1), (2253/51200)\u27e9, (2500152587891/25000000000000), .unresolved, .within, .encloses, false\u27e9),\n  (\"overlap\", .comparison \u27e8\u27e8(1843/51200), (2867/51200)\u27e9, \u27e8(1843/51200), (2867/51200)\u27e9, (5000305175781/25000000000000), .within, .within, .overlaps, true\u27e9),\n  (\"absence\", .absent),\n  (\"exposure\", .exposed),\n  (\"oneSided\", .oneSided (253/1)),\n  (\"unresolved\", .unresolved),\n  (\"fitting\", .exposed)]\n#guard comparesAs (changed (study changedRequestPin changedSectionPin) release) [\n  (\"point\", .comparison \u27e8\u27e8(0/1), (1/20)\u27e9, \u27e8(9500274658203/50000000000000), (12000274658203/50000000000000)\u27e9, (0/1), .within, .outside, .disjoint, true\u27e9),\n  (\"band\", .comparison \u27e8\u27e8(0/1), (2253/51200)\u27e9, \u27e8(0/1), (2253/51200)\u27e9, (2500152587891/25000000000000), .unresolved, .within, .encloses, false\u27e9),\n  (\"overlap\", .comparison \u27e8\u27e8(1843/51200), (2867/51200)\u27e9, \u27e8(1843/51200), (2867/51200)\u27e9, (5000305175781/25000000000000), .within, .within, .overlaps, true\u27e9),\n  (\"absence\", .absent),\n  (\"exposure\", .exposed),\n  (\"oneSided\", .oneSided (253/1)),\n  (\"unresolved\", .unresolved),\n  (\"fitting\", .exposed)]\n#guard refusesAs (changed baselineStudy release) .wrongSection\n#guard refusesAs (current baselineStudy { release with datum := foreignDatum }) .wrongDatum\n#guard refusesAs (current baselineStudy { release with readings := readings.reverse }) .wrongRoster\n#guard refusesAs (current baselineStudy { release with readings := readings.take 7 }) .wrongRoster\n#guard refusesAs (current { baselineStudy with adoptedAt := 20 } release) .invalidChronology\n#guard refusesAs (current baselineStudy { release with publishedAt := 19 }) .invalidChronology\n#guard refusesAs (current { baselineStudy with targets := targets.modify 0 (fun x => { x with height := 900 }) } release) .wrongHeight\n#guard refusesAs (current { baselineStudy with targets := targets.modify 0 (fun x => { x with position := 900 }) } release) .positionAbsent\n#guard refusesAs (current { baselineStudy with targets := targets.modify 0 (fun x => { x with criteria := \u27e8-1, 0, 0\u27e9 }) } release) .invalidCriteria\n#guard refusesAs (current baselineStudy { release with readings := readings.modify 0 (fun x => { x with age := some (.bounded (260, 250)) }) }) .invalidBand\n#guard refusesAs (current { baselineStudy with targets := targets.modify 1 (fun x => { x with specimen := specimenPoint }) } { release with readings := readings.modify 1 (fun x => { x with originalSpecimen := specimenPoint }) }) .wrongRoster\n#print axioms absoluteError_bounds\n#print axioms toleranceDecision_bounds\n#print axioms relationship_encloses\n#print axioms score_error_bounds\n",
+    "raw_run_source_sha256": "sha256:2c3638648934431302abc5c9aee897173c71ef0bae4bd04d75142540cf4e7806",
+    "run_command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 --root=\"$SCOPE\" -o \"$SCOPE/OneStrataAnchorScoreCheck.olean\" \"$SCOPE/OneStrataAnchorScoreCheck.lean\"",
+    "run_diagnostics_sha256": "sha256:5123bcabb248020166fd6306d9620ae3bea6a78a00b871729e8eb09f0c3a3991"
+  }
+}
