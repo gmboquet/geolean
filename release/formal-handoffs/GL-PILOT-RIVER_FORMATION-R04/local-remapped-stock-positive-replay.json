@@ -1,0 +1,262 @@
+{
+  "build": {
+    "axioms": {
+      "GeoLean.RiverFormation.R04.RemappedStock.Checked.local_residual_retained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverFormation.R04.RemappedStock.Checked.receiver_residual_identity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverFormation.R04.RemappedStock.check_accepts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverFormation.R04.RemappedStock.donor_stock_identity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverFormation.R04.RemappedStock.sum_registered_credits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "command": "lake --no-cache --rehash --no-ansi build +GeoLean.RiverFormation.R04.RemappedStock",
+    "imports": {
+      "external_bundle_matches": 3074,
+      "external_count": 3074,
+      "external_inventory_sha256": "sha256:786b775310911b883bd8e4d17f2d65c6a6a614552d98a8441a4ed6a5efc2225a",
+      "identification": "Union of the transitive Lake import-artifact lists for the selected source and fixture-support roots. GeoLean source bytes come from the selected Git candidate. All original external sources and every listed external object match the approved bundle inventory.",
+      "owned_count": 10,
+      "owned_inventory_sha256": "sha256:1dc7aafabe36add75bf85aeea2202007a03b653571da396531ca42c87660c1c9",
+      "owned_rebuilt_count": 1,
+      "target_identities": {
+        "GeoLean.General.ScientificTypes": {
+          "import_module_count": 3082,
+          "object": {
+            "bytes": 4778904,
+            "path": ".lake/build/lib/lean/GeoLean/General/ScientificTypes.olean",
+            "sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23"
+          },
+          "setup_import_roster_sha256": "sha256:83437f0a586d7e93a41bf0b9d83a3bc3565c8936c6a8d8842adbf2c65c727275",
+          "source": {
+            "bytes": 86502,
+            "path": "lean/GeoLean/General/ScientificTypes.lean",
+            "sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+          }
+        },
+        "GeoLean.RiverFormation.R04.RemappedStock": {
+          "import_module_count": 3083,
+          "object": {
+            "bytes": 1016032,
+            "path": ".lake/build/lib/lean/GeoLean/RiverFormation/R04/RemappedStock.olean",
+            "sha256": "sha256:4438e1a4eff2dca1f9462093b6b5a077dbb67beb8cb2b3d77866c5637ebbe0fc"
+          },
+          "setup_import_roster_sha256": "sha256:4b33496260286f86dc1bcf57a02af921360b4ff78097f5a6732f266c9cd51d78",
+          "source": {
+            "bytes": 9431,
+            "path": "lean/GeoLean/RiverFormation/R04/RemappedStock.lean",
+            "sha256": "sha256:5b1c6e7256583597f1d2bb524deea0eb6714edf9e07853b476622f279a060e3a"
+          }
+        }
+      }
+    },
+    "log": {
+      "artifact": "positive-build.log",
+      "bytes": 44429,
+      "sha256": "sha256:0b59c6d4595e341324b987406e9fb755fd10209a0df877121b7369bfd507102f"
+    }
+  },
+  "candidate_revision": "74ad6b1be1ca155cf891d3f6e425e0c1e1906d5e",
+  "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 8192 -o OUTPUT/original/RemappedStockFixture.olean tests/lean/support/river_formation_r04_remapped_stock/RemappedStockFixture.lean",
+  "depends_on": [
+    "GL-PILOT-RIVER_FORMATION-R04-READY",
+    "GL-PILOT-RIVER_FORMATION-R04-FIXTURE-POSITIVE",
+    "GL-W38-PIL01-AUDIT",
+    "GL-W48-PIL01-AUDIT",
+    "GL-W51-PIL01-AUDIT"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "toolchain": "leanprover/lean4:v4.24.0"
+  },
+  "exit_code": 0,
+  "fixture": {
+    "bytes": 3896,
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R04/local-remapped-stock-positive-fixture.json",
+    "sha256": "sha256:e1139315814e0ad50e93e8aabc6c8ffce8680e3d224369c89a3b6924aaa58236"
+  },
+  "fixture_object": {
+    "artifact": "RemappedStockFixture.olean",
+    "bytes": 140424,
+    "sha256": "sha256:c08e610cc210b0fc821af50f57fe9686a80d40cd47848790d43d6508a17d4f04"
+  },
+  "format": "geolean-local-river-formation-r04-remapped-stock-replay/1",
+  "log": {
+    "artifact": "replay-positive.log",
+    "bytes": 516,
+    "sha256": "sha256:bf68ecfa5523397cda8b2ff703055f7bace6b6ac21871031a89340ec65286762"
+  },
+  "named_axioms": {
+    "GeoLean.RemappedStockFixture.exact_changed_support_admitted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.RemappedStockFixture.exact_combined_observed_boundaries": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.RemappedStockFixture.exact_receiver_credits_and_observed_discrepancies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "observed": {
+    "accepted": true,
+    "donor_roster": [
+      "old-west",
+      "old-east"
+    ],
+    "exact_report": {
+      "allReceiversWithinTolerance": false,
+      "combinedResidual": 0,
+      "combinedWithinTolerance": true,
+      "receivers": [
+        {
+          "added": 1,
+          "id": "new-west",
+          "measuredClosing": 11,
+          "residual": -1,
+          "retained": 11,
+          "withinTolerance": false
+        },
+        {
+          "added": 2,
+          "id": "new-east",
+          "measuredClosing": 7,
+          "residual": 1,
+          "retained": 4,
+          "withinTolerance": false
+        }
+      ]
+    },
+    "receiver_roster": [
+      "new-west",
+      "new-east"
+    ],
+    "stock_and_boundary_totals_kg": {
+      "added": 3,
+      "measuredClosing": 18,
+      "opening": 18,
+      "removed": 3
+    }
+  },
+  "readiness": {
+    "bytes": 4963,
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R04/local-remapped-stock-readiness.json",
+    "sha256": "sha256:92822cae1ab171e31c8be75c75370680f34e1b89ebb02d48de85af5e05f359ea"
+  },
+  "selected_originals": {
+    "bytes": 2525,
+    "path": "tests/fixtures/river_formation_r04_remapped_stock/transition-v1.json",
+    "sha256": "sha256:5fe36887d7b412556b2d4b8ca4eba7bda9030fb68a08f2ca3afa6163574190fa"
+  },
+  "source_module": {
+    "artifact": "RemappedStock.olean",
+    "bytes": 1016032,
+    "sha256": "sha256:4438e1a4eff2dca1f9462093b6b5a077dbb67beb8cb2b3d77866c5637ebbe0fc"
+  },
+  "task": "GL-PILOT-RIVER_FORMATION-R04-REPLAY-POSITIVE",
+  "upstream": {
+    "clock_scope": "The selected compiler, bundle and offline manifest match the W38 audit. Forecast chronology remains a separately authenticated premise.",
+    "overlapping_import_objects": {
+      "GL-W48-PIL01-AUDIT": {
+        "external": {
+          "Mathlib.Algebra.BigOperators.Group.List.Basic": "sha256:2bb0f04347ee70d436378fcbc58a69c2b66bfd5ccf854b7ddc6b72320ea60f7d",
+          "Mathlib.Analysis.Calculus.FDeriv.Comp": "sha256:62cad1ca09ed23e34be549ff8c774d2452a9af96e63caf08255f5584fe45ea16",
+          "Mathlib.Analysis.Calculus.FDeriv.Linear": "sha256:f07a30a09ec67527b8ce81b4b9b27e86bc76c08b2e68e1a90f948b91103e2a7e",
+          "Mathlib.Analysis.Complex.Exponential": "sha256:acde8ef4c913eff0ff73c873f3e7ab7bd39010bfea0c06a34abec66e7237a9a6",
+          "Mathlib.Analysis.InnerProductSpace.Dual": "sha256:58deb111ffd85e816105547da2efac2163c58a2eda2596a98d7c1c90e7e0b7d4",
+          "Mathlib.Analysis.InnerProductSpace.PiL2": "sha256:5a3e7ff702bb42597fb46c148be3339a52d038d1a03ffee9f3ba2df00bc9a3a4",
+          "Mathlib.Analysis.Normed.Module.Basic": "sha256:5a02352d0da053438e160053d1106039d8c89272b8659920ae762b99d5a3d263",
+          "Mathlib.Analysis.SpecialFunctions.Pow.Real": "sha256:57a183f597474121558adc705897239bfe14e01904e3e4f73063290199995cf8",
+          "Mathlib.Data.List.Dedup": "sha256:e4df36a4768589463a810242ed9bb6a9e9d1d3c86671a8000b19b42196c9a8d0",
+          "Mathlib.Data.List.Forall2": "sha256:1cdf6398c4749af5e5411b39153428c2d45bbf6c67154de3fe8b5c0ccb5ee135",
+          "Mathlib.Data.List.Perm.Basic": "sha256:6775c38ca7cdfe8cced8a635c78326324286815305c275ac2d950176686632b4",
+          "Mathlib.Data.Rat.Cast.Defs": "sha256:9a8edf924cf423c6df30511f819d1e55c1667a30ffbc7fa8dd6609fdd5d6fec4",
+          "Mathlib.Data.Rat.Cast.Order": "sha256:fc59c7bb1977e165cb19d9496d8113213ffbf63ef826efa95450dbf15424c8f9",
+          "Mathlib.Data.Rat.Defs": "sha256:f622d27f848ba45eb8cdccd44bc51f1613154056902868593cdbdf4ffe6ba48f",
+          "Mathlib.Data.Real.Basic": "sha256:478dd2568150d38ac061bfdb65b24a71aa79fd0f2dc2cbb45c57ed9ac969bb83",
+          "Mathlib.LinearAlgebra.Matrix.Determinant.Basic": "sha256:08c6a8d70a448f09ee3cc01627b8259c9e886cd86c30fd26c79b3d9262eae6c5",
+          "Mathlib.MeasureTheory.Constructions.BorelSpace.Real": "sha256:6650e96d464f67aa0ea60a38c4b8e45a407b879c01c0c4e6e25fd691fca44fb2",
+          "Mathlib.MeasureTheory.Integral.Bochner.Basic": "sha256:6598929c75be339e8f2a617ab5f854f89820c71f63f21570dff367af7bbd3200",
+          "Mathlib.MeasureTheory.Integral.Bochner.Set": "sha256:c08d108024522603a9f527e12dd0a4479037623e060b92ba54736c37e03e1215",
+          "Mathlib.MeasureTheory.Measure.Lebesgue.Basic": "sha256:2297e59c9aac4f87e9cdb19882186d79b958a32a2521ac83f0a16b3787d68460",
+          "Mathlib.MeasureTheory.Measure.Map": "sha256:46061b98a84c2932a830ab0dc92582709a480aafd7138373cea60d8337ef3b44",
+          "Mathlib.MeasureTheory.Measure.Real": "sha256:97a8d93f90ef10f91c2590e7cb6ffb8ebcc24bf6a28a9a70e6fa2a2d4a58c9fc",
+          "Mathlib.Order.Interval.Set.Basic": "sha256:b2541f6b33eed7e9aaa5d1adaf09f4bd81fee8683a69adb6fd5d0177c4e7c7d9",
+          "Mathlib.Tactic": "sha256:a834c90f55fe9a5870665245d35116b0d5c3674f680a098b5992b06196f64b6a",
+          "Mathlib.Tactic.Linarith": "sha256:2a2bea5f573f67fc75cca3ecdd4d9075427d61ee64e1f8ab9260cae201025005",
+          "Mathlib.Topology.Instances.Real.Lemmas": "sha256:f4a95e4a8951141f8200963b646078fa89eb83d49dbcb57f2af0c6c183159aba"
+        },
+        "owned": {
+          "GeoLean.FEM.CoerciveProblem": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086",
+          "GeoLean.Foundation.LaxMilgram": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4",
+          "GeoLean.General.PhysicalChart": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+          "GeoLean.General.ScientificTypes": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+          "GeoLean.Scientific.Dimensions": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229",
+          "GeoLean.Scientific.Measures": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697",
+          "GeoLean.Scientific.UnitScales": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d",
+          "GeoLean.Scientific.VariationalTransport": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349",
+          "GeoLean.Units": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570"
+        }
+      },
+      "GL-W51-PIL01-AUDIT": {
+        "external": {
+          "Mathlib.Data.List.Perm.Basic": "sha256:6775c38ca7cdfe8cced8a635c78326324286815305c275ac2d950176686632b4",
+          "Mathlib.Data.Rat.Cast.Defs": "sha256:9a8edf924cf423c6df30511f819d1e55c1667a30ffbc7fa8dd6609fdd5d6fec4"
+        },
+        "owned": {}
+      }
+    },
+    "records": {
+      "GL-W38-PIL01-AUDIT": {
+        "bytes": 8815,
+        "named_declaration_count": 5,
+        "path": "release/formal-handoffs/GL-W38-PIL01/local-forecast-chronology-audit.json",
+        "revision": "6a5ccd39bb218de4d66df7b63776afe8a27cc912",
+        "sha256": "sha256:a7c5f1d21710511c620b4ed42176ebbdd4b830ddf9831007627cbb67b25cb309",
+        "use": "A common selected clock constrains forecast availability and target chronology. Adopter must supply the actual clock and forcing original correspondence."
+      },
+      "GL-W48-PIL01-AUDIT": {
+        "bytes": 47724,
+        "named_declaration_count": 2,
+        "path": "release/formal-handoffs/GL-W48-PIL01/local-r03-survey-graph-audit.json",
+        "revision": "5278685f0806cef4317330973a7c62d58d486138",
+        "sha256": "sha256:949481561ffd2c59defd3845b24231a8cbc266dc8c7e44123116ca3f4115426b",
+        "use": "An exact comparison retains separately selected support and original observed outputs. The hydraulic result does not establish sediment stock or observation correspondence across distinct supports."
+      },
+      "GL-W51-PIL01-AUDIT": {
+        "bytes": 31873,
+        "named_declaration_count": 3,
+        "path": "release/formal-handoffs/GL-W51-PIL01/local-hydraulic-witness-audit.json",
+        "revision": "3c4c0a5876adae142e2d3444798a08159c6524fe",
+        "sha256": "sha256:bf8ecf3d2489a9d4c2be6e79b82b2f185b5fcc77e7849586f57eb1c5d214445a",
+        "use": "Applicability requires original observed producer inputs and outputs. The hydraulic graph does not establish River Formation R04 sediment archival or measurement correspondence."
+      }
+    }
+  }
+}
