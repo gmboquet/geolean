@@ -1,0 +1,135 @@
+{
+  "expected": {
+    "accepted": true,
+    "branch": "loading",
+    "directed_extent_change": [
+      "1/3",
+      "1/2"
+    ],
+    "domain": [
+      0,
+      1
+    ],
+    "energy_residual_j": [
+      -1,
+      1
+    ],
+    "energy_stock_change_j": [
+      4,
+      6
+    ],
+    "final_extent": [
+      "2/3",
+      "3/4"
+    ],
+    "full_tube_inside": true,
+    "initial_extent": [
+      "1/4",
+      "1/3"
+    ],
+    "mass_residual_kg": [
+      0,
+      1
+    ],
+    "mass_stock_change_kg": [
+      -3,
+      -2
+    ],
+    "original_extent_tube": [
+      [
+        "1/4",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "3/4"
+      ]
+    ]
+  },
+  "format": "geolean-local-reaction-constitutive-balance-positive-fixture/1",
+  "originals": {
+    "bytes": 2011,
+    "path": "tests/fixtures/reaction_constitutive_balance/branch-tube-v1.json",
+    "sha256": "sha256:89a01fcac269ebfbe62603ba6db4015e68c1ab2084f317b850428bf12a9a4610"
+  },
+  "proof": {
+    "exit_code": 0,
+    "log": {
+      "artifact": "fixture-positive.log",
+      "bytes": 548,
+      "sha256": "sha256:2f580a125d8bf0aec6a34127379bd0d5c76113de3dfed8ae6bc1bbdaf9ff9a0e"
+    },
+    "named_axioms": {
+      "GeoLean.ReactionConstitutiveBalanceFixture.distinct_mass_and_energy_change_ranges": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.ReactionConstitutiveBalanceFixture.exact_mass_energy_residual_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.ReactionConstitutiveBalanceFixture.exact_original_branch_admitted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "artifact": "ReactionConstitutiveBalance.olean",
+      "bytes": 123136,
+      "sha256": "sha256:e44c1ebe2b902717be52fd69c80198339bb7e48b01bcd3069bf9cd86abc22de8"
+    }
+  },
+  "proof_fixture": {
+    "bytes": 2540,
+    "path": "tests/lean/support/reaction_constitutive_balance/ReactionConstitutiveBalance.lean",
+    "sha256": "sha256:53157b14094e90b0d4a71431aa8e7fcdaeaba0e17c5e673a8dce56b73aaba672"
+  },
+  "role_pins": {
+    "balanceInputs": {
+      "bytes": 277,
+      "sha256": "sha256:998c733da889f2d836799883aea32a151955850906587b20cad67e4784f08284"
+    },
+    "chart": {
+      "bytes": 161,
+      "sha256": "sha256:f6eb032cc235369f2a279efd48befc616e1811f20d3a1c233b89646d9010ad97"
+    },
+    "datum": {
+      "bytes": 37,
+      "sha256": "sha256:1901d1e649d9fd5c74fe25e7a821b145407e51f4d95419acc6596e520747b633"
+    },
+    "law": {
+      "bytes": 202,
+      "sha256": "sha256:6602189b97d6591e7c91ff7c26807647c883b878fd582963c3d74fbe1e286d15"
+    },
+    "model": {
+      "bytes": 69,
+      "sha256": "sha256:ad62902491e271bbf64bbd6c4a947efaf5acce92c9fb84953a9587145e56e587"
+    },
+    "protocol": {
+      "bytes": 448,
+      "sha256": "sha256:13854072a28365a43f3813d23f44e11e8f2f9e1421d92f4b8cccfe0aadb03e67"
+    },
+    "request": {
+      "bytes": 253,
+      "sha256": "sha256:0513835f5dbaffcf97170b17084a1ede7d68fc9ae34e37c34a61116410dd3dfa"
+    },
+    "runRequest": {
+      "bytes": 203,
+      "sha256": "sha256:9c8121537aa71551631e8b483c18665c64bbf690378d3bc5d8c16f339eb87d8c"
+    },
+    "trajectory": {
+      "bytes": 185,
+      "sha256": "sha256:e74dda7d5333a7281023fbab7443e4dc300de2867aca8482e3d266f16963feec"
+    }
+  },
+  "scope": {
+    "bytes": 2897,
+    "path": "release/formal-handoffs/GL-L-REACTION-PROPERTIES/local-constitutive-balance-scope.json",
+    "sha256": "sha256:8ca1e47da92c26903a5c0acb93b903773a4e25163a14e16e47b6a689d435d592"
+  },
+  "scope_note": "The synthetic material has signed affine slopes of minus 6 kilograms and plus 12 joules per unit extent. Direct fraction arithmetic applies each slope to the same directed extent difference and subtracts the corresponding stock change in each original ledger.",
+  "task": "GL-L-REACTION-PROPERTIES-FIXTURE-POSITIVE"
+}
