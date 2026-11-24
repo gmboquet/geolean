@@ -1,0 +1,193 @@
+{
+  "blocking_installed_artifacts": [
+    "Authorized installed object and byte ingress measurements from the same candidate, with exact original input, order, limits, digest domains and outcomes for both entry points.",
+    "Independently authenticated original legacy producer and consumer receipts with corresponding source, request, conclusion, authority and assumptions for the selected migration.",
+    "The installed SciCert candidate and pinned GeoLean proof environment approved together with the selected W06 and W07 handoff artifacts and fresh exact consumer replay."
+  ],
+  "canonical_payload": {
+    "bytes": 16,
+    "path": "release/formal-handoffs/GL-W39-A03/ingress-originals/canonical-source.json",
+    "sha256": "sha256:d1ef71bd6449c97d40f930aad61cf7a0bb06931c09258e5a5300f1214bad6708"
+  },
+  "consumer_task": "GEOLEAN-IN-W39-A03",
+  "depends_on": [
+    "GL-W39-A03-AUDIT",
+    "GL-W06-HANDOFF",
+    "GL-W07-A01-HANDOFF"
+  ],
+  "fixture_originals": {
+    "legacy_proof_fixture": {
+      "bytes": 1535,
+      "path": "tests/lean/accept/LegacyReceiptMigration.lean",
+      "revision": "64b8b96485d7dbd8598f972d5d033bbc04890318",
+      "sha256": "sha256:f2d74b20a2ad0d551086a30142b94e18604ce0254b183d07f4c8ee2a14b13a87"
+    },
+    "paired_canonical_fixture": {
+      "bytes": 5354,
+      "path": "tests/lean/accept/CanonicalSourceReplay.lean",
+      "revision": "64b8b96485d7dbd8598f972d5d033bbc04890318",
+      "sha256": "sha256:13dd5e5f5f3524c0984b3754fc946617e05ff1024e0fac6b917a1abcd9ef1578"
+    },
+    "retained_canonical_bundle": {
+      "bytes": 452,
+      "path": "tests/fixtures/canonical_source/bundle.json",
+      "revision": "64b8b96485d7dbd8598f972d5d033bbc04890318",
+      "sha256": "sha256:c764f79a46661f3fbdd1acc59832fdf5eb3307e5988258497996de659c8aaa88"
+    }
+  },
+  "format": "geolean-w39-ingress-consumer-candidate/1",
+  "limits": {
+    "bytes": 32,
+    "depth": 4,
+    "nodes": 12
+  },
+  "local_audit": {
+    "bytes": 19873,
+    "path": "release/formal-handoffs/GL-W39-A03/local-ingress-audit.json",
+    "revision": "b76e512c8ab22ad63ed69bf3f4c2e0f2fa2a72e7",
+    "sha256": "sha256:7a160de8c51892ede353df215b0d82ec773140563e23baf0eca6f815373ef616"
+  },
+  "local_proof_candidate_revision": "64b8b96485d7dbd8598f972d5d033bbc04890318",
+  "reproduction": {
+    "audit_sources": {
+      "method": {
+        "bytes": 425,
+        "path": "release/formal-handoffs/GL-W39-A03/ingress-audit-sources/IngressMethod.lean",
+        "sha256": "sha256:2eb05f969f1a097c93557507fae3e5bfa5be1d96d8a3e5e74b20156c781d3e41"
+      },
+      "negative": {
+        "bytes": 760,
+        "path": "release/formal-handoffs/GL-W39-A03/ingress-audit-sources/IngressNegative.lean",
+        "sha256": "sha256:55720e2b5e01f66adfe9ae4f653ea778c989249dc41be5c608b278e753cb723c"
+      },
+      "positive": {
+        "bytes": 434,
+        "path": "release/formal-handoffs/GL-W39-A03/ingress-audit-sources/IngressPositive.lean",
+        "sha256": "sha256:d8618e135133ca2156844f0ee52c5ab49665db8b67e6ff023055393eea98c085"
+      }
+    },
+    "fresh_local_replay": {
+      "method": {
+        "named_audit_stdout_sha256": "sha256:5006a5ab907d31ec6fd9252f769bf1558348daf63b573ca869d29415a02c8b7d"
+      },
+      "negative": {
+        "fixture_object_sha256": {
+          "canonical": "sha256:0a8f64bbe0729016e80ad4fd85265b841330a18d628efde5120c34fa3b722c34",
+          "legacy": "sha256:9e76645fdfb0b131f25403fbd622597657cbc267dd6142f34fa8677123bd0e4e"
+        },
+        "named_audit_stdout_sha256": "sha256:b2d8b3274a3c1a75244c66cce20d1fd849999fdaeb3bc4a619e82ae1603971d4"
+      },
+      "positive": {
+        "fixture_object_sha256": {
+          "canonical": "sha256:0a8f64bbe0729016e80ad4fd85265b841330a18d628efde5120c34fa3b722c34",
+          "legacy": "sha256:9e76645fdfb0b131f25403fbd622597657cbc267dd6142f34fa8677123bd0e4e"
+        },
+        "named_audit_stdout_sha256": "sha256:b54c95a699fceb639947392f12343d940e223d5182aaff2ed7b6384d4c487650"
+      }
+    },
+    "historical_environment_and_source_objects": "See local_audit.environment and local_audit.formal_audit.current_method_and_imports for the compiler, lock, closure inventory and source/object identities.",
+    "procedure": [
+      "Reopen the producer fixture revision and verify the bundle and import closure recorded by the audit. Use separate fresh output directories and the pinned Lean with -j 1 --tstack=65536.",
+      "In each mode, compile the pinned canonical and legacy fixtures under their original checkout paths. Keep the pinned canonical bundle at the fixture's relative include path.",
+      "Prepend the mode output directory to the verified LEAN_PATH and compile the corresponding named audit with --root set to the audit-source directory. Use the verified import path for the separate method audit.",
+      "Independently hash the retained canonical payload and both versioned domain/NUL/payload preimages. Compare the emitted signatures and permitted axioms with the audit and replay records."
+    ]
+  },
+  "retained_replays": {
+    "negative": {
+      "bytes": 12081,
+      "path": "release/formal-handoffs/GL-W39-A03/local-ingress-replay-negative.json",
+      "revision": "65f9707e9d4124955957a10a1c69efc96117193d",
+      "sha256": "sha256:bd2d305fdf4234e891c2879ddd10902c6755c177aa91f51690a44c450f9c01ac"
+    },
+    "positive": {
+      "bytes": 10051,
+      "path": "release/formal-handoffs/GL-W39-A03/local-ingress-replay-positive.json",
+      "revision": "bf8564ae84fa729e05befd404b2e248c3776ea58",
+      "sha256": "sha256:38cd6decdcf795dd7b85a87e08a0f7e4dbb202c0d73c9a41f89b7557ee0297b7"
+    }
+  },
+  "scoped_upstream_handoffs": {
+    "GL-W06-HANDOFF": {
+      "producer_fixture_revision": "d67370c7e8642cd9200f404958b67f944985201d",
+      "record": {
+        "bytes": 29024,
+        "path": "release/formal-handoffs/GL-W06/exact-method-handoff.json",
+        "revision": "509084d2279acafaa6d69d6d76265eb956c076a7",
+        "sha256": "sha256:f847d236fee0b0dcebda53d1d451132a48effa6400960d337992e49060e9b480"
+      },
+      "role": "Scoped producer evidence. The independently approved installed selection is still required."
+    },
+    "GL-W07-A01-HANDOFF": {
+      "producer_fixture_revision": "bf3388ce6be037b63f56a1ed72f529499e83b9d8",
+      "record": {
+        "bytes": 31579,
+        "path": "release/formal-handoffs/GL-W07-A01/authority-path-handoff.json",
+        "revision": "16c9b3517c2d67cfd6e7b6025e2254f1d1b38b50",
+        "sha256": "sha256:40a7876147535c597ca1499163b7acf1266cbb8eade5e028270cd847fd109616"
+      },
+      "role": "Scoped producer evidence. The independently approved installed selection is still required."
+    }
+  },
+  "statement": {
+    "checked_method_declarations": [
+      "GeoLean.General.Migration.acceptance_iff",
+      "GeoLean.General.Migration.receipt_exact",
+      "GeoLean.Wire.Canonical.checkSource_of_canonicalEncodeFast"
+    ],
+    "effect": "A well-keyed original object admitted under a selected limit record is normalized and reopened through the canonical byte path under the same record. The fixture proves both versioned preimages. Tightened byte and node limits are independent typed controls. Separate typed migration retains the exact legacy receipt, authority and assumptions, preserving every downstream predicate of that receipt.",
+    "legacy_scope": "The fixture is a typed LegacyReceipt in the pinned Lean source. Source, request, conclusion, authority and assumptions agree exactly across migration.",
+    "negative_controls": {
+      "independent_legacy_refusals": [
+        "empirical to mathematical promotion",
+        "dropped original assumption"
+      ],
+      "independent_limit_refusals": [
+        {
+          "changed_limit": "bytes",
+          "expected": "Error.byteLimit in both forms",
+          "new": 15,
+          "observed_scope_identity": {
+            "canonical_payload_sha256": "sha256:d1ef71bd6449c97d40f930aad61cf7a0bb06931c09258e5a5300f1214bad6708",
+            "limits": {
+              "bytes": 15,
+              "depth": 4,
+              "nodes": 12
+            },
+            "sha256": "sha256:0793b28b1e73ff3de2ee5e3ceff57027963470a8d2ecf1a334811147ad367f3d"
+          },
+          "old": 32
+        },
+        {
+          "changed_limit": "nodes",
+          "expected": "Error.nodeLimit in both forms",
+          "new": 2,
+          "observed_scope_identity": {
+            "canonical_payload_sha256": "sha256:d1ef71bd6449c97d40f930aad61cf7a0bb06931c09258e5a5300f1214bad6708",
+            "limits": {
+              "bytes": 32,
+              "depth": 4,
+              "nodes": 2
+            },
+            "sha256": "sha256:356bcee53f9b88b08657988e77298d03b19514b90e97a5b8dd534cafe07928a6"
+          },
+          "old": 12
+        }
+      ]
+    }
+  },
+  "status": "SCOPED_FORMAL_EVIDENCE_READY_HANDOFF_OPEN",
+  "task": "GL-W39-A03-HANDOFF",
+  "versioned_digest_preimages": {
+    "geolean-core/0.2": {
+      "bytes": 33,
+      "path": "release/formal-handoffs/GL-W39-A03/ingress-originals/geolean-core-v0.2-preimage.bin",
+      "sha256": "sha256:f1ea23246d3dfac9af529f3ef5d99fa2acfeb97147eb57fe58ebdb4114e39dfa"
+    },
+    "scicert-core/0.2": {
+      "bytes": 33,
+      "path": "release/formal-handoffs/GL-W39-A03/ingress-originals/scicert-core-v0.2-preimage.bin",
+      "sha256": "sha256:8a8a98e01376c67fd756e730c85ef826930eca0112b606e155e1328aaaa00358"
+    }
+  }
+}
