@@ -77,17 +77,32 @@ private def preimages : List (List UInt8 × String) :=
   (objectOriginals.zip nodeDigests).map (fun entry => (Canonical.hashPreimage (bytes entry.1), entry.2)) ++
   inputs.map (fun input => (input.content, input.reference.digest))
 
-private def fixtureHash (input : List UInt8) : String :=
-  ((preimages.find? fun entry => entry.1 == input).map Prod.snd).getD ""
+private def measuredHash (known : List (List UInt8 × String)) (input : List UInt8) : String :=
+  ((known.find? fun entry => entry.1 == input).map Prod.snd).getD ""
+
+private def fixtureHash := measuredHash preimages
+
+def acceptsProgram (programBytes requestBytes : List UInt8)
+    (additionalPreimages : List (List UInt8 × String) := []) : Bool :=
+  let hash := measuredHash (additionalPreimages ++ preimages)
+  (leaves.bind (replay hash programBytes requestBytes limits 4096 32 256 inputs)).isSome
 
 def acceptsRequest (requestBytes : List UInt8) : Bool :=
-  (leaves.bind (replay fixtureHash packet requestBytes limits 4096 32 256 inputs)).isSome
+  acceptsProgram packet requestBytes
+
+/-- Inspect the exact claim and effect comparisons of the selected original root. -/
+def requestAgreement (requestBytes : List UInt8) : Option (Bool × Bool) := do
+  let request ← decodeBytes (GeoLean.Proof.Source.request? 4096 32) requestBytes limits
+  let view ← decodeBytes (view? 4096 32 256 request) packet limits
+  let sourceLeaves ← leaves
+  let nodes ← buildNodes view.selected.declarations inputs sourceLeaves view.selected.nodes []
+  let root ← findNode nodes view.selected.root
+  some (decide (root.claim = request.claim), decide (root.assumptions.Perm request.assumptions))
 
 -- Run the original-byte checker at the executable boundary. The named
 -- theorem below proves the exact guarantees of any certificate it returns.
 #guard acceptsRequest request
 #eval acceptsRequest request
-
 
 private def decodedRequest := decodeBytes (GeoLean.Proof.Source.request? 4096 32) request limits
 
