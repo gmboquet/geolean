@@ -28,6 +28,7 @@ ROOTS = tuple("ArchivedForward." + declaration for declaration in (
     "registeredSpatialOutput", "changedOutputWeightRefused",
     "originalMeshContext", "changedBoundaryDimensionRefused",
     "originalReferenceOutput", "reversedReferenceCellRefused",
+    "originalReferenceCovectorOutput",
 ))
 FORWARD_INVENTORY_FORMAT = "scicert-e2e-forward-original-publication/1"
 _DOCUMENTS = e2e_forward_native.DOCUMENTS

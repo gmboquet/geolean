@@ -61,6 +61,14 @@ theorem Cell.gradient_chain {n : Nat} (cell : Cell n) {f : Coordinates n → ℝ
   intro j _
   simp [Matrix.mulVec,dotProduct,Pi.single_apply,cartesianGradient,coordinateDerivative]
 
+/-- Pullback of a covector pairs with the inverse image of its evaluation
+direction. The coordinates change together, preserving the pairing. -/
+theorem Cell.pullback_pairing {n : Nat} (cell : Cell n) (direction gradient : Coordinates n) :
+    dotProduct (cell.linear.symm direction) (cell.edge.transpose.mulVec gradient) =
+      dotProduct direction gradient := by
+  rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, Matrix.transpose_transpose,
+    ← cell.linear_apply, cell.linear.apply_symm_apply]
+
 def Cell.pushFlux {n : Nat} (cell : Cell n) (referenceFlux : Coordinates n → Coordinates n)
     (y : Coordinates n) : Coordinates n :=
   cell.jacobian⁻¹ • cell.linear (referenceFlux (cell.inverse y))
