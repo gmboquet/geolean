@@ -1,0 +1,47 @@
+{
+  "depends_on": [],
+  "fixture": "Use the retained four-operation path and add checks for the unchanged conclusion, a foreign conclusion and an erased empirical assumption.",
+  "format": "geolean-w07-authority-path-scope/1",
+  "obligation": "For every path of admitted cut, cache, extension and source-migration operations, preserve the original conclusion identity and every original empirical premise and maintain valid destination authority.",
+  "owner_source": "lean/GeoLean/General/AuthorityEffects.lean",
+  "proof_target": "GeoLean.General.AuthorityOperation.path_preserves_receipt",
+  "remaining": [
+    "The verifier supplies exact premise and conclusion original identities. The legacy handoff remains scoped to its retained source and receipt corpus.",
+    "Installed SciCert transport, original premise authorization and independent process qualification use the separate candidate checks."
+  ],
+  "retained_original_evidence": [
+    {
+      "bytes": 7612,
+      "path": "release/formal-handoffs/GL-W07-A01/local-assumption-receipt.json",
+      "revision": "b586a0a547b9328a7fdc1b323e8391a11204fb8f",
+      "sha256": "sha256:841d39ebe43be0c4fe1332e0e8e25da4d0f5e09083cb0dcc6806c00f46a518d5"
+    },
+    {
+      "bytes": 14582,
+      "path": "release/formal-handoffs/GL-W07-A01/local-assumption-source.json",
+      "revision": "2ae2ef40b231691b5b26b947d1b578de155228e8",
+      "sha256": "sha256:082211ebec373c2ce91a798938caf89957c4a4cd74535d7bf77b170c1c493f7f"
+    },
+    {
+      "bytes": 34047,
+      "path": "release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json",
+      "revision": "c6cd97e7caee5926a4c7cdc4b1ecdad20c2dd20e",
+      "sha256": "sha256:fd9ac38f8589f1ed0e214703f98ad3af02f9d0b68d1d6d63e78189ea5fdb0418"
+    },
+    {
+      "bytes": 3852,
+      "path": "tests/lean/accept/AuthorityTransport.lean",
+      "revision": "32d9369408ee8d7a42799aa438bb95c56d44df51",
+      "sha256": "sha256:9036e703afa3d4368b6f41dd267305f1e60f3141649b1297a8b7f86504507e24"
+    },
+    {
+      "bytes": 10540,
+      "path": "release/formal-handoffs/GL-W03-A01/local-confirmed-graph-hash-audit.json",
+      "revision": "07fa6f84ca8842bffee20da48b2cd8b6e552a257",
+      "sha256": "sha256:414d93b61867194b8f524f7b8a6d6925d97aa4e4f1364456445e223a6b9f3aec"
+    }
+  ],
+  "status": "selected_exact_conclusion_and_empirical_assumption_path",
+  "task": "GL-W07-A01-SCOPE",
+  "wire_selection": "The selected legacy proof receipt and the checked AuthorityReceipt projection with its conclusion and empirical premise source identities."
+}
