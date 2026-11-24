@@ -1,0 +1,89 @@
+{
+  "candidate_revision": "772ba9717aab90decec3dcf349a5d26ea65625a3",
+  "commands": {
+    "build": "lake build +GeoLean.OneStrata.R04.SeparatedSupport",
+    "negative": "LEAN_PATH=\"$OUTPUT\" lake env lean -j 1 --tstack=65536 -o \"$OUTPUT/OneStrataR04SeparatedSupportControl.olean\" tests/lean/support/OneStrataR04SeparatedSupportControl.lean",
+    "output": "Use one fresh private OUTPUT directory and select the same candidate and package objects for the pair.",
+    "positive": "lake env lean -j 1 --tstack=65536 -o \"$OUTPUT/OneStrataR04SeparatedSupport.olean\" tests/lean/support/OneStrataR04SeparatedSupport.lean"
+  },
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lock": {
+      "bytes": 3530,
+      "path": "lake-manifest.json",
+      "revision": "772ba9717aab90decec3dcf349a5d26ea65625a3",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    }
+  },
+  "expected": {
+    "negative": "Changing only the second conditional fossil lower bound from 1/8 to zero must refuse the pair.",
+    "positive": "Accept both convex points and ages 102 and 117 at exact minimum separation 15."
+  },
+  "fixtures": {
+    "negative": {
+      "bytes": 1314,
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R04/local-r04-separated-support-fixture-negative.json",
+      "revision": "772ba9717aab90decec3dcf349a5d26ea65625a3",
+      "sha256": "sha256:8dd85bbf62db89482d488b275ef144f440e11c2eeb8bd5ed3a94492a5694a794"
+    },
+    "positive": {
+      "bytes": 2063,
+      "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R04/local-r04-separated-support-fixture-positive.json",
+      "revision": "9f5e6f678d45eb36d9b764da4cda165ddf209ed4",
+      "sha256": "sha256:76a88395887690afbaf4ca5b35102115e9e0d65eab853b77f6c08e67d017ebc3"
+    }
+  },
+  "format": "geolean-onestrata-r04-separated-support-ready/1",
+  "registered_upstream_local_audits": [
+    {
+      "named_scoped_support": "GeoLean.General.ForecastRoster.check_source",
+      "receipt": {
+        "bytes": 8815,
+        "path": "release/formal-handoffs/GL-W38-PIL01/local-forecast-chronology-audit.json",
+        "revision": "6a5ccd39bb218de4d66df7b63776afe8a27cc912",
+        "sha256": "sha256:a7c5f1d21710511c620b4ed42176ebbdd4b830ddf9831007627cbb67b25cb309"
+      },
+      "retained_meaning": "Original chronology source and exact milestone order",
+      "task": "GL-W38-PIL01-AUDIT"
+    },
+    {
+      "named_scoped_support": "GeoLean.FloodingR03SurveyGraphProofFixture.exact_edge_composes_depth_comparison",
+      "receipt": {
+        "bytes": 47724,
+        "path": "release/formal-handoffs/GL-W48-PIL01/local-r03-survey-graph-audit.json",
+        "revision": "5278685f0806cef4317330973a7c62d58d486138",
+        "sha256": "sha256:949481561ffd2c59defd3845b24231a8cbc266dc8c7e44123116ca3f4115426b"
+      },
+      "retained_meaning": "Exact predecessor and scoped endpoint composition",
+      "task": "GL-W48-PIL01-AUDIT"
+    },
+    {
+      "named_scoped_support": "GeoLean.Foundation.HydraulicWitnessApplicability.Checked.applies_to_endpoint",
+      "receipt": {
+        "bytes": 31873,
+        "path": "release/formal-handoffs/GL-W51-PIL01/local-hydraulic-witness-audit.json",
+        "revision": "3c4c0a5876adae142e2d3444798a08159c6524fe",
+        "sha256": "sha256:bf8ecf3d2489a9d4c2be6e79b82b2f185b5fcc77e7849586f57eb1c5d214445a"
+      },
+      "retained_meaning": "Original applicability and narrow scientific authority",
+      "task": "GL-W51-PIL01-AUDIT"
+    }
+  ],
+  "remaining": "Original publication and distinct W38/W48/W51 installed handoff artifacts must be authenticated for the actual candidate under BIND-REQUEST.",
+  "source": {
+    "bytes": 5847,
+    "path": "lean/GeoLean/OneStrata/R04/SeparatedSupport.lean",
+    "revision": "772ba9717aab90decec3dcf349a5d26ea65625a3",
+    "sha256": "sha256:0119f31bc9100bc0f17ebdccf55a8363369f00a58f107e1603c99004b85a400c"
+  },
+  "source_phase": {
+    "bytes": 1606,
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R04/local-r04-separated-support-source.json",
+    "revision": "40aef0180e7ac1212b800199e535bd67bbb2d927",
+    "sha256": "sha256:e35a1e824e826b72c6a7b96d22ae9c731eff343deda6267afbce31eabb8353eb"
+  },
+  "task": "GL-PILOT-ONESTRATA-R04-READY"
+}
