@@ -1,0 +1,340 @@
+{
+  "base_revision": "cc746a225edc7c591803ffa695c2835ace44f02a",
+  "depends_on": [
+    "GL-W48-A05-CHANGE-01"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "input_files": [
+    {
+      "bytes": 13935,
+      "path": "tests/fixtures/w48_unit_fem_mean/program.json",
+      "sha256": "sha256:78f32c9e2fe86461d771c022bf3cd305be8b3779a8d95db84fa785723554578d"
+    },
+    {
+      "bytes": 2242,
+      "path": "tests/fixtures/w48_unit_fem_mean/request.json",
+      "sha256": "sha256:76a6796280cf8d3c24167bbb57c61ae3ced539839367b369f4f22a14fbf755eb"
+    },
+    {
+      "bytes": 22556,
+      "path": "tests/fixtures/w48_unit_fem_mean/changed-requests.jsonl",
+      "sha256": "sha256:fe8af1f83849121fe3194ca8e5da3a47287dbcf5ab6730da2106763fdf8fe6d4"
+    },
+    {
+      "bytes": 13943,
+      "path": "tests/fixtures/w48_unit_fem_mean/unknown-method-program.json",
+      "sha256": "sha256:3ed2f1f7c5a9fd1d65cfa67ab6b207c4e992362fbd7ce713a02dafed4614feb0"
+    },
+    {
+      "bytes": 2242,
+      "path": "tests/fixtures/w48_unit_fem_mean/unknown-method-request.json",
+      "sha256": "sha256:82d42826575c068f6e46e9b6d8661afa62d02157434e025524439e50b1b9a284"
+    }
+  ],
+  "measured_control_roster": {
+    "method_control": {
+      "accepted": false,
+      "expected": "The raw root and separate request bind the regenerated SHA-256 digests. The changed rule method is unsupported by the selected formal checker and the root cannot be reconstructed.",
+      "only_changed_rule": "retired-fem-unit-mean/v1",
+      "packet_sha256": "sha256:3ed2f1f7c5a9fd1d65cfa67ab6b207c4e992362fbd7ce713a02dafed4614feb0",
+      "request_sha256": "sha256:82d42826575c068f6e46e9b6d8661afa62d02157434e025524439e50b1b9a284",
+      "role": "unsupported_method",
+      "root_sha256": "sha256:043defe762c9e0a6a60107c1d2b1ce444ad41be0f36d4d3546820de3b26da682"
+    },
+    "packet_control": {
+      "accepted": false,
+      "changed": "One leading ASCII space on the exact original program.",
+      "expected": "The original graph decodes and its original selected claim and effects still build. The measured packet preimage has changed.",
+      "role": "source_bytes",
+      "sha256": "sha256:1c93302a137df477c4610222b6a7cf7ec4bbaa973998f54d330d2cd68da8700c"
+    },
+    "request_controls": [
+      {
+        "accepted": false,
+        "bytes": 2242,
+        "changed": "sha256:04ae665cc10b50813f03b2e06bf1ead710768d99a587c450656e02d181ded219",
+        "expected_claim_and_effect_agreement": [
+          false,
+          true
+        ],
+        "only_changed_path": [
+          "claim",
+          "claim",
+          "base",
+          "context",
+          "frame"
+        ],
+        "original": "sha256:df97f5d334c565d6c5caf16b2c9891852f9545e012c57d4ac78846fc3733c830",
+        "role": "frame",
+        "sha256": "sha256:f1f9350d110b80ceed83d4dbaa5168bff157eb63f63745fc854f2cb293d6c269"
+      },
+      {
+        "accepted": false,
+        "bytes": 2242,
+        "changed": "2/1",
+        "expected_claim_and_effect_agreement": [
+          false,
+          true
+        ],
+        "only_changed_path": [
+          "claim",
+          "claim",
+          "base",
+          "procedure",
+          "base",
+          "output",
+          "family",
+          "model",
+          "diffusion"
+        ],
+        "original": "1/1",
+        "role": "material",
+        "sha256": "sha256:8ea82cb47017769a01662c638665985ba2c379e0cdc346d141ff7c5a98fd3765"
+      },
+      {
+        "accepted": false,
+        "bytes": 2242,
+        "changed": "4/1",
+        "expected_claim_and_effect_agreement": [
+          false,
+          true
+        ],
+        "only_changed_path": [
+          "claim",
+          "claim",
+          "base",
+          "procedure",
+          "base",
+          "output",
+          "family",
+          "model",
+          "points",
+          3,
+          1
+        ],
+        "original": "3/1",
+        "role": "boundary",
+        "sha256": "sha256:0d4284c9c8c84bbef8d290f6130d76eb758607eeec4feac92e3844fd668bf91c"
+      },
+      {
+        "accepted": false,
+        "bytes": 2242,
+        "changed": "2/1",
+        "expected_claim_and_effect_agreement": [
+          false,
+          true
+        ],
+        "only_changed_path": [
+          "claim",
+          "claim",
+          "base",
+          "procedure",
+          "base",
+          "output",
+          "density",
+          0
+        ],
+        "original": "1/1",
+        "role": "output_target",
+        "sha256": "sha256:a134c710a41bdd3ab84737d44caf2f37b8a861fb4cd6b3d115edc2603fa04501"
+      },
+      {
+        "accepted": false,
+        "bytes": 2242,
+        "changed": "3/1",
+        "expected_claim_and_effect_agreement": [
+          false,
+          true
+        ],
+        "only_changed_path": [
+          "claim",
+          "claim",
+          "base",
+          "procedure",
+          "base",
+          "output",
+          "family",
+          "model",
+          "parameter_box",
+          0,
+          "upper"
+        ],
+        "original": "2/1",
+        "role": "parameter_law",
+        "sha256": "sha256:136cf3d8bd6410cba3ca5ae64ccae831c82c8f5f0e43b8feeb47f1615a223853"
+      },
+      {
+        "accepted": false,
+        "bytes": 2242,
+        "changed": "3/1",
+        "expected_claim_and_effect_agreement": [
+          false,
+          true
+        ],
+        "only_changed_path": [
+          "claim",
+          "claim",
+          "energy_radius"
+        ],
+        "original": "7/2",
+        "role": "numerical_budget",
+        "sha256": "sha256:450d2533a28becee1f0c04d69537fb3297fde0a3ffc870b8562252c4252e91a4"
+      },
+      {
+        "accepted": false,
+        "bytes": 2242,
+        "changed": "1/10",
+        "expected_claim_and_effect_agreement": [
+          false,
+          true
+        ],
+        "only_changed_path": [
+          "claim",
+          "claim",
+          "base",
+          "procedure",
+          "base",
+          "statistics",
+          "risk"
+        ],
+        "original": "1/20",
+        "role": "risk_budget",
+        "sha256": "sha256:5cae8a39d248835a537696112666f900c6b010cdd6556d40bcb3fe2d1254ff09"
+      },
+      {
+        "accepted": false,
+        "bytes": 2369,
+        "changed": [
+          {
+            "digest": "sha256:e43441f50da1cb767a546a53d76a595b7c91bb83876947eb5d832209e99e4b6a",
+            "kind": "assumption",
+            "schema_version": "0.5"
+          }
+        ],
+        "expected_claim_and_effect_agreement": [
+          true,
+          false
+        ],
+        "only_changed_path": [
+          "assumptions"
+        ],
+        "original": [],
+        "role": "assumptions",
+        "sha256": "sha256:4fa219c3c8e7c11b58881e46db5664380c7394de632d290197aa313b235672d5"
+      },
+      {
+        "accepted": false,
+        "bytes": 2242,
+        "changed": "sha256:87d4d4937c074fe1f4cf3eabd6b5c8a0b4eabf9624f7d0f90125042f6bf3de60",
+        "expected_claim_and_effect_agreement": [
+          true,
+          true
+        ],
+        "only_changed_path": [
+          "source"
+        ],
+        "original": "sha256:78f32c9e2fe86461d771c022bf3cd305be8b3779a8d95db84fa785723554578d",
+        "role": "source_selector",
+        "sha256": "sha256:ede0c41728a50b4b859705ed9fd55271300149859515c0a601cd2a83e73c93ce"
+      },
+      {
+        "accepted": false,
+        "bytes": 2242,
+        "changed": 1,
+        "expected_claim_and_effect_agreement": null,
+        "only_changed_path": [
+          "index"
+        ],
+        "original": 0,
+        "role": "root_index",
+        "sha256": "sha256:af3d2b485e77622d4a65164a704862c3037f5378be001ac28f1d6ead35bb6bfd"
+      }
+    ]
+  },
+  "next_task": "GL-W48-A05-READY",
+  "observed": {
+    "independently_remeasured_unsupported_graph_admitted": false,
+    "negative_request_results": 10,
+    "original_result": true,
+    "parsed_source_with_altered_bytes_admitted": false,
+    "runtime_boundary": "The fixture executes the unmodified source-backed Replay.replay entry point. Independent typed projections show why each selected rooted comparison fails. The proof theorem remains conditional on the checked certificate it consumes.",
+    "typed_kernel_observations": {
+      "GeoLean.OriginalUnitFEMMeanFixture.original_context_and_mean_denotation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalUnitFEMMeanFixture.original_request_root_is_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginalUnitFEMMeanFixture.original_units_and_radii": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "original_fixture_prerequisites": [
+    "GL-W48-A05-FIXTURE-POSITIVE",
+    "GL-W48-A05-FIXTURE-NEGATIVE"
+  ],
+  "positive_fixture": {
+    "bytes": 5796,
+    "path": "release/formal-handoffs/GL-W48-A05/local-unit-fem-mean-positive-fixture.json",
+    "sha256": "sha256:ab67550a57d89aa7f012e11e53a7368ed6aa94c941bd1bb0709aef7f60c23492"
+  },
+  "remaining": [
+    "Fresh registered candidate replay and axiom/identity audit. Actual independently selected scientific obligations and installed lifecycle policy are checked by the consuming candidate."
+  ],
+  "scope": {
+    "bytes": 3953,
+    "path": "release/formal-handoffs/GL-W48-A05/local-unit-fem-mean-root-scope.json",
+    "sha256": "sha256:7722008cdc8a789f6d3b088a5e666b981c59247cc0007f77defe80be2df1c0b9"
+  },
+  "source_theorem": {
+    "bytes": 2208,
+    "path": "release/formal-handoffs/GL-W48-A05/local-unit-fem-mean-root-theorem.json",
+    "sha256": "sha256:e1752bfc90ea0d3731a06934806f4d339d0b869fe635d0d0c0f2961b71d70546"
+  },
+  "sources": [
+    {
+      "bytes": 9133,
+      "path": "tests/lean/accept/OriginalUnitFEMMean.lean",
+      "sha256": "sha256:3e098de3a2846425939b929e56f779ea87e8b880c653f3aee5e69b0aca04b2bf"
+    },
+    {
+      "bytes": 3904,
+      "path": "tests/lean/support/OriginalUnitFEMMeanControls.lean",
+      "sha256": "sha256:5f0645cd7a0de803384f728ace40fa7c4a433ac43cdd1a22e54194260446b637"
+    }
+  ],
+  "task": "GL-W48-A05-CHANGE-02",
+  "unit_control": {
+    "bytes": 3375,
+    "path": "release/formal-handoffs/GL-W48-A05/local-unit-fem-mean-negative-fixture.json",
+    "sha256": "sha256:93b85d29e18908bc84f53f4929104bc011021e04fb7310525065ac33f9471572"
+  },
+  "verification": {
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_bundle_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "control_command": "LEAN_PATH=\"$IMPORTS\" lake env lean -j 1 --tstack=65536 -M 24576 -o \"$OUTPUT/OriginalUnitFEMMeanControls.olean\" tests/lean/support/OriginalUnitFEMMeanControls.lean",
+    "control_diagnostics_sha256": "sha256:a331ed28f4268acd87f2f6507a29a3635995aa136612a23bdd7534b6e993835e",
+    "control_object_sha256": "sha256:c4c49ae150cc6a1c91792d3bb19d4e0e0be7b3f6e7bd4f246355d3a6bbf36e6f",
+    "positive_command": "lake env lean -j 1 --tstack=65536 -M 24576 -o \"$IMPORTS/tests/lean/accept/OriginalUnitFEMMean.olean\" tests/lean/accept/OriginalUnitFEMMean.lean",
+    "positive_diagnostics_sha256": "sha256:35c507a59c38a9603106d485db0124ed4849a0744f3ef211c0d71f61c992cd30"
+  }
+}
