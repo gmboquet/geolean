@@ -1,4 +1,5 @@
 import GeoLean.Historical.IdentificationWarrant
+import GeoLean.General.AuthorityEffects
 import Mathlib.Tactic.Eval
 
 namespace IdentificationWarrantFixture
@@ -91,6 +92,21 @@ theorem ambiguous_set_warrant :
     (sound.identifiedValues _).mp warrant.2.2.1, ?_⟩
   exact fun value actual => warrant.2.2.2 value ((sound.identifiedValues _).mpr actual)
 
+theorem original_point_authority :
+    ∃ packet, original = some packet ∧
+      (GeoLean.General.Identification.point (4 : ℚ)
+        "IdentificationWarrantFixture.original_point_warrant").Valid (IdentifiedValues packet) := by
+  obtain ⟨packet, replayed, realized, unique, _⟩ := original_point_warrant
+  exact ⟨packet, replayed, GeoLean.General.Identification.point_valid_iff.mpr ⟨realized, unique⟩⟩
+
+theorem ambiguous_set_authority :
+    ∃ packet, ambiguous = some packet ∧
+      ∃ set : GeoLean.General.IdentifiedSet ℚ,
+        (GeoLean.General.Identification.partiallyIdentified set).Valid (IdentifiedValues packet) ∧
+          set.values 3 ∧ set.values 4 := by
+  obtain ⟨packet, replayed, _, lower, upper, _⟩ := ambiguous_set_warrant
+  exact ⟨packet, replayed, ⟨IdentifiedValues packet, ⟨3, lower⟩⟩, fun _ => Iff.rfl, lower, upper⟩
+
 theorem empty_world_has_no_warrant :
     ∃ packet, empty = some packet ∧ ¬ ∃ value, IdentifiedValues packet value := by
   obtain ⟨packet, selected, claim⟩ := Option.map_eq_some_iff.mp empty_world_result
@@ -114,6 +130,8 @@ theorem causal_overclaim_refused :
 #print axioms empty_world_result
 #print axioms original_point_warrant
 #print axioms ambiguous_set_warrant
+#print axioms original_point_authority
+#print axioms ambiguous_set_authority
 #print axioms empty_world_has_no_warrant
 #print axioms unsupported_point_refused
 #print axioms reused_fit_source_refused
