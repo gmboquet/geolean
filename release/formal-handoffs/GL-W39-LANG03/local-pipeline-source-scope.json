@@ -1,0 +1,69 @@
+{
+  "format": "geolean-local-w39-pipeline-source-scope/1",
+  "scope": {
+    "task": "GL-W39-LANG03-SCOPE",
+    "depends_on": [],
+    "owner": "GeoLean PP02",
+    "requirement": "W39-LANG03",
+    "source_revision": "da70677f34fbf4b167cfa52ba3aeebc0b01487f9",
+    "source": "lean/GeoLean/Language/V1/CompilerPipeline.lean",
+    "source_sha256": "sha256:b221ccf40e38c44f49d083bd49ccd937522afb0a8861cb990bb51daf2a91ae50",
+    "input_contract": {
+      "source_edition": "1.0",
+      "design_grammar_revision": "SCL-1.0-DRAFT-6",
+      "formal_fragment": "GeoLean.Language.V1.CompilerPipeline.stagesAt",
+      "inputs": "The selected PipelineFile and its source-ordered bindings, checked function definitions and typed IR, current type environment, and the starting byte offset in the selected root source."
+    },
+    "obligation": {
+      "declaration": "GeoLean.Language.V1.CompilerPipeline.stagesAt_preserves_source_bindings",
+      "premise": "stagesAt root defs fs env offset bindings = some stages",
+      "conclusion": "stages.map Stage.source = bindings ∧ stages.map (fun stage => stage.invocation.bindingSpan) = (bindingExports root.id offset bindings).map Export.extent",
+      "meaning": "Successful pipeline preparation retains every sequential source binding in order, with the same half-open source extent on the typed call as on the exported binding. The existing sequence_preserves theorem handles evaluation equivalence under per-stage equality. This source obligation supplies the exact binding order and anchors for establishing that premise."
+    },
+    "reference_sha256": {
+      "lean/GeoLean/Language/V1/CompilerCalls.lean": "sha256:75edc34706192e9cd9c26400100e809b98038ae3d6421961daaeaa1e5a6cc832",
+      "lean/GeoLean/Language/V1/CompilerLinked.lean": "sha256:4a1a8d2f8fcc6e6f758fbb2b8ee8cb94eabdf57db641a3ef508511477b2306cf",
+      "lean/GeoLean/Language/V1/CompilerNative.lean": "sha256:9c2712a5161e30557975297b5f7ef55041cb310ea4f4b79e1f60dc077cd82f6f",
+      "provenance/scicert-plan/specification/scientific-language.ebnf": "sha256:a05f8df5be4efe7c24594a288d766f451f8e96ae3ef70ac41228f739957833d3",
+      "provenance/scicert-plan/release/language-v1-implementation.json": "sha256:9b5a7939df027778d75856b2b2bbdeff10a5e7bcb00efa170ce4defa439848c0"
+    },
+    "prior_scoped_evidence": {
+      "path": "release/formal-handoffs/GL-W39-LANG03/macos-bounded-iteration.json",
+      "sha256": "sha256:f364fbb9310205c7d93b98742f1e06aa1fb4b1481048c3ce5b0001b320f224af",
+      "scope": "The retained macOS replay covers three original bounded-iteration fixtures. Pipeline binding order and exported extents are a separate unproved source obligation."
+    },
+    "remaining_premises": [
+      "Relate the offset and re-encoded root bytes to the independently supplied original file. Verify exact imported module selections and recorded digests at the candidate boundary.",
+      "Per-stage source and IR value, typed target, failure and execution trace correspondence require separate proofs. The stage-order result alone supplies no scientific claim, optimization authorization or installed compiler correspondence."
+    ]
+  },
+  "continuation": {
+    "task": "GL-W39-LANG03-CHANGE-01",
+    "depends_on": ["GL-W39-LANG03-SCOPE"],
+    "execute": "Induct over the source bindings, generalizing environment, offset and returned stages. In the successful cons case, unfold stagesAt through the admissions and invert its successful recursive result. Match both tail projections at offset plus binding byte length plus the newline. Use the Binding.bytes length and the final semicolon to identify the current binding extent with the corresponding export.",
+    "build": "lake build +GeoLean.Language.V1.CompilerPipeline",
+    "expected": "Lean checks stagesAt_preserves_source_bindings and reports the named axiom dependencies."
+  },
+  "planned_fixture": {
+    "source_ascii": "language \"1.0\"; module pipeline.fixture version \"1\";\nfn echo(x: Integer) -> Integer { return x; }\nlet first = echo(2);\nlet result = echo(first);",
+    "bytes": 144,
+    "sha256": "sha256:ca1a622e3f22144be15a10614bf7eecb9a486ff98dfd182ebceabcdb60f1914d",
+    "expected_binding_order": ["first", "result"],
+    "expected_binding_extents": [[98, 118], [119, 144]],
+    "adverse_control": "With the same original bytes and bindings, shift only the first projected binding start from 98 to 99. Require unequal projected spans."
+  },
+  "binding": {
+    "task": "GL-W39-LANG03-BIND-REQUEST",
+    "status": "open",
+    "required_upstream_handoffs_sha256": {
+      "release/formal-handoffs/GL-W06/exact-method-handoff.json": "sha256:f847d236fee0b0dcebda53d1d451132a48effa6400960d337992e49060e9b480",
+      "release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json": "sha256:fd9ac38f8589f1ed0e214703f98ad3af02f9d0b68d1d6d63e78189ea5fdb0418"
+    },
+    "missing_domain_input": {
+      "owner": "SciCert PP02",
+      "request_task": "PROOF-REQUEST-W39-LANG03",
+      "publication_task": "W39-LANG03-PUBLISH-INPUTS",
+      "required": "The candidate-selected original source and import files, exact edition and module locks, installed typed IR and source map identifying the ordered bindings, and the matching compiler request and trace limits."
+    }
+  }
+}
