@@ -1,0 +1,96 @@
+{
+  "candidate_revision": "33746cee32cc0d3bf6bf1ebaac3f361238c37988",
+  "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/CompleteExecutionMembershipNegative.olean tests/lean/accept/CompleteExecutionMembershipNegative.lean",
+  "depends_on": [
+    "GL-W44-A02-REPLAY-POSITIVE",
+    "GL-W44-A02-FIXTURE-NEGATIVE"
+  ],
+  "diagnostics_sha256": "sha256:312e9d17f219035b6ee0941a0d118bc091126381066810f042cabf4be40a05ad",
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "exit_code": 0,
+  "fixture": {
+    "bytes": 1230,
+    "path": "tests/lean/accept/CompleteExecutionMembershipNegative.lean",
+    "sha256": "sha256:de69d8108d63053199c70677c78cf76593c770b32548344d610e5241ee984a35"
+  },
+  "format": "geolean-complete-execution-negative-replay/1",
+  "named_audits": {
+    "GeoLean.CompleteExecutionMembershipNegativeFixture.added_membership_assertion_is_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.CompleteExecutionMembershipNegativeFixture.original_observed_report_is_admitted": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "negative_fixture": {
+    "bytes": 2491,
+    "path": "release/formal-handoffs/GL-W44-A02/local-negative-fixture.json",
+    "sha256": "sha256:2c2769ef3e63a68756f07c01919683a0b7cc02f2ab4331f12f6bd2f338a91290"
+  },
+  "object_sha256": "sha256:97c212a88179d806f5077f04895553defe2bc8f2e95c317adc9b1689ac395087",
+  "observed": {
+    "changed_report_refusal": "CompleteExecutionSource.Failure.reportRejected",
+    "original_acceptance": true,
+    "scope": "The exact original identity, parameter, input, attempt and interval are unchanged. The single added assertion inside the ordinary outcome is refused without creating a fixed-target witness."
+  },
+  "positive_replay": {
+    "bytes": 13385,
+    "path": "release/formal-handoffs/GL-W44-A02/local-positive-replay.json",
+    "sha256": "sha256:257c9ab7c3af23e45cfba24a6b012d6ed8cc10720a638b30675c0d9bce56c215"
+  },
+  "report_pair": {
+    "changed_report": {
+      "bytes": 1187,
+      "path": "tests/fixtures/complete_execution/reported-report-membership-asserted.json",
+      "sha256": "sha256:316c26b5db9cd26d31c54377e1ee10329476f05865f8b937491a2202a8760804"
+    },
+    "field_change": {
+      "operation": "add",
+      "path": "/outcome/realized_target_member",
+      "value": true
+    },
+    "original_report": {
+      "bytes": 1157,
+      "path": "tests/fixtures/complete_execution/reported-report.json",
+      "sha256": "sha256:5af0509d65269c64a999ec80b6660069c40708df8128f5f10718712c73bd9036"
+    },
+    "request_after_change": {
+      "bytes": 1093,
+      "path": "tests/fixtures/complete_execution/reported-request.json",
+      "sha256": "sha256:df84d3dc317e569405d8c56ac1eacfe13f4287f2d4554b873285c899e317d8cd"
+    },
+    "request_before_change": {
+      "bytes": 1093,
+      "path": "tests/fixtures/complete_execution/reported-request.json",
+      "sha256": "sha256:df84d3dc317e569405d8c56ac1eacfe13f4287f2d4554b873285c899e317d8cd"
+    }
+  },
+  "same_imports": {
+    "external_bundle_matches": 3236,
+    "external_count": 3236,
+    "external_inventory_sha256": "sha256:5ea0094392b9b4cbe5560cc1023cec1490e6ab1139bbe663f4e67625d69c810a",
+    "owned_count": 47,
+    "owned_inventory_sha256": "sha256:ddae9885536d4d4c57d33bef0f56c87a450634802f08b5c64c6edf95c14040ca",
+    "owned_rebuilt_count": 3
+  },
+  "task": "GL-W44-A02-REPLAY-NEGATIVE"
+}
