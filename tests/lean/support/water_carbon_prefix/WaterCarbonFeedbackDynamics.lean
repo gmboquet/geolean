@@ -1,4 +1,4 @@
-import GeoLean.Coupling.WaterCarbonFeedbackExistence
+import GeoLean.Coupling.WaterCarbonFeedbackResponse
 
 namespace GeoLean.WaterCarbonFeedbackDynamicsFixture
 
@@ -340,6 +340,92 @@ private def stoppedTrace : Original :=
 
 #guard transportTrace stoppedTrace = some (.domain (1800, 3600), [0, 0], [true, false], none)
 
+open GeoLean.Coupling.WaterCarbonFeedbackResponse (review roleBands)
+open GeoLean.Validation.RegisteredAllowanceCriteria (Decision)
+open GeoLean.Validation.SharedSystematicConsistency (Band)
+
+private def terminalBands : Option (List (Option (Band × Band))) := do
+  let registered ← (WaterCarbonFeedbackRuns.check waterTrial carbonTrial modelOriginal).toOption
+  return [Role.baseline, .changedWater, .changedCarbon].map (roleBands registered)
+
+#guard terminalBands = some [some ((13, 13), (10, 10)), some ((17, 17), (12, 12)), some ((12, 12), (10, 10))]
+
+private def oneBudgetFails : Option Bool := do
+  let registered ← (WaterCarbonFeedbackRuns.check waterTrial carbonTrial modelOriginal).toOption
+  return (registered.admittedEndpointBands .changedWater (1 / 5)).isNone
+
+#guard oneBudgetFails = some true
+
+private def responseReviews (water carbon : Option Trial) :
+    Option (List (ℚ × Band × Option Band × Decision)) := do
+  let registered ← (WaterCarbonFeedbackRuns.check (← water) (← carbon) modelOriginal).toOption
+  return [WaterCarbonFeedbackStock.State.water, .carbon].map fun control =>
+    let result := review registered control
+    (result.candidate, result.required, result.enclosure, result.decision)
+
+private def reviewTrace (trace : Original) :=
+  responseReviews (trial? waterSelection waterMeasurement protocol configuration waterRequest trace) carbonResult
+
+#guard reviewTrace waterTrajectory = some
+  [(2, (1, 3), some (2, 2), .within), (-1, (-2, -1 / 2), some (-1, -1), .within)]
+
+#guard reviewTrace alteredTrace = some
+  [(2, (1, 3), none, .unresolved), (-1, (-2, -1 / 2), some (-1, -1), .within)]
+
+#guard reviewTrace stoppedTrace = some
+  [(2, (1, 3), none, .unresolved), (-1, (-2, -1 / 2), some (-1, -1), .within)]
+
+private def smallDefectTrace : Original :=
+  ⟨"sha256:388dd10fc9d71f209e97ee7325eef0fff927bfac6c0afa057469780410d49459",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/water-trajectory-small-defect.json").toUTF8.data.toList⟩
+
+private def scaledResponse : Option (ℚ × Band × Band × Decision) := do
+  let water ← trial? waterSelection waterMeasurement protocol configuration waterRequest smallDefectTrace
+  let registered ← (WaterCarbonFeedbackRuns.check water carbonTrial modelOriginal).toOption
+  let radius ← (transport registered .changedWater).finalRadius
+  let (waterBand, _) ← roleBands registered .changedWater
+  let result := review registered .water
+  let interval ← result.enclosure
+  return (radius, waterBand, interval, result.decision)
+
+#guard scaledResponse.any fun (radius, waterBand, response, decision) =>
+  decide (0 < radius ∧ 3 * radius ≤ 1 / 2 ∧
+    waterBand = (17 - 2 * radius, 17 + 2 * radius) ∧
+    response = (2 - 3 * radius, 2 + 3 * radius) ∧ decision = .within)
+
+#eval scaledResponse
+
+private def excludingProtocol : Original :=
+  ⟨"sha256:660bb644fdd987325965821b10df9ee55b156c3a9ba26c2f73cb2bc96d8ffcf7",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/protocol-excludes-water-response.json").toUTF8.data.toList⟩
+
+private def excludingWaterSelection : Original :=
+  ⟨"sha256:ce84126ecc85d98c5fad2f0071534f4cd2198684c6ab341a92b3a080266e5a88",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/water-selection-excluding-protocol.json").toUTF8.data.toList⟩
+
+private def excludingWaterMeasurement : Original :=
+  ⟨"sha256:e3c7c97e9810c8b76c1c6cb176698ff265139a5d6b50516510a27c2a4ff4da8a",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/water-measurement-excluding-protocol.json").toUTF8.data.toList⟩
+
+private def excludingCarbonSelection : Original :=
+  ⟨"sha256:1738eada32049ce1192064fa39d218a50d3ae8041be7fe5e1c3af787c8d53de2",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/carbon-selection-excluding-protocol.json").toUTF8.data.toList⟩
+
+private def excludingCarbonMeasurement : Original :=
+  ⟨"sha256:9347c1573d00078f5f7e8a7e8872d725e050f34b41743565d783838bbe1f79f3",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/carbon-measurement-excluding-protocol.json").toUTF8.data.toList⟩
+
+private def excludingReviews := responseReviews
+  (trial? excludingWaterSelection excludingWaterMeasurement excludingProtocol configuration waterRequest waterTrajectory)
+  (trial? excludingCarbonSelection excludingCarbonMeasurement excludingProtocol configuration carbonRequest carbonTrajectory)
+
+#guard (trial? waterSelection waterMeasurement excludingProtocol configuration waterRequest waterTrajectory).isNone
+
+#guard excludingReviews = some
+  [(2, (3, 4), some (2, 2), .rejected), (-1, (-2, -1 / 2), some (-1, -1), .within)]
+
+#eval "Water–Carbon verified both directed model responses, nonzero physical radii, and unresolved and adverse controls"
+
 private def pathStop (segment : Segment) : Option (Stop × Nat × Option ℚ) := do
   let registered ← (WaterCarbonFeedbackRuns.check waterTrial carbonTrial modelOriginal).toOption
   let result := transportPath registered.model [segment]
@@ -522,5 +608,8 @@ theorem original_baseline_has_solution_through_horizon :
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackExistence.endpoint_of_complete
 #print axioms bounded_extension_agrees_on_the_original_boundary
 #print axioms original_baseline_has_solution_through_horizon
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackResponse.roleBands_sound
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackResponse.review_enclosure_sound
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackResponse.review_decision_sound
 
 end GeoLean.WaterCarbonFeedbackDynamicsFixture

@@ -51,6 +51,7 @@ structure Operands where
   baseline : Run
   changed : Run
   endpointTolerance : ℚ × ℚ
+  requiredResponse : Band
 
 def Operands.candidateResponse (operands : Operands) : ℚ :=
   operands.changedPeerEndpoint - operands.baselinePeerEndpoint
@@ -88,15 +89,15 @@ private def statePair? (decode : Value → Option α) (controlled peer : String)
   let obj ← object? states value
   return (← field? obj controlled >>= decode, ← field? obj peer >>= decode)
 
-private def control? (value : Value) : Option ℚ := do
+private def control? (value : Value) : Option (ℚ × Band) := do
   let row ← object? ["initial_increment", "opposite_response"] value
   let increment ← field? row "initial_increment" >>= rational? 4096
   let response ← field? row "opposite_response" >>= interval?
   guard (increment ≠ 0 ∧ (0 < response.1 ∨ response.2 < 0))
-  return increment
+  return (increment, response)
 
 private def protocol? (selected : Selection) (control : String) (value : Value) :
-    Option (ℚ × Value × (ℚ × ℚ)) := do
+    Option (ℚ × Band × Value × (ℚ × ℚ)) := do
   let keys := ["format", "transfer_request_sha256", "receiver_input_sha256", "configuration_sha256",
     "model_sha256", "requests", "controls", "maximum_endpoint_error"]
   let balance := at? value "maximum_baseline_balance_error"
@@ -111,7 +112,7 @@ private def protocol? (selected : Selection) (control : String) (value : Value) 
   field? requests control >>= literal? selected.changedRequest
   let controls ← field? fields "controls" >>= object? states
   let _ ← states.mapM fun name => field? controls name >>= control?
-  let increment ← field? controls control >>= control?
+  let (increment, response) ← field? controls control >>= control?
   let bounds ← field? fields "maximum_endpoint_error" >>= object? states
   let tolerance ← statePair? nonnegative? water carbon (.object bounds)
   let bound ← field? bounds carbon
@@ -120,7 +121,7 @@ private def protocol? (selected : Selection) (control : String) (value : Value) 
     let _ ← states.mapM fun name => field? byState name >>= nonnegative?
     pure ()
   else pure ()
-  return (increment, .object [("name", .string carbon), ("maximum_absolute_error", bound)], tolerance)
+  return (increment, response, .object [("name", .string carbon), ("maximum_absolute_error", bound)], tolerance)
 
 private def grid? (name : String) (horizon : Band) (value : Value) : Option (Value × List ℚ) := do
   let row ← object? ["name", "knots"] value
@@ -179,22 +180,23 @@ private def project (chosen : Value) (selected : Selection) (sources : Originals
   let .string control ← at? chosen "perturbed_state" | none
   let fieldIncrement ← at? chosen "registered_initial_increment" >>= rational? 4096
   let horizon ← at? chosen "window"
-  let protocol ← decodeBytes (protocol? selected control) sources.protocol.bytes limits
-  guard (protocol.1 = fieldIncrement)
+  let (increment, response, carbonLimit, tolerance) ←
+    decodeBytes (protocol? selected control) sources.protocol.bytes limits
+  guard (increment = fieldIncrement)
   let baselineRequest ← decodeBytes some sources.baselineRequest.bytes limits
   let changedRequest ← decodeBytes some sources.changedRequest.bytes limits
   let baselineTrajectory ← decodeBytes some sources.baselineTrajectory.bytes limits
   let changedTrajectory ← decodeBytes some sources.changedTrajectory.bytes limits
-  let (baseline, baselineGrids) ← decodeRun selected.model selected.baselineRequest horizon protocol.2.1
+  let (baseline, baselineGrids) ← decodeRun selected.model selected.baselineRequest horizon carbonLimit
     baselineRequest baselineTrajectory
-  let (changed, changedGrids) ← decodeRun selected.model selected.changedRequest horizon protocol.2.1
+  let (changed, changedGrids) ← decodeRun selected.model selected.changedRequest horizon carbonLimit
     changedRequest changedTrajectory
   guard (baselineGrids = changedGrids)
   let baseStart := orient control baseline.opening
   let newStart := orient control changed.opening
-  guard (newStart.1 = baseStart.1 + protocol.1 ∧ newStart.2 = baseStart.2)
+  guard (newStart.1 = baseStart.1 + increment ∧ newStart.2 = baseStart.2)
   return ⟨baseStart.1, baseStart.2, (orient control baseline.terminal).2,
-    (orient control changed.terminal).2, baseline, changed, protocol.2.2⟩
+    (orient control changed.terminal).2, baseline, changed, tolerance, response⟩
 
 structure Checked {approved : Approved} {fieldSelection measurement : Original} {limits : Limits}
     (field : WaterCarbonFeedbackOriginals.Checked approved fieldSelection measurement limits)
