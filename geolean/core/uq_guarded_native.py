@@ -12,7 +12,7 @@ from .owned_kernel import check_owned_source
 MODULE = "GeoLean.UQ.GuardedSource"
 ORIGINAL_ROLES = ("source", "request", "law", "evidence")
 METHOD_AUDITS = tuple(f"{MODULE}.{name}" for name in (
-    "Certificate.scope_sound", "Certificate.sound", "selected_sound",
+    "Certificate.scope_sound", "Certificate.sound", "selected_sound", "selected_scope_authority",
 ))
 _NAMESPACE = "GuardedUQInput"
 _PROFILES = {
@@ -109,9 +109,16 @@ theorem refused : selected.isNone = true := by decide +kernel
         source += f"""
 def scope : Scope := {literal}
 theorem selected_scope : selected.map Certificate.scope = some scope := by decide +kernel
-theorem certified : ∃ c, selected = some c ∧ c.scope = scope ∧ c.Claim :=
-  selected_sound selected_scope
+theorem authority : ∃ c, selected = some c ∧ c.scope = scope ∧ c.Claim ∧
+    scope.law.family = c.declaredLaw.family ∧ scope.law.premises = c.declaredLaw.premises ∧
+    c.declaredLaw.sourceDigest = originals.lawDigest ∧ c.surrogate.Resolved ∧
+    scope.surrogateBasis = c.surrogate.basis :=
+  selected_scope_authority selected_scope
+theorem certified : ∃ c, selected = some c ∧ c.scope = scope ∧ c.Claim := by
+  obtain ⟨c, replayed, scopeMatches, claim, _⟩ := authority
+  exact ⟨c, replayed, scopeMatches, claim⟩
 #print axioms selected_scope
+#print axioms authority
 #print axioms certified
 """
     source += f"end {_NAMESPACE}\n"
@@ -123,7 +130,7 @@ theorem certified : ∃ c, selected = some c ∧ c.scope = scope ∧ c.Claim :=
 def _replay(profile, originals, expected_request_sha256, installation, proof_source, budget, *, refusal):
     source, measured, scope = render_source(profile, originals, expected_request_sha256,
                                             budget=budget, refusal=refusal)
-    names = ("refused",) if refusal else ("selected_scope", "certified")
+    names = ("refused",) if refusal else ("selected_scope", "authority", "certified")
     audits = tuple(f"{_NAMESPACE}.{name}" for name in names)
     evidence = check_owned_source(
         installation, [MODULE], METHOD_AUDITS, audits, source, proof_source, budget,

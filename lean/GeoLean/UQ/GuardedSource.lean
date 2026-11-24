@@ -111,8 +111,20 @@ theorem selected_sound {profile input limits bits scope}
   obtain ⟨c, identified, exactScope⟩ := Option.map_eq_some_iff.mp selected
   exact ⟨c, identified, exactScope, c.sound⟩
 
+/-- The selected receipt carries the law and resolved surrogate channel
+of the same certificate that proves its profile-specific claim. -/
+theorem selected_scope_authority {profile input limits bits scope}
+    (selected : (replay profile input limits bits).map Certificate.scope = some scope) :
+    ∃ c, replay profile input limits bits = some c ∧ c.scope = scope ∧ c.Claim ∧
+      scope.law.family = c.declaredLaw.family ∧ scope.law.premises = c.declaredLaw.premises ∧
+      c.declaredLaw.sourceDigest = input.lawDigest ∧ c.surrogate.Resolved ∧
+      scope.surrogateBasis = c.surrogate.basis := by
+  obtain ⟨c, identified, rfl, claim⟩ := selected_sound selected
+  exact ⟨c, identified, rfl, claim, c.scope_sound⟩
+
 #print axioms Certificate.scope_sound
 #print axioms Certificate.sound
 #print axioms selected_sound
+#print axioms selected_scope_authority
 
 end GeoLean.UQ.GuardedSource
