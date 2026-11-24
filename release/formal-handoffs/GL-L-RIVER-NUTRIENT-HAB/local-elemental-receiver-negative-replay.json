@@ -1,0 +1,100 @@
+{
+  "candidate_revision": "326a7170b3dbb9a565e181ee7e72f4167d3791d4",
+  "command": "Prepend OUTPUT/original to the pinned Lake LEAN_PATH and run lean -j 1 --tstack=65536 -M 8192 -o OUTPUT/translated/RiverElementalReceiverNegative.olean tests/lean/support/river_elemental_receiver/RiverElementalReceiverNegative.lean",
+  "depends_on": [
+    "GL-L-RIVER-NUTRIENT-HAB-REPLAY-POSITIVE",
+    "GL-L-RIVER-NUTRIENT-HAB-FIXTURE-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "toolchain": "leanprover/lean4:v4.24.0"
+  },
+  "exit_code": 0,
+  "fixture": {
+    "bytes": 2470,
+    "path": "release/formal-handoffs/GL-L-RIVER-NUTRIENT-HAB/local-elemental-receiver-negative-fixture.json",
+    "sha256": "sha256:f222c37263664999b9c7324a1d130945551088cb6076ffd7c2e444f1d0632605"
+  },
+  "fixture_object": {
+    "artifact": "RiverElementalReceiverNegative.olean",
+    "bytes": 66584,
+    "sha256": "sha256:825ffd6a7dfce7c88ca4127e584ab3aadab4dd4310bd37650aa3c58c0d18792d"
+  },
+  "format": "geolean-local-river-elemental-receiver-replay/1",
+  "log": {
+    "artifact": "replay-negative.log",
+    "bytes": 430,
+    "sha256": "sha256:e10d900633462726b1daaeb53f8d6b1994cd540cb9629293d1de551958ec80c6"
+  },
+  "named_axioms": {
+    "GeoLean.RiverElementalReceiverFixture.aggregate_closure_retains_adverse_local_budgets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.RiverElementalReceiverFixture.original_arrival_and_external_amounts_fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.RiverElementalReceiverFixture.substituted_phase_transfer_refused": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "observed": {
+    "accepted": false,
+    "adverse_column_residuals_kg_n": [
+      1,
+      -1
+    ],
+    "changed_coordinate": {
+      "field": "toParticulate",
+      "new": 4,
+      "old": 3,
+      "role": "output"
+    },
+    "changed_fixture": {
+      "bytes": 426,
+      "path": "tests/fixtures/river_elemental_receiver/changed-phase-transfer-v1.json",
+      "sha256": "sha256:3f3fdd04149a1dc78a356365bb91ae30cab69c3197768122f1944a1f15f632a1"
+    },
+    "elemental_residual_kg_n": 0,
+    "failed_obligation": "Submitted phase transfer equals the selected original. The substituted transfer shifts the two local columns in opposite directions and both fail.",
+    "local_pass": false,
+    "unchanged_bed_residuals_kg_n": [
+      0,
+      0
+    ],
+    "unchanged_original_phase_arrivals_kg_n": [
+      4,
+      2
+    ]
+  },
+  "positive": {
+    "bytes": 8826,
+    "path": "release/formal-handoffs/GL-L-RIVER-NUTRIENT-HAB/local-elemental-receiver-positive-replay.json",
+    "sha256": "sha256:318ce3c3e413fab287b6d3c3f70b3d52a161d73b5ebe4df39c5d0210881ae8d6"
+  },
+  "readiness": {
+    "bytes": 3767,
+    "path": "release/formal-handoffs/GL-L-RIVER-NUTRIENT-HAB/local-elemental-receiver-readiness.json",
+    "sha256": "sha256:0934914fd1d4618e5c190e1ac6bff73958bfafcf8972ba24f0b3c0aaba6a4b46"
+  },
+  "selected_originals": {
+    "bytes": 2048,
+    "path": "tests/fixtures/river_elemental_receiver/elemental-arrival-v1.json",
+    "sha256": "sha256:fcaf8a5a3d3c364d0e501df5b8ce988ff58c8c24c9caac1716d34da36be2cbe2"
+  },
+  "source_module": {
+    "artifact": "RiverElementalReceiver.olean",
+    "bytes": 1028144,
+    "sha256": "sha256:9c5b4a96d14ee7069a01a16472f2f1f24abdcd551edd6d5db660a3a03b075867"
+  },
+  "task": "GL-L-RIVER-NUTRIENT-HAB-REPLAY-NEGATIVE"
+}
