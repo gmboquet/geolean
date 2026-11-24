@@ -1,0 +1,594 @@
+{
+  "depends_on": [
+    "GL-W48-USE01-CHANGE-05"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "input_and_control_roster": {
+    "cases": {
+      "baseline": {
+        "chrono": "baselineChronology",
+        "comp": "baselineComparison",
+        "dated": [
+          "baselineFirst",
+          "worksheetFirst",
+          "baselineSecond",
+          "worksheetSecond"
+        ],
+        "forecast": [
+          "partition",
+          "method",
+          "baselineFit"
+        ],
+        "proto": "baselineProtocol",
+        "reg": "baselineRegistration",
+        "rel": "baselineRelease",
+        "request": "baselineRequest",
+        "section": "baselineSection"
+      },
+      "depthFault": {
+        "chrono": "depthFaultChronology",
+        "comp": "depthFaultComparison",
+        "dated": [
+          "depthFaultFirst",
+          "worksheetFirst",
+          "baselineSecond",
+          "worksheetSecond"
+        ],
+        "forecast": [
+          "partition",
+          "method",
+          "baselineFit"
+        ],
+        "proto": "baselineProtocol",
+        "reg": "depthFaultRegistration",
+        "rel": "depthFaultRelease",
+        "request": "baselineRequest",
+        "section": "baselineSection"
+      },
+      "fitFamilyFault": {
+        "chrono": "fitFamilyFaultChronology",
+        "comp": "fitFamilyFaultComparison",
+        "dated": [
+          "baselineFirst",
+          "worksheetFirst",
+          "baselineSecond",
+          "worksheetSecond"
+        ],
+        "forecast": [
+          "partition",
+          "method",
+          "fitFamilyFaultFit"
+        ],
+        "proto": "fitFamilyFaultProtocol",
+        "reg": "fitFamilyFaultRegistration",
+        "rel": "fitFamilyFaultRelease",
+        "request": "baselineRequest",
+        "section": "baselineSection"
+      },
+      "observerFault": {
+        "chrono": "baselineChronology",
+        "comp": "baselineComparison",
+        "dated": [
+          "baselineFirst",
+          "worksheetFirst",
+          "baselineSecond",
+          "worksheetSecond"
+        ],
+        "forecast": [
+          "partition",
+          "method",
+          "baselineFit"
+        ],
+        "proto": "baselineProtocol",
+        "reg": "baselineRegistration",
+        "rel": "observerFaultRelease",
+        "request": "baselineRequest",
+        "section": "baselineSection"
+      },
+      "sideFault": {
+        "chrono": "sideFaultChronology",
+        "comp": "sideFaultComparison",
+        "dated": [
+          "sideFaultFirst",
+          "worksheetFirst",
+          "baselineSecond",
+          "worksheetSecond"
+        ],
+        "forecast": [
+          "partition",
+          "method",
+          "baselineFit"
+        ],
+        "proto": "baselineProtocol",
+        "reg": "sideFaultRegistration",
+        "rel": "sideFaultRelease",
+        "request": "baselineRequest",
+        "section": "baselineSection"
+      },
+      "windowFault": {
+        "chrono": "baselineChronology",
+        "comp": "windowFaultComparison",
+        "dated": [
+          "baselineFirst",
+          "worksheetFirst",
+          "baselineSecond",
+          "worksheetSecond"
+        ],
+        "forecast": [
+          "partition",
+          "method",
+          "baselineFit"
+        ],
+        "proto": "baselineProtocol",
+        "reg": "windowFaultRegistration",
+        "rel": "windowFaultRelease",
+        "request": "windowFaultRequest",
+        "section": "windowFaultSection"
+      }
+    },
+    "exact_projections": [
+      [
+        "date-first",
+        "sha256:4adcde7facb99aea884ad8bb1352acce51c5bcecf38fc34a2c4f597cf7421b61",
+        "sha256:98f0348296af112e721129c7717eea72dddd60f5a7095e089c3edaf88be8056e",
+        "family-first",
+        "lab-archive",
+        "deeper",
+        "119726250171661377/12500000000000000",
+        "252200250/1",
+        "8067336125/32",
+        "252060000/1",
+        "252140000/1",
+        "60250/1",
+        "140250/1",
+        0,
+        "1416125/32",
+        "2500152587891/25000000",
+        "outside",
+        "within",
+        "encloses",
+        true
+      ],
+      [
+        "date-second",
+        "sha256:f8dfc151c303c2e8bd84642d9c4f76c3b3039bcfef5ecb67ba533fb1aae69178",
+        "sha256:7195ef378c58a60ebe390dbd24472e6208e88430f16527a31180baa8d097f888",
+        "family-second",
+        "lab-archive",
+        "unique",
+        "95777000045776367/10000000000000000",
+        "8067336125/32",
+        "8067336125/32",
+        "252140000/1",
+        "252160000/1",
+        "1143875/32",
+        "1783875/32",
+        "1143875/32",
+        "1783875/32",
+        "5000305175781/25000000",
+        "unresolved",
+        "unresolved",
+        "overlaps",
+        false
+      ]
+    ],
+    "originals": {
+      "authorityRoot": {
+        "bytes": 60,
+        "path": "authorityRoot.original",
+        "sha256": "sha256:68468ec11a406baeab7879648efa0ee019d8dc81e718103cc3b51370d33cc0ce"
+      },
+      "baselineChronology": {
+        "bytes": 919,
+        "path": "baselineChronology.original",
+        "sha256": "sha256:0a6518ad162b9541e6ece27bc5d6daf3ac0581c7cf50f57c01c40794ca2fd372"
+      },
+      "baselineComparison": {
+        "bytes": 560,
+        "path": "baselineComparison.original",
+        "sha256": "sha256:98bf73fd2697e6d5279544d79b89024ac50b42fe686bcf19b53eea6a597ddf8c"
+      },
+      "baselineFirst": {
+        "bytes": 277,
+        "path": "baselineFirst.original",
+        "sha256": "sha256:4adcde7facb99aea884ad8bb1352acce51c5bcecf38fc34a2c4f597cf7421b61"
+      },
+      "baselineFit": {
+        "bytes": 250,
+        "path": "baselineFit.original",
+        "sha256": "sha256:250ff946cdfff4be7d33ae1e08d8a499ed9954e88f1e6108b49a480aed3ec129"
+      },
+      "baselineProtocol": {
+        "bytes": 2081,
+        "path": "baselineProtocol.original",
+        "sha256": "sha256:740575c1d2ed3bf1ede7fb36a58c9783655a6a61492594595d044359b489b31a"
+      },
+      "baselineRegistration": {
+        "bytes": 899,
+        "path": "baselineRegistration.original",
+        "sha256": "sha256:c2a3207103ab79cad6849bd1ac447d90a69701e24f1a033f019ab02aceb36041"
+      },
+      "baselineRelease": {
+        "bytes": 792,
+        "path": "baselineRelease.original",
+        "sha256": "sha256:e5a6ed7c47f93309deac6afd83b01241fb3801a04e1e36b3034173937b470226"
+      },
+      "baselineRequest": {
+        "bytes": 340,
+        "path": "baselineRequest.original",
+        "sha256": "sha256:648535120da066c49bb666b881abefef36fd0b20c9f749c2904cd325f0e9ab90"
+      },
+      "baselineSecond": {
+        "bytes": 274,
+        "path": "baselineSecond.original",
+        "sha256": "sha256:f8dfc151c303c2e8bd84642d9c4f76c3b3039bcfef5ecb67ba533fb1aae69178"
+      },
+      "baselineSection": {
+        "bytes": 39373,
+        "path": "baselineSection.original",
+        "sha256": "sha256:01bcea4afbb7d1f834358bd81526a13bf445a6cb26e9b7951e755d5ae64faf2b"
+      },
+      "calibration": {
+        "bytes": 58,
+        "path": "calibration.original",
+        "sha256": "sha256:cc1cfbe7bd0b27a7c37b26c4241ace541a9c1734139f473ca2ecc14096da3b6c"
+      },
+      "custodianKey": {
+        "bytes": 59,
+        "path": "custodianKey.original",
+        "sha256": "sha256:e3690560f6a574ca467e7eaae686979578a66aca57b6b9a9d2c67b671825a2e5"
+      },
+      "depthFaultChronology": {
+        "bytes": 919,
+        "path": "depthFaultChronology.original",
+        "sha256": "sha256:fc4e5ce24d98b16fa7fce22a16d4dbce38981b35af41edd3e5f95249dd8c3a33"
+      },
+      "depthFaultComparison": {
+        "bytes": 560,
+        "path": "depthFaultComparison.original",
+        "sha256": "sha256:988accb8288f0e14a1e92272d01239d572fa89b8618a846eac9d047bb52c7e90"
+      },
+      "depthFaultFirst": {
+        "bytes": 277,
+        "path": "depthFaultFirst.original",
+        "sha256": "sha256:b14e83ef9713171983fcaca6b7ee2431cde0e7caf0ec20bfaddf54243c565321"
+      },
+      "depthFaultRegistration": {
+        "bytes": 899,
+        "path": "depthFaultRegistration.original",
+        "sha256": "sha256:937d9f4d5c9ee75455be3ef42b5a43ff88bfbf1aaddf3578545ad95ec753c230"
+      },
+      "depthFaultRelease": {
+        "bytes": 792,
+        "path": "depthFaultRelease.original",
+        "sha256": "sha256:e1a03273a1110d12a5979af9952d93ee386f36b2b5dc9fe3572f0da81ac50237"
+      },
+      "fitFamilyFaultChronology": {
+        "bytes": 919,
+        "path": "fitFamilyFaultChronology.original",
+        "sha256": "sha256:7734d7d3fcebcf425c7bb7e1102ea26c61d7c1ccd9a57d9df60034e227b41f42"
+      },
+      "fitFamilyFaultComparison": {
+        "bytes": 560,
+        "path": "fitFamilyFaultComparison.original",
+        "sha256": "sha256:c7f8a3a23ea8f06c238fcd30f95f35cdae87bc8f412ee050c3511974401ff36e"
+      },
+      "fitFamilyFaultFit": {
+        "bytes": 249,
+        "path": "fitFamilyFaultFit.original",
+        "sha256": "sha256:08b32e18160dfc8b98bc43814f238271e9924b533cfeecd4924ae7f0cfd5623d"
+      },
+      "fitFamilyFaultProtocol": {
+        "bytes": 2081,
+        "path": "fitFamilyFaultProtocol.original",
+        "sha256": "sha256:aadf46635234a3eeab7af8029a15f9abea50952c5eca06953fda30c357e28bc9"
+      },
+      "fitFamilyFaultRegistration": {
+        "bytes": 899,
+        "path": "fitFamilyFaultRegistration.original",
+        "sha256": "sha256:5672ccfab9ce98b140dae1f3c425ef7fd5572c5fba4b6824107969582c6ac166"
+      },
+      "fitFamilyFaultRelease": {
+        "bytes": 792,
+        "path": "fitFamilyFaultRelease.original",
+        "sha256": "sha256:33592f57684d635cfe6b1123fd22386782a1a3864c25fcade98b94aba133c01a"
+      },
+      "foreignObserver": {
+        "bytes": 62,
+        "path": "foreignObserver.original",
+        "sha256": "sha256:9925228c90afa39ba842edbb815137d46a9261ad9d5bdabec6ca896fad1ef6ed"
+      },
+      "metadata": {
+        "bytes": 4526,
+        "path": "metadata.original",
+        "sha256": "sha256:1054092830a3f7ac248b8ac4f6023044cb845174e800612809a0b211efe0dde5"
+      },
+      "method": {
+        "bytes": 53,
+        "path": "method.original",
+        "sha256": "sha256:5275a2a9d1c006ca834a6383094ccc29970be905f9952a7851342791ef62bb55"
+      },
+      "model": {
+        "bytes": 52,
+        "path": "model.original",
+        "sha256": "sha256:8ce1910a4a933da17919d18c511795a30d1406180e440168ec0399225dd502cf"
+      },
+      "observerAttestation": {
+        "bytes": 66,
+        "path": "observerAttestation.original",
+        "sha256": "sha256:7140ea25c6557758b1b26eb6cf0317a8dc761aebd81e8f747d7cb7b6270b2b4f"
+      },
+      "observerFaultRelease": {
+        "bytes": 792,
+        "path": "observerFaultRelease.original",
+        "sha256": "sha256:8141429547b8a5f7f66f531919b0f52dabdcd732d913a6abbb8229e6b7504d7c"
+      },
+      "observerKey": {
+        "bytes": 58,
+        "path": "observerKey.original",
+        "sha256": "sha256:712fceddb9a11a4f83cb9da44e077a995f5df96cfea0e7f5aaf9c2522fd967dd"
+      },
+      "partition": {
+        "bytes": 56,
+        "path": "partition.original",
+        "sha256": "sha256:f5c6b006c6ada5a793aabb27fc189fd0cc55305c3e031c9ef1cde38cb5b48a19"
+      },
+      "producerKey": {
+        "bytes": 58,
+        "path": "producerKey.original",
+        "sha256": "sha256:72c04b6eb2e11da1ef6ac8230de44eef616cdf9845efb1315e20f73222958658"
+      },
+      "producerProtocol": {
+        "bytes": 63,
+        "path": "producerProtocol.original",
+        "sha256": "sha256:48672caac0db6a2945de2ff3988849749f97eba3040845aee67f1762f6d0b5c0"
+      },
+      "projectionReport": {
+        "bytes": 67,
+        "path": "projectionReport.original",
+        "sha256": "sha256:54534a519fbf337b05528340d6ad0dc46e3269db8bb60d029eb2e7a5d31508be"
+      },
+      "reviewerKey": {
+        "bytes": 58,
+        "path": "reviewerKey.original",
+        "sha256": "sha256:36bd9b5abc477328574c0b136821aa0e61862a3440ce9c0e37582ec48a470674"
+      },
+      "sideFaultChronology": {
+        "bytes": 919,
+        "path": "sideFaultChronology.original",
+        "sha256": "sha256:e60a9b7ea04656c897dbc4f2347880c90f8efc8fbd488bcc891abbc144a6b82e"
+      },
+      "sideFaultComparison": {
+        "bytes": 560,
+        "path": "sideFaultComparison.original",
+        "sha256": "sha256:ab5a99ccf1a8cfc3c4383cccabe4feb5dd7aabdb3a1350ce65040515fd5445cd"
+      },
+      "sideFaultFirst": {
+        "bytes": 280,
+        "path": "sideFaultFirst.original",
+        "sha256": "sha256:c5487dd40d47bfb18e9bdf59ce1b346ebe4f5d9d6ca43a0df0f04f7583748f43"
+      },
+      "sideFaultRegistration": {
+        "bytes": 899,
+        "path": "sideFaultRegistration.original",
+        "sha256": "sha256:83f2f61d6f6d8956e4a91087ebc6c8df44cbe921c79dcf88c9f50886700cd560"
+      },
+      "sideFaultRelease": {
+        "bytes": 792,
+        "path": "sideFaultRelease.original",
+        "sha256": "sha256:48759036dea259dbb486ee3c7598a60cc84982a6051ebbda57da1c5af787ae9d"
+      },
+      "windowFaultComparison": {
+        "bytes": 560,
+        "path": "windowFaultComparison.original",
+        "sha256": "sha256:205b4400c2534ae63ce4b01fc66a44a33017f4af24210a8c755da998556b2ed0"
+      },
+      "windowFaultRegistration": {
+        "bytes": 899,
+        "path": "windowFaultRegistration.original",
+        "sha256": "sha256:5b14b64bf0bd572187a773557fa66b270d3991dbd20a440f0cbf79849c6a33e0"
+      },
+      "windowFaultRelease": {
+        "bytes": 792,
+        "path": "windowFaultRelease.original",
+        "sha256": "sha256:5ac13be67e97138681a18bfbeb06b359cae7552f7884796aadd051612ed60c53"
+      },
+      "windowFaultRequest": {
+        "bytes": 340,
+        "path": "windowFaultRequest.original",
+        "sha256": "sha256:7c95d742c4baca7c9d05ba6beaecf8a6eb3c055cfc505a9c32c18053fbcc1450"
+      },
+      "windowFaultSection": {
+        "bytes": 39372,
+        "path": "windowFaultSection.original",
+        "sha256": "sha256:d4c8d1dc8fb0b7eb3ee8123f8f730d4a589e4ec0859bdfa0a983130426ce8a5d"
+      },
+      "worksheetFirst": {
+        "bytes": 61,
+        "path": "worksheetFirst.original",
+        "sha256": "sha256:98f0348296af112e721129c7717eea72dddd60f5a7095e089c3edaf88be8056e"
+      },
+      "worksheetSecond": {
+        "bytes": 62,
+        "path": "worksheetSecond.original",
+        "sha256": "sha256:7195ef378c58a60ebe390dbd24472e6208e88430f16527a31180baa8d097f888"
+      }
+    },
+    "refusals": [
+      "late adoption",
+      "release before producer attestation",
+      "shared reviewer and custodian key",
+      "withdrawn comparison original",
+      "exposed family",
+      "exposed worksheet",
+      "missing forecast partition",
+      "different original protocol",
+      "different original observation attestation",
+      "fitting-family alias in exact original fit file",
+      "supplied time-window on selected row",
+      "registered depth mismatch",
+      "wrong contact side",
+      "changed dating original digest",
+      "missing dated worksheet"
+    ],
+    "selected_preflight_read_set": [
+      "sha256:4adcde7facb99aea884ad8bb1352acce51c5bcecf38fc34a2c4f597cf7421b61",
+      "sha256:98f0348296af112e721129c7717eea72dddd60f5a7095e089c3edaf88be8056e",
+      "sha256:f8dfc151c303c2e8bd84642d9c4f76c3b3039bcfef5ecb67ba533fb1aae69178",
+      "sha256:7195ef378c58a60ebe390dbd24472e6208e88430f16527a31180baa8d097f888"
+    ],
+    "theorems": [
+      "GeoLean.Proof.OneStrataAnchorOriginals.CheckedAnchors.original_roots",
+      "GeoLean.Proof.OneStrataAnchorOriginals.compareOriginals_requires_permit",
+      "GeoLean.Proof.OneStrataRegisteredChart.Chart.calendarAge_order",
+      "GeoLean.Proof.OneStrataRegisteredChart.Chart.calendarWidth",
+      "GeoLean.Proof.OneStrataRegisteredChart.calendarInterval_ce",
+      "GeoLean.Proof.OneStrataAnchorScore.score_error_bounds"
+    ]
+  },
+  "next": {
+    "execute": "Bind the selected original registered-anchor and comparison reports to the kernel-derived ordered scores. Require matching original source pins, frozen chart, named age and interval fields and the complete control roster. Enforce the worst retained adverse result and refuse unsupported empirical/coverage or acceptance flags. Then move to the composed source-to-report native graph against the registered upstream audits.",
+    "task": "GL-W48-USE01-CHANGE-07"
+  },
+  "observed": {
+    "first_adjusted_tolerance": "within",
+    "first_interval_relationship": "encloses",
+    "first_raw_error_bp_years": [
+      "60250",
+      "140250"
+    ],
+    "first_raw_tolerance": "outside",
+    "named_input_refusals": [
+      "late adoption",
+      "release before producer attestation",
+      "shared reviewer and custodian key",
+      "withdrawn comparison original",
+      "exposed family",
+      "exposed worksheet",
+      "missing forecast partition",
+      "different original protocol",
+      "different original observation attestation",
+      "fitting-family alias in exact original fit file",
+      "supplied time-window on selected row",
+      "registered depth mismatch",
+      "wrong contact side",
+      "changed dating original digest",
+      "missing dated worksheet"
+    ],
+    "protected_read_pins": 4,
+    "second_calendar_ce_interval_bp_years": [
+      "252140000",
+      "252160000"
+    ],
+    "second_interval_relationship": "overlaps",
+    "second_width_within_limit": false,
+    "synthetic_anchor_count": 2
+  },
+  "prior_scoring": {
+    "bytes": 21228,
+    "path": "release/formal-handoffs/GL-W48-USE01/local-onestrata-use-anchor-scoring.json",
+    "sha256": "sha256:0e1bf23d3d0832a51d5362072b5f916930e33bdc9e163eb4b90409cbc31a3d5e"
+  },
+  "scope": "Original chart, prospective protocol, release, comparison criteria, producer response and dated records replay against the host-selected digests. Local custody uses explicitly synthetic issuer identities and timestamps. The kernel checks recorded custody order and applicability; real signatures, physical joint datum, actual training exposure, scientific accuracy and installed release remain open.",
+  "sources": [
+    {
+      "bytes": 6884,
+      "path": "lean/GeoLean/Proof/OneStrataRegisteredChart.lean",
+      "sha256": "sha256:5cd471925f7603ad010029e25b1f8d8765d85d58c9f6fbb8648c3da6dae64d19"
+    },
+    {
+      "bytes": 18563,
+      "path": "lean/GeoLean/Proof/OneStrataAnchorOriginals.lean",
+      "sha256": "sha256:95b0ef04f6d03b6f3f26881288e70b506145143c4f42fdad9930140cbbb36173"
+    }
+  ],
+  "task": "GL-W48-USE01-CHANGE-06",
+  "verification": {
+    "build_diagnostics_sha256": "sha256:7b5f38d4116dc744da2d9427efc28e16776581e8c0c3fcf5d2ac781f9b9bf151",
+    "command": "lake --no-ansi build +GeoLean.Proof.OneStrataAnchorOriginals",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "environment_manifest": {
+      "bytes": 9399755,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/manifest.json",
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "fixture_generation_instructions": "Write the exact request, section and service from local-onestrata-use-scope.json to onestrata-use-originalRequest.json, onestrata-use-originalSection.json and onestrata-use-originalService.json in the parent of \"$FIXTURE\". Save fixture_generator as \"$FIXTURE/prepare.py\", execute with Python, and verify every generated original and run source against these pins.",
+    "fixture_generator": "from copy import deepcopy\nfrom decimal import Decimal\nfrom fractions import Fraction\nimport hashlib\nimport json\nfrom pathlib import Path\nimport re\n\nfolder = Path(__file__).parent\narchive = folder.parent\nraw_response = (archive / 'onestrata-use-originalSection.json').read_bytes()\nresponse = json.loads(raw_response, parse_float=Decimal)\nrequest = json.loads((archive / 'onestrata-use-originalRequest.json').read_bytes())\nmetadata = (archive / 'onestrata-use-originalService.json').read_bytes()\nroles = {}\nartifacts = {}\ndeclarations = []\nhash_table = {}\n\n\ndef digest(raw):\n    return 'sha256:' + hashlib.sha256(raw).hexdigest()\n\n\ndef encode(value):\n    replacer = lambda number: f'EXACT-{number:f}'\n    dump = json.dumps(value, sort_keys=True, separators=(',', ':'), default=replacer)\n    return re.sub(r'\"EXACT-(-?[0-9.]+)\"', r'\\1', dump).encode() + b'\\n'\n\n\ndef keep(name, value):\n    raw = value if isinstance(value, bytes) else encode(value)\n    pin = digest(raw)\n    if pin in hash_table:\n        return hash_table[pin]\n    filename = name + '.original'\n    (folder / filename).write_bytes(raw)\n    hash_table[pin] = name\n    artifacts[name] = dict(path=filename, bytes=len(raw), sha256=pin)\n    declarations.extend([f'def {name} := bytes (include_str \"{filename}\")', f'def {name}Pin := \"{pin}\"'])\n    return name\n\n\ndef pin(name):\n    return artifacts[name]['sha256']\n\n\ndef frac(value):\n    return Fraction(value)\n\n\ndef rational(value):\n    number = frac(value)\n    return f'{number.numerator}/{number.denominator}'\n\n\ndef lean_rat(value):\n    return '(' + rational(value) + ')'\n\n\ndef location(name, depth, side, family):\n    return dict(id=name, section='Measured-Chart', depth=rational(depth), side=side, family=family)\n\n\ndef dated(place, axis, observation, group):\n    return dict(format='scicert-joint-dated-control/1', location=place, axis=axis,\n                observation=list(map(rational, observation)), group=group)\n\n\nexternal = {}\nfor name in ['model', 'calibration', 'partition', 'method', 'producerProtocol', 'observerAttestation', 'authorityRoot',\n             'producerKey', 'observerKey', 'reviewerKey', 'custodianKey', 'foreignObserver', 'worksheetFirst', 'worksheetSecond']:\n    content = f'OneStrata GeoLean synthetic authority fixture {name}\\n'.encode()\n    external[name] = keep(name, content)\n\nmetaname = keep('metadata', metadata)\nregistration_report = keep('projectionReport', {'format': 'synthetic registration report identity', 'fixture': True})\nshared_family = 'lab-archive'\nobservation_first = [Decimal('252.06'), Decimal('252.14')]\nobservation_second = [1950 - 252_160_000, 1950 - 252_140_000]\nanchor_base = [(5, 'date-first', 'deeper', 'family-first', observation_first, 'calendar-Myr-BP1950', 'worksheetFirst'),\n               (10, 'date-second', 'unique', 'family-second', observation_second, 'year-CE', 'worksheetSecond')]\nbounds = dict(raw_tolerance_bp_years='50000/1', adjusted_tolerance_bp_years='50000/1',\n              maximum_reported_interval_width_bp_years='200000/1')\ntime_chart = dict(source_axis='Ma, larger is older', target_axis='calendar-year-BP1950', source_zero_bp_years='250/1')\ndepth_chart = dict(section='Measured-Chart', source_unit='centimetre', source_orientation='positive-up',\n                   source_datum='Producer-zero', target_axis='metre-positive-down', target_datum='Registered-zero',\n                   target_depth_at_source_zero_m='10/1')\nexpected_rows = []\n\n\ndef make_case(case, problem=None):\n    section = deepcopy(response)\n    section['positions'][4]['time_raw_ma'] = Decimal('252.2')\n    for index, *_ in anchor_base:\n        if not (problem == 'supplied_window' and index == 5):\n            section['positions'][index - 1]['time_window_valid'] = False\n    section['used_time_windows'] = sum(p['time_window_valid'] for p in section['positions'])\n    section_name = keep(case + 'Section', section)\n    section_request = keep(case + 'Request', {**request, 'section_sha256': pin(section_name)})\n    event_one = location('event-first', 1, 'unique', 'event-family-first')\n    event_two = location('event-second', 2, 'unique', 'event-family-second')\n    fit_family = 'family-first' if problem == 'fit_family' else 'fitted-family'\n    fit = keep(case + 'Fit', dated(location('date-fit', 0, 'unique', fit_family),\n                                   'calendar-year-BP1950', [252_000_000, 254_000_000], shared_family))\n    criterion = {name: bounds for _, name, *_ in anchor_base}\n    anchors = [dict(position=index, control=name, side=side) for index, name, side, *_ in anchor_base]\n    selected = {}\n    released = {}\n    refs = []\n    original_names = []\n    for index, name, side, family, observation, axis, worksheet in anchor_base:\n        position = section['positions'][index - 1]\n        chart_depth = 10 - frac(position['height']) / 100\n        depth = chart_depth + 1 if problem == 'wrong_depth' and index == 5 else chart_depth\n        observed_side = 'shallower' if problem == 'wrong_side' and index == 5 else side\n        original = keep(case + ('First' if index == 5 else 'Second'),\n                        dated(location(name, depth, observed_side, family), axis, observation, shared_family))\n        original_names += [original, external[worksheet]]\n        refs.append(dict(id=name, source=pin(original), role='withheld'))\n        selected[name] = dict(family=family, calibration_group=shared_family)\n        released[name] = dict(control_sha256=pin(original),\n                              worksheet_sha256=pin(external[worksheet]), collected_at=21)\n        if case == 'baseline':\n            calendar = lambda age: 250 + 1_000_000 * frac(age)\n            if axis == 'year-CE':\n                observed = [Fraction(1950 - high) for high in reversed(observation)]\n            else:\n                observed = [1_000_000 * frac(bound) for bound in observation]\n            raw_calendar = calendar(position['time_raw_ma'])\n            adjusted_calendar = calendar(position['time_mono_ma'])\n            low_calendar = calendar(position['time_mono_lower_ma'])\n            high_calendar = calendar(position['time_mono_upper_ma'])\n            error = lambda point: (max(0, observed[0] - point, point - observed[1]),\n                                   max(abs(observed[0] - point), abs(point - observed[1])))\n            raw_error, adjusted_error = error(raw_calendar), error(adjusted_calendar)\n            decision = lambda err: 'within' if err[1] <= 50_000 else ('outside' if err[0] > 50_000 else 'unresolved')\n            relationship = ('disjoint' if high_calendar < observed[0] or observed[1] < low_calendar\n                            else 'encloses' if low_calendar <= observed[0] and observed[1] <= high_calendar\n                            else 'overlaps')\n            expected_rows.append((name, pin(original), pin(external[worksheet]), family, shared_family, side,\n                                  chart_depth, raw_calendar, adjusted_calendar, *observed, *raw_error, *adjusted_error,\n                                  high_calendar - low_calendar, decision(raw_error), decision(adjusted_error),\n                                  relationship, high_calendar - low_calendar <= 200_000))\n    nonwithheld = {'date-fit': dict(source=pin(fit), role='fit')}\n    chronology = dict(format='scicert-joint-chronology-request/1', request_id='case-2026',\n                      model=pin(external['model']), calibration=pin(external['calibration']),\n                      controls=[dict(id='date-fit', **nonwithheld['date-fit']), *refs],\n                      events=[event_one, event_two], contrasts=[dict(id='event-lag', left='event-first', right='event-second')])\n    chrono = keep(case + 'Chronology', chronology)\n    scope = dict(time_registration=time_chart, depth_registration=depth_chart, anchors=anchors)\n    reg = keep(case + 'Registration', dict(format='scicert-onestrata-registered-anchors/1', section=pin(section_name),\n               metadata=pin(metaname), section_request=pin(section_request), chronology=pin(chrono), **scope))\n    comp = keep(case + 'Comparison', dict(format='scicert-onestrata-anchor-comparison-request/1', registration_sha256=pin(reg),\n                registration_report_sha256=pin(registration_report), criteria=criterion))\n    protocol = keep(case + 'Protocol', dict(format='scicert-onestrata-anchor-protocol/1', profile_id=request['profile_id'],\n                    release_id=request['release_id'], producer_protocol_sha256=pin(external['producerProtocol']),\n                    **scope, criteria=criterion, selected_controls=selected, nonwithheld_controls=nonwithheld,\n                    model_sha256=chronology['model'], calibration_sha256=chronology['calibration'],\n                    events=chronology['events'], contrasts=chronology['contrasts'], source_partition_sha256=pin(external['partition']),\n                    dating_method_sha256=pin(external['method']), domain_reviewer='reviewer', measurement_custodian='custodian'))\n    observer = 'foreignObserver' if problem == 'foreign_observer' else 'observerAttestation'\n    release = keep(case + 'Release', dict(format='scicert-onestrata-anchor-release/1', protocol_sha256=pin(protocol),\n                   section_sha256=pin(section_name), producer_observer_attestation_sha256=pin(external[observer]), controls=released))\n    roles[case] = dict(section=section_name, request=section_request, forecast=[external['partition'], external['method'], fit],\n                       dated=original_names, reg=reg, comp=comp, proto=protocol, rel=release, chrono=chrono)\n\n\nfor name, problem in [('baseline', None), ('depthFault', 'wrong_depth'), ('sideFault', 'wrong_side'),\n                      ('fitFamilyFault', 'fit_family'), ('windowFault', 'supplied_window'),\n                      ('observerFault', 'foreign_observer')]:\n    make_case(name, problem)\n\nassert expected_rows[0][-4:-1] == ('outside', 'within', 'encloses')\nassert expected_rows[1][9:11] == (252_140_000, 252_160_000)\nassert expected_rows[1][-2] == 'overlaps'\nscript = [\n    'import GeoLean.Proof.OneStrataAnchorOriginals',\n    'open GeoLean.Proof.OneStrataAnchorOriginals GeoLean.Proof.OneStrataRegisteredChart',\n    'def bytes (text : String) := text.toUTF8.data.toList',\n    'def limits : GeoLean.Wire.Limits := \u27e84194304, 32, 120000, 4096\u27e9',\n    *declarations,\n]\nscript += [\n    'def hashBytes (raw : List UInt8) : String :=',\n    '  (([' + ', '.join(f'({name}, {name}Pin)' for name in artifacts) +\n    '].find? fun row => row.1 == raw).map Prod.snd).getD \"\"',\n    'def reader (roster : List (String \u00d7 List UInt8)) (pin : String) := roster.lookup pin',\n    'def checkSection (requested : String) (request sectionRaw : List UInt8) :=',\n    f'  GeoLean.Proof.OneStrataUseSource.bind hashBytes requested request sectionRaw {metaname} limits',\n    'def support (pin : String) (request sectionRaw : List UInt8) (permit : Admission) (originals : Originals)',\n    '    (forecast : String \u2192 Option (List UInt8)) := do',\n    '  let checked \u2190 checkSection pin request sectionRaw',\n    '  allowedDatedOriginals checked permit originals forecast',\n    'def sideCode : ContactSide \u2192 Nat | .unique => 0 | .shallower => 1 | .deeper => 2',\n    'def errorCode : GeoLean.Proof.OneStrataAnchorScore.ToleranceDecision \u2192 Nat',\n    '  | .within => 0 | .outside => 1 | .unresolved => 2',\n    'def relationCode : GeoLean.Proof.OneStrataAnchorScore.IntervalRelationship \u2192 Nat',\n    '  | .disjoint => 0 | .overlaps => 1 | .encloses => 2',\n    'def run (pin : String) (request sectionRaw : List UInt8) (permit : Admission) (originals : Originals)',\n    '    (forecast dated : String \u2192 Option (List UInt8)) := do',\n    '  let checked \u2190 checkSection pin request sectionRaw',\n    '  let reviewed \u2190 compareOriginals checked permit originals forecast dated',\n    '  return reviewed.comparisons.map fun (row : Comparison) =>',\n    '    let answer := row.result',\n    '    ((row.control, row.controlDigest, row.worksheetDigest, row.family, row.calibrationGroup),',\n    '      (sideCode row.side, row.depth, row.calendar.rawAge, row.calendar.adjustedAge),',\n    '      (row.observed.lower, row.observed.upper),',\n    '      (answer.rawError.lower, answer.rawError.upper, answer.adjustedError.lower, answer.adjustedError.upper),',\n    '      (answer.reportedWidth, errorCode answer.rawDecision, errorCode answer.adjustedDecision, relationCode answer.relationship, answer.withinWidth))',\n]\n\nfor case, record in roles.items():\n    reg, comp, proto, rel, chrono, req, sec = [record[field] for field in ('reg', 'comp', 'proto', 'rel', 'chrono', 'request', 'section')]\n    script.append(f'def {case}Originals : Originals := \u27e8{reg}, {registration_report}, {comp}, {proto}, {rel}, {chrono}\u27e9')\n    script.append(f'def {case}Permit : Admission := \u27e8{reg}Pin, {registration_report}Pin, {comp}Pin, {proto}Pin, {rel}Pin,'\n                  f' producerProtocolPin, observerAttestationPin, {req}Pin, {sec}Pin, {metaname}Pin, authorityRootPin,'\n                  ' \u27e8\"producer\", producerKeyPin\u27e9, \u27e8\"observer\", observerKeyPin\u27e9, \u27e8\"reviewer\", reviewerKeyPin\u27e9,'\n                  ' \u27e8\"custodian\", custodianKeyPin\u27e9, 30, 40, 55, 65, 70, [], [], []\u27e9')\n    script.append(f'def {case}Support := support {req}Pin {req} {sec}')\n    script.append(f'def {case}Run := run {req}Pin {req} {sec}')\n    for role in ('forecast', 'dated'):\n        mapping = ', '.join(f'({name}Pin, {name})' for name in record[role])\n        script.append(f'def {case}{role.capitalize()} := reader [{mapping}]')\n\nstaged = roles['baseline']['dated']\nexpected_permits = f'[({staged[0]}Pin, {staged[1]}Pin), ({staged[2]}Pin, {staged[3]}Pin)]'\nscript.append(f'#guard baselineSupport baselinePermit baselineOriginals baselineForecast == some {expected_permits}')\nprojection = []\nfor row in expected_rows:\n    values = [json.dumps(item) for item in row[:5]] + [str(['unique', 'shallower', 'deeper'].index(row[5]))]\n    values += [lean_rat(item) for item in row[6:16]] + [str(['within', 'outside', 'unresolved'].index(item)) for item in row[16:18]]\n    values += [str(['disjoint', 'overlaps', 'encloses'].index(row[18])), str(row[19]).lower()]\n    groups = [values[:5], values[5:9], values[9:11], values[11:15], values[15:]]\n    projection.append('(' + ', '.join('(' + ', '.join(group) + ')' for group in groups) + ')')\nscript.append('#guard baselineRun baselinePermit baselineOriginals baselineForecast baselineDated == some [\\n  '\n              + ',\\n  '.join(projection) + ']')\nrefusals = {\n    'late adoption': 'baselineSupport { baselinePermit with protocolAt := 40 } baselineOriginals baselineForecast',\n    'release before producer attestation': 'baselineSupport { baselinePermit with releaseAt := 55 } baselineOriginals baselineForecast',\n    'shared reviewer and custodian key': 'baselineSupport { baselinePermit with custodian := \u27e8\"custodian\", reviewerKeyPin\u27e9 } baselineOriginals baselineForecast',\n    'withdrawn comparison original': 'baselineSupport { baselinePermit with restrictedDigests := [baselineComparisonPin] } baselineOriginals baselineForecast',\n    'exposed family': 'baselineSupport { baselinePermit with exposedFamilies := [\"family-first\"] } baselineOriginals baselineForecast',\n    'exposed worksheet': f'baselineSupport {{ baselinePermit with exposedDigests := [{staged[1]}Pin] }} baselineOriginals baselineForecast',\n    'missing forecast partition': 'baselineSupport baselinePermit baselineOriginals (fun _ => none)',\n    'different original protocol': 'baselineSupport baselinePermit { baselineOriginals with protocol := observerAttestation } baselineForecast',\n    'different original observation attestation': 'observerFaultSupport observerFaultPermit observerFaultOriginals observerFaultForecast',\n    'fitting-family alias in exact original fit file': 'fitFamilyFaultSupport fitFamilyFaultPermit fitFamilyFaultOriginals fitFamilyFaultForecast',\n    'supplied time-window on selected row': 'windowFaultSupport windowFaultPermit windowFaultOriginals windowFaultForecast',\n    'registered depth mismatch': 'depthFaultRun depthFaultPermit depthFaultOriginals depthFaultForecast depthFaultDated',\n    'wrong contact side': 'sideFaultRun sideFaultPermit sideFaultOriginals sideFaultForecast sideFaultDated',\n    'changed dating original digest': f'baselineRun baselinePermit baselineOriginals baselineForecast (fun requested => if requested == {staged[0]}Pin then some {staged[2]} else baselineDated requested)',\n    'missing dated worksheet': f'baselineRun baselinePermit baselineOriginals baselineForecast (fun requested => if requested == {staged[1]}Pin then none else baselineDated requested)',\n}\nfor expression in refusals.values():\n    script.append(f'#guard ({expression}).isNone')\n\ntheorems = [\n    'GeoLean.Proof.OneStrataAnchorOriginals.CheckedAnchors.original_roots',\n    'GeoLean.Proof.OneStrataAnchorOriginals.compareOriginals_requires_permit',\n    'GeoLean.Proof.OneStrataRegisteredChart.Chart.calendarAge_order',\n    'GeoLean.Proof.OneStrataRegisteredChart.Chart.calendarWidth',\n    'GeoLean.Proof.OneStrataRegisteredChart.calendarInterval_ce',\n    'GeoLean.Proof.OneStrataAnchorScore.score_error_bounds',\n]\nscript += ['#print axioms ' + name for name in theorems]\n(folder / 'OneStrataAnchorOriginalsCheck.lean').write_text('\\n'.join(script) + '\\n')\n(folder / 'inventory.json').write_text(json.dumps({\n    'originals': artifacts,\n    'cases': roles,\n    'selected_preflight_read_set': [pin(name) for name in staged],\n    'exact_projections': expected_rows,\n    'refusals': list(refusals),\n    'theorems': theorems,\n}, default=rational, sort_keys=True, indent=2) + '\\n')\n",
+    "fixture_generator_sha256": "sha256:31f35ff248fff78d1c2eb6af5e5171785f839db11b7af73fe35bc16cf58f94cd",
+    "fixture_object_sha256": "sha256:4029719d0d31f5348d0b6452c80aac7654b0794f4431656438c4f816774dadf5",
+    "guards_passed": 17,
+    "named_axioms": {
+      "GeoLean.Proof.OneStrataAnchorOriginals.CheckedAnchors.original_roots": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Proof.OneStrataAnchorOriginals.compareOriginals_requires_permit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Proof.OneStrataAnchorScore.score_error_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Proof.OneStrataRegisteredChart.Chart.calendarAge_order": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Proof.OneStrataRegisteredChart.Chart.calendarWidth": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Proof.OneStrataRegisteredChart.calendarInterval_ce": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "owned_object_sha256": {
+      "OneStrataAnchorOriginals": "sha256:8975b1dda38152481978acfd07e6278cad954c2e9326f1a0f595922962244421",
+      "OneStrataRegisteredChart": "sha256:a2c0fd3a9bea6ea88542096f0e8614db370fa676176836f776e3d8529d181a4c"
+    },
+    "raw_run_source": "import GeoLean.Proof.OneStrataAnchorOriginals\nopen GeoLean.Proof.OneStrataAnchorOriginals GeoLean.Proof.OneStrataRegisteredChart\ndef bytes (text : String) := text.toUTF8.data.toList\ndef limits : GeoLean.Wire.Limits := \u27e84194304, 32, 120000, 4096\u27e9\ndef model := bytes (include_str \"model.original\")\ndef modelPin := \"sha256:8ce1910a4a933da17919d18c511795a30d1406180e440168ec0399225dd502cf\"\ndef calibration := bytes (include_str \"calibration.original\")\ndef calibrationPin := \"sha256:cc1cfbe7bd0b27a7c37b26c4241ace541a9c1734139f473ca2ecc14096da3b6c\"\ndef partition := bytes (include_str \"partition.original\")\ndef partitionPin := \"sha256:f5c6b006c6ada5a793aabb27fc189fd0cc55305c3e031c9ef1cde38cb5b48a19\"\ndef method := bytes (include_str \"method.original\")\ndef methodPin := \"sha256:5275a2a9d1c006ca834a6383094ccc29970be905f9952a7851342791ef62bb55\"\ndef producerProtocol := bytes (include_str \"producerProtocol.original\")\ndef producerProtocolPin := \"sha256:48672caac0db6a2945de2ff3988849749f97eba3040845aee67f1762f6d0b5c0\"\ndef observerAttestation := bytes (include_str \"observerAttestation.original\")\ndef observerAttestationPin := \"sha256:7140ea25c6557758b1b26eb6cf0317a8dc761aebd81e8f747d7cb7b6270b2b4f\"\ndef authorityRoot := bytes (include_str \"authorityRoot.original\")\ndef authorityRootPin := \"sha256:68468ec11a406baeab7879648efa0ee019d8dc81e718103cc3b51370d33cc0ce\"\ndef producerKey := bytes (include_str \"producerKey.original\")\ndef producerKeyPin := \"sha256:72c04b6eb2e11da1ef6ac8230de44eef616cdf9845efb1315e20f73222958658\"\ndef observerKey := bytes (include_str \"observerKey.original\")\ndef observerKeyPin := \"sha256:712fceddb9a11a4f83cb9da44e077a995f5df96cfea0e7f5aaf9c2522fd967dd\"\ndef reviewerKey := bytes (include_str \"reviewerKey.original\")\ndef reviewerKeyPin := \"sha256:36bd9b5abc477328574c0b136821aa0e61862a3440ce9c0e37582ec48a470674\"\ndef custodianKey := bytes (include_str \"custodianKey.original\")\ndef custodianKeyPin := \"sha256:e3690560f6a574ca467e7eaae686979578a66aca57b6b9a9d2c67b671825a2e5\"\ndef foreignObserver := bytes (include_str \"foreignObserver.original\")\ndef foreignObserverPin := \"sha256:9925228c90afa39ba842edbb815137d46a9261ad9d5bdabec6ca896fad1ef6ed\"\ndef worksheetFirst := bytes (include_str \"worksheetFirst.original\")\ndef worksheetFirstPin := \"sha256:98f0348296af112e721129c7717eea72dddd60f5a7095e089c3edaf88be8056e\"\ndef worksheetSecond := bytes (include_str \"worksheetSecond.original\")\ndef worksheetSecondPin := \"sha256:7195ef378c58a60ebe390dbd24472e6208e88430f16527a31180baa8d097f888\"\ndef metadata := bytes (include_str \"metadata.original\")\ndef metadataPin := \"sha256:1054092830a3f7ac248b8ac4f6023044cb845174e800612809a0b211efe0dde5\"\ndef projectionReport := bytes (include_str \"projectionReport.original\")\ndef projectionReportPin := \"sha256:54534a519fbf337b05528340d6ad0dc46e3269db8bb60d029eb2e7a5d31508be\"\ndef baselineSection := bytes (include_str \"baselineSection.original\")\ndef baselineSectionPin := \"sha256:01bcea4afbb7d1f834358bd81526a13bf445a6cb26e9b7951e755d5ae64faf2b\"\ndef baselineRequest := bytes (include_str \"baselineRequest.original\")\ndef baselineRequestPin := \"sha256:648535120da066c49bb666b881abefef36fd0b20c9f749c2904cd325f0e9ab90\"\ndef baselineFit := bytes (include_str \"baselineFit.original\")\ndef baselineFitPin := \"sha256:250ff946cdfff4be7d33ae1e08d8a499ed9954e88f1e6108b49a480aed3ec129\"\ndef baselineFirst := bytes (include_str \"baselineFirst.original\")\ndef baselineFirstPin := \"sha256:4adcde7facb99aea884ad8bb1352acce51c5bcecf38fc34a2c4f597cf7421b61\"\ndef baselineSecond := bytes (include_str \"baselineSecond.original\")\ndef baselineSecondPin := \"sha256:f8dfc151c303c2e8bd84642d9c4f76c3b3039bcfef5ecb67ba533fb1aae69178\"\ndef baselineChronology := bytes (include_str \"baselineChronology.original\")\ndef baselineChronologyPin := \"sha256:0a6518ad162b9541e6ece27bc5d6daf3ac0581c7cf50f57c01c40794ca2fd372\"\ndef baselineRegistration := bytes (include_str \"baselineRegistration.original\")\ndef baselineRegistrationPin := \"sha256:c2a3207103ab79cad6849bd1ac447d90a69701e24f1a033f019ab02aceb36041\"\ndef baselineComparison := bytes (include_str \"baselineComparison.original\")\ndef baselineComparisonPin := \"sha256:98bf73fd2697e6d5279544d79b89024ac50b42fe686bcf19b53eea6a597ddf8c\"\ndef baselineProtocol := bytes (include_str \"baselineProtocol.original\")\ndef baselineProtocolPin := \"sha256:740575c1d2ed3bf1ede7fb36a58c9783655a6a61492594595d044359b489b31a\"\ndef baselineRelease := bytes (include_str \"baselineRelease.original\")\ndef baselineReleasePin := \"sha256:e5a6ed7c47f93309deac6afd83b01241fb3801a04e1e36b3034173937b470226\"\ndef depthFaultFirst := bytes (include_str \"depthFaultFirst.original\")\ndef depthFaultFirstPin := \"sha256:b14e83ef9713171983fcaca6b7ee2431cde0e7caf0ec20bfaddf54243c565321\"\ndef depthFaultChronology := bytes (include_str \"depthFaultChronology.original\")\ndef depthFaultChronologyPin := \"sha256:fc4e5ce24d98b16fa7fce22a16d4dbce38981b35af41edd3e5f95249dd8c3a33\"\ndef depthFaultRegistration := bytes (include_str \"depthFaultRegistration.original\")\ndef depthFaultRegistrationPin := \"sha256:937d9f4d5c9ee75455be3ef42b5a43ff88bfbf1aaddf3578545ad95ec753c230\"\ndef depthFaultComparison := bytes (include_str \"depthFaultComparison.original\")\ndef depthFaultComparisonPin := \"sha256:988accb8288f0e14a1e92272d01239d572fa89b8618a846eac9d047bb52c7e90\"\ndef depthFaultRelease := bytes (include_str \"depthFaultRelease.original\")\ndef depthFaultReleasePin := \"sha256:e1a03273a1110d12a5979af9952d93ee386f36b2b5dc9fe3572f0da81ac50237\"\ndef sideFaultFirst := bytes (include_str \"sideFaultFirst.original\")\ndef sideFaultFirstPin := \"sha256:c5487dd40d47bfb18e9bdf59ce1b346ebe4f5d9d6ca43a0df0f04f7583748f43\"\ndef sideFaultChronology := bytes (include_str \"sideFaultChronology.original\")\ndef sideFaultChronologyPin := \"sha256:e60a9b7ea04656c897dbc4f2347880c90f8efc8fbd488bcc891abbc144a6b82e\"\ndef sideFaultRegistration := bytes (include_str \"sideFaultRegistration.original\")\ndef sideFaultRegistrationPin := \"sha256:83f2f61d6f6d8956e4a91087ebc6c8df44cbe921c79dcf88c9f50886700cd560\"\ndef sideFaultComparison := bytes (include_str \"sideFaultComparison.original\")\ndef sideFaultComparisonPin := \"sha256:ab5a99ccf1a8cfc3c4383cccabe4feb5dd7aabdb3a1350ce65040515fd5445cd\"\ndef sideFaultRelease := bytes (include_str \"sideFaultRelease.original\")\ndef sideFaultReleasePin := \"sha256:48759036dea259dbb486ee3c7598a60cc84982a6051ebbda57da1c5af787ae9d\"\ndef fitFamilyFaultFit := bytes (include_str \"fitFamilyFaultFit.original\")\ndef fitFamilyFaultFitPin := \"sha256:08b32e18160dfc8b98bc43814f238271e9924b533cfeecd4924ae7f0cfd5623d\"\ndef fitFamilyFaultChronology := bytes (include_str \"fitFamilyFaultChronology.original\")\ndef fitFamilyFaultChronologyPin := \"sha256:7734d7d3fcebcf425c7bb7e1102ea26c61d7c1ccd9a57d9df60034e227b41f42\"\ndef fitFamilyFaultRegistration := bytes (include_str \"fitFamilyFaultRegistration.original\")\ndef fitFamilyFaultRegistrationPin := \"sha256:5672ccfab9ce98b140dae1f3c425ef7fd5572c5fba4b6824107969582c6ac166\"\ndef fitFamilyFaultComparison := bytes (include_str \"fitFamilyFaultComparison.original\")\ndef fitFamilyFaultComparisonPin := \"sha256:c7f8a3a23ea8f06c238fcd30f95f35cdae87bc8f412ee050c3511974401ff36e\"\ndef fitFamilyFaultProtocol := bytes (include_str \"fitFamilyFaultProtocol.original\")\ndef fitFamilyFaultProtocolPin := \"sha256:aadf46635234a3eeab7af8029a15f9abea50952c5eca06953fda30c357e28bc9\"\ndef fitFamilyFaultRelease := bytes (include_str \"fitFamilyFaultRelease.original\")\ndef fitFamilyFaultReleasePin := \"sha256:33592f57684d635cfe6b1123fd22386782a1a3864c25fcade98b94aba133c01a\"\ndef windowFaultSection := bytes (include_str \"windowFaultSection.original\")\ndef windowFaultSectionPin := \"sha256:d4c8d1dc8fb0b7eb3ee8123f8f730d4a589e4ec0859bdfa0a983130426ce8a5d\"\ndef windowFaultRequest := bytes (include_str \"windowFaultRequest.original\")\ndef windowFaultRequestPin := \"sha256:7c95d742c4baca7c9d05ba6beaecf8a6eb3c055cfc505a9c32c18053fbcc1450\"\ndef windowFaultRegistration := bytes (include_str \"windowFaultRegistration.original\")\ndef windowFaultRegistrationPin := \"sha256:5b14b64bf0bd572187a773557fa66b270d3991dbd20a440f0cbf79849c6a33e0\"\ndef windowFaultComparison := bytes (include_str \"windowFaultComparison.original\")\ndef windowFaultComparisonPin := \"sha256:205b4400c2534ae63ce4b01fc66a44a33017f4af24210a8c755da998556b2ed0\"\ndef windowFaultRelease := bytes (include_str \"windowFaultRelease.original\")\ndef windowFaultReleasePin := \"sha256:5ac13be67e97138681a18bfbeb06b359cae7552f7884796aadd051612ed60c53\"\ndef observerFaultRelease := bytes (include_str \"observerFaultRelease.original\")\ndef observerFaultReleasePin := \"sha256:8141429547b8a5f7f66f531919b0f52dabdcd732d913a6abbb8229e6b7504d7c\"\ndef hashBytes (raw : List UInt8) : String :=\n  (([(model, modelPin), (calibration, calibrationPin), (partition, partitionPin), (method, methodPin), (producerProtocol, producerProtocolPin), (observerAttestation, observerAttestationPin), (authorityRoot, authorityRootPin), (producerKey, producerKeyPin), (observerKey, observerKeyPin), (reviewerKey, reviewerKeyPin), (custodianKey, custodianKeyPin), (foreignObserver, foreignObserverPin), (worksheetFirst, worksheetFirstPin), (worksheetSecond, worksheetSecondPin), (metadata, metadataPin), (projectionReport, projectionReportPin), (baselineSection, baselineSectionPin), (baselineRequest, baselineRequestPin), (baselineFit, baselineFitPin), (baselineFirst, baselineFirstPin), (baselineSecond, baselineSecondPin), (baselineChronology, baselineChronologyPin), (baselineRegistration, baselineRegistrationPin), (baselineComparison, baselineComparisonPin), (baselineProtocol, baselineProtocolPin), (baselineRelease, baselineReleasePin), (depthFaultFirst, depthFaultFirstPin), (depthFaultChronology, depthFaultChronologyPin), (depthFaultRegistration, depthFaultRegistrationPin), (depthFaultComparison, depthFaultComparisonPin), (depthFaultRelease, depthFaultReleasePin), (sideFaultFirst, sideFaultFirstPin), (sideFaultChronology, sideFaultChronologyPin), (sideFaultRegistration, sideFaultRegistrationPin), (sideFaultComparison, sideFaultComparisonPin), (sideFaultRelease, sideFaultReleasePin), (fitFamilyFaultFit, fitFamilyFaultFitPin), (fitFamilyFaultChronology, fitFamilyFaultChronologyPin), (fitFamilyFaultRegistration, fitFamilyFaultRegistrationPin), (fitFamilyFaultComparison, fitFamilyFaultComparisonPin), (fitFamilyFaultProtocol, fitFamilyFaultProtocolPin), (fitFamilyFaultRelease, fitFamilyFaultReleasePin), (windowFaultSection, windowFaultSectionPin), (windowFaultRequest, windowFaultRequestPin), (windowFaultRegistration, windowFaultRegistrationPin), (windowFaultComparison, windowFaultComparisonPin), (windowFaultRelease, windowFaultReleasePin), (observerFaultRelease, observerFaultReleasePin)].find? fun row => row.1 == raw).map Prod.snd).getD \"\"\ndef reader (roster : List (String \u00d7 List UInt8)) (pin : String) := roster.lookup pin\ndef checkSection (requested : String) (request sectionRaw : List UInt8) :=\n  GeoLean.Proof.OneStrataUseSource.bind hashBytes requested request sectionRaw metadata limits\ndef support (pin : String) (request sectionRaw : List UInt8) (permit : Admission) (originals : Originals)\n    (forecast : String \u2192 Option (List UInt8)) := do\n  let checked \u2190 checkSection pin request sectionRaw\n  allowedDatedOriginals checked permit originals forecast\ndef sideCode : ContactSide \u2192 Nat | .unique => 0 | .shallower => 1 | .deeper => 2\ndef errorCode : GeoLean.Proof.OneStrataAnchorScore.ToleranceDecision \u2192 Nat\n  | .within => 0 | .outside => 1 | .unresolved => 2\ndef relationCode : GeoLean.Proof.OneStrataAnchorScore.IntervalRelationship \u2192 Nat\n  | .disjoint => 0 | .overlaps => 1 | .encloses => 2\ndef run (pin : String) (request sectionRaw : List UInt8) (permit : Admission) (originals : Originals)\n    (forecast dated : String \u2192 Option (List UInt8)) := do\n  let checked \u2190 checkSection pin request sectionRaw\n  let reviewed \u2190 compareOriginals checked permit originals forecast dated\n  return reviewed.comparisons.map fun (row : Comparison) =>\n    let answer := row.result\n    ((row.control, row.controlDigest, row.worksheetDigest, row.family, row.calibrationGroup),\n      (sideCode row.side, row.depth, row.calendar.rawAge, row.calendar.adjustedAge),\n      (row.observed.lower, row.observed.upper),\n      (answer.rawError.lower, answer.rawError.upper, answer.adjustedError.lower, answer.adjustedError.upper),\n      (answer.reportedWidth, errorCode answer.rawDecision, errorCode answer.adjustedDecision, relationCode answer.relationship, answer.withinWidth))\ndef baselineOriginals : Originals := \u27e8baselineRegistration, projectionReport, baselineComparison, baselineProtocol, baselineRelease, baselineChronology\u27e9\ndef baselinePermit : Admission := \u27e8baselineRegistrationPin, projectionReportPin, baselineComparisonPin, baselineProtocolPin, baselineReleasePin, producerProtocolPin, observerAttestationPin, baselineRequestPin, baselineSectionPin, metadataPin, authorityRootPin, \u27e8\"producer\", producerKeyPin\u27e9, \u27e8\"observer\", observerKeyPin\u27e9, \u27e8\"reviewer\", reviewerKeyPin\u27e9, \u27e8\"custodian\", custodianKeyPin\u27e9, 30, 40, 55, 65, 70, [], [], []\u27e9\ndef baselineSupport := support baselineRequestPin baselineRequest baselineSection\ndef baselineRun := run baselineRequestPin baselineRequest baselineSection\ndef baselineForecast := reader [(partitionPin, partition), (methodPin, method), (baselineFitPin, baselineFit)]\ndef baselineDated := reader [(baselineFirstPin, baselineFirst), (worksheetFirstPin, worksheetFirst), (baselineSecondPin, baselineSecond), (worksheetSecondPin, worksheetSecond)]\ndef depthFaultOriginals : Originals := \u27e8depthFaultRegistration, projectionReport, depthFaultComparison, baselineProtocol, depthFaultRelease, depthFaultChronology\u27e9\ndef depthFaultPermit : Admission := \u27e8depthFaultRegistrationPin, projectionReportPin, depthFaultComparisonPin, baselineProtocolPin, depthFaultReleasePin, producerProtocolPin, observerAttestationPin, baselineRequestPin, baselineSectionPin, metadataPin, authorityRootPin, \u27e8\"producer\", producerKeyPin\u27e9, \u27e8\"observer\", observerKeyPin\u27e9, \u27e8\"reviewer\", reviewerKeyPin\u27e9, \u27e8\"custodian\", custodianKeyPin\u27e9, 30, 40, 55, 65, 70, [], [], []\u27e9\ndef depthFaultSupport := support baselineRequestPin baselineRequest baselineSection\ndef depthFaultRun := run baselineRequestPin baselineRequest baselineSection\ndef depthFaultForecast := reader [(partitionPin, partition), (methodPin, method), (baselineFitPin, baselineFit)]\ndef depthFaultDated := reader [(depthFaultFirstPin, depthFaultFirst), (worksheetFirstPin, worksheetFirst), (baselineSecondPin, baselineSecond), (worksheetSecondPin, worksheetSecond)]\ndef sideFaultOriginals : Originals := \u27e8sideFaultRegistration, projectionReport, sideFaultComparison, baselineProtocol, sideFaultRelease, sideFaultChronology\u27e9\ndef sideFaultPermit : Admission := \u27e8sideFaultRegistrationPin, projectionReportPin, sideFaultComparisonPin, baselineProtocolPin, sideFaultReleasePin, producerProtocolPin, observerAttestationPin, baselineRequestPin, baselineSectionPin, metadataPin, authorityRootPin, \u27e8\"producer\", producerKeyPin\u27e9, \u27e8\"observer\", observerKeyPin\u27e9, \u27e8\"reviewer\", reviewerKeyPin\u27e9, \u27e8\"custodian\", custodianKeyPin\u27e9, 30, 40, 55, 65, 70, [], [], []\u27e9\ndef sideFaultSupport := support baselineRequestPin baselineRequest baselineSection\ndef sideFaultRun := run baselineRequestPin baselineRequest baselineSection\ndef sideFaultForecast := reader [(partitionPin, partition), (methodPin, method), (baselineFitPin, baselineFit)]\ndef sideFaultDated := reader [(sideFaultFirstPin, sideFaultFirst), (worksheetFirstPin, worksheetFirst), (baselineSecondPin, baselineSecond), (worksheetSecondPin, worksheetSecond)]\ndef fitFamilyFaultOriginals : Originals := \u27e8fitFamilyFaultRegistration, projectionReport, fitFamilyFaultComparison, fitFamilyFaultProtocol, fitFamilyFaultRelease, fitFamilyFaultChronology\u27e9\ndef fitFamilyFaultPermit : Admission := \u27e8fitFamilyFaultRegistrationPin, projectionReportPin, fitFamilyFaultComparisonPin, fitFamilyFaultProtocolPin, fitFamilyFaultReleasePin, producerProtocolPin, observerAttestationPin, baselineRequestPin, baselineSectionPin, metadataPin, authorityRootPin, \u27e8\"producer\", producerKeyPin\u27e9, \u27e8\"observer\", observerKeyPin\u27e9, \u27e8\"reviewer\", reviewerKeyPin\u27e9, \u27e8\"custodian\", custodianKeyPin\u27e9, 30, 40, 55, 65, 70, [], [], []\u27e9\ndef fitFamilyFaultSupport := support baselineRequestPin baselineRequest baselineSection\ndef fitFamilyFaultRun := run baselineRequestPin baselineRequest baselineSection\ndef fitFamilyFaultForecast := reader [(partitionPin, partition), (methodPin, method), (fitFamilyFaultFitPin, fitFamilyFaultFit)]\ndef fitFamilyFaultDated := reader [(baselineFirstPin, baselineFirst), (worksheetFirstPin, worksheetFirst), (baselineSecondPin, baselineSecond), (worksheetSecondPin, worksheetSecond)]\ndef windowFaultOriginals : Originals := \u27e8windowFaultRegistration, projectionReport, windowFaultComparison, baselineProtocol, windowFaultRelease, baselineChronology\u27e9\ndef windowFaultPermit : Admission := \u27e8windowFaultRegistrationPin, projectionReportPin, windowFaultComparisonPin, baselineProtocolPin, windowFaultReleasePin, producerProtocolPin, observerAttestationPin, windowFaultRequestPin, windowFaultSectionPin, metadataPin, authorityRootPin, \u27e8\"producer\", producerKeyPin\u27e9, \u27e8\"observer\", observerKeyPin\u27e9, \u27e8\"reviewer\", reviewerKeyPin\u27e9, \u27e8\"custodian\", custodianKeyPin\u27e9, 30, 40, 55, 65, 70, [], [], []\u27e9\ndef windowFaultSupport := support windowFaultRequestPin windowFaultRequest windowFaultSection\ndef windowFaultRun := run windowFaultRequestPin windowFaultRequest windowFaultSection\ndef windowFaultForecast := reader [(partitionPin, partition), (methodPin, method), (baselineFitPin, baselineFit)]\ndef windowFaultDated := reader [(baselineFirstPin, baselineFirst), (worksheetFirstPin, worksheetFirst), (baselineSecondPin, baselineSecond), (worksheetSecondPin, worksheetSecond)]\ndef observerFaultOriginals : Originals := \u27e8baselineRegistration, projectionReport, baselineComparison, baselineProtocol, observerFaultRelease, baselineChronology\u27e9\ndef observerFaultPermit : Admission := \u27e8baselineRegistrationPin, projectionReportPin, baselineComparisonPin, baselineProtocolPin, observerFaultReleasePin, producerProtocolPin, observerAttestationPin, baselineRequestPin, baselineSectionPin, metadataPin, authorityRootPin, \u27e8\"producer\", producerKeyPin\u27e9, \u27e8\"observer\", observerKeyPin\u27e9, \u27e8\"reviewer\", reviewerKeyPin\u27e9, \u27e8\"custodian\", custodianKeyPin\u27e9, 30, 40, 55, 65, 70, [], [], []\u27e9\ndef observerFaultSupport := support baselineRequestPin baselineRequest baselineSection\ndef observerFaultRun := run baselineRequestPin baselineRequest baselineSection\ndef observerFaultForecast := reader [(partitionPin, partition), (methodPin, method), (baselineFitPin, baselineFit)]\ndef observerFaultDated := reader [(baselineFirstPin, baselineFirst), (worksheetFirstPin, worksheetFirst), (baselineSecondPin, baselineSecond), (worksheetSecondPin, worksheetSecond)]\n#guard baselineSupport baselinePermit baselineOriginals baselineForecast == some [(baselineFirstPin, worksheetFirstPin), (baselineSecondPin, worksheetSecondPin)]\n#guard baselineRun baselinePermit baselineOriginals baselineForecast baselineDated == some [\n  ((\"date-first\", \"sha256:4adcde7facb99aea884ad8bb1352acce51c5bcecf38fc34a2c4f597cf7421b61\", \"sha256:98f0348296af112e721129c7717eea72dddd60f5a7095e089c3edaf88be8056e\", \"family-first\", \"lab-archive\"), (2, (119726250171661377/12500000000000000), (252200250/1), (8067336125/32)), ((252060000/1), (252140000/1)), ((60250/1), (140250/1), (0/1), (1416125/32)), ((2500152587891/25000000), 1, 0, 2, true)),\n  ((\"date-second\", \"sha256:f8dfc151c303c2e8bd84642d9c4f76c3b3039bcfef5ecb67ba533fb1aae69178\", \"sha256:7195ef378c58a60ebe390dbd24472e6208e88430f16527a31180baa8d097f888\", \"family-second\", \"lab-archive\"), (0, (95777000045776367/10000000000000000), (8067336125/32), (8067336125/32)), ((252140000/1), (252160000/1)), ((1143875/32), (1783875/32), (1143875/32), (1783875/32)), ((5000305175781/25000000), 2, 2, 1, false))]\n#guard (baselineSupport { baselinePermit with protocolAt := 40 } baselineOriginals baselineForecast).isNone\n#guard (baselineSupport { baselinePermit with releaseAt := 55 } baselineOriginals baselineForecast).isNone\n#guard (baselineSupport { baselinePermit with custodian := \u27e8\"custodian\", reviewerKeyPin\u27e9 } baselineOriginals baselineForecast).isNone\n#guard (baselineSupport { baselinePermit with restrictedDigests := [baselineComparisonPin] } baselineOriginals baselineForecast).isNone\n#guard (baselineSupport { baselinePermit with exposedFamilies := [\"family-first\"] } baselineOriginals baselineForecast).isNone\n#guard (baselineSupport { baselinePermit with exposedDigests := [worksheetFirstPin] } baselineOriginals baselineForecast).isNone\n#guard (baselineSupport baselinePermit baselineOriginals (fun _ => none)).isNone\n#guard (baselineSupport baselinePermit { baselineOriginals with protocol := observerAttestation } baselineForecast).isNone\n#guard (observerFaultSupport observerFaultPermit observerFaultOriginals observerFaultForecast).isNone\n#guard (fitFamilyFaultSupport fitFamilyFaultPermit fitFamilyFaultOriginals fitFamilyFaultForecast).isNone\n#guard (windowFaultSupport windowFaultPermit windowFaultOriginals windowFaultForecast).isNone\n#guard (depthFaultRun depthFaultPermit depthFaultOriginals depthFaultForecast depthFaultDated).isNone\n#guard (sideFaultRun sideFaultPermit sideFaultOriginals sideFaultForecast sideFaultDated).isNone\n#guard (baselineRun baselinePermit baselineOriginals baselineForecast (fun requested => if requested == baselineFirstPin then some baselineSecond else baselineDated requested)).isNone\n#guard (baselineRun baselinePermit baselineOriginals baselineForecast (fun requested => if requested == worksheetFirstPin then none else baselineDated requested)).isNone\n#print axioms GeoLean.Proof.OneStrataAnchorOriginals.CheckedAnchors.original_roots\n#print axioms GeoLean.Proof.OneStrataAnchorOriginals.compareOriginals_requires_permit\n#print axioms GeoLean.Proof.OneStrataRegisteredChart.Chart.calendarAge_order\n#print axioms GeoLean.Proof.OneStrataRegisteredChart.Chart.calendarWidth\n#print axioms GeoLean.Proof.OneStrataRegisteredChart.calendarInterval_ce\n#print axioms GeoLean.Proof.OneStrataAnchorScore.score_error_bounds\n",
+    "raw_run_source_sha256": "sha256:65b27ce2458f61a8e41e8474bbc16f2fa1ef7a75403a1de99e6c0dca9b9e17c6",
+    "run_command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 --root=\"$FIXTURE\" -o \"$FIXTURE/OneStrataAnchorOriginalsCheck.olean\" \"$FIXTURE/OneStrataAnchorOriginalsCheck.lean\"",
+    "run_diagnostics_sha256": "sha256:31d488b70eca64c276c04e596d028e27133bbb6e91c3e7602ff6bd38fabc72d3"
+  },
+  "wire_contract": {
+    "chronology": "scicert-joint-chronology-request/1",
+    "comparison_request": "scicert-onestrata-anchor-comparison-request/1",
+    "dated_control": "scicert-joint-dated-control/1",
+    "protocol": "scicert-onestrata-anchor-protocol/1",
+    "registration": "scicert-onestrata-registered-anchors/1",
+    "registration_report_result_identity": "Pinned as an independently selected original in this slice. Host report projection correspondence is the next continuation.",
+    "release": "scicert-onestrata-anchor-release/1",
+    "revision": "51274a03983f88b11254809a3ab0818d6a668778"
+  }
+}
