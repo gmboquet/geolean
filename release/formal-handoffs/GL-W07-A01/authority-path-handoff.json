@@ -1,0 +1,666 @@
+{
+  "actual_replay_outcome": {
+    "altered_receipts_refused": 6,
+    "authority_controls": {
+      "negative": 7,
+      "positive": 4
+    },
+    "negative": {
+      "bytes": 9464,
+      "path": "release/formal-handoffs/GL-W07-A01/local-authority-path-replay-negative.json",
+      "revision": "9de789f2c6a1649dcdfaa7d5e348b2e0fa77ae43",
+      "sha256": "sha256:86c217f56c3da9cbadc79375f01148873bcc24a0c8ad7bf5a3a9dbed153ed18e"
+    },
+    "original_graph_roots_confirmed": 7,
+    "original_receipt_outcomes": {
+      "alternate-assumption": {
+        "accepted": true,
+        "receipt": {
+          "bytes": 314,
+          "sha256": "sha256:f6995c32e1badf80b302e81a76dcfc10b82edb9d50fcca9cf657d116d73c1314"
+        },
+        "selected_index": 3,
+        "selected_root": {
+          "digest": "sha256:27bf0471050aca2b2ebba888b7ad0af76ae2a5451915d521b5246fe3ee698f84",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        }
+      },
+      "broadened-axiom-policy": {
+        "accepted": false,
+        "receipt": {
+          "bytes": 314,
+          "sha256": "sha256:cd6992fa404ff8aee4e7fa4fbb53831490635f345b5d7a63ebbb211706cf0b63"
+        },
+        "selected_index": 6,
+        "selected_root": {
+          "digest": "sha256:87bb7572f89e0bd2d47329a1a2fab89a1010b9614c00701bc3c9bb9ab4008bc1",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        }
+      },
+      "conditional": {
+        "accepted": true,
+        "receipt": {
+          "bytes": 314,
+          "sha256": "sha256:1f26c2907060eed9ed0078a3efc1d69a7465a76349411de1334f0d56c69ce9d8"
+        },
+        "selected_index": 0,
+        "selected_root": {
+          "digest": "sha256:f29184d4fe0f013af2b66cc925405d443da297b07c662cd5ce8fa0140f4f52cd",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        }
+      },
+      "false-hypothesis-visible": {
+        "accepted": true,
+        "receipt": {
+          "bytes": 314,
+          "sha256": "sha256:393f9c62d31098b8c3a5c0b2bab740be6c833342212724c4631d9e2c57bb078b"
+        },
+        "selected_index": 1,
+        "selected_root": {
+          "digest": "sha256:1776a28a9cd8c630150a2ff901cef4295e595774d43916766e8e69218f16737f",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        }
+      },
+      "independent-discharge": {
+        "accepted": true,
+        "receipt": {
+          "bytes": 241,
+          "sha256": "sha256:4a78dffaeeef4a9082ca5c85d1f6990e7b6a5137e334c7d63be6ab6fe8a9bb05"
+        },
+        "selected_index": 4,
+        "selected_root": {
+          "digest": "sha256:adece89b02db2cbd3fc0317b6007a3edf095ef820a84dfceae00be258b92a509",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        }
+      },
+      "self-dependent-cut": {
+        "accepted": true,
+        "receipt": {
+          "bytes": 314,
+          "sha256": "sha256:8ee10d376fcb0c8a302d894f8385a08cbfe0aaa95347de7ac2251f1644581cf3"
+        },
+        "selected_index": 2,
+        "selected_root": {
+          "digest": "sha256:a670864c8ed8dfaa1663878d70b587fa672323e80c727f62dfaadedb8377dfc3",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        }
+      },
+      "wrong-replacement": {
+        "accepted": false,
+        "receipt": {
+          "bytes": 241,
+          "sha256": "sha256:9e93e5d4fc66a06cda37a16f49dc40d97f90eb129689603cd44a57fdabb1ebe9"
+        },
+        "selected_index": 5,
+        "selected_root": {
+          "digest": "sha256:55869a61991326154f8c4f2b9d6404fa50c6ad3536e45fec785707c717ab5f8a",
+          "kind": "certificate",
+          "schema_version": "0.2"
+        }
+      }
+    },
+    "positive": {
+      "bytes": 16122,
+      "path": "release/formal-handoffs/GL-W07-A01/local-authority-path-replay-positive.json",
+      "revision": "be3d8135ff1922c1bab7bd4a61e65d9fd4193ec0",
+      "sha256": "sha256:b1c4b3a5d5b136ea79ba9c584ad740c7e4da2f586dfc5c4017987352eb82727d"
+    },
+    "wrong_hash_refused": "graph.hashMismatch"
+  },
+  "compiler_import_environment_and_object_identity": {
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "environment": {
+      "compiler": {
+        "bytes": 49968,
+        "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+        "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+      },
+      "dependency_lock": {
+        "bytes": 3530,
+        "path": "lake-manifest.json",
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "manifest": {
+        "bytes": 9399755,
+        "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/manifest.json",
+        "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+      }
+    },
+    "measured_imports": {
+      "bytes": 2683317,
+      "modules": 5103,
+      "owned_modules": 127,
+      "sha256": "sha256:61214a106c86175179187ee846c5bf3ca67e033e52cba9fb17cf889cc9cbb453"
+    },
+    "proof_objects": {
+      "authority.olean": {
+        "bytes": 104264,
+        "sha256": "sha256:8da3bd5d7c656a04a8420084a0db4021777f39c5384ab2ec050f2c2ca30ff3c1"
+      },
+      "objects/GeoLean.General.AuthorityEffects.olean": {
+        "bytes": 4453272,
+        "sha256": "sha256:74e3f867faae474d5bd3ed9bfd1378b43c948b1c5d5142ef8df10d97247d334e"
+      },
+      "objects/GeoLean.Wire.Scientific.Methods.AssumptionReceipt.olean": {
+        "bytes": 213792,
+        "sha256": "sha256:976c80a2062e14cfa7f66cf65097166c8488e8f096d484328cf1052c9e2595f2"
+      },
+      "originals/AssumptionBundleSyntax.olean": {
+        "bytes": 1833824,
+        "sha256": "sha256:ea183bf3ab78614606695f5ec2c61a1c5c4a9b1fcf3dc9d9350957682e1f9abf"
+      },
+      "originals/AssumptionSourceKernel.olean": {
+        "bytes": 1100336,
+        "sha256": "sha256:3f826090d08b5419408049e0a72976c276532c9469699277317aae86208d5d52"
+      }
+    },
+    "shared_selected_upstream_objects": {
+      "GeoLean.Wire.CanonicalCompleteness": "sha256:c5846499005ac65d8e70648455da35a77eec3932f3eff17359c38fea68316212",
+      "GeoLean.Wire.CanonicalRuntime": "sha256:462d31afcc2ac4e0ece54feccc1591dd0d64334e852f5092104a85c6e991f77e",
+      "GeoLean.Wire.Graph.ConfirmedRoot": "sha256:b2aab9cef4501c70d55c8cf01aaa70c86378dbd81012c9993cc8404216242e5e",
+      "GeoLean.Wire.Graph.EnvelopeCodec": "sha256:6d0775c9f2585a7b4a9f70dcaddea4e7fba30746a1552364fbdfd6309051152b",
+      "GeoLean.Wire.Graph.GeneratedView": "sha256:bad61a5180c41cc28fa3c08d5aff3f49f888ddfaa8ed0ee4a0d198e0f16964d7",
+      "GeoLean.Wire.Graph.GraphView": "sha256:72b086acc187b39728c0eec0f1ceca52865e7d175461641c631ca1e12f74262d",
+      "GeoLean.Wire.Graph.ReferenceBinding": "sha256:af52255f6ab66856cbdcc788e92688a8a5584c74d38968acf413518f4e2f846c"
+    }
+  },
+  "consumer_task": "GEOLEAN-IN-W07-A01",
+  "depends_on": [
+    "GL-W07-A01-AUDIT",
+    "GL-W03-A01-HANDOFF"
+  ],
+  "exact_proposition_and_remaining_premises": {
+    "declaration_signatures": {
+      "GeoLean.AssumptionKernel.checkedCircularSource": "GeoLean.AssumptionKernel.checkedCircularSource :\n  GeoLean.Wire.Graph.decodePacketBytes GeoLean.AssumptionKernel.originalBytes GeoLean.AssumptionKernel.packetLimits =\n      Except.ok GeoLean.AssumptionKernel.checkedCircularReceipt.root.selected.source.view.packet \u2227\n    GeoLean.AssumptionKernel.checkedCircularReceipt.root.selected.reference.raw =\n        GeoLean.AssumptionKernel.circularSelector\u271d.expected \u2227\n      GeoLean.Wire.Grammar.ByteDocument GeoLean.AssumptionKernel.circularReceiptBytes\u271d\n          GeoLean.AssumptionKernel.checkedCircularReceipt.value \u2227\n        GeoLean.Wire.Grammar.Admissible GeoLean.AssumptionKernel.circularReceiptLimits\u271d\n            GeoLean.AssumptionKernel.circularReceiptBytes\u271d\u00b9 GeoLean.AssumptionKernel.checkedCircularReceipt.value \u2227\n          GeoLean.Wire.Canonical.normalize GeoLean.AssumptionKernel.checkedCircularReceipt.value =\n            GeoLean.Scientific.Methods.assumptionReceipt GeoLean.AssumptionKernel.checkedCircularReceipt.root",
+      "GeoLean.AssumptionKernel.circularContextRetained": "GeoLean.AssumptionKernel.circularContextRetained :\n  GeoLean.Scientific.Roots.cutClosure [GeoLean.AssumptionKernel.hypothesisRef\u271d]\n      [GeoLean.AssumptionKernel.hypothesisRef\u271d\u00b9] GeoLean.AssumptionKernel.hypothesisRef\u271d\u00b2 =\n    [GeoLean.AssumptionKernel.hypothesisRef\u271d\u00b3]",
+      "GeoLean.AssumptionKernel.confirmedReceiptSource": "GeoLean.AssumptionKernel.confirmedReceiptSource {hash : List UInt8 \u2192 String} {packet receipt : List UInt8}\n  {limits receiptLimits : GeoLean.Wire.Limits} {selector : GeoLean.Wire.Graph.RootSelector}\n  {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : \u2115}\n  {approval : GeoLean.Scientific.Roots.EnvironmentApproval}\n  (confirmed : GeoLean.Wire.Graph.ConfirmedRoot hash packet limits selector inventory depth)\n  (checked :\n    GeoLean.Scientific.Methods.CheckedAssumptionReceipt packet receipt limits receiptLimits selector inventory depth\n      approval) :\n  GeoLean.Wire.Graph.ObjectsHashBound hash checked.root.selected.source.view.packet.objects \u2227\n    checked.root.selected.reference.raw = selector.expected \u2227\n      GeoLean.Wire.Canonical.normalize checked.value = GeoLean.Scientific.Methods.assumptionReceipt checked.root",
+      "GeoLean.General.AuthorityOperation.Admissible.retains_empirical_premise": "GeoLean.General.AuthorityOperation.Admissible.retains_empirical_premise {operation : GeoLean.General.AuthorityOperation}\n  {source destination : GeoLean.General.AuthorityReceipt} {premise : GeoLean.General.SourceIndex}\n  (accepted : operation.Admissible source destination) (member : premise \u2208 source.empiricalPremises) :\n  premise \u2208 destination.empiricalPremises",
+      "GeoLean.General.AuthorityOperation.path_preserves_receipt": "GeoLean.General.AuthorityOperation.path_preserves_receipt {source destination : GeoLean.General.AuthorityReceipt}\n  (path :\n    Relation.ReflTransGen (fun previous next => \u2203 operation, operation.Admissible previous next) source destination)\n  (valid : source.Valid) :\n  source.conclusion = destination.conclusion \u2227\n    destination.Valid \u2227 \u2200 premise \u2208 source.empiricalPremises, premise \u2208 destination.empiricalPremises",
+      "GeoLean.General.AuthorityOperation.path_retains_empirical_scope": "GeoLean.General.AuthorityOperation.path_retains_empirical_scope {source destination : GeoLean.General.AuthorityReceipt}\n  (path :\n    Relation.ReflTransGen (fun previous next => \u2203 operation, operation.Admissible previous next) source destination)\n  (valid : source.Valid) {premise : GeoLean.General.SourceIndex} (member : premise \u2208 source.empiricalPremises) :\n  premise \u2208 destination.empiricalPremises \u2227\n    destination.authority \u2260 GeoLean.General.Authority.mathematical \u2227 destination.unconditionalPhysical = false",
+      "GeoLean.Scientific.Methods.CheckedAssumptionReceipt.original": "GeoLean.Scientific.Methods.CheckedAssumptionReceipt.original {packet receipt : List UInt8}\n  {limits receiptLimits : GeoLean.Wire.Limits} {selector : GeoLean.Wire.Graph.RootSelector}\n  {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : \u2115}\n  {approval : GeoLean.Scientific.Roots.EnvironmentApproval}\n  (checked :\n    GeoLean.Scientific.Methods.CheckedAssumptionReceipt packet receipt limits receiptLimits selector inventory depth\n      approval) :\n  GeoLean.Wire.Graph.decodePacketBytes packet limits = Except.ok checked.root.selected.source.view.packet \u2227\n    checked.root.selected.reference.raw = selector.expected \u2227\n      GeoLean.Wire.Grammar.ByteDocument receipt checked.value \u2227\n        GeoLean.Wire.Grammar.Admissible receiptLimits receipt checked.value \u2227\n          GeoLean.Wire.Canonical.normalize checked.value = GeoLean.Scientific.Methods.assumptionReceipt checked.root",
+      "GeoLean.Scientific.Methods.CheckedAssumptionReceipt.sound": "GeoLean.Scientific.Methods.CheckedAssumptionReceipt.sound {packet receipt : List UInt8}\n  {limits receiptLimits : GeoLean.Wire.Limits} {selector : GeoLean.Wire.Graph.RootSelector}\n  {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : \u2115}\n  {approval : GeoLean.Scientific.Roots.EnvironmentApproval}\n  (checked :\n    GeoLean.Scientific.Methods.CheckedAssumptionReceipt packet receipt limits receiptLimits selector inventory depth\n      approval)\n  (world : GeoLean.Scientific.Claims.World)\n  (holds : GeoLean.Scientific.Roots.AssumptionsHold \u22ef checked.root.assumptions world) :\n  GeoLean.Scientific.Claims.statementMeaning \u22ef checked.root.selected.conclusion world"
+    },
+    "remaining_premises": [
+      "The selected world satisfies every retained assumption.",
+      "The verifier independently approves the environment and measures SHA-256 on whole original graph preimages.",
+      "Authority transport requires a valid original receipt and evidence admitting each operation. An empirical application still requires authorized, supported original premises."
+    ],
+    "scope": "The archived original graph confirms the selected root and checked public receipt under its exact active assumptions. The independent authority-path theorem preserves the same conclusion identity, valid authority and each original empirical premise along admitted operations."
+  },
+  "fixture_and_command": {
+    "commands": [
+      "\"$LAKE\" build +GeoLean.General.AuthorityEffects",
+      "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$REPLAY/authority.olean\" tests/lean/accept/AuthorityTransport.lean",
+      "python3 -B tools/replay_assumption_receipt_sources.py --lake \"$LAKE\" --destination \"$REPLAY/originals\" --seconds 240"
+    ],
+    "ready": {
+      "bytes": 5419,
+      "path": "release/formal-handoffs/GL-W07-A01/local-authority-path-ready.json",
+      "revision": "1dbd10316611312a9c26f4dd2608c34a5a2b1fa1",
+      "sha256": "sha256:a3a76dfd2eac2234b48df6ec721fa447c92ac5577b3491b0442dbdad545c9558"
+    }
+  },
+  "format": "geolean-w07-assumption-receipt-handoff/1",
+  "geolean_source_revision_and_proof_input": {
+    "audit": {
+      "bytes": 15055,
+      "path": "release/formal-handoffs/GL-W07-A01/local-authority-path-audit.json",
+      "revision": "6baa7f887ea1e139b25855b6cfc3a7e3e3d8c597",
+      "sha256": "sha256:16cc0907b68bf8b20fe3c78ba43de40686e6723b635098e5a899819b782f643b"
+    },
+    "native_archive": {
+      "bytes": 2801791,
+      "path": "release/formal-handoffs/GL-W07-A01/authority-path-native-evidence.tar.gz",
+      "revision": "be3d8135ff1922c1bab7bd4a61e65d9fd4193ec0",
+      "sha256": "sha256:f5b7d398e38a2692caf0478ede3ed42159e3cf8b426e7af38ce0310997cd5eb2"
+    },
+    "owning_sources_and_objects": {
+      "GeoLean.General.AuthorityEffects": {
+        "kind": "owned",
+        "object": {
+          "bytes": 4453272,
+          "path": ".lake/build/lib/lean/GeoLean/General/AuthorityEffects.olean",
+          "sha256": "sha256:74e3f867faae474d5bd3ed9bfd1378b43c948b1c5d5142ef8df10d97247d334e"
+        },
+        "source": {
+          "bytes": 59398,
+          "path": "lean/GeoLean/General/AuthorityEffects.lean",
+          "sha256": "sha256:37a60e4626ed1021d5d84ef8eb5fd69f919f007b4b132a63712a30f5717f43ad"
+        }
+      },
+      "GeoLean.Wire.Scientific.Methods.AssumptionReceipt": {
+        "kind": "owned",
+        "object": {
+          "bytes": 213792,
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/Methods/AssumptionReceipt.olean",
+          "sha256": "sha256:976c80a2062e14cfa7f66cf65097166c8488e8f096d484328cf1052c9e2595f2"
+        },
+        "source": {
+          "bytes": 4411,
+          "path": "lean/GeoLean/Wire/Scientific/Methods/AssumptionReceipt.lean",
+          "sha256": "sha256:f5ede9b690847b771531478f05630dc3f0e98a69962997ed43dd2f3eee37ae1b"
+        }
+      }
+    },
+    "revision": "bf3388ce6be037b63f56a1ed72f529499e83b9d8"
+  },
+  "input_and_request_identity": {
+    "measured_object_hashes": [
+      "sha256:1776a28a9cd8c630150a2ff901cef4295e595774d43916766e8e69218f16737f",
+      "sha256:22dddf2febbd996a5275ea52ed20b9c8d0e1bb35326799c22ff406e1c62c3f59",
+      "sha256:27bf0471050aca2b2ebba888b7ad0af76ae2a5451915d521b5246fe3ee698f84",
+      "sha256:55869a61991326154f8c4f2b9d6404fa50c6ad3536e45fec785707c717ab5f8a",
+      "sha256:6e3319bbd38a17e2e132939894414fea30bfbee511bf75202e001853d0088198",
+      "sha256:7a2d09e191e33b0a1128f851ab73d48134d29e3181007613d0b57e7dda13bc45",
+      "sha256:87bb7572f89e0bd2d47329a1a2fab89a1010b9614c00701bc3c9bb9ab4008bc1",
+      "sha256:89e043d3e21774cdb09ae7ece7e2c419a43634314e95e0184327582111cc187b",
+      "sha256:9a4498896893111d78573dfa6c68f429382bdd49ca3ca4ca21c88aed1c036969",
+      "sha256:9cf044d47760843d95ec79db6023de776948b76f45797aca37b07d92addfa5b0",
+      "sha256:a0dade3fd42bf4c7e2927e6e7c2bb86f257643dbffab1e89a25a206c388c854e",
+      "sha256:a670864c8ed8dfaa1663878d70b587fa672323e80c727f62dfaadedb8377dfc3",
+      "sha256:adece89b02db2cbd3fc0317b6007a3edf095ef820a84dfceae00be258b92a509",
+      "sha256:bee82b5b190dfd3e3eb91deb334de5e0b2567f52570d150cd667cda234478e61",
+      "sha256:e25c33894654703dde0429d07d69270670ad0f329322635a9103c0c5e223b427",
+      "sha256:e4fd3b9a9d387f04a0f155ec6953b9f62fc5f918a7c92921e5caa1a1aaad5299",
+      "sha256:f29184d4fe0f013af2b66cc925405d443da297b07c662cd5ce8fa0140f4f52cd",
+      "sha256:ff794b760e3a45c24da05c1c1900c0dddb0ad8f509c696618da17f3bfaae63cc",
+      "sha256:ffeb124d69f7662540d2bda363bcd06109aab4e83d26f5e7d2e7a52ce19e9a14"
+    ],
+    "packet_and_selection": {
+      "bundle.json": {
+        "path": "tests/fixtures/assumption_receipt/bundle.json",
+        "sha256": "sha256:31d4c019fad40ddadac4de7104740c871d7fd1705ce49e7ed529cac8224919ed"
+      },
+      "cases.json": {
+        "path": "tests/fixtures/assumption_receipt/cases.json",
+        "sha256": "sha256:9385a5f4bdd361b4973dbafbb90cc2d6ee318f9e4bdac5512ea561ee50d499f8"
+      },
+      "dependency-lock.json": {
+        "path": "tests/fixtures/assumption_receipt/dependency-lock.json",
+        "sha256": "sha256:d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8"
+      }
+    },
+    "public_receipt_fields": [
+      "root",
+      "conclusion",
+      "assumptions"
+    ],
+    "schema": "0.2"
+  },
+  "known_limits": [
+    "The scoped path fixture uses synthetic receipt identities. The exact archived packet uses measured original fixture preimages.",
+    "Installed SciCert transport, host authorization and physical qualification remain separate."
+  ],
+  "named_axiom_audit": {
+    "archived_receipt": {
+      "AssumptionBundleSyntax": {
+        "audit": {
+          "GeoLean.AssumptionKernel.decodedValue": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.AssumptionKernel.exactOriginalBytes": {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object_sha256": "sha256:ea183bf3ab78614606695f5ec2c61a1c5c4a9b1fcf3dc9d9350957682e1f9abf",
+        "source_sha256": "sha256:129d7b716112da3a8fc171b1fd22ed19c431a4906043072591a8e2d2092ad6b6"
+      },
+      "AssumptionSourceKernel": {
+        "audit": {
+          "GeoLean.AssumptionKernel.checkedCircularReceipt": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.AssumptionKernel.checkedCircularSource": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.AssumptionKernel.checkedConditionalMethod": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.AssumptionKernel.checkedConditionalNode": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.AssumptionKernel.circularConclusionExact": {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.AssumptionKernel.circularContextRetained": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.AssumptionKernel.circularHypothesisAdmitted": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.AssumptionKernel.circularProof": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.AssumptionKernel.circularSound": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.AssumptionKernel.circularSourceSelected": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.AssumptionKernel.circularWitnessExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.AssumptionKernel.confirmedReceiptSource": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.AssumptionKernel.exactConditionalView": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "GeoLean.AssumptionKernel.exactGraph": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object_sha256": "sha256:3f826090d08b5419408049e0a72976c276532c9469699277317aae86208d5d52",
+        "source_sha256": "sha256:269af983d18f3d966d672f53f06b39f3fc781fd6572c0ab9447c59da050b5b87"
+      }
+    },
+    "authority_fixture": {
+      "GeoLean.AuthorityTransportFixture.changed_cache_or_migration_receipt_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.each_operation_accepts_the_unchanged_receipt": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.erased_empirical_premises_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.erased_premise_path_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.exact_operation_sequence_accepted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.foreign_conclusion_path_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.foreign_conclusion_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.mathematical_promotion_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.original_conclusion_retained_across_path": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.original_empirical_authority_retained": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.unconditional_physical_promotion_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "published_surface": {
+      "GeoLean.AssumptionKernel.checkedCircularSource": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AssumptionKernel.circularContextRetained": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AssumptionKernel.confirmedReceiptSource": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Methods.CheckedAssumptionReceipt.original": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Scientific.Methods.CheckedAssumptionReceipt.sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "source": {
+      "GeoLean.General.AuthorityOperation.Admissible.retains_empirical_premise": {
+        "axioms": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "GeoLean.General.AuthorityEffects",
+        "statement": "GeoLean.General.AuthorityOperation.Admissible.retains_empirical_premise {operation : GeoLean.General.AuthorityOperation}\n  {source destination : GeoLean.General.AuthorityReceipt} {premise : GeoLean.General.SourceIndex}\n  (accepted : operation.Admissible source destination) (member : premise \u2208 source.empiricalPremises) :\n  premise \u2208 destination.empiricalPremises"
+      },
+      "GeoLean.General.AuthorityOperation.path_preserves_receipt": {
+        "axioms": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "GeoLean.General.AuthorityEffects",
+        "statement": "GeoLean.General.AuthorityOperation.path_preserves_receipt {source destination : GeoLean.General.AuthorityReceipt}\n  (path :\n    Relation.ReflTransGen (fun previous next => \u2203 operation, operation.Admissible previous next) source destination)\n  (valid : source.Valid) :\n  source.conclusion = destination.conclusion \u2227\n    destination.Valid \u2227 \u2200 premise \u2208 source.empiricalPremises, premise \u2208 destination.empiricalPremises"
+      },
+      "GeoLean.General.AuthorityOperation.path_retains_empirical_scope": {
+        "axioms": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "GeoLean.General.AuthorityEffects",
+        "statement": "GeoLean.General.AuthorityOperation.path_retains_empirical_scope {source destination : GeoLean.General.AuthorityReceipt}\n  (path :\n    Relation.ReflTransGen (fun previous next => \u2203 operation, operation.Admissible previous next) source destination)\n  (valid : source.Valid) {premise : GeoLean.General.SourceIndex} (member : premise \u2208 source.empiricalPremises) :\n  premise \u2208 destination.empiricalPremises \u2227\n    destination.authority \u2260 GeoLean.General.Authority.mathematical \u2227 destination.unconditionalPhysical = false"
+      },
+      "GeoLean.Scientific.Methods.CheckedAssumptionReceipt.original": {
+        "axioms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "module": "GeoLean.Wire.Scientific.Methods.AssumptionReceipt",
+        "statement": "GeoLean.Scientific.Methods.CheckedAssumptionReceipt.original {packet receipt : List UInt8}\n  {limits receiptLimits : GeoLean.Wire.Limits} {selector : GeoLean.Wire.Graph.RootSelector}\n  {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : \u2115}\n  {approval : GeoLean.Scientific.Roots.EnvironmentApproval}\n  (checked :\n    GeoLean.Scientific.Methods.CheckedAssumptionReceipt packet receipt limits receiptLimits selector inventory depth\n      approval) :\n  GeoLean.Wire.Graph.decodePacketBytes packet limits = Except.ok checked.root.selected.source.view.packet \u2227\n    checked.root.selected.reference.raw = selector.expected \u2227\n      GeoLean.Wire.Grammar.ByteDocument receipt checked.value \u2227\n        GeoLean.Wire.Grammar.Admissible receiptLimits receipt checked.value \u2227\n          GeoLean.Wire.Canonical.normalize checked.value = GeoLean.Scientific.Methods.assumptionReceipt checked.root"
+      }
+    }
+  },
+  "prior_published_scope": {
+    "bytes": 34047,
+    "path": "release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json",
+    "revision": "c6cd97e7caee5926a4c7cdc4b1ecdad20c2dd20e",
+    "sha256": "sha256:fd9ac38f8589f1ed0e214703f98ad3af02f9d0b68d1d6d63e78189ea5fdb0418"
+  },
+  "requirement_or_profile": {
+    "check": "W07-A01",
+    "formal_scope": "Prove assumption propagation and rejection of unauthorized premise elimination.",
+    "manifest": {
+      "path": "provenance/scicert-formal-task-handoffs.json",
+      "sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e"
+    },
+    "requirement": "Replay the exact public assumption lists through self-dependent and independently justified cuts. Check missing, conflicting and forbidden axiom reports.",
+    "requirement_record": {
+      "path": "provenance/scicert-plan/release/work-items.json",
+      "sha256": "sha256:62c59ac1bb1393c4a88ec29a2ef56cb65605a54496230e4b11f1a0b0f9a31850"
+    }
+  },
+  "status": "published_scoped_current_authority_path_and_retained_assumption_receipt",
+  "task": "GL-W07-A01-HANDOFF",
+  "upstream_handoff": {
+    "bytes": 23067,
+    "path": "release/formal-handoffs/GL-W03-A01/confirmed-graph-handoff.json",
+    "revision": "e55723637040d69d1ee5e07099e80d266ae077c5",
+    "sha256": "sha256:de9c46c6c1d5086ff33abcff732ec775fce3526865c8c0b515374e7a675437f2"
+  }
+}
