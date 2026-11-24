@@ -4,6 +4,7 @@ import GeoLean.Semantics
 import GeoLean.General.ScientificTypes
 import GeoLean.General.SourceCorrespondence
 import GeoLean.Scientific.PhysicalChartReplay
+import GeoLean.General.TemporalAverageSource
 import GeoLean.Scientific.VariationalTargetSource
 import GeoLean.Scientific.VariationalTransportSource
 import GeoLean.Wire.CanonicalSource
@@ -147,6 +148,10 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.General.PhysicalChartSource.OriginalPhysicalChart3Certificate.rectangle_geometry
 #print axioms GeoLean.General.PhysicalChartSource.OriginalPhysicalChartCertificate.rectangle_weakForm
 #print axioms GeoLean.General.PhysicalChartSource.OriginalPhysicalChart3Certificate.rectangle_weakForm
+#print axioms GeoLean.General.TemporalTargetSource.checkOriginalAverage_exact
+#print axioms GeoLean.General.TemporalTargetSource.Target.instantaneous_realSupport
+#print axioms GeoLean.General.TemporalTargetSource.checkOriginalAverage_uniformMean
+#print axioms GeoLean.General.TemporalTargetSource.convertedUniformMeanEvidence
 #print axioms GeoLean.General.ScientificTypeSource.OriginalTargetCertificate.resolveVariational_exact
 #print axioms GeoLean.General.ScientificTypeSource.OriginalTargetCertificate.resolveVariational_accepts
 #print axioms GeoLean.General.ScientificTypeSource.OriginalWorldCertificate.RealizesVariational.assumptions_nonempty
