@@ -1,0 +1,65 @@
+import GeoLean.Proof.Replay
+
+namespace GeoLean.Language.ProofProgram
+
+open GeoLean.Proof GeoLean.Wire GeoLean.Wire.Graph
+open GeoLean.Scientific.Shared
+
+private theorem checked_root_and_inventory {hash packet requestBytes limits bits formulaFuel graphFuel inputs}
+    (checked : Replay.Checked hash packet requestBytes limits bits formulaFuel graphFuel inputs) :
+    checked.view.raw.roots[checked.request.index]? = some checked.request.reference ∧
+    checked.view.selected.root = checked.request.reference ∧
+    checked.view.inventory.declarations.length + checked.view.inventory.nodes.length =
+      checked.view.raw.entries.length := by
+  obtain ⟨value, _, _, decoded⟩ := checked.source_meaning.1
+  simp [Replay.view?, Option.bind_eq_some_iff] at decoded
+  obtain ⟨raw, _, selected, selectedRoot, inventory, _, admitted⟩ := decoded
+  rw [← admitted.2]
+  have originalSelection := Source.selectRoot_source selectedRoot
+  exact ⟨originalSelection.1, originalSelection.2.1, admitted.1⟩
+
+/-- A closed solver-and-mean root keeps the original selector, proof bytes,
+digest preimages and checked inventory. Its two denotations keep the premises
+internal to the selected scientific atoms. -/
+theorem closed_solver_mean_root {hash packet requestBytes limits bits formulaFuel graphFuel inputs}
+    (checked : Replay.Checked hash packet requestBytes limits bits formulaFuel graphFuel inputs)
+    {solver : GeoLean.General.LinearSystem.Claim} {mean : GeoLean.Statistics.BoundedIIDSource.Claim}
+    (claim : checked.request.claim = .conjunction (.atom (.solver solver)) (.atom (.mean mean)))
+    (closed : checked.request.assumptions = []) :
+    (∃ program, Grammar.ByteDocument packet program ∧ Grammar.Admissible limits packet program ∧
+      Replay.view? bits formulaFuel graphFuel checked.request program = some checked.view) ∧
+    (∃ request, Grammar.ByteDocument requestBytes request ∧ Grammar.Admissible limits requestBytes request ∧
+      Source.request? bits formulaFuel request = some checked.request) ∧
+    checked.view.raw.roots[checked.request.index]? = some checked.request.reference ∧
+    checked.view.selected.root = checked.request.reference ∧
+    checked.root.node.reference = checked.request.reference ∧
+    checked.root.node.claim = .conjunction (.atom (.solver solver)) (.atom (.mean mean)) ∧
+    checked.root.node.assumptions = [] ∧
+    hash packet = checked.request.source ∧
+    Replay.hashRequests packet checked.request checked.view.raw inputs = some checked.requests ∧
+    HashesConfirmed hash checked.requests ∧
+    checked.view.inventory.declarations.length + checked.view.inventory.nodes.length =
+      checked.view.raw.entries.length ∧
+    (Program.buildNodes checked.view.inventory.declarations inputs checked.leaves
+      checked.view.inventory.nodes []).isSome = true ∧
+    solver.denotation ∧ mean.coverage := by
+  obtain ⟨program, request, hashes⟩ := checked.source_meaning
+  obtain ⟨index, root, complete⟩ := checked_root_and_inventory checked
+  have noEffects : checked.root.node.assumptions = [] := by
+    cases effects : checked.root.node.assumptions with
+    | nil => rfl
+    | cons id rest =>
+      have member : id ∈ checked.root.node.assumptions := by simp [effects]
+      have requested := (checked.root.effects id).mp member
+      simp [closed] at requested
+  have holds : Logic.holds Program.atomMeaning (Program.assumption checked.view.selected.declarations)
+      checked.request.assumptions () := by simp [Logic.holds, closed]
+  have denotation := checked.sound holds
+  rw [claim] at denotation
+  exact ⟨program, request, index, root, checked.root.exact_reference, checked.root.exact_claim.trans claim,
+    noEffects, checked.bound_identities.1, checked.exact_preimages, hashes, complete, checked.inventory_valid,
+    denotation⟩
+
+#print axioms closed_solver_mean_root
+
+end GeoLean.Language.ProofProgram
