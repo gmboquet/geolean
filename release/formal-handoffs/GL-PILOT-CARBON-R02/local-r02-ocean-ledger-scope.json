@@ -1,0 +1,36 @@
+{
+  "format": "geolean-carbon-r02-ocean-ledger-scope/1",
+  "geolean_plan": {
+    "bytes": 13128,
+    "path": "docs/work-plan/pilots.md",
+    "revision": "530c4a3",
+    "sha256": "sha256:9366898950402ac0c00c233e25f2c33b5fabcaec67e594d29bbd5a74075adb6f"
+  },
+  "local_declaration": "GeoLean.Carbon.R02.OceanLedger.checkedBudget",
+  "physical_premises": [
+    "The selected support, time interval, common chemical basis, transfer projections, constituent correspondence and error radii come from the domain owner.",
+    "The typed model closes one finite ledger for the stated flux roster. Full carbonate chemistry, alkalinity, isotope fractionation, mixing error and independent field closure remain open."
+  ],
+  "regime": "ocean_circulation_and_carbonate",
+  "registered_case": {
+    "source": {
+      "bytes": 34150,
+      "path": "scicert/evidence/pilot_cases.py",
+      "sha256": "sha256:f950d0e7f56ceb2301b52f39fc51d464a54d2790e3158d609444dad8d9cd0020"
+    },
+    "source_revision": "51274a03983f88b11254809a3ab0818d6a668778",
+    "targets": [
+      "stocks",
+      "gross_net_fluxes",
+      "element_isotope_budget"
+    ]
+  },
+  "remaining": [
+    "Candidate-specific SciCert R02 proof request, adopted equations and versions, exact original witness publication and separately selected field/installed evidence remain absent from the pinned contract.",
+    "Compatible W38/W48/W51 installed handoffs and original chemical chart/diagnostics remain required."
+  ],
+  "selected_input_contract": "geolean-carbon-r02-ocean-ledger/1, typed prospective finite kernel profile",
+  "selected_obligation": "Check an exact interval-integrated two-box circulation ledger in mol of carbon atoms, tracking both total carbon and carbon-13. Surface and deep dissolved and particulate carbonate pools each close under paired local precipitation and dissolution, and the surface has separately reported gross air-sea uptake and release. The paired ocean circulation cancels globally but still contributes to each local pool. Enclose a signed external net error using the two independently supplied directional radii.",
+  "source": "lean/GeoLean/Carbon/R02/OceanLedger.lean",
+  "task": "GL-PILOT-CARBON-R02-SCOPE"
+}
