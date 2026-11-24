@@ -1,0 +1,246 @@
+{
+  "byte_limit": 4096,
+  "cases": {
+    "conditional_risk": {
+      "expected": {
+        "all_execution_bound": "1/2",
+        "execution_risk": "1/4",
+        "sampling_risk": "1/4",
+        "target": "theta"
+      },
+      "independent_derivation": "For each theta in [0,1], z = theta + U. The ideal interval contains theta exactly when U \u2264 3/4. The measurable completion event excludes z < 1/4, which implies U < 1/4. Add the two 1/4 risk bounds. Every admitted execution encloses the same ideal interval on completion.",
+      "report": {
+        "bytes": 763,
+        "path": "tests/fixtures/complete_execution/risk-report.json",
+        "sha256": "sha256:2be12315e86aaaa6b5bfcb90e1e78162e0393572a26a443e02212fba9851ba38"
+      },
+      "request": {
+        "bytes": 749,
+        "path": "tests/fixtures/complete_execution/risk-request.json",
+        "sha256": "sha256:db1ae16f0dfe159eb525cd6c2b7f6bfb248e822a20e7318bef939cedef0b9c9c"
+      }
+    },
+    "fallback": {
+      "expected": {
+        "bounds": [
+          "-7/8",
+          "9/8"
+        ],
+        "fixture_fixed_target_is_contained": true,
+        "kind": "conservative_fallback",
+        "target": "0"
+      },
+      "independent_derivation": "The locked parameter 0 and draw 1/8 give z = 1/8. The fallback interval [-7/8, 9/8] contains 0 and encloses the ideal interval.",
+      "report": {
+        "bytes": 1170,
+        "path": "tests/fixtures/complete_execution/fallback-report.json",
+        "sha256": "sha256:c7f1d66805d9f41fb25c9144072cec9eeaea75ebda451ce29c293f4513f277af"
+      },
+      "request": {
+        "bytes": 1093,
+        "path": "tests/fixtures/complete_execution/fallback-request.json",
+        "sha256": "sha256:e1574623a0d5cad9ac9e2eaa57c9680831fb735e1909482d053047abb4309df6"
+      },
+      "run_source_roles": {
+        "attempt": {
+          "bytes": 60,
+          "path": "tests/fixtures/complete_execution/attempt-fallback.json",
+          "sha256": "sha256:1e21edab312de21eeeaa20e454e6a99db65e87cd7366299a0069b7c677fb4fa5"
+        },
+        "input": {
+          "bytes": 70,
+          "path": "tests/fixtures/complete_execution/input-early.json",
+          "sha256": "sha256:247cc8c3a274ef784f045265f645547ab15d73ff8e6bcb15b2e1d36c46a931ee"
+        },
+        "parameter": {
+          "bytes": 45,
+          "path": "tests/fixtures/complete_execution/parameter-zero.json",
+          "sha256": "sha256:8b1674fb4dc1f7fe23c281e3d4c6bcabe316d65428e3c06972a080a776d5fe2d"
+        }
+      }
+    },
+    "interrupted": {
+      "expected": {
+        "kind": "failed",
+        "reason": "interrupted",
+        "target": "0"
+      },
+      "independent_derivation": "With z = 1/8 < 1/4 the observed interruption is outside the common completion event. The typed failure is retained.",
+      "report": {
+        "bytes": 1136,
+        "path": "tests/fixtures/complete_execution/interrupted-report.json",
+        "sha256": "sha256:a53d675a000f96cbda29b51af443a87b7312abe63693cfbbf501bb2e1e9b3174"
+      },
+      "request": {
+        "bytes": 1093,
+        "path": "tests/fixtures/complete_execution/interrupted-request.json",
+        "sha256": "sha256:267d0d822d3a48120ff05a4a2351f4cae7a16c7756b910038a3128ef6c47379d"
+      },
+      "run_source_roles": {
+        "attempt": {
+          "bytes": 63,
+          "path": "tests/fixtures/complete_execution/attempt-interrupted.json",
+          "sha256": "sha256:f2a3fca3cd0cc5a986b48ecd710b7d0a5cce3d8a90c8470d847ab142f29ff8f3"
+        },
+        "input": {
+          "bytes": 70,
+          "path": "tests/fixtures/complete_execution/input-early.json",
+          "sha256": "sha256:247cc8c3a274ef784f045265f645547ab15d73ff8e6bcb15b2e1d36c46a931ee"
+        },
+        "parameter": {
+          "bytes": 45,
+          "path": "tests/fixtures/complete_execution/parameter-zero.json",
+          "sha256": "sha256:8b1674fb4dc1f7fe23c281e3d4c6bcabe316d65428e3c06972a080a776d5fe2d"
+        }
+      }
+    },
+    "reported": {
+      "expected": {
+        "bounds": [
+          "5/8",
+          "11/8"
+        ],
+        "fixture_fixed_target_is_contained": false,
+        "kind": "reported",
+        "target": "1/2"
+      },
+      "independent_derivation": "The locked parameter 1/2 and draw 7/8 give z = 11/8, so the ordinary interval [5/8, 11/8] excludes the fixed target.",
+      "report": {
+        "bytes": 1157,
+        "path": "tests/fixtures/complete_execution/reported-report.json",
+        "sha256": "sha256:5af0509d65269c64a999ec80b6660069c40708df8128f5f10718712c73bd9036"
+      },
+      "request": {
+        "bytes": 1093,
+        "path": "tests/fixtures/complete_execution/reported-request.json",
+        "sha256": "sha256:df84d3dc317e569405d8c56ac1eacfe13f4287f2d4554b873285c899e317d8cd"
+      },
+      "run_source_roles": {
+        "attempt": {
+          "bytes": 60,
+          "path": "tests/fixtures/complete_execution/attempt-reported.json",
+          "sha256": "sha256:fead8395a1bd0f2b815d82b2c9f18be3c5923aaf7818814c7dd67777cd49bbf7"
+        },
+        "input": {
+          "bytes": 71,
+          "path": "tests/fixtures/complete_execution/input-late.json",
+          "sha256": "sha256:f8f95fb01b4507cd617d8dc921f65f8099117fb7311d06ff8532ca6ce572bce7"
+        },
+        "parameter": {
+          "bytes": 45,
+          "path": "tests/fixtures/complete_execution/parameter-midpoint.json",
+          "sha256": "sha256:e9f88d576b877c1406e6d5c5ac6108459fe01e4dece096250198b5477a0f2ba2"
+        }
+      }
+    }
+  },
+  "depends_on": [
+    "GL-W44-A02-SCOPE"
+  ],
+  "existing_reference_case": {
+    "candidate": "869def66465b53140cc1e3275a4ea46173131ef3",
+    "key": "local_candidate_audit",
+    "ledger": {
+      "bytes": 24327,
+      "path": "release/formal-handoffs/GL-W44-A02/local-complete-execution.json",
+      "sha256": "sha256:b85f7759f600a42724cc7593f9c9dc1af7016c406d6c43d7183513c6a1408bbc"
+    },
+    "task": "GL-W44-A02-LOCAL-AUDIT"
+  },
+  "format": "geolean-complete-execution-positive-fixture/1",
+  "originals": {
+    "tests/fixtures/complete_execution/attempt-fallback.json": {
+      "bytes": 60,
+      "sha256": "sha256:1e21edab312de21eeeaa20e454e6a99db65e87cd7366299a0069b7c677fb4fa5"
+    },
+    "tests/fixtures/complete_execution/attempt-interrupted.json": {
+      "bytes": 63,
+      "sha256": "sha256:f2a3fca3cd0cc5a986b48ecd710b7d0a5cce3d8a90c8470d847ab142f29ff8f3"
+    },
+    "tests/fixtures/complete_execution/attempt-reported.json": {
+      "bytes": 60,
+      "sha256": "sha256:fead8395a1bd0f2b815d82b2c9f18be3c5923aaf7818814c7dd67777cd49bbf7"
+    },
+    "tests/fixtures/complete_execution/execution-envelope.json": {
+      "bytes": 61,
+      "sha256": "sha256:e3e8f0f0fa8e8dbd728e1698cb2a1d3395872ea852cadfe6b77b8b3da7f3938e"
+    },
+    "tests/fixtures/complete_execution/fallback-report.json": {
+      "bytes": 1170,
+      "sha256": "sha256:c7f1d66805d9f41fb25c9144072cec9eeaea75ebda451ce29c293f4513f277af"
+    },
+    "tests/fixtures/complete_execution/fallback-request.json": {
+      "bytes": 1093,
+      "sha256": "sha256:e1574623a0d5cad9ac9e2eaa57c9680831fb735e1909482d053047abb4309df6"
+    },
+    "tests/fixtures/complete_execution/input-early.json": {
+      "bytes": 70,
+      "sha256": "sha256:247cc8c3a274ef784f045265f645547ab15d73ff8e6bcb15b2e1d36c46a931ee"
+    },
+    "tests/fixtures/complete_execution/input-late.json": {
+      "bytes": 71,
+      "sha256": "sha256:f8f95fb01b4507cd617d8dc921f65f8099117fb7311d06ff8532ca6ce572bce7"
+    },
+    "tests/fixtures/complete_execution/interrupted-report.json": {
+      "bytes": 1136,
+      "sha256": "sha256:a53d675a000f96cbda29b51af443a87b7312abe63693cfbbf501bb2e1e9b3174"
+    },
+    "tests/fixtures/complete_execution/interrupted-request.json": {
+      "bytes": 1093,
+      "sha256": "sha256:267d0d822d3a48120ff05a4a2351f4cae7a16c7756b910038a3128ef6c47379d"
+    },
+    "tests/fixtures/complete_execution/law-family.json": {
+      "bytes": 108,
+      "sha256": "sha256:855aedbf32d0ce44b5a37af1772ca06abf93e07bd38d5058400be3e70d0d61ee"
+    },
+    "tests/fixtures/complete_execution/parameter-midpoint.json": {
+      "bytes": 45,
+      "sha256": "sha256:e9f88d576b877c1406e6d5c5ac6108459fe01e4dece096250198b5477a0f2ba2"
+    },
+    "tests/fixtures/complete_execution/parameter-space.json": {
+      "bytes": 72,
+      "sha256": "sha256:6dabcc6b959b4d89e6ffa7353f1b2ff3e5955c9307f58563b7051b3ded6cdb59"
+    },
+    "tests/fixtures/complete_execution/parameter-zero.json": {
+      "bytes": 45,
+      "sha256": "sha256:8b1674fb4dc1f7fe23c281e3d4c6bcabe316d65428e3c06972a080a776d5fe2d"
+    },
+    "tests/fixtures/complete_execution/procedure.json": {
+      "bytes": 117,
+      "sha256": "sha256:c6dd8331e7ab4c53d16cd08d8bfe8e9e304356894e286edaea7b1f088cf6853a"
+    },
+    "tests/fixtures/complete_execution/reported-report.json": {
+      "bytes": 1157,
+      "sha256": "sha256:5af0509d65269c64a999ec80b6660069c40708df8128f5f10718712c73bd9036"
+    },
+    "tests/fixtures/complete_execution/reported-request.json": {
+      "bytes": 1093,
+      "sha256": "sha256:df84d3dc317e569405d8c56ac1eacfe13f4287f2d4554b873285c899e317d8cd"
+    },
+    "tests/fixtures/complete_execution/risk-report.json": {
+      "bytes": 763,
+      "sha256": "sha256:2be12315e86aaaa6b5bfcb90e1e78162e0393572a26a443e02212fba9851ba38"
+    },
+    "tests/fixtures/complete_execution/risk-request.json": {
+      "bytes": 749,
+      "sha256": "sha256:db1ae16f0dfe159eb525cd6c2b7f6bfb248e822a20e7318bef939cedef0b9c9c"
+    },
+    "tests/fixtures/complete_execution/target.json": {
+      "bytes": 50,
+      "sha256": "sha256:0cf912adb471bdc6e735395de3e095d04c5cf4b3312a02fc2975a2ba2cb96163"
+    }
+  },
+  "scope": "The mathematical database of twenty retained files gives one shifted continuous reference. Its parameter, original observations and attempt metadata do not select a later independent scientific application.",
+  "source_contracts": [
+    "geolean-complete-execution-observed-request/1",
+    "geolean-complete-execution-observed/1",
+    "geolean-complete-execution-risk-request/1",
+    "geolean-complete-execution-risk/1"
+  ],
+  "task": "GL-W44-A02-FIXTURE-POSITIVE",
+  "versioned_fixture": {
+    "bytes": 11048,
+    "path": "tests/lean/accept/CompleteExecution.lean",
+    "sha256": "sha256:77508d2f29b7e0ea2d5f02d48697eea67002f9c2f5d59c1424055955330ea3ba"
+  }
+}
