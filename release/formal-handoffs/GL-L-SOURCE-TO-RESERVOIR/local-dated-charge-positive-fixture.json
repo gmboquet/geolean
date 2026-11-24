@@ -1,0 +1,134 @@
+{
+  "expected": {
+    "accepted": true,
+    "gas_kg_c": {
+      "generated": 10,
+      "losses": 7,
+      "remaining": 15,
+      "retained": 3,
+      "spilled": 0
+    },
+    "oil_generated_bounds_kg_c": [
+      29,
+      31
+    ],
+    "oil_kg_c": {
+      "generated": 30,
+      "losses": 22,
+      "remaining": 30,
+      "retained": 8,
+      "spilled": 2
+    },
+    "oil_loss_bounds_from_sink_sum_kg_c": [
+      18,
+      26
+    ],
+    "oil_loss_intersection_kg_c": [
+      20,
+      24
+    ],
+    "oil_retained_bounds_kg_c": [
+      7,
+      9
+    ],
+    "original_event_ages_bp_years": {
+      "charge": 80,
+      "checkpoint": 70,
+      "deposition": 100,
+      "seal": 85,
+      "trap": 90
+    },
+    "original_source_carbon_kg_c": 100,
+    "parameters": [
+      "1/3",
+      "2/5"
+    ],
+    "unallocated_kg_c": 15
+  },
+  "format": "geolean-local-dated-source-charge-positive-fixture/1",
+  "originals": {
+    "bytes": 2068,
+    "path": "tests/fixtures/source_reservoir_charge/geological-cell-v1.json",
+    "sha256": "sha256:12485680c2b85ed41ae81ab400621d680f1917b1a2b83e127bc518d0f8500bd8"
+  },
+  "proof": {
+    "exit_code": 0,
+    "log": {
+      "artifact": "fixture-positive.log",
+      "bytes": 534,
+      "sha256": "sha256:82a3a794d9eef3875908c6cfdb22efe06514b2a71408e4d0925d0923463c9149"
+    },
+    "named_axioms": {
+      "GeoLean.SourceReservoirChargeFixture.exact_shared_cell_loss_enclosure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.SourceReservoirChargeFixture.original_geological_support_accepted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.SourceReservoirChargeFixture.retained_oil_gas_and_exclusive_losses": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "artifact": "SourceReservoirCharge.olean",
+      "bytes": 130600,
+      "sha256": "sha256:5f743270fba69071903798079ce1cca39b047d0af4f68625c39fbc3327d35bf5"
+    }
+  },
+  "proof_fixture": {
+    "bytes": 2947,
+    "path": "tests/lean/support/source_reservoir_charge/SourceReservoirCharge.lean",
+    "sha256": "sha256:d661a3d46030a8600d3d19b46ac9090f4b98de1754306ba26b466dce8262a82e"
+  },
+  "role_pins": {
+    "chronology": {
+      "bytes": 185,
+      "sha256": "sha256:7fde4e6a91b2127ed7821ae4509f90ecf17dd94c8878bcafc8233984d7bb673f"
+    },
+    "extractionInput": {
+      "bytes": 272,
+      "sha256": "sha256:aee8176bdcd69da71ebcd6afd766d92415a9966bbd353c97ffdc2a529854d3df"
+    },
+    "heat": {
+      "bytes": 82,
+      "sha256": "sha256:9175435775344aecfb86f3282b46631852fd0b8b3209f0d2ea767b26f0d3085e"
+    },
+    "law": {
+      "bytes": 266,
+      "sha256": "sha256:225ac6402c121cf45bd21d96ca6bc394dbd7dbdd48f49e662bd3812bc1ea4d9e"
+    },
+    "protocol": {
+      "bytes": 345,
+      "sha256": "sha256:167bc8cd42fa84915d4922c5d8b2f5bc348bda4451e1319ee996e5fba1714bf5"
+    },
+    "request": {
+      "bytes": 175,
+      "sha256": "sha256:d4e360dbc2bb20e4d24cca86b4ec808e14b31de0695d11ec429cdd40d4ce6571"
+    },
+    "reservoirInput": {
+      "bytes": 288,
+      "sha256": "sha256:883286c5311834027a5730b276d73d2f8551cb2c55cb2ad2e6a5802616d62840"
+    },
+    "supply": {
+      "bytes": 65,
+      "sha256": "sha256:3449d59dbfe0535485ffc8ab369c5f8dc9275d242a0113e58f201405a949a2d5"
+    },
+    "timeGeology": {
+      "bytes": 207,
+      "sha256": "sha256:5271cbb5e6b8706b3a61dd063922eb9fab2e7ecf09b8f8b66ed3f24bb7422fb7"
+    }
+  },
+  "scope": {
+    "bytes": 2920,
+    "path": "release/formal-handoffs/GL-L-SOURCE-TO-RESERVOIR/local-dated-charge-scope.json",
+    "sha256": "sha256:af6d64580833d5ebc8a69a7ed6b70d4679f96dd2a9189f0fea3c13c275a49155"
+  },
+  "scope_note": "The synthetic history chooses exactly one point in cell 7. Separate rational accounting of the two stage paths gives the expected material values. The original oil loss band intersects the generated-minus-retained outer budget on that same coordinate.",
+  "task": "GL-L-SOURCE-TO-RESERVOIR-FIXTURE-POSITIVE"
+}
