@@ -1,0 +1,56 @@
+{
+  "byte_limit": 16384,
+  "changed_field": {
+    "original": "1/15",
+    "path": "/charged_risk",
+    "replacement": "1/60"
+  },
+  "changed_report": {
+    "bytes": 9844,
+    "path": "tests/fixtures/checkpoint_campaign/declined-report-completed-only.json",
+    "sha256": "sha256:e08fcc6b081438f29aecbbe8cc11cbc0914bed31270932c65e831d168212c03a"
+  },
+  "depends_on": [
+    "GL-W44-RSI01-SCOPE"
+  ],
+  "expected_refusal": "CheckpointCampaignSource.Failure.chargeMismatch",
+  "fixture": {
+    "bytes": 1400,
+    "path": "tests/lean/accept/CheckpointDeclinedChargeNegative.lean",
+    "sha256": "sha256:e05817d8ac975bc2824fbdfa597d616f719a085ca1e4962be2ef1b2232335d12"
+  },
+  "format": "geolean-checkpoint-campaign-negative-fixture/1",
+  "independent_expected": "Both reports decline issuance and preserve the four complete receipt identities and chronology. The proposed 1/60 includes only completed reservations. Failed and withheld slots still consume their original charges. The checked exact ledger gives 1/15 and the conditional family limit stays 1/10.",
+  "original_report": {
+    "bytes": 9844,
+    "path": "tests/fixtures/checkpoint_campaign/declined-report.json",
+    "sha256": "sha256:9702a141272a5a8aa5f3f350d79e3ad8a68f2eff5fcafdfc257b2998f03e3502"
+  },
+  "positive_fixture": {
+    "bytes": 14350,
+    "path": "release/formal-handoffs/GL-W44-RSI01/local-positive-fixture.json",
+    "sha256": "sha256:b2bf433159f2b85cfc9231410dd539432b68699513223e088c516d2001e42622"
+  },
+  "preparation_compile": {
+    "axioms": {
+      "GeoLean.CheckpointDeclinedChargeNegativeFixture.completed_only_charge_excludes_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "diagnostics_sha256": "sha256:067a487f5058c5fbf1164657cb7e5c18efbe9da2f4b92c4fd2d6bcb17d36edb0",
+    "exit_code": 0,
+    "object_sha256": "sha256:2e1e7b12ece0e642c34c61d7b051d30e4bf087ae4d7c81a5248fadff3f831d41"
+  },
+  "task": "GL-W44-RSI01-FIXTURE-NEGATIVE",
+  "unchanged_request": {
+    "bytes": 8746,
+    "path": "tests/fixtures/checkpoint_campaign/request.json",
+    "sha256": "sha256:70d3dfb8b39cb223b6766ca110513b91918f5f52e6b5c2ed56e17a9740eb6371"
+  }
+}
