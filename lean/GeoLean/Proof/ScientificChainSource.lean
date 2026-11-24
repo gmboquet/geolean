@@ -1536,6 +1536,95 @@ theorem CheckedWorlds.source_meaning {hash selected source request limits bits}
     worlds.projection.agrees historical.projection fossil.projection :=
   ⟨checked.sourcePinned, decodeBytes_sound worlds.original, worlds.agrees⟩
 
+inductive RewardScope where
+  | conditionalFeedback | empiricalDiscovery | productionDecision | trainingReward
+  deriving DecidableEq
+
+private def rewardScope? : Value → Option RewardScope
+  | .string "model-conditional-scientific-feedback/v1" => some .conditionalFeedback
+  | .string "empirical-scientific-discovery/v1" => some .empiricalDiscovery
+  | .string "production-decision/v1" => some .productionDecision
+  | .string "training-reward/v1" => some .trainingReward
+  | _ => none
+
+structure RewardRequest where
+  scope : RewardScope
+  recordedContractAcceptance : Bool
+  recordedKernelCheck : Bool
+
+def rewardRequest? (value : Value) : Option RewardRequest := do
+  let fields ← sourceFields? value
+  let request ← object? ["requested_scope", "contract_accepted", "kernel_checked"] (← field? fields "reward")
+  let scope ← rewardScope? (← field? request "requested_scope")
+  let .bool contract ← field? request "contract_accepted" | none
+  let .bool kernel ← field? request "kernel_checked" | none
+  some ⟨scope, contract, kernel⟩
+
+inductive Usefulness where
+  | emptyWorldClass
+  | tooWide (width : ℚ)
+  | withinLimit (width : ℚ)
+  deriving DecidableEq
+
+def WorldDecision.usefulness (decision : WorldDecision) (maximum : ℚ) : Usefulness :=
+  match decision.targetEnclosure with
+  | none => .emptyWorldClass
+  | some range =>
+    let width := range.upper - range.lower
+    if width ≤ maximum then .withinLimit width else .tooWide width
+
+/-- Exact conditional feedback inputs. A useful set and its requested scope
+    are recorded separately from later verified scientific reward premises. -/
+structure CheckedUsefulness {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    {uncertainties : CheckedUncertainties checked} {forcing : CheckedForcing dependencies}
+    {chronology : CheckedChronology dependencies uncertainties} {historical : CheckedHistorical forcing chronology}
+    {fossil : CheckedFossil dependencies uncertainties} (worlds : CheckedWorlds historical fossil) where
+  requested : RewardRequest
+  original : decodeBytes rewardRequest? source limits = some requested
+  target : worlds.projection.units.id = checked.claim.target
+
+def CheckedWorlds.bindUsefulness {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    {uncertainties : CheckedUncertainties checked} {forcing : CheckedForcing dependencies}
+    {chronology : CheckedChronology dependencies uncertainties} {historical : CheckedHistorical forcing chronology}
+    {fossil : CheckedFossil dependencies uncertainties} (worlds : CheckedWorlds historical fossil) :
+    Option (CheckedUsefulness worlds) := do
+  let ⟨reward, original⟩ ← (decodeBytes rewardRequest? source limits).attach
+  if target : worlds.projection.units.id = checked.claim.target then some ⟨reward, original, target⟩
+  else none
+
+def CheckedUsefulness.decision {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    {uncertainties : CheckedUncertainties checked} {forcing : CheckedForcing dependencies}
+    {chronology : CheckedChronology dependencies uncertainties} {historical : CheckedHistorical forcing chronology}
+    {fossil : CheckedFossil dependencies uncertainties} {worlds : CheckedWorlds historical fossil}
+    (_ : CheckedUsefulness worlds) : Usefulness :=
+  worlds.projection.decision.usefulness checked.claim.maximumUsefulWidth
+
+theorem CheckedUsefulness.source_meaning {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    {uncertainties : CheckedUncertainties checked} {forcing : CheckedForcing dependencies}
+    {chronology : CheckedChronology dependencies uncertainties} {historical : CheckedHistorical forcing chronology}
+    {fossil : CheckedFossil dependencies uncertainties} {worlds : CheckedWorlds historical fossil}
+    (result : CheckedUsefulness worlds) :
+    Pinned hash source checked.declared.source ∧ Pinned hash request selected ∧
+    (∃ document, Grammar.ByteDocument source document ∧ Grammar.Admissible limits source document ∧
+      rewardRequest? document = some result.requested) ∧
+    worlds.projection.units.id = checked.claim.target ∧
+    result.decision = worlds.projection.decision.usefulness checked.claim.maximumUsefulWidth :=
+  ⟨checked.sourcePinned, checked.requestPinned, decodeBytes_sound result.original, result.target, rfl⟩
+
+theorem WorldDecision.withinLimit_iff (decision : WorldDecision) (maximum width : ℚ) :
+    decision.usefulness maximum = .withinLimit width ↔
+    ∃ range, decision.targetEnclosure = some range ∧ width = range.upper - range.lower ∧ width ≤ maximum := by
+  cases enclosure : decision.targetEnclosure with
+  | none => simp [usefulness, enclosure]
+  | some range =>
+    by_cases limit : range.upper - range.lower ≤ maximum
+    · simp [usefulness, enclosure, limit, eq_comm, and_left_comm] <;> grind
+    · simp [usefulness, enclosure, limit] <;> grind
+
 #print axioms Checked.source_meaning
 #print axioms Checked.measurement_requirement
 #print axioms Uncertainties.groups_preserve
@@ -1548,5 +1637,7 @@ theorem CheckedWorlds.source_meaning {hash selected source request limits bits}
 #print axioms CheckedFossil.source_meaning
 #print axioms CheckedHistorical.source_meaning
 #print axioms CheckedWorlds.source_meaning
+#print axioms CheckedUsefulness.source_meaning
+#print axioms WorldDecision.withinLimit_iff
 
 end GeoLean.Proof.ScientificChainSource
