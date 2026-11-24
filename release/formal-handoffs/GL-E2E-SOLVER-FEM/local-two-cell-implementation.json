@@ -1,0 +1,106 @@
+{
+  "build_diagnostic_sha256": "sha256:b7b67dcf21d2692cc4d5fafe116a847bac0fa12319334679377df51cf8f301da",
+  "candidate_revision": "7499a94b5d85a06fa62796b38377fa4c9cb9e3e1",
+  "compiler_environment": {
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock": {
+      "path": "lake-manifest.json",
+      "revision": "7499a94b5d85a06fa62796b38377fa4c9cb9e3e1",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "package_overrides_sha256": "sha256:e7c09221604ee2e92ae53170947a9969047cd9abe996496149a879f8ecb17e70",
+    "verified_bundle": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    }
+  },
+  "depends_on": [
+    "GL-E2E-SOLVER-FEM-SCOPE"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "named_source_audits": {
+    "GeoLean.FEM.MixedSquareReplay.ResolvedContext.load_integral": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FEM.MixedSquareReplay.original_enclosures": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FEM.MixedSquareReplay.replay_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.FEM.MixedSquareReplay.resolved_original_enclosures": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "next_task": "GL-E2E-SOLVER-FEM-READY",
+  "observed_source_change_history": {
+    "exact mixed-square report and request replay": {
+      "path": "lean/GeoLean/FEM/MixedSquareReplay.lean",
+      "revision": "41b9e4658a75433119c6aed9a906106e20d95195",
+      "sha256": "sha256:0b6fcb05ecca069399959a02ca83c24fc996ff93d3c688d50a562aa3875c3faf"
+    },
+    "original cellwise loads and their integral": {
+      "path": "lean/GeoLean/FEM/MixedSquareReplay.lean",
+      "revision": "892caecf0bf0a1c92bc921a901cce9919bda9ef0",
+      "sha256": "sha256:d6df74678a82987db575e7beebe0c38875c6474c80437afd3c6461dec52f742e"
+    },
+    "original continuum output functional": {
+      "path": "lean/GeoLean/FEM/MixedSquareReplay.lean",
+      "revision": "83aa56a0406cddb7830bca7b0d58a0d06af06c54",
+      "sha256": "sha256:deba1f0fd646e35ed32de427e44ee12f0d28d10a49cd0d25e93b090c9235bb57"
+    },
+    "resolved original source and solver context": {
+      "path": "lean/GeoLean/FEM/MixedSquareReplay.lean",
+      "revision": "5596bb8fe4aa78d3930dad106c23eab68283db5a",
+      "sha256": "sha256:bbc1d62773a89d0f8bbc5d00aaca29cd6ad710fb3119fa3bba54cd06b4bc07a4"
+    }
+  },
+  "owner_source": {
+    "bytes": 12851,
+    "path": "lean/GeoLean/FEM/MixedSquareReplay.lean",
+    "revision": "945569a149781602abff5c26764438f49f7c0990",
+    "sha256": "sha256:deba1f0fd646e35ed32de427e44ee12f0d28d10a49cd0d25e93b090c9235bb57"
+  },
+  "regular_renderer": {
+    "path": "geolean/core/mixed_square_native.py",
+    "revision": "7499a94b5d85a06fa62796b38377fa4c9cb9e3e1",
+    "sha256": "sha256:061d000e102a0f3f0f9c047459a546cf91fcad4bd659a4920a6dc098ced0c313"
+  },
+  "scope": {
+    "path": "release/formal-handoffs/GL-E2E-SOLVER-FEM/local-two-cell-scope.json",
+    "revision": "7499a94b5d85a06fa62796b38377fa4c9cb9e3e1",
+    "sha256": "sha256:eb574f3b6edf37d031df0b3b8ee339952c7dc221357a88503125a688a0662bc6",
+    "task": "GL-E2E-SOLVER-FEM-SCOPE"
+  },
+  "source_signature_diagnostic_sha256": "sha256:dbbc6acf1ecd99ed6e213bc5639202f02833da0e26b042215ffb0a0b83018db4",
+  "status": "existing_scoped_implementation_verified",
+  "task": "GL-E2E-SOLVER-FEM-CHANGE-01"
+}
