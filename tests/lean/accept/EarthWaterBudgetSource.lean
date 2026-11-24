@@ -32,4 +32,23 @@ theorem original_volume_balance_and_trace :
 
 #print axioms original_volume_balance_and_trace
 
+private def changedSource : List UInt8 :=
+  (include_str "../../fixtures/language_v1_earth_water_budget/wrong-inflow-dimension.sci").toUTF8.data.toList
+
+private def changedDigest := ascii "416cd42b6ca4a33bedbed01204755608a2adbc8d992d26d53db1f6577e735be6"
+
+private def areaBudget : Budget :=
+  { budget with inflow := { budget.inflow with unit := .power .centimetre .unsigned (ascii "2") } }
+
+private def refusedAtCompilation : Bool :=
+  match replay changedSource changedDigest limits areaBudget with
+  | .error .compilation => true
+  | _ => false
+
+theorem area_inflow_refused_at_typed_lowering :
+    (program changedDigest areaBudget).bytes = changedSource ∧ refusedAtCompilation = true := by
+  decide +kernel
+
+#print axioms area_inflow_refused_at_typed_lowering
+
 end GeoLean.EarthWaterBudgetSourceFixture
