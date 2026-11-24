@@ -1,0 +1,95 @@
+{
+  "actual_runtime_output": "GeoLean.W13.RiskSelectionFixture.Outcome.selectionMismatch\n'GeoLean.W13.RiskSelectionFixture.wrong_digest_is_refused' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "candidate": "d699f517200325fab98301ecbe4cf89bcaba05ff",
+  "commands": {
+    "build": [
+      "lake",
+      "build",
+      "+GeoLean.EventBounds",
+      "+GeoLean.Wire.Scientific.Roots.CertificateViews"
+    ],
+    "negative": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "PRIVATE_OUT/Rejected.olean",
+      "release/formal-handoffs/GL-W13/fixtures/RejectWrongDigest.lean"
+    ],
+    "positive": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "PRIVATE_LIB/GeoLean/W13/RiskSelectionFixture.olean",
+      "release/formal-handoffs/GL-W13/fixtures/RiskSelectionFixture.lean"
+    ],
+    "source_audit": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "lean/GeoLean/Wire/Scientific/Roots/CertificateViews.lean"
+    ]
+  },
+  "compiler_build": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "depends_on": [
+    "GL-W13-REPLAY-POSITIVE",
+    "GL-W13-FIXTURE-NEGATIVE"
+  ],
+  "environment": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+  "fixture": {
+    "path": "release/formal-handoffs/GL-W13/local-risk-selection-fixture-negative.json",
+    "revision": "d4112c9c749af2fcb7cb72b3f4fe340f52437252",
+    "sha256": "sha256:37eac7cf75ff98dbe48c1824832d2c61c2f4e35891c4aaa0c255a017d524e557",
+    "task": "GL-W13-FIXTURE-NEGATIVE"
+  },
+  "fixture_named_axioms": {
+    "GeoLean.W13.RiskSelectionFixture.wrong_digest_is_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "negative_contrast": {
+    "all_other_bytes_preserved": true,
+    "field": "selected[0].bound_certificate.digest",
+    "original": "sha256:0101010101010101010101010101010101010101010101010101010101010101",
+    "original_digest": "sha256:10c22b4c3c8041143cdf5e168f91176d56178122bf2c6166ab5475ae59c304c7",
+    "unchanged_event": "sha256:6c20a6056af60fa51183f820403762892998183079dd9e017bc6f31a6b2d3cae",
+    "unchanged_tied_failure_upper": "1/3",
+    "variant": "sha256:145e5b9b0c7f535153b1d8f369423c3123271ff49b90b0bbc94e37503c58a90e",
+    "variant_digest": "sha256:6fbfbf77b13b38a9585d4cf5c9b7f24c24671611f679864ec07f4966f36edda2"
+  },
+  "negative_fixture_object_sha256": "sha256:745995d0a915a4976888335d61eec6f485bdb9d1cf4cd299444f6b39b8de232d",
+  "positive": {
+    "path": "release/formal-handoffs/GL-W13/local-risk-selection-replay-positive.json",
+    "revision": "4a5988560742ce44ac00e81735eac6c674389a4d",
+    "sha256": "sha256:6589d1828f9b89f1d1f42f57d5c8971453e003ea70e0d86e1ca9b89f53f19a02",
+    "task": "GL-W13-REPLAY-POSITIVE"
+  },
+  "positive_fixture_object_sha256": "sha256:40eadc579377ef0535d8bf258fa5f84b7721e07507a66b62250c573021087228",
+  "readiness": {
+    "path": "release/formal-handoffs/GL-W13/local-risk-selection-ready.json",
+    "revision": "4f5806dd611fe008d424798637f495ed649e1fb6",
+    "sha256": "sha256:546ad0e9d6ed4303f577107eb13464bbdab6db199e14cd8f1956b404c9b7ae74",
+    "task": "GL-W13-READY"
+  },
+  "refusal": "selectionMismatch",
+  "runtime_log_sha256": "sha256:2fa888a1307e4ef73c9245b0c9742c8b1b3cf243f337cb818feca764d5420258",
+  "schema": "geolean-local-formal-task/1",
+  "status": "WRONG_EQUAL_RISK_DIGEST_NATIVE_REFUSAL",
+  "task": "GL-W13-REPLAY-NEGATIVE"
+}
