@@ -1,0 +1,118 @@
+{
+  "expected": {
+    "accepted": true,
+    "arrival_window_s": [
+      13,
+      23
+    ],
+    "bed_residuals_kg_n": [
+      0,
+      0
+    ],
+    "column_residuals_kg_n": [
+      0,
+      0
+    ],
+    "element": "nitrogen",
+    "elemental_balance_kg_n": {
+      "arrivals": 6,
+      "burial": 2,
+      "closing": 23,
+      "export": 3,
+      "opening": 22,
+      "residual": 0
+    },
+    "external_residual_interval_kg_n": [
+      -5,
+      5
+    ],
+    "local_pass": true,
+    "original_phase_arrivals_kg_n": [
+      4,
+      2
+    ],
+    "source_window_s": [
+      10,
+      20
+    ],
+    "unit": "kg-N"
+  },
+  "format": "geolean-local-river-elemental-receiver-positive-fixture/1",
+  "originals": {
+    "bytes": 2048,
+    "path": "tests/fixtures/river_elemental_receiver/elemental-arrival-v1.json",
+    "sha256": "sha256:fcaf8a5a3d3c364d0e501df5b8ce988ff58c8c24c9caac1716d34da36be2cbe2"
+  },
+  "proof": {
+    "exit_code": 0,
+    "log": {
+      "artifact": "fixture-positive.log",
+      "bytes": 543,
+      "sha256": "sha256:3b941322af5b5a2a1d870a0784af0acf84b51267577b7261217da72ab49a0e15"
+    },
+    "named_axioms": {
+      "GeoLean.RiverElementalReceiverFixture.exact_elemental_and_local_balances": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverElementalReceiverFixture.external_enclosure_without_internal_offsets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverElementalReceiverFixture.selected_original_arrival_admitted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "artifact": "RiverElementalReceiver.olean",
+      "bytes": 127432,
+      "sha256": "sha256:85644babda9598c35310eff9d98854cb5d706623c456e4b20a3a7940e931d012"
+    }
+  },
+  "proof_fixture": {
+    "bytes": 3049,
+    "path": "tests/lean/support/river_elemental_receiver/RiverElementalReceiver.lean",
+    "sha256": "sha256:ecf3db023fffea4ec736618e14d78f36b7940c19bd9bf6401ffe75b18ef28936"
+  },
+  "role_pins": {
+    "budgetRequest": {
+      "bytes": 447,
+      "sha256": "sha256:85084a90d718a3bd6b136eebb3333a882c74348f59f525ab40f23a14eb263eaa"
+    },
+    "configuration": {
+      "bytes": 249,
+      "sha256": "sha256:cbfdcb2e663eceead0856af5bfc15065858edaa9aa45cc3225abe4049b153755"
+    },
+    "output": {
+      "bytes": 542,
+      "sha256": "sha256:e5abbc6ed0016bf2cf82e2dda2e6471160c8dbffdd7d0bf1a0d0f2a49d52f838"
+    },
+    "receiverInput": {
+      "bytes": 198,
+      "sha256": "sha256:d705b6d7e1bcf94bd4970796bf5b38711238efb7ff331c33c8ec032000be3d06"
+    },
+    "route": {
+      "bytes": 110,
+      "sha256": "sha256:1d93259e8bb88c558e50ef9570be679626fe69764b101b62c29b5b5f60e9eafc"
+    },
+    "transferReport": {
+      "bytes": 151,
+      "sha256": "sha256:c8831dcc0dbaab26e31f674ec88fb768cbea8e995451b7694021267c1df54c57"
+    },
+    "transferRequest": {
+      "bytes": 174,
+      "sha256": "sha256:b64d60fbb3b055e47f5287f0caa3280ae5de74d364e9496f48a058f2da43b181"
+    }
+  },
+  "scope": {
+    "bytes": 2736,
+    "path": "release/formal-handoffs/GL-L-RIVER-NUTRIENT-HAB/local-elemental-receiver-scope.json",
+    "sha256": "sha256:d471b2c421536c63f21f5c7f5b3826f6243f0eb78c527f1491f7116140925f25"
+  },
+  "scope_note": "The synthetic original window has separate dissolved and particulate nitrogen budgets. Exact arithmetic on each original ledger gives zero residual. Directed external enclosures yield the same-window aggregate band.",
+  "task": "GL-L-RIVER-NUTRIENT-HAB-FIXTURE-POSITIVE"
+}
