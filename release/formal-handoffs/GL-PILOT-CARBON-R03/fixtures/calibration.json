@@ -1,0 +1,1 @@
+{"basis_sensitivities":{},"format":"scicert-water-carbon-worksheet-calibration/1","independent_error":"1/4","input_range":["1/1","4/1"],"instrument_id":"test-flux-sensor","offset":"17/2","output_unit":"kg-C","raw_unit":"reading-counts","scale":"-2/1","time_datum":"sha256:d42ce55b18d22a02cdb0bb77f67c5042922b4eb01c55bd4301d0e02dd9bf0a70","valid_time_s":["90/1","210/1"]}
