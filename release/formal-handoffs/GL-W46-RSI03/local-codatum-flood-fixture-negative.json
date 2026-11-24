@@ -1,0 +1,188 @@
+{
+  "application_boundary": "Committed GeoLean development fixtures only. Applicable measurement, population, release, external originals and named handoff prerequisites retain their original scope. No new native replay is claimed by this fixture-selection receipt.",
+  "candidate": "dd72fd3368829df5f340859700522119fd379499",
+  "depends_on": [
+    "GL-W46-RSI03-SCOPE"
+  ],
+  "fixture": {
+    "bytes": 22069,
+    "path": "tests/lean/accept/CoDatumFloodReplay.lean",
+    "revision": "23b1e98e89aecb2b43f203cad8a9442dbba7fce5",
+    "sha256": "sha256:32d74c63ea4247042a6ed7b2e1f21c5d42649dffd5dc508b0225cc2915d4f46b"
+  },
+  "format": "geolean-retained-fixture-selection/1",
+  "originals": {
+    "canonical_inventory_sha256": "sha256:32cbeabb188d53bcd906c0df5e0ccdc7dc29e0febcff63e2f94e20e6bb8843e0",
+    "count": 67,
+    "root": "tests/fixtures/codatum_flood"
+  },
+  "prerecorded_evidence": {
+    "native": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$NEGATIVE_OUTPUT/CoDatumFloodReplay.olean\" tests/lean/accept/CoDatumFloodReplay.lean",
+      "diagnostic_sha256": "sha256:33ee470c3805f7fb100fede3d538380d15a60f29421b15ec1c267808987d498f",
+      "exit_code": 0,
+      "fixture": {
+        "depends_on": [
+          "GL-W46-RSI03-CHANGE-20"
+        ],
+        "named_declarations": 10,
+        "path": "tests/lean/accept/CoDatumFloodReplay.lean",
+        "revision": "23b1e98e89aecb2b43f203cad8a9442dbba7fce5",
+        "sha256": "sha256:32d74c63ea4247042a6ed7b2e1f21c5d42649dffd5dc508b0225cc2915d4f46b"
+      },
+      "guard_execution": "Lean elaboration checked each exact original typed guard.",
+      "named_axiom_audit": {
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedRelease.disjoint_public_originals": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.CheckedResidualCovariance.variance_nonnegative": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.CoDatum.contrast_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.Comparison.rejection_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.PartialEnclosure.depth_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.PreparedSurvey.measured_lineage": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.ResidualMeaning.contrast_variance": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.joint_residual_coverage": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.projected_extent_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Validation.CoDatumFloodObservation.projected_mean_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object_sha256": "sha256:7340b75165b0ca5fa038f159c0064354e193073187cff92d636f48d676c50ffb"
+    },
+    "ready": {
+      "bytes": 42217,
+      "path": "release/formal-handoffs/GL-W46-RSI03/local-codatum-flood-readiness.json",
+      "revision": "f44e7540b382655215640d79cc2f2cbcfbd2a201",
+      "sha256": "sha256:e57e3eea070b3fa0a002694a439bb6944c02bdccc431ff341fa14e42e741fefa"
+    },
+    "replay": {
+      "bytes": 45103,
+      "path": "release/formal-handoffs/GL-W46-RSI03/local-codatum-flood-replay-negative.json",
+      "revision": "fccaae7edc8de20ee31fd489c538ffe7c81a5c58",
+      "sha256": "sha256:7559a4c63bdcae89b348939a23b67603236332c86f6e66faef206a6451850beb"
+    }
+  },
+  "scope": {
+    "bytes": 2831,
+    "path": "release/formal-handoffs/GL-W46-RSI03/local-codatum-flood-observation.json",
+    "revision": "7862f8df0ec5197d7c65c844a94067070ae139bf",
+    "sha256": "sha256:753030113714980a1d29ce52e0cefbb3fd27fa1a6ed96a6155c14bb424fccf84"
+  },
+  "scope_contract": "geolean-codatum-flood-observation/1",
+  "selection": {
+    "baseline_document": {
+      "bytes": 1300,
+      "path": "tests/fixtures/codatum_flood/released/wet-water.json",
+      "sha256": "sha256:84577b0fdd25a3558b8a6ba7c6447a03851953ab4ed5c9717b217c1cc0d6a648"
+    },
+    "changed_field": "instrument",
+    "choice": "foreign-instrument-reading",
+    "missing_role_refusal": ".roleMismatch",
+    "native_guard": "#guard readingRefusal wrongInstrumentReading == some .roleMismatch",
+    "retained_suite_count": 27,
+    "scope": "The existing fixture audit independently checked the exact one-field role substitution. This selection verifies committed fixture identities and uses its observed diagnostic.",
+    "single_field_comparison": {
+      "baseline": {
+        "bytes": 1300,
+        "sha256": "sha256:84577b0fdd25a3558b8a6ba7c6447a03851953ab4ed5c9717b217c1cc0d6a648"
+      },
+      "changed_field": "instrument",
+      "expected_refusal": ".roleMismatch",
+      "foreign_bed_instrument": {
+        "bytes": 107,
+        "sha256": "sha256:ae8ad41337ac5ed1a100dc9cdf27bacd3e54981ea1bcfe3a3703ae05c72aeb05"
+      },
+      "selected_water_instrument": {
+        "bytes": 107,
+        "sha256": "sha256:436f3e42378c1ffbfa7e6eaceb25336c7522f312a98337b60bb7f56984d5d838"
+      },
+      "variant": {
+        "bytes": 1300,
+        "sha256": "sha256:2e06e22eedc780c89f185686e0887135fa6376be172603e292c67e47ec21fe0e"
+      }
+    },
+    "variant_document": {
+      "bytes": 1300,
+      "path": "tests/fixtures/codatum_flood/controls/foreign-instrument-reading.json",
+      "sha256": "sha256:2e06e22eedc780c89f185686e0887135fa6376be172603e292c67e47ec21fe0e"
+    }
+  },
+  "status": "SELECTED_AND_VERIFIED_AGAINST_RETAINED_NATIVE_REPLAY",
+  "task": "GL-W46-RSI03-FIXTURE-NEGATIVE"
+}
