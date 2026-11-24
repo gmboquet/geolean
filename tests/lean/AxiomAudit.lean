@@ -315,6 +315,9 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 #print axioms GeoLean.Dynamics.E2EForwardPublication.Consequences.realized
 #print axioms GeoLean.Dynamics.E2EForwardPublication.replayBytes_sound
 #print axioms GeoLean.Dynamics.E2EForwardPublication.FromOriginal.registered_spatial_output
+#print axioms GeoLean.FEM.AnisotropicSource.Wire.decodeRequest_normalized_boundaries
+#print axioms GeoLean.FEM.E2ETwoCellBalance.selected_mesh_vertex
+#print axioms GeoLean.Dynamics.E2EForwardPublication.FromOriginal.registered_mesh_context
 #print axioms GeoLean.Statistics.E2EChronologyObservations.registeredCovariance_psd
 #print axioms GeoLean.Statistics.E2EFossilCounts.readOriginalRoster_sourceCells
 #print axioms GeoLean.Statistics.E2EObservationReplay.original_observations

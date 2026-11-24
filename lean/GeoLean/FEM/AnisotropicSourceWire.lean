@@ -1,4 +1,6 @@
 import GeoLean.FEM.AnisotropicSource
+import GeoLean.Wire.Scientific.Scalars
+import GeoLean.Wire.Graph.ReferenceNodes
 
 /-! Strict original-byte schema and separate request correspondence for the
 bounded multi-cell 2D constant-SPD/affine-positive-scalar RT0 finite replay.
@@ -6,6 +8,7 @@ Unsupported shapes and excessive finite resources fail decoding; there is no
 host-normalised substitute for packet or request bytes. -/
 namespace GeoLean.FEM.AnisotropicSource.Wire
 open GeoLean.Wire GeoLean.Wire.Fields GeoLean.FEM.AnisotropicSource
+open GeoLean.Scientific (decodeDimension decodeDimension_sound dimensionless dimensionValue)
 
 def null? : Value → Option Unit
   | .null => some ()
@@ -56,28 +59,95 @@ def decodeBoundaryKind (value : Value) : Option BoundaryKind :=
   | .string "neumann/v1" => some BoundaryKind.neumann
   | _ => none
 
+private theorem object_shape {keys original fields}
+    (accepted : object? keys original = some fields) : original = .object fields := by
+  cases original <;> simp only [object?, reduceCtorEq] at accepted
+  next entries =>
+    split at accepted
+    · exact congrArg Value.object (Option.some.inj accepted)
+    · contradiction
+
+private def readField (fields : List (String × Value)) (key : String) (decode : Value → Option α) :
+    Option α :=
+  (field? fields key).bind decode
+
+private def boundaryVertices? (value : Value) : Option (Nat × Nat) := do
+  let [first, second] ← array? (natural? 1_000_000) value | none
+  return (first, second)
+
 def decodeBoundary (value : Value) : Option BoundaryRecord := do
   let fields ← object? ["vertices","kind","unit"] value
-  let vertices ← array? (natural? 1_000_000) (← field? fields "vertices")
-  let pair ← match vertices with
-    | [first,second] => some (first,second)
-    | _ => none
-  let kind ← decodeBoundaryKind (← field? fields "kind")
-  let unit ← array? (natural? 0) (← field? fields "unit")
-  if unit.length=7 then some ⟨pair.1,pair.2,kind⟩ else none
+  let pair ← readField fields "vertices" boundaryVertices?
+  let kind ← readField fields "kind" decodeBoundaryKind
+  let unit ← readField fields "unit" decodeDimension
+  guard (unit = dimensionless)
+  return ⟨pair.1, pair.2, kind⟩
+
+def NormalizedBoundary (original : Value) : Prop :=
+  ∃ fields, original = .object fields ∧
+    field? fields "unit" = some (dimensionValue dimensionless)
+
+theorem decodeBoundary_normalized {original boundary}
+    (accepted : decodeBoundary original = some boundary) : NormalizedBoundary original := by
+  unfold decodeBoundary at accepted
+  obtain ⟨fields, parsed, remaining⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨_, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨_, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨unit, decoded, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨_, normalized, _⟩ := Option.bind_eq_some_iff.mp remaining
+  have zero : unit = dimensionless := by simpa [guard] using normalized
+  obtain ⟨raw, field, read⟩ := Option.bind_eq_some_iff.mp decoded
+  have exactUnit := decodeDimension_sound read
+  rw [zero] at exactUnit
+  exact ⟨fields, object_shape parsed, field.trans (congrArg some exactUnit)⟩
 
 def decodeMesh (bits : Nat) (value : Value) : Option Mesh := do
   let fields ← object? ["format","dimension","vertices","elements","diffusion","shape_regularity","boundaries"] value
-  literal? "scicert-fem-certificate/0.2" (← field? fields "format")
-  let dimension ← natural? 2 (← field? fields "dimension")
+  readField fields "format" (literal? "scicert-fem-certificate/0.2")
+  let dimension ← readField fields "dimension" (natural? 2)
   if dimension≠2 then none else do
-    let vertices ← array? (decodeVec bits) (← field? fields "vertices")
-    let elements ← array? decodeCell (← field? fields "elements")
-    let materials ← array? (decodeCellMaterial bits) (← field? fields "diffusion")
-    let boundaries ← array? decodeBoundary (← field? fields "boundaries")
+    let vertices ← readField fields "vertices" (array? (decodeVec bits))
+    let elements ← readField fields "elements" (array? decodeCell)
+    let materials ← readField fields "diffusion" (array? (decodeCellMaterial bits))
+    let boundaries ← readField fields "boundaries" (array? decodeBoundary)
     if elements.length=0 ∨ maxCells<elements.length ∨ maxVertices<vertices.length ∨
         maxBoundaryRecords<boundaries.length ∨ materials.length≠elements.length then none else do
-      some ⟨vertices,elements,materials,← rational? bits (← field? fields "shape_regularity"),boundaries⟩
+      let shape ← readField fields "shape_regularity" (rational? bits)
+      return ⟨vertices,elements,materials,shape,boundaries⟩
+
+
+/-- The ordered boundary list at the exact mesh source has the records
+used by the check, each with its original dimensionless declaration. -/
+def NormalizedMeshBoundaries (original : Value) (boundaries : List BoundaryRecord) : Prop :=
+  ∃ fields entries, original = .object fields ∧ field? fields "boundaries" = some (.array entries) ∧
+    entries.mapM decodeBoundary = some boundaries ∧ ∀ entry ∈ entries, NormalizedBoundary entry
+
+theorem decodeMesh_normalized_boundaries {bits original mesh}
+    (accepted : decodeMesh bits original = some mesh) :
+    NormalizedMeshBoundaries original mesh.boundaries := by
+  unfold decodeMesh at accepted
+  obtain ⟨fields, parsed, remaining⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨_, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨_, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  split at remaining
+  · contradiction
+  obtain ⟨vertices, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨elements, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨materials, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨boundaries, decoded, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  split at remaining
+  · contradiction
+  obtain ⟨shape, _, returned⟩ := Option.bind_eq_some_iff.mp remaining
+  cases Option.some.inj returned
+  obtain ⟨raw, field, entriesRead⟩ := Option.bind_eq_some_iff.mp decoded
+  cases raw <;> simp only [array?] at entriesRead
+  all_goals try contradiction
+  next entries =>
+    refine ⟨fields, entries, object_shape parsed, field, entriesRead, ?_⟩
+    intro entry listed
+    obtain ⟨boundary, _, read⟩ := GeoLean.Wire.Graph.forall2_left
+      (GeoLean.Wire.Graph.mapM_some_relation decodeBoundary entriesRead) listed
+    exact decodeBoundary_normalized read
 
 def decodeCandidate (bits : Nat) (value : Value) : Option (List ℚ) :=
   array? (rational? bits) value
@@ -122,11 +192,39 @@ def decodePacket (bits : Nat) (value : Value) : Option Packet := do
 
 def decodeRequest (bits : Nat) (value : Value) : Option Request := do
   let fields ← object? ["format","mesh","load","candidate_nodal_values","dirichlet_values","energy_error_bound","qoi"] value
-  literal? "scicert-equilibrated-flux-request/0.1" (← field? fields "format")
-  some ⟨← decodeModel bits (← field? fields "mesh") (← field? fields "load")
-    (← field? fields "candidate_nodal_values") (← field? fields "dirichlet_values"),
-    ← rational? bits (← field? fields "energy_error_bound"),
-    ← decodeQoi bits (← field? fields "qoi")⟩
+  readField fields "format" (literal? "scicert-equilibrated-flux-request/0.1")
+  let mesh ← field? fields "mesh"
+  let load ← field? fields "load"
+  let candidate ← field? fields "candidate_nodal_values"
+  let dirichlet ← field? fields "dirichlet_values"
+  let model ← decodeModel bits mesh load candidate dirichlet
+  let radius ← readField fields "energy_error_bound" (rational? bits)
+  let qoi ← readField fields "qoi" (decodeQoi bits)
+  return ⟨model, radius, qoi⟩
+
+theorem decodeRequest_normalized_boundaries {bits original requested}
+    (accepted : decodeRequest bits original = some requested) :
+    ∃ fields mesh, original = .object fields ∧ field? fields "mesh" = some mesh ∧
+      NormalizedMeshBoundaries mesh requested.model.mesh.boundaries := by
+  unfold decodeRequest at accepted
+  obtain ⟨fields, parsed, remaining⟩ := Option.bind_eq_some_iff.mp accepted
+  obtain ⟨_, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨mesh, field, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨_, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨_, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨_, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨model, modelRead, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨_, _, remaining⟩ := Option.bind_eq_some_iff.mp remaining
+  obtain ⟨_, _, returned⟩ := Option.bind_eq_some_iff.mp remaining
+  cases Option.some.inj returned
+  unfold decodeModel at modelRead
+  obtain ⟨decoded, meshRead, modelRead⟩ := Option.bind_eq_some_iff.mp modelRead
+  obtain ⟨_, _, modelRead⟩ := Option.bind_eq_some_iff.mp modelRead
+  obtain ⟨_, _, modelRead⟩ := Option.bind_eq_some_iff.mp modelRead
+  obtain ⟨_, _, returned⟩ := Option.bind_eq_some_iff.mp modelRead
+  cases Option.some.inj returned
+  exact ⟨fields, mesh, object_shape parsed, field, decodeMesh_normalized_boundaries meshRead⟩
+
 
 def Meaning (packet request : List UInt8) (limits : Limits) (bits : Nat) (requested : Request) : Prop :=
   ∃ source goal data,

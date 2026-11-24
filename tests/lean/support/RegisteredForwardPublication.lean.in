@@ -79,6 +79,22 @@ theorem changedOutputWeightRefused :
     (replayBytes {} 8192 pins {original with request := changedOutputWeight} bounds).isNone = true :=
   by decide +kernel
 
+private def expectedBoundaryRoster : List AnisotropicSource.BoundaryRecord :=
+  [⟨0, 1, .dirichlet⟩, ⟨1, 3, .neumann⟩, ⟨2, 3, .neumann⟩, ⟨0, 2, .dirichlet⟩]
+
+theorem originalMeshContext :
+    ∃ replayed, result = some replayed ∧ MeshContext request replayed.fem ∧
+      replayed.fem.packet.model.mesh.boundaries = expectedBoundaryRoster := by
+  have selected : result.map (fun replayed => replayed.fem.packet.model.mesh.boundaries) =
+      some expectedBoundaryRoster := by decide +kernel
+  obtain ⟨replayed, accepted, original⟩ := certified
+  rw [accepted] at selected
+  exact ⟨replayed, accepted, original.registered_mesh_context, Option.some.inj selected⟩
+
+theorem changedBoundaryDimensionRefused :
+    (replayBytes {} 8192 pins {original with request := changedBoundaryDimension} bounds).isNone = true :=
+  by decide +kernel
+
 theorem changedMeshRefused :
     (replayBytes {} 8192 pins {original with request := changedMesh} bounds).isNone = true :=
   by decide +kernel
@@ -100,6 +116,8 @@ theorem wrongFEMRequestRefused :
 #print axioms registeredSpatialLoad
 #print axioms registeredSpatialOutput
 #print axioms changedOutputWeightRefused
+#print axioms originalMeshContext
+#print axioms changedBoundaryDimensionRefused
 #print axioms changedMeshRefused
 #print axioms wrongTerminalRefused
 #print axioms observationUseRefused

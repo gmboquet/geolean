@@ -60,6 +60,23 @@ theorem mesh_nondegenerate (i : Fin 2) : (rationalEdges (meshVertices i)).det �
 theorem mesh_cells (i : Fin 2) : mesh.cell i = Cell.ofRationalVertices (meshVertices i) (mesh_nondegenerate i) := by
   fin_cases i <;> rfl
 
+/-- Read the real vertex coordinates in the source's oriented cell order. -/
+def indexedVertex (original : AnisotropicSource.Mesh) (cell : Fin 2) (vertex : Fin 3) : Coordinates 2 :=
+  let element := original.elements[cell.val]!
+  let indices : Fin 3 → Nat := ![element.v0, element.v1, element.v2]
+  let point := original.vertices[indices vertex]!
+  ![(point.x : ℝ), (point.y : ℝ)]
+
+theorem selected_mesh_vertex {packet : Packet} (checked : E2ETwoCellReplay.selectedMesh packet)
+    (cell : Fin 2) (vertex : Fin 3) :
+    (mesh.cell cell).vertex vertex = indexedVertex packet.model.mesh cell vertex := by
+  rw [mesh_cells, Cell.ofRationalVertices_vertex]
+  unfold indexedVertex
+  rw [checked.1, checked.2.1]
+  funext coordinate
+  fin_cases cell <;> fin_cases vertex <;> fin_cases coordinate <;>
+    norm_num [meshVertices, realVertices, leftVertices, rightVertices]
+
 theorem jacobian_one (i : Fin 2) : (mesh.cell i).jacobian = 1 := by
   fin_cases i
   · change (Cell.ofRationalVertices leftVertices left_nondegenerate).jacobian = 1
