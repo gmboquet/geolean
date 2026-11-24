@@ -1,0 +1,121 @@
+{
+  "check": {
+    "compiled_object_sha256": "sha256:4ebe84a5817163040cd48794b74a7980e69eaea2c8fa21a984d5844e76384ab3",
+    "exit_code": 0,
+    "log_sha256": "sha256:57148c02f507fdb15ef8051673853bffa70de70ec8466691231116c6a27f8794",
+    "named_axioms": {
+      "GeoLean.ScientificTransportFixture.checked_transport_preserves_scope_and_established_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.scoped_transport_accepts_conservative_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ScientificTransportFixture.transport_at_exact_approved_caps_is_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "contract": "geolean-scientific-transport/1",
+  "depends_on": [
+    "GL-W47-A03-SCOPE"
+  ],
+  "fixture": {
+    "path": "tests/lean/accept/ScientificTransport.lean",
+    "sha256": "sha256:79c2e5c32160b2a3e33923323ad3de0253240920cc695679c1f060a440b0fe05"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "independently_derived_expectations": {
+    "absolute_error_in_selected_unit": [
+      "1/8",
+      "1/4",
+      "3/8",
+      "1/2"
+    ],
+    "bound_chain_fields": [
+      "established_quantity",
+      "source_bound",
+      "destination_bound",
+      "inclusive_approved_cap"
+    ],
+    "destination_equal_to_both_caps_accepted": true,
+    "failure_bounds": [
+      "1/50",
+      "1/20",
+      "1/16",
+      "1/10"
+    ],
+    "scope_preserved": true,
+    "selection": {
+      "authority": "empirical",
+      "dimension": "length",
+      "premises": [
+        "premise"
+      ],
+      "unconditional_physical": false
+    },
+    "transport_accepted": true
+  },
+  "input_pins": {
+    "conclusion": {
+      "bytes": 29,
+      "exact_synthetic_preimage": "synthetic slope prediction v1",
+      "sha256": "sha256:62f2c88d02dcdf4580f6815db6287d824635153963ea51ac40d7a93e62aff8b4"
+    },
+    "conditioning": {
+      "bytes": 29,
+      "exact_synthetic_preimage": "synthetic uphill condition v1",
+      "sha256": "sha256:b225c6b7833e7517aaa9ce7d0044588b6c46607fb582e11f4a73ebe8d373d0ea"
+    },
+    "law": {
+      "bytes": 32,
+      "exact_synthetic_preimage": "synthetic slope parameter law v1",
+      "sha256": "sha256:8ebd40ebde52084176d3b1c0fab04e3b3ba6477f30b89421c74c756096839183"
+    },
+    "model": {
+      "bytes": 24,
+      "exact_synthetic_preimage": "synthetic slope model v1",
+      "sha256": "sha256:55fc1543e64bd459d48e2c63477e5a5e0f821ae54eead79eedbdaca449e67a0a"
+    },
+    "premise": {
+      "bytes": 28,
+      "exact_synthetic_preimage": "synthetic held-out survey v1",
+      "sha256": "sha256:debe046ab19095b6afc762eb36b9fd99cb97b13379dc52af016988d9bc34da26"
+    },
+    "unit": {
+      "bytes": 30,
+      "exact_synthetic_preimage": "synthetic metre output unit v1",
+      "sha256": "sha256:ef07b146bc02d139bc1c0575409f95fd664c29fe761988ae583296e163ecb438"
+    },
+    "world": {
+      "bytes": 24,
+      "exact_synthetic_preimage": "synthetic slope world v1",
+      "sha256": "sha256:620cba14ef0b24e87e66151d339c4358ee5f2066439a2409a36a712081e62e57"
+    }
+  },
+  "scope": {
+    "path": "release/formal-handoffs/GL-W47-A03/local-scientific-transport-scope.json",
+    "revision": "22b4ffcfaab93226a8723fa6e2d0f3fb5d82bd31",
+    "sha256": "sha256:918f191a8a55e37303aa99c817768e7a4024ecef3bd3ec591d5423ef08c35db6",
+    "task": "GL-W47-A03-SCOPE"
+  },
+  "status": "COMPILED_FIXED_SCIENTIFIC_TRANSPORT_FIXTURE",
+  "task": "GL-W47-A03-FIXTURE-POSITIVE"
+}
