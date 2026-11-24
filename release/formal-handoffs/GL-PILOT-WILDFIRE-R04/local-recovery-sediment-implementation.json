@@ -1,0 +1,82 @@
+{
+  "dependency_candidate_revision": "643322a2c1699f9b75c997590b8b5077d9b744c8",
+  "format": "geolean-local-wildfire-r04-recovery-sediment-implementation/1",
+  "next": "Replay one contiguous three-window sediment ledger and a single discontinuous reopening with the report recalculated on the altered input.",
+  "proof_object": {
+    "artifact": "RecoverySediment.olean",
+    "bytes": 827784,
+    "module": "GeoLean.Wildfire.R04.RecoverySediment",
+    "sha256": "sha256:5871900ceb499263f88b579c59a41ed8810f55b66330b61d75727423d86681ee"
+  },
+  "reused_balance_source": {
+    "bytes": 6137,
+    "path": "lean/GeoLean/Coupling/PostfireRunoffRecovery.lean",
+    "sha256": "sha256:7ba8e376f45a432c7ca0b4be36820d417346788303dca1476d2c86665977e77c"
+  },
+  "scope": {
+    "bytes": 3136,
+    "path": "release/formal-handoffs/GL-PILOT-WILDFIRE-R04/local-recovery-sediment-scope.json",
+    "sha256": "sha256:9ac3b644f623c7649e92f56b0a6374c076464926ed01dcf79c6f34bc63aacf41"
+  },
+  "scope_result": "On the contiguous selected time and stock chain, the signed per-window residual sum equals the balance with the terminal-minus-initial storage change. Exact local adverse balances remain visible even when the signed horizon residual is zero.",
+  "selected_origin_type_source": {
+    "bytes": 86502,
+    "path": "lean/GeoLean/General/ScientificTypes.lean",
+    "sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+  },
+  "source": {
+    "bytes": 7214,
+    "path": "lean/GeoLean/Wildfire/R04/RecoverySediment.lean",
+    "sha256": "sha256:d973de6bd4f60d6da74e7bd84db0dafe8e6c2a5858b1c667f24eae510ae467e3"
+  },
+  "task": "GL-PILOT-WILDFIRE-R04-CHANGE-01",
+  "verification": {
+    "command": "lake --no-cache --rehash --no-ansi build +GeoLean.Wildfire.R04.RecoverySediment",
+    "environment": {
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+      "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+      "toolchain": "leanprover/lean4:v4.24.0"
+    },
+    "exit_code": 0,
+    "log": {
+      "artifact": "build.log",
+      "bytes": 45591,
+      "sha256": "sha256:2ddc86585f5c5f29816193fc316b063fb5a6293274d6c4be7ea5cf424d4ea593"
+    },
+    "named_axioms": {
+      "GeoLean.Wildfire.R04.RecoverySediment.Checked.adverse_window_precludes_local_tolerance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Wildfire.R04.RecoverySediment.Checked.exact_window_reports": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Wildfire.R04.RecoverySediment.Checked.horizon_residual_identity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Wildfire.R04.RecoverySediment.check_accepts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Wildfire.R04.RecoverySediment.follows_storage_telescopes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Wildfire.R04.RecoverySediment.sum_residual_balance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}
