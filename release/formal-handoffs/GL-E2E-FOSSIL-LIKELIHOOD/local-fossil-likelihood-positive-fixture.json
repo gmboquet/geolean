@@ -1,0 +1,337 @@
+{
+  "candidate_revision": "21b8f4853f4a0b64bd841a18cbe0a64255ac4e0e",
+  "common_originals": {
+    "chronology": {
+      "bytes": 379,
+      "path": "tests/fixtures/e2e_observations/chronology.csv",
+      "revision": "c55d17975e0e8f50d7d9eb3763e8e0b94a18c121",
+      "sha256": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8"
+    },
+    "context": {
+      "bytes": 29985,
+      "path": "tests/fixtures/e2e_observations/context.json",
+      "revision": "c55d17975e0e8f50d7d9eb3763e8e0b94a18c121",
+      "sha256": "sha256:8e1e104c6baf391156feec327d802ddbc00b142a21d2a32d155ed8b5f4b292cc"
+    },
+    "fossils": {
+      "bytes": 1185,
+      "path": "tests/fixtures/e2e_observations/fossil_counts.csv",
+      "revision": "c55d17975e0e8f50d7d9eb3763e8e0b94a18c121",
+      "sha256": "sha256:83039fdef561256498cda81c9fe54a7b60d106d86ed866e774181eedaa9dbe1a"
+    },
+    "protocol": {
+      "bytes": 16533,
+      "path": "tests/fixtures/e2e_observations/protocol.json",
+      "revision": "c55d17975e0e8f50d7d9eb3763e8e0b94a18c121",
+      "sha256": "sha256:fa3eeb56756f179f8b530f67c7ee6ca8c7850244a6bf936bcdbd3041deaf8d04"
+    }
+  },
+  "depends_on": [
+    "GL-E2E-FOSSIL-LIKELIHOOD-SCOPE"
+  ],
+  "expected_named_declaration": "ControlledObservationInput.selectedCountBands",
+  "format": "geolean-local-development-handoff/1",
+  "generated_source_sha256": "sha256:3d8db0e86673cae9c319aabd914bb61b3f04ce0b6015ccac1110e4839125776c",
+  "independent_expectation": {
+    "derived_band_count": 12,
+    "exact_reconstructed_bands_sha256": "sha256:87059cf5e2331a00174ed1f62be1c2c595d5e4812f9df57d61a98631466a7320",
+    "matched_date_supports": 3,
+    "ordered_raw_count_cells": [
+      {
+        "censoring": "none",
+        "chronology_id": "fit-age",
+        "classification_group": "classification-fit",
+        "classified_taxon": "taxon_a",
+        "count_lower": "3",
+        "count_upper": "3",
+        "detection_group": "detection-fit",
+        "observation_id": "fit-fossil-a",
+        "observed_count": "3",
+        "partition": "fit",
+        "preservation_group": "preservation-fit",
+        "specimen_id": "fit-specimen-a"
+      },
+      {
+        "censoring": "right",
+        "chronology_id": "fit-age",
+        "classification_group": "classification-fit",
+        "classified_taxon": "taxon_b",
+        "count_lower": "2",
+        "count_upper": "inf",
+        "detection_group": "detection-fit",
+        "observation_id": "fit-fossil-b",
+        "observed_count": "2",
+        "partition": "fit",
+        "preservation_group": "preservation-fit",
+        "specimen_id": "fit-specimen-b"
+      },
+      {
+        "censoring": "none",
+        "chronology_id": "calibration-age",
+        "classification_group": "classification-calibration",
+        "classified_taxon": "taxon_a",
+        "count_lower": "4",
+        "count_upper": "4",
+        "detection_group": "detection-calibration",
+        "observation_id": "calibration-fossil-a",
+        "observed_count": "4",
+        "partition": "calibration",
+        "preservation_group": "preservation-calibration",
+        "specimen_id": "calibration-specimen-a"
+      },
+      {
+        "censoring": "left",
+        "chronology_id": "calibration-age",
+        "classification_group": "classification-calibration",
+        "classified_taxon": "taxon_b",
+        "count_lower": "0",
+        "count_upper": "1",
+        "detection_group": "detection-calibration",
+        "observation_id": "calibration-fossil-b",
+        "observed_count": "1",
+        "partition": "calibration",
+        "preservation_group": "preservation-calibration",
+        "specimen_id": "calibration-specimen-b"
+      },
+      {
+        "censoring": "none",
+        "chronology_id": "confirmation-age",
+        "classification_group": "classification-confirmation",
+        "classified_taxon": "taxon_a",
+        "count_lower": "2",
+        "count_upper": "2",
+        "detection_group": "detection-confirmation",
+        "observation_id": "confirmation-fossil-a",
+        "observed_count": "2",
+        "partition": "confirmation",
+        "preservation_group": "preservation-confirmation",
+        "specimen_id": "confirmation-specimen-a"
+      },
+      {
+        "censoring": "right",
+        "chronology_id": "confirmation-age",
+        "classification_group": "classification-confirmation",
+        "classified_taxon": "taxon_b",
+        "count_lower": "3",
+        "count_upper": "inf",
+        "detection_group": "detection-confirmation",
+        "observation_id": "confirmation-fossil-b",
+        "observed_count": "3",
+        "partition": "confirmation",
+        "preservation_group": "preservation-confirmation",
+        "specimen_id": "confirmation-specimen-b"
+      }
+    ],
+    "verified_original_publication_bands": [
+      {
+        "history": "history_gradual",
+        "lower": "217961/1000000",
+        "observation": "fit-fossil-a",
+        "upper": "108981/500000"
+      },
+      {
+        "history": "history_pulsed",
+        "lower": "33229/250000",
+        "observation": "fit-fossil-a",
+        "upper": "132917/1000000"
+      },
+      {
+        "history": "history_gradual",
+        "lower": "131843/500000",
+        "observation": "fit-fossil-b",
+        "upper": "263687/1000000"
+      },
+      {
+        "history": "history_pulsed",
+        "lower": "643497/1000000",
+        "observation": "fit-fossil-b",
+        "upper": "321749/500000"
+      },
+      {
+        "history": "history_gradual",
+        "lower": "77111/500000",
+        "observation": "calibration-fossil-a",
+        "upper": "154223/1000000"
+      },
+      {
+        "history": "history_pulsed",
+        "lower": "26433/500000",
+        "observation": "calibration-fossil-a",
+        "upper": "52867/1000000"
+      },
+      {
+        "history": "history_gradual",
+        "lower": "686313/1000000",
+        "observation": "calibration-fossil-b",
+        "upper": "343157/500000"
+      },
+      {
+        "history": "history_pulsed",
+        "lower": "153251/500000",
+        "observation": "calibration-fossil-b",
+        "upper": "306503/1000000"
+      },
+      {
+        "history": "history_gradual",
+        "lower": "47761/200000",
+        "observation": "confirmation-fossil-a",
+        "upper": "119403/500000"
+      },
+      {
+        "history": "history_pulsed",
+        "lower": "259491/1000000",
+        "observation": "confirmation-fossil-a",
+        "upper": "64873/250000"
+      },
+      {
+        "history": "history_gradual",
+        "lower": "93253/1000000",
+        "observation": "confirmation-fossil-b",
+        "upper": "46627/500000"
+      },
+      {
+        "history": "history_pulsed",
+        "lower": "198037/500000",
+        "observation": "confirmation-fossil-b",
+        "upper": "15843/40000"
+      }
+    ]
+  },
+  "local_fixture_authoring_check": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 --root=\"$OUTPUT\" -o \"$OUTPUT/Proof.olean\" \"$OUTPUT/Proof.lean\"",
+    "diagnostic_sha256": "sha256:b27eebd0b4273b45b03c5c896c1db57a29ddbc975afd8cb19d1ce5547f47bf51",
+    "exit_code": 0,
+    "named_axioms": {
+      "ControlledObservationInput.certified": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ControlledObservationInput.contextValid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ControlledObservationInput.fossilSourceCertified": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ControlledObservationInput.protocolValid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ControlledObservationInput.selectedCountBands": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:620614f6c5e1ea4f26cfb7805546810eae28a63cb2027ed0ea202f7c5aeddd16",
+    "scope": "Local fixture preparation on retained development originals. The registered positive replay has its own prerequisite audits."
+  },
+  "owned_generator": {
+    "path": "geolean/core/observation_native.py",
+    "revision": "21b8f4853f4a0b64bd841a18cbe0a64255ac4e0e",
+    "sha256": "sha256:d081c84720a1570012725e5866b16057eaeb833eec802711d542d9a520ee6c42"
+  },
+  "publication": {
+    "bytes": 2846,
+    "path": "tests/fixtures/e2e_observations/publication.json",
+    "revision": "c55d17975e0e8f50d7d9eb3763e8e0b94a18c121",
+    "sha256": "sha256:42ac17b5e2395df271c886ee8f42ec7d95d0aec95513d19ea3f8e3f258aa0c65"
+  },
+  "renderer_usage": "Generate with render_source on the five exact archived documents, default Budget, fitted=False and no refusal. Prepend import GeoLean.Validation.E2EFossilLikelihood and insert the theorem text before the namespace end.",
+  "retained_count_fixture": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/E2EFossilCountSource.olean\" tests/lean/accept/E2EFossilCountSource.lean",
+    "compiled_object_sha256": "sha256:d533ab681c8290bf112353cb3b94aedd7096c7fb4394801d62499698d2fbfeb3",
+    "diagnostic_sha256": "sha256:e54711240f203f64224c41a2200fda6ea583bce8e119184519923fcd5e39d3e1",
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.E2EFossilCountSourceFixture.changed_left_lower_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.E2EFossilCountSourceFixture.changed_uncensored_lower_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.E2EFossilCountSourceFixture.count_cell_spelling_preserved": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.E2EFossilCountSourceFixture.finite_right_upper_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.E2EFossilCountSourceFixture.original_count_modes": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.E2EFossilCountSourceFixture.original_source_cells": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.E2EFossilCountSourceFixture.single_row_controls_accept_valid_modes": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "source": {
+      "path": "tests/lean/accept/E2EFossilCountSource.lean",
+      "revision": "21b8f4853f4a0b64bd841a18cbe0a64255ac4e0e",
+      "sha256": "sha256:eff932ac87b00d5dfcd4b734b9e0a79accd02470123705c2958285d78cad11bb"
+    }
+  },
+  "scope": {
+    "path": "release/formal-handoffs/GL-E2E-FOSSIL-LIKELIHOOD/local-fossil-likelihood-scope.json",
+    "revision": "f479860bc7d5bef117087b9d91b5f32596d57447",
+    "sha256": "sha256:c3bc1c925c15626ef62cae11fdf8cabe55abce304bba3739d4193a6251a295c4",
+    "task": "GL-E2E-FOSSIL-LIKELIHOOD-SCOPE"
+  },
+  "source_bound_fixture_theorem": "\ntheorem selectedCountBands :\n    ∃ protocol context dated rows likelihoodTerms cells,\n      Grammar.ByteDocument protocolBytes protocol ∧\n      Grammar.ByteDocument contextBytes context ∧\n      checkSources pins protocol context chronology fossils = some () ∧\n      checkUncertainty protocol = some () ∧\n      GeoLean.Statistics.E2EChronologyObservations.reconstruct protocol chronology = some dated ∧\n      readOriginalRoster fossils = some rows ∧\n      reconstructValues protocol fossils = some likelihoodTerms ∧\n      originalCountCells fossils = some cells ∧\n      List.Forall₂ (fun input (row : OriginalCountRow) => row.SourceCells input) cells rows ∧\n      requested.countBands.map CountBand.key = observedKeys likelihoodTerms ∧\n      Consequences dated rows likelihoodTerms requested :=\n  GeoLean.Validation.E2EFossilLikelihood.source_bound_count_bands certified\n\n#print axioms selectedCountBands\n",
+  "status": "exact_development_count_likelihood_fixture",
+  "task": "GL-E2E-FOSSIL-LIKELIHOOD-FIXTURE-POSITIVE"
+}
