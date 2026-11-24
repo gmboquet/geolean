@@ -1,5 +1,6 @@
 import GeoLean.Coupling.WaterCarbonFeedbackDynamics
 import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Data.List.Sort
 
 /-! Reconstruct the shared-knot paths of the three registered feedback runs.
 Endpoint proofs are indexed by these runs and the same original vector field. -/
@@ -59,10 +60,9 @@ private def ordered (segments : List Segment) : Bool :=
 
 private def maxKnots := 257
 
-def segments? (run : Run) : Option (List Segment) := do
+private def segmentsWith (sort : List ℚ → List ℚ) (run : Run) : Option (List Segment) := do
   guard (run.waterSamples.length ≤ maxKnots ∧ run.carbonSamples.length ≤ maxKnots)
-  let keys := ((run.waterSamples.map Prod.fst ++ run.carbonSamples.map Prod.fst).eraseDups).mergeSort
-    fun a b => decide (a ≤ b)
+  let keys := sort (run.waterSamples.map Prod.fst ++ run.carbonSamples.map Prod.fst).eraseDups
   guard (keys.length ≤ maxKnots)
   let samples ← keys.mapM fun time => do
     let water ← interpolate? run.waterSamples time
@@ -75,13 +75,27 @@ def segments? (run : Run) : Option (List Segment) := do
     first.left = run.opening ∧ last.right = run.terminal)
   return segments
 
+def segments? (run : Run) : Option (List Segment) :=
+  segmentsWith (fun keys => keys.mergeSort fun a b => decide (a ≤ b)) run
+
+/-- The structural sort permits kernel reduction on the bounded knot list. -/
+def kernelSegments? (run : Run) : Option (List Segment) :=
+  segmentsWith (List.insertionSort (· ≤ ·)) run
+
+theorem kernelSegments_exact (run : Run) : kernelSegments? run = segments? run := by
+  have sortExact : (List.insertionSort (· ≤ ·) : List ℚ → List ℚ) =
+      (fun keys => keys.mergeSort fun a b => decide (a ≤ b)) := by
+    funext keys
+    exact (List.mergeSort_eq_insertionSort (· ≤ ·) keys).symm
+  simp only [kernelSegments?, segments?, sortExact]
+
 theorem segments_cover {run : Run} {segments : List Segment}
     (decoded : segments? run = some segments) :
     Linked segments ∧
       (∀ row ∈ segments, row.interval.1 < row.interval.2) ∧
       (segments.head?.map fun row => (row.interval.1, row.left)) = some (run.horizon.1, run.opening) ∧
       (segments.getLast?.map fun row => (row.interval.2, row.right)) = some (run.horizon.2, run.terminal) := by
-  unfold segments? at decoded
+  unfold segments? segmentsWith at decoded
   obtain ⟨_, _, tail⟩ := Option.bind_eq_some_iff.mp decoded
   obtain ⟨_, _, tail⟩ := Option.bind_eq_some_iff.mp tail
   obtain ⟨samples, _, tail⟩ := Option.bind_eq_some_iff.mp tail
@@ -183,6 +197,33 @@ theorem Registered.fromPaths_exact {water carbon : Trial} {original : Original}
   simp only [check, dif_pos same, waterModel, carbonModel, Except.mapError, Bind.bind, Except.bind,
     dif_pos model, dif_pos plan, checkSegments_exact baseline, checkSegments_exact changedWater,
     checkSegments_exact changedCarbon, Pure.pure, Except.pure]
+
+private def stagedSegments (run : Run) : Option {path : List Segment // segments? run = some path} :=
+  (kernelSegments? run).attach.map fun path =>
+    ⟨path.val, (kernelSegments_exact run).symm.trans path.property⟩
+
+/-- Build the registered replay result from checked controls, separately
+retaining the vector field and each original trajectory's merged knots. -/
+def Registered.fromStages (water carbon : Trial) (original : Original) :
+    Option {admitted : Registered water carbon original // check water carbon original = .ok admitted} := do
+  if same : CommonBaseline water carbon then
+    let ⟨wd, waterExact⟩ ← TrialDynamics.fromOriginal water original
+    let ⟨cd, carbonExact⟩ ← TrialDynamics.fromOriginal carbon original
+    if model : wd.checked.model = cd.checked.model ∧ wd.datum = cd.datum then
+      if plan : water.model.operands.baseline = carbon.model.operands.baseline ∧
+          water.model.operands.endpointTolerance = carbon.model.operands.endpointTolerance then
+        let ⟨_, baseline⟩ ← stagedSegments (sourceRun water carbon .baseline)
+        let ⟨_, changedWater⟩ ← stagedSegments (sourceRun water carbon .changedWater)
+        let ⟨_, changedCarbon⟩ ← stagedSegments (sourceRun water carbon .changedCarbon)
+        let registered := Registered.fromPaths same wd cd model plan baseline changedWater changedCarbon
+        return ⟨registered, Registered.fromPaths_exact same waterExact carbonExact model plan
+          baseline changedWater changedCarbon⟩
+      else none
+    else none
+  else none
+
+#print axioms kernelSegments_exact
+#print axioms Registered.fromPaths_exact
 
 def Registered.run {water carbon original} (_ : Registered water carbon original) (role : Role) : Run :=
   sourceRun water carbon role

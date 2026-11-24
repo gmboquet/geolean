@@ -189,4 +189,17 @@ theorem TrialDynamics.exact {trial original} (admitted : TrialDynamics trial ori
       subst actual
       simp only [checked.exact syntaxOk, Bind.bind, Except.bind, Pure.pure, Except.pure]
 
+/-- Retain the original document and the vector-field projection at the
+datum of this checked trial. -/
+def TrialDynamics.fromOriginal (trial : Trial) (original : Original) :
+    Option {admitted : TrialDynamics trial original // checkTrial trial original = .ok admitted} := do
+  let ⟨datum, fieldDatum⟩ ← (selectedDatum? trial.field.selectedValue).attach
+  if pin : original.measuredDigest = trial.selected.model ∧ Graph.digestSyntax trial.selected.model = true then
+    let ⟨value, decoded⟩ ← (decodeBytes some original.bytes trial.limits).attach
+    let ⟨_, projected⟩ ← (decodeModel datum value).attach
+    let checked := Checked.fromValue pin.1 decoded projected
+    let admitted : TrialDynamics trial original := ⟨datum, fieldDatum, checked⟩
+    return ⟨admitted, admitted.exact pin.2⟩
+  else none
+
 end GeoLean.Coupling.WaterCarbonFeedbackDynamics
