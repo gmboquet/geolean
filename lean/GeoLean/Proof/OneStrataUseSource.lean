@@ -64,6 +64,14 @@ private def natural? (value : Value) : Option Nat := do
   let n ← number? value
   if n.den = 1 ∧ 0 ≤ n.num then some n.num.toNat else none
 
+private def nonnegative? (value : Value) : Option ℚ := do
+  let number ← number? value
+  if 0 ≤ number then some number else none
+
+private def positive? (value : Value) : Option ℚ := do
+  let number ← number? value
+  if 0 < number then some number else none
+
 private def optional? (read : Value → Option α) : Option Value → Option (Option α)
   | none | some .null => some none
   | some value => some <$> read value
@@ -102,6 +110,52 @@ private def release? (value : Value) : Option Release := do
     ← text? (← model.lookup "checkpoint"), ← text? (← model.lookup "code_git_commit"),
     ← text? (← model.lookup "model_impl"), ← natural? (← model.lookup "arch_version")⟩
 
+structure WindowSettings where
+  mode : String
+  sigma : ℚ
+  clip : ℚ
+  outlierFraction : ℚ
+  outlierSigma : ℚ
+
+structure InferenceSettings where
+  batchImplementation : String
+  onlineImplementation : String
+  intervalAlpha : ℚ
+  pointEstimate : String
+  priorWeights : List (String × ℚ)
+  linearSigma : ℚ
+  window : WindowSettings
+  sectionTemperature : ℚ
+  zoneDelay : ℚ
+  anchorPolicy : String
+  anchorWeight : ℚ
+  anchorSigma : ℚ
+  durationWeight : ℚ
+  sectionWeight : ℚ
+
+private def windowSettings? (value : Value) : Option WindowSettings := do
+  let fields ← object? value
+  let outlier ← nonnegative? (← fields.lookup "outlier_fraction")
+  unless outlier ≤ 1 do none
+  some ⟨← text? (← fields.lookup "mode"), ← positive? (← fields.lookup "sigma_ma"),
+    ← nonnegative? (← fields.lookup "clip"), outlier, ← positive? (← fields.lookup "outlier_sigma_ma")⟩
+
+private def inferenceSettings? (value : Value) : Option InferenceSettings := do
+  let fields ← object? value
+  let alpha ← positive? (← fields.lookup "interval_alpha")
+  unless alpha < 1 do none
+  let declaredPriors ← object? (← fields.lookup "prior_strength")
+  unless 0 < declaredPriors.length && declaredPriors.length ≤ 32 do none
+  let priors ← declaredPriors.mapM fun (name, weight) => do
+    unless !name.isEmpty do none
+    some (name, ← nonnegative? weight)
+  some ⟨← text? (← fields.lookup "implementation"), ← text? (← fields.lookup "online_implementation"), alpha,
+    ← text? (← fields.lookup "point_estimate"), priors, ← positive? (← fields.lookup "linear_age_prior_sigma_ma"),
+    ← windowSettings? (← fields.lookup "window_evidence"), ← positive? (← fields.lookup "section_temperature"),
+    ← nonnegative? (← fields.lookup "zone_fad_delay_tau_ma"), ← text? (← fields.lookup "anchor_conflict_policy"),
+    ← nonnegative? (← fields.lookup "anchor_violation_weight"), ← positive? (← fields.lookup "anchor_violation_sigma_ma"),
+    ← nonnegative? (← fields.lookup "duration_prior_weight"), ← nonnegative? (← fields.lookup "section_prior_weight")⟩
+
 structure Service where
   name : String
   apiPrefix : String
@@ -112,6 +166,7 @@ structure Service where
   domain : Interval
   step : ℚ
   bins : Nat
+  inference : InferenceSettings
 
 def service? (value : Value) : Option Service := do
   let fields ← object? value
@@ -127,7 +182,8 @@ def service? (value : Value) : Option Service := do
   unless 0 ≤ lower && lower < upper && 0 < step && 0 < bins do none
   some ⟨← text? (← fields.lookup "service_name"), ← text? (← fields.lookup "api_prefix"), release,
     ← text? (← model.lookup "checkpoint"), ← text? (← model.lookup "inference_source"),
-    ← flag? (← model.lookup "online_model_ready"), ⟨lower, upper⟩, step, bins⟩
+    ← flag? (← model.lookup "online_model_ready"), ⟨lower, upper⟩, step, bins,
+    ← inferenceSettings? (← model.lookup "inference")⟩
 
 structure Position where
   index : Nat
@@ -328,8 +384,79 @@ theorem CheckedSection.trajectory_originals {hash selected request sectionRaw se
     evaluateTrajectory checked.observed checked.producer = some result :=
   ⟨checked.requestPinned, checked.sectionPinned, checked.servicePinned, evaluated⟩
 
+structure PositionDescription where
+  index : Nat
+  adjustedMinusRaw : ℚ
+  intervalWidth : ℚ
+  distanceToWindow : Option ℚ
+  adjustedMinusPrior : Option ℚ
+  withinGlobalEnvelope : Option Bool
+
+private def positionDescription (position : Position) : PositionDescription :=
+  ⟨position.index, position.adjustedAge - position.rawAge,
+    position.reportedInterval.upper - position.reportedInterval.lower,
+    position.suppliedWindow.map (fun window =>
+      max 0 (max (window.lower - position.adjustedAge) (position.adjustedAge - window.upper))),
+    position.linearPrior.map (position.adjustedAge - ·),
+    position.globalEnvelope.map (·.contains position.adjustedAge)⟩
+
+structure SummaryDifferences where
+  oldest : ℚ
+  youngest : ℚ
+  bottom : ℚ
+  top : ℚ
+  span : ℚ
+  normal : Int
+  outlier : Int
+  other : Int
+
+structure DescriptiveReport where
+  rows : List PositionDescription
+  settings : InferenceSettings
+  adjustedIntervalHull : Interval
+  profileIntervalMatches : Option Bool
+  heightRangeMatches : Bool
+  differences : SummaryDifferences
+  gridSpanDifference : ℚ
+
+/-- Producer settings and discrepancies between original published summaries and
+    exact source arithmetic. These values describe the output, its imposed
+    settings and intervals rather than an independently dated assessment. -/
+def describeSection (observed : Section) (producer : Service) : Option DescriptiveReport := do
+  let first :: rest := observed.positions | none
+  let last ← observed.positions.getLast?
+  let adjusted := positionRange first rest Position.adjustedAge
+  let heights := positionRange first rest Position.height
+  let hull := rest.foldl (fun band row =>
+    ⟨min band.lower row.reportedInterval.lower, max band.upper row.reportedInterval.upper⟩) first.reportedInterval
+  let normal := observed.positions.countP (fun row => row.quality == "normal")
+  let outlier := observed.positions.countP (fun row => row.quality == "outlier")
+  let other := observed.positions.length - normal - outlier
+  let declared := observed.declaredSummary
+  let differences : SummaryDifferences :=
+    ⟨declared.oldest - adjusted.upper, declared.youngest - adjusted.lower,
+      declared.bottom - first.adjustedAge, declared.top - last.adjustedAge,
+      declared.span - (adjusted.upper - adjusted.lower), (declared.normal : Int) - (normal : Int),
+      (declared.outlier : Int) - (outlier : Int), (declared.other : Int) - (other : Int)⟩
+  some ⟨observed.positions.map positionDescription, producer.inference, hull,
+    observed.reportedProfileInterval.map (· == hull), observed.reportedHeightRange == heights,
+    differences, (producer.domain.upper - producer.domain.lower) - (producer.bins : ℚ) * producer.step⟩
+
+def CheckedSection.descriptive {hash selected request sectionRaw service limits}
+    (checked : CheckedSection hash selected request sectionRaw service limits) : Option DescriptiveReport :=
+  describeSection checked.observed checked.producer
+
+theorem CheckedSection.descriptive_originals {hash selected request sectionRaw service limits}
+    (checked : CheckedSection hash selected request sectionRaw service limits) {result : DescriptiveReport}
+    (evaluated : checked.descriptive = some result) :
+    Pinned hash request selected ∧ Pinned hash sectionRaw checked.target.sectionDigest ∧
+    Pinned hash service checked.target.metadataDigest ∧
+    describeSection checked.observed checked.producer = some result :=
+  ⟨checked.requestPinned, checked.sectionPinned, checked.servicePinned, evaluated⟩
+
 #print axioms CheckedSection.original_identity
 #print axioms CheckedSection.trajectory_originals
 #print axioms Trajectory.passes_iff
+#print axioms CheckedSection.descriptive_originals
 
 end GeoLean.Proof.OneStrataUseSource
