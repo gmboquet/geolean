@@ -1,0 +1,402 @@
+{
+  "audit": {
+    "bytes": 34837,
+    "path": "release/formal-handoffs/GL-W41-A04/local-scientific-assembly-audit.json",
+    "revision": "658aebd0af385fc274234223e686e85447a712d3",
+    "sha256": "sha256:46f4b36d35d426c9a08c0f7f5c06e25fb61694845634338bae5a26ccd5ba553d"
+  },
+  "candidate_revision": "81d47a239b2527873b8bd512ab451f55f79a0ad5",
+  "consumer_task": "GEOLEAN-IN-W41-A04",
+  "depends_on": [
+    "GL-W41-A04-AUDIT",
+    "GL-W09-A01-HANDOFF",
+    "GL-W10-A01-HANDOFF",
+    "GL-W12-A01-HANDOFF"
+  ],
+  "environment": {
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+  },
+  "format": "geolean-scoped-consumer-candidate/1",
+  "native_evidence": {
+    "bytes": 1196536,
+    "members": {
+      "audit/checked-imports.json": {
+        "bytes": 2630142,
+        "sha256": "sha256:216ce49bfead6f5645cbf72497b3768933b0f755324ae1595255e27e54c3df67"
+      },
+      "audit/driver.lean": {
+        "bytes": 1169,
+        "sha256": "sha256:81c288b7026cb89356ddc15a2dd8ec1673f5b6f8a8975c5183e41942f0a492e1"
+      },
+      "audit/driver.olean": {
+        "bytes": 37552,
+        "sha256": "sha256:58e1dc0bbf83d5d8f93e899edcfd575e8b3aae13b796b59ef93e7b2a1ed3cf4b"
+      },
+      "audit/import-check.lean": {
+        "bytes": 794,
+        "sha256": "sha256:15a4e4a17106e6f22a16f27df38b528cff81fefdfe04df76d32354ffdc9e19f6"
+      },
+      "audit/imports.log": {
+        "bytes": 1046957,
+        "sha256": "sha256:adb3b1d119852c0e2447b46688313c126b24a3948a380c6c5f48d229c8b0ea1c"
+      },
+      "audit/source.log": {
+        "bytes": 6824,
+        "sha256": "sha256:051797c8c8c88d64721966a5e806b62938738bea7f7b767bb6c976859e147a53"
+      },
+      "build.log": {
+        "bytes": 63374,
+        "sha256": "sha256:8c44e37e12d55f158d4f99b1adca22550f38afe158f7eae9d8a43d40a0265351"
+      },
+      "environment/lake-manifest.json": {
+        "bytes": 3530,
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "environment/lakefile.toml": {
+        "bytes": 407,
+        "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+      },
+      "environment/lean-toolchain": {
+        "bytes": 25,
+        "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+      },
+      "environment/package-overrides.json": {
+        "bytes": 2245,
+        "sha256": "sha256:7b080171b4c0f036bad0ecb6482ec2fcf9869936f61a1389e18db1eaebe82a78"
+      },
+      "negative/ScientificSolverAssembly.olean": {
+        "bytes": 670624,
+        "sha256": "sha256:c0330f617d146973b6daf7b17973d37b861db847d9aa50e8eaccf55cc07d81a5"
+      },
+      "negative/replay.log": {
+        "bytes": 1662,
+        "sha256": "sha256:08008cf264237ac19a92df7b02ab52a220ec7d9beba9fe358b3add6ef0180538"
+      },
+      "negative/tests/lean/accept/ScientificSolverAssembly.lean": {
+        "bytes": 10655,
+        "sha256": "sha256:4915d850efe7ca748190381d5f7fee93c9d21889aa9fe97f12180862d341e96a"
+      },
+      "positive/ScientificSolverAssembly.olean": {
+        "bytes": 581736,
+        "sha256": "sha256:5a2c0311da2f20d4797d8d5e22c07089b1130cde17f46e8f5af66830293e96c9"
+      },
+      "positive/replay.log": {
+        "bytes": 690,
+        "sha256": "sha256:5500bbd475fade22e0784dd188a3600b76e9d0639524bb3e2313eefee71ce67d"
+      },
+      "positive/tests/lean/accept/ScientificSolverAssembly.lean": {
+        "bytes": 6427,
+        "sha256": "sha256:c08956d3bad19cb68e3dc491cb84f1f24f5b02c314536a3e17a9c528e71213b4"
+      },
+      "proof-library/GeoLean.General.ScientificSolverAssembly.olean": {
+        "bytes": 550632,
+        "sha256": "sha256:ace07cc19146fcca52d5d3deb99a84c57cccf95747a741e5cf5c4215df69c7bb"
+      },
+      "tests/fixtures/solver_replay/approximate-inverse-packet.json": {
+        "bytes": 2147,
+        "sha256": "sha256:e1695427843f3c11d3f130feb3e2e84d0c0d4d98e5ee8d56c692dedfaf43007b"
+      },
+      "tests/fixtures/solver_replay/approximate-inverse-request.json": {
+        "bytes": 269,
+        "sha256": "sha256:6bd8064fc8d4cebdf0c2252acf94066a902c0218c3342c422426a5e62926b93f"
+      },
+      "tests/fixtures/solver_replay/dominance-packet.json": {
+        "bytes": 1308,
+        "sha256": "sha256:65ef93f035405144da26cd60a05d6153f372cd1027bb831b30467aff77d7d7e9"
+      },
+      "tests/fixtures/solver_replay/dominance-request.json": {
+        "bytes": 268,
+        "sha256": "sha256:258ad888a1253215de373f08d2a269bd71dd1e509d581d8913a7d7050b74da31"
+      }
+    },
+    "path": "release/formal-handoffs/GL-W41-A04/local-native-replay-evidence.tar.gz",
+    "sha256": "sha256:2a165ac53772cae484b5dba9450824b4ddf8639ec71d531a3115cfefffa2edab"
+  },
+  "observed_standalone_replays": {
+    "negative": {
+      "byte_identical_diagnostics": {
+        "bytes": 1662,
+        "sha256": "sha256:08008cf264237ac19a92df7b02ab52a220ec7d9beba9fe358b3add6ef0180538"
+      },
+      "byte_identical_proof_object": {
+        "bytes": 670624,
+        "sha256": "sha256:c0330f617d146973b6daf7b17973d37b861db847d9aa50e8eaccf55cc07d81a5"
+      },
+      "command": "\"$LAKE\" env lean -j 1 -M 8192 --tstack=65536 -o \"$NEGATIVE_OUTPUT/ScientificSolverAssembly.olean\" tests/lean/accept/ScientificSolverAssembly.lean",
+      "fixture": {
+        "depends_on": [
+          "GL-W41-A04-FIXTURE-POSITIVE",
+          "GL-W41-A04-CHANGE-04"
+        ],
+        "historic_named_declarations": 12,
+        "path": "tests/lean/accept/ScientificSolverAssembly.lean",
+        "revision": "8986e4b21cf24019d3e76969e83c84dcd6094c8f",
+        "sha256": "sha256:4915d850efe7ca748190381d5f7fee93c9d21889aa9fe97f12180862d341e96a"
+      },
+      "named_axioms": {
+        "GeoLean.ScientificSolverAssemblyFixture.changed_assembled_load_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ScientificSolverAssemblyFixture.changed_assembled_operator_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ScientificSolverAssemblyFixture.changed_assembled_quantity_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ScientificSolverAssemblyFixture.changed_material_source_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ScientificSolverAssemblyFixture.changed_model_source_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ScientificSolverAssemblyFixture.independently_valid_foreign_solver_refused": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ScientificSolverAssemblyFixture.unresolved_geometry_prevents_scientific_total": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "replay": {
+        "bytes": 21312,
+        "path": "release/formal-handoffs/GL-W41-A04/local-scientific-assembly-replay-negative.json",
+        "revision": "22ecd2fac2314325d4bb173d10a175e8d999815c",
+        "sha256": "sha256:e1e5be45951ea450015275cd907335447151b3cfe72e52bc84c7b678db7b1772"
+      }
+    },
+    "positive": {
+      "byte_identical_diagnostics": {
+        "bytes": 690,
+        "sha256": "sha256:5500bbd475fade22e0784dd188a3600b76e9d0639524bb3e2313eefee71ce67d"
+      },
+      "byte_identical_proof_object": {
+        "bytes": 581736,
+        "sha256": "sha256:5a2c0311da2f20d4797d8d5e22c07089b1130cde17f46e8f5af66830293e96c9"
+      },
+      "command": "\"$LAKE\" env lean -j 1 -M 8192 --tstack=65536 --root=\"$POSITIVE_OUTPUT\" -o \"$POSITIVE_OUTPUT/ScientificSolverAssembly.olean\" \"$POSITIVE_OUTPUT/tests/lean/accept/ScientificSolverAssembly.lean\"",
+      "fixture": {
+        "depends_on": [
+          "GL-W41-A04-SCOPE",
+          "GL-W41-A04-CHANGE-04"
+        ],
+        "historic_named_declarations": 5,
+        "path": "tests/lean/accept/ScientificSolverAssembly.lean",
+        "revision": "be30d1b53c2bb692b59ceaae874fcbefbf00e1b2",
+        "sha256": "sha256:c08956d3bad19cb68e3dc491cb84f1f24f5b02c314536a3e17a9c528e71213b4"
+      },
+      "named_axioms": {
+        "GeoLean.ScientificSolverAssemblyFixture.exact_affine_target_value": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ScientificSolverAssemblyFixture.original_scientific_algebraic_radius": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ScientificSolverAssemblyFixture.original_scientific_assembly_replayed": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ScientificSolverAssemblyFixture.original_scientific_target_proved": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.ScientificSolverAssemblyFixture.original_scientific_total_error_checked": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "replay": {
+        "bytes": 19539,
+        "path": "release/formal-handoffs/GL-W41-A04/local-scientific-assembly-replay-positive.json",
+        "revision": "ce99cd803da0ba3847e3b0a275c25f624bb3d2d7",
+        "sha256": "sha256:9d2c26894fb57eab3373814d83b7c2a391eaf0c75c8d4d4fa7d5020840054b79"
+      }
+    }
+  },
+  "original_solver_inputs": {
+    "approximate-inverse-packet": {
+      "bytes": 2147,
+      "path": "tests/fixtures/solver_replay/approximate-inverse-packet.json",
+      "revision": "81d47a239b2527873b8bd512ab451f55f79a0ad5",
+      "sha256": "sha256:e1695427843f3c11d3f130feb3e2e84d0c0d4d98e5ee8d56c692dedfaf43007b"
+    },
+    "approximate-inverse-request": {
+      "bytes": 269,
+      "path": "tests/fixtures/solver_replay/approximate-inverse-request.json",
+      "revision": "81d47a239b2527873b8bd512ab451f55f79a0ad5",
+      "sha256": "sha256:6bd8064fc8d4cebdf0c2252acf94066a902c0218c3342c422426a5e62926b93f"
+    },
+    "dominance-packet": {
+      "bytes": 1308,
+      "path": "tests/fixtures/solver_replay/dominance-packet.json",
+      "revision": "81d47a239b2527873b8bd512ab451f55f79a0ad5",
+      "sha256": "sha256:65ef93f035405144da26cd60a05d6153f372cd1027bb831b30467aff77d7d7e9"
+    },
+    "dominance-request": {
+      "bytes": 268,
+      "path": "tests/fixtures/solver_replay/dominance-request.json",
+      "revision": "81d47a239b2527873b8bd512ab451f55f79a0ad5",
+      "sha256": "sha256:258ad888a1253215de373f08d2a269bd71dd1e509d581d8913a7d7050b74da31"
+    }
+  },
+  "owning_module": {
+    "kind": "owned",
+    "object": {
+      "bytes": 550632,
+      "path": ".lake/build/lib/lean/GeoLean/General/ScientificSolverAssembly.olean",
+      "sha256": "sha256:ace07cc19146fcca52d5d3deb99a84c57cccf95747a741e5cf5c4215df69c7bb"
+    },
+    "source": {
+      "bytes": 10183,
+      "path": "lean/GeoLean/General/ScientificSolverAssembly.lean",
+      "sha256": "sha256:6f1320dfbe6fe382f22de5b869d269cc0e9591f22cfee47651e3a56431d03437"
+    }
+  },
+  "readiness": {
+    "bytes": 17386,
+    "path": "release/formal-handoffs/GL-W41-A04/local-scientific-assembly-readiness.json",
+    "revision": "dafaa4af8bc8d4acad6445468febee484342fc12",
+    "sha256": "sha256:032749796ecb82333073e567816b3d80fbb54d7bd0cb1107fb978713176a4123"
+  },
+  "remaining": [
+    "Independently approved scientific model originals and installed solver intake for the exact chosen candidate.",
+    "Proof of the actual scientific error decomposition, observed timing, and resource evidence for the candidate."
+  ],
+  "remaining_premises": [
+    "The model indices and science source roles are local selected test values. Installed original-byte source approval and assembly correspondence remain necessary for an operational scientific result.",
+    "The controlled independent foreign packet is a valid alternate solve only for its own exact request. Qualification of a particular installed scientific recipe still requires its own model, solver and independent consumer originals.",
+    "The exact experimental error decomposition, any independently measured resource/timing bounds and eligible candidate-specific W09/W10/W12 handoff selections remain open."
+  ],
+  "remaining_procedure": "Select the actual independent model, assembly and solver originals. Validate the exact affine request and each installed evidence channel against the selected model.",
+  "resolved_imports": {
+    "bytes": 2630142,
+    "modules": 4996,
+    "sha256": "sha256:216ce49bfead6f5645cbf72497b3768933b0f755324ae1595255e27e54c3df67"
+  },
+  "scope": "The original standalone GeoLean proofs and fixture replays are reproducible at the exact audited candidate and environment.",
+  "status": "open_candidate_correspondence",
+  "task": "GL-W41-A04-HANDOFF",
+  "upstream_deliveries_used_for_local_audit": [
+    {
+      "differing_shared_objects": {},
+      "matching_shared_objects": {
+        "GeoLean.General.LinearSystem": "sha256:b4f14231eda533366f693f9cc24e49a04f3fa39526af0d5176063320e091e80f",
+        "GeoLean.General.SolverReplay": "sha256:cd5a6a5a9966727dcf072a1ee3049e477797e590c6908bbdfe3244e2376d4a1c",
+        "GeoLean.General.SolverSource": "sha256:4d4805089cb1340f5abbd28099816a1625f9eba473c296df45922e67c7628047",
+        "GeoLean.MatrixBounds": "sha256:29e8e77c7f04a65e4eba815212fa03cc737199713692bfdd04ca1d5c1856209c",
+        "GeoLean.Wire.Fields": "sha256:806729866dab32a3e276e888e16188fb3e287745fa03002f440c0d4ab48a1ee9",
+        "Mathlib.Tactic.Eval": "sha256:a778f53c184807e6aa2283d8220fd2b41a8575fcf40b0e2bb0e2e4f82e3ac49d"
+      },
+      "retained_delivery": {
+        "bytes": 24790,
+        "path": "release/formal-handoffs/GL-W09-A01/spd-residual-handoff.json",
+        "revision": "e55723637040d69d1ee5e07099e80d266ae077c5",
+        "sha256": "sha256:8c7afb74a9623cdf034fb3a6644c3650769456ca40c0205f7a71815442e56053"
+      },
+      "task": "GL-W09-A01-HANDOFF"
+    },
+    {
+      "differing_shared_objects": {
+        "GeoLean.General.SolverCertificates": {
+          "local": "sha256:19ff5d0127b4fc8357fae380b439f8d8193ec2cabe5542e582c616f225817cbc",
+          "upstream": "sha256:f2f9dfd8d79990a7de88b552913b430540e86f77355bb9e096747b4e71c4483f"
+        }
+      },
+      "matching_shared_objects": {
+        "GeoLean.General.LinearSystem": "sha256:b4f14231eda533366f693f9cc24e49a04f3fa39526af0d5176063320e091e80f",
+        "GeoLean.General.SolverReplay": "sha256:cd5a6a5a9966727dcf072a1ee3049e477797e590c6908bbdfe3244e2376d4a1c",
+        "GeoLean.General.SolverSource": "sha256:4d4805089cb1340f5abbd28099816a1625f9eba473c296df45922e67c7628047",
+        "GeoLean.MatrixBounds": "sha256:29e8e77c7f04a65e4eba815212fa03cc737199713692bfdd04ca1d5c1856209c"
+      },
+      "retained_delivery": {
+        "bytes": 27443,
+        "path": "release/formal-handoffs/GL-W10-A01/bernoulli-enclosure-handoff.json",
+        "revision": "2052efbca4329e5bd3453752f5f2917aa1f00362",
+        "sha256": "sha256:da413f0cb1a1d116c5e8452882c30514199b3c535ad52be1f0087ca6f764e3e4"
+      },
+      "task": "GL-W10-A01-HANDOFF"
+    },
+    {
+      "differing_shared_objects": {},
+      "matching_shared_objects": {
+        "GeoLean.Analysis": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af"
+      },
+      "retained_delivery": {
+        "bytes": 12329,
+        "path": "release/formal-handoffs/GL-W12-A01/taylor-bound-handoff.json",
+        "revision": "c6cd97e7caee5926a4c7cdc4b1ecdad20c2dd20e",
+        "sha256": "sha256:96ac805355947294eefc0a51ffec235811e82783a7e24c839b96e98ab61c3708"
+      },
+      "task": "GL-W12-A01-HANDOFF"
+    }
+  ]
+}
