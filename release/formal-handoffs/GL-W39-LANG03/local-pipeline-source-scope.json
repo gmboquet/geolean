@@ -641,5 +641,154 @@
       "source_revision": "4ba8607426210535cc51ebdec9dce73c0d6500db"
     },
     "remaining": "Confirm the exact claim and its formal scope in GL-W39-LANG03-AUDIT. Installed compiler and SciCert candidate binding remain open."
+  },
+  "audit": {
+    "task": "GL-W39-LANG03-AUDIT",
+    "depends_on": [
+      "GL-W39-LANG03-REPLAY-POSITIVE",
+      "GL-W39-LANG03-REPLAY-NEGATIVE"
+    ],
+    "status": "standalone_scoped_audit_passed",
+    "positive_replay_revision": "4e937af0680027cfc4b47bf4a66729b27a3b10cb",
+    "negative_replay_revision": "086d4c476a7f854451d9beef4afe75730a713a7f",
+    "selected_source_and_objects": {
+      "source_revision": "4ba8607426210535cc51ebdec9dce73c0d6500db",
+      "source": "lean/GeoLean/Language/V1/CompilerPipeline.lean",
+      "source_sha256": "sha256:9b4dc5e6c8069c8c345dc27ad25b74e0d68fe91843481e9af122ab65ac9737c9",
+      "fixture": "tests/lean/accept/PipelineSourceBindings.lean",
+      "fixture_sha256": "sha256:6e4064ab6e7bfc4e04b4211fd23a51c44f76af397e1e9e83378196b64fb6c24a",
+      "original": "tests/fixtures/language_v1_pipeline/sequential-echo.sci",
+      "original_sha256": "sha256:ca1a622e3f22144be15a10614bf7eecb9a486ff98dfd182ebceabcdb60f1914d",
+      "fixture_object_sha256": "sha256:b0a32e5678d7760ac10231eba8a4c62783b4a0156c46f599129477da630705d4",
+      "compiler_pipeline_object_sha256": "sha256:ff07c33a17394f56bee9f5230deb111d70ea0036673c57d7a96fea17634411e2",
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "lean_executable_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "lake_executable_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+      "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "verified_bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "import_confirmation": "The selected pipeline module and its three owned dependencies matched both the committed sources and the proof-step object digests. The W06 and W07 scoped audits and the verified fixed compiler/import inventory matched the positive replay pins."
+    },
+    "exact_statement": {
+      "declaration": "GeoLean.Language.V1.CompilerPipeline.stagesAt_preserves_source_bindings",
+      "premise": "stagesAt root defs fs env offset bindings = some stages",
+      "conclusion": "stages.map Stage.source = bindings ∧ stages.map (fun stage => stage.invocation.bindingSpan) = (bindingExports root.id offset bindings).map Export.extent",
+      "interpretation": "The same successful result has exactly the original binding list in order and the same half-open binding spans as the exported bindings, at the supplied offset. The source file and the correct initial offset must be established by the caller."
+    },
+    "replay_reconciliation": {
+      "expected_projection_sha256": "sha256:71ec3a8fd5a8906ffa689ddf6ed7dfadf3527f7bda6e1d79e3de7907e7681d45",
+      "altered_projection_sha256": "sha256:4742e709d124b46f8ee6a82bc0ef0f0f2b56750079c56531c942e31671668afc",
+      "single_change": {
+        "path": "calls[0].invocation.bindingSpan.start",
+        "original": 98,
+        "adverse": 99
+      },
+      "baseline_result": "The original 144 source bytes re-encoded exactly. The admitted stages matched both independently specified typed Integer calls. Binding, call, callee and argument spans matched the original source, with exported binding intervals [98,118) and [119,144).",
+      "adverse_result": "The computed typed projection is unequal to the supplied alteration that changes only the first binding start from 98 to 99. Both processes compile the same fixture object. This control establishes projection disequality within the local formal fixture.",
+      "named_axiom_audit": {
+        "GeoLean.Language.V1.CompilerPipeline.sequence_preserves": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerPipeline.stagesAt_preserves_source_bindings": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PipelineSourceBindingsFixture.exact_typed_calls": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PipelineSourceBindingsFixture.exported_bindings_match_admitted_stages": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PipelineSourceBindingsFixture.original_encoding_matches": {
+          "axioms": [],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PipelineSourceBindingsFixture.changed_first_binding_start_disagrees": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      }
+    },
+    "exact_statement_check": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -M 24576 --root=\"$OUTPUT\" -o \"$OUTPUT/ExactPipelineBindingClaim.olean\" \"$OUTPUT/ExactPipelineBindingClaim.lean\"",
+      "diagnostics_sha256": "sha256:0ff90f021b473adde4f53684fc74b8ab779b45279b3aa972a4cedd4a8d1e1b32",
+      "exit_code": 0,
+      "input_module_object_sha256": "sha256:ff07c33a17394f56bee9f5230deb111d70ea0036673c57d7a96fea17634411e2",
+      "named_axiom_audit": {
+        "GeoLean.Language.V1.CompilerPipeline.stagesAt_preserves_source_bindings": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PipelineSourceBindingsAudit.exact_source_and_spans": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "proof_object_sha256": "sha256:c24b0bbeef611159f5f17b5395d8ac08d9127e59be42fac09c2b55e1cc6956bd",
+      "proof_source_lines": [
+        "import GeoLean.Language.V1.CompilerPipeline",
+        "",
+        "namespace GeoLean.PipelineSourceBindingsAudit",
+        "open GeoLean.Language.V1.CompilerNative GeoLean.Language.V1.CompilerLinked",
+        "open GeoLean.Language.V1.CompilerCalls GeoLean.Language.V1.CompilerPipeline",
+        "",
+        "theorem exact_source_and_spans (root : PipelineFile) (definitions : List Definition)",
+        "    (functions : List IRFn) (types : Types) (offset : Nat) (bindings : List Binding)",
+        "    (stages : List Stage)",
+        "    (built : stagesAt root definitions functions types offset bindings = some stages) :",
+        "    List.map Stage.source stages = bindings ∧",
+        "      List.map (fun stage => stage.invocation.bindingSpan) stages =",
+        "        List.map Export.extent (bindingExports root.id offset bindings) :=",
+        "  stagesAt_preserves_source_bindings root definitions functions types offset bindings built",
+        "",
+        "#check GeoLean.Language.V1.CompilerPipeline.stagesAt_preserves_source_bindings",
+        "#print axioms GeoLean.Language.V1.CompilerPipeline.stagesAt_preserves_source_bindings",
+        "#print axioms exact_source_and_spans",
+        "end GeoLean.PipelineSourceBindingsAudit"
+      ],
+      "proof_source_sha256": "sha256:f41d4a10dfc20468ce1649cc124a571b7d78f9fa14822cd32fcb8c1f2c4db18b",
+      "reconciled_file_pins": 23
+    },
+    "remaining_premises": {
+      "proof_scope": "The result concerns successful lowering of source-ordered bindings. Per-stage source and IR value, typed target, failure and trace correspondence remain open. The fixture has no imports and requires no scientific or runtime qualification.",
+      "candidate_binding": "Open. SciCert PP02 must deliver PROOF-REQUEST-W39-LANG03 and W39-LANG03-PUBLISH-INPUTS with exact source and import originals, edition/module locks, source map, typed IR, installed compiler identity and trace limits. Match compatible W06/W07 handoffs and replay the selected files before publishing the installed consumer input."
+    }
   }
 }
