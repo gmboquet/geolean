@@ -1,0 +1,108 @@
+{
+  "expected": {
+    "accepted": true,
+    "budget_pass": true,
+    "horizon_receiver_import_m3": 11,
+    "horizon_residual_m3": 0,
+    "horizon_storage_change_m3": -1,
+    "local_residual_m3": [
+      1,
+      -1
+    ],
+    "receiver_import_m3": [
+      6,
+      5
+    ],
+    "second_window_residual_envelope_m3": [
+      -5,
+      1
+    ],
+    "selected_tolerance_m3": 1,
+    "signed_storage_change_m3": [
+      1,
+      -2
+    ],
+    "windows_s": [
+      [
+        10,
+        20
+      ],
+      [
+        20,
+        40
+      ]
+    ]
+  },
+  "format": "geolean-local-postfire-runoff-recovery-positive-fixture/1",
+  "originals": {
+    "bytes": 1731,
+    "path": "tests/fixtures/postfire_runoff_recovery/recovery-v1.json",
+    "sha256": "sha256:9c442af0d5fdad9ab71214dfee9eb222f92c8957fc3323e19e910d76a9c52b65"
+  },
+  "proof": {
+    "exit_code": 0,
+    "log": {
+      "artifact": "fixture-positive.log",
+      "bytes": 496,
+      "sha256": "sha256:ebf6cccf946b269b629a1db6b583b82af5c1c7cb20d5273e340467d941e1fd1a"
+    },
+    "named_axioms": {
+      "GeoLean.PostfireRunoffRecoveryFixture.local_and_horizon_balances": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.PostfireRunoffRecoveryFixture.selected_runoff_imports_admitted": [
+        "propext"
+      ],
+      "GeoLean.PostfireRunoffRecoveryFixture.signed_second_window_residual_enclosed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "artifact": "PostfireRunoffRecovery.olean",
+      "bytes": 134232,
+      "sha256": "sha256:64aa53f8656cf30ae91cea2e4ff974ddbb9b0a28fa5d6a149ce230e7b18c5557"
+    }
+  },
+  "proof_fixture": {
+    "bytes": 2506,
+    "path": "tests/lean/support/postfire_runoff_recovery/PostfireRunoffRecovery.lean",
+    "sha256": "sha256:340a8bbf12f32bd099e6d092c2db6ed9534d9330db4e580c8b1b5d77fd8b1922"
+  },
+  "role_pins": {
+    "producer": {
+      "bytes": 400,
+      "sha256": "sha256:8eaad5e28e5a8669a07ef4f18c94108dec8ee618288ac50ff0c7a0cb5a3297d2"
+    },
+    "protocol": {
+      "bytes": 196,
+      "sha256": "sha256:0364cd79748e60fbdce1663d3eaf341a08aa9c63350eb351964d94031864efba"
+    },
+    "receiverInput": {
+      "bytes": 414,
+      "sha256": "sha256:f4c7fd60d2c2f806233a9223a872d407708a1cceaace492aaab3ed4783113ece"
+    },
+    "receiverRegistration": {
+      "bytes": 187,
+      "sha256": "sha256:28e8c11eecc2f563c74dfac6af427de274d37e043e66f6f6f91c9d7f88237f94"
+    },
+    "request": {
+      "bytes": 260,
+      "sha256": "sha256:9ffac87f3efac57e9552bd99e0f205cbf313d5ee81fe011aab88ab159f1ea0dd"
+    },
+    "signedIssue": {
+      "bytes": 122,
+      "sha256": "sha256:add5a3f141a5245048ad390cef8f37aba2308fff1b76edbb43f494afb5afb856"
+    }
+  },
+  "scope": {
+    "bytes": 2930,
+    "path": "release/formal-handoffs/GL-L-FIRE-LAND-WATER-CARBON/local-runoff-recovery-scope.json",
+    "sha256": "sha256:5e9d8b1dfc7f55e9d9de9ec801797ba2b0e220a7751a764afe24ffc2ab058019"
+  },
+  "scope_note": "Two synthetic recovery windows after one burn. Independent field-wise subtraction gives +1 and -1 cubic metres. Both meet the selected absolute tolerance and sum to zero. The second retained interval is derived from the four source ledger enclosures.",
+  "task": "GL-L-FIRE-LAND-WATER-CARBON-FIXTURE-POSITIVE"
+}
