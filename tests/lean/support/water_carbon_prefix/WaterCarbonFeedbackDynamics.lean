@@ -1,4 +1,5 @@
 import GeoLean.Coupling.WaterCarbonFeedbackDefect
+import GeoLean.Coupling.WaterCarbonFeedbackStability
 
 namespace GeoLean.WaterCarbonFeedbackDynamicsFixture
 
@@ -225,6 +226,43 @@ private def curved := residual unitSegment 1 [⟨0, 0, 1⟩, ⟨1, 0, -1⟩, ⟨
 
 #eval "Water–Carbon whole-segment defects verified for three original runs, the re-pinned trace, and the interior quadratic"
 
+open GeoLean.Coupling.WaterCarbonFeedbackStability (Jacobian jacobian rowUpper upper forRuns)
+
+private def stableRows (model : Model) : Jacobian × ℚ × ℚ × ℚ :=
+  (jacobian model, rowUpper model .water, rowUpper model .carbon, upper model)
+
+private def originalRows : Option (Jacobian × ℚ × ℚ × ℚ) := do
+  let registered ← (WaterCarbonFeedbackRuns.check waterTrial carbonTrial modelOriginal).toOption
+  let _ ← forRuns registered
+  return stableRows registered.model
+
+#guard originalRows = some
+  (⟨(1 / 3600, 1 / 3600), (-1 / 3600, -1 / 3600), (1 / 3600, 1 / 3600), (-1 / 3600, -1 / 3600)⟩,
+    1 / 1440, -1 / 10800, 1 / 1440)
+
+private def dissipative : Original :=
+  ⟨"sha256:df7153e98fd1fce3dd92345f00d6d4b517d1cad7f930a02a3fe21a8f5ee1fd74",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/dissipative-model.json").toUTF8.data.toList⟩
+
+private def dissipativeModel : Option Model :=
+  (check dissipative.measuredDigest datum dissipative limits).toOption.map (·.model)
+
+private def dissipativeRows : Option (Jacobian × ℚ × ℚ × ℚ) := do
+  let model ← dissipativeModel
+  let _ ← WaterCarbonFeedbackStability.check model
+  return stableRows model
+
+#guard dissipativeRows = some
+  (⟨(-1 / 720, -1 / 900), (-1 / 1800, -1 / 3600), (1 / 3600, 1 / 3600), (-1 / 1200, -1 / 1200)⟩,
+    -1 / 3600, -7 / 10800, -1 / 3600)
+
+#guard dissipativeModel.any fun model =>
+  (WaterCarbonFeedbackStability.check {model with water := {model.water with scale := 0}}).isNone
+#guard dissipativeModel.any fun model =>
+  (WaterCarbonFeedbackStability.check {model with carbon := {model.carbon with domain := (-1, 100)}}).isNone
+
+#eval "Water–Carbon signed stability bounds verified for the selected model and the nonlinear dissipative model"
+
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDynamics.Checked.original
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDynamics.Model.rhs_cast
 #print axioms selected_original_model_recovers_exact_rhs
@@ -239,5 +277,9 @@ private def curved := residual unitSegment 1 [⟨0, 0, 1⟩, ⟨1, 0, -1⟩, ⟨
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDefect.Defects.sound
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDefect.report_sound
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDefect.Defects.weighted_sound
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackStability.chord_inDomain
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackStability.fieldAlong_hasDerivAt
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackStability.partialBand_contains
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackStability.Checked.row_bounds
 
 end GeoLean.WaterCarbonFeedbackDynamicsFixture
