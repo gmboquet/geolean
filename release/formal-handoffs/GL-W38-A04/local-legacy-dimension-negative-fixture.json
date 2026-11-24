@@ -1,0 +1,88 @@
+{
+  "changed_original": {
+    "byte_count": 23,
+    "path": "tests/fixtures/legacy_measure_dimension/out-of-range-axis.json",
+    "selected_original_sha256": "sha256:628a8ac71ec2fc84dcdac95d996b4aae7f705304b6de5ebe1edc131be376901f",
+    "sha256": "sha256:4794288968b385a48020290fcc0dc26f75516aa32ca5e7b3a576bb5880eba3ec",
+    "zero_based_changed_byte_offset": 20
+  },
+  "depends_on": [
+    "GL-W38-A04-SCOPE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "measure_source": {
+      "object_sha256": "sha256:86f1e08faecf31fd27bde2baad359157e1968f3bf1b30629d3f3ee24f392be89",
+      "source": "lean/GeoLean/Scientific/MeasureSource.lean",
+      "source_sha256": "sha256:0e8b41e9611a1135d145415f05fff41cf1e6685d2416904defbb9e2c6f085d18"
+    },
+    "package_overrides_sha256": "sha256:bdbaadea7a0d85a6dfb2c8dee6adf6f3176a0c05e4580d316bf0c1d0542c016d"
+  },
+  "expected": {
+    "canonical_dimension_reader": "none",
+    "dimension_reader": "none",
+    "raw_integer_array": [
+      -127,
+      2,
+      -3,
+      4,
+      -5,
+      6,
+      128
+    ]
+  },
+  "fixture": {
+    "actual_exit": 0,
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/LegacyMeasureDimensionRange.olean\" tests/lean/accept/LegacyMeasureDimensionRange.lean",
+    "diagnostics_sha256": "sha256:efaaddd21caef09721b686d1843e6ef7c5c75e105a65706b8d859e10591b2202",
+    "named_axiom_audit": {
+      "GeoLean.LegacyMeasureDimensionRangeFixture.changed_canonical_axis_is_rejected": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.LegacyMeasureDimensionRangeFixture.changed_legacy_axis_is_rejected": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.LegacyMeasureDimensionRangeFixture.changed_original_still_has_seven_integer_axes": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:272bde95ddb4deedad5a315e765d7bed750c790e420636e7acc730acac2e3a5f",
+    "observed": "The raw seven-integer decoder accepts the changed bytes. The legacy and canonical dimension adapters both return none.",
+    "path": "tests/lean/accept/LegacyMeasureDimensionRange.lean",
+    "sha256": "sha256:ee5193984e2c2a907b5c628587b3ac65150d76476104bc21e2619feeff93b21d"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "positive_fixture": {
+    "path": "release/formal-handoffs/GL-W38-A04/local-legacy-dimension-positive-fixture.json",
+    "revision": "5abb50bbafa5fb5998b3b2b0f5518e5e4f656744",
+    "sha256": "sha256:792d1ab37b015419cab74feca173944b363a5f25e5f600ae53bffe1d39804cab",
+    "task": "GL-W38-A04-FIXTURE-POSITIVE"
+  },
+  "remaining_premises": [
+    "This single-axis control applies to the bounded integer dimension adapter. Installed candidate selection and original scientific source authority remain pending."
+  ],
+  "single_change": {
+    "axis": "luminous_intensity",
+    "changed": 128,
+    "inclusive_bounds": [
+      -127,
+      127
+    ],
+    "selected": 127,
+    "zero_based_axis_index": 6
+  },
+  "status": "COMPLETE_SCOPED_LOCAL_FIXTURE",
+  "task": "GL-W38-A04-FIXTURE-NEGATIVE"
+}
