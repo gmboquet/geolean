@@ -42,6 +42,7 @@ class SharedSupport:
     indices: dict
     geometry: bytes
     clock: dict
+    time_slabs: bytes | None = None
 
 
 def _qtext(value):
@@ -185,10 +186,84 @@ def _geometry(request_pin, partitions, budget):
         rows.append({"source": source, "destination": destination, "area_time": _qtext(amount),
                      "source_fraction": _qtext(budget.fraction(amount / donors.volume[source])),
                      "destination_fraction": _qtext(budget.fraction(amount / receivers.volume[destination]))})
-    return {"format": _PROJECTION, "request_digest": request_pin,
-            "domain_area_time": _qtext(domain.volume["domain"]),
-            "source_support": _cell_support(donors, budget),
-            "destination_support": _cell_support(receivers, budget), "overlap_weights": rows}
+    projection = {"format": _PROJECTION, "request_digest": request_pin,
+                  "domain_area_time": _qtext(domain.volume["domain"]),
+                  "source_support": _cell_support(donors, budget),
+                  "destination_support": _cell_support(receivers, budget), "overlap_weights": rows}
+    return projection, overlaps
+
+
+def _add_area_time(totals, areas, budget):
+    for key, amount in areas:
+        totals[key] = budget.fraction(totals.get(key, 0) + amount)
+
+
+def _slab_margins(overlaps, budget):
+    source, destination = {}, {}
+    for (donor, receiver), amount in overlaps.items():
+        source[donor] = budget.fraction(source.get(donor, 0) + amount)
+        destination[receiver] = budget.fraction(destination.get(receiver, 0) + amount)
+    return source, destination
+
+
+def _slab_areas(donors, receivers, overlaps, width, budget):
+    source = {name: _qtext(budget.fraction(amount / width)) for name, amount in donors.items()}
+    destination = {name: _qtext(budget.fraction(amount / width)) for name, amount in receivers.items()}
+    edges = [{"donor": donor, "receiver": receiver, "area": _qtext(budget.fraction(amount / width))}
+             for (donor, receiver), amount in sorted(overlaps.items())]
+    return {"donor_areas": source, "receiver_areas": destination, "overlap_areas": edges}
+
+
+def _time_slab_geometry(partitions, full_overlap, knots, context, budget):
+    code = _CODE + "_SLAB"
+    domain, donors, receivers = partitions
+    volumes = [spacetime_overlay.measure_by_slab(partition.elements, knots, budget) for partition in partitions]
+    overlaps = spacetime_overlay.overlap_by_slab(donors.elements, receivers.elements, knots, budget)
+    context_pin = raw_digest(canonical(context, budget.limits))
+    totals = ({}, {}, {}, {})
+    slabs = []
+    reference_areas = None
+    reason = None
+    for index, (start, end, region, source, destination, edges) in enumerate(
+        zip(knots[:-1], knots[1:], *volumes, overlaps, strict=True)
+    ):
+        width = budget.fraction(end - start)
+        require(width > 0 and region.get("domain", 0) > 0, code + "_COVERAGE")
+        source_margin, destination_margin = _slab_margins(edges, budget)
+        # Full-window admission checked common domain coverage. Here each
+        # clipped pair must also cover the original cells on its own time slab.
+        require(source == source_margin and destination == destination_margin
+                and source_margin and destination_margin
+                and sum(source.values()) == region["domain"] == sum(destination.values()), code + "_COVERAGE")
+        for total, amounts in zip(totals, (region, source, destination, edges), strict=True):
+            _add_area_time(total, amounts.items(), budget)
+
+        row = {
+            "support_context_sha256": context_pin,
+            "index": index, "time_interval": [_qtext(start), _qtext(end)], "width": _qtext(width),
+            "domain_area_time": _qtext(region["domain"]),
+            "donor_area_time": {name: _qtext(amount) for name, amount in source.items()},
+            "receiver_area_time": {name: _qtext(amount) for name, amount in destination.items()},
+            "overlap_area_time": [{"donor": donor, "receiver": receiver, "area_time": _qtext(amount)}
+                                  for (donor, receiver), amount in sorted(edges.items())],
+        }
+        row_pin = raw_digest(canonical(row, budget.limits))
+        slabs.append({"sha256": row_pin, **row})
+        if source.keys() != donors.volume.keys() or destination.keys() != receivers.volume.keys():
+            reason = "CELL_ROSTER_VARIES_BY_SLAB"
+        if reason is None:
+            areas = _slab_areas(source, destination, edges, width, budget)
+            if reference_areas is None:
+                reference_areas = areas
+            elif areas != reference_areas:
+                reason = "NORMALIZED_AREAS_VARY_BY_SLAB"
+
+    require(totals == (domain.volume, donors.volume, receivers.volume, full_overlap), code + "_FULL_WINDOW")
+    fixed = ({"status": "UNAVAILABLE", "reason": reason} if reason else
+             {"status": "AVAILABLE", **reference_areas})
+    return canonical({"format": "geolean-water-carbon-time-slab-geometry/1", "context": context,
+                      "context_sha256": context_pin, "slabs": slabs, "fixed_weight_factorization": fixed},
+                     budget.limits)
 
 
 def _check_receiver_support(receiver, geometry, budget):
@@ -203,13 +278,14 @@ def _check_receiver_support(receiver, geometry, budget):
             {key: supports[key] for key in selected}, code)
 
 
-def select_shared_support(inputs, *, budget):
+def select_shared_support(inputs, *, budget, include_time_slabs=False):
     """Select one original tetrahedral overlap and measure its seven Lean indices.
 
     The projection is checked against the archived native geometry claim. Moving
     Cartesian, legacy and foreign-frame geometries have no supported conversion.
-    This area-time overlay does not establish time-independent spatial weights
-    for applying the signed prefix theorem.
+    Optionally, clip the original tetrahedra at their selected clock knots.
+    A fixed area factorization describes integrated slab weights at those
+    knots. Instantaneous geometry and prefix conservation are separate claims.
     """
     code = _CODE + "_LINEAGE"
     publication = inputs.publication
@@ -310,7 +386,7 @@ def select_shared_support(inputs, *, budget):
                        for role in _MESH_ROLES)
     _cell_rows(field["rows"], partitions[1].volume, reconstruction=reconstruction, budget=budget)
     _cell_rows(candidate["rows"], partitions[2].volume, reconstruction=None, budget=budget)
-    geometry = _geometry(remap_pin, partitions, budget)
+    geometry, overlaps = _geometry(remap_pin, partitions, budget)
     _check_receiver_support(receiver, geometry, budget)
     geometry_raw = canonical(geometry, budget.limits)
     require(len(geometry_raw) <= _NATIVE_MAX_BYTES, "BYTE_LIMIT", _CODE + "_OVERLAP")
@@ -318,9 +394,16 @@ def select_shared_support(inputs, *, budget):
                                            **{name: pins[name] for name in _MESH_ROLES}}}
     require(projection["claim_sha256"] == raw_digest(canonical(claim, budget.limits)), _CODE + "_OVERLAP")
 
-    clock["vertex_times"] = [_qtext(t) for t in sorted(set().union(*(p.times for p in partitions)))]
+    knots = sorted(set().union(*(partition.times for partition in partitions)))
+    clock["vertex_times"] = [_qtext(t) for t in knots]
     originals = {"transferRequest": link_raw, "donorField": field_raw, "donorMesh": mesh_files["source_grid"][1],
                  "receiverMesh": mesh_files["destination_grid"][1], "overlapAreas": geometry_raw,
                  "commonClock": basis_raw, "receiverDeclaration": receiver_raw}
-    return SharedSupport({name: {"digest": raw_digest(raw), "bytes": len(raw)} for name, raw in originals.items()},
-                         geometry_raw, clock)
+    indices = {name: {"digest": raw_digest(raw), "bytes": len(raw)} for name, raw in originals.items()}
+    time_slabs = None
+    if include_time_slabs:
+        signed_roots = inputs.request["inputs"]
+        context = {"publication_sha256": signed_roots["publication"], "link_graph_sha256": signed_roots["link_graph"],
+                   "support": indices, "clock": clock}
+        time_slabs = _time_slab_geometry(partitions, overlaps, knots, context, budget)
+    return SharedSupport(indices, geometry_raw, clock, time_slabs)

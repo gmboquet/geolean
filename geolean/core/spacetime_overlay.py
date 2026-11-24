@@ -3,6 +3,7 @@
 Adapted from SciCert's MIT-licensed spacetime_mesh.py at 51274a03983f.
 """
 
+from bisect import bisect_left, bisect_right
 from dataclasses import dataclass
 from fractions import Fraction
 from heapq import heappop, heappush
@@ -110,17 +111,20 @@ def _cut(faces, normal, offset, budget):
     return kept
 
 
-def intersection(first, second, budget):
-    """Intersect two closed tetrahedra. Shared faces and edges have zero 3-volume."""
+def _intersection_faces(first, second, budget):
     if first.vertices == second.vertices:
-        return first.volume
+        return first.faces
     faces = first.faces
     for normal, offset in second.planes:
         faces = _cut(faces, normal, offset, budget)
         if not faces:
-            return ZERO
-    if faces is first.faces:
-        return first.volume
+            break
+    return faces
+
+
+def _volume(faces, budget):
+    if not faces:
+        return ZERO
     vertices = {p for face in faces for p in face}
     center = tuple(budget.fraction(sum(axis) / len(vertices)) for axis in zip(*vertices, strict=True))
     # The vertex centroid is interior for a full-dimensional convex body.
@@ -130,6 +134,52 @@ def intersection(first, second, budget):
         for j in range(1, len(face) - 1):
             volume = budget.fraction(volume + abs(_det(face[0], face[j], face[j + 1], center)) / 6)
     return volume
+
+
+def intersection(first, second, budget):
+    """Intersect two closed tetrahedra. Shared faces and edges have zero 3-volume."""
+    faces = _intersection_faces(first, second, budget)
+    return first.volume if faces is first.faces else _volume(faces, budget)
+
+
+def _area_time_by_slab(regions, knots, budget):
+    """Clip each convex region only to the slabs its time bounds touch."""
+    budget.tick(len(knots))
+    require(len(knots) >= 2 and all(left < right for left, right in zip(knots, knots[1:])),
+            "SPACETIME_SLAB_CLOCK")
+    result = [{} for _ in range(len(knots) - 1)]
+    for key, faces in regions:
+        budget.tick()
+        if not faces:
+            continue
+        times = {point[2] for face in faces for point in face}
+        first, last = min(times), max(times)
+        require(knots[0] <= first <= last <= knots[-1], "SPACETIME_SLAB_WINDOW")
+        for index in range(bisect_right(knots, first) - 1, bisect_left(knots, last)):
+            budget.tick()
+            start, end = knots[index:index + 2]
+            region = faces
+            if first < start:
+                region = _cut(region, (0, 0, -1), -start, budget)
+            if region and end < last:
+                region = _cut(region, (0, 0, 1), end, budget)
+            amount = _volume(region, budget)
+            if amount:
+                row = result[index]
+                row[key] = budget.fraction(row.get(key, ZERO) + amount)
+    return result
+
+
+def measure_by_slab(elements, knots, budget):
+    """Measure each cell against an increasing clock covering the partition."""
+    return _area_time_by_slab(((element.cell, element.faces) for element in elements), knots, budget)
+
+
+def overlap_by_slab(first, second, knots, budget):
+    """Measure each donor-receiver intersection on the same supplied clock."""
+    pairs = (((left.cell, right.cell), _intersection_faces(left, right, budget))
+             for left, right in candidates(first, second, budget))
+    return _area_time_by_slab(pairs, knots, budget)
 
 
 def candidates(first, second, budget):
