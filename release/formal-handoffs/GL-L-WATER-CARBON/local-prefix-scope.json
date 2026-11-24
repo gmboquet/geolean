@@ -1,0 +1,31 @@
+{
+  "format": "geolean-local-water-carbon-prefix-scope/1",
+  "task": "GL-L-WATER-CARBON-SCOPE",
+  "source": "lean/GeoLean/Coupling/WaterCarbonPrefix.lean",
+  "module": "GeoLean.Coupling.WaterCarbonPrefix",
+  "contract": {
+    "formal_request_task": "PROOF-REQUEST-L-WATER-CARBON",
+    "formal_request_format": "scicert-formal-proof-request/1",
+    "formal_request_sha256": "sha256:078ccd8d542baef8b765650e2049ac694b6aa1a7a36095e1f21be400bfb70768",
+    "inspected_scicert_revision": "51274a03983f88b11254809a3ab0818d6a668778",
+    "formal_manifest_sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e",
+    "link_transfer_request": "scicert-pilot-link-transfer-request/1",
+    "receiving_declaration": "scicert-water-carbon-receiver-input/2",
+    "case_publication": "scicert-water-carbon-input-publication/3",
+    "consumer_request": "scicert-water-carbon-geolean-signed-replay-request/2",
+    "audit_prerequisites": ["GL-W43-PIL01-AUDIT", "GL-W44-PIL01-AUDIT"]
+  },
+  "obligation": {
+    "name": "GeoLean.Coupling.WaterCarbonPrefix.Checked.conserves_signed_prefix",
+    "support": "On the preselected ordered common time partition, retain the exact donor field, donor mesh, receiver mesh, overlap measure, clock, receiving declaration and transfer request identities. Use nonnegative spatial overlap areas that partition both meshes and positive time widths.",
+    "conservation": "For each registered cut, integrate a signed piecewise constant rate density per donor area and unit time. The cumulative receiver amount equals the cumulative donor amount, for each separately registered water or sediment-carbon field and each structural mode. A separate signed component is checked with its own field.",
+    "error": "For each receiver and time cell the supplied radius encloses the differences between positively overlapping donor rates and the selected receiver reference rate. The cumulative receiver error is bounded by the sum of duration times radius on that prefix.",
+    "dependence": "A nominated affine channel with one shared signed amplitude uses the same donor, receiver, overlap and clock support. The transferred nominal and signed response combine linearly at each receiver and on every original prefix."
+  },
+  "remaining_premises": [
+    "Authenticate and decode the actual adopted FLOODING R03 wet/dry field and CARBON R03 receiving declaration and both endpoint roots. The inspected request is prepared source scope with model and case roots unset.",
+    "Obtain authorized original meshes, overlap area and dated partition. Establish that the rational projections and coordinates use the common wet/dry support and the nominated physical units for each field.",
+    "Establish any physical per-cell error bounds and common calibration channel from original independent data. Keep the signed gross inflow and outflow components and the directed carbon mass conversion separate.",
+    "Replay the original receiver stock and controlled feedback witnesses and the full shared dependence model for the eventual published case. This scoped obligation covers finite typed prefix arithmetic under stated support and error premises."
+  ]
+}
