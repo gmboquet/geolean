@@ -95,6 +95,33 @@ def replay (requestBytes reportBytes : List UInt8) (limits : Limits) :
         else .error .invalidPlan
       else .error .scopeMismatch
 
+/-- Replay admits the original documents exactly when their selected scope
+agrees and the report gives the declared risk and its complement. -/
+theorem replay_admitted_iff {requestBytes reportBytes : List UInt8} {limits : Limits} :
+    (replay requestBytes reportBytes limits).toOption.isSome = true ↔
+      ∃ selected report,
+        Fields.decodeBytes decodeRequest requestBytes limits = some selected ∧
+        Fields.decodeBytes decodeReport reportBytes limits = some report ∧
+        report.declaration = selected ∧ selected.Valid ∧
+        report.failureUpper = selected.totalRisk ∧ report.successLower = 1 - selected.totalRisk := by
+  unfold replay
+  split
+  · rename_i requestRead
+    simp [requestRead, Except.toOption]
+  · rename_i selected requestRead
+    split
+    · rename_i reportRead
+      simp [requestRead, reportRead, Except.toOption]
+    · rename_i report reportRead
+      by_cases exactScope : report.declaration = selected
+      · by_cases valid : selected.Valid
+        · by_cases failure : report.failureUpper = selected.totalRisk
+          · by_cases coverage : report.successLower = 1 - selected.totalRisk <;>
+              simp [requestRead, reportRead, exactScope, valid, failure, coverage, Except.toOption]
+          · simp [requestRead, reportRead, exactScope, valid, failure, Except.toOption]
+        · simp [requestRead, reportRead, exactScope, valid, Except.toOption]
+      · simp [requestRead, reportRead, exactScope, Except.toOption]
+
 theorem OriginalCertificate.original_documents {requestBytes reportBytes : List UInt8} {limits : Limits}
     (certificate : OriginalCertificate requestBytes reportBytes limits) :
     (∃ value, Grammar.ByteDocument requestBytes value ∧ Grammar.Admissible limits requestBytes value ∧
@@ -111,6 +138,7 @@ theorem OriginalCertificate.conditional_coverage {requestBytes reportBytes : Lis
   simpa only [certificate.failure_exact, certificate.coverage_exact, Rat.cast_sub, Rat.cast_one] using
     meaning.conditional_coverage
 
+#print axioms replay_admitted_iff
 #print axioms OriginalCertificate.original_documents
 #print axioms OriginalCertificate.conditional_coverage
 
