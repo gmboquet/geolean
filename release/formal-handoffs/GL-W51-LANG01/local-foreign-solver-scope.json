@@ -1,0 +1,79 @@
+{
+  "base_revision": "dd7a2a236ac1af6fbf8dcbf6fd9ec58163ca872d",
+  "continuation": {
+    "action": "Assume the changed-load residual check. Rewrite the load difference as (firstLoad - B v) - (changedLoad - B v), apply the norm triangle inequality, and add the two checked upper bounds. The resulting upper bound contradicts the strict separation premise. Keep the same candidate and form in both residuals.",
+    "build_command": "lake build +GeoLean.Foundation.LaxMilgram",
+    "depends_on": [
+      "GL-W51-LANG01-SCOPE"
+    ],
+    "expected": "Build and audit GeoLean.Foundation.Coercivity.foreign_witness_refused_for_separated_load with the exact same operator and candidate on both sides. Coercive solution existence can be supplied by the existing Foundation result where the host requires it.",
+    "source": "lean/GeoLean/Foundation/LaxMilgram.lean",
+    "task": "GL-W51-LANG01-CHANGE-01"
+  },
+  "depends_on": [],
+  "fixtures": {
+    "negative": {
+      "expected": "Change only the original load to 3v while retaining B, candidate 2 and the 1/4 residual bound. Check that the norm of the load difference is 1, which exceeds 1/4 + 1/4. Prove refusal of the reused candidate at the changed load.",
+      "task": "GL-W51-LANG01-FIXTURE-NEGATIVE"
+    },
+    "positive": {
+      "expected": "Use V = ℝ and B u v = u * v, original load 2v and candidate 2. Independently determine that the original dual residual is zero and meets the declared 1/4 bound. A separately selected changed load 3v with a fresh candidate 3 also has residual zero.",
+      "task": "GL-W51-LANG01-FIXTURE-POSITIVE"
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "input_contract": {
+    "existing_solver_packet": "scicert-solver-certificate/0.1",
+    "foreign_binding": "Select one admitted ForeignBinding with immutable operator, domain and codomain, argument and result roles, physical units/support, and residual norm. A source change in the load must retain those identities and recheck the residual on the new original load.",
+    "language_source_version": "1.0",
+    "language_specification": "SCL-1.0-DRAFT-6",
+    "planning_contract": "scicert-scientific-language-plan/0.1",
+    "residual_projection": "The selected request must identify the dual operator norm on V →L[ℝ] ℝ. Any existing finite solver residual expressed in a different norm needs an independently justified corresponding bound before this theorem applies."
+  },
+  "proposition": {
+    "name": "GeoLean.Foundation.Coercivity.foreign_witness_refused_for_separated_load",
+    "norm_required": "Use the full dual operator norm consistently in the selected inputs and both residual checks.",
+    "proof_inputs": [
+      "sub_sub_sub_cancel_right",
+      "norm_sub_le",
+      "add_le_add",
+      "not_lt_of_ge"
+    ],
+    "statement": "Let V be a real inner-product space and B : V →L[ℝ] V →L[ℝ] ℝ be a fixed bounded bilinear form. For the same candidate v and two original continuous linear loads firstLoad and changedLoad, suppose ‖firstLoad - B v‖ ≤ firstRadius and firstRadius + changedRadius < ‖firstLoad - changedLoad‖. Then ¬ ‖changedLoad - B v‖ ≤ changedRadius.",
+    "status": "selected for CHANGE-01"
+  },
+  "remaining_obligations": [
+    "SciCert PP10 must supply the selected versioned source and foreign binding, the exact adopted operator, original baseline and changed loads, producer outputs or witness bytes, independently pinned ABI and runtime environment, and a checked residual norm correspondence.",
+    "The audited local solver and report records support preparation. Compatible current upstream handoffs, independent alternate-producer observations and actual model applicability remain open.",
+    "This scope isolates rejection of one stale solver result when the changed loads are separated by the declared error bounds. Other producer interfaces, effects, physical support, randomness and scientific qualification retain their independent requirements."
+  ],
+  "scope": "Select a formal rejection for reuse of a foreign solver candidate with an independently changed original load, at one fixed operator and with declared full dual residual bounds.",
+  "source": "lean/GeoLean/Foundation/LaxMilgram.lean",
+  "source_and_contract_sha256": {
+    "lean/GeoLean/Foundation/LaxMilgram.lean": "sha256:131a051b1dd108508598057eabb10d042b6a26f907bc8881c8d4bd8d8806e620",
+    "lean/GeoLean/General/SolverSource.lean": "sha256:f264670d725349cd138997d48bcd198a2800852393ec5d881625eea68c3b6db2",
+    "provenance/scicert-formal-task-handoffs.json": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e",
+    "provenance/scicert-plan/contracts/scientific-language.json": "sha256:69d56df9f83cc3b2255b8429a55c2b0b51f17465d26b60febb8c7b050858da7a",
+    "provenance/scicert-plan/docs/scientific-language.md": "sha256:138e5a706be3d97865eba7f36d0df63ba944589938f3b3a0facb81711e358aa9",
+    "provenance/scicert-plan/docs/work-packages/10.md": "sha256:d062aeba7e5d6641b6ed39ab62e732e04607516cd102178ea3f09b6d549f16c1",
+    "release/formal-handoffs/GL-W39-A01/local-report-denotation.json": "sha256:f58262710c10f38c7e39b6969739286a8a87b419771fe08ec05190490b186159",
+    "release/formal-handoffs/GL-W40-LANG01/local-proof-consumer-binding.json": "sha256:11664422f30bd7c36ea544cd05a632dd58c660e4fa20c6c007f00e42bfc613c6",
+    "release/formal-handoffs/GL-W41-A01/local-solver-replay.json": "sha256:1fb9332847a7ae690328b8b639d3f1323a65e60c63c76abedbfa701021c906e2"
+  },
+  "task": "GL-W51-LANG01-SCOPE",
+  "upstream_roots": {
+    "candidate_handoffs": [
+      "GL-W41-A01-HANDOFF",
+      "GL-W39-A01-HANDOFF"
+    ],
+    "replay_audits": [
+      "GL-W41-A01-AUDIT",
+      "GL-W39-A01-AUDIT"
+    ],
+    "retained_local_evidence": [
+      "release/formal-handoffs/GL-W41-A01/local-solver-replay.json",
+      "release/formal-handoffs/GL-W39-A01/local-report-denotation.json",
+      "release/formal-handoffs/GL-W40-LANG01/local-proof-consumer-binding.json"
+    ]
+  }
+}
