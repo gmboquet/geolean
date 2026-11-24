@@ -1,0 +1,91 @@
+{
+  "change": {
+    "changed": "11/100",
+    "original": "3/25"
+  },
+  "changed_request": {
+    "bytes": 302,
+    "path": "tests/fixtures/continuous_uq/posterior-narrowed-request.json",
+    "sha256": "sha256:3edf9072517b21d6e8c115eb98bfd11be0c7c08d453ace5cc3de22f4995232b9"
+  },
+  "depends_on": [
+    "GL-W45-A02-SCOPE"
+  ],
+  "expected": {
+    "changed_certificate": "none",
+    "changed_request_decodes_and_is_valid": true,
+    "failed_guard": "Request.Accepts end-to-end certified radius versus requested ceiling",
+    "original_certificate": "some",
+    "scope": "The changed request asks for a ceiling below the original certified 3/25 radius. The much smaller exact error for this fixed reference execution is a separate result. Source, prior, likelihood and all other request fields are byte-identical."
+  },
+  "field": "end_to_end_upper",
+  "fixture": {
+    "bytes": 1801,
+    "path": "tests/lean/accept/ContinuousUQRequestMismatch.lean",
+    "sha256": "sha256:16522c73f7622d2badb6542887e05ecdebc471bc1d1d729ebdc2856865b83a2c"
+  },
+  "format": "geolean-continuous-uq-negative-fixture/1",
+  "originals": {
+    "likelihood": {
+      "bytes": 499,
+      "path": "tests/fixtures/continuous_uq/likelihood.json",
+      "sha256": "sha256:b6aa3a0c4bf7e801b874003fcf336b63a5ce40aa9bbe52ca8d74542e2a722d90"
+    },
+    "posteriorLaw": {
+      "bytes": 253,
+      "path": "tests/fixtures/continuous_uq/input-law.json",
+      "sha256": "sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c"
+    },
+    "posteriorRequest": {
+      "bytes": 300,
+      "path": "tests/fixtures/continuous_uq/posterior-request.json",
+      "sha256": "sha256:8cdc7a46511a36b76fa5361c06c318c6bcc67e6757a65c315aaae86061431a72"
+    },
+    "posteriorSource": {
+      "bytes": 1463,
+      "path": "tests/fixtures/continuous_uq/posterior-source.json",
+      "sha256": "sha256:8fb5458f158edff8ccedc2931fda384a9b9f3a95e48e1e5bbb943ef5663f17b9"
+    }
+  },
+  "preparation": {
+    "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/ContinuousUQRequestMismatch.olean tests/lean/accept/ContinuousUQRequestMismatch.lean",
+    "diagnostics_sha256": "sha256:b32788076643742fff94b6d2a75343d88fd85b8d14ac4ce6c4b5ac70c94c0a4f",
+    "exit_code": 0,
+    "named_audits": {
+      "GeoLean.ContinuousUQRequestMismatchFixture.narrowed_transport_ceiling_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ContinuousUQRequestMismatchFixture.narrower_request_decodes_and_is_valid": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ContinuousUQRequestMismatchFixture.original_request_accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:d57fe487ae2965107a96a9a1f8b8f9ce33656fa175875630a8004406e408a288"
+  },
+  "scope": {
+    "bytes": 5882,
+    "path": "release/formal-handoffs/GL-W45-A02/local-scope.json",
+    "sha256": "sha256:cb0680bf97861774b7fcbd65be249f0a16c346a93c2911a873f98a4623b2bf7e"
+  },
+  "task": "GL-W45-A02-FIXTURE-NEGATIVE"
+}
