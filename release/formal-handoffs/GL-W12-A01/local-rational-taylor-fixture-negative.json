@@ -1,0 +1,71 @@
+{
+  "additional_named_checks": [
+    "GeoLean.ExactTaylorFixture.degree_two_exact_partial_sum"
+  ],
+  "boundary": "Exact retained and synthetic rational controls with fixed limits. Scientific procedure approval and installed validation remain external.",
+  "depends_on": [
+    "GL-W12-A01-SCOPE"
+  ],
+  "fixture": {
+    "bytes": 2964,
+    "path": "tests/lean/accept/ExactTaylorWitness.lean",
+    "revision": "208050496212208398bc07aeaa2277a93ffc5648",
+    "sha256": "sha256:22613e9dcec18904ff9509ff7b183fa081b9c9dae0149e1c5e56dd0adb1f17e2"
+  },
+  "fixture_cases": {
+    "GeoLean.ExactTaylorFixture.degree_outside_profile_refused": {
+      "expected_accepted": false,
+      "input": {
+        "bytes": 61,
+        "sha256": "sha256:01f75b894562d753421d297abd28fb19cefa1c8242317fb9949051c271da638a"
+      },
+      "original_ascii_json": "{\"argument\":\"1/1\",\"degree\":9223372036854775807,\"lower\":\"1/1\"}",
+      "rational_partial_sum": null
+    },
+    "GeoLean.ExactTaylorFixture.inflated_lower_refused": {
+      "expected_accepted": false,
+      "input": {
+        "bytes": 43,
+        "sha256": "sha256:0cca9e26c50a0e9e5be0349fefe3329323e0b1fe4b6b0c88c9d6bcf5a86a5ae8"
+      },
+      "original_ascii_json": "{\"argument\":\"1/2\",\"degree\":3,\"lower\":\"5/3\"}",
+      "rational_partial_sum": "79/48"
+    },
+    "GeoLean.ExactTaylorFixture.insufficient_degree_refused": {
+      "expected_accepted": false,
+      "input": {
+        "bytes": 45,
+        "sha256": "sha256:41bfbcf40974885d5bdfd5ef536e05266b6f3c38819ba20b6209630b9dd781f1"
+      },
+      "original_ascii_json": "{\"argument\":\"1/2\",\"degree\":2,\"lower\":\"79/48\"}",
+      "rational_partial_sum": "13/8"
+    },
+    "GeoLean.ExactTaylorFixture.negative_argument_refused": {
+      "expected_accepted": false,
+      "input": {
+        "bytes": 44,
+        "sha256": "sha256:e0f3f4d1fcc692fe19388927e7ce40bc3775ccbcda2e5d1ed981525df2d72608"
+      },
+      "original_ascii_json": "{\"argument\":\"-1/2\",\"degree\":0,\"lower\":\"1/1\"}",
+      "rational_partial_sum": null
+    }
+  },
+  "format": "geolean-w12-rational-taylor-fixture-negative/1",
+  "independent_expectation": {
+    "changed": {
+      "bytes": 45,
+      "sha256": "sha256:41bfbcf40974885d5bdfd5ef536e05266b6f3c38819ba20b6209630b9dd781f1"
+    },
+    "changed_sum": "13/8",
+    "controlled_change": "degree from three to two",
+    "fixed_argument": "1/2",
+    "fixed_lower": "79/48",
+    "original": {
+      "bytes": 45,
+      "sha256": "sha256:c9203a46a7f3ad3e357a11a0d9acf56dadd70328c87010fcb9414cfef197f9f0"
+    },
+    "original_sum": "79/48"
+  },
+  "task": "GL-W12-A01-FIXTURE-NEGATIVE",
+  "witness_version": "exp-lower/v1"
+}
