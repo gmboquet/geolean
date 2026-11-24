@@ -1,0 +1,181 @@
+{
+  "depends_on": [
+    "GL-W07-A01-SCOPE"
+  ],
+  "environment": {
+    "compiler": {
+      "bytes": 49968,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/data/toolchain/bin/lean",
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "dependency_lock": {
+      "bytes": 3530,
+      "path": "lake-manifest.json",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "manifest": {
+      "bytes": 9399755,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/manifest.json",
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    }
+  },
+  "fixture": {
+    "command": "lake env lean -j 1 --tstack=65536 tests/lean/accept/AuthorityTransport.lean",
+    "diagnostics": {
+      "bytes": 1157,
+      "path": "/private/tmp/geolean-w07-authority.k3Mt7U/authority.log",
+      "sha256": "sha256:141c62e3a4be84fc6f1a934cd8f7f4c7ff1e4cd61ca168c5ce66053233c3f0b2"
+    },
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.AuthorityTransportFixture.changed_cache_or_migration_receipt_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.each_operation_accepts_the_unchanged_receipt": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.erased_empirical_premises_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.erased_premise_path_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.exact_operation_sequence_accepted": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.foreign_conclusion_path_refused": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.foreign_conclusion_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.mathematical_promotion_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.original_conclusion_retained_across_path": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.original_empirical_authority_retained": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.AuthorityTransportFixture.unconditional_physical_promotion_refused": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object": {
+      "bytes": 104264,
+      "path": "/private/tmp/geolean-w07-authority.k3Mt7U/authority.olean",
+      "sha256": "sha256:8da3bd5d7c656a04a8420084a0db4021777f39c5384ab2ec050f2c2ca30ff3c1"
+    },
+    "source": {
+      "bytes": 4989,
+      "path": "tests/lean/accept/AuthorityTransport.lean",
+      "sha256": "sha256:6432dd26bb67ea48d99ea2b0d01e2289912501943e486e27861c21cce7021c90"
+    }
+  },
+  "format": "geolean-w07-authority-path-implementation/1",
+  "remaining": "The added proof uses typed synthetic receipts. Retain the previously published archived source and replay at their own exact identities. Installed authority and qualification use the separate candidate checks.",
+  "result": "An admitted path retains conclusion identity, valid destination authority, and every original empirical premise. The named fixture proved that no path introduces the foreign conclusion or erases the original premise.",
+  "scope": {
+    "bytes": 2540,
+    "path": "release/formal-handoffs/GL-W07-A01/local-authority-path-scope.json",
+    "revision": "d7fac3224c7650c916386f9e36e617027706ce0b",
+    "sha256": "sha256:70967cb892100678046c1dd033c88be9090bf9fc9ce2bbbc4abb8991570ec0d5"
+  },
+  "source": {
+    "bytes": 59398,
+    "path": "lean/GeoLean/General/AuthorityEffects.lean",
+    "sha256": "sha256:37a60e4626ed1021d5d84ef8eb5fd69f919f007b4b132a63712a30f5717f43ad"
+  },
+  "source_build": {
+    "command": "lake build +GeoLean.General.AuthorityEffects",
+    "diagnostics": {
+      "bytes": 49332,
+      "path": "/private/tmp/geolean-w07-authority.k3Mt7U/build.log",
+      "sha256": "sha256:8cf9092bd5b49a01de7dbaa56552fa43824be7e01213b9ec3a487fbe4f9d59f9"
+    },
+    "exit_code": 0,
+    "jobs": 3262,
+    "named_axioms": {
+      "GeoLean.General.AuthorityOperation.Admissible.retains_empirical_premise": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.AuthorityOperation.path_preserves_receipt": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.AuthorityOperation.path_retains_empirical_scope": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object": {
+      "bytes": 4453272,
+      "path": "/private/tmp/geolean-w07-authority.k3Mt7U/project/.lake/build/lib/lean/GeoLean/General/AuthorityEffects.olean",
+      "sha256": "sha256:74e3f867faae474d5bd3ed9bfd1378b43c948b1c5d5142ef8df10d97247d334e"
+    }
+  },
+  "status": "compiled_whole_path_receipt_preservation",
+  "task": "GL-W07-A01-CHANGE-01"
+}

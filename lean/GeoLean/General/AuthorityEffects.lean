@@ -94,6 +94,22 @@ theorem AuthorityOperation.Admissible.retains_empirical_premise
     premise ∈ destination.empiricalPremises := by
   cases operation <;> simp_all [Admissible, List.all_eq_true]
 
+/-- Admitted operations preserve the conclusion and every original empirical
+premise over the entire path, while retaining a valid final receipt. -/
+theorem AuthorityOperation.path_preserves_receipt {source destination : AuthorityReceipt}
+    (path : Relation.ReflTransGen
+      (fun previous next => ∃ operation : AuthorityOperation, operation.Admissible previous next)
+      source destination)
+    (valid : source.Valid) :
+    source.conclusion = destination.conclusion ∧ destination.Valid ∧
+      ∀ premise ∈ source.empiricalPremises, premise ∈ destination.empiricalPremises := by
+  induction path with
+  | refl => exact ⟨rfl, valid, fun _ member => member⟩
+  | tail _ step previous =>
+    obtain ⟨_, accepted⟩ := step
+    exact ⟨previous.1.trans accepted.2.2.1, accepted.2.1,
+      fun premise member => accepted.retains_empirical_premise (previous.2.2 premise member)⟩
+
 /-- A path of admitted operations keeps each empirical premise and its restrictions,
 including when an intermediate receipt uses a review or operational authority label. -/
 theorem AuthorityOperation.path_retains_empirical_scope {source destination : AuthorityReceipt}
@@ -103,12 +119,9 @@ theorem AuthorityOperation.path_retains_empirical_scope {source destination : Au
     (valid : source.Valid) {premise : SourceIndex} (member : premise ∈ source.empiricalPremises) :
     premise ∈ destination.empiricalPremises ∧
       destination.authority ≠ .mathematical ∧ destination.unconditionalPhysical = false := by
-  induction path with
-  | refl => exact ⟨member, valid.2 (List.ne_nil_of_mem member)⟩
-  | tail _ step retained =>
-    obtain ⟨_, accepted⟩ := step
-    have previous := accepted.retains_empirical_premise retained.1
-    exact ⟨previous, accepted.2.1.2 (List.ne_nil_of_mem previous)⟩
+  obtain ⟨_, destinationValid, inherited⟩ := path_preserves_receipt path valid
+  have retained := inherited premise member
+  exact ⟨retained, destinationValid.2 (List.ne_nil_of_mem retained)⟩
 
 /-- Exact scope of a scientific claim expressed in one selected output coordinate. -/
 structure ScientificTransportScope where
@@ -1084,6 +1097,7 @@ theorem causal_point_is_identified {Value : Type*} (causal : ObservationalCausal
 #print axioms empirical_cut_cannot_create_mathematical_authority
 #print axioms AuthorityOperation.check_accepts
 #print axioms AuthorityOperation.Admissible.retains_empirical_premise
+#print axioms AuthorityOperation.path_preserves_receipt
 #print axioms AuthorityOperation.path_retains_empirical_scope
 #print axioms ScientificTransportReceipt.check_accepts
 #print axioms ScientificTransportReceipt.check_preserves_claim

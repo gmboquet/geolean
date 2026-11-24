@@ -44,6 +44,9 @@ theorem original_empirical_authority_retained :
     extended.authority ≠ .mathematical ∧ extended.unconditionalPhysical = false :=
   AuthorityOperation.path_retains_empirical_scope checkedPath (by decide) (by decide)
 
+theorem original_conclusion_retained_across_path : original.conclusion = extended.conclusion :=
+  (AuthorityOperation.path_preserves_receipt checkedPath (by decide)).1
+
 theorem mathematical_promotion_refused :
     operations.all (fun operation => !operation.check extended
       {extended with authority := .mathematical}) = true := by decide
@@ -63,6 +66,22 @@ theorem foreign_conclusion_refused :
     operations.all (fun operation => !operation.check extended
       {extended with conclusion := foreignConclusion}) = true := by decide
 
+theorem foreign_conclusion_path_refused :
+    ¬ Relation.ReflTransGen
+      (fun previous next => ∃ operation : AuthorityOperation, operation.Admissible previous next)
+      original {extended with conclusion := foreignConclusion} := by
+  intro path
+  have conclusion := (AuthorityOperation.path_preserves_receipt path (by decide)).1
+  exact (by decide : original.conclusion ≠ foreignConclusion) conclusion
+
+theorem erased_premise_path_refused :
+    ¬ Relation.ReflTransGen
+      (fun previous next => ∃ operation : AuthorityOperation, operation.Admissible previous next)
+      original {extended with empiricalPremises := []} := by
+  intro path
+  have retained := (AuthorityOperation.path_preserves_receipt path (by decide)).2.2 gauge (by decide)
+  exact (by decide : ¬ gauge ∈ ([] : List SourceIndex)) retained
+
 theorem changed_cache_or_migration_receipt_refused :
     let reordered := {extended with empiricalPremises := [survey, gauge]}
     AuthorityOperation.cache.check extended reordered = false ∧
@@ -71,10 +90,13 @@ theorem changed_cache_or_migration_receipt_refused :
 #print axioms exact_operation_sequence_accepted
 #print axioms each_operation_accepts_the_unchanged_receipt
 #print axioms original_empirical_authority_retained
+#print axioms original_conclusion_retained_across_path
 #print axioms mathematical_promotion_refused
 #print axioms unconditional_physical_promotion_refused
 #print axioms erased_empirical_premises_refused
 #print axioms foreign_conclusion_refused
+#print axioms foreign_conclusion_path_refused
+#print axioms erased_premise_path_refused
 #print axioms changed_cache_or_migration_receipt_refused
 
 end GeoLean.AuthorityTransportFixture
