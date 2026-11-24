@@ -1,0 +1,204 @@
+{
+  "build": {
+    "command": "lake build +GeoLean.Minerals.R01.GradeTonnage",
+    "diagnostics": {
+      "bytes": 45437,
+      "sha256": "sha256:5e19eed1bcc6465412e762c5c03acd2065d77b77d6656b93c6525049014203c7"
+    },
+    "status": 0
+  },
+  "candidate_revision": "27ea143a37a2117c937287dae2e6d876877d8f62",
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lock": {
+      "bytes": 3530,
+      "path": "lake-manifest.json",
+      "revision": "27ea143a37a2117c937287dae2e6d876877d8f62",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    }
+  },
+  "fixture": {
+    "bytes": 2207,
+    "path": "release/formal-handoffs/GL-PILOT-MINERALS-R01/local-r01-grade-tonnage-fixture-positive.json",
+    "revision": "19cde3ec70a8642c35a9a02a6b8de4d32bd1a0f9",
+    "sha256": "sha256:bac815de13029d7c65144dbfda1305edef1eed34fe6d04e6ca3bbe184f81dc7d"
+  },
+  "format": "geolean-minerals-r01-grade-tonnage-positive-replay/1",
+  "imports": {
+    "counts": {
+      "candidate_modules": 12,
+      "candidate_parts": 12,
+      "package_modules": 3236,
+      "package_parts": 3236,
+      "toolchain_modules": 1732,
+      "toolchain_parts": 6928
+    },
+    "inventory_sha256": "sha256:fa10ac20f8ae2d68a931c82cf6c0cd8e7ae4c97ae2ea86d43b65c571e2c80c8f",
+    "modules": 4980,
+    "object_parts": 10176,
+    "owned_main_objects": {
+      "GeoLean.Analysis": {
+        "path": ".lake/build/lib/lean/GeoLean/Analysis.olean",
+        "sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af"
+      },
+      "GeoLean.FEM.CoerciveProblem": {
+        "path": ".lake/build/lib/lean/GeoLean/FEM/CoerciveProblem.olean",
+        "sha256": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086"
+      },
+      "GeoLean.FEM.ConservativeCellTransfer": {
+        "path": ".lake/build/lib/lean/GeoLean/FEM/ConservativeCellTransfer.olean",
+        "sha256": "sha256:f8b1cac30632bdea242f4fdd56654d7b59fe93b411281b778d33781b77512a65"
+      },
+      "GeoLean.Foundation.LaxMilgram": {
+        "path": ".lake/build/lib/lean/GeoLean/Foundation/LaxMilgram.olean",
+        "sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4"
+      },
+      "GeoLean.General.PhysicalChart": {
+        "path": ".lake/build/lib/lean/GeoLean/General/PhysicalChart.olean",
+        "sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95"
+      },
+      "GeoLean.General.ScientificTypes": {
+        "path": ".lake/build/lib/lean/GeoLean/General/ScientificTypes.olean",
+        "sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23"
+      },
+      "GeoLean.Minerals.R01.GradeTonnage": {
+        "path": ".lake/build/lib/lean/GeoLean/Minerals/R01/GradeTonnage.olean",
+        "sha256": "sha256:8f3f30b9fa758a2b96651350dfb9cfb8c0a7368aef86b832494babe9a404e086"
+      },
+      "GeoLean.Scientific.Dimensions": {
+        "path": ".lake/build/lib/lean/GeoLean/Scientific/Dimensions.olean",
+        "sha256": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229"
+      },
+      "GeoLean.Scientific.Measures": {
+        "path": ".lake/build/lib/lean/GeoLean/Scientific/Measures.olean",
+        "sha256": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697"
+      },
+      "GeoLean.Scientific.UnitScales": {
+        "path": ".lake/build/lib/lean/GeoLean/Scientific/UnitScales.olean",
+        "sha256": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d"
+      },
+      "GeoLean.Scientific.VariationalTransport": {
+        "path": ".lake/build/lib/lean/GeoLean/Scientific/VariationalTransport.olean",
+        "sha256": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349"
+      },
+      "GeoLean.Units": {
+        "path": ".lake/build/lib/lean/GeoLean/Units.olean",
+        "sha256": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570"
+      }
+    },
+    "source_reproduced_package_objects": {},
+    "unmatched_bundle_objects": 0,
+    "unverified_objects": 0
+  },
+  "observed": {
+    "command": "lake env lean -j 1 --tstack=65536 -o \"$OUTPUT/MineralsR01GradeTonnage.olean\" tests/lean/support/MineralsR01GradeTonnage.lean",
+    "diagnostics": {
+      "bytes": 383,
+      "sha256": "sha256:389c02abeba7bc8876e56e61516a1c49c96cbf90e303e0657e197bf0068b12fa"
+    },
+    "fixture_object": {
+      "bytes": 115256,
+      "sha256": "sha256:12fede3b0c07d698bf35e9df372742b59df654b14cad84e83b7eb09fa2fd0130"
+    },
+    "named_axioms": {
+      "GeoLean.MineralsR01GradeFixture.at_cutoff_includes_the_whole_selected_block": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.MineralsR01GradeFixture.every_joint_grade_is_covered": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.MineralsR01GradeFixture.exact_ore_and_metal_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "result": {
+      "accepted": true,
+      "exact_grades_at_threshold": [
+        "1/4",
+        "1/5",
+        "1/10"
+      ],
+      "metal_tonnes": [
+        "3",
+        "25/4"
+      ],
+      "ore_and_metal_at_threshold": [
+        "21",
+        "24/5"
+      ],
+      "ore_tonnes": [
+        "12",
+        "21"
+      ]
+    },
+    "status": 0
+  },
+  "original_fixture_input": {
+    "bytes": 1648,
+    "path": "tests/lean/support/MineralsR01GradeTonnage.lean",
+    "revision": "27ea143a37a2117c937287dae2e6d876877d8f62",
+    "sha256": "sha256:16473fbd97098727a51d7e15d7a73bb05dbb5be09f03c74ac8581c430af0475d"
+  },
+  "readiness": {
+    "bytes": 4823,
+    "path": "release/formal-handoffs/GL-PILOT-MINERALS-R01/local-r01-grade-tonnage-ready.json",
+    "revision": "f7d8684a63872c009976b90a0d4ce6aa6958a34e",
+    "sha256": "sha256:30de0e4661174ee35084930720130e377cce0391b91b30e818329f0984ebe620"
+  },
+  "source": {
+    "bytes": 7680,
+    "path": "lean/GeoLean/Minerals/R01/GradeTonnage.lean",
+    "revision": "27ea143a37a2117c937287dae2e6d876877d8f62",
+    "sha256": "sha256:65c71e1933ea309acf3d8e4c64551079b92f2c95f5d19e6e5e87630d74fb43b5"
+  },
+  "source_object": {
+    "bytes": 712216,
+    "path": ".lake/build/lib/lean/GeoLean/Minerals/R01/GradeTonnage.olean",
+    "sha256": "sha256:8f3f30b9fa758a2b96651350dfb9cfb8c0a7368aef86b832494babe9a404e086"
+  },
+  "task": "GL-PILOT-MINERALS-R01-REPLAY-POSITIVE",
+  "upstream": [
+    {
+      "named_scoped_support": "GeoLean.General.ForecastRoster.check_source",
+      "receipt": {
+        "bytes": 8815,
+        "path": "release/formal-handoffs/GL-W38-PIL01/local-forecast-chronology-audit.json",
+        "revision": "6a5ccd39bb218de4d66df7b63776afe8a27cc912",
+        "sha256": "sha256:a7c5f1d21710511c620b4ed42176ebbdd4b830ddf9831007627cbb67b25cb309"
+      },
+      "retained_meaning": "Original chronology source and exact milestone order",
+      "task": "GL-W38-PIL01-AUDIT"
+    },
+    {
+      "named_scoped_support": "GeoLean.FloodingR03SurveyGraphProofFixture.exact_edge_composes_depth_comparison",
+      "receipt": {
+        "bytes": 47724,
+        "path": "release/formal-handoffs/GL-W48-PIL01/local-r03-survey-graph-audit.json",
+        "revision": "5278685f0806cef4317330973a7c62d58d486138",
+        "sha256": "sha256:949481561ffd2c59defd3845b24231a8cbc266dc8c7e44123116ca3f4115426b"
+      },
+      "retained_meaning": "Exact predecessor and scoped endpoint composition",
+      "task": "GL-W48-PIL01-AUDIT"
+    },
+    {
+      "named_scoped_support": "GeoLean.Foundation.HydraulicWitnessApplicability.Checked.applies_to_endpoint",
+      "receipt": {
+        "bytes": 31873,
+        "path": "release/formal-handoffs/GL-W51-PIL01/local-hydraulic-witness-audit.json",
+        "revision": "3c4c0a5876adae142e2d3444798a08159c6524fe",
+        "sha256": "sha256:bf8ecf3d2489a9d4c2be6e79b82b2f185b5fcc77e7849586f57eb1c5d214445a"
+      },
+      "retained_meaning": "Original applicability and narrow scientific authority",
+      "task": "GL-W51-PIL01-AUDIT"
+    }
+  ]
+}
