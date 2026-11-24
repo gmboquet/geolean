@@ -1,0 +1,129 @@
+{
+  "candidate_revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lock": {
+      "bytes": 3530,
+      "path": "lake-manifest.json",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    }
+  },
+  "fixture": {
+    "bytes": 1964,
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03/local-r03-capture-topology-fixture-negative.json",
+    "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+    "sha256": "sha256:e529df4cee065e20075fa71058fe6d6bfa1dd2eb6b7d46f9652ed3755e0aa2c2"
+  },
+  "format": "geolean-river-r03-capture-topology-negative-replay/1",
+  "import_inventory_sha256": "sha256:1d3494861e5b6b719b3ab931a6508d61da79237077e4fc9429fffc429c0a2787",
+  "mutation": {
+    "changed": [
+      [
+        "fork",
+        "old-arm"
+      ],
+      [
+        "inlet",
+        "fork"
+      ],
+      [
+        "old-arm",
+        "old-outlet"
+      ],
+      [
+        "new-arm",
+        "new-outlet"
+      ]
+    ],
+    "field": "/after/network/arrows",
+    "original": [
+      [
+        "fork",
+        "new-arm"
+      ],
+      [
+        "inlet",
+        "fork"
+      ],
+      [
+        "old-arm",
+        "old-outlet"
+      ],
+      [
+        "new-arm",
+        "new-outlet"
+      ]
+    ],
+    "unchanged": [
+      "later survey and network original references",
+      "all observation times and map support",
+      "vertex roster and outlet labels",
+      "proposed switch evidence"
+    ]
+  },
+  "observed": {
+    "command": "LEAN_PATH=\"$OUTPUT\" lake env lean -j 1 --tstack=65536 -o \"$OUTPUT/RiverR03CaptureTopologyControl.olean\" tests/lean/support/RiverR03CaptureTopologyControl.lean",
+    "diagnostics": {
+      "bytes": 281,
+      "sha256": "sha256:d2f8daf08434f116beef9d8f876f673f1abb89fd5b46ae27d2f7cedaf4c8871d"
+    },
+    "fixture_object": {
+      "bytes": 64808,
+      "sha256": "sha256:df77daff84439028d619e7e5a5da1a18b5a5e1a22059d8b5af8568e84ca55a5b"
+    },
+    "named_axioms": {
+      "GeoLean.RiverR03CaptureControl.frozen_arrows_keep_the_later_survey_metadata": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverR03CaptureControl.frozen_topology_cannot_pass_as_an_outlet_switch": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "result": {
+      "accepted": false,
+      "old_outlet_walk_still_present": true,
+      "reason": "The alleged later network is frozen at the earlier edges and does not support the contracted outlet switch.",
+      "self_selected_frozen_topology_accepted": false
+    },
+    "selected_fixture_import": {
+      "bytes": 88,
+      "sha256": "sha256:63b82306b74d7bd156617f00538d36becdaa6a9c90fda3b1cbddfebd992db708"
+    },
+    "status": 0
+  },
+  "original_fixture_input": {
+    "bytes": 1129,
+    "path": "tests/lean/support/RiverR03CaptureTopologyControl.lean",
+    "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+    "sha256": "sha256:0796b0cd0ee511b56ca3469d81cd70eed6ae362b318b898c8e03aad445ff797a"
+  },
+  "positive_replay": {
+    "bytes": 13863,
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03/local-r03-capture-topology-replay-positive.json",
+    "sha256": "sha256:7e800c67658972d816e93737f092fa1fb2bd7729122ab0e48fd2e3077521b2b5"
+  },
+  "source": {
+    "bytes": 6882,
+    "path": "lean/GeoLean/RiverFormation/R03/CaptureTopology.lean",
+    "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+    "sha256": "sha256:ef04c165b4d9475e5aa5696dcc920d487e308bee3bfb9cf99b6a7fb9351a973d"
+  },
+  "source_object": {
+    "bytes": 614648,
+    "path": ".lake/build/lib/lean/GeoLean/RiverFormation/R03/CaptureTopology.olean",
+    "sha256": "sha256:9923669edb84f58d65955812b7ca6d47664fc914f3add42ce2faef38c1591ade"
+  },
+  "task": "GL-PILOT-RIVER_FORMATION-R03-REPLAY-NEGATIVE",
+  "unchanged_positive_compiled_object": {
+    "bytes": 124736,
+    "sha256": "sha256:0c5507f9406fc992dbfc9465a3bd37a63b3efd1bc701d242c7cbb688e29c657c"
+  }
+}
