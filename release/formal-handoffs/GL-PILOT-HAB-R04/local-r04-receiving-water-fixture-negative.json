@@ -1,0 +1,39 @@
+{
+  "declarations": [
+    "GeoLean.HabR04WaterControl.unchanged_water_amounts_leave_the_report_identical",
+    "GeoLean.HabR04WaterControl.gapped_window_refused_despite_identical_report"
+  ],
+  "expected": {
+    "accepted": false,
+    "arithmetically_identical_report": true,
+    "reason": "A one-second gap breaks the registered consecutive receiving support.",
+    "self_selected_invalid_window_accepted": false
+  },
+  "fixture": {
+    "bytes": 797,
+    "path": "tests/lean/support/HabR04ReceivingWaterControl.lean",
+    "sha256": "sha256:1e2c613306b427916475fd54a3cd8cb7df8e96ac06255282d02cc3b3afb96e86"
+  },
+  "format": "geolean-hab-r04-receiving-water-negative/1",
+  "mutation": {
+    "changed": "11",
+    "field": "/rows/1/window/start_seconds",
+    "original": "10",
+    "unchanged": [
+      "registered selected window roster and epoch",
+      "selected original source roles",
+      "all water operands and tolerance"
+    ]
+  },
+  "original_fixture": {
+    "bytes": 2011,
+    "path": "tests/lean/support/HabR04ReceivingWater.lean",
+    "sha256": "sha256:037de6f2522204459e00e43461e4aabaa69062529d54c05488e6fb77dd227ff1"
+  },
+  "selected_positive": {
+    "bytes": 1545,
+    "path": "release/formal-handoffs/GL-PILOT-HAB-R04/local-r04-receiving-water-fixture-positive.json",
+    "sha256": "sha256:7bb07deb5ca4d0a51132794b72b88b1a3c9ad3fb4077b432d0ba25084fb59d90"
+  },
+  "task": "GL-PILOT-HAB-R04-FIXTURE-NEGATIVE"
+}
