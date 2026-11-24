@@ -92,6 +92,14 @@ def binding(installation, modules, methods):
             'modules':list(modules), 'method_audits':list(methods), 'sources':sources}
 
 
+def _require_current_cohort_binding(installation, metadata):
+    selected = metadata['binding']
+    # The compiler sees the complete cohort, even when this proof requested
+    # a subset of its modules or named method audits.
+    current = binding(installation, selected['modules'], selected['method_audits'])
+    require(current == selected, 'OWNED_LIBRARY_BINDING')
+
+
 def _object_inventory(root, entries, tick):
     """Exact, non-following inventory: unknown files can shadow Lean imports."""
     require(root.is_dir() and not root.is_symlink(), 'OWNED_LIBRARY_INTEGRITY')
@@ -315,7 +323,7 @@ def owned_library(installation, modules, methods, budget):
                 'OWNED_LIBRARY_BINDING')
         installation.library_cache = entry['root']
         _object_inventory(entry['root'], metadata['objects'], budget.tick)
-        require(binding(installation, modules, methods) == expected, 'OWNED_LIBRARY_BINDING')
+        _require_current_cohort_binding(installation, metadata)
         receipt = {'format':FORMAT, 'binding_sha256':raw_digest(canonical(metadata['binding'], METADATA_LIMITS)),
                    'requested_binding_sha256':key,
                    'manifest_sha256':raw_digest(canonical(metadata, METADATA_LIMITS)),
@@ -330,7 +338,7 @@ def owned_library(installation, modules, methods, budget):
         yield LibraryUse(_records(metadata, origin), _audits(metadata), receipt,
                          entry['root'], copy.deepcopy(metadata))
         _object_inventory(entry['root'], metadata['objects'], budget.tick)
-        require(binding(installation, modules, methods) == expected, 'OWNED_LIBRARY_BINDING')
+        _require_current_cohort_binding(installation, metadata)
     except BaseException as exc:
         # Input proofs are never cached. An expected input rejection therefore
         # does not invalidate an independent method cohort, but that cohort may
@@ -341,8 +349,7 @@ def owned_library(installation, modules, methods, budget):
             try:
                 installation.library_cache = entry['root']
                 _object_inventory(entry['root'], entry['metadata']['objects'], budget.tick)
-                require(binding(installation, modules, methods) == expected,
-                        'OWNED_LIBRARY_BINDING')
+                _require_current_cohort_binding(installation, entry['metadata'])
             except BaseException as integrity_exc:
                 libraries.pop(key, None)
                 entry['temporary'].cleanup()
