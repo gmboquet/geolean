@@ -2,11 +2,11 @@
   "actual_replays": {
     "negative": {
       "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-negative-replay.json",
-      "sha256": "sha256:6f793014241af96d74da4814e7e07b12dde532ec1f2ea2c8875dca19af898bce"
+      "sha256": "sha256:addc4c7f582689d9e896d231ce77353d69af8db2d0960acf592d3e197401ba3f"
     },
     "positive": {
       "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-positive-replay.json",
-      "sha256": "sha256:57d6b629fad1d262e3da0a0e62bd29c662e935c11613bf46037336bcfd3d1e39"
+      "sha256": "sha256:c05327bade1b9eb6b03ee43f9152ef37a5258e41bb78d0f80d531a255c2d67e9"
     }
   },
   "candidate_revision": "c52160c7564d16d0884ae998c62e74ac0e0be883",
@@ -148,11 +148,11 @@
   },
   "readiness": {
     "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-readiness.json",
-    "sha256": "sha256:60466c9e4f92f23c5a7fcd7b7b91e6f70e2c7e903dcb7d9a1479cd7fab1bdb76"
+    "sha256": "sha256:4015e7b8754b8ad388f5ab78a174db1281a390b94dc6b9eca33bf907db351f54"
   },
   "remaining": [
     "Candidate-bound original proof, exact request and independent verification of the actual hash provider and leaf records.",
-    "Completion of GL-W06-HANDOFF and GL-W07-A01-HANDOFF and evidence for other scopes."
+    "Match the published GL-W06 and GL-W07-A01 handoffs to the same selected candidate, original request and independently verified environment."
   ],
   "scientific_premise": "The original report relies on its explicit uniform-box mathematical premise. An independent acquisition and model interpretation belongs with the actual candidate request.",
   "scope": {

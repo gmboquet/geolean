@@ -376,7 +376,7 @@
   },
   "remaining": [
     "Candidate-bound original proof, exact request and independent verification of the actual hash provider and leaf records.",
-    "Completion of GL-W06-HANDOFF and GL-W07-A01-HANDOFF and evidence for other scopes."
+    "Match the published GL-W06 and GL-W07-A01 handoffs to the same selected candidate, original request and independently verified environment."
   ],
   "scope": {
     "denotation": "GeoLean.Statistics.MeanReport.Claim.denotation",
