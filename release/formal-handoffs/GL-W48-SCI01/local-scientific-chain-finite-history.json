@@ -1,0 +1,697 @@
+{
+  "depends_on": [
+    "GL-W48-SCI01-CHANGE-07"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "input_and_control_roster": {
+    "mutations": {
+      "changedPrior": "Use alternative weights 3/5 and 2/5, reverse the original two histories, and append a copy of rapid-uplift called slope-reversal with state coefficient -1/2. Recompute all historical claims.",
+      "dropRetained": "Drop rapid-uplift from the declared retained histories.",
+      "foreignForcing": "Request original inverse forcing 4 while leaving the measured forcing 3, then recompute all inverse claims.",
+      "forgedState": "Set the declared baseline state mean to 201/100.",
+      "narrowHull": "Use the gradual-uplift upper bound as the global prediction upper bound.",
+      "narrowInverse": "Lower the rapid-uplift inverse upper bound to 6.",
+      "narrowPrediction": "Raise the gradual-uplift prediction lower bound to 5.",
+      "original": "Exact archived scientific-chain bytes.",
+      "promoteSelection": "Select gradual-uplift despite the declared conditional enclosure scope.",
+      "sharedMeasurement": "Reuse the inverse observation source in the held-out row.",
+      "zeroNormalizer": "Set both alternative priors to zero."
+    },
+    "normalized_states": {
+      "changedPrior": {
+        "alternatives": [
+          {
+            "mean": "8/5",
+            "normalizer": "1",
+            "weights": [
+              [
+                "a-before-b",
+                "3/5"
+              ],
+              [
+                "b-before-a",
+                "2/5"
+              ]
+            ]
+          }
+        ],
+        "baseline": {
+          "mean": "2",
+          "normalizer": "3/4",
+          "weights": [
+            [
+              "a-before-b",
+              "2/3"
+            ],
+            [
+              "b-before-a",
+              "1/3"
+            ]
+          ]
+        },
+        "histories": {
+          "gradual-uplift": {
+            "held_out_compatible": true,
+            "inverse": [
+              "-4/5",
+              "1/5"
+            ],
+            "nominal_inside": false,
+            "prediction": [
+              "69/10",
+              "77/10"
+            ]
+          },
+          "rapid-uplift": {
+            "held_out_compatible": true,
+            "inverse": [
+              "163/40",
+              "41/8"
+            ],
+            "nominal_inside": true,
+            "prediction": [
+              "279/40",
+              "313/40"
+            ]
+          },
+          "slope-reversal": {
+            "held_out_compatible": false,
+            "inverse": [
+              "47/8",
+              "277/40"
+            ],
+            "nominal_inside": false,
+            "prediction": [
+              "207/40",
+              "241/40"
+            ]
+          }
+        },
+        "hull": {
+          "inverse": [
+            "-4/5",
+            "277/40"
+          ],
+          "prediction": [
+            "207/40",
+            "313/40"
+          ]
+        },
+        "state": [
+          "31/20",
+          "41/20"
+        ]
+      },
+      "original": {
+        "alternatives": [
+          {
+            "mean": "-4/5",
+            "normalizer": "1",
+            "weights": [
+              [
+                "a-before-b",
+                "1/5"
+              ],
+              [
+                "b-before-a",
+                "4/5"
+              ]
+            ]
+          }
+        ],
+        "baseline": {
+          "mean": "2",
+          "normalizer": "3/4",
+          "weights": [
+            [
+              "a-before-b",
+              "2/3"
+            ],
+            [
+              "b-before-a",
+              "1/3"
+            ]
+          ]
+        },
+        "histories": {
+          "gradual-uplift": {
+            "held_out_compatible": true,
+            "inverse": [
+              "-4/5",
+              "13/5"
+            ],
+            "nominal_inside": true,
+            "prediction": [
+              "9/2",
+              "77/10"
+            ]
+          },
+          "rapid-uplift": {
+            "held_out_compatible": true,
+            "inverse": [
+              "163/40",
+              "253/40"
+            ],
+            "nominal_inside": true,
+            "prediction": [
+              "231/40",
+              "313/40"
+            ]
+          }
+        },
+        "hull": {
+          "inverse": [
+            "-4/5",
+            "253/40"
+          ],
+          "prediction": [
+            "9/2",
+            "313/40"
+          ]
+        },
+        "state": [
+          "-17/20",
+          "41/20"
+        ]
+      }
+    },
+    "originals": {
+      "changedPriorBranch3": {
+        "bytes": 7913,
+        "sha256": "sha256:caaeddb8639ab60e43a19b42892934a01962ba97e74fae466ddb42b8c3d81f90"
+      },
+      "changedPriorHistoricalUQ": {
+        "bytes": 4412,
+        "sha256": "sha256:4d500a9cef1f33453416c54d8f43db71199cc137f797ca756b4021821022fc6e"
+      },
+      "changedPriorRequest": {
+        "bytes": 572,
+        "sha256": "sha256:15f2e1a11179814503705c56c86c0eab936ddeab462e230f1ef841ca76869a9f"
+      },
+      "changedPriorSampling": {
+        "bytes": 890,
+        "sha256": "sha256:6be59684a90155587e755299e3119e92a923b9d7087a2048b8520dcf646ede02"
+      },
+      "changedPriorSource": {
+        "bytes": 21030,
+        "sha256": "sha256:5e45e65148415fdd99371a2a57f951386cc73b08c9889d29773804d71f0a659f"
+      },
+      "dropRetainedBranch3": {
+        "bytes": 7493,
+        "sha256": "sha256:dcf1225516e0d9e8bcd0d7bceb46fc9c12c2572a15d6751620d2cfe53337ca02"
+      },
+      "dropRetainedHistoricalUQ": {
+        "bytes": 3992,
+        "sha256": "sha256:4d972bb728afd8382db075ca723f3a58c8857aa5fed5457159eaaeadf3154df7"
+      },
+      "dropRetainedRequest": {
+        "bytes": 572,
+        "sha256": "sha256:d173de9e95fadc8205b5563df8f34e69e027c7c331b547b079bc0b59fcf4a5cd"
+      },
+      "dropRetainedSampling": {
+        "bytes": 890,
+        "sha256": "sha256:60786ae01a322bae93d28d9db1bd9a41b05c9cddd6185203bf4bb73138748e51"
+      },
+      "dropRetainedSource": {
+        "bytes": 20610,
+        "sha256": "sha256:802a9f6902ef54679b3a7240ff2b4e263bae357869d13ec00bcdc7bdd9b7e8ca"
+      },
+      "foreignForcingBranch3": {
+        "bytes": 7509,
+        "sha256": "sha256:018d2136844fd70b7aeb0cb87ee4d7a4e57bc9ea3b9e79137b871f97f84e40f4"
+      },
+      "foreignForcingHistoricalUQ": {
+        "bytes": 4008,
+        "sha256": "sha256:87f5685bdf56963013d301847671b4fbc8cf3267482861d9e5425ca6d02c7949"
+      },
+      "foreignForcingRequest": {
+        "bytes": 572,
+        "sha256": "sha256:c15d33eb65153501dd0de536c0286323ab8d010c41ef81242acc733d9a65b492"
+      },
+      "foreignForcingSampling": {
+        "bytes": 890,
+        "sha256": "sha256:6c71fc4337a081ff52358f1917cb6e82d57e4e69ac94cd2130a386c44af2feab"
+      },
+      "foreignForcingSource": {
+        "bytes": 20626,
+        "sha256": "sha256:50439097da19c9e8dce845ee8d4bcb28982976b347bbb92401a9c32f33ce7089"
+      },
+      "forgedStateBranch3": {
+        "bytes": 7512,
+        "sha256": "sha256:81df30b356fb158a871d33b8f4a67fbf19fb35059aaa8b4f5bcc8b17b38c5a38"
+      },
+      "forgedStateHistoricalUQ": {
+        "bytes": 4011,
+        "sha256": "sha256:5661945bb541ff592b5dfae17b997c3ddbcf52e5389e1ce64d6b195d01a05c76"
+      },
+      "forgedStateRequest": {
+        "bytes": 572,
+        "sha256": "sha256:af7d696ae055c3f2c8def55217da89a61c864fe3014e4bddbfedac095927c31c"
+      },
+      "forgedStateSampling": {
+        "bytes": 890,
+        "sha256": "sha256:0881b4cac239cdecd0cf50cf8710de5e493c17628be5288500db110cd94a694a"
+      },
+      "forgedStateSource": {
+        "bytes": 20629,
+        "sha256": "sha256:8d5eed4bf4cecda9b739eb33aa8c056dc7db22f8813bb6809016a11c00e1a150"
+      },
+      "narrowHullBranch3": {
+        "bytes": 7507,
+        "sha256": "sha256:0bb96dd810879dc8d8ca854db541047f1631f419e06a3e80d65024ef7560203b"
+      },
+      "narrowHullHistoricalUQ": {
+        "bytes": 4006,
+        "sha256": "sha256:50dd10b06af7e38d478d040fd1839a24bb721f902b978ec7e4fa667e9c5aa805"
+      },
+      "narrowHullRequest": {
+        "bytes": 572,
+        "sha256": "sha256:4ea2f88735637b2b4da89b82c205c5f1effa3f1bb41fb1d0f05e7bfac703c54f"
+      },
+      "narrowHullSampling": {
+        "bytes": 890,
+        "sha256": "sha256:b79bfcbe2c87724600990c6f604641299781659b39c7d10ecba45518b7bb241e"
+      },
+      "narrowHullSource": {
+        "bytes": 20624,
+        "sha256": "sha256:ae331d07f7d162a4da1063c063f2bffce6ed99e3b34965affd5c5fb36a0ef2f6"
+      },
+      "narrowInverseBranch3": {
+        "bytes": 7505,
+        "sha256": "sha256:258c656f2c7514b5ed62bc3d2939f796809d30cfd3bed19f715488ae21da9b30"
+      },
+      "narrowInverseHistoricalUQ": {
+        "bytes": 4004,
+        "sha256": "sha256:2f37b8b78037d0172c4fd93bf6ee56569d7ec757db22f33b288eb3918eefb4ec"
+      },
+      "narrowInverseRequest": {
+        "bytes": 572,
+        "sha256": "sha256:99d7200e76d4be45bc36c2a2f0a4b181412bc015ed75d47558b24778faca4e17"
+      },
+      "narrowInverseSampling": {
+        "bytes": 890,
+        "sha256": "sha256:d9f550cb01054736b6b3e3e1a1079dfb5988d3214c7a978891552dcaa5dee522"
+      },
+      "narrowInverseSource": {
+        "bytes": 20622,
+        "sha256": "sha256:b77bcdbfdd2aa031937fd0ccc3c5288917a3e9001d5fbedc45e25b5c1a44dc5a"
+      },
+      "narrowPredictionBranch3": {
+        "bytes": 7508,
+        "sha256": "sha256:4384e907495e1a2dd4a347501cc8872d1a2ed66278bfe99ddbcbd6c28beb2700"
+      },
+      "narrowPredictionHistoricalUQ": {
+        "bytes": 4007,
+        "sha256": "sha256:3d76194987c325f80924ac325870d6659db8f0b8ba8ac031576b5cbe3d5ff32c"
+      },
+      "narrowPredictionRequest": {
+        "bytes": 572,
+        "sha256": "sha256:187f26f7a35034cca73bf7e7f5d905fd4a2422cd9028c6ae28f0e377c5654918"
+      },
+      "narrowPredictionSampling": {
+        "bytes": 890,
+        "sha256": "sha256:f2617708b987d89b03d9fe3a33607f30cb131857bb88bda91079e04611d6cd48"
+      },
+      "narrowPredictionSource": {
+        "bytes": 20625,
+        "sha256": "sha256:a48cbfca6464e71d78279ef821c651f95ed17f4cd1ba7c2d35c0f9fb1d4fd8ce"
+      },
+      "originalBranch0": {
+        "bytes": 913,
+        "sha256": "sha256:9aa62f43bc7bea2cdbdddd96103f81ea079e95d206a9c61dff9cd96cfc0ae78b"
+      },
+      "originalBranch1": {
+        "bytes": 4241,
+        "sha256": "sha256:66ef332e202365a864ea8ddff8b706e2a6e4e8c5bf8be253523247d27ce7745d"
+      },
+      "originalBranch2": {
+        "bytes": 4419,
+        "sha256": "sha256:86be9541b3f1c3e7b02d22bd152f151e5d97044c843e87395e78fa378aefc1b1"
+      },
+      "originalBranch3": {
+        "bytes": 7508,
+        "sha256": "sha256:f9ef0ab9dfe4a909822217a90e70bb82828dcd8d911dcd4434101dc904f2d4fc"
+      },
+      "originalChronologyRemap": {
+        "bytes": 578,
+        "sha256": "sha256:5fa46be3f593bbb8fd04a8ffd7f37eda0260412a21a65fd3779a51bdb8a946b7"
+      },
+      "originalForcingObservation0": {
+        "bytes": 713,
+        "sha256": "sha256:380e5132f373d879081743a97e7b91cdb14800d8c63ec6e27e1d15c8a887728e"
+      },
+      "originalForcingObservation1": {
+        "bytes": 714,
+        "sha256": "sha256:49f7a6a6dfcdb3bbd862a08ee85faa2702d7e85dbf59429d25dc73f9bd5e2bf1"
+      },
+      "originalForcingRemap": {
+        "bytes": 297,
+        "sha256": "sha256:ad1e980e5d8bf7bb1246b970ac8741c28fde0062a531b24ac463ec5066c9acba"
+      },
+      "originalHistoricalUQ": {
+        "bytes": 4007,
+        "sha256": "sha256:14f871c9dd0a71151b03c3d0ed934d256c1bae551fe26a1d96f11951de526551"
+      },
+      "originalRequest": {
+        "bytes": 572,
+        "sha256": "sha256:917b16afadfc4ec3b7f5525abf1ccfa77cd779760ef2083c4395b51488ff8de2"
+      },
+      "originalSampling": {
+        "bytes": 890,
+        "sha256": "sha256:6465ee3081f7f04db706cd32b96ad457b038d783b392a426371e3b049b34dd52"
+      },
+      "originalSource": {
+        "bytes": 28210,
+        "sha256": "sha256:d5f456457a5f8ad82ab61bbd0161701b9eac9b3b4ec99c6a4961dafcb8ddb42b"
+      },
+      "originalStructure": {
+        "bytes": 2551,
+        "sha256": "sha256:69c82e37e8aa39b4a15bb70441af1e51691499567dfe64b1aea99f5accb3bbd8"
+      },
+      "promoteSelectionBranch3": {
+        "bytes": 7518,
+        "sha256": "sha256:4ed001e3007ce34ba066b3bfbb47c3609a5b8848372df4145353761abb0ace1b"
+      },
+      "promoteSelectionHistoricalUQ": {
+        "bytes": 4017,
+        "sha256": "sha256:fa061b1db5f076f6d4eded29a3d75f7188e4d0f58c4fe8a60ad23b8599bb7aad"
+      },
+      "promoteSelectionRequest": {
+        "bytes": 572,
+        "sha256": "sha256:daabc466b64b1d85f5a8a77e55e73565879b72bec8d95783dab64bdbfdeca30b"
+      },
+      "promoteSelectionSampling": {
+        "bytes": 890,
+        "sha256": "sha256:caa6c309610a4979dda475280019c3a34bed2914d3ba3e99a310f216341d521d"
+      },
+      "promoteSelectionSource": {
+        "bytes": 20635,
+        "sha256": "sha256:833659f82823c69f845bd0c156c8a9eaa8c8da6a786ce0df715f4d82abfe5fe2"
+      },
+      "sharedMeasurementBranch3": {
+        "bytes": 7508,
+        "sha256": "sha256:165272d4f150000f16d19ed46d86de4ba02fc5f7cfc5a2b9ce8e963630e67dbc"
+      },
+      "sharedMeasurementHistoricalUQ": {
+        "bytes": 4007,
+        "sha256": "sha256:049cc2ba9f9a72ba0731179298a55d497722e89c79e479c81d9d1c4e1becf286"
+      },
+      "sharedMeasurementRequest": {
+        "bytes": 572,
+        "sha256": "sha256:9e3aa561cc8c6653915eed20120077993d189937680156ecb934f31e7fe48df8"
+      },
+      "sharedMeasurementSampling": {
+        "bytes": 890,
+        "sha256": "sha256:6e5350b72f6989ede5d4c709898fc30d260143d0ecc11dbcae7acccebf165d38"
+      },
+      "sharedMeasurementSource": {
+        "bytes": 20625,
+        "sha256": "sha256:94eaa8be524b3a78547e659cd56a36408a08be7ad91ad03b7845bec70eb2aea2"
+      },
+      "zeroNormalizerBranch3": {
+        "bytes": 7508,
+        "sha256": "sha256:13fcd42147d4f794099884a31aaf52e2359c3074366a36d0c72aca1a9d205fba"
+      },
+      "zeroNormalizerHistoricalUQ": {
+        "bytes": 4007,
+        "sha256": "sha256:ecf1fe2dccb1e17869166bb184afa43851b88f6a4165ba79afce9c040a4e66f9"
+      },
+      "zeroNormalizerRequest": {
+        "bytes": 572,
+        "sha256": "sha256:92442a4251fd11c1f00262a5b74984135a29bb5ba982048188f191f324d01ab2"
+      },
+      "zeroNormalizerSampling": {
+        "bytes": 890,
+        "sha256": "sha256:49b3e63d12b0a2f53958ad9507d5f659df2aa411c6a58238b29a1d2e36fd53b0"
+      },
+      "zeroNormalizerSource": {
+        "bytes": 20625,
+        "sha256": "sha256:4d6a8138a895efb50a55737b1b026eab288875bf80a41d68f84496d8467da152"
+      }
+    }
+  },
+  "next": {
+    "execute": "Bind the original retained worlds to exactly the checked historical IDs and baseline held-out compatibility. Replay independent discriminating intervals including the exact checked fossil row, recompute the retained worlds, canonical target hull and mechanism decision, and refuse evidence reuse and empty-class promotion.",
+    "task": "GL-W48-SCI01-CHANGE-09"
+  },
+  "observed": {
+    "changed_originals": {
+      "dropRetained": {
+        "chronology_passed": true,
+        "forcing_passed": true,
+        "historical_binding_passed": false
+      },
+      "foreignForcing": {
+        "chronology_passed": true,
+        "forcing_passed": false,
+        "historical_binding_passed": false
+      },
+      "forgedState": {
+        "chronology_passed": true,
+        "forcing_passed": true,
+        "historical_binding_passed": false
+      },
+      "narrowHull": {
+        "chronology_passed": true,
+        "forcing_passed": true,
+        "historical_binding_passed": false
+      },
+      "narrowInverse": {
+        "chronology_passed": true,
+        "forcing_passed": true,
+        "historical_binding_passed": false
+      },
+      "narrowPrediction": {
+        "chronology_passed": true,
+        "forcing_passed": true,
+        "historical_binding_passed": false
+      },
+      "promoteSelection": {
+        "chronology_passed": true,
+        "forcing_passed": true,
+        "historical_binding_passed": false
+      },
+      "sharedMeasurement": {
+        "chronology_passed": true,
+        "forcing_passed": false,
+        "historical_binding_passed": false
+      },
+      "zeroNormalizer": {
+        "chronology_passed": true,
+        "forcing_passed": true,
+        "historical_binding_passed": false
+      }
+    },
+    "positive_exact_outputs": {
+      "changedPrior": {
+        "alternatives": [
+          {
+            "mean": "8/5",
+            "normalizer": "1",
+            "weights": [
+              [
+                "a-before-b",
+                "3/5"
+              ],
+              [
+                "b-before-a",
+                "2/5"
+              ]
+            ]
+          }
+        ],
+        "baseline": {
+          "mean": "2",
+          "normalizer": "3/4",
+          "weights": [
+            [
+              "a-before-b",
+              "2/3"
+            ],
+            [
+              "b-before-a",
+              "1/3"
+            ]
+          ]
+        },
+        "histories": {
+          "gradual-uplift": {
+            "held_out_compatible": true,
+            "inverse": [
+              "-4/5",
+              "1/5"
+            ],
+            "nominal_inside": false,
+            "prediction": [
+              "69/10",
+              "77/10"
+            ]
+          },
+          "rapid-uplift": {
+            "held_out_compatible": true,
+            "inverse": [
+              "163/40",
+              "41/8"
+            ],
+            "nominal_inside": true,
+            "prediction": [
+              "279/40",
+              "313/40"
+            ]
+          },
+          "slope-reversal": {
+            "held_out_compatible": false,
+            "inverse": [
+              "47/8",
+              "277/40"
+            ],
+            "nominal_inside": false,
+            "prediction": [
+              "207/40",
+              "241/40"
+            ]
+          }
+        },
+        "hull": {
+          "inverse": [
+            "-4/5",
+            "277/40"
+          ],
+          "prediction": [
+            "207/40",
+            "313/40"
+          ]
+        },
+        "state": [
+          "31/20",
+          "41/20"
+        ]
+      },
+      "original": {
+        "alternatives": [
+          {
+            "mean": "-4/5",
+            "normalizer": "1",
+            "weights": [
+              [
+                "a-before-b",
+                "1/5"
+              ],
+              [
+                "b-before-a",
+                "4/5"
+              ]
+            ]
+          }
+        ],
+        "baseline": {
+          "mean": "2",
+          "normalizer": "3/4",
+          "weights": [
+            [
+              "a-before-b",
+              "2/3"
+            ],
+            [
+              "b-before-a",
+              "1/3"
+            ]
+          ]
+        },
+        "histories": {
+          "gradual-uplift": {
+            "held_out_compatible": true,
+            "inverse": [
+              "-4/5",
+              "13/5"
+            ],
+            "nominal_inside": true,
+            "prediction": [
+              "9/2",
+              "77/10"
+            ]
+          },
+          "rapid-uplift": {
+            "held_out_compatible": true,
+            "inverse": [
+              "163/40",
+              "253/40"
+            ],
+            "nominal_inside": true,
+            "prediction": [
+              "231/40",
+              "313/40"
+            ]
+          }
+        },
+        "hull": {
+          "inverse": [
+            "-4/5",
+            "253/40"
+          ],
+          "prediction": [
+            "9/2",
+            "313/40"
+          ]
+        },
+        "state": [
+          "-17/20",
+          "41/20"
+        ]
+      }
+    }
+  },
+  "original_archive": {
+    "bytes": 28210,
+    "commit": "11289104b3865a9c2cf9a149f692ad2f51eb9057",
+    "path": "examples/e2e_geoscience/calibrated_history/compatible.json",
+    "repository": "SciCert",
+    "sha256": "sha256:d5f456457a5f8ad82ab61bbd0161701b9eac9b3b4ec99c6a4961dafcb8ddb42b"
+  },
+  "prior_binding": {
+    "bytes": 31824,
+    "path": "release/formal-handoffs/GL-W48-SCI01/local-scientific-chain-fossil-remap.json",
+    "sha256": "sha256:11d2d8866e0be221141526497769bd41742aec28a87dbfa9d8f0cca90de5059c"
+  },
+  "remaining": [
+    "Retained world identification against the exact checked fossil discriminator and the checked historical baseline.",
+    "Continuous posterior, numerical model and field premises and installed full-chain replay."
+  ],
+  "result": "Reconstruct exact normalized baseline and alternative-prior chronology states, all conditional inverse and held-out prediction enclosures, and both complete hulls from the original finite document.",
+  "scope": "Finite historical UQ with two to sixty-four distinct histories. Historical arithmetic uses the owned reusable inverse and prediction primitives. Exact baseline and alternative state means remain distinct from the error radius and per-history forward and structural terms. The checked result carries the original canonical identification and historical UQ roots and matches both checked forcing values and their separately measured source identities. Date likelihoods, forecast-observation independence and physical semantics remain conditional.",
+  "source": {
+    "bytes": 75672,
+    "path": "lean/GeoLean/Proof/ScientificChainSource.lean",
+    "sha256": "sha256:cb68017d0c3a3ad431bc93f6885627107813c9256fac17ee191977fe4e0aeb01"
+  },
+  "task": "GL-W48-SCI01-CHANGE-08",
+  "verification": {
+    "build_diagnostics_sha256": "sha256:40463fa14f3e2f8d7bac1362f6f431fb7b2764c9bb4e7b3dda4927515ec185f3",
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "command": "lake --no-ansi build +GeoLean.Proof.ScientificChainSource",
+    "compiled_object_sha256": "sha256:11fabb4eaadcbc0b2881ec9c590ac4392d77e6ab1f17bf27bbd1f14fa626c222",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "historical_arithmetic_source": {
+      "bytes": 28486,
+      "path": "lean/GeoLean/UQ/HistoricalUQ.lean",
+      "sha256": "sha256:c39852af422060d40054acb192aa06d735246c4aa4c2c386b85bfe1ffb082832"
+    },
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "named_axioms": {
+      "GeoLean.Proof.ScientificChainSource.CheckedHistorical.source_meaning": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "run_command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 --root=\"$SCOPE\" -o \"$SCOPE/ScientificChainHistoricalCheck.olean\" \"$SCOPE/ScientificChainHistoricalCheck.lean\"",
+    "run_diagnostics_sha256": "sha256:08103b713533a7e5157351595414c63659b0fbde90b9d390612d4fff12abbda7",
+    "run_object_sha256": "sha256:8f5e2700ebd84d6f343a2ec2a66344130528acd71a28938d64c5ce83612687b3",
+    "run_source": "import GeoLean.Proof.ScientificChainSource\n\nopen GeoLean.Wire GeoLean.Proof.ScientificChainSource\ndef bytes (text : String) : List UInt8 := text.toUTF8.data.toList\ndef limits : Limits := \u27e8262144, 64, 500000, 8192\u27e9\n\ndef originalHistoricalUQ := bytes (include_str \"historical-originalHistoricalUQ.json\")\ndef originalHistoricalUQPin := \"sha256:14f871c9dd0a71151b03c3d0ed934d256c1bae551fe26a1d96f11951de526551\"\ndef originalForcingRemap := bytes (include_str \"historical-originalForcingRemap.json\")\ndef originalForcingRemapPin := \"sha256:ad1e980e5d8bf7bb1246b970ac8741c28fde0062a531b24ac463ec5066c9acba\"\ndef originalForcingObservation0 := bytes (include_str \"historical-originalForcingObservation0.json\")\ndef originalForcingObservation0Pin := \"sha256:380e5132f373d879081743a97e7b91cdb14800d8c63ec6e27e1d15c8a887728e\"\ndef originalForcingObservation1 := bytes (include_str \"historical-originalForcingObservation1.json\")\ndef originalForcingObservation1Pin := \"sha256:49f7a6a6dfcdb3bbd862a08ee85faa2702d7e85dbf59429d25dc73f9bd5e2bf1\"\ndef originalChronologyRemap := bytes (include_str \"historical-originalChronologyRemap.json\")\ndef originalChronologyRemapPin := \"sha256:5fa46be3f593bbb8fd04a8ffd7f37eda0260412a21a65fd3779a51bdb8a946b7\"\ndef originalBranch0 := bytes (include_str \"historical-originalBranch0.json\")\ndef originalBranch0Pin := \"sha256:9aa62f43bc7bea2cdbdddd96103f81ea079e95d206a9c61dff9cd96cfc0ae78b\"\ndef originalBranch1 := bytes (include_str \"historical-originalBranch1.json\")\ndef originalBranch1Pin := \"sha256:66ef332e202365a864ea8ddff8b706e2a6e4e8c5bf8be253523247d27ce7745d\"\ndef originalBranch2 := bytes (include_str \"historical-originalBranch2.json\")\ndef originalBranch2Pin := \"sha256:86be9541b3f1c3e7b02d22bd152f151e5d97044c843e87395e78fa378aefc1b1\"\ndef originalBranch3 := bytes (include_str \"historical-originalBranch3.json\")\ndef originalBranch3Pin := \"sha256:f9ef0ab9dfe4a909822217a90e70bb82828dcd8d911dcd4434101dc904f2d4fc\"\ndef originalSampling := bytes (include_str \"historical-originalSampling.json\")\ndef originalSamplingPin := \"sha256:6465ee3081f7f04db706cd32b96ad457b038d783b392a426371e3b049b34dd52\"\ndef originalStructure := bytes (include_str \"historical-originalStructure.json\")\ndef originalStructurePin := \"sha256:69c82e37e8aa39b4a15bb70441af1e51691499567dfe64b1aea99f5accb3bbd8\"\ndef originalSource := bytes (include_str \"historical-originalSource.json\")\ndef originalSourcePin := \"sha256:d5f456457a5f8ad82ab61bbd0161701b9eac9b3b4ec99c6a4961dafcb8ddb42b\"\ndef originalRequest := bytes (include_str \"historical-originalRequest.json\")\ndef originalRequestPin := \"sha256:917b16afadfc4ec3b7f5525abf1ccfa77cd779760ef2083c4395b51488ff8de2\"\ndef changedPriorHistoricalUQ := bytes (include_str \"historical-changedPriorHistoricalUQ.json\")\ndef changedPriorHistoricalUQPin := \"sha256:4d500a9cef1f33453416c54d8f43db71199cc137f797ca756b4021821022fc6e\"\ndef changedPriorForcingRemap := originalForcingRemap\ndef changedPriorForcingRemapPin := originalForcingRemapPin\ndef changedPriorForcingObservation0 := originalForcingObservation0\ndef changedPriorForcingObservation0Pin := originalForcingObservation0Pin\ndef changedPriorForcingObservation1 := originalForcingObservation1\ndef changedPriorForcingObservation1Pin := originalForcingObservation1Pin\ndef changedPriorChronologyRemap := originalChronologyRemap\ndef changedPriorChronologyRemapPin := originalChronologyRemapPin\ndef changedPriorBranch0 := originalBranch0\ndef changedPriorBranch0Pin := originalBranch0Pin\ndef changedPriorBranch1 := originalBranch1\ndef changedPriorBranch1Pin := originalBranch1Pin\ndef changedPriorBranch2 := originalBranch2\ndef changedPriorBranch2Pin := originalBranch2Pin\ndef changedPriorBranch3 := bytes (include_str \"historical-changedPriorBranch3.json\")\ndef changedPriorBranch3Pin := \"sha256:caaeddb8639ab60e43a19b42892934a01962ba97e74fae466ddb42b8c3d81f90\"\ndef changedPriorSampling := bytes (include_str \"historical-changedPriorSampling.json\")\ndef changedPriorSamplingPin := \"sha256:6be59684a90155587e755299e3119e92a923b9d7087a2048b8520dcf646ede02\"\ndef changedPriorStructure := originalStructure\ndef changedPriorStructurePin := originalStructurePin\ndef changedPriorSource := bytes (include_str \"historical-changedPriorSource.json\")\ndef changedPriorSourcePin := \"sha256:5e45e65148415fdd99371a2a57f951386cc73b08c9889d29773804d71f0a659f\"\ndef changedPriorRequest := bytes (include_str \"historical-changedPriorRequest.json\")\ndef changedPriorRequestPin := \"sha256:15f2e1a11179814503705c56c86c0eab936ddeab462e230f1ef841ca76869a9f\"\ndef forgedStateHistoricalUQ := bytes (include_str \"historical-forgedStateHistoricalUQ.json\")\ndef forgedStateHistoricalUQPin := \"sha256:5661945bb541ff592b5dfae17b997c3ddbcf52e5389e1ce64d6b195d01a05c76\"\ndef forgedStateForcingRemap := originalForcingRemap\ndef forgedStateForcingRemapPin := originalForcingRemapPin\ndef forgedStateForcingObservation0 := originalForcingObservation0\ndef forgedStateForcingObservation0Pin := originalForcingObservation0Pin\ndef forgedStateForcingObservation1 := originalForcingObservation1\ndef forgedStateForcingObservation1Pin := originalForcingObservation1Pin\ndef forgedStateChronologyRemap := originalChronologyRemap\ndef forgedStateChronologyRemapPin := originalChronologyRemapPin\ndef forgedStateBranch0 := originalBranch0\ndef forgedStateBranch0Pin := originalBranch0Pin\ndef forgedStateBranch1 := originalBranch1\ndef forgedStateBranch1Pin := originalBranch1Pin\ndef forgedStateBranch2 := originalBranch2\ndef forgedStateBranch2Pin := originalBranch2Pin\ndef forgedStateBranch3 := bytes (include_str \"historical-forgedStateBranch3.json\")\ndef forgedStateBranch3Pin := \"sha256:81df30b356fb158a871d33b8f4a67fbf19fb35059aaa8b4f5bcc8b17b38c5a38\"\ndef forgedStateSampling := bytes (include_str \"historical-forgedStateSampling.json\")\ndef forgedStateSamplingPin := \"sha256:0881b4cac239cdecd0cf50cf8710de5e493c17628be5288500db110cd94a694a\"\ndef forgedStateStructure := originalStructure\ndef forgedStateStructurePin := originalStructurePin\ndef forgedStateSource := bytes (include_str \"historical-forgedStateSource.json\")\ndef forgedStateSourcePin := \"sha256:8d5eed4bf4cecda9b739eb33aa8c056dc7db22f8813bb6809016a11c00e1a150\"\ndef forgedStateRequest := bytes (include_str \"historical-forgedStateRequest.json\")\ndef forgedStateRequestPin := \"sha256:af7d696ae055c3f2c8def55217da89a61c864fe3014e4bddbfedac095927c31c\"\ndef zeroNormalizerHistoricalUQ := bytes (include_str \"historical-zeroNormalizerHistoricalUQ.json\")\ndef zeroNormalizerHistoricalUQPin := \"sha256:ecf1fe2dccb1e17869166bb184afa43851b88f6a4165ba79afce9c040a4e66f9\"\ndef zeroNormalizerForcingRemap := originalForcingRemap\ndef zeroNormalizerForcingRemapPin := originalForcingRemapPin\ndef zeroNormalizerForcingObservation0 := originalForcingObservation0\ndef zeroNormalizerForcingObservation0Pin := originalForcingObservation0Pin\ndef zeroNormalizerForcingObservation1 := originalForcingObservation1\ndef zeroNormalizerForcingObservation1Pin := originalForcingObservation1Pin\ndef zeroNormalizerChronologyRemap := originalChronologyRemap\ndef zeroNormalizerChronologyRemapPin := originalChronologyRemapPin\ndef zeroNormalizerBranch0 := originalBranch0\ndef zeroNormalizerBranch0Pin := originalBranch0Pin\ndef zeroNormalizerBranch1 := originalBranch1\ndef zeroNormalizerBranch1Pin := originalBranch1Pin\ndef zeroNormalizerBranch2 := originalBranch2\ndef zeroNormalizerBranch2Pin := originalBranch2Pin\ndef zeroNormalizerBranch3 := bytes (include_str \"historical-zeroNormalizerBranch3.json\")\ndef zeroNormalizerBranch3Pin := \"sha256:13fcd42147d4f794099884a31aaf52e2359c3074366a36d0c72aca1a9d205fba\"\ndef zeroNormalizerSampling := bytes (include_str \"historical-zeroNormalizerSampling.json\")\ndef zeroNormalizerSamplingPin := \"sha256:49b3e63d12b0a2f53958ad9507d5f659df2aa411c6a58238b29a1d2e36fd53b0\"\ndef zeroNormalizerStructure := originalStructure\ndef zeroNormalizerStructurePin := originalStructurePin\ndef zeroNormalizerSource := bytes (include_str \"historical-zeroNormalizerSource.json\")\ndef zeroNormalizerSourcePin := \"sha256:4d6a8138a895efb50a55737b1b026eab288875bf80a41d68f84496d8467da152\"\ndef zeroNormalizerRequest := bytes (include_str \"historical-zeroNormalizerRequest.json\")\ndef zeroNormalizerRequestPin := \"sha256:92442a4251fd11c1f00262a5b74984135a29bb5ba982048188f191f324d01ab2\"\ndef narrowPredictionHistoricalUQ := bytes (include_str \"historical-narrowPredictionHistoricalUQ.json\")\ndef narrowPredictionHistoricalUQPin := \"sha256:3d76194987c325f80924ac325870d6659db8f0b8ba8ac031576b5cbe3d5ff32c\"\ndef narrowPredictionForcingRemap := originalForcingRemap\ndef narrowPredictionForcingRemapPin := originalForcingRemapPin\ndef narrowPredictionForcingObservation0 := originalForcingObservation0\ndef narrowPredictionForcingObservation0Pin := originalForcingObservation0Pin\ndef narrowPredictionForcingObservation1 := originalForcingObservation1\ndef narrowPredictionForcingObservation1Pin := originalForcingObservation1Pin\ndef narrowPredictionChronologyRemap := originalChronologyRemap\ndef narrowPredictionChronologyRemapPin := originalChronologyRemapPin\ndef narrowPredictionBranch0 := originalBranch0\ndef narrowPredictionBranch0Pin := originalBranch0Pin\ndef narrowPredictionBranch1 := originalBranch1\ndef narrowPredictionBranch1Pin := originalBranch1Pin\ndef narrowPredictionBranch2 := originalBranch2\ndef narrowPredictionBranch2Pin := originalBranch2Pin\ndef narrowPredictionBranch3 := bytes (include_str \"historical-narrowPredictionBranch3.json\")\ndef narrowPredictionBranch3Pin := \"sha256:4384e907495e1a2dd4a347501cc8872d1a2ed66278bfe99ddbcbd6c28beb2700\"\ndef narrowPredictionSampling := bytes (include_str \"historical-narrowPredictionSampling.json\")\ndef narrowPredictionSamplingPin := \"sha256:f2617708b987d89b03d9fe3a33607f30cb131857bb88bda91079e04611d6cd48\"\ndef narrowPredictionStructure := originalStructure\ndef narrowPredictionStructurePin := originalStructurePin\ndef narrowPredictionSource := bytes (include_str \"historical-narrowPredictionSource.json\")\ndef narrowPredictionSourcePin := \"sha256:a48cbfca6464e71d78279ef821c651f95ed17f4cd1ba7c2d35c0f9fb1d4fd8ce\"\ndef narrowPredictionRequest := bytes (include_str \"historical-narrowPredictionRequest.json\")\ndef narrowPredictionRequestPin := \"sha256:187f26f7a35034cca73bf7e7f5d905fd4a2422cd9028c6ae28f0e377c5654918\"\ndef narrowInverseHistoricalUQ := bytes (include_str \"historical-narrowInverseHistoricalUQ.json\")\ndef narrowInverseHistoricalUQPin := \"sha256:2f37b8b78037d0172c4fd93bf6ee56569d7ec757db22f33b288eb3918eefb4ec\"\ndef narrowInverseForcingRemap := originalForcingRemap\ndef narrowInverseForcingRemapPin := originalForcingRemapPin\ndef narrowInverseForcingObservation0 := originalForcingObservation0\ndef narrowInverseForcingObservation0Pin := originalForcingObservation0Pin\ndef narrowInverseForcingObservation1 := originalForcingObservation1\ndef narrowInverseForcingObservation1Pin := originalForcingObservation1Pin\ndef narrowInverseChronologyRemap := originalChronologyRemap\ndef narrowInverseChronologyRemapPin := originalChronologyRemapPin\ndef narrowInverseBranch0 := originalBranch0\ndef narrowInverseBranch0Pin := originalBranch0Pin\ndef narrowInverseBranch1 := originalBranch1\ndef narrowInverseBranch1Pin := originalBranch1Pin\ndef narrowInverseBranch2 := originalBranch2\ndef narrowInverseBranch2Pin := originalBranch2Pin\ndef narrowInverseBranch3 := bytes (include_str \"historical-narrowInverseBranch3.json\")\ndef narrowInverseBranch3Pin := \"sha256:258c656f2c7514b5ed62bc3d2939f796809d30cfd3bed19f715488ae21da9b30\"\ndef narrowInverseSampling := bytes (include_str \"historical-narrowInverseSampling.json\")\ndef narrowInverseSamplingPin := \"sha256:d9f550cb01054736b6b3e3e1a1079dfb5988d3214c7a978891552dcaa5dee522\"\ndef narrowInverseStructure := originalStructure\ndef narrowInverseStructurePin := originalStructurePin\ndef narrowInverseSource := bytes (include_str \"historical-narrowInverseSource.json\")\ndef narrowInverseSourcePin := \"sha256:b77bcdbfdd2aa031937fd0ccc3c5288917a3e9001d5fbedc45e25b5c1a44dc5a\"\ndef narrowInverseRequest := bytes (include_str \"historical-narrowInverseRequest.json\")\ndef narrowInverseRequestPin := \"sha256:99d7200e76d4be45bc36c2a2f0a4b181412bc015ed75d47558b24778faca4e17\"\ndef narrowHullHistoricalUQ := bytes (include_str \"historical-narrowHullHistoricalUQ.json\")\ndef narrowHullHistoricalUQPin := \"sha256:50dd10b06af7e38d478d040fd1839a24bb721f902b978ec7e4fa667e9c5aa805\"\ndef narrowHullForcingRemap := originalForcingRemap\ndef narrowHullForcingRemapPin := originalForcingRemapPin\ndef narrowHullForcingObservation0 := originalForcingObservation0\ndef narrowHullForcingObservation0Pin := originalForcingObservation0Pin\ndef narrowHullForcingObservation1 := originalForcingObservation1\ndef narrowHullForcingObservation1Pin := originalForcingObservation1Pin\ndef narrowHullChronologyRemap := originalChronologyRemap\ndef narrowHullChronologyRemapPin := originalChronologyRemapPin\ndef narrowHullBranch0 := originalBranch0\ndef narrowHullBranch0Pin := originalBranch0Pin\ndef narrowHullBranch1 := originalBranch1\ndef narrowHullBranch1Pin := originalBranch1Pin\ndef narrowHullBranch2 := originalBranch2\ndef narrowHullBranch2Pin := originalBranch2Pin\ndef narrowHullBranch3 := bytes (include_str \"historical-narrowHullBranch3.json\")\ndef narrowHullBranch3Pin := \"sha256:0bb96dd810879dc8d8ca854db541047f1631f419e06a3e80d65024ef7560203b\"\ndef narrowHullSampling := bytes (include_str \"historical-narrowHullSampling.json\")\ndef narrowHullSamplingPin := \"sha256:b79bfcbe2c87724600990c6f604641299781659b39c7d10ecba45518b7bb241e\"\ndef narrowHullStructure := originalStructure\ndef narrowHullStructurePin := originalStructurePin\ndef narrowHullSource := bytes (include_str \"historical-narrowHullSource.json\")\ndef narrowHullSourcePin := \"sha256:ae331d07f7d162a4da1063c063f2bffce6ed99e3b34965affd5c5fb36a0ef2f6\"\ndef narrowHullRequest := bytes (include_str \"historical-narrowHullRequest.json\")\ndef narrowHullRequestPin := \"sha256:4ea2f88735637b2b4da89b82c205c5f1effa3f1bb41fb1d0f05e7bfac703c54f\"\ndef dropRetainedHistoricalUQ := bytes (include_str \"historical-dropRetainedHistoricalUQ.json\")\ndef dropRetainedHistoricalUQPin := \"sha256:4d972bb728afd8382db075ca723f3a58c8857aa5fed5457159eaaeadf3154df7\"\ndef dropRetainedForcingRemap := originalForcingRemap\ndef dropRetainedForcingRemapPin := originalForcingRemapPin\ndef dropRetainedForcingObservation0 := originalForcingObservation0\ndef dropRetainedForcingObservation0Pin := originalForcingObservation0Pin\ndef dropRetainedForcingObservation1 := originalForcingObservation1\ndef dropRetainedForcingObservation1Pin := originalForcingObservation1Pin\ndef dropRetainedChronologyRemap := originalChronologyRemap\ndef dropRetainedChronologyRemapPin := originalChronologyRemapPin\ndef dropRetainedBranch0 := originalBranch0\ndef dropRetainedBranch0Pin := originalBranch0Pin\ndef dropRetainedBranch1 := originalBranch1\ndef dropRetainedBranch1Pin := originalBranch1Pin\ndef dropRetainedBranch2 := originalBranch2\ndef dropRetainedBranch2Pin := originalBranch2Pin\ndef dropRetainedBranch3 := bytes (include_str \"historical-dropRetainedBranch3.json\")\ndef dropRetainedBranch3Pin := \"sha256:dcf1225516e0d9e8bcd0d7bceb46fc9c12c2572a15d6751620d2cfe53337ca02\"\ndef dropRetainedSampling := bytes (include_str \"historical-dropRetainedSampling.json\")\ndef dropRetainedSamplingPin := \"sha256:60786ae01a322bae93d28d9db1bd9a41b05c9cddd6185203bf4bb73138748e51\"\ndef dropRetainedStructure := originalStructure\ndef dropRetainedStructurePin := originalStructurePin\ndef dropRetainedSource := bytes (include_str \"historical-dropRetainedSource.json\")\ndef dropRetainedSourcePin := \"sha256:802a9f6902ef54679b3a7240ff2b4e263bae357869d13ec00bcdc7bdd9b7e8ca\"\ndef dropRetainedRequest := bytes (include_str \"historical-dropRetainedRequest.json\")\ndef dropRetainedRequestPin := \"sha256:d173de9e95fadc8205b5563df8f34e69e027c7c331b547b079bc0b59fcf4a5cd\"\ndef promoteSelectionHistoricalUQ := bytes (include_str \"historical-promoteSelectionHistoricalUQ.json\")\ndef promoteSelectionHistoricalUQPin := \"sha256:fa061b1db5f076f6d4eded29a3d75f7188e4d0f58c4fe8a60ad23b8599bb7aad\"\ndef promoteSelectionForcingRemap := originalForcingRemap\ndef promoteSelectionForcingRemapPin := originalForcingRemapPin\ndef promoteSelectionForcingObservation0 := originalForcingObservation0\ndef promoteSelectionForcingObservation0Pin := originalForcingObservation0Pin\ndef promoteSelectionForcingObservation1 := originalForcingObservation1\ndef promoteSelectionForcingObservation1Pin := originalForcingObservation1Pin\ndef promoteSelectionChronologyRemap := originalChronologyRemap\ndef promoteSelectionChronologyRemapPin := originalChronologyRemapPin\ndef promoteSelectionBranch0 := originalBranch0\ndef promoteSelectionBranch0Pin := originalBranch0Pin\ndef promoteSelectionBranch1 := originalBranch1\ndef promoteSelectionBranch1Pin := originalBranch1Pin\ndef promoteSelectionBranch2 := originalBranch2\ndef promoteSelectionBranch2Pin := originalBranch2Pin\ndef promoteSelectionBranch3 := bytes (include_str \"historical-promoteSelectionBranch3.json\")\ndef promoteSelectionBranch3Pin := \"sha256:4ed001e3007ce34ba066b3bfbb47c3609a5b8848372df4145353761abb0ace1b\"\ndef promoteSelectionSampling := bytes (include_str \"historical-promoteSelectionSampling.json\")\ndef promoteSelectionSamplingPin := \"sha256:caa6c309610a4979dda475280019c3a34bed2914d3ba3e99a310f216341d521d\"\ndef promoteSelectionStructure := originalStructure\ndef promoteSelectionStructurePin := originalStructurePin\ndef promoteSelectionSource := bytes (include_str \"historical-promoteSelectionSource.json\")\ndef promoteSelectionSourcePin := \"sha256:833659f82823c69f845bd0c156c8a9eaa8c8da6a786ce0df715f4d82abfe5fe2\"\ndef promoteSelectionRequest := bytes (include_str \"historical-promoteSelectionRequest.json\")\ndef promoteSelectionRequestPin := \"sha256:daabc466b64b1d85f5a8a77e55e73565879b72bec8d95783dab64bdbfdeca30b\"\ndef foreignForcingHistoricalUQ := bytes (include_str \"historical-foreignForcingHistoricalUQ.json\")\ndef foreignForcingHistoricalUQPin := \"sha256:87f5685bdf56963013d301847671b4fbc8cf3267482861d9e5425ca6d02c7949\"\ndef foreignForcingForcingRemap := originalForcingRemap\ndef foreignForcingForcingRemapPin := originalForcingRemapPin\ndef foreignForcingForcingObservation0 := originalForcingObservation0\ndef foreignForcingForcingObservation0Pin := originalForcingObservation0Pin\ndef foreignForcingForcingObservation1 := originalForcingObservation1\ndef foreignForcingForcingObservation1Pin := originalForcingObservation1Pin\ndef foreignForcingChronologyRemap := originalChronologyRemap\ndef foreignForcingChronologyRemapPin := originalChronologyRemapPin\ndef foreignForcingBranch0 := originalBranch0\ndef foreignForcingBranch0Pin := originalBranch0Pin\ndef foreignForcingBranch1 := originalBranch1\ndef foreignForcingBranch1Pin := originalBranch1Pin\ndef foreignForcingBranch2 := originalBranch2\ndef foreignForcingBranch2Pin := originalBranch2Pin\ndef foreignForcingBranch3 := bytes (include_str \"historical-foreignForcingBranch3.json\")\ndef foreignForcingBranch3Pin := \"sha256:018d2136844fd70b7aeb0cb87ee4d7a4e57bc9ea3b9e79137b871f97f84e40f4\"\ndef foreignForcingSampling := bytes (include_str \"historical-foreignForcingSampling.json\")\ndef foreignForcingSamplingPin := \"sha256:6c71fc4337a081ff52358f1917cb6e82d57e4e69ac94cd2130a386c44af2feab\"\ndef foreignForcingStructure := originalStructure\ndef foreignForcingStructurePin := originalStructurePin\ndef foreignForcingSource := bytes (include_str \"historical-foreignForcingSource.json\")\ndef foreignForcingSourcePin := \"sha256:50439097da19c9e8dce845ee8d4bcb28982976b347bbb92401a9c32f33ce7089\"\ndef foreignForcingRequest := bytes (include_str \"historical-foreignForcingRequest.json\")\ndef foreignForcingRequestPin := \"sha256:c15d33eb65153501dd0de536c0286323ab8d010c41ef81242acc733d9a65b492\"\ndef sharedMeasurementHistoricalUQ := bytes (include_str \"historical-sharedMeasurementHistoricalUQ.json\")\ndef sharedMeasurementHistoricalUQPin := \"sha256:049cc2ba9f9a72ba0731179298a55d497722e89c79e479c81d9d1c4e1becf286\"\ndef sharedMeasurementForcingRemap := originalForcingRemap\ndef sharedMeasurementForcingRemapPin := originalForcingRemapPin\ndef sharedMeasurementForcingObservation0 := originalForcingObservation0\ndef sharedMeasurementForcingObservation0Pin := originalForcingObservation0Pin\ndef sharedMeasurementForcingObservation1 := originalForcingObservation1\ndef sharedMeasurementForcingObservation1Pin := originalForcingObservation1Pin\ndef sharedMeasurementChronologyRemap := originalChronologyRemap\ndef sharedMeasurementChronologyRemapPin := originalChronologyRemapPin\ndef sharedMeasurementBranch0 := originalBranch0\ndef sharedMeasurementBranch0Pin := originalBranch0Pin\ndef sharedMeasurementBranch1 := originalBranch1\ndef sharedMeasurementBranch1Pin := originalBranch1Pin\ndef sharedMeasurementBranch2 := originalBranch2\ndef sharedMeasurementBranch2Pin := originalBranch2Pin\ndef sharedMeasurementBranch3 := bytes (include_str \"historical-sharedMeasurementBranch3.json\")\ndef sharedMeasurementBranch3Pin := \"sha256:165272d4f150000f16d19ed46d86de4ba02fc5f7cfc5a2b9ce8e963630e67dbc\"\ndef sharedMeasurementSampling := bytes (include_str \"historical-sharedMeasurementSampling.json\")\ndef sharedMeasurementSamplingPin := \"sha256:6e5350b72f6989ede5d4c709898fc30d260143d0ecc11dbcae7acccebf165d38\"\ndef sharedMeasurementStructure := originalStructure\ndef sharedMeasurementStructurePin := originalStructurePin\ndef sharedMeasurementSource := bytes (include_str \"historical-sharedMeasurementSource.json\")\ndef sharedMeasurementSourcePin := \"sha256:94eaa8be524b3a78547e659cd56a36408a08be7ad91ad03b7845bec70eb2aea2\"\ndef sharedMeasurementRequest := bytes (include_str \"historical-sharedMeasurementRequest.json\")\ndef sharedMeasurementRequestPin := \"sha256:9e3aa561cc8c6653915eed20120077993d189937680156ecb934f31e7fe48df8\"\n\ndef hashBytes (input : List UInt8) : String :=\n  (([(originalHistoricalUQ, originalHistoricalUQPin), (originalForcingRemap, originalForcingRemapPin), (originalForcingObservation0, originalForcingObservation0Pin), (originalForcingObservation1, originalForcingObservation1Pin), (originalChronologyRemap, originalChronologyRemapPin), (originalBranch0, originalBranch0Pin), (originalBranch1, originalBranch1Pin), (originalBranch2, originalBranch2Pin), (originalBranch3, originalBranch3Pin), (originalSampling, originalSamplingPin), (originalStructure, originalStructurePin), (originalSource, originalSourcePin), (originalRequest, originalRequestPin), (changedPriorHistoricalUQ, changedPriorHistoricalUQPin), (changedPriorBranch3, changedPriorBranch3Pin), (changedPriorSampling, changedPriorSamplingPin), (changedPriorSource, changedPriorSourcePin), (changedPriorRequest, changedPriorRequestPin), (forgedStateHistoricalUQ, forgedStateHistoricalUQPin), (forgedStateBranch3, forgedStateBranch3Pin), (forgedStateSampling, forgedStateSamplingPin), (forgedStateSource, forgedStateSourcePin), (forgedStateRequest, forgedStateRequestPin), (zeroNormalizerHistoricalUQ, zeroNormalizerHistoricalUQPin), (zeroNormalizerBranch3, zeroNormalizerBranch3Pin), (zeroNormalizerSampling, zeroNormalizerSamplingPin), (zeroNormalizerSource, zeroNormalizerSourcePin), (zeroNormalizerRequest, zeroNormalizerRequestPin), (narrowPredictionHistoricalUQ, narrowPredictionHistoricalUQPin), (narrowPredictionBranch3, narrowPredictionBranch3Pin), (narrowPredictionSampling, narrowPredictionSamplingPin), (narrowPredictionSource, narrowPredictionSourcePin), (narrowPredictionRequest, narrowPredictionRequestPin), (narrowInverseHistoricalUQ, narrowInverseHistoricalUQPin), (narrowInverseBranch3, narrowInverseBranch3Pin), (narrowInverseSampling, narrowInverseSamplingPin), (narrowInverseSource, narrowInverseSourcePin), (narrowInverseRequest, narrowInverseRequestPin), (narrowHullHistoricalUQ, narrowHullHistoricalUQPin), (narrowHullBranch3, narrowHullBranch3Pin), (narrowHullSampling, narrowHullSamplingPin), (narrowHullSource, narrowHullSourcePin), (narrowHullRequest, narrowHullRequestPin), (dropRetainedHistoricalUQ, dropRetainedHistoricalUQPin), (dropRetainedBranch3, dropRetainedBranch3Pin), (dropRetainedSampling, dropRetainedSamplingPin), (dropRetainedSource, dropRetainedSourcePin), (dropRetainedRequest, dropRetainedRequestPin), (promoteSelectionHistoricalUQ, promoteSelectionHistoricalUQPin), (promoteSelectionBranch3, promoteSelectionBranch3Pin), (promoteSelectionSampling, promoteSelectionSamplingPin), (promoteSelectionSource, promoteSelectionSourcePin), (promoteSelectionRequest, promoteSelectionRequestPin), (foreignForcingHistoricalUQ, foreignForcingHistoricalUQPin), (foreignForcingBranch3, foreignForcingBranch3Pin), (foreignForcingSampling, foreignForcingSamplingPin), (foreignForcingSource, foreignForcingSourcePin), (foreignForcingRequest, foreignForcingRequestPin), (sharedMeasurementHistoricalUQ, sharedMeasurementHistoricalUQPin), (sharedMeasurementBranch3, sharedMeasurementBranch3Pin), (sharedMeasurementSampling, sharedMeasurementSamplingPin), (sharedMeasurementSource, sharedMeasurementSourcePin), (sharedMeasurementRequest, sharedMeasurementRequestPin)].find? fun pair => pair.1 == input).map Prod.snd).getD \"\"\ndef parents (packet selector : List UInt8) (pin : String) : Bool \u00d7 Bool :=\n  ((do\n    let selected \u2190 bind hashBytes pin packet selector limits 4096\n    let deps \u2190 selected.bindDependencies\n    let uncertainties \u2190 selected.bindUncertainties\n    let chronology \u2190 deps.bindChronology uncertainties\n    let _ \u2190 chronology.bindCalibration\n    some ()).isSome, (do\n    let selected \u2190 bind hashBytes pin packet selector limits 4096\n    let deps \u2190 selected.bindDependencies\n    let _ \u2190 deps.bindForcing\n    some ()).isSome)\ndef project (packet selector : List UInt8) (pin : String) := do\n  let selected \u2190 bind hashBytes pin packet selector limits 4096\n  let deps \u2190 selected.bindDependencies\n  let uncertainties \u2190 selected.bindUncertainties\n  let chronology \u2190 deps.bindChronology uncertainties\n  let forcing \u2190 deps.bindForcing\n  let checked \u2190 chronology.bindHistorical forcing\n  let p : HistoricalProjection := checked.projection\n  let state := p.state.analysisInterval\n  some (p.state.baseline.normalizer, p.state.baseline.weights, p.state.baseline.mean,\n    p.state.alternatives.map (fun (a : PriorState) => (a.posterior.normalizer, a.posterior.weights, a.posterior.mean)),\n    state.lower, state.upper, p.globalInverse.lower, p.globalInverse.upper,\n    p.globalPrediction.lower, p.globalPrediction.upper,\n    p.results.map (fun (r : GeoLean.UQ.HistoricalUQ.HistoryResult) => (r.historyId, r.inverse.lower, r.inverse.upper, r.prediction.lower,\n      r.prediction.upper, r.nominalUpliftEnclosed, r.heldOutCompatible)))\n\n#guard project originalSource originalRequest originalRequestPin == some ((3/4), [(\"a-before-b\", (2/3)), (\"b-before-a\", (1/3))], (2/1), [((1/1), [(\"a-before-b\", (1/5)), (\"b-before-a\", (4/5))], (-4/5))], (-17/20), (41/20), (-4/5), (253/40), (9/2), (313/40), [(\"gradual-uplift\", (-4/5), (13/5), (9/2), (77/10), true, true), (\"rapid-uplift\", (163/40), (253/40), (231/40), (313/40), true, true)])\n#eval project originalSource originalRequest originalRequestPin\n#guard project changedPriorSource changedPriorRequest changedPriorRequestPin == some ((3/4), [(\"a-before-b\", (2/3)), (\"b-before-a\", (1/3))], (2/1), [((1/1), [(\"a-before-b\", (3/5)), (\"b-before-a\", (2/5))], (8/5))], (31/20), (41/20), (-4/5), (277/40), (207/40), (313/40), [(\"rapid-uplift\", (163/40), (41/8), (279/40), (313/40), true, true), (\"gradual-uplift\", (-4/5), (1/5), (69/10), (77/10), false, true), (\"slope-reversal\", (47/8), (277/40), (207/40), (241/40), false, false)])\n#eval project changedPriorSource changedPriorRequest changedPriorRequestPin\n#guard parents forgedStateSource forgedStateRequest forgedStateRequestPin == (true, true)\n#guard !(project forgedStateSource forgedStateRequest forgedStateRequestPin).isSome\n#eval (\"forgedState\", parents forgedStateSource forgedStateRequest forgedStateRequestPin, (project forgedStateSource forgedStateRequest forgedStateRequestPin).isSome)\n#guard parents zeroNormalizerSource zeroNormalizerRequest zeroNormalizerRequestPin == (true, true)\n#guard !(project zeroNormalizerSource zeroNormalizerRequest zeroNormalizerRequestPin).isSome\n#eval (\"zeroNormalizer\", parents zeroNormalizerSource zeroNormalizerRequest zeroNormalizerRequestPin, (project zeroNormalizerSource zeroNormalizerRequest zeroNormalizerRequestPin).isSome)\n#guard parents narrowPredictionSource narrowPredictionRequest narrowPredictionRequestPin == (true, true)\n#guard !(project narrowPredictionSource narrowPredictionRequest narrowPredictionRequestPin).isSome\n#eval (\"narrowPrediction\", parents narrowPredictionSource narrowPredictionRequest narrowPredictionRequestPin, (project narrowPredictionSource narrowPredictionRequest narrowPredictionRequestPin).isSome)\n#guard parents narrowInverseSource narrowInverseRequest narrowInverseRequestPin == (true, true)\n#guard !(project narrowInverseSource narrowInverseRequest narrowInverseRequestPin).isSome\n#eval (\"narrowInverse\", parents narrowInverseSource narrowInverseRequest narrowInverseRequestPin, (project narrowInverseSource narrowInverseRequest narrowInverseRequestPin).isSome)\n#guard parents narrowHullSource narrowHullRequest narrowHullRequestPin == (true, true)\n#guard !(project narrowHullSource narrowHullRequest narrowHullRequestPin).isSome\n#eval (\"narrowHull\", parents narrowHullSource narrowHullRequest narrowHullRequestPin, (project narrowHullSource narrowHullRequest narrowHullRequestPin).isSome)\n#guard parents dropRetainedSource dropRetainedRequest dropRetainedRequestPin == (true, true)\n#guard !(project dropRetainedSource dropRetainedRequest dropRetainedRequestPin).isSome\n#eval (\"dropRetained\", parents dropRetainedSource dropRetainedRequest dropRetainedRequestPin, (project dropRetainedSource dropRetainedRequest dropRetainedRequestPin).isSome)\n#guard parents promoteSelectionSource promoteSelectionRequest promoteSelectionRequestPin == (true, true)\n#guard !(project promoteSelectionSource promoteSelectionRequest promoteSelectionRequestPin).isSome\n#eval (\"promoteSelection\", parents promoteSelectionSource promoteSelectionRequest promoteSelectionRequestPin, (project promoteSelectionSource promoteSelectionRequest promoteSelectionRequestPin).isSome)\n#guard parents foreignForcingSource foreignForcingRequest foreignForcingRequestPin == (true, false)\n#guard !(project foreignForcingSource foreignForcingRequest foreignForcingRequestPin).isSome\n#eval (\"foreignForcing\", parents foreignForcingSource foreignForcingRequest foreignForcingRequestPin, (project foreignForcingSource foreignForcingRequest foreignForcingRequestPin).isSome)\n#guard parents sharedMeasurementSource sharedMeasurementRequest sharedMeasurementRequestPin == (true, false)\n#guard !(project sharedMeasurementSource sharedMeasurementRequest sharedMeasurementRequestPin).isSome\n#eval (\"sharedMeasurement\", parents sharedMeasurementSource sharedMeasurementRequest sharedMeasurementRequestPin, (project sharedMeasurementSource sharedMeasurementRequest sharedMeasurementRequestPin).isSome)\n\n#print axioms CheckedHistorical.source_meaning\n",
+    "run_source_sha256": "sha256:d9bfb2b0b5d85b8d377c73333c40cef0ab897448c982b56fa1656508811129bd"
+  }
+}

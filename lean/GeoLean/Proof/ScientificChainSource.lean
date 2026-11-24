@@ -1,5 +1,6 @@
 import GeoLean.General.TemporalTargetSource
 import GeoLean.Proof.ControlledStudyOriginals
+import GeoLean.UQ.HistoricalUQ
 import GeoLean.Validation.SharedBiasIntersection
 import GeoLean.Wire.CanonicalEncoding
 import GeoLean.Wire.Fields
@@ -577,6 +578,8 @@ private def chronologyDate? (value : Value) : Option (String × String) := do
 private structure ChronologyMode where
   id : String
   mass : ℚ
+  likelihood : ℚ
+  state : ℚ
   ages : List (String × ℚ)
 
 private def chronologyMode? (bits : Nat) (dates : List String) (value : Value) : Option ChronologyMode := do
@@ -588,7 +591,7 @@ private def chronologyMode? (bits : Nat) (dates : List String) (value : Value) :
   let ages ← object? dates (← field? fields "ages")
   let measured ← ages.mapM fun (id, original) => do
     some (id, ← rational? bits original)
-  some ⟨id, prior * likelihood, measured⟩
+  some ⟨id, prior * likelihood, likelihood, ← rational? bits (← field? fields "state"), measured⟩
 
 structure InferredAge where
   id : String
@@ -596,9 +599,13 @@ structure InferredAge where
   enclosure : Interval
   deriving DecidableEq
 
-private def inferredAges? (bits : Nat) (value : Value) : Option (ℚ × ℚ × List InferredAge) := do
+private def chronologyFields? (value : Value) : Option (List (String × Value)) := do
   let fields ← object? ["format", "model", "dates", "modes", "withheld", "integration_error", "prior_alternatives", "claim"] value
   literal? "scicert-chronology-inference/0.1" (← field? fields "format")
+  some fields
+
+private def chronologyModes? (bits : Nat) (fields : List (String × Value)) :
+    Option (List String × List ChronologyMode) := do
   let .array rawDates ← field? fields "dates" | none
   let .array rawModes ← field? fields "modes" | none
   unless 2 ≤ rawDates.length && rawDates.length ≤ 32 && 2 ≤ rawModes.length && rawModes.length ≤ 128 do none
@@ -607,11 +614,22 @@ private def inferredAges? (bits : Nat) (value : Value) : Option (ℚ × ℚ × L
   unless ids.Nodup && (dates.map Prod.snd).dedup.length == 1 do none
   let modes ← rawModes.mapM (chronologyMode? bits ids)
   unless (modes.map ChronologyMode.id).Nodup do none
+  some (ids, modes)
+
+private def chronologyErrors? (fields : List (String × Value)) : Option (List (String × Value)) :=
+  (field? fields "integration_error").bind (object? ["age", "state", "prediction", "error_witness"])
+
+private def chronologyClaim? (fields : List (String × Value)) : Option (List (String × Value)) :=
+  (field? fields "claim").bind (object? ["normalizer", "age_means", "age_enclosures", "state_mean",
+    "state_enclosure", "retained_modes", "temporal_order", "withheld_prediction"])
+
+private def inferredAges? (bits : Nat) (value : Value) : Option (ℚ × ℚ × List InferredAge) := do
+  let fields ← chronologyFields? value
+  let (ids, modes) ← chronologyModes? bits fields
   let normalizer := (modes.map ChronologyMode.mass).sum
-  let error ← object? ["age", "state", "prediction", "error_witness"] (← field? fields "integration_error")
+  let error ← chronologyErrors? fields
   let radius ← nonnegative? bits (← field? error "age")
-  let claim ← object? ["normalizer", "age_means", "age_enclosures", "state_mean", "state_enclosure",
-    "retained_modes", "temporal_order", "withheld_prediction"] (← field? fields "claim")
+  let claim ← chronologyClaim? fields
   let declaredNormalizer ← rational? bits (← field? claim "normalizer")
   unless 0 < normalizer && normalizer == declaredNormalizer do none
   let means ← object? ids (← field? claim "age_means")
@@ -1095,6 +1113,210 @@ theorem CheckedFossil.source_meaning {hash selected source request limits bits}
     fossil.projection.agrees dependencies.measured uncertainties.rows :=
   ⟨checked.sourcePinned, decodeBytes_sound fossil.original, fossil.agrees⟩
 
+open GeoLean.UQ
+
+structure StatePosterior where
+  normalizer : ℚ
+  weights : List (String × ℚ)
+  mean : ℚ
+
+private def normalizedState? (masses : List (ChronologyMode × ℚ)) : Option StatePosterior := do
+  let normalizer := (masses.map Prod.snd).sum
+  unless 0 < normalizer do none
+  let weights := masses.map fun (mode, mass) => (mode.id, mass / normalizer)
+  let numerator := (masses.map fun (mode, mass) => mass * mode.state).sum
+  some ⟨normalizer, weights, numerator / normalizer⟩
+
+structure PriorState where
+  id : String
+  premise : String
+  posterior : StatePosterior
+
+private def alternativeState? (bits : Nat) (modes : List ChronologyMode) (value : Value) :
+    Option PriorState := do
+  let fields ← object? ["alternative_id", "premise_digest", "prior_weights"] value
+  let id ← text? (← field? fields "alternative_id")
+  let premise ← digest? (← field? fields "premise_digest")
+  let weights ← object? (modes.map ChronologyMode.id) (← field? fields "prior_weights")
+  let masses ← modes.mapM fun mode => do
+    let prior ← nonnegative? bits (← field? weights mode.id)
+    some (mode, prior * mode.likelihood)
+  some ⟨id, premise, ← normalizedState? masses⟩
+
+structure HistoricalState where
+  baseline : StatePosterior
+  alternatives : List PriorState
+  stateError : ℚ
+  errorWitness : String
+  retainedModes : List String
+
+def HistoricalState.analysisInterval (state : HistoricalState) : HistoricalUQ.Interval :=
+  let means := state.alternatives.map (fun entry => entry.posterior.mean)
+  ⟨means.foldl min state.baseline.mean - state.stateError,
+    means.foldl max state.baseline.mean + state.stateError⟩
+
+private def historicalInterval? (bits : Nat) (value : Value) : Option HistoricalUQ.Interval := do
+  let interval ← ageInterval? bits value
+  some ⟨interval.lower, interval.upper⟩
+
+private def historicalState? (bits : Nat) (value : Value) : Option HistoricalState := do
+  let fields ← chronologyFields? value
+  let (_, modes) ← chronologyModes? bits fields
+  let baseline ← normalizedState? (modes.map fun mode => (mode, mode.mass))
+  let errors ← chronologyErrors? fields
+  let stateError ← nonnegative? bits (← field? errors "state")
+  let witness ← digest? (← field? errors "error_witness")
+  let claim ← chronologyClaim? fields
+  let normalizer ← rational? bits (← field? claim "normalizer")
+  let mean ← rational? bits (← field? claim "state_mean")
+  let enclosure ← historicalInterval? bits (← field? claim "state_enclosure")
+  unless baseline.normalizer == normalizer && baseline.mean == mean &&
+      enclosure == HistoricalUQ.enclosure baseline.mean stateError do none
+  let model ← lookup? value "model"
+  let threshold ← rational? bits (← lookup? model "material_mass_threshold")
+  unless 0 < threshold && threshold ≤ 1 / 2 do none
+  let retained := ((baseline.weights.filter fun (_, weight) => threshold ≤ weight).map Prod.fst).mergeSort
+  let declaredModes ← array? text? (← field? claim "retained_modes")
+  unless retained.length ≥ 2 && retained == declaredModes do none
+  let .array originals ← field? fields "prior_alternatives" | none
+  unless 1 ≤ originals.length && originals.length ≤ 64 do none
+  let alternatives ← originals.mapM (alternativeState? bits modes)
+  unless (alternatives.map PriorState.id).Nodup do none
+  some ⟨baseline, alternatives, stateError, witness, retained⟩
+
+private def historicalHistory? (bits : Nat) (value : Value) : Option (HistoricalUQ.History × String) := do
+  let fields ← object? ["history_id", "uplift", "forcing_gain", "preservation", "state_coefficient",
+    "forward_approximation_error", "structural_discrepancy", "model_premise_digest"] value
+  let history : HistoricalUQ.History := ⟨← text? (← field? fields "history_id"),
+    ← rational? bits (← field? fields "uplift"), ← rational? bits (← field? fields "forcing_gain"),
+    ← rational? bits (← field? fields "preservation"), ← rational? bits (← field? fields "state_coefficient"),
+    ← nonnegative? bits (← field? fields "forward_approximation_error"),
+    ← nonnegative? bits (← field? fields "structural_discrepancy")⟩
+  some (history, ← digest? (← field? fields "model_premise_digest"))
+
+private def historicalObservation? (bits : Nat) (keys : List String) (value : Value) :
+    Option HistoricalUQ.Observation := do
+  let fields ← object? (["observed_value", "observation_error", "forcing", "source_digest"] ++ keys) value
+  some ⟨← rational? bits (← field? fields "observed_value"),
+    ← nonnegative? bits (← field? fields "observation_error"),
+    ← rational? bits (← field? fields "forcing"), ← digest? (← field? fields "source_digest")⟩
+
+private def historicalResult (inverse heldOut : HistoricalUQ.Observation) (state : HistoricalUQ.Interval)
+    (history : HistoricalUQ.History) : HistoricalUQ.HistoryResult :=
+  let estimate := HistoricalUQ.inverseEnclosure history inverse state 0
+  let prediction := HistoricalUQ.predictionEnclosure history heldOut state 0
+  ⟨history.historyId, estimate, prediction, decide (HistoricalUQ.nominalEnclosed history estimate),
+    decide (HistoricalUQ.overlaps prediction (HistoricalUQ.observationInterval heldOut))⟩
+
+private def intervalHull (intervals : List HistoricalUQ.HistoryResult)
+    (project : HistoricalUQ.HistoryResult → HistoricalUQ.Interval) (first : HistoricalUQ.HistoryResult) :
+    HistoricalUQ.Interval :=
+  intervals.foldl (fun hull row => ⟨min hull.lower (project row).lower, max hull.upper (project row).upper⟩)
+    (project first)
+
+structure HistoricalProjection where
+  identification : String
+  originalUQ : String
+  state : HistoricalState
+  inverseObservation : HistoricalUQ.Observation
+  heldOutObservation : HistoricalUQ.Observation
+  heldOutId : String
+  heldOutProxy : String
+  histories : List (HistoricalUQ.History × String)
+  results : List HistoricalUQ.HistoryResult
+  globalInverse : HistoricalUQ.Interval
+  globalPrediction : HistoricalUQ.Interval
+
+/-- Reconstruct a finite chronology state and all conditional inverse and
+    held-out envelopes from the original bounded competing-history document. -/
+def historicalProjection? (hash : Hasher) (limits : Limits) (bits : Nat) (value : Value) :
+    Option HistoricalProjection := do
+  let documents ← supportDocuments? (← sourceFields? value)
+  let identification ← canonicalDigest? hash limits documents.identification
+  let original ← lookup? documents.identification "historical_uq"
+  let originalUQ ← canonicalDigest? hash limits original
+  let fields ← object? ["format", "model", "chronology", "histories", "inverse_observation", "held_out", "claim"] original
+  literal? "scicert-historical-uq/0.1" (← field? fields "format")
+  let model ← object? ["identity", "source_digest", "study_sampling", "inference_authority", "sampler_kind"]
+    (← field? fields "model")
+  let _ ← text? (← field? model "identity")
+  let _ ← digest? (← field? model "source_digest")
+  let _ ← sampling? (← field? model "study_sampling")
+  literal? "robust-model-conditional-enclosure/v1" (← field? model "inference_authority")
+  literal? "not-used" (← field? model "sampler_kind")
+  let state ← historicalState? bits (← field? fields "chronology")
+  let inverse ← historicalObservation? bits [] (← field? fields "inverse_observation")
+  let heldOutOriginal ← field? fields "held_out"
+  let heldOut ← historicalObservation? bits ["observation_id", "proxy_type"] heldOutOriginal
+  let heldOutId ← text? (← lookup? heldOutOriginal "observation_id")
+  let heldOutProxy ← text? (← lookup? heldOutOriginal "proxy_type")
+  unless inverse.sourceDigest != heldOut.sourceDigest do none
+  let .array originals ← field? fields "histories" | none
+  unless 2 ≤ originals.length && originals.length ≤ 64 do none
+  let histories ← originals.mapM (historicalHistory? bits)
+  let ids := histories.map (fun (history, _) => history.historyId)
+  unless ids.Nodup && (histories.map (fun (history, _) => { history with historyId := "" })).Nodup do none
+  let results := histories.map (fun (history, _) => historicalResult inverse heldOut state.analysisInterval history)
+  let first :: rest := results | none
+  let globalInverse := intervalHull rest HistoricalUQ.HistoryResult.inverse first
+  let globalPrediction := intervalHull rest HistoricalUQ.HistoryResult.prediction first
+  let claim ← object? ["retained_histories", "selection", "inverse_enclosures", "prediction_enclosures",
+    "global_inverse_enclosure", "global_prediction_enclosure"] (← field? fields "claim")
+  literal? "none" (← field? claim "selection")
+  let retained ← array? text? (← field? claim "retained_histories")
+  let inverses ← object? ids (← field? claim "inverse_enclosures")
+  let predictions ← object? ids (← field? claim "prediction_enclosures")
+  for result in results do
+    let declaredInverse ← historicalInterval? bits (← field? inverses result.historyId)
+    let declaredPrediction ← historicalInterval? bits (← field? predictions result.historyId)
+    unless declaredInverse == result.inverse && declaredPrediction == result.prediction do none
+  let declaredInverse ← historicalInterval? bits (← field? claim "global_inverse_enclosure")
+  let declaredPrediction ← historicalInterval? bits (← field? claim "global_prediction_enclosure")
+  unless ids.mergeSort == retained && declaredInverse == globalInverse && declaredPrediction == globalPrediction do none
+  some ⟨identification, originalUQ, state, inverse, heldOut, heldOutId, heldOutProxy, histories, results,
+    globalInverse, globalPrediction⟩
+
+def HistoricalProjection.agrees (result : HistoricalProjection) (forcing : ForcingProjection)
+    (chronology : ChronologyProjection) : Prop :=
+  result.identification = forcing.identification ∧ result.identification = chronology.identification ∧
+  result.state.baseline.normalizer = chronology.normalizer ∧
+  result.inverseObservation.forcing = forcing.inverse.observationForcing ∧
+  result.inverseObservation.sourceDigest = forcing.inverse.observationSource ∧
+  result.heldOutObservation.forcing = forcing.heldOut.observationForcing ∧
+  result.heldOutObservation.sourceDigest = forcing.heldOut.observationSource
+
+instance (result : HistoricalProjection) (forcing : ForcingProjection) (chronology : ChronologyProjection) :
+    Decidable (result.agrees forcing chronology) := by
+  unfold HistoricalProjection.agrees
+  infer_instance
+
+structure CheckedHistorical {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    {uncertainties : CheckedUncertainties checked} (forcing : CheckedForcing dependencies)
+    (chronology : CheckedChronology dependencies uncertainties) where
+  projection : HistoricalProjection
+  original : decodeBytes (historicalProjection? hash limits bits) source limits = some projection
+  agrees : projection.agrees forcing.projection chronology.projection
+
+def CheckedChronology.bindHistorical {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    {uncertainties : CheckedUncertainties checked} (chronology : CheckedChronology dependencies uncertainties)
+    (forcing : CheckedForcing dependencies) : Option (CheckedHistorical forcing chronology) := do
+  let ⟨projection, original⟩ ← (decodeBytes (historicalProjection? hash limits bits) source limits).attach
+  if agrees : projection.agrees forcing.projection chronology.projection then
+    some ⟨projection, original, agrees⟩
+  else none
+
+theorem CheckedHistorical.source_meaning {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    {uncertainties : CheckedUncertainties checked} {forcing : CheckedForcing dependencies}
+    {chronology : CheckedChronology dependencies uncertainties} (historical : CheckedHistorical forcing chronology) :
+    Pinned hash source checked.declared.source ∧
+    (∃ document, Grammar.ByteDocument source document ∧ Grammar.Admissible limits source document ∧
+      historicalProjection? hash limits bits document = some historical.projection) ∧
+    historical.projection.agrees forcing.projection chronology.projection :=
+  ⟨checked.sourcePinned, decodeBytes_sound historical.original, historical.agrees⟩
+
 #print axioms Checked.source_meaning
 #print axioms Checked.measurement_requirement
 #print axioms Uncertainties.groups_preserve
@@ -1105,5 +1327,6 @@ theorem CheckedFossil.source_meaning {hash selected source request limits bits}
 #print axioms calibrationOffset_congr
 #print axioms CheckedCalibration.source_meaning
 #print axioms CheckedFossil.source_meaning
+#print axioms CheckedHistorical.source_meaning
 
 end GeoLean.Proof.ScientificChainSource
