@@ -52,6 +52,27 @@ theorem unique_original_solution {ι : Type*} [Fintype ι] [DecidableEq ι]
   GeoLean.MatrixBounds.unique_solution certificate.operator certificate.stabilityLower
     certificate.stabilityLower_positive certificate.symmetric certificate.dominant certificate.rhs
 
+/-- The checked stability and residual enclose the unique solution of the
+independently selected system around its selected candidate. -/
+theorem SolverCertificate.encloses_requested_original_solution {ι : Type*}
+    [Fintype ι] [DecidableEq ι] (certificate : SolverCertificate ι)
+    (operator : ι → ι → ℝ) (rhs candidate : ι → ℝ) (radius : ℝ)
+    (operator_matches : certificate.operator = operator)
+    (rhs_matches : certificate.rhs = rhs)
+    (candidate_matches : certificate.candidate = candidate)
+    (radius_covers : certificate.residualUpper / certificate.stabilityLower ≤ radius) :
+    ∃! solution, GeoLean.MatrixBounds.applyMatrix operator solution = rhs ∧
+      ∀ coordinate, |solution coordinate - candidate coordinate| ≤ radius := by
+  obtain ⟨solution, solves, unique⟩ := unique_original_solution certificate
+  refine ⟨solution, ⟨?_, ?_⟩, ?_⟩
+  · simpa only [operator_matches, rhs_matches] using solves
+  · intro coordinate
+    simpa only [candidate_matches] using
+      (coordinate_enclosure certificate solution solves coordinate).trans radius_covers
+  · intro other otherSolves
+    apply unique
+    simpa only [operator_matches, rhs_matches] using otherSolves.1
+
 def channelsResolved {ι : Type*} [Fintype ι] [DecidableEq ι]
     (certificate : SolverCertificate ι) : Prop :=
   ∀ channel, ∃ radius proof, certificate.channels channel = .bound radius proof
@@ -145,6 +166,7 @@ theorem CheckedSolverErrorBudget.sound {difference : ErrorChannel → ℝ}
 
 #print axioms coordinate_enclosure
 #print axioms unique_original_solution
+#print axioms SolverCertificate.encloses_requested_original_solution
 #print axioms unresolved_channel_prevents_total_resolution
 #print axioms SolverErrorEvidence.allowance_missing_iff
 #print axioms SolverErrorEvidence.zeroAllowance_sound
