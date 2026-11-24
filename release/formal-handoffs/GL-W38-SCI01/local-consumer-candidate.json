@@ -482,7 +482,7 @@
       }
     }
   },
-  "format": "geolean-w38-temporal-support-handoff/1",
+  "format": "geolean-scoped-consumer-candidate/1",
   "geolean_source_revision_and_proof_input": {
     "formal_audit_record": {
       "path": "release/formal-handoffs/GL-W38-SCI01/local-temporal-support-audit.json",
@@ -676,7 +676,8 @@
   "known_limits": [
     "The mean and point difference is conditional on the approved uniform averaging map, the supplied field and the stated loss evidence.",
     "The archive depth and rigid frame fixtures use their exact declared origins, parameter support and clocks.",
-    "This formal publication binds the archived checked inputs and GeoLean proof candidate. The consumer is responsible for a fresh replay on the independently selected installed candidate and all field approvals."
+    "This formal publication binds the archived checked inputs and GeoLean proof candidate. The consumer is responsible for a fresh replay on the independently selected installed candidate and all field approvals.",
+    "The listed handoff is open until the required original selection and installed correspondence are checked."
   ],
   "named_axiom_audit": {
     "fixture_replays": {
@@ -977,6 +978,13 @@
       "revision": "944afe4f6b00b1f1b5e901461353add0f1a34399",
       "sha256": "sha256:62c59ac1bb1393c4a88ec29a2ef56cb65605a54496230e4b11f1a0b0f9a31850"
     }
+  },
+  "status": "SCOPED_FORMAL_EVIDENCE_READY_HANDOFF_OPEN",
+  "superseded_completion_record": {
+    "path": "release/formal-handoffs/GL-W38-SCI01/temporal-support-handoff.json",
+    "reason": "The task needs same-candidate originals or installed correspondence beyond the retained local fixture.",
+    "revision": "be32d3dc9bf3cccb0c65cef19ba21f3cc35fa6f8",
+    "task": "GL-W38-SCI01-HANDOFF"
   },
   "task": "GL-W38-SCI01-HANDOFF",
   "upstream_handoffs": [
