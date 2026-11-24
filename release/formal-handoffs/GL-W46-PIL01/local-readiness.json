@@ -1,5 +1,5 @@
 {
-  "candidate_revision": "0d188e5422cf4e47016876ab149c3e900740e68e",
+  "candidate_revision": "4ce67946b557c6f919207b28939138b4880e5c11",
   "commands": {
     "build": "lake --no-cache --rehash --no-ansi build +GeoLean.Validation.PilotAssayCalibration",
     "negative": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/LatePilotAssayCalibration.olean tests/lean/accept/LatePilotAssayCalibration.lean",
@@ -49,6 +49,15 @@
     "revision": "0d188e5422cf4e47016876ab149c3e900740e68e"
   },
   "positive_fixture": {
+    "checked_fixture": {
+      "correction": "Use the decidable Option projection of the checked result. Original pins, accepted semantics and all method declarations are identical.",
+      "file": {
+        "bytes": 1966,
+        "path": "tests/lean/accept/OriginalPilotAssayCalibration.lean",
+        "sha256": "sha256:9b11f7ff6f719420bccee695114d8095157d03687e8d16e548c7866016adc5b6"
+      },
+      "revision": "4ce67946b557c6f919207b28939138b4880e5c11"
+    },
     "record": {
       "bytes": 3114,
       "path": "release/formal-handoffs/GL-W46-PIL01/local-positive-fixture.json",
@@ -56,6 +65,7 @@
     },
     "revision": "0c353847264770ed699e636cb0c595d620c90ff5"
   },
+  "prior_candidate_revision": "0d188e5422cf4e47016876ab149c3e900740e68e",
   "remaining": [
     "Authentically selected assay plan, independent lawful calibration and holdout result with specimen, timing, instrument and support provenance.",
     "Empirical applicability of the declared affine response and nondetect limit, signed quality flags and residual uncertainty over the actual sample.",
