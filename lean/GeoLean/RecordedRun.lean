@@ -1,6 +1,7 @@
 import GeoLean.TotalProcedure
 import GeoLean.RecordedRun.FixedCampaign
 import GeoLean.RecordedRun.ConfirmationWords
+import GeoLean.Statistics.SharedHistoryCoverage
 import Mathlib.Data.Rat.BigOperators
 
 open scoped BigOperators
@@ -19,6 +20,49 @@ theorem replay_accounts_for_each_scheduled_slot {original limits campaign}
   have valid := (FixedCampaign.replay_sound accepted).2
   exact ⟨FixedCampaign.declared_slot valid scheduled,
     fun _ present _ => FixedCampaign.bound_and_ordered valid present⟩
+
+open Statistics.SharedHistoryCoverage in
+/-- The original acquisition request and statistical publication are checked
+against the same procedure pin. The fitted design comes from the original
+procedure bytes. The host measures the pin and independently establishes the
+acquisition law used to transport the conditional coverage bound. -/
+theorem witnessed_coverage_matches_selected_acquisition {pins raw limits result}
+    (accepted : replayWitnessedStatistics pins raw limits = .ok result)
+    (acquisitionLaw : MeasureTheory.Measure (Words result.fitted.design))
+    (sameLaw : acquisitionLaw = law result.fitted.design.params.count)
+    (weight : ℝ) (a b : Target → ℝ)
+    (posterior : result.fitted.design.posterior.Contains weight)
+    (refs : ∀ j, (result.fitted.design.first j).Contains (a j) ∧
+      (result.fitted.design.second j).Contains (b j))
+    (retain : Words result.fitted.design → Fin result.fitted.design.params.count → Bool) :
+    (∃ request execution procedure publication,
+      Wire.Grammar.ByteDocument raw.witness.request request ∧
+      Wire.Grammar.Admissible limits raw.witness.request request ∧
+      ConfirmationWords.decodeRequest pins result.witness.witnessed.campaign request = some () ∧
+      Wire.Fields.decodeBytes some raw.execution limits = some execution ∧
+      Wire.Fields.decodeBytes some raw.procedure limits = some procedure ∧
+      decodeFittedDesign procedure = some result.fitted ∧
+      Wire.Grammar.ByteDocument raw.publication publication ∧
+      Wire.Grammar.Admissible limits raw.publication publication ∧
+      checkPublishedStatistics result.fitted.design result.counts execution pins.procedure
+        result.witness publication = some result.published) ∧
+    ConfirmationWords.Evidence pins raw.witness limits result.witness ∧
+    decodeConfirmationWords result.witness.words = some result.slots.val ∧
+    (result.published.coverage : ℝ) ≤ acquisitionLaw.real {words | ∀ j,
+      (report result.fitted.design (tally result.fitted.design words (retain words)) j).interval.Contains
+        (mix weight (a j) (b j))} := by
+  have checked := replayWitnessedStatistics_sound accepted
+  obtain ⟨⟨request, requestDocument, requestBound, requestChecked⟩, _, _⟩ :=
+    checked.witness.original_documents
+  obtain ⟨execution, procedure, _, executionRead, procedureRead, fittedRead, _, _, _, publicationRead⟩ :=
+    checked.sources
+  obtain ⟨publication, publicationDocument, publicationBound, publicationChecked⟩ :=
+    Wire.Fields.decodeBytes_sound publicationRead
+  refine ⟨⟨request, execution, procedure, publication, requestDocument, requestBound, requestChecked,
+    executionRead, procedureRead, fittedRead, publicationDocument, publicationBound, publicationChecked⟩,
+    checked.witness, checked.observed_tally.1, ?_⟩
+  rw [sameLaw]
+  exact checked.conditional_coverage weight a b posterior refs retain
 
 /-- Exact data retained for a mathematical report. Process chronology and origin
     are separate attestations, not fields that confer mathematical authority. -/
