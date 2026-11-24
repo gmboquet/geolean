@@ -1,0 +1,256 @@
+{
+  "format": "geolean-water-carbon-local-signed-support-statement-evidence/1",
+  "task": "GL-L-WATER-CARBON-CHANGE-38",
+  "status": "local_signed_shared_support_statement_kernel_checked",
+  "depends_on": [
+    "GL-L-WATER-CARBON-CHANGE-37"
+  ],
+  "base_revision": "fcaa7e1c0a376ab71e87789830fa5da267d52da5",
+  "predecessor": {
+    "path": "release/formal-handoffs/GL-L-WATER-CARBON/local-shared-support-originals.json",
+    "bytes": 8995,
+    "sha256": "sha256:e47809ae44b0fc127438b019b58dcbce32a2e1ebb94b8c43d91a25a12733ec63"
+  },
+  "scope": "Decode the exact host-selected shared_support statement in owned Lean and check its publication, proof request, graph, published approval, candidate and all seven original-backed SourceIndex pairs. The bound proposition retains the exact original bytes and the typed decoding of the selected support.",
+  "statement_wire": {
+    "format": "geolean-water-carbon-shared-support-statement/1",
+    "role": "shared_support",
+    "file": "claim-shared_support",
+    "declaration": "WaterCarbonSupportInput.checkedSharedSupport",
+    "context_fields": [
+      "publication_sha256",
+      "proof_request_sha256",
+      "link_graph_sha256",
+      "published_approval_sha256",
+      "candidate"
+    ],
+    "support_fields": [
+      "transferRequest",
+      "donorField",
+      "donorMesh",
+      "receiverMesh",
+      "overlapAreas",
+      "commonClock",
+      "receiverDeclaration"
+    ],
+    "support_value": "Each role carries the exact paired SHA-256 digest and byte length. The geometry is reconstructed by the host from measured meshes and matched to the archived geometry claim."
+  },
+  "sources": [
+    {
+      "path": "lean/GeoLean/Coupling/WaterCarbonSupportStatement.lean",
+      "bytes": 4506,
+      "sha256": "sha256:529b42cadda29adc4571de1cd6a81d3249ff6358dbd2ac648444249c5f5d41c6"
+    },
+    {
+      "path": "geolean/core/water_carbon_support_native.py",
+      "bytes": 5323,
+      "sha256": "sha256:98b70c539c29954d24a9a84ec55521e550e74d0396a112203b2d2227adeb6185"
+    },
+    {
+      "path": "geolean/core/water_carbon_shared_support.py",
+      "bytes": 17592,
+      "sha256": "sha256:9f9672c57bf22127f7612065690b018d9128eb44f743b19deeac4f7abf7acaab"
+    },
+    {
+      "path": "tools/replay_water_carbon_feedback.py",
+      "bytes": 5989,
+      "sha256": "sha256:4259bf7686b58f4ce1aaa2cae3b20472922d3b62c8afa7d9097e83e48910c66c"
+    },
+    {
+      "path": "tests/test_water_carbon_support_native.py",
+      "bytes": 3116,
+      "sha256": "sha256:6559f7f7f782508be21f9c5a5537cc113849cb605d95f44971b6ce8386199f98"
+    }
+  ],
+  "verification": {
+    "command": "python3 -B tools/replay_water_carbon_feedback.py --shared-support-only --signed-request HOST/request.json --bundle BUNDLE --environment-sha256 ENVIRONMENT_PIN --destination OUTPUT --seconds 240",
+    "preparation": "Use PYTHONPATH=tests:. and test_water_carbon_support_native._fixture(Path(HOST), bundle=Path(BUNDLE)); for the substituted index use changed_index=True, and for the foreign context use foreign_graph=True. Generate each output into a fresh location. The retained refusal observer copies the real audited compiler attempt before the failed run removes its unpublished staging directory.",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "proof_environment_sha256": "sha256:2bb01f7fc5b48bf2fedb25f6982ec685289f44aa87c607b61b62b2e8846c902b",
+    "method_axiom_audits": {
+      "GeoLean.Coupling.WaterCarbonSupportStatement.decideCorrespondence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Coupling.WaterCarbonSupportStatement.matches_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Coupling.WaterCarbonSupportStatement.matches_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "support_indices": {
+      "commonClock": {
+        "bytes": 662,
+        "digest": "sha256:ce80c08cdda43900d69c8f688255433d0ecb586f158e64f247ad66aefa4cf388"
+      },
+      "donorField": {
+        "bytes": 416,
+        "digest": "sha256:42d2e9cf4cfad13704d72c23943c1b1dd2f3a0f7ff0d5bedf777972735447de6"
+      },
+      "donorMesh": {
+        "bytes": 405,
+        "digest": "sha256:7a6a589ed4befe1699fceaee2e3c8c2c6a67ee367d8fcc4c4dfe59497ce6832a"
+      },
+      "overlapAreas": {
+        "bytes": 628,
+        "digest": "sha256:5c84c03318a4ea5d539e015f51b1628e26f9d0b62dd98ba1dfc0fca92eda31b2"
+      },
+      "receiverDeclaration": {
+        "bytes": 879,
+        "digest": "sha256:4a4beb145fba88e6c9c2dc1f5c4415a026dc4b47d3fa7c22a54d229d1bf45931"
+      },
+      "receiverMesh": {
+        "bytes": 462,
+        "digest": "sha256:ef1ce45881781283330d61c50d0bfac52d267202a22594ab3e9a3d066046ef15"
+      },
+      "transferRequest": {
+        "bytes": 314,
+        "digest": "sha256:15f72f657fd7c99633324916d783b4dc5811e1111be73160bed8f9b4f8356544"
+      }
+    },
+    "positive": {
+      "request_sha256": "sha256:e7cde31be0f36fa7918104c101d38ef1665cd9160a0fdaf47b4847efe59bfb13",
+      "statement_sha256": "sha256:59772f344a61beb68673379639a6f3b1d00303364bbe6d42866232f03b61b02d",
+      "publication_sha256": "sha256:079ea66bc671a554a0d3550d5702450aae55f67222c7045071a86d761acf007f",
+      "proof_source_sha256": "sha256:1c88fdad7341c007591d7b9eb6cebfcaa55ba17f1324d9ba6264b2068f85a2d5",
+      "proof_object_sha256": "sha256:b14a6324ba0550302fa00fd04603b123dcb8951b0a02660c9572e42d96227eb4",
+      "compiler_execution_sha256": "sha256:34b436d22de88361daa605b92667904a633e068dbeab13582ceef48c6c5848d2",
+      "input_audit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "kernel_diagnostic": "GEOLEAN_WATER_CARBON_SUPPORT=MATCHED",
+      "cli_log_sha256": "sha256:dc41df570e7247f076e0953408b81f71996a18349058aef09682c6b4ecdc3135",
+      "published": true
+    },
+    "substituted_receiver_index": {
+      "request_sha256": "sha256:2d4ad75d18ac9a0a0432752bb543b1ffc5ce93ca0236a592fc94b6d5b401bc9e",
+      "statement_sha256": "sha256:8dc5a5924c6a99064a824f8025a438c7017a85fb9e3b1dc19e9d3d764ceff0ef",
+      "publication_sha256": "sha256:079ea66bc671a554a0d3550d5702450aae55f67222c7045071a86d761acf007f",
+      "proof_source_sha256": "sha256:1c88fdad7341c007591d7b9eb6cebfcaa55ba17f1324d9ba6264b2068f85a2d5",
+      "proof_object_sha256": "sha256:e407ba70c31007571b1df04296a040f0b39683e0c7e129551adffb07fd6a088e",
+      "compiler_execution_sha256": "sha256:f28a0eb958da18e7c53e54d5677adc47557630765e7b6ec81ddc07cadadbe09e",
+      "input_audit": {
+        "printed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true
+      },
+      "kernel_diagnostic": "GEOLEAN_WATER_CARBON_SUPPORT=REFUSED",
+      "cli_log_sha256": "sha256:83038a355ae9be793b8aab5d57a5f0ebcb2b6a2fd5b927e1715d0e479b06e2ee",
+      "published": false
+    },
+    "foreign_graph": {
+      "request_sha256": "sha256:4b92164b4d1f1acb0fe7c8533047d2a2117d192e90d3b7ac8b40024d114ddb1c",
+      "statement_sha256": "sha256:6ddeb77d8b4670888f0254440b0ad23f454e32ce87d9a61a4f44eed93eeb9943",
+      "cli_log_sha256": "sha256:83038a355ae9be793b8aab5d57a5f0ebcb2b6a2fd5b927e1715d0e479b06e2ee",
+      "diagnostic": "WATER_CARBON_SIGNED_SUPPORT_STATEMENT",
+      "published": false
+    },
+    "evidence_archive": {
+      "path": "release/formal-handoffs/GL-L-WATER-CARBON/shared-support-statement-native-evidence.tar.gz",
+      "bytes": 101513,
+      "sha256": "sha256:5f7f9fe71f4f12040b45193d873ab7fb4c9bd90e7855c6df53530c2dabd424ee",
+      "members": [
+        "approved/claim-controlled_feedback",
+        "approved/claim-shared_support",
+        "approved/claim-shared_uncertainty",
+        "approved/claim-signed_nominal_conservation",
+        "approved/publication/objects/07486920ad7569585af29d609294295e936d8d8f7b06edf3696b3a9ac0f3775e",
+        "approved/publication/objects/0b4bcd42c4c6ec9900e7dfc5e19d5c305d29d9b16f831fff4a579cbeb3d2b96a",
+        "approved/publication/objects/1149dc23b3c10c83e73fa55bdeb8a2b971d4b1be5b3428d8200e1077996effc3",
+        "approved/publication/objects/15f72f657fd7c99633324916d783b4dc5811e1111be73160bed8f9b4f8356544",
+        "approved/publication/objects/23b3c2890f1c13caca021311516577a1101e668d1df930773c7fd0d3b5967074",
+        "approved/publication/objects/25bf12b8c015fdca851a02b1fe4d3f6b2c8f615e9789a9d158aa44ffbcc804b0",
+        "approved/publication/objects/2a721c382ed49cbffea9b45e14fb6bf212eb949bc4d6b594e97fa5178217a9d6",
+        "approved/publication/objects/41da134fc4860987e7bca3f601c8b04bca22042d3fbe7484a0469ac19578ac8f",
+        "approved/publication/objects/42d2e9cf4cfad13704d72c23943c1b1dd2f3a0f7ff0d5bedf777972735447de6",
+        "approved/publication/objects/4a4beb145fba88e6c9c2dc1f5c4415a026dc4b47d3fa7c22a54d229d1bf45931",
+        "approved/publication/objects/512b7d5a9488804526a2c76f4fa7c18b6569748551184c7fc467d2724b7af847",
+        "approved/publication/objects/6399838d624efca191747cfd74699acb858537c45b5bd842cd85cfc3f1bfdf1d",
+        "approved/publication/objects/6780a9de1f5208618fbf11d26ce293247fe65b6cf2406ed712eaa7b2134e6b48",
+        "approved/publication/objects/7a6a589ed4befe1699fceaee2e3c8c2c6a67ee367d8fcc4c4dfe59497ce6832a",
+        "approved/publication/objects/7deb7c494c06ca48350b1e646eff432a74914de1cc813e251a2121ee52296c64",
+        "approved/publication/objects/7e882f662622fabc66c91ebcefc18f2611bbc9012b4def4d7f1d7671c8abce5a",
+        "approved/publication/objects/80ad563b87b2e2e49b5e0e999e7de1de0159f9939bb85761d710c7ef64246e9a",
+        "approved/publication/objects/8761c11f703e6a2ed7a03fcbb6cd2816107efc69521740ba9a987abd9981d24e",
+        "approved/publication/objects/8b8573f14dd121338ca720b5976f653a66edc1072207691f12757b672ec55ceb",
+        "approved/publication/objects/8c0d73b99420186b73d8f2fb6bce350826bcd1442d0a1bd41be56319e776943e",
+        "approved/publication/objects/8da9d9a9eb3e440aa3c9e7bbb747ea9bdfb42045e7369ecd151c56349e73f5b9",
+        "approved/publication/objects/911bee9516370a34230af289ffa3d9b1664a3084dfe0224da6a1d5ba7a463391",
+        "approved/publication/objects/bb58f9e69ef54aa188ed245dbcafc9cbb217cff2c3d7426b48b1616b7b582322",
+        "approved/publication/objects/c16e94cf39555bdde606043246f4df865875587bf0d55431f29eea03ce3cd3a6",
+        "approved/publication/objects/c3c70f7c443167489c3516c65b12b147d003023ce1a053ef9b41e29e8d11e97c",
+        "approved/publication/objects/ce80c08cdda43900d69c8f688255433d0ecb586f158e64f247ad66aefa4cf388",
+        "approved/publication/objects/d9848324cf7c8dc4566a07a550b05b4bfac22716c9d63646d1359c75e14886ef",
+        "approved/publication/objects/ef1ce45881781283330d61c50d0bfac52d267202a22594ab3e9a3d066046ef15",
+        "approved/publication/objects/ef42e1be0a6203b1e38537c11607db9d25fb152c30b1f82fc4232d2922f045d2",
+        "approved/publication/objects/f4cd57b760ef9895410c8942e846dd488ed70fc19e1aaf7339028b20538755d0",
+        "approved/publication/objects/fcceeb20d4abdf9add3a6b1c8c9ad607c88707d3ba8055aadee7f84d4b2c2407",
+        "approved/publication/objects/fcfff1b3da8ee8a6e205cdd983639e6ca5e46989b3698c3802186d58f2e0f9c6",
+        "approved/publication/water-carbon-originals.json",
+        "approved/request.json",
+        "approved-output/Proof.lean",
+        "approved-output/Proof.olean",
+        "approved-output/claim-shared_support",
+        "approved-output/compiler-executions.json",
+        "approved-output/receipt.json",
+        "approved-output/support-geometry.json",
+        "approved.log",
+        "changed-index/claim-shared_support",
+        "changed-index/request.json",
+        "changed-index-attempt/Proof.lean",
+        "changed-index-attempt/Proof.olean",
+        "changed-index-attempt/claim-shared_support",
+        "changed-index-attempt/compiler-executions.json",
+        "changed-index-attempt/kernel-attempt.json",
+        "changed-index.log",
+        "foreign-graph/claim-shared_support",
+        "foreign-graph/request.json",
+        "foreign-graph.log",
+        "observe_refusal.py"
+      ]
+    },
+    "python_regression": {
+      "command": "python3 -B -m unittest discover -s tests -p 'test_water_carbon*'",
+      "passed": 41
+    },
+    "plan_check": "python3 -B tools/work_plan.py check"
+  },
+  "remaining": [
+    {
+      "task": "GL-L-WATER-CARBON-CHANGE-39",
+      "depends_on": [
+        "GL-L-WATER-CARBON-CHANGE-38"
+      ],
+      "action": "Prepare the nominal-conservation geometry from the same measured support. Extend the exact tetrahedral overlap to intersect with each selected clock slab and emit per-slab donor, receiver and overlap area-time, with per-slab coverage and exact recovery of the full-window totals. Use a rational prism with an interior cut and a tapered geometry control. Preserve per-slab identities and report cases without a common fixed weight factorization before applying the prefix theorem."
+    },
+    "The checked scope is original-byte support correspondence for a synthetic publication. Signed nominal conservation, shared uncertainty, the combined signed replay, exact release environment correspondence, and adopted field inputs remain open."
+  ]
+}
