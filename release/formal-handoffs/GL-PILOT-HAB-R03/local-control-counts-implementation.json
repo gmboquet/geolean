@@ -1,0 +1,72 @@
+{
+  "dependency_candidate_revision": "9e9f31ac24bfd27680653f880e81951dca0f7560",
+  "format": "geolean-local-hab-r03-control-counts-implementation/1",
+  "next": "Replay six unitless synthetic controls with separate observed and ambiguous contributions, then understate one reported possible count without changing any readings.",
+  "proof_object": {
+    "artifact": "ControlCounts.olean",
+    "bytes": 736720,
+    "module": "GeoLean.HAB.R03.ControlCounts",
+    "sha256": "sha256:3698e0808dbc2096bee3aba9e7ca17545895986939e86de187d901f2990e8275"
+  },
+  "reused_band_source": {
+    "bytes": 7756,
+    "path": "lean/GeoLean/Coupling/ReactionConstitutiveBalance.lean",
+    "sha256": "sha256:7f64804367a9ba43e6ab9f253b539de9d1c0c0424e84e14e4770c28638b64ce1"
+  },
+  "scope": {
+    "bytes": 2736,
+    "path": "release/formal-handoffs/GL-PILOT-HAB-R03/local-control-counts-scope.json",
+    "sha256": "sha256:077a6d33e07f92b2324910a23e81d136b8b14aa866610c59e209e2f06934583e"
+  },
+  "scope_result": "The checker retains the exact roster, distinct channel intervals and missing cases. Every joint label completion allowed by the paired observations has a cell count between the certain count and the possible count over the full registered roster.",
+  "selected_origin_type_source": {
+    "bytes": 86502,
+    "path": "lean/GeoLean/General/ScientificTypes.lean",
+    "sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+  },
+  "source": {
+    "bytes": 7813,
+    "path": "lean/GeoLean/HAB/R03/ControlCounts.lean",
+    "sha256": "sha256:97a561ed58b28fe2e4b78c0e25cf157e7157e1af847eb6c3d90ce204c4ec01da"
+  },
+  "task": "GL-PILOT-HAB-R03-CHANGE-01",
+  "verification": {
+    "command": "lake --no-cache --rehash --no-ansi build +GeoLean.HAB.R03.ControlCounts",
+    "environment": {
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+      "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+      "toolchain": "leanprover/lean4:v4.24.0"
+    },
+    "exit_code": 0,
+    "log": {
+      "artifact": "build.log",
+      "bytes": 45643,
+      "sha256": "sha256:4def512ffcc3d2c3eae5d4bb2cdc078ec14ff3d0a8e0a161b2eb4f8aaf1e3c6c"
+    },
+    "named_axioms": {
+      "GeoLean.HAB.R03.ControlCounts.Checked.cell_count_enclosed": [
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.HAB.R03.ControlCounts.Completion.enclosed": [
+        "propext"
+      ],
+      "GeoLean.HAB.R03.ControlCounts.Reading.canMatch_contains": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.HAB.R03.ControlCounts.Row.physical_pair_possible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.HAB.R03.ControlCounts.check_accepts": [
+        "propext"
+      ]
+    }
+  }
+}
