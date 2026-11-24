@@ -1,0 +1,57 @@
+{
+  "control": {
+    "bytes": 439,
+    "path": "tests/fixtures/extraction_dewatering/foreign-receipt-v1.json",
+    "sha256": "sha256:f811a4cf1ccdc911f86655290104c2475576ef4b14cf83a56182a429d13c7434"
+  },
+  "expected": {
+    "accepted": false,
+    "changed_handoff_residual_m3": 1,
+    "changed_receiver_receipt_m3": 6,
+    "changed_receiver_residual_m3": 1,
+    "expected_receiver_receipt_m3": 5,
+    "unchanged_combined_external_residual_m3": 0,
+    "unchanged_site_residual_m3": 0
+  },
+  "format": "geolean-local-extraction-dewatering-negative-fixture/1",
+  "originals": {
+    "bytes": 2238,
+    "path": "tests/fixtures/extraction_dewatering/finite-window-v1.json",
+    "sha256": "sha256:b2bde4cbaeee9d00b1d8f378ff215122dd29edcf8bb35269586777efd048f8d8"
+  },
+  "proof": {
+    "exit_code": 0,
+    "log": {
+      "artifact": "fixture-negative.log",
+      "bytes": 233,
+      "sha256": "sha256:5eb213b604918d0e49e967a4b483965df9e18b588c5ea7111b6784a768d31ff9"
+    },
+    "named_axioms": {
+      "GeoLean.ExtractionDewateringFixture.external_balance_retains_local_failure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.ExtractionDewateringFixture.one_changed_receipt_refused": [
+        "propext"
+      ]
+    },
+    "object": {
+      "artifact": "ExtractionDewateringNegative.olean",
+      "bytes": 62104,
+      "sha256": "sha256:73824afe2314ad8dfc73bf7dd7240aa32467246957d87fdc5ff1bc53d2c7d4ae"
+    }
+  },
+  "proof_fixture": {
+    "bytes": 849,
+    "path": "tests/lean/support/extraction_dewatering/ExtractionDewateringNegative.lean",
+    "sha256": "sha256:33a50b9f21ed7c6d8405ae724741892af0d446d95e04b2ffe964e422b6c694ef"
+  },
+  "scope": {
+    "bytes": 3421,
+    "path": "release/formal-handoffs/GL-L-EXTRACTION-WATER/local-dewatering-scope.json",
+    "sha256": "sha256:b5ea16e005c0b8bbfe0e0fef24302c1fe386083358eca4c7e2701bf21bd2637c"
+  },
+  "scope_note": "Only the submitted changed receiver receipt amount is replaced. The original selected candidate, directed support, intake, source production, site stock, other inflows and the rest of the receiver ledger are inherited from the base fixture.",
+  "task": "GL-L-EXTRACTION-WATER-FIXTURE-NEGATIVE"
+}
