@@ -157,5 +157,115 @@
       "file": "tests/lean/accept/OriginalParserResult.lean",
       "subgoal": "Construct an independent HostModule for a fixed language 1.0 module containing CRLF, a UTF-8 comment and a grouped let expression. Derive the public declaration and expression spans by counting original bytes. Check that the returned native result projects to that exact HostModule and satisfies Admissible for the original byte list."
     }
+  },
+  "positive_fixture": {
+    "task": "GL-W39-LANG01-FIXTURE-POSITIVE",
+    "depends_on": [
+      "GL-W39-LANG01-SCOPE"
+    ],
+    "fixture": "tests/lean/accept/OriginalParserResult.lean",
+    "proof_revision": "c82f105fcee324c6c10baa0d735d2cb743760945",
+    "original": {
+      "scope": "Fixed development source embedded in the Lean fixture. Candidate source, host AST, limits and deployment are separate inputs.",
+      "source_edition": "1.0",
+      "module": "parser.fixture",
+      "module_version": "1",
+      "bytes": 89,
+      "sha256": "sha256:b7449c88829952b6f26c83e80355541ab80561435dd9f5b1ce81701609eb1f58",
+      "span_order": [
+        "start_byte",
+        "end_byte_exclusive",
+        "one_based_line",
+        "one_based_scalar_column"
+      ],
+      "expected_spans": {
+        "language_edition": [
+          9,
+          14,
+          1,
+          10
+        ],
+        "module_name": [
+          24,
+          38,
+          2,
+          8
+        ],
+        "module_version": [
+          47,
+          50,
+          2,
+          31
+        ],
+        "let_declaration": [
+          67,
+          87,
+          4,
+          1
+        ],
+        "grouped_expression": [
+          79,
+          86,
+          4,
+          13
+        ],
+        "inner_binary": [
+          80,
+          85,
+          4,
+          14
+        ],
+        "left_literal": [
+          80,
+          81,
+          4,
+          14
+        ],
+        "right_literal": [
+          84,
+          85,
+          4,
+          18
+        ]
+      }
+    },
+    "expected": "The checked parser returns the independently constructed native AST with both the full group and inner addition. The exact host projection retains the group span on the addition and the two original literal spans. The same native AST satisfies the grammar, source-span and resource relations under the selected limits.",
+    "verification": {
+      "command": "LEAN_PATH=VERIFIED_OLEANS:PINNED_IMPORTS PINNED_LEAN -j 1 --tstack=65536 -M 24576 --root=tests/lean/accept -o PRIVATE_OUTPUT/OriginalParserResult.olean tests/lean/accept/OriginalParserResult.lean",
+      "actual_result": "Lean accepted both fixture theorems. All nine imported GeoLean sources and objects match the preceding proof record.",
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "compiler_flags": [
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "24576"
+      ],
+      "diagnostics_sha256": "sha256:f04c9af9c4f52fccad336709165bd74ad6a0ada28ae9014f631dc8910a25399a",
+      "fixture_object_sha256": "sha256:a089ca25852680e9fb98754dceec90abc324e48b170be893d6734d166117950a",
+      "fixture_sha256": "sha256:fd69f7e867e11ac42c27cafc2099d63eb44fe08c05f7a2d70380402557c80f7d",
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "named_axiom_audit": {
+        "GeoLean.OriginalParserResultFixture.exact_module_returned": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.OriginalParserResultFixture.exact_original_admitted": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "parser_soundness_object_sha256": "sha256:db9218a7ce19897948e74c7d473c4032c88b6f165fa3a0176c66462bc78a1b00"
+    },
+    "next": {
+      "task": "GL-W39-LANG01-FIXTURE-NEGATIVE",
+      "subgoal": "Keep the original 89 bytes, limits, versions and all AST data except the host let-declaration column. Change that one field from 1 to 2 and prove checked host admission returns none while the original bytes still parse."
+    }
   }
 }
