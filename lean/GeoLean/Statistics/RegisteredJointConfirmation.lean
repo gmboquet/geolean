@@ -645,6 +645,28 @@ theorem OriginalEvidence.coverage {pins raw limits result}
   ⟨RegisteredJointConfirmation.coverage result.registration.science checked.valid.1 θ u v post refA refB,
     checked.campaigns.covers checked.valid.1 θ u v post refA refB⟩
 
+/-- An accepted tape replay gives the modeled four-target warrant and
+preserves the frozen campaign roster and credited success count. -/
+theorem replayOriginals_joint_warrant {pins raw limits result}
+    (accepted : replayOriginals pins raw limits = .ok result)
+    (θ : ℝ) (u v : Target → ℝ)
+    (post : (result.registration.science.posterior.1 : ℝ) ≤ θ ∧ θ ≤ (result.registration.science.posterior.2 : ℝ))
+    (refA : ∀ i, ((result.registration.science.gradual.reference i).1 : ℝ) ≤ u i ∧
+      u i ≤ ((result.registration.science.gradual.reference i).2 : ℝ))
+    (refB : ∀ i, ((result.registration.science.pulsed.reference i).1 : ℝ) ≤ v i ∧
+      v i ≤ ((result.registration.science.pulsed.reference i).2 : ℝ)) :
+    (19/20 ≤ 1 - tapeExpect (miss (CoversAll result.registration.science θ u v)) 256 0 0) ∧
+    result.report.campaigns.length = campaignNames.length ∧
+    result.report.successful = result.report.campaigns.countP Campaign.success ∧
+    List.Forall₂ (fun (entry : String × ℕ) campaign => campaign.gradual = gradualCount raw.tape entry.2 ∧
+      (campaign.success = true → CoversAll result.registration.science θ u v (gradualCount raw.tape entry.2)))
+      campaignNames.zipIdx result.report.campaigns := by
+  have checked := replayOriginals_sound accepted
+  have ⟨bound, containment⟩ := checked.coverage θ u v post refA refB
+  have roster : result.report.campaigns.length = campaignNames.length := by
+    simpa using checked.campaigns.campaigns.length_eq.symm
+  exact ⟨bound, roster, checked.campaigns.successCount, containment⟩
+
 #print axioms registration_sound
 #print axioms Registration.Valid.disjoint
 #print axioms fitting_sound
@@ -658,6 +680,7 @@ theorem OriginalEvidence.coverage {pins raw limits result}
 #print axioms CampaignEvidence.covers
 #print axioms ReportEvidence.covers
 #print axioms replayOriginals_sound
+#print axioms replayOriginals_joint_warrant
 #print axioms OriginalEvidence.coverage
 
 end GeoLean.Statistics.RegisteredJointConfirmation
