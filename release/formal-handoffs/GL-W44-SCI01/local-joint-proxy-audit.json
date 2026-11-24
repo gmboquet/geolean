@@ -1,0 +1,442 @@
+{
+  "candidate_revision": "7b20cb641130d7c93e12ecabe2ddfb51ebe08a97",
+  "depends_on": [
+    "GL-W44-SCI01-REPLAY-POSITIVE",
+    "GL-W44-SCI01-REPLAY-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "exact_propositions": {
+    "actual_late_reference_miss": {
+      "checked_statement": "GeoLean.JointProxyStudyFixture.original_late_draw_misses_the_selected_projection : 1 \u2208\n  GeoLean.JointProxyStudyFixture.meaning\u271d.issuedFailure GeoLean.JointProxyStudyFixture.choose\u271d",
+      "declaration": "GeoLean.JointProxyStudyFixture.original_late_draw_misses_the_selected_projection"
+    },
+    "bounded_affine_projection": {
+      "checked_statement": "@GeoLean.Statistics.JointProxyInference.Transfer.project_sound : \u2200\n  {transfer : GeoLean.Statistics.JointProxyInference.Transfer}\n  {reading : GeoLean.Statistics.JointProxyInference.Reading} {age raw : \u211d},\n  transfer.window.Contains age \u2192\n    reading.Contains raw \u2192\n      |raw - transfer.signal age| \u2264 \u2191transfer.radius \u2192 (transfer.project reading).Contains (transfer.signal age)",
+      "declaration": "GeoLean.Statistics.JointProxyInference.Transfer.project_sound"
+    },
+    "model_only_missing_projection": {
+      "checked_statement": "GeoLean.JointProxyMissingReadingNegativeFixture.missing_reading_retains_affine_age_image : \u2200\n  (transfer : GeoLean.Statistics.JointProxyInference.Transfer),\n  transfer.project GeoLean.Statistics.JointProxyInference.Reading.missing =\n    GeoLean.Statistics.JointProxyInference.Projection.closed transfer.ageImage",
+      "declaration": "GeoLean.JointProxyMissingReadingNegativeFixture.missing_reading_retains_affine_age_image"
+    },
+    "narrowed_band_excluded": {
+      "checked_statement": "GeoLean.JointProxyMissingReadingNegativeFixture.original_missing_reading_excludes_narrowed_band : GeoLean.JointProxyMissingReadingNegativeFixture.referenceTransfer\u271d.project\n    GeoLean.Statistics.JointProxyInference.Reading.missing \u2260\n  GeoLean.Statistics.JointProxyInference.Projection.closed { lower := 0, upper := 1 / 2 }",
+      "declaration": "GeoLean.JointProxyMissingReadingNegativeFixture.original_missing_reading_excludes_narrowed_band"
+    },
+    "original_conditional_risk": {
+      "checked_statement": "@GeoLean.Statistics.JointProxyStudySource.OriginalCertificate.conditional_selection_bound : \u2200\n  {requestBytes reportBytes : List UInt8} {limits : GeoLean.Wire.Limits}\n  (certificate : GeoLean.Statistics.JointProxyStudySource.OriginalCertificate requestBytes reportBytes limits)\n  {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9]\n  (meaning : GeoLean.Statistics.JointProxyInference.Interpretation \u03a9 certificate.selected)\n  (choice : \u03a9 \u2192 Option (GeoLean.Statistics.JointProxyInference.SelectedUse certificate.selected)),\n  GeoLean.Statistics.Risk.Bound meaning.jointRisk.law (meaning.issuedFailure choice)\n    \u2191certificate.report.conditionalRiskUpper",
+      "declaration": "GeoLean.Statistics.JointProxyStudySource.OriginalCertificate.conditional_selection_bound"
+    },
+    "retained_incompatibility": {
+      "checked_statement": "GeoLean.JointProxyStudyFixture.conflict_retains_empty_result : Option.map\n    GeoLean.Statistics.JointProxyStudySource.ResultRow.projection\n    GeoLean.JointProxyStudyFixture.checkedConflict\u271d.report.projections.head? =\n  some GeoLean.Statistics.JointProxyInference.Projection.empty",
+      "declaration": "GeoLean.JointProxyStudyFixture.conflict_retains_empty_result"
+    },
+    "same_physical_unit": {
+      "checked_statement": "@GeoLean.Statistics.JointProxyInference.Roster.same_archive_or_specimen_same_unit : \u2200\n  {selected : GeoLean.Statistics.JointProxyInference.Roster},\n  selected.Valid \u2192\n    \u2200 {first second : GeoLean.Statistics.JointProxyInference.Product},\n      first \u2208 selected.protectedProducts \u2192\n        second \u2208 selected.protectedProducts \u2192\n          first.lineage.origin.SamePhysical second.lineage.origin \u2192 first.unit = second.unit",
+      "declaration": "GeoLean.Statistics.JointProxyInference.Roster.same_archive_or_specimen_same_unit"
+    },
+    "selected_reference_risk": {
+      "checked_statement": "GeoLean.JointProxyStudyFixture.original_adaptive_projection_risk : GeoLean.Statistics.UniformUnit.law.real\n    (GeoLean.JointProxyStudyFixture.meaning\u271d.issuedFailure GeoLean.JointProxyStudyFixture.choose\u271d) \u2264\n  3 / 10",
+      "declaration": "GeoLean.JointProxyStudyFixture.original_adaptive_projection_risk"
+    },
+    "shared_age_and_distinct_information": {
+      "checked_statement": "GeoLean.JointProxyStudyFixture.originals_share_age_but_have_distinct_information : (\u2200 (draw : \u2191unitInterval),\n    GeoLean.JointProxyStudyFixture.world\u271d.age GeoLean.JointProxyStudyFixture.row1\u271d draw =\n      GeoLean.JointProxyStudyFixture.world\u271d\u00b9.age GeoLean.JointProxyStudyFixture.row2\u271d draw) \u2227\n  GeoLean.JointProxyStudyFixture.checked\u271d.report.enrolledUnits = 2 \u2227\n    GeoLean.JointProxyStudyFixture.checked\u271d\u00b9.report.informativeUnits = 1",
+      "declaration": "GeoLean.JointProxyStudyFixture.originals_share_age_but_have_distinct_information"
+    },
+    "shared_model_observations": {
+      "checked_statement": "@GeoLean.Statistics.JointProxyInference.SharedWorld.Admitted.signal_enclosed : \u2200 {\u03a9 : Type u_1}\n  {world : GeoLean.Statistics.JointProxyInference.SharedWorld \u03a9} {row : GeoLean.Statistics.JointProxyInference.Row}\n  {\u03c9 : \u03a9}, world.Admitted row \u03c9 \u2192 row.projection.Contains (world.signal row \u03c9)",
+      "declaration": "GeoLean.Statistics.JointProxyInference.SharedWorld.Admitted.signal_enclosed"
+    }
+  },
+  "format": "geolean-joint-proxy-audit/1",
+  "imports": {
+    "external_bundle_matches": 3236,
+    "external_count": 3236,
+    "external_inventory_sha256": "sha256:5ea0094392b9b4cbe5560cc1023cec1490e6ab1139bbe663f4e67625d69c810a",
+    "owned_count": 42,
+    "owned_inventory_sha256": "sha256:d5fe82dd19d1c15f093aa74c4636743e6c80e5bf5859d5644a6f6a879286c4e3",
+    "owned_rebuilt_count": 2
+  },
+  "negative_pair": {
+    "changed_report": {
+      "bytes": 10243,
+      "path": "tests/fixtures/joint_proxy_study/shared-report-missing-band-narrowed.json",
+      "sha256": "sha256:3f583625b26794db98bcf5d49f52f9e6fbdb49fbc23f85a62c2f1927a9810223"
+    },
+    "field_change": {
+      "original": "-1/2",
+      "path": "/projections/2/projection/lower",
+      "replacement": "0/1"
+    },
+    "original_report": {
+      "bytes": 10244,
+      "path": "tests/fixtures/joint_proxy_study/shared-report.json",
+      "sha256": "sha256:c40bed2e2694f37d028e3d61ecaa740c8dae7078fb55c440c6a96e015b9edf52"
+    },
+    "request_after": {
+      "bytes": 8925,
+      "path": "tests/fixtures/joint_proxy_study/shared-request.json",
+      "sha256": "sha256:26f032367b74a033901addd573fbf74b32a0920ffd5c5ea4e681815f48dba569"
+    },
+    "request_before": {
+      "bytes": 8925,
+      "path": "tests/fixtures/joint_proxy_study/shared-request.json",
+      "sha256": "sha256:26f032367b74a033901addd573fbf74b32a0920ffd5c5ea4e681815f48dba569"
+    }
+  },
+  "negative_replay": {
+    "bytes": 4252,
+    "path": "release/formal-handoffs/GL-W44-SCI01/local-negative-replay.json",
+    "sha256": "sha256:fc0257e516841766ebf5b287b61abe222825fa6b08668a1545fffd4a42479371"
+  },
+  "next_handoff": {
+    "missing_compatible_upstream": "GL-W38-A01-HANDOFF",
+    "record": {
+      "bytes": 167895,
+      "path": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+      "sha256": "sha256:46d35b61bad0e14c5fc21a50424c127537d1fb2a2514855894b0f8e49891d9b5"
+    },
+    "status": "open",
+    "task": "GL-W44-SCI01-HANDOFF"
+  },
+  "original_projection_results": {
+    "conflict": {
+      "conditional_shared_model_risk": "3/10",
+      "enrolled_units": 2,
+      "informative_units": 1,
+      "issued": null,
+      "projections": [
+        {
+          "affine_age_image": [
+            "0",
+            "2"
+          ],
+          "observation_form": "point",
+          "product": {
+            "bytes": 1055,
+            "sha256": "sha256:10440ecbb374faf97e37b4d0a60a32f1c67da82d23aee2dc8227d816707e629a"
+          },
+          "projection": "empty",
+          "widening_radius": "1/8"
+        },
+        {
+          "affine_age_image": [
+            "1/20",
+            "1"
+          ],
+          "observation_form": "at_most",
+          "product": {
+            "bytes": 1055,
+            "sha256": "sha256:d0d6254d77fc5a73edb94584e47fdb0528124b16d1a87cc54d24946437e7929c"
+          },
+          "projection": [
+            "1/20",
+            "149/160"
+          ],
+          "widening_radius": "1/8"
+        },
+        {
+          "affine_age_image": [
+            "-1/2",
+            "1/2"
+          ],
+          "observation_form": "missing",
+          "product": {
+            "bytes": 1055,
+            "sha256": "sha256:b8cc10cc9808b5a404168addd8523ca860b1c1b1938adfdb0654c40fa2827ed8"
+          },
+          "projection": [
+            "-1/2",
+            "1/2"
+          ],
+          "widening_radius": "1/8"
+        }
+      ],
+      "report": {
+        "bytes": 10098,
+        "path": "tests/fixtures/joint_proxy_study/conflict-report.json",
+        "sha256": "sha256:5ec1a70ccbd46aa40157d715e58d2aae41e281f2826420f694823963e354ab92"
+      },
+      "request": {
+        "bytes": 8896,
+        "path": "tests/fixtures/joint_proxy_study/conflict-request.json",
+        "sha256": "sha256:8e3cd8a3ba9ca719f063b965fdb0b434a66931b9cbe760dba9a1a71e49f63019"
+      }
+    },
+    "shared": {
+      "conditional_shared_model_risk": "3/10",
+      "enrolled_units": 2,
+      "informative_units": 1,
+      "issued": {
+        "bytes": 160,
+        "sha256": "sha256:0778c62ec9d0e3a3977b36d4361906b44c04c43a98362ac0da0a05158f4c4b12"
+      },
+      "projections": [
+        {
+          "affine_age_image": [
+            "0",
+            "2"
+          ],
+          "observation_form": "range",
+          "product": {
+            "bytes": 1055,
+            "sha256": "sha256:10440ecbb374faf97e37b4d0a60a32f1c67da82d23aee2dc8227d816707e629a"
+          },
+          "projection": [
+            "21/800",
+            "2"
+          ],
+          "widening_radius": "1/8"
+        },
+        {
+          "affine_age_image": [
+            "1/20",
+            "1"
+          ],
+          "observation_form": "at_most",
+          "product": {
+            "bytes": 1055,
+            "sha256": "sha256:d0d6254d77fc5a73edb94584e47fdb0528124b16d1a87cc54d24946437e7929c"
+          },
+          "projection": [
+            "1/20",
+            "149/160"
+          ],
+          "widening_radius": "1/8"
+        },
+        {
+          "affine_age_image": [
+            "-1/2",
+            "1/2"
+          ],
+          "observation_form": "missing",
+          "product": {
+            "bytes": 1055,
+            "sha256": "sha256:b8cc10cc9808b5a404168addd8523ca860b1c1b1938adfdb0654c40fa2827ed8"
+          },
+          "projection": [
+            "-1/2",
+            "1/2"
+          ],
+          "widening_radius": "1/8"
+        }
+      ],
+      "report": {
+        "bytes": 10244,
+        "path": "tests/fixtures/joint_proxy_study/shared-report.json",
+        "sha256": "sha256:c40bed2e2694f37d028e3d61ecaa740c8dae7078fb55c440c6a96e015b9edf52"
+      },
+      "request": {
+        "bytes": 8925,
+        "path": "tests/fixtures/joint_proxy_study/shared-request.json",
+        "sha256": "sha256:26f032367b74a033901addd573fbf74b32a0920ffd5c5ea4e681815f48dba569"
+      }
+    }
+  },
+  "positive_replay": {
+    "bytes": 17317,
+    "path": "release/formal-handoffs/GL-W44-SCI01/local-positive-replay.json",
+    "sha256": "sha256:913f727b3e4e54ff7390cad6f5276d3cdb8bbb04054ae3d1e11187783e540704"
+  },
+  "qualified_scope": {
+    "adaptive_reference": "On the interpreted single law, the deduplicated risks 1/4 and 1/20 give the conditional 3/10 selected projection risk. The two original reports preserve three products, two enrolled physical units, one informative unit and retained incompatibility. The exact late reference draw still misses the selected second row.",
+    "measurement": "Each available observed endpoint widens by the sum of the selected magnitude bounds. One-sided censoring contributes a bound on its stated side. An incompatible reading yields an empty result. A missing reading contributes no observed endpoints and retains the full model-only age image. Observational correspondence and calibration bounds are explicit premises of the signal-enclosure theorem.",
+    "model": "The local mathematical model keys chronology, calibration, forcing and ancestry to original identities in one world. Each dated product keeps its own age window and signed affine transfer. Shared chronology keys identify the random age variable while distinct transfer and observation originals can yield different intervals.",
+    "negative": "The fresh process admitted the unchanged original and refused the narrower lower endpoint for the absent third reading with Failure.projectionsMismatch. The named theorem proves the full affine age image is retained, and a second named theorem excludes the exact fabricated band for the original transfer.",
+    "source": "The valid declaration resolves each registered use to an original product. Products from the same physical archive or specimen share the same inference-unit identity. Re-encoding or reuse preserves the enrolled unit count, and protected original origins are separated from development by the exact role checks."
+  },
+  "remaining": [
+    "Authenticate actual archive aliases and physical units, field chronology and measurement process, and independently selected calibration, forcing, ancestry and instrument-error evidence.",
+    "Establish actual expression-level model and producer correspondence under the selected field law and qualify an installed candidate with compatible upstream handoffs."
+  ],
+  "signature_audit": {
+    "checked_signature_sha256": {
+      "GeoLean.JointProxyMissingReadingNegativeFixture.missing_reading_retains_affine_age_image": "sha256:e8206217298f8ae350b1adf216549976b9d09afc67b14ee3d3bbadc36d35dd0b",
+      "GeoLean.JointProxyMissingReadingNegativeFixture.original_missing_reading_excludes_narrowed_band": "sha256:7360c800b5d3fa15594558b5fb744d7a129f9a88d951484ecb99f5e4dfe94336",
+      "GeoLean.JointProxyStudyFixture.conflict_retains_empty_result": "sha256:ca034dcfb3151828898bb0597961eb5cc2c7fdd16fb23015299651824e66607f",
+      "GeoLean.JointProxyStudyFixture.original_adaptive_projection_risk": "sha256:5a4319430685cebe798830176d50ac032b40df43c80b51b148d7cb35e8bb0ab4",
+      "GeoLean.JointProxyStudyFixture.original_late_draw_misses_the_selected_projection": "sha256:206a74eb168006263a335450807d1d1ab13d91c4c582a217a2dd2087d992af64",
+      "GeoLean.JointProxyStudyFixture.originals_share_age_but_have_distinct_information": "sha256:55da0cdd20036e681c1f6664df3fc73b81d0cfac4c3d72ea4079273c4c5c8bce",
+      "GeoLean.Statistics.JointProxyInference.Interpretation.all_rows_enclosed": "sha256:c1a6f5c0dec00e800945783fe64b8442440f483f78378ceddc465bcc4c72c7a5",
+      "GeoLean.Statistics.JointProxyInference.Interpretation.issued_bound": "sha256:b54e44df513763e68a2ce0500b4fc26a8c753aeb522f7b94684549d20dbd6f99",
+      "GeoLean.Statistics.JointProxyInference.Roster.protected_origin_excludes_development": "sha256:ea6e85961e298eb5b7e0f0b0a3c2983ad3c9fe47f454d26e78138b80bc068e4b",
+      "GeoLean.Statistics.JointProxyInference.Roster.reencoding_preserves_unit_roster": "sha256:fad201b335a7a4f9ff94cb6e5b54ccec93f5b6c8ed9cb8969d3e8d1cb3c75288",
+      "GeoLean.Statistics.JointProxyInference.Roster.same_archive_or_specimen_same_unit": "sha256:9efd915a72711130f2537473390f6d7206200c47182ac39d90e252a929833c03",
+      "GeoLean.Statistics.JointProxyInference.SharedWorld.Admitted.signal_enclosed": "sha256:4b2ad27840b8e50a5880fda4add4168c5e8cfeb48b5295a0aca63b4d0415bf94",
+      "GeoLean.Statistics.JointProxyInference.SharedWorld.shared_chronology": "sha256:e7648162b41968052e0b58c38c8b6878b80d70bd08bfc1e00b65302f8ff4112b",
+      "GeoLean.Statistics.JointProxyInference.Transfer.age_image_contains": "sha256:d00b79a4fb611be02c63aaa3c0ce0176f439ca95f5c6d8aff5d2df68ecba75cb",
+      "GeoLean.Statistics.JointProxyInference.Transfer.incompatible_excludes_joint_premises": "sha256:bd096428224b506109c93bdf895ba19cadda27b882131baad011066e27967b09",
+      "GeoLean.Statistics.JointProxyInference.Transfer.project_sound": "sha256:53329977269c2f46991602c4072229316f49121bc3cd0117f1e83bc91fe1602c",
+      "GeoLean.Statistics.JointProxyStudySource.OriginalCertificate.conditional_selection_bound": "sha256:b020b1b0d6ca46c0dd9f0e09440fec5f249c333536a97bf7c6b81dea612aad25",
+      "GeoLean.Statistics.JointProxyStudySource.OriginalCertificate.original_documents": "sha256:c40651f41e2590f0290577be07d298b45ac877ecf509c6da2f46b0c072102146"
+    },
+    "command": "LEAN_PATH=PROOF_OBJECTS:LAKE_RESOLVED_IMPORTS lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/JointProxySignatures.olean JointProxySignatures.lean",
+    "diagnostics_sha256": "sha256:72b1893f2db9e0a6a3b8ed3422d9a033c97d962aba6c5a58efa58ff84558ab9f",
+    "exit_code": 0,
+    "named_audits": {
+      "GeoLean.JointProxyMissingReadingNegativeFixture.missing_reading_retains_affine_age_image": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.JointProxyMissingReadingNegativeFixture.original_missing_reading_excludes_narrowed_band": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.JointProxyStudyFixture.conflict_retains_empty_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.JointProxyStudyFixture.original_adaptive_projection_risk": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.JointProxyStudyFixture.original_late_draw_misses_the_selected_projection": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.JointProxyStudyFixture.originals_share_age_but_have_distinct_information": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.Interpretation.all_rows_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.Interpretation.issued_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.Roster.protected_origin_excludes_development": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.Roster.reencoding_preserves_unit_roster": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.Roster.same_archive_or_specimen_same_unit": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.SharedWorld.Admitted.signal_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.SharedWorld.shared_chronology": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.Transfer.age_image_contains": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.Transfer.incompatible_excludes_joint_premises": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyInference.Transfer.project_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyStudySource.OriginalCertificate.conditional_selection_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.JointProxyStudySource.OriginalCertificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:14b053da0011bcf83ea3d9245d0a51617069f8ffb049f3f97cb134bbe3f29f55",
+    "source_sha256": "sha256:f1f12abc9e203a436f67c1bdd8aeab033bb02513549c1c3ed8ee0a35827445b0"
+  },
+  "task": "GL-W44-SCI01-AUDIT"
+}
