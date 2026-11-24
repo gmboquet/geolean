@@ -1,4 +1,5 @@
 import GeoLean.Coupling.WaterCarbonFeedbackReplay
+import GeoLean.Wire.CanonicalEncoding
 
 /-! Decode the conditional balance and measured-control projection from the
 original claim bytes. The adapter checks this projection under the approved
@@ -77,6 +78,66 @@ def decodeClaim (bits : Nat) (value : Value) : Option Claim := do
   let status ← field? fields "conditional_status" >>= decision?
   return ⟨⟨terminal, dated.getD [], water, carbon⟩, status⟩
 
+private def decimalDigits (n : Nat) : List Char :=
+  Nat.toDigitsCore 10 (n.log2 + 1) n []
+
+/-- Keep signed rational spelling reducible during kernel replay. -/
+private def rationalValue (value : ℚ) : Value :=
+  let numerator := match value.num with
+    | .ofNat n => decimalDigits n
+    | .negSucc n => '-' :: decimalDigits (n + 1)
+  .string (String.mk (numerator ++ '/' :: decimalDigits value.den))
+
+private def statePairValue (write : α → Value) (pair : α × α) : Value :=
+  .object [("receiving-water-volume", write pair.1), ("dissolved-carbon-stock", write pair.2)]
+
+private def stockRowValue (row : StockComparison) : Value :=
+  let residual := row.residual.map fun band => Value.array [rationalValue band.1, rationalValue band.2]
+  .object [("signed_budget_endpoint", rationalValue row.expected),
+    ("maximum_absolute_balance_error", rationalValue row.tolerance),
+    ("balance_residual_enclosure", residual.getD .null), ("conditional_status", .string (decisionName row.decision))]
+
+private def checkpointValue (entry : ℚ × StockPair) : Value :=
+  .object [("time_seconds", rationalValue entry.1), ("balance_checks", statePairValue stockRowValue entry.2)]
+
+/-- Project the checked report. The aggregate verdict is computed from its rows. -/
+def reviewValue (report : Review) : Value :=
+  let terminal := match report.horizon with
+    | .enclosed rows => [("baseline_balance_checks", statePairValue stockRowValue rows)]
+    | .candidateOnly point => [("baseline_balance_checks", .null),
+        ("legacy_terminal_candidate", statePairValue rationalValue point)]
+  let dated : Value := if report.dated.isEmpty then .null else .array (report.dated.map checkpointValue)
+  let control (status : Decision) := Value.object [("conditional_status", .string (decisionName status))]
+  .object (terminal ++ [("baseline_checkpoint_checks", dated),
+    ("controls", statePairValue control (report.waterControl, report.carbonControl)),
+    ("conditional_status", .string (decisionName report.decision))])
+
+structure ProjectedClaim (limits : Limits) (bits : Nat) (report : Review) where
+  bytes : List UInt8
+  canonical : Canonical.canonicalEncode (reviewValue report) limits = .ok bytes
+  decoded : decodeBytes (decodeClaim bits) bytes limits = some ⟨report, report.decision⟩
+
+/-- Emit a claim only when the existing bounded decoder recovers the whole
+report and its separately checked verdict from the canonical bytes. -/
+def projectReview (limits : Limits) (bits : Nat) (report : Review) :
+    Option (ProjectedClaim limits bits report) :=
+  match canonical : Canonical.canonicalEncode (reviewValue report) limits with
+  | .error _ => none
+  | .ok bytes =>
+    match decoded : decodeBytes (decodeClaim bits) bytes limits with
+    | none => none
+    | some claim =>
+      if agrees : claim.report = report ∧ claim.decision = report.decision then
+        have exactClaim : claim = ⟨report, report.decision⟩ := by
+          cases claim
+          exact congrArg₂ Claim.mk agrees.1 agrees.2
+        some ⟨bytes, canonical, decoded.trans (congrArg some exactClaim)⟩
+      else none
+
+def projectReplay {limits approved sources} (bits : Nat) (replayed : Replayed limits approved sources) :
+    Option (ProjectedClaim limits bits replayed.report) :=
+  projectReview limits bits replayed.report
+
 structure Accepted (limits : Limits) (bits : Nat) (approved : Approval) (sources : Originals)
     (raw : List UInt8) where
   claim : Claim
@@ -100,6 +161,16 @@ theorem Accepted.exact {limits bits approved sources raw}
   cases accepted with
   | mk claim decoded verified =>
       simp [verifyBytes, attachExact decoded, verified.exact, Except.toOption]
+
+/-- A projected claim reuses the same admitted replay and closes the existing
+claim verifier with exact agreement on every report projection. -/
+def ProjectedClaim.accepted {limits bits approved sources} {replayed : Replayed limits approved sources}
+    (projection : ProjectedClaim limits bits replayed.report) :
+    {accepted : Accepted limits bits approved sources projection.bytes //
+      verifyBytes limits bits approved sources projection.bytes = some accepted} :=
+  let accepted := Accepted.mk ⟨replayed.report, replayed.report.decision⟩ projection.decoded
+    (Verified.fromProjections replayed rfl rfl rfl rfl rfl)
+  ⟨accepted, accepted.exact⟩
 
 /-- Assemble acceptance from independent equality checks tied to the same
 replay and original claim decoder. -/
@@ -145,6 +216,7 @@ theorem Accepted.rejects_adverse {limits bits approved sources raw}
 #print axioms Accepted.rejects_adverse
 #print axioms Accepted.exact
 #print axioms Accepted.fromProjections
+#print axioms ProjectedClaim.accepted
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackReplay.Verified.original_roles
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackReplay.Verified.stock_sound
 
