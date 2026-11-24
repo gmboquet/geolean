@@ -19,11 +19,11 @@ private def reading : Document :=
 
 private def checked := check plan.measured reading.measured plan reading limits
 
-private def projection : Except Refusal ((ℚ × ℚ) × Decision × (ℕ × ℕ)) :=
-  checked.map fun accepted =>
+private def projection : Option ((ℚ × ℚ) × Decision × (ℕ × ℕ)) :=
+  checked.toOption.map fun accepted =>
     (accepted.plan.val.band, accepted.plan.val.decision, (accepted.reading.val.acquiredAt, accepted.reading.val.availableAt))
 
-theorem original_nondetect_within : projection = .ok ((0, 1 / 8), .within, (110, 115)) := by
+theorem original_nondetect_within : projection = some ((0, 1 / 8), .within, (110, 115)) := by
   decide +kernel
 
 attribute [local irreducible] checked
@@ -37,7 +37,7 @@ theorem original_physical_concentration_enclosed
   unfold projection at focused
   rw [replayed] at focused
   have band : accepted.plan.val.band = (0, 1 / 8) :=
-    congrArg Prod.fst (Except.ok.inj focused)
+    congrArg Prod.fst (Option.some.inj focused)
   have enclosed := accepted.concentration_in_band fits
   rw [band] at enclosed
   simpa using enclosed
