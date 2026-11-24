@@ -1,0 +1,35 @@
+{
+  "format": "geolean-local-flooding-r04-block-severity-scope/1",
+  "task": "GL-PILOT-FLOODING-R04-SCOPE",
+  "source": "lean/GeoLean/Flooding/R04/BlockSeverity.lean",
+  "module": "GeoLean.Flooding.R04.BlockSeverity",
+  "contract": {
+    "formal_task_manifest_sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e",
+    "inspected_scicert_revision": "51274a03983f88b11254809a3ab0818d6a668778",
+    "regime": "extreme_and_no_flood_events",
+    "formal_request": "scicert-formal-proof-request/1",
+    "registration": "scicert-flooding-r04-cohort-registration/1",
+    "roster": "scicert-flooding-r04-event-roster/1",
+    "event_envelope": "scicert-flooding-r04-event-envelope/1",
+    "block_bounds": "scicert-flooding-r04-block-bounds/1",
+    "power_design": "scicert-flooding-r04-power-design/1",
+    "external_claims": ["GeoLean.Flooding.R04.checkedEventSeverity", "GeoLean.Flooding.R04.checkedNoFloodOccurrence",
+                        "GeoLean.Flooding.R04.checkedBlockInference"],
+    "preflight_source_sha256": "sha256:1b4afe4203111b597ee279171b0f0ba525031adee4815bfcc977a9732907dfd0",
+    "severity_source_sha256": "sha256:f45a7d459a2c915a41c0c5c974fe7745dba215b15a52fe21a56b13a08c965bbd",
+    "block_source_sha256": "sha256:fbe340a3faec07b2eb6cd4da9c405d06411a4707664ca0ffd38b8e628a1f1ca3",
+    "claim_source_sha256": "sha256:6870b1102567ebfb4755d277edb19a4bc4efe7ba852d4e2171b559d50cdef43c"
+  },
+  "obligation": {
+    "name": "GeoLean.Flooding.R04.BlockSeverity.Checked.retains_registered_block_counts",
+    "support": "Retain the exact signed-cohort registration, roster, analysis, publication, dependency partition, each selected member's clock and protocol identities and three original envelope roles. The fixed finite depth and discharge projections retain every registered slot, including missing ones. Component counts are checked by stratum.",
+    "hydrologic": "A known lower depth or discharge bound may establish an exceedance despite another missing slot. Concluding no flood requires a complete nonempty depth roster and every upper depth bound below the selected wet threshold. A no-flood control needs both the candidate and observation to establish no flood.",
+    "block_arithmetic": "Use adverse [1,1], unresolved [0,1] and within [0,0] on each original severity or no-flood decision. Each dependency component contributes the worst selected member of its stratum once. The finite equal-weight mean uses the original component count and encloses simultaneous realizations of the component losses.",
+    "control": "Replace a single dry candidate depth band with missing. The typed input substitution is refused under the original selection. Under standalone arithmetic the member stays in its registered component and no-flood uncertainty is retained."
+  },
+  "remaining": [
+    "Acquire the exact candidate request, genuine adopted cohort, frozen storm/basin/year grouping and original signed candidate/reference/measurement envelope role materials on the registered depth, gauge and clock supports.",
+    "Establish the physical depth and discharge enclosures and original-byte projection. Independent bounded components, calibrated observations, adopted effect/risk/power and conditional statistical coverage require their own proof and data.",
+    "The full eight-claim R04 return and authenticated witness publication require the remaining endpoint proofs and compatible installed W38, W48 and W51 predecessor handoffs."
+  ]
+}
