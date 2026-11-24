@@ -1,0 +1,164 @@
+{
+  "check": {
+    "compiled_object_sha256": "sha256:f8b313da756d42fc2e0c7e94f09797778a4b67862f672d641fa8828ffaa6ea9d",
+    "exit_code": 0,
+    "log_sha256": "sha256:437a664f01717c3bad01c207c9c90976e4f80b88895c93c0745a4d5b38f9838b",
+    "named_axioms": {
+      "GeoLean.FiniteHistoricalWorldsFixture.controlled_design_proves_conditional_effect": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteHistoricalWorldsFixture.held_out_marker_narrows_and_falsifies_a_rival": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteHistoricalWorldsFixture.original_identified_set_contains_exact_actual_targets": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteHistoricalWorldsFixture.original_pair_has_equal_fit_and_distinct_outputs": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FiniteHistoricalWorldsFixture.reordered_chronology_conditions_preserve_identification": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "contract": "geolean-finite-historical-worlds/1",
+  "depends_on": [
+    "GL-W47-SCI01-SCOPE"
+  ],
+  "fixture": {
+    "path": "tests/lean/accept/FiniteHistoricalWorlds.lean",
+    "sha256": "sha256:67088043f9c01640b2981f90141d6447347d6c8c727ae6f26a4aff973078b9b3"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "independently_derived_expectations": {
+    "after_held_out": {
+      "compatible": [
+        0
+      ],
+      "identified_values": [
+        4
+      ],
+      "preferred_mechanism": "climate-forcing",
+      "refuted_rival": "preservation-shift"
+    },
+    "baseline_compatible": [
+      0,
+      1
+    ],
+    "baseline_identified_values": [
+      4,
+      3
+    ],
+    "baseline_likelihoods": {
+      "0": "3/4",
+      "1": "3/4"
+    },
+    "conditional_intervention": {
+      "control": 4,
+      "effect": 2,
+      "treated": 6
+    },
+    "exact_held_out": {
+      "climate_forecast": "1/20",
+      "observed": "1/20",
+      "rival_forecast": "0"
+    },
+    "original_filters": {
+      "chronology_excludes": 2,
+      "observation_excludes": 4,
+      "physics_excludes": 3,
+      "sampling_excludes": 5
+    },
+    "original_worlds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "predictive_fit_supported": true,
+    "reordered_constraints_and_target_equivalent": true,
+    "temporal_precedence_supported": true
+  },
+  "input_pins": {
+    "chronology": {
+      "bytes": 41,
+      "exact_synthetic_pin_preimage": "synthetic selected chronology original v1",
+      "sha256": "sha256:bc4f102e8ba4cfa990906cabe8ded0090734d8f386349e4cbdd14a44ed6d1a33"
+    },
+    "design": {
+      "bytes": 39,
+      "exact_synthetic_pin_preimage": "synthetic selected controlled design v1",
+      "sha256": "sha256:f5de3e278039c898565152a9d7df51563407f854f97350bf24322a93db0bba5b"
+    },
+    "held_out": {
+      "bytes": 37,
+      "exact_synthetic_pin_preimage": "synthetic selected held-out marker v1",
+      "sha256": "sha256:173a5eee73fc60433463adbe24b7c24391337c3ab183c979be0150340281bda3"
+    },
+    "observation": {
+      "bytes": 41,
+      "exact_synthetic_pin_preimage": "synthetic selected fitting observation v1",
+      "sha256": "sha256:026d592ab1bb17fb9eedccea4512f8fa433cbd94d5fba465d485794113b0ad14"
+    },
+    "physics": {
+      "bytes": 38,
+      "exact_synthetic_pin_preimage": "synthetic selected physics original v1",
+      "sha256": "sha256:042ab636f3a59579415d10a80c6dbd0e61546ed60e27f0d1b6237575f8b82506"
+    },
+    "sampling": {
+      "bytes": 39,
+      "exact_synthetic_pin_preimage": "synthetic selected sampling original v1",
+      "sha256": "sha256:e1206d7b4c975a52dbccaedb59a693beb56d6538b2c599cb997e2d4837db6de5"
+    },
+    "study": {
+      "bytes": 35,
+      "exact_synthetic_pin_preimage": "synthetic selected history study v1",
+      "sha256": "sha256:d33651720d8ba70cd71d0f4098f8c539b7dcb343a6cd43cf3d53a92315c8ed04"
+    },
+    "warrant": {
+      "bytes": 48,
+      "exact_synthetic_pin_preimage": "synthetic selected independent design warrant v1",
+      "sha256": "sha256:3ef5454d1d0c7c73ef7b1136101b9ddacadd96c8a3c633e0d92339382f033aa7"
+    }
+  },
+  "scope": {
+    "path": "release/formal-handoffs/GL-W47-SCI01/local-finite-historical-worlds-scope.json",
+    "revision": "5db3f97fe93bae674aceb8b84807066aa0a697b5",
+    "sha256": "sha256:3b0168ec9106222edf8d17021d9716bb4dab9df4b2e02e56da034798213f9bbe",
+    "task": "GL-W47-SCI01-SCOPE"
+  },
+  "status": "COMPILED_FIXED_HISTORICAL_WORLD_FIXTURE",
+  "task": "GL-W47-SCI01-FIXTURE-POSITIVE"
+}
