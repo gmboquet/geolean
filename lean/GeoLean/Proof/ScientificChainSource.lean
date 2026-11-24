@@ -1,3 +1,4 @@
+import GeoLean.Dynamics.AffineMultirateSource
 import GeoLean.General.TemporalTargetSource
 import GeoLean.Historical.IdentificationSource
 import GeoLean.Proof.ControlledStudyOriginals
@@ -1625,6 +1626,51 @@ theorem WorldDecision.withinLimit_iff (decision : WorldDecision) (maximum width 
     · simp [usefulness, enclosure, limit, eq_comm, and_left_comm] <;> grind
     · simp [usefulness, enclosure, limit] <;> grind
 
+open GeoLean.Dynamics
+
+private def affineEndpointAgrees (claim : AffineMultirateSource.Claim) (endpoint : ForcingEndpoint) : Prop :=
+  let samples : List ℚ := [0, claim.fastMidpoint, claim.fastFinal]
+  endpoint.coordinate.stage = 0 ∧ samples[endpoint.coordinate.microState]? = some endpoint.fastState ∧
+  endpoint.time = (endpoint.coordinate.microState : ℚ) / 4
+
+def affineForcingAgrees (claim : AffineMultirateSource.Claim) (forcing : ForcingProjection) : Prop :=
+  forcing.start = 0 ∧ forcing.finish = 1 / 2 ∧ forcing.initialError = 0 ∧ forcing.stageErrors = [⟨5, 0⟩] ∧
+  affineEndpointAgrees claim forcing.inverse ∧ affineEndpointAgrees claim forcing.heldOut
+
+instance (claim : AffineMultirateSource.Claim) (forcing : ForcingProjection) :
+    Decidable (affineForcingAgrees claim forcing) := by
+  unfold affineForcingAgrees affineEndpointAgrees
+  infer_instance
+
+/-- Stage accuracy from the separately retained branch bytes. The affine
+    certificate verifies arithmetic and the defect recurrence on its model. -/
+structure CheckedAffinePhysics {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    (forcing : CheckedForcing dependencies) (original : List UInt8) where
+  claim : AffineMultirateSource.Claim
+  pinned : Pinned hash original forcing.projection.physics
+  certificate : AffineMultirateSource.OriginalCertificate original limits claim
+  forcingAgrees : affineForcingAgrees claim forcing.projection
+
+def CheckedForcing.bindAffinePhysics {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    (forcing : CheckedForcing dependencies) (original : List UInt8) : Option (CheckedAffinePhysics forcing original) := do
+  let .isTrue pinned := inferInstanceAs (Decidable (Pinned hash original forcing.projection.physics)) | none
+  let ⟨claim, decoded⟩ ← (decodeBytes AffineMultirateSource.decodePacket original limits).attach
+  if valid : AffineMultirateSource.Valid claim then
+    if agrees : affineForcingAgrees claim forcing.projection then
+      some ⟨claim, pinned, ⟨claim, decoded, rfl, valid⟩, agrees⟩
+    else none
+  else none
+
+theorem CheckedAffinePhysics.source_meaning {hash selected source request limits bits}
+    {checked : Checked hash selected source request limits bits} {dependencies : CheckedDependencies checked}
+    {forcing : CheckedForcing dependencies} {original} (physics : CheckedAffinePhysics forcing original) :
+    Pinned hash source checked.declared.source ∧ Pinned hash original forcing.projection.physics ∧
+    AffineMultirateSource.Meaning original limits physics.claim ∧ physics.claim.correct ∧
+    affineForcingAgrees physics.claim forcing.projection :=
+  ⟨checked.sourcePinned, physics.pinned, physics.certificate.sound.1, physics.certificate.sound.2, physics.forcingAgrees⟩
+
 #print axioms Checked.source_meaning
 #print axioms Checked.measurement_requirement
 #print axioms Uncertainties.groups_preserve
@@ -1639,5 +1685,6 @@ theorem WorldDecision.withinLimit_iff (decision : WorldDecision) (maximum width 
 #print axioms CheckedWorlds.source_meaning
 #print axioms CheckedUsefulness.source_meaning
 #print axioms WorldDecision.withinLimit_iff
+#print axioms CheckedAffinePhysics.source_meaning
 
 end GeoLean.Proof.ScientificChainSource
