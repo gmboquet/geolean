@@ -1,0 +1,388 @@
+{
+  "audit": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "command": "LEAN_PATH=FIXTURE_OBJECTS:LAKE_IMPORT_PATH lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/ForwardExecutionFinalAudit.olean ForwardExecutionFinalAudit.lean",
+    "diagnostics_sha256": "sha256:eac280f01dd75dfe429e1e58d1037a2d32be5fba82c5925925fce3f2bb871a5a",
+    "exit_code": 0,
+    "kernel_signatures": {
+      "ForwardExecutionFixture.exact_continuous_coverage": "ForwardExecutionFixture.exact_continuous_coverage : (MeasureTheory.Measure.map (ForwardExecutionFixture.stages\u271d 6)\n        GeoLean.Statistics.UniformUnit.law).real\n    (Set.Icc (-(3 / 5)) (3 / 5)) =\n  7 / 10",
+      "ForwardExecutionFixture.product_coverage_overstates_the_result": "ForwardExecutionFixture.product_coverage_overstates_the_result : (MeasureTheory.Measure.map\n        (ForwardExecutionFixture.stages\u271d 6) GeoLean.Statistics.UniformUnit.law).real\n    (Set.Icc (-(3 / 5)) (3 / 5)) <\n  (1 - 1 / 5) * (1 - 1 / 10)",
+      "ForwardExecutionFixture.requested_continuous_failure_bound": "ForwardExecutionFixture.requested_continuous_failure_bound : GeoLean.UQ.ForwardSource.Meaning\n    ForwardExecutionFixture.source\u271d ForwardExecutionFixture.request\u271d ForwardExecutionFixture.lawBytes\u271d\n    ForwardExecutionFixture.pushBytes\u271d { } 256 ForwardExecutionFixture.sourcePin\u271d ForwardExecutionFixture.lawPin\u271d\n    ForwardExecutionFixture.pushPin\u271d \u2227\n  GeoLean.Statistics.UniformUnit.law.real (ForwardExecutionFixture.stages\u271d 6 \u207b\u00b9' (Set.Icc (-(3 / 5)) (3 / 5))\u1d9c) \u2264 3 / 10",
+      "GeoLean.DependentRiskFixture.actual_success_is_below_the_product_of_marginals": "GeoLean.DependentRiskFixture.actual_success_is_below_the_product_of_marginals : GeoLean.Statistics.UniformUnit.law.real\n      (GeoLean.Statistics.DependentRiskSource.eventUnion GeoLean.DependentRiskFixture.resolve\u271d\n          GeoLean.DependentRiskFixture.declaration\u271d.uses)\u1d9c =\n    17 / 20 \u2227\n  GeoLean.Statistics.UniformUnit.law.real\n      (GeoLean.Statistics.DependentRiskSource.eventUnion GeoLean.DependentRiskFixture.resolve\u271d\u00b9\n          GeoLean.DependentRiskFixture.declaration\u271d\u00b9.uses)\u1d9c <\n    (1 - 1 / 20) * (1 - 1 / 10)",
+      "GeoLean.ForwardExecutionRequestMismatchFixture.narrowed_output_interval_refused": "GeoLean.ForwardExecutionRequestMismatchFixture.narrowed_output_interval_refused : (GeoLean.UQ.ForwardSource.replay\n      GeoLean.ForwardExecutionRequestMismatchFixture.source\u271d GeoLean.ForwardExecutionRequestMismatchFixture.narrowed\u271d\n      GeoLean.ForwardExecutionRequestMismatchFixture.law\u271d GeoLean.ForwardExecutionRequestMismatchFixture.push\u271d { } 256\n      GeoLean.ForwardExecutionRequestMismatchFixture.sourcePin\u271d GeoLean.ForwardExecutionRequestMismatchFixture.lawPin\u271d\n      GeoLean.ForwardExecutionRequestMismatchFixture.pushPin\u271d).isNone =\n  true",
+      "GeoLean.ForwardExecutionRequestMismatchFixture.narrower_request_decodes_and_is_valid": "GeoLean.ForwardExecutionRequestMismatchFixture.narrower_request_decodes_and_is_valid : GeoLean.Wire.Fields.decodeBytes\n      (GeoLean.UQ.ForwardSource.decodeRequest 256) GeoLean.ForwardExecutionRequestMismatchFixture.narrowed\u271d { } =\n    some GeoLean.ForwardExecutionRequestMismatchFixture.narrowerClaim\u271d \u2227\n  GeoLean.ForwardExecutionRequestMismatchFixture.narrowerClaim\u271d\u00b9.Valid",
+      "GeoLean.ForwardExecutionRequestMismatchFixture.original_request_accepted": "GeoLean.ForwardExecutionRequestMismatchFixture.original_request_accepted : (GeoLean.UQ.ForwardSource.replay\n      GeoLean.ForwardExecutionRequestMismatchFixture.source\u271d GeoLean.ForwardExecutionRequestMismatchFixture.request\u271d\n      GeoLean.ForwardExecutionRequestMismatchFixture.law\u271d GeoLean.ForwardExecutionRequestMismatchFixture.push\u271d { } 256\n      GeoLean.ForwardExecutionRequestMismatchFixture.sourcePin\u271d GeoLean.ForwardExecutionRequestMismatchFixture.lawPin\u271d\n      GeoLean.ForwardExecutionRequestMismatchFixture.pushPin\u271d).isSome =\n  true",
+      "GeoLean.ForwardJointFixture.original_joint_lower_bound": "@GeoLean.ForwardJointFixture.original_joint_lower_bound : \u2200 {forward : GeoLean.ForwardJointFixture.ForwardOriginal\u271d}\n  {risk : GeoLean.ForwardJointFixture.RiskOriginal\u271d}\n  (checked :\n    GeoLean.UQ.ForwardJointSource.Certificate GeoLean.ForwardJointFixture.jointRequest\u271d\n      GeoLean.ForwardJointFixture.jointReport\u271d GeoLean.ForwardJointFixture.pins\u271d forward risk),\n  forward.packet = GeoLean.ForwardJointFixture.packet\u271d \u2192\n    risk.selected = GeoLean.ForwardJointFixture.declaration\u271d \u2192\n      checked.selected.roles = GeoLean.ForwardJointFixture.roles\u271d \u2192\n        checked.packet.result = GeoLean.ForwardJointFixture.projection\u271d \u2192\n          7 / 10 \u2264\n            (MeasureTheory.Measure.map (GeoLean.ForwardJointFixture.stages\u271d 6) GeoLean.Statistics.UniformUnit.law).real\n              (Set.Icc (-(3 / 5)) (3 / 5))",
+      "GeoLean.ForwardJointFixture.three_numeric_uses_charge_one_source": "GeoLean.ForwardJointFixture.three_numeric_uses_charge_one_source : List.count GeoLean.ForwardJointFixture.rightPin\u271d\n      GeoLean.ForwardJointFixture.declaration\u271d.uses =\n    3 \u2227\n  List.count GeoLean.ForwardJointFixture.rightPin\u271d\u00b9.digest\n      (List.map GeoLean.General.SourceIndex.digest GeoLean.ForwardJointFixture.declaration\u271d\u00b9.events) =\n    1",
+      "GeoLean.General.SolverCertificate.encloses_requested_original_solution": "@GeoLean.General.SolverCertificate.encloses_requested_original_solution : \u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9]\n  [inst_1 : DecidableEq \u03b9] (certificate : GeoLean.General.SolverCertificate \u03b9) (operator : \u03b9 \u2192 \u03b9 \u2192 \u211d)\n  (rhs candidate : \u03b9 \u2192 \u211d) (radius : \u211d),\n  certificate.operator = operator \u2192\n    certificate.rhs = rhs \u2192\n      certificate.candidate = candidate \u2192\n        certificate.residualUpper / certificate.stabilityLower \u2264 radius \u2192\n          \u2203! solution,\n            GeoLean.MatrixBounds.applyMatrix operator solution = rhs \u2227\n              \u2200 (coordinate : \u03b9), |solution coordinate - candidate coordinate| \u2264 radius",
+      "GeoLean.UQ.ForwardExecution.original_execution_coverage": "@GeoLean.UQ.ForwardExecution.original_execution_coverage : \u2200 {source request lawBytes pushBytes : List UInt8}\n  {limits : GeoLean.Wire.Limits} {bits : \u2115} {sourceDigest lawDigest pushDigest : String}\n  (certificate :\n    GeoLean.UQ.ForwardSource.OriginalCertificate source request lawBytes pushBytes limits bits sourceDigest lawDigest\n      pushDigest)\n  {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] (joint : MeasureTheory.Measure \u03a9) [MeasureTheory.IsProbabilityMeasure joint]\n  {law : MeasureTheory.Measure \u2191(GeoLean.UQ.ForwardExecution.Input certificate.packet)}\n  {input : \u03a9 \u2192 \u2191(GeoLean.UQ.ForwardExecution.Input certificate.packet)} {trace : Fin 7 \u2192 \u03a9 \u2192 \u211d}\n  {numericalFailure : Set \u03a9},\n  GeoLean.UQ.ForwardExecution.Application certificate.packet joint law input trace numericalFailure \u2192\n    GeoLean.UQ.ForwardSource.Meaning source request lawBytes pushBytes limits bits sourceDigest lawDigest pushDigest \u2227\n      1 - \u2191certificate.claim.totalRiskUpper \u2264\n        (MeasureTheory.Measure.map (trace 6) joint).real\n          (Set.Icc (-\u2191certificate.claim.endToEndUpper) \u2191certificate.claim.endToEndUpper)",
+      "GeoLean.UQ.ForwardExecution.original_execution_failure_bound": "@GeoLean.UQ.ForwardExecution.original_execution_failure_bound : \u2200 {source request lawBytes pushBytes : List UInt8}\n  {limits : GeoLean.Wire.Limits} {bits : \u2115} {sourceDigest lawDigest pushDigest : String}\n  (certificate :\n    GeoLean.UQ.ForwardSource.OriginalCertificate source request lawBytes pushBytes limits bits sourceDigest lawDigest\n      pushDigest)\n  {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] (joint : MeasureTheory.Measure \u03a9) [MeasureTheory.IsProbabilityMeasure joint]\n  {law : MeasureTheory.Measure \u2191(GeoLean.UQ.ForwardExecution.Input certificate.packet)}\n  {input : \u03a9 \u2192 \u2191(GeoLean.UQ.ForwardExecution.Input certificate.packet)} {trace : Fin 7 \u2192 \u03a9 \u2192 \u211d}\n  {numericalFailure : Set \u03a9},\n  GeoLean.UQ.ForwardExecution.Application certificate.packet joint law input trace numericalFailure \u2192\n    GeoLean.UQ.ForwardSource.Meaning source request lawBytes pushBytes limits bits sourceDigest lawDigest pushDigest \u2227\n      GeoLean.Statistics.Risk.Bound joint\n        (trace 6 \u207b\u00b9' (Set.Icc (-\u2191certificate.claim.endToEndUpper) \u2191certificate.claim.endToEndUpper)\u1d9c)\n        \u2191certificate.claim.totalRiskUpper"
+    },
+    "named_axioms": {
+      "ForwardExecutionFixture.exact_continuous_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ForwardExecutionFixture.product_coverage_overstates_the_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ForwardExecutionFixture.requested_continuous_failure_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DependentRiskFixture.actual_success_is_below_the_product_of_marginals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForwardExecutionRequestMismatchFixture.narrowed_output_interval_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForwardExecutionRequestMismatchFixture.narrower_request_decodes_and_is_valid": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForwardExecutionRequestMismatchFixture.original_request_accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForwardJointFixture.original_joint_lower_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForwardJointFixture.three_numeric_uses_charge_one_source": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.SolverCertificate.encloses_requested_original_solution": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.ForwardExecution.original_execution_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.ForwardExecution.original_execution_failure_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:04ba3f1c6d5a27f42d88f4aee71080a949868f1ca9a680887feb11b36de2dae0",
+    "source_sha256": "sha256:f1524eed937672a61beb79bbdbb86640e9e75bdc2e471eb90b35ff2cfa850e33"
+  },
+  "audited_application": {
+    "application": "One probability measure, its exact registered input marginal, measurable final stage, reference link, marginal reference-enclosure risk, joint numerical failure bound, and six successive error bounds outside numerical failure.",
+    "certificate": "All four original inputs, parser limits, rational bound and measured source, law and pushforward digests appear in OriginalCertificate and the returned original Meaning.",
+    "conclusion": "The mass of final-stage outputs outside the original request interval is bounded above by the originally requested total risk. The retained synthetic execution gives exact coverage 7/10 and confirms the 3/10 failure limit. The product of its two marginal successes overstates coverage.",
+    "control": {
+      "changed": {
+        "bytes": 290,
+        "path": "tests/fixtures/forward_execution/narrowed-request.json",
+        "sha256": "sha256:68ea6d2031a51f8632a8e0bdf1b411df96c605598171f38ebd5a154b1d676604"
+      },
+      "mutation": {
+        "changed": "59/100",
+        "field": "end_to_end_upper",
+        "original": "3/5"
+      },
+      "observed": "Original accepted; narrowed original request decodes and is valid; combined certificate replay returns none from failed containment.",
+      "original": {
+        "bytes": 287,
+        "path": "tests/fixtures/forward_joint_execution/forward-request.json",
+        "sha256": "sha256:9e6b1ed7ac6449019cfe75df9962cd7f335340de9e91fb00c768869e54ea08e7"
+      }
+    },
+    "declaration": "GeoLean.UQ.ForwardExecution.original_execution_failure_bound",
+    "joint_companion": {
+      "coverage": "7/10",
+      "expected_typed_refusals": 19,
+      "interval": [
+        "-3/5",
+        "3/5"
+      ],
+      "ordered_roles": 7,
+      "original_files": 51,
+      "risk": "3/10",
+      "shared_numerical_uses": 3,
+      "unique_charges": 3
+    }
+  },
+  "candidate_revision": "2720417c611ec151631fbaa4e227fc91b6a80136",
+  "depends_on": [
+    "GL-W45-A01-REPLAY-POSITIVE",
+    "GL-W45-A01-REPLAY-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "format": "geolean-local-forward-execution-audit/1",
+  "implementation": {
+    "bytes": 3290,
+    "path": "release/formal-handoffs/GL-W45-A01/local-implementation.json",
+    "sha256": "sha256:f4b039cb30dd189b45fd69ceff2a799bab7622f7db76709c121f56075deef3d0"
+  },
+  "import_identities": {
+    "external_bundle_matches": 3236,
+    "external_count": 3236,
+    "external_inventory_sha256": "sha256:5ea0094392b9b4cbe5560cc1023cec1490e6ab1139bbe663f4e67625d69c810a",
+    "identification": "Union of the transitive Lake import-artifact lists for the selected source and fixture-support roots. GeoLean source bytes come from the selected Git candidate. All external original sources and imported objects match the approved bundle inventory.",
+    "owned_count": 47,
+    "owned_inventory_sha256": "sha256:710e3fb7a82a2c8ea2530d34e93a7700155e5d011c761c92bcd1a6a618fa5cf5",
+    "owned_rebuilt_count": 6,
+    "target_identities": {
+      "GeoLean.General.SolverCertificates": {
+        "import_module_count": 3238,
+        "object": {
+          "bytes": 495192,
+          "path": ".lake/build/lib/lean/GeoLean/General/SolverCertificates.olean",
+          "sha256": "sha256:19ff5d0127b4fc8357fae380b439f8d8193ec2cabe5542e582c616f225817cbc"
+        },
+        "setup_import_roster_sha256": "sha256:304143a026f14e52096e78494d23215965729b2a54454bb2569a4135129b2eaa",
+        "source": {
+          "bytes": 9143,
+          "path": "lean/GeoLean/General/SolverCertificates.lean",
+          "sha256": "sha256:004d447f767c9351bef86836530fb26479a55d90dd9e653fea5099c6b67a24ab"
+        }
+      },
+      "GeoLean.General.SolverReplay": {
+        "import_module_count": 3252,
+        "object": {
+          "bytes": 660504,
+          "path": ".lake/build/lib/lean/GeoLean/General/SolverReplay.olean",
+          "sha256": "sha256:cd5a6a5a9966727dcf072a1ee3049e477797e590c6908bbdfe3244e2376d4a1c"
+        },
+        "setup_import_roster_sha256": "sha256:18ec376cd78145d4e127d7b146f966c1b1db7471e2f0705bc944780199c6c4f2",
+        "source": {
+          "bytes": 11720,
+          "path": "lean/GeoLean/General/SolverReplay.lean",
+          "sha256": "sha256:3cf87d0308bcd4857c81d27d865a0ba0e076ec281dc35ee7bdcc488a9b84db16"
+        }
+      },
+      "GeoLean.Statistics.DependentRiskSource": {
+        "import_module_count": 3256,
+        "object": {
+          "bytes": 802512,
+          "path": ".lake/build/lib/lean/GeoLean/Statistics/DependentRiskSource.olean",
+          "sha256": "sha256:f825eb463cac3ff0cc0b8db8daf83dfeed3b0186542783120b955266debb1931"
+        },
+        "setup_import_roster_sha256": "sha256:157a340d11f1675c66f5466a81a358ff3f33449e6116afcabec2510f775ae9fb",
+        "source": {
+          "bytes": 11859,
+          "path": "lean/GeoLean/Statistics/DependentRiskSource.lean",
+          "sha256": "sha256:81d2786a8a3ba7a890cec767126707e14c9d423da908aa78c090d06fb69b7716"
+        }
+      },
+      "GeoLean.Statistics.UniformUnit": {
+        "import_module_count": 3071,
+        "object": {
+          "bytes": 103744,
+          "path": ".lake/build/lib/lean/GeoLean/Statistics/UniformUnit.olean",
+          "sha256": "sha256:9ea2a7af17751dabefd28f9b806ac5b3070552955ae8112951063c26819b3a84"
+        },
+        "setup_import_roster_sha256": "sha256:603d71251f246f96924f54f577cb3346b0117328f290118706e577e7a5a19165",
+        "source": {
+          "bytes": 1649,
+          "path": "lean/GeoLean/Statistics/UniformUnit.lean",
+          "sha256": "sha256:31ef1250a3d73e517392838e645a45e6b592c48652b741f520212b08ffbadf5f"
+        }
+      },
+      "GeoLean.UQ.ForwardExecution": {
+        "import_module_count": 3249,
+        "object": {
+          "bytes": 334960,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/ForwardExecution.olean",
+          "sha256": "sha256:ceac0a91874bda96337bfe00fc71a6754f8e72f223ff95c51aa7363142b34dd7"
+        },
+        "setup_import_roster_sha256": "sha256:dd9f267b4b259cfb40a18b1be08908a5afa98f58e8593fbacfbc1b0da11aa192",
+        "source": {
+          "bytes": 11358,
+          "path": "lean/GeoLean/UQ/ForwardExecution.lean",
+          "sha256": "sha256:684ec100afc286e09f5cdf643c0cde31806414386c9ee6befbcf6e80f848d47d"
+        }
+      },
+      "GeoLean.UQ.ForwardJointExecution": {
+        "import_module_count": 3260,
+        "object": {
+          "bytes": 271112,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/ForwardJointExecution.olean",
+          "sha256": "sha256:e9abf17a61666e3cf09d19ff9826208afe90e739825f623c705492c9bcc09c2e"
+        },
+        "setup_import_roster_sha256": "sha256:5375abb0ad3ae4d0aa096b6796a5486feffe040898c7bb5d5da2d7642287484f",
+        "source": {
+          "bytes": 5103,
+          "path": "lean/GeoLean/UQ/ForwardJointExecution.lean",
+          "sha256": "sha256:c3dcea7de9886041af7fb5fefb19cc0d775dc8aa751cd0abe6750c6e25c7467f"
+        }
+      },
+      "GeoLean.UQ.ForwardJointSource": {
+        "import_module_count": 3272,
+        "object": {
+          "bytes": 975696,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/ForwardJointSource.olean",
+          "sha256": "sha256:2bb7e98c472f82296eb116d978c57de734243a6546020eef16c24523d932eb7f"
+        },
+        "setup_import_roster_sha256": "sha256:3a31aa3a5f811a9b28f463305e5b0e0a9a2e1fcdb5b79e830daf29e4a7decc0e",
+        "source": {
+          "bytes": 12302,
+          "path": "lean/GeoLean/UQ/ForwardJointSource.lean",
+          "sha256": "sha256:a114611537fdfcc73f7bbf7b3ec570cc1f4bfef3267ae4307e72c03f2356de5b"
+        }
+      },
+      "GeoLean.UQ.ForwardSource": {
+        "import_module_count": 3087,
+        "object": {
+          "bytes": 1653912,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/ForwardSource.olean",
+          "sha256": "sha256:d804420896ff57b67bb6cd498593d6a7f7d1c8d11b69f960f51b17e92c5377d8"
+        },
+        "setup_import_roster_sha256": "sha256:aa4f5ecdc06781bcd0ef094a3bc16455ef4217c666e3c793d87528d2b1d567d0",
+        "source": {
+          "bytes": 20636,
+          "path": "lean/GeoLean/UQ/ForwardSource.lean",
+          "sha256": "sha256:7f0de91b7a9d7ff794ad3590e8c732b9ff6569e7613368d1567d737ae89f4387"
+        }
+      }
+    }
+  },
+  "next_handoff": {
+    "missing": [
+      "GL-W41-A01-HANDOFF",
+      "GL-W44-A01-HANDOFF",
+      "Independently selected installed SciCert candidate and exact original scientific application evidence"
+    ],
+    "status": "open_candidate_correspondence",
+    "task": "GL-W45-A01-HANDOFF"
+  },
+  "observed_replays": {
+    "negative": {
+      "bytes": 4540,
+      "path": "release/formal-handoffs/GL-W45-A01/local-negative-replay.json",
+      "sha256": "sha256:65bf3791bbd11195fd665274a8137da5e7d6e9ffa62abe6a8f6c51f28a4cd720"
+    },
+    "positive": {
+      "bytes": 22112,
+      "path": "release/formal-handoffs/GL-W45-A01/local-positive-replay.json",
+      "sha256": "sha256:4ea82108741ce89d314121dabf289aa72b94fe26d3c6bbfffecf682d16247ac3"
+    }
+  },
+  "readiness": {
+    "bytes": 12336,
+    "path": "release/formal-handoffs/GL-W45-A01/local-readiness.json",
+    "sha256": "sha256:c5b69e18c03d5c203f10e64e93cf02646a158e071cb593a869e522ab4c884d9a"
+  },
+  "remaining": [
+    "Selected experiment law and measurable input projection, with proof that the admitted law is the input marginal of one common execution probability measure.",
+    "Reference-enclosure failure evidence and numerical failure warrant on the same selected execution, with exact event couplings for the separate joint-role profile.",
+    "Original candidate evidence for the seven actual stage outputs and all six pointwise increment bounds outside numerical failure, including the solver-stage correspondence. The retained fixtures provide mathematical controls only.",
+    "An independently approved installed candidate, verified original source and compatible GL-W41-A01-HANDOFF and GL-W44-A01-HANDOFF remain open."
+  ],
+  "scope": {
+    "bytes": 3944,
+    "path": "release/formal-handoffs/GL-W45-A01/local-scope.json",
+    "sha256": "sha256:ad3506304300d9daa0abbdca7dd102658fad00d9dcc088745f38da20d336c1e6"
+  },
+  "status": "audited_scoped_standalone",
+  "task": "GL-W45-A01-AUDIT",
+  "upstream_audits": {
+    "GL-W41-A01-AUDIT": {
+      "application": "The certified residual/stability radius encloses the selected algebraic solution. Its applicability to the actual forward solver increment is a separate premise.",
+      "record": {
+        "bytes": 25604,
+        "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-audit.json",
+        "sha256": "sha256:12236c8d0f1de10102b991e01c1ff1ec83b5d60d49e9736a187ea861950a90df"
+      },
+      "revision": "216744929486f546c28d4aea7f999ac2d006d16f",
+      "selected_theorem": "GeoLean.General.SolverCertificate.encloses_requested_original_solution",
+      "source": {
+        "bytes": 9143,
+        "path": "lean/GeoLean/General/SolverCertificates.lean",
+        "sha256": "sha256:004d447f767c9351bef86836530fb26479a55d90dd9e653fea5099c6b67a24ab"
+      }
+    },
+    "GL-W44-A01-AUDIT": {
+      "application": "Use the exact same-law union and once-per-original-event accounting. The fixture does not supply evidence for a different execution law or its event probabilities.",
+      "record": {
+        "bytes": 21122,
+        "path": "release/formal-handoffs/GL-W44-A01/local-statistical-family-audit.json",
+        "sha256": "sha256:bde368c858c4cdf24191e00147bc9c0026907470b11a24c9e6c291261dc451d8"
+      },
+      "revision": "633f709db60866b3f62cba799d35c060ed854336",
+      "selected_theorem": "GeoLean.DependentRiskFixture.actual_success_is_below_the_product_of_marginals",
+      "source": {
+        "bytes": 11859,
+        "path": "lean/GeoLean/Statistics/DependentRiskSource.lean",
+        "sha256": "sha256:81d2786a8a3ba7a890cec767126707e14c9d423da908aa78c090d06fb69b7716"
+      }
+    }
+  }
+}
