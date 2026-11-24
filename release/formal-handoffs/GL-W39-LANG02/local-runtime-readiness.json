@@ -1,0 +1,122 @@
+{
+  "build": {
+    "command": "\"$LAKE\" build +GeoLean.Language.V1.RuntimeSemantics",
+    "expected_exit": 0,
+    "expected_object": ".lake/build/lib/lean/GeoLean/Language/V1/RuntimeSemantics.olean"
+  },
+  "candidate": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "fixture": {
+      "path": "tests/lean/accept/RuntimeInitializerFailure.lean",
+      "sha256": "sha256:9e22113fceb6d11d334cda12bfee9b0e6f2d6c3dd51bccca338e1666c003c883"
+    },
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lean_toolchain": {
+      "path": "lean-toolchain",
+      "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    },
+    "module": "GeoLean.Language.V1.RuntimeSemantics",
+    "original_program": {
+      "path": "tests/fixtures/language_v1_runtime/initializer-failure.sci",
+      "sha256": "sha256:91f6f5d6c0382b8544d56412a15b262d96eff3c89cb18b0fd24f71ba71496e78"
+    },
+    "platform": "darwin-arm64",
+    "revision": "7cb4c4bdc812bc7072ebcfa923fac1d5829ec8bd",
+    "source": {
+      "path": "lean/GeoLean/Language/V1/RuntimeSemantics.lean",
+      "sha256": "sha256:7e7d2ba3a62749f42b673b08986bd71181dd339e7f17fa263eae0f2f7dbc5ac9"
+    },
+    "source_version": "1.0",
+    "theorem": "GeoLean.Language.V1.RuntimeSemantics.execute_retains_initializer_failure"
+  },
+  "depends_on": [
+    "GL-W39-LANG02-CHANGE-01"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "prerequisite_records": [
+    {
+      "commit": "5db5cf4eb7a7eb37978232c983a18f1b8145ed58",
+      "path": "release/formal-handoffs/GL-W39-LANG02/local-runtime-scope.json",
+      "sha256": "sha256:4ef80126d894d58a3119f24af6bcf3e576f75e92769027253d24b3add57df329",
+      "task": "GL-W39-LANG02-SCOPE"
+    },
+    {
+      "commit": "a2da9a457ffaa17f88ff7c4164763d20df567ca1",
+      "path": "release/formal-handoffs/GL-W39-LANG02/local-initializer-failure-proof.json",
+      "sha256": "sha256:bb6d3394f8baddb441c74f8e77eacf9f4b9dd79810cb487c6239618884654db0",
+      "task": "GL-W39-LANG02-CHANGE-01"
+    },
+    {
+      "commit": "b16d3223c0afcb0aa1f708378c3eff86d46e3750",
+      "path": "release/formal-handoffs/GL-W39-LANG02/local-initializer-failure-positive.json",
+      "sha256": "sha256:1d5b421fca9a48b8c2295112f711d374abe092c952a2d80665f81fef38750558",
+      "task": "GL-W39-LANG02-FIXTURE-POSITIVE"
+    },
+    {
+      "commit": "7cb4c4bdc812bc7072ebcfa923fac1d5829ec8bd",
+      "path": "release/formal-handoffs/GL-W39-LANG02/local-initializer-failure-negative.json",
+      "sha256": "sha256:288c4e4c467b888ef9e04c6aa0d162668d05887259f4caf3f98bab1446822a12",
+      "task": "GL-W39-LANG02-FIXTURE-NEGATIVE"
+    }
+  ],
+  "remaining_obligations": [
+    "Execute the registered standalone replays in order and record actual proof, axiom, input and object identities.",
+    "The dedicated step-budget case and attempted promotion of a failed result to success remain separate from this one-field trace rejection.",
+    "SciCert PP02 must supply PROOF-REQUEST-W39-LANG02 and W39-LANG02-PUBLISH-INPUTS with the actual bound source projection and candidate environment. Installed correspondence and the remaining W39-LANG02 scientific semantics stay open."
+  ],
+  "replay": {
+    "negative": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$NEGATIVE_OUTPUT/RuntimeInitializerFailure.olean\" tests/lean/accept/RuntimeInitializerFailure.lean",
+      "expected": "The same original program and limits yield the full positive result. The paired theorem proves inequality with the report that omits the final callFailed event.",
+      "expected_exit": 0,
+      "expected_named_axioms": {
+        "GeoLean.RuntimeInitializerFailureFixture.missing_failed_call_trace_refused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "task": "GL-W39-LANG02-REPLAY-NEGATIVE"
+    },
+    "positive": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$POSITIVE_OUTPUT/RuntimeInitializerFailure.olean\" tests/lean/accept/RuntimeInitializerFailure.lean",
+      "expected": "Check all 13 original source spans and the exact DIVISION_BY_ZERO result at [131,140) after eight steps. Retain the ready binding, call and callFailed in that order.",
+      "expected_exit": 0,
+      "expected_named_axioms": {
+        "GeoLean.RuntimeInitializerFailureFixture.exact_failed_initializer_trace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.RuntimeInitializerFailureFixture.projected_spans_match_original": []
+      },
+      "task": "GL-W39-LANG02-REPLAY-POSITIVE"
+    }
+  },
+  "replay_project": "Restore the candidate source into a private Lake project using the selected compiler and dependency pins. Use the pinned Lake executable as LAKE and separate fresh absolute directories for POSITIVE_OUTPUT and NEGATIVE_OUTPUT. Use private writable build output.",
+  "scope_check": "The committed theorem matches the scoped first-failing-initializer statement and its exact state projection. The positive fixture derives the source spans and full failed result. The paired result changes only the trace by removing its final callFailed event. No additional numbered implementation continuation is recorded for this scoped replay.",
+  "status": "ready_for_scoped_standalone_replay",
+  "task": "GL-W39-LANG02-READY",
+  "upstream_replay_audits": {
+    "GL-W06-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W06/exact-method-handoff.json",
+        "sha256": "sha256:f847d236fee0b0dcebda53d1d451132a48effa6400960d337992e49060e9b480"
+      },
+      "checked_named_audit_entries": 10,
+      "recorded_environment_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+      "relationship": "Retains the upstream audited result under its recorded environment with the same compiler and dependency lock as the local candidate."
+    },
+    "GL-W07-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json",
+        "sha256": "sha256:fd9ac38f8589f1ed0e214703f98ad3af02f9d0b68d1d6d63e78189ea5fdb0418"
+      },
+      "checked_named_audit_entries": 21,
+      "recorded_environment_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+      "relationship": "Retains the upstream audited result under its recorded environment with the same compiler and dependency lock as the local candidate."
+    }
+  }
+}
