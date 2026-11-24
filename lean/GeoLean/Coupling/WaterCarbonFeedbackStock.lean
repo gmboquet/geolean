@@ -87,6 +87,52 @@ def check {approved : Approved} {selection measurement : Original} {limits : Lim
       else .error .openingMismatch
   else .error .configurationIdentity
 
+/-- Reuse the configuration's original parse equation when admitting the
+opening. The old and staged checkers share the same value projection. -/
+def Checked.fromValue {approved : Approved} {selection measurement : Original} {limits : Limits}
+    {field : WaterCarbonFeedbackOriginals.Checked approved selection measurement limits}
+    {selected : WaterCarbonFeedbackModel.Selection} {sources : WaterCarbonFeedbackModel.Originals}
+    {model : WaterCarbonFeedbackModel.Checked field selected sources} {configuration : Original}
+    {value : Value} {opening : Opening}
+    (pin : configuration.measuredDigest = selected.configuration)
+    (decoded : decodeBytes some configuration.bytes limits = some value)
+    (projected : decodeOpening field.selectedValue selected.receiver value = some opening)
+    (agrees : opening.initialCarbon = carbonOpening opening.controlled model.operands) :
+    Checked model configuration :=
+  ⟨opening, pin, by
+    unfold decodeBytes at decoded ⊢
+    cases parsed : parseBytes configuration.bytes limits with
+    | error reason =>
+        simp only [parsed] at decoded
+        contradiction
+    | ok actual =>
+        simp only [parsed, Option.some.injEq] at decoded
+        simpa only [parsed, decoded] using projected,
+    agrees⟩
+
+theorem Checked.fromValue_exact {approved : Approved} {selection measurement : Original} {limits : Limits}
+    {field : WaterCarbonFeedbackOriginals.Checked approved selection measurement limits}
+    {selected : WaterCarbonFeedbackModel.Selection} {sources : WaterCarbonFeedbackModel.Originals}
+    {model : WaterCarbonFeedbackModel.Checked field selected sources} {configuration : Original}
+    {value : Value} {opening : Opening}
+    (pin : configuration.measuredDigest = selected.configuration)
+    (decoded : decodeBytes some configuration.bytes limits = some value)
+    (projected : decodeOpening field.selectedValue selected.receiver value = some opening)
+    (agrees : opening.initialCarbon = carbonOpening opening.controlled model.operands) :
+    check model configuration = .ok (Checked.fromValue pin decoded projected agrees) := by
+  let checked := Checked.fromValue pin decoded projected agrees
+  have obtained : decodeBytes (decodeOpening field.selectedValue selected.receiver) configuration.bytes limits =
+      some opening := checked.decoded
+  simp only [check, dif_pos pin]
+  split
+  · rename_i missing
+    rw [obtained] at missing
+    contradiction
+  · rename_i actual found
+    have same : actual = opening := Option.some.inj (found.symm.trans obtained)
+    subst actual
+    simp only [dif_pos agrees, Checked.fromValue]
+
 theorem Checked.original {approved : Approved} {selection measurement : Original} {limits : Limits}
     {field : WaterCarbonFeedbackOriginals.Checked approved selection measurement limits}
     {selected : WaterCarbonFeedbackModel.Selection} {sources : WaterCarbonFeedbackModel.Originals}

@@ -83,11 +83,22 @@ structure Accepted (limits : Limits) (bits : Nat) (approved : Approval) (sources
   verified : Verified limits approved sources claim
 
 def verifyBytes (limits : Limits) (bits : Nat) (approved : Approval) (sources : Originals)
-    (raw : List UInt8) : Option (Accepted limits bits approved sources raw) :=
-  match decoded : decodeBytes (decodeClaim bits) raw limits with
-  | none => none
-  | some claim => (verify limits approved sources claim).toOption.map fun verified =>
-      ⟨claim, decoded, verified⟩
+    (raw : List UInt8) : Option (Accepted limits bits approved sources raw) := do
+  let ⟨claim, decoded⟩ ← (decodeBytes (decodeClaim bits) raw limits).attach
+  let verified ← (verify limits approved sources claim).toOption
+  return ⟨claim, decoded, verified⟩
+
+private theorem attachExact {α : Type} {decoded : Option α} {value : α} (exact : decoded = some value) :
+    decoded.attach = some ⟨value, exact⟩ := by
+  subst decoded
+  rfl
+
+theorem Accepted.exact {limits bits approved sources raw}
+    (accepted : Accepted limits bits approved sources raw) :
+    verifyBytes limits bits approved sources raw = some accepted := by
+  cases accepted with
+  | mk claim decoded verified =>
+      simp [verifyBytes, attachExact decoded, verified.exact, Except.toOption]
 
 theorem Accepted.original_claim {limits bits approved sources raw}
     (accepted : Accepted limits bits approved sources raw) :
