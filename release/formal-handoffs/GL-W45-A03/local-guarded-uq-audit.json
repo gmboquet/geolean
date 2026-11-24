@@ -1,0 +1,394 @@
+{
+  "audit": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "command": "LEAN_PATH=FIXTURE_OBJECTS:LAKE_IMPORT_PATH lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/GuardedUQFinalAudit.olean GuardedUQFinalAudit.lean",
+    "diagnostics_sha256": "sha256:f4102d0071d2fcb1c825814d002f55489b2da489027e615abf91481968621e39",
+    "exit_code": 0,
+    "kernel_signatures": {
+      "GeoLean.ContinuousBoundedIIDFixture.original_bounds_apply_to_a_continuous_sample": "GeoLean.ContinuousBoundedIIDFixture.original_bounds_apply_to_a_continuous_sample : (GeoLean.Statistics.ContinuousBoundedIID.law\n        1000).real\n    {sample |\n      \u00ac((\u2211 i, GeoLean.Statistics.ContinuousBoundedIID.observed (1 / 1000) i sample) / 1000 - 51 / 1000 \u2264 1 / 2 \u2227\n          1 / 2 \u2264 (\u2211 i, GeoLean.Statistics.ContinuousBoundedIID.observed (1 / 1000) i sample) / 1000 + 51 / 1000)} \u2264\n  1 / 20",
+      "GeoLean.General.SolverCertificate.encloses_requested_original_solution": "@GeoLean.General.SolverCertificate.encloses_requested_original_solution : \u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9]\n  [inst_1 : DecidableEq \u03b9] (certificate : GeoLean.General.SolverCertificate \u03b9) (operator : \u03b9 \u2192 \u03b9 \u2192 \u211d)\n  (rhs candidate : \u03b9 \u2192 \u211d) (radius : \u211d),\n  certificate.operator = operator \u2192\n    certificate.rhs = rhs \u2192\n      certificate.candidate = candidate \u2192\n        certificate.residualUpper / certificate.stabilityLower \u2264 radius \u2192\n          \u2203! solution,\n            GeoLean.MatrixBounds.applyMatrix operator solution = rhs \u2227\n              \u2200 (coordinate : \u03b9), |solution coordinate - candidate coordinate| \u2264 radius",
+      "GeoLean.GuardedUQOriginalScopeFixture.original_posterior_authority": "GeoLean.GuardedUQOriginalScopeFixture.original_posterior_authority : \u2203 c,\n  GeoLean.GuardedUQOriginalScopeFixture.selected\u271d = some c \u2227\n    c.scope = GeoLean.GuardedUQOriginalScopeFixture.expectedScope\u271d \u2227\n      c.Claim \u2227\n        c.declaredLaw.family = \"continuous-nonfinite/v1\" \u2227\n          c.declaredLaw.premises = [\"uniform-unit-prior\"] \u2227\n            c.declaredLaw.sourceDigest = GeoLean.GuardedUQOriginalScopeFixture.originals\u271d.lawDigest \u2227\n              c.surrogate.Resolved \u2227 c.surrogate.basis = \"fixture-exact-error\"",
+      "GeoLean.GuardedUQOriginalScopeFixture.original_scope_checks": "GeoLean.GuardedUQOriginalScopeFixture.original_scope_checks : Option.map GeoLean.UQ.GuardedSource.Certificate.scope\n    GeoLean.GuardedUQOriginalScopeFixture.selected\u271d =\n  some GeoLean.GuardedUQOriginalScopeFixture.expectedScope\u271d",
+      "GeoLean.GuardedUQScopeMismatchFixture.original_scope_checks": "GeoLean.GuardedUQScopeMismatchFixture.original_scope_checks : Option.map GeoLean.UQ.GuardedSource.Certificate.scope\n    GeoLean.GuardedUQScopeMismatchFixture.selected\u271d =\n  some GeoLean.GuardedUQScopeMismatchFixture.expectedScope\u271d",
+      "GeoLean.GuardedUQScopeMismatchFixture.relabelled_model_premises_refused": "GeoLean.GuardedUQScopeMismatchFixture.relabelled_model_premises_refused : Option.map\n    GeoLean.UQ.GuardedSource.Certificate.scope GeoLean.GuardedUQScopeMismatchFixture.selected\u271d \u2260\n  some GeoLean.GuardedUQScopeMismatchFixture.relabelledScope\u271d",
+      "GeoLean.UQ.GuardedSource.Certificate.scope_sound": "@GeoLean.UQ.GuardedSource.Certificate.scope_sound : \u2200 {input : GeoLean.UQ.GuardedSource.Originals}\n  {limits : GeoLean.Wire.Limits} {bits : \u2115} {profile : GeoLean.UQ.GuardedSource.Profile}\n  (c : GeoLean.UQ.GuardedSource.Certificate input limits bits profile),\n  c.scope.law.family = c.declaredLaw.family \u2227\n    c.scope.law.premises = c.declaredLaw.premises \u2227\n      c.declaredLaw.sourceDigest = input.lawDigest \u2227 c.surrogate.Resolved \u2227 c.scope.surrogateBasis = c.surrogate.basis",
+      "GeoLean.UQ.GuardedSource.selected_scope_authority": "@GeoLean.UQ.GuardedSource.selected_scope_authority : \u2200 {profile : GeoLean.UQ.GuardedSource.Profile}\n  {input : GeoLean.UQ.GuardedSource.Originals} {limits : GeoLean.Wire.Limits} {bits : \u2115}\n  {scope : GeoLean.UQ.GuardedSource.Scope},\n  Option.map GeoLean.UQ.GuardedSource.Certificate.scope (GeoLean.UQ.GuardedSource.replay profile input limits bits) =\n      some scope \u2192\n    \u2203 c,\n      GeoLean.UQ.GuardedSource.replay profile input limits bits = some c \u2227\n        c.scope = scope \u2227\n          c.Claim \u2227\n            scope.law.family = c.declaredLaw.family \u2227\n              scope.law.premises = c.declaredLaw.premises \u2227\n                c.declaredLaw.sourceDigest = input.lawDigest \u2227\n                  c.surrogate.Resolved \u2227 scope.surrogateBasis = c.surrogate.basis",
+      "GeoLean.UQ.GuardedSource.selected_sound": "@GeoLean.UQ.GuardedSource.selected_sound : \u2200 {profile : GeoLean.UQ.GuardedSource.Profile}\n  {input : GeoLean.UQ.GuardedSource.Originals} {limits : GeoLean.Wire.Limits} {bits : \u2115}\n  {scope : GeoLean.UQ.GuardedSource.Scope},\n  Option.map GeoLean.UQ.GuardedSource.Certificate.scope (GeoLean.UQ.GuardedSource.replay profile input limits bits) =\n      some scope \u2192\n    \u2203 c, GeoLean.UQ.GuardedSource.replay profile input limits bits = some c \u2227 c.scope = scope \u2227 c.Claim"
+    },
+    "named_axioms": {
+      "GeoLean.ContinuousBoundedIIDFixture.original_bounds_apply_to_a_continuous_sample": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.SolverCertificate.encloses_requested_original_solution": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.GuardedUQOriginalScopeFixture.original_posterior_authority": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.GuardedUQOriginalScopeFixture.original_scope_checks": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.GuardedUQScopeMismatchFixture.original_scope_checks": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.GuardedUQScopeMismatchFixture.relabelled_model_premises_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.GuardedSource.Certificate.scope_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.GuardedSource.selected_scope_authority": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.UQ.GuardedSource.selected_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:3d65bd1d2dde9b0d66aabeefb3c2c211deb71fa886d386deb317cc81df3663a9",
+    "source_sha256": "sha256:659f19ac1e856ec93da7443e95167adf8eea479de991bc8a747475c26f97d333"
+  },
+  "audited_application": {
+    "certificate": "The selected proof uses the original source, request, law and likelihood bytes under an independently chosen profile. The checked scope comes from that exact certificate and its original law and surrogate evidence.",
+    "conclusion": "A conditional profile claim, original model premises and measured law identity, and resolved surrogate basis are jointly checked. The conditional posterior does not assert sample coverage. The global dual cases preserve all-law scope and keep an attained optimum conditional on the exact zero gap.",
+    "control": {
+      "claim_scopes": {
+        "changed": "sha256:0040ab27f71799dd92b5f27f13dab6f6faa5c25b4619e7da25ae60ac45f54e1a",
+        "original": "sha256:bd7e297e70075b9db254dcfc458d3a8fb0cd5c513a9ec1387eab21bdf2f39ab1"
+      },
+      "mutation": {
+        "changed": [
+          "independent-samples"
+        ],
+        "field": "law.model_premises",
+        "original": [
+          "uniform-unit-prior"
+        ]
+      },
+      "observed": "Replay admits the exact original scope. The output of the same exact selected conditional-posterior replay cannot equal the relabelled scope.",
+      "original_request": {
+        "bytes": 300,
+        "path": "tests/fixtures/continuous_uq/posterior-request.json",
+        "sha256": "sha256:8cdc7a46511a36b76fa5361c06c318c6bcc67e6757a65c315aaae86061431a72"
+      }
+    },
+    "declaration": "GeoLean.UQ.GuardedSource.selected_scope_authority",
+    "retained_base_outcomes": {
+      "changed-model-premises": "refused",
+      "conditional-posterior": "conditional-formal-result",
+      "coverage-overclaim": "refused",
+      "forward-enclosure": "conditional-formal-result",
+      "global-dual": "conditional-formal-result",
+      "local-optimum": "refused",
+      "optimistic-diagnostics": "conditional-formal-result",
+      "sample-only": "refused",
+      "unresolved-fit": "refused",
+      "wrong-request-profile": "refused"
+    },
+    "retained_partitioned_claims": {
+      "partitioned-attained": {
+        "dual_upper": "1/2",
+        "end_to_end_upper": "11/20",
+        "feasible": "1/2",
+        "gap": "0/1"
+      },
+      "partitioned-positive-gap": {
+        "dual_upper": "1/2",
+        "end_to_end_upper": "11/20",
+        "feasible": "0/1",
+        "gap": "1/2"
+      }
+    },
+    "retained_partitioned_refusals": {
+      "excess-expanded-bound": "ceilingExceeded",
+      "finite-table-in-place-of-law": "lawRejected",
+      "foreign-candidate": "originalMismatch",
+      "interior-dual-violation": "invalidDual",
+      "retargeted-report": "scopeMismatch",
+      "wrong-seam-cell": "invalidWitness"
+    }
+  },
+  "candidate_revision": "0a5ee37dddeafa42ef5090423be2724a3f26f3ca",
+  "depends_on": [
+    "GL-W45-A03-REPLAY-POSITIVE",
+    "GL-W45-A03-REPLAY-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "format": "geolean-local-guarded-uq-audit/1",
+  "implementation": {
+    "bytes": 3978,
+    "path": "release/formal-handoffs/GL-W45-A03/local-implementation.json",
+    "sha256": "sha256:ffd30cdd24487a1b81cc3df2fbe1550f246263b310c8eb386ecd324882eecb0c"
+  },
+  "import_identities": {
+    "external_bundle_matches": 3236,
+    "external_count": 3236,
+    "external_inventory_sha256": "sha256:5ea0094392b9b4cbe5560cc1023cec1490e6ab1139bbe663f4e67625d69c810a",
+    "identification": "Union of the transitive Lake import-artifact lists for the selected source and fixture-support roots. GeoLean source bytes come from the selected Git candidate. All external original sources and imported objects match the approved bundle inventory.",
+    "owned_count": 59,
+    "owned_inventory_sha256": "sha256:88e800ac1252832087cf8e3e6ea1cb969d9248a7f4034c2d832339119907a1b0",
+    "owned_rebuilt_count": 1,
+    "target_identities": {
+      "GeoLean.General.SolverCertificates": {
+        "import_module_count": 3238,
+        "object": {
+          "bytes": 495192,
+          "path": ".lake/build/lib/lean/GeoLean/General/SolverCertificates.olean",
+          "sha256": "sha256:19ff5d0127b4fc8357fae380b439f8d8193ec2cabe5542e582c616f225817cbc"
+        },
+        "setup_import_roster_sha256": "sha256:304143a026f14e52096e78494d23215965729b2a54454bb2569a4135129b2eaa",
+        "source": {
+          "bytes": 9143,
+          "path": "lean/GeoLean/General/SolverCertificates.lean",
+          "sha256": "sha256:004d447f767c9351bef86836530fb26479a55d90dd9e653fea5099c6b67a24ab"
+        }
+      },
+      "GeoLean.General.SolverReplay": {
+        "import_module_count": 3252,
+        "object": {
+          "bytes": 660504,
+          "path": ".lake/build/lib/lean/GeoLean/General/SolverReplay.olean",
+          "sha256": "sha256:cd5a6a5a9966727dcf072a1ee3049e477797e590c6908bbdfe3244e2376d4a1c"
+        },
+        "setup_import_roster_sha256": "sha256:18ec376cd78145d4e127d7b146f966c1b1db7471e2f0705bc944780199c6c4f2",
+        "source": {
+          "bytes": 11720,
+          "path": "lean/GeoLean/General/SolverReplay.lean",
+          "sha256": "sha256:3cf87d0308bcd4857c81d27d865a0ba0e076ec281dc35ee7bdcc488a9b84db16"
+        }
+      },
+      "GeoLean.Statistics.BoundedIIDSource": {
+        "import_module_count": 3247,
+        "object": {
+          "bytes": 581400,
+          "path": ".lake/build/lib/lean/GeoLean/Statistics/BoundedIIDSource.olean",
+          "sha256": "sha256:8f17c5b5614e584e3d4ef36f6b3ed2095352624a719c33479584e8eb5a64eb45"
+        },
+        "setup_import_roster_sha256": "sha256:c17e1d748430666d7b194b4d801191b3f514e8df2b6ce96d2ebbdee83186d4f4",
+        "source": {
+          "bytes": 7715,
+          "path": "lean/GeoLean/Statistics/BoundedIIDSource.lean",
+          "sha256": "sha256:ec42bb0fc3f6960b75a9ee7451e4fab6ea728f331128d8f5c5258dc21d4d9f41"
+        }
+      },
+      "GeoLean.Statistics.ContinuousBoundedIID": {
+        "import_module_count": 3242,
+        "object": {
+          "bytes": 126984,
+          "path": ".lake/build/lib/lean/GeoLean/Statistics/ContinuousBoundedIID.olean",
+          "sha256": "sha256:aa916b7641d26ef4835eaf6c5b672152b5fb8820a7457455dcf4157e20dd13fe"
+        },
+        "setup_import_roster_sha256": "sha256:42501304e984dd8e6b42b0e4dd9eef9c31d276a6ad78e9b9be583725c333508a",
+        "source": {
+          "bytes": 3067,
+          "path": "lean/GeoLean/Statistics/ContinuousBoundedIID.lean",
+          "sha256": "sha256:1ce1913473820772471466b95d3330cf75c741ea67fb2da7a76a1a1a7c727042"
+        }
+      },
+      "GeoLean.UQ.ForwardSource": {
+        "import_module_count": 3087,
+        "object": {
+          "bytes": 1653912,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/ForwardSource.olean",
+          "sha256": "sha256:d804420896ff57b67bb6cd498593d6a7f7d1c8d11b69f960f51b17e92c5377d8"
+        },
+        "setup_import_roster_sha256": "sha256:aa4f5ecdc06781bcd0ef094a3bc16455ef4217c666e3c793d87528d2b1d567d0",
+        "source": {
+          "bytes": 20636,
+          "path": "lean/GeoLean/UQ/ForwardSource.lean",
+          "sha256": "sha256:7f0de91b7a9d7ff794ad3590e8c732b9ff6569e7613368d1567d737ae89f4387"
+        }
+      },
+      "GeoLean.UQ.GuardedSource": {
+        "import_module_count": 3090,
+        "object": {
+          "bytes": 464368,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/GuardedSource.olean",
+          "sha256": "sha256:dc258a7faa2f01e85a6ac73bb02bb479d1a1d21d999cf40b0de6b06832fdab39"
+        },
+        "setup_import_roster_sha256": "sha256:07d2d3424b3d446f7d32f00de65b4c1807a0294308da533d8cb20bfaa83fd5ba",
+        "source": {
+          "bytes": 6672,
+          "path": "lean/GeoLean/UQ/GuardedSource.lean",
+          "sha256": "sha256:1e31bf32628b8f291fb1b68e70b68ef0f0fd9e95e4fe1c241cb34aea3cefdc99"
+        }
+      },
+      "GeoLean.UQ.PartitionedDualGuard": {
+        "import_module_count": 3276,
+        "object": {
+          "bytes": 161272,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/PartitionedDualGuard.olean",
+          "sha256": "sha256:8bfd92f730a03aa797686c1d85ed94570980cebfcc5d42923b8edfd6105cc28b"
+        },
+        "setup_import_roster_sha256": "sha256:65e5a295571188bf65423d5c2cdbfee24c02317b55468e17e3ca26354358653f",
+        "source": {
+          "bytes": 3278,
+          "path": "lean/GeoLean/UQ/PartitionedDualGuard.lean",
+          "sha256": "sha256:1ae466e784dd4255d0f8d9c771911f868942389f24a344edc9ab0b0fa385cde3"
+        }
+      },
+      "GeoLean.UQ.PosteriorSource": {
+        "import_module_count": 3088,
+        "object": {
+          "bytes": 1580376,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/PosteriorSource.olean",
+          "sha256": "sha256:0e85b8adf2b8cefef632f36cb1ce0c6f404957c093836974ea56151a299c1fc6"
+        },
+        "setup_import_roster_sha256": "sha256:17d8da59d01101438fcea6db64ce2e19851480f24f90d712a5719e9e9137e3c5",
+        "source": {
+          "bytes": 26187,
+          "path": "lean/GeoLean/UQ/PosteriorSource.lean",
+          "sha256": "sha256:471bb51fa27ecf7e9cd424cfc4fd1b0c2a900e14107c3a8ea39646998f5d9a12"
+        }
+      },
+      "GeoLean.UQ.RobustSource": {
+        "import_module_count": 3088,
+        "object": {
+          "bytes": 2150128,
+          "path": ".lake/build/lib/lean/GeoLean/UQ/RobustSource.olean",
+          "sha256": "sha256:4bb574322a4b05c568664c6f3ed9b0ee423a5a061816f3cbeefe0868c77bd9c0"
+        },
+        "setup_import_roster_sha256": "sha256:17d8da59d01101438fcea6db64ce2e19851480f24f90d712a5719e9e9137e3c5",
+        "source": {
+          "bytes": 26773,
+          "path": "lean/GeoLean/UQ/RobustSource.lean",
+          "sha256": "sha256:0bcc757b93e2c4c0d6935c6127eff7e6f11cb4b00d0abdfec07c9f26f524f692"
+        }
+      }
+    }
+  },
+  "next_handoff": {
+    "missing": [
+      "GL-W41-A01-HANDOFF",
+      "GL-W44-A01-HANDOFF",
+      "Independently selected installed SciCert candidate and exact original scientific application evidence"
+    ],
+    "status": "open_candidate_correspondence",
+    "task": "GL-W45-A03-HANDOFF"
+  },
+  "observed_replays": {
+    "negative": {
+      "bytes": 5122,
+      "path": "release/formal-handoffs/GL-W45-A03/local-negative-replay.json",
+      "sha256": "sha256:40449df893e2aad875b34c4d306ebc8e1cc12754b812f9e3cd6b1427f49509e8"
+    },
+    "positive": {
+      "bytes": 55610,
+      "path": "release/formal-handoffs/GL-W45-A03/local-positive-replay.json",
+      "sha256": "sha256:0f83128dbafbac6189ccbf76d373d2cd32d489c5de2c2ff06a446417f6a1e70a"
+    }
+  },
+  "readiness": {
+    "bytes": 26412,
+    "path": "release/formal-handoffs/GL-W45-A03/local-readiness.json",
+    "sha256": "sha256:158dc8a5a1b3b5d7847d1a6c231cb40423a1a2f1aafe661b4632a59fd786d1e7"
+  },
+  "remaining": [
+    "The physically selected prior, exact and approximate likelihoods, measured moments, normalization and numerical applications independently establish any actual posterior claim.",
+    "Original solver and surrogate execution, validated channel bounds, field assumptions and any coverage or global optimality premises remain separate from the decoded declaration.",
+    "The candidate and proof environment need independent approval, with exact GL-W41-A01-HANDOFF and GL-W44-A01-HANDOFF on the selected application."
+  ],
+  "scope": {
+    "bytes": 3277,
+    "path": "release/formal-handoffs/GL-W45-A03/local-scope.json",
+    "sha256": "sha256:d0359769dd07a6992b7c115ce5d18e59b07da747920383a18894d484a9dbba78"
+  },
+  "status": "audited_scoped_standalone",
+  "task": "GL-W45-A03-AUDIT",
+  "upstream_audits": {
+    "GL-W41-A01-AUDIT": {
+      "application": "The original residual/stability witness is scoped to the exact selected matrix and right hand side. The actual UQ solver and surrogate still require their original validated evidence.",
+      "record": {
+        "bytes": 25604,
+        "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-audit.json",
+        "sha256": "sha256:12236c8d0f1de10102b991e01c1ff1ec83b5d60d49e9736a187ea861950a90df"
+      },
+      "revision": "216744929486f546c28d4aea7f999ac2d006d16f",
+      "selected_theorem": "GeoLean.General.SolverCertificate.encloses_requested_original_solution",
+      "source": {
+        "bytes": 9143,
+        "path": "lean/GeoLean/General/SolverCertificates.lean",
+        "sha256": "sha256:004d447f767c9351bef86836530fb26479a55d90dd9e653fea5099c6b67a24ab"
+      }
+    },
+    "GL-W44-A01-AUDIT": {
+      "application": "The selected statistical theorem explicitly quantifies its continuous-law and numerical observation assumptions. It confers no coverage on a posterior sample or a different prior.",
+      "record": {
+        "bytes": 21122,
+        "path": "release/formal-handoffs/GL-W44-A01/local-statistical-family-audit.json",
+        "sha256": "sha256:bde368c858c4cdf24191e00147bc9c0026907470b11a24c9e6c291261dc451d8"
+      },
+      "revision": "633f709db60866b3f62cba799d35c060ed854336",
+      "selected_theorem": "GeoLean.ContinuousBoundedIIDFixture.original_bounds_apply_to_a_continuous_sample",
+      "source": {
+        "bytes": 3067,
+        "path": "lean/GeoLean/Statistics/ContinuousBoundedIID.lean",
+        "sha256": "sha256:1ce1913473820772471466b95d3330cf75c741ea67fb2da7a76a1a1a7c727042"
+      }
+    }
+  }
+}
