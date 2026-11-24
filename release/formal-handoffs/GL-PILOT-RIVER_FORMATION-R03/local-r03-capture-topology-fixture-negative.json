@@ -1,0 +1,74 @@
+{
+  "declarations": [
+    "GeoLean.RiverR03CaptureControl.frozen_arrows_keep_the_later_survey_metadata",
+    "GeoLean.RiverR03CaptureControl.frozen_topology_cannot_pass_as_an_outlet_switch"
+  ],
+  "expected": {
+    "accepted": false,
+    "old_outlet_walk_still_present": true,
+    "reason": "The alleged later network is frozen at the earlier edges and does not support the contracted outlet switch.",
+    "self_selected_frozen_topology_accepted": false
+  },
+  "fixture": {
+    "bytes": 1129,
+    "path": "tests/lean/support/RiverR03CaptureTopologyControl.lean",
+    "sha256": "sha256:0796b0cd0ee511b56ca3469d81cd70eed6ae362b318b898c8e03aad445ff797a"
+  },
+  "format": "geolean-river-r03-capture-topology-negative/1",
+  "mutation": {
+    "changed": [
+      [
+        "fork",
+        "old-arm"
+      ],
+      [
+        "inlet",
+        "fork"
+      ],
+      [
+        "old-arm",
+        "old-outlet"
+      ],
+      [
+        "new-arm",
+        "new-outlet"
+      ]
+    ],
+    "field": "/after/network/arrows",
+    "original": [
+      [
+        "fork",
+        "new-arm"
+      ],
+      [
+        "inlet",
+        "fork"
+      ],
+      [
+        "old-arm",
+        "old-outlet"
+      ],
+      [
+        "new-arm",
+        "new-outlet"
+      ]
+    ],
+    "unchanged": [
+      "later survey and network original references",
+      "all observation times and map support",
+      "vertex roster and outlet labels",
+      "proposed switch evidence"
+    ]
+  },
+  "original_fixture": {
+    "bytes": 2075,
+    "path": "tests/lean/support/RiverR03CaptureTopology.lean",
+    "sha256": "sha256:2b23247ebc5bdf4f2c3d884abdfbab96760712527a2532d677cfd567e695732a"
+  },
+  "selected_positive": {
+    "bytes": 1992,
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03/local-r03-capture-topology-fixture-positive.json",
+    "sha256": "sha256:e66ae4a0039d6501152b94f2e15c568278c03699579796b42c161ebe5cc51296"
+  },
+  "task": "GL-PILOT-RIVER_FORMATION-R03-FIXTURE-NEGATIVE"
+}
