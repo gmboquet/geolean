@@ -1,4 +1,5 @@
 import GeoLean.Coupling.WaterCarbonFeedbackField
+import GeoLean.Coupling.WaterCarbonFeedbackLedger
 
 namespace GeoLean.WaterCarbonFeedbackDynamicsFixture
 
@@ -90,9 +91,12 @@ private def makeApproved (selection measurement protocol : Original) : Approved 
     basis := [("sensor", "sha256:5d6efe23a6e0189e8f3649a0c3298d97d26edeb64e08e166c44a76668a453433"),
               ("drift", "sha256:726cc986b69f92d408c44e4583392236253bf29bf3a0e74a522fb93105f0ddf7")] }
 
-private def makeSelected (config request trajectory : Original) : WaterCarbonFeedbackModel.Selection :=
+private def receiverPin := "sha256:ba49d520c687a06c4dba59b341315d7666d22af176a9a855c41a5214dfb11442"
+
+private def makeSelected (config request trajectory : Original) (receiver : String) :
+    WaterCarbonFeedbackModel.Selection :=
   { transfer := "sha256:9a1e09fa4e3735f686f3c453a5b96608b2b5516c101417c3965bd9e1f98136ee"
-    receiver := "sha256:ba49d520c687a06c4dba59b341315d7666d22af176a9a855c41a5214dfb11442"
+    receiver
     configuration := config.measuredDigest
     model := modelOriginal.measuredDigest
     baselineRequest := baselineRequest.measuredDigest
@@ -100,10 +104,11 @@ private def makeSelected (config request trajectory : Original) : WaterCarbonFee
     baselineTrajectory := baselineTrajectory.measuredDigest
     changedTrajectory := trajectory.measuredDigest }
 
-private def trial? (selection measurement design config request trajectory : Original) : Option Trial := do
+private def trial? (selection measurement design config request trajectory : Original)
+    (receiver : String := receiverPin) : Option Trial := do
   let approved := makeApproved selection measurement design
   let field ← (WaterCarbonFeedbackOriginals.check approved selection measurement limits).toOption
-  let selected := makeSelected config request trajectory
+  let selected := makeSelected config request trajectory receiver
   let sources : WaterCarbonFeedbackModel.Originals :=
     ⟨design, baselineRequest, request, baselineTrajectory, trajectory⟩
   let model ← (WaterCarbonFeedbackModel.check field selected sources).toOption
@@ -479,6 +484,81 @@ private def pairedFieldReviews (water carbon : Option Trial) :
 
 #eval "Water–Carbon verified original calibrated field pairs, scoped model and field decisions, and cross-control refusal"
 
+private def ledgerCandidate : Original :=
+  ⟨"sha256:c36b6fcebaeda9c615b058a8e88f1d69cb7c32e647d4bb39403383421d952bb6",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/ledger-candidate.json").toUTF8.data.toList⟩
+
+private def ledgerReceiver : Original :=
+  ⟨"sha256:da721ced7004cf58829144d5c936f25388b47c04e92aac31115e7222690cc032",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/ledger-receiver.json").toUTF8.data.toList⟩
+
+private def ledgerConfiguration : Original :=
+  ⟨"sha256:510622f6d1c73714f864f072c49669ba0d7db2759d76a0c81bae383a7feb11c2",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/ledger-configuration.json").toUTF8.data.toList⟩
+
+private def ledgerProtocol : Original :=
+  ⟨"sha256:a833ce6facc3aa463b146458e04eb30ec86791347905ecfddf6467e849dc6fd4",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/ledger-protocol.json").toUTF8.data.toList⟩
+
+private def ledgerOutput : Original :=
+  ⟨"sha256:1949d991ff4da1f1734414909cfc84b2a20a30aa9ddb0f5f2e36d1145655600f",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/ledger-output.json").toUTF8.data.toList⟩
+
+private def forgedCheckpoint : Original :=
+  ⟨"sha256:afbd27fcfae2be9f2ecd6dfcb42d3a69a1bf7cc8128393b0c410b442fc58cb4a",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/ledger-output-forged-checkpoint.json").toUTF8.data.toList⟩
+
+private def ledgerWaterSelection : Original :=
+  ⟨"sha256:6a2e716ebe58d80e4320956b1c80ba62766249eb7a8d15b8482fe9c9599c8752",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/ledger-water-selection.json").toUTF8.data.toList⟩
+
+private def ledgerWaterMeasurement : Original :=
+  ⟨"sha256:0728e49abcbc814f7b70f644f31b23eb4167190a4967a87bae7b84f33c655924",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/ledger-water-measurement.json").toUTF8.data.toList⟩
+
+private def ledgerCarbonSelection : Original :=
+  ⟨"sha256:72101c6b32cbd9ca5815f8747008b841dc0ffd99761d6ada6f19d72666e27844",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/ledger-carbon-selection.json").toUTF8.data.toList⟩
+
+private def ledgerCarbonMeasurement : Original :=
+  ⟨"sha256:39b32c4364ea5e9964996b56ec361866d28d969c8a961bec4e3042ec0c45067b",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/ledger-carbon-measurement.json").toUTF8.data.toList⟩
+
+open GeoLean.Coupling.WaterCarbonFeedbackLedger (Targets)
+
+private inductive LedgerReplay where
+  | ok (targets : Targets) (horizon : ℚ × ℚ) (tolerances : Option Band) (field : Decision)
+  | error (failure : WaterCarbonFeedbackLedger.Failure)
+  deriving DecidableEq
+
+private def ledgerReplay (receiver candidate output : Original) (outputPin : String) :
+    Option LedgerReplay := do
+  let water ← trial? ledgerWaterSelection ledgerWaterMeasurement ledgerProtocol ledgerConfiguration
+    waterRequest waterTrajectory ledgerReceiver.measuredDigest
+  let carbon ← trial? ledgerCarbonSelection ledgerCarbonMeasurement ledgerProtocol ledgerConfiguration
+    carbonRequest carbonTrajectory ledgerReceiver.measuredDigest
+  let registered ← (WaterCarbonFeedbackRuns.check water carbon modelOriginal).toOption
+  match WaterCarbonFeedbackLedger.check registered ⟨receiver, candidate, output⟩
+      ⟨ledgerCandidate.measuredDigest, outputPin⟩ with
+  | .error failure => return .error failure
+  | .ok checked =>
+      return .ok checked.targets (checked.targets.horizon.state (registered.run .baseline).opening.1)
+        water.model.operands.balanceTolerance (WaterCarbonFeedbackField.pairDecision registered)
+
+#guard ledgerReplay ledgerReceiver ledgerCandidate ledgerOutput ledgerOutput.measuredDigest = some (.ok
+  ⟨⟨3, 10⟩, [⟨900, ⟨2, 43 / 4⟩⟩, ⟨1800, ⟨1, 8⟩⟩, ⟨3600, ⟨3, 10⟩⟩]⟩ (13, 10) (some (1 / 2, 1 / 2)) .within)
+
+#guard ledgerReplay ledgerReceiver ledgerCandidate forgedCheckpoint forgedCheckpoint.measuredDigest =
+  some (.error .ledgerRejected)
+
+#guard ledgerReplay ledgerReceiver ledgerCandidate forgedCheckpoint ledgerOutput.measuredDigest =
+  some (.error .identityMismatch)
+
+#guard ledgerReplay ledgerCandidate ledgerCandidate ledgerOutput ledgerOutput.measuredDigest =
+  some (.error .identityMismatch)
+
+#eval "Water–Carbon verified original signed lateral and gross amounts, three dated stock targets, and a re-pinned forged checkpoint refusal"
+
 private def pathStop (segment : Segment) : Option (Stop × Nat × Option ℚ) := do
   let registered ← (WaterCarbonFeedbackRuns.check waterTrial carbonTrial modelOriginal).toOption
   let result := transportPath registered.model [segment]
@@ -669,5 +749,8 @@ theorem original_baseline_has_solution_through_horizon :
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackField.review_within_sound
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackField.pair_within_sound
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackField.measurement_rejected_sound
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackLedger.stockEnding_identity
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackLedger.Checked.original_targets
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackLedger.Checked.horizon_target
 
 end GeoLean.WaterCarbonFeedbackDynamicsFixture
