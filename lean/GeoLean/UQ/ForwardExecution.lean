@@ -157,6 +157,26 @@ theorem original_execution_coverage {source request lawBytes pushBytes limits bi
   exact ⟨certificate.source_meaning,
     (sub_le_sub_left budget 1).trans (coverage.trans (measureReal_mono (preimage_mono bounds)))⟩
 
+/-- The same execution also bounds the failure event for the interval in the
+original request, using the one joint-law risk budget. -/
+theorem original_execution_failure_bound {source request lawBytes pushBytes limits bits
+    sourceDigest lawDigest pushDigest}
+    (certificate : OriginalCertificate source request lawBytes pushBytes limits bits
+      sourceDigest lawDigest pushDigest)
+    {Ω : Type*} [MeasurableSpace Ω] (joint : Measure Ω) [IsProbabilityMeasure joint]
+    {law : Measure (Input certificate.packet)} {input : Ω → Input certificate.packet}
+    {trace : Fin 7 → Ω → ℝ} {numericalFailure : Set Ω}
+    (application : Application certificate.packet joint law input trace numericalFailure) :
+    Meaning source request lawBytes pushBytes limits bits sourceDigest lawDigest pushDigest ∧
+      Risk.Bound joint ((trace 6) ⁻¹'
+        (Icc (-(certificate.claim.endToEndUpper : ℝ)) (certificate.claim.endToEndUpper : ℝ))ᶜ)
+        (certificate.claim.totalRiskUpper : ℝ) := by
+  have budget : (certificate.packet.confidence.total : ℝ) ≤ (certificate.claim.totalRiskUpper : ℝ) := by
+    exact_mod_cast certificate.request_accepts.2.2
+  have inclusion := preimage_mono (f := trace 6) (compl_subset_compl.mpr (certified_subset_request certificate))
+  have risk := execution_risk joint certificate.numeric_valid application
+  exact ⟨certificate.source_meaning, ⟨(measureReal_mono inclusion).trans (risk.bound.trans budget)⟩⟩
+
 #print axioms six_increment_error
 #print axioms trace_error
 #print axioms trace_mem_certified
@@ -164,5 +184,6 @@ theorem original_execution_coverage {source request lawBytes pushBytes limits bi
 #print axioms execution_coverage
 #print axioms certified_subset_request
 #print axioms original_execution_coverage
+#print axioms original_execution_failure_bound
 
 end GeoLean.UQ.ForwardExecution
