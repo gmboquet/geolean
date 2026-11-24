@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "bytes": 90486,
+    "path": "provenance/scicert-formal-task-handoffs.json",
+    "revision": "9fe156845ba3aef4335b8bb73eda83a6a62e4b53",
+    "sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e"
+  },
+  "depends_on": [],
+  "existing_handoff": {
+    "bytes": 19012,
+    "path": "release/formal-handoffs/GL-W02-A01/canonical-source-handoff.json",
+    "revision": "8d569a8684e61421612ffed84062bfbc8a9def56",
+    "sha256": "sha256:03bb178fccdbc86823d7fceea1816a6b4e35644690c05abb2f0b5edfbe18f3ea"
+  },
+  "fixture_basis": {
+    "bytes": 5354,
+    "path": "tests/lean/accept/CanonicalSourceReplay.lean",
+    "revision": "ba193dc917576b6d8b96aeaebdf02bc56bb8ee8c",
+    "sha256": "sha256:13dd5e5f5f3524c0984b3754fc946617e05ff1024e0fac6b917a1abcd9ef1578"
+  },
+  "format": "geolean-w02-canonical-source-domain-scope/1",
+  "legacy_profile": "Strict JSON original bytes and fixed scicert-core/0.2 and geolean-core/0.2 NUL-terminated preimage domains",
+  "obligation": "For any two checked original byte inputs and independently selected supported preimage domains, equality of the exact preimage bytes is equivalent to equality of the selected domain and equality of normalized decoded meaning.",
+  "owning_module": {
+    "bytes": 4217,
+    "path": "lean/GeoLean/Wire/CanonicalSource.lean",
+    "revision": "a716f8516ed4f1aa472685a4f1bc01818d503a48",
+    "sha256": "sha256:e4238d765b43b051d70a2b2f4995852877cf348839e62ac825c8a9b0de64f82b"
+  },
+  "proof_targets": [
+    "GeoLean.Wire.Canonical.DigestDomain.of_preimage_eq",
+    "GeoLean.Wire.Canonical.CheckedSource.selected_preimage_meaning_iff"
+  ],
+  "remaining_premises": [
+    "The theorem is about exact preimage bytes. Host SHA-256 supplies the hash measurement.",
+    "Published legacy source stays pinned. Installed SciCert transport and API qualification consume the selected source separately."
+  ],
+  "retained_source_audit": {
+    "bytes": 12771,
+    "path": "release/formal-handoffs/GL-W02-A01/local-canonical-source.json",
+    "revision": "936dc950bf0fa618b097620b4e795ba1d7aa6249",
+    "sha256": "sha256:2a69c43fe00309112e328cc9a43201fddff2d0ce218d20c2170ede6013bc0bed"
+  },
+  "source_commitments": [
+    "Reuse checkSource, CheckedSource.sound, CheckedSource.ingress_agrees and the same-domain preimage theorem.",
+    "Show that the distinct registered leading prefix byte distinguishes the two selected 0.2 domains regardless of the following canonical payload.",
+    "Exercise differently ordered and escaped serializations of the same value, the same payload under a changed domain, and the retained malformed original cases."
+  ],
+  "status": "selected_original_preimage_domains",
+  "task": "GL-W02-A01-SCOPE"
+}
