@@ -1,4 +1,4 @@
-import GeoLean.Coupling.WaterCarbonFeedbackRunContinuation
+import GeoLean.Coupling.WaterCarbonFeedbackExistence
 
 namespace GeoLean.WaterCarbonFeedbackDynamicsFixture
 
@@ -444,6 +444,31 @@ theorem original_baseline_uses_the_retained_terminal_radius (axis : WaterCarbonF
   rw [← Option.some.inj chosen] at enclosed
   simpa only [Rat.cast_zero, Rat.cast_ofNat] using enclosed axis
 
+open GeoLean.Coupling.WaterCarbonFeedbackExistence (clampedField clampedField_eq solve_horizon)
+
+theorem bounded_extension_agrees_on_the_original_boundary :
+    clampedField reconstructedModel (0, 100) = reconstructedModel.rhsReal (0, 100) := by
+  apply clampedField_eq
+  norm_num [Model.inDomain, GeoLean.Validation.SharedSystematicConsistency.realBand, reconstructedModel]
+
+theorem original_baseline_has_solution_through_horizon :
+    ∃ path : ℝ → RealPoint, path 0 = (10, 7) ∧
+      (∀ t ∈ Set.Icc (0 : ℝ) 3600, HasDerivAt path (reconstructedModel.rhsReal (path t)) t) ∧
+      path 3600 = (13, 10) := by
+  obtain ⟨path, initial, derivative, enclosure⟩ := solve_horizon firstStability baseline_spec
+    (transportPath_sound firstStability [first, second]) (by decide +kernel)
+  obtain ⟨radius, chosen, error⟩ := enclosure.terminalError
+  have zero : (transportPath reconstructedModel [first, second]).finalRadius = some 0 := by decide +kernel
+  rw [zero] at chosen
+  rw [← Option.some.inj chosen] at error
+  have water : |(path 3600).1 - 13| ≤ 0 := by
+    simpa only [component, Prod.fst_sub, Point.real, Rat.cast_ofNat, Rat.cast_zero, mul_zero] using error .water
+  have carbon : |(path 3600).2 - 10| ≤ 0 := by
+    simpa only [component, Prod.snd_sub, Point.real, Rat.cast_ofNat, Rat.cast_zero, mul_zero] using error .carbon
+  refine ⟨path, ?_, ?_, Prod.ext (sub_eq_zero.mp (abs_nonpos_iff.mp water)) (sub_eq_zero.mp (abs_nonpos_iff.mp carbon))⟩
+  · simpa only [Point.real, Rat.cast_ofNat, Rat.cast_zero] using initial
+  · simpa only [Rat.cast_ofNat, Rat.cast_zero] using derivative
+
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDynamics.Checked.original
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDynamics.Model.rhs_cast
 #print axioms selected_original_model_recovers_exact_rhs
@@ -490,5 +515,12 @@ theorem original_baseline_uses_the_retained_terminal_radius (axis : WaterCarbonF
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackRunContinuation.registered_enclosed
 #print axioms original_baseline_enclosed_through_final_knot
 #print axioms original_baseline_uses_the_retained_terminal_radius
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackExistence.clampedField_eq
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackExistence.clampedField_bounded_lipschitz
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackExistence.solve_horizon
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackExistence.solve_registered
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackExistence.endpoint_of_complete
+#print axioms bounded_extension_agrees_on_the_original_boundary
+#print axioms original_baseline_has_solution_through_horizon
 
 end GeoLean.WaterCarbonFeedbackDynamicsFixture
