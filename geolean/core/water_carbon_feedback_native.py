@@ -28,6 +28,7 @@ METHODS = (
 )
 DECLARATIONS = (
     "WaterCarbonFeedbackInput.checkedRolePins",
+    "WaterCarbonFeedbackInput.checkedInputAdmissions",
     "WaterCarbonFeedbackInput.checkedClaim",
 )
 MAX_ORIGINAL_BYTES = 1_048_576
@@ -175,6 +176,26 @@ def wireLimits : GeoLean.Wire.Limits :=
 def outcome := verifyBytes wireLimits {limits.arithmetic_bits} approval sources claimBytes
 theorem checkedRolePins : sources.pins = approval.pins := by decide +kernel
 #print axioms checkedRolePins
+
+def waterFieldResult := (controlContext approval sources .water).checkField wireLimits
+def carbonFieldResult := (controlContext approval sources .carbon).checkField wireLimits
+def claimResult := GeoLean.Wire.Fields.decodeBytes (decodeClaim {limits.arithmetic_bits}) claimBytes wireLimits
+
+macro "closeAdmission" : tactic => `(tactic|
+  first | exact ⟨true, by decide +kernel⟩ | exact ⟨false, by decide +kernel⟩)
+
+def waterAdmission : {{ admitted : Bool // waterFieldResult.toOption.isSome = admitted }} := by closeAdmission
+def carbonAdmission : {{ admitted : Bool // carbonFieldResult.toOption.isSome = admitted }} := by closeAdmission
+def claimAdmission : {{ admitted : Bool // claimResult.isSome = admitted }} := by closeAdmission
+
+theorem checkedInputAdmissions :
+    Selected approval sources ∧
+    waterFieldResult.toOption.isSome = waterAdmission.val ∧
+    carbonFieldResult.toOption.isSome = carbonAdmission.val ∧
+    claimResult.isSome = claimAdmission.val :=
+  ⟨by decide +kernel, waterAdmission.property, carbonAdmission.property, claimAdmission.property⟩
+#print axioms checkedInputAdmissions
+
 theorem checkedClaim (accepted : Accepted wireLimits {limits.arithmetic_bits} approval sources claimBytes)
     (replayed : outcome = some accepted) :
     outcome = some accepted ∧ sources.pins = approval.pins ∧
@@ -184,8 +205,10 @@ theorem checkedClaim (accepted : Accepted wireLimits {limits.arithmetic_bits} ap
       (.rejected ∈ accepted.claim.report.decisions → accepted.claim.decision = .rejected) :=
   ⟨replayed, checkedRolePins, accepted.original_claim, accepted.rejects_adverse⟩
 #print axioms checkedClaim
-#eval (outcome.map (fun accepted =>
-  "GEOLEAN_WATER_CARBON_STATUS=" ++ decisionName accepted.claim.decision)).getD "GEOLEAN_WATER_CARBON_REFUSED"
+#eval if waterAdmission.val && carbonAdmission.val && claimAdmission.val then
+  (outcome.map (fun accepted =>
+    "GEOLEAN_WATER_CARBON_STATUS=" ++ decisionName accepted.claim.decision)).getD "GEOLEAN_WATER_CARBON_REFUSED"
+else "GEOLEAN_WATER_CARBON_REFUSED"
 end WaterCarbonFeedbackInput
 """
 
@@ -211,6 +234,7 @@ def replay(selected, installation, stage, *, budget):
     require(len(statuses) == 1, "WATER_CARBON_REPLAY_REPORT")
     return {
         **receipt, "per_input_kernel_proof": False, "compiled_original_replay": True,
+        "kernel_checked_original_admissions": ["role_roster", "water_field", "carbon_field", "claim_decoding"],
         "approval_sha256": raw_digest(selected.approval), "claim_sha256": raw_digest(selected.claim),
         "originals": dict(zip(ROLES, map(raw_digest, selected.originals), strict=True)),
         "conditional_status": statuses[0],
