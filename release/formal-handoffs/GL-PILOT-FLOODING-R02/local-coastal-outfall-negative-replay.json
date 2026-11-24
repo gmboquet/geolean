@@ -1,0 +1,104 @@
+{
+  "candidate_revision": "825e16b40844b3f437410c569895c2d7dba13f3e",
+  "command": "Prepend OUTPUT/original to the pinned Lake LEAN_PATH and run lean -j 1 --tstack=65536 -M 8192 -o OUTPUT/translated/CoastalOutfallNegative.olean tests/lean/support/flooding_r02_coastal_outfall/CoastalOutfallNegative.lean",
+  "depends_on": [
+    "GL-PILOT-FLOODING-R02-REPLAY-POSITIVE",
+    "GL-PILOT-FLOODING-R02-FIXTURE-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "toolchain": "leanprover/lean4:v4.24.0"
+  },
+  "exit_code": 0,
+  "fixture": {
+    "bytes": 2496,
+    "path": "release/formal-handoffs/GL-PILOT-FLOODING-R02/local-coastal-outfall-negative-fixture.json",
+    "sha256": "sha256:1d1bc9507ef3e03d1940eaca95c878cadcb16d691420cfce6ef5c7a9c5978df3"
+  },
+  "fixture_object": {
+    "artifact": "CoastalOutfallNegative.olean",
+    "bytes": 70952,
+    "sha256": "sha256:09dbcf6ea5c3d54e5f5ce03d5510f290cfde8091bfd226d14a9f6a4501c74a8f"
+  },
+  "format": "geolean-local-flooding-r02-coastal-outfall-replay/1",
+  "log": {
+    "artifact": "replay-negative.log",
+    "bytes": 375,
+    "sha256": "sha256:c7020527a946fdb1e4bab252e3d2a4317dfa625b2fba2843ef76764d938689a2"
+  },
+  "named_axioms": {
+    "GeoLean.CoastalOutfallFixture.closed_gate_reconstruction_is_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.CoastalOutfallFixture.old_posting_refused_under_reselection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.CoastalOutfallFixture.substituted_gate_refused": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "observed": {
+    "accepted": false,
+    "changed_coordinate": {
+      "field": "gate",
+      "new": "CLOSED",
+      "old": "OUTFLOW_ONLY",
+      "role": "boundaryModel"
+    },
+    "changed_fixture": {
+      "bytes": 431,
+      "path": "tests/fixtures/flooding_r02_coastal_outfall/closed-gate-v1.json",
+      "sha256": "sha256:5a0f2059f0b79f22536457967259932ccbbf192e5433bb3620adf92ad79141bc"
+    },
+    "closed_calculated_gross_into_coast_m3": [
+      0,
+      0
+    ],
+    "closed_calculated_net_into_inland_m3": [
+      0,
+      0
+    ],
+    "failed_obligation": "The selected original gate and exact directional ledger must agree. The substituted closed gate reconstructs zero exchange and conflicts with the retained outflow.",
+    "reselected_balance_admitted": false,
+    "submitted_gate": "CLOSED",
+    "unchanged_reported_gross_into_coast_m3": [
+      2,
+      12
+    ],
+    "unchanged_reported_net_into_inland_m3": [
+      -12,
+      -2
+    ]
+  },
+  "positive": {
+    "bytes": 13078,
+    "path": "release/formal-handoffs/GL-PILOT-FLOODING-R02/local-coastal-outfall-positive-replay.json",
+    "sha256": "sha256:2b06eb835957badb74f40270594a3fd0689a7beb15a4bc4a4b14c86925d4c34e"
+  },
+  "readiness": {
+    "bytes": 4662,
+    "path": "release/formal-handoffs/GL-PILOT-FLOODING-R02/local-coastal-outfall-readiness.json",
+    "sha256": "sha256:7b599cc5653ae7653aff1cc0068d2a2a59ef312367c4aa64a0cea5af89ac39e4"
+  },
+  "selected_originals": {
+    "bytes": 2005,
+    "path": "tests/fixtures/flooding_r02_coastal_outfall/period-v1.json",
+    "sha256": "sha256:a430d6674ebcc70db843f7c02aa7ac3902b9bf30da4c472a64977e2b176551d6"
+  },
+  "source_module": {
+    "artifact": "CoastalOutfall.olean",
+    "bytes": 897080,
+    "sha256": "sha256:0fb2bb5465345ff1293778712354a9e86223fd165ea36b60acdbf4e19073204d"
+  },
+  "task": "GL-PILOT-FLOODING-R02-REPLAY-NEGATIVE"
+}
