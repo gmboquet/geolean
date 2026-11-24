@@ -1,0 +1,80 @@
+{
+  "base_positive_fixture": {
+    "path": "release/formal-handoffs/GL-W49-PIL01/local-cross-pilot-positive-fixture.json",
+    "revision": "0d48ed677ab144c38a0246c103c13b704a54effc",
+    "sha256": "sha256:3eade6bc45fd3ba99163f23d5bf2dc27455937ddec22ce9d72a6bd46ff529d2f",
+    "task": "GL-W49-PIL01-FIXTURE-POSITIVE"
+  },
+  "current_paired_fixture": {
+    "bytes": 1008,
+    "path": "tests/lean/accept/PilotCrossCampaignCredit.lean",
+    "sha256": "sha256:602a1eb09e2913ddb24f3e54cc70d92400809fa94a2b0114d6da7f86d4673892"
+  },
+  "depends_on": [
+    {
+      "path": "release/formal-handoffs/GL-W49-PIL01/local-cross-pilot-scope.json",
+      "revision": "179bddb8f25ae4b2ef9948cc29183ec9fc618bde",
+      "sha256": "sha256:53f019e75f4fb87ef4600c908e9aab1beeebdaaf9bb5f5d9269ac8c42c48e343",
+      "task": "GL-W49-PIL01-SCOPE"
+    }
+  ],
+  "expected": {
+    "credited_rewards": [],
+    "restriction": "The same recorded campaign still decodes and replays. The protected source roster now contains source0, so the formerly credited fit reward0 is excluded.",
+    "valid_protected_original": true,
+    "withdrawn": []
+  },
+  "fixture_compilation": {
+    "compiler_flags": [
+      "-j",
+      "1",
+      "--tstack=65536"
+    ],
+    "diagnostics_sha256": "sha256:8e3ca01734fbbd87662a7de9afd698e5fb8f32221297f88c99ba84fe1a8ded44",
+    "fixture_object": {
+      "bytes": 70840,
+      "sha256": "sha256:161bfacbe204b408ba0ac0020ae5edad9c7f74ea8d62ae328ccd16436be86847"
+    },
+    "named_axiom_audit": {
+      "GeoLean.PilotCrossCampaignCreditFixture.shared_confirmation_source_excludes_fit_credit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.PilotCrossCampaignCreditFixture.unrelated_confirmation_preserves_fit_credit": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "format": "geolean-local-cross-pilot-negative-fixture/1",
+  "mutation": {
+    "added_identity": "source0",
+    "changed": [
+      "source2",
+      "source0"
+    ],
+    "original": [
+      "source2"
+    ],
+    "other_original_fields_changed": 0,
+    "selector": "protected_sources"
+  },
+  "same_original_projection": {
+    "path": "tests/fixtures/fixed_campaign_lineage/completed_failed_aborted.json",
+    "revision": "96b42a299ccf48cc6809b8f79bd971e80076e399",
+    "sha256": "sha256:8636b9a4e6f2bb19dfc81bf4c5873721f1a4f35b1daaf77380659547d5bb46f9"
+  },
+  "selected_declaration": "GeoLean.PilotCrossCampaignCreditFixture.shared_confirmation_source_excludes_fit_credit",
+  "status": "prepared",
+  "task": "GL-W49-PIL01-FIXTURE-NEGATIVE"
+}
