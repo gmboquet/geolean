@@ -35,11 +35,22 @@ private def Selection.pins (selected : Selection) (protocol : String) : List Str
   [protocol, selected.baselineRequest, selected.changedRequest,
     selected.baselineTrajectory, selected.changedTrajectory]
 
+structure Run where
+  horizon : Band
+  opening : ℚ × ℚ
+  terminal : ℚ × ℚ
+  waterSamples : List (ℚ × ℚ)
+  carbonSamples : List (ℚ × ℚ)
+  deriving DecidableEq
+
 structure Operands where
   controlOpening : ℚ
   peerOpening : ℚ
   baselinePeerEndpoint : ℚ
   changedPeerEndpoint : ℚ
+  baseline : Run
+  changed : Run
+  endpointTolerance : ℚ × ℚ
 
 def Operands.candidateResponse (operands : Operands) : ℚ :=
   operands.changedPeerEndpoint - operands.baselinePeerEndpoint
@@ -84,7 +95,8 @@ private def control? (value : Value) : Option ℚ := do
   guard (increment ≠ 0 ∧ (0 < response.1 ∨ response.2 < 0))
   return increment
 
-private def protocol? (selected : Selection) (control : String) (value : Value) : Option (ℚ × Value) := do
+private def protocol? (selected : Selection) (control : String) (value : Value) :
+    Option (ℚ × Value × (ℚ × ℚ)) := do
   let keys := ["format", "transfer_request_sha256", "receiver_input_sha256", "configuration_sha256",
     "model_sha256", "requests", "controls", "maximum_endpoint_error"]
   let balance := at? value "maximum_baseline_balance_error"
@@ -101,16 +113,16 @@ private def protocol? (selected : Selection) (control : String) (value : Value) 
   let _ ← states.mapM fun name => field? controls name >>= control?
   let increment ← field? controls control >>= control?
   let bounds ← field? fields "maximum_endpoint_error" >>= object? states
-  let _ ← states.mapM fun name => field? bounds name >>= nonnegative?
+  let tolerance ← statePair? nonnegative? water carbon (.object bounds)
   let bound ← field? bounds carbon
   if let some balanceBounds := balance then
     let byState ← object? states balanceBounds
     let _ ← states.mapM fun name => field? byState name >>= nonnegative?
     pure ()
   else pure ()
-  return (increment, .object [("name", .string carbon), ("maximum_absolute_error", bound)])
+  return (increment, .object [("name", .string carbon), ("maximum_absolute_error", bound)], tolerance)
 
-private def grid? (name : String) (horizon : Band) (value : Value) : Option (Value × Nat) := do
+private def grid? (name : String) (horizon : Band) (value : Value) : Option (Value × List ℚ) := do
   let row ← object? ["name", "knots"] value
   field? row "name" >>= literal? name
   let knots ← field? row "knots"
@@ -119,25 +131,23 @@ private def grid? (name : String) (horizon : Band) (value : Value) : Option (Val
   let last ← values.getLast?
   guard (horizon.1 < horizon.2 ∧ first = horizon.1 ∧ last = horizon.2)
   guard ((values.zip values.tail).all fun (left, right) => decide (left < right))
-  return (knots, values.length)
+  return (knots, values)
 
-private def endpoint? (name : String) (unit : List Int) (grid : Value × Nat) (opening : ℚ)
-    (value : Value) : Option ℚ := do
+private def samples? (name : String) (unit : List Int) (grid : Value × List ℚ) (opening : ℚ)
+    (value : Value) : Option (ℚ × List (ℚ × ℚ)) := do
   let fields ← object? ["name", "unit", "knots", "values"] value
   field? fields "name" >>= literal? name
   guard (field? fields "unit" = some (.array (unit.map Value.integer)))
   guard (field? fields "knots" = some grid.1)
   let values ← field? fields "values" >>= array? (rational? 4096)
-  guard (values.length = grid.2 ∧ values.head? = some opening)
-  values.getLast?
+  guard (values.length = grid.2.length ∧ values.head? = some opening)
+  return (← values.getLast?, grid.2.zip values)
 
-private structure Run where
-  openings : ℚ × ℚ
-  peerEndpoint : ℚ
-  grids : Value
+private def orient (controlled : String) (states : ℚ × ℚ) : ℚ × ℚ :=
+  if controlled = water then states else (states.2, states.1)
 
-private def decodeRun (model requestPin : String) (controlled : String) (horizon target : Value)
-    (request trajectory : Value) : Option Run := do
+private def decodeRun (model requestPin : String) (horizon target : Value)
+    (request trajectory : Value) : Option (Run × Value) := do
   let requestFields ← object? ["format", "model_digest", "horizon", "initial_intervals", "component_grids",
     "endpoint"] request
   field? requestFields "format" >>= literal? "scicert-multirate-enclosure-request/1"
@@ -160,10 +170,9 @@ private def decodeRun (model requestPin : String) (controlled : String) (horizon
   field? trial "request_digest" >>= literal? requestPin
   field? trial "interpolation" >>= literal? "continuous-linear-per-component"
   let .array [waterRow, carbonRow] ← field? trial "components" | none
-  let endWater ← endpoint? water [3, 0, 0, 0, 0, 0, 0] waterKnots initialWater waterRow
-  let endCarbon ← endpoint? carbon [0, 1, 0, 0, 0, 0, 0] carbonKnots initialCarbon carbonRow
-  return if controlled = water then ⟨(initialWater, initialCarbon), endCarbon, grids⟩
-    else ⟨(initialCarbon, initialWater), endWater, grids⟩
+  let (endWater, waterSamples) ← samples? water [3, 0, 0, 0, 0, 0, 0] waterKnots initialWater waterRow
+  let (endCarbon, carbonSamples) ← samples? carbon [0, 1, 0, 0, 0, 0, 0] carbonKnots initialCarbon carbonRow
+  return (⟨horizonBand, (initialWater, initialCarbon), (endWater, endCarbon), waterSamples, carbonSamples⟩, grids)
 
 private def project (chosen : Value) (selected : Selection) (sources : Originals) (limits : Limits) :
     Option Operands := do
@@ -176,14 +185,16 @@ private def project (chosen : Value) (selected : Selection) (sources : Originals
   let changedRequest ← decodeBytes some sources.changedRequest.bytes limits
   let baselineTrajectory ← decodeBytes some sources.baselineTrajectory.bytes limits
   let changedTrajectory ← decodeBytes some sources.changedTrajectory.bytes limits
-  let baseline ← decodeRun selected.model selected.baselineRequest control horizon protocol.2
+  let (baseline, baselineGrids) ← decodeRun selected.model selected.baselineRequest horizon protocol.2.1
     baselineRequest baselineTrajectory
-  let changed ← decodeRun selected.model selected.changedRequest control horizon protocol.2
+  let (changed, changedGrids) ← decodeRun selected.model selected.changedRequest horizon protocol.2.1
     changedRequest changedTrajectory
-  guard (baseline.grids = changed.grids)
-  guard (changed.openings.1 = baseline.openings.1 + protocol.1 ∧
-    changed.openings.2 = baseline.openings.2)
-  return ⟨baseline.openings.1, baseline.openings.2, baseline.peerEndpoint, changed.peerEndpoint⟩
+  guard (baselineGrids = changedGrids)
+  let baseStart := orient control baseline.opening
+  let newStart := orient control changed.opening
+  guard (newStart.1 = baseStart.1 + protocol.1 ∧ newStart.2 = baseStart.2)
+  return ⟨baseStart.1, baseStart.2, (orient control baseline.terminal).2,
+    (orient control changed.terminal).2, baseline, changed, protocol.2.2⟩
 
 structure Checked {approved : Approved} {fieldSelection measurement : Original} {limits : Limits}
     (field : WaterCarbonFeedbackOriginals.Checked approved fieldSelection measurement limits)
