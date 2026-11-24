@@ -620,18 +620,32 @@ theorem parseBytes_sound {limits : Limits} {bytes : List UInt8} {result : Module
             exact ⟨tokens, admitted⟩
           · simp [parseBytes, lexed, parsed, admitted] at success
 
-theorem hostView_sound {limits : Limits} {bytes : List UInt8} {host : HostModule}
-    (success : (parseHostBytes limits bytes host).isSome = true) :
-    ∃ native tokens, hostView native = host ∧ Admissible limits bytes tokens native := by
+/-- Host correspondence and original-byte admission hold for the exact module
+returned by the checked parser. -/
+theorem parseHostBytes_result_sound {limits : Limits} {bytes : List UInt8}
+    {host : HostModule} {result : Module}
+    (success : parseHostBytes limits bytes host = some result) :
+    hostView result = host ∧ ∃ tokens, Admissible limits bytes tokens result := by
   cases parsed : parseBytes limits bytes with
   | none => simp [parseHostBytes, parsed] at success
   | some native =>
       by_cases correspondence : hostView native = host
-      · obtain ⟨tokens, admitted⟩ := parseBytes_sound parsed
-        exact ⟨native, tokens, correspondence, admitted⟩
+      · simp [parseHostBytes, parsed, correspondence] at success
+        subst result
+        exact ⟨correspondence, parseBytes_sound parsed⟩
       · simp [parseHostBytes, parsed, correspondence] at success
 
+theorem hostView_sound {limits : Limits} {bytes : List UInt8} {host : HostModule}
+    (success : (parseHostBytes limits bytes host).isSome = true) :
+    ∃ native tokens, hostView native = host ∧ Admissible limits bytes tokens native := by
+  cases checked : parseHostBytes limits bytes host with
+  | none => simp [checked] at success
+  | some native =>
+      obtain ⟨correspondence, tokens, admitted⟩ := parseHostBytes_result_sound checked
+      exact ⟨native, tokens, correspondence, admitted⟩
+
 #print axioms parseBytes_sound
+#print axioms parseHostBytes_result_sound
 #print axioms hostView_sound
 
 end GeoLean.Language.V1.Parser
