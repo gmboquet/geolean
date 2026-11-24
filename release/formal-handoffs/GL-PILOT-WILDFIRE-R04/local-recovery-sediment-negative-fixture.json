@@ -1,0 +1,64 @@
+{
+  "control": {
+    "bytes": 552,
+    "path": "tests/fixtures/wildfire_r04_recovery_sediment/discontinuous-opening-v1.json",
+    "sha256": "sha256:04e246373bf3660890341854244ab2f5c5d7d66185e57fb5a9d450521cf50eab"
+  },
+  "expected": {
+    "accepted_under_original": false,
+    "accepted_under_reselection": false,
+    "changed_opening_stock_kg": 9,
+    "preceding_closing_stock_kg": 8,
+    "recomputed_horizon_residual_kg": 1,
+    "recomputed_report_matches_nominal_rows": true,
+    "same_terminal_stocks_and_fluxes": true
+  },
+  "format": "geolean-local-wildfire-r04-recovery-sediment-negative-fixture/1",
+  "originals": {
+    "bytes": 1705,
+    "path": "tests/fixtures/wildfire_r04_recovery_sediment/ledger-v1.json",
+    "sha256": "sha256:a9f4575bae980483ce4951d1a4b069a6db248bbeea7215157a1cc7905c0faa74"
+  },
+  "proof": {
+    "exit_code": 0,
+    "log": {
+      "artifact": "fixture-negative.log",
+      "bytes": 390,
+      "sha256": "sha256:d19665e939452f3b6b5d01141e1c3f8b81c9f5f03f4b52327c90b78411b70de7"
+    },
+    "named_axioms": {
+      "GeoLean.RecoverySedimentFixture.recomputed_report_retains_fluxes_and_terminal_stocks": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RecoverySedimentFixture.stock_gap_refused": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RecoverySedimentFixture.stock_gap_refused_under_reselection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "artifact": "RecoverySedimentFixtureNegative.olean",
+      "bytes": 80864,
+      "sha256": "sha256:428df6673a2dceba1e5e67ae1915dbf56ccd7072d7ffa42fa073796f6f4644fc"
+    }
+  },
+  "proof_fixture": {
+    "bytes": 1773,
+    "path": "tests/lean/support/wildfire_r04_recovery_sediment/RecoverySedimentFixtureNegative.lean",
+    "sha256": "sha256:cb389955335070a4acdbee769578de796e9c55614718293d3a0bd056fce1ee95"
+  },
+  "scope": {
+    "bytes": 3136,
+    "path": "release/formal-handoffs/GL-PILOT-WILDFIRE-R04/local-recovery-sediment-scope.json",
+    "sha256": "sha256:9ac3b644f623c7649e92f56b0a6374c076464926ed01dcf79c6f34bc63aacf41"
+  },
+  "scope_note": "Only the middle opening stock changes. The fluxes and selected terminal stock identities stay fixed, and the changed derived report recomputes exactly, but the stock discontinuity is still refused.",
+  "task": "GL-PILOT-WILDFIRE-R04-FIXTURE-NEGATIVE"
+}
