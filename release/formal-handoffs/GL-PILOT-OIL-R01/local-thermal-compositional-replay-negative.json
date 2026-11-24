@@ -1,0 +1,94 @@
+{
+  "candidate_revision": "f0eca74a5bebe163793328d14480a57aab5c7ecf",
+  "command": "lake env lean -j 1 --tstack=65536 tests/lean/accept/OilR01ThermalComposition.lean",
+  "depends_on": [
+    "GL-PILOT-OIL-R01-REPLAY-POSITIVE",
+    "GL-PILOT-OIL-R01-FIXTURE-NEGATIVE"
+  ],
+  "fixture": {
+    "bytes": 2804,
+    "exit_code": 0,
+    "object": {
+      "bytes": 161576,
+      "sha256": "sha256:fa01933ab2e245875389fc58b77e297e41ed528d168e2afce8f8ccf8eab20539"
+    },
+    "path": "tests/lean/accept/OilR01ThermalComposition.lean",
+    "revision": "f0eca74a5bebe163793328d14480a57aab5c7ecf",
+    "sha256": "sha256:3c4fef966d77f572f8e0b720bedffda1f4d6f6d8040c5a4a5bab958ce58411bb"
+  },
+  "fixture_preparation": {
+    "bytes": 2294,
+    "path": "release/formal-handoffs/GL-PILOT-OIL-R01/local-thermal-compositional-fixture-negative.json",
+    "revision": "f0eca74a5bebe163793328d14480a57aab5c7ecf",
+    "sha256": "sha256:48c48c8106119b8956e851a315b254e452c59a747675cc955ebd00ee15a90d4f"
+  },
+  "format": "geolean-oil-r01-thermal-compositional-negative-replay/1",
+  "observed_result": {
+    "composition_only": {
+      "actual_component_transfer_mol": [
+        3,
+        3
+      ],
+      "changed_field": "internalTransfer liquid moleFraction",
+      "field_wide_residual_mol": [
+        0,
+        0
+      ],
+      "new_fractions": [
+        "1/4",
+        "3/4"
+      ],
+      "old_fractions": [
+        "1/2",
+        "1/2"
+      ],
+      "receiver_residual_mol": [
+        -1,
+        1
+      ],
+      "refusal": "componentBalance",
+      "source_residual_mol": [
+        1,
+        -1
+      ]
+    },
+    "conductive_heat_only": {
+      "after_j": 5,
+      "before_j": 4,
+      "changed_field": "conductedHeat",
+      "field_wide_residual_j": 0,
+      "local_residuals_j": [
+        -1,
+        1
+      ],
+      "refusal": "energyBalance"
+    }
+  },
+  "owning_module": {
+    "kind": "owned",
+    "object": {
+      "bytes": 732920,
+      "path": ".lake/build/lib/lean/GeoLean/Oil/R01/ThermalCompositionalBalance.olean",
+      "sha256": "sha256:2380f17a5c9cc99adb438815b86533551efef32d26025026d2e51180ad5cb053"
+    },
+    "source": {
+      "bytes": 9045,
+      "path": "lean/GeoLean/Oil/R01/ThermalCompositionalBalance.lean",
+      "sha256": "sha256:245b0b936250195a706e31983afb36756846d4b29137068196a52a175bf9e6f9"
+    }
+  },
+  "positive_replay": {
+    "bytes": 8436,
+    "path": "release/formal-handoffs/GL-PILOT-OIL-R01/local-thermal-compositional-replay-positive.json",
+    "revision": "003a478294c35ca5f45a9bdf0abcfaaa72c7d75b",
+    "sha256": "sha256:c96119504dc87f77e3e756f3960447f2791faaf548cde5fe4ad16dc2bd3017bc"
+  },
+  "standalone_compiler": {
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "config_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+  },
+  "status": "observed_distinct_local_component_and_energy_refusals",
+  "task": "GL-PILOT-OIL-R01-REPLAY-NEGATIVE"
+}
