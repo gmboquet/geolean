@@ -24,6 +24,7 @@ METHODS = (*RECEIVER_METHODS, *(f"{MODULE}.{name}" for name in (
 )))
 CONFIGURATION_FILE = "stock-configuration.json"
 OUTPUT_FILE = "stock-output.json"
+ORIGINAL_FILES = (FIELD_FILE, CANDIDATE_FILE, REGISTRATION_FILE, CONFIGURATION_FILE, OUTPUT_FILE)
 _CODE = "WATER_CARBON_STOCK_CHECKPOINTS"
 _MARKER = "GEOLEAN_WATER_CARBON_STOCK_CHECKPOINTS="
 
@@ -40,9 +41,12 @@ class SelectedStockCheckpoints:
 def select_stock_checkpoint_inputs(inputs, *, budget):
     """Select both stock originals from the same observed receiver and clock."""
     nominal = select_nominal_replay_inputs(inputs, budget=budget)
+    return stock_checkpoint_inputs(nominal, inputs.publication["scope"]["input_roots"]["receiver"], budget=budget)
+
+
+def stock_checkpoint_inputs(nominal, selected, *, budget):
     receiver = receiver_rate_inputs(nominal, budget=budget)
     originals = decode(nominal.projection, budget.limits)["originals"]
-    selected = inputs.publication["scope"]["input_roots"]["receiver"]
 
     def original(role, source):
         raw = nominal.originals[role]
@@ -104,10 +108,9 @@ def replay_stock_checkpoints(selected, installation, stage, *, budget):
     stage = Path(stage)
     staged = replay_files(selected)
     require(sum(map(len, staged.values())) <= budget.limits.bytes, _CODE + "_BYTES")
-    original_files = (FIELD_FILE, CANDIDATE_FILE, REGISTRATION_FILE, CONFIGURATION_FILE, OUTPUT_FILE)
     for name, raw in staged.items():
         parsed = decode(raw, budget.limits)
-        if name not in original_files:
+        if name not in ORIGINAL_FILES:
             require(raw == canonical(parsed, budget.limits), _CODE + "_CANONICAL", name)
         budget.tick(len(raw))
         with (stage / name).open("xb") as stream:
