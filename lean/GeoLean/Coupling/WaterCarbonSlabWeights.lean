@@ -1,6 +1,6 @@
 import GeoLean.Coupling.WaterCarbonSupportStatement
 
-/-! Check the exact area factors of a measured Water–Carbon slab projection.
+/-! Check measured Water–Carbon slab geometry and optional fixed area factors.
 Coordinate realization and reconstruction of clipped volumes are host premises. -/
 namespace GeoLean.Coupling.WaterCarbonSlabWeights
 
@@ -143,13 +143,18 @@ private def slab? (bits : Nat) (selected : Selection) (value : Value) : Option S
     start, stop, ← field? fields "width" >>= rational? bits,
     ← field? fields "domain_area_time" >>= rational? bits, areas⟩
 
-def decodeProfile (bits : Nat) (selected : Selection) (value : Value) : Option Profile := do
+private def decodeSlabEnvelope (bits : Nat) (selected : Selection) (value : Value) :
+    Option (List Slab × Value) := do
   let fields ← object? ["format", "context", "context_sha256", "slabs", "fixed_weight_factorization"] value
   literal? "geolean-water-carbon-time-slab-geometry/1" (← field? fields "format")
   literal? selected.contextDigest (← field? fields "context_sha256")
   contextMatches bits selected (← field? fields "context")
-  return ⟨← field? fields "fixed_weight_factorization" >>= fixedAreas? bits,
-    ← field? fields "slabs" >>= array? (slab? bits selected)⟩
+  return (← field? fields "slabs" >>= array? (slab? bits selected),
+    ← field? fields "fixed_weight_factorization")
+
+def decodeProfile (bits : Nat) (selected : Selection) (value : Value) : Option Profile := do
+  let (slabs, factorization) ← decodeSlabEnvelope bits selected value
+  return ⟨← fixedAreas? bits factorization, slabs⟩
 
 structure Checked (limits : Limits) (bits : Nat) (selected : Selection) (raw : List UInt8) where
   profile : Profile
@@ -176,22 +181,111 @@ theorem Checked.original {limits bits selected raw} (result : Checked limits bit
       decodeProfile bits selected value = some result.profile :=
   decodeBytes_sound result.decoded
 
-theorem decideChecked {limits bits selected raw}
-    (result : {accepted : Bool // (check limits bits selected raw).isSome = accepted}) :
-    if result.val then ∃ admission, check limits bits selected raw = some admission
-    else check limits bits selected raw = none := by
+private theorem decideOption {α : Type} {checked : Option α}
+    (result : {accepted : Bool // checked.isSome = accepted}) :
+    if result.val then ∃ admission, checked = some admission else checked = none := by
   obtain ⟨accepted, h⟩ := result
   cases accepted with
   | false =>
-    change check limits bits selected raw = none
-    cases result : check limits bits selected raw <;> simp_all
+    change checked = none
+    cases checked <;> simp_all
   | true =>
-    change ∃ certificate, check limits bits selected raw = some certificate
-    cases result : check limits bits selected raw <;> simp_all
+    change ∃ certificate, checked = some certificate
+    cases checked <;> simp_all
+
+theorem decideChecked {limits bits selected raw}
+    (result : {accepted : Bool // (check limits bits selected raw).isSome = accepted}) :
+    if result.val then ∃ admission, check limits bits selected raw = some admission
+    else check limits bits selected raw = none :=
+  decideOption result
+
+structure TimeIndexedSelection where
+  clock : Selection
+  domainAreas : List ℚ
+
+private def unavailable? (value : Value) : Option Unit := do
+  let fields ← object? ["status", "reason"] value
+  literal? "UNAVAILABLE" (← field? fields "status")
+  let reason ← field? fields "reason" >>= text?
+  guard (reason = "CELL_ROSTER_VARIES_BY_SLAB" ∨ reason = "NORMALIZED_AREAS_VARY_BY_SLAB")
+
+def decodeTimeIndexed (bits : Nat) (selected : Selection) (value : Value) : Option (List Slab) := do
+  let (slabs, factorization) ← decodeSlabEnvelope bits selected value
+  let _ ← (fixedAreas? bits factorization).map (fun _ => ()) <|> unavailable? factorization
+  return slabs
+
+def Slab.localCoverage (slab : Slab) : Prop :=
+  slab.areas.enrolled ∧ Balanced slab.areas.weights ∧ 0 < slab.domainAreaTime ∧
+    (slab.areas.donors.map Prod.snd).sum = slab.domainAreaTime ∧
+    (slab.areas.receivers.map Prod.snd).sum = slab.domainAreaTime
+
+instance (slab : Slab) : Decidable slab.localCoverage := by
+  unfold Slab.localCoverage
+  infer_instance
+
+def orderedClock (selected : Selection) (slabs : List Slab) : Prop :=
+  slabs ≠ [] ∧ slabs.length + 1 = selected.knots.length ∧
+    slabs.map Slab.digest = selected.slabDigests ∧ selected.slabDigests.Nodup ∧
+    slabs.map (fun row => (row.start, row.stop)) = selected.knots.zip (selected.knots.drop 1) ∧
+    (∀ row ∈ slabs.zipIdx, row.1.ordinal = row.2 ∧ 0 < row.1.width ∧
+      row.1.width = row.1.stop - row.1.start)
+
+instance (selected : Selection) (slabs : List Slab) : Decidable (orderedClock selected slabs) := by
+  unfold orderedClock
+  infer_instance
+
+structure TimeIndexedValid (selected : TimeIndexedSelection) (slabs : List Slab) : Prop where
+  clock : orderedClock selected.clock slabs
+  measured : slabs.map Slab.domainAreaTime = selected.domainAreas
+  coverage : ∀ slab ∈ slabs, slab.localCoverage
+
+instance (selected : TimeIndexedSelection) (slabs : List Slab) : Decidable (TimeIndexedValid selected slabs) :=
+  decidable_of_iff
+    (orderedClock selected.clock slabs ∧ slabs.map Slab.domainAreaTime = selected.domainAreas ∧
+      (∀ slab ∈ slabs, slab.localCoverage))
+    ⟨fun h => ⟨h.1, h.2.1, h.2.2⟩, fun h => ⟨h.clock, h.measured, h.coverage⟩⟩
+
+structure CheckedTimeIndexed (limits : Limits) (bits : Nat)
+    (selected : TimeIndexedSelection) (raw : List UInt8) where
+  slabs : List Slab
+  decoded : decodeBytes (decodeTimeIndexed bits selected.clock) raw limits = some slabs
+  sound : TimeIndexedValid selected slabs
+
+def checkTimeIndexed (limits : Limits) (bits : Nat) (selected : TimeIndexedSelection) (raw : List UInt8) :
+    Option (CheckedTimeIndexed limits bits selected raw) :=
+  match decoded : decodeBytes (decodeTimeIndexed bits selected.clock) raw limits with
+  | none => none
+  | some slabs => if h : TimeIndexedValid selected slabs then some ⟨slabs, decoded, h⟩ else none
+
+theorem CheckedTimeIndexed.local_coverage {limits bits selected raw}
+    (result : CheckedTimeIndexed limits bits selected raw) {slab : Slab} (member : slab ∈ result.slabs) :
+    slab.localCoverage :=
+  result.sound.coverage slab member
+
+theorem CheckedTimeIndexed.ordered_measurements {limits bits selected raw}
+    (result : CheckedTimeIndexed limits bits selected raw) :
+    orderedClock selected.clock result.slabs ∧ result.slabs.map Slab.domainAreaTime = selected.domainAreas :=
+  ⟨result.sound.clock, result.sound.measured⟩
+
+theorem CheckedTimeIndexed.original {limits bits selected raw}
+    (result : CheckedTimeIndexed limits bits selected raw) :
+    ∃ value, Grammar.ByteDocument raw value ∧ Grammar.Admissible limits raw value ∧
+      decodeTimeIndexed bits selected.clock value = some result.slabs :=
+  decodeBytes_sound result.decoded
+
+theorem decideTimeIndexed {limits bits selected raw}
+    (result : {accepted : Bool // (checkTimeIndexed limits bits selected raw).isSome = accepted}) :
+    if result.val then ∃ admission, checkTimeIndexed limits bits selected raw = some admission
+    else checkTimeIndexed limits bits selected raw = none :=
+  decideOption result
 
 #print axioms Checked.balanced
 #print axioms Checked.factorization
 #print axioms Checked.original
 #print axioms decideChecked
+#print axioms CheckedTimeIndexed.local_coverage
+#print axioms CheckedTimeIndexed.ordered_measurements
+#print axioms CheckedTimeIndexed.original
+#print axioms decideTimeIndexed
 
 end GeoLean.Coupling.WaterCarbonSlabWeights
