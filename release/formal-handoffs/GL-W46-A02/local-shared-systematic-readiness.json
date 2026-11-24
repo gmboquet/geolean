@@ -1,0 +1,816 @@
+{
+  "build": {
+    "command": "\"$LAKE\" build +GeoLean.Validation.SharedSystematicConsistency +GeoLean.Validation.SharedBiasSource",
+    "expected_modules": [
+      "GeoLean.Validation.SharedSystematicConsistency",
+      "GeoLean.Validation.SharedBiasSource"
+    ]
+  },
+  "candidate": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lean_toolchain": {
+      "path": "lean-toolchain",
+      "revision": "a6dabcf4497b4d8111fe34a93e6288fd86b49447",
+      "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    },
+    "negative_fixture": {
+      "depends_on": [
+        "GL-W46-A02-CHANGE-09"
+      ],
+      "named_declarations": 1,
+      "path": "tests/lean/accept/SharedBiasSource.lean",
+      "revision": "1d8a6b251bc26ad9989ccd2fa6da93541c3fbb6a",
+      "sha256": "sha256:8593ff4dc8d803ad972367187a92af573a2daa33d5574e503410fc8cdd66c947"
+    },
+    "package_lock": {
+      "path": "lake-manifest.json",
+      "revision": "a6dabcf4497b4d8111fe34a93e6288fd86b49447",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "positive_fixture": {
+      "depends_on": [
+        "GL-W46-A02-CHANGE-08"
+      ],
+      "named_declarations": 1,
+      "path": "tests/lean/accept/SharedBiasSource.lean",
+      "revision": "cc031ed55dff6ae504a5134bb3242c594d222514",
+      "sha256": "sha256:11e26f942c8fbefa12621ca95c95d8a6d8ff1eba160296c5eae6f122d5e80151"
+    },
+    "replay_source": {
+      "path": "lean/GeoLean/Validation/SharedBiasSource.lean",
+      "revision": "a6dabcf4497b4d8111fe34a93e6288fd86b49447",
+      "sha256": "sha256:c550f8603cba588b020319b3cff09ba3d7d8fafa1470c0c80fd158cff1094f72"
+    },
+    "revision": "a6dabcf4497b4d8111fe34a93e6288fd86b49447",
+    "scope_source": {
+      "path": "lean/GeoLean/Validation/SharedSystematicConsistency.lean",
+      "revision": "a6dabcf4497b4d8111fe34a93e6288fd86b49447",
+      "sha256": "sha256:1e245006a724b0f2aebf5e832c633f3c8fbd9dd4e877fc9db7668fad2f93ef56"
+    }
+  },
+  "computed_cases": {
+    "compatible": {
+      "decision": "conditional-compatible",
+      "worlds": [
+        {
+          "bounds": {
+            "band": {
+              "lower": "1/1",
+              "upper": "1/1"
+            },
+            "lower_source": {
+              "bytes": 669,
+              "sha256": "sha256:3eb77bba360c4285506eec6059fe211c2f39e1e23dcdb9e41528eca4e516e321"
+            },
+            "upper_source": {
+              "bytes": 669,
+              "sha256": "sha256:76952183cef48bc5436826f588efcb4d291b64217287f1d9159e368ffcb05261"
+            }
+          },
+          "missing": [],
+          "original_bias_intervals": [
+            {
+              "interval": {
+                "lower": "1/1",
+                "upper": "2/1"
+              },
+              "reading": {
+                "bytes": 669,
+                "sha256": "sha256:3eb77bba360c4285506eec6059fe211c2f39e1e23dcdb9e41528eca4e516e321"
+              }
+            },
+            {
+              "interval": {
+                "lower": "0/1",
+                "upper": "1/1"
+              },
+              "reading": {
+                "bytes": 669,
+                "sha256": "sha256:76952183cef48bc5436826f588efcb4d291b64217287f1d9159e368ffcb05261"
+              }
+            }
+          ],
+          "outcome": "conditional-compatible",
+          "world": "touching"
+        }
+      ]
+    },
+    "contradiction": {
+      "decision": "contradictory",
+      "worlds": [
+        {
+          "bounds": {
+            "band": {
+              "lower": "1/1",
+              "upper": "0/1"
+            },
+            "lower_source": {
+              "bytes": 669,
+              "sha256": "sha256:4c421ab52d355b0507028df3893b51c2794bcb375820586b4ae302f8d35a659e"
+            },
+            "upper_source": {
+              "bytes": 668,
+              "sha256": "sha256:4e64dcf7a31377090df43a78d0d64dfe373c242b76eed3718855d3e8425c7135"
+            }
+          },
+          "missing": [
+            {
+              "bytes": 668,
+              "sha256": "sha256:a56bf26cbb1af0d4589b0eed2aaf76cae84be1bb152c52fd678dd2d7a6f72462"
+            }
+          ],
+          "original_bias_intervals": [
+            {
+              "interval": {
+                "lower": "1/1",
+                "upper": "3/1"
+              },
+              "reading": {
+                "bytes": 669,
+                "sha256": "sha256:4c421ab52d355b0507028df3893b51c2794bcb375820586b4ae302f8d35a659e"
+              }
+            },
+            {
+              "interval": {
+                "lower": "-2/1",
+                "upper": "0/1"
+              },
+              "reading": {
+                "bytes": 668,
+                "sha256": "sha256:4e64dcf7a31377090df43a78d0d64dfe373c242b76eed3718855d3e8425c7135"
+              }
+            }
+          ],
+          "outcome": "contradictory",
+          "world": "conflict"
+        },
+        {
+          "bounds": {
+            "band": {
+              "lower": "1/1",
+              "upper": "1/1"
+            },
+            "lower_source": {
+              "bytes": 669,
+              "sha256": "sha256:3eb77bba360c4285506eec6059fe211c2f39e1e23dcdb9e41528eca4e516e321"
+            },
+            "upper_source": {
+              "bytes": 669,
+              "sha256": "sha256:76952183cef48bc5436826f588efcb4d291b64217287f1d9159e368ffcb05261"
+            }
+          },
+          "missing": [],
+          "original_bias_intervals": [
+            {
+              "interval": {
+                "lower": "1/1",
+                "upper": "2/1"
+              },
+              "reading": {
+                "bytes": 669,
+                "sha256": "sha256:3eb77bba360c4285506eec6059fe211c2f39e1e23dcdb9e41528eca4e516e321"
+              }
+            },
+            {
+              "interval": {
+                "lower": "0/1",
+                "upper": "1/1"
+              },
+              "reading": {
+                "bytes": 669,
+                "sha256": "sha256:76952183cef48bc5436826f588efcb4d291b64217287f1d9159e368ffcb05261"
+              }
+            }
+          ],
+          "outcome": "conditional-compatible",
+          "world": "touching"
+        },
+        {
+          "missing": [
+            {
+              "bytes": 669,
+              "sha256": "sha256:5fd6fb2d4a6d800dd7578cfdd0510a600c3129f6a7fccd10ef1429a702402263"
+            }
+          ],
+          "outcome": "open",
+          "world": "unavailable"
+        }
+      ]
+    },
+    "open": {
+      "decision": "open",
+      "worlds": [
+        {
+          "bounds": {
+            "band": {
+              "lower": "1/1",
+              "upper": "1/1"
+            },
+            "lower_source": {
+              "bytes": 669,
+              "sha256": "sha256:3eb77bba360c4285506eec6059fe211c2f39e1e23dcdb9e41528eca4e516e321"
+            },
+            "upper_source": {
+              "bytes": 669,
+              "sha256": "sha256:76952183cef48bc5436826f588efcb4d291b64217287f1d9159e368ffcb05261"
+            }
+          },
+          "missing": [],
+          "original_bias_intervals": [
+            {
+              "interval": {
+                "lower": "1/1",
+                "upper": "2/1"
+              },
+              "reading": {
+                "bytes": 669,
+                "sha256": "sha256:3eb77bba360c4285506eec6059fe211c2f39e1e23dcdb9e41528eca4e516e321"
+              }
+            },
+            {
+              "interval": {
+                "lower": "0/1",
+                "upper": "1/1"
+              },
+              "reading": {
+                "bytes": 669,
+                "sha256": "sha256:76952183cef48bc5436826f588efcb4d291b64217287f1d9159e368ffcb05261"
+              }
+            }
+          ],
+          "outcome": "conditional-compatible",
+          "world": "touching"
+        },
+        {
+          "missing": [
+            {
+              "bytes": 669,
+              "sha256": "sha256:5fd6fb2d4a6d800dd7578cfdd0510a600c3129f6a7fccd10ef1429a702402263"
+            }
+          ],
+          "outcome": "open",
+          "world": "unavailable"
+        }
+      ]
+    }
+  },
+  "copied_compatible_modules": {
+    "excluded_private_cache_leaves": [
+      "GeoLean.FEM.ConservativeCellTransfer",
+      "GeoLean.FEM.FiniteVolumeTransport"
+    ],
+    "prior_audit": {
+      "path": "release/formal-handoffs/GL-W42-SCI01/local-conservative-cell-audit.json",
+      "revision": "eed1c7ebec3b79bf9a4f2afe832690dd19ea4a9e",
+      "sha256": "sha256:53ec8ac143d8a7b0679ac93cf56fdedd5c3398c847ad5b0818fa8a2cf7c6b51d"
+    },
+    "prior_replay": {
+      "path": "release/formal-handoffs/GL-W42-SCI01/local-conservative-cell-replay-positive.json",
+      "revision": "41b2ff77c09dc6bfbfa96826d2825dada740357c",
+      "sha256": "sha256:7779d331b7324ee5d910e891562bd927bddb8fa3ab7a9637d9625345cde0719b"
+    },
+    "verified_module_count": 10
+  },
+  "depends_on": [
+    "GL-W46-A02-CHANGE-01"
+  ],
+  "expected_control_guards": {
+    "dropped-absent-reading": {
+      "exact_variants": [
+        "controls/dropped-absent-reading/report.json"
+      ],
+      "expected": ".worldReportMismatch",
+      "guard_sha256": "sha256:c80b1c9db5cf982709330da7e7936228fcefeee9181c3dafff274a917136d5bf"
+    },
+    "dropped-world-report": {
+      "exact_variants": [
+        "controls/dropped-world-report/report.json"
+      ],
+      "expected": ".worldReportMismatch",
+      "guard_sha256": "sha256:805032460b4f7c58a85e360e790fb8d4495749caa58a455de957490afa44493b"
+    },
+    "duplicate-world": {
+      "exact_variants": [
+        "controls/duplicate-world/report.json",
+        "controls/duplicate-world/request.json"
+      ],
+      "expected": "(.portfolioRejected .duplicateWorld)",
+      "guard_sha256": "sha256:58eda2aa439275ce47827964bff4f7af949d360847ee4fc3a145dbf4e92c9d91"
+    },
+    "foreign-calibration": {
+      "exact_variants": [
+        "controls/foreign-calibration/observation.json",
+        "controls/foreign-calibration/report.json",
+        "controls/foreign-calibration/request.json"
+      ],
+      "expected": "(.worldRejected (.readingRejected .dependenceMismatch))",
+      "guard_sha256": "sha256:3a93af5d411df222aafa71c9055234f7d4196270cf47b0a59c1e9babb8043347"
+    },
+    "foreign-unit": {
+      "exact_variants": [
+        "controls/foreign-unit/observation.json",
+        "controls/foreign-unit/report.json",
+        "controls/foreign-unit/request.json"
+      ],
+      "expected": "(.worldRejected (.readingRejected .scopeMismatch))",
+      "guard_sha256": "sha256:1e60419527c164ecfc026c9c9c4908493a4a5a63df4533f59f31309afa5a2fea"
+    },
+    "foreign-world-original": {
+      "exact_variants": [],
+      "expected": "(.worldRejected .contextMismatch)",
+      "guard_sha256": "sha256:5e7546dd6067e6fbd21c1de288712fe68b5528ad0224a255673c5df6ea034bf4"
+    },
+    "forged-compatible-family": {
+      "exact_variants": [
+        "controls/forged-compatible-family/report.json"
+      ],
+      "expected": ".decisionMismatch",
+      "guard_sha256": "sha256:e3d8d49ce16362b517f19b3a39b25271e000eb2e1b94fcfde4a4f6beaaa75958"
+    },
+    "inverted-residual": {
+      "exact_variants": [
+        "controls/inverted-residual/observation.json",
+        "controls/inverted-residual/report.json",
+        "controls/inverted-residual/request.json"
+      ],
+      "expected": "(.worldRejected (.readingRejected .invertedInterval))",
+      "guard_sha256": "sha256:48575686e648a8adad22d1fb911a08adaeb5c02e4597bcd4ba16bf1a5a7a3074"
+    },
+    "late-prediction-substitution": {
+      "exact_variants": [
+        "controls/late-prediction-substitution/prediction.json"
+      ],
+      "expected": "(.worldRejected (.readingRejected .originalMismatch))",
+      "guard_sha256": "sha256:95d876dcf444e4240ce1c63071661fd77ccac676cbd9c254a8a05ee82fe9a422"
+    },
+    "malformed-report": {
+      "exact_variants": [
+        "controls/malformed-report/report.json"
+      ],
+      "expected": ".reportRejected",
+      "guard_sha256": "sha256:d715342ea697bac74aeec740e61a04d5f03da5c6222e08785c0300ef824873e4"
+    },
+    "new-bias-with-old-calibration": {
+      "exact_variants": [
+        "controls/new-bias-with-old-calibration/report.json",
+        "controls/new-bias-with-old-calibration/request.json"
+      ],
+      "expected": "(.portfolioRejected .rosterMismatch)",
+      "guard_sha256": "sha256:2b71ce36527a492ef60fdff70137d7288a931abef60030d8be24283b0b84a396"
+    },
+    "omitted-reading-slot": {
+      "exact_variants": [],
+      "expected": "(.worldRejected .readingCountMismatch)",
+      "guard_sha256": "sha256:caa9cf211f8a9efee21bdbfb64e37348135ea7fefaebdb2deae4dba4260e03d5"
+    },
+    "omitted-world-slot": {
+      "exact_variants": [],
+      "expected": ".worldCountMismatch",
+      "guard_sha256": "sha256:9ec5f9207c6faf602563a07a2cf1a1fbfc4a924160079a5e4f2856684cf60427"
+    },
+    "retargeted-report": {
+      "exact_variants": [
+        "controls/retargeted-report/report.json"
+      ],
+      "expected": ".requestReferenceMismatch",
+      "guard_sha256": "sha256:7285e3d061e7cc321231d0896a363a70fb4b36c5d52bb85687389f9602fc8732"
+    },
+    "vacuous-family": {
+      "exact_variants": [
+        "controls/vacuous-family/report.json",
+        "controls/vacuous-family/request.json"
+      ],
+      "expected": "(.portfolioRejected .emptyRoster)",
+      "guard_sha256": "sha256:7b0067653c1a3a5c13557d6dff40e3bcdbeb683bbce50cf3e8833f0469c522f7"
+    },
+    "wrong-decisive-reading": {
+      "exact_variants": [
+        "controls/wrong-decisive-reading/report.json"
+      ],
+      "expected": ".worldReportMismatch",
+      "guard_sha256": "sha256:ed8d306cbc87548f7c88a19aef6075a36ab6035633a8e3c5cde0c7007d679bc3"
+    }
+  },
+  "fixture_stage_correspondence": {
+    "GL-W46-A02-FIXTURE-NEGATIVE": {
+      "expected_control_count": 16,
+      "original_path_count": 46,
+      "stage": "GL-W46-A02-CHANGE-10"
+    },
+    "GL-W46-A02-FIXTURE-POSITIVE": {
+      "expected_decisions": {
+        "compatible": "conditional-compatible",
+        "contradiction": "contradictory",
+        "open": "open"
+      },
+      "original_path_count": 24,
+      "stage": "GL-W46-A02-CHANGE-09"
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "input_path_root": "tests/fixtures/shared_systematic_consistency",
+  "open_handoff": {
+    "depends_on": [
+      "GL-W46-A02-LOCAL-AUDIT",
+      "GL-W38-A01-HANDOFF"
+    ],
+    "remaining_domain_inputs": [
+      "Prospectively approved required worlds and physical measurement scope and calibration/validation partition.",
+      "Original signed same-unit readings, predictive correspondence, exact shared instrument group and independent bounded-residual and calibration evidence."
+    ],
+    "remaining_evidence": "Select the exact properly adopted worlds, calibration group, prediction and observations with independent original scope, measurement and signed custody evidence.",
+    "task": "GL-W46-A02-HANDOFF"
+  },
+  "original_inventory": {
+    "compatible/report.json": {
+      "bytes": 640,
+      "sha256": "sha256:9e306888493f0d5eed739602742bd260913ee4e858275540daf7b00d8bfbb458"
+    },
+    "compatible/request.json": {
+      "bytes": 996,
+      "sha256": "sha256:c8fdfef3704b0f350c45ce2e9ebbea67b80baa660bd2ce54401a0d74e7477ee1"
+    },
+    "contradiction/report.json": {
+      "bytes": 1391,
+      "sha256": "sha256:71b90bd9e85750fbdc2a5a3c7a818ee3ca8619b3feb971085ca07d3dfaa2189d"
+    },
+    "contradiction/request.json": {
+      "bytes": 2860,
+      "sha256": "sha256:54a3da57f33b28c2998cacba359f7a719cdb36a22a299c3317572b6482dc3f8b"
+    },
+    "controls/dropped-absent-reading/report.json": {
+      "bytes": 1295,
+      "sha256": "sha256:e4c045ea6cd6a72c9969c32081489d1dc34f62d453a0540663f02c3359ee5e61"
+    },
+    "controls/dropped-world-report/report.json": {
+      "bytes": 1145,
+      "sha256": "sha256:10d552bfed686b0db6b5c7884aaf689b8444386d4054432bd6747349514febf5"
+    },
+    "controls/duplicate-world/report.json": {
+      "bytes": 1391,
+      "sha256": "sha256:8907a150a71530de9b79252949f1dabc1a9af0f59b07704bfda0f9044a341f8f"
+    },
+    "controls/duplicate-world/request.json": {
+      "bytes": 4015,
+      "sha256": "sha256:a715f7e2abf21080160fbef1f2c828a95c35d2aa97fae168c684c9a14000f6b1"
+    },
+    "controls/foreign-calibration/observation.json": {
+      "bytes": 669,
+      "sha256": "sha256:f2ffa644e4e38b278173a8f1edce67e472d0b4a1ff80ee204be1fb9aad382d15"
+    },
+    "controls/foreign-calibration/report.json": {
+      "bytes": 1391,
+      "sha256": "sha256:110b1046dae7881f38ac90346546c4b1605c71d66035ef402ef90d5c3160dc34"
+    },
+    "controls/foreign-calibration/request.json": {
+      "bytes": 2860,
+      "sha256": "sha256:be0f64475d33785732ec609dae0bac5a0fe446acaa90e7a59d719126debba1a6"
+    },
+    "controls/foreign-unit/observation.json": {
+      "bytes": 670,
+      "sha256": "sha256:38b2b692bde83aadcb233a4b3967935bd7d1f2796c2fc8cc6774a5ec1a992a83"
+    },
+    "controls/foreign-unit/report.json": {
+      "bytes": 1391,
+      "sha256": "sha256:0b4c6ba2816451da8b8d30573812f9d876c55ac420e3012e65c8aa61e9ac897c"
+    },
+    "controls/foreign-unit/request.json": {
+      "bytes": 2860,
+      "sha256": "sha256:89aac5e348144d7754f5c5137dee89ebcd8d14fb6c7ba8a9b4b024d9e9388109"
+    },
+    "controls/forged-compatible-family/report.json": {
+      "bytes": 1400,
+      "sha256": "sha256:5692fc6b504a6bf320b80c7b3126260002750cd2942b1bd22690f2f37a2f3f18"
+    },
+    "controls/inverted-residual/observation.json": {
+      "bytes": 669,
+      "sha256": "sha256:6db012d7e6d5bf43602c21c6db39771dd26e116ddad6a13a8cc10007e3474ab9"
+    },
+    "controls/inverted-residual/report.json": {
+      "bytes": 1391,
+      "sha256": "sha256:bb57f03c650080963ec8aa650971415ba16d2ce6c6c8811f10cdb486098f57e1"
+    },
+    "controls/inverted-residual/request.json": {
+      "bytes": 2860,
+      "sha256": "sha256:278afd46df224c45e25221a14f06be8b606311b93c8aa15f268b69ad00fa59eb"
+    },
+    "controls/late-prediction-substitution/prediction.json": {
+      "bytes": 381,
+      "sha256": "sha256:c541112b1ef0937f8f6bb791814df3a668fed951b3375e8cb06f524c00e4478d"
+    },
+    "controls/malformed-report/report.json": {
+      "bytes": 2,
+      "sha256": "sha256:a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c"
+    },
+    "controls/new-bias-with-old-calibration/report.json": {
+      "bytes": 1391,
+      "sha256": "sha256:b609b4f6c2c4354105e47cd431c7d744d5c4d2ed179f0fd0dc6a7ac73f5915ff"
+    },
+    "controls/new-bias-with-old-calibration/request.json": {
+      "bytes": 2860,
+      "sha256": "sha256:945e208f562cb63d964da3ac404a38f8f5c2f50fe5817eea00ab086588402526"
+    },
+    "controls/retargeted-report/report.json": {
+      "bytes": 1391,
+      "sha256": "sha256:867e16a42d2396964970373205985797cf5c8d594920b8d60178fa34c1400f8a"
+    },
+    "controls/vacuous-family/report.json": {
+      "bytes": 1389,
+      "sha256": "sha256:5c6e8b16f30e35393bf9e7bd704532a9fc019b36f70abd66d7335f692d55d097"
+    },
+    "controls/vacuous-family/request.json": {
+      "bytes": 65,
+      "sha256": "sha256:1c8d9d7c53cea64826db33a52823ddf81def623d52e53c338dddf81686cae8e1"
+    },
+    "controls/wrong-decisive-reading/report.json": {
+      "bytes": 1391,
+      "sha256": "sha256:3fe02a8e97858725518d3e1816e60b9c85e7fe3edc3802462353424903ac4fbd"
+    },
+    "open/report.json": {
+      "bytes": 869,
+      "sha256": "sha256:664c3675becfd052f68beb426dc346edd383906e356ec9606a8bad1f5bc167a2"
+    },
+    "open/request.json": {
+      "bytes": 1705,
+      "sha256": "sha256:85d98d9745617c1b7ad0d7c6cfc1b284c894f63dcf2d428fbf00fa119e7eec0e"
+    },
+    "original/calibration.json": {
+      "bytes": 292,
+      "sha256": "sha256:00f8c4495dfcb7381456bb62726d8bf850478d72f311fc5de367a7e156bf9922"
+    },
+    "original/conflict/lower-reading-observation.json": {
+      "bytes": 669,
+      "sha256": "sha256:4c421ab52d355b0507028df3893b51c2794bcb375820586b4ae302f8d35a659e"
+    },
+    "original/conflict/lower-reading-prediction.json": {
+      "bytes": 382,
+      "sha256": "sha256:e22d4ecdc7b54d7ebec5a30711ad2f9ea2adee2fb3e99605f2931caab998a611"
+    },
+    "original/conflict/missing-reading-observation.json": {
+      "bytes": 668,
+      "sha256": "sha256:a56bf26cbb1af0d4589b0eed2aaf76cae84be1bb152c52fd678dd2d7a6f72462"
+    },
+    "original/conflict/missing-reading-prediction.json": {
+      "bytes": 382,
+      "sha256": "sha256:e22d4ecdc7b54d7ebec5a30711ad2f9ea2adee2fb3e99605f2931caab998a611"
+    },
+    "original/conflict/upper-reading-observation.json": {
+      "bytes": 668,
+      "sha256": "sha256:4e64dcf7a31377090df43a78d0d64dfe373c242b76eed3718855d3e8425c7135"
+    },
+    "original/conflict/upper-reading-prediction.json": {
+      "bytes": 382,
+      "sha256": "sha256:e22d4ecdc7b54d7ebec5a30711ad2f9ea2adee2fb3e99605f2931caab998a611"
+    },
+    "original/conflict/world.json": {
+      "bytes": 89,
+      "sha256": "sha256:a6c901b9411083e209d7560e25d3c489c0e3fc19f509618da6fa782c81436d64"
+    },
+    "original/group.json": {
+      "bytes": 113,
+      "sha256": "sha256:9ce7c3c008fcfee49702b667e1666953a63e7a5018655f0ae598f1f9136ac845"
+    },
+    "original/touching/lower-reading-observation.json": {
+      "bytes": 669,
+      "sha256": "sha256:3eb77bba360c4285506eec6059fe211c2f39e1e23dcdb9e41528eca4e516e321"
+    },
+    "original/touching/lower-reading-prediction.json": {
+      "bytes": 382,
+      "sha256": "sha256:a6a3fe2d08c42b78e1928ed5f9be25773dbf080de7a1c48959173e4cd9c2efec"
+    },
+    "original/touching/upper-reading-observation.json": {
+      "bytes": 669,
+      "sha256": "sha256:76952183cef48bc5436826f588efcb4d291b64217287f1d9159e368ffcb05261"
+    },
+    "original/touching/upper-reading-prediction.json": {
+      "bytes": 382,
+      "sha256": "sha256:a6a3fe2d08c42b78e1928ed5f9be25773dbf080de7a1c48959173e4cd9c2efec"
+    },
+    "original/touching/world.json": {
+      "bytes": 89,
+      "sha256": "sha256:509709b4bcbe1d282ea08c24f256353dd58da889d298125331167d613e4ba3f8"
+    },
+    "original/unavailable/enrolled-reading-observation.json": {
+      "bytes": 669,
+      "sha256": "sha256:5fd6fb2d4a6d800dd7578cfdd0510a600c3129f6a7fccd10ef1429a702402263"
+    },
+    "original/unavailable/enrolled-reading-prediction.json": {
+      "bytes": 382,
+      "sha256": "sha256:4d1959e5a42f10c70b3ec548bb940ff7f463755f256ae4293a7fe649fda879c7"
+    },
+    "original/unavailable/world.json": {
+      "bytes": 92,
+      "sha256": "sha256:f895a397c259fc41e445b88e61396bd58776e2bd6c9387e1662c3cbb492964c6"
+    },
+    "original/unit.json": {
+      "bytes": 92,
+      "sha256": "sha256:0ac32c30547e7fcff76523fb509f53d8a7d92de8564f7142b7b19ff2494dc78d"
+    }
+  },
+  "replay": {
+    "negative": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$NEGATIVE_OUTPUT/SharedBiasSource.olean\" tests/lean/accept/SharedBiasSource.lean",
+      "expected_exit": 0,
+      "expected_named_axioms": {
+        "GeoLean.SharedBiasSourceFixture.touching_readings_force_exact_bias": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "task": "GL-W46-A02-REPLAY-NEGATIVE"
+    },
+    "positive": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 --root=\"$POSITIVE_OUTPUT\" -o \"$POSITIVE_OUTPUT/SharedBiasSource.olean\" \"$POSITIVE_OUTPUT/tests/lean/accept/SharedBiasSource.lean\"",
+      "expected_exit": 0,
+      "expected_named_axioms": {
+        "GeoLean.SharedBiasSourceFixture.touching_readings_force_exact_bias": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "task": "GL-W46-A02-REPLAY-POSITIVE"
+    }
+  },
+  "retained_positive_guards": [
+    "#guard accepts contradictionInput contradictionSelection .contradictory [.contradictory, .conditionalCompatible, .openOutcome]",
+    "#guard accepts compatibleInput compatibleSelection .conditionalCompatible [.conditionalCompatible]",
+    "#guard accepts unresolvedInput unresolvedSelection .openOutcome [.conditionalCompatible, .openOutcome]",
+    "#guard exactProjection"
+  ],
+  "retained_records": {
+    "path": "release/formal-handoffs/GL-W46-A02/local-shared-systematic-consistency.json",
+    "revision": "7abf23923326e2e4e36566709485d78e34a70f7d",
+    "sha256": "sha256:735dac469683ab0a8c7f64cb7c6d895d27ea5e519ec3a381cfab7e897b9a4648"
+  },
+  "scope": {
+    "contract": "geolean-shared-systematic-consistency/1",
+    "method": "Project each observation onto the permissible bias interval under an explicit model and residual assumption. Intersect all intervals with the adopted calibration bounds. Derive a witnessed contradiction when the intersection is empty. Keep empirically unconfirmed compatibility or missing worlds open.",
+    "owner_source": "lean/GeoLean/Validation/SharedSystematicConsistency.lean",
+    "predecessors": {
+      "lean/GeoLean/Validation/QuantitativeValidationSource.lean": {
+        "declarations": [
+          "Packet.Valid",
+          "Measurement.disjointBias",
+          "decision"
+        ],
+        "sha256": "sha256:91d5ad9e2b151ecbdf0685abd7a94bd4866a59b41897a8985fe06d7e560ef374"
+      }
+    },
+    "remaining_domain_inputs": [
+      "Prospectively approved required worlds and physical measurement scope and calibration/validation partition.",
+      "Original signed same-unit readings, predictive correspondence, exact shared instrument group and independent bounded-residual and calibration evidence."
+    ],
+    "target": "Compatibility of one shared additive systematic error with all adopted readings and their separate bounded residuals in each admitted required world."
+  },
+  "status": "ready_for_scoped_standalone_replay",
+  "task": "GL-W46-A02-READY",
+  "upstream_replay_audits": {
+    "GL-W38-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "revision": "fc10df720f83913cf62994d4b3e88472345de16c",
+        "sha256": "sha256:46d35b61bad0e14c5fc21a50424c127537d1fb2a2514855894b0f8e49891d9b5"
+      },
+      "named_declarations": 8,
+      "section": "scoped_audit",
+      "signature_source": {
+        "path": "tests/lean/accept/StatementFuelSignatures.lean",
+        "revision": "7858512706c3ed9e0815e8253f28a8ee5c7a734e",
+        "sha256": "sha256:b213e8a190735e9f7275b3f8385b359b8e27defc6c6adffd8ab909f610bb7151"
+      },
+      "verified_replays": {
+        "negative": {
+          "fixture_sha256": "sha256:7965c4958cea64b067f14e5e4246760a042c413bd3b674ef7c9f267ea3aef4a8",
+          "object_sha256": "sha256:0d37d611e045d1debddb39c8a54818f1adc4c523abaf40d8b49a000d7bae2fc7",
+          "observed": {
+            "insufficient_byte_limit": 128,
+            "insufficient_fuel": 3,
+            "outcome": "Refused all six negative cases in the source-bound candidate."
+          },
+          "source_revision": "cf9aee4d1e7b981a30974894cec7045af6e20639"
+        },
+        "positive": {
+          "fixture_sha256": "sha256:7965c4958cea64b067f14e5e4246760a042c413bd3b674ef7c9f267ea3aef4a8",
+          "object_sha256": "sha256:0d37d611e045d1debddb39c8a54818f1adc4c523abaf40d8b49a000d7bae2fc7",
+          "observed": {
+            "accepted_fuel": 4,
+            "outcome": "Accepted original bytes, logical elaboration and exact reference.",
+            "syntax_height": 3
+          },
+          "source_revision": "cf9aee4d1e7b981a30974894cec7045af6e20639"
+        }
+      }
+    }
+  },
+  "verified_source_and_fixture_stages": {
+    "GL-W46-A02-CHANGE-01": {
+      "depends_on": [
+        "GL-W46-A02-SCOPE"
+      ],
+      "named_declarations": 2,
+      "path": "lean/GeoLean/Validation/SharedSystematicConsistency.lean",
+      "revision": "ea8551467a344084dc5b300cc5734cc9678df7da",
+      "sha256": "sha256:1e245006a724b0f2aebf5e832c633f3c8fbd9dd4e877fc9db7668fad2f93ef56"
+    },
+    "GL-W46-A02-CHANGE-02": {
+      "depends_on": [
+        "GL-W46-A02-CHANGE-01"
+      ],
+      "named_declarations": 4,
+      "path": "lean/GeoLean/Validation/SharedBiasIntersection.lean",
+      "revision": "de42e0aeb011e0d7605ee544085086fe469b7a3f",
+      "sha256": "sha256:e607433358be3e07caafb9130f08b7a00c706fd247afac9da55beccdc1a53b45"
+    },
+    "GL-W46-A02-CHANGE-03": {
+      "depends_on": [
+        "GL-W46-A02-CHANGE-02"
+      ],
+      "named_declarations": 3,
+      "path": "lean/GeoLean/Validation/SharedBiasWitness.lean",
+      "revision": "eb34faf179719ea05fd88db05d791259389dace2",
+      "sha256": "sha256:d6030c997da288f66d69053492da0eaa57294631257c588a62c3c7f3e79535a8"
+    },
+    "GL-W46-A02-CHANGE-04": {
+      "depends_on": [
+        "GL-W46-A02-CHANGE-03"
+      ],
+      "named_declarations": 3,
+      "path": "lean/GeoLean/Validation/SharedBiasWorld.lean",
+      "revision": "c3a027c0a354a774ce852d49109db82ff82b5143",
+      "sha256": "sha256:09569bf3e7dbf76e0362c6bb96e132bf60b3eaf8a94393280e67f820f4c115b4"
+    },
+    "GL-W46-A02-CHANGE-05": {
+      "depends_on": [
+        "GL-W46-A02-CHANGE-04"
+      ],
+      "named_declarations": 3,
+      "path": "lean/GeoLean/Validation/SharedBiasPortfolio.lean",
+      "revision": "e271c166297b37f5d4c899a63c69dd77feab0c84",
+      "sha256": "sha256:b2f280cdc830841a7c9d8efbc2f8f16154ee2f2a4cffe8060a3974f84631567d"
+    },
+    "GL-W46-A02-CHANGE-06": {
+      "depends_on": [
+        "GL-W46-A02-CHANGE-05"
+      ],
+      "named_declarations": 2,
+      "path": "lean/GeoLean/Validation/SharedBiasOriginals.lean",
+      "revision": "ef45327d3db565d6afa6e23a7aaa8af6be292758",
+      "sha256": "sha256:6e0b32b2995879c44dea514b48a4f043fa375a437beafff22716471395e08dae"
+    },
+    "GL-W46-A02-CHANGE-07": {
+      "depends_on": [
+        "GL-W46-A02-CHANGE-06"
+      ],
+      "named_declarations": 1,
+      "path": "lean/GeoLean/Validation/SharedBiasWorldSource.lean",
+      "revision": "0fdb533d6021892071fdea64731992001d49bc43",
+      "sha256": "sha256:f5f8b0622baab36431e7ecbdfaefb877726d0b6f3df0e036943a8a64b5af7935"
+    },
+    "GL-W46-A02-CHANGE-08": {
+      "depends_on": [
+        "GL-W46-A02-CHANGE-07"
+      ],
+      "named_declarations": 2,
+      "path": "lean/GeoLean/Validation/SharedBiasSource.lean",
+      "revision": "7a7fc029a76bed18fdef2d4cc760240642ea2920",
+      "sha256": "sha256:c550f8603cba588b020319b3cff09ba3d7d8fafa1470c0c80fd158cff1094f72"
+    },
+    "GL-W46-A02-CHANGE-09": {
+      "depends_on": [
+        "GL-W46-A02-CHANGE-08"
+      ],
+      "named_declarations": 1,
+      "path": "tests/lean/accept/SharedBiasSource.lean",
+      "revision": "cc031ed55dff6ae504a5134bb3242c594d222514",
+      "sha256": "sha256:11e26f942c8fbefa12621ca95c95d8a6d8ff1eba160296c5eae6f122d5e80151"
+    },
+    "GL-W46-A02-CHANGE-10": {
+      "depends_on": [
+        "GL-W46-A02-CHANGE-09"
+      ],
+      "named_declarations": 1,
+      "path": "tests/lean/accept/SharedBiasSource.lean",
+      "revision": "1d8a6b251bc26ad9989ccd2fa6da93541c3fbb6a",
+      "sha256": "sha256:8593ff4dc8d803ad972367187a92af573a2daa33d5574e503410fc8cdd66c947"
+    },
+    "GL-W46-A02-SCOPE": {
+      "scope_commit": "187da2ab8c28af10a22a743925c7236f34aad29a",
+      "sources": {
+        "lean/GeoLean/Validation/QuantitativeValidationSource.lean": {
+          "declarations": [
+            "Packet.Valid",
+            "Measurement.disjointBias",
+            "decision"
+          ],
+          "path": "lean/GeoLean/Validation/QuantitativeValidationSource.lean",
+          "revision": "187da2ab8c28af10a22a743925c7236f34aad29a",
+          "sha256": "sha256:91d5ad9e2b151ecbdf0685abd7a94bd4866a59b41897a8985fe06d7e560ef374"
+        }
+      }
+    }
+  }
+}
