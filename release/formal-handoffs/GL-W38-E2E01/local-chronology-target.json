@@ -607,6 +607,162 @@
     "source_revision": "3bba374cd04473c64e6c6b475cd85f3fd9ff2e94",
     "task": "GL-W38-E2E01-CHANGE-23"
   },
+  "local_original_registered_spatial_load": {
+    "archive_replay": {
+      "command": "python3 -B tools/replay_e2e_forward.py --lake LAKE --destination OUTPUT --seconds 360",
+      "confirmed": [
+        "The original first triangle carries load 1 and the second carries load 2.",
+        "The total load on the original computational mesh is 3/2.",
+        "Changing only the fourth vertex's x-coordinate in the independently read request is rejected."
+      ],
+      "inputs": {
+        "changedMesh": "sha256:42570822531c1f4f827c781575ca4c03c737f538b6d81277271cc823fd3c6600",
+        "changedObservationUse": "sha256:42ba6e6e094b5e2df2089d1fa2115c81d9ff92416c75e667fb7b867ca240a8ff",
+        "changedRequest": "sha256:42c21223bb0f5e0d957906d2510b3884537d96c341ced86bda07eb0dcf46f921",
+        "changedTerminal": "sha256:c920d0de62670ab88304549d0dc2a0c9380c3c4a7a3423242aa0033d476efe8f",
+        "executionProtocol": "sha256:9ee97a5faa08c0fc04cbb92137abbdeb7f0ae2855957ac36b56dc02b44ace0de",
+        "forward": "sha256:3586cad25a0e4360669e42e18816db375de1c3a846abcf22c8983ce34f712e50",
+        "numerical": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80",
+        "registration": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1",
+        "request": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2",
+        "sourceProtocol": "sha256:fba2dc3816376119fe8363e5c004f20a556297205b315627671542cbc26c166a"
+      },
+      "proof": {
+        "audit": {
+          "ArchivedForward.certified": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ArchivedForward.changedMeshRefused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ArchivedForward.checked": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ArchivedForward.observationUseRefused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ArchivedForward.registeredSpatialLoad": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ArchivedForward.wrongFEMRequestRefused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "ArchivedForward.wrongTerminalRefused": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "object_sha256": "sha256:6c04affec2e1c3ed491537ae155a9153460175200a40b2e9c8c4f8c873c2fb5c",
+        "source_sha256": "sha256:fa78ed76f4c3c257e6112b7f0aa0d287d9d7954ca0dc4b58a75fb4f6b3285207"
+      },
+      "report_sha256": "sha256:477a3eb60985cfb0571b014982a86360810261fdc2b970c228054e4daf88ca27"
+    },
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "depends_on": [
+      "GL-W38-E2E01-CHANGE-24",
+      "GL-E2E-FORWARD-UQ-REPLAY-POSITIVE"
+    ],
+    "matched_w04_handoff": {
+      "matching_imports": 9,
+      "sha256": "sha256:e9514be68e477eeb487fa6fc9ecbf984314d157e8aaae9946252aea78ea8e85f",
+      "source": "release/formal-handoffs/GL-W04-A01/typed-symbol-handoff.json"
+    },
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "public_axiom_audit": {
+      "added_declarations": {
+        "GeoLean.Dynamics.E2EForwardPublication.FromOriginal.registered_spatial_load": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.FEM.MixedSquareReplay.ResolvedContext.load_integral": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.FEM.MixedSquareReplay.ResolvedContext.load_on_cell": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "command": "lake env lean -j 1 --tstack=65536 -o OUTPUT/AxiomAudit.olean tests/lean/AxiomAudit.lean",
+      "declarations": 681,
+      "diagnostics_sha256": "sha256:09974ba771db579062fdea4652f73f46965df8c5efe46c1281607077b66eaf87",
+      "object_sha256": "sha256:bd4978d8d9b46599e6dd20b6da81eb14f75487bd58c6798d3915dbe8056cd496"
+    },
+    "remaining": [
+      "Bind the original output functional's dual field, coordinate and field-unit contract.",
+      "Select the exact candidate-bound scientific context and full study originals.",
+      "Replay the installed SciCert consumer under independently approved candidate and inputs."
+    ],
+    "scope": "The forward original-byte theorem identifies the actual L2 source in the mixed-square weak equation with the selected request and registered loads almost everywhere on their exact triangle supports. The total is the sum of the two loads weighted by their original half-unit cell areas.",
+    "source_and_original_sha256": {
+      "lean/GeoLean/Dynamics/E2EForwardPublication.lean": "sha256:cd5b536a5b55c74bbcf38487ee8f3e765ea2356ceef889218fedb09b3019f36e",
+      "lean/GeoLean/FEM/MixedSquareProblem.lean": "sha256:305aa574496a0d92157c0cb65648a67642759f7df843bf215f19d8bdd8cb01d2",
+      "lean/GeoLean/FEM/MixedSquareReplay.lean": "sha256:d6df74678a82987db575e7beebe0c38875c6474c80437afd3c6461dec52f742e",
+      "tests/fixtures/e2e_registered_fem/development-inputs.tar.gz": "sha256:fd0d3501f4de82c3bd7a8011b753352b95a4fb75e92c53482787fc732cdefd11",
+      "tests/lean/AxiomAudit.lean": "sha256:38b68c29c9e46bc393f141ea1306e360e225f222d4dc3886501f5f0c2defa847",
+      "tests/lean/support/RegisteredForwardPublication.lean.in": "sha256:e6f4f4382b15afe5b52355e30e4e60bd7323fb87f937e2407d82a2d2954cccdc",
+      "tools/replay_e2e_forward.py": "sha256:61b7a6b4c110b0bcd11485ca93b13f1fc3704a9321ce457315be0597a36224f1"
+    },
+    "source_revision": "892caecf0bf0a1c92bc921a901cce9919bda9ef0",
+    "task": "GL-W38-E2E01-CHANGE-25"
+  },
   "local_original_shared_model_time_law": {
     "archive_replay": {
       "command": "python3 -B tools/replay_e2e_shared_age_registration.py --lake LAKE --destination OUTPUT --seconds 360",
