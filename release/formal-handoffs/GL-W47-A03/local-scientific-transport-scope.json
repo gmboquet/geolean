@@ -1,0 +1,27 @@
+{
+  "contract": "geolean-scientific-transport/1",
+  "depends_on": [],
+  "formal_obligation": "The admitted destination retains the exact unit and dimension, original model, law, world and conditioning, and the complete valid authority receipt of the source claim. Exact rational failure and absolute-error bounds may widen conservatively under common independently selected caps. The same checked source quantities satisfy the destination bounds.",
+  "format": "geolean-local-development-handoff/1",
+  "predecessor_context": {
+    "release/formal-handoffs/GL-W38-A03/local-original-model-transport.json": "sha256:7d4e18be69c5f34cf54fe7abc4afa77de134b68892b99c98a3243256cc9d244b",
+    "release/formal-handoffs/GL-W47-A01/local-authority-operations-audit.json": "sha256:4b3ba1b68c60359626484c60be1a75ccfd2c4aa5b4a141646c8f01762c600d7d",
+    "release/formal-handoffs/GL-W47-A02/local-identification-warrants-audit.json": "sha256:2c60a49770c87959b0899b2ef0724816930b3487574cd96eef2855d0a9009023"
+  },
+  "remaining": [
+    "Independently authenticate the original model, law, world, conditions, unit coordinate, empirical premises and complete authority receipt.",
+    "Validate the actual source event probability and numerical error, select adopted caps before the comparison, and prove correspondence to the installed destination claim.",
+    "Mapped coordinate changes require their own approved model and unit conversion proof. Obtain exact same-candidate GL-W07-A01 and GL-W38-A02 upstream handoffs."
+  ],
+  "scope_revision": "945569a149781602abff5c26764438f49f7c0990",
+  "selected_inputs": {
+    "approved_caps": "independently selected maximum failure and absolute error; failure cap at most one",
+    "bounds": "source bound and proposed destination bound for probability failure and absolute error in the same selected output coordinate",
+    "scope": "same canonical output coordinate with its selected unit pin and dimension, exact model/law/world/conditioning pins, and the W47 authority receipt including conclusion and empirical premise pins"
+  },
+  "source": "lean/GeoLean/General/AuthorityEffects.lean",
+  "source_sha256_before_change": "sha256:fd390809cc2f7cd7e82c062032a68bb3bca97dfd052f95686aa61d48ebca2b13",
+  "status": "SCOPED_SAME_COORDINATE_SCIENTIFIC_TRANSPORT",
+  "target": "GeoLean.General.ScientificTransportReceipt.check_preserves_claim",
+  "task": "GL-W47-A03-SCOPE"
+}
