@@ -21,7 +21,7 @@
       "task_original_revision": "216744929486f546c28d4aea7f999ac2d006d16f"
     }
   },
-  "candidate_revision": "4064b74be85edb478bb185e42889cc9536e46b5e",
+  "candidate_revision": "e41fa93db63e8f4efc81e4d412cf8fdabb7d4de4",
   "commands": {
     "build": "lake --no-cache --rehash --no-ansi build +GeoLean.Foundation.OptionalImportPolicy",
     "measure": "lake --no-ansi env lean -j 1 --tstack=65536 InspectOptionalImportClosure.lean",
@@ -71,6 +71,21 @@
     "task_original_revision": "ad6d3a638dcfd4cb90a85baf2aa7148e92e62be0"
   },
   "negative_fixture": {
+    "checked_fixture": {
+      "approved_aux_import": "Mathlib.Tactic.Eval",
+      "description": "Materialize the exact original roster as Lean data during elaboration. The kernel tests the full roster; independent remeasurement verifies the retained text.",
+      "file": {
+        "bytes": 1189,
+        "path": "tests/lean/accept/MandatoryOptionalImportRefusal.lean",
+        "sha256": "sha256:e3f8f4dadfb9195525398c9676d0fd5a277fc986655e5b829aa2e054a16d302f"
+      },
+      "preflight": {
+        "bytes": 272,
+        "path": "/private/tmp/geolean-w51-a03-optional-import.hff9dA/results/preflight-negative.log",
+        "sha256": "sha256:03b115358e8c5d264560c6a6ac7efa14413a82cf433e252cef25b04b62019764"
+      },
+      "revision": "e41fa93db63e8f4efc81e4d412cf8fdabb7d4de4"
+    },
     "record": {
       "bytes": 1888,
       "path": "release/formal-handoffs/GL-W51-A03/local-negative-fixture.json",
@@ -80,6 +95,21 @@
     "task_original_revision": "4064b74be85edb478bb185e42889cc9536e46b5e"
   },
   "positive_fixture": {
+    "checked_fixture": {
+      "approved_aux_import": "Mathlib.Tactic.Eval",
+      "description": "Materialize the exact original roster as Lean data during elaboration. The kernel tests the full roster; independent remeasurement verifies the retained text.",
+      "file": {
+        "bytes": 1783,
+        "path": "tests/lean/accept/ObservedOptionalImportOmission.lean",
+        "sha256": "sha256:ff56545b626d0cc69c357a08bb59efe3a7a7dd480f565c554b9414d75d515861"
+      },
+      "preflight": {
+        "bytes": 510,
+        "path": "/private/tmp/geolean-w51-a03-optional-import.hff9dA/results/preflight-positive.log",
+        "sha256": "sha256:cb86e42a66f75830895e8d36210e4d7edc89b8212b81379c03846a92609657b0"
+      },
+      "revision": "e41fa93db63e8f4efc81e4d412cf8fdabb7d4de4"
+    },
     "record": {
       "bytes": 3274,
       "path": "release/formal-handoffs/GL-W51-A03/local-positive-fixture.json",
@@ -88,6 +118,7 @@
     "revision": "618319ba6e9b9f728fc79bd95615434a5c07292b",
     "task_original_revision": "618319ba6e9b9f728fc79bd95615434a5c07292b"
   },
+  "prior_candidate_revision": "4064b74be85edb478bb185e42889cc9536e46b5e",
   "remaining": [
     "Off-line original pinned source, approved installed compiler and imported object closure, reviewed license and attribution, actual named declaration axiom audit, and independent authority for any requested reuse.",
     "Source-to-binary correspondence, domain applicability and publisher authentication for new modules. The retained historical experiment is separate.",
@@ -104,9 +135,9 @@
   },
   "selected_sources": {
     "GeoLean.Foundation.OptionalImportPolicy": {
-      "bytes": 5595,
+      "bytes": 5613,
       "path": "lean/GeoLean/Foundation/OptionalImportPolicy.lean",
-      "sha256": "sha256:ac4c0200ed54e0572222157f7ef0e667c0ea8ff67934e600bb761802d02805e7"
+      "sha256": "sha256:dab34d91c3794757602e2ffea2c94de4b6a88044657a7806fca73418a26c93c5"
     },
     "GeoLean.Wire.Fields": {
       "bytes": 3511,
@@ -117,6 +148,24 @@
       "bytes": 5198,
       "path": "lean/GeoLean/Wire/Graph/EnvelopeTypes.lean",
       "sha256": "sha256:b2933e0e39fad5524eb48f0b231241e80434cf30b4c23bef0992fe862afec9de"
+    }
+  },
+  "source_refinement": {
+    "current": {
+      "bytes": 5613,
+      "path": "lean/GeoLean/Foundation/OptionalImportPolicy.lean",
+      "sha256": "sha256:dab34d91c3794757602e2ffea2c94de4b6a88044657a7806fca73418a26c93c5"
+    },
+    "description": "Make module-root extraction a total character prefix for kernel reduction. Library aliases, identity equality, review guard and selected original omission decisions are the same.",
+    "observed_build": {
+      "bytes": 28405,
+      "path": "/private/tmp/geolean-w51-a03-optional-import.hff9dA/results/preflight-build.log",
+      "sha256": "sha256:0932147f28c1642587aef7ef43d58fad93c28fff6bd29a179e7217b444d747e9"
+    },
+    "previous": {
+      "bytes": 5595,
+      "path": "lean/GeoLean/Foundation/OptionalImportPolicy.lean",
+      "sha256": "sha256:ac4c0200ed54e0572222157f7ef0e667c0ea8ff67934e600bb761802d02805e7"
     }
   },
   "task": "GL-W51-A03-READY"
