@@ -1,0 +1,230 @@
+{
+  "candidate_revision": "f72279dd6f144dcddf08ba01de0c07b054e6e2a1",
+  "changed_field": {
+    "changed_original_sha256": "sha256:8311bab4c5a0a3fef289eae61f932817310cff4dd28a6e21a56ebcf4bd53c557",
+    "corrected_report_on_same_premises_sha256": "sha256:9ca3eb182ca53d0446f0838c363358533e557c4a76d38bd189944c6fc292ab01",
+    "new": "1/20",
+    "old": "0/1",
+    "path": [
+      "worlds",
+      1,
+      "predictions",
+      "independent-biological-marker",
+      "predicted_value"
+    ],
+    "untouched_claim": {
+      "baseline_compatible_worlds": [
+        "climate-forcing",
+        "preservation-shift"
+      ],
+      "causal_authority": "not-established",
+      "identified_target_enclosure": {
+        "lower": "4/1",
+        "upper": "4/1"
+      },
+      "mechanism_selection": "model-conditional-mechanism/v1",
+      "retained_worlds": [
+        "climate-forcing"
+      ],
+      "target_identification": "point-model-conditional/v1"
+    }
+  },
+  "depends_on": [
+    "GL-W47-A02-REPLAY-POSITIVE",
+    "GL-W47-A02-FIXTURE-NEGATIVE"
+  ],
+  "environment_sha256": "sha256:d50054587aca514418312a7173c50727b4936f5e97b1a2bdbddad4e2468508c6",
+  "fixture_replay": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/IdentificationNegative.olean\" tests/lean/accept/IdentificationWarrant.lean",
+    "exit_code": 0,
+    "fixture": {
+      "compiled_names": [
+        "IdentificationWarrantFixture.original_point_result",
+        "IdentificationWarrantFixture.ambiguous_set_result",
+        "IdentificationWarrantFixture.empty_world_result",
+        "IdentificationWarrantFixture.original_point_warrant",
+        "IdentificationWarrantFixture.ambiguous_set_warrant",
+        "IdentificationWarrantFixture.original_point_authority",
+        "IdentificationWarrantFixture.ambiguous_set_authority",
+        "IdentificationWarrantFixture.empty_world_has_no_warrant",
+        "IdentificationWarrantFixture.unsupported_point_refused",
+        "IdentificationWarrantFixture.point_authority_refused_when_both_worlds_realize_targets",
+        "IdentificationWarrantFixture.reused_fit_source_refused",
+        "IdentificationWarrantFixture.causal_overclaim_refused"
+      ],
+      "fixture_sha256": "sha256:d965c7e5b71379b54f38157982374a6c0ed4404e22016b0557a23fa2e5e3807f",
+      "path": "tests/lean/accept/IdentificationWarrant.lean",
+      "receipt": {
+        "path": "release/formal-handoffs/GL-W47-A02/local-identification-warrants-fixture-negative.json",
+        "revision": "f72279dd6f144dcddf08ba01de0c07b054e6e2a1",
+        "sha256": "sha256:55b29e9a5e7f73d561b586bdbc61f90a7b4ce9f1ac974ed8e597bdd778459702",
+        "task": "GL-W47-A02-FIXTURE-NEGATIVE"
+      }
+    },
+    "log_sha256": "sha256:cd5e9d8c5bd4c701ea95327917f41dab7455a12494a5ef67ea4db0fcbbc69607",
+    "named_axioms": {
+      "IdentificationWarrantFixture.ambiguous_set_authority": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.ambiguous_set_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.ambiguous_set_warrant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.causal_overclaim_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.empty_world_has_no_warrant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.empty_world_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.original_point_authority": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.original_point_result": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.original_point_warrant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.point_authority_refused_when_both_worlds_realize_targets": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.reused_fit_source_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "IdentificationWarrantFixture.unsupported_point_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:a7769c70430eb834e5cc0cb5e1dbc704e884214dce967b4d91e4c42c0abdd5db"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "input_inventory": {
+    "original": {
+      "archive_revision": "d49342ff216383c05c4bc9ef56fb340c9ca76b56",
+      "path": "tests/fixtures/historical-identification-continuous.json",
+      "sha256": "sha256:1f2dcfb0e5ff7bd11d0d5cd6558ac40759f7851054a80c49d7bf270443216ac6"
+    },
+    "same_edit_with_corrected_set_report": {
+      "sha256": "sha256:9ca3eb182ca53d0446f0838c363358533e557c4a76d38bd189944c6fc292ab01"
+    },
+    "single_edit_stale_original": {
+      "field": [
+        "worlds",
+        1,
+        "predictions",
+        "independent-biological-marker",
+        "predicted_value"
+      ],
+      "new": "1/20",
+      "old": "0/1",
+      "sha256": "sha256:8311bab4c5a0a3fef289eae61f932817310cff4dd28a6e21a56ebcf4bd53c557"
+    }
+  },
+  "observed": {
+    "authority": "No point value or warrant label can validate under the two realized targets.",
+    "changed_byte_packet": "Option.none with the stale original point publication",
+    "same_premises_corrected_report": {
+      "incompatible_readings": {},
+      "retained_targets": {
+        "climate-forcing": "4",
+        "preservation-shift": "3"
+      }
+    }
+  },
+  "positive_replay": {
+    "path": "release/formal-handoffs/GL-W47-A02/local-identification-warrants-replay-positive.json",
+    "revision": "3f62b62efc1c4a207d7ed152ad4b30eeb6ed734e",
+    "sha256": "sha256:8c29a3e63a22c1c7b8e6ca6e5e32f238cb8c6ba5ec669e4ffe7e30b351275029",
+    "task": "GL-W47-A02-REPLAY-POSITIVE"
+  },
+  "readiness": {
+    "path": "release/formal-handoffs/GL-W47-A02/local-identification-warrants-ready.json",
+    "revision": "9f103dc83b1a317864d62c1eaba55a70158e6c5b",
+    "sha256": "sha256:0a50ada61b21db7e67e37f43e9a518b7270a8af461e81b4073bc6b6102ae64d4",
+    "task": "GL-W47-A02-READY"
+  },
+  "remaining": [
+    "Authenticated, independently acquired distinguishing observations and their correspondence to the registered instruments and model worlds.",
+    "Adopted observation and model scope, independent intervention and design evidence for a causal claim, and exact controlled-study forward, inverse and withheld confirmation binding.",
+    "Exact approved installed candidate and registered GL-W07-A01-HANDOFF and GL-W38-A02-HANDOFF obligations."
+  ],
+  "status": "COMPLETE_SCOPED_SINGLE_FIELD_REFUSAL",
+  "task": "GL-W47-A02-REPLAY-NEGATIVE"
+}
