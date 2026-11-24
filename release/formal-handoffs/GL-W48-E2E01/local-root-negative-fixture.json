@@ -1,0 +1,91 @@
+{
+  "depends_on": [
+    {
+      "path": "release/formal-handoffs/GL-W48-E2E01/local-root-scope.json",
+      "revision": "743b7b4ddb3b0ba75be52efb15e11f6d758ece1a",
+      "sha256": "sha256:30b330f2469bb03e141411a9b6c3d47b92d23d972664c951fa74d0b4a8f5f070",
+      "task": "GL-W48-E2E01-SCOPE"
+    }
+  ],
+  "expected": {
+    "binding": "REFUSED",
+    "mechanism": "The original request still requires the hash of the selected transcript role. The changed transcript has its own valid fixture hash; its measured role digest differs. The same request fails binding before any scientific replay."
+  },
+  "fixture_compiler_check": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "passed": true,
+    "printed": true
+  },
+  "format": "geolean-local-controlled-root-negative-fixture/1",
+  "prepared_theorem": "GeoLean.ControlledStudyFixture.OriginalProofFiles.CoupledRoot.changed_word_transcript_refused",
+  "retained_refusal": {
+    "fixture": {
+      "path": "tests/lean/accept/ControlledStudyGraph.lean",
+      "revision": "f30f687547b25678a424944f252f3c9bb0b570c1",
+      "sha256": "sha256:9b0ab16e969402690b5777359537ec778b6130d591ea63d61520623d860c369e"
+    },
+    "retained_milestone": "GL-W48-E2E01-CHANGE-07",
+    "selected_single_field_change": {
+      "changed_bytes": [
+        9,
+        2
+      ],
+      "field": "statistical.witness.transcript",
+      "fixed_source": {
+        "path": "tests/lean/accept/ControlledStudyGraph.lean",
+        "revision": "f30f687547b25678a424944f252f3c9bb0b570c1",
+        "sha256": "sha256:9b0ab16e969402690b5777359537ec778b6130d591ea63d61520623d860c369e"
+      },
+      "negative_guard": "!(checkCase \"selected\" scope.protocol changedTranscript)",
+      "outcome": "request_original_binding_refused",
+      "positive_guard": "checkCase \"selected\" scope.protocol science",
+      "selected_bytes": [
+        9,
+        0
+      ]
+    }
+  },
+  "same_fixture": {
+    "bytes": 13931,
+    "path": "tests/lean/accept/ControlledStudyGraph.lean",
+    "sha256": "sha256:16ebbe0b9fa21dabe9a51186bafb4a52ce65ccecb5a874e35758606129a83ede"
+  },
+  "same_positive_fixture": {
+    "path": "release/formal-handoffs/GL-W48-E2E01/local-root-positive-fixture.json",
+    "revision": "a989f78554afc4efdace1daac321f7fda0112cf4",
+    "sha256": "sha256:08f9cc666aa98c458b5cf0d40df682bc532b2a0ef01f88f1d372cc06105961ab",
+    "task": "GL-W48-E2E01-FIXTURE-POSITIVE"
+  },
+  "same_selected_root_request": {
+    "bytes": 10,
+    "fixture_pin": "sha256:7777777777777777777777777777777777777777777777777777777777777770",
+    "interpretation": "Explicit local proof preimage table.",
+    "sha256": "sha256:0aa14d7b22e6bcd9e22f140cc40b82f65e87143e5f5eb4e264ae6cdee26c33ec"
+  },
+  "single_change": {
+    "changed": {
+      "bytes": 2,
+      "sha256": "sha256:f9535535516e208e35e9c0e78efc9f998672699f00c34688d01678bbe58b95a6"
+    },
+    "changed_byte_offset": 1,
+    "changed_bytes": [
+      9,
+      2
+    ],
+    "original": {
+      "bytes": 2,
+      "sha256": "sha256:a2c4aed1cf757cd9a509734a267ffc7b1166b55f4c8f9c3e3550c56e743328fc"
+    },
+    "original_bytes": [
+      9,
+      0
+    ],
+    "role": "statistics.wordTranscript"
+  },
+  "status": "prepared",
+  "task": "GL-W48-E2E01-FIXTURE-NEGATIVE"
+}
