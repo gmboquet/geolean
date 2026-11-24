@@ -57,6 +57,54 @@ def test_restore_checks_pinned_manifest_and_exact_bytes(bundle, tmp_path):
         env.restore_environment(root, destination, expected)
 
 
+def write_project_configuration(project):
+    project.mkdir(parents=True, exist_ok=True)
+    for name in env.PROJECT_CONFIGURATION:
+        (project / name).write_bytes(name.encode('ascii') + b'\n')
+
+
+def test_selected_project_configuration_checks_exact_bundle_lock_on_restore(bundle, tmp_path):
+    root, manifest, _ = bundle
+    write_project_configuration(root / 'data/project')
+    manifest['inventory'] = env.inventory(root / 'data')
+    encoded = env.canonical(manifest)
+    (root / 'manifest.json').write_bytes(encoded)
+    expected = env.digest(encoded)
+
+    selected = tmp_path / 'selected'
+    write_project_configuration(selected)
+    verified = env.verify_environment(root, expected, lock_project=selected)
+    assert set(verified['project_configuration']) == set(env.PROJECT_CONFIGURATION)
+    restored = env.restore_environment(root, tmp_path / 'bound', expected, lock_project=selected)
+    assert restored['project_configuration'] == verified['project_configuration']
+
+    lock = selected / 'lake-manifest.json'
+    lock.write_bytes(lock.read_bytes().replace(b'lake', b'fake', 1))
+    destination = tmp_path / 'refused'
+    with pytest.raises(ValueError, match='selected project configuration: lake-manifest.json'):
+        env.restore_environment(root, destination, expected, lock_project=selected)
+    assert not destination.exists()
+
+
+def test_export_requires_the_independently_selected_configuration(bundle, tmp_path):
+    root, _, _ = bundle
+    compiler = root / 'data/toolchain/bin/lean'
+    compiler.write_bytes(b'#!/bin/sh\nprintf "fixture compiler\\n"\n')
+    (root / 'data/toolchain/lib/lean').mkdir(parents=True)
+    project = root / 'data/project'
+    write_project_configuration(project)
+    selected = tmp_path / 'selected'
+    write_project_configuration(selected)
+    exported = env.export_environment(compiler, project, tmp_path / 'exported', lock_project=selected)
+    assert exported['project_configuration'] == env.selected_project_configuration(selected)
+
+    (selected / 'lean-toolchain').write_bytes(b'other toolchain\n')
+    destination = tmp_path / 'wrong-export'
+    with pytest.raises(ValueError, match='selected project configuration: lean-toolchain'):
+        env.export_environment(compiler, project, destination, lock_project=selected)
+    assert not destination.exists()
+
+
 @pytest.mark.parametrize('mutation', ['modified', 'missing', 'extra', 'executable', 'link'])
 def test_modified_or_incomplete_environment_cannot_restore(bundle, tmp_path, mutation):
     root, _, expected = bundle
