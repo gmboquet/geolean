@@ -1,0 +1,97 @@
+{
+  "application_boundary": "Committed GeoLean development fixtures only. Applicable measurement, population, release, external originals and named handoff prerequisites retain their original scope. No new native replay is claimed by this fixture-selection receipt.",
+  "candidate": "c1f431e3bfbd8eec7a5e275ac1f01bc6d9c2ca35",
+  "depends_on": [
+    "GL-W46-RSI01-SCOPE"
+  ],
+  "fixture": {
+    "bytes": 5827,
+    "path": "tests/lean/accept/QuantitativeCovariance.lean",
+    "revision": "66c7ad72dbaa948ef37842e56432234cfc3ecf0b",
+    "sha256": "sha256:6ab0e49f99f0e59219f59b9492cffab4f67cab0364c8d910e54d791f9f7f9c4b"
+  },
+  "format": "geolean-retained-fixture-selection/1",
+  "originals": {
+    "canonical_inventory_sha256": "sha256:6588f5f555a5833ad59dba92361ed64a08e0404d55b5f148b2a3022d74016867",
+    "count": 21,
+    "root": "tests/fixtures/quantitative_covariance"
+  },
+  "prerecorded_evidence": {
+    "native": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$NEGATIVE_OUTPUT/QuantitativeCovariance.olean\" tests/lean/accept/QuantitativeCovariance.lean",
+      "diagnostic_sha256": "sha256:d22f4da090e05b221d01690e1d3904d538283b8a3ee0382e4251e8721c8aaa23",
+      "exit_code": 0,
+      "fixture": {
+        "depends_on": [
+          "GL-W46-RSI01-CHANGE-05"
+        ],
+        "named_declarations": 1,
+        "path": "tests/lean/accept/QuantitativeCovariance.lean",
+        "revision": "66c7ad72dbaa948ef37842e56432234cfc3ecf0b",
+        "sha256": "sha256:6ab0e49f99f0e59219f59b9492cffab4f67cab0364c8d910e54d791f9f7f9c4b"
+      },
+      "guard_execution": "Lean elaboration checked each exact original typed guard.",
+      "named_axiom_audit": {
+        "GeoLean.QuantitativeCovarianceFixture.dense_singular_fixture_retains_exact_direction": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "object_sha256": "sha256:3fb0335c2cb0473469ce38ab5ec58d385fa4bc3b551a5c481610a53e8e5bf945"
+    },
+    "ready": {
+      "bytes": 27888,
+      "path": "release/formal-handoffs/GL-W46-RSI01/local-quantitative-covariance-readiness.json",
+      "revision": "98a3245122b8048b90128747db6f725b506c9eb6",
+      "sha256": "sha256:7da2b16bd9c81134008209587d61eacbbf39b7b61999b5783a0e39028b808c08"
+    },
+    "replay": {
+      "bytes": 16538,
+      "path": "release/formal-handoffs/GL-W46-RSI01/local-quantitative-covariance-replay-negative.json",
+      "revision": "011b8ddb9c9754a2b7e72d1df305858b15972d5b",
+      "sha256": "sha256:31c805a85ab77b33c05576450076f88b4979e1b3ad2c3a3e4509ffd509bca14d"
+    }
+  },
+  "scope": {
+    "bytes": 1915,
+    "path": "release/formal-handoffs/GL-W46-RSI01/local-quantitative-covariance-witness.json",
+    "revision": "0a7ddfe8502277c4a4725278a4083dbf9390e6df",
+    "sha256": "sha256:4a405b9d008d9c96419cf25cd1ab0c20155d6d5921d2c3fadb5e5e76a3e49c18"
+  },
+  "scope_contract": "geolean-quantitative-covariance-witness/1",
+  "selection": {
+    "changed_field": "diagonal[1]",
+    "choice": "wrong-factor-reconstruction",
+    "expected_and_observed": "none",
+    "independent_check": "The retained lower factor and original pivot give matrix entry (1,1)=2. The single edited pivot reconstructs 3/2.",
+    "native_guard": "#guard (checkCovarianceFactors [[2, 1], [1, 2]] ⟨[[1, 0], [1/2, 1]], [2, 1]⟩).isNone",
+    "original": "3/2",
+    "retained_suite": {
+      "retained_adverse_assessments": 1,
+      "typed_refusals": 19
+    },
+    "unchanged_lower_factor": [
+      [
+        "1/1",
+        "0/1"
+      ],
+      [
+        "1/2",
+        "1/1"
+      ]
+    ],
+    "unchanged_original": {
+      "bytes": 30,
+      "path": "tests/fixtures/quantitative_covariance/correlated-positive.json",
+      "sha256": "sha256:9bce662d440602575f359a818cd2cbeae83cf2b4ad2ed434306eddfb996b76cf"
+    },
+    "variant": "1/1"
+  },
+  "status": "SELECTED_AND_VERIFIED_AGAINST_RETAINED_NATIVE_REPLAY",
+  "task": "GL-W46-RSI01-FIXTURE-NEGATIVE"
+}
