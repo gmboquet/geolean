@@ -1,0 +1,277 @@
+{
+  "audit_interpretation": "The W07 and W13 historical proof audits are pinned to their original source and evidence snapshots, which use a different bundle manifest. Their already reported findings and paired outcomes satisfy the independent local audit dependency; the new local positive and negative will use the common current isolated compiler environment. Domain deployment is still open.",
+  "candidate_revision": "421df572ad44a7460aa29627ad60f5c5113b417a",
+  "commands": {
+    "build": "$LAKE build +GeoLean.RecordedRun",
+    "fixture": "$LAKE env lean -j 1 --tstack=65536 -o \"$OUT/PilotCrossCampaignCredit.olean\" tests/lean/accept/PilotCrossCampaignCredit.lean",
+    "selected_result_audit": "Use the staged fixture object on LEAN_PATH and #check and #print axioms for each selected named declaration in independent proof processes."
+  },
+  "compiler_environment": {
+    "candidate_import_pins_sha256": "sha256:e48948266ccdc2396872a098d14214b93a8a268cb9d0145dea3adb190b94d18d",
+    "import_inventory": {
+      "counts": {
+        "candidate_modules": 37,
+        "candidate_parts": 37,
+        "package_modules": 3246,
+        "package_parts": 3246,
+        "toolchain_modules": 1732,
+        "toolchain_parts": 6928
+      },
+      "inventory_sha256": "sha256:ee6d52ead65dab8b6a8254007ab3c5c0d2161ca24b64e68e367f120bbd717429",
+      "modules": 5015,
+      "object_parts": 10211,
+      "source_reproduced_package_objects": {
+        "Mathlib.Probability.Density": {
+          "diagnostic_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "object_sha256": "sha256:8f1bf8a7dcfbf05a3820ded8474c691f6c1296b0f7938ee4057b06652753410f",
+          "setup_sha256": "sha256:243bcb3201c9e4d07d00fd4546a667e5366b5eae2064adfb32ce20680fb68a43",
+          "source_path": "Mathlib/Probability/Density.lean",
+          "source_sha256": "sha256:0b44852fe9b3820708bbbb664bf4d854113e405de569d8b08238d3b04a0a03b3"
+        },
+        "Mathlib.Probability.Distributions.Uniform": {
+          "diagnostic_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "object_sha256": "sha256:f2bfdbe2e492212a192355c856b17a234d4671c77901887f9d71e617dfdfa060",
+          "setup_sha256": "sha256:997cf39bfdd7d5339f4df8baef520c69118e20cbca1aaa5415d3160935a4aeb6",
+          "source_path": "Mathlib/Probability/Distributions/Uniform.lean",
+          "source_sha256": "sha256:937c84fb8f411136ecf14ecab05dace001c60e982cce91c647fc365d67bd9fbc"
+        }
+      },
+      "unverified_objects": 0
+    },
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lean_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lock": {
+      "path": "lake-manifest.json",
+      "revision": "421df572ad44a7460aa29627ad60f5c5113b417a",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "private_path_manifest_sha256": "sha256:ea9d22309c76c63b9b2c720fc70c7664a9bb4ff1c5234de4aab76ae220f93a5a",
+    "source_reproduction_reference": {
+      "path": "release/formal-handoffs/GL-W48-E2E01/local-controlled-study-readiness.json",
+      "revision": "945569a149781602abff5c26764438f49f7c0990",
+      "sha256": "sha256:ea4f7e825c425ba463053b64f25a217256728751775acb13c05875a847426ff0"
+    },
+    "verified_bundle": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    }
+  },
+  "depends_on": [
+    {
+      "path": "release/formal-handoffs/GL-W49-PIL01/local-cross-pilot-implementation.json",
+      "revision": "6506f75673fc646e3d244a74461c4aaf17a9cf16",
+      "sha256": "sha256:59c94a95c6ae34b35b14e9fbd80168130e7381f38501dd52119956ca270820af",
+      "task": "GL-W49-PIL01-CHANGE-01"
+    }
+  ],
+  "expected_negative": {
+    "credited_rewards": [],
+    "restriction": "The same recorded campaign still decodes and replays. The protected source roster now contains source0, so the formerly credited fit reward0 is excluded.",
+    "valid_protected_original": true,
+    "withdrawn": []
+  },
+  "expected_positive": {
+    "attempted_partitions_and_statuses": [
+      [
+        "fit",
+        "COMPLETED"
+      ],
+      [
+        "calibration",
+        "FAILED"
+      ],
+      [
+        "confirmation",
+        "ABORTED"
+      ]
+    ],
+    "credited_rewards": [
+      "reward0"
+    ],
+    "protected_sources": [
+      "source2"
+    ],
+    "valid_protected_original": true,
+    "withdrawn": []
+  },
+  "fixture_dependencies": {
+    "negative": {
+      "path": "release/formal-handoffs/GL-W49-PIL01/local-cross-pilot-negative-fixture.json",
+      "revision": "421df572ad44a7460aa29627ad60f5c5113b417a",
+      "sha256": "sha256:04f22aa97016e555927e4652e26d12a287e7cdaa111842fa4d67b01aa3e0d74b",
+      "task": "GL-W49-PIL01-FIXTURE-NEGATIVE"
+    },
+    "positive": {
+      "path": "release/formal-handoffs/GL-W49-PIL01/local-cross-pilot-positive-fixture.json",
+      "revision": "0d48ed677ab144c38a0246c103c13b704a54effc",
+      "sha256": "sha256:3eade6bc45fd3ba99163f23d5bf2dc27455937ddec22ce9d72a6bd46ff529d2f",
+      "task": "GL-W49-PIL01-FIXTURE-POSITIVE"
+    }
+  },
+  "format": "geolean-local-cross-pilot-readiness/1",
+  "known_numbered_source_continuations": [],
+  "original_projection": {
+    "path": "tests/fixtures/fixed_campaign_lineage/completed_failed_aborted.json",
+    "revision": "96b42a299ccf48cc6809b8f79bd971e80076e399",
+    "sha256": "sha256:8636b9a4e6f2bb19dfc81bf4c5873721f1a4f35b1daaf77380659547d5bb46f9"
+  },
+  "remaining": [
+    "The host must authenticate prospective issue-time forcing snapshots, exact frozen pilot partitions and all measured original attempts, withdrawals and checkpoint ancestry for the linked pilots.",
+    "The protection roster must cover aliases and transitive data/model ancestry under the selected source identity policy. The theorem checks declared identities against that selected roster.",
+    "Applicable sampling law, independent domain groups and scientific/RSI approval are separately required for training or promotion."
+  ],
+  "same_paired_fixture": {
+    "path": "tests/lean/accept/PilotCrossCampaignCredit.lean",
+    "revision": "421df572ad44a7460aa29627ad60f5c5113b417a",
+    "sha256": "sha256:602a1eb09e2913ddb24f3e54cc70d92400809fa94a2b0114d6da7f86d4673892"
+  },
+  "scoped_prerequisites": {
+    "GL-W07-A01-AUDIT": {
+      "audit": {
+        "path": "release/formal-handoffs/GL-W07-A01/local-assumption-source.json",
+        "revision": "2ae2ef40b231691b5b26b947d1b578de155228e8",
+        "sha256": "sha256:082211ebec373c2ce91a798938caf89957c4a4cd74535d7bf77b170c1c493f7f"
+      },
+      "confirmed_graph_audit": {
+        "path": "release/formal-handoffs/GL-W03-A01/local-confirmed-graph.json",
+        "revision": "3e8f5d8ee7583e86fc15c07aa33175dadbd373d1",
+        "sha256": "sha256:1daff343b23ee4049bd9caa7f4d26e34af3fdb06521e72dbf17e375e80b7f3bd"
+      },
+      "evidence_scope": "Historical typed audit of original public assumption receipts and circular versus independently supported premise discharge, with retained adverse controls.",
+      "exact_originals": {
+        "bundle.json": {
+          "path": "tests/fixtures/assumption_receipt/bundle.json",
+          "revision": "c6cd97e7caee5926a4c7cdc4b1ecdad20c2dd20e",
+          "sha256": "sha256:31d4c019fad40ddadac4de7104740c871d7fd1705ce49e7ed529cac8224919ed"
+        },
+        "cases.json": {
+          "path": "tests/fixtures/assumption_receipt/cases.json",
+          "revision": "c6cd97e7caee5926a4c7cdc4b1ecdad20c2dd20e",
+          "sha256": "sha256:9385a5f4bdd361b4973dbafbb90cc2d6ee318f9e4bdac5512ea561ee50d499f8"
+        },
+        "dependency-lock.json": {
+          "path": "tests/fixtures/assumption_receipt/dependency-lock.json",
+          "revision": "c6cd97e7caee5926a4c7cdc4b1ecdad20c2dd20e",
+          "sha256": "sha256:d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8"
+        }
+      },
+      "field": "formal_audit",
+      "historical_bundle_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+      "published_coupled_receipt": {
+        "path": "release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json",
+        "revision": "c6cd97e7caee5926a4c7cdc4b1ecdad20c2dd20e",
+        "sha256": "sha256:fd9ac38f8589f1ed0e214703f98ad3af02f9d0b68d1d6d63e78189ea5fdb0418"
+      },
+      "published_graph_handoff": {
+        "path": "release/formal-handoffs/GL-W03-A01/confirmed-graph-handoff.json",
+        "revision": "c6cd97e7caee5926a4c7cdc4b1ecdad20c2dd20e",
+        "sha256": "sha256:de9c46c6c1d5086ff33abcff732ec775fce3526865c8c0b515374e7a675437f2"
+      },
+      "result": "verified as historical standalone audit prerequisite",
+      "source_template": {
+        "path": "tests/lean/support/AssumptionSourceKernel.lean",
+        "revision": "d38dab9eef34f09542d71dd7f8966c223ae5d4d6",
+        "sha256": "sha256:15e05f369e74359bc993bb68ab021c984f539d16c56b1ec5d0fa385b986366e4"
+      }
+    },
+    "GL-W13-AUDIT": {
+      "audit": {
+        "path": "release/formal-handoffs/GL-W13/event-risk-handoff.json",
+        "revision": "cc241ce6899d3cd9eb5259b18c15c5b666e4e193",
+        "sha256": "sha256:378295bd14ff8ec87ce93b6d183300c525aed4341eb49a183fd70f67e7005abc"
+      },
+      "evidence_scope": "Historical exact same-law event inclusion and deduplication, two-event 1/50 failure bound and a realized-report counterexample with five inadmissible uses.",
+      "exact_union_packet": {
+        "bytes": 25714,
+        "sha256": "sha256:8d675a2ecaa248e6fde082dd239bc5976e5391f8edc68431ffeeedbabfc70197"
+      },
+      "fields": [
+        "plan_evidence.GL-W13-AUDIT",
+        "named_axiom_audit",
+        "actual_replay_outcome"
+      ],
+      "historical_bundle_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+      "measured_upstream_assumption_handoff": {
+        "path": "release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json",
+        "revision": "cc241ce6899d3cd9eb5259b18c15c5b666e4e193",
+        "sha256": "sha256:fd9ac38f8589f1ed0e214703f98ad3af02f9d0b68d1d6d63e78189ea5fdb0418"
+      },
+      "measured_upstream_bounded_mean_handoff": {
+        "path": "release/formal-handoffs/GL-W11-A01/bounded-mean-handoff.json",
+        "revision": "cc241ce6899d3cd9eb5259b18c15c5b666e4e193",
+        "sha256": "sha256:666441827a105894238c1fd66156fc30cf98ea274923ccf8d6688992744bd2a9"
+      },
+      "negative_source_fixtures": [
+        {
+          "path": "tests/lean/reject/EventInclusionWrongDirection.lean",
+          "revision": "cc241ce6899d3cd9eb5259b18c15c5b666e4e193",
+          "sha256": "sha256:5ebc5fbf57c1b84fc852ebb7395f106afd7fa15b8811f1d5a2738fa5e8d0024a"
+        },
+        {
+          "path": "tests/lean/reject/EventProductWithoutIndependence.lean",
+          "revision": "cc241ce6899d3cd9eb5259b18c15c5b666e4e193",
+          "sha256": "sha256:e24c77dcab83c37945dbc6264c66edf4cd76d63019754678d3bfcb0b74082b05"
+        },
+        {
+          "path": "tests/lean/reject/MixExperiments.lean",
+          "revision": "cc241ce6899d3cd9eb5259b18c15c5b666e4e193",
+          "sha256": "sha256:a6368a061612f21250449fe3b7ab4f0e26ce301c525e7a2a080d9631bb0d9524"
+        },
+        {
+          "path": "tests/lean/reject/ReportIsNotMembership.lean",
+          "revision": "cc241ce6899d3cd9eb5259b18c15c5b666e4e193",
+          "sha256": "sha256:647c90ffd656397687d77e36fddf52b125331a63ae52429bc3a66eaf03195330"
+        },
+        {
+          "path": "tests/lean/reject/RiskErasure.lean",
+          "revision": "cc241ce6899d3cd9eb5259b18c15c5b666e4e193",
+          "sha256": "sha256:c8ab35e5807c017d3ec5f1413b02a759add180dcfad8d7a1b96f3a9ab53e1489"
+        }
+      ],
+      "preceding_risk_fixture": {
+        "path": "release/formal-handoffs/GL-W13/event-risk-and-realized-coverage.json",
+        "revision": "cc241ce6899d3cd9eb5259b18c15c5b666e4e193",
+        "sha256": "sha256:e5ee8af25296a4b1f4c0fbc89d740dd74a61d9285526e818280176473599f8c4"
+      },
+      "result": "verified as historical standalone audit prerequisite",
+      "verified_method_corpus": {
+        "path": "archive/upstream-proof-sources.tar.gz",
+        "revision": "cc241ce6899d3cd9eb5259b18c15c5b666e4e193",
+        "sha256": "sha256:352d5e4d6f4ad9774a5e9327fc23eff66e4d7b53e8f9fe629c6cc309915d4a9f"
+      }
+    }
+  },
+  "selected_proof_and_method": {
+    "implementation": "@protected_pilot_campaign_excludes_confirmation_credit : ∀ {original : List UInt8} {limits : GeoLean.Wire.Limits}\n  {campaign : Campaign},\n  replayProtected original limits = Except.ok campaign →\n    ∀ (protectedSources withdrawn : List String) {row : Row},\n      row ∈ campaign.rows →\n        (row.sample.partition = Partition.confirmation ∨ ∃ key ∈ declaredPilotSources row, key ∈ protectedSources) →\n          row.outcome.reward ∉ protectedPilotRewards campaign protectedSources withdrawn",
+    "negative": "GeoLean.PilotCrossCampaignCreditFixture.shared_confirmation_source_excludes_fit_credit",
+    "positive": "GeoLean.PilotCrossCampaignCreditFixture.unrelated_confirmation_preserves_fit_credit",
+    "source": {
+      "object": {
+        "path": ".lake/build/lib/lean/GeoLean/RecordedRun.olean",
+        "sha256": "sha256:77495f10372b44e72858c92a32e375eb6bdfd30873a07008de299a0c4246aaaa"
+      },
+      "source": {
+        "path": "lean/GeoLean/RecordedRun.lean",
+        "revision": "421df572ad44a7460aa29627ad60f5c5113b417a",
+        "sha256": "sha256:f49f3b319365d053e012fec64c34f7e88c07a20d6809adcac882e2de1b83ddd7"
+      }
+    }
+  },
+  "single_negative_change": {
+    "added_identity": "source0",
+    "changed": [
+      "source2",
+      "source0"
+    ],
+    "original": [
+      "source2"
+    ],
+    "other_original_fields_changed": 0,
+    "selector": "protected_sources"
+  },
+  "status": "ready for local original replay",
+  "task": "GL-W49-PIL01-READY"
+}
