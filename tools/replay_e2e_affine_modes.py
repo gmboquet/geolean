@@ -10,14 +10,17 @@ import tarfile
 from tempfile import TemporaryDirectory
 
 from replay_e2e_observations import FIXTURES, ROOT, fixture
+from replay_e2e_retained_history import HISTORY_DIGEST
 from geolean.core.budget import Budget
 from geolean.core.codec import canonical, decode, raw_digest
 from geolean.core.lean_audit import audit
 from geolean.core.observation_native import render_source
 from geolean.core.registered_fem_native import producer_source_digest
+from geolean.core.wire_document_native import render_document
 
 MODULE = "GeoLean.Statistics.E2EJointFittedModes"
 CONTEXT_MODULE = "GeoLean.Statistics.E2EAffineContext"
+PRODUCER_MODULE = "GeoLean.Statistics.E2EAffineProducer"
 NAMESPACE = "ControlledObservationInput"
 REFERENCE_FIXTURE = "sha256:a90d0de2952e3dab26a25b01b096e8cba551d2af89ce19336c69f2b385539be9"
 AUDITS = (
@@ -107,14 +110,37 @@ def context_proof(inputs):
     return template, identities
 
 
-def replay(lake, destination, seconds):
+PRODUCER_AUDITS = (
+    "exactProducerReadoutLaw", "changedProducerLawRefused", "changedProducerReadoutRefused",
+)
+
+
+def producer_proof():
+    history = (FIXTURES.parent / "e2e_trajectory" / "retained-history.json").read_bytes()
+    if raw_digest(history) != HISTORY_DIGEST:
+        raise ValueError("Archived trajectory input changed")
+    template = (ROOT / "tests/lean/support/ArchivedAffineProducer.lean.in").read_text()
+    document = render_document("archivedProducer", history, source_limit=1_048_576)
+    return template.replace("@ARCHIVED_HISTORY@", document)
+
+
+def replay(lake, destination, seconds, *, producer=False):
     if destination.exists() or destination.is_symlink():
         raise ValueError("Replay destination already exists")
     source, inputs = source_and_inputs()
     context, context_inputs = context_proof(inputs)
     source = f"import {CONTEXT_MODULE}\n" + source + context
     inputs.update(context_inputs)
-    subprocess.run([lake, "build", "+" + MODULE, "+" + CONTEXT_MODULE], cwd=ROOT, check=True)
+    modules = [MODULE, CONTEXT_MODULE]
+    expected_audits = (*AUDITS, *CONTEXT_AUDITS)
+    scope = "Archived affine age modes, fitted observations and normalized model-time support"
+    if producer:
+        modules.append(PRODUCER_MODULE)
+        source = f"import {PRODUCER_MODULE}\n" + source + producer_proof()
+        expected_audits += PRODUCER_AUDITS
+        inputs["producer_history"] = HISTORY_DIGEST
+        scope += " with exact original producer readout laws"
+    subprocess.run([lake, "build", *("+" + module for module in modules)], cwd=ROOT, check=True)
     compiler = subprocess.check_output([lake, "env", "lean", "--githash"], cwd=ROOT, text=True).strip()
     destination.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".geolean-affine-modes-", dir=destination.parent) as scratch:
@@ -127,12 +153,12 @@ def replay(lake, destination, seconds):
         command = [lake, "env", "lean", *flags, f"--root={output}", "-o", str(compiled), str(proof)]
         run = subprocess.run(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                              text=True, timeout=seconds)
-        audits = audit(run.stdout, [f"{NAMESPACE}.{name}" for name in (*AUDITS, *CONTEXT_AUDITS)])
+        audits = audit(run.stdout, [f"{NAMESPACE}.{name}" for name in expected_audits])
         if run.returncode or not all(result["passed"] for result in audits.values()) or not compiled.is_file():
             raise RuntimeError(run.stdout)
         report = {
             "format": "geolean-retained-affine-posterior/1",
-            "scope": "Archived affine age modes, fitted observations and normalized model-time support",
+            "scope": scope,
             "inputs": inputs,
             "lean_commit": compiler,
             "compiler_arguments": [*flags, "--root=<replay>", "-o", "<proof-object>", "<proof-source>"],
@@ -153,9 +179,10 @@ def main():
     parser.add_argument("--lake", default="lake")
     parser.add_argument("--destination", required=True, type=Path)
     parser.add_argument("--seconds", type=int, default=180)
+    parser.add_argument("--producer-context", action="store_true", help="Also replay the archived producer readouts")
     args = parser.parse_args()
     command = str(Path(args.lake).resolve()) if "/" in args.lake else args.lake
-    report = replay(command, args.destination.absolute(), args.seconds)
+    report = replay(command, args.destination.absolute(), args.seconds, producer=args.producer_context)
     print(json.dumps({"accepted": list(report["audit"])}))
 
 
