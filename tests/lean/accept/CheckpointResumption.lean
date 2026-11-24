@@ -38,4 +38,16 @@ theorem unchanged_resume_preserves_exact_history
 
 #print axioms unchanged_resume_preserves_exact_history
 
+private def declinedReport := raw (include_str "../../fixtures/checkpoint_campaign/declined-report.json")
+
+private def changedIssuanceRefused : Bool :=
+  (replay request declinedReport limits).toOption.isSome &&
+    match replayCheckpointResumption request issuedReport declinedReport limits with
+    | .error .changedReport => true
+    | _ => false
+
+#guard changedIssuanceRefused
+#eval if changedIssuanceRefused then "REFUSED: changed issuance after independent report admission"
+  else "UNEXPECTED: changed checkpoint accounting accepted"
+
 end GeoLean.CheckpointResumptionFixture
