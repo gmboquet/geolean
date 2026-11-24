@@ -1,0 +1,110 @@
+{
+  "build": {
+    "command": "\"$LAKE\" build +GeoLean.Validation.E2EFossilLikelihood +GeoLean.Statistics.E2EFossilCounts +GeoLean.Wire.DocumentAssembly",
+    "diagnostic_sha256": "sha256:07b00fa6c51794d7e0fc47b938bb2c7c871c66b87794e5801d7991a23ac42ac4",
+    "exit_code": 0
+  },
+  "claim": "GeoLean.Validation.E2EFossilLikelihood.source_bound_count_bands",
+  "compiled_object_sha256": "sha256:897c3226381530169b8c6e9e32b67a519bca7ea6c3528a823a7a21e3ad5d366a",
+  "compiled_source_audits": {
+    "GeoLean.Statistics.E2EFossilCounts.readOriginalRoster_sourceCells": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Statistics.E2EObservationReplay.FromOriginal.fossil_count_correspondence": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Statistics.E2EObservationReplay.original_observations": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Validation.E2EFossilLikelihood.source_bound_count_bands": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "depends_on": [
+    "GL-E2E-FOSSIL-LIKELIHOOD-SCOPE"
+  ],
+  "environment": {
+    "approved_source_reproduction_evidence": {
+      "path": "release/formal-handoffs/GL-W48-E2E01/local-controlled-study-readiness.json",
+      "revision": "945569a149781602abff5c26764438f49f7c0990",
+      "sha256": "sha256:ea4f7e825c425ba463053b64f25a217256728751775acb13c05875a847426ff0"
+    },
+    "import_inventory_sha256": "sha256:953d52e87135c911d2156e239a7d7b642c01730a92521bd51490a85680c71b60",
+    "import_modules": 4874,
+    "import_object_parts": 10070,
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "package_lock": {
+      "path": "lake-manifest.json",
+      "revision": "f479860bc7d5bef117087b9d91b5f32596d57447",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "source_reproduced_package_objects": {
+      "Mathlib.Probability.Density": {
+        "diagnostic_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "object_sha256": "sha256:8f1bf8a7dcfbf05a3820ded8474c691f6c1296b0f7938ee4057b06652753410f",
+        "setup_sha256": "sha256:243bcb3201c9e4d07d00fd4546a667e5366b5eae2064adfb32ce20680fb68a43",
+        "source_path": "Mathlib/Probability/Density.lean",
+        "source_sha256": "sha256:0b44852fe9b3820708bbbb664bf4d854113e405de569d8b08238d3b04a0a03b3"
+      },
+      "Mathlib.Probability.Distributions.Uniform": {
+        "diagnostic_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "object_sha256": "sha256:f2bfdbe2e492212a192355c856b17a234d4671c77901887f9d71e617dfdfa060",
+        "setup_sha256": "sha256:997cf39bfdd7d5339f4df8baef520c69118e20cbca1aaa5415d3160935a4aeb6",
+        "source_path": "Mathlib/Probability/Distributions/Uniform.lean",
+        "source_sha256": "sha256:937c84fb8f411136ecf14ecab05dace001c60e982cce91c647fc365d67bd9fbc"
+      }
+    },
+    "verified_bundle": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "module": "GeoLean.Validation.E2EFossilLikelihood",
+  "next_task": "GL-E2E-FOSSIL-LIKELIHOOD-READY",
+  "scope": {
+    "path": "release/formal-handoffs/GL-E2E-FOSSIL-LIKELIHOOD/local-fossil-likelihood-scope.json",
+    "revision": "f479860bc7d5bef117087b9d91b5f32596d57447",
+    "sha256": "sha256:c3bc1c925c15626ef62cae11fdf8cabe55abce304bba3739d4193a6251a295c4",
+    "task": "GL-E2E-FOSSIL-LIKELIHOOD-SCOPE"
+  },
+  "source": {
+    "path": "lean/GeoLean/Validation/E2EFossilLikelihood.lean",
+    "sha256": "sha256:63fce3e892b617c2e74fe41eb1439801f704db178cff41880e80f036778eb7cb"
+  },
+  "source_check": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 --root=\"$AUDIT_OUTPUT\" -o \"$AUDIT_OUTPUT/FossilLikelihoodAudit.olean\" \"$AUDIT_OUTPUT/FossilLikelihoodAudit.lean\"",
+    "diagnostic_sha256": "sha256:45651c77253e52ccb684990b0272f54b77c2195b09c32fdb9d1c122e8df0e6be",
+    "exit_code": 0,
+    "source_sha256": "sha256:17df3ae521cc45bd2d4673535320c52d286154d8346692de6f7f8c4d89648f85"
+  },
+  "source_statement": "GeoLean.Validation.E2EFossilLikelihood.source_bound_count_bands {pins : GeoLean.Statistics.E2EObservationReplay.SourcePins} {protocolBytes contextBytes chronology fossils : List UInt8} {publication : GeoLean.Statistics.E2EObservationReplay.Publication} (verified : GeoLean.Statistics.E2EObservationReplay.FromOriginal pins protocolBytes contextBytes chronology fossils publication) : ∃ protocol context roster observations terms cells, GeoLean.Wire.Grammar.ByteDocument protocolBytes protocol ∧ GeoLean.Wire.Grammar.ByteDocument contextBytes context ∧ GeoLean.Statistics.E2EObservationReplay.checkSources pins protocol context chronology fossils = some () ∧ GeoLean.Statistics.E2EObservationReplay.checkUncertainty protocol = some () ∧ GeoLean.Statistics.E2EChronologyObservations.reconstruct protocol chronology = some roster ∧ GeoLean.Statistics.E2EFossilCounts.readOriginalRoster fossils = some observations ∧ GeoLean.Statistics.E2EFossilCounts.reconstructValues protocol fossils = some terms ∧ GeoLean.Statistics.E2EFossilCounts.originalCountCells fossils = some cells ∧ List.Forall₂ (fun input row => row.SourceCells input) cells observations ∧ List.map GeoLean.Statistics.E2EObservationReplay.CountBand.key publication.countBands = GeoLean.Statistics.E2EFossilCounts.observedKeys terms ∧ GeoLean.Statistics.E2EObservationReplay.Consequences roster observations terms publication",
+  "status": "implemented_scoped_original_count_band_statement",
+  "task": "GL-E2E-FOSSIL-LIKELIHOOD-CHANGE-01"
+}
