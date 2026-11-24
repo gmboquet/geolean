@@ -255,14 +255,29 @@ structure Claim where
   report : WaterCarbonFeedbackBalance.Review
   decision : Decision
 
-/-- Compare one report projection after the original ledger and original
-claim have been admitted. Each projection can be reduced independently. -/
+/-- Compare one projection after the original ledger and claim have been
+admitted, including the claim's separately stated verdict. -/
+def claimProjectionMatches {limits approved sources α} [DecidableEq α]
+    (replayed : Option (Replayed limits approved sources)) (claim : Option Claim)
+    (reported : WaterCarbonFeedbackBalance.Review → α) (claimed : Claim → α) : Bool :=
+  match replayed, claim with
+  | some replayed, some claim => decide (reported replayed.report = claimed claim)
+  | _, _ => false
+
+theorem claimProjectionMatches_exact {limits approved sources α} [DecidableEq α]
+    (replayed : Option (Replayed limits approved sources)) (claim : Option Claim)
+    (reported : WaterCarbonFeedbackBalance.Review → α) (claimed : Claim → α)
+    {result : Replayed limits approved sources} {decoded : Claim}
+    (replayedExact : replayed = some result) (claimExact : claim = some decoded)
+    (matched : claimProjectionMatches replayed claim reported claimed = true) :
+    reported result.report = claimed decoded := by
+  simpa only [claimProjectionMatches, replayedExact, claimExact, decide_eq_true_eq] using matched
+
+/-- Compare one report projection independently of the remaining fields. -/
 def reportProjectionMatches {limits approved sources α} [DecidableEq α]
     (replayed : Option (Replayed limits approved sources)) (claim : Option Claim)
     (project : WaterCarbonFeedbackBalance.Review → α) : Bool :=
-  match replayed, claim with
-  | some replayed, some claim => decide (project replayed.report = project claim.report)
-  | _, _ => false
+  claimProjectionMatches replayed claim project (fun decoded => project decoded.report)
 
 theorem reportProjectionMatches_exact {limits approved sources α} [DecidableEq α]
     (replayed : Option (Replayed limits approved sources)) (claim : Option Claim)
@@ -270,8 +285,9 @@ theorem reportProjectionMatches_exact {limits approved sources α} [DecidableEq 
     {result : Replayed limits approved sources} {decoded : Claim}
     (replayedExact : replayed = some result) (claimExact : claim = some decoded)
     (matched : reportProjectionMatches replayed claim project = true) :
-    project result.report = project decoded.report := by
-  simpa only [reportProjectionMatches, replayedExact, claimExact, decide_eq_true_eq] using matched
+    project result.report = project decoded.report :=
+  claimProjectionMatches_exact replayed claim project (fun item => project item.report)
+    replayedExact claimExact matched
 
 #print axioms reportProjectionMatches_exact
 
@@ -279,6 +295,24 @@ structure Verified (limits : Limits) (approved : Approval) (sources : Originals)
   replayed : Replayed limits approved sources
   reportExact : replayed.report = claim.report
   decisionExact : replayed.report.decision = claim.decision
+
+private theorem sameReport {left right : WaterCarbonFeedbackBalance.Review}
+    (terminal : left.horizon = right.horizon) (dated : left.dated = right.dated)
+    (water : left.waterControl = right.waterControl) (carbon : left.carbonControl = right.carbonControl) :
+    left = right := by
+  cases left
+  cases right
+  simp only [WaterCarbonFeedbackBalance.Review.mk.injEq]
+  exact ⟨terminal, dated, water, carbon⟩
+
+def Verified.fromProjections {limits approved sources claim}
+    (replayed : Replayed limits approved sources)
+    (terminal : replayed.report.horizon = claim.report.horizon)
+    (dated : replayed.report.dated = claim.report.dated)
+    (water : replayed.report.waterControl = claim.report.waterControl)
+    (carbon : replayed.report.carbonControl = claim.report.carbonControl)
+    (summary : replayed.report.decision = claim.decision) : Verified limits approved sources claim :=
+  ⟨replayed, sameReport terminal dated water carbon, summary⟩
 
 /-- Check every claimed dated row and both individual controls, plus the
 claimed summary decision. An authentic rejected case is valid evidence. -/

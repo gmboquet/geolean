@@ -23,6 +23,8 @@ CONTROLS = ("water", "carbon")
 METHODS = (
     MODULE + ".Accepted.original_claim",
     MODULE + ".Accepted.rejects_adverse",
+    MODULE + ".Accepted.exact",
+    MODULE + ".Accepted.fromProjections",
     "GeoLean.Coupling.WaterCarbonFeedbackReplay.Verified.original_roles",
     "GeoLean.Coupling.WaterCarbonFeedbackReplay.Verified.stock_sound",
     "GeoLean.Coupling.WaterCarbonFeedbackReplay.ControlAdmission.exact",
@@ -37,6 +39,8 @@ DECLARATIONS = (
     "WaterCarbonFeedbackInput.checkedRegisteredAdmission",
     "WaterCarbonFeedbackInput.checkedLedgerAndReport",
     "WaterCarbonFeedbackInput.checkedReportProjections",
+    "WaterCarbonFeedbackInput.checkedSummaryAdmission",
+    "WaterCarbonFeedbackInput.checkedClaimAdmission",
     "WaterCarbonFeedbackInput.checkedClaim",
 )
 MAX_ORIGINAL_BYTES = 1_048_576
@@ -283,22 +287,32 @@ theorem checkedReportProjections :
   ⟨terminalAdmission.property, datedAdmission.property, waterReportAdmission.property, carbonReportAdmission.property⟩
 #print axioms checkedReportProjections
 
-theorem checkedClaim (accepted : Accepted wireLimits {limits.arithmetic_bits} approval sources claimBytes)
-    (replayed : outcome = some accepted) :
-    outcome = some accepted ∧ sources.pins = approval.pins ∧
-      (∃ value, GeoLean.Wire.Grammar.ByteDocument claimBytes value ∧
-        GeoLean.Wire.Grammar.Admissible wireLimits claimBytes value ∧
-        decodeClaim {limits.arithmetic_bits} value = some accepted.claim) ∧
-      (.rejected ∈ accepted.claim.report.decisions → accepted.claim.decision = .rejected) :=
-  ⟨replayed, checkedRolePins, accepted.original_claim, accepted.rejects_adverse⟩
+def summaryMatch := claimProjectionMatches stagedReplay claimResult WaterCarbonFeedbackBalance.Review.decision
+  Claim.decision
+def summaryAdmission : {{ equal : Bool // summaryMatch = equal }} := by closeAdmission
+theorem checkedSummaryAdmission : summaryMatch = summaryAdmission.val := summaryAdmission.property
+#print axioms checkedSummaryAdmission
+
+def acceptedClaims := @Accepted.fromProjections wireLimits {limits.arithmetic_bits} approval sources claimBytes
+  stagedReplay claimResult rfl terminalAdmission datedAdmission waterReportAdmission carbonReportAdmission summaryAdmission
+
+def acceptedAdmission : {{ admitted : Bool // acceptedClaims.isSome = admitted }} := by closeAdmission
+theorem checkedClaimAdmission : acceptedClaims.isSome = acceptedAdmission.val := acceptedAdmission.property
+#print axioms checkedClaimAdmission
+
+def checkedClaim : Option {{ accepted : Accepted wireLimits {limits.arithmetic_bits} approval sources claimBytes //
+    outcome = some accepted }} :=
+  if admitted : acceptedAdmission.val = true then
+    some (acceptedClaims.get (acceptedAdmission.property.trans admitted))
+  else none
 #print axioms checkedClaim
-#eval if waterAdmission.val && carbonAdmission.val && claimAdmission.val &&
-    waterControlAdmission.val && carbonControlAdmission.val && registeredAdmission.val &&
-    ledgerAdmission.val && reportAdmission.val && terminalAdmission.val && datedAdmission.val &&
-    waterReportAdmission.val && carbonReportAdmission.val then
-  (outcome.map (fun accepted =>
-    "GEOLEAN_WATER_CARBON_STATUS=" ++ decisionName accepted.claim.decision)).getD "GEOLEAN_WATER_CARBON_REFUSED"
-else "GEOLEAN_WATER_CARBON_REFUSED"
+
+#eval match checkedClaim, outcome with
+| some proof, some compiled =>
+  if proof.val.claim.decision = compiled.claim.decision then
+    "GEOLEAN_WATER_CARBON_STATUS=" ++ decisionName proof.val.claim.decision
+  else "GEOLEAN_WATER_CARBON_REFUSED"
+| _, _ => "GEOLEAN_WATER_CARBON_REFUSED"
 end WaterCarbonFeedbackInput
 """
 
@@ -323,12 +337,13 @@ def replay(selected, installation, stage, *, budget):
     statuses = _STATUS_LINE.findall(output)
     require(len(statuses) == 1, "WATER_CARBON_REPLAY_REPORT")
     return {
-        **receipt, "per_input_kernel_proof": False, "compiled_original_replay": True,
+        **receipt, "compiled_original_replay": True,
         "kernel_checked_original_admissions": [
             "role_roster", "water_field", "carbon_field", "claim_decoding", "water_control", "carbon_control",
             "registered_vector_field", "registered_paths", "stock_ledger", "balance_report",
         ],
         "kernel_checked_report_projections": ["terminal_balance", "dated_balances", "water_control", "carbon_control"],
+        "kernel_checked_summary_decision": True,
         "approval_sha256": raw_digest(selected.approval), "claim_sha256": raw_digest(selected.claim),
         "originals": dict(zip(ROLES, map(raw_digest, selected.originals), strict=True)),
         "conditional_status": statuses[0],
