@@ -21,7 +21,7 @@ private def Library.matches (library : Library) (root : String) : Bool :=
   | .sciLean => normalized == "scilean"
 
 def Library.containsModule (library : Library) (name : String) : Bool :=
-  library.matches ((name.splitOn ".").headD "")
+  library.matches (String.mk (name.toList.takeWhile (· != '.')))
 
 structure Environment where
   compiler : Attachment
