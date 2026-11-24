@@ -1,0 +1,31 @@
+{
+  "format": "geolean-local-hab-r03-control-counts-scope/1",
+  "task": "GL-PILOT-HAB-R03-SCOPE",
+  "source": "lean/GeoLean/HAB/R03/ControlCounts.lean",
+  "module": "GeoLean.HAB.R03.ControlCounts",
+  "contract": {
+    "inspected_scicert_revision": "51274a03983f88b11254809a3ab0818d6a668778",
+    "formal_task_manifest_sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e",
+    "pilot_support_sha256": "sha256:c2c8f3280835f81d9f7bec80ac9e84b42301e6291663d53b5a36d28fcb06a902",
+    "case_registry_sha256": "sha256:f950d0e7f56ceb2301b52f39fc51d464a54d2790e3158d609444dad8d9cd0020",
+    "case_contract": "scicert-w52-pilot-case-contract/0.1",
+    "case_contract_sha256": "sha256:07d5605aff386daec6e5286d67f4975a0fb04e3a518603ffc719110239321066",
+    "regime": "toxic_harmless_and_no_bloom_controls",
+    "endpoints": ["onset", "extent_duration", "species_occurrence", "toxin_exceedance"],
+    "candidate_request_task": "PROOF-REQUEST-PILOT-HAB-R03",
+    "candidate_witness_task": "PILOT-HAB-R03-WITNESS",
+    "local_fixture_contract": "geolean-hab-r03-control-counts-fixture/1",
+    "adoption": "PROPOSED_NOT_ADOPTED"
+  },
+  "obligation": {
+    "name": "GeoLean.HAB.R03.ControlCounts.Checked.cell_count_enclosed",
+    "support": "On the frozen original sample roster, retain separate matched observed bloom and chemical-marker channels. Use the registered threshold for each channel and keep bounded, nondetected and missing readings distinct. Scope is retrospective environmental observation.",
+    "calculation": "For each of the four joint threshold cells, count the samples that admit only that cell and the samples that could belong to that cell. Prove that every label completion consistent with the reading intervals has an actual cell count between those bounds. The full roster denominator is retained.",
+    "negative_control": "Keep every observation, threshold and sample fixed. Change only the upper possible count for the no-bloom and above-criterion marker cell from two to one. The verifier refuses this narrowing on original selection and on reselection."
+  },
+  "remaining": [
+    "Obtain the actual adopted target map and separately calibrated and authenticated sample, support, censoring, review and release originals. The local fixture has abstract unitless channels, no real biological inputs and no operational thresholds.",
+    "Independent evidence is required for field observation coverage, forecast issuance, temporal and spatial endpoints, biological identity, measurement correspondence, observed-sample dependence and risk or calibration.",
+    "Candidate request and witness delivery and compatible installed W38, W48 and W51 evidence are required to bind an actual case."
+  ]
+}
