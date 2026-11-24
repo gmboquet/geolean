@@ -1,0 +1,73 @@
+{
+  "command": "python3 -B tools/proof_environment.py verify --bundle \"$BUNDLE\" --expected \"$MANIFEST_PIN\" --lock-project \"$SELECTED\"",
+  "depends_on": [
+    "GL-ENV-MACOS-SCOPE"
+  ],
+  "expected": {
+    "configuration_matches": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true,
+      "project_configuration": {
+        "lake-manifest.json": {
+          "bytes": 3530,
+          "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+        },
+        "lakefile.toml": {
+          "bytes": 407,
+          "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+        },
+        "lean-toolchain": {
+          "bytes": 25,
+          "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+        }
+      }
+    },
+    "restore_network_used": false,
+    "restore_preserves_inventory": true
+  },
+  "fixture_status": "positive_original_configuration_observed_on_local_measured_bundle",
+  "format": "geolean-local-development-handoff/1",
+  "originals_command": "For each configured path, write the exact bytes from git show \"$REVISION:$FILE\" to \"$LOCK_PROJECT/$FILE\" and verify byte length and SHA-256.",
+  "restore_command": "python3 -B tools/proof_environment.py restore --bundle \"$BUNDLE\" --expected \"$MANIFEST_PIN\" --lock-project \"$SELECTED\" --destination \"$FRESH_DESTINATION\"",
+  "scope": {
+    "bytes": 2382,
+    "path": "release/formal-handoffs/GL-ENV-MACOS/local-macos-lock-scope.json",
+    "sha256": "sha256:eff5701db7197155cd9f5e04d4799473eb8fb7f97e95b91f67872421cf5ec406"
+  },
+  "selected_bundle": {
+    "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "platform": {
+      "machine": "arm64",
+      "system": "Darwin"
+    },
+    "producer_record": "release/formal-handoffs/GL-ENV-MACOS/current-dependency-export.json"
+  },
+  "selected_project_configuration": [
+    {
+      "bytes": 3530,
+      "path": "lake-manifest.json",
+      "revision": "642053dad5241061ef5b81f4f679c29f66bc02d3",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    {
+      "bytes": 407,
+      "path": "lakefile.toml",
+      "revision": "642053dad5241061ef5b81f4f679c29f66bc02d3",
+      "sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12"
+    },
+    {
+      "bytes": 25,
+      "path": "lean-toolchain",
+      "revision": "642053dad5241061ef5b81f4f679c29f66bc02d3",
+      "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    }
+  ],
+  "source": {
+    "bytes": 7554,
+    "path": "tools/proof_environment.py",
+    "sha256": "sha256:10418d89e5f368ef40ca7d16a6fe152eb4d72be6040cfd788c066fa4c9981026"
+  },
+  "task": "GL-ENV-MACOS-FIXTURE-POSITIVE"
+}
