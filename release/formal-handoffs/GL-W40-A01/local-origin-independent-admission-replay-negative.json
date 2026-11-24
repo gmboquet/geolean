@@ -1,0 +1,106 @@
+{
+  "depends_on": [
+    "GL-W40-A01-REPLAY-POSITIVE",
+    "GL-W40-A01-FIXTURE-NEGATIVE"
+  ],
+  "development_revision": "4eaa86de31503f2e3447eb308c775d1ad4b141d2",
+  "format": "geolean-local-development-handoff/1",
+  "identical_fixture_values_and_positive_proofs_sha256": "sha256:0b71ff75484927f580a401aa7460eb844f176a4ddaecc5332eece45526866c08",
+  "observed_fixture": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/OriginIndependentProfileNegative.olean\" tests/lean/accept/OriginIndependentProfile.lean",
+    "compiled_object_sha256": "sha256:a0b4dd904302d4db8769c75735fdaa2dedfac92374a547479b099b46bbaeacb8",
+    "diagnostics_sha256": "sha256:63e4ecf04536163d8879a7a0553c0a5f55d772dac8019c78a15179f0502c7cb3",
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.OriginIndependentProfileFixture.authenticated_self_review_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginIndependentProfileFixture.changed_original_profile_semantics_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginIndependentProfileFixture.changed_verifier_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginIndependentProfileFixture.missing_host_authentication_refused": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.OriginIndependentProfileFixture.same_review_admits_both_profile_origins": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "source": {
+      "path": "tests/lean/accept/OriginIndependentProfile.lean",
+      "revision": "3245cde45b895b00538e2f231c70c0eb798bb241",
+      "sha256": "sha256:1c31ef7ae3763a32ad6af43696b6222b97a95f791e8cc61c1b8cff61030e837e"
+    }
+  },
+  "observed_runtime": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/OriginIndependentProfileNegativeRuntime.olean\" tests/lean/accept/OriginIndependentProfileNegativeRuntime.lean",
+    "compiled_object_sha256": "sha256:44b0a33e4e590c91cf561abbed0ee16cfe7bf3c9b7181125f7191fbbc352ebfc",
+    "diagnostics_sha256": "sha256:5b31753b96cad15e09dfc435f19a521b7ecf3cc1885968e27963ce1a5bf501a1",
+    "exact_checks_returned_true": 4,
+    "exit_code": 0,
+    "observed": {
+      "authenticated_self_review": {
+        "checked_expression": "(ProfileAdmission.check hostAuthenticates verifier {application with producer := reviewer} approval).isNone",
+        "checked_expression_sha256": "sha256:5542983336e8c169e9b28b0d5cfc395dd29b678ff0353eca17bf52b03d9d55e4",
+        "observed": "none"
+      },
+      "changed_original_semantics": {
+        "checked_expression": "(ProfileAdmission.check hostAuthenticates verifier {application with contract := {contract with semantics := ⟨\"substituted-semantics\", 47⟩}} approval).isNone",
+        "checked_expression_sha256": "sha256:4576b81bfd75356eb12db2950b128550ddc9c8a64b591d0902ed77c1ce691938",
+        "observed": "none"
+      },
+      "foreign_verifier_byte_count": {
+        "checked_expression": "(ProfileAdmission.check hostAuthenticates {verifier with bytes := 30} application approval).isNone",
+        "checked_expression_sha256": "sha256:07b8fb72df576e26ec053e8666b9811417c57d6beda9edf2a5a656a63bccf71d",
+        "observed": "none"
+      },
+      "missing_host_authentication": {
+        "checked_expression": "(ProfileAdmission.check (fun _ => false) verifier application approval).isNone",
+        "checked_expression_sha256": "sha256:f4cf4179c27d9201e13581227c4a72b2d1f056fdb66b285deff7ba6d964880fc",
+        "observed": "none"
+      }
+    },
+    "source_generation": {
+      "append": "\n#eval (ProfileAdmission.check hostAuthenticates verifier {application with contract := {contract with semantics := ⟨\"substituted-semantics\", 47⟩}} approval).isNone\n#eval (ProfileAdmission.check hostAuthenticates {verifier with bytes := 30} application approval).isNone\n#eval (ProfileAdmission.check hostAuthenticates verifier {application with producer := reviewer} approval).isNone\n#eval (ProfileAdmission.check (fun _ => false) verifier application approval).isNone\n",
+      "basis_sha256": "sha256:1c31ef7ae3763a32ad6af43696b6222b97a95f791e8cc61c1b8cff61030e837e",
+      "generated_source_sha256": "sha256:8f13423f39ce80307799a168e6122d0aabc57990b23d901ddaf404ef9dbd41a0",
+      "insert_before": "end GeoLean.OriginIndependentProfileFixture"
+    }
+  },
+  "original_fixture": {
+    "path": "tests/lean/accept/OriginIndependentProfile.lean",
+    "revision": "4984ab043ccefafcfcac8199f6859fb58c251939",
+    "sha256": "sha256:0addf086d2d458b0ef4e6d5bac1629aa868fbdcbe1635779fb07affb8d9b5a2c"
+  },
+  "positive_replay": {
+    "path": "release/formal-handoffs/GL-W40-A01/local-origin-independent-admission-replay-positive.json",
+    "revision": "dc4faf16babb390064d6cc41744e542dbf0abbe0",
+    "sha256": "sha256:5946e92aad96d2ed77136dc98b772c51f667ffbb9ac04c80bfc21dd680daa2bc",
+    "task": "GL-W40-A01-REPLAY-POSITIVE"
+  },
+  "retained_premises": [
+    "The actual independent host authentication decision and current signed original review, test and resource records.",
+    "Installed external producer admission and candidate correspondence after GL-W39-A01-HANDOFF."
+  ],
+  "same_environment_sha256": "sha256:ab3330e2e7d0aeafa152f829f8c77ef812bb8a7ee027cbf91e45a2f535e1e1f9",
+  "status": "COMPLETE_SCOPED_NEGATIVE_REPLAY",
+  "task": "GL-W40-A01-REPLAY-NEGATIVE",
+  "verified_ready": {
+    "path": "release/formal-handoffs/GL-W40-A01/local-origin-independent-admission-ready.json",
+    "revision": "a2ffb77535d645f9e8e59e1b0310126817823783",
+    "sha256": "sha256:83ab736d4e65d00f5263645af1f4617a2e7faf0deb5a06c3e8bb5959e73b52c0",
+    "task": "GL-W40-A01-READY"
+  }
+}
