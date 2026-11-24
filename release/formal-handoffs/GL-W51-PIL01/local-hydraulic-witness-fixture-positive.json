@@ -1,0 +1,86 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-o",
+    "private/prepare-positive/fixture.olean",
+    "tests/lean/accept/HydraulicWitnessApplicability.lean"
+  ],
+  "depends_on": [
+    "GL-W51-PIL01-SCOPE"
+  ],
+  "exit_status": 0,
+  "expected": "Accepted exact fixture witness with frame synthetic-meter-grid, vertical datum synthetic-vertical-datum, and original read interval [102,103]",
+  "fixture": "tests/lean/accept/HydraulicWitnessApplicability.lean",
+  "fixture_object_sha256": "sha256:c9e4add7ba5f53cd4052de484a2e14ae837c395eb61f92d3744ff0a04c0de19b",
+  "fixture_sha256": "sha256:35226c0d843daee228f4d5d011ee6be87520b46720583c74b3c04df1436aff31",
+  "independent_selection": {
+    "event_window_seconds": [
+      "0/1",
+      "10/1"
+    ],
+    "input_read_seconds": [
+      102,
+      103
+    ],
+    "named_input_roles": [
+      "model",
+      "mesh",
+      "structures",
+      "boundary",
+      "forcing"
+    ],
+    "registration_utc_seconds": 100,
+    "run_seconds": [
+      101,
+      104
+    ],
+    "sediment_tolerance_kg": "0/1",
+    "water_tolerance_m3": "0/1",
+    "wet_threshold_m": "1/10"
+  },
+  "named_fixture_audit": {
+    "GeoLean.HydraulicWitnessApplicabilityFixture.accepts_exact_registered_witness": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "observed_log_sha256": "sha256:f928b39296ca388bd9461d75219b0a5f13d3cf357313dd72f598498fff817af5",
+  "originals": {
+    "release/formal-handoffs/GL-W51-PIL01/fixtures/endpoint.json": {
+      "bytes": 533,
+      "sha256": "sha256:811ba463fefb1f36f7abce3771b7fdba7ad217cecb4af92926a72f2fbcdb909e"
+    },
+    "release/formal-handoffs/GL-W51-PIL01/fixtures/observer.json": {
+      "bytes": 1427,
+      "sha256": "sha256:7e6e5f565f1545fe1e0f089f909d679de021310fd7ab1e2cd02c72abefa7af2e"
+    },
+    "release/formal-handoffs/GL-W51-PIL01/fixtures/registered.json": {
+      "bytes": 1191,
+      "sha256": "sha256:eb9311d90839d66e6dac6560d2fc49e635064e1875de1dae3fa1c7d17e97105d"
+    },
+    "release/formal-handoffs/GL-W51-PIL01/fixtures/witness-v2.json": {
+      "bytes": 955,
+      "sha256": "sha256:eedd314dac6edceb55a2bfc7987a55877cb754e10d80a41af5c39639b4a9d948"
+    }
+  },
+  "schema": "geolean-local-formal-task/1",
+  "scope": "A synthetic applicability case with fixture-only producer, observer and source identities. No producer or installation was run. The window and independent registration/read records agree, and the witness, endpoint and observation digests are exactly linked. The finite endpoint arithmetic is outside this decision.",
+  "scope_ref": {
+    "path": "release/formal-handoffs/GL-W51-PIL01/local-hydraulic-witness-scope.json",
+    "revision": "98cae8ec6c215bd80763b789369936d8107b6d23",
+    "sha256": "sha256:128aaee172cb99d76e2811b47927b5dc4fe8eacd3d3c18b921d04d6c88648142",
+    "task": "GL-W51-PIL01-SCOPE"
+  },
+  "status": "EXACT_SYNTHETIC_FIXTURE_CHECKED",
+  "task": "GL-W51-PIL01-FIXTURE-POSITIVE"
+}
