@@ -130,6 +130,28 @@ def replay (packet request : List UInt8) (limits : Limits) :
         else .error .invalidWitness
       else .error .claimMismatch
 
+/-- Replay succeeds exactly when the original request and witness decode,
+the whole typed claim agrees, and the mathematical witness is valid. -/
+theorem replay_admitted_iff {packet request : List UInt8} {limits : Limits} :
+    (replay packet request limits).toOption.isSome = true ↔
+      ∃ requested parameters,
+        decodeBytes decodeClaim request limits = some requested ∧
+        decodeBytes decodePacket packet limits = some parameters ∧
+        claim parameters = requested ∧ Valid parameters := by
+  unfold replay
+  split
+  · rename_i requestRead
+    simp [requestRead, Except.toOption]
+  · rename_i requested requestRead
+    split
+    · rename_i packetRead
+      simp [requestRead, packetRead, Except.toOption]
+    · rename_i parameters packetRead
+      by_cases exactClaim : claim parameters = requested
+      · by_cases valid : Valid parameters <;>
+          simp [requestRead, packetRead, exactClaim, valid, Except.toOption]
+      · simp [requestRead, packetRead, exactClaim, Except.toOption]
+
 theorem replay_result_meaning {packet request : List UInt8} {limits : Limits}
     (checked : Σ requested : Claim, OriginalCertificate packet request limits requested) :
     Meaning packet request limits checked.1 ∧ checked.1.coverage :=
@@ -140,5 +162,6 @@ theorem replay_result_meaning {packet request : List UInt8} {limits : Limits}
 #print axioms OriginalCertificate.source_meaning
 #print axioms meaning_coverage
 #print axioms OriginalCertificate.sound
+#print axioms replay_admitted_iff
 #print axioms replay_result_meaning
 end GeoLean.Statistics.BoundedIIDSource
