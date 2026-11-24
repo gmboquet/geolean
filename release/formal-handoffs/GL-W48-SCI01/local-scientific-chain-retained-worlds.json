@@ -1,0 +1,721 @@
+{
+  "additional_original_binding": {
+    "bytes": 31824,
+    "path": "release/formal-handoffs/GL-W48-SCI01/local-scientific-chain-fossil-remap.json",
+    "sha256": "sha256:11d2d8866e0be221141526497769bd41742aec28a87dbfa9d8f0cca90de5059c"
+  },
+  "depends_on": [
+    "GL-W48-SCI01-CHANGE-08"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "input_and_control_roster": {
+    "exact_expected": {
+      "ambiguous": {
+        "baseline": [
+          "climate-forcing",
+          "preservation-shift"
+        ],
+        "mechanism": "abstain",
+        "retained": [
+          "climate-forcing",
+          "preservation-shift"
+        ],
+        "selected_fossil_observation": [
+          "9/2",
+          "11/2"
+        ],
+        "target": "set-model-conditional/v1",
+        "target_enclosure": [
+          "0/1",
+          "1/1"
+        ],
+        "worlds": [
+          {
+            "baseline": true,
+            "excluded_by": [],
+            "history": "gradual-uplift",
+            "id": "climate-forcing",
+            "mechanism": "climate-forcing/v1",
+            "retained": true,
+            "target": "1/1"
+          },
+          {
+            "baseline": true,
+            "excluded_by": [],
+            "history": "rapid-uplift",
+            "id": "preservation-shift",
+            "mechanism": "preservation-sampling/v1",
+            "retained": true,
+            "target": "0/1"
+          }
+        ]
+      },
+      "converted": {
+        "baseline": [
+          "climate-forcing",
+          "preservation-shift"
+        ],
+        "mechanism": "model-conditional-mechanism/v1",
+        "retained": [
+          "climate-forcing"
+        ],
+        "selected_fossil_observation": [
+          "12/1",
+          "14/1"
+        ],
+        "target": "point-model-conditional/v1",
+        "target_enclosure": [
+          "5/1",
+          "5/1"
+        ],
+        "worlds": [
+          {
+            "baseline": true,
+            "excluded_by": [],
+            "history": "gradual-uplift",
+            "id": "climate-forcing",
+            "mechanism": "climate-forcing/v1",
+            "retained": true,
+            "target": "5/1"
+          },
+          {
+            "baseline": true,
+            "excluded_by": [
+              "independent-biological-marker"
+            ],
+            "history": "rapid-uplift",
+            "id": "preservation-shift",
+            "mechanism": "preservation-sampling/v1",
+            "retained": false,
+            "target": "3/1"
+          }
+        ]
+      },
+      "emptyWorlds": {
+        "baseline": [
+          "climate-forcing",
+          "preservation-shift"
+        ],
+        "mechanism": "empty-world-class",
+        "retained": [],
+        "selected_fossil_observation": [
+          "9/2",
+          "11/2"
+        ],
+        "target": "empty-world-class",
+        "target_enclosure": null,
+        "worlds": [
+          {
+            "baseline": true,
+            "excluded_by": [
+              "independent-biological-marker"
+            ],
+            "history": "gradual-uplift",
+            "id": "climate-forcing",
+            "mechanism": "climate-forcing/v1",
+            "retained": false,
+            "target": "1/1"
+          },
+          {
+            "baseline": true,
+            "excluded_by": [
+              "independent-biological-marker"
+            ],
+            "history": "rapid-uplift",
+            "id": "preservation-shift",
+            "mechanism": "preservation-sampling/v1",
+            "retained": false,
+            "target": "0/1"
+          }
+        ]
+      },
+      "original": {
+        "baseline": [
+          "climate-forcing",
+          "preservation-shift"
+        ],
+        "mechanism": "model-conditional-mechanism/v1",
+        "retained": [
+          "climate-forcing"
+        ],
+        "selected_fossil_observation": [
+          "9/2",
+          "11/2"
+        ],
+        "target": "point-model-conditional/v1",
+        "target_enclosure": [
+          "1/1",
+          "1/1"
+        ],
+        "worlds": [
+          {
+            "baseline": true,
+            "excluded_by": [],
+            "history": "gradual-uplift",
+            "id": "climate-forcing",
+            "mechanism": "climate-forcing/v1",
+            "retained": true,
+            "target": "1/1"
+          },
+          {
+            "baseline": true,
+            "excluded_by": [
+              "independent-biological-marker"
+            ],
+            "history": "rapid-uplift",
+            "id": "preservation-shift",
+            "mechanism": "preservation-sampling/v1",
+            "retained": false,
+            "target": "0/1"
+          }
+        ]
+      }
+    },
+    "mutations": {
+      "ambiguous": "Set the preservation prediction center to 4, leaving radius 1/2; the intervals touch at 9/2. Recompute the world decision.",
+      "causalPromotion": "Claim model-conditional intervention authority with the registered no-argument study.",
+      "converted": "Set target scale to 2 and offset to 3; leave displayed world and observation values intact and update the canonical decision.",
+      "emptyPromotion": "Remove the last overlap by setting the climate prediction center to 2; keep the original point claim.",
+      "emptyWorlds": "Set the climate prediction center to 2. Recompute the empty world decision.",
+      "falseHull": "Claim the target hull lower endpoint is 0 while the original interval is the point 1.",
+      "foreignFossil": "Replace the fossil discriminator source digest with repeated digit 7; remeasure the container but keep the exact fossil remap.",
+      "foreignHistory": "Swap the preservation history ID for one absent from the exact historical projection.",
+      "inventedWorld": "Claim that a disconnected preservation world is also retained.",
+      "original": "Use the unchanged archived scientific-chain packet.",
+      "reusedBaseline": "Use the original held-out physical proxy source for the temperature discriminator.",
+      "unequalLikelihood": "Set the preservation baseline likelihood to 1/2 while climate still has 3/4."
+    },
+    "originals": {
+      "ambiguousBranch3": {
+        "bytes": 7504,
+        "sha256": "sha256:3e70d803a082438749fd11c0f5e01f34dfbe57558763e90c645acd07cba5399e"
+      },
+      "ambiguousRequest": {
+        "bytes": 572,
+        "sha256": "sha256:dd6382a028c311eb751dc242b21b932df0b4455022a61e595d8c0ea1826d716f"
+      },
+      "ambiguousSampling": {
+        "bytes": 890,
+        "sha256": "sha256:999b07ded6fa1de1b5582ad9f24c9337886cb302f1bde13c06de6801328ae502"
+      },
+      "ambiguousSource": {
+        "bytes": 20621,
+        "sha256": "sha256:c17b75f91cb868ec6173385b4b88a41481ac4c7cd1ede110497e0b1ff07c1310"
+      },
+      "ambiguousStructure": {
+        "bytes": 2547,
+        "sha256": "sha256:603eba1bc2221d75026c30b0c670e16b07f0724c581567a7370a27189deba3a9"
+      },
+      "causalPromotionBranch3": {
+        "bytes": 7526,
+        "sha256": "sha256:fe95e46ad985fb5f59062c31986b95175af7482e644b19bccd64c0ab219490ab"
+      },
+      "causalPromotionRequest": {
+        "bytes": 572,
+        "sha256": "sha256:6330a170d2dcde8edc5184895874055304454a631e48729bae7f7b05b593a958"
+      },
+      "causalPromotionSampling": {
+        "bytes": 890,
+        "sha256": "sha256:03476c2bf60aba7e072b3457bf6fb62c1fa6f6aedb3ef14990cfaf632d243695"
+      },
+      "causalPromotionSource": {
+        "bytes": 20643,
+        "sha256": "sha256:69e051b9d90588110588c519eb7e69328adc5670010a05d1fbd9e3fc3b874559"
+      },
+      "causalPromotionStructure": {
+        "bytes": 2569,
+        "sha256": "sha256:a2c4ce81296f6755344deb5926f4bb8706ab3ddbdead6842173a09f9b090f370"
+      },
+      "convertedBranch3": {
+        "bytes": 7508,
+        "sha256": "sha256:0280a1157b227d1a092617fb41f75cadb24f930888144bfc027c8f80785bf04a"
+      },
+      "convertedRequest": {
+        "bytes": 572,
+        "sha256": "sha256:ae33c8cac2a620f642d7a264c63d6d391ed3c6a5564e14f8262eb1f12d5c5af7"
+      },
+      "convertedSampling": {
+        "bytes": 890,
+        "sha256": "sha256:1c0e7a87ee72ff54b5e440cf0291be3658d6dbeaaff4eb0b9107c1f45bf3fc48"
+      },
+      "convertedSource": {
+        "bytes": 20625,
+        "sha256": "sha256:8f95fe5ac0248759382b326318ed43e65a8da46079ad109674e1af29ba8d486e"
+      },
+      "convertedStructure": {
+        "bytes": 2551,
+        "sha256": "sha256:2b7372729d68370dac7ae0cd39099796a1771443fd5761e2cfd26c739407d495"
+      },
+      "emptyPromotionBranch3": {
+        "bytes": 7508,
+        "sha256": "sha256:9e30cd8abfc27fec5d2fe29df891b59d8ab79090f3cfa43f88f425d7e4a4b41d"
+      },
+      "emptyPromotionRequest": {
+        "bytes": 572,
+        "sha256": "sha256:28db4527d65787f3543c9b1ed9ef6afb25c091b2e751fddd3e8a820ae3806b61"
+      },
+      "emptyPromotionSampling": {
+        "bytes": 890,
+        "sha256": "sha256:64d678fc741fa888ac489472df272a7d87d98e0df8276736b2d65d11d1b7d55c"
+      },
+      "emptyPromotionSource": {
+        "bytes": 20625,
+        "sha256": "sha256:3a56a10cf6c183b5a7ed55fd5055abe04b8ffdbd2f167d110585c8408e938aed"
+      },
+      "emptyPromotionStructure": {
+        "bytes": 2551,
+        "sha256": "sha256:f6aed915f9599004f7315a3cb964e2d61d1eb2d3df292b53f71da5d0975ee330"
+      },
+      "emptyWorldsBranch3": {
+        "bytes": 7444,
+        "sha256": "sha256:7424e6d6634c85536ea3bf13d9ed7b6fde22cd4229886a3ba1c61b7bddd12e01"
+      },
+      "emptyWorldsRequest": {
+        "bytes": 572,
+        "sha256": "sha256:3f47febee789022524f2e0f99a8dd02c6a2105f7e384e404ee0f805e6248fe95"
+      },
+      "emptyWorldsSampling": {
+        "bytes": 890,
+        "sha256": "sha256:bbcac9cad9b0623f05a4fa28779f30e98148096c9d6cdd63572abd16a0fef4d5"
+      },
+      "emptyWorldsSource": {
+        "bytes": 20561,
+        "sha256": "sha256:9f7c19413798316290c89c08c5ade765a2d5e010c88a3d91a2468e978e833619"
+      },
+      "emptyWorldsStructure": {
+        "bytes": 2487,
+        "sha256": "sha256:c31fcb7f22bac62535d4132d5c42ae83cccd3b3101ed9a2afb72dbbf9dc1aee7"
+      },
+      "falseHullBranch3": {
+        "bytes": 7508,
+        "sha256": "sha256:93c73df170ecc3d23cb2103d817fcf9ccc86cbd0e4d8d9d71e85ff5c131bea7a"
+      },
+      "falseHullRequest": {
+        "bytes": 572,
+        "sha256": "sha256:93bdeccfad1e3ae4d65b1957d5d9c954f847c3b0713bbbb4bf67e908838512db"
+      },
+      "falseHullSampling": {
+        "bytes": 890,
+        "sha256": "sha256:8eb64a72c24d20afc46a05f62f5a6bd31c403a5ce107d80d08da642b898c0036"
+      },
+      "falseHullSource": {
+        "bytes": 20625,
+        "sha256": "sha256:984c7ba52fd74fbd62396dd9d4128b9d423e9873a436944fdc7f6d25f5ad0e8a"
+      },
+      "falseHullStructure": {
+        "bytes": 2551,
+        "sha256": "sha256:bc8ce073dbc5e809d4807919624739ea1978160802beb3d9eea963c3fd846549"
+      },
+      "foreignFossilBranch3": {
+        "bytes": 7508,
+        "sha256": "sha256:e764214099d66e4382d2957fee5e770f65f712cbdfc541c4435ad0dccf76a8ef"
+      },
+      "foreignFossilRequest": {
+        "bytes": 572,
+        "sha256": "sha256:05401c5628645e5aa12b82f900840ead1f2a96bd1034416f28979ad2293ac662"
+      },
+      "foreignFossilSampling": {
+        "bytes": 890,
+        "sha256": "sha256:22a25297ef96872ac2e262140037556d9c527529544449d723481fba503302e6"
+      },
+      "foreignFossilSource": {
+        "bytes": 20625,
+        "sha256": "sha256:9baa0d6925ed99709e204dad1db4f862e0a64fd98ea3d6ab4be1f8ad59e6cc73"
+      },
+      "foreignHistoryBranch3": {
+        "bytes": 7511,
+        "sha256": "sha256:c6f8925099eed4eb0c4668da49f74a6eac08c6a2629d384ac8e77004f11baca6"
+      },
+      "foreignHistoryRequest": {
+        "bytes": 572,
+        "sha256": "sha256:cfa4ae4ccbd6f541e3f19a2afc0c6d6be6aee87658735f5fdb7df192b0962965"
+      },
+      "foreignHistorySampling": {
+        "bytes": 890,
+        "sha256": "sha256:1b63b44df6dd57f89d1405e47e4e811b4a1a5ba931bd1b7b7bfa6e27521f6855"
+      },
+      "foreignHistorySource": {
+        "bytes": 20628,
+        "sha256": "sha256:6b20ecfe63cd36afc73dadcd0984f973cc61bfd2e4f814aa4b9690ecdaf3d3a3"
+      },
+      "foreignHistoryStructure": {
+        "bytes": 2554,
+        "sha256": "sha256:dc28757f6252e4b3c7b688afaecca279afd7c049add1145083c3c5b067371806"
+      },
+      "inventedWorldBranch3": {
+        "bytes": 7529,
+        "sha256": "sha256:1851c082dbc0e72e0f74613ced6fb43b8f64d403196fa6ae83385da475c860d1"
+      },
+      "inventedWorldRequest": {
+        "bytes": 572,
+        "sha256": "sha256:b77772896030ee2c0924f1dfb8f59fa351cebe9d50623905b540e31fa3a0e722"
+      },
+      "inventedWorldSampling": {
+        "bytes": 890,
+        "sha256": "sha256:0d4cb651f15d4f089907a6b2010cb448fd574b7c49cb638a1e4fb791953277e3"
+      },
+      "inventedWorldSource": {
+        "bytes": 20646,
+        "sha256": "sha256:618bc28849836b4466057e62b076076b7aa95336de3394322aca5de7b2cd31e7"
+      },
+      "inventedWorldStructure": {
+        "bytes": 2572,
+        "sha256": "sha256:0ce8fbb3380f5253d6e545708644508d35eccb6f53cd22dca3ffe0bc1a1788f8"
+      },
+      "originalBranch0": {
+        "bytes": 913,
+        "sha256": "sha256:9aa62f43bc7bea2cdbdddd96103f81ea079e95d206a9c61dff9cd96cfc0ae78b"
+      },
+      "originalBranch1": {
+        "bytes": 4241,
+        "sha256": "sha256:66ef332e202365a864ea8ddff8b706e2a6e4e8c5bf8be253523247d27ce7745d"
+      },
+      "originalBranch2": {
+        "bytes": 4419,
+        "sha256": "sha256:86be9541b3f1c3e7b02d22bd152f151e5d97044c843e87395e78fa378aefc1b1"
+      },
+      "originalBranch3": {
+        "bytes": 7508,
+        "sha256": "sha256:f9ef0ab9dfe4a909822217a90e70bb82828dcd8d911dcd4434101dc904f2d4fc"
+      },
+      "originalChronologyRemap": {
+        "bytes": 578,
+        "sha256": "sha256:5fa46be3f593bbb8fd04a8ffd7f37eda0260412a21a65fd3779a51bdb8a946b7"
+      },
+      "originalForcingObservation0": {
+        "bytes": 713,
+        "sha256": "sha256:380e5132f373d879081743a97e7b91cdb14800d8c63ec6e27e1d15c8a887728e"
+      },
+      "originalForcingObservation1": {
+        "bytes": 714,
+        "sha256": "sha256:49f7a6a6dfcdb3bbd862a08ee85faa2702d7e85dbf59429d25dc73f9bd5e2bf1"
+      },
+      "originalForcingRemap": {
+        "bytes": 297,
+        "sha256": "sha256:ad1e980e5d8bf7bb1246b970ac8741c28fde0062a531b24ac463ec5066c9acba"
+      },
+      "originalFossilRemap": {
+        "bytes": 998,
+        "sha256": "sha256:98f458753466ebc6fa5dffc3fb7b27c56eb27633a8f4cefb08d36164f3b0f2c2"
+      },
+      "originalFossilTarget": {
+        "bytes": 1097,
+        "sha256": "sha256:8fa5fc3464565a9ab5c0b8ec7195e39e2380e5b9f1bef856a46e42f1f091e380"
+      },
+      "originalHistoricalUQ": {
+        "bytes": 4007,
+        "sha256": "sha256:14f871c9dd0a71151b03c3d0ed934d256c1bae551fe26a1d96f11951de526551"
+      },
+      "originalRequest": {
+        "bytes": 572,
+        "sha256": "sha256:917b16afadfc4ec3b7f5525abf1ccfa77cd779760ef2083c4395b51488ff8de2"
+      },
+      "originalSampling": {
+        "bytes": 890,
+        "sha256": "sha256:6465ee3081f7f04db706cd32b96ad457b038d783b392a426371e3b049b34dd52"
+      },
+      "originalSource": {
+        "bytes": 28210,
+        "sha256": "sha256:d5f456457a5f8ad82ab61bbd0161701b9eac9b3b4ec99c6a4961dafcb8ddb42b"
+      },
+      "originalStructure": {
+        "bytes": 2551,
+        "sha256": "sha256:69c82e37e8aa39b4a15bb70441af1e51691499567dfe64b1aea99f5accb3bbd8"
+      },
+      "reusedBaselineBranch3": {
+        "bytes": 7508,
+        "sha256": "sha256:f0012c3d01ac2a2482581635bebae47e2e0faa7e10fe0c84524f223fd9b55408"
+      },
+      "reusedBaselineRequest": {
+        "bytes": 572,
+        "sha256": "sha256:926ca1144bc687b736bdfa7e208cde927272f08a2466dd939ca544c042f335b4"
+      },
+      "reusedBaselineSampling": {
+        "bytes": 890,
+        "sha256": "sha256:b0e979b0a49f219f05aba087244b5451b843476ec103e56c99540d8a01796f5c"
+      },
+      "reusedBaselineSource": {
+        "bytes": 20625,
+        "sha256": "sha256:965306d8c2a5a7805543360b61e583491b94986eae4164392784fa31ad849917"
+      },
+      "unequalLikelihoodBranch3": {
+        "bytes": 7508,
+        "sha256": "sha256:8f363a6234b0d5407de191158117af298ab0b194d2e4f396b821f3b01f4e35a5"
+      },
+      "unequalLikelihoodRequest": {
+        "bytes": 572,
+        "sha256": "sha256:713299073cdd6f0c37c1d51004ecdaf752c5e522e2f859e3013e9123025a8740"
+      },
+      "unequalLikelihoodSampling": {
+        "bytes": 890,
+        "sha256": "sha256:16ce694b3525143a037c262c3bf0c5d91d67cd1008a99c71c077832bc35b7e65"
+      },
+      "unequalLikelihoodSource": {
+        "bytes": 20625,
+        "sha256": "sha256:ccf792ab39bfafdbbc2c3fce9a4d2de44cd35d49a79e5b21f53a97c8f72c3103"
+      },
+      "unequalLikelihoodStructure": {
+        "bytes": 2551,
+        "sha256": "sha256:08666c871c76a63e289ee17705cf0b4dbdf3b582219c25fe563b21d95e7fce6c"
+      }
+    }
+  },
+  "next": {
+    "execute": "Use the checked retained-world hull, exact request target identity and maximum useful width to reconstruct the original reward-policy inputs. Preserve empty and over-wide decisions. Keep conditional set usefulness separate from scientific qualification and the still-open acquisition, accuracy and deployment premises.",
+    "task": "GL-W48-SCI01-CHANGE-10"
+  },
+  "observed": {
+    "changed_originals": {
+      "causalPromotion": {
+        "fossil_passed": true,
+        "historical_passed": true,
+        "world_binding_passed": false
+      },
+      "emptyPromotion": {
+        "fossil_passed": true,
+        "historical_passed": true,
+        "world_binding_passed": false
+      },
+      "falseHull": {
+        "fossil_passed": true,
+        "historical_passed": true,
+        "world_binding_passed": false
+      },
+      "foreignFossil": {
+        "fossil_passed": false,
+        "historical_passed": true,
+        "world_binding_passed": false
+      },
+      "foreignHistory": {
+        "fossil_passed": true,
+        "historical_passed": true,
+        "world_binding_passed": false
+      },
+      "inventedWorld": {
+        "fossil_passed": true,
+        "historical_passed": true,
+        "world_binding_passed": false
+      },
+      "reusedBaseline": {
+        "fossil_passed": true,
+        "historical_passed": true,
+        "world_binding_passed": false
+      },
+      "unequalLikelihood": {
+        "fossil_passed": true,
+        "historical_passed": true,
+        "world_binding_passed": false
+      }
+    },
+    "positive_exact_outputs": {
+      "ambiguous": {
+        "baseline": [
+          "climate-forcing",
+          "preservation-shift"
+        ],
+        "mechanism": "abstain",
+        "retained": [
+          "climate-forcing",
+          "preservation-shift"
+        ],
+        "selected_fossil_observation": [
+          "9/2",
+          "11/2"
+        ],
+        "target": "set-model-conditional/v1",
+        "target_enclosure": [
+          "0/1",
+          "1/1"
+        ],
+        "worlds": [
+          {
+            "baseline": true,
+            "excluded_by": [],
+            "history": "gradual-uplift",
+            "id": "climate-forcing",
+            "mechanism": "climate-forcing/v1",
+            "retained": true,
+            "target": "1/1"
+          },
+          {
+            "baseline": true,
+            "excluded_by": [],
+            "history": "rapid-uplift",
+            "id": "preservation-shift",
+            "mechanism": "preservation-sampling/v1",
+            "retained": true,
+            "target": "0/1"
+          }
+        ]
+      },
+      "converted": {
+        "baseline": [
+          "climate-forcing",
+          "preservation-shift"
+        ],
+        "mechanism": "model-conditional-mechanism/v1",
+        "retained": [
+          "climate-forcing"
+        ],
+        "selected_fossil_observation": [
+          "12/1",
+          "14/1"
+        ],
+        "target": "point-model-conditional/v1",
+        "target_enclosure": [
+          "5/1",
+          "5/1"
+        ],
+        "worlds": [
+          {
+            "baseline": true,
+            "excluded_by": [],
+            "history": "gradual-uplift",
+            "id": "climate-forcing",
+            "mechanism": "climate-forcing/v1",
+            "retained": true,
+            "target": "5/1"
+          },
+          {
+            "baseline": true,
+            "excluded_by": [
+              "independent-biological-marker"
+            ],
+            "history": "rapid-uplift",
+            "id": "preservation-shift",
+            "mechanism": "preservation-sampling/v1",
+            "retained": false,
+            "target": "3/1"
+          }
+        ]
+      },
+      "emptyWorlds": {
+        "baseline": [
+          "climate-forcing",
+          "preservation-shift"
+        ],
+        "mechanism": "empty-world-class",
+        "retained": [],
+        "selected_fossil_observation": [
+          "9/2",
+          "11/2"
+        ],
+        "target": "empty-world-class",
+        "target_enclosure": null,
+        "worlds": [
+          {
+            "baseline": true,
+            "excluded_by": [
+              "independent-biological-marker"
+            ],
+            "history": "gradual-uplift",
+            "id": "climate-forcing",
+            "mechanism": "climate-forcing/v1",
+            "retained": false,
+            "target": "1/1"
+          },
+          {
+            "baseline": true,
+            "excluded_by": [
+              "independent-biological-marker"
+            ],
+            "history": "rapid-uplift",
+            "id": "preservation-shift",
+            "mechanism": "preservation-sampling/v1",
+            "retained": false,
+            "target": "0/1"
+          }
+        ]
+      },
+      "original": {
+        "baseline": [
+          "climate-forcing",
+          "preservation-shift"
+        ],
+        "mechanism": "model-conditional-mechanism/v1",
+        "retained": [
+          "climate-forcing"
+        ],
+        "selected_fossil_observation": [
+          "9/2",
+          "11/2"
+        ],
+        "target": "point-model-conditional/v1",
+        "target_enclosure": [
+          "1/1",
+          "1/1"
+        ],
+        "worlds": [
+          {
+            "baseline": true,
+            "excluded_by": [],
+            "history": "gradual-uplift",
+            "id": "climate-forcing",
+            "mechanism": "climate-forcing/v1",
+            "retained": true,
+            "target": "1/1"
+          },
+          {
+            "baseline": true,
+            "excluded_by": [
+              "independent-biological-marker"
+            ],
+            "history": "rapid-uplift",
+            "id": "preservation-shift",
+            "mechanism": "preservation-sampling/v1",
+            "retained": false,
+            "target": "0/1"
+          }
+        ]
+      }
+    }
+  },
+  "original_archive": {
+    "bytes": 28210,
+    "commit": "11289104b3865a9c2cf9a149f692ad2f51eb9057",
+    "path": "examples/e2e_geoscience/calibrated_history/compatible.json",
+    "repository": "SciCert",
+    "sha256": "sha256:d5f456457a5f8ad82ab61bbd0161701b9eac9b3b4ec99c6a4961dafcb8ddb42b"
+  },
+  "prior_binding": {
+    "bytes": 54557,
+    "path": "release/formal-handoffs/GL-W48-SCI01/local-scientific-chain-finite-history.json",
+    "sha256": "sha256:12f93d34a10855657141981dd4cdf1b2ae7fea96d8423d69405391622f0ab187"
+  },
+  "remaining": [
+    "Final request target and width binding, and conditional reward policy.",
+    "Original scientific premises, numerical accuracy, verified acquisition and installed full-chain replay."
+  ],
+  "result": "Bind each declared world to the checked historical held-out prediction and recompute decision, exact canonical target hull and exclusions using the original discriminator roster and checked fossil observation.",
+  "scope": "Finite original world profile, positive affine units, and the declared no-intervention, no-target-transport scope. A world needs checked baseline compatibility and overlap with every declared discriminator. Baseline compatibility retains the equal-likelihood alternative mechanisms before discrimination. Original model, assumptions, observational independence, and exclusion warrant remain conditional.",
+  "source": {
+    "bytes": 88827,
+    "path": "lean/GeoLean/Proof/ScientificChainSource.lean",
+    "sha256": "sha256:f2f45710286e0fff995dc8555d7141bcb1e8b1f428bcaacca294b21dcb861191"
+  },
+  "task": "GL-W48-SCI01-CHANGE-09",
+  "verification": {
+    "build_diagnostics_sha256": "sha256:965d90d08b691b22f854e2babc5cd7034e21bd4cb1a0c331820aa72aa6deb593",
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "command": "lake --no-ansi build +GeoLean.Proof.ScientificChainSource",
+    "compiled_object_sha256": "sha256:de4902a854122d21928724b9798e600206544043ab7185b0c00528ce73386e33",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "named_axioms": {
+      "GeoLean.Proof.ScientificChainSource.CheckedWorlds.source_meaning": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "run_command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 --root=\"$SCOPE\" -o \"$SCOPE/ScientificChainWorldsCheck.olean\" \"$SCOPE/ScientificChainWorldsCheck.lean\"",
+    "run_diagnostics_sha256": "sha256:257527df82c0e637b5bd8d56a4fbc3d096cc7821b61f92de385acfe4bca1ca0e",
+    "run_object_sha256": "sha256:f85ab446fca8f4285bf61cd211ec20eb684c829805f1afb5b5430ae8e8f89f88",
+    "run_source": "import GeoLean.Proof.ScientificChainSource\n\nopen GeoLean.Wire GeoLean.Proof.ScientificChainSource\nopen GeoLean.Historical.IdentificationSource (MechanismSelection TargetIdentification)\ndef bytes (text : String) : List UInt8 := text.toUTF8.data.toList\ndef limits : Limits := \u27e8262144, 64, 500000, 8192\u27e9\n\ndef originalFossilRemap := bytes (include_str \"worlds-originalFossilRemap.json\")\ndef originalFossilRemapPin := \"sha256:98f458753466ebc6fa5dffc3fb7b27c56eb27633a8f4cefb08d36164f3b0f2c2\"\ndef originalFossilTarget := bytes (include_str \"worlds-originalFossilTarget.json\")\ndef originalFossilTargetPin := \"sha256:8fa5fc3464565a9ab5c0b8ec7195e39e2380e5b9f1bef856a46e42f1f091e380\"\ndef originalHistoricalUQ := bytes (include_str \"worlds-originalHistoricalUQ.json\")\ndef originalHistoricalUQPin := \"sha256:14f871c9dd0a71151b03c3d0ed934d256c1bae551fe26a1d96f11951de526551\"\ndef originalForcingRemap := bytes (include_str \"worlds-originalForcingRemap.json\")\ndef originalForcingRemapPin := \"sha256:ad1e980e5d8bf7bb1246b970ac8741c28fde0062a531b24ac463ec5066c9acba\"\ndef originalForcingObservation0 := bytes (include_str \"worlds-originalForcingObservation0.json\")\ndef originalForcingObservation0Pin := \"sha256:380e5132f373d879081743a97e7b91cdb14800d8c63ec6e27e1d15c8a887728e\"\ndef originalForcingObservation1 := bytes (include_str \"worlds-originalForcingObservation1.json\")\ndef originalForcingObservation1Pin := \"sha256:49f7a6a6dfcdb3bbd862a08ee85faa2702d7e85dbf59429d25dc73f9bd5e2bf1\"\ndef originalChronologyRemap := bytes (include_str \"worlds-originalChronologyRemap.json\")\ndef originalChronologyRemapPin := \"sha256:5fa46be3f593bbb8fd04a8ffd7f37eda0260412a21a65fd3779a51bdb8a946b7\"\ndef originalBranch0 := bytes (include_str \"worlds-originalBranch0.json\")\ndef originalBranch0Pin := \"sha256:9aa62f43bc7bea2cdbdddd96103f81ea079e95d206a9c61dff9cd96cfc0ae78b\"\ndef originalBranch1 := bytes (include_str \"worlds-originalBranch1.json\")\ndef originalBranch1Pin := \"sha256:66ef332e202365a864ea8ddff8b706e2a6e4e8c5bf8be253523247d27ce7745d\"\ndef originalBranch2 := bytes (include_str \"worlds-originalBranch2.json\")\ndef originalBranch2Pin := \"sha256:86be9541b3f1c3e7b02d22bd152f151e5d97044c843e87395e78fa378aefc1b1\"\ndef originalBranch3 := bytes (include_str \"worlds-originalBranch3.json\")\ndef originalBranch3Pin := \"sha256:f9ef0ab9dfe4a909822217a90e70bb82828dcd8d911dcd4434101dc904f2d4fc\"\ndef originalSampling := bytes (include_str \"worlds-originalSampling.json\")\ndef originalSamplingPin := \"sha256:6465ee3081f7f04db706cd32b96ad457b038d783b392a426371e3b049b34dd52\"\ndef originalStructure := bytes (include_str \"worlds-originalStructure.json\")\ndef originalStructurePin := \"sha256:69c82e37e8aa39b4a15bb70441af1e51691499567dfe64b1aea99f5accb3bbd8\"\ndef originalSource := bytes (include_str \"worlds-originalSource.json\")\ndef originalSourcePin := \"sha256:d5f456457a5f8ad82ab61bbd0161701b9eac9b3b4ec99c6a4961dafcb8ddb42b\"\ndef originalRequest := bytes (include_str \"worlds-originalRequest.json\")\ndef originalRequestPin := \"sha256:917b16afadfc4ec3b7f5525abf1ccfa77cd779760ef2083c4395b51488ff8de2\"\ndef ambiguousFossilRemap := originalFossilRemap\ndef ambiguousFossilRemapPin := originalFossilRemapPin\ndef ambiguousFossilTarget := originalFossilTarget\ndef ambiguousFossilTargetPin := originalFossilTargetPin\ndef ambiguousHistoricalUQ := originalHistoricalUQ\ndef ambiguousHistoricalUQPin := originalHistoricalUQPin\ndef ambiguousForcingRemap := originalForcingRemap\ndef ambiguousForcingRemapPin := originalForcingRemapPin\ndef ambiguousForcingObservation0 := originalForcingObservation0\ndef ambiguousForcingObservation0Pin := originalForcingObservation0Pin\ndef ambiguousForcingObservation1 := originalForcingObservation1\ndef ambiguousForcingObservation1Pin := originalForcingObservation1Pin\ndef ambiguousChronologyRemap := originalChronologyRemap\ndef ambiguousChronologyRemapPin := originalChronologyRemapPin\ndef ambiguousBranch0 := originalBranch0\ndef ambiguousBranch0Pin := originalBranch0Pin\ndef ambiguousBranch1 := originalBranch1\ndef ambiguousBranch1Pin := originalBranch1Pin\ndef ambiguousBranch2 := originalBranch2\ndef ambiguousBranch2Pin := originalBranch2Pin\ndef ambiguousBranch3 := bytes (include_str \"worlds-ambiguousBranch3.json\")\ndef ambiguousBranch3Pin := \"sha256:3e70d803a082438749fd11c0f5e01f34dfbe57558763e90c645acd07cba5399e\"\ndef ambiguousSampling := bytes (include_str \"worlds-ambiguousSampling.json\")\ndef ambiguousSamplingPin := \"sha256:999b07ded6fa1de1b5582ad9f24c9337886cb302f1bde13c06de6801328ae502\"\ndef ambiguousStructure := bytes (include_str \"worlds-ambiguousStructure.json\")\ndef ambiguousStructurePin := \"sha256:603eba1bc2221d75026c30b0c670e16b07f0724c581567a7370a27189deba3a9\"\ndef ambiguousSource := bytes (include_str \"worlds-ambiguousSource.json\")\ndef ambiguousSourcePin := \"sha256:c17b75f91cb868ec6173385b4b88a41481ac4c7cd1ede110497e0b1ff07c1310\"\ndef ambiguousRequest := bytes (include_str \"worlds-ambiguousRequest.json\")\ndef ambiguousRequestPin := \"sha256:dd6382a028c311eb751dc242b21b932df0b4455022a61e595d8c0ea1826d716f\"\ndef emptyWorldsFossilRemap := originalFossilRemap\ndef emptyWorldsFossilRemapPin := originalFossilRemapPin\ndef emptyWorldsFossilTarget := originalFossilTarget\ndef emptyWorldsFossilTargetPin := originalFossilTargetPin\ndef emptyWorldsHistoricalUQ := originalHistoricalUQ\ndef emptyWorldsHistoricalUQPin := originalHistoricalUQPin\ndef emptyWorldsForcingRemap := originalForcingRemap\ndef emptyWorldsForcingRemapPin := originalForcingRemapPin\ndef emptyWorldsForcingObservation0 := originalForcingObservation0\ndef emptyWorldsForcingObservation0Pin := originalForcingObservation0Pin\ndef emptyWorldsForcingObservation1 := originalForcingObservation1\ndef emptyWorldsForcingObservation1Pin := originalForcingObservation1Pin\ndef emptyWorldsChronologyRemap := originalChronologyRemap\ndef emptyWorldsChronologyRemapPin := originalChronologyRemapPin\ndef emptyWorldsBranch0 := originalBranch0\ndef emptyWorldsBranch0Pin := originalBranch0Pin\ndef emptyWorldsBranch1 := originalBranch1\ndef emptyWorldsBranch1Pin := originalBranch1Pin\ndef emptyWorldsBranch2 := originalBranch2\ndef emptyWorldsBranch2Pin := originalBranch2Pin\ndef emptyWorldsBranch3 := bytes (include_str \"worlds-emptyWorldsBranch3.json\")\ndef emptyWorldsBranch3Pin := \"sha256:7424e6d6634c85536ea3bf13d9ed7b6fde22cd4229886a3ba1c61b7bddd12e01\"\ndef emptyWorldsSampling := bytes (include_str \"worlds-emptyWorldsSampling.json\")\ndef emptyWorldsSamplingPin := \"sha256:bbcac9cad9b0623f05a4fa28779f30e98148096c9d6cdd63572abd16a0fef4d5\"\ndef emptyWorldsStructure := bytes (include_str \"worlds-emptyWorldsStructure.json\")\ndef emptyWorldsStructurePin := \"sha256:c31fcb7f22bac62535d4132d5c42ae83cccd3b3101ed9a2afb72dbbf9dc1aee7\"\ndef emptyWorldsSource := bytes (include_str \"worlds-emptyWorldsSource.json\")\ndef emptyWorldsSourcePin := \"sha256:9f7c19413798316290c89c08c5ade765a2d5e010c88a3d91a2468e978e833619\"\ndef emptyWorldsRequest := bytes (include_str \"worlds-emptyWorldsRequest.json\")\ndef emptyWorldsRequestPin := \"sha256:3f47febee789022524f2e0f99a8dd02c6a2105f7e384e404ee0f805e6248fe95\"\ndef convertedFossilRemap := originalFossilRemap\ndef convertedFossilRemapPin := originalFossilRemapPin\ndef convertedFossilTarget := originalFossilTarget\ndef convertedFossilTargetPin := originalFossilTargetPin\ndef convertedHistoricalUQ := originalHistoricalUQ\ndef convertedHistoricalUQPin := originalHistoricalUQPin\ndef convertedForcingRemap := originalForcingRemap\ndef convertedForcingRemapPin := originalForcingRemapPin\ndef convertedForcingObservation0 := originalForcingObservation0\ndef convertedForcingObservation0Pin := originalForcingObservation0Pin\ndef convertedForcingObservation1 := originalForcingObservation1\ndef convertedForcingObservation1Pin := originalForcingObservation1Pin\ndef convertedChronologyRemap := originalChronologyRemap\ndef convertedChronologyRemapPin := originalChronologyRemapPin\ndef convertedBranch0 := originalBranch0\ndef convertedBranch0Pin := originalBranch0Pin\ndef convertedBranch1 := originalBranch1\ndef convertedBranch1Pin := originalBranch1Pin\ndef convertedBranch2 := originalBranch2\ndef convertedBranch2Pin := originalBranch2Pin\ndef convertedBranch3 := bytes (include_str \"worlds-convertedBranch3.json\")\ndef convertedBranch3Pin := \"sha256:0280a1157b227d1a092617fb41f75cadb24f930888144bfc027c8f80785bf04a\"\ndef convertedSampling := bytes (include_str \"worlds-convertedSampling.json\")\ndef convertedSamplingPin := \"sha256:1c0e7a87ee72ff54b5e440cf0291be3658d6dbeaaff4eb0b9107c1f45bf3fc48\"\ndef convertedStructure := bytes (include_str \"worlds-convertedStructure.json\")\ndef convertedStructurePin := \"sha256:2b7372729d68370dac7ae0cd39099796a1771443fd5761e2cfd26c739407d495\"\ndef convertedSource := bytes (include_str \"worlds-convertedSource.json\")\ndef convertedSourcePin := \"sha256:8f95fe5ac0248759382b326318ed43e65a8da46079ad109674e1af29ba8d486e\"\ndef convertedRequest := bytes (include_str \"worlds-convertedRequest.json\")\ndef convertedRequestPin := \"sha256:ae33c8cac2a620f642d7a264c63d6d391ed3c6a5564e14f8262eb1f12d5c5af7\"\ndef inventedWorldFossilRemap := originalFossilRemap\ndef inventedWorldFossilRemapPin := originalFossilRemapPin\ndef inventedWorldFossilTarget := originalFossilTarget\ndef inventedWorldFossilTargetPin := originalFossilTargetPin\ndef inventedWorldHistoricalUQ := originalHistoricalUQ\ndef inventedWorldHistoricalUQPin := originalHistoricalUQPin\ndef inventedWorldForcingRemap := originalForcingRemap\ndef inventedWorldForcingRemapPin := originalForcingRemapPin\ndef inventedWorldForcingObservation0 := originalForcingObservation0\ndef inventedWorldForcingObservation0Pin := originalForcingObservation0Pin\ndef inventedWorldForcingObservation1 := originalForcingObservation1\ndef inventedWorldForcingObservation1Pin := originalForcingObservation1Pin\ndef inventedWorldChronologyRemap := originalChronologyRemap\ndef inventedWorldChronologyRemapPin := originalChronologyRemapPin\ndef inventedWorldBranch0 := originalBranch0\ndef inventedWorldBranch0Pin := originalBranch0Pin\ndef inventedWorldBranch1 := originalBranch1\ndef inventedWorldBranch1Pin := originalBranch1Pin\ndef inventedWorldBranch2 := originalBranch2\ndef inventedWorldBranch2Pin := originalBranch2Pin\ndef inventedWorldBranch3 := bytes (include_str \"worlds-inventedWorldBranch3.json\")\ndef inventedWorldBranch3Pin := \"sha256:1851c082dbc0e72e0f74613ced6fb43b8f64d403196fa6ae83385da475c860d1\"\ndef inventedWorldSampling := bytes (include_str \"worlds-inventedWorldSampling.json\")\ndef inventedWorldSamplingPin := \"sha256:0d4cb651f15d4f089907a6b2010cb448fd574b7c49cb638a1e4fb791953277e3\"\ndef inventedWorldStructure := bytes (include_str \"worlds-inventedWorldStructure.json\")\ndef inventedWorldStructurePin := \"sha256:0ce8fbb3380f5253d6e545708644508d35eccb6f53cd22dca3ffe0bc1a1788f8\"\ndef inventedWorldSource := bytes (include_str \"worlds-inventedWorldSource.json\")\ndef inventedWorldSourcePin := \"sha256:618bc28849836b4466057e62b076076b7aa95336de3394322aca5de7b2cd31e7\"\ndef inventedWorldRequest := bytes (include_str \"worlds-inventedWorldRequest.json\")\ndef inventedWorldRequestPin := \"sha256:b77772896030ee2c0924f1dfb8f59fa351cebe9d50623905b540e31fa3a0e722\"\ndef falseHullFossilRemap := originalFossilRemap\ndef falseHullFossilRemapPin := originalFossilRemapPin\ndef falseHullFossilTarget := originalFossilTarget\ndef falseHullFossilTargetPin := originalFossilTargetPin\ndef falseHullHistoricalUQ := originalHistoricalUQ\ndef falseHullHistoricalUQPin := originalHistoricalUQPin\ndef falseHullForcingRemap := originalForcingRemap\ndef falseHullForcingRemapPin := originalForcingRemapPin\ndef falseHullForcingObservation0 := originalForcingObservation0\ndef falseHullForcingObservation0Pin := originalForcingObservation0Pin\ndef falseHullForcingObservation1 := originalForcingObservation1\ndef falseHullForcingObservation1Pin := originalForcingObservation1Pin\ndef falseHullChronologyRemap := originalChronologyRemap\ndef falseHullChronologyRemapPin := originalChronologyRemapPin\ndef falseHullBranch0 := originalBranch0\ndef falseHullBranch0Pin := originalBranch0Pin\ndef falseHullBranch1 := originalBranch1\ndef falseHullBranch1Pin := originalBranch1Pin\ndef falseHullBranch2 := originalBranch2\ndef falseHullBranch2Pin := originalBranch2Pin\ndef falseHullBranch3 := bytes (include_str \"worlds-falseHullBranch3.json\")\ndef falseHullBranch3Pin := \"sha256:93c73df170ecc3d23cb2103d817fcf9ccc86cbd0e4d8d9d71e85ff5c131bea7a\"\ndef falseHullSampling := bytes (include_str \"worlds-falseHullSampling.json\")\ndef falseHullSamplingPin := \"sha256:8eb64a72c24d20afc46a05f62f5a6bd31c403a5ce107d80d08da642b898c0036\"\ndef falseHullStructure := bytes (include_str \"worlds-falseHullStructure.json\")\ndef falseHullStructurePin := \"sha256:bc8ce073dbc5e809d4807919624739ea1978160802beb3d9eea963c3fd846549\"\ndef falseHullSource := bytes (include_str \"worlds-falseHullSource.json\")\ndef falseHullSourcePin := \"sha256:984c7ba52fd74fbd62396dd9d4128b9d423e9873a436944fdc7f6d25f5ad0e8a\"\ndef falseHullRequest := bytes (include_str \"worlds-falseHullRequest.json\")\ndef falseHullRequestPin := \"sha256:93bdeccfad1e3ae4d65b1957d5d9c954f847c3b0713bbbb4bf67e908838512db\"\ndef emptyPromotionFossilRemap := originalFossilRemap\ndef emptyPromotionFossilRemapPin := originalFossilRemapPin\ndef emptyPromotionFossilTarget := originalFossilTarget\ndef emptyPromotionFossilTargetPin := originalFossilTargetPin\ndef emptyPromotionHistoricalUQ := originalHistoricalUQ\ndef emptyPromotionHistoricalUQPin := originalHistoricalUQPin\ndef emptyPromotionForcingRemap := originalForcingRemap\ndef emptyPromotionForcingRemapPin := originalForcingRemapPin\ndef emptyPromotionForcingObservation0 := originalForcingObservation0\ndef emptyPromotionForcingObservation0Pin := originalForcingObservation0Pin\ndef emptyPromotionForcingObservation1 := originalForcingObservation1\ndef emptyPromotionForcingObservation1Pin := originalForcingObservation1Pin\ndef emptyPromotionChronologyRemap := originalChronologyRemap\ndef emptyPromotionChronologyRemapPin := originalChronologyRemapPin\ndef emptyPromotionBranch0 := originalBranch0\ndef emptyPromotionBranch0Pin := originalBranch0Pin\ndef emptyPromotionBranch1 := originalBranch1\ndef emptyPromotionBranch1Pin := originalBranch1Pin\ndef emptyPromotionBranch2 := originalBranch2\ndef emptyPromotionBranch2Pin := originalBranch2Pin\ndef emptyPromotionBranch3 := bytes (include_str \"worlds-emptyPromotionBranch3.json\")\ndef emptyPromotionBranch3Pin := \"sha256:9e30cd8abfc27fec5d2fe29df891b59d8ab79090f3cfa43f88f425d7e4a4b41d\"\ndef emptyPromotionSampling := bytes (include_str \"worlds-emptyPromotionSampling.json\")\ndef emptyPromotionSamplingPin := \"sha256:64d678fc741fa888ac489472df272a7d87d98e0df8276736b2d65d11d1b7d55c\"\ndef emptyPromotionStructure := bytes (include_str \"worlds-emptyPromotionStructure.json\")\ndef emptyPromotionStructurePin := \"sha256:f6aed915f9599004f7315a3cb964e2d61d1eb2d3df292b53f71da5d0975ee330\"\ndef emptyPromotionSource := bytes (include_str \"worlds-emptyPromotionSource.json\")\ndef emptyPromotionSourcePin := \"sha256:3a56a10cf6c183b5a7ed55fd5055abe04b8ffdbd2f167d110585c8408e938aed\"\ndef emptyPromotionRequest := bytes (include_str \"worlds-emptyPromotionRequest.json\")\ndef emptyPromotionRequestPin := \"sha256:28db4527d65787f3543c9b1ed9ef6afb25c091b2e751fddd3e8a820ae3806b61\"\ndef reusedBaselineFossilRemap := originalFossilRemap\ndef reusedBaselineFossilRemapPin := originalFossilRemapPin\ndef reusedBaselineFossilTarget := originalFossilTarget\ndef reusedBaselineFossilTargetPin := originalFossilTargetPin\ndef reusedBaselineHistoricalUQ := originalHistoricalUQ\ndef reusedBaselineHistoricalUQPin := originalHistoricalUQPin\ndef reusedBaselineForcingRemap := originalForcingRemap\ndef reusedBaselineForcingRemapPin := originalForcingRemapPin\ndef reusedBaselineForcingObservation0 := originalForcingObservation0\ndef reusedBaselineForcingObservation0Pin := originalForcingObservation0Pin\ndef reusedBaselineForcingObservation1 := originalForcingObservation1\ndef reusedBaselineForcingObservation1Pin := originalForcingObservation1Pin\ndef reusedBaselineChronologyRemap := originalChronologyRemap\ndef reusedBaselineChronologyRemapPin := originalChronologyRemapPin\ndef reusedBaselineBranch0 := originalBranch0\ndef reusedBaselineBranch0Pin := originalBranch0Pin\ndef reusedBaselineBranch1 := originalBranch1\ndef reusedBaselineBranch1Pin := originalBranch1Pin\ndef reusedBaselineBranch2 := originalBranch2\ndef reusedBaselineBranch2Pin := originalBranch2Pin\ndef reusedBaselineBranch3 := bytes (include_str \"worlds-reusedBaselineBranch3.json\")\ndef reusedBaselineBranch3Pin := \"sha256:f0012c3d01ac2a2482581635bebae47e2e0faa7e10fe0c84524f223fd9b55408\"\ndef reusedBaselineSampling := bytes (include_str \"worlds-reusedBaselineSampling.json\")\ndef reusedBaselineSamplingPin := \"sha256:b0e979b0a49f219f05aba087244b5451b843476ec103e56c99540d8a01796f5c\"\ndef reusedBaselineStructure := originalStructure\ndef reusedBaselineStructurePin := originalStructurePin\ndef reusedBaselineSource := bytes (include_str \"worlds-reusedBaselineSource.json\")\ndef reusedBaselineSourcePin := \"sha256:965306d8c2a5a7805543360b61e583491b94986eae4164392784fa31ad849917\"\ndef reusedBaselineRequest := bytes (include_str \"worlds-reusedBaselineRequest.json\")\ndef reusedBaselineRequestPin := \"sha256:926ca1144bc687b736bdfa7e208cde927272f08a2466dd939ca544c042f335b4\"\ndef unequalLikelihoodFossilRemap := originalFossilRemap\ndef unequalLikelihoodFossilRemapPin := originalFossilRemapPin\ndef unequalLikelihoodFossilTarget := originalFossilTarget\ndef unequalLikelihoodFossilTargetPin := originalFossilTargetPin\ndef unequalLikelihoodHistoricalUQ := originalHistoricalUQ\ndef unequalLikelihoodHistoricalUQPin := originalHistoricalUQPin\ndef unequalLikelihoodForcingRemap := originalForcingRemap\ndef unequalLikelihoodForcingRemapPin := originalForcingRemapPin\ndef unequalLikelihoodForcingObservation0 := originalForcingObservation0\ndef unequalLikelihoodForcingObservation0Pin := originalForcingObservation0Pin\ndef unequalLikelihoodForcingObservation1 := originalForcingObservation1\ndef unequalLikelihoodForcingObservation1Pin := originalForcingObservation1Pin\ndef unequalLikelihoodChronologyRemap := originalChronologyRemap\ndef unequalLikelihoodChronologyRemapPin := originalChronologyRemapPin\ndef unequalLikelihoodBranch0 := originalBranch0\ndef unequalLikelihoodBranch0Pin := originalBranch0Pin\ndef unequalLikelihoodBranch1 := originalBranch1\ndef unequalLikelihoodBranch1Pin := originalBranch1Pin\ndef unequalLikelihoodBranch2 := originalBranch2\ndef unequalLikelihoodBranch2Pin := originalBranch2Pin\ndef unequalLikelihoodBranch3 := bytes (include_str \"worlds-unequalLikelihoodBranch3.json\")\ndef unequalLikelihoodBranch3Pin := \"sha256:8f363a6234b0d5407de191158117af298ab0b194d2e4f396b821f3b01f4e35a5\"\ndef unequalLikelihoodSampling := bytes (include_str \"worlds-unequalLikelihoodSampling.json\")\ndef unequalLikelihoodSamplingPin := \"sha256:16ce694b3525143a037c262c3bf0c5d91d67cd1008a99c71c077832bc35b7e65\"\ndef unequalLikelihoodStructure := bytes (include_str \"worlds-unequalLikelihoodStructure.json\")\ndef unequalLikelihoodStructurePin := \"sha256:08666c871c76a63e289ee17705cf0b4dbdf3b582219c25fe563b21d95e7fce6c\"\ndef unequalLikelihoodSource := bytes (include_str \"worlds-unequalLikelihoodSource.json\")\ndef unequalLikelihoodSourcePin := \"sha256:ccf792ab39bfafdbbc2c3fce9a4d2de44cd35d49a79e5b21f53a97c8f72c3103\"\ndef unequalLikelihoodRequest := bytes (include_str \"worlds-unequalLikelihoodRequest.json\")\ndef unequalLikelihoodRequestPin := \"sha256:713299073cdd6f0c37c1d51004ecdaf752c5e522e2f859e3013e9123025a8740\"\ndef foreignHistoryFossilRemap := originalFossilRemap\ndef foreignHistoryFossilRemapPin := originalFossilRemapPin\ndef foreignHistoryFossilTarget := originalFossilTarget\ndef foreignHistoryFossilTargetPin := originalFossilTargetPin\ndef foreignHistoryHistoricalUQ := originalHistoricalUQ\ndef foreignHistoryHistoricalUQPin := originalHistoricalUQPin\ndef foreignHistoryForcingRemap := originalForcingRemap\ndef foreignHistoryForcingRemapPin := originalForcingRemapPin\ndef foreignHistoryForcingObservation0 := originalForcingObservation0\ndef foreignHistoryForcingObservation0Pin := originalForcingObservation0Pin\ndef foreignHistoryForcingObservation1 := originalForcingObservation1\ndef foreignHistoryForcingObservation1Pin := originalForcingObservation1Pin\ndef foreignHistoryChronologyRemap := originalChronologyRemap\ndef foreignHistoryChronologyRemapPin := originalChronologyRemapPin\ndef foreignHistoryBranch0 := originalBranch0\ndef foreignHistoryBranch0Pin := originalBranch0Pin\ndef foreignHistoryBranch1 := originalBranch1\ndef foreignHistoryBranch1Pin := originalBranch1Pin\ndef foreignHistoryBranch2 := originalBranch2\ndef foreignHistoryBranch2Pin := originalBranch2Pin\ndef foreignHistoryBranch3 := bytes (include_str \"worlds-foreignHistoryBranch3.json\")\ndef foreignHistoryBranch3Pin := \"sha256:c6f8925099eed4eb0c4668da49f74a6eac08c6a2629d384ac8e77004f11baca6\"\ndef foreignHistorySampling := bytes (include_str \"worlds-foreignHistorySampling.json\")\ndef foreignHistorySamplingPin := \"sha256:1b63b44df6dd57f89d1405e47e4e811b4a1a5ba931bd1b7b7bfa6e27521f6855\"\ndef foreignHistoryStructure := bytes (include_str \"worlds-foreignHistoryStructure.json\")\ndef foreignHistoryStructurePin := \"sha256:dc28757f6252e4b3c7b688afaecca279afd7c049add1145083c3c5b067371806\"\ndef foreignHistorySource := bytes (include_str \"worlds-foreignHistorySource.json\")\ndef foreignHistorySourcePin := \"sha256:6b20ecfe63cd36afc73dadcd0984f973cc61bfd2e4f814aa4b9690ecdaf3d3a3\"\ndef foreignHistoryRequest := bytes (include_str \"worlds-foreignHistoryRequest.json\")\ndef foreignHistoryRequestPin := \"sha256:cfa4ae4ccbd6f541e3f19a2afc0c6d6be6aee87658735f5fdb7df192b0962965\"\ndef causalPromotionFossilRemap := originalFossilRemap\ndef causalPromotionFossilRemapPin := originalFossilRemapPin\ndef causalPromotionFossilTarget := originalFossilTarget\ndef causalPromotionFossilTargetPin := originalFossilTargetPin\ndef causalPromotionHistoricalUQ := originalHistoricalUQ\ndef causalPromotionHistoricalUQPin := originalHistoricalUQPin\ndef causalPromotionForcingRemap := originalForcingRemap\ndef causalPromotionForcingRemapPin := originalForcingRemapPin\ndef causalPromotionForcingObservation0 := originalForcingObservation0\ndef causalPromotionForcingObservation0Pin := originalForcingObservation0Pin\ndef causalPromotionForcingObservation1 := originalForcingObservation1\ndef causalPromotionForcingObservation1Pin := originalForcingObservation1Pin\ndef causalPromotionChronologyRemap := originalChronologyRemap\ndef causalPromotionChronologyRemapPin := originalChronologyRemapPin\ndef causalPromotionBranch0 := originalBranch0\ndef causalPromotionBranch0Pin := originalBranch0Pin\ndef causalPromotionBranch1 := originalBranch1\ndef causalPromotionBranch1Pin := originalBranch1Pin\ndef causalPromotionBranch2 := originalBranch2\ndef causalPromotionBranch2Pin := originalBranch2Pin\ndef causalPromotionBranch3 := bytes (include_str \"worlds-causalPromotionBranch3.json\")\ndef causalPromotionBranch3Pin := \"sha256:fe95e46ad985fb5f59062c31986b95175af7482e644b19bccd64c0ab219490ab\"\ndef causalPromotionSampling := bytes (include_str \"worlds-causalPromotionSampling.json\")\ndef causalPromotionSamplingPin := \"sha256:03476c2bf60aba7e072b3457bf6fb62c1fa6f6aedb3ef14990cfaf632d243695\"\ndef causalPromotionStructure := bytes (include_str \"worlds-causalPromotionStructure.json\")\ndef causalPromotionStructurePin := \"sha256:a2c4ce81296f6755344deb5926f4bb8706ab3ddbdead6842173a09f9b090f370\"\ndef causalPromotionSource := bytes (include_str \"worlds-causalPromotionSource.json\")\ndef causalPromotionSourcePin := \"sha256:69e051b9d90588110588c519eb7e69328adc5670010a05d1fbd9e3fc3b874559\"\ndef causalPromotionRequest := bytes (include_str \"worlds-causalPromotionRequest.json\")\ndef causalPromotionRequestPin := \"sha256:6330a170d2dcde8edc5184895874055304454a631e48729bae7f7b05b593a958\"\ndef foreignFossilFossilRemap := originalFossilRemap\ndef foreignFossilFossilRemapPin := originalFossilRemapPin\ndef foreignFossilFossilTarget := originalFossilTarget\ndef foreignFossilFossilTargetPin := originalFossilTargetPin\ndef foreignFossilHistoricalUQ := originalHistoricalUQ\ndef foreignFossilHistoricalUQPin := originalHistoricalUQPin\ndef foreignFossilForcingRemap := originalForcingRemap\ndef foreignFossilForcingRemapPin := originalForcingRemapPin\ndef foreignFossilForcingObservation0 := originalForcingObservation0\ndef foreignFossilForcingObservation0Pin := originalForcingObservation0Pin\ndef foreignFossilForcingObservation1 := originalForcingObservation1\ndef foreignFossilForcingObservation1Pin := originalForcingObservation1Pin\ndef foreignFossilChronologyRemap := originalChronologyRemap\ndef foreignFossilChronologyRemapPin := originalChronologyRemapPin\ndef foreignFossilBranch0 := originalBranch0\ndef foreignFossilBranch0Pin := originalBranch0Pin\ndef foreignFossilBranch1 := originalBranch1\ndef foreignFossilBranch1Pin := originalBranch1Pin\ndef foreignFossilBranch2 := originalBranch2\ndef foreignFossilBranch2Pin := originalBranch2Pin\ndef foreignFossilBranch3 := bytes (include_str \"worlds-foreignFossilBranch3.json\")\ndef foreignFossilBranch3Pin := \"sha256:e764214099d66e4382d2957fee5e770f65f712cbdfc541c4435ad0dccf76a8ef\"\ndef foreignFossilSampling := bytes (include_str \"worlds-foreignFossilSampling.json\")\ndef foreignFossilSamplingPin := \"sha256:22a25297ef96872ac2e262140037556d9c527529544449d723481fba503302e6\"\ndef foreignFossilStructure := originalStructure\ndef foreignFossilStructurePin := originalStructurePin\ndef foreignFossilSource := bytes (include_str \"worlds-foreignFossilSource.json\")\ndef foreignFossilSourcePin := \"sha256:9baa0d6925ed99709e204dad1db4f862e0a64fd98ea3d6ab4be1f8ad59e6cc73\"\ndef foreignFossilRequest := bytes (include_str \"worlds-foreignFossilRequest.json\")\ndef foreignFossilRequestPin := \"sha256:05401c5628645e5aa12b82f900840ead1f2a96bd1034416f28979ad2293ac662\"\n\ndef hashBytes (input : List UInt8) : String :=\n  (([(originalFossilRemap, originalFossilRemapPin), (originalFossilTarget, originalFossilTargetPin), (originalHistoricalUQ, originalHistoricalUQPin), (originalForcingRemap, originalForcingRemapPin), (originalForcingObservation0, originalForcingObservation0Pin), (originalForcingObservation1, originalForcingObservation1Pin), (originalChronologyRemap, originalChronologyRemapPin), (originalBranch0, originalBranch0Pin), (originalBranch1, originalBranch1Pin), (originalBranch2, originalBranch2Pin), (originalBranch3, originalBranch3Pin), (originalSampling, originalSamplingPin), (originalStructure, originalStructurePin), (originalSource, originalSourcePin), (originalRequest, originalRequestPin), (ambiguousBranch3, ambiguousBranch3Pin), (ambiguousSampling, ambiguousSamplingPin), (ambiguousStructure, ambiguousStructurePin), (ambiguousSource, ambiguousSourcePin), (ambiguousRequest, ambiguousRequestPin), (emptyWorldsBranch3, emptyWorldsBranch3Pin), (emptyWorldsSampling, emptyWorldsSamplingPin), (emptyWorldsStructure, emptyWorldsStructurePin), (emptyWorldsSource, emptyWorldsSourcePin), (emptyWorldsRequest, emptyWorldsRequestPin), (convertedBranch3, convertedBranch3Pin), (convertedSampling, convertedSamplingPin), (convertedStructure, convertedStructurePin), (convertedSource, convertedSourcePin), (convertedRequest, convertedRequestPin), (inventedWorldBranch3, inventedWorldBranch3Pin), (inventedWorldSampling, inventedWorldSamplingPin), (inventedWorldStructure, inventedWorldStructurePin), (inventedWorldSource, inventedWorldSourcePin), (inventedWorldRequest, inventedWorldRequestPin), (falseHullBranch3, falseHullBranch3Pin), (falseHullSampling, falseHullSamplingPin), (falseHullStructure, falseHullStructurePin), (falseHullSource, falseHullSourcePin), (falseHullRequest, falseHullRequestPin), (emptyPromotionBranch3, emptyPromotionBranch3Pin), (emptyPromotionSampling, emptyPromotionSamplingPin), (emptyPromotionStructure, emptyPromotionStructurePin), (emptyPromotionSource, emptyPromotionSourcePin), (emptyPromotionRequest, emptyPromotionRequestPin), (reusedBaselineBranch3, reusedBaselineBranch3Pin), (reusedBaselineSampling, reusedBaselineSamplingPin), (reusedBaselineSource, reusedBaselineSourcePin), (reusedBaselineRequest, reusedBaselineRequestPin), (unequalLikelihoodBranch3, unequalLikelihoodBranch3Pin), (unequalLikelihoodSampling, unequalLikelihoodSamplingPin), (unequalLikelihoodStructure, unequalLikelihoodStructurePin), (unequalLikelihoodSource, unequalLikelihoodSourcePin), (unequalLikelihoodRequest, unequalLikelihoodRequestPin), (foreignHistoryBranch3, foreignHistoryBranch3Pin), (foreignHistorySampling, foreignHistorySamplingPin), (foreignHistoryStructure, foreignHistoryStructurePin), (foreignHistorySource, foreignHistorySourcePin), (foreignHistoryRequest, foreignHistoryRequestPin), (causalPromotionBranch3, causalPromotionBranch3Pin), (causalPromotionSampling, causalPromotionSamplingPin), (causalPromotionStructure, causalPromotionStructurePin), (causalPromotionSource, causalPromotionSourcePin), (causalPromotionRequest, causalPromotionRequestPin), (foreignFossilBranch3, foreignFossilBranch3Pin), (foreignFossilSampling, foreignFossilSamplingPin), (foreignFossilSource, foreignFossilSourcePin), (foreignFossilRequest, foreignFossilRequestPin)].find? fun pair => pair.1 == input).map Prod.snd).getD \"\"\ndef mechanismCode : MechanismSelection \u2192 String\n  | .emptyWorldClass => \"empty-world-class\"\n  | .modelConditional => \"model-conditional-mechanism/v1\"\n  | .abstain => \"abstain\"\ndef targetCode : TargetIdentification \u2192 String\n  | .emptyWorldClass => \"empty-world-class\"\n  | .pointModelConditional => \"point-model-conditional/v1\"\n  | .setModelConditional => \"set-model-conditional/v1\"\ndef parents (packet selector : List UInt8) (pin : String) : Bool \u00d7 Bool :=\n  ((do\n    let selected \u2190 bind hashBytes pin packet selector limits 4096\n    let deps \u2190 selected.bindDependencies\n    let uncertainties \u2190 selected.bindUncertainties\n    let chronology \u2190 deps.bindChronology uncertainties\n    let forcing \u2190 deps.bindForcing\n    let _ \u2190 chronology.bindHistorical forcing\n    some ()).isSome, (do\n    let selected \u2190 bind hashBytes pin packet selector limits 4096\n    let deps \u2190 selected.bindDependencies\n    let uncertainties \u2190 selected.bindUncertainties\n    let _ \u2190 deps.bindFossil uncertainties\n    some ()).isSome)\ndef project (packet selector : List UInt8) (pin : String) := do\n  let selected \u2190 bind hashBytes pin packet selector limits 4096\n  let deps \u2190 selected.bindDependencies\n  let uncertainties \u2190 selected.bindUncertainties\n  let chronology \u2190 deps.bindChronology uncertainties\n  let forcing \u2190 deps.bindForcing\n  let historical \u2190 chronology.bindHistorical forcing\n  let fossils \u2190 deps.bindFossil uncertainties\n  let checked \u2190 historical.bindWorlds fossils\n  let p : WorldProjection := checked.projection\n  let checkedMarker := p.units.canonicalInterval p.fossilObservation.originalInterval\n  some (p.decision.baseline, p.decision.retained,\n    p.decision.targetEnclosure.map (fun (range : GeoLean.UQ.HistoricalUQ.Interval) => (range.lower, range.upper)),\n    mechanismCode p.decision.mechanism, targetCode p.decision.target, checkedMarker.lower, checkedMarker.upper,\n    p.worlds.map (fun (world : HistoricalWorld) =>\n      (world.id, world.history.historyId, world.retained, world.excludedBy.mergeSort, world.target)))\n\n#guard project originalSource originalRequest originalRequestPin == some ([\"climate-forcing\", \"preservation-shift\"], [\"climate-forcing\"], some ((1/1), (1/1)), \"model-conditional-mechanism/v1\", \"point-model-conditional/v1\", (9/2), (11/2), [(\"climate-forcing\", \"gradual-uplift\", true, [], (1/1)), (\"preservation-shift\", \"rapid-uplift\", false, [\"independent-biological-marker\"], (0/1))])\n#eval project originalSource originalRequest originalRequestPin\n#guard project ambiguousSource ambiguousRequest ambiguousRequestPin == some ([\"climate-forcing\", \"preservation-shift\"], [\"climate-forcing\", \"preservation-shift\"], some ((0/1), (1/1)), \"abstain\", \"set-model-conditional/v1\", (9/2), (11/2), [(\"climate-forcing\", \"gradual-uplift\", true, [], (1/1)), (\"preservation-shift\", \"rapid-uplift\", true, [], (0/1))])\n#eval project ambiguousSource ambiguousRequest ambiguousRequestPin\n#guard project emptyWorldsSource emptyWorldsRequest emptyWorldsRequestPin == some ([\"climate-forcing\", \"preservation-shift\"], [], none, \"empty-world-class\", \"empty-world-class\", (9/2), (11/2), [(\"climate-forcing\", \"gradual-uplift\", false, [\"independent-biological-marker\"], (1/1)), (\"preservation-shift\", \"rapid-uplift\", false, [\"independent-biological-marker\"], (0/1))])\n#eval project emptyWorldsSource emptyWorldsRequest emptyWorldsRequestPin\n#guard project convertedSource convertedRequest convertedRequestPin == some ([\"climate-forcing\", \"preservation-shift\"], [\"climate-forcing\"], some ((5/1), (5/1)), \"model-conditional-mechanism/v1\", \"point-model-conditional/v1\", (12/1), (14/1), [(\"climate-forcing\", \"gradual-uplift\", true, [], (5/1)), (\"preservation-shift\", \"rapid-uplift\", false, [\"independent-biological-marker\"], (3/1))])\n#eval project convertedSource convertedRequest convertedRequestPin\n#guard parents inventedWorldSource inventedWorldRequest inventedWorldRequestPin == (true, true)\n#guard !(project inventedWorldSource inventedWorldRequest inventedWorldRequestPin).isSome\n#eval (\"inventedWorld\", parents inventedWorldSource inventedWorldRequest inventedWorldRequestPin, (project inventedWorldSource inventedWorldRequest inventedWorldRequestPin).isSome)\n#guard parents falseHullSource falseHullRequest falseHullRequestPin == (true, true)\n#guard !(project falseHullSource falseHullRequest falseHullRequestPin).isSome\n#eval (\"falseHull\", parents falseHullSource falseHullRequest falseHullRequestPin, (project falseHullSource falseHullRequest falseHullRequestPin).isSome)\n#guard parents emptyPromotionSource emptyPromotionRequest emptyPromotionRequestPin == (true, true)\n#guard !(project emptyPromotionSource emptyPromotionRequest emptyPromotionRequestPin).isSome\n#eval (\"emptyPromotion\", parents emptyPromotionSource emptyPromotionRequest emptyPromotionRequestPin, (project emptyPromotionSource emptyPromotionRequest emptyPromotionRequestPin).isSome)\n#guard parents reusedBaselineSource reusedBaselineRequest reusedBaselineRequestPin == (true, true)\n#guard !(project reusedBaselineSource reusedBaselineRequest reusedBaselineRequestPin).isSome\n#eval (\"reusedBaseline\", parents reusedBaselineSource reusedBaselineRequest reusedBaselineRequestPin, (project reusedBaselineSource reusedBaselineRequest reusedBaselineRequestPin).isSome)\n#guard parents unequalLikelihoodSource unequalLikelihoodRequest unequalLikelihoodRequestPin == (true, true)\n#guard !(project unequalLikelihoodSource unequalLikelihoodRequest unequalLikelihoodRequestPin).isSome\n#eval (\"unequalLikelihood\", parents unequalLikelihoodSource unequalLikelihoodRequest unequalLikelihoodRequestPin, (project unequalLikelihoodSource unequalLikelihoodRequest unequalLikelihoodRequestPin).isSome)\n#guard parents foreignHistorySource foreignHistoryRequest foreignHistoryRequestPin == (true, true)\n#guard !(project foreignHistorySource foreignHistoryRequest foreignHistoryRequestPin).isSome\n#eval (\"foreignHistory\", parents foreignHistorySource foreignHistoryRequest foreignHistoryRequestPin, (project foreignHistorySource foreignHistoryRequest foreignHistoryRequestPin).isSome)\n#guard parents causalPromotionSource causalPromotionRequest causalPromotionRequestPin == (true, true)\n#guard !(project causalPromotionSource causalPromotionRequest causalPromotionRequestPin).isSome\n#eval (\"causalPromotion\", parents causalPromotionSource causalPromotionRequest causalPromotionRequestPin, (project causalPromotionSource causalPromotionRequest causalPromotionRequestPin).isSome)\n#guard parents foreignFossilSource foreignFossilRequest foreignFossilRequestPin == (true, false)\n#guard !(project foreignFossilSource foreignFossilRequest foreignFossilRequestPin).isSome\n#eval (\"foreignFossil\", parents foreignFossilSource foreignFossilRequest foreignFossilRequestPin, (project foreignFossilSource foreignFossilRequest foreignFossilRequestPin).isSome)\n\n#print axioms CheckedWorlds.source_meaning\n",
+    "run_source_sha256": "sha256:6b0edc3c01e0e70bffe0102daa9904bd71b8059ec6f2fe59adb409e0edbc25bd"
+  }
+}
