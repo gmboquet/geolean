@@ -1,0 +1,477 @@
+{
+  "actual_replay_outcome": {
+    "declaration_matrix": {
+      "open_bindings": 24,
+      "record": {
+        "bytes": 20796,
+        "path": "release/formal-handoffs/GL-W38-A04/declaration-root-matrix.json",
+        "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+        "sha256": "sha256:b8e832c2416b84a68035cf9a5af24e9df8f287d5b855cff386a7d5b5ba9b4fcf"
+      },
+      "verified_lean_names": 175
+    },
+    "negative": {
+      "byte_count": 23,
+      "path": "tests/fixtures/legacy_measure_dimension/out-of-range-axis.json",
+      "selected_original_sha256": "sha256:628a8ac71ec2fc84dcdac95d996b4aae7f705304b6de5ebe1edc131be376901f",
+      "sha256": "sha256:4794288968b385a48020290fcc0dc26f75516aa32ca5e7b3a576bb5880eba3ec",
+      "zero_based_changed_byte_offset": 20
+    },
+    "negative_decoder_result": "The raw array is admitted and both dimension adapters return none.",
+    "negative_single_change": {
+      "axis": "luminous_intensity",
+      "changed": 128,
+      "inclusive_bounds": [
+        -127,
+        127
+      ],
+      "selected": 127,
+      "zero_based_axis_index": 6
+    },
+    "positive": {
+      "bytes": 23,
+      "path": "tests/fixtures/legacy_measure_dimension/axes.json",
+      "sha256": "sha256:628a8ac71ec2fc84dcdac95d996b4aae7f705304b6de5ebe1edc131be376901f"
+    },
+    "positive_ordered_rational_axes": [
+      "-127/1",
+      "2/1",
+      "-3/1",
+      "4/1",
+      "-5/1",
+      "6/1",
+      "127/1"
+    ]
+  },
+  "compiler_import_environment_and_object_identity": {
+    "bundle_manifest": {
+      "bytes": 9399755,
+      "name": "manifest.json",
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "candidate_method_modules": {
+      "GeoLean.Scientific.MeasureSource": {
+        "object": {
+          "bytes": 1674032,
+          "name": "MeasureSource.olean",
+          "path": ".lake/build/lib/lean/GeoLean/Scientific/MeasureSource.olean",
+          "sha256": "sha256:86f1e08faecf31fd27bde2baad359157e1968f3bf1b30629d3f3ee24f392be89"
+        },
+        "source": {
+          "bytes": 23433,
+          "path": "lean/GeoLean/Scientific/MeasureSource.lean",
+          "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+          "sha256": "sha256:0e8b41e9611a1135d145415f05fff41cf1e6685d2416904defbb9e2c6f085d18"
+        }
+      },
+      "GeoLean.Scientific.UnitFEMMeanSource": {
+        "object": {
+          "bytes": 329336,
+          "name": "UnitFEMMeanSource.olean",
+          "path": ".lake/build/lib/lean/GeoLean/Scientific/UnitFEMMeanSource.olean",
+          "sha256": "sha256:b8b1b3e30774b8c0d58cbe0cb1bd5c59988e731a59083a09f259829b4abfa9e2"
+        },
+        "source": {
+          "bytes": 3672,
+          "path": "lean/GeoLean/Scientific/UnitFEMMeanSource.lean",
+          "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+          "sha256": "sha256:b23151a13bc3dfb0f19c29c24093664c99a8288ed5884f17a4b2f2b1fb52607d"
+        }
+      },
+      "GeoLean.Wire.Scientific.Predicates.SamplingMeaning": {
+        "object": {
+          "bytes": 188368,
+          "name": "SamplingMeaning.olean",
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/Predicates/SamplingMeaning.olean",
+          "sha256": "sha256:d03dd2af5cde6e5bd407410b307434ae35d4a24b0f0aa6d5c70818a62268bb6f"
+        },
+        "source": {
+          "bytes": 7484,
+          "path": "lean/GeoLean/Wire/Scientific/Predicates/SamplingMeaning.lean",
+          "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+          "sha256": "sha256:9a0085511178199436e57965e133f39de8388ab0d94e201f990a0bbdeed5a12e"
+        }
+      }
+    },
+    "compiler": {
+      "bytes": 49968,
+      "name": "lean",
+      "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_lock": {
+      "bytes": 3530,
+      "path": "lake-manifest.json",
+      "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "lake": {
+      "bytes": 51296,
+      "name": "lake",
+      "sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618"
+    },
+    "offline_path_manifest": {
+      "bytes": 2323,
+      "name": "lake-manifest.json",
+      "sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+    },
+    "toolchain": {
+      "bytes": 25,
+      "path": "lean-toolchain",
+      "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+      "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    },
+    "upstream_W04_compatible_imports": {
+      "GeoLean.General.ScientificTypes": {
+        "object": {
+          "bytes": 4778904,
+          "name": "ScientificTypes.olean",
+          "path": ".lake/build/lib/lean/GeoLean/General/ScientificTypes.olean",
+          "sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23"
+        },
+        "source": {
+          "bytes": 86502,
+          "path": "lean/GeoLean/General/ScientificTypes.lean",
+          "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+          "sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+        }
+      },
+      "GeoLean.Wire.Scientific.Claims.ClaimCompleteness": {
+        "object": {
+          "bytes": 3652512,
+          "name": "ClaimCompleteness.olean",
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/Claims/ClaimCompleteness.olean",
+          "sha256": "sha256:e4458dc4d6a0634ed3fabc7c120ebd00718f82217e54c55e20e0404cabf5b9de"
+        },
+        "source": {
+          "bytes": 12612,
+          "path": "lean/GeoLean/Wire/Scientific/Claims/ClaimCompleteness.lean",
+          "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+          "sha256": "sha256:997a5b7d422d16f673ec5bfaef83359d37338452696fa2410493306824fda7b2"
+        }
+      },
+      "GeoLean.Wire.Scientific.Claims.ClaimContexts": {
+        "object": {
+          "bytes": 729344,
+          "name": "ClaimContexts.olean",
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/Claims/ClaimContexts.olean",
+          "sha256": "sha256:6ca89115d3655252f78ef2d96169e6cea858dfcd22049805c8ceed759cfd14f3"
+        },
+        "source": {
+          "bytes": 6147,
+          "path": "lean/GeoLean/Wire/Scientific/Claims/ClaimContexts.lean",
+          "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+          "sha256": "sha256:177eecf363ba1cd3a220b028227387e5c8d1f973c21b3d3a167ccf14d52f384d"
+        }
+      },
+      "GeoLean.Wire.Scientific.Claims.ClaimSyntax": {
+        "object": {
+          "bytes": 1181040,
+          "name": "ClaimSyntax.olean",
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/Claims/ClaimSyntax.olean",
+          "sha256": "sha256:588c43606ae9235ea510674fc2d3829821d795d8eba47bcc756e7986004dd251"
+        },
+        "source": {
+          "bytes": 9344,
+          "path": "lean/GeoLean/Wire/Scientific/Claims/ClaimSyntax.lean",
+          "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+          "sha256": "sha256:e2f17cc89755a9047342ed80fdd13d567c89d49d493a6bd76d957339018c766a"
+        }
+      },
+      "GeoLean.Wire.Scientific.Claims.ClaimTerms": {
+        "object": {
+          "bytes": 1188584,
+          "name": "ClaimTerms.olean",
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.olean",
+          "sha256": "sha256:eb9d2f3ad352422130f420430a15cfbb85498153387ab5ce5e25a5d629bd3163"
+        },
+        "source": {
+          "bytes": 10629,
+          "path": "lean/GeoLean/Wire/Scientific/Claims/ClaimTerms.lean",
+          "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+          "sha256": "sha256:1187e19a9383c3ed87e867eb5506f0ae4922bb83ecc5c2386acc8c21531e6d6e"
+        }
+      },
+      "GeoLean.Wire.Scientific.Claims.CoreAtoms": {
+        "object": {
+          "bytes": 4406376,
+          "name": "CoreAtoms.olean",
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/Claims/CoreAtoms.olean",
+          "sha256": "sha256:740c73d71eaecd7dc6f1babc7833116f92071399cead7a2c0d05dfbc10d8b90d"
+        },
+        "source": {
+          "bytes": 14502,
+          "path": "lean/GeoLean/Wire/Scientific/Claims/CoreAtoms.lean",
+          "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+          "sha256": "sha256:b2d87775cb1842ca2dc48d760a922bcc9c0faddad797df79dbb0d4f04b8bf2da"
+        }
+      },
+      "GeoLean.Wire.Scientific.Claims.PropositionElaboration": {
+        "object": {
+          "bytes": 2245792,
+          "name": "PropositionElaboration.olean",
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.olean",
+          "sha256": "sha256:4de99ad3e20bb9d4133d4ec56ead3e249e2e9334f1bb931fe7a051335cbf65fb"
+        },
+        "source": {
+          "bytes": 20457,
+          "path": "lean/GeoLean/Wire/Scientific/Claims/PropositionElaboration.lean",
+          "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+          "sha256": "sha256:acfa16c3540a16cbf8cbb1e524a278812fa41b44b95b6eb2ad30bfa3659f50ee"
+        }
+      },
+      "GeoLean.Wire.Scientific.TermWire": {
+        "object": {
+          "bytes": 6475496,
+          "name": "TermWire.olean",
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/TermWire.olean",
+          "sha256": "sha256:49c96d3dac369d33bc894d9662c5f9a1e13dfcf8d807442aa889ea5deaaaf4b1"
+        },
+        "source": {
+          "bytes": 12163,
+          "path": "lean/GeoLean/Wire/Scientific/TermWire.lean",
+          "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+          "sha256": "sha256:dd7f5c9a520e3df637a85bc2c216c4de2cbcb9dd02774a0ee314ba3206fca331"
+        }
+      },
+      "GeoLean.Wire.Scientific.Terms": {
+        "object": {
+          "bytes": 843784,
+          "name": "Terms.olean",
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/Terms.olean",
+          "sha256": "sha256:a735beb40477067d017783c9b63964df93c8b5b3d3c57bc18af1952a0951ca69"
+        },
+        "source": {
+          "bytes": 6328,
+          "path": "lean/GeoLean/Wire/Scientific/Terms.lean",
+          "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+          "sha256": "sha256:f550d3478f07f3820cf94376ad752c677bfe84f128595f4244a60adab3dccf04"
+        }
+      }
+    }
+  },
+  "consumer_task": "GEOLEAN-IN-W38-A04",
+  "depends_on": [
+    "GL-W38-A04-AUDIT",
+    "GL-W04-A01-HANDOFF"
+  ],
+  "exact_proposition_and_remaining_premises": {
+    "declaration_signatures": {
+      "GeoLean.Scientific.MeasureSource.canonicalDimension_exact": "GeoLean.Scientific.MeasureSource.canonicalDimension_exact : \u2200 {input : GeoLean.Wire.Value}\n  {result : GeoLean.Scientific.Dimensions.Exponents},\n  GeoLean.Scientific.MeasureSource.canonicalDimension? input = some result \u2194\n    \u2203 dimension,\n      input =\n          GeoLean.Wire.Value.array\n            (List.map GeoLean.Wire.Value.integer (GeoLean.Scientific.Dimensions.integerWire dimension)) \u2227\n        GeoLean.Scientific.Dimensions.integerWireBounded dimension \u2227\n          GeoLean.Scientific.Dimensions.embed dimension = result",
+      "GeoLean.Scientific.MeasureSource.canonicalDimension_source_unique": "GeoLean.Scientific.MeasureSource.canonicalDimension_source_unique : \u2200 {first second : GeoLean.Wire.Value}\n  {result : GeoLean.Scientific.Dimensions.Exponents},\n  GeoLean.Scientific.MeasureSource.canonicalDimension? first = some result \u2192\n    GeoLean.Scientific.MeasureSource.canonicalDimension? second = some result \u2192 first = second",
+      "GeoLean.Scientific.MeasureSource.integerDimension_exact": "GeoLean.Scientific.MeasureSource.integerDimension_exact : \u2200 {input : GeoLean.Wire.Value}\n  {dimension : GeoLean.Dimension},\n  GeoLean.Scientific.MeasureSource.dimension? input = some dimension \u2194\n    input =\n        GeoLean.Wire.Value.array\n          (List.map GeoLean.Wire.Value.integer (GeoLean.Scientific.Dimensions.integerWire dimension)) \u2227\n      GeoLean.Scientific.Dimensions.integerWireBounded dimension"
+    },
+    "recorded_outstanding_premises": [
+      "The installed consumer must select the same approved candidate and exact original declaration, contextual bindings and physical evidence. The 24 open matrix bindings are retained in the pinned matrix.",
+      "The upstream typed-symbol source handoff is historical. A current host-selected common candidate, original consumer request and matching installed trust and imports must be supplied before publishing this handoff.",
+      "Formal authority covers the exact bounded JSON adapter and scoped name resolution. Local proof requires the wire limits, original seven-axis shape and inclusive per-axis bounds. The 24 installed source, authority and context obligations remain open."
+    ]
+  },
+  "fixture_and_command": {
+    "audit": {
+      "command": "LEAN_PATH=OUTPUT plus the pinned Lake import path; lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/W38A04PackageAudit.olean OUTPUT/W38A04PackageAudit.lean",
+      "diagnostics": {
+        "bytes": 1659,
+        "name": "W38A04PackageAudit.log",
+        "sha256": "sha256:867a7814821d134a55d43e9af74f85fb40c2a6bf53c3bd4f92c2e5340fde2f36"
+      },
+      "exit_code": 0,
+      "proof_object": {
+        "bytes": 37960,
+        "name": "W38A04PackageAudit.olean",
+        "sha256": "sha256:202b95d392bc4097d93ec672f403860b4e42ce5388c3f6b0b35da24fb5b452e3"
+      }
+    },
+    "fixtures": {
+      "DeclarationRootMatrix": {
+        "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/DeclarationRootMatrix.olean tests/lean/accept/DeclarationRootMatrix.lean",
+        "diagnostics": {
+          "bytes": 81547,
+          "name": "DeclarationRootMatrix.log",
+          "sha256": "sha256:4c75cabc16c6addb5d8d2a2ad507f5a02b1891355001fe6b2fce52da5c643413"
+        },
+        "exit_code": 0,
+        "named_axioms": {},
+        "object": {
+          "bytes": 38520,
+          "name": "DeclarationRootMatrix.olean",
+          "sha256": "sha256:beacac3b2e993909545a158e1b565427bb704a933d337613820d284a23a6a0f8"
+        },
+        "proof_input": {
+          "bytes": 10413,
+          "path": "tests/lean/accept/DeclarationRootMatrix.lean",
+          "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+          "sha256": "sha256:a51e05abb3c3576ebb9beb8c568228fc859b35ee8171d9c63dcda397448e9c20"
+        }
+      },
+      "LegacyMeasureDimensionRange": {
+        "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/LegacyMeasureDimensionRange.olean tests/lean/accept/LegacyMeasureDimensionRange.lean",
+        "diagnostics": {
+          "bytes": 463,
+          "name": "LegacyMeasureDimensionRange.log",
+          "sha256": "sha256:3eff0623be01e235aa85e179ed34d825a8ec3e4bf04b4f47e130e12cdbbf8899"
+        },
+        "exit_code": 0,
+        "named_axioms": {
+          "GeoLean.LegacyMeasureDimensionRangeFixture.changed_canonical_axis_is_rejected": [
+            "propext"
+          ],
+          "GeoLean.LegacyMeasureDimensionRangeFixture.changed_legacy_axis_is_rejected": [],
+          "GeoLean.LegacyMeasureDimensionRangeFixture.changed_original_still_has_seven_integer_axes": []
+        },
+        "object": {
+          "bytes": 68744,
+          "name": "LegacyMeasureDimensionRange.olean",
+          "sha256": "sha256:272bde95ddb4deedad5a315e765d7bed750c790e420636e7acc730acac2e3a5f"
+        },
+        "proof_input": {
+          "bytes": 1142,
+          "path": "tests/lean/accept/LegacyMeasureDimensionRange.lean",
+          "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+          "sha256": "sha256:ee5193984e2c2a907b5c628587b3ac65150d76476104bc21e2619feeff93b21d"
+        }
+      },
+      "OriginalLegacyMeasureDimension": {
+        "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/OriginalLegacyMeasureDimension.olean tests/lean/accept/OriginalLegacyMeasureDimension.lean",
+        "diagnostics": {
+          "bytes": 381,
+          "name": "OriginalLegacyMeasureDimension.log",
+          "sha256": "sha256:d5cb441114ac938addf44a9279965b454f2eb8005fe5571beb091fbb0a905aec"
+        },
+        "exit_code": 0,
+        "named_axioms": {
+          "GeoLean.OriginalLegacyMeasureDimensionFixture.original_canonical_rational_axes": [
+            "propext"
+          ],
+          "GeoLean.OriginalLegacyMeasureDimensionFixture.original_legacy_byte_correspondence": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "object": {
+          "bytes": 81416,
+          "name": "OriginalLegacyMeasureDimension.olean",
+          "sha256": "sha256:3e66d0eeb937891d3c6c5a3c45139d7c8087e349b7ef86d6d84ffce692c665d7"
+        },
+        "proof_input": {
+          "bytes": 1471,
+          "path": "tests/lean/accept/OriginalLegacyMeasureDimension.lean",
+          "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+          "sha256": "sha256:60d14d4768a402b96cd33adea619d29725562b5a509e87a2b648ff7256217d0f"
+        }
+      }
+    }
+  },
+  "format": "geolean-scoped-consumer-candidate/1",
+  "geolean_source_revision_and_proof_input": {
+    "exact_AUDIT_records": [
+      {
+        "bytes": 9229,
+        "path": "release/formal-handoffs/GL-W38-A04/local-legacy-dimension-audit.json",
+        "record_commit": "6b6fbf6b6f574a59084ab188297cd31406101d4e",
+        "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+        "sha256": "sha256:831558641bf5db87ba9863256a5b5c327037e665279bf61ff15e01e75d2fa5e6"
+      }
+    ],
+    "named_audit_proof_source": "import GeoLean.Scientific.MeasureSource\nimport GeoLean.Scientific.UnitFEMMeanSource\nimport GeoLean.Wire.Scientific.Predicates.SamplingMeaning\n#check @GeoLean.Scientific.MeasureSource.canonicalDimension_exact\n#check @GeoLean.Scientific.MeasureSource.canonicalDimension_source_unique\n#check @GeoLean.Scientific.MeasureSource.integerDimension_exact\n#print axioms GeoLean.Scientific.MeasureSource.canonicalDimension_exact\n#print axioms GeoLean.Scientific.MeasureSource.canonicalDimension_source_unique\n#print axioms GeoLean.Scientific.MeasureSource.integerDimension_exact\n",
+    "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+    "upstream_handoff": {
+      "bytes": 20616,
+      "path": "release/formal-handoffs/GL-W04-A01/typed-symbol-handoff.json",
+      "record_commit": "c6cd97e7caee5926a4c7cdc4b1ecdad20c2dd20e",
+      "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+      "sha256": "sha256:e9514be68e477eeb487fa6fc9ecbf984314d157e8aaae9946252aea78ea8e85f"
+    }
+  },
+  "input_and_request_identity": {
+    "installed_consumer_request": null,
+    "local_originals": {
+      "axes.json": {
+        "bytes": 23,
+        "path": "tests/fixtures/legacy_measure_dimension/axes.json",
+        "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+        "sha256": "sha256:628a8ac71ec2fc84dcdac95d996b4aae7f705304b6de5ebe1edc131be376901f"
+      },
+      "out-of-range-axis.json": {
+        "bytes": 23,
+        "path": "tests/fixtures/legacy_measure_dimension/out-of-range-axis.json",
+        "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+        "sha256": "sha256:4794288968b385a48020290fcc0dc26f75516aa32ca5e7b3a576bb5880eba3ec"
+      }
+    },
+    "remaining_authorized_selection": [
+      "Resolve the 24 open installed declaration and consumer bindings recorded in the pinned declaration matrix.",
+      "Supply the matching host-selected candidate, independent original consumer request, approved context, trust and compiled imports."
+    ]
+  },
+  "known_limits": [
+    "Resolve the 24 open installed declaration and consumer bindings recorded in the pinned declaration matrix.",
+    "Supply the matching host-selected candidate, independent original consumer request, approved context, trust and compiled imports.",
+    "Observed replay is scoped to the fixed GeoLean inputs. Installed selection and corresponding domain evidence remain pending."
+  ],
+  "named_axiom_audit": {
+    "method": {
+      "GeoLean.Scientific.MeasureSource.canonicalDimension_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Scientific.MeasureSource.canonicalDimension_source_unique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Scientific.MeasureSource.integerDimension_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "tracked_fixture_declarations": {
+      "GeoLean.LegacyMeasureDimensionRangeFixture.changed_canonical_axis_is_rejected": [
+        "propext"
+      ],
+      "GeoLean.LegacyMeasureDimensionRangeFixture.changed_legacy_axis_is_rejected": [],
+      "GeoLean.LegacyMeasureDimensionRangeFixture.changed_original_still_has_seven_integer_axes": [],
+      "GeoLean.OriginalLegacyMeasureDimensionFixture.original_canonical_rational_axes": [
+        "propext"
+      ],
+      "GeoLean.OriginalLegacyMeasureDimensionFixture.original_legacy_byte_correspondence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "requirement_or_profile": {
+    "artifact": {
+      "geolean_source": "lean/GeoLean/Scientific",
+      "id": "GL-W38-A04",
+      "package": "PP01",
+      "proof_prerequisites": [
+        "GL-W04-A01"
+      ],
+      "proof_scope": "Prove the requested type, target, nonvacuity, unit, scale, time or transport denotation.",
+      "scicert_checks": [
+        "W38-A04"
+      ],
+      "scicert_task_inputs": []
+    },
+    "manifest": {
+      "bytes": 90486,
+      "path": "provenance/scicert-formal-task-handoffs.json",
+      "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+      "sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e"
+    },
+    "requirement": "A declaration-to-root matrix covers every admitted constructor and consumer, with checked adapters to the canonical rational-dimension, space, measure, PDE/law and target denotations. No enum, nominal reference or supplied target scalar substitutes for the corresponding semantic proof.",
+    "requirement_record": {
+      "bytes": 1601207,
+      "path": "provenance/scicert-plan/release/work-items.json",
+      "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+      "sha256": "sha256:62c59ac1bb1393c4a88ec29a2ef56cb65605a54496230e4b11f1a0b0f9a31850"
+    }
+  },
+  "status": "SCOPED_FORMAL_EVIDENCE_READY_HANDOFF_OPEN",
+  "task": "GL-W38-A04-HANDOFF"
+}
