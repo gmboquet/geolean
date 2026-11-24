@@ -34,6 +34,7 @@ import GeoLean.Validation.AssemblageSelectedOriginalStudyReport
 import GeoLean.Coupling.TimeGeology
 import GeoLean.Coupling.WaterCarbonPrefix
 import GeoLean.Flooding.R01.GroundwaterDirections
+import GeoLean.Oil.R01.ThermalCompositionalBalance
 import GeoLean.Foundation.FrozenE2EProducer
 import GeoLean.Proof.OneStrataUseGraph
 import GeoLean.OneStrata.R01.ProtectedProxyLossSource
@@ -43,6 +44,10 @@ import GeoLean.OneStrata.R01.ProtectedProxyLossSource
 #print axioms GeoLean.Flooding.R01.GroundwaterDirections.Checked.exact_gross_directions
 #print axioms GeoLean.Flooding.R01.GroundwaterDirections.Checked.conserves_realized_internal_transfer
 #print axioms GeoLean.Flooding.R01.GroundwaterDirections.CheckedOriginals.exact_source_documents
+#print axioms GeoLean.Oil.R01.ThermalCompositionalBalance.Packet.components_sum_to_moles
+#print axioms GeoLean.Oil.R01.ThermalCompositionalBalance.Window.component_residuals_sum
+#print axioms GeoLean.Oil.R01.ThermalCompositionalBalance.Window.energy_residuals_sum
+#print axioms GeoLean.Oil.R01.ThermalCompositionalBalance.Checked.exact_balance
 #print axioms GeoLean.Foundation.FrozenE2EProducer.Checked.same_selected_likelihood
 #print axioms GeoLean.Proof.OneStrataUseGraph.CheckedRoot.originals
 #print axioms GeoLean.Proof.OneStrataUseGraph.Results.adverse_anchor_preserved
