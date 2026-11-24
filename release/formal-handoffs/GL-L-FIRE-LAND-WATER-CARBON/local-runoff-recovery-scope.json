@@ -1,0 +1,31 @@
+{
+  "format": "geolean-local-postfire-runoff-recovery-scope/1",
+  "task": "GL-L-FIRE-LAND-WATER-CARBON-SCOPE",
+  "source": "lean/GeoLean/Coupling/PostfireRunoffRecovery.lean",
+  "module": "GeoLean.Coupling.PostfireRunoffRecovery",
+  "contract": {
+    "formal_task_manifest_sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e",
+    "inspected_scicert_revision": "51274a03983f88b11254809a3ab0818d6a668778",
+    "transfer_request": "scicert-postfire-transfer-request/1",
+    "protocol": "scicert-postfire-transfer-protocol/1",
+    "producer_output": "scicert-postfire-transfer-run/1",
+    "receiver_registration": "scicert-postfire-receiver-registration/1",
+    "receiver_input": "scicert-postfire-receiver-input/1",
+    "signed_issue_review": "scicert-postfire-forecast-issue-review/2",
+    "producer_contract_sha256": "sha256:436643d11c9a6b2f1a7617594bc528f597d26f4f73cb98d8c743de2b186e9fe8",
+    "receiver_contract_sha256": "sha256:b701d1ba22ce1553b25be93130436f11c798834b773cce97e4f6691b47445453",
+    "signed_issue_contract_sha256": "sha256:d7085d2ae73021c9d6ac4f8e31c9668d8adb9502ac0a21063f58f2c552145f28"
+  },
+  "obligation": {
+    "name": "GeoLean.Coupling.PostfireRunoffRecovery.Checked.receiving_budget",
+    "support": "Retain the original event, catchment, frame, epoch, signed issue coordinate, producer output, Flooding receiver registration and input, and forecast role. Use the chronologically ordered projection of the exact receiver slots after authenticating original bytes. Each recovery window follows the burn endpoint and has a positive duration and one exact m³ import row.",
+    "conservation": "The sum of receiver runoff imports equals the sum of source runoff exports. The combined residual from original source input, receiver amount, separate retained removal and signed storage change equals the sum of original local residuals.",
+    "local_controls": "A tolerance pass requires every local residual and the full horizon residual to be within the same prospectively selected tolerance. Opposite local residuals can sum to zero while individual decisions fail.",
+    "uncertainty": "With simultaneously applicable adopted amount enclosures, directed interval arithmetic encloses the local residual. An equal additive offset on input and signed storage cancels only under that shared offset premise."
+  },
+  "remaining": [
+    "Authenticate the actual wildfire case event, clock, original producer forecast, receiver input and prospective tolerance and map their exact bytes to the typed projection.",
+    "Establish physical runoff accounting including distinct retained removals, signed storage and error enclosures. Obtain genuine receiver execution, observations and adopted scientific support.",
+    "Other endpoint imports, burn carbon, field attribution, recovery feedback and both installed upstream handoffs require their own compatible original evidence."
+  ]
+}
