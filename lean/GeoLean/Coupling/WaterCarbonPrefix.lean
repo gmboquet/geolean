@@ -109,6 +109,44 @@ theorem receiver_prefix_affine (weights : Weights Donor Receiver) (width : Fin w
   intro time _
   ring
 
+/-- The nominal and response enclosures propagate through the same shared
+amplitude on each receiver prefix. Both enclosures use the selected support. -/
+theorem Checked.receiver_shared_prefix_error (checked : Checked selected submitted weights width)
+    (cut : Fin (windows + 1)) (receiver : Receiver)
+    (nominal response : Fin windows → Donor → ℚ)
+    (nominalReference responseReference nominalRadius responseRadius : Fin windows → ℚ)
+    (amplitude : ℚ)
+    (nominalEnclosed : ∀ time donor, 0 < weights.overlap receiver donor →
+      |nominal time donor - nominalReference time| ≤ nominalRadius time)
+    (responseEnclosed : ∀ time donor, 0 < weights.overlap receiver donor →
+      |response time donor - responseReference time| ≤ responseRadius time) :
+    |prefixIntegral width cut (fun time => weights.remap
+        (fun donor => nominal time donor + amplitude * response time donor) receiver) -
+      (prefixIntegral width cut nominalReference + amplitude * prefixIntegral width cut responseReference)| ≤
+      prefixIntegral width cut nominalRadius + |amplitude| * prefixIntegral width cut responseRadius := by
+  let nominalError := prefixIntegral width cut (fun time => weights.remap (nominal time) receiver) -
+    prefixIntegral width cut nominalReference
+  let responseError := prefixIntegral width cut (fun time => weights.remap (response time) receiver) -
+    prefixIntegral width cut responseReference
+  rw [receiver_prefix_affine]
+  have combine :
+      prefixIntegral width cut (fun time => weights.remap (nominal time) receiver) +
+          amplitude * prefixIntegral width cut (fun time => weights.remap (response time) receiver) -
+        (prefixIntegral width cut nominalReference + amplitude * prefixIntegral width cut responseReference) =
+      nominalError + amplitude * responseError := by
+    dsimp [nominalError, responseError]
+    ring
+  rw [combine]
+  calc
+    |nominalError + amplitude * responseError| ≤ |nominalError| + |amplitude * responseError| :=
+      abs_add_le _ _
+    _ = |nominalError| + |amplitude| * |responseError| := by rw [abs_mul]
+    _ ≤ _ := add_le_add
+      (checked.receiver_prefix_error cut receiver nominal nominalReference nominalRadius nominalEnclosed)
+      (mul_le_mul_of_nonneg_left
+        (checked.receiver_prefix_error cut receiver response responseReference responseRadius responseEnclosed)
+        (abs_nonneg amplitude))
+
 #print axioms check_accepts
 #print axioms Checked.conserves_signed_prefix
 #print axioms Checked.receiver_prefix_error
