@@ -1,0 +1,47 @@
+{
+  "checked_decoder_source": {
+    "bytes": 8577,
+    "path": "lean/GeoLean/Wire/Graph/EnvelopeCodec.lean",
+    "revision": "5d802558bea8f0ce5164db9a98fed81f14659a33",
+    "sha256": "sha256:81e31542e23bfbc21a47df0db5b48e005e2b8248023b7652320508aae9596542"
+  },
+  "continued_work": "The later named vector and tensor closure extends the local source scope using the same pinned statement and graph framework.",
+  "current_scoped_audit": {
+    "bytes": 167895,
+    "path": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+    "revision": "fc10df720f83913cf62994d4b3e88472345de16c",
+    "sha256": "sha256:46d35b61bad0e14c5fc21a50424c127537d1fb2a2514855894b0f8e49891d9b5"
+  },
+  "depends_on": [],
+  "fixture": {
+    "bytes": 5317,
+    "path": "tests/lean/accept/StatementSyntaxFuel.lean",
+    "revision": "cf9aee4d1e7b981a30974894cec7045af6e20639",
+    "sha256": "sha256:7965c4958cea64b067f14e5e4246760a042c413bd3b674ef7c9f267ea3aef4a8"
+  },
+  "format": "geolean-w38-proposition-source-scope/1",
+  "initial_source_record": {
+    "bytes": 1448,
+    "path": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+    "revision": "5d802558bea8f0ce5164db9a98fed81f14659a33",
+    "sha256": "sha256:2f935a32a3ee46e4ab539fb1a1b0c9423c2cfbab26776b11d3f841ab82d604f0"
+  },
+  "obligation": "Tie decoder success to the exact extracted value, its original encoding, and validity. For registered propositions and statements, prove the exact fuel threshold and retain the selected source statement and context under typed graph resolution.",
+  "owning_logical_module": "lean/GeoLean/Wire/Scientific/Claims/ClaimCompleteness.lean",
+  "proof_targets": [
+    "GeoLean.Wire.Graph.checkedDecode_exact",
+    "GeoLean.Scientific.Claims.decodeProposition_exact",
+    "GeoLean.Scientific.Claims.decodeStatement_exact",
+    "GeoLean.Scientific.Claims.readStatement_exact"
+  ],
+  "remaining": "The complete constructor and empirical interpretation obligations, compatible W04 selection for installed evidence and independent qualification remain governed by the W38 handoff.",
+  "scoped_consumer_record": {
+    "bytes": 35969,
+    "path": "release/formal-handoffs/GL-W38-A01/local-consumer-candidate.json",
+    "revision": "657f786a977e8475215aaaa29d664f3c527bc011",
+    "sha256": "sha256:f0b80be3235d53ccc9fdd30507b19cf9e9b981bc576edd01d95ce27a40581111"
+  },
+  "status": "selected_exact_original_proposition_and_typed_statement",
+  "task": "GL-W38-A01-SCOPE",
+  "wire_contract": "Selected original 0.2 statement envelope, complete context and proposition with strict syntax fuel."
+}
