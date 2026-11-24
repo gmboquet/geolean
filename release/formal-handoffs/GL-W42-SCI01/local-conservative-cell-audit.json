@@ -1,0 +1,527 @@
+{
+  "candidate_revision": "b041eda4340b0420ebc882bc1530f8bcb68090d4",
+  "depends_on": [
+    "GL-W42-SCI01-REPLAY-POSITIVE",
+    "GL-W42-SCI01-REPLAY-NEGATIVE"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "handoff_status": {
+    "depends_on": [
+      "GL-W42-SCI01-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W38-A01-HANDOFF"
+    ],
+    "missing": [
+      "Exact installed source and receiver trial originals, independent domain geometry, and candidate quantities.",
+      "Physical local reconstruction, boundary flux and actual evolving-grid scope.",
+      "Upstream GL-W41-A01 and GL-W38-A01 candidate handoffs."
+    ],
+    "procedure": "Bind exact installed grid and endpoint observations to the actual local volume and receiver mean proof, with separate physical and field bounds.",
+    "status": "open_candidate_correspondence",
+    "task": "GL-W42-SCI01-HANDOFF"
+  },
+  "named_axiom_audit": {
+    "allowed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fixtures": {
+      "GeoLean.ConservativeCellTransferFixture.derived_receiver_field_has_exact_cell_means": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConservativeCellTransferFixture.foreign_donor_identity_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConservativeCellTransferFixture.middle_receiver_uses_independent_local_donor_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConservativeCellTransferFixture.original_field_integrates_on_middle_receiver": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConservativeCellTransferFixture.original_geometry_and_donor_admitted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConservativeCellTransferFixture.overlapping_source_cells_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConservativeCellTransferFixture.receiver_real_integral_preserved": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConservativeCellTransferFixture.reordered_donor_values_refused_at_original_identity": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConservativeCellTransferFixture.same_total_forged_means_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ConservativeCellTransferFixture.uncovered_original_donor_volume_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "source": {
+      "GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.check_accepts": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.conserves_real_integral": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.matchesReceiver_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.receiver_integrates_donor": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.ConservativeCellTransfer.Grid.disjoint_domains": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.ConservativeCellTransfer.Grid.integral_piecewiseConstant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.ConservativeCellTransfer.Interval.overlap_is_measure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.ConservativeCellTransfer.Interval.width_is_measure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.ConservativeCellTransfer.Weights.remap_conserves_integral": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.ConservativeCellTransfer.Weights.remap_local_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.FEM.ConservativeCellTransfer.Weights.remap_nonnegative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "observed_fixture": {
+    "checked_result": {
+      "middle_actual_restricted_donor_integral": "4/1",
+      "middle_certified_local_radius": "2/1",
+      "middle_independent_local_target": "4/1",
+      "middle_receiver_index": 1,
+      "overlap_by_receiver_and_donor": [
+        [
+          "1/2",
+          "0/1"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ],
+        [
+          "0/1",
+          "1/2"
+        ]
+      ],
+      "preserved_real_integral": "8/1",
+      "receiver_cell_widths": [
+        "1/2",
+        "1/1",
+        "1/2"
+      ],
+      "receiver_means": [
+        "2/1",
+        "4/1",
+        "6/1"
+      ]
+    },
+    "controls": [
+      {
+        "application": "change_only_submitted_field_identity",
+        "changed": "foreign-donor-field",
+        "changed_field": "selection.original_field.role",
+        "changed_selection_sha256": "sha256:210008144e644684da86afae8af183dac197e41f4da331e10228c8a57c0a9eed",
+        "observed_result": "checker_refused_foreign_field_source",
+        "original": "original-piecewise-donor-field",
+        "proof": "GeoLean.ConservativeCellTransferFixture.foreign_donor_identity_refused"
+      },
+      {
+        "application": "change_only_submitted_field_values",
+        "changed": [
+          "6/1",
+          "2/1"
+        ],
+        "changed_field": "selection.values",
+        "changed_selection_sha256": "sha256:c7110af486f684a523060a53bf3014abb26990bc6481bc266ed7d27c496b4446",
+        "observed_result": "checker_refused_reordered_original_values",
+        "original": [
+          "2/1",
+          "6/1"
+        ],
+        "proof": "GeoLean.ConservativeCellTransferFixture.reordered_donor_values_refused_at_original_identity"
+      },
+      {
+        "application": "change_selected_and_submitted_donor_geometry",
+        "changed": "5/4",
+        "changed_field": "selection.donor.cells.0.1",
+        "changed_selection_sha256": "sha256:8a79bb650fd03b0845a05584724edcbc1117c6f65405b8ca79d7709c9c6781f6",
+        "observed_result": "checker_refused_overlapping_selected_donor_cells",
+        "original": "1/1",
+        "proof": "GeoLean.ConservativeCellTransferFixture.overlapping_source_cells_refused"
+      },
+      {
+        "application": "change_selected_and_submitted_receiver_geometry",
+        "changed": "7/4",
+        "changed_field": "selection.receiver.cells.2.1",
+        "changed_selection_sha256": "sha256:3c554c6136350d129b041ed7ede0419e2586f0ba81873152d85a5751df41a2b8",
+        "observed_result": "checker_refused_uncovered_donor_support",
+        "original": "2/1",
+        "proof": "GeoLean.ConservativeCellTransferFixture.uncovered_original_donor_volume_refused"
+      },
+      {
+        "application": "change_only_delivered_receiver_means",
+        "changed": [
+          "4/1",
+          "4/1",
+          "4/1"
+        ],
+        "changed_field": "delivered_means",
+        "changed_selection_sha256": "sha256:d035d3e0aecb88ba9b8e8b3114eae0d63c644c8fb2fd8b9a68ccff8b3eedc58f",
+        "observed_result": "matcher_refused_changed_local_means_with_same_integral",
+        "original": [
+          "2/1",
+          "4/1",
+          "6/1"
+        ],
+        "proof": "GeoLean.ConservativeCellTransferFixture.same_total_forged_means_refused"
+      }
+    ],
+    "original_projection_sha256": "sha256:1c116937678da846beda22a005bc504a621ab52b88f2e5c8048e364424768220"
+  },
+  "readiness": {
+    "path": "release/formal-handoffs/GL-W42-SCI01/local-conservative-cell-readiness.json",
+    "revision": "b2bd3ed27c1a572bbd3db93c6c834f0c6616c1da",
+    "sha256": "sha256:b20051dd718553f6b89a2b2402e4b589ccf70dbfd5ca8955c2b9f1a4216fa191",
+    "task": "GL-W42-SCI01-READY"
+  },
+  "remaining_premises": [
+    "The fixture uses typed source roles for the exact static one-dimensional donor and receiver grids. Installed qualification needs independently approved original domains and fields, selected receiver trial outputs, and candidate-compatible W41-A01 and W38-A01 inputs.",
+    "Boundary exchanges, evolving geometry and local physical reconstruction error require separate evidence for the installed case."
+  ],
+  "replays": {
+    "negative": {
+      "path": "release/formal-handoffs/GL-W42-SCI01/local-conservative-cell-replay-negative.json",
+      "revision": "9d90169d15b167f8346a2570aa640ead4020fe13",
+      "sha256": "sha256:820f572783dac0eeb5faaf6c3789966c4b3f70ad1a93d069580d029227cb6711",
+      "task": "GL-W42-SCI01-REPLAY-NEGATIVE"
+    },
+    "positive": {
+      "path": "release/formal-handoffs/GL-W42-SCI01/local-conservative-cell-replay-positive.json",
+      "revision": "41b2ff77c09dc6bfbfa96826d2825dada740357c",
+      "sha256": "sha256:7779d331b7324ee5d910e891562bd927bddb8fa3ab7a9637d9625345cde0719b",
+      "task": "GL-W42-SCI01-REPLAY-POSITIVE"
+    }
+  },
+  "retained_scope_and_implementation": {
+    "path": "release/formal-handoffs/GL-W42-SCI01/local-conservative-cell-transfer.json",
+    "revision": "ad7f208d74c24fcbf590d775c113c48867ef5110",
+    "sha256": "sha256:ecb08f5006c5d805c38fa0531b9bf295487a2f6a26c09c5dc0b97aa7e2b9496d"
+  },
+  "scope": {
+    "conclusion": "The remap preserves nonnegative means and the entire real integral. On each actual receiver cell, its measure times the checked exact mean equals the restricted integral of the original donor field. Local error follows from the independent contributing-donor premises.",
+    "contract": "geolean-conservative-cell-transfer/1",
+    "kernel_signatures": {
+      "GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.check_accepts": "GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.check_accepts\n  {selected submitted : GeoLean.FEM.ConservativeCellTransfer.Selection} :\n  (GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.check selected submitted).isSome = true ↔\n    submitted = selected ∧ selected.Valid",
+      "GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.conserves_real_integral": "GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.conserves_real_integral\n  {selected submitted : GeoLean.FEM.ConservativeCellTransfer.Selection}\n  (checked : GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer selected submitted) :\n  ∫ (point : ℝ), selected.receiver.piecewiseConstant (fun cell => ↑(checked.remap cell)) point =\n    ∫ (point : ℝ), selected.donor.piecewiseConstant (fun cell => ↑(checked.donorValue cell)) point",
+      "GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.matchesReceiver_exact": "GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.matchesReceiver_exact\n  {selected submitted : GeoLean.FEM.ConservativeCellTransfer.Selection}\n  (checked : GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer selected submitted) (reported : List ℚ) :\n  checked.matchesReceiver reported = true ↔ reported = List.ofFn checked.remap",
+      "GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.receiver_integrates_donor": "GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.receiver_integrates_donor\n  {selected submitted : GeoLean.FEM.ConservativeCellTransfer.Selection}\n  (checked : GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer selected submitted)\n  (receiver : Fin selected.receiver.cells.length) :\n  ∫ (point : ℝ) in (selected.receiver.cell receiver).domain,\n      selected.donor.piecewiseConstant (fun cell => ↑(checked.donorValue cell)) point =\n    MeasureTheory.volume.real (selected.receiver.cell receiver).domain * ↑(checked.remap receiver)",
+      "GeoLean.FEM.ConservativeCellTransfer.Grid.disjoint_domains": "GeoLean.FEM.ConservativeCellTransfer.Grid.disjoint_domains (grid : GeoLean.FEM.ConservativeCellTransfer.Grid)\n  (ordered : grid.Ordered) : Pairwise fun first second => Disjoint (grid.cell first).domain (grid.cell second).domain",
+      "GeoLean.FEM.ConservativeCellTransfer.Grid.integral_piecewiseConstant": "GeoLean.FEM.ConservativeCellTransfer.Grid.integral_piecewiseConstant (grid : GeoLean.FEM.ConservativeCellTransfer.Grid)\n  (values : Fin grid.cells.length → ℝ) :\n  ∫ (point : ℝ), grid.piecewiseConstant values point =\n    ∑ cell, MeasureTheory.volume.real (grid.cell cell).domain * values cell",
+      "GeoLean.FEM.ConservativeCellTransfer.Interval.overlap_is_measure": "GeoLean.FEM.ConservativeCellTransfer.Interval.overlap_is_measure\n  (receiver donor : GeoLean.FEM.ConservativeCellTransfer.Interval) :\n  MeasureTheory.volume.real (receiver.domain ∩ donor.domain) = ↑(receiver.overlapWidth donor)",
+      "GeoLean.FEM.ConservativeCellTransfer.Interval.width_is_measure": "GeoLean.FEM.ConservativeCellTransfer.Interval.width_is_measure\n  (interval : GeoLean.FEM.ConservativeCellTransfer.Interval) (ordered : interval.lower ≤ interval.upper) :\n  MeasureTheory.volume.real interval.domain = ↑interval.width",
+      "GeoLean.FEM.ConservativeCellTransfer.Weights.remap_conserves_integral": "GeoLean.FEM.ConservativeCellTransfer.Weights.remap_conserves_integral.{u_1, u_2} {Source : Type u_1}\n  {Destination : Type u_2} [Fintype Source] [Fintype Destination]\n  (weights : GeoLean.FEM.ConservativeCellTransfer.Weights Source Destination)\n  (balanced : GeoLean.FEM.ConservativeCellTransfer.Balanced weights) (field : Source → ℚ) :\n  ∑ receiver, weights.destinationVolume receiver * weights.remap field receiver =\n    ∑ donor, weights.sourceVolume donor * field donor",
+      "GeoLean.FEM.ConservativeCellTransfer.Weights.remap_local_error": "GeoLean.FEM.ConservativeCellTransfer.Weights.remap_local_error.{u_1, u_2} {Source : Type u_1} {Destination : Type u_2}\n  [Fintype Source] [Fintype Destination] (weights : GeoLean.FEM.ConservativeCellTransfer.Weights Source Destination)\n  (balanced : GeoLean.FEM.ConservativeCellTransfer.Balanced weights) (field : Source → ℚ) (receiver : Destination)\n  (target radius : ℚ)\n  (localBounds : ∀ (donor : Source), 0 < weights.overlap receiver donor → |field donor - target| ≤ radius) :\n  |weights.remap field receiver - target| ≤ radius",
+      "GeoLean.FEM.ConservativeCellTransfer.Weights.remap_nonnegative": "GeoLean.FEM.ConservativeCellTransfer.Weights.remap_nonnegative.{u_1, u_2} {Source : Type u_1} {Destination : Type u_2}\n  [Fintype Source] [Fintype Destination] (weights : GeoLean.FEM.ConservativeCellTransfer.Weights Source Destination)\n  (balanced : GeoLean.FEM.ConservativeCellTransfer.Balanced weights) (field : Source → ℚ)\n  (nonnegative : ∀ (donor : Source), 0 ≤ field donor) (receiver : Destination) : 0 ≤ weights.remap field receiver"
+    },
+    "premises": "The selected original donor and receiver grids use positive widths, ordered half-open cells and balanced exact overlaps. The input role, original field, order and delivered receiver means match the selected typed originals. A local target bound requires an independent interval for each donor with positive overlap."
+  },
+  "source_audit": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 --root=\"$AUDIT_OUTPUT\" -o \"$AUDIT_OUTPUT/ConservativeTransferSource.olean\" \"$AUDIT_OUTPUT/ConservativeTransferSource.lean\"",
+    "diagnostic_sha256": "sha256:9bcfe90a0438eb71c15ac193136b7c6d0964c427565b2ea198368aa0a3df81a4",
+    "exit_code": 0,
+    "object_sha256": "sha256:a47255488a7efc15a11000386f28d2a78a41e74cf7dcb7f86cf33f43ec2becf5",
+    "source": "import GeoLean.FEM.ConservativeCellTransfer\n\n#check GeoLean.FEM.ConservativeCellTransfer.Weights.remap_conserves_integral\n#check GeoLean.FEM.ConservativeCellTransfer.Weights.remap_nonnegative\n#check GeoLean.FEM.ConservativeCellTransfer.Weights.remap_local_error\n#check GeoLean.FEM.ConservativeCellTransfer.Interval.width_is_measure\n#check GeoLean.FEM.ConservativeCellTransfer.Interval.overlap_is_measure\n#check GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.check_accepts\n#check GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.matchesReceiver_exact\n#check GeoLean.FEM.ConservativeCellTransfer.Grid.disjoint_domains\n#check GeoLean.FEM.ConservativeCellTransfer.Grid.integral_piecewiseConstant\n#check GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.conserves_real_integral\n#check GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.receiver_integrates_donor\n\n#print axioms GeoLean.FEM.ConservativeCellTransfer.Weights.remap_conserves_integral\n#print axioms GeoLean.FEM.ConservativeCellTransfer.Weights.remap_nonnegative\n#print axioms GeoLean.FEM.ConservativeCellTransfer.Weights.remap_local_error\n#print axioms GeoLean.FEM.ConservativeCellTransfer.Interval.width_is_measure\n#print axioms GeoLean.FEM.ConservativeCellTransfer.Interval.overlap_is_measure\n#print axioms GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.check_accepts\n#print axioms GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.matchesReceiver_exact\n#print axioms GeoLean.FEM.ConservativeCellTransfer.Grid.disjoint_domains\n#print axioms GeoLean.FEM.ConservativeCellTransfer.Grid.integral_piecewiseConstant\n#print axioms GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.conserves_real_integral\n#print axioms GeoLean.FEM.ConservativeCellTransfer.CheckedTransfer.receiver_integrates_donor\n",
+    "source_sha256": "sha256:37f9d4dd7b51cad6958cef13bfb30c83695310a6e475d7bcb01b086ecae82fbb"
+  },
+  "status": "audited_scoped_standalone",
+  "task": "GL-W42-SCI01-AUDIT",
+  "upstream_replay_audits": {
+    "GL-W38-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "revision": "fc10df720f83913cf62994d4b3e88472345de16c",
+        "sha256": "sha256:46d35b61bad0e14c5fc21a50424c127537d1fb2a2514855894b0f8e49891d9b5"
+      },
+      "named_declarations": 8,
+      "section": "scoped_audit",
+      "signature_source": {
+        "path": "tests/lean/accept/StatementFuelSignatures.lean",
+        "revision": "7858512706c3ed9e0815e8253f28a8ee5c7a734e",
+        "sha256": "sha256:b213e8a190735e9f7275b3f8385b359b8e27defc6c6adffd8ab909f610bb7151"
+      },
+      "verified_replays": {
+        "negative": {
+          "fixture_sha256": "sha256:7965c4958cea64b067f14e5e4246760a042c413bd3b674ef7c9f267ea3aef4a8",
+          "object_sha256": "sha256:0d37d611e045d1debddb39c8a54818f1adc4c523abaf40d8b49a000d7bae2fc7",
+          "observed": {
+            "insufficient_byte_limit": 128,
+            "insufficient_fuel": 3,
+            "outcome": "Refused all six negative cases in the source-bound candidate."
+          },
+          "source_revision": "cf9aee4d1e7b981a30974894cec7045af6e20639"
+        },
+        "positive": {
+          "fixture_sha256": "sha256:7965c4958cea64b067f14e5e4246760a042c413bd3b674ef7c9f267ea3aef4a8",
+          "object_sha256": "sha256:0d37d611e045d1debddb39c8a54818f1adc4c523abaf40d8b49a000d7bae2fc7",
+          "observed": {
+            "accepted_fuel": 4,
+            "outcome": "Accepted original bytes, logical elaboration and exact reference.",
+            "syntax_height": 3
+          },
+          "source_revision": "cf9aee4d1e7b981a30974894cec7045af6e20639"
+        }
+      }
+    },
+    "GL-W41-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-audit.json",
+        "revision": "216744929486f546c28d4aea7f999ac2d006d16f",
+        "sha256": "sha256:12236c8d0f1de10102b991e01c1ff1ec83b5d60d49e9736a187ea861950a90df"
+      },
+      "named_declarations": 7,
+      "scoped_proposition": "GeoLean.General.SolverCertificate.encloses_requested_original_solution",
+      "verified_replays": {
+        "negative": {
+          "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-replay-negative.json",
+          "revision": "4508871bc208a7208b6e73ec2f7f08718b0ac582",
+          "sha256": "sha256:70552b73e746d32d37251edca070d8369cad1ffe43f4ce0d420fc694c7fb6bdd",
+          "task": "GL-W41-A01-REPLAY-NEGATIVE"
+        },
+        "positive": {
+          "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-replay-positive.json",
+          "revision": "98b65606ab69cf7fbbff05d351921218925ed0e2",
+          "sha256": "sha256:37fc6e08d9391668ebb80a35fabb00792ae34b25d6f12db47f827a973e63647b",
+          "task": "GL-W41-A01-REPLAY-POSITIVE"
+        }
+      }
+    }
+  },
+  "verified_imports": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 --root=\"$AUDIT_OUTPUT\" \"$AUDIT_OUTPUT/ConservativeTransferImports.lean\"",
+    "counts": {
+      "candidate_modules": 11,
+      "candidate_parts": 11,
+      "package_modules": 3236,
+      "package_parts": 3236,
+      "toolchain_modules": 1732,
+      "toolchain_parts": 6928
+    },
+    "enumeration_source": "import GeoLean.FEM.ConservativeCellTransfer\n\nopen Lean Elab Command in\nrun_cmd do\n  for moduleName in (← getEnv).allImportedModuleNames do\n    let path ← findOLean moduleName\n    liftIO <| IO.println s!\"IMPORT\\t{moduleName}\\t{path}\"\n",
+    "enumeration_source_sha256": "sha256:ea5225bf4a26301ae2340173f9c70e05a12ede0c5be62b68797c13a8942570c6",
+    "environment": {
+      "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "lake_manifest_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "package_overrides_sha256": "sha256:05b26489d99c6844bd4b2e38e7cdc3b6eec2bc06104a0099be6302d6f398bd4e",
+      "verified_bundle": {
+        "entries": 46422,
+        "file_bytes": 4866252655,
+        "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+        "passed": true
+      }
+    },
+    "identity_recipe": "Hash the actual resolved main olean and available server, private and IR parts. Normalize the paths under the selected candidate or pinned bundle, sort by module then file and hash compact ASCII JSON with sorted object keys.",
+    "inventory_sha256": "sha256:6f6d55db6ce8a353223b14ed9805e3b3ce6d47de6c9705596481b48d4b3017fe",
+    "modules": 4979,
+    "object_parts": 10175,
+    "owned_main_objects": {
+      "GeoLean.Analysis": {
+        "path": ".lake/build/lib/lean/GeoLean/Analysis.olean",
+        "sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af"
+      },
+      "GeoLean.FEM.CoerciveProblem": {
+        "path": ".lake/build/lib/lean/GeoLean/FEM/CoerciveProblem.olean",
+        "sha256": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086"
+      },
+      "GeoLean.FEM.ConservativeCellTransfer": {
+        "path": ".lake/build/lib/lean/GeoLean/FEM/ConservativeCellTransfer.olean",
+        "sha256": "sha256:f8b1cac30632bdea242f4fdd56654d7b59fe93b411281b778d33781b77512a65"
+      },
+      "GeoLean.Foundation.LaxMilgram": {
+        "path": ".lake/build/lib/lean/GeoLean/Foundation/LaxMilgram.olean",
+        "sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4"
+      },
+      "GeoLean.General.PhysicalChart": {
+        "path": ".lake/build/lib/lean/GeoLean/General/PhysicalChart.olean",
+        "sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95"
+      },
+      "GeoLean.General.ScientificTypes": {
+        "path": ".lake/build/lib/lean/GeoLean/General/ScientificTypes.olean",
+        "sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23"
+      },
+      "GeoLean.Scientific.Dimensions": {
+        "path": ".lake/build/lib/lean/GeoLean/Scientific/Dimensions.olean",
+        "sha256": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229"
+      },
+      "GeoLean.Scientific.Measures": {
+        "path": ".lake/build/lib/lean/GeoLean/Scientific/Measures.olean",
+        "sha256": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697"
+      },
+      "GeoLean.Scientific.UnitScales": {
+        "path": ".lake/build/lib/lean/GeoLean/Scientific/UnitScales.olean",
+        "sha256": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d"
+      },
+      "GeoLean.Scientific.VariationalTransport": {
+        "path": ".lake/build/lib/lean/GeoLean/Scientific/VariationalTransport.olean",
+        "sha256": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349"
+      },
+      "GeoLean.Units": {
+        "path": ".lake/build/lib/lean/GeoLean/Units.olean",
+        "sha256": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570"
+      }
+    },
+    "unmatched_bundle_objects": 0
+  },
+  "verified_reused_dependencies": {
+    "excluded_prior_leaf": "GeoLean.FEM.FiniteVolumeTransport",
+    "prior_audit": {
+      "path": "release/formal-handoffs/GL-W42-PIL01/local-finite-volume-audit.json",
+      "revision": "191f33f17fefe26e73c216be0fc05ff8d33f045e",
+      "sha256": "sha256:46a2cd951a4435c80164a9948dddc8abc870f3f362b7217281b56e662729ac16"
+    },
+    "prior_positive_replay": {
+      "path": "release/formal-handoffs/GL-W42-PIL01/local-finite-volume-replay-positive.json",
+      "revision": "7da8308c47b7a069633d37b499daa21d12756b20",
+      "sha256": "sha256:84d566888bc2f585388e6fa9447bced0a4075e252740763506df486730d63e73"
+    },
+    "verified_module_count": 10
+  }
+}
