@@ -1,0 +1,142 @@
+{
+  "boundary": "Finite test roster with continuous moment-law proof premises. Use independently adopted physical histories and warrant evidence for candidate binding.",
+  "depends_on": [
+    "GL-W45-SCI02-SCOPE"
+  ],
+  "derivation": "Add each of the six warranted radii once to that branch\u2019s exact dual upper bound. Take the maximum over all registered histories and priors, with each branch retained.",
+  "expected_guards": [
+    "acceptsFamily",
+    "baselineMatchesOriginals"
+  ],
+  "family_upper": "-27/40",
+  "fixture": {
+    "canonical_inventory_sha256": "sha256:34a8c56bbcdd80c3ff33c85e5fc0b93b4da9450defa1efa1fc7e6fc34d05cc11",
+    "companion_originals_also_committed_by_inventory": [
+      "members/accelerated-history/candidate.json",
+      "members/accelerated-history/cell.json",
+      "members/accelerated-history/early-prior/atom.json",
+      "members/accelerated-history/early-prior/execution.json",
+      "members/accelerated-history/late-prior/atom.json",
+      "members/accelerated-history/late-prior/execution.json",
+      "members/baseline-history/candidate.json",
+      "members/baseline-history/cell.json",
+      "members/baseline-history/center-prior/atom.json",
+      "members/baseline-history/center-prior/execution.json"
+    ],
+    "count": 45,
+    "included_paths": [
+      "members/accelerated-history/candidate.json",
+      "members/accelerated-history/cell.json",
+      "members/accelerated-history/early-prior/approximation-warrant.json",
+      "members/accelerated-history/early-prior/atom.json",
+      "members/accelerated-history/early-prior/boundary-warrant.json",
+      "members/accelerated-history/early-prior/coupling-warrant.json",
+      "members/accelerated-history/early-prior/discrepancy-warrant.json",
+      "members/accelerated-history/early-prior/execution.json",
+      "members/accelerated-history/early-prior/forcing-warrant.json",
+      "members/accelerated-history/early-prior/law.json",
+      "members/accelerated-history/early-prior/report.json",
+      "members/accelerated-history/early-prior/request.json",
+      "members/accelerated-history/early-prior/solver-warrant.json",
+      "members/accelerated-history/early-prior/witness.json",
+      "members/accelerated-history/late-prior/approximation-warrant.json",
+      "members/accelerated-history/late-prior/atom.json",
+      "members/accelerated-history/late-prior/boundary-warrant.json",
+      "members/accelerated-history/late-prior/coupling-warrant.json",
+      "members/accelerated-history/late-prior/discrepancy-warrant.json",
+      "members/accelerated-history/late-prior/execution.json",
+      "members/accelerated-history/late-prior/forcing-warrant.json",
+      "members/accelerated-history/late-prior/law.json",
+      "members/accelerated-history/late-prior/report.json",
+      "members/accelerated-history/late-prior/request.json",
+      "members/accelerated-history/late-prior/solver-warrant.json",
+      "members/accelerated-history/late-prior/witness.json",
+      "members/accelerated-history/model.json",
+      "members/baseline-history/candidate.json",
+      "members/baseline-history/cell.json",
+      "members/baseline-history/center-prior/approximation-warrant.json",
+      "members/baseline-history/center-prior/atom.json",
+      "members/baseline-history/center-prior/boundary-warrant.json",
+      "members/baseline-history/center-prior/coupling-warrant.json",
+      "members/baseline-history/center-prior/discrepancy-warrant.json",
+      "members/baseline-history/center-prior/execution.json",
+      "members/baseline-history/center-prior/forcing-warrant.json",
+      "members/baseline-history/center-prior/law.json",
+      "members/baseline-history/center-prior/report.json",
+      "members/baseline-history/center-prior/request.json",
+      "members/baseline-history/center-prior/solver-warrant.json",
+      "members/baseline-history/center-prior/witness.json",
+      "members/baseline-history/model.json",
+      "report.json",
+      "request.json",
+      "target.json"
+    ],
+    "input_revision": "9f103dc83b1a317864d62c1eaba55a70158e6c5b",
+    "input_root": "tests/fixtures/family_history_transport",
+    "inventory_source": {
+      "path": "release/formal-handoffs/GL-W45-SCI02/local-competing-history-readiness.json",
+      "revision": "2dd63823542888def5b40b9aeea4b67332fb1a25",
+      "sha256": "sha256:0479781bb06abe10e3ff392f525358cebc157675fb2752b189d2ae2edc839f12",
+      "task": "GL-W45-SCI02-READY"
+    }
+  },
+  "format": "geolean-competing-history-fixture-positive/1",
+  "original_members": [
+    {
+      "budget": {
+        "approximation": "1/20",
+        "boundary": "1/20",
+        "coupling": "1/20",
+        "discrepancy": "1/20",
+        "forcing": "1/10",
+        "solver": "1/20"
+      },
+      "dual_upper": "-7/4",
+      "history": "baseline-history",
+      "physical_upper": "-7/5",
+      "prior": "center-prior"
+    },
+    {
+      "budget": {
+        "approximation": "1/20",
+        "boundary": "1/20",
+        "coupling": "1/20",
+        "discrepancy": "1/20",
+        "forcing": "1/5",
+        "solver": "1/20"
+      },
+      "dual_upper": "-11/8",
+      "history": "accelerated-history",
+      "physical_upper": "-37/40",
+      "prior": "early-prior"
+    },
+    {
+      "budget": {
+        "approximation": "1/20",
+        "boundary": "1/20",
+        "coupling": "1/20",
+        "discrepancy": "1/20",
+        "forcing": "1/5",
+        "solver": "1/20"
+      },
+      "dual_upper": "-9/8",
+      "history": "accelerated-history",
+      "physical_upper": "-27/40",
+      "prior": "late-prior"
+    }
+  ],
+  "retained_observation": {
+    "bytes": 32066,
+    "path": "release/formal-handoffs/GL-W45-SCI02/local-competing-history-replay-positive.json",
+    "revision": "247c6becb711eacbd9f91048c603bfae2b414ce0",
+    "sha256": "sha256:37b6904befa35b9c7627d515d58e4e0329c6aaee632e82808451d616f967fb14"
+  },
+  "selection_basis": {
+    "bytes": 41072,
+    "path": "release/formal-handoffs/GL-W45-SCI02/local-competing-history-readiness.json",
+    "revision": "2dd63823542888def5b40b9aeea4b67332fb1a25",
+    "sha256": "sha256:0479781bb06abe10e3ff392f525358cebc157675fb2752b189d2ae2edc839f12"
+  },
+  "status": "selected_exact_versioned_fixture",
+  "task": "GL-W45-SCI02-FIXTURE-POSITIVE"
+}
