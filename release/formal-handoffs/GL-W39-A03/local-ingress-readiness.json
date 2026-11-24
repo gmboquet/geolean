@@ -194,7 +194,7 @@
     "revision": "64b8b96485d7dbd8598f972d5d033bbc04890318",
     "sha256": "sha256:f2d74b20a2ad0d551086a30142b94e18604ce0254b183d07f4c8ee2a14b13a87"
   },
-  "legacy_original_bytes": {
+  "retained_canonical_bundle": {
     "path": "tests/fixtures/canonical_source/bundle.json",
     "revision": "64b8b96485d7dbd8598f972d5d033bbc04890318",
     "sha256": "sha256:c764f79a46661f3fbdd1acc59832fdf5eb3307e5988258497996de659c8aaa88"
