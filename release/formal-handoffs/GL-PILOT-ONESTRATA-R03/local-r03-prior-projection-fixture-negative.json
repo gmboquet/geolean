@@ -1,0 +1,33 @@
+{
+  "declarations": [
+    "GeoLean.OneStrataR03PriorControl.original_groups_and_ages_retained",
+    "GeoLean.OneStrataR03PriorControl.changed_multiplier_refused"
+  ],
+  "expected": {
+    "accepted": false,
+    "first_stationarity_residual": "1/2"
+  },
+  "fixture": {
+    "bytes": 995,
+    "path": "tests/lean/support/OneStrataR03PriorProjectionControl.lean",
+    "sha256": "sha256:44301841abf04ea56239c84b94d43f0f6b51b620aec3720c9f2f5680f207e5f9"
+  },
+  "format": "geolean-onestrata-r03-prior-projection-negative/1",
+  "mutation": {
+    "changed": "1",
+    "fixed": "All groups, effective bounds, fit, original weights and targets, other multipliers.",
+    "original": "3/2",
+    "path": "/rows/0/lower_multiplier"
+  },
+  "original_fixture": {
+    "bytes": 1338,
+    "path": "tests/lean/support/OneStrataR03PriorProjection.lean",
+    "sha256": "sha256:a42d42bc34ad616f618336c813e139bf473f79f08fa999847b9595a2587f1c12"
+  },
+  "selected_positive": {
+    "bytes": 1550,
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R03/local-r03-prior-projection-fixture-positive.json",
+    "sha256": "sha256:94f01797c364509cd58ada4b466789cf70ca8558a0dd48c54b0ab9ab29322a91"
+  },
+  "task": "GL-PILOT-ONESTRATA-R03-FIXTURE-NEGATIVE"
+}
