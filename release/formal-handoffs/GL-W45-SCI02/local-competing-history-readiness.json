@@ -1,0 +1,1011 @@
+{
+  "build": {
+    "command": "\"$LAKE\" build +GeoLean.UQ.FamilyHistoryTransport +GeoLean.UQ.FamilyHistoryEvidence",
+    "expected_modules": [
+      "GeoLean.UQ.FamilyHistoryTransport",
+      "GeoLean.UQ.FamilyHistoryEvidence"
+    ]
+  },
+  "candidate": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lean_toolchain": {
+      "path": "lean-toolchain",
+      "revision": "9f103dc83b1a317864d62c1eaba55a70158e6c5b",
+      "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    },
+    "negative_fixture": {
+      "depends_on": [
+        "GL-W45-SCI02-CHANGE-05"
+      ],
+      "named_declarations": 2,
+      "path": "tests/lean/accept/FamilyHistoryEvidence.lean",
+      "revision": "660aeda57a2e0024d5ca865e95a9c5e53c39eeed",
+      "sha256": "sha256:cb6fb31820bd2023f5d22fc9127b73a3179d50765688382aaec8521be82ad046"
+    },
+    "package_lock": {
+      "path": "lake-manifest.json",
+      "revision": "9f103dc83b1a317864d62c1eaba55a70158e6c5b",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "positive_fixture": {
+      "depends_on": [
+        "GL-W45-SCI02-CHANGE-04"
+      ],
+      "named_declarations": 2,
+      "path": "tests/lean/accept/FamilyHistoryEvidence.lean",
+      "revision": "13a41f09f3c63960799ae7b15cebbd7a3a50feaf",
+      "sha256": "sha256:05893c4a29bf2ca6c8b025a7f2e34cfa0819c45e80838e5bdb6ea9f912d8e6bc"
+    },
+    "replay_source": {
+      "path": "lean/GeoLean/UQ/FamilyHistoryEvidence.lean",
+      "revision": "9f103dc83b1a317864d62c1eaba55a70158e6c5b",
+      "sha256": "sha256:cc481f07fbb2b18e03120b55ebc610c8771d947c4ab463fb162f06021befb427"
+    },
+    "revision": "9f103dc83b1a317864d62c1eaba55a70158e6c5b",
+    "scope_source": {
+      "path": "lean/GeoLean/UQ/FamilyHistoryTransport.lean",
+      "revision": "9f103dc83b1a317864d62c1eaba55a70158e6c5b",
+      "sha256": "sha256:11223752294b391271bf139fbfe5e6fa9c1d3fdf2ef504fcb7af870d9bd6620a"
+    }
+  },
+  "depends_on": [
+    "GL-W45-SCI02-CHANGE-01"
+  ],
+  "expected_control_guards": {
+    "charged-approximation-twice": {
+      "failure": ".memberProjectionMismatch",
+      "guard_sha256": "sha256:618418102c1d642a41bd67bcf06972f409a2891bc8c0faf36b8434f82de2c370",
+      "replay_stage": "member",
+      "variant_paths": [
+        "controls/charged-approximation-twice/report.json"
+      ]
+    },
+    "foreign-reported-prior": {
+      "failure": ".memberIdentityMismatch",
+      "guard_sha256": "sha256:f046c566bcab59dc47fd7fd90e2eac083a61cb635823a8fdc230b410f498b4f3",
+      "replay_stage": "member",
+      "variant_paths": [
+        "controls/foreign-reported-prior/report.json"
+      ]
+    },
+    "invalid-original-warrant": {
+      "failure": ".documentRejected 0",
+      "guard_sha256": "sha256:25ebff32a49f9be62f040809845441bcf5209eb92e7271dcce77f53c7b18dca2",
+      "replay_stage": "warrant",
+      "variant_paths": [
+        "controls/invalid-original-warrant/request.json",
+        "controls/invalid-original-warrant/report.json",
+        "controls/invalid-original-warrant/forcing-warrant.json"
+      ]
+    },
+    "invented-dual-feasible-value": {
+      "failure": ".memberDualRejected .projectionMismatch",
+      "guard_sha256": "sha256:9d0f120190d6e7c5712fd6b6aa8dbff165c64f613b63a2cee521da8a6742ab24",
+      "replay_stage": "member",
+      "variant_paths": [
+        "controls/invented-dual-feasible-value/request.json",
+        "controls/invented-dual-feasible-value/report.json",
+        "controls/invented-dual-feasible-value/member-dual-report.json"
+      ]
+    },
+    "lowered-family-unapproved-request": {
+      "failure": ".originalMismatch",
+      "guard_sha256": "sha256:809f67e7999026fd1abdec86bab67f2407ae69d49a1756833dabd95c1381dec9",
+      "replay_stage": "member",
+      "variant_paths": [
+        "controls/lowered-family-unapproved-request/request.json",
+        "controls/lowered-family-unapproved-request/report.json"
+      ]
+    },
+    "malformed-common-target": {
+      "failure": ".targetRejected",
+      "guard_sha256": "sha256:98713f4df3ae3dbf236d50e9f34d7e340758c71e7500e696835ff01426922486",
+      "replay_stage": "member",
+      "variant_paths": [
+        "controls/malformed-common-target/request.json",
+        "controls/malformed-common-target/target.json",
+        "controls/malformed-common-target/report.json"
+      ]
+    },
+    "malformed-family-report": {
+      "failure": ".reportRejected",
+      "guard_sha256": "sha256:bd43d89d10c7b6da20a1997a92f951095111324eecac8cd4070b0d74cc0f2cdc",
+      "replay_stage": "member",
+      "variant_paths": [
+        "controls/malformed-family-report/report.json"
+      ]
+    },
+    "malformed-family-request": {
+      "failure": ".requestRejected",
+      "guard_sha256": "sha256:51cc7ca84760143067ee4fce35da8687a01ca03aec8f4bea3f35fe6b7308e631",
+      "replay_stage": "member",
+      "variant_paths": [
+        "controls/malformed-family-request/request.json"
+      ]
+    },
+    "missing-independent-execution": {
+      "failure": ".rosterMismatch",
+      "guard_sha256": "sha256:294ef78ba8f90ea3045f9db8073ed9e60cb9b6728283919b51f600f6941463ba",
+      "replay_stage": "warrant",
+      "variant_paths": []
+    },
+    "missing-last-member-originals": {
+      "failure": ".rosterMismatch",
+      "guard_sha256": "sha256:152a7a3754e819bb0dc66559ce243b0d101753c0f0bf101f83eb5ab8d946e99f",
+      "replay_stage": "member",
+      "variant_paths": []
+    },
+    "negative-forcing-budget": {
+      "failure": ".memberBudgetRejected",
+      "guard_sha256": "sha256:b3deb14849143bf93c9acbfd1401c7526e3b00c25b3a06897540d5bc2ca18999",
+      "replay_stage": "member",
+      "variant_paths": [
+        "controls/negative-forcing-budget/report.json"
+      ]
+    },
+    "preferred-family-instead-of-max": {
+      "failure": ".familyProjectionMismatch",
+      "guard_sha256": "sha256:a943aff0890c58b5a32a49901c0c1c1f73778d95717222400724be9eee4b9f7d",
+      "replay_stage": "member",
+      "variant_paths": [
+        "controls/preferred-family-instead-of-max/report.json"
+      ]
+    },
+    "reported-prior-duplicated": {
+      "failure": ".familyProjectionMismatch",
+      "guard_sha256": "sha256:c4c97afb9b69160cecc6cd7ab6df72c2758a82db2a0309101695f6bb7faeb307",
+      "replay_stage": "member",
+      "variant_paths": [
+        "controls/reported-prior-duplicated/request.json",
+        "controls/reported-prior-duplicated/report.json"
+      ]
+    },
+    "retargeted-result-request": {
+      "failure": ".selectionMismatch",
+      "guard_sha256": "sha256:a7ca759d2bf826f4e4743ccb9086cfeaf8a5ed576ec463172bc752e6ea676028",
+      "replay_stage": "member",
+      "variant_paths": [
+        "controls/retargeted-result-request/report.json"
+      ]
+    },
+    "stale-observed-execution": {
+      "failure": ".scopeMismatch 0",
+      "guard_sha256": "sha256:14301e52a910655900cdde5eee1bf509bd45f290a6f5797bbdfe13f0e861b67e",
+      "replay_stage": "warrant",
+      "variant_paths": []
+    },
+    "swapped-physical-source": {
+      "failure": ".identityMismatch 0",
+      "guard_sha256": "sha256:a803f368b50bf83261566f7349eff2be813092e49dc18082e37b5ee02a760584",
+      "replay_stage": "warrant",
+      "variant_paths": []
+    },
+    "tighter-negative-ceiling": {
+      "failure": ".ceilingExceeded",
+      "guard_sha256": "sha256:eb86e3030f30c8db5b3d70673cd14924e8d68c1537884ea8e7c176f18df284db",
+      "replay_stage": "member",
+      "variant_paths": [
+        "controls/tighter-negative-ceiling/request.json",
+        "controls/tighter-negative-ceiling/report.json"
+      ]
+    },
+    "wrong-approximation-budget": {
+      "failure": ".memberBudgetRejected",
+      "guard_sha256": "sha256:f02b6064d9c139040cea85dd978452aefea7b13d759d0a013e9af14d2029d436",
+      "replay_stage": "member",
+      "variant_paths": [
+        "controls/wrong-approximation-budget/report.json"
+      ]
+    },
+    "wrong-closing-trace-stage": {
+      "failure": ".scopeMismatch 0",
+      "guard_sha256": "sha256:a79cedf0101d2058fafb853f65c4e179abb0f0d25f2590adfe69f2bbed1afdbc",
+      "replay_stage": "warrant",
+      "variant_paths": [
+        "controls/wrong-closing-trace-stage/request.json",
+        "controls/wrong-closing-trace-stage/report.json",
+        "controls/wrong-closing-trace-stage/forcing-warrant.json"
+      ]
+    },
+    "wrong-history-target": {
+      "failure": ".memberIdentityMismatch",
+      "guard_sha256": "sha256:eae2dd7ae710d26c70b5918fa3e11290b162e521b012a27242acd433f9f8a1b5",
+      "replay_stage": "member",
+      "variant_paths": [
+        "controls/wrong-history-target/request.json",
+        "controls/wrong-history-target/report.json"
+      ]
+    },
+    "wrong-original-increment-radius": {
+      "failure": ".radiusMismatch 0",
+      "guard_sha256": "sha256:a8793f343138fcd58963b4774043ee81213ec6b35e8f14b95a3beecc81e40c2d",
+      "replay_stage": "warrant",
+      "variant_paths": [
+        "controls/wrong-original-increment-radius/request.json",
+        "controls/wrong-original-increment-radius/report.json",
+        "controls/wrong-original-increment-radius/forcing-warrant.json"
+      ]
+    },
+    "wrong-original-prior-files": {
+      "failure": ".memberIdentityMismatch",
+      "guard_sha256": "sha256:278fddbfa63aa4401ed36d925ab7d4626f3a5015e1a69e175ab5fac3e971f854",
+      "replay_stage": "member",
+      "variant_paths": []
+    }
+  },
+  "expected_positive_guards": [
+    "acceptsFamily",
+    "baselineMatchesOriginals"
+  ],
+  "fixture_stage_correspondence": {
+    "GL-W45-SCI02-FIXTURE-NEGATIVE": {
+      "expected_control_count": 22,
+      "included_path_count": 66,
+      "original_path_count": 76,
+      "selected_change": {
+        "baseline_report": {
+          "bytes": 5394,
+          "sha256": "sha256:78d2954d15e6eb59d1522c93fc2c4a6a1694eab5fa1bb9b788af6d2a67534faa"
+        },
+        "baseline_value": "-27/40",
+        "changed_report": {
+          "bytes": 5394,
+          "sha256": "sha256:d1fbe0cd8696f76cbd5c3f929a23e3d47fc3fad5f247f36ab6aa993956e4af5a"
+        },
+        "changed_value": "-37/40",
+        "expected_refusal": ".familyProjectionMismatch",
+        "field": "family_upper",
+        "request": {
+          "bytes": 4620,
+          "sha256": "sha256:d894dcdb46b505df01592c1133ed31fb1370ec77cbde7e20c599215c88eec0f9"
+        }
+      },
+      "stage": "GL-W45-SCI02-CHANGE-06"
+    },
+    "GL-W45-SCI02-FIXTURE-POSITIVE": {
+      "included_path_count": 35,
+      "original_guards": [
+        "acceptsFamily",
+        "baselineMatchesOriginals"
+      ],
+      "original_path_count": 45,
+      "stage": "GL-W45-SCI02-CHANGE-05"
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "independent_exact_reconstruction": {
+    "family_upper": "-27/40",
+    "member_trace_reconstruction": [
+      {
+        "budget": {
+          "approximation": "1/20",
+          "boundary": "1/20",
+          "coupling": "1/20",
+          "discrepancy": "1/20",
+          "forcing": "1/10",
+          "solver": "1/20"
+        },
+        "cumulative_radius": [
+          "0",
+          "1/10",
+          "3/20",
+          "1/5",
+          "1/4",
+          "3/10",
+          "7/20"
+        ],
+        "dual_domain": [
+          "0",
+          "1"
+        ],
+        "exact_dirac_atom": {
+          "bytes": 553,
+          "sha256": "sha256:2fa087cfad3185c00bc596513931adf7482a19303a33df31c0e3963fa1dd4cda"
+        },
+        "history": "baseline-history",
+        "prior": "center-prior"
+      },
+      {
+        "budget": {
+          "approximation": "1/20",
+          "boundary": "1/20",
+          "coupling": "1/20",
+          "discrepancy": "1/20",
+          "forcing": "1/5",
+          "solver": "1/20"
+        },
+        "cumulative_radius": [
+          "0",
+          "1/5",
+          "1/4",
+          "3/10",
+          "7/20",
+          "2/5",
+          "9/20"
+        ],
+        "dual_domain": [
+          "0",
+          "1"
+        ],
+        "exact_dirac_atom": {
+          "bytes": 555,
+          "sha256": "sha256:072fc13d50149b414e50d3c07fb1f31c3be458e42094cf1d3af38c5a433181ee"
+        },
+        "history": "accelerated-history",
+        "prior": "early-prior"
+      },
+      {
+        "budget": {
+          "approximation": "1/20",
+          "boundary": "1/20",
+          "coupling": "1/20",
+          "discrepancy": "1/20",
+          "forcing": "1/5",
+          "solver": "1/20"
+        },
+        "cumulative_radius": [
+          "0",
+          "1/5",
+          "1/4",
+          "3/10",
+          "7/20",
+          "2/5",
+          "9/20"
+        ],
+        "dual_domain": [
+          "0",
+          "1"
+        ],
+        "exact_dirac_atom": {
+          "bytes": 553,
+          "sha256": "sha256:a3d02af310b3cf3ae0fd69802150f7f412dca5865b29b655aab4b79e259125c7"
+        },
+        "history": "accelerated-history",
+        "prior": "late-prior"
+      }
+    ],
+    "members": [
+      {
+        "exact_dual": "-7/4",
+        "execution": {
+          "bytes": 426,
+          "sha256": "sha256:b6b8859cc9d824ee1053c026e3d6e7e07e3b6292f53f0ad3b04ac3f1f34ef8fc"
+        },
+        "fixed_moment": "1/2",
+        "history": "baseline-history",
+        "physical_radius": "7/20",
+        "physical_upper": "-7/5",
+        "prior": "center-prior"
+      },
+      {
+        "exact_dual": "-11/8",
+        "execution": {
+          "bytes": 428,
+          "sha256": "sha256:3112e5ac85ac8bc507a6c366bb8a66db97607f5185c81a6483379ddae34f5605"
+        },
+        "fixed_moment": "1/4",
+        "history": "accelerated-history",
+        "physical_radius": "9/20",
+        "physical_upper": "-37/40",
+        "prior": "early-prior"
+      },
+      {
+        "exact_dual": "-9/8",
+        "execution": {
+          "bytes": 427,
+          "sha256": "sha256:a96f537573cffcc7355b20db86c3df8f520eb0bde356a1fe22e2cc2067661e35"
+        },
+        "fixed_moment": "3/4",
+        "history": "accelerated-history",
+        "physical_radius": "9/20",
+        "physical_upper": "-27/40",
+        "prior": "late-prior"
+      }
+    ],
+    "selected_one_field_control": {
+      "baseline_report": {
+        "bytes": 5394,
+        "sha256": "sha256:78d2954d15e6eb59d1522c93fc2c4a6a1694eab5fa1bb9b788af6d2a67534faa"
+      },
+      "baseline_value": "-27/40",
+      "changed_report": {
+        "bytes": 5394,
+        "sha256": "sha256:d1fbe0cd8696f76cbd5c3f929a23e3d47fc3fad5f247f36ab6aa993956e4af5a"
+      },
+      "changed_value": "-37/40",
+      "expected_refusal": ".familyProjectionMismatch",
+      "field": "family_upper",
+      "request": {
+        "bytes": 4620,
+        "sha256": "sha256:d894dcdb46b505df01592c1133ed31fb1370ec77cbde7e20c599215c88eec0f9"
+      }
+    },
+    "selected_warrant_count": 18,
+    "target": {
+      "format": "geolean-history-common-output/1",
+      "quantity": "carbon-stock-change",
+      "support": "controlled-synthetic-section",
+      "unit": "kg",
+      "window": "synthetic-hour"
+    }
+  },
+  "input_path_root": "tests/fixtures/family_history_transport",
+  "open_handoff": {
+    "depends_on": [
+      "GL-W45-SCI02-LOCAL-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W44-A01-HANDOFF"
+    ],
+    "registered_dependencies": [
+      "GL-W45-SCI02-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W44-A01-HANDOFF"
+    ],
+    "remaining_evidence": "A domain-approved target and named history-prior roster, contemporaneous independent error warrants, explicit trajectory interpretations on the same registered probability law, and approval for the exact downstream usage.",
+    "remaining_originals": [
+      "Independently selected current physical histories, exact target measurement scope and each adopted model and prior premise.",
+      "Original measured forcing, boundary, discrepancy, coupled numerical and approximation evidence that applies to every relevant law."
+    ],
+    "task": "GL-W45-SCI02-HANDOFF"
+  },
+  "original_inventory": {
+    "controls/charged-approximation-twice/report.json": {
+      "bytes": 5396,
+      "sha256": "sha256:6159210ef4d22a9ab3684cdf2b917e54d0622d7bdc30d967f8d1faf31fac7c80"
+    },
+    "controls/foreign-reported-prior/report.json": {
+      "bytes": 5393,
+      "sha256": "sha256:d3c7078c3aee37f9ee414d5473dda69308328919141c56dfedebe51433e3f79e"
+    },
+    "controls/invalid-original-warrant/forcing-warrant.json": {
+      "bytes": 2,
+      "sha256": "sha256:a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c"
+    },
+    "controls/invalid-original-warrant/report.json": {
+      "bytes": 5392,
+      "sha256": "sha256:9d32785c757a061ae6a45ac4fb7b929dfb703b49e9e313a9f781baee8a2aec48"
+    },
+    "controls/invalid-original-warrant/request.json": {
+      "bytes": 4618,
+      "sha256": "sha256:b771c2a5733fec1031a603b77c39a3fe80fbd399060671c91e7ec3770ffc7ca8"
+    },
+    "controls/invented-dual-feasible-value/member-dual-report.json": {
+      "bytes": 748,
+      "sha256": "sha256:95b5c991dc1e7014b8b7cfbf23d163861fd6ea6a9e68cce3c46e1e35ea3bd43b"
+    },
+    "controls/invented-dual-feasible-value/report.json": {
+      "bytes": 5394,
+      "sha256": "sha256:faa313db66c89e0fbe9246e9b48246d1e4d1283ce3770a432caa99e56d456b32"
+    },
+    "controls/invented-dual-feasible-value/request.json": {
+      "bytes": 4620,
+      "sha256": "sha256:7d6dcb4b88a672e0eb19de79b0e202adda8cb4c6cbd58901fc5633f8e83bcf8c"
+    },
+    "controls/lowered-family-unapproved-request/report.json": {
+      "bytes": 5392,
+      "sha256": "sha256:0fd58a2dfd42d6923a2e91506d7fc22e37c8785081d6d672ea5d769f05865c55"
+    },
+    "controls/lowered-family-unapproved-request/request.json": {
+      "bytes": 4618,
+      "sha256": "sha256:d4a0ec29e8e0175c656f8c79337b166fea37a4a505767ca98d4adda4a196f2de"
+    },
+    "controls/malformed-common-target/report.json": {
+      "bytes": 5392,
+      "sha256": "sha256:b5cebe1b6bac1198ff44d00d09d626e5939d5dfbf7cb394897690d76b459ed99"
+    },
+    "controls/malformed-common-target/request.json": {
+      "bytes": 4618,
+      "sha256": "sha256:53fd16ab870134ca95be579d463e9181b76393f66f6870470b967d0a4783803b"
+    },
+    "controls/malformed-common-target/target.json": {
+      "bytes": 2,
+      "sha256": "sha256:a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c"
+    },
+    "controls/malformed-family-report/report.json": {
+      "bytes": 2,
+      "sha256": "sha256:a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c"
+    },
+    "controls/malformed-family-request/request.json": {
+      "bytes": 2,
+      "sha256": "sha256:a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c"
+    },
+    "controls/negative-forcing-budget/report.json": {
+      "bytes": 5395,
+      "sha256": "sha256:5c294e04587b26d2528a5653f428735c3fe3d1197f581bf3295b90d516f1da2d"
+    },
+    "controls/preferred-family-instead-of-max/report.json": {
+      "bytes": 5394,
+      "sha256": "sha256:d1fbe0cd8696f76cbd5c3f929a23e3d47fc3fad5f247f36ab6aa993956e4af5a"
+    },
+    "controls/reported-prior-duplicated/report.json": {
+      "bytes": 5397,
+      "sha256": "sha256:262b4e66f0702a3310d1253bb28752d92e42d9f82cccf42b84352a0b2f22c37c"
+    },
+    "controls/reported-prior-duplicated/request.json": {
+      "bytes": 4621,
+      "sha256": "sha256:7972ec6e7c4f63ea00b9cab161c6bd342aaa5f0391c17ffd795f86a5d70f8958"
+    },
+    "controls/retargeted-result-request/report.json": {
+      "bytes": 5392,
+      "sha256": "sha256:0fd58a2dfd42d6923a2e91506d7fc22e37c8785081d6d672ea5d769f05865c55"
+    },
+    "controls/tighter-negative-ceiling/report.json": {
+      "bytes": 5392,
+      "sha256": "sha256:b00e4c16b0a41752019f03e2fc0d289fd85378821ec07d1cc0f5e5786f64a193"
+    },
+    "controls/tighter-negative-ceiling/request.json": {
+      "bytes": 4618,
+      "sha256": "sha256:4934a50d0700266a680d0da0f593fd02e9a30dc3694a41b1079adb3981bc3929"
+    },
+    "controls/wrong-approximation-budget/report.json": {
+      "bytes": 5394,
+      "sha256": "sha256:80ce56f59a7c1319acbef713fc1d70d488bce91392aaded98be40b1bcf571c6c"
+    },
+    "controls/wrong-closing-trace-stage/forcing-warrant.json": {
+      "bytes": 607,
+      "sha256": "sha256:fdfb79ae5fd4f2ebfea6149da4c53b532d5db44cb484a5035ff40753a0690637"
+    },
+    "controls/wrong-closing-trace-stage/report.json": {
+      "bytes": 5394,
+      "sha256": "sha256:e62cd72c8c787dfb0fac913e69c294f880736933dc6f8d5f0611c9e61d2474cc"
+    },
+    "controls/wrong-closing-trace-stage/request.json": {
+      "bytes": 4620,
+      "sha256": "sha256:d1a5286db1f603d69571cdd982e0dc0e90eeab62b756d04e5ec493f091909c00"
+    },
+    "controls/wrong-history-target/report.json": {
+      "bytes": 5394,
+      "sha256": "sha256:7f8f63ff4399c1216a36ec2bfd0ecd0f980cf88fb682818112c97753c96f9eb3"
+    },
+    "controls/wrong-history-target/request.json": {
+      "bytes": 4620,
+      "sha256": "sha256:08ccf8b95f2b6e05496339709ebe1275168b7e4b94ff801a96525c499af8f4f5"
+    },
+    "controls/wrong-original-increment-radius/forcing-warrant.json": {
+      "bytes": 606,
+      "sha256": "sha256:7130329daf6d62702b96d390c0fef631cca67262f1d3b188bfcf56e614bb81b2"
+    },
+    "controls/wrong-original-increment-radius/report.json": {
+      "bytes": 5394,
+      "sha256": "sha256:c83341d207937c3fd63b2348d2ef1ff416aba55b17e9f6b0d5ac50223fcb2275"
+    },
+    "controls/wrong-original-increment-radius/request.json": {
+      "bytes": 4620,
+      "sha256": "sha256:c2138e4634ff3f38e8c244bad952d1de4a13b9a74f00cef2aa9668df04cbf3db"
+    },
+    "members/accelerated-history/candidate.json": {
+      "bytes": 190,
+      "sha256": "sha256:54a60e6e4cf3f91ae2946346a0141de3d2a081a5d88477092d84833cfca67e3f"
+    },
+    "members/accelerated-history/cell.json": {
+      "bytes": 74,
+      "sha256": "sha256:1bac3c44becdd7a28d49d4ccca6d8bd61e89c83742c7e8054b4bc958319d1629"
+    },
+    "members/accelerated-history/early-prior/approximation-warrant.json": {
+      "bytes": 615,
+      "sha256": "sha256:e99c0366e02dce53815a80ac131c35ef1a9ae30466e3dfd797a8e88c2802291d"
+    },
+    "members/accelerated-history/early-prior/atom.json": {
+      "bytes": 150,
+      "sha256": "sha256:84410338509c0f682808736c81f45a377e31987533ea180318fc5849c2881f4c"
+    },
+    "members/accelerated-history/early-prior/boundary-warrant.json": {
+      "bytes": 610,
+      "sha256": "sha256:e0470359f588050f5837a03cd582d5f1bff1ff8c858eff1ab10d898f38e1d0ff"
+    },
+    "members/accelerated-history/early-prior/coupling-warrant.json": {
+      "bytes": 610,
+      "sha256": "sha256:4e8956a2d11c69c910ea8f943759ee6b75ff7e21809b5289fbfd1657ce1e247a"
+    },
+    "members/accelerated-history/early-prior/discrepancy-warrant.json": {
+      "bytes": 613,
+      "sha256": "sha256:01b64927ebad684e0fb6b8db358fe38acea07a1a5f433e571f9afec382a4b600"
+    },
+    "members/accelerated-history/early-prior/execution.json": {
+      "bytes": 428,
+      "sha256": "sha256:3112e5ac85ac8bc507a6c366bb8a66db97607f5185c81a6483379ddae34f5605"
+    },
+    "members/accelerated-history/early-prior/forcing-warrant.json": {
+      "bytes": 608,
+      "sha256": "sha256:092a11628eb281e2272486468f71d497a3976f68ec2fcb28cfe3e15a87dd24b4"
+    },
+    "members/accelerated-history/early-prior/law.json": {
+      "bytes": 315,
+      "sha256": "sha256:76efd4b19bdb8b1a35a22b6e267249b6caaa9015072da97bd37227efbd3819a6"
+    },
+    "members/accelerated-history/early-prior/report.json": {
+      "bytes": 750,
+      "sha256": "sha256:84d7f9e48fee317d8aa7762785097c987db3289bf09e05f56c5c3fb3e571f313"
+    },
+    "members/accelerated-history/early-prior/request.json": {
+      "bytes": 553,
+      "sha256": "sha256:c5a4989d316729443fc5399568a6c542dc1675c4355bb9214f1d22ac539f0cd2"
+    },
+    "members/accelerated-history/early-prior/solver-warrant.json": {
+      "bytes": 608,
+      "sha256": "sha256:18e49f50d9e4ac14d2752d7a531e3301123c939f8b337c282d9257375b071d1a"
+    },
+    "members/accelerated-history/early-prior/witness.json": {
+      "bytes": 555,
+      "sha256": "sha256:072fc13d50149b414e50d3c07fb1f31c3be458e42094cf1d3af38c5a433181ee"
+    },
+    "members/accelerated-history/late-prior/approximation-warrant.json": {
+      "bytes": 614,
+      "sha256": "sha256:5982e5e96efc245553d86f1e3cd5f419ec8589b4ef4a83bae606fbb319063334"
+    },
+    "members/accelerated-history/late-prior/atom.json": {
+      "bytes": 149,
+      "sha256": "sha256:79cebbdf51661d24f4a296a045440b713c777cde4ec0c75b112fc18b9c4fbb4a"
+    },
+    "members/accelerated-history/late-prior/boundary-warrant.json": {
+      "bytes": 609,
+      "sha256": "sha256:e650a5824909018f2be374c147e70eede4521d33d9841c7c0d315d5a3c046ff5"
+    },
+    "members/accelerated-history/late-prior/coupling-warrant.json": {
+      "bytes": 609,
+      "sha256": "sha256:7dd4042e837aaf8ce67840216cb86f2e02f71b51d13e92d4e98e56df2f76ff97"
+    },
+    "members/accelerated-history/late-prior/discrepancy-warrant.json": {
+      "bytes": 612,
+      "sha256": "sha256:d0eddd4c367e9748f8c273ccb7d08cfb44b8ff843ae1f0c58f281ec3c46bbd38"
+    },
+    "members/accelerated-history/late-prior/execution.json": {
+      "bytes": 427,
+      "sha256": "sha256:a96f537573cffcc7355b20db86c3df8f520eb0bde356a1fe22e2cc2067661e35"
+    },
+    "members/accelerated-history/late-prior/forcing-warrant.json": {
+      "bytes": 607,
+      "sha256": "sha256:7d13025ed56e283833f037a62fa50ae8eeed0ffcd5ee05babaf08cd55a80f81b"
+    },
+    "members/accelerated-history/late-prior/law.json": {
+      "bytes": 315,
+      "sha256": "sha256:bb9ad909638288e1a14272e0cc8c8357fa00471c22d49e0acfe5721c2b99051e"
+    },
+    "members/accelerated-history/late-prior/report.json": {
+      "bytes": 748,
+      "sha256": "sha256:4a3d6b5885be3514fe022b62fa83b37eec2f9fbe5eca7b3e2d650ec523d57d41"
+    },
+    "members/accelerated-history/late-prior/request.json": {
+      "bytes": 553,
+      "sha256": "sha256:f46efdf8ecab343f379b20d0f1d95be472a31a9bede1ed9fa0ab5289376a9c10"
+    },
+    "members/accelerated-history/late-prior/solver-warrant.json": {
+      "bytes": 607,
+      "sha256": "sha256:849213be32e80c506ba7ac46620184621f77bf467d40f0dc9090cb65aaf1bc35"
+    },
+    "members/accelerated-history/late-prior/witness.json": {
+      "bytes": 553,
+      "sha256": "sha256:a3d02af310b3cf3ae0fd69802150f7f412dca5865b29b655aab4b79e259125c7"
+    },
+    "members/accelerated-history/model.json": {
+      "bytes": 422,
+      "sha256": "sha256:801aa55a29f0f95a8cbdff65bcd97f63c9eff5c7b8277d89fea1f697ea4668fb"
+    },
+    "members/baseline-history/candidate.json": {
+      "bytes": 187,
+      "sha256": "sha256:9f8e61744af727ae2901a709c1f846cf3d50778a0a6b9a2628199235d8730d0f"
+    },
+    "members/baseline-history/cell.json": {
+      "bytes": 74,
+      "sha256": "sha256:41b150c3c74a3bbdb9cc69a150c70b4d7a28487512b8c09a5a44090a1a41f90d"
+    },
+    "members/baseline-history/center-prior/approximation-warrant.json": {
+      "bytes": 613,
+      "sha256": "sha256:daa82171b140bdab6815ebb0facde0f60a5b0b3a3659b9f629bc999df8ba47d1"
+    },
+    "members/baseline-history/center-prior/atom.json": {
+      "bytes": 149,
+      "sha256": "sha256:b33c92df75abcc3e6087f5925e19aafc0db75338319e3d8f9ab66ba1b2466f75"
+    },
+    "members/baseline-history/center-prior/boundary-warrant.json": {
+      "bytes": 608,
+      "sha256": "sha256:e4b984e9812792df7ad4ebe42585107a8ab58aa83a3df7e22516e73d57bde8b5"
+    },
+    "members/baseline-history/center-prior/coupling-warrant.json": {
+      "bytes": 608,
+      "sha256": "sha256:2ed835af1d140e719fb542b4dec2cbec051fc3bfc8aa75d12d36442eb3fc634d"
+    },
+    "members/baseline-history/center-prior/discrepancy-warrant.json": {
+      "bytes": 611,
+      "sha256": "sha256:d1f7a56d54207aedd5fe9a1d9c9e07ef20b7f8a9a62c727676aa9316e4f88439"
+    },
+    "members/baseline-history/center-prior/execution.json": {
+      "bytes": 426,
+      "sha256": "sha256:b6b8859cc9d824ee1053c026e3d6e7e07e3b6292f53f0ad3b04ac3f1f34ef8fc"
+    },
+    "members/baseline-history/center-prior/forcing-warrant.json": {
+      "bytes": 607,
+      "sha256": "sha256:3cf97582dac210237d6d95cae23a724e763aa7341d9105bd176eac4229641691"
+    },
+    "members/baseline-history/center-prior/law.json": {
+      "bytes": 315,
+      "sha256": "sha256:b9a2d11df13f6b662e95a279034694639c2bde50bf49eff39feda4ecec2076ec"
+    },
+    "members/baseline-history/center-prior/report.json": {
+      "bytes": 748,
+      "sha256": "sha256:420be89bf09444750b69a86cf74a36dbb57d4e4140bdba83e7507a00512c17eb"
+    },
+    "members/baseline-history/center-prior/request.json": {
+      "bytes": 553,
+      "sha256": "sha256:e059750ccd352d61bf217fb44ec97c7d199505c152cd1430cc1fe663266ea84d"
+    },
+    "members/baseline-history/center-prior/solver-warrant.json": {
+      "bytes": 606,
+      "sha256": "sha256:b5ad97f0dfcdaa3a309255c300892e7220efbb666745a0b160e73f4be546f90c"
+    },
+    "members/baseline-history/center-prior/witness.json": {
+      "bytes": 553,
+      "sha256": "sha256:2fa087cfad3185c00bc596513931adf7482a19303a33df31c0e3963fa1dd4cda"
+    },
+    "members/baseline-history/model.json": {
+      "bytes": 422,
+      "sha256": "sha256:b2e49f05a0d97d7ec979c6e02db19fcc160c37681b0dad8c2cc73b230d86e207"
+    },
+    "report.json": {
+      "bytes": 5394,
+      "sha256": "sha256:78d2954d15e6eb59d1522c93fc2c4a6a1694eab5fa1bb9b788af6d2a67534faa"
+    },
+    "request.json": {
+      "bytes": 4620,
+      "sha256": "sha256:d894dcdb46b505df01592c1133ed31fb1370ec77cbde7e20c599215c88eec0f9"
+    },
+    "target.json": {
+      "bytes": 157,
+      "sha256": "sha256:2f7152af4cba70f08748aeef8ae222500659176a498df20001bc2335396aaca8"
+    }
+  },
+  "replay": {
+    "negative": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$NEGATIVE_OUTPUT/FamilyHistoryEvidence.olean\" tests/lean/accept/FamilyHistoryEvidence.lean",
+      "expected_exit": 0,
+      "expected_named_axioms": {
+        "GeoLean.FamilyHistoryEvidenceFixture.admitted_mixture_has_negative_ceiling": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.FamilyHistoryEvidenceFixture.exact_baseline_physical_path": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "task": "GL-W45-SCI02-REPLAY-NEGATIVE"
+    },
+    "positive": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 --root=\"$POSITIVE_OUTPUT\" -o \"$POSITIVE_OUTPUT/FamilyHistoryEvidence.olean\" \"$POSITIVE_OUTPUT/tests/lean/accept/FamilyHistoryEvidence.lean\"",
+      "expected_exit": 0,
+      "expected_named_axioms": {
+        "GeoLean.FamilyHistoryEvidenceFixture.admitted_mixture_has_negative_ceiling": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.FamilyHistoryEvidenceFixture.exact_baseline_physical_path": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "task": "GL-W45-SCI02-REPLAY-POSITIVE"
+    }
+  },
+  "retained_records": {
+    "path": "release/formal-handoffs/GL-W45-SCI02/local-competing-history-transport.json",
+    "revision": "52d71a1558b5858ac5a70b1b81b846d1947c2f18",
+    "sha256": "sha256:a2e1c9b9c5ee54a1b80a145202986feb6479add0eda51a2b6ea5f8aa8486aa52"
+  },
+  "scope": {
+    "contract": "geolean-competing-history-robust-transport/1",
+    "method": "Keep each history and its admitted fixed moment law separate. Reconstruct signed forcing, boundary, discrepancy, coupling, solver and approximation increments on one actual draw. Add each warranted radius once. Derive the envelope over all retained models and registered prior alternatives.",
+    "owner_source": "lean/GeoLean/UQ/FamilyHistoryTransport.lean",
+    "predecessors": {
+      "lean/GeoLean/UQ/ForwardJointExecution.lean": {
+        "declaration": "dependent_output_coverage",
+        "sha256": "sha256:045765692bbaf4d29dc0df2e0b4d45788c41b41f269052334617475a0b17016e"
+      },
+      "lean/GeoLean/UQ/PartitionedDualIntegrable.lean": {
+        "declaration": "all_moment_laws",
+        "sha256": "sha256:2898b19312ef9b67da5607643696a4587f8164224dc393f2e59dc4d4cf3eed69"
+      },
+      "lean/GeoLean/UQ/PartitionedDualSource.lean": {
+        "declaration": "Certificate.requested_global_bound",
+        "sha256": "sha256:84f801902926440cd4a9da7be27f186d3154518cde1710526ec3f60e231866d5"
+      }
+    },
+    "remaining_domain_inputs": [
+      "Independently selected current physical histories, exact target measurement scope and each adopted model and prior premise.",
+      "Original measured forcing, boundary, discrepancy, coupled numerical and approximation evidence that applies to every relevant law."
+    ],
+    "target": "A common original output, units and support with a published upper bound across all admitted continuous moment laws for each competing physical history."
+  },
+  "status": "ready_for_scoped_original_family_replays",
+  "task": "GL-W45-SCI02-READY",
+  "upstream_replay_audits": {
+    "GL-W41-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-audit.json",
+        "revision": "216744929486f546c28d4aea7f999ac2d006d16f",
+        "sha256": "sha256:12236c8d0f1de10102b991e01c1ff1ec83b5d60d49e9736a187ea861950a90df"
+      },
+      "named_declarations": 7,
+      "replays": {
+        "negative": {
+          "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-replay-negative.json",
+          "revision": "4508871bc208a7208b6e73ec2f7f08718b0ac582",
+          "sha256": "sha256:70552b73e746d32d37251edca070d8369cad1ffe43f4ce0d420fc694c7fb6bdd",
+          "task": "GL-W41-A01-REPLAY-NEGATIVE"
+        },
+        "positive": {
+          "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-replay-positive.json",
+          "revision": "98b65606ab69cf7fbbff05d351921218925ed0e2",
+          "sha256": "sha256:37fc6e08d9391668ebb80a35fabb00792ae34b25d6f12db47f827a973e63647b",
+          "task": "GL-W41-A01-REPLAY-POSITIVE"
+        }
+      },
+      "scope": "original algebraic coordinate enclosure for an independently selected archived solver problem"
+    },
+    "GL-W44-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W44-A01/local-statistical-family-audit.json",
+        "revision": "633f709db60866b3f62cba799d35c060ed854336",
+        "sha256": "sha256:bde368c858c4cdf24191e00147bc9c0026907470b11a24c9e6c291261dc451d8"
+      },
+      "named_declarations": 18,
+      "replays": {
+        "negative": {
+          "path": "release/formal-handoffs/GL-W44-A01/local-negative-replay.json",
+          "revision": "86d25db686dc4a12bcd58841e705d46282d2926d",
+          "sha256": "sha256:c20b2302b895f30344aca641410315222db06ccf8ad166a25241b4793035bd85",
+          "task": "GL-W44-A01-REPLAY-NEGATIVE"
+        },
+        "positive": {
+          "path": "release/formal-handoffs/GL-W44-A01/local-positive-replay.json",
+          "revision": "387329e2a81c962989d3ecd20e7c79f7feab3318",
+          "sha256": "sha256:deec8e9b56d71d187a289edcbce6041c974c078f121860441afaebc96f2ba6ff",
+          "task": "GL-W44-A01-REPLAY-POSITIVE"
+        }
+      },
+      "scope": "standalone statistical replay with scoped probability laws and explicit conditional assumptions"
+    }
+  },
+  "verified_source_and_fixture_stages": {
+    "GL-W45-SCI02-CHANGE-01": {
+      "depends_on": [
+        "GL-W45-SCI02-SCOPE"
+      ],
+      "named_declarations": 4,
+      "path": "lean/GeoLean/UQ/FamilyHistoryTransport.lean",
+      "revision": "2074229dbee072a79943e4fc414d6c23e000ed6f",
+      "sha256": "sha256:11223752294b391271bf139fbfe5e6fa9c1d3fdf2ef504fcb7af870d9bd6620a"
+    },
+    "GL-W45-SCI02-CHANGE-02": {
+      "depends_on": [
+        "GL-W45-SCI02-CHANGE-01"
+      ],
+      "named_declarations": 4,
+      "path": "lean/GeoLean/UQ/FamilyHistoryEnvelope.lean",
+      "revision": "2c5ee6d1811057251dd72470494c946397e5c1cd",
+      "sha256": "sha256:c0041c86e812626b3e385968d7e8dd057f3be718b00945cfbb8e1f032959095b"
+    },
+    "GL-W45-SCI02-CHANGE-03": {
+      "depends_on": [
+        "GL-W45-SCI02-CHANGE-02"
+      ],
+      "named_declarations": 2,
+      "path": "lean/GeoLean/UQ/FamilyHistorySource.lean",
+      "revision": "00b4299c961b2bba019c65070de507bcd4116566",
+      "sha256": "sha256:0153130cfc4629ba025c9c1c7d74c541cc75cfc42dff4dc6f335a7298afb996d"
+    },
+    "GL-W45-SCI02-CHANGE-04": {
+      "depends_on": [
+        "GL-W45-SCI02-CHANGE-03"
+      ],
+      "named_declarations": 2,
+      "path": "lean/GeoLean/UQ/FamilyHistoryEvidence.lean",
+      "revision": "9bcc976239d406c490a5506030f3cc8796a0bb20",
+      "sha256": "sha256:cc481f07fbb2b18e03120b55ebc610c8771d947c4ab463fb162f06021befb427"
+    },
+    "GL-W45-SCI02-CHANGE-05": {
+      "depends_on": [
+        "GL-W45-SCI02-CHANGE-04"
+      ],
+      "named_declarations": 2,
+      "path": "tests/lean/accept/FamilyHistoryEvidence.lean",
+      "revision": "13a41f09f3c63960799ae7b15cebbd7a3a50feaf",
+      "sha256": "sha256:05893c4a29bf2ca6c8b025a7f2e34cfa0819c45e80838e5bdb6ea9f912d8e6bc"
+    },
+    "GL-W45-SCI02-CHANGE-06": {
+      "depends_on": [
+        "GL-W45-SCI02-CHANGE-05"
+      ],
+      "named_declarations": 2,
+      "path": "tests/lean/accept/FamilyHistoryEvidence.lean",
+      "revision": "660aeda57a2e0024d5ca865e95a9c5e53c39eeed",
+      "sha256": "sha256:cb6fb31820bd2023f5d22fc9127b73a3179d50765688382aaec8521be82ad046"
+    },
+    "GL-W45-SCI02-SCOPE": {
+      "predecessors": {
+        "lean/GeoLean/UQ/ForwardJointExecution.lean": {
+          "declaration": "dependent_output_coverage",
+          "path": "lean/GeoLean/UQ/ForwardJointExecution.lean",
+          "revision": "40374c930fd34bf17a28384da6819ddde77e5d2b",
+          "sha256": "sha256:045765692bbaf4d29dc0df2e0b4d45788c41b41f269052334617475a0b17016e"
+        },
+        "lean/GeoLean/UQ/PartitionedDualIntegrable.lean": {
+          "declaration": "all_moment_laws",
+          "path": "lean/GeoLean/UQ/PartitionedDualIntegrable.lean",
+          "revision": "40374c930fd34bf17a28384da6819ddde77e5d2b",
+          "sha256": "sha256:2898b19312ef9b67da5607643696a4587f8164224dc393f2e59dc4d4cf3eed69"
+        },
+        "lean/GeoLean/UQ/PartitionedDualSource.lean": {
+          "declaration": "Certificate.requested_global_bound",
+          "path": "lean/GeoLean/UQ/PartitionedDualSource.lean",
+          "revision": "40374c930fd34bf17a28384da6819ddde77e5d2b",
+          "sha256": "sha256:84f801902926440cd4a9da7be27f186d3154518cde1710526ec3f60e231866d5"
+        }
+      },
+      "scope_commit": "40374c930fd34bf17a28384da6819ddde77e5d2b"
+    }
+  },
+  "verified_support_theorems": {
+    "lean/GeoLean/UQ/ForwardExecution.lean": {
+      "candidate_source": {
+        "path": "lean/GeoLean/UQ/ForwardExecution.lean",
+        "revision": "9f103dc83b1a317864d62c1eaba55a70158e6c5b",
+        "sha256": "sha256:684ec100afc286e09f5cdf643c0cde31806414386c9ee6befbcf6e80f848d47d"
+      },
+      "historical_source": {
+        "declaration": "six_increment_error",
+        "path": "lean/GeoLean/UQ/ForwardExecution.lean",
+        "revision": "2074229dbee072a79943e4fc414d6c23e000ed6f",
+        "sha256": "sha256:65a25b98d6405d29cc983b388cd583477b389c06c30dfc072ca75885dc37c6dc"
+      },
+      "same_theorem_source_sha256": "sha256:ef5e9bacda4213eec0664d56ada75d91520d0034b6a41d7c1aeeeb9f166de91b"
+    },
+    "lean/GeoLean/UQ/ForwardJointExecution.lean": {
+      "candidate_source": {
+        "path": "lean/GeoLean/UQ/ForwardJointExecution.lean",
+        "revision": "9f103dc83b1a317864d62c1eaba55a70158e6c5b",
+        "sha256": "sha256:c3dcea7de9886041af7fb5fefb19cc0d775dc8aa751cd0abe6750c6e25c7467f"
+      },
+      "historical_source": {
+        "declaration": "dependent_output_coverage",
+        "path": "lean/GeoLean/UQ/ForwardJointExecution.lean",
+        "revision": "40374c930fd34bf17a28384da6819ddde77e5d2b",
+        "sha256": "sha256:045765692bbaf4d29dc0df2e0b4d45788c41b41f269052334617475a0b17016e"
+      },
+      "same_theorem_source_sha256": "sha256:743093e4abb2bd5b23c689d39227fd64dbf41b36788a8da58b66ced4a494eb36"
+    },
+    "lean/GeoLean/UQ/PartitionedDualIntegrable.lean": {
+      "candidate_source": {
+        "path": "lean/GeoLean/UQ/PartitionedDualIntegrable.lean",
+        "revision": "9f103dc83b1a317864d62c1eaba55a70158e6c5b",
+        "sha256": "sha256:2898b19312ef9b67da5607643696a4587f8164224dc393f2e59dc4d4cf3eed69"
+      },
+      "historical_source": {
+        "declaration": "all_moment_laws",
+        "path": "lean/GeoLean/UQ/PartitionedDualIntegrable.lean",
+        "revision": "40374c930fd34bf17a28384da6819ddde77e5d2b",
+        "sha256": "sha256:2898b19312ef9b67da5607643696a4587f8164224dc393f2e59dc4d4cf3eed69"
+      },
+      "same_theorem_source_sha256": null
+    },
+    "lean/GeoLean/UQ/PartitionedDualSource.lean": {
+      "candidate_source": {
+        "path": "lean/GeoLean/UQ/PartitionedDualSource.lean",
+        "revision": "9f103dc83b1a317864d62c1eaba55a70158e6c5b",
+        "sha256": "sha256:84f801902926440cd4a9da7be27f186d3154518cde1710526ec3f60e231866d5"
+      },
+      "historical_source": {
+        "declaration": "Certificate.requested_global_bound",
+        "path": "lean/GeoLean/UQ/PartitionedDualSource.lean",
+        "revision": "40374c930fd34bf17a28384da6819ddde77e5d2b",
+        "sha256": "sha256:84f801902926440cd4a9da7be27f186d3154518cde1710526ec3f60e231866d5"
+      },
+      "same_theorem_source_sha256": null
+    }
+  }
+}
