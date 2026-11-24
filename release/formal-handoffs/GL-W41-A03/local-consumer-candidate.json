@@ -6,6 +6,26 @@
     "sha256": "sha256:5e51f35e3ca03e939818fb53a92180f8807349755da9fb4242cbf29c2cee4386"
   },
   "candidate_revision": "3d75dc8cbf6b43387a9fb2272bb274450a96a61d",
+  "compatible_local_w10_delivery": {
+    "binding_scope": "Exact compiled imports shared by the retained standalone W41 audit and the separately replayed W10 proof.",
+    "compared_imports": {
+      "bytes": 526768,
+      "encoding": "Sorted-key compact ASCII JSON from shared module name to primary olean SHA-256.",
+      "modules": 4840,
+      "sha256": "sha256:252ce56251c58023edb9c1f0322b4dbd1bd754cbe3d0a5ce346c2f41261f414e"
+    },
+    "handoff": {
+      "bytes": 41019,
+      "path": "release/formal-handoffs/GL-W10-A01/w41-compatible-bernoulli-handoff.json",
+      "revision": "0290b098483fdf8171aae983a0011ba0a3b1c983",
+      "sha256": "sha256:df061be0ce259c169fc47e857954067cd6e4791835eeee7c7f43e056444342d5"
+    },
+    "solver_certificate": {
+      "bytes": 495192,
+      "path": ".lake/build/lib/lean/GeoLean/General/SolverCertificates.olean",
+      "sha256": "sha256:19ff5d0127b4fc8357fae380b439f8d8193ec2cabe5542e582c616f225817cbc"
+    }
+  },
   "consumer_task": "GEOLEAN-IN-W41-A03",
   "depends_on": [
     "GL-W41-A03-AUDIT",
@@ -237,7 +257,7 @@
   "remaining": [
     "Exact installed original problem, target and independently selected scientific decomposition with physical witnesses.",
     "Measured sparse solver resource bounds under selected independent runtime and fixture.",
-    "Upstream GL-W09-A01, GL-W10-A01 and GL-W12-A01 candidate handoffs."
+    "Independent installed candidate selection of the compatible W09, W10 and W12 proof deliveries."
   ],
   "remaining_premises": [
     "The one-coordinate fixture proves a conditional arithmetic and decomposition result. The original installed producer and scientific target decomposition with domain-backed contributions require independently selected inputs and proofs.",
