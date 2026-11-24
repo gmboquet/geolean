@@ -1,0 +1,68 @@
+{
+  "candidate_revision": "830636457898b0024821ca59d32b857e5bf2a50e",
+  "depends_on": [],
+  "existing_methods": [
+    {
+      "path": "lean/GeoLean/Proof/Source.lean",
+      "sha256": "sha256:86819bcbfaa34200206db626144dd5d5b03acda2f7afee3f89ec2124800c7442"
+    },
+    {
+      "path": "lean/GeoLean/Proof/Program.lean",
+      "sha256": "sha256:31316e3e17497abf0fd085b577cc25418021bbc6f831b504305910722f4dbc61"
+    },
+    {
+      "path": "lean/GeoLean/Scientific/UnitFEMMean.lean",
+      "sha256": "sha256:54c02700c60d7d637521c0c0ab129c761554cb7f681fff16118af1eb64b1565b"
+    },
+    {
+      "path": "lean/GeoLean/Scientific/UnitFEMMeanSource.lean",
+      "sha256": "sha256:b23151a13bc3dfb0f19c29c24093664c99a8288ed5884f17a4b2f2b1fb52607d"
+    },
+    {
+      "path": "lean/GeoLean/Language/ProofProgram.lean",
+      "sha256": "sha256:4ac34e937ff563ee909865016d969061f049f01394e139e8c4029a66257eafc9"
+    }
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "next": {
+    "command": "lake build +GeoLean.Proof.Replay",
+    "execute": "Add the source-bound theorem for one checked typed unit FEM mean root. Reuse the original decoders, selected-node effect equivalence, bound-identity checks and owned typed unit FEM denotation.",
+    "source": "lean/GeoLean/Proof/Replay.lean",
+    "task": "GL-W48-A05-CHANGE-01"
+  },
+  "obligation": {
+    "exact_predecessors": [
+      "fem-typed-integral/v1",
+      "fem-box-mean/v1"
+    ],
+    "formats": [
+      "scicert-proof-program/0.5",
+      "scicert-proof-request/0.5",
+      "scicert-fem-unit-mean-claim/0.1",
+      "scicert-fem-reference-context/0.1"
+    ],
+    "name": "GeoLean.Proof.Replay.Checked.unitFEMMean_root_sound",
+    "root_method": "fem-unit-mean/v1",
+    "statement": "For a checked original program and request selecting the exact typed unit FEM mean atom, expose the original root index and reference, exact request and proof-graph effect roster, confirmed original program, object and attachment preimages, and complete built inventory. Under precisely the resolved original assumptions, derive the energy and output readings and coverage in the selected FEM declaration, context, parameter law and unit system."
+  },
+  "owner": "GeoLean PP02",
+  "remaining": [
+    "Prepare a complete selected original typed/unit graph fixture with measured graph and attachment preimages and matched numerical and statistical predecessors. Give the unit declarations, chart/frame, material and boundary, target, law, assumptions, budgets and method their original stable roles.",
+    "Keep distinct original-byte variations for source and request, chart/unit support, material/boundary, target, law, effects, risk and method. Record the rejected condition or the specific open premise for each independently measured variation.",
+    "The installed consumer must independently select and verify the digest provider, applicable original model and its physical context, material/boundary and target, adopted sampling law and risk/method policy for the same installed candidate.",
+    "The handoff requires mutually compatible W39-A04, W41-A01 and W44-A01 candidate handoffs and the original consuming evidence."
+  ],
+  "requirement": {
+    "canonical_record": {
+      "path": "provenance/scicert-plan/release/work-items.json",
+      "sha256": "sha256:62c59ac1bb1393c4a88ec29a2ef56cb65605a54496230e4b11f1a0b0f9a31850"
+    },
+    "id": "W48-A05",
+    "text": "The installed composed slice consumes the same original resolved declarations and actual target through numerical and statistical certificates. Host-bypassed changes to source, request, units/chart, material/boundary, target, parameter law, active assumptions, selection/risk budgets or method lifecycle reject or leave explicit unestablished obligations."
+  },
+  "source": {
+    "path": "lean/GeoLean/Proof/Replay.lean",
+    "sha256": "sha256:050c09d77444ea6b9f483a423e837119fa8c3ff4b30c8d1095092f7e1aca2220"
+  },
+  "task": "GL-W48-A05-SCOPE"
+}
