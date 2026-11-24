@@ -1,0 +1,547 @@
+{
+  "candidate_revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+  "checked": {
+    "actual_theorems": {
+      "GeoLean.RiverFormation.R03.CaptureTopology.Network.closed_cut_excludes_outlet": "GeoLean.RiverFormation.R03.CaptureTopology.Network.closed_cut_excludes_outlet\n  {network : GeoLean.RiverFormation.R03.CaptureTopology.Network} {origin destination : String} {cut : List String}\n  (cutReport : network.Separates origin destination cut) : \u00acnetwork.Reaches origin destination",
+      "GeoLean.RiverFormation.R03.CaptureTopology.Network.follows_sound": "GeoLean.RiverFormation.R03.CaptureTopology.Network.follows_sound\n  {network : GeoLean.RiverFormation.R03.CaptureTopology.Network} {origin destination : String} {steps : List String}\n  (follows : network.follows destination origin steps) :\n  GeoLean.Wire.Graph.VertexPath network.edge (fun x => x \u2208 network.vertices) origin steps destination",
+      "GeoLean.RiverFormation.R03.CaptureTopology.checked_outlet_switch": "GeoLean.RiverFormation.R03.CaptureTopology.checked_outlet_switch\n  {selected submitted : GeoLean.RiverFormation.R03.CaptureTopology.Selection}\n  {witness : GeoLean.RiverFormation.R03.CaptureTopology.SwitchWitness}\n  (accepted : GeoLean.RiverFormation.R03.CaptureTopology.accepts selected submitted witness = true) :\n  submitted = selected \u2227\n    selected.Valid \u2227\n      selected.before.network.Reaches selected.inlet selected.oldOutlet \u2227\n        \u00acselected.before.network.Reaches selected.inlet selected.newOutlet \u2227\n          selected.after.network.Reaches selected.inlet selected.newOutlet \u2227\n            \u00acselected.after.network.Reaches selected.inlet selected.oldOutlet",
+      "GeoLean.RiverR03CaptureControl.frozen_arrows_keep_the_later_survey_metadata": "GeoLean.RiverR03CaptureControl.frozen_arrows_keep_the_later_survey_metadata :\n  GeoLean.RiverR03CaptureControl.frozenAfter.after.survey = GeoLean.RiverR03CaptureFixture.selection.after.survey \u2227\n    GeoLean.RiverR03CaptureControl.frozenAfter.after.networkOriginal =\n        GeoLean.RiverR03CaptureFixture.selection.after.networkOriginal \u2227\n      GeoLean.RiverR03CaptureControl.frozenAfter.after.atTime = GeoLean.RiverR03CaptureFixture.selection.after.atTime \u2227\n        GeoLean.RiverR03CaptureControl.frozenAfter.after.network.vertices =\n            GeoLean.RiverR03CaptureFixture.selection.after.network.vertices \u2227\n          GeoLean.RiverR03CaptureControl.frozenAfter.after.network.follows\n            GeoLean.RiverR03CaptureFixture.selection.oldOutlet GeoLean.RiverR03CaptureFixture.selection.inlet\n            GeoLean.RiverR03CaptureFixture.witness.beforeOldPath",
+      "GeoLean.RiverR03CaptureControl.frozen_topology_cannot_pass_as_an_outlet_switch": "GeoLean.RiverR03CaptureControl.frozen_topology_cannot_pass_as_an_outlet_switch :\n  GeoLean.RiverFormation.R03.CaptureTopology.accepts GeoLean.RiverR03CaptureFixture.selection\n        GeoLean.RiverR03CaptureControl.frozenAfter GeoLean.RiverR03CaptureFixture.witness =\n      false \u2227\n    GeoLean.RiverFormation.R03.CaptureTopology.accepts GeoLean.RiverR03CaptureControl.frozenAfter\n        GeoLean.RiverR03CaptureControl.frozenAfter GeoLean.RiverR03CaptureFixture.witness =\n      false",
+      "GeoLean.RiverR03CaptureFixture.observed_outlets_switch_on_the_adopted_bracket": "GeoLean.RiverR03CaptureFixture.observed_outlets_switch_on_the_adopted_bracket :\n  GeoLean.RiverR03CaptureFixture.selection.before.atTime = 17 / 2 \u2227\n    GeoLean.RiverR03CaptureFixture.selection.after.atTime = 19 / 2 \u2227\n      GeoLean.RiverR03CaptureFixture.selection.before.network.Reaches \"inlet\" \"old-outlet\" \u2227\n        \u00acGeoLean.RiverR03CaptureFixture.selection.before.network.Reaches \"inlet\" \"new-outlet\" \u2227\n          GeoLean.RiverR03CaptureFixture.selection.after.network.Reaches \"inlet\" \"new-outlet\" \u2227\n            \u00acGeoLean.RiverR03CaptureFixture.selection.after.network.Reaches \"inlet\" \"old-outlet\"",
+      "GeoLean.RiverR03CaptureFixture.recorded_paths_and_closed_cuts_are_admitted": "GeoLean.RiverR03CaptureFixture.recorded_paths_and_closed_cuts_are_admitted :\n  GeoLean.RiverFormation.R03.CaptureTopology.accepts GeoLean.RiverR03CaptureFixture.selection\n      GeoLean.RiverR03CaptureFixture.selection GeoLean.RiverR03CaptureFixture.witness =\n    true"
+    },
+    "named_axioms": {
+      "GeoLean.RiverFormation.R03.CaptureTopology.Network.closed_cut_excludes_outlet": [],
+      "GeoLean.RiverFormation.R03.CaptureTopology.Network.follows_sound": [],
+      "GeoLean.RiverFormation.R03.CaptureTopology.checked_outlet_switch": [
+        "propext"
+      ],
+      "GeoLean.RiverR03CaptureControl.frozen_arrows_keep_the_later_survey_metadata": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverR03CaptureControl.frozen_topology_cannot_pass_as_an_outlet_switch": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverR03CaptureFixture.observed_outlets_switch_on_the_adopted_bracket": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RiverR03CaptureFixture.recorded_paths_and_closed_cuts_are_admitted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "bytes": 37864,
+      "sha256": "sha256:0321e1c63319fad2a542e4732919eef7b7dadbf5998261a6c59d6279edf52ec9"
+    },
+    "output": {
+      "bytes": 4409,
+      "sha256": "sha256:006678632f944f08b9583ebbe214ad61e722adb0a836bcfe794bfddc6af854f8"
+    }
+  },
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lock": {
+      "bytes": 3530,
+      "path": "lake-manifest.json",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    }
+  },
+  "finding": {
+    "after": {
+      "reachable": "new-outlet",
+      "unreachable": "old-outlet"
+    },
+    "before": {
+      "reachable": "old-outlet",
+      "unreachable": "new-outlet"
+    },
+    "control": "Only the later directed edge roster is frozen at the earlier topology. The raw source identities, map, dates and roster stay fixed. The switch fails even if the changed topology is self-selected.",
+    "obligation": "Directed paths and complementary closed cuts on a pair of co-registered dated river network surveys",
+    "remaining_premises": "Dated original survey and graph authenticity, completeness, shared physical map and observation support, transition geometry and causality, balance and field qualification remain external.",
+    "survey_times": [
+      "17/2",
+      "19/2"
+    ]
+  },
+  "format": "geolean-river-r03-capture-topology-audit/1",
+  "imports": {
+    "counts": {
+      "candidate_modules": 37,
+      "candidate_parts": 37,
+      "package_modules": 3074,
+      "package_parts": 3074,
+      "toolchain_modules": 1732,
+      "toolchain_parts": 6928
+    },
+    "inventory_sha256": "sha256:1d3494861e5b6b719b3ab931a6508d61da79237077e4fc9429fffc429c0a2787",
+    "modules": 4843,
+    "object_parts": 10039,
+    "owned_main_objects": {
+      "GeoLean.FEM.CoerciveProblem": {
+        "path": ".lake/build/lib/lean/GeoLean/FEM/CoerciveProblem.olean",
+        "sha256": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086"
+      },
+      "GeoLean.Foundation.LaxMilgram": {
+        "path": ".lake/build/lib/lean/GeoLean/Foundation/LaxMilgram.olean",
+        "sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4"
+      },
+      "GeoLean.General.PhysicalChart": {
+        "path": ".lake/build/lib/lean/GeoLean/General/PhysicalChart.olean",
+        "sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95"
+      },
+      "GeoLean.General.ScientificTypes": {
+        "path": ".lake/build/lib/lean/GeoLean/General/ScientificTypes.olean",
+        "sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23"
+      },
+      "GeoLean.RiverFormation.R03.CaptureTopology": {
+        "path": ".lake/build/lib/lean/GeoLean/RiverFormation/R03/CaptureTopology.olean",
+        "sha256": "sha256:9923669edb84f58d65955812b7ca6d47664fc914f3add42ce2faef38c1591ade"
+      },
+      "GeoLean.Scientific.Dimensions": {
+        "path": ".lake/build/lib/lean/GeoLean/Scientific/Dimensions.olean",
+        "sha256": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229"
+      },
+      "GeoLean.Scientific.Measures": {
+        "path": ".lake/build/lib/lean/GeoLean/Scientific/Measures.olean",
+        "sha256": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697"
+      },
+      "GeoLean.Scientific.UnitScales": {
+        "path": ".lake/build/lib/lean/GeoLean/Scientific/UnitScales.olean",
+        "sha256": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d"
+      },
+      "GeoLean.Scientific.VariationalTransport": {
+        "path": ".lake/build/lib/lean/GeoLean/Scientific/VariationalTransport.olean",
+        "sha256": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349"
+      },
+      "GeoLean.Units": {
+        "path": ".lake/build/lib/lean/GeoLean/Units.olean",
+        "sha256": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570"
+      },
+      "GeoLean.Wire.CanonicalCompleteness": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/CanonicalCompleteness.olean",
+        "sha256": "sha256:c5846499005ac65d8e70648455da35a77eec3932f3eff17359c38fea68316212"
+      },
+      "GeoLean.Wire.CanonicalEncoding": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/CanonicalEncoding.olean",
+        "sha256": "sha256:f73f45c26696cc9adf668b23a9f571f4ae75444c398206db67859608de7bb257"
+      },
+      "GeoLean.Wire.CanonicalRuntime": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/CanonicalRuntime.olean",
+        "sha256": "sha256:462d31afcc2ac4e0ece54feccc1591dd0d64334e852f5092104a85c6e991f77e"
+      },
+      "GeoLean.Wire.CanonicalSort": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/CanonicalSort.olean",
+        "sha256": "sha256:7cf4296a1c65ad97001141173afbc103268598df7eceffaffa740bbf37276f35"
+      },
+      "GeoLean.Wire.CanonicalValue": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/CanonicalValue.olean",
+        "sha256": "sha256:221d9cdd812ed346744977e0471ba8ed47249fe40beb2a2884d9e540d4a9aa58"
+      },
+      "GeoLean.Wire.CompletenessSupport": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/CompletenessSupport.olean",
+        "sha256": "sha256:55206c32d5a0e5ea803c050d0b0f07e709c8121045bd3290ebac3fa4a4c5ed4f"
+      },
+      "GeoLean.Wire.ContainerCompleteness": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/ContainerCompleteness.olean",
+        "sha256": "sha256:1431ce177384a4dc38027cea6e466a8cfd1054b5089dbf0f923b0244e2e76864"
+      },
+      "GeoLean.Wire.DecimalGeneration": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/DecimalGeneration.olean",
+        "sha256": "sha256:652706a4a77a7e1c0a20d935ec3dde2661bfc118a0133de18e93350d115ee57e"
+      },
+      "GeoLean.Wire.FormalGrammar": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/FormalGrammar.olean",
+        "sha256": "sha256:7619d0d8e2fa0b618c94d2bf93c47fa738d1db5063369b4391455b1bddb35629"
+      },
+      "GeoLean.Wire.GrammarAscii": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/GrammarAscii.olean",
+        "sha256": "sha256:2b29fd6decc3587c2c635363b0423a668d34cab183d359ceabde9bdbced111e2"
+      },
+      "GeoLean.Wire.GrammarCompleteness": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/GrammarCompleteness.olean",
+        "sha256": "sha256:7e983e2036b328ce31dd265e81e75ccda163fe46b9ea7aae5cf698b615c63992"
+      },
+      "GeoLean.Wire.GrammarLemmas": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/GrammarLemmas.olean",
+        "sha256": "sha256:a49471f989fdcc9c5389d9624b56bf23f5df2bd4047224436f6520d8459c97fd"
+      },
+      "GeoLean.Wire.Graph.EnvelopeCodec": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/Graph/EnvelopeCodec.olean",
+        "sha256": "sha256:6d0775c9f2585a7b4a9f70dcaddea4e7fba30746a1552364fbdfd6309051152b"
+      },
+      "GeoLean.Wire.Graph.EnvelopeTypes": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/Graph/EnvelopeTypes.olean",
+        "sha256": "sha256:324f14f85156250a38ba172e0378646e5b496e42240381826271e93213c1b038"
+      },
+      "GeoLean.Wire.Graph.FinitePaths": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/Graph/FinitePaths.olean",
+        "sha256": "sha256:3342d58714eafdd301bfb3d6f8fdb6619171e27d37f4e3b2bbf1118a66064cda"
+      },
+      "GeoLean.Wire.Graph.ReferenceBinding": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/Graph/ReferenceBinding.olean",
+        "sha256": "sha256:af52255f6ab66856cbdcc788e92688a8a5584c74d38968acf413518f4e2f846c"
+      },
+      "GeoLean.Wire.Graph.ReferenceNodes": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/Graph/ReferenceNodes.olean",
+        "sha256": "sha256:37cf72a09228ab8a03380bec20982210d72e1ec72c4d209a0563f7a78f8a621b"
+      },
+      "GeoLean.Wire.Graph.RootGraph": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/Graph/RootGraph.olean",
+        "sha256": "sha256:ef578be233a41b2e6700ef8ff502a5be6dc2165703afdbe44dd6af186c134009"
+      },
+      "GeoLean.Wire.LexicalCompleteness": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/LexicalCompleteness.olean",
+        "sha256": "sha256:74ef1faae8fc95ea98d265c4e92cfd01e347ab1d984fc709ad06db8c96a909d2"
+      },
+      "GeoLean.Wire.NormalizationResources": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/NormalizationResources.olean",
+        "sha256": "sha256:077b0dd43cecadac7cd1bb35b1c99f6e685e1b9ef2a4ba10cc5e50dafbb9b019"
+      },
+      "GeoLean.Wire.ParserSoundness": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/ParserSoundness.olean",
+        "sha256": "sha256:0042d7be62961aa2df197d27a8867ed10cb2a3627e1debb20b9f1c7b185fd30b"
+      },
+      "GeoLean.Wire.RecursiveSoundness": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/RecursiveSoundness.olean",
+        "sha256": "sha256:43486a68e772adefeba246e325c3b40c3b304dd863e60b6e2de2382fba558ffd"
+      },
+      "GeoLean.Wire.RenderingGrammar": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/RenderingGrammar.olean",
+        "sha256": "sha256:cbebd3a92191ad03dce4ff4716d3a3f111f933caca4e91eecbf1f62aa6d19855"
+      },
+      "GeoLean.Wire.RenderingSize": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/RenderingSize.olean",
+        "sha256": "sha256:327a7eff8d882d6294f9609c1395adaaa4c4f76f4b88a985ef3bfc48d271cea6"
+      },
+      "GeoLean.Wire.ResourceSoundness": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/ResourceSoundness.olean",
+        "sha256": "sha256:4783e87b9325f31d49a5d0340feabec1dd766da144aed14e6409a52d0be09cda"
+      },
+      "GeoLean.Wire.StrictJson": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/StrictJson.olean",
+        "sha256": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58"
+      },
+      "GeoLean.Wire.ValueEquality": {
+        "path": ".lake/build/lib/lean/GeoLean/Wire/ValueEquality.olean",
+        "sha256": "sha256:9b845f8898dbc9b9b7037aa860473da86b4dc439ce3a129d1472a4c2d5efd049"
+      }
+    },
+    "source_reproduced_package_objects": {},
+    "unmatched_bundle_objects": 0,
+    "unverified_objects": 0
+  },
+  "open_handoff": {
+    "additional_obligations": "Bind the adopted R03 signed survey pair, independent source completeness, mapped point and outlet identities, geometry/balance expectations and release authority to the actual candidate and operational environment.",
+    "bind_task": "GL-PILOT-RIVER_FORMATION-R03-BIND-REQUEST",
+    "handoff_task": "GL-PILOT-RIVER_FORMATION-R03-HANDOFF",
+    "missing_compatible_originals": [
+      "PROOF-REQUEST-PILOT-RIVER_FORMATION-R03",
+      "PILOT-RIVER_FORMATION-R03-WITNESS",
+      "GL-W38-PIL01-HANDOFF",
+      "GL-W48-PIL01-HANDOFF",
+      "GL-W51-PIL01-HANDOFF"
+    ],
+    "state": "open"
+  },
+  "owned_import_sources": {
+    "GeoLean.FEM.CoerciveProblem": {
+      "bytes": 7836,
+      "path": "lean/GeoLean/FEM/CoerciveProblem.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:2ac09eea2f7fbebc4396203918ebd50cf764f29b3174dd069ac55813cd4545c2"
+    },
+    "GeoLean.Foundation.LaxMilgram": {
+      "bytes": 6008,
+      "path": "lean/GeoLean/Foundation/LaxMilgram.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:9175cd255c654f736dd3606d2cac6ed47c7672b400cd8be9d6fd2e21a4d455f5"
+    },
+    "GeoLean.General.PhysicalChart": {
+      "bytes": 53358,
+      "path": "lean/GeoLean/General/PhysicalChart.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5"
+    },
+    "GeoLean.General.ScientificTypes": {
+      "bytes": 86502,
+      "path": "lean/GeoLean/General/ScientificTypes.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+    },
+    "GeoLean.RiverFormation.R03.CaptureTopology": {
+      "bytes": 6882,
+      "path": "lean/GeoLean/RiverFormation/R03/CaptureTopology.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:ef04c165b4d9475e5aa5696dcc920d487e308bee3bfb9cf99b6a7fb9351a973d"
+    },
+    "GeoLean.Scientific.Dimensions": {
+      "bytes": 10627,
+      "path": "lean/GeoLean/Scientific/Dimensions.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:332e5f7e05a096469c4f4b3601941ca991628de23d8bbed97ab8cb391644a258"
+    },
+    "GeoLean.Scientific.Measures": {
+      "bytes": 10305,
+      "path": "lean/GeoLean/Scientific/Measures.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:bb947109b8ff067ba45b88f397333b525278664ff6752cd7cbc5abff42b59a6e"
+    },
+    "GeoLean.Scientific.UnitScales": {
+      "bytes": 10613,
+      "path": "lean/GeoLean/Scientific/UnitScales.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:55f83b2de3c7e904b8d1d9a8cc0785c131ee95cbd2807b7545455b2ea87a8440"
+    },
+    "GeoLean.Scientific.VariationalTransport": {
+      "bytes": 7415,
+      "path": "lean/GeoLean/Scientific/VariationalTransport.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9"
+    },
+    "GeoLean.Units": {
+      "bytes": 1351,
+      "path": "lean/GeoLean/Units.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:baef970cc9e1ff86a04ff040fdae2d30ad4fe28e84530bb8d7cdf587137e05d2"
+    },
+    "GeoLean.Wire.CanonicalCompleteness": {
+      "bytes": 5765,
+      "path": "lean/GeoLean/Wire/CanonicalCompleteness.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:776c173eecc145569b001d48054d20ebcc0ebeeb6451e9b86e2bbaffed7f8513"
+    },
+    "GeoLean.Wire.CanonicalEncoding": {
+      "bytes": 8455,
+      "path": "lean/GeoLean/Wire/CanonicalEncoding.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:67bab50314a6b46ee6a6ccb39a4bbd1c0ae55e841c630bb9092ab21c4e451817"
+    },
+    "GeoLean.Wire.CanonicalRuntime": {
+      "bytes": 5571,
+      "path": "lean/GeoLean/Wire/CanonicalRuntime.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:c237b397807fd32ed97a5c58e7bca810c6e82cc13f945088ce85a96d7b3e0588"
+    },
+    "GeoLean.Wire.CanonicalSort": {
+      "bytes": 3553,
+      "path": "lean/GeoLean/Wire/CanonicalSort.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:7fb1e2e9ef8658eb772d41cbd4c40f10822e7389015a738d8c509314ccabcd38"
+    },
+    "GeoLean.Wire.CanonicalValue": {
+      "bytes": 10706,
+      "path": "lean/GeoLean/Wire/CanonicalValue.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:923759ba1930d84dadce236c9ffc281b16008425ae09dc30f1f3ea73f20f44ba"
+    },
+    "GeoLean.Wire.CompletenessSupport": {
+      "bytes": 8410,
+      "path": "lean/GeoLean/Wire/CompletenessSupport.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:81304a16682acc61fb9a5c86af967a2bd8554ba2dabe72c01fb9f73731d5aee2"
+    },
+    "GeoLean.Wire.ContainerCompleteness": {
+      "bytes": 16461,
+      "path": "lean/GeoLean/Wire/ContainerCompleteness.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:b6028a423d61ba242e6a05d6c64b30a757f112faed977223cbb9b09394dc6b65"
+    },
+    "GeoLean.Wire.DecimalGeneration": {
+      "bytes": 5761,
+      "path": "lean/GeoLean/Wire/DecimalGeneration.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:0e877fbb1add6fcc703513b60b2cff31d3801f049ee97bfd153bb051f7013747"
+    },
+    "GeoLean.Wire.FormalGrammar": {
+      "bytes": 7394,
+      "path": "lean/GeoLean/Wire/FormalGrammar.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53"
+    },
+    "GeoLean.Wire.GrammarAscii": {
+      "bytes": 6105,
+      "path": "lean/GeoLean/Wire/GrammarAscii.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:fb52f09aa739646afab52faef6a02d72c4c4a5bf420a49be0174b7906ed4d32b"
+    },
+    "GeoLean.Wire.GrammarCompleteness": {
+      "bytes": 7696,
+      "path": "lean/GeoLean/Wire/GrammarCompleteness.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:e9a0e95cedd33ba38b02c961bb71c783b69672cff57ef94a463fb9064607f2d5"
+    },
+    "GeoLean.Wire.GrammarLemmas": {
+      "bytes": 2866,
+      "path": "lean/GeoLean/Wire/GrammarLemmas.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:e9173e17e92183dbbc81031bc70c848267e526dcf8ced2c76baab1a815745c36"
+    },
+    "GeoLean.Wire.Graph.EnvelopeCodec": {
+      "bytes": 8577,
+      "path": "lean/GeoLean/Wire/Graph/EnvelopeCodec.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:81e31542e23bfbc21a47df0db5b48e005e2b8248023b7652320508aae9596542"
+    },
+    "GeoLean.Wire.Graph.EnvelopeTypes": {
+      "bytes": 5198,
+      "path": "lean/GeoLean/Wire/Graph/EnvelopeTypes.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:b2933e0e39fad5524eb48f0b231241e80434cf30b4c23bef0992fe862afec9de"
+    },
+    "GeoLean.Wire.Graph.FinitePaths": {
+      "bytes": 6903,
+      "path": "lean/GeoLean/Wire/Graph/FinitePaths.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:bc7ccbd359d25d4ba52e494d6ed50b6f0522266bb4fe82928e09ff46589a2a7f"
+    },
+    "GeoLean.Wire.Graph.ReferenceBinding": {
+      "bytes": 8641,
+      "path": "lean/GeoLean/Wire/Graph/ReferenceBinding.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:c60b263857378e72ded1cfb0ef9d0ccb08a41e3a1de8e8b594278aa928382f8e"
+    },
+    "GeoLean.Wire.Graph.ReferenceNodes": {
+      "bytes": 9306,
+      "path": "lean/GeoLean/Wire/Graph/ReferenceNodes.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:dfed6b1245c578c4ecd153d7a3854350032b35a8aa100bfdbaa6f7f55954bcc2"
+    },
+    "GeoLean.Wire.Graph.RootGraph": {
+      "bytes": 11164,
+      "path": "lean/GeoLean/Wire/Graph/RootGraph.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:92870aa523006fb729813236d1af9951ddb72bd3b605e9962aa2fd3af898915e"
+    },
+    "GeoLean.Wire.LexicalCompleteness": {
+      "bytes": 11395,
+      "path": "lean/GeoLean/Wire/LexicalCompleteness.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:27a0b9bb52a4c0735503914ec2268434031bc62cac6585a434548a3650f9c50d"
+    },
+    "GeoLean.Wire.NormalizationResources": {
+      "bytes": 2029,
+      "path": "lean/GeoLean/Wire/NormalizationResources.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:74e78c13272a026583b2559b5ce2d2a8e6677bd8b6a8bd1f23be40f0c8855364"
+    },
+    "GeoLean.Wire.ParserSoundness": {
+      "bytes": 10667,
+      "path": "lean/GeoLean/Wire/ParserSoundness.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a"
+    },
+    "GeoLean.Wire.RecursiveSoundness": {
+      "bytes": 20805,
+      "path": "lean/GeoLean/Wire/RecursiveSoundness.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:e05ebf11efdfbfd51bdf07fac358fa311288d4619b3c00bfa28db8d737f83640"
+    },
+    "GeoLean.Wire.RenderingGrammar": {
+      "bytes": 7290,
+      "path": "lean/GeoLean/Wire/RenderingGrammar.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:68084efb54e20fad8dcacdf0aa797900195261abee27021e5561372bbf5d3e61"
+    },
+    "GeoLean.Wire.RenderingSize": {
+      "bytes": 6802,
+      "path": "lean/GeoLean/Wire/RenderingSize.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:c7fe064daa2358808b176beb6260f48294d43f6c29c9d0e3a3d8719d16ed1c49"
+    },
+    "GeoLean.Wire.ResourceSoundness": {
+      "bytes": 15635,
+      "path": "lean/GeoLean/Wire/ResourceSoundness.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:87cf14d25a194981720655267636287ec0f769b6e6d0aa4ce351d5d4bb445c72"
+    },
+    "GeoLean.Wire.StrictJson": {
+      "bytes": 8924,
+      "path": "lean/GeoLean/Wire/StrictJson.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43"
+    },
+    "GeoLean.Wire.ValueEquality": {
+      "bytes": 1976,
+      "path": "lean/GeoLean/Wire/ValueEquality.lean",
+      "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+      "sha256": "sha256:bbbdfe61d67b6a629468dba0d14561ab805e863842a0e98bbe9b74608249aecc"
+    }
+  },
+  "replays": {
+    "negative": {
+      "bytes": 4453,
+      "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03/local-r03-capture-topology-replay-negative.json",
+      "sha256": "sha256:38c66eadc651604a3f6bb20a86efdc468c3ebfc59d2fbcf50a88a9bad5143050"
+    },
+    "positive": {
+      "bytes": 13863,
+      "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03/local-r03-capture-topology-replay-positive.json",
+      "sha256": "sha256:7e800c67658972d816e93737f092fa1fb2bd7729122ab0e48fd2e3077521b2b5"
+    }
+  },
+  "scope": {
+    "bytes": 2518,
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R03/local-r03-capture-topology-scope.json",
+    "revision": "df0e87aa4189e645bb0a56b6025a522bff2256f7",
+    "sha256": "sha256:868ed939fe4226016d993e2cbdc1c300e626a984b631b9b948d0960eb381c119"
+  },
+  "source": {
+    "bytes": 6882,
+    "path": "lean/GeoLean/RiverFormation/R03/CaptureTopology.lean",
+    "revision": "8634d3ea1c907074e566b3885ea892064fe7784b",
+    "sha256": "sha256:ef04c165b4d9475e5aa5696dcc920d487e308bee3bfb9cf99b6a7fb9351a973d"
+  },
+  "source_object": {
+    "bytes": 614648,
+    "path": ".lake/build/lib/lean/GeoLean/RiverFormation/R03/CaptureTopology.olean",
+    "sha256": "sha256:9923669edb84f58d65955812b7ca6d47664fc914f3add42ce2faef38c1591ade"
+  },
+  "task": "GL-PILOT-RIVER_FORMATION-R03-AUDIT",
+  "upstream": [
+    {
+      "named_scoped_support": "GeoLean.General.ForecastRoster.check_source",
+      "receipt": {
+        "bytes": 8815,
+        "path": "release/formal-handoffs/GL-W38-PIL01/local-forecast-chronology-audit.json",
+        "revision": "6a5ccd39bb218de4d66df7b63776afe8a27cc912",
+        "sha256": "sha256:a7c5f1d21710511c620b4ed42176ebbdd4b830ddf9831007627cbb67b25cb309"
+      },
+      "retained_meaning": "Original chronology source and exact milestone order",
+      "task": "GL-W38-PIL01-AUDIT"
+    },
+    {
+      "named_scoped_support": "GeoLean.FloodingR03SurveyGraphProofFixture.exact_edge_composes_depth_comparison",
+      "receipt": {
+        "bytes": 47724,
+        "path": "release/formal-handoffs/GL-W48-PIL01/local-r03-survey-graph-audit.json",
+        "revision": "5278685f0806cef4317330973a7c62d58d486138",
+        "sha256": "sha256:949481561ffd2c59defd3845b24231a8cbc266dc8c7e44123116ca3f4115426b"
+      },
+      "retained_meaning": "Exact predecessor and scoped endpoint composition",
+      "task": "GL-W48-PIL01-AUDIT"
+    },
+    {
+      "named_scoped_support": "GeoLean.Foundation.HydraulicWitnessApplicability.Checked.applies_to_endpoint",
+      "receipt": {
+        "bytes": 31873,
+        "path": "release/formal-handoffs/GL-W51-PIL01/local-hydraulic-witness-audit.json",
+        "revision": "3c4c0a5876adae142e2d3444798a08159c6524fe",
+        "sha256": "sha256:bf8ecf3d2489a9d4c2be6e79b82b2f185b5fcc77e7849586f57eb1c5d214445a"
+      },
+      "retained_meaning": "Original applicability and narrow scientific authority",
+      "task": "GL-W51-PIL01-AUDIT"
+    }
+  ]
+}
