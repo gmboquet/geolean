@@ -1,0 +1,104 @@
+{
+  "base_fixture": {
+    "bytes": 2306,
+    "path": "release/formal-handoffs/GL-W02-A01/local-canonical-domain-fixture-positive.json",
+    "revision": "b6ed2704988df847747815dac7a305778efe88df",
+    "sha256": "sha256:9c45501ae4997f809f7d6f451d47a10538365a267fcef1e68f7ff59e2b8a02ea"
+  },
+  "controls": {
+    "changed_domain": {
+      "expected": [
+        true,
+        false
+      ],
+      "single_change": "Select legacy SciCert only for the second checked original."
+    },
+    "tightened_nodes": {
+      "expected": "nodeLimit",
+      "single_change": "Set the second selected node limit to two."
+    }
+  },
+  "depends_on": [
+    "GL-W02-A01-SCOPE"
+  ],
+  "development_fixture": {
+    "compiled_object": {
+      "bytes": 82776,
+      "sha256": "sha256:2f1ff5ef1e4c28f0df46989b1ad1ec6d39dbea231f3c61b3ad823d757f95cd22"
+    },
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.CanonicalSourceDomainFixture.changed_domain_refuses_preimage_equality": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceDomainFixture.same_geolean_domain_retains_meaning": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceDomainFixture.same_legacy_domain_retains_meaning": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.CanonicalSourceDomainFixture.tightened_nodes_refuse_original": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "exact_originals": [
+    {
+      "bytes": 34,
+      "path": "tests/fixtures/canonical_source/domain-left.json",
+      "sha256": "sha256:aa653f2a37162e4be12530c7656f83dfdb7252c8a21c063908c1c14a6aad6f68"
+    },
+    {
+      "bytes": 24,
+      "path": "tests/fixtures/canonical_source/domain-right.json",
+      "sha256": "sha256:46ab75759aa338cc8640458dfce95609222c4674f0ced31b870fcc9ee9993279"
+    }
+  ],
+  "fixture": {
+    "bytes": 1807,
+    "path": "tests/lean/accept/CanonicalSourceDomain.lean",
+    "sha256": "sha256:a217476cc21d1666109d92121240fa8ade050787c98d69f324d316e3e3d737f4"
+  },
+  "format": "geolean-w02-canonical-domain-fixture/1",
+  "implementation": {
+    "bytes": 3220,
+    "path": "release/formal-handoffs/GL-W02-A01/local-canonical-domain-implementation.json",
+    "revision": "af9dc1defa830d5298c8d899fcda54ab8f2aea3e",
+    "sha256": "sha256:8efacf7dc1f89a989235f04fd0c32fd19ed5e8a3a237d1e5b728d131b002f92d"
+  },
+  "independent_expected": {
+    "canonical_utf8": "{\"A\":[1,false],\"z\":\"A\"}",
+    "geolean_preimage": {
+      "bytes": 40,
+      "sha256": "sha256:dbb0772cf64a9f6cd674e72505fda7bc3783d3f84e22c2549ec777680477a3e6"
+    },
+    "legacy_preimage": {
+      "bytes": 40,
+      "sha256": "sha256:d26a52a87450f1f18dc4ac0a7eb31838a1018e1df922b068f13fbb1b18f693b3"
+    }
+  },
+  "scope": {
+    "bytes": 2720,
+    "path": "release/formal-handoffs/GL-W02-A01/local-canonical-domain-scope.json",
+    "revision": "aa61107612df95c7f3d9b3acaa4bb9d7d5d57e95",
+    "sha256": "sha256:f0d9d596debaa1573a3f263423abc7eabe5548442cab91cd71370bb4075ab1fc"
+  },
+  "status": "selected_native_fixture",
+  "task": "GL-W02-A01-FIXTURE-NEGATIVE"
+}

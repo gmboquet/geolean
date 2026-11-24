@@ -28,4 +28,17 @@ theorem same_legacy_domain_retains_meaning : compare .sciCertCoreV02 .sciCertCor
 #print axioms same_geolean_domain_retains_meaning
 #print axioms same_legacy_domain_retains_meaning
 
+theorem changed_domain_refuses_preimage_equality : compare .geoLeanCoreV02 .sciCertCoreV02 = some (true, false) :=
+  by decide +kernel
+
+private def tightenedNodesRefused : Bool :=
+  match checkSource rightInput {rightLimits with nodes := 2} with
+  | .error .nodeLimit => true
+  | _ => false
+
+theorem tightened_nodes_refuse_original : tightenedNodesRefused = true := by decide +kernel
+
+#print axioms changed_domain_refuses_preimage_equality
+#print axioms tightened_nodes_refuse_original
+
 end GeoLean.CanonicalSourceDomainFixture
