@@ -1,0 +1,146 @@
+{
+  "changed_inventory": {
+    "affine.json": {
+      "bytes": 993,
+      "sha256": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3"
+    },
+    "alignment.json": {
+      "bytes": 1617,
+      "sha256": "sha256:bcd39ec20e88e865a78dfe7d303c724a90f894405412ee54d8c13ff35aabcf99"
+    },
+    "chronology.csv": {
+      "bytes": 379,
+      "sha256": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8"
+    },
+    "context.json": {
+      "bytes": 24439,
+      "sha256": "sha256:bdcb563e3d9137db0d52a265d94b338dcd0c15dc47ccf05ca3e9339942827acf"
+    },
+    "fossils.csv": {
+      "bytes": 1185,
+      "sha256": "sha256:83039fdef561256498cda81c9fe54a7b60d106d86ed866e774181eedaa9dbe1a"
+    },
+    "history.json": {
+      "bytes": 152521,
+      "sha256": "sha256:6b4667ab33f1d34825fc0850569f69185fff6d4605f3100cb7b7431284f52b74"
+    },
+    "numerical.json": {
+      "bytes": 4834,
+      "sha256": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80"
+    },
+    "observation-publication.json": {
+      "bytes": 2846,
+      "sha256": "sha256:42ac17b5e2395df271c886ee8f42ec7d95d0aec95513d19ea3f8e3f258aa0c65"
+    },
+    "protocol.json": {
+      "bytes": 13834,
+      "sha256": "sha256:096e84d5dc6de2d9abed4093e4feb4eeb306a0bf9f5c309330e816034e797953"
+    },
+    "publication.json": {
+      "bytes": 506119,
+      "sha256": "sha256:91b430298a7e110fb51071b2339d8cd2d603a9b6c5c7fa26f417da76b3dfcdaf"
+    },
+    "readouts.csv": {
+      "bytes": 3722,
+      "sha256": "sha256:b60a5691490f0724151e1cf3689c1788535fa12a0c2b3ba09dfc06095cba5f5d"
+    },
+    "registration.json": {
+      "bytes": 473,
+      "sha256": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+    },
+    "request.json": {
+      "bytes": 1031,
+      "sha256": "sha256:490f4f649c990c6a713513d5fb7070a8b75c315f45ec74980e14b6fbf6cdc6c8"
+    }
+  },
+  "depends_on": [
+    {
+      "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/local-inverse-scope.json",
+      "revision": "3efb348143acfd4c67bb2fbed702019baf794f26",
+      "sha256": "sha256:d7cf3b2111cbb7fffc2ade8f46221b7f579cf18160857d220b53f6a8323eb50b",
+      "task": "GL-E2E-INVERSE-UQ-SCOPE"
+    }
+  ],
+  "expected": {
+    "decode": "The changed request is a valid byte document and both inputs decode.",
+    "fem": "The checked FEM witness cannot reproduce the changed certificate request. The direct FEM replay returns none.",
+    "inverse": "The same executable receives the changed original request and returns none at resolution before inverse report checks.",
+    "stdout": "REFUSED: selected original FEM request failed the FEM replay"
+  },
+  "fixed_control_source": {
+    "bytes": 3996,
+    "sha256": "sha256:bf454026aa8462f54f7b6ab497d5fc05aa48fab86f09a3c80317ba32955c0502"
+  },
+  "format": "geolean-local-inverse-negative-fixture/1",
+  "mutation": {
+    "changed": "3/1",
+    "exact_bytes_after": "\"energy_error_bound\":\"3/1\"",
+    "exact_bytes_before": "\"energy_error_bound\":\"2/1\"",
+    "immutable_document_count": 12,
+    "original": "2/1",
+    "role": "request.json",
+    "selector": "$.energy_error_bound"
+  },
+  "original_inventory": {
+    "affine.json": {
+      "bytes": 993,
+      "sha256": "sha256:1459bb96a6546de45a54bdc374c48e93da12658eb1a35205f2bddf9783a5a1f3"
+    },
+    "alignment.json": {
+      "bytes": 1617,
+      "sha256": "sha256:bcd39ec20e88e865a78dfe7d303c724a90f894405412ee54d8c13ff35aabcf99"
+    },
+    "chronology.csv": {
+      "bytes": 379,
+      "sha256": "sha256:86686573edbf97a98d69ac98d332c4622735d173b1ec3ae2b0fff6bd5fa31fb8"
+    },
+    "context.json": {
+      "bytes": 24439,
+      "sha256": "sha256:bdcb563e3d9137db0d52a265d94b338dcd0c15dc47ccf05ca3e9339942827acf"
+    },
+    "fossils.csv": {
+      "bytes": 1185,
+      "sha256": "sha256:83039fdef561256498cda81c9fe54a7b60d106d86ed866e774181eedaa9dbe1a"
+    },
+    "history.json": {
+      "bytes": 152521,
+      "sha256": "sha256:6b4667ab33f1d34825fc0850569f69185fff6d4605f3100cb7b7431284f52b74"
+    },
+    "numerical.json": {
+      "bytes": 4834,
+      "sha256": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80"
+    },
+    "observation-publication.json": {
+      "bytes": 2846,
+      "sha256": "sha256:42ac17b5e2395df271c886ee8f42ec7d95d0aec95513d19ea3f8e3f258aa0c65"
+    },
+    "protocol.json": {
+      "bytes": 13834,
+      "sha256": "sha256:096e84d5dc6de2d9abed4093e4feb4eeb306a0bf9f5c309330e816034e797953"
+    },
+    "publication.json": {
+      "bytes": 506119,
+      "sha256": "sha256:91b430298a7e110fb51071b2339d8cd2d603a9b6c5c7fa26f417da76b3dfcdaf"
+    },
+    "readouts.csv": {
+      "bytes": 3722,
+      "sha256": "sha256:b60a5691490f0724151e1cf3689c1788535fa12a0c2b3ba09dfc06095cba5f5d"
+    },
+    "registration.json": {
+      "bytes": 473,
+      "sha256": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+    },
+    "request.json": {
+      "bytes": 1031,
+      "sha256": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2"
+    }
+  },
+  "positive_control": {
+    "path": "release/formal-handoffs/GL-E2E-INVERSE-UQ/local-inverse-positive-fixture.json",
+    "revision": "36c6bdd7e66920de398779b964f24da957d7910e",
+    "sha256": "sha256:4b75fe2a9b59a5fe567f0b1315456b389d549ebb8af178cace5b9444d97f2de0",
+    "task": "GL-E2E-INVERSE-UQ-FIXTURE-POSITIVE"
+  },
+  "status": "prepared",
+  "task": "GL-E2E-INVERSE-UQ-FIXTURE-NEGATIVE"
+}
