@@ -1,0 +1,94 @@
+{
+  "base_revision": "1c17fcd53ae8e9b350a4f093d3465ff8f198568e",
+  "continuation": {
+    "depends_on": [
+      "GL-W48-SCI01-CHANGE-01"
+    ],
+    "execute": "Decode the fixed original roster of numerical, closure, chronology, measurement, sampling and structural uncertainty. Bind each channel to its corresponding independently selected original source and retain deduplicated shared-error groups without merging the six distinct identities.",
+    "expected": "Each channel keeps its typed role and original source. Repeated shared-group identity does not add independent evidence. Changing any source or the roster is refused.",
+    "task": "GL-W48-SCI01-CHANGE-02"
+  },
+  "depends_on": [
+    "GL-W48-SCI01-SCOPE"
+  ],
+  "development_original_check": {
+    "derivation": "Canonical three-field semantic envelope over the original source digest and embedded request. The alternative adds a full measured-record requirement, substitutes the useful width from 1/10 to 1/5, or substitutes the exact measured source digest. Each changed envelope was separately measured.",
+    "derived_requests": {
+      "changedWidth": "sha256:7b89f4acea875e6bb3f3b357caa3103341f9939ed485ed0189f381d9365bd361",
+      "original": "sha256:917b16afadfc4ec3b7f5525abf1ccfa77cd779760ef2083c4395b51488ff8de2",
+      "strict": "sha256:644ae38c4cee22beea7a35b26edb4277c09bd20a440693bf63641647a706ebb3",
+      "wrongSource": "sha256:1c949e6235c65ecb739a28b15dcd1e804cf7c1dcefda7241048fee40d95b73a1"
+    },
+    "diagnostics_sha256": "sha256:45bee38a33750b01b80d6050023be8ba41dd36c796a09361044e5486500437c8",
+    "executed": "lake env lean -j 1 --tstack=65536 -M 24576 --root=\"$SCOPE\" -o \"$SCOPE/ScientificChainInputCheck.olean\" \"$SCOPE/ScientificChainInputCheck.lean\"",
+    "observations": {
+      "additional_measurement_requirement_retained": true,
+      "changed_claim_refused": true,
+      "forged_source_pin_refused": true,
+      "horizon": [
+        "0",
+        "1/2"
+      ],
+      "original_and_strict_request_selected": true,
+      "stale_request_pin_refused": true,
+      "target_id": "diversity-change",
+      "useful_width": "1/10"
+    },
+    "original": {
+      "bytes": 28210,
+      "path": "examples/e2e_geoscience/calibrated_history/compatible.json",
+      "repository": "SciCert",
+      "revision": "11289104b3865a9c2cf9a149f692ad2f51eb9057",
+      "sha256": "sha256:d5f456457a5f8ad82ab61bbd0161701b9eac9b3b4ec99c6a4961dafcb8ddb42b"
+    },
+    "run_object_sha256": "sha256:d628c248fca5e10294485ff43a5a6a94266ffdb830ccb707fb154c8308794892",
+    "run_source": "import GeoLean.Proof.ScientificChainSource\n\nopen GeoLean.Wire GeoLean.Proof.ScientificChainSource\ndef bytes (text : String) : List UInt8 := text.toUTF8.data.toList\ndef source := bytes (include_str \"compatibility-source.json\")\ndef limits : Limits := \u27e8262144, 64, 500000, 8192\u27e9\n\ndef original := bytes (include_str \"original.json\")\ndef originalPin := \"sha256:917b16afadfc4ec3b7f5525abf1ccfa77cd779760ef2083c4395b51488ff8de2\"\ndef strict := bytes (include_str \"strict.json\")\ndef strictPin := \"sha256:644ae38c4cee22beea7a35b26edb4277c09bd20a440693bf63641647a706ebb3\"\ndef changedWidth := bytes (include_str \"changedWidth.json\")\ndef changedWidthPin := \"sha256:7b89f4acea875e6bb3f3b357caa3103341f9939ed485ed0189f381d9365bd361\"\ndef wrongSource := bytes (include_str \"wrongSource.json\")\ndef wrongSourcePin := \"sha256:1c949e6235c65ecb739a28b15dcd1e804cf7c1dcefda7241048fee40d95b73a1\"\n\ndef hashBytes (input : List UInt8) : String :=\n  (([(source, \"sha256:d5f456457a5f8ad82ab61bbd0161701b9eac9b3b4ec99c6a4961dafcb8ddb42b\"), (original, originalPin), (strict, strictPin), (changedWidth, changedWidthPin), (wrongSource, wrongSourcePin)].find? fun known => known.1 == input).map Prod.snd).getD \"\"\n\ndef selected (pin : String) (request : List UInt8) := bind hashBytes pin source request limits 4096\ndef projection (pin : String) (request : List UInt8) := (selected pin request).map fun checked =>\n  (checked.claim.target, checked.claim.horizon.start, checked.claim.horizon.finish,\n    checked.claim.maximumUsefulWidth, checked.requiresMeasurements)\n\n#guard projection originalPin original = some (\"diversity-change\", 0, 1/2, 1/10, false)\n#guard projection strictPin strict = some (\"diversity-change\", 0, 1/2, 1/10, true)\n#guard !(selected originalPin strict).isSome\n#guard !(selected changedWidthPin changedWidth).isSome\n#guard !(selected wrongSourcePin wrongSource).isSome\n#eval projection originalPin original\n#eval projection strictPin strict\n#eval ((selected originalPin strict).isSome, (selected changedWidthPin changedWidth).isSome,\n  (selected wrongSourcePin wrongSource).isSome)\n\n#print axioms Checked.source_meaning\n#print axioms Checked.measurement_requirement\n",
+    "run_source_sha256": "sha256:ae8996c153d495c2794b1b7bab631756116a7ee244bfc6e35bcb15046c70c104",
+    "scope": "Standalone request-selection control using the committed source bytes and a finite independently checked preimage table. The original scientific branch obligations are still open."
+  },
+  "format": "geolean-local-development-handoff/1",
+  "remaining": [
+    "Bind the uncertainty identities and exact original remaps and branch certificates, then connect the adopted threshold and conditional feedback result."
+  ],
+  "result": "The source-bound checker opens the exact original scientific source and separate independently pinned semantic request. Both raw claims must share canonical bytes and decode to the same typed target, horizon and useful width. An additional measurement requirement is retained from either approved location.",
+  "scope": {
+    "bytes": 3439,
+    "path": "release/formal-handoffs/GL-W48-SCI01/local-scientific-chain-scope.json",
+    "sha256": "sha256:39cdd52c7385bef2a007fcd62ec353d8a9f850f5398d1d54b2c1f4120f08145e"
+  },
+  "source": {
+    "bytes": 7448,
+    "path": "lean/GeoLean/Proof/ScientificChainSource.lean",
+    "sha256": "sha256:82617a243f55ccf5c663625f7159de0c5c482b885b6cfc00e74384f59f2fd354"
+  },
+  "task": "GL-W48-SCI01-CHANGE-01",
+  "verification": {
+    "build": "lake build +GeoLean.Proof.ScientificChainSource",
+    "build_diagnostics_sha256": "sha256:8c6a086b4ca8deea52596557daa7006fd38dcef8b63e11039253eb9e0c661b09",
+    "compiled_object_sha256": "sha256:411f2d1c755ca3490174af15d22bf455e3f31ca2aa33d0dffb2ad2048eb15250",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "named_axioms": {
+      "GeoLean.Proof.ScientificChainSource.Checked.measurement_requirement": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Proof.ScientificChainSource.Checked.source_meaning": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "official_bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  }
+}
