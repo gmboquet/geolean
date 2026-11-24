@@ -1,0 +1,579 @@
+{
+  "audited_names": {
+    "module": {
+      "GeoLean.Dynamics.DissipativeDecay.exponential_average": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.BoundaryJump.encloses": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.CheckedTarget.jump_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.CheckedTarget.mean_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.CheckedTarget.point_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.CheckedWindow.physical_mean": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.Endpoint.with_regime": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.Regime.dissipative_mean": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.Regime.elapsedSignal_solves": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.Regime.physical_mean": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.Regime.point_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.Regime.with_bias": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.Window.encloses": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.Window.radius_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.adjacent_window_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.integralMean_adjacent": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.integralMean_shift": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics.weightedMean_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "negative": {
+      "GeoLean.RegimeWindowStatisticsFixture.all_three_original_targets_accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RegimeWindowStatisticsFixture.selected_endpoint_has_own_physical_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RegimeWindowStatisticsFixture.signed_jump_covers_the_two_actual_limits": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RegimeWindowStatisticsFixture.true_whole_mean_and_report_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "positive": {
+      "GeoLean.RegimeWindowStatisticsFixture.all_three_original_targets_accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RegimeWindowStatisticsFixture.selected_endpoint_has_own_physical_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RegimeWindowStatisticsFixture.signed_jump_covers_the_two_actual_limits": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RegimeWindowStatisticsFixture.true_whole_mean_and_report_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "checked_claim": {
+    "module": {
+      "object_sha256": "sha256:78d6e4b381fddd3cff7d1de0d745de081c04a86a32a5f5dab74fe4989a0c9fa2",
+      "source": "lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+      "source_sha256": "sha256:7f724f9eee38271660832244ba83443b0ee26c4a5951a5cd1c893d9927618d0f"
+    },
+    "premises": "Verify a duration-weighted mean of one independently selected physical response over two exact adjacent time supports separated by a selected transition. Retain each regime center, supported transient with its own local origin, and discretization bias. Endpoint response and one-sided boundary jump are separate selected targets with separate evidence and generators.",
+    "signature": "GeoLean.Dynamics.RegimeWindowStatistics.CheckedTarget.mean_enclosure\n  {selected submitted : GeoLean.Dynamics.RegimeWindowStatistics.Window}\n  {reported : GeoLean.Dynamics.RegimeWindowStatistics.MeanReport} {maximum : ℚ}\n  (checked :\n    GeoLean.Dynamics.RegimeWindowStatistics.CheckedTarget (GeoLean.Dynamics.RegimeWindowStatistics.Target.mean selected)\n      (GeoLean.Dynamics.RegimeWindowStatistics.Target.mean submitted)\n      (GeoLean.Dynamics.RegimeWindowStatistics.Output.mean reported) maximum)\n  (response : ℝ → ℝ) (left : selected.before.MeanEvidence response) (right : selected.after.MeanEvidence response) :\n  |GeoLean.Dynamics.RegimeWindowStatistics.integralMean response ↑selected.before.start ↑selected.after.finish -\n          ↑reported.center| ≤\n      ↑reported.radius ∧\n    ↑reported.radius ≤ ↑maximum\nGeoLean.Dynamics.RegimeWindowStatistics.CheckedTarget.point_enclosure\n  {selected submitted : GeoLean.Dynamics.RegimeWindowStatistics.Endpoint}\n  {reported : GeoLean.Dynamics.RegimeWindowStatistics.Band} {maximum : ℚ} {response : ℝ → ℝ}\n  (checked :\n    GeoLean.Dynamics.RegimeWindowStatistics.CheckedTarget\n      (GeoLean.Dynamics.RegimeWindowStatistics.Target.point selected)\n      (GeoLean.Dynamics.RegimeWindowStatistics.Target.point submitted)\n      (GeoLean.Dynamics.RegimeWindowStatistics.Output.point reported) maximum)\n  (evidence : selected.Evidence response) :\n  |response ↑selected.time - ↑reported.center| ≤ ↑reported.radius ∧ ↑reported.radius ≤ ↑maximum\nGeoLean.Dynamics.RegimeWindowStatistics.CheckedTarget.jump_enclosure\n  {selected submitted : GeoLean.Dynamics.RegimeWindowStatistics.BoundaryJump}\n  {reported : GeoLean.Dynamics.RegimeWindowStatistics.Band} {maximum : ℚ} {response : ℝ → ℝ} {before after : ℝ}\n  (checked :\n    GeoLean.Dynamics.RegimeWindowStatistics.CheckedTarget (GeoLean.Dynamics.RegimeWindowStatistics.Target.jump selected)\n      (GeoLean.Dynamics.RegimeWindowStatistics.Target.jump submitted)\n      (GeoLean.Dynamics.RegimeWindowStatistics.Output.jump reported) maximum)\n  (evidence : selected.LimitEvidence response before after) :\n  |after - before - ↑reported.center| ≤ ↑reported.radius ∧ ↑reported.radius ≤ ↑maximum\nGeoLean.Dynamics.RegimeWindowStatistics.Regime.elapsedSignal_solves\n  (regime : GeoLean.Dynamics.RegimeWindowStatistics.Regime) (initial time : ℝ) :\n  regime.elapsedSignal initial 0 = initial ∧\n    HasDerivAt (regime.elapsedSignal initial) (-(↑regime.margin * (regime.elapsedSignal initial time - ↑regime.center)))\n      time"
+  },
+  "compiler_and_imports": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiled_geolean_imports": {
+      "GeoLean.Dynamics.DissipativeDecay": {
+        "object_sha256": "sha256:8f0e68d02512a5ad5f19c1f8803a587bc8f125014884628cf49ae9232dcc4b19",
+        "source": "lean/GeoLean/Dynamics/DissipativeDecay.lean",
+        "source_sha256": "sha256:28bd7eee20fc508ba0415e0a3a79fff7c8fcc292a23960e28db1d9a5ac8d6257"
+      },
+      "GeoLean.Dynamics.RegimeWindowStatistics": {
+        "object_sha256": "sha256:78d6e4b381fddd3cff7d1de0d745de081c04a86a32a5f5dab74fe4989a0c9fa2",
+        "source": "lean/GeoLean/Dynamics/RegimeWindowStatistics.lean",
+        "source_sha256": "sha256:7f724f9eee38271660832244ba83443b0ee26c4a5951a5cd1c893d9927618d0f"
+      },
+      "GeoLean.FEM.CoerciveProblem": {
+        "object_sha256": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086",
+        "source": "lean/GeoLean/FEM/CoerciveProblem.lean",
+        "source_sha256": "sha256:2ac09eea2f7fbebc4396203918ebd50cf764f29b3174dd069ac55813cd4545c2"
+      },
+      "GeoLean.Foundation.LaxMilgram": {
+        "object_sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4",
+        "source": "lean/GeoLean/Foundation/LaxMilgram.lean",
+        "source_sha256": "sha256:9175cd255c654f736dd3606d2cac6ed47c7672b400cd8be9d6fd2e21a4d455f5"
+      },
+      "GeoLean.General.PhysicalChart": {
+        "object_sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+        "source": "lean/GeoLean/General/PhysicalChart.lean",
+        "source_sha256": "sha256:cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5"
+      },
+      "GeoLean.General.ScientificTypes": {
+        "object_sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+        "source": "lean/GeoLean/General/ScientificTypes.lean",
+        "source_sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+      },
+      "GeoLean.Scientific.Dimensions": {
+        "object_sha256": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229",
+        "source": "lean/GeoLean/Scientific/Dimensions.lean",
+        "source_sha256": "sha256:332e5f7e05a096469c4f4b3601941ca991628de23d8bbed97ab8cb391644a258"
+      },
+      "GeoLean.Scientific.Measures": {
+        "object_sha256": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697",
+        "source": "lean/GeoLean/Scientific/Measures.lean",
+        "source_sha256": "sha256:bb947109b8ff067ba45b88f397333b525278664ff6752cd7cbc5abff42b59a6e"
+      },
+      "GeoLean.Scientific.UnitScales": {
+        "object_sha256": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d",
+        "source": "lean/GeoLean/Scientific/UnitScales.lean",
+        "source_sha256": "sha256:55f83b2de3c7e904b8d1d9a8cc0785c131ee95cbd2807b7545455b2ea87a8440"
+      },
+      "GeoLean.Scientific.VariationalTransport": {
+        "object_sha256": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349",
+        "source": "lean/GeoLean/Scientific/VariationalTransport.lean",
+        "source_sha256": "sha256:a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9"
+      },
+      "GeoLean.Units": {
+        "object_sha256": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570",
+        "source": "lean/GeoLean/Units.lean",
+        "source_sha256": "sha256:baef970cc9e1ff86a04ff040fdae2d30ad4fe28e84530bb8d7cdf587137e05d2"
+      }
+    },
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lakefile_sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12",
+    "package_overrides_sha256": "sha256:bdbaadea7a0d85a6dfb2c8dee6adf6f3176a0c05e4580d316bf0c1d0542c016d",
+    "toolchain_file_sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+  },
+  "decay_implementation_prerequisite": {
+    "checked_supporting_name": {
+      "GeoLean.Dynamics.DissipativeDecay.exponential_average": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "compiled_import": {
+      "object_sha256": "sha256:8f0e68d02512a5ad5f19c1f8803a587bc8f125014884628cf49ae9232dcc4b19",
+      "source": "lean/GeoLean/Dynamics/DissipativeDecay.lean",
+      "source_sha256": "sha256:28bd7eee20fc508ba0415e0a3a79fff7c8fcc292a23960e28db1d9a5ac8d6257"
+    },
+    "introduced_with": "GL-W43-SCI03-CHANGE-02",
+    "scope": "Positive scalar decay, nonnegative elapsed start, and positive window duration support the rational decay average. The separate physical bias and its scoped evidence remain explicit.",
+    "source_revision": "11ba14526ea9fdf850f87e9078da69591275c68e"
+  },
+  "depends_on": [
+    "GL-W43-SCI03-REPLAY-POSITIVE",
+    "GL-W43-SCI03-REPLAY-NEGATIVE"
+  ],
+  "development_revision": "b29a75ef769ca6026bac4fcb89fcf25d02f624da",
+  "external_import_evidence_sha256": "sha256:235db76a1047f30a6dc5bfc051d17be96101f000749ce2ccda6f81d372591295",
+  "format": "geolean-local-development-handoff/1",
+  "historical_local_audit": {
+    "path": "release/formal-handoffs/GL-W43-SCI03/local-regime-window-statistics.json",
+    "scope": "The historical local audit validated fixture development. The fresh audit checks the separately registered replay records, identical import environment, and both upstream audit identities.",
+    "sha256": "sha256:b81b98ea36b15b3ed937ed08e1f7f5a13d97ef70ac695e1227d83c82658a0537",
+    "source_revision": "9337efbd141b61ee3adcb915f45880ea4f7c522b"
+  },
+  "observed_outcomes": {
+    "negative": {
+      "altered_weighted_bias": {
+        "checked_expression": "reason (.mean window) (.mean window) (.mean {whole with discretization := 1 / 16}) (3 / 4) ==\n  some .reportMismatch",
+        "checked_expression_sha256": "sha256:1dbfbf1ac6957b408eb14286dd42b3c1d9a79a9a20c73449853116686f777bd0",
+        "observed_typed_result": "reportMismatch"
+      },
+      "equal_weighted_center": {
+        "checked_expression": "reason (.mean window) (.mean window) (.mean {whole with center := 4}) (3 / 4) ==\n  some .reportMismatch",
+        "checked_expression_sha256": "sha256:e29318ff300ac61a192c12dd7880bd2a51b8cf6a0b5ca48b16d901b8bd62c92c",
+        "observed_typed_result": "reportMismatch"
+      },
+      "foreign_selected_response": {
+        "checked_expression": "reason (.mean window) (.mean {window with response := ⟨\"foreign-response\", 16⟩})\n  (.mean whole) (3 / 4) == some .originalMismatch",
+        "checked_expression_sha256": "sha256:eb58e16d94d88bed7f6c475c354c6754b6b16e7b9e55ae9349b964b5f29872c0",
+        "observed_typed_result": "originalMismatch"
+      },
+      "gap_between_regimes": {
+        "checked_expression": "(let gapped := {window with after := {after with start := 2, origin := 2}}\n  reason (.mean gapped) (.mean gapped) (.mean whole) (3 / 4)) ==\n  some .unsupportedRegime",
+        "checked_expression_sha256": "sha256:cfc29ec6ff6d5efcc27ea0f6a17b4dcd5273061dbb6479ea3f726143fe5710c5",
+        "observed_typed_result": "unsupportedRegime"
+      },
+      "insufficient_mean_cap": {
+        "checked_expression": "reason (.mean window) (.mean window) (.mean whole) (1 / 2) ==\n  some .accuracyExceeded",
+        "checked_expression_sha256": "sha256:f504741205365b48f5199628b863381fca748ce158644f51d76f0a4636cb2a20",
+        "observed_typed_result": "accuracyExceeded"
+      },
+      "jump_has_foreign_right_quantity": {
+        "checked_expression": "(let alien := {transition with after := {transition.after with response := ⟨\"different-quantity\", 18⟩}}\n  reason (.jump alien) (.jump alien) (.jump transitionReport) (3 / 4)) ==\n  some .unsupportedRegime",
+        "checked_expression_sha256": "sha256:b8b93957036ccfe7d650574fb10a21c62489544d012f07d9b9c447e9e3aaa5f5",
+        "observed_typed_result": "unsupportedRegime"
+      },
+      "jump_has_shifted_right_endpoint": {
+        "checked_expression": "(let shifted := {transition with after := {transition.after with time := 2}}\n  reason (.jump shifted) (.jump shifted) (.jump transitionReport) (3 / 4)) ==\n  some .unsupportedRegime",
+        "checked_expression_sha256": "sha256:352da78b0f3d212495afe72984a26e6482d491668b3922730e7a9c55e36c982f",
+        "observed_typed_result": "unsupportedRegime"
+      },
+      "output_kind_substitution": {
+        "checked_expression": "reason (.point endpoint) (.point endpoint) (.jump ⟨6, 1 / 4⟩) (1 / 4) ==\n  some .targetKindMismatch",
+        "checked_expression_sha256": "sha256:9374d416567e6920250409723977db6931764ba5f32a520274f2e04989850703",
+        "observed_typed_result": "targetKindMismatch"
+      },
+      "reversed_signed_jump": {
+        "checked_expression": "reason (.jump transition) (.jump transition) (.jump {transitionReport with center := -4}) (3 / 4) ==\n  some .reportMismatch",
+        "checked_expression_sha256": "sha256:ddcf8c7ce835d7a33d491fdde3293514c3ebadaed565cc5220a2684cfe3b5738",
+        "observed_typed_result": "reportMismatch"
+      },
+      "stale_second_origin": {
+        "checked_expression": "(let stale := {window with after := {after with origin := before.origin}}\n  reason (.mean stale) (.mean stale) (.mean whole) (3 / 4)) ==\n  some .unsupportedRegime",
+        "checked_expression_sha256": "sha256:33badbecc0ecd66c2da6acd6e7f708ea2a158ecdefb2ab1e447402772cc19fb9",
+        "observed_typed_result": "unsupportedRegime"
+      },
+      "submitted_target_kind_substitution": {
+        "checked_expression": "reason (.mean window) (.point endpoint) (.mean whole) (3 / 4) ==\n  some .targetKindMismatch",
+        "checked_expression_sha256": "sha256:12387c966a80b08437e03f7e26874d34eeb5be860f88801e7cac99516e0bd205",
+        "observed_typed_result": "targetKindMismatch"
+      }
+    },
+    "positive": {
+      "all_three_exact_targets_admitted": true,
+      "jump": {
+        "left_limit": "2/1",
+        "right_limit": "6/1",
+        "selected_radius": "3/4",
+        "signed_right_minus_left": "4/1",
+        "transition_time": "1/1"
+      },
+      "point": {
+        "actual_value": "6/1",
+        "selected_radius": "1/4",
+        "separate_regime_point_transient": "3/14",
+        "time": "4/1"
+      },
+      "scope": "The retained Lean fixture proves the integral mean and physical point enclosure of the actual piecewise response and supplies two separately proved one-sided limits. Computation verifies target admission, weighted radii, and exact report values.",
+      "window": {
+        "combined_radius": "3/4",
+        "durations": [
+          "1/1",
+          "3/1"
+        ],
+        "elapsed_starts": [
+          "1/1",
+          "0/1"
+        ],
+        "local_physical_means": [
+          "2/1",
+          "6/1"
+        ],
+        "supports": [
+          [
+            "0/1",
+            "1/1"
+          ],
+          [
+            "1/1",
+            "4/1"
+          ]
+        ],
+        "true_integral_mean": "5/1",
+        "weighted_discretization_bias": "7/16",
+        "weighted_transient_radius": "5/16"
+      }
+    }
+  },
+  "open_handoff": {
+    "depends_on": [
+      "GL-W43-SCI03-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W42-A03-HANDOFF"
+    ],
+    "missing": [
+      "Independent physical model, actual applicable time support, normalization, observed regime and basis for the per-kind bias and limit assumptions.",
+      "Nonscalar coupled historical model compatibility, unbounded mixing or ergodicity, and inference of an unobserved event time.",
+      "Independent installed measurements and GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+    ],
+    "procedure": "Bind original trusted physical inputs, proof of local model and regime evidence, independent elapsed supports and installed results for each selected target.",
+    "status": "open",
+    "task": "GL-W43-SCI03-HANDOFF"
+  },
+  "replays": [
+    {
+      "path": "release/formal-handoffs/GL-W43-SCI03/local-regime-window-statistics-replay-positive.json",
+      "revision": "4d288909c6e9d682d0e2a21ffff781df405c3e55",
+      "sha256": "sha256:bc2be7373dc736a3f18dec195f3b6b540b420c8f73fb987186962d551b602c38",
+      "task": "GL-W43-SCI03-REPLAY-POSITIVE"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W43-SCI03/local-regime-window-statistics-replay-negative.json",
+      "revision": "67986ed7b2b5b408f96e00705d6fe1937f1a43d0",
+      "sha256": "sha256:e158a3fbd784633d1a39d7648481b6c3f75f1d9884146ba8969a0981a2530164",
+      "task": "GL-W43-SCI03-REPLAY-NEGATIVE"
+    }
+  ],
+  "retained_upstream_audits": [
+    {
+      "applicability": "The upstream enclosure uses independently selected original operator, right-hand side and candidate, with positive admitted stability and an explicit algebraic radius. The regime fixture uses local scalar decay, exact time supports and physical comparison premises. Application of the W41 algebraic enclosure would require an independently selected matching operator and original residual bounds.",
+      "exact_local_proposition": {
+        "conclusion": "The original selected discrete system has a unique solution and every coordinate lies within the requested radius around the independently selected candidate.",
+        "declaration": "GeoLean.General.SolverCertificate.encloses_requested_original_solution",
+        "kernel_signature": "GeoLean.General.SolverCertificate.encloses_requested_original_solution.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]\n  (certificate : GeoLean.General.SolverCertificate ι) (operator : ι → ι → ℝ) (rhs candidate : ι → ℝ) (radius : ℝ)\n  (operator_matches : certificate.operator = operator) (rhs_matches : certificate.rhs = rhs)\n  (candidate_matches : certificate.candidate = candidate)\n  (radius_covers : certificate.residualUpper / certificate.stabilityLower ≤ radius) :\n  ∃! solution,\n    GeoLean.MatrixBounds.applyMatrix operator solution = rhs ∧\n      ∀ (coordinate : ι), |solution coordinate - candidate coordinate| ≤ radius",
+        "premises": "A finite typed SolverCertificate supplies positive original stability, symmetry, diagonal dominance and the true residual bound. Its operator, RHS, and candidate must match the independently selected ones, and its derived algebraic radius must be at most the requested radius."
+      },
+      "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-audit.json",
+      "revision": "216744929486f546c28d4aea7f999ac2d006d16f",
+      "sha256": "sha256:12236c8d0f1de10102b991e01c1ff1ec83b5d60d49e9736a187ea861950a90df",
+      "task": "GL-W41-A01-AUDIT",
+      "verified_shared_compiled_imports": {}
+    },
+    {
+      "applicability": "The upstream audit composes independently selected solver, refinement and same-law statistical terms under the admitted risk and field premises. The W42 refinement audit retains separate solver, refinement and statistical allowances. The present regime result keeps physical bias and the scalar transient separate and preserves exact target kind. A statistical conclusion would require the exact selected probability law and its separate premises.",
+      "checked_positive_replay": {
+        "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-replay-positive.json",
+        "revision": "f6a3f1e849e6199ad025a5778cea60fdb144a2ac",
+        "sha256": "sha256:e99dbddc97ea31522c487b3e49c8b10a2b6bf71bf81c688a6eaf77ff26834a3c",
+        "task": "GL-W42-A03-REPLAY-POSITIVE"
+      },
+      "declared_scope": {
+        "conclusion": "The finite adjacent, tail and solver allowances yield the numerical radius, widened by the selected statistical allowance. Under the two supplied same-law budgets, coverage is at least one minus the sum of both failure budgets. The conditional proof does not assume independence or future refinement.",
+        "contract": "geolean-refinement-qoi-coverage/1",
+        "kernel_signatures": {
+          "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.check_accepts": "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.check_accepts\n  {selected submitted : GeoLean.FEM.RefinedQoICoverage.Selection} :\n  (GeoLean.FEM.RefinedQoICoverage.CheckedSelection.check selected submitted).isSome = true ↔\n    submitted = selected ∧ selected.Valid",
+          "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.mesh_has_every_step": "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.mesh_has_every_step\n  {selected submitted : GeoLean.FEM.RefinedQoICoverage.Selection}\n  (checked : GeoLean.FEM.RefinedQoICoverage.CheckedSelection selected submitted) {index : ℕ}\n  (step : index < selected.radii.adjacent.length) :\n  index < selected.meshLevels.length ∧ index + 1 < selected.meshLevels.length",
+          "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.same_law_coverage": "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.same_law_coverage.{u_1} {Ω : Type u_1} [MeasurableSpace Ω]\n  {selected submitted : GeoLean.FEM.RefinedQoICoverage.Selection}\n  (_checked : GeoLean.FEM.RefinedQoICoverage.CheckedSelection selected submitted)\n  (trace : GeoLean.FEM.RefinedQoICoverage.Trace Ω selected)\n  (evidence : GeoLean.FEM.RefinedQoICoverage.CoverageEvidence trace) (targetMeasurable : Measurable trace.target)\n  (reportMeasurable : Measurable trace.reported) :\n  evidence.lawSource = selected.law ∧\n    1 - evidence.numericalRisk - evidence.statisticalRisk ≤\n      evidence.law.measure.real (trace.coverageEvent targetMeasurable reportMeasurable).good",
+          "GeoLean.FEM.RefinedQoICoverage.Trace.covered_of_layered": "GeoLean.FEM.RefinedQoICoverage.Trace.covered_of_layered.{u_1} {Ω : Type u_1}\n  {selected : GeoLean.FEM.RefinedQoICoverage.Selection} (trace : GeoLean.FEM.RefinedQoICoverage.Trace Ω selected)\n  (world : Ω) (numerical : trace.NumericalAt world) (statistical : trace.StatisticalAt world) : trace.CoveredAt world",
+          "GeoLean.FEM.RefinedQoICoverage.Trace.numerical_enclosure": "GeoLean.FEM.RefinedQoICoverage.Trace.numerical_enclosure.{u_1} {Ω : Type u_1}\n  {selected : GeoLean.FEM.RefinedQoICoverage.Selection} (trace : GeoLean.FEM.RefinedQoICoverage.Trace Ω selected)\n  (world : Ω) (numerical : trace.NumericalAt world) :\n  |trace.target world - trace.solver world| ≤ ↑selected.radii.numerical",
+          "GeoLean.FEM.RefinementConvergence.finite_qoi_solver_enclosure": "GeoLean.FEM.RefinementConvergence.finite_qoi_solver_enclosure (values radius : ℕ → ℝ) (steps : ℕ)\n  (target delivered tail solver : ℝ) (adjacent : ∀ i < steps, |values (i + 1) - values i| ≤ radius i)\n  (tailBound : |target - values steps| ≤ tail) (solverBound : |values 0 - delivered| ≤ solver) :\n  |target - delivered| ≤ tail + ∑ i ∈ Finset.range steps, radius i + solver",
+          "GeoLean.FEM.RefinementConvergence.finite_qoi_telescoping": "GeoLean.FEM.RefinementConvergence.finite_qoi_telescoping (values radius : ℕ → ℝ) (steps : ℕ)\n  (adjacent : ∀ i < steps, |values (i + 1) - values i| ≤ radius i) :\n  |values steps - values 0| ≤ ∑ i ∈ Finset.range steps, radius i"
+        },
+        "premises": "The same selected original model, scalar target, chronological mesh roster, law, procedure and nonnegative radii match. Every adjacent change in the finite trace has an exact allowance, the fine target tail and coarse solver each have a separate allowance, and the reports and target are measurable. The pointwise numerical and statistical implications and both measured bad-event budgets refer to the same probability law."
+      },
+      "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-audit.json",
+      "revision": "5d19e48359daa074ae750db3413b3eb694db6bf3",
+      "sha256": "sha256:3c0d920219745b6b37041abcbed4d3b80d47211ef2206c2a793f30b9e95bd8aa",
+      "task": "GL-W42-A03-AUDIT",
+      "verified_shared_compiled_imports": {
+        "GeoLean.FEM.CoerciveProblem": {
+          "object_sha256": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086",
+          "source": "lean/GeoLean/FEM/CoerciveProblem.lean",
+          "source_sha256": "sha256:2ac09eea2f7fbebc4396203918ebd50cf764f29b3174dd069ac55813cd4545c2"
+        },
+        "GeoLean.Foundation.LaxMilgram": {
+          "object_sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4",
+          "source": "lean/GeoLean/Foundation/LaxMilgram.lean",
+          "source_sha256": "sha256:9175cd255c654f736dd3606d2cac6ed47c7672b400cd8be9d6fd2e21a4d455f5"
+        },
+        "GeoLean.General.PhysicalChart": {
+          "object_sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+          "source": "lean/GeoLean/General/PhysicalChart.lean",
+          "source_sha256": "sha256:cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5"
+        },
+        "GeoLean.General.ScientificTypes": {
+          "object_sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+          "source": "lean/GeoLean/General/ScientificTypes.lean",
+          "source_sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+        },
+        "GeoLean.Scientific.Dimensions": {
+          "object_sha256": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229",
+          "source": "lean/GeoLean/Scientific/Dimensions.lean",
+          "source_sha256": "sha256:332e5f7e05a096469c4f4b3601941ca991628de23d8bbed97ab8cb391644a258"
+        },
+        "GeoLean.Scientific.Measures": {
+          "object_sha256": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697",
+          "source": "lean/GeoLean/Scientific/Measures.lean",
+          "source_sha256": "sha256:bb947109b8ff067ba45b88f397333b525278664ff6752cd7cbc5abff42b59a6e"
+        },
+        "GeoLean.Scientific.UnitScales": {
+          "object_sha256": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d",
+          "source": "lean/GeoLean/Scientific/UnitScales.lean",
+          "source_sha256": "sha256:55f83b2de3c7e904b8d1d9a8cc0785c131ee95cbd2807b7545455b2ea87a8440"
+        },
+        "GeoLean.Scientific.VariationalTransport": {
+          "object_sha256": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349",
+          "source": "lean/GeoLean/Scientific/VariationalTransport.lean",
+          "source_sha256": "sha256:a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9"
+        },
+        "GeoLean.Units": {
+          "object_sha256": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570",
+          "source": "lean/GeoLean/Units.lean",
+          "source_sha256": "sha256:baef970cc9e1ff86a04ff040fdae2d30ad4fe28e84530bb8d7cdf587137e05d2"
+        }
+      }
+    }
+  ],
+  "status": "COMPLETE_SCOPED_FORMAL_AUDIT",
+  "task": "GL-W43-SCI03-AUDIT"
+}
