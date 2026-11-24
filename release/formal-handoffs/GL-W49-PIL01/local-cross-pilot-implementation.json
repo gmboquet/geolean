@@ -1,0 +1,101 @@
+{
+  "command": "lake build +GeoLean.RecordedRun followed by lean -j 1 --tstack=65536, direct theorem and named axiom checks in isolated outputs",
+  "compiler_environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "lake_lock": {
+      "path": "lake-manifest.json",
+      "revision": "96b42a299ccf48cc6809b8f79bd971e80076e399",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b"
+  },
+  "depends_on": [
+    {
+      "path": "release/formal-handoffs/GL-W49-PIL01/local-cross-pilot-scope.json",
+      "revision": "179bddb8f25ae4b2ef9948cc29183ec9fc618bde",
+      "sha256": "sha256:53f019e75f4fb87ef4600c908e9aab1beeebdaaf9bb5f5d9269ac8c42c48e343",
+      "task": "GL-W49-PIL01-SCOPE"
+    }
+  ],
+  "direct_proof_object": {
+    "bytes": 67144,
+    "sha256": "sha256:846e0661acb9ff9f7e6a7fb8d2b6169877fb94aa5e82f584de7b0ca6bfe46879"
+  },
+  "direct_proof_source": {
+    "bytes": 946,
+    "sha256": "sha256:1907c53b08c583df19abf41371cdc5748c53fea30d3fe18b81419fb52a4db647"
+  },
+  "format": "geolean-local-cross-pilot-implementation/1",
+  "kernel_statement": "@protected_pilot_campaign_excludes_confirmation_credit : ∀ {original : List UInt8} {limits : GeoLean.Wire.Limits}\n  {campaign : Campaign},\n  replayProtected original limits = Except.ok campaign →\n    ∀ (protectedSources withdrawn : List String) {row : Row},\n      row ∈ campaign.rows →\n        (row.sample.partition = Partition.confirmation ∨ ∃ key ∈ declaredPilotSources row, key ∈ protectedSources) →\n          row.outcome.reward ∉ protectedPilotRewards campaign protectedSources withdrawn",
+  "method_object": {
+    "bytes": 555800,
+    "sha256": "sha256:77495f10372b44e72858c92a32e375eb6bdfd30873a07008de299a0c4246aaaa"
+  },
+  "method_source": {
+    "bytes": 15049,
+    "path": "lean/GeoLean/RecordedRun.lean",
+    "sha256": "sha256:f49f3b319365d053e012fec64c34f7e88c07a20d6809adcac882e2de1b83ddd7"
+  },
+  "named_axioms": {
+    "CrossPilotCreditFixture.shared_confirmation_source_excludes_fit_credit": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "CrossPilotCreditFixture.unrelated_confirmation_preserves_fit_credit": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.RecordedRun.protected_pilot_campaign_excludes_confirmation_credit": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "next": {
+    "action": "Pin the exact original projection and separately introduce the single source-roster collision control. Retain a direct completed confirmation row case if the original recorder scope supports it.",
+    "replay_prerequisites": [
+      "GL-W13-AUDIT",
+      "GL-W07-A01-AUDIT"
+    ],
+    "task": "GL-W49-PIL01-FIXTURE-POSITIVE"
+  },
+  "proof_diagnostics_sha256": "sha256:8ce5f19db508b153db09a2e7ae2ba315526c4033fa0b4a9580f07706e35f7483",
+  "scoped_development_smoke": {
+    "credited": [
+      "reward0"
+    ],
+    "credited_after_overlap": [],
+    "original": {
+      "path": "tests/fixtures/fixed_campaign_lineage/completed_failed_aborted.json",
+      "revision": "96b42a299ccf48cc6809b8f79bd971e80076e399",
+      "sha256": "sha256:8636b9a4e6f2bb19dfc81bf4c5873721f1a4f35b1daaf77380659547d5bb46f9"
+    },
+    "overlapping_protected_sources": [
+      "source2",
+      "source0"
+    ],
+    "scope": "Source implementation check. Registered fixture and replay phases remain separately tracked.",
+    "unchanged_projection": true,
+    "unrelated_protected_sources": [
+      "source2"
+    ]
+  },
+  "source_change": "Filter protected original campaign reward rows for fit or calibration only and require separation from each authenticated protected observation, raw source and declared parent. Reuse completed-only credit, withdrawal, valid unique reward identities and the protected admission parser.",
+  "status": "kernel-checked",
+  "task": "GL-W49-PIL01-CHANGE-01"
+}
