@@ -118,6 +118,17 @@ theorem empty_world_has_no_warrant :
 theorem unsupported_point_refused :
     (replay (bytes indistinguishableText) custodyLimits).isNone = true := by decide +kernel
 
+theorem point_authority_refused_when_both_worlds_realize_targets :
+    (replay (bytes indistinguishableText) custodyLimits).isNone = true ∧
+      ∃ packet, ambiguous = some packet ∧
+        ∀ (value : ℚ) (warrant : String),
+          ¬ (GeoLean.General.Identification.point value warrant).Valid (IdentifiedValues packet) := by
+  obtain ⟨packet, replayed, _, lower, upper, _⟩ := ambiguous_set_warrant
+  refine ⟨unsupported_point_refused, packet, replayed, fun _ _ valid => ?_⟩
+  have restricted := GeoLean.General.Identification.nonunique_requires_set_or_unresolved
+    valid lower upper (by decide)
+  rcases restricted with impossible | ⟨_, impossible⟩ <;> cases impossible
+
 theorem reused_fit_source_refused :
     (replay (bytes reusedFitText) custodyLimits).isNone = true := by
   decide +kernel
@@ -134,6 +145,7 @@ theorem causal_overclaim_refused :
 #print axioms ambiguous_set_authority
 #print axioms empty_world_has_no_warrant
 #print axioms unsupported_point_refused
+#print axioms point_authority_refused_when_both_worlds_realize_targets
 #print axioms reused_fit_source_refused
 #print axioms causal_overclaim_refused
 
