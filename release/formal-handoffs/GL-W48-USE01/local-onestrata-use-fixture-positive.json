@@ -1,0 +1,136 @@
+{
+  "depends_on": [
+    "GL-W48-USE01-SCOPE"
+  ],
+  "expected": {
+    "declared_interval_alpha": "99/100",
+    "independently_matched_beds": 0,
+    "matched_at_published_precision": [
+      {
+        "bed": 22,
+        "position": 4
+      },
+      {
+        "bed": 25,
+        "position": 46
+      },
+      {
+        "bed": 28,
+        "position": 72
+      }
+    ],
+    "no_matching_input_marker": [
+      33,
+      34
+    ],
+    "positions": 90,
+    "precision_bound_is_strict": true,
+    "precision_bound_ma": "1/2000",
+    "profile": "SE202212020604733",
+    "raw_reversals": [],
+    "reported_profile_hull_matches": true,
+    "supplied_window_miss_positions": [
+      9,
+      12,
+      21,
+      24,
+      25,
+      26,
+      44,
+      50,
+      56,
+      63,
+      77,
+      79,
+      81,
+      83
+    ],
+    "trajectory_passes": true
+  },
+  "fixture": {
+    "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 --root=\"$FIXTURE\" -o \"$FIXTURE/OneStrataArchivePositive.olean\" \"$FIXTURE/OneStrataArchivePositive.lean\"",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "environment_manifest": {
+      "bytes": 9399755,
+      "path": ".lake/environment-exports/darwin-arm64-9df586dcc594/manifest.json",
+      "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "named_axioms": {
+      "GeoLean.Proof.OneStrataReference.CheckedReference.disclosure_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Proof.OneStrataUseSource.CheckedSection.descriptive_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Proof.OneStrataUseSource.CheckedSection.trajectory_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "run_diagnostics_sha256": "sha256:6af24fb1c24fd0adbb5f05f493337b1d1dfe3fd743466479f5d3c28854a336a2",
+    "run_object_sha256": "sha256:3a08e4195d20fa48d618f1d73d3114ed6979aeca5317b6c2240f2c579bd957c4",
+    "source": {
+      "bytes": 2643,
+      "path": "release/formal-handoffs/GL-W48-USE01/fixtures/OneStrataArchivePositive.lean",
+      "sha256": "sha256:13910e04c2114977b7e2d0add4dbed0ed8b96a2eb7b520609c91f75cdfe27339"
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "next": "Use this fixture with the complete scoped source selection and the registered upstream audits at REPLAY-POSITIVE.",
+  "scope": "Fixed archived development fixture. Recorded expected comparisons concern the archived original disclosure and leave genuine scientific independence and installed delivery open.",
+  "scoped_selection": {
+    "bytes": 6044,
+    "path": "release/formal-handoffs/GL-W48-USE01/local-onestrata-use-scope.json",
+    "sha256": "sha256:dc7baa7e7bc9f5d160b08e9e050fb9ca980ee6260419f44c278b600ce93c0657"
+  },
+  "staging": {
+    "inputs": {
+      "meishan_ash_beds.csv": {
+        "bytes": 286,
+        "path": "examples/onestrata/reference/meishan_ash_beds.csv",
+        "revision": "11289104b3865a9c2cf9a149f692ad2f51eb9057",
+        "sha256": "sha256:4f22da968ae738853da794318e01c9c14d7c3c00db70f0e56ec70d09d560600f"
+      },
+      "metadata.json": {
+        "bytes": 4526,
+        "path": "examples/onestrata/metadata.json",
+        "revision": "11289104b3865a9c2cf9a149f692ad2f51eb9057",
+        "sha256": "sha256:1054092830a3f7ac248b8ac4f6023044cb845174e800612809a0b211efe0dde5"
+      },
+      "precomputed.json": {
+        "bytes": 39380,
+        "path": "examples/onestrata/precomputed.json",
+        "revision": "11289104b3865a9c2cf9a149f692ad2f51eb9057",
+        "sha256": "sha256:1c3af7cbb52ac37a6acded134ecb4216a268f94af3499bd83affcf675d533f87"
+      },
+      "section-request.json": {
+        "bytes": 365,
+        "path": "examples/onestrata/section-request.json",
+        "revision": "11289104b3865a9c2cf9a149f692ad2f51eb9057",
+        "sha256": "sha256:018b956f5ff487a8d76f3bd3039bef830e79ff30b557c8f224a5eaf1e55776fe"
+      }
+    },
+    "instructions": "For each input, read the exact path at its recorded commit using git -C \"$SCICERT\" show \"$REVISION:$PATH_IN_REPO\". Save it in \"$FIXTURE\" under its recorded filename and verify byte length and SHA-256 before compiling from the pinned GeoLean lake environment.",
+    "original_repo": "SciCert",
+    "source_build": "lake --no-ansi build +GeoLean.Proof.OneStrataReference"
+  },
+  "task": "GL-W48-USE01-FIXTURE-POSITIVE"
+}
