@@ -1,0 +1,100 @@
+{
+  "application_boundary": "Synthetic fixture verifies only the Carbon input and baseline burn ledger. The source report's adverse finding on a separate synthetic fuel role is preserved without checking the entire report or independent physical evidence.",
+  "audit_log_sha256": "sha256:6a7f4084bd55b86d3d328dd4028cf83db2c726e7a49c14d022ad307ea590c28c",
+  "candidate": "aa808994441354455a6c685454e5235273246e3c",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-o",
+    "PRIVATE_LIB/GeoLean/Carbon/R01/PostfireCarbonBudgetFixture.olean",
+    "release/formal-handoffs/GL-PILOT-CARBON-R01/fixtures/PostfireCarbonBudgetFixture.lean"
+  ],
+  "depends_on": [
+    "GL-PILOT-CARBON-R01-SCOPE"
+  ],
+  "fixture": "release/formal-handoffs/GL-PILOT-CARBON-R01/fixtures/PostfireCarbonBudgetFixture.lean",
+  "fixture_object_sha256": "sha256:c1386062b6a332e5590d3cfb6ddb306095b852e50bc12ec97cac1a5b4f0be854",
+  "fixture_stdout": "GeoLean.Carbon.R01.PostfireCarbonBudgetFixture.Outcome.accepted\n  (5, 6)\n  (-5, -4)\n  { residual := (-1, 2), tolerance := 2, decision := GeoLean.Carbon.R01.PostfireCarbonBudget.Decision.within }\n  \"REJECTED\"\n",
+  "independent_expected": {
+    "decision": "WITHIN_TOLERANCE",
+    "original_local_residual_kg": [
+      "-1/1",
+      "2/1"
+    ],
+    "received_carbon_kg": [
+      "5/1",
+      "6/1"
+    ],
+    "retained_whole_report_status": "REJECTED",
+    "signed_storage_change_kg": [
+      "-5/1",
+      "-4/1"
+    ],
+    "tolerance_kg": "2/1"
+  },
+  "named_source_audit": {
+    "GeoLean.Carbon.R01.PostfireCarbonBudget.Checked.receivingCarbonResidual_enclosed": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Carbon.R01.PostfireCarbonBudget.Checked.withinTolerance_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "observed_exit": 0,
+  "originals": {
+    "release/formal-handoffs/GL-PILOT-CARBON-R01/fixtures/PostfireCarbonBudgetFixture.lean": {
+      "bytes": 2061,
+      "sha256": "sha256:5fa7c8b65b85174c7aae6895765b37658923c12ce27b5d7e86c812e5dcd4e94f"
+    },
+    "release/formal-handoffs/GL-PILOT-CARBON-R01/fixtures/protocol.json": {
+      "bytes": 539,
+      "sha256": "sha256:be3ee8a65b9e4f0957e00a97f4bcb616db991ab9261d4364ae3cff03e1909943"
+    },
+    "release/formal-handoffs/GL-PILOT-CARBON-R01/fixtures/receiver.json": {
+      "bytes": 507,
+      "sha256": "sha256:215751260f47137b8168e6758bc8ee7bf715f7325a4981c65610d5f3832aa363"
+    },
+    "release/formal-handoffs/GL-PILOT-CARBON-R01/fixtures/registration.json": {
+      "bytes": 1021,
+      "sha256": "sha256:295006cebf7bfe8546e00858fe53d2a28172581991a4bf8b35e40edfde647f11"
+    },
+    "release/formal-handoffs/GL-PILOT-CARBON-R01/fixtures/report.json": {
+      "bytes": 5414,
+      "sha256": "sha256:32f435ef208cd31949df128e4ab2b8403a7d136a46245b064892004d94879136"
+    },
+    "release/formal-handoffs/GL-PILOT-CARBON-R01/fixtures/request.json": {
+      "bytes": 429,
+      "sha256": "sha256:efed21219262883154c756478fbfe357d31f9d8e36cb698e9511a9774dca5223"
+    },
+    "release/formal-handoffs/GL-PILOT-CARBON-R01/fixtures/run.json": {
+      "bytes": 1388,
+      "sha256": "sha256:70a60a3e7c89520c3ca9907a2bdd78dbea4754d88483069af8b4b50108180052"
+    }
+  },
+  "runtime_guard": "emitted [5,6], storage [-5,-4], residual [-1,2] at tolerance 2, adverse source report preserved",
+  "schema": "geolean-local-formal-task/1",
+  "scope": {
+    "path": "release/formal-handoffs/GL-PILOT-CARBON-R01/local-postfire-carbon-budget-scope.json",
+    "revision": "1fa7119e3342cd5ffd7fa52f2919dc64fc69a5ff",
+    "sha256": "sha256:3bbab965d74cebd4022be1e39f30db07d26c70875746d7a9b8163cff3630e70f",
+    "task": "GL-PILOT-CARBON-R01-SCOPE"
+  },
+  "status": "EXACT_SYNTHETIC_FIXTURE_CHECKED",
+  "task": "GL-PILOT-CARBON-R01-FIXTURE-POSITIVE"
+}
