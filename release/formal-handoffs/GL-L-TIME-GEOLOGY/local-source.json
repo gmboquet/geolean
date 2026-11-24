@@ -1,0 +1,46 @@
+{
+  "continuation": "Pin exact baseline and changed younger-date projections plus a one-field carbon substitution control, then replay them against both required scoped upstream audits.",
+  "format": "geolean-time-geology-source/1",
+  "preflight": {
+    "build": "lake build +GeoLean.Coupling.TimeGeology",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "module_object": {
+      "bytes": 484680,
+      "sha256": "sha256:54ce940ec23a93d8a1bee6a1e6807795c56ef70e761aa7f491dc43088cb9bb5a"
+    },
+    "named_axioms": {
+      "GeoLean.Coupling.TimeGeology.QuantityLaw.modern_change": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.Coupling.TimeGeology.accepted_support": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GeoLean.Coupling.TimeGeology.support_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "named_output": {
+      "bytes": 1530,
+      "sha256": "sha256:c8bee47526ebf0cc0ea5d0e316ebbc9c55e4126122442b9a355260211f1d2360"
+    }
+  },
+  "result": "The ordered receiver list must equal exact projections of the selected rational support. Each projected convex-hull point uses one common fitted coordinate, including dates, durations and all signed historical and modern quantities. A singly changed younger date obeys the fixed-law difference identity.",
+  "scope": {
+    "bytes": 2940,
+    "path": "release/formal-handoffs/GL-L-TIME-GEOLOGY/local-scope.json",
+    "revision": "d19fd78",
+    "sha256": "sha256:812f675a88045e5c2bdbf04800938aab78c1d2f865f5c3301328a24528760120"
+  },
+  "source": {
+    "bytes": 5963,
+    "path": "lean/GeoLean/Coupling/TimeGeology.lean",
+    "sha256": "sha256:a0d2a58d7138b0660ddacc9c87cdfdf44674ea86bf22c5597331a8ad8c91db1a"
+  },
+  "task": "GL-L-TIME-GEOLOGY-CHANGE-01"
+}
