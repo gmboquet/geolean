@@ -1,0 +1,192 @@
+{
+  "depends_on": [
+    "GL-W38-A03-SCOPE"
+  ],
+  "expected": {
+    "additional_original_control": {
+      "changed": "foreign-law",
+      "field": "/payload/witness/law",
+      "original": "law-witness",
+      "request_rebinding": [
+        "source original digest",
+        "requested denotation digest"
+      ],
+      "result": "The original changed wire document decodes and the selected model check refuses the unapproved law."
+    },
+    "control": {
+      "changed": "v \u21a6 0",
+      "derived": "Distinct realized values 0 and 1 both map to 0 under the changed conversion.",
+      "expected_refusal": "Injectivity on the actual source values fails, so the changed conversion cannot construct the checked mode-preserving transported target.",
+      "field": "scalar output map",
+      "original": "v \u21a6 2v",
+      "unchanged": [
+        "actual source solution and output set",
+        "source output members 0 and 1",
+        "required injectivity premise"
+      ]
+    }
+  },
+  "format": "geolean-w38-a03-fixture-negative/1",
+  "historical_positive_replay_prerequisite": {
+    "record": {
+      "bytes": 31957,
+      "path": "release/formal-handoffs/GL-W04-A01/local-predicate-decoder.json",
+      "revision": "e2e432834c571940d99a0999a8649e7adeb27e48",
+      "sha256": "sha256:dd328c8bf7055c6e98ab8f7813a9417879191deb01ae4b9be2a2a29ab8597b95"
+    },
+    "task": "GL-W04-A01-AUDIT"
+  },
+  "limits": [
+    "Select the installed original source and destination models, exact target requests and conversion.",
+    "Independently approve the frame, domain, law, boundary, state map and physical calibration for the selected transport.",
+    "Observed replay is scoped to the fixed GeoLean inputs. Installed selection and corresponding domain evidence remain pending."
+  ],
+  "original_fixture_evidence": {
+    "VariationalTargetModes": {
+      "archived_diagnostic_sha256": "sha256:4eaa863a5a7bdbbc05069ef8415981f870940402066836eff77b242113329a96",
+      "archived_lean_object_sha256": "sha256:b80fa972134e9a735e41595baf55b61f08b5a9c8ce4891770589f8fe7732dd22",
+      "named_results": {
+        "GeoLean.VariationalTargetFixture.constant_output_map_collapses_distinct_values": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_fixture": {
+        "bytes": 5149,
+        "path": "tests/lean/accept/VariationalTargetModes.lean",
+        "revision": "15d7e2148312b71a32dd0c975e1bfee9b694814b",
+        "sha256": "sha256:4429583e0386e250b1a529778bf20d789beff1513d7b0774fd8044dd7b86eaec"
+      },
+      "record": {
+        "bytes": 19015,
+        "path": "release/formal-handoffs/GL-W38-A03/local-target-transport.json",
+        "revision": "1ff7ffb1fff90b9cc7e9604efba05e18c6494ca8",
+        "sha256": "sha256:0f185a4d3236500117b92be1e1b2a6b4b7722f14acd985168804e0ab91b51e0d"
+      },
+      "selection": "GL-W38-A03-REPLAY-NEGATIVE"
+    }
+  },
+  "registered_scope": {
+    "record": {
+      "bytes": 1476,
+      "path": "release/formal-handoffs/GL-W38-A03/local-target-transport.json",
+      "revision": "8ea77e07794895d7f61f181cafe3b4b5f0fc0a08",
+      "sha256": "sha256:a93c8e5859e03aaf3a6f148fd1c769368488c0e00e02ef381137fcbb52ba4964"
+    },
+    "selection": "GL-W38-A03-SCOPE",
+    "source": {
+      "bytes": 6910,
+      "path": "lean/GeoLean/Scientific/VariationalTransport.lean",
+      "revision": "333af4faa3635828084cece88d0ee3a2c02ac554",
+      "sha256": "sha256:2445abe3aac27817b53824463aefd17e8ba9468bcbef37fd798e9b46febc34ef"
+    }
+  },
+  "task": "GL-W38-A03-FIXTURE-NEGATIVE",
+  "verified_retained_candidate": {
+    "environment": {
+      "compatible_W04_import_count": 9,
+      "compiler": {
+        "bytes": 49968,
+        "name": "lean",
+        "sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+      },
+      "cross_checked_method_modules": [
+        "GeoLean.Scientific.TypedFEM",
+        "GeoLean.Scientific.VariationalTransportSource"
+      ],
+      "dependency_archive": {
+        "bytes": 9399755,
+        "name": "manifest.json",
+        "sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+      },
+      "dependency_lock": {
+        "bytes": 3530,
+        "path": "lake-manifest.json",
+        "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+        "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+      },
+      "offline_path_manifest": {
+        "bytes": 2323,
+        "name": "lake-manifest.json",
+        "sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+      }
+    },
+    "fresh_fixture_results": {
+      "VariationalTargetModes": {
+        "archived_object": {
+          "bytes": 505088,
+          "name": "VariationalTargetModes.olean",
+          "sha256": "sha256:01ba43694bd6cf5eecd39606f2e57866122732ee5847bcf4a2160d15d9bfb4e5"
+        },
+        "checked_object": {
+          "bytes": 505088,
+          "name": "VariationalTargetModes.olean",
+          "sha256": "sha256:01ba43694bd6cf5eecd39606f2e57866122732ee5847bcf4a2160d15d9bfb4e5"
+        },
+        "command": "LEAN_PATH=PINNED_IMPORT_PATH lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/VariationalTargetModes.olean tests/lean/accept/VariationalTargetModes.lean",
+        "diagnostics": {
+          "bytes": 3059,
+          "name": "VariationalTargetModes.log",
+          "sha256": "sha256:403c37232836be756aae4ebd0eab851eebe700f8e1bf2c740e7deb600827fa8d"
+        },
+        "exit_code": 0,
+        "expected_axioms": {
+          "GeoLean.VariationalTargetFixture.constant_output_map_collapses_distinct_values": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "GeoLean.VariationalTargetFixture.original_transport_refuses_foreign_law": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "original_fixture": {
+          "bytes": 23412,
+          "path": "tests/lean/accept/VariationalTargetModes.lean",
+          "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+          "sha256": "sha256:3a2b1f75430996408797544d103616e0a62557de0254d700467a8f65a7de20b4"
+        }
+      }
+    },
+    "record": {
+      "bytes": 38368,
+      "path": "release/formal-handoffs/GL-W38-A03/local-consumer-candidate.json",
+      "revision": "8aae3bc4b7b002adaef21a9503f3dabdba6e0ab7",
+      "sha256": "sha256:2b32d6b0e350656d06550d7d5a5f1d9b00b696a914d97a4a4724d8087e66e2cb"
+    },
+    "replay_candidate": "57abc0f582023a3cc40ed492ca42fc6dc6b64913"
+  },
+  "verified_wire_originals": {
+    "foreign-law": {
+      "bytes": 286,
+      "path": "tests/fixtures/variational_transport/foreign-law.json",
+      "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+      "sha256": "sha256:3e905c53358387be066849825a8530cf905daea7b32630c24ee9950fc218b89d"
+    },
+    "foreign-law-request": {
+      "bytes": 286,
+      "path": "tests/fixtures/variational_transport/foreign-law-request.json",
+      "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+      "sha256": "sha256:55b70dc7a7cd9444cbd35f4a9a70dfb0cded7919e7aeedaf8cbc9fbb31e3435a"
+    },
+    "transport": {
+      "bytes": 286,
+      "path": "tests/fixtures/variational_transport/transport.json",
+      "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+      "sha256": "sha256:f51f14643604baaceb3fe2f70f53efbe0cf13aaba52b2896f92cfe79d727b54e"
+    },
+    "transport-request": {
+      "bytes": 286,
+      "path": "tests/fixtures/variational_transport/transport-request.json",
+      "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+      "sha256": "sha256:bf776eef3cd7dbcd7a9a5c5f1bcb014b6526a20a7a900f7c2d4fc8050012a911"
+    }
+  }
+}
