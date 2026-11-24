@@ -1,0 +1,44 @@
+{
+  "depends_on": [
+    "GL-W48-SCI01-SCOPE"
+  ],
+  "expected": {
+    "original_packet_still_selected": true,
+    "projection": null,
+    "refusal": true
+  },
+  "fixture": {
+    "attachments": [],
+    "roles": {
+      "physics": {
+        "bytes": 912,
+        "path": "tests/fixtures/w48_scientific_chain/physics-changed.json",
+        "sha256": "sha256:839673bf744312eda92e0a0e77edf31af9e915a78f74176ad1ad8b90fc86ad0f"
+      },
+      "request": {
+        "bytes": 572,
+        "path": "tests/fixtures/w48_scientific_chain/request.json",
+        "sha256": "sha256:917b16afadfc4ec3b7f5525abf1ccfa77cd779760ef2083c4395b51488ff8de2"
+      },
+      "source": {
+        "bytes": 28210,
+        "path": "tests/fixtures/w48_scientific_chain/source.json",
+        "sha256": "sha256:d5f456457a5f8ad82ab61bbd0161701b9eac9b3b4ec99c6a4961dafcb8ddb42b"
+      }
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "named_theorem": "ScientificChainInput.originalsAndReplaySoundness",
+  "scope": "Keep exact packet and request bytes, selecting a separately measured physics original with exactly one changed datum. The original packet still selects its genuine physics root.",
+  "single_field_change": {
+    "changed_role": "physics",
+    "fixed_roles": [
+      "source",
+      "request"
+    ],
+    "original": "35/64",
+    "pointer": "/stages/0/slow_state",
+    "replacement": "9/16"
+  },
+  "task": "GL-W48-SCI01-FIXTURE-NEGATIVE"
+}
