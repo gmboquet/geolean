@@ -1,0 +1,1225 @@
+{
+  "commands": {
+    "negative": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/CalibrationNegative.olean\" tests/lean/accept/DiscrepancyTransferSource.lean",
+    "owner_build": "\"$LAKE\" build +GeoLean.Validation.CalibratedPredictionComposition",
+    "positive": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/CalibrationPositive.olean\" tests/lean/accept/DiscrepancyTransferSource.lean",
+    "reader_build": "\"$LAKE\" build +GeoLean.Validation.CalibrationPredictionSource",
+    "source_audit": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/CalibrationNamed.olean\" .lake/w46-a04/CalibrationNamed.lean"
+  },
+  "depends_on": [
+    "GL-W46-A04-CHANGE-01"
+  ],
+  "development_revision": "34cfadc5a37d3816e9aecbf5339a4f264a45552c",
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiled_geolean_imports": {
+      "GeoLean.Analysis": {
+        "object_sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af",
+        "source": "lean/GeoLean/Analysis.lean",
+        "source_sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+      },
+      "GeoLean.EventBounds": {
+        "object_sha256": "sha256:b13e3444a71822c446f57a64296d8cb97c81bdd77c59ae711540af4b4fa01410",
+        "source": "lean/GeoLean/EventBounds.lean",
+        "source_sha256": "sha256:b60dd6974a77c2dbed638ba7b95feed280dae53b45535994d0d8292dbce084b9"
+      },
+      "GeoLean.FEM.CoerciveProblem": {
+        "object_sha256": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086",
+        "source": "lean/GeoLean/FEM/CoerciveProblem.lean",
+        "source_sha256": "sha256:2ac09eea2f7fbebc4396203918ebd50cf764f29b3174dd069ac55813cd4545c2"
+      },
+      "GeoLean.Foundation.LaxMilgram": {
+        "object_sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4",
+        "source": "lean/GeoLean/Foundation/LaxMilgram.lean",
+        "source_sha256": "sha256:9175cd255c654f736dd3606d2cac6ed47c7672b400cd8be9d6fd2e21a4d455f5"
+      },
+      "GeoLean.General.PhysicalChart": {
+        "object_sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+        "source": "lean/GeoLean/General/PhysicalChart.lean",
+        "source_sha256": "sha256:cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5"
+      },
+      "GeoLean.General.ScientificTypes": {
+        "object_sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+        "source": "lean/GeoLean/General/ScientificTypes.lean",
+        "source_sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+      },
+      "GeoLean.Scientific.DimensionSource": {
+        "object_sha256": "sha256:b8067f7c92eb7df62d7d36b681125ba213bf60eeb7c0f4e730276372134f049a",
+        "source": "lean/GeoLean/Scientific/DimensionSource.lean",
+        "source_sha256": "sha256:786b160b0be51f813477494280cd4ea5a89c6eb20a83a483233e644551a9c350"
+      },
+      "GeoLean.Scientific.Dimensions": {
+        "object_sha256": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229",
+        "source": "lean/GeoLean/Scientific/Dimensions.lean",
+        "source_sha256": "sha256:332e5f7e05a096469c4f4b3601941ca991628de23d8bbed97ab8cb391644a258"
+      },
+      "GeoLean.Scientific.MeasureCalculation": {
+        "object_sha256": "sha256:f24c1af95f8da3a208934e872263c3cfacfb34dc39c90d9c3ee61d40f5dfe314",
+        "source": "lean/GeoLean/Scientific/MeasureCalculation.lean",
+        "source_sha256": "sha256:1e54b5e2e1690b94050aab3beb5610aafd661f100bd78ec5db66306d41ce5f3e"
+      },
+      "GeoLean.Scientific.MeasureSource": {
+        "object_sha256": "sha256:86f1e08faecf31fd27bde2baad359157e1968f3bf1b30629d3f3ee24f392be89",
+        "source": "lean/GeoLean/Scientific/MeasureSource.lean",
+        "source_sha256": "sha256:0e8b41e9611a1135d145415f05fff41cf1e6685d2416904defbb9e2c6f085d18"
+      },
+      "GeoLean.Scientific.Measures": {
+        "object_sha256": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697",
+        "source": "lean/GeoLean/Scientific/Measures.lean",
+        "source_sha256": "sha256:bb947109b8ff067ba45b88f397333b525278664ff6752cd7cbc5abff42b59a6e"
+      },
+      "GeoLean.Scientific.UnitScales": {
+        "object_sha256": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d",
+        "source": "lean/GeoLean/Scientific/UnitScales.lean",
+        "source_sha256": "sha256:55f83b2de3c7e904b8d1d9a8cc0785c131ee95cbd2807b7545455b2ea87a8440"
+      },
+      "GeoLean.Scientific.VariationalTransport": {
+        "object_sha256": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349",
+        "source": "lean/GeoLean/Scientific/VariationalTransport.lean",
+        "source_sha256": "sha256:a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9"
+      },
+      "GeoLean.Statistics.DependentRiskSource": {
+        "object_sha256": "sha256:f825eb463cac3ff0cc0b8db8daf83dfeed3b0186542783120b955266debb1931",
+        "source": "lean/GeoLean/Statistics/DependentRiskSource.lean",
+        "source_sha256": "sha256:81d2786a8a3ba7a890cec767126707e14c9d423da908aa78c090d06fb69b7716"
+      },
+      "GeoLean.Statistics.JointProxyInference": {
+        "object_sha256": "sha256:53f5e176f85c32987b965d2164f0aae319076ef16513ebe73c7ce8f6447f100f",
+        "source": "lean/GeoLean/Statistics/JointProxyInference.lean",
+        "source_sha256": "sha256:38ed1bc7e944e73da08da3ed245da6da34d915506aca235cfb9e1bdecc360b52"
+      },
+      "GeoLean.Statistics.Risk": {
+        "object_sha256": "sha256:de419a72ed03b959a3f9b02194862d0a30fa11021bed59c35fe7c80f0ec4b73e",
+        "source": "lean/GeoLean/Statistics/Risk.lean",
+        "source_sha256": "sha256:92d4a13bb312ccd71216ad7b39994c80f0d0acbe73ee533630f8872d3946f425"
+      },
+      "GeoLean.Statistics.StatisticalProgram": {
+        "object_sha256": "sha256:3d154f4d7e59d0cd5460b6d11a1bb6ab8e321460b320a678e0a4301af3a4e090",
+        "source": "lean/GeoLean/Statistics/StatisticalProgram.lean",
+        "source_sha256": "sha256:4cd9ab565f9c341007638348606fe507695e6657c58f77f61c1e1002eda879d5"
+      },
+      "GeoLean.Statistics.StatisticalProgramMeaning": {
+        "object_sha256": "sha256:cd732789da17d34f5e89622cf20ecaadf2902cb87f68faffa4311b7057032b7c",
+        "source": "lean/GeoLean/Statistics/StatisticalProgramMeaning.lean",
+        "source_sha256": "sha256:4811f882c09a6fc8b44ec2d55e7464b763ba12e1e84dc7e8e0b11ae2125a5b35"
+      },
+      "GeoLean.Statistics.StatisticalProgramReplay": {
+        "object_sha256": "sha256:3fe1a8b75bb3beb16bf664da891efaa1154ccca7f101af2fed4d3b092045aa70",
+        "source": "lean/GeoLean/Statistics/StatisticalProgramReplay.lean",
+        "source_sha256": "sha256:33df2b81b2d1b4b1a0cb490b4a12104804e22643e91edfb3f92d58499e40cd5f"
+      },
+      "GeoLean.Units": {
+        "object_sha256": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570",
+        "source": "lean/GeoLean/Units.lean",
+        "source_sha256": "sha256:baef970cc9e1ff86a04ff040fdae2d30ad4fe28e84530bb8d7cdf587137e05d2"
+      },
+      "GeoLean.Validation.CalibratedPredictionComposition": {
+        "object_sha256": "sha256:15b9e1284affbd0c84a3f5f375ebac82d8eeb5eda8b70ef289768e114faf9aaa",
+        "source": "lean/GeoLean/Validation/CalibratedPredictionComposition.lean",
+        "source_sha256": "sha256:b15cea80ef12754d11f4b07dc21b1ad05e5b2cfd9818210d1ca990e6a28de67b"
+      },
+      "GeoLean.Validation.CalibratedPredictionRisk": {
+        "object_sha256": "sha256:d01e2897ddc9e15e89b668b64c98ad24fba953845c136c6c14f03ecbb0b83dd2",
+        "source": "lean/GeoLean/Validation/CalibratedPredictionRisk.lean",
+        "source_sha256": "sha256:400a7d4ea121e282d6417213077961bbcde585b6f5af83d86b70ae2b8b6f9e9a"
+      },
+      "GeoLean.Validation.CalibrationPredictionEmpirical": {
+        "object_sha256": "sha256:d75d45bfd2725ffa99da7457c6f7ff1974043e431b6dbd2462657713378b62c5",
+        "source": "lean/GeoLean/Validation/CalibrationPredictionEmpirical.lean",
+        "source_sha256": "sha256:eb765d65ff431b19356671af6282f91ad442722ef89afe0a64ffa4b61748996d"
+      },
+      "GeoLean.Validation.CalibrationPredictionMomentSource": {
+        "object_sha256": "sha256:2518c65cf8e1ab49502404d5328e59b42d3b21f4c8ba26f5101fb716727ad930",
+        "source": "lean/GeoLean/Validation/CalibrationPredictionMomentSource.lean",
+        "source_sha256": "sha256:069198a5af60761408e505231b72d847371e4cb0fd62aa7d2b63ca10afc56218"
+      },
+      "GeoLean.Validation.CalibrationPredictionMoments": {
+        "object_sha256": "sha256:e89f652e13e803b28398c99115c55758d1c75c44a0b585d423777df458796ea0",
+        "source": "lean/GeoLean/Validation/CalibrationPredictionMoments.lean",
+        "source_sha256": "sha256:510b82f585094cdf59936b6c7b2b88cad89c798dcf3edf2848fb080cf277a4b0"
+      },
+      "GeoLean.Validation.CalibrationPredictionOriginals": {
+        "object_sha256": "sha256:07f58322c600e7d675b46a328b047c96ee04165e2d7eb1083d2791275f0f9c2c",
+        "source": "lean/GeoLean/Validation/CalibrationPredictionOriginals.lean",
+        "source_sha256": "sha256:653d8f9ecd54e3598b9279ca59a82c153f687ee639d46e74e408ea7ba1444e26"
+      },
+      "GeoLean.Validation.CalibrationPredictionPartition": {
+        "object_sha256": "sha256:a6e618ea0cab0f021b49b651a5087be1f66f7742d49a59c204fe4827e5b1689b",
+        "source": "lean/GeoLean/Validation/CalibrationPredictionPartition.lean",
+        "source_sha256": "sha256:a8726ce15488184e55ed0106b024506b05d8e987cd60d6b0d51016843dc81032"
+      },
+      "GeoLean.Validation.CalibrationPredictionPhysical": {
+        "object_sha256": "sha256:707a18929dd530a9e0a9cdb4514177681dfe7aa6968b7d8d6196d828927c3243",
+        "source": "lean/GeoLean/Validation/CalibrationPredictionPhysical.lean",
+        "source_sha256": "sha256:9222dcd7282c9a06c63ad5301ff1f71709208f6e6b2e4ba25aad8da8c18c1867"
+      },
+      "GeoLean.Validation.CalibrationPredictionRequest": {
+        "object_sha256": "sha256:44f8d49e5c0b96d42e9a4464e0c7101f63ddcea79c1a0720ebdea8a08dd2d194",
+        "source": "lean/GeoLean/Validation/CalibrationPredictionRequest.lean",
+        "source_sha256": "sha256:69a1073a20899f4bac48650beae5d4edc5576ef1961202a43a85ea449ccc03d2"
+      },
+      "GeoLean.Validation.CalibrationPredictionSource": {
+        "object_sha256": "sha256:42d336f00325ab2cb6cfe6ce54af62cbefbc1155f2571b6bbe70969931e56b65",
+        "source": "lean/GeoLean/Validation/CalibrationPredictionSource.lean",
+        "source_sha256": "sha256:8fd603d0834097d5421de8f45be398d553d49f5cc46e1e93e0960b29e6cb35d6"
+      },
+      "GeoLean.Validation.CalibrationPredictionStudy": {
+        "object_sha256": "sha256:49340c1eb1572b9efcd362d06bc197e9f0c7efe7990af046afdd6a7ea9053d34",
+        "source": "lean/GeoLean/Validation/CalibrationPredictionStudy.lean",
+        "source_sha256": "sha256:32ca4259adff532b2ec08a592100ef93a995c6a7b83cf3d76390af4d98cb74da"
+      },
+      "GeoLean.Validation.DiscrepancyApplication": {
+        "object_sha256": "sha256:882c95900870e25d2da988642fd7baa58bb5086064e4342d887af09c18317e6c",
+        "source": "lean/GeoLean/Validation/DiscrepancyApplication.lean",
+        "source_sha256": "sha256:e7762cf45b1bf47ffc67eb23cd511cf7417252837dcafb9665e4b9f6e3e09150"
+      },
+      "GeoLean.Validation.DiscrepancyScope": {
+        "object_sha256": "sha256:f715b4978aae3da9b651372aac4f313e0e2c552c486eb25da87beb53c83b5056",
+        "source": "lean/GeoLean/Validation/DiscrepancyScope.lean",
+        "source_sha256": "sha256:3fd171d0e5a443a836cc38ba8503aba6ecf61b0a338e92241ebd6197a312b457"
+      },
+      "GeoLean.Validation.DiscrepancyTransfer": {
+        "object_sha256": "sha256:27583fd2beef9e1753e73b65771779b603f70d32363ed81a093d831a1cde81df",
+        "source": "lean/GeoLean/Validation/DiscrepancyTransfer.lean",
+        "source_sha256": "sha256:ee54cf7b653ae783f18dc50a1f95bca93c89fc4e2676e71d4274c7f2521f5401"
+      },
+      "GeoLean.Validation.DiscrepancyTransferDocument": {
+        "object_sha256": "sha256:8699a50cf2539d4b72131c1a480bb6928f7394de8f78fc647f58972c975c08ce",
+        "source": "lean/GeoLean/Validation/DiscrepancyTransferDocument.lean",
+        "source_sha256": "sha256:ab171122573f18229743df20da1e92ef5fb296c318d1f92f28fe6b08557b9735"
+      },
+      "GeoLean.Validation.DiscrepancyTransferRequest": {
+        "object_sha256": "sha256:0e69644889fa728808362ad5dd6fba2f6093f63855a8185ca2bb5759b677daa5",
+        "source": "lean/GeoLean/Validation/DiscrepancyTransferRequest.lean",
+        "source_sha256": "sha256:6984aad10cea90eaa71af1136f1873ae0e2a769c932ec378aa43a107ed0c8495"
+      },
+      "GeoLean.Validation.DiscrepancyTransferSource": {
+        "object_sha256": "sha256:e1ff979a18e3d7561d9c7328f7b63a235807ffed398ef51fdacd47476506ad7a",
+        "source": "lean/GeoLean/Validation/DiscrepancyTransferSource.lean",
+        "source_sha256": "sha256:f445d0d50daf08302141f8205af84679f4547a278bc910a2e8f41e847a356345"
+      },
+      "GeoLean.Validation.DiscrepancyWarrants": {
+        "object_sha256": "sha256:6d974092063a6fc57175598b3c02db77401b67cb3375a450ff3ecd9e1f8e54ca",
+        "source": "lean/GeoLean/Validation/DiscrepancyWarrants.lean",
+        "source_sha256": "sha256:6ebbe0fafdc95cab672aca09fee13e963f11751585a93980d58a148395c5e2e6"
+      },
+      "GeoLean.Validation.SharedBiasIntersection": {
+        "object_sha256": "sha256:17515ee1283e906aa9a0c2a5581eeaf0cd6caf850598e241e93310e2d7bcb37c",
+        "source": "lean/GeoLean/Validation/SharedBiasIntersection.lean",
+        "source_sha256": "sha256:e607433358be3e07caafb9130f08b7a00c706fd247afac9da55beccdc1a53b45"
+      },
+      "GeoLean.Validation.SharedBiasOriginals": {
+        "object_sha256": "sha256:75fc6d86083e484184c8eabf0affbe976e015fa07bba36bc8800cac83ce86cd6",
+        "source": "lean/GeoLean/Validation/SharedBiasOriginals.lean",
+        "source_sha256": "sha256:6e0b32b2995879c44dea514b48a4f043fa375a437beafff22716471395e08dae"
+      },
+      "GeoLean.Validation.SharedBiasWitness": {
+        "object_sha256": "sha256:1b8cad1ba17bfc2d5b82432832885f58486fdf08cc884e6c6898432725bee6cb",
+        "source": "lean/GeoLean/Validation/SharedBiasWitness.lean",
+        "source_sha256": "sha256:d6030c997da288f66d69053492da0eaa57294631257c588a62c3c7f3e79535a8"
+      },
+      "GeoLean.Validation.SharedBiasWorld": {
+        "object_sha256": "sha256:df7998819f612056ad2d6d7846cfbcb963cf474ef1bccca87a30b02f01688b33",
+        "source": "lean/GeoLean/Validation/SharedBiasWorld.lean",
+        "source_sha256": "sha256:09569bf3e7dbf76e0362c6bb96e132bf60b3eaf8a94393280e67f820f4c115b4"
+      },
+      "GeoLean.Validation.SharedSystematicConsistency": {
+        "object_sha256": "sha256:32ad14481cc921fdd1aa5df60e12b5c0bb9f740c9ca38e7c939c385259c78048",
+        "source": "lean/GeoLean/Validation/SharedSystematicConsistency.lean",
+        "source_sha256": "sha256:1e245006a724b0f2aebf5e832c633f3c8fbd9dd4e877fc9db7668fad2f93ef56"
+      },
+      "GeoLean.Wire.CompletenessSupport": {
+        "object_sha256": "sha256:55206c32d5a0e5ea803c050d0b0f07e709c8121045bd3290ebac3fa4a4c5ed4f",
+        "source": "lean/GeoLean/Wire/CompletenessSupport.lean",
+        "source_sha256": "sha256:81304a16682acc61fb9a5c86af967a2bd8554ba2dabe72c01fb9f73731d5aee2"
+      },
+      "GeoLean.Wire.ContainerCompleteness": {
+        "object_sha256": "sha256:1431ce177384a4dc38027cea6e466a8cfd1054b5089dbf0f923b0244e2e76864",
+        "source": "lean/GeoLean/Wire/ContainerCompleteness.lean",
+        "source_sha256": "sha256:b6028a423d61ba242e6a05d6c64b30a757f112faed977223cbb9b09394dc6b65"
+      },
+      "GeoLean.Wire.Fields": {
+        "object_sha256": "sha256:806729866dab32a3e276e888e16188fb3e287745fa03002f440c0d4ab48a1ee9",
+        "source": "lean/GeoLean/Wire/Fields.lean",
+        "source_sha256": "sha256:92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3"
+      },
+      "GeoLean.Wire.FormalGrammar": {
+        "object_sha256": "sha256:7619d0d8e2fa0b618c94d2bf93c47fa738d1db5063369b4391455b1bddb35629",
+        "source": "lean/GeoLean/Wire/FormalGrammar.lean",
+        "source_sha256": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53"
+      },
+      "GeoLean.Wire.GrammarCompleteness": {
+        "object_sha256": "sha256:7e983e2036b328ce31dd265e81e75ccda163fe46b9ea7aae5cf698b615c63992",
+        "source": "lean/GeoLean/Wire/GrammarCompleteness.lean",
+        "source_sha256": "sha256:e9a0e95cedd33ba38b02c961bb71c783b69672cff57ef94a463fb9064607f2d5"
+      },
+      "GeoLean.Wire.GrammarLemmas": {
+        "object_sha256": "sha256:a49471f989fdcc9c5389d9624b56bf23f5df2bd4047224436f6520d8459c97fd",
+        "source": "lean/GeoLean/Wire/GrammarLemmas.lean",
+        "source_sha256": "sha256:e9173e17e92183dbbc81031bc70c848267e526dcf8ced2c76baab1a815745c36"
+      },
+      "GeoLean.Wire.LexicalCompleteness": {
+        "object_sha256": "sha256:74ef1faae8fc95ea98d265c4e92cfd01e347ab1d984fc709ad06db8c96a909d2",
+        "source": "lean/GeoLean/Wire/LexicalCompleteness.lean",
+        "source_sha256": "sha256:27a0b9bb52a4c0735503914ec2268434031bc62cac6585a434548a3650f9c50d"
+      },
+      "GeoLean.Wire.ParserSoundness": {
+        "object_sha256": "sha256:0042d7be62961aa2df197d27a8867ed10cb2a3627e1debb20b9f1c7b185fd30b",
+        "source": "lean/GeoLean/Wire/ParserSoundness.lean",
+        "source_sha256": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a"
+      },
+      "GeoLean.Wire.RationalText": {
+        "object_sha256": "sha256:570601f655bf07fbba7446404e300a35e4dbbb773d735dbbf7dc689967c0308b",
+        "source": "lean/GeoLean/Wire/RationalText.lean",
+        "source_sha256": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb"
+      },
+      "GeoLean.Wire.RecursiveSoundness": {
+        "object_sha256": "sha256:43486a68e772adefeba246e325c3b40c3b304dd863e60b6e2de2382fba558ffd",
+        "source": "lean/GeoLean/Wire/RecursiveSoundness.lean",
+        "source_sha256": "sha256:e05ebf11efdfbfd51bdf07fac358fa311288d4619b3c00bfa28db8d737f83640"
+      },
+      "GeoLean.Wire.ResourceSoundness": {
+        "object_sha256": "sha256:4783e87b9325f31d49a5d0340feabec1dd766da144aed14e6409a52d0be09cda",
+        "source": "lean/GeoLean/Wire/ResourceSoundness.lean",
+        "source_sha256": "sha256:87cf14d25a194981720655267636287ec0f769b6e6d0aa4ce351d5d4bb445c72"
+      },
+      "GeoLean.Wire.StrictJson": {
+        "object_sha256": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58",
+        "source": "lean/GeoLean/Wire/StrictJson.lean",
+        "source_sha256": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43"
+      }
+    },
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "direct_external_imports": {
+      "Mathlib.Algebra.BigOperators.Group.List.Basic": {
+        "object_sha256": "sha256:2bb0f04347ee70d436378fcbc58a69c2b66bfd5ccf854b7ddc6b72320ea60f7d"
+      },
+      "Mathlib.Analysis.Calculus.FDeriv.Comp": {
+        "object_sha256": "sha256:62cad1ca09ed23e34be549ff8c774d2452a9af96e63caf08255f5584fe45ea16"
+      },
+      "Mathlib.Analysis.Calculus.FDeriv.Linear": {
+        "object_sha256": "sha256:f07a30a09ec67527b8ce81b4b9b27e86bc76c08b2e68e1a90f948b91103e2a7e"
+      },
+      "Mathlib.Analysis.Complex.Exponential": {
+        "object_sha256": "sha256:acde8ef4c913eff0ff73c873f3e7ab7bd39010bfea0c06a34abec66e7237a9a6"
+      },
+      "Mathlib.Analysis.InnerProductSpace.Dual": {
+        "object_sha256": "sha256:58deb111ffd85e816105547da2efac2163c58a2eda2596a98d7c1c90e7e0b7d4"
+      },
+      "Mathlib.Analysis.InnerProductSpace.PiL2": {
+        "object_sha256": "sha256:5a3e7ff702bb42597fb46c148be3339a52d038d1a03ffee9f3ba2df00bc9a3a4"
+      },
+      "Mathlib.Analysis.Normed.Module.Basic": {
+        "object_sha256": "sha256:5a02352d0da053438e160053d1106039d8c89272b8659920ae762b99d5a3d263"
+      },
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real": {
+        "object_sha256": "sha256:57a183f597474121558adc705897239bfe14e01904e3e4f73063290199995cf8"
+      },
+      "Mathlib.Data.List.Dedup": {
+        "object_sha256": "sha256:e4df36a4768589463a810242ed9bb6a9e9d1d3c86671a8000b19b42196c9a8d0"
+      },
+      "Mathlib.Data.List.Forall2": {
+        "object_sha256": "sha256:1cdf6398c4749af5e5411b39153428c2d45bbf6c67154de3fe8b5c0ccb5ee135"
+      },
+      "Mathlib.Data.List.Perm.Basic": {
+        "object_sha256": "sha256:6775c38ca7cdfe8cced8a635c78326324286815305c275ac2d950176686632b4"
+      },
+      "Mathlib.Data.Rat.Cast.Defs": {
+        "object_sha256": "sha256:9a8edf924cf423c6df30511f819d1e55c1667a30ffbc7fa8dd6609fdd5d6fec4"
+      },
+      "Mathlib.Data.Rat.Cast.Order": {
+        "object_sha256": "sha256:fc59c7bb1977e165cb19d9496d8113213ffbf63ef826efa95450dbf15424c8f9"
+      },
+      "Mathlib.Data.Real.Basic": {
+        "object_sha256": "sha256:478dd2568150d38ac061bfdb65b24a71aa79fd0f2dc2cbb45c57ed9ac969bb83"
+      },
+      "Mathlib.LinearAlgebra.Matrix.Determinant.Basic": {
+        "object_sha256": "sha256:08c6a8d70a448f09ee3cc01627b8259c9e886cd86c30fd26c79b3d9262eae6c5"
+      },
+      "Mathlib.MeasureTheory.Constructions.BorelSpace.Real": {
+        "object_sha256": "sha256:6650e96d464f67aa0ea60a38c4b8e45a407b879c01c0c4e6e25fd691fca44fb2"
+      },
+      "Mathlib.MeasureTheory.Integral.Bochner.Basic": {
+        "object_sha256": "sha256:6598929c75be339e8f2a617ab5f854f89820c71f63f21570dff367af7bbd3200"
+      },
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic": {
+        "object_sha256": "sha256:2297e59c9aac4f87e9cdb19882186d79b958a32a2521ac83f0a16b3787d68460"
+      },
+      "Mathlib.MeasureTheory.Measure.Map": {
+        "object_sha256": "sha256:46061b98a84c2932a830ab0dc92582709a480aafd7138373cea60d8337ef3b44"
+      },
+      "Mathlib.Order.Interval.Set.Basic": {
+        "object_sha256": "sha256:b2541f6b33eed7e9aaa5d1adaf09f4bd81fee8683a69adb6fd5d0177c4e7c7d9"
+      },
+      "Mathlib.Probability.Independence.Basic": {
+        "object_sha256": "sha256:c0abc448820e202bcae44bad587ba3717a0b2c42b30bb7e13b0e5d9fb7b7e314"
+      },
+      "Mathlib.Probability.Moments.SubGaussian": {
+        "object_sha256": "sha256:9251236339789f8782c3cd7312df40604d3501abb27a160919e62771a4d81575"
+      },
+      "Mathlib.Probability.Moments.Variance": {
+        "object_sha256": "sha256:98598ddd04d7e3ff5ed592046f3996e3a9a2fed71b924b830f33e29aba536559"
+      },
+      "Mathlib.Probability.Process.Stopping": {
+        "object_sha256": "sha256:170b42cb42a2f1a7c799ef7c8ef30c8d4c9e44d72624719725771c352d3dde18"
+      },
+      "Mathlib.Tactic": {
+        "object_sha256": "sha256:a834c90f55fe9a5870665245d35116b0d5c3674f680a098b5992b06196f64b6a"
+      },
+      "Mathlib.Tactic.Linarith": {
+        "object_sha256": "sha256:2a2bea5f573f67fc75cca3ecdd4d9075427d61ee64e1f8ab9260cae201025005"
+      },
+      "Mathlib.Topology.Instances.Real.Lemmas": {
+        "object_sha256": "sha256:f4a95e4a8951141f8200963b646078fa89eb83d49dbcb57f2af0c6c183159aba"
+      },
+      "Std": {
+        "object_sha256": "sha256:4c2742fb32b6ae4d6f57e1c39b3d1eb47aa161dc265be6d1126630e8acfcec3f"
+      }
+    },
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "package_overrides_sha256": "sha256:bdbaadea7a0d85a6dfb2c8dee6adf6f3176a0c05e4580d316bf0c1d0542c016d"
+  },
+  "fixture_preparations": {
+    "negative": {
+      "recorded_as": "GL-W46-A04-CHANGE-13",
+      "retained_scope": "Eighteen exact controls refuse changed original study, out-of-order or late held-out records, calibration and covariance reuse, wrong empirical law and role roster, omitted witnesses, invalid covariance, unsafe physical radius, unsupported numerical outcomes and attempts at empirical promotion.",
+      "satisfies_registered_preparation": "GL-W46-A04-FIXTURE-NEGATIVE",
+      "source": "tests/lean/accept/DiscrepancyTransferSource.lean",
+      "source_revision": "663dfc786059f400fccfb38e559b4c3915102a46",
+      "source_sha256": "sha256:3874ce963adf0da003b6878c2b545390115caa60327d7899da94cbadfa7d740f"
+    },
+    "positive": {
+      "recorded_as": "GL-W46-A04-CHANGE-12",
+      "retained_scope": "The original synthetic study freezes one calibration block and two ordered held-out blocks before the measures are available. Three empirical uses refer to only two failure sources and warrant conditional 7/10 coverage. The physical transfer contributes 6/5 of the original 17/10 error upper. The singular covariance has two exact Gram factors and a computed signed contrast variance of 17. With the same originals, a separately registered coverage floor of 4/5 remains unresolved.",
+      "satisfies_registered_preparation": "GL-W46-A04-FIXTURE-POSITIVE",
+      "source": "tests/lean/accept/DiscrepancyTransferSource.lean",
+      "source_revision": "f3c8505d72034fff523755b5d07947969380e6bb",
+      "source_sha256": "sha256:1aac631393a5a736be62a16832d8741bfb251a9eeef7b0e0428fc1b58b9d8a69"
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "historical_evidence": {
+    "archived_record": {
+      "path": "release/formal-handoffs/GL-W46-A04/local-calibration-prediction-composition.json",
+      "sha256": "sha256:aa6c90e947bac3160c067b23aa245177f62f6e2622b99e0b0fc5c970b9b87f46"
+    },
+    "exact_prior_suite": {
+      "accepted_proofs": 111,
+      "axiom_audits": 358,
+      "candidate": "66c7ad72dbaa948ef37842e56432234cfc3ecf0b",
+      "evidence_revision": "fff300ff410dbc3ed4023cded790bf7d075f11ac",
+      "expected_rejections": 17,
+      "log_sha256": "sha256:8839274607d1af7db0e456cf9f63d2479d839d4717e06ef149b93d3f18070c2a",
+      "status": "passed"
+    },
+    "resolved_historical_phases": [
+      {
+        "artifact": "release/formal-handoffs/GL-W46-A04/local-calibration-prediction-composition.json",
+        "revision": "a3c522af0d74160cc0ec3c887365c665a039c1a7",
+        "sha256": "sha256:24a693e0b9e3c916275f80a9a71dd1f60de5466d85e7e00b2d1444b6331ec61d",
+        "task": "GL-W46-A04-SCOPE"
+      },
+      {
+        "evidence_entry": "shared_bias_joint_variance",
+        "retained_scope": "The calibrated and predicted residuals retain the same draw of shared bias with two signed loadings. The paired contrast variance keeps their covariance and both cross terms involving bias. Equal loadings cancel the common bias exactly while retaining residual correlation.",
+        "revision": "eaa1c0ef552ce6889d3c03e0384030a5168f2ef6",
+        "source": "lean/GeoLean/Validation/CalibratedPredictionComposition.lean",
+        "source_sha256": "sha256:b15cea80ef12754d11f4b07dc21b1ad05e5b2cfd9818210d1ca990e6a28de67b",
+        "task": "GL-W46-A04-CHANGE-01"
+      },
+      {
+        "evidence_entry": "joint_empirical_risk_with_physical_bound",
+        "retained_scope": "One selected joint law governs the original calibration, paired contrast and held-out eligibility failure events. The exact mathematical event includes eligible execution and a bound on its target error. Independently warranted physical discrepancy contributes separately to the numerical radius and the probability follows from the same union of original failures.",
+        "revision": "8336994bd8e35359791f4156a6abb108b6f72514",
+        "source": "lean/GeoLean/Validation/CalibratedPredictionRisk.lean",
+        "source_sha256": "sha256:1bfe71ce4955d820661632481f8c2160717577bdf2c47b67693cbdc2df7b2f5b",
+        "task": "GL-W46-A04-CHANGE-02"
+      },
+      {
+        "evidence_entry": "frozen_calibration_and_held_out_partitions",
+        "retained_scope": "The ordered held-out release retains every enrolled forecast and physical block from the selected study. Distinct calibration and held-out sources, physical supports, bias groups and dependence sources prevent evidential reuse across roles. Each released observation identity appears once.",
+        "revision": "2a8f7da65509618e572fa074ee3fc7c6c12b5591",
+        "source": "lean/GeoLean/Validation/CalibrationPredictionPartition.lean",
+        "source_sha256": "sha256:a8726ce15488184e55ed0106b024506b05d8e987cd60d6b0d51016843dc81032",
+        "task": "GL-W46-A04-CHANGE-03"
+      },
+      {
+        "evidence_entry": "original_trial_scope_and_chronology",
+        "retained_scope": "The bounded decoders distinguish the original study, release, forecast and held-out observation records. Per-trial replay binds the exact candidate, study, whole block, forecast and observation metadata and their separate raw payloads. The study freeze and forecast availability both strictly precede the held-out observation.",
+        "revision": "745d6a90f98014c7af2a95de3565a961788121c6",
+        "source": "lean/GeoLean/Validation/CalibrationPredictionOriginals.lean",
+        "source_sha256": "sha256:653d8f9ecd54e3598b9279ca59a82c153f687ee639d46e74e408ea7ba1444e26",
+        "task": "GL-W46-A04-CHANGE-04"
+      },
+      {
+        "evidence_entry": "exact_reopened_study_and_payload_partition",
+        "retained_scope": "The selected original study and release retain every calibration measurement, study context and exact held-out forecast and observation. Both the plan freeze and forecast precede the observation. Exact payload identities prevent calibration reuse, observation duplication and a metadata alias that would conceal leakage.",
+        "revision": "af6fcc19ba0522dda061d32da7628984e185c658",
+        "source": "lean/GeoLean/Validation/CalibrationPredictionStudy.lean",
+        "source_sha256": "sha256:698a1a6c10ce54a1c16776ae4c89137a0cf7afa2254c6508a8507f9549e1b1a6",
+        "task": "GL-W46-A04-CHANGE-05"
+      },
+      {
+        "evidence_entry": "selected_independent_physical_correction",
+        "retained_scope": "The independent physical transfer ties the selected original request and report to the study candidate, adopted quantity and target. Its exact conditional upper is the composed physical correction radius. Given the independently warranted original interpretation for each sample, the named theorem supplies the pointwise physical premise under the joint empirical run.",
+        "revision": "cc3dc60dc2f361e39c2aa9c5078d0afc4800d98b",
+        "source": "lean/GeoLean/Validation/CalibrationPredictionPhysical.lean",
+        "source_sha256": "sha256:9222dcd7282c9a06c63ad5301ff1f71709208f6e6b2e4ba25aad8da8c18c1867",
+        "task": "GL-W46-A04-CHANGE-06"
+      },
+      {
+        "evidence_entry": "original_empirical_events_and_warrants",
+        "retained_scope": "The independently selected empirical request and report match the exact study law and ordered calibration, contrast and eligibility roles. Their original event and marginal witness bytes and their registered risk ceiling remain selectable. The named coverage proof uses the conditional interpretation of the same law.",
+        "revision": "a7dabae6b80ab74ff38a68b9350b757054fe6708",
+        "source": "lean/GeoLean/Validation/CalibrationPredictionEmpirical.lean",
+        "source_sha256": "sha256:eb765d65ff431b19356671af6282f91ad442722ef89afe0a64ffa4b61748996d",
+        "task": "GL-W46-A04-CHANGE-07"
+      },
+      {
+        "evidence_entry": "verified_rational_covariance_and_exact_variance",
+        "retained_scope": "Nonnegative rational Gram factors reproduce all six independent covariance entries. The real quadratic form is nonnegative even for singular covariance. An interpretation of the exact loadings, bias, sampling residuals and joint moments gives the same computed contrast variance.",
+        "revision": "4cce3ecbbe6da75465c2b62bc1f5059276d78f39",
+        "source": "lean/GeoLean/Validation/CalibrationPredictionMoments.lean",
+        "source_sha256": "sha256:510b82f585094cdf59936b6c7b2b88cad89c798dcf3edf2848fb080cf277a4b0",
+        "task": "GL-W46-A04-CHANGE-08"
+      },
+      {
+        "evidence_entry": "original_prefrozen_moments",
+        "retained_scope": "The original covariance basis and report retain the exact registered law, selection rule and study/release roots. The basis must be available by the study freeze. Exact Gram validity and the derived paired variance determine the original report, and the named theorem connects that result to referred real moments.",
+        "revision": "b207b5f6631d8f38535db2a3d7234e664c222d2a",
+        "source": "lean/GeoLean/Validation/CalibrationPredictionMomentSource.lean",
+        "source_sha256": "sha256:069198a5af60761408e505231b72d847371e4cb0fd62aa7d2b63ca10afc56218",
+        "task": "GL-W46-A04-CHANGE-09"
+      },
+      {
+        "evidence_entry": "original_composition_request_and_conditional_criteria",
+        "retained_scope": "Strict original request and report decoding retains the exact selected study, covariance, empirical and physical roots. A mathematical report records the exact error radius, joint coverage floor and contrast variance. Its within-requirements decision is equivalent to the independently selected numerical error and coverage requirements.",
+        "revision": "c91beed7663e4af258bf65bdc597d5904294fe64",
+        "source": "lean/GeoLean/Validation/CalibrationPredictionRequest.lean",
+        "source_sha256": "sha256:69a1073a20899f4bac48650beae5d4edc5576ef1961202a43a85ea449ccc03d2",
+        "task": "GL-W46-A04-CHANGE-10"
+      },
+      {
+        "evidence_entry": "end_to_end_original_composition",
+        "retained_scope": "The standalone entry point joins the exact original study, empirical risk, covariance and physical transfer. It rejects held-out aliases across independently justified roles and recomputes the conditional report. The coverage theorem constructs the separately warranted physical premise on the empirical run, and the variance theorem refers to that same selected joint law and empirical errors.",
+        "revision": "9186052de785d00122b1fa2d22ed5d9acb60d0c8",
+        "source": "lean/GeoLean/Validation/CalibrationPredictionSource.lean",
+        "source_sha256": "sha256:8fd603d0834097d5421de8f45be398d553d49f5cc46e1e93e0960b29e6cb35d6",
+        "task": "GL-W46-A04-CHANGE-11"
+      },
+      {
+        "evidence_entry": "original_synthetic_composed_study",
+        "retained_scope": "The original synthetic study freezes one calibration block and two ordered held-out blocks before the measures are available. Three empirical uses refer to only two failure sources and warrant conditional 7/10 coverage. The physical transfer contributes 6/5 of the original 17/10 error upper. The singular covariance has two exact Gram factors and a computed signed contrast variance of 17. With the same originals, a separately registered coverage floor of 4/5 remains unresolved.",
+        "revision": "f3c8505d72034fff523755b5d07947969380e6bb",
+        "source": "tests/lean/accept/DiscrepancyTransferSource.lean",
+        "source_sha256": "sha256:1aac631393a5a736be62a16832d8741bfb251a9eeef7b0e0428fc1b58b9d8a69",
+        "task": "GL-W46-A04-CHANGE-12"
+      },
+      {
+        "evidence_entry": "composed_original_refusal_controls",
+        "retained_scope": "Eighteen exact controls refuse changed original study, out-of-order or late held-out records, calibration and covariance reuse, wrong empirical law and role roster, omitted witnesses, invalid covariance, unsafe physical radius, unsupported numerical outcomes and attempts at empirical promotion.",
+        "revision": "663dfc786059f400fccfb38e559b4c3915102a46",
+        "source": "tests/lean/accept/DiscrepancyTransferSource.lean",
+        "source_sha256": "sha256:3874ce963adf0da003b6878c2b545390115caa60327d7899da94cbadfa7d740f",
+        "task": "GL-W46-A04-CHANGE-13"
+      }
+    ]
+  },
+  "observed_preflight": {
+    "exit_code": 0,
+    "log_sha256": "sha256:675b438d7e19af77428728c6529ed8eaf4090312bf6c2b2a358e18f40f8fd99d",
+    "named_source_declarations": {
+      "GeoLean.Validation.CalibratedPredictionComposition.Errors.cancel_equal_loadings": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibratedPredictionComposition.Errors.contrast_eq": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibratedPredictionComposition.Errors.contrast_variance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibratedPredictionComposition.Errors.variance_equal_loadings": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibratedPredictionRisk.Application.success_measurable": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibratedPredictionRisk.conditional_joint_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibratedPredictionRisk.eligible_execution_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionEmpirical.Certificate.original_event_warrant": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionEmpirical.Certificate.scoped_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionMomentSource.Certificate.contrast_variance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionMomentSource.Certificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionMoments.Meaning.contrast_variance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionMoments.Moments.variance_nonnegative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionMoments.gram_nonnegative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionOriginals.TrialCertificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionOriginals.TrialCertificate.prospective_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionPartition.Certificate.every_trial": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionPartition.Certificate.separated_originals": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionPhysical.Certificate.correction_bounded": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionPhysical.Certificate.physical_premise": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionRequest.Request.requirements_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionSource.Certificate.conditional_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionSource.Certificate.conditional_variance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionSource.Certificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionSource.Certificate.report_requirements": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionStudy.Certificate.no_calibration_payload_reuse": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionStudy.Certificate.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.CalibrationPredictionStudy.Certificate.retains_trial": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "originals": {
+    "archive_paths": 70,
+    "distinct_original_bytes": 69,
+    "physical_fixture_originals": {
+      "physical_fixture_report": {
+        "bytes": 282,
+        "path": "tests/fixtures/discrepancy_transfer/transfer/report.json",
+        "sha256": "sha256:5ab5a71ece7c3b30dd774137b5a1014616b851610c71cd208de1eb82f346d9af"
+      },
+      "physical_fixture_request": {
+        "bytes": 3269,
+        "path": "tests/fixtures/discrepancy_transfer/transfer/request.json",
+        "sha256": "sha256:9c31cc53a96f5ea9a64057da310e2b10c30efa76191a2f4dc2fcecf9a5fb6de2"
+      }
+    },
+    "scoped_original_inventory": {
+      "tests/fixtures/calibration_prediction_composition/composed/report.json": {
+        "bytes": 258,
+        "sha256": "sha256:0178cacaca2c5bed952aa2d3f6b3ed2c12473f1fc9068162d7513032c10d8b9d"
+      },
+      "tests/fixtures/calibration_prediction_composition/composed/request.json": {
+        "bytes": 2178,
+        "sha256": "sha256:c4d4760411daf017c36b290064d874b416895c14c470008bceaab7f109868c78"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/calibration-as-holdout-payload/observation.json": {
+        "bytes": 1075,
+        "sha256": "sha256:3e68f331264df5070f3d7734f4e14f7733bcc1cda4d6fda234a24373e50a801f"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/calibration-as-holdout-payload/release.json": {
+        "bytes": 1978,
+        "sha256": "sha256:1f87203c5e673d8640547e62c687517e9277a1ed593ac834544463350ef0ac3a"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/calibration-as-holdout-payload/report.json": {
+        "bytes": 258,
+        "sha256": "sha256:55250454c30d609884b4105f739107459240e97df253c81eb7e61f1d2b39638e"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/calibration-as-holdout-payload/request.json": {
+        "bytes": 2178,
+        "sha256": "sha256:8bd3cfc35e51924dc742ac1f01e62142d19ce6063e20618da1fdc7df47ea3157"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/empirical-promotion/report.json": {
+        "bytes": 281,
+        "sha256": "sha256:616744121714ae3122ca8c022d2e88549117a2dd1ba9f6960d91f13d8491006c"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/fabricated-coverage/report.json": {
+        "bytes": 257,
+        "sha256": "sha256:aef454e8ecbb7301b0fbf3e09a9546705bc40faee5e85c9a4b5c10862b5f2e3f"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/foreign-empirical-law/report.json": {
+        "bytes": 258,
+        "sha256": "sha256:16bf3d398b4dcbd6d4ca95fde6285bcc33d71dce3dc71b003e5946f3e23cc3c8"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/foreign-empirical-law/request.json": {
+        "bytes": 2178,
+        "sha256": "sha256:67f94ae78e9079c5259a5653346192807d3c09b98d799db6cee93bc4d11779a3"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/foreign-empirical-law/risk-report.json": {
+        "bytes": 1011,
+        "sha256": "sha256:c76c79195b819ffccfe03af84c44355b38f09e9b820b3c034af5041f795874b2"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/foreign-empirical-law/risk-request.json": {
+        "bytes": 955,
+        "sha256": "sha256:08f08ae3cb1fd861b989dcedb0803ad1d5abacac8d8d9190e56d7aab735818b9"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/foreign-failure-roster/report.json": {
+        "bytes": 258,
+        "sha256": "sha256:997d113b6cf9258aaf8dabdab610dc7fd1961d690f60ce0933757dee947164dd"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/foreign-failure-roster/request.json": {
+        "bytes": 2178,
+        "sha256": "sha256:252dd1edad69b080cb5d284521539c894ad5899ea41521a547bb4bacb36584d0"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/foreign-failure-roster/risk-report.json": {
+        "bytes": 1011,
+        "sha256": "sha256:553e60786cfb9e40c9a85179e0c90ad544feff7f9d394d6dfff76c6e729280dc"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/foreign-failure-roster/risk-request.json": {
+        "bytes": 955,
+        "sha256": "sha256:4ce3e65e4850b93e548604b1208036745ea19413629461ba7bf9705991d38300"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/foreign-request/report.json": {
+        "bytes": 258,
+        "sha256": "sha256:56bb35f43b0698cb0f6b922d250a3827e6cb008169a73bb48e3074b5c61e16a4"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/forged-unresolved-pass/report.json": {
+        "bytes": 258,
+        "sha256": "sha256:56bb35f43b0698cb0f6b922d250a3827e6cb008169a73bb48e3074b5c61e16a4"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/held-out-basis-alias/report.json": {
+        "bytes": 258,
+        "sha256": "sha256:0560453e8d3452a7279eae463ebadcd6d0e14a1807eb5b0040de09be1dcea9f0"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/held-out-basis-alias/request.json": {
+        "bytes": 2177,
+        "sha256": "sha256:408d64aa79a15def09703a69f9ae4dcb0155b698435461f86e83d16a90c89210"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/late-covariance-basis/basis.json": {
+        "bytes": 645,
+        "sha256": "sha256:434fd80039615fba2f6324a114a08efecbab37f129d7f9e7b9f32c30d3e07943"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/late-covariance-basis/report.json": {
+        "bytes": 258,
+        "sha256": "sha256:f9a61caeb9f03d1aa7b6253417e75dfda7b8a6b23b175fc262bacccf60075d1d"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/late-covariance-basis/request.json": {
+        "bytes": 2178,
+        "sha256": "sha256:dbfa99a9f7555cae6492a9151e942a81ec3ca44690a38721caf71c5233bbcad2"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/late-covariance-basis/variance-report.json": {
+        "bytes": 503,
+        "sha256": "sha256:ce7d21b140d9c83cc90319ff881d9f01be87b414d9a8af09c257a3dea15f18ab"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/negative-exact-gram-factor/basis.json": {
+        "bytes": 646,
+        "sha256": "sha256:665c8cc8bb2ca16309af9b434dae4013472f063bf98e436dd448fb3f0b4893f1"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/negative-exact-gram-factor/report.json": {
+        "bytes": 258,
+        "sha256": "sha256:957abba1b2da33e12fed744e9d5cf8302e0667c1c5603046851a7a91bf2b8066"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/negative-exact-gram-factor/request.json": {
+        "bytes": 2178,
+        "sha256": "sha256:9ebf2a78f9895de50b95707578e86fe20bca0ba6744d6dcfa5f40132221e2d2b"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/negative-exact-gram-factor/variance-report.json": {
+        "bytes": 503,
+        "sha256": "sha256:24ff4a17c64fce1f8f2ff1de0083507b447ea4837ef8c75ad6419c312ceca779"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/not-prospective-observation/observation.json": {
+        "bytes": 1075,
+        "sha256": "sha256:710b817f2a20f69286450dfa0ce9ec6b824a91256fa43c6e8ee5601d8746edfa"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/not-prospective-observation/release.json": {
+        "bytes": 1978,
+        "sha256": "sha256:07abd80c1201b3f3168bb51469006b554395fb7de20f8a063056219024571bc8"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/not-prospective-observation/report.json": {
+        "bytes": 258,
+        "sha256": "sha256:23fc1d387016bc9b9a957a88b328c16a4139fee905d92a4dfef3ed0469972b46"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/not-prospective-observation/request.json": {
+        "bytes": 2178,
+        "sha256": "sha256:f5349aa852e0e71162744d8361c719f28807b3f950640890f4110985b92b8a02"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/omitted-cross-covariance/report.json": {
+        "bytes": 258,
+        "sha256": "sha256:eaf40da8cc3d27855d96da0e1c12e814bb08613f8e0783cbb61ce60cd75639a0"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/reduced-physical-radius/report.json": {
+        "bytes": 258,
+        "sha256": "sha256:76d8e322c35743723401745a164d435a52c2842504c587835337e33fec28a007"
+      },
+      "tests/fixtures/calibration_prediction_composition/controls/reduced-physical-radius/request.json": {
+        "bytes": 2178,
+        "sha256": "sha256:b4d9082cf52514cf1bd5b971f63b1e91fcad82d06b6b0f7282b5f325899e6a6a"
+      },
+      "tests/fixtures/calibration_prediction_composition/empirical/report.json": {
+        "bytes": 1011,
+        "sha256": "sha256:1c56e2eb414c67e3911dae208d98f92eb261a6617bdb2d021a00186c487fac0a"
+      },
+      "tests/fixtures/calibration_prediction_composition/empirical/request.json": {
+        "bytes": 955,
+        "sha256": "sha256:44aef89226f52a968108065aee3660ab0e6424c18683eb06fd6e6451718d7ccb"
+      },
+      "tests/fixtures/calibration_prediction_composition/moments/basis.json": {
+        "bytes": 645,
+        "sha256": "sha256:e752ffe56216dd64ebd3cdc388ca1beea947ca0bbbc353a408321b9047850e71"
+      },
+      "tests/fixtures/calibration_prediction_composition/moments/report.json": {
+        "bytes": 503,
+        "sha256": "sha256:0491a276ab28096e17d7f0046d027ca26ec9018e86d967b38ebbe559a1fce47e"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/eligibility-tail.json": {
+        "bytes": 116,
+        "sha256": "sha256:c1469dec458be18e2365828f3ea6a3e7720e950b82b3581565721e3119db5bb8"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/eligibility-warrant.json": {
+        "bytes": 115,
+        "sha256": "sha256:3a98d2d65305833c5be354ce47c24a9029a2a533423767b211c8bfc59b996992"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/first-block.json": {
+        "bytes": 90,
+        "sha256": "sha256:2e5ddfab8be17e8049e375c9a38b65af3a92b5103f6834667a7e8989fffcdce0"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/first-cluster.json": {
+        "bytes": 97,
+        "sha256": "sha256:d92f092e16b1f757929a6f18c42840991d536818f2d11e5e0d7369fe99145829"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/first-forecast-payload.json": {
+        "bytes": 69,
+        "sha256": "sha256:d2437c088ce91a77773b66f165d13578964c8498f52c42a8962492997fbeabe9"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/first-forecast.json": {
+        "bytes": 1072,
+        "sha256": "sha256:41d0c68ad3b0fd09ae878287ce4adc0c250460fc9f50d21556e78c935e790e5e"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/first-observation-payload.json": {
+        "bytes": 96,
+        "sha256": "sha256:905638becda198aa074b33721384ae6cfb60fac12186a2855436298f66ffdb56"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/first-observation.json": {
+        "bytes": 1075,
+        "sha256": "sha256:de35c041658b3184b01b9f9506bc67438f9505fd436c789fe4c32b6259afea38"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/first-support.json": {
+        "bytes": 97,
+        "sha256": "sha256:dbccd07d922e02851dc4ffdab6f5d144ffd3f83196dee31870dceffa278ef270"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/fit-bias.json": {
+        "bytes": 86,
+        "sha256": "sha256:60d78150ceffcddb839902dcc0e2eaa38122f697beebe807b13311ae8f8f0823"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/fit-block.json": {
+        "bytes": 88,
+        "sha256": "sha256:dcd0f3af161b52ef1a2552aa8c9e92dc8b7189b0c28a04d5aa5d3bba54da47d7"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/fit-cluster.json": {
+        "bytes": 95,
+        "sha256": "sha256:01267d3c623c40d55dcf7bba825e905d59f990616fdb0d27e61243e208b672f2"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/fit-measurement.json": {
+        "bytes": 93,
+        "sha256": "sha256:979e43cb832862bdb1c1fc7f93a02773be11ac271046260363c331a1fe12a581"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/fit-support.json": {
+        "bytes": 95,
+        "sha256": "sha256:ddbc0e163740fab7e604f6be20c31db9a461a2eb10ebb1bb6ee3838a64b1cce0"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/heldout-bias.json": {
+        "bytes": 90,
+        "sha256": "sha256:b36dd5ac58bac1a1966a9b33cb2b5d98a983fef070580634dd5126a28ddc6c0d"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/joint-law.json": {
+        "bytes": 95,
+        "sha256": "sha256:4674c5d688ebf8c1275eb7eb6b84d3472d7f98f45925489c6cbe438f9e562d0f"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/protocol.json": {
+        "bytes": 84,
+        "sha256": "sha256:f1572aac61b4e59753eadcda26d06b4540d63706c79b8fcec2f1ecdac9f8491b"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/second-block.json": {
+        "bytes": 91,
+        "sha256": "sha256:8775a94d3854a7d843785ac001e17e333ad1b565ae8a723153d3b19ed8980965"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/second-cluster.json": {
+        "bytes": 98,
+        "sha256": "sha256:634060bc9d5f764ec0630619e7f9d97d18c23313192ce492eab23d767bff08e5"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/second-forecast-payload.json": {
+        "bytes": 70,
+        "sha256": "sha256:e1bb486e4cc5bd2c9faa1e039de577af32d95054309ee26a92c6943ad26d57d2"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/second-forecast.json": {
+        "bytes": 1072,
+        "sha256": "sha256:aa11e1dd1737129d98ebd371bea3579072769d61d3ba943339fd31eda195e7f1"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/second-observation-payload.json": {
+        "bytes": 96,
+        "sha256": "sha256:3568331189426a1ab0d5384f83a54b90a93901a1183a6f0214b4ccf87e41c820"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/second-observation.json": {
+        "bytes": 1075,
+        "sha256": "sha256:8c864731c758d671c5d260e5946dcf93c375a1e565a6e876fa6eb548bacef0ac"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/second-support.json": {
+        "bytes": 98,
+        "sha256": "sha256:6f55f8383076cbd60637edc23345faa82d53e6bf744e2fd046b13866cfed7f18"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/selection-rule.json": {
+        "bytes": 96,
+        "sha256": "sha256:94f7ff023f550381bf5f23e2afca3118a3bdba837eee82a0257ab0256b8a214a"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/shared-tail.json": {
+        "bytes": 109,
+        "sha256": "sha256:a53fd75e518b6ca19e9721f23794f003d6018d034a787cf22e58aafe506db01b"
+      },
+      "tests/fixtures/calibration_prediction_composition/original/shared-warrant.json": {
+        "bytes": 108,
+        "sha256": "sha256:8906c4b25e2a738fb053b2c12b92b50af337c1d09fe5d2a856e9fbb6017cbe6c"
+      },
+      "tests/fixtures/calibration_prediction_composition/release.json": {
+        "bytes": 1978,
+        "sha256": "sha256:ad37779916d5812d90d0a74cd9377007cfbcc9911cf8b1757c0a81a8159700c7"
+      },
+      "tests/fixtures/calibration_prediction_composition/study.json": {
+        "bytes": 2212,
+        "sha256": "sha256:d4c9cc4f9ab8c56facdfcba9f98b593f677d3a478839451a56f4e927f1db4a59"
+      },
+      "tests/fixtures/calibration_prediction_composition/unresolved/report.json": {
+        "bytes": 249,
+        "sha256": "sha256:75952728e39af8736f2def5c1b5743c69a6e961ad04fe53c0568f7412175d5e8"
+      },
+      "tests/fixtures/calibration_prediction_composition/unresolved/request.json": {
+        "bytes": 2177,
+        "sha256": "sha256:15087ed3c26d90af7a41a5463a9ca1e715bc99b564a7365e6f00470e6145039b"
+      }
+    }
+  },
+  "remaining": [
+    "Genuine prospectively selected study, paired calibrated readings, shared instrument group and exact approval for the held-out release.",
+    "Separate measured risk, accepted covariance interpretation on the same law, physical transfer warrant and an independently authorized real negative-control original.",
+    "Select the exact independent joint law, empirical risk, adopted physical correction and authorized paired partition release. Bind the real negative-control evidence in its own original replay."
+  ],
+  "scope": {
+    "contract": "geolean-calibration-prediction-composition/1",
+    "method": "Use common bias with separate signed loadings in the two readings. Derive the exact variance with all cross terms and preserve the prospective selection, calibration, and held-out physical-block identities. Combine the declared empirical risk and covered physical discrepancy only under separate independently bound premises.",
+    "owner_source": "lean/GeoLean/Validation/CalibratedPredictionComposition.lean",
+    "predecessors": {
+      "lean/GeoLean/Validation/DiscrepancyTransferSource.lean": {
+        "declaration": "Certificate.conditional_target_bound",
+        "sha256": "sha256:f445d0d50daf08302141f8205af84679f4547a278bc910a2e8f41e847a356345"
+      }
+    },
+    "remaining_domain_inputs": [
+      "Genuine prospectively selected study, paired calibrated readings, shared instrument group and exact approval for the held-out release.",
+      "Separate measured risk, accepted covariance interpretation on the same law, physical transfer warrant and an independently authorized real negative-control original."
+    ],
+    "target": "The paired prediction-minus-calibration discrepancy under one selected joint law, with the exact shared systematic and residual correlation contributions."
+  },
+  "status": "READY_FOR_SCOPED_FORMAL_REPLAY",
+  "task": "GL-W46-A04-READY",
+  "upstream_replay_audit": {
+    "matched_physical_predecessor": {
+      "matched_physical_import": {
+        "object_sha256": "sha256:e1ff979a18e3d7561d9c7328f7b63a235807ffed398ef51fdacd47476506ad7a",
+        "source": "lean/GeoLean/Validation/DiscrepancyTransferSource.lean",
+        "source_sha256": "sha256:f445d0d50daf08302141f8205af84679f4547a278bc910a2e8f41e847a356345"
+      },
+      "path": "release/formal-handoffs/GL-W46-A03/local-discrepancy-transfer-audit.json",
+      "revision": "c1f431e3bfbd8eec7a5e275ac1f01bc6d9c2ca35",
+      "scope": "The selected physical correction comes from the matching original discrepancy-transfer source and scope, conditional on its independent physical warrants.",
+      "sha256": "sha256:fccad6f005a0dda551a225cd228690fb4edefff326945b1e02125fe8d2ec8adb",
+      "task": "GL-W46-A03-AUDIT"
+    },
+    "registered_replay_audit": {
+      "applicability": "The exact W38 original-byte and dependent lookup audit supplies a scoped parser and reference precedent. The W46 source and proof establish the separate numerical compound statement on the selected inputs.",
+      "audit_entry": "scoped_audit",
+      "named_signature_audits": {
+        "GeoLean.W38StatementSignature.children": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.codec": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.graphLogical": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.graphRead": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.logical": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.originalBytes": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.proposition": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.statement": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "path": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+      "revision": "fc10df720f83913cf62994d4b3e88472345de16c",
+      "scope": "The original byte, syntax, graph lookup, and reference-free logical elaboration statements match their checked signatures. The exact dependent typing index is preserved for the selected logical statement.",
+      "scoped_source_revision": "cf9aee4d1e7b981a30974894cec7045af6e20639",
+      "sha256": "sha256:46d35b61bad0e14c5fc21a50424c127537d1fb2a2514855894b0f8e49891d9b5",
+      "shared_byte_decoder_source": {
+        "GeoLean.Wire.Fields": {
+          "audited_source_sha256": "sha256:bf3b085406a52c1e3df200965768310bf56ad11be053b91940a8add412c2be28",
+          "current_source_sha256": "sha256:92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3",
+          "source": "lean/GeoLean/Wire/Fields.lean",
+          "unchanged_decodeBytes_and_soundness_sha256": "sha256:38b531e1410aff6f8527f7f750df5172305ac830d3e9bc2a923fef6a2cdc01bb"
+        },
+        "GeoLean.Wire.FormalGrammar": {
+          "sha256": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53",
+          "source": "lean/GeoLean/Wire/FormalGrammar.lean"
+        },
+        "GeoLean.Wire.ParserSoundness": {
+          "sha256": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a",
+          "source": "lean/GeoLean/Wire/ParserSoundness.lean"
+        },
+        "GeoLean.Wire.RationalText": {
+          "sha256": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb",
+          "source": "lean/GeoLean/Wire/RationalText.lean"
+        }
+      },
+      "signature_source_revision": "7858512706c3ed9e0815e8253f28a8ee5c7a734e",
+      "task": "GL-W38-A01-AUDIT"
+    }
+  }
+}
