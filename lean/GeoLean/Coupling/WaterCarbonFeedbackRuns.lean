@@ -177,16 +177,20 @@ structure EndpointError {water carbon original} (checked : Registered water carb
     |(state finish).1 - candidate.1| ≤ (weighted * checked.model.water.scale : ℚ) ∧
     |(state finish).2 - candidate.2| ≤ (weighted * checked.model.carbon.scale : ℚ)
 
-def EndpointError.admittedBands {water carbon original role} {checked : Registered water carbon original}
-    (error : EndpointError checked role) : Option (Band × Band) :=
+def Registered.admittedEndpointBands {water carbon original} (checked : Registered water carbon original)
+    (role : Role) (weighted : ℚ) : Option (Band × Band) :=
   let terminal := (checked.run role).terminal
   let tolerance := water.model.operands.endpointTolerance
-  let waterRadius := error.weighted * checked.model.water.scale
-  let carbonRadius := error.weighted * checked.model.carbon.scale
+  let waterRadius := weighted * checked.model.water.scale
+  let carbonRadius := weighted * checked.model.carbon.scale
   if waterRadius ≤ tolerance.1 ∧ carbonRadius ≤ tolerance.2 then
     some ((terminal.1 - waterRadius, terminal.1 + waterRadius),
       (terminal.2 - carbonRadius, terminal.2 + carbonRadius))
   else none
+
+def EndpointError.admittedBands {water carbon original role} {checked : Registered water carbon original}
+    (error : EndpointError checked role) : Option (Band × Band) :=
+  checked.admittedEndpointBands role error.weighted
 
 private theorem within_realBand {center radius : ℚ} {actual : ℝ}
     (bounded : |actual - (center : ℝ)| ≤ (radius : ℝ)) :
@@ -200,7 +204,7 @@ theorem EndpointError.admittedBands_sound {water carbon original role} {checked 
     {state : ℝ → RealPoint} (solution : checked.Solution role state) :
     let finish : ℝ := (checked.run role).horizon.2
     (state finish).1 ∈ realBand bands.1 ∧ (state finish).2 ∈ realBand bands.2 := by
-  unfold EndpointError.admittedBands at admitted
+  unfold EndpointError.admittedBands Registered.admittedEndpointBands at admitted
   dsimp only at admitted
   split at admitted
   · rw [← Option.some.inj admitted]
