@@ -1,0 +1,249 @@
+{
+  "actual_replays": {
+    "negative": {
+      "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-negative-replay.json",
+      "sha256": "sha256:6f793014241af96d74da4814e7e07b12dde532ec1f2ea2c8875dca19af898bce"
+    },
+    "positive": {
+      "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-positive-replay.json",
+      "sha256": "sha256:57d6b629fad1d262e3da0a0e62bd29c662e935c11613bf46037336bcfd3d1e39"
+    }
+  },
+  "candidate_revision": "c52160c7564d16d0884ae998c62e74ac0e0be883",
+  "compiler_environment": {
+    "bundle_inventory_verification": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    },
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "depends_on": [
+    "GL-W39-A01-REPLAY-POSITIVE",
+    "GL-W39-A01-REPLAY-NEGATIVE"
+  ],
+  "formal_audit": {
+    "command": "lake env lean -j 1 --tstack=65536 --root=AUDIT_DIR -o AUDIT_DIR/MeanReportAudit.olean AUDIT_DIR/MeanReportAudit.lean",
+    "diagnostics_sha256": "sha256:67415c1ad94213f28baed5fe63025c14303cd4f1427cceff48a63bc2362dcc41",
+    "named_axioms": {
+      "GeoLean.Proof.Source.OriginalCertificate.meanReport_denotation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Proof.Source.OriginalCertificate.original_request_input": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "MeanReportAudit.exact_mean_report_and_request": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:a028f83b634bd1725db544e86b374b5e282a25360a266fa9ea72755a0b7af3ea",
+    "source": "import GeoLean.Proof.Source\n\nnamespace MeanReportAudit\nopen GeoLean.Proof\nopen GeoLean.Proof.Source\nopen GeoLean.Scientific.Shared\nopen GeoLean.Wire\n\ntheorem exact_mean_report_and_request\n    {packet requestBytes limits bits formulaFuel graphFuel sourceHash inputs}\n    (certificate : OriginalCertificate packet requestBytes limits bits formulaFuel graphFuel sourceHash inputs)\n    {report : GeoLean.Statistics.MeanReport.Claim}\n    (selected : certificate.request.claim = .atom (.meanReport report)) :\n    certificate.request.source = sourceHash \u2227\n      certificate.checked.node.claim = .atom (.meanReport report) \u2227\n      (\u2203 program, Grammar.ByteDocument packet program \u2227 Grammar.Admissible limits packet program \u2227\n        project bits formulaFuel graphFuel certificate.request program = some certificate.selected) \u2227\n      (\u2203 request, Grammar.ByteDocument requestBytes request \u2227 Grammar.Admissible limits requestBytes request \u2227\n        request? bits formulaFuel request = some certificate.request) \u2227\n      (Logic.holds Program.atomMeaning (Program.assumption certificate.selected.declarations)\n        certificate.request.assumptions () \u2192 report.denotation) :=\n  certificate.meanReport_denotation selected\n\n#print axioms exact_mean_report_and_request\n#print axioms OriginalCertificate.meanReport_denotation\n#print axioms OriginalCertificate.original_request_input\nend MeanReportAudit\n",
+    "source_sha256": "sha256:e3e7d9fcd84b0126fbe05a144f7a4d36097017ecd3db3de957a9d3211933893d"
+  },
+  "formal_statement": "When the selected original certificate requests the exact mean report, the admitted original program and separate request satisfy the grammar and resource limits. The source identity and checked node match the requested report atom. Its real mean report denotation follows under the exact original selected assumptions.",
+  "format": "geolean-local-development-handoff/1",
+  "named_fixture_axioms": {
+    "GeoLean.OriginalMeanReportFixture.exact_original_graph_refuses_changed_claim_and_dropped_premise": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.OriginalMeanReportFixture.original_byte_certificate_denotes_exact_observed_report": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.OriginalMeanReportFixture.original_bytes_supply_observed_mean_rule": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.OriginalMeanReportFixture.original_ordered_observations_and_center": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.OriginalMeanReportFixture.original_shape_with_changed_center_fails_arithmetic": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.OriginalMeanReportFixture.original_shape_with_too_small_radius_fails_arithmetic": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "next_task": "GL-W39-A01-HANDOFF",
+  "objects": {
+    "build_diagnostics_sha256": "sha256:472ac72a5922765b70163e55fff38627fa864b173142f249350e9924c2c1874a",
+    "owned_import_set_sha256": "sha256:08dd89e944205119f982bb45830f0b7748542f816f236f58b366a83442698e23",
+    "owned_modules": 207,
+    "selected_modules": {
+      "GeoLean.Proof.Program": "sha256:93fa430a7c89c3b8b184c7fd3fd9ff43c4dc5d61d9ac7e668dd52843acd4f174",
+      "GeoLean.Proof.Source": "sha256:cbfb27a07a2f354fdda975c6e78c3e4efa03a2cd8b2e6731394ef3fe964badc5",
+      "GeoLean.Statistics.MeanReportSource": "sha256:8d0befac7e8f50f3f224d6cd1f0dd789faab3acaa4e35df538d46dbe43b38600",
+      "GeoLean.Wire.CanonicalRuntime": "sha256:462d31afcc2ac4e0ece54feccc1591dd0d64334e852f5092104a85c6e991f77e"
+    }
+  },
+  "originals": {
+    "observed_report": {
+      "bytes": 1130,
+      "sha256": "sha256:563112162a1cfcbc219770824a48be1ecc4188db12958b6c2d985a0f3484cae6"
+    },
+    "program": {
+      "bytes": 3700,
+      "sha256": "sha256:076166d439d9f2751f43cd2eef47746876a5b9f9f1d209e3ba67229d27a5a9b2"
+    },
+    "separate_request": {
+      "bytes": 1604,
+      "sha256": "sha256:2d56015d3db4c9507dccbc17116ddc527f8f88a7dd4058fed6de441b6300e413"
+    }
+  },
+  "readiness": {
+    "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-readiness.json",
+    "sha256": "sha256:60466c9e4f92f23c5a7fcd7b7b91e6f70e2c7e903dcb7d9a1479cd7fab1bdb76"
+  },
+  "remaining": [
+    "Candidate-bound original proof, exact request and independent verification of the actual hash provider and leaf records.",
+    "Completion of GL-W06-HANDOFF and GL-W07-A01-HANDOFF and evidence for other scopes."
+  ],
+  "scientific_premise": "The original report relies on its explicit uniform-box mathematical premise. An independent acquisition and model interpretation belongs with the actual candidate request.",
+  "scope": {
+    "denotation": "GeoLean.Statistics.MeanReport.Claim.denotation",
+    "depends_on": [],
+    "input_contracts": [
+      "scicert-proof-request/0.5",
+      "scicert-mean-report-claim/0.1",
+      "mean-report/v1"
+    ],
+    "premises": [
+      "The exact graph root and requested typed claim match.",
+      "The original report and procedure are admitted by the existing typed graph.",
+      "The exact selected mathematical assumptions hold."
+    ],
+    "remaining": [
+      "Authenticate the host-bound original source digest and acquire the exact candidate wrapper.",
+      "The observed rule and application coverage preserve their acquisition-law and execution premises.",
+      "Candidate handoff also requires GL-W06-HANDOFF and GL-W07-A01-HANDOFF."
+    ],
+    "requested_root": "GeoLean.Proof.Program.Atom.meanReport",
+    "source": "lean/GeoLean/Proof/Source.lean",
+    "source_revision": "9c3ede9d6cc1e7da7614c23853f591ef153a2ca7",
+    "source_sha256": "sha256:e9e3313d05c13c47c0dd1933431d8809be5dd7494d841fd00acf184b7fc1b9cc",
+    "task": "GL-W39-A01-SCOPE"
+  },
+  "task": "GL-W39-A01-AUDIT",
+  "upstream_audits": [
+    {
+      "evidence": {
+        "path": "release/formal-handoffs/GL-W06/exact-method-handoff.json",
+        "sha256": "sha256:f847d236fee0b0dcebda53d1d451132a48effa6400960d337992e49060e9b480"
+      },
+      "matching_imports_in_scope": {
+        "GeoLean/Wire/CanonicalRuntime": "sha256:462d31afcc2ac4e0ece54feccc1591dd0d64334e852f5092104a85c6e991f77e"
+      },
+      "measured_upstream_objects_matching": [
+        "GeoLean/General/ScientificTypes",
+        "GeoLean/Wire/CanonicalCompleteness",
+        "GeoLean/Wire/CanonicalRuntime",
+        "GeoLean/Wire/CanonicalSource",
+        "GeoLean/Wire/DocumentAssembly",
+        "GeoLean/Wire/DocumentLimits",
+        "GeoLean/Wire/Graph/ConfirmedRoot",
+        "GeoLean/Wire/Graph/EnvelopeCodec",
+        "GeoLean/Wire/Graph/GeneratedView",
+        "GeoLean/Wire/Graph/GraphView",
+        "GeoLean/Wire/Graph/ReferenceBinding",
+        "GeoLean/Wire/Scientific/Claims/ClaimCompleteness",
+        "GeoLean/Wire/Scientific/Claims/ClaimContexts",
+        "GeoLean/Wire/Scientific/Claims/ClaimSyntax",
+        "GeoLean/Wire/Scientific/Claims/ClaimTerms",
+        "GeoLean/Wire/Scientific/Claims/CoreAtoms",
+        "GeoLean/Wire/Scientific/Claims/PropositionElaboration",
+        "GeoLean/Wire/Scientific/Methods/MethodConstruction",
+        "GeoLean/Wire/Scientific/Methods/RequestedRoot",
+        "GeoLean/Wire/Scientific/Roots/PrimitiveRules",
+        "GeoLean/Wire/Scientific/Roots/ProofConstruction",
+        "GeoLean/Wire/Scientific/Roots/RootComposition",
+        "GeoLean/Wire/Scientific/Roots/SelectedRoot",
+        "GeoLean/Wire/Scientific/TermWire",
+        "GeoLean/Wire/Scientific/Terms"
+      ],
+      "named_passed": 10,
+      "other_upstream_objects": [
+        "GeoLean/General/SourceCorrespondence"
+      ],
+      "task": "GL-W06-AUDIT"
+    },
+    {
+      "evidence": {
+        "path": "release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json",
+        "sha256": "sha256:fd9ac38f8589f1ed0e214703f98ad3af02f9d0b68d1d6d63e78189ea5fdb0418"
+      },
+      "matching_imports_in_scope": {},
+      "measured_upstream_objects_matching": [
+        "GeoLean/Wire/DocumentAssembly",
+        "GeoLean/Wire/DocumentLimits",
+        "GeoLean/Wire/Graph/ConfirmedRoot",
+        "GeoLean/Wire/Graph/EnvelopeCodec",
+        "GeoLean/Wire/Graph/GeneratedView",
+        "GeoLean/Wire/Graph/GraphView",
+        "GeoLean/Wire/Graph/ReferenceBinding",
+        "GeoLean/Wire/Scientific/Methods/AssumptionReceipt",
+        "GeoLean/Wire/Scientific/Methods/MethodConstruction",
+        "GeoLean/Wire/Scientific/Roots/ProofConstruction",
+        "GeoLean/Wire/Scientific/Roots/SelectedRoot"
+      ],
+      "named_passed": 21,
+      "other_upstream_objects": [],
+      "task": "GL-W07-A01-AUDIT"
+    }
+  ]
+}
