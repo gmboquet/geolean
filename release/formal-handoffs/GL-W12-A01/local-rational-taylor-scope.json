@@ -1,0 +1,61 @@
+{
+  "consumer_source": "lean/GeoLean/Wire/Scientific/Predicates/Concentration.lean",
+  "depends_on": [],
+  "editable_source_baseline": {
+    "bytes": 5512,
+    "path": "lean/GeoLean/Analysis.lean",
+    "revision": "26b1c95b61d7c9c021945af3fc757573d46bdbe1",
+    "sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+  },
+  "existing_wire_checker": {
+    "bytes": 6218,
+    "path": "lean/GeoLean/Wire/Scientific/Predicates/Concentration.lean",
+    "revision": "26b1c95b61d7c9c021945af3fc757573d46bdbe1",
+    "sha256": "sha256:bcf908825bc11b01ccd23e530bc7e74bde8202125d492d3ae51f156ce6546c9d"
+  },
+  "fixtures": {
+    "accepted": [
+      "degree zero at zero and at a positive argument",
+      "exact finite partial sum",
+      "retained selected concentration radius bound"
+    ],
+    "refused": [
+      "negative argument",
+      "inflated lower bound",
+      "insufficient degree",
+      "degree above the profile limit"
+    ],
+    "source": {
+      "bytes": 2701,
+      "path": "tests/lean/accept/ExactTaylorWitness.lean",
+      "revision": "26b1c95b61d7c9c021945af3fc757573d46bdbe1",
+      "sha256": "sha256:f8ceddd9aabdc4ccf40e18b65ecbce50cc6177540143bcfec170ba4248f256fa"
+    }
+  },
+  "format": "geolean-w12-exact-taylor-scope/1",
+  "input_contract": {
+    "fields": [
+      "argument (exact rational)",
+      "degree (natural number)",
+      "lower (exact rational)"
+    ],
+    "profile": "Nonnegative argument and a maximum degree of 128. The requested lower bound must be at most the exact rational partial sum.",
+    "witness_version": "exp-lower/v1"
+  },
+  "obligation": "An exact rational partial-sum inequality supplies a bound on the real exponential for the same nonnegative argument. The owned checker accepts precisely the rational inequalities and degree constraints of its registered profile.",
+  "owner_source": "lean/GeoLean/Analysis.lean",
+  "proof_targets": [
+    "GeoLean.Analysis.taylor_exp_lower_rat",
+    "GeoLean.Scientific.Predicates.certifyTaylorBound_isSome_iff",
+    "GeoLean.Scientific.Predicates.TaylorBound.sound"
+  ],
+  "remaining": "Application to a fresh scientific run still requires an independently selected exact argument from the authorized model and procedure, matching sample count, support and radius, plus the relevant host approval and transport.",
+  "retained_formal_handoff": {
+    "bytes": 12329,
+    "path": "release/formal-handoffs/GL-W12-A01/taylor-bound-handoff.json",
+    "revision": "26b1c95b61d7c9c021945af3fc757573d46bdbe1",
+    "sha256": "sha256:96ac805355947294eefc0a51ffec235811e82783a7e24c839b96e98ab61c3708"
+  },
+  "status": "selected_exact_rational_taylor_witness",
+  "task": "GL-W12-A01-SCOPE"
+}
