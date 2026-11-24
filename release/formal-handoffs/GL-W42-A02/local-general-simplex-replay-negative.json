@@ -1,0 +1,221 @@
+{
+  "actual_replay": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$NEGATIVE_OUTPUT/GeneralSimplexReplay.olean\" tests/lean/accept/GeneralSimplexReplay.lean",
+    "diagnostic_sha256": "sha256:af6e858e2fca861e8ad981f5a9fa3964fc70f363673f2c9f88fd5c3d64b1e071",
+    "exit_code": 0,
+    "fixture": {
+      "depends_on": [
+        "GL-W42-A02-FIXTURE-POSITIVE",
+        "GL-W42-A02-CHANGE-02"
+      ],
+      "historical_named_declarations": 7,
+      "path": "tests/lean/accept/GeneralSimplexReplay.lean",
+      "revision": "fb45408881c801c6c183a8353b7803015aa0ab59",
+      "sha256": "sha256:433eb086283aca7943ad946e3d4e27627ecc8144b739a3ad7a29c09a2a029ea9"
+    },
+    "named_axiom_audit": {
+      "GeoLean.GeneralSimplexReplayFixture.degenerate_second_original_cell_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.GeneralSimplexReplayFixture.out_of_range_pairing_slot_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.GeneralSimplexReplayFixture.swapped_cell_loads_refused_with_same_flux": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.GeneralSimplexReplayFixture.wrong_ambient_dimension_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:82e8bc2aaa318f37966cc1541ecdee23b8a3f6a61fb151f5212b7dd6d756c4fa"
+  },
+  "candidate_revision": "cb22c40a2261b32a3c5043114698dcd954adc107",
+  "compiler_environment": {
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lake_manifest_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "package_overrides_sha256": "sha256:05b26489d99c6844bd4b2e38e7cdc3b6eec2bc06104a0099be6302d6f398bd4e",
+    "verified_bundle": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    }
+  },
+  "controls": {
+    "degenerate_vertex": {
+      "baseline": {
+        "packet": "sha256:27bb3729d3e3f6012b493665692f81328f27236aa92ae4d39be0881ecd4c1798",
+        "request": "sha256:e23bee1c992ba9b181408b5a76e88feae1fe9cc53a55484972b86b83c87b7169"
+      },
+      "changed_bytes": "[\"2/1\",\"0/1\",\"0/1\"]",
+      "expected_refusal": "numerical",
+      "field": "model.points.7",
+      "input_role": "original_documents",
+      "modified": {
+        "packet": "sha256:03b72cc8accdccb833217d015def7ece0f9f0a34760d0ea4322bdb2838bc60bb",
+        "request": "sha256:0af71335087cf75c6eafdb7e556617e46a832babbf61fd68da4204f2695973f5"
+      },
+      "named_proof": "GeoLean.GeneralSimplexReplayFixture.degenerate_second_original_cell_refused",
+      "observed_replay_result": ".error .numerical",
+      "original_bytes": "[\"2/1\",\"0/1\",\"1/1\"]",
+      "selected_originals": [
+        "packet",
+        "request"
+      ]
+    },
+    "dimension": {
+      "changed": 1,
+      "expected_refusal": "request",
+      "input_role": "dimension_index",
+      "named_proof": "GeoLean.GeneralSimplexReplayFixture.wrong_ambient_dimension_refused",
+      "observed_replay_result": ".error .request",
+      "original": 2,
+      "packet_sha256": "sha256:27bb3729d3e3f6012b493665692f81328f27236aa92ae4d39be0881ecd4c1798",
+      "request_sha256": "sha256:e23bee1c992ba9b181408b5a76e88feae1fe9cc53a55484972b86b83c87b7169"
+    },
+    "out_of_range_mate": {
+      "baseline": {
+        "packet": "sha256:27bb3729d3e3f6012b493665692f81328f27236aa92ae4d39be0881ecd4c1798",
+        "request": "sha256:e23bee1c992ba9b181408b5a76e88feae1fe9cc53a55484972b86b83c87b7169"
+      },
+      "changed_bytes": "\"mates\":[8,1,2,3,4,5,6,7]",
+      "expected_refusal": "numerical",
+      "field": "witness.geometry.mates.0",
+      "input_role": "original_documents",
+      "modified": {
+        "packet": "sha256:ea67206adbf29c20ec38c05b6a0de363fd74cd5a51a014bf97d391c30dc7776b",
+        "request": "sha256:e23bee1c992ba9b181408b5a76e88feae1fe9cc53a55484972b86b83c87b7169"
+      },
+      "named_proof": "GeoLean.GeneralSimplexReplayFixture.out_of_range_pairing_slot_refused",
+      "observed_replay_result": ".error .numerical",
+      "original_bytes": "\"mates\":[0,1,2,3,4,5,6,7]",
+      "selected_originals": [
+        "packet"
+      ]
+    },
+    "swapped_loads": {
+      "baseline": {
+        "packet": "sha256:27bb3729d3e3f6012b493665692f81328f27236aa92ae4d39be0881ecd4c1798",
+        "request": "sha256:e23bee1c992ba9b181408b5a76e88feae1fe9cc53a55484972b86b83c87b7169"
+      },
+      "changed_bytes": "\"loads\":[\"6/1\",\"3/1\"]",
+      "expected_refusal": "numerical",
+      "field": "model.loads",
+      "input_role": "original_documents",
+      "modified": {
+        "packet": "sha256:db98d9b852b459369d69d83b9486f896e9dc436bd63e8272f8237341ba4af8ff",
+        "request": "sha256:ef0113be0d54e4f35849b4fbbaecd33e4663df53c971f69b3850ded6442d2aba"
+      },
+      "named_proof": "GeoLean.GeneralSimplexReplayFixture.swapped_cell_loads_refused_with_same_flux",
+      "observed_replay_result": ".error .numerical",
+      "original_bytes": "\"loads\":[\"3/1\",\"6/1\"]",
+      "selected_originals": [
+        "packet",
+        "request"
+      ]
+    }
+  },
+  "depends_on": [
+    "GL-W42-A02-REPLAY-POSITIVE",
+    "GL-W42-A02-FIXTURE-NEGATIVE"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "original_inputs": {
+    "packet": {
+      "path": "tests/fixtures/fem_simplex/two-tetrahedra-packet.json",
+      "revision": "cb22c40a2261b32a3c5043114698dcd954adc107",
+      "sha256": "sha256:27bb3729d3e3f6012b493665692f81328f27236aa92ae4d39be0881ecd4c1798"
+    },
+    "request": {
+      "path": "tests/fixtures/fem_simplex/two-tetrahedra-claim.json",
+      "revision": "cb22c40a2261b32a3c5043114698dcd954adc107",
+      "sha256": "sha256:e23bee1c992ba9b181408b5a76e88feae1fe9cc53a55484972b86b83c87b7169"
+    }
+  },
+  "positive_replay": {
+    "path": "release/formal-handoffs/GL-W42-A02/local-general-simplex-replay-positive.json",
+    "revision": "3c79059b3fda0fc2e0289b0be61440e65d46c226",
+    "sha256": "sha256:e2dd3d62905bb164da56585fe2fe094f42eaf271ad218d39b431b0112f5d3d40",
+    "task": "GL-W42-A02-REPLAY-POSITIVE"
+  },
+  "readiness": {
+    "path": "release/formal-handoffs/GL-W42-A02/local-general-simplex-readiness.json",
+    "revision": "8c39ff257d9a6fe1aa96175b8275a60d7a13064d",
+    "sha256": "sha256:d6844a63f8879e3f0a57cbb139c65262a13b4fda77c547fce2dd08848d08517c",
+    "task": "GL-W42-A02-READY"
+  },
+  "retained_positive_named_observations": {
+    "GeoLean.GeneralSimplexReplayFixture.original_real_mesh_retains_both_tetrahedra_and_weak_claim": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.GeneralSimplexReplayFixture.original_three_dimensional_mesh_replayed": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.GeneralSimplexReplayFixture.two_independent_cell_loads_and_exact_residual": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "status": "observed_scoped_original_tetrahedra_refusals",
+  "task": "GL-W42-A02-REPLAY-NEGATIVE",
+  "verified_compiled_objects": {
+    "canonical_roster_sha256": "sha256:0b5bd9b4d3ab3f6120c6ae4b8d3985b4815fde55a28901731ccb54239465c5b7",
+    "inherited_complete_roster": {
+      "path": "release/formal-handoffs/GL-W42-A01/local-oracle-free-fem-replay-positive.json",
+      "revision": "d902ae0a023d68a3028bc9ce958e3576033223bb",
+      "sha256": "sha256:140f54552325e847c57fb6c778462d14e1610107c3abb242fc18b1f27ca8eff9"
+    },
+    "object_count": 132,
+    "selected_module": {
+      "path": ".lake/build/lib/lean/GeoLean/FEM/SourceWire.olean",
+      "sha256": "sha256:041b70ad838e7a6712a80843a66e1faf83cd91a06be96d008f79862bb922621c",
+      "source": {
+        "path": "lean/GeoLean/FEM/SourceWire.lean",
+        "sha256": "sha256:ae9e84a9bee4c3139ff819a6676ca490dc63e3414c79a56b48fd7a5d0902e350"
+      }
+    }
+  }
+}
