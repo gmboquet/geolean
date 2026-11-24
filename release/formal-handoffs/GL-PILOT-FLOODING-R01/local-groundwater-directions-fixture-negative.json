@@ -1,0 +1,56 @@
+{
+  "checked_fixture_compile": {
+    "exit_code": 0,
+    "object": {
+      "bytes": 82536,
+      "sha256": "sha256:ac78b7182623faef73257766a8e2223f62fec6d51906109942e2440e0f1fa1e1"
+    }
+  },
+  "depends_on": [
+    "GL-PILOT-FLOODING-R01-SCOPE"
+  ],
+  "expected": {
+    "baseline_m3": [
+      1,
+      2
+    ],
+    "changed_field": "submitted gross.outOfReceiver",
+    "fixed": "The selected original and submitted period, registration, supports and gross inflow stay fixed.",
+    "native_reason": "grossMismatch",
+    "status": "refused",
+    "submitted_m3": [
+      2,
+      3
+    ]
+  },
+  "fixture": {
+    "bytes": 601,
+    "path": "tests/lean/accept/FloodingR01GroundwaterDirectionRefusal.lean",
+    "sha256": "sha256:eb5b7f5783392e9df70a442ad79da0804f985698a6570209b0a0832cc6b8d1a7"
+  },
+  "format": "geolean-flooding-r01-groundwater-directions-fixture/1",
+  "implementation": {
+    "bytes": 3898,
+    "path": "release/formal-handoffs/GL-PILOT-FLOODING-R01/local-groundwater-directions-implementation.json",
+    "revision": "81021f5979fc927c4c0659b50408ce4af5500ace",
+    "sha256": "sha256:d207659c5e800cfe284a7705e3412fa548a9d9bc933b75cec67a50b3b761fdfa"
+  },
+  "period_s": [
+    0,
+    3600
+  ],
+  "positive_fixture": {
+    "bytes": 1759,
+    "path": "release/formal-handoffs/GL-PILOT-FLOODING-R01/local-groundwater-directions-fixture-positive.json",
+    "revision": "b2728282f974e9badad81a1931fd1fb32cc36c39",
+    "sha256": "sha256:bb0a694698ede788625a47d7461864bc48c45d7526dd932380c98f8a5a4e83e6"
+  },
+  "scope": {
+    "bytes": 5383,
+    "path": "release/formal-handoffs/GL-PILOT-FLOODING-R01/local-groundwater-directions-scope.json",
+    "revision": "b7a4a411f7b509fe569d7b00310c165c10417ee4",
+    "sha256": "sha256:3bb3f9d5e70ebad8bb8d52b194a4661189901d9651f50e7e9318016620f0ae6a"
+  },
+  "scope_limit": "The input is a typed synthetic fixture with host-supplied identities and volumes. Byte ingress and authentic selected field sources remain open.",
+  "task": "GL-PILOT-FLOODING-R01-FIXTURE-NEGATIVE"
+}
