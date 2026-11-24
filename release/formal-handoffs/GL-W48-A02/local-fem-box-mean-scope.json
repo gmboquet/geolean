@@ -1,0 +1,160 @@
+{
+  "format": "geolean-local-w48-fem-box-mean-scope/1",
+  "scope": {
+    "task": "GL-W48-A02-SCOPE",
+    "depends_on": [],
+    "owner": "GeoLean PP02",
+    "requirement": "W48-A02",
+    "source_revision": "457999714b3e06ac7e638676b1b5866977af0603",
+    "source": "lean/GeoLean/Proof/Source.lean",
+    "source_sha256": "sha256:4fe427a6f5fcdb3dc67571f9c2d62e5aff2d611819fddad83852787fe454a533",
+    "input_contract": {
+      "program_format": "scicert-proof-program/0.5",
+      "request_format": "scicert-proof-request/0.5",
+      "claim_profile": "fem-box-mean/v1",
+      "claim_format": "scicert-fem-box-mean-claim/0.1",
+      "law": "continuous-uniform-box/v1",
+      "specification": "Pinned normative specification, section 81, and acceptance check W48-A02."
+    },
+    "obligation": {
+      "declaration": "GeoLean.Proof.Source.OriginalCertificate.femBoxMean_denotation",
+      "premise": "An OriginalCertificate c over the requested original bytes whose c.request.claim equals .atom (.femBoxMean d claim).",
+      "conclusion": [
+        "The original packet and request are admissible byte documents that decode to the certificate's exact selected DAG and request.",
+        "c.request.source = sourceHash and c.checked.node.reference = c.request.reference.",
+        "c.checked.node.claim = .atom (.femBoxMean d claim).",
+        "For every assumption ID, membership in c.checked.node.assumptions equals membership in c.request.assumptions.",
+        "Logic.holds atomMeaning (assumption c.selected.declarations) c.request.assumptions () implies claim.base.Conditional d and claim.base.Canonical d."
+      ],
+      "meaning": "Bind the same original selected numerical output, statistical claim and canonical continuous parameter law to the decoded request and checked root. Retain every named assumption and keep the two coverage statements conditional on those assumptions."
+    },
+    "references_sha256": {
+      "lean/GeoLean/Proof/Program.lean": "sha256:31316e3e17497abf0fd085b577cc25418021bbc6f831b504305910722f4dbc61",
+      "lean/GeoLean/Statistics/FEMMean.lean": "sha256:7920d858de789174c6fe8f2feb286bf324a1c01f43a1ac895191dc7d8a756ceb",
+      "lean/GeoLean/Statistics/FEMMeanSource.lean": "sha256:b9b7c035090bcbe8d1226005dcb6823f255812f5b63be8489e8eb85a4164bcb0",
+      "provenance/scicert-plan/specification/normative-spec.txt": "sha256:71a42f997305efd884aedea4cb6b3ddb17c214e8d55817fbcce1d600e77a2576",
+      "provenance/scicert-plan/release/work-items.json": "sha256:62c59ac1bb1393c4a88ec29a2ef56cb65605a54496230e4b11f1a0b0f9a31850",
+      "archive/SHA256SUMS": "sha256:9a16a2d882ef91c43451ec87372a80238433cb19fcbb8722ea6e08348543ce85"
+    },
+    "remaining_premises": [
+      "Host-approved content hashing, primitive acquisition and installed trust evidence must authenticate the selected source and leaves.",
+      "The selected local law is mathematical. An independently adopted validation decision must bind the exact numerical target and continuous law to its intended-use, observation, execution and current-trust evidence. A local coverage theorem establishes neither physical adequacy nor realized fixed-target membership.",
+      "Typed reference units, observed execution and installed candidate compatibility remain separate obligations."
+    ]
+  },
+  "standalone_fixture": {
+    "scope": "Historical 2D manufactured FEM and product-uniform mean proof bytes for development replay. Use the tracked archive to recover its exact originals.",
+    "archive": "archive/upstream-proof-sources.tar.gz",
+    "archive_sha256": "sha256:352d5e4d6f4ad9774a5e9327fc23eff66e4d7b53e8f9fe629c6cc309915d4a9f",
+    "member": "release/fem-mean-qualification/fem-mean/positive-2d/Certificate.lean",
+    "member_sha256": "sha256:abdc838271af891f261727b66f9a9a8b87ab7f670df5a8699cb3891d1c287218",
+    "member_bytes": 57721,
+    "packet": {
+      "bytes": 9069,
+      "sha256": "sha256:7412fe127b4d1834ce7b946903f5cb96d35fff182227aa1ab22266a4363ca617",
+      "format": "scicert-proof-program/0.5"
+    },
+    "request": {
+      "bytes": 1298,
+      "sha256": "sha256:678e839f49a3df82c3a3e49ac5f225c09f77e9ddc748c25efc8e8695c2fd2233",
+      "format": "scicert-proof-request/0.5"
+    },
+    "root_index": 0,
+    "root_certificate": "sha256:422aaf1d7fd8ac43fc2d3d6f6d682df9a7f20b9894cef260d27ffc36c7c53a92",
+    "request_assumptions": [],
+    "attachment_originals": {
+      "SciCert.GraphLeaf0": {
+        "role": "base-load FEM energy",
+        "packet": {
+          "bytes": 2307,
+          "sha256": "sha256:3c93cfa9bff74669b57dcc55a2b9306c4e78b00e4e03ed561a90e537d642db74",
+          "format": "scicert-fem-energy-certificate/0.1"
+        },
+        "request": {
+          "bytes": 335,
+          "sha256": "sha256:8c6545cb9d7f8dcc4deb9af2a9ad4b9c7563bf94985b9035057276bb308fd5e5",
+          "format": "scicert-fem-energy-claim/0.1"
+        }
+      },
+      "SciCert.GraphLeaf1": {
+        "role": "parameter-load FEM energy",
+        "packet": {
+          "bytes": 2307,
+          "sha256": "sha256:d8134c07d6450623a815667cffe478b92bfeeecd10407aa9fee157a6c33e74b7",
+          "format": "scicert-fem-energy-certificate/0.1"
+        },
+        "request": {
+          "bytes": 335,
+          "sha256": "sha256:f2a87841d44d2970af08b7534083281be19063c9387718ee74616bca4abf132c",
+          "format": "scicert-fem-energy-claim/0.1"
+        }
+      },
+      "SciCert.GraphLeaf2": {
+        "role": "bounded IID mean",
+        "packet": {
+          "bytes": 292,
+          "sha256": "sha256:34a0dd2c2c0fc79e2aa520353bec4e16090974760170c8ce47be1b620b87dcc1",
+          "format": "scicert-bounded-iid/0.1"
+        },
+        "request": {
+          "bytes": 224,
+          "sha256": "sha256:7573be92e5fe109c20ab89965d27f9d3e3400cd3f59eef55bb6468863653b432",
+          "format": "scicert-bounded-iid-claim/0.1"
+        }
+      }
+    },
+    "parameter_box": [
+      {
+        "lower": "-1/1",
+        "upper": "2/1"
+      }
+    ],
+    "statistics": {
+      "count": 100,
+      "format": "scicert-bounded-iid-claim/0.1",
+      "numerical_error": "161/1",
+      "risk": "1/20",
+      "sampling_radius": "653/10",
+      "support": {
+        "lower": "-319/2",
+        "upper": "167/1"
+      },
+      "target": "common-expectation/v1",
+      "total_radius": "2263/10"
+    },
+    "planned_adverse_control": "Change only the requested statistical risk from 1/20 to 1/10 while retaining the original proof graph and root selection. Reconfirm request decoding before checking that the exact selected root refuses the changed proposition."
+  },
+  "continuation": {
+    "task": "GL-W48-A02-CHANGE-01",
+    "depends_on": [
+      "GL-W48-A02-SCOPE"
+    ],
+    "execute": "Add the theorem after OriginalCertificate.meanReport_denotation in Proof/Source.lean. Obtain the byte-document premises from c.source_meaning, the exact reference, claim and assumption equivalence from c.checked, and the conditional denotation from c.sound after rewriting the atom equality. Audit the named theorem.",
+    "build": "lake build +GeoLean.Proof.Source",
+    "expected": "The exact original-document and effect claim kernel-checks and yields the assumption-conditional continuous-law FEM mean conclusion."
+  },
+  "handoff": {
+    "task": "GL-W48-A02-HANDOFF",
+    "consumer": "GEOLEAN-IN-W48-A02",
+    "status": "open",
+    "upstream_local_references_sha256": {
+      "release/formal-handoffs/GL-W39-A04/local-proof-program-replay.json": "sha256:209220d2514268851d7ffa86d27da5dceb7e8f4ee3b6a50b5eba58bb9726f00c",
+      "release/formal-handoffs/GL-W41-A01/local-solver-replay.json": "sha256:1fb9332847a7ae690328b8b639d3f1323a65e60c63c76abedbfa701021c906e2",
+      "release/formal-handoffs/GL-W44-A01/local-general-statistical-families.json": "sha256:aee732820ae7d615eebdc1803e5418a794a69ea98c1b3c66819bb3696d89ce91"
+    },
+    "required_upstream_audits": [
+      "GL-W39-A04-AUDIT",
+      "GL-W41-A01-AUDIT",
+      "GL-W44-A01-AUDIT"
+    ],
+    "required_matching_handoffs": [
+      "GL-W39-A04-HANDOFF",
+      "GL-W41-A01-HANDOFF",
+      "GL-W44-A01-HANDOFF"
+    ],
+    "missing_domain_input": {
+      "owner": "SciCert W48-A02 candidate and validation owners",
+      "required": "Independent selection of the exact installed candidate, original composed proof and request, source-bound FEM and statistical leaf originals, current trust and effect receipts, and adopted conditional validation decision on the same physical target and sampling-law scope."
+    }
+  }
+}
