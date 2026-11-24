@@ -1,0 +1,51 @@
+{
+  "base_revision": "945569a149781602abff5c26764438f49f7c0990",
+  "check": {
+    "command": "\"$LAKE\" build +GeoLean.General.AuthorityEffects",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_bundle_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "exit_code": 0,
+    "log_sha256": "sha256:bade85a14f4597388b54c166c449f8e44036d245f88026db46b009b28d8fba07",
+    "named_axioms": {
+      "GeoLean.General.ScientificTransportReceipt.check_accepts": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ScientificTransportReceipt.check_preserves_claim": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "contract": "geolean-scientific-transport/1",
+  "depends_on": [
+    "GL-W47-A03-SCOPE"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "implementation": "Check complete exact scope including W47 authority and independent caps. Prove that established source failure and error bounds imply the admitted destination bounds for the same claim.",
+  "next": "Use one fixed physical-coordinate receipt pair and exact rational bounds. Refuse changed unit, identity, authority and unsafe or over-cap budgets separately.",
+  "preserved_preexisting_source_sha256": "sha256:fd390809cc2f7cd7e82c062032a68bb3bca97dfd052f95686aa61d48ebca2b13",
+  "scope": {
+    "path": "release/formal-handoffs/GL-W47-A03/local-scientific-transport-scope.json",
+    "revision": "22b4ffcfaab93226a8723fa6e2d0f3fb5d82bd31",
+    "sha256": "sha256:918f191a8a55e37303aa99c817768e7a4024ecef3bd3ec591d5423ef08c35db6",
+    "task": "GL-W47-A03-SCOPE"
+  },
+  "source": {
+    "object_sha256": "sha256:df38e8d67031167aad35d7bad964ba1e19d2c306516507d44dc65270c545258b",
+    "source": "lean/GeoLean/General/AuthorityEffects.lean",
+    "source_sha256": "sha256:f8d346b825b1b1526859fe580decbcd69f99844d05697f10b2d2f0bc286e9be1"
+  },
+  "status": "COMPILED_SCIENTIFIC_TRANSPORT_SCOPE_AND_BUDGETS",
+  "task": "GL-W47-A03-CHANGE-01"
+}
