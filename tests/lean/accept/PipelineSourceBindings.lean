@@ -63,8 +63,21 @@ theorem exported_bindings_match_admitted_stages :
       ((pipeline.exports pipeline.id).drop 1).map Export.extent := by decide +kernel
   exact ⟨prepared, Option.eq_some_of_isSome canPrepare, sourceOrder, spans.trans exports, by decide +kernel⟩
 
+private def alteredCalls : List (List UInt8 × IRCall) :=
+  match expectedCalls with
+  | [] => []
+  | (name, call) :: rest =>
+      (name, { call with bindingSpan := { call.bindingSpan with start := 99 } }) :: rest
+
+theorem changed_first_binding_start_disagrees :
+    (prepare [pipeline]).map (fun prepared =>
+      prepared.stages.map (fun stage => (stage.source.name, stage.invocation))) ≠ some alteredCalls := by
+  rw [exact_typed_calls]
+  decide +kernel
+
 #print axioms original_encoding_matches
 #print axioms exact_typed_calls
 #print axioms exported_bindings_match_admitted_stages
+#print axioms changed_first_binding_start_disagrees
 
 end GeoLean.PipelineSourceBindingsFixture

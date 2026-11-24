@@ -268,5 +268,76 @@
       "task": "GL-W39-LANG03-FIXTURE-NEGATIVE",
       "subgoal": "Keep the original bytes, calls, types and export roster fixed. Change only the supplied first binding start from 98 to 99 in the expected projection and require inequality with the checked stage output."
     }
+  },
+  "negative_fixture": {
+    "task": "GL-W39-LANG03-FIXTURE-NEGATIVE",
+    "depends_on": [
+      "GL-W39-LANG03-SCOPE"
+    ],
+    "positive_fixture_revision": "94931a0eee8029d2f836cb6be0ad4b3407c1ed4b",
+    "fixture": "tests/lean/accept/PipelineSourceBindings.lean",
+    "baseline_original_sha256": "sha256:ca1a622e3f22144be15a10614bf7eecb9a486ff98dfd182ebceabcdb60f1914d",
+    "changed_field": {
+      "path": "calls[0].invocation.bindingSpan.start",
+      "original": 98,
+      "adverse": 99
+    },
+    "expected": "The checked pipeline projection still matches both original typed calls. It differs from the altered projection obtained by updating only the first binding start. The source bytes, types, other extents and second call remain identical.",
+    "verification": {
+      "command": "LEAN_PATH=VERIFIED_OLEANS PINNED_LEAN -j 1 --tstack=65536 -M 24576 --root=tests/lean/accept -o PRIVATE_OUTPUT/PipelineSourceBindings.olean tests/lean/accept/PipelineSourceBindings.lean",
+      "actual_result": "The fresh kernel proved disequality with the altered typed projection through the baseline exact-call equality. The three positive fixture declarations passed in the same compilation.",
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "compiler_flags": [
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "24576"
+      ],
+      "compiler_pipeline_object_sha256": "sha256:ff07c33a17394f56bee9f5230deb111d70ea0036673c57d7a96fea17634411e2",
+      "diagnostics_sha256": "sha256:7d43b14e6b5ea882eb1cd67c50676804e449c19cc011602b7af7230a010d7c1b",
+      "fixture_object_sha256": "sha256:54dc5643adc79e9a73a00bb3335c3ff0409a321a48e26d7e725544bdcab59f61",
+      "fixture_sha256": "sha256:6e4064ab6e7bfc4e04b4211fd23a51c44f76af397e1e9e83378196b64fb6c24a",
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "named_axiom_audit": {
+        "GeoLean.PipelineSourceBindingsFixture.changed_first_binding_start_disagrees": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PipelineSourceBindingsFixture.exact_typed_calls": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PipelineSourceBindingsFixture.exported_bindings_match_admitted_stages": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PipelineSourceBindingsFixture.original_encoding_matches": {
+          "axioms": [],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "original_sha256": "sha256:ca1a622e3f22144be15a10614bf7eecb9a486ff98dfd182ebceabcdb60f1914d"
+    },
+    "next": {
+      "task": "GL-W39-LANG03-READY",
+      "subgoal": "Check the scoped theorem and both fixture pins. Record exact local build and replay commands and retain the outstanding installed request and module-selection premises."
+    }
   }
 }
