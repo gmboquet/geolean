@@ -1,0 +1,312 @@
+{
+  "accepted_effect": "The original closed root at index 0 has claim true and an empty assumption list. The separate root retains its exact mathematical assumption. The kernel checks the conditional meaning under the unchanged selected assumptions and an exact-preimage-agreeing replacement provider.",
+  "audit_processes": {
+    "negative": {
+      "audit_log": {
+        "artifact": "negative-audit.log",
+        "bytes": 590,
+        "sha256": "sha256:044b0bd6053936707f3fe0b4f8edaad04a8e1aa304f25b6b7cd5a915071b7aae"
+      },
+      "audit_object": {
+        "artifact": "NegativeAudit.olean",
+        "bytes": 37400,
+        "sha256": "sha256:b106e735dc36f36f711e8d5a8b27275b1a5201dd3db3d0ddb5ad8e8d533fc183"
+      },
+      "audit_source": {
+        "artifact": "NegativeAudit.lean",
+        "bytes": 238,
+        "sha256": "sha256:0c15984d14c088e51427a4a3867d088a5037cfe0259b2b1fac6ab3079e5c38af"
+      },
+      "command": "LEAN_PATH=OUTPUT plus pinned Lake import path; lean -j 1 --tstack=65536 -M 8192 -o OUTPUT/NegativeAudit.olean OUTPUT/NegativeAudit.lean",
+      "exit_code": 0,
+      "fixture_object": {
+        "artifact": "ProofProgramScope.olean",
+        "bytes": 310552,
+        "sha256": "sha256:aafcc1ee0ed1734c27b0ea404789929886d4abbfc67c3be450bbce3b0459757f"
+      }
+    },
+    "positive": {
+      "audit_log": {
+        "artifact": "positive-audit.log",
+        "bytes": 5298,
+        "sha256": "sha256:38a51207e30b636c9521c8de18f14cbb7b5122ddf78e75ea88356a34b3f5b815"
+      },
+      "audit_object": {
+        "artifact": "PositiveAudit.olean",
+        "bytes": 37400,
+        "sha256": "sha256:ab0c61c47ceff2d0009c10345ec536d5b27d661d23125c6dfd75c80cc777f38c"
+      },
+      "audit_source": {
+        "artifact": "PositiveAudit.lean",
+        "bytes": 1132,
+        "sha256": "sha256:6eac2ebc94d7b9d4d511c85365fc37a487e836af876c788c664d9ef2aa556126"
+      },
+      "command": "LEAN_PATH=OUTPUT plus pinned Lake import path; lean -j 1 --tstack=65536 -M 8192 -o OUTPUT/PositiveAudit.olean OUTPUT/PositiveAudit.lean",
+      "exit_code": 0,
+      "fixture_object": {
+        "artifact": "ProofProgramScope.olean",
+        "bytes": 310552,
+        "sha256": "sha256:aafcc1ee0ed1734c27b0ea404789929886d4abbfc67c3be450bbce3b0459757f"
+      }
+    }
+  },
+  "audited_declarations": {
+    "GeoLean.Proof.Replay.Checked.bound_identities": {
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "proof_mode": "positive",
+      "signature": "@GeoLean.Proof.Replay.Checked.bound_identities : \u2200 {hash : List UInt8 \u2192 String} {packet requestBytes : List UInt8}\n  {limits : GeoLean.Wire.Limits} {bits formulaFuel graphFuel : \u2115} {inputs : List GeoLean.Proof.Program.Blob}\n  (checked : GeoLean.Proof.Replay.Checked hash packet requestBytes limits bits formulaFuel graphFuel inputs),\n  hash packet = checked.request.source \u2227\n    \u2200 entry \u2208 checked.view.raw.entries,\n      hash (GeoLean.Wire.Canonical.hashPreimage (GeoLean.Wire.Canonical.candidate entry.envelope)) = entry.reference"
+    },
+    "GeoLean.Proof.Replay.Checked.rebindHash": {
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "proof_mode": "positive",
+      "signature": "@GeoLean.Proof.Replay.Checked.rebindHash : {hash replacement : List UInt8 \u2192 String} \u2192\n  {packet requestBytes : List UInt8} \u2192\n    {limits : GeoLean.Wire.Limits} \u2192\n      {bits formulaFuel graphFuel : \u2115} \u2192\n        {inputs : List GeoLean.Proof.Program.Blob} \u2192\n          (checked : GeoLean.Proof.Replay.Checked hash packet requestBytes limits bits formulaFuel graphFuel inputs) \u2192\n            (\u2200 request \u2208 checked.requests, replacement request.preimage = hash request.preimage) \u2192\n              GeoLean.Proof.Replay.Checked replacement packet requestBytes limits bits formulaFuel graphFuel inputs"
+    },
+    "GeoLean.Proof.Replay.Checked.rebound_sound": {
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "proof_mode": "positive",
+      "signature": "@GeoLean.Proof.Replay.Checked.rebound_sound : \u2200 {hash replacement : List UInt8 \u2192 String}\n  {packet requestBytes : List UInt8} {limits : GeoLean.Wire.Limits} {bits formulaFuel graphFuel : \u2115}\n  {inputs : List GeoLean.Proof.Program.Blob}\n  (checked : GeoLean.Proof.Replay.Checked hash packet requestBytes limits bits formulaFuel graphFuel inputs),\n  (\u2200 request \u2208 checked.requests, replacement request.preimage = hash request.preimage) \u2192\n    GeoLean.Scientific.Shared.Logic.holds GeoLean.Proof.Program.atomMeaning\n        (GeoLean.Proof.Program.assumption checked.view.selected.declarations) checked.request.assumptions () \u2192\n      GeoLean.Scientific.Shared.Logic.meaning GeoLean.Proof.Program.atomMeaning checked.request.claim ()"
+    },
+    "GeoLean.Proof.Replay.Checked.source_meaning": {
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "proof_mode": "positive",
+      "signature": "@GeoLean.Proof.Replay.Checked.source_meaning : \u2200 {hash : List UInt8 \u2192 String} {packet requestBytes : List UInt8}\n  {limits : GeoLean.Wire.Limits} {bits formulaFuel graphFuel : \u2115} {inputs : List GeoLean.Proof.Program.Blob}\n  (checked : GeoLean.Proof.Replay.Checked hash packet requestBytes limits bits formulaFuel graphFuel inputs),\n  (\u2203 p,\n      GeoLean.Wire.Grammar.ByteDocument packet p \u2227\n        GeoLean.Wire.Grammar.Admissible limits packet p \u2227\n          GeoLean.Proof.Replay.view? bits formulaFuel graphFuel checked.request p = some checked.view) \u2227\n    (\u2203 r,\n        GeoLean.Wire.Grammar.ByteDocument requestBytes r \u2227\n          GeoLean.Wire.Grammar.Admissible limits requestBytes r \u2227\n            GeoLean.Proof.Source.request? bits formulaFuel r = some checked.request) \u2227\n      GeoLean.Wire.Graph.HashesConfirmed hash checked.requests"
+    },
+    "GeoLean.ProofProgramScopeFixture.changed_digest_for_original_packet_is_refused": {
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "proof_mode": "negative",
+      "signature": "GeoLean.ProofProgramScopeFixture.changed_digest_for_original_packet_is_refused : (GeoLean.Proof.Replay.replay\n      GeoLean.ProofProgramScopeFixture.changedPacketProvider\u271d\n      (GeoLean.Wire.Canonical.candidate GeoLean.ProofProgramScopeFixture.valid\u271d)\n      (GeoLean.Wire.Canonical.candidate\n        (GeoLean.ProofProgramScopeFixture.closedRequest\u271d GeoLean.ProofProgramScopeFixture.validPin\u271d))\n      { } 4096 32 256 [] []).isNone =\n  true"
+    },
+    "GeoLean.ProofProgramScopeFixture.dropped_assumption_refused": {
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "proof_mode": "positive",
+      "signature": "GeoLean.ProofProgramScopeFixture.dropped_assumption_refused : (GeoLean.ProofProgramScopeFixture.run\u271d\n      GeoLean.ProofProgramScopeFixture.valid\u271d\n      (GeoLean.ProofProgramScopeFixture.requestValue\u271d GeoLean.ProofProgramScopeFixture.validPin\u271d 1\n        GeoLean.ProofProgramScopeFixture.openId\u271d GeoLean.ProofProgramScopeFixture.falsity\u271d [])).isNone =\n  true"
+    },
+    "GeoLean.ProofProgramScopeFixture.rebind_preserves_original_graph_request_and_proof": {
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "proof_mode": "positive",
+      "signature": "GeoLean.ProofProgramScopeFixture.rebind_preserves_original_graph_request_and_proof : \u2203 checked,\n  GeoLean.ProofProgramScopeFixture.run\u271d GeoLean.ProofProgramScopeFixture.valid\u271d\n        (GeoLean.ProofProgramScopeFixture.closedRequest\u271d GeoLean.ProofProgramScopeFixture.validPin\u271d) =\n      some checked \u2227\n    let rebound := checked.rebindHash \u22ef;\n    rebound.request = checked.request \u2227\n      rebound.view.selected = checked.view.selected \u2227 rebound.requests = checked.requests \u2227 rebound.root = checked.root"
+    },
+    "GeoLean.ProofProgramScopeFixture.selected_context_is_required": {
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "proof_mode": "positive",
+      "signature": "GeoLean.ProofProgramScopeFixture.selected_context_is_required : (GeoLean.ProofProgramScopeFixture.run\u271d\n      GeoLean.ProofProgramScopeFixture.valid\u271d\n      (GeoLean.ProofProgramScopeFixture.requestValue\u271d GeoLean.ProofProgramScopeFixture.validPin\u271d 1\n        GeoLean.ProofProgramScopeFixture.openId\u271d GeoLean.ProofProgramScopeFixture.falsity\u271d\n        [GeoLean.ProofProgramScopeFixture.contextId\u271d])).isSome =\n  true"
+    },
+    "GeoLean.ProofProgramScopeFixture.separate_root_preserves_closed_effect": {
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "proof_mode": "positive",
+      "signature": "GeoLean.ProofProgramScopeFixture.separate_root_preserves_closed_effect : (GeoLean.ProofProgramScopeFixture.run\u271d\n      GeoLean.ProofProgramScopeFixture.valid\u271d\n      (GeoLean.ProofProgramScopeFixture.closedRequest\u271d GeoLean.ProofProgramScopeFixture.validPin\u271d)).isSome =\n  true"
+    }
+  },
+  "candidate_revision": "234d0a6a185a25b69c99b0b6c984c2afb5d8bda7",
+  "compared_scope": {
+    "assumptions": [],
+    "attachments": 0,
+    "claim": {
+      "tag": "true"
+    },
+    "packet": {
+      "artifact": "packet.json",
+      "bytes": 1125,
+      "sha256": "sha256:85731e2727a7a11b3d46a8fcb4c3bed7348153a5f9c77b6d617889700f16bc6b"
+    },
+    "request": {
+      "artifact": "request.json",
+      "bytes": 311,
+      "sha256": "sha256:5a13f14d61f3786c48812b0b45d64face9c924c349e3949d7180acc27dbba1fe"
+    },
+    "selected_root": {
+      "digest": "sha256:7fc4012a3ce5bda3d1dce865bff4ae04185f86c7b430a282e247e8b111010642",
+      "kind": "certificate",
+      "schema_version": "0.5"
+    },
+    "selector": 0,
+    "unselected_context_original_digest": "sha256:9eac4cf8490ca7ce0c93ff678cb303c40b07f54c9861e2da2917036a23223de4"
+  },
+  "depends_on": [
+    "GL-W39-A02-REPLAY-POSITIVE",
+    "GL-W39-A02-REPLAY-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "format": "geolean-local-replay-trust-audit/1",
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "readiness": {
+    "bytes": 8252,
+    "path": "release/formal-handoffs/GL-W39-A02/local-replay-trust-readiness.json",
+    "sha256": "sha256:dbfa3ec468035dcc0aaf610f27b9ed15548c63f533ed750529b271ad864ea13a"
+  },
+  "rejection": "The same source, fixture object, packet, request and all object preimages were used in a fresh process. Replacing only the original-packet digest result with zeros made replay return none.",
+  "remaining": [
+    "The general theorem requires hash agreement on every retained preimage, including original attachment bytes when present. The selected local case contains the packet and three canonical objects.",
+    "A consumer still selects and authenticates its actual installed hash implementation, external leaf producers, installed dependency environment, and matching external artifacts. This local proof assumes the verifier supplies those materials.",
+    "The candidate-bound external handoff remains pending independently selected installed originals and exact consumer-environment correspondence."
+  ],
+  "replays": {
+    "negative": {
+      "bytes": 6675,
+      "path": "release/formal-handoffs/GL-W39-A02/local-replay-trust-negative.json",
+      "sha256": "sha256:179cc8eb0a98297eb79abc0cbac42ea657604f9e121d882020d2dfa90ac7772a"
+    },
+    "positive": {
+      "bytes": 11189,
+      "path": "release/formal-handoffs/GL-W39-A02/local-replay-trust-positive.json",
+      "sha256": "sha256:a6ce20ecb47da0754f610612bd90eacf9bea41fb06d6b6adac97c51ef107c40a"
+    }
+  },
+  "source_import_identity": {
+    "external_bundle_matches": 3236,
+    "external_count": 3236,
+    "external_inventory_sha256": "sha256:5ea0094392b9b4cbe5560cc1023cec1490e6ab1139bbe663f4e67625d69c810a",
+    "identification": "Union of the transitive Lake import-artifact lists for the selected source and fixture-support roots. GeoLean source bytes come from the selected Git candidate. All original external sources and every listed external object match the approved bundle inventory.",
+    "owned_count": 217,
+    "owned_inventory_sha256": "sha256:3625c339b14f495fce054cc2bdc95795a771f84c190b53bd7091328dc68cf935",
+    "owned_rebuilt_count": 15,
+    "target_identities": {
+      "GeoLean.Proof.Replay": {
+        "import_module_count": 3452,
+        "object": {
+          "bytes": 543616,
+          "path": ".lake/build/lib/lean/GeoLean/Proof/Replay.olean",
+          "sha256": "sha256:a93ea6f12e0e170871034e00cb6fb6acbd40f2a1a7928d6b010f56a237583de3"
+        },
+        "setup_import_roster_sha256": "sha256:2c68c15fa3253608b0615d93b7fed0d8790df325e6e4b6b449859952bf12996d",
+        "source": {
+          "bytes": 10784,
+          "path": "lean/GeoLean/Proof/Replay.lean",
+          "sha256": "sha256:352f9c8dbc9d159ad2ba2d158c7ff358f1848c874b39b2ff449689fd2ebed864"
+        }
+      },
+      "GeoLean.Proof.Source": {
+        "import_module_count": 3436,
+        "object": {
+          "bytes": 2213624,
+          "path": ".lake/build/lib/lean/GeoLean/Proof/Source.olean",
+          "sha256": "sha256:6200f609fe39449872142852162b4ce7b69996023b9f7d5ea55440cc5923d673"
+        },
+        "setup_import_roster_sha256": "sha256:ca7306d83346fba308ae12a6e7009b7f9ec993017f573c705fdbf6183c3ff4a7",
+        "source": {
+          "bytes": 31342,
+          "path": "lean/GeoLean/Proof/Source.lean",
+          "sha256": "sha256:86819bcbfaa34200206db626144dd5d5b03acda2f7afee3f89ec2124800c7442"
+        }
+      },
+      "GeoLean.Wire.Graph.ReferenceBinding": {
+        "import_module_count": 24,
+        "object": {
+          "bytes": 366936,
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Graph/ReferenceBinding.olean",
+          "sha256": "sha256:af52255f6ab66856cbdcc788e92688a8a5584c74d38968acf413518f4e2f846c"
+        },
+        "setup_import_roster_sha256": "sha256:ff2efe4d886cbac727d8447f20f4d6e4e2ca7c4ce1c272bca8e25de2939972da",
+        "source": {
+          "bytes": 8641,
+          "path": "lean/GeoLean/Wire/Graph/ReferenceBinding.lean",
+          "sha256": "sha256:c60b263857378e72ded1cfb0ef9d0ccb08a41e3a1de8e8b594278aa928382f8e"
+        }
+      }
+    }
+  },
+  "task": "GL-W39-A02-AUDIT",
+  "upstream_audits": {
+    "GL-W06-AUDIT": {
+      "named_declarations": 10,
+      "record": {
+        "bytes": 29024,
+        "path": "release/formal-handoffs/GL-W06/exact-method-handoff.json",
+        "revision": "509084d2279acafaa6d69d6d76265eb956c076a7",
+        "sha256": "sha256:f847d236fee0b0dcebda53d1d451132a48effa6400960d337992e49060e9b480"
+      },
+      "section": "plan_evidence / named_axiom_audit",
+      "use": "Pin the actual bounded original request, selected certificate root and the independent typed leaf assumption boundary."
+    },
+    "GL-W07-A01-AUDIT": {
+      "named_declarations": 4,
+      "published_artifact": {
+        "bytes": 34047,
+        "path": "release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json",
+        "revision": "c6cd97e7caee5926a4c7cdc4b1ecdad20c2dd20e",
+        "sha256": "sha256:fd9ac38f8589f1ed0e214703f98ad3af02f9d0b68d1d6d63e78189ea5fdb0418"
+      },
+      "record": {
+        "bytes": 14582,
+        "path": "release/formal-handoffs/GL-W07-A01/local-assumption-source.json",
+        "revision": "2ae2ef40b231691b5b26b947d1b578de155228e8",
+        "sha256": "sha256:082211ebec373c2ce91a798938caf89957c4a4cd74535d7bf77b170c1c493f7f"
+      },
+      "section": "formal_audit",
+      "source_revision": "3e8f5d8ee7583e86fc15c07aa33175dadbd373d1",
+      "use": "The original circular-cut selected assumption receipt retains its declared mathematical premise. Rebinding digest providers must not erase or introduce such assumptions."
+    }
+  },
+  "upstream_import_agreement": {
+    "GL-W06-AUDIT": {
+      "matched_imports_in_selected_closure": {
+        "GeoLean.Wire.CanonicalCompleteness": "sha256:c5846499005ac65d8e70648455da35a77eec3932f3eff17359c38fea68316212",
+        "GeoLean.Wire.CanonicalRuntime": "sha256:462d31afcc2ac4e0ece54feccc1591dd0d64334e852f5092104a85c6e991f77e",
+        "GeoLean.Wire.Graph.EnvelopeCodec": "sha256:6d0775c9f2585a7b4a9f70dcaddea4e7fba30746a1552364fbdfd6309051152b",
+        "GeoLean.Wire.Graph.ReferenceBinding": "sha256:af52255f6ab66856cbdcc788e92688a8a5584c74d38968acf413518f4e2f846c"
+      },
+      "module_count_outside_selected_closure": 22,
+      "recorded_module_count": 26
+    },
+    "GL-W07-A01-AUDIT": {
+      "historical_audit_objects_outside_selected_closure": {
+        "Methods/AssumptionReceipt.olean": "sha256:976c80a2062e14cfa7f66cf65097166c8488e8f096d484328cf1052c9e2595f2",
+        "Roots/ProofConstruction.olean": "sha256:2d62f950704cd696d426526f5a06417430a7994023e5b1083b39968c15d65b28",
+        "Roots/SelectedRoot.olean": "sha256:1976e4846dc27c9fe5a14c8ef7aaf1a69ba0c4fc06ed6e31fc8a7b229727563b"
+      },
+      "matched_imports_in_selected_closure": {
+        "GeoLean.Wire.Graph.EnvelopeCodec": "sha256:6d0775c9f2585a7b4a9f70dcaddea4e7fba30746a1552364fbdfd6309051152b",
+        "GeoLean.Wire.Graph.ReferenceBinding": "sha256:af52255f6ab66856cbdcc788e92688a8a5584c74d38968acf413518f4e2f846c"
+      },
+      "module_count_outside_selected_closure": 9,
+      "recorded_module_count": 11
+    }
+  }
+}
