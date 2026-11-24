@@ -7,6 +7,19 @@ open scoped BigOperators
 
 namespace GeoLean.RecordedRun
 
+/-- A replayed fixed-count projection contains one bound, ordered outcome row for
+each scheduled slot. The replay establishes accounting within the declared
+recorder scope. Acquisition identity and sampling-law evidence are separate. -/
+theorem replay_accounts_for_each_scheduled_slot {original limits campaign}
+    (accepted : FixedCampaign.replay original limits = some campaign) {index : Nat}
+    (scheduled : index < campaign.header.sampleSize) :
+    (∃! row, row ∈ campaign.rows ∧ row.sample.index = index) ∧
+      ∀ row ∈ campaign.rows, row.sample.index = index →
+        row.Bound campaign.header ∧ row.InOrder campaign.header := by
+  have valid := (FixedCampaign.replay_sound accepted).2
+  exact ⟨FixedCampaign.declared_slot valid scheduled,
+    fun _ present _ => FixedCampaign.bound_and_ordered valid present⟩
+
 /-- Exact data retained for a mathematical report. Process chronology and origin
     are separate attestations, not fields that confer mathematical authority. -/
 structure Entry where
