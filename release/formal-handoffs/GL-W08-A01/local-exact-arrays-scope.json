@@ -33,7 +33,7 @@
   "proof_targets": [
     "GeoLean.Wire.IEEE.decode_exact",
     "GeoLean.Wire.IEEE.checkEnclosure_exact",
-    "GeoLean.General.LinearSystem.decodeCSR_exact",
+    "GeoLean.General.SolverSource.decodeCSR_exact",
     "GeoLean.General.SolverSource.decodeClaim_operator_source",
     "GeoLean.ExactArraysHandoff.canonical_source_operator"
   ],
