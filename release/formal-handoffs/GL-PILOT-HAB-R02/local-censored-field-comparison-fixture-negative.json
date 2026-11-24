@@ -1,0 +1,91 @@
+{
+  "application_boundary": "The synthetic report has a new measured selected digest. Only the original assay threshold class changes, and the exact closed limit remains in the original observation band.",
+  "audit_log_sha256": "sha256:16b19dbc7f5b16cd40868ecd25bd5f99bf89c09410269b14dec7d1992bc35c5c",
+  "audit_stdout": "GeoLean.HAB.R02.CensoredFieldComparisonFixture.Outcome.rejected\n  (GeoLean.HAB.R02.CensoredFieldComparison.Failure.comparisonMismatch)\n",
+  "baseline_fixture": {
+    "path": "release/formal-handoffs/GL-PILOT-HAB-R02/local-censored-field-comparison-fixture-positive.json",
+    "revision": "55f8d1d09bd2171d5327bed1532ef263ef4a32d1",
+    "sha256": "sha256:72b215ea3c660e733fa7b20f2eb57cdd08869de6f5b16b9e1087a6974d2a9c86",
+    "task": "GL-PILOT-HAB-R02-FIXTURE-POSITIVE"
+  },
+  "candidate": "3474ee0e8360b0edf2976e9ffb676e9bfd59c286",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-o",
+    "PRIVATE_OUT/Rejected.olean",
+    "release/formal-handoffs/GL-PILOT-HAB-R02/fixtures/RejectClosedLimitExclusion.lean"
+  ],
+  "depends_on": [
+    "GL-PILOT-HAB-R02-SCOPE"
+  ],
+  "fixture": "release/formal-handoffs/GL-PILOT-HAB-R02/fixtures/RejectClosedLimitExclusion.lean",
+  "negative_contrast": {
+    "all_other_bytes_preserved": true,
+    "field": "endpoints.toxin.assay_threshold_status",
+    "original": "UNRESOLVED",
+    "original_digest": "sha256:73acf9cf21962cedbf9e3842590fc0914da0a6cf0587876fbdcaa85de101cb10",
+    "unchanged_closed_assay_band": [
+      "1/1",
+      "2/1"
+    ],
+    "unchanged_threshold": "2/1",
+    "variant": "BELOW_THRESHOLD",
+    "variant_digest": "sha256:45fd0e8a433bd1850e40b53379711f9e0c1e585f8f927d9153460ccae7dcaa14"
+  },
+  "object_sha256": "sha256:7251c74dad5c8cd488d607034dd1b731d17bda2436a64a05a4687206038e6c18",
+  "observed_exit": 0,
+  "originals": {
+    "release/formal-handoffs/GL-PILOT-HAB-R02/fixtures/CensoredFieldComparisonFixture.lean": {
+      "bytes": 2059,
+      "sha256": "sha256:5ae8cc6b8de16530850585cc516be345bd03d0ed82bf0f253db6cd3f8b22439f"
+    },
+    "release/formal-handoffs/GL-PILOT-HAB-R02/fixtures/RejectClosedLimitExclusion.lean": {
+      "bytes": 599,
+      "sha256": "sha256:6574912f77768c2ca25c45a0f8798d449f46b31bbfc9db55f2788715e2546c11"
+    },
+    "release/formal-handoffs/GL-PILOT-HAB-R02/fixtures/budget-output.json": {
+      "bytes": 387,
+      "sha256": "sha256:3d0be5a59aaf570c557ba2c455aa13c3cf32d110587b4738d0251fb915a16344"
+    },
+    "release/formal-handoffs/GL-PILOT-HAB-R02/fixtures/observation.json": {
+      "bytes": 719,
+      "sha256": "sha256:661883886b6dae58fd70042f2dd9ec510a144a56a14c2c195533256bcb0219d7"
+    },
+    "release/formal-handoffs/GL-PILOT-HAB-R02/fixtures/protocol.json": {
+      "bytes": 807,
+      "sha256": "sha256:d896924b5b51ee6d4e58c02990863877826eb324f0f127762835524779a0b176"
+    },
+    "release/formal-handoffs/GL-PILOT-HAB-R02/fixtures/reference.json": {
+      "bytes": 627,
+      "sha256": "sha256:fdd1134edeacc59b9ab079a09573b453059f78799d6b8f35395b88fbbc39f659"
+    },
+    "release/formal-handoffs/GL-PILOT-HAB-R02/fixtures/request.json": {
+      "bytes": 546,
+      "sha256": "sha256:427079dae76de8700b1383d4bd8f1fa55ebaf46b0e41243ceea8198e677e287b"
+    },
+    "release/formal-handoffs/GL-PILOT-HAB-R02/fixtures/result-incorrectly-definite.json": {
+      "bytes": 2772,
+      "sha256": "sha256:45fd0e8a433bd1850e40b53379711f9e0c1e585f8f927d9153460ccae7dcaa14"
+    },
+    "release/formal-handoffs/GL-PILOT-HAB-R02/fixtures/result.json": {
+      "bytes": 2767,
+      "sha256": "sha256:73acf9cf21962cedbf9e3842590fc0914da0a6cf0587876fbdcaa85de101cb10"
+    }
+  },
+  "schema": "geolean-local-formal-task/1",
+  "scope": {
+    "path": "release/formal-handoffs/GL-PILOT-HAB-R02/local-censored-field-comparison-scope.json",
+    "revision": "0831bf62bb96d8c13d0befe0605cc72649d86039",
+    "sha256": "sha256:ebc6adac323e598459a721fe8ce43803400891ad81ffd3dd192f62e65314eb72",
+    "task": "GL-PILOT-HAB-R02-SCOPE"
+  },
+  "status": "CLOSED_THRESHOLD_EXCLUSION_REFUSED",
+  "support_object_sha256": "sha256:830eff6f573a934cc2d913722429d2fc58984bd8627d6601fd69153e3cf30c7d",
+  "task": "GL-PILOT-HAB-R02-FIXTURE-NEGATIVE",
+  "typed_refusal": "comparisonMismatch"
+}
