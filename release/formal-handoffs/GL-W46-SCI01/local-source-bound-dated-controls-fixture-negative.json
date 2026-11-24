@@ -1,0 +1,73 @@
+{
+  "base_fixture": {
+    "bytes": 37003,
+    "path": "tests/lean/accept/DatedControlReading.lean",
+    "revision": "850a3a140e75acd9a549b3bbaa8cc5e4c7e6d594",
+    "sha256": "sha256:de30f9443f9f5a513dc96a2dc2a3668b35ecaa539f694617b8f5b13d2250e495"
+  },
+  "depends_on": [
+    "GL-W46-SCI01-SCOPE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "measured_roster": {
+      "bytes": 76144,
+      "path": "release/formal-handoffs/GL-W46-SCI01/local-source-bound-dated-controls-ready.json",
+      "revision": "a3c14a76ac0a895c0924c2745dc6615121dfdc83",
+      "sha256": "sha256:989468da4b3154f82e33e64bc011854516ac9b49d2566dcffd93d44e0b23c0ab"
+    },
+    "selected_direct_external_count": 33,
+    "selected_owned_import_count": 75
+  },
+  "expected": {
+    "native_result": "replayRejected (control anchor (calibration unsupportedAxis))",
+    "output_scope": "One true guard for typed refusal before a chronology decision.",
+    "reason": "The signed authority has no registered forward calendar axis with the new offset."
+  },
+  "fixture": {
+    "bytes": 165,
+    "path": "release/formal-handoffs/GL-W46-SCI01/fixtures/calendar-unregistered-epoch.lean.inc",
+    "sha256": "sha256:f7540fc290c7bb72c770568536c6d18282c695d76bfc6c0327f027ac1a0e18a4"
+  },
+  "format": "geolean-dated-controls-scoped-fixture/1",
+  "generation": {
+    "insert_fragment_before": "end GeoLean.DatedControlReadingFixture",
+    "lean_arguments": [
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "<fresh object>",
+      "<generated source>"
+    ],
+    "separator_after_fragment": "one additional LF"
+  },
+  "historical_replay": {
+    "bytes": 20645,
+    "path": "release/formal-handoffs/GL-W46-SCI01/local-source-bound-dated-controls-replay-negative.json",
+    "revision": "1e2ffe340f120e3abf9759b10ba51abedb6f5793",
+    "sha256": "sha256:c987b2e324e631e0edf86ec67aadb5f506bfe909e1692ddec04b018ed1f4d69b"
+  },
+  "mutation": {
+    "after": "1/1",
+    "before": "0/1",
+    "field": "proposed CE-year/v1 axis epoch_offset",
+    "fixed": "The original epoch authority still registers a zero offset. The same proposed axis is copied consistently into dependent synthetic readings and bases. Calendar coordinates, alternatives, archive, contact locations and party roles stay fixed."
+  },
+  "observed_fixture": {
+    "compiled_object_sha256": "sha256:ee505aae2a8365ca2d6d2b00a8295b53f8c79eee71b3fe4832220eb15d594dd8",
+    "diagnostics_sha256": "sha256:8e0ba5e0f1b13042441bfda372315f00daa82d28df1a16ce181816fda0080c25",
+    "exit_code": 0,
+    "generated_source_sha256": "sha256:3196a57ac91f80567c278d5c9e9784950a9d34b3ab1cdd40fd41c84c61a224c9",
+    "true_checks": 1
+  },
+  "positive_fixture": {
+    "bytes": 3425,
+    "path": "release/formal-handoffs/GL-W46-SCI01/local-source-bound-dated-controls-fixture-positive.json",
+    "revision": "2ea8f8b6c8a0799098801403ee1f072e7120b2e8",
+    "sha256": "sha256:e9330d9ba4f8b1664de5500a5822bc244898762aa154efe29ee2cac8d06f3a3d"
+  },
+  "scope": "Synthetic dated-control inputs use simulated host source pins. Physical epoch adoption, dated laboratory and survey originals, custody and independent validation are outside this fixture.",
+  "task": "GL-W46-SCI01-FIXTURE-NEGATIVE"
+}
