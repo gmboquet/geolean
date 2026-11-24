@@ -1,0 +1,85 @@
+{
+  "candidate_revision": "9b9e68fc50d9e4653f97a00b0e524c15ef4395d1",
+  "command": "Prepend OUTPUT/original to the pinned Lake LEAN_PATH and run lean -j 1 --tstack=65536 -M 8192 -o OUTPUT/translated/ExtractionDewateringNegative.olean tests/lean/support/extraction_dewatering/ExtractionDewateringNegative.lean",
+  "depends_on": [
+    "GL-L-EXTRACTION-WATER-REPLAY-POSITIVE",
+    "GL-L-EXTRACTION-WATER-FIXTURE-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "toolchain": "leanprover/lean4:v4.24.0"
+  },
+  "exit_code": 0,
+  "fixture": {
+    "bytes": 2203,
+    "path": "release/formal-handoffs/GL-L-EXTRACTION-WATER/local-dewatering-negative-fixture.json",
+    "sha256": "sha256:2ac031a6c3b976f65b4a53820b90c94419a797232fb1eedb5612a866839c631d"
+  },
+  "fixture_object": {
+    "artifact": "ExtractionDewateringNegative.olean",
+    "bytes": 62104,
+    "sha256": "sha256:73824afe2314ad8dfc73bf7dd7240aa32467246957d87fdc5ff1bc53d2c7d4ae"
+  },
+  "format": "geolean-local-extraction-dewatering-replay/1",
+  "log": {
+    "artifact": "replay-negative.log",
+    "bytes": 233,
+    "sha256": "sha256:5eb213b604918d0e49e967a4b483965df9e18b588c5ea7111b6784a768d31ff9"
+  },
+  "named_axioms": {
+    "GeoLean.ExtractionDewateringFixture.external_balance_retains_local_failure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GeoLean.ExtractionDewateringFixture.one_changed_receipt_refused": [
+      "propext"
+    ]
+  },
+  "observed": {
+    "accepted": false,
+    "changed_coordinate": {
+      "field": "receivedDewatering",
+      "new": 6,
+      "old": 5,
+      "role": "changedReceiver"
+    },
+    "changed_fixture": {
+      "bytes": 439,
+      "path": "tests/fixtures/extraction_dewatering/foreign-receipt-v1.json",
+      "sha256": "sha256:f811a4cf1ccdc911f86655290104c2475576ef4b14cf83a56182a429d13c7434"
+    },
+    "changed_handoff_residual_m3": 1,
+    "changed_receiver_receipt_m3": 6,
+    "changed_receiver_residual_m3": 1,
+    "expected_receiver_receipt_m3": 5,
+    "failed_obligation": "Submitted typed received volume equals the selected original role.",
+    "unchanged_combined_external_residual_m3": 0,
+    "unchanged_site_residual_m3": 0
+  },
+  "positive": {
+    "bytes": 8396,
+    "path": "release/formal-handoffs/GL-L-EXTRACTION-WATER/local-dewatering-positive-replay.json",
+    "sha256": "sha256:d05ba9773ad5249864f1b7481d95d5d8a4854cdf4113e9bb6cace0346915775f"
+  },
+  "readiness": {
+    "bytes": 3703,
+    "path": "release/formal-handoffs/GL-L-EXTRACTION-WATER/local-dewatering-readiness.json",
+    "sha256": "sha256:cc090062114366197fc10beedfda4d589f516b1829c68dc086446bae763b3321"
+  },
+  "selected_originals": {
+    "bytes": 2238,
+    "path": "tests/fixtures/extraction_dewatering/finite-window-v1.json",
+    "sha256": "sha256:b2bde4cbaeee9d00b1d8f378ff215122dd29edcf8bb35269586777efd048f8d8"
+  },
+  "source_module": {
+    "artifact": "ExtractionDewatering.olean",
+    "bytes": 725400,
+    "sha256": "sha256:68059784a3a148d685f41520bd5942ae6cfcf90070136bac618e37dd49e13605"
+  },
+  "task": "GL-L-EXTRACTION-WATER-REPLAY-NEGATIVE"
+}
