@@ -36,6 +36,7 @@ import GeoLean.Coupling.WaterCarbonPrefix
 import GeoLean.Flooding.R01.GroundwaterDirections
 import GeoLean.Oil.R01.ThermalCompositionalBalance
 import GeoLean.Foundation.FrozenE2EProducer
+import GeoLean.Proof.ConfirmedGraphHashScope
 import GeoLean.Proof.OneStrataUseGraph
 import GeoLean.OneStrata.R01.ProtectedProxyLossSource
 
@@ -223,6 +224,9 @@ import GeoLean.OneStrata.R01.ProtectedProxyLossSource
 #print axioms GeoLean.Wire.Graph.confirmPacketRoot_permuted
 #print axioms GeoLean.Wire.Graph.ConfirmedRoot.source
 #print axioms GeoLean.Wire.Graph.confirmPacketRoot_complete
+#print axioms GeoLean.Proof.ConfirmedGraphHashScope.confirmation_iff
+#print axioms GeoLean.Proof.ConfirmedGraphHashScope.recheck_agreeing_hash
+#print axioms GeoLean.Proof.ConfirmedGraphHashScope.refuse_unmatched_request
 #print axioms GeoLean.Wire.Graph.presentationBytes_witness_independent
 #print axioms GeoLean.Wire.Graph.checked_presentation_bytes_grammar
 
