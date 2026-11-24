@@ -1,0 +1,262 @@
+{
+  "base_revision": "4e719865dd4ceb7ff8c0db176986c2e19223e11d",
+  "depends_on": [
+    "GL-L-WATER-CARBON-CHANGE-01"
+  ],
+  "format": "geolean-water-carbon-shared-prefix-error/1",
+  "native_replay": {
+    "archive": {
+      "bytes": 826057,
+      "members": {
+        "AuditWaterCarbonPrefix.lean": {
+          "bytes": 4174,
+          "sha256": "sha256:7cf7dfe67e251c9105c41800d3809421fa5084fca84fc6bcbe841dfe1a2896d2"
+        },
+        "AuditWaterCarbonPrefix.log": {
+          "bytes": 11641,
+          "sha256": "sha256:c07ff3ebe1f6b66b193911e35da74740ab88d169861618a93453d0feec8cbb3f"
+        },
+        "AuditWaterCarbonPrefix.olean": {
+          "bytes": 89968,
+          "sha256": "sha256:f5e6dae222718a7fa6c75f7fa37f018c62d8aec20863bc1ffb39dc03e861332f"
+        },
+        "WaterCarbonEnvelopeImports.lean": {
+          "bytes": 788,
+          "sha256": "sha256:1fbced0464d19279fb3859d19dc2842c8ade97e2b671c6928e70a0dd447eef82"
+        },
+        "WaterCarbonPrefix.lean": {
+          "bytes": 3592,
+          "sha256": "sha256:dd8c8460376a9595db0fedb260394ad4f8505fcba8c2b3f5c116a957cc677713"
+        },
+        "WaterCarbonPrefix.log": {
+          "bytes": 367,
+          "sha256": "sha256:9fc882b867839cfa8653b0312d0ed0a811f0c9a23b2ad868ec58f72d26110c5f"
+        },
+        "WaterCarbonPrefix.olean": {
+          "bytes": 143544,
+          "sha256": "sha256:b2ebec5701e3fe91bf2ccf0440df5ed18050e661803b504f93f5e7410bfa1f7c"
+        },
+        "WaterCarbonPrefixNegative.lean": {
+          "bytes": 702,
+          "sha256": "sha256:6632805e53db7a0199546313a23b7be0058ba0c68b37ab3f52cb54bc34e40485"
+        },
+        "WaterCarbonPrefixNegative.log": {
+          "bytes": 224,
+          "sha256": "sha256:54fb399c4cf500ba8383c65331eb68c32143f608d02933cb7f0daf17baba44cc"
+        },
+        "WaterCarbonPrefixNegative.olean": {
+          "bytes": 54376,
+          "sha256": "sha256:2b30ced0cfc775782cdf81ced85f949bfe5ed264907f14e5bd4cd3b4cfbbcc40"
+        },
+        "build.log": {
+          "bytes": 46270,
+          "sha256": "sha256:b99c1c706c15de22a00ce3a32842b68369b18951532b4b183229703fdeb07452"
+        },
+        "checked-imports.json": {
+          "bytes": 2622835,
+          "sha256": "sha256:9ae467a3bac2f2d69fcacc28f02ef2f2921c6a74e288cc0e10463559f87eb104"
+        },
+        "imports.log": {
+          "bytes": 1066935,
+          "sha256": "sha256:27b90230e667816ab70dc952fb31caff56f30d3570d1b0d4a8946c4587831579"
+        },
+        "objects/GeoLean.Coupling.WaterCarbonPrefix.olean": {
+          "bytes": 394184,
+          "sha256": "sha256:18897e86be99eee9de277a94e60a3bfd7748de094ddfb97e285ed41b16fa8c57"
+        },
+        "originals/finite-v1.json": {
+          "bytes": 730,
+          "sha256": "sha256:6746703586890a4d506b8dded109538da5f385c783e70b43d0580f0f887d5df9"
+        },
+        "originals/translated-clock-v1.json": {
+          "bytes": 282,
+          "sha256": "sha256:c19cdaa3e93f53711ca7d68a4aeef756e0107e51683c253a13fdad77951071d5"
+        }
+      },
+      "path": "release/formal-handoffs/GL-L-WATER-CARBON/shared-prefix-error-native-evidence.tar.gz",
+      "sha256": "sha256:3e826221a0e742d0ec339ab360d5b6e596ca758b9ca891a78fff435ce8259921"
+    },
+    "build": "sandbox-exec with network denied, pinned lake build +GeoLean.Coupling.WaterCarbonPrefix",
+    "environment": {
+      "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
+    },
+    "fixtures": "Pinned Lean -j 1 --tstack=65536 -M 8192 on WaterCarbonPrefix, WaterCarbonPrefixNegative, and AuditWaterCarbonPrefix, with the preceding fixture outputs on LEAN_PATH.",
+    "import_inventory": {
+      "bytes": 2622835,
+      "modules": 4980,
+      "sha256": "sha256:9ae467a3bac2f2d69fcacc28f02ef2f2921c6a74e288cc0e10463559f87eb104"
+    },
+    "jobs": 3263,
+    "module": {
+      "kind": "owned",
+      "object": {
+        "bytes": 394184,
+        "path": ".lake/build/lib/lean/GeoLean/Coupling/WaterCarbonPrefix.olean",
+        "sha256": "sha256:18897e86be99eee9de277a94e60a3bfd7748de094ddfb97e285ed41b16fa8c57"
+      },
+      "source": {
+        "bytes": 8001,
+        "path": "lean/GeoLean/Coupling/WaterCarbonPrefix.lean",
+        "sha256": "sha256:07037765869068464f8bb80d752fba30ed2221f7284410653005eb9259cc23e9"
+      }
+    },
+    "named_axioms": {
+      "GeoLean.Coupling.WaterCarbonPrefix.Checked.conserves_signed_prefix": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Coupling.WaterCarbonPrefix.Checked.receiver_prefix_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Coupling.WaterCarbonPrefix.Checked.receiver_shared_prefix_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Coupling.WaterCarbonPrefix.check_accepts": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Coupling.WaterCarbonPrefix.receiver_prefix_affine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.WaterCarbonPrefixAudit.exact_fixture_local_error": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.WaterCarbonPrefixAudit.exact_fixture_prefixes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.WaterCarbonPrefixAudit.shared_fixture_error_uses_one_signed_amplitude": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.WaterCarbonPrefixFixture.original_support_accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.WaterCarbonPrefixFixture.same_widths_foreign_clock_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.WaterCarbonPrefixFixture.shared_response_and_local_radius": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.WaterCarbonPrefixFixture.signed_nominal_prefixes": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.WaterCarbonPrefixFixture.translated_clock_is_distinct": {
+        "axioms": [],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "obligation": [
+    "Balanced nonnegative overlap weights, the same selected support, and positive time-cell widths.",
+    "A separate local enclosure for the nominal field and the response for every positive donor overlap."
+  ],
+  "originals": {
+    "finite-v1": {
+      "bytes": 730,
+      "path": "tests/fixtures/water_carbon_prefix/finite-v1.json",
+      "revision": "6764ef3bac375f8396d9e927882727e5cc396930",
+      "sha256": "sha256:6746703586890a4d506b8dded109538da5f385c783e70b43d0580f0f887d5df9"
+    },
+    "translated-clock-v1": {
+      "bytes": 282,
+      "path": "tests/fixtures/water_carbon_prefix/translated-clock-v1.json",
+      "revision": "d590a31ed4d5d0dc4e080f8b3f64911bec12baf5",
+      "sha256": "sha256:c19cdaa3e93f53711ca7d68a4aeef756e0107e51683c253a13fdad77951071d5"
+    }
+  },
+  "previous_change": {
+    "bytes": 3135,
+    "path": "release/formal-handoffs/GL-L-WATER-CARBON/local-prefix-implementation.json",
+    "revision": "143f1d661220bf9abd2b3268c7ecf2395dc70733",
+    "sha256": "sha256:efaf9c2d94f055e19718f611928b85746ef5b4ad55d7d93982fee903907afbe2"
+  },
+  "proof_target": "GeoLean.Coupling.WaterCarbonPrefix.Checked.receiver_shared_prefix_error",
+  "remaining": "Supply the adopted exact original receiver reference and response radii, nominal and controlled run originals, selected signed v3 publication and compatible W43/W44 handoffs. The conditional prefix arithmetic leaves the controlled-feedback proof and exact candidate handoff open.",
+  "result": "For one selected receiver and every cut of the fixed time partition, compare the same shared-amplitude rate against its corresponding reference. The exact remapped nominal and response combine before taking absolute error. The certified bound is the nominal radius integral plus the absolute shared amplitude times the response radius integral.",
+  "source_overlays": [
+    {
+      "bytes": 8001,
+      "path": "lean/GeoLean/Coupling/WaterCarbonPrefix.lean",
+      "sha256": "sha256:07037765869068464f8bb80d752fba30ed2221f7284410653005eb9259cc23e9"
+    },
+    {
+      "bytes": 4174,
+      "path": "tests/lean/support/water_carbon_prefix/AuditWaterCarbonPrefix.lean",
+      "sha256": "sha256:7cf7dfe67e251c9105c41800d3809421fa5084fca84fc6bcbe841dfe1a2896d2"
+    }
+  ],
+  "status": "compiled_shared_signed_amplitude_error_transfer",
+  "task": "GL-L-WATER-CARBON-CHANGE-02"
+}
