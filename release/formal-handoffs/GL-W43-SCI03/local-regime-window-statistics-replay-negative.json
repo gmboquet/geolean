@@ -1,0 +1,153 @@
+{
+  "depends_on": [
+    "GL-W43-SCI03-REPLAY-POSITIVE",
+    "GL-W43-SCI03-FIXTURE-NEGATIVE"
+  ],
+  "development_revision": "b29a75ef769ca6026bac4fcb89fcf25d02f624da",
+  "format": "geolean-local-development-handoff/1",
+  "identical_fixture_values_and_positive_proofs_sha256": "sha256:ee8b6c8f0ed562240312f9f2280438e80f94c86d672a824df3561b358df96bb6",
+  "observed_fixture": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/RegimeWindowStatisticsNegative.olean\" tests/lean/accept/RegimeWindowStatistics.lean",
+    "compiled_object_sha256": "sha256:d7e8c32008164e604b2f9e4f0cc1b92581d342fc42664e42f3c121091d86a2ee",
+    "diagnostics_sha256": "sha256:0ffecabe506810e3953d9fd15438c7ec8ac85ac76af94f7325690950131c1b1a",
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.RegimeWindowStatisticsFixture.all_three_original_targets_accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RegimeWindowStatisticsFixture.selected_endpoint_has_own_physical_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RegimeWindowStatisticsFixture.signed_jump_covers_the_two_actual_limits": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RegimeWindowStatisticsFixture.true_whole_mean_and_report_enclosure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "source": {
+      "path": "tests/lean/accept/RegimeWindowStatistics.lean",
+      "revision": "1ce8100cae9cc97c221207477b58d58111a926ce",
+      "sha256": "sha256:cf14f5dbeda8d8498f00031fb8c5ce31a9732d219ce601bf178597241464adcb"
+    }
+  },
+  "observed_runtime": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/RegimeWindowStatisticsNegativeRuntime.olean\" tests/lean/accept/RegimeWindowStatisticsNegativeRuntime.lean",
+    "compiled_object_sha256": "sha256:68d727c84f3791498e1a19cbfa6a45ee99b76ead86a2ff113822a545d00447a4",
+    "diagnostics_sha256": "sha256:8bfb57c233749b92012b3bf08aca1058012f0fb6f465e80841539a820af07cae",
+    "exact_checks_returned_true": 11,
+    "exit_code": 0,
+    "observed": {
+      "altered_weighted_bias": {
+        "checked_expression": "reason (.mean window) (.mean window) (.mean {whole with discretization := 1 / 16}) (3 / 4) ==\n  some .reportMismatch",
+        "checked_expression_sha256": "sha256:1dbfbf1ac6957b408eb14286dd42b3c1d9a79a9a20c73449853116686f777bd0",
+        "observed_typed_result": "reportMismatch"
+      },
+      "equal_weighted_center": {
+        "checked_expression": "reason (.mean window) (.mean window) (.mean {whole with center := 4}) (3 / 4) ==\n  some .reportMismatch",
+        "checked_expression_sha256": "sha256:e29318ff300ac61a192c12dd7880bd2a51b8cf6a0b5ca48b16d901b8bd62c92c",
+        "observed_typed_result": "reportMismatch"
+      },
+      "foreign_selected_response": {
+        "checked_expression": "reason (.mean window) (.mean {window with response := ⟨\"foreign-response\", 16⟩})\n  (.mean whole) (3 / 4) == some .originalMismatch",
+        "checked_expression_sha256": "sha256:eb58e16d94d88bed7f6c475c354c6754b6b16e7b9e55ae9349b964b5f29872c0",
+        "observed_typed_result": "originalMismatch"
+      },
+      "gap_between_regimes": {
+        "checked_expression": "(let gapped := {window with after := {after with start := 2, origin := 2}}\n  reason (.mean gapped) (.mean gapped) (.mean whole) (3 / 4)) ==\n  some .unsupportedRegime",
+        "checked_expression_sha256": "sha256:cfc29ec6ff6d5efcc27ea0f6a17b4dcd5273061dbb6479ea3f726143fe5710c5",
+        "observed_typed_result": "unsupportedRegime"
+      },
+      "insufficient_mean_cap": {
+        "checked_expression": "reason (.mean window) (.mean window) (.mean whole) (1 / 2) ==\n  some .accuracyExceeded",
+        "checked_expression_sha256": "sha256:f504741205365b48f5199628b863381fca748ce158644f51d76f0a4636cb2a20",
+        "observed_typed_result": "accuracyExceeded"
+      },
+      "jump_has_foreign_right_quantity": {
+        "checked_expression": "(let alien := {transition with after := {transition.after with response := ⟨\"different-quantity\", 18⟩}}\n  reason (.jump alien) (.jump alien) (.jump transitionReport) (3 / 4)) ==\n  some .unsupportedRegime",
+        "checked_expression_sha256": "sha256:b8b93957036ccfe7d650574fb10a21c62489544d012f07d9b9c447e9e3aaa5f5",
+        "observed_typed_result": "unsupportedRegime"
+      },
+      "jump_has_shifted_right_endpoint": {
+        "checked_expression": "(let shifted := {transition with after := {transition.after with time := 2}}\n  reason (.jump shifted) (.jump shifted) (.jump transitionReport) (3 / 4)) ==\n  some .unsupportedRegime",
+        "checked_expression_sha256": "sha256:352da78b0f3d212495afe72984a26e6482d491668b3922730e7a9c55e36c982f",
+        "observed_typed_result": "unsupportedRegime"
+      },
+      "output_kind_substitution": {
+        "checked_expression": "reason (.point endpoint) (.point endpoint) (.jump ⟨6, 1 / 4⟩) (1 / 4) ==\n  some .targetKindMismatch",
+        "checked_expression_sha256": "sha256:9374d416567e6920250409723977db6931764ba5f32a520274f2e04989850703",
+        "observed_typed_result": "targetKindMismatch"
+      },
+      "reversed_signed_jump": {
+        "checked_expression": "reason (.jump transition) (.jump transition) (.jump {transitionReport with center := -4}) (3 / 4) ==\n  some .reportMismatch",
+        "checked_expression_sha256": "sha256:ddcf8c7ce835d7a33d491fdde3293514c3ebadaed565cc5220a2684cfe3b5738",
+        "observed_typed_result": "reportMismatch"
+      },
+      "stale_second_origin": {
+        "checked_expression": "(let stale := {window with after := {after with origin := before.origin}}\n  reason (.mean stale) (.mean stale) (.mean whole) (3 / 4)) ==\n  some .unsupportedRegime",
+        "checked_expression_sha256": "sha256:33badbecc0ecd66c2da6acd6e7f708ea2a158ecdefb2ab1e447402772cc19fb9",
+        "observed_typed_result": "unsupportedRegime"
+      },
+      "submitted_target_kind_substitution": {
+        "checked_expression": "reason (.mean window) (.point endpoint) (.mean whole) (3 / 4) ==\n  some .targetKindMismatch",
+        "checked_expression_sha256": "sha256:12387c966a80b08437e03f7e26874d34eeb5be860f88801e7cac99516e0bd205",
+        "observed_typed_result": "targetKindMismatch"
+      }
+    },
+    "source_generation": {
+      "append": "\n#eval reason (.mean window) (.point endpoint) (.mean whole) (3 / 4) ==\n  some .targetKindMismatch\n#eval reason (.point endpoint) (.point endpoint) (.jump ⟨6, 1 / 4⟩) (1 / 4) ==\n  some .targetKindMismatch\n#eval reason (.mean window) (.mean window) (.mean {whole with center := 4}) (3 / 4) ==\n  some .reportMismatch\n#eval reason (.mean window) (.mean window) (.mean {whole with discretization := 1 / 16}) (3 / 4) ==\n  some .reportMismatch\n#eval reason (.mean window) (.mean {window with response := ⟨\"foreign-response\", 16⟩})\n  (.mean whole) (3 / 4) == some .originalMismatch\n#eval (let gapped := {window with after := {after with start := 2, origin := 2}}\n  reason (.mean gapped) (.mean gapped) (.mean whole) (3 / 4)) ==\n  some .unsupportedRegime\n#eval (let stale := {window with after := {after with origin := before.origin}}\n  reason (.mean stale) (.mean stale) (.mean whole) (3 / 4)) ==\n  some .unsupportedRegime\n#eval (let alien := {transition with after := {transition.after with response := ⟨\"different-quantity\", 18⟩}}\n  reason (.jump alien) (.jump alien) (.jump transitionReport) (3 / 4)) ==\n  some .unsupportedRegime\n#eval (let shifted := {transition with after := {transition.after with time := 2}}\n  reason (.jump shifted) (.jump shifted) (.jump transitionReport) (3 / 4)) ==\n  some .unsupportedRegime\n#eval reason (.mean window) (.mean window) (.mean whole) (1 / 2) ==\n  some .accuracyExceeded\n#eval reason (.jump transition) (.jump transition) (.jump {transitionReport with center := -4}) (3 / 4) ==\n  some .reportMismatch\n",
+      "basis_sha256": "sha256:cf14f5dbeda8d8498f00031fb8c5ce31a9732d219ce601bf178597241464adcb",
+      "generated_source_sha256": "sha256:cb2b031f291685ce8a0d39fb7c6f36734f60165656248117500574a62792603f",
+      "insert_before": "end GeoLean.RegimeWindowStatisticsFixture"
+    }
+  },
+  "original_fixture": {
+    "path": "tests/lean/accept/RegimeWindowStatistics.lean",
+    "revision": "8e084459eb00ce7796f765df37d3b439657bec16",
+    "sha256": "sha256:d1813ba71f0c09875a71d8ef97d60623f4d86563fed608555fc2929c081706fb"
+  },
+  "positive_replay": {
+    "path": "release/formal-handoffs/GL-W43-SCI03/local-regime-window-statistics-replay-positive.json",
+    "revision": "4d288909c6e9d682d0e2a21ffff781df405c3e55",
+    "sha256": "sha256:bc2be7373dc736a3f18dec195f3b6b540b420c8f73fb987186962d551b602c38",
+    "task": "GL-W43-SCI03-REPLAY-POSITIVE"
+  },
+  "retained_premises": [
+    "Independent physical model, actual applicable time support, normalization, observed regime and basis for the per-kind bias and limit assumptions.",
+    "Nonscalar coupled historical model compatibility, unbounded mixing or ergodicity, and inference of an unobserved event time.",
+    "Independent installed measurements and GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+  ],
+  "same_environment_sha256": "sha256:2a7a94540b6c84992babf93b7c19b9154135b780bc439e462bf7bce40c54c1b1",
+  "status": "COMPLETE_SCOPED_NEGATIVE_REPLAY",
+  "task": "GL-W43-SCI03-REPLAY-NEGATIVE",
+  "verified_ready": {
+    "path": "release/formal-handoffs/GL-W43-SCI03/local-regime-window-statistics-ready.json",
+    "revision": "eb1230f9482a7e4a31cc4476e9964b81aa5c315a",
+    "sha256": "sha256:d3ece2c1001238e724d12958f6b233cfd7059bab922f5a746283b197149add5e",
+    "task": "GL-W43-SCI03-READY"
+  }
+}
