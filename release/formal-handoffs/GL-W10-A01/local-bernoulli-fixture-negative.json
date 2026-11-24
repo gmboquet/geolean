@@ -1,0 +1,100 @@
+{
+  "additional_checked_controls": [
+    "Resolve the changed request but refuse both paths if the output floor excludes zero or the ceiling excludes the exact coefficient.",
+    "A coordinate radius 1/8 understates the actual scoped residual premise.",
+    "Clearing the sealed flag leaves the underlying report unavailable."
+  ],
+  "adverse_requests": {
+    "excludes-one": {
+      "declared_output_range": [
+        "0/1",
+        "1/4"
+      ],
+      "packet": {
+        "path": "tests/fixtures/pointwise_bernoulli/excludes-one.json",
+        "sha256": "sha256:c080af4aaf257c9e37ec1ccde552bad31f2d8c0b578cf46d7df2f2770ca2ece8"
+      },
+      "request": {
+        "digest": "sha256:d3c802fae2ac19ea3d4d2b189ff194c677a095fa8a1cf9606848ff536ade1748",
+        "kind": "procedure",
+        "schema_version": "0.2"
+      },
+      "unique_exact_coefficient": "1/2"
+    },
+    "excludes-zero": {
+      "declared_output_range": [
+        "1/8",
+        "1/2"
+      ],
+      "packet": {
+        "path": "tests/fixtures/pointwise_bernoulli/excludes-zero.json",
+        "sha256": "sha256:1d5fa8eb0bf412bae728fec15a61f57b50a27f72f5d15ea4cea326fe31b11047"
+      },
+      "request": {
+        "digest": "sha256:94c0006897072bd9865dbd284cb038f5ea3a0ec223b5f4f231d5d74fa8963be1",
+        "kind": "procedure",
+        "schema_version": "0.2"
+      },
+      "unique_exact_coefficient": "1/2"
+    }
+  },
+  "candidate_revision": "6a3e49a129a6ece792be8d98062928c596afa322",
+  "control": {
+    "changed": "0/1",
+    "changed_field": "/draws/0/entry/upper",
+    "expected": "Reject the narrowed fallback even after recomputing the aggregate upper endpoint. It must use the adopted full support.",
+    "original": "1/2",
+    "updated_derived_report": {
+      "coefficient": "1/2",
+      "interval": [
+        "-1/2",
+        "3/4"
+      ]
+    }
+  },
+  "declared_request": {
+    "declared_output_range": [
+      "0/1",
+      "1/2"
+    ],
+    "packet": {
+      "path": "tests/fixtures/pointwise_bernoulli/clipped.json",
+      "sha256": "sha256:490262fef910f4f30fd83ae4f3716f5311df5523b841ea8e59b1281b885eb5b2"
+    },
+    "request": {
+      "digest": "sha256:fe3c7d4868a0ca1ac12fb9f1927eeec936000543f78ef74af8081e40dab05d79",
+      "kind": "procedure",
+      "schema_version": "0.2"
+    },
+    "unique_exact_coefficient": "1/2"
+  },
+  "fixture": {
+    "bytes": 5286,
+    "path": "tests/lean/accept/SourceBernoulliEnclosure.lean",
+    "revision": "6a3e49a129a6ece792be8d98062928c596afa322",
+    "sha256": "sha256:a51f6490b78224f4a9d100f2b0fb10f14b6901bb83c08e7ad0dc18d4a015c5be"
+  },
+  "format": "geolean-w10-bernoulli-fixture-negative/1",
+  "positive_fixture": {
+    "bytes": 3313,
+    "path": "release/formal-handoffs/GL-W10-A01/local-bernoulli-fixture-positive.json",
+    "revision": "cb0ab29c5377a79b84656fdee62dadd07630c519",
+    "sha256": "sha256:5e6187c4c68cd54acffbfd21e1012925f9c1b30ea5469bcbf3e14fec91104767"
+  },
+  "refused_declarations": [
+    "GeoLean.SourceBernoulliEnclosureFixture.narrowed_fallback_refused",
+    "GeoLean.SourceBernoulliEnclosureFixture.pointwise_excludes_one_refused",
+    "GeoLean.SourceBernoulliEnclosureFixture.pointwise_excludes_zero_refused",
+    "GeoLean.SourceBernoulliEnclosureFixture.report_excludes_one_refused",
+    "GeoLean.SourceBernoulliEnclosureFixture.report_excludes_zero_refused",
+    "GeoLean.SourceBernoulliEnclosureFixture.understated_radius_refused",
+    "GeoLean.SourceBernoulliEnclosureFixture.unsealed_report_refused"
+  ],
+  "scope": {
+    "bytes": 2589,
+    "path": "release/formal-handoffs/GL-W10-A01/local-bernoulli-scope.json",
+    "revision": "d3ee2464fce369153a48f99808fa12b5a4a7f200",
+    "sha256": "sha256:682a2ea1d3f7d835ecd1e9cda8e25b58e2d089104ac1ea139b8c978370973951"
+  },
+  "task": "GL-W10-A01-FIXTURE-NEGATIVE"
+}
