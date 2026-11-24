@@ -1,0 +1,80 @@
+{
+  "base_revision": "9c130c79646f6845a6b7d0ca01024542c3f18afa",
+  "check": {
+    "command": "\"$LAKE\" build +GeoLean.General.AuthorityEffects",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_bundle_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "exit_code": 0,
+    "log_sha256": "sha256:d79f38d89170af23fe3ba5739696de5a8332b2ea9e2bd0bb4ba9ab483fdfe10f",
+    "named_axioms": {
+      "GeoLean.General.ResearchCredit.abstentions_fail_informative_quota": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ResearchMeasurementEvidence.credit_requires_selection": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ResearchRewardPolicy.full_range_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ResearchRewardPolicy.nonunique_refuses_point": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.ResearchRewardPolicy.score_supported": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "contract": "geolean-finite-task-research-reward/1",
+  "depends_on": [
+    "GL-W47-RSI01-SCOPE"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "implementation": "Separate refutation, roster-wide rejection, exact identified target, justified abstention, and conditioned measurement utility. Check task and measurement pins, restrict full-range and point credit, and exclude abstention and purely proposed information from the informative quota.",
+  "next": "Verify the independently specified finite cases, exact rational utilities, one-field counterexamples and acquisition and quota guards.",
+  "preserved_prior_w47_source_sha256": "sha256:a4550366498d428773b8e909ba2aa166f15b2691446d96327dd62fa6c33015ae",
+  "scope": {
+    "path": "release/formal-handoffs/GL-W47-RSI01/local-task-research-reward-scope.json",
+    "revision": "f747a4034d895351047a2edca8f723f66b95c695",
+    "sha256": "sha256:029ca33509a30d83822e4d0d27fdf57bc75c54bb117cdc2f615dd03384d91b46",
+    "task": "GL-W47-RSI01-SCOPE"
+  },
+  "source": {
+    "object_sha256": "sha256:cf72c780f318b697a66ad799a70ff674a82b283a9861e916025d343835bca2f9",
+    "source": "lean/GeoLean/General/AuthorityEffects.lean",
+    "source_sha256": "sha256:0466635d571b5f1b6052d6d104ecbcedf2ab7284e1b167831a103fb953fe4722"
+  },
+  "status": "COMPILED_EXACT_TASK_RESEARCH_REWARD",
+  "task": "GL-W47-RSI01-CHANGE-01"
+}

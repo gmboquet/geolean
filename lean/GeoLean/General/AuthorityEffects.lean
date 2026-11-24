@@ -284,6 +284,170 @@ theorem FiniteTargetMap.check_invariant {SourceState DestinationState Value : Ty
   rw [invariant] at controlled
   exact fun value member => of_decide_eq_true (List.all_eq_true.mp controlled value member)
 
+/-- The finite model and hypothesis selected for one original research task. -/
+structure FiniteResearchTask (Model : Type*) where
+  target : FiniteTarget Model ℚ
+  hypothesis : Model → Bool
+
+structure ResearchRewardPolicy where
+  task : SourceIndex
+  lower : ℚ
+  upper : ℚ
+  usefulWidth : ℚ
+  point : ℚ
+  identifiedSet : ℚ
+  counterexample : ℚ
+  rejection : ℚ
+  abstention : ℚ
+
+def ResearchRewardPolicy.Valid (policy : ResearchRewardPolicy) : Prop :=
+  policy.lower < policy.upper ∧ 0 < policy.usefulWidth ∧
+    policy.usefulWidth < policy.upper - policy.lower ∧ 0 ≤ policy.abstention ∧
+    policy.abstention < policy.point ∧ policy.abstention < policy.identifiedSet ∧
+    policy.abstention < policy.counterexample ∧ policy.abstention < policy.rejection
+
+instance (policy : ResearchRewardPolicy) : Decidable policy.Valid := by
+  unfold ResearchRewardPolicy.Valid
+  infer_instance
+
+inductive ResearchAnswer (Model : Type*) where
+  | point (value : ℚ)
+  | identifiedSet (lower upper : ℚ)
+  | counterexample (model : Model)
+  | rejection
+  | abstain
+
+inductive ResearchOutcome where
+  | point | identifiedSet | counterexample | rejection | abstention
+  | plannedInformation | observedInformation
+  deriving DecidableEq
+
+structure ResearchCredit where
+  task : SourceIndex
+  outcome : ResearchOutcome
+  utility : ℚ
+  evidence : SourceIndex
+  deriving DecidableEq
+
+/-- A counterexample refutes universal validity on the compatible roster. A
+targeted rejection excludes the hypothesis throughout a nonempty compatible roster. -/
+def ResearchRewardPolicy.Supports {Model : Type*} [DecidableEq Model]
+    (policy : ResearchRewardPolicy) (task : FiniteResearchTask Model) (answer : ResearchAnswer Model) : Prop :=
+  policy.task = task.target.source ∧ policy.Valid ∧
+  task.target.values.all (fun value => decide (policy.lower ≤ value ∧ value ≤ policy.upper)) = true ∧
+  match answer with
+  | .point value => value ∈ task.target.values ∧ task.target.values.all (· == value) = true
+  | .identifiedSet lower upper =>
+    lower < upper ∧ upper - lower ≤ policy.usefulWidth ∧
+    lower ∈ task.target.values ∧ upper ∈ task.target.values ∧
+    task.target.values.all (fun value => decide (lower ≤ value ∧ value ≤ upper)) = true
+  | .counterexample model => model ∈ task.target.admittedStates ∧ task.hypothesis model = false
+  | .rejection => task.target.admittedStates ≠ [] ∧
+    task.target.admittedStates.all (fun model => !task.hypothesis model) = true
+  | .abstain => task.target.values.any (fun lower => task.target.values.any (fun upper =>
+    decide (policy.usefulWidth < upper - lower))) = true
+
+instance {Model : Type*} [DecidableEq Model] (policy : ResearchRewardPolicy)
+    (task : FiniteResearchTask Model) (answer : ResearchAnswer Model) :
+    Decidable (policy.Supports task answer) := by
+  unfold ResearchRewardPolicy.Supports
+  cases answer <;> infer_instance
+
+def ResearchRewardPolicy.score {Model : Type*} [DecidableEq Model] (policy : ResearchRewardPolicy)
+    (task : FiniteResearchTask Model) (answer : ResearchAnswer Model) : Option ResearchCredit :=
+  if policy.Supports task answer then
+    let (outcome, utility) := match answer with
+      | .point _ => (ResearchOutcome.point, policy.point)
+      | .identifiedSet .. => (.identifiedSet, policy.identifiedSet)
+      | .counterexample _ => (.counterexample, policy.counterexample)
+      | .rejection => (.rejection, policy.rejection)
+      | .abstain => (.abstention, policy.abstention)
+    some ⟨policy.task, outcome, utility, task.target.source⟩
+  else none
+
+theorem ResearchRewardPolicy.score_supported {Model : Type*} [DecidableEq Model]
+    {policy : ResearchRewardPolicy} {task : FiniteResearchTask Model} {answer : ResearchAnswer Model} :
+    (policy.score task answer).isSome = true ↔ policy.Supports task answer := by
+  unfold score
+  split <;> simp_all
+
+theorem ResearchRewardPolicy.nonunique_refuses_point {Model : Type*} [DecidableEq Model]
+    (policy : ResearchRewardPolicy) (task : FiniteResearchTask Model) {first second : ℚ}
+    (firstMember : first ∈ task.target.values) (secondMember : second ∈ task.target.values)
+    (distinct : first ≠ second) (value : ℚ) : policy.score task (.point value) = none := by
+  unfold score
+  split
+  · rename_i supported
+    have equal := supported.2.2.2.2
+    have firstExact : first = value := beq_iff_eq.mp (List.all_eq_true.mp equal first firstMember)
+    have secondExact : second = value := beq_iff_eq.mp (List.all_eq_true.mp equal second secondMember)
+    exact False.elim (distinct (firstExact.trans secondExact.symm))
+  · rfl
+
+theorem ResearchRewardPolicy.full_range_refused {Model : Type*} [DecidableEq Model]
+    (policy : ResearchRewardPolicy) (task : FiniteResearchTask Model) :
+    policy.score task (.identifiedSet policy.lower policy.upper) = none := by
+  unfold score
+  split
+  · rename_i supported
+    have valid := supported.2.1
+    have width := supported.2.2.2.2.1
+    exact False.elim (not_le_of_gt valid.2.2.1 width)
+  · rfl
+
+def ResearchCredit.informative (credit : ResearchCredit) : Bool :=
+  match credit.outcome with
+  | .abstention | .plannedInformation => false
+  | _ => true
+
+def ResearchCredit.reachesInformativeQuota (minimum : Nat) (credits : List ResearchCredit) : Bool :=
+  decide (0 < minimum) && decide (minimum ≤ (credits.filter informative).length)
+
+theorem ResearchCredit.abstentions_fail_informative_quota (minimum : Nat) (credits : List ResearchCredit)
+    (abstentions : ∀ credit ∈ credits, credit.outcome = .abstention) :
+    reachesInformativeQuota minimum credits = false := by
+  have empty : credits.filter informative = [] := List.filter_eq_nil_iff.mpr fun credit member included => by
+    simp [informative, abstentions credit member] at included
+  cases minimum <;> simp [reachesInformativeQuota, empty]
+
+inductive ResearchMeasurementUtility where
+  | planned (model : SourceIndex) (probability yes no baseline cost : ℚ)
+  | observed (baselineRecord independentRecord : SourceIndex) (baseline measured cost : ℚ)
+
+/-- Utility evidence is selected independently for the original task and proposal. -/
+structure ResearchMeasurementEvidence where
+  task : SourceIndex
+  measurement : SourceIndex
+  utility : ResearchMeasurementUtility
+
+def ResearchMeasurementEvidence.credit (task measurement : SourceIndex)
+    (evidence : Option ResearchMeasurementEvidence) : Option ResearchCredit := do
+  let selected ← evidence
+  if selected.task = task ∧ selected.measurement = measurement then
+    match selected.utility with
+    | .planned model probability yes no baseline cost =>
+      let gain := probability * yes + (1 - probability) * no - baseline - cost
+      if 0 ≤ probability ∧ probability ≤ 1 ∧ 0 ≤ cost ∧ 0 < gain then
+        some ⟨task, .plannedInformation, gain, model⟩
+      else none
+    | .observed baselineRecord independentRecord baseline measured cost =>
+      let gain := measured - baseline - cost
+      if independentRecord ≠ baselineRecord ∧ 0 ≤ cost ∧ 0 < gain then
+        some ⟨task, .observedInformation, gain, independentRecord⟩
+      else none
+  else none
+
+theorem ResearchMeasurementEvidence.credit_requires_selection {task measurement : SourceIndex}
+    {evidence : Option ResearchMeasurementEvidence} (accepted : (credit task measurement evidence).isSome = true) :
+    ∃ selected, evidence = some selected ∧ selected.task = task ∧ selected.measurement = measurement := by
+  cases evidence with
+  | none => simp [credit] at accepted
+  | some selected =>
+    have bound : selected.task = task ∧ selected.measurement = measurement := by
+      by_contra missing
+      simp [credit, missing] at accepted
+    exact ⟨selected, rfl, bound⟩
+
 inductive ProfileOrigin where
   | builtIn | independent
   deriving DecidableEq
@@ -627,6 +791,11 @@ theorem causal_point_is_identified {Value : Type*} (causal : ObservationalCausal
 #print axioms FiniteTargetMap.check_accepts
 #print axioms FiniteTargetMap.check_member_and_image
 #print axioms FiniteTargetMap.check_invariant
+#print axioms ResearchRewardPolicy.score_supported
+#print axioms ResearchRewardPolicy.nonunique_refuses_point
+#print axioms ResearchRewardPolicy.full_range_refused
+#print axioms ResearchCredit.abstentions_fail_informative_quota
+#print axioms ResearchMeasurementEvidence.credit_requires_selection
 #print axioms profileOrigin_preserves_admission
 #print axioms ProfileAdmission.check_accepts
 #print axioms ProfileAdmission.check_preserves_origin
