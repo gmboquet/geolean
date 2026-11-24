@@ -1,0 +1,221 @@
+{
+  "declarations": [
+    "GeoLean.TimeGeologyFixture.baseline_receipt",
+    "GeoLean.TimeGeologyFixture.changed_receipt",
+    "GeoLean.TimeGeologyFixture.interior_snapshot",
+    "GeoLean.TimeGeologyFixture.fixed_law_carbon_change"
+  ],
+  "expectation": {
+    "baseline": [
+      {
+        "dated_duration": "11",
+        "modern_duration": "16",
+        "older_bp1950": "22",
+        "parameters": [
+          "0",
+          "1"
+        ],
+        "quantities": {
+          "burial_m": {
+            "inherited": "23",
+            "present": "39"
+          },
+          "retained_carbon_kg": {
+            "inherited": "133",
+            "present": "149"
+          },
+          "retained_dry_sediment_kg": {
+            "inherited": "59",
+            "present": "51"
+          }
+        },
+        "younger_bp1950": "11"
+      },
+      {
+        "dated_duration": "13",
+        "modern_duration": "18",
+        "older_bp1950": "26",
+        "parameters": [
+          "1",
+          "3"
+        ],
+        "quantities": {
+          "burial_m": {
+            "inherited": "27",
+            "present": "45"
+          },
+          "retained_carbon_kg": {
+            "inherited": "139",
+            "present": "157"
+          },
+          "retained_dry_sediment_kg": {
+            "inherited": "67",
+            "present": "58"
+          }
+        },
+        "younger_bp1950": "13"
+      },
+      {
+        "dated_duration": "11",
+        "modern_duration": "16",
+        "older_bp1950": "22",
+        "parameters": [
+          "1",
+          "1"
+        ],
+        "quantities": {
+          "burial_m": {
+            "inherited": "23",
+            "present": "39"
+          },
+          "retained_carbon_kg": {
+            "inherited": "133",
+            "present": "149"
+          },
+          "retained_dry_sediment_kg": {
+            "inherited": "59",
+            "present": "51"
+          }
+        },
+        "younger_bp1950": "11"
+      }
+    ],
+    "baseline_interior": {
+      "dated_duration": "12",
+      "modern_duration": "17",
+      "older_bp1950": "24",
+      "parameters": [
+        "1/2",
+        "2"
+      ],
+      "quantities": {
+        "burial_m": {
+          "inherited": "25",
+          "present": "42"
+        },
+        "retained_carbon_kg": {
+          "inherited": "136",
+          "present": "153"
+        },
+        "retained_dry_sediment_kg": {
+          "inherited": "63",
+          "present": "109/2"
+        }
+      },
+      "younger_bp1950": "12"
+    },
+    "changed": [
+      {
+        "dated_duration": "9",
+        "modern_duration": "18",
+        "older_bp1950": "22",
+        "parameters": [
+          "0",
+          "1"
+        ],
+        "quantities": {
+          "burial_m": {
+            "inherited": "19",
+            "present": "37"
+          },
+          "retained_carbon_kg": {
+            "inherited": "127",
+            "present": "145"
+          },
+          "retained_dry_sediment_kg": {
+            "inherited": "51",
+            "present": "42"
+          }
+        },
+        "younger_bp1950": "13"
+      },
+      {
+        "dated_duration": "11",
+        "modern_duration": "20",
+        "older_bp1950": "26",
+        "parameters": [
+          "1",
+          "3"
+        ],
+        "quantities": {
+          "burial_m": {
+            "inherited": "23",
+            "present": "43"
+          },
+          "retained_carbon_kg": {
+            "inherited": "133",
+            "present": "153"
+          },
+          "retained_dry_sediment_kg": {
+            "inherited": "59",
+            "present": "49"
+          }
+        },
+        "younger_bp1950": "15"
+      },
+      {
+        "dated_duration": "9",
+        "modern_duration": "18",
+        "older_bp1950": "22",
+        "parameters": [
+          "1",
+          "1"
+        ],
+        "quantities": {
+          "burial_m": {
+            "inherited": "19",
+            "present": "37"
+          },
+          "retained_carbon_kg": {
+            "inherited": "127",
+            "present": "145"
+          },
+          "retained_dry_sediment_kg": {
+            "inherited": "51",
+            "present": "42"
+          }
+        },
+        "younger_bp1950": "13"
+      }
+    ],
+    "explanation": "The younger age rises by 2 years and substitutes 2 years at modern rate 1 for 2 years at historical rate 3.",
+    "modern_carbon_delta_all_common_points": "-4"
+  },
+  "fixture": {
+    "bytes": 3262,
+    "path": "tests/lean/accept/TimeGeologySupport.lean",
+    "sha256": "sha256:602ef7d0e1d985a2064d9dd7a7e7dd2a40b280bf862f79f98ce188cdd06c040f"
+  },
+  "format": "geolean-time-geology-positive-fixture/1",
+  "remaining": "The exact values are local mathematical data. Candidate chronology, deployed receiver evidence and adopted modern law remain required for the operational handoff.",
+  "scenario": {
+    "baseline_young_age": "10 + y",
+    "changed_young_age": "12 + y",
+    "quantities_in_order": [
+      "burial_m",
+      "retained_carbon_kg",
+      "retained_dry_sediment_kg"
+    ],
+    "shared_source": {
+      "history_and_rates_shared": true,
+      "older_age": "20 + 2*y",
+      "ordered_vertices": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "reference_age_bp1950": "-5",
+      "type": "typed rational fixture"
+    }
+  },
+  "task": "GL-L-TIME-GEOLOGY-FIXTURE-POSITIVE"
+}
