@@ -83,6 +83,8 @@ def checked_observations(diagnostics, packet, request):
         raise ValueError("Lean and Python disagree on the original packet")
     if observed["host_preimages_confirmed"] is not True or observed["wrong_hash_refused"] is not True:
         raise ValueError("Original object confirmation or wrong-hash refusal failed")
+    if observed["combined_method_confirmed"] is not True or observed["combined_wrong_hash_refused"] is not True:
+        raise ValueError("The method request must confirm the same packet and refuse a wrong object hash")
     original = decode(request)
     results = {}
     for row in observed["requests"]:
@@ -150,7 +152,7 @@ def replay(lake, destination, timeout):
     kernel = graph_inputs(packet)
     lake = str(Path(lake).resolve()) if Path(lake).is_file() else lake
     subprocess.run([lake, "build", "+GeoLean.Wire.DocumentAssembly", "+GeoLean.Wire.DocumentLimits",
-                    "+GeoLean.Wire.Graph.ConfirmedRoot", "+GeoLean.Wire.Scientific.Methods.RequestedRoot"],
+                    "+GeoLean.Wire.Graph.ConfirmedRoot", "+GeoLean.General.SourceCorrespondence"],
                    cwd=ROOT, check=True)
     lean = subprocess.check_output([lake, "env", "which", "lean"], cwd=ROOT, text=True).strip()
     imports = subprocess.check_output([lake, "env", "printenv", "LEAN_PATH"], cwd=ROOT, text=True).strip()
@@ -177,6 +179,8 @@ def replay(lake, destination, timeout):
         "statement": statement,
         "confirmed_original_object_digests": list(inventory),
         "wrong_hash_refused": True,
+        "combined_method_confirmed": True,
+        "combined_wrong_hash_refused": True,
         "cross_language_decode_matches": True,
         "request_cases": results,
     }
