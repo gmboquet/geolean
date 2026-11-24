@@ -1,0 +1,21 @@
+import GeoLean.UQ.E2EForwardSource
+
+namespace OriginalForwardIntegralNegative
+
+open GeoLean.Dynamics.E2EForwardPublication
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 360000000
+
+@DOCUMENTS@
+def pins : Custody := ⟨@PINS@⟩
+def amended : OriginalDocuments :=
+  ⟨sourceBytes, executionBytes, numericalBytes, requestBytes, registrationBytes, publicationBytes⟩
+def bounds : GeoLean.FEM.MixedSquareReplay.RequestedBounds := ⟨1/6, 1/12, -47/24, 49/24⟩
+
+theorem refuses_observation_use :
+    (replayBytes {} 8192 pins amended bounds).isNone = true := by decide +kernel
+
+#print axioms refuses_observation_use
+
+end OriginalForwardIntegralNegative

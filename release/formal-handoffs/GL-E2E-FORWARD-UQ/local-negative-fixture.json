@@ -1,0 +1,33 @@
+{
+  "command": "python3 -B tests/fixtures/e2e_registered_fem/forward/render_negative.py FRESH/OriginalForwardIntegralNegative.lean FRESH/amended-forward_uq.json",
+  "control": {
+    "bytes": 884,
+    "path": "/Users/grantboquet/git/geolean/tests/fixtures/e2e_registered_fem/forward/observation-control.json",
+    "sha256": "sha256:a2aa8d8bbff3c260d358d2f8b395ec7c63ab3d170c45b8a3c88ea5e89d10f139"
+  },
+  "depends_on": [
+    "GL-E2E-FORWARD-UQ-SCOPE"
+  ],
+  "expected": {
+    "declaration": "OriginalForwardIntegralNegative.refuses_observation_use",
+    "guard": "The prospective original forward projection requires observations_used_in_projection to be false. The amended report remains a valid JSON document.",
+    "value": "None"
+  },
+  "fixture_renderer": {
+    "bytes": 1786,
+    "path": "/Users/grantboquet/git/geolean/tests/fixtures/e2e_registered_fem/forward/render_negative.py",
+    "sha256": "sha256:5d49f963b3ab8c8c719b2af77f9dfab1a2dc270a2ff2ea84383b8429c02ab1a9"
+  },
+  "format": "geolean-local-proof-fixture/1",
+  "positive_selection": {
+    "bytes": 2664,
+    "path": "/Users/grantboquet/git/geolean/tests/fixtures/e2e_registered_fem/forward/selected.json",
+    "sha256": "sha256:6c6c991015a5bbca8571c841614729bd9dc19db76d4cb4d9801e79c3569776fc"
+  },
+  "support_template": {
+    "bytes": 660,
+    "path": "tests/lean/support/OriginalForwardIntegralNegative.lean.in",
+    "sha256": "sha256:b650bd3a0aab4883543043aa96dd4ef04356763832027f623f1b29e6f5e18856"
+  },
+  "task": "GL-E2E-FORWARD-UQ-FIXTURE-NEGATIVE"
+}

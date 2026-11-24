@@ -1,0 +1,18 @@
+{
+  "amended": true,
+  "amended_publication_sha256": "sha256:4817d1f016995d10cfa62633bf51f9bcc2a8163a04042e737c0b7708db692903",
+  "base": false,
+  "base_publication_sha256": "sha256:6b1525fa5789b62bffcf0402892a3c20604ec18f7525936787334a8b85e0714e",
+  "format": "geolean-original-forward-integral-control/1",
+  "path": [
+    "observations_used_in_projection"
+  ],
+  "retained_originals_sha256": {
+    "execution": "sha256:e57859d7c85eda9826d49d788f8c01f1ac19ff6faf0c0b6865306b7d92b01538",
+    "numerical": "sha256:beaadd316f19f63fe469fac3666aba7fd092b831d8e49190781e979c716b0d80",
+    "registration": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1",
+    "request": "sha256:dc49f58dc4327578a33eee13c2eff8d97e3ea08ad00ba484ffff75fd22e7ade2",
+    "source": "sha256:096e84d5dc6de2d9abed4093e4feb4eeb306a0bf9f5c309330e816034e797953"
+  },
+  "role": "publication"
+}
