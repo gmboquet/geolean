@@ -50,10 +50,13 @@ theorem original_study_joint_warrant {pins : Custody} {raw : Originals}
     (pulsed : ∀ i, ((result.registration.science.pulsed.reference i).1 : ℝ) ≤ v i ∧
       v i ≤ ((result.registration.science.pulsed.reference i).2 : ℝ)) :
     (19/20 ≤ 1 - tapeExpect (miss (CoversAll result.registration.science θ u v)) 256 0 0) ∧
+    result.report.campaigns.length = 20 ∧
+    result.report.successful = result.report.campaigns.countP Campaign.success ∧
     List.Forall₂ (fun (entry : String × ℕ) campaign => campaign.gradual = gradualCount raw.tape entry.2 ∧
       (campaign.success = true → CoversAll result.registration.science θ u v (gradualCount raw.tape entry.2)))
-      campaignNames.zipIdx result.report.campaigns :=
-  (replayOriginals_sound accepted).coverage θ u v post gradual pulsed
+      campaignNames.zipIdx result.report.campaigns := by
+  obtain ⟨bound, roster, score, covered⟩ := replayOriginals_joint_warrant accepted θ u v post gradual pulsed
+  exact ⟨bound, roster.trans (by decide +kernel), score, covered⟩
 
 private def changedCount : String := eval% (original.replace r#""sample_size": 256,"# r#""sample_size": 255,"#)
 private def changedStop : String := eval% (original.replace "one fixed tape" "retry until successful")

@@ -1,0 +1,117 @@
+{
+  "accepted_archived_files": {
+    "attempt.json": {
+      "bytes": 167,
+      "sha256": "sha256:06febbb467ac3bb722d56d7c2da76b330b3d998bedc6f724d8e87eed83f835d3"
+    },
+    "collection.json": {
+      "bytes": 116363,
+      "sha256": "sha256:7b4f76ee6c509afc151284fc1a12ecdd3777eb7f75493b9e51cbf939be640474"
+    },
+    "fit-request.json": {
+      "bytes": 844,
+      "sha256": "sha256:e299c9bdca865a8a24e047582e85b538138e51124cac009d28fcc8b3ce7954c5"
+    },
+    "protocol.json": {
+      "bytes": 16532,
+      "sha256": "sha256:43a471fef5d10b04bacbb1bd4b4f92008f435af66db4b3c06f15d291d0c329fe"
+    },
+    "registration.json": {
+      "bytes": 13218,
+      "sha256": "sha256:4463ba7b11b1112b034233b75f06615e73d0fbe12534dc87bc6e5c116c4216c2"
+    },
+    "report.json": {
+      "bytes": 24924,
+      "sha256": "sha256:9910dda947ce0fa87726c9367ae1ead58d79d1cbe6f9f432fc60bc06ecf9003d"
+    },
+    "tape.bin": {
+      "bytes": 87040,
+      "sha256": "sha256:ce7763a0bdfbf46c67ff31d5b8ddc63724216185b53d2997fbd4df3c72b730c4"
+    }
+  },
+  "archive_reader": {
+    "path": "tools/replay_e2e_joint_confirmation.py",
+    "revision": "1cb926a0b263e48f84162d432dbe7140843fff64",
+    "sha256": "sha256:a88be21582aed1e5540e3588fa40d707a32090480d25410a8b8e19d80f5eba02"
+  },
+  "depends_on": [
+    {
+      "path": "release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-retained-coverage-scope.json",
+      "revision": "a066f256e6d1b5cc8a6438ebfea8ad6be92c86a5",
+      "sha256": "sha256:ac20361f8500128a211baf8d37b60fa6873f1709e39d2fd24976270cce5c323a",
+      "task": "GL-E2E-STATISTICAL-COVERAGE-SCOPE"
+    }
+  ],
+  "exact_runtime_harness": {
+    "path": "tests/lean/support/RegisteredJointConfirmationReplay.lean",
+    "revision": "1cb926a0b263e48f84162d432dbe7140843fff64",
+    "sha256": "sha256:b2a66a8f3f276a53f8856dd771685898dbd029e8f9422ee28f6c87a086f90f2c"
+  },
+  "expected": {
+    "complete_campaigns": 20,
+    "credited_campaigns": 20,
+    "gradual_counts": [
+      199,
+      188,
+      197,
+      200,
+      187,
+      209,
+      198,
+      198,
+      190,
+      201,
+      191,
+      205,
+      194,
+      203,
+      196,
+      194,
+      195,
+      201,
+      200,
+      196
+    ],
+    "intervals_reconstructed": 80,
+    "nominal_minimum_rows": 254,
+    "observed_diagnostic_interval": [
+      "1785775523/2147483648",
+      "1/1"
+    ],
+    "registered_joint_lower": "19/20",
+    "rows_per_campaign": 256,
+    "targets": [
+      "diffusion_qoi",
+      "reservoir_slow",
+      "reservoir_fast",
+      "history_posterior_probability"
+    ]
+  },
+  "format": "geolean-local-retained-coverage-positive-fixture/1",
+  "history": {
+    "path": "release/formal-handoffs/GL-E2E-STATISTICAL-COVERAGE/local-joint-confirmation.json",
+    "revision": "1cb926a0b263e48f84162d432dbe7140843fff64",
+    "sha256": "sha256:1bff20ed425bd1ee650c8d10b64f9737d4c6233d040b1784f5216245bdfb5d32"
+  },
+  "independent_calculation": [
+    "Count a gradual draw when column 16 of each 17-byte row is below 99 modulo 128. Repeat for the 20 frozen 256-row slices. There are 87,040 tape bytes.",
+    "Use the exact branch values to reconstruct all 80 targets as rational weighted means with 1/10 radius clipped to [0,1]. Compare each exact original reference interval and per-target flag. All 20 campaigns are credited on the retained tape.",
+    "Sum the binomial mass outside counts 175 through 221 with weights 99/128 and 29/128. The frozen two exponential moment bound is at most 1/80. The registered simultaneous warrant is 19/20 conditional on its law and references."
+  ],
+  "kernel_fixture": {
+    "bytes": 4459,
+    "path": "tests/lean/accept/RegisteredJointConfirmation.lean",
+    "sha256": "sha256:b1cd8eaf527b4b024d0faace088b44f78a502ea5c127c8584e6e1b50fb12096d"
+  },
+  "proof_names": [
+    "GeoLean.RegisteredJointFixture.original_accepted",
+    "GeoLean.RegisteredJointFixture.four_target_coverage",
+    "GeoLean.RegisteredJointFixture.reported_four_target_containment",
+    "GeoLean.RegisteredJointFixture.original_study_joint_warrant",
+    "GeoLean.RegisteredJointFixture.changed_count_refused",
+    "GeoLean.RegisteredJointFixture.changed_stopping_refused"
+  ],
+  "scope": "Archived fixed-count development confirmation. The selected scientific risk and tape-acquisition premises retain their independent approvals.",
+  "status": "prepared",
+  "task": "GL-E2E-STATISTICAL-COVERAGE-FIXTURE-POSITIVE"
+}
