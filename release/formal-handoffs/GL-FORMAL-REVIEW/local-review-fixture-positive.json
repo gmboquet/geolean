@@ -1,0 +1,31 @@
+{
+  "command": "python3 -B tools/formal_review.py --project \"$PROJECT\" --bundle \"$BUNDLE\" --expected-manifest \"$MANIFEST_PIN\" --selection \"$INPUT\" --expected-selection \"$SELECTION_PIN\" --destination \"$FRESH_OUTPUT\"",
+  "depends_on": [
+    "GL-FORMAL-REVIEW-SCOPE"
+  ],
+  "expected": {
+    "all_requested_axioms_permitted": true,
+    "approved_compiled_imports": 4968,
+    "owned_compiled_imports": 103,
+    "roles": [
+      "domain",
+      "mathematical",
+      "numerical",
+      "statistical"
+    ]
+  },
+  "fixture": {
+    "bytes": 1685,
+    "path": "release/formal-handoffs/GL-FORMAL-REVIEW/fixtures/selected-formal-review.json",
+    "sha256": "sha256:d4519b9b728fb6b62759bb4756f4cc290fbf3c9e03bda273ea09ae79f0d1fa0f"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "limits": "Scoped formal inventory fixture in a selected measured local compiler environment. Release completeness and independent approval remain separately required.",
+  "scope": {
+    "bytes": 3815,
+    "path": "release/formal-handoffs/GL-FORMAL-REVIEW/local-formal-review-scope.json",
+    "sha256": "sha256:b7b7776f694664ba393405cd505607a89bd853f29bfabdd79f39c0859c0d8d36"
+  },
+  "selected_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+  "task": "GL-FORMAL-REVIEW-FIXTURE-POSITIVE"
+}
