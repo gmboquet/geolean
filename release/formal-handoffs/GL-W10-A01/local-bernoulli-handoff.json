@@ -1,0 +1,67 @@
+{
+  "authority": "The already-published handoff remains the canonical consumer input. This record ties it to the dedicated GeoLean phase evidence and the fresh exact archived candidate replay.",
+  "candidate_revision": "6a3e49a129a6ece792be8d98062928c596afa322",
+  "canonical_handoff": {
+    "bytes": 27443,
+    "path": "release/formal-handoffs/GL-W10-A01/bernoulli-enclosure-handoff.json",
+    "revision": "2052efbca4329e5bd3453752f5f2917aa1f00362",
+    "sha256": "sha256:da413f0cb1a1d116c5e8452882c30514199b3c535ad52be1f0087ca6f764e3e4"
+  },
+  "consumer_replay_observed": false,
+  "consumer_task": "GEOLEAN-IN-W10-A01",
+  "format": "geolean-w10-bernoulli-handoff/1",
+  "known_limits": [
+    "The source-bound proof covers the two fixed Bernoulli inputs and fixed-count arithmetic.",
+    "A sealed flag does not authenticate a real run, give field qualification, or establish realized statistical membership.",
+    "SciCert intake, original producer and process evidence, installed verification and cross-platform release qualification remain separate."
+  ],
+  "local_named_audit": {
+    "bytes": 70943,
+    "path": "release/formal-handoffs/GL-W10-A01/local-bernoulli-audit.json",
+    "revision": "5cb7c39e95ca5e2de0fb974edb7683432b0b35ff",
+    "sha256": "sha256:6560258edac684cdd6f637b2ecace2b36b11ed46d808d98b38fd4d689101d841"
+  },
+  "negative_replay": {
+    "bytes": 6571,
+    "path": "release/formal-handoffs/GL-W10-A01/local-bernoulli-replay-negative.json",
+    "revision": "ceb59ae9560a31b8bfbfc6f915c078e20a102972",
+    "sha256": "sha256:00ee6b1759c730ee1f1f6789a2066ed5c5d1cc1dd7d6a0fc9f3fed003513fa60"
+  },
+  "positive_replay": {
+    "bytes": 36836,
+    "path": "release/formal-handoffs/GL-W10-A01/local-bernoulli-replay-positive.json",
+    "revision": "6fc5c35bf9417052d89a4ca1cfdf7eaa053f0459",
+    "sha256": "sha256:ce6eae9fd799c3019d2f091bcad1d7a105772162b3926f358c27ecb1990194aa"
+  },
+  "reproduced_identity": {
+    "bundle_manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "fixture_object_sha256": "sha256:f07db40ea6ce64118d0fd2684109cca2c3ae1489594a17749dd47a06eda3590e",
+    "selected_original_imports": {
+      "GeoLean/General/LinearSystem": "sha256:b4f14231eda533366f693f9cc24e49a04f3fa39526af0d5176063320e091e80f",
+      "GeoLean/General/SolverCertificates": "sha256:f2f9dfd8d79990a7de88b552913b430540e86f77355bb9e096747b4e71c4483f",
+      "GeoLean/General/SolverReplay": "sha256:cd5a6a5a9966727dcf072a1ee3049e477797e590c6908bbdfe3244e2376d4a1c",
+      "GeoLean/General/SolverSource": "sha256:4d4805089cb1340f5abbd28099816a1625f9eba473c296df45922e67c7628047",
+      "GeoLean/MatrixBounds": "sha256:29e8e77c7f04a65e4eba815212fa03cc737199713692bfdd04ca1d5c1856209c",
+      "GeoLean/RecordedRun": "sha256:9977e14e4a2af8caca0c193d02cdb2b090d29fa42affdf9f0d6aa70be0d48341",
+      "GeoLean/Statistics/BernoulliReport": "sha256:9af0ad9aea81a30844ce131ff1b4a800b414acf53ddd79ac69354f8f7a604ec3",
+      "GeoLean/TotalProcedure": "sha256:66e57e87e65e4141d444978296d27058d3aa2abd63c993275d3817f1923406a8",
+      "GeoLean/Wire/Scientific/Methods/EnclosureMeanRules": "sha256:e64feaa5d7fea4246d16b7474b705c5411f74d0a811b1fef3be3af8182e876eb",
+      "GeoLean/Wire/Scientific/Methods/ExactLinearSolution": "sha256:27a64303f8e65e45962e699ef56167301a5dba141cf841f3df5e98d5552f1926",
+      "GeoLean/Wire/Scientific/Methods/MethodConstruction": "sha256:01fbcf8c04dc064bc7153fe8a778f24789aff2de7bea8a5a70144fefd1ebcbf3",
+      "GeoLean/Wire/Scientific/Methods/RecordedReport": "sha256:bca4eb3376bf71fb1a2f8571120479c1694bc1501bcaeb97b92ef52d30028f26",
+      "GeoLean/Wire/Scientific/Predicates/MatrixMeaning": "sha256:e0ba58bc5425e456b68569d597a2cd9f9c749d6c68084173b280c766ee8f5a4b",
+      "GeoLean/Wire/Scientific/Predicates/NumericalMeaning": "sha256:4c960dc8885dac0ced8beaa3f44ca9de8aae8d6daea8d83f785ce6bd49946409"
+    }
+  },
+  "task": "GL-W10-A01-HANDOFF",
+  "verified_original_upstream": {
+    "record": {
+      "bytes": 24790,
+      "path": "release/formal-handoffs/GL-W09-A01/spd-residual-handoff.json",
+      "revision": "e55723637040d69d1ee5e07099e80d266ae077c5",
+      "sha256": "sha256:8c7afb74a9623cdf034fb3a6644c3650769456ca40c0205f7a71815442e56053"
+    },
+    "task": "GL-W09-A01-HANDOFF"
+  }
+}
