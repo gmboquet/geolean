@@ -1,0 +1,197 @@
+{
+  "byte_limit": 8192,
+  "contracts": {
+    "report": "geolean-adaptive-risk-use-report/1",
+    "request": "geolean-adaptive-risk-use-request/1"
+  },
+  "depends_on": [
+    "GL-W44-A03-SCOPE"
+  ],
+  "format": "geolean-adaptive-risk-positive-fixture/1",
+  "historical_records": {
+    "bytes": 26029,
+    "path": "release/formal-handoffs/GL-W44-A03/local-adaptive-risk-use.json",
+    "sha256": "sha256:fee7b4d12674ed3da3398bc01d558f2bcd48028c018fb75261359e75d71018b7"
+  },
+  "independent_expected": {
+    "declined_issuance": null,
+    "derivation": "On a uniform draw the disjoint left and right tails have masses 1/20 and 1/10, hence the exact selected failure probability is 3/20. The first two selector branches share the exact left failure event, so two uses of it charge one ticket. The typed reports retain three receipts independently of whether issuance occurs.",
+    "distinct_attempts": 3,
+    "distinct_charged_events": 2,
+    "fixed_candidate_risks": [
+      "1/20",
+      "1/10"
+    ],
+    "issued_attempt": {
+      "bytes": 56,
+      "sha256": "sha256:8ff22fa42cd0d831c116006a64cfaad84cad03f82b29589754fe1e0a2b3ae46f"
+    },
+    "issued_reference_failure": "3/20",
+    "ordered_receipt_statuses": [
+      "completed",
+      "failed",
+      "withheld"
+    ],
+    "reported_conditional_upper": "3/20"
+  },
+  "method_warrants": {
+    "importance": {
+      "budget": "9/256",
+      "declarations": [
+        "GeoLean.ImportanceMomentFixture.original_importance_bounds_the_adaptive_ticket"
+      ],
+      "exact_original_paths": [
+        "tests/fixtures/adaptive_risk_use/failure-event-importance.json",
+        "tests/fixtures/importance_moment/conditional-request.json",
+        "tests/fixtures/importance_moment/conditional-risk.json"
+      ],
+      "source": {
+        "bytes": 10625,
+        "path": "tests/lean/accept/ImportanceMoment.lean",
+        "sha256": "sha256:ad445954c1cc5b5f98a5f58a53e189da488ea786dd9547c8829e43f71c97056b"
+      }
+    },
+    "stop": {
+      "budget": "1/20",
+      "declarations": [
+        "GeoLean.PredictableSequenceFixture.original_stop_bounds_the_adaptive_ticket"
+      ],
+      "exact_original_paths": [
+        "tests/fixtures/adaptive_risk_use/failure-event-stopped.json",
+        "tests/fixtures/predictable_sequence/stopped-request.json",
+        "tests/fixtures/predictable_sequence/stopped-risk.json"
+      ],
+      "source": {
+        "bytes": 7550,
+        "path": "tests/lean/accept/PredictableSequence.lean",
+        "sha256": "sha256:f80145d58447b57195894b1078f785e5fa02f9fee2391f002f5f0615d9e95433"
+      }
+    }
+  },
+  "originals": {
+    "tests/fixtures/adaptive_risk_use/attempt-left-repeat.json": {
+      "bytes": 63,
+      "sha256": "sha256:f52e08c4358c1d416ec6b76f37becda896449b966d84546094c99751313f03fa"
+    },
+    "tests/fixtures/adaptive_risk_use/attempt-left.json": {
+      "bytes": 56,
+      "sha256": "sha256:8ff22fa42cd0d831c116006a64cfaad84cad03f82b29589754fe1e0a2b3ae46f"
+    },
+    "tests/fixtures/adaptive_risk_use/attempt-right.json": {
+      "bytes": 57,
+      "sha256": "sha256:82a73683cee7f0bd50a9e7a5c486f024787aaa30d93c54d6fbe6863f1a890d7b"
+    },
+    "tests/fixtures/adaptive_risk_use/declined-report.json": {
+      "bytes": 4160,
+      "sha256": "sha256:26bdd89256478dced4dacc26938c777ad8f3a102eb2aabfeaa25f076a5efb5c5"
+    },
+    "tests/fixtures/adaptive_risk_use/development-input.json": {
+      "bytes": 80,
+      "sha256": "sha256:d3ce42c5d2cb57aa22423bac0548e4a58a5ff637575e3e59eabd9d2d6ada2299"
+    },
+    "tests/fixtures/adaptive_risk_use/failure-event-importance.json": {
+      "bytes": 128,
+      "sha256": "sha256:993c1bc40990f6745608745dd84213defabd64b59524b24d8133ac3e0c155e6d"
+    },
+    "tests/fixtures/adaptive_risk_use/failure-event-stopped.json": {
+      "bytes": 119,
+      "sha256": "sha256:5bcbf8b1e74e68cc6c6bd0c501d5340577009a5c051bc1a1cc9005de8c7a5722"
+    },
+    "tests/fixtures/adaptive_risk_use/fixed-count.json": {
+      "bytes": 43,
+      "sha256": "sha256:97c287d734dfa7bd3384f6b6fb72eee5c7683662f420d1145117d29b92fea458"
+    },
+    "tests/fixtures/adaptive_risk_use/issued-report.json": {
+      "bytes": 4251,
+      "sha256": "sha256:6d4d31fd712fcfd197b99bf83873199cf423436546f41f22f0e0bde54e83918e"
+    },
+    "tests/fixtures/adaptive_risk_use/outcome-completed.json": {
+      "bytes": 69,
+      "sha256": "sha256:f3c53e62c20fecf96ac059184339f0aee530723b2083e0d614725a71bd0b17dd"
+    },
+    "tests/fixtures/adaptive_risk_use/outcome-failed.json": {
+      "bytes": 66,
+      "sha256": "sha256:d394ba1470c2ef786a6feac1627eeedf40474f6e8e5f775c5b9bdc4c2acda840"
+    },
+    "tests/fixtures/adaptive_risk_use/outcome-withheld.json": {
+      "bytes": 68,
+      "sha256": "sha256:08f3401dff5aa19de02c0bb305c511192cd204a657cb4bff17f353ce0a53753b"
+    },
+    "tests/fixtures/adaptive_risk_use/protected-input-1.json": {
+      "bytes": 55,
+      "sha256": "sha256:76ca60c370d809309fc123cfa0c535f4766ed14961e0fc7f8dd3f032abeabd90"
+    },
+    "tests/fixtures/adaptive_risk_use/protected-input-2.json": {
+      "bytes": 55,
+      "sha256": "sha256:9e0bc77ae80fbf8dcf0ba8390be315d744cc561597ddc5154e1034c9ed5b9e30"
+    },
+    "tests/fixtures/adaptive_risk_use/protocol.json": {
+      "bytes": 138,
+      "sha256": "sha256:0de2e3e88f098ec474d2216ff1812aa2e832b608b95b842116408b8537bb7a2e"
+    },
+    "tests/fixtures/adaptive_risk_use/request.json": {
+      "bytes": 3383,
+      "sha256": "sha256:2bb67ca888ed963163eb6af1c123dc69e553001ed54f384c868f30e6ebd7e135"
+    },
+    "tests/fixtures/dependent_risk/law.txt": {
+      "bytes": 64,
+      "sha256": "sha256:5edfb3b543eafb684fc55d71be982e99ee5b3f728f04442dbc46a5483912f89a"
+    },
+    "tests/fixtures/dependent_risk/left-tail-warrant.txt": {
+      "bytes": 67,
+      "sha256": "sha256:328379500b82c0d46a0a3225db3566667c1d4a63789c06618c9ee62ba9216566"
+    },
+    "tests/fixtures/dependent_risk/left-tail.txt": {
+      "bytes": 37,
+      "sha256": "sha256:c5a56709ea5f78d2f28c6f918a18ae537e06f0ae0b1b425c200556de8621608f"
+    },
+    "tests/fixtures/dependent_risk/right-tail-warrant.txt": {
+      "bytes": 72,
+      "sha256": "sha256:528e313c9a0730c67f23685d3c7297d90bea4dbd32559b8deaef5ed063c8bb7f"
+    },
+    "tests/fixtures/dependent_risk/right-tail.txt": {
+      "bytes": 37,
+      "sha256": "sha256:dd5bf19ac6413d994e9683cfe11e4f323439de9cb93c98c113e4ca1816300e7b"
+    },
+    "tests/fixtures/importance_moment/conditional-request.json": {
+      "bytes": 791,
+      "sha256": "sha256:a482419f967d277562320a414808a8fb60c15ffcd4b1b81ac4a13e2fda87b6df"
+    },
+    "tests/fixtures/importance_moment/conditional-risk.json": {
+      "bytes": 812,
+      "sha256": "sha256:7f2191dffb5085de1ccbe22ed3431945ed8bf672576cae93613198f3be0178ab"
+    },
+    "tests/fixtures/predictable_sequence/stopped-request.json": {
+      "bytes": 891,
+      "sha256": "sha256:546b49d459dda67233a23f3671504a49b146e610493249508ec7d69140fbb241"
+    },
+    "tests/fixtures/predictable_sequence/stopped-risk.json": {
+      "bytes": 909,
+      "sha256": "sha256:529291cb118734c6206d7316785e71ddbc72113deca6f509c17635883c9fc167"
+    }
+  },
+  "reports": {
+    "declined": {
+      "bytes": 4160,
+      "path": "tests/fixtures/adaptive_risk_use/declined-report.json",
+      "sha256": "sha256:26bdd89256478dced4dacc26938c777ad8f3a102eb2aabfeaa25f076a5efb5c5"
+    },
+    "issued": {
+      "bytes": 4251,
+      "path": "tests/fixtures/adaptive_risk_use/issued-report.json",
+      "sha256": "sha256:6d4d31fd712fcfd197b99bf83873199cf423436546f41f22f0e0bde54e83918e"
+    }
+  },
+  "request": {
+    "bytes": 3383,
+    "path": "tests/fixtures/adaptive_risk_use/request.json",
+    "sha256": "sha256:2bb67ca888ed963163eb6af1c123dc69e553001ed54f384c868f30e6ebd7e135"
+  },
+  "scope": "The continuous mathematical selector and exact local issued and declined documents establish a conditional reference. Actual study sampling and custody, application-law correspondence, and executed selection chronology require their own evidence.",
+  "task": "GL-W44-A03-FIXTURE-POSITIVE",
+  "versioned_fixture": {
+    "bytes": 16820,
+    "path": "tests/lean/accept/AdaptiveRiskUse.lean",
+    "sha256": "sha256:651b434d056f993a52210d5b086d80812c58a86ef0dbfd0c8102770236d2f13e"
+  }
+}
