@@ -1,0 +1,91 @@
+{
+  "change": {
+    "changed": "59/100",
+    "original": "3/5"
+  },
+  "changed_request": {
+    "bytes": 290,
+    "path": "tests/fixtures/forward_execution/narrowed-request.json",
+    "sha256": "sha256:68ea6d2031a51f8632a8e0bdf1b411df96c605598171f38ebd5a154b1d676604"
+  },
+  "depends_on": [
+    "GL-W45-A01-SCOPE"
+  ],
+  "expected": {
+    "changed_original": "none",
+    "changed_request_is_valid": true,
+    "failed_guard": "Request.Accepts certified-output containment",
+    "reason": "The wider certified enclosure retains endpoints +/-3/5, which cannot fit the narrower requested output interval. Forward source, input law, pushforward, channel inventory, source digest and risk ceiling remain byte-identical.",
+    "unchanged_original": "some OriginalCertificate"
+  },
+  "field": "end_to_end_upper",
+  "fixture": {
+    "bytes": 1796,
+    "path": "tests/lean/accept/ForwardExecutionRequestMismatch.lean",
+    "sha256": "sha256:e4956ee67ea5fed3f3f7329aa2b3abc826228095486d13aad9b58fc4300e1493"
+  },
+  "format": "geolean-forward-execution-negative-fixture/1",
+  "originals": {
+    "input_law": {
+      "bytes": 252,
+      "path": "tests/fixtures/forward_joint_execution/input-law.json",
+      "sha256": "sha256:9d8048f70b2083873bffbb445bd1ddf6473c4942adff17c371e12425a855c53f"
+    },
+    "pushforward": {
+      "bytes": 438,
+      "path": "tests/fixtures/forward_joint_execution/pushforward.json",
+      "sha256": "sha256:3fab3ae475d0bf1d7803a58734d4c99cde71e1d85aa3f3966532058208e79d35"
+    },
+    "request": {
+      "bytes": 287,
+      "path": "tests/fixtures/forward_joint_execution/forward-request.json",
+      "sha256": "sha256:9e6b1ed7ac6449019cfe75df9962cd7f335340de9e91fb00c768869e54ea08e7"
+    },
+    "source": {
+      "bytes": 1261,
+      "path": "tests/fixtures/forward_joint_execution/forward-source.json",
+      "sha256": "sha256:bde123a2bf5edfd33d8c9c90540c2a18dad7c36463612f6cfda98b130d5f7bb4"
+    }
+  },
+  "preparation": {
+    "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/ForwardExecutionRequestMismatch.olean tests/lean/accept/ForwardExecutionRequestMismatch.lean",
+    "diagnostics_sha256": "sha256:61cbbcaa3415f7b90221ded72b430d4cd901425e3a5e54f5ce5e309725ded22d",
+    "exit_code": 0,
+    "named_audits": {
+      "GeoLean.ForwardExecutionRequestMismatchFixture.narrowed_output_interval_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForwardExecutionRequestMismatchFixture.narrower_request_decodes_and_is_valid": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ForwardExecutionRequestMismatchFixture.original_request_accepted": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:04854a1e7c43b7203b6ddcafa48b47b623e6286a0a4b0ae914f118c4b19cbe80"
+  },
+  "scope": {
+    "bytes": 3944,
+    "path": "release/formal-handoffs/GL-W45-A01/local-scope.json",
+    "sha256": "sha256:ad3506304300d9daa0abbdca7dd102658fad00d9dcc088745f38da20d336c1e6"
+  },
+  "task": "GL-W45-A01-FIXTURE-NEGATIVE"
+}
