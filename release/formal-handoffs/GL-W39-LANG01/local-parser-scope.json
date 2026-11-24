@@ -595,5 +595,139 @@
       "verified_environment_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817"
     },
     "remaining": "Review the signed-off scope and both standalone replay records in GL-W39-LANG01-AUDIT. The SciCert binding remains open."
+  },
+  "audit": {
+    "task": "GL-W39-LANG01-AUDIT",
+    "depends_on": [
+      "GL-W39-LANG01-REPLAY-POSITIVE",
+      "GL-W39-LANG01-REPLAY-NEGATIVE"
+    ],
+    "status": "standalone_scoped_audit_passed",
+    "positive_replay_revision": "8b68b132f77b13829ab30ed3c1198ba282d40a53",
+    "negative_replay_revision": "63eb624f42eb03b24d36eceeff4af86917753caf",
+    "selected_source_and_objects": {
+      "source_revision": "68545c7fed4377fbcc2c5eb641f741064e306ce6",
+      "source": "lean/GeoLean/Language/V1/ParserSoundness.lean",
+      "source_sha256": "sha256:376cfe77aa38ffc0166d6695227a62e75fb07fc5852458923c4f0fc9ca7f651d",
+      "fixture": "tests/lean/accept/OriginalParserResult.lean",
+      "fixture_sha256": "sha256:fa5b39cfd82b35bc688b1682eee3231bffff63d00fdce46d69ed3cb080fdee59",
+      "original_utf8_sha256": "sha256:b7449c88829952b6f26c83e80355541ab80561435dd9f5b1ce81701609eb1f58",
+      "fixture_object_sha256": "sha256:b893237ab9dde775a7fcac1b00306e701eee6cacfb82dacc9692b9b9e12e3c30",
+      "parser_object_sha256": "sha256:db9218a7ce19897948e74c7d473c4032c88b6f165fa3a0176c66462bc78a1b00",
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "lean_executable_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "verified_bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "import_confirmation": "The target and all eight GeoLean dependency source and object pins from CHANGE-01 matched the selected Lake build. The upstream W06/W07 audits and verified local import bundle are retained in the positive replay."
+    },
+    "exact_statement": {
+      "declaration": "GeoLean.Language.V1.Parser.parseHostBytes_result_sound",
+      "premise": "parseHostBytes limits bytes host = some result",
+      "conclusion": "hostView result = host ∧ ∃ tokens, Admissible limits bytes tokens result",
+      "checked_expansion": "The same tokens satisfy lex limits bytes = some tokens and grammarDocument bytes tokens result = true. The same result satisfies spansDocument bytes result = true and resourcesDocument limits bytes tokens result = true."
+    },
+    "replay_reconciliation": {
+      "expected_host_ast_sha256": "sha256:40ac717dced0e58c23c3c1fc8f42c909fa330e4e52043ffa194aec93fe95b660",
+      "changed_host_ast_sha256": "sha256:f115fa50f30cdcf2fe92a6bf472364e895d62ab80f1b41e2ddfbe60d59616851",
+      "single_change": {
+        "path": "HostModule.declarations[0].location.column",
+        "original": 1,
+        "adverse": 2
+      },
+      "results": "Positive admission returned the independently specified native and projected ASTs. The changed host was refused while the same original bytes still parsed to that native AST. Both replay objects matched by digest and all six unique named module and fixture declarations passed the axiom policy.",
+      "named_axiom_audit": {
+        "GeoLean.Language.V1.Parser.hostView_sound": {
+          "printed": true,
+          "axioms": [
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.Language.V1.Parser.parseBytes_sound": {
+          "printed": true,
+          "axioms": [
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.Language.V1.Parser.parseHostBytes_result_sound": {
+          "printed": true,
+          "axioms": [
+            "propext"
+          ],
+          "passed": true
+        },
+        "GeoLean.OriginalParserResultFixture.exact_module_returned": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.OriginalParserResultFixture.exact_original_admitted": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.OriginalParserResultFixture.wrong_host_declaration_column_refused": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      }
+    },
+    "exact_statement_check": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -M 24576 --root=\"$OUTPUT\" -o \"$OUTPUT/ExactParserClaim.olean\" \"$OUTPUT/ExactParserClaim.lean\"",
+      "diagnostics_sha256": "sha256:03a697d365b72d5e2df337c4c1325314fb0add0cd61edcbd434afc8830820fd6",
+      "exit_code": 0,
+      "input_module_object_sha256": "sha256:db9218a7ce19897948e74c7d473c4032c88b6f165fa3a0176c66462bc78a1b00",
+      "named_axiom_audit": {
+        "GeoLean.Language.V1.Parser.parseHostBytes_result_sound": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.OriginalParserResultAudit.expanded_claim": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "proof_object_sha256": "sha256:a0b80b06d63dfbd63f274cf20f0779d7743d327857e5096cd3fb6f7f6a0e1b85",
+      "proof_source_sha256": "sha256:093ce294a880614d82691ef33efcb4e8068e2b468e1c41810669e8f3d4786d40",
+      "proof_source_lines": [
+        "import GeoLean.Language.V1.ParserSoundness",
+        "",
+        "namespace GeoLean.OriginalParserResultAudit",
+        "open GeoLean.Language.V1.Parser",
+        "",
+        "theorem expanded_claim {limits : Limits} {bytes : List UInt8} {host : HostModule}",
+        "    {result : GeoLean.Language.V1.Parser.Module}",
+        "    (success : parseHostBytes limits bytes host = some result) :",
+        "    hostView result = host ∧ ∃ tokens,",
+        "      lex limits bytes = some tokens ∧ grammarDocument bytes tokens result = true ∧",
+        "      spansDocument bytes result = true ∧ resourcesDocument limits bytes tokens result = true := by",
+        "  obtain ⟨hostMatches, tokens, admitted⟩ := parseHostBytes_result_sound success",
+        "  obtain ⟨⟨lexed, grammatical⟩, spans, resources⟩ := admitted",
+        "  exact ⟨hostMatches, tokens, lexed, grammatical, spans, resources⟩",
+        "",
+        "#check GeoLean.Language.V1.Parser.parseHostBytes_result_sound",
+        "#print axioms GeoLean.Language.V1.Parser.parseHostBytes_result_sound",
+        "#print axioms expanded_claim",
+        "end GeoLean.OriginalParserResultAudit"
+      ]
+    },
+    "remaining_premises": {
+      "scope": "The theorem assumes successful checked parsing for the bounded native grammar. The audit covers the selected development source and host projection. Full grammar completeness, edition admission, locked name and import resolution, formatting and diagnostic coverage, DF01, SCL-113 and scientific authority require separate results.",
+      "candidate_binding": "Open. SciCert PP02 must supply the exact selected original UTF-8 scientist-authored source, native host AST and span evidence, edition, parser limits and locked imports under PROOF-REQUEST-W39-LANG01 and W39-LANG01-PUBLISH-INPUTS. Bind the installed candidate and exact roles, verify compatible W06/W07 handoffs, and replay those originals before releasing GEOLEAN-IN-W39-LANG01 input."
+    }
   }
 }
