@@ -30,10 +30,7 @@ private def checkAttachment (container : Value) (listName name digest : String)
   let size ← natural? length (← field? item "bytes")
   guard (size = length)
 
-/-- The three SHA-256 arguments are supplied by measuring the original
-buffers. Lean checks their exact associations and the attachment sizes. -/
-def checkSources (pins : SourcePins) (protocol context : Value)
-    (chronology fossils : List UInt8) : Option Unit := do
+private def checkContextProtocol (protocolDigest : String) (protocol context : Value) : Option Unit := do
   let protocolFields ← objectFields protocol
   let contextFields ← objectFields context
   let published ← object? ["identity", "source_sha256"] (← field? contextFields "protocol")
@@ -41,7 +38,14 @@ def checkSources (pins : SourcePins) (protocol context : Value)
   literal? "scicert-canonical-json-sha256-domain" (← field? declared "algorithm")
   let .string declaredDigest ← field? declared "digest" | none
   literal? declaredDigest (← field? published "identity")
-  literal? pins.protocol (← field? published "source_sha256")
+  literal? protocolDigest (← field? published "source_sha256")
+
+/-- The three SHA-256 arguments are supplied by measuring the original
+buffers. Lean checks their exact associations and the attachment sizes. -/
+def checkSources (pins : SourcePins) (protocol context : Value)
+    (chronology fossils : List UInt8) : Option Unit := do
+  checkContextProtocol pins.protocol protocol context
+  let contextFields ← objectFields context
   checkAttachment protocol "inputs" "chronology" pins.chronology chronology.length
   checkAttachment protocol "inputs" "fossil-counts" pins.fossils fossils.length
   checkAttachment (← field? contextFields "source") "attachments" "chronology" pins.chronology
@@ -53,6 +57,17 @@ def checkAffineSources (protocol : Value) (sourceDigest readingsDigest : String)
     (source readings : List UInt8) : Option Unit := do
   checkAttachment protocol "inputs" "affine-source" sourceDigest source.length "application/json"
   checkAttachment protocol "inputs" "affine-observations" readingsDigest readings.length
+
+/-- Check the same measured affine files in both the frozen protocol and
+the scientific context before interpreting their model-clock records. -/
+def checkAffineContextSources (protocolDigest sourceDigest readingsDigest : String)
+    (protocol context : Value) (source readings : List UInt8) : Option Unit := do
+  checkContextProtocol protocolDigest protocol context
+  checkAffineSources protocol sourceDigest readingsDigest source readings
+  let fields ← objectFields context
+  let manifest ← field? fields "source"
+  checkAttachment manifest "attachments" "affine-source" sourceDigest source.length "application/json"
+  checkAttachment manifest "attachments" "affine-observations" readingsDigest readings.length
 
 /-- Select the conditional publication with only the frozen observation
 uncertainties. Other uncertainty models require their own proof. -/

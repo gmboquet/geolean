@@ -1183,6 +1183,15 @@ formal consumers and preserve original theorem statements and provenance.
   Replay the archived weights (1, 0) and (0, 1/2), and reject a request
   that changes only the second component on the second cell. Keep
   coordinate and field units and installed study binding open.
+- `GL-W38-E2E01-CHANGE-27` depends on CHANGE-24 and CHANGE-26.
+  Reopen the original affine source, protocol, scientific context and
+  readout CSV. Check the protocol and context attachments, the selected
+  model and target identities, the dimensionless output declaration, and
+  the exact two-channel readout values and partitions at all four
+  model times. Prove every retained time is on the source horizon.
+  Reject substitutions for the output unit, model clock and one readout.
+  Physical-time calibration, the FEM field units and installed binding
+  remain open.
 - `GL-W38-LANG01-SCOPE` selects typed quantity comparison under
   the existing optional frame, coordinate, and temporal context. Start
   with the existing GeoLean typed IR and preserve its pure checking path.

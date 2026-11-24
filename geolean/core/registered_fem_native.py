@@ -22,6 +22,11 @@ _INPUT_AUDITS = (
 )
 
 
+def producer_source_digest(source, limits=None):
+    identity = {"format": "scicert-e2e-producer-source/0.1", "source": source}
+    return raw_digest(_SCICERT_DOMAIN + canonical(identity, limits))
+
+
 def _verify_custody(numerical, request, registration, affine, history, limits):
     report, request_doc, source, original = (decode(raw, limits) for raw in (numerical, request, affine, history))
     require(all(type(d) is dict for d in (report, request_doc, source, original)), "REGISTERED_SOURCE_DOCUMENTS")
@@ -37,10 +42,9 @@ def _verify_custody(numerical, request, registration, affine, history, limits):
             and identities.get("request_sha256") == raw_digest(canonical(request_doc, limits))
             and identities.get("solver_witness_sha256") == raw_digest(canonical(report.get("solver_witness"), limits)),
             "REGISTERED_FEM_RECORD_CUSTODY")
-    source_identity = {"format": "scicert-e2e-producer-source/0.1", "source": source}
     history_identity = {"format": "scicert-forced-multirate-history-identity/0.1",
                         "history": {key: value for key, value in original.items() if key != "history_digest"}}
-    require(producer.get("source_digest") == raw_digest(_SCICERT_DOMAIN + canonical(source_identity, limits)),
+    require(producer.get("source_digest") == producer_source_digest(source, limits),
             "REGISTERED_PRODUCER_SOURCE_CUSTODY")
     require(original.get("history_digest") == raw_digest(_SCICERT_DOMAIN + canonical(history_identity, limits)),
             "REGISTERED_TRAJECTORY_CUSTODY")

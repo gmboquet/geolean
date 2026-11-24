@@ -127,7 +127,10 @@ Lake project. It measures the original affine observations against the
 frozen protocol, reconstructs the two age intervals and four history-mode
 pairs, and checks the retrospective nominal normalizer against the
 count-product enclosure. It also proves that the full count table cannot
-be used as the fitted roster.
+be used as the fitted roster. The same run checks the original dimensionless
+affine target, the four points on the model clock, and both readout channels
+at each point. It rejects a different output dimension, a BP calendar label
+in place of the model clock, and a changed readout under the same identities.
 
 ```sh
 python3 tools/replay_e2e_affine_modes.py --destination /path/to/new/affine-replay
