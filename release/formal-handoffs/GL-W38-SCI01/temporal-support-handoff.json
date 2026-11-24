@@ -1,0 +1,1007 @@
+{
+  "actual_replay_outcome": {
+    "negative": {
+      "observed": {
+        "archive_control": "An unselected side of the original contact hiatus is refused.",
+        "nominal_control": {
+          "changed": "1951/1",
+          "changed_field": "target.axis.epoch_offset",
+          "changed_request_sha256": "sha256:033b2990c9785f7337cb3c0845187510a2408c911ccb28ee8c9f7ecce5ae94eb",
+          "original": "1950/1",
+          "original_request_sha256": "sha256:5f4660313ad04af93a128ca4e87a3a4bcbd70fee062b1a731bb67c8731992e48",
+          "result": "Return none while the original destination axis and expected converted support stay fixed."
+        },
+        "other_temporal_controls": [
+          "Refuse a changed converted endpoint or a nominal age relabeled as physical time.",
+          "Refuse a foreign averaging loss contract and a collapsed averaged window.",
+          "Refuse foreign point, loss or window selections, and prove the claimed bound of 1 inadmissible."
+        ],
+        "positive_fixture": {
+          "path": "release/formal-handoffs/GL-W38-SCI01/local-temporal-support-positive-fixture.json",
+          "sha256": "sha256:10e9fe1bd4d2cda0e92b4495b0bea3d530c9963ed47a2a9f8258810f3f930089"
+        },
+        "positive_replay": {
+          "path": "release/formal-handoffs/GL-W38-SCI01/local-temporal-support-positive-replay.json",
+          "sha256": "sha256:746364ec3f8485749bbe2b5672d31fac903e7ae3917029d4c55f928966968e90"
+        },
+        "timed_frame_controls": "Changing the clock identity or the source frame each yields none at coordinate 1."
+      },
+      "record": {
+        "path": "release/formal-handoffs/GL-W38-SCI01/local-temporal-support-negative-replay.json",
+        "revision": "35fac4563caa2d78e1c36df72577af9ca02a8610",
+        "sha256": "sha256:844a1a0b406246f89d3443a70ebd198f296064a59be25c7904e19000b3cbd045"
+      }
+    },
+    "positive": {
+      "observed": {
+        "archive_samples": {
+          "hiatus_depth_2_deeper": [
+            18,
+            2
+          ],
+          "hiatus_depth_2_shallower": [
+            14,
+            1
+          ],
+          "interior_depth_1_affine_age": [
+            12,
+            1
+          ]
+        },
+        "canonical_real_support": [
+          1850,
+          1900
+        ],
+        "canonical_uncertainty_atoms": [
+          {
+            "calendar_year": 1850,
+            "mass": "1/2"
+          },
+          {
+            "calendar_year": 1900,
+            "mass": "1/2"
+          }
+        ],
+        "conditional_mean": {
+          "difference": -2,
+          "loss_bound": 2,
+          "mean": 7,
+          "point": 9
+        },
+        "independent_expectation": "Reverse and subtract the BP endpoints from 1950. The closed interval has duration 50 years. The averaging fixture field is 7 except at calendar year 1900, where its instantaneous reading is 9. Its mean is 7 and the absolute point-to-mean difference is 2.",
+        "nominal_request": {
+          "converted": {
+            "axis": {
+              "canonical_meaning": "years-CE/v1",
+              "convention_id": "ce",
+              "direction": "forward",
+              "epoch_offset": "0/1",
+              "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "unit": "year"
+            },
+            "dimension": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "id": "event-age",
+            "kind": "nominal-age",
+            "operator": null,
+            "scale": "1/1",
+            "support": {
+              "lower": "1850/1",
+              "upper": "1900/1"
+            }
+          },
+          "destination": {
+            "canonical_meaning": "years-CE/v1",
+            "convention_id": "ce",
+            "direction": "forward",
+            "epoch_offset": "0/1",
+            "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "unit": "year"
+          },
+          "format": "scicert-temporal-target-conversion/0.1",
+          "target": {
+            "axis": {
+              "canonical_meaning": "years-CE/v1",
+              "convention_id": "bp-1950",
+              "direction": "reverse",
+              "epoch_offset": "1950/1",
+              "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "unit": "year"
+            },
+            "dimension": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "id": "event-age",
+            "kind": "nominal-age",
+            "operator": null,
+            "scale": "1/1",
+            "support": {
+              "lower": "50/1",
+              "upper": "100/1"
+            }
+          }
+        },
+        "nominal_request_sha256": "sha256:5f4660313ad04af93a128ca4e87a3a4bcbd70fee062b1a731bb67c8731992e48",
+        "timed_frame": "The original clock and frames select the identity at coordinate 0 and a distinct coordinate cycle at 1."
+      },
+      "record": {
+        "path": "release/formal-handoffs/GL-W38-SCI01/local-temporal-support-positive-replay.json",
+        "revision": "f7784a49251a226224ccae4b070193f6bce53a3c",
+        "sha256": "sha256:746364ec3f8485749bbe2b5672d31fac903e7ae3917029d4c55f928966968e90"
+      }
+    }
+  },
+  "compiler_import_environment_and_object_identity": {
+    "audit_diagnostics_sha256": "sha256:447516251139054b8af77cb33e397915cd1ea26938f8bfe00c62ea332dfa7927",
+    "audit_object_sha256": "sha256:372bd95934e5c4eeec585fbce8410b477e8cebbf3f2951c33423abd5480d4cd4",
+    "bundle_inventory_verification": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    },
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiled_method_objects_sha256": {
+      "GeoLean.General.ScientificTypes": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+      "GeoLean.General.TemporalAverageSource": "sha256:a837081dbdb22f7ecbae3321b551259ef16afce79f5ff70249728bccbef77449",
+      "GeoLean.General.TemporalTargetSource": "sha256:f7ac3a02ca81e359afae3901f3636d17bdbd0ebbaea3ae620929a4d080c2b543",
+      "GeoLean.Validation.DatedControlHorizonSource": "sha256:7646f91ee56fd4e38a44c2dde83d02bf1dc23daf0a93be42a2eb24acfbb0768c"
+    },
+    "compiler_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "retained_proof_objects_rechecked": true
+  },
+  "consumer_task": "GEOLEAN-IN-W38-SCI01",
+  "depends_on": [
+    "GL-W38-SCI01-AUDIT",
+    "GL-W04-A01-HANDOFF"
+  ],
+  "exact_proposition_and_remaining_premises": {
+    "conditional_premise": null,
+    "consumer_obligations": [
+      "Verifier-selected originals and canonical identity resolution for the installed candidate.",
+      "Actual geological chronology and calibrated field interpretation for the selected case.",
+      "Independent approval and actual window loss evidence for the chosen field and averaging operator."
+    ],
+    "statement": "The admitted original temporal conversion bytes retain their exact grammar and admissibility. The source and converted targets have equal real support, kind and declared observation operator. Under the selected axes, both routes transport the supplied real measure to the same canonical law."
+  },
+  "fixture_and_command": {
+    "build": "lake build +GeoLean.General.TemporalTargetSource +GeoLean.General.TemporalAverageSource +GeoLean.Validation.DatedControlHorizonSource +GeoLean.General.ScientificTypes",
+    "execution_scope": "GeoLean producer development replay over exact archived formal candidate and original proof fixtures.",
+    "generated_statement_audit": "lake env lean -j 1 --tstack=65536 --root=AUDIT_DIR -o AUDIT_DIR/TemporalSupportAudit.olean AUDIT_DIR/TemporalSupportAudit.lean",
+    "replay_inputs": {
+      "negative": {
+        "ChronologyArchiveSampling": {
+          "command": "lake env lean -j 1 --tstack=65536 --root=PROJECT -o OUTPUT/ChronologyArchiveSampling.olean tests/lean/accept/ChronologyArchiveSampling.lean",
+          "diagnostics_sha256": "sha256:30ba1c2393a93e6acda668ea42b24ff7ffb5db340b48081b0c21a4ec598360f1",
+          "named_axioms": {
+            "GeoLean.ChronologyArchiveSamplingFixture.original_hiatus_requires_explicit_side": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            }
+          },
+          "object_sha256": "sha256:4e5f82753766fc98e5aada323a8df94ccb9cde6943730a53c86d22a5de7136ff",
+          "proof": {
+            "path": "tests/lean/accept/ChronologyArchiveSampling.lean",
+            "sha256": "sha256:e81ef60d480135dbd19de559808d7e3dc32a2af95ddecfea4f40f810e7d19bb8"
+          }
+        },
+        "TemporalTargetSource": {
+          "command": "lake env lean -j 1 --tstack=65536 --root=PROJECT -o OUTPUT/TemporalTargetSource.olean tests/lean/accept/TemporalTargetSource.lean",
+          "diagnostics_sha256": "sha256:ea3a36d5cfd11571d7b1dc0c599af155b127fa2bef3748e150590330b66f8163",
+          "named_axioms": {
+            "GeoLean.TemporalTargetSourceFixture.changed_averaging_loss_refused": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.TemporalTargetSourceFixture.changed_converted_endpoint_refused": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.TemporalTargetSourceFixture.changed_converted_kind_refused": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.TemporalTargetSourceFixture.changed_original_epoch_refused": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.TemporalTargetSourceFixture.collapsed_averaged_window_refused": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.TemporalTargetSourceFixture.false_loss_bound_refused_even_with_approval": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.TemporalTargetSourceFixture.original_average_refuses_foreign_loss_selection": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.TemporalTargetSourceFixture.original_average_refuses_foreign_point_identity": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.TemporalTargetSourceFixture.original_average_refuses_foreign_window_selection": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            }
+          },
+          "object_sha256": "sha256:68c7faa5034f9da59c71ca918129c295dd855a4ed20f7b134b978028fc5ffba6",
+          "proof": {
+            "path": "tests/lean/accept/TemporalTargetSource.lean",
+            "sha256": "sha256:a47cf4c4f1b9bb3691851bfccf135643adea9c60038cfcc23521f60a4193b6cf"
+          }
+        },
+        "TimedFrameTransform": {
+          "command": "lake env lean -j 1 --tstack=65536 --root=PROJECT -o OUTPUT/TimedFrameTransform.olean tests/lean/accept/TimedFrameTransform.lean",
+          "diagnostics_sha256": "sha256:959d8183f184dcb0e37db61b6b91da44c4db10a75101047deb3f45fd72fc1010",
+          "named_axioms": {
+            "GeoLean.TimedFrameTransformFixture.changed_original_clock_refused": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.TimedFrameTransformFixture.changed_original_frame_refused": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            }
+          },
+          "object_sha256": "sha256:4ee7766fbff9b0be9f88f83b9f19fa0293ffd75fccad942505d91450acc76b74",
+          "proof": {
+            "path": "tests/lean/accept/TimedFrameTransform.lean",
+            "sha256": "sha256:410e7a948509ea8a715b1e4320bffe4f7ee0978285ae526794da1f3ff355473d"
+          }
+        }
+      },
+      "positive": {
+        "ChronologyArchiveSampling": {
+          "command": "lake env lean -j 1 --tstack=65536 --root=PROJECT -o OUTPUT/ChronologyArchiveSampling.olean tests/lean/accept/ChronologyArchiveSampling.lean",
+          "diagnostics_sha256": "sha256:30ba1c2393a93e6acda668ea42b24ff7ffb5db340b48081b0c21a4ec598360f1",
+          "named_axioms": {
+            "GeoLean.ChronologyArchiveSamplingFixture.original_hiatus_sides_retain_distinct_ages": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.ChronologyArchiveSamplingFixture.original_interior_sample_has_exact_affine_age": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            }
+          },
+          "object_sha256": "sha256:4e5f82753766fc98e5aada323a8df94ccb9cde6943730a53c86d22a5de7136ff",
+          "proof": {
+            "path": "tests/lean/accept/ChronologyArchiveSampling.lean",
+            "sha256": "sha256:e81ef60d480135dbd19de559808d7e3dc32a2af95ddecfea4f40f810e7d19bb8"
+          }
+        },
+        "TemporalTargetSource": {
+          "command": "lake env lean -j 1 --tstack=65536 --root=PROJECT -o OUTPUT/TemporalTargetSource.olean tests/lean/accept/TemporalTargetSource.lean",
+          "diagnostics_sha256": "sha256:ea3a36d5cfd11571d7b1dc0c599af155b127fa2bef3748e150590330b66f8163",
+          "named_axioms": {
+            "GeoLean.TemporalTargetSourceFixture.accepted_original_temporal_support": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.TemporalTargetSourceFixture.actual_uniform_window_mean_preserved": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.TemporalTargetSourceFixture.exact_original_point_and_window_selected": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.TemporalTargetSourceFixture.original_conversions_preserve_approval_and_loss": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.TemporalTargetSourceFixture.original_packet_preserves_real_two_point_law": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.TemporalTargetSourceFixture.original_point_and_average_have_distinct_values": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.TemporalTargetSourceFixture.original_uncertainty_atoms_are_exact": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.TemporalTargetSourceFixture.original_window_preserves_approved_loss_bound": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            }
+          },
+          "object_sha256": "sha256:68c7faa5034f9da59c71ca918129c295dd855a4ed20f7b134b978028fc5ffba6",
+          "proof": {
+            "path": "tests/lean/accept/TemporalTargetSource.lean",
+            "sha256": "sha256:a47cf4c4f1b9bb3691851bfccf135643adea9c60038cfcc23521f60a4193b6cf"
+          }
+        },
+        "TimedFrameTransform": {
+          "command": "lake env lean -j 1 --tstack=65536 --root=PROJECT -o OUTPUT/TimedFrameTransform.olean tests/lean/accept/TimedFrameTransform.lean",
+          "diagnostics_sha256": "sha256:959d8183f184dcb0e37db61b6b91da44c4db10a75101047deb3f45fd72fc1010",
+          "named_axioms": {
+            "GeoLean.TimedFrameTransformFixture.exact_original_time_selects_identity": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.TimedFrameTransformFixture.next_original_map_moves_the_first_basis_point": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            },
+            "GeoLean.TimedFrameTransformFixture.next_original_time_selects_cycle": {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "passed": true,
+              "printed": true
+            }
+          },
+          "object_sha256": "sha256:4ee7766fbff9b0be9f88f83b9f19fa0293ffd75fccad942505d91450acc76b74",
+          "proof": {
+            "path": "tests/lean/accept/TimedFrameTransform.lean",
+            "sha256": "sha256:410e7a948509ea8a715b1e4320bffe4f7ee0978285ae526794da1f3ff355473d"
+          }
+        }
+      }
+    }
+  },
+  "format": "geolean-w38-temporal-support-handoff/1",
+  "geolean_source_revision_and_proof_input": {
+    "formal_audit_record": {
+      "path": "release/formal-handoffs/GL-W38-SCI01/local-temporal-support-audit.json",
+      "revision": "f8996d47a1257d4799fc8c8a6dfb7973e156180e",
+      "sha256": "sha256:88026373c7c63ef1d67a14d8ff26aca22e27cee61425f4f65881f431af2e9d92"
+    },
+    "readiness_record": {
+      "path": "release/formal-handoffs/GL-W38-SCI01/local-temporal-support-readiness.json",
+      "revision": "71ec97aa7a66031a4003031d98ff673c12dfe45c",
+      "sha256": "sha256:022e27fa279d366ede2e9b9862f3e3d690ddcd0f8d5b66db59c53c9cc9c232ab"
+    },
+    "revision": "98b65606ab69cf7fbbff05d351921218925ed0e2",
+    "source_and_input_sha256": {
+      "lake-manifest.json": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "lakefile.toml": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12",
+      "lean-toolchain": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+      "lean/GeoLean/General/ScientificTypes.lean": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9",
+      "lean/GeoLean/General/TemporalAverageSource.lean": "sha256:fd2333347b926ddb0b8531e67625b19dd79beae6cc3d94c47a11470d936b2ea3",
+      "lean/GeoLean/General/TemporalTargetSource.lean": "sha256:77bd57b03c7ea257663fbd476a406e48ecb596eb8fc3905db2108910b1d7b5cc",
+      "lean/GeoLean/Validation/DatedControlHorizonSource.lean": "sha256:9fde0e162fe7e15a83d11f511835a4412ccdc0555fb0e22f209e000aa97e017c",
+      "tests/lean/accept/ChronologyArchiveSampling.lean": "sha256:e81ef60d480135dbd19de559808d7e3dc32a2af95ddecfea4f40f810e7d19bb8",
+      "tests/lean/accept/TemporalTargetSource.lean": "sha256:a47cf4c4f1b9bb3691851bfccf135643adea9c60038cfcc23521f60a4193b6cf",
+      "tests/lean/accept/TimedFrameTransform.lean": "sha256:410e7a948509ea8a715b1e4320bffe4f7ee0978285ae526794da1f3ff355473d"
+    },
+    "verifier_generated_proof_source": {
+      "sha256": "sha256:671d406bd0dedc39e99fdcf6cf868719b4e5f53c9f44af96409bc525231cd30e",
+      "source": "import GeoLean.General.TemporalAverageSource\nimport GeoLean.Validation.DatedControlHorizonSource\nimport GeoLean.General.ScientificTypes\n\nnamespace GeoLean.TemporalSupportAudit\nopen GeoLean.Wire\nopen GeoLean.General.TemporalTargetSource\nopen MeasureTheory\n\ntheorem admitted_support_kind_operator_and_law\n    {bytes : List UInt8} {limits : Limits} {packet : Packet}\n    (accepted : decodeBytes decodeValidPacket bytes limits = some packet) (law : Measure ℝ) :\n    (∃ value, Grammar.ByteDocument bytes value ∧ Grammar.Admissible limits bytes value ∧\n      decodeValidPacket value = some packet) ∧\n    (packet.target.realSupport = packet.converted.realSupport ∧\n      packet.target.kind = packet.converted.kind ∧ packet.target.operator = packet.converted.operator) ∧\n    (∃ sourceAxis, packet.target.axis = some sourceAxis ∧\n      packet.converted.axis = some packet.destination ∧\n      packet.target.realSupport = packet.converted.realSupport ∧\n      Measure.map packet.destination.toCanonicalReal\n        (Measure.map (sourceAxis.convertReal packet.destination) law) =\n          Measure.map sourceAxis.toCanonicalReal law) :=\n  ⟨Fields.decodeBytes_sound accepted, decodeBytes_realSupport_exact accepted,\n    decodeBytes_temporal_law_exact accepted law⟩\n\n#print axioms admitted_support_kind_operator_and_law\n#print axioms decodeBytes_admittedUniformMean_exact\n#print axioms checkOriginalAverage_uniformMean\n#print axioms convertedUniformMeanEvidence\n#print axioms GeoLean.Statistics.ChronologyOriginals.selected_archive_profile_chronology\n#print axioms GeoLean.General.TimedFrameTransform.checkAt_exact\nend GeoLean.TemporalSupportAudit\n"
+    }
+  },
+  "input_and_request_identity": {
+    "audited_fixture_inputs": {
+      "average": {
+        "path": "tests/fixtures/temporal_average/average.json",
+        "sha256": "sha256:f609b7396c63a10c3f81d57b1d930e49c975ef11d61030ee0e117c81c01be48c"
+      },
+      "average-conversion": {
+        "path": "tests/fixtures/temporal_average/average-conversion.json",
+        "sha256": "sha256:3fcd1b012a4e4b24e5e62f81b5d2e07e0c5554ce5a5c99437ab643d9f4024adf"
+      },
+      "foreign-domain": {
+        "path": "tests/fixtures/temporal_average/foreign-domain.json",
+        "sha256": "sha256:7094dfc8c46afe37133860bb1436308b0a36106e0913e0986699feeb458c32e0"
+      },
+      "foreign-loss": {
+        "path": "tests/fixtures/temporal_average/foreign-loss.json",
+        "sha256": "sha256:2d2acc043eba00aeb283cab25ef2a6564a6762427bdadb3b40040ab077464aa9"
+      },
+      "foreign-window": {
+        "path": "tests/fixtures/temporal_average/foreign-window.json",
+        "sha256": "sha256:70f38d7a8900aa2729977844c153da466dc8c2bc4c1ab0637bb7126bf8e06d1b"
+      },
+      "instant": {
+        "path": "tests/fixtures/temporal_average/instant.json",
+        "sha256": "sha256:d6721f58a513bdabe77892cdefa4b42706b7c3474cc6bce32969ced509c8463b"
+      },
+      "instant-conversion": {
+        "path": "tests/fixtures/temporal_average/instant-conversion.json",
+        "sha256": "sha256:a51b9eb857d5acf86f251b0ad715f6bb5c4702c703cc1ec391daffdeb23b95ca"
+      }
+    },
+    "replayed_adverse": {
+      "archive_control": "An unselected side of the original contact hiatus is refused.",
+      "nominal_control": {
+        "changed": "1951/1",
+        "changed_field": "target.axis.epoch_offset",
+        "changed_request_sha256": "sha256:033b2990c9785f7337cb3c0845187510a2408c911ccb28ee8c9f7ecce5ae94eb",
+        "original": "1950/1",
+        "original_request_sha256": "sha256:5f4660313ad04af93a128ca4e87a3a4bcbd70fee062b1a731bb67c8731992e48",
+        "result": "Return none while the original destination axis and expected converted support stay fixed."
+      },
+      "other_temporal_controls": [
+        "Refuse a changed converted endpoint or a nominal age relabeled as physical time.",
+        "Refuse a foreign averaging loss contract and a collapsed averaged window.",
+        "Refuse foreign point, loss or window selections, and prove the claimed bound of 1 inadmissible."
+      ],
+      "positive_fixture": {
+        "path": "release/formal-handoffs/GL-W38-SCI01/local-temporal-support-positive-fixture.json",
+        "sha256": "sha256:10e9fe1bd4d2cda0e92b4495b0bea3d530c9963ed47a2a9f8258810f3f930089"
+      },
+      "positive_replay": {
+        "path": "release/formal-handoffs/GL-W38-SCI01/local-temporal-support-positive-replay.json",
+        "sha256": "sha256:746364ec3f8485749bbe2b5672d31fac903e7ae3917029d4c55f928966968e90"
+      },
+      "timed_frame_controls": "Changing the clock identity or the source frame each yields none at coordinate 1."
+    },
+    "replayed_positive": {
+      "archive_samples": {
+        "hiatus_depth_2_deeper": [
+          18,
+          2
+        ],
+        "hiatus_depth_2_shallower": [
+          14,
+          1
+        ],
+        "interior_depth_1_affine_age": [
+          12,
+          1
+        ]
+      },
+      "canonical_real_support": [
+        1850,
+        1900
+      ],
+      "canonical_uncertainty_atoms": [
+        {
+          "calendar_year": 1850,
+          "mass": "1/2"
+        },
+        {
+          "calendar_year": 1900,
+          "mass": "1/2"
+        }
+      ],
+      "conditional_mean": {
+        "difference": -2,
+        "loss_bound": 2,
+        "mean": 7,
+        "point": 9
+      },
+      "independent_expectation": "Reverse and subtract the BP endpoints from 1950. The closed interval has duration 50 years. The averaging fixture field is 7 except at calendar year 1900, where its instantaneous reading is 9. Its mean is 7 and the absolute point-to-mean difference is 2.",
+      "nominal_request": {
+        "converted": {
+          "axis": {
+            "canonical_meaning": "years-CE/v1",
+            "convention_id": "ce",
+            "direction": "forward",
+            "epoch_offset": "0/1",
+            "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "unit": "year"
+          },
+          "dimension": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "id": "event-age",
+          "kind": "nominal-age",
+          "operator": null,
+          "scale": "1/1",
+          "support": {
+            "lower": "1850/1",
+            "upper": "1900/1"
+          }
+        },
+        "destination": {
+          "canonical_meaning": "years-CE/v1",
+          "convention_id": "ce",
+          "direction": "forward",
+          "epoch_offset": "0/1",
+          "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "unit": "year"
+        },
+        "format": "scicert-temporal-target-conversion/0.1",
+        "target": {
+          "axis": {
+            "canonical_meaning": "years-CE/v1",
+            "convention_id": "bp-1950",
+            "direction": "reverse",
+            "epoch_offset": "1950/1",
+            "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "unit": "year"
+          },
+          "dimension": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "id": "event-age",
+          "kind": "nominal-age",
+          "operator": null,
+          "scale": "1/1",
+          "support": {
+            "lower": "50/1",
+            "upper": "100/1"
+          }
+        }
+      },
+      "nominal_request_sha256": "sha256:5f4660313ad04af93a128ca4e87a3a4bcbd70fee062b1a731bb67c8731992e48",
+      "timed_frame": "The original clock and frames select the identity at coordinate 0 and a distinct coordinate cycle at 1."
+    }
+  },
+  "known_limits": [
+    "The mean and point difference is conditional on the approved uniform averaging map, the supplied field and the stated loss evidence.",
+    "The archive depth and rigid frame fixtures use their exact declared origins, parameter support and clocks.",
+    "This formal publication binds the archived checked inputs and GeoLean proof candidate. The consumer is responsible for a fresh replay on the independently selected installed candidate and all field approvals."
+  ],
+  "named_axiom_audit": {
+    "fixture_replays": {
+      "GeoLean.ChronologyArchiveSamplingFixture.original_hiatus_requires_explicit_side": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ChronologyArchiveSamplingFixture.original_hiatus_sides_retain_distinct_ages": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.ChronologyArchiveSamplingFixture.original_interior_sample_has_exact_affine_age": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.accepted_original_temporal_support": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.actual_uniform_window_mean_preserved": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.changed_averaging_loss_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.changed_converted_endpoint_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.changed_converted_kind_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.changed_original_epoch_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.collapsed_averaged_window_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.exact_original_point_and_window_selected": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.false_loss_bound_refused_even_with_approval": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.original_average_refuses_foreign_loss_selection": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.original_average_refuses_foreign_point_identity": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.original_average_refuses_foreign_window_selection": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.original_conversions_preserve_approval_and_loss": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.original_packet_preserves_real_two_point_law": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.original_point_and_average_have_distinct_values": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.original_uncertainty_atoms_are_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalTargetSourceFixture.original_window_preserves_approved_loss_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TimedFrameTransformFixture.changed_original_clock_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TimedFrameTransformFixture.changed_original_frame_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TimedFrameTransformFixture.exact_original_time_selects_identity": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TimedFrameTransformFixture.next_original_map_moves_the_first_basis_point": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TimedFrameTransformFixture.next_original_time_selects_cycle": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "formal_statement": {
+      "GeoLean.General.TemporalTargetSource.checkOriginalAverage_uniformMean": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.convertedUniformMeanEvidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TemporalTargetSource.decodeBytes_admittedUniformMean_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.TimedFrameTransform.checkAt_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Statistics.ChronologyOriginals.selected_archive_profile_chronology": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.TemporalSupportAudit.admitted_support_kind_operator_and_law": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "requirement_or_profile": {
+    "check": "W38-SCI01",
+    "formal_scope": "Interpret exact admitted affine axes as invertible maps on actual real coordinates. Prove the exact source and destination support images agree under conversion.",
+    "manifest": {
+      "path": "provenance/scicert-formal-task-handoffs.json",
+      "revision": "9fe156845ba3aef4335b8bb73eda83a6a62e4b53",
+      "sha256": "sha256:48c9388bcf43f5986c791b6142296932a42b3dcbf450fa2fe8f57cf4300d4a2e"
+    },
+    "requirement": "Extend the existing scientific context with physical time, age/depth and deposition-event distinctions, calendar/BP reference epochs and orientation, uncertain chronology, spatial support, evolving frames/paleogeography, averaging windows and trajectory/statistical/event targets. A unit or coordinate conversion preserves the actual target and uncertainty; a temporal average, archive observation or reduced model requires an explicit map and loss contract.",
+    "requirement_record": {
+      "path": "provenance/scicert-plan/release/work-items.json",
+      "revision": "944afe4f6b00b1f1b5e901461353add0f1a34399",
+      "sha256": "sha256:62c59ac1bb1393c4a88ec29a2ef56cb65605a54496230e4b11f1a0b0f9a31850"
+    }
+  },
+  "task": "GL-W38-SCI01-HANDOFF",
+  "upstream_handoffs": [
+    {
+      "bundle_manifest_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+      "evidence": {
+        "path": "release/formal-handoffs/GL-W04-A01/typed-symbol-handoff.json",
+        "revision": "c6cd97e7caee5926a4c7cdc4b1ecdad20c2dd20e",
+        "sha256": "sha256:e9514be68e477eeb487fa6fc9ecbf984314d157e8aaae9946252aea78ea8e85f"
+      },
+      "formal_proof_candidate": "d38dab9eef34f09542d71dd7f8966c223ae5d4d6",
+      "matching_imports_sha256": {
+        "GeoLean/General/ScientificTypes": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+        "GeoLean/Wire/Scientific/Claims/ClaimCompleteness": "sha256:e4458dc4d6a0634ed3fabc7c120ebd00718f82217e54c55e20e0404cabf5b9de",
+        "GeoLean/Wire/Scientific/Claims/ClaimContexts": "sha256:6ca89115d3655252f78ef2d96169e6cea858dfcd22049805c8ceed759cfd14f3",
+        "GeoLean/Wire/Scientific/Claims/ClaimSyntax": "sha256:588c43606ae9235ea510674fc2d3829821d795d8eba47bcc756e7986004dd251",
+        "GeoLean/Wire/Scientific/Claims/ClaimTerms": "sha256:eb9d2f3ad352422130f420430a15cfbb85498153387ab5ce5e25a5d629bd3163",
+        "GeoLean/Wire/Scientific/Claims/CoreAtoms": "sha256:740c73d71eaecd7dc6f1babc7833116f92071399cead7a2c0d05dfbc10d8b90d",
+        "GeoLean/Wire/Scientific/Claims/PropositionElaboration": "sha256:4de99ad3e20bb9d4133d4ec56ead3e249e2e9334f1bb931fe7a051335cbf65fb",
+        "GeoLean/Wire/Scientific/TermWire": "sha256:49c96d3dac369d33bc894d9662c5f9a1e13dfcf8d807442aa889ea5deaaaf4b1",
+        "GeoLean/Wire/Scientific/Terms": "sha256:a735beb40477067d017783c9b63964df93c8b5b3d3c57bc18af1952a0951ca69"
+      },
+      "measured_compatible_objects_reported_by_audit": [],
+      "other_upstream_objects": [],
+      "task": "GL-W04-A01-HANDOFF"
+    }
+  ]
+}
