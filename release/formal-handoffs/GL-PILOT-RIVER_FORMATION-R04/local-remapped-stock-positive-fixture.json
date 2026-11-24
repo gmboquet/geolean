@@ -1,0 +1,124 @@
+{
+  "expected": {
+    "accepted": true,
+    "donor_roster": [
+      "old-west",
+      "old-east"
+    ],
+    "exact_report": {
+      "allReceiversWithinTolerance": false,
+      "combinedResidual": 0,
+      "combinedWithinTolerance": true,
+      "receivers": [
+        {
+          "added": 1,
+          "id": "new-west",
+          "measuredClosing": 11,
+          "residual": -1,
+          "retained": 11,
+          "withinTolerance": false
+        },
+        {
+          "added": 2,
+          "id": "new-east",
+          "measuredClosing": 7,
+          "residual": 1,
+          "retained": 4,
+          "withinTolerance": false
+        }
+      ]
+    },
+    "receiver_roster": [
+      "new-west",
+      "new-east"
+    ],
+    "stock_and_boundary_totals_kg": {
+      "added": 3,
+      "measuredClosing": 18,
+      "opening": 18,
+      "removed": 3
+    }
+  },
+  "format": "geolean-local-river-formation-r04-remapped-stock-positive-fixture/1",
+  "originals": {
+    "bytes": 2525,
+    "path": "tests/fixtures/river_formation_r04_remapped_stock/transition-v1.json",
+    "sha256": "sha256:5fe36887d7b412556b2d4b8ca4eba7bda9030fb68a08f2ca3afa6163574190fa"
+  },
+  "proof": {
+    "exit_code": 0,
+    "log": {
+      "artifact": "fixture-positive.log",
+      "bytes": 516,
+      "sha256": "sha256:bf68ecfa5523397cda8b2ff703055f7bace6b6ac21871031a89340ec65286762"
+    },
+    "named_axioms": {
+      "GeoLean.RemappedStockFixture.exact_changed_support_admitted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RemappedStockFixture.exact_combined_observed_boundaries": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.RemappedStockFixture.exact_receiver_credits_and_observed_discrepancies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "artifact": "RemappedStockFixture.olean",
+      "bytes": 140424,
+      "sha256": "sha256:c08e610cc210b0fc821af50f57fe9686a80d40cd47848790d43d6508a17d4f04"
+    }
+  },
+  "proof_fixture": {
+    "bytes": 3035,
+    "path": "tests/lean/support/river_formation_r04_remapped_stock/RemappedStockFixture.lean",
+    "sha256": "sha256:1e7bdc1e32a2a449ea95447b0a702275cbc8e0d7c77b423245bd74403028b2c2"
+  },
+  "role_pins": {
+    "allocationMasses": {
+      "bytes": 318,
+      "sha256": "sha256:4b2b7e8de9370db51eae5e53bb447dd1683e7e3771fe4cfe3d66ee2984f68503"
+    },
+    "donorStocks": {
+      "bytes": 176,
+      "sha256": "sha256:2d5577ddfd60c3b05ca7d89e78c9869da64d3d0fd9b4143515a625f88f05f887"
+    },
+    "event": {
+      "bytes": 145,
+      "sha256": "sha256:9e7798a481c842522eb59f0dc4e532e3a9c3cc535029e66a8c13f6ad5e433cbe"
+    },
+    "priorSupport": {
+      "bytes": 115,
+      "sha256": "sha256:92e8c3237f324d45a27814ce30e6ac4c4542488f6db005e584ce7a6d2401f04b"
+    },
+    "receiverObservation": {
+      "bytes": 255,
+      "sha256": "sha256:d8ad7c3d411aeee284832ef81b0b4588a28659f92976e24e6d8ee4d1ac96ea86"
+    },
+    "receiverSupport": {
+      "bytes": 115,
+      "sha256": "sha256:0fe6e9baa9e80c8e3e98f00489a87f0074ee8082a5522dff64f08d79062a7d77"
+    },
+    "report": {
+      "bytes": 941,
+      "sha256": "sha256:c879a51381258a30a279984d2ce46dc777711786847a9cb7fa9bccf557705d7e"
+    },
+    "routeRoster": {
+      "bytes": 253,
+      "sha256": "sha256:fbf885d4e449907f6b4a374d3698ed23c18aedc0d9bebb99d00ba388ff5205c4"
+    }
+  },
+  "scope": {
+    "bytes": 3037,
+    "path": "release/formal-handoffs/GL-PILOT-RIVER_FORMATION-R04/local-remapped-stock-scope.json",
+    "sha256": "sha256:41ea29863e111ed40a1ccdc9116746011eaaf1a11f869c3b97974a4ff823e418"
+  },
+  "scope_note": "All retained allocations respect the independently fixed route roster. The originally measured receiver records yield local residuals of opposite sign, both preserved despite a zero aggregate.",
+  "task": "GL-PILOT-RIVER_FORMATION-R04-FIXTURE-POSITIVE"
+}
