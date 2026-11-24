@@ -81,6 +81,33 @@ theorem checkpoint_replays_preserve_declared_charge {requestBytes firstReport se
   · rw [first.exact_receipts, second.exact_receipts, sameJournal]
   · rw [first.exact_charge, second.exact_charge, sameJournal]
 
+open FixedCampaign in
+/-- A protected original campaign keeps its registered partition and exposure
+scope. Repeating its decoded rows adds no sample or reward identity, and
+withdrawal still applies to the same registered sources. -/
+theorem protected_campaign_replay_retains_declared_credit {original limits campaign}
+    (accepted : replayProtected original limits = .ok campaign) (withdrawn : List String) :
+    ([campaign.header.fit, campaign.header.calibration, campaign.header.confirmation] : List String).Nodup ∧
+    ((∃ first ∈ campaign.rows, first.outcome.lineageSequence = campaign.header.firstFeedback) ∧
+      ∀ exposed ∈ campaign.rows, ∀ feedback ∈ campaign.rows,
+        exposed.exposure.sequence < feedback.outcome.lineageSequence) ∧
+    recordedSamples (campaign.rows ++ campaign.rows) = recordedSamples campaign.rows ∧
+    completedRewards campaign.header (campaign.rows ++ campaign.rows) withdrawn =
+      completedRewards campaign.header campaign.rows withdrawn ∧
+    (∀ row ∈ campaign.rows, row.outcome.status ≠ .completed →
+      row.outcome.reward ∉ completedRewards campaign.header (campaign.rows ++ campaign.rows) withdrawn) ∧
+    ∀ row ∈ campaign.rows, ∀ key ∈ row.creditInputs campaign.header, key ∈ withdrawn →
+      row.outcome.reward ∉ completedRewards campaign.header (campaign.rows ++ campaign.rows) withdrawn := by
+  have valid := (replay_sound (replayProtected_sound accepted).1).2
+  refine ⟨valid.2.1, protected_feedback_follows_every_exposure accepted,
+    replay_no_new_samples _, replay_no_new_credit _ _ _, ?_, ?_⟩
+  · intro row present incomplete
+    rw [replay_no_new_credit]
+    exact noncompleted_excludes_credit valid withdrawn present incomplete
+  · intro row present key input removed
+    rw [replay_no_new_credit]
+    exact withdrawn_excludes_credit valid withdrawn present input removed
+
 /-- Exact data retained for a mathematical report. Process chronology and origin
     are separate attestations, not fields that confer mathematical authority. -/
 structure Entry where
