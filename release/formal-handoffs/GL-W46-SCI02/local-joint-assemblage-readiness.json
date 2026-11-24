@@ -1,0 +1,1605 @@
+{
+  "build": {
+    "command": "\"$LAKE\" build +GeoLean.Validation.AssemblageObservationCoarsening +GeoLean.Validation.AssemblageSelectedOriginalStudyReport",
+    "expected_modules": [
+      "GeoLean.Validation.AssemblageObservationCoarsening",
+      "GeoLean.Validation.AssemblageSelectedOriginalStudyReport"
+    ]
+  },
+  "candidate": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "installed_runner": {
+      "path": "tools/replay_assemblage_study.py",
+      "revision": "cb89b67d7f628242a5881dcdc75e11b7e1d25170",
+      "sha256": "sha256:26b27234e2a45e14e636bb8f370080244026df2c4e6605355a5e1e36e59a742c"
+    },
+    "integrated_fixture": {
+      "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:5e862469cf2dc5ce8834ef4716f20fc6aaac9eb4c996c8b3f4a1f73c058d1c25"
+    },
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lean_toolchain": {
+      "path": "lean-toolchain",
+      "revision": "cb89b67d7f628242a5881dcdc75e11b7e1d25170",
+      "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    },
+    "original_study_fixture": {
+      "path": "tests/fixtures/assemblage_original_study.json",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:b3251b71e75320de4b5e77c32dfe681f601d0dd17c45d308f44ecc71b56bd8f2"
+    },
+    "package_lock": {
+      "path": "lake-manifest.json",
+      "revision": "cb89b67d7f628242a5881dcdc75e11b7e1d25170",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "renderer": {
+      "path": "geolean/core/assemblage_study_native.py",
+      "revision": "cb89b67d7f628242a5881dcdc75e11b7e1d25170",
+      "sha256": "sha256:4b19c7df1eb4b3931426971b9c091c7555546faa6a3a005da5a8c1dde14ec376"
+    },
+    "report_source": {
+      "path": "lean/GeoLean/Validation/AssemblageSelectedOriginalStudyReport.lean",
+      "revision": "cb89b67d7f628242a5881dcdc75e11b7e1d25170",
+      "sha256": "sha256:bab5193009be0ca7033dc5ab8abf6638ab3f4838c9ba8cf200fb9a70e9423b16"
+    },
+    "revision": "cb89b67d7f628242a5881dcdc75e11b7e1d25170",
+    "scope_source": {
+      "path": "lean/GeoLean/Validation/AssemblageObservationCoarsening.lean",
+      "revision": "cb89b67d7f628242a5881dcdc75e11b7e1d25170",
+      "sha256": "sha256:11bab8079e20962001daa0bb58b2ac27b4b4f033c0df478a43d0287b61d5fb0c"
+    }
+  },
+  "case_inventory": {
+    "accepted": {
+      "manifest": {
+        "bytes": 2893,
+        "sha256": "sha256:4cccffcd7046c405796d3c699d6d7ea8d4cb64ad248c637ba707acfa8f289a82"
+      },
+      "originals": {
+        "sha256:3443d13a0a253044f96667e4287392bec3599a633295e8522d38e1c2ad18956d": {
+          "bytes": 568,
+          "sha256": "sha256:3443d13a0a253044f96667e4287392bec3599a633295e8522d38e1c2ad18956d"
+        },
+        "sha256:39c613320147e3a4eaaa6be75d21b59d7947cc393d997690f80c3fa6f70ff0b5": {
+          "bytes": 530,
+          "sha256": "sha256:39c613320147e3a4eaaa6be75d21b59d7947cc393d997690f80c3fa6f70ff0b5"
+        },
+        "sha256:3c68d8cde71c8f5b3fa6def3789d9895bba9c5d9ce0436bd345fdfdb885feca8": {
+          "bytes": 16,
+          "sha256": "sha256:3c68d8cde71c8f5b3fa6def3789d9895bba9c5d9ce0436bd345fdfdb885feca8"
+        },
+        "sha256:45710f597898d5f08a07dd2b37c79ad1506c6fd87b5c40e9f00aafd8edf8cc5d": {
+          "bytes": 17,
+          "sha256": "sha256:45710f597898d5f08a07dd2b37c79ad1506c6fd87b5c40e9f00aafd8edf8cc5d"
+        },
+        "sha256:582a10d25e7ad89653e7b0fff977f50e68a2ef3833b7b258a32993b00be91f91": {
+          "bytes": 26,
+          "sha256": "sha256:582a10d25e7ad89653e7b0fff977f50e68a2ef3833b7b258a32993b00be91f91"
+        },
+        "sha256:5866d83beab413131574a1991389c6b28d1e556ac27ce3fd560af2dc50f0d221": {
+          "bytes": 26,
+          "sha256": "sha256:5866d83beab413131574a1991389c6b28d1e556ac27ce3fd560af2dc50f0d221"
+        },
+        "sha256:59d874d4e07a7741bb0025ad2c595540e8f66ecd291542e996d1244b3fdf726e": {
+          "bytes": 2136,
+          "sha256": "sha256:59d874d4e07a7741bb0025ad2c595540e8f66ecd291542e996d1244b3fdf726e"
+        },
+        "sha256:7472c8e683613c761731be5edb99bc73f10b6b311eb67972eb48d0b7ed0ac5ca": {
+          "bytes": 16,
+          "sha256": "sha256:7472c8e683613c761731be5edb99bc73f10b6b311eb67972eb48d0b7ed0ac5ca"
+        },
+        "sha256:82ecdc65eb0adf5c2a98b2159355d8083263e103009ae160cc7466506ef28f1f": {
+          "bytes": 21,
+          "sha256": "sha256:82ecdc65eb0adf5c2a98b2159355d8083263e103009ae160cc7466506ef28f1f"
+        },
+        "sha256:84d8da5136058380f2d03f33257e0d4e4145b1359ba272ef1d23eb473bd55328": {
+          "bytes": 16,
+          "sha256": "sha256:84d8da5136058380f2d03f33257e0d4e4145b1359ba272ef1d23eb473bd55328"
+        },
+        "sha256:93d1251ca9d8d1b63be065e34cb836741af6fd8856b277759496ddc1f85bc886": {
+          "bytes": 17,
+          "sha256": "sha256:93d1251ca9d8d1b63be065e34cb836741af6fd8856b277759496ddc1f85bc886"
+        },
+        "sha256:9a213d7249678a2842145fd940cd33e61e427db29a2ef51668e27ae77eded891": {
+          "bytes": 604,
+          "sha256": "sha256:9a213d7249678a2842145fd940cd33e61e427db29a2ef51668e27ae77eded891"
+        },
+        "sha256:9e56bceb5aad28080f84e15ba0a36b662233b59a4ca2971c227c9a538fbd9e86": {
+          "bytes": 23,
+          "sha256": "sha256:9e56bceb5aad28080f84e15ba0a36b662233b59a4ca2971c227c9a538fbd9e86"
+        },
+        "sha256:9eb867ae2d597e281b22952a47b1b63ed7b6187ce3bf1de19d65d1aa67bb1640": {
+          "bytes": 16,
+          "sha256": "sha256:9eb867ae2d597e281b22952a47b1b63ed7b6187ce3bf1de19d65d1aa67bb1640"
+        },
+        "sha256:b3b876222f814e897d5156c1c3f67a1ec00f9b6bfcb1c4a844f39dffab419452": {
+          "bytes": 422,
+          "sha256": "sha256:b3b876222f814e897d5156c1c3f67a1ec00f9b6bfcb1c4a844f39dffab419452"
+        },
+        "sha256:b500d2bea6296706de4a5e38d179a7a561c971bf8262a2d1fce54378f64375a9": {
+          "bytes": 580,
+          "sha256": "sha256:b500d2bea6296706de4a5e38d179a7a561c971bf8262a2d1fce54378f64375a9"
+        },
+        "sha256:b6d7cc8bf9e6a3dedf88951063ce2a7c36110a1172de25b0d909ec488e93b47f": {
+          "bytes": 15,
+          "sha256": "sha256:b6d7cc8bf9e6a3dedf88951063ce2a7c36110a1172de25b0d909ec488e93b47f"
+        },
+        "sha256:bafc3076ee3aabd7b797e67e6c072f67c84c8936aefa53ae75dd54bceda20476": {
+          "bytes": 15,
+          "sha256": "sha256:bafc3076ee3aabd7b797e67e6c072f67c84c8936aefa53ae75dd54bceda20476"
+        },
+        "sha256:bc74bed34fdfbe4e949cec6d341ca08528a1a2332974cafcaf4af97e4148bc55": {
+          "bytes": 542,
+          "sha256": "sha256:bc74bed34fdfbe4e949cec6d341ca08528a1a2332974cafcaf4af97e4148bc55"
+        },
+        "sha256:be4f1032986cafd8992027a8385b46e9cb2ba8c64e77753eabf41a6fe173e75b": {
+          "bytes": 1364,
+          "sha256": "sha256:be4f1032986cafd8992027a8385b46e9cb2ba8c64e77753eabf41a6fe173e75b"
+        },
+        "sha256:caa04c66de53209b94166cdccb783738dace6203e4db03e5e668a60f1d80c933": {
+          "bytes": 1088,
+          "sha256": "sha256:caa04c66de53209b94166cdccb783738dace6203e4db03e5e668a60f1d80c933"
+        },
+        "sha256:da706244499335fa2f39e7d18365ff8f322f693dc7ab26e26bd0652a014f7715": {
+          "bytes": 574,
+          "sha256": "sha256:da706244499335fa2f39e7d18365ff8f322f693dc7ab26e26bd0652a014f7715"
+        },
+        "sha256:fa4e3de53e11aa158010eca813f66148ca324f9249257268e7d5bf9c012abbed": {
+          "bytes": 566,
+          "sha256": "sha256:fa4e3de53e11aa158010eca813f66148ca324f9249257268e7d5bf9c012abbed"
+        }
+      },
+      "packet": {
+        "bytes": 2136,
+        "sha256": "sha256:59d874d4e07a7741bb0025ad2c595540e8f66ecd291542e996d1244b3fdf726e"
+      }
+    },
+    "rejected_packet": {
+      "manifest": {
+        "bytes": 2893,
+        "sha256": "sha256:062aa819de2b72e204481c8b62325e7d1ed567e98b4a2c61f1f5a3eba08453e8"
+      },
+      "originals": {
+        "sha256:3443d13a0a253044f96667e4287392bec3599a633295e8522d38e1c2ad18956d": {
+          "bytes": 568,
+          "sha256": "sha256:3443d13a0a253044f96667e4287392bec3599a633295e8522d38e1c2ad18956d"
+        },
+        "sha256:39c613320147e3a4eaaa6be75d21b59d7947cc393d997690f80c3fa6f70ff0b5": {
+          "bytes": 530,
+          "sha256": "sha256:39c613320147e3a4eaaa6be75d21b59d7947cc393d997690f80c3fa6f70ff0b5"
+        },
+        "sha256:3c68d8cde71c8f5b3fa6def3789d9895bba9c5d9ce0436bd345fdfdb885feca8": {
+          "bytes": 16,
+          "sha256": "sha256:3c68d8cde71c8f5b3fa6def3789d9895bba9c5d9ce0436bd345fdfdb885feca8"
+        },
+        "sha256:45710f597898d5f08a07dd2b37c79ad1506c6fd87b5c40e9f00aafd8edf8cc5d": {
+          "bytes": 17,
+          "sha256": "sha256:45710f597898d5f08a07dd2b37c79ad1506c6fd87b5c40e9f00aafd8edf8cc5d"
+        },
+        "sha256:582a10d25e7ad89653e7b0fff977f50e68a2ef3833b7b258a32993b00be91f91": {
+          "bytes": 26,
+          "sha256": "sha256:582a10d25e7ad89653e7b0fff977f50e68a2ef3833b7b258a32993b00be91f91"
+        },
+        "sha256:5866d83beab413131574a1991389c6b28d1e556ac27ce3fd560af2dc50f0d221": {
+          "bytes": 26,
+          "sha256": "sha256:5866d83beab413131574a1991389c6b28d1e556ac27ce3fd560af2dc50f0d221"
+        },
+        "sha256:7472c8e683613c761731be5edb99bc73f10b6b311eb67972eb48d0b7ed0ac5ca": {
+          "bytes": 16,
+          "sha256": "sha256:7472c8e683613c761731be5edb99bc73f10b6b311eb67972eb48d0b7ed0ac5ca"
+        },
+        "sha256:82ecdc65eb0adf5c2a98b2159355d8083263e103009ae160cc7466506ef28f1f": {
+          "bytes": 21,
+          "sha256": "sha256:82ecdc65eb0adf5c2a98b2159355d8083263e103009ae160cc7466506ef28f1f"
+        },
+        "sha256:84d8da5136058380f2d03f33257e0d4e4145b1359ba272ef1d23eb473bd55328": {
+          "bytes": 16,
+          "sha256": "sha256:84d8da5136058380f2d03f33257e0d4e4145b1359ba272ef1d23eb473bd55328"
+        },
+        "sha256:93d1251ca9d8d1b63be065e34cb836741af6fd8856b277759496ddc1f85bc886": {
+          "bytes": 17,
+          "sha256": "sha256:93d1251ca9d8d1b63be065e34cb836741af6fd8856b277759496ddc1f85bc886"
+        },
+        "sha256:9a213d7249678a2842145fd940cd33e61e427db29a2ef51668e27ae77eded891": {
+          "bytes": 604,
+          "sha256": "sha256:9a213d7249678a2842145fd940cd33e61e427db29a2ef51668e27ae77eded891"
+        },
+        "sha256:9e56bceb5aad28080f84e15ba0a36b662233b59a4ca2971c227c9a538fbd9e86": {
+          "bytes": 23,
+          "sha256": "sha256:9e56bceb5aad28080f84e15ba0a36b662233b59a4ca2971c227c9a538fbd9e86"
+        },
+        "sha256:9eb867ae2d597e281b22952a47b1b63ed7b6187ce3bf1de19d65d1aa67bb1640": {
+          "bytes": 16,
+          "sha256": "sha256:9eb867ae2d597e281b22952a47b1b63ed7b6187ce3bf1de19d65d1aa67bb1640"
+        },
+        "sha256:b3b876222f814e897d5156c1c3f67a1ec00f9b6bfcb1c4a844f39dffab419452": {
+          "bytes": 422,
+          "sha256": "sha256:b3b876222f814e897d5156c1c3f67a1ec00f9b6bfcb1c4a844f39dffab419452"
+        },
+        "sha256:b500d2bea6296706de4a5e38d179a7a561c971bf8262a2d1fce54378f64375a9": {
+          "bytes": 580,
+          "sha256": "sha256:b500d2bea6296706de4a5e38d179a7a561c971bf8262a2d1fce54378f64375a9"
+        },
+        "sha256:b6d7cc8bf9e6a3dedf88951063ce2a7c36110a1172de25b0d909ec488e93b47f": {
+          "bytes": 15,
+          "sha256": "sha256:b6d7cc8bf9e6a3dedf88951063ce2a7c36110a1172de25b0d909ec488e93b47f"
+        },
+        "sha256:bafc3076ee3aabd7b797e67e6c072f67c84c8936aefa53ae75dd54bceda20476": {
+          "bytes": 15,
+          "sha256": "sha256:bafc3076ee3aabd7b797e67e6c072f67c84c8936aefa53ae75dd54bceda20476"
+        },
+        "sha256:bc74bed34fdfbe4e949cec6d341ca08528a1a2332974cafcaf4af97e4148bc55": {
+          "bytes": 542,
+          "sha256": "sha256:bc74bed34fdfbe4e949cec6d341ca08528a1a2332974cafcaf4af97e4148bc55"
+        },
+        "sha256:be4f1032986cafd8992027a8385b46e9cb2ba8c64e77753eabf41a6fe173e75b": {
+          "bytes": 1364,
+          "sha256": "sha256:be4f1032986cafd8992027a8385b46e9cb2ba8c64e77753eabf41a6fe173e75b"
+        },
+        "sha256:caa04c66de53209b94166cdccb783738dace6203e4db03e5e668a60f1d80c933": {
+          "bytes": 1088,
+          "sha256": "sha256:caa04c66de53209b94166cdccb783738dace6203e4db03e5e668a60f1d80c933"
+        },
+        "sha256:da706244499335fa2f39e7d18365ff8f322f693dc7ab26e26bd0652a014f7715": {
+          "bytes": 574,
+          "sha256": "sha256:da706244499335fa2f39e7d18365ff8f322f693dc7ab26e26bd0652a014f7715"
+        },
+        "sha256:e4773e658126874776eeca07e22f1fecf2ab4fbef1e6188a48ef8d290f2f44f3": {
+          "bytes": 2104,
+          "sha256": "sha256:e4773e658126874776eeca07e22f1fecf2ab4fbef1e6188a48ef8d290f2f44f3"
+        },
+        "sha256:fa4e3de53e11aa158010eca813f66148ca324f9249257268e7d5bf9c012abbed": {
+          "bytes": 566,
+          "sha256": "sha256:fa4e3de53e11aa158010eca813f66148ca324f9249257268e7d5bf9c012abbed"
+        }
+      },
+      "packet": {
+        "bytes": 2104,
+        "sha256": "sha256:e4773e658126874776eeca07e22f1fecf2ab4fbef1e6188a48ef8d290f2f44f3"
+      },
+      "refusal": "packet_rejected"
+    },
+    "stale_support": {
+      "manifest": {
+        "bytes": 2893,
+        "sha256": "sha256:9890ac143b94eedaf6c9c8024887d54ec6826e723829ef47d11915e840e5b244"
+      },
+      "originals": {
+        "sha256:0d06c3fea0949d9fc2a01fbf0333c071273188fc7fccc9e721f221cee6a40ca9": {
+          "bytes": 2136,
+          "sha256": "sha256:0d06c3fea0949d9fc2a01fbf0333c071273188fc7fccc9e721f221cee6a40ca9"
+        },
+        "sha256:3443d13a0a253044f96667e4287392bec3599a633295e8522d38e1c2ad18956d": {
+          "bytes": 568,
+          "sha256": "sha256:3443d13a0a253044f96667e4287392bec3599a633295e8522d38e1c2ad18956d"
+        },
+        "sha256:39c613320147e3a4eaaa6be75d21b59d7947cc393d997690f80c3fa6f70ff0b5": {
+          "bytes": 530,
+          "sha256": "sha256:39c613320147e3a4eaaa6be75d21b59d7947cc393d997690f80c3fa6f70ff0b5"
+        },
+        "sha256:3c68d8cde71c8f5b3fa6def3789d9895bba9c5d9ce0436bd345fdfdb885feca8": {
+          "bytes": 16,
+          "sha256": "sha256:3c68d8cde71c8f5b3fa6def3789d9895bba9c5d9ce0436bd345fdfdb885feca8"
+        },
+        "sha256:45710f597898d5f08a07dd2b37c79ad1506c6fd87b5c40e9f00aafd8edf8cc5d": {
+          "bytes": 17,
+          "sha256": "sha256:45710f597898d5f08a07dd2b37c79ad1506c6fd87b5c40e9f00aafd8edf8cc5d"
+        },
+        "sha256:582a10d25e7ad89653e7b0fff977f50e68a2ef3833b7b258a32993b00be91f91": {
+          "bytes": 26,
+          "sha256": "sha256:582a10d25e7ad89653e7b0fff977f50e68a2ef3833b7b258a32993b00be91f91"
+        },
+        "sha256:5866d83beab413131574a1991389c6b28d1e556ac27ce3fd560af2dc50f0d221": {
+          "bytes": 26,
+          "sha256": "sha256:5866d83beab413131574a1991389c6b28d1e556ac27ce3fd560af2dc50f0d221"
+        },
+        "sha256:7472c8e683613c761731be5edb99bc73f10b6b311eb67972eb48d0b7ed0ac5ca": {
+          "bytes": 16,
+          "sha256": "sha256:7472c8e683613c761731be5edb99bc73f10b6b311eb67972eb48d0b7ed0ac5ca"
+        },
+        "sha256:82ecdc65eb0adf5c2a98b2159355d8083263e103009ae160cc7466506ef28f1f": {
+          "bytes": 21,
+          "sha256": "sha256:82ecdc65eb0adf5c2a98b2159355d8083263e103009ae160cc7466506ef28f1f"
+        },
+        "sha256:84d8da5136058380f2d03f33257e0d4e4145b1359ba272ef1d23eb473bd55328": {
+          "bytes": 16,
+          "sha256": "sha256:84d8da5136058380f2d03f33257e0d4e4145b1359ba272ef1d23eb473bd55328"
+        },
+        "sha256:93d1251ca9d8d1b63be065e34cb836741af6fd8856b277759496ddc1f85bc886": {
+          "bytes": 17,
+          "sha256": "sha256:93d1251ca9d8d1b63be065e34cb836741af6fd8856b277759496ddc1f85bc886"
+        },
+        "sha256:9a213d7249678a2842145fd940cd33e61e427db29a2ef51668e27ae77eded891": {
+          "bytes": 604,
+          "sha256": "sha256:9a213d7249678a2842145fd940cd33e61e427db29a2ef51668e27ae77eded891"
+        },
+        "sha256:9e56bceb5aad28080f84e15ba0a36b662233b59a4ca2971c227c9a538fbd9e86": {
+          "bytes": 23,
+          "sha256": "sha256:9e56bceb5aad28080f84e15ba0a36b662233b59a4ca2971c227c9a538fbd9e86"
+        },
+        "sha256:9eb867ae2d597e281b22952a47b1b63ed7b6187ce3bf1de19d65d1aa67bb1640": {
+          "bytes": 16,
+          "sha256": "sha256:9eb867ae2d597e281b22952a47b1b63ed7b6187ce3bf1de19d65d1aa67bb1640"
+        },
+        "sha256:b3b876222f814e897d5156c1c3f67a1ec00f9b6bfcb1c4a844f39dffab419452": {
+          "bytes": 422,
+          "sha256": "sha256:b3b876222f814e897d5156c1c3f67a1ec00f9b6bfcb1c4a844f39dffab419452"
+        },
+        "sha256:b500d2bea6296706de4a5e38d179a7a561c971bf8262a2d1fce54378f64375a9": {
+          "bytes": 580,
+          "sha256": "sha256:b500d2bea6296706de4a5e38d179a7a561c971bf8262a2d1fce54378f64375a9"
+        },
+        "sha256:b6d7cc8bf9e6a3dedf88951063ce2a7c36110a1172de25b0d909ec488e93b47f": {
+          "bytes": 15,
+          "sha256": "sha256:b6d7cc8bf9e6a3dedf88951063ce2a7c36110a1172de25b0d909ec488e93b47f"
+        },
+        "sha256:bafc3076ee3aabd7b797e67e6c072f67c84c8936aefa53ae75dd54bceda20476": {
+          "bytes": 15,
+          "sha256": "sha256:bafc3076ee3aabd7b797e67e6c072f67c84c8936aefa53ae75dd54bceda20476"
+        },
+        "sha256:bc74bed34fdfbe4e949cec6d341ca08528a1a2332974cafcaf4af97e4148bc55": {
+          "bytes": 542,
+          "sha256": "sha256:bc74bed34fdfbe4e949cec6d341ca08528a1a2332974cafcaf4af97e4148bc55"
+        },
+        "sha256:be4f1032986cafd8992027a8385b46e9cb2ba8c64e77753eabf41a6fe173e75b": {
+          "bytes": 1364,
+          "sha256": "sha256:be4f1032986cafd8992027a8385b46e9cb2ba8c64e77753eabf41a6fe173e75b"
+        },
+        "sha256:caa04c66de53209b94166cdccb783738dace6203e4db03e5e668a60f1d80c933": {
+          "bytes": 1088,
+          "sha256": "sha256:caa04c66de53209b94166cdccb783738dace6203e4db03e5e668a60f1d80c933"
+        },
+        "sha256:da706244499335fa2f39e7d18365ff8f322f693dc7ab26e26bd0652a014f7715": {
+          "bytes": 574,
+          "sha256": "sha256:da706244499335fa2f39e7d18365ff8f322f693dc7ab26e26bd0652a014f7715"
+        },
+        "sha256:fa4e3de53e11aa158010eca813f66148ca324f9249257268e7d5bf9c012abbed": {
+          "bytes": 566,
+          "sha256": "sha256:fa4e3de53e11aa158010eca813f66148ca324f9249257268e7d5bf9c012abbed"
+        }
+      },
+      "packet": {
+        "bytes": 2136,
+        "sha256": "sha256:0d06c3fea0949d9fc2a01fbf0333c071273188fc7fccc9e721f221cee6a40ca9"
+      },
+      "refusal": "calibration_stale"
+    }
+  },
+  "depends_on": [
+    "GL-W46-SCI02-CHANGE-01"
+  ],
+  "fixture_stage_correspondence": {
+    "GL-W46-SCI02-FIXTURE-NEGATIVE": {
+      "case": "stale_support",
+      "change": {
+        "common_other_originals": 22,
+        "expected_refusal": "calibration_stale",
+        "field": "calibration.mixture_interval",
+        "negative_packet": {
+          "bytes": 2136,
+          "sha256": "sha256:0d06c3fea0949d9fc2a01fbf0333c071273188fc7fccc9e721f221cee6a40ca9"
+        },
+        "negative_request": {
+          "bytes": 2893,
+          "sha256": "sha256:9890ac143b94eedaf6c9c8024887d54ec6826e723829ef47d11915e840e5b244"
+        },
+        "negative_wire": [
+          "1/2",
+          "7/8"
+        ],
+        "positive_packet": {
+          "bytes": 2136,
+          "sha256": "sha256:59d874d4e07a7741bb0025ad2c595540e8f66ecd291542e996d1244b3fdf726e"
+        },
+        "positive_request": {
+          "bytes": 2893,
+          "sha256": "sha256:4cccffcd7046c405796d3c699d6d7ea8d4cb64ad248c637ba707acfa8f289a82"
+        },
+        "positive_wire": [
+          "0/1",
+          "1/1"
+        ]
+      },
+      "originals": 23,
+      "stage": "GL-W46-SCI02-CHANGE-41"
+    },
+    "GL-W46-SCI02-FIXTURE-POSITIVE": {
+      "case": "accepted",
+      "originals": 23,
+      "stage": "GL-W46-SCI02-CHANGE-41"
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "historical_axiom_catalogue": {
+    "path": "tests/lean/AxiomAudit.lean",
+    "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+    "sha256": "sha256:89b405860e619b52684ccd5a54d772fc6a146c9efe5094d05ff06bd3de96ac4e"
+  },
+  "independent_exact_expectation": {
+    "calibration_events": [
+      {
+        "endmembers": [
+          "1/2",
+          "1/4"
+        ],
+        "exclusions": 1,
+        "hits": 0,
+        "opportunities": 1,
+        "paths": [
+          0
+        ],
+        "probability_interval": [
+          "0/1",
+          "65127/65536"
+        ],
+        "truth": [
+          "tax-a",
+          "tax-b"
+        ]
+      },
+      {
+        "endmembers": [
+          "3/4",
+          "3/4"
+        ],
+        "exclusions": 1,
+        "hits": 0,
+        "opportunities": 1,
+        "paths": [
+          0,
+          1
+        ],
+        "probability_interval": [
+          "0/1",
+          "65127/65536"
+        ],
+        "truth": [
+          "tax-a",
+          "tax-b"
+        ]
+      },
+      {
+        "endmembers": [
+          "1/4",
+          "1/2"
+        ],
+        "exclusions": 1,
+        "hits": 0,
+        "opportunities": 1,
+        "paths": [
+          1
+        ],
+        "probability_interval": [
+          "0/1",
+          "65127/65536"
+        ],
+        "truth": [
+          "tax-a",
+          "tax-b"
+        ]
+      },
+      {
+        "endmembers": [
+          "1/4",
+          "1/4"
+        ],
+        "exclusions": 0,
+        "hits": 1,
+        "opportunities": 1,
+        "paths": [
+          2
+        ],
+        "probability_interval": [
+          "409/65536",
+          "1/1"
+        ],
+        "truth": [
+          "tax-a",
+          "tax-b"
+        ]
+      }
+    ],
+    "per_bound_risk": "1/160",
+    "report": {
+      "alternative_posterior": [
+        "1/4",
+        "1/4"
+      ],
+      "conditioning": "throughout",
+      "format": "geolean-original-assemblage-study-result/1",
+      "likelihood_endpoints": [
+        {
+          "alternative_likelihood": "1/8",
+          "alternative_mass": "1/16",
+          "conditioning_mass": "1/4",
+          "shared_fraction": "0/1",
+          "target_likelihood": "3/8",
+          "target_mass": "3/16",
+          "target_posterior": "3/4"
+        },
+        {
+          "alternative_likelihood": "1/16",
+          "alternative_mass": "1/32",
+          "conditioning_mass": "1/8",
+          "shared_fraction": "1/1",
+          "target_likelihood": "3/16",
+          "target_mass": "3/32",
+          "target_posterior": "3/4"
+        }
+      ],
+      "manifest": {
+        "bytes": 2893,
+        "sha256": "sha256:4cccffcd7046c405796d3c699d6d7ea8d4cb64ad248c637ba707acfa8f289a82"
+      },
+      "mixture_interval": [
+        "0/1",
+        "1/1"
+      ],
+      "observation_role": "withheld",
+      "preference": "target-above-one-half",
+      "registered": {
+        "conditioning_mass": "5/32",
+        "histories": [
+          {
+            "id": "target",
+            "likelihood": "15/64",
+            "mass": "15/128",
+            "posterior": "3/4",
+            "prior": "1/2"
+          },
+          {
+            "id": "alternative",
+            "likelihood": "5/64",
+            "mass": "5/128",
+            "posterior": "1/4",
+            "prior": "1/2"
+          }
+        ],
+        "observation": {
+          "calls": [
+            "positive",
+            "negative"
+          ],
+          "event": "sampled-contact",
+          "family": "held-deposit",
+          "sample": "held-specimen"
+        },
+        "shared_fraction": "3/4",
+        "taxa": [
+          "tax-a",
+          "tax-b"
+        ]
+      },
+      "sources": {
+        "acquisitions": [
+          {
+            "acquisition": {
+              "bytes": 568,
+              "sha256": "sha256:3443d13a0a253044f96667e4287392bec3599a633295e8522d38e1c2ad18956d"
+            },
+            "genealogy": {
+              "bytes": 26,
+              "sha256": "sha256:5866d83beab413131574a1991389c6b28d1e556ac27ce3fd560af2dc50f0d221"
+            }
+          },
+          {
+            "acquisition": {
+              "bytes": 574,
+              "sha256": "sha256:da706244499335fa2f39e7d18365ff8f322f693dc7ab26e26bd0652a014f7715"
+            },
+            "genealogy": {
+              "bytes": 23,
+              "sha256": "sha256:9e56bceb5aad28080f84e15ba0a36b662233b59a4ca2971c227c9a538fbd9e86"
+            }
+          }
+        ],
+        "ancestry": {
+          "bytes": 1364,
+          "sha256": "sha256:be4f1032986cafd8992027a8385b46e9cb2ba8c64e77753eabf41a6fe173e75b"
+        },
+        "assay": {
+          "bytes": 1088,
+          "sha256": "sha256:caa04c66de53209b94166cdccb783738dace6203e4db03e5e668a60f1d80c933"
+        },
+        "chronology": {
+          "bytes": 19,
+          "sha256": "sha256:000000000000000000000000000000000000000000000000000000000000000e"
+        },
+        "evidence": [
+          {
+            "bytes": 21,
+            "sha256": "sha256:82ecdc65eb0adf5c2a98b2159355d8083263e103009ae160cc7466506ef28f1f"
+          },
+          {
+            "bytes": 15,
+            "sha256": "sha256:b6d7cc8bf9e6a3dedf88951063ce2a7c36110a1172de25b0d909ec488e93b47f"
+          },
+          {
+            "bytes": 16,
+            "sha256": "sha256:9eb867ae2d597e281b22952a47b1b63ed7b6187ce3bf1de19d65d1aa67bb1640"
+          },
+          {
+            "bytes": 17,
+            "sha256": "sha256:45710f597898d5f08a07dd2b37c79ad1506c6fd87b5c40e9f00aafd8edf8cc5d"
+          },
+          {
+            "bytes": 26,
+            "sha256": "sha256:582a10d25e7ad89653e7b0fff977f50e68a2ef3833b7b258a32993b00be91f91"
+          },
+          {
+            "bytes": 574,
+            "sha256": "sha256:da706244499335fa2f39e7d18365ff8f322f693dc7ab26e26bd0652a014f7715"
+          },
+          {
+            "bytes": 23,
+            "sha256": "sha256:9e56bceb5aad28080f84e15ba0a36b662233b59a4ca2971c227c9a538fbd9e86"
+          },
+          {
+            "bytes": 530,
+            "sha256": "sha256:39c613320147e3a4eaaa6be75d21b59d7947cc393d997690f80c3fa6f70ff0b5"
+          },
+          {
+            "bytes": 422,
+            "sha256": "sha256:b3b876222f814e897d5156c1c3f67a1ec00f9b6bfcb1c4a844f39dffab419452"
+          }
+        ],
+        "exposure": {
+          "families": [],
+          "sources": []
+        },
+        "format": "geolean-original-assemblage-study/1",
+        "observation_register": {
+          "bytes": 580,
+          "sha256": "sha256:b500d2bea6296706de4a5e38d179a7a561c971bf8262a2d1fce54378f64375a9"
+        },
+        "packet": {
+          "bytes": 2136,
+          "sha256": "sha256:59d874d4e07a7741bb0025ad2c595540e8f66ecd291542e996d1244b3fdf726e"
+        },
+        "references": {
+          "classification": {
+            "stream": {
+              "bytes": 604,
+              "sha256": "sha256:9a213d7249678a2842145fd940cd33e61e427db29a2ef51668e27ae77eded891"
+            },
+            "upstream": [
+              {
+                "bytes": 17,
+                "sha256": "sha256:93d1251ca9d8d1b63be065e34cb836741af6fd8856b277759496ddc1f85bc886"
+              }
+            ]
+          },
+          "genealogies": [
+            {
+              "bytes": 15,
+              "sha256": "sha256:bafc3076ee3aabd7b797e67e6c072f67c84c8936aefa53ae75dd54bceda20476"
+            },
+            {
+              "bytes": 16,
+              "sha256": "sha256:84d8da5136058380f2d03f33257e0d4e4145b1359ba272ef1d23eb473bd55328"
+            }
+          ],
+          "reference": {
+            "stream": {
+              "bytes": 542,
+              "sha256": "sha256:bc74bed34fdfbe4e949cec6d341ca08528a1a2332974cafcaf4af97e4148bc55"
+            },
+            "upstream": [
+              {
+                "bytes": 16,
+                "sha256": "sha256:7472c8e683613c761731be5edb99bc73f10b6b311eb67972eb48d0b7ed0ac5ca"
+              }
+            ]
+          },
+          "taphonomy": {
+            "stream": {
+              "bytes": 566,
+              "sha256": "sha256:fa4e3de53e11aa158010eca813f66148ca324f9249257268e7d5bf9c012abbed"
+            },
+            "upstream": [
+              {
+                "bytes": 16,
+                "sha256": "sha256:3c68d8cde71c8f5b3fa6def3789d9895bba9c5d9ce0436bd345fdfdb885feca8"
+              }
+            ]
+          }
+        }
+      },
+      "target_posterior": [
+        "3/4",
+        "3/4"
+      ]
+    }
+  },
+  "integrated_fixture_command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/AssemblageObservationCoarsening.olean\" tests/lean/accept/AssemblageObservationCoarsening.lean",
+  "open_handoff": {
+    "depends_on": [
+      "GL-W46-SCI02-AUDIT",
+      "GL-W38-A01-HANDOFF"
+    ],
+    "exit_evidence": "Candidate-bound claim and conditions, exact original inventory, approved proof environment, audited replay and independent signed return.",
+    "procedure": "Select the adopted study and independently authorized originals, bind the upstream handoff and release environment, and replay the selected study with its registered scope.",
+    "status": "open",
+    "task": "GL-W46-SCI02-HANDOFF"
+  },
+  "replay": {
+    "negative": {
+      "case": "stale_support",
+      "command": "python3 -B tools/replay_assemblage_study.py --manifest \"$MANIFEST\" --expected-manifest \"$MANIFEST_PIN\" --original-store \"$ORIGINAL_STORE\" --bundle \"$BUNDLE\" --expected-environment \"$ENVIRONMENT_PIN\" --destination \"$DESTINATION\" --seconds 480 --refusal calibration_stale",
+      "expected_exit": 0,
+      "expected_refusal": "calibration_stale",
+      "expected_theorem": "OriginalAssemblageStudyInput.refused",
+      "task": "GL-W46-SCI02-REPLAY-NEGATIVE"
+    },
+    "positive": {
+      "case": "accepted",
+      "command": "python3 -B tools/replay_assemblage_study.py --manifest \"$MANIFEST\" --expected-manifest \"$MANIFEST_PIN\" --original-store \"$ORIGINAL_STORE\" --bundle \"$BUNDLE\" --expected-environment \"$ENVIRONMENT_PIN\" --destination \"$DESTINATION\" --seconds 480",
+      "expected_exit": 0,
+      "expected_report_sha256": "sha256:4c21f9af43c47689e94f6887c04c8305040543752dd6e2f8e26c6f6e81bfbf20",
+      "expected_theorem": "OriginalAssemblageStudyInput.accepted",
+      "task": "GL-W46-SCI02-REPLAY-POSITIVE"
+    }
+  },
+  "retained_records": {
+    "path": "release/formal-handoffs/GL-W46-SCI02/local-joint-assemblage-observations.json",
+    "revision": "dbe66b5927e7f7de4488531e7cdac035669be05d",
+    "sha256": "sha256:3a95f3d0de458d34fb6bf5f611cc98a7d890a182d030849be1de926da333b83c"
+  },
+  "scope": {
+    "contract": "scicert-joint-assemblage-likelihood/0.1",
+    "owner_source": "lean/GeoLean/Validation/AssemblageObservationCoarsening.lean",
+    "predecessor": {
+      "declarations": [
+        "OriginalCertificate.source_meaning",
+        "decodeBytes_valid",
+        "assemblageLikelihood"
+      ],
+      "sha256": "sha256:baabe98bd7791ec4603f3a9c4096b7e522ab5a33652633f5f4f73448110b1de2",
+      "source": "lean/GeoLean/General/AssemblageLikelihoodSource.lean"
+    },
+    "remaining_domain_inputs": [
+      "Adopted environmental-to-deposition, preservation, recovery and classifier evidence for the selected deposit and original specimen support.",
+      "Independently enrolled field or laboratory reference opportunities, detection and effort warrants, and complete specimen, crop and site-family provenance.",
+      "Prespecified transfer scope, independent shift controls and actual held-out acquisition and calibration originals."
+    ],
+    "target": "Prove a finite original joint fossil observation likelihood under an adopted latent distribution and registered shared response. Exact classified and unreported calls constrain terminal outcomes; unknown classifications preserve every compatible class. Keep calibration, specimen and holdout authority and transfer premises explicit."
+  },
+  "status": "ready_for_scoped_original_fossil_replays",
+  "task": "GL-W46-SCI02-READY",
+  "upstream_replay_audits": {
+    "GL-W38-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+        "revision": "fc10df720f83913cf62994d4b3e88472345de16c",
+        "sha256": "sha256:46d35b61bad0e14c5fc21a50424c127537d1fb2a2514855894b0f8e49891d9b5"
+      },
+      "named_declarations": 8,
+      "section": "scoped_audit",
+      "signature_source": {
+        "path": "tests/lean/accept/StatementFuelSignatures.lean",
+        "revision": "7858512706c3ed9e0815e8253f28a8ee5c7a734e",
+        "sha256": "sha256:b213e8a190735e9f7275b3f8385b359b8e27defc6c6adffd8ab909f610bb7151"
+      },
+      "verified_replays": {
+        "negative": {
+          "fixture_sha256": "sha256:7965c4958cea64b067f14e5e4246760a042c413bd3b674ef7c9f267ea3aef4a8",
+          "object_sha256": "sha256:0d37d611e045d1debddb39c8a54818f1adc4c523abaf40d8b49a000d7bae2fc7",
+          "observed": {
+            "insufficient_byte_limit": 128,
+            "insufficient_fuel": 3,
+            "outcome": "Refused all six negative cases in the source-bound candidate."
+          },
+          "source_revision": "cf9aee4d1e7b981a30974894cec7045af6e20639"
+        },
+        "positive": {
+          "fixture_sha256": "sha256:7965c4958cea64b067f14e5e4246760a042c413bd3b674ef7c9f267ea3aef4a8",
+          "object_sha256": "sha256:0d37d611e045d1debddb39c8a54818f1adc4c523abaf40d8b49a000d7bae2fc7",
+          "observed": {
+            "accepted_fuel": 4,
+            "outcome": "Accepted original bytes, logical elaboration and exact reference.",
+            "syntax_height": 3
+          },
+          "source_revision": "cf9aee4d1e7b981a30974894cec7045af6e20639"
+        }
+      }
+    }
+  },
+  "verified_historical_owned_sources": {
+    "geolean/core/assemblage_study_native.py": {
+      "path": "geolean/core/assemblage_study_native.py",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:4b19c7df1eb4b3931426971b9c091c7555546faa6a3a005da5a8c1dde14ec376"
+    },
+    "lean/GeoLean.lean": {
+      "path": "lean/GeoLean.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:d351f7695933129087beeaaa00a524dc53b42533cf3478f9efaed72a38e9b378"
+    },
+    "lean/GeoLean/General/AssemblageLikelihoodSource.lean": {
+      "path": "lean/GeoLean/General/AssemblageLikelihoodSource.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:adec04aef85a87e2543c3f99e4a977ff6595608420e4072e7f38c439b6a4708f"
+    },
+    "lean/GeoLean/Validation/AssemblageAcquisition.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageAcquisition.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:c1739acaa0eb3af66d53e44ec87bc6847230fa515c8e53f1351ca0f12256b260"
+    },
+    "lean/GeoLean/Validation/AssemblageBinomialTail.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageBinomialTail.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:b3b696c7774fce5f55618e7ab054df1c7dd99d05ac637cb8464c401f966732f9"
+    },
+    "lean/GeoLean/Validation/AssemblageCalibratedConditioning.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageCalibratedConditioning.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:e0c3b3766eecd57fcd45e0bda3a684303976434a3d9df290137defcd31f70a24"
+    },
+    "lean/GeoLean/Validation/AssemblageCalibratedLikelihood.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageCalibratedLikelihood.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:6b8e05f7b3f611bbdd0fcd312c918050b4b21ee10bfd79cd941fe2d17090be0c"
+    },
+    "lean/GeoLean/Validation/AssemblageCalibratedOriginalReplay.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageCalibratedOriginalReplay.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:9560f54831ae600bd8a3c1fbe995642db1022e357d5a1094e6df0e7c1e16ea2e"
+    },
+    "lean/GeoLean/Validation/AssemblageCalibratedPosterior.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageCalibratedPosterior.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:3c85b36dc520b66e6e1802585235d4e0a889604e1b7102a680e44a845f32e6fb"
+    },
+    "lean/GeoLean/Validation/AssemblageCalibratedPreference.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageCalibratedPreference.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:bdd6f750d9e335f97bf9090a3b93ff14be0bd9493caa3a1453f94e10d40f4088"
+    },
+    "lean/GeoLean/Validation/AssemblageCalibrationAssessment.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageCalibrationAssessment.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:769553724ccb20680b7b89b301be7b70bedf9518fc8ee83d840d0120d5adf9c3"
+    },
+    "lean/GeoLean/Validation/AssemblageCalibrationBatch.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageCalibrationBatch.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:52e89166ad2ce57211bf6a1cb440988cbe244ee8c792c36285941254afd896df"
+    },
+    "lean/GeoLean/Validation/AssemblageCalibrationCounts.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageCalibrationCounts.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:99f1616ff17462a06930d58ddd82114e4e15d9dc41e2aa8592c4a974a7684e16"
+    },
+    "lean/GeoLean/Validation/AssemblageCalibrationEventReplay.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageCalibrationEventReplay.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:03c30f3b004d64c3e5c480b34c20ddd4edba84345c06fec5f8d6632572a6d962"
+    },
+    "lean/GeoLean/Validation/AssemblageCalibrationEvents.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageCalibrationEvents.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:860e728ee5908135b930e216f6fc4e0f85ab4707b1ceb7b14e61b82bdca42eba"
+    },
+    "lean/GeoLean/Validation/AssemblageCalibrationInterval.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageCalibrationInterval.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:c3c330cab99945f22531f553418b1b9651614406835d2d469bd33ef625ed8932"
+    },
+    "lean/GeoLean/Validation/AssemblageCalibrationPreimage.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageCalibrationPreimage.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:3a5aba77e6958c01a1995a9fc0626fc1ef37d21c8c519658f40133c184e9c862"
+    },
+    "lean/GeoLean/Validation/AssemblageCalibrationRisk.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageCalibrationRisk.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:832e91003ac6251a0c5f186a88204429eef0accbd24de775e0ae060edf3511dd"
+    },
+    "lean/GeoLean/Validation/AssemblageCalibrationSupport.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageCalibrationSupport.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:5c0a91d54bb2423c86167bd7177a436da054e1de97fff4f17276e5ff50f462d7"
+    },
+    "lean/GeoLean/Validation/AssemblageDyadicBracket.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageDyadicBracket.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:60396bdc669e50a1eb3bbb98c6dcea8c09571653f0c543b37662604ff7349eda"
+    },
+    "lean/GeoLean/Validation/AssemblageDyadicSearch.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageDyadicSearch.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:cdcba9ef40f72191494e24b2909b33575c5865256a5f983e4fb38ed959db9be7"
+    },
+    "lean/GeoLean/Validation/AssemblageHistoryLikelihood.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageHistoryLikelihood.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:658ab3a865b7aff051ca129221ae1d9604efa426ebab1b930591c0044cd8377e"
+    },
+    "lean/GeoLean/Validation/AssemblageObservationCoarsening.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageObservationCoarsening.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:11bab8079e20962001daa0bb58b2ac27b4b4f033c0df478a43d0287b61d5fb0c"
+    },
+    "lean/GeoLean/Validation/AssemblageObservationLineage.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageObservationLineage.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:f47918b044b17466f6163b3dd45467c9420535ca1f1a9664cee2193fcf90e275"
+    },
+    "lean/GeoLean/Validation/AssemblageObservationMass.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageObservationMass.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:e3e1be899079dc22f8f8c31866794a377bdaec6e7d2131a4f4b6fdb4b928d2fd"
+    },
+    "lean/GeoLean/Validation/AssemblageObservationOriginals.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageObservationOriginals.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:cd34d677b52ddd550f8a2dbf15bbf03d192153750cb88f246d699dd4cf6077c2"
+    },
+    "lean/GeoLean/Validation/AssemblageObservationRegister.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageObservationRegister.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:b10d9754fc4723c0af3c03f6067003ede37fc1e05d41d9ee5b5055dd6fcdff7b"
+    },
+    "lean/GeoLean/Validation/AssemblageOriginalPosteriorBand.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageOriginalPosteriorBand.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:aff8bcdbc195078a7204ed401b94c112fb63ba59a1122801c17389ade0c88b62"
+    },
+    "lean/GeoLean/Validation/AssemblageOriginalStudyReplay.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageOriginalStudyReplay.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:2c56bebdc6ecd417aec8908f4b0133afa77c77de5262b3bdd78174df7e2dc5b4"
+    },
+    "lean/GeoLean/Validation/AssemblageOriginalStudySelection.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageOriginalStudySelection.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:9180cb0c721453277b884e57fbe7c0bd0302275e5dd900ba336a607b8033218a"
+    },
+    "lean/GeoLean/Validation/AssemblageReferenceOriginals.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageReferenceOriginals.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:015d7deccc8db5bffb00b0f8647930cd90bb65d194bc514b58f431000a25370d"
+    },
+    "lean/GeoLean/Validation/AssemblageReferencePathSupport.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageReferencePathSupport.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:de17b6ad686126a0cd86294a9562b82e3b946bfa7b172504f50454e84520c664"
+    },
+    "lean/GeoLean/Validation/AssemblageReferenceRegistration.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageReferenceRegistration.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:e0725a7e29c33b1f04a77f1d6ed380d5e926f5f20c7e693a658d0c2c9c8ea8be"
+    },
+    "lean/GeoLean/Validation/AssemblageReferenceStreams.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageReferenceStreams.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:ca2666ff30f4884a612f607b41e4cd07db8114c5c5d99b6108020193ba96ae55"
+    },
+    "lean/GeoLean/Validation/AssemblageReferenceTrials.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageReferenceTrials.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:99503f690b7e218b769b62869a77679e18d9a409aea8be08090bba77c37d6e47"
+    },
+    "lean/GeoLean/Validation/AssemblageSelectedOriginalStudy.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageSelectedOriginalStudy.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:01b1bd657a1edf7d3389d00f1aa98a19f210eb3a983c0f08ff8339071ac9e25b"
+    },
+    "lean/GeoLean/Validation/AssemblageSelectedOriginalStudyReport.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageSelectedOriginalStudyReport.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:bab5193009be0ca7033dc5ab8abf6638ab3f4838c9ba8cf200fb9a70e9423b16"
+    },
+    "lean/GeoLean/Validation/AssemblageSpecimenAncestry.lean": {
+      "path": "lean/GeoLean/Validation/AssemblageSpecimenAncestry.lean",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:12eff38563829878df61fa5e58bb8ce9b895fd27f0b4eed9b6fe52b086ada33f"
+    },
+    "tools/replay_assemblage_study.py": {
+      "path": "tools/replay_assemblage_study.py",
+      "revision": "d8b3a65e013c170a0251213769078ee64a44649c",
+      "sha256": "sha256:26b27234e2a45e14e636bb8f370080244026df2c4e6605355a5e1e36e59a742c"
+    }
+  },
+  "verified_source_and_fixture_stages": {
+    "GL-W46-SCI02-CHANGE-01": {
+      "depends_on": [
+        "GL-W46-SCI02-SCOPE"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "d5b893b74cbeb6aaa8f686790f3a20f9c49c7526",
+        "sha256": "sha256:bb015e16230d6caece02421766e49a2540b276073fb6b077ccf1dd2f34a1fbee"
+      },
+      "named_declarations": 6,
+      "path": "lean/GeoLean/Validation/AssemblageObservationCoarsening.lean",
+      "revision": "d5b893b74cbeb6aaa8f686790f3a20f9c49c7526",
+      "sha256": "sha256:11bab8079e20962001daa0bb58b2ac27b4b4f033c0df478a43d0287b61d5fb0c"
+    },
+    "GL-W46-SCI02-CHANGE-02": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-01"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "096356d244ca3df7dc25664f38f96a58c4d817d7",
+        "sha256": "sha256:dcb37ad10ea7230743d9d61c546b334c1bf618c67cd2e6d4eadc61ec170d9930"
+      },
+      "named_declarations": 7,
+      "path": "lean/GeoLean/Validation/AssemblageObservationMass.lean",
+      "revision": "096356d244ca3df7dc25664f38f96a58c4d817d7",
+      "sha256": "sha256:7c0f6e5aa1b2d87cb5550d61314041efaa646dae8c653390178d3840ce16d654"
+    },
+    "GL-W46-SCI02-CHANGE-03": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-02"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "8d88ce04cf1747291d12d7fcd41c504f51b2fdca",
+        "sha256": "sha256:ae6f24131dc24639b265d379ed09ee99d4fd5e996c49c7184598a35127a8b8a1"
+      },
+      "named_declarations": 7,
+      "path": "lean/GeoLean/Validation/AssemblageHistoryLikelihood.lean",
+      "revision": "8d88ce04cf1747291d12d7fcd41c504f51b2fdca",
+      "sha256": "sha256:658ab3a865b7aff051ca129221ae1d9604efa426ebab1b930591c0044cd8377e"
+    },
+    "GL-W46-SCI02-CHANGE-04": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-03"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "e349030d701430772ea1f6d453bfae57f2abd448",
+        "sha256": "sha256:d5a991ab83df575aba0e262df5d1b4fc76be8fa7ddf5594ff428ce25f6d4df56"
+      },
+      "named_declarations": 4,
+      "path": "lean/GeoLean/Validation/AssemblageObservationOriginals.lean",
+      "revision": "e349030d701430772ea1f6d453bfae57f2abd448",
+      "sha256": "sha256:cd34d677b52ddd550f8a2dbf15bbf03d192153750cb88f246d699dd4cf6077c2"
+    },
+    "GL-W46-SCI02-CHANGE-05": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-04"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "43afeea3a692a5fe90f449f2f45e69e3980d22b9",
+        "sha256": "sha256:2b1f8796e301c7a6eb53e446683df258ca4c0a4b207ee635e4e2b7bd21ca2cbd"
+      },
+      "named_declarations": 2,
+      "path": "lean/GeoLean/Validation/AssemblageAcquisition.lean",
+      "revision": "43afeea3a692a5fe90f449f2f45e69e3980d22b9",
+      "sha256": "sha256:4fd650e5b4100fd38935af5a0465657efe5ee78df862ebdbbb4bcf39a1fd8d90"
+    },
+    "GL-W46-SCI02-CHANGE-06": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-05"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "4c9e715b96c65999e2de1d91c88d021ebb476a0f",
+        "sha256": "sha256:5dacdd37baeccc1e2ae1512c7b5d5bc2a6e2852684325300207806c7d943ed28"
+      },
+      "named_declarations": 2,
+      "path": "lean/GeoLean/Validation/AssemblageObservationRegister.lean",
+      "revision": "4c9e715b96c65999e2de1d91c88d021ebb476a0f",
+      "sha256": "sha256:8b6e606c529493352965f4e82b257f0ec9fd548c735502e0e4048b213de342f9"
+    },
+    "GL-W46-SCI02-CHANGE-07": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-06"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "5d28387989cadb14a7f27d584f30bc490ae5da0a",
+        "sha256": "sha256:2af355dc997fce9c91e73e83b9895993e7ab4eba73ae38dfc348096abe24a887"
+      },
+      "named_declarations": 2,
+      "path": "lean/GeoLean/Validation/AssemblageObservationLineage.lean",
+      "revision": "5d28387989cadb14a7f27d584f30bc490ae5da0a",
+      "sha256": "sha256:f47918b044b17466f6163b3dd45467c9420535ca1f1a9664cee2193fcf90e275"
+    },
+    "GL-W46-SCI02-CHANGE-08": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-07"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "70c4e59e8aede5f8eee2fbc0e90f5de93bf77e9c",
+        "sha256": "sha256:aeb365ccb0e5dc9f9992d3b1e660d824be74f420f5095c11b5400242878d044f"
+      },
+      "named_declarations": 2,
+      "path": "lean/GeoLean/Validation/AssemblageSpecimenAncestry.lean",
+      "revision": "70c4e59e8aede5f8eee2fbc0e90f5de93bf77e9c",
+      "sha256": "sha256:12eff38563829878df61fa5e58bb8ce9b895fd27f0b4eed9b6fe52b086ada33f"
+    },
+    "GL-W46-SCI02-CHANGE-09": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-08"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "758412be4969a7bd326953557b8d400495f2b115",
+        "sha256": "sha256:0fad3600be1e9d4f2307a3c2248ca3197e558e0770147ac551d2efac198e2181"
+      },
+      "named_declarations": 2,
+      "path": "lean/GeoLean/Validation/AssemblageReferenceRegistration.lean",
+      "revision": "758412be4969a7bd326953557b8d400495f2b115",
+      "sha256": "sha256:e0725a7e29c33b1f04a77f1d6ed380d5e926f5f20c7e693a658d0c2c9c8ea8be"
+    },
+    "GL-W46-SCI02-CHANGE-10": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-09"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "1c038601b5d3a70c87e6631c7d5d2d6bf4780f45",
+        "sha256": "sha256:8b9d8ef975b1ca8f9f09f6bfed39b26af0c0b6660a997a417e466e9636f89232"
+      },
+      "named_declarations": 1,
+      "path": "lean/GeoLean/Validation/AssemblageReferenceStreams.lean",
+      "revision": "1c038601b5d3a70c87e6631c7d5d2d6bf4780f45",
+      "sha256": "sha256:ca2666ff30f4884a612f607b41e4cd07db8114c5c5d99b6108020193ba96ae55"
+    },
+    "GL-W46-SCI02-CHANGE-11": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-10"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "50804ec7673bf4746aa821be53ce5bae86165f96",
+        "sha256": "sha256:17b6faf655e710287cfd8596a86c815733123b90b88c7a63710b36a548ec9a8a"
+      },
+      "named_declarations": 2,
+      "path": "lean/GeoLean/Validation/AssemblageReferenceOriginals.lean",
+      "revision": "50804ec7673bf4746aa821be53ce5bae86165f96",
+      "sha256": "sha256:015d7deccc8db5bffb00b0f8647930cd90bb65d194bc514b58f431000a25370d"
+    },
+    "GL-W46-SCI02-CHANGE-12": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-11"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "58f1b83bf26fda3a8da6121d03dce0bcac721286",
+        "sha256": "sha256:b2bdbc706396c6ca28be37ca36eb85453ad5c304c4c83f3b62dc9683530ea576"
+      },
+      "named_declarations": 4,
+      "path": "lean/GeoLean/Validation/AssemblageReferenceTrials.lean",
+      "revision": "58f1b83bf26fda3a8da6121d03dce0bcac721286",
+      "sha256": "sha256:99503f690b7e218b769b62869a77679e18d9a409aea8be08090bba77c37d6e47"
+    },
+    "GL-W46-SCI02-CHANGE-13": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-12"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "175b062b33c5899f10424c1ad46ac2f3d07b1d54",
+        "sha256": "sha256:ae1749ef9db9f62c5e916c54ddd9f7385a7433905401846f59625c50a64a3fd9"
+      },
+      "named_declarations": 4,
+      "path": "lean/GeoLean/Validation/AssemblageReferencePathSupport.lean",
+      "revision": "175b062b33c5899f10424c1ad46ac2f3d07b1d54",
+      "sha256": "sha256:de17b6ad686126a0cd86294a9562b82e3b946bfa7b172504f50454e84520c664"
+    },
+    "GL-W46-SCI02-CHANGE-14": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-02",
+        "GL-W46-SCI02-CHANGE-13"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "5502ad9bad3bb36ef3306d98827037e54b92effa",
+        "sha256": "sha256:40ec0246b048a71f0bb575d03dc1485bb9d1089d257bfa3ec2f8e76eb5ea50e8"
+      },
+      "named_declarations": 1,
+      "path": "lean/GeoLean/General/AssemblageLikelihoodSource.lean",
+      "revision": "5502ad9bad3bb36ef3306d98827037e54b92effa",
+      "sha256": "sha256:adec04aef85a87e2543c3f99e4a977ff6595608420e4072e7f38c439b6a4708f"
+    },
+    "GL-W46-SCI02-CHANGE-15": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-14"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "017150696b776234c7ee05a97340fceb526575f6",
+        "sha256": "sha256:228f7b523cbf070bce400c8f126ca0ecfbe6df96fd5b7f0e7a9bced0450967f9"
+      },
+      "named_declarations": 3,
+      "path": "lean/GeoLean/Validation/AssemblageCalibrationEvents.lean",
+      "revision": "017150696b776234c7ee05a97340fceb526575f6",
+      "sha256": "sha256:860e728ee5908135b930e216f6fc4e0f85ab4707b1ceb7b14e61b82bdca42eba"
+    },
+    "GL-W46-SCI02-CHANGE-16": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-13",
+        "GL-W46-SCI02-CHANGE-15"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "f97fe91ca6d803363ebdf9d91517e0ac1bf17c39",
+        "sha256": "sha256:1e310bf5e98c23766794bbadb77035b266aac3c2c8955a24a2916817809c87bf"
+      },
+      "named_declarations": 4,
+      "path": "lean/GeoLean/Validation/AssemblageCalibrationCounts.lean",
+      "revision": "f97fe91ca6d803363ebdf9d91517e0ac1bf17c39",
+      "sha256": "sha256:99f1616ff17462a06930d58ddd82114e4e15d9dc41e2aa8592c4a974a7684e16"
+    },
+    "GL-W46-SCI02-CHANGE-17": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-16"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "d9cbdcda66df04ac8535bd0592bbb36bdb118df8",
+        "sha256": "sha256:53564edca1b5abbb6a489bc32ae5ace547a954822881b5ed3ecf8aa71ed21da7"
+      },
+      "named_declarations": 3,
+      "path": "lean/GeoLean/Validation/AssemblageBinomialTail.lean",
+      "revision": "d9cbdcda66df04ac8535bd0592bbb36bdb118df8",
+      "sha256": "sha256:2d82f424922447ee14e1575514a08a0db11c0925b0596a7066583665d5a8f254"
+    },
+    "GL-W46-SCI02-CHANGE-18": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-17"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "c8cfa9a67963ebd70a8a9736bddb8c4a15404de5",
+        "sha256": "sha256:0736b888a0d8ea772396af5f4be2a6e1abc6d7b4d4f7ceb6167533be8445f431"
+      },
+      "named_declarations": 2,
+      "path": "lean/GeoLean/Validation/AssemblageBinomialTail.lean",
+      "revision": "c8cfa9a67963ebd70a8a9736bddb8c4a15404de5",
+      "sha256": "sha256:b50c1b51d1e8236f3dcd87629945472eed7217876955f801017d18f628ffee83"
+    },
+    "GL-W46-SCI02-CHANGE-19": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-18"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "c920e5313684f8d1513b11dd6af47df4fcd8acec",
+        "sha256": "sha256:1ca30886d8ef03681f2ee033019f0beec0ac860a8627f77b5cf4d7156bae7dd3"
+      },
+      "named_declarations": 3,
+      "path": "lean/GeoLean/Validation/AssemblageBinomialTail.lean",
+      "revision": "c920e5313684f8d1513b11dd6af47df4fcd8acec",
+      "sha256": "sha256:b3b696c7774fce5f55618e7ab054df1c7dd99d05ac637cb8464c401f966732f9"
+    },
+    "GL-W46-SCI02-CHANGE-20": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-19"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "6da7edf1f7faab84c969fc6d9ff8f87a36be5c57",
+        "sha256": "sha256:ea59321eadd8cba3ec060b8104598c97a3057bc1a2a43dc5fd16fef38312d0e6"
+      },
+      "named_declarations": 5,
+      "path": "lean/GeoLean/Validation/AssemblageDyadicBracket.lean",
+      "revision": "6da7edf1f7faab84c969fc6d9ff8f87a36be5c57",
+      "sha256": "sha256:60396bdc669e50a1eb3bbb98c6dcea8c09571653f0c543b37662604ff7349eda"
+    },
+    "GL-W46-SCI02-CHANGE-21": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-20"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "a94b5dd84be1d68d57f2487c5ae7ff7fbb353d72",
+        "sha256": "sha256:8345f82646106aa3df3b4b1dcd2e1b879a6cf1f7e0d0c0dbebb81bea81727578"
+      },
+      "named_declarations": 3,
+      "path": "lean/GeoLean/Validation/AssemblageDyadicSearch.lean",
+      "revision": "a94b5dd84be1d68d57f2487c5ae7ff7fbb353d72",
+      "sha256": "sha256:772e61e72ad1accdb8ceec64bd9c27e70725fe12f9bcd44d6a9a1373c725d606"
+    },
+    "GL-W46-SCI02-CHANGE-22": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-16",
+        "GL-W46-SCI02-CHANGE-21"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "abcd1abbbb3d20109794c0f3f81d11566cfaa60c",
+        "sha256": "sha256:8a3837f9d94d39eba5f6f03cb87eccbcf5003c6383db52a3a2178603070e8171"
+      },
+      "named_declarations": 4,
+      "path": "lean/GeoLean/Validation/AssemblageCalibrationInterval.lean",
+      "revision": "abcd1abbbb3d20109794c0f3f81d11566cfaa60c",
+      "sha256": "sha256:c3c330cab99945f22531f553418b1b9651614406835d2d469bd33ef625ed8932"
+    },
+    "GL-W46-SCI02-CHANGE-23": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-15",
+        "GL-W46-SCI02-CHANGE-22"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "50ba5cae7aaf7a2e09250fb3dc938fbd20e881e5",
+        "sha256": "sha256:82990883ccd3f453878323c7a17e2f406db5138b5346c35d8405a4f0cc63caa8"
+      },
+      "named_declarations": 4,
+      "path": "lean/GeoLean/Validation/AssemblageCalibrationRisk.lean",
+      "revision": "50ba5cae7aaf7a2e09250fb3dc938fbd20e881e5",
+      "sha256": "sha256:832e91003ac6251a0c5f186a88204429eef0accbd24de775e0ae060edf3511dd"
+    },
+    "GL-W46-SCI02-CHANGE-24": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-23",
+        "GL-W46-SCI01-CHANGE-15"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "c7e11269e339ef22dba6584a662c4ad82e2cf17c",
+        "sha256": "sha256:e47e296d9d6b6217dfbefbc32aeff8e7b17568f9fc06325840b658fc3aae0db3"
+      },
+      "named_declarations": 2,
+      "path": "lean/GeoLean/Validation/AssemblageCalibrationPreimage.lean",
+      "revision": "c7e11269e339ef22dba6584a662c4ad82e2cf17c",
+      "sha256": "sha256:3a5aba77e6958c01a1995a9fc0626fc1ef37d21c8c519658f40133c184e9c862"
+    },
+    "GL-W46-SCI02-CHANGE-25": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-16",
+        "GL-W46-SCI02-CHANGE-22",
+        "GL-W46-SCI02-CHANGE-24"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "b990b849cbecee20a8d905d356c5ef360018fed6",
+        "sha256": "sha256:b9d347187a5273dfc4b45cfeb37524e6162f0dbdb3f494b5a7bb509346b7d61d"
+      },
+      "named_declarations": 3,
+      "path": "lean/GeoLean/Validation/AssemblageCalibrationEventReplay.lean",
+      "revision": "b990b849cbecee20a8d905d356c5ef360018fed6",
+      "sha256": "sha256:03c30f3b004d64c3e5c480b34c20ddd4edba84345c06fec5f8d6632572a6d962"
+    },
+    "GL-W46-SCI02-CHANGE-26": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-23",
+        "GL-W46-SCI02-CHANGE-25"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "ef15ff2dbcea85f8a0a90ec9100af1df7bd7134c",
+        "sha256": "sha256:9d2ee5e8d0355f64b3f7c41c28443b4c6f45346478f94dd65fe986dc19b95f20"
+      },
+      "named_declarations": 4,
+      "path": "lean/GeoLean/Validation/AssemblageCalibrationBatch.lean",
+      "revision": "ef15ff2dbcea85f8a0a90ec9100af1df7bd7134c",
+      "sha256": "sha256:52e89166ad2ce57211bf6a1cb440988cbe244ee8c792c36285941254afd896df"
+    },
+    "GL-W46-SCI02-CHANGE-27": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-26"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "34627bae56320c3aa8d914ddf746b90468a316a9",
+        "sha256": "sha256:363fbacc7b9003993f1c6e84f38c3b49e26d996e988d6bd01250794ea19e83de"
+      },
+      "named_declarations": 3,
+      "path": "lean/GeoLean/Validation/AssemblageCalibrationSupport.lean",
+      "revision": "34627bae56320c3aa8d914ddf746b90468a316a9",
+      "sha256": "sha256:5c0a91d54bb2423c86167bd7177a436da054e1de97fff4f17276e5ff50f462d7"
+    },
+    "GL-W46-SCI02-CHANGE-28": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-26",
+        "GL-W46-SCI02-CHANGE-27"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "66901943260e9475ad8862fe3306bf26c4554de5",
+        "sha256": "sha256:983bbb24af7b2b79982114af7a93a325950421327e058b5cbaf58590dcafd9da"
+      },
+      "named_declarations": 3,
+      "path": "lean/GeoLean/Validation/AssemblageCalibrationAssessment.lean",
+      "revision": "66901943260e9475ad8862fe3306bf26c4554de5",
+      "sha256": "sha256:769553724ccb20680b7b89b301be7b70bedf9518fc8ee83d840d0120d5adf9c3"
+    },
+    "GL-W46-SCI02-CHANGE-29": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-28",
+        "GL-W46-SCI02-CHANGE-04"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "232532740679712b4f940047b6180dd91006b2fe",
+        "sha256": "sha256:30f4d904cb7ef4e167883d58f4b49bed09038f9f45cbb5a3412d5b6fe37f0c88"
+      },
+      "named_declarations": 2,
+      "path": "lean/GeoLean/Validation/AssemblageCalibratedOriginalReplay.lean",
+      "revision": "232532740679712b4f940047b6180dd91006b2fe",
+      "sha256": "sha256:9560f54831ae600bd8a3c1fbe995642db1022e357d5a1094e6df0e7c1e16ea2e"
+    },
+    "GL-W46-SCI02-CHANGE-30": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-03",
+        "GL-W46-SCI02-CHANGE-29"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "00c6c17380a19ae39cfa94822fa8a2f001e235f7",
+        "sha256": "sha256:1e265d5ba956fe286b1c9fd5d4f34586b7dc152c7a65e9ccb1ebbd18ac935395"
+      },
+      "named_declarations": 5,
+      "path": "lean/GeoLean/Validation/AssemblageCalibratedLikelihood.lean",
+      "revision": "00c6c17380a19ae39cfa94822fa8a2f001e235f7",
+      "sha256": "sha256:6b8e05f7b3f611bbdd0fcd312c918050b4b21ee10bfd79cd941fe2d17090be0c"
+    },
+    "GL-W46-SCI02-CHANGE-31": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-30"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "f32c531ebef87c8d87322c3fa93ec8a7041d8d5a",
+        "sha256": "sha256:25d40fc4cf84f711be632a4192ef4a764d8131e6ab2a93b81af9ce0c1ca832da"
+      },
+      "named_declarations": 5,
+      "path": "lean/GeoLean/Validation/AssemblageCalibratedConditioning.lean",
+      "revision": "f32c531ebef87c8d87322c3fa93ec8a7041d8d5a",
+      "sha256": "sha256:e0c3b3766eecd57fcd45e0bda3a684303976434a3d9df290137defcd31f70a24"
+    },
+    "GL-W46-SCI02-CHANGE-32": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-31"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "04665646b2c083d8d140fb85d6942e463b329ece",
+        "sha256": "sha256:ce048140cfdebd96ce9aa9d15f75cd07ee603191af848075e01fc943d345301c"
+      },
+      "named_declarations": 3,
+      "path": "lean/GeoLean/Validation/AssemblageCalibratedPosterior.lean",
+      "revision": "04665646b2c083d8d140fb85d6942e463b329ece",
+      "sha256": "sha256:3c85b36dc520b66e6e1802585235d4e0a889604e1b7102a680e44a845f32e6fb"
+    },
+    "GL-W46-SCI02-CHANGE-33": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-29",
+        "GL-W46-SCI02-CHANGE-32"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "7d6bb4ea0c64f5084875d2a2bafb2ed00930a6f1",
+        "sha256": "sha256:811daaf99f86a947da05c595605d23e17d2b7cfc7d1e6b5f05db2fb1f2de7f71"
+      },
+      "named_declarations": 4,
+      "path": "lean/GeoLean/Validation/AssemblageOriginalPosteriorBand.lean",
+      "revision": "7d6bb4ea0c64f5084875d2a2bafb2ed00930a6f1",
+      "sha256": "sha256:aff8bcdbc195078a7204ed401b94c112fb63ba59a1122801c17389ade0c88b62"
+    },
+    "GL-W46-SCI02-CHANGE-34": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-31",
+        "GL-W46-SCI02-CHANGE-33"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "4df00d967e325d73e5700e2233b62d8a14e23ab0",
+        "sha256": "sha256:dc6acbd41eb5dcce27d61671a93e555bb9f20c7907608e4381d41067eb110b4a"
+      },
+      "named_declarations": 4,
+      "path": "lean/GeoLean/Validation/AssemblageCalibratedPreference.lean",
+      "revision": "4df00d967e325d73e5700e2233b62d8a14e23ab0",
+      "sha256": "sha256:bdd6f750d9e335f97bf9090a3b93ff14be0bd9493caa3a1453f94e10d40f4088"
+    },
+    "GL-W46-SCI02-CHANGE-35": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-08",
+        "GL-W46-SCI02-CHANGE-11",
+        "GL-W46-SCI02-CHANGE-29",
+        "GL-W46-SCI02-CHANGE-34"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "9fd7862297e9b10b3d1d2118d86833de959edb46",
+        "sha256": "sha256:2dcfe7b06977d0929a88a86bf1f90c77a019076f7261629e2d614b7c4fe98183"
+      },
+      "named_declarations": 3,
+      "path": "lean/GeoLean/Validation/AssemblageOriginalStudyReplay.lean",
+      "revision": "9fd7862297e9b10b3d1d2118d86833de959edb46",
+      "sha256": "sha256:2c56bebdc6ecd417aec8908f4b0133afa77c77de5262b3bdd78174df7e2dc5b4"
+    },
+    "GL-W46-SCI02-CHANGE-36": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-35"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "27365ff396f1aa68d59830ffa3640203c6c0d2b0",
+        "sha256": "sha256:26b0039a117104fc17f285b38cbcc34b57186a99b0bf0b50d1c411322b1ad658"
+      },
+      "named_declarations": 2,
+      "path": "lean/GeoLean/Validation/AssemblageOriginalStudySelection.lean",
+      "revision": "27365ff396f1aa68d59830ffa3640203c6c0d2b0",
+      "sha256": "sha256:9180cb0c721453277b884e57fbe7c0bd0302275e5dd900ba336a607b8033218a"
+    },
+    "GL-W46-SCI02-CHANGE-37": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-35",
+        "GL-W46-SCI02-CHANGE-36"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "b6d50323f75f155eeedcdc3ca331de572f40f82c",
+        "sha256": "sha256:9372fec07ed06372989b5a186749b1782bcc2cbab8fea56db240431785e4d5c2"
+      },
+      "named_declarations": 4,
+      "path": "lean/GeoLean/Validation/AssemblageSelectedOriginalStudy.lean",
+      "revision": "b6d50323f75f155eeedcdc3ca331de572f40f82c",
+      "sha256": "sha256:01b1bd657a1edf7d3389d00f1aa98a19f210eb3a983c0f08ff8339071ac9e25b"
+    },
+    "GL-W46-SCI02-CHANGE-38": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-37"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "89d19855bb0d47e3de03eb3a826987981f111ee3",
+        "sha256": "sha256:82bd7cde4699659a0a1a2fc679875ae14fd564300f7515253958a08af54cc98d"
+      },
+      "named_declarations": 1,
+      "path": "lean/GeoLean/Validation/AssemblageSelectedOriginalStudyReport.lean",
+      "revision": "89d19855bb0d47e3de03eb3a826987981f111ee3",
+      "sha256": "sha256:bab5193009be0ca7033dc5ab8abf6638ab3f4838c9ba8cf200fb9a70e9423b16"
+    },
+    "GL-W46-SCI02-CHANGE-39": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-38"
+      ],
+      "fixture": {
+        "path": "tests/lean/accept/AssemblageObservationCoarsening.lean",
+        "revision": "fc3c5f66e484359e60ebdd670a9f7c2183bd651f",
+        "sha256": "sha256:5e862469cf2dc5ce8834ef4716f20fc6aaac9eb4c996c8b3f4a1f73c058d1c25"
+      },
+      "path": "geolean/core/assemblage_study_native.py",
+      "revision": "fc3c5f66e484359e60ebdd670a9f7c2183bd651f",
+      "sha256": "sha256:441c094514fdec706dd53e847eb84f11f307f23c11e7d72ef5b692373fac2827"
+    },
+    "GL-W46-SCI02-CHANGE-40": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-39"
+      ],
+      "path": "geolean/core/assemblage_study_native.py",
+      "revision": "48f5d1e0fb1a822073a43b6cfa8eab6271e6fa17",
+      "sha256": "sha256:e02185efcd863ad2c514784e1fd4f80ec810c52f8bef92e9ce29c4582d1da799"
+    },
+    "GL-W46-SCI02-CHANGE-41": {
+      "depends_on": [
+        "GL-W46-SCI02-CHANGE-40"
+      ],
+      "fixture": {
+        "path": "tests/fixtures/assemblage_original_study.json",
+        "revision": "71e8158f1decead5dff4d9b8104ce039034d8c92",
+        "sha256": "sha256:b3251b71e75320de4b5e77c32dfe681f601d0dd17c45d308f44ecc71b56bd8f2"
+      },
+      "path": "tools/replay_assemblage_study.py",
+      "revision": "71e8158f1decead5dff4d9b8104ce039034d8c92",
+      "sha256": "sha256:26b27234e2a45e14e636bb8f370080244026df2c4e6605355a5e1e36e59a742c"
+    },
+    "GL-W46-SCI02-SCOPE": {
+      "predecessor": {
+        "declarations": [
+          "OriginalCertificate.source_meaning",
+          "decodeBytes_valid",
+          "assemblageLikelihood"
+        ],
+        "path": "lean/GeoLean/General/AssemblageLikelihoodSource.lean",
+        "revision": "dad35248389fe814c5a7a44a272b415a9bd924d3",
+        "sha256": "sha256:baabe98bd7791ec4603f3a9c4096b7e522ab5a33652633f5f4f73448110b1de2"
+      },
+      "scope_commit": "dad35248389fe814c5a7a44a272b415a9bd924d3"
+    }
+  }
+}
