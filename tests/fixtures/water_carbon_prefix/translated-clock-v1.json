@@ -1,0 +1,1 @@
+{"base":{"bytes":730,"path":"tests/fixtures/water_carbon_prefix/finite-v1.json","sha256":"sha256:6746703586890a4d506b8dded109538da5f385c783e70b43d0580f0f887d5df9"},"format":"geolean-water-carbon-prefix-clock-control/1","replace_common_clock":{"boundaries":[1,3,4],"unit":"second"}}
