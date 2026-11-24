@@ -86,10 +86,46 @@ theorem reordered_chronology_conditions_preserve_identification :
       reordered.check none none (.identifiedSet [3, 4]) = true ∧
       reordered.check (some heldOut) none (.identifiedSet [4]) = true := by decide +kernel
 
+theorem precedence_and_fit_do_not_qualify_point_or_causality :
+    study.check none none (.identifiedSet [4]) = false ∧
+    study.check none none (.preferredMechanism climate) = false ∧
+    study.check none (some controlled) effectClaim = false := by decide +kernel
+
+theorem foreign_reused_and_uninformative_readings_refused :
+    let reused := {heldOut with source := {observationPin with bytes := observationPin.bytes + 1}}
+    study.check (some {heldOut with study := physicsPin}) none (.preferredMechanism climate) = false ∧
+    study.check (some reused) none (.preferredMechanism climate) = false ∧
+    study.check (some {heldOut with predicted := fun _ => 1 / 20}) none
+      (.preferredMechanism climate) = false := by decide +kernel
+
+theorem missing_or_wrong_intervention_evidence_refused :
+    study.check (some heldOut) none effectClaim = false ∧
+    study.check (some heldOut) (some {controlled with design := physicsPin}) effectClaim = false ∧
+    study.check (some heldOut) (some {controlled with applies := fun _ => false}) effectClaim = false ∧
+    study.check (some heldOut) (some {controlled with treated := controlled.control}) effectClaim = false ∧
+    study.check (some heldOut) (some {controlled with warrant := heldOutPin}) effectClaim = false := by
+  decide +kernel
+
+theorem contradictory_or_empty_worlds_cannot_qualify :
+    let constrained := {study with chronology := ⟨chronologyPin, fun world => world == 0⟩}
+    let contradictory := {constrained with sampling := ⟨samplingPin, fun world => world == 1⟩}
+    constrained.check none none (.identifiedSet [4]) = true ∧
+    contradictory.check none none (.identifiedSet []) = false ∧
+    study.check (some {heldOut with observed := 99}) none (.identifiedSet []) = false := by decide +kernel
+
+theorem duplicate_fitted_role_identity_refused :
+    HistoricalWorldClass.check {study with physics := {study.physics with source := chronologyPin}}
+      none none (.identifiedSet [4, 3]) = false := by decide +kernel
+
 #print axioms original_pair_has_equal_fit_and_distinct_outputs
 #print axioms original_identified_set_contains_exact_actual_targets
 #print axioms held_out_marker_narrows_and_falsifies_a_rival
 #print axioms controlled_design_proves_conditional_effect
 #print axioms reordered_chronology_conditions_preserve_identification
+#print axioms precedence_and_fit_do_not_qualify_point_or_causality
+#print axioms foreign_reused_and_uninformative_readings_refused
+#print axioms missing_or_wrong_intervention_evidence_refused
+#print axioms contradictory_or_empty_worlds_cannot_qualify
+#print axioms duplicate_fitted_role_identity_refused
 
 end GeoLean.FiniteHistoricalWorldsFixture
