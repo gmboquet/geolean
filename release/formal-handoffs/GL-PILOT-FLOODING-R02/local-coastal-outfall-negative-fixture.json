@@ -1,0 +1,76 @@
+{
+  "control": {
+    "bytes": 431,
+    "path": "tests/fixtures/flooding_r02_coastal_outfall/closed-gate-v1.json",
+    "sha256": "sha256:5a0f2059f0b79f22536457967259932ccbbf192e5433bb3620adf92ad79141bc"
+  },
+  "expected": {
+    "accepted": false,
+    "closed_calculated_gross_into_coast_m3": [
+      0,
+      0
+    ],
+    "closed_calculated_net_into_inland_m3": [
+      0,
+      0
+    ],
+    "reselected_balance_admitted": false,
+    "submitted_gate": "CLOSED",
+    "unchanged_reported_gross_into_coast_m3": [
+      2,
+      12
+    ],
+    "unchanged_reported_net_into_inland_m3": [
+      -12,
+      -2
+    ]
+  },
+  "format": "geolean-local-flooding-r02-coastal-outfall-negative-fixture/1",
+  "originals": {
+    "bytes": 2005,
+    "path": "tests/fixtures/flooding_r02_coastal_outfall/period-v1.json",
+    "sha256": "sha256:a430d6674ebcc70db843f7c02aa7ac3902b9bf30da4c472a64977e2b176551d6"
+  },
+  "proof": {
+    "exit_code": 0,
+    "log": {
+      "artifact": "fixture-negative.log",
+      "bytes": 375,
+      "sha256": "sha256:c7020527a946fdb1e4bab252e3d2a4317dfa625b2fba2843ef76764d938689a2"
+    },
+    "named_axioms": {
+      "GeoLean.CoastalOutfallFixture.closed_gate_reconstruction_is_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.CoastalOutfallFixture.old_posting_refused_under_reselection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.CoastalOutfallFixture.substituted_gate_refused": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "artifact": "CoastalOutfallNegative.olean",
+      "bytes": 70952,
+      "sha256": "sha256:09dbcf6ea5c3d54e5f5ce03d5510f290cfde8091bfd226d14a9f6a4501c74a8f"
+    }
+  },
+  "proof_fixture": {
+    "bytes": 1234,
+    "path": "tests/lean/support/flooding_r02_coastal_outfall/CoastalOutfallNegative.lean",
+    "sha256": "sha256:31f52646546ce01f53f2abb29fd17547d3794e35f7dda83a69b0781112814517"
+  },
+  "scope": {
+    "bytes": 3336,
+    "path": "release/formal-handoffs/GL-PILOT-FLOODING-R02/local-coastal-outfall-scope.json",
+    "sha256": "sha256:0ccc40ab840807a4ebfcc791f8be8b778e468e213fa2672a258defcd93715b88"
+  },
+  "scope_note": "Only the gate mode changes. The original selected period and original ledgers remain fixed. The new zero exchange conflicts with the retained nonzero bands even if the altered gate is supplied as a fresh selection.",
+  "task": "GL-PILOT-FLOODING-R02-FIXTURE-NEGATIVE"
+}
