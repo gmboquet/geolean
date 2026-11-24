@@ -1,0 +1,39 @@
+{
+  "schema": "geolean-local-formal-task/1",
+  "task": "GL-W46-LANG01-SCOPE",
+  "depends_on": [],
+  "status": "LOCAL_SCOPE_SELECTED",
+  "owner": "lean/GeoLean/Validation/ScientificLayerReceipt.lean",
+  "selected_obligation": "For one adopted interval_validation block in the existing source-language public workflow, a successful original-byte replay must retain the independently selected source, checker, context, named binding, allowance request, exact attachments and local discrepancy decision. The retained receipt distinguishes its scoped verification status, empirical decision and reported point, set-valued or unresolved identification. A successful local replay provides no native proof, independent acquisition, authenticated adoption or use qualification.",
+  "planned_declarations": [
+    "GeoLean.Validation.ScientificLayerReceipt.replay",
+    "GeoLean.Validation.ScientificLayerReceipt.replay_sound",
+    "GeoLean.Validation.ScientificLayerReceipt.replay_retains_checked_decision"
+  ],
+  "input_contract": {
+    "workflow": "scicert-language-public-workflow/1",
+    "workflow_profile": "owned-scientific-denotations/v1",
+    "scientific_admission": "scicert-language-scientific-admission/1",
+    "scientific_verification": "scicert-language-scientific-verification/1",
+    "binding": "scicert-language-scientific-binding/1",
+    "binding_profile": "interval_validation",
+    "adopted_request": "scicert-validation-allowance-request/1",
+    "result": "scicert-interval-quantitative-validation-witness/0.1",
+    "independent_inputs": "The host selects and authenticates the original publication, source bytes, request and measurement/allowance attachments. The verifier supplies the expected decision from separately checked calibration, held-out observation, censoring and discrepancy premises. The kernel reads the selected workflow JSON and checks the relevant declared identities against those independent selections."
+  },
+  "reference_contract": {
+    "source_revision": "11289104b3865a9c2cf9a149f692ad2f51eb9057",
+    "files": {
+      "scicert/language/v1/api.py": "sha256:68689b88fd44cc04f7c2ac43a067fbce9ce217f5aed99404100b2259ae570892",
+      "scicert/language/v1/scientific.py": "sha256:8ecb657be7712f145cfa0622124b9bb089cc1af72b1add2fc53861ef85b3c2d8",
+      "scicert/evidence/quantitative_validation.py": "sha256:8e29947c432fbc9908ad76762459b1ae0bbfee3ba1baff9e9d80b7c0ede47988",
+      "scicert/evidence/validation_allowances.py": "sha256:a32fba494c063936d7fcc9a85283b7a704df596f7e4e80e12ff1daf80f6e7b3d"
+    },
+    "requirements": ["DF05", "SCL-106", "SCL-108", "SCL-109", "W46-LANG01-T02"]
+  },
+  "remaining_premises": [
+    "Authenticated original public workflow receipt and independent prospective adoption, measurement/operator/calibration, allowance, holdout custody and intended-use originals from a released application.",
+    "Actual domain validation and acquisition independence, observation support, transport and discrepancy warrants, review, and matching installed source and checker; typed receipt consistency never supplies these premises.",
+    "Named GL-W38-A01-AUDIT for local replay and genuine GL-W38-A01-HANDOFF for the downstream candidate-bound publication. All remaining W46-LANG01 domains, DF04/DF05 whole-language acceptance, frontier controls and GEOLEAN-IN-W46-LANG01 remain open."
+  ]
+}
