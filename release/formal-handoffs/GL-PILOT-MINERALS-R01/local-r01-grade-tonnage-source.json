@@ -1,0 +1,48 @@
+{
+  "format": "geolean-minerals-r01-grade-tonnage-source/1",
+  "next": "Freeze definite, straddling and excluded grade blocks. Change only one intermediate assay depth limit and require refusal with the same computed stock bounds.",
+  "original_measure_source": {
+    "bytes": 14943,
+    "path": "lean/GeoLean/FEM/ConservativeCellTransfer.lean",
+    "sha256": "sha256:62a21d6cd2b70ef294348d3dab24a086b7b648562b0436ce966b3006555abb2d"
+  },
+  "preflight": {
+    "axioms": {
+      "GeoLean.Minerals.R01.GradeTonnage.Block.rock_mass_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.GradeTonnage.aggregate_covers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.GradeTonnage.block_covers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Minerals.R01.GradeTonnage.checkedGradeTonnage": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "build": "lake build +GeoLean.Minerals.R01.GradeTonnage",
+    "named_diagnostics_sha256": "sha256:c3817e1185dafa29d270812865ce671c19c6fc9eb765bb98d3817fd049794ba4",
+    "object_sha256": "sha256:8f3f30b9fa758a2b96651350dfb9cfb8c0a7368aef86b832494babe9a404e086"
+  },
+  "result": "Exactly match the selected disjoint block sequence and whole-block assays, compute prism volumes with the existing exact interval measure, and prove ore/metal bounds at the same inclusive cutoff for every simultaneous choice of grades from the supplied ranges.",
+  "scope": {
+    "bytes": 2064,
+    "path": "release/formal-handoffs/GL-PILOT-MINERALS-R01/local-r01-grade-tonnage-scope.json",
+    "sha256": "sha256:7167cd5b46599f8ca368df5811613765475671242210c90ddf49663d6cc979e1"
+  },
+  "source": {
+    "bytes": 7680,
+    "path": "lean/GeoLean/Minerals/R01/GradeTonnage.lean",
+    "sha256": "sha256:65c71e1933ea309acf3d8e4c64551079b92f2c95f5d19e6e5e87630d74fb43b5"
+  },
+  "task": "GL-PILOT-MINERALS-R01-CHANGE-01"
+}
