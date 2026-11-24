@@ -1,0 +1,67 @@
+{
+  "candidate_baseline": "a5f210431a63ec70c0380b03da776a83d08805cd",
+  "contract": {
+    "compiler_fragment": {
+      "path": "lean/GeoLean/Language/V1/CompilerPipeline.lean",
+      "revision": "a5f210431a63ec70c0380b03da776a83d08805cd",
+      "sha256": "sha256:9b4dc5e6c8069c8c345dc27ad25b74e0d68fe91843481e9af122ab65ac9737c9"
+    },
+    "coverage_ledger": {
+      "path": "provenance/scicert-plan/specification/scientific-language-earth-coverage.json",
+      "revision": "a5f210431a63ec70c0380b03da776a83d08805cd",
+      "sha256": "sha256:1b9c5ba30e229302efb32235bff7d97e82a459e4eefef2f80c03cb8b15e4a2f9"
+    },
+    "edition": "1.0",
+    "grammar": {
+      "path": "provenance/scicert-plan/specification/scientific-language.ebnf",
+      "revision": "a5f210431a63ec70c0380b03da776a83d08805cd",
+      "sha256": "sha256:a05f8df5be4efe7c24594a288d766f451f8e96ae3ef70ac41228f739957833d3"
+    },
+    "grammar_revision": "SCL-1.0-DRAFT-6",
+    "input_roles": [
+      "signed or independently selected source integer/decimal quantities and their units",
+      "measured original module bytes",
+      "compiler execution limits"
+    ],
+    "scope": "One local BAL compilation obligation for the GC038 inverse investigation. No whole component is marked implemented or scientifically qualified.",
+    "selected_earth_scope": {
+      "evaluation_family": "inverse",
+      "obligation_families": [
+        "BAL",
+        "CORE",
+        "EVAL",
+        "INV",
+        "OBS",
+        "UQ"
+      ],
+      "required_source_path": "examples/scientific-language/earth/GC038/study.sci",
+      "source_pointer": "/tasks/37",
+      "task_content_digest": "sha256:068cdde96fa8810bddf98dfbc45c44eee9caa28811963475e7a52eaf7e423acf",
+      "task_id": "GC038"
+    }
+  },
+  "depends_on": [],
+  "format": "geolean-local-water-budget-scope/1",
+  "next": "Encode the two explicit source functions and statements through CompilerPipeline. Compare original bytes, run the exact independent native and IR semantics, and prove output identity under accepted units and the nonnegative budget.",
+  "obligation": "Require a source-authored, fixed-support water volume budget to encode two typed sequential functions. Independently run the source evaluator and typed IR, retain the same complete output/trace, and bind successful closing volume to the exact nonnegative input/output balance after normalizing cubic units.",
+  "open_required_work": [
+    "GC038 still needs source-complete forward, inverse, uncertainty and observation work, estimated flow paths and transit distributions, full adopted support, real data provenance, reference execution and independent domain review.",
+    "Full Earth portfolio, cross-pilot and cross-science cases, all evaluation families, quantitative mechanisms and independent installed source-to-certificate evidence remain open.",
+    "The original source/hash and measurement identities, complete contracted language pipeline, exact physical sampling and field assumptions require independent adoption and installed replay."
+  ],
+  "owned_source": "lean/GeoLean/Language/V1/WaterBudget.lean",
+  "planned_exact_fixture": {
+    "arithmetic": "12 m³ + 5,000,000 cm³ - 6 m³ = 11 m³. The cube of 1/100 converts cm³ to m³.",
+    "bytes": 390,
+    "negative_control": "Change only the selected inflow exponent 3 to 2, and lower the matching new original projection. Refuse mixed area and volume at typed lowering.",
+    "negative_source": {
+      "bytes": 390,
+      "sha256": "sha256:416cd42b6ca4a33bedbed01204755608a2adbc8d992d26d53db1f6577e735be6"
+    },
+    "sha256": "sha256:31a8c50ffccef7d9755135e0ef1b0f5fefb019c969d6c42621683a76b7f0e42e",
+    "source": "language \"1.0\"; module earth.water_budget version \"1\";\nfn add_inflow(opening: Quantity<\"m^3\">, inflow: Quantity<\"m^3\">) -> Quantity<\"m^3\"> { return (opening+inflow); }\nfn remove_outflow(available: Quantity<\"m^3\">, outflow: Quantity<\"m^3\">) -> Quantity<\"m^3\"> { return (available-outflow); }\nlet available = add_inflow(12[m^3], 5000000[cm^3]);\nlet result = remove_outflow(available, 6[m^3]);"
+  },
+  "status": "scoped",
+  "task": "GL-W52-LANG01-SCOPE",
+  "theorem": "GeoLean.Language.V1.WaterBudget.Checked.original_compiled_balance"
+}
