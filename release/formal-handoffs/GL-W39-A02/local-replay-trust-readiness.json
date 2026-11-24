@@ -1,0 +1,178 @@
+{
+  "candidate_revision": "234d0a6a185a25b69c99b0b6c984c2afb5d8bda7",
+  "commands": {
+    "build": "lake --no-cache --rehash --no-ansi build +GeoLean.Proof.Replay",
+    "negative": "lake --no-ansi env lean -j 1 --tstack=65536 -M 8192 -o OUTPUT/Negative/ProofProgramScope.olean tests/lean/accept/ProofProgramScope.lean",
+    "positive": "lake --no-ansi env lean -j 1 --tstack=65536 -M 8192 -o OUTPUT/Positive/ProofProgramScope.olean tests/lean/accept/ProofProgramScope.lean"
+  },
+  "depends_on": [
+    "GL-W39-A02-CHANGE-01"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "expected": {
+    "negative": "Fresh same-candidate replay refuses the changed provider value for only the exact original packet bytes. The request, objects and other hash values are unchanged.",
+    "positive": "Kernel checks the original packet and request and the replacement provider preserves the checked request, graph, exact retained preimages and typed root."
+  },
+  "format": "geolean-local-replay-trust-readiness/1",
+  "historical_manifest": {
+    "bytes": 9220,
+    "path": "release/formal-handoffs/GL-W39-A02/local-replay-trust.json",
+    "sha256": "sha256:efc817fbc8e5404cef2d7f30d7722288f7ed8da73fcd969002bb6b3bd768ec09"
+  },
+  "historical_task_evidence": [
+    {
+      "key": "scope",
+      "record": {
+        "bytes": 1368,
+        "path": "release/formal-handoffs/GL-W39-A02/local-replay-trust.json",
+        "revision": "39f5699695e07ec2307007c01b5c2a47b907cbd5",
+        "sha256": "sha256:883f9ee51e4755fedd572005a88edd49317a0b3f676607b8c12067d9896739aa"
+      },
+      "source": {
+        "bytes": 6160,
+        "path": "lean/GeoLean/Proof/Replay.lean",
+        "revision": "39f5699695e07ec2307007c01b5c2a47b907cbd5",
+        "sha256": "sha256:1d2dbaac84da5c83fcc0b2aa6239193dce94fdd74d5b54a309a0ec2d61016ce6"
+      },
+      "task": "GL-W39-A02-SCOPE"
+    },
+    {
+      "key": "checked_exact_host_hash_preimage_boundary",
+      "record": {
+        "bytes": 2351,
+        "path": "release/formal-handoffs/GL-W39-A02/local-replay-trust.json",
+        "revision": "20709a7e55ccf2b031df71fb8b85d171027d929f",
+        "sha256": "sha256:d41e003a2382738e14af33e99be21a58dc1dedb05e343a416e357e6e44fcdeb1"
+      },
+      "source": {
+        "bytes": 7674,
+        "path": "lean/GeoLean/Proof/Replay.lean",
+        "revision": "20709a7e55ccf2b031df71fb8b85d171027d929f",
+        "sha256": "sha256:050c09d77444ea6b9f483a423e837119fa8c3ff4b30c8d1095092f7e1aca2220"
+      },
+      "task": "GL-W39-A02-CHANGE-01"
+    },
+    {
+      "key": "same_original_material_under_rebound_provider",
+      "record": {
+        "bytes": 5077,
+        "path": "release/formal-handoffs/GL-W39-A02/local-replay-trust.json",
+        "revision": "6b97897ab8d11df84dfd20e29b0ef6b5f12d9cc3",
+        "sha256": "sha256:710f348e52b8c671e30a2c522a131cb8feddccc69e2ec52211cff07e5fcf5dc0"
+      },
+      "source": {
+        "bytes": 8001,
+        "path": "tests/lean/accept/ProofProgramScope.lean",
+        "revision": "6b97897ab8d11df84dfd20e29b0ef6b5f12d9cc3",
+        "sha256": "sha256:f1f70b54216f262f9631d5149c4bf05aa6d4cac25c5d7b1dca787aba1bef3c5c"
+      },
+      "task": "GL-W39-A02-FIXTURE-POSITIVE"
+    },
+    {
+      "key": "original_replay_refuses_wrong_packet_digest_provider",
+      "record": {
+        "bytes": 8093,
+        "path": "release/formal-handoffs/GL-W39-A02/local-replay-trust.json",
+        "revision": "b2d40a44686272514252ad338fbb2ae7445ceb57",
+        "sha256": "sha256:2427858a3dc2ed55f4cbc71683e6af74b7063a2c50a985d76d8a94b1e3ed3a1c"
+      },
+      "source": {
+        "bytes": 8509,
+        "path": "tests/lean/accept/ProofProgramScope.lean",
+        "revision": "b2d40a44686272514252ad338fbb2ae7445ceb57",
+        "sha256": "sha256:bdc710627e5ed1ed243daf385a9a5f48e17c468a4477baec9976becd2595bb8d"
+      },
+      "task": "GL-W39-A02-FIXTURE-NEGATIVE"
+    },
+    {
+      "key": "local_original_replay_hash_trust_audit",
+      "record": {
+        "bytes": 9220,
+        "path": "release/formal-handoffs/GL-W39-A02/local-replay-trust.json",
+        "revision": "0dc9031aeab5c7da29922d0b03b1bdbbc8f48516",
+        "sha256": "sha256:efc817fbc8e5404cef2d7f30d7722288f7ed8da73fcd969002bb6b3bd768ec09"
+      },
+      "task": "GL-W39-A02-CHANGE-02"
+    }
+  ],
+  "remaining": [
+    "Independent selection of the actual installed hash provider and approved dependency environment.",
+    "Original leaf provenance and applicable external W06 and W07 handoffs."
+  ],
+  "scope_source_selection": "The recorded scope selects GeoLean.Proof.Replay. Use that exact proof module and original fixture in the standalone command.",
+  "selected_fixture": {
+    "bytes": 8509,
+    "path": "tests/lean/accept/ProofProgramScope.lean",
+    "sha256": "sha256:bdc710627e5ed1ed243daf385a9a5f48e17c468a4477baec9976becd2595bb8d"
+  },
+  "selected_sources": {
+    "GeoLean.Proof.Replay": {
+      "bytes": 10784,
+      "path": "lean/GeoLean/Proof/Replay.lean",
+      "sha256": "sha256:352f9c8dbc9d159ad2ba2d158c7ff358f1848c874b39b2ff449689fd2ebed864"
+    },
+    "GeoLean.Proof.Source": {
+      "bytes": 31342,
+      "path": "lean/GeoLean/Proof/Source.lean",
+      "sha256": "sha256:86819bcbfaa34200206db626144dd5d5b03acda2f7afee3f89ec2124800c7442"
+    },
+    "GeoLean.Wire.Graph.ReferenceBinding": {
+      "bytes": 8641,
+      "path": "lean/GeoLean/Wire/Graph/ReferenceBinding.lean",
+      "sha256": "sha256:c60b263857378e72ded1cfb0ef9d0ccb08a41e3a1de8e8b594278aa928382f8e"
+    }
+  },
+  "source_refinement": {
+    "current": {
+      "bytes": 10784,
+      "path": "lean/GeoLean/Proof/Replay.lean",
+      "sha256": "sha256:352f9c8dbc9d159ad2ba2d158c7ff358f1848c874b39b2ff449689fd2ebed864"
+    },
+    "historical": {
+      "bytes": 7674,
+      "path": "lean/GeoLean/Proof/Replay.lean",
+      "revision": "20709a7e55ccf2b031df71fb8b85d171027d929f",
+      "sha256": "sha256:050c09d77444ea6b9f483a423e837119fa8c3ff4b30c8d1095092f7e1aca2220"
+    },
+    "meaning": "The later typed FEM mean theorem extends the module. The existing digest rebind implementation and rebound soundness declaration are byte-for-byte identical."
+  },
+  "task": "GL-W39-A02-READY",
+  "upstream_audits": {
+    "GL-W06-AUDIT": {
+      "named_declarations": 10,
+      "record": {
+        "bytes": 29024,
+        "path": "release/formal-handoffs/GL-W06/exact-method-handoff.json",
+        "revision": "509084d2279acafaa6d69d6d76265eb956c076a7",
+        "sha256": "sha256:f847d236fee0b0dcebda53d1d451132a48effa6400960d337992e49060e9b480"
+      },
+      "section": "plan_evidence / named_axiom_audit",
+      "use": "Pin the actual bounded original request, selected certificate root and the independent typed leaf assumption boundary."
+    },
+    "GL-W07-A01-AUDIT": {
+      "named_declarations": 4,
+      "published_artifact": {
+        "bytes": 34047,
+        "path": "release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json",
+        "revision": "c6cd97e7caee5926a4c7cdc4b1ecdad20c2dd20e",
+        "sha256": "sha256:fd9ac38f8589f1ed0e214703f98ad3af02f9d0b68d1d6d63e78189ea5fdb0418"
+      },
+      "record": {
+        "bytes": 14582,
+        "path": "release/formal-handoffs/GL-W07-A01/local-assumption-source.json",
+        "revision": "2ae2ef40b231691b5b26b947d1b578de155228e8",
+        "sha256": "sha256:082211ebec373c2ce91a798938caf89957c4a4cd74535d7bf77b170c1c493f7f"
+      },
+      "section": "formal_audit",
+      "source_revision": "3e8f5d8ee7583e86fc15c07aa33175dadbd373d1",
+      "use": "The original circular-cut selected assumption receipt retains its declared mathematical premise. Rebinding digest providers must not erase or introduce such assumptions."
+    }
+  }
+}
