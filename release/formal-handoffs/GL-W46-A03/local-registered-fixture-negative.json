@@ -1,0 +1,107 @@
+{
+  "archive_replay_inputs": {
+    "declared_omitted_from_runtime_fixture": [],
+    "expected_exit_code": 0,
+    "field": "original_inventory",
+    "inventory": {
+      "bytes": 34077,
+      "path": "release/formal-handoffs/GL-W46-A03/local-discrepancy-transfer-readiness.json",
+      "revision": "0f4b37c307ba46fa6722f1528a6ce2b96920aa09",
+      "sha256": "sha256:9159e0da9dcb68b9014e0563c824d7a4a7ccb2b69f745cddae7603c7afff2208"
+    },
+    "observed_fixture_object_sha256": "sha256:8be62930ac2682bd1425c0f0ce3b623e11d0819ab2c5e96a578da306323868d5",
+    "versioned_input_path_count": 57,
+    "versioned_original_inventory_sha256": "sha256:baf2c55360344bcb79fe3f837cc2889e8edfb893cda2b7677b0635b57e57147b"
+  },
+  "archive_source": {
+    "bytes": 21656,
+    "path": "tests/lean/accept/DiscrepancyTransferSource.lean",
+    "revision": "0425e82b514dc0d9ae58cc6e24e31155af6ee244",
+    "sha256": "sha256:2112cb2d7c5100574872c8ecc42c9b40336f6c210c7df05f9a73fe93de5ea483"
+  },
+  "baseline_fixture": {
+    "bytes": 4602,
+    "path": "release/formal-handoffs/GL-W46-A03/local-registered-fixture-positive.json",
+    "sha256": "sha256:36a20d4bd94a72e9951b50818181a9f3d342cc894aadde524d56d482c16f0def"
+  },
+  "candidate_scope": "Retained synthetic GeoLean proof fixture.",
+  "depends_on": [
+    "GL-W46-A03-SCOPE"
+  ],
+  "expected": {
+    "exact_native_failure": ".reportRejected",
+    "registered_request_unchanged": true,
+    "replay_accepted": false,
+    "substitution": {
+      "field": "empirical",
+      "original": null,
+      "submitted": "supported"
+    }
+  },
+  "format": "geolean-w46-registered-fixture/1",
+  "historical_audit": {
+    "bytes": 56743,
+    "path": "release/formal-handoffs/GL-W46-A03/local-discrepancy-transfer-audit.json",
+    "revision": "c1f431e3bfbd8eec7a5e275ac1f01bc6d9c2ca35",
+    "sha256": "sha256:fccad6f005a0dda551a225cd228690fb4edefff326945b1e02125fe8d2ec8adb"
+  },
+  "historical_readiness": {
+    "bytes": 34077,
+    "path": "release/formal-handoffs/GL-W46-A03/local-discrepancy-transfer-readiness.json",
+    "revision": "0f4b37c307ba46fa6722f1528a6ce2b96920aa09",
+    "sha256": "sha256:9159e0da9dcb68b9014e0563c824d7a4a7ccb2b69f745cddae7603c7afff2208"
+  },
+  "historical_replay": {
+    "bytes": 37241,
+    "path": "release/formal-handoffs/GL-W46-A03/local-discrepancy-transfer-replay-negative.json",
+    "revision": "e05a182223ee0ec6444c6a26e9579ac8a6509a20",
+    "sha256": "sha256:88b757eceb97eec666b68a68aad66babbf386d4e97271ceb854fbb4a11f062ea"
+  },
+  "independent_calculation": "The separately pinned warrants connect the exact anchor, extrapolation, scale change and regime change. Add 1/5, 1/10, 3/10 and 3/5 exactly once to reach the frozen tolerance of 6/5.",
+  "reconstructed_originals": {
+    "tests/fixtures/discrepancy_transfer/controls/empirical-promotion/report.json": {
+      "bytes": 306,
+      "sha256": "sha256:b063675ec1f3cb275434d90013bfc3cc5e633757d33bb88f9a5d18ff793a906d"
+    },
+    "tests/fixtures/discrepancy_transfer/original/warrants/anchor.json": {
+      "bytes": 1350,
+      "sha256": "sha256:69fa7b86606dc3f7e8baebd2ffb922dc5e2e12a96885d2f386461ecc1ad5884a"
+    },
+    "tests/fixtures/discrepancy_transfer/original/warrants/location.json": {
+      "bytes": 1348,
+      "sha256": "sha256:3c0e64bce79ad5d59b705dcc7572127037f5c395353a766ac3060f00647e650a"
+    },
+    "tests/fixtures/discrepancy_transfer/original/warrants/regime.json": {
+      "bytes": 1347,
+      "sha256": "sha256:bc17126a19f8e2406d47a7b53c7e83bea2a0e15dceede31c6841d946ea0ffec8"
+    },
+    "tests/fixtures/discrepancy_transfer/original/warrants/scale.json": {
+      "bytes": 1348,
+      "sha256": "sha256:e8e3a1c6a9d33b806301654ba561dc0fca07af682c3a815228e66f18dc5541cc"
+    },
+    "tests/fixtures/discrepancy_transfer/transfer/report.json": {
+      "bytes": 282,
+      "sha256": "sha256:5ab5a71ece7c3b30dd774137b5a1014616b851610c71cd208de1eb82f346d9af"
+    },
+    "tests/fixtures/discrepancy_transfer/transfer/request.json": {
+      "bytes": 3269,
+      "sha256": "sha256:9c31cc53a96f5ea9a64057da310e2b10c30efa76191a2f4dc2fcecf9a5fb6de2"
+    }
+  },
+  "remaining": "Actual adopted originals, scientific warrants or calibration scope, and candidate qualification remain external.",
+  "scope": {
+    "bytes": 36619,
+    "path": "release/formal-handoffs/GL-W46-A03/local-validation-discrepancy-transfer.json",
+    "revision": "2c11eb9b492ded14b3975aa094ef6feca34e65f1",
+    "sha256": "sha256:f419bf2363bcbef9b66f1c025a36af67a711f3e12f04257fad8fe85baf2f5a90"
+  },
+  "selection": {
+    "case": "transfer",
+    "control": "empirical-promotion",
+    "executed_guard": "#guard refuses\n  { transferInput with report := \u27e8raw (include_str \"../../fixtures/discrepancy_transfer/controls/empirical-promotion/report.json\"), \u27e8\"sha256:b063675ec1f3cb275434d90013bfc3cc5e633757d33bb88f9a5d18ff793a906d\", 306\u27e9\u27e9 }\n  transferSelection\n  .reportRejected",
+    "reference_report": "tests/fixtures/discrepancy_transfer/transfer/report.json",
+    "request": "tests/fixtures/discrepancy_transfer/transfer/request.json",
+    "substituted_report": "tests/fixtures/discrepancy_transfer/controls/empirical-promotion/report.json"
+  },
+  "task": "GL-W46-A03-FIXTURE-NEGATIVE"
+}
