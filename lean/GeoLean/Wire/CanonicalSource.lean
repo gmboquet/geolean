@@ -11,6 +11,14 @@ def DigestDomain.preimage : DigestDomain → List UInt8 → List UInt8
   | .geoLeanCoreV02 => geoleanHashPreimage
   | .sciCertCoreV02 => hashPreimage
 
+theorem DigestDomain.of_preimage_eq {left right : DigestDomain} {a b : List UInt8}
+    (equal : left.preimage a = right.preimage b) : left = right := by
+  cases left <;> cases right <;> try rfl
+  · have heads : some (UInt8.ofNat 'g'.toNat) = some (UInt8.ofNat 's'.toNat) := congrArg List.head? equal
+    exact False.elim ((by decide : some (UInt8.ofNat 'g'.toNat) ≠ some (UInt8.ofNat 's'.toNat)) heads)
+  · have heads : some (UInt8.ofNat 's'.toNat) = some (UInt8.ofNat 'g'.toNat) := congrArg List.head? equal
+    exact False.elim ((by decide : some (UInt8.ofNat 's'.toNat) ≠ some (UInt8.ofNat 'g'.toNat)) heads)
+
 structure CheckedSource (input : List UInt8) (limits : Limits) where
   value : Value
   canonical : List UInt8
@@ -78,6 +86,21 @@ theorem CheckedSource.preimage_meaning_iff {a b limitsA limitsB}
   | geoLeanCoreV02 => exact geoleanHashPreimage_meaning_iff firstKeys secondKeys firstEncoded secondEncoded
   | sciCertCoreV02 => exact hashPreimage_meaning_iff firstKeys secondKeys firstEncoded secondEncoded
 
+/-- A checked preimage retains the selected namespace and the normalized
+    meaning of the original, even when the two originals use different limits. -/
+theorem CheckedSource.selected_preimage_meaning_iff {a b limitsA limitsB}
+    (first : CheckedSource a limitsA) (second : CheckedSource b limitsB) (left right : DigestDomain) :
+    first.preimage left = second.preimage right ↔ left = right ∧ Same first.value second.value := by
+  constructor
+  · intro equal
+    have domain := DigestDomain.of_preimage_eq equal
+    subst right
+    exact ⟨rfl, (first.preimage_meaning_iff second left).mp equal⟩
+  · rintro ⟨rfl, meaning⟩
+    exact (first.preimage_meaning_iff second left).mpr meaning
+
+#print axioms DigestDomain.of_preimage_eq
+#print axioms CheckedSource.selected_preimage_meaning_iff
 #print axioms checkSource_of_canonicalEncodeFast
 
 end GeoLean.Wire.Canonical

@@ -55,6 +55,8 @@ import GeoLean.Foundation.FrozenE2EProducer
 #print axioms GeoLean.Wire.Canonical.CheckedSource.sound
 #print axioms GeoLean.Wire.Canonical.CheckedSource.ingress_agrees
 #print axioms GeoLean.Wire.Canonical.CheckedSource.preimage_meaning_iff
+#print axioms GeoLean.Wire.Canonical.DigestDomain.of_preimage_eq
+#print axioms GeoLean.Wire.Canonical.CheckedSource.selected_preimage_meaning_iff
 #print axioms GeoLean.Wire.Canonical.hashPreimage_meaning_iff
 #print axioms GeoLean.Wire.Canonical.geoleanHashPreimage_meaning_iff
 
