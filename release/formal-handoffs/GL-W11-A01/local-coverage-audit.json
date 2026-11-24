@@ -1,0 +1,389 @@
+{
+  "audit_process": {
+    "command": "Prepend actual/original and actual/translated to pinned Lake LEAN_PATH and compile the audit fixture.",
+    "exit_code": 0,
+    "log": {
+      "artifact": "audit.log",
+      "bytes": 12423,
+      "sha256": "sha256:e387bb19313fc1715e594e633af96295dd946b640a60654b8661190b67937b52"
+    },
+    "object": {
+      "artifact": "AuditDirectCoverage.olean",
+      "bytes": 37808,
+      "sha256": "sha256:d1571ce0edf42fa23c94f62287bf56b9638b2afef87cc7029408dbceb2e5f8f6"
+    },
+    "source": {
+      "bytes": 2688,
+      "path": "tests/lean/support/w11_fixed_coverage/AuditDirectCoverage.lean",
+      "sha256": "sha256:0deec2efe6a9ba029d1630dfcfcc0ab963391961b50bf83b5a5859b9176e5f9d"
+    }
+  },
+  "depends_on": [
+    "GL-W11-A01-REPLAY-POSITIVE",
+    "GL-W11-A01-REPLAY-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73",
+    "toolchain": "leanprover/lean4:v4.24.0"
+  },
+  "format": "geolean-local-w11-a01-coverage-audit/1",
+  "historical_w11_signature_count_matched": 10,
+  "imports": {
+    "external_bundle_matches": 3244,
+    "external_count": 3244,
+    "external_inventory_sha256": "sha256:3aa7f9595cffb8aae210eb21b7f7668a0b515292b28548252e5c969f0d31c3c0",
+    "identification": "Union of the transitive Lake import-artifact lists for the selected source and fixture-support roots. GeoLean source bytes come from the selected Git candidate. All original external sources and every listed external object match the approved bundle inventory.",
+    "owned_count": 113,
+    "owned_inventory_sha256": "sha256:25df5b616872c484291d6366bc380f5a49e673ab0ad18c1a63a4a630404f11dd",
+    "owned_rebuilt_count": 62,
+    "target_identities": {
+      "GeoLean.BoundedMean": {
+        "import_module_count": 3237,
+        "object": {
+          "bytes": 338840,
+          "path": ".lake/build/lib/lean/GeoLean/BoundedMean.olean",
+          "sha256": "sha256:eddb68dded347e8f162141507278f90dc8193095ed300e0d2b8f68dac0f65f35"
+        },
+        "setup_import_roster_sha256": "sha256:165186cb077d879bcdc761471d359f367954ab0be208c79baf3ccb5252bb5987",
+        "source": {
+          "bytes": 5369,
+          "path": "lean/GeoLean/BoundedMean.lean",
+          "sha256": "sha256:6f352263d3a2c6a87f807f871385f0a2e46973b1f02a1474e57ff2251b33887b"
+        }
+      },
+      "GeoLean.Wire.Scientific.Methods.MethodConstruction": {
+        "import_module_count": 3356,
+        "object": {
+          "bytes": 137600,
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/Methods/MethodConstruction.olean",
+          "sha256": "sha256:01fbcf8c04dc064bc7153fe8a778f24789aff2de7bea8a5a70144fefd1ebcbf3"
+        },
+        "setup_import_roster_sha256": "sha256:5a9244e84581f1d9bbd04795a0819960c6e862eb4132bda0f919709882f9ce9f",
+        "source": {
+          "bytes": 3561,
+          "path": "lean/GeoLean/Wire/Scientific/Methods/MethodConstruction.lean",
+          "sha256": "sha256:1adfd8f04ca4cbc64d08767857e9eec28e37fb7cc25b82a97f7b1a0fad2e5e26"
+        }
+      },
+      "GeoLean.Wire.Scientific.Predicates.Concentration": {
+        "import_module_count": 3298,
+        "object": {
+          "bytes": 286928,
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Scientific/Predicates/Concentration.olean",
+          "sha256": "sha256:44f69a74a03d444593b890c6cc213b990b2c656806bdafcfa4cf8c87c95e84bb"
+        },
+        "setup_import_roster_sha256": "sha256:c886c5548f65e4b769edf32b016842e6b17b06ce47d575fc1c983582ada82322",
+        "source": {
+          "bytes": 6218,
+          "path": "lean/GeoLean/Wire/Scientific/Predicates/Concentration.lean",
+          "sha256": "sha256:bcf908825bc11b01ccd23e530bc7e74bde8202125d492d3ae51f156ce6546c9d"
+        }
+      }
+    }
+  },
+  "named_declarations": {
+    "GeoLean.Analysis.bounded_mean_tail": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.Analysis.bounded_mean_tail.{u_1} {\u03a9 : Type u_1} [MeasurableSpace \u03a9] (\u03bc : MeasureTheory.Measure \u03a9)\n  [MeasureTheory.IsProbabilityMeasure \u03bc] (n : \u2115) (hn : 0 < n) (X : Fin n \u2192 \u03a9 \u2192 \u211d) (a b mean radius : \u211d) (hab : a < b)\n  (hradius : 0 \u2264 radius) (independent : ProbabilityTheory.iIndepFun X \u03bc)\n  (measurable : \u2200 (i : Fin n), AEMeasurable (X i) \u03bc) (bounded : \u2200 (i : Fin n), \u2200\u1d50 (\u03c9 : \u03a9) \u2202\u03bc, X i \u03c9 \u2208 Set.Icc a b)\n  (expectation : \u2200 (i : Fin n), \u222b (\u03c9 : \u03a9), X i \u03c9 \u2202\u03bc = mean) :\n  \u03bc.real {\u03c9 | radius < |(\u2211 i, X i \u03c9) / \u2191n - mean|} \u2264 2 * Real.exp (-2 * \u2191n * radius ^ 2 / (b - a) ^ 2)"
+    },
+    "GeoLean.Analysis.certified_enclosed_mean": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.Analysis.certified_enclosed_mean.{u_1} {\u03a9 : Type u_1} [MeasurableSpace \u03a9] (\u03bc : MeasureTheory.Measure \u03a9)\n  [MeasureTheory.IsProbabilityMeasure \u03bc] (n : \u2115) (hn : 0 < n) (X lower upper : Fin n \u2192 \u03a9 \u2192 \u211d) (a b mean radius \u03b4 : \u211d)\n  (hab : a < b) (hradius : 0 \u2264 radius) (h\u03b4 : 0 < \u03b4) (independent : ProbabilityTheory.iIndepFun X \u03bc)\n  (measurable : \u2200 (i : Fin n), AEMeasurable (X i) \u03bc) (bounded : \u2200 (i : Fin n), \u2200\u1d50 (\u03c9 : \u03a9) \u2202\u03bc, X i \u03c9 \u2208 Set.Icc a b)\n  (expectation : \u2200 (i : Fin n), \u222b (\u03c9 : \u03a9), X i \u03c9 \u2202\u03bc = mean)\n  (enclosure : \u2200 (i : Fin n) (\u03c9 : \u03a9), lower i \u03c9 \u2264 X i \u03c9 \u2227 X i \u03c9 \u2264 upper i \u03c9)\n  (witness : 2 / \u03b4 \u2264 Real.exp (2 * \u2191n * radius ^ 2 / (b - a) ^ 2)) :\n  \u03bc.real {\u03c9 | \u00ac((\u2211 i, lower i \u03c9) / \u2191n - radius \u2264 mean \u2227 mean \u2264 (\u2211 i, upper i \u03c9) / \u2191n + radius)} \u2264 \u03b4"
+    },
+    "GeoLean.Analysis.coverage_probability_of_failure_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.Analysis.coverage_probability_of_failure_bound.{u_1} {\u03a9 : Type u_1} [MeasurableSpace \u03a9]\n  (\u03bc : MeasureTheory.Measure \u03a9) [MeasureTheory.IsProbabilityMeasure \u03bc] (success : Set \u03a9)\n  (measurable : MeasurableSet success) (\u03b4 : \u211d) (failure : \u03bc.real success\u1d9c \u2264 \u03b4) : 1 - \u03b4 \u2264 \u03bc.real success"
+    },
+    "GeoLean.FixedBernoulliDirectCoverage.success_10000": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.FixedBernoulliDirectCoverage.success_10000 (\u03b8 : \u2191GeoLean.Bernoulli.Parameter) :\n  99 / 100 \u2264\n    (GeoLean.Bernoulli.law 10000 \u03b8).real\n      {\u03c9 |\n        \u2200 (trace : GeoLean.Procedure.Trace 10000 (1 / 2) (1 / 500)),\n          GeoLean.Procedure.intervalLower trace 0 (407 / 50000) \u03c9 \u2264 \u2191\u03b8 * (1 / 2) \u2227\n            \u2191\u03b8 * (1 / 2) \u2264 GeoLean.Procedure.intervalUpper trace (1 / 2) (407 / 50000) \u03c9}"
+    },
+    "GeoLean.FixedBernoulliDirectCoverage.success_16": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.FixedBernoulliDirectCoverage.success_16 (\u03b8 : \u2191GeoLean.Bernoulli.Parameter) :\n  2 / 3 \u2264\n    (GeoLean.Bernoulli.law 16 \u03b8).real\n      {\u03c9 |\n        \u2200 (trace : GeoLean.Procedure.Trace 16 (1 / 2) (1 / 4)),\n          GeoLean.Procedure.intervalLower trace 0 (1 / 8) \u03c9 \u2264 \u2191\u03b8 * (1 / 2) \u2227\n            \u2191\u03b8 * (1 / 2) \u2264 GeoLean.Procedure.intervalUpper trace (1 / 2) (1 / 8) \u03c9}"
+    },
+    "GeoLean.FixedBernoulliTail.coverage": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.FixedBernoulliTail.coverage (\u03b8 : \u2191GeoLean.Bernoulli.Parameter)\n  (trace : GeoLean.Procedure.Trace 16 (1 / 2) (1 / 4)) :\n  (GeoLean.Bernoulli.law 16 \u03b8).real\n      {\u03c9 |\n        \u00ac(GeoLean.Procedure.intervalLower trace 0 (1 / 8) \u03c9 \u2264 \u2191\u03b8 * (1 / 2) \u2227\n            \u2191\u03b8 * (1 / 2) \u2264 GeoLean.Procedure.intervalUpper trace (1 / 2) (1 / 8) \u03c9)} \u2264\n    1 / 3"
+    },
+    "GeoLean.FixedBernoulliTail.foreign_argument_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.FixedBernoulliTail.foreign_argument_refused :\n  \u00acGeoLean.Scientific.Predicates.MeanTailCompatible 16 0 (1 / 2) (1 / 8) (1 / 3) 3 6"
+    },
+    "GeoLean.FixedBernoulliTail.insufficient_lower_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.FixedBernoulliTail.insufficient_lower_refused :\n  \u00acGeoLean.Scientific.Predicates.MeanTailCompatible 16 0 (1 / 2) (1 / 8) (1 / 3) 2 5"
+    },
+    "GeoLean.FixedBernoulliTail.reference_coverage": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.FixedBernoulliTail.reference_coverage (\u03b8 : \u2191GeoLean.Bernoulli.Parameter)\n  (trace : GeoLean.Procedure.Trace 10000 (1 / 2) (1 / 500)) :\n  (GeoLean.Bernoulli.law 10000 \u03b8).real\n      {\u03c9 |\n        \u00ac(GeoLean.Procedure.intervalLower trace 0 (407 / 50000) \u03c9 \u2264 \u2191\u03b8 * (1 / 2) \u2227\n            \u2191\u03b8 * (1 / 2) \u2264 GeoLean.Procedure.intervalUpper trace (1 / 2) (407 / 50000) \u03c9)} \u2264\n    1 / 100"
+    },
+    "GeoLean.FixedBernoulliTail.stale_count_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.FixedBernoulliTail.stale_count_refused :\n  \u00acGeoLean.Scientific.Predicates.MeanTailCompatible 15 0 (1 / 2) (1 / 8) (1 / 3) 2 6"
+    },
+    "GeoLean.FixedBernoulliTail.stale_radius_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.FixedBernoulliTail.stale_radius_refused :\n  \u00acGeoLean.Scientific.Predicates.MeanTailCompatible 16 0 (1 / 2) (1 / 16) (1 / 3) 2 6"
+    },
+    "GeoLean.FixedBernoulliTail.stale_support_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.FixedBernoulliTail.stale_support_refused :\n  \u00acGeoLean.Scientific.Predicates.MeanTailCompatible 16 0 1 (1 / 8) (1 / 3) 2 6"
+    },
+    "GeoLean.FixedBernoulliTail.tighter_risk_refused": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.FixedBernoulliTail.tighter_risk_refused :\n  \u00acGeoLean.Scientific.Predicates.MeanTailCompatible 16 0 (1 / 2) (1 / 8) (1 / 4) 2 6"
+    },
+    "GeoLean.Procedure.mean_coverage": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.Procedure.mean_coverage (n : \u2115) (hn : 0 < n) (q a b numerical radius \u03b4 : \u211d) (hab : a < b) (ha0 : a \u2264 0)\n  (h0b : 0 \u2264 b) (haq : a \u2264 q) (hqb : q \u2264 b) (hradius : 0 \u2264 radius) (h\u03b4 : 0 < \u03b4)\n  (witness : 2 / \u03b4 \u2264 Real.exp (2 * \u2191n * radius ^ 2 / (b - a) ^ 2)) (\u03b8 : \u2191GeoLean.Bernoulli.Parameter)\n  (trace : GeoLean.Procedure.Trace n q numerical) :\n  (GeoLean.Bernoulli.law n \u03b8).real\n      {\u03c9 |\n        \u00ac(GeoLean.Procedure.intervalLower trace a radius \u03c9 \u2264 \u2191\u03b8 * q \u2227\n            \u2191\u03b8 * q \u2264 GeoLean.Procedure.intervalUpper trace b radius \u03c9)} \u2264\n    \u03b4"
+    },
+    "GeoLean.Procedure.simultaneous_of_uniform": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.Procedure.simultaneous_of_uniform {n : \u2115} {q numerical : \u211d} (\u03bc : MeasureTheory.Measure (Fin n \u2192 Bool))\n  [MeasureTheory.IsProbabilityMeasure \u03bc] (a b radius mean \u03b4 : \u211d)\n  (coverage :\n    \u2200 (trace : GeoLean.Procedure.Trace n q numerical),\n      \u03bc.real\n          {\u03c9 |\n            \u00ac(GeoLean.Procedure.intervalLower trace a radius \u03c9 \u2264 mean \u2227\n                mean \u2264 GeoLean.Procedure.intervalUpper trace b radius \u03c9)} \u2264\n        \u03b4) :\n  \u03bc.real\n      {\u03c9 |\n        \u2203 trace,\n          \u00ac(GeoLean.Procedure.intervalLower trace a radius \u03c9 \u2264 mean \u2227\n              mean \u2264 GeoLean.Procedure.intervalUpper trace b radius \u03c9)} \u2264\n    \u03b4"
+    },
+    "GeoLean.Scientific.Claims.buildProposition_source": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.Scientific.Claims.buildProposition_source {fuel : \u2115} {entries : List GeoLean.Wire.Graph.Entry}\n  {child :\n    (\u0393 : GeoLean.Scientific.Context) \u2192\n      (p : GeoLean.Scientific.Claims.RawProposition) \u2192\n        Option (GeoLean.Scientific.Claims.TypedProposition entries \u0393 (GeoLean.Scientific.Claims.propositionValue p))}\n  {\u0393 : GeoLean.Scientific.Context} {raw : GeoLean.Scientific.Claims.RawProposition}\n  {result : (input : GeoLean.Scientific.Json) \u00d7 GeoLean.Scientific.Claims.TypedProposition entries \u0393 input}\n  (built : GeoLean.Scientific.Claims.buildProposition fuel entries child \u0393 raw = Option.some result) :\n  result.fst = GeoLean.Scientific.Claims.propositionValue raw"
+    },
+    "GeoLean.Scientific.Claims.elaborateProposition_accepts": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.Scientific.Claims.elaborateProposition_accepts {fuel : \u2115} {entries : List GeoLean.Wire.Graph.Entry}\n  {\u0393 : GeoLean.Scientific.Context} {raw : GeoLean.Scientific.Claims.RawProposition} :\n  (GeoLean.Scientific.Claims.elaborateProposition (fuel + 1) entries \u0393 raw).isSome =\n    (GeoLean.Scientific.Claims.buildProposition fuel entries\n        (GeoLean.Scientific.Claims.elaborateProposition fuel entries) \u0393 raw).isSome"
+    },
+    "GeoLean.Scientific.Methods.certifyMethodRoot_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.Scientific.Methods.certifyMethodRoot_sound {bytes : List UInt8} {limits : GeoLean.Wire.Limits}\n  {selector : GeoLean.Wire.Graph.RootSelector} {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth fuel : \u2115}\n  {approval : GeoLean.Scientific.Roots.EnvironmentApproval}\n  {root : GeoLean.Scientific.Roots.ScientificRoot bytes limits selector inventory depth approval} :\n  GeoLean.Scientific.Methods.certifyMethodRoot bytes limits selector inventory depth fuel approval = Option.some root \u2192\n    \u2200 (world : GeoLean.Scientific.Claims.World)\n      (holds : GeoLean.Scientific.Roots.AssumptionsHold \u22ef root.assumptions world),\n      GeoLean.Scientific.Claims.statementMeaning \u22ef root.selected.conclusion world"
+    },
+    "GeoLean.Scientific.Methods.mean_from_pointwise": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.Scientific.Methods.mean_from_pointwise {entries : List GeoLean.Wire.Graph.Entry}\n  (unique : GeoLean.Wire.Graph.UniqueEntries entries) (source : GeoLean.Scientific.Methods.PointwiseData entries)\n  (goal : GeoLean.Scientific.Methods.MeanData entries)\n  (modelSame : source.reference = goal.procedure.procedure.experiment.object.payload.value.model)\n  (tail : GeoLean.Scientific.Methods.ExponentialData)\n  (width :\n    goal.procedure.procedure.experiment.model.object.payload.value.outputRange.lower.value <\n      goal.procedure.procedure.experiment.model.object.payload.value.outputRange.upper.value)\n  (argument : tail.argument = GeoLean.Scientific.Predicates.rationalExponent goal.procedure.procedure)\n  (lower : 2 / goal.procedure.procedure.object.payload.value.failure.value \u2264 tail.lower)\n  (world : GeoLean.Scientific.Claims.World)\n  (rangeProof : GeoLean.Scientific.Methods.PointwiseData.meaning unique source world) (tailProof : tail.meaning world) :\n  GeoLean.Scientific.Methods.MeanData.meaning unique goal world"
+    },
+    "GeoLean.Scientific.Predicates.MeanTailCompatible.sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.Scientific.Predicates.MeanTailCompatible.sound {count : \u2115} {lower upper radius failure argument bound : \u211a}\n  {degree : \u2115}\n  (compatible : GeoLean.Scientific.Predicates.MeanTailCompatible count lower upper radius failure argument bound)\n  (witness : GeoLean.Scientific.Predicates.TaylorBound argument degree bound) :\n  2 / \u2191failure \u2264 Real.exp \u2191(GeoLean.Scientific.Predicates.bernoulliExponent count lower upper radius)"
+    },
+    "GeoLean.Scientific.Roots.scientificRoot_original_bytes": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.Scientific.Roots.scientificRoot_original_bytes {bytes : List UInt8} {limits : GeoLean.Wire.Limits}\n  {selector : GeoLean.Wire.Graph.RootSelector} {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : \u2115}\n  {approval : GeoLean.Scientific.Roots.EnvironmentApproval}\n  (root : GeoLean.Scientific.Roots.ScientificRoot bytes limits selector inventory depth approval) :\n  GeoLean.Wire.Graph.decodePacketBytes bytes limits = Except.ok root.selected.source.view.packet \u2227\n    root.selected.source.view.packet.roots[selector.index]? = Option.some root.selected.reference.raw \u2227\n      root.selected.reference.raw = selector.expected \u2227\n        GeoLean.Wire.Graph.AdmissibleRoot root.selected.source.view.packet selector depth"
+    },
+    "GeoLean.Scientific.Roots.scientificRoot_without_assumptions": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.Scientific.Roots.scientificRoot_without_assumptions {bytes : List UInt8} {limits : GeoLean.Wire.Limits}\n  {selector : GeoLean.Wire.Graph.RootSelector} {inventory : GeoLean.Wire.Graph.InventoryWitness} {depth : \u2115}\n  {approval : GeoLean.Scientific.Roots.EnvironmentApproval}\n  (root : GeoLean.Scientific.Roots.ScientificRoot bytes limits selector inventory depth approval)\n  (empty : root.assumptions = []) (world : GeoLean.Scientific.Claims.World) :\n  GeoLean.Scientific.Claims.statementMeaning \u22ef root.selected.conclusion world"
+    }
+  },
+  "observed": {
+    "fixed_product_success_lower": {
+      "10000": "99/100",
+      "16": "2/3"
+    },
+    "negative_premises_replayed_independently": true,
+    "original_typed_proofs_without_assumptions": [
+      "reference",
+      "small-count"
+    ],
+    "rejected_changed_coverage_roots": [
+      "foreign-radius",
+      "foreign-sample-count",
+      "foreign-support-width",
+      "foreign-tail-argument",
+      "insufficient-exponential-floor",
+      "tighter-risk"
+    ],
+    "shared_event_all_conforming_traces": true
+  },
+  "readiness": {
+    "bytes": 7653,
+    "path": "release/formal-handoffs/GL-W11-A01/local-coverage-readiness.json",
+    "sha256": "sha256:ba389edba18012f586602d19b5b1a2c18c716fd72710eb311a21fb48ed73fa88"
+  },
+  "remaining": [
+    "Verify that actual observations follow the selected independent product law and the selected fixed roster and numerical fallback procedure.",
+    "Obtain exact current-candidate consumer export and independent installed validation. The historical W04 handoff is retained with any current compiled import differences recorded above."
+  ],
+  "replays": {
+    "negative": {
+      "bytes": 34771,
+      "path": "release/formal-handoffs/GL-W11-A01/local-coverage-negative-replay.json",
+      "sha256": "sha256:eecb9d787c7bf6e158e4237e601c29e45be2e8f28e4691824837e46007fcc781"
+    },
+    "positive": {
+      "bytes": 15105,
+      "path": "release/formal-handoffs/GL-W11-A01/local-coverage-positive-replay.json",
+      "sha256": "sha256:2a881255a853f88d6cfb50bbc1730385c9c4c4e7d80a85aa3801df473a2df742"
+    }
+  },
+  "scope": {
+    "bytes": 1601,
+    "path": "release/formal-handoffs/GL-W11-A01/local-coverage-scope.json",
+    "sha256": "sha256:193647d211134411239436f9b2a765053e2d6f2f9376fdbab3de6b2991c71d68"
+  },
+  "source_snapshot_revision": "b69bff8749b02775672371fac4a942cf347c7a05",
+  "task": "GL-W11-A01-AUDIT",
+  "upstream_typing": {
+    "changed_import_objects": {
+      "GeoLean/Wire/Scientific/TermWire": {
+        "historical": "sha256:49c96d3dac369d33bc894d9662c5f9a1e13dfcf8d807442aa889ea5deaaaf4b1",
+        "local": "sha256:d1885ea208e4e87a41398b6a65b400f340a468310f7a18091b622d2925e00c9c"
+      }
+    },
+    "compiled_audit_source": {
+      "artifact": "W04TypingAudit.lean",
+      "bytes": 1144,
+      "sha256": "sha256:e180f27c3a78cc42d54981e30212c4de1e19de972a6e1b9cb1b7a4f89e4363d9"
+    },
+    "historical_original": {
+      "bytes": 20616,
+      "path": "release/formal-handoffs/GL-W04-A01/typed-symbol-handoff.json",
+      "sha256": "sha256:e9514be68e477eeb487fa6fc9ecbf984314d157e8aaae9946252aea78ea8e85f"
+    },
+    "log": {
+      "artifact": "current-w04-typing.log",
+      "bytes": 5367,
+      "sha256": "sha256:a1a89cd68be9c6f5de7581803526a30fddd184d03b82c463f953576af857ed9e"
+    },
+    "matching_import_objects": {
+      "GeoLean/Wire/Scientific/Claims/ClaimCompleteness": "sha256:e4458dc4d6a0634ed3fabc7c120ebd00718f82217e54c55e20e0404cabf5b9de",
+      "GeoLean/Wire/Scientific/Claims/PropositionElaboration": "sha256:4de99ad3e20bb9d4133d4ec56ead3e249e2e9334f1bb931fe7a051335cbf65fb"
+    },
+    "named_axioms": {
+      "GeoLean.Scientific.Claims.buildCoreAtom_source": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Scientific.Claims.buildProposition_source": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Scientific.Claims.decodePredicate_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Scientific.Claims.decodePredicate_unknown": [
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Scientific.Claims.elaborateProposition_accepts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Scientific.Claims.readTerm_accepts_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Scientific.decodeTerm_accepts_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Scientific.decodeTerm_unknown_call": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Scientific.decoded_evaluation_noninterference": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "signature_count_matched": 9,
+    "task": "GL-W04-A01-AUDIT"
+  }
+}
