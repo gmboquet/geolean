@@ -1,0 +1,704 @@
+{
+  "audited_names": {
+    "module": {
+      "GeoLean.Dynamics.DerivativeMeaning.Certificate.independent_limits": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DerivativeMeaning.Certificate.real_errors": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DerivativeMeaning.Declaration.eligible_dimension": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DerivativeMeaning.Domain.derivative_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DerivativeMeaning.Domain.forward_enclosed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DerivativeMeaning.Quadratic.derivative_unique": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DerivativeMeaning.Quadratic.hasDerivAt": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DerivativeMeaning.derivative_dimension_meaning": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.DerivativeMeaning.original_documents": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "negative": {
+      "GeoLean.DerivativeMeaningFixture.analytic_primal_and_model_derivatives_match_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DerivativeMeaningFixture.exact_endpoint_errors_are_independent": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DerivativeMeaningFixture.reported_derivative_cap_does_not_follow_from_the_forward_cap": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "positive": {
+      "GeoLean.DerivativeMeaningFixture.analytic_primal_and_model_derivatives_match_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DerivativeMeaningFixture.exact_endpoint_errors_are_independent": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.DerivativeMeaningFixture.reported_derivative_cap_does_not_follow_from_the_forward_cap": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "checked_claim": {
+    "module": {
+      "object_sha256": "sha256:405e60736621a6db3ec047def6c01d5fcb1ac2efcaf3c19834158b402b5c4ba4",
+      "source": "lean/GeoLean/Dynamics/DerivativeMeaning.lean",
+      "source_sha256": "sha256:189f3d7becb678a570be16c7f1664182ad45a9467f4773ce945a3c0af3a94fae"
+    },
+    "premises": "Implement the SCL-115 nontemporal smooth scalar quadratic profile. Bind the original primal model, exactly one differentiation variable, derivative notion, closed domain, normalized units and explicit analytic approximation relation. Prove the derivative and separate computable forward and derivative errors. Reject fabricated event/reset, implicit-solver or estimator authority.",
+    "signature": "GeoLean.Dynamics.DerivativeMeaning.Certificate.real_errors {requestBytes packetBytes : List UInt8}\n  {limits : GeoLean.Wire.Limits}\n  (checked : GeoLean.Dynamics.DerivativeMeaning.Certificate requestBytes packetBytes limits) {point : ℝ}\n  (inDomain : point ∈ Set.Icc ↑checked.request.declaration.domain.lower ↑checked.request.declaration.domain.upper) :\n  have scope := checked.request.declaration;\n  HasDerivAt scope.primal.at (checked.packet.report.primalDerivative.at point) point ∧\n    HasDerivAt scope.approximation.at (checked.packet.report.approximationDerivative.at point) point ∧\n      |scope.approximation.at point - scope.primal.at point| ≤ ↑checked.packet.report.forwardError ∧\n        |checked.packet.report.approximationDerivative.at point - checked.packet.report.primalDerivative.at point| ≤\n          ↑checked.packet.report.derivativeError\nGeoLean.Dynamics.DerivativeMeaning.original_documents {requestBytes packetBytes : List UInt8}\n  {limits : GeoLean.Wire.Limits} {request : GeoLean.Dynamics.DerivativeMeaning.Request}\n  {packet : GeoLean.Dynamics.DerivativeMeaning.Packet}\n  (readRequest :\n    GeoLean.Wire.Fields.decodeBytes GeoLean.Dynamics.DerivativeMeaning.decodeRequest requestBytes limits = some request)\n  (readPacket :\n    GeoLean.Wire.Fields.decodeBytes GeoLean.Dynamics.DerivativeMeaning.decodePacket packetBytes limits = some packet) :\n  (∃ value,\n      GeoLean.Wire.Grammar.ByteDocument requestBytes value ∧\n        GeoLean.Wire.Grammar.Admissible limits requestBytes value ∧\n          GeoLean.Dynamics.DerivativeMeaning.decodeRequest value = some request) ∧\n    ∃ value,\n      GeoLean.Wire.Grammar.ByteDocument packetBytes value ∧\n        GeoLean.Wire.Grammar.Admissible limits packetBytes value ∧\n          GeoLean.Dynamics.DerivativeMeaning.decodePacket value = some packet\nGeoLean.Dynamics.DerivativeMeaning.Certificate.independent_limits {requestBytes packetBytes : List UInt8}\n  {limits : GeoLean.Wire.Limits}\n  (checked : GeoLean.Dynamics.DerivativeMeaning.Certificate requestBytes packetBytes limits) :\n  ↑checked.packet.report.forwardError ≤ ↑checked.request.maximumForward ∧\n    ↑checked.packet.report.derivativeError ≤ ↑checked.request.maximumDerivative\nGeoLean.Dynamics.DerivativeMeaning.Quadratic.hasDerivAt (quadratic : GeoLean.Dynamics.DerivativeMeaning.Quadratic)\n  (point : ℝ) : HasDerivAt quadratic.at (quadratic.derivative.at point) point"
+  },
+  "compiler_and_imports": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiled_geolean_imports": {
+      "GeoLean.Dynamics.DerivativeMeaning": {
+        "object_sha256": "sha256:405e60736621a6db3ec047def6c01d5fcb1ac2efcaf3c19834158b402b5c4ba4",
+        "source": "lean/GeoLean/Dynamics/DerivativeMeaning.lean",
+        "source_sha256": "sha256:189f3d7becb678a570be16c7f1664182ad45a9467f4773ce945a3c0af3a94fae"
+      },
+      "GeoLean.FEM.CoerciveProblem": {
+        "object_sha256": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086",
+        "source": "lean/GeoLean/FEM/CoerciveProblem.lean",
+        "source_sha256": "sha256:2ac09eea2f7fbebc4396203918ebd50cf764f29b3174dd069ac55813cd4545c2"
+      },
+      "GeoLean.Foundation.LaxMilgram": {
+        "object_sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4",
+        "source": "lean/GeoLean/Foundation/LaxMilgram.lean",
+        "source_sha256": "sha256:9175cd255c654f736dd3606d2cac6ed47c7672b400cd8be9d6fd2e21a4d455f5"
+      },
+      "GeoLean.General.PhysicalChart": {
+        "object_sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+        "source": "lean/GeoLean/General/PhysicalChart.lean",
+        "source_sha256": "sha256:cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5"
+      },
+      "GeoLean.General.ScientificTypes": {
+        "object_sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+        "source": "lean/GeoLean/General/ScientificTypes.lean",
+        "source_sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+      },
+      "GeoLean.Scientific.DimensionSource": {
+        "object_sha256": "sha256:b8067f7c92eb7df62d7d36b681125ba213bf60eeb7c0f4e730276372134f049a",
+        "source": "lean/GeoLean/Scientific/DimensionSource.lean",
+        "source_sha256": "sha256:786b160b0be51f813477494280cd4ea5a89c6eb20a83a483233e644551a9c350"
+      },
+      "GeoLean.Scientific.Dimensions": {
+        "object_sha256": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229",
+        "source": "lean/GeoLean/Scientific/Dimensions.lean",
+        "source_sha256": "sha256:332e5f7e05a096469c4f4b3601941ca991628de23d8bbed97ab8cb391644a258"
+      },
+      "GeoLean.Scientific.MeasureCalculation": {
+        "object_sha256": "sha256:f24c1af95f8da3a208934e872263c3cfacfb34dc39c90d9c3ee61d40f5dfe314",
+        "source": "lean/GeoLean/Scientific/MeasureCalculation.lean",
+        "source_sha256": "sha256:1e54b5e2e1690b94050aab3beb5610aafd661f100bd78ec5db66306d41ce5f3e"
+      },
+      "GeoLean.Scientific.MeasureSource": {
+        "object_sha256": "sha256:86f1e08faecf31fd27bde2baad359157e1968f3bf1b30629d3f3ee24f392be89",
+        "source": "lean/GeoLean/Scientific/MeasureSource.lean",
+        "source_sha256": "sha256:0e8b41e9611a1135d145415f05fff41cf1e6685d2416904defbb9e2c6f085d18"
+      },
+      "GeoLean.Scientific.Measures": {
+        "object_sha256": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697",
+        "source": "lean/GeoLean/Scientific/Measures.lean",
+        "source_sha256": "sha256:bb947109b8ff067ba45b88f397333b525278664ff6752cd7cbc5abff42b59a6e"
+      },
+      "GeoLean.Scientific.UnitScales": {
+        "object_sha256": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d",
+        "source": "lean/GeoLean/Scientific/UnitScales.lean",
+        "source_sha256": "sha256:55f83b2de3c7e904b8d1d9a8cc0785c131ee95cbd2807b7545455b2ea87a8440"
+      },
+      "GeoLean.Scientific.VariationalTransport": {
+        "object_sha256": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349",
+        "source": "lean/GeoLean/Scientific/VariationalTransport.lean",
+        "source_sha256": "sha256:a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9"
+      },
+      "GeoLean.Units": {
+        "object_sha256": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570",
+        "source": "lean/GeoLean/Units.lean",
+        "source_sha256": "sha256:baef970cc9e1ff86a04ff040fdae2d30ad4fe28e84530bb8d7cdf587137e05d2"
+      },
+      "GeoLean.Wire.CompletenessSupport": {
+        "object_sha256": "sha256:55206c32d5a0e5ea803c050d0b0f07e709c8121045bd3290ebac3fa4a4c5ed4f",
+        "source": "lean/GeoLean/Wire/CompletenessSupport.lean",
+        "source_sha256": "sha256:81304a16682acc61fb9a5c86af967a2bd8554ba2dabe72c01fb9f73731d5aee2"
+      },
+      "GeoLean.Wire.ContainerCompleteness": {
+        "object_sha256": "sha256:1431ce177384a4dc38027cea6e466a8cfd1054b5089dbf0f923b0244e2e76864",
+        "source": "lean/GeoLean/Wire/ContainerCompleteness.lean",
+        "source_sha256": "sha256:b6028a423d61ba242e6a05d6c64b30a757f112faed977223cbb9b09394dc6b65"
+      },
+      "GeoLean.Wire.Fields": {
+        "object_sha256": "sha256:806729866dab32a3e276e888e16188fb3e287745fa03002f440c0d4ab48a1ee9",
+        "source": "lean/GeoLean/Wire/Fields.lean",
+        "source_sha256": "sha256:92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3"
+      },
+      "GeoLean.Wire.FormalGrammar": {
+        "object_sha256": "sha256:7619d0d8e2fa0b618c94d2bf93c47fa738d1db5063369b4391455b1bddb35629",
+        "source": "lean/GeoLean/Wire/FormalGrammar.lean",
+        "source_sha256": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53"
+      },
+      "GeoLean.Wire.GrammarCompleteness": {
+        "object_sha256": "sha256:7e983e2036b328ce31dd265e81e75ccda163fe46b9ea7aae5cf698b615c63992",
+        "source": "lean/GeoLean/Wire/GrammarCompleteness.lean",
+        "source_sha256": "sha256:e9a0e95cedd33ba38b02c961bb71c783b69672cff57ef94a463fb9064607f2d5"
+      },
+      "GeoLean.Wire.GrammarLemmas": {
+        "object_sha256": "sha256:a49471f989fdcc9c5389d9624b56bf23f5df2bd4047224436f6520d8459c97fd",
+        "source": "lean/GeoLean/Wire/GrammarLemmas.lean",
+        "source_sha256": "sha256:e9173e17e92183dbbc81031bc70c848267e526dcf8ced2c76baab1a815745c36"
+      },
+      "GeoLean.Wire.LexicalCompleteness": {
+        "object_sha256": "sha256:74ef1faae8fc95ea98d265c4e92cfd01e347ab1d984fc709ad06db8c96a909d2",
+        "source": "lean/GeoLean/Wire/LexicalCompleteness.lean",
+        "source_sha256": "sha256:27a0b9bb52a4c0735503914ec2268434031bc62cac6585a434548a3650f9c50d"
+      },
+      "GeoLean.Wire.ParserSoundness": {
+        "object_sha256": "sha256:0042d7be62961aa2df197d27a8867ed10cb2a3627e1debb20b9f1c7b185fd30b",
+        "source": "lean/GeoLean/Wire/ParserSoundness.lean",
+        "source_sha256": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a"
+      },
+      "GeoLean.Wire.RationalText": {
+        "object_sha256": "sha256:570601f655bf07fbba7446404e300a35e4dbbb773d735dbbf7dc689967c0308b",
+        "source": "lean/GeoLean/Wire/RationalText.lean",
+        "source_sha256": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb"
+      },
+      "GeoLean.Wire.RecursiveSoundness": {
+        "object_sha256": "sha256:43486a68e772adefeba246e325c3b40c3b304dd863e60b6e2de2382fba558ffd",
+        "source": "lean/GeoLean/Wire/RecursiveSoundness.lean",
+        "source_sha256": "sha256:e05ebf11efdfbfd51bdf07fac358fa311288d4619b3c00bfa28db8d737f83640"
+      },
+      "GeoLean.Wire.ResourceSoundness": {
+        "object_sha256": "sha256:4783e87b9325f31d49a5d0340feabec1dd766da144aed14e6409a52d0be09cda",
+        "source": "lean/GeoLean/Wire/ResourceSoundness.lean",
+        "source_sha256": "sha256:87cf14d25a194981720655267636287ec0f769b6e6d0aa4ce351d5d4bb445c72"
+      },
+      "GeoLean.Wire.StrictJson": {
+        "object_sha256": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58",
+        "source": "lean/GeoLean/Wire/StrictJson.lean",
+        "source_sha256": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43"
+      }
+    },
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lakefile_sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12",
+    "package_overrides_sha256": "sha256:bdbaadea7a0d85a6dfb2c8dee6adf6f3176a0c05e4580d316bf0c1d0542c016d",
+    "toolchain_file_sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+  },
+  "depends_on": [
+    "GL-W43-LANG01-REPLAY-POSITIVE",
+    "GL-W43-LANG01-REPLAY-NEGATIVE"
+  ],
+  "development_revision": "9a0c5e313479c81bf3409fa05279abcbc94a194a",
+  "external_import_evidence_sha256": "sha256:4d575b3cd55b81c3be25feb635c2fdf4c8fecaac15dca2ad97ce9892119fa425",
+  "format": "geolean-local-development-handoff/1",
+  "historical_local_audit": {
+    "path": "release/formal-handoffs/GL-W43-LANG01/local-derivative-meaning.json",
+    "scope": "The historical local audit validated fixture development. The fresh audit checks the separately registered replay records, identical import environment, and both upstream audit identities.",
+    "sha256": "sha256:78db6dbb8490e1ccf85b74b86f5516b85669b4f2696190d9827a763c49e597b5",
+    "source_revision": "cb9fd8c8a068ef44e720306dc7cd3d32aa8534ed"
+  },
+  "observed_outcomes": {
+    "negative": {
+      "changed_analytic_slope": {
+        "checked_expression": "reason originalRequest (originalPacket.replace r#\"\"slope\":\"2/1\"\"# r#\"\"slope\":\"0/1\"\"#) ==\n  some .reportMismatch",
+        "checked_expression_sha256": "sha256:4014a9a93d4f9399d20b45c75d8d0a66808e089c78ff5bf18a94e62eaea8491b",
+        "observed_typed_result": "reportMismatch",
+        "packet_sha256": "sha256:dca7ebd9869de848a94a9db772581e678d7a09319ce2795a3b705be30b952908",
+        "request_sha256": "sha256:5857978d7e5f2f1562305c7f307d53bfeba2b7bec43f0ae0b9a375b29bba1732"
+      },
+      "changed_domain": {
+        "checked_expression": "reason originalRequest (originalPacket.replace r#\"\"lower\":\"-1/10\"\"# r#\"\"lower\":\"-1/5\"\"#) ==\n  some .scopeMismatch",
+        "checked_expression_sha256": "sha256:d920fbe0b8f33354ba06a817bc191f011825607af954c5606cbaeaea90a35af8",
+        "observed_typed_result": "scopeMismatch",
+        "packet_sha256": "sha256:3898992b69d07e02afe9f3b2712381934a95bad3a4c368df8433f58420455340",
+        "request_sha256": "sha256:5857978d7e5f2f1562305c7f307d53bfeba2b7bec43f0ae0b9a375b29bba1732"
+      },
+      "changed_primal": {
+        "checked_expression": "reason originalRequest (originalPacket.replace r#\"\"square\":\"0/1\"\"# r#\"\"square\":\"2/1\"\"#) ==\n  some .scopeMismatch",
+        "checked_expression_sha256": "sha256:60f08bab080ae00caa982db314e808f1b5870e22e2c40ec204f70ab7c7703eee",
+        "observed_typed_result": "scopeMismatch",
+        "packet_sha256": "sha256:951612b3e6e2c67d2d20ae04c7945193bfc60728e023a943a6e18177d3a463f6",
+        "request_sha256": "sha256:5857978d7e5f2f1562305c7f307d53bfeba2b7bec43f0ae0b9a375b29bba1732"
+      },
+      "discarded_derivative_error": {
+        "checked_expression": "reason originalRequest (originalPacket.replace r#\"\"derivative_error\":\"1/5\"\"#\n    r#\"\"derivative_error\":\"1/100\"\"#) == some .reportMismatch",
+        "checked_expression_sha256": "sha256:6d1839c6cf637a3a8c62fe04c5b024f1a894f9b4c529447a6fbfe6d5b89aa46f",
+        "observed_typed_result": "reportMismatch",
+        "packet_sha256": "sha256:b1fd0dcab57913343a24ce0b3983b6c0c54b1b76383dd1ce39c95139b50c5458",
+        "request_sha256": "sha256:5857978d7e5f2f1562305c7f307d53bfeba2b7bec43f0ae0b9a375b29bba1732"
+      },
+      "event_time_derivative": {
+        "checked_expression": "changeBoth r#\"\"derivative_notion\":\"ordinary\"\"# r#\"\"derivative_notion\":\"event_time\"\"# ==\n  some .unsupportedProfile",
+        "checked_expression_sha256": "sha256:80325b705d25d9a8e6e299c4d15b3487268992ffc0d64f42dc9fd0805e3fc73a",
+        "observed_typed_result": "unsupportedProfile",
+        "packet_sha256": "sha256:246ad989630c7484a51a2e52842c0cc98a42086ea7665ae78665ece3eef877e2",
+        "request_sha256": "sha256:cc6c4a47b5994890d272e4f094ba3930bd1bc2d5adad09fe36fe8aefa345fe7f"
+      },
+      "foreign_variable": {
+        "checked_expression": "reason originalRequest (originalPacket.replace\n    \"fb56a02b8e773bde29e5afebc23873ae7efd3efc831abfcdc19517200d893817\"\n    \"0b56a02b8e773bde29e5afebc23873ae7efd3efc831abfcdc19517200d893817\") == some .scopeMismatch",
+        "checked_expression_sha256": "sha256:c2aed1778589040ddb50d45d00a21b34f8861170226ac5e453e34d99e5d1ff90",
+        "observed_typed_result": "scopeMismatch",
+        "packet_sha256": "sha256:90fa3670936f2b7608ad27e13c57d592066929c6f251b682181de855660025b7",
+        "request_sha256": "sha256:5857978d7e5f2f1562305c7f307d53bfeba2b7bec43f0ae0b9a375b29bba1732"
+      },
+      "invented_estimator_evidence": {
+        "checked_expression": "changeBoth r#\"\"estimator_statistics\":\"not_applicable\"\"# (r#\"\"estimator_statistics\":\"# ++ invented) ==\n  some .unsupportedProfile",
+        "checked_expression_sha256": "sha256:2a29ee6038ddb97f78ac0639d0fa400492df394b5111ec1cf3c6a6ce4ec75bc4",
+        "observed_typed_result": "unsupportedProfile",
+        "packet_sha256": "sha256:940a80c0df3e14eae64ea2238ca3d20c981b1d51433b85225819f60b864863b1",
+        "request_sha256": "sha256:cc6908dcce05bfb75a9d400920f34c52bedd8365781279df21a88ce0d4136a5d"
+      },
+      "invented_event_evidence": {
+        "checked_expression": "changeBoth r#\"\"event_and_reset\":\"not_applicable\"\"# (r#\"\"event_and_reset\":\"# ++ invented) ==\n  some .unsupportedProfile",
+        "checked_expression_sha256": "sha256:4531db95372e1bced764b0cc6e835a751b70f21be9d79db2736104a255c6e187",
+        "observed_typed_result": "unsupportedProfile",
+        "packet_sha256": "sha256:c058a17be75fbc9b1c79cf87f264814aeeaa590fdc65239d266326c5923ed468",
+        "request_sha256": "sha256:4ce98764b84717763e746a687451741884dde385aebc990f08da47b560d57652"
+      },
+      "invented_implicit_evidence": {
+        "checked_expression": "changeBoth r#\"\"implicit_solve\":\"not_applicable\"\"# (r#\"\"implicit_solve\":\"# ++ invented) ==\n  some .unsupportedProfile",
+        "checked_expression_sha256": "sha256:afce6ebbba8eb056a21588c0ad9d31c7f18356760124ba2989609f583d9f1ab6",
+        "observed_typed_result": "unsupportedProfile",
+        "packet_sha256": "sha256:53ee88c1d32a00c50c1509679c79da84b8acc5bc93afcc87011e463fccd436e5",
+        "request_sha256": "sha256:c55aeeacd40a16b3272a7446284757ff4ca5b706260e1dadc22310b1dfc411c9"
+      },
+      "omitted_estimator_slot": {
+        "checked_expression": "reason originalRequest (originalPacket.replace r#\"\"estimator_statistics\":\"not_applicable\",\"# \"\") ==\n  some .packetRejected",
+        "checked_expression_sha256": "sha256:77c9c99ff4feb0d25fdedba746f622d5ddb91fd40fe6bba50cb189d93194dc7b",
+        "observed_typed_result": "packetRejected",
+        "packet_sha256": "sha256:7af4c092fa7b6d11ee0a6a8c2263fb46366b353ce9ab25b46ebdf78ed31c2f71",
+        "request_sha256": "sha256:5857978d7e5f2f1562305c7f307d53bfeba2b7bec43f0ae0b9a375b29bba1732"
+      },
+      "surrogate_relation": {
+        "checked_expression": "changeBoth r#\"\"approximation_relation\":\"analytic\"\"# r#\"\"approximation_relation\":\"surrogate\"\"# ==\n  some .unsupportedProfile",
+        "checked_expression_sha256": "sha256:ea678cb64c94324f32cfd3e5e281d3c65b30d3856259e698b9c614f83d02c1b7",
+        "observed_typed_result": "unsupportedProfile",
+        "packet_sha256": "sha256:5c4874534668f5bf218a3b0e0deda476ed95082ad70f4e0682b7cf0b72fd4c14",
+        "request_sha256": "sha256:748adc17863b8e28e2743bb18104848862b4f0a38435b3e5298bedf99cf076c5"
+      },
+      "tight_derivative_tolerance": {
+        "checked_expression": "reason (originalRequest.replace r#\"\"maximum_derivative_error\":\"1/5\"\"#\n    r#\"\"maximum_derivative_error\":\"1/100\"\"#) originalPacket == some .derivativeErrorExceeded",
+        "checked_expression_sha256": "sha256:5a68b63a40aed5da73994e06ed433a6d14470295ae2916011ed250d4d2cd89b2",
+        "observed_typed_result": "derivativeErrorExceeded",
+        "packet_sha256": "sha256:ab3e7e4d719af0ef2dfab7f4fe7f80c79f0a577ebef7e2a19d901281118a29b9",
+        "request_sha256": "sha256:65d116058353f5ad2e26a3cca0575fd18cfeecaf1ff269ce29ed0dea0ae19696"
+      },
+      "tight_forward_tolerance": {
+        "checked_expression": "reason (originalRequest.replace r#\"\"maximum_forward_error\":\"1/100\"\"#\n    r#\"\"maximum_forward_error\":\"1/200\"\"#) originalPacket == some .forwardErrorExceeded",
+        "checked_expression_sha256": "sha256:c00c41c990b9c5bb6a9a17f65fa24b77e21089e805e42c759fec659941608814",
+        "observed_typed_result": "forwardErrorExceeded",
+        "packet_sha256": "sha256:ab3e7e4d719af0ef2dfab7f4fe7f80c79f0a577ebef7e2a19d901281118a29b9",
+        "request_sha256": "sha256:15cf9862072cf9ddb5087b0b8519edd2884be67ce710146d55fa332c34762bed"
+      },
+      "wrong_derivative_dimensions": {
+        "checked_expression": "changeBoth r#\"\"derivative\":[1,0,0,0,0,0,0]\"# r#\"\"derivative\":[0,0,0,0,0,0,0]\"# ==\n  some .unsupportedProfile",
+        "checked_expression_sha256": "sha256:0b3113e52dc79d7d595c8d1acfeb29c4dab03e3eff19af07aad711e8d5524878",
+        "observed_typed_result": "unsupportedProfile",
+        "packet_sha256": "sha256:d908822a2f8b534c00ba75f0d8bf042fd599dd8fb136191d2bbf02b745e0cc3f",
+        "request_sha256": "sha256:d7da4efcc4e61f469e967d0c41ed369d02e4c9e760f10f41a9f722abf152f4ba"
+      }
+    },
+    "positive": {
+      "accepted_exact_original_pair": true,
+      "analytic_derivatives": [
+        "0",
+        "2*x"
+      ],
+      "applicability": {
+        "estimator_statistics": "not_applicable",
+        "event_and_reset": "not_applicable",
+        "implicit_solve": "not_applicable"
+      },
+      "attained_at_endpoint": "1/10",
+      "domain": [
+        "-1/10",
+        "1/10"
+      ],
+      "max_uniform_derivative_error": "1/5",
+      "max_uniform_forward_error": "1/100",
+      "scope": "The original Lean fixture proves real ordinary derivative correspondence and the separate errors; exact rational arithmetic independently verifies both endpoints and unit dimensions.",
+      "selected_approximation": "x^2",
+      "selected_primal": "0",
+      "variable_output_and_derivative_dimensions": {
+        "derivative": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "output": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "variable": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "open_handoff": {
+    "depends_on": [
+      "GL-W43-LANG01-AUDIT",
+      "GL-W41-A01-HANDOFF",
+      "GL-W42-A03-HANDOFF"
+    ],
+    "missing": [
+      "Independent enrolled scientific originals, physical normalization authority, installed proof and external reference controls.",
+      "Hybrid event/reset, implicit, stochastic, vector and general coupled PDE/ODE derivative and primary-language semantics.",
+      "Separate SCL-116, SCL-117 and DF04 scopes, GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+    ],
+    "procedure": "Publish independently approved and installed actual proof and original reference results, with the remaining SCL-116, SCL-117 and language requirements.",
+    "status": "open",
+    "task": "GL-W43-LANG01-HANDOFF"
+  },
+  "original_byte_identities": {
+    "tests/fixtures/derivative_meaning/packet.json": {
+      "bytes": 1125,
+      "sha256": "sha256:ab3e7e4d719af0ef2dfab7f4fe7f80c79f0a577ebef7e2a19d901281118a29b9"
+    },
+    "tests/fixtures/derivative_meaning/request.json": {
+      "bytes": 1029,
+      "sha256": "sha256:5857978d7e5f2f1562305c7f307d53bfeba2b7bec43f0ae0b9a375b29bba1732"
+    }
+  },
+  "replays": [
+    {
+      "path": "release/formal-handoffs/GL-W43-LANG01/local-derivative-meaning-replay-positive.json",
+      "revision": "26b2717723d4f3b5a69898ba203438691a559e8c",
+      "sha256": "sha256:8653d24abce2c75b1c87ea05baea205d85abb001edab2b90247d15d02d75e5c9",
+      "task": "GL-W43-LANG01-REPLAY-POSITIVE"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W43-LANG01/local-derivative-meaning-replay-negative.json",
+      "revision": "9b713aed3cf3dffd269a685e5422480e7683ad28",
+      "sha256": "sha256:a285fb912db3c3580652696f47d4a421376c6387fd08db8e05f9a76c4fb7645b",
+      "task": "GL-W43-LANG01-REPLAY-NEGATIVE"
+    }
+  ],
+  "retained_continuation_evidence": [
+    {
+      "audit_evidence_entry": "local_model_relation_audit",
+      "audit_evidence_path": "release/formal-handoffs/GL-W43-LANG01/local-model-relation-limits.json",
+      "audit_evidence_revision": "f5d6016446bfa1f2cdb546015e023996a8e40344",
+      "audit_evidence_sha256": "sha256:dc77fe573cfacd28f1501695e79d9fbed8986765ea9040b57909bba6b22b5dda",
+      "audit_task": "GL-W43-LANG01-LIMITS-AUDIT",
+      "candidate_source_revision": "5cedcff1baa15bc83604b41b8439842f0419ace7",
+      "observed_historical_adverse": 15,
+      "observed_historical_positive": 5,
+      "original_artifacts_checked": 25,
+      "scope": "GL-W43-LANG01-LIMITS-SCOPE",
+      "scope_depends_on": [
+        "GL-W43-LANG01-AUDIT"
+      ]
+    },
+    {
+      "audit_evidence_entry": "local_horizon_audit",
+      "audit_evidence_path": "release/formal-handoffs/GL-W43-LANG01/local-long-horizon-targets.json",
+      "audit_evidence_revision": "692c97ec72b3269f7e56713287cf015a38c986c9",
+      "audit_evidence_sha256": "sha256:ed0c9904ea6fe33cf8215393dd5d4ca8203f2d85cce42fbd0c75725bebe62203",
+      "audit_task": "GL-W43-LANG01-HORIZON-AUDIT",
+      "candidate_source_revision": "280ba5855a0512c47b64bc58463d311e4734507e",
+      "observed_historical_adverse": 18,
+      "observed_historical_positive": 5,
+      "original_artifacts_checked": 19,
+      "scope": "GL-W43-LANG01-HORIZON-SCOPE",
+      "scope_depends_on": [
+        "GL-W43-LANG01-LIMITS-AUDIT"
+      ],
+      "verified_public_foundation_fix": {
+        "retained_compiled_object_sha256": "sha256:0836b767514eb37e6bfc89adbcce323426229f7287a835c21f2d873c6b5f3f78",
+        "revision": "cfd50b90524410a645303c4f410ee2f52e28d327",
+        "source": "lean/GeoLean/Dynamics/DoublingHorizon.lean",
+        "source_sha256": "sha256:b95b198fc3c546c042ffccf15a05b1c6931485f402badec2937d9e68170594f1",
+        "task": "GL-W43-LANG01-HORIZON-FIX-01"
+      }
+    },
+    {
+      "audit_evidence_entry": "local_schedule_audit",
+      "audit_evidence_path": "release/formal-handoffs/GL-W43-LANG01/local-scientific-schedule.json",
+      "audit_evidence_revision": "c9e880acf7af3c01c5f52ced32f43c6f4c063567",
+      "audit_evidence_sha256": "sha256:2a5aa645ee72aefff752495793606300768f51d9ab14bf8a598788f2089f346e",
+      "audit_task": "GL-W43-LANG01-DF04-AUDIT",
+      "candidate_source_revision": "698d7999dde04517362a23c85e3e84e013c44101",
+      "checked_registered_dispatch_prerequisite": {
+        "path": "release/formal-handoffs/GL-W43-A03/local-registered-dynamics-replay-audit.json",
+        "revision": "d0198b8582fa80e1ab42453e4def1c28b8a569e3",
+        "same_dispatch_source_sha256": "sha256:d74ecd316ce15c8f494eabb0a92d7aaecdf9110fa21bfad63d29882ac66b12ab",
+        "same_reused_source_modules": {
+          "GeoLean.Dynamics.CoupledExchangeHistory": {
+            "object_sha256": "sha256:ae73d3459b5bc29d0cb709f796d9c9c8f2d0f1bf89764274484d33c6cc0ffd28",
+            "source": "lean/GeoLean/Dynamics/CoupledExchangeHistory.lean",
+            "source_sha256": "sha256:68ca7eaf65e48b84114abee4dbcb9b567a4f88ac7e5df7e6bdabdbfefb625c9c"
+          },
+          "GeoLean.Wire.Fields": {
+            "object_sha256": "sha256:806729866dab32a3e276e888e16188fb3e287745fa03002f440c0d4ab48a1ee9",
+            "source": "lean/GeoLean/Wire/Fields.lean",
+            "source_sha256": "sha256:92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3"
+          }
+        },
+        "sha256": "sha256:d998f2dd1628198e8bafce9f5dc82abe784da03900c4ce2b3d2aadc39744d2c3",
+        "task": "GL-W43-A03-AUDIT"
+      },
+      "observed_historical_adverse": 21,
+      "observed_historical_positive": 4,
+      "original_artifacts_checked": 35,
+      "scope": "GL-W43-LANG01-DF04-SCOPE",
+      "scope_depends_on": [
+        "GL-W43-LANG01-HORIZON-AUDIT",
+        "GL-W43-LANG01-LIMITS-AUDIT",
+        "GL-W43-A03-AUDIT"
+      ]
+    }
+  ],
+  "retained_upstream_audits": [
+    {
+      "applicability": "The upstream enclosure uses independently selected original operator, right-hand side and candidate, with positive admitted stability and an explicit algebraic radius. The derivative fixture checks actual ordinary derivatives of a selected scalar primal and approximation. Extending the scope to an implicit solve would require separate original operator, stability and residual evidence such as the W41 prerequisites.",
+      "exact_local_proposition": {
+        "conclusion": "The original selected discrete system has a unique solution and every coordinate lies within the requested radius around the independently selected candidate.",
+        "declaration": "GeoLean.General.SolverCertificate.encloses_requested_original_solution",
+        "kernel_signature": "GeoLean.General.SolverCertificate.encloses_requested_original_solution.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]\n  (certificate : GeoLean.General.SolverCertificate ι) (operator : ι → ι → ℝ) (rhs candidate : ι → ℝ) (radius : ℝ)\n  (operator_matches : certificate.operator = operator) (rhs_matches : certificate.rhs = rhs)\n  (candidate_matches : certificate.candidate = candidate)\n  (radius_covers : certificate.residualUpper / certificate.stabilityLower ≤ radius) :\n  ∃! solution,\n    GeoLean.MatrixBounds.applyMatrix operator solution = rhs ∧\n      ∀ (coordinate : ι), |solution coordinate - candidate coordinate| ≤ radius",
+        "premises": "A finite typed SolverCertificate supplies positive original stability, symmetry, diagonal dominance and the true residual bound. Its operator, RHS, and candidate must match the independently selected ones, and its derived algebraic radius must be at most the requested radius."
+      },
+      "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-audit.json",
+      "revision": "216744929486f546c28d4aea7f999ac2d006d16f",
+      "sha256": "sha256:12236c8d0f1de10102b991e01c1ff1ec83b5d60d49e9736a187ea861950a90df",
+      "task": "GL-W41-A01-AUDIT",
+      "verified_shared_compiled_imports": {
+        "GeoLean.Wire.Fields": {
+          "object_sha256": "sha256:806729866dab32a3e276e888e16188fb3e287745fa03002f440c0d4ab48a1ee9",
+          "source": "lean/GeoLean/Wire/Fields.lean",
+          "source_sha256": "sha256:92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3"
+        },
+        "GeoLean.Wire.FormalGrammar": {
+          "object_sha256": "sha256:7619d0d8e2fa0b618c94d2bf93c47fa738d1db5063369b4391455b1bddb35629",
+          "source": "lean/GeoLean/Wire/FormalGrammar.lean",
+          "source_sha256": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53"
+        },
+        "GeoLean.Wire.GrammarLemmas": {
+          "object_sha256": "sha256:a49471f989fdcc9c5389d9624b56bf23f5df2bd4047224436f6520d8459c97fd",
+          "source": "lean/GeoLean/Wire/GrammarLemmas.lean",
+          "source_sha256": "sha256:e9173e17e92183dbbc81031bc70c848267e526dcf8ced2c76baab1a815745c36"
+        },
+        "GeoLean.Wire.ParserSoundness": {
+          "object_sha256": "sha256:0042d7be62961aa2df197d27a8867ed10cb2a3627e1debb20b9f1c7b185fd30b",
+          "source": "lean/GeoLean/Wire/ParserSoundness.lean",
+          "source_sha256": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a"
+        },
+        "GeoLean.Wire.RationalText": {
+          "object_sha256": "sha256:570601f655bf07fbba7446404e300a35e4dbbb773d735dbbf7dc689967c0308b",
+          "source": "lean/GeoLean/Wire/RationalText.lean",
+          "source_sha256": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb"
+        },
+        "GeoLean.Wire.RecursiveSoundness": {
+          "object_sha256": "sha256:43486a68e772adefeba246e325c3b40c3b304dd863e60b6e2de2382fba558ffd",
+          "source": "lean/GeoLean/Wire/RecursiveSoundness.lean",
+          "source_sha256": "sha256:e05ebf11efdfbfd51bdf07fac358fa311288d4619b3c00bfa28db8d737f83640"
+        },
+        "GeoLean.Wire.ResourceSoundness": {
+          "object_sha256": "sha256:4783e87b9325f31d49a5d0340feabec1dd766da144aed14e6409a52d0be09cda",
+          "source": "lean/GeoLean/Wire/ResourceSoundness.lean",
+          "source_sha256": "sha256:87cf14d25a194981720655267636287ec0f769b6e6d0aa4ce351d5d4bb445c72"
+        },
+        "GeoLean.Wire.StrictJson": {
+          "object_sha256": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58",
+          "source": "lean/GeoLean/Wire/StrictJson.lean",
+          "source_sha256": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43"
+        }
+      }
+    },
+    {
+      "applicability": "The upstream audit composes independently selected solver, refinement and same-law statistical terms under the admitted risk and field premises. The W42 refinement audit retains separate solver, refinement and statistical allowances. The uniform analytic derivative and forward errors concern the selected compact interval. No statistical or coupled refinement conclusion follows without an authenticated original model relation, bias controls and the separate pointwise or law premises from W42.",
+      "checked_positive_replay": {
+        "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-replay-positive.json",
+        "revision": "f6a3f1e849e6199ad025a5778cea60fdb144a2ac",
+        "sha256": "sha256:e99dbddc97ea31522c487b3e49c8b10a2b6bf71bf81c688a6eaf77ff26834a3c",
+        "task": "GL-W42-A03-REPLAY-POSITIVE"
+      },
+      "declared_scope": {
+        "conclusion": "The finite adjacent, tail and solver allowances yield the numerical radius, widened by the selected statistical allowance. Under the two supplied same-law budgets, coverage is at least one minus the sum of both failure budgets. The conditional proof does not assume independence or future refinement.",
+        "contract": "geolean-refinement-qoi-coverage/1",
+        "kernel_signatures": {
+          "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.check_accepts": "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.check_accepts\n  {selected submitted : GeoLean.FEM.RefinedQoICoverage.Selection} :\n  (GeoLean.FEM.RefinedQoICoverage.CheckedSelection.check selected submitted).isSome = true ↔\n    submitted = selected ∧ selected.Valid",
+          "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.mesh_has_every_step": "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.mesh_has_every_step\n  {selected submitted : GeoLean.FEM.RefinedQoICoverage.Selection}\n  (checked : GeoLean.FEM.RefinedQoICoverage.CheckedSelection selected submitted) {index : ℕ}\n  (step : index < selected.radii.adjacent.length) :\n  index < selected.meshLevels.length ∧ index + 1 < selected.meshLevels.length",
+          "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.same_law_coverage": "GeoLean.FEM.RefinedQoICoverage.CheckedSelection.same_law_coverage.{u_1} {Ω : Type u_1} [MeasurableSpace Ω]\n  {selected submitted : GeoLean.FEM.RefinedQoICoverage.Selection}\n  (_checked : GeoLean.FEM.RefinedQoICoverage.CheckedSelection selected submitted)\n  (trace : GeoLean.FEM.RefinedQoICoverage.Trace Ω selected)\n  (evidence : GeoLean.FEM.RefinedQoICoverage.CoverageEvidence trace) (targetMeasurable : Measurable trace.target)\n  (reportMeasurable : Measurable trace.reported) :\n  evidence.lawSource = selected.law ∧\n    1 - evidence.numericalRisk - evidence.statisticalRisk ≤\n      evidence.law.measure.real (trace.coverageEvent targetMeasurable reportMeasurable).good",
+          "GeoLean.FEM.RefinedQoICoverage.Trace.covered_of_layered": "GeoLean.FEM.RefinedQoICoverage.Trace.covered_of_layered.{u_1} {Ω : Type u_1}\n  {selected : GeoLean.FEM.RefinedQoICoverage.Selection} (trace : GeoLean.FEM.RefinedQoICoverage.Trace Ω selected)\n  (world : Ω) (numerical : trace.NumericalAt world) (statistical : trace.StatisticalAt world) : trace.CoveredAt world",
+          "GeoLean.FEM.RefinedQoICoverage.Trace.numerical_enclosure": "GeoLean.FEM.RefinedQoICoverage.Trace.numerical_enclosure.{u_1} {Ω : Type u_1}\n  {selected : GeoLean.FEM.RefinedQoICoverage.Selection} (trace : GeoLean.FEM.RefinedQoICoverage.Trace Ω selected)\n  (world : Ω) (numerical : trace.NumericalAt world) :\n  |trace.target world - trace.solver world| ≤ ↑selected.radii.numerical",
+          "GeoLean.FEM.RefinementConvergence.finite_qoi_solver_enclosure": "GeoLean.FEM.RefinementConvergence.finite_qoi_solver_enclosure (values radius : ℕ → ℝ) (steps : ℕ)\n  (target delivered tail solver : ℝ) (adjacent : ∀ i < steps, |values (i + 1) - values i| ≤ radius i)\n  (tailBound : |target - values steps| ≤ tail) (solverBound : |values 0 - delivered| ≤ solver) :\n  |target - delivered| ≤ tail + ∑ i ∈ Finset.range steps, radius i + solver",
+          "GeoLean.FEM.RefinementConvergence.finite_qoi_telescoping": "GeoLean.FEM.RefinementConvergence.finite_qoi_telescoping (values radius : ℕ → ℝ) (steps : ℕ)\n  (adjacent : ∀ i < steps, |values (i + 1) - values i| ≤ radius i) :\n  |values steps - values 0| ≤ ∑ i ∈ Finset.range steps, radius i"
+        },
+        "premises": "The same selected original model, scalar target, chronological mesh roster, law, procedure and nonnegative radii match. Every adjacent change in the finite trace has an exact allowance, the fine target tail and coarse solver each have a separate allowance, and the reports and target are measurable. The pointwise numerical and statistical implications and both measured bad-event budgets refer to the same probability law."
+      },
+      "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-audit.json",
+      "revision": "5d19e48359daa074ae750db3413b3eb694db6bf3",
+      "sha256": "sha256:3c0d920219745b6b37041abcbed4d3b80d47211ef2206c2a793f30b9e95bd8aa",
+      "task": "GL-W42-A03-AUDIT",
+      "verified_shared_compiled_imports": {
+        "GeoLean.FEM.CoerciveProblem": {
+          "object_sha256": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086",
+          "source": "lean/GeoLean/FEM/CoerciveProblem.lean",
+          "source_sha256": "sha256:2ac09eea2f7fbebc4396203918ebd50cf764f29b3174dd069ac55813cd4545c2"
+        },
+        "GeoLean.Foundation.LaxMilgram": {
+          "object_sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4",
+          "source": "lean/GeoLean/Foundation/LaxMilgram.lean",
+          "source_sha256": "sha256:9175cd255c654f736dd3606d2cac6ed47c7672b400cd8be9d6fd2e21a4d455f5"
+        },
+        "GeoLean.General.PhysicalChart": {
+          "object_sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+          "source": "lean/GeoLean/General/PhysicalChart.lean",
+          "source_sha256": "sha256:cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5"
+        },
+        "GeoLean.General.ScientificTypes": {
+          "object_sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+          "source": "lean/GeoLean/General/ScientificTypes.lean",
+          "source_sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+        },
+        "GeoLean.Scientific.Dimensions": {
+          "object_sha256": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229",
+          "source": "lean/GeoLean/Scientific/Dimensions.lean",
+          "source_sha256": "sha256:332e5f7e05a096469c4f4b3601941ca991628de23d8bbed97ab8cb391644a258"
+        },
+        "GeoLean.Scientific.Measures": {
+          "object_sha256": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697",
+          "source": "lean/GeoLean/Scientific/Measures.lean",
+          "source_sha256": "sha256:bb947109b8ff067ba45b88f397333b525278664ff6752cd7cbc5abff42b59a6e"
+        },
+        "GeoLean.Scientific.UnitScales": {
+          "object_sha256": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d",
+          "source": "lean/GeoLean/Scientific/UnitScales.lean",
+          "source_sha256": "sha256:55f83b2de3c7e904b8d1d9a8cc0785c131ee95cbd2807b7545455b2ea87a8440"
+        },
+        "GeoLean.Scientific.VariationalTransport": {
+          "object_sha256": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349",
+          "source": "lean/GeoLean/Scientific/VariationalTransport.lean",
+          "source_sha256": "sha256:a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9"
+        },
+        "GeoLean.Units": {
+          "object_sha256": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570",
+          "source": "lean/GeoLean/Units.lean",
+          "source_sha256": "sha256:baef970cc9e1ff86a04ff040fdae2d30ad4fe28e84530bb8d7cdf587137e05d2"
+        }
+      }
+    }
+  ],
+  "status": "COMPLETE_SCOPED_FORMAL_AUDIT",
+  "task": "GL-W43-LANG01-AUDIT"
+}
