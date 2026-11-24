@@ -173,6 +173,117 @@ theorem ScientificTransportReceipt.check_preserves_claim {source destination : S
   exact ⟨same.symm, same ▸ valid, ⟨failure.trans failureWidens, failureCapped⟩,
     ⟨error.trans errorWidens, errorCapped⟩⟩
 
+/-- A selected finite model supplies its state roster, assumptions and output. -/
+structure FiniteTarget (State Value : Type*) where
+  source : SourceIndex
+  states : List State
+  assumptions : List (State → Bool)
+  output : State → Value
+
+def FiniteTarget.admittedStates {State Value : Type*} (target : FiniteTarget State Value) : List State :=
+  target.states.filter (fun state => target.assumptions.all (fun holds => holds state))
+
+def FiniteTarget.values {State Value : Type*} (target : FiniteTarget State Value) : List Value :=
+  target.admittedStates.map target.output
+
+theorem FiniteTarget.mem_admittedStates_iff {State Value : Type*}
+    {target : FiniteTarget State Value} {state : State} :
+    state ∈ target.admittedStates ↔
+      state ∈ target.states ∧ ∀ holds ∈ target.assumptions, holds state = true := by
+  simp [admittedStates, List.all_eq_true]
+
+theorem FiniteTarget.mem_values_iff {State Value : Type*} {target : FiniteTarget State Value}
+    {value : Value} : value ∈ target.values ↔
+      ∃ state ∈ target.admittedStates, target.output state = value := by
+  simp [values]
+
+inductive FiniteTargetMapClaim where
+  | modelConditional | invariant | causal | physical
+
+structure FiniteTargetMap (SourceState DestinationState Value : Type*) where
+  source : SourceIndex
+  destination : SourceIndex
+  stateMap : SourceState → DestinationState
+  outputMap : Value → Value
+  claim : FiniteTargetMapClaim
+
+/-- Check the actual state images and every destination output in the selected finite models.
+The contract gives model-conditional authority. A pointwise invariance claim has an additional check. -/
+def FiniteTargetMap.Admissible {SourceState DestinationState Value : Type*}
+    [DecidableEq DestinationState] [DecidableEq Value]
+    (mapping : FiniteTargetMap SourceState DestinationState Value)
+    (source : FiniteTarget SourceState Value) (destination : FiniteTarget DestinationState Value)
+    (selected : Value) : Prop :=
+  mapping.source = source.source ∧ mapping.destination = destination.source ∧ selected ∈ source.values ∧
+  source.admittedStates.all (fun state =>
+    decide (mapping.stateMap state ∈ destination.admittedStates) &&
+    decide (destination.output (mapping.stateMap state) = mapping.outputMap (source.output state))) = true ∧
+  destination.values.all (fun value => decide (value ∈ source.values.map mapping.outputMap)) = true ∧
+  match mapping.claim with
+  | .modelConditional => True
+  | .invariant => source.values.all (fun value => decide (mapping.outputMap value = value)) = true
+  | .causal | .physical => False
+
+instance {SourceState DestinationState Value : Type*} [DecidableEq DestinationState] [DecidableEq Value]
+    (mapping : FiniteTargetMap SourceState DestinationState Value)
+    (source : FiniteTarget SourceState Value) (destination : FiniteTarget DestinationState Value)
+    (selected : Value) : Decidable (mapping.Admissible source destination selected) := by
+  unfold FiniteTargetMap.Admissible
+  cases mapping.claim <;> infer_instance
+
+def FiniteTargetMap.check {SourceState DestinationState Value : Type*}
+    [DecidableEq DestinationState] [DecidableEq Value]
+    (mapping : FiniteTargetMap SourceState DestinationState Value)
+    (source : FiniteTarget SourceState Value) (destination : FiniteTarget DestinationState Value)
+    (selected : Value) : Bool :=
+  decide (mapping.Admissible source destination selected)
+
+theorem FiniteTargetMap.check_accepts {SourceState DestinationState Value : Type*}
+    [DecidableEq DestinationState] [DecidableEq Value]
+    {mapping : FiniteTargetMap SourceState DestinationState Value}
+    {source : FiniteTarget SourceState Value} {destination : FiniteTarget DestinationState Value} {selected : Value} :
+    mapping.check source destination selected = true ↔ mapping.Admissible source destination selected := by
+  simp [check]
+
+theorem FiniteTargetMap.check_member_and_image {SourceState DestinationState Value : Type*}
+    [DecidableEq DestinationState] [DecidableEq Value]
+    {mapping : FiniteTargetMap SourceState DestinationState Value}
+    {source : FiniteTarget SourceState Value} {destination : FiniteTarget DestinationState Value} {selected : Value}
+    (accepted : mapping.check source destination selected = true) :
+    (∃ state ∈ source.admittedStates, source.output state = selected ∧
+      mapping.stateMap state ∈ destination.admittedStates ∧
+      destination.output (mapping.stateMap state) = mapping.outputMap selected) ∧
+    ∀ value, value ∈ destination.values ↔ ∃ original ∈ source.values, mapping.outputMap original = value := by
+  obtain ⟨_, _, selectedMember, mappedStates, imageContainsDestination, _⟩ := check_accepts.mp accepted
+  have mapped (state : SourceState) (member : state ∈ source.admittedStates) :
+      mapping.stateMap state ∈ destination.admittedStates ∧
+        destination.output (mapping.stateMap state) = mapping.outputMap (source.output state) := by
+    simpa only [Bool.and_eq_true, decide_eq_true_eq] using List.all_eq_true.mp mappedStates state member
+  constructor
+  · obtain ⟨state, member, selectedOutput⟩ := FiniteTarget.mem_values_iff.mp selectedMember
+    obtain ⟨destinationMember, destinationOutput⟩ := mapped state member
+    exact ⟨state, member, selectedOutput, destinationMember,
+      destinationOutput.trans (congrArg mapping.outputMap selectedOutput)⟩
+  · intro value
+    constructor
+    · intro destinationMember
+      exact List.mem_map.mp (of_decide_eq_true (List.all_eq_true.mp imageContainsDestination value destinationMember))
+    · rintro ⟨original, member, image⟩
+      obtain ⟨state, admitted, output⟩ := FiniteTarget.mem_values_iff.mp member
+      obtain ⟨destinationMember, destinationOutput⟩ := mapped state admitted
+      exact FiniteTarget.mem_values_iff.mpr ⟨mapping.stateMap state, destinationMember,
+        destinationOutput.trans ((congrArg mapping.outputMap output).trans image)⟩
+
+theorem FiniteTargetMap.check_invariant {SourceState DestinationState Value : Type*}
+    [DecidableEq DestinationState] [DecidableEq Value]
+    {mapping : FiniteTargetMap SourceState DestinationState Value}
+    {source : FiniteTarget SourceState Value} {destination : FiniteTarget DestinationState Value} {selected : Value}
+    (accepted : mapping.check source destination selected = true) (invariant : mapping.claim = .invariant) :
+    ∀ value ∈ source.values, mapping.outputMap value = value := by
+  obtain ⟨_, _, _, _, _, controlled⟩ := check_accepts.mp accepted
+  rw [invariant] at controlled
+  exact fun value member => of_decide_eq_true (List.all_eq_true.mp controlled value member)
+
 inductive ProfileOrigin where
   | builtIn | independent
   deriving DecidableEq
@@ -511,6 +622,11 @@ theorem causal_point_is_identified {Value : Type*} (causal : ObservationalCausal
 #print axioms AuthorityOperation.path_retains_empirical_scope
 #print axioms ScientificTransportReceipt.check_accepts
 #print axioms ScientificTransportReceipt.check_preserves_claim
+#print axioms FiniteTarget.mem_admittedStates_iff
+#print axioms FiniteTarget.mem_values_iff
+#print axioms FiniteTargetMap.check_accepts
+#print axioms FiniteTargetMap.check_member_and_image
+#print axioms FiniteTargetMap.check_invariant
 #print axioms profileOrigin_preserves_admission
 #print axioms ProfileAdmission.check_accepts
 #print axioms ProfileAdmission.check_preserves_origin
