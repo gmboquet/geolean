@@ -1,0 +1,232 @@
+{
+  "build": {
+    "command": "\"$LAKE\" build +GeoLean.General.SolverCertificates +GeoLean.General.SolverReplay",
+    "expected_objects": [
+      ".lake/build/lib/lean/GeoLean/General/SolverCertificates.olean",
+      ".lake/build/lib/lean/GeoLean/General/SolverIEEESource.olean",
+      ".lake/build/lib/lean/GeoLean/General/SolverReplay.olean"
+    ]
+  },
+  "candidate": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compatibility_fixture": {
+      "path": "tests/lean/accept/SolverReplay.lean",
+      "sha256": "sha256:8236c362745a65082ad2b9d6e29664571848ea0863470069ab6fc988fc57992a"
+    },
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "fixture": {
+      "path": "tests/lean/accept/DirectedSolverEnclosure.lean",
+      "sha256": "sha256:1c10c463487e267fc897173a331d9f395e8f9940419d295d48f3c5c92071cc12"
+    },
+    "ieee_source": {
+      "path": "lean/GeoLean/General/SolverIEEESource.lean",
+      "sha256": "sha256:70b89bcee53f9af50004b922ac555619542218ebbe39092626b6180f833072c4"
+    },
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "lean_toolchain": {
+      "path": "lean-toolchain",
+      "sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    },
+    "packet_seed": {
+      "path": "tests/fixtures/solver_replay/dominance-packet.json",
+      "sha256": "sha256:65ef93f035405144da26cd60a05d6153f372cd1027bb831b30467aff77d7d7e9"
+    },
+    "replay_source": {
+      "path": "lean/GeoLean/General/SolverReplay.lean",
+      "sha256": "sha256:3cf87d0308bcd4857c81d27d865a0ba0e076ec281dc35ee7bdcc488a9b84db16"
+    },
+    "request": {
+      "path": "tests/fixtures/solver_replay/dominance-request.json",
+      "sha256": "sha256:258ad888a1253215de373f08d2a269bd71dd1e509d581d8913a7d7050b74da31"
+    },
+    "revision": "bee38eb03f9c4a82ce2c6df803206ae0ddb61263",
+    "source": {
+      "path": "lean/GeoLean/General/SolverCertificates.lean",
+      "sha256": "sha256:004d447f767c9351bef86836530fb26479a55d90dd9e653fea5099c6b67a24ab"
+    }
+  },
+  "checked_decoder_prerequisite": {
+    "path": "release/formal-handoffs/GL-W08-A01/local-exact-arrays.json",
+    "sha256": "sha256:3fba2777fa23bbc0bcbbf0f0f156331a1c6811076da4c698a7a57178add7d68b",
+    "task": "GL-W08-A01-CHANGE-02"
+  },
+  "compatibility": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$AUDIT_OUTPUT/SolverReplay.olean\" tests/lean/accept/SolverReplay.lean",
+    "expected_declarations": 15
+  },
+  "depends_on": [
+    "GL-W41-A02-CHANGE-01"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "historic_record": {
+    "path": "release/formal-handoffs/GL-W41-A02/local-directed-solver-enclosure.json",
+    "retained_audit": "GL-W41-A02-AUDIT",
+    "revision": "e7ea11d5a21cf1ce447b71833286a0bca3f7885b",
+    "sha256": "sha256:2222ac17ee9eac2e9ed847840551dd5c38fd50204e6256c10e69352b32dcd0c5"
+  },
+  "original_fixtures": {
+    "controls": [
+      {
+        "changed_word": "0x3fd55554",
+        "expected_refusal": "arithmetic",
+        "field": "lower",
+        "original_word": "0x3fd55555",
+        "packet_sha256": "sha256:addfef6845807eaee1318aedcdca8fd59f4274b14be47be9cbef67107f47707c"
+      },
+      {
+        "changed_word": "0x3fd55557",
+        "expected_refusal": "arithmetic",
+        "field": "upper",
+        "original_word": "0x3fd55556",
+        "packet_sha256": "sha256:0c3d155bceb9ee3d52f0a186b829156818a1929a3b5f0bb3df2568362870a484"
+      },
+      {
+        "changed_word": "0x7f800000",
+        "expected_refusal": "arithmetic",
+        "field": "upper",
+        "original_word": "0x3fd55556",
+        "packet_sha256": "sha256:e818e50c7a0349883851d54b93be1e899fa65eafd1f87452637fed96a90d387d"
+      }
+    ],
+    "declared_residual_upper": "5/3",
+    "derived_coordinate_radius": "5/6",
+    "local_ieee_packet_bytes": 1411,
+    "local_ieee_packet_sha256": "sha256:8e236fefce4756607836f2d97a064500ee3189f44beaef44bdf7c977f2fc839f",
+    "lower_rational": "13981013/8388608",
+    "lower_word": "0x3fd55555",
+    "requested_radius": "1/1",
+    "source": "The retained fixture constructs a local binary32 packet from the archived exact solver seed and uses the unchanged independent archived request.",
+    "squared_original_residual": "2/1",
+    "upper_rational": "6990507/4194304",
+    "upper_word": "0x3fd55556"
+  },
+  "remaining_obligations": [
+    "Record the current exact registered replays and reconcile the current audit with retained source history.",
+    "The actual installed independent solver packet, request, admitted candidate context, arithmetic/physical channels and measured resources remain external."
+  ],
+  "replay": {
+    "negative": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$NEGATIVE_OUTPUT/DirectedSolverEnclosure.olean\" tests/lean/accept/DirectedSolverEnclosure.lean",
+      "expected_exit": 0,
+      "expected_named_axioms": {
+        "GeoLean.DirectedSolverEnclosureFixture.infinite_upper_refused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.DirectedSolverEnclosureFixture.nonadjacent_lower_refused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.DirectedSolverEnclosureFixture.nonadjacent_upper_refused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "task": "GL-W41-A02-REPLAY-NEGATIVE"
+    },
+    "positive": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$POSITIVE_OUTPUT/DirectedSolverEnclosure.olean\" tests/lean/accept/DirectedSolverEnclosure.lean",
+      "expected_exit": 0,
+      "expected_named_axioms": {
+        "GeoLean.DirectedSolverEnclosureFixture.exact_adjacent_rationals": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.DirectedSolverEnclosureFixture.original_adjacent_enclosure_replayed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.DirectedSolverEnclosureFixture.original_coordinate_radius": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GeoLean.DirectedSolverEnclosureFixture.original_residual_bounded_by_exact_outward_word": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "task": "GL-W41-A02-REPLAY-POSITIVE"
+    }
+  },
+  "scope_check": "All three scoped source continuations and independently pinned fixture revisions are present and audited. The current combined fixture, IEEE checker and ordinary replay match the retained final source pins. The registered current positive and negative replay receipts are pending.",
+  "status": "ready_for_scoped_standalone_replay",
+  "task": "GL-W41-A02-READY",
+  "upstream_replay_audits": {
+    "GL-W09-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W09-A01/spd-residual-handoff.json",
+        "sha256": "sha256:8c7afb74a9623cdf034fb3a6644c3650769456ca40c0205f7a71815442e56053"
+      },
+      "named_results": 27,
+      "retained_environment_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0"
+    },
+    "GL-W10-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W10-A01/bernoulli-enclosure-handoff.json",
+        "sha256": "sha256:da413f0cb1a1d116c5e8452882c30514199b3c535ad52be1f0087ca6f764e3e4"
+      },
+      "named_results": 18,
+      "retained_environment_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0"
+    },
+    "GL-W12-A01-AUDIT": {
+      "artifact": {
+        "path": "release/formal-handoffs/GL-W12-A01/taylor-bound-handoff.json",
+        "sha256": "sha256:96ac805355947294eefc0a51ffec235811e82783a7e24c839b96e98ab61c3708"
+      },
+      "named_results": 15,
+      "retained_environment_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0"
+    }
+  },
+  "verified_stages": {
+    "GL-W41-A02-CHANGE-01": {
+      "named_results": 1,
+      "record_section": "replay_checked_signed_finite_endpoints",
+      "source": "lean/GeoLean/General/SolverIEEESource.lean",
+      "source_revision": "e113a887abcc7839118ee210efb8f2c5f61c9285",
+      "source_sha256": "sha256:361bec968723b65474eb752b538ed8296254acc2e32f2a4eae16cb37b674291a"
+    },
+    "GL-W41-A02-CHANGE-02": {
+      "named_results": 1,
+      "record_section": "exact_squared_residual_widening",
+      "source": "lean/GeoLean/General/SolverIEEESource.lean",
+      "source_revision": "f163bb7532a8c9b2ae18f64fa208945c8f728083",
+      "source_sha256": "sha256:70b89bcee53f9af50004b922ac555619542218ebbe39092626b6180f833072c4"
+    },
+    "GL-W41-A02-CHANGE-03": {
+      "named_results": 2,
+      "record_section": "original_replay_exact_ieee_residual_upper",
+      "source": "lean/GeoLean/General/SolverReplay.lean",
+      "source_revision": "4049fa4dd59f68ee730bae2241473f96cb9e056b",
+      "source_sha256": "sha256:3cf87d0308bcd4857c81d27d865a0ba0e076ec281dc35ee7bdcc488a9b84db16"
+    },
+    "GL-W41-A02-FIXTURE-NEGATIVE": {
+      "named_results": 7,
+      "record_section": "negative_fixture",
+      "source": "tests/lean/accept/DirectedSolverEnclosure.lean",
+      "source_revision": "538d2348ad93cc0491f8ded7c0fb47772f95b0c3",
+      "source_sha256": "sha256:1c10c463487e267fc897173a331d9f395e8f9940419d295d48f3c5c92071cc12"
+    },
+    "GL-W41-A02-FIXTURE-POSITIVE": {
+      "named_results": 4,
+      "record_section": "positive_fixture",
+      "source": "tests/lean/accept/DirectedSolverEnclosure.lean",
+      "source_revision": "98545bced9eb5fdacf783e97f16a24c899bee7d3",
+      "source_sha256": "sha256:7a450bd6b0b0f09403a44cb12a2d46bdc3bbe6a36b65c6bff5ee08cb267a26da"
+    },
+    "GL-W41-A02-SCOPE": {
+      "named_results": 0,
+      "record_section": "scope",
+      "source": "lean/GeoLean/General/SolverIEEESource.lean",
+      "source_revision": "feea6d0fd46bacfa9039c9d12af9600d478010b3",
+      "source_sha256": "sha256:3cd4921bbc102260e53b749e3c0c901493e83aae6564f5958836236f2796639e"
+    }
+  }
+}
