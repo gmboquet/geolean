@@ -1,0 +1,88 @@
+{
+  "boundary": "GeoLean-owned synthetic receipt transport and the retained exact regression corpus. Installed authority, empirical authorization and field qualification require separate evidence.",
+  "commands": [
+    "lake build +GeoLean.General.AuthorityEffects",
+    "lake env lean -j 1 --tstack=65536 tests/lean/accept/AuthorityTransport.lean",
+    "python3 -B tools/replay_assumption_receipt_sources.py --lake VERIFIED_OFFLINE_LAKE --destination NEW_REPLAY_DIRECTORY"
+  ],
+  "depends_on": [
+    "GL-W07-A01-SCOPE"
+  ],
+  "expectations": {
+    "GeoLean.AuthorityTransportFixture.each_operation_accepts_the_unchanged_receipt": "Each operation accepts its identical, valid input receipt.",
+    "GeoLean.AuthorityTransportFixture.exact_operation_sequence_accepted": "Cut, cache, extension, and source migration all admit the selected path.",
+    "GeoLean.AuthorityTransportFixture.original_conclusion_retained_across_path": "The original and destination conclusions have identical content indices.",
+    "GeoLean.AuthorityTransportFixture.original_empirical_authority_retained": "The original gauge premise survives extension and the destination retains conditional authority."
+  },
+  "fixture": {
+    "bytes": 4989,
+    "path": "tests/lean/accept/AuthorityTransport.lean",
+    "revision": "60233174808cd405051aacb7f725a1fd3ea8f742",
+    "sha256": "sha256:6432dd26bb67ea48d99ea2b0d01e2289912501943e486e27861c21cce7021c90"
+  },
+  "format": "geolean-w07-authority-path-fixture-positive/1",
+  "originals": [
+    {
+      "bytes": 13410,
+      "path": "tests/fixtures/assumption_receipt/bundle.json",
+      "revision": "60233174808cd405051aacb7f725a1fd3ea8f742",
+      "sha256": "sha256:31d4c019fad40ddadac4de7104740c871d7fd1705ce49e7ed529cac8224919ed"
+    },
+    {
+      "bytes": 7561,
+      "path": "tests/fixtures/assumption_receipt/cases.json",
+      "revision": "60233174808cd405051aacb7f725a1fd3ea8f742",
+      "sha256": "sha256:9385a5f4bdd361b4973dbafbb90cc2d6ee318f9e4bdac5512ea561ee50d499f8"
+    },
+    {
+      "bytes": 2786,
+      "path": "tests/fixtures/assumption_receipt/dependency-lock.json",
+      "revision": "60233174808cd405051aacb7f725a1fd3ea8f742",
+      "sha256": "sha256:d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8"
+    }
+  ],
+  "scope": {
+    "bytes": 2540,
+    "path": "release/formal-handoffs/GL-W07-A01/local-authority-path-scope.json",
+    "revision": "60233174808cd405051aacb7f725a1fd3ea8f742",
+    "sha256": "sha256:70967cb892100678046c1dd033c88be9090bf9fc9ce2bbbc4abb8991570ec0d5"
+  },
+  "selected_assumption_receipt_cases": [
+    {
+      "expected_accepted": true,
+      "index": 0,
+      "name": "conditional"
+    },
+    {
+      "expected_accepted": true,
+      "index": 1,
+      "name": "false-hypothesis-visible"
+    },
+    {
+      "expected_accepted": true,
+      "index": 2,
+      "name": "self-dependent-cut"
+    },
+    {
+      "expected_accepted": true,
+      "index": 3,
+      "name": "alternate-assumption"
+    },
+    {
+      "expected_accepted": true,
+      "index": 4,
+      "name": "independent-discharge"
+    },
+    {
+      "expected_accepted": false,
+      "index": 5,
+      "name": "wrong-replacement"
+    },
+    {
+      "expected_accepted": false,
+      "index": 6,
+      "name": "broadened-axiom-policy"
+    }
+  ],
+  "task": "GL-W07-A01-FIXTURE-POSITIVE"
+}
