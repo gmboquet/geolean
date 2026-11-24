@@ -1,5 +1,4 @@
-import GeoLean.Coupling.WaterCarbonFeedbackDefect
-import GeoLean.Coupling.WaterCarbonFeedbackStability
+import GeoLean.Coupling.WaterCarbonFeedbackComparison
 
 namespace GeoLean.WaterCarbonFeedbackDynamicsFixture
 
@@ -263,6 +262,23 @@ private def dissipativeRows : Option (Jacobian × ℚ × ℚ × ℚ) := do
 
 #eval "Water–Carbon signed stability bounds verified for the selected model and the nonlinear dissipative model"
 
+open GeoLean.Coupling.WaterCarbonFeedbackComparison (comparison)
+
+theorem positive_rate_amplifies_incoming_error : 1 < comparison 1 0 1 1 := by
+  simpa [comparison] using (Real.one_lt_exp_iff.mpr (by norm_num : (0 : ℝ) < 1))
+
+theorem zero_rate_integrates_the_defect : comparison 0 2 3 1 = 5 := by
+  norm_num [comparison]
+
+theorem negative_rate_contracts_incoming_error : comparison (-1) 0 1 1 < 1 := by
+  simpa [comparison] using (Real.exp_lt_one_iff.mpr (by norm_num : (-1 : ℝ) < 0))
+
+theorem negative_rate_retains_the_defect_equilibrium (time : ℝ) : comparison (-1) 1 1 time = 1 := by
+  norm_num [comparison]
+
+theorem zero_error_is_preserved (rate time : ℝ) : comparison rate 0 0 time = 0 := by
+  by_cases h : rate = 0 <;> simp [comparison, h]
+
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDynamics.Checked.original
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDynamics.Model.rhs_cast
 #print axioms selected_original_model_recovers_exact_rhs
@@ -281,5 +297,14 @@ private def dissipativeRows : Option (Jacobian × ℚ × ℚ × ℚ) := do
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackStability.fieldAlong_hasDerivAt
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackStability.partialBand_contains
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackStability.Checked.row_bounds
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackComparison.fieldDifference_le
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackComparison.comparison_hasDerivAt
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackComparison.weighted_error_comparison
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackComparison.segment_error_comparison
+#print axioms positive_rate_amplifies_incoming_error
+#print axioms zero_rate_integrates_the_defect
+#print axioms negative_rate_contracts_incoming_error
+#print axioms negative_rate_retains_the_defect_equilibrium
+#print axioms zero_error_is_preserved
 
 end GeoLean.WaterCarbonFeedbackDynamicsFixture

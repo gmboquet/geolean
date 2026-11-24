@@ -9,7 +9,7 @@ open scoped BigOperators
 /-- A continuous velocity cannot be negative at a maximum attained after the
 initial time: integrating it on a sufficiently short left interval would give
 a strictly negative increment to the maximum. -/
-private theorem velocity_at_max {f g : ℝ → ℝ} {t : ℝ} (ht : 0 < t)
+theorem velocity_at_max {f g : ℝ → ℝ} {t : ℝ} (ht : 0 < t)
     (cont : ContinuousOn g (Set.Icc 0 t))
     (increment : ∀ a ∈ Set.Icc 0 t, f t - f a = ∫ v in a..t, g v)
     (maximum : ∀ a ∈ Set.Icc 0 t, f a ≤ f t) : 0 ≤ g t := by
