@@ -1,0 +1,42 @@
+{
+  "claim": "One exact numerical ablation sub-obligation of coupled_source",
+  "contract": {
+    "registered_declaration": "GeoLean.OneStrata.R03.checkedSourceScope",
+    "revision": "51274a03983f88b11254809a3ab0818d6a668778",
+    "source_files": [
+      {
+        "bytes": 19983,
+        "path": "scicert/evidence/onestrata_r03_ablations.py",
+        "sha256": "sha256:31eb63d77dc8abf48c80b9f17b44cf32f3128f77b51f04f623badc041c652b55"
+      },
+      {
+        "bytes": 17180,
+        "path": "scicert/evidence/onestrata_r03_geolean.py",
+        "sha256": "sha256:cb304fac14a89c07b7053db04f4252515bea6f8f4500bd8672da94470e8b3eb8"
+      },
+      {
+        "bytes": 18987,
+        "path": "scicert/evidence/onestrata_r03_preflight.py",
+        "sha256": "sha256:e5621c57a0879ce543fde84d1763030062651e41264d5afd3efaf9af6db9280b"
+      }
+    ],
+    "versions": [
+      "scicert-onestrata-r03-ablation-request/1",
+      "scicert-onestrata-r03-depth-prior/1",
+      "scicert-onestrata-r03-age-ablation/1",
+      "scicert-onestrata-r03-geolean-endpoint-original/1"
+    ]
+  },
+  "format": "geolean-onestrata-r03-prior-projection-scope/1",
+  "local_declaration": "GeoLean.OneStrata.R03.PriorProjection.checkedOptimal",
+  "method": "One selected feasible grouped monotone or prior-constrained weighted projection. Check exact selected ordered distinct depths, positive weights, fitted age bounds, nonnegative multipliers, complementary slackness and half-gradient stationarity. Prove the objective cannot decrease on any feasible alternative and dominates the sum of weighted squared age changes.",
+  "regime": "raw_monotone_and_prior_constrained_outputs",
+  "remaining": [
+    "Original decimal ages, registered chart, collapsed group positions, original effective windows and extremal position identities require authentic signed publication and input reconstruction.",
+    "Infeasibility witnesses, whole raw/producer/prior variant comparison and the other named R03 claims remain separately scoped.",
+    "Candidate-specific field and installed replay evidence, compatible upstream handoffs and scientific qualification remain open."
+  ],
+  "source": "lean/GeoLean/OneStrata/R03/PriorProjection.lean",
+  "task": "GL-PILOT-ONESTRATA-R03-SCOPE",
+  "typed_originals": "Each effective group supplies its original positive total weight, exact weighted target sum and intersected closed bounds. Positions at the same depth share one age in this projection."
+}
