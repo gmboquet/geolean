@@ -1,0 +1,431 @@
+{
+  "actual_replay": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$NEGATIVE_OUTPUT/RefinedQoICoverage.olean\" tests/lean/accept/RefinedQoICoverage.lean",
+    "diagnostic_sha256": "sha256:8f5aae98a4ebc1e7266a33b832daf277747e425ccb01c3721b406faa2d0dd578",
+    "exit_code": 0,
+    "fixture": {
+      "depends_on": [
+        "GL-W42-A03-FIXTURE-POSITIVE",
+        "GL-W42-A03-CHANGE-04"
+      ],
+      "historic_named_declarations": 11,
+      "path": "tests/lean/accept/RefinedQoICoverage.lean",
+      "revision": "5ea95eae0156534e725ba2a9e67927a2ed859d79",
+      "sha256": "sha256:626589b4c9c9ef330950d8b95b92b7e891e5b1b886e071c89d9bcc281f3735fa"
+    },
+    "named_axiom_audit": {
+      "GeoLean.RefinedQoICoverageFixture.exact_coarse_solver_difference_prevents_zero_allowance": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.foreign_law_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.foreign_procedure_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.foreign_quantity_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.missing_second_refinement_contribution_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.reordered_original_meshes_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.RefinedQoICoverageFixture.same_law_refuses_zero_statistical_failure_risk": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:60cc23f81331379a506bc1fd9dba0754a7b213e528ff487752bc7f5598e8f4e0"
+  },
+  "candidate_revision": "e04db713a4b8fc7d79a98625f560369019e2f6ff",
+  "compiled_owned_modules": {
+    "GeoLean.Analysis": {
+      "path": ".lake/build/lib/lean/GeoLean/Analysis.olean",
+      "sha256": "sha256:9019ee91a3a7c12d486e29271622b8be5ade78abb77b32bf0860e589c99495af",
+      "source": {
+        "path": "lean/GeoLean/Analysis.lean",
+        "sha256": "sha256:6cd2146771888c31b6e4b0787f241019e9500364f271bf8e264f3d0945576e82"
+      }
+    },
+    "GeoLean.EventBounds": {
+      "path": ".lake/build/lib/lean/GeoLean/EventBounds.olean",
+      "sha256": "sha256:b13e3444a71822c446f57a64296d8cb97c81bdd77c59ae711540af4b4fa01410",
+      "source": {
+        "path": "lean/GeoLean/EventBounds.lean",
+        "sha256": "sha256:b60dd6974a77c2dbed638ba7b95feed280dae53b45535994d0d8292dbce084b9"
+      }
+    },
+    "GeoLean.FEM.AffineCell": {
+      "path": ".lake/build/lib/lean/GeoLean/FEM/AffineCell.olean",
+      "sha256": "sha256:6c3d2b62a2b04817096ad79b8bae4c50ba1b7d750a43ff64f7d2d642656d4210",
+      "source": {
+        "path": "lean/GeoLean/FEM/AffineCell.lean",
+        "sha256": "sha256:8c1e77b8c030a2d4ab6aa5665f1d0dae672c8bd0a3ce7892ae5096952bb1ff96"
+      }
+    },
+    "GeoLean.FEM.AffinePiola": {
+      "path": ".lake/build/lib/lean/GeoLean/FEM/AffinePiola.olean",
+      "sha256": "sha256:b8ba7d10cbe045a9e303e06f0b2b92118840a0cc91ce31a6836075c02a588e45",
+      "source": {
+        "path": "lean/GeoLean/FEM/AffinePiola.lean",
+        "sha256": "sha256:00c7ed1e5898d6e00952e0a977efc4778f52036151db050cbdcdab17f96b1f1d"
+      }
+    },
+    "GeoLean.FEM.AffinePolynomial": {
+      "path": ".lake/build/lib/lean/GeoLean/FEM/AffinePolynomial.olean",
+      "sha256": "sha256:1ec6e09472fd57321cf210e5621fa645530bbe99c3954affe26cbd0c3e676f73",
+      "source": {
+        "path": "lean/GeoLean/FEM/AffinePolynomial.lean",
+        "sha256": "sha256:9c1d14504f2d056205edad8ebcfe08d0bd1e48d41a4ff8a2038c10d51181f6b1"
+      }
+    },
+    "GeoLean.FEM.CoerciveProblem": {
+      "path": ".lake/build/lib/lean/GeoLean/FEM/CoerciveProblem.olean",
+      "sha256": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086",
+      "source": {
+        "path": "lean/GeoLean/FEM/CoerciveProblem.lean",
+        "sha256": "sha256:2ac09eea2f7fbebc4396203918ebd50cf764f29b3174dd069ac55813cd4545c2"
+      }
+    },
+    "GeoLean.FEM.MeshPartition": {
+      "path": ".lake/build/lib/lean/GeoLean/FEM/MeshPartition.olean",
+      "sha256": "sha256:e24a60015357f7880ee6fa130df324af654ca730529bbae5f782fb110bfcad54",
+      "source": {
+        "path": "lean/GeoLean/FEM/MeshPartition.lean",
+        "sha256": "sha256:c69d00c4b8526f0e1b680a8c832317404fd1b7fd743af0f41c4f5df71f7f3b6f"
+      }
+    },
+    "GeoLean.FEM.RefinedQoICoverage": {
+      "path": ".lake/build/lib/lean/GeoLean/FEM/RefinedQoICoverage.olean",
+      "sha256": "sha256:bfce34fc1f5d38089447ac84ca0fa3e058626116a999568ddf09e47480d515d0",
+      "source": {
+        "path": "lean/GeoLean/FEM/RefinedQoICoverage.lean",
+        "sha256": "sha256:b02da18242053d024d64d0e908ed6ea4a1b5979456b63e7026a94e2628342ff9"
+      }
+    },
+    "GeoLean.FEM.RefinementConvergence": {
+      "path": ".lake/build/lib/lean/GeoLean/FEM/RefinementConvergence.olean",
+      "sha256": "sha256:17a581f605eac5355e5f2f72ea17e3cc51ff1da932d1a3ad14b665d7950d0a7b",
+      "source": {
+        "path": "lean/GeoLean/FEM/RefinementConvergence.lean",
+        "sha256": "sha256:3fc94e5a9ae01101c0050a70e70c124b965793658e23b3cb51d3ea4d33f3a013"
+      }
+    },
+    "GeoLean.FEM.SimplexIntegration": {
+      "path": ".lake/build/lib/lean/GeoLean/FEM/SimplexIntegration.olean",
+      "sha256": "sha256:7990d809c3d24ee165e0935dbdcdeadf22c08715b4d7ef3fddc6c9cf25d5ee96",
+      "source": {
+        "path": "lean/GeoLean/FEM/SimplexIntegration.lean",
+        "sha256": "sha256:877b4491ce65afddeec0b1376cb07c7527008bd2299f4aa9fb79d8d066c165d3"
+      }
+    },
+    "GeoLean.FEM.SimplexMoments": {
+      "path": ".lake/build/lib/lean/GeoLean/FEM/SimplexMoments.olean",
+      "sha256": "sha256:5fbd8101721833363d5c1b6fb278463993cc128f93fa4fcdcdb6181c7282f555",
+      "source": {
+        "path": "lean/GeoLean/FEM/SimplexMoments.lean",
+        "sha256": "sha256:5fe3a24608d051c96413e30029f7a8b7431c73748dfd9769cab4fadb20b0507c"
+      }
+    },
+    "GeoLean.FEM.SimplexPolynomial": {
+      "path": ".lake/build/lib/lean/GeoLean/FEM/SimplexPolynomial.olean",
+      "sha256": "sha256:da8772f81922d7fb7e41ed459c68540ca5c3303243a10dd31a0c243c559ea826",
+      "source": {
+        "path": "lean/GeoLean/FEM/SimplexPolynomial.lean",
+        "sha256": "sha256:c454fdd531a2f92b25ac8333b23c04e4452f37f4349be0121d6a68e1a7088ed9"
+      }
+    },
+    "GeoLean.Foundation.LaxMilgram": {
+      "path": ".lake/build/lib/lean/GeoLean/Foundation/LaxMilgram.olean",
+      "sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4",
+      "source": {
+        "path": "lean/GeoLean/Foundation/LaxMilgram.lean",
+        "sha256": "sha256:9175cd255c654f736dd3606d2cac6ed47c7672b400cd8be9d6fd2e21a4d455f5"
+      }
+    },
+    "GeoLean.Foundation.Mathlib.Analysis.Calculus.Deriv.Pi": {
+      "path": ".lake/build/lib/lean/GeoLean/Foundation/Mathlib/Analysis/Calculus/Deriv/Pi.olean",
+      "sha256": "sha256:970337df3a46a502b288eaeb4f7ae35fbdeaec3268d59a0bc1fc07707730bfae",
+      "source": {
+        "path": "lean/GeoLean/Foundation/Mathlib/Analysis/Calculus/Deriv/Pi.lean",
+        "sha256": "sha256:50ca0920e02c2cf59a40aea2351ff63e7e5fd70c918e04f28e7bf00be1077d3f"
+      }
+    },
+    "GeoLean.General.PhysicalChart": {
+      "path": ".lake/build/lib/lean/GeoLean/General/PhysicalChart.olean",
+      "sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+      "source": {
+        "path": "lean/GeoLean/General/PhysicalChart.lean",
+        "sha256": "sha256:cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5"
+      }
+    },
+    "GeoLean.General.ScientificTypes": {
+      "path": ".lake/build/lib/lean/GeoLean/General/ScientificTypes.olean",
+      "sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+      "source": {
+        "path": "lean/GeoLean/General/ScientificTypes.lean",
+        "sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+      }
+    },
+    "GeoLean.Scientific.Dimensions": {
+      "path": ".lake/build/lib/lean/GeoLean/Scientific/Dimensions.olean",
+      "sha256": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229",
+      "source": {
+        "path": "lean/GeoLean/Scientific/Dimensions.lean",
+        "sha256": "sha256:332e5f7e05a096469c4f4b3601941ca991628de23d8bbed97ab8cb391644a258"
+      }
+    },
+    "GeoLean.Scientific.Measures": {
+      "path": ".lake/build/lib/lean/GeoLean/Scientific/Measures.olean",
+      "sha256": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697",
+      "source": {
+        "path": "lean/GeoLean/Scientific/Measures.lean",
+        "sha256": "sha256:bb947109b8ff067ba45b88f397333b525278664ff6752cd7cbc5abff42b59a6e"
+      }
+    },
+    "GeoLean.Scientific.UnitScales": {
+      "path": ".lake/build/lib/lean/GeoLean/Scientific/UnitScales.olean",
+      "sha256": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d",
+      "source": {
+        "path": "lean/GeoLean/Scientific/UnitScales.lean",
+        "sha256": "sha256:55f83b2de3c7e904b8d1d9a8cc0785c131ee95cbd2807b7545455b2ea87a8440"
+      }
+    },
+    "GeoLean.Scientific.VariationalTransport": {
+      "path": ".lake/build/lib/lean/GeoLean/Scientific/VariationalTransport.olean",
+      "sha256": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349",
+      "source": {
+        "path": "lean/GeoLean/Scientific/VariationalTransport.lean",
+        "sha256": "sha256:a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9"
+      }
+    },
+    "GeoLean.Statistics.JointCalibration": {
+      "path": ".lake/build/lib/lean/GeoLean/Statistics/JointCalibration.olean",
+      "sha256": "sha256:3fff2308f01dd6f564c396d719d1e68f8ea6f26f92cec53e1c4bf63a089f5be6",
+      "source": {
+        "path": "lean/GeoLean/Statistics/JointCalibration.lean",
+        "sha256": "sha256:a9b849867a8d50235ad38537e3338ce2919e1da3c2977b17c3ee1e77e3bec3a3"
+      }
+    },
+    "GeoLean.Statistics.Risk": {
+      "path": ".lake/build/lib/lean/GeoLean/Statistics/Risk.olean",
+      "sha256": "sha256:de419a72ed03b959a3f9b02194862d0a30fa11021bed59c35fe7c80f0ec4b73e",
+      "source": {
+        "path": "lean/GeoLean/Statistics/Risk.lean",
+        "sha256": "sha256:92d4a13bb312ccd71216ad7b39994c80f0d0acbe73ee533630f8872d3946f425"
+      }
+    },
+    "GeoLean.Units": {
+      "path": ".lake/build/lib/lean/GeoLean/Units.olean",
+      "sha256": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570",
+      "source": {
+        "path": "lean/GeoLean/Units.lean",
+        "sha256": "sha256:baef970cc9e1ff86a04ff040fdae2d30ad4fe28e84530bb8d7cdf587137e05d2"
+      }
+    }
+  },
+  "compiler_environment": {
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "lake_manifest_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "package_overrides_sha256": "sha256:05b26489d99c6844bd4b2e38e7cdc3b6eec2bc06104a0099be6302d6f398bd4e",
+    "verified_bundle": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    }
+  },
+  "controls": [
+    {
+      "changed": [
+        {
+          "ordinal": 41,
+          "role": "fine-mesh"
+        },
+        {
+          "ordinal": 37,
+          "role": "medium-mesh"
+        },
+        {
+          "ordinal": 31,
+          "role": "coarse-mesh"
+        }
+      ],
+      "changed_field": "selection.mesh_levels",
+      "changed_selection_sha256": "sha256:da1c401681c221c3c39ce8f0d3e67277951e93d05497c0914176dcb08aa9766e",
+      "observed_result": "changed_submission_refused",
+      "original": [
+        {
+          "ordinal": 31,
+          "role": "coarse-mesh"
+        },
+        {
+          "ordinal": 37,
+          "role": "medium-mesh"
+        },
+        {
+          "ordinal": 41,
+          "role": "fine-mesh"
+        }
+      ],
+      "proof": "GeoLean.RefinedQoICoverageFixture.reordered_original_meshes_refused"
+    },
+    {
+      "changed": "foreign-volume-qoi",
+      "changed_field": "selection.quantity.role",
+      "changed_selection_sha256": "sha256:d1f268e984d7fc416ab9870e78deea967ac510697b6af0f231eea1ca270380d0",
+      "observed_result": "changed_submission_refused",
+      "original": "original-discharge-qoi",
+      "proof": "GeoLean.RefinedQoICoverageFixture.foreign_quantity_refused"
+    },
+    {
+      "changed": "foreign-law",
+      "changed_field": "selection.law.role",
+      "changed_selection_sha256": "sha256:965ddeae805c137bebcffd90e4dd72c1b5cfe2f4f15f069a02dd19a021b69a74",
+      "observed_result": "changed_submission_refused",
+      "original": "two-outcome-law",
+      "proof": "GeoLean.RefinedQoICoverageFixture.foreign_law_refused"
+    },
+    {
+      "changed": "foreign-observation-procedure",
+      "changed_field": "selection.procedure.role",
+      "changed_selection_sha256": "sha256:bded1527bd63dc187d866b45f50dfbb795b04af63c6c7d0f872c0e16b9b107af",
+      "observed_result": "changed_submission_refused",
+      "original": "registered-observation-procedure",
+      "proof": "GeoLean.RefinedQoICoverageFixture.foreign_procedure_refused"
+    },
+    {
+      "changed": [
+        "1/4"
+      ],
+      "changed_field": "selection.radii.adjacent",
+      "changed_selection_sha256": "sha256:8db65faec4659723eff08302da931d00b833f1c75289986e444dd90137262964",
+      "observed_result": "amended_selection_fails_mesh_roster_length",
+      "original": [
+        "1/4",
+        "1/8"
+      ],
+      "proof": "GeoLean.RefinedQoICoverageFixture.missing_second_refinement_contribution_refused"
+    },
+    {
+      "changed": "0/1",
+      "changed_field": "selection.radii.solver",
+      "changed_selection_sha256": "sha256:a82748a67af118ded88eb57c56c472d06ea418ba7f039afcde666676be82c508",
+      "observed_result": "original_trace_violates_zero_solver_allowance",
+      "original": "1/8",
+      "proof": "GeoLean.RefinedQoICoverageFixture.exact_coarse_solver_difference_prevents_zero_allowance"
+    },
+    {
+      "changed": "0/1",
+      "changed_field": "law.statistical_failure_budget",
+      "changed_selection_sha256": "sha256:2229dfe0c8e1c95a4579aa0162654647dc421dd389faa51536db9d8eefe01dec",
+      "observed_result": "same_law_bad_event_violates_zero_budget",
+      "original": "1/2",
+      "proof": "GeoLean.RefinedQoICoverageFixture.same_law_refuses_zero_statistical_failure_risk"
+    }
+  ],
+  "depends_on": [
+    "GL-W42-A03-REPLAY-POSITIVE",
+    "GL-W42-A03-FIXTURE-NEGATIVE"
+  ],
+  "fixed_original_selection_sha256": "sha256:e1c2bd5b44fb46f0bce059bd567bf20a139b5122eac80d5113ad42ba961824cd",
+  "format": "geolean-local-development-handoff/1",
+  "original_identity_recipe": "Hash compact ASCII JSON with recursively sorted object keys for the selected fixture projection. Source and object pins retain the exact Lean artifact bytes.",
+  "positive_replay": {
+    "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-replay-positive.json",
+    "revision": "f6a3f1e849e6199ad025a5778cea60fdb144a2ac",
+    "sha256": "sha256:e99dbddc97ea31522c487b3e49c8b10a2b6bf71bf81c688a6eaf77ff26834a3c",
+    "task": "GL-W42-A03-REPLAY-POSITIVE"
+  },
+  "readiness": {
+    "path": "release/formal-handoffs/GL-W42-A03/local-refinement-qoi-readiness.json",
+    "revision": "4521da6fb87103f9a4ab62eb93034f7ace6c8d4f",
+    "sha256": "sha256:ab1ded984db319c182d7ce782bc660bf6c2aae32a4992d7f529236e58fa71281",
+    "task": "GL-W42-A03-READY"
+  },
+  "retained_positive_named_observations": {
+    "GeoLean.RefinedQoICoverageFixture.exact_refined_and_total_radii": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.RefinedQoICoverageFixture.original_scoped_refinement_report_has_half_coverage": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.RefinedQoICoverageFixture.original_three_mesh_selection_admitted": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.RefinedQoICoverageFixture.reported_worlds_remain_distinguishable": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "status": "observed_selection_refusals_and_failed_bounds",
+  "task": "GL-W42-A03-REPLAY-NEGATIVE"
+}
