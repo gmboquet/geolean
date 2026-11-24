@@ -1,0 +1,249 @@
+{
+  "audit": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "command": "LEAN_PATH=OUTPUT plus the pinned Lake import path; lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/OptionalImportPolicyAudit.olean OUTPUT/OptionalImportPolicyAudit.lean",
+    "diagnostics": {
+      "bytes": 5624,
+      "path": "/private/tmp/geolean-w51-a03-optional-import.hff9dA/results/audit.log",
+      "sha256": "sha256:37d07502940c93a356e1f18c20d55fb0ffd38cb42b5b87b1f4fdec974d2e5392"
+    },
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.Foundation.OptionalImportPolicy.CheckedOmission.original_and_absent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.Foundation.OptionalImportPolicy.review_accepts_exact_module": [
+        "propext"
+      ],
+      "GeoLean.MandatoryOptionalImportFixture.original_omission_refuses_mandatory_physlib": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.ObservedOptionalImportOmissionFixture.omission_does_not_supply_reuse_review": [],
+      "GeoLean.ObservedOptionalImportOmissionFixture.original_physlib_omitted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GeoLean.ObservedOptionalImportOmissionFixture.original_scilean_omitted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "object": {
+      "bytes": 33392,
+      "path": "/private/tmp/geolean-w51-a03-optional-import.hff9dA/project/replay/OptionalImportPolicyAudit.olean",
+      "sha256": "sha256:331528f1d1b1f6d008c35180a6cb5f9cc4e18a12395aaca8e2b3c75737a13f4e"
+    },
+    "source": {
+      "bytes": 1297,
+      "path": "/private/tmp/geolean-w51-a03-optional-import.hff9dA/project/replay/OptionalImportPolicyAudit.lean",
+      "sha256": "sha256:d0c3a5179eaf9022ab7dd40e841031b12494a523696563fa7c46a053d1f1d722"
+    }
+  },
+  "audit_prerequisites": {
+    "GL-W39-A01-AUDIT": {
+      "meaning": "Preserve a separate original program/request with bounded decoding. Import-policy success carries no assumption or mean-report credit.",
+      "record": {
+        "bytes": 11593,
+        "path": "release/formal-handoffs/GL-W39-A01/local-original-mean-report-audit.json",
+        "sha256": "sha256:49046f885ea9f2608b259d8617d36e7f44e87703d9797bd900f1421da7d0e259"
+      },
+      "revision": "6be428d72d457dafb53f0f6a21e34e2c110530c6",
+      "task_original_revision": "926d26bef50685c6994d62022a1cfff9a71abf41"
+    },
+    "GL-W41-A01-AUDIT": {
+      "meaning": "Reuses the scoped solver rule which requires the original requested numerical witness under the separately measured checker and prefix. Import selection itself never grants a solver witness.",
+      "record": {
+        "bytes": 25604,
+        "path": "release/formal-handoffs/GL-W41-A01/local-requested-solver-audit.json",
+        "sha256": "sha256:12236c8d0f1de10102b991e01c1ff1ec83b5d60d49e9736a187ea861950a90df"
+      },
+      "revision": "216744929486f546c28d4aea7f999ac2d006d16f",
+      "task_original_revision": "216744929486f546c28d4aea7f999ac2d006d16f"
+    }
+  },
+  "candidate_revision": "e41fa93db63e8f4efc81e4d412cf8fdabb7d4de4",
+  "depends_on": [
+    "GL-W51-A03-REPLAY-POSITIVE",
+    "GL-W51-A03-REPLAY-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "formal_scope": {
+    "actual_omissions": {
+      "Physlib": "omitted",
+      "SciLean": "omitted",
+      "mandatory_packages": [
+        "Cli",
+        "LeanSearchClient",
+        "Qq",
+        "aesop",
+        "batteries",
+        "importGraph",
+        "mathlib",
+        "plausible",
+        "proofwidgets"
+      ],
+      "observed_module_count": 2365,
+      "optional_modules_in_measured_closure": [],
+      "reuse_without_review": false
+    },
+    "actual_refusal": {
+      "interpretation": "An independently measured closure without Physlib cannot justify the original omission when the declared mandatory lock includes it.",
+      "result": "none",
+      "single_change": {
+        "append": "Physlib",
+        "field": "mandatoryPackages",
+        "observation": "The mandatory package projection is changed only in isolated fixture bytes. The actual Lake lock and compiler imports are undisturbed."
+      }
+    },
+    "changed_lock_projection": {
+      "bytes": 90,
+      "path": "tests/fixtures/optional_import_policy/forced-mandatory-package-names.txt",
+      "sha256": "sha256:5d08f398ceb5a9070bae00fb05561ba364ecebf7619595faa58aba151f03d85d"
+    },
+    "historical_source_archive": {
+      "bytes": 20936702,
+      "path": "archive/upstream-proof-sources.tar.gz",
+      "sha256": "sha256:352d5e4d6f4ad9774a5e9327fc23eff66e4d7b53e8f9fe629c6cc309915d4a9f"
+    },
+    "loaded_roster": {
+      "bytes": 65996,
+      "path": "tests/fixtures/optional_import_policy/measured-import-names.txt",
+      "sha256": "sha256:b707cf8f76188d2e6e541483e962d4c0c6c4e1b69129a79f371674d44ff86233"
+    },
+    "method": "GeoLean.Foundation.OptionalImportPolicy.review_accepts_exact_module",
+    "omission_rule": "An accepted original omission binds the original request byte grammar and can account for the named library only when it is absent from both the selected loaded roster and mandatory package list.",
+    "original_lock": {
+      "bytes": 3530,
+      "path": "lake-manifest.json",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "original_omissions": {
+      "Physlib": {
+        "bytes": 132,
+        "path": "tests/fixtures/optional_import_policy/physlib-omission.json",
+        "sha256": "sha256:2213df9fe25325e03dece96dca3b0f42d5f84a83da71fa9a5c475a63e606304f"
+      },
+      "SciLean": {
+        "bytes": 132,
+        "path": "tests/fixtures/optional_import_policy/scilean-omission.json",
+        "sha256": "sha256:96df1fd02a148cf80196fede7835daf69406aaeb852cd6ac66b455f87f50d68c"
+      }
+    },
+    "reuse_rule": "One host-reviewed optional module must identify the original license, audit and reviewed source and compiled object, retain an exact commit, match the selected measured compiler and closure, and use only the stated kernel axiom closure.",
+    "review_authority": "Host selected and authenticated license and axiom reviews are explicit assumptions. The actual run applies the omission route to both optional libraries; neither historical source is linked into the replay."
+  },
+  "format": "geolean-local-optional-import-audit/1",
+  "import_identities": {
+    "counts": {
+      "geolean": 25,
+      "locked-dependency": 610,
+      "toolchain": 1731
+    },
+    "external_verification": "Every measured compiler and locked dependency object matches the existing approved environment inventory. Dependency sources match the same inventory.",
+    "fixture_additions": [
+      "Mathlib.Tactic.Eval"
+    ],
+    "fixture_diagnostics": {
+      "bytes": 449050,
+      "path": "/private/tmp/geolean-w51-a03-optional-import.hff9dA/results/fixture-measured-imports.log",
+      "sha256": "sha256:fe2c8f50fa898a4cd36637aef85b60f326f728cbe05d2d0b63f6392153ce9475"
+    },
+    "fixture_imports": 2366,
+    "fixture_probe_source": {
+      "bytes": 691,
+      "path": "/private/tmp/geolean-w51-a03-optional-import.hff9dA/project/InspectOptionalFixtureClosure.lean",
+      "sha256": "sha256:700a78bdaf8cae6ad4a3d00c3a9eed11f84c9041abfdfe2ae32d3fd52f75b1b1"
+    },
+    "measured_objects": {
+      "bytes": 1008435,
+      "path": "/private/tmp/geolean-w51-a03-optional-import.hff9dA/results/measured-module-identities.json",
+      "sha256": "sha256:977a4472ffcd6f4afb4e862ba74f58a787227c0a952e843f6fbf1ad5b817620d"
+    },
+    "policy_diagnostics": {
+      "bytes": 448878,
+      "path": "/private/tmp/geolean-w51-a03-optional-import.hff9dA/results/positive-measured-imports.log",
+      "sha256": "sha256:c606f9c1e0aa87c2acbad0d522b7ecd7e936954edbb99fda8b35008aa80bca7f"
+    },
+    "policy_imports": 2365,
+    "selected_method": {
+      "class": "geolean",
+      "module": "GeoLean.Foundation.OptionalImportPolicy",
+      "object": {
+        "bytes": 609144,
+        "path": ".lake/build/lib/lean/GeoLean/Foundation/OptionalImportPolicy.olean",
+        "sha256": "sha256:605d2b5c05b409c4915a04881734ec9336996a1c46c0274ab8a0ddc7f9532562"
+      },
+      "origin": "private selected source build",
+      "scope": "policy",
+      "source": {
+        "bytes": 5613,
+        "path": "lean/GeoLean/Foundation/OptionalImportPolicy.lean",
+        "sha256": "sha256:dab34d91c3794757602e2ffea2c94de4b6a88044657a7806fca73418a26c93c5"
+      }
+    }
+  },
+  "next_handoff": {
+    "consumer": "GEOLEAN-IN-W51-A03",
+    "open_geoLean_dependencies": [
+      "GL-W41-A01-HANDOFF",
+      "GL-W39-A01-HANDOFF"
+    ],
+    "required": "Match the exact installed candidate and optional module disposition to the current solver and report handoffs. Review and pin any future specific optional reuse independently.",
+    "status": "open",
+    "task": "GL-W51-A03-HANDOFF",
+    "w39_current_open_record": {
+      "bytes": 51879,
+      "path": "release/formal-handoffs/GL-W39-A01/local-consumer-candidate.json",
+      "sha256": "sha256:036754d5f5187b01fc7afe5cc3c488ee28561ee257482a0e94ff4b9c52b6c11f"
+    }
+  },
+  "readiness": {
+    "bytes": 8454,
+    "path": "release/formal-handoffs/GL-W51-A03/local-readiness.json",
+    "sha256": "sha256:b0b79bfdbf1ebdb682aad310b7c7caabdce31a04d7c095aa1792bc77f0879c8a"
+  },
+  "remaining": [
+    "Off-line original pinned source, approved installed compiler and imported object closure, reviewed license and attribution, actual named declaration axiom audit, and independent authority for any requested reuse.",
+    "Source-to-binary correspondence, domain applicability and publisher authentication for new modules. The retained historical experiment is separate.",
+    "Candidate-compatible external artifacts and GL-W41-A01-HANDOFF and GL-W39-A01-HANDOFF before any qualifying formal return."
+  ],
+  "replays": {
+    "negative": {
+      "record": {
+        "bytes": 8231,
+        "path": "release/formal-handoffs/GL-W51-A03/local-negative-replay.json",
+        "sha256": "sha256:a20a7a5c6cb818bcaf1c5cd30e8e9fe914fe08588ed4696a7e9a0fbdbf44c8ca"
+      },
+      "revision": "38f537adebe3abc21fdbbc9f731df0bcaf0ee88d",
+      "task": "GL-W51-A03-REPLAY-NEGATIVE"
+    },
+    "positive": {
+      "record": {
+        "bytes": 9262,
+        "path": "release/formal-handoffs/GL-W51-A03/local-positive-replay.json",
+        "sha256": "sha256:5e1f728158ee959a0dd1a585250ccfb80bb5eda3d0f264e1eb03db52f2459dfc"
+      },
+      "revision": "222b9ba4c2a8b2da1a3a63a93de2c2f7e63acd3e",
+      "task": "GL-W51-A03-REPLAY-POSITIVE"
+    }
+  },
+  "status": "audited_scoped_standalone",
+  "task": "GL-W51-A03-AUDIT"
+}
