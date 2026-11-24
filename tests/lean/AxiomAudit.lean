@@ -36,6 +36,7 @@ import GeoLean.Coupling.WaterCarbonPrefix
 import GeoLean.Flooding.R01.GroundwaterDirections
 import GeoLean.Foundation.FrozenE2EProducer
 import GeoLean.Proof.OneStrataUseGraph
+import GeoLean.OneStrata.R01.ProtectedProxyLossSource
 
 #print axioms GeoLean.Coupling.TimeGeology.support_exact
 #print axioms GeoLean.Coupling.WaterCarbonPrefix.Checked.receiver_prefix_error
@@ -44,6 +45,8 @@ import GeoLean.Proof.OneStrataUseGraph
 #print axioms GeoLean.Foundation.FrozenE2EProducer.Checked.same_selected_likelihood
 #print axioms GeoLean.Proof.OneStrataUseGraph.CheckedRoot.originals
 #print axioms GeoLean.Proof.OneStrataUseGraph.Results.adverse_anchor_preserved
+#print axioms GeoLean.OneStrata.R01.ProtectedProxyLossSource.fullEventLoss_encloses
+#print axioms GeoLean.OneStrata.R01.ProtectedProxyLossSource.Checked.reportedLoss_sound
 
 #print axioms GeoLean.Wire.Grammar.decoder_sound
 #print axioms GeoLean.Wire.Grammar.decoder_complete
