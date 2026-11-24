@@ -168,10 +168,32 @@ theorem original_box_mean_denotation :
     simp [Logic.holds, requested]
   exact ⟨checkedReference, closed, checkedMean assumptions⟩
 
+private def changedRequest := bytes (include_str "../../fixtures/w48_fem_box_mean/changed-risk-request.json")
+
+private def changedMean : FEMMean.BoxClaim :=
+  ⟨{ mean.base with statistics := { mean.base.statistics with risk := 1 / 10 } }⟩
+
+private def changedRequested : Request :=
+  { requested with claim := .atom (.femBoxMean 1 changedMean) }
+
+theorem changed_risk_request_decodes :
+    decodeBytes (request? 4096 32) changedRequest limits = some changedRequested := by
+  decide +kernel
+
+theorem changed_risk_selects_same_root :
+    decodeBytes (project 4096 32 256 changedRequested) packet limits = some selected := by
+  decide +kernel
+
+theorem changed_claim_refused : (certify selected changedRequested inputs leaves).isNone = true := by
+  decide +kernel
+
 #print axioms original_request_decodes
 #print axioms original_program_decodes
 #print axioms original_root_replayed
 #print axioms original_box_and_statistics
 #print axioms original_box_mean_denotation
+#print axioms changed_risk_request_decodes
+#print axioms changed_risk_selects_same_root
+#print axioms changed_claim_refused
 
 end GeoLean.OriginalFEMBoxMeanFixture
