@@ -1,0 +1,81 @@
+{
+  "actual_runtime_output": "GeoLean.OneStrata.R01.ProtectedProxyFixture.Outcome.rejected\n  (GeoLean.OneStrata.R01.ProtectedProxyLossSource.Failure.endpointMismatch)\n",
+  "candidate": "3e5f70a23d1f3dd69e7f03af858016541b01ec1b",
+  "commands": {
+    "audit": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "lean/GeoLean/OneStrata/R01/ProtectedProxyLossSource.lean"
+    ],
+    "build": [
+      "lake",
+      "build",
+      "+GeoLean.OneStrata.R01.ProtectedProxyLossSource"
+    ],
+    "negative": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "PRIVATE_OUT/Rejected.olean",
+      "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/fixtures/RejectOverconfidentProxyLoss.lean"
+    ],
+    "positive": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "PRIVATE_LIB/GeoLean/OneStrata/R01/ProtectedProxyFixture.olean",
+      "tests/lean/accept/OneStrataR01ProtectedProxyLoss.lean"
+    ]
+  },
+  "compiler_build": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "depends_on": [
+    "GL-PILOT-ONESTRATA-R01-REPLAY-POSITIVE",
+    "GL-PILOT-ONESTRATA-R01-FIXTURE-NEGATIVE"
+  ],
+  "environment": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+  "fixture": {
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/local-protected-proxy-loss-fixture-negative.json",
+    "revision": "1286db53c39cc3e98773adcd3641d67fdf5e154b",
+    "sha256": "sha256:20e0b78696762899a823c99cc0d7636583641a1c6cd3d4d034b61b73f1a55895",
+    "task": "GL-PILOT-ONESTRATA-R01-FIXTURE-NEGATIVE"
+  },
+  "negative_contrast": {
+    "after": "3/4",
+    "all_other_endpoint_bytes_preserved": true,
+    "before": "1/1",
+    "field": "candidate_normalized_error[1]",
+    "positive_pin": "sha256:2eb1f535ea6cdfbf7fec60bceaa4382d93c427ee39911fca28d545d0ce5cda33",
+    "variant_pin": "sha256:85e67e6403aabb5f2722b68b794d057c94b244652157cf9e84fb90453b08d4f9"
+  },
+  "negative_fixture_object_sha256": "sha256:122ca3f7deb132fe02e6bbd856af8de2d64bde719cfdfdbe0004c7d79cae5f95",
+  "positive": {
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/local-protected-proxy-loss-replay-positive.json",
+    "revision": "e16e691273c2d8796b37406c8e4cedc557d96ace",
+    "sha256": "sha256:b5b1fea65a0c712e9ef4926bdd8a4ae016b74b3ef324856bf2a40ca65b3504ba",
+    "task": "GL-PILOT-ONESTRATA-R01-REPLAY-POSITIVE"
+  },
+  "positive_fixture_object_sha256": "sha256:a4ee4316e990257f4bd5094c57e11d72dc35470a98502fd8c9d8fd15025d19f4",
+  "readiness": {
+    "path": "release/formal-handoffs/GL-PILOT-ONESTRATA-R01/local-protected-proxy-loss-ready.json",
+    "revision": "e18ccc16033ed26ca38cb825f2733ec36787f05d",
+    "sha256": "sha256:0424c55d99e36aa6035f2547cd9809dfe02cba060cea6f4d91558ec4c092be8c",
+    "task": "GL-PILOT-ONESTRATA-R01-READY"
+  },
+  "refusal": "endpointMismatch",
+  "runtime_log_sha256": "sha256:76cfc985c70d519b5434d8a53d4feed42d0f8d75929c33c5f947c95896de51f8",
+  "schema": "geolean-local-formal-task/1",
+  "status": "EXACT_VARIANT_NATIVE_SEMANTIC_REFUSAL",
+  "task": "GL-PILOT-ONESTRATA-R01-REPLAY-NEGATIVE"
+}
