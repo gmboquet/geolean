@@ -1,0 +1,206 @@
+{
+  "blocking_installed_artifacts": [
+    "An authorized installed SciCert selection containing the exact original proof-program bytes, separate request, selected root, claimed assumptions, and the full required attachment and original leaf roster for the candidate.",
+    "The installed hash/provider implementation and independent proof that it agrees on each retained full preimage, including any original attachment. The finite fixture provider verifies only the archived case.",
+    "The installed SciCert candidate and pinned GeoLean proof environment approved together with the selected W06 and W07 handoff artifacts, original producer authority and fresh exact consumer replay."
+  ],
+  "consumer_task": "GEOLEAN-IN-W39-A02",
+  "depends_on": [
+    "GL-W39-A02-AUDIT",
+    "GL-W06-HANDOFF",
+    "GL-W07-A01-HANDOFF"
+  ],
+  "fixture_originals": {
+    "packet": {
+      "bytes": 1125,
+      "path": "release/formal-handoffs/GL-W39-A02/replay-trust-originals/packet.json",
+      "sha256": "sha256:85731e2727a7a11b3d46a8fcb4c3bed7348153a5f9c77b6d617889700f16bc6b"
+    },
+    "request": {
+      "bytes": 311,
+      "path": "release/formal-handoffs/GL-W39-A02/replay-trust-originals/request.json",
+      "sha256": "sha256:5a13f14d61f3786c48812b0b45d64face9c924c349e3949d7180acc27dbba1fe"
+    }
+  },
+  "format": "geolean-w39-replay-trust-consumer-candidate/1",
+  "local_audit": {
+    "bytes": 18311,
+    "path": "release/formal-handoffs/GL-W39-A02/local-replay-trust-audit.json",
+    "revision": "49d7f7e62a6f811fe9baba7d4e1c17f8a76c58ed",
+    "sha256": "sha256:1625cf70eb59054b4b541fa94774a563913f3d23110c4be43194d8113391b045"
+  },
+  "local_proof_candidate_revision": "234d0a6a185a25b69c99b0b6c984c2afb5d8bda7",
+  "preimages_in_request_order": [
+    {
+      "index": 0,
+      "negative_provider_result": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "original": {
+        "bytes": 1125,
+        "path": "release/formal-handoffs/GL-W39-A02/replay-trust-originals/packet.json",
+        "sha256": "sha256:85731e2727a7a11b3d46a8fcb4c3bed7348153a5f9c77b6d617889700f16bc6b"
+      },
+      "positive_provider_result": "sha256:85731e2727a7a11b3d46a8fcb4c3bed7348153a5f9c77b6d617889700f16bc6b",
+      "role": "raw packet"
+    },
+    {
+      "index": 1,
+      "negative_provider_result": "sha256:7fc4012a3ce5bda3d1dce865bff4ae04185f86c7b430a282e247e8b111010642",
+      "original": {
+        "bytes": 145,
+        "path": "release/formal-handoffs/GL-W39-A02/replay-trust-originals/preimage-1.bin",
+        "sha256": "sha256:7fc4012a3ce5bda3d1dce865bff4ae04185f86c7b430a282e247e8b111010642"
+      },
+      "positive_provider_result": "sha256:7fc4012a3ce5bda3d1dce865bff4ae04185f86c7b430a282e247e8b111010642",
+      "role": "domain-separated canonical object"
+    },
+    {
+      "index": 2,
+      "negative_provider_result": "sha256:9eac4cf8490ca7ce0c93ff678cb303c40b07f54c9861e2da2917036a23223de4",
+      "original": {
+        "bytes": 123,
+        "path": "release/formal-handoffs/GL-W39-A02/replay-trust-originals/preimage-2.bin",
+        "sha256": "sha256:9eac4cf8490ca7ce0c93ff678cb303c40b07f54c9861e2da2917036a23223de4"
+      },
+      "positive_provider_result": "sha256:9eac4cf8490ca7ce0c93ff678cb303c40b07f54c9861e2da2917036a23223de4",
+      "role": "domain-separated canonical object"
+    },
+    {
+      "index": 3,
+      "negative_provider_result": "sha256:725eecf3b0026bd3ef1543624ec06e453e535e1a8878259a458e4f402ec02f98",
+      "original": {
+        "bytes": 288,
+        "path": "release/formal-handoffs/GL-W39-A02/replay-trust-originals/preimage-3.bin",
+        "sha256": "sha256:725eecf3b0026bd3ef1543624ec06e453e535e1a8878259a458e4f402ec02f98"
+      },
+      "positive_provider_result": "sha256:725eecf3b0026bd3ef1543624ec06e453e535e1a8878259a458e4f402ec02f98",
+      "role": "domain-separated canonical object"
+    }
+  ],
+  "reproduction": {
+    "fixture_source": {
+      "bytes": 8509,
+      "path": "tests/lean/accept/ProofProgramScope.lean",
+      "revision": "234d0a6a185a25b69c99b0b6c984c2afb5d8bda7",
+      "sha256": "sha256:bdc710627e5ed1ed243daf385a9a5f48e17c468a4477baec9976becd2595bb8d"
+    },
+    "fresh_local_replay": {
+      "negative": {
+        "accepted": false,
+        "audit_sha256": "sha256:044b0bd6053936707f3fe0b4f8edaad04a8e1aa304f25b6b7cd5a915071b7aae",
+        "fixture_object_sha256": "sha256:aafcc1ee0ed1734c27b0ea404789929886d4abbfc67c3be450bbce3b0459757f",
+        "output": [
+          "replay negative false",
+          "scope 0 2 3 0 0"
+        ],
+        "same_originals_as_archive": true
+      },
+      "positive": {
+        "accepted": true,
+        "audit_sha256": "sha256:38a51207e30b636c9521c8de18f14cbb7b5122ddf78e75ea88356a34b3f5b815",
+        "fixture_object_sha256": "sha256:aafcc1ee0ed1734c27b0ea404789929886d4abbfc67c3be450bbce3b0459757f",
+        "output": [
+          "replay positive true",
+          "scope 0 2 3 0 0"
+        ],
+        "same_originals_as_archive": true
+      }
+    },
+    "historical_environment_and_source_objects": "See local_audit.environment and local_audit.source_import_identity for the exact compiler, lock, closure inventory and source/object identities.",
+    "mode_audit_sources": {
+      "negative": {
+        "bytes": 238,
+        "path": "release/formal-handoffs/GL-W39-A02/replay-trust-audit-sources/NegativeAudit.lean",
+        "sha256": "sha256:0c15984d14c088e51427a4a3867d088a5037cfe0259b2b1fac6ab3079e5c38af"
+      },
+      "positive": {
+        "bytes": 1132,
+        "path": "release/formal-handoffs/GL-W39-A02/replay-trust-audit-sources/PositiveAudit.lean",
+        "sha256": "sha256:6eac2ebc94d7b9d4d511c85365fc37a487e836af876c788c664d9ef2aa556126"
+      }
+    },
+    "probe_patch": {
+      "bytes": 1548,
+      "path": "release/formal-handoffs/GL-W39-A02/replay-trust-audit-sources/OriginalsProbe.patch",
+      "sha256": "sha256:0ea2054c7d6d01930d13b000fc6aa69a12223987eb4f7a042d69421d9b226882"
+    },
+    "procedure": [
+      "Reopen the producer fixture revision and obtain the verified pinned offline imports from the environment recorded by the audit. Use a fresh output directory outside the checkout and make separate positive and negative subdirectories.",
+      "Extract the pinned fixture source to OUTPUT/OriginalsProbe.lean. From OUTPUT, apply the exact probe patch with git apply --no-index --unidiff-zero and verify the reconstructed probe before execution.",
+      "For each mode, use the pinned Lean with -j 1 --tstack=65536 -M 8192 to compile the pinned fixture into OUTPUT/<mode>/ProofProgramScope.olean. Prepend the mode directory to the verified LEAN_PATH and compile the corresponding named audit with --root set to the audit-source directory.",
+      "With the verified import path, run the reconstructed probe using Lean --root=OUTPUT -j 1 --tstack=65536 -M 8192 --run OUTPUT/OriginalsProbe.lean <mode> OUTPUT/<mode>. Match the raw packet, separate request and each emitted preimage against the archived bytes. The first emitted preimage is the raw packet itself."
+    ],
+    "reconstructed_probe": {
+      "artifact": "OriginalsProbe.lean",
+      "bytes": 9941,
+      "sha256": "sha256:80fdbdf68e543699d26f35e38266f488e047887230dabf2fdb01dde9175388be"
+    }
+  },
+  "retained_replays": {
+    "negative": {
+      "bytes": 6675,
+      "path": "release/formal-handoffs/GL-W39-A02/local-replay-trust-negative.json",
+      "revision": "34cac5daf9fdfbae29f00b2ce74cadf3cf3cf609",
+      "sha256": "sha256:179cc8eb0a98297eb79abc0cbac42ea657604f9e121d882020d2dfa90ac7772a"
+    },
+    "positive": {
+      "bytes": 11189,
+      "path": "release/formal-handoffs/GL-W39-A02/local-replay-trust-positive.json",
+      "revision": "54d63c2c0078a6a793ebc9e3f17111c69c1b3679",
+      "sha256": "sha256:a6ce20ecb47da0754f610612bd90eacf9bea41fb06d6b6adac97c51ef107c40a"
+    }
+  },
+  "scoped_upstream_handoffs": {
+    "GL-W06-HANDOFF": {
+      "producer_fixture_revision": "d67370c7e8642cd9200f404958b67f944985201d",
+      "record": {
+        "bytes": 29024,
+        "path": "release/formal-handoffs/GL-W06/exact-method-handoff.json",
+        "revision": "509084d2279acafaa6d69d6d76265eb956c076a7",
+        "sha256": "sha256:f847d236fee0b0dcebda53d1d451132a48effa6400960d337992e49060e9b480"
+      },
+      "role": "Scoped producer evidence. The independently approved installed selection is still required."
+    },
+    "GL-W07-A01-HANDOFF": {
+      "producer_fixture_revision": "bf3388ce6be037b63f56a1ed72f529499e83b9d8",
+      "record": {
+        "bytes": 31579,
+        "path": "release/formal-handoffs/GL-W07-A01/authority-path-handoff.json",
+        "revision": "16c9b3517c2d67cfd6e7b6025e2254f1d1b38b50",
+        "sha256": "sha256:40a7876147535c597ca1499163b7acf1266cbb8eade5e028270cd847fd109616"
+      },
+      "role": "Scoped producer evidence. The independently approved installed selection is still required."
+    }
+  },
+  "selected_scope": {
+    "assumptions": [],
+    "attachments": 0,
+    "claim": {
+      "tag": "true"
+    },
+    "selected_root": {
+      "digest": "sha256:7fc4012a3ce5bda3d1dce865bff4ae04185f86c7b430a282e247e8b111010642",
+      "kind": "certificate",
+      "schema_version": "0.5"
+    },
+    "selector": 0,
+    "unselected_context_original_digest": "sha256:9eac4cf8490ca7ce0c93ff678cb303c40b07f54c9861e2da2917036a23223de4"
+  },
+  "statement": {
+    "checked_declarations": [
+      "GeoLean.Proof.Replay.Checked.bound_identities",
+      "GeoLean.Proof.Replay.Checked.rebindHash",
+      "GeoLean.Proof.Replay.Checked.rebound_sound",
+      "GeoLean.Proof.Replay.Checked.source_meaning",
+      "GeoLean.ProofProgramScopeFixture.changed_digest_for_original_packet_is_refused",
+      "GeoLean.ProofProgramScopeFixture.dropped_assumption_refused",
+      "GeoLean.ProofProgramScopeFixture.rebind_preserves_original_graph_request_and_proof",
+      "GeoLean.ProofProgramScopeFixture.selected_context_is_required",
+      "GeoLean.ProofProgramScopeFixture.separate_root_preserves_closed_effect"
+    ],
+    "effect": "The original closed root at index 0 has claim true and an empty assumption list. The separate root retains its exact mathematical assumption. The kernel checks the conditional meaning under the unchanged selected assumptions and an exact-preimage-agreeing replacement provider.",
+    "negative_control": "The same source, fixture object, packet, request and all object preimages were used in a fresh process. Replacing only the original-packet digest result with zeros made replay return none.",
+    "provider_premise": "The replacement agrees on each retained full preimage. This case covers the raw packet and three domain-separated canonical object preimages."
+  },
+  "status": "SCOPED_FORMAL_EVIDENCE_READY_HANDOFF_OPEN",
+  "task": "GL-W39-A02-HANDOFF"
+}

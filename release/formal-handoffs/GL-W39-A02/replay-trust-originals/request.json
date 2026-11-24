@@ -1,0 +1,1 @@
+{"assumptions":[],"claim":{"tag":"true"},"expected":{"digest":"sha256:7fc4012a3ce5bda3d1dce865bff4ae04185f86c7b430a282e247e8b111010642","kind":"certificate","schema_version":"0.5"},"format":"scicert-proof-request/0.5","index":0,"source":"sha256:85731e2727a7a11b3d46a8fcb4c3bed7348153a5f9c77b6d617889700f16bc6b"}
