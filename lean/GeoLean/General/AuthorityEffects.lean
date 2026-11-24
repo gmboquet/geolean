@@ -903,6 +903,136 @@ theorem ForecastRoster.check_source {issue inputs target result}
     · contradiction
   · contradiction
 
+inductive PilotProcess where
+  | stratigraphicHistory | floodInundation | carbonCycle | oilExtraction | mineralExtraction
+  | wildfire | harmfulAlgalBloom | riverFormation | reservoirFormation
+  | fixedChannelRouting | productionHistoryMatching
+  deriving DecidableEq
+
+inductive PilotUsePurpose where
+  | reconstruction (archive : SourceIndex)
+  | forecast (issue : SourceIndex) (inputs : List SourceIndex) (availability : SourceIndex)
+  | counterfactual (intervention design : SourceIndex)
+  | resourceEstimate (inventory constraints : SourceIndex)
+  | operationalDecision (rule review : SourceIndex)
+  deriving DecidableEq
+
+/-- The independently selected use preserves the method, authority, and exact scientific premises. -/
+structure PilotUseScope where
+  request : SourceIndex
+  process : PilotProcess
+  purpose : PilotUsePurpose
+  method : PilotMethodScope
+  science : ScientificTransportScope
+  bounds : ScientificTransportBounds
+  horizon : SourceIndex
+  target : SourceIndex
+  endpoint : SourceIndex
+  deriving DecidableEq
+
+structure PilotForecastTiming where
+  issue : ClockedMilestone .forecastIssue
+  inputs : List (ClockedMilestone .inputAvailability)
+  target : ClockedMilestone .targetAvailability
+
+structure PilotUseEvidence where
+  scope : PilotUseScope
+  endpoint : SourceIndex
+  forecast : Option PilotForecastTiming
+
+def PilotUsePurpose.TimingAdmissible (purpose : PilotUsePurpose) (forecast : Option PilotForecastTiming) : Prop :=
+  match purpose with
+  | .forecast issue inputs availability =>
+    match forecast with
+    | none => False
+    | some timing => timing.issue.source = issue ∧ timing.inputs.map (·.source) = inputs ∧
+      timing.target.source = availability ∧ timing.inputs ≠ [] ∧
+      (ForecastRoster.check timing.issue timing.inputs timing.target).isSome = true
+  | _ => forecast.isNone = true
+
+instance (purpose : PilotUsePurpose) (forecast : Option PilotForecastTiming) :
+    Decidable (purpose.TimingAdmissible forecast) := by
+  cases purpose <;> cases forecast <;> unfold PilotUsePurpose.TimingAdmissible <;> infer_instance
+
+inductive PilotTargetClaim where
+  | identifiedPoint (value : ℚ)
+  | identifiedSet (values : List ℚ)
+
+/-- Verify the selected use and actual model support while keeping physical authority conditional. -/
+def PilotUseScope.Supports {World : Type*} (selected : PilotUseScope) (evidence : PilotUseEvidence)
+    (target : FiniteTarget World ℚ) (claim : PilotTargetClaim) : Prop :=
+  evidence.scope = selected ∧ evidence.endpoint = selected.endpoint ∧ target.source = selected.target ∧
+  selected.endpoint.digest ∉ selected.method.assumptions.map (·.digest) ∧
+  selected.science.authority.Valid ∧ selected.science.authority.unconditionalPhysical = false ∧
+  selected.bounds.Conservative selected.bounds selected.bounds ∧
+  selected.purpose.TimingAdmissible evidence.forecast ∧ target.admittedStates ≠ [] ∧
+  match claim with
+  | .identifiedPoint value => value ∈ target.values ∧ target.values.all (fun other => decide (other = value)) = true
+  | .identifiedSet values => values.all (fun value => decide (value ∈ target.values)) = true ∧
+    target.values.all (fun value => decide (value ∈ values)) = true
+
+instance {World : Type*} [DecidableEq World] (selected : PilotUseScope) (evidence : PilotUseEvidence)
+    (target : FiniteTarget World ℚ) (claim : PilotTargetClaim) :
+    Decidable (selected.Supports evidence target claim) := by
+  unfold PilotUseScope.Supports
+  cases claim <;> infer_instance
+
+def PilotUseScope.check {World : Type*} [DecidableEq World] (selected : PilotUseScope)
+    (evidence : PilotUseEvidence) (target : FiniteTarget World ℚ) (claim : PilotTargetClaim) : Bool :=
+  decide (selected.Supports evidence target claim)
+
+theorem PilotUseScope.check_accepts {World : Type*} [DecidableEq World] {selected : PilotUseScope}
+    {evidence : PilotUseEvidence} {target : FiniteTarget World ℚ} {claim : PilotTargetClaim} :
+    selected.check evidence target claim = true ↔ selected.Supports evidence target claim := by
+  simp [check]
+
+theorem PilotUseScope.check_preserves_scope {World : Type*} [DecidableEq World] {selected : PilotUseScope}
+    {evidence : PilotUseEvidence} {target : FiniteTarget World ℚ} {claim : PilotTargetClaim}
+    (accepted : selected.check evidence target claim = true) :
+    evidence.scope = selected ∧ evidence.endpoint = selected.endpoint ∧ target.source = selected.target ∧
+    selected.science.authority.Valid ∧ selected.science.authority.unconditionalPhysical = false := by
+  obtain ⟨scope, endpoint, originalTarget, _, authority, conditional, _⟩ := check_accepts.mp accepted
+  exact ⟨scope, endpoint, originalTarget, authority, conditional⟩
+
+theorem PilotUseScope.check_identified_set {World : Type*} [DecidableEq World] {selected : PilotUseScope}
+    {evidence : PilotUseEvidence} {target : FiniteTarget World ℚ} {values : List ℚ}
+    (accepted : selected.check evidence target (.identifiedSet values) = true) :
+    target.admittedStates ≠ [] ∧ ∀ value, value ∈ values ↔
+      ∃ world ∈ target.admittedStates, target.output world = value := by
+  obtain ⟨_, _, _, _, _, _, _, _, nonempty, included, covered⟩ := check_accepts.mp accepted
+  refine ⟨nonempty, fun value => ⟨?_, ?_⟩⟩
+  · exact fun member => FiniteTarget.mem_values_iff.mp
+      (of_decide_eq_true (List.all_eq_true.mp included value member))
+  · exact fun witness => of_decide_eq_true (List.all_eq_true.mp covered value (FiniteTarget.mem_values_iff.mpr witness))
+
+theorem PilotUseScope.check_identified_point {World : Type*} [DecidableEq World] {selected : PilotUseScope}
+    {evidence : PilotUseEvidence} {target : FiniteTarget World ℚ} {value : ℚ}
+    (accepted : selected.check evidence target (.identifiedPoint value) = true) :
+    (∃ world ∈ target.admittedStates, target.output world = value) ∧
+      ∀ world ∈ target.admittedStates, target.output world = value := by
+  obtain ⟨_, _, _, _, _, _, _, _, _, member, same⟩ := check_accepts.mp accepted
+  exact ⟨FiniteTarget.mem_values_iff.mp member, fun world retained =>
+    of_decide_eq_true (List.all_eq_true.mp same (target.output world)
+      (FiniteTarget.mem_values_iff.mpr ⟨world, retained, rfl⟩))⟩
+
+theorem PilotUseScope.check_forecast_timing {World : Type*} [DecidableEq World] {selected : PilotUseScope}
+    {evidence : PilotUseEvidence} {target : FiniteTarget World ℚ} {claim : PilotTargetClaim}
+    {issue availability : SourceIndex} {inputs : List SourceIndex}
+    (accepted : selected.check evidence target claim = true)
+    (purpose : selected.purpose = .forecast issue inputs availability) :
+    ∃ timing, evidence.forecast = some timing ∧ timing.issue.source = issue ∧
+      timing.inputs.map (·.source) = inputs ∧ timing.target.source = availability ∧ timing.inputs ≠ [] ∧
+      timing.issue.clock = timing.target.clock ∧ timing.issue.coordinate < timing.target.coordinate ∧
+      ∀ input ∈ timing.inputs, ForecastChronologyAdmissible timing.issue input timing.target := by
+  obtain ⟨_, _, _, _, _, _, _, timing, _⟩ := check_accepts.mp accepted
+  cases witnessed : evidence.forecast with
+  | none => simp [PilotUsePurpose.TimingAdmissible, purpose, witnessed] at timing
+  | some original =>
+    unfold PilotUsePurpose.TimingAdmissible at timing
+    rw [purpose, witnessed] at timing
+    obtain ⟨exactIssue, exactInputs, exactTarget, nonempty, valid⟩ := timing
+    exact ⟨original, rfl, exactIssue, exactInputs, exactTarget, nonempty, ForecastRoster.check_accepts.mp valid⟩
+
 structure IdentifiedSet (Value : Type*) where
   values : Value → Prop
   nonempty : ∃ value, values value
@@ -983,5 +1113,10 @@ theorem causal_point_is_identified {Value : Type*} (causal : ObservationalCausal
 #print axioms ForecastChronology.check_source
 #print axioms ForecastRoster.check_accepts
 #print axioms ForecastRoster.check_source
+#print axioms PilotUseScope.check_accepts
+#print axioms PilotUseScope.check_preserves_scope
+#print axioms PilotUseScope.check_identified_set
+#print axioms PilotUseScope.check_identified_point
+#print axioms PilotUseScope.check_forecast_timing
 
 end GeoLean.General
