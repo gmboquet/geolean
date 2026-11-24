@@ -1,0 +1,114 @@
+{
+  "depends_on": [
+    {
+      "path": "release/formal-handoffs/GL-W52-LANG01/local-water-budget-scope.json",
+      "revision": "81ca21cbcb1190a44d8bddc55a0d80eadddeb647",
+      "sha256": "sha256:42cdec03fe7a36027cef1e4c6e492c871eec41252213674dbf478950b5e70f4d",
+      "task": "GL-W52-LANG01-SCOPE"
+    }
+  ],
+  "expected_result": {
+    "failure_code": null,
+    "no_failure_span": true,
+    "status": "success",
+    "steps": 19,
+    "trace": [
+      {
+        "event": "call",
+        "name": "add_inflow",
+        "span": [
+          307,
+          341
+        ]
+      },
+      {
+        "event": "returned",
+        "name": "add_inflow",
+        "span": [
+          307,
+          341
+        ]
+      },
+      {
+        "event": "binding",
+        "span": [
+          291,
+          342
+        ]
+      },
+      {
+        "event": "call",
+        "name": "remove_outflow",
+        "span": [
+          356,
+          389
+        ]
+      },
+      {
+        "event": "returned",
+        "name": "remove_outflow",
+        "span": [
+          356,
+          389
+        ]
+      },
+      {
+        "event": "binding",
+        "span": [
+          343,
+          390
+        ]
+      }
+    ],
+    "volume_cubic_metres": "11/1"
+  },
+  "format": "geolean-local-water-budget-positive-fixture/1",
+  "limits": {
+    "maxBits": 128,
+    "maxCalls": 4,
+    "maxDepth": 16,
+    "maxElements": 16,
+    "maxSteps": 64,
+    "maxTraceEvents": 16
+  },
+  "method": {
+    "path": "release/formal-handoffs/GL-W52-LANG01/local-water-budget-implementation.json",
+    "revision": "e571aac465ed14d07682289e9491e8590aefa84b",
+    "sha256": "sha256:44bad490296fac7455162a085f0afb11753752961b1ea732054b2bb80361947c",
+    "task": "GL-W52-LANG01-CHANGE-01"
+  },
+  "named_proof": "GeoLean.EarthWaterBudgetSourceFixture.original_volume_balance_and_trace",
+  "original_source": {
+    "bytes": 390,
+    "path": "tests/fixtures/language_v1_earth_water_budget/accounting.sci",
+    "sha256": "sha256:31a8c50ffccef7d9755135e0ef1b0f5fefb019c969d6c42621683a76b7f0e42e"
+  },
+  "preparation": {
+    "diagnostic_sha256": "sha256:c0510a541579fded2c35f7f9174bb144c62e4bd5977a633354213d3751be0dad",
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.EarthWaterBudgetSourceFixture.original_volume_balance_and_trace": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object": {
+      "bytes": 97152,
+      "sha256": "sha256:f45c44b9294e4adb02d2ed4e4f3b1f87128b3df12e0da3c29094addbaa51019c"
+    }
+  },
+  "proof_fixture": {
+    "bytes": 1383,
+    "path": "tests/lean/accept/EarthWaterBudgetSource.lean",
+    "sha256": "sha256:5bdea7e87d41e8a59af9acb1557bc1bc66633f0a5cfe58cfc49cb34f52c78a40"
+  },
+  "reference_calculation": "A cubic centimetre is 1/1,000,000 cubic metres. Exact opening volume 12 plus inflow 5 minus outflow 6 gives closing volume 11. The first call uses 2 call nodes, 4 literal/unit nodes, 1 return tick and 3 arithmetic/name nodes. The second uses 2, 3, 1 and 3 respectively. The trace anchors each pair of call and return to the exact original parentheses, followed by each half-open binding span.",
+  "scope": "Local sourced finite dimensional check for GC038 balance. Field supports, acquired outcomes and Earth portfolio evidence remain separate.",
+  "status": "prepared",
+  "task": "GL-W52-LANG01-FIXTURE-POSITIVE"
+}
