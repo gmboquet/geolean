@@ -1,0 +1,192 @@
+{
+  "additional_original_text_sha256": {
+    "dual": "sha256:b5339e73be60e7c29bb2bf1bf8b842790e72b19bfed95ec00b9d604b525f8c6b",
+    "endpointDual": "sha256:0441169d3cabf3cbdc2036afb58e6dda95c4f1aa3ee8f88c6ff07c41e077ccaa",
+    "endpointRequest": "sha256:de972e4f4340086d3638a951d26ce31db3b4300048d1e80d79a009c9e972df4b",
+    "endpointSource": "sha256:ffef4287f6fc6c6be98409878a8ad14e34de2c9275e6c0c071d850a130403945",
+    "robustLaw": "sha256:83bee42f404191727693c4aed6678050d5808bfd0163c7d954622d33c1bc533f",
+    "robustRequest": "sha256:4e02721b75cee9edb37cfba5b0f5627c06631d4de8a60f8e9bbe4191b84575e8",
+    "robustSource": "sha256:2a54b394c53de53621e319f114bb497c3f9ae6c7d19e13569884d9ecaec73326",
+    "zeroRequest": "sha256:41746cea488df51043f6e17ad82fbfaf824700b95a6c412523fdb26f34da824b",
+    "zeroSource": "sha256:66603ac9ee9685701522eef0c61d3626d53723558607fef649ea27c754148054"
+  },
+  "boundary": "The referenced law, likelihood and objective are exact mathematical controls. External scientific scope and installed candidate approval are distinct premises.",
+  "depends_on": [
+    "GL-W45-A02-SCOPE"
+  ],
+  "expected": {
+    "posterior": {
+      "approximate_mean": "1/2",
+      "approximate_normalizer": "1",
+      "approximate_unnormalized_first_moment": "1/2",
+      "atomless": true,
+      "calculation": "Integrate the affine exact likelihood 1+x/10 and the constant approximate likelihood 1 over the uniform unit interval. Divide each weighted first moment by its own normalizer; apply the original conservative transport ceiling to the same exact posterior.",
+      "channel_radius": "1/100",
+      "computed": "51/100",
+      "domain": [
+        "0",
+        "1"
+      ],
+      "exact_error": "13/6300",
+      "exact_mean": "32/63",
+      "exact_normalizer": "21/20",
+      "exact_unnormalized_first_moment": "8/15",
+      "requested_upper": "3/25"
+    },
+    "robust": {
+      "attaining_law": "Dirac at 1/2",
+      "calculation": "The dual integrates to zero for each admissible law with mean 1/2. A Dirac witness at 1/2 attains zero. The uniform witness has objective -1/12.",
+      "domain": [
+        "0",
+        "1"
+      ],
+      "dual_residual": "(x - 1/2)^2 throughout [0,1]",
+      "exact_global_dual_upper": "0",
+      "feasible_value": "0",
+      "fixed_first_moment": "1/2",
+      "requested_upper": "1/100",
+      "uniform_law_objective": "-1/12"
+    }
+  },
+  "fixture": {
+    "bytes": 20837,
+    "path": "tests/lean/accept/ContinuousUQ.lean",
+    "sha256": "sha256:8ff5c9174e8363dc075d6bdfb4b67913f58119ec5cd3a61a7508f18d1555158c"
+  },
+  "format": "geolean-continuous-uq-positive-fixture/1",
+  "originals": {
+    "likelihood": {
+      "bytes": 499,
+      "path": "tests/fixtures/continuous_uq/likelihood.json",
+      "sha256": "sha256:b6aa3a0c4bf7e801b874003fcf336b63a5ce40aa9bbe52ca8d74542e2a722d90"
+    },
+    "posteriorLaw": {
+      "bytes": 253,
+      "path": "tests/fixtures/continuous_uq/input-law.json",
+      "sha256": "sha256:cb86cb0b9ce6f865f6f4dfa07495af604d04f66172e586fbec24dd3c93dcd91c"
+    },
+    "posteriorRequest": {
+      "bytes": 300,
+      "path": "tests/fixtures/continuous_uq/posterior-request.json",
+      "sha256": "sha256:8cdc7a46511a36b76fa5361c06c318c6bcc67e6757a65c315aaae86061431a72"
+    },
+    "posteriorSource": {
+      "bytes": 1463,
+      "path": "tests/fixtures/continuous_uq/posterior-source.json",
+      "sha256": "sha256:8fb5458f158edff8ccedc2931fda384a9b9f3a95e48e1e5bbb943ef5663f17b9"
+    }
+  },
+  "preparation": {
+    "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/ContinuousUQ.olean tests/lean/accept/ContinuousUQ.lean",
+    "diagnostics_sha256": "sha256:695366bf3ac6e132c85adf5b532effa51d308ae37e82057737fe2ef7e554bfea",
+    "exit_code": 0,
+    "named_audits": {
+      "ContinuousUQFixture.endpoint_only_dual_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ContinuousUQFixture.endpoint_residual_has_interior_dip": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ContinuousUQFixture.posterior_applied_from_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ContinuousUQFixture.posterior_approximate_mean_from_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ContinuousUQFixture.posterior_originals_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ContinuousUQFixture.posterior_reference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ContinuousUQFixture.robust_global_from_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ContinuousUQFixture.robust_originals_replayed": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ContinuousUQFixture.robust_uniform_reference": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ContinuousUQFixture.stale_likelihood_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "ContinuousUQFixture.zero_normalizer_lower_bound_refused": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:18b52f83f3e1808f754fd6b450ae794e0a8bead77573ac129540c4faaddfd7ba"
+  },
+  "scope": {
+    "bytes": 5882,
+    "path": "release/formal-handoffs/GL-W45-A02/local-scope.json",
+    "sha256": "sha256:cb0680bf97861774b7fcbd65be249f0a16c346a93c2911a873f98a4623b2bf7e"
+  },
+  "task": "GL-W45-A02-FIXTURE-POSITIVE"
+}
