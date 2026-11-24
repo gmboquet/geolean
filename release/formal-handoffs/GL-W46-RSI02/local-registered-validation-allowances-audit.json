@@ -1,0 +1,527 @@
+{
+  "checked_meaning": {
+    "kernel_signatures": "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.rejected_sound\n  (criteria : GeoLean.Validation.RegisteredAllowanceCriteria.Criteria) (prediction : ℚ)\n  (observation : GeoLean.Validation.RegisteredAllowanceCriteria.Observation) {actual : ℝ}\n  (member : actual ∈ Set.Icc ↑observation.lower ↑observation.upper)\n  (rejected :\n    criteria.decide prediction (some observation) = GeoLean.Validation.RegisteredAllowanceCriteria.Decision.rejected) :\n  ↑criteria.threshold < max (|actual - ↑prediction| - ↑criteria.allowance) 0\nGeoLean.Validation.RegisteredAllowanceCriteria.Criteria.within_sound\n  (criteria : GeoLean.Validation.RegisteredAllowanceCriteria.Criteria) (prediction : ℚ)\n  (observation : GeoLean.Validation.RegisteredAllowanceCriteria.Observation) {actual : ℝ}\n  (member : actual ∈ Set.Icc ↑observation.lower ↑observation.upper)\n  (within :\n    criteria.decide prediction (some observation) = GeoLean.Validation.RegisteredAllowanceCriteria.Decision.within) :\n  max (|actual - ↑prediction| - ↑criteria.allowance) 0 ≤ ↑criteria.threshold\nGeoLean.Validation.RegisteredAllowanceCriteria.Criteria.joint_radius_coverage.{u_1} {Ω : Type u_1} [MeasurableSpace Ω]\n  {criteria : GeoLean.Validation.RegisteredAllowanceCriteria.Criteria}\n  {declared : GeoLean.Statistics.DependentRiskSource.Declaration} (valid : criteria.JointRiskValid declared)\n  (law : GeoLean.Statistics.DependentRiskSource.Interpretation declared) (measurementError discrepancyError : Ω → ℝ)\n  (measurement : criteria.measurement.Holds law.event measurementError)\n  (discrepancy : criteria.discrepancy.Holds law.event discrepancyError) :\n  have success := (GeoLean.Statistics.DependentRiskSource.eventUnion law.event declared.uses)ᶜ;\n  1 - ↑declared.maximumRisk ≤ law.law.real success ∧\n    ∀ world ∈ success,\n      |measurementError world| ≤ ↑criteria.measurement.amount ∧ |discrepancyError world| ≤ ↑criteria.discrepancy.amount\nGeoLean.Validation.RegisteredAllowanceOriginals.Prepared.same_adopted_scope\n  (checked : GeoLean.Validation.RegisteredAllowanceOriginals.Prepared) :\n  (↑checked.adoption.decoded).criteria.scope = (↑checked.planned.decoded).scope ∧\n    (↑checked.supported.decoded).criteria = (↑checked.adoption.decoded).criteria\nGeoLean.Validation.RegisteredAllowanceOriginals.Lineage.separate_evaluation\n  {current : GeoLean.Validation.RegisteredAllowanceOriginals.Prepared}\n  {past : List GeoLean.Validation.RegisteredAllowanceOriginals.Prepared}\n  (lineage : GeoLean.Validation.RegisteredAllowanceOriginals.Lineage current past) :\n  (List.map GeoLean.General.SourceIndex.digest (↑current.planned.decoded).heldOutGroups).Disjoint\n    (List.map GeoLean.General.SourceIndex.digest\n      (List.flatMap GeoLean.Validation.RegisteredAllowanceOriginals.Prepared.exposure past))\nGeoLean.Validation.RegisteredAllowanceOriginals.Scored.decision_from_originals\n  {first second : GeoLean.Validation.RegisteredAllowanceOriginals.Prepared}\n  {firstPast secondPast : List GeoLean.Validation.RegisteredAllowanceOriginals.Prepared}\n  {firstSelected secondSelected : GeoLean.Validation.RegisteredAllowanceOriginals.Selection}\n  {firstPermit : GeoLean.Validation.RegisteredAllowanceOriginals.Permit first firstPast firstSelected}\n  {secondPermit : GeoLean.Validation.RegisteredAllowanceOriginals.Permit second secondPast secondSelected}\n  {firstForecast secondForecast firstRelease secondRelease : GeoLean.Validation.SharedBiasOriginals.Document}\n  (old : GeoLean.Validation.RegisteredAllowanceOriginals.Scored firstPermit firstForecast firstRelease)\n  (again : GeoLean.Validation.RegisteredAllowanceOriginals.Scored secondPermit secondForecast secondRelease)\n  (adoption : first.original.contents = second.original.contents)\n  (prediction : firstForecast.contents = secondForecast.contents)\n  (release : firstRelease.contents = secondRelease.contents) : old.decision = again.decision\nGeoLean.Validation.RegisteredAllowanceOriginals.Scored.rejection_retained\n  {first second : GeoLean.Validation.RegisteredAllowanceOriginals.Prepared}\n  {firstPast secondPast : List GeoLean.Validation.RegisteredAllowanceOriginals.Prepared}\n  {firstSelected secondSelected : GeoLean.Validation.RegisteredAllowanceOriginals.Selection}\n  {firstPermit : GeoLean.Validation.RegisteredAllowanceOriginals.Permit first firstPast firstSelected}\n  {secondPermit : GeoLean.Validation.RegisteredAllowanceOriginals.Permit second secondPast secondSelected}\n  {firstForecast secondForecast firstRelease secondRelease : GeoLean.Validation.SharedBiasOriginals.Document}\n  (old : GeoLean.Validation.RegisteredAllowanceOriginals.Scored firstPermit firstForecast firstRelease)\n  (again : GeoLean.Validation.RegisteredAllowanceOriginals.Scored secondPermit secondForecast secondRelease)\n  (adoption : first.original.contents = second.original.contents)\n  (prediction : firstForecast.contents = secondForecast.contents)\n  (release : firstRelease.contents = secondRelease.contents)\n  (rejected : old.decision = GeoLean.Validation.RegisteredAllowanceCriteria.Decision.rejected) :\n  again.decision ≠ GeoLean.Validation.RegisteredAllowanceCriteria.Decision.within",
+    "named_axioms": {
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.joint_radius_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.rejected_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.within_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Radius.bound_outside_failure": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Frozen.criteria_unique": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Lineage.separate_evaluation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Planned.excluded_fitting_groups": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Prepared.same_adopted_scope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Scored.decision_from_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Scored.rejection_retained": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.groupsDisjoint_sound": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.originalsBind_pairwise": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "scope": "The selected original validation criterion binds each measurement and discrepancy radius, tolerance, decision threshold and physical support before held-out availability."
+  },
+  "depends_on": [
+    "GL-W46-RSI02-REPLAY-POSITIVE",
+    "GL-W46-RSI02-REPLAY-NEGATIVE"
+  ],
+  "development_revision": "dd72fd3368829df5f340859700522119fd379499",
+  "environment_sha256": "sha256:ac3489764b2a2db313753004d0ce5c50b224e42c338c7a616ced82ee987b2889",
+  "exact_input_inventory_sha256": "sha256:93dccb97edb9e1d6f9605d5e5bc3072bb6e2fed718c61284134b92b59916bd3c",
+  "fixture_names": {
+    "negative": {
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.joint_radius_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.rejected_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.within_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Lineage.separate_evaluation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Prepared.same_adopted_scope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Scored.decision_from_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Scored.rejection_retained": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "positive": {
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.joint_radius_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.rejected_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.within_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Lineage.separate_evaluation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Prepared.same_adopted_scope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Scored.decision_from_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Scored.rejection_retained": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "format": "geolean-local-development-handoff/1",
+  "historical_original_audit": {
+    "path": "release/formal-handoffs/GL-W46-RSI02/local-registered-validation-allowances.json",
+    "prior_suite": {
+      "accepted_proofs": 112,
+      "axiom_audits": 369,
+      "candidate": "539a6d8f7e57e59a031415e31dd6a6709cb996f8",
+      "evidence_revision": "00b4d7391716dc600fb097042dd75ad468eb2c64",
+      "expected_rejections": 17,
+      "log_sha256": "sha256:ae956a0c259c53c9260fba69450f98972edb3805745b0bd16f1b72cd7941112a",
+      "status": "passed"
+    },
+    "sha256": "sha256:f87a104e4ff259337772565406f786e5c3700f23d2b9180d37190b3a3d1affdd",
+    "task": "GL-W46-RSI02-LOCAL-AUDIT"
+  },
+  "module_identities": {
+    "GeoLean.Validation.RegisteredAllowanceCriteria": {
+      "object_sha256": "sha256:cfea6238752a2ca41641ee6f2b6c2de7342f565baebbac7326615d8a2ce28670",
+      "source": "lean/GeoLean/Validation/RegisteredAllowanceCriteria.lean",
+      "source_sha256": "sha256:c5938b6618ded4f49e21755e81b7c9af983b880ccf03a89726fd29003dc7c244"
+    },
+    "GeoLean.Validation.RegisteredAllowanceReplay": {
+      "object_sha256": "sha256:7df87537134cef8353ab45bbc5ec4a8f1803d8f21e0111c0c664d983abb2bf6d",
+      "source": "lean/GeoLean/Validation/RegisteredAllowanceReplay.lean",
+      "source_sha256": "sha256:eeb717ce5cfee8f6fdb6bbe928b57a4cf95b2a2b7788ec3747da3575328d9f59"
+    }
+  },
+  "negative_results": {
+    "adoption_after_open": "(.adoption .chronologyRejected)",
+    "changed_approval_unit": "(.adoption .approvalMismatch)",
+    "duplicate_holdout_group": "(.evaluation .groupRejected)",
+    "duplicate_risk_marginals": "(.adoption .riskRejected)",
+    "empty_holdout_plan": "(.evaluation .groupRejected)",
+    "fitting_group_in_release": ".releaseMismatch",
+    "fitting_holdout_overlap": "(.evaluation .groupRejected)",
+    "forecast_release_alias": ".recordAlias",
+    "forecast_unit_mismatch": ".forecastMismatch",
+    "foreign_joint_law": "(.adoption .riskRejected)",
+    "late_basis": "(.evidence .lateEvidence)",
+    "late_evaluation_plan": "(.evaluation .latePlan)",
+    "negative_tolerance": "(.adoption .negativeCriterion)",
+    "original_release_under_revision": ".releaseMismatch",
+    "previously_exposed_revision_group": ".exposedGroup",
+    "release_time_metadata_mismatch": ".releaseMismatch",
+    "release_too_early": ".releasedTooEarly",
+    "reversed_observation_band": ".releaseRejected",
+    "selected_evaluation_mismatch": ".selectionMismatch",
+    "stale_frozen_adoption": "(.adoption .originalMismatch)",
+    "switched_warrant_backings": "(.evidence .backingMismatch)",
+    "unexpected_initial_predecessor": ".unexpectedPredecessor",
+    "unsupported_standard_deviation": "(.adoption .adoptionRejected)",
+    "wrong_criterion_basis": "(.evidence .wrongCriteria)",
+    "wrong_previous_adoption": ".predecessorMismatch"
+  },
+  "open_handoff": {
+    "depends_on": [
+      "GL-W46-RSI02-AUDIT",
+      "GL-W38-A01-HANDOFF"
+    ],
+    "exit_evidence": "Candidate-bound external receiver input, or a named absence of adopted field and release originals.",
+    "procedure": "After the exact local suite, select a real original signed adoption, its scope-specific warrants and independent evaluation and bind them to the GeoLean consumer environment.",
+    "task": "GL-W46-RSI02-HANDOFF"
+  },
+  "positive_results": {
+    "five_decisions": {
+      "original/release-missing": {
+        "adopted_total_allowance": "2/1",
+        "decision": "unresolved",
+        "excess": null,
+        "threshold": "1/1"
+      },
+      "original/release-rejected": {
+        "adopted_total_allowance": "2/1",
+        "decision": "rejected",
+        "excess": [
+          "2/1",
+          "3/1"
+        ],
+        "threshold": "1/1"
+      },
+      "original/release-threshold-equality": {
+        "adopted_total_allowance": "2/1",
+        "decision": "within",
+        "excess": [
+          "0/1",
+          "1/1"
+        ],
+        "threshold": "1/1"
+      },
+      "original/release-unresolved": {
+        "adopted_total_allowance": "2/1",
+        "decision": "unresolved",
+        "excess": [
+          "0/1",
+          "2/1"
+        ],
+        "threshold": "1/1"
+      },
+      "revised/release": {
+        "adopted_total_allowance": "5/1",
+        "decision": "within",
+        "excess": [
+          "0/1",
+          "0/1"
+        ],
+        "threshold": "1/1"
+      }
+    },
+    "revised_joint_law": {
+      "conditional_failure_upper": "1/10",
+      "conditional_success_lower": "9/10",
+      "distinct_events_charged": 1,
+      "event_uses": 2,
+      "maximum_risk": "1/5"
+    },
+    "scope": "The local originals demonstrate the frozen criterion and a separate prospective revision. Real application still requires signed approval, independent measurement and discrepancy warrants and eligible held-out field observations.",
+    "separate_original_evaluations": {
+      "original": {
+        "adopted_at": 10,
+        "issued_at": 12,
+        "original_holdout_groups": [
+          "sha256:2532529baf3773174fceb1301762b1a03913179d425755e36dc53584b3ea0ef8"
+        ],
+        "registered_at": 9,
+        "release_available_at": 16
+      },
+      "revised": {
+        "adopted_at": 25,
+        "issued_at": 28,
+        "original_holdout_groups": [
+          "sha256:2810d6d9a9000eca2fb76e0d78fd659a5646a74ea9defd36e2ecfb2e5deedef8"
+        ],
+        "registered_at": 23,
+        "release_available_at": 31
+      }
+    }
+  },
+  "ready": {
+    "path": "release/formal-handoffs/GL-W46-RSI02/local-registered-validation-allowances-ready.json",
+    "revision": "bbaa3b98645a7023ef6f96f2a8daf3a9f2c07eba",
+    "sha256": "sha256:450bd7b4449c48f3155aa08f604d761d5927d655bdc638210c695cf3edbaa217",
+    "task": "GL-W46-RSI02-READY"
+  },
+  "remaining_domain_inputs": [
+    "Original signed pre-outcome allowance adoption in the exact physical units, candidate and support.",
+    "Independently selected real measurement and structural witnesses, and any genuinely adopted probability law and risk.",
+    "Fresh independently adopted evaluation if a validation criterion is revised."
+  ],
+  "replays": [
+    {
+      "path": "release/formal-handoffs/GL-W46-RSI02/local-registered-validation-allowances-replay-positive.json",
+      "revision": "60c139a7dce816c838181142657da5992d20431b",
+      "sha256": "sha256:73f19f19d3c9cc62440df00bea99ecdc57f296933c86c89dae6785d5cc9b3f53",
+      "task": "GL-W46-RSI02-REPLAY-POSITIVE"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W46-RSI02/local-registered-validation-allowances-replay-negative.json",
+      "revision": "6a17b7723428a2e5be2d93cef82091b37ab9c836",
+      "sha256": "sha256:f7af520244a66a5b313094656c536d82dd6e396166b2bb528c0db10fca79394b",
+      "task": "GL-W46-RSI02-REPLAY-NEGATIVE"
+    }
+  ],
+  "status": "COMPLETE_SCOPED_FORMAL_AUDIT",
+  "task": "GL-W46-RSI02-AUDIT",
+  "upstream_replay_audit": {
+    "matched_adopted_criterion_predecessor": {
+      "object_sha256": "sha256:24f089ab5e9f9ce1faf02779bc3d2930e032310a2ae2e9fe6e623baf14f47172",
+      "source": "lean/GeoLean/Validation/AdoptedValidationSource.lean",
+      "source_sha256": "sha256:855f4d6489cd4c1dcddefb21e5953a1d286f56fcc1c89c4d31574a8f16aa1e1d"
+    },
+    "registered_replay_audit": {
+      "applicability": "The exact W38 original-byte and dependent lookup audit supplies a scoped parser and reference precedent. The separate W46 registered source proves the exact frozen quantitative criteria and independent later evaluation on selected local originals.",
+      "audit_entry": "scoped_audit",
+      "named_signature_audits": {
+        "GeoLean.W38StatementSignature.children": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.codec": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.graphLogical": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.graphRead": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.logical": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.originalBytes": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.proposition": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.W38StatementSignature.statement": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "path": "release/formal-handoffs/GL-W38-A01/local-proposition-fuel.json",
+      "revision": "fc10df720f83913cf62994d4b3e88472345de16c",
+      "scope": "The original byte, syntax, graph lookup, and reference-free logical elaboration statements match their checked signatures. The exact dependent typing index is preserved for the selected logical statement.",
+      "scoped_source_revision": "cf9aee4d1e7b981a30974894cec7045af6e20639",
+      "sha256": "sha256:46d35b61bad0e14c5fc21a50424c127537d1fb2a2514855894b0f8e49891d9b5",
+      "shared_byte_decoder_source": {
+        "GeoLean.Wire.Fields": {
+          "audited_source_sha256": "sha256:bf3b085406a52c1e3df200965768310bf56ad11be053b91940a8add412c2be28",
+          "current_source_sha256": "sha256:92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3",
+          "source": "lean/GeoLean/Wire/Fields.lean",
+          "unchanged_decodeBytes_and_soundness_sha256": "sha256:38b531e1410aff6f8527f7f750df5172305ac830d3e9bc2a923fef6a2cdc01bb"
+        },
+        "GeoLean.Wire.FormalGrammar": {
+          "sha256": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53",
+          "source": "lean/GeoLean/Wire/FormalGrammar.lean"
+        },
+        "GeoLean.Wire.ParserSoundness": {
+          "sha256": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a",
+          "source": "lean/GeoLean/Wire/ParserSoundness.lean"
+        },
+        "GeoLean.Wire.RationalText": {
+          "sha256": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb",
+          "source": "lean/GeoLean/Wire/RationalText.lean"
+        }
+      },
+      "signature_source_revision": "7858512706c3ed9e0815e8253f28a8ee5c7a734e",
+      "task": "GL-W38-A01-AUDIT"
+    }
+  }
+}
