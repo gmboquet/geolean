@@ -1,0 +1,388 @@
+{
+  "commands": {
+    "build": "\"$LAKE\" build +GeoLean.Dynamics.TwoReservoirTransit",
+    "named_source": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/TwoReservoirTransitNamed.olean\" .lake/w43-pil01/TwoReservoirTransitNamed.lean",
+    "negative": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/TwoReservoirTransitNegative.olean\" tests/lean/accept/TwoReservoirTransit.lean",
+    "positive": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/TwoReservoirTransitPositive.olean\" tests/lean/accept/TwoReservoirTransit.lean"
+  },
+  "depends_on": [
+    "GL-W43-PIL01-CHANGE-01"
+  ],
+  "development_revision": "62cbbda478323f949954ca35c4a78f85eb6b7d45",
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiled_geolean_imports": {
+      "GeoLean.Dynamics.TwoReservoirTransit": {
+        "object_sha256": "sha256:708177f4693c743dfec9b58b5d4623e4db972ff92060f8a219a7af710318350e",
+        "source": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+        "source_sha256": "sha256:59828a0d314adecf3b7c26256c800d41e246459aa077c31bc3024291b85201e4"
+      },
+      "GeoLean.FEM.CoerciveProblem": {
+        "object_sha256": "sha256:fd0ef3371dd582a851c5e11b7bb10f77f374ad5d2ab662a3ffbdaa42eb409086",
+        "source": "lean/GeoLean/FEM/CoerciveProblem.lean",
+        "source_sha256": "sha256:2ac09eea2f7fbebc4396203918ebd50cf764f29b3174dd069ac55813cd4545c2"
+      },
+      "GeoLean.Foundation.LaxMilgram": {
+        "object_sha256": "sha256:fbb01ea287b85a16084329ad79e8e57024a973dd20511534ca705c517b4905e4",
+        "source": "lean/GeoLean/Foundation/LaxMilgram.lean",
+        "source_sha256": "sha256:9175cd255c654f736dd3606d2cac6ed47c7672b400cd8be9d6fd2e21a4d455f5"
+      },
+      "GeoLean.General.PhysicalChart": {
+        "object_sha256": "sha256:4e0edea22b580f5f58e34b1edef044fd148747f732afb2c041c1d8dea3d4ea95",
+        "source": "lean/GeoLean/General/PhysicalChart.lean",
+        "source_sha256": "sha256:cff6e8993d3c792add1a1379197626f4fa3002e528d2f79af58d93abe8606df5"
+      },
+      "GeoLean.General.ScientificTypes": {
+        "object_sha256": "sha256:f9004279d146ad58c41325dad0d85997056439d0f932b6d9c9f74c733cceaf23",
+        "source": "lean/GeoLean/General/ScientificTypes.lean",
+        "source_sha256": "sha256:c41a5ed4e91c28f9a30cf9cc2b242961fb85f6e5a5c0170d378fdca1c05e44b9"
+      },
+      "GeoLean.Scientific.Dimensions": {
+        "object_sha256": "sha256:fd8a2ce287095195c0083cbea7820530c12b4e201342a1ca2ed4f02d29591229",
+        "source": "lean/GeoLean/Scientific/Dimensions.lean",
+        "source_sha256": "sha256:332e5f7e05a096469c4f4b3601941ca991628de23d8bbed97ab8cb391644a258"
+      },
+      "GeoLean.Scientific.Measures": {
+        "object_sha256": "sha256:bb04b288c0e3d2597986d8be3d3da339660770d97a1ff6f3870bf9ccb805b697",
+        "source": "lean/GeoLean/Scientific/Measures.lean",
+        "source_sha256": "sha256:bb947109b8ff067ba45b88f397333b525278664ff6752cd7cbc5abff42b59a6e"
+      },
+      "GeoLean.Scientific.UnitScales": {
+        "object_sha256": "sha256:1e5f73e62c2c9b80b19a86b2aff210dfd1b042470f8844f435c78e83b82a0b4d",
+        "source": "lean/GeoLean/Scientific/UnitScales.lean",
+        "source_sha256": "sha256:55f83b2de3c7e904b8d1d9a8cc0785c131ee95cbd2807b7545455b2ea87a8440"
+      },
+      "GeoLean.Scientific.VariationalTransport": {
+        "object_sha256": "sha256:d690ad63a61a3243552e6554a0a05aab3756453889ec3ab53215729fa7e91349",
+        "source": "lean/GeoLean/Scientific/VariationalTransport.lean",
+        "source_sha256": "sha256:a7bfd25ca6d195191fbc206e7807f6a61b3479bdd24b752ae148ac6a2eee09d9"
+      },
+      "GeoLean.Units": {
+        "object_sha256": "sha256:4842c65838c5875b5426c51bba835941cdf3bc0b70d045830805e0119694f570",
+        "source": "lean/GeoLean/Units.lean",
+        "source_sha256": "sha256:baef970cc9e1ff86a04ff040fdae2d30ad4fe28e84530bb8d7cdf587137e05d2"
+      }
+    },
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "direct_external_imports": {
+      "Mathlib.Algebra.BigOperators.Group.List.Basic": {
+        "object_sha256": "sha256:2bb0f04347ee70d436378fcbc58a69c2b66bfd5ccf854b7ddc6b72320ea60f7d"
+      },
+      "Mathlib.Analysis.Calculus.FDeriv.Comp": {
+        "object_sha256": "sha256:62cad1ca09ed23e34be549ff8c774d2452a9af96e63caf08255f5584fe45ea16"
+      },
+      "Mathlib.Analysis.Calculus.FDeriv.Linear": {
+        "object_sha256": "sha256:f07a30a09ec67527b8ce81b4b9b27e86bc76c08b2e68e1a90f948b91103e2a7e"
+      },
+      "Mathlib.Analysis.InnerProductSpace.Dual": {
+        "object_sha256": "sha256:58deb111ffd85e816105547da2efac2163c58a2eda2596a98d7c1c90e7e0b7d4"
+      },
+      "Mathlib.Analysis.InnerProductSpace.PiL2": {
+        "object_sha256": "sha256:5a3e7ff702bb42597fb46c148be3339a52d038d1a03ffee9f3ba2df00bc9a3a4"
+      },
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real": {
+        "object_sha256": "sha256:57a183f597474121558adc705897239bfe14e01904e3e4f73063290199995cf8"
+      },
+      "Mathlib.Data.Rat.Cast.Order": {
+        "object_sha256": "sha256:fc59c7bb1977e165cb19d9496d8113213ffbf63ef826efa95450dbf15424c8f9"
+      },
+      "Mathlib.LinearAlgebra.Matrix.Determinant.Basic": {
+        "object_sha256": "sha256:08c6a8d70a448f09ee3cc01627b8259c9e886cd86c30fd26c79b3d9262eae6c5"
+      },
+      "Mathlib.MeasureTheory.Constructions.BorelSpace.Real": {
+        "object_sha256": "sha256:6650e96d464f67aa0ea60a38c4b8e45a407b879c01c0c4e6e25fd691fca44fb2"
+      },
+      "Mathlib.MeasureTheory.Integral.Bochner.Basic": {
+        "object_sha256": "sha256:6598929c75be339e8f2a617ab5f854f89820c71f63f21570dff367af7bbd3200"
+      },
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic": {
+        "object_sha256": "sha256:2297e59c9aac4f87e9cdb19882186d79b958a32a2521ac83f0a16b3787d68460"
+      },
+      "Mathlib.MeasureTheory.Measure.Map": {
+        "object_sha256": "sha256:46061b98a84c2932a830ab0dc92582709a480aafd7138373cea60d8337ef3b44"
+      },
+      "Mathlib.Tactic": {
+        "object_sha256": "sha256:a834c90f55fe9a5870665245d35116b0d5c3674f680a098b5992b06196f64b6a"
+      },
+      "Mathlib.Topology.Instances.Real.Lemmas": {
+        "object_sha256": "sha256:f4a95e4a8951141f8200963b646078fa89eb83d49dbcb57f2af0c6c183159aba"
+      },
+      "Std": {
+        "object_sha256": "sha256:4c2742fb32b6ae4d6f57e1c39b3d1eb47aa161dc265be6d1126630e8acfcec3f"
+      }
+    },
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lakefile_sha256": "sha256:c0c7146df28d63b61d927e42b0d9a60eeb86e7e09b8dcbab473fb73819daea12",
+    "package_overrides_sha256": "sha256:bdbaadea7a0d85a6dfb2c8dee6adf6f3176a0c05e4580d316bf0c1d0542c016d",
+    "toolchain_file_sha256": "sha256:42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+  },
+  "format": "geolean-local-development-handoff/1",
+  "implementation_history": {
+    "historical_task_evidence": [
+      {
+        "artifact": "release/formal-handoffs/GL-W43-PIL01/local-two-reservoir-transit.json",
+        "entry": "scope",
+        "revision": "aae7ad1deb6fa19c63d0ffecfc3bd5ba2bf2ea6a",
+        "sha256": "sha256:8c36c4d63f840970eebdddc629108dc68159c0649e6f6d237191c09792271dea",
+        "task": "GL-W43-PIL01-SCOPE"
+      },
+      {
+        "artifact": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+        "artifact_sha256": "sha256:99ac3376e3dddae21c06cc35fc67a1f3c2767aa55b596dc836df24c831370ffb",
+        "entry": "exact_dispatch_and_delivery_conservation",
+        "named_axiom_count": 4,
+        "record_sha256": "sha256:424d1c63095710123de4dce8593e501f831f07893b828a84c1260bedf2cd8f95",
+        "revision": "3ad9c2feccbec976eecc4a22d18f4115b670574e",
+        "task": "GL-W43-PIL01-CHANGE-01"
+      },
+      {
+        "artifact": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+        "artifact_sha256": "sha256:66061691ba0bf3b808091a588ad3198d5b66cb4df6ad51db9267976fb4f00fd0",
+        "entry": "selected_direction_time_and_stock_admission",
+        "named_axiom_count": 3,
+        "record_sha256": "sha256:f32b804e76f729bc3e4cb02e778ee2b0fa632792a616079a763cbc4f517b8ed5",
+        "revision": "e108578509d56753e3d720a33aeb2ecc00576a6b",
+        "task": "GL-W43-PIL01-CHANGE-02"
+      },
+      {
+        "artifact": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+        "artifact_sha256": "sha256:b31848bb1326629ead52e885f564a227419be64df937502d965cf59cceaba5df",
+        "entry": "executable_event_single_use_custody",
+        "named_axiom_count": 4,
+        "record_sha256": "sha256:e861b10e2156f5a7a80dd9c3fb066a388f7f5336d577337d68418a490707f79c",
+        "revision": "f2f77fc15969589a5f54b4b688173d908756778b",
+        "task": "GL-W43-PIL01-CHANGE-03"
+      },
+      {
+        "artifact": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+        "artifact_sha256": "sha256:28ecb20cc2fe5e6188a42337b96212e7d925c8bb35f720037141becee89b7ecb",
+        "entry": "actual_ordered_event_history",
+        "named_axiom_count": 3,
+        "record_sha256": "sha256:57d15b6407715316565007dfc7472479a38a916116627d53ee2d92dec90a3651",
+        "revision": "e85c374791c68e90d2984aaa388f18c4606a6ccb",
+        "task": "GL-W43-PIL01-CHANGE-04"
+      },
+      {
+        "artifact": "lean/GeoLean/Dynamics/TwoReservoirTransit.lean",
+        "artifact_sha256": "sha256:59828a0d314adecf3b7c26256c800d41e246459aa077c31bc3024291b85201e4",
+        "entry": "complete_selected_closing_ledger",
+        "named_axiom_count": 1,
+        "record_sha256": "sha256:4e5f709a726e73391bc00feba8bfae836662adfbebe2b4b3a42d7a85ffc35f84",
+        "revision": "105a217efd34b7d82144991934b00ec8cfa44309",
+        "task": "GL-W43-PIL01-CHANGE-05"
+      },
+      {
+        "artifact": "tests/lean/accept/TwoReservoirTransit.lean",
+        "artifact_sha256": "sha256:e66cef8567811caeef178a68a35d8c2bab90196aa31d14b4825cf3960106c616",
+        "entry": "positive_bidirectional_settlement_history",
+        "named_axiom_count": 4,
+        "record_sha256": "sha256:597ad0c429215bc3780ab1faa76f6dddaf6f76f5db7d92c5dda0ffc2f9366208",
+        "revision": "4f204ebc86b66568a25df056dd7678f1e429ce0e",
+        "task": "GL-W43-PIL01-FIXTURE-POSITIVE"
+      },
+      {
+        "artifact": "tests/lean/accept/TwoReservoirTransit.lean",
+        "artifact_sha256": "sha256:cf3e98f11ec7008d4e4d21bc34229ae64d2e873584c5d2b563f38920370a5402",
+        "entry": "negative_bidirectional_stock_custody_controls",
+        "named_axiom_count": 4,
+        "record_sha256": "sha256:22a680a95a0003f25aae7bcd1e5356da28b5a5df4add01964023ba8cfd1ffb53",
+        "revision": "a17263d481d1cb560d48c30853e022b80e72574f",
+        "task": "GL-W43-PIL01-FIXTURE-NEGATIVE"
+      }
+    ],
+    "ledger_path": "release/formal-handoffs/GL-W43-PIL01/local-two-reservoir-transit.json",
+    "ledger_revision": "70c453ceb1b02a24933d8d94ee357e29a2456af0",
+    "ledger_sha256": "sha256:f85dbce5119fc617e4131aafee0375a13dd62c23b81a93286faf0ed6cdc629ec"
+  },
+  "obligation": "Verify finite bidirectional source-to-reservoir exchange with separately selected direction, original source, dispatch and arrival times, route lag, and exact mass. Explicitly charge in-flight stock; a delivery must consume the exact previous dispatch once. The complete horizon closes on the exact observed terminal stocks and outstanding pulses.",
+  "observed_source_build": {
+    "command": "\"$LAKE\" build +GeoLean.Dynamics.TwoReservoirTransit",
+    "diagnostics_sha256": "sha256:dc6711637b433ed2153981ad3dfb08cf011c8c0d6e3575970cf52e4026baecdd",
+    "exit_code": 0,
+    "source_axiom_audit": {
+      "GeoLean.Dynamics.TwoReservoirTransit.CheckedEvent.preserves_due": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.CheckedEvent.receipt_consumes_identity": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.CheckedEvent.retains_lineage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.CheckedHistory.preserves": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.CheckedHistory.retains_dispatch": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.CheckedLedger.verifies_stock_and_custody": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Event.conserves": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Event.preserves_nonnegative": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Event.retains_dispatch": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Inventory.deliver_conserves": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Inventory.launch_conserves": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Inventory.opening_valid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Pulse.arrival_after_dispatch": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Stocks.credit_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Dynamics.TwoReservoirTransit.Stocks.debit_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "positive_replay_requires": [
+    "GL-W41-A01-AUDIT",
+    "GL-W42-A03-AUDIT"
+  ],
+  "remaining_premises": [
+    "Independent selected original route, period, custody and stock and actual reservoir unit/geometry agreement.",
+    "Broader multi-link, multiscale, lag uncertainty and continuous physical coupling, settling and geological transport evidence.",
+    "Independent installed GeoLean proof, GL-W41-A01-HANDOFF and GL-W42-A03-HANDOFF."
+  ],
+  "selected_local_fixtures": {
+    "common_selected_fixture_prefix_sha256": "sha256:2b7d4505102b5be44bac467f31132c68c64248c20ffd1c5b36200fb9fd3c11e4",
+    "negative_executable_guards": 12,
+    "selected_inputs": "Exact local typed selection, pulses, clock, budget and report in the retained Lean fixture.",
+    "tests": {
+      "negative": {
+        "exact_declarations": [
+          "GeoLean.TwoReservoirTransitFixture.complete_bidirectional_original_report_accepted",
+          "GeoLean.TwoReservoirTransitFixture.forward_arrival_funds_the_later_larger_return",
+          "GeoLean.TwoReservoirTransitFixture.report_future_pulse_retains_exact_dispatch_and_due_date",
+          "GeoLean.TwoReservoirTransitFixture.report_mass_conserved_with_future_cargo"
+        ],
+        "historical_receipt_sha256": "sha256:ea5babba1df472e41db9b523a4a53a5ecf73fada2905ca21700e8aed6ebe7055",
+        "source": {
+          "path": "tests/lean/accept/TwoReservoirTransit.lean",
+          "revision": "a17263d481d1cb560d48c30853e022b80e72574f",
+          "sha256": "sha256:cf3e98f11ec7008d4e4d21bc34229ae64d2e873584c5d2b563f38920370a5402"
+        }
+      },
+      "positive": {
+        "exact_declarations": [
+          "GeoLean.TwoReservoirTransitFixture.complete_bidirectional_original_report_accepted",
+          "GeoLean.TwoReservoirTransitFixture.forward_arrival_funds_the_later_larger_return",
+          "GeoLean.TwoReservoirTransitFixture.report_future_pulse_retains_exact_dispatch_and_due_date",
+          "GeoLean.TwoReservoirTransitFixture.report_mass_conserved_with_future_cargo"
+        ],
+        "historical_receipt_sha256": "sha256:1b834e833e8c93bf3226f7818169f6ca684e16cae52b33f77e207505b89973a3",
+        "source": {
+          "path": "tests/lean/accept/TwoReservoirTransit.lean",
+          "revision": "4f204ebc86b66568a25df056dd7678f1e429ce0e",
+          "sha256": "sha256:e66cef8567811caeef178a68a35d8c2bab90196aa31d14b4825cf3960106c616"
+        }
+      }
+    }
+  },
+  "source_module": "GeoLean.Dynamics.TwoReservoirTransit",
+  "status": "READY_FOR_FORMAL_REPLAY",
+  "task": "GL-W43-PIL01-READY"
+}
