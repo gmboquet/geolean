@@ -1,4 +1,4 @@
-import GeoLean.Coupling.WaterCarbonFeedbackRuns
+import GeoLean.Coupling.WaterCarbonFeedbackDefect
 
 namespace GeoLean.WaterCarbonFeedbackDynamicsFixture
 
@@ -195,6 +195,36 @@ private def excessiveGrid : WaterCarbonFeedbackModel.Run :=
 
 #eval "Water–Carbon exact original path and four rejection controls passed"
 
+open GeoLean.Coupling.WaterCarbonFeedbackDefect (report residual radius)
+open GeoLean.Coupling.WaterCarbonFeedbackRuns (Role Point)
+
+private def runRadii (water carbon : Trial) (roles : List Role) : Option (List (List Point)) := do
+  let registered ← (WaterCarbonFeedbackRuns.check water carbon modelOriginal).toOption
+  roles.mapM fun role => (report registered role).map (List.map Prod.snd)
+
+#guard runRadii waterTrial carbonTrial [.baseline, .changedWater, .changedCarbon] =
+  some [[(0, 0), (0, 0)], [(0, 0), (0, 0)], [(0, 0), (0, 0)]]
+
+private def alteredTrace : Original :=
+  ⟨"sha256:df26346bd281361f938655913315e18eb7fc9e7911a5c3685a83d570f6120367",
+    (include_str "../../../fixtures/water_carbon_feedback_dynamics/water-trajectory-changed-value.json").toUTF8.data.toList⟩
+
+private def alteredRadii : Option (List (List Point)) := do
+  let altered ← trial? waterSelection waterMeasurement protocol configuration waterRequest alteredTrace
+  runRadii altered carbonTrial [.changedWater]
+
+#guard alteredRadii = some [[(1 / 3600, 1 / 7200), (1 / 2400, 1 / 7200)]]
+
+private def unitSegment : Segment := ⟨(0, 1), (0, 0), (1, 1)⟩
+
+private def curved := residual unitSegment 1 [⟨0, 0, 1⟩, ⟨1, 0, -1⟩, ⟨1, 1, 1⟩]
+
+-- The residual t(1-t) vanishes at both ends and reaches 1/4 inside.
+#guard curved = [0, 1, -1]
+#guard radius curved = 1 / 2
+
+#eval "Water–Carbon whole-segment defects verified for three original runs, the re-pinned trace, and the interior quadratic"
+
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDynamics.Checked.original
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackDynamics.Model.rhs_cast
 #print axioms selected_original_model_recovers_exact_rhs
@@ -205,5 +235,9 @@ private def excessiveGrid : WaterCarbonFeedbackModel.Run :=
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackRuns.segments_cover
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackRuns.Registered.path_covers
 #print axioms GeoLean.Coupling.WaterCarbonFeedbackRuns.EndpointError.admittedBands_sound
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackDefect.candidate_deriv
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackDefect.Defects.sound
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackDefect.report_sound
+#print axioms GeoLean.Coupling.WaterCarbonFeedbackDefect.Defects.weighted_sound
 
 end GeoLean.WaterCarbonFeedbackDynamicsFixture
