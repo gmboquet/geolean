@@ -1,0 +1,57 @@
+{
+  "archived_rejection_reference": {
+    "path": "tests/fixtures/controlled_study_graph/archived-native-graph.json",
+    "revision": "57abc0f582023a3cc40ed492ca42fc6dc6b64913",
+    "sha256": "sha256:b77c7edd9cb013433683d86f059ae341263a6dd15751fa05c8b8740532f5d876"
+  },
+  "depends_on": [
+    {
+      "path": "release/formal-handoffs/GL-W48-E2E01/local-root-scope.json",
+      "revision": "743b7b4ddb3b0ba75be52efb15e11f6d758ece1a",
+      "sha256": "sha256:30b330f2469bb03e141411a9b6c3d47b92d23d972664c951fa74d0b4a8f5f070",
+      "task": "GL-W48-E2E01-SCOPE"
+    }
+  ],
+  "expected": {
+    "binding": "ACCEPTED",
+    "expected_interpreted_coverage_minimum": "19/20",
+    "input_count_calculation": "23 fixed source roles plus one trajectory and two ordered cell files for each of two histories.",
+    "ordered_branch_requests": 8,
+    "ordered_original_science_roles": 29,
+    "physical_composition": "Conditional statement only. The local preimage and interpreter bindings contain no actual branch proof or released numerical/statistical case."
+  },
+  "fixture": {
+    "bytes": 13931,
+    "path": "tests/lean/accept/ControlledStudyGraph.lean",
+    "sha256": "sha256:16ebbe0b9fa21dabe9a51186bafb4a52ce65ccecb5a874e35758606129a83ede"
+  },
+  "fixture_compiler_check": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "passed": true,
+    "printed": true
+  },
+  "format": "geolean-local-controlled-root-positive-fixture/1",
+  "prepared_theorem": "GeoLean.ControlledStudyFixture.OriginalProofFiles.CoupledRoot.measured_root_request_accepted",
+  "retained_acceptance": {
+    "expected": "The verification-only original request binding accepts the matching measured preimage fixture.",
+    "fixture": {
+      "path": "tests/lean/accept/ControlledStudyGraph.lean",
+      "revision": "f30f687547b25678a424944f252f3c9bb0b570c1",
+      "sha256": "sha256:9b0ab16e969402690b5777359537ec778b6130d591ea63d61520623d860c369e"
+    },
+    "guard": "checkCase \"selected\" scope.protocol science",
+    "retained_milestone": "GL-W48-E2E01-CHANGE-07"
+  },
+  "selected_root_request": {
+    "bytes": 10,
+    "fixture_pin": "sha256:7777777777777777777777777777777777777777777777777777777777777770",
+    "interpretation": "Explicit local proof preimage table.",
+    "sha256": "sha256:0aa14d7b22e6bcd9e22f140cc40b82f65e87143e5f5eb4e264ae6cdee26c33ec"
+  },
+  "status": "prepared",
+  "task": "GL-W48-E2E01-FIXTURE-POSITIVE"
+}
