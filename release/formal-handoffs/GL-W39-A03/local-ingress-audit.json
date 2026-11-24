@@ -1,0 +1,437 @@
+{
+  "candidate_revision": "64b8b96485d7dbd8598f972d5d033bbc04890318",
+  "checked_originals": {
+    "legacy_proof_fixture": {
+      "path": "tests/lean/accept/LegacyReceiptMigration.lean",
+      "revision": "64b8b96485d7dbd8598f972d5d033bbc04890318",
+      "sha256": "sha256:f2d74b20a2ad0d551086a30142b94e18604ce0254b183d07f4c8ee2a14b13a87"
+    },
+    "original_bounded_case": {
+      "canonical_payload_sha256": "sha256:d1ef71bd6449c97d40f930aad61cf7a0bb06931c09258e5a5300f1214bad6708",
+      "limits": {
+        "bytes": 32,
+        "depth": 4,
+        "nodes": 12
+      },
+      "sha256": "sha256:04e54db58a122fc31edc3e84dd96eab6e441d01fd433959aea47ab9fbefc08b3"
+    },
+    "paired_canonical_fixture": {
+      "path": "tests/lean/accept/CanonicalSourceReplay.lean",
+      "revision": "64b8b96485d7dbd8598f972d5d033bbc04890318",
+      "sha256": "sha256:13dd5e5f5f3524c0984b3754fc946617e05ff1024e0fac6b917a1abcd9ef1578"
+    },
+    "retained_canonical_bundle": {
+      "path": "tests/fixtures/canonical_source/bundle.json",
+      "revision": "64b8b96485d7dbd8598f972d5d033bbc04890318",
+      "sha256": "sha256:c764f79a46661f3fbdd1acc59832fdf5eb3307e5988258497996de659c8aaa88"
+    }
+  },
+  "depends_on": [
+    {
+      "path": "release/formal-handoffs/GL-W39-A03/local-ingress-replay-positive.json",
+      "revision": "bf8564ae84fa729e05befd404b2e248c3776ea58",
+      "sha256": "sha256:38cd6decdcf795dd7b85a87e08a0f7e4dbb202c0d73c9a41f89b7557ee0297b7",
+      "task": "GL-W39-A03-REPLAY-POSITIVE"
+    },
+    {
+      "path": "release/formal-handoffs/GL-W39-A03/local-ingress-replay-negative.json",
+      "revision": "65f9707e9d4124955957a10a1c69efc96117193d",
+      "sha256": "sha256:bd2d305fdf4234e891c2879ddd10902c6755c177aa91f51690a44c450f9c01ac",
+      "task": "GL-W39-A03-REPLAY-NEGATIVE"
+    }
+  ],
+  "direct_observations": {
+    "canonical_accepted": {
+      "legacy": "The selected checked migration preserves all five receipt fields and every resulting receipt predicate.",
+      "normalized_original": {
+        "A": true,
+        "z": 1
+      },
+      "specific_bytes": {
+        "bytes": 16,
+        "original": "{\"A\":true,\"z\":1}",
+        "sha256": "sha256:d1ef71bd6449c97d40f930aad61cf7a0bb06931c09258e5a5300f1214bad6708"
+      },
+      "versioned_digest_preimages": {
+        "geolean-core/0.2": {
+          "bytes": 33,
+          "sha256": "sha256:f1ea23246d3dfac9af529f3ef5d99fa2acfeb97147eb57fe58ebdb4114e39dfa"
+        },
+        "scicert-core/0.2": {
+          "bytes": 33,
+          "sha256": "sha256:8a8a98e01376c67fd756e730c85ef826930eca0112b606e155e1328aaaa00358"
+        }
+      }
+    },
+    "paired_refusals": {
+      "independent_legacy_refusals": [
+        "empirical to mathematical promotion",
+        "dropped original assumption"
+      ],
+      "independent_limit_refusals": [
+        {
+          "changed_limit": "bytes",
+          "expected": "Error.byteLimit in both forms",
+          "new": 15,
+          "observed_scope_identity": {
+            "canonical_payload_sha256": "sha256:d1ef71bd6449c97d40f930aad61cf7a0bb06931c09258e5a5300f1214bad6708",
+            "limits": {
+              "bytes": 15,
+              "depth": 4,
+              "nodes": 12
+            },
+            "sha256": "sha256:0793b28b1e73ff3de2ee5e3ceff57027963470a8d2ecf1a334811147ad367f3d"
+          },
+          "old": 32
+        },
+        {
+          "changed_limit": "nodes",
+          "expected": "Error.nodeLimit in both forms",
+          "new": 2,
+          "observed_scope_identity": {
+            "canonical_payload_sha256": "sha256:d1ef71bd6449c97d40f930aad61cf7a0bb06931c09258e5a5300f1214bad6708",
+            "limits": {
+              "bytes": 32,
+              "depth": 4,
+              "nodes": 2
+            },
+            "sha256": "sha256:356bcee53f9b88b08657988e77298d03b19514b90e97a5b8dd534cafe07928a6"
+          },
+          "old": 12
+        }
+      ]
+    }
+  },
+  "environment": {
+    "candidate_source_inventory_sha256": "sha256:4b2c92459fca0f49908ce66de2ac24100752a0c2e2a56774ba4b081a06408c71",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "dependency_lock": {
+      "path": "lake-manifest.json",
+      "revision": "64b8b96485d7dbd8598f972d5d033bbc04890318",
+      "sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "import_closure": {
+      "counts": {
+        "candidate_modules": 150,
+        "candidate_parts": 150,
+        "package_modules": 3124,
+        "package_parts": 3124,
+        "toolchain_modules": 1732,
+        "toolchain_parts": 6928
+      },
+      "inventory_sha256": "sha256:7482f4b3547782a3005c322a92b8a4d5eee7d2e234ca8df209e8a4f097947bab",
+      "modules": 5006,
+      "object_parts": 10202,
+      "unverified_objects": 0
+    },
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "private_path_override_sha256": "sha256:25e2bd368866f948cb352e8a3df123f8e9df93d02df1068678fd28c28ed81929",
+    "selected_module_pins": {
+      "GeoLean.General.SourceCorrespondence": {
+        "object": {
+          "path": ".lake/build/lib/lean/GeoLean/General/SourceCorrespondence.olean",
+          "sha256": "sha256:2b28e12b52367dca5835c7a012fd92efbc3fb89945c588c97c4a7d572d448051"
+        },
+        "source": {
+          "path": "lean/GeoLean/General/SourceCorrespondence.lean",
+          "revision": "64b8b96485d7dbd8598f972d5d033bbc04890318",
+          "sha256": "sha256:7d334707b5c237ce4138b4715e43f0178cf29089e0ce5f94236d596360296051"
+        }
+      },
+      "GeoLean.Wire.CanonicalSource": {
+        "object": {
+          "path": ".lake/build/lib/lean/GeoLean/Wire/CanonicalSource.olean",
+          "sha256": "sha256:2a910ca2b36d9debe68a66bea3ccf723abbd7bf0a0240786626c50eef12d0d8a"
+        },
+        "source": {
+          "path": "lean/GeoLean/Wire/CanonicalSource.lean",
+          "revision": "64b8b96485d7dbd8598f972d5d033bbc04890318",
+          "sha256": "sha256:e4238d765b43b051d70a2b2f4995852877cf348839e62ac825c8a9b0de64f82b"
+        }
+      },
+      "GeoLean.Wire.Graph.EnvelopeCodec": {
+        "object": {
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Graph/EnvelopeCodec.olean",
+          "sha256": "sha256:6d0775c9f2585a7b4a9f70dcaddea4e7fba30746a1552364fbdfd6309051152b"
+        },
+        "source": {
+          "path": "lean/GeoLean/Wire/Graph/EnvelopeCodec.lean",
+          "revision": "64b8b96485d7dbd8598f972d5d033bbc04890318",
+          "sha256": "sha256:81e31542e23bfbc21a47df0db5b48e005e2b8248023b7652320508aae9596542"
+        }
+      }
+    },
+    "verified_bundle": {
+      "entries": 46422,
+      "file_bytes": 4866252655,
+      "manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "passed": true
+    }
+  },
+  "formal_audit": {
+    "audit_object": {
+      "bytes": 37728,
+      "sha256": "sha256:ce24638d6d46528f42ada9ab8ccb641d20e4efc53177a837634576952558b849"
+    },
+    "audit_source": {
+      "bytes": 425,
+      "sha256": "sha256:2eb05f969f1a097c93557507fae3e5bfa5be1d96d8a3e5e74b20156c781d3e41"
+    },
+    "current_method_and_imports": {
+      "GeoLean.General.SourceCorrespondence": {
+        "object": {
+          "path": ".lake/build/lib/lean/GeoLean/General/SourceCorrespondence.olean",
+          "sha256": "sha256:2b28e12b52367dca5835c7a012fd92efbc3fb89945c588c97c4a7d572d448051"
+        },
+        "source": {
+          "path": "lean/GeoLean/General/SourceCorrespondence.lean",
+          "revision": "64b8b96485d7dbd8598f972d5d033bbc04890318",
+          "sha256": "sha256:7d334707b5c237ce4138b4715e43f0178cf29089e0ce5f94236d596360296051"
+        }
+      },
+      "GeoLean.Wire.CanonicalSource": {
+        "object": {
+          "path": ".lake/build/lib/lean/GeoLean/Wire/CanonicalSource.olean",
+          "sha256": "sha256:2a910ca2b36d9debe68a66bea3ccf723abbd7bf0a0240786626c50eef12d0d8a"
+        },
+        "source": {
+          "path": "lean/GeoLean/Wire/CanonicalSource.lean",
+          "revision": "64b8b96485d7dbd8598f972d5d033bbc04890318",
+          "sha256": "sha256:e4238d765b43b051d70a2b2f4995852877cf348839e62ac825c8a9b0de64f82b"
+        }
+      },
+      "GeoLean.Wire.Graph.EnvelopeCodec": {
+        "object": {
+          "path": ".lake/build/lib/lean/GeoLean/Wire/Graph/EnvelopeCodec.olean",
+          "sha256": "sha256:6d0775c9f2585a7b4a9f70dcaddea4e7fba30746a1552364fbdfd6309051152b"
+        },
+        "source": {
+          "path": "lean/GeoLean/Wire/Graph/EnvelopeCodec.lean",
+          "revision": "64b8b96485d7dbd8598f972d5d033bbc04890318",
+          "sha256": "sha256:81e31542e23bfbc21a47df0db5b48e005e2b8248023b7652320508aae9596542"
+        }
+      }
+    },
+    "diagnostics_sha256": "sha256:5006a5ab907d31ec6fd9252f769bf1558348daf63b573ca869d29415a02c8b7d",
+    "exact_signatures": {
+      "GeoLean.General.Migration.acceptance_iff": "@GeoLean.General.Migration.acceptance_iff : ∀ {old new : GeoLean.General.LegacyReceipt},\n  GeoLean.General.Migration old new → ∀ (accepted : GeoLean.General.LegacyReceipt → Prop), accepted old ↔ accepted new",
+      "GeoLean.General.Migration.receipt_exact": "@GeoLean.General.Migration.receipt_exact : ∀ {old new : GeoLean.General.LegacyReceipt},\n  GeoLean.General.Migration old new → old = new",
+      "GeoLean.Wire.Canonical.checkSource_of_canonicalEncodeFast": "@GeoLean.Wire.Canonical.checkSource_of_canonicalEncodeFast : ∀ {value : GeoLean.Wire.Value}\n  {limits : GeoLean.Wire.Limits} {bytes : List UInt8},\n  GeoLean.Wire.Canonical.WellKeyed value →\n    GeoLean.Wire.Canonical.canonicalEncodeFast value limits = Except.ok bytes →\n      ∃ reopened,\n        GeoLean.Wire.Canonical.checkSource bytes limits = Except.ok reopened ∧\n          reopened.value = GeoLean.Wire.Canonical.normalize value ∧ reopened.canonical = bytes"
+    },
+    "exit_code": 0,
+    "named_axiom_audit": {
+      "GeoLean.General.Migration.acceptance_iff": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.Migration.receipt_exact": {
+        "axioms": [
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Wire.Canonical.checkSource_of_canonicalEncodeFast": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "format": "geolean-local-ingress-audit/1",
+  "pending_handoff": {
+    "consumer": "GEOLEAN-IN-W39-A03",
+    "remaining_premises": [
+      "The installed consumer must measure the authorized original object and byte entry points with the same selected limits and versioned digest domains.",
+      "The actual legacy producer and consumer must publish the independently authenticated original receipt and declared scope. The scoped migration proof carries no independent installed or field authority."
+    ],
+    "required": [
+      "Actual authorized installed canonical object and byte ingress paths under the same selected limits",
+      "Original versioned legacy producer and consumer receipts with authenticated correspondence",
+      "Candidate-selected W06/W07 handoff roots and independent installed replay"
+    ],
+    "status": "open",
+    "task": "GL-W39-A03-HANDOFF"
+  },
+  "readiness": {
+    "path": "release/formal-handoffs/GL-W39-A03/local-ingress-readiness.json",
+    "revision": "cdb5055c599c74927c2b69fdb7207ebfe95b5bf1",
+    "sha256": "sha256:3d02b2c4bc597a8a99717d748a4b6e7d2f79dcec94c9f9a192f29742c592e5b2"
+  },
+  "replays": {
+    "negative": {
+      "path": "release/formal-handoffs/GL-W39-A03/local-ingress-replay-negative.json",
+      "revision": "65f9707e9d4124955957a10a1c69efc96117193d",
+      "sha256": "sha256:bd2d305fdf4234e891c2879ddd10902c6755c177aa91f51690a44c450f9c01ac",
+      "task": "GL-W39-A03-REPLAY-NEGATIVE"
+    },
+    "positive": {
+      "path": "release/formal-handoffs/GL-W39-A03/local-ingress-replay-positive.json",
+      "revision": "bf8564ae84fa729e05befd404b2e248c3776ea58",
+      "sha256": "sha256:38cd6decdcf795dd7b85a87e08a0f7e4dbb202c0d73c9a41f89b7557ee0297b7",
+      "task": "GL-W39-A03-REPLAY-POSITIVE"
+    }
+  },
+  "retained_phase_evidence": {
+    "GL-W39-A03-CHANGE-01": {
+      "file": {
+        "path": "release/formal-handoffs/GL-W39-A03/local-ingress-correspondence.json",
+        "revision": "a716f8516ed4f1aa472685a4f1bc01818d503a48",
+        "sha256": "sha256:9d9cabcd7114ac9cba15a82a20587fa8841a15e0328e14ab189de8f34c39ca29"
+      },
+      "nested_key": "object_reopens_same_under_original_limits",
+      "source": {
+        "path": "lean/GeoLean/Wire/CanonicalSource.lean",
+        "revision": "a716f8516ed4f1aa472685a4f1bc01818d503a48",
+        "sha256": "sha256:e4238d765b43b051d70a2b2f4995852877cf348839e62ac825c8a9b0de64f82b"
+      },
+      "task": "GL-W39-A03-CHANGE-01"
+    },
+    "GL-W39-A03-CHANGE-02": {
+      "file": {
+        "path": "release/formal-handoffs/GL-W39-A03/local-ingress-correspondence.json",
+        "revision": "48a7dc7f7e7e2655c7e1f934c3860c5aa6b004b2",
+        "sha256": "sha256:2e23c7ee630eb5e0aa2dbbf963fec68ba67e7a9615dec8fd007662624fa6cb2a"
+      },
+      "nested_key": "checked_legacy_migration_exact_receipt",
+      "source": {
+        "path": "lean/GeoLean/General/SourceCorrespondence.lean",
+        "revision": "48a7dc7f7e7e2655c7e1f934c3860c5aa6b004b2",
+        "sha256": "sha256:11824c7d80d3c87cadf90fa738de945e7add621e3531fa51a04956341cccaf45"
+      },
+      "task": "GL-W39-A03-CHANGE-02"
+    },
+    "GL-W39-A03-CHANGE-03": {
+      "file": {
+        "path": "release/formal-handoffs/GL-W39-A03/local-ingress-correspondence.json",
+        "revision": "41dc126b261da655c691d541dd257cba5c05fce3",
+        "sha256": "sha256:e6c67ca26f69f78395060f7191d1b9bab7691d6940ca992fd027d637aebf739a"
+      },
+      "nested_key": "original_legacy_migration_scope_fixture",
+      "source": {
+        "path": "tests/lean/accept/LegacyReceiptMigration.lean",
+        "revision": "41dc126b261da655c691d541dd257cba5c05fce3",
+        "sha256": "sha256:f2d74b20a2ad0d551086a30142b94e18604ce0254b183d07f4c8ee2a14b13a87"
+      },
+      "task": "GL-W39-A03-CHANGE-03"
+    },
+    "GL-W39-A03-CHANGE-04": {
+      "file": {
+        "path": "release/formal-handoffs/GL-W39-A03/local-ingress-correspondence.json",
+        "revision": "bc1f65a93db556615d96ada3f1d981759fc759ef",
+        "sha256": "sha256:6f7aeaca928e7d53624a54b29d2255cc6940fc3d754af398a0138f0905af3f1c"
+      },
+      "nested_key": "local_ingress_and_migration_audit",
+      "task": "GL-W39-A03-CHANGE-04"
+    },
+    "GL-W39-A03-FIXTURE-NEGATIVE": {
+      "file": {
+        "path": "release/formal-handoffs/GL-W39-A03/local-ingress-correspondence.json",
+        "revision": "ba193dc917576b6d8b96aeaebdf02bc56bb8ee8c",
+        "sha256": "sha256:fd325a86426cb9e192a65e5c4fdcdaed87b9b308001a55d0e1dafc50edd378a3"
+      },
+      "nested_key": "original_object_and_byte_limit_refusals",
+      "source": {
+        "path": "tests/lean/accept/CanonicalSourceReplay.lean",
+        "revision": "ba193dc917576b6d8b96aeaebdf02bc56bb8ee8c",
+        "sha256": "sha256:13dd5e5f5f3524c0984b3754fc946617e05ff1024e0fac6b917a1abcd9ef1578"
+      },
+      "task": "GL-W39-A03-FIXTURE-NEGATIVE"
+    },
+    "GL-W39-A03-FIXTURE-POSITIVE": {
+      "file": {
+        "path": "release/formal-handoffs/GL-W39-A03/local-ingress-correspondence.json",
+        "revision": "2c6fb961e0f17e0cbabcd94e05c08512cb278848",
+        "sha256": "sha256:fe65de0718ad4afb2c9c43970cf1ecc29cc4e8162f56c2d735abe662cbe3f9e6"
+      },
+      "nested_key": "object_and_file_same_bounded_fixture",
+      "source": {
+        "path": "tests/lean/accept/CanonicalSourceReplay.lean",
+        "revision": "2c6fb961e0f17e0cbabcd94e05c08512cb278848",
+        "sha256": "sha256:9b23d43afb60f91a613be54b96d252901c6cacea0593dd2d06383ff5f4444507"
+      },
+      "task": "GL-W39-A03-FIXTURE-POSITIVE"
+    },
+    "GL-W39-A03-SCOPE": {
+      "file": {
+        "path": "release/formal-handoffs/GL-W39-A03/local-ingress-correspondence.json",
+        "revision": "a63983e3c8cfbca47a623a7130a58a23128a8a7e",
+        "sha256": "sha256:765f59ed4df365db78b36b684b26af69196518320bbf8461628da8aaccaf9699"
+      },
+      "nested_key": "scope",
+      "source": {
+        "path": "lean/GeoLean/Wire/CanonicalSource.lean",
+        "revision": "a63983e3c8cfbca47a623a7130a58a23128a8a7e",
+        "sha256": "sha256:3fa664db409c41bba67127fc9d97ccda91fd412478965c7253e26eba1637340b"
+      },
+      "task": "GL-W39-A03-SCOPE"
+    }
+  },
+  "scope": "A well-keyed original object admitted under a selected limit record is normalized and reopened through the canonical byte path under the same record. The fixture proves both versioned preimages. Tightened byte and node limits are independent typed controls. Separate typed migration retains the exact legacy receipt, authority and assumptions, preserving every downstream predicate of that receipt.",
+  "scoped_upstream_audits": {
+    "GL-W06-AUDIT": {
+      "original_bundle_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+      "originals": {
+        "packet": {
+          "path": "tests/fixtures/exact_method_request/bundle.json",
+          "revision": "509084d2279acafaa6d69d6d76265eb956c076a7",
+          "sha256": "sha256:0c7b1e8407a3476a0736c166902347ca644a15c7a8ec02131627b912b3386fdc"
+        },
+        "statement_request": {
+          "path": "tests/fixtures/exact_method_request/request.json",
+          "revision": "509084d2279acafaa6d69d6d76265eb956c076a7",
+          "sha256": "sha256:52c96a5222979e9cabcfc87d88cbf320668eb44f6d85dc4f90f753af19a46177"
+        }
+      },
+      "record": {
+        "path": "release/formal-handoffs/GL-W06/exact-method-handoff.json",
+        "revision": "509084d2279acafaa6d69d6d76265eb956c076a7",
+        "sha256": "sha256:f847d236fee0b0dcebda53d1d451132a48effa6400960d337992e49060e9b480"
+      },
+      "section": "plan_evidence / named_axiom_audit",
+      "use": "Independent exact original request, canonical statement and selected method-root preservation."
+    },
+    "GL-W07-A01-AUDIT": {
+      "original_bundle_sha256": "sha256:00e6a6d90c4859e5cdcb2bb40becd1fade2ca0e33d27ac33888746054a1c57f0",
+      "originals": {
+        "bundle.json": {
+          "path": "tests/fixtures/assumption_receipt/bundle.json",
+          "revision": "c6cd97e7caee5926a4c7cdc4b1ecdad20c2dd20e",
+          "sha256": "sha256:31d4c019fad40ddadac4de7104740c871d7fd1705ce49e7ed529cac8224919ed"
+        },
+        "cases.json": {
+          "path": "tests/fixtures/assumption_receipt/cases.json",
+          "revision": "c6cd97e7caee5926a4c7cdc4b1ecdad20c2dd20e",
+          "sha256": "sha256:9385a5f4bdd361b4973dbafbb90cc2d6ee318f9e4bdac5512ea561ee50d499f8"
+        },
+        "dependency-lock.json": {
+          "path": "tests/fixtures/assumption_receipt/dependency-lock.json",
+          "revision": "c6cd97e7caee5926a4c7cdc4b1ecdad20c2dd20e",
+          "sha256": "sha256:d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8"
+        }
+      },
+      "published_handoff": {
+        "path": "release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json",
+        "revision": "c6cd97e7caee5926a4c7cdc4b1ecdad20c2dd20e",
+        "sha256": "sha256:fd9ac38f8589f1ed0e214703f98ad3af02f9d0b68d1d6d63e78189ea5fdb0418"
+      },
+      "record": {
+        "path": "release/formal-handoffs/GL-W07-A01/local-assumption-source.json",
+        "revision": "2ae2ef40b231691b5b26b947d1b578de155228e8",
+        "sha256": "sha256:082211ebec373c2ce91a798938caf89957c4a4cd74535d7bf77b170c1c493f7f"
+      },
+      "section": "formal_audit",
+      "use": "Independent original circular versus independently supported assumption receipts and controls."
+    }
+  },
+  "status": "audited scoped standalone",
+  "task": "GL-W39-A03-AUDIT"
+}
