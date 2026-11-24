@@ -41,6 +41,17 @@ theorem taylor_exp_lower (z lower : ℝ) (degree : ℕ) (hz : 0 ≤ z)
     (witness : lower ≤ ∑ k ∈ Finset.range (degree + 1), z ^ k / (k.factorial : ℝ)) :
     lower ≤ Real.exp z := witness.trans (Real.sum_le_exp_of_nonneg hz (degree + 1))
 
+/-- An exact rational lower witness gives the same bound on the real exponential. -/
+theorem taylor_exp_lower_rat (z lower : ℚ) (degree : ℕ) (hz : 0 ≤ z)
+    (witness : lower ≤ ∑ k ∈ Finset.range (degree + 1), z ^ k / (k.factorial : ℚ)) :
+    (lower : ℝ) ≤ Real.exp (z : ℝ) := by
+  apply taylor_exp_lower _ _ degree
+  · exact_mod_cast hz
+  · have castWitness :
+        (lower : ℝ) ≤ ((∑ k ∈ Finset.range (degree + 1), z ^ k / (k.factorial : ℚ) : ℚ) : ℝ) := by
+      exact_mod_cast witness
+    simpa only [Rat.cast_sum, Rat.cast_div, Rat.cast_pow, Rat.cast_natCast] using castWitness
+
 /-- A two-sided tail from one sub-Gaussian certificate; no independence is used. -/
 theorem absolute_tail {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     [IsProbabilityMeasure μ] (X : Ω → ℝ) (c : ℝ≥0)
