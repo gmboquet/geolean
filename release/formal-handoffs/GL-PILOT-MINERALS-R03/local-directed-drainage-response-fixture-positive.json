@@ -1,0 +1,124 @@
+{
+  "application_boundary": "Synthetic originals exercise the declared extraction forecast and exact paired receiver inputs. Signed adoption, actual producer and receiver execution, empirical drainage coverage and field response remain open.",
+  "audit_log_sha256": "sha256:50ecae93591199d2edb2112c02f9482e95ff06ef415fda2d64620b956ea5960e",
+  "candidate": "f5048f1d0dda4349c9dc27754915630589deb9c1",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "--tstack=65536",
+    "-o",
+    "PRIVATE_LIB/GeoLean/Minerals/R03/DirectedDrainageResponseFixture.olean",
+    "release/formal-handoffs/GL-PILOT-MINERALS-R03/fixtures/DirectedDrainageResponseFixture.lean"
+  ],
+  "depends_on": [
+    "GL-PILOT-MINERALS-R03-SCOPE"
+  ],
+  "fixture": "release/formal-handoffs/GL-PILOT-MINERALS-R03/fixtures/DirectedDrainageResponseFixture.lean",
+  "fixture_object_sha256": "sha256:ac436a49cd22273ae8bfc0d5109966f4a635e5e62b8e31e24129d645fc041fae",
+  "fixture_stdout": "GeoLean.Minerals.R03.DirectedDrainageResponseFixture.Outcome.accepted (10, 20) 3 (5, 8) (1, 3) \"OPEN\"\n",
+  "independent_expected": {
+    "baseline_drainage_m3": [
+      "6/1",
+      "7/1"
+    ],
+    "baseline_intake_m3": [
+      "5/1",
+      "5/1"
+    ],
+    "changed_drainage_m3": [
+      "8/1",
+      "9/1"
+    ],
+    "changed_intake_m3": [
+      "8/1",
+      "8/1"
+    ],
+    "dewatering_shift_m3": "3/1",
+    "drainage_response_m3": [
+      "1/1",
+      "3/1"
+    ],
+    "retained_source_status": "OPEN",
+    "window_index": 1,
+    "window_s": [
+      "10/1",
+      "20/1"
+    ]
+  },
+  "named_source_audit": {
+    "GeoLean.Minerals.R03.DirectedDrainageResponse.Checked.drainageResponse_enclosed": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    },
+    "GeoLean.Minerals.R03.DirectedDrainageResponse.Checked.strictIncrease_sound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "observed_exit": 0,
+  "originals": {
+    "release/formal-handoffs/GL-PILOT-MINERALS-R03/fixtures/DirectedDrainageResponseFixture.lean": {
+      "bytes": 2697,
+      "sha256": "sha256:ab3a91c28589a47b668b10ee0439ecad5d442218abecfc87bbcf0b090a3a458f"
+    },
+    "release/formal-handoffs/GL-PILOT-MINERALS-R03/fixtures/baseline-intake.json": {
+      "bytes": 978,
+      "sha256": "sha256:420d03aa7c2683c9f2229f2ba5764b2ce0f105a5c836781c9770cdac121e7061"
+    },
+    "release/formal-handoffs/GL-PILOT-MINERALS-R03/fixtures/baseline.json": {
+      "bytes": 1521,
+      "sha256": "sha256:b5914bd7fbe0883634ae481212010b9cd970860dceba00d6d17cdf2e774a60ac"
+    },
+    "release/formal-handoffs/GL-PILOT-MINERALS-R03/fixtures/changed-intake.json": {
+      "bytes": 977,
+      "sha256": "sha256:11f576c62272a77113810c71a7407baf67b43533d460a163a647de0b0b7fe605"
+    },
+    "release/formal-handoffs/GL-PILOT-MINERALS-R03/fixtures/changed.json": {
+      "bytes": 1519,
+      "sha256": "sha256:a6dd9453adb0d080145df04ad873214dac473556b078544df26508b1ce0f4a76"
+    },
+    "release/formal-handoffs/GL-PILOT-MINERALS-R03/fixtures/protocol.json": {
+      "bytes": 879,
+      "sha256": "sha256:758eafe6a136be7e22a16f5af290a24e9806d28079cb4d41e54fee13eaaacdce"
+    },
+    "release/formal-handoffs/GL-PILOT-MINERALS-R03/fixtures/report.json": {
+      "bytes": 4941,
+      "sha256": "sha256:5da55dfb1a5b219d3b3228f2c8a9d9ff2753a7cd05ee20204f4f5c0124f56838"
+    },
+    "release/formal-handoffs/GL-PILOT-MINERALS-R03/fixtures/request.json": {
+      "bytes": 335,
+      "sha256": "sha256:bdf260304a83352601e1d80d3c929c9d68ee0fbc823438b948d80d30ce53e170"
+    },
+    "release/formal-handoffs/GL-PILOT-MINERALS-R03/fixtures/route.json": {
+      "bytes": 595,
+      "sha256": "sha256:ab46ebc11651fb4cfbb3533c8bf92592dfac2436d4270e8f141f780faf054c55"
+    },
+    "release/formal-handoffs/GL-PILOT-MINERALS-R03/fixtures/selection.json": {
+      "bytes": 438,
+      "sha256": "sha256:fb1adffab5203b5558170e7aae7be9e88c331a81f8df6dfcc99dc144687ecee5"
+    }
+  },
+  "runtime_guard": "selected window [10,20] s, shift +3 m3 with directed intakes 5→8 and drainage [1,3] m3",
+  "schema": "geolean-local-formal-task/1",
+  "scope": {
+    "path": "release/formal-handoffs/GL-PILOT-MINERALS-R03/local-directed-drainage-response-scope.json",
+    "revision": "dbf355f95432d3316aa30caf448b36ab8e4e7090",
+    "sha256": "sha256:0d2370b91f1ee9ffdd4009ed9556a399e30a5cba5e05ef0392e61d1aa90bf0f5",
+    "task": "GL-PILOT-MINERALS-R03-SCOPE"
+  },
+  "status": "EXACT_SYNTHETIC_FIXTURE_CHECKED",
+  "task": "GL-PILOT-MINERALS-R03-FIXTURE-POSITIVE"
+}
