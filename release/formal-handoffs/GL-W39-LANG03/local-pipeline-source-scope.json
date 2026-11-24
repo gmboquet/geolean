@@ -339,5 +339,93 @@
       "task": "GL-W39-LANG03-READY",
       "subgoal": "Check the scoped theorem and both fixture pins. Record exact local build and replay commands and retain the outstanding installed request and module-selection premises."
     }
+  },
+  "readiness": {
+    "task": "GL-W39-LANG03-READY",
+    "depends_on": [
+      "GL-W39-LANG03-CHANGE-01"
+    ],
+    "status": "ready_for_scoped_standalone_replay",
+    "candidate": {
+      "scope": "Committed GeoLean source and both development fixture cases",
+      "revision": "4ba8607426210535cc51ebdec9dce73c0d6500db",
+      "source": "lean/GeoLean/Language/V1/CompilerPipeline.lean",
+      "source_sha256": "sha256:9b4dc5e6c8069c8c345dc27ad25b74e0d68fe91843481e9af122ab65ac9737c9",
+      "module": "GeoLean.Language.V1.CompilerPipeline",
+      "fixture": "tests/lean/accept/PipelineSourceBindings.lean",
+      "fixture_sha256": "sha256:6e4064ab6e7bfc4e04b4211fd23a51c44f76af397e1e9e83378196b64fb6c24a",
+      "original": "tests/fixtures/language_v1_pipeline/sequential-echo.sci",
+      "original_sha256": "sha256:ca1a622e3f22144be15a10614bf7eecb9a486ff98dfd182ebceabcdb60f1914d",
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "toolchain_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258"
+    },
+    "scope_check": "The registered source change establishes exact source binding order and call binding extents for a successful stagesAt. Both fixture versions use the same 144 original bytes, precise Integer calls and proof objects. The current combined fixture includes the three accepted declarations and the changed-first-start disequality.",
+    "upstream_replay_audits": {
+      "GL-W06-AUDIT": {
+        "artifact": "release/formal-handoffs/GL-W06/exact-method-handoff.json",
+        "sha256": "sha256:f847d236fee0b0dcebda53d1d451132a48effa6400960d337992e49060e9b480",
+        "checked_named_audit_entries": 10
+      },
+      "GL-W07-A01-AUDIT": {
+        "artifact": "release/formal-handoffs/GL-W07-A01/assumption-receipt-handoff.json",
+        "sha256": "sha256:fd9ac38f8589f1ed0e214703f98ad3af02f9d0b68d1d6d63e78189ea5fdb0418",
+        "checked_named_audit_entries": 21
+      }
+    },
+    "replay_project": "Use a private Lake project at the candidate revision with the recorded Lean and dependency pins. Use the recorded bundle's Lake executable and writable private dependency caches. Run commands from that project root with OUTPUT set to a fresh absolute directory for each replay.",
+    "build": {
+      "command": "\"$LAKE\" build +GeoLean.Language.V1.CompilerPipeline",
+      "expected_exit": 0,
+      "expected_object": ".lake/build/lib/lean/GeoLean/Language/V1/CompilerPipeline.olean"
+    },
+    "replay": {
+      "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -M 24576 -o \"$OUTPUT/PipelineSourceBindings.olean\" tests/lean/accept/PipelineSourceBindings.lean",
+      "expected_exit": 0,
+      "positive_declarations": [
+        "GeoLean.PipelineSourceBindingsFixture.exact_typed_calls",
+        "GeoLean.PipelineSourceBindingsFixture.exported_bindings_match_admitted_stages",
+        "GeoLean.PipelineSourceBindingsFixture.original_encoding_matches"
+      ],
+      "expected_positive_result": "The re-encoding matches the original file. The compiler returns exactly the recorded two typed calls and their binding spans [98,118) and [119,144), matching the exported binding order.",
+      "negative_declaration": "GeoLean.PipelineSourceBindingsFixture.changed_first_binding_start_disagrees",
+      "expected_negative_result": "The same original compiler output differs from the projection obtained by changing only the first binding start from 98 to 99.",
+      "expected_axiom_audit": {
+        "GeoLean.PipelineSourceBindingsFixture.changed_first_binding_start_disagrees": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PipelineSourceBindingsFixture.exact_typed_calls": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PipelineSourceBindingsFixture.exported_bindings_match_admitted_stages": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.PipelineSourceBindingsFixture.original_encoding_matches": {
+          "axioms": [],
+          "passed": true,
+          "printed": true
+        }
+      }
+    },
+    "remaining": "Record positive and changed standalone replays in task order. Per-stage source/IR semantic and trace equality, installed compiler correspondence and the candidate-bound SciCert source, import and IR publication remain open."
   }
 }
