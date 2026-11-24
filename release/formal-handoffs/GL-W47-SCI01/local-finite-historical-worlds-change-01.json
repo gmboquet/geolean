@@ -1,0 +1,71 @@
+{
+  "base_revision": "e6817836fb1f108f139d51f05660c4f05e77b485",
+  "check": {
+    "command": "\"$LAKE\" build +GeoLean.General.AuthorityEffects",
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_bundle_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "exit_code": 0,
+    "log_sha256": "sha256:541f1ea070480d8772d441a9c4e55ab1c39cb7fa406f2ffcd2ba8225ec19bd0d",
+    "named_axioms": {
+      "GeoLean.General.HistoricalWorldClass.check_accepts": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.HistoricalWorldClass.check_identified_set": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.HistoricalWorldClass.check_intervention_effect": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.General.HistoricalWorldClass.check_preferred_excludes_rival": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    }
+  },
+  "contract": "geolean-finite-historical-worlds/1",
+  "depends_on": [
+    "GL-W47-SCI01-SCOPE"
+  ],
+  "format": "geolean-local-development-handoff/1",
+  "implementation": "Compute one nonempty complete compatible class from all four selected roles and the optional independently selected reading. Prove exact target-membership equivalence. An accepted preference exhibits a falsified original rival. A selected intervention design requires the same control-to-treatment contrast and applicability at every remaining world.",
+  "next": "Check exact equivalent-likelihood and distinguished histories, controlled contrast, reordered premisses, and false inference and contradictory-world controls.",
+  "preserved_prior_authority_source_sha256": "sha256:0466635d571b5f1b6052d6d104ecbcedf2ab7284e1b167831a103fb953fe4722",
+  "scope": {
+    "path": "release/formal-handoffs/GL-W47-SCI01/local-finite-historical-worlds-scope.json",
+    "revision": "5db3f97fe93bae674aceb8b84807066aa0a697b5",
+    "sha256": "sha256:3b0168ec9106222edf8d17021d9716bb4dab9df4b2e02e56da034798213f9bbe",
+    "task": "GL-W47-SCI01-SCOPE"
+  },
+  "source": {
+    "object_sha256": "sha256:1ef3f2c2217a4d627c94b48bcb26e875342089827f94573f9b0fd84c31e3ecf1",
+    "source": "lean/GeoLean/General/AuthorityEffects.lean",
+    "source_sha256": "sha256:3835a0fb93a5c040545f01203bcbb08928365598ce110ed6a34779e8fb37985e"
+  },
+  "status": "COMPILED_HISTORICAL_WORLD_CLASS_AND_CONDITIONAL_DESIGN",
+  "task": "GL-W47-SCI01-CHANGE-01"
+}
