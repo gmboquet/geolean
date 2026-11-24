@@ -45,6 +45,71 @@ theorem empirical_cut_cannot_create_mathematical_authority
     transport.destinationAuthority ≠ .mathematical :=
   conservative.no_promotion empirical
 
+/-- The authority projection of a receipt for a selected conclusion. Premise
+identities are supplied by the checked proof or independently selected source. -/
+structure AuthorityReceipt where
+  conclusion : SourceIndex
+  authority : Authority
+  unconditionalPhysical : Bool
+  empiricalPremises : List SourceIndex
+  deriving DecidableEq
+
+def AuthorityReceipt.Valid (receipt : AuthorityReceipt) : Prop :=
+  (receipt.authority = .empirical → receipt.empiricalPremises ≠ []) ∧
+  (receipt.empiricalPremises ≠ [] →
+    receipt.authority ≠ .mathematical ∧ receipt.unconditionalPhysical = false)
+
+instance (receipt : AuthorityReceipt) : Decidable receipt.Valid := by
+  unfold AuthorityReceipt.Valid
+  infer_instance
+
+inductive AuthorityOperation where
+  | cut | cache | extension | sourceMigration
+
+/-- Cuts and extensions preserve empirical lineage on the selected conclusion.
+Cache reuse and source migration preserve the complete authority receipt. -/
+def AuthorityOperation.Admissible (operation : AuthorityOperation)
+    (source destination : AuthorityReceipt) : Prop :=
+  source.Valid ∧ destination.Valid ∧ source.conclusion = destination.conclusion ∧
+    match operation with
+    | .cut | .extension =>
+      source.empiricalPremises.all (fun premise => decide (premise ∈ destination.empiricalPremises)) = true
+    | .cache | .sourceMigration => source = destination
+
+instance (operation : AuthorityOperation) (source destination : AuthorityReceipt) :
+    Decidable (operation.Admissible source destination) := by
+  cases operation <;> unfold AuthorityOperation.Admissible <;> infer_instance
+
+def AuthorityOperation.check (operation : AuthorityOperation)
+    (source destination : AuthorityReceipt) : Bool :=
+  decide (operation.Admissible source destination)
+
+theorem AuthorityOperation.check_accepts {operation : AuthorityOperation} {source destination : AuthorityReceipt} :
+    operation.check source destination = true ↔ operation.Admissible source destination := by
+  simp [check]
+
+theorem AuthorityOperation.Admissible.retains_empirical_premise
+    {operation : AuthorityOperation} {source destination : AuthorityReceipt} {premise : SourceIndex}
+    (accepted : operation.Admissible source destination) (member : premise ∈ source.empiricalPremises) :
+    premise ∈ destination.empiricalPremises := by
+  cases operation <;> simp_all [Admissible, List.all_eq_true]
+
+/-- A path of admitted operations keeps each empirical premise and its restrictions,
+including when an intermediate receipt uses a review or operational authority label. -/
+theorem AuthorityOperation.path_retains_empirical_scope {source destination : AuthorityReceipt}
+    (path : Relation.ReflTransGen
+      (fun previous next => ∃ operation : AuthorityOperation, operation.Admissible previous next)
+      source destination)
+    (valid : source.Valid) {premise : SourceIndex} (member : premise ∈ source.empiricalPremises) :
+    premise ∈ destination.empiricalPremises ∧
+      destination.authority ≠ .mathematical ∧ destination.unconditionalPhysical = false := by
+  induction path with
+  | refl => exact ⟨member, valid.2 (List.ne_nil_of_mem member)⟩
+  | tail _ step retained =>
+    obtain ⟨_, accepted⟩ := step
+    have previous := accepted.retains_empirical_premise retained.1
+    exact ⟨previous, accepted.2.1.2 (List.ne_nil_of_mem previous)⟩
+
 inductive ProfileOrigin where
   | builtIn | independent
   deriving DecidableEq
@@ -378,6 +443,9 @@ theorem causal_point_is_identified {Value : Type*} (causal : ObservationalCausal
   causal.point
 
 #print axioms empirical_cut_cannot_create_mathematical_authority
+#print axioms AuthorityOperation.check_accepts
+#print axioms AuthorityOperation.Admissible.retains_empirical_premise
+#print axioms AuthorityOperation.path_retains_empirical_scope
 #print axioms profileOrigin_preserves_admission
 #print axioms ProfileAdmission.check_accepts
 #print axioms ProfileAdmission.check_preserves_origin
