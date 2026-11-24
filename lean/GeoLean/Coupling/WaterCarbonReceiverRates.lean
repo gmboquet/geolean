@@ -13,7 +13,7 @@ open GeoLean.Wire GeoLean.Wire.Fields
 
 abbrev Rates := List (String × ℚ)
 
-private def table? (bits : Nat) (value : Value) : Option Rates := do
+def table? (bits : Nat) (value : Value) : Option Rates := do
   let .object rows := value | none
   rows.mapM fun (cell, amount) => return (cell, ← rational? bits amount)
 
@@ -36,6 +36,7 @@ structure Registration where
   target : CellSupport
   functionalSupport : List CellSupport
   coefficients : Rates
+  weightedFunctionals : Option Value
 
 private def readSupport? (bits : Nat) (value : Value) : Option (List CellSupport) := do
   let .object rows := value | none
@@ -62,7 +63,7 @@ def decodeRegistration (inputBits arithmeticBits : Nat) (selected : Selection)
   let tolerance ← field? functional "maximum_absolute_error" >>= rational? inputBits
   guard (0 ≤ tolerance)
   return ⟨targetSupport, ← field? fields "functional_target_supports" >>= readSupport? arithmeticBits,
-    ← field? functional "coefficients" >>= table? inputBits⟩
+    ← field? functional "coefficients" >>= table? inputBits, field? fields "weighted_functionals"⟩
 
 structure Reference where
   support : List CellSupport

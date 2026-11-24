@@ -9,7 +9,7 @@ from .errors import require
 from .owned_kernel import check_owned_source
 from .water_carbon_donor_native import (
     DECLARATION as DONOR_DECLARATION, FIELD_FILE, METHODS as DONOR_METHODS,
-    SelectedDonorRates, donor_rate_inputs, render as render_donor, replay_files,
+    SelectedDonorRates, donor_rate_inputs, render as render_donor, replay_files as donor_files,
 )
 from .water_carbon_nominal_inputs import select_nominal_replay_inputs
 from .water_carbon_signed_inputs import _pin
@@ -40,7 +40,10 @@ class SelectedReceiverRates:
 
 def select_receiver_rate_inputs(inputs, *, budget):
     """Keep the exact receiver originals and the independent nominal reference."""
-    nominal = select_nominal_replay_inputs(inputs, budget=budget)
+    return receiver_rate_inputs(select_nominal_replay_inputs(inputs, budget=budget), budget=budget)
+
+
+def receiver_rate_inputs(nominal, *, budget):
     donor = donor_rate_inputs(nominal, budget=budget)
     projection = decode(nominal.projection, budget.limits)
     geometry = decode(donor.slabs.support.geometry, budget.limits)
@@ -64,6 +67,15 @@ def select_receiver_rate_inputs(inputs, *, budget):
     }
     return SelectedReceiverRates(donor, candidate_pin, len(candidate), candidate,
                                  registration, canonical(reference, budget.limits))
+
+
+def replay_files(selected):
+    return {
+        **donor_files(selected.donor),
+        CANDIDATE_FILE: selected.candidate,
+        REGISTRATION_FILE: selected.registration,
+        REFERENCE_FILE: selected.reference,
+    }
 
 
 def render(selected, budget):
@@ -103,12 +115,7 @@ end WaterCarbonReceiverRateInput
 def replay_receiver_rates(selected, installation, stage, *, budget):
     """Audit the staged receiver originals against the selected horizon."""
     stage = Path(stage)
-    staged = {
-        **replay_files(selected.donor),
-        CANDIDATE_FILE: selected.candidate,
-        REGISTRATION_FILE: selected.registration,
-        REFERENCE_FILE: selected.reference,
-    }
+    staged = replay_files(selected)
     require(sum(map(len, staged.values())) <= budget.limits.bytes, _CODE + "_BYTES")
     for name, raw in staged.items():
         parsed = decode(raw, budget.limits)
