@@ -65,5 +65,93 @@
       "publication_task": "W39-LANG03-PUBLISH-INPUTS",
       "required": "The candidate-selected original source and import files, exact edition and module locks, installed typed IR and source map identifying the ordered bindings, and the matching compiler request and trace limits."
     }
+  },
+  "source_binding_correspondence": {
+    "task": "GL-W39-LANG03-CHANGE-01",
+    "depends_on": [
+      "GL-W39-LANG03-SCOPE"
+    ],
+    "scope_revision": "fc1d6f33ef96deddbc457ab43129365cbe6eff0e",
+    "source": "lean/GeoLean/Language/V1/CompilerPipeline.lean",
+    "declaration": "GeoLean.Language.V1.CompilerPipeline.stagesAt_preserves_source_bindings",
+    "result": "Induction over successful stagesAt returned the original binding sequence and the exact exported extent of each lowered call. The cons step preserves the recursive byte offset across the binding and following newline and identifies the stop of the current binding using its final semicolon.",
+    "verification": {
+      "command": "LEAN_PATH=PRIVATE_OLEANS:PINNED_IMPORTS PINNED_LEAN -j 1 --tstack=65536 -M 24576 --root=lean -o PRIVATE_OLEANS/GeoLean/Language/V1/CompilerPipeline.olean lean/GeoLean/Language/V1/CompilerPipeline.lean",
+      "scope": "The selected module and all three owned transitive dependencies compiled from current sources in a private directory. The target and the existing sequence theorem passed the named axiom policy.",
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "compiler_flags": [
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "24576"
+      ],
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "local_modules": {
+        "GeoLean.Language.V1.CompilerCalls": {
+          "diagnostics": "sha256:602161897fb195b9a177a037cffa97cde2ec33237e8a9ea3cebb4352fe278f3c",
+          "object": "sha256:3fd2d3bf948c2441a1969057ae2094b757095c16be0dd360ffc0fa9987a15cff",
+          "source": "sha256:75edc34706192e9cd9c26400100e809b98038ae3d6421961daaeaa1e5a6cc832"
+        },
+        "GeoLean.Language.V1.CompilerLinked": {
+          "diagnostics": "sha256:2d8eec43c24288394d65c76f259336265f80e74f31d240e8463c6a831fb0d0cc",
+          "object": "sha256:2441b8e64af11488631587f8a00a7625dbfef6062a8767b01036d576b7263192",
+          "source": "sha256:4a1a8d2f8fcc6e6f758fbb2b8ee8cb94eabdf57db641a3ef508511477b2306cf"
+        },
+        "GeoLean.Language.V1.CompilerNative": {
+          "diagnostics": "sha256:e6c7370faecc91f1539d862a3d4c1d875d173f49689248e800af8ce6c69c6038",
+          "object": "sha256:e479e1518a04c79e534ebaca6e56a1458b60a4c9e337208dcdcba7856d0f526f",
+          "source": "sha256:9c2712a5161e30557975297b5f7ef55041cb310ea4f4b79e1f60dc077cd82f6f"
+        },
+        "GeoLean.Language.V1.CompilerPipeline": {
+          "diagnostics": "sha256:f61d6c9191eed307acf96e662e99e7ea9e483fef34fc0c4596c72c881b805dff",
+          "object": "sha256:ff07c33a17394f56bee9f5230deb111d70ea0036673c57d7a96fea17634411e2",
+          "source": "sha256:9b4dc5e6c8069c8c345dc27ad25b74e0d68fe91843481e9af122ab65ac9737c9"
+        }
+      },
+      "named_axiom_audit": {
+        "GeoLean.Language.V1.CompilerPipeline.sequence_preserves": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.CompilerPipeline.stagesAt_preserves_source_bindings": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "pinned_dependency_manifest_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "toolchain_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+      "exact_statement_check": {
+        "command": "LEAN_PATH=PRIVATE_OLEANS PINNED_LEAN -j 1 --tstack=65536 -M 24576 --root=PRIVATE -o PRIVATE/CheckPipelineBinding.olean PRIVATE/CheckPipelineBinding.lean",
+        "source_sha256": "sha256:c26c5db7cc13635227b984dff4319acc9c705110eb9c5e4db5f54d2f05b21900",
+        "object_sha256": "sha256:ba896147c1ff65aed7585701a057637e0c196bcac50557ebcb792cbe9e644600",
+        "diagnostics_sha256": "sha256:5e11a62b433a9206978aef4111a0476c2be4ad745dbff335c5721f08cd02be59",
+        "named_axiom_audit": {
+          "GeoLean.Language.V1.CompilerPipeline.stagesAt_preserves_source_bindings": {
+            "printed": true,
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true
+          }
+        }
+      }
+    },
+    "next": {
+      "task": "GL-W39-LANG03-FIXTURE-POSITIVE",
+      "file": "tests/lean/accept/PipelineSourceBindings.lean",
+      "subgoal": "Build an explicit typed echo declaration and the two source-ordered calls. Check the preselected 144 ASCII bytes against PipelineFile.bytes and check the admitted stages at [98,118) and [119,144)."
+    }
   }
 }
