@@ -1,0 +1,244 @@
+{
+  "compiled_fixture": {
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/RegisteredAllowanceNegative.olean\" tests/lean/accept/RegisteredAllowanceReplay.lean",
+    "compiled_object_sha256": "sha256:e7c3f3ddb7f9bd35a116d4aed76ff45256f79ec83f1eaa95a00c56430a2c1ced",
+    "diagnostics_sha256": "sha256:82e491c51086490ed1341fd26fabb8a294b62ac552de89b8d9fa2b3dd8936506",
+    "exit_code": 0,
+    "named_axioms": {
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.joint_radius_coverage": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.rejected_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceCriteria.Criteria.within_sound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Lineage.separate_evaluation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Prepared.same_adopted_scope": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Scored.decision_from_originals": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "GeoLean.Validation.RegisteredAllowanceOriginals.Scored.rejection_retained": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "preparation": "GL-W46-RSI02-CHANGE-10",
+    "source": "tests/lean/accept/RegisteredAllowanceReplay.lean",
+    "source_revision": "ccc54bb583ab37b533b3f93af4264ed8fb661ecf",
+    "source_sha256": "sha256:50b648d2321faaf7c36d4bbabbb0cb96e76e0b11e9474b2f3feddb68c1544dca",
+    "whole_fixture_refusal_guards_checked": 25
+  },
+  "depends_on": [
+    "GL-W46-RSI02-REPLAY-POSITIVE",
+    "GL-W46-RSI02-FIXTURE-NEGATIVE"
+  ],
+  "development_revision": "dd72fd3368829df5f340859700522119fd379499",
+  "environment_sha256": "sha256:ac3489764b2a2db313753004d0ce5c50b224e42c338c7a616ced82ee987b2889",
+  "format": "geolean-local-development-handoff/1",
+  "observed_runtime": {
+    "actual_checks": 25,
+    "command": "\"$LAKE\" env lean -j 1 --tstack=65536 -o \"$OUTPUT/RegisteredAllowanceNegativeRuntime.olean\" tests/lean/accept/RegisteredAllowanceNegativeRuntime.lean",
+    "compiled_object_sha256": "sha256:a383dec11f823e5c886a219bc9756fd9562dbc05355dc231a14d8fbe28ebc128",
+    "diagnostics_sha256": "sha256:0232b9e4711a3132a27e823ea07dffed1edb47b3e1e6bfc3710f4f935b74ae03",
+    "exit_code": 0,
+    "generation": {
+      "appended_source": "\n#eval intakeRefusal {originalRaw with adoption := revisedAdoption} == some (.adoption .originalMismatch)\n#eval intakeRefusal (selectAdoption originalRaw standardDeviation) == some (.adoption .adoptionRejected)\n#eval intakeRefusal (selectAdoption originalRaw negativeTolerance) == some (.adoption .negativeCriterion)\n#eval intakeRefusal invalidAdoptionClock == some (.adoption .chronologyRejected)\n#eval intakeRefusal {originalRaw with approved :=\n  {originalApproval with scope := {originalScope with unit := footprint.measured}}} == some (.adoption .approvalMismatch)\n#eval intakeRefusal {(selectAdoption originalRaw lateBasisAdoption) with basis := lateBasis} == some (.evidence .lateEvidence)\n#eval intakeRefusal {(selectAdoption originalRaw wrongBasisAdoption) with basis := wrongBasis} == some (.evidence .wrongCriteria)\n#eval intakeRefusal {originalRaw with evidence := [transfer, sensor, toleranceNote, thresholdNote]} ==\n  some (.evidence .backingMismatch)\n#eval intakeRefusal (selectAdoption revisedRaw foreignRisk) == some (.adoption .riskRejected)\n#eval intakeRefusal (selectAdoption revisedRaw duplicateMarginals) == some (.adoption .riskRejected)\n#eval intakeRefusal (selectPlan originalRaw latePlanAdoption latePlan) == some (.evaluation .latePlan)\n#eval intakeRefusal (selectPlan originalRaw overlapPlanAdoption overlapPlan) == some (.evaluation .groupRejected)\n#eval intakeRefusal (selectPlan originalRaw emptyPlanAdoption emptyPlan) == some (.evaluation .groupRejected)\n#eval intakeRefusal (selectPlan originalRaw duplicatePlanAdoption duplicatePlan) == some (.evaluation .groupRejected)\n#eval initialRevisionRefusal == some .unexpectedPredecessor\n#eval revisionRefusal (selectPlan revisedRaw reusedRevisionAdoption reusedRevisionPlan) == some .exposedGroup\n#eval revisionRefusal incorrectPredecessor == some .predecessorMismatch\n#eval permitRefusal (selection originalApproval originalForecast rejectedRelease 12 14) == some .releasedTooEarly\n#eval permitRefusal (selection originalApproval originalForecast originalForecast 12 16) == some .recordAlias\n#eval permitRefusal { (selection originalApproval originalForecast rejectedRelease 12 16) with\n  evaluation := revisedPlan.measured } == some .selectionMismatch\n#eval scoreRefusal wrongUnitForecast rejectedRelease == some .forecastMismatch\n#eval scoreRefusal originalForecast reversedRelease == some .releaseRejected\n#eval scoreRefusal originalForecast fitGroupRelease == some .releaseMismatch\n#eval scoreRefusal originalForecast lateMetadataRelease == some .releaseMismatch\n#eval staleReleaseRefusal == some .releaseMismatch\n\n",
+      "insert_before": "end GeoLean.RegisteredAllowanceFixture",
+      "source_sha256": "sha256:12bf3ef0ecdd0113c17e45da9877aba18297d34f570979e74dec3bf83d168af0"
+    },
+    "observed": {
+      "adoption_after_open": {
+        "checked_expression": "intakeRefusal invalidAdoptionClock == some (.adoption .chronologyRejected)",
+        "checked_expression_sha256": "sha256:3c0959bb028c9db2cb77b157ec7fe42d91779154a075c4c67f8fdc04ebbb86a9",
+        "native_failure": "(.adoption .chronologyRejected)"
+      },
+      "changed_approval_unit": {
+        "checked_expression": "intakeRefusal {originalRaw with approved :=\n  {originalApproval with scope := {originalScope with unit := footprint.measured}}} == some (.adoption .approvalMismatch)",
+        "checked_expression_sha256": "sha256:b8397eeed2c07a1dff0cf9e9dbfd85e1c563617b2bcceeee96f9a32675c602cb",
+        "native_failure": "(.adoption .approvalMismatch)"
+      },
+      "duplicate_holdout_group": {
+        "checked_expression": "intakeRefusal (selectPlan originalRaw duplicatePlanAdoption duplicatePlan) == some (.evaluation .groupRejected)",
+        "checked_expression_sha256": "sha256:c93600ffee8abe524c0f6dc557c102f1336ba96b1470d8a27652a39d2c3923ae",
+        "native_failure": "(.evaluation .groupRejected)"
+      },
+      "duplicate_risk_marginals": {
+        "checked_expression": "intakeRefusal (selectAdoption revisedRaw duplicateMarginals) == some (.adoption .riskRejected)",
+        "checked_expression_sha256": "sha256:48604b2e17c353747b1e7785269139e7c8d0d196e74f17092e4c7eac8476d474",
+        "native_failure": "(.adoption .riskRejected)"
+      },
+      "empty_holdout_plan": {
+        "checked_expression": "intakeRefusal (selectPlan originalRaw emptyPlanAdoption emptyPlan) == some (.evaluation .groupRejected)",
+        "checked_expression_sha256": "sha256:184145de100bbc76fe4d4d50808d4d56ba4fb91dd3d2b840ff1cdfd15864ca3b",
+        "native_failure": "(.evaluation .groupRejected)"
+      },
+      "fitting_group_in_release": {
+        "checked_expression": "scoreRefusal originalForecast fitGroupRelease == some .releaseMismatch",
+        "checked_expression_sha256": "sha256:026882668753d03da3bb4ec88164e85ffeb84c8e08ef45d5d366b4bf717fcc08",
+        "native_failure": ".releaseMismatch"
+      },
+      "fitting_holdout_overlap": {
+        "checked_expression": "intakeRefusal (selectPlan originalRaw overlapPlanAdoption overlapPlan) == some (.evaluation .groupRejected)",
+        "checked_expression_sha256": "sha256:7ea32c403dcb4219cefe5a7c94c11e433ced7e31f78139c4d265c31e448635e4",
+        "native_failure": "(.evaluation .groupRejected)"
+      },
+      "forecast_release_alias": {
+        "checked_expression": "permitRefusal (selection originalApproval originalForecast originalForecast 12 16) == some .recordAlias",
+        "checked_expression_sha256": "sha256:256d9f488fa1c3a2b5d941042dcccb246496d6758914b4d043f73122e6fd6fa7",
+        "native_failure": ".recordAlias"
+      },
+      "forecast_unit_mismatch": {
+        "checked_expression": "scoreRefusal wrongUnitForecast rejectedRelease == some .forecastMismatch",
+        "checked_expression_sha256": "sha256:4780b28df569ff69a3228f303e14ec84a1c99465c892d79fd5d37590d8f0ea23",
+        "native_failure": ".forecastMismatch"
+      },
+      "foreign_joint_law": {
+        "checked_expression": "intakeRefusal (selectAdoption revisedRaw foreignRisk) == some (.adoption .riskRejected)",
+        "checked_expression_sha256": "sha256:edbfa98b9e3d1e3bb0ba0179eac3bf7dc470873c41bf8d28f024596eb858383a",
+        "native_failure": "(.adoption .riskRejected)"
+      },
+      "late_basis": {
+        "checked_expression": "intakeRefusal {(selectAdoption originalRaw lateBasisAdoption) with basis := lateBasis} == some (.evidence .lateEvidence)",
+        "checked_expression_sha256": "sha256:88c38f0b80bc49bec5054d60488bc4e187a6aad32ecb4cfd3fc895a17c80786e",
+        "native_failure": "(.evidence .lateEvidence)"
+      },
+      "late_evaluation_plan": {
+        "checked_expression": "intakeRefusal (selectPlan originalRaw latePlanAdoption latePlan) == some (.evaluation .latePlan)",
+        "checked_expression_sha256": "sha256:3d6bb08e708b912eebefb2ea159d4cdf22f59361a4856dfdde49f73d103ba617",
+        "native_failure": "(.evaluation .latePlan)"
+      },
+      "negative_tolerance": {
+        "checked_expression": "intakeRefusal (selectAdoption originalRaw negativeTolerance) == some (.adoption .negativeCriterion)",
+        "checked_expression_sha256": "sha256:f692d9a1b8dd6292e7281c1fccd5b55e33d72781270a1cb1cfde14e8bbb0a0f1",
+        "native_failure": "(.adoption .negativeCriterion)"
+      },
+      "original_release_under_revision": {
+        "checked_expression": "staleReleaseRefusal == some .releaseMismatch",
+        "checked_expression_sha256": "sha256:657086af819164cb8880c41746bcd36e78b4c6b4234dfa8ffc485797247049b7",
+        "native_failure": ".releaseMismatch"
+      },
+      "previously_exposed_revision_group": {
+        "checked_expression": "revisionRefusal (selectPlan revisedRaw reusedRevisionAdoption reusedRevisionPlan) == some .exposedGroup",
+        "checked_expression_sha256": "sha256:c58d31edb83d2f34b7b3a32927934b46f59bf673ff75589253bef0996e825d61",
+        "native_failure": ".exposedGroup"
+      },
+      "release_time_metadata_mismatch": {
+        "checked_expression": "scoreRefusal originalForecast lateMetadataRelease == some .releaseMismatch",
+        "checked_expression_sha256": "sha256:1e638571ffdf10cc84c35814474950cd1dbf0cc352bf5985f0c96b42f624384f",
+        "native_failure": ".releaseMismatch"
+      },
+      "release_too_early": {
+        "checked_expression": "permitRefusal (selection originalApproval originalForecast rejectedRelease 12 14) == some .releasedTooEarly",
+        "checked_expression_sha256": "sha256:8fd22acc8639ac0676125021093f857377b16b28024c9afb1bc6baea5867acd8",
+        "native_failure": ".releasedTooEarly"
+      },
+      "reversed_observation_band": {
+        "checked_expression": "scoreRefusal originalForecast reversedRelease == some .releaseRejected",
+        "checked_expression_sha256": "sha256:ed88025b88468c9e2b06375e1c0e7eb1cc107a6bd3a8865072a87180b55a6fd9",
+        "native_failure": ".releaseRejected"
+      },
+      "selected_evaluation_mismatch": {
+        "checked_expression": "permitRefusal { (selection originalApproval originalForecast rejectedRelease 12 16) with\n  evaluation := revisedPlan.measured } == some .selectionMismatch",
+        "checked_expression_sha256": "sha256:428f8b60cac07cf39d45b1ca24570785cd62efc9f817d4ea99b2429f80074f58",
+        "native_failure": ".selectionMismatch"
+      },
+      "stale_frozen_adoption": {
+        "checked_expression": "intakeRefusal {originalRaw with adoption := revisedAdoption} == some (.adoption .originalMismatch)",
+        "checked_expression_sha256": "sha256:c59641d0ba7efd3762e682d9928c71c400f6ba54aa0afad1db022f66019aa485",
+        "native_failure": "(.adoption .originalMismatch)"
+      },
+      "switched_warrant_backings": {
+        "checked_expression": "intakeRefusal {originalRaw with evidence := [transfer, sensor, toleranceNote, thresholdNote]} ==\n  some (.evidence .backingMismatch)",
+        "checked_expression_sha256": "sha256:99915b115c5432fb7f3750ffe2fe06bbc380115a736cf928bbc1719c68028918",
+        "native_failure": "(.evidence .backingMismatch)"
+      },
+      "unexpected_initial_predecessor": {
+        "checked_expression": "initialRevisionRefusal == some .unexpectedPredecessor",
+        "checked_expression_sha256": "sha256:1c50187176def1a80d99fbaca1aa5c2d5bed3f3aed7f929cfc1f4d747c45f0bd",
+        "native_failure": ".unexpectedPredecessor"
+      },
+      "unsupported_standard_deviation": {
+        "checked_expression": "intakeRefusal (selectAdoption originalRaw standardDeviation) == some (.adoption .adoptionRejected)",
+        "checked_expression_sha256": "sha256:65927db7d1f3e0622ae283cf606842fb02a09802f1c8732db262dbc9142d5949",
+        "native_failure": "(.adoption .adoptionRejected)"
+      },
+      "wrong_criterion_basis": {
+        "checked_expression": "intakeRefusal {(selectAdoption originalRaw wrongBasisAdoption) with basis := wrongBasis} == some (.evidence .wrongCriteria)",
+        "checked_expression_sha256": "sha256:afb09cebfe175500029f23c0028ec2956efd6233d9e3a6e4796414f1c8af40bc",
+        "native_failure": "(.evidence .wrongCriteria)"
+      },
+      "wrong_previous_adoption": {
+        "checked_expression": "revisionRefusal incorrectPredecessor == some .predecessorMismatch",
+        "checked_expression_sha256": "sha256:26095d73f51f2d88a62a368249e414fd8658ccd7a39c2ad28970cdd56fbd22a8",
+        "native_failure": ".predecessorMismatch"
+      }
+    }
+  },
+  "positive_replay": {
+    "path": "release/formal-handoffs/GL-W46-RSI02/local-registered-validation-allowances-replay-positive.json",
+    "revision": "60c139a7dce816c838181142657da5992d20431b",
+    "sha256": "sha256:73f19f19d3c9cc62440df00bea99ecdc57f296933c86c89dae6785d5cc9b3f53",
+    "task": "GL-W46-RSI02-REPLAY-POSITIVE"
+  },
+  "ready": {
+    "path": "release/formal-handoffs/GL-W46-RSI02/local-registered-validation-allowances-ready.json",
+    "revision": "bbaa3b98645a7023ef6f96f2a8daf3a9f2c07eba",
+    "sha256": "sha256:450bd7b4449c48f3155aa08f604d761d5927d655bdc638210c695cf3edbaa217",
+    "task": "GL-W46-RSI02-READY"
+  },
+  "remaining": [
+    "Original signed pre-outcome allowance adoption in the exact physical units, candidate and support.",
+    "Independently selected real measurement and structural witnesses, and any genuinely adopted probability law and risk.",
+    "Fresh independently adopted evaluation if a validation criterion is revised.",
+    "Candidate-bound external receiver input, or a named absence of adopted field and release originals."
+  ],
+  "status": "COMPLETE_SCOPED_NEGATIVE_REPLAY",
+  "task": "GL-W46-RSI02-REPLAY-NEGATIVE"
+}
