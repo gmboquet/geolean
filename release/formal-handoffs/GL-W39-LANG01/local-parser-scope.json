@@ -58,5 +58,104 @@
       "publication_task": "W39-LANG01-PUBLISH-INPUTS",
       "required": "The independently selected original scientist-authored program bytes, their candidate host AST and source spans, and the edition, imported-module version and parser limit selections for that exact request. Check the supplied originals and upstream compatibility before candidate replay."
     }
+  },
+  "local_result_admission": {
+    "task": "GL-W39-LANG01-CHANGE-01",
+    "depends_on": [
+      "GL-W39-LANG01-SCOPE"
+    ],
+    "scope_revision": "8a818a40c57fbf05f07647aea241cd811dfe049b",
+    "source": "lean/GeoLean/Language/V1/ParserSoundness.lean",
+    "actual_result": "Lean accepted the exact returned-module theorem and the existing existential projection theorem. Both use the same checked parser and recognize the same inputs as before.",
+    "verification": {
+      "command": "LEAN_PATH=PRIVATE_OLEANS:PINNED_IMPORTS PINNED_LEAN -j 1 --tstack=65536 -M 24576 --root=lean -o PRIVATE_OLEANS/GeoLean/Language/V1/ParserSoundness.olean lean/GeoLean/Language/V1/ParserSoundness.lean",
+      "scope": "The target and all eight GeoLean dependencies were compiled from current sources into a private directory. Third-party imports and the Lean executable came from the pinned local Darwin arm64 bundle. The three axiom reports are from the target module.",
+      "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+      "compiler_flags": [
+        "-j",
+        "1",
+        "--tstack=65536",
+        "-M",
+        "24576"
+      ],
+      "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "local_modules": {
+        "GeoLean.Language.V1.Parser": {
+          "diagnostics": "sha256:b52eeaacfd145d6b42e6928e7d2f7b15e5039f964170be30023566af80888abf",
+          "object": "sha256:f443e40f3430cca0897c44218a943f270e84368d9bad4773447a762742c65d9c",
+          "source": "sha256:1f59356e317dbdbcd7d97d312fdfefc7dd3939a8192a5a709565dfe4289b2022"
+        },
+        "GeoLean.Language.V1.ParserSoundness": {
+          "diagnostics": "sha256:6ebb315209f09f2a2202056a31d4d826d6287816fba9e9c25c69292347249843",
+          "object": "sha256:db9218a7ce19897948e74c7d473c4032c88b6f165fa3a0176c66462bc78a1b00",
+          "source": "sha256:376cfe77aa38ffc0166d6695227a62e75fb07fc5852458923c4f0fc9ca7f651d"
+        },
+        "GeoLean.Wire.FormalGrammar": {
+          "diagnostics": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "object": "sha256:7619d0d8e2fa0b618c94d2bf93c47fa738d1db5063369b4391455b1bddb35629",
+          "source": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53"
+        },
+        "GeoLean.Wire.GrammarLemmas": {
+          "diagnostics": "sha256:5a526253df3ffc39d8e4165635c6722e766d403a756bc1e4c2d068b12b4d5e63",
+          "object": "sha256:a49471f989fdcc9c5389d9624b56bf23f5df2bd4047224436f6520d8459c97fd",
+          "source": "sha256:e9173e17e92183dbbc81031bc70c848267e526dcf8ced2c76baab1a815745c36"
+        },
+        "GeoLean.Wire.ParserSoundness": {
+          "diagnostics": "sha256:bbcfdf09a3ddf68be14df6f40a3ed7dc1f61221c949896f3a8dbe5c1726896af",
+          "object": "sha256:0042d7be62961aa2df197d27a8867ed10cb2a3627e1debb20b9f1c7b185fd30b",
+          "source": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a"
+        },
+        "GeoLean.Wire.RationalText": {
+          "diagnostics": "sha256:0125346284f2bacc86e59f6d7de9b2001ad8b2c6f2a516ab2c6096083e4dd25e",
+          "object": "sha256:570601f655bf07fbba7446404e300a35e4dbbb773d735dbbf7dc689967c0308b",
+          "source": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb"
+        },
+        "GeoLean.Wire.RecursiveSoundness": {
+          "diagnostics": "sha256:0575c91e69fd3fa71cc034e5978e6e01cfc8642924ae0a54e1b950ba17965a3b",
+          "object": "sha256:43486a68e772adefeba246e325c3b40c3b304dd863e60b6e2de2382fba558ffd",
+          "source": "sha256:e05ebf11efdfbfd51bdf07fac358fa311288d4619b3c00bfa28db8d737f83640"
+        },
+        "GeoLean.Wire.ResourceSoundness": {
+          "diagnostics": "sha256:ee336a9fe556c3010134b49e301186457ea3188a2d73321a3913c2ec04abed75",
+          "object": "sha256:4783e87b9325f31d49a5d0340feabec1dd766da144aed14e6409a52d0be09cda",
+          "source": "sha256:87cf14d25a194981720655267636287ec0f769b6e6d0aa4ce351d5d4bb445c72"
+        },
+        "GeoLean.Wire.StrictJson": {
+          "diagnostics": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "object": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58",
+          "source": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43"
+        }
+      },
+      "named_axiom_audit": {
+        "GeoLean.Language.V1.Parser.hostView_sound": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.Parser.parseBytes_sound": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Language.V1.Parser.parseHostBytes_result_sound": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "pinned_dependency_manifest_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+      "toolchain_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437"
+    },
+    "next": {
+      "task": "GL-W39-LANG01-FIXTURE-POSITIVE",
+      "file": "tests/lean/accept/OriginalParserResult.lean",
+      "subgoal": "Construct an independent HostModule for a fixed language 1.0 module containing CRLF, a UTF-8 comment and a grouped let expression. Derive the public declaration and expression spans by counting original bytes. Check that the returned native result projects to that exact HostModule and satisfies Admissible for the original byte list."
+    }
   }
 }
