@@ -1,0 +1,88 @@
+{
+  "candidate_revision": "570524f29111f2e9ac894c61bc9f2c2c2d623852",
+  "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/PilotEndpointCompensationNegative.olean tests/lean/accept/PilotEndpointCompensationNegative.lean",
+  "depends_on": [
+    "GL-W44-PIL01-REPLAY-POSITIVE",
+    "GL-W44-PIL01-FIXTURE-NEGATIVE"
+  ],
+  "diagnostics_sha256": "sha256:f9fc4fbbe6ea3fa98a0faf64984ff7789dbf50d006472d62201ef88cc5bdcd55",
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "exit_code": 0,
+  "fixture": {
+    "bytes": 1612,
+    "path": "tests/lean/accept/PilotEndpointCompensationNegative.lean",
+    "sha256": "sha256:5faf82a101ab78f0d9f37e216c071edcf7b7667bcf07c6299a08a290a7ef4be5"
+  },
+  "format": "geolean-pilot-endpoint-negative-replay/1",
+  "named_audits": {
+    "GeoLean.PilotEndpointCompensationNegativeFixture.unresolved_endpoint_excludes_portfolio_pass": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passed": true,
+      "printed": true
+    }
+  },
+  "negative_fixture": {
+    "bytes": 2264,
+    "path": "release/formal-handoffs/GL-W44-PIL01/local-negative-fixture.json",
+    "sha256": "sha256:908fd37c53c926303b8ca9f221cd928d9171b2283dd1b0611f5a9e95bd081dc2"
+  },
+  "object_sha256": "sha256:40d386913211aab524c9472b75823bf7229e1c58f040fe6c102df38fff874ab6",
+  "observed": {
+    "changed_report_refusal": "PilotEndpointSource.Failure.decisionMismatch",
+    "executable_guards": 2,
+    "original_admitted": true,
+    "proof": "The compiled certificate theorem derives a pass for every registered endpoint from an overall pass. A retained unresolved endpoint rules out that overall claim. The exact interim toxin endpoint stays unresolved and the changed report fails the overall decision check."
+  },
+  "positive_replay": {
+    "bytes": 13440,
+    "path": "release/formal-handoffs/GL-W44-PIL01/local-positive-replay.json",
+    "sha256": "sha256:ddb7032cfb92308ede1f2b9f7ceac16f5c4d5c3c180f0313486c0077e98b7643"
+  },
+  "report_pair": {
+    "changed_report": {
+      "bytes": 14212,
+      "path": "tests/fixtures/pilot_endpoint_risk/bloom-interim-report-promoted.json",
+      "sha256": "sha256:e71d41555ee821b5a7caa188cca12198bc73b464d2c87343d812222afc8788e3"
+    },
+    "field_change": {
+      "original": "open",
+      "path": "/overall",
+      "replacement": "pass"
+    },
+    "original_report": {
+      "bytes": 14212,
+      "path": "tests/fixtures/pilot_endpoint_risk/bloom-interim-report.json",
+      "sha256": "sha256:f6c3cd249d3d25ca1bbcc68e4a76cd3f72661f5a39f0eeecf36114b9be5d43c7"
+    },
+    "request_after": {
+      "bytes": 13079,
+      "path": "tests/fixtures/pilot_endpoint_risk/bloom-interim-request.json",
+      "sha256": "sha256:d92c9d34cbba248292c011f6eb89e390bf86e9e22894e19efa3ac46c9646a218"
+    },
+    "request_before": {
+      "bytes": 13079,
+      "path": "tests/fixtures/pilot_endpoint_risk/bloom-interim-request.json",
+      "sha256": "sha256:d92c9d34cbba248292c011f6eb89e390bf86e9e22894e19efa3ac46c9646a218"
+    }
+  },
+  "same_imports": {
+    "external_bundle_matches": 3236,
+    "external_count": 3236,
+    "external_inventory_sha256": "sha256:5ea0094392b9b4cbe5560cc1023cec1490e6ab1139bbe663f4e67625d69c810a",
+    "owned_count": 53,
+    "owned_inventory_sha256": "sha256:004815708be060397ac8e44d7b0a2f6c10cdb18acb3bef4339e58a668f9538d5",
+    "owned_rebuilt_count": 7
+  },
+  "task": "GL-W44-PIL01-REPLAY-NEGATIVE"
+}
