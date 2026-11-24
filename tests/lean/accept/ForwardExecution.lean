@@ -172,6 +172,21 @@ theorem requested_continuous_coverage :
   norm_num [claim] at bound ⊢
   exact bound
 
+theorem requested_continuous_failure_bound :
+    Meaning source request lawBytes pushBytes {} 256 sourcePin lawPin pushPin ∧
+    UniformUnit.law.real ((stages 6) ⁻¹' (Icc (-(3 / 5 : ℝ)) (3 / 5))ᶜ) ≤ 3 / 10 := by
+  obtain ⟨certificate, _, matched⟩ := Option.map_eq_some_iff.mp originals_replayed
+  have packet_matches : certificate.packet = packet := congrArg Prod.fst matched
+  have claim_matches : certificate.claim = claim := congrArg Prod.snd matched
+  have applies : ∃ law input, Application certificate.packet UniformUnit.law law input stages bad := by
+    rw [packet_matches]
+    exact ⟨declaredLaw, sourceInput, application⟩
+  obtain ⟨law, input, checked⟩ := applies
+  obtain ⟨meaning, risk⟩ := original_execution_failure_bound certificate UniformUnit.law checked
+  have bound := risk.bound
+  rw [claim_matches] at bound
+  exact ⟨meaning, by simpa only [claim, Rat.cast_div, Rat.cast_ofNat] using bound⟩
+
 theorem product_coverage_overstates_the_result :
     (UniformUnit.law.map (stages 6)).real (Icc (-(3 / 5 : ℝ)) (3 / 5)) <
     (1 - 1 / 5) * (1 - 1 / 10) := by
@@ -184,6 +199,7 @@ theorem product_coverage_overstates_the_result :
 #print axioms omitted_error_expansion_refused
 #print axioms exact_continuous_coverage
 #print axioms requested_continuous_coverage
+#print axioms requested_continuous_failure_bound
 #print axioms product_coverage_overstates_the_result
 
 end ForwardExecutionFixture
