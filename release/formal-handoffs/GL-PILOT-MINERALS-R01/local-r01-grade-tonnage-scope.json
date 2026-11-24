@@ -1,0 +1,35 @@
+{
+  "admitted_premises": [
+    "Original spatial footprint, interval endpoints, tonnes-per-cubic-metre density, and physical assay correspondence are supplied by the domain owner.",
+    "The independent grade enclosure represents the whole selected block. Any actual simultaneous grade choice satisfying the original enclosures is covered."
+  ],
+  "case_registration": {
+    "revision": "51274a03983f88b11254809a3ab0818d6a668778",
+    "source": {
+      "bytes": 34150,
+      "path": "scicert/evidence/pilot_cases.py",
+      "sha256": "sha256:f950d0e7f56ceb2301b52f39fc51d464a54d2790e3158d609444dad8d9cd0020"
+    },
+    "targets": [
+      "grade_tonnage",
+      "mass_work_balance"
+    ]
+  },
+  "format": "geolean-minerals-r01-grade-tonnage-scope/1",
+  "plan": {
+    "bytes": 13128,
+    "path": "docs/work-plan/pilots.md",
+    "revision": "003a478294c35ca5f45a9bdf0abcfaaa72c7d75b",
+    "sha256": "sha256:9366898950402ac0c00c233e25f2c33b5fabcaec67e594d29bbd5a74075adb6f"
+  },
+  "regime": "heterogeneous_grade_geometry_and_sample_support",
+  "remaining": [
+    "Signed R01 candidate proof request, adopted actual physical assay/grade and spatial support, and independent field evidence remain absent from the pinned endpoint registry.",
+    "Full orebody geometry, field representativeness and mass/work balance beyond the selected mass integral, plus compatible W38/W48/W51 releases, remain open."
+  ],
+  "selected_declaration": "GeoLean.Minerals.R01.GradeTonnage.checkedGradeTonnage",
+  "selected_input_contract": "geolean-minerals-r01-grade-tonnage/1, prospective exact typed local profile",
+  "selected_obligation": "For one registered footprint with disjoint depth intervals, check exact matching whole-block assay supports, positive geometry and density, and closed grade intervals in mass fraction. Use area \u00d7 interval length \u00d7 density for rock tonnes and derive deterministic ore-tonnage and contained-metal bounds at the same inclusive cutoff.",
+  "source": "lean/GeoLean/Minerals/R01/GradeTonnage.lean",
+  "task": "GL-PILOT-MINERALS-R01-SCOPE"
+}
