@@ -1,0 +1,22 @@
+name = "geolean"
+version = "0.1.0"
+defaultTargets = ["GeoLean", "GeoLeanExamples"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+
+[[lean_lib]]
+name = "GeoLean"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "GeoLeanExamples"
+srcDir = "lean"
+
+[[lean_exe]]
+name = "geoleancache"
+root = "GeoLeanCache"
+srcDir = "lean"
