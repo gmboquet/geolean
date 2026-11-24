@@ -1,0 +1,426 @@
+{
+  "candidate": "f5048f1d0dda4349c9dc27754915630589deb9c1",
+  "command_sequence": {
+    "audit": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "lean/GeoLean/Minerals/R03/DirectedDrainageResponse.lean"
+    ],
+    "build": [
+      "lake",
+      "build",
+      "+GeoLean.Minerals.R03.DirectedDrainageResponse"
+    ],
+    "negative": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "PRIVATE_OUT/Rejected.olean",
+      "release/formal-handoffs/GL-PILOT-MINERALS-R03/fixtures/RejectPumpingForDrainage.lean"
+    ],
+    "positive": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "--tstack=65536",
+      "-o",
+      "PRIVATE_LIB/GeoLean/Minerals/R03/DirectedDrainageResponseFixture.olean",
+      "release/formal-handoffs/GL-PILOT-MINERALS-R03/fixtures/DirectedDrainageResponseFixture.lean"
+    ]
+  },
+  "compiler_environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "compiled_geolean_imports": {
+      "GeoLean.Minerals.R03.DirectedDrainageResponse": {
+        "object_sha256": "sha256:0d109a69e278654489e9d74b80dcd0bfc35e090d19d6cba5c279aafedd99e0d7",
+        "source": "lean/GeoLean/Minerals/R03/DirectedDrainageResponse.lean",
+        "source_sha256": "sha256:01f67392b52f60b6e3cbc8e0bab31f39fd265abd06731fce94774cbaef4042b6"
+      },
+      "GeoLean.Wire.CanonicalCompleteness": {
+        "object_sha256": "sha256:c5846499005ac65d8e70648455da35a77eec3932f3eff17359c38fea68316212",
+        "source": "lean/GeoLean/Wire/CanonicalCompleteness.lean",
+        "source_sha256": "sha256:776c173eecc145569b001d48054d20ebcc0ebeeb6451e9b86e2bbaffed7f8513"
+      },
+      "GeoLean.Wire.CanonicalEncoding": {
+        "object_sha256": "sha256:f73f45c26696cc9adf668b23a9f571f4ae75444c398206db67859608de7bb257",
+        "source": "lean/GeoLean/Wire/CanonicalEncoding.lean",
+        "source_sha256": "sha256:67bab50314a6b46ee6a6ccb39a4bbd1c0ae55e841c630bb9092ab21c4e451817"
+      },
+      "GeoLean.Wire.CanonicalRuntime": {
+        "object_sha256": "sha256:462d31afcc2ac4e0ece54feccc1591dd0d64334e852f5092104a85c6e991f77e",
+        "source": "lean/GeoLean/Wire/CanonicalRuntime.lean",
+        "source_sha256": "sha256:c237b397807fd32ed97a5c58e7bca810c6e82cc13f945088ce85a96d7b3e0588"
+      },
+      "GeoLean.Wire.CanonicalSort": {
+        "object_sha256": "sha256:7cf4296a1c65ad97001141173afbc103268598df7eceffaffa740bbf37276f35",
+        "source": "lean/GeoLean/Wire/CanonicalSort.lean",
+        "source_sha256": "sha256:7fb1e2e9ef8658eb772d41cbd4c40f10822e7389015a738d8c509314ccabcd38"
+      },
+      "GeoLean.Wire.CanonicalValue": {
+        "object_sha256": "sha256:221d9cdd812ed346744977e0471ba8ed47249fe40beb2a2884d9e540d4a9aa58",
+        "source": "lean/GeoLean/Wire/CanonicalValue.lean",
+        "source_sha256": "sha256:923759ba1930d84dadce236c9ffc281b16008425ae09dc30f1f3ea73f20f44ba"
+      },
+      "GeoLean.Wire.CompletenessSupport": {
+        "object_sha256": "sha256:55206c32d5a0e5ea803c050d0b0f07e709c8121045bd3290ebac3fa4a4c5ed4f",
+        "source": "lean/GeoLean/Wire/CompletenessSupport.lean",
+        "source_sha256": "sha256:81304a16682acc61fb9a5c86af967a2bd8554ba2dabe72c01fb9f73731d5aee2"
+      },
+      "GeoLean.Wire.ContainerCompleteness": {
+        "object_sha256": "sha256:1431ce177384a4dc38027cea6e466a8cfd1054b5089dbf0f923b0244e2e76864",
+        "source": "lean/GeoLean/Wire/ContainerCompleteness.lean",
+        "source_sha256": "sha256:b6028a423d61ba242e6a05d6c64b30a757f112faed977223cbb9b09394dc6b65"
+      },
+      "GeoLean.Wire.DecimalGeneration": {
+        "object_sha256": "sha256:652706a4a77a7e1c0a20d935ec3dde2661bfc118a0133de18e93350d115ee57e",
+        "source": "lean/GeoLean/Wire/DecimalGeneration.lean",
+        "source_sha256": "sha256:0e877fbb1add6fcc703513b60b2cff31d3801f049ee97bfd153bb051f7013747"
+      },
+      "GeoLean.Wire.Fields": {
+        "object_sha256": "sha256:806729866dab32a3e276e888e16188fb3e287745fa03002f440c0d4ab48a1ee9",
+        "source": "lean/GeoLean/Wire/Fields.lean",
+        "source_sha256": "sha256:92bab96942e8a23d86c12b554a1c41abd14587e623439e603ef70c76c31c3ea3"
+      },
+      "GeoLean.Wire.FormalGrammar": {
+        "object_sha256": "sha256:7619d0d8e2fa0b618c94d2bf93c47fa738d1db5063369b4391455b1bddb35629",
+        "source": "lean/GeoLean/Wire/FormalGrammar.lean",
+        "source_sha256": "sha256:18928fc3570d2c5fb8b3891c58bbd6643d3660dd6dbd6211dbfccdd0121dfc53"
+      },
+      "GeoLean.Wire.GrammarAscii": {
+        "object_sha256": "sha256:2b29fd6decc3587c2c635363b0423a668d34cab183d359ceabde9bdbced111e2",
+        "source": "lean/GeoLean/Wire/GrammarAscii.lean",
+        "source_sha256": "sha256:fb52f09aa739646afab52faef6a02d72c4c4a5bf420a49be0174b7906ed4d32b"
+      },
+      "GeoLean.Wire.GrammarCompleteness": {
+        "object_sha256": "sha256:7e983e2036b328ce31dd265e81e75ccda163fe46b9ea7aae5cf698b615c63992",
+        "source": "lean/GeoLean/Wire/GrammarCompleteness.lean",
+        "source_sha256": "sha256:e9a0e95cedd33ba38b02c961bb71c783b69672cff57ef94a463fb9064607f2d5"
+      },
+      "GeoLean.Wire.GrammarLemmas": {
+        "object_sha256": "sha256:a49471f989fdcc9c5389d9624b56bf23f5df2bd4047224436f6520d8459c97fd",
+        "source": "lean/GeoLean/Wire/GrammarLemmas.lean",
+        "source_sha256": "sha256:e9173e17e92183dbbc81031bc70c848267e526dcf8ced2c76baab1a815745c36"
+      },
+      "GeoLean.Wire.Graph.EnvelopeTypes": {
+        "object_sha256": "sha256:324f14f85156250a38ba172e0378646e5b496e42240381826271e93213c1b038",
+        "source": "lean/GeoLean/Wire/Graph/EnvelopeTypes.lean",
+        "source_sha256": "sha256:b2933e0e39fad5524eb48f0b231241e80434cf30b4c23bef0992fe862afec9de"
+      },
+      "GeoLean.Wire.LexicalCompleteness": {
+        "object_sha256": "sha256:74ef1faae8fc95ea98d265c4e92cfd01e347ab1d984fc709ad06db8c96a909d2",
+        "source": "lean/GeoLean/Wire/LexicalCompleteness.lean",
+        "source_sha256": "sha256:27a0b9bb52a4c0735503914ec2268434031bc62cac6585a434548a3650f9c50d"
+      },
+      "GeoLean.Wire.NormalizationResources": {
+        "object_sha256": "sha256:077b0dd43cecadac7cd1bb35b1c99f6e685e1b9ef2a4ba10cc5e50dafbb9b019",
+        "source": "lean/GeoLean/Wire/NormalizationResources.lean",
+        "source_sha256": "sha256:74e78c13272a026583b2559b5ce2d2a8e6677bd8b6a8bd1f23be40f0c8855364"
+      },
+      "GeoLean.Wire.ParserSoundness": {
+        "object_sha256": "sha256:0042d7be62961aa2df197d27a8867ed10cb2a3627e1debb20b9f1c7b185fd30b",
+        "source": "lean/GeoLean/Wire/ParserSoundness.lean",
+        "source_sha256": "sha256:3478d8169b40746f7df795ad3e3bbcfbb503134e9cd7007964c919b4b18f0c6a"
+      },
+      "GeoLean.Wire.RationalText": {
+        "object_sha256": "sha256:570601f655bf07fbba7446404e300a35e4dbbb773d735dbbf7dc689967c0308b",
+        "source": "lean/GeoLean/Wire/RationalText.lean",
+        "source_sha256": "sha256:8f298847616c816de1c5ce752886afa286c0473bc98e1580ffcb3b398b8996bb"
+      },
+      "GeoLean.Wire.RecursiveSoundness": {
+        "object_sha256": "sha256:43486a68e772adefeba246e325c3b40c3b304dd863e60b6e2de2382fba558ffd",
+        "source": "lean/GeoLean/Wire/RecursiveSoundness.lean",
+        "source_sha256": "sha256:e05ebf11efdfbfd51bdf07fac358fa311288d4619b3c00bfa28db8d737f83640"
+      },
+      "GeoLean.Wire.RenderingGrammar": {
+        "object_sha256": "sha256:cbebd3a92191ad03dce4ff4716d3a3f111f933caca4e91eecbf1f62aa6d19855",
+        "source": "lean/GeoLean/Wire/RenderingGrammar.lean",
+        "source_sha256": "sha256:68084efb54e20fad8dcacdf0aa797900195261abee27021e5561372bbf5d3e61"
+      },
+      "GeoLean.Wire.RenderingSize": {
+        "object_sha256": "sha256:327a7eff8d882d6294f9609c1395adaaa4c4f76f4b88a985ef3bfc48d271cea6",
+        "source": "lean/GeoLean/Wire/RenderingSize.lean",
+        "source_sha256": "sha256:c7fe064daa2358808b176beb6260f48294d43f6c29c9d0e3a3d8719d16ed1c49"
+      },
+      "GeoLean.Wire.ResourceSoundness": {
+        "object_sha256": "sha256:4783e87b9325f31d49a5d0340feabec1dd766da144aed14e6409a52d0be09cda",
+        "source": "lean/GeoLean/Wire/ResourceSoundness.lean",
+        "source_sha256": "sha256:87cf14d25a194981720655267636287ec0f769b6e6d0aa4ce351d5d4bb445c72"
+      },
+      "GeoLean.Wire.StrictJson": {
+        "object_sha256": "sha256:bca01e95e5fa2edb7b4721ea645466e2a54480183f43801cc0366d99827a7a58",
+        "source": "lean/GeoLean/Wire/StrictJson.lean",
+        "source_sha256": "sha256:82a8874d6ede52bda44482bb0e41d67c8c4e1e331aae7be3df98b0a85668cf43"
+      },
+      "GeoLean.Wire.ValueEquality": {
+        "object_sha256": "sha256:9b845f8898dbc9b9b7037aa860473da86b4dc439ce3a129d1472a4c2d5efd049",
+        "source": "lean/GeoLean/Wire/ValueEquality.lean",
+        "source_sha256": "sha256:bbbdfe61d67b6a629468dba0d14561ab805e863842a0e98bbe9b74608249aecc"
+      }
+    },
+    "compiler_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "dependency_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "direct_external_imports": {
+      "Mathlib.Algebra.Order.Ring.Rat": {
+        "object_sha256": "sha256:4929bcaf81c25cdbfe039c4fb263d597b7e9fcba8dfa47d3147d0a07f9c2885d"
+      },
+      "Mathlib.Data.List.Perm.Basic": {
+        "object_sha256": "sha256:6775c38ca7cdfe8cced8a635c78326324286815305c275ac2d950176686632b4"
+      },
+      "Mathlib.Data.Rat.Cast.Defs": {
+        "object_sha256": "sha256:9a8edf924cf423c6df30511f819d1e55c1667a30ffbc7fa8dd6609fdd5d6fec4"
+      },
+      "Std": {
+        "object_sha256": "sha256:4c2742fb32b6ae4d6f57e1c39b3d1eb47aa161dc265be6d1126630e8acfcec3f"
+      }
+    },
+    "lake_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "package_overrides_sha256": "sha256:bdbaadea7a0d85a6dfb2c8dee6adf6f3176a0c05e4580d316bf0c1d0542c016d"
+  },
+  "depends_on": [
+    "GL-PILOT-MINERALS-R03-CHANGE-01"
+  ],
+  "fixtures": {
+    "negative": {
+      "path": "release/formal-handoffs/GL-PILOT-MINERALS-R03/local-directed-drainage-response-fixture-negative.json",
+      "revision": "7998f70c4ecfb7446311210babd2b587a2ea4888",
+      "sha256": "sha256:67f8918b0559bb1e605e793c3a172d5168c5a854dbb1c0d4de28b3e1feca4b11",
+      "task": "GL-PILOT-MINERALS-R03-FIXTURE-NEGATIVE"
+    },
+    "positive": {
+      "path": "release/formal-handoffs/GL-PILOT-MINERALS-R03/local-directed-drainage-response-fixture-positive.json",
+      "revision": "d60c8fe5c280d173c750360ffccd621a218b4735",
+      "sha256": "sha256:34581e4d5e494a0a994d2ad72b71541b02ff25774aa917593be730ee22cab98c",
+      "task": "GL-PILOT-MINERALS-R03-FIXTURE-POSITIVE"
+    }
+  },
+  "implementation": {
+    "path": "release/formal-handoffs/GL-PILOT-MINERALS-R03/local-directed-drainage-response-change-01.json",
+    "revision": "f5048f1d0dda4349c9dc27754915630589deb9c1",
+    "sha256": "sha256:690a157f8670597f421f815804bfce07a23b4b5bcdd858fde7814f95ce3379f3",
+    "task": "GL-PILOT-MINERALS-R03-CHANGE-01"
+  },
+  "negative_contrast": {
+    "all_other_bytes_preserved": true,
+    "dewatering_increase_m3": "3/1",
+    "field": "segments[1].predicted_delta.receiver_drainage_m3[0]",
+    "original": "1/1",
+    "original_digest": "sha256:5da55dfb1a5b219d3b3228f2c8a9d9ff2753a7cd05ee20204f4f5c0124f56838",
+    "original_drainage_bound_m3": [
+      "1/1",
+      "3/1"
+    ],
+    "variant": "3/1",
+    "variant_digest": "sha256:51c3c5b0b1c01b332df1598b5f4bc8736014edddc680461b5d98155c588bf2b4"
+  },
+  "registered_audit_prerequisites": [
+    {
+      "application": "The retained issue and release audit establishes the scoped prospective chronology method. The exact age and appropriateness of the exact prospective registration and original producer/receiver chronology of the Minerals R03 scope still depend on its host-selected originals.",
+      "named_audit": {
+        "ForecastChronologyAudit.preserves_milestones_and_availability": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.General.ForecastChronology.check_accepts": {
+          "axioms": [
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.General.ForecastChronology.check_source": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.General.ForecastRoster.check_accepts": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.General.ForecastRoster.check_source": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "path": "release/formal-handoffs/GL-W38-PIL01/local-forecast-chronology-audit.json",
+      "retained_replays": [
+        {
+          "path": "release/formal-handoffs/GL-W38-PIL01/local-forecast-chronology-negative-replay.json",
+          "revision": "8de883dd3235d24bd62f9a863eab006db83bbcda",
+          "sha256": "sha256:25053598a3256cc00c80c20e891f90b2de391efd10fc4a3bfd68b882fa3d6c9b",
+          "task": "GL-W38-PIL01-REPLAY-NEGATIVE"
+        },
+        {
+          "path": "release/formal-handoffs/GL-W38-PIL01/local-forecast-chronology-positive-replay.json",
+          "revision": "d1ced712454950608c407a15aeb20b718eb1bfaa",
+          "sha256": "sha256:5e2fc5f785b3e87b7487005fc9ab129559691379cc50ee50065ab2c3a5fe9ec4",
+          "task": "GL-W38-PIL01-REPLAY-POSITIVE"
+        }
+      ],
+      "revision": "6a5ccd39bb218de4d66df7b63776afe8a27cc912",
+      "sha256": "sha256:a7c5f1d21710511c620b4ed42176ebbdd4b830ddf9831007627cbb67b25cb309",
+      "task": "GL-W38-PIL01-AUDIT"
+    },
+    {
+      "application": "Retained audited claim-edge checking is a standalone prerequisite; the local graph covers the hydraulic survey, with no Minerals R03 dewatering evidence.",
+      "named_audit": {
+        "GeoLean.Proof.FloodingR03SurveyGraph.Checked.depth_comparison_sound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Proof.FloodingR03SurveyGraph.Checked.exact_graph_edge": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "path": "release/formal-handoffs/GL-W48-PIL01/local-r03-survey-graph-audit.json",
+      "retained_replays": [
+        {
+          "path": "release/formal-handoffs/GL-W48-PIL01/local-r03-survey-graph-replay-positive.json",
+          "revision": "81c27c7aefcfa456b7794e564cad0e9061421a01",
+          "sha256": "sha256:ba5d20e95cdcb7ae563f9e364c2d20f65928e4ee4468cc5a83aef7c02e07dfb1",
+          "task": "GL-W48-PIL01-REPLAY-POSITIVE"
+        },
+        {
+          "path": "release/formal-handoffs/GL-W48-PIL01/local-r03-survey-graph-replay-negative.json",
+          "revision": "74bf06cc7e9016dacc28efeaf0f6708bb89dc3db",
+          "sha256": "sha256:7596afab5346a8daf9a5733838052918595116ac378ca81728a71a8bd7fc298f",
+          "task": "GL-W48-PIL01-REPLAY-NEGATIVE"
+        }
+      ],
+      "revision": "5278685f0806cef4317330973a7c62d58d486138",
+      "sha256": "sha256:949481561ffd2c59defd3845b24231a8cbc266dc8c7e44123116ca3f4115426b",
+      "task": "GL-W48-PIL01-AUDIT"
+    },
+    {
+      "application": "Retained measured-source applicability and prospective read rules remain a standalone prerequisite. Their specific hydraulic original does not authenticate the Minerals R03 interventions or paired drainage originals.",
+      "named_audit": {
+        "GeoLean.Foundation.HydraulicWitnessApplicability.Checked.applies_to_endpoint": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Foundation.HydraulicWitnessApplicability.Checked.observed_read_is_prospective": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        },
+        "GeoLean.Foundation.HydraulicWitnessApplicability.Decoded.original_bytes": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "passed": true,
+          "printed": true
+        }
+      },
+      "path": "release/formal-handoffs/GL-W51-PIL01/local-hydraulic-witness-audit.json",
+      "retained_replays": [
+        {
+          "path": "release/formal-handoffs/GL-W51-PIL01/local-hydraulic-witness-replay-positive.json",
+          "revision": "52f604f9b81e20a51e5ea5b95f54f83d7c13401b",
+          "sha256": "sha256:8f8f9441cb7e6a55e75e8d71f108ddfa7cd2b1dd8a7766cb370b2a508d9a1572",
+          "task": "GL-W51-PIL01-REPLAY-POSITIVE"
+        },
+        {
+          "path": "release/formal-handoffs/GL-W51-PIL01/local-hydraulic-witness-replay-negative.json",
+          "revision": "ed51c874183b2d4abc2c90914998ccfff454d40b",
+          "sha256": "sha256:31b73e51d9d646d088ecd2ddf1aaf474cec0d66e85a79604d0309e68cc96284b",
+          "task": "GL-W51-PIL01-REPLAY-NEGATIVE"
+        }
+      ],
+      "revision": "3c4c0a5876adae142e2d3444798a08159c6524fe",
+      "sha256": "sha256:bf8ecf3d2489a9d4c2be6e79b82b2f185b5fcc77e7849586f57eb1c5d214445a",
+      "task": "GL-W51-PIL01-AUDIT"
+    }
+  ],
+  "related_typed_drainage_audit": {
+    "path": "release/formal-handoffs/GL-L-EXTRACTION-WATER/local-dewatering-audit.json",
+    "retained_math": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signature": "GeoLean.Coupling.ExtractionDewatering.Pair.drainage_delta_eq : ∀ (pair : GeoLean.Coupling.ExtractionDewatering.Pair),\n  pair.changed.receiverOut - pair.baseline.receiverOut - (pair.changed.dewatering - pair.baseline.dewatering) =\n    pair.changed.receiverOtherIn - pair.baseline.receiverOtherIn -\n          (pair.changed.receiverStorageChange - pair.baseline.receiverStorageChange) +\n        (pair.changed.handoffResidual - pair.baseline.handoffResidual) -\n      (pair.changed.receiverResidual - pair.baseline.receiverResidual)"
+    },
+    "retained_object": {
+      "bytes": 725400,
+      "path": ".lake/build/lib/lean/GeoLean/Coupling/ExtractionDewatering.olean",
+      "sha256": "sha256:68059784a3a148d685f41520bd5942ae6cfcf90070136bac618e37dd49e13605"
+    },
+    "retained_source": {
+      "bytes": 5023,
+      "path": "lean/GeoLean/Coupling/ExtractionDewatering.lean",
+      "sha256": "sha256:4d1f1a1278a3e386f0f57159eb62d531542137016907a813b4e4938480aa6841"
+    },
+    "revision": "e92d6f190114918f51a1709355b98b8af90a5bee",
+    "scope": "The typed drainage budget explains storage and external inflow terms separately. The current original-input checker independently validates receipt binding and the drainage enclosure without attributing drainage to pumping alone.",
+    "sha256": "sha256:482501ca6136188c9260b1ce4954d4ebb81aa4b73000ec5c1859552c6dfec525",
+    "task": "GL-L-EXTRACTION-WATER-AUDIT"
+  },
+  "remaining_application_premises": [
+    "The pinned Minerals R03 case is proposed and supplies no adopted R03 equations, case-specific target map, measured groundwater assets or independent original reference evidence. This local scope uses the committed extraction-water route and finite model.",
+    "The adopter authenticates the signed prospective route, actual original producer and measured receiver reads, reliable window-integrated amount enclosures, and physical correspondence to the selected land boundaries.",
+    "The result bounds the conditional drainage response and does not establish recipient execution, feedback causality, field accuracy, displacement or stability, or mass and work balance.",
+    "Original field outcomes stay sealed pending independently admitted release, request binding and signed handoff."
+  ],
+  "schema": "geolean-local-formal-task/1",
+  "scope": {
+    "path": "release/formal-handoffs/GL-PILOT-MINERALS-R03/local-directed-drainage-response-scope.json",
+    "revision": "dbf355f95432d3316aa30caf448b36ab8e4e7090",
+    "sha256": "sha256:0d2370b91f1ee9ffdd4009ed9556a399e30a5cba5e05ef0392e61d1aa90bf0f5",
+    "task": "GL-PILOT-MINERALS-R03-SCOPE"
+  },
+  "source": "lean/GeoLean/Minerals/R03/DirectedDrainageResponse.lean",
+  "source_sha256": "sha256:01f67392b52f60b6e3cbc8e0bab31f39fd265abd06731fce94774cbaef4042b6",
+  "status": "SCOPED_IMPLEMENTATION_READY_FOR_REGISTERED_REPLAY",
+  "task": "GL-PILOT-MINERALS-R03-READY"
+}
