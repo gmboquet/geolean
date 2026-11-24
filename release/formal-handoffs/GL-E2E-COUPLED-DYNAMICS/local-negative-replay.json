@@ -1,0 +1,74 @@
+{
+  "candidate_revision": "2ed1d8a8c70720aca10697d53de1fef55ec92962",
+  "depends_on": [
+    "GL-E2E-COUPLED-DYNAMICS-REPLAY-POSITIVE",
+    "GL-E2E-COUPLED-DYNAMICS-FIXTURE-NEGATIVE"
+  ],
+  "environment": {
+    "bundle_manifest_sha256": "sha256:9a520114389f3d63f7307dc48d94e952cfe1008b64e58f6764cdbc52ceb16817",
+    "candidate_lake_lock_sha256": "sha256:43322e3f23e3502408dd46a216561db2f72aafcba7f7ba00932f27fa87f91258",
+    "compiler_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_binary_sha256": "sha256:93207807ff0ff1aacd7893790ea31831675e20c72d18dee6a20b87fdbb46f618",
+    "lean_binary_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "offline_path_manifest_sha256": "sha256:0e48251905fc824bb083e3095bb388ea92242a6772a24a3a65a03cd5783c6b73"
+  },
+  "fixture": {
+    "bytes": 2501,
+    "path": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/local-negative-fixture.json",
+    "sha256": "sha256:80a65b555fe5c30df347d068e0cea5707ff944ac6486e475b8934c11161a85e6"
+  },
+  "format": "geolean-registered-coupled-replay/1",
+  "observed": "Both selected registration theorem statements compiled. The admitted original version two registration decodes; the one-field zero gain version returns none at decodeRegistration.",
+  "positive_replay": {
+    "bytes": 14438,
+    "path": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/local-positive-replay.json",
+    "sha256": "sha256:4b7becb1c9a2020851b4428004bceccebad76c41d3bfed63c0c3201805b6773f"
+  },
+  "proof": {
+    "command": "lake --no-ansi env lean -j 1 --tstack=65536 -M 24576 -o OUTPUT/RegisteredFEMInputs.olean tests/lean/accept/RegisteredFEMInputs.lean",
+    "diagnostics_sha256": "sha256:a73ea4655a7ea2d5cd14eec50e50081a32ff6fa67dd721db5f1791eaa8a62c88",
+    "exit_code": 0,
+    "named_audits": {
+      "RegisteredFEMFixtures.original_sampling_registration": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      },
+      "RegisteredFEMFixtures.zero_gain_rejected": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "passed": true,
+        "printed": true
+      }
+    },
+    "object_sha256": "sha256:eedf099db5b2987290d1151696414e4a601737c0f0892468e5767de9c0918f12",
+    "source": {
+      "bytes": 2998,
+      "path": "tests/lean/accept/RegisteredFEMInputs.lean",
+      "sha256": "sha256:52723b3ab07a29d64d9b4b85d491360331525923f7ffc746cae90f69ad4bc167"
+    }
+  },
+  "readiness": {
+    "bytes": 13468,
+    "path": "release/formal-handoffs/GL-E2E-COUPLED-DYNAMICS/local-readiness.json",
+    "sha256": "sha256:ce26c50f87706e45ccb4a32292ce281e9b051f8c2add4ff5e6494c14df2c93d7"
+  },
+  "registration_changed": {
+    "bytes": 470,
+    "embedded_definition": "RegisteredFEMFixtures.zeroGainRegistration",
+    "sha256": "sha256:2afb0f3189e24d2a7500b3e3b784961b4adca86294b264fa22663d28ff984079"
+  },
+  "registration_original": {
+    "archive_member": "registration.json",
+    "bytes": 473,
+    "sha256": "sha256:bfbcf8641ef14137e5c3ea026900088fae7b48943b4ee42983c081b672d56aa1"
+  },
+  "task": "GL-E2E-COUPLED-DYNAMICS-REPLAY-NEGATIVE"
+}
