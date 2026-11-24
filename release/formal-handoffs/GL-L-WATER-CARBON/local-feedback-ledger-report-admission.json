@@ -1,0 +1,1464 @@
+{
+  "base_revision": "89cfbc982b4c19b0bd5329d4b8b1d7487f1eb16e",
+  "depends_on": [
+    "GL-L-WATER-CARBON-CHANGE-29"
+  ],
+  "format": "geolean-water-carbon-ledger-report-admission/1",
+  "predecessor": {
+    "bytes": 38919,
+    "path": "release/formal-handoffs/GL-L-WATER-CARBON/local-feedback-staged-registration.json",
+    "sha256": "sha256:8dcb5803b569f40669a2bd2d0e0c69a9ddd558c5251a2610f8a04082a2c26643"
+  },
+  "remaining": [
+    "Combine the four exact projection equalities with a separately kernel-checked summary decision equality. Construct Verified and Accepted from stagedReplay and claimResult, use Accepted.exact, and issue the closed per-input proof receipt only after the named acceptance audit passes.",
+    "The signed candidate publication replay, adopted originals, endpoint roots and independently approved environment remain open."
+  ],
+  "scope": "Retain a staged Replay witness with exact stock-ledger and reconstructed report equations. The named kernel checks compare the original claim's complete terminal, dated, water-control and carbon-control projections independently.",
+  "sources": [
+    {
+      "bytes": 16557,
+      "path": "geolean/core/water_carbon_feedback_native.py",
+      "sha256": "sha256:ec4259aa54955c0e94690dc4ff7cfcb00612de36039ba1ff57b7c931da17466c"
+    },
+    {
+      "bytes": 16338,
+      "path": "lean/GeoLean/Coupling/WaterCarbonFeedbackReplay.lean",
+      "sha256": "sha256:2c447cfc16fc9d7747e8d9573c818620c87713c236511c6707f19dc3e7c1b78d"
+    }
+  ],
+  "status": "installed_ledger_and_report_projections_proved",
+  "task": "GL-L-WATER-CARBON-CHANGE-30",
+  "verification": {
+    "archive": {
+      "bytes": 1000292,
+      "members": {
+        "build.log": {
+          "bytes": 79582,
+          "sha256": "sha256:d51ea66af6b5dadf5732730cfa151ab085b5a093cd356a1de0af051f26ee50b1"
+        },
+        "geolean/core/water_carbon_feedback_native.py": {
+          "bytes": 16557,
+          "sha256": "sha256:ec4259aa54955c0e94690dc4ff7cfcb00612de36039ba1ff57b7c931da17466c"
+        },
+        "installed-positive/Proof.lean": {
+          "bytes": 13177,
+          "sha256": "sha256:84a8430284235fda21767885448203fc0a553b4e85baf55bbdb19621e736ecb6"
+        },
+        "installed-positive/Proof.olean": {
+          "bytes": 530616,
+          "sha256": "sha256:a52f89b7f71859cf2e448dc2f6ebd3bfd7568faee3f6ebfcb49ebda9dcd24300"
+        },
+        "installed-positive/compiler-executions.json": {
+          "bytes": 170862,
+          "sha256": "sha256:0b7574fa3c2caf3ebb198b0816772c28e006c8bd368aa515b5804c48bc534dc1"
+        },
+        "installed-positive/receipt.json": {
+          "bytes": 110073,
+          "sha256": "sha256:9fc4ad752b916428f050cca608af8f7c3106d67a849e1f471566f10ffe916cd9"
+        },
+        "installed-staggered/Proof.lean": {
+          "bytes": 13177,
+          "sha256": "sha256:be98fa45e8c49888cb615b1406ececcdf3d647bdbf625996a0ea75796cdf9a16"
+        },
+        "installed-staggered/Proof.olean": {
+          "bytes": 530688,
+          "sha256": "sha256:0db16dfa094d0ac81d0430522b66a72230d3a9134076a0ecd78c14e3d64aabf4"
+        },
+        "installed-staggered/compiler-executions.json": {
+          "bytes": 170863,
+          "sha256": "sha256:95c3aa469f639d80e5876315776ccd9119c210de6beb129838e6a69d4017efbc"
+        },
+        "installed-staggered/receipt.json": {
+          "bytes": 110073,
+          "sha256": "sha256:17e71822c66ffc6fe552f239305d82d7bdea864ec34fd06e1339af4517be35c2"
+        },
+        "lean/GeoLean/Coupling/WaterCarbonFeedbackReplay.lean": {
+          "bytes": 16338,
+          "sha256": "sha256:2c447cfc16fc9d7747e8d9573c818620c87713c236511c6707f19dc3e7c1b78d"
+        },
+        "make_fixtures.py": {
+          "bytes": 4912,
+          "sha256": "sha256:d17b01aba958b9bde7d57f6f8e69d55a4f0ccea73081c8a12b88921295158dee"
+        },
+        "omitted-dated-claim/Proof.lean": {
+          "bytes": 16122,
+          "sha256": "sha256:6c2b36d6e92b6665f60b662d31af4a5f4aebe009c7d48560fbf774a8fd567dd1"
+        },
+        "omitted-dated-claim/Proof.olean": {
+          "bytes": 549576,
+          "sha256": "sha256:a0e811d83001e3880efbe36d6115b4fb9a5d99a0a80ca54eeecec72c361a2a63"
+        },
+        "omitted-dated-claim/approval.json": {
+          "bytes": 2696,
+          "sha256": "sha256:633d526b896413d0b302b43042f697132f57a5834fe13c5a441a084b90fdfc13"
+        },
+        "omitted-dated-claim/claim.json": {
+          "bytes": 1414,
+          "sha256": "sha256:f7cfa6f979eade1762613f476d2d8272963cbc8216f49a3e51c4c846f6c2fe11"
+        },
+        "omitted-dated-claim/cli-exit": {
+          "bytes": 2,
+          "sha256": "sha256:4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        "omitted-dated-claim/cli.log": {
+          "bytes": 55,
+          "sha256": "sha256:0ec59a0bf8232e45a5f709a4a9d9b3266881fca71418206b56635a89cc68c34f"
+        },
+        "omitted-dated-claim/originals/baseline_request.json": {
+          "bytes": 491,
+          "sha256": "sha256:a25e1c7a23a233e5f4d52e92bfe2cb4a148fa3d227d61aa8c22032df619dd5de"
+        },
+        "omitted-dated-claim/originals/baseline_trajectory.json": {
+          "bytes": 524,
+          "sha256": "sha256:e967e30f93bc1b7853a60d03f0df7537171fa73daba8d37c98d49388ffb49c98"
+        },
+        "omitted-dated-claim/originals/carbon_measurement.json": {
+          "bytes": 1368,
+          "sha256": "sha256:39b32c4364ea5e9964996b56ec361866d28d969c8a961bec4e3042ec0c45067b"
+        },
+        "omitted-dated-claim/originals/carbon_request.json": {
+          "bytes": 491,
+          "sha256": "sha256:3aeec6a8c15c497c4a19ad975c19d7025839ffa1e32c1764cd2262cce6275054"
+        },
+        "omitted-dated-claim/originals/carbon_selection.json": {
+          "bytes": 1293,
+          "sha256": "sha256:72101c6b32cbd9ca5815f8747008b841dc0ffd99761d6ada6f19d72666e27844"
+        },
+        "omitted-dated-claim/originals/carbon_trajectory.json": {
+          "bytes": 524,
+          "sha256": "sha256:f506f45567144c7e8dedc1521ca065f4f4988957e823794aedf5faae0d1d294e"
+        },
+        "omitted-dated-claim/originals/configuration.json": {
+          "bytes": 1676,
+          "sha256": "sha256:510622f6d1c73714f864f072c49669ba0d7db2759d76a0c81bae383a7feb11c2"
+        },
+        "omitted-dated-claim/originals/model.json": {
+          "bytes": 787,
+          "sha256": "sha256:4114675c41ea12bd03a88e5a995f9d99b26a32edba4bf80475afd7646fe5ba21"
+        },
+        "omitted-dated-claim/originals/protocol.json": {
+          "bytes": 1108,
+          "sha256": "sha256:a833ce6facc3aa463b146458e04eb30ec86791347905ecfddf6467e849dc6fd4"
+        },
+        "omitted-dated-claim/originals/stock_candidate.json": {
+          "bytes": 488,
+          "sha256": "sha256:c36b6fcebaeda9c615b058a8e88f1d69cb7c32e647d4bb39403383421d952bb6"
+        },
+        "omitted-dated-claim/originals/stock_output.json": {
+          "bytes": 1047,
+          "sha256": "sha256:1949d991ff4da1f1734414909cfc84b2a20a30aa9ddb0f5f2e36d1145655600f"
+        },
+        "omitted-dated-claim/originals/stock_registration.json": {
+          "bytes": 2311,
+          "sha256": "sha256:da721ced7004cf58829144d5c936f25388b47c04e92aac31115e7222690cc032"
+        },
+        "omitted-dated-claim/originals/water_measurement.json": {
+          "bytes": 1367,
+          "sha256": "sha256:0728e49abcbc814f7b70f644f31b23eb4167190a4967a87bae7b84f33c655924"
+        },
+        "omitted-dated-claim/originals/water_request.json": {
+          "bytes": 491,
+          "sha256": "sha256:da2d32257951d0401ebd7e88e0ac308d70dfa6fc96ee4a0d81c51e6f2d08d612"
+        },
+        "omitted-dated-claim/originals/water_selection.json": {
+          "bytes": 1292,
+          "sha256": "sha256:6a2e716ebe58d80e4320956b1c80ba62766249eb7a8d15b8482fe9c9599c8752"
+        },
+        "omitted-dated-claim/originals/water_trajectory.json": {
+          "bytes": 524,
+          "sha256": "sha256:fac937b58ed768727bfc007a6644500496150840bee3479a0ddfa130e4b97102"
+        },
+        "omitted-dated-claim/replay.log": {
+          "bytes": 2742,
+          "sha256": "sha256:cc35bf64588e6771550a31610307113ca376446af11037873042e2a559631a6d"
+        },
+        "positive/Proof.lean": {
+          "bytes": 16491,
+          "sha256": "sha256:db9d42f3fe085b2c6103e8df187e954fc1cc4220d11e1537cb430e73d2a39bae"
+        },
+        "positive/Proof.olean": {
+          "bytes": 550920,
+          "sha256": "sha256:70edddcbf479a96f0149c4545eaac3b0261cc7e695c5491deeba4cb1a956ca76"
+        },
+        "positive/approval.json": {
+          "bytes": 2696,
+          "sha256": "sha256:633d526b896413d0b302b43042f697132f57a5834fe13c5a441a084b90fdfc13"
+        },
+        "positive/claim.json": {
+          "bytes": 1808,
+          "sha256": "sha256:a0f9e9c5739368512e3749279da3d7e5fba7a3e1dc03244b1bef0b398447992d"
+        },
+        "positive/cli-exit": {
+          "bytes": 2,
+          "sha256": "sha256:9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "positive/cli.log": {
+          "bytes": 217,
+          "sha256": "sha256:c4882d031df030adabf4d6e212fbc5860b1279f40606bcceab2e4845361bd1e7"
+        },
+        "positive/originals/baseline_request.json": {
+          "bytes": 491,
+          "sha256": "sha256:a25e1c7a23a233e5f4d52e92bfe2cb4a148fa3d227d61aa8c22032df619dd5de"
+        },
+        "positive/originals/baseline_trajectory.json": {
+          "bytes": 524,
+          "sha256": "sha256:e967e30f93bc1b7853a60d03f0df7537171fa73daba8d37c98d49388ffb49c98"
+        },
+        "positive/originals/carbon_measurement.json": {
+          "bytes": 1368,
+          "sha256": "sha256:39b32c4364ea5e9964996b56ec361866d28d969c8a961bec4e3042ec0c45067b"
+        },
+        "positive/originals/carbon_request.json": {
+          "bytes": 491,
+          "sha256": "sha256:3aeec6a8c15c497c4a19ad975c19d7025839ffa1e32c1764cd2262cce6275054"
+        },
+        "positive/originals/carbon_selection.json": {
+          "bytes": 1293,
+          "sha256": "sha256:72101c6b32cbd9ca5815f8747008b841dc0ffd99761d6ada6f19d72666e27844"
+        },
+        "positive/originals/carbon_trajectory.json": {
+          "bytes": 524,
+          "sha256": "sha256:f506f45567144c7e8dedc1521ca065f4f4988957e823794aedf5faae0d1d294e"
+        },
+        "positive/originals/configuration.json": {
+          "bytes": 1676,
+          "sha256": "sha256:510622f6d1c73714f864f072c49669ba0d7db2759d76a0c81bae383a7feb11c2"
+        },
+        "positive/originals/model.json": {
+          "bytes": 787,
+          "sha256": "sha256:4114675c41ea12bd03a88e5a995f9d99b26a32edba4bf80475afd7646fe5ba21"
+        },
+        "positive/originals/protocol.json": {
+          "bytes": 1108,
+          "sha256": "sha256:a833ce6facc3aa463b146458e04eb30ec86791347905ecfddf6467e849dc6fd4"
+        },
+        "positive/originals/stock_candidate.json": {
+          "bytes": 488,
+          "sha256": "sha256:c36b6fcebaeda9c615b058a8e88f1d69cb7c32e647d4bb39403383421d952bb6"
+        },
+        "positive/originals/stock_output.json": {
+          "bytes": 1047,
+          "sha256": "sha256:1949d991ff4da1f1734414909cfc84b2a20a30aa9ddb0f5f2e36d1145655600f"
+        },
+        "positive/originals/stock_registration.json": {
+          "bytes": 2311,
+          "sha256": "sha256:da721ced7004cf58829144d5c936f25388b47c04e92aac31115e7222690cc032"
+        },
+        "positive/originals/water_measurement.json": {
+          "bytes": 1367,
+          "sha256": "sha256:0728e49abcbc814f7b70f644f31b23eb4167190a4967a87bae7b84f33c655924"
+        },
+        "positive/originals/water_request.json": {
+          "bytes": 491,
+          "sha256": "sha256:da2d32257951d0401ebd7e88e0ac308d70dfa6fc96ee4a0d81c51e6f2d08d612"
+        },
+        "positive/originals/water_selection.json": {
+          "bytes": 1292,
+          "sha256": "sha256:6a2e716ebe58d80e4320956b1c80ba62766249eb7a8d15b8482fe9c9599c8752"
+        },
+        "positive/originals/water_trajectory.json": {
+          "bytes": 524,
+          "sha256": "sha256:fac937b58ed768727bfc007a6644500496150840bee3479a0ddfa130e4b97102"
+        },
+        "positive/replay.log": {
+          "bytes": 2856,
+          "sha256": "sha256:61a20d381b6dc0f44e99c3583d36bb1b14e597ff1b563c7fb5f6436d823c5618"
+        },
+        "repinned-stock/Proof.lean": {
+          "bytes": 14501,
+          "sha256": "sha256:3b603851805774856ab01fca5dd329b0d288539710f64a16635c7a038a4427fd"
+        },
+        "repinned-stock/Proof.olean": {
+          "bytes": 546104,
+          "sha256": "sha256:60ddc393adf52e8ac49a274c3b52c8643ed3a2687995b59dce44f4e86f6fd699"
+        },
+        "repinned-stock/approval.json": {
+          "bytes": 2696,
+          "sha256": "sha256:0130b36c0d94e9c3e6606b847393a82d16d19c635ac6f299e23f09a11029503b"
+        },
+        "repinned-stock/claim.json": {
+          "bytes": 1808,
+          "sha256": "sha256:a0f9e9c5739368512e3749279da3d7e5fba7a3e1dc03244b1bef0b398447992d"
+        },
+        "repinned-stock/cli-exit": {
+          "bytes": 2,
+          "sha256": "sha256:4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        "repinned-stock/cli.log": {
+          "bytes": 55,
+          "sha256": "sha256:0ec59a0bf8232e45a5f709a4a9d9b3266881fca71418206b56635a89cc68c34f"
+        },
+        "repinned-stock/originals/baseline_request.json": {
+          "bytes": 491,
+          "sha256": "sha256:a25e1c7a23a233e5f4d52e92bfe2cb4a148fa3d227d61aa8c22032df619dd5de"
+        },
+        "repinned-stock/originals/baseline_trajectory.json": {
+          "bytes": 524,
+          "sha256": "sha256:e967e30f93bc1b7853a60d03f0df7537171fa73daba8d37c98d49388ffb49c98"
+        },
+        "repinned-stock/originals/carbon_measurement.json": {
+          "bytes": 1368,
+          "sha256": "sha256:39b32c4364ea5e9964996b56ec361866d28d969c8a961bec4e3042ec0c45067b"
+        },
+        "repinned-stock/originals/carbon_request.json": {
+          "bytes": 491,
+          "sha256": "sha256:3aeec6a8c15c497c4a19ad975c19d7025839ffa1e32c1764cd2262cce6275054"
+        },
+        "repinned-stock/originals/carbon_selection.json": {
+          "bytes": 1293,
+          "sha256": "sha256:72101c6b32cbd9ca5815f8747008b841dc0ffd99761d6ada6f19d72666e27844"
+        },
+        "repinned-stock/originals/carbon_trajectory.json": {
+          "bytes": 524,
+          "sha256": "sha256:f506f45567144c7e8dedc1521ca065f4f4988957e823794aedf5faae0d1d294e"
+        },
+        "repinned-stock/originals/configuration.json": {
+          "bytes": 1676,
+          "sha256": "sha256:510622f6d1c73714f864f072c49669ba0d7db2759d76a0c81bae383a7feb11c2"
+        },
+        "repinned-stock/originals/model.json": {
+          "bytes": 787,
+          "sha256": "sha256:4114675c41ea12bd03a88e5a995f9d99b26a32edba4bf80475afd7646fe5ba21"
+        },
+        "repinned-stock/originals/protocol.json": {
+          "bytes": 1108,
+          "sha256": "sha256:a833ce6facc3aa463b146458e04eb30ec86791347905ecfddf6467e849dc6fd4"
+        },
+        "repinned-stock/originals/stock_candidate.json": {
+          "bytes": 488,
+          "sha256": "sha256:c36b6fcebaeda9c615b058a8e88f1d69cb7c32e647d4bb39403383421d952bb6"
+        },
+        "repinned-stock/originals/stock_output.json": {
+          "bytes": 1046,
+          "sha256": "sha256:26f9cc6a5e5124a902336cb2eb9850b99619e37ab7716117e989af487acb3b9c"
+        },
+        "repinned-stock/originals/stock_registration.json": {
+          "bytes": 2311,
+          "sha256": "sha256:da721ced7004cf58829144d5c936f25388b47c04e92aac31115e7222690cc032"
+        },
+        "repinned-stock/originals/water_measurement.json": {
+          "bytes": 1367,
+          "sha256": "sha256:0728e49abcbc814f7b70f644f31b23eb4167190a4967a87bae7b84f33c655924"
+        },
+        "repinned-stock/originals/water_request.json": {
+          "bytes": 491,
+          "sha256": "sha256:da2d32257951d0401ebd7e88e0ac308d70dfa6fc96ee4a0d81c51e6f2d08d612"
+        },
+        "repinned-stock/originals/water_selection.json": {
+          "bytes": 1292,
+          "sha256": "sha256:6a2e716ebe58d80e4320956b1c80ba62766249eb7a8d15b8482fe9c9599c8752"
+        },
+        "repinned-stock/originals/water_trajectory.json": {
+          "bytes": 524,
+          "sha256": "sha256:fac937b58ed768727bfc007a6644500496150840bee3479a0ddfa130e4b97102"
+        },
+        "repinned-stock/replay.log": {
+          "bytes": 1743,
+          "sha256": "sha256:f3dfa496f3420cbf2728f408021d1f84375e9d4b807df0f9757f3895fba88013"
+        },
+        "staggered/Proof.lean": {
+          "bytes": 16491,
+          "sha256": "sha256:487788faf6ff5e64833138c21d8a9b7ddc0d86cfb2c46ab4cdd5d0e4735c6d2a"
+        },
+        "staggered/Proof.olean": {
+          "bytes": 550992,
+          "sha256": "sha256:0d167c452f8f471a4779e316269efc829cd4907a0917787560e03ddcf03e977b"
+        },
+        "staggered/approval.json": {
+          "bytes": 2696,
+          "sha256": "sha256:12d1594302a13a547085162e453a04ac122ac57ab7a077c99c234c7334c638ef"
+        },
+        "staggered/claim.json": {
+          "bytes": 1808,
+          "sha256": "sha256:a0f9e9c5739368512e3749279da3d7e5fba7a3e1dc03244b1bef0b398447992d"
+        },
+        "staggered/cli-exit": {
+          "bytes": 2,
+          "sha256": "sha256:9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "staggered/cli.log": {
+          "bytes": 217,
+          "sha256": "sha256:c4882d031df030adabf4d6e212fbc5860b1279f40606bcceab2e4845361bd1e7"
+        },
+        "staggered/originals/baseline_request.json": {
+          "bytes": 499,
+          "sha256": "sha256:e480ec49b0765e89a58bcebf4bc0ae8045b353c81c69c33bff11a251bf4d5818"
+        },
+        "staggered/originals/baseline_trajectory.json": {
+          "bytes": 539,
+          "sha256": "sha256:6455f606133d01f1d4b26c30784db5f8e559ded6b483ae1ef5a7de74b5c7f667"
+        },
+        "staggered/originals/carbon_measurement.json": {
+          "bytes": 1368,
+          "sha256": "sha256:8ae7320aee44d6c8e45134b53b58224de1f53ffb50ac512d188abf2f2ebed9d0"
+        },
+        "staggered/originals/carbon_request.json": {
+          "bytes": 499,
+          "sha256": "sha256:2cce06b3a94a407e318587c05510a4fb0c5cfc2b4802026e4b031a1e580fa95e"
+        },
+        "staggered/originals/carbon_selection.json": {
+          "bytes": 1293,
+          "sha256": "sha256:1597a584e4613dab20e64610b763a96924f1f43ac39f8b3d1b0beb028c19aa84"
+        },
+        "staggered/originals/carbon_trajectory.json": {
+          "bytes": 539,
+          "sha256": "sha256:54e11a5c064117eec0bc3950aaf18b9c7836524da78893f85756c89244a5fc4f"
+        },
+        "staggered/originals/configuration.json": {
+          "bytes": 1676,
+          "sha256": "sha256:510622f6d1c73714f864f072c49669ba0d7db2759d76a0c81bae383a7feb11c2"
+        },
+        "staggered/originals/model.json": {
+          "bytes": 787,
+          "sha256": "sha256:4114675c41ea12bd03a88e5a995f9d99b26a32edba4bf80475afd7646fe5ba21"
+        },
+        "staggered/originals/protocol.json": {
+          "bytes": 1108,
+          "sha256": "sha256:008c81adb28ff29f5b8ce1b6849a5433653312e88714a290a7d1fcbf377cf347"
+        },
+        "staggered/originals/stock_candidate.json": {
+          "bytes": 488,
+          "sha256": "sha256:c36b6fcebaeda9c615b058a8e88f1d69cb7c32e647d4bb39403383421d952bb6"
+        },
+        "staggered/originals/stock_output.json": {
+          "bytes": 1047,
+          "sha256": "sha256:1949d991ff4da1f1734414909cfc84b2a20a30aa9ddb0f5f2e36d1145655600f"
+        },
+        "staggered/originals/stock_registration.json": {
+          "bytes": 2311,
+          "sha256": "sha256:da721ced7004cf58829144d5c936f25388b47c04e92aac31115e7222690cc032"
+        },
+        "staggered/originals/water_measurement.json": {
+          "bytes": 1367,
+          "sha256": "sha256:260caa31ebb2f1b8e4ab94a459d29e61756582571076f1721768b633de51bbb8"
+        },
+        "staggered/originals/water_request.json": {
+          "bytes": 499,
+          "sha256": "sha256:82be4a18572769b89acb9cda14560ca93ce47c4932e9bb02ee1ebfd5277ba68e"
+        },
+        "staggered/originals/water_selection.json": {
+          "bytes": 1292,
+          "sha256": "sha256:e9a5e874e1733ad5ba5cea31b06d216c29b2e3f152f8d7d2f2872f4a3fe2e869"
+        },
+        "staggered/originals/water_trajectory.json": {
+          "bytes": 539,
+          "sha256": "sha256:f1975ebf73dacdf343ba48a0f53305ea3931c214dac2cfaa7dc1dca0e9a64471"
+        },
+        "staggered/replay.log": {
+          "bytes": 2856,
+          "sha256": "sha256:61a20d381b6dc0f44e99c3583d36bb1b14e597ff1b563c7fb5f6436d823c5618"
+        }
+      },
+      "path": "release/formal-handoffs/GL-L-WATER-CARBON/feedback-ledger-report-admission-native-evidence.tar.gz",
+      "sha256": "sha256:1f66d9c5c4dd7cdffd0fe2ac14a3a0551dd6869adae5ac3b221a1a0c42e015d0"
+    },
+    "cases": {
+      "omitted-dated-claim": {
+        "approval_sha256": "sha256:633d526b896413d0b302b43042f697132f57a5834fe13c5a441a084b90fdfc13",
+        "changed_roles": [],
+        "claim_decoded": true,
+        "claim_sha256": "sha256:f7cfa6f979eade1762613f476d2d8272963cbc8216f49a3e51c4c846f6c2fe11",
+        "cli_exit": 1,
+        "cli_result": "WATER_CARBON_CLAIM_REFUSED",
+        "direct_kernel_axioms": {
+          "WaterCarbonFeedbackInput.checkedClaim": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedControlAdmissions": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedInputAdmissions": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedLedgerAndReport": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedRegisteredAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedReportProjections": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedRolePins": {
+            "axioms": [],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observedLedgerExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observedReplayExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observedReportExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_carbonControlExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_carbonReportAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_claim_decoding": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_datedAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_horizonExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_ledger": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_registration": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_report": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_terminalAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_waterControlExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_waterReportAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "ledger_admitted": true,
+        "omitted_checkpoint_seconds": 900,
+        "originals": {
+          "baseline_request": "sha256:a25e1c7a23a233e5f4d52e92bfe2cb4a148fa3d227d61aa8c22032df619dd5de",
+          "baseline_trajectory": "sha256:e967e30f93bc1b7853a60d03f0df7537171fa73daba8d37c98d49388ffb49c98",
+          "carbon_measurement": "sha256:39b32c4364ea5e9964996b56ec361866d28d969c8a961bec4e3042ec0c45067b",
+          "carbon_request": "sha256:3aeec6a8c15c497c4a19ad975c19d7025839ffa1e32c1764cd2262cce6275054",
+          "carbon_selection": "sha256:72101c6b32cbd9ca5815f8747008b841dc0ffd99761d6ada6f19d72666e27844",
+          "carbon_trajectory": "sha256:f506f45567144c7e8dedc1521ca065f4f4988957e823794aedf5faae0d1d294e",
+          "configuration": "sha256:510622f6d1c73714f864f072c49669ba0d7db2759d76a0c81bae383a7feb11c2",
+          "model": "sha256:4114675c41ea12bd03a88e5a995f9d99b26a32edba4bf80475afd7646fe5ba21",
+          "protocol": "sha256:a833ce6facc3aa463b146458e04eb30ec86791347905ecfddf6467e849dc6fd4",
+          "stock_candidate": "sha256:c36b6fcebaeda9c615b058a8e88f1d69cb7c32e647d4bb39403383421d952bb6",
+          "stock_output": "sha256:1949d991ff4da1f1734414909cfc84b2a20a30aa9ddb0f5f2e36d1145655600f",
+          "stock_registration": "sha256:da721ced7004cf58829144d5c936f25388b47c04e92aac31115e7222690cc032",
+          "water_measurement": "sha256:0728e49abcbc814f7b70f644f31b23eb4167190a4967a87bae7b84f33c655924",
+          "water_request": "sha256:da2d32257951d0401ebd7e88e0ac308d70dfa6fc96ee4a0d81c51e6f2d08d612",
+          "water_selection": "sha256:6a2e716ebe58d80e4320956b1c80ba62766249eb7a8d15b8482fe9c9599c8752",
+          "water_trajectory": "sha256:fac937b58ed768727bfc007a6644500496150840bee3479a0ddfa130e4b97102"
+        },
+        "receipt_published": false,
+        "registration_admitted": true,
+        "report_produced": true,
+        "report_projection_agreement": {
+          "carbon_control": true,
+          "dated_balances": false,
+          "terminal_balance": true,
+          "water_control": true
+        }
+      },
+      "positive": {
+        "approval_sha256": "sha256:633d526b896413d0b302b43042f697132f57a5834fe13c5a441a084b90fdfc13",
+        "changed_roles": [],
+        "claim_decoded": true,
+        "claim_sha256": "sha256:a0f9e9c5739368512e3749279da3d7e5fba7a3e1dc03244b1bef0b398447992d",
+        "cli_exit": 0,
+        "cli_result": "REJECTED",
+        "direct_kernel_axioms": {
+          "WaterCarbonFeedbackInput.checkedClaim": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedControlAdmissions": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedInputAdmissions": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedLedgerAndReport": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedRegisteredAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedReportProjections": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedRolePins": {
+            "axioms": [],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observedLedgerExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observedReplayExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observedReportExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_carbonControlExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_carbonReportAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_claim_decoding": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_datedAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_datedExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_horizonExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_ledger": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_registration": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_report": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_terminalAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_waterControlExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_waterReportAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "installed_input_audits": {
+          "WaterCarbonFeedbackInput.checkedClaim": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedControlAdmissions": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedInputAdmissions": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedLedgerAndReport": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedRegisteredAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedReportProjections": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedRolePins": {
+            "axioms": [],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "installed_per_input_kernel_proof": false,
+        "ledger_admitted": true,
+        "originals": {
+          "baseline_request": "sha256:a25e1c7a23a233e5f4d52e92bfe2cb4a148fa3d227d61aa8c22032df619dd5de",
+          "baseline_trajectory": "sha256:e967e30f93bc1b7853a60d03f0df7537171fa73daba8d37c98d49388ffb49c98",
+          "carbon_measurement": "sha256:39b32c4364ea5e9964996b56ec361866d28d969c8a961bec4e3042ec0c45067b",
+          "carbon_request": "sha256:3aeec6a8c15c497c4a19ad975c19d7025839ffa1e32c1764cd2262cce6275054",
+          "carbon_selection": "sha256:72101c6b32cbd9ca5815f8747008b841dc0ffd99761d6ada6f19d72666e27844",
+          "carbon_trajectory": "sha256:f506f45567144c7e8dedc1521ca065f4f4988957e823794aedf5faae0d1d294e",
+          "configuration": "sha256:510622f6d1c73714f864f072c49669ba0d7db2759d76a0c81bae383a7feb11c2",
+          "model": "sha256:4114675c41ea12bd03a88e5a995f9d99b26a32edba4bf80475afd7646fe5ba21",
+          "protocol": "sha256:a833ce6facc3aa463b146458e04eb30ec86791347905ecfddf6467e849dc6fd4",
+          "stock_candidate": "sha256:c36b6fcebaeda9c615b058a8e88f1d69cb7c32e647d4bb39403383421d952bb6",
+          "stock_output": "sha256:1949d991ff4da1f1734414909cfc84b2a20a30aa9ddb0f5f2e36d1145655600f",
+          "stock_registration": "sha256:da721ced7004cf58829144d5c936f25388b47c04e92aac31115e7222690cc032",
+          "water_measurement": "sha256:0728e49abcbc814f7b70f644f31b23eb4167190a4967a87bae7b84f33c655924",
+          "water_request": "sha256:da2d32257951d0401ebd7e88e0ac308d70dfa6fc96ee4a0d81c51e6f2d08d612",
+          "water_selection": "sha256:6a2e716ebe58d80e4320956b1c80ba62766249eb7a8d15b8482fe9c9599c8752",
+          "water_trajectory": "sha256:fac937b58ed768727bfc007a6644500496150840bee3479a0ddfa130e4b97102"
+        },
+        "receipt_published": true,
+        "registration_admitted": true,
+        "report_produced": true,
+        "report_projection_agreement": {
+          "carbon_control": true,
+          "dated_balances": true,
+          "terminal_balance": true,
+          "water_control": true
+        }
+      },
+      "repinned-stock": {
+        "approval_sha256": "sha256:0130b36c0d94e9c3e6606b847393a82d16d19c635ac6f299e23f09a11029503b",
+        "changed_roles": [
+          "stock_output"
+        ],
+        "claim_decoded": true,
+        "claim_sha256": "sha256:a0f9e9c5739368512e3749279da3d7e5fba7a3e1dc03244b1bef0b398447992d",
+        "cli_exit": 1,
+        "cli_result": "WATER_CARBON_CLAIM_REFUSED",
+        "direct_kernel_axioms": {
+          "WaterCarbonFeedbackInput.checkedClaim": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedControlAdmissions": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedInputAdmissions": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedLedgerAndReport": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedRegisteredAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedReportProjections": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedRolePins": {
+            "axioms": [],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_carbonReportAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_claim_decoding": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_datedAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_ledger": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_ledgerRefusal": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_registration": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_report": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_terminalAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_waterReportAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "ledger_admitted": false,
+        "originals": {
+          "baseline_request": "sha256:a25e1c7a23a233e5f4d52e92bfe2cb4a148fa3d227d61aa8c22032df619dd5de",
+          "baseline_trajectory": "sha256:e967e30f93bc1b7853a60d03f0df7537171fa73daba8d37c98d49388ffb49c98",
+          "carbon_measurement": "sha256:39b32c4364ea5e9964996b56ec361866d28d969c8a961bec4e3042ec0c45067b",
+          "carbon_request": "sha256:3aeec6a8c15c497c4a19ad975c19d7025839ffa1e32c1764cd2262cce6275054",
+          "carbon_selection": "sha256:72101c6b32cbd9ca5815f8747008b841dc0ffd99761d6ada6f19d72666e27844",
+          "carbon_trajectory": "sha256:f506f45567144c7e8dedc1521ca065f4f4988957e823794aedf5faae0d1d294e",
+          "configuration": "sha256:510622f6d1c73714f864f072c49669ba0d7db2759d76a0c81bae383a7feb11c2",
+          "model": "sha256:4114675c41ea12bd03a88e5a995f9d99b26a32edba4bf80475afd7646fe5ba21",
+          "protocol": "sha256:a833ce6facc3aa463b146458e04eb30ec86791347905ecfddf6467e849dc6fd4",
+          "stock_candidate": "sha256:c36b6fcebaeda9c615b058a8e88f1d69cb7c32e647d4bb39403383421d952bb6",
+          "stock_output": "sha256:26f9cc6a5e5124a902336cb2eb9850b99619e37ab7716117e989af487acb3b9c",
+          "stock_registration": "sha256:da721ced7004cf58829144d5c936f25388b47c04e92aac31115e7222690cc032",
+          "water_measurement": "sha256:0728e49abcbc814f7b70f644f31b23eb4167190a4967a87bae7b84f33c655924",
+          "water_request": "sha256:da2d32257951d0401ebd7e88e0ac308d70dfa6fc96ee4a0d81c51e6f2d08d612",
+          "water_selection": "sha256:6a2e716ebe58d80e4320956b1c80ba62766249eb7a8d15b8482fe9c9599c8752",
+          "water_trajectory": "sha256:fac937b58ed768727bfc007a6644500496150840bee3479a0ddfa130e4b97102"
+        },
+        "receipt_published": false,
+        "registration_admitted": true,
+        "report_produced": false,
+        "report_projection_agreement": {
+          "carbon_control": false,
+          "dated_balances": false,
+          "terminal_balance": false,
+          "water_control": false
+        },
+        "typed_refusal": "ledgerRejected"
+      },
+      "staggered": {
+        "approval_sha256": "sha256:12d1594302a13a547085162e453a04ac122ac57ab7a077c99c234c7334c638ef",
+        "changed_roles": [],
+        "claim_decoded": true,
+        "claim_sha256": "sha256:a0f9e9c5739368512e3749279da3d7e5fba7a3e1dc03244b1bef0b398447992d",
+        "cli_exit": 0,
+        "cli_result": "REJECTED",
+        "direct_kernel_axioms": {
+          "WaterCarbonFeedbackInput.checkedClaim": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedControlAdmissions": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedInputAdmissions": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedLedgerAndReport": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedRegisteredAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedReportProjections": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedRolePins": {
+            "axioms": [],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observedLedgerExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observedReplayExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observedReportExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_carbonControlExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_carbonReportAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_claim_decoding": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_datedAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_datedExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_horizonExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_ledger": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_registration": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_report": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_terminalAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_waterControlExact": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.observed_waterReportAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "installed_input_audits": {
+          "WaterCarbonFeedbackInput.checkedClaim": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedControlAdmissions": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedInputAdmissions": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedLedgerAndReport": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedRegisteredAdmission": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedReportProjections": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "passed": true,
+            "printed": true
+          },
+          "WaterCarbonFeedbackInput.checkedRolePins": {
+            "axioms": [],
+            "passed": true,
+            "printed": true
+          }
+        },
+        "installed_per_input_kernel_proof": false,
+        "ledger_admitted": true,
+        "originals": {
+          "baseline_request": "sha256:e480ec49b0765e89a58bcebf4bc0ae8045b353c81c69c33bff11a251bf4d5818",
+          "baseline_trajectory": "sha256:6455f606133d01f1d4b26c30784db5f8e559ded6b483ae1ef5a7de74b5c7f667",
+          "carbon_measurement": "sha256:8ae7320aee44d6c8e45134b53b58224de1f53ffb50ac512d188abf2f2ebed9d0",
+          "carbon_request": "sha256:2cce06b3a94a407e318587c05510a4fb0c5cfc2b4802026e4b031a1e580fa95e",
+          "carbon_selection": "sha256:1597a584e4613dab20e64610b763a96924f1f43ac39f8b3d1b0beb028c19aa84",
+          "carbon_trajectory": "sha256:54e11a5c064117eec0bc3950aaf18b9c7836524da78893f85756c89244a5fc4f",
+          "configuration": "sha256:510622f6d1c73714f864f072c49669ba0d7db2759d76a0c81bae383a7feb11c2",
+          "model": "sha256:4114675c41ea12bd03a88e5a995f9d99b26a32edba4bf80475afd7646fe5ba21",
+          "protocol": "sha256:008c81adb28ff29f5b8ce1b6849a5433653312e88714a290a7d1fcbf377cf347",
+          "stock_candidate": "sha256:c36b6fcebaeda9c615b058a8e88f1d69cb7c32e647d4bb39403383421d952bb6",
+          "stock_output": "sha256:1949d991ff4da1f1734414909cfc84b2a20a30aa9ddb0f5f2e36d1145655600f",
+          "stock_registration": "sha256:da721ced7004cf58829144d5c936f25388b47c04e92aac31115e7222690cc032",
+          "water_measurement": "sha256:260caa31ebb2f1b8e4ab94a459d29e61756582571076f1721768b633de51bbb8",
+          "water_request": "sha256:82be4a18572769b89acb9cda14560ca93ce47c4932e9bb02ee1ebfd5277ba68e",
+          "water_selection": "sha256:e9a5e874e1733ad5ba5cea31b06d216c29b2e3f152f8d7d2f2872f4a3fe2e869",
+          "water_trajectory": "sha256:f1975ebf73dacdf343ba48a0f53305ea3931c214dac2cfaa7dc1dca0e9a64471"
+        },
+        "receipt_published": true,
+        "registration_admitted": true,
+        "report_produced": true,
+        "report_projection_agreement": {
+          "carbon_control": true,
+          "dated_balances": true,
+          "terminal_balance": true,
+          "water_control": true
+        }
+      }
+    },
+    "cli": "python3 -B tools/replay_water_carbon_feedback.py --originals ORIGINALS --approval APPROVAL --approval-sha256 APPROVAL_PIN --claim CLAIM --claim-sha256 CLAIM_PIN --bundle BUNDLE --environment-sha256 ENVIRONMENT_PIN --destination OUTPUT --seconds 360",
+    "compiled_original_replay_retains_final_claim_decision": true,
+    "compiler_sha256": "sha256:9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+    "direct_kernel": "Pinned offline Lean -j 1 --tstack=65536 -M 8192 --root=STAGE -o Proof.olean Proof.lean",
+    "environment_manifest_sha256": "sha256:2bb01f7fc5b48bf2fedb25f6982ec685289f44aa87c607b61b62b2e8846c902b",
+    "independent_host_approval": "open",
+    "projection_method": "GeoLean.Coupling.WaterCarbonFeedbackReplay.reportProjectionMatches_exact",
+    "report_projections": [
+      "terminal_balance",
+      "dated_balances",
+      "water_control",
+      "carbon_control"
+    ]
+  }
+}

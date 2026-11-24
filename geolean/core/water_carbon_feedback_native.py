@@ -28,12 +28,15 @@ METHODS = (
     "GeoLean.Coupling.WaterCarbonFeedbackReplay.ControlAdmission.exact",
     "GeoLean.Coupling.WaterCarbonFeedbackRuns.kernelSegments_exact",
     "GeoLean.Coupling.WaterCarbonFeedbackRuns.Registered.fromPaths_exact",
+    "GeoLean.Coupling.WaterCarbonFeedbackReplay.reportProjectionMatches_exact",
 )
 DECLARATIONS = (
     "WaterCarbonFeedbackInput.checkedRolePins",
     "WaterCarbonFeedbackInput.checkedInputAdmissions",
     "WaterCarbonFeedbackInput.checkedControlAdmissions",
     "WaterCarbonFeedbackInput.checkedRegisteredAdmission",
+    "WaterCarbonFeedbackInput.checkedLedgerAndReport",
+    "WaterCarbonFeedbackInput.checkedReportProjections",
     "WaterCarbonFeedbackInput.checkedClaim",
 )
 MAX_ORIGINAL_BYTES = 1_048_576
@@ -226,9 +229,11 @@ theorem checkedControlAdmissions :
   ⟨waterControlAdmission.property, carbonControlAdmission.property⟩
 #print axioms checkedControlAdmissions
 
-def registeredTrials :
-    Option (Σ water : CheckedTrial .water, Σ carbon : CheckedTrial .carbon,
-      {{ admitted // WaterCarbonFeedbackRuns.check water.val carbon.val sources.model = .ok admitted }}) := do
+abbrev RegisteredTrials :=
+  Σ water : CheckedTrial .water, Σ carbon : CheckedTrial .carbon,
+    {{ admitted // WaterCarbonFeedbackRuns.check water.val carbon.val sources.model = .ok admitted }}
+
+def registeredTrials : Option RegisteredTrials := do
   let water ← waterTrials
   let carbon ← carbonTrials
   let registered ← WaterCarbonFeedbackRuns.Registered.fromStages water.val carbon.val sources.model
@@ -237,6 +242,46 @@ def registeredTrials :
 def registeredAdmission : {{ admitted : Bool // registeredTrials.isSome = admitted }} := by closeAdmission
 theorem checkedRegisteredAdmission : registeredTrials.isSome = registeredAdmission.val := registeredAdmission.property
 #print axioms checkedRegisteredAdmission
+
+def ledgerTrials :
+    Option (Σ trials : RegisteredTrials,
+      {{ ledger // WaterCarbonFeedbackLedger.check trials.2.2.val sources.stock approval.stock = .ok ledger }}) := do
+  let trials ← registeredTrials
+  match exact : WaterCarbonFeedbackLedger.check trials.2.2.val sources.stock approval.stock with
+  | .ok ledger => some ⟨trials, ⟨ledger, exact⟩⟩
+  | .error _ => none
+
+def stagedReplay : Option (Replayed wireLimits approval sources) := do
+  let ⟨⟨water, carbon, registered⟩, ledger⟩ ← ledgerTrials
+  let ⟨report, reportExact⟩ ← (WaterCarbonFeedbackBalance.review ledger.val).attach
+  return ⟨checkedInputAdmissions.1, water.val, carbon.val, water.property, carbon.property,
+    registered.val, registered.property, ledger.val, ledger.property, report, reportExact⟩
+
+def ledgerAdmission : {{ admitted : Bool // ledgerTrials.isSome = admitted }} := by closeAdmission
+def reportAdmission : {{ admitted : Bool // stagedReplay.isSome = admitted }} := by closeAdmission
+theorem checkedLedgerAndReport :
+    ledgerTrials.isSome = ledgerAdmission.val ∧ stagedReplay.isSome = reportAdmission.val :=
+  ⟨ledgerAdmission.property, reportAdmission.property⟩
+#print axioms checkedLedgerAndReport
+
+def reportMatch {{α : Type}} [DecidableEq α] (project : WaterCarbonFeedbackBalance.Review → α) : Bool :=
+  reportProjectionMatches stagedReplay claimResult project
+
+def terminalMatch := reportMatch WaterCarbonFeedbackBalance.Review.horizon
+def datedMatch := reportMatch WaterCarbonFeedbackBalance.Review.dated
+def waterMatch := reportMatch WaterCarbonFeedbackBalance.Review.waterControl
+def carbonMatch := reportMatch WaterCarbonFeedbackBalance.Review.carbonControl
+
+def terminalAdmission : {{ equal : Bool // terminalMatch = equal }} := by closeAdmission
+def datedAdmission : {{ equal : Bool // datedMatch = equal }} := by closeAdmission
+def waterReportAdmission : {{ equal : Bool // waterMatch = equal }} := by closeAdmission
+def carbonReportAdmission : {{ equal : Bool // carbonMatch = equal }} := by closeAdmission
+
+theorem checkedReportProjections :
+    terminalMatch = terminalAdmission.val ∧ datedMatch = datedAdmission.val ∧
+    waterMatch = waterReportAdmission.val ∧ carbonMatch = carbonReportAdmission.val :=
+  ⟨terminalAdmission.property, datedAdmission.property, waterReportAdmission.property, carbonReportAdmission.property⟩
+#print axioms checkedReportProjections
 
 theorem checkedClaim (accepted : Accepted wireLimits {limits.arithmetic_bits} approval sources claimBytes)
     (replayed : outcome = some accepted) :
@@ -248,7 +293,9 @@ theorem checkedClaim (accepted : Accepted wireLimits {limits.arithmetic_bits} ap
   ⟨replayed, checkedRolePins, accepted.original_claim, accepted.rejects_adverse⟩
 #print axioms checkedClaim
 #eval if waterAdmission.val && carbonAdmission.val && claimAdmission.val &&
-    waterControlAdmission.val && carbonControlAdmission.val && registeredAdmission.val then
+    waterControlAdmission.val && carbonControlAdmission.val && registeredAdmission.val &&
+    ledgerAdmission.val && reportAdmission.val && terminalAdmission.val && datedAdmission.val &&
+    waterReportAdmission.val && carbonReportAdmission.val then
   (outcome.map (fun accepted =>
     "GEOLEAN_WATER_CARBON_STATUS=" ++ decisionName accepted.claim.decision)).getD "GEOLEAN_WATER_CARBON_REFUSED"
 else "GEOLEAN_WATER_CARBON_REFUSED"
@@ -279,8 +326,9 @@ def replay(selected, installation, stage, *, budget):
         **receipt, "per_input_kernel_proof": False, "compiled_original_replay": True,
         "kernel_checked_original_admissions": [
             "role_roster", "water_field", "carbon_field", "claim_decoding", "water_control", "carbon_control",
-            "registered_vector_field", "registered_paths",
+            "registered_vector_field", "registered_paths", "stock_ledger", "balance_report",
         ],
+        "kernel_checked_report_projections": ["terminal_balance", "dated_balances", "water_control", "carbon_control"],
         "approval_sha256": raw_digest(selected.approval), "claim_sha256": raw_digest(selected.claim),
         "originals": dict(zip(ROLES, map(raw_digest, selected.originals), strict=True)),
         "conditional_status": statuses[0],

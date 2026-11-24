@@ -255,6 +255,26 @@ structure Claim where
   report : WaterCarbonFeedbackBalance.Review
   decision : Decision
 
+/-- Compare one report projection after the original ledger and original
+claim have been admitted. Each projection can be reduced independently. -/
+def reportProjectionMatches {limits approved sources α} [DecidableEq α]
+    (replayed : Option (Replayed limits approved sources)) (claim : Option Claim)
+    (project : WaterCarbonFeedbackBalance.Review → α) : Bool :=
+  match replayed, claim with
+  | some replayed, some claim => decide (project replayed.report = project claim.report)
+  | _, _ => false
+
+theorem reportProjectionMatches_exact {limits approved sources α} [DecidableEq α]
+    (replayed : Option (Replayed limits approved sources)) (claim : Option Claim)
+    (project : WaterCarbonFeedbackBalance.Review → α)
+    {result : Replayed limits approved sources} {decoded : Claim}
+    (replayedExact : replayed = some result) (claimExact : claim = some decoded)
+    (matched : reportProjectionMatches replayed claim project = true) :
+    project result.report = project decoded.report := by
+  simpa only [reportProjectionMatches, replayedExact, claimExact, decide_eq_true_eq] using matched
+
+#print axioms reportProjectionMatches_exact
+
 structure Verified (limits : Limits) (approved : Approval) (sources : Originals) (claim : Claim) where
   replayed : Replayed limits approved sources
   reportExact : replayed.report = claim.report
